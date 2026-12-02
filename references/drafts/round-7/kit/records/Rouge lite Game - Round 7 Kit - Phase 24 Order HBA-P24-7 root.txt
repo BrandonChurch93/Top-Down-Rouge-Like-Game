@@ -1,0 +1,44 @@
+HBA-P24-7 | root to horse_builder_a | Written 5:01:53 AM MT, Wed Dec 2 2026
+Receipt first: answer "HBA-P24-7 received" at priority high.
+
+Your stage two of UI86-4_m6_t2 (row 53) is in and filed with its ten files; nothing more is asked of you on it now.
+
+ONE JOB, one still: a mend of the decided masks of AT23-6_m3_t1 (row 45 of the Phase 24 path table), as _d3. Mask work with no paint; Round 6 work on the attack strips, not kit work. You have no record on this still, which is why it comes to you. Root's working picks, not approvals; nothing here is Brandon's rule.
+Why. The decided masks (_d1) let paint replace a piece of the boot. The first reader's fault, in his words: "solid bronze heel trim replaced by bare green floor: 10 px in [691,337,693,342), all in paint_fp". Another hand mended the masks once, as _d2, inside the box [683,300,739,354): 15 px went from the footprint into the body and 309 px from the footprint into no mask. A reader with no record on the still then read the changed px with a measure he proved first, and his bin is FAULT. His words (MEASURED by him on proved calls; his measure can call up to about 2.6% of dark floor gear, so a single px may be floor, and his main places are not single px):
+- "Part 1, gear still in paint_fp_d2 (paint would replace it): 106 px. The main places are [698,312,717,325) 52 px (the black ink line along the top of the toe), [707,340,720,347) 27 px (under the right of the sole) and [725,304,727,310) 7 px."
+- "Part 2, gear out of the footprint into no mask: 278 px in [688,312,732,346). This is the curled toe's bronze rim and its ink line (18 bronze, 203 near-black, 57 other), and body_matte_d2 does not hold it."
+- "Part 3, plainly old mark out of the footprint into no mask (paint would leave it): 20 px in [726,312,733,325)."
+His fault lies in [687,304,733,352), 404 px in 5 places. STATED by him, by eye: "At the bottom edge, y 343-346 and x 700-715, I cannot tell ink from contact shadow by eye." The 15 px that went into the body he reads as gear, all of them.
+MEASURED by root on the _d2 files: body_matte_d2 63,541 px; paint_fp_d2 33,162 px (paint_fp_d1 33,486 px); staying_cue_d2 6,548 px, the same bytes as _d1. Body and footprint share 0 px and footprint and cue 0 px; body and cue share 856 px, which is known and is not a fault of the mend. 0 px changed outside the box.
+
+DO
+1. Work inside the box [683,300,739,354) only. Nothing changes outside it, in any channel.
+2. Trace the curled toe of the boot (its bronze rim, its ink line, its sole) again inside the box, on the parent at native size. The reader's places tell you where to look; they are not a mask to copy. Then, px by px:
+ - body or gear goes into body_matte and out of paint_fp: what part 1 names in the footprint, and what part 2 names in no mask;
+ - plain old ground mark that is not body goes into paint_fp, if paint_fp_d1 held it: what part 3 names;
+ - a px you cannot tell (ink or contact shadow, gear or floor) goes into no mask: out of body_matte and out of paint_fp, and listed with its box.
+ No px leaves body_matte_d2. paint_fp_d3 holds no px that paint_fp_d1 did not hold.
+3. Save AT23-6_m3_t1_body_matte_d3.png and AT23-6_m3_t1_paint_fp_d3.png: binary, mode L, 1672x941. The staying cue stays _d2. Never write over a _d1 or _d2 file.
+4. Count, on the saved files decoded again: for each channel the px added and removed against _d2 and against _d1, with native half-open boxes; px changed outside the box (must be 0); px in paint_fp_d3 that paint_fp_d1 did not hold (must be 0); px that left body_matte_d2 (must be 0); px shared by paint_fp_d3 with body_matte_d3 and with staying_cue_d2 (0 each); px shared by body_matte_d3 and staying_cue_d2; the px inside the box that paint_fp_d1 held and that are now in no mask, with boxes, those you kept there apart from those you moved there.
+5. Prove the measure you trace with before it judges: one place it must pass and one it must fail, named.
+6. Say what became of each of the reader's three parts: px into the body, px into the footprint, px left in or moved to no mask.
+
+SEND BACK, one mail at priority high (attachments, each at most 3,400,000 B, at most 10 a message)
+- the two _d3 masks and their sha256;
+- a tsv with sizes, hashes, the counts of step 4 and the boxes;
+- one sheet at 600% over the box, _d2 beside _d3 over the parent (AT23-6_m3_t1_mend_600_d3.png);
+- a short record, "HBA-P24-7 AT23-6_m3_t1.md": the above, the proof of step 5, the clock before and after, and one line on what could not be done as written and what you did instead.
+A hand with no record on the still reads the changed px afterwards; you do not judge your own mend. This is the second mend at this place and root orders no third the same way: what cannot be told goes to no mask and from there to blind readers. No paint, no generator call, no Git, nothing addressed to Brandon or to another helper. Labels MEASURED / STATED / UNKNOWN; clock by TZ=America/Boise date; give your free disk when you answer.
+
+Attached (6 files; bytes and SHA-256):
+- PCD49-45-AT23-6_m3_t1-01.zip | 2,811,658 B | SHA-256 3de19c0a0feb0877fafadefa18652eb412c553923e54e7cf05fab0b5807d6b6c (the parent AT23-6_m3_t1.webp, 1672x941, 585,544 B; the earlier bare still beside it is not needed for a mask mend)
+- PCD49-45-AT23-6_m3_t1-02.zip | 588,749 B | SHA-256 b5d93eeef386684efe548e595005b138f0c0af1f55c5dc0b0c96cd45e836e375 (the three _d1 masks, and the witness AT23-6_m5_t1.webp)
+- AT23-6_m3_t1_body_matte_d2.png | 3,573 B | SHA-256 f587a12d23cfdc6aa0c7548d227416df0fe45c0fc1193e4d8601cf1af6425650
+- AT23-6_m3_t1_paint_fp_d2.png | 2,012 B | SHA-256 5548486a912748e5191de3a98046fd5fa73f892b643e769f46642637f8ea2dc2
+- AT23-6_m3_t1_staying_cue_d2.png | 3,815 B | SHA-256 b1c2c1c6a059196bca09065861aced7fe1511c4a129f087466b481c26321204d
+- Rouge lite Game - Round 6 AT23-6 m3 t1 Mend d1-d2 Changed Px 200pct - 874x782.png | 62,763 B | SHA-256 8e611d322051f59ead6edad43dd06367505dc3f254ddb2e3d8e20c34724f2a7b (the reader's sheet: the px the _d2 mend changed, over the parent at 200%)
+
+Due: by 5:45 AM MT, Wed Dec 2.
+
+[sent by root with message_agent to /root/horse_builder_a at priority high, with 6 attachments (/dev/shm/attach_hbap247/); clock after the send 5:01:55 AM MT, Wed Dec 2 2026; result: {"target":"/root/horse_builder_a","delivered":true}
+; 6080 characters]

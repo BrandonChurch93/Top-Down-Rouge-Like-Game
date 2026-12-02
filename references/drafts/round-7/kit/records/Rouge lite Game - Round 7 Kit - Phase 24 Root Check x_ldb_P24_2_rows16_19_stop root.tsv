@@ -1,0 +1,19 @@
+# root's own count by r6/tools/root_p24_checks14.py of the painter's stop masks of rows 16 and 19 (LDB-PAINT-6, LDB-PAINT-7) against the _h1 masks and the _h2 footprint; a mask is 'on' where its value is over 127; boxes native, half-open; clock read 4:36:24 AM MT, Wed Dec 2 2026
+row	still	what	a	b	c	d
+16	AT3-1_m1_t1	stop mask file	AT3-1_m1_t1_stop_mask_h2.png	387 B	54266eed4dfdb60a312042aea2d807bec75b6dc739b71d3c46056a88684c2977	1 1672x941
+16	AT3-1_m1_t1	stop mask px, box	24	[760,572,800,601)		
+16	AT3-1_m1_t1	of those: in body_matte_h1, restore_h1, paint_fp_h2, staying_cue_h1, paint_add_h1	24	24	0	0, 0
+16	AT3-1_m1_t1	of those: in no mask (not body, restore, footprint h2, cue, add)	0			
+16	AT3-1_m1_t1	whole: body_matte_h1, restore_h1, paint_fp_h2 px	154862	1839	140280	
+16	AT3-1_m1_t1	restore_h1 box; restore_h1 px inside body_matte_h1	[733,542,804,614)	1839		
+16	AT3-1_m1_t1	in the box [757,572,800,602): stop px, body_matte_h1, restore_h1, paint_fp_h2	24	760	708	530
+16	AT3-1_m1_t1	stop px outside the named boxes	0	none		
+19	AT3-1_m4_t1	stop mask file	AT3-1_m4_t1_stop_mask_h2.png	464 B	a35c5b9b496320638412b0de9acbef3df3cf140ccef06cab3a26670ec6614444	1 1671x941
+19	AT3-1_m4_t1	stop mask px, box	123	[811,537,852,577)		
+19	AT3-1_m4_t1	of those: in body_matte_h1, restore_h1, paint_fp_h2, staying_cue_h1, paint_add_h1	123	123	0	0, 0
+19	AT3-1_m4_t1	of those: in no mask (not body, restore, footprint h2, cue, add)	0			
+19	AT3-1_m4_t1	whole: body_matte_h1, restore_h1, paint_fp_h2 px	170656	844	137784	
+19	AT3-1_m4_t1	restore_h1 box; restore_h1 px inside body_matte_h1	[728,524,855,627)	844		
+19	AT3-1_m4_t1	in the box [811,537,852,577): stop px, body_matte_h1, restore_h1, paint_fp_h2	123	1017	481	623
+19	AT3-1_m4_t1	in the box [751,578,808,615): stop px, body_matte_h1, restore_h1, paint_fp_h2	0	1121	176	988
+19	AT3-1_m4_t1	stop px outside the named boxes	0	none		

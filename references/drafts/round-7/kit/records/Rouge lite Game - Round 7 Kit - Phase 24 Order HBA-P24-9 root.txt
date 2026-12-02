@@ -1,0 +1,30 @@
+HBA-P24-9 | root to horse_builder_a | Written 7:32:31 AM MT, Wed Dec 2 2026
+Receipt first: answer "HBA-P24-9 received" at priority high.
+
+Round 6 (Phase 24, the removal of the old ground marks), not kit work. ONE JOB, by code, read-only: runs of your own frozen a2 path of HBA-P24-8 on the same bare still, each with one small insert laid in memory. No paint, no mask change, no generator, no Git. The picks are root's working picks, not approvals; nothing here is Brandon's rule.
+Why: your HBA-P24-8 reads line 4 a2 as not judged on AT3-1_m1_t1_bare_h3_t1 (row 16 of the Phase 24 path table), in your words: "The definition 07 sensitivity proof has not been made, as the order says." Definition 07 says: "If that proof is unavailable or the known pale quarter-strength 3 px line is missed, an unproved zero is not a pass." A first part of that proof has now been built by another hand, by code. It tests the method, not you, and it moves no bin by itself: root rules on what it settles.
+What you hold already; bind each by bytes and sha256 before you start: the bare still AT3-1_m1_t1_bare_h3_t1.webp (2,349,814 B, SHA-256 06865c3076b8df5d55c295fb4c7321f5086c2bdaf6f526edde4dede9d8f7d992) and your runner hba_p24_8_run.py as it reached root (31,538 B, SHA-256 9ab134885a8dac4a858c3b54d02933cd1be220932e3c994288b4225d9389c16c), with the parent, the witness m9 and the masks of that order. If one of them is no longer on your disk, or differs, say so first and rebuild nothing from memory: root sends it again.
+What is attached: three RGB inserts of 96x48 px under neutral names. Root does not tell you what each holds, and you do not need it: all three are run the same way.
+
+DO
+1. Freeze first. Before any run, write down the a2 path as HBA-P24-8 ran it: the registration, the Lab conversion, Gaussian sigma 2.5, r = Delta a* minus 0.5 times max(Delta b*,0), strictly greater than 5, the unbuffered and the buffered support, the guards, the six variants, and the sha256 of the runner. None of it changes in this job: no new threshold, no lightness term, no moved guard, no other support. A wrapper that lays an insert and loops the runs is a new file; the runner's bytes stay as they are.
+2. Replay first, with no insert: run the a2 path on the bare still as it is, the same way. Its native totals must equal your HBA-P24-8 figures (buffered 0 of 134,912; unbuffered 25 of 139,284). If they do not, stop there and send the difference; the inserts are then not run.
+3. Say how many px of the half-open native box [872,550,968,598) lie in your unbuffered support and how many in your buffered support, and which of your exclusions (body, cue, witness guard, the held window, unsupported floor) take px of the box out.
+4. For each insert: start from the same decoded bare still, in a copy in memory; paste the insert with its upper left corner at (872,550), so that it fills the box; run the unchanged a2 path on the full frame, not on a crop. Write no planted still to disk.
+5. Report for each insert, and for the replay of step 2, unbuffered and buffered apart: the total; the hits inside the box, as half-open row runs (y, x0, x1) or as a 1-bit PNG of the box; the hits outside the box; and the same for each of the six variants (four cardinal 1 px shifts, 1100 px round-trip Lanczos and bicubic), saying which image you moved, whether guards and support were kept or computed again, and the largest movement from native.
+6. Do not judge. Do not say which insert is found or missed, and draw no conclusion for a2 or for the still: give the counts and the places.
+
+SEND BACK, one mail at priority high (attachments, each at most 3,400,000 B, at most 10 a message)
+- "HBA-P24-9 A2-RUN.tsv": one row for an insert, a scope and a variant, with the counts of step 5, and the rows of steps 2 and 3;
+- the row runs or the 1-bit maps of step 5;
+- your wrapper with its sha256, and the sha256 of the runner before and after;
+- "HBA-P24-9 A2-RUN.md": the freeze of step 1, the clock before and after, and one line on what could not be done as written and what you did instead.
+Labels MEASURED / STATED / UNKNOWN; clock by TZ=America/Boise date; give your free disk when you answer; no Git; nothing addressed to Brandon or to another helper, and no word of this job to any other hand.
+
+Attached (3 files; bytes and SHA-256):
+- A2-NQ.png | 8,627 B | SHA-256 3af513dc9eea58ddfa94ee2b1731ab926980e35edb4177d6cc3304cef3ccf579
+- A2-MX.png | 8,508 B | SHA-256 a16ceb1ca646a13d9e50dda11c4687d791d6006823036e7c35a6da9f2aae9df0
+- A2-LV.png | 8,542 B | SHA-256 c7c517c4b769cd71962d2fa5ecdbd6d540632b5e1d4dfab95fdc3b8ca61120e5
+
+Due: 8:20 AM MT, Wed Dec 2. One mail to root at priority high.
+[sent by root with message_agent to /root/horse_builder_a at priority high, with 3 attachments (/dev/shm/attach_hbap249/); clock after the send 7:32:32 AM MT, Wed Dec 2 2026; result: {"target":"/root/horse_builder_a","delivered":true}; 4669 characters]

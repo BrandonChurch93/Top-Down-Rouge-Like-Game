@@ -1,0 +1,24 @@
+# root's own count by r6/tools/root_row19_h4_17.py: the second mend (_h4, horse_builder_b, HBB-P24-5) of AT3-1_m4_t1 (row 19) against _h3; the two boxes are [811,533,856,577) and [751,578,808,615); a mask is on where its value is over 127; px as (x,y), native; clock read 5:28:41 AM MT, Wed Dec 2 2026
+measure	value	px or note
+body_matte_h4: px, file	170473	4754 B, sha256 35eacfd4e49ba58a76e9c5bbe24e9a3776ca32c27e483512b0dac98ac07340d6
+body_matte_h4 against _h3: added	5	(761,609); (769,604); (775,600); (812,574); (813,573)
+body_matte_h4 against _h3: removed	4	(850,536); (851,536); (852,535); (852,536)
+body_matte_h4 against _h3: px changed outside the two boxes	0	
+restore_h4: px, file	661	2043 B, sha256 471a1b478e49ba8b0a41caa3b94b7c3129988d0ad1b3f6ad7bbea1e07e381cd4
+restore_h4 against _h3: added	5	(761,609); (769,604); (775,600); (812,574); (813,573)
+restore_h4 against _h3: removed	4	(850,536); (851,536); (852,535); (852,536)
+restore_h4 against _h3: px changed outside the two boxes	0	
+paint_fp_h4: px, file	137911	3631 B, sha256 6fb5bbb39661845230c02151078ee4c5e709d8bc49364cb8652c41dc22e4f52a
+paint_fp_h4 against _h3: added	2	(851,536); (852,536)
+paint_fp_h4 against _h3: removed	0	none
+paint_fp_h4 against _h3: px changed outside the two boxes	0	
+paint_fp_h4 with body_matte_h4, with restore_h4: shared px	0, 0	
+restore_h4 px outside body_matte_h4	0	
+paint_fp_h4 with staying_cue_h1: shared px	not counted	no staying_cue_h1 file found in the two inbox folders root looked in
+px in paint_fp_h4 that paint_fp_h3 did not hold (a painter repaints exactly these)	2	(851,536); (852,536)
+px in neither body_matte nor paint_fp: in _h3 and not in _h4 (went into a mask)	5	(761,609); (769,604); (775,600); (812,574); (813,573)
+px in neither body_matte nor paint_fp: in _h4 and not in _h3 (left every mask)	2	(850,536); (852,535)
+the two fault px, where each lies in _h4	2	(813,573) body_matte and restore; (775,600) body_matte and restore
+the five ink ties, where each lies in _h4	5	(812,574) body_matte and restore; (777,599) no mask; (769,604) body_matte and restore; (766,606) no mask; (761,609) body_matte and restore
+the cone tie, where each lies in _h4	1	(849,537) no mask
+the painter's four, where each lies in _h4	4	(850,536) no mask; (851,536) paint_fp; (852,536) paint_fp; (852,535) no mask

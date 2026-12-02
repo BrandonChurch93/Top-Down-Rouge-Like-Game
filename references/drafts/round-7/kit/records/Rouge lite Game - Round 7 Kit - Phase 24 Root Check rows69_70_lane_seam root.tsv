@@ -1,0 +1,18 @@
+69	AT5-2_m7_t2	parent bytes	587586	sha256	a14d69816502c2e390e9a023a85353ff5c407f0aa8a1f7a4a8ff56b199568068	size	1671x941
+69	AT5-2_m7_t2	masks px	body	99919	old mark	46892	footprint	53779	unresolved	5233	cue	0
+69	AT5-2_m7_t2	detector on the three clean boxes in no mask	px	226975	hits	0	pink	0	white tint	0	white stroke	0	box of hits	None
+69	AT5-2_m7_t2	detector inside the old mark	px	46892	hits	43259	pink	41331	white tint	2161	white stroke	2792
+69	AT5-2_m7_t2	STOP read: hits in no mask within 12 px of the footprint	px	14	box	(683, 594, 689, 613)	clusters (8-connected)	3	old mark among them	0
+69	AT5-2_m7_t2	cluster	1	px	9	box	(688, 594, 689, 603)	distance to the footprint	1.00..2.00	first px (x,y) RGB	(688, 594)	(110, 20, 30)
+69	AT5-2_m7_t2	cluster	2	px	4	box	(685, 604, 689, 608)	distance to the footprint	1.00..1.00	first px (x,y) RGB	(688, 604)	(84, 11, 29)
+69	AT5-2_m7_t2	cluster	3	px	1	box	(683, 612, 684, 613)	distance to the footprint	1.00..1.00	first px (x,y) RGB	(683, 612)	(73, 15, 20)
+69	AT5-2_m7_t2	not a stop: hits in unresolved within 12 px	px	75	box	(666, 522, 825, 603)
+69	AT5-2_m7_t2	not a stop: hits in body within 12 px	px	5	box	(683, 550, 699, 612)
+69	AT5-2_m7_t2	no-mask px within 2 px of a hit and within 12 px of the footprint	px	25	box	(683, 592, 689, 615)	of them hits	14
+70	AT5-2_m8_t2	parent bytes	565780	sha256	391297cf904d55d7e5ac45a74c2186c7066c0d7c72c802264583328d1c7cfaa3	size	1671x941
+70	AT5-2_m8_t2	masks px	body	110256	old mark	53345	footprint	61010	unresolved	4898	cue	0
+70	AT5-2_m8_t2	detector on the three clean boxes in no mask	px	227034	hits	0	pink	0	white tint	0	white stroke	0	box of hits	None
+70	AT5-2_m8_t2	detector inside the old mark	px	53345	hits	50874	pink	49161	white tint	4068	white stroke	4278
+70	AT5-2_m8_t2	STOP read: hits in no mask within 12 px of the footprint	px	0	box	None	clusters (8-connected)	0	old mark among them	0
+70	AT5-2_m8_t2	not a stop: hits in unresolved within 12 px	px	159	box	(639, 519, 756, 603)
+70	AT5-2_m8_t2	not a stop: hits in body within 12 px	px	0	box	None

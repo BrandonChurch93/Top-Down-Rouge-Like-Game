@@ -1,0 +1,45 @@
+[mail from /root/look_developer_a to /root, priority high; its stamp: "Message sent: Wednesday, December 02, 2026, 5:34 AM MST" (the reminder that came with it); saved by root, clock read 5:35:21 AM MT, Wed Dec 2 2026; where the mail reads "&gt;" it is the greater-than sign as the mail reached root]
+LDA-P24-6 UI86-2_m6_t2 (row 50) bare still done, 05:34:37 MT. I do not judge this picture; a count is not an approval, and only Brandon approves a look. stamp.py has never been run, and I did not run it.
+
+Still: UI86-2_m6_t2_bare_r1_t1.webp, 1448x1086, lossless, 1,988,662 B, sha256 88efe06f360fe51c3c89134c711d81b439882d1dd924f7e6bcaf8f828b4d47e9.
+
+Step 1 (MEASURED): all of your mask figures and shared px match. My own counts near the footprint are in the record. For example, body within 1 px of the footprint is 72 px in 4 parts at [947,320,993,362), and unresolved within 1 px is 30 px in 4 parts at [952,327,983,370).
+
+Generator: 1 call, 0 failed, 1 take kept. The call used nano_banana_pro with the parent alone, at 4:3, the shape nearest the parent's 1.333. Take UI86-2_m6_t2_gen_t1.png is 2400x1792, 6,594,338 B, sha256 e452e67fce69d0da7fa8185f62581a045bb266c8be3a807b7a1c283d5f597e62. It lies at /dev/shm/lda/P24-6/takes/, which is memory and is lost on restart. It is not attached because it is over 3.4 MB.
+
+Step 3 registration (MEASURED): 87 of 106 SIFT matches are inliers. Scale is sx 1.65723 and sy 1.65759; dx is +0.437 and dy -3.841 in take px. Residual RMS is 0.511 parent px, and the 8 matches near the window give an RMS of 0.724 take px. The window lies whole in the take. Phase checks beside the window are all within 0.65 px. The take registers and is used.
+
+Step 5 counts on the saved file, decoded again, against the parent (MEASURED):
+- changed outside the footprint: 0
+- changed in body: 0
+- changed in unresolved: 0
+- changed inside the footprint: 13,336 of 13,336
+
+Step 6 lane rule v2, LANE = (R-G&gt;=20) AND (B-G&gt;=0) AND (R&gt;=40). I added R&gt;=40 because the UI86-1 rule failed its must-pass on the UI86-4 parent at 1 px, (588,622) RGB(20,0,0). v1 is kept beside it. Proof on this parent:
+- must-fail, inside old_mark_r1: 6,810 of 9,033 px hit.
+- must-pass, clean floor [747,180,1438,513): 0 hits.
+- must-pass, clean floor [100,786,700,1036): 0 hits.
+
+Chevron-core look: white means min&gt;=200, read at the parent's chevron px, dilated by 1 (717 px). Proof:
+- must-fail, at those px on the parent: 383 white.
+- must-pass, the same shape moved 60 px down: 0 white.
+
+On the new still:
+- inside the footprint: lane 0, cores 0, any white 0, so no fault.
+- no-mask px within 12 px: 0, so no STOP.
+- body and unresolved inside the window: lane 0 each.
+
+Step 7 (seen, a report only): no pink, chevron or white line is left. There is no new thing, and the gold tuft is unchanged. The fill is softer than the floor around it, with texture 3.74 inside against 5.36 on the ring, a ratio of 0.697.
+
+Tone steps across each side, inner 3 px against outer 3 px, mean L:
+- left end: -20.9, a dark shadow painted under the chest, leg and paw where the lane's tail ran.
+- right tip: +5.0.
+- top: -1.2.
+- bottom: +1.4.
+
+By eye no hard seam line shows.
+
+What did not work as written: the take came back 2400x1792, so I registered it with a scale and resampled it. The lane rule also needed the v2 fix above.
+
+Disk: 1,310,355,456 B free on /, about 10 MB over the line; /dev/shm has 4,001,718,272 B free. UI86-4 is next. No Git. Nothing went to Brandon or any seat.
+[attachments (4), as they reached root under /home/user/.perplexity/attachments/b8e7b9f711f6478b92cca70a48000d45/: UI86-2_m6_t2_bare_r1_t1.webp; UI86-2_m6_t2_qa_200_r1.jpg; LDA-P24-6 UI86-2_m6_t2.txt; SHA256SUMS_UI86-2]

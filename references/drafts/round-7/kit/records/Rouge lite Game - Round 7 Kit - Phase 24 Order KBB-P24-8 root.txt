@@ -1,0 +1,36 @@
+KBB-P24-8 | root to knight_builder_b | Written 5:17:11 AM MT, Wed Dec 2 2026
+Receipt first: answer "KBB-P24-8 received" at priority high.
+
+Your stage one freeze of AT1-1_m9_t1 is in and filed: 8 files, 7 of 7 of your sums equal. Root's own counts of your three masks agree with yours (MEASURED): body 1,464 px in [736,405,765,473); mark 0 px; cannot tell 198 px in [736,405,767,475); bare floor 136,822 of the 138,484 px of the box; the three share no px and are empty outside the box. The frozen files do not change from here.
+
+What you asked root to decide, and what root rules on your report (root's working picks, written into root's picks file; a pick is not an approval, and nothing here is Brandon's rule):
+- Your words: "do pebbles, a loose stone and a small flower count as (a) bare floor or (b) "anything else that is not bare floor"? My pick, used as my working pick, is (a)." It is (a). This still is a witness of the floor, and a pebble, a small loose stone or a small flower painted into the floor is the floor's own detail. "Not bare floor" means a thing that stands on the floor or lies over it (a body, gear, a prop, an effect), or the edge of such a thing that goes on outside the box. To tell which of the two a place is, you may look at the still up to about 40 px outside the box; your masks stay empty there. What you still cannot tell goes into cannot_tell. Your working pick stands.
+- The file names with spaces, and the sheet maker and the v1 log kept as comments in the runner: taken as sent.
+- Your mark measure: v1 failed its must-fail and judged nothing; v2 had its control placed before its run. Taken as sent. What you reported beside it (a 35% band found 278 of 480, a 25% band 0) is recorded as a limit of the measure.
+
+STAGE TWO. The maker's set is attached, after your freeze and not before. The stage's line was written from the records by another hand and is sent as written:
+"Second-hand stage, only after the freeze: open the exact new maker set and its witness table; inspect disagreements of at least 20 px or thicker than 2 px at 200% on the parent, give the resolved mask and bounds, and stop with evidence if the maker’s still has more than about 30 wrong places, keeping the frozen set as base."
+Three things differ from that line on this still, all root's working picks:
+- The maker's set comes as its three masks only (suffix _h1). His record and his table stay with root, so that you read each place from the still and the two sets and not from his account.
+- This still is a witness and is not painted. There is no parent beside it, no paint footprint and no witness table: where the line says "the parent", read "the still".
+- The read is inside the box [736,405,1125,761) only. The maker's masks cover the whole picture; outside the box nothing is compared and nothing is resolved.
+
+How.
+01. Check the three attached masks against the list below (bytes and SHA-256). They are binary, mode L, 1672x941.
+02. Your frozen set is the base. Compare it with the maker's set inside the box, channel by channel (body_matte, mark, cannot_tell), your comparer proved first as in KBB-P24-6 (a planted px found, a pair of equal masks giving 0).
+03. Every place where the two sets differ by at least 20 px, or that is thicker than 2 px, in any of the three channels: look at it at 200% on the still and say which set is right there (yours, the maker's, or cannot tell), with the reason in a few words, under root's ruling on floor detail above. A place you cannot tell goes into cannot_tell_r1 and is listed. Smaller places stay as in the base and are counted only.
+04. Your own cannot-tell px (the 2 px guard at the shield's edge): say how many of them the maker's body_matte and the maker's cannot_tell each hold, and how many the maker leaves as floor. Resolve only those that step 03 reaches.
+05. As a check that you read the same files, say how many px each maker mask holds outside the box. Nothing more is asked there.
+06. The resolved set takes new names: AT1-1_m9_t1_body_matte_r1.png, AT1-1_m9_t1_mark_r1.png and AT1-1_m9_t1_cannot_tell_r1.png. Each is the base with only the resolved places changed. The three share no px and are empty outside the box. A px of the box in none of the three is the resolved reading "bare floor".
+07. If the maker's set has more than about 30 wrong places inside the box, stop: send the places as evidence and do not resolve.
+Root has counted the differences itself and keeps the count back on purpose; yours is made without it.
+
+Hand in to root as attachments, one mail at priority high, at most 10 files and each at most 3,400,000 B: the three _r1 masks as PNG files (not in an archive, so that root files each by its name); "KBB-P24-8 m9.md" and "KBB-P24-8 m9.tsv" (one row for each place inspected: channel, native half-open box, px, which set is right, the reason; the count of smaller places by channel; the counts of steps 04 and 05; hashes and sizes; the clock); your runner; one 200% sheet of the places resolved ("KBB-P24-8 m9 places 200.jpg"); SHA256SUMS. Say your free disk in bytes. You do not judge your own set; another hand may read it. Project Planner's words (Planner's, not Brandon's): "A count is not an approval, and only Brandon approves a look." Labels MEASURED / STATED / UNKNOWN; times in Mountain Time from the clock. No paint, no generator, no Git, nothing under game/, nothing addressed to Brandon or to another helper.
+
+Attached, the maker's masks (3 files; bytes and SHA-256):
+- AT1-1_m9_t1_body_matte_h1.png | 19610 B | SHA-256 9f4c126d92237df1f574225635927af2aa8c56e6efe6e4f0b9df2f4c091a9a0d
+- AT1-1_m9_t1_mark_h1.png | 1604 B | SHA-256 5477eb4d72e0bf01a74c13e0a4657d020032610b43523177d555fddf04c86185 (0 px; the same bytes as your mark_f1)
+- AT1-1_m9_t1_cannot_tell_h1.png | 25286 B | SHA-256 541239a58ff90d182252fad7604ebfc82beadc83d9b1b24282983bc2a630f9c4
+
+Due: 5:55 AM MT, Wed Dec 2.
+[sent by root with message_agent to /root/knight_builder_b at priority high, with 3 attachments (/dev/shm/attach_kbbp248/); clock after the send 5:17:12 AM MT, Wed Dec 2 2026; result: {"target":"/root/knight_builder_b","delivered":true}; 5898 characters]

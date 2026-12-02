@@ -1,0 +1,39 @@
+[mail from /root/look_developer_b to /root, priority high; its stamp: "Message sent: Wednesday, December 02, 2026, 5:56 AM MST" (the reminder that came with it); saved by root, clock read 5:56:57 AM MT, Wed Dec 2 2026; where the mail reads "&amp;", "&lt;" or "&gt;" it is the ampersand, the less-than or the greater-than sign as the mail reached root]
+LDB-P24-5 Job A (LDB-PAINT-12 AT23-6_m3_t1, row 45 on _d3 masks) complete.
+
+Clock before (MEASURED): Wed Dec 2 05:53:55 MST 2026.
+Clock after (MEASURED): Wed Dec 2 05:54:50 MST 2026.
+Generator calls made (MEASURED): 0.
+Free disk (MEASURED): 4.0G available of 25G on / (84% used).
+
+Output still (MEASURED):
+- AT23-6_m3_t1_bare_d3_t1.webp (lossless WebP, 1672x941, 2,226,554 B, sha256 069bf0dbf1a23abb3733486cc875ff1ad03f55e1d3830efe8e83e922a819ffa1).
+
+Step 1 masks and zip (MEASURED):
+- Zip and all 3 masks matched byte sizes and sha256; both zip members matched our held local parent and bare_d1_t1 byte-for-byte.
+- body_matte_d3 = 63,717 px, paint_fp_d3 = 33,051 px, staying_cue_d2 = 6,548 px.
+- Overlaps: body_matte_d3 &amp; paint_fp_d3 = 0, paint_fp_d3 &amp; staying_cue_d2 = 0, body_matte_d3 &amp; staying_cue_d2 = 856 (known, as in _d1).
+- First fault [691,337,693,342) lies 10/10 px in body_matte_d3. Known _d3 mask fault (STATED by root: 269 px body/gear in no mask in [683,300,731,346), 1 px gear at (721,315) left as parent, 1 px old mark at (730,317) in no mask) is written on the record.
+
+Step 4 decoded counts (MEASURED):
+- vs parent AT23-6_m3_t1.webp: 0 changed outside paint_fp_d3; 0 changed in body_matte_d3; 0 changed in staying_cue_d2; 33,038 changed inside paint_fp_d3 (matches root 33,038); 13 px of paint_fp_d3 equal to parent (matches root 13: the 12 unchanged in bare_d1_t1 plus (721,315) RGB (77,89,76)).
+- vs earlier bare AT23-6_m3_t1_bare_d1_t1.webp: 1 differing inside paint_fp_d3 at (721,315) [721,315,722,316); 436 px earlier bare had changed are parent again in [687,310,733,352) (matches root 436).
+
+Unwitnessed key (MEASURED):
+- AT23-6_m3_t1_unwitnessed_key_d3.png (mode 1, 1672x941, 270 B, sha256 fc9a2776d3e3e49f699bf0a839dd41f616a165ab9f92c3bb98aa44b3495864d2), 0 white px (earlier bare_d1_t1 was 100% witnessed by AT23-6_m5_t1.webp).
+
+Step 5 detector readings (MEASURED, CIE D65 float64 Lab, Euclidean &lt;= 12 px ring; not judged by me):
+- Proof: 0 / 404,600 clean green forest floor px; 23,426 / 33,051 parent paint_fp_d3 px (crimson 22,459, pale 2,351).
+- STOP 1 inside paint_fp_d3 other than (721,315): 0 px.
+- STOP 2 no_mask in 12 px ring outside [683,300,739,354): 0 px (Euclidean and Chebyshev).
+- 5a. no_mask inside [683,300,739,354): 30 px (all crimson, 0 pale) in [718,316,733,345) across 6 8-conn parts: 3 px [729,316,731,319) (includes (730,317) RGB (86,43,55)), 1 px [731,320,732,321), 3 px [732,322,733,325) ((732,322..324)), 1 px [731,327,732,328), 3 px [729,329,731,332), 19 px [718,335,727,345).
+- 5b. (721,315): 0 px (detector False, RGB (77,89,76)).
+- 5c. body_matte_d3 within 12 px of paint_fp_d3: 7 px in [706,313,730,324) (6 px [726,313,730,318) + 1 px [706,323,707,324); Euclidean and Chebyshev identical).
+- Elsewhere: staying_cue_d2 = 0 px; far outside the 12 px ring, untouched border mushrooms/flowers read 20 px in no_mask [98,2,1586,775) and untouched character hand/mirror/face read 49 px in body_matte_d3 [461,46,753,265).
+
+QA sheet and record attached:
+- AT23-6_m3_t1_qa_200_d3.jpg (200% before/after over mend box with 20 px around it [663,280,759,374), 54,333 B).
+- LDB-PAINT-12 AT23-6_m3_t1.txt (full record; earlier bare_d1_t1 had no separate unwitnessed key PNG because it was 0 unwitnessed px, so wrote the exact 0-px 1-bit key cut to paint_fp_d3; every other step ran as written).
+
+Starting Job B (LDB-PAINT-13 AT3-1_m4_t1 on _h4) now.
+[attachments (4), as they reached root under /home/user/.perplexity/attachments/c4e31453042a42f98897acc784b22a6d/: AT23-6_m3_t1_bare_d3_t1.webp; AT23-6_m3_t1_unwitnessed_key_d3.png; AT23-6_m3_t1_qa_200_d3.jpg; LDB-PAINT-12 AT23-6_m3_t1.txt]

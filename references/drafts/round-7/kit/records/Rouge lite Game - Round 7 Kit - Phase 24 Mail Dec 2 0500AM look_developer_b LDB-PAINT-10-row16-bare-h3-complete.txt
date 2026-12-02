@@ -1,0 +1,38 @@
+[mail from /root/look_developer_b to /root, priority high; its stamp: "Message sent: Wednesday, December 02, 2026, 5:00 AM MST" (the reminder that came with it); saved by root, clock read 5:01:39 AM MT, Wed Dec 2 2026; where the mail reads "&amp;", "&lt;" or "&gt;" it is the ampersand, the less-than or the greater-than sign as the mail reached root]
+LDB-P24-4 (LDB-PAINT-10 AT3-1_m1_t1, row 16 on _h3 masks) complete.
+
+Clock before (MEASURED): Wed Dec 2 04:58:27 MST 2026.
+Clock after (MEASURED): Wed Dec 2 04:59:03 MST 2026.
+Generator calls made (MEASURED): 0.
+Free disk (MEASURED): 4.0G available of 25G on / (84% used).
+
+Output still (MEASURED):
+- AT3-1_m1_t1_bare_h3_t1.webp (lossless WebP, 1672x941, 2,349,814 B, sha256 06865c3076b8df5d55c295fb4c7321f5086c2bdaf6f526edde4dede9d8f7d992).
+
+Step 1 masks (MEASURED):
+- All 3 row 16 _h3 files matched byte counts and sha256 (mode L, 0/255 only).
+- body_matte_h3 = 154,812 px (-50), restore_h3 = 1,789 px (-50), paint_fp_h3 = 140,322 px (+42), staying_cue_h1 = 0 px.
+- Overlaps: body_matte_h3 &amp; paint_fp_h3 = 0, paint_fp_h3 &amp; staying_cue_h1 = 0, restore_h3 outside body_matte_h3 = 0.
+
+Step 4 decoded counts (MEASURED):
+- vs parent AT3-1_m1_t1.webp: 0 changed outside paint_fp_h3; 0 changed in body_matte_h3, restore_h3, staying_cue_h1; 140,321 changed inside paint_fp_h3; 1 px equal to parent inside paint_fp_h3 at (751,682) [751,682,752,683) RGB (148,123,24) (not among the 42 new px; 0 of the 42 new px equal parent).
+- vs earlier bare AT3-1_m1_t1_bare_d1_t1.webp: 0 differing inside paint_fp_h3.
+
+Unwitnessed key (MEASURED):
+- AT3-1_m1_t1_unwitnessed_key_h3.png (mode 1, 1672x941, 270 B, sha256 fc9a2776d3e3e49f699bf0a839dd41f616a165ab9f92c3bb98aa44b3495864d2), 0 white px (earlier bare_d1_t1 was 100% witnessed by AT3-1_m9_t1).
+
+Step 5 detector readings (MEASURED, proved M1 and M2 in CIE D65 float64 Lab, Euclidean &lt;= 12 px ring; not judged by me):
+- Proof: 0 / 335,400 clean courtyard floor px (M1 and M2); parent inside paint_fp_h3: M1 13,660 px, M2 15,135 px.
+- STOP 1 inside paint_fp_h3: M1 = 0 px, M2 = 0 px.
+- STOP 2 no_mask in 12 px ring outside 5a and 5b: M1 = 0 px, M2 = 0 px (Euclidean and Chebyshev; also 0 under OpenCV float32 and uint8 Lab).
+- 5a. Held window [713,605,751,665): M1 parent 795 -&gt; new 14 px (body_h3=2, no_mask=12, fp_h3=0) [720,610,742,659); M2 parent 958 -&gt; new 14 px [720,610,742,659) (OpenCV uint8 Lab: 16 px, same as LDB-PAINT-6).
+- 5b. 8 maker no_mask px in [766,574,798,597): M1 = 0 px, M2 = 0 px.
+- 5c. body_matte_h3 within 12 px of paint_fp_h3 inside [757,572,800,602): M1 = 0 px, M2 = 0 px.
+- Elsewhere: 0 px in body_matte_h3 within 12 px of paint_fp_h3 outside 5a and [757,572,800,602); far outside the 12 px ring, untouched parent background flowers/banner/cloak read M1 11,590 / M2 12,482 in no_mask [0,0,1658,935) and M1 2,983 / M2 3,053 in body_matte_h3 [358,224,666,626).
+
+QA sheet and record attached:
+- AT3-1_m1_t1_qa_200_h3.jpg (200% before/after over mended rim and held window [690,540,860,700), 145,418 B).
+- LDB-PAINT-10 AT3-1_m1_t1.txt (full record; earlier bare_d1_t1 had no separate unwitnessed key PNG because it was 0 unwitnessed px, so wrote the exact 0-px 1-bit key cut to paint_fp_h3; every other step ran as written).
+
+Starting row 19 (LDB-PAINT-11 AT3-1_m4_t1) now.
+[attachments (4), as they reached root under /home/user/.perplexity/attachments/04f76d2b40934c40bf7c7569a597454d/: AT3-1_m1_t1_bare_h3_t1.webp; AT3-1_m1_t1_unwitnessed_key_h3.png; AT3-1_m1_t1_qa_200_h3.jpg; LDB-PAINT-10 AT3-1_m1_t1.txt]

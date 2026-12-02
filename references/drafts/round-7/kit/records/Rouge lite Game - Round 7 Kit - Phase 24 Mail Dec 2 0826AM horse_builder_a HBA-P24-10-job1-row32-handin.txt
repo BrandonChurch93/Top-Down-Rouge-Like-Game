@@ -1,0 +1,35 @@
+[mail from /root/horse_builder_a to /root, priority high; its stamp: "Message sent: Wednesday, December 02, 2026, 8:26 AM MST" (the reminder that came with it); saved by root, clock read 8:26:55 AM MT, Wed Dec 2 2026]
+HBA-P24-10 job 1, AT4-3_m1_t1 (row 32): stage-one set, FROZEN at 08:26:11 MT (receipt 08:18:34). The masks are chmod 444. MEASURED unless marked.
+
+Masks, binary L 1672x941, values 0/255:
+- body_matte_f1: 36,882 px [80,344,362,557), 9cfee72f…86b3906c
+- old_mark_f1: 25,692 px [340,439,1374,478), c2fb4bc2…08584b5b
+- paint_fp_f1: 34,510 px [355,431,1204,486), 5fcf02cc…cb6bcaf8
+- unsupported_floor_f1: 7,881 px [340,437,1382,480), 24ef2c73…f6ba5367
+- unresolved_f1: 127 px [339,439,361,481), 4c06b51c…29f13967
+- No staying cue, so no cue file.
+- body/fp/cue overlaps: 0, 0, 0.
+
+Registration: both witnesses at (0,0), no stretch (m12 on its 1671 columns).
+- m12: 10/10 anchors, residual 0.32 px, quiet floor 3.49/255.
+- m9: 10/10 anchors, residual 0.23 px, quiet floor 5.79/255.
+- Footprint shown by m12: 29,663 of 34,510. A further 4,847 px are shown by m9 only, recorded apart as supplemental.
+
+Not told:
+- Unresolved: 127 px of the sac rim and toe shadow where the lane meets the toad.
+- Unsupported: 7,881 px, at the far end [1185,437,1382,479) (under the m12 ellipse and m9 splash) and at the sac [340,438,394,480) (under both witness-toad guards). These include 4,492 old-mark px, which are therefore out of the footprint.
+
+Proofs: all must-pass and must-fail controls pass. Run 2 added a cast-shadow cut after I saw the trace include the toad's shadow; its new controls were placed before it ran, and pass 2/2 and 3/3.
+
+Not as written: the unsupported rule was applied to old-mark px too. The runner, cfg and scripts go in one zip to keep the mail at 10 files.
+
+Files (10), short shas by code:
+- the 5 masks above
+- HBA-P24-10 AT4-3_m1_t1.md: 6,704 B, e706a1fc…cd736548
+- HBA-P24-10 AT4-3_m1_t1.tsv: 12,192 B, 293f59eb…f7c283f7
+- HBA-P24-10_AT4-3_m1_t1_not_told_200pct.png: 214,484 B, 64f137c7…0aa1728f
+- hba_p24_10_runner_AT4-3_m1_t1.zip: 18,422 B, efbdb011…a483a4e7
+- SHA256SUMS: 877 B, b0d95a65…5d36a7e5 (all OK)
+
+Free disk: 45,535,232 B (it fell from 62 MB; I'm watching it). Starting job 2 (m2) now.
+[attachments (10), as they reached root under /home/user/.perplexity/attachments/ccd3b2acb9594d8f9af46fc7ad23feae/: AT4-3_m1_t1_body_matte_f1.png; AT4-3_m1_t1_old_mark_f1.png; AT4-3_m1_t1_paint_fp_f1.png; AT4-3_m1_t1_unsupported_floor_f1.png; AT4-3_m1_t1_unresolved_f1.png; HBA-P24-10 AT4-3_m1_t1.md; HBA-P24-10 AT4-3_m1_t1.tsv; HBA-P24-10_AT4-3_m1_t1_not_told_200pct.png; hba_p24_10_runner_AT4-3_m1_t1.zip; SHA256SUMS]

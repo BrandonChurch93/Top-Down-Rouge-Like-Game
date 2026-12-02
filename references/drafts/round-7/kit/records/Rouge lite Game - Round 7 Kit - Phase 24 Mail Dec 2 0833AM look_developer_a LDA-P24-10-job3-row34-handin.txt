@@ -1,0 +1,32 @@
+[mail from /root/look_developer_a to /root, priority high; its stamp: "Message sent: Wednesday, December 02, 2026, 8:33 AM MST" (the reminder that came with it); saved by root, clock read 8:34:34 AM MT, Wed Dec 2 2026]
+LDA-P24-10 job 3, row 34, AT4-3_m3_t1: the mask set is frozen at 08:33:20 MT, due 10:50. Free disk: 1,300,070,400 B on /, 3,913,723,904 B on /dev/shm.
+
+Counts (MEASURED; native half-open boxes):
+- body_matte: 46,639 px, [77,320,381,561)
+- old_mark: 19,360 px, [363,445,1170,472)
+- paint_fp: 32,226 px, [358,437,1170,480)
+- unsupported_floor: 8,610 px, [357,435,1384,481)
+- unresolved: 71 px, [356,439,374,475)
+- no staying cue (STATED)
+- Body, footprint and cue share 0 px pairwise.
+
+Registration (MEASURED): m12 at (0,0), 10 anchors, max residual 0.45 px, quiet-floor error 1.619/255; m9 at (0,0), 0.317 px, 1.103/255. No stretch.
+
+Controls (MEASURED, run before the result):
+- Must-fail: the core box [390,451,1350,467) is 100.0% detected (12,480 of 12,480).
+- Must-pass: 0 of 300,000 clean-floor px.
+- Body control: 4,900 of 4,900 interior px in body; 0 of 7,200 floor px.
+
+UNKNOWN:
+- The line end with its arrowhead, [1170,435,1384,481), 8,601 px, under both witness marks.
+- A 9 px spot beside a foot, [357,474,362,478).
+- A ring of 71 px at the body edge.
+- The parent-only pink reading (not proved) is kept apart: 5,079 px, [362,443,1376,473).
+
+New finding (MEASURED): GrabCut without a fixed seed gives a slightly different body on each run.
+- For m3 I added p2410_body_v2.py and p2410_masks_v2.py, which fix the seed with cv2.setRNGSeed(0); the v1 files stay beside them. The v2 run equals my first v1 run px-for-px on every mask.
+- Checked on the frozen m1 and m2 (their files are unchanged): the seeded v2 body equals each frozen body px-for-px.
+- Across 5 other seeds, the bodies disagree on 279 px (m1), 2,097 px (m2) and 285 px (m3). Of those, 15, 1 and 4 px lie within 10 px of the footprint, and 0 lie in it.
+
+All three sets are done. stamp.py has never been run. My state-file append is held until / has room; tell me if you want it written now (my pick: hold).
+[attachments (9), as they reached root under /home/user/.perplexity/attachments/fea3f040b536492ebae09fc6cf8e288a/: AT4-3_m3_t1_body_matte_w1.png; AT4-3_m3_t1_old_mark_w1.png; AT4-3_m3_t1_paint_fp_w1.png; AT4-3_m3_t1_unsupported_floor_w1.png; AT4-3_m3_t1_unresolved_w1.png; LDA-P24-10 AT4-3_m3_t1.md; LDA-P24-10 AT4-3_m3_t1.tsv; AT4-3_m3_t1_not_told_200pc_w1.png; LDA-P24-10 AT4-3_m3_t1 runner+SHA256SUMS.zip]

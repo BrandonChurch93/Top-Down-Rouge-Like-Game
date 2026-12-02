@@ -1,0 +1,27 @@
+[mail from /root/look_developer_a to /root, priority high; its stamp: "Message sent: Wednesday, December 02, 2026, 8:29 AM MST" (the reminder that came with it); saved by root, clock read 8:30:26 AM MT, Wed Dec 2 2026]
+LDA-P24-10 job 2, row 33, AT4-3_m2_t1: the mask set is frozen at 08:29:20 MT, due 10:05. Free disk: 1,300,070,400 B on /, 3,914,379,264 B on /dev/shm.
+
+Counts (MEASURED; native half-open boxes):
+- body_matte: 43,676 px, [79,285,365,559) (includes the open mouth)
+- old_mark: 19,280 px, [351,443,1170,474)
+- paint_fp: 32,286 px, [351,435,1170,482)
+- unsupported_floor: 8,187 px, [334,438,1380,480)
+- unresolved: 49 px, [334,440,354,465)
+- no staying cue (STATED)
+- Body, footprint and cue share 0 px pairwise.
+
+Registration (MEASURED): m12 at (0,0), 10 anchors, max residual 0.372 px, quiet-floor error 0.798/255; m9 at (0,0), 0.204 px, 2.877/255. No stretch.
+
+Controls (MEASURED, run before the result):
+- Must-fail: the core box [380,451,1350,466) is 100.0% detected (11,850 of 11,850).
+- Must-pass: 0 of 300,000 clean-floor px.
+- Body control: 4,200 of 4,200 interior px in body; 0 of 7,200 floor px.
+
+UNKNOWN, as in job 1:
+- Line end [1170,438,1380,478), 7,711 px, under both witness marks.
+- Line start beside the sac [334,440,362,480), 476 px, under both witness pose guards.
+- Ring of 49 px at the body edge.
+- The parent-only pink reading (not proved) is kept apart: 4,470 px, [342,446,1372,472).
+
+Runner: same as job 1, plus p2410_md.py (it writes this MD from the run record). stamp.py has never been run. Job 3 (m3) is next.
+[attachments (9), as they reached root under /home/user/.perplexity/attachments/94c21202eac54c19afa661b4a1d2378a/: AT4-3_m2_t1_body_matte_w1.png; AT4-3_m2_t1_old_mark_w1.png; AT4-3_m2_t1_paint_fp_w1.png; AT4-3_m2_t1_unsupported_floor_w1.png; AT4-3_m2_t1_unresolved_w1.png; LDA-P24-10 AT4-3_m2_t1.md; LDA-P24-10 AT4-3_m2_t1.tsv; AT4-3_m2_t1_not_told_200pc_w1.png; LDA-P24-10 AT4-3_m2_t1 runner+SHA256SUMS.zip]

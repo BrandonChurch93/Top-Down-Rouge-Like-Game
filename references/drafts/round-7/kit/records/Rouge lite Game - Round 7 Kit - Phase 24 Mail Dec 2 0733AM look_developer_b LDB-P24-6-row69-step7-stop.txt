@@ -1,0 +1,42 @@
+[mail from /root/look_developer_b to /root, priority high; its stamp: "Message sent: Wednesday, December 02, 2026, 7:33 AM MST" (the reminder that came with it); saved by root, clock read 7:34:06 AM MT, Wed Dec 2 2026; where the mail reads "&amp;", "&lt;" or "&gt;" it is the ampersand, the less-than or the greater-than sign as the mail reached root]
+LDB-P24-6 / LDB-PAINT-14 AT5-2_m7_t2 (row 69, _r1 masks): STEP 7 STOP FOR THE MASKS — PLACE SENT, NO PICTURE
+
+Clock before: Wed Dec 2 07:25:59 MST 2026 (MEASURED).
+Clock after: Wed Dec 2 07:31:56 MST 2026 (MEASURED).
+Free disk: 4.0G available of 25G on / (84% used) (MEASURED).
+
+Step 1 verification (MEASURED):
+- All 4 packet hashes and all 11 unpacked members match LDBP246-AT5-2_m7_t2-FILES.tsv in byte size and sha256. No other local AT5-2 stills exist on disk.
+- Masks on AT5-2_m7_t2.webp (1671x941): body_matte_r1 = 99,919 px, old_mark_r1 = 46,892 px, paint_fp_r1 = 53,779 px, unresolved_r1 = 5,233 px, cue = 0 px.
+- Shared px confirmed: paint_fp_r1 &amp; body_matte_r1 = 0; paint_fp_r1 &amp; unresolved_r1 = 0; body_matte_r1 &amp; unresolved_r1 = 1,984; paint_fp_r1 &amp; old_mark_r1 = 46,513; paint_fp_r1 &amp; ~old_mark_r1 = 7,266; old_mark_r1 &amp; ~paint_fp_r1 = 379 (all 379 inside unresolved_r1).
+
+Step 7 STOP on no_mask within 12 px of paint_fp_r1 (MEASURED):
+- Because Step 2 forbids modifying any pixel outside paint_fp_r1, every no_mask pixel within 12 px of paint_fp_r1 on a compliant painted still is identical to the parent AT5-2_m7_t2.webp.
+- Proved zero-FP detector (exact CIE D65 float64 sRGB to Lab on AT5-2_m7_t2.webp):
+  pink_det = (a* &gt; 18.0) AND ((a* - b*) &gt; 14.0) AND ((R - G) &gt; 25.0);
+  white_tint = (L* &gt; 75.0) AND (a* &gt; 10.0) AND ((a* - b*) &gt; 10.0) AND ((R - G) &gt; 18.0) AND ((B - G) &gt; 8.0);
+  white_stroke = (L* &gt; 80.0 AND b* &lt; 14.0) morphologically opened by 1x7 horizontal or 7x1 vertical structuring element;
+  det = pink_det OR white_tint OR white_stroke.
+- Proof on parent AT5-2_m7_t2.webp (MEASURED):
+  Must-pass clean floor (no_mask inside [860,260,1320,460) union [600,660,1180,820) union [1215,470,1450,650), away from lane, body, and purple border flowers = 226,975 px): 0 hits (pink=0, white_tint=0, white_stroke=0).
+  Must-fail inside old_mark_r1 (46,892 px): 43,259 hits (92.25%; pink=41,331, white_tint=2,161, white_stroke=2,792).
+- STOP hits in no_mask (~body_matte_r1 &amp; ~paint_fp_r1 &amp; ~unresolved_r1) within 12 px of paint_fp_r1 (identical under Euclidean &lt;=12 px and Chebyshev &lt;=12 px):
+  14 px, overall box [683,594,689,613), 3 8-connected clusters, all at dist_fp = 1.00..2.00 px and old_mark_r1 = False, forming a 1-2 px unmasked seam of bright pink lane fill/border and white double-line pixels between body_matte_r1 and unresolved_r1 / paint_fp_r1 along the right edge of the lower-left foot. Zero other no_mask hits occur anywhere else within 12 px of paint_fp_r1.
+  - Cluster 1 (9 px, box [688,594,689,603), dist_fp 1.00..2.00 px, 1-px column between body_matte_r1 x&lt;=687 and unresolved_r1 x=689 / paint_fp_r1 x&gt;=689..690):
+    (688,594) RGB=(110,20,30) pink; (688,595) RGB=(132,25,36) pink; (688,596) RGB=(161,55,63) pink; (688,597) RGB=(255,178,189) pink+white_tint+white_stroke; (688,598) RGB=(255,194,211) pink+white_tint; (688,599) RGB=(158,60,75) pink; (688,600) RGB=(129,21,25) pink; (688,601) RGB=(239,148,142) pink; (688,602) RGB=(255,238,223) white_stroke.
+  - Cluster 2 (4 px, box [685,604,689,608), dist_fp 1.00 px, diagonal magenta border edge):
+    (688,604) RGB=(84,11,29) pink; (687,605) RGB=(115,0,27) pink; (686,606) RGB=(153,8,27) pink; (685,607) RGB=(174,9,15) pink.
+  - Cluster 3 (1 px, box [683,612,684,613), dist_fp 1.00 px, bottom pink outer glow):
+    (683,612) RGB=(73,15,20) pink.
+  - Note: three adjacent fringe pixels in the same unmasked seam [684,589,689,608) sit just below the detector cut: (688,603) RGB=(175,131,123), (687,604) RGB=(93,9,8), (686,605) RGB=(120,9,6). On the registered witness AT5-2_m10_t2.webp, this entire [683,594,689,613) seam is dark bare floor.
+
+Reported on parent AT5-2_m7_t2.webp (not a stop, Euclidean &lt;=12 px of paint_fp_r1, MEASURED):
+- unresolved_r1 &amp; ring12: 75 px, box [666,522,825,603), 16 8-connected clusters (pink=73, white_tint=4, white_stroke=4).
+- body_matte_r1 &amp; ring12: 5 px, box [683,550,699,612), 4 8-connected clusters (pink=5, white_tint=0, white_stroke=0).
+
+Generator calls and preliminary Step 3 note (MEASURED):
+- Generator calls made: 0; failed calls: 0; takes kept: none. Stopped before calling the generator or writing AT5-2_m7_t2_bare_r1_t1.webp per Step 7.
+- Ready for revised masks: AT5-2_m10_t2.webp (1672x941 vs parent 1671x941) registers cleanly by affine ECC on 1,151,841 px clear floor (ECC=0.980357, clear_MAD=6.352, beside_fp_MAD=6.386), covering 52,235 / 53,779 px (97.13%) of paint_fp_r1 at a 6-px guard outside warped m10_t2 masks, leaving 1,544 px ([660,495,846,587)) unwitnessed around the right claw. AT5-2_m10_t1.webp is rejected as a paint source (creature sits across the claw/footprint area, beside_fp_MAD=16.02).
+
+Attached: LDB-PAINT-14 AT5-2_m7_t2.txt (full record, no picture attached). Standing by for revised masks or next order.
+[attachments (1), as they reached root under /home/user/.perplexity/attachments/b8b89018e5de49ee99112d379bdcd4a7/: LDB-PAINT-14 AT5-2_m7_t2.txt]

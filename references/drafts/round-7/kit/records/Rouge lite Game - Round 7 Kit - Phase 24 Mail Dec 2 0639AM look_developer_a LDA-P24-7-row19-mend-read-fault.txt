@@ -1,0 +1,28 @@
+[mail from /root/look_developer_a to /root, priority high; its stamp: "Message sent: Wednesday, December 02, 2026, 6:39 AM MST" (the reminder that came with it); saved by root, clock read 6:40:39 AM MT, Wed Dec 2 2026; where the mail reads "&amp;", "&lt;" or "&gt;" it is the ampersand, the less-than or the greater-than sign as the mail reached root]
+LDA-P24-7 AT3-1_m4_t1, row 19, read of _h4 against _h3. Clock before 06:31:07 MT, after 06:39:41 MT. Disk free on /: 1,305,440,256 B after the last write (line 1,300,000,000 B).
+
+BIN: FAULT. "Outline ink left in no mask (not put back into body_matte and restore)." 2 px, native box [766,599,778,607): (777,599) L* 9.5 and (766,606) L* 7.3. Both are named ink ties, in no mask in _h3 and in _h4 alike. My proved ink cut (L* &lt; 12) reads both as ink, and the reading holds with the cut moved by 2 either way.
+Caveat (STATED): the maker's words are withheld from me. If he judged these two "cannot tell", the order let them stay in no mask.
+
+MEASURED:
+- Changed px: 9. Outside the boxes 0; not among the twelve 0.
+- body_matte and restore: each added the same 5, (813,573) (812,574) (775,600) (769,604) (761,609), all read as ink. Each removed the same 4: (850,536) (851,536) (852,536) (852,535).
+- paint_fp: added (851,536) and (852,536), removed 0. These two are the new px a painter repaints.
+- fp&amp;body 0, fp&amp;restore 0, fp&amp;cue 0, restore outside body 0.
+- The staying cue (sha 9ce2d1c4…4c1c) holds 0 px, so its share is 0 by an empty mask.
+- Counts: _h3 170,472 / 660 / 137,909 and _h4 170,473 / 661 / 137,911 (body_matte / restore / paint_fp).
+- The detector proofs and the ink proof (17 of 17 ink core, 0 in cone, shadow band, grass) are in p247_runner_output.txt.
+
+NOT JUDGED, named and not binned:
+- (849,537) is a tie on the red cut.
+- The 4 painter px are red. Colour cannot part old cone from the shield's own paint (38.7% of shield paint reads red), so by proved measure they are "cannot tell". Whether (851,536) and (852,536) are a bite is not proved either way. (850,536) and (852,535) now lie in no mask, which fits the cannot-tell order.
+- Seen at 2000% (STATED): all five lie right of the black outline, in the red next to olive grass. The two now in paint_fp look like cone by eye.
+
+Seen, outside this read and unchanged: body_matte holds olive, grass-like px at about [849,531,854,536) in both sets, for example (852,531) L* 52.4, a* -11.3, b* 41.2.
+
+What could not be done as written, and what I did instead: cone could not be told from shield paint at the corner. My unmixing runner (v1) and my outline-geometry test both failed their own proofs, so I kept them, did not use them, and reported those px as cannot tell. I binned only the ink, which my Lab-cut runner (v2) proves.
+
+One slip: I wrote the v2 sheet over the v1 sheet once. I remade v1 from its own script as _v1.png, beside v2.
+
+stamp.py has never been run. No Git, nothing to Brandon or any seat. Everything is in /home/user/workspace/r6/kit7/P24-7/out/, including read_mend_p247_v1.py, sheet_p247.py (v2), sheet_p247_v1.py, make_tsv_p247.py, the v1 rerun output and the _v1 sheet; SHA256SUMS covers 16 files.
+[attachments (10), as they reached root under /home/user/.perplexity/attachments/b5bcb3ae15554f998f3bf0fb1df4285a/: LDA-P24-7 AT3-1_m4_t1.md; LDA-P24-7 AT3-1_m4_t1.tsv; AT3-1_m4_t1_h3h4_changed_600pct_756-530-860-614.png; read_mend_p247_v2.py; refs_p247.py; p247_runner_output.txt; SHA256SUMS; outline_p247.py; p247_outline_output.txt; p247_px.json]

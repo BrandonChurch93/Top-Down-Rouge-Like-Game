@@ -1,0 +1,33 @@
+[mail from /root/knight_builder_b to /root, priority high; its stamp: "Message sent: Wednesday, December 02, 2026, 5:59 AM MST" (the reminder that came with it); saved by root, clock read 5:59:25 AM MT, Wed Dec 2 2026; where the mail reads "&amp;", "&lt;" or "&gt;" it is the ampersand, the less-than or the greater-than sign as the mail reached root]
+KBB-P24-9-CHECK delivered 05:58 MT (final run 05:56:53–05:57:14). Overall bin: not judged (MEASURED): 7 passed, 0 fault, 7 not judged, 0 ties. There is no fault place.
+
+Passed:
+- 1 files
+- 2: 0 changed px outside fp
+- 3: 0 changed px in the body
+- 4 a1: 0 px
+- 4o: 0 hits at dE&lt;20 and &lt;35 in the 4 px band and the 12 px ring, held places apart
+- 6a: key 91,886 px, 0 outside fp
+- 6b: 0 novel px, proved with plants
+
+Not judged:
+- 3b: the reader failed its proof, so places only (eye notes STATED apart from the counts).
+- 4 a2: zero everywhere, but no sensitivity proof.
+- 4 a3: see the ruling below.
+- 5: m3_t1 has no masks, and the m2 d1 masks leave its slime splash unmasked.
+- 5j: the planted step overlaps the floor grain.
+- 6c: measured only.
+- 7: the +20 must-fail reads 3.732, under the limit 5.222.
+
+RULING ASKED: a3. Run 1 binned it fault (paired −3.754, tolerance 0.124). I then saw at 200% that its support (fp px not under m2's d1 masks) includes m2's slime, so "where both show floor" is not met. Choices: (a) not judged, or (b) fault as first binned. Working pick: (a).
+
+Line 5: the painter's offsets are forward shifts. Negated, with a Lanczos warp, they reproduce his 6,865 and 1,835 witness-fed px exactly, with 0 matching neither witness. My own registration differs from his by at most 0.032 px.
+
+Goes to a seat (STATED by eye): the m2-fed strips [1059,528,1144,541) and [1175,531,1281,541) copy what looks like m2's glossy slime tendrils. I cannot tell slime from wet grass.
+
+Held places, reported only: there are 165 no-mask px in the box [581,461,625,529), all with a pink index above 0. 32 of them hit at dE&lt;35, and a lane-stripe bit remains at about [590,520,606,526).
+
+Files: the md, the tsv, the runner kbb_p24_9.py, crops9.py, a crops zip (9 PNG, 230,330 B) and a side-reads zip with run 1 and the follow-up reads. Check them against SHA256SUMS. Free space: / 355,602,432 B, /dev/shm 3,970,215,936 B.
+
+No git, no generator, no paint, and nothing addressed to Brandon, another helper or any seat.
+[attachments (7), as they reached root under /home/user/.perplexity/attachments/446169fc33d0414eb5accb43428c92a6/: KBB-P24-9-CHECK.md; KBB-P24-9-CHECK.tsv; kbb_p24_9.py; crops9.py; KBB-P24-9-crops.zip; KBB-P24-9-side-reads.zip; SHA256SUMS]

@@ -1,0 +1,17 @@
+# root's own count by r6/tools/root_row45_d3_16.py of the _d3 mend of row 45, AT23-6_m3_t1 (horse_builder_a, HBA-P24-7), against the _d2 set (painter_cd) and the _d1 set; the box of the order is [683,300,739,354); a mask is on where its value is over 127; boxes native, half-open; clock read 5:10:40 AM MT, Wed Dec 2 2026
+measure	value	box or note
+body_matte: d1 px, d2 px, d3 px	63526, 63541, 63717	
+body_matte: px added against d2, px removed against d2	176, 0	[688,310,730,346); none
+body_matte: px added against d1, px removed against d1	191, 0	[688,310,730,346); none
+body_matte: px changed against d2 outside the box (the rule is 0)	0	
+paint_fp: d1 px, d2 px, d3 px	33486, 33162, 33051	
+paint_fp: px added against d2, px removed against d2	18, 129	[726,312,733,329); [687,310,730,352)
+paint_fp: px added against d1, px removed against d1	0, 435	none; [687,310,733,352)
+paint_fp: px changed against d2 outside the box (the rule is 0)	0	
+paint_fp_d3 px that paint_fp_d1 did not hold (the rule is 0)	0	
+px that left body_matte_d2 (the rule is 0)	0	
+d3 overlaps: footprint and body, footprint and cue d2, body and cue d2	0, 0, 856	
+in the box: paint_fp_d1 px now in no d3 mask	244	[687,310,733,352)
+of those: in no d2 mask either (kept there), moved there by d3	149, 95	[688,312,733,346); [687,310,730,352)
+px added to the body by d3: from the d2 footprint, from no d2 mask	34, 142	
+px added to the footprint by d3: all in paint_fp_d1, all in no d2 mask before	18 of 18, 18 of 18	

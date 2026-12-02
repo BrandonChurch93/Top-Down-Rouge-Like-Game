@@ -1,0 +1,37 @@
+# root's own count by r6/tools/root_p24_checks18.py of the bare still of row 19h4 (look_developer_b, LDB-PAINT-13) against its parent and the masks it was laid on; a mask is 'on' where its value is over 127; a px is 'changed' where any colour channel differs from the parent; boxes native, half-open; clock read 5:58:30 AM MT, Wed Dec 2 2026
+row	still	measure	value	note
+19h4	AT3-1_m4_t1_bare_h4_t1	the still: bytes, size, sha256	2225710, 1671x941, 2afff77676ac926ea949f281e1ca6846abeb33b680e85afd4b6c751270177a41	r6/marks/inbox/x_ldb_P24_5_row19/AT3-1_m4_t1_bare_h4_t1.webp
+19h4	AT3-1_m4_t1_bare_h4_t1	the parent: bytes, size, sha256	568786, 1671x941, 6013b385781a25691855525bea9318fc046d8c932039d9145adc3f10e71cd982	r5/clean/AT3-1_m4_t1.webp; still mode RGB, parent mode RGB
+19h4	AT3-1_m4_t1_bare_h4_t1	paint footprint: px, box, bytes, sha256	137911, [714,379,1235,832), 3631, 6fb5bbb39661845230c02151078ee4c5e709d8bc49364cb8652c41dc22e4f52a	r6/marks/inbox/x_hbb_P24_5_row19/AT3-1_m4_t1_paint_fp_h4.png
+19h4	AT3-1_m4_t1_bare_h4_t1	body matte: px, bytes, sha256	170473, 4754, 35eacfd4e49ba58a76e9c5bbe24e9a3776ca32c27e483512b0dac98ac07340d6	r6/marks/inbox/x_hbb_P24_5_row19/AT3-1_m4_t1_body_matte_h4.png
+19h4	AT3-1_m4_t1_bare_h4_t1	px shared by the footprint and the body matte	0	
+19h4	AT3-1_m4_t1_bare_h4_t1	changed px: whole still, box	137909, [714,379,1235,832)	
+19h4	AT3-1_m4_t1_bare_h4_t1	changed px outside the footprint (the rule is 0)	0	none
+19h4	AT3-1_m4_t1_bare_h4_t1	changed px in the body matte (the rule is 0)	0	none
+19h4	AT3-1_m4_t1_bare_h4_t1	restore_h4: px, box, bytes, sha256	661, [728,524,855,627), 2043, 471a1b478e49ba8b0a41caa3b94b7c3129988d0ad1b3f6ad7bbea1e07e381cd4	r6/marks/inbox/x_hbb_P24_5_row19/AT3-1_m4_t1_restore_h4.png
+19h4	AT3-1_m4_t1_bare_h4_t1	restore_h4: px shared with the footprint; changed px in it	0; 0	none
+19h4	AT3-1_m4_t1_bare_h4_t1	staying_cue_h1: px, box, bytes, sha256	0, none, 1604, 9ce2d1c4b7c2b900e976d2fdad5679fb8d3dbdd0b994392820f20e70074c4c1c	/dev/shm/attach_ldbp242/PCD49-19-AT3-1_m4_t1-02.zip member AT3-1_m4_t1_staying_cue_h1.png
+19h4	AT3-1_m4_t1_bare_h4_t1	staying_cue_h1: px shared with the footprint; changed px in it	0; 0	none
+19h4	AT3-1_m4_t1_bare_h4_t1	inside the footprint: changed px, px equal to the parent	137909, 2	(1224,546) RGB (139, 110, 47); (1142,818) RGB (152, 130, 53)
+19h4	AT3-1_m4_t1_bare_h4_t1	footprint px that paint_fp_h3 did not hold: px, of those changed, of those equal to the parent	2, 2, 0	[851,536,853,537)
+19h4	AT3-1_m4_t1_bare_h4_t1	paint_fp_h3 px no longer in the footprint: px, of those changed (the rule is 0)	0, 0	none
+19h4	AT3-1_m4_t1_bare_h4_t1	against the earlier bare still (_d1): px that differ inside the footprint (the rule is 0), outside it	0, 1065	r6/marks/inbox/x_ldb_PAINT1_b1/AT3-1_m4_t1_bare_d1_t1.webp (2225036 B, sha256 8ed6816593ec51629488c83cbf85e00a03976a3dbdab048f3e31e94f89e1635b)
+19h4	AT3-1_m4_t1_bare_h4_t1	px that the earlier bare still (_d1) had changed and that are the parent's again in this still: px, box; of those inside the footprint	1065, [714,524,855,665); 0	
+19h4	AT3-1_m4_t1_bare_h4_t1	against the _h3 bare still: px that differ inside the footprint (the rule is 2, at (851,536) and (852,536), the px the _h4 footprint adds), outside it	2, 0	(851,536); (852,536) | r6/marks/inbox/x_ldb_P24_4_row19/AT3-1_m4_t1_bare_h3_t1.webp (2225074 B, sha256 0a3e4973621584cb249cb7475eb99e23088011cc7a404731a6a8d8ac9807153d)
+19h4	AT3-1_m4_t1_bare_h4_t1	px that the _h3 bare still had changed and that are the parent's again in this still: px, box; of those inside the footprint	0, none; 0	
+19h4	AT3-1_m4_t1_bare_h4_t1	the painter's key of the part no witness showed: px, px outside the footprint, box	0, 0, none	r6/marks/inbox/x_ldb_P24_5_row19/AT3-1_m4_t1_unwitnessed_key_h4.png (270 B, sha256 55d3aee64e9007e4e90c24c9bddec5f054c50b146cb914993be143319d45cb1f)
+19h4	AT3-1_m4_t1_bare_h4_t1	the held window [714,617,750,665): px in the footprint, in the body matte, in neither; changed px	592, 788, 348; 592	
+19h4	AT3-1_m4_t1_bare_h4_t1	the place above the first box [850,535,853,537): px in the footprint, in the body matte, in neither; changed px	2, 2, 2; 2	
+19h4	AT3-1_m4_t1_bare_h4_t1	the px (851,536), added to the footprint by _h4: where it lies; the parent RGB; the still RGB; changed	the footprint; (145, 56, 43); (142, 129, 34); True	
+19h4	AT3-1_m4_t1_bare_h4_t1	the px (852,536), added to the footprint by _h4: where it lies; the parent RGB; the still RGB; changed	the footprint; (144, 40, 39); (143, 128, 33); True	
+19h4	AT3-1_m4_t1_bare_h4_t1	the px (850,536), left the body in _h4, in no mask: where it lies; the parent RGB; the still RGB; changed	no mask; (147, 82, 63); (147, 82, 63); False	
+19h4	AT3-1_m4_t1_bare_h4_t1	the px (852,535), left the body in _h4, in no mask: where it lies; the parent RGB; the still RGB; changed	no mask; (144, 72, 39); (144, 72, 39); False	
+19h4	AT3-1_m4_t1_bare_h4_t1	the px (849,537), in no mask: where it lies; the parent RGB; the still RGB; changed	no mask; (79, 33, 23); (79, 33, 23); False	
+19h4	AT3-1_m4_t1_bare_h4_t1	the px (777,599), in no mask: where it lies; the parent RGB; the still RGB; changed	no mask; (40, 21, 25); (40, 21, 25); False	
+19h4	AT3-1_m4_t1_bare_h4_t1	the px (766,606), in no mask: where it lies; the parent RGB; the still RGB; changed	no mask; (36, 17, 12); (36, 17, 12); False	
+19h4	AT3-1_m4_t1_bare_h4_t1	the px (775,600), the _h3 fault px, body in _h4: where it lies; the parent RGB; the still RGB; changed	the body matte, restore_h4; (26, 5, 8); (26, 5, 8); False	
+19h4	AT3-1_m4_t1_bare_h4_t1	the px (813,573), the _h3 fault px, body in _h4: where it lies; the parent RGB; the still RGB; changed	the body matte, restore_h4; (24, 8, 11); (24, 8, 11); False	
+19h4	AT3-1_m4_t1_bare_h4_t1	proof of the counter: 1 px planted in outside the footprint at (1531,431) raises its count by	1	pass
+19h4	AT3-1_m4_t1_bare_h4_t1	proof of the counter: 1 px planted in the body matte at (579,440) raises its count by	1	pass
+19h4	AT3-1_m4_t1_bare_h4_t1	proof of the counter: 1 px planted in restore_h4 at (836,552) raises its count by	1	pass
+19h4	AT3-1_m4_t1_bare_h4_t1	proof of the counter: the still against itself reads	0	pass

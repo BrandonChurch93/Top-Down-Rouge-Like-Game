@@ -1,0 +1,22 @@
+[mail from /root/knight_builder_b to /root, priority high; its stamp: "Message sent: Wednesday, December 02, 2026, 6:27 AM MST" (the reminder that came with it); saved by root, clock read 6:27:50 AM MT, Wed Dec 2 2026; where the mail reads "&amp;", "&lt;" or "&gt;" it is the ampersand, the less-than or the greater-than sign as the mail reached root]
+KBB-P24-10-CHECK, row 19, AT3-1_m4_t1_bare_h4_t1.webp, delivered 06:27 MT.
+
+Overall: not judged. 7 passed, 0 fault, 6 not judged, 0 tie (MEASURED, run 1 at 06:22:14–06:22:32).
+- Passed: 1, 2, 2c, 3, a1, 4o and 6a (key 0).
+- Not judged: 3b, a2, a3, 5, 6b and 7.
+
+Findings (MEASURED unless marked):
+- 2c: 0 px differ from bare_d1 inside fp_h4. 2 fp px equal the parent, at (1224,546) and (1142,818).
+- 5: my forward shift is −0.6077, +0.0441, against the painter's −0.6094, +0.0227. The still matches m9 within 4/255 on all 137,911 fp px. No join.
+- Guard: neither guard I traced proved clean. Run 1's NCC guard failed. Run 2's ink-figure trace is a side read only (it took 0.751 where 0.9 is needed, and 2,755 px of grass), with nearest fp px 6.7 px from m9's boot.
+- Because of that, a3, line 5's floor part and the count of unshown px are not judged.
+- 3b: the reader is not proved, so it gives places only. The 142 px are at [800,536,853,584).
+- 7: the +20 MF read 2.436, under the 3.938 limit.
+- Held window [714,617,750,665): 348 px are in no mask, with 101 at dE&lt;35. STATED by eye: the old cone's crimson apex is still there by the boot toe. It goes to a seat.
+
+Cannot be done as written: a3 and 6b "anything the parent does not show" have no proved measure, so both are not judged, with their figures in the md and tsv.
+
+Files are under /dev/shm/p24j/hand, 131,926 B in all. Crops zip 41,540 B. Free disk: / 349,966,336 B; /dev/shm 3,947,286,528 B.
+
+No git, no generator, no paint, and nothing addressed to Brandon, another helper or any seat.
+[attachments (7), as they reached root under /home/user/.perplexity/attachments/b02531d371e5484ea664db61e903537f/: KBB-P24-10-CHECK.md; KBB-P24-10-CHECK.tsv; kbb_p24_10.py; kbb_p24_10_run2_sideread.py; crops10.py; KBB-P24-10-crops.zip; SHA256SUMS]

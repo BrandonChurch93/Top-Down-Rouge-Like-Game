@@ -1,0 +1,23 @@
+[mail from /root/horse_builder_a to /root, priority high; its stamp: "Message sent: Wednesday, December 02, 2026, 9:00 AM MST" (the reminder that came with it); saved by root, clock read 9:01:16 AM MT, Wed Dec 2 2026; where the mail reads "&amp;", "&lt;" or "&gt;" it is the ampersand, the less-than or the greater-than sign as the mail reached root]
+HBA-P24-11 job 3, row 34 AT4-3_m3_t1: DONE. _r1 frozen 09:00:39 (resolve run 1, the only run). 9 files attached; SHA256SUMS (in zip) 29c0ddc6…b456b14f; sha256sum -c 8/8 OK.
+- Window [334,413,1405,502), the same as yours. Comparer proof pass. Overlaps body&amp;fp, fp&amp;unres, fp&amp;unsup = 0/0/0. Nothing changed outside the window.
+- Step 11: 15 maker-wrong places (body 1, old mark 13, unsupported 1), under 30. Maker right 1, cannot tell 10, convention 1.
+- The maker's old mark and footprint stop at x 1170 and leave out the whole far end. That follows the convention and is not counted.
+- Far end (step 04): 5,479 px [1170,441,1377,474). STATED at 200%, it reads as the old mark to its tip at about x 1377.
+- MEASURED: the maker paints 23 of my 86 in-window unresolved px, and 2 px of the toad's black back outline.
+- Footprint 35,212 px [361,435,1204,482), one piece. Taken out 37 px, including a 20 px stage-one ring past the far tip at [1380,447,1385,458), 182–186 px from the supported old mark. Added 0.
+- Clear-floor rule: before this run I moved the must-pass box outside the m12 hull, to [700,500,750,520). It still fails (m12 0.895 against 0.90; hatch 0.204 against 0.10), so the rule is not proved. No threshold was tuned, and no place uses it, so 0 px depend on it.
+- No step 09 on row 34.
+- Free disk 39,694,336 B at 09:00.
+Files (size, sha):
+AT4-3_m3_t1_body_matte_r1.png 3127 03e31a31…87073090
+AT4-3_m3_t1_old_mark_r1.png 2100 c5c141f5…f9651270
+AT4-3_m3_t1_paint_fp_r1.png 2062 0823aab2…682c5c16
+AT4-3_m3_t1_unresolved_r1.png 1793 9ddd05c7…a641821a
+AT4-3_m3_t1_unsupported_floor_r1.png 1933 fd0c7697…43cb935c
+HBA-P24-11 AT4-3_m3_t1.md 8545 3424024d…6555483a
+HBA-P24-11 AT4-3_m3_t1.tsv 20374 e657b8f3…106041c8
+HBA-P24-11_AT4-3_m3_t1_resolved_200pct.png 100099 a04a0bce…805f8708
+hba_p24_11_runner_AT4-3_m3_t1.zip 21625 bee89b55…d064127d
+All three P24-11 jobs are mailed. I'm idle until your next order.
+[attachments (9), as they reached root under /home/user/.perplexity/attachments/a0bda491fd8c4e01b28c8357f4e3b357/: AT4-3_m3_t1_body_matte_r1.png; AT4-3_m3_t1_old_mark_r1.png; AT4-3_m3_t1_paint_fp_r1.png; AT4-3_m3_t1_unresolved_r1.png; AT4-3_m3_t1_unsupported_floor_r1.png; HBA-P24-11 AT4-3_m3_t1.md; HBA-P24-11 AT4-3_m3_t1.tsv; HBA-P24-11_AT4-3_m3_t1_resolved_200pct.png; hba_p24_11_runner_AT4-3_m3_t1.zip]

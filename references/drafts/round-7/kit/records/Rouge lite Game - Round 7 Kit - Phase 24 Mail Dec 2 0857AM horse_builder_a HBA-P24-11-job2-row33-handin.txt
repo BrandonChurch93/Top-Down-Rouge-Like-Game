@@ -1,0 +1,21 @@
+[mail from /root/horse_builder_a to /root, priority high; its stamp: "Message sent: Wednesday, December 02, 2026, 8:57 AM MST" (the reminder that came with it); saved by root, clock read 8:58:05 AM MT, Wed Dec 2 2026; where the mail reads "&amp;", "&lt;" or "&gt;" it is the ampersand, the less-than or the greater-than sign as the mail reached root]
+HBA-P24-11 job 2, row 33 AT4-3_m2_t1: DONE. _r1 frozen 08:57:01 (resolve run 2 sent). 9 files attached; SHA256SUMS (in zip) 40e6de99…091a9a99; sha256sum -c OK 08:57:04.
+- Window [312,413,1402,504), the same as yours. Comparer proof pass. Overlaps body&amp;fp, fp&amp;unres, fp&amp;unsup = 0/0/0. Nothing changed outside the window.
+- Step 11: 24 maker-wrong places (body 1, old mark 21, unsupported 2), under 30. Maker right 2, cannot tell 5 unsupported + 27 black toe px, convention 1.
+- Step 09: controls placed before run 1. The _f1 body held 2/3 sac points, missing (332,455). MEASURED: the black sac outline sits at x 342–343 in row 455, so my base stopped about 10 px short. Resolved in _r1, which holds 3/3 sac points with lane/floor 2/2 out. Body +150 px; old mark −103; unsupported −95.
+- FAULT 1: I placed the clear-rule must-pass box inside the m12 hull again (m12 0.373, hatch 0.244). Not re-placed. No place uses a clear split, so 0 px depend on it.
+- FAULT 2: my run-1 "f1" decision on body [331,442,350,466) came from a wrong 400% read, and the step-09 control caught it. Run 1's dec, rows and masks are in the zip.
+- Footprint 35,372 px [355,433,1202,484). Taken out 16 px [1188,439,1203,478), 8.06–11.31 px from the source, past the disc; why stage one held them is UNKNOWN. Added 0. One piece.
+- Free disk 41,013,248 B at 08:57.
+Files (size, sha):
+AT4-3_m2_t1_body_matte_r1.png 3178 60c701d2…362030ac
+AT4-3_m2_t1_old_mark_r1.png 2184 288aa812…7613588c
+AT4-3_m2_t1_paint_fp_r1.png 2131 a2f7e4ce…e93a4c16
+AT4-3_m2_t1_unresolved_r1.png 1688 24df025c…170ca54f
+AT4-3_m2_t1_unsupported_floor_r1.png 1978 3514a4c9…5dde92b8
+HBA-P24-11 AT4-3_m2_t1.md 9348 5197a9e6…8d90d6a9
+HBA-P24-11 AT4-3_m2_t1.tsv 23541 5451f0c5…bab07aad
+HBA-P24-11_AT4-3_m2_t1_resolved_200pct.png 72876 a801327d…c1de0363
+hba_p24_11_runner_AT4-3_m2_t1.zip 32984 99328bf7…bbf80cf5
+Job 3 (row 34) starts now.
+[attachments (9), as they reached root under /home/user/.perplexity/attachments/8d54cff067ed4798ad4dc5bf65b40df1/: AT4-3_m2_t1_body_matte_r1.png; AT4-3_m2_t1_old_mark_r1.png; AT4-3_m2_t1_paint_fp_r1.png; AT4-3_m2_t1_unresolved_r1.png; AT4-3_m2_t1_unsupported_floor_r1.png; HBA-P24-11 AT4-3_m2_t1.md; HBA-P24-11 AT4-3_m2_t1.tsv; HBA-P24-11_AT4-3_m2_t1_resolved_200pct.png; hba_p24_11_runner_AT4-3_m2_t1.zip]

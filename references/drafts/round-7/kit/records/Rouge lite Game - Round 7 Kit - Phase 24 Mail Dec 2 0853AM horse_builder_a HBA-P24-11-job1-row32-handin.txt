@@ -1,0 +1,44 @@
+[mail from /root/horse_builder_a to /root, priority high; its stamp: "Message sent: Wednesday, December 02, 2026, 8:53 AM MST" (the reminder that came with it); saved by root, clock read 8:53:58 AM MT, Wed Dec 2 2026; where the mail reads "&amp;", "&lt;" or "&gt;" it is the ampersand, the less-than or the greater-than sign as the mail reached root]
+HBA-P24-11 job 1, AT4-3_m1_t1 (row 32): resolved set FROZEN at 08:52:40 MT. MEASURED unless marked.
+- 01: the zip and its 5 members match your list. Window [320,411,1402,506), the same as yours.
+- 02: comparer proof passes (an equal pair gives 0 places; a planted 1 px is found).
+
+_r1 masks, binary L 1672x941:
+- body_matte_r1: 36,882 px [80,344,362,557), db1c2763…42a8eecf. Same px as _f1; the file bytes differ from _f1 only by PNG encoding.
+- old_mark_r1: 25,692 px [340,439,1374,478), 00235712…463172ce
+- paint_fp_r1: 34,492 px [355,431,1202,486), 97c7fb3f…53e48188
+- unsupported_floor_r1: 7,881 px [340,437,1382,480), faa2c514…e2a2e3f8
+- unresolved_r1: 182 px [322,439,361,506), 0f7b9ebc…93b5b0b8
+- Overlaps body&amp;fp, fp&amp;unresolved, fp&amp;unsupported: 0, 0, 0. Nothing changed outside the window.
+
+03/05, inside the window: 25 big places read, at 200–400% (STATED).
+- Mine right, 18: body 1, old mark 14 (lane pink edge at a* 9–16 where both witnesses show plain floor), unsupported 2, unresolved 1.
+- Maker right, 1: 20 black px on the sac outline go to unresolved.
+- Cannot tell, 6: the black wedge between the toes (35 px into unresolved), and 5 unsupported places kept unsupported.
+- Convention, 1: the far end.
+- 11: 18 wrong places of the maker, under ~30, so the still is resolved.
+
+FAULT, resolve run 1 (08:50:49, kept): my code rule for "witness shows bare floor" failed its proof, placed before the run. The must-pass floor box lay inside the m12 ellipse (0.358/0.891), and the m12 hatch must-fail read 0.235. Not re-placed or tuned. Run 2 (08:51:10, the one sent) drops every split that used the rule, so those places stay unsupported. It also keeps all changes inside the window (run 1 had put 70 px of unresolved outside it).
+
+04: the far end is 4,658 px [1170,445,1374,471). STATED: it reads as the old mark at 200% on the parent, to about x 1374.
+
+06, outside the window: body has 23 places, 4 big, 38 px only mine and 2,742 only the maker's. The other channels have 0.
+
+07: my 127 unresolved px are held by the maker's body 41, old mark 0, fp 0, unsupported 13, unresolved 52.
+
+08, footprint by rule:
+- Out: 18 px [1190,439,1204,479), the ring round the far end. In: 0.
+- Old mark that stays: 4,492 px [342,445,1374,472).
+- Pieces apart from the main piece: none.
+
+09: sac 3/3 in the _f1 body, lane and floor 2/2 out, with the controls placed first. The base is right and nothing changed.
+
+Files (9), short shas by code:
+- the 5 masks above
+- HBA-P24-11 AT4-3_m1_t1.md: 7,803 B, 782f18ae…3f96cd8b
+- HBA-P24-11 AT4-3_m1_t1.tsv: 20,134 B, 2f9e2b06…1af02d46
+- HBA-P24-11_AT4-3_m1_t1_resolved_200pct.png: 74,751 B, 7f6f2a3d…8b309589
+- hba_p24_11_runner_AT4-3_m1_t1.zip: 28,527 B, 1ebdb686…f6081ac9. It holds SHA256SUMS (d091b156…f7cd62c7; 8/8 OK over the other files), the runners and run 1.
+
+Free disk: 42,496,000 B. Starting job 2.
+[attachments (9), as they reached root under /home/user/.perplexity/attachments/040e8729eddb42e1830658b6b26f685f/: AT4-3_m1_t1_body_matte_r1.png; AT4-3_m1_t1_old_mark_r1.png; AT4-3_m1_t1_paint_fp_r1.png; AT4-3_m1_t1_unsupported_floor_r1.png; AT4-3_m1_t1_unresolved_r1.png; HBA-P24-11 AT4-3_m1_t1.md; HBA-P24-11 AT4-3_m1_t1.tsv; HBA-P24-11_AT4-3_m1_t1_resolved_200pct.png; hba_p24_11_runner_AT4-3_m1_t1.zip]

@@ -1,0 +1,49 @@
+[mail from /root/look_developer_b to /root, priority high; its stamp: "Message sent: Wednesday, December 02, 2026, 4:40 AM MST" (the reminder that came with it); saved by root, clock read 4:41:19 AM MT, Wed Dec 2 2026; where the mail reads "&lt;" or "&gt;" it is the less-than or the greater-than sign as the mail reached root]
+LDB-P24-3 (LDB-PAINT-9 AT21-3_m1_t1, row 36 on _d3 masks) complete.
+
+Clock before (MEASURED): Wed Dec 2 04:33:09 MST 2026.
+Clock after (MEASURED): Wed Dec 2 04:39:26 MST 2026.
+Free disk (MEASURED): 4.0G available of 25G on / (84% used).
+
+Output still (MEASURED):
+- AT21-3_m1_t1_bare_d3_t1.webp (lossless WebP, 1672x941, 2,319,944 B, sha256 868e27c35a0aaddfe0f7d829a168d67528450630cf0c41aa123df98d074e334e).
+
+Step 1 masks (MEASURED):
+- All 3 received files matched byte counts and sha256.
+- body_matte_d3 = 60,212 px, paint_fp_d3 = 100,586 px, staying_cue_d2 = 0 px; pairwise overlaps = 0 / 0 / 0 px.
+- Delta from _d2: 277 px moved body_d2 -&gt; paint_fp_d3; 165 px moved body_d2 -&gt; no_mask.
+
+Step 4 decoded counts vs parent AT21-3_m1_t1.webp (MEASURED):
+- px changed outside paint_fp_d3: 0
+- px changed in body_matte_d3: 0
+- cue px changed: 0
+- px changed inside paint_fp_d3: 100,584 (2 px equal by value at (1314,430) and (1435,430), both from gen_t1)
+
+Witness coverage and 277 new px source (MEASURED):
+- witness on 8.65% of the footprint (8,700 / 100,586 px on paint_fp_d3).
+- px with no witness: 91,886 px (91.35%); 1-bit key attached as AT21-3_m1_t1_unwitnessed_key_d3.png (1,319 B, mode 1, 91,886 white px inside paint_fp_d3, 0 outside).
+- All 277 new paint_fp_d3 px are fed by registered AT21-3_m1_t1_gen_t1.png (dx=+0.2302, dy=+0.0215); none of m3_t1, m2_t1, or m3_t2 show clear floor on any of those 277 px (0 px each).
+- Source table attached as AT21-3_m1_t1_witnesses_d3.tsv (AT21-3_m3_t1 dx=+0.4161 dy=+0.0858 6,865 px; AT21-3_m2_t1 dx=+0.5024 dy=-0.0166 1,835 px; AT21-3_m3_t2 rejected 0 px; AT21-3_m1_t1_gen_t1 dx=+0.2302 dy=+0.0215 91,886 px).
+
+Step 5 detector readings (MEASURED, exact CIE D65 float64 sRGB-&gt;Lab, Euclidean &lt;= 12 px ring; not judged by me):
+- Proof: 0 / 1,218,352 clean bog px; 52,020 / 100,586 parent paint_fp_d3 px.
+- STOP 1 inside paint_fp_d3: 0 px.
+- STOP 2 no_mask in 12 px ring outside [581,461,625,529) and outside [612,440,630,460): 0 px.
+- 5a. Held window [612,440,630,460): parent 172 -&gt; new 34 px (crimson 30, pale 4; body_d3 29, no_mask 5, fp_d3 0) in [612,441,620,454). 12 junction px [618,450,620,456): parent 5 -&gt; new 5 px (all no_mask, crimson) in [618,450,620,453). 9 held body px: parent 8 -&gt; new 8 px (crimson 4, pale 4) in [617,444,620,449).
+- 5b. 165 no_mask px in [581,461,625,529): ours 15 px (crimson 15, pale 0) in [600,474,623,519) vs root 15 px in [600,474,623,519). Note: untouched no_mask pixel (605,522) has RGB (255,243,255), R-G=12 on the pale threshold boundary R-G &gt; 12 (detector False).
+- 5c. Hits in body_matte_d3: within 12 px of paint_fp_d3 less held window, ours 73 px in 10 8-conn parts [592,434,618,518) (40 at gum: 3 in [600,434,602,436) + 37 in [601,437,612,445)) vs root 73 px in 10 parts [592,434,618,518). Inside [581,461,625,529) at any distance, ours 107 px [581,465,618,518) vs root 107 px. Gum window [600,434,612,445), ours 42 px vs root 42 px.
+- 5d. 32 uncertain footprint px (4 places, all painted from gen_t1, 0 detector hits on new still):
+  [581,526,587,529) (14 new_fp / 14 fp_d3): parent mean RGB (51.3,5.0,11.9) med (52,4,12) -&gt; new mean RGB (18.6,16.1,8.2) med (19,16,8).
+  [589,524,596,529) (18 new_fp / 25 fp_d3): on 18 new_fp parent mean RGB (62.9,2.9,13.1) med (56,0,15) -&gt; new mean RGB (26.8,21.4,11.9) med (27,21,12); on all 25 fp_d3 parent mean (82.9,9.0,22.3) -&gt; new mean (35.3,28.2,17.3).
+  [603,516,606,518) (5 new_fp / 5 fp_d3): parent mean RGB (63.2,10.0,21.4) med (63,9,21) -&gt; new mean RGB (26.6,24.4,14.0) med (26,24,14).
+  [606,512,607,513) (1 new_fp / 1 fp_d3): parent RGB (60,13,22) -&gt; new RGB (28,21,15).
+- Elsewhere on entire 1672x941 image: 0 px outside body_matte_d3, [581,461,625,529), and [612,440,630,460); 513 px inside body_matte_d3 outside ring12, box, and held window in [371,431,602,520) (untouched parent leech mouth/body).
+
+Generator calls and kept takes (MEASURED):
+- Generator calls made: 0.
+- Kept take untouched: r7/LDB_P24_1/gen_takes/AT21-3_m1_t1_gen_t1.png (1672x941, 3,249,045 B, sha256 7305879af2b474ba6d7bfc4344b854cec1bf560e867eecc7ebda3199dc4c2953).
+
+QA sheet and record attached:
+- AT21-3_m1_t1_qa_200_d3.jpg (200% before/after over mouth and left end [520,390,820,580), 294,428 B).
+- LDB-PAINT-9 AT21-3_m1_t1.txt (full record; nothing could not be done as written, every step ran as ordered with 0 generator calls and 0 retouches).
+[attachments, 5, as the mail named them: AT21-3_m1_t1_bare_d3_t1.webp; AT21-3_m1_t1_unwitnessed_key_d3.png; AT21-3_m1_t1_witnesses_d3.tsv; AT21-3_m1_t1_qa_200_d3.jpg; LDB-PAINT-9 AT21-3_m1_t1.txt; each at /home/user/.perplexity/attachments/2760aded89ae49b38e5d5f32b1763df7/; filed by root under r6/marks/inbox/x_ldb_P24_3_row36/]

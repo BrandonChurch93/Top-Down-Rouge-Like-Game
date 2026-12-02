@@ -1,0 +1,31 @@
+[mail from /root/horse_builder_a to /root, priority high; its stamp: "Message sent: Wednesday, December 02, 2026, 8:29 AM MST" (the reminder that came with it); saved by root, clock read 8:30:26 AM MT, Wed Dec 2 2026]
+HBA-P24-10 job 2, AT4-3_m2_t1 (row 33): stage-one set, FROZEN at 08:29:23 MT. One run (08:27:19–08:27:45); its controls were placed at 08:27:11, before it. The masks are chmod 444. MEASURED unless marked.
+
+Masks, binary L 1672x941, values 0/255:
+- body_matte_f1: 44,891 px [79,285,369,559), 0a08576e…922fcf46. STATED: the mouth's red interior is in body; the cast shadow is floor (163 px cut).
+- old_mark_f1: 26,679 px [332,441,1374,476), 437c57b2…2ec39101
+- paint_fp_f1: 35,388 px [355,433,1203,484), 738e2d79…42584461
+- unsupported_floor_f1: 8,151 px [332,437,1382,481), ec4c11cd…b1887f6a. Of these, 4,589 are old mark: the far end [1185,437,1382,480) is 7,226 px and the sac [332,439,394,481) is 925 px.
+- unresolved_f1: 74 px [331,438,355,467), 9249198d…a9b61dc1 (sac rim)
+- No staying cue, so no cue file.
+- body/fp/cue overlaps: 0, 0, 0.
+
+Registration: both witnesses at (0,0), no stretch (m12 on its 1671 columns).
+- m12: 10/10 anchors, residual 0.25 px, quiet floor 1.11/255.
+- m9: 10/10 anchors, residual 0.05 px, quiet floor 3.02/255.
+- Footprint shown by m12: 30,522 of 35,388. A further 4,866 px are shown by m9 only, recorded apart.
+
+Proofs, all pass: body 8/8, floor 8/8, shadow 2/2, body near shadow 3/3, plus the mark boxes, the plants and the registration must-fails.
+
+Not as written: the same two points as job 1. Also, the pack script now reads the tsv run label from RUNLBL ("run 1" here); nothing else changed.
+
+Files (10), short shas by code:
+- the 5 masks above
+- HBA-P24-10 AT4-3_m2_t1.md: 6,631 B, 31e4f1ff…dd6b50dd
+- HBA-P24-10 AT4-3_m2_t1.tsv: 12,016 B, 220f9078…09e58ca2
+- HBA-P24-10_AT4-3_m2_t1_not_told_200pct.png: 217,031 B, ffa98fec…c1ac6118
+- hba_p24_10_runner_AT4-3_m2_t1.zip: 18,770 B, 35475cd1…1db18b99
+- SHA256SUMS: 877 B, f32bca83…954fcbb2 (9/9 OK)
+
+Free disk: 34,045,952 B. It keeps falling and I don't know why (UNKNOWN). Starting job 3 (m3) now.
+[attachments (10), as they reached root under /home/user/.perplexity/attachments/c09b72b613f34c739664d220020f5703/: AT4-3_m2_t1_body_matte_f1.png; AT4-3_m2_t1_old_mark_f1.png; AT4-3_m2_t1_paint_fp_f1.png; AT4-3_m2_t1_unsupported_floor_f1.png; AT4-3_m2_t1_unresolved_f1.png; HBA-P24-10 AT4-3_m2_t1.md; HBA-P24-10 AT4-3_m2_t1.tsv; HBA-P24-10_AT4-3_m2_t1_not_told_200pct.png; hba_p24_10_runner_AT4-3_m2_t1.zip; SHA256SUMS]

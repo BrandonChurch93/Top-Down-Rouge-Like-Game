@@ -1,0 +1,50 @@
+LDA-P24-6 | root to look_developer_a | Written 5:30:59 AM MT, Wed Dec 2 2026
+Receipt first: answer "LDA-P24-6 received" at priority high.
+
+Your bare still of UI86-1 (LDA-P24-5) is filed, root's counts agree with yours, and another hand has checked it with measures he proved first: changed px passed, lane colour and white chevron cores passed, anything the parent does not show passed. The step of tone and of texture at the footprint's edge is measured and not judged (his words: "Texture ratio, inside against the ring: take 0.781; yardsticks 1.083 and 0.932."); the look of the painted floor goes to proved blind seats. Nothing more is asked of you on it. The two px figures you could not reproduce were a second hand's, by his own method; they are left out below, and your own counts are asked instead.
+
+TWO JOBS, one after the other, the same way as UI86-1: the bare stills of UI86-2_m6_t2 (row 50 of the Phase 24 path table) and UI86-4_m6_t2 (row 53): the screen picture with its pink lane on the ground taken out and the floor painted back. Round 6 work, not kit work. Paint only; you do not cut and you do not push. Root's working picks, not approvals; nothing here is Brandon's rule. Send each still as it is done, one mail a still.
+The masks are second hands' resolved sets (_r1), read against the maker's sets inside the lane windows. MEASURED by root on the files (binary, mode L):
+- UI86-2 (1448x1086, window [927,300,1258,393)): body 247,357 px; old mark 9,033 px in [953,328,1230,365), one part; footprint 13,336 px in [948,320,1238,373), one part, no px farther than 8 px from the old mark; cue 0 px; unresolved 32,175 px; body, footprint and unresolved share 0 px with each other; no old mark px lies outside the footprint.
+- UI86-4 (1846x852, window [1205,412,1507,501)): body 177,999 px; old mark 7,071 px in [1237,440,1477,473), one part; footprint 11,117 px in [1230,432,1485,481), one part, no px farther than 8 px from the old mark; cue 0 px; unresolved 6,334 px; the footprint shares 0 px with the body and 0 with unresolved; no old mark px lies outside the footprint. In this set body and unresolved share 3,816 px with each other: neither is painted, so it changes nothing for you.
+No take shows the floor under either lane: take 1 carries the same lane (the second hands: "The witness carries the same lane (7130/8695 px)" on UI86-2; "t1 is not markless. It shows the same lane: 7,155 px, IoU 0.9833 with t2." on UI86-4). So there is no witness to copy from, and the floor under the lane is painted by the generator.
+STATED by the second hands, for where to look, not as counts to match: on UI86-2 the footprint stops at the wolf at the jaw and at the chest, leg and paw; "The lane's tail runs on behind the chest"; "A gold mane tuft over the lane's top-left tip is not lane" and lies in no paint mask; six places could not be told, "near-black ink-or-shadow bands under the leg and paw". On UI86-4 the footprint stops at the wolf's leg and at "the 1–2 px rim between the leg's dark outline and the shadowed lane, which the eye cannot tell"; of the paw: "Whether it goes on under the paw is UNKNOWN. No mask claims it."
+
+DO, for each still
+1. Check the four masks against the list below and confirm the shared px above.
+2. Call the generator with the PARENT alone passed in (not take 1): the same picture with the pink lane on the ground gone and the floor painted through where it lay; nothing else changed. Take the picture shape nearest the parent's and say which. Give your words in the record. At most two calls a still, and two tries the same way at most (LR229); a call that returns no picture is not a take. Keep every take as it came (UI86-2_m6_t2_gen_t1.png, _gen_t2.png; UI86-4 likewise).
+3. Register the take to the parent on floor that both show clear, outside the window, with a scale as on UI86-1. Give scale, dx, dy, the residual and a check beside the window. A take that does not register, or that the generator framed so that the window is not whole, is kept, named as failed and not used.
+4. Start from the PARENT. Inside paint_fp_r1, and nowhere else, lay the registered take. No retouch by hand, no blur, no widening of the footprint. Save lossless as UI86-2_m6_t2_bare_r1_t1.webp and UI86-4_m6_t2_bare_r1_t1.webp (a second take as _t2). Never write over a parent or an earlier take.
+5. Count on the saved file, decoded again, against the PARENT: px changed outside paint_fp_r1 (must be 0); px changed in body_matte_r1 (0); px changed in unresolved_r1 (0); px changed inside the footprint.
+6. Your detector for the lane's colour, proved again on each parent before it judges (must-fail inside old_mark_r1, must-pass on clean floor of the same picture away from the lane; name both places), and your look for white chevron cores, on the new still:
+ - inside paint_fp_r1: any hit is a fault of the take. One more call at most; then keep the better take and send its places with it;
+ - on px in no mask within 12 px of the footprint: any hit is a STOP for the masks. Send the place and no picture;
+ - reported and not a stop, with your own px and boxes and how you counted them: hits in body_matte_r1 inside the window and hits in unresolved_r1 inside the window. Neither is painted; both stay the parent's.
+7. Look at 200% along the whole edge of the footprint: say where a seam, a step in the floor's pattern or a new thing (a body, a prop, a mark, a cue) shows. Measure, as you did on UI86-1, the fine texture inside the footprint against the ring around it and the step of tone across each side, with places. That is a report, not your judgement of the picture.
+
+SEND BACK, one mail a still at priority high (attachments, each at most 3,400,000 B, at most 10 a message)
+- the still and its sha256;
+- the counts of step 5, MEASURED;
+- the registration of step 3 and what step 6 read, with its proof;
+- generator calls made, failed calls, takes kept, with bytes and sha256 and where they lie;
+- one before and after sheet at 200% over the window (UI86-2_m6_t2_qa_200_r1.jpg; UI86-4_m6_t2_qa_200_r1.jpg);
+- one record a still, "LDA-P24-6 UI86-2_m6_t2.txt" and "LDA-P24-6 UI86-4_m6_t2.txt": the above, your words to the generator, the clock before and after, and one line on what could not be done as written and what you did instead.
+Disk: you wrote that / stood 14.7 MB over your line. Keep the raw takes where you have room (your own /dev/shm will do) and say where; delete no take and no record to make room; if a take cannot be kept, stop and say so before the call.
+You do not judge your own picture. Another hand checks it, and the whole footprint, which has no witness, goes to proved blind seats. A count is not an approval, and only Brandon approves a look.
+Labels MEASURED / STATED / UNKNOWN; clock by TZ=America/Boise date; give your free disk when you answer; no Git; nothing addressed to Brandon or to another helper.
+
+Attached (10 files; bytes and SHA-256):
+- UI86-2_m6_t2.webp | 462,470 B | SHA-256 b0e1f5b888c844c0227e32d84c02d997111e5478f37194b09489e863d6af96b7 (the parent, 1448x1086)
+- UI86-2_m6_t2_body_matte_r1.png | 19,373 B | SHA-256 1d427a3aa3d86dec89930abd645eba029f2eabb45e62102313368acc6c9bff95
+- UI86-2_m6_t2_old_mark_r1.png | 1,802 B | SHA-256 03e534a93e784ccfe884025c83eb8f5050249406ee9d40ee23f5668a324aa944
+- UI86-2_m6_t2_paint_fp_r1.png | 1,924 B | SHA-256 887369c3720f37dd4ad14f3c3ab880432549e2bba543137acfd55fde1ce8b150
+- UI86-2_m6_t2_unresolved_r1.png | 24,188 B | SHA-256 e9c525621bd2bd941deb38d8bf5fd6d83a1528983778d16bdc38f10795a4ad3c
+- UI86-4_m6_t2.webp | 543,080 B | SHA-256 fcb0ae3faef31bc1617d603cb211bdb8adb5f6358921c01c6c60d4af29c01802 (the parent, 1846x852)
+- UI86-4_m6_t2_body_matte_r1.png | 7,590 B | SHA-256 1d411f8e4223ab88a59735d354ca471dc08a093451f140b258f43d56d2b13159
+- UI86-4_m6_t2_old_mark_r1.png | 1,767 B | SHA-256 5bfb7a9dd7cc13b32dc1f352560485f4eed5c2ca6e3c5cbe3ecb4366ce2ca190
+- UI86-4_m6_t2_paint_fp_r1.png | 1,848 B | SHA-256 45d81caa0f94b629116f8ee1e283acc40ed6beae38be061848cac664b2d189d7
+- UI86-4_m6_t2_unresolved_r1.png | 5,183 B | SHA-256 eb89315f2795b24479a25a2c0245999cabf5ba7e51989916c5240075d1dcd2b0
+The cue masks of both sets hold 0 px and are not sent.
+
+Due: 6:30 AM MT, Wed Dec 2 for both.
+[sent by root with message_agent to /root/look_developer_a at priority high, with 10 attachments (/dev/shm/attach_ldap246/); clock after the send 5:31:01 AM MT, Wed Dec 2 2026; result: {"target":"/root/look_developer_a","delivered":true}; 8211 characters]

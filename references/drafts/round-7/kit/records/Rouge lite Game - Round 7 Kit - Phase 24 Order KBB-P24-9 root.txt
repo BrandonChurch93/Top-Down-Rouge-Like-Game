@@ -1,0 +1,44 @@
+KBB-P24-9 | root to knight_builder_b | Written 5:43:59 AM MT, Wed Dec 2 2026
+Receipt first: answer "KBB-P24-9 received" at priority high.
+
+Your stage two of AT1-1_m9_t1 (KBB-P24-8) is in and filed, 8 files. Root's own count of your _r1 set agrees with yours (MEASURED): body 1,304 px, cannot tell 69 px, bare floor 137,111 of the 138,484 px of the box. Nothing more is asked of you on it.
+
+ONE JOB: the after-paint check of one new bare still, AT21-3_m1_t1_bare_d3_t1.webp (row 36 of the Phase 24 path table: a leech on bog floor, its long red ground mark taken out). Round 6 work, not kit work. Read-only. You made neither its masks nor its paint, and none of root's orders to you names this still; that is why the check is yours. No look is judged; nothing here is a matter of taste. Root's working picks, not approvals; nothing here is Brandon's rule. Project Planner's words (Planner's, not Brandon's): "A test is proved before it judges"; "A count is not an approval, and only Brandon approves a look." A count of "not judged" or a tie is never added to the passes or to the faults. The definitions are attached (CHECK-DEFINITIONS.txt); a line below names the ones it uses.
+
+What it is. Another helper put the still together from the PARENT: inside paint_fp_d3, and nowhere else, his registered witnesses where they show the floor, and everywhere else one generator take of the same picture, registered to the parent. STATED by him: witness on 8.65% of the footprint (8,700 of 100,586 px: 6,865 from AT21-3_m3_t1 and 1,835 from AT21-3_m2_t1; AT21-3_m3_t2 rejected); 91,886 px (91.35%) have no witness and come from the generator take; his key of that part and his table of offsets are attached. His record and his sheet are not sent: write your own counts first.
+The masks are the maker's third set (_d3). Against _d2 (in the archive), inside [581,461,625,529) only, 277 px went from the body matte to the footprint and 165 px from the body matte to no mask; the 277 were painted. Another hand read those px before the paint; his reading is kept from you until yours is in.
+MEASURED by root: body_matte_d3 60,212 px; paint_fp_d3 100,586 px in [579,424,1486,541); they share 0 px; the cue (staying_cue_d2, in the archive) holds 0 px. Against the parent 100,584 px changed, all inside the footprint, 0 outside it, 0 in the body matte; 2 footprint px are equal to the parent, (1314,430) and (1435,430); the 277 new footprint px are all changed, in [581,462,625,529); the key holds 91,886 px, 0 outside the footprint.
+Two held places, root's working pick. In the box [581,461,625,529) the 165 px lie in no mask ("So the 165 px are in no mask: no hand could prove them, they stay the parent's, and old mark may remain there."). The window [612,440,630,460) was held out of the paint the same way. Report what you read in both; they move no bin.
+
+CHECK. Bin each line passed / fault / not judged (definition 02).
+1. Files (01): each of the ten members of the archive against FILES.tsv; the still, the two _d3 masks, the key and the table against the list below.
+2. Outside the footprint (04): changed px against the parent (the rule is 0), with a planted must-fail.
+3. Body (04): changed px inside body_matte_d3 (the rule is 0), with a planted must-fail.
+3b. The other way round (05): any place where paint ran over the leech or anything that is not floor and that the _d3 matte missed. First the 277 px: what each is on the parent (old mark over floor, plain floor, body, cannot tell), with counts and boxes. Then the whole edge of the footprint against the body. Prove your reader first: must-fail on body px you paint over on a copy, must-pass on far floor. If the reader is not proved clean, give places only, and keep what is STATED by eye at 200% apart from the MEASURED counts.
+4. Old mark left inside the footprint. a1 (06) over the whole footprint: must-fail on the parent's mark, must-pass on clean bog floor away from it. a2 and a3 (07, 08) need a registered witness, so they can judge at most on the px a witness shows as floor; on the 91,886 px with no witness they are not judged. The once-only sensitivity proof that definition 07 asks of a2 has not been made by anyone yet: run a2, give its figures and bin it not judged.
+4o. Old colour just outside the footprint (09): the 4 px band and the 12 px ring, the two held places apart. Do not settle by eye whether a place is the leech's own colour or old wash (its mouth and gum at [600,434,612,445) are crimson by themselves): if the measure cannot tell, the place is not judged and goes to a seat.
+5. Witness (03): register AT21-3_m3_t1 and AT21-3_m2_t1 yourself, then set the painter's offsets beside yours (STATED in his table: m3_t1 dx +0.4161, dy +0.0858; m2_t1 dx +0.5024, dy -0.0166). The part of the footprint each shows as floor; painted floor against witness floor where both show floor.
+5j. The joins: where px fed by a witness meet px fed by the generator take inside the footprint. The step in value across each against the floor's own grain nearby, with a planted hard step as must-fail and unpainted parent floor away from the mark as must-pass.
+6. The part no witness shows. Confirm the key (91,886 px, 0 outside the footprint) and say whether your own registration leaves more or fewer px unshown. On that part:
+ - anything the parent does not show (a body, a prop, a mark, a cue), with its box, by a measure you prove with plants; binned;
+ - measured and not judged: the step in L across the footprint's edge by side (top, bottom, left end, right end), and a fine-texture measure inside against the ring outside; take each the same way across two places of untouched floor of the same size, as the yardstick.
+ Whether the painted floor reads as a patch is a look question: it goes to proved blind seats, and it is not yours or root's to bin.
+7. Seam (10), with the warning written there: a marked parent can pass it too, so it proves no pass alone.
+Then one overall bin for the still, each fault as a place (native half-open box, px), and 200% crops of fault and not-judged places only.
+
+SEND BACK, one mail at priority high (attachments, each at most 3,400,000 B, at most 10 a message): KBB-P24-9-CHECK.md and KBB-P24-9-CHECK.tsv (line, bin, figure, proof, place), your runner, the crops (under 400,000 B in all, each under a name of its own) and SHA256SUMS. MEASURED, STATED and UNKNOWN kept apart; clock by TZ=America/Boise date; give your free disk when you answer. No paint, no generator, no mend of any mask, no Git, nothing addressed to Brandon or to another helper, and no word of this to any seat.
+
+Attached (10 files; bytes and SHA-256):
+- AT21-3_m1_t1_bare_d3_t1.webp | 2,319,944 B | SHA-256 868e27c35a0aaddfe0f7d829a168d67528450630cf0c41aa123df98d074e334e (the still; lossless, 1672x941)
+- LDBP241-AT21-3_m1_t1-ten-files.zip | 2,475,365 B | SHA-256 b74a980c2ef3aa0c4c59e02325e39f29c82dce1be1481ad16870e8e60adc668d (the parent AT21-3_m1_t1.webp, the _d2 masks, the three witnesses and the masks of m2)
+- LDBP241-AT21-3_m1_t1-FILES.tsv | 1,574 B | SHA-256 9f300c80cbc3279a10fb888fd5c03a52d0c27c550776b73fb68f93e35a2d3db5 (member, role, px, bytes, sha256)
+- AT21-3_m1_t1_body_matte_d3.png | 3,864 B | SHA-256 cd9c76678c08f1e2c2548fc1451b22337caabae69d68f05818a9baa73f3d6776
+- AT21-3_m1_t1_paint_fp_d3.png | 2,246 B | SHA-256 b14459bf3bac1f99b8405d88d1931f619ca2622812ff05100b7f943f69e3d039
+- AT21-3_m1_t1_unwitnessed_key_d3.png | 1,319 B | SHA-256 b4e723796bf73c1cbe84e53cc7800834c0b290a606f611082639669b7341ce6b (the painter's; mode 1)
+- AT21-3_m1_t1_witnesses_d3.tsv | 847 B | SHA-256 22d891b7a33d7d4d2a22f1adb0ce746269869b233cdeac30f32cf62a3a38f4c7 (the painter's; STATED)
+- CHECK-DEFINITIONS.txt | 8,499 B | SHA-256 b4c7ca0b047d468ac3aedab689bfeb9b31fb4c655183df3f9e9a610cc0219b14
+- pab68_row20.py | 20,224 B | SHA-256 bb5917664178bf0c917dab773b4a3717e00f7a2cc0f7268994409c2c73fd506c (another hand's runner for lines 1 to 7 on another still; it expects other paths and names: reuse what serves)
+- job3.py | 12,812 B | SHA-256 dc7d2fdd96dbbdc4defa3bf1d35b0f3205dd03ad33daa12bcd7b6d5a25a97b2f (the same hand's runner for a still painted by the generator: changed px, lane colour, edge step, texture, plants; likewise)
+
+Due: 6:55 AM MT, Wed Dec 2.
+[sent by root with message_agent to /root/knight_builder_b at priority high, with 10 attachments (/dev/shm/attach_kbbp249/); clock after the send 5:44:02 AM MT, Wed Dec 2 2026; result: {"target":"/root/knight_builder_b","delivered":true}; 8237 characters]

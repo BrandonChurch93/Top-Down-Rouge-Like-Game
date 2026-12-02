@@ -1,0 +1,21 @@
+# root's own count by r6/tools/root_p24_checks16.py of the bare still of row 20 (look_developer_b, LDB-PAINT-8) against its parent and the masks it was laid on; a mask is 'on' where its value is over 127; a px is 'changed' where any colour channel differs from the parent; boxes native, half-open; clock read 5:04:05 AM MT, Wed Dec 2 2026
+row	still	measure	value	note
+20	AT3-1_m5_t1_bare_h2_t1	the still: bytes, size, sha256	2259744, 1672x941, 78db0b7525fa5842fbc3b7fcde6682be8345a62d1d89a13c8e11faa2d8b98dbc	r6/marks/inbox/x_ldb_P24_2_row20/AT3-1_m5_t1_bare_h2_t1.webp
+20	AT3-1_m5_t1_bare_h2_t1	the parent: bytes, size, sha256	583918, 1672x941, 57bb237073af3bb87c31bcc4ef951576063ef261d52f432e797bf01c6ee69f70	/dev/shm/attach_ldbp242/PCD49-20-AT3-1_m5_t1-01.zip member AT3-1_m5_t1.webp; still mode RGB, parent mode RGB
+20	AT3-1_m5_t1_bare_h2_t1	paint footprint: px, box, bytes, sha256	128643, [721,379,1234,832), 3637, f22e0a6fe3e89286c9aeef982aa90181d7de221b39356c981814a151328846d7	r6/marks/inbox/x_hbb_P24_1/AT3-1_m5_t1_paint_fp_h2.png
+20	AT3-1_m5_t1_bare_h2_t1	body matte: px, bytes, sha256	193505, 5236, 73c74acdd5203ccf84d4f2009d18001a30a4330e7285b263f2a9f402f631dc4d	/dev/shm/attach_ldbp242/PCD49-20-AT3-1_m5_t1-02.zip member AT3-1_m5_t1_body_matte_h1.png
+20	AT3-1_m5_t1_bare_h2_t1	px shared by the footprint and the body matte	0	
+20	AT3-1_m5_t1_bare_h2_t1	changed px: whole still, box	128639, [721,379,1234,832)	
+20	AT3-1_m5_t1_bare_h2_t1	changed px outside the footprint (the rule is 0)	0	none
+20	AT3-1_m5_t1_bare_h2_t1	changed px in the body matte (the rule is 0)	0	none
+20	AT3-1_m5_t1_bare_h2_t1	restore_h1: px, box, bytes, sha256	0, none, 1604, 5477eb4d72e0bf01a74c13e0a4657d020032610b43523177d555fddf04c86185	/dev/shm/attach_ldbp242/PCD49-20-AT3-1_m5_t1-02.zip member AT3-1_m5_t1_restore_h1.png
+20	AT3-1_m5_t1_bare_h2_t1	restore_h1: px shared with the footprint; changed px in it	0; 0	none
+20	AT3-1_m5_t1_bare_h2_t1	staying_cue_h1: px, box, bytes, sha256	0, none, 1604, 5477eb4d72e0bf01a74c13e0a4657d020032610b43523177d555fddf04c86185	/dev/shm/attach_ldbp242/PCD49-20-AT3-1_m5_t1-02.zip member AT3-1_m5_t1_staying_cue_h1.png
+20	AT3-1_m5_t1_bare_h2_t1	staying_cue_h1: px shared with the footprint; changed px in it	0; 0	none
+20	AT3-1_m5_t1_bare_h2_t1	inside the footprint: changed px, px equal to the parent	128639, 4	(1228,627) RGB (145, 127, 26); (910,746) RGB (136, 114, 26); (1188,751) RGB (87, 92, 24); (1172,771) RGB (158, 141, 35)
+20	AT3-1_m5_t1_bare_h2_t1	against the earlier bare still: px that differ inside the footprint (the rule is 0), outside it	0, 196	/dev/shm/attach_ldbp242/PCD49-20-AT3-1_m5_t1-01.zip member AT3-1_m5_t1_bare_d2_t1.webp (2259098 B, sha256 e2de755c3ef6abfc66f67ddd36707787b4fd7c9d0b7f03ba7262e99252ceb56a)
+20	AT3-1_m5_t1_bare_h2_t1	the painter's key of the part no witness showed: px, px outside the footprint, box	0, 0, none	r6/marks/inbox/x_ldb_P24_2_row20/AT3-1_m5_t1_unwitnessed_key_h2.png (270 B, sha256 fc9a2776d3e3e49f699bf0a839dd41f616a165ab9f92c3bb98aa44b3495864d2)
+20	AT3-1_m5_t1_bare_h2_t1	the held window [714,634,780,663): px in the footprint, in the body matte, in neither; changed px	802, 747, 365; 802	
+20	AT3-1_m5_t1_bare_h2_t1	proof of the counter: 1 px planted in outside the footprint at (1520,434) raises its count by	1	pass
+20	AT3-1_m5_t1_bare_h2_t1	proof of the counter: 1 px planted in the body matte at (790,432) raises its count by	1	pass
+20	AT3-1_m5_t1_bare_h2_t1	proof of the counter: the still against itself reads	0	pass

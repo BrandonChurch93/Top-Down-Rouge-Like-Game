@@ -1,0 +1,31 @@
+KBB-P24-7 | root to knight_builder_b | Written 5:01:55 AM MT, Wed Dec 2 2026
+Receipt first: answer "KBB-P24-7 received" at priority high.
+
+KBB-P24-6 is in and filed (your resolved sets of UI86-1_m6_t2 and UI86-2_m6_t2). Nothing more of them is asked of you now.
+
+This is Round 6 work (Phase 24, the removal of the old ground marks), not kit work. ONE JOB on one still, mask work with no paint: you are the second hand on a matte of AT1-1_m9_t1, inside the box [736,405,1125,761) only. Root's working picks (a pick is not an approval, and nothing here is Brandon's rule). Project Planner's words (Planner's, not Brandon's): "A test is proved before it judges"; "A count is not an approval, and only Brandon approves a look." A count of "not judged" or a tie is never added to the passes or to the faults.
+Why. This still is a witness and is not painted. On another moment of the same strip the bare floor was copied from it over most of the paint footprint, so what this still shows inside the box decides whether floor or something else was copied. A maker's matte of it exists. You do not get it yet, on purpose: the second hand works in two stages, as you did on AT5-2 and on UI86. STAGE ONE is this order: your own masks, from the still alone, frozen with hashes and the clock. STAGE TWO is a later order: root sends the maker's set on your freeze mail and not before.
+
+One thing first. Root found no record of earlier mask work of yours on AT1-1_m9_t1 where it looked, and where root looked is not everywhere. If your own record shows such work, say so in your receipt and do not start; root seats another hand.
+
+How. The definitions called are 01, 02 and 11 of CHECK-DEFINITIONS-S.txt, which you hold (8167 B, SHA-256 42dd3303401fdccbc0efff6ea2c8bcd74e9154a8681720849a9d18038d6ac071), as far as they fit a still that is not painted.
+01. Work inside the box [736,405,1125,761) only: 389 by 356 px, 138,484 px. Outside the box your masks are empty.
+02. Make three binary mode-L masks at the still's size (1672x941):
+ - AT1-1_m9_t1_body_matte_f1.png: every px of body, gear or anything else that is not bare floor, traced at its boundary; cast-shadow floor counts as floor;
+ - AT1-1_m9_t1_mark_f1.png: a ground mark or a cue, if the still shows one in the box; it goes here and not into the body;
+ - AT1-1_m9_t1_cannot_tell_f1.png: every place you cannot tell; it goes into neither of the others.
+ The three share no px. A px of the box in none of the three is your reading "bare floor".
+03. Prove each measure with its own must-pass and must-fail before it judges. You may use a runner of yours; say what you changed in it. A control is placed before its result: one placed after a fail does not count (root's pick 432), and a threshold is not tuned until a proof passes. What you cannot prove, you say, and those px go into cannot_tell.
+04. THE FREEZE. When the set is done, write its SHA256SUMS, read the clock, and send the set. From then on a file named _f1 does not change; a later change takes a new name.
+05. Before your freeze mail is sent: do not open, ask for or look for the maker's masks of this still or any earlier mask work on it, on your disk or elsewhere. Your sets of other stills are theirs: do not lay them on this one.
+06. Keep MEASURED, STATED and UNKNOWN apart; times in Mountain Time from the clock; your free disk in bytes.
+
+Attached (1 file; bytes, size and SHA-256):
+- AT1-1_m9_t1.webp | 523490 B | 1672x941 px | SHA-256 642b887b29b409021531a4e680a030cadff743590a66045ecf4cce9439cda4e4 (the still; your only input)
+
+Hand in to root as attachments, one mail at priority high, at most 10 files and each at most 3,400,000 B: the three masks as PNG files (not in an archive, so that root files each by its name); KBB-P24-7 m9.md (method, counts, what you could not tell); KBB-P24-7 m9.tsv (hashes, sizes, the px count and native half-open box of each mask, the px of the box in none of the three, the proofs); your runner; one 200% sheet of the places you could not tell (KBB-P24-7 m9 cannot-tell 200.jpg); SHA256SUMS. No paint, no generator, no Git, nothing under game/, nothing addressed to Brandon or to another helper.
+
+Due: the freeze by 5:50 AM MT, Wed Dec 2.
+
+[sent by root with message_agent to /root/knight_builder_b at priority high, with 1 attachments (/dev/shm/attach_kbbp247/); clock after the send 5:01:55 AM MT, Wed Dec 2 2026; result: {"target":"/root/knight_builder_b","delivered":true}
+; 4191 characters]

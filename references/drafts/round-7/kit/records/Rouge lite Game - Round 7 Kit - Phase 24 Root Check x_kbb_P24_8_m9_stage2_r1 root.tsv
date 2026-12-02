@@ -1,0 +1,25 @@
+# root's own count by r6/tools/root_m9_stage2_17.py: the second hand's stage two set (_r1, knight_builder_b, KBB-P24-8) of AT1-1_m9_t1 against his frozen stage one set (_f1, KBB-P24-7) and the maker's set (_h1, horse_builder_b, HBB-P24-2), inside the ordered box [736,405,1125,761) and outside it; a mask is on where its value is over 127; boxes native, half-open; a place is a group of px that touch by a side or a corner; clock read 5:24:59 AM MT, Wed Dec 2 2026
+measure	value	box or note
+body_matte_r1 (second hand, stage two): px in the box, px outside the box	1304, 0	[736,405,763,472); 1757 B, sha256 43ef794530a873a85f223f2135ebfe8a378331d9f3566a591729a2f604951c30
+mark_r1 (second hand, stage two): px in the box, px outside the box	0, 0	none; 1604 B, sha256 5477eb4d72e0bf01a74c13e0a4657d020032610b43523177d555fddf04c86185
+cannot_tell_r1 (second hand, stage two): px in the box, px outside the box	69, 0	[737,405,765,472); 1730 B, sha256 02fe1d1c25b64ee7d45eabf440190e3d855c79c798c6c263597455abe8465344
+mark_r1 and mark_f1: the same bytes	yes	
+px of the box	138484	
+bare floor in the box (in none of the three): maker _h1, stage one _f1, stage two _r1	136775, 136822, 137111	
+overlap inside _r1 over the whole picture, body_matte with the other two	0	
+overlap inside _r1 over the whole picture, mark with the other two	0	
+overlap inside _r1 over the whole picture, cannot_tell with the other two	0	
+in the box: stage one _f1 body_matte and stage two _r1 cannot_tell	69	[737,405,765,472)
+in the box: stage one _f1 body_matte and stage two _r1 bare floor	91	[736,405,765,473)
+in the box: stage one _f1 cannot_tell and stage two _r1 bare floor	198	[736,405,767,475)
+in the box: px where stage one _f1 and _r1 give the same class, px where they differ	138126, 358	
+in the box: the maker _h1 body_matte and stage two _r1 bare floor	156	[902,405,1093,439)
+in the box: the maker _h1 cannot_tell and stage two _r1 bare floor	180	[901,405,1096,444)
+in the box: px where the maker _h1 and _r1 give the same class, px where they differ	138148, 336	
+places where _f1 and _h1 differ in the box: count, px in all	3, 694	
+place of 358 px	[736,405,767,475)	69 px maker cannot_tell / stage one body_matte / stage two cannot_tell; 91 px maker bare floor / stage one body_matte / stage two bare floor; 198 px maker bare floor / stage one cannot_tell / stage two bare floor
+place of 232 px	[901,417,921,444)	118 px maker body_matte / stage one bare floor / stage two bare floor; 114 px maker cannot_tell / stage one bare floor / stage two bare floor
+place of 104 px	[1070,405,1096,411)	38 px maker body_matte / stage one bare floor / stage two bare floor; 66 px maker cannot_tell / stage one bare floor / stage two bare floor
+of the px that differed: stage two as the maker had them, stage two as stage one had them, stage two as neither	358, 336, 0	
+the stage one guard (cannot_tell_f1, 198 px): in maker body_matte, in maker cannot_tell, maker bare floor; in _r1 body_matte, _r1 cannot_tell, _r1 bare floor	0, 0, 198; 0, 0, 198	
+maker px outside the box: body_matte, mark, cannot_tell	255125, 0, 50136	

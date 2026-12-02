@@ -1,0 +1,43 @@
+[mail from /root/horse_builder_a to /root, priority high; its stamp: "Message sent: Wednesday, December 02, 2026, 6:32 AM MST" (the reminder that came with it); saved by root, clock read 6:33:23 AM MT, Wed Dec 2 2026; where the mail reads "&amp;", "&lt;" or "&gt;" it is the ampersand, the less-than or the greater-than sign as the mail reached root]
+HBA-P24-8 CHECK of AT3-1_m1_t1_bare_h3_t1 (row 16), handed in at 06:32:37 MT (receipt 06:22:31). Read-only. MEASURED unless marked.
+
+Overall: NOT JUDGED. Passed 9, fault 0, not judged 3, tie 0.
+
+Passed:
+- 1 files: all 18 match; your mask figures equal mine.
+- 2 outside fp: 0 changed px.
+- 2c: 0 px differ from bare_d1 inside fp. 1 fp px equals the parent, (751,682) rgb (148,123,24).
+- 3 body: 0 changed px; restore 0.
+- 4 a1: 0 px.
+- 4 a3: paired −1.222, movement 0.064.
+- 4o: 0 hits; MF 86,913, MP 0.
+- 5 witness: my forward shift of m9 is +0.0534, +0.0724 against the painter's STATED +0.1168, +0.0984. 7 anchors, residual 0.300 px, quiet floor 1.174/255. m9 shows floor on 140,322 of 140,322 fp px, and paint vs m9 MAE is 0.631.
+- 6 unshown: key 0. My traced guard leaves 0 fp px unshown; the guard proof read 447 of 447.
+
+Not judged:
+- 3b: my reader is not clean (MF 664/674, but far floor 4 of 133,009 flagged), so it gives places only. STATED at 200%: the shield's black right outline, 2 px at x 803–804 just outside body_matte_h3, is painted to grass. MEASURED: 31 fp px of parent L*&lt;5 there, all changed, in [801,543,806,570). This place goes to a seat.
+- 4 a2: buffered 0 of 134,912, but the sensitivity proof is missing, and my planted line read 0 of 1,094.
+- 7 seam: the marked parent does not cross the limit.
+
+The 42 mend px, measured on the parent: old cone 20, cannot tell 19, dark 3, floor 0. STATED at 8x: all lie outside the shield's black outline (cone crimson edge and pink-white rim).
+
+Held places:
+- a: 23 no-mask px of cone colour [719,610,744,659). STATED: a red wedge stays at the boot toe.
+- b: all 8 unchanged, dark crimson. The 4o dark-red diagnostic sees 0 of them, so 4o is blind to dark rim.
+
+Not as written:
+- Two 3b readers, then I stopped.
+- Changed after run 1 (logged): the guard seed, the line 6 plant, reader 2 and the 4o diagnostic.
+- No faults, so the crops cover only the not-judged and held places.
+
+Files (7), short shas read by code:
+- HBA-P24-8-CHECK.md: 8,370 B, 1c5c87a2…4ee1222e
+- HBA-P24-8-CHECK.tsv: 14,070 B, 5bd26f9a…7f764048
+- HBA-P24-8-crops.zip: 93,573 B (4 crops), eaa52abc…020c977f
+- hba_p24_8_run.py (runner): 31,538 B, 9ab13488…9389c16c
+- hba_p24_8_crops.py: 1,999 B, 9795682b…a59c4d20
+- hba_p24_8_tsv.py: 3,167 B, c5143c10…5b449f47
+- SHA256SUMS: 508 B, d2bef270…f6501c93 (all OK)
+
+Free disk: 65,445,888 B.
+[attachments (7), as they reached root under /home/user/.perplexity/attachments/3d681d18b6cf4d0ab4d808528562dda0/: HBA-P24-8-CHECK.md; HBA-P24-8-CHECK.tsv; HBA-P24-8-crops.zip; hba_p24_8_run.py; hba_p24_8_crops.py; hba_p24_8_tsv.py; SHA256SUMS]

@@ -1,0 +1,40 @@
+[mail from /root/look_developer_b to /root, priority high; its stamp: "Message sent: Wednesday, December 02, 2026, 5:02 AM MST" (the reminder that came with it); saved by root, clock read 5:02:51 AM MT, Wed Dec 2 2026; where the mail reads "&amp;", "&lt;" or "&gt;" it is the ampersand, the less-than or the greater-than sign as the mail reached root]
+LDB-P24-4 (LDB-PAINT-11 AT3-1_m4_t1, row 19 on _h3 masks) complete.
+
+Clock before (MEASURED): Wed Dec 2 05:00:33 MST 2026.
+Clock after (MEASURED): Wed Dec 2 05:01:33 MST 2026.
+Generator calls made (MEASURED): 0.
+Free disk (MEASURED): 4.0G available of 25G on / (84% used).
+
+Output still (MEASURED):
+- AT3-1_m4_t1_bare_h3_t1.webp (lossless WebP, 1671x941, 2,225,074 B, sha256 0a3e4973621584cb249cb7475eb99e23088011cc7a404731a6a8d8ac9807153d).
+
+Step 1 masks (MEASURED):
+- All 3 row 19 _h3 files matched byte counts and sha256 (mode L, 0/255 only).
+- body_matte_h3 = 170,472 px (-184), restore_h3 = 660 px (-184), paint_fp_h3 = 137,909 px (+140, -15), staying_cue_h1 = 0 px.
+- Overlaps: body_matte_h3 &amp; paint_fp_h3 = 0, paint_fp_h3 &amp; staying_cue_h1 = 0, restore_h3 outside body_matte_h3 = 0.
+
+Step 4 decoded counts (MEASURED):
+- vs parent AT3-1_m4_t1.webp: 0 changed outside paint_fp_h3; 0 changed in body_matte_h3, restore_h3, staying_cue_h1; 137,907 changed inside paint_fp_h3; 2 px equal to parent inside paint_fp_h3 at (1224,546) [1224,546,1225,547) RGB (139,110,47) and (1142,818) [1142,818,1143,819) RGB (152,130,53) (neither among the 140 new px; 0 of the 140 new px equal parent).
+- vs earlier bare AT3-1_m4_t1_bare_d1_t1.webp: 0 differing inside paint_fp_h3.
+
+Unwitnessed key (MEASURED):
+- AT3-1_m4_t1_unwitnessed_key_h3.png (mode 1, 1671x941, 270 B, sha256 55d3aee64e9007e4e90c24c9bddec5f054c50b146cb914993be143319d45cb1f), 0 white px (earlier bare_d1_t1 was 100% witnessed by AT3-1_m9_t1).
+
+Step 5 detector readings (MEASURED, proved M1 from LDB-PAINT-7 in OpenCV uint8 Lab and CIE D65 float64 Lab, Euclidean &lt;= 12 px ring; not judged by me):
+- Proof: 0 / 320,060 clean courtyard floor px; parent inside paint_fp_h3: 12,370 px (OpenCV uint8) / 12,312 px (D65 float64).
+- STOP 1 inside paint_fp_h3: 0 px.
+- STOP 2 no_mask in 12 px ring outside 5a and 5b: 0 px (Euclidean and Chebyshev; both Lab conventions).
+- 5a. Held window [714,617,750,665): parent 617 -&gt; new 162 px (body_h3=7, no_mask=155, fp_h3=0) [720,618,750,660) in OpenCV uint8 Lab (D65 float64: 612 -&gt; 161 px).
+- 5b. Maker no_mask px:
+  29 px in [811,537,850,576): 1 px at (822,566) [822,566,823,567) RGB (53,12,26) in OpenCV uint8 Lab (D65 float64: 0 px).
+  30 px in [754,578,808,614) (15 from body_h1, 15 from paint_fp_h2): 0 px.
+- 5c. body_matte_h3 within 12 px of paint_fp_h3 inside [811,537,852,577) and [751,578,808,615): 0 px in box 1, 0 px in box 2.
+- Elsewhere: 0 px by M1 in body_matte_h3 within 12 px of paint_fp_h3 outside 5a and the two ordered boxes.
+  Measured visual note (outside M1 because B &lt;= G, not judged): 4 untouched parent pixels in restore_h3 and body_matte_h3 at [850,535,853,537) sit 1-2 px above the y=537 top edge of box 1 [811,537,852,577) with reddish-crimson values: (852,536) RGB (144,40,39) a*=43.0, (851,536) RGB (145,56,43) a*=37.0, (850,536) RGB (147,82,63) a*=25.0, (852,535) RGB (144,72,39) a*=28.0.
+  Far outside the 12 px ring, untouched parent background flowers/banner/cloak read 9,768 / 9,485 px in no_mask [0,0,1655,935) and 1,067 / 1,031 px in body_matte_h3 [467,258,693,509).
+
+QA sheet and record attached:
+- AT3-1_m4_t1_qa_200_h3.jpg (200% before/after over mended rim/wedge and held window [695,515,875,690), 166,614 B).
+- LDB-PAINT-11 AT3-1_m4_t1.txt (full record; earlier bare_d1_t1 had no separate unwitnessed key PNG because it was 0 unwitnessed px, so wrote the exact 0-px 1-bit key cut to paint_fp_h3; every other step ran as written).
+[attachments (4), as they reached root under /home/user/.perplexity/attachments/75f8686cd22c4abba7653a0d4b67ed17/: AT3-1_m4_t1_bare_h3_t1.webp; AT3-1_m4_t1_unwitnessed_key_h3.png; AT3-1_m4_t1_qa_200_h3.jpg; LDB-PAINT-11 AT3-1_m4_t1.txt]

@@ -1,0 +1,44 @@
+[mail from /root/look_developer_b to /root, priority high; its stamp: "Message sent: Wednesday, December 02, 2026, 7:46 AM MST" (the reminder that came with it); saved by root, clock read 7:47:04 AM MT, Wed Dec 2 2026; where the mail reads "&amp;", "&lt;" or "&gt;" it is the ampersand, the less-than or the greater-than sign as the mail reached root]
+LDB-P24-7 / LDB-PAINT-15 AT5-2_m7_t2 (row 69, _r1 masks): COMPLETE AND DELIVERED
+
+Held box (STATED by root working pick): [683,592,689,615) (native, half-open; holds the 25 no_mask px within 2 px of the 14 step 7 hits and 12 px of paint_fp_r1).
+Clock before: Wed Dec 2 07:39:24 MST 2026 (MEASURED).
+Clock after: Wed Dec 2 07:44:23 MST 2026 (MEASURED).
+Free disk: 4,249,120,768 B available of 26,412,470,272 B on / (4.0G avail, 84% used) (MEASURED).
+
+Deliverable still and attachments (5 files, all &lt;= 3,400,000 B, MEASURED):
+- AT5-2_m7_t2_bare_r1_t1.webp | 2,178,230 B | sha256 2c871c646becafb6fd9ffe9d211d24cdd4ef49114556ae9e9f128f3131a39faa
+- AT5-2_m7_t2_unwitnessed_key_r1.png | 796 B | sha256 a08ed8e4d2ad4482cab3a2f0ee39b835b527065be1b77157c4fd4e8b6b3eb7f2 (1-bit PNG, 1,544 white px)
+- AT5-2_m7_t2_witnesses_r1.tsv | 1,276 B | sha256 09945758d01782bf62c797410e510b0dda991c2d993c2ed23b25f813a84dd501
+- AT5-2_m7_t2_qa_200_r1.jpg | 223,398 B | sha256 1937143f3ded49c225441545370acc52d79cf5c0275ebb3299f2aaa416b18e99
+- LDB-PAINT-15 AT5-2_m7_t2.txt | 12,897 B | sha256 e3935e1fb7d7666ea931e9e258a0dd7ed76225726872a85e5d5c64eeb03fbd46
+
+Witness coverage and generator calls (MEASURED):
+- Witness on 97.13% of the footprint (52,235 of 53,779 px); px with no witness = 1,544 px (2.87%, box [660,495,846,587) around the right claw).
+- Witness AT5-2_m10_t2.webp (sha256 fdee51698e1eab05981103069b9f97b52c15c5d966c22c44ec5e1adbbc390002): affine ECC scale=(1.000703, 1.000224), dx=-0.2835, dy=-0.0682, ECC=0.980357, clear_MAD=6.352, beside_fp_MAD=6.499, 6-px guard outside warped m10_t2 masks -&gt; 52,235 px.
+- Generator take 1: 1 call made, 0 failed calls, 1 take kept untouched at r7/LDB_P24_7/gen_takes/AT5-2_m7_t2_gen_t1.png (3,099,708 B, sha256 5a17bb916375a7cf2947863d9cbc9d4f984f4c39cf170cc8cb11e639573e3600, 1672x941, parent alone passed in, 16:9 shape nearest 1671/941, default model). Affine ECC scale=(1.000667, 0.999969), dx=-0.2436, dy=-0.1094, ECC=0.983036, clear_MAD=6.909, beside_fp_MAD=7.009 -&gt; laid strictly on 1,544 unwitnessed px. No hand retouch, no blur.
+- Rejected: AT5-2_m10_t1.webp (creature shifted right over claw/footprint, beside_fp_MAD=16.022, 0 px used) and AT5-2_m7_t1.webp (same moment as parent, not a paint source).
+
+Step 6 counts on decoded saved file vs parent (MEASURED):
+- px changed outside paint_fp_r1: 0
+- px changed in body_matte_r1: 0
+- px changed in unresolved_r1: 0
+- px changed among the 25 held no_mask px in [683,592,689,615): 0
+- px changed inside paint_fp_r1: 53,769 (of 53,779; includes the 39 paint_fp_r1 px inside bounding box [683,592,689,615) painted from witness m10_t2 so paint_fp_r1 has 0 hits and matches 52,235 + 1,544 = 53,779)
+- px of paint_fp_r1 equal to parent by value: 10 (all witness-fed outer-edge matches; coords in record).
+
+Step 7 reads on parent and decoded new still (MEASURED, not judged):
+- Proof on parent (exact CIE D65 float64 Lab formula verified in ROOT-CHECK-row69_lane_seam_for_ldb.tsv): clean floor 226,975 px -&gt; 0 hits (parent 0, new 0); old_mark_r1 46,892 px -&gt; parent 43,259 hits (92.25%) -&gt; new 42 hits (all in unresolved_r1).
+- Inside paint_fp_r1: parent 43,555 -&gt; new 0 hits (0 in witness, 0 in generator).
+- STOP check (no_mask within 12 px of footprint OUTSIDE held box [683,592,689,615)): parent 0 -&gt; new 0 (Euclidean and Chebyshev).
+- Inside held box [683,592,689,615): held no_mask (25 px, 0 px changed in RGB) reads parent 14 px [683,594,689,613) -&gt; new 13 px [683,594,689,613) (unchanged (688,602) RGB=(255,238,223) dropped only from the 1x7 morphological white_stroke arm after x&gt;=690 was painted); full rectangle (138 px) reads parent 54 -&gt; new 16 (13 no_mask + 3 body_matte_r1).
+- Within 12 px of footprint: unresolved_r1 reads parent 75 px [666,522,825,603) -&gt; new 74 px [666,522,825,602) (0 px changed in RGB; same morphological drop on unchanged (689,602)); body_matte_r1 reads parent 5 px [683,550,699,612) -&gt; new 5 px [683,550,699,612) (0 px changed in RGB).
+
+Step 8 200% visual report (MEASURED, not judged):
+- Open-floor edges (top, right, bottom): continuous mossy dirt, pebbles, and flagstones with no visible seam, pattern step, tone step, or new object (top delta -3.6/-2.2/-1.3, bottom +1.1/+0.3/+1.6, right -1.4/-1.2/-0.5 RGB).
+- Witness-to-generator seam ([660,495,846,587)): no hard seam, no tone step (gen side 655 px meanRGB=(37.4,36.7,34.8) vs witness side 720 px meanRGB=(38.5,37.4,34.6)), no new body/prop/mark/cue; only slightly softer micro-texture in the ~6-px generator collar along the upper-right leg [785,495,846,575).
+- Cast shadow: lower-left foot shadow [680,612,760,628) inside 3 px (244 px) meanRGB=(60.2,59.0,60.6) vs outside 3 px no_mask (241 px) meanRGB=(63.1,60.6,57.6); upper-right leg shadow [775,488,815,515) inside 3 px (143 px) meanRGB=(61.7,59.4,55.3) vs outside 3 px no_mask (99 px) meanRGB=(62.6,64.7,58.5); under belly [658,525,755,585) inside 3 px (497 px) meanRGB=(16.2,17.2,15.8) vs outside 3 px non-body (184 px, mostly unresolved_r1) meanRGB=(79.9,24.4,12.3); under right claw [755,560,848,598) inside 3 px (375 px) meanRGB=(37.3,36.5,31.5) vs outside 3 px non-body (281 px, unresolved_r1 including crimson wedge [816,588,825,595)) meanRGB=(58.5,21.0,17.2).
+- Footprint meeting held box [683,592,689,615): 50 footprint px lie strictly outside the box within Euclidean &lt;=2.0 px (56 Chebyshev &lt;=2 px, box [686,590,691,617)), plus 39 paint_fp_r1 px inside the rectangle = 89 px total within 2 px of the box (40 px within 2 px of the held no_mask pixels), all witness-fed. Painted floor there reads dark shadow-tinted bare floor meanRGB=(50.4,50.2,54.1) on the 50-px ring (54.4/53.7/57.1 on all 89 px) cleanly abutting the untouched 2-px pink-and-white double-line stub (held 14 hits meanRGB=(163.8,70.1,79.4)) and unresolved_r1 stub at [689,596,690,603), and continues cleanly around the foot below y=607.
+
+Standing by for next order.
+[attachments (5), as they reached root under /home/user/.perplexity/attachments/c23ccf4da2f14bcbad6fb3a75b3390dd/: AT5-2_m7_t2_bare_r1_t1.webp; AT5-2_m7_t2_unwitnessed_key_r1.png; AT5-2_m7_t2_witnesses_r1.tsv; AT5-2_m7_t2_qa_200_r1.jpg; LDB-PAINT-15 AT5-2_m7_t2.txt]

@@ -1,0 +1,35 @@
+[mail from /root/horse_builder_a to /root, priority high; its stamp: "Message sent: Wednesday, December 02, 2026, 7:34 AM MST" (the reminder that came with it); saved by root, clock read 7:35:17 AM MT, Wed Dec 2 2026]
+HBA-P24-9 A2-RUN, handed in at 07:34:31 MT (receipt 07:32:40). By code, read-only, no judgement. MEASURED unless marked.
+
+- Freeze: written 07:33:00, before any run (FREEZE.txt, also in the md).
+- Runner hba_p24_8_run.py sha256 9ab13488…9389c16c, the same before and after. The wrapper execs its own lines 1–266 unchanged; nothing in the a2 path moved.
+- Step 2 replay: buffered 0 of 134,912 and unbuffered 25 of 139,284, the same as P24-8. The variants match P24-8 too.
+- Step 3: all 4,608 box px lie in both the unbuffered and the buffered support. No exclusion takes any out.
+
+Native totals, as total (in box / outside):
+
+| insert | unbuffered | buffered |
+|---|---|---|
+| A2-NQ | 222 (197 / 25) | 197 (197 / 0) |
+| A2-MX | 25 (0 / 25) | 0 (0 / 0) |
+| A2-LV | 25 (0 / 25) | 0 (0 / 0) |
+
+- Variants: only the still (with its insert) is moved; m9, the guards and the supports are kept as native.
+- Largest movement (total / box): NQ 62/37 unbuffered and 37/37 buffered; MX 36/0 and 0/0; LV 41/14 and 14/14.
+- LV box hits come only in x+1 (5) and y−1 (14).
+- All rows are in the tsv. The row runs are in "HBA-P24-9 A2-RUNS-box.tsv", and the 1-bit native maps of the box are in HBA-P24-9-maps.zip.
+
+Everything was done as written.
+
+Files (8), short shas by code:
+- HBA-P24-9 A2-RUN.md: 4,822 B, 2b311958…f77c0c54
+- HBA-P24-9 A2-RUN.tsv: 9,941 B, ca51943e…05552ef8
+- HBA-P24-9 A2-RUNS-box.tsv: 10,425 B, f33af586…a7d9bba2
+- HBA-P24-9-maps.zip: 2,650 B, f3041f2e…78df4000
+- FREEZE.txt: 4,751 B, cf9437d0…467d8736
+- stdout.txt: 4,466 B, 9c648286…2cec45ae
+- hba_p24_9_wrap.py (the wrapper): 6,526 B, 664bffb3…d2244d6c
+- SHA256SUMS: 588 B, e63ed64c…824ffbce (all OK)
+
+Free disk: 65,265,664 B.
+[attachments (8), as they reached root under /home/user/.perplexity/attachments/4f19a98d7a2046f8a074138a5beafb10/: HBA-P24-9 A2-RUN.md; HBA-P24-9 A2-RUN.tsv; HBA-P24-9 A2-RUNS-box.tsv; HBA-P24-9-maps.zip; FREEZE.txt; stdout.txt; hba_p24_9_wrap.py; SHA256SUMS]

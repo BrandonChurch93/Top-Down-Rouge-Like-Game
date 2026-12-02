@@ -1,0 +1,69 @@
+LDB-P24-5 | root to look_developer_b | Written 5:52:38 AM MT, Wed Dec 2 2026
+Receipt first: answer "LDB-P24-5 received" at priority high.
+
+Your two stills of LDB-P24-4 (rows 16 and 19 on _h3) are in and filed; root's count agrees with yours on both. Row 16 goes to another hand. Row 19 comes back to you below, for two px.
+
+TWO STILLS, each put together from the parent and your earlier bare still. NO generator call. Round 6 work on the attack strips, not kit work. Paint only; you do not cut and you do not push. The picks are root's working picks, not approvals; nothing here is Brandon's rule.
+
+A. LDB-PAINT-12: the bare still of AT23-6_m3_t1 (row 45 of the Phase 24 path table) on the mended _d3 masks.
+What happened since your first still of it (AT23-6_m3_t1_bare_d1_t1, LDB-PAINT-1). A checker found one fault on it, in his words: "solid bronze heel trim replaced by bare green floor: 10 px in [691,337,693,342), all in paint_fp". The masks were then mended twice inside the box [683,300,739,354): as _d2 by one hand and as _d3 by another. A reader with no record on the still read _d3, and his bin is FAULT. His words: "The fault: body or gear in no mask, not in body_matte_d3. 269 px in [683,300,731,346) after ties." And two smaller ones: "1 px gear still in fp_d3 at [721,315,722,316). It is dark and has no lit core." and "1 px of old mark that fp_d1 held, now in no mask, at [730,317,731,318)."
+Root's working pick: no third mend. The still is painted on _d3 as it stands and the fault is written on its record. Paint touches the footprint only, so gear in no mask stays the parent's and is not harmed; the one gear px in the footprint is left out of the paint; the one old-mark px in no mask stays, and the checker is told.
+MEASURED by root (table attached, ROOT-PRE-LDB-P24-5_rows45_19.tsv):
+- body_matte_d3 63,717 px; paint_fp_d3 33,051 px; staying_cue_d2 6,548 px, px for px the _d1 cue. The footprint shares 0 px with the body and 0 px with the cue, and holds 0 px that paint_fp_d1 did not hold. Body and cue share 856 px, as in _d1; that is known and is not a fault.
+- your earlier bare still differs from the parent at 33,474 px, all inside paint_fp_d1. 33,039 of them lie in paint_fp_d3. The other 435, in [687,310,733,352), lie outside it now and go back to the parent.
+- 12 px of paint_fp_d3 equal the parent in your earlier still.
+- the px (721,315) lies in paint_fp_d3: the parent has RGB (77, 89, 76) there, your earlier still (21, 76, 48).
+- the px (730,317) lies in no mask: the parent has RGB (86, 43, 55) there.
+- the 10 px of the first fault, [691,337,693,342), all lie in body_matte_d3 now.
+
+DO, for A
+1. Check the three masks and the zip against the list below. Confirm the 0 px shares named above. The zip holds the parent and your earlier bare still in case you no longer hold them; if you do, they must equal yours.
+2. Start from the PARENT, AT23-6_m3_t1.webp. Inside paint_fp_d3, and nowhere else, copy the px of your earlier bare still, AT23-6_m3_t1_bare_d1_t1.webp: same grid, no registration, no resampling. ONE px of the footprint is not copied and stays the parent's: (721,315). Outside paint_fp_d3 every px stays the parent's. No generator call, no witness copy, no retouch. Do not widen the footprint and do not put a held place back.
+3. Save lossless as AT23-6_m3_t1_bare_d3_t1.webp. Never write over a parent or an earlier take.
+4. Count on the saved file, decoded again. Against the PARENT: px changed outside paint_fp_d3 (must be 0); px changed in body_matte_d3 and in staying_cue_d2 (0 each); px changed inside paint_fp_d3 (root expects 33,038); px of paint_fp_d3 equal to the parent (root expects 13: the 12 above and (721,315)). Against your earlier bare still: px that differ inside paint_fp_d3 (must be 1, at (721,315)); px your earlier still had changed that are the parent's again (root expects 436: the 435 and (721,315)). If a count of yours differs from root's, send yours and say so. Do not bend the picture to the number.
+5. Your own detector, proved as before (must-fail on the parent's mark, must-pass on clean floor), on the new still. No mask means: not body_matte_d3, not paint_fp_d3, not staying_cue_d2.
+ - inside paint_fp_d3, other than at (721,315): any hit is a STOP;
+ - on px in no mask in the 12 px ring outside the footprint, outside the box named under a.: any hit is a STOP;
+ - reported and NOT a stop, with px and boxes, not judged by you:
+   a. px in no mask inside the mend box [683,300,739,354). They stay the parent's and old mark may remain on them: (730,317) for one, and (732,322) to (732,324), which the maker could not tell. They go to blind readers;
+   b. the px (721,315);
+   c. hits inside body_matte_d3 within 12 px of the footprint.
+ If a STOP is met, send the place instead of the picture, as you did before.
+
+B. LDB-PAINT-13: the bare still of AT3-1_m4_t1 (row 19) on the _h4 masks. Two px.
+What happened. A reader found a fault in the _h3 mend. His words: Row 19, AT3-1_m4_t1: fault. Words: "body px taken out of body_matte". 2 px in [775,573,814,601), at (775,600) and (813,573). The maker mended once more, as _h4, at nine named px. MEASURED by root (table attached, ROOT-CHECK-x_hbb_P24_5_row19_h4.tsv):
+- body_matte and restore each gained 5 px, (761,609), (769,604), (775,600), (812,574) and (813,573), and lost 4, (850,536), (851,536), (852,535) and (852,536): the four of your visual note.
+- paint_fp gained 2 px, (851,536) and (852,536), and lost none. (850,536) and (852,535) are in no mask now.
+- whole: body_matte_h4 170,473 px, restore_h4 661 px, paint_fp_h4 137,911 px. The footprint shares 0 px with the body and 0 px with restore, and restore lies inside the body. Nothing changed outside the two boxes [811,533,856,577) and [751,578,808,615).
+- your _h3 still is the parent outside paint_fp_h3 and your earlier bare still inside it, px for px. At the two new px your earlier bare still has RGB (142, 129, 34) and (143, 128, 33), and the parent (145, 56, 43) and (144, 40, 39).
+
+DO, for B
+1. Check the three _h4 masks against the list below. Confirm the 0 px shares. The staying cue (_h1, 0 px), the parent, your earlier bare still and your _h3 still are the ones you hold.
+2. Start from the PARENT. Inside paint_fp_h4, and nowhere else, copy the px of your earlier bare still (AT3-1_m4_t1_bare_d1_t1.webp), as in LDB-P24-4. The result must differ from your _h3 still (2,225,074 B) at exactly two px, (851,536) and (852,536).
+3. Save lossless as AT3-1_m4_t1_bare_h4_t1.webp. Never write over a parent or an earlier take.
+4. Count on the saved file, decoded again. Against the PARENT: px changed outside paint_fp_h4 (must be 0); px changed in body_matte_h4, in restore_h4 and in staying_cue_h1 (0 each); px changed inside paint_fp_h4 (root expects 137,909); px of paint_fp_h4 equal to the parent (root expects 2, the two you named before). Against your _h3 still: px that differ (must be 2). Against your earlier bare still: px that differ inside paint_fp_h4 (must be 0).
+5. Your detector as in LDB-P24-4, with paint_fp_h4 and body_matte_h4 in place of the _h3 files. Reported and NOT a stop: a. the held window [714,617,750,665); b. the px the maker left in no mask inside his two boxes, (850,536) and (852,535) new among them; c. hits inside body_matte_h4 within 12 px of the footprint, inside the two boxes.
+
+SEND BACK, one mail for each still as it is done, at priority high (attachments, each at most 3,400,000 B, at most 10 a message)
+- the new bare still and its sha256;
+- the counts of step 4, MEASURED;
+- what step 5 read at a. to c., and anything it read elsewhere;
+- the 1-bit key of the part no witness showed, from your earlier still, cut to the new footprint (AT23-6_m3_t1_unwitnessed_key_d3.png, AT3-1_m4_t1_unwitnessed_key_h4.png), with its px;
+- one before and after sheet at 200%: for A over the mend box with 20 px around it (AT23-6_m3_t1_qa_200_d3.jpg); for B over the 20 px around the two px (AT3-1_m4_t1_qa_200_h4.jpg);
+- one record, "LDB-PAINT-12 AT23-6_m3_t1.txt" and "LDB-PAINT-13 AT3-1_m4_t1.txt": the above, the clock before and after, generator calls made (0), and one line on what could not be done as written and what you did instead.
+You do not judge your own picture. Another hand checks it. A count is not an approval, and only Brandon approves a look.
+Labels MEASURED / STATED / UNKNOWN; clock by TZ=America/Boise date; give your free disk when you answer; no Git; nothing addressed to Brandon or to another helper.
+
+Attached (9 files; bytes and SHA-256):
+- PCD49-45-AT23-6_m3_t1-01.zip | 2,811,658 B | SHA-256 3de19c0a0feb0877fafadefa18652eb412c553923e54e7cf05fab0b5807d6b6c (two members: the parent AT23-6_m3_t1.webp, 1672x941, 585,544 B, SHA-256 be9d2d0a7f934b2aa262ef5d4f9e23854ddce96f1ff9b76f84c35e0e6b03556f; and your earlier bare still AT23-6_m3_t1_bare_d1_t1.webp, 2,225,850 B, SHA-256 01727820e9891f09f1dc911d0568063a4614671cfac216df0b51b4ad431f30c5)
+- AT23-6_m3_t1_body_matte_d3.png | 3,655 B | SHA-256 25dc1cb0d639b02845c3e529b950f971dd7dedd1a1d916f6afca62702ff13218
+- AT23-6_m3_t1_paint_fp_d3.png | 2,034 B | SHA-256 bc20e9e453d8fe89cc7e94e1b0bb86af07814263f1b34b35da24f7a16788aad7
+- AT23-6_m3_t1_staying_cue_d2.png | 3,815 B | SHA-256 b1c2c1c6a059196bca09065861aced7fe1511c4a129f087466b481c26321204d
+- AT3-1_m4_t1_body_matte_h4.png | 4,754 B | SHA-256 35eacfd4e49ba58a76e9c5bbe24e9a3776ca32c27e483512b0dac98ac07340d6
+- AT3-1_m4_t1_restore_h4.png | 2,043 B | SHA-256 471a1b478e49ba8b0a41caa3b94b7c3129988d0ad1b3f6ad7bbea1e07e381cd4
+- AT3-1_m4_t1_paint_fp_h4.png | 3,631 B | SHA-256 6fb5bbb39661845230c02151078ee4c5e709d8bc49364cb8652c41dc22e4f52a
+- ROOT-PRE-LDB-P24-5_rows45_19.tsv | 5,107 B | SHA-256 12c1f2b48048caaaa2a4c93916bc2fabdf277d2872a0d289c53f24d146b9bd93 (root's measure for both stills)
+- ROOT-CHECK-x_hbb_P24_5_row19_h4.tsv | 2,306 B | SHA-256 c58b4ac19d1bff14bb93bdaad2a18fc36c064cedb4ab2f963e88a3bca8380f23 (root's count of the _h4 mend)
+
+Due: A by 6:20 AM MT, Wed Dec 2, B by 6:30 AM MT, Wed Dec 2.
+[sent by root with message_agent to /root/look_developer_b at priority high, with 9 attachments (/dev/shm/attach_ldbp245/); clock after the send 5:52:44 AM MT, Wed Dec 2 2026; result: {"target":"/root/look_developer_b","delivered":true}; 9967 characters]

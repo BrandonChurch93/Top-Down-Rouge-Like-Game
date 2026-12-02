@@ -1,0 +1,25 @@
+# root's own count by r6/tools/root_p24_checks15.py of the maker's _h3 mend of rows 16 and 19 (HBB-P24-4): body_matte_h3 and restore_h3 against _h1, paint_fp_h3 against paint_fp_h2, the painter's stop masks, and the boxes root ordered; a mask is on where its value is 255; boxes are native half-open; clock read 4:52:24 AM MT, Wed Dec 2 2026. A count, not a judgement and not an approval.
+row	still	what	a	b	c	d
+16	AT3-1_m1_t1	grid of the three _h3 masks and of the parent; mode L and values 0 or 255 only	1672x941	1672x941	yes	
+16	AT3-1_m1_t1	body_matte_h3 against _h1: added, removed, box of the change, whole px now	0	50	[757,572,800,602)	154812
+16	AT3-1_m1_t1	restore_h3 against _h1: added, removed, box of the change, whole px now	0	50	[757,572,800,602)	1789
+16	AT3-1_m1_t1	paint_fp_h3 against _h2: added, removed, box of the change, whole px now	42	0	[757,572,800,602)	140322
+16	AT3-1_m1_t1	px changed in any channel; outside the ordered boxes (must be 0); box of all change	50	0	[757,572,800,602)	
+16	AT3-1_m1_t1	in the box [757,572,800,602): fp added, fp removed, body removed, newly in no mask (of those: from body_h1, from fp_h2)	42	0	50	8 (8, 0) [766,574,798,597)
+16	AT3-1_m1_t1	shared px, a to c (each must be 0): body_h3 and fp_h3; fp_h3 and staying_cue_h1; restore_h3 outside body_h3. And d, which is the mend itself and no fault: px that moved from body_h1 into paint_fp_h3	0	0	0	42
+16	AT3-1_m1_t1	the painter's stop px: all, now in paint_fp_h3, still in body_matte_h3, in no mask (with places)	24	24	0	0 
+16	AT3-1_m1_t1	file AT3-1_m1_t1_body_matte_h3.png: bytes, sha256	4071	f07a0697670974f21e6fa986e25e3e2da087f44ca32774ab6e8b11f56cc5d104		
+16	AT3-1_m1_t1	file AT3-1_m1_t1_restore_h3.png: bytes, sha256	1964	80bc2cd120cbab3c4888ce0b2863b2f7a8bc95e4496f337a8d842285654d61eb		
+16	AT3-1_m1_t1	file AT3-1_m1_t1_paint_fp_h3.png: bytes, sha256	3627	1d6240d0b410b8605f2f64caa2fee168681b168fd82328e5fbb99339e84fc66c		
+19	AT3-1_m4_t1	grid of the three _h3 masks and of the parent; mode L and values 0 or 255 only	1671x941	1671x941	yes	
+19	AT3-1_m4_t1	body_matte_h3 against _h1: added, removed, box of the change, whole px now	0	184	[754,537,852,614)	170472
+19	AT3-1_m4_t1	restore_h3 against _h1: added, removed, box of the change, whole px now	0	184	[754,537,852,614)	660
+19	AT3-1_m4_t1	paint_fp_h3 against _h2: added, removed, box of the change, whole px now	140	15	[758,537,852,612)	137909
+19	AT3-1_m4_t1	px changed in any channel; outside the ordered boxes (must be 0); box of all change	199	0	[754,537,852,614)	
+19	AT3-1_m4_t1	in the box [811,537,852,577): fp added, fp removed, body removed, newly in no mask (of those: from body_h1, from fp_h2)	137	0	166	29 (29, 0) [811,537,850,576)
+19	AT3-1_m4_t1	in the box [751,578,808,615): fp added, fp removed, body removed, newly in no mask (of those: from body_h1, from fp_h2)	3	15	18	30 (15, 15) [754,578,808,614)
+19	AT3-1_m4_t1	shared px, a to c (each must be 0): body_h3 and fp_h3; fp_h3 and staying_cue_h1; restore_h3 outside body_h3. And d, which is the mend itself and no fault: px that moved from body_h1 into paint_fp_h3	0	0	0	140
+19	AT3-1_m4_t1	the painter's stop px: all, now in paint_fp_h3, still in body_matte_h3, in no mask (with places)	123	122	0	1 (822,566)
+19	AT3-1_m4_t1	file AT3-1_m4_t1_body_matte_h3.png: bytes, sha256	4755	fc00a9bce697f518eddcc19867a55fa79b25b7d968584eeb8b68407ee9652107		
+19	AT3-1_m4_t1	file AT3-1_m4_t1_restore_h3.png: bytes, sha256	2040	8fc00ac7ce181c4cc132e5ea87ee764ea2ddfcd3375fbf1da28ab52e681d5954		
+19	AT3-1_m4_t1	file AT3-1_m4_t1_paint_fp_h3.png: bytes, sha256	3630	85fab126914a548db15c6a26ba984cb0f47c9e92bee37b96d1456174740828f1		

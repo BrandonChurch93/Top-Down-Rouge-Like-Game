@@ -1,0 +1,50 @@
+LDA-P24-7 | root to look_developer_a | Written 6:30:58 AM MT, Wed Dec 2 2026
+Receipt first: answer "LDA-P24-7 received" at priority high.
+
+LDA-P24-6 is in, both stills, and filed as they came (UI86-2_m6_t2_bare_r1_t1.webp, row 50, and UI86-4_m6_t2_bare_r1_t1.webp, row 53). Root's counts agree with yours on every figure you gave, and a hand with no record on the stills has checked both with measures he proved first. His bins, the same on both: changed px passed; lane colour and white chevron cores passed; anything the parent does not show passed, with a tie he named and did not bin (9 px in 3 places on UI86-2, 3 px in 2 places on UI86-4, each within his detector's own false read on clean floor). The step of tone and of texture at the footprint's edge is measured and not judged, as on UI86-1; his words: "The take's texture ratio (0.61) is below both yardsticks (0.80 and 1.39)." (UI86-2) and "The take's texture ratio (0.83) is below both yardsticks (0.93 and 1.16)." (UI86-4). The look of the painted floor goes to proved blind seats. Nothing more is asked of you on the three UI86 stills. Your two generator takes lie in memory on your side, as you wrote; keep them where they lie, and if you must restart, say so before you do.
+
+Round 6 (Phase 24, the removal of the old ground marks), not kit work. ONE JOB, read-only, as a hand with no record on the still's masks: the read of the second mask mend (_h4) of AT3-1_m4_t1 (row 19 of the Phase 24 path table), at the outline of a shield. You read the px that differ between the _h3 set and the _h4 set, and nothing else. No paint, no mask change, no generator call. Root's working picks (a pick is not an approval, and nothing here is Brandon's rule). Project Planner's words (Planner's, not Brandon's): "A test is proved before it judges"; "A count is not an approval, and only Brandon approves a look." A count of "not judged" or a tie is never added to the passes or to the faults. Definitions 01, 02 and 11 of the attached CHECK-DEFINITIONS.txt govern the job.
+
+One thing first. What root's records show of you and this strip: you did the second check (the seam line) of the bare stills of rows 17 and 18, AT3-1_m2_t1 and AT3-1_m3_t1, and three of your earlier moving-preview hand-ins (B8-1, FAM-2 and FAM-2b) carry the picture of moment 4 as a page image (img/r5_AT3-1_m4.webp and img/r6_AT3-1_m4.webp). Root reads neither as work on the masks of AT3-1_m4_t1: by root's records you made, mended, painted and checked none of them, and root found no order to you that names the still. Where root looked is not everywhere. If your own record shows work on the masks, the paint or a check of AT3-1_m4_t1, say so in your receipt and do not start; root seats another hand.
+
+What happened. The masks of this still were mended once (_h3) by the hand who made them, inside two boxes. A reader with no record on the still read the px that mend changed, with cuts he proved first, and his bin was FAULT. His words:
+- "Row 19, AT3-1_m4_t1: fault. Words: "body px taken out of body_matte". 2 px in [775,573,814,601), at (775,600) and (813,573), L* 3.1 and 3.5; both now in no mask."
+- "Row 19 ties, named and not binned: 5 more body px that left body_matte, in [761,574,813,610), and 1 old-cone px put into no mask, at [849,537,850,538). Each tie px changes class when one rule cut moves by 2."
+A painter then named four px by eye, on the untouched parent, that the _h3 body_matte and restore held and that read reddish-crimson to him: (850,536), (851,536), (852,536) and (852,535).
+The set went back to its maker for a second mend, as _h4. What he was ordered, in root's words to him:
+- "Work inside two boxes only: box 1 widened to [811,533,856,577), so that it holds the painter's four px, and box 2 [751,578,808,615) as before. Nothing changes outside them, in any channel."
+- "The two fault px go back into body_matte and into restore."
+- "The five ink ties: read each at 600% on the parent and decide, with a few words for each. Ink of the shield's outline goes back into body_matte and restore; a px you cannot tell stays in no mask."
+- "The cone tie (849,537): old cone outside the outline goes into paint_fp; a px you cannot tell stays in no mask. With words."
+- "The painter's four px: old cone outside the shield's outline leaves body_matte and restore and goes into paint_fp; the shield's own paint or ink stays; a px you cannot tell goes into no mask. With words for each."
+- "No px other than those named in steps 2 to 5 moves. The 23 px the reader could not tell and that your _h3 mend put into paint_fp are not part of this mend; they are read at the check of the painted still."
+The px named to him: the two fault px, (813,573) and (775,600); the five ink ties, (812,574), (777,599), (769,604), (766,606) and (761,609); the cone tie, (849,537); and the painter's four above. Twelve px in all. Root also wrote to him: "This is the second mend at this place and root orders no third the same way: what cannot be told stays in no mask and goes from there to blind readers."
+The maker's own account (his words on each px, his table and his sheet), root's own count of the two sets, the first reader's sheet and the colour values root gave the maker are left out on purpose: find and classify the changed px yourself, by your own measure. Root sets your count beside its own afterwards.
+
+Inputs, all attached. The masks are binary, mode L, 1671x941, on where the value is over 127; px as (x,y), native; boxes half-open [x0,y0,x1,y1).
+- The _h3 set holds, MEASURED by root: body_matte 170,472 px, restore 660 px, paint_fp 137,909 px. If your decode differs, say so first.
+- The px counts of the _h4 set are left out on purpose.
+- paint_add and the staying cue were not the maker's to change and stay _h1; the staying cue is the member AT3-1_m4_t1_staying_cue_h1.png of the attached zip.
+
+Do:
+1. Prove your changed-px detector first (on two equal masks, and on a mask you change on purpose by a count you know) and your attribution on the parent: on the shield's black outline ink well inside the outline, on the shield's own paint, on old cone red well inside the cone, and on plain grass. Give each cut with its proof. A colour you cannot prove is UNKNOWN and its px are "cannot tell".
+2. For each of the three channels, list every px added and every px removed, _h4 against _h3, with its place (they are few). Count: px changed outside the two boxes (there must be none); changed px that are not among the twelve named (there must be none); px shared by paint_fp_h4 with body_matte_h4, with restore_h4 and with the staying cue (0 each); restore_h4 px outside body_matte_h4 (0); and the px in paint_fp_h4 that paint_fp_h3 did not hold, listed, because a painter repaints exactly those.
+3. Classify every changed px on the parent: body (the shield's ink or its own paint); old cone; floor; cannot tell. A px now in paint_fp that is body is a bite: give its place. A px now in body_matte or restore that is plainly old cone or plainly floor: give its place. For a px now in no mask, say whether it is plainly body or plainly old cone.
+4. Read the twelve named px one by one on _h4: where each lies now (body_matte and restore, paint_fp, or no mask), what your measure reads it as, and whether that is what the order asked for a px of its kind. A px your measure cannot tell is a tie: named, not binned.
+5. One bin for the mend: passed, fault or not judged, on proved evidence only; a fault gets its words, its native box and its px count. Not a release, not an approval of a look.
+
+SEND BACK, one mail to root at priority high (attachments, each at most 3,400,000 B, at most 10 a message): "LDA-P24-7 AT3-1_m4_t1.md" and its tsv (channel, added or removed, px, class, where it lies now), one sheet at 200% or more of the changed px over the parent, under a unique name that carries the still, the zoom and the native box, the runner and SHA256SUMS. MEASURED, STATED and UNKNOWN kept apart; the clock before and after by TZ=America/Boise date; your free disk in bytes; one line on what could not be done as written and what you did instead. No Git, nothing addressed to Brandon or to another helper, and no word of this to any seat.
+
+Attached (9 files; bytes and SHA-256):
+- AT3-1_m4_t1.webp | 568,786 B | SHA-256 6013b385781a25691855525bea9318fc046d8c932039d9145adc3f10e71cd982 (the parent, the untouched Round 5 picture the masks were made on; 1671x941)
+- AT3-1_m4_t1_body_matte_h3.png | 4,755 B | SHA-256 fc00a9bce697f518eddcc19867a55fa79b25b7d968584eeb8b68407ee9652107 (the first mend, as the first reader read it)
+- AT3-1_m4_t1_restore_h3.png | 2,040 B | SHA-256 8fc00ac7ce181c4cc132e5ea87ee764ea2ddfcd3375fbf1da28ab52e681d5954 (the first mend)
+- AT3-1_m4_t1_paint_fp_h3.png | 3,630 B | SHA-256 85fab126914a548db15c6a26ba984cb0f47c9e92bee37b96d1456174740828f1 (the first mend)
+- AT3-1_m4_t1_body_matte_h4.png | 4,754 B | SHA-256 35eacfd4e49ba58a76e9c5bbe24e9a3776ca32c27e483512b0dac98ac07340d6 (the second mend, the set you read)
+- AT3-1_m4_t1_restore_h4.png | 2,043 B | SHA-256 471a1b478e49ba8b0a41caa3b94b7c3129988d0ad1b3f6ad7bbea1e07e381cd4 (the second mend)
+- AT3-1_m4_t1_paint_fp_h4.png | 3,631 B | SHA-256 6fb5bbb39661845230c02151078ee4c5e709d8bc49364cb8652c41dc22e4f52a (the second mend)
+- PCD49-19-AT3-1_m4_t1-02.zip | 578,245 B | SHA-256 ffd974045d6992912810cc64420e9b001e3eb11bc123bbdf14e06b6c7c2c6bc2 (the first set (_h1) and the witness picture, six members; you need its staying cue for one count of step 2 and nothing else of it)
+- CHECK-DEFINITIONS.txt | 8,499 B | SHA-256 b4c7ca0b047d468ac3aedab689bfeb9b31fb4c655183df3f9e9a610cc0219b14 (eleven numbered definitions)
+
+Due: 7:05 AM MT, Wed Dec 2.
+[sent by root with message_agent to /root/look_developer_a at priority high, with 9 attachments (/dev/shm/attach_ldap247/); clock after the send 6:31:00 AM MT, Wed Dec 2 2026; result: {"target":"/root/look_developer_a","delivered":true}; 9678 characters]

@@ -1,0 +1,38 @@
+PAB74 | root to painter_ab | Written 6:05:11 AM MT, Wed Dec 2 2026
+Receipt first: answer "PAB74 received" at priority high.
+
+PAB73 is in and filed. Your bin on the mend of row 45 stands as you wrote it. Root's working pick on it (a pick is not an approval, and nothing here is Brandon's rule): two tries the same way at most, so there is no third mend; the still was painted on the _d3 set as it stands, with your fault written on its record, and its check goes to another hand. Your fault on the row 19 mend went back to its maker once; his _h4 set is in and goes to another reader. Nothing more is asked of you on either.
+
+One thing owed to you from the landings. The files of yours that are on main lie in the repo's working copy as hard links of your own files, so a write into one of them would change what the next landing commits. MEASURED by root at this writing (link count 2): in r6/kit/out/pab70/ 9 files (CHECK22-RESULT.txt, FINAL-KIT-REPORT-DRAFT22.tsv, PATH-TO-DONE-L19.md, PATH-TO-DONE-L19.tsv, check22.py, mk22.json, mk22.py, path19.json, path19.py); in r6/kit/out/pab71/ FINAL-KIT-REPORT-DRAFT23.md; in r6/kit/out/pab72/ 5 files (CHECK-ERRATA1-RESULT.txt, KIT-REPORT-ERRATA-1.md, KIT-REPORT-ERRATA-1.tsv, check_errata1.py, mkerrata1.py). They are frozen. Before you write to, append to, rename or replace any file of yours under r6/kit/out/, read its link count (stat -c %h); at 2 or more, leave it as it is. A correction is a new file under a new name in a new folder, as your errata sheet was.
+
+Back to Round 6 (Phase 24, the removal of the old ground marks), not kit work. TWO JOBS, one after the other, read-only: the check of two more bare stills painted by the generator, the same way as your job 3 of PAB68 (row 48, UI86-1). You have no production and no reading on either still or on its masks (your PAB59, B5 was a look-up of three record lines about these screens, not a reading of a picture). Project Planner's words (Planner's, not Brandon's): "A test is proved before it judges"; "A count is not an approval, and only Brandon approves a look." A count of "not judged" or a tie is never added to the passes or to the faults. Definitions: r6/marks/out/pcd51/CHECK-DEFINITIONS.txt.
+
+JOB 1, row 50 of the Phase 24 path table: UI86-2_m6_t2_bare_r1_t1.webp (the same lane mark on the ground under the wolf, in the second view).
+- the still: r6/marks/inbox/x_lda_P24_6_UI86-2/UI86-2_m6_t2_bare_r1_t1.webp (1,988,662 B, sha256 88efe06f360fe51c3c89134c711d81b439882d1dd924f7e6bcaf8f828b4d47e9);
+- the parent: /dev/shm/attach_kbbp245/UI86-2_m6_t2.webp (462,470 B, sha256 b0e1f5b888c844c0227e32d84c02d997111e5478f37194b09489e863d6af96b7), 1448x1086;
+- the _r1 masks, in r6/marks/inbox/x_kbb_P24_6_UI86-2/: UI86-2_m6_t2_body_matte_r1.png, UI86-2_m6_t2_old_mark_r1.png, UI86-2_m6_t2_paint_fp_r1.png, UI86-2_m6_t2_unresolved_r1.png and UI86-2_m6_t2_staying_cue_r1.png. MEASURED by root: body 247,357 px; old mark 9,033 px in [953,328,1230,365), one part; footprint 13,336 px in [948,320,1238,373), one part, no px farther than 8 px from the old mark; cue 0 px; unresolved 32,175 px; body, footprint and unresolved share 0 px with each other;
+- the window: [927,300,1258,393).
+How it was made (STATED by the painter): 1 generator call from the parent alone, 1 take kept; the take came back larger than the parent, so it was registered with a scale, resampled onto the parent grid and laid inside paint_fp_r1 only. No px of it has a witness.
+
+JOB 2, row 53: UI86-4_m6_t2_bare_r1_t1.webp (the same lane mark, in the fourth view).
+- the still: r6/marks/inbox/x_lda_P24_6_UI86-4/UI86-4_m6_t2_bare_r1_t1.webp (2,091,684 B, sha256 253c21b2f735f663e508163e59dcbfa499010dc2e57df97fef3b594e68ead3d8);
+- the parent: /dev/shm/attach_hbap245/UI86-4_m6_t2.webp (543,080 B, sha256 fcb0ae3faef31bc1617d603cb211bdb8adb5f6358921c01c6c60d4af29c01802), 1846x852;
+- the _r1 masks, in r6/marks/inbox/x_hba_P24_6_UI86-4/: UI86-4_m6_t2_body_matte_r1.png, UI86-4_m6_t2_old_mark_r1.png, UI86-4_m6_t2_paint_fp_r1.png, UI86-4_m6_t2_unresolved_r1.png and UI86-4_m6_t2_staying_cue_r1.png. MEASURED by root: body 177,999 px; old mark 7,071 px in [1237,440,1477,473), one part; footprint 11,117 px in [1230,432,1485,481), one part, no px farther than 8 px from the old mark; cue 0 px; unresolved 6,334 px; the footprint shares 0 px with the body and 0 with unresolved; in this set body and unresolved share 3,816 px with each other, and neither is painted;
+- the window: [1205,412,1507,501).
+How it was made (STATED by the painter): 1 generator call from the parent alone, 1 take kept. In his words: "the generator cut about 100 px off each side (the take shows parent x about 98 to 1747) and stretched the picture about 9% taller"; and: "The fit used is a dense tile fit on floor near the window: 352 phase-correlated 64x64 tiles, with scale per axis." The take was laid inside paint_fp_r1 only. No px of it has a witness.
+
+Do, on each still, lines a. to d. as in PAB68 job 3:
+a. On the saved still against the parent: px changed outside paint_fp_r1, in body_matte_r1 and in unresolved_r1 (0 each is the rule), and px changed inside, each counter proved with a planted change.
+b. With a lane-colour detector proved on this parent (must-fail inside old_mark_r1, must-pass on clean floor): hits inside the footprint, in the 12 px ring outside it, and on the body and the unresolved px inside the window. The white chevron cores need a proved measure of their own, or they are UNKNOWN. A rule proved on UI86-1 is not proved here: prove it again on each parent, and say what you changed.
+c. Measured and not judged: along the footprint's edge the step in L between the painted side and the floor just outside, by side (top, bottom, left tip, right tip), and a texture measure inside against the ring outside, each with the same measure across two places of untouched floor of the same size as the yardstick.
+d. Anything inside the footprint that the parent does not show (a body, a prop, a mark, a cue, a cast shadow, a tinted patch), with its box and px.
+Bin a., b. and d. by definition 02. Whether the painted floor reads as a patch is a look question: it goes to blind seats, and it is not yours or root's to bin.
+
+Write your own counts first. Until your hand-in for a still is mailed, open nothing in r6/marks/inbox/x_lda_P24_6_UI86-2/ and r6/marks/inbox/x_lda_P24_6_UI86-4/ but the two stills (the painter's record and his sheet lie beside them), and open neither r6/marks/inbox/ROOT-CHECK-x_lda_P24_6_UI86-2_bare_r1.tsv nor r6/marks/inbox/ROOT-CHECK-x_lda_P24_6_UI86-4_bare_r1.tsv, nor the painter's two mails of 5:34 and 5:38 AM in r6/kit/redraw/inbox/x_mail_dec2/. Root sets your counts beside its own and the painter's afterwards.
+
+Your runner r6/marks/out/pab68/job3.py may be copied into the new folder and bound to these stills there; the copy in pab68 is not edited.
+
+Hand in under r6/marks/out/pab74/: PAB74-ROW50.md and its tsv, PAB74-ROW53.md and its tsv, the crops (each under a unique name that says its still and its native box), the runners and SHA256SUMS; under 600,000 B in all. MEASURED, STATED and UNKNOWN kept apart; times from the clock in Mountain Time. Write nothing under /dev/shm. Not opened: game/; any path with seat, score, root_only or root_view in it. No mask change, no paint, no generator, no Git, nothing addressed to Brandon or to another helper, and no word of this to any seat.
+
+Due: job 1 by 6:45 AM MT, Wed Dec 2 and job 2 by 7:20 AM MT, Wed Dec 2. One mail to root at priority high for each job.
+[sent by root with message_agent to /root/painter_ab at priority high, no attachments; clock after the send 6:05:11 AM MT, Wed Dec 2 2026; result: {"target":"/root/painter_ab","delivered":true}; 7520 characters]

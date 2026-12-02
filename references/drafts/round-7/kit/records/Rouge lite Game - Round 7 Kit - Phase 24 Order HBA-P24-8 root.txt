@@ -1,0 +1,52 @@
+HBA-P24-8 | root to horse_builder_a | Written 6:22:24 AM MT, Wed Dec 2 2026
+Receipt first: answer "HBA-P24-8 received" at priority high.
+
+Your _d3 mend of AT23-6_m3_t1 (row 45, HBA-P24-7) is in and filed: seven files, and the six that your SHA256SUMS names each match it. Nothing more is asked of you on it.
+
+ONE JOB: the after-paint check of one new bare still, AT3-1_m1_t1_bare_h3_t1.webp (row 16 of the Phase 24 path table: an armoured shield-bearer on grass, the red cone of his shove taken out of the ground to the right of the shield). Round 6 work, not kit work. Read-only. No look is judged; nothing here is a matter of taste. Root's working picks, not approvals; nothing here is Brandon's rule. Project Planner's words (Planner's, not Brandon's): "A test is proved before it judges"; "A count is not an approval, and only Brandon approves a look." A count of "not judged" or a tie is never added to the passes or to the faults. The definitions are attached (CHECK-DEFINITIONS.txt, the file with eleven numbered definitions; use it and not an earlier or shorter copy); a line below names the ones it uses.
+
+One thing first. Root found no record of earlier work of yours on AT3-1_m1_t1, or on any still of the strip AT3-1, in the orders it sent you, and where root looked is not everywhere. If your own record shows such work, say so in your receipt and do not start; root seats another hand. Your free disk was 83,537,920 B at 5:09 AM MT (STATED by you); the ten files are 5,985,056 B and the two archives unpack to 3,591,918 B more. If that does not fit, say so in your receipt.
+
+What it is, as root ordered it of its painter (your lines 2 and 2c test it). Another helper put the still together from the PARENT: inside paint_fp_h3, and nowhere else, the px of his own earlier bare still of the same picture (AT3-1_m1_t1_bare_d1_t1.webp, in archive -01), on the same grid, with no registration and no resampling; outside paint_fp_h3 every px stays the parent's. STATED by him for that earlier still (his witness table): one witness, AT3-1_m9_t1.webp (in archive -02: the same floor and view, the body in another pose, no cone), at dx +0.1168, dy +0.0984, covering 142,426 of the 142,426 px of the footprint he worked to then; 0 px filled by the generator; 0 generator calls. Another checker found, on another still of this painter's, that he writes his offsets as forward shifts. His key of the part no witness showed is attached and holds 0 px (STATED). His record and his sheet are not sent, and root's own count of the still is kept back: write your own counts first, and root sets them beside its own afterwards.
+The masks. body_matte, restore and paint_fp are the maker's _h3 files; paint_add and staying_cue stay _h1 (in archive -02) and hold 0 px each. The set was mended twice: the footprint at the boot as _h2, then once at the shield's rim as _h3 (body matte, restore and footprint), inside the box [757,572,800,602) only. MEASURED by root on the masks: body_matte_h3 154,812 px in [317,185,805,664); restore_h3 1,789 px, all inside the body matte; paint_fp_h3 140,322 px in [715,379,1236,833); the footprint shares 0 px with the body matte and 0 with restore. 42 px of the footprint were not in paint_fp_h2 (attached), all inside that box; no px of paint_fp_h2 left the footprint. Another hand read the mended px before the paint; his reading is kept from you until yours is in.
+The picture, the parent and the witness are each 1672x941.
+Two held places, root's working pick. a. The window [713,605,751,665): 343 of its px lie in no mask; no hand could tell them, they stay the parent's, and old cone may remain there. b. The 8 px the mend put into no mask at the rim, in [766,574,798,597): (766,596), (773,592), (778,589), (785,584), (789,581), (792,579), (795,577), (797,574). They stay the parent's as well and go to blind readers. Report what you read in both; they move no bin.
+
+CHECK. Bin each line passed / fault / not judged (definition 02).
+1. Files (01): the still, the key, the three _h3 masks, paint_fp_h2 and each member of the two archives against the list below.
+2. Outside the footprint (04): changed px against the parent (the rule is 0), with a planted must-fail.
+2c. The making rule: inside paint_fp_h3 the still differs from the earlier bare still on 0 px. Count as well the footprint px that equal the parent, with their places and colours. With a planted change.
+3. Body (04): changed px inside body_matte_h3 and inside restore_h3 (the rule is 0 each), with a planted must-fail.
+3b. The other way round (05): any place where paint ran over the shield, the body or anything that is not floor and that the _h3 matte missed. First the 42 px: what each is on the parent (old cone outside the shield's black outline; plain floor; the shield's ink or the body; cannot tell), with counts and boxes. Then the whole edge of the footprint against the body. Prove your reader first: must-fail on body px you paint over on a copy, must-pass on far floor. If the reader is not proved clean, give places only, and keep what is STATED by eye at 200% apart from the MEASURED counts.
+4. Old mark left inside the footprint. a1 (06) over the whole footprint: must-fail on the parent's cone, must-pass on the witness and on clean grass away from the cone. a2 and a3 (07, 08) on the px where the still and your registered witness both show floor. The once-only sensitivity proof that definition 07 asks of a2 has not been made by anyone yet: run a2, give its figures and bin it not judged. a3 judges only on a support you have shown to be floor on both sides; no mask of the witness's own body exists, so trace its guard yourself and say how, or bin a3 not judged.
+4o. Old colour just outside the footprint (09): the 4 px band and the 12 px ring, the two held places apart. Do not settle by eye whether a place is the body's own colour (the shield's wood and chevron, the red cloth) or old wash: if the measure cannot tell, the place is not judged and goes to a seat.
+5. Witness (03): register AT3-1_m9_t1 yourself, then set the painter's offset beside yours. The part of the footprint it shows as floor; painted floor against witness floor where both show floor.
+6. The part no witness shows. Confirm the key (0 px) and say whether your own registration leaves any footprint px unshown (under the witness's own body, its shadow or its edge), with px and boxes. On such px: anything the parent does not show (a body, a prop, a mark, a cue), with its box, by a measure you prove with plants.
+7. Seam (10), with the warning written there: a marked parent can pass it too, so it proves no pass alone.
+There is no line 5j: one source, no join. If you find a join all the same, say where.
+Then one overall bin for the still, each fault as a place (native half-open box, px), and 200% crops of fault and not-judged places only.
+
+SEND BACK, one mail at priority high (attachments, each at most 3,400,000 B, at most 10 a message): HBA-P24-8-CHECK.md and HBA-P24-8-CHECK.tsv (line, bin, figure, proof, place), your runner, the crops (under 400,000 B in all, each under a name of its own that says the still and its native box; one zip will do) and SHA256SUMS. MEASURED, STATED and UNKNOWN kept apart; clock by TZ=America/Boise date; give your free disk when you answer. No paint, no generator, no mend of any mask, no Git, nothing addressed to Brandon or to another helper, and no word of this to any seat.
+
+Attached (10 files; bytes and SHA-256):
+- AT3-1_m1_t1_bare_h3_t1.webp | 2,349,814 B | SHA-256 06865c3076b8df5d55c295fb4c7321f5086c2bdaf6f526edde4dede9d8f7d992 (the still; lossless, 1672x941)
+- AT3-1_m1_t1_unwitnessed_key_h3.png | 270 B | SHA-256 fc9a2776d3e3e49f699bf0a839dd41f616a165ab9f92c3bb98aa44b3495864d2 (the painter's; mode 1)
+- PCD49-16-AT3-1_m1_t1-01.zip | 3,015,488 B | SHA-256 d5afbe665f7c3961b14c0ca88365e10f3c008f47532060e8d7dd99ca9c734edc, with two members:
+    AT3-1_m1_t1.webp | 666,388 B | SHA-256 082ae6fc3c0402f6a5def2c96a3dc5421da3cb82c26d4f702e2fdb20125e6480 (the PARENT)
+    AT3-1_m1_t1_bare_d1_t1.webp | 2,348,840 B | SHA-256 3d37000e79b6f216d72cfd4563d1b1b4ae9309e165c54dc7ff94d171ed23f2cb (the painter's earlier bare still)
+- PCD49-16-AT3-1_m1_t1-02.zip | 577,480 B | SHA-256 8792bf5276cf1c95ca9cfc69754e9304e3d7378f7f60e8d8a193718b112dcb83, with six members:
+    AT3-1_m9_t1.webp | 563,898 B | SHA-256 cc649e99837ccfebed920a5b94c4d0088bf09c3cdbe0c75512c5e1d253061d6e (the witness)
+    AT3-1_m1_t1_body_matte_h1.png | 4,070 B | SHA-256 ef3ef7f13993be98c72060d61242b737f444a05a1ef70aabeb081d2abcee2f11
+    AT3-1_m1_t1_restore_h1.png | 1,964 B | SHA-256 b8b8d956946e1a035cc0f631ad11f9f79bfedfee8fc0186c5cf5dc7c18e05ed0
+    AT3-1_m1_t1_paint_fp_h1.png | 3,550 B | SHA-256 e2f08dc19cd2c83085b9826dd2324ed38ac70d79018c3c45d915ccfed3302aa0
+    AT3-1_m1_t1_paint_add_h1.png | 1,604 B | SHA-256 5477eb4d72e0bf01a74c13e0a4657d020032610b43523177d555fddf04c86185
+    AT3-1_m1_t1_staying_cue_h1.png | 1,604 B | SHA-256 5477eb4d72e0bf01a74c13e0a4657d020032610b43523177d555fddf04c86185
+- AT3-1_m1_t1_body_matte_h3.png | 4,071 B | SHA-256 f07a0697670974f21e6fa986e25e3e2da087f44ca32774ab6e8b11f56cc5d104
+- AT3-1_m1_t1_restore_h3.png | 1,964 B | SHA-256 80bc2cd120cbab3c4888ce0b2863b2f7a8bc95e4496f337a8d842285654d61eb
+- AT3-1_m1_t1_paint_fp_h3.png | 3,627 B | SHA-256 1d6240d0b410b8605f2f64caa2fee168681b168fd82328e5fbb99339e84fc66c
+- AT3-1_m1_t1_paint_fp_h2.png | 3,619 B | SHA-256 7975f766ea00c4c9930055538b2f29fab2c482564e521d09736ae87250fa3082 (the footprint before the mend at the rim)
+- CHECK-DEFINITIONS.txt | 8,499 B | SHA-256 b4c7ca0b047d468ac3aedab689bfeb9b31fb4c655183df3f9e9a610cc0219b14
+- pab68_row20.py | 20,224 B | SHA-256 bb5917664178bf0c917dab773b4a3717e00f7a2cc0f7268994409c2c73fd506c (another hand's runner: it ran these same lines on a sibling still of this strip, row 20, laid the same way from the same witness; it expects other paths and names: reuse what serves, and say what you changed)
+
+Due: 7:25 AM MT, Wed Dec 2.
+[sent by root with message_agent to /root/horse_builder_a at priority high, with 10 attachments (/dev/shm/attach_hbap248/); clock after the send 6:22:27 AM MT, Wed Dec 2 2026; result: {"target":"/root/horse_builder_a","delivered":true}; 9971 characters]

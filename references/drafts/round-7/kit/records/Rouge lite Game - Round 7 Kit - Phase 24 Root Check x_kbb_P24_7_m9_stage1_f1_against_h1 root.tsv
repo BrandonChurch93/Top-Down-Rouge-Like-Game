@@ -1,0 +1,21 @@
+# root's own count by /tmp/root_m9_cmp.py (kept as r6/tools/root_m9_cmp16b.py): the second hand's frozen stage one set (_f1, knight_builder_b, KBB-P24-7) against the maker's set (_h1, horse_builder_b, HBB-P24-2) of AT1-1_m9_t1, inside the ordered box [736,405,1125,761) and outside it; a mask is on where its value is over 127; boxes native, half-open; clock read 5:08:02 AM MT, Wed Dec 2 2026
+measure	value	box or note
+body_matte_h1 (maker): px in the box, px outside the box	1460, 255125	[736,405,1093,472); 19610 B, sha256 9f4c126d92237df1f574225635927af2aa8c56e6efe6e4f0b9df2f4c091a9a0d
+body_matte_f1 (second hand): px in the box, px outside the box	1464, 0	[736,405,765,473); 1758 B, sha256 cc1f37aa1391a0cb71566562f1dc6789510fb77089fbde6b133682f4fffe8370
+mark_h1 (maker): px in the box, px outside the box	0, 0	none; 1604 B, sha256 5477eb4d72e0bf01a74c13e0a4657d020032610b43523177d555fddf04c86185
+mark_f1 (second hand): px in the box, px outside the box	0, 0	none; 1604 B, sha256 5477eb4d72e0bf01a74c13e0a4657d020032610b43523177d555fddf04c86185
+cannot_tell_h1 (maker): px in the box, px outside the box	249, 50136	[737,405,1096,472); 25286 B, sha256 541239a58ff90d182252fad7604ebfc82beadc83d9b1b24282983bc2a630f9c4
+cannot_tell_f1 (second hand): px in the box, px outside the box	198, 0	[736,405,767,475); 1817 B, sha256 0859cbf6d86a30ad6d907a32903d6d9655da7832c15a708c2ebb54d5427ad8d1
+px of the box	138484	
+bare floor in the box: maker, second hand	136775, 136822	
+in the box: maker body_matte and second hand body_matte	1304	[736,405,763,472)
+in the box: maker body_matte and second hand bare floor (in none of the three)	156	[902,405,1093,439)
+in the box: maker cannot_tell and second hand body_matte	69	[737,405,765,472)
+in the box: maker cannot_tell and second hand bare floor (in none of the three)	180	[901,405,1096,444)
+in the box: maker bare floor (in none of the three) and second hand body_matte	91	[736,405,765,473)
+in the box: maker bare floor (in none of the three) and second hand cannot_tell	198	[736,405,767,475)
+in the box: maker bare floor (in none of the three) and second hand bare floor (in none of the three)	136486	[736,405,1125,761)
+in the box: px where the two sets give the same class, px where they differ	137790, 694	
+overlaps inside each set over the whole picture, body_matte with the other two: maker, second hand	0, 0	
+overlaps inside each set over the whole picture, mark with the other two: maker, second hand	0, 0	
+overlaps inside each set over the whole picture, cannot_tell with the other two: maker, second hand	0, 0	

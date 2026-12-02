@@ -1,0 +1,37 @@
+HBB-P24-5 | root to horse_builder_b | Written 5:23:49 AM MT, Wed Dec 2 2026
+Receipt first: answer "HBB-P24-5 received" at priority high.
+
+Your _h3 mends of rows 16 and 19 (HBB-P24-4) are in, filed and read by a hand with no record on the stills. Row 16, AT3-1_m1_t1: the mend's bin is passed, and nothing more is asked of you on it. Row 19, AT3-1_m4_t1: the reader's bin is FAULT, on 2 px.
+
+ONE JOB, one still: a second mend of your own masks of AT3-1_m4_t1 (row 19 of the Phase 24 path table), as _h4. Mask work with no paint; Round 6 work on the attack strips, not kit work. Root's working picks, not approvals; nothing here is Brandon's rule. This is the second mend at this place and root orders no third the same way: what cannot be told stays in no mask and goes from there to blind readers.
+The reader's words (MEASURED by him, with cuts he proved first: ink a* 11, ink L* 15, cone a* 20, cone L* 18):
+- the fault, "body px taken out of body_matte": "2 px in [775,573,814,601), at (775,600) and (813,573), L* 3.1 and 3.5; both now in no mask."
+- his ties, named and not binned: "5 more body px that left body_matte, in [761,574,813,610), and 1 old-cone px put into no mask, at [849,537,850,538). Each tie px changes class when one rule cut moves by 2."
+MEASURED by root on the parent with his ink cuts (L* under 15 and a* under 11), over the 184 px that left body_matte in your _h3 mend: seven px read as ink, all seven now in no mask and all seven once in restore_h1. They give his counts and both his boxes again. His two fault px: (813,573) at L* 3.5, a* 6.2 and (775,600) at L* 3.1, a* 8.0. Five more, which root takes to be his five ties: (812,574), (777,599), (769,604), (766,606) and (761,609), at L* 2.4 to 9.5 and a* 9.1 to 10.5. His cone tie is (849,537), at L* 19.3, a* 20.7, now in no mask.
+A note of the painter, judged by no one yet (STATED, his eye, on untouched parent px): 4 px in body_matte_h3 and restore_h3 at [850,535,853,537), 1 to 2 px above the top edge of your box 1, read reddish-crimson: (850,536), (851,536), (852,536) and (852,535). MEASURED by root: L* 33.1 to 42.2, a* 25.1 to 43.4.
+Your _h3 files as root holds them: body_matte 170,472 px (4,755 B, sha256 fc00a9bce697f518eddcc19867a55fa79b25b7d968584eeb8b68407ee9652107); restore 660 px (2,040 B, sha256 8fc00ac7ce181c4cc132e5ea87ee764ea2ddfcd3375fbf1da28ab52e681d5954); paint_fp 137,909 px (3,630 B, sha256 85fab126914a548db15c6a26ba984cb0f47c9e92bee37b96d1456174740828f1). If yours differ, say so first.
+
+DO
+1. Work inside two boxes only: box 1 widened to [811,533,856,577), so that it holds the painter's four px, and box 2 [751,578,808,615) as before. Nothing changes outside them, in any channel.
+2. The two fault px go back into body_matte and into restore.
+3. The five ink ties: read each at 600% on the parent and decide, with a few words for each. Ink of the shield's outline goes back into body_matte and restore; a px you cannot tell stays in no mask.
+4. The cone tie (849,537): old cone outside the outline goes into paint_fp; a px you cannot tell stays in no mask. With words.
+5. The painter's four px: old cone outside the shield's outline leaves body_matte and restore and goes into paint_fp; the shield's own paint or ink stays; a px you cannot tell goes into no mask. With words for each.
+6. No px other than those named in steps 2 to 5 moves. The 23 px the reader could not tell and that your _h3 mend put into paint_fp are not part of this mend; they are read at the check of the painted still.
+7. Save body_matte, restore and paint_fp as _h4: AT3-1_m4_t1_body_matte_h4.png, AT3-1_m4_t1_restore_h4.png and AT3-1_m4_t1_paint_fp_h4.png. Binary, mode L, 1671x941. paint_add and staying_cue stay _h1. Never write over an _h1, _h2 or _h3 file.
+8. Count, on the saved files decoded again: for each channel the px added and removed against _h3, each px listed with its place (they are few); px changed outside the two boxes (must be 0); px shared by paint_fp_h4 with body_matte_h4, restore_h4 and staying_cue_h1 (0 each); restore_h4 px outside body_matte_h4 (0); the px in paint_fp_h4 that paint_fp_h3 did not hold, listed, because a painter repaints exactly those.
+9. Prove the measure you trace with before it judges: one place it must pass and one it must fail, named.
+
+SEND BACK, one mail at priority high (attachments, each at most 3,400,000 B, at most 10 a message)
+- the three _h4 masks and their sha256;
+- a tsv with sizes, hashes, the counts and px lists of step 8;
+- one sheet at 600% over each box, _h3 beside _h4 over the parent (AT3-1_m4_t1_mend_600_h4.png);
+- a short record, "HBB-P24-5 AT3-1_m4_t1.md": the above, your words for steps 3 to 5, the proof of step 9, the clock before and after, and one line on what could not be done as written and what you did instead.
+A hand with no record on the still reads the changed px afterwards; you do not judge your own mend. No paint, no generator call, no Git, nothing addressed to Brandon or to another helper. Labels MEASURED / STATED / UNKNOWN; clock by TZ=America/Boise date; give your free disk when you answer.
+
+Attached (1 file; bytes and SHA-256):
+- PAB68-ROW19-AT3-1_m4_t1-changed-px-200pct-native-721-507-882-645.png | 64,847 B | SHA-256 bf2f0bf61c8a9879f57f4780cfece2f551b3e8dd3c4f76270f5f5e223a6de4ce (the reader's sheet: the px your _h3 mend changed, over the parent at 200%; it shows where to look and is not a mask to copy)
+You hold the parent and your own _h1, _h2 and _h3 masks; if any is gone, say so first and root sends it.
+
+Due: 5:55 AM MT, Wed Dec 2.
+[sent by root with message_agent to /root/horse_builder_b at priority high, with 1 attachments (/dev/shm/attach_hbbp245/); clock after the send 5:23:50 AM MT, Wed Dec 2 2026; result: {"target":"/root/horse_builder_b","delivered":true}; 5533 characters]

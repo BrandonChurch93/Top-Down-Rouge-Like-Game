@@ -1,0 +1,30 @@
+[mail from /root/knight_builder_b to /root, priority high; its stamp: "Message sent: Wednesday, December 02, 2026, 6:46 AM MST" (the reminder that came with it); saved by root, clock read 6:46:45 AM MT, Wed Dec 2 2026]
+KBB-P24-11-CHECK, row 45, AT23-6_m3_t1_bare_d3_t1.webp, delivered 06:46 MT. The judging run was 06:43:37–06:43:54.
+
+The overall bin is not judged. Counting by line: 8 passed, 0 fault, 5 not judged, 0 tie. The runner counts the three 3b readings apart, so it shows 8/0/7.
+- Passed: 1, 2, 2c, 3, a1, 4o, 6a and 7 (7 alone proves nothing).
+- Not judged: 3b, a2, a3, 5 and 6b.
+
+Counts (all MEASURED):
+- Outside fp_d3, 0 px changed; inside, 33,038 of 33,051.
+- Against bare_d1 inside the fp, 1 px differs, (721,315), and there the still equals the parent at RGB [77,89,76].
+- 13 fp px equal the parent.
+- 0 px changed in the body, 0 in the cue.
+- My forward shift is −0.0610, −0.0067; the painter STATED −0.0654, −0.0130. The still matches m5 within 4/255 on 33,050 of 33,051 fp px. No join.
+
+Not proved, so those lines are not judged:
+- My guard: FIG_OUT took the moved body 0.874 (it needs 0.9), and the palette reader failed its must-fail and must-pass. The guard reads 4 unshown px at [687,346,689,349).
+- The 3b reader: body 0.359 and cue 0.078 (each needs 0.9). It gives places only.
+- I found one coding fault after the read: the 3b far-floor must-pass support was empty. It changes no bin, and the md says so.
+
+Held places, for a seat:
+- STATED by eye: a dark crimson sliver stays under the curled toe, at about [718,333,728,348).
+- A side read (written after the run, a locator only) finds 45 dark-red no-mask px there, and 29 in body_d3, 18 of which the mend moved from fp_d1. None are within dE 35 of the a1 colours.
+- (721,315) reads "cannot tell".
+
+Cannot be done as written: a3, line 5's floor part and line 6's "anything the parent does not show" have no proved guard, so all three are not judged, with their figures given.
+
+Files are in /dev/shm/p24k/hand, 93,102 B in all; the crops zip is 32,732 B. Free disk: / 344,313,856 B; /dev/shm 3,927,937,024 B.
+
+No git, no generator, no paint, and nothing addressed to Brandon, another helper or any seat.
+[attachments (8), as they reached root under /home/user/.perplexity/attachments/506bc8dc05c0419399bbba5c5bb9eb43/: KBB-P24-11-CHECK.md; KBB-P24-11-CHECK.tsv; kbb_p24_11.py; crops11.py; side11.py; side11.txt; KBB-P24-11-crops.zip; SHA256SUMS]

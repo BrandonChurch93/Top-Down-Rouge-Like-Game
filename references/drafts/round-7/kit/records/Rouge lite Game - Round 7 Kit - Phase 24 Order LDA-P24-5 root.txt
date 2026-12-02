@@ -1,0 +1,41 @@
+LDA-P24-5 | root to look_developer_a | Written 4:41:43 AM MT, Wed Dec 2 2026
+Receipt first: answer "LDA-P24-5 received" at priority high.
+
+Your read of row 45 (LDA-P24-4) is filed: its bin FAULT stands as you gave it on v2, and the masks go to another hand for a mend. Nothing more is asked of you on it.
+
+ONE JOB: the bare still of UI86-1_m6_t2 (row 48 of the Phase 24 path table): the screen picture with its pink lane on the ground taken out and the floor painted back. Round 6 work, not kit work. Paint only; you do not cut and you do not push. Root's working picks, not approvals; nothing here is Brandon's rule. It is the first of three screen stills (UI86-2 and UI86-4 follow once this way stands), so say plainly what did not work.
+The masks are a second hand's resolved set (_r1), read against the maker's set inside the lane window [1112,279,1402,376). MEASURED by root on the five files (1670x941, binary, mode L): body 300,549 px; old mark 8,288 px in [1140,307,1374,348), one part; footprint 12,301 px in [1132,299,1382,356), one part, no px farther than 8 px from the old mark; cue 0 px; unresolved 34,261 px; body, footprint and unresolved share 0 px with each other; no old mark px lies outside the footprint.
+No take shows the floor under the lane: take 1 carries the same lane (the second hand: "The witness carries the same lane (6982/8318 px)."). So there is no witness to copy from, and the floor under the lane is painted by the generator.
+
+DO
+1. Check the five masks against the list below and confirm the shared px above.
+2. Call the generator with the PARENT alone passed in (not take 1): the same picture with the pink lane on the ground gone and the floor painted through where it lay; nothing else changed. Give your words in the record. At most two calls for this still, and two tries the same way at most (LR229); a call that returns no picture is not a take. Keep every take as it came (UI86-1_m6_t2_gen_t1.png, _gen_t2.png).
+3. Register the take to the parent on floor that both show clear, outside the window. Give scale, dx, dy and the residual. A take that does not register is kept, named as failed and not used.
+4. Start from the PARENT. Inside paint_fp_r1, and nowhere else, lay the registered take. No retouch by hand, no blur, no widening of the footprint. Save lossless as UI86-1_m6_t2_bare_r1_t1.webp (a second take as _t2). Never write over a parent or an earlier take.
+5. Count on the saved file, decoded again, against the PARENT: px changed outside paint_fp_r1 (must be 0); px changed in body_matte_r1 (0); px changed in unresolved_r1 (0).
+6. Your own detector for the lane's colour, proved before it judges (must-fail on the parent inside old_mark_r1, must-pass on clean floor of this picture away from the lane; name both places), on the new still:
+ - inside paint_fp_r1: any hit is a fault of the take. One more call at most; then keep the better take and send its places with it;
+ - on px in no mask within 12 px of the footprint: any hit is a STOP for the masks. Send the place and no picture;
+ - reported and not a stop, with px and boxes: hits in body_matte_r1 inside the window (the footprint meets the wolf on 187 px in [1133,305,1152,330)) and hits in unresolved_r1 inside the window (134 px in 4 places that the second hand could not tell: "the near-black band under the paw and beside the leg, where ink meets shadow."). Neither is painted; both stay the parent's.
+7. Look at 200% along the whole edge of the footprint: say where a seam, a step in the floor's pattern or a new thing (a body, a prop, a mark, a cue) shows. That is a report, not your judgement of the picture.
+
+SEND BACK, one mail at priority high (attachments, each at most 3,400,000 B, at most 10 a message)
+- UI86-1_m6_t2_bare_r1_t1.webp and its sha256;
+- the counts of step 5, MEASURED;
+- the registration of step 3 and what step 6 read, with its proof;
+- generator calls made, failed calls, takes kept, with bytes and sha256;
+- one before and after sheet at 200% over the window (UI86-1_m6_t2_qa_200_r1.jpg);
+- one record, "LDA-P24-5 UI86-1_m6_t2.txt": the above, your words to the generator, the clock before and after, and one line on what could not be done as written and what you did instead.
+You do not judge your own picture. Another hand checks it, and the whole footprint, which has no witness, goes to proved blind seats. A count is not an approval, and only Brandon approves a look.
+Labels MEASURED / STATED / UNKNOWN; clock by TZ=America/Boise date; give your free disk when you answer; no Git; nothing addressed to Brandon or to another helper.
+
+Attached (5 files; bytes and SHA-256):
+- UI86-1_m6_t2.webp | 536056 B | SHA-256 45783d9f5c1f19b97bc0b80aeab5aed378ad82819647d74d66ce1279c16cab66 (the parent, 1670x941)
+- UI86-1_m6_t2_body_matte_r1.png | 20501 B | SHA-256 a58c624b99ffe538e93f90d365b12a10514e0cd1d491f80eb8bbb782077893ce
+- UI86-1_m6_t2_old_mark_r1.png | 1840 B | SHA-256 e9dfa0008b6b202a736c59c3a9b8536c61bf3f0044a7b1a3f011762e26fe7214
+- UI86-1_m6_t2_paint_fp_r1.png | 1918 B | SHA-256 413300974bda0d9c140c786752b309a115eead576d27b79d202dd45b1dd34dca
+- UI86-1_m6_t2_unresolved_r1.png | 27652 B | SHA-256 52f1d2447af164ea7461f295d894eae4c051d9f5f43b7a3ff7795dbac8c989dd
+The cue mask of the set holds 0 px and is not sent.
+
+Due: 5:25 AM MT, Wed Dec 2.
+[sent by root with message_agent to /root/look_developer_a at priority high, with 5 attachments (/dev/shm/attach_ldap245/); clock after the send 4:41:44 AM MT, Wed Dec 2 2026; result: {"target":"/root/look_developer_a","delivered":true}; 5300 characters]

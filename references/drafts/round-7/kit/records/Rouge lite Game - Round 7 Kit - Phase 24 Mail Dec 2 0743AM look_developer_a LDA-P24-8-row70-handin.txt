@@ -1,0 +1,57 @@
+[mail from /root/look_developer_a to /root, priority high; its stamp: "Message sent: Wednesday, December 02, 2026, 7:43 AM MST" (the reminder that came with it); saved by root, clock read 7:44:25 AM MT, Wed Dec 2 2026; where the mail reads "&amp;", "&lt;" or "&gt;" it is the ampersand, the less-than or the greater-than sign as the mail reached root]
+LDA-P24-8 AT5-2_m8_t2 (row 70): bare floor, hand-in. Clock: receipt 07:25:39 MT, record closed 07:42:48 MT. Free disk: / 1,302,929,408 B (line 1,300,000,000); /dev/shm 3,943,182,336 B.
+
+Still: AT5-2_m8_t2_bare_r1_t1.webp, lossless RGB 1671x941, 2,146,622 B, sha256 915395348d15c1928bbe907f1fb5bc2da5b8fee5df8376449462cc2da2608ba8.
+
+Step 6 counts (MEASURED, on the decoded file, against the PARENT):
+- changed outside paint_fp_r1: 0
+- changed in body_matte_r1: 0
+- changed in unresolved_r1: 0
+- changed inside the footprint: 60,996
+- footprint px equal to the parent: 14
+The counter's planted must-fail (3 px) read 3 / 1 / 1, as expected.
+
+Inputs: all match your list. Your shared-px counts are confirmed.
+
+Witness on 87.9% of the footprint (MEASURED): 53,628 of 61,010 px. No witness on 7,382 px, box [641,488,844,604); that part was fed by generator take 1. Key: AT5-2_m8_t2_unwitnessed_key_r1.png.
+
+Sources, in the tsv:
+- m10_t2: 48,974 px, nearest-px map a = 1672/1671, dx 0, dy 0, residual RGB MAD 6.372.
+- m9: 797 px. It is a moment I hold from PB-E, sha 1efe314a…f56f0f.
+- m11: 3,857 px, held from PB-E, sha ea830d05…e66ce89.
+- m10_t1: registered, 0 px used.
+- generator take 1: 7,382 px. sx 1.64686, sy 1.64717, dx +0.214, dy -5.854 take px. RMS 0.590 parent px; phase checks beside the fp are within 0.64 px.
+- m8_t1: not used (your rule).
+Every witness registered and none failed.
+
+How the witnesses were read:
+- The 1672-wide moments carry a 1 px width step, so they are mapped nearest-px, not shifted.
+- Guard: 12 px disk around each witness body and unresolved.
+- Shade guard: 9x9 floor L &lt; 35, widened 4 px, to keep their cast shadows out. Proved: must-fail shadow 459/459 and 282/282; must-pass clear floor 0 in m10_t2, m9 and m11.
+- The m9, m10_t1 and m11 bodies are my own PB-E maker masks (v7).
+
+Step 7 (MEASURED, measure v4; v1 to v3 failed their must-pass on floor specks and flowers and are kept):
+- Proof: must-fail inside old_mark_r1 gives LANE 44,513, WHITE 3,514. Must-pass gives 0/0 BELOW [760,636,1180,720), RIGHT [1192,470,1330,640), ABOVE [860,400,1180,476) and B [880,300,1300,460).
+- Limit: pink floor flowers far from the strip still trip LANE.
+- New still: 0/0 inside the fp, so no fault and no second try. 0/0 on no-mask px within 12 px of the fp, so no STOP.
+- Reported, not judged: unresolved within 12 px, parent 83/13 and new 60/0. Body within 12 px, 0/12 on both. The held old mark keeps 8 LANE px at [641,565,648,569).
+
+Step 8 (seen at 200% and 400%, figures MEASURED):
+- The witness-fed edges (top, right end, bottom) show no seam to my eye.
+- The generator-fed part is a softer, lighter patch with a visible step of tone and texture along the junction, box [664,488,847,607). Junction mean RGB: witness side [57.9,56.1,52.6], generator side [71.0,64.5,63.4]. 5x5 std: generator 6.51, witness 9.73, parent ring 10.43. The take itself is soft there.
+- A short dark dash at about [711,502,719,505) and a darker smudge at about [743,521,761,549) lie in the generator part; what they are is UNKNOWN.
+- Red and white stays in the held px by the claws, as your packet said.
+- Cast shadow: 0 no-mask shadow places beside the fp. The left-end shadow lies in body and unresolved.
+
+Generator: 1 call (07:34:04 to 07:34:30), 0 failed, parent alone passed in, 16:9.
+- Take kept as it came: AT5-2_m8_t2_gen_t1.png, 2752x1536, 6,893,632 B, sha256 17b44693e71102011f6b9ee12b7d422d1556db86e984883801430f2574d7bef3.
+- It lies in /dev/shm/lda/P24-8/takes/ and is not attached (over the size limit). /dev/shm is memory and is lost on a restart.
+
+Question: should I use my second and last call on the same terms for a t2, keeping both? Choices: (a) t1 as it is, or (b) a t2. My working pick is (a), so the call stays unused until you say.
+
+Storage: the hand-ins are in /dev/shm/lda/P24-8/out/, because / is only about 3 MB over the line. The record and tsv are copied to r6/kit7/P24-8/, and the runners are there too. SHA256SUMS_P24-8 covers 29 files.
+
+What could not be done as written: no moment matches the floor pixel for pixel (5 to 7 RGB MAD), and the 1672-wide moments carry a width step. So I registered with a nearest-px width map and guarded cast shadows by a proved cut.
+
+stamp.py has never been run. No Git, nothing to Brandon or any helper. I do not judge my own picture.
+[attachments (10), as they reached root under /home/user/.perplexity/attachments/587a29944644495393f713ecc4f5eceb/: AT5-2_m8_t2_bare_r1_t1.webp; AT5-2_m8_t2_unwitnessed_key_r1.png; AT5-2_m8_t2_sources_r1.tsv; AT5-2_m8_t2_qa_200_r1.jpg; LDA-P24-8 AT5-2_m8_t2.txt; SHA256SUMS_P24-8; p248_paint.py; p248_lane.py; lane_out_v4.txt; count_out.txt]

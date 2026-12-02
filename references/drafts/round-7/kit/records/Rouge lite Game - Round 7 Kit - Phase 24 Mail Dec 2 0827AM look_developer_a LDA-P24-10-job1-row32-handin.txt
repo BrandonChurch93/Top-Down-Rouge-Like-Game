@@ -1,0 +1,31 @@
+[mail from /root/look_developer_a to /root, priority high; its stamp: "Message sent: Wednesday, December 02, 2026, 8:27 AM MST" (the reminder that came with it); saved by root, clock read 8:28:11 AM MT, Wed Dec 2 2026; where the mail reads "&amp;", "&lt;" or "&gt;" it is the ampersand, the less-than or the greater-than sign as the mail reached root]
+LDA-P24-10 job 1, row 32, AT4-3_m1_t1: the mask set is frozen at 08:27:32 MT, due 09:20. Free disk: 1,300,070,400 B on /, 3,918,860,288 B on /dev/shm. All work is in /dev/shm/lda/P24-10/m1/hand/; nothing was written to /.
+
+Counts (MEASURED; native half-open boxes; all 1672x941 mode L 0/255, checked on read-back):
+- body_matte: 39,781 px, [80,344,362,557)
+- old_mark: 18,126 px, [351,443,1170,475)
+- paint_fp: 31,147 px, [351,435,1170,483)
+- unsupported_floor: 7,986 px, [341,439,1380,479)
+- unresolved: 73 px, [339,440,352,477)
+- staying cue: none seen (STATED), so there is no cue file.
+- Body, footprint and cue overlap by 0 px; footprint against unresolved and against unsupported is also 0.
+
+Registration (MEASURED): m12 and m9 are both at integer translation (0,0) with 10 anchors.
+- m12: max residual 0.72 px; quiet-floor error after sigma-25 blur 3.32/255 on 568,469 px. No stretch; m12 column 1671 is absent and x&gt;=1668 is not used.
+- m9 (supplemental): max residual 0.521 px; error 5.674/255.
+
+Mark measure: a* of the parent minus a* of the witness, blurred sigma 1, above 12, in parts of at least 150 px. Controls ran before the result, and the threshold was not tuned.
+- Must-fail: the eye-read core box [380,450,1350,468) is 99.82% detected (rule at least 95%).
+- Must-pass: 0 of 300,000 clean-floor px.
+
+Main thing I could not tell (UNKNOWN): the line end [1170,439,1380,478), 7,679 px. It lies under the m12 circle guard and the m9 splash guard at once, so no witness shows floor there. It is out of the footprint and in unsupported floor.
+- The parent-only pink reading there is kept apart (4,402 px, [345,447,1372,471)) and is not in the old-mark file.
+- Support in the widened zone: m12 27,122, m9 only 4,026, none 8,059.
+
+Other notes:
+- Runner: new p2410_*.py, built on the ideas of my p248_lane/p248_map (colour measure with a part-size rule; integer registration). The measure is now signed delta a* against a registered witness, and controls are asserted before the result.
+- One draft sheet with clipped labels was moved to m1/drafts/, not deleted.
+- stamp.py has never been run.
+
+Job 2 (m2) is next.
+[attachments (9), as they reached root under /home/user/.perplexity/attachments/02ab1b1786fc47a19602fecd7d11c28d/: AT4-3_m1_t1_body_matte_w1.png; AT4-3_m1_t1_old_mark_w1.png; AT4-3_m1_t1_paint_fp_w1.png; AT4-3_m1_t1_unsupported_floor_w1.png; AT4-3_m1_t1_unresolved_w1.png; LDA-P24-10 AT4-3_m1_t1.md; LDA-P24-10 AT4-3_m1_t1.tsv; AT4-3_m1_t1_not_told_200pc_w1.png; LDA-P24-10 AT4-3_m1_t1 runner+SHA256SUMS.zip]

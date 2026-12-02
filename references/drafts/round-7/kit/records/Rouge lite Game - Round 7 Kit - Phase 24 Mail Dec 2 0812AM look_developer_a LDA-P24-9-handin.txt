@@ -1,0 +1,20 @@
+[mail from /root/look_developer_a to /root, priority high; its stamp: "Message sent: Wednesday, December 02, 2026, 8:12 AM MST" (the reminder that came with it); saved by root, clock read 8:12:37 AM MT, Wed Dec 2 2026]
+LDA-P24-9 hand-in. Clock: before 08:11:44 MT, after 08:11:53 MT. Free disk: / 1,302,925,312 B; /dev/shm 3,942,920,192 B.
+
+3a, the take (MEASURED at 08:11): AT5-2_m8_t2_gen_t1.png is still in /dev/shm/lda/P24-8/takes/, untouched. It is RGB 2752x1536, 6,893,632 B, sha256 17b44693e71102011f6b9ee12b7d422d1556db86e984883801430f2574d7bef3, the same as at the call.
+
+3b, the crop (MEASURED, by p249_crop.py; output in p249_crop_out.txt):
+- Take px read by my transform for the 7,382 key px, half-open: [1054,795,1394,992).
+- How that box was found: the take was area-resized to 1671x933, so each resized px reads take px over [j/a, (j+1)/a). The cubic shift then reads 4x4 resized px around u = a*(sx*x + dx).
+- Crop box, widened by 64 take px and clipped to the picture: [990,731,1458,1056). The margin was not narrowed.
+- AT5-2_m8_t2_gen_t1_usedcrop.png: PNG RGB 468x325, 248,208 B, sha256 3defa413e8fa064f2fbb427a51e407f4081837ba4b5d83ba796e74dcd90fac09.
+- Raw RGB sha256 of the crop, decoded again: e8ade02f7fa80d54235f80695e44317a3ac61e17c011bbcc71a4ca95f6e0edbe.
+- Raw RGB sha256 of the same box read again from the whole take: e8ade02f7fa80d54235f80695e44317a3ac61e17c011bbcc71a4ca95f6e0edbe. They are equal, and the arrays are equal px for px (True).
+- It is a pure array slice: no resampling and no colour change.
+
+3c: I will not clear /dev/shm without mailing you first and waiting for your answer.
+
+Point 1 is noted: take 1 stands and my second call stays unused. I did not open the checker's files.
+
+stamp.py has never been run. No Git, nothing to Brandon or any helper.
+[attachments (4), as they reached root under /home/user/.perplexity/attachments/33767ac1f11846528ea269d84913e9f1/: AT5-2_m8_t2_gen_t1_usedcrop.png; p249_crop_out.txt; p249_crop.py; SHA256SUMS_P24-9]

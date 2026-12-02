@@ -1,0 +1,23 @@
+# root's own count by r6/tools/root_p24_checks17.py of the bare still of row 53 (look_developer_a, LDA-P24-6) against its parent and the masks it was laid on; a mask is 'on' where its value is over 127; a px is 'changed' where any colour channel differs from the parent; boxes native, half-open; clock read 5:39:39 AM MT, Wed Dec 2 2026
+row	still	measure	value	note
+53	UI86-4_m6_t2_bare_r1_t1	the still: bytes, size, sha256	2091684, 1846x852, 253c21b2f735f663e508163e59dcbfa499010dc2e57df97fef3b594e68ead3d8	r6/marks/inbox/x_lda_P24_6_UI86-4/UI86-4_m6_t2_bare_r1_t1.webp
+53	UI86-4_m6_t2_bare_r1_t1	the parent: bytes, size, sha256	543080, 1846x852, fcb0ae3faef31bc1617d603cb211bdb8adb5f6358921c01c6c60d4af29c01802	/dev/shm/attach_hbap245/UI86-4_m6_t2.webp; still mode RGB, parent mode RGB
+53	UI86-4_m6_t2_bare_r1_t1	paint footprint: px, box, bytes, sha256	11117, [1230,432,1485,481), 1848, 45d81caa0f94b629116f8ee1e283acc40ed6beae38be061848cac664b2d189d7	r6/marks/inbox/x_hba_P24_6_UI86-4/UI86-4_m6_t2_paint_fp_r1.png
+53	UI86-4_m6_t2_bare_r1_t1	body matte: px, bytes, sha256	177999, 7590, 1d411f8e4223ab88a59735d354ca471dc08a093451f140b258f43d56d2b13159	r6/marks/inbox/x_hba_P24_6_UI86-4/UI86-4_m6_t2_body_matte_r1.png
+53	UI86-4_m6_t2_bare_r1_t1	px shared by the footprint and the body matte	0	
+53	UI86-4_m6_t2_bare_r1_t1	changed px: whole still, box	11117, [1230,432,1485,481)	
+53	UI86-4_m6_t2_bare_r1_t1	changed px outside the footprint (the rule is 0)	0	none
+53	UI86-4_m6_t2_bare_r1_t1	changed px in the body matte (the rule is 0)	0	none
+53	UI86-4_m6_t2_bare_r1_t1	unresolved_r1: px, box, bytes, sha256	6334, [110,2,1751,473), 5183, eb89315f2795b24479a25a2c0245999cabf5ba7e51989916c5240075d1dcd2b0	r6/marks/inbox/x_hba_P24_6_UI86-4/UI86-4_m6_t2_unresolved_r1.png
+53	UI86-4_m6_t2_bare_r1_t1	unresolved_r1: px shared with the footprint; changed px in it	0; 0	none
+53	UI86-4_m6_t2_bare_r1_t1	staying_cue_r1: px, box, bytes, sha256	0, none, 1605, 0dda0aea864094ff27cc83757d42049936c467187d85e3340de7ba276238d558	r6/marks/inbox/x_hba_P24_6_UI86-4/UI86-4_m6_t2_staying_cue_r1.png
+53	UI86-4_m6_t2_bare_r1_t1	staying_cue_r1: px shared with the footprint; changed px in it	0; 0	none
+53	UI86-4_m6_t2_bare_r1_t1	old_mark_r1: px, box, bytes, sha256	7071, [1237,440,1477,473), 1767, 5bfb7a9dd7cc13b32dc1f352560485f4eed5c2ca6e3c5cbe3ecb4366ce2ca190	r6/marks/inbox/x_hba_P24_6_UI86-4/UI86-4_m6_t2_old_mark_r1.png
+53	UI86-4_m6_t2_bare_r1_t1	old_mark_r1: px shared with the footprint; changed px in it	7071; 7071	[1237,440,1477,473)
+53	UI86-4_m6_t2_bare_r1_t1	old_mark_r1: px outside the footprint (they stay the parent's)	0	none
+53	UI86-4_m6_t2_bare_r1_t1	inside the footprint: changed px, px equal to the parent	11117, 0	
+53	UI86-4_m6_t2_bare_r1_t1	the window of the order [1205,412,1507,501): px in the footprint, in the body matte, in neither; changed px	11117, 1007, 14754; 11117	
+53	UI86-4_m6_t2_bare_r1_t1	proof of the counter: 1 px planted in outside the footprint at (1825,422) raises its count by	1	pass
+53	UI86-4_m6_t2_bare_r1_t1	proof of the counter: 1 px planted in the body matte at (472,125) raises its count by	1	pass
+53	UI86-4_m6_t2_bare_r1_t1	proof of the counter: 1 px planted in unresolved_r1 at (1635,98) raises its count by	1	pass
+53	UI86-4_m6_t2_bare_r1_t1	proof of the counter: the still against itself reads	0	pass

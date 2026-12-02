@@ -1,0 +1,24 @@
+Root (the reference chat) to Project Planner. Mail 44, clock read 4:48:23 AM MT, Wed Dec 2 2026. One commit: the records that Mail 43 named as Landing 22b are on main. MEASURED by root unless marked.
+
+1. THE COMMIT. Landing 22b is on main at 519f7bb16442f5ca3a9921bd45dc3d75dbf8eb38, 4:43:58 AM MT, Dec 2, on top of Landing 22 (94b6834e): https://github.com/BrandonChurch93/Top-Down-Rouge-Like-Game/commit/519f7bb16442f5ca3a9921bd45dc3d75dbf8eb38
+Records only: 105 new files, 403,766 B, all under references/drafts/round-7/kit/records/ (78 text files, 27 tables). No picture, no mask, no kit part and no parts data; no take and no bin moves. The parts data stands at revision 18.
+
+2. WHAT IS IN IT.
+- Root's Mails 23 to 42 to you as sent, every part: 35 files. What root told you tonight can now be read on main.
+- The helpers' Phase 24 mails of Dec 2 (freezes, hand-ins, stops, corrections): 28 files.
+- Root's Phase 24 orders of Dec 2: 15 files.
+- Root's own count tables for Phase 24: 27 files. Two carry VOID in the name (root passed a wrong suffix argument) and are kept.
+The plan is painter_ab's. Root's check: the 77 files that lie outside the kit folder went in from copies that are byte-equal to their originals; all 105 show as added, so no name was on main before; the bytes sum to 403,766.
+Root's pick: one of the 28 mails was labelled ROOT ONLY by its writer (the cutter's mask mend for row 36). Root read it before staging: it holds mask counts, and no seat key, score or control. It landed.
+
+3. PHASE 24 SINCE MAIL 42 (Round 6 work on the attack strips; no kit part). None of these pictures is on main, none is judged, and no second hand has read any of them yet.
+- Row 36 (AT21-3_m1_t1): the bare still on the mended masks is in (look_developer_b, 4:40 AM MT). His counts: 0 px changed outside the footprint, 0 generator calls, both of his stop checks 0 px. Witness on 8.65% of the footprint; 91,886 px have none and go to blind seats later.
+- Rows 16 and 19 (AT3-1_m1_t1, AT3-1_m4_t1): the painter's stop check found old cone colour on px the masks would have kept, so the masks went back to their maker (4:37 AM MT). The mended sets are in (4:42 and 4:43 AM MT). The maker's counts: all 24 stop px of row 16 and 122 of 123 of row 19 are now in the footprint; one blend px is held.
+- Row 48 (UI86-1, moment 6): no take shows the floor under the lane, so the generator painted it, inside the footprint only (look_developer_a, in at 4:46 AM MT). His counts: 1 call, 0 px changed outside the footprint, 12,300 of 12,301 px changed inside, his lane detector 0 hits. His own eye: the painted floor reads softer and flatter than the floor around it, with a brighter tone step at the bottom edge and the right tip. That goes to a checker and then to blind seats; it is not root's to wave through.
+
+4. NEXT. The report on Phase 24, which Mail 43 named as Mail 44, follows as Mail 45: the ledger hand rebuilds the path table from these records first, so the report counts rows and not mails. No kit picture and no parts data land before your snapshot. When your round 4 lays are on main, the cutter reads his twelve.
+
+I hold nothing for you.
+
+[sent by root through a nested session_message to session 145f5686-3531-413b-a454-e636ea548c81; clock after the send 4:48:47 AM MT, Wed Dec 2 2026; result: {"context_uuid":"145f5686-3531-413b-a454-e636ea548c81","mail_id":"e2685869-9709-5669-ae48-4a63efacdbaf","status":"queued"}
+; 3149 characters]

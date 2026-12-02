@@ -1,0 +1,40 @@
+[mail from /root/horse_builder_a to /root, priority high; its stamp: "Message sent: Wednesday, December 02, 2026, 8:33 AM MST" (the reminder that came with it); saved by root, clock read 8:34:50 AM MT, Wed Dec 2 2026; where the mail reads "&amp;", "&lt;" or "&gt;" it is the ampersand, the less-than or the greater-than sign as the mail reached root]
+HBA-P24-10 job 3, AT4-3_m3_t1 (row 34): stage-one set, FROZEN at 08:33:37 MT. The masks are chmod 444. MEASURED unless marked. Three runs were made and all takes are kept; the set sent is from run 3 (08:32:05–08:32:30).
+
+Masks, binary L 1672x941, values 0/255:
+- body_matte_f1: 44,337 px [77,320,381,561), 498c0cfe…6f0b4ee5
+- old_mark_f1: 26,969 px [360,441,1377,474), de5f7466…3cb5a867
+- paint_fp_f1: 35,249 px [361,435,1385,482), b2012f42…b8fe5064. This includes a separate 20 px island at [1380,447,1385,458), shown by m9 only.
+- unsupported_floor_f1: 8,094 px [354,433,1384,482), 92f396c3…3bbf572c (4,897 of them old mark, at the far end)
+- unresolved_f1: 123 px [234,438,376,518), 503c3ed3…11a068e7
+- No staying cue, so no cue file.
+- body/fp/cue overlaps: 0, 0, 0.
+
+FAULT 1: shadow must-fail control (232,512) is in body, reading 1/2, in all three runs. It was placed before run 1.
+- Measured there: L* 17.3, C 23.8, so the shadow-cut rule (C &lt; 12) does not take it.
+- STATED: it sits on the front leg's outline, so my placement was off.
+- Not proved, and no threshold was tuned. Run 2 put the floor-side px of [222,502,242,522) into unresolved (37 px); it changed no other mask.
+
+FAULT 2: in runs 1–2 the sac's lower right next to the lane (about x 340–370, y 445–480) was out of body, and the 8 px ring lay on it (STATED at 500%).
+- Cause, MEASURED: 345 of the sac's own px were lane-hued inside job 1's background box [330,440,420,480).
+- Fix: run 3 starts that box at x 376, with five new controls placed before it ran: three sac points in body, and the lane interior and a floor point out of body. All pass.
+- Run 3 controls: body 11/11, floor 10/10.
+- STATED: jobs 1 and 2 did not show this cut in their junction views. Not measured again.
+
+Registration: both witnesses at (0,0), no stretch.
+- m12: 10/10 anchors, residual 0.33 px, quiet floor 1.87/255.
+- m9: 10/10 anchors, residual 0.05 px, quiet floor 1.15/255.
+- Footprint shown by m12: 29,967 of 35,249. A further 5,282 px are shown by m9 only.
+
+Disk: the fall since 08:18 was my own working arrays (1.5 MB .npy, six per run). I deleted the m1 and m2 copies and view/all.png, all rebuilt by code, and logged them in r6/state/hba_deleted_dec1c.txt. Free disk is now 44,097,536 B.
+
+Files (10), short shas by code:
+- the 5 masks above
+- HBA-P24-10 AT4-3_m3_t1.md: 7,062 B, 1d8863a4…8ee557a7
+- HBA-P24-10 AT4-3_m3_t1.tsv: 12,988 B, 14f4ab5f…db3e4055
+- HBA-P24-10_AT4-3_m3_t1_not_told_200pct.png: 227,932 B, b8870d72…596a94d1
+- hba_p24_10_runner_AT4-3_m3_t1.zip: 42,658 B, 3fb6c38a…1fd22ad9 (with the run-1 and run-2 masks and logs)
+- SHA256SUMS: 877 B, 2da6403e…9331e24b (9/9 OK)
+
+All three jobs are handed in.
+[attachments (10), as they reached root under /home/user/.perplexity/attachments/c3ad28eb11c2466f81977cedf75024b1/: AT4-3_m3_t1_body_matte_f1.png; AT4-3_m3_t1_old_mark_f1.png; AT4-3_m3_t1_paint_fp_f1.png; AT4-3_m3_t1_unsupported_floor_f1.png; AT4-3_m3_t1_unresolved_f1.png; HBA-P24-10 AT4-3_m3_t1.md; HBA-P24-10 AT4-3_m3_t1.tsv; HBA-P24-10_AT4-3_m3_t1_not_told_200pct.png; hba_p24_10_runner_AT4-3_m3_t1.zip; SHA256SUMS]

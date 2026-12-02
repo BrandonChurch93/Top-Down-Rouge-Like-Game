@@ -1,0 +1,28 @@
+# root's own count by r6/tools/root_p24_checks18.py of the bare still of row 45 (look_developer_b, LDB-PAINT-12) against its parent and the masks it was laid on; a mask is 'on' where its value is over 127; a px is 'changed' where any colour channel differs from the parent; boxes native, half-open; clock read 5:58:30 AM MT, Wed Dec 2 2026
+row	still	measure	value	note
+45	AT23-6_m3_t1_bare_d3_t1	the still: bytes, size, sha256	2226554, 1672x941, 069bf0dbf1a23abb3733486cc875ff1ad03f55e1d3830efe8e83e922a819ffa1	r6/marks/inbox/x_ldb_P24_5_row45/AT23-6_m3_t1_bare_d3_t1.webp
+45	AT23-6_m3_t1_bare_d3_t1	the parent: bytes, size, sha256	585544, 1672x941, be9d2d0a7f934b2aa262ef5d4f9e23854ddce96f1ff9b76f84c35e0e6b03556f	r5/clean/AT23-6_m3_t1.webp; still mode RGB, parent mode RGB
+45	AT23-6_m3_t1_bare_d3_t1	paint footprint: px, box, bytes, sha256	33051, [686,285,1057,386), 2034, bc20e9e453d8fe89cc7e94e1b0bb86af07814263f1b34b35da24f7a16788aad7	r6/marks/inbox/x_hba_P24_7_row45_d3/AT23-6_m3_t1_paint_fp_d3.png
+45	AT23-6_m3_t1_bare_d3_t1	body matte: px, bytes, sha256	63717, 3655, 25dc1cb0d639b02845c3e529b950f971dd7dedd1a1d916f6afca62702ff13218	r6/marks/inbox/x_hba_P24_7_row45_d3/AT23-6_m3_t1_body_matte_d3.png
+45	AT23-6_m3_t1_bare_d3_t1	px shared by the footprint and the body matte	0	
+45	AT23-6_m3_t1_bare_d3_t1	changed px: whole still, box	33038, [686,285,1057,386)	
+45	AT23-6_m3_t1_bare_d3_t1	changed px outside the footprint (the rule is 0)	0	none
+45	AT23-6_m3_t1_bare_d3_t1	changed px in the body matte (the rule is 0)	0	none
+45	AT23-6_m3_t1_bare_d3_t1	staying_cue_d2: px, box, bytes, sha256	6548, [299,207,771,365), 3815, b1c2c1c6a059196bca09065861aced7fe1511c4a129f087466b481c26321204d	r6/marks/out/pcd52/row45/AT23-6_m3_t1_staying_cue_d2.png
+45	AT23-6_m3_t1_bare_d3_t1	staying_cue_d2: px shared with the footprint; changed px in it	0; 0	none
+45	AT23-6_m3_t1_bare_d3_t1	inside the footprint: changed px, px equal to the parent	33038, 13	(751,285) RGB (24, 87, 52); (955,285) RGB (36, 102, 73); (994,285) RGB (30, 88, 50); (721,315) RGB (77, 89, 76); (741,374) RGB (33, 92, 61); (857,375) RGB (37, 101, 70); (914,377) RGB (17, 74, 43); (963,377) RGB (7, 71, 54); (1054,378) RGB (17, 78, 53); (737,379) RGB (37, 86, 51); (720,380) RGB (28, 89, 59); (722,380) RGB (30, 92, 62); (784,381) RGB (36, 95, 70)
+45	AT23-6_m3_t1_bare_d3_t1	footprint px that paint_fp_d1 did not hold: px, of those changed, of those equal to the parent	0, 0, 0	none
+45	AT23-6_m3_t1_bare_d3_t1	paint_fp_d1 px no longer in the footprint: px, of those changed (the rule is 0)	435, 0	[687,310,733,352)
+45	AT23-6_m3_t1_bare_d3_t1	against the earlier bare still (_d1): px that differ inside the footprint (the order leaves 1 px, (721,315), as the parent's: the rule is 1, at that px), outside it	1, 435	(721,315) | r6/marks/inbox/x_ldb_PAINT1_b3/AT23-6_m3_t1_bare_d1_t1.webp (2225850 B, sha256 01727820e9891f09f1dc911d0568063a4614671cfac216df0b51b4ad431f30c5)
+45	AT23-6_m3_t1_bare_d3_t1	px that the earlier bare still (_d1) had changed and that are the parent's again in this still: px, box; of those inside the footprint	436, [687,310,733,352); 1	
+45	AT23-6_m3_t1_bare_d3_t1	the painter's key of the part no witness showed: px, px outside the footprint, box	0, 0, none	r6/marks/inbox/x_ldb_P24_5_row45/AT23-6_m3_t1_unwitnessed_key_d3.png (270 B, sha256 fc9a2776d3e3e49f699bf0a839dd41f616a165ab9f92c3bb98aa44b3495864d2)
+45	AT23-6_m3_t1_bare_d3_t1	the mend box of the order [683,300,739,354): px in the footprint, in the body matte, in neither; changed px	1416, 1081, 527; 1415	
+45	AT23-6_m3_t1_bare_d3_t1	the reader box of the second read [683,300,731,346): px in the footprint, in the body matte, in neither; changed px	660, 1081, 467; 659	
+45	AT23-6_m3_t1_bare_d3_t1	the first fault place [691,337,693,342): px in the footprint, in the body matte, in neither; changed px	0, 10, 0; 0	
+45	AT23-6_m3_t1_bare_d3_t1	the place the earlier still gives back [687,310,733,352): px in the footprint, in the body matte, in neither; changed px	683, 937, 312; 682	
+45	AT23-6_m3_t1_bare_d3_t1	the px (721,315), the gear px the order leaves as the parent's: where it lies; the parent RGB; the still RGB; changed	the footprint; (77, 89, 76); (77, 89, 76); False	
+45	AT23-6_m3_t1_bare_d3_t1	the px (730,317), the old mark px in no mask: where it lies; the parent RGB; the still RGB; changed	no mask; (86, 43, 55); (86, 43, 55); False	
+45	AT23-6_m3_t1_bare_d3_t1	proof of the counter: 1 px planted in outside the footprint at (641,480) raises its count by	1	pass
+45	AT23-6_m3_t1_bare_d3_t1	proof of the counter: 1 px planted in the body matte at (457,189) raises its count by	1	pass
+45	AT23-6_m3_t1_bare_d3_t1	proof of the counter: 1 px planted in staying_cue_d2 at (534,277) raises its count by	1	pass
+45	AT23-6_m3_t1_bare_d3_t1	proof of the counter: the still against itself reads	0	pass

@@ -1,0 +1,47 @@
+[mail from /root/look_developer_a to /root, priority high; its stamp: "Message sent: Wednesday, December 02, 2026, 5:38 AM MST" (the reminder that came with it); saved by root, clock read 5:39:32 AM MT, Wed Dec 2 2026]
+LDA-P24-6 UI86-4_m6_t2 (row 53) bare still done, 05:38:18 MT. I do not judge this picture; a count is not an approval, and only Brandon approves a look. stamp.py has never been run, and I did not run it.
+
+Still: UI86-4_m6_t2_bare_r1_t1.webp, 1846x852, lossless, 2,091,684 B, sha256 253c21b2f735f663e508163e59dcbfa499010dc2e57df97fef3b594e68ead3d8.
+
+Step 1 (MEASURED): all of your mask figures match, including body and unresolved sharing 3,816 px. My own counts are in the record. For example, body within 1 px of the footprint is 3 px at [1242,456,1246,471), and unresolved within 1 px is 41 px in 2 parts at [1229,443,1254,473).
+
+Generator: 1 call, 0 failed, 1 take kept. The call used nano_banana_pro with the parent alone, at 16:9, the widest and nearest shape offered to 2.17:1. Take UI86-4_m6_t2_gen_t1.png is 2752x1536, 6,968,305 B, sha256 187736494d6eaa001f1c2b018cb98532a0bb55728a72021824bce4416742a9cc. It lies at /dev/shm/lda/P24-6/takes/, which is memory, and is not attached because it is over 3.4 MB.
+
+Step 3 registration (MEASURED): the generator cut about 100 px off each side (the take shows parent x about 98 to 1747) and stretched the picture about 9% taller. The window is whole in the take.
+- The SIFT fit used on UI86-1 had 10 of 66 inliers and failed the check beside the window by about +3.3 px in x on all four sides. Not used.
+- The fit used is a dense tile fit on floor near the window: 352 phase-correlated 64x64 tiles, with scale per axis. It gives sx 1.66825, sy 1.82163, dx -163.008 and dy -9.209 in take px.
+- Residual RMS is 0.522 parent px overall, and 0.473 (max 1.46) on the 159 tiles within 150 px of the window.
+- Beside the window: left +0.49/+0.21, right -0.15/+0.23, above +0.29/+0.57, below +0.23/+0.63.
+
+Step 5 counts on the saved file, decoded again, against the parent (MEASURED):
+- changed outside the footprint: 0
+- changed in body: 0
+- changed in unresolved: 0
+- changed inside the footprint: 11,117 of 11,117
+
+Step 6 lane rule v2, proved on this parent:
+- must-fail, inside old_mark_r1: 6,026 of 7,071 px hit.
+- must-pass, clean floor [1025,292,1687,621): 0 of 192,512 px hit.
+- must-pass, clean floor [100,552,700,802): 0 hits. v1 had 1 hit here.
+
+Chevron-core look, proved on this parent:
+- must-fail: 343 white px.
+- must-pass, the same shape moved 60 px down: 0 white px.
+
+On the new still:
+- inside the footprint: lane 0, cores 0, any white 0, so no fault.
+- no-mask px within 12 px: 0, so no STOP.
+- body inside the window: 0 lane px.
+- unresolved inside the window: 2 lane px at [1249,466,1251,468). These are the parent's own px, unchanged.
+
+Step 7 (seen, a report only):
+- Left end: a thin brown-red sliver stays along the wolf's front leg, about [1238,446,1253,471). Those px are body and unresolved (the 1-2 px rim), so they are the parent's. With the lane gone they now sit against green and show as a reddish edge. I left them unpainted, as ordered; whether they are lane or leg is UNKNOWN.
+- Right tip: a pale speckled patch inside the footprint, about [1466,434,1486,456). It measures 100.7 mean L against 90.5 for the parent's floor beside it.
+- Texture: 5.35 inside against 6.54 on the ring, a ratio of 0.818.
+- Tone steps, inner 3 px against outer 3 px: left +7.0, right +9.1, top +5.7, bottom +2.2.
+- By eye no hard seam line shows.
+
+What did not work as written: no shape near 2.17:1 is offered. The take was cropped and stretched, and the UI86-1 registration failed its check, so I used the dense tile fit (p246_v3.py, kept beside v1 and v2).
+
+Disk: 1,308,110,848 B free on /, 8.1 MB over the line; /dev/shm has 3,974,803,456 B free. No Git. Nothing went to Brandon or any seat.
+[attachments (4), as they reached root under /home/user/.perplexity/attachments/7a72c0609d03481688dea7bdbac01423/: UI86-4_m6_t2_bare_r1_t1.webp; UI86-4_m6_t2_qa_200_r1.jpg; LDA-P24-6 UI86-4_m6_t2.txt; SHA256SUMS_UI86-4]

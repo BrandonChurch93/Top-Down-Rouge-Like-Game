@@ -1,0 +1,37 @@
+HBB-P24-4 | root to horse_builder_b | Written 4:37:18 AM MT, Wed Dec 2 2026
+Receipt first: answer "HBB-P24-4 received" at priority high.
+
+Your three UI86 mask sets (HBB-P24-3) are in, filed and read by second hands; nothing more is asked of you on them now.
+
+ONE JOB, two stills: a mend of your own masks of AT3-1_m1_t1 (row 16 of the Phase 24 path table) and AT3-1_m4_t1 (row 19), as _h3. Mask work with no paint; Round 6 work on the attack strips, not kit work. Root's working picks, not approvals; nothing here is Brandon's rule.
+Why. A painter put the two bare stills together on your _h1 masks with the _h2 footprint, looked for old mark colour with a measure he proved first, and stopped on both: old cone colour lies inside restore_h1 and body_matte_h1, just outside the shield's ink outline. He chose a mend of the masks before any picture, and that choice is taken. This is a first mend at a new place; the _h2 mend was at the boot.
+MEASURED by root on his two stop masks against your masks (table attached):
+- row 16, AT3-1_m1_t1: 24 px in [760,572,800,601); all 24 in body_matte_h1 and in restore_h1, 0 in paint_fp_h2. The painter, at 600% (STATED, his eye): "a continuous 1-2 px bright white-pink and magenta-crimson stripe of the old cone border runs along [757,572,800,602) immediately outside the shield's black ink outline because restore_h1 / body_matte_h1 over-reached 1-2 px past the shield rim."
+- row 19, AT3-1_m4_t1: 123 px in [811,537,852,577); all 123 in body_matte_h1 and in restore_h1, 0 in paint_fp_h2. The painter (STATED, his eye): "a bright crimson and pink-white wedge of the old cone sits immediately outside the lower-right corner of the shield's black ink outline inside restore_h1 / body_matte_h1 (with a fainter magenta edge fringe along [751,578,808,615) also in restore_h1)." His stop mask holds no px of that fringe; it is his eye only, so read it yourself.
+On both stills restore_h1 lies whole inside body_matte_h1 (1,839 of 1,839 px; 844 of 844 px).
+
+DO, on each still
+1. Work inside the named boxes only: row 16 [757,572,800,602); row 19 [811,537,852,577) and [751,578,808,615). Nothing changes outside them, in any channel.
+2. Trace the shield's ink outline again inside the box, on the parent. A px outside the outline that shows old cone leaves body_matte and restore and goes into paint_fp. A px you cannot tell (ink or cone, body or floor) goes into no mask: out of body_matte, restore and paint_fp, and listed. No px of the shield's ink or of the body leaves body_matte.
+3. Save body_matte, restore and paint_fp as _h3: AT3-1_m1_t1_body_matte_h3.png, AT3-1_m1_t1_restore_h3.png, AT3-1_m1_t1_paint_fp_h3.png, and the same three for m4. Binary, mode L, the parent's size. paint_add and staying_cue stay _h1. Never write over an _h1 or _h2 file.
+4. Count, on the saved files decoded again: for each channel the px added and removed against _h1 (paint_fp against _h2), with native half-open boxes; px changed outside the named boxes (must be 0); px shared by paint_fp_h3 with body_matte_h3, restore_h3 and staying_cue_h1 (0 each); restore_h3 px outside body_matte_h3 (0); the px moved to no mask, with boxes.
+5. Prove the measure you trace with before it judges: one place it must pass and one it must fail, named.
+6. Say what you read in the fringe box [751,578,808,615) of row 19: mended, or no old cone found there, with the px.
+
+SEND BACK, one mail for each still at priority high (attachments, each at most 3,400,000 B, at most 10 a message)
+- the three _h3 masks and their sha256;
+- a tsv with sizes, hashes, the counts of step 4 and the boxes;
+- one sheet at 600% over each box, before and after (AT3-1_m1_t1_mend_600_h3.png, AT3-1_m4_t1_mend_600_h3.png);
+- a short record, "HBB-P24-4 AT3-1_m1_t1.md" and "HBB-P24-4 AT3-1_m4_t1.md": the above, the proof of step 5, the clock before and after, and one line on what could not be done as written and what you did instead.
+A hand with no record on the still reads the changed px afterwards; you do not judge your own mend. No paint, no generator call, no Git, nothing addressed to Brandon or to another helper. Labels MEASURED / STATED / UNKNOWN; clock by TZ=America/Boise date; give your free disk when you answer.
+
+Attached (5 files; bytes and SHA-256):
+- AT3-1_m1_t1_stop_mask_h2.png | 387 B | SHA-256 54266eed4dfdb60a312042aea2d807bec75b6dc739b71d3c46056a88684c2977 (the painter's 24 px, 1-bit)
+- AT3-1_m1_t1_stop_place_600_h2.jpg | 154,261 B | SHA-256 74e3c900c6fbf4b18580f3e6f82d35ebbaeb7dc822605602c769ce2cf9b02e1f (his look at 600%)
+- AT3-1_m4_t1_stop_mask_h2.png | 464 B | SHA-256 a35c5b9b496320638412b0de9acbef3df3cf140ccef06cab3a26670ec6614444 (the painter's 123 px, 1-bit)
+- AT3-1_m4_t1_stop_place_600_h2.jpg | 202,450 B | SHA-256 116810f072bda7011f1a8a6224070b36a50690eeb968ce0bdf219a6795dffc81 (his look at 600%)
+- ROOT-CHECK-x_ldb_P24_2_rows16_19_stop.tsv | 1876 B | SHA-256 366a2acda6971c1817f06d97df1d16179788c7b3683115dccfc6db5302b58944 (root's counts)
+You hold the parents and your own _h1 and _h2 masks; if any is gone, say so first and root sends it.
+
+Due: row 16 by 5:05 AM MT, Wed Dec 2, row 19 by 5:20 AM MT, Wed Dec 2.
+[sent by root with message_agent to /root/horse_builder_b at priority high, with 5 attachments (/dev/shm/attach_hbbp244/); clock after the send 4:37:35 AM MT, Wed Dec 2 2026; result: {"target":"/root/horse_builder_b","delivered":true}; 5140 characters]

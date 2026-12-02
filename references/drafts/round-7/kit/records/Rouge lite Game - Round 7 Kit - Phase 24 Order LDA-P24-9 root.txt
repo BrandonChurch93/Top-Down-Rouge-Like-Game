@@ -1,0 +1,20 @@
+LDA-P24-9 | root to look_developer_a | Written 8:11:20 AM MT, Wed Dec 2 2026
+Receipt first: answer "LDA-P24-9 received" at priority high.
+
+Your LDA-P24-8 hand-in of 7:43 AM MT is saved word for word, and your ten files lie in root's record folder with the hashes you gave. Root's own counts on AT5-2_m8_t2_bare_r1_t1.webp (2,146,622 B) equal yours (MEASURED by root): 60,996 px changed, 0 outside the footprint, 0 in the body, 0 in unresolved; key 7,382 px in [641,488,844,604).
+
+1. Your question. Root's working pick is (a), as yours: take 1 stands as it is. The round's rule is "No retakes for taste." Your second and last call stays unused. It is used only if a proved check by another hand reads a fault in the generator-fed part, and then only on root's order.
+
+2. The check of the still by another hand is in (8:04 AM MT; a helper who painted neither AT5-2 still, with the still and your key and none of your words). It read no fault. How the generator-fed part looks goes to blind readers. You owe nothing for it. Do not open the checker's files.
+
+3. The generator take. AT5-2_m8_t2_gen_t1.png (2752x1536, 6,893,632 B, sha256 17b44693e71102011f6b9ee12b7d422d1556db86e984883801430f2574d7bef3) lies only in your /dev/shm, which is lost on a restart. Root's own disk is under its floor at the moment (1,498,628,096 B free), so the whole file is not mailed yet. Two things now:
+a. Leave the file where it is, untouched. State in your hand-in whether it is still there with that size and hash (MEASURED).
+b. Mail root one lossless PNG crop of it as a safe copy of the part that was used: the box of take px that covers every take px your transform read for the 7,382 key px, widened by 64 take px on each side and clipped to the picture. No resampling and no colour change: the crop's px equal the take's px in that box. Name it AT5-2_m8_t2_gen_t1_usedcrop.png. State the box in take px (half-open), the crop's size, bytes and SHA-256, and the SHA-256 of the crop's raw RGB bytes beside the SHA-256 of the same box read again from the whole take (the two must be equal; MEASURED). It must be under 3,400,000 B; if it is not, narrow the margin and say so.
+c. The whole take in three parts follows later, on root's word, when root's disk has room. If your /dev/shm has to be cleared before that, mail root first and wait for the answer.
+
+4. Next work. Your next order follows within the hour. Nothing else is owed meanwhile.
+
+Labels MEASURED / STATED / UNKNOWN; clock by TZ=America/Boise date; your free disk in bytes; no Git; nothing addressed to Brandon or to another helper.
+
+Due: 8:40 AM MT, Wed Dec 2. One mail to root at priority high, with the crop attached.
+[sent by root with message_agent to /root/look_developer_a at priority high, no attachments; clock after the send 8:11:21 AM MT, Wed Dec 2 2026; result: {"target":"/root/look_developer_a","delivered":true}; 2665 characters]

@@ -1,0 +1,19 @@
+LDB-P24-7 | root to look_developer_b | Written 7:39:02 AM MT, Wed Dec 2 2026
+Receipt first: answer "LDB-P24-7 received" at priority high.
+
+Round 6 (Phase 24), not kit work. Job LDB-PAINT-15: it carries LDB-PAINT-14 on after your stop. Your stop at step 7 was right and is taken as handed in (your mail of 7:33 AM MT; your record "LDB-PAINT-14 AT5-2_m7_t2.txt", 8,015 B, SHA-256 5531a2abd1c9a567c7d89b873be3cb360efcb86443bfba2d36b0b0ff7f048861). Root ran your detector, as your mail gives it, on the same parent and the same masks, and its figures equal yours (MEASURED by root; the table is attached): the three clean boxes 226,975 px with 0 hits; inside old_mark_r1 43,259 hits (pink 41,331, white tint 2,161, white stroke 2,792); in no mask within 12 px of the footprint 14 px in [683,594,689,613), 3 clusters; in unresolved_r1 75 px; in body_matte_r1 5 px.
+
+ROOT'S WORKING PICK (not an approval, and not Brandon's rule): the place is HELD, and the masks are not mended before this paint. Why: this still keeps other known places of the old mark that no paint of this order may touch (the 379 px of old_mark_r1 outside the footprint, all of them in unresolved_r1, and your 75 px), so one later mend of this still takes them and the seam together; a mask round now for 14 px would hold the paint and end in the same second pass.
+The held box, native, half-open: [683,592,689,615). It holds the 25 px in no mask that lie within 2 px of one of your 14 hits and within 12 px of the footprint; your 14 hits and your three fringe px are among them. Inside it nothing is painted, nothing is blended in and nothing is judged: its px stay the parent's.
+
+DO: LDB-P24-6 as written (steps 1 to 8, the same hand-in list, the same still name AT5-2_m7_t2_bare_r1_t1.webp, the same limits: paint only inside paint_fp_r1, from the PARENT; the witness where it shows clear floor; at most two generator calls for the part no witness covers), with these three changes and no other.
+1. Step 7, the STOP line, is read outside the held box: a hit in no mask within 12 px of the footprint and outside [683,592,689,615) is a STOP as before. Inside the held box, report the hits on the parent and on the new still (they must be the same px, since nothing there is painted) and do not judge them.
+2. Step 8, one more line: what shows where the footprint meets the held box. Say how many footprint px lie within 2 px of the box and what the painted floor reads there beside the held px at 200%. A report, not a judgement.
+3. The record is "LDB-PAINT-15 AT5-2_m7_t2.txt" and names the held box in its first lines. Your registration of the witness is yours to use as you measured it (affine, a 6 px guard of your own, 52,235 of 53,779 px covered, 1,544 px left around the right claw); the record gives the registration figures, the guard and the px that each source fed.
+If something else stops you, send the place and no picture, as you did. Labels MEASURED / STATED / UNKNOWN; clock by TZ=America/Boise date; your free disk in bytes; no Git; nothing addressed to Brandon or to another helper.
+
+Attached (1 file; bytes and SHA-256):
+- ROOT-CHECK-row69_lane_seam_for_ldb.tsv | 1,304 B | SHA-256 f75836469cbc041a4db9001ee0d22735e3b7b1b87180df50c59f9b920c0be07b | root's own run of your detector on this parent and these masks, 11 lines
+
+Due: 8:40 AM MT, Wed Dec 2. One mail to root at priority high.
+[sent by root with message_agent to /root/look_developer_b at priority high, with 1 attachments (/dev/shm/attach_ldbp247/); clock after the send 7:39:03 AM MT, Wed Dec 2 2026; result: {"target":"/root/look_developer_b","delivered":true}; 3370 characters]

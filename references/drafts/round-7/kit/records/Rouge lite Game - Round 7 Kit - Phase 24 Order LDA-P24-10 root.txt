@@ -1,0 +1,44 @@
+LDA-P24-10 | root to look_developer_a | Written 8:18:24 AM MT, Wed Dec 2 2026
+Receipt first: answer "LDA-P24-10 received" at priority high.
+
+Your LDA-P24-9 hand-in of 8:12 AM MT is saved word for word, and your four files lie in root's record folder. MEASURED by root: the crop's size, bytes, SHA-256 and raw RGB hash are as you gave them. The whole take stays where it is until root's word.
+
+This is Round 6 work (Phase 24, the removal of the old ground marks), not kit work. THREE JOBS, mask work with no paint, one still after the other: job 1 row 32 (AT4-3_m1_t1); job 2 row 33 (AT4-3_m2_t1); job 3 row 34 (AT4-3_m3_t1). The rows are those of the Phase 24 path table. In all three you are the maker of a new whole mask set for three moments of one strip. A second hand makes his own masks of the same three stills at the same time, without yours: he does not get yours and you do not get his. Lines 01 to 10 below were drafted by the helper who keeps the path table and are routed by root word for word; lines 11 to 15 and the words around them are root's. Nothing here is Brandon's rule.
+
+Project Planner's words (Planner's, not Brandon's): "A test is proved before it judges"; "A count is not an approval, and only Brandon approves a look." A count of "not judged" or a tie is never added to the passes or to the faults.
+
+One thing first. Root found no record of earlier mask work of yours on these three stills where it looked, and where root looked is not everywhere. If your own record shows such work on one of them, say so in your receipt and do not start that still; root seats another hand.
+
+The order lines (line 01 once for each still; lines 02 to 10 hold for all three). The definitions called are in CHECK-DEFINITIONS-S.txt, attached.
+01, row 32. Trace the exact native AT4-3_m1_t1.webp listed below. The painted page remains as shown at AT96-3; no page file changes. Its recorded displayed JPEG SHA-256 is bac353c52345b27373d6d6f50a4979456fca75e8482f19d104ad81762db3c911, distinct from the native trace input SHA-256 814a57c75a75fc1ab61e3b5ea362e25c760f049e4582b94471283ff3eaeef2a9.
+01, row 33. Trace the exact native AT4-3_m2_t1.webp listed below. The painted page remains as shown at AT96-3; no page file changes. Its recorded displayed JPEG SHA-256 is c9fc843cff6ad64dd0127b2c266ec8159f7ddcf24cc43c809a04568ce4e34686, distinct from the native trace input SHA-256 6d1fd8ed07f52dcf27b1ae71b8d2cf73e4a1bf2b87266caaebaa142f6f5c0180.
+01, row 34. Trace the exact native AT4-3_m3_t1.webp listed below. The painted page remains as shown at AT96-3; no page file changes. Its recorded displayed JPEG SHA-256 is 812ec699eeeef05d6c8e55bc81b13a9f71bbd6d067749b1130a07733af499854, distinct from the native trace input SHA-256 ea3f11e950262dbc442dda913f78c9eae9b4af91a61aab9d1d049ec02f981f5d.
+02. The witness files are for registered floor/extent evidence only, not a paint or mask source. Prove coverage yourself; if the primary does not support a place, record any supplemental support separately or exclude the place as UNKNOWN.
+03. New whole-mask maker pass on the later Queue C b3 v2 parent/witness binding, not a revision of either historical mask set. This starts fresh on the documented native grid with named registration witnesses. The earlier HBB matte read used the same parent bytes but different masks; neither that read nor the later Queue C read/returned-site work clears the new whole mask. Do not copy any old mask or import a historical finding.
+04. Maker stage only; use CHECK-DEFINITIONS 01–03 and 11. Packet inputs are only this order, the definitions, native parent and listed witnesses. Do not open or ask for independently frozen comparator masks or historical mask work.
+05. Make binary mode-L body, old ground mark, paint footprint, and staying cue if present. Keep opaque gear and limbs in body; cast-shadow floor is floor. Widen only the old-ground-mark footprint by 8 px less body and keeping cues; exclude unresolved and unsupported floor.
+06. Report native half-open boxes and pixel counts for body, mark, footprint, cue, unsupported floor and unresolved areas separately. Show registration, extent and exclusions. Prove each measure with its own must-pass and must-fail. Leave an empty footprint if the proved reading shows no old mark.
+07. Check that body, footprint and staying cue have no overlap. Keep old-mark source and unsupported-floor information separate from disjoint ownership masks.
+08. Hand in a mask archive, a TSV with hashes, sizes, counts, boxes and witness proof, a short MD and SHA256SUMS. Do not paint or run the generator.
+09. Leave the exact new set and witness table ready for root to route a separate second-hand read; this is not paint or a release.
+10. Keep MEASURED, STATED and UNKNOWN separate; report Mountain Time and free disk bytes. Do not use Git or send to another reviewer.
+
+Root adds, for all three:
+11. Names, at the parent's size (1672x941 px), binary mode L with the values 0 and 255 only: STEM_body_matte_w1.png, STEM_old_mark_w1.png, STEM_paint_fp_w1.png, STEM_staying_cue_w1.png if a cue stays, STEM_unsupported_floor_w1.png and, for the places you cannot tell, STEM_unresolved_w1.png. STEM is the still's name, as AT4-3_m1_t1.
+12. The primary witness AT4-3_m12_t1.webp is one column narrower than the parents (1671 against 1672 px): no stretch (definition 03).
+13. A control is placed before its result: one placed after a fail does not count, and a threshold is not tuned until a proof passes. What you cannot prove, you say, and those px go into the unresolved mask and into no paint mask. You may use a runner of your own earlier work; name it and say what you changed in it.
+14. THE FREEZE. When a still's set is done, write its SHA256SUMS, read the clock, and send the set. From then on a file named _w1 does not change; a later change takes a new name.
+15. Line 08 as root takes it: the masks go as PNG files, not in an archive, so that root files each by its name. Line 09 as root takes it: the second hand is already at work. Do not open, ask for or look for any other mask work on these stills, on your disk or elsewhere.
+
+Attachments and exact inputs (bytes, size and SHA-256):
+- CHECK-DEFINITIONS-S.txt | 8167 B | SHA-256 42dd3303401fdccbc0efff6ea2c8bcd74e9154a8681720849a9d18038d6ac071
+- AT4-3_m1_t1.webp | 648052 B | 1672x941 px | SHA-256 814a57c75a75fc1ab61e3b5ea362e25c760f049e4582b94471283ff3eaeef2a9 (native parent, row 32)
+- AT4-3_m2_t1.webp | 558958 B | 1672x941 px | SHA-256 6d1fd8ed07f52dcf27b1ae71b8d2cf73e4a1bf2b87266caaebaa142f6f5c0180 (native parent, row 33)
+- AT4-3_m3_t1.webp | 501830 B | 1672x941 px | SHA-256 ea3f11e950262dbc442dda913f78c9eae9b4af91a61aab9d1d049ec02f981f5d (native parent, row 34)
+- AT4-3_m12_t1.webp | 569250 B | 1671x941 px | SHA-256 34756df04e5626479361030cd009de0d82938e9a5c3fc1456b6b0da0cb469552 (primary registration witness only, not a paint or mask source)
+- AT4-3_m9_t1.webp | 556722 B | 1672x941 px | SHA-256 10a6974c7d1471b00f810bb7199dfca08298c7c163a2a45e22b53c086b8c4c87 (supplemental registration witness only, not a paint or mask source)
+
+Hand in to root as attachments, one mail for each still as it is frozen, at most 10 files a mail and each at most 3,400,000 B: the masks as PNG files; LDA-P24-10 STEM.md (method, counts, what you could not tell); LDA-P24-10 STEM.tsv (hashes, sizes, px counts and native half-open boxes of body, mark, footprint, cue, unsupported floor and unresolved places; the witness proof with registration, extent and exclusions; the clock of the freeze); your runner; one 200% sheet of the places you could not tell; SHA256SUMS. If that is more than 10 files, the runner and SHA256SUMS go into one zip. Say your free disk in bytes. Labels MEASURED / STATED / UNKNOWN; times in Mountain Time from the clock. No paint, no generator, no Git, nothing addressed to Brandon or to another helper.
+
+Due: job 1 by 9:20 AM MT, Wed Dec 2, job 2 by 10:05 AM MT, Wed Dec 2 and job 3 by 10:50 AM MT, Wed Dec 2. One mail to root at priority high for each still.
+[sent by root with message_agent to /root/look_developer_a at priority high, with 6 attachments (/dev/shm/attach_ldap2410/); clock after the send 8:18:26 AM MT, Wed Dec 2 2026; result: {"target":"/root/look_developer_a","delivered":true}; 8018 characters]

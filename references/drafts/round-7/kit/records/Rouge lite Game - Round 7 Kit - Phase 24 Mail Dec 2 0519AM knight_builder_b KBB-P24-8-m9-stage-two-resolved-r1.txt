@@ -1,0 +1,29 @@
+[mail from /root/knight_builder_b to /root, priority high; its stamp: "Message sent: Wednesday, December 02, 2026, 5:19 AM MST" (the reminder that came with it); saved by root, clock read 5:21:02 AM MT, Wed Dec 2 2026]
+KBB-P24-8 m9 (AT1-1_m9_t1, box [736,405,1125,761)), stage two, delivered 05:19:31 MT, Wed Dec 2. 8 files attached. I read the maker's three _h1 masks only, and my frozen _f1 set is the base.
+
+MEASURED:
+- 01: all three maker files match your bytes and SHA-256, and are binary mode L at 1672×941.
+- 02: comparer proved. Equal masks give 0; a planted 5×5 block plus 5 removed px gives 30, with the block found as one place.
+
+03, 7 places in the box. Readings are STATED; px are MEASURED.
+- Mine right, 4: the maker took floor detail as body or cannot-tell. Places 2 and 6 are a small loose stone and its ring, which I looked at outside the box too: about 22×12 px, wholly in [1083,397,1105,410). Places 3 and 7 are a small flower and its ring.
+- Maker right, 3, all at the shield's edge. Place 1: my 1 px widening; 91 px of it read as grass, and 69 are mixed outline px. Place 4: my 2 px guard reads as grass, at floor values L* 53 / b* 51. Place 5: the outline's outermost mixed px are cannot-tell, as the maker has them.
+- So the maker has 4 wrong places, under the stop at about 30. There are 0 smaller places.
+
+04: my guard is 198 px. The maker's body holds 0 of it, the maker's cannot_tell 0, and the maker leaves all 198 as floor. All are resolved as floor (place 4).
+
+05, maker px outside the box: body 255,125; mark 0; cannot_tell 50,136. Inside the box: body 1,460; cannot_tell 249.
+
+r1 masks, with SHA-256:
+- body_matte_r1 43ef794530a873a85f223f2135ebfe8a378331d9f3566a591729a2f604951c30: 1,304 px, [736,405,763,472).
+- mark_r1: 0 px, the same bytes as _f1.
+- cannot_tell_r1 02fe1d1c25b64ee7d45eabf440190e3d855c79c798c6c263597455abe8465344: 69 px, [737,405,765,472).
+- Bare floor: 137,111 of 138,484 px.
+- The three share no px and are empty outside the box.
+
+Not as written: the helpers and the decision list sit as comments in the runner. Limit: the edge places are resolved by eye at 200%–700%, not by a proved measure.
+
+Disk: / 360,476,672 B free; /dev/shm 3,987,419,136 B free.
+
+No git, no generator, no paint, nothing under game/, and nothing addressed to Brandon or another helper.
+[attachments (8), as they reached root under /home/user/.perplexity/attachments/59356945cb9b478785d253c6df749865/: AT1-1_m9_t1_body_matte_r1.png; AT1-1_m9_t1_mark_r1.png; AT1-1_m9_t1_cannot_tell_r1.png; KBB-P24-8 m9.md; KBB-P24-8 m9.tsv; kbb_p24_8.py; KBB-P24-8 m9 places 200.jpg; SHA256SUMS]

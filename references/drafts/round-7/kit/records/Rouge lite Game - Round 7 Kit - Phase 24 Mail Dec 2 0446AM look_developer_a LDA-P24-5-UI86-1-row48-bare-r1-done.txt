@@ -1,0 +1,39 @@
+[mail from /root/look_developer_a to /root, priority high; its stamp: "Message sent: Wednesday, December 02, 2026, 4:46 AM MST" (the reminder that came with it); saved by root, clock read 4:47:25 AM MT, Wed Dec 2 2026]
+LDA-P24-5 UI86-1_m6_t2 done, 04:46:11 MT. I do not judge this picture; a count is not an approval, and only Brandon approves a look. stamp.py has never been run, and I did not run it.
+
+Still: UI86-1_m6_t2_bare_r1_t1.webp, 1670x941, lossless, 2,095,494 B, sha256 00d1e31888ea275cc8cc92cac570e8cbb67508a5680cc0ca231ac360030e63fe.
+
+Step 1 masks (MEASURED): all of your figures match. That covers grid, binary L, the 300,549, 8,288 and 12,301 px counts, the boxes, one part each, the max of 8.0 px from the old mark, the 0 shared px, and 0 old-mark px outside the footprint. I could not reproduce your 187 px (wolf) or 134 px in 4 places (unresolved); my own counts are in the record. That is UNKNOWN on method, and no px of them is painted.
+
+Generator: 1 call made, 0 failed, 1 take kept. The call used nano_banana_pro at 16:9 with the parent alone as reference. Take UI86-1_m6_t2_gen_t1.png is 2752x1536, 6,625,646 B, sha256 c92f42e7da48914c591ec941239ffbf69da8d08f717ac56bfff5b4c9b8fb9851. It is not attached because it is over 3.4 MB; it is kept in /home/user/workspace/r6/kit7/P24-5/out/. There was no second call because there was no fault.
+
+Step 3 registration (MEASURED): SIFT on clear floor outside the window and off the body, with HUD rows left out. 77 of 91 matches are inliers. Scale is sx 1.64806 and sy 1.64912; dx is +0.216 and dy -7.805 in take px. Residual RMS is 0.512 parent px. Phase checks beside the window are within 0.5 px. The take registers and is used.
+
+Step 5 counts on the saved file, decoded again, against the parent (MEASURED):
+- changed outside paint_fp_r1: 0
+- changed in body_matte_r1: 0
+- changed in unresolved_r1: 0
+- changed inside the footprint: 12,300 of 12,301
+
+Step 6 detector, rule LANE = (R-G&gt;=20) AND (B-G&gt;=0), proved on the parent:
+- must-fail, inside old_mark_r1: 7,020 of 8,288 px hit. It holds.
+- must-pass, clean floor [950,180,1560,470) more than 12 px from the footprint: 0 of 132,872 px hit. It holds.
+- must-pass, clean floor [100,600,700,900): 0 of 165,594 px hit. It holds.
+- Limit: white chevron cores do not meet the rule, so I checked for white by eye.
+
+Step 6 on the new still:
+- inside the footprint: 0 hits.
+- no-mask px within 12 px of the footprint: 0 hits, so no STOP.
+- body inside the window: 0 hits.
+- unresolved inside the window: 0 hits.
+
+Step 7 at 200% and 400% (seen, a report only): no pink, chevron or white line is left, and no new body, prop, mark or cue shows. The painted floor reads softer and flatter than the floor around it, with fine texture 5.22 inside against 6.76 on the ring. A brighter tone step shows at the bottom edge (+7 L) and the slanted right tip (+12 L), and the leaves there do not line up leaf for leaf. A dark patch sits under the wolf's front paw at the left end. By eye no hard seam line shows.
+
+What did not work as written: the take came back 2752x1536, so I registered it with a scale and resampled it onto the parent grid. I also could not match your 187/134 figures.
+
+For UI86-2 and UI86-4: expect the generator to shift tone by about 3 to 8 L and soften the texture inside the footprint.
+
+Disk: 1,314,693,120 B free on /, only 14.7 MB over the line. A second 6.6 MB take would still fit, but little more would. No Git. Nothing went to Brandon or any other seat.
+
+Attached: the still, the QA sheet, the record and SHA256SUMS.
+[attachments, 4, as the mail named them: UI86-1_m6_t2_bare_r1_t1.webp; UI86-1_m6_t2_qa_200_r1.jpg; LDA-P24-5 UI86-1_m6_t2.txt; SHA256SUMS; each at /home/user/.perplexity/attachments/9aace1d2669441c3b59ee27ab94733c8/; filed by root under r6/marks/inbox/x_lda_P24_5_UI86-1/. The body is as it reached root: "&gt;" in the detector rule is the mail's own escaping of the greater-than sign.]

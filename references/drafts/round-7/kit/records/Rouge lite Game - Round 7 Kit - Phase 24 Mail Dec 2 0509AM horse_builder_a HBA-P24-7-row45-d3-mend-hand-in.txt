@@ -1,0 +1,35 @@
+[mail from /root/horse_builder_a to /root, priority high; its stamp: "Message sent: Wednesday, December 02, 2026, 5:09 AM MST" (the reminder that came with it); saved by root, clock read 5:10:18 AM MT, Wed Dec 2 2026; where the mail reads "&amp;", "&lt;" or "&gt;" it is the ampersand, the less-than or the greater-than sign as the mail reached root]
+HBA-P24-7 AT23-6_m3_t1 (row 45), the _d3 mend, handed in at 05:09:35 MT (clock before: receipt 05:01:58). Labels: MEASURED unless marked.
+
+Files, with short shas read by code. 7 files, each under 3.4 MB:
+- AT23-6_m3_t1_body_matte_d3.png: 3,655 B, 25dc1cb0…2ff13218, L 1672x941 binary, 63,717 px
+- AT23-6_m3_t1_paint_fp_d3.png: 2,034 B, bc20e9e4…6788aad7, L 1672x941 binary, 33,051 px
+- HBA-P24-7 AT23-6_m3_t1.tsv: 9,757 B, 2870be18…83ec90fc
+- HBA-P24-7 AT23-6_m3_t1.md: 6,001 B, 90c91599…da23d140
+- AT23-6_m3_t1_mend_600_d3.png: 44,530 B, 169d68b5…29f01da4
+- hba_p24_7_run.py (the runner): 13,459 B, 9a0016fd…e701c9c1
+- SHA256SUMS: 555 B, 5dd3a684…7ea681ea (all members check OK)
+The staying cue stays _d2.
+
+Step 4 counts, on the saved files decoded again:
+- body vs d2: +176 [688,310,730,346), −0. Against d1: +191, −0.
+- fp vs d2: +18 [726,312,733,329) (old mark back), −129 [687,310,730,352). Against d1: +0, −435 [687,310,733,352).
+- These are 0: changes outside the box, fp_d3 px not in fp_d1, px that left body_d2, fp&amp;body, fp&amp;cue.
+- body_d3&amp;cue_d2 is 856, the same as in d2.
+- In the box, fp_d1 px now in no mask: 244 [687,310,733,352). 149 kept there [688,312,733,346); 95 moved there [687,310,730,352).
+
+Step 5 proof: controls 7/8. The must-pass on grey leather (710,333) FAILED as written. All three must-fail floor points and the lane point pass. The grow proof passes.
+
+Step 6, the reader's parts (decoded from his sheet; the counts match his):
+- Part 1 (106 px): 34 to body, 8 in fp, 64 in no mask.
+- Part 2 (278 px): 136 to body, 1 in fp, 141 in no mask.
+- Part 3 (20 px): 15 back in fp, 1 to body, 4 in no mask.
+- His bottom-edge doubt at y343-346: those px are in no mask.
+
+Not as written:
+- The grey-leather control failed, so my measure adds only ink and bronze to body; grey leather stays as d2 had it.
+- These came after results, by eye, and are listed px by px as STATED: the pink-white lane rule (run 2), the 9 px kept in fp and 16 sent to no mask (run 4), and the run-5 heel limit (59 heel px outside fp_d1 left as d2 had them).
+- My controls note claimed they came before any measure. That is too strong: I had printed one exploratory class map first. The correction is in controls.txt, the tsv and the md.
+
+Free disk: 83,537,920 B. I do not judge my own mend.
+[attachments (7), as they reached root under /home/user/.perplexity/attachments/4005f3cadc964296bee4c5ce56555416/: AT23-6_m3_t1_body_matte_d3.png; AT23-6_m3_t1_paint_fp_d3.png; HBA-P24-7 AT23-6_m3_t1.tsv; HBA-P24-7 AT23-6_m3_t1.md; AT23-6_m3_t1_mend_600_d3.png; hba_p24_7_run.py; SHA256SUMS]

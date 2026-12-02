@@ -1,0 +1,26 @@
+[mail from /root/knight_builder_b to /root, priority high; its stamp: "Message sent: Wednesday, December 02, 2026, 5:06 AM MST" (the reminder that came with it); saved by root, clock read 5:07:10 AM MT, Wed Dec 2 2026; where the mail reads "&amp;", "&lt;" or "&gt;" it is the ampersand, the less-than or the greater-than sign as the mail reached root]
+KBB-P24-7 m9 (AT1-1_m9_t1, box [736,405,1125,761)), STAGE ONE freeze at 05:06:09 MT, Wed Dec 2. 8 files attached. Before this mail I did not open or look for the maker's masks or any earlier work on this still, and I laid no other set of mine on it. The _f1 files will not change from here.
+
+FREEZE SHA-256 (MEASURED):
+- body_matte_f1 cc1f37aa1391a0cb71566562f1dc6789510fb77089fbde6b133682f4fffe8370: 1,464 px, [736,405,765,473), one part (the right part of the boar's shield).
+- mark_f1 5477eb4d72e0bf01a74c13e0a4657d020032610b43523177d555fddf04c86185: 0 px.
+- cannot_tell_f1 0859cbf6d86a30ad6d907a32903d6d9655da7832c15a708c2ebb54d5427ad8d1: 198 px, [736,405,767,475). This is a 2 px guard outside the shield's traced edge.
+- Bare floor, in none of the three: 136,822 of 138,484 px.
+- Masks are binary mode L at 1672×941 and empty outside the box. Overlaps are 0, and two runs give the same hashes.
+
+Proofs (MEASURED):
+- Body: the still's own shield corner pasted on a clean patch is found 1410/1410, and the clean patch [930,583,1125,761) gives 0. Limit: this proves finding, not where the edge lies, so the edge gets the 2 px guard.
+- Mark v1 FAILED its must-fail (0.71 of a 50% band) and judged nothing. Mark v2 (a* − 0.5 b* &gt; 0, or dE &lt; 35), with a new control placed before its run, finds 480/480 of a 50% band and gives 0 on the clean patch.
+- Reported only: a 35% band is found 278/480 and a 25% band 0, so a very faint mark could escape.
+- In the box: 0 mark px; a1 colours 0 at dE &lt; 20 and 0 at &lt; 35. STATED: no mark or cue is seen at 200%.
+
+STATED: the shield is the only body in the box. 55 small non-floor-colour parts (317 px) are read as floor and are not masked: pebbles, a loose stone at [1083,405,1097,408) and a small sprouting flower near (911,427).
+
+QUESTION, one line: do pebbles, a loose stone and a small flower count as (a) bare floor or (b) "anything else that is not bare floor"? My pick, used as my working pick, is (a).
+
+Not as written: the file names use the spaces exactly as ordered, and the sheet maker and v1 log are comments in the runner.
+
+Disk: / 360,538,112 B free; /dev/shm 4,006,666,240 B free.
+
+No git, no generator, no paint, nothing under game/, and nothing addressed to Brandon or another helper.
+[attachments (8), as they reached root under /home/user/.perplexity/attachments/daefa92a47b5495cb2feacb9a71003c0/: AT1-1_m9_t1_body_matte_f1.png; AT1-1_m9_t1_mark_f1.png; AT1-1_m9_t1_cannot_tell_f1.png; KBB-P24-7 m9.md; KBB-P24-7 m9.tsv; kbb_p24_7.py; KBB-P24-7 m9 cannot-tell 200.jpg; SHA256SUMS]
