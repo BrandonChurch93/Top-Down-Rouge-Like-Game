@@ -1,0 +1,2124 @@
+{
+  "name": "Dusk Knight",
+  "slug": "dusk-knight",
+  "pageTitle": "Dusk Knight",
+  "packageName": "dusk-knight",
+  "kind": "game (also gets a showcase film)",
+  "seed": 20261202,
+  "seedNote": "The root seed of the build's own streams (test scenes, fixed views until a unit sets its own). Picked by the kit's writer, a helper of Project Planner; any whole number serves. A run's seed is its own and is logged with its inputs.",
+  "repo": {
+    "url": "https://github.com/BrandonChurch93/Top-Down-Rouge-Like-Game",
+    "branch": "main",
+    "maxFileMb": 50,
+    "maxFileMbNote": "Every committed file is under this size. working value, PROPOSAL of Project Planner, the Builder may change it and logs why. STATED, PERPLEXITY-FACTS.md: GitHub warns above 50 MiB and blocks above 100 MiB.",
+    "visibility": "public",
+    "visibilityNote": "MEASURED, Dec 2, 2026, by Project Planner. The Builder measures it again in Phase 0.",
+    "sparse": true,
+    "cloneCommand": "git clone --filter=blob:none --sparse https://github.com/BrandonChurch93/Top-Down-Rouge-Like-Game",
+    "neverEdit": [
+      "PLAN.md",
+      "game-plan/",
+      "references/",
+      "research/",
+      "prompts/"
+    ],
+    "neverEditNote": "The planning record. The Builder never changes, moves or removes a file the planning laid there. Its own pictures are new files in references/working/ and references/items/ (paths.workingKeys, paths.itemSheets), each with its recipe beside it. It never writes references/approved/: an approved picture is laid there by an addendum of Project Planner."
+  },
+  "plan": {
+    "commit": "PLAN_COMMIT",
+    "commitNote": "The commit of main that holds the whole plan, the sound list included. Project Planner fills it at the lay.",
+    "quotesCheckedAt": "5cf695e2",
+    "quotesCheckedAtNote": "The commit at which the kit's quotes and paths were checked. PLAN.md is the same file at both commits; Project Planner measures that at the lay.",
+    "record": "PLAN.md",
+    "door": "game-plan/README.md",
+    "rulings": "game-plan/LEAD-RULINGS.md",
+    "rulingsWhole": "game-plan/rulings/",
+    "text": "game-plan/GAME-PLAN-text.md",
+    "sound": "game-plan/SOUND.md",
+    "soundNote": "Laid by Project Planner on Dec 2, 2026, after commit 5cf695e2; it is in the commit that plan.commit names. It is the text for a reader.",
+    "soundData": "game-plan/sound/",
+    "soundDataNote": "The lists that SOUND.md is made from: cues.tsv, music.tsv, coverage.tsv and the others its section 1 names.",
+    "stores": "game-plan/STORES.md",
+    "packs": "game-plan/PACKS.md",
+    "model": "game-plan/model/",
+    "sheets": "references/SHEETS-PLAN.md",
+    "interfaceKit": "references/kit/",
+    "composed": "research/round7/compose/",
+    "standIns": "research/round7/compose/STAND-INS.md",
+    "knownItems": "research/round7/compose/KNOWN-ITEMS.md",
+    "overrides": "pipeline/OVERRIDES.tsv",
+    "lengthUnit": "L",
+    "lengthUnitDefinedIn": "game-plan/BALANCE-feel.md, section 1, The screen in L; game-plan/BALANCE.md, the row knight_ride_speed_L_s",
+    "simStepSetting": "sim_step_hz",
+    "simStepSettingIn": "game-plan/BALANCE-feel.md"
+  },
+  "paths": {
+    "config": "config/showcase.json",
+    "rules": "AGENTS.md",
+    "kit": "kit/",
+    "shared": "kit/shared/",
+    "addenda": "kit/addenda/",
+    "progress": "kit/PROGRESS.md",
+    "clock": "kit/CLOCK.json",
+    "faults": "kit/FAULTS.md",
+    "requests": "kit/REQUESTS.md",
+    "parts": "parts/PARTS.json",
+    "approved": "references/approved/",
+    "manifest": "references/approved/MANIFEST.sha256",
+    "contactSheet": [
+      "references/approved/contact-sheet-1.jpg",
+      "references/approved/contact-sheet-2.jpg",
+      "references/approved/contact-sheet-3.jpg",
+      "references/approved/contact-sheet-4.jpg",
+      "references/approved/contact-sheet-5.jpg",
+      "references/approved/contact-sheet-6.jpg"
+    ],
+    "studyCache": "references/cache/",
+    "workingKeys": "references/working/",
+    "itemSheets": "references/items/",
+    "knownItemsLedger": "pipeline/KNOWN-ITEMS.tsv",
+    "assetsLedger": "ASSETS.md",
+    "sim": "src/sim/",
+    "data": "src/data/",
+    "pipeline": "pipeline/",
+    "bots": "bots/",
+    "review": "review/",
+    "deliver": "deliver/",
+    "out": "out/",
+    "work": "out/work/"
+  },
+  "phases": [
+    {
+      "id": 0,
+      "name": "Ground truth"
+    },
+    {
+      "id": 1,
+      "name": "The first playable run"
+    },
+    {
+      "id": 2,
+      "name": "Engine and blockout"
+    },
+    {
+      "id": 3,
+      "name": "The look sample (quality team)"
+    },
+    {
+      "id": 4,
+      "name": "The remaining units (build team)"
+    },
+    {
+      "id": 5,
+      "name": "The whole product"
+    },
+    {
+      "id": 6,
+      "name": "Quality finish and delivery"
+    }
+  ],
+  "windows": {
+    "wide": {
+      "name": "wide screen",
+      "width": 1920,
+      "height": 1080
+    },
+    "ipad": {
+      "name": "iPad",
+      "width": 2048,
+      "height": 1536
+    },
+    "phoneUpright": {
+      "name": "upright phone",
+      "width": 1179,
+      "height": 2556
+    },
+    "phoneSideways": {
+      "name": "sideways phone",
+      "width": 2556,
+      "height": 1179
+    },
+    "note": "The four judged windows, as game-plan/SCREENS-run.md gives them. Which layout a real window gets is the window rule, LR515 in game-plan/LEAD-RULINGS.md."
+  },
+  "units": {
+    "sample": {
+      "name": "The look sample",
+      "covers": "Borderland Keep, level 1, finished: the knight and the horse, the floor, the bodies of that level, the starting weapons and their effects, the marks, the HUD and the screens a first run meets",
+      "builtInPhase": 3,
+      "pictures": "the approved keys that it shows",
+      "views": {
+        "still1": {
+          "window": "phoneUpright",
+          "shows": "upright phone: level 1 of Borderland Keep with its crowd at its densest",
+          "seed": null,
+          "level": null,
+          "second": null
+        },
+        "still2": {
+          "window": "wide",
+          "shows": "wide screen: the level's last boss with its marks on the ground",
+          "seed": null,
+          "level": null,
+          "second": null
+        },
+        "still3": {
+          "window": "ipad",
+          "shows": "iPad: the Level up hand over the field",
+          "seed": null,
+          "level": null,
+          "second": null
+        },
+        "still4": {
+          "window": "phoneUpright",
+          "shows": "upright phone: a chest opening",
+          "seed": null,
+          "level": null,
+          "second": null
+        },
+        "clip": {
+          "window": null,
+          "shows": "the opening of the level from a committed replay",
+          "seed": null,
+          "level": null,
+          "second": null,
+          "lengthSeconds": null,
+          "replay": null
+        }
+      }
+    },
+    "land-1": {
+      "name": "Borderland Keep",
+      "covers": "The land whole: its floor and props, its regular enemies, named elites, giants and bosses, its lord, its levels. The counts are the plan's: game-plan/README.md, The plan in brief",
+      "builtInPhase": 4,
+      "pictures": "approved",
+      "views": {
+        "still1": {
+          "window": "phoneUpright",
+          "shows": "upright phone: one of the land's levels with its crowd at its densest",
+          "seed": null,
+          "level": null,
+          "second": null
+        },
+        "still2": {
+          "window": "wide",
+          "shows": "wide screen: a boss fight of the land with its marks on the ground",
+          "seed": null,
+          "level": null,
+          "second": null
+        },
+        "still3": {
+          "window": "ipad",
+          "shows": "iPad: the land's lord in a later phase",
+          "seed": null,
+          "level": null,
+          "second": null
+        },
+        "still4": {
+          "window": "phoneUpright",
+          "shows": "upright phone: a named elite, a chest dropping",
+          "seed": null,
+          "level": null,
+          "second": null
+        },
+        "clip": {
+          "window": null,
+          "shows": "a stretch of a committed replay of one of the land's middle levels",
+          "seed": null,
+          "level": null,
+          "second": null,
+          "lengthSeconds": null,
+          "replay": null
+        }
+      }
+    },
+    "land-2": {
+      "name": "Blackwood Weald",
+      "covers": "The land whole: its floor and props, its regular enemies, named elites, giants and bosses, its lord, its levels. The counts are the plan's: game-plan/README.md, The plan in brief",
+      "builtInPhase": 4,
+      "pictures": "approved",
+      "views": {
+        "still1": {
+          "window": "phoneUpright",
+          "shows": "upright phone: one of the land's levels with its crowd at its densest",
+          "seed": null,
+          "level": null,
+          "second": null
+        },
+        "still2": {
+          "window": "wide",
+          "shows": "wide screen: a boss fight of the land with its marks on the ground",
+          "seed": null,
+          "level": null,
+          "second": null
+        },
+        "still3": {
+          "window": "ipad",
+          "shows": "iPad: the land's lord in a later phase",
+          "seed": null,
+          "level": null,
+          "second": null
+        },
+        "still4": {
+          "window": "phoneUpright",
+          "shows": "upright phone: a named elite, a chest dropping",
+          "seed": null,
+          "level": null,
+          "second": null
+        },
+        "clip": {
+          "window": null,
+          "shows": "a stretch of a committed replay of one of the land's middle levels",
+          "seed": null,
+          "level": null,
+          "second": null,
+          "lengthSeconds": null,
+          "replay": null
+        }
+      }
+    },
+    "land-3": {
+      "name": "Blighted Mire",
+      "covers": "The land whole: its floor and props, its regular enemies, named elites, giants and bosses, its lord, its levels. The counts are the plan's: game-plan/README.md, The plan in brief",
+      "builtInPhase": 4,
+      "pictures": "approved",
+      "views": {
+        "still1": {
+          "window": "phoneUpright",
+          "shows": "upright phone: one of the land's levels with its crowd at its densest",
+          "seed": null,
+          "level": null,
+          "second": null
+        },
+        "still2": {
+          "window": "wide",
+          "shows": "wide screen: a boss fight of the land with its marks on the ground",
+          "seed": null,
+          "level": null,
+          "second": null
+        },
+        "still3": {
+          "window": "ipad",
+          "shows": "iPad: the land's lord in a later phase",
+          "seed": null,
+          "level": null,
+          "second": null
+        },
+        "still4": {
+          "window": "phoneUpright",
+          "shows": "upright phone: a named elite, a chest dropping",
+          "seed": null,
+          "level": null,
+          "second": null
+        },
+        "clip": {
+          "window": null,
+          "shows": "a stretch of a committed replay of one of the land's middle levels",
+          "seed": null,
+          "level": null,
+          "second": null,
+          "lengthSeconds": null,
+          "replay": null
+        }
+      }
+    },
+    "land-4": {
+      "name": "Scorched Wastes",
+      "covers": "The land whole: its floor and props, its regular enemies, named elites, giants and bosses, its lord, its levels. The counts are the plan's: game-plan/README.md, The plan in brief",
+      "builtInPhase": 4,
+      "pictures": "approved",
+      "views": {
+        "still1": {
+          "window": "phoneUpright",
+          "shows": "upright phone: one of the land's levels with its crowd at its densest",
+          "seed": null,
+          "level": null,
+          "second": null
+        },
+        "still2": {
+          "window": "wide",
+          "shows": "wide screen: a boss fight of the land with its marks on the ground",
+          "seed": null,
+          "level": null,
+          "second": null
+        },
+        "still3": {
+          "window": "ipad",
+          "shows": "iPad: the land's lord in a later phase",
+          "seed": null,
+          "level": null,
+          "second": null
+        },
+        "still4": {
+          "window": "phoneUpright",
+          "shows": "upright phone: a named elite, a chest dropping",
+          "seed": null,
+          "level": null,
+          "second": null
+        },
+        "clip": {
+          "window": null,
+          "shows": "a stretch of a committed replay of one of the land's middle levels",
+          "seed": null,
+          "level": null,
+          "second": null,
+          "lengthSeconds": null,
+          "replay": null
+        }
+      }
+    },
+    "land-5": {
+      "name": "Frostpeak Pass",
+      "covers": "The land whole: its floor and props, its regular enemies, named elites, giants and bosses, its lord, its levels. The counts are the plan's: game-plan/README.md, The plan in brief",
+      "builtInPhase": 4,
+      "pictures": "approved",
+      "views": {
+        "still1": {
+          "window": "phoneUpright",
+          "shows": "upright phone: one of the land's levels with its crowd at its densest",
+          "seed": null,
+          "level": null,
+          "second": null
+        },
+        "still2": {
+          "window": "wide",
+          "shows": "wide screen: a boss fight of the land with its marks on the ground",
+          "seed": null,
+          "level": null,
+          "second": null
+        },
+        "still3": {
+          "window": "ipad",
+          "shows": "iPad: the land's lord in a later phase",
+          "seed": null,
+          "level": null,
+          "second": null
+        },
+        "still4": {
+          "window": "phoneUpright",
+          "shows": "upright phone: a named elite, a chest dropping",
+          "seed": null,
+          "level": null,
+          "second": null
+        },
+        "clip": {
+          "window": null,
+          "shows": "a stretch of a committed replay of one of the land's middle levels",
+          "seed": null,
+          "level": null,
+          "second": null,
+          "lengthSeconds": null,
+          "replay": null
+        }
+      }
+    },
+    "land-6": {
+      "name": "Ashen Citadel",
+      "covers": "The land whole: its floor and props, its regular enemies, named elites, giants and bosses, its lord, its levels. The counts are the plan's: game-plan/README.md, The plan in brief",
+      "builtInPhase": 4,
+      "pictures": "approved",
+      "views": {
+        "still1": {
+          "window": "phoneUpright",
+          "shows": "upright phone: one of the land's levels with its crowd at its densest",
+          "seed": null,
+          "level": null,
+          "second": null
+        },
+        "still2": {
+          "window": "wide",
+          "shows": "wide screen: a boss fight of the land with its marks on the ground",
+          "seed": null,
+          "level": null,
+          "second": null
+        },
+        "still3": {
+          "window": "ipad",
+          "shows": "iPad: the land's lord in a later phase",
+          "seed": null,
+          "level": null,
+          "second": null
+        },
+        "still4": {
+          "window": "phoneUpright",
+          "shows": "upright phone: a named elite, a chest dropping",
+          "seed": null,
+          "level": null,
+          "second": null
+        },
+        "clip": {
+          "window": null,
+          "shows": "a stretch of a committed replay of one of the land's middle levels",
+          "seed": null,
+          "level": null,
+          "second": null,
+          "lengthSeconds": null,
+          "replay": null
+        }
+      }
+    },
+    "land-7": {
+      "name": "Gloaming Glade",
+      "covers": "The land whole: its floor and props, its regular enemies, named elites, giants and bosses, its lord, its levels. The counts are the plan's: game-plan/README.md, The plan in brief",
+      "builtInPhase": 4,
+      "pictures": "working pictures",
+      "views": {
+        "still1": {
+          "window": "phoneUpright",
+          "shows": "upright phone: one of the land's levels with its crowd at its densest",
+          "seed": null,
+          "level": null,
+          "second": null
+        },
+        "still2": {
+          "window": "wide",
+          "shows": "wide screen: a boss fight of the land with its marks on the ground",
+          "seed": null,
+          "level": null,
+          "second": null
+        },
+        "still3": {
+          "window": "ipad",
+          "shows": "iPad: the land's lord in a later phase",
+          "seed": null,
+          "level": null,
+          "second": null
+        },
+        "still4": {
+          "window": "phoneUpright",
+          "shows": "upright phone: a named elite, a chest dropping",
+          "seed": null,
+          "level": null,
+          "second": null
+        },
+        "clip": {
+          "window": null,
+          "shows": "a stretch of a committed replay of one of the land's middle levels",
+          "seed": null,
+          "level": null,
+          "second": null,
+          "lengthSeconds": null,
+          "replay": null
+        }
+      }
+    },
+    "land-8": {
+      "name": "Highdawn Terrace",
+      "covers": "The land whole: its floor and props, its regular enemies, named elites, giants and bosses, its lord, its levels. The counts are the plan's: game-plan/README.md, The plan in brief",
+      "builtInPhase": 4,
+      "pictures": "working pictures",
+      "views": {
+        "still1": {
+          "window": "phoneUpright",
+          "shows": "upright phone: one of the land's levels with its crowd at its densest",
+          "seed": null,
+          "level": null,
+          "second": null
+        },
+        "still2": {
+          "window": "wide",
+          "shows": "wide screen: a boss fight of the land with its marks on the ground",
+          "seed": null,
+          "level": null,
+          "second": null
+        },
+        "still3": {
+          "window": "ipad",
+          "shows": "iPad: the land's lord in a later phase",
+          "seed": null,
+          "level": null,
+          "second": null
+        },
+        "still4": {
+          "window": "phoneUpright",
+          "shows": "upright phone: a named elite, a chest dropping",
+          "seed": null,
+          "level": null,
+          "second": null
+        },
+        "clip": {
+          "window": null,
+          "shows": "a stretch of a committed replay of one of the land's middle levels",
+          "seed": null,
+          "level": null,
+          "second": null,
+          "lengthSeconds": null,
+          "replay": null
+        }
+      }
+    },
+    "rider": {
+      "name": "The rider",
+      "covers": "The knight, the mounts, the mutation lines and their stages, the armour looks and dyes. The counts are the plan's: game-plan/README.md, The plan in brief",
+      "builtInPhase": 4,
+      "pictures": "approved and working",
+      "views": {
+        "still1": {
+          "window": "wide",
+          "shows": "wide screen: the knight on the first horse at a gallop in a crowd",
+          "seed": null,
+          "level": null,
+          "second": null
+        },
+        "still2": {
+          "window": "ipad",
+          "shows": "iPad: the Stable with a mount shown",
+          "seed": null,
+          "level": null,
+          "second": null
+        },
+        "still3": {
+          "window": "phoneUpright",
+          "shows": "upright phone: a mutation at its third stage in play",
+          "seed": null,
+          "level": null,
+          "second": null
+        },
+        "still4": {
+          "window": "wide",
+          "shows": "wide screen: the drake in play in another land",
+          "seed": null,
+          "level": null,
+          "second": null
+        },
+        "clip": {
+          "window": null,
+          "shows": "a ride in which a mutation rises through its stages",
+          "seed": null,
+          "level": null,
+          "second": null,
+          "lengthSeconds": null,
+          "replay": null
+        }
+      }
+    },
+    "arsenal": {
+      "name": "The arsenal",
+      "covers": "The weapons, their evolved forms, the fusions, the relics, pickups, statuses and every effect. The counts are the plan's: game-plan/README.md, The plan in brief",
+      "builtInPhase": 4,
+      "pictures": "approved and working",
+      "views": {
+        "still1": {
+          "window": "wide",
+          "shows": "wide screen: several evolved weapons firing in a crowd",
+          "seed": null,
+          "level": null,
+          "second": null
+        },
+        "still2": {
+          "window": "phoneUpright",
+          "shows": "upright phone: a fusion firing",
+          "seed": null,
+          "level": null,
+          "second": null
+        },
+        "still3": {
+          "window": "ipad",
+          "shows": "iPad: pickups and statuses in view",
+          "seed": null,
+          "level": null,
+          "second": null
+        },
+        "still4": {
+          "window": "phoneUpright",
+          "shows": "upright phone: one weapon at its first level against a few enemies",
+          "seed": null,
+          "level": null,
+          "second": null
+        },
+        "clip": {
+          "window": null,
+          "shows": "one weapon from its first level to its evolved form across a replay",
+          "seed": null,
+          "level": null,
+          "second": null,
+          "lengthSeconds": null,
+          "replay": null
+        }
+      }
+    },
+    "screens-run": {
+      "name": "The screens of a run",
+      "covers": "HUD, Level up, Chest, Evolve, Boss, Lessons, Pause, Results",
+      "builtInPhase": 4,
+      "pictures": "approved and working; the composed layouts",
+      "views": {
+        "still1": {
+          "window": "wide",
+          "shows": "wide screen: the HUD in a boss fight",
+          "seed": null,
+          "level": null,
+          "second": null
+        },
+        "still2": {
+          "window": "phoneUpright",
+          "shows": "upright phone: Level up",
+          "seed": null,
+          "level": null,
+          "second": null
+        },
+        "still3": {
+          "window": "ipad",
+          "shows": "iPad: Chest",
+          "seed": null,
+          "level": null,
+          "second": null
+        },
+        "still4": {
+          "window": "phoneSideways",
+          "shows": "sideways phone: Results",
+          "seed": null,
+          "level": null,
+          "second": null
+        },
+        "clip": {
+          "window": null,
+          "shows": "a chest opening into an evolution",
+          "seed": null,
+          "level": null,
+          "second": null,
+          "lengthSeconds": null,
+          "replay": null
+        }
+      }
+    },
+    "screens-menus": {
+      "name": "The menu screens",
+      "covers": "Title and Main, World map, Land view, Loadout, Stable, Upgrades, Store, Codex, Settings, Saves, Ending",
+      "builtInPhase": 4,
+      "pictures": "approved and working; the composed layouts",
+      "views": {
+        "still1": {
+          "window": "wide",
+          "shows": "wide screen: Main",
+          "seed": null,
+          "level": null,
+          "second": null
+        },
+        "still2": {
+          "window": "phoneUpright",
+          "shows": "upright phone: World map",
+          "seed": null,
+          "level": null,
+          "second": null
+        },
+        "still3": {
+          "window": "ipad",
+          "shows": "iPad: Loadout",
+          "seed": null,
+          "level": null,
+          "second": null
+        },
+        "still4": {
+          "window": "phoneSideways",
+          "shows": "sideways phone: Store",
+          "seed": null,
+          "level": null,
+          "second": null
+        },
+        "clip": {
+          "window": null,
+          "shows": "from Main through the World map and the Land view into a level",
+          "seed": null,
+          "level": null,
+          "second": null,
+          "lengthSeconds": null,
+          "replay": null
+        }
+      }
+    },
+    "game": {
+      "name": "The whole game",
+      "covers": "The whole game in use: where the method says whole film",
+      "builtInPhase": 5,
+      "pictures": "all",
+      "views": {
+        "still1": {
+          "window": "phoneUpright",
+          "shows": "upright phone: the first screen a new visitor sees",
+          "seed": null,
+          "level": null,
+          "second": null
+        },
+        "still2": {
+          "window": null,
+          "shows": "the first Level up of a new save",
+          "seed": null,
+          "level": null,
+          "second": null
+        },
+        "still3": {
+          "window": "wide",
+          "shows": "wide screen: the first boss",
+          "seed": null,
+          "level": null,
+          "second": null
+        },
+        "still4": {
+          "window": "ipad",
+          "shows": "iPad: the Results of the first run",
+          "seed": null,
+          "level": null,
+          "second": null
+        },
+        "clip": {
+          "window": null,
+          "shows": "the first minutes of a new save from a committed replay",
+          "seed": null,
+          "level": null,
+          "second": null,
+          "lengthSeconds": null,
+          "replay": null
+        }
+      }
+    },
+    "film": {
+      "name": "The showcase film",
+      "covers": "The showcase film",
+      "builtInPhase": 6,
+      "pictures": "set by the film addendum",
+      "views": {
+        "still1": null,
+        "still2": null,
+        "still3": null,
+        "still4": null,
+        "clip": null
+      },
+      "viewsNote": "set by the film addendum"
+    }
+  },
+  "unitsNote": "The text of every view is a PROPOSAL of Project Planner. The Builder sets seed, level, second, window where it is null, the clip's length and its replay in the phase that first builds the unit, commits the replay, and does not move them after the unit's first round. No clip length is given because Brandon stated none.",
+  "keys": [
+    {
+      "key": "KN1-1",
+      "file": "references/approved/Dusk Knight - Approved - KN1-1 - Knight on the horse game view left figure of three on sheet KN1 - 1672x941.png",
+      "what": "Knight on the horse, game view, left figure of three on sheet KN1",
+      "tier": "named"
+    },
+    {
+      "key": "MO1-1",
+      "file": "references/approved/Dusk Knight - Approved - MO1-1 - Destrier top left of six on sheet MO1 - 1672x941.png",
+      "what": "Destrier, top left of six on sheet MO1, reading to confirm",
+      "tier": "named"
+    },
+    {
+      "key": "MO4-1",
+      "file": "references/approved/Dusk Knight - Approved - MO4-1 - Dire Wolf option 1 of 3 on sheet MO4 - 1672x941.png",
+      "what": "Dire Wolf, option 1 of 3 on sheet MO4",
+      "tier": "named"
+    },
+    {
+      "key": "MO5-3",
+      "file": "references/approved/Dusk Knight - Approved - MO5-3 - War Bear ivory white option 3 of 3 on sheet MO5 - 1672x941.png",
+      "what": "War Bear ivory white, option 3 of 3 on sheet MO5",
+      "tier": "named"
+    },
+    {
+      "key": "MO7-1",
+      "file": "references/approved/Dusk Knight - Approved - MO7-1 - Giant Boar option 1 of 3 on sheet MO7 - 1672x941.png",
+      "what": "Giant Boar, option 1 of 3 on sheet MO7",
+      "tier": "named"
+    },
+    {
+      "key": "MO14-2",
+      "file": "references/approved/Dusk Knight - Approved - MO14-2 - Wingless Drake ember red - 1448x1086.png",
+      "what": "Wingless Drake, ember red",
+      "tier": "named"
+    },
+    {
+      "key": "MO9-3",
+      "file": "references/approved/Dusk Knight - Approved - MO9-3 - Sabre Cat spotted option 3 of 3 on sheet MO9 - 1672x941.png",
+      "what": "Sabre Cat spotted, option 3 of 3 on sheet MO9",
+      "tier": "named"
+    },
+    {
+      "key": "MO2-2",
+      "file": "references/approved/Dusk Knight - Approved - MO2-2 - Aurochs top middle of five on sheet MO2 - 1672x941.png",
+      "what": "Aurochs, top middle of five on sheet MO2",
+      "tier": "named"
+    },
+    {
+      "key": "MO12-3",
+      "file": "references/approved/Dusk Knight - Approved - MO12-3 - Gryphon pale grey option 3 of 3 on sheet MO12 - 1672x941.png",
+      "what": "Gryphon pale grey, option 3 of 3 on sheet MO12",
+      "tier": "named"
+    },
+    {
+      "key": "EN1",
+      "file": "references/approved/Dusk Knight - Approved - EN1 - Borderland Keep regular enemies 1 to 5 - 1672x941.png",
+      "what": "Borderland Keep regular enemies 1 to 5",
+      "tier": "set"
+    },
+    {
+      "key": "EN2",
+      "file": "references/approved/Dusk Knight - Approved - EN2 - Borderland Keep regular enemies 6 to 10 - 1672x941.png",
+      "what": "Borderland Keep regular enemies 6 to 10",
+      "tier": "set"
+    },
+    {
+      "key": "EN3",
+      "file": "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png",
+      "what": "Borderland Keep elites and giants",
+      "tier": "set"
+    },
+    {
+      "key": "EN4",
+      "file": "references/approved/Dusk Knight - Approved - EN4 - Borderland Keep bosses A - 1672x941.png",
+      "what": "Borderland Keep bosses A",
+      "tier": "set"
+    },
+    {
+      "key": "EN5",
+      "file": "references/approved/Dusk Knight - Approved - EN5 - Borderland Keep bosses B - 1672x941.png",
+      "what": "Borderland Keep bosses B",
+      "tier": "set"
+    },
+    {
+      "key": "EN6",
+      "file": "references/approved/Dusk Knight - Approved - EN6 - Borderland Keep lord Castellan Vane three phases - 1672x941.png",
+      "what": "Borderland Keep lord Castellan Vane, three phases",
+      "tier": "set"
+    },
+    {
+      "key": "EN7",
+      "file": "references/approved/Dusk Knight - Approved - EN7 - Stronger tier of Borderland Keep regulars 1 to 5 - 1672x941.png",
+      "what": "Stronger tier of Borderland Keep regulars 1 to 5",
+      "tier": "set"
+    },
+    {
+      "key": "EN8",
+      "file": "references/approved/Dusk Knight - Approved - EN8 - Stronger tier of Borderland Keep regulars 6 to 10 - 1672x941.png",
+      "what": "Stronger tier of Borderland Keep regulars 6 to 10",
+      "tier": "set"
+    },
+    {
+      "key": "EN9",
+      "file": "references/approved/Dusk Knight - Approved - EN9 - Stronger forms of bosses A - 1672x941.png",
+      "what": "Stronger forms of bosses A",
+      "tier": "set"
+    },
+    {
+      "key": "EN10",
+      "file": "references/approved/Dusk Knight - Approved - EN10 - Stronger forms of bosses B - 1672x941.png",
+      "what": "Stronger forms of bosses B",
+      "tier": "set"
+    },
+    {
+      "key": "EN11",
+      "file": "references/approved/Dusk Knight - Approved - EN11 - Elite-version rule on four regulars - 1672x941.png",
+      "what": "Elite-version rule on four regulars",
+      "tier": "set"
+    },
+    {
+      "key": "EN12",
+      "file": "references/approved/Dusk Knight - Approved - EN12 - Blackwood Weald regular enemies 1 to 5 - 1672x941.png",
+      "what": "Blackwood Weald regular enemies 1 to 5",
+      "tier": "set"
+    },
+    {
+      "key": "EN13",
+      "file": "references/approved/Dusk Knight - Approved - EN13 - Blackwood Weald regular enemies 6 to 10 - 1672x941.png",
+      "what": "Blackwood Weald regular enemies 6 to 10",
+      "tier": "set"
+    },
+    {
+      "key": "EN14",
+      "file": "references/approved/Dusk Knight - Approved - EN14 - Blighted Mire regular enemies 1 to 5 - 1672x941.png",
+      "what": "Blighted Mire regular enemies 1 to 5",
+      "tier": "set"
+    },
+    {
+      "key": "EN15",
+      "file": "references/approved/Dusk Knight - Approved - EN15 - Blighted Mire regular enemies 6 to 10 - 1672x941.png",
+      "what": "Blighted Mire regular enemies 6 to 10",
+      "tier": "set"
+    },
+    {
+      "key": "EN16",
+      "file": "references/approved/Dusk Knight - Approved - EN16 - Scorched Wastes regular enemies 1 to 5 - 1672x941.png",
+      "what": "Scorched Wastes regular enemies 1 to 5",
+      "tier": "set"
+    },
+    {
+      "key": "EN17",
+      "file": "references/approved/Dusk Knight - Approved - EN17 - Scorched Wastes regular enemies 6 to 10 - 1672x941.png",
+      "what": "Scorched Wastes regular enemies 6 to 10",
+      "tier": "set"
+    },
+    {
+      "key": "EN18",
+      "file": "references/approved/Dusk Knight - Approved - EN18 - Frostpeak Pass regular enemies 1 to 5 - 1672x941.png",
+      "what": "Frostpeak Pass regular enemies 1 to 5",
+      "tier": "set"
+    },
+    {
+      "key": "EN19",
+      "file": "references/approved/Dusk Knight - Approved - EN19 - Frostpeak Pass regular enemies 6 to 10 - 1672x941.png",
+      "what": "Frostpeak Pass regular enemies 6 to 10",
+      "tier": "set"
+    },
+    {
+      "key": "EN20",
+      "file": "references/approved/Dusk Knight - Approved - EN20 - Ashen Citadel regular enemies 1 to 5 - 1672x941.png",
+      "what": "Ashen Citadel regular enemies 1 to 5",
+      "tier": "set"
+    },
+    {
+      "key": "EN21",
+      "file": "references/approved/Dusk Knight - Approved - EN21 - Ashen Citadel regular enemies 6 to 10 - 1672x941.png",
+      "what": "Ashen Citadel regular enemies 6 to 10",
+      "tier": "set"
+    },
+    {
+      "key": "EN22",
+      "file": "references/approved/Dusk Knight - Approved - EN22 - Blackwood Weald elites mid-boss and lord - 1672x941.png",
+      "what": "Blackwood Weald elites, mid-boss and lord",
+      "tier": "set"
+    },
+    {
+      "key": "EN23",
+      "file": "references/approved/Dusk Knight - Approved - EN23 - Blighted Mire elites mid-boss and lord - 1672x941.png",
+      "what": "Blighted Mire elites, mid-boss and lord",
+      "tier": "set"
+    },
+    {
+      "key": "EN24",
+      "file": "references/approved/Dusk Knight - Approved - EN24 - Scorched Wastes elites mid-boss and lord - 1672x941.png",
+      "what": "Scorched Wastes elites, mid-boss and lord",
+      "tier": "set"
+    },
+    {
+      "key": "EN25",
+      "file": "references/approved/Dusk Knight - Approved - EN25 - Frostpeak Pass elites mid-boss and lord - 1672x941.png",
+      "what": "Frostpeak Pass elites, mid-boss and lord",
+      "tier": "set"
+    },
+    {
+      "key": "EN26",
+      "file": "references/approved/Dusk Knight - Approved - EN26 - Ashen Citadel elites mid-boss and lord - 1672x941.png",
+      "what": "Ashen Citadel elites, mid-boss and lord",
+      "tier": "set"
+    },
+    {
+      "key": "EN27",
+      "file": "references/approved/Dusk Knight - Approved - EN27 - Elite-version rule on the other four regulars - 1672x941.png",
+      "what": "Elite-version rule on the other four regulars",
+      "tier": "set"
+    },
+    {
+      "key": "LA1",
+      "file": "references/approved/Dusk Knight - Approved - LA1 - Land 1 Borderland Keep - 1672x941.png",
+      "what": "Land 1, Borderland Keep",
+      "tier": "set"
+    },
+    {
+      "key": "LA2",
+      "file": "references/approved/Dusk Knight - Approved - LA2 - Land 2 Blackwood Weald - 1672x941.png",
+      "what": "Land 2, Blackwood Weald",
+      "tier": "set"
+    },
+    {
+      "key": "LA3",
+      "file": "references/approved/Dusk Knight - Approved - LA3 - Land 3 Blighted Mire - 1672x941.png",
+      "what": "Land 3, Blighted Mire",
+      "tier": "set"
+    },
+    {
+      "key": "LA4",
+      "file": "references/approved/Dusk Knight - Approved - LA4 - Land 4 Scorched Wastes - 1672x941.png",
+      "what": "Land 4, Scorched Wastes",
+      "tier": "set"
+    },
+    {
+      "key": "LA5",
+      "file": "references/approved/Dusk Knight - Approved - LA5 - Land 5 Frostpeak Pass - 1672x941.png",
+      "what": "Land 5, Frostpeak Pass",
+      "tier": "set"
+    },
+    {
+      "key": "LA6",
+      "file": "references/approved/Dusk Knight - Approved - LA6 - Land 6 Ashen Citadel - 1672x941.png",
+      "what": "Land 6, Ashen Citadel",
+      "tier": "set"
+    },
+    {
+      "key": "LA7",
+      "file": "references/approved/Dusk Knight - Approved - LA7 - Land 7 the fae land - 1672x941.png",
+      "what": "Land 7, the fae land",
+      "tier": "named"
+    },
+    {
+      "key": "LA8",
+      "file": "references/approved/Dusk Knight - Approved - LA8 - Land 8 the heavenly land - 1672x941.png",
+      "what": "Land 8, the heavenly land",
+      "tier": "named"
+    },
+    {
+      "key": "SC1",
+      "file": "references/approved/Dusk Knight - Approved - SC1 - Finished game view Borderland Keep - 1672x941.png",
+      "what": "Finished game view, Borderland Keep",
+      "tier": "set"
+    },
+    {
+      "key": "SC2",
+      "file": "references/approved/Dusk Knight - Approved - SC2 - Finished game view Blackwood Weald - 1672x941.png",
+      "what": "Finished game view, Blackwood Weald",
+      "tier": "set"
+    },
+    {
+      "key": "SC3",
+      "file": "references/approved/Dusk Knight - Approved - SC3 - Finished game view Blighted Mire - 1672x941.png",
+      "what": "Finished game view, Blighted Mire",
+      "tier": "set"
+    },
+    {
+      "key": "SC4",
+      "file": "references/approved/Dusk Knight - Approved - SC4 - Finished game view Scorched Wastes - 1672x941.png",
+      "what": "Finished game view, Scorched Wastes",
+      "tier": "set"
+    },
+    {
+      "key": "SC5",
+      "file": "references/approved/Dusk Knight - Approved - SC5 - Finished game view Frostpeak Pass - 1672x941.png",
+      "what": "Finished game view, Frostpeak Pass",
+      "tier": "set"
+    },
+    {
+      "key": "SC6",
+      "file": "references/approved/Dusk Knight - Approved - SC6 - Finished game view Ashen Citadel - 1672x941.png",
+      "what": "Finished game view, Ashen Citadel",
+      "tier": "set"
+    },
+    {
+      "key": "CO1",
+      "file": "references/approved/Dusk Knight - Approved - CO1 - Six landscape armour sets - 1672x941.png",
+      "what": "Six landscape armour sets",
+      "tier": "set"
+    },
+    {
+      "key": "CO2",
+      "file": "references/approved/Dusk Knight - Approved - CO2 - Three prestige armour sets with two rider studies - 1672x941.png",
+      "what": "Three prestige armour sets, with two rider studies",
+      "tier": "set"
+    },
+    {
+      "key": "CO3",
+      "file": "references/approved/Dusk Knight - Approved - CO3 - Six element armour dyes - 1672x941.png",
+      "what": "Six element armour dyes",
+      "tier": "set"
+    },
+    {
+      "key": "CO4",
+      "file": "references/approved/Dusk Knight - Approved - CO4 - Four finish armour dyes - 1672x941.png",
+      "what": "Four finish armour dyes",
+      "tier": "set"
+    },
+    {
+      "key": "FX4-1",
+      "file": "references/approved/Dusk Knight - Approved - FX4-1 - Steel attack - 1672x941.png",
+      "what": "Steel attack",
+      "tier": "set"
+    },
+    {
+      "key": "FX4-2_m1",
+      "file": "references/approved/Dusk Knight - Approved - FX4-2_m1 - Steel death with blood off moment 1 of 3 - 1672x941.png",
+      "what": "Steel death with blood off, moment 1 of 3",
+      "tier": "set"
+    },
+    {
+      "key": "FX4-2_m2",
+      "file": "references/approved/Dusk Knight - Approved - FX4-2_m2 - Steel death with blood off moment 2 of 3 - 1671x941.png",
+      "what": "Steel death with blood off, moment 2 of 3",
+      "tier": "set"
+    },
+    {
+      "key": "FX4-2_m3",
+      "file": "references/approved/Dusk Knight - Approved - FX4-2_m3 - Steel death with blood off moment 3 of 3 - 1671x941.png",
+      "what": "Steel death with blood off, moment 3 of 3",
+      "tier": "set"
+    },
+    {
+      "key": "FX4-3_m1",
+      "file": "references/approved/Dusk Knight - Approved - FX4-3_m1 - Steel death with blood on moment 1 of 3 - 1672x941.png",
+      "what": "Steel death with blood on, moment 1 of 3",
+      "tier": "set"
+    },
+    {
+      "key": "FX4-3_m2",
+      "file": "references/approved/Dusk Knight - Approved - FX4-3_m2 - Steel death with blood on moment 2 of 3 - 1671x941.png",
+      "what": "Steel death with blood on, moment 2 of 3",
+      "tier": "set"
+    },
+    {
+      "key": "FX4-3_m3",
+      "file": "references/approved/Dusk Knight - Approved - FX4-3_m3 - Steel death with blood on moment 3 of 3 - 1671x941.png",
+      "what": "Steel death with blood on, moment 3 of 3",
+      "tier": "set"
+    },
+    {
+      "key": "FX4-4",
+      "file": "references/approved/Dusk Knight - Approved - FX4-4 - Fire attack - 1672x941.png",
+      "what": "Fire attack",
+      "tier": "set"
+    },
+    {
+      "key": "FX4-5_m1",
+      "file": "references/approved/Dusk Knight - Approved - FX4-5_m1 - Fire death moment 1 of 3 - 1672x941.png",
+      "what": "Fire death, moment 1 of 3",
+      "tier": "set"
+    },
+    {
+      "key": "FX4-5_m2",
+      "file": "references/approved/Dusk Knight - Approved - FX4-5_m2 - Fire death moment 2 of 3 - 1671x941.png",
+      "what": "Fire death, moment 2 of 3",
+      "tier": "set"
+    },
+    {
+      "key": "FX4-5_m3",
+      "file": "references/approved/Dusk Knight - Approved - FX4-5_m3 - Fire death moment 3 of 3 - 1671x941.png",
+      "what": "Fire death, moment 3 of 3",
+      "tier": "set"
+    },
+    {
+      "key": "FX4-6",
+      "file": "references/approved/Dusk Knight - Approved - FX4-6 - Frost attack - 1672x941.png",
+      "what": "Frost attack",
+      "tier": "set"
+    },
+    {
+      "key": "FX4-7_m1",
+      "file": "references/approved/Dusk Knight - Approved - FX4-7_m1 - Frost death moment 1 of 3 - 1672x941.png",
+      "what": "Frost death, moment 1 of 3",
+      "tier": "set"
+    },
+    {
+      "key": "FX4-7_m2",
+      "file": "references/approved/Dusk Knight - Approved - FX4-7_m2 - Frost death moment 2 of 3 - 1671x941.png",
+      "what": "Frost death, moment 2 of 3",
+      "tier": "set"
+    },
+    {
+      "key": "FX4-7_m3",
+      "file": "references/approved/Dusk Knight - Approved - FX4-7_m3 - Frost death moment 3 of 3 - 1671x941.png",
+      "what": "Frost death, moment 3 of 3",
+      "tier": "set"
+    },
+    {
+      "key": "FX5-1",
+      "file": "references/approved/Dusk Knight - Approved - FX5-1 - Storm attack - 1672x941.png",
+      "what": "Storm attack",
+      "tier": "set"
+    },
+    {
+      "key": "FX5-2_m1",
+      "file": "references/approved/Dusk Knight - Approved - FX5-2_m1 - Storm death moment 1 of 3 - 1672x941.png",
+      "what": "Storm death, moment 1 of 3",
+      "tier": "set"
+    },
+    {
+      "key": "FX5-2_m2",
+      "file": "references/approved/Dusk Knight - Approved - FX5-2_m2 - Storm death moment 2 of 3 - 1672x941.png",
+      "what": "Storm death, moment 2 of 3",
+      "tier": "set"
+    },
+    {
+      "key": "FX5-2_m3",
+      "file": "references/approved/Dusk Knight - Approved - FX5-2_m3 - Storm death moment 3 of 3 - 1671x941.png",
+      "what": "Storm death, moment 3 of 3",
+      "tier": "set"
+    },
+    {
+      "key": "FX5-3",
+      "file": "references/approved/Dusk Knight - Approved - FX5-3 - Holy attack - 1672x941.png",
+      "what": "Holy attack",
+      "tier": "set"
+    },
+    {
+      "key": "FX5-4_m1",
+      "file": "references/approved/Dusk Knight - Approved - FX5-4_m1 - Holy death moment 1 of 3 - 1672x941.png",
+      "what": "Holy death, moment 1 of 3",
+      "tier": "set"
+    },
+    {
+      "key": "FX5-4_m2",
+      "file": "references/approved/Dusk Knight - Approved - FX5-4_m2 - Holy death moment 2 of 3 - 1671x941.png",
+      "what": "Holy death, moment 2 of 3",
+      "tier": "set"
+    },
+    {
+      "key": "FX5-4_m3",
+      "file": "references/approved/Dusk Knight - Approved - FX5-4_m3 - Holy death moment 3 of 3 - 1672x941.png",
+      "what": "Holy death, moment 3 of 3",
+      "tier": "set"
+    },
+    {
+      "key": "FX5-5",
+      "file": "references/approved/Dusk Knight - Approved - FX5-5 - Blight attack - 1672x941.png",
+      "what": "Blight attack",
+      "tier": "set"
+    },
+    {
+      "key": "FX5-6_m1",
+      "file": "references/approved/Dusk Knight - Approved - FX5-6_m1 - Blight death moment 1 of 3 - 1672x941.png",
+      "what": "Blight death, moment 1 of 3",
+      "tier": "set"
+    },
+    {
+      "key": "FX5-6_m2",
+      "file": "references/approved/Dusk Knight - Approved - FX5-6_m2 - Blight death moment 2 of 3 - 1671x941.png",
+      "what": "Blight death, moment 2 of 3",
+      "tier": "set"
+    },
+    {
+      "key": "FX5-6_m3",
+      "file": "references/approved/Dusk Knight - Approved - FX5-6_m3 - Blight death moment 3 of 3 - 1671x941.png",
+      "what": "Blight death, moment 3 of 3",
+      "tier": "set"
+    },
+    {
+      "key": "FX6-1_m1",
+      "file": "references/approved/Dusk Knight - Approved - FX6-1_m1 - Danger mark the bolt moment 1 of 3 - 1672x941.png",
+      "what": "Danger mark, the bolt, moment 1 of 3",
+      "tier": "set"
+    },
+    {
+      "key": "FX6-1_m2",
+      "file": "references/approved/Dusk Knight - Approved - FX6-1_m2 - Danger mark the bolt moment 2 of 3 - 1672x941.png",
+      "what": "Danger mark, the bolt, moment 2 of 3",
+      "tier": "set"
+    },
+    {
+      "key": "FX6-1_m3",
+      "file": "references/approved/Dusk Knight - Approved - FX6-1_m3 - Danger mark the bolt moment 3 of 3 - 1672x941.png",
+      "what": "Danger mark, the bolt, moment 3 of 3",
+      "tier": "set"
+    },
+    {
+      "key": "FX6-2_m1",
+      "file": "references/approved/Dusk Knight - Approved - FX6-2_m1 - Danger mark charge line way A moment 1 of 3 - 1672x941.png",
+      "what": "Danger mark, charge line way A, moment 1 of 3",
+      "tier": "set"
+    },
+    {
+      "key": "FX6-2_m2",
+      "file": "references/approved/Dusk Knight - Approved - FX6-2_m2 - Danger mark charge line way A moment 2 of 3 - 1672x941.png",
+      "what": "Danger mark, charge line way A, moment 2 of 3",
+      "tier": "set"
+    },
+    {
+      "key": "FX6-2_m3",
+      "file": "references/approved/Dusk Knight - Approved - FX6-2_m3 - Danger mark charge line way A moment 3 of 3 - 1671x941.png",
+      "what": "Danger mark, charge line way A, moment 3 of 3",
+      "tier": "set"
+    },
+    {
+      "key": "FX6-3_m1",
+      "file": "references/approved/Dusk Knight - Approved - FX6-3_m1 - Danger mark charge line way B moment 1 of 3 - 1672x941.png",
+      "what": "Danger mark, charge line way B, moment 1 of 3",
+      "tier": "set"
+    },
+    {
+      "key": "FX6-3_m2",
+      "file": "references/approved/Dusk Knight - Approved - FX6-3_m2 - Danger mark charge line way B moment 2 of 3 - 1672x941.png",
+      "what": "Danger mark, charge line way B, moment 2 of 3",
+      "tier": "set"
+    },
+    {
+      "key": "FX6-3_m3",
+      "file": "references/approved/Dusk Knight - Approved - FX6-3_m3 - Danger mark charge line way B moment 3 of 3 - 1671x941.png",
+      "what": "Danger mark, charge line way B, moment 3 of 3",
+      "tier": "set"
+    },
+    {
+      "key": "FX6-4_m1",
+      "file": "references/approved/Dusk Knight - Approved - FX6-4_m1 - Danger mark stampede lane way A moment 1 of 3 - 1672x941.png",
+      "what": "Danger mark, stampede lane way A, moment 1 of 3",
+      "tier": "set"
+    },
+    {
+      "key": "FX6-4_m2",
+      "file": "references/approved/Dusk Knight - Approved - FX6-4_m2 - Danger mark stampede lane way A moment 2 of 3 - 1671x941.png",
+      "what": "Danger mark, stampede lane way A, moment 2 of 3",
+      "tier": "set"
+    },
+    {
+      "key": "FX6-4_m3",
+      "file": "references/approved/Dusk Knight - Approved - FX6-4_m3 - Danger mark stampede lane way A moment 3 of 3 - 1672x941.png",
+      "what": "Danger mark, stampede lane way A, moment 3 of 3",
+      "tier": "set"
+    },
+    {
+      "key": "FX6-5_m1",
+      "file": "references/approved/Dusk Knight - Approved - FX6-5_m1 - Danger mark stampede lane way B moment 1 of 3 - 1671x941.png",
+      "what": "Danger mark, stampede lane way B, moment 1 of 3",
+      "tier": "set"
+    },
+    {
+      "key": "FX6-5_m2",
+      "file": "references/approved/Dusk Knight - Approved - FX6-5_m2 - Danger mark stampede lane way B moment 2 of 3 - 1671x941.png",
+      "what": "Danger mark, stampede lane way B, moment 2 of 3",
+      "tier": "set"
+    },
+    {
+      "key": "FX6-5_m3",
+      "file": "references/approved/Dusk Knight - Approved - FX6-5_m3 - Danger mark stampede lane way B moment 3 of 3 - 1672x940.png",
+      "what": "Danger mark, stampede lane way B, moment 3 of 3",
+      "tier": "set"
+    },
+    {
+      "key": "FX6-6_m1",
+      "file": "references/approved/Dusk Knight - Approved - FX6-6_m1 - Danger mark airdrop ring way A moment 1 of 3 - 1672x941.png",
+      "what": "Danger mark, airdrop ring way A, moment 1 of 3",
+      "tier": "set"
+    },
+    {
+      "key": "FX6-6_m2",
+      "file": "references/approved/Dusk Knight - Approved - FX6-6_m2 - Danger mark airdrop ring way A moment 2 of 3 - 1672x941.png",
+      "what": "Danger mark, airdrop ring way A, moment 2 of 3",
+      "tier": "set"
+    },
+    {
+      "key": "FX6-6_m3",
+      "file": "references/approved/Dusk Knight - Approved - FX6-6_m3 - Danger mark airdrop ring way A moment 3 of 3 - 1672x941.png",
+      "what": "Danger mark, airdrop ring way A, moment 3 of 3",
+      "tier": "set"
+    },
+    {
+      "key": "FX6-7_m1",
+      "file": "references/approved/Dusk Knight - Approved - FX6-7_m1 - Danger mark airdrop ring way B moment 1 of 3 - 1672x941.png",
+      "what": "Danger mark, airdrop ring way B, moment 1 of 3",
+      "tier": "set"
+    },
+    {
+      "key": "FX6-7_m2",
+      "file": "references/approved/Dusk Knight - Approved - FX6-7_m2 - Danger mark airdrop ring way B moment 2 of 3 - 1672x941.png",
+      "what": "Danger mark, airdrop ring way B, moment 2 of 3",
+      "tier": "set"
+    },
+    {
+      "key": "FX6-7_m3",
+      "file": "references/approved/Dusk Knight - Approved - FX6-7_m3 - Danger mark airdrop ring way B moment 3 of 3 - 1672x941.png",
+      "what": "Danger mark, airdrop ring way B, moment 3 of 3",
+      "tier": "set"
+    },
+    {
+      "key": "FX6-8_m1",
+      "file": "references/approved/Dusk Knight - Approved - FX6-8_m1 - Danger mark boss shockwave way A moment 1 of 3 - 1671x941.png",
+      "what": "Danger mark, boss shockwave way A, moment 1 of 3",
+      "tier": "set"
+    },
+    {
+      "key": "FX6-8_m2",
+      "file": "references/approved/Dusk Knight - Approved - FX6-8_m2 - Danger mark boss shockwave way A moment 2 of 3 - 1671x941.png",
+      "what": "Danger mark, boss shockwave way A, moment 2 of 3",
+      "tier": "set"
+    },
+    {
+      "key": "FX6-8_m3",
+      "file": "references/approved/Dusk Knight - Approved - FX6-8_m3 - Danger mark boss shockwave way A moment 3 of 3 - 1672x941.png",
+      "what": "Danger mark, boss shockwave way A, moment 3 of 3",
+      "tier": "set"
+    },
+    {
+      "key": "FX6-9_m1",
+      "file": "references/approved/Dusk Knight - Approved - FX6-9_m1 - Danger mark boss shockwave way B moment 1 of 3 - 1671x941.png",
+      "what": "Danger mark, boss shockwave way B, moment 1 of 3",
+      "tier": "set"
+    },
+    {
+      "key": "FX6-9_m2",
+      "file": "references/approved/Dusk Knight - Approved - FX6-9_m2 - Danger mark boss shockwave way B moment 2 of 3 - 1671x941.png",
+      "what": "Danger mark, boss shockwave way B, moment 2 of 3",
+      "tier": "set"
+    },
+    {
+      "key": "FX6-9_m3",
+      "file": "references/approved/Dusk Knight - Approved - FX6-9_m3 - Danger mark boss shockwave way B moment 3 of 3 - 1671x941.png",
+      "what": "Danger mark, boss shockwave way B, moment 3 of 3",
+      "tier": "set"
+    },
+    {
+      "key": "FX7-1",
+      "file": "references/approved/Dusk Knight - Approved - FX7-1 - Crowded test view Borderland Keep - 1672x941.png",
+      "what": "Crowded test view, Borderland Keep",
+      "tier": "set"
+    },
+    {
+      "key": "FX7-2",
+      "file": "references/approved/Dusk Knight - Approved - FX7-2 - Crowded test view Ashen Citadel - 1672x941.png",
+      "what": "Crowded test view, Ashen Citadel",
+      "tier": "set"
+    },
+    {
+      "key": "MU5-1",
+      "file": "references/approved/Dusk Knight - Approved - MU5-1 - Mutation on the horse Steel step 1 - 1448x1086.png",
+      "what": "Mutation on the horse, Steel step 1",
+      "tier": "set"
+    },
+    {
+      "key": "MU5-2",
+      "file": "references/approved/Dusk Knight - Approved - MU5-2 - Mutation on the horse Steel step 2 - 1448x1086.png",
+      "what": "Mutation on the horse, Steel step 2",
+      "tier": "set"
+    },
+    {
+      "key": "MU5-3",
+      "file": "references/approved/Dusk Knight - Approved - MU5-3 - Mutation on the horse Steel step 3 - 1448x1086.png",
+      "what": "Mutation on the horse, Steel step 3",
+      "tier": "set"
+    },
+    {
+      "key": "MU5-4",
+      "file": "references/approved/Dusk Knight - Approved - MU5-4 - Mutation on the horse Fire step 1 - 1448x1086.png",
+      "what": "Mutation on the horse, Fire step 1",
+      "tier": "set"
+    },
+    {
+      "key": "MU5-5",
+      "file": "references/approved/Dusk Knight - Approved - MU5-5 - Mutation on the horse Fire step 2 - 1448x1086.png",
+      "what": "Mutation on the horse, Fire step 2",
+      "tier": "set"
+    },
+    {
+      "key": "MU5-6",
+      "file": "references/approved/Dusk Knight - Approved - MU5-6 - Mutation on the horse Fire step 3 - 1448x1086.png",
+      "what": "Mutation on the horse, Fire step 3",
+      "tier": "set"
+    },
+    {
+      "key": "MU6-1",
+      "file": "references/approved/Dusk Knight - Approved - MU6-1 - Mutation on the horse Frost step 1 - 1449x1085.png",
+      "what": "Mutation on the horse, Frost step 1",
+      "tier": "set"
+    },
+    {
+      "key": "MU6-2",
+      "file": "references/approved/Dusk Knight - Approved - MU6-2 - Mutation on the horse Frost step 2 - 1450x1085.png",
+      "what": "Mutation on the horse, Frost step 2",
+      "tier": "set"
+    },
+    {
+      "key": "MU6-3",
+      "file": "references/approved/Dusk Knight - Approved - MU6-3 - Mutation on the horse Frost step 3 - 1450x1085.png",
+      "what": "Mutation on the horse, Frost step 3",
+      "tier": "set"
+    },
+    {
+      "key": "MU6-4",
+      "file": "references/approved/Dusk Knight - Approved - MU6-4 - Mutation on the horse Holy step 1 - 1449x1085.png",
+      "what": "Mutation on the horse, Holy step 1",
+      "tier": "set"
+    },
+    {
+      "key": "MU6-5",
+      "file": "references/approved/Dusk Knight - Approved - MU6-5 - Mutation on the horse Holy step 2 - 1450x1085.png",
+      "what": "Mutation on the horse, Holy step 2",
+      "tier": "set"
+    },
+    {
+      "key": "MU6-6",
+      "file": "references/approved/Dusk Knight - Approved - MU6-6 - Mutation on the horse Holy step 3 - 1450x1085.png",
+      "what": "Mutation on the horse, Holy step 3",
+      "tier": "set"
+    },
+    {
+      "key": "MU7-1",
+      "file": "references/approved/Dusk Knight - Approved - MU7-1 - Mutation on the horse Blight step 1 - 1449x1085.png",
+      "what": "Mutation on the horse, Blight step 1",
+      "tier": "set"
+    },
+    {
+      "key": "MU7-2",
+      "file": "references/approved/Dusk Knight - Approved - MU7-2 - Mutation on the horse Blight step 2 - 1450x1085.png",
+      "what": "Mutation on the horse, Blight step 2",
+      "tier": "set"
+    },
+    {
+      "key": "MU7-3",
+      "file": "references/approved/Dusk Knight - Approved - MU7-3 - Mutation on the horse Blight step 3 - 1450x1085.png",
+      "what": "Mutation on the horse, Blight step 3",
+      "tier": "set"
+    },
+    {
+      "key": "MU7-4",
+      "file": "references/approved/Dusk Knight - Approved - MU7-4 - Mutation on the horse Storm step 1 - 1449x1085.png",
+      "what": "Mutation on the horse, Storm step 1",
+      "tier": "set"
+    },
+    {
+      "key": "MU7-5",
+      "file": "references/approved/Dusk Knight - Approved - MU7-5 - Mutation on the horse Storm step 2 - 1450x1085.png",
+      "what": "Mutation on the horse, Storm step 2",
+      "tier": "set"
+    },
+    {
+      "key": "MU7-6",
+      "file": "references/approved/Dusk Knight - Approved - MU7-6 - Mutation on the horse Storm step 3 - 1450x1085.png",
+      "what": "Mutation on the horse, Storm step 3",
+      "tier": "set"
+    },
+    {
+      "key": "MU8-1",
+      "file": "references/approved/Dusk Knight - Approved - MU8-1 - Stacked mutations Fire 2 with Storm 2 - 1450x1085.png",
+      "what": "Stacked mutations, Fire 2 with Storm 2",
+      "tier": "set"
+    },
+    {
+      "key": "MU8-2",
+      "file": "references/approved/Dusk Knight - Approved - MU8-2 - Stacked mutations four lines at mixed steps - 1450x1085.png",
+      "what": "Stacked mutations, four lines at mixed steps",
+      "tier": "set"
+    },
+    {
+      "key": "MU8-3",
+      "file": "references/approved/Dusk Knight - Approved - MU8-3 - Stacked mutations all six lines at step 1 - 1450x1085.png",
+      "what": "Stacked mutations, all six lines at step 1",
+      "tier": "set"
+    },
+    {
+      "key": "MU8-4",
+      "file": "references/approved/Dusk Knight - Approved - MU8-4 - Stacked mutations all six lines at step 3 - 1450x1085.png",
+      "what": "Stacked mutations, all six lines at step 3",
+      "tier": "set"
+    },
+    {
+      "key": "MU9-1",
+      "file": "references/approved/Dusk Knight - Approved - MU9-1 - All six mutation lines at step 3 on the War Bear - 1448x1086.png",
+      "what": "All six mutation lines at step 3 on the War Bear",
+      "tier": "set"
+    },
+    {
+      "key": "MU9-2",
+      "file": "references/approved/Dusk Knight - Approved - MU9-2 - All six mutation lines at step 3 on the Wingless Drake - 1448x1086.png",
+      "what": "All six mutation lines at step 3 on the Wingless Drake",
+      "tier": "set"
+    },
+    {
+      "key": "MU9-3",
+      "file": "references/approved/Dusk Knight - Approved - MU9-3 - All six mutation lines at step 3 on the Gryphon - 1449x1085.png",
+      "what": "All six mutation lines at step 3 on the Gryphon",
+      "tier": "set"
+    },
+    {
+      "key": "MU9-4",
+      "file": "references/approved/Dusk Knight - Approved - MU9-4 - All six mutation lines at step 3 on the Giant Boar - 1449x1086.png",
+      "what": "All six mutation lines at step 3 on the Giant Boar",
+      "tier": "set"
+    },
+    {
+      "key": "MU10-1",
+      "file": "references/approved/Dusk Knight - Approved - MU10-1 - Mutation on the horse second idea for Frost step 1 - 1448x1086.png",
+      "what": "Mutation on the horse, second idea for Frost step 1",
+      "tier": "set"
+    },
+    {
+      "key": "MU10-2",
+      "file": "references/approved/Dusk Knight - Approved - MU10-2 - Mutation on the horse second idea for Frost step 2 - 1448x1086.png",
+      "what": "Mutation on the horse, second idea for Frost step 2",
+      "tier": "set"
+    },
+    {
+      "key": "MU10-3",
+      "file": "references/approved/Dusk Knight - Approved - MU10-3 - Mutation on the horse second idea for Frost step 3 - 1448x1086.png",
+      "what": "Mutation on the horse, second idea for Frost step 3",
+      "tier": "set"
+    },
+    {
+      "key": "MU10-4",
+      "file": "references/approved/Dusk Knight - Approved - MU10-4 - Mutation on the horse second idea for Holy step 1 - 1448x1086.png",
+      "what": "Mutation on the horse, second idea for Holy step 1",
+      "tier": "set"
+    },
+    {
+      "key": "MU10-5",
+      "file": "references/approved/Dusk Knight - Approved - MU10-5 - Mutation on the horse second idea for Holy step 2 - 1448x1086.png",
+      "what": "Mutation on the horse, second idea for Holy step 2",
+      "tier": "set"
+    },
+    {
+      "key": "MU10-6",
+      "file": "references/approved/Dusk Knight - Approved - MU10-6 - Mutation on the horse second idea for Holy step 3 - 1448x1086.png",
+      "what": "Mutation on the horse, second idea for Holy step 3",
+      "tier": "set"
+    },
+    {
+      "key": "UI2-1",
+      "file": "references/approved/Dusk Knight - Approved - UI2-1 - HUD in a run wide screen - 1672x941.png",
+      "what": "HUD in a run, wide screen",
+      "tier": "named"
+    },
+    {
+      "key": "UI18-1",
+      "file": "references/approved/Dusk Knight - Approved - UI18-1 - HUD in a run on an iPad - 1448x1086.png",
+      "what": "HUD in a run on an iPad",
+      "tier": "set"
+    },
+    {
+      "key": "UI18-2",
+      "file": "references/approved/Dusk Knight - Approved - UI18-2 - HUD in a run on an upright phone - 941x1672.png",
+      "what": "HUD in a run on an upright phone",
+      "tier": "set"
+    },
+    {
+      "key": "UI3-1",
+      "file": "references/approved/Dusk Knight - Approved - UI3-1 - Level up screen - 1672x941.png",
+      "what": "Level up screen",
+      "tier": "named"
+    },
+    {
+      "key": "UI5-1",
+      "file": "references/approved/Dusk Knight - Approved - UI5-1 - Main menu - 1671x941.png",
+      "what": "Main menu",
+      "tier": "named"
+    },
+    {
+      "key": "UI6-2",
+      "file": "references/approved/Dusk Knight - Approved - UI6-2 - Loadout screen - 1672x941.png",
+      "what": "Loadout screen",
+      "tier": "set"
+    },
+    {
+      "key": "UI8-1",
+      "file": "references/approved/Dusk Knight - Approved - UI8-1 - Stable screen - 1672x941.png",
+      "what": "Stable screen",
+      "tier": "set"
+    },
+    {
+      "key": "UI8-2",
+      "file": "references/approved/Dusk Knight - Approved - UI8-2 - Outfitter screen - 1672x941.png",
+      "what": "Outfitter screen",
+      "tier": "set"
+    },
+    {
+      "key": "UI12-1",
+      "file": "references/approved/Dusk Knight - Approved - UI12-1 - World map idea A wide view of the realm - 1671x941.png",
+      "what": "World map idea A, wide view of the realm",
+      "tier": "named"
+    },
+    {
+      "key": "UI13-1_m1",
+      "file": "references/approved/Dusk Knight - Approved - UI13-1_m1 - Chest opening moment 1 of 5 - 1672x941.png",
+      "what": "Chest opening, moment 1 of 5",
+      "tier": "set"
+    },
+    {
+      "key": "UI13-1_m2",
+      "file": "references/approved/Dusk Knight - Approved - UI13-1_m2 - Chest opening moment 2 of 5 - 1671x941.png",
+      "what": "Chest opening, moment 2 of 5",
+      "tier": "set"
+    },
+    {
+      "key": "UI13-1_m3",
+      "file": "references/approved/Dusk Knight - Approved - UI13-1_m3 - Chest opening moment 3 of 5 - 1671x941.png",
+      "what": "Chest opening, moment 3 of 5",
+      "tier": "set"
+    },
+    {
+      "key": "UI13-1_m4",
+      "file": "references/approved/Dusk Knight - Approved - UI13-1_m4 - Chest opening moment 4 of 5 - 1670x941.png",
+      "what": "Chest opening, moment 4 of 5",
+      "tier": "set"
+    },
+    {
+      "key": "UI13-1_m5",
+      "file": "references/approved/Dusk Knight - Approved - UI13-1_m5 - Chest opening moment 5 of 5 - 1671x941.png",
+      "what": "Chest opening, moment 5 of 5",
+      "tier": "set"
+    },
+    {
+      "key": "UI13-2",
+      "file": "references/approved/Dusk Knight - Approved - UI13-2 - Chest opening peak for one item - 1672x941.png",
+      "what": "Chest opening peak for one item",
+      "tier": "set"
+    },
+    {
+      "key": "UI13-3",
+      "file": "references/approved/Dusk Knight - Approved - UI13-3 - Chest opening peak for three items - 1672x941.png",
+      "what": "Chest opening peak for three items",
+      "tier": "set"
+    },
+    {
+      "key": "UI13-4",
+      "file": "references/approved/Dusk Knight - Approved - UI13-4 - Chest opening peak for five items - 1672x941.png",
+      "what": "Chest opening peak for five items",
+      "tier": "set"
+    },
+    {
+      "key": "UI14-1_m1",
+      "file": "references/approved/Dusk Knight - Approved - UI14-1_m1 - Evolution weapon and relic join moment 1 of 4 - 1672x941.png",
+      "what": "Evolution, weapon and relic join, moment 1 of 4",
+      "tier": "set"
+    },
+    {
+      "key": "UI14-1_m2",
+      "file": "references/approved/Dusk Knight - Approved - UI14-1_m2 - Evolution weapon and relic join moment 2 of 4 - 1671x941.png",
+      "what": "Evolution, weapon and relic join, moment 2 of 4",
+      "tier": "set"
+    },
+    {
+      "key": "UI14-1_m3",
+      "file": "references/approved/Dusk Knight - Approved - UI14-1_m3 - Evolution weapon and relic join moment 3 of 4 - 1671x941.png",
+      "what": "Evolution, weapon and relic join, moment 3 of 4",
+      "tier": "set"
+    },
+    {
+      "key": "UI14-1_m4",
+      "file": "references/approved/Dusk Knight - Approved - UI14-1_m4 - Evolution weapon and relic join moment 4 of 4 - 1671x941.png",
+      "what": "Evolution, weapon and relic join, moment 4 of 4",
+      "tier": "set"
+    },
+    {
+      "key": "UI14-2_m1",
+      "file": "references/approved/Dusk Knight - Approved - UI14-2_m1 - Fusion two weapons join moment 1 of 4 - 1672x941.png",
+      "what": "Fusion, two weapons join, moment 1 of 4",
+      "tier": "set"
+    },
+    {
+      "key": "UI14-2_m2",
+      "file": "references/approved/Dusk Knight - Approved - UI14-2_m2 - Fusion two weapons join moment 2 of 4 - 1671x941.png",
+      "what": "Fusion, two weapons join, moment 2 of 4",
+      "tier": "set"
+    },
+    {
+      "key": "UI14-2_m3",
+      "file": "references/approved/Dusk Knight - Approved - UI14-2_m3 - Fusion two weapons join moment 3 of 4 - 1672x941.png",
+      "what": "Fusion, two weapons join, moment 3 of 4",
+      "tier": "set"
+    },
+    {
+      "key": "UI14-2_m4",
+      "file": "references/approved/Dusk Knight - Approved - UI14-2_m4 - Fusion two weapons join moment 4 of 4 - 1671x941.png",
+      "what": "Fusion, two weapons join, moment 4 of 4",
+      "tier": "set"
+    },
+    {
+      "key": "UI14-3_m1",
+      "file": "references/approved/Dusk Knight - Approved - UI14-3_m1 - Evolved card moving frame moment 1 of 3 - 1670x941.png",
+      "what": "Evolved card moving frame, moment 1 of 3",
+      "tier": "set"
+    },
+    {
+      "key": "UI14-3_m2",
+      "file": "references/approved/Dusk Knight - Approved - UI14-3_m2 - Evolved card moving frame moment 2 of 3 - 1670x941.png",
+      "what": "Evolved card moving frame, moment 2 of 3",
+      "tier": "set"
+    },
+    {
+      "key": "UI14-3_m3",
+      "file": "references/approved/Dusk Knight - Approved - UI14-3_m3 - Evolved card moving frame moment 3 of 3 - 1670x941.png",
+      "what": "Evolved card moving frame, moment 3 of 3",
+      "tier": "set"
+    },
+    {
+      "key": "UI9-4",
+      "file": "references/approved/Dusk Knight - Approved - UI9-4 - App icon - 1254x1254.png",
+      "what": "App icon",
+      "tier": "named"
+    },
+    {
+      "key": "UI17-1",
+      "file": "references/approved/Dusk Knight - Approved - UI17-1 - Interface kit with the crimson wax seal - 1671x941.png",
+      "what": "Interface kit with the crimson wax seal",
+      "tier": "named"
+    }
+  ],
+  "keysNote": "The final approved set, compiled on Dec 2, 2026 (ruling APPROVED-1 of Project Planner). Each entry is one approved picture in references/approved/, pinned in MANIFEST.sha256: key, file, what, tier (named: his words name it by its id; set: one of a group his words approve). A key that ends in _m1, _m2 and so on is one moment of a strip. A picture that Brandon approves in the build chat is one more entry, added by the Builder on his word: key, file (its path where it lies, under references/working/ or references/items/), what, tier, sha256, hisWords, said, and state with the words: approved in the build chat, addendum asked. Startup checks the file of such an entry against its own sha256; the manifest covers references/approved/ alone. The addendum later lays the file in references/approved/ and changes the entry; the Builder does not.",
+  "approved": {
+    "folder": "references/approved/",
+    "manifest": "references/approved/MANIFEST.sha256",
+    "contactSheet": [
+      "references/approved/contact-sheet-1.jpg",
+      "references/approved/contact-sheet-2.jpg",
+      "references/approved/contact-sheet-3.jpg",
+      "references/approved/contact-sheet-4.jpg",
+      "references/approved/contact-sheet-5.jpg",
+      "references/approved/contact-sheet-6.jpg"
+    ]
+  },
+  "export": {
+    "resolutionToken": "<Resolution>",
+    "resolutionNote": "Not stated by Brandon. He is asked before the final render (kit/shared/HOUSE-RULES.md, rule 8). The token is replaced by the size of the file, as 1920x1080.",
+    "files": {
+      "filmWithPrompt": "Dusk Knight - With Prompt - <Resolution>",
+      "filmWithoutPrompt": "Dusk Knight - Without Prompt - <Resolution>",
+      "portfolioLoop": "Dusk Knight - Portfolio Looping Video - <Resolution>",
+      "portfolioScreenshot": "Dusk Knight - Portfolio Screenshot - <Resolution>",
+      "portfolioVideo": "Dusk Knight - Portfolio Video - <Resolution>",
+      "preview": "Dusk Knight - Preview <NN> - <Description> - <Resolution>",
+      "screenshot": "Dusk Knight - Screenshot <NN> - <Description> - <Resolution>",
+      "storeCapture": "Dusk Knight - Store Capture <NN> - <Description> - <Resolution>"
+    },
+    "filesNote": "House rules 11 to 15. portfolioVideo is made only when a separate 1080p film is made for the portfolio (rule 14). preview is rule 15. screenshot and storeCapture follow the pattern of rule 12 and are names picked by the kit's writer. <NN> is a number that never repeats; <Description> is a few plain words. No two exported files share a name.",
+    "liveButtonText": "Play it"
+  },
+  "quality": {
+    "aim": 9,
+    "minimum": 7,
+    "hours": 36,
+    "pickedOn": "2026-12-02",
+    "hisWords": "We can go for 36 hours on the quality clock. And yes, I've given you my go on the kid days ago and starting this afternoon sounds fine",
+    "hisWordsReading": "kid = kit",
+    "said": "Dec 2, 2026, 10:48 AM MT",
+    "planLine": 1051
+  },
+  "reviews": {
+    "whose": "PROPOSAL of Project Planner, sent to Brandon on Dec 2, 2026, about 10:58 AM MT, not answered when the kit was written. His to accept or change.",
+    "blockCarries": "The live address, screenshots, and the save codes that open what that review covers: at the least a new save and a save with everything of that review open, one line each saying what it opens. The codes are taken in by the game's own import (game-plan/GAME-PLAN-exact-rules.md, H8). At Play review 1 the game is one level and a new save opens all of it. If the import is not built by then, the block says in one line that a new save opens everything the review covers, and carries no code. live holds nothing a visitor cannot see.",
+    "stops": [
+      {
+        "id": "play-review-1",
+        "shows": "The first playable run, on stand-in art",
+        "at": "the end of Phase 1",
+        "approvalLine": "Play review 1 approved",
+        "waits": "nothing: the build keeps working"
+      },
+      {
+        "id": "play-review-2",
+        "shows": "The first finished land, with its art, effects and sound",
+        "at": "in Phase 4, when land-1 is whole",
+        "approvalLine": "Play review 2 approved",
+        "waits": "nothing: the build keeps working. It is delivered with the sound that exists then and never waits for sound"
+      },
+      {
+        "id": "play-review-3",
+        "shows": "The whole game, before the showcase film is recorded",
+        "at": "the end of Phase 5",
+        "approvalLine": "Play review 3 approved",
+        "waits": "only the film"
+      }
+    ]
+  },
+  "sound": {
+    "elevenLabsCredits": 0,
+    "note": "0 means no call, not even a test (kit/shared/HOUSE-RULES.md, rule 17). He states the number in the build chat (the Builder logs his words and the date, sets this value and says so in the next status), or to Project Planner (then it arrives as an addendum). Until one of the two, no call. The list of sounds and the proposed budget are game-plan/SOUND.md.",
+    "hisWords": "Yes, there will be an 11 labs budget on this that needs to be detailed in the plan",
+    "hisWordsReading": "11 labs = ElevenLabs",
+    "said": "Dec 2, 2026, 10:49 AM MT",
+    "planLine": 1052,
+    "musicFiles": [],
+    "musicNote": "None supplied yet. His to supply; supplied music is cleared (kit/shared/HOUSE-RULES.md, rule 16).",
+    "plan": "game-plan/SOUND.md",
+    "ledger": "kit/PROGRESS.md, Sound"
+  },
+  "film": {
+    "addendum": null,
+    "cuts": null,
+    "promptOpenerText": null,
+    "musicFile": null,
+    "finalResolution": null,
+    "renderHost": null,
+    "frameRate": null,
+    "lengthSeconds": null,
+    "hookSeconds": null,
+    "shots": null,
+    "card": null
+  },
+  "filmNote": "Not stated by Brandon. Every value stays null until Project Planner settles the film with him in a film addendum in kit/addenda/, before Phase 6 records anything.",
+  "formats": {
+    "game": [
+      "wide",
+      "ipad",
+      "phoneUpright",
+      "phoneSideways"
+    ],
+    "gameNote": "The names are the keys of windows.",
+    "filmFinal": null,
+    "filmPreview": null,
+    "portfolioLoop": null,
+    "portfolioScreenshot": null,
+    "storeCaptures": null,
+    "filmNote": "Null until the film addendum. The store sizes are game-plan/STORES.md, section 9."
+  },
+  "tiers": {
+    "preview": null,
+    "final": null,
+    "note": "Samples for a computed frame of the film. Null until the film addendum and the Builder's Phase 0 measurements."
+  },
+  "modes": [
+    "live",
+    "autopilot",
+    "capture",
+    "probe"
+  ],
+  "build": {
+    "packs": false,
+    "packsNote": "The build setting packs is off in the showcase build. The proof build with the pack pages on is made by the command packs and is not the showcase build (game-plan/PACKS.md).",
+    "showcaseHoldsNoPurchaseCode": true,
+    "showcaseHoldsNoAdCode": true
+  },
+  "commands": {
+    "template": [
+      "build",
+      "caps",
+      "budget",
+      "clock",
+      "look",
+      "status",
+      "still",
+      "crops",
+      "compare",
+      "sheet",
+      "seq",
+      "measure",
+      "pack",
+      "gate",
+      "determinism",
+      "audiomap",
+      "cut",
+      "mix",
+      "animatic",
+      "film",
+      "loop",
+      "stress",
+      "render:local",
+      "keep",
+      "review",
+      "hostcheck"
+    ],
+    "added": {
+      "data": "plan to data, with its test: data equals plan plus pipeline/OVERRIDES.tsv",
+      "bots": "the automated riders",
+      "replay": "play a logged run again and prove it equal",
+      "probe": "the measurement page for real phones",
+      "packs": "the proof build with the pack pages on"
+    }
+  },
+  "stack": {
+    "language": "TypeScript",
+    "buildTool": "Vite",
+    "renderer": "PixiJS 8 on WebGL 2",
+    "rendererNote": "WebGL 2 is the one render path in every mode and on every machine. WebGPU is not built in this build. If the Builder measures that the stack must change, it changes for every mode alike, with the numbers logged, never one path for live and another for a computed frame.",
+    "also": [
+      "a test runner",
+      "a headless browser driver on the workspace's own browser",
+      "ffmpeg"
+    ],
+    "notUsed": [
+      "a port to another engine",
+      "a video model for any shipped frame",
+      "anything under a GPL or AGPL licence in what ships"
+    ],
+    "note": "The working path that the planning measured. working value, PROPOSAL of Project Planner, the Builder may change it and logs why. Phase 0 pins every version and measures."
+  },
+  "working": {
+    "label": "working value, PROPOSAL of Project Planner, the Builder may change it and logs why. None is a limit of Brandon's.",
+    "tries": 3,
+    "fallbackTries": 3,
+    "fixAttempts": 3,
+    "toolRetries": 3,
+    "overrunFactor": 2,
+    "agentMinutes": 90,
+    "agentPushMinutes": 30,
+    "statusMaxGapMinutes": 90,
+    "statusMinGapMinutes": 20,
+    "agentsAtOnce": null,
+    "agentsAtOnceNote": "No cap: Brandon stated none. The Builder records in Phase 0 how many the workspace runs well.",
+    "renderProcessesPerMachine": null,
+    "renderProcessesNote": "Measured in Phase 0.",
+    "takes": null,
+    "tuningLooks": null,
+    "studySources": null,
+    "rounds": null,
+    "qaPasses": null,
+    "gauntletPasses": null,
+    "noCapNote": "Null means none stated: no cap. A loop ends by kit/shared/quality-bar.md, rules 16 and 17, by the quality clock, or, for sound, by his ElevenLabs budget."
+  },
+  "hosting": {
+    "liveAddress": null,
+    "workingReviewPage": null,
+    "publicReviewPage": null,
+    "note": "No host is linked (MEASURED, Dec 2, 2026). The Builder chooses a static host in Phase 0, proves the address signed out and writes it here."
+  },
+  "settled": [
+    {
+      "id": "title",
+      "point": "The title word painted on some pictures is the old placeholder. The game's title is DUSK KNIGHT, set by code.",
+      "hisWords": "Regarding the rogue light game, I noticed that he's still looking at UI menus with the wrong game title on them. That's OK with me as long as he's aware that the game title has changed and he's accounting for that.",
+      "said": "Nov 30, 2026, about 10:10 AM MT",
+      "planLine": 677,
+      "appliesTo": "all",
+      "pictures": "UI5-1, UI17-1"
+    },
+    {
+      "id": "phone-boss-bar",
+      "point": "On the phone the boss's health bar is centred in the open space, or uses all of it.",
+      "hisWords": "on iPhone it's a bit weird that the bosses health bar isn't centered in that open space it's kind of just pushed all the way to the left touching the weapons. I think it should be centered right there in that space or just use all the available space right there.",
+      "said": "Nov 28, 2026, about 5:20 PM MT",
+      "planLine": 449,
+      "appliesTo": "the HUD on the upright phone",
+      "pictures": "UI18-2"
+    },
+    {
+      "id": "main-menu",
+      "point": "The main menu: Resume stays, New Run becomes Level Select, Upgrades sits below it, the Settings button goes, a gold counter is added.",
+      "hisWords": "I like the resume button, but instead of New run I think we should have it say like level select or something, and then below that we should have upgrades, we can also just toss the setting since the setting icon is already in the top right hand corner. It would be nice if we replaced that with like a gold counter kinda like how the second UI is set up",
+      "said": "Nov 28, 2026, about 12:50 PM MT",
+      "planLine": 305,
+      "appliesTo": "Main",
+      "pictures": "UI5-1"
+    },
+    {
+      "id": "danger-marks-filled",
+      "point": "A danger mark has a dark border and a lighter, more see-through fill, and it moves to show what is coming.",
+      "hisWords": "I kinda wish they were like filled in though maybe not the same color as the border but a lighter transparency color think like Diablo handles this it's like the border is like really dark, kinda like it is now, but the inner is also filled in but more transparent",
+      "said": "Nov 28, 2026, about 12:50 PM MT",
+      "planLine": 290,
+      "appliesTo": "the danger marks",
+      "pictures": "SC1 to SC6"
+    },
+    {
+      "id": "which-attacks-get-a-mark",
+      "point": "Not every enemy's attack shows an outline on the ground. Elites and bosses do, and an attack that goes across the map. A swing in front of an enemy gets none, and a projectile gets none.",
+      "hisWords": "We should only do that for like elite and bosses or attacks aren't just a swing in front of them when it actually go across the map and aren't projectiles either things that happen fast you can't really predict",
+      "said": "Nov 30, 2026, about 2:15 PM MT",
+      "planLine": 725,
+      "appliesTo": "the danger marks",
+      "pictures": "FX6-1 to FX6-9, FX7-1, FX7-2"
+    },
+    {
+      "id": "achievements",
+      "point": "Achievements, not Deeds.",
+      "hisWords": "Deeds is a clever name for achievements, but I really think achievements is probably more straightforward for users.",
+      "said": "Nov 28, 2026, about 12:50 PM MT",
+      "planLine": 309,
+      "appliesTo": "the Codex and Main",
+      "pictures": "UI8-2"
+    },
+    {
+      "id": "mutation-names",
+      "point": "The mutation names come from the plan, not from a label on a picture. UI8-1 shows older names; they are placeholders.",
+      "hisWords": "But we gotta rename those mutations. Everything is just something step and they don't all apply to the feet anymore.",
+      "said": "Nov 28, 2026, about 5:20 PM MT",
+      "planLine": 433,
+      "appliesTo": "the mutations and every screen that names one",
+      "pictures": "MU5 to MU10, UI8-1"
+    },
+    {
+      "id": "round3-effects",
+      "point": "The finished views SC1 to SC6 show the weapon effects of Round 3. Those are not the effects of the game: the approved effects are FX4 and FX5.",
+      "hisWords": "Now, when we get to the effects, they're all pretty much lackluster. They need to look a lot better.",
+      "said": "Nov 28, 2026, about 12:50 PM MT",
+      "planLine": 289,
+      "appliesTo": "the weapon effects",
+      "pictures": "SC1 to SC6"
+    }
+  ],
+  "settledAll": [
+    "title"
+  ],
+  "settledNote": "Settled differences are Brandon's alone: only he adds a line. On a settled point the kit beats the approved picture; elsewhere the picture wins. settledAll names the ids that hold on every picture. planLine is the line of PLAN.md at commit 5cf695e2. pictures names the approved pictures the point touches, as the approved set's SETTLED-DIFFERENCES.md gives them.",
+  "workingPicks": {
+    "label": "PROPOSAL of Project Planner, each his to change. Not settled differences: a working pick never beats an approved picture.",
+    "typeface": "Every word is Vollkorn, Bold or Medium by its use, and Noto Sans only for a character Vollkorn lacks (LR232 as amended by LR487, point 6). A working pick, still his to choose.",
+    "groundView": "The ground is built flat to the screen as the working rule (LR230). Open for Brandon; not a settled difference. He had not said flat or tilted when this kit was written. The pair he is shown is the folder references/drafts/round-6/extra/ground/pair/.",
+    "groundViewPair": "references/drafts/round-6/extra/ground/pair/",
+    "groundViewPairNote": "The Flat picture, the Tilted picture, the board of both, and NOTE.md. Attached in the first status; the ground is built flat meanwhile. What changes if he says tilted is in LR230.",
+    "whiteHartPicture": "MO15-1 (LR233)",
+    "list": "game-plan/README.md, Working picks he can overrule; game-plan/GAME-PLAN-systems.md, section 14"
+  },
+  "kit": {
+    "commit": "KIT_COMMIT",
+    "commitNote": "The token stands here and in kit/PROGRESS.md, Status. Project Planner replaces both at the lay.",
+    "sharedRulesCommit": "f3d58b2",
+    "writtenOn": "2026-12-02"
+  }
+}
