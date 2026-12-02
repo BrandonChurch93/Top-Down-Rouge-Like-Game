@@ -28,6 +28,21 @@ A record's `source.repo_path` is empty, because the scratch read each picture fr
 - `bar.boss.dread.floor`: `references/drafts/round-7/kit/proofs/Rouge lite Game - Round 7 Kit Bar Boss Dread Floor Cut From The Track Floor - 1909x38.png`, SHA-256 f86a5b9fca1a400f9a90e6ef20887e5f9120aa82dcd6030de0b3832d4360e895.
 - `slot.hud.final`: `references/drafts/round-7/kit/proofs/Rouge lite Game - Round 7 Kit Slot Hud Final Take 2 Gold Rim At Twice The Landed Size - 440x440.png`, SHA-256 c667f0a1b2da0b2a547ff2a8266de4a0d8b62bd767d38fbdf70fc0c2e6996d75.
 
+## Second commit: the records again, with their cases
+
+Project Planner, 2:00 AM MT, Wed Dec 2, 2026 (clock read). Asked by the cutter in KBA-REDRAW-57 (root's Mail 33); made by the compose tool builder in its scratch of release 6 (its mail of 1:49 AM MT).
+
+What changed. The ten `.lay.json` records are written again by the scratch `lay.py` and hold three new keys: `made_from`, `cases` and `support`. The ten rasters are not touched. MEASURED by me: each new record's `lay.sha256` is the SHA-256 of the `.lay.webp` of the first commit (7c40ba59), ten of ten. New files: `FIELDS.md` (the cutter's fields piece by piece: what a record held, what is added now and under which key, what is the page's), `FILES.tsv` (17 files with bytes and SHA-256; MEASURED by me against the builder's folder before the one change below, 0 differ) and `layouts/` (the six layouts the cases are read from).
+
+One change of mine to the builder's files: in `FIELDS.md` the cutter's words stood in quotation marks and stand in code marks now, 34 places, no other character changed. Its row in `FILES.tsv` carries the new SHA-256 (3284fb738ae38b8f6c155562b8002a92cc34876c446b127ab7df2f184b796149; the builder's own file had a79fcc1487d760b3a4da47723f5ca8de5db3685356d16efb20752a30045e5750).
+
+Said first, STATED by the compose tool builder:
+
+- The trigger lay of 46.5 by 29 pt at 2 px a pt has no case in view. Both of its draws in the scratch copy of `remap_keys` `controller_caps_ipad` lie below the list's window and are cut away whole. The first K record's line with that box is a key cap, not a trigger.
+- The origin after rounding is worked out (each edge to the nearest whole device px, a half up), not read from a drawn picture. The key `rounding_is` says so in every case.
+- The ten were laid from sizes, not from cases. The cases are the draws of that part at that size that building the named layout's page makes, with no browser. For the trigger cap, the floor and the slot the layouts under `layouts/` are scratch copies; no layout of a round draws the cap or the floor yet.
+- `lay.py` changed again for these records (md5 b0bf27e425fc0aad9a032b437ec19665); no raster changed.
+
 ## What is not here yet
 
-Asked for by the cutter in KBA-REDRAW-57 and not in these ten records: the case each size is taken from (module, layout, element, Text size), the laid origin before and after rounding, and the spans that are clipped, translucent or without support. They follow in a second commit in this folder, with the lays he named beyond the ten.
+The lays beyond the ten (the two larger gold cards, the trigger prompt of `remap_keys/key_caps_ipad`, the floor on the sideways phone and in the twin bar) and every term of a run laid the third way: both wait until release 6 is live. The page's fields (the words' and slots' extents on the gold card, the ground under the slot, the frame over the floor, the order as painted) come from round 4's layouts.
