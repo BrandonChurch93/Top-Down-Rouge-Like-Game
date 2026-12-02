@@ -2,6 +2,8 @@
 
 Made by code for Project Planner at about 8:22 PM MT, Nov 29, 2026, from the Round 6 list. This file sets out the danger marks and harmless cues: the sheets `FX6`, `FX8`, `FX9` and `FX10`, and the two cues split from `FX9-3` and `FX9-6`: 5 sheets, 26 tiles, 26 entries, 0 pictures to draw (MEASURED by code from the list).
 
+The makers of Round 6 are closed. From Dec 1, 2026 this file is edited by hand (LR514).
+
 How to read it:
 
 - The rules of the round, the codes, the words used and the order are in `references/SHEETS-PLAN.md`, section 11. Read that first.

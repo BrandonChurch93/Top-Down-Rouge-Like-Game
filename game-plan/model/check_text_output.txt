@@ -1,10 +1,34 @@
-Placeholders declared: 48
-Keys with text: 708; rank card keys: 72; total keys: 780
-Tightest five strings (lines used / lines allowed): run.victory.title 1/1; run.victory.next 1/1; run.teach.ride 1/1; run.teach.first_chest 2/2; run.teach.first_card 1/1
+Placeholders declared: 58
+Keys with text: 792; rank card keys: 72; total keys: 864
+Tightest five strings (lines used / lines allowed): run.teach.ride_point 2/1; run.hud.health 2/1; run.evolve.recipe 2/1; menu.store.tab_horse_cloth 2/1; menu.store.tab_card_frames 2/1
 Weapon settings in the weapons file closing table: 312
 Rank card bodies checked: 72 (18 weapons x ranks 2 to 5 = 72 expected)
 Existing Bestiary entries checked: 104 (104 expected), longest 8 lines of 8
 Lore keys: 72; catalogue lore IDs: 72
 Screens covered: 26 run screens, 18 menu pictures, 15 menu copy rows
+
+NOTES (the length model refuses these; it is an estimate, and the gate for fit is research/round7/compose/dk/tests/check_text_real.py): 22
+- line 107 run.hud.level: 1 lines at 6 chars a line, room 76/20/1: `Level 199`
+- line 108 run.hud.health: 2 lines at 7 chars a line, room 57.5/14/1: `9,999 / 9,999`
+- line 109 run.hud.clock: 1 lines at 4 chars a line, room 52.5/21/1: `15:00`
+- line 110 run.hud.gold: 1 lines at 5 chars a line, room 103.5/34/1: `9,999,999`
+- line 111 run.hud.kills: 1 lines at 5 chars a line, room 103.5/34/1: `99,999`
+- line 115 run.teach.ride_point: 2 lines at 10 chars a line, room 331/55/1: `Point to ride`
+- line 233 run.evolve.recipe: 2 lines at 32 chars a line, room 250/14/1: `Cinder Hatchets + Gambler's Bones`
+- line 395 menu.save.incompatible_title: 2 lines at 14 chars a line, room 312/32/1: `SAVE NOT LOADED`
+- line 398 menu.save.play_unsaved: 3 lines at 11 chars a line, room 132/16/2: `PLAY WITHOUT SAVING`
+- line 510 menu.store.tab_card_frames: 2 lines at 10 chars a line, room 111/15/1: `CARD FRAMES`
+- line 511 menu.store.tab_horse_cloth: 2 lines at 10 chars a line, room 108.5/15/1: `HORSE CLOTH`
+- line 517 menu.store.achievement_task: 3 lines at 40 chars a line, room 312/14/2: `Beat a lord riding each of the 9 mounts, your first horse too. • 250,000 of 250,000`
+- line 528 menu.packs.try_again: 2 lines at 8 chars a line, room 107/18/1: `TRY AGAIN`
+- line 531 menu.packs.waiting: 3 lines at 36 chars a line, room 320/16/2: `Waiting for approval. The pack arrives when the purchase is approved.`
+- line 534 menu.packs.restore: 2 lines at 15 chars a line, room 187.3/17/1: `RESTORE PURCHASES`
+- line 537 menu.packs.restore_failed: 3 lines at 14 chars a line, room 113/14/2: `Could not restore. Try again.`
+- line 562 menu.stable.equip: 1 lines at 4 chars a line, room 102/32/1: `EQUIP`
+- line 588 menu.codex.tab_bestiary: 1 lines at 7 chars a line, room 82/15/1: `BESTIARY`
+- line 649 menu.settings.shake_reduced: 2 lines at 15 chars a line, room 138/16/1: `0 (Reduce Motion)`
+- line 681 menu.settings.restore: 2 lines at 16 chars a line, room 262.3/23.5/1: `RESTORE PURCHASES`
+- line 719 menu.remap.title: 2 lines at 9 chars a line, room 390/60/1: `REMAP KEYS`
+- line 722 menu.remap.reset: 2 lines at 16 chars a line, room 211/18/1: `RESET TO DEFAULTS`
 
 ERRORS: none

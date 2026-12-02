@@ -2,7 +2,7 @@
 DUSK KNIGHT FEEL CHECK (check_feel.py)
 ========================================================================================
 
-0. PARSED OWNER FILE: game-plan/BALANCE-feel.md (98 Section 8 settings)
+0. PARSED OWNER FILE: game-plan/BALANCE-feel.md (113 Section 8 settings)
 ----------------------------------------------------------------------------------------
   Verified 25 numeric settings parsed directly from BALANCE-feel.md.
 
@@ -56,6 +56,7 @@ Caps: landscape/iPad max zoom-out = 1.25x; upright phone max zoom-out = 1.00x
 Uses eff_dist = min(shortest_half_axis, max_travel_L) when max_travel_L > 0.
 Checks tell_s >= dodge_need_from_rest (includes rider_accel_s = 0.08 s startup + 0.30 s margin).
 Off-screen attack-entry chevrons are ALWAYS ON under LR83 (never hidden by offscreen_arrows).
+ClearancePad floor (LR333 point 4): 0.150 L >= 0.125 L -> PASS
 
   Computer 16:9 (1920x1080): half-W = 12.00 L, half-clear-H = 5.94 L (tighter axis: top/bot (Y) = 5.94 L)
     Attack / speed class         Spd   Dist  Tell   Travel Centred Need(+acc) Tell>=Need
@@ -203,7 +204,7 @@ Off-screen attack-entry chevrons are ALWAYS ON under LR83 (never hidden by offsc
     Min pillar-to-wall gap    : 4.95 L >= 3.50 L -> PASS
     Min pillar-to-pillar gap  : 5.97 L >= 3.50 L -> PASS
     Min pillar-to-gate gap    : 11.80 L >= 3.50 L -> PASS
-    Min LR29 corridor width   : 4.95 L >= 2.52 L (1.50 safe gap + 2x0.51) -> PASS
+    Min LR29 corridor width   : 4.95 L >= 3.12 L (2.10 safe gap + 2x0.51) -> PASS
   Camera lead at Base 4.0 L/s: raw 1.00 L -> clamped 1.00 L
   Camera lead at Max build 4.8 L/s: raw 1.20 L -> clamped 1.20 L
 

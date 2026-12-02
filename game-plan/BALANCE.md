@@ -114,7 +114,7 @@ Price of rank r of a kind is its base times the weight of rank r (`up_price_base
 
 | Single purchase | Price | What it does |
 |---|---|---|
-| Revive (`single_revive`) | 15,000, once | Bought once and kept for good (LR21): one revive in every run, back on the field at 50% health (`revive_health`) with 2.0 s of safety (`revive_safety_s`). Never used up, never bought again. |
+| Revive (`single_revive`) | 15,000, once | Bought once and kept for good (LR21): one revive in every run, back on the field at 50% health (`revive_health`) with 2.0 s of safety (`revive_safety_s`). Never used up, never bought again. The store build's extra try by an ad (`STORES.md` section 11) is left out of every number in this file: the game is balanced as if it did not exist (LR513 S13). |
 | Extra Reroll (`single_extra_reroll`) | 6,000, once | Bought once and kept for good (LR21): one more Reroll in every run. |
 | Chest redraw (`single_chest_redraw`) | 6,000, once | Bought once and kept for good (LR21 revised, LR6): one redraw charge in every run (`chest_redraw_charges` = 1), like a Reroll, shown as Redraw (1) on the chest summary. Not one per chest. 6,000, the same as Extra Reroll, because both are now one charge a run; 8,000 was priced for a redraw on every chest (D31). |
 
@@ -299,6 +299,8 @@ Both numbers are multiplied by the count factors in section 5. The minute plan o
 | Phone | 150 | 220 |
 | iPad | 220 | 300 |
 | Computer | 300 | 450 |
+
+Which row a window takes is chosen at the run's start and kept to its end (LR515): no touch, Computer; a touch window whose shorter side is 600 pt or more, iPad; any other, Phone.
 
 Vampire Survivors has a soft cap of 300 and a hard cap of 500 ([Game Design Lab](https://teemo.dev/game-design/vampire-survivors/systems/spawn-director/)). STATED: Survivor.io's store text advertises 1000+ monsters at once ([App Store](https://apps.apple.com/us/app/survivor-io/id1528941310)), but its counted screens show 25 at 0:30 and 60 to 80 at 1:30 to 2:00 ([Dumb Game Lab](https://dumbgamelab.com/ref/en/survivor-io/)). The repo's plan puts peaks at 120 to 220 with 300 as the stress test (`research/round2/balance_and_testing_plan.md`).
 

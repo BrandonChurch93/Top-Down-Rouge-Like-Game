@@ -50,7 +50,7 @@ Early giant bosses (2.5x, drawn on `EN3`): Giant Boar Raider (`EN3-3`, oversized
 #### 2. Gargoyle Hound
 - Land: Borderland Keep | Behaviour: Pack Flanker | Size: 1x | Stats: Light health, Hit damage on cut-in (Graze on body touch), Run speed | First met: Level 1
 - Look (MEASURED, `EN1-2` take 2): Quadruped grey carved-stone hound with small ragged stone bat-wings on its shoulders, swept brow horns, amber eyes, and a whipping tail.
-- Attack on this body: Wind-up flattens its stone haunches low to the grass as its stubby wings flare out for balance. Strike springs forward in a snapping low bite ahead of the horse's path along a 1.50 L by 0.52 L lane (Cut-in per `ENEMIES-behaviours.md`, 0.72 s tell, Hit; body touch Graze; no ground mark for a regular, the wind-up is the warning, LR467 (1) point 3). Recovery lands heavy on its forepaws, scraping sparks from the flagstones before bounding wide again.
+- Attack on this body: Wind-up flattens its stone haunches low to the grass as its stubby wings flare out for balance. Strike springs forward in a snapping low bite ahead of the horse's path along a 1.50 L by 0.52 L lane (Cut-in per `ENEMIES-behaviours.md`, 0.72 s tell, Hit; body touch Graze; no ground mark for a regular, the wind-up is the warning, LR467 (1) point 3). Recovery lands heavy on its forepaws, scuffing sparks from the flagstones before bounding wide again.
 - Land twist: None.
 - Tougher tier from level 6 (MEASURED, `EN7-2`): Dark slate-charcoal stone hide with paler bone-white wing ridges and a spiked iron collar around its neck.
 - Bestiary entry: Carved to guard the keep's gutters from trespassers, these stone curs never learned that the garrison fell a century ago. They still hunt in silent flanking packs, grinding their stone teeth on rusted spurs.
@@ -90,7 +90,7 @@ Early giant bosses (2.5x, drawn on `EN3`): Giant Boar Raider (`EN3-3`, oversized
 #### 7. Battering Rammer
 - Land: Borderland Keep | Behaviour: Telegraphed Charger | Size: 1.4x | Stats: Medium health, Heavy damage, Walk gait (Ram uses card travel distance and time) | First met: Level 3
 - Look (MEASURED, `EN2-2`): Massive bare-armed scarred brute wearing a riveted wedge-shaped iron ram-plate helmet with coiled ram horns and a studded leather pauldron, charging bare-fisted with head lowered.
-- Attack on this body: Wind-up scrapes his boot heel back, drops his iron-plated brow low, and locks a wide crimson Charge lane straight ahead (Ram per `ENEMIES-behaviours.md`, 0.90 s tell, `HeavyTellFloor` 0.80 s). Strike barrels down the locked lane across its authored Ram travel distance and time, iron helm first, shoving through open ground. Recovery skids to a halt, shaking his horned head upright for a brief window where side strikes punish him cleanly.
+- Attack on this body: Wind-up scuffs his boot heel back, drops his iron-plated brow low, and locks a wide crimson Charge lane straight ahead (Ram per `ENEMIES-behaviours.md`, 0.90 s tell, `HeavyTellFloor` 0.80 s). Strike barrels down the locked lane across its authored Ram travel distance and time, iron helm first, shoving through open ground. Recovery skids to a halt, shaking his horned head upright for a brief window where side strikes punish him cleanly.
 - Land twist: None.
 - Tougher tier from level 6 (MEASURED, `EN8-2`): Soot-black quilted armour, blackened riveted helm, bone-white trim along tunic and boots, and pale spiked pauldrons.
 - Bestiary entry: Built for smashing postern gates when timber rams rotted in the rain, these brutes bolt half a stove door to their brows and call it a helmet. They cannot steer once their heels dig in, which is the only mercy they offer a rider.
@@ -533,7 +533,7 @@ Early giant bosses (2.5x, to be drawn): Giant Frost Draugr (Swarmer), Giant Snow
 - Attack on this body: Wind-up paws the snow twice, drops its iron-bound curled horns low, and projects a wide crimson Charge lane down the pass (Ram per `ENEMIES-behaviours.md`, 0.90 s tell, `HeavyTellFloor` 0.80 s). Strike rockets straight along the locked lane across its authored Ram travel distance and time, scattering snowdrifts and smashing anything in its path. Recovery skids across the ice with horns tossing high, exposing its flank for a clean counter-pass.
 - Land twist: None.
 - Tougher tier from level 6 (drawn in Round 5 and kept; any redraw passes `research/round6/tools/tougher_check.py`, LR198): Pitch-black shaggy winter fleece with stark bone-white frosted horns and pale ice dorsal spines.
-- Bestiary entry: Mountain shepherds stopped trying to pen Glacial Rams after a single buck knocked down three stone byres in one morning. Step wide the moment its hoof scrapes the crust, and it will carry itself straight past your stirrups.
+- Bestiary entry: Mountain shepherds stopped trying to pen Glacial Rams after a single buck knocked down three stone byres in one morning. Step wide the moment its hoof scuffs the crust, and it will carry itself straight past your stirrups.
 
 #### 55. Frost Revenant
 - Land: Frostpeak Pass | Behaviour: Splitter | Size: 1x | Stats: Medium health, Graze damage, Walk speed | First met: Level 5
@@ -719,7 +719,7 @@ Early giant bosses (2.5x, to be drawn): Giant Redcap Cutthroat (Swarmer), Giant 
 - Attack on this body: Wind-up drops low on its iron-shod heels and draws the curved pruning sickle wide across its hip. Strike darts in with a vicious upward hamstring slash across a 0.75 L Cone (Hook per `ENEMIES-behaviours.md`, 0.70 s tell, Graze; no ground mark for a regular, the wind-up is the warning, LR467 (1) point 3). Recovery clatters half a stride forward before lunging again.
 - Land twist: None.
 - Tougher tier from level 6 (to be drawn, PROPOSAL, follows `EN88-1`): Stark bleached chalk-ivory boiled-leather jerkin and pale bone-washed wool cap (pale value flip from dark leather), one added spiked blackened-iron cap band, soot-black boots and pruning sickle, and pale ash-putty skin with zero `#CD2449` crimson.
-- Bestiary entry: Old border ballads warn never to shelter under a moonlit birch where iron boots scrape the moss. Redcaps dip their caps in whatever spills across the roots, and their curved sickles never rust.
+- Bestiary entry: Old border ballads warn never to shelter under a moonlit birch where iron boots scuff the moss. Redcaps dip their caps in whatever spills across the roots, and their curved sickles never rust.
 
 #### 74. Gloam Hound
 - Land: Gloaming Glade | Behaviour: Pack Flanker | Size: 1x | Stats: Light health, Hit damage on cut-in (Graze on body touch), Run speed | First met: Level 1
@@ -914,7 +914,7 @@ How told apart at a glance (PROPOSAL, to be drawn): Both stand at 1.8x size with
 #### 95. Judicator of the Gate (Named Elite 1)
 - Land: Highdawn Terrace | Behaviour: Heavy Shieldbearer + Telegraphed Charger | Size: 1.8x | Stats: Elite health, Heavy damage, Walk gait | First met: Level 1
 - Look (PROPOSAL, to be drawn): Hulking obsidian-marble and burnished-bronze paladin statue bearing a towering horned-cross bronze bastion shield on its left arm and a massive twin-pronged bronze halberd in its right hand.
-- Attacks: Cardinal Bastion March (strict N/S/E/W shield charge) and Judgment Halberd-Cross (4 cardinal fissure arms leaving safe diagonals); full eight-field attack cards, painter brief, LR39 poses, and Level 6 Star-Turn upgrade live in `ENEMIES-elites.md`.
+- Attacks: Cardinal Bastion March (strict N/S/E/W shield charge) and Judgement Halberd-Cross (4 cardinal fissure arms leaving safe diagonals); full eight-field attack cards, painter brief, LR39 poses, and Level 6 Star-Turn upgrade live in `ENEMIES-elites.md`.
 - Land twist: Locks both shield march and halberd cross to strict LA8 cardinal compass axes; see `ENEMIES-elites.md`.
 - Tougher tier from level 6 (paint only; the one added part is on this elite's `Veteran trim from Level 6` line in `ENEMIES-elites.md`, LR201): Pitch-black obsidian plate etched with stark bone-white star borders and dark iron halberd prongs.
 - Bestiary entry: First guardian of the high gate and last to yield an inch of marble. Let his cardinal shield-march spend itself on empty stone, then step onto the diagonal before the halberd splits the marble.

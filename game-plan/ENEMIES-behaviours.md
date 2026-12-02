@@ -78,7 +78,7 @@ Wears down open space through numbers, not individual strength. Fodder, Walk, st
 #### Hook, Swarmer
 
 - **When**: At most 0.85 L and facing the rider with clear footing. `cooldown_s` 2.10 s. At most two Swarmer Hooks in progress; at most three from LA6 onward, subject to `WarningBudget`.
-- **Tell**: No ground mark for a regular (LR467 (1)). The wind-up is the warning, 0.70 s. Sound: short breath, metal scrape.
+- **Tell**: No ground mark for a regular (LR467 (1)). The wind-up is the warning, 0.70 s. Sound: short breath, metal rasp.
 - **Mark when an elite, a giant, a boss or a lord uses this move**: Cone, 0.70 s; a bright inner crescent drags from the weapon side to the far edge (LR467 (5); LR473).
 - **Wind-up**: W1 halts lead foot and lowers the shoulders. W2 twists away from the cone the swing will cross and tucks the shield or off arm. W3 holds jaw, arm and back loaded like a drawn bow. Elite W4 shows the knuckles or axe head glint as the off foot digs in.
 - **Strike**: 0.10 s, 0.75 L reach, 55-degree full Cone, Graze. S1 snaps weapon or claws across the front, heel planted; S2 draws through the centre; S3 crosses beyond the near shoulder. Elite S4 extends the cape or arm before it falls. Feet do not lunge. One thin crescent at the edge follows the swing; it does not hit beyond the Cone.
@@ -90,7 +90,7 @@ Wears down open space through numbers, not individual strength. Fodder, Walk, st
 #### Raking Pair, elite Swarmer
 
 - **When**: Hook's front-facing range at most 0.85 L, clear feet and same cap. One reserved place for both cuts, 2.10 s cooldown after the last recovery. Start the second only if within 0.85 L again and the new fan passes the safe-route check.
-- **Tell**: Two fresh 0.76 s Cones, same Hook crescent and breath/scrape each time. Turn the second fan 35 degrees from the first bearing toward the side on which the first swing finished; never track after lock.
+- **Tell**: Two fresh 0.76 s Cones, same Hook crescent and breath/rasp each time. Turn the second fan 35 degrees from the first bearing toward the side on which the first swing finished; never track after lock.
 - **Wind-up**: Hook's halt, twist and jaw load, then W4 knuckle/edge glint. The second pose sequence recoils into the load from the side where the first finished.
 - **Strike**: Each cut is a stationary 0.75 L, 55-degree Cone for 0.10 s, Graze once. Snap through Hook's S1 to S4, then switch to the next recovery, not a continuous double hit.
 - **Recovery**: 0.32 s after each cut, Hook's three return poses with normal elite push and no damage bonus. Resolve the second-tell check after the first recovery.
@@ -101,7 +101,7 @@ Wears down open space through numbers, not individual strength. Fodder, Walk, st
 #### Giant Hook, inherited giant Swarmer move
 
 - **When**: One of two inherited slots per giant loop in `ENEMIES-bosses.md` §3. Try if rider is within 2.13 L in front, feet clear and route safe; otherwise continue regular giant approach. Boss loop sets the rest; no regular cooldown.
-- **Tell**: 0.90 s Cone; crescent sweeps outward, short breath and deep cleaver scrape or matching skin sound.
+- **Tell**: 0.90 s Cone; crescent sweeps outward, short breath and deep cleaver rasp or matching skin sound.
 - **Wind-up**: Hook W1 to W3 at giant size, shoulder lowering visibly and off arm braced. Feet and fan stay fixed.
 - **Strike**: 0.10 s in a stationary 1.90 L, 55-degree Cone, Hit once. S1 snaps the limb across the fan at damage onset, S2 follows through past the far shoulder, S3 overshoots then starts to settle. No lunge or second impact.
 - **Recovery**: 0.50 s for Hook's three reset silhouettes. Giant cannot be pushed or rooted; no added damage multiplier here. Follow with the boss-loop rest or opening as listed there.
@@ -165,9 +165,9 @@ Blocks an easy approach and teaches attacking from the side. Heavy, Slow; stops 
 #### Shield Shove, Heavy Shieldbearer
 
 - **When**: Rider in front within 1.00 L and facing within the planned Cone. `cooldown_s` 3.10 s; one active, with a second allowed from LA6 onward only on a different rider approach angle.
-- **Tell**: No ground mark for a regular (LR467 (1)). The wind-up is the warning, 0.85 s. Sound: plate scrape, low grunt.
+- **Tell**: No ground mark for a regular (LR467 (1)). The wind-up is the warning, 0.85 s. Sound: plate rasp, low grunt.
 - **Mark when an elite, a giant, a boss or a lord uses this move**: Cone, 0.85 s. A pale fan seam pushes out from the shield face to the rim (LR467 (5); LR473).
-- **Wind-up**: W1 heels wide, shield drops enough to see the eyes or visor. W2 angles the upper edge forward and rocks onto the back heel. W3 holds the chin low behind the shield, weapon arm hanging. Elite W4 braces the elbow under the shield and shows a bright scrape on the lower rim.
+- **Wind-up**: W1 heels wide, shield drops enough to see the eyes or visor. W2 angles the upper edge forward and rocks onto the back heel. W3 holds the chin low behind the shield, weapon arm hanging. Elite W4 braces the elbow under the shield and shows a bright scuff on the lower rim.
 - **Strike**: 0.14 s, 0.90 L Cone at 70 degrees, Hit. S1 stamps forward within its stance, without moving the feet anchor. S2 punches the whole shield face out, cloth trailing; S3's shoulders are fully over the front knee. Elite S4 shows the lower corner drop past centre. No forced rider movement.
 - **Recovery**: 0.55 s, guard down and class-table push. R1 shield hangs outward, R2 leans on it briefly with the back exposed, R3 draws it to the ribs. Player damage is not multiplied; the window is worth using because guard is gone.
 - **Frames to draw**: 3 / 3 / 3; elite 4 / 4 / 3. Shield or shell tip is the far art anchor, not a second invisible hit.
@@ -177,7 +177,7 @@ Blocks an easy approach and teaches attacking from the side. Heavy, Slow; stops 
 #### Braced Shove, elite Heavy Shieldbearer
 
 - **When**: Clear feet, rider in front within 1.30 L and the planned fan. Same cap as Shield Shove; 3.10 s cooldown after recovery.
-- **Tell**: 1.00 s Cone with the full 90-degree fan shown from onset and a pale seam pushing to the outer edge. Sound: deeper version of the plate scrape and low grunt.
+- **Tell**: 1.00 s Cone with the full 90-degree fan shown from onset and a pale seam pushing to the outer edge. Sound: deeper version of the plate rasp and low grunt.
 - **Wind-up**: Shield Shove's wide heels, angled edge and braced chin, then W4 elbow wedges beneath it and the rim glints.
 - **Strike**: 0.14 s, 1.25 L reach and 90-degree stationary Cone, Hit once. Stamp in place, punch the shield forward, lean through, lower corner on S4. No knock on the rider or unmarked lunge.
 - **Recovery**: 0.72 s unguarded, class-table push, no extra damage. Shield hangs, back shows, shield returns to ribs over R1 to R3.
@@ -188,7 +188,7 @@ Blocks an easy approach and teaches attacking from the side. Heavy, Slow; stops 
 #### Giant Shield Shove, inherited giant Heavy Shieldbearer move
 
 - **When**: Only on a rostered Giant Heavy. One of two inherited slots per giant loop in `ENEMIES-bosses.md` §3, rider within 2.50 L in front and a safe route. Boss loop sets rest, not a regular cooldown.
-- **Tell**: 0.90 s Cone, fixed fan with a pale seam advancing from giant shield to rim. Sound: heavy plate or bark scrape and low grunt.
+- **Tell**: 0.90 s Cone, fixed fan with a pale seam advancing from giant shield to rim. Sound: heavy plate or bark rasp and low grunt.
 - **Wind-up**: Shield Shove W1 to W3 at giant size. Ground both heels, tip the shield or bark face, lower the chin.
 - **Strike**: 0.16 s, 2.25 L long, 70-degree stationary Cone at the body's feet, Hit once. Stamp, punch and lean without moving outside the pivot or shoving the rider.
 - **Recovery**: 0.70 s. R1 hangs the shield, R2 briefly exposes the back, R3 collects it. Guard off; no push or root, and damage is not multiplied.
@@ -203,7 +203,7 @@ Forces a decisive sideways dodge. Medium, 1.4x, Walk between attacks. Follow the
 #### Ram, Telegraphed Charger
 
 - **When**: From 1.10 to 3.00 L with a straight passable lane, no turning during the tell. `cooldown_s` 3.80 s. One active through LA5, two thereafter if non-crossing and safe; ask for a single place for an elite sequence.
-- **Tell**: Charge lane FX6-3, 0.90 s; a bright band advances inside a full rectangular fill. Sound: hoof scrape or iron grind, then one snort.
+- **Tell**: Charge lane FX6-3, 0.90 s; a bright band advances inside a full rectangular fill. Sound: hoof rasp or iron grind, then one snort.
 - **Wind-up**: W1 stamps and turns the leading shoulder, antlers, tail or ram head directly along the lane. W2 folds low under that leading shape; rear foot pulls back. W3 holds a taut line, no creeping. Elite W4 adds a small rim glint and deeper bend.
 - **Strike**: 0.55 s, 3.20 L by 0.75 L lane, Heavy. S1 kicks loose ground behind the heels, S2 stretches weight behind the leading edge, S3 drops its rear limbs to brake. Elite S4 staggers the leading arm or horn down. Maintain a straight advance. Move the front of a 0.75 L deep hurtbox along the lane, using the full width and clipping its rear edge at the locked origin. Only this moving front hurts, never the whole rectangle. Stop the body at a wall, pillar or ridge and cut the remaining lane; no extra collision hit.
 - **Recovery**: 0.72 s, class-table push. R1 feet split and skid, R2 head and shoulders hang, R3 regains full height. No increased incoming damage.
@@ -214,7 +214,7 @@ Forces a decisive sideways dodge. Medium, 1.4x, Walk between attacks. Follow the
 #### Turnback Ram, elite Telegraphed Charger
 
 - **When**: Rider at 1.10 to 3.00 L and clear path as Ram. Same wave cap, one place for both legs. On first recovery ending, test again from the real landed feet; skip the return if the rider, terrain or safe route fails. Cooldown 3.80 s after the final recovery.
-- **Tell**: FX6-3 lane, 1.00 s outward, 0.90 s return, each locked separately. First uses scrape or grind and snort; the fresh snort in the return tells the rider it is not just a skid.
+- **Tell**: FX6-3 lane, 1.00 s outward, 0.90 s return, each locked separately. First uses rasp or grind and snort; the fresh snort in the return tells the rider it is not just a skid.
 - **Wind-up**: Reuse Ram's W1 stamp, W2 tuck, W3 taut bulk, W4 edge glint. The turn is in the first recovery, before the next tell; no harmful rotation.
 - **Strike**: First 3.50 L over 0.60 s, second 2.40 L over 0.42 s, each 0.95 L wide, leading hurtbox 0.95 L deep inside the visible lane. S1 drives, S2 extends, S3 brakes, S4 settles. Heavy once per leg; wall ends travel without a second hit.
 - **Recovery**: 0.72 s after each leg, skid, droop, reset. During the first, point toward the rider only after travel is done. Class-table push, no added damage multiplier.
@@ -225,7 +225,7 @@ Forces a decisive sideways dodge. Medium, 1.4x, Walk between attacks. Follow the
 #### Giant Ram, inherited giant Telegraphed Charger move
 
 - **When**: One of two inherited slots per giant loop in `ENEMIES-bosses.md` §3, from 1.65 to 4.50 L with a passable straight path and safe route. Boss loop sets rest, not a regular cooldown.
-- **Tell**: FX6-3 Charge lane, 1.00 s, bright sweep from the lead foot to far rim. Sound: big scrape, then one low snort or growl.
+- **Tell**: FX6-3 Charge lane, 1.00 s, bright sweep from the lead foot to far rim. Sound: big rasp, then one low snort or growl.
 - **Wind-up**: Ram W1 to W3 at giant size: heavy stamp, bend into the lead silhouette, fixed loaded stance.
 - **Strike**: 4.80 L in 0.70 s, 1.90 L wide and leading depth 1.90 L clipped to the lane, Heavy once on overlap during travel. S1 launches in the drive pose, S2 extends during travel, S3 brakes at the endpoint or earlier blocked stop. Solid terrain stops it without an endpoint hit.
 - **Recovery**: 0.90 s for planted skid, head drop and stand. No push or root. No bonus damage during normal recovery; the later giant opening is separately scheduled.
@@ -603,7 +603,7 @@ These are play-review targets, not measured frequencies or per-source RNG. Count
 #### Geometric Formation, LA8 Swarmer, Skirmisher and Charger
 
 - **When**: Marble Acolyte may use the waves' rostered column budget, first a single open file, up to three bodies per file, 0.80 L apart along the grid bearing. Choir Cantor seeks within Single Bolt's `FireBand` a clear ground-axis ray within 0.45 L sideways of the rider. Dawn Lancer looks for a legal grid-axis Ram from 1.10 to 3.00 L and within 0.60 L sideways of its lane centre. Pick the legal axis with least perpendicular distance to the rider, ties by the nearest clockwise bearing. `LandRule.GeometricFormationCap` counts each active file, plus each announced or travelling axis Bolt or Ram, each through the end of its pattern. After the lesson at most two parallel Lancers may advertise with a reachable way out, beside the pair or between the lanes where they stand 2.1 L apart (`EscapeGap`: 2.1 L between two danger marks, 1.63 L between a mark and a solid) (LR471 (9) point 2). No second crossing direction or bypass of base caps/cooldowns.
-- **Tell**: Columns give a neutral broken ivory file bracket for their full visible `arrival_grace_s`; no inside-lane attack. A regular Cantor has no ground mark before release (LR467 (1)); the wind-up is the warning, 0.75 s, with a clean one-note chant. Its 0.75 s Bolt line and moving tip are the mark when an elite, a giant, a boss or a lord uses this move (LR467 (5); LR473). Lancer keeps its 0.90 s FX6-3 sweeping lane and scrape/snort; each lane starts independently at least `StartGap` apart. Architectural gold lines never look like marked enemy danger.
+- **Tell**: Columns give a neutral broken ivory file bracket for their full visible `arrival_grace_s`; no inside-lane attack. A regular Cantor has no ground mark before release (LR467 (1)); the wind-up is the warning, 0.75 s, with a clean one-note chant. Its 0.75 s Bolt line and moving tip are the mark when an elite, a giant, a boss or a lord uses this move (LR467 (5); LR473). Lancer keeps its 0.90 s FX6-3 sweeping lane and rasp/snort; each lane starts independently at least `StartGap` apart. Architectural gold lines never look like marked enemy danger.
 - **Wind-up**: Column entry has three driven keys, leading foot strikes, shoulders square, helmets steady; independent floor shadows. Cantor keeps the three aiming keys, body squared to the floor axis. Lancer keeps stamp, tuck and taut hold. Lock source and bearing separately for each Cantor or Lancer.
 - **Strike**: Column marches at Walk in straight file, individual Graze touch only, no group hit; release each member to its usual chase within 2.00 L of rider, when any member is hit, or when any member's footing is blocked. After release, standard Hook. Cantor releases its usual 0.22 L Hit disk over up to 5.00 L/0.65 s on the locked cardinal ray. The bolt's look in flight is LR474 (8); its settings are in `BALANCE-feel.md`. Lancer keeps Ram travel and its moving leading Heavy hit, never the whole passage at once. Neither tracks after lock.
 - **Recovery**: Column bracket opens then fades as individual motion resumes, with no body pause or bonus damage. Cantor restores firing stance in its normal 0.54 s, Lancer brakes in its normal 0.72 s, same push as the base cards. During its lesson a carrier repositions for a valid preview; once taught, a denied formation may fall back to the fully warned plain parent move if independently legal. A fallback Ram never crosses an already announced or live lane.

@@ -1,8 +1,8 @@
 # Plan
 
-Written by Project Planner on Nov 27, 2026, and added to on Nov 28 and Nov 29, 2026 (Mountain Time). Labels: MEASURED = tested; STATED = Brandon or a source said it; UNKNOWN = not known; PROPOSAL = Project Planner's own, not his.
+Written by Project Planner on Nov 27, 2026, and added to on Nov 28, Nov 29, Nov 30, Dec 1 and Dec 2, 2026 (Mountain Time). Labels: MEASURED = tested; STATED = Brandon or a source said it; UNKNOWN = not known; PROPOSAL = Project Planner's own, not his.
 
-Text in quotation marks is Brandon's own, from his messages of Nov 27, Nov 28 and Nov 29, 2026; each section heading gives the day and time. Nothing else is put in quotation marks. Where his words were dictated and a word came out wrong, the quote is left as he sent it and the reading is given in brackets.
+Text in quotation marks is Brandon's own, from his messages of Nov 27 to Dec 2, 2026; each section heading gives the day and time. Nothing else is put in quotation marks; any other string given word for word stands in code marks. Where the chat stores a message of his with a passage twice, the quote gives the message as read once, and its section says so. Where his words were dictated and a word came out wrong, the quote is left as he sent it and the reading is given in brackets.
 
 ## Name
 
@@ -89,16 +89,19 @@ Update of Nov 28, 2026, about 9:11 PM MT. The table above is left as it stood on
 
 ## The road to the stores
 
-Proposed by Project Planner at about 12:30 PM MT, in an earlier message than the one Brandon answered. He has not confirmed it. Treat it as the working path until he does:
+The store release is stage 2 of this plan, after the showcase (LR513, S1). HIS, Dec 1, 2026, about 10:16 AM MT: "Make sure we include the App Store plan as well. Essentially once the showcase is finished and the video is recorded we're going to pivot and to actually uploading this to the App Store both Google and Apple prefer preferably so we need to know that whole process and it be part of the plan". Stage 2 is written whole in `game-plan/STORES.md`: the road in order, the costs, the waits, what can stop the release and what is UNKNOWN.
+
+The route below was proposed by Project Planner at about 12:30 PM MT, in an earlier message than the one Brandon answered, and is kept by LR513 as a PROPOSAL he can turn, with a measurement on real phones before it is relied on (`game-plan/STORES.md` section 5):
 
 - Build the browser game with web technology, with the game logic kept separate from the drawing.
-- Wrap it for Android from the cloud. MEASURED on Nov 27, 2026: a small browser game was wrapped with Capacitor 8.6.3 and a signed store bundle built on a cloud machine.
+- Wrap it for Android from the cloud. MEASURED on Nov 27, 2026: a small browser game was wrapped with Capacitor 8.6.3 and a signed store bundle built on a cloud machine. That measurement stands as a record. From stage 2 on, the signed builds of both stores are made on Brandon's Mac, where the keys stay, and a cloud machine makes only test builds, each signed with a key that is made for the measurement alone and is used for nothing else (`game-plan/STORES.md` sections 3 and 8; P2C-146 e, P2C-157 a).
 - The iPhone build runs on Brandon's MacBook. MEASURED: the project files generate in the cloud, but the build needs Xcode, which only runs on a Mac.
-- Move to Unity through Claude Code only if tests on real phones show the wrapped game cannot hold up. Phone performance is UNKNOWN until then.
+- Phone performance is UNKNOWN until the measurement on real phones is done, early in the showcase build, and again inside the shell on his own phones before any account is bought (`game-plan/STORES.md` sections 3 and 5; P2C-146 d). If it fails, the answers come in this order: lower the phone's effects and crowd by the measured speed of the device; raise the lowest phones the stores offer the game to; a port to a game engine. The port is a new project in cost and time and is Brandon's decision, with the measurement in hand (LR513, S5).
+- The showcase build already carries the store seams, so that the store build changes nothing inside the game: one doorway for saving that waits for an answer, one doorway for the phone, `extra_try_used` in the run save, one rise routine that takes its source, a lost graphics context that is noticed and survived, and the ledgers of picture memory and of rights. The whole checklist, with how each line is proved, is `game-plan/STORES.md` section 4 (LR513, S6).
 
 Steps that fall to Brandon himself (STATED by Apple's and Google's help pages; sources in the research file): paying Apple's 99 USD per year and Google's one-time 25 USD, verifying his identity, answering the store forms, holding the signing keys and submitting. If his Google account is a new personal one, Google also requires a closed test with 12 testers for 14 days first.
 
-Whether the store release belongs to this project or to a later one is open.
+The store release belongs to this project as its stage 2 (LR513, S1; his words of Dec 1, 2026 above). What is still open is his alone and is listed in `game-plan/STORES.md` section 15: his own name, a registered company, or his own name with no release in the European Economic Area or the United Kingdom; the question to his employer; the sound account; a trademark; whether a lawyer is asked; a Mac; his phones; and which Slack channel approves the film and who approves there.
 
 ## The look
 
@@ -108,6 +111,12 @@ What reviewers hold against the two games' pictures (STATED; sources in the rese
 
 - Vampire Survivors: basic art and maps, and things get hard to read when the screen is crowded.
 - Survivor.io: very small enemies and projectiles that are hard to see.
+
+## Brandon's words of about 12:09 PM MT, Nov 27, 2026
+
+To Project Planner, in Project Planner's chat, with one attached screenshot. He said it about the reference rounds of another project (the RPG weapon pack), not about this one. MEASURED by Project Planner: read in the chat's stored text, and saved on Dec 1, 2026, at 3:46 PM MT, in `research/round7/lead/integrate3/BRANDON-WORDS-NOV27-FILENAMES.md`. `references/REFERENCE-PLAN.md` quotes two parts of it. No reading of Project Planner's goes with it. His message, whole:
+
+- "The confusion here is the file names don't lead with the letter so I don't know which one is which and perplexity has a max length on the file names so I can't tell which one is which is a continuous problem I pad with perplexity could you actually reach out to partner and let him know that this is a constant frustration with me I need to be able to differentiate these files more effectively, and this may mean output them differently like in a list where I can see more of the file name or putting the differentiators upfront? I'm not sure, but anyways here is the screenshot of where I made my decision. I like one, three, and five based on the screenshot above, I'm not sure what each of those actual names are or letter"
 
 ## Brandon's words of about 4:07 PM MT, Nov 27, 2026
 
@@ -653,7 +662,7 @@ What was written: 102 rulings, in `game-plan/LEAD-RULINGS.md`, `Rulings of Nov 3
 
 How it was applied (MEASURED by `research/round7/reports/second_pass_integrator/integrate.py`, run by Project Planner at 3:25 AM MT on commit `90f4974`): 29 checks, 0 FAIL, 9 LIST; 285 edits to plan files by the three drafters' scripts (bodies 29, strips 149, screens 107), each tagged with its ruling; the run report is `research/round7/reports/second_pass_integrator/run_report.md`.
 
-The check of text fit. From Nov 30, 2026 the plan's check is `dk/tests/check_text_real.py` of the compose tool (LR331 (6)): it sets every string in the real typeface and measures it. On the edited plan it exits 0 with no error (MEASURED by the same run; 886 fits). The old `game-plan/model/check_text.py` counts characters; it stays as the record, and its one refusal, `menu.codex.tab_bestiary`, is listed with the reason in the run report. Until the compose tool's next release lands under `research/round7/compose/`, the check stands in the working folder only.
+The check of text fit. From Nov 30, 2026 the plan's check is `dk/tests/check_text_real.py` of the compose tool (LR331 (6)): it sets every string in the real typeface and measures it. On the edited plan it exits 0 with no error (MEASURED by the same run; 886 fits). The old `game-plan/model/check_text.py` counts characters; it stays as the record, and its one refusal, `menu.codex.tab_bestiary`, is listed with the reason in the run report. The text-fit check stands under research/round7/compose/dk/tests/check_text_real.py, in the compose tool's release.
 
 Still being worked at 3:30 AM MT, and so not in these rows:
 
@@ -754,18 +763,359 @@ What was written: 145 rulings, in `game-plan/LEAD-RULINGS.md`, `Rulings of Nov 3
 - LR468 to LR470, the interface kit, second file: the cutter's gaps 1 to 26 (LR468), the picks 1 to 54 (LR469), and the eleven questions of 4:33 AM MT with the proposals 6a to 6e (LR470). A part is passed, shown with a fault or not yet judged, and no screen is called final while it uses a part that is not passed (LR469 (42)).
 - LR472, composed screens: a prompt's title is laid for its key's widest fill, so that a prompt has one size whatever it names (LR472 (1)); and the answers to the compose tool builder's job 4 report, in nine points (LR472 (2)).
 
+How the rulings LR333 to LR477 were written into the plan: fourteen integrators wrote them in, each checked by a second helper, and the edits were assembled on one copy. Four Bestiary entries of `game-plan/ENEMIES-rosters.md` stand as edited and carry no citation, since they are game text and the check measures the whole line: line 520 (`off their sightline`), line 632 (`off their aim line`), line 746 (`as the aim locks`) and line 860 (`their chime-line`). The ruling behind the four is LR467 (1) point 4.
+
 The section Rulings LR231 to LR332 above lists three points as still being worked at 3:30 AM MT. The 124 questions are ruled (LR334 to LR457). Where the rider's hurt area sits (LR324) is closed by LR333. The composing of every screen and state, and the second pass on the Round 6 pictures still at fault, go on.
+
+## Brandon's words of about 8:28 PM MT, Nov 30, 2026
+
+To Project Planner. The message came while a ruling timed 8:27 PM MT was being written, and the reply gave its own time as 8:29 PM MT. His message, whole:
+
+- "Hi, just doing a quick checking in with you. Not sure if we actually spoke today. I noticed you've been hard at work! No rush, and please don't stop working. But I am curious what phase is the project in, and what still left to do before it's finished? Just trying to get an update on where we are in the process. What's been done, what we're working on now, and what's left"
+
+Settled by these words, read as below:
+
+- Nothing new. He asks which phase the project is in, what has been done, what is being worked on and what is still left before it is finished.
+
+Readings (Project Planner's, not his words):
+
+- "please don't stop working" repeats his words of about 12:30 AM MT that day (the section of that time above).
+- The words set no limit.
+
+What Project Planner does with it:
+
+- Answered him at 8:29 PM MT. The opening of the reply as the chat stores it (the rest of the reply was not read again; `research/round7/lead/integrate3/BRANDON-WORDS-NOV30-DEC1.md`): `We are late in planning. Nothing is being built yet: no kit and no build chat, as you said on Nov 27. Status at 8:29 PM MT. Done: the plan files (rules, enemies, bosses, lords, balance, every screen) are in the repo with my rulings through LR332; Reference Rounds 3 to 6 are reviewed; 145 more rulings (LR333 to LR477) are written.`
+
+## Brandon's words of about 8:35 PM MT, Nov 30, 2026
+
+To Project Planner. The message followed the reply of 8:29 PM MT. The time is the one Project Planner's notes of that evening give it; no clock reading of the minute was kept. His message, whole:
+
+- "OK, well just keep working until you're finished and let me know when that is. You're doing great!"
+
+Settled by these words, read as below:
+
+- Project Planner keeps working until the plan is finished, and tells him when that is.
+
+Readings (Project Planner's, not his words):
+
+- The words are read with his words of about 12:30 AM MT, Nov 30 (the section of that time above): decisions that come up are made on Project Planner's best recommendation and shown to him.
+- "finished" is read as the plan with its references and its store plan, ready for his go. It is not the kit and not a build chat, which his words of Nov 27 hold back until he says.
+- The words set no limit.
+
+What Project Planner does with it:
+
+- Answered him. The reply, whole: `Will do. I will keep going and message you when the plan is finished, with the summary and the few questions only you can answer.`
+- Keeps working. The rulings of the section Rulings LR478 to LR517 below stand under these words and under those of about 12:30 AM MT, Nov 30.
+
+## Brandon's words of about 10:13 AM MT, Dec 1, 2026
+
+To Project Planner. The time is the one Project Planner's notes of that morning give it; his next message came at about 10:16 AM MT. His message, whole:
+
+- "Hey, how's it going? Are you still in planning mode?"
+
+Settled by these words, read as below:
+
+- Nothing. It is a question.
+
+Readings (Project Planner's, not his words):
+
+- The words set no limit.
+
+What Project Planner does with it:
+
+- Answered him, between about 10:13 and 10:16 AM MT, that planning was still going on and where the plan stood. The reply was not read again; this is as `research/round7/lead/integrate3/BRANDON-WORDS-NOV30-DEC1.md` records it.
+
+## Brandon's words of about 10:16 AM MT, Dec 1, 2026
+
+To Project Planner. His message, as read once:
+
+- "Make sure we include the App Store plan as well. Essentially once the showcase is finished and the video is recorded we're going to pivot and to actually uploading this to the App Store both Google and Apple prefer preferably so we need to know that whole process and it be part of the plan"
+
+The chat stores this message with a passage twice, run together with no space between. The quotation above gives the message as read once, with no word added, dropped or changed. MEASURED by Project Planner on Dec 1, 2026, at 12:13 PM MT, in the chat's stored text: the doubling is in the stored message. Whether his dictation doubled it or the storing did is UNKNOWN. The stored text is whole in `research/round7/lead/integrate3/BRANDON-STORES-WORDS.md`.
+
+Settled by these words, read as below:
+
+- The App Store plan is part of the plan.
+- Once the showcase is finished and its video is recorded, the work turns to putting the game on the stores, Google's and Apple's.
+- The whole process of that is to be known and written into the plan.
+
+Readings (Project Planner's, not his words):
+
+- "the App Store both Google and Apple" is read as both stores, the App Store and Google Play (LR513, S1).
+- The store release is read as a second stage of this plan, after the showcase. Stage 1 is the showcase, the browser game and its film; stage 2 is the same game on the App Store and on Google Play (LR513, S1).
+- The line of this file that left open whether the store release belongs to this project is settled by these words (LR513, S1; the section The road to the stores above).
+- The words set no limit.
+
+What Project Planner does with it:
+
+- Rules the road from the finished showcase to the App Store and Google Play (LR513), and has stage 2 written whole in `game-plan/STORES.md`.
+- Asked him whether he has paid developer accounts. His message of about 10:21 AM MT, in the next section, answers that.
+
+## Brandon's words of about 10:21 AM MT, Dec 1, 2026
+
+To Project Planner, in answer to Project Planner's question whether he has paid developer accounts. His message, as read once:
+
+- "No, I do not have paid developer account so I'd have to purchase one. What if it makes sense to add an ads if you die to get like an extra try or something a lot of apps do this I hate the idea of having like in that purchases for things cool cosmetics, and various other things but I think the game itself should be free."
+- "I think pretty much all the content we've come up with up to this point should probably be free and included. I think the paid content needs to be Crazy stuff! That we can plan later if we decide to go that route"
+
+The chat stores this message with two passages twice, run together with no space between. The two quotations above give the message as read once, with no word added, dropped or changed. STATED by Project Planner's note of 12:13 PM MT, Dec 1, 2026, in that file: the quote there is the text as the chat stores it. Whether his dictation doubled it or the storing did is UNKNOWN. The stored text is whole in `research/round7/lead/integrate3/BRANDON-STORES-WORDS.md`.
+
+Settled by these words, read as below, with his message of about 10:25 AM MT (the next section), which makes this one plain:
+
+- He has no paid developer account, and would have to buy one.
+- The game itself is free.
+- He asks whether an ad makes sense when the player dies, for an extra try.
+- The content come up with up to this point is free and included; in his words it "should probably be free and included".
+- Paid content is planned later, if that road is taken: "That we can plan later if we decide to go that route".
+
+Readings (Project Planner's, not his words):
+
+- "I hate the idea of having like in that purchases for things cool cosmetics, and various other things" is read with his message of about 10:25 AM MT: nobody has to pay to play, and cosmetic content or packs that can be bought are fine with him (LR513).
+- "all the content we've come up with up to this point" is read as everything planned up to that message. Store version 1.0 is ruled as the whole game, free, with no ad code and no purchases (LR513, S7). Whether these words also say what the first build contains is a reading he is asked to confirm (Open, for Brandon, below).
+- The words name no sum and set no limit.
+
+What Project Planner does with it:
+
+- Answered after his next message came (the next section).
+
+## Brandon's words of about 10:25 AM MT, Dec 1, 2026
+
+To Project Planner. He makes his message of about 10:21 AM MT plain. His message, whole:
+
+- "Sorry if that was a bit confusing. What I was trying to say was I don't want people to have to pay to play the game, but I don't mind putting ads in it to make money and having actual purchasable cosmetic content or packs I was curious on what your thoughts were on that they're still getting a ton of game for free and then ads are completely optional if they die they don't have to watch it."
+
+Settled by these words, read as below:
+
+- Nobody has to pay to play the game.
+- Ads in the game to make money are fine with him, and so is cosmetic content or packs that can be bought.
+- An ad is optional: a player who dies does not have to watch it.
+- He asks what Project Planner thinks of this.
+
+Readings (Project Planner's, not his words):
+
+- The words set no limit.
+
+What Project Planner answered, between about 10:25 and 10:29 AM MT (a PROPOSAL of Project Planner; no clock reading of the reply was kept, P2C-142 (f)), as `research/round7/lead/integrate3/BRANDON-STORES-WORDS.md` holds it:
+
+- `(Between about 10:25 and 10:29 AM MT.) The model is right and is the baseline's own (Vampire Survivors on phones: free, an ad the player chooses on death for one revive a run and one after the run for extra gold; packs sold in the app).`
+- `An ad plays only when the player presses a button for it. The extra try is once a run, and the game is balanced as if it did not exist.`
+- `Everything planned so far stays free. Paid packs are new looks and new content; nothing paid sells gold, strength or a shortcut. Buying any pack turns ads off.`
+- `The showcase and its film carry no ads and no prices. The first store release adds the optional ad. Packs come as a later update, planned when he says, with room left for them now in the Store screen, the save file and the store listings.`
+- `Asked, open: publish under his own name or under a registered company.`
+
+What Project Planner does with it:
+
+- Two sentences of that answer did not stand. `Buying any pack turns ads off.` was withdrawn on his words of about 10:29 AM MT (the next section). `The first store release adds the optional ad.` is changed by LR513, S7: the optional ad comes with version 1.1, and version 1.0 has no ad code. LR513 (S7) says of that change `He is told.`, and it is on the list Open, for Brandon, below. A third point was changed later that day: the answer left room for packs in the Store screen and had them planned when he says. By his words of about 3:58 PM MT (the section of that time below) the pages where packs are bought are planned now, so that they are built and ready. That they are built with the game, and that their door stands on Main and not in the Store, is not in his words: it is a PROPOSAL of Project Planner (LR516).
+
+## Brandon's words of about 10:29 AM MT, Dec 1, 2026
+
+To Project Planner, in answer to Project Planner's proposal that buying a pack turns ads off. His message, as read once:
+
+- "I don't think buying a pack should turn ads off because ads just don't ever randomly happen. They're a choice. It's like when you die. You get the choice to potentially use an item to continue the run if that's planned and I know Survivor io has that or you could watch an ad, there's no reason to turn that off. It's not like ads are constantly in peoples faces."
+- "I'm fine with building some of the packs once we're a little bit further into development and the game is looking good. I'm fine with building some of the packs once we're a little bit further into development how about after V one is finished and the showcase video has been approved in the Slack channel. We could then idea and brainstorm the cosmetic packs and potentially other cool things to add."
+
+The chat stores this message with a passage twice, run together with no space between. The two quotations above give the message as read once, with no word added, dropped or changed. STATED by Project Planner's note of 12:13 PM MT, Dec 1, 2026, in that file: the quote there is the text as the chat stores it. Whether his dictation doubled it or the storing did is UNKNOWN. The stored text is whole in `research/round7/lead/integrate3/BRANDON-STORES-WORDS.md`.
+
+Settled by these words, read as below:
+
+- Buying a pack does not turn ads off. An ad never plays by itself: it is a choice the player makes, and there is no reason to turn that off.
+- At death the player gets the choice to use an item to continue the run, "if that's planned", or to watch an ad.
+- Packs are thought up after V one is finished and the showcase video has been approved in the Slack channel. Then, in his words, "idea and brainstorm the cosmetic packs and potentially other cool things to add".
+
+Readings (Project Planner's, not his words):
+
+- "V one" is read as version 1, the showcase: the browser game and its film (LR513, S1).
+- "an item to continue the run" is read as the Revive, which is planned. MEASURED in the plan by Project Planner: the Revive is a single purchase in Upgrades, bought once with gold and kept, one revive in every run (LR6, LR21, LR87). So the death prompt offers the Revive if it is unspent that run, the ad, or to fall.
+- "I know Survivor io has that" is his own statement. What Survivor.io shows is STATED by players' pages only and was not seen in the game (LR513, S10).
+- "the Slack channel" is not named. Which channel he means, and who approves there, is UNKNOWN and is asked (`game-plan/STORES.md` section 15).
+- Nothing about a pack's content is planned before that (LR513, S2).
+- The words set no limit.
+
+What Project Planner does with it:
+
+- Withdraws its proposal `Buying any pack turns ads off.`
+- Rules the stores on these four messages (LR513). Everything in LR513 and in `game-plan/STORES.md` beyond his words is a PROPOSAL of Project Planner and his to change. Among it: version 1.0 is the whole game, free, with no ad code and no purchases, and the extra try by an ad comes with version 1.1 (LR513, S7).
+- Still open, asked between about 10:25 and 10:29 AM MT and not answered: whether he publishes under his own name or under a registered company.
+
+## Brandon's words of about 3:46 PM MT, Dec 1, 2026
+
+To Project Planner. His message, whole:
+
+- "Hey, just checking in with you, how much is left of the build plan? You've been working for a couple days just trying to get a ETA on what's done and what still left to do? No rush and please don't stop working or change your plans or anything just trying to get an idea of where you're at."
+
+Settled by these words, read as below:
+
+- Nothing new. He asks how much of the build plan is left, what is done and what is still left to do.
+
+Readings (Project Planner's, not his words):
+
+- "No rush and please don't stop working or change your plans or anything" is read with his words of about 8:28 PM MT, Nov 30 (the section of that time above): the work goes on as it was planned.
+- "a ETA" asks for an estimate and sets no date. The words set no limit.
+
+What Project Planner does with it:
+
+- Answered him at 3:48 PM MT (clock read). What the reply held, as `research/round7/lead/integrate3/BRANDON-WORDS-DEC1-PACK-PAGES.md` records it: `what is done, what runs, what is left, and an estimate of late tonight to tomorrow morning MT, labelled UNKNOWN to the hour.` The estimate is Project Planner's own and is not a limit of his.
+
+## Brandon's words of about 3:58 PM MT, Dec 1, 2026
+
+To Project Planner, in answer to the reply of 3:48 PM MT. His message, whole:
+
+- "All right sounds good to me. Seems like you're on top of it. Let's go ahead and plan to add in those purchasable pages where users can actually buy packs so they're already built and ready again. We won't be including that in the showcase, but as soon as the showcase is approved, we need those there so we can start creating and adding that content"
+
+Settled by these words, read as below:
+
+- The pages where packs are bought are planned now, so that they are built and ready.
+- They are not in the showcase.
+- They are needed as soon as the showcase is approved, so that content can be made and added.
+
+Readings (Project Planner's, not his words):
+
+- "those purchasable pages where users can actually buy packs" is read as the pages of the game on which a pack is shown and bought (LR516).
+- "already built and ready" is read so: the pages, their words and every state of a purchase exist in the code and are shown in a proof build, and adding a pack later changes no page (LR516).
+- "We won't be including that in the showcase" is read so: in the showcase build the pages are switched off, and no door to them is drawn (LR516).
+- What a pack holds, its name, its picture and its price still wait for the brainstorm of his words of about 10:29 AM MT (the section of that time above).
+- The words set no limit: they state no time limit, no budget and no count.
+
+What Project Planner does with it:
+
+- Answered him at about 4:00 PM MT (STATED by Project Planner; the reply is not in `research/round7/lead/integrate3/BRANDON-WORDS-DEC1-PACK-PAGES.md` and was not read again for this section). The last sentence of the reply, STATED by Project Planner from the record of the chat: `the final message will say whether the pack pages came with it or follow shortly after.`
+- Rules the pack pages on these words (LR516) and has them laid out on the four shapes (LR517). The plan of the pages is `game-plan/PACKS.md`. Everything in LR516, in LR517 and in that file beyond his words is a PROPOSAL of Project Planner and his to change. Among it: the pages are built with the game and are switched off in the showcase build and in every store version before the first pack; they are switched on in the store version that carries the first pack; and version 1.0 takes no money (LR513, S7, which stands).
+- LR516 changes point 7 of S2 of LR513, which had what the stores ask on the day he starts charging written so that it is known, `not so that it is built`: the pages and the machinery of a purchase are planned now and built with the game.
+- He sees the pictures of the pages before the pages are built (LR516).
+
+## Brandon's words of 1:28 AM MT, Dec 2, 2026
+
+To Project Planner. The time is the message's own (STATED by `research/round7/lead/integrate3/BRANDON-WORDS-DEC2-PROMPTED.md`). His message, whole:
+
+- "I prompted him. You should be good now."
+
+Settled by these words, read as below:
+
+- He gave the reference chat the word it waited for, and told Project Planner so.
+
+Readings (Project Planner's, not his words):
+
+- "I prompted him" is read as said of the reference chat, the chat that paints the reference pictures and the kit pieces. That chat had stopped and waited for a word of his, and its Mail 34 to Project Planner said so (STATED by the words file).
+- The words set no limit.
+
+What Project Planner does with it:
+
+- Answered him in one line at 1:28 AM MT, as Project Planner's note of that minute has it (`research/round7/lead/mail/p193/NOTES.md`): the reference chat can go on, Project Planner takes its held notes when it sends them, and round 3 of the drawing goes on. The reply's own words were not kept in a file (STATED by the words file).
+
+## Brandon's words of 2:36 AM MT, Dec 2, 2026
+
+To Project Planner. His message, whole, with his spelling as `research/round7/lead/integrate3/BRANDON-WORDS-DEC2-FINISH.md` has it:
+
+- "Hey has the build started? You have been planning for a longggg time. Finish. Don’t rush in my account, but I’m hoping to build can actually start tomorrow?"
+
+Settled by these words, read as below:
+
+- He asks whether the build has started.
+- He says that Project Planner has been planning for a long time.
+- Planning is to be finished.
+- It is not to be rushed on his account.
+- He hopes the build can start tomorrow.
+
+Readings (Project Planner's, not his words):
+
+- "Finish." is read as said of the planning.
+- "Don’t rush in my account" is read as: do not rush on his account.
+- "hoping to build can actually start tomorrow?" is read as: he hopes that the build can start tomorrow. It is a hope. It is not a limit, a deadline or a clock of his, and nothing in the plan writes it as one.
+- "tomorrow" is read as Thursday, Dec 3, 2026. The message came at 2:36 AM MT on Wednesday, Dec 2, so he may have meant Wednesday. The reply names both: `A build start tomorrow, Thursday Dec 3, is realistic, and this evening is possible if the afternoon holds.`
+- The words set no limit: they state no time limit, no round limit and no budget.
+
+What Project Planner answered at 2:38 AM MT (as sent, STATED by the words file; these are lines of the reply, each whole):
+
+- `No. The build has not started and there is no build chat yet. On Nov 27 you told me to hold the kit and the build chat until you say, so nothing has been handed off.`
+- `You are right that planning has run long. I am closing it:`
+- `Where it stands (MEASURED): every screen has been drawn a third time at four screen shapes and three text sizes, 3,841 pictures. All twenty screen writers have reported on theirs (STATED by them: every picture opened), and I am ruling on what they found.`
+- `What is left: one more drawing round, which I am making the last. Anything still open after it goes into the plan as a known item for the build chat, not into another round. Then the plan is assembled, checked and pushed, with the App Store part and the pack pages.`
+- `When: my estimate is this afternoon, Wednesday Dec 2, Mountain Time. UNKNOWN to the hour, and my earlier estimates ran long. You get the final message the moment it is pushed.`
+- `A build start tomorrow, Thursday Dec 3, is realistic, and this evening is possible if the afternoon holds. After the plan lands I still have to write the kit, send it to Partner for the house rules check, and show you the opening prompt in full.`
+- `What I need from you for that, whenever you want to give it: your go on the kit, the quality clock (12, 24 or 36 hours), the review stops, and the ElevenLabs budget or none. If you give the go now, I write the kit while the plan finishes so both land together.`
+
+The estimate in that reply (`this afternoon, Wednesday Dec 2, Mountain Time. UNKNOWN to the hour`) is Project Planner's own and is not a limit of his.
+
+What Project Planner does with it (each a PROPOSAL of Project Planner):
+
+- The fourth drawing of the screens is the last. There is no fifth.
+- What a writer still sees after the fourth drawing goes into the plan as a known item for the build chat, by screen, with its cure in words.
+- The library's stamp 24, the compose tool's release 6 and the text tools' pair for round 4 close on a clock of Project Planner's own, not his. What is not in by then is a known item.
+- No kit was written and no build chat was started at that time. His words of about 6:13 PM MT, Nov 27, 2026 (the section of that time above) held both until he said so; he said so at 10:48 AM MT, Dec 2, 2026 (the next section).
+- What the reply named as needed for the kit, whenever he gives it: his go on the kit, the quality clock (12, 24 or 36 hours), the review stops, and the ElevenLabs budget or none. He answered at 10:48 AM and 10:49 AM MT, Dec 2, 2026 (the section of that time): the quality clock is 36 hours, his go on the kit is given, and there will be an ElevenLabs budget. The number of that budget he had not stated when this record was closed, at 11:57 AM MT, Dec 2, 2026, and on the review stops, of which three were proposed to him in the reply, he had not answered.
+
+## Brandon's words of 10:48 AM and 10:49 AM MT, Dec 2, 2026
+
+To Project Planner. His two messages, whole, with his spelling as `research/round7/lead/integrate3/BRANDON-WORDS-DEC2-CLOCK-KIT-SOUND.md` has it:
+
+- "We can go for 36 hours on the quality clock. And yes, I've given you my go on the kid days ago and starting this afternoon sounds fine"
+- "Yes, there will be an 11 labs budget on this that needs to be detailed in the plan the UI interactions, the actual sound of the game and various other things need to be accounted for enemies, attacks, affects, I mean really pretty much everything that a typical high-quality mobile game would have in it sound wise needs to be accounted for ours as well sorry I didn't make that clear. You need to analyze everything that we have here in the plan and put together a list of all the different sounds that will make and what those sound should sound like and propose a budget."
+
+The first came at 10:48 AM MT and the second at 10:49 AM MT (the chat's own stamps). They answer the four things that the reply of 2:38 AM MT named (the section before this one).
+
+Settled by these words, read as below:
+
+- The quality clock is 36 hours.
+- His go on the kit is given.
+- A start of the build that afternoon is fine with him.
+- There will be an ElevenLabs budget for this project, and it is detailed in the plan.
+- The sound of the game is accounted for in full: the interface's interactions, the sound of the game itself, enemies, attacks and effects, everything a typical high-quality mobile game has in sound.
+- Project Planner analyses everything in the plan, lists every sound the game makes and what each should sound like, and proposes a budget.
+
+Readings (Project Planner's, not his words):
+
+- "kid" is read as kit, "11 labs" as ElevenLabs, "affects" as effects, and "that will make" as that the game will make. Both messages were dictated.
+- "I've given you my go on the kid days ago": which earlier words he means is UNKNOWN to Project Planner, whose record held his words of about 6:13 PM MT, Nov 27, 2026, as holding the kit until he said so. Nothing rests on it: these words are themselves the go, and the kit is written from 10:48 AM MT, Dec 2, 2026.
+- "36 hours" is the quality clock of the kit. It is the first limit he has stated for this project.
+- "starting this afternoon sounds fine" is read as his agreement that the build may start that afternoon. It is not a deadline and not a limit of his.
+- "propose a budget" is read as: the number is his to state after he has read the list and the proposal. These words state no number. Until he states one, no ElevenLabs credit is spent, not even for a test (house rule 17 of the studio's rules).
+- Neither message speaks of the review stops. They stay his to name.
+
+What Project Planner answered a few minutes later, in substance (the reply itself is in the chat and is not copied here): the 36 hours and the go on the kit are recorded; the sound list is made again from the whole plan, with a proposed budget; no credit is spent until he states the number; and three review stops are proposed to him, to accept or to change.
+
+What Project Planner does with it (each a PROPOSAL of Project Planner):
+
+- The sound list and the proposed budget are `game-plan/SOUND.md`. It is made from the whole plan: nine readers each read one part of the plan and listed every moment a player would expect to hear; a researcher read ElevenLabs' own pages and what the competitors and the craft do; a writer made the one list, the map from the plan to the list, and the budget by script; helpers who did not write it check it before it is laid in the plan. It takes the place of the list of Nov 27 (`research/round2/sound_asset_list.md`, D56), which stays as the older record.
+- Review stops, proposed to him in the same reply: three stops at which he plays the game in the browser. The first playable run, on stand-in art. The first finished land, with its art, effects and sound. The whole game, before the showcase film is recorded. The build keeps working at the first two; only the film waits at the third. He had not answered when this record was closed.
+- The kit is written from the kit template of the studio's rules, with his words and their dates in its slots: the quality clock of 36 hours; the final resolution, asked before the final render (house rule 8); the ElevenLabs budget as he states it; the review stops as he names them.
+- The build chat is started when he says so, after he has been shown the opening prompt in full.
+
+## Rulings LR478 to LR517, Nov 30, 2026, 5:33 PM MT, to Dec 2, 2026
+
+Two of these rulings rest on words of Brandon's: LR513, on his four messages of Dec 1, 2026, of about 10:16, 10:21, 10:25 and 10:29 AM MT (the stores and money), and LR516, on his message of about 3:58 PM MT that day (the pack pages), each given in its own section above. What LR513 and LR516 hold beyond those words is a PROPOSAL of Project Planner. Every other row is a PROPOSAL of Project Planner, and all of them stand under his words of about 12:30 AM MT and of about 8:35 PM MT, Nov 30 (the sections of those times above).
+
+What he has seen: on Dec 1, 2026, between about 10:13 and 10:29 AM MT, he was answered on where the plan stood and on the outline of the road to the stores, and he was answered again on where the plan stood at 3:48 PM MT and at about 4:00 PM MT, Dec 1, and at 2:38 AM MT, Dec 2. He has seen none of the rows and chose none, and each is his to change. None is a limit of his. Project Planner sends him the composed screens as pictures with the final message; that is not done yet. One row changes what he was told that morning: the optional ad comes with version 1.1 and not with the first store release (LR513, S7).
+
+What was written: 40 rulings, in `game-plan/LEAD-RULINGS.md`. They stand under `Rulings of Nov 30, 2026, 5:33 PM MT, to Dec 2, 2026: the composed screens, the kit painted again, the words, the stores, the window rule and the pack pages`, in nine groups; the ninth, LR516 and LR517, followed his message of about 3:58 PM MT, Dec 1. A row whose line is over 12,000 characters is written whole as a file, `game-plan/rulings/LR<n>.md`, and the table keeps a summary that ends with the pointer (LR514).
+
+- LR478 to LR486: nine rulings made while the first screens were composed: a text line with no state to be shown in (LR478), where a frame of the kit is sliced (LR479), buttons on riveted plates (LR480), what a frame holds (LR481), the panel's inset and the focus ring (LR482), a full bar (LR483), five points of the layout library (LR484), a tool's cap and one plan of the Level up hand (LR485), the body under a header (LR486).
+- LR487 and LR488: the look, a composed screen is built to its painted reference: the standard, the type, the sizes for each shape, the shared parts; and its numbers against the measurers' summaries.
+- LR489: the answers that several screens share (the notice plate, the padlock on a tile, a foot bar's height, a prompt too tall for its shape, a button's word across the Text sizes, a row of chips that scrolls sideways).
+- LR490: the seventeen small rulings N1 to N17, as LR490 (1) to (17).
+- LR491: the kit painted again: the order, the landings and the pieces.
+- LR492 to LR510: one row for each screen or group of screens, written by the helper that composed it: HUD (LR492), Level up (LR493), Chest (LR494), Evolve (LR495), Boss (LR496), Lessons (LR497), Pause (LR498), Results (LR499), Title and Main (LR500), World map (LR501), Land view (LR502), Loadout (LR503), Stable (LR504), Upgrades (LR505), Store (LR506), Codex (LR507), Settings (LR508), Saves (LR509), Ending (LR510).
+- LR511: the compose tool's releases and the library's stamps. LR512: the words: keys, longest values, capitals, the glue of a line's last two words.
+- LR513: the stores, the road from the finished showcase to the App Store and Google Play. LR514: long rows stand as files. LR515: the window rule, which layout a window gets and at what scale.
+- LR516: the pack pages, built with the game and switched off in the showcase. LR517: the pack pages' layouts, a pack's picture and the sample packs, written by the helper that composed them.
+
+The last rows to come were LR516, with P2C-184 at 4:54 PM MT, and LR517, with P2C-185 at 4:57 PM MT, Dec 1, 2026. The rulings after them, P2C-186 to P2C-194, of Dec 1 and Dec 2, 2026, bring no new row number: each is written into the rows it names, and `research/round7/lead/integrate3/P2C-MAP.tsv` says which. One ruling before them, P2C-182 of 4:32 PM MT, Dec 1, is written into LR470, a row of the section before. P2C-194, the last, was laid at 9:36 AM MT and again, with one figure mended, at 9:55 AM MT, Dec 2, 2026.
+
+How the screens were drawn (MEASURED by Project Planner unless marked): every moment of every composed screen was drawn on the four shapes at the three Text sizes by four render helpers on other machines, four times, in rounds 1 to 4, from the evening of Dec 1 to the morning of Dec 2, 2026. The third drawing was 3,841 pictures of 49 modules: `research/round7/lead/farm/r3/SNAPSHOT.txt` gives the count expected, 3,841 layouts (1,272 at 100%, 1,282 at 125% and 1,287 at 150%), and `research/round7/lead/farm/r3/RECEIVED.tsv` gives what came, 3,841 layouts, 11,523 files written and 0 held back. Every picture was opened by the writer of its screen (STATED by the twenty writers in their mails of 2:14 to 2:33 AM MT, Dec 2). The fourth and last drawing was 3,913 pictures of 49 modules, from the snapshot of 5:48:58 AM MT, Dec 2: `research/round7/lead/farm/r4/SNAPSHOT.txt` gives the count expected, 3,913 layouts (1,296 at 100%, 1,306 at 125% and 1,311 at 150%), and `research/round7/lead/farm/r4/RECEIVED.tsv` gives what came, 3,913 layouts, 11,739 files written and 0 held back. The writer of each screen read its pictures and named what he still saw as a fault (STATED by the twenty writers in their mails headed `round 4 read`, nineteen in by 7:18 AM MT and the Title writer's of 7:52 AM MT, Dec 2; P2C-194 (a) (19) and (p) (15)). What the fourth drawing still showed as a fault stands as a known item with its cure in words, 138 in all: by screen under the head `## Known items` of each screen's `research/round7/compose/look/<screen>/RULES.md`, and together in `research/round7/compose/KNOWN-ITEMS.md`, beside `STAND-INS.md` (the rule is P2C-194 (ab)). That the fourth drawing is the last is Project Planner's own decision and not his (the section of 2:36 AM MT, Dec 2, above).
+
+How the rulings LR478 to LR515 were written into the plan (STATED by Project Planner's closing file, `research/round7/lead/integrate3/ENDGAME.md`, by LR514 and by the assembler's report, `research/round7/reports/plan_assembler/REPORT-2.md`): the nineteen helpers that composed the screens each wrote the row of their own screens (LR492 to LR510) and the edits that row brings to the plan files. Five rows writers wrote LR478 to LR491, LR511 to LR513 and LR515. `game-plan/STORES.md` and the store edits were written by the store plan writer and read by a checker who opens every link. The assembler wrote LR514 and laid everything on one copy: the rows, the notes on older rows, the cures of the seven checkers who read the rows, and every list of edits. In all 396 edits were laid. LR516 and LR517 came after that (STATED by Project Planner's rulings of 4:54 PM and 4:57 PM MT, Dec 1, 2026, `research/round7/lead/integrate3/rulings_out/P2C-184.md` and `P2C-185.md`): LR516 is written by the writer of the run's rows and LR517 by the helper that lays the pack pages out, and `game-plan/PACKS.md` is written from the ruling by the store plan writer and read by the checker.
+
+The composed screens are in `research/round7/compose/`, 3,913 layouts in all. Each screen section of `game-plan/SCREENS-run.md` and `game-plan/SCREENS-menus.md` says that the composed layouts govern arrangement. What on them is still a stand-in, and what ends it, is one list: `research/round7/compose/STAND-INS.md`.
 
 ## Open, for Brandon
 
-Brought up to date on Nov 30, 2026, at 6:04 PM MT, after his messages of about 10:10 AM, 10:24 AM and 2:15 PM MT that day and rulings LR333 to LR477 (the sections above). Before that it was brought up to date on Nov 30, 2026, at 3:30 AM MT, after rulings LR231 to LR332. Before that it was brought up to date earlier that night, after the reference chat's report on Round 6, rulings LR222 to LR230 and his words of about 12:30 AM MT, and before that it was brought up to date on Nov 29, 2026, after his four messages of that day and after rulings LR95 to LR221 were written, and at about 9:11 PM MT, Nov 28, 2026, after the game plan was written. The same list, with all of Project Planner's working picks, is `game-plan/GAME-PLAN-systems.md`, section 14.
+Brought up to date on Dec 2, 2026, at 11:57 AM MT, after his messages of about 8:28 PM and 8:35 PM MT, Nov 30, of about 10:13, 10:16, 10:21, 10:25 and 10:29 AM and 3:46 PM and 3:58 PM MT, Dec 1, and of 1:28 AM, 2:36 AM, 10:48 AM and 10:49 AM MT, Dec 2, and rulings LR478 to LR517 (the sections above). Before that it was brought up to date on Nov 30, 2026, at 6:04 PM MT, after his messages of about 10:10 AM, 10:24 AM and 2:15 PM MT that day and rulings LR333 to LR477 (the sections above). Before that it was brought up to date on Nov 30, 2026, at 3:30 AM MT, after rulings LR231 to LR332. Before that it was brought up to date earlier that night, after the reference chat's report on Round 6, rulings LR222 to LR230 and his words of about 12:30 AM MT, and before that it was brought up to date on Nov 29, 2026, after his four messages of that day and after rulings LR95 to LR221 were written, and at about 9:11 PM MT, Nov 28, 2026, after the game plan was written. The same list, with all of Project Planner's working picks, is `game-plan/GAME-PLAN-systems.md`, section 14.
 
 What only he can decide. Under his words of about 12:30 AM MT, Nov 30, a point on this list that the reference work needs is decided by Project Planner on its best recommendation, written as a ruling and shown to him; the line then says so. It stays his to change:
 
 - Round 6, once he has seen it. Every detail of it is Project Planner's (LR95 to LR221) and his to change.
 - The ground view: flat or tilted. The plan's numbers and both mark tools are flat to the screen, and so are Vampire Survivors and Survivor.io (MEASURED on store screenshots, Nov 30, 2026; LR230). The land paintings LA1 to LA8 and the first run screens show the paving tilted, and of those screens he said at about 12:50 PM MT, Nov 28: "The first views look really good". The working rule of Project Planner is flat (LR230). He has never been shown the two side by side: the reference chat makes one pair, the same moment of a run flat and tilted. Project Planner decides with the pair open (his words of about 12:30 AM MT, Nov 30), and he is shown the pair.
 - The White Hart's picture: the first take `MO15-1` or the second take `MO16-1`. Both meet the six mutation places as now worded, and the second take's outline score is a tie with its line (LR225). Decided by Project Planner with both open, under his words of about 12:30 AM MT, Nov 30: the first take, `MO15-1`, is the working picture (LR233). He is shown both, and it is his to change.
-- The typeface. The lettering on the painted kit `UI17-1` was made by the picture generator; the game needs real font files. A helper measured the painted lettering and set four pairs of open-licence faces beside it (`research/round7/reports/typeface_judge/notes.md`). PROPOSAL of Project Planner: Vollkorn Bold for headings, buttons and numbers, with Noto Sans for small text; runner-up Noto Serif Bold with Noto Sans. He has not seen the boards. Decided by Project Planner as a working pick, under his words of about 12:30 AM MT, Nov 30: Vollkorn with Noto Sans (LR232). The boards go to him, and it is his to change.
+- The typeface. The lettering on the painted kit `UI17-1` was made by the picture generator; the game needs real font files. A helper measured the painted lettering and set four pairs of open-licence faces beside it (`research/round7/reports/typeface_judge/notes.md`). PROPOSAL of Project Planner: Vollkorn Bold for headings, buttons and numbers, with Noto Sans for small text; runner-up Noto Serif Bold with Noto Sans. He has not seen the boards. Decided by Project Planner as a working pick, under his words of about 12:30 AM MT, Nov 30: Vollkorn with Noto Sans (LR232). Changed since by LR487, point 6: every word is Vollkorn, Bold or Medium by its use, and Noto Sans stays only for a character Vollkorn lacks. The typeface is still his to choose. The boards go to him, and it is his to change.
 - The working names: the two new lands, their lords, enemies and bosses, and the eighteen mutation stages. They are Project Planner's and his to change. Eight of them changed on Nov 29 (LR110; the list is under What the sentence approved, above). The mutation names stay as their keys have them until he confirms them; a name is text by code (LR443).
 - The moving preview of the chest opening and the evolution. Asked at about 2:30 PM MT, Nov 28, together with the danger marks; not answered. The moving preview of attacks is in the next list.
 - Whether the repo on GitHub is renamed, and to what. It is Top-Down-Rouge-Like-Game. Asked in Project Planner's reply to his messages of about 4:05 PM MT, Nov 28; not answered. PROPOSAL of Project Planner's (`research/round6/ROUND5-DECISIONS.md`, under Still open from before): rename it to `Dusk-Knight`. That file lists it apart from the nine, as needing his word, so it still waits for his word.
@@ -775,14 +1125,21 @@ What only he can decide. Under his words of about 12:30 AM MT, Nov 30, a point o
 - Whether there is a fifth starting weapon. It is not a spell (his words of about 7:20 PM MT, Nov 27). PROPOSAL of Project Planner's (`research/round6/ROUND5-DECISIONS.md`, under Still open from before): the four named starters stay through the first play review.
 - Whether the knight is the only playable character.
 - Whether the game has shrines the rider can use. The plan has shrines only as scenery (the moss shrine of the Blackwood Weald, sheet `PR2`; the medium solid props of `game-plan/BALANCE-feel.md`). No line says what a shrine does, so the word was struck from the guide arrows, which point to chests and elites (LR247 (4), with the pointer on LR83). Not asked before.
-- Things decided for him on Nov 30 that wait for his look (each a PROPOSAL of Project Planner's, LR231 to LR332): one coded outline pair on every body and the rider (LR323); the bodies sent back or made by code (LR248 to LR267); the selected tab painted without rivets and the Codex's three tabs at 13 pt (LR332); the Store's tabs as a block of always-visible tabs on the upright phone (LR244, LR332).
+- Things decided for him on Nov 30 that wait for his look (each a PROPOSAL of Project Planner's, LR231 to LR332): one coded outline pair on every body and the rider (LR323); the bodies sent back or made by code (LR248 to LR267); the selected tab painted without rivets and the Codex's three tabs at 13 pt (LR332), both changed since: the selected tab keeps its rivets, as the Codex paints it (LR491 (18)(a)), and the upright Codex's three tabs stand in one row at 15 pt, as wide as their words ask (LR487, correction 9); the Store's tabs as a block of always-visible tabs on the upright phone (LR244, LR332).
 - Things decided for him on Nov 30 that wait for his look (each a PROPOSAL of Project Planner's, LR333 to LR477): where a danger mark is painted, each mark as its card shape grown by `mark_paint_outset_L` = 0.47 L (LR333); marks that overlap each painted whole, the one that lands soonest on top (LR464 (4)); the Bolt's track shown whole from the first frame of the tell, its lit stretch with a dark surround and the stretch not yet lit drawn faint, at `bolt_track_ghost_strength` 0.50 and on LA5 0.65 (LR464 (1), (7) and (9)); a way out 2.1 L wide between two damage cards (LR458), and the cards changed for it, M4 Bolt Wall and W4 Muster Line in shape and nine others in a number (LR471); the two calls his words of about 2:15 PM MT, Nov 30 left open, that the hound's pounce (Cut-in) gets no mark and that the shots of elites and bosses keep their lines, told to him in the reply sent just before 2:19 PM MT, Nov 30, and not answered when the section of about 2:15 PM MT above was written, at 5:38 PM MT (LR467 (4)); on FALLEN, the field frozen under a crimson-dark vignette at the screen's edges only (LR369); the knight marker on the World Map, drawn as the crimson rider of `UI12-2` (LR412); and the answers to the 124 questions about what a screen shows, as a whole (LR334 to LR457). Three pictures made for his look are in `research/round7/lead/g23/for_brandon/`: `brandon_honest_paint.jpg` (where the rider is hurt), `brandon_overlap_paint.jpg` (when attacks overlap) and `brandon_bolt_line.jpg` (the Bolt's line). He has not been sent them yet; they go to him with the summary.
+- Things decided for him on Nov 30 and Dec 1 that wait for his look (each a PROPOSAL of Project Planner, LR478 to LR517): the buttons on iron and gold plates keep four rivets each (LR480, LR491 (19)(a)); the word on a command plate and on a tab stands in capitals, which changes `COLLECT`, `CONTINUE`, `NOT NOW`, `BANISH`, `CANCEL`, `RISE AGAIN` and `FALL` on the run's prompts, the Pause prompts' buttons, `VIEW VICTORY` and the buttons of Settings against the paintings he has seen (LR512 (4)); on a reveal, Skip stands only while something plays, and at rest only `CONTINUE` stands (LR495 (3)(a)); on the Level up, no helper lines under the tools on the two phones, where the other way is captions under the tools on every hand, with the strip giving way on every hand that is not light (LR493 (11)); on the Level up, one choice open at a time on both phones at Text size 125% and 150% and on the iPad at 150%, a new rule of play (LR493 (2) and (11)); the chest's list of five on the phones, a new form that was never painted, which he sees composed (LR494 (5)); the window rule, which says which of the four layouts a real window gets and at what scale, and what it cuts: no fifth layout for near-square windows and none for an upright tablet (LR515, points (a) to (l)); and from the stores, each named in `game-plan/STORES.md` section 15 under Decisions made for him that he can turn (LR513): the optional ad comes with version 1.1 and not with the first store release, which changes what he was told on Dec 1, 2026, between about 10:25 and 10:29 AM MT (LR513, S7); no build with an ad goes to Google Play before Google's answer on an ad alone is in the record and he has read it; no contact with the ad network before the player's first press, and ads are not personalised; no ad for gold; English, and the United States and Canada first; both store builds are signed on his Mac, where the keys stay; the shell is measured on his own phones before any account is bought, from a signed test build put on by adb; a phone's store pictures are upright and a tablet's sideways; and the three pages stand on GitHub Pages first, with Cloudflare Pages as the other way; and from the pack pages (LR516): version 1.0 has no purchases, and the pack pages are switched on with the store version that carries the first pack (LR513, S7); nothing inside the game makes a new pack known, and nothing about packs opens unasked: no notice at launch, no offer after a run and no prompt inside a run; the plugin that carries a purchase is chosen by a proof in stage 2, first the one that talks to the two stores directly, with RevenueCat's as the stand-in; the list of packs shows the newest first, where Vampire Survivors lists its oldest on top (P2C-185 (d); LR516, LR517); and a run in flight keeps what it began with: a thing granted or taken away shows in the menus at once and in a run from the next one (P2C-189 (c); LR516); and, ruled on the afternoon and evening of Dec 1: Main with four doors stands on the two phones in one row of four, each door's icon over its word, where the other way is two rows of two (P2C-189 (a), P2C-191; LR500); a slot that holds a final form shows the final form's own icon, no rank pips and a gold rim (Take B), not the one mark of another colour (Take A), and he is shown both takes and the base (P2C-179 (a), (b); LR492, LR493, LR498, LR491); the javelin's head stands as version 2, and he is shown the board of the three versions (P2C-182 (a), (e); LR470, LR491); and the emblem of Unscathed, `icon.achievement.unscathed`, keeps its red heart on a steel shield (P2C-181 (h); LR491).
+- Kit pieces that wait for his look (LR491): `card.frame.evolved`, where `frame_t5` is the shown take with its fault on its row, the step at the joins, and `frame_t6` is a take that nothing draws; `plinth.turning_t3`, the star look, a take that nothing draws while `plinth/turning_t1` stays the drawn piece; `toggle.track.off`, a piece made with no reference picture of its own; `icon.crown`, a plain crown for a locked seal, a new mark that no clean picture paints, which he sees on the composed Land view; the bought frames 3 to 5, where a frame on which a reader still names studs lands with the reading on its row and goes to him with the composed screens; the two takes and the base of a final form in a slot (`references/drafts/round-7/kit/looks/final-forms-in-a-slot/`), where the gold rim is the working pick, and with them whether the gold of that rim stands too near the gold of READY (P2C-179 (a), (d)); and the door's icon `icon.packs`, three takes, where the working pick is Take C, the fan of cards, and the composed Main keeps its sealed letter until he has seen the three (P2C-185 (e), P2C-192 (i); LR500). The reference chat's own count of the kit stands in `references/kit/parts/kit_parts_status.tsv`, and it is a count and not an approval: 258 rows, 42 passed, 48 shown with a fault and 168 not judged (MEASURED by Project Planner at commit 8514252f, Dec 2, 2026; the parts data calls itself revision 20). The fourth drawing used 208 kit pictures, each byte for byte as commit 519f7bb1 holds it (`research/round7/lead/farm/r4/KIT-AT-ROUND4.md`); 199 of them are the same at commit 8514252f, and 9 were changed between the two commits and are named in `research/round7/lead/integrate3/push/kit_vs_head.tsv` (MEASURED by Project Planner).
 - The mounts, two older points. To confirm: that "MO1" means the horse. And whether a lord's mount can also be bought (open since Nov 27); the working pick is that mounts are earned from lords and not sold.
 - Whether a mount shows every mutation line it has, or at most three. The working pick is every line. His words of about 12:50 PM MT, Nov 28: "mutations will stack". Round 4 drew the stacked horse on sheet `MU8`, and of that round he said at about 5:20 PM MT: "All the new effects, mutations look great to me!". He was not asked the question in so many words.
-- The ending's words and the names in the credits. They are not written (`game-plan/GAME-PLAN-text.md`, section 18). They are his to give; until he does, the ending stays as drawn in Round 5 (the title `DUSK KNIGHT` over the knight at dawn, the button `CONTINUE`, no prose) and the credits stay the title `CREDITS` over an empty panel with `BACK` and `WORLD MAP`; no round draws either again for its words (LR103). Ruled again on Nov 30 for the composed screens: the ending's words are his, and until then the Ending holds `DUSK KNIGHT`, the painting and `CONTINUE`, no prose (LR453); the names in the credits are his, and until then the Credits hold the title over an empty panel, with Back as the arrow box (LR455); `WORLD MAP` shows only in the campaign's finale, and a later viewing of the Credits shows Back alone (LR456).
+- The ending's words and the names in the credits. They are not written (`game-plan/GAME-PLAN-text.md`, section 18). They are his to give; until he does, the ending stays as drawn in Round 5 (the title `DUSK KNIGHT` over the knight at dawn, the button `CONTINUE`, no prose) and the credits stay the title `CREDITS` over an empty panel; no round draws either again for its words (LR103). Ruled again on Nov 30 for the composed screens: the ending's words are his, and until then the Ending holds `DUSK KNIGHT`, the painting and `CONTINUE`, no prose (LR453); the names in the credits are his, and until then the Credits hold the title over an empty panel, with Back as the arrow box (LR455); `WORLD MAP` shows only in the campaign's finale, and a later viewing of the Credits shows Back alone (LR456).
 - The NEW mark and the equipped rider in the title art. Both stay proposals of record, and both are drawn as the plan has them so that he can judge them on the composed Main (LR382). The mark itself stays his to pass (LR430).
 - The emblems on the eight lord flags of the World Map. They are working emblems, a PROPOSAL of Project Planner's (`game-plan/SCREENS-menus.md`, the row World map, realm), and the eight are drawn until he answers (LR413).
-- The controller list in Remap, an addition of Project Planner's that he can cut (LR403 (a)). When a controller is attached, the Remap view holds a second list for it, under two tabs `Keyboard` and `Controller`. It is shown to him as an addition, and no layout depends on it: without it the view has no tabs.
+- The controller list in Remap, an addition of Project Planner's that he can cut (LR403 (a)). When a controller is attached, the Remap view holds a second list for it, under two tabs `KEYBOARD` and `CONTROLLER`. It is shown to him as an addition, and no layout depends on it: without it the view has no tabs. The row and the view's title keep the words `Remap keys` until he keeps or cuts it; if he keeps it, the proposal of Project Planner is `Remap controls` (LR490 (16), LR509 (9)).
+- The World map: the direction of its second row on the iPad and the computer. It is built right to left, to `UI70-1`, where the picture he chose (Idea A, `UI12-1`) runs it left to right. It goes to him with both pictures and is his to turn back (LR501 (5), LR489).
+- The store questions, which `game-plan/STORES.md` section 15 holds whole: under what name he publishes (his own name, his own name with no release in the European Economic Area or the United Kingdom, or a registered company); what his employer answers on whether the game is his to publish and to earn from; whose ElevenLabs account makes the sound, and on which plan; whether a trademark is filed and whether a lawyer is asked; whether he has a Mac that runs macOS Tahoe 26.6 and Xcode 27; which phones he owns and, with no Mac, which computer he has for adb; which password manager keeps the keys; under whose account the repository of the three pages stands; and which Slack channel approves the film and who approves there.
+- At the first pack, three points that are his alone (LR516): whether Family Sharing is turned on for a pack, of which Apple's page says (STATED) `once you turn on Family Sharing for an In-App Purchases in App Store Connect, you can't turn it off.`; the prices; and the lawyer's answer on the words of the price button, which is whether a pack falls under California's AB 2426.
+
+Known items for the build chat. What the last drawing of the screens still shows as a fault is not asked of him. It is listed by screen with its cure in words, 138 in all, under the head `## Known items` of each screen's `research/round7/compose/look/<screen>/RULES.md`, and together in `research/round7/compose/KNOWN-ITEMS.md`, beside `STAND-INS.md` (the rule is P2C-194 (ab)), and the build chat cures it while it builds the screen. Each is a PROPOSAL of Project Planner.
 
 Not asked again: the nine mounts are looks only, with the same stats. His words of about 4:43 PM MT, Nov 27: "I was suggesting six different animals by a lot beating the Lords all have the same stats purely cosmetic." [by a lot beating = unlocked by beating]. `research/round6/ROUND5-DECISIONS.md` lists this under Still open from before and does not reopen it.
 
@@ -802,6 +1159,18 @@ Settled by his words of about 2:15 PM MT, Nov 30:
 
 - Which attacks show an outline on the ground. Not every enemy's: elites and bosses do, and so does an attack that is not just a swing in front of the enemy and goes across the map. A swing in front of an enemy gets none, and a projectile gets none. How Project Planner reads this, and the calls in it that are Project Planner's and not his, are in the section of that time above and in LR467.
 
+Settled by his words of Dec 1, 2026, of about 10:16, 10:21, 10:25 and 10:29 AM MT and of about 3:58 PM MT:
+
+- The stores are part of the plan, after the showcase and its film (about 10:16 AM MT). The store release is stage 2 of this plan (LR513, S1), written whole in `game-plan/STORES.md`.
+- He has no paid developer account (about 10:21 AM MT).
+- Nobody has to pay to play the game (about 10:21 and 10:25 AM MT).
+- An ad is a choice the player makes at death, and nothing turns it off: buying a pack does not (about 10:21, 10:25 and 10:29 AM MT).
+- What was planned up to then is free and included; in his words it "should probably be free and included" (about 10:21 AM MT).
+- Paid content comes later, if that road is taken: the packs are thought up after V one is finished and the showcase video has been approved in the Slack channel (about 10:21 and 10:29 AM MT). V one is read by Project Planner as version 1, the showcase (LR513, S1).
+- The pages where packs are bought are planned now, so that they are built and ready. They are not in the showcase, and they are needed as soon as the showcase is approved, so that content can be made and added (about 3:58 PM MT).
+
+How Project Planner reads these words, and what in LR513, in LR516, in `game-plan/STORES.md` and in `game-plan/PACKS.md` goes beyond them and is a PROPOSAL of Project Planner, is in the sections of those times above.
+
 Settings he judges at the play review, not questions asked now (his answer of about 6:23 PM MT, Nov 27):
 
 - How many weapons and relics a rider can carry at once. He was torn between 6 and 4, and 6 and 6. The plan starts at 6 and 6.
@@ -816,14 +1185,16 @@ Settled by his words of about 5:20 PM MT, Nov 28:
 
 Needed before the build kit is written:
 
-- The quality clock: 12, 24 or 36 hours.
+- His go on the kit. Given at 10:48 AM MT, Dec 2, 2026 (the section of that time above). His words of about 6:13 PM MT, Nov 27, 2026 (the section of that time above) held the kit and the build chat until then.
+- The quality clock. Given at 10:48 AM MT, Dec 2, 2026: 36 hours.
 - His answer on the final resolution of the showcase film (house rule 8: asked before the final render).
-- The ElevenLabs credit budget as a number, after he has read the documented sound list, or none.
-- The review stops. He expects several where he plays the game in the browser; he has not named them.
+- The ElevenLabs credit budget as a number. His words of 10:49 AM MT, Dec 2, 2026, say that there will be one and ask for the list and a proposal (the section of that time above). The list and the proposed budget are `game-plan/SOUND.md`. The number is his to state after he has read it; until then no credit is spent, not even for a test.
+- The review stops. He expects several where he plays the game in the browser; he has not named them. Three are proposed to him (the section of 10:48 AM MT, Dec 2, 2026, above): the first playable run, on stand-in art; the first finished land, with its art, effects and sound; the whole game, before the showcase film is recorded.
 - What is cut.
-- Whether the store release is in this project.
-- What the first build contains. The game plan describes the whole game. What the base game contains was already open, and it is his to say.
+- What the first build contains. The game plan describes the whole game. What the base game contains was already open, and it is his to say. His words of about 10:21 AM MT, Dec 1, 2026: "I think pretty much all the content we've come up with up to this point should probably be free and included." Reading of Project Planner, which he is asked to confirm: these words speak of what is free, and they are read as also saying what the game holds, everything the plan describes up to that message. Store version 1.0 is ruled as the whole game, free, with no ad code and no purchases (LR513, S7). Whether the first build, the showcase, holds all of it stays his to say.
+
+Four of these were named to him at 2:38 AM MT, Dec 2, 2026, as what the kit needs whenever he gives them: his go on the kit, the quality clock, the review stops and the ElevenLabs budget or none (the section of that time above). He answered at 10:48 AM and 10:49 AM MT, Dec 2, 2026 (the section of that time): the quality clock is 36 hours, his go on the kit is given, and there will be an ElevenLabs budget. The number of that budget he had not stated when this record was closed, at 11:57 AM MT, Dec 2, 2026, and on the review stops, of which three were proposed to him in the reply, he had not answered.
 
 ## Not decided here
 
-Nothing in this file sets a time limit, a round limit or a budget. Brandon has stated none for this project yet. That holds on Nov 29, 2026: his four messages of that day state none, and nothing in rulings LR95 to LR221 or in Round 6 is a limit of his. It holds on Nov 30, 2026: his words of about 12:30 AM MT state none, and nothing in rulings LR222 to LR332 is a limit of his. It holds after his messages of Nov 30, 2026, of about 10:10 AM, 10:24 AM and 2:15 PM MT: they state none, and nothing in rulings LR333 to LR477 is a limit of his.
+One limit of Brandon's is in this file: the quality clock of 36 hours, stated by him at 10:48 AM MT, Dec 2, 2026 (the section of that time above). Before that message nothing in this file set a time limit, a round limit or a budget, and he had stated none for this project. The rest of this section is the record of that. That holds on Nov 29, 2026: his four messages of that day state none, and nothing in rulings LR95 to LR221 or in Round 6 is a limit of his. It holds on Nov 30, 2026: his words of about 12:30 AM MT state none, and nothing in rulings LR222 to LR332 is a limit of his. It holds after his messages of Nov 30, 2026, of about 10:10 AM, 10:24 AM and 2:15 PM MT: they state none, and nothing in rulings LR333 to LR477 is a limit of his. It holds after his messages of about 8:28 PM and 8:35 PM MT, Nov 30, 2026, and of about 10:13, 10:16, 10:21, 10:25 and 10:29 AM and 3:46 PM and 3:58 PM MT, Dec 1, 2026: they state no time limit, no round limit and no budget, and nothing in rulings LR478 to LR517 is a limit of his. His words of about 10:21 AM MT, Dec 1, that he has no paid developer account and would have to buy one, name no sum. His words of about 3:46 PM MT, Dec 1, ask for an estimate and set no date; the estimate given him at 3:48 PM MT is Project Planner's own. His words of about 3:58 PM MT, Dec 1, on the pack pages state no time limit, no budget and no count. It holds after his messages of 1:28 AM and 2:36 AM MT, Dec 2, 2026: they state no time limit, no round limit and no budget. His words of 2:36 AM MT say that he hopes the build can start tomorrow; that is a hope, and it is written nowhere as a limit. The end of the drawing rounds after the fourth is Project Planner's own decision and not his. It ends with his words of 10:48 AM MT, Dec 2, 2026, which set the quality clock at 36 hours. His words of 10:49 AM MT that day say that there will be an ElevenLabs budget and ask for a proposal; they state no number, and until he states one no credit is spent. He has stated no round limit and no deadline: "starting this afternoon sounds fine" is his agreement to a start and is not a limit.

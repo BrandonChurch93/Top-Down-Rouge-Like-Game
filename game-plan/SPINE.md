@@ -41,7 +41,7 @@ Do not write out anything under `clean/` (large files). The disk has about 2 GB 
 - Label claims: STATED (Brandon or a cited source said it), MEASURED (read off a picture or a file, or computed), UNKNOWN, and PROPOSAL (Project Planner's recommendation). Never present a proposal as his decision.
 - Put no limit in his name: no time limit, round limit, budget or cap that he did not state.
 - No visual is final without a reference picture he has seen. A plan line may describe a look, but it must say to be drawn where no picture exists.
-- The game is free, with one earned currency (gold) and nothing bought with real money. No ads, energy, daily rewards, mail, events or second currency.
+- The game is free, with one earned currency (gold) and nothing bought with real money. No ads, energy, daily rewards, mail, events or second currency. This holds for the showcase and for store version 1.0; what stage 2 adds later, an extra try by an ad chosen at death and, later still, packs, is in `STORES.md` sections 11 and 13 (LR513). The pack pages are built with the game and switched off until the first pack (`PACKS.md`, LR516).
 - The tone is mature medieval fantasy, not a kids' game. Deaths look good without gore: shown by element, a short fading blood spray, no pools, no dismemberment.
 - Every number is a starting value to be judged at a play review, and must be written as a named setting the build can change in one place.
 - Facts about other games need a source link you opened yourself in this job, or a pointer to the repo file that already cites one. If you cannot source it, mark it UNKNOWN.

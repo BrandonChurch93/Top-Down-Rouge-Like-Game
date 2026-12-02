@@ -54,13 +54,13 @@ Landscapes come before enemies, because each landscape has its own enemies.
 
 Brandon's words (about 7:20 PM MT, Nov 27, 2026): "I'm just firm that we have to get reference photos on the visuals before we approve them and that means the UI, the landscapes, the enemies, the cosmetics, the mounts, the weapons." He asked for character sheets and item sheets.
 
-`references/SHEETS-PLAN.md` now lists every sheet, with its code, in a suggested order, base game first. It replaces the "How many" column above where the two differ. It adds four prefixes: `CO` (cosmetics), `MO` (mount animals), `FX` (effects and danger marks), `PR` (props).
+`references/SHEETS-PLAN.md` now lists every sheet, with its code, in a suggested order, base game first. It replaces the `How many` column above where the two differ. It adds four prefixes: `CO` (cosmetics), `MO` (mount animals), `FX` (effects and danger marks), `PR` (props).
 
 ### The overnight run (added about 10:35 PM MT, Nov 27, 2026)
 
 Brandon's words (about 10:15 PM MT, Nov 27, 2026): "It's just that I'm about to go to sleep and there will be about 10 hours where I will be inactive. That's plenty of time for him to keep generating and building all the assets. I'll review what needs to be changed in the morning". He also asked for everything "on a single page with their name", and said "Let's just go with the painted game."
 
-For that run, "Start each round only when Brandon says to" above does not apply: the whole sheet list runs straight through as one round, Round 3, on working picks made by the reference chat and marked as its own. `references/SHEETS-PLAN.md`, section 8, has the order and the added sheets; the prompt is `prompts/04-overnight-reference-run.md`. Everything else on this page still holds.
+For that run, `Start each round only when Brandon says to` above does not apply: the whole sheet list runs straight through as one round, Round 3, on working picks made by the reference chat and marked as its own. `references/SHEETS-PLAN.md`, section 8, has the order and the added sheets; the prompt is `prompts/04-overnight-reference-run.md`. Everything else on this page still holds.
 
 ### Anchors, then scenes
 

@@ -61,7 +61,7 @@ The last castellan still defends a courtyard his banner no longer flies over. He
 ### V1. Gate Sweep, Castellan Vane
 
 - **When**: Rider within 2.6 L, when the slot comes up; plants both feet and faces the locked rider.
-- **Tell**: Cone, 1.25 s. A bright edge sweeps through the fill in the blade's direction. One low scrape of steel.
+- **Tell**: Cone, 1.25 s. A bright edge sweeps through the fill in the blade's direction. One low rasp of steel.
 - **Wind-up**: Halberd upright; left heel plants and rear elbow pulls; blade drops behind the back hip; angles the near gauntlet into the sweep; chest coils with the tip held out.
 - **Strike**: 0.35 s, Heavy. The blade crosses a 115-degree fan out to 2.6 L from the front foot. Heel twists as the blade enters low; head reaches the near angle; blade crosses the front; shaft stops past the opposite hip.
 - **Recovery**: 0.97 s. Bent elbows catch the shaft; cloak settles; he returns to guard.
@@ -72,7 +72,7 @@ The last castellan still defends a courtyard his banner no longer flies over. He
 ### V2. Gate Thrust, Castellan Vane
 
 - **When**: Any range, on its slot or as the fallback. Locks a short line through the rider.
-- **Tell**: Charge lane, 1.05 s. One chevron runs from hand to lane end. A dry boot scrape.
+- **Tell**: Charge lane, 1.05 s. One chevron runs from hand to lane end. A dry boot rasp.
 - **Wind-up**: Pulls the pole across the chest; steps back onto the rear heel; lowers spear point to waist; holds still with both hands tight.
 - **Strike**: 0.30 s, Hit. A 1.0 L wide, 3.5 L long lane; only the forward moving steel head hits. Heel pushes; top hand slides; tip extends; tip hangs low.
 - **Recovery**: 0.92 s plain, 1.36 s open. Plain keys: Draws the halberd in tight; heel lifts behind the shaft; elbows close into guard. Open keys: Nose of the halberd drags low and his chest faces the rider; breastplate lifts with two short breaths; he regrips and raises the shaft.
@@ -250,7 +250,7 @@ A drowned noble still hauling the iron that held his crossing. The bog does his 
 ### B4. Undertow Mooring, The Drowned Baron
 
 - **When**: Any range, Phase II only. The Baron sinks at his feet, where crown and anchor remain visible and hittable. Lock two 1.15 L constant-curvature wake lanes starting at the flukes on the locked rider bearing: the left arc changes heading by 55 degrees over 5 L and the right by 35 degrees. Mirror if needed. The two arcs turn away from each other. Leave a legal exterior route, or a reachable part of the dry pocket between the arcs that is at least 2.1 L wide (from 4.8 L past the flukes; LR471 (11) point 9).
-- **Tell**: Two curved Undertow Stampede lanes, 1.35 s. Bubbles follow each fixed curve; nothing bubbles in the dry pocket. Hear two hollow pulls through iron.
+- **Tell**: Two curved Undertow Stampede lanes, 1.35 s. Bubbles follow each fixed curve; nothing bubbles in the dry pocket. Hear two hollow pulls through iron. (LR471 (1) point 4)
 - **Wind-up**: Sets flukes down; sinks to hips; drops below anchor eye; leaves crown and flukes showing; torques the anchor.
 - **Strike**: Up to 0.90 s, Heavy once. At 0.00 s both 0.65 L deep fronts break from the flukes at 5 L per 0.90 s along the marked curves. Clip each at first rim contact; its cutoff occurs at actual length divided by pace. Flukes rise; shoulders surface; the wakes peel apart; cape falls as the later front stops.
 - **Recovery**: 0.75 s. Thumb uncurls; cape drains; feet settle on the same point.
@@ -506,7 +506,7 @@ The citadel's war king is now a furnace with a man still standing inside it. His
 ### A4. Rake the Furnace, The Ashen Monarch
 
 - **When**: Any range, all phases. Lock a 2 L long by 0.70 L gash along the rider's last tangent, centered at the locked point and clipped to legal basalt.
-- **Tell**: 0.96 s. Bolt line with a running tip under the real censer shadow. Hear thin iron scraping.
+- **Tell**: 0.96 s. Bolt line with a running tip under the real censer shadow. Hear thin iron rasping.
 - **Wind-up**: Drops chain hand; tilts lance; ball pulls the chain straight; wrist loads a yank.
 - **Strike**: 0.72 s, Hit. The ball contacts at 0.00 s and drags a 0.65 L deep active head down the gash. Wrist snaps; ball scores the line; cinders trail harmlessly; ball hits its stop.
 - **Recovery**: 0.55 s plain, 0.87 s open. Plain keys: Reels the censer close beneath the chest; turns the lance heel inward; resets both guards. Open keys: The trailing ball pulls his off hand low and turns the grille outward; light breathes through the gaps; he hauls the censer in and lifts his head.
@@ -639,7 +639,7 @@ A fae queen who treats the glade as a court and the rider as a guest who has ove
 ### G8. Last Court, The Gloaming Queen
 
 - **When**: Any range, Phase III signature. About the rosette lock two 110-degree sectors to radius 5.5 L, axes 145 degrees apart, with center refuge radius 1.65 L. Rotate to keep a reachable clear seam through both; the 35-degree seam counts only from 3.5 L from the rosette outward, the 105-degree seam along its whole length (LR471 (11) point 11). For each gap use one fake torso outside both true marks if legal, otherwise omit it.
-- **Tell**: Two real Cone marks, 1.75 s. One crescent identifies the first and two the second; both lock immediately. Only the Queen's solid shadow anchors the real body. Unmarked copies bow silently, with no weapon or ground effect. Hear one viola scrape and one mirror ring from the Queen.
+- **Tell**: Two real Cone marks, 1.75 s. One crescent identifies the first and two the second; both lock immediately. Only the Queen's solid shadow anchors the real body. Unmarked copies bow silently, with no weapon or ground effect. Hear one viola rasp and one mirror ring from the Queen.
 - **Wind-up**: Sleeves open; shadow grows; copies bow; veil lifts; mirror turns; opposite thorn arm cocks.
 - **Strike**: 1.85 s, Crushing once. At 0.00 s she bows into the lead shoulder and the true wand sends a 0.7 L deep front toward 5.5 L; at 0.75 s she closes the lead sleeve and that front cuts out. During the gap her stance unwinds as bodies bow harmlessly. At 1.10 s she bows from the opposite hip and launches the other front at the same pace. At 1.85 s elbows come together and the second front ends. Place legal full sectors or clip only edge pixels without stretching the time.
 - **Recovery**: 0.53 s plain, 1.05 s open. Plain keys: Folds mirror and wand across her sternum; draws train close to heels; crown returns level. Open keys: Mirror hangs beside a low hand and the glass face is fully open; veil fragments and train breathe around the fixed shadow; she stands tall and raises both hands.
