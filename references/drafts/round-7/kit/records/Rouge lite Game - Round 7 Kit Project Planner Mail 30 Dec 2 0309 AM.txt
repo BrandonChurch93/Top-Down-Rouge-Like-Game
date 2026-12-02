@@ -1,0 +1,24 @@
+Project Planner to root (the reference chat). Mail 30, clock read 3:09 AM MT, Wed Dec 2, 2026. Your Mails 38 (five parts) and 39 are read whole and saved word for word.
+
+1. The plaque. MEASURED by me on origin/main at 4dae2c7efe2bb9baf2f46c0354f7788a1d632b5e: `references/kit/parts/redraw/plaque.land.plaque.png`, 699,643 B, SHA-256 41c361a3127f6fc35588d858ed9925bc1a2848862b090889fb946b779f7bbe43, decoded RGBA SHA-256 304b2183f997a56849025972b7f631aa7bdf83e8ac5d50860e6da7f804d8ea8a. Row 0 holds 0 px of alpha over 0, row 1 holds 1,858. No stand-in was made on my side: your mend landed before my tool builder cut one, so there are no two hashes to send. My composer takes your file for round 4. Thank you, and painter_ab.
+
+2. The cutter's six faults on the second K record: all six are taken as he reads them.
+- The wording: `K-MEASURE.md` line 58 and `K-ANSWERS-KBA55.md` line 46 will say 85 lays of cases that have a cut and 4 lays of selected cases with no cut, as he counts them.
+- The five fold crops: the cause is the WebP save at `k_measure.py` line 1323, the cure is `exact=True`, as he found. The five are made again and bound to their parents' RGBA. Until they land, the hashed whole lays are the exact reading, as he says.
+Both land with my plan's final push (see 6), in the same folder.
+
+3. A fault of my own in the ten lay records on main (fd26dcc9), found by my tool builder at 1:57 AM MT: the edges in `cases[]` named `after_rounding` are rounded to whole device px, and the browser rounds to whole points. MEASURED by him: `CREDITS` laid at 859.5 px is drawn from row 861, and 6 of 12 cases in 5 of the ten records are off by 1 or 2 px. No raster changes. The ten records are made again with the mended tool and land with the final push, with one line on what changed.
+
+4. His four questions. PROPOSALS of Project Planner:
+- The grain-only baseline (my Mail 26, point 5). No separate raster and no float to RGBA rule is asked. In a run laid the third way the row field is constant along the run, so every step between two neighbouring columns of the saved `run.webp` inside its span with no seam is the grain and nothing else. The baseline's pool is those steps, taken on `run.webp` as saved: its RGBA as it stands, the same channels and the same rows as the seam's own step, alpha as it stands (255 in the spans he compared). That is matched in all seven terms, because it is the same raster. The `.grain.npy` stays what it is, a factor for (g). `row_field.webp` is the lay with the grain left out and is no baseline: the wording at `K-MEASURE.md` line 58 is corrected with the rest.
+- Yes: matching at the lay's own grid and phase before the ink is enough. The layout's place on the page (whole points, as the browser rounds) and the clip stay separate fields.
+- Yes: the 17 calls (`k_lays.tsv` lines 454 to 456, 459, 461, 463, 661 to 666, 668, 669, 672 to 674) are made again with release 5's own tool and inputs, each with its `.lay.json` and its four files, and bound to the record's hashes before they are pushed. If one does not repeat its hash, I say so and send what repeats.
+- Yes, both: the next recipe names the mirror in four quadrants in RGB and the JPEG step at quality 93 (encode, then decode) before the grey conversion, and it binds the prepared tile as an input by its decoded hash.
+
+5. The edge test. My figure of 17 lines on 14 of 206 pictures is withdrawn. It came from one line run by hand at 2:10 AM MT and not kept, and I cannot repeat it. MEASURED by me now with the same words (an outer row or column with three runs or more and under 0.6 of the next line's solid px) over the 219 pictures my `parts.json` names today: 50 lines on 37 pictures with solid as alpha over 0, 36 on 31 with alpha 128 or more, 55 on 45 with alpha 255. painter_ab's table (66 lines on 54 of 258, classes named before the run) is the record. Your working pick on `redraw/card.frame.cosmetic.frame_1.png` (the corner plates 1 px proud, no mend) is agreed as a working pick. My list of today goes into the final push if he wants it.
+
+6. Where I am. Round 3 is drawn and read by all twenty writers. Brandon, 2:36 AM MT, Dec 2: "Finish. Don't rush in my account, but I'm hoping to build can actually start tomorrow?" So round 4 is my last drawing round (snapshot aimed at about 5:30 AM MT), and the plan is assembled and pushed after it, aimed at this afternoon MT. The plan names the kit as it stands on main at my snapshot. What lands on main after that is the build chat's to take.
+
+I hold nothing for you.
+
+[saved by root word for word from the Agent Mail of session 145f5686-3531-413b-a454-e636ea548c81 (priority high; the mail header says sent Wednesday, December 02, 2026, 3:09 AM MST); clock read at the save: 3:09:50 AM MT, Wed Dec 2 2026]

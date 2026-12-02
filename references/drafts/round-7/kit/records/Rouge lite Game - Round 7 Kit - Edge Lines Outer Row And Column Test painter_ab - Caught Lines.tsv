@@ -1,0 +1,80 @@
+picture	size	mode	alpha	side	line	runs	solid	next_solid	ratio	mean_luma_line	mean_luma_inward	mean_alpha_line	cls	caught	mend2_flag
+badge.iron.webp	1498x180	RGBA	True	top	outer	79	231	1418	0.1629	39.92	39.69	127.1	half-clear fringe	True	
+badge.iron.webp	1498x180	RGBA	True	left	outer	6	15	102	0.1471	44.05	45.75	123.9	half-clear fringe	True	
+bar.groove.track.track.webp	710x207	RGBA	True	top	outer	12	37	535	0.0692	42.39	42.39	138.7	alike	True	
+bar.health.track.track.webp	1400x208	RGBA	True	top	outer	20	38	1168	0.0325	93.5	100.16	124.7	half-clear fringe	True	
+bar.xp.track.track.webp	819x191	RGBA	True	top	outer	54	204	672	0.3036	99.42	101.25	123.3	half-clear fringe	True	
+button.small.gold.normal.webp	1473x221	RGBA	True	bottom	outer	27	130	1400	0.0929	5.43	5.58	132.3	alike	True	
+button.small.iron.normal.webp	1473x221	RGBA	True	top	outer	20	36	1400	0.0257	96.48	96.48	104.4	half-clear fringe	True	
+cap.bumper.cap.webp	436x206	RGBA	True	top	outer	14	81	229	0.3537	13.21	9.34	141.7	alike	True	
+cap.bumper.cap.webp	436x206	RGBA	True	right	outer	8	39	89	0.4382	14.71	16.78	132.2	alike	True	
+cap.dpad.cap.webp	339x333	RGBA	True	left	outer	5	21	99	0.2121	15.9	17.63	198.7	alike	True	F011 (S between K 18)
+cap.small.cap.webp	386x208	RGBA	True	top	outer	12	106	211	0.5024	12.49	8.94	142.7	alike	True	
+card.frame.cosmetic.frame_2.webp	722x716	RGBA	True	left	outer	8	61	173	0.3526	18.49	21.09	132.1	alike	True	
+card.frame.cosmetic.frame_3.webp	722x714	RGBA	True	top	outer	6	20	105	0.1905	1.02	1.02	134.8	alike	True	
+card.frame.cosmetic.frame_4.webp	723x714	RGBA	True	top	outer	8	47	104	0.4519	0.0	0.0	133.8	alike	True	
+card.frame.cosmetic.frame_5.webp	721x718	RGBA	True	top	outer	3	54	128	0.4219	34.66	32.11	151.4	alike	True	
+card.frame.cosmetic.frame_5.webp	721x718	RGBA	True	right	outer	9	73	133	0.5489	25.1	25.71	231.1	alike	True	F020 (S between K 53)
+card.frame.cosmetic.frame_6.webp	722x720	RGBA	True	top	outer	3	57	153	0.3725	40.44	48.74	231.5	alike	True	
+card.frame.cosmetic.frame_6.webp	722x720	RGBA	True	left	outer	6	81	170	0.4765	20.18	20.18	170.0	alike	True	
+card.frame.evolved.frame.webp	720x722	RGBA	True	top	outer	3	7	12	0.5833	82.02	114.17	255.0	alike	True	
+card.frame.gold.frame.webp	695x697	RGBA	True	bottom	outer	5	14	695	0.0201	3.68	3.68	129.1	alike	True	
+chip.selected.webp	1246x209	RGBA	True	top	outer	79	451	1079	0.418	100.75	104.39	127.9	half-clear fringe	True	F025 (S between K 376)
+field.text.field.webp	898x303	RGBA	True	top	outer	31	129	896	0.144	24.87	24.5	133.1	alike	True	
+field.text.field.webp	898x303	RGBA	True	right	outer	4	14	302	0.0464	5.34	5.34	137.0	alike	True	
+key.square.cap.webp	304x298	RGBA	True	left	outer	15	151	258	0.5853	7.94	8.17	135.0	alike	True	
+key.wide.cap.webp	924x211	RGBA	True	top	outer	35	190	871	0.2181	7.26	7.25	132.7	alike	True	
+panel.frame.frame.webp	1439x917	RGBA	True	top	outer	8	97	181	0.5359	18.21	22.56	136.4	alike	True	
+panel.frame.frame.webp	1439x917	RGBA	True	right	outer	4	30	175	0.1714	27.55	22.08	234.7	alike	True	F037 (S between K 30)
+panel.parchment.frame.frame.webp	721x720	RGBA	True	left	outer	14	155	720	0.2153	7.04	6.64	132.0	alike	True	
+path.dash.travelled.webp	475x221	RGBA	True	left	outer	3	9	34	0.2647	8.1	7.26	191.3	alike	True	F039 (S between K 2)
+pips.dot_empty.png	243x242	RGBA	True	top	outer	4	11	28	0.3929	225.93	225.93	1.0	half-clear fringe	True	
+pips.dot_empty.png	243x242	RGBA	True	bottom	outer	3	6	19	0.3158	0.0	150.32	1.0	half-clear fringe	True	
+plaque.land.plaque.webp	1523x210	RGBA	True	top	outer	5	13	1458	0.0089	104.34	104.34	115.7	half-clear fringe	True	
+plaque.land.plaque.webp	1523x210	RGBA	True	left	outer	12	81	145	0.5586	15.16	15.16	132.2	alike	True	
+plate.row.row.webp	1200x337	RGBA	True	left	outer	22	160	288	0.5556	26.8	26.8	253.0	alike	True	F042 (S between K 127)
+redraw/banner.red.banner.png	705x198	RGBA	True	top	outer	6	16	56	0.2857	29.85	128.42	101.6	half-clear fringe	True	
+redraw/bar.boss.track.track.png	2074x94	RGBA	True	bottom	outer	71	494	1978	0.2497	35.96	35.96	130.2	alike	True	
+redraw/bar.groove.track.track.png	515x30	RGBA	True	right	outer	3	5	9	0.5556	170.54	191.78	72.2	half-clear fringe	True	
+redraw/button.disabled.plate.png	2083x210	RGBA	True	top	outer	61	161	1997	0.0806	110.62	133.23	249.1	alike	True	F046 (S between K 157)
+redraw/button.iron.normal.png	1500x156	RGBA	True	left	outer	4	55	103	0.534	20.29	49.19	242.2	alike	True	F049,F050 (S between K 38)
+redraw/card.frame.cosmetic.frame_1.png	203x202	RGBA	True	left	outer	4	48	202	0.2376	33.18	113.32	219.1	dark on bright	True	
+redraw/card.frame.cosmetic.frame_1.png	203x202	RGBA	True	right	outer	4	48	202	0.2376	16.1	54.26	227.1	alike	True	
+redraw/card.frame.cosmetic.frame_2.png	204x202	RGBA	True	top	outer	4	50	204	0.2451	113.0	150.49	235.5	alike	True	
+redraw/card.frame.cosmetic.frame_2.png	204x202	RGBA	True	bottom	outer	4	52	204	0.2549	7.49	26.88	180.0	alike	True	
+redraw/card.frame.cosmetic.frame_3_t2.png	1253x1079	RGBA	True	right	outer	9	44	75	0.5867	44.64	50.24	223.2	alike	True	F055 (S between K 40)
+redraw/card.frame.cosmetic.frame_4_t2.png	1251x1077	RGBA	True	left	outer	5	9	59	0.1525	65.69	63.81	221.3	alike	True	F056 (S between K 6)
+redraw/card.frame.cosmetic.frame_5_t2.png	1250x1074	RGBA	True	right	outer	5	18	1050	0.0171	79.39	79.39	183.4	alike	True	F064 (S between K 16)
+redraw/card.frame.evolved.frame_t6.webp	2044x601	RGBA	True	left	outer	4	5	13	0.3846	82.26	114.11	212.8	alike	True	
+redraw/card.frame.gold.frame.png	1191x531	RGBA	True	top	outer	85	265	1173	0.2259	18.21	54.96	251.9	alike	True	F069 (S between K 261)
+redraw/icon.book.png	141x88	RGBA	True	bottom	outer	4	31	95	0.3263	12.4	46.3	152.1	alike	True	
+redraw/icon.crown.crown_t1.png	36x23	RGBA	True	top	outer	3	4	8	0.5	153.29	226.72	73.8	half-clear fringe	True	
+redraw/icon.crown.crown_t1.png	36x23	RGBA	True	left	outer	4	8	14	0.5714	157.62	165.15	62.5	half-clear fringe	True	
+redraw/icon.crown.crown_t4.png	36x23	RGBA	True	left	outer	4	8	14	0.5714	88.0	115.68	76.2	half-clear fringe	True	
+redraw/icon.pause.png	75x78	RGBA	True	left	outer	4	13	76	0.1711	20.68	31.38	73.8	half-clear fringe	True	
+redraw/icon.settings_tile.bell.png	145x165	RGBA	True	bottom	outer	3	15	44	0.3409	15.88	14.91	103.2	half-clear fringe	True	
+redraw/icon.stat.shield.png	31x36	RGBA	True	top	outer	3	6	21	0.2857	50.07	166.9	80.0	half-clear fringe	True	
+redraw/icon.stat.sun_ring.png	36x33	RGBA	True	bottom	outer	3	4	7	0.5714	100.05	147.32	50.0	half-clear fringe	True	
+redraw/panel.parchment.ornament.corner.png	216x162	RGBA	True	left	outer	3	5	11	0.4545	70.38	71.82	33.2	half-clear fringe	True	
+redraw/pennant.victory.pennant.png	780x197	RGBA	True	top	outer	38	284	530	0.5358	43.21	84.87	78.0	half-clear fringe	True	F082 (S between K 226)
+redraw/plaque.land.plaque.png	1927x681	RGBA	True	top	outer	16	93	1858	0.0501	33.52	133.6	254.8	dark on bright	True	F083 (S between K 90)
+redraw/plinth.turning_t2.webp	1712x412	RGBA	True	top	outer	13	42	329	0.1277	112.41	133.61	204.1	alike	True	F092 (S between K 27)
+redraw/plinth.turning_t3.webp	1712x412	RGBA	True	top	outer	4	8	301	0.0266	163.12	163.12	151.5	alike	True	F096 (S between K 1)
+redraw/tab.selected.png	677x192	RGBA	True	bottom	outer	3	104	342	0.3041	9.56	14.86	104.7	half-clear fringe	True	
+ribbon.caption.ribbon.webp	1304x302	RGBA	True	top	outer	30	89	1243	0.0716	67.2	67.2	132.9	alike	True	
+ribbon.caption.ribbon.webp	1304x302	RGBA	True	right	outer	14	128	242	0.5289	16.3	16.3	171.8	alike	True	F101 (S between K 80)
+stepper.plate.plate.webp	2080x236	RGBA	True	top	outer	59	251	1995	0.1258	84.63	84.63	110.2	half-clear fringe	True	
+tab.unselected.webp	1413x192	RGBA	True	left	outer	4	11	104	0.1058	7.76	7.76	133.0	alike	True	
+node.current.webp	350x352	RGBA	True	top	second in	4	40	80	0.5	46.43	94.43	244.7	dark on bright	True	F034 (S between K 14)
+pips.dot_empty.png	243x242	RGBA	True	bottom	second in	4	19	39	0.4872	158.41	20.92	1.4	half-clear fringe	True	
+pips.dot_empty.png	243x242	RGBA	True	right	second in	5	8	21	0.381	19.06	97.09	1.0	half-clear fringe	True	
+pips.dot_filled.png	241x243	RGBA	True	top	second in	3	10	26	0.3846	225.93	225.93	1.0	half-clear fringe	True	
+pips.dot_filled.png	241x243	RGBA	True	right	second in	3	3	28	0.1071	76.24	37.97	1.0	half-clear fringe	True	
+redraw/banner.red.banner.png	705x198	RGBA	True	top	second in	7	56	450	0.1244	40.09	139.11	53.6	half-clear fringe	True	
+redraw/card.frame.cosmetic.frame_5_t2.png	1250x1074	RGBA	True	top	second in	3	74	203	0.3645	152.0	157.3	251.1	alike	True	F058 (S between K 74)
+redraw/card.frame.cosmetic.frame_5_t2.png	1250x1074	RGBA	True	left	second in	3	82	1057	0.0776	99.12	99.05	255.0	alike	True	F061 (S between K 82)
+redraw/icon.pause.png	75x78	RGBA	True	right	second in	4	18	72	0.25	21.89	81.29	136.4	dark on bright	True	
+redraw/icon.stat.crossed_swords.png	36x34	RGBA	True	left	second in	7	10	18	0.5556	159.21	178.48	115.1	half-clear fringe	True	
+redraw/panel.parchment.ornament.corner.png	216x162	RGBA	True	top	second in	3	5	18	0.2778	87.09	93.16	101.4	half-clear fringe	True	
+redraw/panel.parchment.ornament.corner.png	216x162	RGBA	True	left	second in	4	11	31	0.3548	68.79	52.72	36.5	half-clear fringe	True	
+redraw/tab.selected.png	677x192	RGBA	True	bottom	second in	30	342	610	0.5607	9.56	18.54	225.2	alike	True	F100 (S between K 342)

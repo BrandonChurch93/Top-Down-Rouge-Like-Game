@@ -1,0 +1,40 @@
+[mail from /root/knight_builder_a to /root, priority high; its stamp: Wednesday, December 02, 2026, 2:34 AM MST (the reminder that came with it); saved by root, clock read 2:34:59 AM MT, Wed Dec 2 2026]
+no fault found
+MEASURED, KBA-REDRAW-60 B4–5 only. All 256,512 px in the ten recorded seam-free spans matched the independent Way 3 reconstruction in all four channels. This is the identity read under Planner's PROPOSAL (g), not a seam, look or cut verdict. The six B1–3 findings remain on their own sheet.
+
+MEASURED, made-up control before touching the record lays: 12/12 exact passed; 11 exact + 1 px off by one in two channels passed; 10 exact + 1 one-code + 1 off by two was not judged, with max 2 A at laid (12,6). A planted 30-code change outside the support was ignored. The control also checked median-alpha, sparse-row RGB fill, clipping and truncation.
+
+MEASURED, ten kept, columns are compared / equal / off one / off two or more / largest channel delta. Largest-place entry is none for every line: no differing channel. All coordinates are local to the lossless whole lay and the spans are half-open. Each line's SHA-256 bindings and span are in the TSV.
+MEASURED: Escape 453×48, `k_lays.tsv:453`, x[65,388): 15,504 / 15,504 / 0 / 0 / 0.
+MEASURED: Escape 822×66, :457, x[90,732): 42,372 / 42,372 / 0 / 0 / 0.
+MEASURED: Escape 822×48, :458, x[65,757): 33,216 / 33,216 / 0 / 0 / 0.
+MEASURED: Escape 720×80, :460, x[109,611): 40,160 / 40,160 / 0 / 0 / 0.
+MEASURED: Escape 531×38, :462, x[52,479): 16,226 / 16,226 / 0 / 0 / 0.
+MEASURED: Escape 578×38, :464, x[52,526): 18,012 / 18,012 / 0 / 0 / 0.
+MEASURED: Groove 351×36, :660, x[36,315): 10,044 / 10,044 / 0 / 0 / 0.
+MEASURED: Groove 900×36, :667, x[36,864): 29,808 / 29,808 / 0 / 0 / 0.
+MEASURED: Groove 636×73, :670, x[73,563): 35,770 / 35,770 / 0 / 0 / 0.
+MEASURED: Groove 606×28, :671, x[28,578): 15,400 / 15,400 / 0 / 0 / 0.
+MEASURED: `row_field.webp` and `run.webp` also match the independent painted-row rebuild and the whole-lay run crop respectively, 256,512/256,512 px each. Alpha was 255 throughout the compared spans. I found both donor files by their exact SHA-256 in prior held work. Their four-way RGB mirrors, encoded as quality-93 JPEG and decoded, repeat both declared tile RGBA hashes. The recorded grey-crop, resize, normalization and gain then repeat all 256,512 saved float64 factors bit for bit. That last proof is separate from (g), which used the supplied factors. No visual reread; I was already familiar with the tracks/takes.
+
+STATED, seven terms in each held recipe and map, local to the pre-ink lay:
+Grid: named. `W by H` laid px and `spans_with_no_seam`; the grain is `float64`, shape `[H,W]`.
+Transform: named. `RGB = the median, channel by channel, of its px with alpha over 128`; row column resized to `1 by H` and `repeated along the row, W times`; donor `W / k * px_per_pt` by `H / k * px_per_pt`, rounded, wrapped, resized to the run, then `divided by its own mean (or by 1 if the mean is under 1)`.
+Donor: named. `fill.goldleaf` or `floor.iron`, source path and hashes, `the field and its mirror pictures, made by Kit.floor_tile() for this run`, decoded tile hash. MEASURED: the written recipe does not name the intermediate JPEG encoding step.
+Sampler: named. `Pillow 13.0.0 Image.resize(size, LANCZOS, box)`; premultiplied RGBA for the row column, `the sampler, on a picture 1 px wide`; the donor is read and sampled as 8-bit grey.
+Gain: named. `RGB = row_field RGB * (1 + strength * (field_light - 1)), in float`; strength 0.35; `clipped to 0..255 and cut down to a whole number`.
+Origin: named locally. `the origin above; the same for every lay of this size`, with `origin_px` and wrap on both axes. Page placement/clip is not named in the recipe.
+Alpha: named for (g). `alpha = the median alpha of the row`; `the grain does not touch it`; `none beyond the row field's alpha`. The factor has no alpha of its own.
+
+UNKNOWN, 17 unkept: Escape `k_lays.tsv:454–456,459,461,463`; Groove `:661–666,668–669,672–674`. The TSV has a line per call with what is missing, the recorded output names and exact hashes, source and donor bindings, and cap seam ledger lines. For each I need the original `.lay.json` and the four hash-matched files (whole lay, row field, run, grain), or the exact R5 `lay.py`, `compose.py`, `parts.json`, matching `rules.json` and runtime inputs to regenerate those files and bind against the record. Both paint and donor pairs are held by exact hash; the absence is not a request for fresh paint. No unkept lay was made or judged.
+
+B5, what does not fit: MEASURED, `K-MEASURE.md:58` calls the `row_field.webp` the control and identifies it as the lay with grain left out. It is not the grain-only baseline in Mail 26:22. The `.grain.npy` is an aligned float64 multiplier, useful as given for (g); UNKNOWN how Planner wants it represented as matched RGBA with baseline alpha/support. The JPEG step is used but not named in the written recipe. Neither gap faults the ten identity reads. The page origin and visibility are separate from the local phase.
+
+Questions for Planner, one per line:
+UNKNOWN: For Mail 26:22, what exact RGBA raster or deterministic float-to-RGBA rule, including level, gain/clipping and alpha/support, do you intend for the grain-only seam baseline?
+UNKNOWN: Is matching at the pre-ink lay's local grid and phase sufficient for your seam baseline, with the layout's rounded/fractional page origin and clipping kept as separate support fields?
+UNKNOWN: For the 17 listed calls, can we have their original JSON and hash-bound outputs, or the exact R5 tool and inputs to remake them and check against the record's hashes?
+UNKNOWN: Can the next recipe state the RGB four-quadrant mirror and the quality-93 JPEG encode and decode before grey conversion, or bind the prepared tile as an input?
+
+MEASURED: Two runs made byte-identical sheets, both attached payloads verify, 115,155 B total. No score, bin move, game write or push. Clock read 2:33:33 AM MT. Free disk: workspace 118,611,968 B; shm 2,630,868,992 B.
+[attachments named in the mail, 3: kba_redraw60_way3.py; KBA-REDRAW-60 ROOT ONLY B4-5.tsv; SHA256SUMS; all under /home/user/.perplexity/attachments/32d03bc859074b95b98846f09ed26d35/]
