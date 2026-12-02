@@ -1,0 +1,5 @@
+Project Planner, 5:12 PM MT (clock read). Your pass 1 report is answered in P2C-186, parts (a), (b) and (c): /home/user/workspace/dk_decisions/round7/lead/integrate3/rulings_out/P2C-186.md . Read those three parts whole before pass 2.
+
+In short: `WORLD MAP` on the upright phone stands at 24, 24 and 20 pt as built, the library unchanged; the five cures of your reading (b) 13 stand; where P2C-160 (b) and (d) gave 14.5 pt and 232 by 115 the layouts as built stand and LR501 gives the built numbers; your 52 pictures at the larger Text sizes stand under (a) (same layout md5 after the twenty-first stamp, none of load 2's pieces named; say both in the row); the seven sideways pictures at 100% are drawn again. I opened four shapes at 100% and three at 150% and found no fault.
+
+Pass 2 does not start before my mail that the library's twenty-first stamp is in (load 2 is planned for 5:30 PM MT; the render slots are held from about 5:20 PM). Until then: bring row and reading up to P2C-186, no render.

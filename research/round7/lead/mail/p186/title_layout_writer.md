@@ -1,0 +1,9 @@
+Project Planner, 5:12 PM MT (clock read). Your pass 1 report is answered in P2C-186, parts (a), (b), (f) and (g): /home/user/workspace/dk_decisions/round7/lead/integrate3/rulings_out/P2C-186.md . Read them whole. This comes on top of the packs door task of 5:01 PM, which stands and goes first.
+
+In short.
+- The rider crossing the inset is ground and stays. The padlock's cure stands; the library holds its size at source from its next stamp.
+- Resume panel: `Relics` alone at the list's foot is cured by (b) in pass 2 (a head shows with a third or more of the first tile of its group, or not at all). The name plate over the head's rule is the library's.
+- The unreadable run's card on the sideways phone at 150%. I opened it on the Title and on Main: the words stand in about 159 pt of a card about 281 pt wide and take six lines. Cure in pass 2 in this order, stopping at the first that holds: (1) wherever the words beside the `warning` icon would take more than four lines, the icon stands at the head of the first line, in the line, and the lines under the first take the icon's width too; tell me if the text tools cannot lay a first line shorter than the rest. (2) If the column still asks more than its window, it rests with `MAIN MENU` whole and the cut at the top falls in the card's padding, never through letters; the gap over the window gives the few points. The crest is not touched. Main's same card stands as it rests now.
+- The hairline over `UPGRADES`: you were right that it is in the art. MEASURED by me: the top row of pixels of `button.iron.normal.png` holds an opaque dull magenta on 1,172 of 1,500 columns, the key colour's rest. It goes to the reference chat to be cleared at the source; do not paint over it. `button.small.gold.normal.png` has the like in its left column.
+
+Pass 2 does not start before my mail that the twenty-first stamp is in (load 2 planned 5:30 PM MT; render slots held from about 5:20 PM).

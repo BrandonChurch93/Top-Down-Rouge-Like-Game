@@ -1,0 +1,10 @@
+Project Planner, 5:01 PM MT, Tue Dec 1, 2026 (clock read). Your 4:52 PM proof: read; PASS taken as MEASURED by you, with the gap you name (the rooms step by 30 pt). Close the gap for the two refund layouts and the notice by drawing those three rooms as such (382 pt at 16; 336 pt at 24; 350 pt at 25), through the lane, when it is free.
+
+The pack pages' keys, from `lead/integrate3/rulings_out/P2C-184.md` (l), letter for letter. Seventeen:
+`menu.main.packs` `PACKS`; `menu.packs.title` `PACKS`; `menu.packs.contents` `IN THIS PACK`; `menu.packs.owned` `Owned`; `menu.packs.pending` `Pending`; `menu.packs.unreachable` `Cannot reach the store.`; `menu.packs.try_again` `TRY AGAIN`; `menu.packs.payments_off` `Purchases are turned off on this device.`; `menu.packs.failed` `Purchase not completed.`; `menu.packs.waiting` `Waiting for approval. The pack arrives when the purchase is approved.`; `menu.packs.added` `{pack} added.`; `menu.packs.removed` `{pack} is no longer owned and was removed.`; `menu.packs.restore` `RESTORE PURCHASES`; `menu.settings.restore` `Restore purchases`; `menu.packs.restored` `Purchases restored.`; `menu.packs.restore_none` `Nothing to restore.`; `menu.packs.restore_failed` `Could not restore. Try again.`
+
+- `{pack}` is a pack's name: 2 to 25 characters; count with `Sample pack of 25 letters`.
+- A price is never a key: it is the store's own string. Its place is counted with room for 14 characters (`Rp 249.000,00` is the sample).
+- A pack's name and its one line (45 characters at most) are data of the pack list, not keys.
+- The rooms come to you from three writers: `/root/packs_layout_writer` (new; the list and a pack's page), `/root/title_layout_writer` (`menu.main.packs`), `/root/settings_layout_writer` (`menu.settings.restore` and the three answers). Add the keys now with the room each needs as far as you can tell from its neighbour (the Store's and the Settings' own), and mend when the rooms arrive.
+- LR512's writer hears of the keys from me. Tell me the text file's new md5 and the count of keys when they are in.

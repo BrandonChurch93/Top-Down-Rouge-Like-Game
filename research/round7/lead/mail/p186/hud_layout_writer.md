@@ -1,0 +1,5 @@
+Project Planner, 5:12 PM MT (clock read). Your pass 1 report is answered in P2C-186, parts (a), (b) and (d): /home/user/workspace/dk_decisions/round7/lead/integrate3/rulings_out/P2C-186.md . Read them whole before pass 2.
+
+In short: nothing moves for the stick's knob (its travel is not a laid part); the hit number touching the clock is the stand-in field's; the bar's fill key leaving is accepted; the final form's icon reads weak in slot 3, as you said: the gold rim comes with `slot.hud.final`, and you draw that slot again when the piece is loaded (I mail you). Pictures of pass 1 stand under (a): same layout md5 after the library's twenty-first stamp and none of load 2's pieces named; say both in the row. `slot.hud` is one of the 21 names load 2 brings, so every HUD picture that draws a slot is drawn again.
+
+Pass 2 does not start before my mail that the twenty-first stamp is in (load 2 is planned for 5:30 PM MT; render slots held from about 5:20 PM). Until then: row and reading up to P2C-186, no render.

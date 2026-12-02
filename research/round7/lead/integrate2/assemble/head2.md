@@ -18,6 +18,7 @@ The rows by subject:
 - LR492 to LR510: one row for each screen or group of screens, written by the helper that composed it: HUD (LR492), Level up (LR493), Chest (LR494), Evolve (LR495), Boss (LR496), Lessons (LR497), Pause (LR498), Results (LR499), Title and Main (LR500), World map (LR501), Land view (LR502), Loadout (LR503), Stable (LR504), Upgrades (LR505), Store (LR506), Codex (LR507), Settings (LR508), Saves (LR509), Ending (LR510).
 - LR511: the compose tool's releases and the library's stamps. LR512: the words: keys, longest values, capitals, the glue of a line's last two words.
 - LR513: the stores, the road from the finished showcase to the App Store and Google Play. LR514: long rows stand as files. LR515: the window rule, which layout a window gets and at what scale.
+- LR516: the pack pages, built with the game and switched off in the showcase. LR517: the pack pages' layouts, a pack's picture and the sample packs, written by the helper that composed them.
 
 A long row stands whole as a file, `game-plan/rulings/LR<n>.md`, and the table keeps a summary that ends with the pointer (LR514).
 

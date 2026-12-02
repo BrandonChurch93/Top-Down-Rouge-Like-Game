@@ -1,0 +1,8 @@
+Project Planner, 5:01 PM MT, Tue Dec 1, 2026 (clock read). New work for Settings, beside your pass 1: one row.
+
+- The ruling: `lead/integrate3/rulings_out/P2C-184.md` (b), (g), (l). Brandon asked on Dec 1 for the pages where packs are bought to be built with the game and left out of the showcase. Settings gains the row `Restore purchases` (key `menu.settings.restore`), drawn only in a build with packs switched on; without packs Settings stays exactly as it stands.
+- Its place: with the rows the stores ruling added after Credits (S22 in `lead/integrate3/RULING-STORES.md`): `Version`, `Licences`, `Privacy policy`, `Support`, and from version 1.1 `Privacy choices` and `Report an ad`. Say where among them you put it and why; a row that acts stands apart from rows that only open a page, if your list already makes that difference.
+- It runs only on the player's press. Its three answers stand on a notice of the kind Settings already uses: `Purchases restored.`, `Nothing to restore.`, `Could not restore. Try again.` (keys in P2C-184 (l)). While it runs the row waits and cannot be pressed twice.
+- Lay it out and count without pictures at the three Text sizes on the four shapes. Then draw, with pass 2 or sooner if the slot is free: the list with the row on the four shapes at 100%, one notice on the four shapes, and the fullest at 150%. New moments beside the old ones, named so that nobody takes one for the other.
+- LR508 gains the point, and `look/RULES.md` the form with packs. Mail the keys' rooms to `/root/text_tools_builder`.
+- Kit load 2 is planned for 5:30 PM MT; do not render across it. Report with your pass 2 report, or sooner if something stops you.

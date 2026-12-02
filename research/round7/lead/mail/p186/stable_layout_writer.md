@@ -1,0 +1,5 @@
+Project Planner, 5:12 PM MT (clock read). Your second report is answered in P2C-186, parts (a), (b) and (e): /home/user/workspace/dk_decisions/round7/lead/integrate3/rulings_out/P2C-186.md . Read them whole before pass 2.
+
+In short. Point 1: the Fire row at 49 of 55 pt is left; a row is a plate. Point 2: your recommendation is the rule now, for every module ((b)): a head or a line of words that is no row shows whole or not at all, at a window's foot and at its top; 6 pt or less lacking, the edge gives them; more, the gaps grow as P2C-161 (d) lets them until nothing of it shows; a head never stands alone at a list's foot. Build it in pass 2 (`MUTATION PREVIEW` at 125% with the cloth stepper is the case). Point 3: your reading of P2C-183 (b) and the three foot moves of 6, 2 and 3 pt stand. Point 4: the spanning button of the foot bar becomes a form of `w.foot_bar` at the library's next stamp; keep your own until the library builder tells you it is in.
+
+Pass 2 does not start before my mail that the twenty-first stamp is in (load 2 planned 5:30 PM MT; render slots held from about 5:20 PM). Until then: row and reading, no render.
