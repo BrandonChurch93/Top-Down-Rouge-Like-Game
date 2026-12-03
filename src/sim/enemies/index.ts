@@ -622,7 +622,7 @@ export const enemies: EnemiesModule = {
     }
     // The lead's ruling on `credit`: true for every body the rider's weapons or effects kill, a boss-owned
     // body and a helper included; a removal the rider did not earn goes by remove() and sends no kill.
-    ctx.emit({ type: 'enemyKilled', id: e.id, body: e.body, form: e.form, weapon, credit: true, pos: { x: e.pos.x, y: e.pos.y } });
+    ctx.emit({ type: 'enemyKilled', id: e.id, body: e.body, form: e.form, weapon, credit: true, helper: e.form === 'helper', pos: { x: e.pos.x, y: e.pos.y } });
     noteDeparture(state, e, true, weapon);
   },
 
