@@ -11,7 +11,7 @@ import { catalogue, rosters, SOUND_KEY_ANY, SOUND_KEY_JOIN, soundTriggers } from
 import type { SettingName } from '../../../../src/data/index';
 import { addEnemy, makeFixture } from '../../../../src/sim/contract/index';
 import type { DamageClass, DataId, Enemy, Fixture, Hazard, SimEvent, Vec } from '../../../../src/sim/contract/index';
-import type { CardKeys, Gait, HandSays, Host } from '../../../../src/sim/enemies/frame';
+import type { CardKeys, Gait, HandSays, Host, Laid } from '../../../../src/sim/enemies/frame';
 import { bagOf, cardsOfElite, eliteNumber, elites } from '../../../../src/sim/enemies/elites/index';
 import type { Card, EliteBag } from '../../../../src/sim/enemies/elites/index';
 import { shapeTouchesRider } from '../../../../src/sim/rider/geometry';
@@ -20,11 +20,23 @@ import { rider as riderModule } from '../../../../src/sim/rider/index';
 /** A link the hand asked of the host; `pushCap` is there only where the hand handed one in. */
 export interface Link { by: number; targets: number[]; until: number; speedOnly: boolean; pushCap?: number }
 
+/**
+ * One asking of the way out (src/sim/enemies/frame.ts): by `place` for a card's first warning, by `room` for
+ * a later warning of a card under way; the body, or null for a thing that has none; the shapes handed in.
+ */
+export interface Ask { tick: number; how: 'place' | 'room'; body: number | null; laid: Laid[] }
+
 export interface EliteBed extends Fixture {
   e: Enemy;
   cards: Card[];
   /** The frame's host and the two calls of the land's shared count (the module adds them to the frame in ENEMIES BUDGET). */
-  host: Host & { place(e: Enemy): boolean; free(e: Enemy): void };
+  host: Host & { place(e: Enemy, laid?: () => readonly Laid[]): boolean; free(e: Enemy): void; room(e: Enemy | null, laid: readonly Laid[]): boolean };
+  /** Every asking of the way out, in order. */
+  asked: Ask[];
+  /** What the rider's way out answers an asking: true, he keeps one. */
+  out: (laid: readonly Laid[], how: Ask['how']) => boolean;
+  /** The hazards `wayHolds` has read. */
+  known: number[];
   /** What the host answers to `place`: whether the land's count has a place free. */
   room: boolean;
   /** The body holds a place of the count. */
@@ -34,6 +46,8 @@ export interface EliteBed extends Fixture {
   /** The body leaves as the module has it leave: the hand's `leave`, and the module frees its place. */
   leave(): void;
   links: Link[];
+  /** Every part the hand took off the field (Host.escape), and the tick. */
+  escaped: { id: number; tick: number }[];
   /** Every unlink the hand asked of the host. */
   unlinks: { by: number; tick: number; targets?: number[] }[];
   /** The gaits the hand asked a stride of, in order: the band between cards alone asks one. */
@@ -130,12 +144,45 @@ export function idByName(name: string): { id: DataId; land: string } {
  * time turns away the next. Without it the rider is a place alone and nothing is ever taken.
  */
 /**
+ * Keep a way out, on every tick of every ride (ENEMIES-behaviours.md l.39, "cancel it before showing any mark
+ * or wind-up"): a shape of the hand that hurts was asked of the way out before it was laid. Laid on the tick
+ * of its asking and still in its tell, it is the asked shape itself with its two ticks; laid later (a mark
+ * of the card that waits its turn, which a held tick moves), it is a shape of that kind with its length of
+ * harm. The one thing never asked: a mark that follows a shot to its end, whose place no asking can know.
+ */
+function wayHolds(bed: EliteBed): void {
+  const tick = bed.state.clock.tick;
+  for (const h of bed.state.hazards) {
+    if (h.owner !== 'enemies' || h.own['elite'] !== true || h.own['harm'] !== true || bed.known.includes(h.id)) continue;
+    bed.known.push(h.id);
+    if (h.tellAt !== tick) continue;
+    const card = bed.cards.find((c) => c.heading === h.card);
+    if (card && card.acts.some((a) => a.marks.some((m) => m.ends > 0 && m.form === h.own['form']))) continue;
+    const same = (l: Laid, a: Ask): boolean => (a.tick === tick && h.phase === 'tell'
+      ? l.from === h.liveAt && l.to === h.endAt && JSON.stringify(l.shape) === JSON.stringify(h.shape)
+      : l.shape.kind === h.shape.kind && l.to - l.from === h.endAt - h.liveAt);
+    expect(bed.asked.some((a) => a.laid.some((l) => same(l, a))), `the ${String(h.own['form'])} of "${h.card ?? h.attack}" laid on tick ${tick} was asked of the way out`).toBe(true);
+  }
+}
+
+/**
  * `veteran`: the bed's level is the first on which the elites wear their veteran trim (ENEMIES-elites.md l.24),
  * by the data's own name of it, and `cards` are the veteran's.
  */
 export function makeEliteBed(elite: string, takes = false, veteran = false): EliteBed {
   const f = takes ? makeFixture({ modules: { rider: riderModule } }) : makeFixture();
   const { state, ctx, data } = f;
+  // The module's own line of a birth (src/sim/enemies/index.ts spawn; contract 3, E2, SpawnRequest.parent): the
+  // body names the one that made it. The contract's stand-in leaves it out; a part is known by it.
+  const born = f.modules.enemies.spawn;
+  f.modules.enemies = {
+    ...f.modules.enemies,
+    spawn: (s, c, request) => {
+      const made = born(s, c, request);
+      if (request.parent !== undefined) made.parent = request.parent;
+      return made;
+    },
+  };
   if (veteran) state.meta.level = { ...state.meta.level, level: data.number('elite_veteran_from_level') };
   const links: Link[] = [];
   const children: Enemy[] = [];
@@ -153,8 +200,8 @@ export function makeEliteBed(elite: string, takes = false, veteran = false): Eli
   state.rider.vel = { x: 0, y: 0 };
   const e = body(found.id, 'namedElite', 0, 0, radius);
   const bed: EliteBed = {
-    ...f, e, links, unlinks: [], gaits: [], children, says: null, may: true, wall: null, hits: [],
-    room: true, held: false, places: { took: [], gave: [], refused: [] },
+    ...f, e, links, unlinks: [], escaped: [], gaits: [], children, says: null, may: true, wall: null, hits: [],
+    room: true, held: false, places: { took: [], gave: [], refused: [] }, asked: [], out: () => true, known: [],
     leave: () => {
       elites.leave(state, ctx, e);
       bed.held = false;
@@ -164,15 +211,26 @@ export function makeEliteBed(elite: string, takes = false, veteran = false): Eli
       mayStart: () => bed.may,
       // The land's shared count, as the module's owner worded the seam (Dec 3, 2026, 5:42 AM MT): `place` is
       // true while the body holds one and changes nothing; `free` twice does nothing.
-      place: () => {
+      // Keep a way out (the owner's ENEMIES 8, Dec 3, 2026, 8:26 AM MT): the shapes are asked for only when a
+      // place is the body's to take, and with no way out no place is taken.
+      place: (b, laid) => {
         if (bed.held) return true;
         if (!bed.room) {
           bed.places.refused.push(state.clock.tick);
           return false;
         }
+        if (laid) {
+          const shapes = [...laid()];
+          bed.asked.push({ tick: state.clock.tick, how: 'place', body: b.id, laid: shapes });
+          if (!bed.out(shapes, 'place')) return false;
+        }
         bed.held = true;
         bed.places.took.push(state.clock.tick);
         return true;
+      },
+      room: (b, laid) => {
+        bed.asked.push({ tick: state.clock.tick, how: 'room', body: b ? b.id : null, laid: [...laid] });
+        return bed.out(laid, 'room');
       },
       free: () => {
         if (!bed.held) return;
@@ -196,7 +254,13 @@ export function makeEliteBed(elite: string, takes = false, veteran = false): Eli
       // No card of the sixteen as built strikes a body, dies of itself or leaves of itself.
       hurt: () => { throw new Error('An elite card asked the host to hurt a body'); },
       perish: () => { throw new Error('An elite card asked the host for its own death'); },
-      escape: () => { throw new Error('An elite card asked the host to leave'); },
+      // A part alone leaves by the hand's word (contract 3A3: the thing a card planted, recalled or broken).
+      escape: (b) => {
+        if (b.form !== 'part') throw new Error('An elite card asked the host to leave');
+        b.gone = true;
+        b.targetable = false;
+        bed.escaped.push({ id: b.id, tick: state.clock.tick });
+      },
       link: (by, targets, until, speedOnly, pushCap) => {
         links.push({ by: by.id, targets: targets.map((t) => t.id), until, speedOnly, ...(pushCap === undefined ? {} : { pushCap }) });
         // The module's own record of a link (src/sim/enemies/hand.ts `linked` reads it).
@@ -249,6 +313,7 @@ export function makeEliteBed(elite: string, takes = false, veteran = false): Eli
         } else bed.says = elites.think(state, ctx, e, bed.host);
         actHolds(bed);
         placeHolds(bed);
+        wayHolds(bed);
         if (takes) {
           riderModule.takeHits(state, ctx);
           for (const ev of ctx.takeEvents()) if (ev.type === 'riderHit') bed.hits.push({ tick: state.clock.tick, class: ev.class, attack: ev.attack });
@@ -470,7 +535,7 @@ export function prove(p: Proof): { bed: EliteBed; seen: Seen } {
   expect(recoveries.map((b) => b.hazard)).toEqual([-1]);
   if (card.acts.length === 1 && !card.chain) expect(seen.end - recoveries[0]!.tick).toBe(card.from === 'start' ? card.recovery - card.acts[0]!.strike : card.recovery);
   // The sound answers the card under its own name: a cue of the data for its tell and one for its strike, keyed by
-  // the body, the card's name and the beat (the keys of L032 and L033 were `Lance-Charge` until the data's DV22).
+  // the body, the card's name and the beat (the keys of L032 and L033 were `Lance-Charge` until the data's DV23).
   for (const beat of ['tell', 'strike']) expect(cued('attackBeat', [bed.e.body, card.name, beat]), `a cue for ${card.name}, ${beat}`).toBe(true);
 
   // It ends: the body is the module's again and the card waits its cooldown from the recovery's end (a card
@@ -498,3 +563,52 @@ export function polar(d: number, deg: number): Vec {
   const a = (deg * Math.PI) / 180;
   return { x: d * Math.cos(a), y: d * Math.sin(a) };
 }
+
+/** A number of a card by its key (src/data, read by name). */
+export type PlayNumber = (key: string) => number;
+type N = PlayNumber;
+/** One card and where its "When" has the rider, for a test that plays every card of the 32 once. */
+export interface Play { heading: string; rider: (n: N) => { x: number; y: number }; setup?: (bed: EliteBed, n: N) => void }
+
+const mid = (n: N): { x: number; y: number } => ({ x: half(n('rangeFrom_L') + n('range_L')), y: 0 });
+const far = (n: N): { x: number; y: number } => ({ x: n('range_L'), y: 0 });
+const near = (n: N): { x: number; y: number } => ({ x: half(n('range_L')), y: 0 });
+const reach = (n: N): { x: number; y: number } => ({ x: n('reach_L'), y: 0 });
+/** A rally needs a body to link: a walker of the caster's land inside its reach. */
+const ally = (bed: EliteBed, n: N): void => void bed.regular(half(n('reach_L')), 0);
+
+/** The 32 cards in the plan's order, each with the rider where its "When" has him (as in the card's own test). */
+export const PLAYS: readonly Play[] = [
+  { heading: 'Shield-Wall Rally, Ironclad Captain', rider: reach, setup: ally },
+  { heading: 'Heavy Cleave, Ironclad Captain', rider: near },
+  { heading: 'Kennel Call, Houndmaster', rider: mid },
+  { heading: 'Chain-Collar Lash, Houndmaster', rider: mid },
+  { heading: 'Triple Briar Lunge, Alpha Dire Wolf', rider: mid },
+  { heading: 'Pack Snarl, Alpha Dire Wolf', rider: reach, setup: ally },
+  { heading: 'Crossed Hex-Wands, Elder Briar Witch', rider: mid },
+  { heading: 'Briar Ring Call, Elder Briar Witch', rider: far },
+  { heading: 'Acid Stampede, Bile-Belly Troll', rider: mid },
+  { heading: 'Belly Belch, Bile-Belly Troll', rider: (n) => ({ x: half(n('near_L')), y: 0 }) },
+  { heading: 'Drowned Toll, Coven Mire-Witch', rider: far, setup: ally },
+  { heading: 'Mire Grasp, Coven Mire-Witch', rider: mid },
+  { heading: 'Obsidian Lance-Charge, Obsidian Scarab-Guard', rider: mid },
+  { heading: 'Horn-Toss Fissure, Obsidian Scarab-Guard', rider: mid },
+  { heading: 'Solar Standard, Sun-Priestess', rider: reach, setup: ally },
+  { heading: 'Sunburst Split-Orb, Sun-Priestess', rider: far },
+  { heading: 'Glacial Cleave, Frost Giant Jarl', rider: near },
+  { heading: 'Frost-Wake Drag, Frost Giant Jarl', rider: mid },
+  { heading: 'Crystal Hail Fan, Blizzard Caller', rider: mid },
+  { heading: 'Drift Summon, Blizzard Caller', rider: far },
+  { heading: 'Twin-Blade Rush, Dread Champion', rider: far },
+  { heading: 'X-Cleave Finish, Dread Champion', rider: far },
+  { heading: 'Tri-Orb Barrage, Brimstone Warlock', rider: mid },
+  { heading: 'Cinder Muster, Brimstone Warlock', rider: far },
+  { heading: 'Glamour Spear-Vault, Huntsman of the Glade', rider: mid },
+  { heading: 'Chain-Snare Orbit, Huntsman of the Glade', rider: near },
+  { heading: 'Fairy Ring Snare, Armillary Countess', rider: mid },
+  { heading: 'Armillary Ring-Volley, Armillary Countess', rider: mid },
+  { heading: 'Cardinal Bastion March, Judicator of the Gate', rider: (n) => ({ x: half(n('rangeFrom_L') + n('range_L')), y: half(n('axis_L')) }) },
+  { heading: 'Judgement Halberd-Cross, Judicator of the Gate', rider: (n) => ({ x: half(n('range_L')), y: half(n('range_L')) }) },
+  { heading: 'Resonant Chime-Staff, Chime Caller', rider: mid },
+  { heading: 'Harmonic Cadence, Chime Caller', rider: reach, setup: ally },
+];
