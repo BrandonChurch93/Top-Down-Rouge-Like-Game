@@ -1,5 +1,72 @@
 # bodies_builder (Q3, bodies): report, newest on top
 
+## Dec 3, 2026, BODY (the Boar Raider, painted and moved; branch agent/world-bodies)
+
+Start: 12:53 AM MT (the lead's mail). Written at 1:55 AM MT. Labels: MEASURED is what I ran or measured on the files; STATED is what a file of the repo or a mail says; UNKNOWN is said so.
+
+### What the rev holds
+
+- `src/world/bodies/clip.ts`: the clips of a regular's painted body out of the plan (`src/data`): which key shows at which tick of which clip, and what the code adds (squash, tilt, the walk's bob, the idle's breath, the death's fade). A pose is arithmetic on the tick and the item, nothing else.
+- `src/world/bodies/regular.ts`: the painter. It lays the contact shadow, the key, the outline pair and, on the flash flag, the key's white shape; feet and shadow on the item's ground point; mirrored by the facing.
+- `src/world/bodies/index.ts`: `installBodies()` names the painter for kind `enemy`, look `enemy_la1_boar_raider`, form `regular`, in the pack `la1`. No other body is named: each stays the scene's stand-in.
+- `src/world/bodies/plan.ts`, `plan-lines.mjs`, `plan-lines.json`: the 18 values of the plan's prose that no file of `src/data` holds, read from `game-plan/` by file and line (`--check` in the tests).
+- `src/world/bodies/dev/`: a dev page (the build's scene on the build's render path, a run of the real rules ridden by inputs alone; `installBodies()` and the sheets' `enter` for `la1` and `common`; strips of the body alone through the same painter) and `still.mjs`. No part of the built site.
+- `assets-src/body-la1-boar-raider/`: 8 sheets in use, 23 keys, 23 edges, 23 flashes, `part.json` with `from` on each frame, `marks.json`, `RECIPE.md`, the proofs. `assets-src/body-common/`: the shadow, made by code.
+- `tests/world/bodies/`: keys (6), clip (13), painter (9), timeline (6).
+- Merged: main `f878077c` (the seam) and `origin/agent/world-sheets a80fb601` (PACK: `paint`, `frameInfo`, `enter`, `npm run art`), the second at /root/sheets_builder's ask of 1:43 AM MT for PAINTED 1.
+
+### MEASURED
+
+- `npm test`: 171 files, 2274 passed, 0 failed, 32 skipped; `tsc --noEmit` clean inside it. `npm run build`: built, 698 files in dist/. `npm run art -- --src assets-src --out out/work/try`: 2 packs, `la1` 69 frames on one sheet 512x500 (190,858 bytes as WebP), `common` 1 frame; `--check`: whole.
+- `node src/world/bodies/dev/still.mjs --seed 20261202 --at 90 --clip 5`: at each window `installBodies named 1, packs entered la1, common`, no request to another site, no error of the page. Tick 5400 of a run of the real rules:
+
+| Window | Bodies in the run | Boars in the view | px a L | Parts, stand-ins only | Parts, boars painted | Pictures laid |
+|---|---|---|---|---|---|---|
+| wide 1920x1080 | 68 | 52 | 80.00 | 635 | 375 | 156 |
+| iPad 2048x1536 | 76 | 60 | 98.53 | 694 | 394 | 180 |
+| upright phone 1179x2556 | 66 | 49 | 96.44 | 621 | 376 | 147 |
+| sideways phone 2556x1179 | 74 | 58 | 96.44 | 678 | 388 | 174 |
+
+  Three pictures a boar (shadow, key, edge), and five parts fewer a boar: the scene's stand-in for him is no longer laid. The other bodies (the hounds) are stand-ins still.
+- The timeline (`proof/Dusk Knight - Boar Raider clips timeline upright phone.tsv`, 368 rows, one a frame at 60 a second, 96.44 px a L): the test builds it again and ticks on its rows line 1 (tell keys at the card's times within one frame), line 2 (in every 0.25 s window a key changes or the top of the body moves one device pixel or more; the death's fade left out), line 3 (the snap is one frame, the frame the tell ends), line 5 (the flash lasts HitFlash), line 7 (no recovery key leans back under upright). Lines 4 and 6 and line 5's rim accent need a ground mark; the Hook has none (`ENEMIES-animation.md` l.116). Line 8 (every fourth frame skipped) is the rules', not the picture's. Not made: the copy among 200 bodies, the grey copy, the Reduce Motion copy.
+
+### What the proof is, and what it is not
+
+- It is the real level: the build's scene and the real rules, seed 20261202, second 90. It is NOT the replay `replays/la1-1-none-seed-0.json`: the page rides by its own inputs (a slow round). `npm run view -- --replay` stands on agent/capture, which is not on my branch; I did not try it.
+- In the real level the boar walks and flashes only: the item carries no attack state yet (R7 of `kit/REQUESTS.md`, with CONTRACT 3). The Hook is proven on the dev page (the page says when each boar plays it, on the card's times, in the stills named `hook` and the clip) and in the timeline. The stills named `painted` are with no such help.
+- The clip is 300 frames, one a tick, wide, Hook on, encoded H.264 at 60 a second.
+- No picture got a number: the comparison sets do not exist.
+
+### What a fresh eye would fault in the level (kinds of kit/FAULTS.md; the keys' own faults stand in RECIPE.md)
+
+- does not match the approved picture: the ivory companion of the edge pair (LR323; `BALANCE-feel.md` l.215, l.220) reads as a pale ring round every boar and as a pale net over a packed crowd; EN1-1 at the same size wears none.
+- one thing reads as another: in the middle of a packed crowd the boars cover one another (0.55 L tall on a round of 0.20 L): the crowd reads as armour and shields, single boars at its rim read as boars.
+- sameness: one facing, four walk keys, a few ticks apart by id.
+- beside FX7-1: the floor, the knight and the other bodies are stand-ins, so the still does not look like FX7-1 anywhere but in the boars; FX7-1's boars are drawn far larger in their frame than the plan's 0.55 L.
+
+### PICKS (7)
+
+1. One sheet a clip with EN1-1 first as a figure of known size (`kit/03-METHOD.md` l.89).
+2. Whole painted keys with shadow, squash and tilt by code (`kit/03-METHOD.md` l.91; `ENEMIES-animation.md` section 3).
+3. 426 px of the source stand for 0.55 L (`BALANCE-feel.md` l.235).
+4. The strike's keys come from two sheets: S1 and S2 of take 3, S3 of take 2 (`ENEMIES-behaviours.md` l.84).
+5. The shadow is no wider than the body's drawn length: min(0.75 L, drawn length), the plan's shape kept (`BALANCE-feel.md` l.222, l.235).
+6. The shares of the code's motion inside the plan's limits (walk lean, breath, hunch) are constants named in `clip.ts` (`ENEMIES-animation.md` l.29, l.47, l.70 to l.72).
+7. The flash is the key's white shape laid over it at full alpha, until the sink's `add` word is in the contract.
+
+### Takes (the tripwire's count)
+
+15 made, 8 sheets in use: move 3 of 12, idle and hit 2, arrival 2, wind-up 2, strike 3, recovery 2, death 1. Model MEASURED on each file's own block: `gpt-image-2.6-flare`. No take since 1:27 AM MT.
+
+### NOT DONE, open
+
+- The proof from the replay file; the Hook in the real level (waits on R7).
+- The plan's line on gaps narrower than two pixels in the edge (`derive.py`).
+- `installBodies()` is called by no file of the game yet, and no file enters `common` beside `la1`: asked of the lead.
+- The 18 values of `plan-lines.json` have no name in `src/data`: asked of the lead.
+- The keys' faults of RECIPE.md (the tunic's flap, the buckler across the strike, the walk's two contact keys, the death not taken again).
+- The Gargoyle Hound and the elite rim (P8).
+
 ## Dec 3, 2026, BODY KEYS (the Boar Raider's keys; branch agent/world-bodies)
 
 Start: 12:53 AM MT (the lead's mail). Labels: MEASURED is what I ran or measured on the files; STATED is what a file of the repo says; UNKNOWN is said so.

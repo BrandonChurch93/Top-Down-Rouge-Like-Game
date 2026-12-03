@@ -14,6 +14,7 @@ Run: node src/world/bodies/dev/still.mjs --seed <seed> --at <second> --clip 5
      (nearest pixel), beside EN1-1 at the game's size at 100 and 400 percent; under it the same crowd with the
      page's Hook on; under that the strips of the body alone (Hook key by key; the snap tick by tick; the walk;
      idle, arrival, hit with its flash, death);
+  the pair: the wide still with no painter named (the scene's stand-ins) beside the same tick painted;
   the clip: the frames of out/work/bodies/clip/ as an mp4 at the rules' step.
 
 No size is typed: the stills' pixels a L are read from out/work/bodies/FACTS.json and the drawn length from
@@ -147,6 +148,14 @@ def main():
             yy += PAD
             sheet.alpha_composite(s, (PAD, yy)); yy += s.height
         save(sheet, f'Boar Raider in the level {label} at 100 and 400 percent beside EN1-1, with the Hook and the strips')
+
+    # the same tick with the scene's stand-ins (no painter named) and with the painted body, wide
+    if 'wide' in names:
+        on, off = still('wide', 'on'), still('wide', 'off')
+        pair = Image.new('RGB', (PAD * 3 + off.width + on.width, PAD * 2 + on.height), ground_of(on))
+        pair.paste(off, (PAD, PAD))
+        pair.paste(on, (PAD * 2 + off.width, PAD))
+        save(pair, 'Boar Raider stand-in and painted at the same tick in the level wide')
 
     clip = os.path.join(OUT, 'clip')
     if os.path.isdir(clip) and os.listdir(clip):

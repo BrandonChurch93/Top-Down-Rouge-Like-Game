@@ -1,11 +1,12 @@
 // The stills, the strips and the clip of the painted bodies, from their dev page (dev/index.html).
 //   node src/world/bodies/dev/still.mjs                the packs made of assets-src/ into out/work/bodies/pack/, then a run
-//                                                      of the real rules ridden by the dev rider to a second of the clock, in
+//                                                      of the real rules ridden by the page's own rider to a second of the clock, in
 //                                                      the four windows: a still with no painter, one with the Boar Raider
 //                                                      painted as the rules say him today (he walks), one with the page's
 //                                                      Hook on him; and the strips of the body alone at the window's size
 //   --windows wide,ipad   only the windows named     --seed 2   another seed (1 where none is given)     --at 60   another second
 //   --out out/work/x      another folder under out/ for what it writes
+//   --probe 30,45,60      only says, for each second named, how many boars stand in the view
 //   --clip 5              also the frames of that many seconds at the wide window, Hook on (out/work/bodies/clip/)
 // The page is served by the pinned Vite from the source, with no build: nothing here is in dist/.
 // The browser is the machine's own Chromium through playwright-core, headless, as tools/still.mjs has it.
@@ -68,23 +69,32 @@ try {
     page.on('pageerror', (e) => errors.push(String(e.message ?? e)));
     page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
     await page.goto(base + PAGE);
-    await page.waitForFunction(() => Boolean(window.sceneDev) && Boolean(window.bodiesDev), null, { timeout: 60000 }).catch(() => { throw new Error(`the bodies page did not start: ${errors.join(' | ') || 'no error was given'}`); });
+    await page.waitForFunction(() => Boolean(window.bodiesDev), null, { timeout: 60000 }).catch(() => { throw new Error(`the bodies page did not start: ${errors.join(' | ') || 'no error was given'}`); });
     const loaded = await page.evaluate(() => window.bodiesDev.load());
-    await page.evaluate(([s]) => window.sceneDev.startRun('computer', s), [seed]);
-    const got = await page.evaluate(([sec]) => window.sceneDev.rideTo('clock', sec), [second]);
+    await page.evaluate(([s]) => window.bodiesDev.startRun('computer', s), [seed]);
+    if (typeof a.probe === 'string') {
+      // which second shows the crowd: the boars in the view at each second named, and nothing else
+      for (const sec of a.probe.split(',').map(Number)) {
+        const p = await page.evaluate(([x]) => window.bodiesDev.rideTo(x), [sec]);
+        console.log(`bodies still: ${name}: ${p.clockS.toFixed(0)} s (${p.end}): bodies ${p.enemies}, boars ${p.boars}, in the view ${p.boarsInView}`);
+      }
+      await context.close();
+      continue;
+    }
+    const got = await page.evaluate(([sec]) => window.bodiesDev.rideTo(sec), [second]);
     if (got.end !== 'reached') { failed = true; console.error(`bodies still: ${name}: second ${second} was not reached (${got.end})`); }
     for (const mode of ['off', 'on', 'hook']) {
       const shot = await page.evaluate(([m]) => {
         window.bodiesDev.paint(m);
         window.bodiesDev.asked();
-        const counts = window.sceneDev.show(0.5, 'none');
-        const url = window.sceneDev.png(0.5, 'none');
+        const counts = window.bodiesDev.show(0.5);
+        const url = window.bodiesDev.png(0.5);
         return { url, counts, asked: window.bodiesDev.asked() / 2 };
       }, [mode]);
       const file = `${OUT}/level-${name}-${mode}.${STILL_KIND}`;
       const sha256 = save(file, shot.url);
-      facts.push({ file, window: name, width, height, seed, clockS: got.clockS, tick: got.tick, bodies: got.enemies, pxPerL: got.pxPerL, painter: mode, parts: shot.counts.parts, pictures: shot.counts.pictures, boarsPainted: shot.asked, sha256 });
-      console.log(`bodies still: ${file}  ${width}x${height}  ${got.clockS.toFixed(2)} s, bodies ${got.enemies}, ${got.pxPerL.toFixed(2)} px a L; painter ${mode}: parts ${shot.counts.parts}, boars painted ${shot.asked}`);
+      facts.push({ file, window: name, width, height, seed, clockS: got.clockS, tick: got.tick, bodies: got.enemies, boars: got.boars, boarsInView: got.boarsInView, standIns: shot.counts.standIns, pxPerL: got.pxPerL, painter: mode, parts: shot.counts.parts, pictures: shot.counts.pictures, boarsPainted: shot.asked, sha256 });
+      console.log(`bodies still: ${file}  ${width}x${height}  ${got.clockS.toFixed(2)} s, bodies ${got.enemies}, boars in the view ${got.boarsInView}, ${got.pxPerL.toFixed(2)} px a L; painter ${mode}: parts ${shot.counts.parts}, pictures ${shot.counts.pictures}, stand-ins flagged ${shot.counts.standIns}, painter asked ${shot.asked}`);
     }
     // The strips of the body alone, at this window's pixels a L: 100 percent and 400 percent.
     const hook = await page.evaluate(() => window.bodiesDev.hook);
@@ -113,7 +123,7 @@ try {
       await page.evaluate(() => window.bodiesDev.paint('hook'));
       const hz = Math.round(got.tick / got.clockS);
       for (let i = 0; i < clipS * hz; i++) {
-        const url = await page.evaluate(([sec]) => { window.sceneDev.rideTo('clock', sec); return window.sceneDev.png(0, 'none'); }, [second + (i + 1) / hz]);
+        const url = await page.evaluate(([sec]) => { window.bodiesDev.rideTo(sec); return window.bodiesDev.png(0); }, [second + (i + 1) / hz]);
         writeFileSync(at(`${dir}/${String(i).padStart(4, '0')}.${STILL_KIND}`), pngBytes(url));
       }
       facts.push({ clip: dir, window: name, width, height, frames: clipS * hz, perSecond: hz, fromClockS: second, painter: 'hook' });
@@ -121,7 +131,8 @@ try {
     }
     await page.evaluate(() => window.bodiesDev.paint('off'));
     if (errors.length) { failed = true; console.error(`bodies still: errors of the page at ${name}: ${errors.join(' | ')}`); }
-    console.log(`bodies still: ${name}: packs ${loaded.frames} frames at ${loaded.pxPerL.toFixed(2)} px a L; requests to another site: ${outside.length}`);
+    console.log(`bodies still: ${name}: installBodies named ${loaded.named}, packs entered ${loaded.entered.join(', ')}, made at ${loaded.pxPerL.toFixed(2)} px a L; requests to another site: ${outside.length}`);
+    if (loaded.named < 1 || loaded.entered.length < 2) { failed = true; console.error(`bodies still: ${name}: the painter or a pack did not stand`); }
     if (outside.length) failed = true;
     await context.close();
   }

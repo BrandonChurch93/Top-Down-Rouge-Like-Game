@@ -1,56 +1,49 @@
-// The dev page of the painted bodies (index.html). It is the dev page of a level's scene (the same canvas,
-// the same real run, the same `window.sceneDev`), and on top of it `window.bodiesDev`:
-//   load()        reads the packs that the sheets' packer made of assets-src/ (out/work/bodies/pack/) and
-//                 makes a texture a frame; the game itself will do this through `enter(pack)`;
-//   paint(mode)   names the Boar Raider's painter in the register: 'off', 'on' (what the rules say today:
+// The dev page of the painted bodies (index.html): the scene of the build (createLevelScene of
+// src/scenes/level/index.ts) on the one render path of the build (src/core/renderer.ts), shown a run of the
+// real rules (createSim of src/sim/index.ts with the modules of the registry) which this page rides by inputs
+// alone. Nothing here is the scene's: the scene asks `lookFor`, the painter lays frames, the scene's own sink
+// draws them. The page reads no clock. On `window.bodiesDev`:
+//   startRun, rideTo, show, png   the run and its picture;
+//   load()        the game's own way in: `installBodies()` names the painters and the sheets' `enter` loads the
+//                 packs that the sheets' packer made of assets-src/ (here from out/work/bodies/pack/);
+//   paint(mode)   the Boar Raider's line in the register: 'off', 'on' (what the rules say today:
 //                 he walks, and flashes when hit) or 'hook' (the page itself says when each boar plays the
 //                 Hook, on the card's times, until R7 of kit/REQUESTS.md brings the state from the rules);
 //   strip(...)    the body alone on a flat ground, drawn by the same painter through a sink of the page's own:
 //                 one figure a moment asked.
 // Nothing here is in the built site, and nothing here is a number of the game: the page's own choices are named.
-import { Application, Assets, Container, Rectangle, Sprite, Texture } from 'pixi.js';
+import { Application, Container, Sprite } from 'pixi.js';
+import { createStage, finish } from '../../../core/renderer';
+import { settingNumber } from '../../../data/index';
+import { CAP_ROW_NAMES, STEER_GRID, buildModules, createSim, firstRideStart, viewOf } from '../../../sim/index';
+import type { CapRowName, InputBody, Sim, State } from '../../../sim/index';
+import { createLevelScene } from '../../../scenes/level/index';
+import type { LevelView } from '../../../scenes/level/view';
 import type { WorldItem, WorldPainter, WorldSink } from '../../../contracts/world';
 import { enemyAttackNumber } from '../../../data/index';
-import { setFrameSource } from '../../../scenes/level/view';
-import '../../../scenes/level/dev/dev';
 import { ticksOf } from '../../../sim/contract/ticks';
-import { register, unregister } from '../../index';
+import { enter, entered, frame, frameInfo, register, unregister } from '../../index';
 import { attackAt, clipsOf } from '../clip';
 import type { Moment } from '../clip';
-import { PAINTED } from '../index';
+import { PAINTED, installBodies } from '../index';
 import { bodyOfPlan } from '../plan';
-import type { FrameBook, FrameFacts } from '../regular';
 import { regularBody, regularPainter } from '../regular';
 
-interface PackFrame extends FrameFacts { sheet: number; x: number; y: number; w: number; h: number }
-interface Pack { pack: string; pxPerL: number; sheets: { file: string }[]; frames: Record<string, PackFrame> }
-
-/** Where the packer was told to write (still.mjs runs it first); the packs the bodies read. */
+/** Where still.mjs tells the packer to write; the packs the body reads: its keys and the shadow all bodies share. */
 const PACK_BASE = '/out/work/bodies/pack/';
-const PACKS = ['la1', 'common'];
+const PACKS = [...new Set([...PAINTED.map((b) => b.pack), 'common'])];
 const BOAR = PAINTED[0]!;
 
-const facts = new Map<string, FrameFacts>();
-const textures = new Map<string, Texture>();
-let pxPerL = 0;
-const book: FrameBook = (name) => facts.get(name) ?? null;
-
-async function load(): Promise<{ frames: number; pxPerL: number }> {
-  for (const name of PACKS) {
-    const json = (await (await fetch(`${PACK_BASE}${name}/pack.json`)).json()) as Pack;
-    pxPerL = json.pxPerL;
-    const sheets: Texture[] = [];
-    for (const s of json.sheets) sheets.push((await Assets.load(`${PACK_BASE}${name}/${s.file}`)) as Texture);
-    for (const [frame, f] of Object.entries(json.frames)) {
-      facts.set(frame, { wL: f.wL, hL: f.hL, ax: f.ax, ay: f.ay });
-      textures.set(frame, new Texture({ source: sheets[f.sheet]!.source, frame: new Rectangle(f.x, f.y, f.w, f.h) }));
-    }
-  }
-  return { frames: facts.size, pxPerL };
+/** The game's own way in: the painters named by `installBodies`, the packs entered by the sheets' `enter`. */
+async function load(): Promise<{ named: number; entered: string[]; pxPerL: number }> {
+  const named = installBodies();
+  for (const name of PACKS) await enter(name, PACK_BASE);
+  const json = (await (await fetch(`${PACK_BASE}${BOAR.pack}/pack.json`)).json()) as { pxPerL: number };
+  return { named, entered: PACKS.filter((n) => entered(n)), pxPerL: json.pxPerL };
 }
 
 const body = regularBody(BOAR.id, BOAR.part);
-const real = regularPainter(body, book);
+const real = regularPainter(body, frameInfo);
 const hook = clipsOf(bodyOfPlan(BOAR.id)).attacks.values().next().value!;
 /** The Hook from its tell to the end of its cooldown, in ticks: the card's own times (src/data). */
 const CYCLE = hook.times.tell + hook.times.strike + hook.times.recovery + ticksOf(enemyAttackNumber(hook.times.card, 'cooldown_s'));
@@ -67,12 +60,89 @@ const hooking: WorldPainter = (it, s) => real({ ...it, ...hookMoment(it.id, s.no
 let asked = 0;
 const counted = (p: WorldPainter): WorldPainter => (it, s) => { asked++; p(it, s); };
 
+/** 'off' takes the boar's line out of the register (the scene's stand-in shows); 'on' is the game's own line; 'hook' the page's. */
 function paint(mode: 'off' | 'on' | 'hook'): void {
-  unregister('enemy', BOAR.id, 'regular');
-  setFrameSource(null);
-  if (mode === 'off') return;
-  setFrameSource((name) => textures.get(name) ?? null);
+  if (mode === 'off') { unregister('enemy', BOAR.id, 'regular'); return; }
   register('enemy', BOAR.id, 'regular', counted(mode === 'hook' ? hooking : real));
+}
+
+// ---- the run: the real rules, ridden by inputs alone ----
+const canvas = document.getElementById('stage') as HTMLCanvasElement;
+const width = window.innerWidth;
+const height = window.innerHeight;
+const stage = await createStage(canvas, width, height);
+const top = new Container();
+const scene = createLevelScene();
+top.addChild(scene.root);
+scene.resize(width, height);
+let run: Sim | null = null;
+/** The page's rider: seconds for one turn of his round. His way of riding, no number of the game. */
+const ROUND_S = 9;
+
+/** The inputs of one step: a slow round on the field; every overlay answered with its first choice. */
+function inputs(state: State, hz: number): InputBody[] {
+  const overlay = state.run.overlay;
+  if (overlay !== null) {
+    if (state.run.gateTick < overlay.inputFrom) return [];
+    if (overlay.kind === 'revive') return [{ type: 'prompt', prompt: 'revive', rise: true }];
+    if (overlay.kind === 'chest') {
+      if (overlay.stage === 'reveal') return [{ type: 'skip' }];
+      if (overlay.stage === 'choice') return [{ type: 'prompt', prompt: 'chestChoice', choice: overlay.choices[0] ?? null }];
+      return [{ type: 'prompt', prompt: 'chestCollect' }];
+    }
+    if (overlay.banishAsk !== null) return [{ type: 'cancel' }];
+    if (overlay.cards.length === 0) return [{ type: 'skip' }];
+    return [{ type: 'pick', position: 0 }];
+  }
+  const turn = (state.clock.tick / (ROUND_S * hz)) * 2 * Math.PI;
+  // `+ 0` so that no minus zero goes into an input.
+  return [{ type: 'steer', x: Math.round(Math.cos(turn) * STEER_GRID) + 0, y: Math.round(Math.sin(turn) * STEER_GRID) + 0 }];
+}
+
+function need(): Sim {
+  if (!run) throw new Error('No run is started: call bodiesDev.startRun first');
+  return run;
+}
+
+/** Start a run of the real rules in this window's view. */
+function startRun(row: string, seed: number): { w: number; h: number } {
+  if (!(CAP_ROW_NAMES as readonly string[]).includes(row)) throw new Error(`There is no cap row "${row}": the rows are ${CAP_ROW_NAMES.join(', ')}`);
+  run = createSim({ ...firstRideStart(), view: viewOf(width / height) }, seed, row as CapRowName, buildModules());
+  scene.reset();
+  return { w: run.state.view.w, h: run.state.view.h };
+}
+
+/** Ride the run to `seconds` of the rules' clock; the scene is ticked with every step's events, as the app ticks it. */
+function rideTo(seconds: number): { end: string; clockS: number; tick: number; enemies: number; boars: number; boarsInView: number; pxPerL: number } {
+  const sim = need();
+  const hz = settingNumber('sim_step_hz');
+  let end = 'stepCap';
+  // The most steps: twice the seconds asked, overlays included.
+  for (let steps = 0; steps < 2 * seconds * hz; steps++) {
+    if (sim.state.clock.tick >= seconds * hz) { end = 'reached'; break; }
+    if (sim.state.run.end !== null) { end = 'runOver'; break; }
+    const report = sim.step(inputs(sim.state, hz));
+    scene.tick(sim.state, report.events);
+  }
+  const st = sim.state, v = st.view;
+  const boars = st.enemies.filter((e) => e.body === BOAR.id);
+  const inView = boars.filter((e) => Math.abs(e.pos.x - v.x) < v.w / 2 && Math.abs(e.pos.y - v.y) < v.h / 2).length;
+  return { end, clockS: st.clock.tick / hz, tick: st.clock.tick, enemies: st.enemies.length, boars: boars.length, boarsInView: inView, pxPerL: Math.max(width / v.w, height / v.h) };
+}
+
+/** One picture on the canvas; what the scene's view counted for it. */
+function show(alpha: number): { parts: number; pool: number; dynamicShapes: number; pictures: number; standIns: number } {
+  scene.setDiagnostic('none');
+  scene.draw(need().state, alpha);
+  stage.renderer.render(top);
+  finish(stage);
+  return { ...(scene as LevelView).counts(), standIns: scene.standIns().length };
+}
+
+/** One picture, as a PNG data address: drawn and read in one call, before the browser lets the canvas go. */
+function png(alpha: number): string {
+  show(alpha);
+  return canvas.toDataURL('image/png');
 }
 
 // ---- the strip: the body alone, through the same painter and a sink of the page's own ----
@@ -100,8 +170,8 @@ async function strip(moments: StripMoment[], px: number, zoom: number, ground: n
   /** The page's own: the room a figure gets, in L (the keys' canvas is about one L wide). */
   const CELL_W = 1.1, CELL_H = 1.0, FOOT = 0.82;
   const w = Math.ceil(moments.length * CELL_W * px), h = Math.ceil(CELL_H * px);
-  const canvas = document.getElementById('strip') as HTMLCanvasElement;
-  if (!app) { app = new Application(); await app.init({ canvas, width: w, height: h, background: ground, antialias: false, preference: 'webgl', preserveDrawingBuffer: true }); app.stage.addChild(row); }
+  const alone = document.getElementById('strip') as HTMLCanvasElement;
+  if (!app) { app = new Application(); await app.init({ canvas: alone, width: w, height: h, background: ground, antialias: false, preference: 'webgl', preserveDrawingBuffer: true }); app.stage.addChild(row); }
   app.renderer.resize(w, h);
   app.renderer.background.color = ground;
   row.removeChildren().forEach((c) => c.destroy());
@@ -111,8 +181,8 @@ async function strip(moments: StripMoment[], px: number, zoom: number, ground: n
     const sink: WorldSink = {
       now,
       add: () => { /* a painted body lays no shape */ },
-      picture: (frame, x, y, sx, sy, rot, tint, alpha, ax = 0.5, ay = 0.5) => {
-        const t = textures.get(frame);
+      picture: (name, x, y, sx, sy, rot, tint, alpha, ax = 0.5, ay = 0.5) => {
+        const t = frame(name);
         if (!t) return;
         const s = new Sprite(t);
         s.anchor.set(ax, ay);
@@ -122,24 +192,24 @@ async function strip(moments: StripMoment[], px: number, zoom: number, ground: n
         s.tint = tint;
         s.alpha = alpha;
         row.addChild(s);
-        if (!frame.includes('/edge-') && !frame.includes('/flash-') && !frame.includes('shadow')) frames.push(frame);
+        if (!name.includes('/edge-') && !name.includes('/flash-') && !name.includes('shadow')) frames.push(name);
       },
     };
     const item = { kind: 'enemy', id: 0, x: (i + 0.5) * CELL_W, y: FOOT * CELL_H, x2: 0, y2: 0, size: 0, size2: 0, angle: 0, arc: 0, facing, look: BOAR.id, form: 'regular', t: 0, value: 1, flags: flash ? 1 : 0, ...at } as WorldItem;
     real(item, sink);
   });
   app.renderer.render(app.stage);
-  if (zoom === 1) return { url: canvas.toDataURL('image/png'), width: w, height: h, frames };
+  if (zoom === 1) return { url: alone.toDataURL('image/png'), width: w, height: h, frames };
   const big = document.createElement('canvas');
   big.width = w * zoom; big.height = h * zoom;
   const c = big.getContext('2d')!;
   c.imageSmoothingEnabled = false;
-  c.drawImage(canvas, 0, 0, w * zoom, h * zoom);
+  c.drawImage(alone, 0, 0, w * zoom, h * zoom);
   return { url: big.toDataURL('image/png'), width: w * zoom, height: h * zoom, frames };
 }
 
 const bodiesDev = {
-  load, paint, strip,
+  load, paint, strip, startRun, rideTo, show, png,
   body: BOAR.id,
   hook: { card: hook.card, tell: hook.times.tell, strike: hook.times.strike, recovery: hook.times.recovery, cycle: CYCLE, keys: { windup: [...hook.windup.starts], strike: [...hook.strike.starts], recovery: [...hook.recovery.starts] } },
   clips: { move: body.clips.move.ticks, idle: body.clips.idle.ticks, arrival: body.clips.arrival.ticks, hit: body.clips.hit.ticks, death: body.clips.death.ticks },
