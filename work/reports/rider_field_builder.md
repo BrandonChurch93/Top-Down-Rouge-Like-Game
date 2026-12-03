@@ -2,6 +2,48 @@
 
 Branch `agent/rider-field`. Labels: MEASURED (run here: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## Dec 3, 2026, 7:55 AM MT: B WAY OUT 2 fee5eb1a (the cost, and one fault of rev 1 mended)
+
+The order: the lead's mail of 7:41 AM MT, "bring it under 1 ms if it costs no rule". It cost no rule. Main is 7fcf9876 as before (no new merge; origin/main reads 717d0290 by `git fetch`, not merged: no word of the lead yet).
+
+### A fault of rev 1 (c3de0b13), found by a bite and mended
+
+Where no point was left to follow at a step, the probe goes on at the step of the next change. Rev 1 looked for that change only past the NEXT step, so a shape that began or ended in the very next step was passed over. Two wrong answers came of it, both only where he stands walled in by hurt with no ride free (a pocket):
+- a way out missed: walls that end within two steps while another shape stands on: rev 1 said null, there is a way out after the walls (the safe side: an attack held or given up);
+- a point left standing that should have fallen: a shape over him that hurts for less than a step, beginning in the very next step: rev 1 could answer a way out by a place he was hurt on (the unsafe side).
+MEASURED: with the old two lines put back, 1 test fails for each (`python3 /tmp/bites2.py`, "next-step end passed over", "next-step start passed over"). The mend is in `wayOut`'s last lines (`soonest`): every change after this step counts.
+
+### What changed for the cost (no answer changes by it, but for the fault above)
+
+- the squares of the probe: an `Int32Array` sized to his reach to the latest end; a `Map` where the reach is too wide (a hazard that never ends). A test asks the same answer both ways.
+- `solidNear`: a solid is swept against a ride only where its bounding circle is near the ride.
+- standing points are ridden again only where ground opens: a shape ENDS, a patch turns, a point fell. A shape that begins opens nothing (every ride it leaves free was free before and is ridden already).
+- `diskAt` fits the disk against the things near his pivot alone (within the disk's half, two hairs and their own width).
+- `Ground.lead`: `lost` skips a shape that is too far ahead in time to trap anyone. `lost` now takes the lesser of (hurt + pad) and (fromDamage - fromSolid): equal by today's settings; a point within it has no disk and is hurt when the shape begins, whatever the settings become.
+- `geometry.ts`: `shapeGap` (the distance of `shapeAway`, no allocation), `shapeDeepest`.
+
+### MEASURED
+
+- `npx tsc --noEmit`: clean. `npm run build`: passed.
+- `npx vitest run tests/sim/rider tests/sim/field tests/engine-math.test.ts tests/no-clock.test.ts`: 38 files, 749 passed, 0 failed, 0 skipped (way-out.test.ts 73; 69 in rev 1).
+- No whole `npm test` (a trial is beside).
+- Bites (`python3 /tmp/bites2.py`, one changed line each, way-out.test.ts): 19 changes, 17 fail a test; 2 pass and are cost only by their meaning (the `soon` bound; `lost` never pruning): both spare work, neither answers.
+- The cost, a call, second pass after a warm-up, node on a vite ssr bundle of a scratch bench (not committed), 0 / 12 solids:
+  - he need not move: 0.002 / 0.001 ms; all ground hurts: 0.001 / 0.001 ms; a lane over him: 0.022 / 0.063 ms;
+  - the lead's named worst (no way out, a corridor 2 L wide, 1.5 s): 0.35 / 0.34 ms (rev 1: 0.96 / 1.19 ms by vitest);
+  - a harder one of mine (13 thin stripes 1.5 L apart, the open ground flooded for 1.5 s, no way out): 0.91 / 1.04 ms (rev 1: 3.1 / 4.1 ms); the same for 1.0 s: 0.48 / 0.40 ms.
+  - A first call on a cold engine costs more (the lane about 0.1 ms).
+
+### PICKS
+
+8, unchanged (7 in src/sim/rider/way-out.ts, 1 in src/sim/rider/stand.ts).
+
+### NOT DONE
+
+- The stripes case at 1.5 s with 12 solids is 1.04 ms: over by a hair. To bring every "no way out" under 1 ms would cost a rule (a bound on the probed ground, or squares wider than a stride, either of which can miss a true way out). Not taken.
+- DV20's two names and 3A5's four types: main 7fcf9876 holds neither; one line each when it does.
+- `pillar` in `courtyardSolids`: waits on F.
+
 ## Dec 3, 2026, 7:39 AM MT: B WAY OUT c3de0b13 (holds main 7fcf9876 by the merge cd505bf9)
 
 The order: the lead's mail of 7:02 AM MT, and its five points of 7:12 AM MT. The line: game-plan/ENEMIES-behaviours.md l.39, "Keep a way out"; LR458 and LR471 (1) of game-plan/LEAD-RULINGS.md (l.594).
