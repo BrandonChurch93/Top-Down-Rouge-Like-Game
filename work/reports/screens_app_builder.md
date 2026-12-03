@@ -2,6 +2,45 @@
 
 Claims are MEASURED (the command and the number), STATED (read, not run) or UNKNOWN. Times are Mountain Time, read from the clock.
 
+## CARRY 6 for t33: an icon beside words and a mirrored part reach the painter; the page frame is cut, not squeezed, and held by a test; the Store, the Stable and their kin carried. Dec 3, 2026, 10:35 AM MT
+
+Rev: the commit that adds this section, on `agent/screens`. It is RESULTS 2b 145d421c with the commits below, up to 3007e3ae; this commit adds the report alone.
+
+### What it holds (first-parent line over 145d421c)
+
+- c39ddce3 merge of G3's ca24f550e (the Bestiary's wide tile on the upright phone).
+- a2e6ce06, a47f40fd, and a later merge of G2's 3dcd06c65, 51f59bae2, 3d8b57a2d (the seal row in its 24 not-approved main_menu files; the Store's forms; Outfitter, Stable and buy_confirm's own moments).
+- 43f5b6af CARRY 5: store 180, buy_confirm 48, outfitter 9 of the build's own files carried, main_menu's 24 changed; the road's rows of store, buy_confirm and outfitter hand `where.moments`. With it `tests/ui/compose-frame.test.ts`, the test row R64 asked: the page frame of mount_won and campaign_ending is drawn at its own size and cut by its window (the window is the item's `clip`), never scaled into it. MEASURED: 891 windows of the frame in 54 files.
+- 05e70b7d R58, the compose side (`src/ui/compose.ts`, `src/ui/layouts.ts`): a text item carries `icon` (`Beside`: piece, height, gap, side, alpha, ink) where the file lays an icon beside its words; a box item carries `flip` ('h' or 'v', only with a picture) and, for an icon alone, `ink`. `tests/ui/compose-icon.test.ts` MEASURED: 6,590 icons beside words laid of 9,469 asked (the others have no picture and no strokes: G3 draws the stand-in ring, its 10:33 mail: 15 names, 1,677 words), 27 names, 2,136 with no `gap` in the file; 9,382 icons alone carry ink; 3,650 mirrored parts laid of 3,650 asked.
+- 3007e3ae CARRY 6: stable 36 of the build's own files carried; the road's row of stable hands `where.moments`.
+
+### MEASURED on 3007e3ae
+
+- `npm test` (whole, `nice -n 15`, alone), 10:17 to 10:34 AM MT: 586 files passed, 0 failed; 8,891 passed, 45 skipped, 14 todo; 1,006.80 s; exit 0.
+- Quick list (the six folders, engine-math, no-clock): 161 files passed; 1,980 passed, 4 skipped.
+- `npx tsc --noEmit`: exit 0. `npm run build`: exit 0; dist 3,169 files, 75,647,164 bytes.
+- `npm run hostcheck -- --no-build`, last line: `hostcheck: PASS: no outside address, every loaded path relative and in the site, no size line failed.`
+- `node src/ui/carry-layouts.mjs --check`: 900 layouts, 18,723,718 bytes, 144 the build's own, 0 missing, 0 differ.
+- `node src/ui/carry-screen.mjs`: store 32 moments, 362 layouts, 180 the build's own; buy_confirm 11, 132, 48; outfitter 11, 120, 21; stable 15, 156, 48.
+
+### PICKS (1 new, 2 standing; all in `src/ui/compose.ts`)
+
+- New: a file that lays an icon beside words and names no `gap` gets `rules.label_inset_pt` (SCHEMA.md l.136 "default 8"; compose.py l.1395 reads the same rule).
+- Standing from RESULTS 2: DEAD_PLATE (a small gold button that is dead takes `button.disabled`), and half alpha as a dim state's grey. G3 (10:33) asks full alpha where the kit has the part's picture, since its painter now lays the state's own filter: owed, next rev.
+
+### NOT DONE
+
+- The painter's side of R58 is G3's (0ca0a25cf, not merged here). After it: `cut` answering for a stroked icon (`STROKED_ICONS`), and my stand-in ring taken off.
+- A bar's fill over its track's rims (`wellOf`).
+- main_menu `view_victory`: the planning's 12 files name the seal by a file path, not by the row `seal`; G2's not-approved copies name the row. The planning's files are not mine or G2's to write: QUESTION below.
+- Not in the source, so not carried: the Store's `text_size_125_*` (22 files), the Outfitter's `locked_look_lord_*` (12), the Stable's `preview_scrolled_*` (24).
+- Addendum 012 rules 4 and 9 are built and tested on a local branch over DV22 0012a75e and not pushed (the data's rule): they come when DV22 is on main. Rule 4 changes what a capture sees after a death; the capture's builder has taken it (agent/capture 5a702efa, its mail of 10:34).
+- Carried over, unchanged: Resume and Abandon (ROAD 6), the lord's CONTINUE, setFlashing, take over in two real tabs, O352 to O355, remapped keys not saved, the chevron's stand-in, H4 in `resumeSim`, contrast not re-measured after ROOM 1.
+
+### QUESTION
+
+- `view_victory`'s 12 planning files name `references/kit/parts/redraw/seal.seal.png` for the icon. My pick: the carry keeps the planning's files as they are and the composer reads that one path as the row `seal` is not built; instead G2 lays 12 not-approved copies naming the row, as it did for the other 24, and CARRY.json takes them under `build`. Easiest to undo: one line back when the planning mends its files.
+
 ## RESULTS 2 with main and the Bestiary's unmet body: the second sha for t32. Dec 3, 2026, 10:04 AM MT
 
 Rev: the commit that adds this section, on `agent/screens`. It is RESULTS 2 007473e9 with two merges and nothing else: main 261d92f5 (addendum 012 and T30's replays; merged as 25363c01) and G3's f0b0d421 (BESTIARY UNMET, which holds a9b5aaba the Bestiary's page plan and 7b2aa78d `tests/ui/kit_lacking.test.ts`; merged as 6c724b6e). No file of mine changed. Nothing of the data: DV22 0012a75e is NOT in it (the lead's 9:44 AM MT).
