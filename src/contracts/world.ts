@@ -201,6 +201,16 @@ export interface WorldItem {
    */
   readonly shape?: string | undefined;
   /**
+   * kinds hazard and warning: the kind of the printed footprint the mark is drawn from, as the rules' contract
+   * says it (src/sim/contract/types.ts, Hazard.mark, H7: `cone`, `lane`, `ring`, `boltLine`, `fissure`,
+   * `clamp`, `stampede`); the item's places and sizes are then that footprint's, not the shape that hurts.
+   * Absent where the hazard carries no footprint (it is drawn from the shape that hurts, as before) and on
+   * every other kind. A footprint that is a box (a lane with square ends) is given as the capsule that lies
+   * in it end to end: the rectangle that holds that capsule is the box. A lane of a run that is live is
+   * given from the back of the body that runs it to its far end (the part behind it is cleared).
+   */
+  readonly mark?: string | undefined;
+  /**
    * ground alone: a lord's ring while it is locked (the fight's `role` is the lord's and its ring is locked,
    * until the fight is dead): its middle as the ring is drawn in this picture (the shown spot, the `arena`
    * item's own x, y) and its radius, in L, so that the floor's painter keeps the things of a level's rim
