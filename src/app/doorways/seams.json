@@ -98,16 +98,20 @@
    "plan_line": 177,
    "opens": "Layout",
    "owner": "G, /root/screens_app_builder (the lead, Dec 3, 1:46 AM MT)",
-   "state": "UNKNOWN: no proof named",
-   "proof": null
+   "state": "STATED by G (mail of Dec 3, 2:38 AM MT): proved by the tests titled M12.10 on agent/screens d287bf4. MEASURED here: the file stands on that branch with the describe block of that title; its run was not repeated in this clone, for it is not on main yet",
+   "proof": [
+    "tests/app/store-seams.test.ts (M12.10; on agent/screens d287bf4, G's)"
+   ]
   },
   {
    "n": 11,
    "plan_line": 178,
    "opens": "Input",
    "owner": "G, /root/screens_app_builder (the lead, Dec 3, 1:46 AM MT)",
-   "state": "UNKNOWN: no proof named",
-   "proof": null
+   "state": "STATED by G (mail of Dec 3, 2:38 AM MT): proved by the tests titled M12.11 on agent/screens d287bf4. MEASURED here: the file stands on that branch with the describe block of that title; its run was not repeated in this clone, for it is not on main yet",
+   "proof": [
+    "tests/app/store-seams.test.ts (M12.11; on agent/screens d287bf4, G's)"
+   ]
   },
   {
    "n": 12,
