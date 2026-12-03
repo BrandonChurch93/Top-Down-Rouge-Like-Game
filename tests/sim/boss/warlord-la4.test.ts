@@ -9,7 +9,6 @@ import type { Enemy, Shape, Vec } from '../../../src/sim/contract/index';
 import { warlord, warlordOwn } from '../../../src/sim/boss/warlord';
 import type { WarlordKit } from '../../../src/sim/boss/warlord';
 import { OUTRIDER_FORK, OUTRIDER_FORK_KEY, forkOwn, outriderFork } from '../../../src/sim/boss/warlord-la4';
-import type { ForkGiven } from '../../../src/sim/boss/warlord-la4';
 import { tellSeconds } from '../../../src/sim/boss/role';
 import { NEAR, at, rideTo, roleFixture, standing, tick, until } from './role-helpers';
 import type { RoleFixture } from './role-helpers';
@@ -20,16 +19,10 @@ const n = (f: F, name: Parameters<F['data']['number']>[0]) => f.data.number(name
 const LAND = outriderFork().land;
 
 const PLAIN = roleFixture((frame) => warlord(frame, []), 'Warlord', false, LAND);
-/**
- * The stand-ins for the card's three numbers with no name in the data on this tree (LA4 l.157 "4.0 L left
- * and right", "at least 2.0 L from the rider"; l.158 "for 1.0 s"; the signature's head): each a number of the
- * data by its own name, so that no number of the game is typed here. They go when DV17's names are on main.
- */
-const GIVEN: Required<ForkGiven> = {
-  sideL: PLAIN.data.number('greatroc.gust_len_L'),
-  clearL: PLAIN.kit.call.clearL,
-  pauseS: PLAIN.data.number('goldthief.plunge_tell_s'),
-};
+/** The fork's side, its clear of the rider (LA4 l.157) and the opposite flank's pause (l.158), by their names. */
+const SIDE = PLAIN.data.number('sandkhan.fork_side_L');
+const CLEAR = PLAIN.data.number('sandkhan.fork_clear_L');
+const PAUSE = PLAIN.data.number('sandkhan.fork_pause_s');
 const far = (a: Vec, b: Vec) => Math.hypot(a.x - b.x, a.y - b.y);
 const QUARTER = Math.PI / 2;
 /** The two ends of a trail. */
@@ -39,8 +32,8 @@ const ends = (s: Shape): [Vec, Vec] => {
 };
 
 /** The Khan: the Warlord's role with the Wastes' signature; the rider at the ring's middle. */
-function khan(strong = false, given: ForkGiven = {}) {
-  const sign = outriderFork(given);
+function khan(strong = false) {
+  const sign = outriderFork();
   const f: F = roleFixture((frame) => warlord(frame, [sign]), 'Warlord', strong, LAND);
   f.answer = () => true;
   rideTo(f, { x: f.fight.ring!.x, y: f.fight.ring!.y });
@@ -65,8 +58,8 @@ function khan(strong = false, given: ForkGiven = {}) {
 type Khan = ReturnType<typeof khan>;
 const windowTicks = (k: Khan) => k.f.ctx.ticks(n(k.f, 'sandkhan.fork_window_s'));
 /** The Khan's first call played by the role to the tick its guards stand in the bag. */
-function called(strong = false, given: ForkGiven = {}): Khan {
-  const k = khan(strong, given);
+function called(strong = false): Khan {
+  const k = khan(strong);
   until(k.f, () => k.bag.guards.length > 0, 'the call brings its guards');
   return k;
 }
@@ -74,8 +67,8 @@ function called(strong = false, given: ForkGiven = {}): Khan {
  * The same, and the signature's own state laid again as the fight's start lays it, so that the test asks its
  * seams by hand from the arrival on: the first ask is the arrival.
  */
-function arrived(given: ForkGiven = {}): Khan {
-  const k = called(false, given);
+function arrived(): Khan {
+  const k = called(false);
   const fresh = forkOwn(khan().f.fight);
   Object.assign(forkOwn(k.f.fight), JSON.parse(JSON.stringify(fresh)));
   k.tick();
@@ -84,15 +77,15 @@ function arrived(given: ForkGiven = {}): Khan {
 const riders = (k: Khan) => forkOwn(k.f.fight).riders;
 
 /** The Khan at the lock of his first call: the role has asked for the fork's marks. */
-function atLock(strong = false, given: ForkGiven = GIVEN): Khan {
-  const k = khan(strong, given);
+function atLock(strong = false): Khan {
+  const k = khan(strong);
   until(k.f, () => k.bag.attack === 'call' && k.bag.phase === 'tell', 'the call locks');
   return k;
 }
 
 /** His back to the wall, facing the ring's middle; the rider on that line, `away` before him. */
 function backToWall(away: number): Khan {
-  const k = khan(false, GIVEN);
+  const k = khan();
   const ring = k.f.fight.ring!;
   const p = at(ring, Math.PI, ring.r - k.f.body.radius);
   k.f.body.pos.x = p.x;
@@ -104,12 +97,12 @@ function backToWall(away: number): Khan {
 
 /** He stands at the ring's middle, facing along the first axis: both of the fork's marks lie inside the wall. */
 function midRing(): Khan {
-  const k = khan(false, GIVEN);
+  const k = khan();
   const ring = k.f.fight.ring!;
   k.f.body.pos.x = ring.x;
   k.f.body.pos.y = ring.y;
   k.bag.aim = 0;
-  expect(GIVEN.sideL).toBeLessThan(ring.r);
+  expect(SIDE).toBeLessThan(ring.r);
   return k;
 }
 /** A place beyond the ring wall brought to it, as the role brings an entry mark (warlord.ts, startCall). */
@@ -153,32 +146,18 @@ describe('Outrider Fork: Sees (l.157)', () => {
     expect(k.staggers()).toBeNull();
   });
 
-  it('with no side or no clear handed in no fork is laid: the kit\'s own entry marks stand, and no trail', () => {
-    for (const given of [{}, { sideL: GIVEN.sideL }, { clearL: GIVEN.clearL }]) {
-      const k = atLock(false, given);
-      const plain = roleFixture((frame) => warlord(frame, []), 'Warlord', false, LAND);
-      plain.answer = () => true;
-      rideTo(plain, { x: plain.fight.ring!.x, y: plain.fight.ring!.y });
-      until(plain, () => warlordOwn(plain.fight).attack === 'call' && warlordOwn(plain.fight).phase === 'tell', 'the call locks');
-      expect(k.bag.marks.length).toBeGreaterThan(0);
-      expect(k.bag.marks).toEqual(warlordOwn(plain.fight).marks);
-      expect(k.bag.trails).toBeNull();
-      expect(forkOwn(k.f.fight).fork).toEqual([]);
-    }
-  });
-
-  it('the V-fork: an entry mark the handed side to his left and one to his right of the way he faces, each given twice; two neutral trails from one place of the wall behind him, for sandkhan.fork_trail_s', () => {
+  it('the V-fork: an entry mark sandkhan.fork_side_L to his left and one to his right of the way he faces, each given twice; two neutral trails from one place of the wall behind him, for sandkhan.fork_trail_s', () => {
     for (const strong of [false, true]) {
       const k = atLock(strong);
       const body = k.f.body.pos;
       const ring = k.f.fight.ring!;
-      const left = toWall(k, at(body, k.bag.aim + QUARTER, GIVEN.sideL));
-      const right = toWall(k, at(body, k.bag.aim - QUARTER, GIVEN.sideL));
+      const left = toWall(k, at(body, k.bag.aim + QUARTER, SIDE));
+      const right = toWall(k, at(body, k.bag.aim - QUARTER, SIDE));
       expect(k.bag.marks).toHaveLength(['left', 'right'].length * ['an Outrider', 'a regular guard'].length);
       k.bag.marks.forEach((m, i) => {
         const want = i % 2 === 0 ? left : right;
         expect(far(m, want)).toBeLessThan(NEAR);
-        expect(far(m, k.f.state.rider.pos)).toBeGreaterThanOrEqual(GIVEN.clearL);
+        expect(far(m, k.f.state.rider.pos)).toBeGreaterThanOrEqual(CLEAR);
       });
       expect(forkOwn(k.f.fight).fork.map((m) => m.arm)).toEqual([0, 1]);
       const trails = k.bag.trails!;
@@ -221,12 +200,12 @@ describe('Outrider Fork: Sees (l.157)', () => {
   });
 
   it('a mark beyond the ring wall is brought to the wall, and its trail ends on it', () => {
-    const k = backToWall(GIVEN.sideL + GIVEN.clearL);
+    const k = backToWall(SIDE + CLEAR);
     const ring = k.f.fight.ring!;
     const laid = k.marksOf()!;
     expect(laid.neutral).toHaveLength(['left', 'right'].length);
     laid.neutral.forEach((trail, arm) => {
-      const raw = at(k.f.body.pos, arm === 0 ? QUARTER : -QUARTER, GIVEN.sideL);
+      const raw = at(k.f.body.pos, arm === 0 ? QUARTER : -QUARTER, SIDE);
       expect(far(raw, ring)).toBeGreaterThan(ring.r);
       const mark = laid.marks[arm]!;
       expect(far(mark, ring)).toBeCloseTo(ring.r);
@@ -246,7 +225,7 @@ describe('Outrider Fork: Happens (l.158), Can do (l.159)', () => {
       k.f.state.clock.tick += 1;
       k.tick();
       expect(forkOwn(k.f.fight)).toMatchObject({ snapped: true, shut: true });
-      // No fork was laid (nothing handed in): no flank is known, so no glow falls and nobody is paused.
+      // No fork was laid (the signature's state was laid again after the lock): no flank is known, so no glow falls and nobody is paused.
       expect(k.staggers()).toEqual({ openS: n(k.f, 'sandkhan.fork_open_s'), noGlow: [], noHaste: true });
       expect(k.staggers()).toBeNull();
       // The other falls too: the fork is spent.
@@ -302,10 +281,10 @@ describe('Outrider Fork: Happens (l.158), Can do (l.159)', () => {
     expect(forkOwn(other.f.fight).shut).toBe(false);
   });
 
-  it('the snapped tether takes the opposite flank\'s glow, pauses that flank\'s guards the handed time, and takes the haste of the Roar that follows', () => {
+  it('the snapped tether takes the opposite flank\'s glow, pauses that flank\'s guards sandkhan.fork_pause_s, and takes the haste of the Roar that follows', () => {
     for (const which of [0, 1]) {
       // The role's call with the fork laid; the signature's seams asked by hand from the arrival on.
-      const k = called(false, GIVEN);
+      const k = called();
       k.tick();
       const flank = forkOwn(k.f.fight).flank.map((g) => ({ ...g }));
       const fell = riders(k)[which]!;
@@ -317,22 +296,9 @@ describe('Outrider Fork: Happens (l.158), Can do (l.159)', () => {
       k.fells(fell);
       k.f.state.clock.tick += 1;
       k.tick();
-      expect(k.staggers()).toEqual({ openS: n(k.f, 'sandkhan.fork_open_s'), noGlow: other, noHaste: true, hold: { ids: other, s: GIVEN.pauseS } });
+      expect(k.staggers()).toEqual({ openS: n(k.f, 'sandkhan.fork_open_s'), noGlow: other, noHaste: true, hold: { ids: other, s: PAUSE } });
       expect(k.staggers()).toBeNull();
     }
-  });
-
-  it('with no pause handed in the broken flank loses its glow and is not paused', () => {
-    const k = called(false, { sideL: GIVEN.sideL, clearL: GIVEN.clearL });
-    k.tick();
-    const fell = riders(k)[0]!;
-    const other = forkOwn(k.f.fight).flank.filter((g) => g.arm === 1).map((g) => g.id);
-    k.fells(fell);
-    k.f.state.clock.tick += 1;
-    k.tick();
-    const fall = k.staggers()!;
-    expect(fall).toEqual({ openS: n(k.f, 'sandkhan.fork_open_s'), noGlow: other, noHaste: true });
-    expect('hold' in fall).toBe(false);
   });
 });
 
@@ -347,30 +313,35 @@ describe('Outrider Fork: Never (l.160)', () => {
     expect(standing(k.f).filter((h) => h.attack === OUTRIDER_FORK)).toHaveLength(0);
   });
 
-  it('never a trail or an entry mark on top of the rider: an arm whose mark or trail comes nearer him than the handed clear is left out whole', () => {
+  it('never a trail or an entry mark on top of the rider: an arm whose mark or trail comes nearer him than sandkhan.fork_clear_L is left out whole', () => {
     // The rider by the left mark: the left arm is left out, the right stands, twice.
     const k = midRing();
-    const left = at(k.f.body.pos, k.bag.aim + QUARTER, GIVEN.sideL);
-    const right = at(k.f.body.pos, k.bag.aim - QUARTER, GIVEN.sideL);
-    for (const [away, arms] of [[GIVEN.clearL * (1 - NEAR), [1]], [GIVEN.clearL * (1 + NEAR), [0, 1]]] as const) {
+    const left = at(k.f.body.pos, k.bag.aim + QUARTER, SIDE);
+    const right = at(k.f.body.pos, k.bag.aim - QUARTER, SIDE);
+    for (const [away, arms] of [[CLEAR * (1 - NEAR), [1]], [CLEAR * (1 + NEAR), [0, 1]]] as const) {
       rideTo(k.f, at(left, k.bag.aim, away));
       const laid = k.marksOf()!;
       expect(forkOwn(k.f.fight).fork.map((m) => m.arm), `${away} from the left mark`).toEqual(arms);
       expect(laid.neutral).toHaveLength(arms.length);
       expect(laid.marks).toHaveLength(arms.length * 2);
-      for (const m of laid.marks) expect(far(m, k.f.state.rider.pos)).toBeGreaterThanOrEqual(GIVEN.clearL);
+      for (const m of laid.marks) expect(far(m, k.f.state.rider.pos)).toBeGreaterThanOrEqual(CLEAR);
       if (arms.length === 1) for (const m of laid.marks) expect(far(m, right)).toBeLessThan(NEAR);
     }
     // His back to the wall and the rider close before him: both trails pass by the rider, no arm is left,
     // and the kit's own marks stand.
-    const near = backToWall(GIVEN.clearL / 2);
-    for (const side of [QUARTER, -QUARTER]) expect(far(at(near.f.body.pos, side, GIVEN.sideL), near.f.state.rider.pos)).toBeGreaterThan(GIVEN.clearL);
+    const near = backToWall(CLEAR / 2);
+    for (const side of [QUARTER, -QUARTER]) expect(far(at(near.f.body.pos, side, SIDE), near.f.state.rider.pos)).toBeGreaterThan(CLEAR);
     expect(near.marksOf()).toBeNull();
     expect(forkOwn(near.f.fight).fork).toEqual([]);
+    // A fight with no ring has no wall behind him: no fork.
+    const bare = midRing();
+    bare.f.fight.ring = null;
+    expect(bare.marksOf()).toBeNull();
+    expect(forkOwn(bare.f.fight).fork).toEqual([]);
   });
 
   it('the trails are no hazard: through the call\'s tell nothing of the fork stands among the fight\'s marks', () => {
-    const k = khan(false, GIVEN);
+    const k = khan();
     until(k.f, () => k.bag.attack === 'call' && k.bag.phase === 'tell', 'the call locks');
     expect(k.bag.trails).not.toBeNull();
     until(k.f, () => {
@@ -420,9 +391,9 @@ describe('Outrider Fork, through the role', () => {
     }
   });
 
-  it('with the fork laid: the broken flank\'s glow falls while he stands open, its guards are paused the handed time, and the Roar that follows hastes no guard', () => {
+  it('with the fork laid: the broken flank\'s glow falls while he stands open, its guards are paused sandkhan.fork_pause_s, and the Roar that follows hastes no guard', () => {
     for (const strong of [false, true]) {
-      const k = called(strong, GIVEN);
+      const k = called(strong);
       tick(k.f);
       const flank = forkOwn(k.f.fight).flank.map((g) => ({ ...g }));
       const fell = riders(k)[0]!;
@@ -432,7 +403,7 @@ describe('Outrider Fork, through the role', () => {
       until(k.f, () => k.f.fight.open, 'he opens');
       const from = k.f.state.clock.tick;
       expect(k.bag.noGlow).toEqual(other);
-      expect(k.bag.paused).toEqual(other.map((id) => ({ id, until: from + k.f.ctx.ticks(GIVEN.pauseS) })));
+      expect(k.bag.paused).toEqual(other.map((id) => ({ id, until: from + k.f.ctx.ticks(PAUSE) })));
       expect(k.bag.noHaste).toBe(true);
       until(k.f, () => !k.f.fight.open, 'the opening ends');
       expect(k.f.state.clock.tick - from).toBe(k.f.ctx.ticks(n(k.f, 'sandkhan.fork_open_s')));
@@ -445,7 +416,7 @@ describe('Outrider Fork, through the role', () => {
       }, 'the Roar ends');
       expect(hasted).toBe(0);
       // The same Khan with no Outrider felled: his Roar hastes the guards its gust passes.
-      const whole = called(strong, GIVEN);
+      const whole = called(strong);
       until(whole.f, () => whole.bag.attack === 'roar', 'the Roar');
       until(whole.f, () => {
         hasted += whole.bag.hasted.length;

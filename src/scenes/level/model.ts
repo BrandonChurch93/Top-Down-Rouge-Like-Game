@@ -11,7 +11,7 @@ import { CLOCKWISE, enemyById, leftOf, parseLevelId, stepSeconds, ticksOf } from
 import type { BossFight, Enemy, EnemyForm, Hazard, SimEvent, Solid, State, WeaponShape } from '../../sim/contract/index';
 import {
   ELITE_FORMS, FLAG, FORMS_WITH_HEALTH, MOUNT_HALF_LENGTH_L, SPARK_GUARD, eliteGoing, arenaBandFadesS, arenaWallRisesS, blankItem, bodyLook, coinLook, cutFadeS, damageNumbersWord, gemLook, hazardLook, hitFlashMostPerS, hitFlashS, isBigHit,
-  pickupLook, pickupSize, propLook, riderHitShakeL, riderRadius, shakeNumbers, slamShakeL, veteranFromLevel, warningLook, windShare, LORD_ROLE, MARK_DRAW_ORDER, SHAPE_KEPT_S, WARNING_ENTRY, WIND_UP_FORMS,
+  pickupLook, pickupSize, propLook, riderHitShakeL, riderRadius, shakeNumbers, slamShakeL, veteranFromLevel, warningLook, windShare, LORD_ROLE, MARK_DRAW_ORDER, SHAPE_KEPT_S, ENTRY_MARK_LOOK, WIND_UP_FORMS, RING_GOING,
 } from './kinds';
 import type { DrawItem, ItemKind, RingLook } from './kinds';
 import { BodyMoments, drawnHeightL, facingAtFirst, paintedHealthBarLift, paintedHealthBarTop } from './bodies';
@@ -181,6 +181,8 @@ export class SceneModel {
   /** Each living elite's place at the last tick, by his id; and the elites going off (eliteGoing). */
   private readonly elitePlace = new Map<number, ElitePlace>();
   private goings: Going[] = [];
+  /** The elites going off that the last list shows, in its order: each has a cue among the scene's marks. */
+  private readonly goingShown: Going[] = [];
   private readonly goingBy = eliteGoing();
   private readonly goingLasts = ticksOf(this.goingBy.lastS);
   private readonly pool: DrawItem[] = [];
@@ -361,8 +363,11 @@ export class SceneModel {
       place.radius = e.radius;
       place.body = e.body;
       place.form = e.form;
-      const toward = e.vel.x !== 0 ? e.vel.x : state.rider.pos.x - e.pos.x;
-      place.facing = toward < 0 ? -1 : 1;
+      // The side the body is drawn with at this tick (bodies.ts: the way its owner tells, else the way it
+      // moves, by the dead zone and the hold), so that a going elite that leaves upward or downward keeps
+      // the side it was last seen with.
+      const side = this.moments.facingOf(e.id, now);
+      place.facing = side !== 0 ? side : facingAtFirst(e, state.rider.pos.x);
     }
     for (const [id, place] of this.elitePlace) if (place.tick !== now) this.elitePlace.delete(id);
 
@@ -925,12 +930,14 @@ export class SceneModel {
     // between his place of the tick before and his place of this one.
     // One whose way is done in this picture (his middle a body's width past the edge, and past what a shake
     // can bring in) is not listed.
+    this.goingShown.length = 0;
     for (const g of this.goings) {
       const x = lerp(g.px, g.x, a);
       const y = lerp(g.py, g.y, a);
       const past = g.dx !== 0 ? g.dx * (x - cam.x) - halfW : g.dy * (y - cam.y) - halfH;
       if (past >= 2 * g.radius + reach - GOING.slackL) continue;
       if (!seen(x, y, g.radius)) continue;
+      this.goingShown.push(g);
       const it = this.item('enemy', g.id, x, y, g.radius);
       it.look = bodyLook(g.body).id;
       it.form = g.form;
@@ -977,8 +984,9 @@ export class SceneModel {
       const it = this.item('enemy', e.id, x, y, e.radius);
       it.look = bodyLook(e.body).id;
       it.form = e.form;
-      // PICK (src/sim/contract/types.ts l.335 on: an enemy holds a speed and no facing, where the rider holds
-      // one at l.230): a body faces the way it moves; one that stands faces the rider.
+      // A body faces the way its owner tells (Enemy.facing, src/sim/contract/types.ts l.541 to l.545).
+      // PICK (the same lines, "Absent = not told: a reader takes the way it moves"; no line says what a body
+      // that stands and is not told faces): not told, it faces the way it moves; one that stands faces the rider.
       // It turns by bodies.ts (a dead zone and a hold, counted in ticks); a state the scene was not ticked
       // with is looked at as it stands.
       const side = this.moments.facingOf(e.id, now);
@@ -1117,6 +1125,23 @@ export class SceneModel {
       if (it.shape === 'circle') { it.x2 = rx; it.y2 = ry; }
     }
 
+    // The gold cue of each elite going off that this picture shows (kit/REQUESTS.md R36): an item of its own
+    // on the kind `ring`, the look `going`, at his shown place, with his way, his radius and his form; `t`
+    // the share of his going that is spent, between two ticks too.
+    // PICK (game-plan/ENEMIES-elites.md l.19, "withdraws cleanly off the nearest edge with a gold departure
+    // cue", names no layer for the cue): it lies where its kind lies, among the scene's own marks, over the
+    // bodies, the knight, the shots and the weapons' shapes, under the marks that began in play and the
+    // numbers; in the order the elites were taken off.
+    for (const g of this.goingShown) {
+      const it = this.item('ring', g.id, lerp(g.px, g.x, a), lerp(g.py, g.y, a), g.radius);
+      it.look = RING_GOING;
+      it.form = g.form;
+      it.facing = g.facing;
+      it.angle = Math.atan2(g.dy, g.dx);
+      const span = g.end - g.born;
+      it.t = span > 0 ? clamp01((now + a - g.born) / span) : 1;
+    }
+
     // The scene's own marks, in the order they began; the numbers last, on top of all.
     for (const fx of this.effects) if (fx.kind !== 'number') this.effect(fx, now, a, rx, ry);
     for (const fx of this.effects) if (fx.kind === 'number') this.effect(fx, now, a, rx, ry);
@@ -1152,7 +1177,7 @@ export class SceneModel {
       const y = m['y'];
       if (typeof x !== 'number' || typeof y !== 'number') continue;
       const it = this.item('warning', k, x, y, this.riderR);
-      it.look = WARNING_ENTRY;
+      it.look = ENTRY_MARK_LOOK; // STOPGAP: kinds.ts, ENTRY_MARK_LOOK (WARNING_ENTRY again once Q6's case is on main)
       it.form = call.phase;
       it.t = t;
       it.liveAt = call.liveAt;
@@ -1347,7 +1372,7 @@ function placeIn(v: unknown): { x: number; y: number } | null {
  * the field until the lead says: src/sim/boss/index.ts, "ringShown is the spot of this tick, for the
  * scene"), else the rules' ring itself. Call it only for a fight with a ring.
  */
-function shownRing(fight: BossFight): { x: number; y: number } {
+export function shownRing(fight: BossFight): { x: number; y: number } {
   return fight.ringShown ?? placeIn(fight.own['ringShown']) ?? fight.ring!;
 }
 

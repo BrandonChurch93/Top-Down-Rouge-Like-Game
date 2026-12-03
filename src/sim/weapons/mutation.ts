@@ -10,7 +10,7 @@
 // STAND-IN of the rules here, named where it stands: terrain clips nothing. The rear hoof point is the
 // rider's (contract 3, W5: Rider.rearHoof), and the rider's place while he has not written it.
 import { fusions, weapons as weaponRows } from '../../data/index';
-import { stepSeconds } from '../contract/index';
+import { shapeBox, stepSeconds } from '../contract/index';
 import type { Ctx, DataId, Enemy, EnemyHit, Json, JsonObject, Slot, State } from '../contract/index';
 import {
   addBleed, addBurn, addChill, addRot, addShock, aimable, beat, byNearThenOld, deal, DEG, dist, facingAngle, foes,
@@ -333,6 +333,8 @@ function storm(m: M, stage: number, own: JsonObject): void {
       told = true;
       addShock(f, e, m.pw.f);
     }
+    // For the scene (contract 3, W1): the circle of a scan that sparked, on its one tick.
+    if (told) show(f, `sparks@${m.now}`, { kind: 'circle', x: at.x, y: at.y, r: sparkRadius! * m.pw.G }, { from: m.now, until: m.now });
   }
   if (stage < 2) return;
   const [period, radius, hp] = tuple('storm', 2);
@@ -426,6 +428,8 @@ function holy(m: M, stage: number, own: JsonObject): void {
         // A box out from the flank, across the facing: the nearest small foes in it are swept outward.
         const inBox = foes(m.state).filter((e) => small(e) && Math.abs(e.pos.x - r.pos.x) <= (width! * m.pw.G) / 2 && (e.pos.y - r.pos.y) * side > 0 && (e.pos.y - r.pos.y) * side <= body + reach! * m.pw.G);
         for (const e of inBox.sort(byNearThenOld(r.pos)).slice(0, most)) push(f, e, { x: e.pos.x, y: r.pos.y }, pushOf(m, e, pushL!));
+        // For the scene (contract 3, W1): the wing's box on its one tick, out from the knight across the facing.
+        show(f, `wing${side}@${m.now}`, shapeBox(r.pos.x, r.pos.y, r.pos.x, r.pos.y + side * (body + reach! * m.pw.G), (width! * m.pw.G) / 2), { from: m.now, until: m.now });
       }
     }
   }
@@ -462,6 +466,8 @@ function blight(m: M, stage: number, own: JsonObject): void {
       own['puffAt'] = m.now + m.ctx.ticks(cooldown!);
       beat(f, 'fire', at);
       for (const e of nearestFirst(foes(m.state), at, radius! * m.pw.G).slice(0, most)) mark(e);
+      // For the scene (contract 3, W1): the puff's circle on its one tick.
+      show(f, `puff@${m.now}`, { kind: 'circle', x: at.x, y: at.y, r: radius! * m.pw.G }, { from: m.now, until: m.now });
     }
   }
   if (stage >= 3) {
@@ -471,6 +477,8 @@ function blight(m: M, stage: number, own: JsonObject): void {
       own['spreadAt'] = m.now + m.ctx.ticks(rearm!);
       beat(f, 'fire', k);
       for (const e of nearestFirst(foes(m.state), k, spread! * m.pw.G).slice(0, most)) mark(e);
+      // For the scene (contract 3, W1): the spread's circle about the fallen body, on its one tick.
+      show(f, `spread${m.kills.indexOf(k)}@${m.now}`, { kind: 'circle', x: k.x, y: k.y, r: spread! * m.pw.G }, { from: m.now, until: m.now });
     }
   }
 }

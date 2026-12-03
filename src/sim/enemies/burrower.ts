@@ -124,6 +124,8 @@ function startDig(state: State, ctx: Ctx, e: Enemy, to: Vec, travelS: number): v
   const play = playOf(e);
   const dir = bearing(e.pos, to, { x: k.fx, y: k.fy });
   play.ph = DIG;
+  // Contract 3, V2 (SOUND.md, E031, "A burrower digs under").
+  ctx.emit({ type: 'enemyBeat', id: e.id, body: e.body, beat: 'dig' });
   play.until = state.clock.tick + ctx.ticks(num(headingOf(e), 'dig_s'));
   play.tx = to.x;
   play.ty = to.y;

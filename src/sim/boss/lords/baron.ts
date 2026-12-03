@@ -352,7 +352,14 @@ function emptyBasin(code: string, heading: string): LordCard {
         const back = Math.min(span, toWall(ring, end, across + TURN / 2));
         const forth = Math.min(span, toWall(ring, end, across));
         lay(c, this, lane(ring, dir, long, stemWide), strikeAt, of).own['part'] = 'stem';
-        lay(c, this, lane(along(end, across, -back), across, back + forth, barWide), strikeAt, of).own['part'] = 'bar';
+        // "Three joined Bolt segments forming a T" (l.268), "then branch both ways": the crossbar is laid as
+        // its two arms, parted where the stem meets it. Their two capsules share that point and the bar's
+        // width, so together they cover the one crossbar of l.267 and no more.
+        const bar = lane(along(end, across, -back), across, back + forth, barWide);
+        const run = dist({ x: bar.x0, y: bar.y0 }, { x: bar.x1, y: bar.y1 });
+        const join = along({ x: bar.x0, y: bar.y0 }, across, Math.min(run, Math.max(0, back - barWide / 2)));
+        lay(c, this, { kind: 'capsule', x0: bar.x0, y0: bar.y0, x1: join.x, y1: join.y, r: bar.r }, strikeAt, of).own['part'] = 'back';
+        lay(c, this, { kind: 'capsule', x0: join.x, y0: join.y, x1: bar.x1, y1: bar.y1, r: bar.r }, strikeAt, of).own['part'] = 'forth';
         if (answerable(c, this)) break;
       }
       return of;

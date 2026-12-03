@@ -5479,6 +5479,30 @@
     ],
     "setting": "ev_gold_runner_times_s"
   },
+  "inheritedAttacks": {
+    "cards": {
+      "Giant Ram, inherited giant Telegraphed Charger move": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "heading": "Giant Ram, inherited giant Telegraphed Charger move",
+        "numbers": {
+          "frontDepth_L": 1.9,
+          "laneLength_L": 4.8,
+          "laneWidth_L": 1.9,
+          "strike_s": 0.7
+        },
+        "strikeClass": "Heavy"
+      }
+    },
+    "names": [
+      "frontDepth_L",
+      "laneLength_L",
+      "laneWidth_L",
+      "strike_s"
+    ],
+    "order": [
+      "Giant Ram, inherited giant Telegraphed Charger move"
+    ]
+  },
   "kitNumbers": {
     "cards": {
       "B4": {
@@ -5513,6 +5537,23 @@
         "heading": "Bo4",
         "numbers": {
           "Tell.count": 3
+        },
+        "strikeClass": "Heavy"
+      },
+      "G2": {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "heading": "G2",
+        "numbers": {
+          "Tell.count": 3
+        },
+        "strikeClass": "Hit"
+      },
+      "G3": {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "heading": "G3",
+        "numbers": {
+          "Strike.ring_s": 0.15,
+          "When.from_L": 3
         },
         "strikeClass": "Heavy"
       },
@@ -5642,6 +5683,7 @@
       "Strike.count",
       "Strike.leading_L",
       "Strike.leap_L",
+      "Strike.ring_s",
       "Tell.apart_L",
       "Tell.away_L",
       "Tell.clear_L",
@@ -5674,7 +5716,9 @@
       "Bo1",
       "Bo3",
       "Bo4",
-      "B4"
+      "B4",
+      "G2",
+      "G3"
     ]
   },
   "landMults": {

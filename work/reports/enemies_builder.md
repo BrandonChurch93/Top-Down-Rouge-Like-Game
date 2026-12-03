@@ -1,5 +1,157 @@
 # Report of /root/enemies_builder (D), newest on top
 
+## Dec 3, 2026, 7:40 AM MT. ENEMIES 6: BEATS, with the 3B line, on main 7fcf9876 (T29 LANDED)
+
+The lead's orders of 6:58 and 7:22 AM MT (BEATS), of 7:25 AM MT (the 3B line) and of 7:30 AM MT (merge main).
+The code and the tests are 453b6456; the merge of main 7fcf9876 is 020f1f25; this report and one PICK's
+comment ride on top. Contract 3: V1 attackBeat, V2 enemyBeat, H6 Hazard.tellAt, E4 Enemy.facing.
+
+**What it holds**
+
+- attackBeat (src/sim/enemies/index.ts, `sendBeat` from `setAct`): one event on the tick a stage of a card
+  begins, for a card of the module's own and for a hand's card alike: 'tell' with `liveAt` (the tick the
+  tell ends), 'strike', 'recovery'. `hazard` is the hazard of the attack under way, -1 where none is laid
+  yet (a Hook's tell); `class` is that hazard's (so a rally's raised strike says Hit, not the card's Graze),
+  'none' for a mark that hurts nothing, the card's own where no hazard stands; `pos` is the body's place,
+  at a strike the place the strike lands.
+- enemyBeat: 'under' and 'surface' from `setPose` on the tick the pose changes; 'dig' (burrower.ts) on the
+  tick the dig begins; 'escape' (plunderer.ts) on the tick it leaves; 'split' (splitter.ts) on the tick the
+  brood's circles are laid; 'summon' (summoner.ts) once a cast, on the tick the called bodies arrive, and
+  not when the cap lets none through.
+- Hazard.tellAt (`stampTells` in `cleanUp`): every hazard of the enemies in its tell carries the tick it was
+  laid on, also one laid from a hit of that tick (a Splitter's brood). A hazard of the second hand (D2's:
+  a hand with no `card`) is left to its maker.
+- Enemy.facing: the unit way the body faces, written each tick after it has thought: the same two numbers
+  the guard is measured by.
+- The 3B line: `shapeTouches` of src/sim/enemies/hand.ts takes an AnyShape and reads a box (a circle touches
+  it where its centre is no farther than its radius from the rectangle, square ends).
+  tests/sim/enemies/handbed.ts l.115 needs no word: main's shapeTouchesRider takes an AnyShape since T29.
+- The PICK the lead ruled at 7:22 AM MT is written in `takePlace`'s comment: a regular of the new role
+  refused by the one-warning hold notes no claim, as a StartGap refusal notes none (l.38, l.646).
+
+**MEASURED** (7:23 to 7:40 AM MT; the two sets on the merged tree 020f1f25, before this report's commit)
+
+- tsc --noEmit: exit 0.
+- `npx vitest run tests/sim/enemies tests/sim/director tests/engine-math.test.ts tests/no-clock.test.ts`:
+  68 files, 877 passed, 0 failed, 0 skipped (the count holds D2's folder as main carries it; 14 new of mine:
+  tests/sim/enemies/beats.test.ts 11, tests/sim/enemies/box.test.ts 3).
+- The riding set (tests/sim/integration, tests/sim/loop, tests/bots, tests/sim/field/loop.test.ts,
+  tests/app/elite-cue.test.ts, tests/scenes/level/seam-bodies.test.ts, tests/world/bodies/clip.test.ts,
+  tests/sim/boss/warlord-la2.test.ts) with tests/sound added (the sound reads both events): 40 files,
+  535 passed, 0 failed, 29 skipped.
+- Rule-offs, each put back (/tmp/mut7.py, /tmp/mut8.py), on the tree before the merge: 27, all red in
+  tests/sim/enemies/beats.test.ts or box.test.ts. BEATS 22: no attackBeat; a beat every tick; no liveAt;
+  liveAt on every beat; pos always the body's; pos always the hazard's; hazard always -1; 'recover' not
+  renamed; the card's class in place of the hazard's; class 'none'; the stamp a tick early; no stamp; no
+  facing; facing from the locked keys; no 'under'; no 'surface'; 'under' every tick; no 'dig'; no 'escape';
+  no 'split'; no 'summon'; 'summon' with none born. The box 5: no width; no length; round ends; axes
+  swapped; the two overshoots not joined at a corner. The first pass left 5 of 23 not red: three got a test
+  (the rallied Hook, the Crossing Pair's tell place, the capped cast), and one was a second `stampTells`
+  in `move` that the one in `cleanUp` covers on the same tick: it is cut, so the rule-off left is red.
+- The 3B flip on a detached tree of 020f1f25 (types.ts l.728 `shape: Shape` to `AnyShape`, tsc, put back):
+  115 errors, 0 of them under src/sim/enemies, src/sim/director, tests/sim/enemies, tests/sim/director.
+- ENEMIES 4 38a325a2 over main 7fcf9876: `git merge --no-commit --no-ff` exit 0, no conflict (mailed 7:31).
+
+**NOT run**: the whole npm test; npm run build; no ride's hash before and after.
+**STATED**: `facing` and `tellAt` are fields of the state, so every ride's hash moves with this rev.
+
+**PICKS** (82 lines in 17 files, D2's folder apart; 3 new)
+
+1. src/sim/enemies/index.ts, `sendBeat` (src/sim/contract/events.ts l.121, "one beat of an attack, one event
+   a hazard"): one event a stage, with the first hazard of the attack; a volley or a pair of cuts begins its
+   stage once. To undo: one event for each hazard where a hand lays them.
+2. src/sim/enemies/index.ts, `landsAt` (events.ts l.125, "where the strike lands": no point of a shape is
+   named): the middle of the shape. To undo: that one function.
+3. src/sim/enemies/index.ts, `takePlace` (ENEMIES-behaviours.md l.38, l.646): the no-claim of the
+   one-warning hold, as ruled.
+- For work/PICKS.md, which is the lead's and not mine to write: ENEMIES 5's one rule-off that is not red.
+  src/sim/director/index.ts, `noteLessonTell`: the note is made on a body of the role standing in its TELL
+  and not on any stage of a card. UNTESTED, because the director sees every body on every tick, so a body's
+  tell is always seen before its strike or its recovery; no state the game reaches tells the two readings
+  apart, and a test that set a body straight into a strike would test a state the rules never make.
+
+**NOT DONE**
+
+- attackBeat 'preview', 'lock' and 'end': no card of mine sends them yet (a lane shown before its lock is one
+  'tell' today). The beats of the second hand's cards are D2's to send (a hand with no `card` writes its own
+  act; `setAct` returns early for it).
+- enemyBeat 'linksSnap', 'copyStep', 'staffBroken', 'glyph', 'snag', 'cadence' (elite forms: D2's);
+  'helperRemoved' (asked of J).
+- hazardEnded; M9's seven rows; CONTRACT 3A3 (the part of owner 'enemies', `shockSpent`); Keep a way out
+  (B's c3de0b13 is pushed since 7:39 AM MT, not yet read); `Hand.settle?`; form 'child'; Hazard.mark and
+  effect; landRuleMet; eliteArrived.veteran; root and push in the travel of Dive, Crow Sweep, Erupt (O347).
+
+## Dec 3, 2026, 7:21 AM MT. ENEMIES 5: the lesson tell's reserved place (on ENEMIES 4 38a325a2)
+
+The lead's order of 6:22 AM MT (Q2) and of 6:58 AM MT; ENEMIES-behaviours.md l.38 ("Give the first clear
+lesson tell its reserved place; otherwise prioritize an announced elite ...") and l.646 ("The 18 s
+`lesson_beat_s` reserves the new role's first display and at most one active warning of that new role, with a
+familiar Swarmer as its only companion. A timed elite still arrives but cannot steal that first tell place").
+The rev is b8201d8f (the code and the tests); the measures below were made on its tree before the commit.
+
+**What it holds**
+
+- The director (src/sim/director/index.ts): `beginLesson` writes with `lessonUntil` the beat's role into its
+  own bag (`lessonRole`: the plan's first slot of the lesson's minute; `SWEEP_ROLE` for the event-only lesson
+  of l.648) and clears the note; `noteLessonTell`, each tick of the beat until it is made, notes
+  `lessonTold` when a body of that role that is no elite stands in its tell (`Enemy.act`, the contract's own
+  field: the director imports nothing of the enemies' folder). Both keys are absent before a level's first
+  beat, so the state of a ride before it is as it was.
+- The enemies (`takePlace` and the `Book` in src/sim/enemies/index.ts), while the beat runs:
+  a body of the new role (elites apart) starts no card while another of that role holds a place; and until
+  the first tell was noted, one of the land's places is kept from every other body, an elite too, and a body
+  of the new role takes it before every claim that waits. A place in use is never taken back. The book
+  counts the role's places (`held`) so a crowd costs no pass over the field.
+- Both are stand-ins on the director's own bag, as `lessonUntil` already is for the Cut-in's lesson cap: the
+  contract names no field for a lesson. A field of the contract (A's) would replace three reads.
+
+**MEASURED** (7:13 to 7:20 AM MT, working tree of this rev)
+
+- tsc --noEmit: exit 0.
+- `npx vitest run tests/sim/enemies tests/sim/director tests/engine-math.test.ts tests/no-clock.test.ts`:
+  63 files, 807 passed, 0 failed, 0 skipped (17 new: tests/sim/enemies/lesson.test.ts 10,
+  tests/sim/director/lesson.test.ts 7).
+- The set that rides the whole game (tests/sim/integration, tests/sim/loop, tests/bots,
+  tests/sim/field/loop.test.ts, tests/app/elite-cue.test.ts, tests/scenes/level/seam-bodies.test.ts,
+  tests/world/bodies/clip.test.ts, tests/sim/boss/warlord-la2.test.ts): 33 files, 438 passed, 0 failed,
+  29 skipped.
+- Rule-offs (/tmp/mut6.py, each put back): 15, of which 14 red (1 to 6 tests each): no kept place; no
+  one-warning cap; the role's body waits behind the claims; kept for the whole beat; kept though the role
+  holds; an elite counted as of the lesson; the beat outliving its end; `held` not counted at the book's
+  opening; `held` not counted at a take; the director writing no role; no note; the note kept over a new
+  beat; the sweep beginning no beat; an elite's tell noted. NOT red: the note made on any stage of a card
+  and not only its tell (a tell always comes first for a body the director sees each tick; I found no
+  state that tells them apart).
+- NOT run: the whole `npm test`, `npm run build` (the trial is the judge; a trial may be running).
+
+**The measure owed with ENEMIES 4** (mailed 7:03 AM MT; one probe, not committed; LA1.1, seed 20261202,
+rider none, window wide, playRun to its end)
+
+| rev | ride's end | world ticks | Cut-in tells (regular + formation) | Crossing Pair tells | strikes begun | ended at a solid | most attacks at once | ticks above 2 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 80e4dc5a | clear | 44,769 | 517 (507 + 10) | 4 | 328 | 0 | 2 | 0 |
+| 38a325a2 | clear | 46,216 | 472 (464 + 8) | 2 | 320 | 1 (13 of 16 ticks, tick 27362, no root) | 2 | 0 |
+
+UNKNOWN: why a tell did not reach a strike (189 and 152); the probe did not record a tell's end.
+
+**PICKS** (79 lines in 17 files; 2 new)
+
+- src/sim/enemies/index.ts, `takePlace` (l.646): the place is kept until the role's first tell of the beat
+  was noted, and not for the whole beat. To undo: `reserve` without `!b.told`.
+- src/sim/director/index.ts, `noteLessonTell` (l.38, "clear"): the first tell of the role under way in the
+  beat, wherever its body stands. To undo: one more condition in its loop.
+
+**NOT DONE**
+
+- "or debut another unlearned move during the beat" (l.646): an elite's own cards are the second hand's; my
+  count only keeps the place from it. Told to no one yet; it is in the mail's NOT DONE.
+- The lesson of a level with two beats (Lesson A and B) is played by the same code and by no test of a ride
+  of such a level (the test sets the director's minute back to begin a beat anew).
+- ENEMIES BEATS, M9 (7 rows left by the mapper's count: 37 mine, 30 played), CONTRACT 3A3, Keep a way out
+  (waits on B's `wayOut`; the teller is B's `tellWayOut`), `Hand.settle?`, hazardEnded, form 'child',
+  Hazard.mark/effect, landRuleMet, helperRemoved, eliteArrived.veteran; root and push in the travel of the
+  Dive, the Crow Sweep and the Erupt.
+
 ## Dec 3, 2026, 6:57 AM MT. ENEMIES 4: BUILD-26 points 2b, 2d, 3, 4, 6, 7 and StartGap (on ENEMIES 3 af6fd47b, DV19 d0974678 merged)
 
 The lead's orders of 6:11, 6:14 and 6:34 AM MT on the manager's BUILD-26. The rev is dfa9909a (the code and

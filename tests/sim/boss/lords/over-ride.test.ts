@@ -14,10 +14,17 @@
 import { describe, expect, it } from 'vitest';
 import { STEER_GRID } from '../../../../src/sim/contract/index';
 import type { Enemy, Vec } from '../../../../src/sim/contract/index';
-import { rider } from '../../../../src/sim/rider/index';
+import * as riderModule from '../../../../src/sim/rider/index';
+import { phasing, rider } from '../../../../src/sim/rider/index';
 import type { LordWay } from '../../../../src/sim/boss/lords/frame';
 import { NEAR, enter, hazards, inside, kit, lordBody, lordFixture, own, tick, until } from './helpers';
 import type { LordFixture } from './helpers';
+
+/**
+ * B INSIDE's switch (src/sim/rider/index.ts SOLID_INSIDE; the manager's mail BUILD-22, Dec 3, 2026, 3:39 AM MT),
+ * read by its name where the tree has it: a tree before B INSIDE has no such name, and reads as off.
+ */
+const SOLID_INSIDE = (riderModule as unknown as { SOLID_INSIDE?: boolean }).SOLID_INSIDE === true;
 
 const away = (a: Vec, b: Vec): number => Math.hypot(a.x - b.x, a.y - b.y);
 
@@ -180,18 +187,60 @@ describe('the knight over a lord\'s body on the real rider (addendum 008, rules 
     }, OVER_RIDE_MS);
   }
   for (const land of [1, 2, 3, 4]) {
-    it(`land ${land}, addendum 008 rule 8 (b), measured on the fixture: a rider who steers at the lord's middle for the whole fight does not put him to rest; at each lock that passed with him over the body he rides the check's way, is on the counted place before the strike and is not hit, and steers at the middle again`, () => {
+    it(`land ${land}, addendum 008 rule 8 (b), measured on the fixture: a rider who steers at the lord's middle for the whole fight does not put him to rest; ${SOLID_INSIDE ? 'with B INSIDE on, his own step never takes him into the body outside the grace of a hit and off the ring\'s wall: he stands at the rim, and only the lord\'s step or a hit\'s grace puts him over it' : 'B INSIDE not in this tree or off: he steps under the body, and locks are ridden'}; at each lock that passed with him over the body he rides the check's way, is on the counted place before the strike and is not hit, and steers at the middle again`, () => {
       const f = lordFixture({ land, rider: true });
       const b = enter(f);
-      const m = { ticks: 0, locks: 0, tells: 0, over: 0, told: 0, harmless: 0, longest: 0, ridden: 0, hits: 0 };
+      const ring = f.state.boss!.ring!;
+      const body = f.data.number('rider_body_radius_L');
+      const stride = kit(f).rideLs / f.data.stepHz;
+      const m = {
+        ticks: 0, locks: 0, tells: 0, over: 0, told: 0, harmless: 0, longest: 0, ridden: 0, hits: 0,
+        // How he came over the body, a count an entry: by his own step (plain; in the grace of a hit; at the
+        // ring's wall, where a side of the shove may be shut) or by the lord's step.
+        byStep: 0, byGrace: 0, byWall: 0, byLord: 0,
+        // The ticks on which his step at the middle was cut short at the rim, the ticks over the body, the
+        // longest run of those, the hits he took steering so, and the tick at which they would have felled him.
+        held: 0, overTicks: 0, overRun: 0, struck: 0, fell: -1,
+      };
       let run = 0;
+      let overRun = 0;
       // A span of the test: as many ticks as the lord's level is long.
       const span = f.ctx.ticks(f.data.number('lord_level_length_s'));
+      // The test's hand: his health is made whole after every tick outside a ride of the way, so that the
+      // measure spans the fight and a hit can land at every lock (a knight at no health takes none, and the
+      // rule's "is not hit" would be asked of the marks alone). The hits and the tick of his fall are counted.
+      const whole = f.state.rider.hp;
+      let lost = 0;
       let last = { step: own(f).step, from: own(f).from };
       while (m.ticks < span) {
         steerAt(f, b.pos);
-        tickRidden(f);
+        const was = { ...f.state.rider.pos };
+        const clear = !over(f, b);
+        const grace = phasing(f.state);
+        const atWall = away(was, ring) >= ring.r - body - stride;
+        rider.move(f.state, f.ctx);
+        const stepped = { ...f.state.rider.pos };
+        const cameIn = clear && over(f, b);
+        if (cameIn) {
+          if (grace) m.byGrace += 1;
+          else if (atWall) m.byWall += 1;
+          else m.byStep += 1;
+        }
+        if (clear && !cameIn && !grace && away(stepped, was) < stride - NEAR && away(stepped, b.pos) - reachOf(f, b) < stride) m.held += 1;
+        tick(f);
+        if (clear && !cameIn && over(f, b)) m.byLord += 1;
         m.ticks += 1;
+        if (over(f, b)) {
+          m.overTicks += 1;
+          overRun += 1;
+          m.overRun = Math.max(m.overRun, overRun);
+        } else overRun = 0;
+        if (f.state.rider.hp < whole) {
+          m.struck += 1;
+          lost += whole - f.state.rider.hp;
+          if (lost >= whole && m.fell < 0) m.fell = m.ticks;
+          f.state.rider.hp = whole;
+        }
         const o = own(f);
         const began = o.step !== last.step || o.from !== last.from;
         const told = began && o.step === 'tell';
@@ -223,11 +272,25 @@ describe('the knight over a lord\'s body on the real rider (addendum 008, rules 
         m.hits += ridden.hits;
         expect(ridden.onPlaceIn, `the lock of tick ${before}, ${o.card}`).toBeGreaterThan(0);
         expect(ridden.hits, `the lock of tick ${before}, ${o.card}`).toBe(0);
+        overRun = 0;
         last = { step: own(f).step, from: own(f).from };
       }
-      console.log(`LORD OVER, rule 8 (b), the fixture, land ${land}, a rider who steers at the lord's middle for ${m.ticks} ticks (phase I, no weapon): ${m.locks} locks (${m.tells} told a card), ${m.over} with the knight over the body; of those ${m.told} told a card and ${m.harmless} took the harmless recovery, the longest run of those ${m.longest}; ${m.ridden} locks ridden by the check's way, ${m.hits} hits`);
+      console.log(`LORD OVER, rule 8 (b), the fixture, land ${land}, B INSIDE ${SOLID_INSIDE ? 'on' : 'not in this tree or off'}, a rider who steers at the lord's middle for ${m.ticks} ticks (phase I, no weapon, his health made whole by the test's hand: ${m.struck} hits taken steering so, ${m.fell < 0 ? 'not felled' : `felled at tick ${m.fell}`} without it): ${m.locks} locks (${m.tells} told a card), ${m.over} with the knight over the body; of those ${m.told} told a card and ${m.harmless} took the harmless recovery, the longest run of those ${m.longest}; ${m.ridden} locks ridden by the check's way, ${m.hits} hits; he came over the body ${m.byStep} times by his own step, ${m.byGrace} in the grace of a hit, ${m.byWall} at the ring's wall, ${m.byLord} by the lord's step; ${m.overTicks} ticks over it, the longest run ${m.overRun}; his step cut at the rim on ${m.held} ticks`);
+      // Whichever way the counts speak, the lord is not silenced: cards are told, and where he was over the
+      // body at a lock, at him there too.
       expect(m.tells).toBeGreaterThan(0);
       if (m.over > 0) expect(m.told).toBeGreaterThan(0);
+      if (SOLID_INSIDE) {
+        // What B INSIDE gives a lord's fight (the manager's mail BUILD-22, Dec 3, 2026, 3:39 AM MT): he cannot
+        // ride into the body. The grace of a landed hit (BALANCE-feel.md l.251) and the ring's wall, where the
+        // shove's side may be shut (addendum 008, rule 2, fifth bound), are the rider's own lines and counted.
+        expect(m.byStep).toBe(0);
+        expect(m.held).toBeGreaterThan(0);
+      } else {
+        // Without it he steps under the body, and the half above is asked of real locks.
+        expect(m.byStep).toBeGreaterThan(0);
+        expect(m.ridden).toBeGreaterThan(0);
+      }
     }, OVER_RIDE_MS);
   }
 });
