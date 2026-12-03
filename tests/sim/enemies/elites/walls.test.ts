@@ -23,7 +23,11 @@ const cards = all.filter((c) => formOf(c) !== null);
  * One mark of the form on one ride: its line (a shot's own, a strip's lane), the length it was drawn with in
  * its tell, how far along the line it ever reached while it was live, and the last tick it was seen on.
  */
-interface Line { o: Vec; u: Vec; len: number; r: number; laidLen: number; flew: number; last: number }
+interface Line {
+  o: Vec; u: Vec; len: number; r: number; laidLen: number; flew: number; last: number; shot: boolean;
+  /** How long the line of the printed footprint (Hazard.mark) was when the mark was last seen; null: it holds none. */
+  mark: number | null;
+}
 interface Ride { lines: Line[]; bed: EliteBed }
 
 /** The places a rider may stand for a card to begin, of the card's own numbers. */
@@ -57,18 +61,23 @@ function ride(card: Card, form: 'shot' | 'strip', lay?: (bed: EliteBed) => void)
         if (!line) {
           const mid = Math.hypot(c.x1 - c.x0, c.y1 - c.y0);
           const m = h.own['m'] as { k: string; x?: number; y?: number; ux?: number; uy?: number; len?: number; r?: number };
-          // A shot says its own line; a strip's is its lane as laid (on the control ride: the whole lane). The
-          // shape is set in by its radius at both ends (the lane of ../../../../src/sim/enemies/elites/cards.ts),
-          // so the mark's origin is a radius behind the capsule's first point and its reach a radius past its last.
-          const u = m.k === 'sweep' ? { x: m.ux!, y: m.uy! } : { x: (c.x1 - c.x0) / mid, y: (c.y1 - c.y0) / mid };
-          const o = m.k === 'sweep' ? { x: m.x!, y: m.y! } : { x: c.x0 - u.x * c.r, y: c.y0 - u.y * c.r };
-          const laidLen = (c.x1 - o.x) * u.x + (c.y1 - o.y) * u.y + c.r;
-          line = { o, u, len: m.k === 'sweep' ? m.len! : laidLen, r: m.k === 'sweep' ? m.r! : c.r, laidLen, flew: 0, last: 0 };
+          // A shot says its own line; a strip's is its lane as laid (on the control ride: the whole lane). A
+          // strip's shape is set in by its radius at both ends (the lane of ../../../../src/sim/enemies/elites/cards.ts),
+          // so its origin is a radius behind the capsule's first point and its reach a radius past its last. A
+          // shot's shape is the ground its disk sweeps (the manager's BUILD-28, 2d): its two points are where the
+          // disk's middle is, and its length is how far that middle goes.
+          const shot = m.k === 'sweep';
+          const u = shot ? { x: m.ux!, y: m.uy! } : { x: (c.x1 - c.x0) / mid, y: (c.y1 - c.y0) / mid };
+          const o = shot ? { x: m.x!, y: m.y! } : { x: c.x0 - u.x * c.r, y: c.y0 - u.y * c.r };
+          const laidLen = (c.x1 - o.x) * u.x + (c.y1 - o.y) * u.y + (shot ? 0 : c.r);
+          line = { o, u, len: shot ? m.len! : laidLen, r: shot ? m.r! : c.r, laidLen, flew: 0, last: 0, shot, mark: null };
           seen.set(h.id, line);
           out.lines.push(line);
         }
-        if (h.phase === 'live') for (const p of [{ x: c.x0, y: c.y0 }, { x: c.x1, y: c.y1 }]) line.flew = Math.max(line.flew, (p.x - line.o.x) * line.u.x + (p.y - line.o.y) * line.u.y + c.r);
+        if (h.phase === 'live') for (const p of [{ x: c.x0, y: c.y0 }, { x: c.x1, y: c.y1 }]) line.flew = Math.max(line.flew, (p.x - line.o.x) * line.u.x + (p.y - line.o.y) * line.u.y + (line.shot ? 0 : c.r));
         line.last = bed.state.clock.tick;
+        const printed = h.mark?.shape;
+        line.mark = printed && printed.kind === 'capsule' ? Math.hypot(printed.x1 - printed.x0, printed.y1 - printed.y0) : null;
       }
     };
     note();
@@ -81,13 +90,19 @@ function ride(card: Card, form: 'shot' | 'strip', lay?: (bed: EliteBed) => void)
 const along = (l: Line, d: number): Vec => ({ x: l.o.x + l.u.x * d, y: l.o.y + l.u.y * d });
 /** A solid of a class on a line's middle, as wide as the mark. */
 const solidOn = (l: Line, cls: Solid['class']): Solid => ({ id: 0, class: cls, shape: { kind: 'circle', ...along(l, half(l.len)), r: l.r } });
-/** True when a line's centre meets the solid set on another line's middle. */
+/** True when a line meets the solid set on another line's middle: a strip by its centre line, a shot by its disk. */
 const meets = (l: Line, on: Line): boolean => {
   const c = along(on, half(on.len));
   const t = Math.min(l.len, Math.max(0, (c.x - l.o.x) * l.u.x + (c.y - l.o.y) * l.u.y));
   const p = along(l, t);
-  return Math.hypot(c.x - p.x, c.y - p.y) < on.r;
+  return Math.hypot(c.x - p.x, c.y - p.y) < on.r + (l.shot ? l.r : 0);
 };
+/**
+ * How far a mark goes before a solid as wide as itself set on its line's middle: a strip as far as its centre
+ * line is open (the pick of play.ts `openTo`); a shot as far as its disk's middle goes before the disk first
+ * meets it (the manager's BUILD-28, 2e).
+ */
+const cutAt = (l: Line): number => half(l.len) - l.r - (l.shot ? l.r : 0);
 const barrierOn = (l: Line, stopsShots: boolean): Barrier => ({ id: 0, class: 'barrier', shape: { kind: 'circle', ...along(l, half(l.len)), r: l.r }, until: NEVER, owner: 'field', ...(stopsShots ? { stopsShots } : {}) });
 
 describe('the elites\' shots and strips at a wall (ENEMIES-elites.md l.20)', () => {
@@ -105,12 +120,18 @@ describe('the elites\' shots and strips at a wall (ENEMIES-elites.md l.20)', () 
       const first = open.lines[0]!;
       expect(first.laidLen).toBeCloseTo(first.len);
       expect(first.flew).toBeCloseTo(first.len);
+      // A shot's printed line is the ground its disk sweeps, and ends where the shot will; a strip prints none of its own.
+      if (form === 'shot') expect(first.mark).toBeCloseTo(first.len);
+      else expect(first.mark).toBeNull();
       const walled = ride(card, form, (bed) => { bed.state.field.solids = [solidOn(first, 'wall')]; });
       const cut = walled.lines[0]!;
-      // It reaches as far as its centre line is open and no farther, in its tell as in its flight; a shot is over there.
-      expect(cut.laidLen).toBeCloseTo(half(first.len) - first.r);
-      expect(cut.flew).toBeCloseTo(half(first.len) - first.r);
-      if (form === 'shot') expect(cut.last).toBeLessThan(first.last);
+      // It reaches as far as it is open and no farther, in its tell as in its flight; a shot is over there.
+      expect(cut.laidLen).toBeCloseTo(cutAt(first));
+      expect(cut.flew).toBeCloseTo(cutAt(first));
+      if (form === 'shot') {
+        expect(cut.last).toBeLessThan(first.last);
+        expect(cut.mark).toBeCloseTo(cutAt(first));
+      }
       // The others of the cast go as they went ("clipped individually", l.143, l.341), but for one whose own
       // line meets that wall, and for what waits on the first's clean travel (the Split-Orb's pair, l.286).
       expect(walled.lines.length).toBeLessThanOrEqual(open.lines.length);
@@ -139,7 +160,7 @@ describe('the elites\' shots and strips at a wall (ENEMIES-elites.md l.20)', () 
       same(ride(card, form, (bed) => { bed.state.field.barriers = [barrierOn(first, false)]; }));
       const ridge = ride(card, form, (bed) => { bed.state.field.barriers = [barrierOn(first, true)]; });
       if (form === 'strip') same(ridge);
-      else expect(ridge.lines[0]!.flew).toBeCloseTo(half(first.len) - first.r);
+      else expect(ridge.lines[0]!.flew).toBeCloseTo(cutAt(first));
     });
   }
 
@@ -171,7 +192,9 @@ describe('the elites\' shots and strips at a wall (ENEMIES-elites.md l.20)', () 
     });
     expect(raised).toBe(true);
     expect(risen.lines[0]!.laidLen).toBeCloseTo(first.len);
-    expect(risen.lines[0]!.flew).toBeCloseTo(half(first.len) - first.r);
+    expect(risen.lines[0]!.flew).toBeCloseTo(cutAt(first));
     expect(risen.lines[0]!.last).toBeLessThan(first.last);
+    // "Can only become shorter": the printed line ends at the ridge from the tick it rose.
+    expect(risen.lines[0]!.mark).toBeCloseTo(cutAt(first));
   });
 });

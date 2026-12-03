@@ -13,7 +13,7 @@ import { addHazard, enemyById, firstHit, sharedStatus, solidGap, solidsOf } from
 import type { Barrier, Ctx, DataId, Enemy, Hazard, JsonObject, Shape, Solid, SolidShape, State, Vec } from '../../contract/index';
 import type { CardKeys, Gait, GuardPose, Hand, HandSays, Host } from '../frame';
 import { bearing, dist, faceRider, linked, shapeTouches } from '../hand';
-import { births, cardsOfElite, lane } from './cards';
+import { births, cardsOfElite, flight, lane } from './cards';
 import type { Act, Card, Lock, Look, Mark, Motion, Pool, Ridge, Whom } from './cards';
 import { eliteBand, eliteGait, eliteHas, eliteNumber, rosterGait } from './reads';
 import type { EliteBand } from './reads';
@@ -300,14 +300,26 @@ function wallsOf(state: State, shots: boolean): Solid[] {
 }
 
 /**
- * How far a line of `len` L from (x, y) along (ux, uy) is open before the first of `solids`.
- * PICK (l.20 names the clip and no test of it): a lane or a shot ends where its centre line first meets the
- * wall, so a lane that runs beside a wall is not cut by its own width. To undo: hand the half width to firstHit.
+ * How far a line of `len` L from (x, y) along (ux, uy) is open before the first of `solids`: how far a disk
+ * of radius `r` goes along it before it first meets one.
+ * PICK (l.20 names the clip and no test of it): a lane ends where its centre line first meets the wall (`r`
+ * 0), so a lane that runs beside a wall is not cut by its own width. To undo: hand the half width to firstHit.
+ * A shot is not under this pick: it "ends where its disk first meets a wall" (the manager's BUILD-28, 2e), so
+ * its own radius is handed in.
  */
-function openTo(solids: readonly Solid[], x: number, y: number, ux: number, uy: number, len: number): number {
+function openTo(solids: readonly Solid[], x: number, y: number, ux: number, uy: number, len: number, r = 0): number {
   if (solids.length === 0 || !(len > 0)) return len;
-  const hit = firstHit(solids, x, y, x + ux * len, y + uy * len);
+  const hit = firstHit(solids, x, y, x + ux * len, y + uy * len, r);
   return hit ? len * hit.t : len;
+}
+
+/**
+ * How far a shot's middle may go: to the wall its line was warned to, or to one that rose since ("an already
+ * warned Bolt ... can only become shorter, never change direction", ENEMIES-behaviours.md l.564). "A shot ends
+ * where its disk first meets a wall" (the manager's BUILD-28, 2e).
+ */
+function shotOpen(state: State, m: Extract<Motion, { k: 'sweep' }>): number {
+  return Math.min(m.open ?? m.len, openTo(wallsOf(state, true), m.x, m.y, m.ux, m.uy, m.len, m.r));
 }
 
 /** The key under which a shot that a wall stopped is kept beside the groups that landed (`EliteBag.landed`). */
@@ -331,10 +343,11 @@ function lay(state: State, ctx: Ctx, e: Enemy, host: Host, bag: EliteBag, card: 
     sweep.open = sweep.len * host.way(e, sweep.ux * sweep.len, sweep.uy * sweep.len);
     laid.shape = lane(sweep.x, sweep.y, sweep.ux, sweep.uy, sweep.open, sweep.r + sweep.r);
   }
-  // A shot's line is drawn as far as its first wall, and a strip's lane likewise (l.20; l.143, l.341, l.519).
+  // A shot's line is drawn as far as its disk goes before it first meets a wall, and a strip's lane as far as
+  // its first wall (l.20; l.143, l.341, l.519; the manager's BUILD-28, 2d and 2e).
   if (sweep.k === 'sweep' && sweep.walls === true && laid.shape.kind === 'capsule') {
-    sweep.open = openTo(wallsOf(state, true), sweep.x, sweep.y, sweep.ux, sweep.uy, sweep.len);
-    laid.shape = lane(sweep.x, sweep.y, sweep.ux, sweep.uy, sweep.open, sweep.r + sweep.r);
+    sweep.open = openTo(wallsOf(state, true), sweep.x, sweep.y, sweep.ux, sweep.uy, sweep.len, sweep.r);
+    laid.shape = flight(sweep.x, sweep.y, sweep.ux, sweep.uy, 0, sweep.open, sweep.r);
   }
   if (m.form === 'strip' && laid.line) {
     const c = laid.line;
@@ -354,6 +367,10 @@ function lay(state: State, ctx: Ctx, e: Enemy, host: Host, bag: EliteBag, card: 
     tellAt: tick,
     // CONTRACT 3, H4: a mark on the ground that never hurts says so (the class beside it says nothing).
     ...(m.cls ? {} : { effect: 'none' as const }),
+    // CONTRACT 3, H7, by the lead's ruling of Dec 3, 2026, 7:59 AM MT on the manager's BUILD-28, 2d: a shot
+    // says its printed footprint, the ground its disk sweeps, under the kind 'boltLine', from the tick its tell
+    // began; the shape that hurts is the disk's flight of the tick. So a reader tells the line from a missile.
+    ...(sweep.k === 'sweep' && sweep.disk === true ? { mark: { kind: 'boltLine' as const, shape: { ...laid.shape }, from: tick } } : {}),
   });
   // CONTRACT 3, H2: the marks of one cast that share one hit carry one number, "a hazard id of the cast": the
   // id of the first of them that still stands, and its own id for the first. This hand keeps its own count of
@@ -370,15 +387,11 @@ function lay(state: State, ctx: Ctx, e: Enemy, host: Host, bag: EliteBag, card: 
 }
 
 /**
- * How far along its line the front edge of a sweep's head is when the `at`-th of its `n` live ticks begins.
- * A lash's head goes the whole length in the strike's time. A shot is a round disk whose EDGE travels the
- * length (the pick of ./cards.ts `shotLaid`): its front edge is its own width out as it leaves and at the
- * length as it ends.
+ * How far along its line a sweep's head is when the `at`-th of its `n` live ticks begins: the front edge of a
+ * lash's head, the MIDDLE of a shot's disk (./cards.ts `shotLaid`). Either goes the whole length in its time.
  */
 function headAt(m: Extract<Motion, { k: 'sweep' }>, at: number, n: number): number {
-  if (m.disk !== true) return (m.len * at) / n;
-  const wide = Math.min(m.r + m.r, m.len);
-  return wide + ((m.len - wide) * at) / n;
+  return (m.len * at) / n;
 }
 
 /** The live shape of a mark that moves, on the `at`-th of its `n` live ticks. */
@@ -404,11 +417,14 @@ function moved(state: State, m: Motion, at: number, n: number, e: Enemy | null, 
     // lane ends: at the solid that stood in it at the lock, or at one that rose since (as a rush is halted).
     let open = m.open ?? m.len;
     if (m.clip === true && e !== null && host !== null) open = Math.min(open, m.len * host.way(e, m.ux * m.len, m.uy * m.len));
-    // A shot ends at a wall, and at a ridge that rose since it was warned ("an already warned Bolt ... can only
-    // become shorter, never change direction", ENEMIES-behaviours.md l.564).
-    if (m.walls === true) open = Math.min(open, openTo(wallsOf(state, true), m.x, m.y, m.ux, m.uy, m.len));
+    // A shot ends at a wall, and at a ridge that rose since it was warned.
+    if (m.walls === true) open = Math.min(open, shotOpen(state, m));
     const front = Math.min(headAt(m, at + 1, n), open);
-    const back = Math.min(Math.max(0, headAt(m, at, n) - (m.disk === true ? m.r + m.r : m.back)), front);
+    // A shot in flight is the ground its disk sweeps on this tick, from where its middle was to where it is:
+    // "The shot's first step is flown on the tick of its release, so that its last ends at the reach"
+    // (../skirmisher.ts, the regular's shot).
+    if (m.disk === true) return flight(m.x, m.y, m.ux, m.uy, Math.min(headAt(m, at, n), front), front, m.r);
+    const back = Math.min(Math.max(0, headAt(m, at, n) - m.back), front);
     return lane(m.x, m.y, m.ux, m.uy, open, m.r + m.r, back, front);
   }
   if (m.k === 'grow') {
@@ -1236,14 +1252,18 @@ export const elites: Hand = {
       const by = enemyById(state, h.ownerId);
       if (by && keys(by).hz === h.id) keys(by).hz = -1;
       if (tick >= h.endAt) continue;
-      // A shot whose head stood at its wall when this tick began is over. "Clipped individually" (l.143,
-      // l.341): it lands nothing for its group and its flock flies on, one fewer; a mark that waits on its
-      // clean travel is not laid (l.286).
-      // The head is the disk's front edge (`headAt`): a shot that leaves with a wall nearer than its own width
-      // is over on the tick it leaves.
+      // A shot whose disk stood at its wall when this tick began is over: "a shot ends where its disk first
+      // meets a wall" (the manager's BUILD-28, 2e). "Clipped individually" (l.143, l.341): it lands nothing
+      // for its group and its flock flies on, one fewer; a mark that waits on its clean travel is not laid
+      // (l.286).
       const m = h.own['m'] as unknown as Motion;
       if (m.k === 'sweep' && m.walls === true) {
-        const open = Math.min(m.open ?? m.len, openTo(wallsOf(state, true), m.x, m.y, m.ux, m.uy, m.len));
+        const open = shotOpen(state, m);
+        // The line on the ground is the ground the disk will sweep: a wall that rose since makes it shorter.
+        if (h.mark && open < (m.open ?? m.len)) {
+          m.open = open;
+          h.mark.shape = flight(m.x, m.y, m.ux, m.uy, 0, open, m.r);
+        }
         if (open < m.len && headAt(m, tick - h.liveAt, h.endAt - h.liveAt) >= open) {
           h.phase = 'spent';
           for (const o of state.hazards) if (o !== h && o.phase !== 'spent' && o.own['elite'] === true && o.own['form'] === 'shot' && key(o) === key(h) && (o.own['flock'] as number) > 0) o.own['flock'] = (o.own['flock'] as number) - 1;

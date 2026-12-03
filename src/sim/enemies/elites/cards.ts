@@ -274,7 +274,8 @@ function unit(x: number, y: number, fx: number, fy: number): Vec {
 }
 
 /**
- * The shapes. A lane, a strip, a lash and a shot's line are capsules SET IN by half their width at both ends:
+ * The shapes. A lane, a strip and a lash are capsules SET IN by half their width at both ends (a shot's line
+ * is not a lane and is not set in: `flight`):
  * the round ends lie inside the card's length, so the shape reaches nothing behind its origin and nothing past
  * its length (the lead's pick of Dec 3, 2026, 6:22 AM MT, until the manager rules, as the module's own lanes,
  * ../charger.ts, ../crow.ts, ../splitter.ts; the cards' words: l.111, l.442 "hurtbox clipped inside lane",
@@ -292,6 +293,13 @@ export function lane(x: number, y: number, ux: number, uy: number, len: number, 
   const b = inside(to - r);
   const a = Math.min(inside(from + r), b);
   return { kind: 'capsule', x0: x + ux * a, y0: y + uy * a, x1: x + ux * b, y1: y + uy * b, r };
+}
+/**
+ * The ground a disk of radius `r` sweeps as its middle goes from `from` to `to` along a line from (x, y):
+ * round at both ends and half a disk past each (the manager's BUILD-28, 2d).
+ */
+export function flight(x: number, y: number, ux: number, uy: number, from: number, to: number, r: number): Shape {
+  return { kind: 'capsule', x0: x + ux * from, y0: y + uy * from, x1: x + ux * to, y1: y + uy * to, r };
 }
 /** A mark that stands on a lane: its shape and the lane it was cut from. */
 function strip(x: number, y: number, ux: number, uy: number, len: number, wide: number): Laid {
@@ -329,14 +337,15 @@ function mark(m: MarkInit): Mark {
  * diameter, the others say disk alone): every shot's size is read as its diameter. To undo: change `across / 2`.
  * PICK (the contract holds three hazard forms and no shot that travels, CONTRACT 3): a shot in flight is the
  * capsule from where it was to where it is on this tick, as the module's Skirmisher flies its Bolt.
- * The disk stays round, by the cards' own word, and its EDGE travels the length (the lead's pick of Dec 3,
- * 2026, 6:22 AM MT, asked of the manager; l.143 "two 0.24 L Hit disks travel ... up to 5.20 L", l.286, l.309,
- * l.341, l.407, l.486 name the disk and the length and not which point of the disk goes it): its back edge is
- * at the origin as it leaves and its front edge at the length as it ends, so its centre goes the length less
- * its own width in the card's time. To undo: `disk` on the motion (./play.ts `headAt`).
+ * The manager's ruling (BUILD-28, point 2c and 2d, Dec 3, 2026, 7:47 AM MT; l.286 "travelling exactly 3.00 L
+ * over 0.62 s along the drawn line"; BALANCE-feel.md l.203 "The disk sits under the middle of the missile"):
+ * the disk's MIDDLE flies from the shot's origin to the card's length in the card's time, as the regular's
+ * shot does (../skirmisher.ts), and the shot's line is the ground that disk sweeps: as wide as the disk, round
+ * at both ends, half a disk past the length and half a disk behind the origin. "A shot's line is not a lane,
+ * and 2a does not set it in."
  */
 function shotLaid(x: number, y: number, ux: number, uy: number, len: number, across: number): Laid {
-  return { shape: lane(x, y, ux, uy, len, across), motion: { k: 'sweep', x, y, ux, uy, len, r: across / 2, back: 0, walls: true, disk: true } };
+  return { shape: flight(x, y, ux, uy, 0, len, across / 2), motion: { k: 'sweep', x, y, ux, uy, len, r: across / 2, back: 0, walls: true, disk: true } };
 }
 
 interface CardInit {

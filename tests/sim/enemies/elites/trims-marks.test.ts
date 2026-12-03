@@ -28,11 +28,13 @@ interface Watch {
   shape(l: Mark): AnyShape;
 }
 
-/** A shot's warned line: where it leaves, how long it is, how wide (the hand sets a line's capsule in by half its width at both ends). */
+/**
+ * A shot's warned line: where its disk's middle leaves, how far it flies, how wide the disk is (the ground the
+ * disk sweeps, the manager's BUILD-28, 2d).
+ */
 function line(s: AnyShape): { from: Vec; len: number; wide: number } {
   if (s.kind !== 'capsule') throw new Error(`A ${s.kind} is no line`);
-  const d = Math.hypot(s.x1 - s.x0, s.y1 - s.y0);
-  return { from: { x: s.x0 - ((s.x1 - s.x0) / d) * s.r, y: s.y0 - ((s.y1 - s.y0) / d) * s.r }, len: d + s.r + s.r, wide: s.r + s.r };
+  return { from: { x: s.x0, y: s.y0 }, len: Math.hypot(s.x1 - s.x0, s.y1 - s.y0), wide: s.r + s.r };
 }
 
 /**
