@@ -11,6 +11,10 @@
 // stands at the same state as the twin's; and the picture drawn after the return is the twin's picture, byte
 // for byte, and is not one flat colour.
 //
+// The played game (the clock's drive) has no page beside it: after the return its steps must have advanced
+// and its record (`window.game.replay()`), played again headless, must meet every checkpoint and end at the
+// page's state, whatever screen the run stands on.
+//
 // It reads the game through window.game (src/contracts/game.ts) and the canvas, nothing inner. Last line:
 // `lost-context: PASS` or `lost-context: FAIL`; exit code 0 only on PASS. With `stills` the two pictures are
 // kept under out/work/lost-context/.
@@ -18,6 +22,7 @@ import { createHash } from 'node:crypto';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { ensureBuilt, launch, serveDist } from '../../tools/browser.mjs';
 import { at, config } from '../../tools/lib.mjs';
+import { checkFile, differenceWords, openRules } from '../../tools/lib/replay-run.mjs';
 
 const stills = process.argv.includes('stills');
 ensureBuilt();
@@ -151,7 +156,7 @@ try {
     let left = count;
     const next = () => { left -= 1; if (left <= 0) done(); else requestAnimationFrame(next); };
     requestAnimationFrame(next);
-  }).then(() => ({ hash: window.game.stateHash(), screen: window.game.screen().id, drawn: window.showcase.info().drawn, drive: window.showcase.info().drive })), n);
+  }).then(() => ({ hash: window.game.stateHash(), screen: window.game.screen().id, drawn: window.showcase.info().drawn, drive: window.showcase.info().drive, replay: window.game.replay() })), n);
   const begun = await page.evaluate(async () => {
     try { await window.showcase.ready; } catch (e) { return { fault: String(e.message ?? e) }; }
     const g = window.game;
@@ -160,7 +165,7 @@ try {
     return { run: g.state() !== null };
   });
   const p0 = begun.fault ? null : await pictures(STEPS);
-  say(!begun.fault && begun.run === true && p0.drive === 'clock', `played: a run rides by the clock (${JSON.stringify(begun.fault ?? p0)})`);
+  say(!begun.fault && begun.run === true && p0.drive === 'clock', `played: a run rides by the clock (${JSON.stringify(begun.fault ?? { ...p0, replay: undefined })})`);
   const goneLive = await page.evaluate(async () => {
     const canvas = document.getElementById('stage');
     const gl = canvas.getContext('webgl2');
@@ -183,7 +188,23 @@ try {
   });
   say(!backLive.fault && backLive.restored === true && backLive.lost === false, `played: the context comes back (${JSON.stringify(backLive)})`);
   const p2 = await pictures(STEPS);
-  say(faults.length === 0 && p2.hash !== p1.hash && p2.drawn > p1.drawn && p2.screen === p1.screen, `played: the run goes on after the return (${p1.hash} to ${p2.hash}, screen ${p2.screen})${faults.length ? ': ' + faults.join(' | ').slice(0, 300) : ''}`);
+  // The run goes on, whatever screen it stands on (a hand the run itself opens is the run going on): the steps
+  // advance, and the run's own record, played again headless under Node from its start (tools/lib/replay-run.mjs,
+  // the twin of `npm run replay`), meets every checkpoint of the page and ends at the page's state.
+  const [steps1, steps2] = [p1.replay?.steps ?? null, p2.replay?.steps ?? null];
+  let twinPlay = { equal: false, words: 'the page gave no record of the run' };
+  if (p2.replay) {
+    const rules = await openRules();
+    try {
+      const check = checkFile(rules, p2.replay);
+      twinPlay = { equal: check.equal && check.play.steps === steps2 && check.play.hash === p2.hash, words: `${check.matched} of ${check.checkpoints} checkpoints equal, ${check.play.steps} steps, hash ${check.play.hash} and the page's ${p2.hash}${check.equal ? '' : '; ' + differenceWords(check)}` };
+    } catch (e) {
+      twinPlay = { equal: false, words: String(e.message ?? e).slice(0, 300) };
+    } finally {
+      await rules.close();
+    }
+  }
+  say(faults.length === 0 && p2.hash !== p1.hash && p2.drawn > p1.drawn && steps1 !== null && steps2 > steps1 && twinPlay.equal, `played: the run goes on after the return: the steps advance (${steps1} to ${steps2}; ${p1.hash} to ${p2.hash}) and the state's hash chain is the headless twin's (${twinPlay.words}), on screen ${p2.screen} (${p1.screen} before)${faults.length ? ': ' + faults.join(' | ').slice(0, 300) : ''}`);
   const shot = await page.screenshot({ type: 'png' });
   if (stills) writeFileSync(at('out', 'work', 'lost-context', 'played-after-the-loss.png'), shot);
   const seen = await colours(page, `data:image/png;base64,${shot.toString('base64')}`);

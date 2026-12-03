@@ -4,11 +4,11 @@
 // body (Enemy.act) and let go at the strike. Every expected number is read from the data (the card's tell
 // and strike), from the state or from the stand-in's own proportions; none is typed.
 import { describe, expect, it } from 'vitest';
-import { enemyAttackNumber } from '../../../src/data/index';
+import { enemyAttackNumber, proseNumber, settingNumber } from '../../../src/data/index';
 import { ticksOf } from '../../../src/sim/contract/index';
 import type { Enemy, EnemyAct, State } from '../../../src/sim/contract/index';
 import { demoScene } from '../../../src/scenes/level/dev/demo-state';
-import { WIND_REACHED_SHARE, WIND_UP_FORMS, windShare } from '../../../src/scenes/level/kinds';
+import { WIND_UP_FORMS, lastKeyTravel, windReachedShare, windShare } from '../../../src/scenes/level/kinds';
 import type { DrawItem } from '../../../src/scenes/level/kinds';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { COLOUR, RATIO } from '../../../src/scenes/level/standin-style';
@@ -21,6 +21,13 @@ import type { Part } from './run';
 const HOOK = 'Hook, Swarmer';
 const TELL = ticksOf(enemyAttackNumber(HOOK, 'tell_s'));
 const STRIKE = ticksOf(enemyAttackNumber(HOOK, 'strike_s'));
+/** The share of a tell the wound-up pose is reached at, read from the data apart from the scene's reading. */
+const WIND_REACHED_SHARE = settingNumber('tell_last_key_share');
+/** The plan's curve of the travel into the last key (the data's four numbers), by its own measure `s`, 0 to 1. */
+const CURVE = { x1: proseNumber('tell_last_key_curve_x1'), y1: proseNumber('tell_last_key_curve_y1'), x2: proseNumber('tell_last_key_curve_x2'), y2: proseNumber('tell_last_key_curve_y2') };
+const curveAt = (s: number, h1: number, h2: number): number => 3 * (1 - s) * (1 - s) * s * h1 + 3 * (1 - s) * s * s * h2 + s * s * s;
+/** How many places of the curve the test reads: no number of the game. */
+const CURVE_PLACES = 16;
 
 interface Bed { state: State; model: SceneModel; body: Enemy; elite: Enemy; giant: Enemy }
 
@@ -82,10 +89,32 @@ describe('the wind-up by code on a regular\'s and an elite\'s stand-in', () => {
       else expect(w).toBe(-1);
       last = w;
     }
+    expect(windReachedShare()).toBe(WIND_REACHED_SHARE);
     expect(windShare('strike', 0, STRIKE, 0)).toBe(1);
     expect(windShare('strike', 0, STRIKE, STRIKE)).toBe(0);
     expect(windShare('strike', 0, STRIKE, STRIKE / 2)).toBeGreaterThan(0);
     expect(windShare('strike', 0, STRIKE, STRIKE / 2)).toBeLessThan(1);
+  });
+
+  it('travels to the wound-up pose by the plan\'s curve of the travel into the last key, read from the data', () => {
+    // The curve by its own measure: at the share x(s) of the time, the share y(s) of the way is done.
+    let before = 0;
+    let bowed = false;
+    for (let i = 1; i < CURVE_PLACES; i++) {
+      const s = i / CURVE_PLACES;
+      const time = curveAt(s, CURVE.x1, CURVE.x2);
+      const way = curveAt(s, CURVE.y1, CURVE.y2);
+      expect(lastKeyTravel(time)).toBeCloseTo(way, 9);
+      // Through a tell: that share of the time is that share of the tell up to the pose.
+      expect(windShare('tell', 0, 1, time * WIND_REACHED_SHARE)).toBeCloseTo(-way, 9);
+      expect(way).toBeGreaterThan(before);
+      if (Math.abs(way - time) > 1 / CURVE_PLACES / CURVE_PLACES) bowed = true;
+      before = way;
+    }
+    // The curve of the data is no straight line (else this test would not tell it from none).
+    expect(bowed).toBe(true);
+    expect(lastKeyTravel(0)).toBe(0);
+    expect(lastKeyTravel(1)).toBe(1);
   });
 
   it('lays other parts at `tell` than at `move`: the body drawn back along the aim for the card\'s tell, the shadow where the rules hold the body, then let go at the strike', () => {

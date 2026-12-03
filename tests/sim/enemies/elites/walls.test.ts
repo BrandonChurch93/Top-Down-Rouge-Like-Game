@@ -55,15 +55,19 @@ function ride(card: Card, form: 'shot' | 'strip', lay?: (bed: EliteBed) => void)
         const c = h.shape;
         let line = seen.get(h.id);
         if (!line) {
-          const laidLen = Math.hypot(c.x1 - c.x0, c.y1 - c.y0);
-          const m = h.own['m'] as { k: string; ux?: number; uy?: number; len?: number };
-          // A shot says its own line; a strip's is its lane as laid (on the control ride: the whole lane).
-          const u = m.k === 'sweep' ? { x: m.ux!, y: m.uy! } : { x: (c.x1 - c.x0) / laidLen, y: (c.y1 - c.y0) / laidLen };
-          line = { o: { x: c.x0, y: c.y0 }, u, len: m.k === 'sweep' ? m.len! : laidLen, r: c.r, laidLen, flew: 0, last: 0 };
+          const mid = Math.hypot(c.x1 - c.x0, c.y1 - c.y0);
+          const m = h.own['m'] as { k: string; x?: number; y?: number; ux?: number; uy?: number; len?: number; r?: number };
+          // A shot says its own line; a strip's is its lane as laid (on the control ride: the whole lane). The
+          // shape is set in by its radius at both ends (the lane of ../../../../src/sim/enemies/elites/cards.ts),
+          // so the mark's origin is a radius behind the capsule's first point and its reach a radius past its last.
+          const u = m.k === 'sweep' ? { x: m.ux!, y: m.uy! } : { x: (c.x1 - c.x0) / mid, y: (c.y1 - c.y0) / mid };
+          const o = m.k === 'sweep' ? { x: m.x!, y: m.y! } : { x: c.x0 - u.x * c.r, y: c.y0 - u.y * c.r };
+          const laidLen = (c.x1 - o.x) * u.x + (c.y1 - o.y) * u.y + c.r;
+          line = { o, u, len: m.k === 'sweep' ? m.len! : laidLen, r: m.k === 'sweep' ? m.r! : c.r, laidLen, flew: 0, last: 0 };
           seen.set(h.id, line);
           out.lines.push(line);
         }
-        if (h.phase === 'live') for (const p of [{ x: c.x0, y: c.y0 }, { x: c.x1, y: c.y1 }]) line.flew = Math.max(line.flew, (p.x - line.o.x) * line.u.x + (p.y - line.o.y) * line.u.y);
+        if (h.phase === 'live') for (const p of [{ x: c.x0, y: c.y0 }, { x: c.x1, y: c.y1 }]) line.flew = Math.max(line.flew, (p.x - line.o.x) * line.u.x + (p.y - line.o.y) * line.u.y + c.r);
         line.last = bed.state.clock.tick;
       }
     };
@@ -103,7 +107,7 @@ describe('the elites\' shots and strips at a wall (ENEMIES-elites.md l.20)', () 
       expect(first.flew).toBeCloseTo(first.len);
       const walled = ride(card, form, (bed) => { bed.state.field.solids = [solidOn(first, 'wall')]; });
       const cut = walled.lines[0]!;
-      // Its centre line ends where it meets the wall, in its tell as in its flight; a shot is over there.
+      // It reaches as far as its centre line is open and no farther, in its tell as in its flight; a shot is over there.
       expect(cut.laidLen).toBeCloseTo(half(first.len) - first.r);
       expect(cut.flew).toBeCloseTo(half(first.len) - first.r);
       if (form === 'shot') expect(cut.last).toBeLessThan(first.last);
