@@ -283,3 +283,24 @@ export function largestCap(): number {
   for (const name of CAP_ROW_NAMES) most = Math.max(most, settingNumber(`cap_${name}`), settingNumber(`cap_event_${name}`));
   return most;
 }
+
+// ---------------------------------------------------------------------------------------------------
+// Floors of the screen
+
+/**
+ * The least width of a mark's line, in points of the screen: the plan's floor of a danger mark's border
+ * (game-plan/BALANCE-feel.md l.93 and l.159, "min 2.0 pt"), held at every zoom of the camera.
+ */
+export function lineFloorPt(): number {
+  return settingNumber('danger_border_min_pt');
+}
+
+/**
+ * The least height of a damage number's digit, in points of the screen. PICK (game-plan/BALANCE-feel.md
+ * l.153 to l.161: the plan names floors for a danger mark's border, an overhead status icon and a HUD chip,
+ * and none for a damage number): a digit takes the floor of the smallest mark shown over an enemy, the
+ * overhead status icon's.
+ */
+export function numberFloorPt(): number {
+  return settingNumber('status_icon_min_pt');
+}
