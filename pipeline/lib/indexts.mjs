@@ -153,6 +153,10 @@ export interface TimesByLength { label: string; levelLength_s: number; times_s: 
 /** A value that stands only in the plan's prose: one number (value) or several in the order of the words (values). */
 export interface ProseValue { unit: string; raw: string; readFromProse: boolean; value?: number; values?: number[] }
 export type ProseValueName =${union(Object.keys(views.prose))};
+export type TouchStickSizeWord =${union([...views.touchStickSize.order])};
+export type AttackSpeedClass =${union([...views.attackSpeeds.order])};
+/** A row of the feel file's table of attacks and speed classes. labels: the words of its speeds where it holds several. */
+export interface AttackSpeed { name: AttackSpeedClass; row: string; speeds_L_s: number[]; tell_s: number; needFromRest_s: number | null; labels?: string[]; inBrackets?: { raw: string; value: number; unit: string; word: string; note?: string }; cells: Record<string, string> }
 export interface CountByRoster { setting: SettingName; count: number; whereTheRosterNamesIt: number }
 export type WeaponKindName =${union([...views.weaponKindBudgets.order])};
 export type CardWeightWord =${union([...views.cardWeights.order])};
@@ -171,6 +175,10 @@ export interface Views {
   summonerRaiseCount: CountByRoster;
   testUpgradeSet: { setting: SettingName; options: { word: string; ranks?: number }[] };
   weaponKindBudgets: { header: string[]; order: WeaponKindName[]; kinds: Record<WeaponKindName, { setting: WeaponKindName; row: string; cells: Record<string, number> }> };
+  dropChances: { name: string; raw: string; readFromProse: boolean; items: { word: string; pickup: string; percent: number; share: number; carrierFraction: number[]; carrierShare: number }[]; none: { words: string; percent: number; share: number } };
+  touchStickSize: { ofSetting: SettingName; on: string; order: TouchStickSizeWord[]; readFromProse: boolean; sizes: Record<TouchStickSizeWord, { radius_mm: number; radius_pt: number; radius_px: number; times?: number; diameter_mm?: number; diameter_pt?: number; diameter_px?: number }> };
+  bossChestOddsFromLevel: { ofSetting: SettingName; level: number };
+  attackSpeeds: { header: string[]; order: AttackSpeedClass[]; classes: Record<AttackSpeedClass, AttackSpeed> };
   prose: Record<ProseValueName, ProseValue>;
 }
 export const views = viewsJson as unknown as Views;
@@ -220,6 +228,31 @@ export function summonerRaiseCount(rosterNamesIt: boolean): number { return rost
 export const testUpgradeSet = views.testUpgradeSet.options;
 /** wk_<kind>: the budget of a weapon kind, each cell of its row by the table's header. */
 export function weaponKindBudget(name: WeaponKindName): Record<string, number> { return { ...views.weaponKindBudgets.kinds[name].cells }; }
+/** The plan's drop_chances (no setting): the one tactical roll of a standard prop, in the plan's order; the last is no item (pickup null). */
+export function tacticalItemChances(): { word: string; pickup: string | null; share: number }[] {
+  const d = views.dropChances;
+  return [...d.items.map((i) => ({ word: i.word, pickup: i.pickup as string | null, share: i.share })), { word: d.none.words, pickup: null, share: d.none.share }];
+}
+/** The plan's drop_chances: the share of the marked carriers that carries each tactical item. */
+export function tacticalCarrierShares(): { word: string; pickup: string; share: number }[] { return views.dropChances.items.map((i) => ({ word: i.word, pickup: i.pickup, share: i.carrierShare })); }
+/** The radius of the touch stick in pt for a word of touch_stick_size, on the device views.touchStickSize.on names. */
+export function touchStickRadiusPt(size: TouchStickSizeWord): number {
+  const s = views.touchStickSize.sizes[size];
+  if (!s) throw new Error('the plan names no radius of the touch stick for ' + size);
+  return s.radius_pt;
+}
+/** The level from which boss_chest_odds_from_level<n> holds: the number its name ends with. */
+export function bossChestOddsFromLevel(): number { return views.bossChestOddsFromLevel.level; }
+/** A row of the feel file's table of attacks and speed classes (the enemies' shots among them). */
+export function attackSpeed(name: AttackSpeedClass): AttackSpeed { return views.attackSpeeds.classes[name]; }
+/** The speed of an attack or speed class in L/s; a row of several speeds (the gaits) needs the word of one. */
+export function attackSpeedLS(name: AttackSpeedClass, label?: string): number {
+  const a = views.attackSpeeds.classes[name];
+  if (!a.labels) { if (label !== undefined) throw new Error('the row ' + name + ' holds one speed and no word ' + label); return a.speeds_L_s[0] as number; }
+  const i = label === undefined ? -1 : a.labels.indexOf(label);
+  if (i < 0) throw new Error('the row ' + name + ' holds several speeds: name one of ' + a.labels.join(', '));
+  return a.speeds_L_s[i] as number;
+}
 /** A value of the plan's prose that no setting holds, as one number. Throws if the words hold several. */
 export function proseNumber(name: ProseValueName): number {
   const v = views.prose[name].value;
