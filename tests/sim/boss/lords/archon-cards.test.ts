@@ -100,13 +100,13 @@ const SPOKES = 36;
 const RINGS = 12;
 const TELLS = 4;
 /**
- * A card asked by hand in a phase of the stub rider's fight: the marks before it taken away, the rider put at
+ * A card asked by hand in a phase of the stub rider's fight (or the real rider's, where a test asks his shove): the marks before it taken away, the rider put at
  * a place, the card's tell laid with `ticks` to its strike. THE TEST'S HAND: a tell shorter than the card's
  * named one is no tell of the game; it is the one way to a place where a card's first placement leaves no
  * room to answer, since at the named tell it leaves room everywhere in his ring (each test below holds that).
  */
-function byHand(phase: number): { f: LordFixture; c: CardCtx; ask: (card: LordCard, p: Vec, ticks: number) => number } {
-  const f = archon();
+function byHand(phase: number, real = false): { f: LordFixture; c: CardCtx; ask: (card: LordCard, p: Vec, ticks: number) => number } {
+  const f = archon(real);
   const body = enter(f);
   toPhase(f, phase);
   const fight = f.state.boss!;
@@ -1078,6 +1078,59 @@ describe('R6 First Light', () => {
     }
     expect(answerable(c, card)).toBe(false);
     console.log(`R6 asked by hand at ${SPOKES * RINGS} places, ${TELLS + 1} lengths of tell, phase III (${asked} asks): no axis with room at ${none}, all with the knight's circle over the lord's body at a tell shorter than the card's; at the named tell ${noneAtNamed} of ${SPOKES * RINGS}, ${under} of those places under his body`);
+  });
+
+  it('with the real rider, whose shove names the way out from under a body (addendum 008, rule 3): the knight under the lord at the stand, at the ring\'s middle and at its wall, at the named tell, has an axis with room at every place asked, and his shove names a way at each', () => {
+    const { f, c, ask } = byHand(ROMAN.indexOf('III'), true);
+    const card = c.lord.cards['R6']!;
+    const ring = ringOf(f);
+    const named = f.ctx.ticks(tellS!);
+    const body = c.body;
+    const reach = body.radius + kit(f).riderBodyR;
+    const most = ring.r - kit(f).riderBodyR;
+    // The lord put by the test's hand: where he stands, on the ring's middle, at the wall on the gate line, on a
+    // diagonal and between the two, and a knight's width off the wall (a knight between him and the wall).
+    const stands: Vec[] = [
+      { ...body.pos },
+      { x: ring.x, y: ring.y },
+      on(f, gate(f), ring.r - body.radius),
+      on(f, gate(f) + QUARTER / 2, ring.r - body.radius),
+      on(f, gate(f) + QUARTER / 3, ring.r - body.radius),
+      on(f, gate(f) + QUARTER, ring.r - body.radius - kit(f).riderBodyR),
+    ];
+    let asked = 0;
+    let atWall = 0;
+    let none = 0;
+    let noShove = 0;
+    for (const stand of stands) {
+      body.pos.x = stand.x;
+      body.pos.y = stand.y;
+      body.prev.x = stand.x;
+      body.prev.y = stand.y;
+      for (let i = 0; i < SPOKES; i++) {
+        for (let j = 0; j < RINGS; j++) {
+          // A place under his body: off every axis' tie, from his middle to just inside his rim; held in the ring.
+          let p = at(stand, BESIDE + (i * TURN) / SPOKES, (reach * j) / RINGS);
+          const out = away(p, ring);
+          if (out > most) {
+            p = on(f, bearingOf(ring, p), most);
+            atWall += 1;
+          }
+          if (away(p, stand) >= reach - NEAR) continue;
+          ask(card, p, named);
+          asked += 1;
+          if (f.ctx.modules.rider.shoveWay?.(f.state, f.ctx, body, p) === null) noShove += 1;
+          if (c.own.way === null) none += 1;
+          else expect(previews(f)).toHaveLength(2);
+        }
+      }
+    }
+    expect(f.ctx.modules.rider.shoveWay).toBeDefined();
+    expect(asked).toBeGreaterThan(stands.length * SPOKES);
+    expect(atWall).toBeGreaterThan(0);
+    expect(noShove).toBe(0);
+    expect(none).toBe(0);
+    console.log(`R6 asked by hand with the real rider under the lord's body, ${stands.length} places of the lord (3 at the wall), the named tell: ${asked} asks (${atWall} of them held at the ring's wall): the shove names no way at ${noShove}, no axis with room at ${none}`);
   });
 });
 

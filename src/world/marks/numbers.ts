@@ -91,8 +91,6 @@ export interface PaintNumbers {
   /** The boss's ring: the band's width outside the wall, and its share of strength in the warning. */
   readonly arenaBandL: number;
   readonly arenaWarningShare: number;
-  /** Whether the strike's first frame wears its rim accent (the setting `flashing` at its start). */
-  readonly accent: boolean;
 }
 
 // The plan writes the wash and what the switch adds to it in per cent (GAME-PLAN-settings.md l.118, l.44):
@@ -171,10 +169,15 @@ export function paintLook(next?: PaintLook): PaintLook {
 // sizes no accent): for the first tick of the rules a mark is live, its dark outer edge is laid in the
 // palette's `Bright interior motion`, and nothing else of it changes: no shape grows, nothing is added.
 // GAME-PLAN-settings.md l.36: `flashing` at `reduced` "drops bright strike flares" and at `off` "removes all
-// flashes and uses steady outlines", so the accent is laid at `on` alone. The setting reaches no sink yet:
-// its own start is read (asked: the live word on the sink, as R30 gave the two of the marks).
+// flashes and uses steady outlines", so the accent is laid at `on` alone. The player's word is the sink's
+// `flashing` (kit/REQUESTS.md, the marks' row of update 17; on main since T30); where no sink hands one the
+// setting's own start is read.
 export const ACCENT_TICKS = 1;
 const FLASHING_ON = 'on';
+/** Whether the strike's first frame wears its rim accent, by the word of `flashing` handed, or the setting's start. */
+export function flashes(flashing?: string): boolean {
+  return (flashing ?? settingWord('flashing')) === FLASHING_ON;
+}
 
 const made = new Map<string, PaintNumbers>();
 let atStart: PaintNumbers | null = null;
@@ -232,7 +235,6 @@ export function paintNumbers(highlightAttacks?: boolean, markPalette?: string): 
     squareLanes: approved && SQUARE_LANES,
     arenaBandL: proseNumber('boss_arena_band_L'),
     arenaWarningShare: proseNumber('boss_arena_warning_band_strength_share'),
-    accent: settingWord('flashing') === FLASHING_ON,
   };
   made.set(key, numbers);
   if (highlightAttacks === undefined && markPalette === undefined) atStart = numbers;
@@ -286,6 +288,28 @@ export const NEUTRAL = { outer: rgb(settingWord('neutral_cue_outer_rgb')), inner
 // circle is three arcs of 70 degrees, a third of a turn apart, 18 px wide at the plate's scale, which is
 // three widths of the dark edge (6 px there); a cue's arcs start 8 degrees on.
 export const CUE = { arcs: 3, arcDeg: 70, firstDeg: 8, widthInDarks: 3 } as const;
+
+// The gold cue of an elite going off at a boss's warning (the row `ring`, the look `going`; kit/REQUESTS.md
+// R36). The plan words it and draws it nowhere: game-plan/ENEMIES-elites.md l.19 "withdraws cleanly off the
+// nearest edge with a gold departure cue (LR70)", l.18 "a gold edge arrow ... (LR70; never danger crimson,
+// never the boss horn)"; ENEMIES-bosses.md l.71 "withdraws off the screen with an edge cue". No approved
+// picture shows it (FX6-1 to FX6-9 are the danger marks).
+// PICK (those lines; the scene's stand-in of R36, two points ahead of him the way he goes): two open arrow
+// heads ahead of him, pointing the way he goes, each a gold line with a dark line outside it, never closed,
+// no wash, no countdown, in the gold and the dark of the elite rim (LR70, read by src/world/bodies/plan.ts);
+// steady, so nothing of it flashes. The gold is what is seen: the dark outside is half a dark edge of the
+// marks on each side (the rim's dark is half its gold too) and the gold three such widths.
+// The places are paint alone. His painted body stands on his point and is as long as his class is drawn
+// (drawnLengthL of the class Elite, for a body of the plan's elite radius), so the heads are laid from the
+// middle of that body and the first clears its half length whatever the way he goes: over his head when he
+// goes up, beside him when he goes to a side. The second lies most of a radius further, each arm is most of a
+// radius long, and the two arms stand at a right angle so that their square ends close the point.
+// To undo: this row and `going` of paint.ts; the scene's stand-in comes back when the row is not registered.
+/** The radius of an elite's body, by its name of the plan (game-plan/ENEMIES-elites.md l.20). */
+export function eliteRadiusL(): number {
+  return settingNumber('enemy_elite_body_radius_L');
+}
+export const GOING = { heads: 2, stepR: 0.7, armR: 0.7, armDeg: 45, lineInDarks: 2.5, edgeInDarks: 0.5 } as const;
 
 // PICK (mark_paint.py, fixture FX9-1: inward ticks "range(0, 360, 12 if stage > 0 else 20)" from 0.10 L to
 // 0.32 L outside the wall, 4 px wide: two thirds of the dark edge): the ticks of the ring's band.
