@@ -2,6 +2,41 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## WEAPONS on T21 (Dec 3, 2026, 2:33 AM MT): one rev for agent/weapons and agent/weapons-2
+
+The rev is the commit that adds this section; the code and the tests are those of 0a6f039, on which all below was run. It holds main d3960359 (T21 LANDED, the bed 21B) and the helper's 656230e.
+
+What came in since 2c7c1f7:
+- 9a48908: merge of agent/weapons-2 97ddf21 (the helper's report file, main b9888f8). No conflict.
+- ca1b387: merge of main d3960359. No conflict, nothing mended. src/data/MANIFEST.json, work/PICKS.md and src/sim/contract/ are main's (MEASURED: `git diff --stat origin/main HEAD -- src/data/MANIFEST.json work/PICKS.md src/sim/contract` prints nothing).
+- a4b8415: merge of agent/weapons-2 656230e (its report file alone). No conflict.
+- 0a6f039: one new file, tests/sim/weapons/plays.test.ts (4 tests).
+
+MEASURED on 0a6f039:
+- `npm test`, 2:22 to 2:32 AM MT: exit 0. Test Files 211 passed (211). Tests 3085 passed, 0 failed, 35 skipped (3120). tests/sim/integration/run-wall.test.ts is green.
+- The same on ca1b387 (before plays.test.ts), 2:09 to 2:18 AM MT: 210 files passed (210); 3081 passed, 0 failed, 35 skipped (3116).
+- `npx tsc --noEmit`: exit 0.
+- `npm run build`: exit 0; dist/ holds 698 files, 13.08 MiB.
+- What differs from origin/main d3960359 (`git diff --name-only origin/main HEAD`): 14 files of src/sim/weapons, 25 of tests/sim/weapons, 2 of work/reports. Nothing else.
+
+The count that plays today (MEASURED, tests/sim/weapons/plays.test.ts, its log line "PLAYS: 18 weapons, 18 evolved forms, 6 fusions", all four tests green):
+- 18 of 18 weapons at rank 1, 18 of 18 evolved forms, 6 of 6 fusions: each, carried alone, sends damage under its own id within one checkpoint's time over a field of still bodies. This is step 7 alone with the tests' stand-in of the enemies' damage (tests/sim/weapons/helper.ts), not the real loop.
+- `weaponOf` throws on no id of the data (registry.test.ts, green in the run above).
+- In the real loop (STATED from the files, all green in the run above): 13 weapons have a `.real.test.ts` (the eight of Phase 2 and blight_curse, censer, frost_horn, iron_bulwark, thunder_bell); whole_run.test.ts rides the first Ride's pool and the fusions in its reach. The four fusions of Phase 2 have no ride in the real loop yet.
+- Against the plan's check rows: each of the 8 weapons and 4 fusions of Phase 2 has its own test file reading its rows (the numbers and where a row cannot be met are in the sections below, faults 1 to 11).
+
+PICK marks in the Phase 2 files (MEASURED by `rg -c` of comment sentences that open with the word): 42 in 11 files. Mine 16: cinder_hatchets 3, iron_snares 3, plague_mire 4, frostfire_maelstrom 4, cathedral_of_dawn 2. The helper's 26: saints_ray 2, rime_glaive 2, rune_stones 5, storm_falcons 8, the_wild_hunt 5, stormward_snares 4. The helper's count of 26 was right and my 25 was wrong (storm_falcons holds 8). `node tools/picks.mjs --check` is red on this tree as on any tree with new marks (work/PICKS.md is the lead's).
+
+NOT DONE:
+1. A ride in the real loop for each of the four fusions of Phase 2 (the one change of tests/sim/weapons/real_ride.ts; the lead's yes of 1:30 AM MT). Next.
+2. The five stand-ins of mutation.ts stand: the rear hoof point is the rider's place; the Shock and Rot marks' further damage is not charged to the ledgers; the cc cap's push is held for each request; terrain clips nothing; Halo is paid after the weapons' kill heals.
+3. Nothing of CONTRACT 3 (not cut yet): `weaponFired` (with `last?` at the beat end, V8), `statusLaid`, `shockSpent`, `state.shapes`, `Enemy.shown`, the form 'part' (B15: frame.ts l.373, l.406, l.512 sort by form), a barrier's `stopsShots` (the sand ridge, ENEMIES-behaviours.md l.564).
+4. plan_words.ts still reads seven numbers out of the plan's prose by a stand-in; it ends when DV14 is on main (`w_snares_ring_deg_evolved` is not in src/data on d3960359, MEASURED by `rg`).
+5. frostfire_maelstrom.ts reads a Freeze by the status name (STAND-IN); a reader in frame.ts ends it.
+6. The check's columns that are the model's own counts and that the game cannot meet are listed as faults 1 to 11 below; none is mended, each is built as the rule says.
+
+A slip of mine: my mail to the helper of this stretch is headed 2:33 AM MT; it was sent near 2:22 AM MT by the clock.
+
 ## Notes after the rev (Dec 3, 2026, 1:32 AM MT by the clock; my two S1 mails are headed 1:34 AM, two minutes fast)
 
 - The lead, 1:30 AM MT: 2c7c1f7 is not listed while run-wall.test.ts is red on it. It is green on main b9888f88 (STATED by the lead; not run by me). After T21 LANDED: merge main and agent/weapons-2 97ddf21 (its report file and main alone, STATED by the helper), run the whole, mail one green rev for both branches.
