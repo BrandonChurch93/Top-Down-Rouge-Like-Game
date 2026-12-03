@@ -774,3 +774,17 @@ MEASURED on this tree, Dec 3, 2026, 12:37 to 12:43 PM MT:
 - The bed: no ride of `tests/sim/integration/` gives `background` or `focusLost` (counted by a search: none); the eight rides are green in the run above.
 
 NOT DONE: no whole `npm test`, no build; no committed replay was played (`node tools/replay.mjs` is a ride, not ordered); the page's side (`src/app/core.ts` l.926 gives `background` for a stall, `src/app/game.ts` l.437 asks the switch before `background`) is the screens' agent's, and until it lands a stalled frame still pauses with the checkpoint `background`.
+
+## The set after t33, measured whole on main `470a8a74` (Dec 3, 2026, 1:23 PM MT)
+
+Main `470a8a74` (T32 landed) is merged into `agent/integration` as `442ea9d0` (a merge only: no file of mine changed). On `442ea9d0` alone `npx tsc --noEmit -p .` prints 4 lines: `src/scenes/level/model.ts(1266,31)` (cured by the scene's rev 6), `tests/world/marks/footprints.test.ts(13,126)` (cured by MARKS 15), and two that are new with the landing, below.
+
+MEASURED on a scratch merge never pushed (`48b7e0c3` = `442ea9d0` + the scene's rev 6 `08e5cea9` + WORLD 9 `13f452fb` + ENEMIES 18 `46bfbb64` + MARKS 15 `1413a297` + the one line of J2's `2a21a346`), second worktree, alone and niced, 1:01 to 1:21 PM MT:
+- `nice -n 15 npm test`: plan-values exit 0; `tsc --noEmit` 0 lines; vitest 643 files, 642 passed, 1 failed; 9,888 tests: 9,825 passed, 1 failed, 1 expected fail, 47 skipped, 14 todo; 1,191 s. Exit 1.
+- `nice -n 15 npm run build`: exit 0; `dist/` 3,017 files, 89,039,872 bytes; paths in `dist/index.html` that are not relative: 0; outside addresses that could be loaded: 0.
+
+Two seams found on the way, neither in a file of mine:
+- `tests/sim/boss/warlord-ride.ts` l.182 and l.187 (J2's, on main with T32) read the event enemyHit's `weapon` as a `DataId`; 3B made it `DataId | null` (`src/sim/contract/events.ts` l.74). MEASURED: `470a8a74` alone, tsc 0 lines; `470a8a74` + 3B `3619d19e`, the two lines (and the scene's one). The file was not on the main the owners turned on. Cured by J2's `2a21a346` (the set at l.177 is `Set<DataId | null>`).
+- `tests/ui/compose-dead.test.ts` (DEAD 1, `1b5b0b92`, on main with T32), the one red of the run above: `Error: not a PNG file` (`tools/lib/png.mjs` l.40, from the test's l.59). The test gives every committed plate of `PAINTED_DEAD` (`src/ui/compose.ts` l.221) to `decodePng`; WORLD 9 carries the kit written anew (`4bbe318b`), whose `public/assets/ui/kit/register.json` l.664-665 commits `button.disabled.run970` as a `.webp`. MEASURED: `470a8a74` alone, that file 4 passed; `470a8a74` + `13f452fb` alone, 1 failed and 3 passed. Not cured as of this writing; the owners are the screens' and the kit's.
+
+NOT DONE: the set is not green whole until the second seam is cured; no ride (`npm run bots`, the play proof) was run.
