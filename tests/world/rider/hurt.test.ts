@@ -5,7 +5,7 @@ import { describe, expect, it } from 'vitest';
 import type { WorldItem, WorldSink } from '../../../src/contracts/world';
 import { settingNumber } from '../../../src/data/index';
 import type { SimEvent, State } from '../../../src/sim/contract/index';
-import { stepHz } from '../../../src/sim/contract/ticks';
+import { ticksOf } from '../../../src/sim/contract/ticks';
 import { demoScene } from '../../../src/scenes/level/dev/demo-state';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { FLAG } from '../../../src/world/index';
@@ -19,9 +19,16 @@ const every: FrameBook = () => ({ wL: 1, hL: 2, ax: 0.5, ay: 0.9 });
 function begin(): { model: SceneModel; state: State } {
   return { model: new SceneModel(), state: demoScene(aspectOf(PHASE_1_WINDOWS[0])).state };
 }
-/** One more tick of the rules with its events, and the rider's item as the scene lists it. */
+/** The rules' safety after a hit that is not the lord's, in ticks, as the rules count it. */
+const safety = ticksOf(settingNumber('safety_after_hit_s'));
+/**
+ * One more tick of the rules with its events, and the rider's item as the scene lists it. A hit is the rules'
+ * own event and the rules' own mark on the rider (src/sim/rider/index.ts, `rider.safetyUntil = tick + ...`),
+ * which the scene reads for the safety's end.
+ */
 function step(model: SceneModel, state: State, hit = false): WorldItem {
   state.clock.tick++;
+  if (hit) state.rider.safetyUntil = state.clock.tick + safety;
   const events: SimEvent[] = hit ? [{ type: 'riderHit', class: 'Hit', raw: 1, taken: 1, attack: 'contact', from: -1, tick: state.clock.tick }] : [];
   model.tick(state, events);
   return copy(model.list(state, 0)).find((it) => it.kind === 'rider')! as unknown as WorldItem;
@@ -35,8 +42,6 @@ function outline(item: WorldItem, now: number): number {
 }
 
 describe('the hurt\'s outline: the rider\'s painter on the scene\'s own item', () => {
-  const safety = settingNumber('safety_after_hit_s') * stepHz();
-
   it('stands from the tick of the rules\' hit, never thinner than edge_dark_L, on every tick of the safety, and is gone on the tick the safety ends', () => {
     const { model, state } = begin();
     for (let i = 0; i < 5; i++) expect(outline(step(model, state), state.clock.tick)).toBe(0);
