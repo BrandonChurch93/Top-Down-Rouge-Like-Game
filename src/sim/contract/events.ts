@@ -1,7 +1,7 @@
 // The events that come out of the rules (work/PHASE-1-MAP.md, 3.4): for the screens, the sound counts and
 // the riders. One tagged union; each event carries the world tick it happened on. The sound events of
 // game-plan/sound/cues.tsv are mapped from these outside the rules.
-import type { ChestPlace, CheckpointWhy, DamageClass, DataId, EndRoute, EnemyForm, HandCard, Tick, Vec } from './types';
+import type { ChestPlace, ChestSource, CheckpointWhy, DamageClass, DataId, EndRoute, EnemyForm, HandCard, Tick, Vec } from './types';
 
 /** The tools of a hand (exact-rules C). */
 export type Tool = 'reroll' | 'banish' | 'hold';
@@ -9,7 +9,16 @@ export type Tool = 'reroll' | 'banish' | 'hold';
 /** What a module hands to ctx.emit: an event without its tick (the context stamps it). */
 export type SimEventBody =
   | { type: 'enemySpawned'; id: number; body: DataId; form: EnemyForm; pos: Vec }
+  /**
+   * Revision 1 says who sends it: enemies.damage for a body the enemies own, boss.damage for a body the
+   * boss owns; one for each hit that lands (none for a hit on a gone or untargetable body); the weapons never.
+   */
   | { type: 'enemyHit'; id: number; weapon: DataId; amount: number; crit: boolean; pos: Vec }
+  /**
+   * `credit` (revision 1, the lead's ruling): true for every kill the rider earned, by a weapon or an effect
+   * of his, a boss and a boss-owned body included; false only for a removal he did not earn: the field
+   * clearing at a boss warning, the far removal, helpers removed with their boss, the level's end.
+   */
   | { type: 'enemyKilled'; id: number; body: DataId; form: EnemyForm; weapon: DataId | null; credit: boolean; pos: Vec }
   | { type: 'riderHit'; class: DamageClass; raw: number; taken: number; attack: string; from: number }
   | { type: 'riderHealed'; amount: number; source: string }
@@ -20,7 +29,7 @@ export type SimEventBody =
   | { type: 'toolUsed'; tool: Tool; handNo: number; position: number | null }
   | { type: 'handPicked'; handNo: number; position: number; card: HandCard }
   | { type: 'handSkipped'; handNo: number; xp: number }
-  | { type: 'chestDropped'; id: number; source: 'elite' | 'boss'; pos: Vec }
+  | { type: 'chestDropped'; id: number; source: ChestSource; pos: Vec }
   | { type: 'chestOpened'; id: number; count: number }
   | { type: 'chestChoice'; id: number; choice: DataId | null }
   | { type: 'chestRedrawn'; id: number; redraw: number }
@@ -33,6 +42,7 @@ export type SimEventBody =
   | { type: 'eliteReturned'; id: number; body: DataId; hp: number }
   | { type: 'eventStarted'; kind: string }
   | { type: 'bossWarning'; fight: number; card: string }
+  /** Revision 1 says the two counts: `left` the on-screen bodies that left their loot; `removed` all taken off. */
   | { type: 'fieldCleared'; left: number; removed: number }
   | { type: 'ringLocked'; fight: number }
   | { type: 'bossOpen'; fight: number; open: boolean }
