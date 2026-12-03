@@ -6,6 +6,22 @@ tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a
 
 ## Revs (newest on top)
 
+### A NOT DONE taken back (Dec 3, 2026, 8:14 AM MT): the 6 Outfitter `focus_tab_grid` files
+
+SCREEN ROAD 4 named as NOT DONE: "6 Outfitter `focus_tab_grid` ipad/sideways files keep the picture when
+turned". Read again before composing a turned moment for them:
+
+- MEASURED: no file of `src/` beside the carried layouts names `focus_tab_grid`
+  (`grep -rn focus_tab_grid src --include=*.ts --include=*.mjs`, the layouts aside, prints nothing), and
+  `momentsOf` of `src/ui/binders/outfitter.ts` returns it for no view. It is the planning's picture of the
+  controller's ring ("Outfitter with a controller: the tab, D-pad down to a look", screens/outfitter.py l.87);
+  the app draws its ring itself.
+- So no player's view is laid on those files and nothing is owed for them. A second turned moment was composed
+  to try it (12 files, lint PASS, each equal to `focus_tab_grid` but for the figure) and thrown away unpushed:
+  it would have been 12 carried files no view asks for.
+- What stays true: the binder, handed one of those 6 files by a test, keeps the picture when turned (their
+  plinth is in another box than the stand-in's). That is held by `tests/ui/binders/outfitter.test.ts`.
+
 ### MAIN MOMENTS 1 (Dec 3, 2026, 8:08 AM MT): a lock tip and VIEW VICTORY beside each banner
 
 Asked by the lead (7:50 AM MT): "the two NOT LAID moments of Main, composed as not approved". Holds G's carry
