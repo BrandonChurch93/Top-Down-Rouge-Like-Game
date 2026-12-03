@@ -1,0 +1,52 @@
+// The named elites' veteran trims (views.eliteTrims): the view against the plan's own lines, read here again,
+// and the reader stopping by name. No value of the game is typed here.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { loadData, recordText } from './helpers.mjs';
+import { readEliteTrims, EliteTrimError } from '../lib/elitetrims.mjs';
+
+const view = loadData('views.json').eliteTrims, prov = loadData('provenance/views.json').eliteTrims;
+const enemyCards = loadData('enemy-cards.json'), enemyProv = loadData('provenance/enemy-cards.json');
+const settings = loadData('settings.json');
+const lines = recordText(prov.file).split('\n');
+const clone = (v) => JSON.parse(JSON.stringify(v));
+const run = (change = () => {}) => { const cards = clone(enemyCards); change(cards); return readEliteTrims(cards, enemyProv, prov.file); };
+const fails = (change, words) => assert.throws(() => run(change), (e) => e instanceof EliteTrimError && words.test(e.message), String(words));
+const cardOf = (cards, heading) => cards.cards.find((c) => c.file === prov.file && c.heading === heading);
+
+test('elite trims: the view is what the reader makes; the level and every trim stand on their plan lines', () => {
+  const r = run();
+  assert.deepEqual(clone(r.value), view);
+  assert.deepEqual(clone(r.provenance), prov);
+  assert.ok(lines[prov.fromLevel.line - 1].includes(prov.fromLevel.words));
+  assert.ok(prov.fromLevel.words.includes(`Level ${view.fromLevel} `));
+  assert.equal(settings.elite_veteran_from_level.value, view.fromLevel);
+  assert.ok(view.order.length > 0);
+  for (const name of view.order) {
+    const t = view.elites[name], p = prov.elites[name], line = lines[p.line - 1];
+    assert.equal(t.name, name);
+    assert.ok(t.heading.includes(name) && t.heading.includes(t.land), name);
+    assert.ok(line.startsWith('- **Changes**: '), `${name}: line ${p.line} is the Changes of a card`);
+    assert.ok(line.includes(`Level ${view.fromLevel} veteran trim ${t.verb} `), name);
+    assert.ok(line.includes(t.trim), `${name}: "${t.trim}" stands on line ${p.line}`);
+    assert.equal(view.cards[t.card], name);
+    assert.ok(view.verbs.includes(t.verb));
+  }
+  // one card of each elite bears the trim; every other card of a named elite bears none
+  const bearing = Object.values(view.cards).filter((v) => v !== null);
+  assert.deepEqual([...bearing].sort(), [...view.order].sort());
+  assert.equal(new Set(view.order.map((n) => view.elites[n].trim)).size, view.order.length, 'no two trims bear one name');
+  console.log(`elite trims: from Level ${view.fromLevel}; ${view.order.length} elites, ${Object.keys(view.cards).length} cards (${bearing.length} bear a trim)`);
+});
+
+test('elite trims: the reader stops by name; nothing is fallen back to', () => {
+  const first = view.elites[view.order[0]];
+  const other = Object.keys(view.cards).find((h) => view.cards[h] === null && cardOf(enemyCards, h).section.at(-1) === first.heading);
+  fails((c) => { const f = cardOf(c, first.card).fields.Changes; f.raw = f.raw.replace('veteran trim', 'veteran paint'); }, /read neither/);
+  fails((c) => { const f = cardOf(c, first.card).fields.Changes; f.raw = cardOf(c, other).fields.Changes.raw; }, /bears its veteran trim on 0 cards/);
+  fails((c) => { cardOf(c, other).fields.Changes.raw = cardOf(c, first.card).fields.Changes.raw; }, /bears its veteran trim on 2 cards/);
+  fails((c) => { const f = cardOf(c, first.card).fields.Changes; f.raw = f.raw.replace(`Level ${view.fromLevel} `, `Level ${view.fromLevel + 1} `); }, /the rule \(line \d+\) starts the trim on Level/);
+  fails((c) => { const f = cardOf(c, first.card).fields.Changes; f.raw = f.raw.replace(first.trim, first.trim.toLowerCase()); }, /no name/);
+  fails((c) => { delete cardOf(c, first.card).fields.Changes; }, /has no field Changes/);
+  fails((c) => { const shared = c.cards.find((x) => x.file === prov.file && /^Shared rules/.test(x.heading)); const label = Object.keys(shared.fields).find((l) => /veteran trim/.test(l)); shared.fields[label].raw = shared.fields[label].raw.replace('Starting on Level', 'Beginning on Level'); }, /no longer reads/);
+});

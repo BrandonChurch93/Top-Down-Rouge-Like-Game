@@ -66,6 +66,14 @@ export interface PackPages {
   pressRestoreRow(where: PackWhere): Promise<void>;
   /** Settings was left: the row's answer goes with its tooltip. */
   leftSettings(): void;
+  /**
+   * Settings' Save group as it was composed with the row in it, for a family and a Text size, with the row's
+   * state laid on it: it takes a press, it is dimmed (a restore runs, from Pause, the second tab), or its
+   * answer stands over it. The row's control is its `textKey`; a press on it is `pressRestoreRow`. The
+   * Settings binder lays the rest of the screen on the file. `reason`: opened from Pause, the moment in which
+   * the list is brought to the reason line, on the shape for which one was composed; elsewhere it changes nothing.
+   */
+  settingsLayout(where: PackWhere, family: Family, textPct: number, reason?: boolean): Promise<LayoutFile>;
 
   /** A run starts: the things of the owned packs, as the run keeps them to its end (PACKS.md l.169). */
   runStarts(): readonly string[];

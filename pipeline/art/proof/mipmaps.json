@@ -17,8 +17,8 @@
         982,
         282
       ],
-      "edge": 1283989.3,
-      "flickerPercent": 0.143,
+      "edge": 1273522.0,
+      "flickerPercent": 0.178,
       "mipLevels": 1
     },
     {
@@ -30,9 +30,9 @@
         982,
         282
       ],
-      "edge": 1047889.2,
-      "flickerPercent": 0.155,
-      "mipLevels": 12
+      "edge": 1033851.4,
+      "flickerPercent": 0.157,
+      "mipLevels": 13
     },
     {
       "zoom": 1.25,
@@ -43,8 +43,8 @@
         980,
         347
       ],
-      "edge": 1067790.7,
-      "flickerPercent": 0.396,
+      "edge": 1054620.8,
+      "flickerPercent": 0.38,
       "mipLevels": 1
     },
     {
@@ -56,9 +56,9 @@
         980,
         347
       ],
-      "edge": 704687.8,
-      "flickerPercent": 0.304,
-      "mipLevels": 12
+      "edge": 689790.7,
+      "flickerPercent": 0.261,
+      "mipLevels": 13
     }
   ],
   "sheet": "pipeline/art/proof/Dusk Knight - mipmaps off and on at 400 percent, zoom 1 above and the widest zoom below - 1928x1088.jpg"

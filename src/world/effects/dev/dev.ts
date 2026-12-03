@@ -1,0 +1,244 @@
+// The dev page of the effects (index.html): the scene of the build (createLevelScene of src/scenes/level/) on
+// the one render path of the build (src/core/renderer.ts), shown a run of the real rules which this page rides
+// by inputs alone, with the painted world entered by the app's door (`install` of src/world/index.ts) and the
+// effects' painters named by `installEffects()`. Nothing here is the scene's: the scene asks `lookFor`, the
+// painter lays frames, the scene's own sink draws them. The page reads no clock. On `window.effectsDev`:
+//   load(base)     the door and the effects; the run's land entered;
+//   paint(on)      the effects' lines in or out of the register (out: the scene's stand-ins show);
+//   set(blood, brightnessPct)   the player's two settings, as the app would say them;
+//   startRun, rideTo, show, png, deaths   the run and its picture;
+//   strip(...)     one death, one hit or one guarded hit alone on a flat ground, over a painted body where
+//                  asked, drawn by the same painters through a sink of the page's own: one figure a moment.
+// Nothing here is in the built site, and nothing here is a number of the game: the page's own choices are named.
+import { Application, Container, Sprite } from 'pixi.js';
+import { createStage, finish } from '../../../core/renderer';
+import { settingNumber } from '../../../data/index';
+import { CAP_ROW_NAMES, STEER_GRID, buildData, buildModules, createSim, firstRideStart, refuseReplay, viewOf } from '../../../sim/index';
+import type { CapRowName, InputBody, ReplayFile, Sim, State } from '../../../sim/index';
+import { createLevelScene } from '../../../scenes/level/index';
+import type { LevelView } from '../../../scenes/level/view';
+import { levelId } from '../../../sim/contract/data';
+import type { WorldItem, WorldPainter, WorldSink } from '../../../contracts/world';
+import { ANY, enter, entered, frame, frameInfo, install, lookFor, unregister } from '../../index';
+import type { WorldDoor } from '../../index';
+import { PAINTED } from '../../bodies/index';
+import { regularBody, regularPainter } from '../../bodies/regular';
+import { GUARD, PACK, effects, installEffects, paintedForL, setEffects } from '../index';
+import { guardSpark, hitSpark, steelDeath } from '../steel';
+
+const canvas = document.getElementById('stage') as HTMLCanvasElement;
+const width = window.innerWidth;
+const height = window.innerHeight;
+const stage = await createStage(canvas, width, height);
+const top = new Container();
+const scene = createLevelScene();
+top.addChild(scene.root);
+scene.resize(width, height);
+let run: Sim | null = null;
+let door: WorldDoor | null = null;
+/** The page's rider: seconds for one turn of his round. His way of riding, no number of the game. */
+const ROUND_S = 9;
+
+/** The inputs of one step: a slow round on the field; every overlay answered with its first choice. */
+function inputs(state: State, hz: number): InputBody[] {
+  const overlay = state.run.overlay;
+  if (overlay !== null) {
+    if (state.run.gateTick < overlay.inputFrom) return [];
+    if (overlay.kind === 'revive') return [{ type: 'prompt', prompt: 'revive', rise: true }];
+    if (overlay.kind === 'chest') {
+      if (overlay.stage === 'reveal') return [{ type: 'skip' }];
+      if (overlay.stage === 'choice') return [{ type: 'prompt', prompt: 'chestChoice', choice: overlay.choices[0] ?? null }];
+      return [{ type: 'prompt', prompt: 'chestCollect' }];
+    }
+    if (overlay.banishAsk !== null) return [{ type: 'cancel' }];
+    if (overlay.cards.length === 0) return [{ type: 'skip' }];
+    return [{ type: 'pick', position: 0 }];
+  }
+  const turn = (state.clock.tick / (ROUND_S * hz)) * 2 * Math.PI;
+  // `+ 0` so that no minus zero goes into an input.
+  return [{ type: 'steer', x: Math.round(Math.cos(turn) * STEER_GRID) + 0, y: Math.round(Math.sin(turn) * STEER_GRID) + 0 }];
+}
+
+/** The inputs of a replay on hand, by the tick of the gate each was taken at; null while the page's own rider rides. */
+let replayInputs: Map<number, InputBody[]> | null = null;
+let played = 0;
+
+function need(): Sim {
+  if (!run) throw new Error('No run is started: call effectsDev.startRun first');
+  return run;
+}
+
+/** The deaths and the hits of the steps ridden since the last call of `deaths()`: tick, place, guarded. */
+let seen: { type: string; tick: number; x: number; y: number; guarded: boolean }[] = [];
+
+// ---- the strip ----
+let app: Application | null = null;
+const row = new Container();
+const BOAR = PAINTED[0]!;
+type StripMoment = { what: 'death' | 'hit' | 'guard'; t: number; id: number; body?: boolean };
+
+const effectsDev = {
+  width, height,
+  /** The app's way in (R8) and the effects beside it; the run's land entered. */
+  async load(base: string): Promise<{ named: number; level: string; ready: boolean; stood: boolean; faults: string[]; effects: boolean }> {
+    const level = levelId(need().state.meta.level);
+    door = install(base);
+    const named = installEffects();
+    const ready = await door.ready;
+    const stood = await door.enter(level);
+    // the pack as this branch's sources make it (still.mjs packs assets-src/ into out/work/effects/assets/)
+    if (!entered(PACK)) await enter(PACK, base);
+    return { named, level, ready, stood, faults: [...door.faults()], effects: entered(PACK) && lookFor('burst', 'regular', '') !== null };
+  },
+  /** The effects' lines out of the register (the stand-ins show) or in again. */
+  paint(on: boolean): void {
+    if (on) { installEffects(); return; }
+    unregister('burst', ANY, ANY);
+    unregister('spark', '', ANY);
+    unregister('spark', GUARD, ANY);
+  },
+  set(blood: boolean, brightnessPct: number): { blood: boolean; brightness: number } { setEffects(blood, brightnessPct); return effects(); },
+  /**
+   * `fieldAspect`: the width over the height of the window whose field the rules play in (where enemies enter
+   * and leave); absent: this window's own. One run shown in several windows is played in one field, as the
+   * capture's `npm run view` shows one replay in the four windows; the drawing is this window's.
+   */
+  startRun(rowName: string, seed: number, fieldAspect?: number): { w: number; h: number } {
+    if (!(CAP_ROW_NAMES as readonly string[]).includes(rowName)) throw new Error(`There is no cap row "${rowName}": the rows are ${CAP_ROW_NAMES.join(', ')}`);
+    run = createSim({ ...firstRideStart(), view: viewOf(fieldAspect ?? width / height) }, seed, rowName as CapRowName, buildModules());
+    replayInputs = null;
+    scene.reset();
+    seen = [];
+    return { w: run.state.view.w, h: run.state.view.h };
+  },
+  /**
+   * A committed replay's run from its start: its seed, its cap row, its inputs at their gate ticks. The rules
+   * refuse by name a file of another data set or format (refuseReplay) before a step is made. The field of
+   * view is this window's own, as the capture's `npm run view` has it for a window the replay was not made in.
+   */
+  startReplay(file: ReplayFile): { w: number; h: number; steps: number; seed: number } {
+    const data = buildData();
+    refuseReplay(file, data);
+    const byTick = new Map<number, InputBody[]>();
+    for (const input of file.inputs) {
+      const list = byTick.get(input.tick);
+      if (list) list.push(input);
+      else byTick.set(input.tick, [input]);
+    }
+    run = createSim({ ...file.start, view: viewOf(width / height) }, file.seed, file.capRow, buildModules(), { data, buildCommit: file.buildCommit });
+    replayInputs = byTick;
+    played = 0;
+    scene.reset();
+    seen = [];
+    return { w: run.state.view.w, h: run.state.view.h, steps: file.steps, seed: file.seed };
+  },
+  /** Ride the run to a tick of the rules' clock; the scene is ticked with every step's events, as the app ticks it. */
+  rideToTick(tick: number): { end: string; tick: number; hz: number; enemies: number; pxPerL: number } {
+    const sim = need();
+    const hz = settingNumber('sim_step_hz');
+    let end = 'stepCap';
+    for (let steps = 0; steps < 2 * tick + hz; steps++) {
+      if (sim.state.clock.tick >= tick) { end = 'reached'; break; }
+      if (sim.state.run.end !== null) { end = 'runOver'; break; }
+      const report = sim.step(replayInputs ? replayInputs.get(played) ?? [] : inputs(sim.state, hz));
+      played += 1;
+      for (const e of report.events) {
+        if (e.type === 'enemyKilled') seen.push({ type: 'kill', tick: e.tick, x: e.pos.x, y: e.pos.y, guarded: false });
+        else if (e.type === 'enemyHit') seen.push({ type: 'hit', tick: e.tick, x: e.pos.x, y: e.pos.y, guarded: e.guarded === true });
+      }
+      scene.tick(sim.state, report.events);
+    }
+    const v = sim.state.view;
+    return { end, tick: sim.state.clock.tick, hz, enemies: sim.state.enemies.length, pxPerL: Math.max(width / v.w, height / v.h) };
+  },
+  /** What was seen since the last call, with each place as a point of this window. */
+  deaths(): { type: string; tick: number; px: number; py: number; guarded: boolean; inView: boolean }[] {
+    const v = need().state.view;
+    const k = Math.max(width / v.w, height / v.h);
+    const out = seen.map((s) => {
+      const px = width / 2 + (s.x - v.x) * k, py = height / 2 + (s.y - v.y) * k;
+      return { type: s.type, tick: s.tick, px: Math.round(px), py: Math.round(py), guarded: s.guarded, inView: px >= 0 && px < width && py >= 0 && py < height };
+    });
+    seen = [];
+    return out;
+  },
+  show(alpha: number): { parts: number; pool: number; dynamicShapes: number; pictures: number; standIns: number } {
+    scene.setDiagnostic('none');
+    scene.draw(need().state, alpha);
+    stage.renderer.render(top);
+    finish(stage);
+    return { ...(scene as LevelView).counts(), standIns: scene.standIns().length };
+  },
+  png(alpha: number): string {
+    effectsDev.show(alpha);
+    return canvas.toDataURL('image/png');
+  },
+  /**
+   * Draw the moments in a row at `px` pixels a L, enlarged `zoom` times (nearest pixel, so the game's own
+   * pixels show), on a ground of one colour. `body`: the painted Boar Raider under a death, dying by its own
+   * painter at the same share of the death. Gives the PNG's data address and its size.
+   */
+  async strip(moments: StripMoment[], px: number, zoom: number, ground: number): Promise<{ url: string; width: number; height: number; laid: string[][] }> {
+    /** The page's own: the room a figure gets, in L, and where its feet stand in it. */
+    const CELL_W = 1.6, CELL_H = 1.5, FOOT = 0.72;
+    const w = Math.ceil(moments.length * CELL_W * px), h = Math.ceil(CELL_H * px);
+    const alone = document.getElementById('strip') as HTMLCanvasElement;
+    if (!app) { app = new Application(); await app.init({ canvas: alone, width: w, height: h, background: ground, antialias: false, preference: 'webgl', preserveDrawingBuffer: true }); app.stage.addChild(row); }
+    app.renderer.resize(w, h);
+    app.renderer.background.color = ground;
+    row.removeChildren().forEach((c) => c.destroy());
+    const r = paintedForL();
+    const hz = settingNumber('sim_step_hz');
+    const boar = regularBody(BOAR.id, BOAR.part);
+    const boarPainter = regularPainter(boar, frameInfo);
+    const painters: Record<StripMoment['what'], WorldPainter> = {
+      death: steelDeath(frameInfo, effects, r), hit: hitSpark(frameInfo, effects, r), guard: guardSpark(frameInfo, effects, r),
+    };
+    const laid: string[][] = [];
+    moments.forEach((m, i) => {
+      const names: string[] = [];
+      const sink: WorldSink = {
+        now: 0,
+        add: () => { /* an effect lays no shape */ },
+        picture: (name, x, y, sx, sy, rot, tint, alpha, ax = 0.5, ay = 0.5, add = false) => {
+          const t = frame(name);
+          if (!t) return;
+          const s = new Sprite(t);
+          s.anchor.set(ax, ay);
+          s.position.set(x * px, y * px);
+          s.scale.set((sx * px) / t.width, (sy * px) / t.height);
+          s.rotation = rot;
+          s.tint = tint;
+          s.alpha = alpha;
+          if (add) s.blendMode = 'add';
+          row.addChild(s);
+          names.push(name);
+        },
+      };
+      const x = (i + 0.5) * CELL_W, y = FOOT * CELL_H;
+      const base = { id: m.id, x, y, x2: 0, y2: 0, size2: 0, angle: 0, arc: 0, facing: 1, value: 1, flags: 0 } as const;
+      if (m.body) {
+        // the body under the effect: dying by its own painter at the same share of the scene's death, or
+        // standing where the moment is a hit
+        const lifeTicks = boar.clips.death.ticks;
+        const at = m.what === 'death' ? { deadAt: 0 } : {};
+        boarPainter({ ...base, kind: 'enemy', size: r, look: BOAR.id, form: 'regular', t: 0, ...at } as WorldItem, { ...sink, now: m.what === 'death' ? m.t * Math.min(lifeTicks, hz) : 0 });
+      }
+      const item = m.what === 'death'
+        ? { ...base, kind: 'burst', look: 'regular', form: '', size: r, t: m.t }
+        : { ...base, kind: 'spark', look: m.what === 'guard' ? GUARD : '', form: '', size: settingNumber('pickup_collect_radius_L'), t: m.t };
+      painters[m.what](item as WorldItem, sink);
+      laid.push(names);
+    });
+    app.renderer.render(app.stage);
+    if (zoom === 1) return { url: alone.toDataURL('image/png'), width: w, height: h, laid };
+    const big = document.createElement('canvas');
+    big.width = w * zoom; big.height = h * zoom;
+    const c = big.getContext('2d')!;
+    c.imageSmoothingEnabled = false;
+    c.drawImage(alone, 0, 0, w * zoom, h * zoom);
+    return { url: big.toDataURL('image/png'), width: w * zoom, height: h * zoom, laid };
+  },
+};
+declare global { interface Window { effectsDev: typeof effectsDev } }
+window.effectsDev = effectsDev;

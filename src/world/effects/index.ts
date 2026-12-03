@@ -1,0 +1,68 @@
+// The effects of the field. `installEffects()` names their painters in the register of src/world/ for the
+// pack that holds their frames (`common`: a hit looks the same in every land), so that a spark or a death is
+// painted only while that pack's textures stand; before, and where the pack is not on disk, the scene lays
+// its stand-ins (`level.weapon.spark`, `level.guard.spark`, `level.burst`).
+//
+// The rows of the seam they answer (src/scenes/level/model.ts, onEvent): kind `spark`, look '' for a weapon's
+// hit and 'guard' for a hit a guard halved; kind `burst`, the look being the dead body's form.
+import * as world from '../index';
+import type { WorldKind, WorldPainter } from '../../contracts/world';
+import { settingFlag, settingNumber } from '../../data/index';
+import type { EffectSettings, FrameBook } from './steel';
+import { guardSpark, hitSpark, PART, steelDeath } from './steel';
+
+/** The pack the effects' frames lie in (assets-src/fx-steel/part.json). */
+export const PACK = 'common';
+/** The look of a spark of a hit a guard halved (src/scenes/level/kinds.ts, SPARK_GUARD). */
+export const GUARD = 'guard';
+/** Whole hundredths in one: a unit of share, not a number of the game. */
+const PER_CENT = 100;
+
+/** The radius the pieces were painted for: the setting part.json names as the part's size. */
+export function paintedForL(): number {
+  return settingNumber('enemy_fodder_body_radius_L');
+}
+
+/** The two settings at their start, as the plan gives them (src/data/settings.json). */
+export function settingsAtStart(): EffectSettings {
+  return { blood: settingFlag('blood_effects'), brightness: settingNumber('vfx_brightness_pct') / PER_CENT };
+}
+
+let current: EffectSettings = settingsAtStart();
+/**
+ * The player's choice of `blood_effects` and `vfx_brightness_pct` (in hundredths, as the setting is written).
+ * The seam's sink hands a painter the graphics quality only, so whoever holds the player's settings says them
+ * here until the sink carries them (asked for kit/REQUESTS.md). A picture drawn after the call shows them.
+ */
+export function setEffects(blood: boolean, brightnessPct: number): void {
+  // The setting's own range (GAME-PLAN-settings.md l.34) is kept where the player sets it; here only a share.
+  const share = brightnessPct / PER_CENT;
+  current = { blood, brightness: share < 0 ? 0 : share > 1 ? 1 : share };
+}
+/** The settings the painters read now. */
+export function effects(): EffectSettings {
+  return current;
+}
+
+/** What the sheets give (src/world/index.ts): read where it stands, so this file builds before and after. */
+interface Sheets {
+  paint?(pack: string, kind: WorldKind, look: string, form: string, painter: WorldPainter): void;
+  frameInfo?: FrameBook;
+  ANY?: string;
+}
+
+/**
+ * Name the painters. Answers how many lines were named: 0 while the register has no `paint`, and nothing is
+ * registered then, so no effect is left undrawn.
+ */
+export function installEffects(register: Sheets = world as Sheets): number {
+  const { paint, frameInfo } = register;
+  if (!paint || !frameInfo) return 0;
+  const any = register.ANY ?? '*';
+  paint(PACK, 'burst', any, any, steelDeath(frameInfo, effects, paintedForL()));
+  paint(PACK, 'spark', '', any, hitSpark(frameInfo, effects, paintedForL()));
+  paint(PACK, 'spark', GUARD, any, guardSpark(frameInfo, effects, paintedForL()));
+  return 3;
+}
+
+export { PART };

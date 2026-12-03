@@ -3,6 +3,88 @@
 Newest on top. Times in Mountain Time. MEASURED means I ran it and read the output; STATED means a line of
 the plan or of a mail; UNKNOWN means neither. The frame is the first lords' agent's (work/reports/lords_builder.md).
 
+## LORDS 5 TO 8 rev 2, Dec 3, 2026: the manager's rulings (F3's wait, G7's eased step), addendum 009 on LA5.10 to LA8.10, R3's fall and R4's diagonal
+
+Holds main 1f6cef35 (T23) and the first lords' agent's frame at 74798b59 (LORD 009 84a844e and, after it, the
+card's own shield: `LordOwn.shielded`, `shield(c, on)`). `src/data/MANIFEST.json` not moved by me.
+
+### MANAGER
+
+- F3's wait (the manager's mail BUILD-22, Dec 3, 2026, 3:39 AM MT, point 3), the line owed, MEASURED: a rider who stays outside the wall drawn in for 54,000 ticks (as many as a lord's level is long) while a hit of the lord's whole health comes on every tick by the game's own door: the lord took 0 damage, told nothing (no step but F3's strike) and laid 0 marks; the rider rode in on tick 54,469 and F3's recovery began on tick 54,469, the same tick.
+- F3, "inside" (PICK, the ruling leaves it to me): his whole circle inside the new rim. The wall stands at his outer edge while he is outside, so a rider whose pivot alone has crossed still waits (MEASURED by the test).
+- G7's heel (the same mail, point 7), the line owed: in the build nothing stops her short of the locked disk. The wall and the locked rider's own body are counted before the disk is locked, a tell holds no stun, and a rider who rides into her path after the lock does not stop her (MEASURED: a rider put on the middle of her path after the lock, her heel 0.000000 L from the disk's middle through the whole strike; her body passes over his, and the soft shove that parts the two is l.28's and addendum 008's, not this card's). The one way she ends short is a Rise again (or her death) in the step: the card ends, the disk goes with it and hurts no one, and she stands where it caught her (MEASURED by the test).
+- A finding: at their own named tells in his own ring, R3's first axis and R4's gate-aligned layout are legal at every place asked (432 places), so neither R3's fall to another axis nor R4's diagonal layout ever comes up in the Dawn Archon's fight; both come up only at tells shortened by the test's hand (R3: the other axis of the kind 261 times, an axis of the other kind 98, none with room 40; R4: the diagonal layout 20 times, no layout with room 868; 432 places, 5 lengths of tell).
+
+### What the rev holds
+
+- `sovereign.ts`, F3 Glacier Draws In: HIS RULING, not a pick. One switch, `F3_WAIT_SHIELDS`, on. From the
+  end of the strike's own named time, for as long as the rider is outside the wall drawn in, the frame's
+  shield for a card is on: no hit deals (the game's own door and the frame's), nothing targets him, the HUD's
+  view says shield, he lays no mark and tells nothing, and the sign of the rim that does not hurt stands. It
+  falls on the tick the rider stands inside, and F3's recovery begins on that tick (rev 1 began it a tick
+  later; the wait is now read in the lord's `tend`, before the frame ends a step). Through the strike's own
+  time and the recovery he can be hit (l.413 "use the planted staff as a chance to hit"). A Rise again in
+  the wait: the frame drops the shield, he rests hittable, F3 is not replayed. Nothing is built for l.411's
+  "harmless rim reset" (the ruling: defined nowhere). Off: he waits as long and can be hit while he waits.
+- `queen.ts`, G7 Silver Footfall: HIS RULING. Her step between the two keys is one ease in and out over the
+  marked distance (from rest, fastest midway, to rest on the disk's middle); the disk is locked on the
+  tell's first tick at the actual endpoint, before she moves, and never moves after.
+  - STAND-IN, two things the rules cannot read by name today: the keys' times and the curve.
+    game-plan/ENEMIES-animation.md l.47 to l.48 put the last key at a share of the tell and the others evenly
+    before it; l.49 names the curve between keys. `src/data` holds neither (the last key's share is in
+    `src/world/bodies/plan-lines.json` alone, which the rules may not import). Until the data names them the
+    keys stand evenly through the whole tell and the curve is the plain cubic that starts and ends at rest.
+  - A correction: LORD 7 rev 1's pick 9 said "no line names a key's time". Wrong: ENEMIES-animation.md l.47
+    to l.48 do. I had not read that file for the rules.
+- Tests: `sovereign-cards.test.ts` (F3's wait: 5 new, 1 changed), `queen-cards.test.ts` (G7: 2 new, 1
+  changed), `archon-cards.test.ts` (R3's fall, R4's diagonal: 2 new), `over-ride-late.test.ts` (new: the
+  first lords' agent's over-ride.test.ts word for word, for lands 5 to 8). Faults made by hand in the
+  source, each of which turned a test red: the switch off; the wait not ended on the tick the rider stands
+  inside; an even pace; R3's order; R4's lead pair; the first placement always taken. Not put to a fault:
+  G7's test of the lock and the two tests of a Rise again.
+
+### MEASURED
+
+- The whole `npm test` on this tree: 270 test files: 269 passed, 0 failed, 1 skipped; 3,683 tests: 3,640 passed, 0 failed, 43 skipped; exit 0; `tsc --noEmit` 0 errors; `npm run build` exit 0 (3:58 to 4:05 AM MT, on the tree of 63f39a42, by
+  this sandbox's clock).
+- Addendum 009 on LA5.10 to LA8.10 (the frame's test in `rideSuite`, 50 locks a land; THE TEST'S STAND-IN
+  for B 009 round the real field, as the log line says; rule 2 and rule 8 pass on all four; props with a
+  part inside the outer edge after the lock: 0 on all four):
+  - LA5.10: cleared at a lock median 1, most 3, sum 69; locks that cleared none 5; under his body on the
+    walk in 9 (4 whole outside the ring that locked).
+  - LA6.10: median 1, most 3, sum 72; none 5; walk in 4 (3).
+  - LA7.10: median 1, most 3, sum 64; none 5; walk in 12 (6).
+  - LA8.10: median 1, most 4, sum 75; none 2; walk in 12 (5).
+- Addendum 008 rule 7 on the rides (the frame's count, seed 20261203): LA5.10 152 locks, LA6.10 190, LA7.10
+  154, LA8.10 184; the knight's circle over the lord's body at 0 of them in every ride.
+- Addendum 008 rule 6 for lands 5 to 8 (`over-ride-late.test.ts`, phase I, 144 locks a land with the knight
+  over the lord's body): land 5: 120 told a card with a mark, 8 a card with none in its tell, 16 took the
+  harmless recovery (F1, F2, F4); land 6: 144 told (A1, A2, A4); land 7: 128 told, 16 harmless (G1, G2, G3);
+  land 8: 144 told (R2, R3, R7); 0 hits on the rider who rode the check's way, in every land. Rule 8 (b), a
+  rider steering at the lord's middle for 54,000 ticks: land 5: 286 locks, 109 over the body, 0 hits; land
+  6: 290, 115, 0; land 7 (54,132 ticks): 296, 110, 0; land 8: 286, 113, 0.
+- The rides' own seconds (four ride files side by side, 3:38 AM MT): LA5.10 4.05 s, its replay 3.82 s;
+  LA6.10 5.75 / 4.98; LA7.10 4.24 / 3.52; LA8.10 4.91 / 4.59. The 120 s limit of my ride files stands as a
+  PICK (the lead's mail of 3:26 AM MT); the seconds are in each file's comment.
+
+### PICKS (2 new)
+
+1. `sovereign.ts`, F3: "inside" is his whole circle (the ruling leaves it to me; l.411 "until the rider
+   stands inside").
+2. `queen.ts`, G7: the STAND-IN above (keys evenly through the tell; the plain cubic), against
+   ENEMIES-animation.md l.47 to l.49, until the data names them.
+
+### NOT DONE
+
+- G7's keys by the plan's own times and curve: waits for a name in `src/data` (QUESTION 1).
+- Carried: R6's grown footprint of 0.94 L (UNKNOWN by plan); the preview's state, box and moments wait for
+  the contract (H1, V3, B14); DV15 has no view of measures read by place; the soft shove is others'.
+
+### QUESTIONS
+
+1. May the data name, for the rules, the last key's share of a tell (ENEMIES-animation.md l.47) and the
+   curve between keys (l.49)? My pick, built: keys evenly through the tell and the plain cubic, until then.
+
 ## LORD 8 rev 1, Dec 3, 2026: the Dawn Archon (land 8, Highdawn Terrace)
 
 ### MANAGER
@@ -53,9 +135,10 @@ the plan or of a mail; UNKNOWN means neither. The frame is the first lords' agen
 - Tests (mine): `archon-cards.test.ts` (29), `archon-fight.test.ts` (6: the suite every lord is put to; the
   three loops last what the table prints), `ride-la8-10.test.ts` (8: LA8.10's last ride from the lord's
   warning to victory, the mount, and no land opened).
-- MEASURED by a probe, with no test of its own: a rider who stays inside R8's dotted sector while it lingers
-  leaves R7 no line with room to answer, and the frame waits (its harmless step) until the sector's cutoff
-  and then lays R7 as the fallback. A rider who takes the connector, as the card's answer says, gets R7 in
+- A rider who stays inside R8's dotted sector while it lingers leaves R7 no line with room to answer, and
+  the frame waits (its harmless step) until the sector's cutoff and then lays R7 as the fallback: a probe at
+  rev 1, a test of `archon-cards.test.ts` since 3:25 AM MT (30 tests now; after the rev's own run, MEASURED
+  in the lords' folder alone: 29 files, 375 passed, 0 failed, 1 skipped). A rider who takes the connector, as the card's answer says, gets R7 in
   its slot while the dotted sector still stands (the test).
 
 ### MEASURED

@@ -39,7 +39,8 @@ test('kit numbers: the view holds what the reader makes; every number stands on 
       assert.equal(row[0], code); assert.equal(row[1], key); assert.equal(row[2], p.read);
       // the key bears the label of the field it is read from, and the card names no such measure itself
       const dot = key.indexOf('.'), label = key.slice(0, dot), name = key.slice(dot + 1);
-      assert.equal(p.field, label, `${code} ${key}`);
+      // (a number of the field's note, the words between its label and its colon, is read as "<Label> note")
+      assert.ok(p.field === label || (p.field === `${label} note` && kit.cards[code].fields[label].note), `${code} ${key}: read from ${p.field}`);
       assert.equal(p.line, kitProv[code].fields[label], `${code} ${key}`);
       assert.equal(Object.hasOwn(kit.cards[code].fields[label].named, name), false, `${code} ${key}`);
       // the number stands on that line of the plan: in figures, or as the count word the provenance names
