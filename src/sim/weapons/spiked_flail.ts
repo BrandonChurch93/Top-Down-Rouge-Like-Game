@@ -5,7 +5,7 @@
 // Attack speed shortens the circle; Area scales chain and ball.
 import { stepSeconds } from '../contract/index';
 import type { Json, JsonObject } from '../contract/index';
-import { LEFT, TURN, addRot, facingAngle, foes, has, hit, inCapsule, num, ownNumber, periodS, row } from './frame';
+import { addRot, facingAngle, foes, has, hit, inCapsule, LEFT, num, ownNumber, periodS, row, strikeProps, TURN } from './frame';
 import type { Fire, WeaponDef } from './frame';
 import { radial, sized } from './shapes';
 
@@ -32,6 +32,7 @@ export function swing(f: Fire, periodRow: number, balls: number, chain: number, 
     const y0 = at.y + Math.sin(before + turn) * chain;
     const x1 = at.x + Math.cos(after + turn) * chain;
     const y1 = at.y + Math.sin(after + turn) * chain;
+    strikeProps(f, (b) => inCapsule(b, x0, y0, x1, y1, ballRadius));
     for (const e of foes(f.state)) {
       if (gate[e.id] !== undefined || !inCapsule(e, x0, y0, x1, y1, ballRadius)) continue;
       gate[e.id] = f.now + gateTicks;

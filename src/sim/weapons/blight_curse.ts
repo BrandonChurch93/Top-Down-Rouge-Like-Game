@@ -7,7 +7,7 @@
 // which strikes the nearest foe within the jump range of the dead foe and jumps w_curse_pest_jumps times.
 // Area, Projectile count, Duration and pierce do nothing; a crit rolls for each strike.
 import type { Enemy, Json, JsonObject, Tick } from '../contract/index';
-import { addRot, aimable, animScale, cycle, foes, hit, nearest, num, ownList, ownNumber, periodS, row, rowHas, send } from './frame';
+import { addRot, aimable, animScale, bossSteps, cycle, foes, hit, nearest, num, ownList, ownNumber, periodS, row, rowHas, send } from './frame';
 import type { Fire, WeaponDef } from './frame';
 import { settingFlag } from '../../data/index';
 
@@ -30,10 +30,11 @@ interface Mark extends JsonObject {
   id: number; until: Tick; x: number; y: number;
   /** For a boss: the whole steps of boss_kill_proc_every_share of its health it had lost at the last look. */
   steps: number;
+  /** For a boss: the steps of its whole health (its death is the last of them). */
+  all: number;
 }
 
 const standing = (e: Enemy | undefined): e is Enemy => e !== undefined && !e.gone && e.hp > 0;
-const bossSteps = (e: Enemy) => Math.floor((e.maxHp - Math.max(e.hp, 0)) / (num('boss_kill_proc_every_share') * e.maxHp));
 
 /** One strike of a curse on a body: the hit, Rot, the curse's mark. */
 function strike(f: Fire, t: Thread, e: Enemy, marks: Mark[]): void {
@@ -55,7 +56,7 @@ function strike(f: Fire, t: Thread, e: Enemy, marks: Mark[]): void {
   // w_curse_pest_window_s is "the Rot timer" (BALANCE-weapons.md l.901): the row's own Rot time.
   marks.push({
     id: e.id, until: f.now + f.ctx.ticks(row(f, 'rot_s')), x: e.pos.x, y: e.pos.y,
-    steps: quiet ? bossSteps(e) : old?.steps ?? before,
+    steps: quiet ? bossSteps(e) : old?.steps ?? before, all: bossSteps(e, 0),
   });
 }
 
@@ -97,29 +98,33 @@ function bursts(f: Fire, threads: Thread[], marks: Mark[]): Mark[] {
   const kept: Mark[] = [];
   for (const m of marks) {
     const e = f.state.enemies.find((b) => b.id === m.id);
+    // The contract's revision 1: a death is read from state.departed, the record of the tick before (each
+    // record is so read once, whichever step the body died in), and bursts only if the rider earned it.
+    const left = f.state.departed.find((d) => d.enemyId === m.id && d.tick === f.now - 1);
     let born = 0;
-    if (m.until <= f.now) {
+    if (left) {
+      // Dead inside its Rot time: one burst; a removal (credit false) bursts into nothing. For a boss
+      // (BALANCE-weapons.md l.112; ENEMIES-bosses.md l.175) its death is the last of its steps, not one more.
+      if (left.credit && left.tick < m.until) born = left.form === 'boss' ? m.all - m.steps : 1;
+    } else if (m.until <= f.now) {
       // Its Rot time ran out before it died: cursed no more.
     } else if (e === undefined) {
-      // PICK (src/sim/contract/types.ts l.368: `gone` is "died or was removed", and step 15 takes a gone body
-      // out of the list before the next step 7): a cursed body that has left the list since the last look is
-      // read as dead; one that is gone with health left was removed, and does not burst.
-      born = 1;
-    } else if (e.form === 'boss') {
-      // PICK (BALANCE-weapons.md l.112; ENEMIES-bosses.md l.175): a cursed boss bursts once for each whole
-      // boss_kill_proc_every_share of its full health it has lost since the last look; its death is the
-      // last of those steps.
+      // It left the list with no record of the tick before: nothing to burst from.
+    } else if (e.form === 'boss' && !e.gone) {
+      // A cursed boss bursts once for each whole boss_kill_proc_every_share of its full health it has lost
+      // since the last look (the one count of frame.ts, bossSteps).
       const steps = bossSteps(e);
       born = steps - m.steps;
       m.steps = steps;
       m.x = e.pos.x;
       m.y = e.pos.y;
-      if (!e.gone) kept.push(m);
-    } else if (e.gone) {
-      born = e.hp <= 0 ? 1 : 0;
+      kept.push(m);
     } else {
-      m.x = e.pos.x;
-      m.y = e.pos.y;
+      // Standing, or gone on this very tick: its record is read at the next look.
+      if (!e.gone) {
+        m.x = e.pos.x;
+        m.y = e.pos.y;
+      }
       kept.push(m);
     }
     for (let i = 0; i < born; i++) {

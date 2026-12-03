@@ -5,7 +5,7 @@
 // Fletching speed and pierce, Area the arrow's size (not its range).
 import { stepSeconds } from '../contract/index';
 import type { Json, Vec } from '../contract/index';
-import { addChill, aimable, animScale, byNearThenOld, cycle, foes, freeze, hit, inCapsule, isBig, nearestFirst, num, ownList, ownNumber, periodS, row, rowFlag, rowHas } from './frame';
+import { addChill, aimable, animScale, byNearThenOld, cycle, foes, freeze, hit, inCapsule, isBig, nearestFirst, num, ownList, ownNumber, periodS, row, rowFlag, rowHas, strikeProps } from './frame';
 import type { Fire, WeaponDef } from './frame';
 import { sized } from './shapes';
 
@@ -64,6 +64,8 @@ function tick(f: Fire): void {
     a.y += a.dy * go;
     a.left -= go;
     const met = foes(f.state).filter((e) => !a.taken.includes(e.id) && inCapsule(e, from.x, from.y, a.x, a.y, radius)).sort(byNearThenOld(from));
+    // A prop in the arrow's path breaks and spends none of its hits (frame.ts, strikeProps).
+    strikeProps(f, (b) => inCapsule(b, from.x, from.y, a.x, a.y, radius));
     for (const e of met) {
       if (a.hits <= 0) break;
       if (a.extra) {
