@@ -214,12 +214,11 @@ function solidsAbout(state: State, ctx: Ctx, at: Vec, reach: number): readonly S
  * the probe cannot know that he will): a place he stands on within his body and its pad of it as it comes
  * to stand is followed no more, as one a shape comes to hurt. It errs to no way out. To undo: the loop of
  * the ridges in stays.
- * STAND-IN until the contract's Hazard.effect holds the word (CONTRACT 3B): the word is read as a string.
+ * The word is the contract's (Hazard.effect, HazardEffect: contract 3B).
  */
 function solidToBe(h: Hazard): boolean {
-  return (h.effect as string | undefined) === SOLID_TO_BE;
+  return h.effect === 'solid';
 }
-const SOLID_TO_BE = 'solid';
 
 function gather(state: State, ctx: Ctx, laid: readonly Laid[]): Ground {
   const now = state.clock.tick;

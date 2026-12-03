@@ -57,12 +57,10 @@ function solid(f: Fixture, shape: Solid['shape']): Solid {
 }
 /**
  * A solid to be (a hazard of effect 'solid', the Sand Ridges): in its tell unless the test says its phase;
- * it stands from so many steps on until so many.
- * STAND-IN: the word is cast until the contract's Hazard.effect holds it (CONTRACT 3B).
+ * it stands from so many steps on until so many. The word is the contract's (HazardEffect, contract 3B).
  */
-const SOLID_TO_BE = 'solid' as unknown as NonNullable<Hazard['effect']>;
 const ridge = (f: Fixture, shape: Shape, fromSteps: number, toSteps: number, phase: Hazard['phase'] = 'tell'): Hazard =>
-  hazard(f, shape, 'Hit', { effect: SOLID_TO_BE, phase, liveAt: now(f) + STEP * fromSteps, endAt: now(f) + STEP * toSteps });
+  hazard(f, shape, 'Hit', { effect: 'solid', phase, liveAt: now(f) + STEP * fromSteps, endAt: now(f) + STEP * toSteps });
 /** A slow patch that is live. */
 const patch = (f: Fixture, shape: Shape, share: number = settingNumber('BriarSpeedShare')): Hazard => hazard(f, shape, 'Hit', { effect: 'slow', share });
 

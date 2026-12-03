@@ -6,7 +6,7 @@
 // and what he would do with no word is ridden or struck beside him.
 import { describe, expect, it } from 'vitest';
 import { settingNumber } from '../../../src/data/index';
-import { STEER_GRID, hashState, makeFixture, ticksOf } from '../../../src/sim/contract/index';
+import { HAZARD_EFFECTS, STEER_GRID, hashState, makeFixture, ticksOf } from '../../../src/sim/contract/index';
 import type { Fixture, Hazard, Shape } from '../../../src/sim/contract/index';
 import { classDamage, rider } from '../../../src/sim/rider/index';
 import { hazard } from './helpers';
@@ -56,8 +56,9 @@ describe('B C3 HAZARD, `effect`: what a touch does', () => {
     const plain = bed();
     pool(plain);
     expect(landings(plain, SAFETY + SAFETY).length).toBeGreaterThan(0);
-    // 'solid' (a solid to be, the Sand Ridges): STAND-IN, the word is cast until the contract's Hazard.effect holds it (CONTRACT 3B).
-    for (const effect of ['none', 'slow', 'solid' as unknown as 'none'] as const) {
+    // Every word of the contract's list (contract 3B), 'solid' among them (a solid to be, the Sand Ridges).
+    expect([...HAZARD_EFFECTS]).toEqual(expect.arrayContaining(['none', 'slow', 'solid']));
+    for (const effect of HAZARD_EFFECTS) {
       for (const once of [true, false]) {
         const f = bed();
         const hp = f.state.rider.hp;
@@ -153,8 +154,8 @@ describe('B C3 HAZARD, `effect`: what a touch does', () => {
     // A hazard that hurts, or a mark of `none`, with a share on it slows nothing: the word is `slow`.
     expect(fullStep((f) => { hazard(f, over(f, WIDE * TWO), 'Hit', { once: false, share: half, phase: 'tell' }); })).toBe(full);
     expect(fullStep((f) => { hazard(f, over(f, WIDE * TWO), 'Hit', { once: false, effect: 'none', share: half }); })).toBe(full);
-    // A solid to be (STAND-IN: the word is cast until the contract's Hazard.effect holds it, CONTRACT 3B) slows nothing either.
-    expect(fullStep((f) => { hazard(f, over(f, WIDE * TWO), 'Hit', { once: false, effect: 'solid' as unknown as 'none', share: half }); })).toBe(full);
+    // A solid to be (contract 3B) slows nothing either.
+    expect(fullStep((f) => { hazard(f, over(f, WIDE * TWO), 'Hit', { once: false, effect: 'solid', share: half }); })).toBe(full);
   });
 });
 
