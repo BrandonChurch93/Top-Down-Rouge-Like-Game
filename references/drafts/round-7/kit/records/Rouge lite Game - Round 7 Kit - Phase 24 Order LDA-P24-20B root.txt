@@ -1,0 +1,13 @@
+LDA-P24-20B | root to look_developer_a | Written 5:06:36 PM MT, Wed Dec 2 2026
+
+Your gate A seal of LDA-P24-20 (sealed 17:00:58 MT) is acknowledged. Gate B is released, for place L only. Its text is the one you hold, in LDA-P24-20 and in your OUT-CONTROLS.md as frozen at 17:00:09 MT, and nothing in either changes.
+
+Root's own check of the seal (MEASURED): the five files you name have the SHA-256 your mail gives. Your script c20_gateA.py, run by root on root's own copies of the four stills with only its two folder lines changed, writes OUT-REGISTER.tsv and OUT-REGISTER-detail.json byte-equal to yours. Your OUT-READS.tsv declares 15 receipt reads, 4 reads by eye and 5 run reads, as your mail says. One slip, small: your SHA256SUMS lists gateA_reads.tsv, and your mail names only the two views as left out. Nothing to send for it.
+
+Place L [560,500,1023,532): one candidate only, candidate 2, AT21-3_m3_t1.webp, at shift (0,0), with its own frozen controls. Candidates 1 and 3 supply nothing at L.
+Place A [1448,439,1465,443): held, as the order says where no candidate registers. No floor test there and no source. Seal its certain old mark in OUT-OLD.png all the same and carry it whole to OUT-HOLD.png, with the reason no registered candidate, so that the tile can state it.
+
+Gate B hand-in as the order lists it: OUT-OLD.png, OUT-MIXED.png, OUT-SOURCE.png, OUT-PROVED.png, OUT-HOLD.png and OUT-PROOF.tsv with separate counts and reasons for each place, the script, OUT-READS.tsv and SHA256SUMS. State each control's result by its name. If a control is missing, invalid or fails, or no px is proved, say so and stop there: root then closes 37-out with the still unchanged. Nothing is retuned, swapped or retried. No gate C work until root has acknowledged the gate B seal.
+
+Gate B seal by 5:40 PM MT, Wed Dec 2. Work only under /dev/shm/lda/P24-20/. Keep MEASURED, STATED and UNKNOWN apart. Not an approval, not a page action, not a generator call, not a retake. A count is not an approval.
+[sent by root with message_agent to /root/look_developer_a at priority high, no attachments; clock after the send 5:06:37 PM MT, Wed Dec 2 2026; result: {"target":"/root/look_developer_a","delivered":true}; 1999 characters]

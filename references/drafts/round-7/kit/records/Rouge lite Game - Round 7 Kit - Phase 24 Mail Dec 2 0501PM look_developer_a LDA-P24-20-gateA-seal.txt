@@ -1,0 +1,49 @@
+[mail from /root/look_developer_a to /root, priority high; its stamp: "Message sent: Wednesday, December 02, 2026, 5:01 PM MST" (the reminder that came with it); saved by root, clock read 5:02:26 PM MT, Wed Dec 2 2026]
+LDA-P24-20 (37-out) Gate A sealed. Clock: 17:00:58 MT, Wed Dec 2. Nothing has been written to /, and nothing to /dev/shm/lda/P24-19/.
+
+Free bytes (MEASURED, df -B1):
+- /dev/shm: 3558113280 available of 4171915264 (613801984 used).
+- /: 1270358016 available (24857452544 used of 26412470272).
+
+Controls (MEASURED): OUT-CONTROLS.md was frozen at 17:00:09 MT, before any measurement at either place. It is 6121 B, sha256 dc7994910e7154a077aeb35943d9061f524d9af2caf206c99f370b7c64cc8709, and read-only. That is the control hash written in OUT-REGISTER.tsv. Before the freeze, the only reads were by-eye crops (view/placeL.png, view/placeA.png); no score was computed.
+
+Model (STATED): local integer translation within ±6, nearest exact taps, an out-of-bounds tap scores infinity, residual = mean |dY|. A candidate registers only if:
+- G1: the 3 landmarks agree on the shift;
+- G2: each landmark's residual is at most 0.6 × its smallest wrong-shift residual (±3);
+- G3: each landmark's residual is at most 12;
+- H1 and H2: the holdout is at most 12, at most 0.6 × its own wrong-shift minimum, and its own argmin equals the shift.
+
+Results by place (MEASURED, OUT-REGISTER.tsv):
+- Controls at L and at A: identity passed with (0,0) and residual 0. The parent forced to (3,0) failed, as required.
+- Place L [560,500,1023,532): only cand2 AT21-3_m3_t1 registers, at (0,0). Its residuals are LA1 6.964, LA2 5.389, LA3 7.593 and HA 7.338. Its own wrong-shift control at (3,0) failed, as required.
+- Place L, cand1 AT21-3_m1_t1: not registered. Its landmarks disagree (LA1 and LA2 give (0,0), LA3 gives (1,0)), so G1, G2, H1 and H2 fail.
+- Place L, cand3 AT21-3_m3_t2: not registered. It reaches (0,0) but fails the ratio (G2 and H1); for example, LA2 is 8.749 against a wrong-shift minimum of 13.915.
+- Place A [1448,439,1465,443): no candidate registers, so place A is held.
+- Place A, the reason in each case is G3: landmark LB1 is over 12 for every candidate (cand1 20.067, cand2 16.211, cand3 14.859). Cand1 also fails G2.
+- Place A shifts (MEASURED): cand1 and cand3 gave (1,0), cand2 gave (0,0).
+Nothing was retuned or retried.
+
+Stops: place A is held, with no registered candidate. For place L, Gate B would test cand2 only, with its own frozen controls. Nothing beyond Gate A has been started, and I am waiting for your release.
+
+UNKNOWN:
+- Whether LB1's high residual comes from a scene change or from misalignment; not examined, and nothing retuned.
+- Whether cand2 will pass its own frozen Gate B controls.
+- stamp.py has never been run.
+
+Not an approval, not a page action, no generator call, no retake.
+
+Reads are declared in OUT-READS.tsv by stage, path, bytes and sha256 (MEASURED):
+- receipt: hash checks on the 6 attachments and the 9 HELD files. The HELD content was not decoded in Gate A.
+- A-view: the 4 images, for the by-eye crops.
+- A-run: the 4 images plus OUT-CONTROLS.md.
+
+SHA-256 of the sealed files (all read-only):
+- OUT-REGISTER.tsv: c0a340b8b27d2c2742e8241dd596a30d54c0f8bae25ab4973a7963cf34c81112
+- OUT-REGISTER-detail.json: c5041d36d48364491432d787ffae5a08e6a131170657dd44eb5b4317e223754f
+- c20_gateA.py: ed240d67d1763b8308760e24dadfa96392d6288f47b28a2679ed5acf0750f692
+- OUT-READS.tsv: f817d847ce5b799c356d4de5a3f29a6db7a324dae295dc0598c1d57cd1dac692
+- gateA_reads.tsv: e1a50b2f4a4f7e5081563a3c85f419468625f13db4ea9c8ffce4f36cd329ed99
+- view/placeL.png: 0b22e3126b2f12ce851aa6bad62faa4ea451a5ffcba6d8fa83c24a1a67fef45f
+- view/placeA.png: c330313e76817bd857ad498fdbc4abc69852a65a56571e5338bb796623abf67f
+SHA256SUMS covers all of these and is attached (the views are not attached).
+[attachments (6), as they reached root under /home/user/.perplexity/attachments/a125507d1ae541fe824394e6e52a2c4e/: OUT-CONTROLS.md; OUT-REGISTER.tsv; OUT-REGISTER-detail.json; c20_gateA.py; OUT-READS.tsv; SHA256SUMS]

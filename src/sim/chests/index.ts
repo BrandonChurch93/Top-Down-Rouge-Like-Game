@@ -321,7 +321,9 @@ function overlayInput(state: State, ctx: Ctx, input: InputEvent): void {
     // PICK (D7: "a tap anywhere on the reveal also skips, as do Space, Enter, a click and controller A"; no
     // input of the contract is named for it): the press is the input `skip` or `confirm`, or any answer of a
     // chest's prompt, which here does nothing but skip. No setting names a length of the reveal, so in the rules
-    // it ends at the press alone: the screen sends `skip` when its own motion is over.
+    // it ends at the press alone. A press inside card_input_delay_s is dropped: it is not kept for later and it
+    // does not start the delay again. So the screen sends its `skip` when the guard is over, or again until it
+    // is taken (the screen's ruling; the lead's mail of Dec 2, 2026, 8:51 PM MT, point 12).
     if (input.type !== 'skip' && input.type !== 'confirm' && input.type !== 'prompt') return;
     if (input.type === 'prompt' && input.prompt !== 'chestChoice' && input.prompt !== 'chestRedraw' && input.prompt !== 'chestCollect') return;
     if (early) return;

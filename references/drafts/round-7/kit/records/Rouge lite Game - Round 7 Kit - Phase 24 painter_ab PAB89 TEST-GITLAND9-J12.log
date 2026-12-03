@@ -1,0 +1,109 @@
+start 05:49:29 PM MT, Wed Dec 02 2026; git 2.53.0
+RESULT j1 setup: clone fast-forwarded to origin e1d4f87; status ''; blobs 4
+landcheck1: base e1d4f870a07f commit 116af8fa75d0 allow references/drafts/round-7/kit/records/: 1 path(s); by status: A 1
+landcheck1: by folder (first five parts):
+  A references/drafts/round-7/kit/records 1
+landcheck1: PASS
+RESULT j1 clean: landcheck1 exit 0
+landcheck1: base e1d4f870a07f commit 12f890f8e461 allow references/drafts/round-7/kit/records/: 2 path(s); by status: A 1, D 1
+landcheck1: by folder (first five parts):
+  A references/drafts/round-7/kit/records 1
+  D research/round7/keep.txt 1
+landcheck1: FAIL: 1 path(s) not A or M under references/drafts/round-7/kit/records/; the first 1:
+  D research/round7/keep.txt
+RESULT j1 delete-under-SKIP: landcheck1 exit 9
+landcheck1: base e1d4f870a07f commit 01ff199644f6 allow references/drafts/round-7/kit/records/: 2 path(s); by status: A 1, M 1
+landcheck1: by folder (first five parts):
+  M plain/x.txt 1
+  A references/drafts/round-7/kit/records 1
+landcheck1: FAIL: 1 path(s) not A or M under references/drafts/round-7/kit/records/; the first 1:
+  M plain/x.txt
+RESULT j1 change-outside-ALLOW: landcheck1 exit 9
+landcheck1: base e1d4f870a07f commit c5e4f58fae9e allow references/drafts/round-7/kit/records/: 7 path(s); by status: A 1, D 6
+landcheck1: by folder (first five parts):
+  D references/approved/p.png 1
+  D references/approved/q.png 1
+  A references/drafts/round-7/kit/records 1
+  D research/round7/a.txt 1
+  D research/round7/keep.txt 1
+  D research/round7/new.txt 1
+  D research/round7/stale.txt 1
+landcheck1: FAIL: 6 path(s) not A or M under references/drafts/round-7/kit/records/; the first 6:
+  D references/approved/p.png
+  D references/approved/q.png
+  D research/round7/a.txt
+  D research/round7/keep.txt
+  D research/round7/new.txt
+  D research/round7/stale.txt
+RESULT j1 index-without-skipped-folders: landcheck1 exit 9
+landcheck1: base e1d4f870a07f commit 9c7b13709e33 allow references/drafts/round-7/kit/records/: 5 path(s); by status: A 1, D 4
+landcheck1: by folder (first five parts):
+  D references/approved/q.png 1
+  A references/drafts/round-7/kit/records 1
+  D research/round7/a.txt 1
+  D research/round7/new.txt 1
+  D research/round7/stale.txt 1
+landcheck1: FAIL: 4 path(s) not A or M under references/drafts/round-7/kit/records/; the first 4:
+  D references/approved/q.png
+  D research/round7/a.txt
+  D research/round7/new.txt
+  D research/round7/stale.txt
+RESULT j1 add-A-without-skip-marks: landcheck1 exit 9
+RESULT j1 reader-only: blobs held 6 -> 6; working tree same yes; index same yes; HEAD same yes
+RESULT j1 gitland8 ONLY=: exit 0; origin Land: test; landcheck1 of the pushed commit against its parent: exit 0
+RESULT j1 midway state: gitff7 exit 1; stale.txt on disk yes; status ' M plain/x.txt; D plain/y.txt;?? references/drafts/round-7/kit/records/mine1.txt;'
+RESULT j1 gitland8 rerun after midway: exit 0; origin Land: test; landcheck1 of the pushed commit against its parent: exit 0
+RESULT j1 gitland8 stale index (entries gone): exit 6 (STOP: 2 changed or new paths outside references/drafts/round-6 research/round6/run-tools references/drafts/round-7/kit references/kit/parts:); origin moved no
+RESULT j1 gitland8 stale index (skip marks lost): exit 6 (STOP: 4 changed or new paths outside references/drafts/round-6 research/round6/run-tools references/drafts/round-7/kit references/kit/parts:); origin moved no
+committed b709bd3 Brandon Church <200545962+BrandonChurch93@users.noreply.github.com> Land: test
+changes:       1 A 
+landcheck1: base 215d365604c7 commit b709bd3ced28 allow references/drafts/round-7/kit/records/: 1 path(s); by status: A 1
+landcheck1: by folder (first five parts):
+  A references/drafts/round-7/kit/records 1
+landcheck1: PASS
+To file:///dev/shm/pab89/j2/origin.git
+ ! [remote rejected] HEAD -> main (incorrect old value provided)
+error: failed to push some refs to 'file:///dev/shm/pab89/j2/origin.git'
+push refused: fetch, merge if main moved, and measure again
+incoming: 2 commit(s), 10 path(s): A 4, D 2, M 4
+to write: 4 file(s), 0 B held in the store, 4 blob(s) not held (size unknown until fetched)
+to skip (skip-worktree, not written): 4 file(s), 0 B held, 4 not held; skipped working files to remove: 2 (14 B)
+to delete: 2 path(s), 2 working file(s) (10 B); floor 60000000 B, free on / 1340428288 B
+written 4 file(s) 25 B; skipped 4 (skip-worktree); skipped working files removed 2 (14 B); deleted paths 2
+fast-forwarded b709bd3 -> 2876fe1 (the merge); blobs fetched one by one: 4; index differs from HEAD outside root's folders on 0 path(s)
+merged 2876fe1: parents b709bd3 (root) and a9bf69d (origin); merges 1
+landcheck1: base a9bf69db8e3e commit 2876fe1b0348 allow references/drafts/round-7/kit/records/: 1 path(s); by status: A 1
+landcheck1: by folder (first five parts):
+  A references/drafts/round-7/kit/records 1
+landcheck1: PASS
+To file:///dev/shm/pab89/j2/origin.git
+ ! [remote rejected] HEAD -> main (incorrect old value provided)
+error: failed to push some refs to 'file:///dev/shm/pab89/j2/origin.git'
+push refused: fetch, merge if main moved, and measure again
+incoming: 2 commit(s), 2 path(s): A 2
+to write: 1 file(s), 0 B held in the store, 1 blob(s) not held (size unknown until fetched)
+to skip (skip-worktree, not written): 1 file(s), 0 B held, 1 not held; skipped working files to remove: 0 (0 B)
+to delete: 0 path(s), 0 working file(s) (0 B); floor 60000000 B, free on / 1340289024 B
+written 1 file(s) 7 B; skipped 1 (skip-worktree); skipped working files removed 0 (0 B); deleted paths 0
+fast-forwarded 2876fe1 -> bd238f8 (the merge); blobs fetched one by one: 1; index differs from HEAD outside root's folders on 0 path(s)
+merged bd238f8: parents 2876fe1 (root) and f973423 (origin); merges 2
+landcheck1: base f97342373ee8 commit bd238f89e010 allow references/drafts/round-7/kit/records/: 1 path(s); by status: A 1
+landcheck1: by folder (first five parts):
+  A references/drafts/round-7/kit/records 1
+landcheck1: PASS
+pushed: bd238f8; behind 0 ahead 0; free 151678976 B
+https://github.com/BrandonChurch93/Top-Down-Rouge-Like-Game/commit/bd238f8
+RESULT j2 run: gitland9 exit 0; origin moved 2 time(s) during the run; merges made 2
+RESULT j2 first commit keeps its hash: b709bd3 is HEAD^1^1 yes; on origin yes
+RESULT j2 parents: HEAD bd238f8 parents 2876fe1 f973423 = (root 2876fe1, origin f973423); first merge 2876fe1 parents b709bd3 a9bf69d = (root b709bd3, origin a9bf69d)
+RESULT j2 trailer: merge messages end with the trailer, exactly once each: 1 1 
+RESULT j2 landcheck: 3 PASS line(s), 0 FAIL
+RESULT j2 push: origin main bd238f8 = HEAD bd238f8; denyNonFastForwards=true
+RESULT j2 tree: origin's tree vs the second writer's last tree, ls-tree -r diff: > 100644 blob 0b577e689f8730d920d3df0d51bcc87dd7f17c46 references/drafts/round-7/kit/records/mine1.txt;
+RESULT j2 skip marks: H references/approved/p.png;S references/approved/q.png;S research/round7/a.txt;H research/round7/keep.txt;S research/round7/new.txt;S research/round7/s2.txt;S research/round7/stale.txt;
+RESULT j2 status: 0 line(s); on disk research/round7: keep.txt 
+RESULT j2 config untouched: remote.origin.url file:///dev/shm/pab89/j2/origin.git;remote.origin.fetch +refs/heads/*:refs/remotes/origin/*;
+RESULT j2 cap: gitland9 exit 10; merges 3; moves 4; last line 'STOP: origin moved again after 3 merges; the commit and the merges stay in place, nothing pushed'; origin holds root's commit no
+RESULT j2 conflict: gitland9 exit 11; 'STOP: merging origin's head d0b33a46076e8779e4124acf9268a3173d7a845d into fa6ee931c1262fbcc8d2a8fc3aa84b581965d3bc has a'; HEAD fa6ee93 is root's commit yes; r1.txt 'r1 root'
+end 05:50:04 PM MT
+     Avail 1341210624  149729280 
