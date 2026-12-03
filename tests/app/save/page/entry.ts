@@ -97,6 +97,14 @@ const check = {
   async click(): Promise<boolean> {
     return sim === null ? false : (await saves.checkpoint(sim.saved(), 'pick')).saved;
   },
+  /** The page goes out of sight, as `watch` hands it on: the rules' `background`, then the save's `leave`. */
+  async leave(): Promise<boolean> {
+    if (sim === null) return false;
+    const report = sim.step([{ type: 'background' }]);
+    steps += 1;
+    const made = report.checkpoints[report.checkpoints.length - 1];
+    return (await saves.leave(sim.saved(), made === undefined ? 'background' : made.why)).saved;
+  },
   async begin(seed: number): Promise<{ saved: boolean; runId: string }> {
     sim = createSim(firstRideStart(data), seed, 'computer', buildModules(), { data });
     steps = 0;
@@ -135,7 +143,7 @@ const check = {
         const made = report.checkpoints[report.checkpoints.length - 1];
         return { state: sim.saved(), why: made === undefined ? 'background' : made.why };
       },
-      save: (state, why) => saves.checkpoint(state, why),
+      save: (state, why) => saves.leave(state, why),
     });
   },
   state(): { steps: number; hash: string | null; paused: boolean | null; status: string; gold: number; rides: number } {
