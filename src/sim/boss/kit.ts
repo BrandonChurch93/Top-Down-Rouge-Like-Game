@@ -14,13 +14,27 @@
 // - the helper cap of card G1 (ENEMIES-bosses.md l.627), by the data's view of the kit cards
 //   (kitCardNumber('G1', 'When', 'cap')).
 // The stand-in kit-from-plan.json, which held what the data did not name, is gone: every number is the data's.
-import { enemyCardNumber, kitCardDurationS, kitCardNumber, proseNumber } from '../../data/index';
+import { enemyCardNumber, kitCard, kitCardDurationS, kitCardNumber, proseNumber } from '../../data/index';
 import type { SettingName } from '../../data/index';
 import type { DamageClass, DataId, SimData } from '../contract/index';
 
 /** One turn in degrees: a unit of angle, not a number of the game. */
 const DEG_PER_TURN = 360;
 const RAD_PER_DEG = (Math.PI * 2) / DEG_PER_TURN;
+
+/**
+ * The skid after a Twin Charge (ENEMIES-bosses.md l.296 "Otherwise a 0.9 s skid after the second run ...
+ * cancelled the same way, with the 0.9 s skid").
+ * PICK (the same line gives the skid no setting name, and the data's card B4 names no measure of it and no
+ * time in its Recovery label): it is read as the one time of that card's Recovery field that is not the Wall
+ * Stun's, and it throws where the field holds none or two that differ. OWED by the data: a name for it.
+ */
+function twinSkidS(wallStunS: number): number {
+  const times = kitCard('B4').fields['Recovery']!.measures.filter((m) => m.unit === 's' && m.value !== wallStunS).map((m) => m.value);
+  const skid = times[0];
+  if (skid === undefined || times.some((t) => t !== skid)) throw new Error(`the card B4 names ${times.length === 0 ? 'no skid' : 'two skids'} in its Recovery`);
+  return skid;
+}
 
 /** A length of angle of the plan, written in degrees, in radians. */
 export function rad(deg: number): number {
@@ -82,6 +96,8 @@ export interface Kit {
     charge: AttackTimes & { lengthL: number; paceLs: number; rangeMinL: number };
     smash: AttackTimes & { rangeL: number; radiusL: number; offsetL: number };
     quake: AttackTimes & { innerL: number; outerL: number; bandL: number; gap: number; gapOffset: number; gapTurnStep: number };
+    /** The stronger form's added attack (card B4): two runs of the Charge's lane and pace; recoveryS is its skid. */
+    twin: AttackTimes;
     wallStunS: number;
   };
 }
@@ -202,6 +218,15 @@ export function kitOf(data: SimData, land: number): Kit {
         gap: rad(n('breaker.quake.gap_deg')),
         gapOffset: rad(n('breaker.quake.gap_offset_deg')),
         gapTurnStep: rad(proseNumber('breaker.quake.gap_turn_step_deg')),
+      },
+      twin: {
+        name: 'Twin Charge',
+        tellS: n('breaker.twin.tell_s'),
+        strikeS: null,
+        recoveryS: twinSkidS(n('breaker.wall_stun_s')),
+        // ENEMIES-bosses.md, card B4: "two runs at B1's pace ..., leading edge only. Heavy".
+        class: 'Heavy',
+        openRecovery: false,
       },
       wallStunS: n('breaker.wall_stun_s'),
     },

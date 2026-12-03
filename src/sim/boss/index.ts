@@ -19,7 +19,7 @@ import type { BreakerSignature } from './breaker';
 import { breakerSigns, rolesOn } from './roles';
 
 /** The attacks of the two loops, by a code name. */
-export type AttackName = 'hook' | 'warcry' | 'charge' | 'smash' | 'quake';
+export type AttackName = 'hook' | 'warcry' | 'charge' | 'smash' | 'quake' | 'twin';
 
 /** Where the boss stands in its loop. */
 export type BossPhase =
@@ -62,9 +62,13 @@ export type BossOwn = {
   aim: number;
   /** The id of the attack's hazard; -1 when none. */
   hazard: number;
-  /** A Charge: the length of its lane and whether the lane ends in the ring wall. */
+  /** A Charge, or a run of a Twin Charge: the length of its lane and whether the lane ends in the ring wall. */
   lane: number;
   toWall: boolean;
+  /** The stronger form (ENEMIES-bosses.md l.203): one added attack, slotted into the loop at a fixed place. */
+  strong: boolean;
+  /** A Twin Charge (card B4): the run it tells or plays, 0 the first and 1 the second. */
+  run: number;
   /** A Quake Stomp: the middle of its gap, in radians, locked with the tell (the way-out check may turn it). */
   gapMid: number;
   /** Warcry Rally: the entry marks on the ring wall, locked with the tell. */
@@ -142,6 +146,7 @@ function attackOf(kit: Kit, attack: AttackName): AttackTimes {
     case 'charge': return kit.breaker.charge;
     case 'smash': return kit.breaker.smash;
     case 'quake': return kit.breaker.quake;
+    case 'twin': return kit.breaker.twin;
   }
 }
 
@@ -1094,7 +1099,6 @@ function departs(state: State, enemy: Enemy, credit: boolean, weapon: DataId | n
 function startTell(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, attack: AttackName, checked = false): void {
   const kit = kitFor(state, ctx);
   const own = bossOwn(fight);
-  const tick = state.clock.tick;
   const rider = state.rider.pos;
   const card = attackOf(kit, attack);
   own.aim = aimOf(own, boss, rider);
@@ -1130,32 +1134,23 @@ function startTell(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, attack
       break;
     }
     case 'charge': {
-      const c = kit.breaker.charge;
-      const f = front(boss, own.aim);
-      const wall = toRingWall(fight.ring!, f, own.aim);
-      // A solid prop in the lane ends it as the ring wall does (BALANCE-feel.md l.326 "A Breaker boss whose
-      // charge hits a pillar is stunned just as on the ring wall"; LR71).
-      // PICK (the same line names no measure): the run ends where the Ogre's body, by its own radius as every
-      // ground body's, meets the solid; the ring wall's end stays measured from its front, as built. The
-      // radius is less the arithmetic's own width, so that a body that leans on a solid may charge away.
-      const far = { x: boss.pos.x + cos(own.aim) * c.lengthL, y: boss.pos.y + sin(own.aim) * c.lengthL };
-      const met = firstHit(solidsOf(state), boss.pos.x, boss.pos.y, far.x, far.y, boss.radius - EDGE);
-      const end = met === null ? wall : Math.min(wall, met.t * c.lengthL);
-      own.toWall = end <= c.lengthL;
-      own.lane = Math.min(c.lengthL, end);
-      // PICK (ENEMIES-behaviours.md l.25 "A Breaker whose charge meets a pillar is stunned as on a wall" names
-      // a charge that runs into a pillar, and no line names an Ogre that already leans on one; the lead's order
-      // of Dec 3, 2026, 1:15 AM MT): a solid that leaves the lane shorter than one tick of the run at the
-      // Charge's pace leaves no run to tell. The Ogre takes its rest in the Charge's place, as where the plain
-      // attack fails its check (l.145; restInstead), and walks round the solid in it. Told all the same, the
-      // Charge ended at once in a Wall Stun that takes the next rest's place, so an Ogre leaning on a solid
-      // with the knight behind it never walked again: MEASURED on the bed, 24,104 ticks against one solid.
-      // To undo: drop the line.
-      if (met !== null && own.lane < c.paceLs / ctx.data.stepHz) return restInstead(state, ctx, fight);
-      strikeS = own.lane / c.paceLs;
-      const lane: Shape & { kind: 'capsule' } = { kind: 'capsule', x0: f.x, y0: f.y, x1: f.x + cos(own.aim) * own.lane, y1: f.y + sin(own.aim) * own.lane, r: boss.hurtRadius };
+      const lane = runLane(state, ctx, fight, boss);
+      if (lane === null) return restInstead(state, ctx, fight);
+      strikeS = own.lane / kit.breaker.charge.paceLs;
       // The way-out check on the plain attack itself (l.145): no place clear of the lane in reach, and the Ogre rests.
       if (!wayOut(state, ctx, fight, kit, rider, tellS, laneMark(lane))) return restInstead(state, ctx, fight);
+      shape = lane;
+      break;
+    }
+    case 'twin': {
+      // The first run of a Twin Charge (card B4, l.292 "Charge lane as B1").
+      own.run = 0;
+      const lane = runLane(state, ctx, fight, boss);
+      if (lane === null) return restInstead(state, ctx, fight);
+      strikeS = own.lane / kit.breaker.charge.paceLs;
+      // The way-out check (LR29): no place clear of the first lane in reach, and the Ogre plays its plain
+      // attack, which is checked in its turn.
+      if (!wayOut(state, ctx, fight, kit, rider, tellS, laneMark(lane))) return startTell(state, ctx, fight, boss, plainOf(own));
       shape = lane;
       break;
     }
@@ -1178,7 +1173,13 @@ function startTell(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, attack
       break;
     }
   }
-  const liveAt = tick + ctx.ticks(tellS);
+  layTell(state, ctx, fight, boss, card, shape, tellS, strikeS);
+}
+
+/** A tell begins: its mark is laid for the seconds of the tell, and the strike that follows it is as long as given. */
+function layTell(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, card: AttackTimes, shape: Shape, tellS: number, strikeS: number): void {
+  const own = bossOwn(fight);
+  const liveAt = state.clock.tick + ctx.ticks(tellS);
   // A strike is at least one tick long.
   const endAt = liveAt + Math.max(1, ctx.ticks(strikeS));
   const hazard = addHazard(state, {
@@ -1188,6 +1189,65 @@ function startTell(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, attack
   own.hazard = hazard.id;
   own.phase = 'tell';
   own.until = liveAt;
+}
+
+/**
+ * The lane of a run along the locked aim, from the body's front (cards B1 and B4): as long as the Charge's
+ * length or to the ring wall if that is nearer. It writes the lane's length and whether it ends in a wall to
+ * the bag. Null where a solid leaves no run to tell.
+ */
+function runLane(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): (Shape & { kind: 'capsule' }) | null {
+  const own = bossOwn(fight);
+  const c = kitFor(state, ctx).breaker.charge;
+  const f = front(boss, own.aim);
+  const wall = toRingWall(fight.ring!, f, own.aim);
+  // A solid prop in the lane ends it as the ring wall does (BALANCE-feel.md l.326 "A Breaker boss whose
+  // charge hits a pillar is stunned just as on the ring wall"; LR71).
+  // PICK (the same line names no measure): the run ends where the Ogre's body, by its own radius as every
+  // ground body's, meets the solid; the ring wall's end stays measured from its front, as built. The
+  // radius is less the arithmetic's own width, so that a body that leans on a solid may charge away.
+  const far = { x: boss.pos.x + cos(own.aim) * c.lengthL, y: boss.pos.y + sin(own.aim) * c.lengthL };
+  const met = firstHit(solidsOf(state), boss.pos.x, boss.pos.y, far.x, far.y, boss.radius - EDGE);
+  const end = met === null ? wall : Math.min(wall, met.t * c.lengthL);
+  own.toWall = end <= c.lengthL;
+  own.lane = Math.min(c.lengthL, end);
+  // PICK (ENEMIES-behaviours.md l.25 "A Breaker whose charge meets a pillar is stunned as on a wall" names
+  // a charge that runs into a pillar, and no line names an Ogre that already leans on one; the lead's order
+  // of Dec 3, 2026, 1:15 AM MT): a solid that leaves the lane shorter than one tick of the run at the
+  // Charge's pace leaves no run to tell. The Ogre takes its rest in the Charge's place, as where the plain
+  // attack fails its check (l.145; restInstead), and walks round the solid in it. Told all the same, the
+  // Charge ended at once in a Wall Stun that takes the next rest's place, so an Ogre leaning on a solid
+  // with the knight behind it never walked again: MEASURED on the bed, 24,104 ticks against one solid.
+  // To undo: drop the line.
+  if (met !== null && own.lane < c.paceLs / ctx.data.stepHz) return null;
+  return { kind: 'capsule', x0: f.x, y0: f.y, x1: f.x + cos(own.aim) * own.lane, y1: f.y + sin(own.aim) * own.lane, r: boss.hurtRadius };
+}
+
+/**
+ * The second run of a Twin Charge is told (card B4, l.292 "When the first run ends, a second lane appears at
+ * once from where the Ogre stopped, aimed at the rider then"; l.296 "The second lane also follows the way-out
+ * rule: if it would leave no way out, it is cancelled the same way, with the 0.9 s skid").
+ */
+function secondRun(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void {
+  const kit = kitFor(state, ctx);
+  const own = bossOwn(fight);
+  const rider = state.rider.pos;
+  const card = kit.breaker.twin;
+  own.run = 1;
+  own.aim = aimOf(own, boss, rider);
+  own.face = own.aim;
+  signOf(state)?.seams.told?.(state, ctx, fight, boss);
+  const tellS = tellOf(kit, own, card);
+  const lane = runLane(state, ctx, fight, boss);
+  // PICK (l.296 names a second lane that leaves no way out, and no line a second lane that a solid at the
+  // Ogre's own body leaves no run of): that lane is cancelled the same way, with the skid.
+  if (lane === null || !wayOut(state, ctx, fight, kit, rider, tellS, laneMark(lane))) {
+    own.toWall = false;
+    own.phase = 'recovery';
+    own.until = state.clock.tick + ctx.ticks(card.recoveryS);
+    return;
+  }
+  layTell(state, ctx, fight, boss, card, lane, tellS, own.lane / kit.breaker.charge.paceLs);
 }
 
 /** The attack of a place of the loop begins (ENEMIES-bosses.md l.253 the Breaker; l.614 a giant). */
@@ -1213,6 +1273,8 @@ function beginStep(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, step: 
     return;
   }
   if (step === LAST_STEP) return startTell(state, ctx, fight, boss, 'quake');
+  // The stronger form's added attack, after the Quake Stomp and before the opening (card B4, l.289).
+  if (step > LAST_STEP) return startTell(state, ctx, fight, boss, 'twin');
   const away = dist(state.rider.pos, boss.pos);
   // The second place: the Smash if the rider is within its range, otherwise a second Charge (l.253).
   if (step > 0 && away <= kit.breaker.smash.rangeL) return startTell(state, ctx, fight, boss, 'smash');
@@ -1222,12 +1284,24 @@ function beginStep(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, step: 
   return startTell(state, ctx, fight, boss, 'charge');
 }
 
+/**
+ * The last place of a loop. The stronger Breaker's has one place more, its added attack (ENEMIES-bosses.md
+ * l.203 "One added attack, slotted into the loop at a fixed place (it never replaces a plain attack)"; card
+ * B4, l.289 "slotted after Quake Stomp, before the opening").
+ * PICK (l.253 writes a rest between every two attacks of the loop and l.289 names none for the slotted
+ * card): the land's rest follows the Quake Stomp as it follows the Smash, and the Twin Charge after it; the
+ * roles' slotted cards are read the same way (runner.ts, warlord.ts, orderOf).
+ */
+function lastStep(own: BossOwn): number {
+  return own.kind === 'breaker' && own.strong ? LAST_STEP + 1 : LAST_STEP;
+}
+
 /** What follows an attack: the rest, or after the loop's last attack the opening. */
 function afterAttack(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, skipRest: boolean): void {
   const kit = kitFor(state, ctx);
   const own = bossOwn(fight);
   const tick = state.clock.tick;
-  if (own.step >= LAST_STEP) {
+  if (own.step >= lastStep(own)) {
     own.phase = 'opening';
     own.until = tick + ctx.ticks(kit.openingS);
     setOpen(state, ctx, fight, true, own.until);
@@ -1493,13 +1567,18 @@ function nextPhase(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void 
       const hazard = hazardOf(state, own);
       if (hazard) hazard.phase = 'spent';
       own.hazard = -1;
-      if (own.attack === 'charge' && own.toWall) {
+      if ((own.attack === 'charge' || own.attack === 'twin') && own.toWall) {
         // A Charge that ends in the ring wall: Wall Stun instead of the recovery, and in place of the next rest (l.253, l.263).
+        // A run of a Twin Charge that ends in it (l.296): after the first, "the second run is cancelled before
+        // its lane shows; Twin Charge ends and the loop goes on to the opening"; after the second, "Wall Stun
+        // replaces the skid".
         own.phase = 'wallStun';
         own.until = tick + ctx.ticks(kit.breaker.wallStunS);
         setOpen(state, ctx, fight, true, own.until);
         return;
       }
+      // The first run of a Twin Charge stopped short of the wall: the second lane appears at once (l.292).
+      if (own.attack === 'twin' && own.run === 0) return secondRun(state, ctx, fight, boss);
       const card = attackOf(kit, own.attack as AttackName);
       own.phase = 'recovery';
       own.until = tick + ctx.ticks(card.recoveryS);
@@ -1592,7 +1671,7 @@ function runLoop(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void {
     case 'strike': {
       const hazard = hazardOf(state, own);
       const share = (tick - own.from + 1) / Math.max(1, own.until - own.from);
-      if (own.attack === 'charge') {
+      if (own.attack === 'charge' || own.attack === 'twin') {
         // The run: the body travels its lane at the fixed pace; only the leading edge hurts.
         const stride = own.lane / Math.max(1, own.until - own.from);
         boss.pos.x += cos(own.aim) * stride;
@@ -1851,6 +1930,8 @@ export const boss: BossModule = {
       hazard: -1,
       lane: 0,
       toWall: false,
+      strong: row.row.strongerForm === true,
+      run: 0,
       gapMid: 0,
       marks: [],
       face: 0,
