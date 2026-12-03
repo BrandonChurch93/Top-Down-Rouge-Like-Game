@@ -1,0 +1,97 @@
+{
+  "made": "node src/world/sheets/dev/painted.mjs --what \"the level through the door\" --door",
+  "browser": "159.0.8154.6",
+  "drawing": "software (SwiftShader)",
+  "window": "wide",
+  "width": 1920,
+  "height": 1080,
+  "seed": 20261202,
+  "tick": 7200,
+  "door": {
+    "noPack": {
+      "stood": false,
+      "ready": false,
+      "pictures": 0,
+      "faults": [
+        "common: The pack /no-such-assets/common/pack.json did not load (no pack lies there). Run: npm run art",
+        "la1: The pack /no-such-assets/la1/pack.json did not load (no pack lies there). Run: npm run art",
+        "common: The pack /no-such-assets/common/pack.json did not load (no pack lies there). Run: npm run art"
+      ]
+    },
+    "level": "LA1.1",
+    "pack": "la1",
+    "ready": true,
+    "stood": true,
+    "faults": [],
+    "ground": true,
+    "left": {
+      "entered": false,
+      "pictures": 0,
+      "parts": 822
+    }
+  },
+  "clockS": 120,
+  "end": "reached",
+  "packs": {
+    "common": true,
+    "la1": true
+  },
+  "base": "/assets/",
+  "named": 2,
+  "before": {
+    "parts": 822,
+    "pool": 822,
+    "dynamicShapes": 0,
+    "pictures": 0,
+    "standIns": 25,
+    "looks": {
+      "enemy_la1_boar_raider": {
+        "count": 65,
+        "painted": false
+      },
+      "enemy_la1_gargoyle_hound": {
+        "count": 25,
+        "painted": false
+      },
+      "enemy_la1_ironclad_captain": {
+        "count": 1,
+        "painted": false
+      }
+    }
+  },
+  "after": {
+    "parts": 437,
+    "pool": 822,
+    "dynamicShapes": 0,
+    "pictures": 324,
+    "standIns": 23,
+    "looks": {
+      "enemy_la1_boar_raider": {
+        "count": 65,
+        "painted": true
+      },
+      "enemy_la1_gargoyle_hound": {
+        "count": 25,
+        "painted": true
+      },
+      "enemy_la1_ironclad_captain": {
+        "count": 1,
+        "painted": false
+      }
+    }
+  },
+  "files": {
+    "stand-in": {
+      "file": "pipeline/art/proof/Dusk Knight - the level through the door stand-in, seed 20261202 tick 7200 - 1920x1080.png",
+      "bytes": 150310,
+      "sha256": "8501ac87514027505beb2040a2dd2f403281c63b73d45f1194bc32abf9ba213a"
+    },
+    "painted": {
+      "file": "pipeline/art/proof/Dusk Knight - the level through the door painted, seed 20261202 tick 7200 - 1920x1080.png",
+      "bytes": 4973611,
+      "sha256": "3b1d746ed03e6d4b22135c3dea58f27c0d6a135fec0ca1656b55f8a35fdfd4c3"
+    }
+  },
+  "outside": 0,
+  "errors": []
+}
