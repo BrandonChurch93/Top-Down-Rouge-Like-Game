@@ -509,7 +509,10 @@ export function makePairing(): Made {
         const beat = ELITE_BEAT[id];
         if (beat === undefined) throw new Error(`${id}: "${name}" is a moment of an elite that ELITE_BEAT does not name`);
         if (ELITE_BEAT_ASKED.includes(id)) loose.push(id);
-        out = [pair('enemyBeat', key(body.id, beat))];
+        // The elite, then the bodies the plan's table of members names for the moment (game-plan/SOUND.md l.1934,
+        // L078: "Gloam Hound; Will-o'-Wisp; Glamour Changeling", whose copies step by the same land rule). HIS
+        // RULING (the lead's mail of Dec 3, 2026, 4:05 PM MT, (2)): "Widen the key in your next rev".
+        out = each('enemyBeat', [...new Set([body.id, ...memberBodies(id)])], [beat]);
       } else {
         // "Turnback Ram, elite Telegraphed Charger": the elite form's move, shown by its mark.
         out = [pair('attackBeat', key(ANY, name.split(',')[0]!.trim(), 'tell'))];
