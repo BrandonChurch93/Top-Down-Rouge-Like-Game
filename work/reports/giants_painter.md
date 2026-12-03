@@ -1,5 +1,29 @@
 # giants_painter (Q3B, the big bodies of LA1.1): report, newest on top
 
+## Dec 3, 2026, GIANTS CODES (an attack answers to its card's code; holds main 7fcf9876; branch agent/world-giants)
+
+Start: 2:32 AM MT. Written at 7:40 AM MT. MEASURED is what I ran on the files; STATED is what another hand said.
+
+### The fault, mine, found by the lead's question of 7:36 AM MT (what is drawn through each tell on main today)
+
+- MEASURED on main 7fcf9876 (`src/world/bodies/big/cards.ts`, the same file as on this branch before this rev): the rules write the kit's card code on a fight's body (`Enemy.act.card`, src/sim/boss/index.ts, showFight) and the scene says it on the item (src/scenes/level/model.ts). My attacks answered to the boss module's name and the card's name, not to the code, so `attackOf` fell to the body's first attack.
+- MEASURED by a sweep of every tick of each tell with the item's own card (`bigPoseAt`, `elitePoseAt`), on main's code: Giant Boar Raider, Giant Hook: `hook-tell-1..3` (right); Warcry Rally: `hook-tell-1..3` (wrong, its own are `cry-tell-1..3`). Siege-Breaker Ogre, Breaker Charge: `charge-tell-1..4` (right); Overhead Smash and Quake Stomp: `charge-tell-1..4` (wrong, their own are `smash-tell-1..3`, `quake-tell-1..3`). The strike and the recovery of the three wrong cards fall to the first attack's keys the same way. Ironclad Captain (an elite; its code is the card's heading, which my names hold): Shield-Wall Rally `rally-tell-1..4`, Heavy Cleave `cleave-tell-1..4` (right).
+- No tell of the three bodies is drawn with nothing: a painted key is shown from the tell's first tick to its last. MEASURED on main's `public/assets/la1/pack.json`: every tell key named above is a frame of the pack.
+- Why my tests did not catch it: they asked `attackOf` by my own names (`a.names[0]`), never by the code the rules write.
+
+### The cure (three files of mine)
+
+- `src/world/bodies/big/cards.ts`: `CardTimes` reads the card's `code`; `cardAttack` adds it to the attack's names. No code is typed: it is read from the kit's card.
+- `tests/world/bodies/big/ogre.test.ts`, `tests/world/bodies/big/big.test.ts`: each kit card's code finds its own attack, and the tell, strike and recovery it shows carry that attack's clip name.
+- MEASURED after the cure, the same sweep: Warcry Rally `cry-tell-1..3`, Overhead Smash `smash-tell-1..3`, Quake Stomp `quake-tell-1..3`; the others unchanged.
+- MEASURED: `npx tsc --noEmit` exit 0; `npx vitest run tests/world/bodies/big tests/engine-math.test.ts tests/no-clock.test.ts`: 7 files, 95 tests passed, 0 failed. NOT run: the whole `npm test`, the build, a ride.
+
+### Not done
+
+- No picture changed; no take made. The proof of the three bodies from the committed replay waits for RIDE T30.
+- The scene never sets `item.first`; nothing of mine needs it today.
+- FALLBACK stays an open item (whole painted keys moved by code, no layers). Whether generated pictures may ship in the game that is sold is open until Brandon names the account's plan.
+
 ## Dec 3, 2026, OGRE 3 (the entry's first key without stakes; the Wrong Foot's open time by its setting's name; holds main b636686e; branch agent/world-giants)
 
 Start: 2:32 AM MT. Written at 6:09 AM MT, the proof made again at 6:32 AM MT on main b636686e, the run's boots measured at 6:35 AM MT. MEASURED is what I ran or measured on the files; STATED is what a file or a mail says; UNKNOWN is said so.

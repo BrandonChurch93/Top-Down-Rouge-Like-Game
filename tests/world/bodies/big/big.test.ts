@@ -41,6 +41,13 @@ describe('the giant\'s clips are timed by the rules\' kit', () => {
     expect(clips.flinch.ticks).toBe(times.flinch);
   });
 
+  it('answers to the code the rules write on the fight\'s body (Enemy.act.card), which the scene\'s item says: the Warcry is not drawn with the Hook\'s keys', () => {
+    expect(kit.giant.hook.code).not.toBe(kit.giant.warcry.code);
+    expect(attackOf(clips, kit.giant.hook.code)).toBe(attackOf(clips, 'hook'));
+    expect(attackOf(clips, kit.giant.warcry.code)).toBe(attackOf(clips, 'warcry'));
+    expect(attackOf(clips, kit.giant.warcry.code)).not.toBe(attackOf(clips, 'hook'));
+  });
+
   it('gives each attack the card\'s own tell, strike and recovery', () => {
     const hook = attackOf(clips, 'hook')!, cry = attackOf(clips, 'warcry')!;
     expect(hook.names).toContain(kit.giant.hook.name);

@@ -67,6 +67,19 @@ describe('the Ogre\'s clips are timed by the rules\' kit of a Breaker', () => {
     }
   });
 
+  it('answers to the code the rules write on the fight\'s body (Enemy.act.card), which the scene\'s item says: no attack is drawn with another\'s keys', () => {
+    const cards = [['charge', b.charge], ['smash', b.smash], ['quake', b.quake]] as const;
+    expect(new Set(cards.map(([, card]) => card.code)).size).toBe(cards.length);
+    for (const [prefix, card] of cards) {
+      expect(card.code).not.toBe('');
+      const a = attackOf(clips, card.code)!;
+      expect(a.prefix).toBe(prefix);
+      for (const state of ['tell', 'strike', 'recovery'] as const) {
+        expect(bigPoseAt(clips, at({ state, until: a[state].ticks, card: card.code }), 0).frame.startsWith(`${prefix}-${state}-`)).toBe(true);
+      }
+    }
+  });
+
   it('plays every attack key by key, from the tell to the recovery', () => {
     for (const a of clips.attacks) {
       const code = a.names[0]!;
