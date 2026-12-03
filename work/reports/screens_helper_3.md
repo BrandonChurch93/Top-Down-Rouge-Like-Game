@@ -2,7 +2,29 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
-## PAINT: A WORD IN ITS TREATMENT, AND WHERE A WORD STANDS (Dec 3, 2026, 11:53 AM MT)
+## PAINT: THE TREATMENTS SEEN ON THE PAGES (Dec 3, 2026, 11:57 AM MT)
+
+G's field landed (agent/screens c596ab75, `treatment?: string` on a word's item); the cast is dropped
+(36fb62e1a). Head holds origin/agent/screens 23a0ef6a and origin/main d6a3d888d.
+
+MEASURED on 105241240 (11:52 to 11:55 AM MT), the quick list: 129 files; 1,462 tests: 1,460 passed, 0 failed,
+2 skipped; tsc clean; build 0 (3,183 files, 79,232,471 bytes); hostcheck PASS. No whole npm test. The commits
+after it change this file alone and merge a head whose tree it already held.
+
+SEEN on stills of the pages against the record's proofs (made on 36fb62e1a; the merge of main after it moved
+three notes under kit/ and no code; out/work/stills/screens-3/, not committed):
+
+- hud wave, upright phone, against gallery/hud/hud_wave_upright_phone.webp: 79 / 100 and 07:42 wear the dark
+  outline and the cream ramp, as the proof.
+- resume_panel panel, wide, against gallery/resume_panel/panel_computer.webp: RESUME RUN in the gold ramp
+  over its dark base and shadow; ABANDON in cream with its base; RESUME cut in, dark on the gold plate. Each
+  as the proof by eye, and in its place.
+- level_up hand_standard, wide (before the field): the words stand in the middle of their plates and tags.
+
+What the section below calls NOT SEEN on a page is seen by this. Still open from it: the line of 1.2 (G's),
+the one-colour treatments' px shadow, the three small words of the hud proof.
+
+## PAINT: A WORD IN ITS TREATMENT, AND WHERE A WORD STANDS (Dec 3, 2026, 11:50 AM MT)
 
 G's mail of 11:24 AM MT, point 2: the record draws a dark outline round the HUD's numerals, the page none.
 Head 1d3657921 holds origin/agent/screens 85a1dc33 (G's field `Item.well`; my cast on it is dropped).
