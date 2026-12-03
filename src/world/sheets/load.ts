@@ -32,7 +32,8 @@ export async function loadPack(pack: string, base: string = ASSETS, mipmaps = fa
   const dir = `${base}${pack}/`;
   const answer = await fetch(`${dir}pack.json`);
   if (!answer.ok) throw new Error(`The pack ${dir}pack.json did not load (${answer.status}). Run: npm run art`);
-  const json = (await answer.json()) as PackJson;
+  // A site that answers its own page for a path it does not hold gives no JSON: the same fault, said the same way.
+  const json = (await answer.json().catch(() => { throw new Error(`The pack ${dir}pack.json did not load (no pack lies there). Run: npm run art`); })) as PackJson;
   const { Assets, Rectangle, Texture: Tex } = await import('pixi.js');
   const urls = json.sheets.map((s) => `${dir}${s.file}`);
   // PixiJS keeps the first `data` it was given for a name: the measure's load with mipmaps goes under a name of its own.

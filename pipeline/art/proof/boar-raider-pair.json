@@ -7,6 +7,7 @@
   "height": 1080,
   "seed": 20261202,
   "tick": 1800,
+  "door": null,
   "clockS": 30,
   "end": "reached",
   "packs": {
@@ -49,8 +50,8 @@
     },
     "painted": {
       "file": "pipeline/art/proof/Dusk Knight - Boar Raider painted, seed 20261202 tick 1800 - 1920x1080.png",
-      "bytes": 186741,
-      "sha256": "ad90fa14efea8d345a85f5052badd5c78c78f6f56f2880ea54a26fae3ca9cbba"
+      "bytes": 187029,
+      "sha256": "f9779ee32f78b148ff1d7efbf62aa0b2d214e3ea80589c872d48ee4fc9147f58"
     }
   },
   "outside": 0,
