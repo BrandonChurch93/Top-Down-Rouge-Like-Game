@@ -26,7 +26,7 @@ import { Assets, BlurFilter, CanvasTextMetrics, ColorMatrixFilter, Container, Fi
 import styles from '../data/ui/styles.json';
 import { groupOf, iconWidth, wordsRoom, type IconRoom } from './beside';
 import { PAINTED_DEAD, parsePaint, type Beside, type Composed, type Item, type Paint } from './compose';
-import { iconStrokes, STROKED_ICONS } from './icon-strokes';
+import { glyphStrokes, iconStrokes, STROKED_ICONS } from './icon-strokes';
 import { addressOf, addressesOf, codeOf, COMMITTED, dashesOf, floorOf, inkMatrix, lay, rampBands, rowOf, shadowSteps, wellShape, type FloorTile, type KitRegister, type Laid, type Piece } from './kit-register';
 import { glowMatrix, stateLook, type Look } from './state-look';
 import { rampDown, treatmentDress, treatmentShadow, type Dress, type Shadow } from './treatment';
@@ -361,6 +361,8 @@ export class ScreenPainter {
       for (const band of bands) g.rect(band.rect.x, band.rect.y, band.rect.width, band.rect.height).fill({ color: band.color, alpha: item.alpha });
       return [g];
     }
+    // A glyph is strokes in the label's colour, which this box does not know: `stroked` draws it.
+    if (code.row.kind !== 'dashed') return null;
     const dashes = dashesOf(code.row, piece.pt, item.rect);
     const face = dashes !== null ? parsePaint(dashes.face.color) : null;
     const stroke = dashes !== null ? parsePaint(dashes.stroke) : null;
@@ -379,7 +381,8 @@ export class ScreenPainter {
   }
 
   /**
-   * An icon the record draws by strokes, or null: any other part, an icon with no glyph of strokes, or no
+   * An icon the record draws by strokes (the register's row of kind glyph under `by_code`, else the glyph of
+   * the data), or null: any other part, an icon with no glyph of strokes, or no
    * colour to draw it in. STAND-IN of the label's colour: compose.ts tells the icon's box and no ink; the ink
    * is that of the stand-in ring it lays next on the same box (the ink it picks for the plate under the icon),
    * until the box carries the label's colour itself (asked of G, Dec 3, 2026, 10:07 AM MT).
@@ -393,14 +396,17 @@ export class ScreenPainter {
     // The strokes' colour: the one the composer tells on the icon's box (`ink`), else the stand-in ring's.
     const ink = item.ink !== undefined ? { color: item.ink.color, alpha: item.ink.alpha * item.alpha } : ring !== null ? { color: ring.stroke!.color, alpha: ring.stroke!.alpha * ring.alpha } : null;
     if (ink === null) return null;
-    const strokes = iconStrokes(piece.part, item.rect);
+    // The register's own row of the icon (by_code, kind glyph) comes first; else the glyph of the data.
+    const code = codeOf(this.kit.register, piece);
+    const glyph = code !== null && code.row.kind === 'glyph' ? code.row : null;
+    const strokes = glyph !== null ? glyphStrokes(glyph, item.rect) : iconStrokes(piece.part, item.rect);
     if (strokes === null) return null;
     const g = new Graphics();
     g.label = piece.part;
     for (const stroke of strokes) {
       stroke.points.forEach(([x, y], at) => (at === 0 ? g.moveTo(x, y) : g.lineTo(x, y)));
-      // The compose tool's glyphs are stroked with round ends and round joins (compose.py `icon_html`).
-      g.stroke({ color: ink.color, alpha: ink.alpha, width: stroke.width, cap: 'round', join: 'round' });
+      // The register's row names its ends and joins; the data's glyphs are stroked with round ends and round joins (compose.py `icon_html`).
+      g.stroke({ color: ink.color, alpha: ink.alpha, width: stroke.width, cap: glyph?.cap ?? 'round', join: glyph?.join ?? 'round' });
     }
     return { drawn: g, ring: ring !== null };
   }
