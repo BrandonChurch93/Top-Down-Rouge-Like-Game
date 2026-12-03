@@ -6,6 +6,51 @@ stand the entries of the lords of lands 5 to 8 (branch agent/lords-2, to its rev
 whole from that branch on Dec 3, 2026 (this branch's own copy of the file was older than rev 7). The
 frame of the land rules is the enemies' agent's (work/reports/enemies_builder.md).
 
+## LAND RULES 7-8 rev 8, Dec 3, 2026, 3:10 PM MT: the share's test holds on the director's budget of the files
+
+On rev 7 (2bb3e75b). `src/data/MANIFEST.json` not moved by me. No file of `src` changed; D's files untouched.
+
+WHY: the enemies' agent's mail of 3:03 PM MT: on its budget (b49fe855, origin/agent/enemies-budget
+20e5f2f9; the manager's BUILD-34 point 1 and BUILD-35) my test `formation.share.test.ts` went red in the
+minute of LA8.4: "expected 8 to be less than 8". The director there asks 8 files and all 8 enter, so
+`entered < requests`, `why.cap > 0` and `why.atBirth < why.cap` no longer hold on the table's levels. That
+is the budget working, not a fault of the count. The enemies' agent hands in when this mend is on my branch.
+
+### What it holds
+
+- `tests/sim/enemies/formation.share.ts`: `lowLevel()` (new): one level below the table's levels, the last
+  on which the director sends files (the director's own `fileBody`). PICK (BUILD-34 (g): "one level of 1 to
+  3, where the cap is one"; which one is not said): the last, the most bodies taught.
+- `tests/sim/enemies/formation.share.test.ts`: the minute of the sample's first level asks only that the
+  director sent files, that some entered and that a file of the card's most bodies was among them (how many
+  it asks there is the director's budget). The refusals (entered fewer than requested, the cap read full,
+  fewer free places at birth than full caps) are asked of a minute of `lowLevel()`, where the director asks
+  a file of every arrival on any build of it. The raised limit's comment holds the new seconds (6.0 s, two
+  rides).
+
+### MEASURED
+
+- On this rev's tree (no budget): the file 2 tests, 2 passed. On the enemies' agent's 20e5f2f9 (the
+  budget; its tree with these two files laid over): 2 tests, 2 passed.
+- The 9 rule-offs of the count (rev 6's), on this rev's tree: 9 of 9 red.
+- `tests/sim/enemies` + `tests/sim/director`: 86 files, 1,343 tests, 1,343 passed, 0 failed, 0 skipped
+  (3:08 to 3:10 PM, alone). `npx tsc --noEmit -p .` 0. The whole `npm test` not run on this rev (two files
+  of tests moved; the trial judges).
+
+### READ: the enemies' agent's budget, b49fe855 (its diff, before it is handed in)
+
+- It reads my rule's answer by the bracket's `own.rule` and `own.file`, not spent: those are the keys the
+  bracket carries (`formation.ts`, tested), and no other hazard of the rule carries `own.file`.
+- Its timing ("no bracket a whole move after a body of the file came into view: fallen back") fits the rule:
+  the bracket rises in the rule's first tick after a marching body's first tick in view, and every body of
+  a director's file marches or none does. STATED from the code of both; the count will hold it (my count's
+  entered beside the book's, in the measure of (g)).
+
+### NOT DONE
+
+- The measure of (g) with BUILD-35's lowest and highest minute (written in my working copy; the grid's
+  Bolts and Rams read nought in the first minutes of LA8.4 and LA8.10 and are not yet proven to count).
+
 ## LAND RULES 7-8 rev 7, Dec 3, 2026, 3:02 PM MT: the land asked first (on a land a rule is not of, nothing is asked of a body)
 
 On rev 6 (68de3c38). `src/data/MANIFEST.json` not moved by me. D's files untouched (`landrule.ts`,

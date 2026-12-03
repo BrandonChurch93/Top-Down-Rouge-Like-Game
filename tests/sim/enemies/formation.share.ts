@@ -48,6 +48,7 @@
 import showcase from '../../../config/showcase.json';
 import { levels, planTable, settingNumber, settingNumbers, settings, testUpgradeSet } from '../../../src/data/index';
 import { WEAPON_IDS } from '../../../src/sim/cards/pool';
+import { fileBody } from '../../../src/sim/director/file';
 import { BRACKET, FILE_KEY, FORMATION_RULE, formationInPlay, marchingIn } from '../../../src/sim/enemies/formation';
 import { inLesson } from '../../../src/sim/enemies/hand';
 import { ruleCap } from '../../../src/sim/enemies/landrule';
@@ -90,6 +91,23 @@ export function sampleLevels(): LevelId[] {
     if (!land.levels.some((l) => l.level === n)) throw new Error(`${LAND} holds no level ${n}`);
     return `${LAND}.${n}` as LevelId;
   });
+}
+
+/**
+ * One level below the table's levels, where the director asks a file of every arrival of the file's body
+ * (the manager's BUILD-34, Dec 3, 2026: the director budgets what it asks "on levels 4 to 10", the row's
+ * levels; "the brackets a minute on one level of 1 to 3, where the cap is one").
+ * PICK: the last of them on which the director sends files (the most bodies taught). To undo: this function.
+ */
+export function lowLevel(): LevelId {
+  const [first] = planRow().levels;
+  const land = levels.find((l) => `LA${l.number}` === LAND);
+  if (!land) throw new Error(`The data holds no land ${LAND}`);
+  for (let n = first - 1; n >= 1; n--) {
+    const id = `${LAND}.${n}` as LevelId;
+    if (land.levels.some((l) => l.level === n) && fileBody(data, data.level(id)) !== null) return id;
+  }
+  throw new Error(`${LAND} sends no file on a level below ${first}`);
 }
 
 /** A file as the count holds it. */
