@@ -678,10 +678,10 @@ describe('the ends of a lane by the kind of its printed footprint', () => {
   const lane = item('hazard', { look: 'capsule.Hit', form: 'tell', t: 0.5, x: 0, y: 0, x2: 4, y2: 0, size: 0.5 });
   const marked = (mark: string): WorldItem => ({ ...lane, mark }) as WorldItem;
 
-  it('no word, `none`, `lane` and `stampede` are square; every other kind is the capsule, round at both ends', () => {
+  it('no word, `none`, `lane`, `stampede`, `clamp` and `fissure` are square; `boltLine` is the capsule, round at both ends', () => {
     expect(cardOf(lane)).toMatchObject({ kind: 'lane', square: true });
-    for (const mark of ['lane', 'stampede', 'none']) expect(cardOf(marked(mark))).toMatchObject({ square: true });
-    for (const mark of ['boltLine', 'fissure', 'clamp', 'cone', 'ring']) expect(cardOf(marked(mark))).toMatchObject({ square: false });
+    for (const mark of ['lane', 'stampede', 'none', 'clamp', 'fissure', 'a word nobody knows']) expect(cardOf(marked(mark)), mark).toMatchObject({ square: true });
+    expect(cardOf(marked('boltLine'))).toMatchObject({ square: false });
   });
 
   it('a round line is as wide as the disk and reaches half a disk past each end, and no corner of the square is painted', () => {

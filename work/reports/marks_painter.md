@@ -1,7 +1,40 @@
 # Report of marks_painter (Q6, the marks on the ground)
 
 Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/world/marks/`. Times in Mountain Time.
-Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes).
+Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes).
+
+## MARKS 8 (Dec 3, 2026, 8:22 to 8:29 AM MT): only a Bolt line is round; a Clamp box and a Fissure strip are rectangles, read from the data
+
+Branch `agent/world-marks`. One rule of paint.ts and one new test file over MARKS 7. WORLD 6 was cut with
+MARKS 7 (Q1's mail of 8:26 AM MT), so MARKS 8 rides in WORLD 7; the pick is ruled (the lead's mail of 8:25 AM MT).
+
+- A FAULT OF MY OWN PICK IN MARKS 7, found by the test the lead asked (mail of 8:22 AM MT). MARKS 7 painted
+  "round for every other kind". The data names each footprint's term and shape in the plan's word
+  (src/data/attack-cards.json, `terms` and each card's marks): `box` is the Clamp box (2 cards: Shell Snap,
+  Splitter; Elite Shell Snap, elite Splitter), `strip` the Fissure strip (5 cards: Erupt, Burrower; Double
+  Break, elite Burrower; Horn-Toss Fissure, Obsidian Scarab-Guard; Judgement Halberd-Cross, Judicator of the
+  Gate; W6 Crown in the Oak, The Horned Warden), `line` the Bolt line (27 marks of cards). The plan says the
+  first two are rectangles: game-plan/ENEMIES-behaviours.md l.319 "the fixed rectangle", l.467 "a fixed
+  rectangular footprint". MARKS 7 would have painted them as capsules once a rev writes the kinds `clamp` or
+  `fissure` on a hazard. On main none does (the list of MARKS 7 stands); UNKNOWN for the revs of t31.
+- THE RULE NOW (paint.ts, `shapesOf`, `squareEnded`, `ROUND_SHAPE`): the painter reads the data's terms. A
+  kind in the plan's words (`boltLine` reads "bolt line") is looked up in the terms; a lane is round where
+  the term's shape is `line`, square for every other kind, for no word, for `none`, and for a word the data
+  has no term of. PICK 14, reworded (the lines above; the lead's 7:55, 7:59 and 8:09 mails; my mail of 8:27).
+- THE TEST (tests/world/marks/footprints.test.ts, 3 tests): the data words exactly the six shapes the test
+  knows; every kind of Hazard.mark but `none` has one shape in the data (a new kind is red at tsc, by a
+  `satisfies Record<MarkKind, true>`); every card's footprint with ends (lane, box, strip, line) is painted
+  with the ends its shape has, the card, its set and its file named in the message. A new shape, a term no
+  kind names, or a rectangle painted round is red there.
+- NO PICTURE CHANGES: the proof of MARKS 7 stands (the swept pair is the word `boltLine`, still round; no
+  item of main carries a word). Not made again.
+
+MEASURED on this rev (the quick list, NOT the whole `npm test`): `npx tsc --noEmit` exit 0; the same five
+paths as MARKS 7: 7 files, 156 passed, 0 failed, 0 skipped (the marks' own 4 files: 135 passed); `npm run build` exit 0, 2,536 files, 67,977,097 bytes.
+
+NOT DONE: as MARKS 7. F's box footprint comes as the look `capsule` with the capsule that lies in it end to
+end (F's mail of 8:12 AM MT), and a square lane is `len + 2r` long, so a `clamp` or a `fissure` painted
+square gives back F's box: STATED by reading shapes.ts l.72 to l.76, not seen on a page (no card lays one).
 
 ## MARKS 7 (Dec 3, 2026, 8:00 to 8:22 AM MT): a swept shot's line is round at both ends; nothing of my folder throws the picture away
 
