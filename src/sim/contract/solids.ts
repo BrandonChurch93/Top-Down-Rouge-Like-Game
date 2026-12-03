@@ -9,7 +9,8 @@
 // body. Only its owner moves it, and a push is applied by its owner, so nobody else has to know.
 //
 // One reading runs through the file: every solid is a spine thickened by a radius. A circle's spine is a
-// point; a capsule's is the stretch of `half` each way from its centre along `angle`.
+// point; a capsule's runs from its centre less (hx, hy) to its centre plus (hx, hy). No function here works
+// an angle but solidCapsule, which is called once, when a solid is placed.
 import { cos, hypot, sin } from '../../core/math';
 import type { SimData } from './data';
 import type { Solid, SolidShape, Vec } from './types';
@@ -37,39 +38,41 @@ export function solidCircle(x: number, y: number, r: number): SolidShape {
  * PICK (l.321 gives a capsule by its length and its depth and does not say whether the round ends lie
  * inside the length): `length` is the whole length, the round ends included, so the spine's half-length is
  * (length - depth) / 2 and the radius depth / 2. To undo: change this one function.
+ * `angle` is the spine's direction in radians, atan2(y, x) on the state's ground.
  */
 export function solidCapsule(x: number, y: number, length: number, depth: number, angle: number): SolidShape {
   if (!(depth > 0) || !(length >= depth)) throw new Error(`A capsule of length ${length} and depth ${depth} is no capsule`);
-  return { kind: 'capsule', x, y, half: (length - depth) / 2, r: depth / 2, angle };
+  const half = (length - depth) / 2;
+  return { kind: 'capsule', x, y, hx: half * cos(angle), hy: half * sin(angle), r: depth / 2 };
 }
 
-/** The spine of a shape: its centre, the unit vector along it and its half-length (0 for a circle). */
-interface Spine {
-  x: number; y: number; ux: number; uy: number; half: number; r: number;
-}
-
-function spineOf(shape: SolidShape): Spine {
-  if (shape.kind === 'circle') return { x: shape.x, y: shape.y, ux: 1, uy: 0, half: 0, r: shape.r };
-  return { x: shape.x, y: shape.y, ux: cos(shape.angle), uy: sin(shape.angle), half: shape.half, r: shape.r };
-}
-
-/** The point of the spine nearest to (x, y). */
-function nearestOnSpine(s: Spine, x: number, y: number): Vec {
-  const along = (x - s.x) * s.ux + (y - s.y) * s.uy;
-  const t = along < -s.half ? -s.half : along > s.half ? s.half : along;
-  return { x: s.x + s.ux * t, y: s.y + s.uy * t };
-}
+/**
+ * A centre nearer to a spine than this, in L, is on it: what is left of its distance is the rounding's and
+ * points nowhere. A bound of the arithmetic, far under any size of the game; no setting.
+ */
+const ON_SPINE = 1e-9;
 
 /** The unit vector from the spine out to (x, y), and how far (x, y) is from the spine. */
-function outFrom(s: Spine, x: number, y: number): { nx: number; ny: number; d: number } {
-  const q = nearestOnSpine(s, x, y);
-  const dx = x - q.x;
-  const dy = y - q.y;
+function outFrom(shape: SolidShape, x: number, y: number): { nx: number; ny: number; d: number } {
+  let dx = x - shape.x;
+  let dy = y - shape.y;
+  if (shape.kind === 'capsule') {
+    const hh = shape.hx * shape.hx + shape.hy * shape.hy;
+    if (hh > 0) {
+      // The nearest point of the spine: the centre plus t times (hx, hy), t held between -1 and 1.
+      const along = (dx * shape.hx + dy * shape.hy) / hh;
+      const t = along < -1 ? -1 : along > 1 ? 1 : along;
+      dx -= shape.hx * t;
+      dy -= shape.hy * t;
+    }
+  }
   const d = hypot(dx, dy);
+  if (d > ON_SPINE) return { nx: dx / d, ny: dy / d, d };
   // A point on the spine itself has no way out of its own: it goes square to the spine, to the side
-  // (-uy, ux). A tie-break, the same on every machine; no body of the game starts there.
-  if (d === 0) return { nx: -s.uy, ny: s.ux, d: 0 };
-  return { nx: dx / d, ny: dy / d, d };
+  // (-hy, hx); from a circle's centre along +y. A tie-break, the same on every machine.
+  const half = shape.kind === 'capsule' ? hypot(shape.hx, shape.hy) : 0;
+  if (shape.kind === 'capsule' && half > 0) return { nx: (0 - shape.hy) / half, ny: shape.hx / half, d: 0 };
+  return { nx: 0, ny: 1, d: 0 };
 }
 
 /**
@@ -77,13 +80,12 @@ function outFrom(s: Spine, x: number, y: number): { nx: number; ny: number; d: n
  * edge, in L. Zero when they touch, under zero by the depth when they overlap. With `r` 0: a point.
  */
 export function solidGap(shape: SolidShape, x: number, y: number, r = 0): number {
-  const s = spineOf(shape);
-  return outFrom(s, x, y).d - s.r - r;
+  return outFrom(shape, x, y).d - shape.r - r;
 }
 
 /** The unit vector that points from the solid out to (x, y): the way a body there is pushed out. */
 export function solidNormal(shape: SolidShape, x: number, y: number): Vec {
-  const o = outFrom(spineOf(shape), x, y);
+  const o = outFrom(shape, x, y);
   return { x: o.nx, y: o.ny };
 }
 
@@ -93,11 +95,23 @@ export function solidNormal(shape: SolidShape, x: number, y: number): Vec {
  * shortest way.
  */
 export function pushOut(shape: SolidShape, x: number, y: number, r: number, clear = 0): Vec {
-  const s = spineOf(shape);
-  const o = outFrom(s, x, y);
-  const short = clear - (o.d - s.r - r);
+  const o = outFrom(shape, x, y);
+  const short = clear - (o.d - shape.r - r);
   if (!(short > 0)) return { x, y };
   return { x: x + o.nx * short, y: y + o.ny * short };
+}
+
+/**
+ * The push-out and the way out in one (B's frame of Dec 2, 2026, 10:06 PM MT): for a circle of radius `r` at
+ * (x, y) that touches the solid or lies in it, the place it is put back to and the unit vector out of the
+ * solid there; null when it is clear of it. The knight takes the part of his velocity along the edge from
+ * the vector (l.330), in the hit grace too.
+ */
+export function solidTouch(shape: SolidShape, x: number, y: number, r: number): { x: number; y: number; nx: number; ny: number } | null {
+  const o = outFrom(shape, x, y);
+  const short = 0 - (o.d - shape.r - r);
+  if (!(short >= 0)) return null;
+  return { x: x + o.nx * short, y: y + o.ny * short, nx: o.nx, ny: o.ny };
 }
 
 /**
@@ -108,9 +122,8 @@ export function pushOut(shape: SolidShape, x: number, y: number, r: number, clea
  * For a step no longer than the solid is thick; a longer move (a push, a charge) asks firstHit first.
  */
 export function slideStep(shape: SolidShape, x: number, y: number, r: number, dx: number, dy: number): Vec {
-  const s = spineOf(shape);
-  const o = outFrom(s, x + dx, y + dy);
-  const short = 0 - (o.d - s.r - r);
+  const o = outFrom(shape, x + dx, y + dy);
+  const short = 0 - (o.d - shape.r - r);
   // A clear end gives the step back bit for bit, so a body that meets nothing moves as it did without solids.
   if (!(short > 0)) return { x: dx, y: dy };
   return { x: dx + o.nx * short, y: dy + o.ny * short };
@@ -193,9 +206,11 @@ function enterBox(px: number, py: number, dx: number, dy: number, hx: number, hy
 
 /** The share of the path at which a circle of radius `r` first meets one solid; -1 when it does not. */
 function enterShape(shape: SolidShape, x0: number, y0: number, x1: number, y1: number, r: number): number {
-  const s = spineOf(shape);
-  const R = s.r + r;
-  if (outFrom(s, x0, y0).d < R) return 0;
+  const R = shape.r + r;
+  if (outFrom(shape, x0, y0).d < R) return 0;
+  const half = shape.kind === 'capsule' ? hypot(shape.hx, shape.hy) : 0;
+  if (shape.kind !== 'capsule' || !(half > 0)) return enterCircle(x0, y0, x1 - x0, y1 - y0, shape.x, shape.y, R);
+  const s = { x: shape.x, y: shape.y, ux: shape.hx / half, uy: shape.hy / half, half };
   // In the solid's own frame: the spine lies along the first axis, from -half to +half.
   const px = (x0 - s.x) * s.ux + (y0 - s.y) * s.uy;
   const py = (y0 - s.y) * s.ux - (x0 - s.x) * s.uy;
@@ -204,10 +219,8 @@ function enterShape(shape: SolidShape, x0: number, y0: number, x1: number, y1: n
   // The thickened spine is two round ends and the box between them; the first entry into any is the first
   // entry into the whole.
   let first = enterCircle(px, py, dx, dy, s.half, 0, R);
-  if (s.half > 0) {
-    for (const t of [enterCircle(px, py, dx, dy, -s.half, 0, R), enterBox(px, py, dx, dy, s.half, R)]) {
-      if (t >= 0 && (first < 0 || t < first)) first = t;
-    }
+  for (const t of [enterCircle(px, py, dx, dy, 0 - s.half, 0, R), enterBox(px, py, dx, dy, s.half, R)]) {
+    if (t >= 0 && (first < 0 || t < first)) first = t;
   }
   return first;
 }

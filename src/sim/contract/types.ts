@@ -596,14 +596,14 @@ export type SolidClass = 'small' | 'medium' | 'long';
 
 /**
  * Contract 2: the shape of a solid, in L, on the state's ground (y grows down the screen: README.md, "Which
- * way y grows"). A circle is a centre and a radius. A capsule is a spine of half-length `half` each way from
- * its centre along `angle` (radians, atan2(y, x) of the spine's direction), thickened by `r` all round: its
- * whole length is 2 x half + 2 x r and its depth 2 x r. Make one with solidCircle and solidCapsule of
- * solids.ts.
+ * way y grows"). A circle is a centre and a radius. A capsule is a spine thickened by `r` all round: the
+ * spine runs from the centre less (hx, hy) to the centre plus (hx, hy), so no reader works an angle (B's
+ * frame of Dec 2, 2026, 10:06 PM MT). Its whole length is twice the length of (hx, hy) plus 2 x r, its
+ * depth 2 x r. Make one with solidCircle and solidCapsule of solids.ts.
  */
 export type SolidShape =
   | { kind: 'circle'; x: number; y: number; r: number }
-  | { kind: 'capsule'; x: number; y: number; half: number; r: number; angle: number };
+  | { kind: 'capsule'; x: number; y: number; hx: number; hy: number; r: number };
 
 /**
  * Contract 2: one solid prop of the level (BALANCE-feel.md l.316 to l.332). It stops ground bodies only: the

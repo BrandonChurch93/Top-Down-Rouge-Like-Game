@@ -14,7 +14,7 @@ import type { SimData } from './data';
 import type { SimEventBody } from './events';
 import type { InputEvent } from './inputs';
 import type { PlanDraw, RuleStream } from './streams';
-import type { CheckpointWhy, ChestSource, DamageClass, DataId, EndRoute, Enemy, EnemyForm, GroundChest, Json, State, Vec } from './types';
+import type { CheckpointWhy, ChestSource, DamageClass, DataId, EndRoute, Enemy, EnemyForm, GroundChest, Json, Solid, State, Vec } from './types';
 
 /** What every function of a module is given beside the state. */
 export interface Ctx {
@@ -209,6 +209,20 @@ export interface FieldModule {
    * step with the view. To undo: the field calls it elsewhere; the contract holds no other line on it.
    */
   solidsWindow?(state: State, ctx: Ctx): void;
+  /**
+   * Contract 2 (B's frame of Dec 2, 2026, 10:06 PM MT), for a reader who needs more than the window: every
+   * solid of the level whose shape comes within `reach` L of `pos`, in id order, outside the window too.
+   * Pure: it reads the level's seed and the place, writes nothing and draws nothing. For a body that stands
+   * farther out than the window reaches (an elite on its way back), a rider's look ahead.
+   */
+  solidsNear?(state: State, ctx: Ctx, pos: Vec, reach: number): Solid[];
+  /**
+   * Contract 2 (B's frame), for whoever puts a thing on the ground (a chest's drop, an event's place, a
+   * spawn, the field's own breakables and pickups): the place nearest to `pos` where a circle of `radius`
+   * lies clear of every solid by the field's pad; `pos` itself (a new point, equal) when it is clear. Pure.
+   * The pad is the field's (the plan's l.324 names none).
+   */
+  freePlace?(state: State, ctx: Ctx, pos: Vec, radius: number): Vec;
 }
 
 /** S3, src/sim/weapons/: timers, aim, hit shapes, hits, statuses, the stat order, evolved forms, fusions, mutation. */

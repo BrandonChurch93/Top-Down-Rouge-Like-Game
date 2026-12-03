@@ -7,7 +7,7 @@ import { cos, hypot, sin, PI } from '../../../src/core/math';
 import { planTable, settingNumber } from '../../../src/data/index';
 import {
   firstHit, makeFixture, moveRound, nearestSolid, placeFree, pushOut, slideStep, solidCapsule, solidCircle, solidGap, solidNormal,
-  solidsReach, stepSeconds, SOLIDS_REACH_SETTING,
+  solidTouch, solidsReach, stepSeconds, SOLIDS_REACH_SETTING,
 } from '../../../src/sim/contract/index';
 import type { Solid, SolidShape } from '../../../src/sim/contract/index';
 
@@ -47,9 +47,14 @@ const dot = (ax: number, ay: number, bx: number, by: number): number => ax * bx 
 describe('contract 2, the solids: the two shapes', () => {
   it('the capsule of the plan: its whole length holds its round ends, its radius is half its depth', () => {
     const c = solidCapsule(AT.x, AT.y, LONG.length, LONG.depth, TURNED);
-    expect(c).toEqual({ kind: 'capsule', x: AT.x, y: AT.y, half: (LONG.length - LONG.depth) / 2, r: LONG.depth / 2, angle: TURNED });
+    const half = (LONG.length - LONG.depth) / 2;
+    expect(c).toEqual({ kind: 'capsule', x: AT.x, y: AT.y, hx: half * cos(TURNED), hy: half * sin(TURNED), r: LONG.depth / 2 });
     if (c.kind !== 'capsule') throw new Error('no capsule');
-    expect(2 * c.half + 2 * c.r).toBeCloseTo(LONG.length, NEAR);
+    expect(2 * hypot(c.hx, c.hy) + 2 * c.r).toBeCloseTo(LONG.length, NEAR);
+    // A capsule as long as it is deep is a circle: its spine is a point.
+    const round = solidCapsule(AT.x, AT.y, LONG.depth, LONG.depth, TURNED);
+    expect(solidGap(round, AT.x + GAP, AT.y, BODY)).toBe(solidGap(solidCircle(AT.x, AT.y, LONG.depth / 2), AT.x + GAP, AT.y, BODY));
+    expect(firstHit([{ id: 1, class: 'long', shape: round }], AT.x - GAP, AT.y, AT.x, AT.y)?.t).toBeCloseTo((GAP - LONG.depth / 2) / GAP, NEAR);
     expect(() => solidCapsule(0, 0, LONG.depth / 2, LONG.depth, 0)).toThrow();
     expect(() => solidCapsule(0, 0, LONG.length, 0, 0)).toThrow();
   });
@@ -124,14 +129,30 @@ describe('contract 2, the solids: the push-out', () => {
     }
   });
 
+  it('the touch: null when clear; else the place put back to and the way out there, as the push-out and the normal give them', () => {
+    for (const shape of shapes) {
+      expect(solidTouch(shape, AT.x + LONG.length + BODY, AT.y + LONG.length + BODY, BODY)).toBeNull();
+      for (const turn of [0, TURNED, PI / 2, PI + TURNED]) {
+        const x = AT.x + (SMALL / 2) * cos(turn);
+        const y = AT.y + (SMALL / 2) * sin(turn);
+        const touch = solidTouch(shape, x, y, BODY);
+        const out = pushOut(shape, x, y, BODY);
+        const n = solidNormal(shape, x, y);
+        expect(touch).toEqual({ x: out.x, y: out.y, nx: n.x, ny: n.y });
+        // The part of a velocity along the edge: what is left when the part along the way out is taken off.
+        const along = { x: STEP - dot(STEP, STEP, touch!.nx, touch!.ny) * touch!.nx, y: STEP - dot(STEP, STEP, touch!.nx, touch!.ny) * touch!.ny };
+        expect(dot(along.x, along.y, touch!.nx, touch!.ny)).toBeCloseTo(0, NEAR);
+      }
+    }
+  });
+
   it('a centre on the spine itself goes out square to the spine, the same way every time', () => {
     for (const shape of shapes) {
       const a = pushOut(shape, AT.x, AT.y, BODY);
       const b = pushOut(shape, AT.x, AT.y, BODY);
       expect(a).toEqual(b);
       expect(solidGap(shape, a.x, a.y, BODY)).toBeCloseTo(0, NEAR);
-      const angle = shape.kind === 'capsule' ? shape.angle : 0;
-      expect(dot(a.x - AT.x, a.y - AT.y, cos(angle), sin(angle))).toBeCloseTo(0, NEAR);
+      if (shape.kind === 'capsule') expect(dot(a.x - AT.x, a.y - AT.y, shape.hx, shape.hy)).toBeCloseTo(0, NEAR);
     }
   });
 });

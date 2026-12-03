@@ -30,7 +30,7 @@ A module imports only `src/sim/contract/index` (types with `import type`), `src/
 | `ctx.ts` | `SimCtx`, the one implementation of `Ctx` (the loop and the fixtures use the same) |
 | `stubs.ts` | A stub of every module and `stubModules()` |
 | `fixture.ts` | `makeFixture(options)`, `firstRideStart()`, `viewOf(aspect, data, hudTopShare = 0)` |
-| `solids.ts` | Contract 2: the one shared helper of the solid props: `solidGap`, `solidNormal`, `pushOut`, `slideStep`, `moveRound`, `placeFree`, `nearestSolid`, `firstHit`; `solidCircle`, `solidCapsule`; `solidsReach` |
+| `solids.ts` | Contract 2: the one shared helper of the solid props: `solidGap`, `solidNormal`, `pushOut`, `solidTouch`, `slideStep`, `moveRound`, `placeFree`, `nearestSolid`, `firstHit`; `solidCircle`, `solidCapsule`; `solidsReach` |
 | `ground.ts` | Contract 2: which way y grows: `planPoint`, `CLOCKWISE`, `leftOf`, `rightOf` |
 
 ## What a module is
@@ -247,9 +247,9 @@ Additive, as revision 1 was: each new field is optional and each new call is an 
 
 | # | What | Where |
 |---|---|---|
-| a | `Solid { id, class, shape }`, `SolidClass` (`small`, `medium`, `long`), `SolidShape` (a circle `x, y, r`; a capsule `x, y, half, r, angle`); `State.field.solids?: Solid[]`; `solidsOf(state)`, the one reader | `types.ts`, `state.ts` |
+| a | `Solid { id, class, shape }`, `SolidClass` (`small`, `medium`, `long`), `SolidShape` (a circle `x, y, r`; a capsule `x, y, hx, hy, r`); `State.field.solids?: Solid[]`; `solidsOf(state)`, the one reader | `types.ts`, `state.ts` |
 | b | The one shared helper, pure functions over that list | `solids.ts` |
-| c | `FieldModule.solidsWindow?(state, ctx)`; `solidsReach(data)`; the hash, rule 8 | `modules.ts`, `solids.ts`, `hash.ts`, `src/sim/loop/sim.ts` |
+| c | `FieldModule.solidsWindow?(state, ctx)`, `solidsNear?(state, ctx, pos, reach)`, `freePlace?(state, ctx, pos, radius)`; `solidsReach(data)`; the hash, rule 8 | `modules.ts`, `solids.ts`, `hash.ts`, `src/sim/loop/sim.ts` |
 | d | Which way y grows: `planPoint(x, y)`, `CLOCKWISE`, `leftOf(facing)`, `rightOf(facing)` | `ground.ts` |
 | e | `EnemyHit.smite?: boolean` and with it the event `enemyHit.smite?` | `modules.ts`, `events.ts` |
 | f | `SharedStatus.burning?`, `Departure.burning?` (filled by `noteDeparture`), the event `enemyKilled.burning?` | `types.ts`, `state.ts`, `events.ts` |
@@ -261,9 +261,9 @@ Additive, as revision 1 was: each new field is optional and each new call is an 
 
 **Who is stopped (l.326).** Ground bodies only: the knight, ground enemies and bosses. Never a shot, a danger mark, a weapon of the player or a flier. Solids stay where they are when a ring forms. The record holds no flag for this: every interior prop has the same three (`blocks_ground_bodies`, not fliers, not shots and marks), so the rule is this paragraph. A body's owner knows its fliers and asks nothing for them; a push is applied by the body's owner (`SharedStatus.push`), so the owner clips it.
 
-**The capsule.** `{ kind: 'capsule', x, y, half, r, angle }`: a spine of `half` each way from the centre along `angle` (radians, `atan2(y, x)` of the spine's direction), thickened by `r` all round. Its whole length is `2 x half + 2 x r`, its depth `2 x r`. PICK (`BALANCE-feel.md` l.321, "`2.60 L` long x `1.00 L` deep", does not say whether the round ends lie inside the length): `solidCapsule(x, y, length, depth, angle)` takes the length as the whole length, the round ends included. To undo: that one function.
+**The capsule.** `{ kind: 'capsule', x, y, hx, hy, r }`: a spine from the centre less `(hx, hy)` to the centre plus `(hx, hy)`, thickened by `r` all round, so no reader works an angle (B's frame). Its whole length is twice the length of `(hx, hy)` plus `2 x r`, its depth `2 x r`. PICK (`BALANCE-feel.md` l.321, "`2.60 L` long x `1.00 L` deep", does not say whether the round ends lie inside the length): `solidCapsule(x, y, length, depth, angle)` takes the length as the whole length, the round ends included. To undo: that one function.
 
-**The list is a window.** The Open Field has no edge, so the solids of a level are a pure function of the level's seed and the place, and `state.field.solids` holds only those near the view: every solid any part of which lies in the rectangle shown (`state.view` `x, y, w, h`) grown on each side by `solidsReach(data)`, in id order. PICK: the reach is `despawn_far_margin_L` (`BALANCE-feel.md` l.400): an ordinary body that far past the edge leaves, and a spawn of `spawn_ring_margin_L` past the edge is inside it. What stands outside the window is not known to a reader: an elite that waits farther out walks as if the ground were clear there. No list grows without end, and a replay holds: the same place gives the same solids on every tick, the field draws from no kept stream for them and reads no clock.
+**The list is a window.** The Open Field has no edge, so the solids of a level are a pure function of the level's seed and the place, and `state.field.solids` holds only those near the view: at the least every solid any part of which lies in the rectangle shown (`state.view` `x, y, w, h`) grown on each side by `solidsReach(data)`, in id order; the field may list more (B lists the cells within one cell's side of the rectangle). PICK: the reach is `despawn_far_margin_L` (`BALANCE-feel.md` l.400): an ordinary body that far past the edge leaves, and a spawn of `spawn_ring_margin_L` past the edge is inside it. What stands outside the window is not in the list: a reader that must know asks `field.solidsNear?.(state, ctx, pos, reach)`, which gives every solid within `reach` of a place, outside the window too (an elite on its way back from far out, a rider's look ahead). Whoever puts a thing on the ground asks `field.freePlace?.(state, ctx, pos, radius)`: the nearest place clear of every solid by the field's pad. No list grows without end, and a replay holds: the same place gives the same solids on every tick, the field draws from no kept stream for them and reads no clock.
 
 **The id.** The solid's own for the whole level: the same solid has the same id every time it comes into the window, and no two solids of a level share one. It is the field's, a function of the place (of the cell, if the field places by cells), never `takeId`.
 
@@ -276,6 +276,7 @@ Additive, as revision 1 was: each new field is optional and each new call is an 
 | `solidGap(shape, x, y, r = 0)` | the distance from a circle to a solid: edge to edge, 0 touching, under 0 by the depth of an overlap | everyone |
 | `solidNormal(shape, x, y)` | the unit vector out of the solid at a place | the enemies' way round, separation |
 | `pushOut(shape, x, y, r, clear = 0)` | the nearest place where the circle is clear of the solid by `clear`; the place itself when it is | separation, a spawn nudged off a solid, a body found inside one |
+| `solidTouch(shape, x, y, r)` | for a circle that touches the solid or lies in it: the place it is put back to and the way out there; null when clear | the knight, who takes the part of his velocity along the edge from it (l.330), in the hit grace too; the Breaker's stun |
 | `slideStep(shape, x, y, r, dx, dy)` | the tangent slide past one solid (l.330): the step really taken; the part into the solid is taken off, the whole part along its edge is kept; a clear end gives the step back bit for bit | the knight, ground enemies |
 | `moveRound(solids, x, y, r, dx, dy)` | the place after a whole step slid past every solid, in the list's order | the knight's `move`, the enemies' `move`, the boss's `move` |
 | `placeFree(solids, x, y, r, clear = 0)` | is this place free for a circle of radius `r` | spawns, a chest's or a pickup's place, the boss's entry, the riders |
@@ -284,7 +285,7 @@ Additive, as revision 1 was: each new field is optional and each new call is an 
 
 `slideStep` and `moveRound` test the step's end, so they are for a step no longer than a solid is thick; a longer move asks `firstHit` first. `moveRound` makes one pass: by `prop_min_gap_L` no body of the game reaches two solids at once. A centre that lies on a spine itself is pushed out square to the spine, always to the same side: a tie-break, the same on every machine.
 
-**The placement's shape (the field's; offered to B, not built here).** Cells of a square grid; a cell's solid, its class, its place inside the cell and a Long solid's angle come from a stream made from the level's seed and the cell's two whole numbers (a stream of its own for each cell, never a kept stream), so a cell asked twice gives the same solid; the id is made from the cell's two numbers; the window is the cells that the reach touches. The plan gives the density (`prop_density_per_100L2`), the least gap (`prop_min_gap_L`) and the clear start (`prop_start_clear_L`); it does not give the cell's side, the shares of the three classes or a Long solid's angles: those are B's picks, to the lead with the lines read.
+**The placement's shape (the field's; agreed with B on his frame of Dec 2, 2026, 10:06 PM MT; not built here).** A pure function of `state.meta.seed` and the place, no stream drawn (`hashUnit` of `src/core/rng.ts` over the seed, a name and the cell's two whole numbers). The field is cut in square cells of `100 / prop_density_per_100L2` L^2 with the start at a cell's middle; each cell but the start's holds one solid, its centre inside the cell's middle part, which is the cell less (`prop_min_gap_L / 2` + the Long solid's half length) on each side: so the gap of l.324 holds between any two by construction, and the clear start of l.325 by the empty cell. The id is made of the cell's two numbers. What the plan does not give (the shares of the three classes, a Long solid's angles, the pad of `freePlace`) is B's pick, to the lead with the lines read.
 
 ### Which way y grows (`ground.ts`)
 
@@ -308,11 +309,12 @@ Not on the contract. With Reduce motion the zoom's step at a ring is the rules' 
 
 | Owner | His |
 |---|---|
-| B, field | `solidsWindow` and the placement; `state.field.solids`; a chest, a pickup and a breakable prop placed on free ground (`placeFree`) |
-| B, rider | the knight's step through `moveRound` (l.330); Reduce motion's step of the zoom |
+| B, field | `solidsWindow`, `solidsNear`, `freePlace` and the placement; `state.field.solids`; his own breakables and pickups through `freePlace` |
+| B, rider | the knight's step through `moveRound`, or `solidTouch` and his own velocity (l.330); Reduce motion's step of the zoom |
 | C, weapons | `EnemyHit.smite`; `SharedStatus.burning`; `LEFT` by `CLOCKWISE`; a weapon's push is clipped by the body's owner, not by the weapon |
 | D, enemies | ground bodies through `moveRound` and the two feelers with `firstHit` (l.331); separation and an applied push kept out of a solid; a spawn on free ground; fliers ask nothing; `smite` copied to `enemyHit`, `burning` to `enemyKilled` |
-| D, director | a spawn place that is free (`placeFree`), or the enemies nudge it (`pushOut`): one of the two, the lead's word |
+| D, enemies and director | a ground body's spawn place through `field.freePlace?.()` in `enemies.spawn`, the one place every spawn passes (PICK 9) |
+| E, chests | a chest's drop through `field.freePlace?.()` |
 | J, boss | the boss's body through `moveRound`; the way out's path with `firstHit` (l.326: an attack's only safe gap never hides behind a solid); a Breaker's charge that meets a solid; `smite` and `burning` on its own events |
 | F, scene | draws `solidsOf(state)` by id and class; the Smite number; the Fire death |
 | H, riders | steer round solids with `nearestSolid` and `firstHit` |
@@ -327,4 +329,7 @@ Not on the contract. With Reduce motion the zoom's step at a ring is the rules' 
 6. `left` and `right` of a facing are the body's own hands as the player sees it from above, not the sides of the screen (`ground.ts`; `BALANCE-weapons.md` l.121).
 7. A Smite hit is one on which Smite acted (`modules.ts`, `EnemyHit.smite`; `BALANCE-build.md` l.89).
 8. `burning` reaches the record through one shared status key that the weapons keep (`types.ts`, `SharedStatus.burning`), and is written only when true.
+9. A spawn is put on free ground in `enemies.spawn`, not by each caller: the director and the boss both spawn through it (this page; no line of code holds it yet).
+
+Owed by the data (`src/data/` is not the contract's): no word says which ground a level has (`BALANCE-feel.md` l.303 to l.306 name the levels of the Open Field, the Walled Courtyard and the Bridge); the feelers' `1.2 L` (l.331) is in no setting and no view; the Long solid's two sizes (l.321) are in the plan's table alone until DV11 (`prop_long_length_L`, `prop_long_depth_L`).
 
