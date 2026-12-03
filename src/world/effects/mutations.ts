@@ -291,7 +291,7 @@ export const WINGS = {
  * two cuts back to back: each a crescent whose chord lies on the box's long middle line, one bulging to each
  * side, the two mirrored so that both sweep outward and both flares meet on the far end; a feather of light
  * a side. The chord begins at the knight's flank (`riderBodyL` out from his place along the box: "out from
- * the flank", mutation.ts l.430; the rules' box begins in his middle, where a feather would lie on him) and
+ * the flank", mutation.ts l.428; the rules' box begins in his middle, where a feather would lie on him) and
  * ends on the box's far end. The chord and the arc give the radius; with the plan's numbers the feather lies
  * inside the box (tests/world/effects/flashes.test.ts holds it).
  */

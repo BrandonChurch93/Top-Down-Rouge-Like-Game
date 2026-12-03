@@ -39,8 +39,9 @@ const APART = 0.6180339887;
 export const STATUS = {
   /**
    * The ring of a slowed body: its painted rim lies at `line` of the body's radius (the scene's stand-in
-   * lays its ring at 1.15; a painted body stands wider than its circle), frost's pale blue (approved CO3:
-   * "icy white with pale cyan"), laid once as paint and once as light, and one slow turn in `beatsATurn` of
+   * lays its ring at 1.15; a painted body stands wider than its circle), frost's pale blue (the Frost dye of approved
+   * CO3-3, game-plan/GAME-PLAN-catalogue.md l.65: "Ice-white plate shaded and edged in glacier cyan"),
+   * laid once as paint and once as light, and one slow turn in `beatsATurn` of
    * the mark's beat, against the clock: a thing that drags.
    */
   slowed: { line: 1.3, tint: 0x99e6ff, body: 0.7, glow: 0.6, beatsATurn: 6 },
