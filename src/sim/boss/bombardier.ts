@@ -333,15 +333,16 @@ export function bombardier(frame: Frame, signs: readonly Signature<BombardierSea
    * Where its helpers come in.
    * PICK (l.362 "called at the start of each loop in through the ring wall" names no place on the wall;
    * l.107 "through the ring wall or on an entry mark"): as many places as its cap, evenly round the ring
-   * wall, the first on the bearing from the rider to the Bombardier (behind it as he sees it). The frame
-   * moves a place the rider stands too near (l.107, boss_helper_clearance_L).
+   * wall, set so that none is on the bearing from the rider to the Bombardier (none comes in through its
+   * own back, where it stands by the wall): the first half a share round from that bearing. The frame moves
+   * a place the rider stands too near (l.107, boss_helper_clearance_L).
    */
   function entryMarks(state: State, fight: BossFight, body: Enemy, kit: BombardierKit): Vec[] {
     const ring = fight.ring!;
-    const first = angleTo(state.rider.pos, body.pos, bombardierOwn(fight).aim);
+    const back = angleTo(state.rider.pos, body.pos, bombardierOwn(fight).aim);
     const marks: Vec[] = [];
     for (let k = 0; k < kit.helperCap; k++) {
-      const u = unitOf(first + (TAU * k) / kit.helperCap);
+      const u = unitOf(back + (TAU * (k + 1 / 2)) / kit.helperCap);
       marks.push({ x: ring.x + u.x * ring.r + 0, y: ring.y + u.y * ring.r + 0 });
     }
     return marks;
@@ -461,16 +462,17 @@ export function bombardier(frame: Frame, signs: readonly Signature<BombardierSea
    * PICK (l.362 "die", against l.110 "fade ... not a kill"): a helper caught dies as a body dies
    * (enemies.kill, with no weapon): what a death with no weapon counts for is the enemies' reading.
    * PICK (l.407 "Any of its other kegs or ground kegs inside the ring go off with it" names no measure of
-   * inside): a keg is inside when the middle of its ring is; it bursts on the same tick.
+   * inside): a keg is inside when the middle of its ring is; it bursts on the same tick, and a keg the barrel
+   * set off sets off no other (`setOff`).
    */
-  function light(state: State, ctx: Ctx, fight: BossFight, body: Enemy, b: Fuse): void {
+  function light(state: State, ctx: Ctx, fight: BossFight, body: Enemy, b: Fuse, setOff = false): void {
     const own = bombardierOwn(fight);
     const seams = seamsFor(state);
     const tick = state.clock.tick;
     b.lit = true;
     const hazard = state.hazards.find((h) => h.id === b.id);
     if (hazard && hazard.phase === 'tell') hazard.phase = 'live';
-    if (b.attack === 'barrel') {
+    if (b.attack === 'barrel' && !setOff) {
       for (const o of [...own.blasts]) {
         if (o.lit || dist(o, b) > b.r) continue;
         const span = o.endAt - o.liveAt;
@@ -481,7 +483,7 @@ export function bombardier(frame: Frame, signs: readonly Signature<BombardierSea
           waits.liveAt = o.liveAt;
           waits.endAt = o.endAt;
         }
-        light(state, ctx, fight, body, o);
+        light(state, ctx, fight, body, o, true);
       }
     }
     for (const e of [...state.enemies]) {
