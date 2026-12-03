@@ -290,17 +290,29 @@ export const NEUTRAL = { outer: rgb(settingWord('neutral_cue_outer_rgb')), inner
 export const CUE = { arcs: 3, arcDeg: 70, firstDeg: 8, widthInDarks: 3 } as const;
 
 // PICK 17 (research/round6/tools/mark_paint.py l.358 to l.364, fixture FX9-3, "Sand Ridges open corner
-// bracket", the plate's footprint of l.90 and l.505: each of the four corner pieces runs along the long side
-// from 0.43 to the corner at 0.75, is 0.138 thick against a half thickness of 0.225, and runs across the end
-// from 0.225 to 0.066; game-plan/LEAD-RULINGS.md l.219, LR162: "FX9-3 keeps open corner brackets for Sand
-// Ridges only ... Use neutral paired edges on floor segments ... neutral cues never paint a central wash"):
-// the bracket of a thing that will stand solid, as shares of its own footprint, so that a footprint of any
-// size wears the same bracket. `along`: an arm's length on a long side, of half the footprint's length;
-// `across`: an arm's length on an end, of half its thickness; `mostOfRoom`: the most a line is wide, of the
-// footprint's lesser half measure (the line is the cue's own, CUE.widthInDarks, where that is narrower).
+// bracket", the plate's footprint of l.90 and l.505: each corner piece runs along the long side from 0.43 to
+// the corner at 0.75 and is 0.138 thick against a half thickness of 0.225; game-plan/LEAD-RULINGS.md l.219,
+// LR162: "FX9-3 keeps open corner brackets for Sand Ridges only ... neutral cues never paint a central
+// wash"): the bracket of a thing that will stand solid, as shares of its own footprint, so that a footprint
+// of any size wears the same bracket. `along`: an arm's length on a long side, of half the footprint's
+// length; `mostOfRoom`: the most a line is wide, of the footprint's lesser half measure (the line is the
+// cue's own, CUE.widthInDarks, where that is narrower).
+// PICK 18 (the lead's ruling of Dec 3, 2026, 11:34 AM MT: "At the ridge's own size the four pieces read as
+// dashes: offer a form that reads as a bracket at 1.50 L by 0.45 L, your pick"): the back of each bracket is
+// the WHOLE end, so the ridge wears two square brackets open toward each other and not the fixture's four
+// corner pieces (l.519 counts four): at 0.45 L an end broken in its middle leaves two stubs shorter than
+// the line is wide, which read as the ends of two dashes. Still broken and never closed: the long middle
+// between the two brackets is bare (LR290 (2)). To undo: `across` back, an arm on each end from its corner.
 // These are shares of the plate's paint and no number of the game: the footprint is the rules'.
-// To undo: the case `solid` of paint.ts (warning, solidMark) and this line.
-export const BRACKET = { along: (0.75 - 0.43) / 0.75, across: (0.225 - 0.066) / 0.225, mostOfRoom: 0.138 / 0.225 } as const;
+// To undo the look: the case `solid` of paint.ts (warning, brokenMark) and this line.
+export const BRACKET = { along: (0.75 - 0.43) / 0.75, mostOfRoom: 0.138 / 0.225 } as const;
+
+// PICK 19 (game-plan/ENEMIES-behaviours.md l.562, "neutral broken tan bracket", names no colour, and no
+// table of src/data carries a tan; research/round6/tools/mark_paint.py l.69, the palette `neutral` of the
+// fixtures the bracket was drawn with: graphite `#30343C`, off-white `#DEDFDD` and, as its third and fourth,
+// `#796A53`): the tan of a solid's bracket. The lead's ruling of Dec 3, 2026, 11:34 AM MT: "the pieces tan,
+// the edge as your other marks carry it". To undo: this line.
+export const SOLID = { tan: 0x796a53 } as const;
 
 // The gold cue of an elite going off at a boss's warning (the row `ring`, the look `going`; kit/REQUESTS.md
 // R36). The plan words it and draws it nowhere: game-plan/ENEMIES-elites.md l.19 "withdraws cleanly off the

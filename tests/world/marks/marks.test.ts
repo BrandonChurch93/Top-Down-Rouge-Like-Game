@@ -7,7 +7,7 @@ import { MARK_ROWS, cardOf, dangerPalette, fill, guarded, installMarks, painterF
 import { casesOf } from '../../../src/scenes/level/table';
 import type { ItemKind } from '../../../src/scenes/level/kinds';
 import { ACCENT_TICKS, COMING, GLOW_STEPS, GOING, NEUTRAL, coneShare, diskShare, edgeLook, eliteRadiusL, flashes, paintLook, spawnMarginL } from '../../../src/world/marks/numbers';
-import { COMING_LOOK, ENTRY_LOOK, GOING_LOOK, SOLID_LOOK, arena, coming, going, hazard, strikesNow, warning } from '../../../src/world/marks/paint';
+import { COMING_LOOK, ENTRY_LOOK, GOING_LOOK, NEUTRAL_LOOK, SOLID_LOOK, arena, coming, going, hazard, strikesNow, warning } from '../../../src/world/marks/paint';
 import { ELITE_CLASS, drawnLengthL, eliteRim } from '../../../src/world/bodies/plan';
 import type { WorldItem, WorldPainter, WorldSink } from '../../../src/contracts/world';
 import { health, number } from '../../../src/world/marks/field';
@@ -626,8 +626,8 @@ describe('every look the scene can lay on a mark has a case and draws', () => {
       expect(cases.length).toBeGreaterThan(0);
       const caught = painterFaults().length;
       for (const [l, form] of cases) {
-        // A solid's mark says its geometry in `shape` (the scene's model.ts): asked here as the ridge's, a lane.
-        const it0 = item(kind, { ...geometry, look: l, form, ...(l === SOLID_LOOK ? { shape: 'capsule' } : {}) });
+        // A solid's mark and a neutral's say their geometry in `shape` (the scene's model.ts): asked here as the ridge's, a lane.
+        const it0 = item(kind, { ...geometry, look: l, form, ...(l === SOLID_LOOK || l === NEUTRAL_LOOK ? { shape: 'capsule' } : {}) });
         const rec = recorder(1 / 32);
         expect(() => painter(it0, rec.sink), `${kind} look "${l}" form "${form}"`).not.toThrow();
         expect(rec.parts.length, `${kind} look "${l}" form "${form}" lays something`).toBeGreaterThan(0);
