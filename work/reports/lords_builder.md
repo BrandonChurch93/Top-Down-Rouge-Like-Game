@@ -3,6 +3,96 @@
 Newest on top. Times in Mountain Time. MEASURED means I ran it and read the output; STATED means a line of
 the plan or of a mail; UNKNOWN means neither.
 
+## LAND RULE Sand Ridges 1 (LA4), branch agent/landrule-ridges, Dec 3, 2026, 10:42 AM MT
+
+NOT MAILED AS A REV YET: the lead's word of 10:18 and 10:35 AM MT is that Sand Ridges is built on CONTRACT 3B
+(Hazard.effect 'solid') and waits for it on main (t33). This is the rule whole on today's contract, pushed
+for the 30-minute rule; the one line that waits for 3B is named under NOT DONE.
+
+THE BASE: agent/landrule-shards 1749d05e (which holds agent/lords 77fbac7f and this file's older sections),
+with D's ENEMIES 13 3e8108ab and ENEMIES 14 d14b3d24 merged in (merges, no rebase). No file of D's is touched.
+
+FILES, three and this one:
+- src/sim/enemies/ridges.ts (over D's stub; the export `ridges: LandRule` is kept). Exports RIDGE_RULE, RIDGE,
+  RIDGE_CARRIERS, carriesRidges, ridgeMeasures, ridgeAt, ridgeSolid, clearOfSolids, ridges.
+- tests/sim/enemies/sand-ridges.test.ts (new, 39 tests).
+- tests/sim/enemies/ridges.m9.ts (D's stub filled: one row, a Jackal Raider's Cut-in in the real module; the
+  card names no danger mark, so the row is one of the cards that lay none).
+
+WHAT IT DOES (game-plan/ENEMIES-behaviours.md l.559 to l.568):
+- `ended` (the frame's call when a carrier's rush or shove is over, blocked or not): for a Jackal Raider, a
+  Sandstone Golem or a Dune Scorpion, regular or elite, the ridge's place is worked out (near face one body
+  radius and the card's step ahead of the stopped feet; for the Golem the card's other step ahead of the
+  cone's tip; across the bearing), its ground is tested, and one hazard is laid through the frame's layRule
+  under `LandRule.SandRidgesCap`: class neutral, raw 0, effect 'none', in its tell for the card's tell time,
+  then to its end the card's solid time later; own.stays true (it outlives its source).
+- `tick`, on the tick the tell ends: no rider and no ground body on the footprint, and the rider's way out
+  asked once with the ridge read as in its tell; then the field raises a barrier of the very footprint until
+  the hazard's end (stopsShots true). Else the harmless crumble: the hazard spent, its site's rest spent
+  with it, nothing delayed or moved. A ridge another hand spent early has its barrier lowered.
+
+THE MANAGER'S CONDITIONS (BUILD-30, point 2), each with its test and its red control (the faults below):
+- (a) no collision in the tell: "the manager's conditions on one ridge" (the field's solids hold nothing of
+  it on any tick of the tell: a feeler through it, a body's circle on it); control: "no tell (live at the lay)".
+- (b) a wall and only a wall, in the knight's hit safety too: the same test (the knight, his build, his
+  charges and his options are the same text on every tick; the hazard keeps raw 0 and its effect; the
+  knight's safetyUntil is set past the ridge's end); controls: "the knight is touched at the raise", "the
+  ridge hurts while it stands", "no crest while the knight is safe from hits", "no effect 'none' on the hazard".
+- (c) the previews read it as solid terrain: the crest is a barrier of the field, in solidsOf, the list every
+  preview reads (same test); and in the module "a new attack reads the standing crest as solid terrain": a
+  Charger begins no Ram through it and begins once it is gone; control: "rule off: no crest at the tell's end".
+- (d) collision gone at expiry: the same test and "with the field's own barriers" (gone in the clean-up of
+  its last tick, the solid's time in ticks exactly); control: "the crest stands a tick longer".
+- (e) is the contract's owner's. (f) the picture is not mine: the hazard carries class neutral and no mark.
+
+PICKS, 4, all in src/sim/enemies/ridges.ts, each with its plan line and its undo:
+1. The ridge is a capsule 1.50 L from tip to tip, round ends inside the length, 0.45 L deep (l.562 names a
+   bracket and no ends; the contract's solid is a circle or a capsule).
+2. The two way-out widths of a tip are read all round its round end, not along the ridge's line alone (l.561
+   names the widths and no direction). What follows, MEASURED: at the card's measures every solid on the ridge
+   or on the step before it lies within the width of both tips, so the tips' test refuses those grounds before
+   the two tests made for them; those two (clearOfSolids: the feeler, no part on a solid) are tested on a ridge
+   of other measures.
+3. "against another barrier" = nearer to one than way_out_clear_L; "a doorway" = neither tip open; "a dead-end
+   mouth" is left to the way out (l.561 names the three and no measure).
+4. A rush stopped short (a solid, a root) is completed where it stopped and raises its ridge ahead of those
+   feet, unless a solid stands there (the lead's word of 10:18 AM MT on the same question for the shards: "A
+   stop is not a cancel"; l.561: "the actual stopped feet"). A cancelled attack (the carrier killed or gone in
+   its tell or its strike) raises none: tested, four cases.
+
+FAULTS BY HAND, 41, each put into ridges.ts alone, the rule's test and m9.test.ts run, the file put back
+(/tmp/faults_all.py, /tmp/faults_one.py; MEASURED): 41 red. The two rule-offs: no bracket at an end (32 tests
+red, both files), no crest at the tell's end (13 red). Three were green at first and their tests were made
+to hold: no test of the solids under it and no feeler (PICK 2 above), minus zero kept (a bearing with a minus
+zero now asked of ridgeAt). One fault I tried is no fault: the feeler ended at the near face and not the far
+one stays green, because a solid inside the ridge is refused by the test of its parts.
+
+MEASURED on this tree: `npx tsc --noEmit -p .` exit 0; `nice -n 15 npx vitest run tests/sim/enemies
+tests/sim/boss/lords tests/engine-math.test.ts tests/no-clock.test.ts`: 117 files passed, 1,735 tests passed,
+0 failed; `nice -n 15 npm run build` exit 0. The whole `npm test` was NOT run on this tree.
+Also MEASURED after the mail of Shatter Shards 2: `npm run build` exit 0 on 1749d05e.
+
+NOT DONE, and whose it is:
+- Hazard.effect 'solid' (CONTRACT 3B, A's): the ridge is laid with effect 'none' today, so the rider's way out
+  does not yet read the bracket as a solid to be. When 3B is on main: the two words 'none' of the ridge's
+  hazard become 'solid', the route's test is re-measured, and B's point 3 (a ridge that crumbles is spent on
+  that tick) is checked against B's reader.
+- The route at the tell's end is asked of the rider's module directly (wayOut with nothing more laid), told
+  as begun or cancelled: the frame's Host.room asks nothing where nothing is laid (index.ts, askWay: 'unasked'
+  on an empty list), and D's files are D's. Said to D.
+- STATED by B (10:00 AM MT, note 1): with nothing laid and nothing that hurts, the way out answers "still,
+  where he is" whatever solids are to be: the recheck of "one complete reachable route" is then no test of a
+  route. UNKNOWN until B's reader of 'solid' is on main.
+- "Straight floor-level projectiles from either side ... terminate at the near edge" (l.564): the barrier
+  carries stopsShots true; the weapons read it (weapons/frame.ts, shotStop) and the elites' shots (elites/
+  play.ts); MEASURED by rg: no other file of src/sim/enemies reads it, so a regular Skirmisher's shot is not
+  shown to stop at a crest. D's; said to D.
+- "an already warned Bolt or Ram can only become shorter" (l.564): the hands', D's; a Ram stops at a solid
+  today (charger.ts, l.207); no test of mine holds a Bolt.
+- Nothing ends a ridge at an arena's boundary or a stage's end (l.517); a hazard removed outright, not spent,
+  leaves its barrier to its `until`.
+- The grains, the crest's picture, the dust and the sounds (l.562 to l.566) are the picture's.
+
 ## LAND RULE Shatter Shards 2 (LA5), branch agent/landrule-shards, Dec 3, 2026, 10:21 AM MT
 
 THE CURE (the lead's mail of 10:18 AM MT: the pre-flight of t32's list met one conflict, this file, between

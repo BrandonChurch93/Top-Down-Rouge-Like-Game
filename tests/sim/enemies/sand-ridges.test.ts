@@ -2,7 +2,7 @@
 // caps of l.522 to l.533; the shared placement of l.519). Every number is read from the data: the card's
 // measures, the settings, the views.
 import { afterEach, describe, expect, it } from 'vitest';
-import { firstHit, makeFixture, sharedStatus, solidGap, solidsOf, stubModules } from '../../../src/sim/contract/index';
+import { firstHit, makeFixture, placeFree, sharedStatus, solidGap, solidsOf, stubModules } from '../../../src/sim/contract/index';
 import type { Barrier, Enemy, EnemyForm, Hazard, Solid, State, Vec } from '../../../src/sim/contract/index';
 import { hypot } from '../../../src/core/math';
 import { attackCardLaysMark, eliteAttackNumber, enemyCardNumber, enemyCards } from '../../../src/data/index';
@@ -246,6 +246,52 @@ describe('Sand Ridges: from its bracket to its end (l.562 to l.565)', () => {
       return !ridgesOf(bed).includes(h);
     });
     expect(bed.state.clock.tick).toBe(h.endAt);
+  });
+
+  it('the manager\'s conditions on one ridge, with the field\'s own barriers: no collision in the tell; a wall and only a wall while it stands, in the knight\'s hit safety too; read as solid terrain; gone at its end', () => {
+    const stubs = stubModules();
+    const f = makeFixture({ modules: { ...stubs, enemies, field: { ...stubs.field, raise: raiseBarrier, lower: (s, _c, id) => lowerBarrier(s, id), cleanUp: (s, c) => barriersStep(s, c) } } });
+    const step = (): void => {
+      f.state.clock.tick += 1;
+      enemies.move(f.state, f.ctx);
+      enemies.cleanUp(f.state, f.ctx);
+      f.modules.field.cleanUp(f.state, f.ctx);
+    };
+    step();
+    const rider = f.state.rider.pos;
+    const e = enemies.spawn(f.state, f.ctx, { body: bodyId(f.data, LAND, RAIDER), form: 'regular', pos: { x: rider.x - f.state.view.w * 4, y: rider.y }, hpMult: 1, hp: null, slot: -1 });
+    ridges.ended!(f.state, f.ctx, hostOf(f.state, f.ctx), e, { at: { x: rider.x + m.across * 2, y: rider.y }, dir: RIGHT, card: CUT, blocked: false });
+    const h = f.state.hazards.find((x) => x.own['hand'] === RIDGE)!;
+    const mid = midOf(h);
+    // No hit of any kind lands on the knight through the whole of it: his hit safety (l.564).
+    f.state.rider.safetyUntil = h.endAt * 2;
+    // What every preview and every mover reads: the field's solids. A feeler through the ridge along the
+    // bearing, and a body's circle on its middle.
+    const wall = (): boolean[] => [firstHit(solidsOf(f.state), mid.x - m.across, mid.y, mid.x + m.across, mid.y) !== null, !placeFree(solidsOf(f.state), mid.x, mid.y, e.radius, 0)];
+    // The knight and all he carries, and what the ridge is as a hit: nothing of them moves.
+    const knight = (): string => JSON.stringify([f.state.rider, f.state.build, f.state.charges, f.state.options]);
+    const hit = (x: Hazard): unknown[] => [x.raw, x.effect, x.class, x.once];
+    const before = knight();
+    const asHit = hit(h);
+    expect([h.raw, h.effect === undefined, h.class]).toEqual([0, false, NEUTRAL_CLASS]);
+    const seen: Record<'tell' | 'stands' | 'after', number> = { tell: 0, stands: 0, after: 0 };
+    while (f.state.clock.tick < h.endAt + 2) {
+      step();
+      const tick = f.state.clock.tick;
+      const part = tick < h.liveAt ? 'tell' : tick < h.endAt ? 'stands' : 'after';
+      seen[part] += 1;
+      // (a) l.562, "No solid collision in the tell"; (d) l.565, "At solid expiry collision drops immediately".
+      // (b), (c) l.564: solid for movement and for the previews from the tell's end to the tick before its last.
+      expect(wall(), `${part} at ${tick}`).toEqual(part === 'stands' ? [true, true] : [false, false]);
+      // (b) l.564, "No damage or speed status and no aim or input change".
+      expect(knight(), `${part} at ${tick}`).toBe(before);
+      expect(hit(h), `${part} at ${tick}`).toEqual(asHit);
+      expect(f.state.hazards.filter((x) => x.own['rule'] === RIDGE_RULE && (x.raw !== 0 || x.effect === undefined)), `${part} at ${tick}`).toEqual([]);
+    }
+    expect(seen).toEqual({ tell: f.ctx.ticks(m.tell) - 1, stands: f.ctx.ticks(m.solid), after: 3 });
+    // The reader of this test sees a change: a knight one point down is another knight.
+    f.state.rider.hp -= 1;
+    expect(knight()).not.toBe(before);
   });
 
   it('with the field\'s own barriers: the crest stands from the tell\'s end and is gone in the clean-up of its last tick; its shape is solid to a body\'s circle', () => {
@@ -777,6 +823,36 @@ describe('Sand Ridges in the module: the three carriers\' attacks (l.561, l.568)
     expect(barriersOf(bed.state)[0]!.shape).toEqual(ridgeSolid(h!));
     until(bed, () => !ridgesOf(bed).includes(h!));
     expect(bed.state.clock.tick).toBe(h!.endAt);
+  });
+
+  it('a new attack reads the standing crest as solid terrain (l.564): no Ram is begun through it; the crest gone, the same Charger begins', () => {
+    const bed = makeBed();
+    const rider = bed.state.rider.pos;
+    const far = midRange(RAM);
+    const maker = idle(bed);
+    // The crest across the lane a Ram would take, half way between the knight and where the Charger stands.
+    const h = end(bed, maker, { x: rider.x + far / 2 - m.thick / 2 - maker.radius - m.pastFeet, y: rider.y })!;
+    expect(midOf(h).x).toBeCloseTo(rider.x + far / 2);
+    until(bed, () => barriersOf(bed.state).length > 0);
+    until(bed, () => ridgesOf(bed).length === 0);
+    const charger = (): Enemy => {
+      const e = beside(bed, 'Battering Rammer', 'regular', far, 'LA1');
+      e.slowMult = 0;
+      return e;
+    };
+    // How long a Charger takes to begin with no crest: another bed, the same place.
+    const open = makeBed();
+    const o = open.put(idOf(open, 'Battering Rammer', 'LA1'), 'regular', { x: open.state.rider.pos.x + far, y: open.state.rider.pos.y });
+    o.slowMult = 0;
+    const took = until(open, () => o.ai['st'] === 'tell');
+    const e = charger();
+    expect(e.pos.x - e.radius).toBeGreaterThan(midOf(h).x + m.thick / 2);
+    for (let n = 0; n < took * 4; n++) {
+      bed.step();
+      expect(e.ai['st']).not.toBe('tell');
+    }
+    bed.state.field.barriers = [];
+    expect(until(bed, () => e.ai['st'] === 'tell')).toBeLessThanOrEqual(took);
   });
 
   it('the same attacks of bodies that carry no ridge raise none: a Flanker, a Shieldbearer and a Charger of LA1', () => {
