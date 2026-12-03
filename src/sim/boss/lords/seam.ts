@@ -117,7 +117,9 @@ export function lordView(data: SimData, fight: BossFight | null, body: Enemy | u
     phase: own.phase,
     phases: kit.phases,
     notches,
-    shield: own.step === 'break',
+    // A break's shield (l.38, l.42) and a card's own (`LordOwn.shielded`: "shown as one (shield hatch and
+    // text cue, l.42)", the manager's mail BUILD-22, Dec 3, 2026, 3:39 AM MT, C.3).
+    shield: own.step === 'break' || own.shielded === true,
     dying: own.step === 'dying',
     gate: gateAngle(),
     card: own.card,

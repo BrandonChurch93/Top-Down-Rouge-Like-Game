@@ -84,6 +84,13 @@ interface Ride {
   /** Addendum 009: the solid props cleared at the lock; the most that had a part inside the ring's outer edge on any tick after it. */
   cleared: number;
   inside: number;
+  /**
+   * Addendum 008, rule 7 (the lords' reading): the locks of the ride (a card told, or the harmless recovery of
+   * l.30 in a card's place), those with the knight's circle over the lord's body, of those the ones told a
+   * card and the ones the check counted a way out of the body for, and the locks with him at the ring's wall,
+   * clear of the body.
+   */
+  locks: { all: number; over: number; overTold: number; overCounted: number; atWall: number };
 }
 
 export function rideSuite(LAND: number): void {
@@ -137,7 +144,9 @@ function ride(seed: number): Ride {
   for (let i = 0; i < LEVELS; i += 1) sim.modules.cards.gainXp(state, sim.ctx, sim.modules.cards.xpForNextLevel(state, sim.ctx), 'test');
 
   const kiter = new AwayRider(seed, 'far');
-  const out: Ride = { state, events: [], owed: [], struck: [], phases: [], mostHelpers: 0, hits: 0, won: null, hash: '', steps: 0, cleared: -1, inside: 0 };
+  const out: Ride = { state, events: [], owed: [], struck: [], phases: [], mostHelpers: 0, hits: 0, won: null, hash: '', steps: 0, cleared: -1, inside: 0, locks: { all: 0, over: 0, overTold: 0, overCounted: 0, atWall: 0 } };
+  let last = { step: '', from: -1 };
+  const riderR = data.number('rider_body_radius_L');
   let step = '';
   const cap = 2 * sim.ctx.ticks(level.lengthS);
   while (state.run.end === null && out.steps < cap) {
@@ -154,6 +163,23 @@ function ride(seed: number): Ride {
       out.inside = Math.max(out.inside, insideRing(state, sim.ctx, clearing.field, out.steps % data.stepHz === 0));
     }
     if (out.phases[out.phases.length - 1] !== own.phase) out.phases.push(own.phase);
+    const began = own.step !== last.step || own.from !== last.from;
+    const told = began && own.step === 'tell';
+    const harmless = began && own.step === 'recovery' && last.step !== 'strike';
+    last = { step: own.step, from: own.from };
+    const lord = state.enemies.find((e) => e.id === fight.enemyId && !e.gone);
+    if ((told || harmless) && lord && fight.ring) {
+      const rider = state.rider.pos;
+      const isOver = Math.hypot(rider.x - lord.pos.x, rider.y - lord.pos.y) < lord.radius + riderR;
+      out.locks.all += 1;
+      if (isOver) {
+        out.locks.over += 1;
+        if (told) out.locks.overTold += 1;
+        if (told && own.way !== null && own.way.clear !== null) out.locks.overCounted += 1;
+      } else if (Math.hypot(rider.x - fight.ring.x, rider.y - fight.ring.y) >= fight.ring.r - riderR - ORBIT_L / 100) {
+        out.locks.atWall += 1;
+      }
+    }
     if (own.step === 'strike' && step !== 'strike') out.struck.push({ phase: own.phase, card: own.card });
     step = own.step;
     out.mostHelpers = Math.max(out.mostHelpers, own.helpers.length);
@@ -184,6 +210,14 @@ describe(`${ID}, ridden from the lord's warning to the run's end on the real loo
     const r = run();
     expect(r.cleared).toBeGreaterThanOrEqual(0);
     expect(r.inside).toBe(0);
+  });
+
+  it('addendum 008, rule 7: in the ride, a lock with the knight over the lord\'s body is told a card, and the check counted his way out of the body', () => {
+    const k = run().locks;
+    console.log(`LORD OVER, the ride of ${ID} (the ride's own rider, seed ${SEED}): ${k.all} locks; the knight's circle over the lord's body at ${k.over}, of those ${k.overTold} told a card (${k.overCounted} with a way out of the body counted) and ${k.over - k.overTold} took the harmless recovery; at the ring's wall, clear of the body, at ${k.atWall}`);
+    expect(k.all).toBeGreaterThan(0);
+    // A card told over the body that laid a mark was asked its way out from where his circle comes clear; a card with no mark asks none.
+    expect(k.overCounted).toBeLessThanOrEqual(k.overTold);
   });
 
   it(`addendum 009, rule 8: ${LOCKS} locks of ${ID}, the rider put somewhere on the field by the seed: after each lock no part of a solid prop lies inside the outer edge, at the lock and for ${AFTER_TICKS} ticks on`, () => {

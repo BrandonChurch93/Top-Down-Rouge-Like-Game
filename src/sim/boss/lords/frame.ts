@@ -101,6 +101,16 @@ export type LordOwn = {
    */
   propsCleared: number;
   propsClearedOnWay: number;
+  /**
+   * A card's own shield outside a break. THE MANAGER'S RULING (the manager's mail BUILD-22, Dec 3, 2026,
+   * 3:39 AM MT, C.3: the wait of the Winter Sovereign's F3): while the rider is outside the wall drawn in,
+   * the lord is "as in a phase break, unhittable and harmless (l.38), shown as one (shield hatch and text
+   * cue, l.42)". A card turns it on and off with `shield`; the frame turns every hit away while it is on,
+   * shows it as a break's shield (seam.ts lordView) and drops it when the card ends another way (a Rise
+   * again's rest, the next tell). A gate or the death cannot come while it is on: both come by a hit, and
+   * every hit is turned away. Absent in a fight saved before it: read as off.
+   */
+  shielded: boolean;
   /** The weapon of the blow that locked victory. */
   killer: string | null;
   /** THE SEAM (seam.ts): what waits for CONTRACT 3. */
@@ -496,6 +506,7 @@ export function lordWarning(state: State, ctx: Ctx, index: number): void {
     landedAt: -1,
     propsCleared: -1,
     propsClearedOnWay: 0,
+    shielded: false,
     helpers: [],
     window: false,
     reserved: -1,
@@ -774,6 +785,16 @@ export function answerable(c: CardCtx, card: LordCard): boolean {
   return wayOut(c, shapes, tellSOf(c, card), card.refuge ? (p) => card.refuge!(c, p) : undefined, card.places ? card.places(c) : []);
 }
 
+/**
+ * For a card: the lord's shield outside a break, on or off (`LordOwn.shielded`, the manager's ruling named
+ * there). On, no hit deals and nothing targets him; off, he is hittable again. In a break or once victory is
+ * locked the frame holds the body untargetable itself and this leaves it so.
+ */
+export function shield(c: CardCtx, on: boolean): void {
+  c.own.shielded = on;
+  if (c.own.step !== 'break' && c.own.step !== 'dying') c.body.targetable = !on;
+}
+
 /** A tell starts: the aim locks on the rider and the card lays its marks (l.28, l.33). */
 function startTell(c: CardCtx, card: LordCard, fallback: boolean): void {
   const { state, ctx, own, body } = c;
@@ -787,6 +808,8 @@ function startTell(c: CardCtx, card: LordCard, fallback: boolean): void {
   own.mem = {};
   // A card that lays no mark in its tell asks no way out (answerable): the way of the card before is not its.
   own.way = null;
+  // A card's shield does not outlive its card.
+  if (own.shielded) shield(c, false);
   if (card.fits && !card.fits(c)) {
     const plain = c.lord.cards[c.lord.section.fallback]!;
     if (card.code !== plain.code) return startTell(c, plain, true);
@@ -1235,8 +1258,9 @@ export function lordDamage(state: State, ctx: Ctx, enemy: Enemy, hit: EnemyHit):
   if (enemy.gone || enemy.hp <= 0 || hit.amount <= 0 || fight.stage !== 'fight') return { dealt: 0, killed: false };
   const c = ctxOf(state, ctx, fight, enemy);
   const { own, kit } = c;
-  // Unhittable in the entrance, in a break and once victory is locked (l.26, l.38, l.43).
-  if (own.step === 'warning' || own.step === 'break' || own.step === 'dying') return { dealt: 0, killed: false };
+  // Unhittable in the entrance, in a break and once victory is locked (l.26, l.38, l.43), and behind a card's
+  // own shield (`LordOwn.shielded`: "as in a phase break, unhittable", the manager's ruling named there).
+  if (own.step === 'warning' || own.step === 'break' || own.step === 'dying' || own.shielded) return { dealt: 0, killed: false };
   // "Open ... takes open_bonus_lord ... Apply the bonus to every weapon's damage resolving inside the window"
   // (l.40).
   const bonus = fight.open ? kit.openBonus : 0;
@@ -1276,6 +1300,8 @@ export function lordRest(state: State, ctx: Ctx, seconds: number): void {
   own.marks = [];
   own.props = [];
   own.mem = {};
+  // "every tell and strike cancelled" (l.43): a card's shield goes with its card, and he is hittable in the rest.
+  if (own.shielded) shield(c, false);
   if (fight.open) setOpen(state, ctx, fight, false, tick);
   own.step = 'rest';
   own.from = tick;
