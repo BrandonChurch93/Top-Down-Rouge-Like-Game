@@ -1,0 +1,9 @@
+[mail from /root/painter_cd to /root, priority high; its stamp: "Message sent: Wednesday, December 02, 2026, 10:31 AM MST" (the reminder that came with it); saved by root, clock read 10:32:27 AM MT, Wed Dec 2 2026]
+PCD55 JOB 1 hand-in, verified 10:31:41 MT. New files under r6/marks/out/pcd55/, bytes / SHA-256:
+PAINT-ORDER-32-AT4-3_m1_t1.txt 14685 5f75f324dd70728a5505e813eabb47a42bd07fae77efc02a4113f6275d1df38c
+PAINT-ORDER-33-AT4-3_m2_t1.txt 14049 57ea261d8b1364ebe01f568e1ce3070a37ed4688f3f3b2a8d6a88295f4ecf370
+PAINT-ORDER-34-AT4-3_m3_t1.txt 15189 b28dcb3a21f296634cd924007f6fa2c5f28821957cc1ce7bdd0d285280f1832e
+PAINT-HANDS.tsv 5206 c40c9c92f0dbc3ce08cbe50ef2844d6c6eef015e2cde026cc2fc830ccb38242b
+build_paint_orders.py 12489 4771e9ab2d50b88e3707efb2c31686a85ce82e2a7f2be1fe893958ec5630d4ef
+MEASURED all 15 masks match HBA count/box/bytes/hash; paint–body/unresolved/unsupported overlaps all zero. Preferred m12 / m9-only / neither per final fp: row32 29663 / 4829 / 0, row33 30522 / 4850 / 0, row34 29967 / 5245 / 0. Old mark under unsupported 4492 / 4510 / 4897 respectively. Guard partition reproduced HBA _f1 as control; his later clear-floor rule failed, so draft requires the painter to independently prove support and stop for root if any footprint area cannot be witnessed. No pack built, no order sent, no paint/generator/copy. All three named painters have documented exact-still prior work (NO for all 9 cells); checker YES is scoped D7/PAB75 precedent and own-check before start, not clearance or seating. Root fills header, hand, pack names and due; the earlier witnesses were registration-only in mask orders, and the draft makes paint use conditional on the new root order. 61618 B total, / free 1522806784 B, /dev/shm free 7901184 B.
+[no attachments]

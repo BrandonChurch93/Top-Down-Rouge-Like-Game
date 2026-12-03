@@ -1,0 +1,37 @@
+[mail from /root/painter_ab to /root, priority high; its stamp: "Message sent: Wednesday, December 02, 2026, 12:05 PM MST" (the reminder that came with it); saved by root, clock read 12:06:21 PM MT, Wed Dec 2 2026]
+PAB82 row 33 (AT4-3_m2_t1_bare_r3_t1, the later pass) handed in, 12:05 PM MT by the clock. Folder: r6/marks/out/pab82/.
+
+Bins (definition 02):
+- a. passed (MEASURED). 0 px changed outside FAR and REST, and 0 each on body, on unresolved and on fp_r1 outside REST. FAR: 7,502 of 7,502 changed. REST: 564 changed, 110 equal.
+  - Third file against the second: 0 px changed outside REST.
+  - The counters were proved with planted px.
+  - Keys: the three share 0 px pairwise, and their union equals FAR|REST with 0 px missing either way.
+  - Key m7: 7,502 of 7,502 px equal m7 at (0,0) plus R −2, G −2, B −1.
+  - Key call: 564 of 564 px equal the raw call take at the same px plus R −6, G −7, B −5.
+  - Key left: 110 of 110 px equal the first pass.
+  - MEASURED: from_m7_key_r2.png is the very file paint_fp_far_r2.png (same SHA).
+- b. passed for lane, stroke and tint, each proved again on this parent (lane must-fail 20,088 of 26,576; must-pass 0). The third file has 0 hits in FAR (the first pass had lane 3,060 there), 0 in REST from the call, 0 in REST left, and 0 in the no-mask ring.
+- c. not judged (measured only).
+  - Laid vs no-mask floor: 0.93 L*, against yardsticks 0.73 and −0.87.
+  - m7/call join: 0.90, against −2.12 and 4.18.
+  - Texture ratio of the m7 part: 0.962, against 1.034 and 1.064. Call part: 0.654, against 1.238 and 0.751.
+- d. novel colour and dark patch passed (proved readers, 0 px on the laid px).
+- d. body edge not judged. My body locator is NOT proved.
+  - Outline locator (MEASURED): the toad's black outline runs 1 to 3 px outside body_matte_r1 all round. In key m7, 32 laid px in [344,439,356,456) lie on parent px dark as the outline (mean L* 13.7). The third file is lighter there (26.1).
+  - Also on dark parent px: 6 call px in [353,479,359,480), and 23 left px in [332,456,344,468), which are unchanged.
+  - STATED, my 400% reading: the parent shows the outer fringe of the toad's outline on those 32 m7 px. The third file keeps a continuous but slightly lighter outline there.
+
+Definition 03 (MEASURED): m7 registered at 0,0 (44 anchors, residual 0, 4.96/255 max). The raw call take registered at 0,0 (44 anchors, residual 0, 2.84/255 max).
+
+Files (bytes, SHA-256):
+- PAB82-ROW33.md: 7,542 B, adce0ddcd152146988895e65614eb0acb7f3be1bcbf2c6fed2656595211a5caa
+- PAB82-ROW33.tsv: 18,721 B, e68eaa2bfa6b708d81bd9ad6516356eb89d274692f2873af8826d12fa3cfc7e0
+- PAB82-ROW33-OUTLINE.tsv: 3,275 B, 0ad1e2952c1601025e3aa5431db5ffa3f9ff648aedb38e59f7f80c8e1143a53f
+- job82.py: 19,788 B, d5a9abc579e338101acf4322986fe00f1a5ee42365a19ec70c5c50ce9929d51f
+- outline82.py: 2,343 B, 8f6571dcef6128dd726eb34144ddf4644ff7136e69f92ad1cc36b82b12f8dce9
+- view82.py: 1,186 B, bbf104a3ddb2e78dbaee44d532fbe8c93cf5ff08f0e6229eb3de4996e4966781
+- load82.py: 4,830 B, 178dc3b937b259eb1c59f19645f2f570ad3a5323466dff3291b614d3cc284d90
+- SHA256SUMS-ROW33: 1,620 B, 091739434eb067902b6834cd694c6f1211c1f4301356622edb6ff929b22a3f30. It covers every file in the folder, including 6 crops and a run log.
+
+Folder total 122,221 B. Free disk on / is 1,463,119,872 B, down about 35 MB since 11:51 AM; not my writes. Nothing was written outside pab82/. Starting row 34.
+[no attachments]

@@ -1,0 +1,51 @@
+KBA-P24-6 | root to knight_builder_a | Written 2:50:09 PM MT, Wed Dec 2 2026
+Receipt first: answer "KBA-P24-6 received" at priority high.
+
+This is Round 6 work (Phase 24, the removal of the old ground marks), not kit work. The order below was drafted by the helper who keeps the path table (his job 1 of PCD59, handed in at 2:18 PM MT today) and is routed by root word for word. Root filled four places in it: this head, the HAND line, the DUE line and the ATTACH line. In its first line below, root replaced the words "DRAFT, NOT SENT" by "routed by root as KBA-P24-6". Nothing here is Brandon's rule.
+
+Why this order. The still is another moment of the strip you resolved today: this one is moment 3, yours was moment 1. Its resolver (horse_builder_a, order HBA-P24-15) handed in a map at 1:54 PM MT today with these lines: "Bare floor NOT PROVED (MEASURED)." and "No paint is authorized on this coverage." By the keeper's read, both of his bare-floor rules failed their controls, so his footprint of 13,659 px rests on his eye read and admits no paint. Root's working pick (not an approval): one proof by a changed method, by a hand other than the resolver, and no more. If your proof admits px, they go to one first pass by another hand. If it admits none, the still goes to the page as a recorded stand-in with no paint, and no further test is ordered. Either result is sound work, and neither is a fault of yours. You will neither paint this still nor check a picture of it.
+
+Why you. Root searched its own files (orders sent, hand-ins filed, mails saved) for this strip under your name and found only your resolve of moment 1 (KBA-P24-5, handed in at 1:49 PM MT today): nothing on this still (MEASURED by root). A hand is kept off a still it has drawn, masked, read or painted, not off the whole strip (root's working pick). If you hold a record on this still that root's search did not find, say so in your receipt and do not start.
+
+What root checked by code before sending (MEASURED by root): the draft against its author's mail, by bytes and SHA-256; each of the 16 files and archive members the draft lists, by bytes and SHA-256; and two counts of the attached masks: the old mark, 15,201 px, and the resolver's footprint by eye, 13,659 px, the figure the draft gives. Root measured nothing else. The resolver's registration, his two failed rules and his controls are not proved for you: prove what you use.
+
+The paths in the order are places on root's disk; the files reach you as attachments under their own names. "name.zip!member" means the member inside the attached archive name.zip. The line with "::" is the native parent, attached loose as AT97-1_m3_before_overlay.png. The four lines under r5/clean/ are the witness pictures, attached loose. They are byte for byte the four you received with KBA-P24-5. The last line of the order names three records: the first is attached; the other two are root's files and are not needed.
+
+What you send back, in one mail to root at priority high (root names the files): your record "KBA-P24-6 AT97-1_m3_c_t1.md", with the criterion as you declared it before its run and the clock of that freeze, each control with its figure and whether it passed, and, only if every control passed, the result; one archive "KBA-P24-6-masks.zip" of binary PNG masks, mode L, 1100x619, values 0 and 255 only: AT97-1_m3_c_t1_proved_<witness>_pr1.png for each witness whose test was proved (the px that witness shows as bare floor), AT97-1_m3_c_t1_proved_union_pr1.png, AT97-1_m3_c_t1_hold_pr1.png (the px of the resolver's footprint that your proof does not admit) and AT97-1_m3_c_t1_unresolved_pr1.png; a TSV of the pieces with px and boxes; your frozen controls; your script; SHA256SUMS. If no test is proved, send the record, the controls and the script, and put NOT PROVED in the first line of the mail.
+
+PCD59 | Dusk Knight | Row 25 | AT97-1_m3_c_t1 | routed by root as KBA-P24-6
+HAND: knight_builder_a, appointed by root; horse_builder_a is the resolver and cannot paint or independently read a.–d. on this still.
+DUE: 4:20 PM MT, Wed Dec 2. One mail to root at priority high with the files named in the head attached. Nothing is written outside your own working folder; no Git; nothing addressed to Brandon or to another helper.
+ATTACH: 7 files, each under its own name:
+- AT97-1_m3_before_overlay.png | 1,493,989 B | SHA-256 ae2f292c9b7ffa80c7e6c7bd6c7fac5aa40c513753eeea0387e9a8e5c0fd0f50
+- AT5-1_m7_t1.webp | 575,662 B | SHA-256 4082dde6f21af6a289a442d61f0297ad39f5607865f79e312bc1063132ba87bb
+- AT5-1_m8_t1.webp | 619,440 B | SHA-256 4514b02b6d5f9d5efd08ad8abcdb13ade7cfcc6518664d1c7cd221ccc37314e6
+- AT5-1_m8_t2.webp | 586,950 B | SHA-256 532f605486beb4421a4a5380dd52f2184ae7407e463b60089b029777572df573
+- AT5-1_m9_t1.webp | 605,868 B | SHA-256 a9be500e69550e9cdaf41fc0bda0b7f6a67d38fefd126544c6049fee0c04c263
+- HBA-P24-15-ir1-masks.zip | 17,249 B | SHA-256 da41e19c62bf7431d36dbeb6a9a6afc6f47b4f2c4963607f1febb36018013359
+- HBA-P24-15 AT97-1_m3_c_t1.md | 13,285 B | SHA-256 7480e46819e2b030e6191ce9e6b4cd12827b1b7d127476ef93e3509bb796220f
+
+WORKING ROUTE: witnessed floor only, every other footprint px exact parent and keyed. Recorded stand-in only after the distinct check and root record. No generator. This is root’s working pick for these rows, not a new Planner ruling or a look approval. The displayed JPEG is not the native parent.
+
+ONE JOB: prove a separate, newly named bare-floor criterion on the registered row 25 window before any paint. Reason: B/B2 both failed clean and shared-shadow controls, so the 13659 px eye map admits no paint.
+Change method rather than run either failed rule again: use explicit source-specific native body/shadow/invalid selectors frozen separately from floor comparison, and independent positive and negative challenge regions for each offered source. Freeze a clean-floor identity/navigation control and distinct paired marks, body, invalid support and shared-rig shadow negatives that exercise this exact detector; require the clean positives to pass and each negative to fail before any candidate is evaluated. Declare bounds, thresholds, transforms and stop conditions before seeing the candidate result. Preserve both failed methods and all eye-only records; do not tune, use the eye map as truth, or infer a floor in the shadow of the left terminal. Return only measured proved support, holds, and separate unresolved selectors, component boxes, and evidence. No paint, generator, admission or page edit.
+
+MEASURED input bindings (attach only the named archive members or exact listed loose files):
+r6/marks/inbox/x_hbb_MW2_shell_inputs/hbb_mw2_shell_inputs_01.tar::AT97-1_m3_before_overlay.png | 1493989 B | SHA-256 ae2f292c9b7ffa80c7e6c7bd6c7fac5aa40c513753eeea0387e9a8e5c0fd0f50
+r5/clean/AT5-1_m7_t1.webp | 575662 B | SHA-256 4082dde6f21af6a289a442d61f0297ad39f5607865f79e312bc1063132ba87bb
+r5/clean/AT5-1_m8_t1.webp | 619440 B | SHA-256 4514b02b6d5f9d5efd08ad8abcdb13ade7cfcc6518664d1c7cd221ccc37314e6
+r5/clean/AT5-1_m8_t2.webp | 586950 B | SHA-256 532f605486beb4421a4a5380dd52f2184ae7407e463b60089b029777572df573
+r5/clean/AT5-1_m9_t1.webp | 605868 B | SHA-256 a9be500e69550e9cdaf41fc0bda0b7f6a67d38fefd126544c6049fee0c04c263
+r6/marks/inbox/x_hba_P24_15_row25/HBA-P24-15-ir1-masks.zip | 17249 B | SHA-256 da41e19c62bf7431d36dbeb6a9a6afc6f47b4f2c4963607f1febb36018013359
+r6/marks/inbox/x_hba_P24_15_row25/HBA-P24-15-ir1-masks.zip!AT97-1_m3_c_t1_body_matte_ir1.png | 3884 B | SHA-256 1e1ce6a74a4395ad44b5c872602822fcfd4725a139b3ebc015d1500025c2f66a
+r6/marks/inbox/x_hba_P24_15_row25/HBA-P24-15-ir1-masks.zip!AT97-1_m3_c_t1_eligible_m7_t1_ir1.png | 1245 B | SHA-256 483571462e743cef3e4b9a70b9c9f3752866a87318c2a469dccb023102cbe870
+r6/marks/inbox/x_hba_P24_15_row25/HBA-P24-15-ir1-masks.zip!AT97-1_m3_c_t1_eligible_m8_t1_ir1.png | 1233 B | SHA-256 f955cf86e5fdf8a19e4bb1b5e0ce75270bd85e793bea36b0040405380cab08b8
+r6/marks/inbox/x_hba_P24_15_row25/HBA-P24-15-ir1-masks.zip!AT97-1_m3_c_t1_eligible_m8_t2_ir1.png | 1276 B | SHA-256 280cd7145dd1a2373db3b4a55a5bbeaf045725982f68d899e00b7712b83a9e1b
+r6/marks/inbox/x_hba_P24_15_row25/HBA-P24-15-ir1-masks.zip!AT97-1_m3_c_t1_eligible_m9_t1_ir1.png | 1285 B | SHA-256 f3d1c8e8df4b75a92ece91672f0f8980caaa0b2a207b433ae621e0cc6c6ea642
+r6/marks/inbox/x_hba_P24_15_row25/HBA-P24-15-ir1-masks.zip!AT97-1_m3_c_t1_old_mark_ir1.png | 1421 B | SHA-256 6df844257df8c7e913ddab36683fbfff4d3f6a4886abbc4baec1092f23f202bc
+r6/marks/inbox/x_hba_P24_15_row25/HBA-P24-15-ir1-masks.zip!AT97-1_m3_c_t1_paint_fp_ir1.png | 1228 B | SHA-256 369a8c6db69e04b61274e65a40481016feee2135997be72b6332fbb72b88310a
+r6/marks/inbox/x_hba_P24_15_row25/HBA-P24-15-ir1-masks.zip!AT97-1_m3_c_t1_staying_cue_ir1.png | 740 B | SHA-256 0babcc1875546ce44cf314c51a64bd0db4e1db8677446f63905daa0aa7ae3b27
+r6/marks/inbox/x_hba_P24_15_row25/HBA-P24-15-ir1-masks.zip!AT97-1_m3_c_t1_unresolved_ir1.png | 1321 B | SHA-256 8762e2c389a22877d1b89a1a6e4046d0f3902f20dfad93bb42137987451dc872
+r6/marks/inbox/x_hba_P24_15_row25/HBA-P24-15-ir1-masks.zip!AT97-1_m3_c_t1_unsupported_floor_ir1.png | 1614 B | SHA-256 d78e67b64c69641847caa14923152b6202fc5ac426ae7461ef1adcbe64d407d3
+Evidence: r6/marks/inbox/x_hba_P24_15_row25/HBA-P24-15 AT97-1_m3_c_t1.md; r6/kit/redraw/inbox/x_mail_dec2/MAIL-0154PM-horse_builder_a-HBA-P24-15-handin.txt; r6/marks/briefs/dec01_p24/HBA-P24-15_sent.txt.
+[sent by root with message_agent to /root/knight_builder_a at priority high, with 7 attachments (/dev/shm/attach_kbap246/); clock after the send 2:50:12 PM MT, Wed Dec 2 2026; result: {"target":"/root/knight_builder_a","delivered":true}; 9367 characters]

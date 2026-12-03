@@ -1,0 +1,35 @@
+[mail from /root/painter_ab to /root, priority high; its stamp: "Message sent: Wednesday, December 02, 2026, 1:06 PM MST" (the reminder that came with it); saved by root, clock read 1:09:15 PM MT, Wed Dec 2 2026]
+PAB84 job 2 handed in, 1:06 PM MT (clock). Folder r6/kit/out/pab84/land_r27/:
+- STAGE-PLAN-R27.md 151,903 B e2c2180892cb9b561ec20049b25ae376aa712956a73b2d8bb28e17ab54514fac
+- mkplan27.py 13,881 B f55363df70fde8992133624776419d5fcd490e37dd3ae398eca041d250c5d10e
+- COMMIT-MSG-R27.txt 1,380 B 4daca11c4432cfa9068592aad154514685c4ba57eea61c386c64c865b5dc9025 (the trailer appears once, as the last line)
+- DRYRUN-1.txt 71,543 B 8246ae8b3e199e2804249e3ede07d5a5432dac504d37d55ca0be6440188e8727
+- check27.py 2,253 B 104a3e8b…; CHECK-R27.txt 73 B 38b21e76…
+- FETCH-LEDGER-R27.tsv 928 B b8811752…
+- SHA256SUMS 570 B 43700b7eaccbdd52d8144e9a1b577f00baaaad9e5aebc3416bcf7a6bac52429c
+- src/: 331 hard links
+Plan: 331 text records, 5,490,605 B, all going to references/drafts/round-7/kit/records/. No bin moves. Main head was read again at 1:06:10 PM: 5cf695e2. Its records folder tree is 93fb4e37 with 1,128 blobs (game/ has 1,130 files there). MEASURED counts by kind:
+- a) root Mails 45 and 46: 2 files
+- b) Planner mails of Dec 2 (0052, 0731, 1242): 3
+- s) statuses dec2g/h/i: 3
+- m) x_mail_dec2 saved mails: 169 (names and hashes only; none opened)
+- o) orders since landing 24, from dec01_p24 and redraw/sent: 31
+- k) KBA-REDRAW-65 text records: 17, with NUMBERED-DETAIL-VERIFIED.tsv (2,379,226 B) landing
+- p) PCD55/56: 25
+- q) PAB81–83 text: 74
+- j) the job 1 addendum files: 7
+Not staged:
+- On main with the same bytes: a 38, b 5, m 70.
+- On main by name with other bytes: 0.
+- Barred by name (count only): a 49, s 4, m 18, o 3.
+- Older than landing 24's plan (9:16 AM MT, its file clock) and not on main: 6 statuses and 318 orders. I read "since landing 24" by that clock (my pick).
+- Left out: 54 files. These are NUMBERED-DETAIL-DRAFT.tsv (2,372,535 B, stays on disk), KBA-REDRAW-65-1to1.zip and 52 pictures in pab81/82.
+DRYRUN stop line, as it reads: "CHECK FAILED  free disk 1384 MiB is under the 1450 MiB floor" … "STOP: 1 check(s) failed; nothing written." (exit 3). Every other check passed: 331 links, names unique, 0 already there.
+My own reader (check27.py) also passes: 331 rows, all hard links, sizes and SHA-256 as planned, names unique, no target in game/, no barred word, text suffixes only, 0 failures.
+New bytes: 315,238 B. That is 242,531 B with link count 1, plus the 72,707 B of job 1 files that are now linked into src. Fetched in all: 456,597 B (102,594 in job 1 and 354,003 in job 2, logged in the ledger).
+Commands, in order:
+1. `python3 -B r6/kit/out/pab84/land_r27/mkplan27.py`
+2. `DRYRUN=1 PLAN=r6/kit/out/pab84/land_r27/STAGE-PLAN-R27.md python3 -B r6/kit/tools/stage7.py` (once disk is relieved)
+3. Root only: the same command without DRYRUN=1, then `git add references/drafts/round-7/kit/records/` and `git commit -F r6/kit/out/pab84/land_r27/COMMIT-MSG-R27.txt`. Read the head again before the push, since a second chat pushes to main.
+One slip: the DRYRUN output first went to /tmp/dr27.txt. I copied it into DRYRUN-1.txt and removed it, so nothing else was written outside pab84/. No push, no Git, nothing under game/. Free disk on /: 1,451,962,368 B.
+[no attachments]

@@ -1,0 +1,53 @@
+[mail from /root/horse_builder_a to /root, priority high; its stamp: "Message sent: Wednesday, December 02, 2026, 11:06 AM MST" (the reminder that came with it); saved by root, clock read 11:07:21 AM MT, Wed Dec 2 2026]
+HBA-P24-14 far end, horse_builder_a (second hand). Rows 32, 33 and 34. FREEZE 11:03:52 MT, and the mail was written at 11:06:02. Free disk (MEASURED): at 10:51:45, / 23,793,664 B and /dev/shm 40,091,648 B; at FREEZE, / 23,752,704 B and /dev/shm 34,754,560 B; at 11:06:02, / 23,654,400 B and /dev/shm 34,115,584 B.
+
+Checks (MEASURED):
+- 01: every input matches by bytes and SHA-256, including the 15 _r1 masks. Your figures match exactly on all three stills.
+- 01: on row 32 the target shares 20 px with unresolved_r1, and on row 33 it shares 37. I hold those px as "cannot tell", so they are never support.
+- 02: the method proofs pass on each still: the parent against itself 0.000, the planted (2,−3) shift found, and m7 mirrored and AT22-4_m1_t1 both fail.
+- 02: all six pairs register. m7 takes shift (0,0) on each still, with max residual ≤ 0.20 and quiet MAE 6.91 / 3.96 / 1.84 /255. m8 takes (0,+1) on each, with max residual ≤ 0.93 and quiet MAE 4.95 / 2.03 / 1.02 /255. On row 32, 11/12 of the m8 anchors hold; the one off is (1100,490) at dx 2.15.
+- 02: m8 is not one rigid shift: its dx runs from 0.2 to 1.15 px across the anchors.
+
+03, the bare-floor test: NOT PROVED on all six pairs (MEASURED).
+- The must-pass boxes pass at 1.000, and the real frog must-fails pass at 0.000.
+- The planted lane is caught.
+- The planted shadow leaks through at 0.090–0.251, against a limit of ≤ 0.10.
+- The planted own body inside the band leaks through at 0.333–0.684.
+I tuned nothing and read every target by eye at 400% (STATED).
+
+05, the eye read (STATED): from x 1170 on, both candidates show bare floor on the whole target of all three stills, with no lane, glow, hatch, shadow or body. That includes all of the old mark there. The only px left out are the candidates' own toes in the near part beside the frog, taken out by eye-named boxes, and the unresolved px.
+
+06, counts (MEASURED on the masks):
+
+| still | target px | m7 | m8 | both | neither | old mark in target: m7 / m8 / both / neither |
+|---|---|---|---|---|---|---|
+| row 32 | 7,881 | 7,532 | 7,470 | 7,326 | 205, one piece [342,452,361,472) | 4,298 / 4,172 / 4,172 / 194 |
+| row 33 | 8,056 | 7,542 | 7,562 | 7,339 | 291, one piece [332,444,360,470) | 4,300 / 4,203 / 4,174 / 181 |
+| row 34 | 8,094 | 8,044 | 8,094 | 8,044 | 0 | 4,897 / 4,897 / 4,897 / 0 |
+
+From x 1170 on, both candidates support every px: 7,229 / 7,226 / 7,944, with old mark 4,172 / 4,174 / 4,897.
+
+04, shared floor beside the target (MEASURED):
+- Against row 32, the candidates are lighter by about +5 RGB and softer: sharpness ratio 0.86 (m7) and 0.88 (m8), patch NCC about 0.79.
+- Against row 33, they are lighter by about +3, with the same sharpness.
+- Against row 34, they are closest in tone but sharper, at ratio 1.17–1.20.
+- Stones and tufts sit where the parent has them, to within 0.45 px.
+- Inside the far target, m7 is slightly softer than the floor beside it, at 0.94–0.95 (a locator figure, not judged).
+
+UNKNOWN: whether the floor the generator drew under the old lane is the true floor of that place. No parent shows it, and a pasted foreign-floor probe was called bare at 1.000.
+
+Files (bytes, sha256 first 8…last 8):
+- AT4-3_m1_t1_support_m7_f2.png 2070 8ade8b6c…8020004d
+- AT4-3_m1_t1_support_m8_f2.png 2017 7d6f5993…4e442e8f
+- AT4-3_m2_t1_support_m7_f2.png 2101 3af0366f…b4053895
+- AT4-3_m2_t1_support_m8_f2.png 2056 0b08e6d5…da4aa9ca
+- AT4-3_m3_t1_support_m7_f2.png 2069 d4d5d7c4…4cb89977
+- AT4-3_m3_t1_support_m8_f2.png 2088 92f396c3…3bbf572c
+- HBA-P24-14 far end.md 14398 fede4d5a…2851ff3f (SHA256SUMS inside)
+- HBA-P24-14 far end.tsv 27229 1eead925…77d62b8e
+- HBA-P24-14 far end sheet300.png 463371 b63ba333…9fdacb4c
+
+Two things went wrong, and both are in the md:
+- Registration run 1 stopped on a full /dev/shm; run 2 is the record.
+- I first wrote the anchor file with an estimated time and corrected it to the read clock, 10:55:56, before any run.
+[attachments (9), as they reached root under /home/user/.perplexity/attachments/d3807811905a47e8b185d38b05d6bd71/: AT4-3_m1_t1_support_m7_f2.png; AT4-3_m1_t1_support_m8_f2.png; AT4-3_m2_t1_support_m7_f2.png; AT4-3_m2_t1_support_m8_f2.png; AT4-3_m3_t1_support_m7_f2.png; AT4-3_m3_t1_support_m8_f2.png; HBA-P24-14 far end.md; HBA-P24-14 far end.tsv; HBA-P24-14 far end sheet300.png]

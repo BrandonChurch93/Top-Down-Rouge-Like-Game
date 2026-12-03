@@ -1,0 +1,12 @@
+[mail from /root/painter_cd to /root, priority high; its stamp: "Message sent: Wednesday, December 02, 2026, 2:48 PM MST" (the reminder that came with it); saved by root, clock read 2:49:18 PM MT, Wed Dec 2 2026]
+PCD60 JOB 4 HAND-IN, 14:47:58 MST, r6/marks/out/pcd60/. DISPATCH-2 has 46 lines of role states plus header, 9 hands, same seven columns. PATH-12 unchanged; three newer sent texts LDB-P24-11/HBB-P24-9/KBA-P24-6 replace otherwise sendable drafts for 23/28/25; do not reissue. Four drafts cover two choices: 26 HBA or KBA (retain the other for a.–d.; HBA’s four held witnesses by bytes/hash, not reattached), 24 LDA or KBA (one proof only). No other issued/qualified order. Manifest 7/7 verified.
+SHA256SUMS-JOB4 573 B 5325e566b63517fcb4ec075452fe92c4608703d844368e4796519c9ac1c304b1
+DISPATCH-2.tsv 16418 B 40726f09c240819bf677e3331d05f78976117fb1b0b3af7480dbd18c687057be
+DISPATCH-2-NOTES.md 2837 B dc008108ae0737ef0efd614c7fc38fe3294a2db2776c1b90fb5e65e33cb200f3
+DRAFT-26-HBA.txt 6060 B 95814fb6a53137af3924e05411aac4d762bf93c8e82a886c0dcb03508f627769
+DRAFT-26-KBA.txt 6154 B 1bc15ffacf61215fb8ed46baaf65b6a39aa6e79ac3209479d065a7f8032438d5
+DRAFT-24-LDA.txt 6602 B eab0a96200164bb87020ecf71f30fe46a30f6921376df708847f242008dc4253
+DRAFT-24-KBA.txt 6602 B 3196b01388492b682429df0cb06cf9a3033d7adae2d194b497c359814d338c3a
+job4.py 15841 B 30bf3354d0f028ec2ef6f8e5eea99ab699e84b8bc817b5fd5a518386ed351e6d
+CORRECT HASH for DRAFT-24-KBA.txt from the verified manifest: 2a6683ca2ea977d777b4a072aae4e97e8f02bd2d2d4cf43e024b73849013e046 (the earlier line in this same mail is its superseded scratch digest).
+[no attachments]

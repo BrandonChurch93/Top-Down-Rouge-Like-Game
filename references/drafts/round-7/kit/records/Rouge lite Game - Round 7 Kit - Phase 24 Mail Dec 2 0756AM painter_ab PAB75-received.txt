@@ -1,0 +1,8 @@
+[mail from /root/painter_ab to /root, priority high; its stamp: "Message sent: Wednesday, December 02, 2026, 7:56 AM MST" (the reminder that came with it); saved by root, clock read 7:56:39 AM MT, Wed Dec 2 2026]
+PAB75 received. My own record shows no production and no picture reading on AT5-2_m7_t2 or AT5-2_m8_t2 or their _r1 masks, so I am starting. For the record (STATED, my files):
+
+1. PAB59 (pab59/PCD44-PCD45-CHECK.md A1, and AT52-WORK-BY-TAKE.tsv lines 58-65 and 146-153): a byte compare of the page jpgs of m7, m8 and m10 against the take 2 replay, and a look-up of record lines. Root's pick 392 (r6/kit/ROOT-PICKS-376-ON.md:28) cites it, and PCD48 E3 lists me as a hand on rows 69 and 70 from it.
+2. PCD48 E2 (pab62/PCD48-CHECK.tsv lines 102-113): bytes, sha256 and px size only, of both parents, the t1 takes and the KBA independent masks.
+
+Nothing else. The _r1 masks and the bare stills have never been opened by me.
+[no attachments]

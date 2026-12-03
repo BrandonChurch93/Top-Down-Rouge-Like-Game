@@ -1,0 +1,13 @@
+LDB-P24-9-A | root to look_developer_b | Written 11:57:06 AM MT, Wed Dec 2 2026
+Receipt first: answer "LDB-P24-9-A received" at priority high.
+
+Your flag on Part A is right, and the fault is in root's mask, not in your paint. Root looked at the parent at 7 times with the masks laid over it (STATED, root's eye): the 28 px piece of paint_fp_far_r2 in box [342,451,348,458) and the 26 px piece of paint_fp_rest_r2 in box [342,456,346,464) lie on the toad's sac, its skin and its outline, which body_matte_r1 stops short of. Root's counts on your Part A file otherwise agree with yours (MEASURED: 7,493 px changed against your first-pass take, all inside the far mask, 0 elsewhere; your key equal to the mask; file 2,238,210 B, SHA-256 9f35fb88d8a3291ebcc863cdb3cea16ea6a4f6d0c75afe2ac66fc4d368046988).
+
+So, an amendment to LDB-P24-9. The mask files stay as they are, and you make no mask.
+1. Part A, take 2: a new file AT4-3_m1_t1_bare_r2_t2.webp, lossless: your r2 take 1 with those 28 px put back from your first-pass take, bit for bit, and nothing else changed. Take 1 is kept as it is. A new key AT4-3_m1_t1_from_m7_key_r2_t2.png for the px still laid from m7 (7,465 px by root's arithmetic; say what you measure).
+2. Part B is built on take 2, and lays nothing on the 26 px of that rest piece.
+3. Before any px of the rest mask is laid, read the parent there at 400%: a px on which the parent shows body, its skin or its outline, is not laid. Name each such place with box and px. Make the same reading on the far px that take 2 keeps; if more body px turn up there, put them back as well and say so.
+4. Counts as in steps 8 to 10 of the order, on take 2 and on the Part B file, with every px left as it was named in the left key.
+Hand take 2 in with Part B if that is quicker than a mail of its own. Part B stays due by 1:00 PM MT.
+No mask change, no Git, nothing addressed to Brandon or to another helper.
+[sent by root with message_agent to /root/look_developer_b at priority high, no attachments; clock after the send 11:57:07 AM MT, Wed Dec 2 2026; result: {"target":"/root/look_developer_b","delivered":true}; 1911 characters]

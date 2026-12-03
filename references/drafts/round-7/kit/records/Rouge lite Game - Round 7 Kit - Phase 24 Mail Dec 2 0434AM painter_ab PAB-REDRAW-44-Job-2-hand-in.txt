@@ -1,0 +1,14 @@
+[mail from /root/painter_ab to /root, priority high; its stamp: "Message sent: Wednesday, December 02, 2026, 4:34 AM MST" (the reminder that came with it); saved by root, clock read 4:34:44 AM MT, Wed Dec 2 2026]
+PAB-REDRAW-44 Job 2 hand-in, 4:35 AM MT Wed Dec 2 (clock MEASURED). Everything is in r6/kit/out/pab72/land_r22b/ (SHA256SUMS checks OK, MEASURED).
+- STAGE-PLAN-R22B.md 8feedc040133dd7993bc9e0fa20b9f6db8a02fead2ca6e721dca9b9aef582276: 105 records, 403,766 B, records only, with no picture and no mask (MEASURED).
+- COMMIT-MSG-R22B.txt 048280c358e254fcbf366db4e9c91348a3f8c90e36ec6a60a46001b5cc617f92.
+- DRYRUN-1.txt 2fcca86aef8187515df238d5f8d8632222df341a71d3cfe5351706588ab57f4d: 105 links, names unique, checks failed 0, free 1457 MiB (floor 1450). Run with DRYRUN=1 only.
+- Builder: mkplan22b.py 571d0ed84e9531b1eeb79756afe2faf73733649eae32f50ad17cd5993a742cbc.
+What is in it (all MEASURED):
+- Your Mails 23 to 42 to Project Planner as sent: 35 files, 130,776 B, every part, including Mails 28 and 30 "sent again" in two parts each. Each was found by its first line naming "Mail N". None is not found.
+- Phase 24 hand-ins, stops, answers and corrections of Dec 2: 28 files, 90,614 B, linked from x_mail_dec2. Receipts and low notes are left out, and so are the KBA-REDRAW and PAB/PCD-REDRAW mails, which are not Phase 24. LDB-PAINT-6, 7 and 8 are in because order LDB-P24-2 names them.
+- Phase 24 orders written Wed Dec 2 by their own first-line clock: 15 files, 93,912 B. This includes LDB-P24-3, which appeared after 4:30.
+- Your ROOT-CHECK and ROOT-WINDOW tables with Dec 2 MT file clocks: 27 files, 88,464 B. Three tables dated Dec 1 are left out. Two tables are named VOID by you; they are kept, with VOID in the landed name.
+Copies of the 77 files from outside r6/kit/ are under src/ (cp -p, each sha-checked equal): 313,152 B, under the 1,500,000 B stop. Nothing R19 or R21 landed is in the plan: 0 sha matches. I checked the names against main's 834 and my plans R19, R21 and R22. The names from Landing 20 and the other 13 of Landing 21 are yours to check.
+Root's working picks; not Brandon's rule, not an approval.
+[no attachments]

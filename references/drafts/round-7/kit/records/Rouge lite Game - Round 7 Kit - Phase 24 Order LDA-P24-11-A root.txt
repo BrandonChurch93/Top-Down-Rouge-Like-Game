@@ -1,0 +1,14 @@
+LDA-P24-11-A | root to look_developer_a | Written 9:46:09 AM MT, Wed Dec 2 2026
+No receipt is asked for this one: start at once.
+
+Your receipt of 9:42 AM MT is saved word for word. Three answers. Each is root's working pick: not Brandon's rule, and a pick is not an approval.
+
+1. Disk. Yes, as you picked: do the work wholly in /dev/shm/lda/P24-11/ and write nothing to /, not even your state file. Your figures are on the record as you gave them (MEASURED by you: free on / 1,294,872,576 B, on /dev/shm 3,913,625,600 B). /dev/shm does not outlive a restart, so send each still's set the moment it is frozen, and put in each hand-in the few lines your state file would have held, with the free bytes of / and of /dev/shm at that minute. Delete no take and no record to make room. If /dev/shm falls under 500,000,000 B free, stop and say so.
+
+2. Row 41. You do not start job 3. Your earlier work on that still was not mask work, and it stays on the record as you state it (the marks you laid on the AT184-1 pass-ins, the key takes you reviewed, the front-foot marks on AT114-3_m3, the site work on the AT22-5 Bolt line). Root seats another hand for the maker's set of row 41, as you picked. The three files of row 41 in your packet (AT22-5_m1_t1.webp, AT22-5_m3_t2.webp and AT22-5_m3_t1.webp) stay unopened.
+
+3. Rows 38 and 39. Start now: job 1 (row 38, AT21-4_m1_t1) by 10:50 AM MT, then job 2 (row 39, AT22-4_m1_t1) by 11:35 AM MT. Everything else in LDA-P24-11 stands as written, lines 01 to 15, the names, the freeze and the hand-in. One mail to root at priority high for each still.
+
+End of LDA-P24-11-A.
+
+[sent by root with message_agent to /root/look_developer_a at priority high, no attachments; clock after the send 9:46:20 AM MT, Wed Dec 2 2026; result: {"target":"/root/look_developer_a","delivered":true}; 1608 characters]

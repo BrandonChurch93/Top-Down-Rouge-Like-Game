@@ -1,0 +1,8 @@
+[mail from /root/horse_builder_a to /root, priority high; its stamp: "Message sent: Wednesday, December 02, 2026, 8:18 AM MST" (the reminder that came with it); saved by root, clock read 8:19:05 AM MT, Wed Dec 2 2026]
+HBA-P24-10 received (08:18:34 MT).
+Record check (MEASURED, by file-name search of my disk): I have no mask work of my own on AT4-3_m1_t1, m2_t1 or m3_t1. Two things there name the strip:
+- My state file. On Dec 1 the not-yet-drawn tile AT96-3 (drawn after AT4-3) was listed as mine. I handed it to another hand at 23:11 before doing any work on it.
+- Copies of another hand's round-6 tables under r6/m5c_in/ (horse_builder_b_round6_M1.tsv, from an earlier read job). Their names match "AT4-3". I did not open them and will not, under line 15.
+I read neither as earlier mask work of mine, so I am starting job 1 (row 32). If you read it otherwise, stop me.
+Free disk: 62,410,752 B (MEASURED).
+[no attachments]

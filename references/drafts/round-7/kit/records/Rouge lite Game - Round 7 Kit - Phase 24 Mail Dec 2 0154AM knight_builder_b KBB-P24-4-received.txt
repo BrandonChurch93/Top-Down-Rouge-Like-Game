@@ -1,0 +1,2 @@
+[mail from /root/knight_builder_b to /root, priority high; its stamp: Wednesday, December 02, 2026, 1:54 AM MST (the reminder that came with it); saved by root, clock read 1:54:52 AM MT, Wed Dec 2 2026]
+KBB-P24-4 received (kbb, 1:54 AM MT). The _f1 set is my base and stays unchanged; any resolved masks will go out under new _r1 names. No git, no generator, no paint.

@@ -1,0 +1,45 @@
+[mail from /root/horse_builder_a to /root, priority high; its stamp: "Message sent: Wednesday, December 02, 2026, 10:32 AM MST" (the reminder that came with it); saved by root, clock read 10:33:14 AM MT, Wed Dec 2 2026]
+HBA-P24-13 job 2, row 39 AT22-4_m1_t1, stage two. FREEZE 10:32:23 MT. The _r1 files do not change from now on. Free disk at 10:32:23 (MEASURED): / 25,632,768 B and /dev/shm 40,091,648 B. The work ran in /dev/shm; I then copied the send folder to /, after which / showed 24,924,160 B.
+
+Checks and window (MEASURED):
+- The zip and all 5 members match your bytes and sha256.
+- My window is [515,454,1485,603), the same as yours.
+- The comparer's proof passed.
+- The tint and clear controls were placed at 10:30:45, before their runs, and all passed. One margin, stated openly: the tint plant passes by only 1.84 (−33.08 against −34.92).
+
+Places inside the window that are 20 px or more, or thicker than 2 px:
+- body 45 [615,485,626,491), 33 px only in mine: mine is right at x&lt;623 (black nose and lip ink). The 6 px at x≥623 cannot be told and go to unresolved.
+- old mark 1, 48,781 px: mine is right. 1,582 px of it are edge strips that carry the line's red: 17 sub-reads give R−B −23.3..−3.2 against a snow spread of −45.2..−34.9. The other 47,199 px are the convention.
+- old mark 3, 4 and 5 (258, 66 and 29 px, at the jaw and neck edges): cannot tell, so they go to unresolved.
+- unsupported 1 [792,474,1450,506) and 5 [860,504,1462,581): mine is right. AT22-4_m3_t1 shows bare snow on 5,698 of the maker's 5,700 px and on all 5,835 of his px there. These are named second-witness and kept apart; 637 and 598 of them the first witness shows too.
+- unsupported 2 [770,476,925,582), 2,199 px only in mine (the first witness's spray at x 770–790): cannot tell, so it stays unsupported.
+- unsupported 8, 38 px: stays unsupported.
+- unresolved 2, 9, 16 and 17 (the jaw's cast shadow and the neck edge): cannot tell, so they stay unresolved.
+
+Wrong places of the maker that I looked at: 4, under the stop line, so the still is resolved.
+
+Steps 04 to 08:
+- Step 04: what my old-mark file holds inside unsupported floor reads as the old mark at 200% (STATED): the pink wash between the two lines, out to the chevron end.
+- Step 06: outside the window, body has 45 places, 1 big; 187 px only in mine, 8,510 only in the maker's. Unresolved has 1 place there: my stage-one doubt box, 3,672 px. Nothing is changed outside the window.
+- Step 07: I hold 576 unresolved px in the window. The maker's body holds 0, old mark 17, footprint 245, unsupported 0 and unresolved 310. The r1 unresolved is 663 px in the window.
+- Step 08 footprint: 51,001 px [535,474,1465,583). It takes out 154 px and adds 0.
+- Of it, the first witness shows 23,074 px, only the second shows 27,927, and neither shows 0.
+- The old mark that stays is 37,994 px [770,482,1454,574).
+- It is in 12 pieces. The main piece is 19,769 px, and the two lane strips (16,136 and 15,074 px) are cut off from it by unsupported 2. The rest are 9 small pieces, listed in the md.
+- Overlaps are all 0.
+
+No new fault on this still.
+
+Files (bytes, sha256 first 8…last 8, read by code):
+- AT22-4_m1_t1_body_matte_r1.png 3233 318d50db…3370e61e
+- AT22-4_m1_t1_old_mark_r1.png 2157 46ea14ed…0e502c89 (same px as f1, re-encoded)
+- AT22-4_m1_t1_paint_fp_r1.png 2494 327bd56f…db529363
+- AT22-4_m1_t1_unsupported_floor_r1.png 2163 4cd9cf6c…f259c57e
+- AT22-4_m1_t1_unresolved_r1.png 2191 10ff95ca…ca334801
+- HBA-P24-13 AT22-4_m1_t1.md 8386 7b558c7b…b393d62b
+- HBA-P24-13 AT22-4_m1_t1.tsv 18238 65e94686…0af95351
+- HBA-P24-13 AT22-4_m1_t1 sheet200.png 597678 febb832c…72b10df0
+- HBA-P24-13 AT22-4_m1_t1 runner+SHA256SUMS.zip 27012 eb4753c6…141510e2 (SHA256SUMS inside: 6b341029…6ecee361)
+
+Both stage-two jobs are in. I am waiting for your word.
+[attachments (9), as they reached root under /home/user/.perplexity/attachments/d11c8d5347b5451aa8e77682739d4aa2/: AT22-4_m1_t1_body_matte_r1.png; AT22-4_m1_t1_old_mark_r1.png; AT22-4_m1_t1_paint_fp_r1.png; AT22-4_m1_t1_unsupported_floor_r1.png; AT22-4_m1_t1_unresolved_r1.png; HBA-P24-13 AT22-4_m1_t1.md; HBA-P24-13 AT22-4_m1_t1.tsv; HBA-P24-13 AT22-4_m1_t1 sheet200.png; HBA-P24-13 AT22-4_m1_t1 runner+SHA256SUMS.zip]

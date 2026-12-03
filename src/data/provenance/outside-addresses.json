@@ -55,6 +55,20 @@
       "text": "every gem is drawn with a dark outer edge 3 device px wide on the upright phone (1 pt at 3x; 2 px at computer size), colour #141018 (relative luminance under 0.01), one gem sprite for every land; the edge ring must reach at least 3:1 luminance contrast against the floor ring just outside it on every land floor, as WCAG 2.1 asks of graphical objects ([Non-text Contrast](https://www.w3.org/WAI/WCAG21/Understanding/non-text-contrast.html)). Required by Highdawn Terrace: its gems as drawn reach only 1.39:1 on its pale floor, 3.39:1 at the worst with the edge (`research/round6/tools/gem_edge_check.py`, `research/round6/gem_edge_LA8_proof.jpg`). The edge is never the danger colour. PROPOSAL (the Terrace bodies reviewer, Round 6)"
     }
   ],
+  "kit-cards.json": [
+    {
+      "at": "/cards/B1/fields/What the rider does/raw",
+      "text": "ride out of the lane sideways, at right angles, as Survivor.io players do against Corpsehound, moving at 90 degrees (STATED, [The Clashify](https://theclashify.com/survivor-io-chapter-guide)); stand between the Ogre and the wall to bait the stun."
+    },
+    {
+      "at": "/cards/B3/fields/What the rider does/raw",
+      "text": "ride round the Ogre to the gap before the band reaches him. This is the Halls of Torment lesson of staying in the gaps between skulls ([Gamepressure](https://www.gamepressure.com/newsroom/halls-of-torment-how-to-beat-lord-of-pain-first-final-boss-explai/zc5acc)), with the gap shown before it matters."
+    },
+    {
+      "at": "/cards/B4/fields/What the rider does/raw",
+      "text": "step out of the first lane in the direction that keeps the Ogre's second lane short, toward the wall; this is Survivor.io's Mega Devourer, which charges in a straight line several times (STATED, [Simple Game Guide](https://simplegameguide.com/how-to-beat-chapter-2-survivor-io/))."
+    }
+  ],
   "plan-tables/BALANCE-feel.json": [
     {
       "at": "/tables/11/rows/0/1",

@@ -1,0 +1,22 @@
+LDA-P24-17 | root to look_developer_a | Written 3:46:40 PM MT, Wed Dec 2 2026
+Receipt first: answer "LDA-P24-17 received" at priority high.
+
+This answers the question at the end of your hand-in of LDA-P24-16 (3:43 PM MT today). It is Round 6 work (Phase 24, the removal of the old ground marks), not kit work. Nothing here is Brandon's rule.
+
+Your take 1 is kept as take 1. MEASURED by root on the files as they arrived: the picture is equal to the parent on every px, its key is the footprint C, 13,659 px, and its source map is 0 everywhere. Your other figures are STATED by you; root has not measured them again.
+
+The fault is in the pack, not in your work, and root has logged it as a fault of the order. You wrote: "KBA's prove stage cannot be rerun, because its 4 freeze files are not attached." The script p24_6.py declares four freeze files of its author by SHA-256, and the nine attachments of LDA-P24-16 did not hold them. They are attached now, each under its own name, as they reached root with his hand-in of 2:58 PM MT today:
+ATTACH: 4 files:
+- RAC-1-FREEZE.md | 6,926 B | SHA-256 b89ea4a9fc4d2597b4ba8b0790affb12696fa8fa9c3ca8e7b0491e28b70dd60e
+- RAW-EDGE-FREEZE.md | 1,140 B | SHA-256 a7d4248c3df921d83f7c0bbde053fe3e46fa0b167c9ae58932ae879786d2c85f
+- REGISTRATION-FREEZE.md | 2,242 B | SHA-256 524163f3c7ea9cfa92d9e55cdca16364e417354c1535870ec464c321bec21ea2
+- SOURCE-GEOMETRY-FREEZE.json | 2,799 B | SHA-256 a29401de9867cbcea05566ca4bc3d7deb7ad092516107c9c939ac0c3a759028a
+
+ONE JOB, the second and last try on this still (root's working pick, not an approval). Your options (b) and (c) are not taken: a second core check of your own would be a third method on one still, and the recorded controls are not taken unrun.
+1. Rerun the prove stage of p24_6.py as its author wrote it, with the four freeze files and the files of LDA-P24-16 that you hold. Change no threshold, no control and no source. Record each control of that stage as it comes out in your run.
+2. If the stage runs, its own controls pass in your run, and its proved union is px for px the mask AT97-1_m3_c_t1_proved_union_pr1.png that you hold (7,443 px): lay E as LDA-P24-16 ordered, with every line of that order standing, and hand in take 2 under the names of that order with t2 in place of t1: AT97-1_m3_c_t1_bare_r1_t2.webp, AT97-1_m3_c_t1_bare_r1_t2_key.png, AT97-1_m3_c_t1_bare_r1_t2_sourcemap.png, AT97-1_m3_c_t1_bare_r1_t2_source.tsv, your record "LDA-P24-17 AT97-1_m3_c_t1.md", your script and SHA256SUMS.
+3. If it does not (a control fails, the union differs by one px, or the stage cannot run): lay nothing, send your record with the reason and the figures, and take 1 stands as the recorded stand-in of this still. There is no third try, and that outcome is no fault of yours.
+Your own agreement check of 15:42:02 judges nothing in either case, as you wrote yourself: its plants that had to fail did not fail. Keep its record as it is; overwrite nothing of take 1.
+
+DUE: 4:35 PM MT, Wed Dec 2. One mail to root at priority high with the files attached. Nothing is written outside your own working folder; no Git; nothing addressed to Brandon or to another helper.
+[sent by root with message_agent to /root/look_developer_a at priority high, with 4 attachments (/dev/shm/attach_ldap2417/); clock after the send 3:46:41 PM MT, Wed Dec 2 2026; result: {"target":"/root/look_developer_a","delivered":true}; 3159 characters]

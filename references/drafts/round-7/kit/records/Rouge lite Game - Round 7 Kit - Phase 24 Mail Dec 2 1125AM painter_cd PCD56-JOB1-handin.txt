@@ -1,0 +1,8 @@
+[mail from /root/painter_cd to /root, priority high; its stamp: "Message sent: Wednesday, December 02, 2026, 11:25 AM MST" (the reminder that came with it); saved by root, clock read 11:25:45 AM MT, Wed Dec 2 2026]
+PCD56 JOB 1 hand-in, verified at 11:25:20 MT. Files under r6/marks/out/pcd56/, bytes / SHA-256:
+PHASE24-PATH-8.tsv 140210 8a33da2aeeef5c705953a0825882d8828ff9ef4e0aaca11fa1ea26e4a975d920
+PATH-8-CHANGES.md 56967 78f1a5a9f185db5a0ad4971c2bd901ae409876042ecebcdb7e6e3411fcfa2d0b
+PATH-8-FAR-END.tsv 37328 6745eadc28c6fd98d832144d0436145e4bc542f5c0275173060667f4edb9bd31
+build_path8.py 12584 dd98751ab4b9195703a31bb3a71b23ab690191a2744e936f85cb52a83a2b3952
+82 records; exactly 32/33/34/38/39/41/83 updated; old page bindings preserved. First-pass file bytes/SHA checked; keys 0/157/114 counted. All 12 support and 15 resolved masks read; both eye reads mark both candidates on all 7229/7226/7944 far pixels (4172/4174/4897 old mark). Near differences are itemized by candidate and box. HBA withholds all target/unresolved overlap (20/37/0); LDA m7 includes 19/23/0 there (19/11/0 old mark), LDA m8 includes none; both coded proof failures remain. 38/39 partial witness proposals only; 41/83 no hand, recorded stand-in unless Planner rules otherwise. No resolution, independent a.–d., mask changes, paint or approval. PCD56 files 247089 B total; / free 1505120256 B; /dev/shm free 6615040 B.
+[no attachments]

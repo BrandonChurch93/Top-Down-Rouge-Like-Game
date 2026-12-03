@@ -1,0 +1,55 @@
+{
+  "file": "game-plan/GAME-PLAN-systems.md",
+  "how": "the one table whose every row, named as a setting under its header's first word, is a setting of the data",
+  "items": {
+    "relic_barding": {
+      "file": "game-plan/GAME-PLAN-systems.md",
+      "line": 202
+    },
+    "relic_fletching": {
+      "file": "game-plan/GAME-PLAN-systems.md",
+      "line": 208
+    },
+    "relic_gamblers_bones": {
+      "file": "game-plan/GAME-PLAN-systems.md",
+      "line": 211
+    },
+    "relic_gilded_spurs": {
+      "file": "game-plan/GAME-PLAN-systems.md",
+      "line": 203
+    },
+    "relic_grimoire": {
+      "file": "game-plan/GAME-PLAN-systems.md",
+      "line": 206
+    },
+    "relic_hourglass": {
+      "file": "game-plan/GAME-PLAN-systems.md",
+      "line": 205
+    },
+    "relic_lodestone": {
+      "file": "game-plan/GAME-PLAN-systems.md",
+      "line": 210
+    },
+    "relic_quiver": {
+      "file": "game-plan/GAME-PLAN-systems.md",
+      "line": 204
+    },
+    "relic_reliquary": {
+      "file": "game-plan/GAME-PLAN-systems.md",
+      "line": 207
+    },
+    "relic_scholars_crown": {
+      "file": "game-plan/GAME-PLAN-systems.md",
+      "line": 212
+    },
+    "relic_trolls_heart": {
+      "file": "game-plan/GAME-PLAN-systems.md",
+      "line": 209
+    },
+    "relic_whetstone": {
+      "file": "game-plan/GAME-PLAN-systems.md",
+      "line": 201
+    }
+  },
+  "line": 199
+}

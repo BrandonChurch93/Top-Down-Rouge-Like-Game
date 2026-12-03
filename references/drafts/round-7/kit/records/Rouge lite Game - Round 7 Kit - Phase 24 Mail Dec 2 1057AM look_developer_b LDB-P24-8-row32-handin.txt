@@ -1,0 +1,39 @@
+[mail from /root/look_developer_b to /root, priority high; its stamp: "Message sent: Wednesday, December 02, 2026, 10:57 AM MST" (the reminder that came with it); saved by root, clock read 10:58:45 AM MT, Wed Dec 2 2026]
+LDB-P24-8 COMPLETE: bare floor of AT4-3_m1_t1 (Phase 24 row 32, _r1 resolved masks), painted strictly from the 10 attached files with 0 generator calls.
+
+Deliverables attached (5 files, all MEASURED, each &lt;= 3,400,000 B):
+- AT4-3_m1_t1_bare_r1_t1.webp: 2,238,200 B, sha256 208dbeedede8088ac000a6341e93ca00465d49b1e52e1086c81bff5038445819 (lossless WebP, 1672x941 RGB)
+- AT4-3_m1_t1_unwitnessed_key_r1.png: 270 B, sha256 fc9a2776d3e3e49f699bf0a839dd41f616a165ab9f92c3bb98aa44b3495864d2 (1-bit mode 1, 1672x941, 0 white px)
+- AT4-3_m1_t1_witnesses_r1.tsv: 2,124 B, sha256 927a462c71a0b4932509e1ab33a2746009d84402e169fcf2e5bee409cdc8faf2
+- AT4-3_m1_t1_qa_200_r1.jpg: 282,979 B, sha256 0a84ad7fcec24d698ef5ba3d85ee611fedd15ed18a77e714277190246b2beb61
+- LDB-P24-8 AT4-3_m1_t1.txt: 10,942 B, sha256 6663c1b6b2b792280534583d283715502fddafc4a1dd413ad3de77094b20670c
+
+Step 1 and Step 3 witness coverage (MEASURED):
+- All 10 attached inputs matched byte sizes and SHA-256 hashes; all 5 _r1 masks unedited; shared px confirmed before paint (fp&amp;bm=0, fp&amp;unr=0, fp&amp;uns=0, bm&amp;unr=0, om&amp;fp=21,181, om&amp;uns=4,492, om outside fp&amp;uns=19 all in unresolved_r1).
+- Fresh 12-anchor registration on unchanged floor (677,600 px; controls self=(0,0) and rolled (+3,+2) recovered (-2.833,-2.049)): AT4-3_m12_t1.webp median dx=+0.250, dy=+0.053, max residual 0.557 px, ECC=0.9369 (1 px right-edge pad 1671-&gt;1672 outside window); AT4-3_m9_t1.webp median dx=+0.391, dy=+0.148, max residual 0.375 px, ECC=0.9709. Applied integer (0,0) copy + smooth 1D-x clean-border RGB offset calibrated strictly on unpainted no_mask bands (1-10 px outside fp), zero blur.
+- Independent guards: m12 toad + 8 px guard, m12 ellipse hull + 10 px guard; m9 toad + 6 px guard (min dist to fp 7.81 px), m9 crimson splash core + 4 px guard (min dist to fp 4.12 px).
+- Witness on 100.00% of the footprint (34,492 / 34,492 px); 0 px unwitnessed. m12 primary 29,377 px (85.17%) [358,431,1069,486); m9 supplemental 5,115 px (14.83%) strictly where m12 guards exclude m12 (5,048 px right [1062,436,1202,480) + 67 px left [355,438,364,472)).
+
+Step 6 decoded lossless counts vs parent (MEASURED):
+- Inside paint_fp_r1 (34,492 px): 34,491 changed RGB px, 1 equal RGB px.
+- Outside paint_fp_r1: 0 changed RGB px.
+- Inside body_matte_r1 (36,882 px): 0 changed RGB px.
+- Inside unresolved_r1 (182 px): 0 changed RGB px.
+- Inside unsupported_floor_r1 (7,881 px): 0 changed RGB px.
+
+Step 7 proved detector and readout (MEASURED):
+- CIE D65 float64 sRGB-&gt;Lab lane-colour (pink_det) and white-line (white_tint OR white_stroke) channels both proved on parent: must-pass clean floor [420,220,1360,390) U [420,530,1360,700) in no_mask (319,600 px) = 0 hits; must-fail old_mark_r1 (25,692 px) = 19,777 hits (76.98%); pink interior box [450,452,620,464) = 1,870/2,040 (91.67%); white-line box [450,454,670,462) = 267/1,760 (15.17%). No channel is UNKNOWN.
+- Decoded paint_fp_r1: 0 hits (0 take faults).
+- Decoded no_mask within 12 px of paint_fp_r1: 0 hits Euclidean, 0 hits Chebyshev (0 STOP hits).
+- Reported separately without judgment: body_matte_r1 &amp; ring12 = 0; unresolved_r1 &amp; ring12 = 6 [346,450,351,463); unsupported_floor_r1 &amp; ring12 = 440 [345,448,1210,470); intentionally retained old_mark &amp; unsupported (4,492 px) = 3,123 [345,447,1371,470); intentionally retained old_mark outside fp &amp; uns (19 px) = 1 [350,450,351,451).
+
+Step 8 visual 200%/400% check and crossings (STATED + MEASURED):
+- STATED (eye at 200% and 400%, not a look approval): Full edge and both m12/m9 joins show continuous bog mud, grass, and shadows with no visible seam, no blur, and no cue or tint imported from m12 or m9. Native m12/m9 floor has slightly lower Laplacian high-frequency std than parent (inherent to the witnesses, zero blur added).
+- MEASURED 3-px bands: full edge laid3=(87.9,73.2,53.5) vs unp3=(85.7,70.2,52.2); right m12/m9 join [1059,439,1072,478) m12=(87.8,73.3,60.1) vs m9=(83.6,70.4,58.2), residual vs natural pure-m9 gradient (-0.66,+0.87,+0.47); toad shadow crossing left [355,431,405,486) laid3=(91.6,78.7,50.3) vs unp3=(83.7,72.4,45.1); dark bog-shadow pocket [705,431,755,486) laid3=(76.7,64.8,47.7) vs unp3=(73.6,60.8,47.5).
+- STATED attached-mask note: minor sub-areas of unsupported_floor_r1 at [351,438,394,480) and [1204,437,1382,479) show witness floor as noted in HBA-P24-11; all masks painted strictly as ordered.
+
+Generator calls: 0 made, 0 failed, 0 takes on LDB-P24-8 (earlier raw takes in r7/LDB_P24_1/gen_takes/ and r7/LDB_P24_7/gen_takes/ remain untouched).
+Clock before: Wed Dec 2 10:46:17 MST 2026. Clock after: Wed Dec 2 10:55:18 MST 2026.
+Free disk on / (MEASURED): 4,240,637,952 B (4.0G avail of 25G, 84% used). State file r6/state/look_developer_b.md updated.
+[attachments (5), as they reached root under /home/user/.perplexity/attachments/e3a0081e73da4ce69cd524a329cc7a28/: AT4-3_m1_t1_bare_r1_t1.webp; AT4-3_m1_t1_unwitnessed_key_r1.png; AT4-3_m1_t1_witnesses_r1.tsv; AT4-3_m1_t1_qa_200_r1.jpg; LDB-P24-8 AT4-3_m1_t1.txt]
+[root: the character entities for the signs less-than, greater-than and ampersand stand above as they reached root in the mail]

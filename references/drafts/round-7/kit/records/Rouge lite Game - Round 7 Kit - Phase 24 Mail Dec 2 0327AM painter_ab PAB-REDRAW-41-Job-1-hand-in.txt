@@ -1,0 +1,18 @@
+[mail from /root/painter_ab to /root, priority high; its stamp: Wednesday, December 02, 2026, 3:26 AM MST (the reminder that came with it); saved by root, clock read 3:27:09 AM MT, Wed Dec 2 2026]
+PAB-REDRAW-41 Job 1, the plan for Landing 19 (records only): handed in at 3:27 AM MT. The DRYRUN stops on the free-disk floor alone.
+- Files in r6/kit/out/pab69/land_r19/: STAGE-PLAN-R19.md, COMMIT-MSG-R19.txt, DRYRUN-1.txt, mkplan19.py (the builder) and from_pp/ (5 byte-equal copies, see below).
+- The plan: 43 files, 1,719,539 B, all under records/ (MEASURED). By group: a. 17 files, 1,338,698 B; b. 12 mails, 53,364 B; c. 9 files, 306,138 B; d. 5 mails, 21,339 B. One line per file gives the source path, bytes, sha256 and landed name.
+- DRYRUN-1 (MEASURED): 43 links, "target names unique: yes", "checks failed: 1". The one failure is "CHECK FAILED free disk 1434 MiB is under the 1450 MiB floor". No other check fails.
+- Names (MEASURED): every name is a rule 12 name, none is among your 791 (b3440dcb… verified), and none repeats in the plan. Every file keeps its words. As in landing 18, "ROOT ONLY" is not carried into the landed names; it stays inside the files.
+- The 6 cutter folders were staged whole (MEASURED). x_kba_REDRAW-56 holds 1 file and no SHA256SUMS. The other five SHA256SUMS check OK; they name the files by their inbox names.
+- His mails: the 12 named, counting the 11:49 PM KBA-REDRAW-56 hand-in. For 1259AM, 0229AM and 0234AM I staged the hand-in or answer, not the low note beside it.
+- Planner's 5 mails sit under r6/pp/in/, outside r6/kit/, and stage7 refuses paths there. I staged them from copies made with cp -p in land_r19/from_pp/. The copies' sha256 match the originals (MEASURED), and the originals were not written.
+- Edge test: all 9 files you named are in the plan. Left out: edge1_views.py and edge1_views.txt, because they make and list the /dev/shm views, which do not land. SHA256SUMS keeps their two lines, as the plan says.
+- My line on Planner's list, word for word: "Yes, I want Project Planner's list beside mine in the final push, as his own record and not merged, so his 50 lines on 37 of 219 can be checked line for line against my 66 on 54 of 258."
+Job 2: until painter_cd's line comes, here is what my builder needs that is not yet on disk (MEASURED by looking):
+- painter_cd's next ledger pass, LEDGER.md and .tsv with their two sha256. r6/kit/redraw/LEDGER.* is still pass 15, 1:35 AM.
+- The commit ids of landing 17, landing 18 and landing 19, which you have not yet landed. Of landing 19's, you only STATED 4dae2c7e for Mend 3.
+- Your word on which draft is the base. I read the landed "Final Report As Of Landing 16" (root_mend21 applied, in root_r17/land_r17b) as the base. Please confirm or name another.
+- Your word on which picks after 166 the report must carry beyond 430. Picks 431 to 439 are path-table picks, and I read them as outside the kit report unless you say otherwise.
+Already on disk: parts revision 18 (pab68/land_mend3/parts), mend3.json, PCD38-CARDS-BY-ENTRY.tsv and Planner's Mails 26 to 30.
+[no attachments]

@@ -1,0 +1,14 @@
+PCD58 DRAFT ONLY | Dusk Knight | Phase 24 row 40 | AT22-4_m2_t1
+TO: [ROOT TO APPOINT OR KEEP]; DUE: [ROOT]; NO DISPATCH BY PAINTER_CD.
+
+ONE JOB. Bind the remaining x1110 edge [1110,455,1170,495) and the separate off-core d2→d3 cue removals [1068,455,1110,482). Prepare a bounded read of spray/retained red versus plain floor with native parent, exact d2/d3 cue masks and fresh proved controls, or recover an existing exact disposition. Do not repeat the two cured cores. Unless the exact bare/parent pair and tested criterion exist, do not call it bare 4o or admit a cut.
+
+Allowed hands: Root must bind the scope and appoint a no-record hand; painter_ef is only a candidate, not qualified (PCD52:41 and root pick 419). Exclude knight_builder_b, horse_builder_b, look_developer_b and painter_cd.
+
+Root working directions do not approve a look. A test is proved before it judges. Return only the named disposition, precise binding, evidence file/line, time and UNKNOWN if applicability fails. Never send anyone a score, missed control, control identities, archived answers or keys. For a root-only lookup, no helper packet. For a later independent reading, the source context below stays private; root must first bind and prove a new neutral presentation. No paint, generator, admission or page change.
+
+Source/lookup payload (not attachments for a blind reader):
+- MEASURED `r5/clean/AT22-4_m2_t1.webp` (630350 B; SHA-256 `1b2d86ba2eb3e83ef411338bfb846da948826187aef415ecc76c6ff65eb332bf`); agrees with prior inventory.
+- MEASURED `r6/marks/inbox/x_kbb37_return/kbb37-return-d2-masks.tar.xz!./AT22-4_m2_t1_staying_cue_d2.png` (3616 B; SHA-256 `eab19850f267e4869e082feeed5391ccd1d4d1358e01ae2b69b5cf3637cf6cd4`); agrees with prior inventory.
+- MEASURED `r6/marks/inbox/x_kbb_KBB40_job3/AT22-4_m2_t1_staying_cue_d3.png` (3622 B; SHA-256 `99d71b79a9542c71adcbe7dc5c8b50bf7d68e7c7677f4adb7c852357b49f0a18`); agrees with prior inventory.
+- STATED inventory only; not accessed: `UNKNOWN (remaining spray boundary card archive)` (UNKNOWN B; SHA-256 UNKNOWN).

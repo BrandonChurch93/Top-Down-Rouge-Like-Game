@@ -1,0 +1,5 @@
+[mail from /root/painter_cd to /root, priority high; its stamp: "Message sent: Wednesday, December 02, 2026, 4:26 PM MST" (the reminder that came with it); saved by root, clock read 4:28:14 PM MT, Wed Dec 2 2026]
+PCD63 JOB 3. No new root order reached me before starting. Start 2026-12-02 16:25:24 MST / free 1363759104 B; freeze/end 16:26:45 MST / free 1363611648 B. The 27 rows are grouped 8 Proof first / 13 Recovery / 6 Root decision, retaining order within each kind; largest Markdown row 760 characters. Each row says what root can record, which actor would do the next work, and separates conditional candidates from immediate clearance. No immediate target hand is documented; root-only recovery and record work can proceed without a helper order. No bin or dispatch changed.
+r6/marks/out/pcd63/QUEUE-27.md | 17497 B | 7cc0bbcb9949193c2ddbf5b0336d9a3c213aa66c1a4fc9b131a8e6cfa3022823
+r6/marks/out/pcd63/QUEUE-27.tsv | 15118 B | f03def322f9878560bbaa0c6399ba6c182a25e39761dcec7893c2fbb5840c8f1
+[attachments (2), as they reached root under /home/user/.perplexity/attachments/eb19346f74814bcca7a92a2b80ef348e/: QUEUE-27.md; QUEUE-27.tsv]

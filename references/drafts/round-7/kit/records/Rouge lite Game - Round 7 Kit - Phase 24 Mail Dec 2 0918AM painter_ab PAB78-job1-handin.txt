@@ -1,0 +1,46 @@
+[mail from /root/painter_ab to /root, priority high; its stamp: "Message sent: Wednesday, December 02, 2026, 9:18 AM MST" (the reminder that came with it); saved by root, clock read 9:21:18 AM MT, Wed Dec 2 2026]
+PAB78 job 1 hand-in | painter_ab to root | 9:18 AM MT (clock), Wed Dec 2 2026
+Landing 23, "Redraw Mend 4", parts data revision 19, in r6/kit/out/pab78/land_r23b/. DRYRUN only. land_r23 untouched (only its link counts rose).
+
+Files (bytes, link count, sha256):
+- COMMIT-MSG-R23B.txt 1,301 1 91bf69a2b28c3f82ba42dcf23b69718e6b733164a57d17955e45ba52bc660859 (trailer once, last line)
+- STAGE-PLAN-R23B.md 8,249 1 6fb227f9b1ccaf2eb4b702a6a33abb1469573083415216eb387dbd134f956de1
+- DRYRUN-1.txt 6,231 1 788159d8f791862479bde85f61156538798125191009f6ae1ba958e8cadd2591
+- SHA256SUMS 1,841 1 614c0ce5e3cfd6d5c53c9d252b3e2ea28341336cd34989f5757fcc080b075666
+- build23b.py 2,402 1 3f0d292e…71eff8d; build23b-run-record.txt 760 1 42e2121a…a6a2d9cb
+- mkplan23b.py 5,088 1 67b8146c…5430dd; mkplan23b-run-record.txt 1,283 1 e8fe6bed…dfcaa9
+- parts/README.md 60,460 1 0fce772877e833282b14d7a37b7174abe4069e6e6ab656d2a09504372896f7e3
+- parts/kit_parts_status.json 410,483 1 d94ce3bf36f26bfeceb6ba94a45b345872c7adb68760ab8aa27591ee635cba29
+- parts/kit_parts_status.tsv 315,922 1 660dd46d3d0c2eaa7ab47448f22c689d50ed919122c8bcd62817ebf28625677e
+- parts/kit_parts_measured.json 406,739 1 3f6214aa03201313da4740026c62d2ab8ce5c623c04be2f3d15df9fba22a38c5
+- parts/kit_parts_measured.tsv 312,653 1 0245ca1bfb3dca74f415fc81426e63c7702504f744f9f3054baa4ab4969d83b2
+- redraw/card.frame.gold.frame.png 95,471 3 f16b41cfe2e845dd564148a0aa14234409b1fbf64ff48b5aae2b39c8f27949bd (hard link of land_r23's, = take A)
+- drafts/root_k07_edge_check1.py 4,094 2 a4ad5190…412589a (hard link of land_r23's)
+- facts23.json 415 2 60aca941…c1c645c9 (hard link of land_r23's)
+- run1_NOT-PROVED-path-count-8-not-7/ (mkplan23b-run1.py 5,088 3ad41f98…d00b20; empty run record 0 B): my plan maker's own count assert stopped it before writing anything.
+- run2_NOT-PROVED-gh-api-failed/ (mkplan23b-run2.py 5,088, same bytes as the final maker; empty run record 0 B): a GitHub API read failed once; it worked on the next try.
+
+Which words changed, file by file (MEASURED, by diff against land_r23; both makers take land_r23 as their source and only read it):
+- parts/README.md, 2 lines: the heading is now "## Revision 19: landing 23, Redraw Mend 4 (…)", and the naming sentence is now "Root named this landing Redraw Mend 4 (PAB78); the name Redraw Mend 3 stays with revision 18, the land plaque."
+- parts/kit_parts_status.json and parts/kit_parts_measured.json, 2 lines each (the revision string and the gold frame row's words or note): "Redraw Mend 3 (gold frame)" becomes "Redraw Mend 4". Both still load as JSON, and with the name swapped back they equal land_r23's.
+- parts/kit_parts_status.tsv and parts/kit_parts_measured.tsv, 1 line each (the gold frame row): the same swap.
+- STAGE-PLAN-R23B.md: the title; the naming sentence (it also names land_r23 as the first build, kept as a record); the 3 DRYRUN commands' PLAN path; the 7 paths out/pab77/land_r23/ become out/pab78/land_r23b/; the 5 parts rows' sha256 and bytes; and the name in the replace row.
+- COMMIT-MSG-R23B.txt: the subject now says "Redraw Mend 4", and the line "Prepared by painter_ab (PAB77; built again under PAB78) from STAGE-PLAN-R23B.md".
+
+Your two checks, by code, on the 21 files that go to main (the 5 parts files, the piece and the 15 drafts), by name and by content (MEASURED):
+- Files holding "Redraw Mend 3 (gold frame)": 0.
+- "Redraw Mend 3" alone: 6 places, all revision 18, the land plaque. These are README line 406 (the heading "## Revision 18: Redraw Mend 3 (redraw/plaque.land.plaque.png)"), README line 420 (my new naming sentence, which names revision 18), and the plaque.land row in each of the other 4 parts files ("PAB-REDRAW-40, Redraw Mend 3, root's pick 430"). The JSON paths are redraw_parts/plaque.land/plaque/words and /note; the tsv line is 214 in both, plaque.land.
+
+Names: the 15 new draft names were checked again against main's tree at 519f7bb (read through the GitHub API) and against my other plans, leaving out land_r23's own plan: 0 clashes. The parts and redraw names stand at their own paths on main.
+
+DRYRUN, last lines of each of the 3 runs: "CHECK FAILED free disk 1403 MiB is under the 1450 MiB floor", then "checks failed: 1", "STOP: 1 check(s) failed; nothing written.", "exit 3". Stage7: 15 rows, 15 links. Parts: 5 replaced. Redraw: 1 picture replaced, ba3c92d0… -&gt; f16b41cf…
+
+Counts: new bytes written for job 1 come to 1,543,588 B (files with link count 1), under the 1,600,000 B you allowed.
+
+Writes outside r6/:
+- PAB76: none that I know of (MEASURED by a search of files I own changed since 8:34 AM; /tmp/p76a.png and /tmp/p76b.png are not mine as far as I know, UNKNOWN).
+- PAB77: /tmp/p77m/, 3,481,357 B (main's 5 parts files and tree.txt, read through gh). Kept, not deleted.
+- PAB78: one scratch file /tmp/x, which I wrote and removed within seconds (0 B now). Nothing else. Nothing under /dev/shm. /home/user/.perplexity/attachments/ is the mail system's, not mine.
+
+Free disk now: 1,471,471,616 B. Job 2 is on its way, due 10:10 AM.
+[no attachments]

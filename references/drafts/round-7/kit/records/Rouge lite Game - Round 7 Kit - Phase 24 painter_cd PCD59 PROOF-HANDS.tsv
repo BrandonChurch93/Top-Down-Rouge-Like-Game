@@ -1,0 +1,73 @@
+row	exact still	hand	exposure screen, not proof	evidence
+4	AT1-1_m3_t1	look_developer_a	NO for exact no-record requirement	r6/marks/briefs/dec01_p24/LDA-P24-3_sent.txt:6,10–11
+4	AT1-1_m3_t1	look_developer_b	NO; exposure established	r6/marks/out/pcd48/PHASE24-PACKETS.md:37 (named original mask, paint, witness or read record)
+4	AT1-1_m3_t1	horse_builder_a	NO; exposure established	r6/marks/out/pcd48/PHASE24-PACKETS.md:37 (named original mask, paint, witness or read record)
+4	AT1-1_m3_t1	horse_builder_b	NO; exposure established	r6/marks/out/pcd48/PHASE24-PACKETS.md:37 (named original mask, paint, witness or read record)
+4	AT1-1_m3_t1	knight_builder_a	UNKNOWN; no record found, not qualified	No exact exposure found in screened records (PROOF-SEARCH.tsv, row 4, 92 candidate paths); checked r6/marks/out/pcd48/PHASE24-PACKETS.md:37 and newer Phase 24 orders. Own/root confirmation required.
+4	AT1-1_m3_t1	knight_builder_b	UNKNOWN; no record found, not qualified	No exact exposure found in screened records (PROOF-SEARCH.tsv, row 4, 92 candidate paths); checked r6/marks/out/pcd48/PHASE24-PACKETS.md:37 and newer Phase 24 orders. Own/root confirmation required.
+4	AT1-1_m3_t1	painter_ab	NO for exact no-record requirement	r6/marks/briefs/dec01_p24/PAB65_sent.txt:6,11–12
+4	AT1-1_m3_t1	painter_ef	NO; exposure established	r6/marks/out/pcd48/PHASE24-PACKETS.md:37 (named original mask, paint, witness or read record); r6/kit/ROOT-PICKS-376-ON.md:77 (pick 419)
+4	AT1-1_m3_t1	painter_cd	NO; exposure established	r6/marks/out/pcd48/PHASE24-PACKETS.md:37 (named original mask, paint, witness or read record)
+5	AT1-1_m4_t1	look_developer_a	UNKNOWN; no record found, not qualified	No exact exposure found in screened records (PROOF-SEARCH.tsv, row 5, 136 candidate paths); checked r6/marks/out/pcd48/PHASE24-PACKETS.md:58 and newer Phase 24 orders. Own/root confirmation required.
+5	AT1-1_m4_t1	look_developer_b	NO; exposure established	r6/marks/out/pcd48/PHASE24-PACKETS.md:58 (named original mask, paint, witness or read record)
+5	AT1-1_m4_t1	horse_builder_a	NO; exposure established	r6/marks/out/pcd48/PHASE24-PACKETS.md:58 (named original mask, paint, witness or read record)
+5	AT1-1_m4_t1	horse_builder_b	NO; exposure established	r6/marks/out/pcd48/PHASE24-PACKETS.md:58 (named original mask, paint, witness or read record)
+5	AT1-1_m4_t1	knight_builder_a	UNKNOWN; no record found, not qualified	No exact exposure found in screened records (PROOF-SEARCH.tsv, row 5, 136 candidate paths); checked r6/marks/out/pcd48/PHASE24-PACKETS.md:58 and newer Phase 24 orders. Own/root confirmation required.
+5	AT1-1_m4_t1	knight_builder_b	HOLD; related witness record, target viewing UNKNOWN	r6/marks/inbox/ROOT-CHECK-x_kbb_P24_8_m9_stage2_r1.tsv:1–8 (source m9 proof; row-5 linkage comes from PATH-10:5 and PAB67:23)
+5	AT1-1_m4_t1	painter_ab	NO for exact no-record requirement	r6/marks/briefs/dec01_p24/PAB64_sent.txt:6,13; r6/marks/briefs/dec01_p24/PAB67_sent.txt:23
+5	AT1-1_m4_t1	painter_ef	NO; exposure established	r6/marks/out/pcd48/PHASE24-PACKETS.md:58 (named original mask, paint, witness or read record); r6/kit/ROOT-PICKS-376-ON.md:77 (pick 419)
+5	AT1-1_m4_t1	painter_cd	NO; exposure established	r6/marks/out/pcd48/PHASE24-PACKETS.md:58 (named original mask, paint, witness or read record)
+7	AT93-1_m6_t2	look_developer_a	NO for exact no-record requirement	r6/marks/briefs/dec01_p24/LDA-P24-3_sent.txt:6,34–35
+7	AT93-1_m6_t2	look_developer_b	NO; exposure established	r6/marks/out/pcd48/PHASE24-PACKETS.md:39 (named original mask, paint, witness or read record)
+7	AT93-1_m6_t2	horse_builder_a	NO; exposure established	r6/marks/out/pcd48/PHASE24-PACKETS.md:39 (named original mask, paint, witness or read record)
+7	AT93-1_m6_t2	horse_builder_b	NO; exposure established	r6/marks/out/pcd48/PHASE24-PACKETS.md:39 (named original mask, paint, witness or read record)
+7	AT93-1_m6_t2	knight_builder_a	UNKNOWN; no record found, not qualified	No exact exposure found in screened records (PROOF-SEARCH.tsv, row 7, 102 candidate paths); checked r6/marks/out/pcd48/PHASE24-PACKETS.md:39 and newer Phase 24 orders. Own/root confirmation required.
+7	AT93-1_m6_t2	knight_builder_b	UNKNOWN; no record found, not qualified	No exact exposure found in screened records (PROOF-SEARCH.tsv, row 7, 102 candidate paths); checked r6/marks/out/pcd48/PHASE24-PACKETS.md:39 and newer Phase 24 orders. Own/root confirmation required.
+7	AT93-1_m6_t2	painter_ab	NO for exact no-record requirement	r6/marks/briefs/dec01_p24/PAB65_sent.txt:6
+7	AT93-1_m6_t2	painter_ef	NO; exposure established	r6/marks/out/pcd48/PHASE24-PACKETS.md:39 (named original mask, paint, witness or read record); r6/kit/ROOT-PICKS-376-ON.md:77 (pick 419)
+7	AT93-1_m6_t2	painter_cd	NO; exposure established	r6/marks/out/pcd48/PHASE24-PACKETS.md:39 (named original mask, paint, witness or read record)
+9	AT2-5_m1_t1	look_developer_a	NO for exact no-record requirement	r6/marks/briefs/dec01_p24/LDA-P24-3_sent.txt:6,58–59
+9	AT2-5_m1_t1	look_developer_b	NO; exposure established	r6/marks/out/pcd48/PHASE24-PACKETS.md:41 (named original mask, paint, witness or read record)
+9	AT2-5_m1_t1	horse_builder_a	NO; exposure established	r6/marks/out/pcd48/PHASE24-PACKETS.md:41 (named original mask, paint, witness or read record)
+9	AT2-5_m1_t1	horse_builder_b	NO; exposure established	r6/marks/out/pcd48/PHASE24-PACKETS.md:41 (named original mask, paint, witness or read record)
+9	AT2-5_m1_t1	knight_builder_a	UNKNOWN; no record found, not qualified	No exact exposure found in screened records (PROOF-SEARCH.tsv, row 9, 91 candidate paths); checked r6/marks/out/pcd48/PHASE24-PACKETS.md:41 and newer Phase 24 orders. Own/root confirmation required.
+9	AT2-5_m1_t1	knight_builder_b	NO for exact no-record requirement	r6/marks/briefs/dec01_p24/KBB-P24-1_sent.txt:4,7–8
+9	AT2-5_m1_t1	painter_ab	UNKNOWN; no record found, not qualified	No exact exposure found in screened records (PROOF-SEARCH.tsv, row 9, 91 candidate paths); checked r6/marks/out/pcd48/PHASE24-PACKETS.md:41 and newer Phase 24 orders. Own/root confirmation required.
+9	AT2-5_m1_t1	painter_ef	NO; exposure established	r6/marks/out/pcd48/PHASE24-PACKETS.md:41 (named original mask, paint, witness or read record); r6/kit/ROOT-PICKS-376-ON.md:77 (pick 419)
+9	AT2-5_m1_t1	painter_cd	NO; exposure established	r6/marks/out/pcd48/PHASE24-PACKETS.md:41 (named original mask, paint, witness or read record)
+16	AT3-1_m1_t1	look_developer_a	UNKNOWN; no record found, not qualified	No exact exposure found in screened records (PROOF-SEARCH.tsv, row 16, 145 candidate paths); checked r6/marks/out/pcd48/PHASE24-PACKETS.md:63 and newer Phase 24 orders. Own/root confirmation required.
+16	AT3-1_m1_t1	look_developer_b	NO; exposure established	r6/marks/out/pcd48/PHASE24-PACKETS.md:63 (named original mask, paint, witness or read record)
+16	AT3-1_m1_t1	horse_builder_a	NO for exact no-record requirement	r6/marks/briefs/dec01_p24/HBA-P24-8_sent.txt:6; r6/marks/briefs/dec01_p24/HBA-P24-9_sent.txt:4–18
+16	AT3-1_m1_t1	horse_builder_b	NO; exposure established	r6/marks/out/pcd48/PHASE24-PACKETS.md:63 (named original mask, paint, witness or read record)
+16	AT3-1_m1_t1	knight_builder_a	NO for exact no-record requirement	r6/marks/briefs/dec01_p24/KBA-P24-3_sent.txt:8; r6/marks/briefs/dec01_p24/KBA-P24-3b_sent.txt:5–12
+16	AT3-1_m1_t1	knight_builder_b	UNKNOWN; no record found, not qualified	No exact exposure found in screened records (PROOF-SEARCH.tsv, row 16, 145 candidate paths); checked r6/marks/out/pcd48/PHASE24-PACKETS.md:63 and newer Phase 24 orders. Own/root confirmation required.
+16	AT3-1_m1_t1	painter_ab	NO for exact no-record requirement	r6/marks/briefs/dec01_p24/PAB68_sent.txt:8,13–17
+16	AT3-1_m1_t1	painter_ef	UNKNOWN; no record found, not qualified	No exact exposure found in screened records (PROOF-SEARCH.tsv, row 16, 145 candidate paths); checked r6/marks/out/pcd48/PHASE24-PACKETS.md:63 and newer Phase 24 orders. Own/root confirmation required.
+16	AT3-1_m1_t1	painter_cd	NO; exposure established	r6/marks/out/pcd48/PHASE24-PACKETS.md:63 (named original mask, paint, witness or read record)
+19	AT3-1_m4_t1	look_developer_a	NO for exact no-record requirement	r6/marks/inbox/x_lda_P24_7_row19/LDA-P24-7 AT3-1_m4_t1.md:11–36,114–115
+19	AT3-1_m4_t1	look_developer_b	NO; exposure established	r6/marks/out/pcd48/PHASE24-PACKETS.md:65 (named original mask, paint, witness or read record)
+19	AT3-1_m4_t1	horse_builder_a	UNKNOWN; no record found, not qualified	No exact exposure found in screened records (PROOF-SEARCH.tsv, row 19, 148 candidate paths); checked r6/marks/out/pcd48/PHASE24-PACKETS.md:65 and newer Phase 24 orders. Own/root confirmation required.
+19	AT3-1_m4_t1	horse_builder_b	NO; exposure established	r6/marks/out/pcd48/PHASE24-PACKETS.md:65 (named original mask, paint, witness or read record)
+19	AT3-1_m4_t1	knight_builder_a	NO for exact no-record requirement	r6/marks/briefs/dec01_p24/KBA-P24-3b_sent.txt:19–30
+19	AT3-1_m4_t1	knight_builder_b	NO for exact no-record requirement	r6/marks/briefs/dec01_p24/KBB-P24-10_sent.txt:6
+19	AT3-1_m4_t1	painter_ab	NO for exact no-record requirement	r6/marks/briefs/dec01_p24/PAB68_sent.txt:8,13–17
+19	AT3-1_m4_t1	painter_ef	UNKNOWN; no record found, not qualified	No exact exposure found in screened records (PROOF-SEARCH.tsv, row 19, 148 candidate paths); checked r6/marks/out/pcd48/PHASE24-PACKETS.md:65 and newer Phase 24 orders. Own/root confirmation required.
+19	AT3-1_m4_t1	painter_cd	NO; exposure established	r6/marks/out/pcd48/PHASE24-PACKETS.md:65 (named original mask, paint, witness or read record)
+36	AT21-3_m1_t1	look_developer_a	NO for exact no-record requirement	r6/marks/briefs/dec01_p24/LDA-P24-1_sent.txt:8–13
+36	AT21-3_m1_t1	look_developer_b	NO; exposure established	r6/marks/out/pcd48/PHASE24-PACKETS.md:72 (named original mask, paint, witness or read record)
+36	AT21-3_m1_t1	horse_builder_a	NO for exact no-record requirement	r6/marks/briefs/dec01_p24/HBA-P24-1_sent.txt:4
+36	AT21-3_m1_t1	horse_builder_b	NO; exposure established	r6/marks/out/pcd48/PHASE24-PACKETS.md:72 (named original mask, paint, witness or read record)
+36	AT21-3_m1_t1	knight_builder_a	NO; exposure established	r6/marks/out/pcd48/PHASE24-PACKETS.md:72 (named original mask, paint, witness or read record)
+36	AT21-3_m1_t1	knight_builder_b	NO for exact no-record requirement	r6/marks/inbox/x_kbb_P24_9_row36/KBB-P24-9-CHECK.md:8–13,34–48
+36	AT21-3_m1_t1	painter_ab	NO for exact no-record requirement	r6/marks/briefs/dec01_p24/PAB67_sent.txt:8,14–15
+36	AT21-3_m1_t1	painter_ef	UNKNOWN exact record; reserved blind candidate only	r6/kit/ROOT-PICKS-376-ON.md:90 (pick 429)
+36	AT21-3_m1_t1	painter_cd	NO; exposure established	r6/marks/out/pcd48/PHASE24-PACKETS.md:72 (named original mask, paint, witness or read record)
+45	AT23-6_m3_t1	look_developer_a	NO for exact no-record requirement	r6/marks/inbox/x_lda_P24_4_row45/LDA-P24-4-row45.md:5–15,80
+45	AT23-6_m3_t1	look_developer_b	NO; exposure established	r6/marks/out/pcd48/PHASE24-PACKETS.md:53 (named original mask, paint, witness or read record)
+45	AT23-6_m3_t1	horse_builder_a	NO for exact no-record requirement	r6/marks/briefs/dec01_p24/HBA-P24-7_sent.txt:6
+45	AT23-6_m3_t1	horse_builder_b	NO; exposure established	r6/marks/out/pcd48/PHASE24-PACKETS.md:53 (named original mask, paint, witness or read record)
+45	AT23-6_m3_t1	knight_builder_a	NO for exact no-record requirement	r6/marks/briefs/dec01_p24/KBA-P24-2_sent.txt:6,9
+45	AT23-6_m3_t1	knight_builder_b	NO for exact no-record requirement	r6/marks/inbox/x_kbb_P24_11_row45/KBB-P24-11-CHECK.md:11–15,97–111
+45	AT23-6_m3_t1	painter_ab	NO for exact no-record requirement	r6/marks/briefs/dec01_p24/PAB73_sent.txt:6,18–21
+45	AT23-6_m3_t1	painter_ef	UNKNOWN; no record found, not qualified	No exact exposure found in screened records (PROOF-SEARCH.tsv, row 45, 114 candidate paths); checked r6/marks/out/pcd48/PHASE24-PACKETS.md:53 and newer Phase 24 orders. Own/root confirmation required.
+45	AT23-6_m3_t1	painter_cd	NO; exposure established	r6/marks/out/pcd48/PHASE24-PACKETS.md:53 (named original mask, paint, witness or read record)
