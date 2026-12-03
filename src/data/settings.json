@@ -4743,6 +4743,13 @@
     "raw": "5.0",
     "value": 5
   },
+  "runner.burst_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1.0 s",
+    "unitInValue": "s",
+    "value": 1
+  },
   "runner.caltrop.spacing_L": {
     "kind": "number",
     "parsed": true,
@@ -4779,6 +4786,13 @@
     "parsed": true,
     "raw": "0.6",
     "value": 0.6
+  },
+  "runner.helpers_at_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "15 s",
+    "unitInValue": "s",
+    "value": 15
   },
   "runner.opening_s": {
     "kind": "number",

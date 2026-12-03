@@ -26,7 +26,7 @@ export function readProseSettings(byPath, planDir, settings, where) {
     const [name, planFile, pattern, why] = r.cells;
     const at = `${where.path} line ${r.line}`;
     if (!name || !planFile || !pattern || !why) throw new ProseSettingError(`${at}: four columns are needed`);
-    if (!/^[A-Za-z][A-Za-z0-9_]*$/.test(name)) throw new ProseSettingError(`${at}: ${name} is no name of a setting`);
+    if (!/^[A-Za-z][A-Za-z0-9_]*(?:\.[A-Za-z][A-Za-z0-9_]*)*$/.test(name)) throw new ProseSettingError(`${at}: ${name} is no name of a setting`);
     if (Object.hasOwn(settings, name) || Object.hasOwn(values, name)) throw new ProseSettingError(`${at}: ${name} is a setting already; the plan's own stands and no second one is made`);
     const places = pattern.split('<n>');
     if (places.length !== 2) throw new ProseSettingError(`${at}: the words name ${places.length - 1} places of a number; one <n> is needed`);

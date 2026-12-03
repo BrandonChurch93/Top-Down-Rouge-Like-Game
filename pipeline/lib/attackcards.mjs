@@ -12,6 +12,30 @@
 //                                    by name when a row no longer says what the plan says, when a card has no
 //                                    row, or when a row has no card.
 // A card whose words name no mark and none of the neutral words is still "no mark": the row says so.
+//
+// PICK (game-plan/ENEMIES-behaviours.md l.36, "A ground mark is danger paint on the floor that shows a hit
+// before it lands"): a neutral cue (a spawn mark, an aura outline, an entry mark) is no ground mark, so a card
+// whose line names only neutral words lays none.
+// PICK (game-plan/ENEMIES-behaviours.md l.40, the list after "`attack.<card>.ground_mark_for_regular = none`
+// on"): a card of that list still counts as a card with a mark (an elite, a giant, a boss or a lord lays it);
+// `regularNone` and `laysForRegular` say what a regular lays, and the counts give both cuts.
+// PICK (game-plan/ENEMIES-lords.md l.32, "FX6 assignments (LR17)"): a lord card whose only treatment in that
+// line is the neutral one lays no mark; every other lays one.
+// PICK (game-plan/ENEMIES-bosses.md l.605, the giants' table, and each boss card's attack table): a boss's attack
+// lays what its kit card lays (the row's own Mark cell is kept beside it as ownMarks and ownMarkWords); a giant
+// has its inherited move of the behaviours and its added kit card.
+// PICK (game-plan/ENEMIES-elites.md l.541, "Bell-Arc"): the Bell-Arc is a mark of the shape cone (the plan's
+// sentence of the shapes holds no arc); the card's form is the elites owner's word, arc.
+// PICK (kit/07-QUALITY-BAR.md l.41, M9 "each attack card of the data"): the form of a card is a name of its
+// owner's list (D for the behaviours, the elites and the lords owners for theirs, the kit cards by their mark),
+// one row a card in pipeline/attack-cards.where.tsv; the plan gives no word for a form.
+// PICK (game-plan/ENEMIES-behaviours.md l.80 on, the fields When, Tell, Strike, Recovery): tell_s, strike_s and
+// recovery_s are the time the field opens with (or its one time); cooldown_s the one time beside the word
+// cooldown; strikeClass the one damage class of the Strike; a field that gives no single reading is listed under
+// `unclear` with the plan's words and never guessed.
+// PICK (game-plan/ENEMIES-behaviours.md l.80 on, the field Strike): a Strike that names two damage classes gives
+// `strikeClasses` (both, in the plan's order) and no `strikeClass`; a Strike that opens with the plan's words of
+// no damage gives `noDamage` and no class.
 import { parseTsv, cmp } from './util.mjs';
 
 export class AttackCardError extends Error {}
@@ -117,6 +141,8 @@ function groundMarkOf(tell, eliteField, v) {
 }
 
 const WARNING = 'he wind-up is the warning, ';
+/** A Strike field that opens by saying the strike does no damage: "No damage.", "0.18 s, zero direct damage.", "No direct harm." */
+const NO_DAMAGE = new RegExp(`^(?:${NUM} s, )?(?:zero|no) (?:direct )?(?:damage|harm)\\b`, 'i');
 /** A text without its brackets (nested ones too). */
 function bare(text) { let t = text; for (;;) { const n = t.replace(/\s*\([^()]*\)/g, ''); if (n === t) return t; t = n; } }
 
@@ -146,9 +172,21 @@ function commonOfEnemy(card, p, classWords) {
   const cool = [...when.matchAll(new RegExp('(?:`cooldown_s` |[Cc]ooldown )' + `(${NUM}) s\\b|(${NUM}) s cooldown\\b`, 'g'))];
   if (cool.length === 1) put('cooldown_s', Number(cool[0][1] ?? cool[0][2]), 'When', 'the one time beside the word cooldown');
   else if (cool.length > 1) unclear.push({ name: 'cooldown_s', field: 'When', why: `${cool.length} times stand beside the word cooldown`, words: when });
-  const named = [...new Set([...first('Strike').matchAll(new RegExp(`\\b(${classWords.join('|')})\\b`, 'g'))].map((m) => m[1]))];
+  // The damage class of the strike: the one the first sentence names; when it names none, the field may open
+  // by saying the strike does no damage (then there is no class), else the one class the whole field names.
+  const namesIn = (text) => [...new Set([...text.matchAll(new RegExp(`\\b(${classWords.join('|')})\\b`, 'g'))].map((m) => m[1]))];
+  const strike = card.fields.Strike?.raw ?? '';
+  const named = namesIn(first('Strike'));
+  const several = (list, where) => { out.strikeClass = null; out.strikeClasses = list; unclear.push({ name: 'strikeClass', field: 'Strike', why: `${where} names ${list.length} damage classes`, words: where === 'the first sentence' ? first('Strike') : strike }); };
   if (named.length === 1) put('strikeClass', named[0], 'Strike', 'the one damage class the first sentence names');
-  else { out.strikeClass = null; if (named.length > 1) { out.strikeClasses = named; unclear.push({ name: 'strikeClass', field: 'Strike', why: `the first sentence names ${named.length} damage classes`, words: first('Strike') }); } }
+  else if (named.length > 1) several(named, 'the first sentence');
+  else if (NO_DAMAGE.test(first('Strike'))) { out.strikeClass = null; put('noDamage', true, 'Strike', 'the field opens by saying the strike does no damage'); }
+  else {
+    const all = namesIn(strike);
+    if (all.length === 1) put('strikeClass', all[0], 'Strike', 'the one damage class the field names, after its first sentence');
+    else if (all.length > 1) several(all, 'the field');
+    else out.strikeClass = null;
+  }
   return { common: out, from, unclear };
 }
 

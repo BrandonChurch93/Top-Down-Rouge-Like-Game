@@ -9680,6 +9680,18 @@
     "ownerBy": "sentences that agree",
     "source": "sentence"
   },
+  "runner.burst_s": {
+    "file": "game-plan/ENEMIES-bosses.md",
+    "line": 541,
+    "nameIsAPick": "PICK: the plan names the gap (`runner.burst_every_s`) and gives the burst's length no name; the name is the one the boss roles read (the pick of the boss roles owner, agent/boss-roles), beside the plan's own `runner.` settings",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 6
+    },
+    "words": "it bursts to Sprint for 1.0 s, kicking up dust"
+  },
   "runner.caltrop.spacing_L": {
     "also": [
       {
@@ -9768,6 +9780,18 @@
     "line": 580,
     "ownerBy": "sentences that agree",
     "source": "sentence"
+  },
+  "runner.helpers_at_s": {
+    "file": "game-plan/ENEMIES-bosses.md",
+    "line": 546,
+    "nameIsAPick": "PICK: the plan gives the moment the Runner's helpers are let loose no name; the name is the one the boss roles read (the pick of the boss roles owner, agent/boss-roles), beside the plan's own `runner.` settings",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 7
+    },
+    "words": "let loose at 15 s to run at the rider's flank"
   },
   "runner.opening_s": {
     "also": [

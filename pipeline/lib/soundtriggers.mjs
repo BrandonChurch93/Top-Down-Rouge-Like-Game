@@ -123,14 +123,17 @@ export function readSoundTriggers(made, coverage, where) {
     if (!id) throw new SoundTriggerError(`The weapon table's row "${r.Weapon.raw}" names no weapon of the Armoury`);
     facts[id] = { element: r.Element.raw, evolvedId: made.weapons[id].armoury['Evolved ID'] };
   }
-  const elements = [...new Set(Object.keys(made.weapons).map((id) => facts[id]?.element).filter(Boolean))];
+  // The weapons and the fusions by their ids in order, as the made files hold them: the lines of a cue do not
+  // depend on the order the build happens to hold them in.
+  const weaponOrder = Object.keys(made.weapons).sort(), fusionOrder = Object.keys(made.fusions).sort();
+  const elements = [...new Set(weaponOrder.map((id) => facts[id]?.element).filter(Boolean))];
   const mutationId = (line) => `${W.words.mutationPrefix}${line}`;
   const weaponsOf = (element) => {
     const out = [];
-    for (const id of Object.keys(made.weapons)) if (facts[id]?.element === element) out.push(id, facts[id].evolvedId);
+    for (const id of weaponOrder) if (facts[id]?.element === element) out.push(id, facts[id].evolvedId);
     // PICK (game-plan/SOUND.md l.408 to l.413, the six finishes, name no fusion): a fusion's fall takes the
     // finish of its first parent, as the catalogue orders the parents. The sound owner's pick, kept.
-    for (const [id, f] of Object.entries(made.fusions)) if (facts[f.parents[0]]?.element === element) out.push(id);
+    for (const id of fusionOrder) if (facts[made.fusions[id].parents[0]]?.element === element) out.push(id);
     out.push(mutationId(element.toLowerCase()));
     return out;
   };

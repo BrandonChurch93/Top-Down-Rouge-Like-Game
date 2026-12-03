@@ -5,7 +5,7 @@ import { cmp } from './util.mjs';
 
 const union = (names) => (names.length ? names.sort(cmp).map((n) => `\n  | ${JSON.stringify(n)}`).join('') : ' never');
 
-function wholeText({ ownTables, views, kitCardCodes, relicIds, planTableSlugs, settings, strings, rankCards, cues, music }) {
+function wholeText({ soundTriggers, attackCards, ownTables, views, kitCardCodes, relicIds, planTableSlugs, settings, strings, rankCards, cues, music }) {
   const kinds = [...new Set(Object.values(settings).map((s) => s.kind))];
   // A switch is on or off: the two words are the plan's own (the Values cells of its flag settings name them).
   const flagWords = { on: true, off: false };
@@ -27,6 +27,8 @@ import kitCardsJson from './kit-cards.json';
 import enemyCardMeasuresJson from './enemy-card-measures.json';
 import relicsJson from './relics.json';
 import tablesJson from './tables.json';
+import attackCardsJson from './attack-cards.json';
+import soundTriggersJson from './sound-triggers.json';
 ${planTableSlugs.map((n, i) => `import planTable${i}Json from './plan-tables/${n}.json';`).join('\n')}
 import manifestJson from './MANIFEST.json';
 
@@ -416,6 +418,94 @@ export function dataTableNumbers<T extends DataTableName>(name: T, id: DataTable
   return [...(c.value as number[])];
 }
 
+// The attack cards under one shape: every enemy card with a Tell and a Strike (the behaviours, the elites, the
+// lords), every kit card of the bosses file, and every boss and giant card with its attacks. For each its form
+// by name, the danger mark on the ground its plan line names (or none), and the measures every card shares.
+export type AttackCardSet =${union([...attackCards.sets])};
+/** The plan's own term for a danger mark on the ground. */
+export type AttackMarkTerm =${union(attackCards.terms.map((t) => t.term))};
+/** The shape of a mark: one of the plan's words for it. */
+export type AttackMarkShape =${union([...attackCards.shapes])};
+export type AttackCardForm =${union([...new Set(Object.values(attackCards.forms).flat())].sort())};
+/** One mark a card names. words: the plan's words found. count: the count the plan writes before the term, where it writes one. */
+export interface AttackMark { term: AttackMarkTerm; shape: AttackMarkShape; words: string[]; count?: number; countWords?: string }
+/**
+ * The ground mark of a card. lays: the card's plan line names a danger mark. regularNone: the plan says a regular
+ * lays none for it (ground_mark_for_regular = none); then marks are what a regular still lays (a puddle's ring),
+ * eliteMarks the mark when an elite, a giant, a boss or a lord uses the move, and laysForRegular says whether
+ * marks holds any. neutral: the plan's words of a harmless cue found in the Tell (never a danger mark).
+ */
+export interface AttackGroundMark { lays: boolean; regularNone: boolean; laysForRegular?: boolean; marks: AttackMark[]; eliteMarks?: AttackMark[]; neutral: string[] }
+/** A measure the rule could not read from one place: its name, the field, why, and the plan's words. */
+export interface AttackCardUnclear { name: string; field: string; why: string; words: string }
+/** One attack card. card: the plan's heading (an enemy card) or the kit card's code. strikeUpTo: the Strike opens "Up to". lordMark: the treatment of a lord card's mark. */
+export interface AttackCard {
+  set: AttackCardSet; card: string; file: string; form: AttackCardForm; groundMark: AttackGroundMark;
+  tell_s?: number; strike_s?: number; strikeUpTo?: boolean; recovery_s?: number; cooldown_s?: number;
+  strikeClass: string | null; strikeClasses?: string[]; noDamage?: boolean; unclear: AttackCardUnclear[];
+  code?: string; lordMark?: { treatment: string; fx?: string }[]; name?: string; who?: string;
+}
+/** One attack of a boss or a giant: a row of the boss's attack table (kit), a giant's inherited move or its added attack. */
+export interface BossAttack { kind: 'kit' | 'inherited' | 'added'; name?: string; kitCard?: string; card?: string; set?: AttackCardSet; form: AttackCardForm; lays: boolean; marks: AttackMarkTerm[]; ownMarks?: AttackMarkTerm[]; ownMarkWords?: string; ownMarksAreTheKitCards?: boolean }
+export interface BossAttackCard { land: string; name: string; role?: string; giantOf?: string; file: string; attacks: BossAttack[] }
+export interface AttackCardCount { cards: number; withMark: number; withoutMark: number; noneForARegular: number; noneForARegularAtAll: number }
+export interface AttackCards {
+  sets: AttackCardSet[]; forms: Record<AttackCardSet, AttackCardForm[]>; shapes: AttackMarkShape[]; terms: { term: AttackMarkTerm; shape: AttackMarkShape }[]; classes: string[];
+  counts: { enemy: AttackCardCount; kit: AttackCardCount; bySet: Record<AttackCardSet, AttackCardCount>; bosses: Record<string, number> };
+  cards: AttackCard[]; bosses: BossAttackCard[];
+}
+export const attackCards = attackCardsJson as unknown as AttackCards;
+/** The cards of one set in the plan's order. */
+export function attackCardsOf(set: AttackCardSet): AttackCard[] { return attackCards.cards.filter((c) => c.set === set); }
+/** Whether the set holds a card of that heading (a kit card: of that code). */
+export function attackCardHas(set: AttackCardSet, card: string): boolean { return attackCards.cards.some((c) => c.set === set && c.card === card); }
+/** One card by its set and the plan's heading (a kit card: its code). Throws when the set holds no such card. */
+export function attackCard(set: AttackCardSet, card: string): AttackCard {
+  const c = attackCards.cards.find((x) => x.set === set && x.card === card);
+  if (!c) throw new Error('the attack cards of ' + set + ' hold no card ' + card);
+  return c;
+}
+/** The form of a card, by name. */
+export function attackCardForm(set: AttackCardSet, card: string): AttackCardForm { return attackCard(set, card).form; }
+/** Whether a card lays a danger mark on the ground. forRegular: for a regular enemy using a card of the behaviours. */
+export function attackCardLaysMark(set: AttackCardSet, card: string, forRegular = false): boolean {
+  const g = attackCard(set, card).groundMark;
+  return forRegular && g.regularNone ? g.laysForRegular === true : g.lays;
+}
+/** The boss and giant cards with their attacks, of one land (its code) or of all. */
+export function bossAttackCards(land?: string): BossAttackCard[] { return attackCards.bosses.filter((b) => land === undefined || b.land === land); }
+/** The counts of the cards with a mark and without (quality bar M9). */
+export function groundMarkCounts(): AttackCards['counts'] { return attackCards.counts; }
+
+// What fires each sound cue: for every cue of the plan's sound list (the music lines among them) its lines of
+// trigger and key. A key's parts are joined by SOUND_KEY_JOIN; SOUND_KEY_ANY in a part stands for any.
+export type SoundTriggerName =${union(soundTriggers.triggers.map((t) => t.name))};
+/** Who tells the trigger: the rules' events of today, the asks of CONTRACT 3, the app, the scene. */
+export type SoundTriggerSource =${union([...new Set(soundTriggers.triggers.map((t) => t.source))])};
+export interface SoundTrigger { name: SoundTriggerName; source: SoundTriggerSource; event?: string; key: string }
+export interface SoundTriggerLine { trigger: SoundTriggerName; key: string }
+export interface SoundTriggers {
+  any: string; join: string; triggers: SoundTrigger[]; cues: Record<SoundCueId, SoundTriggerLine[]>; loose: SoundCueId[];
+  counts: { cues: number; music: number; lines: number; loose: number; byTrigger: Record<string, number>; bySource: Record<string, number>; mapRows: number; mapMemberRows: number; mapRowsWithoutCue: number; unresolved: number };
+}
+export const soundTriggers = soundTriggersJson as unknown as SoundTriggers;
+export const SOUND_KEY_ANY: string = soundTriggersJson.any;
+export const SOUND_KEY_JOIN: string = soundTriggersJson.join;
+/** The lines of one cue. Throws when the plan's sound list holds no such cue. */
+export function soundTriggerLines(cue: string): SoundTriggerLine[] {
+  const lines = (soundTriggers.cues as Record<string, SoundTriggerLine[]>)[cue];
+  if (!lines) throw new Error('the sound triggers hold no cue ' + cue);
+  return lines;
+}
+/** One trigger by its name. Throws when the list holds no such trigger. */
+export function soundTrigger(name: string): SoundTrigger {
+  const t = soundTriggers.triggers.find((x) => x.name === name);
+  if (!t) throw new Error('the sound triggers hold no trigger ' + name);
+  return t;
+}
+/** Whether a cue's moment is keyed by its own words (no beat of an attack, no event of the rules names it yet). */
+export function soundCueIsLoose(cue: string): boolean { return (soundTriggers.loose as string[]).includes(cue); }
+
 // The tables of the plan's files as the plan's own cells (the kept outputs the plan's check scripts read).
 export interface PlanFileTable { id: string; section: string[]; header: string[]; rows: string[][] }
 export interface PlanTableFile { file: string; tables: PlanFileTable[] }
@@ -459,6 +549,8 @@ const PARTS = [
   ['/** The named measures of the enemy cards, by the card\'s heading', 'enemy-card-measures'],
   ['// The relics, keyed by their setting names', 'relics'],
   ['// The tables of their own: the statuses', 'tables'],
+  ['// The attack cards under one shape:', 'attack-cards'],
+  ['// What fires each sound cue:', 'sound-triggers'],
   ['// The tables of the plan\'s files as the plan\'s own cells', 'plan-tables'],
   ['/** The hash of the whole data set.', 'manifest'],
 ];

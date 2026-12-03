@@ -20,6 +20,9 @@ import { readRelics } from './relics.mjs';
 import { readRelicCardLines, readFieldNumberSizes } from './extras.mjs';
 import { readOwnTables } from './owntables.mjs';
 import { readProseSettings } from './prosesettings.mjs';
+import { readAttackCards } from './attackcards.mjs';
+import { readSoundTriggers } from './soundtriggers.mjs';
+import { readWindowPromise } from './windowpromise.mjs';
 import { makeIndexTs } from './indexts.mjs';
 import { sha256, gitBlobId, stableJson, cmp, withoutAddresses, ADDRESS } from './util.mjs';
 
@@ -201,6 +204,10 @@ export function buildData(root, opt = {}) {
     ui[name] = JSON.parse(readSource(p));
     uiProv[name] = { file: p, sha256: sources[p].sha256 };
   }
+  // What is promised on a touch window (the plan's ruling, not the composed rules): three names added under
+  // window_rule, nothing changed. The provenance keeps the carried file's own hash and names what was added.
+  const windowPromise = readWindowPromise(firstRun.byPath, `${planDir}/rulings/LR515.md`, ui.rules);
+  uiProv.rules.added = { by: 'pipeline/lib/windowpromise.mjs', note: windowPromise.note, values: windowPromise.provenance };
 
   // The order of a relic's card lines as the plan's rows have it, and the sizes of a number in the field.
   // PICK: a file of the planning record that a view reads and that is not in this clone is read from the plan
@@ -242,6 +249,18 @@ export function buildData(root, opt = {}) {
   // achievements and the lessons, each a table of the plan found by a row of pipeline/tables.where.tsv.
   const tablesWhere = 'pipeline/tables.where.tsv';
   const ownTables = readOwnTables(firstRun.byPath, planDir, settings, { ...words.strings, ...otherWords.strings }, { path: tablesWhere, text: fs.readFileSync(path.join(root, tablesWhere), 'utf8') });
+
+  // The attack cards under one shape: form, ground mark and the shared measures of every enemy card, kit card
+  // and boss card (the count M9 must equal).
+  const marksWhere = 'pipeline/marks.where.tsv', attackCardsWhere = 'pipeline/attack-cards.where.tsv';
+  const attackCards = readAttackCards({ byPath: firstRun.byPath, planDir, settings, settingsProv, enemyCards: enemyCards.values, enemyProv: enemyCards.provenance, kitCards: kitCards.values, kitProv: kitCards.provenance, bossCards: levels.cards.values, bossProv: levels.cards.provenance, planTables },
+    { path: marksWhere, text: fs.readFileSync(path.join(root, marksWhere), 'utf8') }, { path: attackCardsWhere, text: fs.readFileSync(path.join(root, attackCardsWhere), 'utf8') });
+
+  // What fires each sound cue: the plan's cue rows and its own map of which thing uses which sound, read by the
+  // sound owner's rules, with the names of the events from pipeline/sound-triggers.where.tsv.
+  const soundWhere = 'pipeline/sound-triggers.where.tsv', coveragePath = `${soundDir}/coverage.tsv`;
+  const soundTriggers = readSoundTriggers({ cues: cues.rows, cueOrder: cues.order, cueProv: cues.provenance, musicOrder: music.order, catalogue: catalogue.values.groups, weapons: catalogue.weapons.values.weapons, fusions: catalogue.weapons.values.fusions, kitCards: kitCards.values, lands: levels.values.lands, firstRun: firstRun.values },
+    { path: coveragePath, text: readSource(coveragePath) }, { path: soundWhere, text: fs.readFileSync(path.join(root, soundWhere), 'utf8') });
 
   // The plan commit: every plan file read must be the file of that commit.
   let planCommitFull = null;
@@ -294,6 +313,10 @@ export function buildData(root, opt = {}) {
   put('provenance/enemy-card-measures.json', cardMeasures.provenance);
   put('tables.json', ownTables.values);
   put('provenance/tables.json', ownTables.provenance);
+  put('attack-cards.json', attackCards.value);
+  put('provenance/attack-cards.json', attackCards.provenance);
+  put('sound-triggers.json', soundTriggers.value);
+  put('provenance/sound-triggers.json', soundTriggers.provenance);
   put('views.json', views.values);
   put('provenance/views.json', views.provenance);
   put('levels.json', levels.values);
@@ -318,6 +341,8 @@ export function buildData(root, opt = {}) {
     settingsFromSentences: Object.values(settingsProv).filter((p) => p.source === 'sentence').length,
     settingsFromProse: proseSettings.count,
     ownTables: ownTables.counts,
+    attackCards: attackCards.counts,
+    soundTriggers: soundTriggers.counts,
     settingsByFile: bySource,
     settingsParsed: Object.values(settings).filter((s) => s.parsed).length,
     settingsNotParsed: Object.values(settings).filter((s) => !s.parsed).length,
@@ -365,7 +390,7 @@ export function buildData(root, opt = {}) {
     dataSetHashCovers: 'every made file of this folder but provenance/, MANIFEST.json, index.ts and the typed modules (*.ts): sha256 of the lines "<name>\\n<sha256 of the file>\\n" in name order',
     provenanceHash: hashOf(provFiles),
   };
-  const typed = makeIndexTs({ ownTables: ownTables.values, views: views.values, kitCardCodes: kitCards.values.order, relicIds: relics.values.order, planTableSlugs: Object.keys(planTables.values), settings, strings: { ...words.strings, ...otherWords.strings }, rankCards: words.rankCards, cues: cues.order, music: music.order });
+  const typed = makeIndexTs({ soundTriggers: soundTriggers.value, attackCards: attackCards.value, ownTables: ownTables.values, views: views.values, kitCardCodes: kitCards.values.order, relicIds: relics.values.order, planTableSlugs: Object.keys(planTables.values), settings, strings: { ...words.strings, ...otherWords.strings }, rankCards: words.rankCards, cues: cues.order, music: music.order });
   for (const [n, t] of Object.entries(typed)) { if (Object.hasOwn(files, n)) throw new Error(`data: two made files are named ${n}`); files[n] = t; }
   manifest.indexTsSha256 = sha256(files['index.ts']);
   manifest.typedModulesSha256 = Object.fromEntries(Object.keys(typed).filter((n) => n !== 'index.ts').sort(cmp).map((n) => [n, sha256(typed[n])]));
