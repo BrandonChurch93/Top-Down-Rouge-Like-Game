@@ -15,6 +15,14 @@ const prov = loadData('provenance/views.json');
 const settings = loadData('settings.json');
 const settingsProv = loadData('provenance/settings.json');
 const levels = loadData('levels.json');
+// These tests hold the views against the plan. A number of the prose that a line of pipeline/OVERRIDES.tsv changed
+// is put back here to the plan's value, which its record keeps; the lines themselves are tested in data.test.mjs.
+for (const [name, p] of Object.entries(prov.prose.values)) {
+  if (!p.overridden) continue;
+  assert.equal(views.prose[name].overridden, true, name);
+  views.prose[name].value = Number(p.overridden.plan_value);
+  delete views.prose[name].overridden;
+}
 const planLine = (file, n) => fs.readFileSync(path.join(ROOT, file), 'utf8').split('\n')[n - 1];
 const readPlan = (dir, byPath) => { for (const f of fs.readdirSync(path.join(ROOT, dir), { withFileTypes: true })) { if (f.isDirectory()) readPlan(`${dir}/${f.name}`, byPath); else if (f.name.endsWith('.md')) byPath.set(`${dir}/${f.name}`, parseMd(fs.readFileSync(path.join(ROOT, dir, f.name), 'utf8'))); } };
 const flat = (rows) => rows.flatMap((r) => r.times_s);

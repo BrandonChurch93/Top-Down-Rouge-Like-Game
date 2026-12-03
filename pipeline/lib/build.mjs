@@ -5,7 +5,7 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { parseMd } from './md.mjs';
 import { readSettingOccurrences, chooseOwners } from './settings.mjs';
-import { readOverrides, applyOverrides } from './overrides.mjs';
+import { readOverrides, applyOverrides, applyProseOverrides } from './overrides.mjs';
 import { readWords, readOtherWords } from './words.mjs';
 import { readSoundTsv } from './sound.mjs';
 import { readPlanTables } from './tables.mjs';
@@ -73,7 +73,8 @@ export function buildData(root, opt = {}) {
   const overridesName = rel(overridesFile).startsWith('..') ? overridesFile : rel(overridesFile);
   const overrides = readOverrides(fs.readFileSync(overridesFile, 'utf8'), overridesName);
   const planSettingCount = Object.keys(settings).length;
-  applyOverrides(settings, settingsProv, overrides, overridesName);
+  const proseOverrides = []; // the lines that name no setting: numbers of the prose, laid over once the views are read
+  applyOverrides(settings, settingsProv, overrides, overridesName, { later: proseOverrides });
 
   const notParsed = [];
   for (const name of Object.keys(settings).sort(cmp)) {
@@ -143,6 +144,7 @@ export function buildData(root, opt = {}) {
   // The views: values the settings hold only as text, or that stand in the prose, each read into a typed shape.
   const viewsWhere = 'pipeline/views.where.tsv';
   const views = readViews(firstRun.byPath, planDir, settings, settingsProv, { path: viewsWhere, text: fs.readFileSync(path.join(root, viewsWhere), 'utf8') });
+  applyProseOverrides(views.values.prose, views.provenance.prose.values, settings, proseOverrides, overridesName);
 
   // The enemy attacks under one set of names (a view over the enemy cards).
   {
