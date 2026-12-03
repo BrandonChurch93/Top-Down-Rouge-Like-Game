@@ -1,5 +1,82 @@
 # Report of /root/enemies_builder (D), newest on top
 
+## Dec 3, 2026, 11:30 AM MT. ENEMIES 15: the director sends the Marble Acolytes' file (LA8, Geometric Formation)
+
+The lead's ruling of 10:16 AM MT (the sending is the director's, a rev of its own after Lingering Bile's
+carriers) on L2's need of 10:20 AM MT. Code d154ab8d on ENEMIES 14b b1c9b170; merged with origin/main
+34a176cf (it holds t31's 2b954df4) as 2776eaeb, where everything below was measured. MANIFEST not moved.
+No file of the enemies' folder moved; nothing of the contract asked.
+
+**What it holds**
+
+- `src/sim/director/file.ts` (new), pure parts read from the card "Geometric Formation, LA8 Swarmer,
+  Skirmisher and Charger" (ENEMIES-behaviours.md l.605): `fileBody` (the body the When names first, "Marble
+  Acolyte may use the waves' rostered column budget", on a level whose waves send it), `fileMost` ("up to
+  three bodies per file", the count by its word), `fileGapL` ("0.80 L apart along the grid bearing", the
+  When's first length), `fileBearing`, `fileHead`, `filePlace`, `FILE_KEY` ('file'), `FILE_CARD`.
+- `src/sim/director/index.ts`: `sendFile` and a branch of `runWaves`. On a level whose roster holds the
+  body, each arrival of that body's slot is a file: up to `fileMost` bodies (no more than the ordinary cap
+  has room for), born on one tick in one line, the first nearest the screen and each next `fileGapL`
+  behind it against the bearing, every one a regular with `ai.file = { id, x, y }` in its bag before its
+  first think (`id` one a file and new for each file of the level; `x, y` one of (1,0), (0,1), (-1,0),
+  (0,-1)).
+- The first body's place is drawn as every arrival's (`spawnPlace`, the same two numbers of `spawn.place`,
+  so no stream moved for another level) and, when a solid blocks it, sent out by whole radii along the
+  file's own line; a later body whose place a solid blocks is not born, nor any after it (a file is never
+  bent).
+- The budget: the bodies past the first are taken from the arrivals to come (`own.acc` goes under nought by
+  them and the waves send nothing until it is paid); every body is counted as an arrival of its slot, so
+  the roster's shares stand; `state.director.alive` counts each. A file adds no body to the level (l.517,
+  "These rules add no spawns by themselves"; l.523, "do not increase the wave population").
+- `src/sim/director/sweep.ts`: `COUNT_WORDS` exported (one word, no other change).
+- The director asks nothing of `LandRule.GeometricFormationCap`, the lesson's "first a single open file",
+  the march, the release or the bracket: those are the rule's (L2's formation.ts), which reads the word.
+
+**CHANGE OF THE GAME** on the levels of LA8 alone (the land whose roster holds the Marble Acolyte): its
+Acolytes arrive in files of up to three in place of one at a time, as many of them a minute as before.
+Until L2's rule is on main the word in the bag is read by nothing and the bodies chase as before.
+
+**MEASURED on 2776eaeb** (this machine, niced)
+
+- Whole `npm test`: exit 0; 601 files passed of 601; 9,260 tests passed, 0 failed, 47 skipped, 15 todo;
+  985.56 s. `npm run build`: exit 0. `npx tsc --noEmit`: exit 0.
+- Focused (tests/sim/enemies, tests/sim/director, tests/engine-math.test.ts, tests/no-clock.test.ts):
+  82 files passed; 1,222 tests passed, 0 failed.
+- New: tests/sim/director/file.test.ts, 12 tests, the real director and the real enemies' module in the
+  loop: the card's reads; the bearing for each edge and past a corner; the first place; one tick, one line,
+  one number, one bearing; off the screen by the spawn margin and the gap; a number of its own for every
+  file; the budget's sum tick by tick against `budgetAt` (the flow, the top-up, less every body born); the
+  slot's arrivals and `owed`; the cap's room; a blocked later place; a blocked first place; a level of
+  another land sends none.
+- Rule-offs: 19 red of 19 (/tmp/mut15.py: the debit off; the word off; one number for every file; the gap
+  doubled; the place's sign; the first place not set; the bearing flipped; the bearing on the other axis;
+  a later place not asked of the field; the first place not sent out; sent out the wrong way; the cap's
+  room off; the count less one; the arrivals by one; alive by one; every land; no file; later bodies
+  elite; the first place set half off the screen). The tree was whole after (git status read).
+- The M9 line of my rows, unchanged: "with a ground mark 25 ..., without 8 ...; 33 cards played".
+- STATED by L2 (11:22 AM MT), not run by me: file.test.ts green beside its rule from its rev 4.
+
+**PICKS** (3 new; `rg -c PICK` over my two folders, the elites' aside: 99 lines in 19 files)
+
+1. src/sim/director/index.ts, runWaves: "the waves' rostered column budget" (l.605) is a budget no setting
+   names. The pick: the arrivals the waves owe the Acolyte's slot; every arrival of the slot a file; the
+   bodies past the first borrowed from the arrivals to come. The lead's word of 10:31 AM MT: no number, the
+   pick stands and goes to the manager. To undo: drop the branch.
+2. src/sim/director/file.ts, fileBearing: "along the grid bearing" (l.605) names no bearing. The pick: the
+   floor's axes are the state's x and y (as L2's GRID_AXES), and a file comes straight in across the edge
+   its place lies past. To undo: the function.
+3. src/sim/director/file.ts, fileHead: l.605 names no place for a file. The pick: where an arrival would
+   come (BALANCE.md l.337, l.338), but for a place past a corner, which is set onto the nearest line that
+   crosses the screen with the body whole. To undo: give the place back.
+
+**NOT DONE**
+
+- l.533's "65 to 85% of Acolyte file requests enter as files" is a check of the plan on the rule's side
+  (which files march); the director counts no such share.
+- The owed list of the report under this one stands: the Single Bolt stopped at a crest and grounded
+  movement against a standing `solid` (after 3B's sha), the drifted cites of banner.ts, charger.ts,
+  flier.ts, plunderer.ts and summoner.ts, and the rest named there.
+
 ## Dec 3, 2026, 10:52 AM MT. ENEMIES 14b: the plan's lines as cited made right; the whole run on it
 
 The lead's word of 10:31 AM MT (the whole `npm test` and the build before ENEMIES 14 is listed; "one line with
