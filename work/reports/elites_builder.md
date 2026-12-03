@@ -2,7 +2,95 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## ELITES 5, the lanes and the mend of ELITES 4 (Dec 3, 2026, 7:01 AM MT), branch agent/elites, code rev e015b10f
+
+The lead's order of 6:11 AM MT (the manager's BUILD-26, point 2a) and its picks of 6:22 AM MT, built so
+until the manager rules. Of the order's three parts this rev holds (c); (a) and (b) are in section 4.
+
+### 1. What changed
+
+- `lane` of cards.ts, the one function every lane, strip, lash and shot's line is cut by: the capsule is SET
+  IN by half its width at both ends. Nothing behind the origin, nothing past the card's length. The corners
+  stay round (a hazard may not hold the contract's box yet, types.ts "Hazard.shape stays a Shape in this
+  cut"), so a corner is cut short and never reaches past.
+- The six rushes' leading box (play.ts `moved`, 'body'): its back edge at the body's centre, its depth
+  ahead, clipped inside the lane for all six (l.111 and l.442 say so; for l.177, l.243, l.375, l.510 it is
+  the lead's pick).
+- The Lash's head and every shot (play.ts `moved`, 'sweep', and `headAt`): the head's front edge is where
+  the card's speed puts it and never past the lane's open length.
+- The six cards' shots stay round disks of their card's width, and the disk's EDGE travels the length: its
+  back edge at the origin as it leaves, its front edge at the length on its last tick, evenly between. So
+  the disk's centre goes the length less its own width in the card's time (Hex-Wands: 5.20 L less 0.24 L
+  over 0.65 s). ASKED OF THE MANAGER by the lead.
+- A strip cut by a wall is cut from its card's own lane (`Laid.line`), not from its shape.
+
+### 2. Three things this form does that a reader should know (each a PICK in the code, with its undo)
+
+- A round head cannot be less deep than it is wide. On the first tick or two of the Lash's strike the head
+  therefore covers its own width from the boots, a little ahead of where a flat head would be, inside the
+  warned lane. The same holds for a head deeper than the card's depth where the depth is less than the
+  width (none of today's cards: the Lash's is 0.65 L deep by 0.55 L wide, the rushes' 0.95 by 0.95).
+- A lane a wall cuts shorter than its own width is a round as wide as it is long, between the origin and
+  the wall: narrower than the card's lane, never past the wall.
+- A shot that leaves with a wall nearer than its own width is over on the tick it leaves.
+
+### 3. Proof (MEASURED)
+
+- tests/sim/enemies/elites/lanes.test.ts, 22 tests. For each of the 15 cards that lay a rush, a lash, a
+  strip or a shot, every such mark, in its tell and on every live tick: a rider on the far point at the
+  card's length is touched; a rider clear of that point by half the mark's half width is not, nor one as
+  far behind the origin. A lash's and a rush's length is the card's `reach_L`, by name. For the 5 cards
+  whose shots name `travel_L` and `shot_L`: the disk's radius is the card's on every tick, it is touched
+  beside its line inside that and not past it, its back edge is at the origin on the first live tick, its
+  front edge at the length on the last, and every tick's sweep is as long as the first.
+- walls.test.ts and machine.test.ts read the lane's far edge (the last point plus the radius) where they
+  read the capsule's last point before; what they ask is unchanged.
+- The rules taken off one at a time, run on tests/sim/enemies/elites, then put back (tests that fail):
+  lanes not set in (the form before this rev): 32 of 327 (lanes 15, walls 15, machine 2);
+  no set-in at the far end: 32 of 327; no set-in at the origin: 16 of 327;
+  the rush's box not clipped at the lane's end: 7 of 327; a strip not cut at its wall: 2 of 327;
+  the disk's centre goes the length: 0 of 327 at first (NOT TESTED), then 5 of 332 with the test added;
+  a narrower disk: 0 of 327 at first (the test read the width off the hazard it judged), then 5 of 332
+  with the width read from the card by name.
+- `npx tsc --noEmit`: exit 0. `npx vitest run tests/sim/enemies`: 53 files, 680 passed, 0 failed (6:36 AM
+  MT, before the last two lines of this rev: a comment in play.ts and an import in machine.test.ts; after
+  them tsc 0 and machine.test.ts 21 passed).
+- THE WHOLE RUN, twice (the second is the one on this rev):
+  on 9fab4b03 (6:37 to 6:48 AM MT): `npm test` exit 1: 408 files, 2 failed; 6220 tests: 6102 passed, 3
+  failed, 93 skipped, 22 todo. `npm run build` exit 0.
+  on e015b10f (6:49 to 7:00 AM MT): `npm test` exit 1: 408 files, 1 failed; 6220 tests: 6103 passed, 2
+  failed, 93 skipped, 22 todo. `npm run build` exit 0.
+- THE FAILURE THAT WAS MINE (in ELITES 4 af65dec6, mailed without a whole run): tests/engine-math.test.ts,
+  "engine-dependent mathematics in the rules": play.ts l.232 used Math.cos and Math.sin for the place of a
+  cone's beat (`placeOf`, brought in with the beats in 892ad748). Mended in e015b10f: `cos` and `sin` of
+  core/math. tests/engine-math.test.ts and tests/no-clock.test.ts are in my quick list from now, by the
+  lead's word of 6:53 AM MT.
+- THE TWO FAILURES LEFT, NOT MINE: tests/sim/boss/elites-t0.test.ts (l.135, l.183): the event
+  eliteWithdrawn carries `pos` (src/sim/director/index.ts l.708, the enemies' owner's 7adb2899, inside
+  ENEMIES BUDGET 80e4dc5a) and the boss owner's test on this branch holds the event to four fields. STATED
+  by the lead: the boss owner's 664d8549 in trial t29b knows `pos`. I changed nothing there.
+
+### 4. NOT DONE
+
+- (a) CaptainBraceKnockback: my hand hands `pushCap` to the owner's `Host.link` as a fifth argument, the
+  number read as `proseNumber('CaptainBraceKnockback')`. Waits on two revs that are not on main: the
+  owner's ENEMIES 4 (the argument; STATED after about 7:25 AM MT) and the data's DV19 d0974678 (the name;
+  STATED for t30).
+- (b) Run stays Run: the top is the owner's line, in its ENEMIES 4. My rallies' tests of it come on that
+  rev; a test of mine that is red until then is not pushed.
+- The Sand Ridge's bracket (play.ts `bracket`) is not a lane and is as it was: a capsule between the two
+  tips of the ridge, its radius the ridge's half depth.
+- The EscapeGap checks (l.108, l.177, l.218, l.309): the way out rule itself (ENEMIES-behaviours.md l.39:
+  the probe of 16 bearings, `way_out_solid_L`, `way_out_clear_L`) is built nowhere; the module's own cards
+  say the same of theirs (charger.ts, burrower.ts, flier.ts, skirmisher.ts, summoner.ts, splitter.ts,
+  plunderer.ts: "the way out rule, l.39, is not built"). QUESTION in the mail.
+- The rest as in ELITES 4, section 7.
+
 ## ELITES 4 (Dec 3, 2026, 6:28 AM MT), branch agent/elites, rev in the mail
+
+CORRECTION (6:49 AM MT): this rev, af65dec6, is RED on tests/engine-math.test.ts (Math.cos and Math.sin in
+play.ts l.232). It was mailed on focused runs alone; my whole run on the next rev found it. Mended in
+e015b10f (the section above).
 
 By the lead's word of 6:22 AM MT: ELITES 4 on the enemies' owner's ENEMIES BUDGET 80e4dc5a, "focused runs
 and tsc". It holds main b636686e (T28) and the owner's 80e4dc5a, both by merge. The section below this one
