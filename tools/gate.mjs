@@ -49,6 +49,8 @@ export const RULED = {
 /**
  * The command to run for a script of package.json: `npm run <name>` when the script is there, else the
  * words the lead ruled for it. Gives the words to run and the words to show.
+ * PICK: while package.json holds no such script the ruled words are run directly and the line says so,
+ * so the gate reads the same before and after the lead adds the lines (the lead's ruling of Dec 2, 2026, 9:34 PM MT, (a)).
  * @param {Record<string, string> | undefined} scripts @param {string} name @param {string[]} ruled @param {string[]} [extra]
  */
 export function commandFor(scripts, name, ruled, extra = []) {
@@ -65,6 +67,10 @@ const list = (items, most = 6) => (items.length > most ? `${items.slice(0, most)
 /**
  * M4. PASS only if replays/ holds at least one replay and both commands exit 0; then each committed replay
  * must stand in both records, passed, with the two plays' hashes equal.
+ * PICKS (kit/07-QUALITY-BAR.md l.36, row M4; the lead's ruling of Dec 2, 2026, 9:34 PM MT, (d), M4): no committed replay reads NOT GREEN, not
+ * FAIL (nothing was played, so nothing failed and nothing is proven); a command that exits other than 0
+ * reads FAIL; so does a committed replay that stands in neither record, and an end hash of the replay
+ * command that is not the two plays' hash (the ruling asks for the exits and names the hashes as evidence).
  * @param {{ files: string[], replay: { shown: string, code: number | null, record: any } | null, determinism: { shown: string, code: number | null, record: any } | null }} m
  */
 export function readM4(m) {
@@ -157,6 +163,11 @@ export function lastLineOf(stdout, stderr = '') {
  * M5. PASS only if the riders' command with --check exits 0, its run wrote a record, every ride of it
  * reached an end with no error, and every replay of the run plays again exactly. A row that reads not met
  * is no failed check: it is named.
+ * PICKS (kit/07-QUALITY-BAR.md l.37, row M5; the lead's ruling of Dec 2, 2026, 9:34 PM MT, (b) and (d), M5): the command's exit 0 is not
+ * enough, its last line must begin "bots: PASS"; the records of this run are told from older ones by the
+ * time they were written (since the command began); only the files the run's rides name are played again,
+ * the other replay files of the folders are counted and said; a ride with no end counts as a fault beside
+ * a ride with an error.
  * @param {{
  *   bots: { shown: string, code: number | null, lastLine: string },
  *   runs: { level: string, path: string, record: any, tableText: string | null }[],
@@ -247,6 +258,11 @@ export function commonFolder(paths) {
  * holds the expected pairs, each passed, each of its routes with its replay equal, and a still kept.
  * NOT GREEN, with the command to run, when the record is missing or of another build; FAIL when the record is
  * of this build and a pair is missing or did not pass.
+ * PICKS (kit/08-BUILD-ORDER.md l.90, the gate of Phase 1; the lead's ruling of Dec 2, 2026, 9:34 PM MT, (c) and (d), PLAY): a record that is
+ * not there, cannot be read, is of another build, or cannot be compared (no fresh build) reads NOT GREEN
+ * with the command; a record of this build with a pair missing, not passed, a route's replay not equal, no
+ * still, a still's file gone, or dist/ moved during the proof reads FAIL; a record whose commit is not HEAD
+ * while its site is equal is said in the line and not failed (the ruling compares the site, by the one sum).
  * @param {{
  *   record: any, path: string, fresh: { files: number, bytes: number, sha256: string } | null, freshNote?: string,
  *   expected: string[], exists: (path: string) => boolean, command: string, head?: string,
@@ -309,6 +325,8 @@ const PHASE_WORDS = {
 
 /**
  * The last line of the gate and its exit code: 0 only when every line reads PASS.
+ * PICK: a line that reads NOT GREEN makes the exit 1 like a FAIL and is listed apart ("not green"), in
+ * phase 1 alone; phase 0's last line keeps its words (the lead's ruling of Dec 2, 2026, 9:34 PM MT, (d): "it says NOT GREEN").
  * @param {string} phase @param {{ id: string, state: string }[]} lines
  */
 export function summary(phase, lines) {
