@@ -11,7 +11,7 @@ import { LINE_HEIGHT } from './own-words';
 import { sizeAt } from './text-size';
 import { blockRect, FAMILIES, hitRects, pinnedRect, referenceSize, unitsPerPt } from './window-rule';
 import type { Piece } from './kit-register';
-import type { Pin, Rect, WindowLayout } from './window-rule';
+import type { Family, Pin, Rect, WindowLayout } from './window-rule';
 
 export interface Paint { color: number; alpha: number }
 
@@ -82,7 +82,11 @@ export interface Control {
 }
 
 /** A list longer than its box (LEAD-RULINGS.md LR363, LR377): where it stands on the window, how far it can move, how far it has. In pixels. */
-export interface Scroll { name: string; rect: Rect; over: number; at: number }
+/**
+ * A list that scrolls: its window, how far its rows reach below it and how far it has been moved. `bar` is its
+ * scroll bar's track and `thumb` the thumb on it, where the list carries the bar (LEAD-RULINGS.md l.391, LR304).
+ */
+export interface Scroll { name: string; rect: Rect; over: number; at: number; bar?: Rect; thumb?: Rect }
 
 export interface Composed { items: Item[]; controls: Control[]; scrolls: Scroll[] }
 
@@ -346,6 +350,52 @@ export function controlId(el: LayoutElement, cards: number): string {
  * "whole rows and one cut row; rows and text never shrink"; LR377 for Defeat): its rows are moved up by as far
  * as it has been scrolled, never past its last row.
  */
+/** The scroll bar's look and least thumb (styles.json `scrollbar`) and its width by family (rules.json shapes.<family>.scrollbar_w). */
+const BAR = styles.scrollbar;
+const barWidth = (family: Family): number => (rules.shapes as unknown as Record<string, { scrollbar_w: number; scale: number }>)[family]!.scrollbar_w;
+const barUnit = (family: Family): number => (rules.shapes as unknown as Record<string, { scrollbar_w: number; scale: number }>)[family]!.scale;
+/**
+ * The track and the thumb of a list's scroll bar, as the record's compose tool lays them (compose.py l.1438):
+ * `box` the list's window, `over` how far its rows reach below it, `at` how far it has been moved, `scale` the
+ * pixels of one layout unit there. Both are pills (their radius half the width). The thumb's gold is the first
+ * colour of the record's gradient, as every gradient of this composer is (the header of this file).
+ */
+function scrollBar(box: Rect, over: number, at: number, scale: number, family: Family, alpha: number): { items: Item[]; track: Rect; thumb: Rect } | null {
+  const trackPaint = parsePaint(BAR.track);
+  const thumbPaint = parsePaint(BAR.thumb);
+  if (trackPaint === null || thumbPaint === null || over <= 0) return null;
+  const width = barWidth(family) * scale;
+  const rows = box.height + over;
+  const length = Math.max(Math.min(box.height, BAR.min_thumb * barUnit(family) * scale), box.height * box.height / rows);
+  const track: Rect = { x: box.x + box.width - width, y: box.y, width, height: box.height };
+  const thumb: Rect = { x: track.x, y: box.y + (box.height - length) * (at / over), width, height: length };
+  const pill = (rect: Rect, fill: Paint): Item => ({ kind: 'rect', rect, fill, stroke: null, strokeW: 0, radius: width / 2, alpha });
+  return { items: [pill(track, trackPaint), pill(thumb, thumbPaint)], track, thumb };
+}
+
+/** True where a point lies on a list's scroll bar (its track). */
+export const onBar = (sc: Scroll, p: { x: number; y: number }): boolean =>
+  sc.bar !== undefined && p.x >= sc.bar.x && p.y >= sc.bar.y && p.x < sc.bar.x + sc.bar.width && p.y < sc.bar.y + sc.bar.height;
+/**
+ * The bar itself dragged (LR304: "with a mouse the bar itself is dragged"): how far the list moves, in pixels,
+ * for a pointer that moved `dy` down the track: the thumb follows the pointer, so the list moves as much more as
+ * its rows are longer than the thumb's way. Nothing where the list has no bar or the thumb fills its track.
+ */
+export function barDrag(sc: Scroll, dy: number): number {
+  if (sc.bar === undefined || sc.thumb === undefined) return 0;
+  const way = sc.bar.height - sc.thumb.height;
+  return way > 0 ? dy * sc.over / way : 0;
+}
+/**
+ * Where the list stands when the thumb's middle is brought to `y` on the track, never past an end.
+ * PICK (LEAD-RULINGS.md l.391, LR304 says the bar is dragged and no more): a press on the track off the thumb
+ * brings the thumb under the pointer and the drag goes on from there; no paging by presses.
+ */
+export function barTo(sc: Scroll, y: number): number {
+  if (sc.bar === undefined || sc.thumb === undefined) return sc.at;
+  const way = sc.bar.height - sc.thumb.height;
+  return way > 0 ? Math.min(sc.over, Math.max(0, (y - sc.bar.y - sc.thumb.height / 2) / way * sc.over)) : sc.at;
+}
 /** The part of a box inside a list's window on the axes the window cuts; null when none of it is. */
 function sight(r: Rect, box: Rect, y: boolean, x: boolean): Rect | null {
   const top = y ? Math.max(r.y, box.y) : r.y;
@@ -617,7 +667,13 @@ export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOpt
           if (item.kind !== 'text' && item.well !== undefined) item.well = { ...item.well, rect: { ...item.well.rect, y: item.well.rect.y - at } };
         }
         for (let i = foundFrom; i < found.length; i++) found[i]!.drawn = { ...found[i]!.drawn, y: found[i]!.drawn.y - at };
-        scrolls.push({ name: el.name, rect, over, at });
+        // The one scroll bar of a list that scrolls (LEAD-RULINGS.md l.391, LR304: "a dark track and a gold thumb with
+        // no arrow caps"), by the record's rule (research/round7/compose/SCHEMA.md l.157; compose.py l.1438): at the
+        // box's right edge, inside it, the family's `scrollbar_w` wide; the track as high as the box; the thumb as
+        // long as the box is of the rows, never under `min_thumb`, and as far down as the list has been moved.
+        const bar = el.scrollbar === false ? null : scrollBar(rect, over, at, scale, lay.family, a);
+        if (bar !== null) items.push(...bar.items);
+        scrolls.push({ name: el.name, rect, over, at, ...(bar === null ? {} : { bar: bar.track, thumb: bar.thumb }) });
         // A control of the list (of the innermost list that scrolls): where the list must stand for it to be whole
         // in the window, its top at the window's top where it is taller than the window or lies above it.
         for (let i = foundFrom; i < found.length; i++) {

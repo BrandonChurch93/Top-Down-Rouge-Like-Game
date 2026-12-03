@@ -11,7 +11,7 @@ import { noInsets } from '../core/window';
 import { optionOn } from '../sim/contract/index';
 import type { Insets, WindowSpec } from '../core/window';
 import { bound } from '../ui/bound';
-import { CODE_MARKS, compose } from '../ui/compose';
+import { CODE_MARKS, barDrag, barTo, compose, onBar } from '../ui/compose';
 import { LIVE_SCREENS } from '../ui/flow';
 import { chestFile, pctOf } from '../ui/chest-extras';
 import { bossMarker, bossMarkerForm, CHEST_SOURCE, chestMarkerForm, chestsToFind, CHEVRON_SOURCE, clearOfHud, elitesToFind, entryChevrons, eventMarks, guideMarkers, inDrawOrder, markerSource, withdrawCues } from '../ui/edge-marker';
@@ -162,7 +162,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
   /** The control the lists were last moved for (screen, moment, id): the focus is followed once as it comes to a control. */
   let followed: string | null = null;
   let scrollOf = '';
-  let drag: { pointer: number; name: string; y: number } | null = null;
+  /** A list being moved by a pointer: by the list itself (a finger, a mouse on its rows) or, `bar`, by its scroll bar under a mouse. */
+  let drag: { pointer: number; name: string; y: number; bar: boolean } | null = null;
   let lastDevice: 'pointer' | 'keys' | 'pad' = 'pointer';
   let padSteered = false;
   let dead = false;
@@ -412,11 +413,19 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
   const onPointerDown = (e: PointerEvent): void => {
     lastDevice = 'pointer';
     const p = toCanvas(e);
-    const hit = controlAt(p);
+    const list = scrollUnder(p);
+    // With a mouse the bar itself is dragged, whatever control reaches under it; on touch it shows the place only
+    // and the list is dragged (LEAD-RULINGS.md l.391, LR304).
+    const bar = list !== null && e.pointerType === 'mouse' && onBar(list, p);
+    const hit = bar ? null : controlAt(p);
     // Where along the control the press landed, none to all: a slider is set there ("tap its groove", GAME-PLAN-settings.md l.297).
     if (hit !== null) { core.act(hit.id, hit.drawn.width > 0 ? (p.x - hit.drawn.x) / hit.drawn.width : undefined); e.preventDefault(); return; }
-    const list = scrollUnder(p);
-    if (list !== null) { drag = { pointer: e.pointerId, name: list.name, y: p.y }; e.preventDefault(); return; }
+    if (list !== null) {
+      if (bar && list.thumb !== undefined && (p.y < list.thumb.y || p.y >= list.thumb.y + list.thumb.height)) scrollAt = { ...scrollAt, [list.name]: barTo(list, p.y) };
+      drag = { pointer: e.pointerId, name: list.name, y: p.y, bar };
+      e.preventDefault();
+      return;
+    }
     const win = core.window();
     if (e.pointerType !== 'mouse' && ground() === 'ride' && stick.pointer === null && p.y >= stickZoneTop(win.height)) {
       stick.begin(e.pointerId, p.x, p.y, { x: win.width / 2, y: (stickZoneTop(win.height) + win.height) / 2 });
@@ -427,7 +436,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
     if (drag !== null && drag.pointer === e.pointerId) {
       const p = toCanvas(e);
       const list = composed?.scrolls.find((sc) => sc.name === drag!.name);
-      if (list !== undefined) scrollBy(list, drag.y - p.y);
+      if (list !== undefined) scrollBy(list, drag.bar ? barDrag(list, p.y - drag.y) : drag.y - p.y);
       drag.y = p.y;
       return;
     }

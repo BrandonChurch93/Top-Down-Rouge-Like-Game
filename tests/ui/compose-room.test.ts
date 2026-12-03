@@ -20,6 +20,9 @@ function composed(file: LayoutFile): Item[] {
 const wordOf = (el: LayoutElement): string | null => (el.text !== undefined ? el.text : el.text_key !== undefined ? words(el.text_key, el.vars) : el.name_id !== undefined ? nameOf(el.name_id) : null);
 type Text = Extract<Item, { kind: 'text' }>;
 
+/** The time a walk of every carried file may take, in ms: a test's patience under a full run, not a number of the game. */
+const WALK_MS = 60_000;
+
 describe('a word in its room', () => {
   it('in every carried file: a word that names top or bottom stands there, and every other word in the middle of its room', () => {
     const PLACES = ['top', 'bottom'];
@@ -49,7 +52,7 @@ describe('a word in its room', () => {
     // The words the change is about: of more than one line, naming no place.
     expect(many).toBeGreaterThan(0);
     console.log(`compose-room: ${named} words stand where they name (top, bottom), ${unnamed} in the middle of their room; ${many} elements of more than one line name no place`);
-  });
+  }, WALK_MS);
 
   it('in every carried file: a word a pane cuts carries the part of it in sight, inside its own box; some are kept whose middle is out of sight', () => {
     let cut = 0, past = 0;
@@ -69,5 +72,5 @@ describe('a word in its room', () => {
     expect(cut).toBeGreaterThan(0);
     expect(past).toBeGreaterThan(0);
     console.log(`compose-room: ${cut} words cut by a pane, each with the part in sight; ${past} of them kept though their middle is out of sight`);
-  });
+  }, WALK_MS);
 });

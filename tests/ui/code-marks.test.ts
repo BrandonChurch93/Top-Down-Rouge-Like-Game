@@ -23,6 +23,9 @@ function made(file: LayoutFile): Item[] {
 }
 const inside = (inner: Item['rect'], outer: Item['rect']): boolean => inner.x >= outer.x - EPS && inner.y >= outer.y - EPS && inner.x + inner.width <= outer.x + outer.width + EPS && inner.y + inner.height <= outer.y + outer.height + EPS;
 
+/** The time a walk of every carried file may take, in ms: a test's patience under a full run, not a number of the game. */
+const WALK_MS = 60_000;
+
 describe('the marks the face lacks are drawn by code', () => {
   it('the composer\'s marks are the face table\'s missing ones, each one', () => {
     expect([...marks].sort()).toEqual([...missing].sort());
@@ -49,5 +52,5 @@ describe('the marks the face lacks are drawn by code', () => {
     }
     console.log(`code marks: ${caps} caps of ${files} layouts bear a mark the face lacks, each drawn by code`);
     expect(caps).toBeGreaterThan(0);
-  });
+  }, WALK_MS);
 });

@@ -1,11 +1,12 @@
-// node tests/app/page-check.mjs [stills] [bound] [only=<screen or screen/moment> | only=live | only=devices | only=locks | only=save | only=fresh]
+// node tests/app/page-check.mjs [stills] [bound] [only=<screen or screen/moment> | only=live | only=devices | only=locks | only=save | only=fresh | only=bar]
 // The app's own headless check: the built page, with the game in the driven drive, opens at the three windows
 // (and the sideways phone), shows every screen moment it has a layout for, and reaches a hand from the Title by
 // the screens. With `stills` it keeps a still of every screen at every window under out/work/screens/.
 // With `bound` each moment is also opened as the road shows it (window.game.openLive: its binder's content laid
 // over the file, its controls live), with a still named `...--bound`: a binder's work, not the file as composed.
 // It reads the game through window.game (src/contracts/game.ts) and nothing inner.
-import { existsSync, mkdirSync, readdirSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { decodePng } from '../../tools/lib/png.mjs';
 import { ensureBuilt, launch, serveDist } from '../../tools/browser.mjs';
 import { at, config } from '../../tools/lib.mjs';
 
@@ -31,7 +32,7 @@ async function still(page, name) {
 }
 
 try {
-  for (const [name, size] of only === 'devices' || only === 'locks' || only === 'save' || only === 'fresh' ? [] : windows) {
+  for (const [name, size] of only === 'devices' || only === 'locks' || only === 'save' || only === 'fresh' || only === 'bar' ? [] : windows) {
     const context = await browser.newContext({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1 });
     const page = await context.newPage();
     const faults = [];
@@ -589,6 +590,114 @@ try {
         `defeat: a thumb held on the ride where Retry will stand, through the moment, and lifted on Defeat is no press; a tap there is one: ${JSON.stringify({ fell, held, lifted, fresh, faults: p.faults.length })}`);
       await p.context.close();
     }
+  }
+  // The scroll bar (LEAD-RULINGS.md l.391, LR304: "on touch it shows the place only and the list is dragged, and
+  // with a mouse the bar itself is dragged"): on a live screen with a list that scrolls, the thumb is found on the
+  // canvas by its own colour (styles.json `scrollbar.thumb`, its first), then dragged by a mouse, the track pressed,
+  // and the bar dragged by a finger. tests/ui/compose-scroll-bar.test.ts holds the composer's half.
+  if (only === null || only === 'bar') {
+    const name = windows[0][0];
+    const gold = /#([0-9a-fA-F]{6})\b/.exec(JSON.parse(readFileSync(at('src', 'data', 'ui', 'styles.json'), 'utf8')).scrollbar.thumb)[1].toLowerCase();
+    const [goldR, goldG, goldB] = [0, 2, 4].map((i) => parseInt(gold.slice(i, i + 2), 16));
+    const context = await browser.newContext({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1, hasTouch: true });
+    const page = await context.newPage();
+    const faults = [];
+    page.on('pageerror', (e) => faults.push(String(e.message)));
+    await page.goto(`${site.url}?mode=capture&window=${name}&scene=game`);
+    await page.evaluate(async () => { await window.showcase.ready; });
+    /** The thumb on the canvas: the longest upright run of the thumb's own colour, in the canvas's px; and the canvas on the page. */
+    const thumb = async () => {
+      const got = await page.evaluate(async () => {
+        await window.game.draw();
+        const c = document.getElementById('stage');
+        const r = c.getBoundingClientRect();
+        return { url: c.toDataURL('image/png'), left: r.left, top: r.top, kx: r.width / c.width, ky: r.height / c.height };
+      });
+      const picture = decodePng(new Uint8Array(Buffer.from(got.url.split(',')[1], 'base64')));
+      let best = null;
+      for (let x = 0; x < picture.width; x++) {
+        let from = -1;
+        for (let y = 0; y <= picture.height; y++) {
+          const i = (y * picture.width + x) * 4;
+          const is = y < picture.height && picture.data[i] === goldR && picture.data[i + 1] === goldG && picture.data[i + 2] === goldB;
+          if (is && from < 0) from = y;
+          if (!is && from >= 0) { if (best === null || y - from > best.y1 - best.y0) best = { x, y0: from, y1: y }; from = -1; }
+        }
+      }
+      return best === null ? null : { ...best, page: (y) => ({ x: got.left + (best.x + 0.5) * got.kx, y: got.top + y * got.ky }), ky: got.ky };
+    };
+    // The first live screen moment with a thumb shorter than the screen is high.
+    const moments = (await page.evaluate(() => window.game.moments())).filter((m) => ['codex_bestiary/', 'store/', 'settings/'].some((s) => m.startsWith(s)));
+    let found = null;
+    for (const m of moments) {
+      const [id, moment] = m.split('/');
+      const ok = await page.evaluate(([i, mo]) => { try { window.game.openLive(i, mo); return window.game.screen().id === i; } catch { return false; } }, [id, moment]);
+      if (!ok) continue;
+      const t = await thumb();
+      if (t !== null && t.y1 - t.y0 > 8) { found = { m, t }; break; }
+    }
+    say(found !== null, `bar: a live screen with a list that scrolls shows its thumb in its own colour #${gold}: ${found === null ? `none among ${moments.length} moments` : `${found.m}, ${found.t.y1 - found.t.y0} px long at x ${found.t.x}, from y ${found.t.y0}`}`);
+    if (found !== null) {
+      const t0 = found.t;
+      const by = Math.max(4, Math.round((t0.y1 - t0.y0) / 2));
+      const mid = (t) => (t.y0 + t.y1) / 2;
+      // A mouse on the thumb, dragged down by half its length and let go: the thumb has followed it.
+      const a = t0.page(mid(t0));
+      await page.mouse.move(a.x, a.y);
+      await page.mouse.down();
+      await page.mouse.move(a.x, a.y + by * t0.ky, { steps: 4 });
+      await page.mouse.up();
+      const t1 = await thumb();
+      say(t1 !== null && Math.abs(t1.y0 - t0.y0 - by) <= 2 && t1.x === t0.x, `bar: the thumb dragged ${by} px down by a mouse follows it: from y ${t0.y0} to ${t1?.y0}`);
+      // Dragged back up past its top: it stops at the track's top.
+      const b = t1.page(mid(t1));
+      await page.mouse.move(b.x, b.y);
+      await page.mouse.down();
+      await page.mouse.move(b.x, b.y - (by + (t0.y1 - t0.y0)) * t0.ky, { steps: 4 });
+      await page.mouse.up();
+      const t2 = await thumb();
+      say(t2 !== null && t2.y0 === t0.y0, `bar: dragged up past its top it stops where it began: y ${t2?.y0}`);
+      // Dragged down past the track's foot: it stops there, which tells where the track ends.
+      const e = t2.page(mid(t2));
+      await page.mouse.move(e.x, e.y);
+      await page.mouse.down();
+      await page.mouse.move(e.x, e.y + (t0.y1 + by) * t0.ky, { steps: 4 });
+      await page.mouse.up();
+      const foot = await thumb();
+      const f = foot.page(mid(foot));
+      await page.mouse.move(f.x, f.y);
+      await page.mouse.down();
+      await page.mouse.move(f.x, f.y - (t0.y1 + by) * t0.ky, { steps: 4 });
+      await page.mouse.up();
+      const back = await thumb();
+      say(foot !== null && back !== null && foot.y0 > t0.y0 && Math.abs((foot.y1 - foot.y0) - (t0.y1 - t0.y0)) <= 1 && back.y0 === t0.y0, `bar: dragged down past its foot it stops at the track's foot: y ${foot?.y0} to ${foot?.y1}; and back to the top: y ${back?.y0}`);
+      // A press on the track under the thumb: the thumb's middle comes under the pointer, or as near as the track's foot lets it.
+      const press = t0.y1 + Math.max(2, Math.round((foot.y1 - t0.y1) / 2));
+      const reach = Math.min(press, foot.y1 - (t0.y1 - t0.y0) / 2);
+      const c = t0.page(press);
+      await page.mouse.click(c.x, c.y);
+      const t3 = await thumb();
+      say(t3 !== null && t3.y0 > t0.y0 && Math.abs(mid(t3) - reach) <= 2, `bar: a press on the track under the thumb (y ${press}) brings the thumb's middle there or to the foot's reach: asked ${reach}, its middle ${t3 === null ? null : mid(t3)}`);
+      // A finger on the bar drags the list, not the bar: dragged up, the rows go up and the thumb goes DOWN, by less than the finger went.
+      const touch = await context.newCDPSession(page);
+      const finger = (type, y) => touch.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x: Math.round(t3.page(y).x), y: Math.round(t3.page(y).y) }] });
+      await page.mouse.move(0, 0);
+      // Back to the top first, by the mouse.
+      const d = t3.page(mid(t3));
+      await page.mouse.move(d.x, d.y);
+      await page.mouse.down();
+      await page.mouse.move(d.x, d.y - (t3.y1 + by) * t0.ky, { steps: 4 });
+      await page.mouse.up();
+      const t4 = await thumb();
+      await finger('touchStart', mid(t4) + by);
+      await finger('touchMove', mid(t4) + by / 2);
+      await finger('touchMove', mid(t4));
+      await finger('touchEnd', 0);
+      const t5 = await thumb();
+      say(t4 !== null && t5 !== null && t4.y0 === t0.y0 && t5.y0 > t4.y0 && t5.y0 - t4.y0 < by, `bar: a finger on the bar dragged ${by} px up drags the list (the thumb goes down, by less): from y ${t4?.y0} to ${t5?.y0}`);
+    }
+    say(faults.length === 0, `bar: page faults: ${faults.length}${faults.length ? ` ${faults.join(' | ').slice(0, 300)}` : ''}`);
+    await context.close();
   }
 } finally {
   await browser.close();
