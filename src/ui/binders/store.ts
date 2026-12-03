@@ -7,10 +7,11 @@ import type { SettingName } from '../../data/index';
 import type { LandLevels } from '../../data/levels';
 import { NO_VALUE, count, each, find, kids, named, setText } from '../bind';
 import type { Binder } from '../bind';
-import type { LayoutElement } from '../layouts';
+import type { LayoutElement, LayoutFile } from '../layouts';
 import { nameOf, words } from '../words';
 import { setLive } from './upgrades';
 import type { Step } from '../road';
+import { TURNED, showTurn, turnOf, turnView } from './g2/turn';
 import { viewIn } from './g2/view';
 import { clearedOf } from './g2/account';
 import type { Kept } from './g2/account';
@@ -20,6 +21,8 @@ export const screens = ['store'] as const;
 
 /** What the Store shows of an account. */
 export interface StoreView {
+  /** The degrees the figure on the plinth stands turned to the right of its front (./g2/turn); absent: at its front. */
+  turn?: number;
   /** The wallet's gold; null while no wallet is kept (the layouts' mark of no value). */
   gold: number | null;
   /** The tab open, by its id (weapons, armour ...: the end of its text key menu.store.tab_<id>). */
@@ -230,7 +233,7 @@ const hide = (el: LayoutElement | null, hidden: boolean): void => { if (el !== n
 const priceText = (item: Item | undefined): string => (item === undefined || item.price === null ? NO_VALUE : count(item.price));
 
 /** Show a view on a file's elements, in place. */
-export function show(elements: LayoutElement[], view: StoreView): void {
+export function show(elements: LayoutElement[], view: StoreView, sibling: (moment: string) => LayoutFile | null = () => null): void {
   const gold = view.gold === null ? NO_VALUE : count(view.gold);
   for (const el of elements) if (el.name === 'wallet') setText(el, gold);
 
@@ -294,6 +297,10 @@ export function show(elements: LayoutElement[], view: StoreView): void {
     for (const el of each(elements)) if (el.text_key === `${KEY}found_note`) hide(el, picked.lock.kind !== 'reveal');
   }
 
+  // The turn: a figure turned from its front shows the composed stand-in of `preview_turned`; at the front, the picture of the thing picked.
+  const back = showTurn(elements, turnOf(view), sibling, momentOf(view));
+  if (back !== null && picked !== undefined && back.picture !== undefined) { const of = back.name.slice(TURNED.art.length); back.picture = back.picture.replace(of, picked.id); back.name = `${TURNED.art}${picked.id}`; }
+
   // The foot: BUY alive or dead with its reason, or why the thing is not for sale.
   const form = formOf(view);
   const buy = elements.find((el) => el.role === 'primary') ?? null;
@@ -350,7 +357,8 @@ export function tabOn(elements: LayoutElement[]): string | undefined {
 // A file shows one tab's stock, so the new save is shown on the tab the file is composed on.
 export const bind: Binder = (elements, ctx) => {
   const given = viewIn<StoreView>(ctx), tab = tabOn(elements);
-  if (given !== undefined) show(elements, given); else if (tab !== undefined) show(elements, newSaveView(tab));
+  const sibling = (moment: string): LayoutFile | null => ctx.sibling?.(moment) ?? null;
+  if (given !== undefined) show(elements, given, sibling); else if (tab !== undefined) show(elements, newSaveView(tab), sibling);
 };
 
 // ---- the road: the view of an account, and what a press asks (src/ui/road.ts) --------------------------------
@@ -374,6 +382,7 @@ export function viewOf(account: Kept, was?: StoreView): StoreView {
     revealed: account.revealed ?? was?.revealed ?? [],
     deeds: { ...account.records.achievements },
     fresh: account.fresh ?? was?.fresh ?? [],
+    ...(was?.turn === undefined ? {} : { turn: was.turn }),
   };
 }
 
@@ -384,6 +393,8 @@ export function viewOf(account: Kept, was?: StoreView): StoreView {
  */
 export function press(view: StoreView, control: string): Step<StoreView> | null {
   if (control === BUY) return formOf(view) === 'buy' ? { kind: 'open', view, screen: OPENS.buy, with: { over: 'store', store: view } } : null;
+  const turnedTo = turnView(view, control);
+  if (turnedTo !== null) return { kind: 'stay', view: turnedTo };
   const tab = TABS.find((t) => tabControl(t) === control);
   if (tab !== undefined) return { kind: 'stay', view: tab === view.tab ? view : { ...view, tab, picked: null } };
   const item = stockOf(view).find((i) => tileControl(i.id) === control);

@@ -15,12 +15,15 @@ import type { Step } from '../road';
 import { clearedOf } from './g2/account';
 import type { Kept } from './g2/account';
 import { DEED } from './g2/deeds';
+import { turnView } from './g2/turn';
 import { viewIn } from './g2/view';
 
 export const screens = ['stable'] as const;
 
 /** What the Stable shows of the account. */
 export interface StableView {
+  /** The degrees the figure on the plinth stands turned to the right of its front (./g2/turn); absent: at its front. */
+  turn?: number;
   /** The wallet's gold; null while no wallet is kept (the layouts' mark of no value). */
   gold: number | null;
   /** The levels cleared in a land, by the land's number (as the World Map's view): a land's mount is won when its lord falls. */
@@ -270,6 +273,7 @@ export function viewOf(account: Kept, was?: StableView): StableView {
     deeds: { ...account.records.achievements },
     preview: was?.preview ?? {},
     legend: was?.legend ?? null,
+    ...(was?.turn === undefined ? {} : { turn: was.turn }),
   };
 }
 
@@ -287,6 +291,8 @@ export function press(view: StableView, control: string): Step<StableView> | nul
     const mount = pickedOf(view);
     return mount !== undefined && formOf(view) === 'won' ? { kind: 'deed', view, deed: { type: DEED.equipMount, mount: mount.id }, then: 'stay' } : null;
   }
+  const turnedTo = turnView(view, control);
+  if (turnedTo !== null) return { kind: 'stay', view: turnedTo };
   const end = STEPPER_ENDS.findIndex((e) => control === `${CLOTH}:${e}`);
   if (end >= 0) {
     const cloths = clothsOf(view), kind = kindOf(CLOTH_TAB ?? ''), at = cloths.indexOf(clothOf(view) ?? '');

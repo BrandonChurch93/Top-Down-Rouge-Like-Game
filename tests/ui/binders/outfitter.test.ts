@@ -215,8 +215,6 @@ describe('the binder of the Outfitter', () => {
 /** The controls a composed moment leaves live that the reducer does not take, each with its reason. */
 const DEAD: Readonly<Record<string, string>> = {
   back: 'the Back arrow is the road\'s own and never reaches a reducer (src/ui/road.ts)',
-  turn_left: 'the arrows that turn the figure: the art carried is one still, so no turn can be shown (NOT DONE of the report)',
-  turn_right: 'as turn_left',
 };
 
 describe('the road of the Outfitter', () => {
