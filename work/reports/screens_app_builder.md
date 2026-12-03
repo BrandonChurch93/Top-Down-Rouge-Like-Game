@@ -2,6 +2,75 @@
 
 Claims are MEASURED (the command and the number), STATED (read, not run) or UNKNOWN. Times are Mountain Time, read from the clock.
 
+## The stepper drawn, a cut row's press, the fade told, the square's end; the background handed as its own branch; BUILD-33's six lines and BUILD-32's. Dec 3, 2026, 3:25 PM MT
+
+Rev: the commit that adds this section, on `agent/screens`. Its code is 9cde7f22; this commit adds the report alone. It holds 87234d42 and G3's agent/screens-3 e019d04b (the shaped well of `src/ui/paint.ts`, `tests/ui/paint-hold-ride.test.ts`, its 14 rows of `tests/ui/fit/patience.ts`). Main is 3717e06c still (t33d's landing is not merged here).
+
+THE FOUR PLACES (the lead's rule of 2:35 PM MT: src/ui/layouts, src/data/ui/kit_parts.json, src/data/ui/styles.json, assets-src/ui-kit): this rev changes none of them, MEASURED `git diff --stat 87234d42 9cde7f22 -- src/ui/layouts src/data assets-src` empty. It changes `src/ui/layouts.ts` (the type of a layout file: one optional key, `fade`), which is no layout. No repack is asked by it. It does ask the kit for three names no register holds yet (below).
+
+### What it holds (first-parent line over 87234d42)
+
+- f3b2161f, four things.
+  - THE STEPPER (BUILD-33 8 (b); the record's rule, research/round7/compose/compose.py l.1320 to l.1329 and l.1374; research/round7/compose/look/stable/RULES.md l.185). Before it the build drew a stepper as its word alone (SEEN on stills of bbef0f35: no plate, no arrow). `src/ui/compose.ts`: a stepper that names no part asks `stepper.plate`; in its two end cells it lays `icon.step_left` and `icon.step_right` in the icons' light colour (styles.json `icon_colors.light`); the cell is the least of the plate's height, `rules.json shapes.<family>.sizes.stepper.h` by the window's scale and half the plate; an arrow that cannot step is drawn at styles.json `states["at end"].opacity`; the word keeps the two cells free where the file gives it no `pad`. Until the kit cuts the two icons each arrow is the stand-in ring. An arrow that cannot step took no press before this rev too.
+  - THE CUT ROW (BUILD-33 8 (c); game-plan/rulings/LR515.md l.17 (f), its last sentence). The hit rectangle of a control its window cuts ends at that window's edge on each side the edge cuts it; a row whole in view is not stopped by its list's window.
+  - THE FADE TOLD (BUILD-33 11 (d); research/round7/compose/SCHEMA.md l.627; KNOWN-ITEMS.md l.210). A window whose row scrolls sideways and names `"fade": [left, right]` tells the painter its box and the two widths on each thing it keeps (`Item.fade`). The composer measures nothing by it and no press changes. THE MASK IS NOT PAINTED: `src/ui/paint.ts` is G3's, told by mail; until it paints, the Bestiary's land row is cut hard as before.
+  - THE SQUARE'S END (the lead's pick of 2:35 PM MT, O717). `src/app/elite-cue.ts`: on the event `eliteReturned` the oldest held square ends, on the tick the scene's coming cue of that elite begins.
+- 9826736a: merge of agent/screens-3 e019d04b.
+- 9cde7f22: `Control.stop` (the edges that cut a control) is told, and two walks of mine follow the two rules above. THE CHANGED EXPECT, said plainly: `tests/ui/touch.test.ts` (M8) no longer asks a touch side of a cut row on the axis its window cuts; it asks that the hit rectangle ends at the cutting edge and is not nothing. 462 live touch things of 16,640 are such rows. Ground: LR515 l.17 (f), "A row that the window cuts is pressed only on the part of it that shows, and its hit rectangle ends at the window's edge", and BUILD-33 8 (c), "For a cut row alone". `tests/ui/compose-icon.test.ts` knows a stepper's two arrows as icons alone.
+
+### MEASURED on 9cde7f22
+
+- `npm test` (whole: plan-values, tsc, vitest; `nice -n 15`; beside it four single-file red controls of a scratch tree and nothing else), 3:06 to 3:25 PM MT: 647 files passed, 0 failed; 9,708 passed, 1 expected fail, 45 skipped, 14 todo (9,768 in all); 1,171.53 s; exit 0. `npx tsc --noEmit` exit 0 (inside it and alone).
+- Before the last commit, on 9826736a, the quick list was RED by my own change and was not handed: 2 files, 8 tests (compose-icon: `icon.step_left` an icon the walk did not know; touch: 7 screens whose cut rows were under a touch side). Both are cured in 9cde7f22 as said above.
+- `npm run build` exit 0; dist 3,234 files, 82,590,948 bytes. `npm run hostcheck -- --no-build`, last line: `hostcheck: PASS: no outside address, every loaded path relative and in the site, no size line failed.` `node tests/app/page-check.mjs only=live`, `only=fresh`, `only=bar`: each `page-check: all passed`.
+- The stepper, `tests/ui/compose-stepper.test.ts` (6 tests): 747 steppers of 209 carried files of save_notices, settings and stable; 379 stand at their first choice, 117 at their last, 251 between; 454 are drawn at their reach.
+- The fade, `tests/ui/compose-fade.test.ts` (4 tests): 138 windows of 138 files of codex_armoury and codex_bestiary tell their fade on 1,264 things; 2,991 files name none and tell none.
+- The touch walk: `M8: touch things tested ipad 6332, sideways_phone 5207, upright_phone 5101 (16640 in all); miss 0`; cut rows 462.
+- Four red controls, each on a scratch tree of 9cde7f22 and put back: the spent arrow not dimmed, compose-stepper 5 of 6 fail; the hit rectangle not ended at the window, compose-controls and touch 10 of 77 fail; the fade not told, compose-fade 4 of 4 fail; the square not ended at the return, elite-cue 1 of 4 fails.
+- LOOKED AT (stills of the built page with the bound screen, iPad): Settings, Display: Flashing, Reduce motion and Damage numbers each stand on a dark plate with a ring in each end cell and the word between, the left ring dim; Stable: the horse cloth's stepper the same, the left ring dim at the first cloth.
+- The named patience, two rows of mine added (ms on a loaded machine, eight times that is the limit): `stepperEveryFile` 2,622; `fadeEveryFile` 4,552.
+
+### THE BACKGROUND: handed as `agent/screens-bg` 17d4830b (2:57 PM MT), taken for t34 (the lead, 2:59 PM MT)
+
+- The line: 87234d42, the merge of c453fd49, the merge of 0bf90158, b634056e THE BACKGROUND, the merge of 87234d42's report, the merge of SAVES 11 whole 0d61317e. It stands on 0d61317e: MEASURED `git merge-base --is-ancestor 0d61317e 17d4830b`. All or none with c453fd49 and SAVES 11.
+- Its commit b634056e touches four files (src/app/core.ts, src/app/game.ts, tests/app/away.test.ts, tests/app/hidden-page-check.mjs) and none of the four places.
+- MEASURED on 17d4830b (2:52 to 2:56 PM MT): quick list 193 files passed, 0 failed; 2,378 passed, 1 expected fail, 4 skipped, 1 todo; exit 0. `node node_modules/vite/bin/vite.js build` exit 0; hostcheck PASS; page-check live, fresh, bar all passed; `node tests/app/hidden-page-check.mjs` ALL PASS, its `red` arm 4 FAILED as it must.
+- `npx tsc --noEmit` there: exit 1 by four lines of c453fd49's revs that are not on main (src/scenes/level/model.ts l.1266; tests/sim/boss/warlord-ride.ts l.182, l.187; tests/world/marks/footprints.test.ts l.13), none in my files; `npm test` and `npm run build` stop at tsc there.
+- MEASURED whole `npx vitest run` on b245b1de (the same tree less SAVES 11's last step), 2:32 to 2:51 PM MT, a type check and single files of another tree beside it: 655 files, 654 passed, 1 failed; 9,807 passed, 1 failed, 1 expected fail, 45 skipped, 14 todo; 1,159.45 s. The one: tests/sim/director/sweep.test.ts "a level with no flock runs its stampede as before", `Test timed out in 5000ms`; run again alone on the same tree, 11 passed. NOT RUN: the whole on 17d4830b itself.
+- SAVES 12 (ab594765, the stores', 2:51 PM MT) is not under it. READ: `tests/app/away.test.ts` names no count of rides; `tests/app/hidden-page-check.mjs` reads a record's `run_id` only to hold it equal to the same ride's earlier record; neither brings a code in. No count of theirs moves with `saves.rides()`.
+
+### THE SQUARE (O717; the lead's question of 2:35 PM MT)
+
+- What it cost: one line of `src/app/elite-cue.ts` and one test.
+- Was it meant to stay: it was meant to stand while the warning stands and to say where the elite went (game-plan/ENEMIES-bosses.md l.71, "withdraws off the screen with an edge cue"). It was not meant to stand beside the same elite's return; that case was not thought of.
+- READ, for the director's owner: `src/sim/director/index.ts` l.666 lays `returnAt: 0` on a withdrawn elite; l.710 brings a held elite back when `tick >= returnAt`; `resume()` l.766 sets it only at a middle boss's death; the early return of l.694 is taken only while the clock is held or a boss's warning is due. So a withdrawn elite can come back while the warning still stands, against l.71 ("After a middle boss dies they come back"). UNKNOWN whether that is what step 21158 showed.
+
+### BUILD-33, the six lines owed
+
+- 6 (e), READ: on a phone the Settings' Controls group has the touch moment alone (`group_controls_touch_*_phone`); no phone layout holds the REMAP KEYS row; `openTo` refuses a screen its family has no layout of (remap_keys: 27 computer and 27 iPad files); the app never asks whether a keyboard or a controller is attached (`settingsMoment` picks by family and `win.touch`). With a keyboard or with a controller: no row is shown and nothing can be pressed.
+- 6 (c), NOT DONE: G2 is asked (2:27 PM MT) to compose remap_keys for the two phones and a phone Controls moment with the row, named `_not_approved`. Mine after it: the carry, `settingsMoment` and the inputs' word of what is attached, the gate walk's two entries.
+- 8 (a), READ: no prompt returns to its opener's opener; the phrase was the walk's bookkeeping (tests/app/road-walk.test.ts l.69 to l.71). The presses that return to the opener: Buy's Cancel and Confirm (buy_confirm.ts l.190, l.196); Refund's Cancel and Confirm (refund_confirm.ts l.66, l.67); Abandon's Cancel (abandon_confirm.ts l.65; its Confirm goes to the ride or to Main); Delete's Cancel at its first step (delete_save.ts l.37; a later step goes one step back, the last confirm to Title); Import's Cancel; the Resume panel's X and Discard; Mount won's Continue. They agree with SCREENS-menus.md l.587, l.585, l.579 and GAME-PLAN-exact-rules.md l.185.
+- 8 (b), BUILT in this rev (above). The arrows are stand-in rings until the kit cuts the two icons.
+- 8 (c), BUILT in this rev (above), tested on made-up lists in the three touch families and held over every carried file by the touch walk.
+- 11 (d). The two contrasts under are one mark: the dash of an empty figure (style `number`) on Defeat, upright phone, `defeat_boss_ring`: 1.91 judged large (asked 3; 35 places) and 2.06 judged normal (asked 4.5; 11 places); ink #f4ecd8; not under a dim layer. I hold it the measure's fault (the same ink on the same panel reads 13.86 on a word), UNKNOWN until measured another way. The Bestiary's land row: SEEN cut hard on the build's still (upright phone, the grid); the record's proof cuts it under the fade: a fault of the build; the composer tells the fade from this rev, the painter's mask is owed by G3. The empty pane on the upright phone: the record's proof shows the body's picture there; the build's pane is a plain plate, no picture of a body being cut yet: not in the record. The padlock: asked by name (`icon.padlock`, codex_bestiary.ts l.726); main's register lacks it, t33d's holds it: to be looked at on a still once that register is under this branch.
+
+### BUILD-32, the points given to me
+
+- Point 0 (the gate's count for land_view): the composer's gate is G2's (`python3 -B pipeline/compose/lay.py land_view --prove`); told G2 between 2:41 and 2:43 PM MT.
+- 1 (g), the Quarrelmaster's word box: G3's, and taken by it (its mail of 2:45 PM MT).
+- 2 (g), `0 (Reduce Motion)`: G2's (`src/ui/binders/settings.ts` l.122, l.148); told G2 between 2:41 and 2:43 PM MT.
+- 2 (e), can begun first and earned first differ today: NO on the road. READ: one tab holds one ride at a time and begins the next only when the last has ended; no ride is resumed yet (ROAD 6 not done), so no older ride can be earned after a newer one; and the road writes no Victory into `pending` yet (the write waits on the stores' cure). With Resume built the plan's own road keeps it so (SCREENS-menus.md l.579: a new ride over a kept one goes through Abandon). The save's own refusal by order is the stores' and is loosened in its SAVES 12 (its mail of 2:51 PM MT).
+
+### PICKS of this rev (2)
+
+- `src/ui/compose.ts`, the stepper: an arrow's height is half its cell. The record has `ah = round(hs * 0.4, 2)` (compose.py l.1324) and no data file holds that share.
+- `src/app/elite-cue.ts`: the square that ends at a return is the oldest held (game-plan/ENEMIES-bosses.md l.71 names no pairing; the event names the returned body, which has a new id). The comment's own line number of the plan is owed in the next rev; the file's head names it.
+
+### NOT DONE
+
+- The fade's mask (G3's painter). The three kit names (`stepper.plate`, `icon.step_left`, `icon.step_right`): asked of the kit's painter and of G3.
+- Remap keys on the phones (waits on G2's layouts). The banner's reason line on the other menus. Two real tabs (owed before Play review 2). The list of the last report stands otherwise.
+
 ## BUILD-31 A, the scroll bar and the hold's two calls: no control looks live and does nothing, Defeat acts on a fresh press alone, a list that scrolls carries the plan's one bar, the kit is told the time of its pictures. Dec 3, 2026, 2:26 PM MT
 
 Rev: the commit that adds this section, on `agent/screens`. Its code is dcc31b5f (bbef0f35 and, over it, the walks' named time limits, files of tests/ui alone); this commit adds the report alone. It holds main 3717e06c and G3's agent/screens-3 5c4fa4ad (the painter's `hold(word)`, `rowOf`'s stand-in face, the glyph rows 6d75453a).
