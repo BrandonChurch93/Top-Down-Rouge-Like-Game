@@ -1,4 +1,4 @@
-// Cinder Fall, the land rule of LA6 (game-plan/ENEMIES-behaviours.md l.581 to l.588; the caps of l.522 to
+// Cinder Fall, the land rule of LA6 (game-plan/ENEMIES-behaviours.md l.581 to l.590; the caps of l.521 to
 // l.533; the shared placement of l.519). Every number is read from the data: the card's measures, the
 // settings, the views.
 import { afterEach, describe, expect, it } from 'vitest';
@@ -190,7 +190,7 @@ describe('Cinder Fall: the pulse a carrier\'s death leaves', () => {
   });
 });
 
-describe('Cinder Fall: the cap, the view, the site, the land\'s place and the way out (l.583; l.519; l.524)', () => {
+describe('Cinder Fall: the cap, the view, the site, the land\'s place and the way out (l.583; l.519; l.523)', () => {
   it('pending and live pulses count against the cap: one before the later level, then the rule\'s setting', () => {
     const bed = makeBed();
     const early = eliteAttackNumber(ALPHA, 'snagCap');

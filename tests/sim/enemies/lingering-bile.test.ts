@@ -1,4 +1,4 @@
-// Lingering Bile, the land rule of LA3 (game-plan/ENEMIES-behaviours.md l.548 to l.557; the caps of l.522 to
+// Lingering Bile, the land rule of LA3 (game-plan/ENEMIES-behaviours.md l.548 to l.557; the caps of l.521 to
 // l.533; the shared placement of l.519), of its two carriers that claim at the start of their own attack:
 // the Marsh Leech (a Cut-in's landing) and the Bloat Corpse (a live blast's centre). The Venom Toad's pool
 // is toad.test.ts's. Every number is read from the data: the card's measures, the settings, the views.
@@ -152,7 +152,7 @@ describe('Lingering Bile: the Marsh Leech claims at its Cut-in\'s tell and seeds
       expect(pool!.phase).toBe('live');
       until(bed, () => !poolsOf(bed).some((h) => h.id === pool!.id && h.phase !== 'spent'));
       expect(bed.state.clock.tick).toBeLessThanOrEqual(pool!.endAt + 1);
-      // The site rests from the live window's end (l.524).
+      // The site rests from the live window's end (l.523).
       const rest = restsOf(bed).find((h) => h.own['of'] === pool!.id)!;
       expect(rest.endAt).toBe(pool!.endAt + bed.ctx.ticks(eliteAttackNumber(ALPHA, 'snagSiteRest_s')));
       expect(rest.own['site']).toEqual(pool!.shape);
