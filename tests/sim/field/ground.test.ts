@@ -459,12 +459,14 @@ describe('the contract\'s revision 1: a weapon\'s hit on a prop, and the Stillwa
   it('the Phial asks weapons.freeze once for each body on screen, in id order, with its three settings', () => {
     const asks: unknown[][] = [];
     const f = fieldFixture({}, { weapons: { ...stubModules().weapons, freeze: (_s, _c, ...ask) => { asks.push(ask); } } });
+    // Places from the middle of the rectangle shown (the field camera shows the knight at his rest place).
+    const { x: cx, y: cy } = f.state.view;
     const edge = f.state.view.w / 2 - TOUCH;
-    const regular = body(f, edge, 0);
+    const regular = body(f, cx + edge, cy);
     const off = body(f, farPlace(f, 0).x, farPlace(f, 0).y);
-    const elite = body(f, 0, -edge, { form: 'elite', hpClass: 'Elite' });
-    const boss = body(f, -edge, edge, { form: 'boss', hpClass: 'Boss', owner: 'boss' });
-    const gone = body(f, 0, edge, { gone: true });
+    const elite = body(f, cx, cy - edge, { form: 'elite', hpClass: 'Elite' });
+    const boss = body(f, cx - edge, cy + edge, { form: 'boss', hpClass: 'Boss', owner: 'boss' });
+    const gone = body(f, cx, cy + edge, { gone: true });
     field.place(f.state, f.ctx, { kind: 'pickup', pos: { x: 0, y: 0 }, pickup: PICKUP.phial, amount: 0 });
     f.ctx.takeEvents();
     tick(f);
@@ -520,15 +522,17 @@ describe('the Rallying Horn and the Powder Keg (BALANCE-build.md l.123, l.124)',
       },
     });
     const pairs = f.ctx.data.numbers('keg_large_hit_by_class');
+    // Places from the middle of the rectangle shown (the field camera shows the knight at his rest place).
+    const { x: cx, y: cy } = f.state.view;
     const edge = f.state.view.w / 2 - TOUCH;
-    const regular = body(f, edge, 0);
-    const helper = body(f, -edge, 0, { form: 'helper' });
+    const regular = body(f, cx + edge, cy);
+    const helper = body(f, cx - edge, cy, { form: 'helper' });
     const off = body(f, farPlace(f, 0).x, farPlace(f, 0).y);
-    const warded = body(f, 0, edge, { targetable: false });
+    const warded = body(f, cx, cy + edge, { targetable: false });
     // An elite whose share is under the cap, a giant whose share is over it, a boss at the cap's own health.
-    const elite = body(f, 0, -edge, { form: 'elite', hpClass: 'Elite', maxHp: pairs[1]! });
-    const giant = body(f, edge, edge, { form: 'giant', hpClass: 'Heavy', maxHp: (pairs[3]! / pairs[2]!) * 2 });
-    const boss = body(f, -edge, edge, { form: 'boss', hpClass: 'Boss', owner: 'boss', maxHp: pairs[5]! / pairs[4]! });
+    const elite = body(f, cx, cy - edge, { form: 'elite', hpClass: 'Elite', maxHp: pairs[1]! });
+    const giant = body(f, cx + edge, cy + edge, { form: 'giant', hpClass: 'Heavy', maxHp: (pairs[3]! / pairs[2]!) * 2 });
+    const boss = body(f, cx - edge, cy + edge, { form: 'boss', hpClass: 'Boss', owner: 'boss', maxHp: pairs[5]! / pairs[4]! });
     field.place(f.state, f.ctx, { kind: 'pickup', pos: { x: 0, y: 0 }, pickup: PICKUP.keg, amount: 0 });
     tick(f);
     expect(killed).toEqual([regular.id, helper.id]);
