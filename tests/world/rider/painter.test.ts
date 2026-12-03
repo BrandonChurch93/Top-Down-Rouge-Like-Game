@@ -1,0 +1,225 @@
+// The painter of the knight on the Destrier: what it lays, in which order, by which clock, and that it keeps no memory.
+import { describe, expect, it } from 'vitest';
+import type { WorldItem, WorldPainter, WorldSink } from '../../../src/contracts/world';
+import { settingNumber } from '../../../src/data/index';
+import { stepHz } from '../../../src/sim/contract/ticks';
+import { FLAG } from '../../../src/world/index';
+import { lineNumber } from '../../../src/world/bodies/plan';
+import { KNIGHT, MOUNT, PACK, SHADOW_FRAME, installRider, pingPong, poseAt, riderPainter, riderPlan } from '../../../src/world/rider/index';
+import type { FrameBook } from '../../../src/world/rider/index';
+import rig from '../../../src/world/rider/rig.json';
+
+const item = (over: Partial<WorldItem> = {}): WorldItem => ({ kind: 'rider', id: 0, x: 3, y: 4, x2: 0, y2: 0, size: 0, size2: 0, angle: 0, arc: 0, facing: 1, look: '', form: '', t: 0, value: 1, flags: 0, speed: 5, ...over });
+type Laid = { frame: string; x: number; y: number; sx: number; sy: number; rot: number; tint: number; alpha: number };
+function sink(now: number): { laid: Laid[]; sink: WorldSink } {
+  const laid: Laid[] = [];
+  return { laid, sink: { now, add: () => { throw new Error('the painted rider lays no stand-in shape'); }, picture: (frame, x, y, sx, sy, rot, tint, alpha) => { laid.push({ frame, x, y, sx, sy, rot, tint, alpha }); } } };
+}
+const every: FrameBook = () => ({ wL: 1, hL: 2, ax: 0.5, ay: 0.9 });
+const paint = (over: Partial<WorldItem>, now: number, frames: FrameBook = every): Laid[] => {
+  const s = sink(now);
+  riderPainter(frames)(item(over), s.sink);
+  return s.laid;
+};
+const part = (frame: string): string => frame.split('/')[1]!;
+
+describe('the painter of the knight on the Destrier', () => {
+  const plan = riderPlan();
+  const hz = stepHz();
+
+  it('is named once for the pack common, for every look and form of the kind rider, and is safe twice', () => {
+    const named: string[] = [];
+    const register = { paint: (pack: string, kind: string, look: string, form: string, _p: WorldPainter) => { named.push(`${pack} ${kind} ${look} ${form}`); }, frameInfo: every, ANY: '*' };
+    expect(installRider(register)).toBe(1);
+    expect(installRider(register)).toBe(1);
+    expect(new Set(named)).toEqual(new Set([`${PACK} rider * *`]));
+    expect(installRider({})).toBe(0);
+  });
+
+  it('lays the shadow, the tail, the horse, the mane, the cape and the knight in that order, each layer but the cape with its outline pair', () => {
+    const laid = paint({}, 0).map((l) => l.frame);
+    const s = rig.gallop[0]!;
+    expect(laid).toEqual([
+      SHADOW_FRAME,
+      `${MOUNT}/${rig.tail[1]}`, `${MOUNT}/edge-${rig.tail[1]}`,
+      `${MOUNT}/horse-${s}`, `${MOUNT}/edge-horse-${s}`,
+      `${MOUNT}/${rig.mane[0]}`, `${MOUNT}/edge-${rig.mane[0]}`,
+      `${KNIGHT}/${rig.cape[0]}`,
+      `${KNIGHT}/knight`, `${KNIGHT}/edge-knight`,
+    ]);
+  });
+
+  it('keeps the shadow on the rider\'s place at the plan\'s width and strength, and the horse on it too', () => {
+    const laid = paint({}, 0);
+    expect(laid[0]).toMatchObject({ x: 3, y: 4, rot: 0, alpha: lineNumber('contact_shadow_alpha_pct') / 100 });
+    expect(laid[0]!.sx).toBeCloseTo(lineNumber('contact_shadow_w_L'), 9);
+    expect(laid[3]).toMatchObject({ x: 3, y: 4, sx: 1, sy: 2, alpha: 1 });
+  });
+
+  it('steps the six gallop keys by the tick of the rules, at the plan\'s rate, and comes round', () => {
+    const perKey = hz / plan.gallopRate;
+    const seen = rig.gallop.map((_, i) => poseAt(item(), i * perKey + perKey / 2).state);
+    expect(seen).toEqual(rig.gallop);
+    expect(poseAt(item(), rig.gallop.length * perKey + perKey / 2).state).toBe(rig.gallop[0]);
+  });
+
+  it('gives the same picture for the same moment, whatever was drawn before (no memory, no clock of the machine)', () => {
+    const a = paint({ since: 90, hitAt: 95, angle: 1 }, 100.5);
+    paint({ facing: -1, speed: 0 }, 7);
+    expect(paint({ since: 90, hitAt: 95, angle: 1 }, 100.5)).toEqual(a);
+  });
+
+  it('stands at a halt on the two halt keys, with the tail and the cape hanging, and is never a still picture longer than the plan allows', () => {
+    const still = lineNumber('hold_still_max_s') * hz;
+    for (let now = 0; now < hz * 3; now += 1) {
+      const p = poseAt(item({ speed: 0 }), now);
+      expect(rig.halt).toContain(p.state);
+      expect(p.tailRot).not.toBe(0);
+      // the cape is the painted hanging one, never the streaming one turned down
+      expect(rig.capeHang).toContain(p.cape);
+      expect(Math.abs(p.capeRot)).toBeLessThanOrEqual(rig.haltTurn.swing);
+      expect(paint({ speed: 0 }, now + still)).not.toEqual(paint({ speed: 0 }, now));
+    }
+  });
+
+  it('gallops where the scene gives no speed, and where it gives one above nothing', () => {
+    expect(rig.gallop).toContain(poseAt(item({ speed: undefined }), 3).state);
+    expect(rig.gallop).toContain(poseAt(item({ speed: 0.01 }), 3).state);
+  });
+
+  it('mirrors the whole rig by the facing, about the rider\'s place', () => {
+    const right = paint({}, 11), left = paint({ facing: -1 }, 11);
+    right.forEach((r, i) => {
+      const l = left[i]!;
+      expect(l.frame).toBe(r.frame);
+      if (r.frame === SHADOW_FRAME) return;
+      expect(l.sx).toBeCloseTo(-r.sx, 9);
+      expect(l.x - 3).toBeCloseTo(-(r.x - 3), 9);
+      expect(l.y).toBeCloseTo(r.y, 9);
+      expect(l.rot).toBeCloseTo(-r.rot, 9);
+    });
+  });
+
+  it('turns by a squash flip over facing_flip_s: the width runs from the old facing through nothing to the new, and no tick lays a rider of no width', () => {
+    const ticks = settingNumber('facing_flip_s') * hz;
+    const at = (tick: number) => poseAt(item({ facing: -1, since: 200 }), 200 + tick).width;
+    const widths = Array.from({ length: ticks }, (_, i) => at(i));
+    // read at the middle of each tick: the steps are even, and stand evenly either side of nothing
+    widths.forEach((w, i) => expect(w).toBeCloseTo(1 - (2 * i + 1) / ticks, 9));
+    expect(widths[0]!).toBeGreaterThan(0);
+    expect(widths[ticks - 1]!).toBeLessThan(0);
+    for (const w of widths) expect(Math.abs(w)).toBeGreaterThan(0);
+    const steps = [1, ...widths, -1].slice(1).map((w, i) => [1, ...widths, -1][i]! - w);
+    // no step of the turn is larger than another, but the half steps at its two ends
+    expect(Math.max(...steps)).toBeCloseTo(2 / ticks, 9);
+    expect(at(-1)).toBe(-1);
+    expect(at(ticks)).toBe(-1);
+    expect(at(5 * ticks)).toBe(-1);
+    // the horse's width follows, and every layer is laid at every tick of the turn
+    for (let i = 0; i < ticks; i += 1) {
+      const laid = paint({ facing: -1, since: 200 }, 200 + i);
+      expect(laid.length).toBe(paint({ facing: -1 }, 200 + i).length);
+      expect(laid[3]!.sx).toBeCloseTo(widths[i]!, 9);
+    }
+  });
+
+  it('takes a turn begun inside an unfinished turn up where that one stood, where the scene names the turn before (sinceBefore): no jump of width, and none of no width', () => {
+    const ticks = settingNumber('facing_flip_s') * hz;
+    const back = Math.floor(ticks / 2);
+    // he turns to the left at 200 and back to the right before that turn is done
+    const first = (tick: number) => poseAt(item({ facing: -1, since: 200 }), tick).width;
+    const second = (tick: number) => poseAt(item({ facing: 1, since: 200 + back, sinceBefore: 200 } as Partial<WorldItem>), tick).width;
+    const widths = [1];
+    for (let t = 200; t < 200 + back; t += 1) widths.push(first(t));
+    for (let t = 200 + back; t <= 200 + back + ticks; t += 1) widths.push(second(t));
+    for (const w of widths) expect(Math.abs(w)).toBeGreaterThan(0);
+    for (let i = 1; i < widths.length; i += 1) expect(Math.abs(widths[i]! - widths[i - 1]!)).toBeLessThanOrEqual(2 / ticks + 1e-9);
+    // he never came to face left, and he is back at his full width in the time he was away from it
+    expect(Math.min(...widths)).toBeGreaterThan(0);
+    expect(second(200 + 2 * back - 1)).toBeLessThan(1);
+    expect(second(200 + 2 * back)).toBe(1);
+    // without the name of the turn before, the second turn starts from the old facing whole (today's scene)
+    expect(poseAt(item({ facing: 1, since: 200 + back }), 200 + back).width).toBeCloseTo(-1 + 1 / ticks, 9);
+    // a turn before that was long done changes nothing
+    for (let t = 300; t <= 300 + ticks; t += 1)
+      expect(poseAt(item({ facing: 1, since: 300, sinceBefore: 300 - ticks } as Partial<WorldItem>), t).width).toBe(poseAt(item({ facing: 1, since: 300 }), t).width);
+  });
+
+  it('flips at once where the scene gives no tick of the turn (Reduce motion, R18): the full width of the new facing on the first tick, the same layers, no squash', () => {
+    const ticks = settingNumber('facing_flip_s') * hz;
+    for (let i = 0; i <= ticks; i += 1) {
+      expect(poseAt(item({ facing: -1 }), 200 + i).width).toBe(-1);
+      expect(poseAt(item({ facing: 1 }), 200 + i).width).toBe(1);
+      const turned = paint({ facing: -1 }, 200 + i);
+      const same = paint({ facing: 1 }, 200 + i);
+      expect(turned.map((l) => l.frame)).toEqual(same.map((l) => l.frame));
+      turned.forEach((l, k) => {
+        if (l.frame !== SHADOW_FRAME) expect(l.sx).toBeCloseTo(-same[k]!.sx, 9);
+      });
+    }
+  });
+
+  it('lifts and leans the knight with the stride: he does not sit the same on every key of the gallop, and the cape hangs from his collar', () => {
+    const states = rig.states as Record<string, { seat: number[]; rise: number; lean: number }>;
+    const seats = new Set<string>(), leans = new Set<number>();
+    for (let now = 0; now < hz * 2; now += 1) {
+      const pose = poseAt(item({}), now);
+      const join = states[pose.state]!;
+      const laid = paint({}, now);
+      const knight = laid.find((l) => l.frame === `${KNIGHT}/knight`)!;
+      expect(knight.x).toBeCloseTo(3 + join.seat[0]!, 9);
+      expect(knight.y).toBeCloseTo(4 + join.seat[1]! - join.rise, 9);
+      expect(knight.rot).toBeCloseTo(join.lean, 9);
+      expect(laid.find((l) => l.frame === `${KNIGHT}/edge-knight`)!.rot).toBeCloseTo(join.lean, 9);
+      const cape = laid.find((l) => l.frame === `${KNIGHT}/${pose.cape}`)!;
+      const far = Math.hypot(rig.collar[0]!, rig.collar[1]!);
+      expect(Math.hypot(cape.x - knight.x, cape.y - knight.y)).toBeCloseTo(far, 9);
+      seats.add((knight.y - 4).toFixed(4));
+      leans.add(knight.rot);
+    }
+    // at least the two keys a stride asks: a high seat and a low one, a lean forward and a lean back from it
+    expect(seats.size).toBeGreaterThanOrEqual(2);
+    expect(leans.size).toBeGreaterThanOrEqual(2);
+    // at a halt he sits upright and still in the saddle
+    for (const k of rig.halt) expect([states[k]!.rise, states[k]!.lean]).toEqual([0, 0]);
+  });
+
+  it('is thrown rider_hit_recoil_L away from the hit and is back after rider_hit_recoil_s; the shadow stays', () => {
+    const far = settingNumber('rider_hit_recoil_L');
+    const ticks = settingNumber('rider_hit_recoil_s') * hz;
+    const angle = 2;
+    const first = paint({ hitAt: 300, angle }, 300);
+    expect(first[0]).toMatchObject({ x: 3, y: 4 });
+    expect(first[3]!.x - 3).toBeCloseTo(Math.cos(angle) * far, 9);
+    expect(first[3]!.y - 4).toBeCloseTo(Math.sin(angle) * far, 9);
+    const mid = paint({ hitAt: 300, angle }, 300 + ticks / 2);
+    expect(Math.hypot(mid[3]!.x - 3, mid[3]!.y - 4)).toBeCloseTo(far / 2, 9);
+    const after = paint({ hitAt: 300, angle }, 300 + ticks);
+    expect([after[3]!.x, after[3]!.y]).toEqual([3, 4]);
+    // no hit known: the item's angle is not read
+    expect(paint({ angle }, 300)[3]).toMatchObject({ x: 3, y: 4 });
+  });
+
+  it('lays the white shape of every layer over the rig while the flash is set', () => {
+    const laid = paint({ flags: FLAG.flash }, 0).map((l) => part(l.frame));
+    expect(laid.slice(-5)).toEqual([`flash-${rig.tail[1]}`, `flash-horse-${rig.gallop[0]}`, `flash-${rig.mane[0]}`, `flash-${rig.cape[0]}`, 'flash-knight']);
+  });
+
+  it('draws the rider at no health still and faint', () => {
+    const a = paint({ flags: FLAG.down }, 10), b = paint({ flags: FLAG.down }, 400);
+    expect(a).toEqual(b);
+    for (const l of a.slice(1)) expect(l.alpha).toBe(plan.downAlpha);
+    expect(rig.halt).toContain(poseAt(item({ flags: FLAG.down }), 10).state);
+  });
+
+  it('lays nothing where the pack does not hold the horse, and only what it holds', () => {
+    expect(paint({}, 0, () => null)).toEqual([]);
+    const some: FrameBook = (name) => (name.includes('edge-') || name === SHADOW_FRAME ? null : every(name));
+    expect(paint({}, 0, some).map((l) => l.frame).some((f) => f.includes('edge-') || f === SHADOW_FRAME)).toBe(false);
+  });
+
+  it('steps there and back over a row of keys', () => {
+    expect([0, 1, 2, 3, 4, 5].map((s) => pingPong(s, 3))).toEqual([0, 1, 2, 1, 0, 1]);
+    expect(pingPong(7, 1)).toBe(0);
+  });
+});

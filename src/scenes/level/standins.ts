@@ -3,12 +3,14 @@
 // lays the flag colour over every one; STAND-INS.md beside this file holds the same list for the lead to
 // carry into parts/PARTS.json (tests/scenes/level/standins.test.ts holds the two equal).
 import type { SceneStandIn } from '../../contracts/level-scene';
+import { LAND_STAND_INS } from './lands';
 
 export const STAND_IN = true as const;
 
 const PAINTED = 'the painted part of src/world/ (the quality team) swaps in at this kind\'s row of src/scenes/level/table.ts';
 
-export const STAND_INS: readonly SceneStandIn[] = [
+/** The stand-ins of every level: each a line of this file. The floors of the lands after the first follow them (lands.ts). */
+const OF_EVERY_LEVEL: readonly SceneStandIn[] = [
   { id: 'level.ground', what: 'the ground of Open Field: a flat field with a pattern of tufts and pebbles fixed to the world, endless, with no edge', endsWhen: `the painted floor of LA1; ${PAINTED}` },
   { id: 'level.rider', what: 'the knight on his mount: a pale mount seen from the side, 1 L from rump to muzzle: a long barrel, a rising neck with a mane, a head with an ear, a tail, four legs apart with hooves, a rider with a blue cape, a helm and a lance, each mass on a dark rim, over a white ground ring, facing left or right', endsWhen: `the painted knight and mount with their motion; ${PAINTED}` },
   { id: 'level.enemy', what: 'each enemy body: one of five silhouettes by its role in the bestiary (upright with tusks, low with wings, round with a shield, wide with a club, a plain disc for roles of later lands), at the radius the rules give it, each mass on a dark rim so that two bodies side by side stay two, with a contact shadow', endsWhen: `the painted body of each enemy; ${PAINTED}` },
@@ -20,7 +22,7 @@ export const STAND_INS: readonly SceneStandIn[] = [
   { id: 'level.warning', what: 'the warning of an event on the ground (a hazard that deals nothing): a pale lane with two edge lines and chevrons the way it runs (the stampede), a pale ring with its gap left open (the ring), a pale landing ring (the ambush, and each entry mark of a boss\'s call on the ring wall); never in a hurt\'s colour', endsWhen: `the painted warning marks of the events; ${PAINTED}` },
   { id: 'level.arena', what: 'the arena ring of a boss fight: in the warning the band alone at a third of its strength and no wall; locked, the band whole and the wall\'s line, which grows strong as the wall rises; the boss dead, the band alone, fading', endsWhen: `the painted arena ring; ${PAINTED}` },
   { id: 'level.shot', what: 'a shot of an enemy or a boss in flight: a bright head and a tail back to where it was', endsWhen: `the painted shots; ${PAINTED}` },
-  { id: 'level.gem', what: 'experience gems: a diamond by tier (blue small, green middle, pink large) on a dark edge', endsWhen: `the painted gems (PA3); ${PAINTED}` },
+  { id: 'level.gem', what: 'experience gems: a diamond by tier (cyan small, violet middle, emerald large) on a dark edge', endsWhen: `the painted gems (PA3); ${PAINTED}` },
   { id: 'level.coin', what: 'loose gold: a coin, a pouch or a purse by the amount it holds', endsWhen: `the painted coin and pouch (PA4); ${PAINTED}` },
   { id: 'level.pickup', what: 'pickups: the Roast Haunch, the Rallying Horn, the Powder Keg and the Stillwater Phial, each a few shapes in a pale ring', endsWhen: `the painted pickups (PA4); ${PAINTED}` },
   { id: 'level.chest', what: 'a chest on the ground: a banded box, bronze from an elite, gold in a ring from a boss, dark red from a caught Runner (the war chest), ringed when touched', endsWhen: `the painted chest (PA4); ${PAINTED}` },
@@ -35,6 +37,13 @@ export const STAND_INS: readonly SceneStandIn[] = [
   { id: 'level.ring', what: 'a thin ring that opens and fades at a pickup taken, a chest dropped, and round the rider when he is hit, healed, revived or earns a level', endsWhen: `the painted pickup, hit, heal and level effects; ${PAINTED}` },
   { id: 'level.number', what: 'damage numbers: digits of seven strokes drawn by code (no typeface; the one a stem with a flag and a foot), rising and fading; a big hit (a crit, a Smite hit, an evolved hit, a boss hit) larger and gold, the others smaller and light', endsWhen: 'the painted digits of the interface kit' },
 ];
+
+/**
+ * Every stand-in of the scene: the lines above, then the floor of each land after the first, in the plan's
+ * order (lands.ts, LAND_STAND_INS: `level.ground.<the land's code>`). The register's reader takes the ids in
+ * this same order (pipeline/parts.mjs, sceneStandIns).
+ */
+export const STAND_INS: readonly SceneStandIn[] = /* @__PURE__ */ (() => [...OF_EVERY_LEVEL, ...LAND_STAND_INS])();
 
 /** The list as the text of STAND-INS.md, which the lead carries into parts/PARTS.json. */
 export function standInsMarkdown(): string {

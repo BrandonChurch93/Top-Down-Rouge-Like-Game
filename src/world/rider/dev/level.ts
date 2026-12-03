@@ -1,0 +1,119 @@
+// The painted rider in the REAL level: the scene of the build (createLevelScene of src/scenes/level/index.ts)
+// on the one render path of the build (src/core/renderer.ts), shown the real rules stepped by the inputs of a
+// replay file, tick for tick. The world is entered by the app's own door (`install` of src/world/index.ts)
+// after `installRider()`, which is the one line the sheets' owner adds to that door; until then this page is
+// where the painted rider is seen. The page reads no clock and draws only what the proof script asks.
+//
+// The replay's data set: the build's own player (src/sim/loop/replay.ts) refuses a file made on another data
+// set. This page plays the file's inputs on the rules of this tree all the same and says, in `load`, whether
+// the two data sets are one; where they are not, the ride shown is these inputs on today's rules, not the
+// recorded ride. No part of the built site.
+import { Container } from 'pixi.js';
+import { createStage, finish } from '../../../core/renderer';
+import { buildData, buildModules, createSim, viewOf } from '../../../sim/index';
+import type { InputEvent, ReplayFile, Sim } from '../../../sim/index';
+import { createLevelScene } from '../../../scenes/level/index';
+import type { LevelView } from '../../../scenes/level/view';
+import { levelId } from '../../../sim/contract/data';
+import { stepHz } from '../../../sim/contract/ticks';
+import { install, lookFor, packOf } from '../../index';
+import type { WorldDoor } from '../../index';
+import { installRider } from '../index';
+
+const canvas = document.getElementById('stage') as HTMLCanvasElement;
+const width = window.innerWidth;
+const height = window.innerHeight;
+const stage = await createStage(canvas, width, height);
+const top = new Container();
+const scene = createLevelScene();
+top.addChild(scene.root);
+scene.resize(width, height);
+
+/** Two windows have one shape when their width over height differ by less than this: the page's own, no number of the game. */
+const SAME_SHAPE = 1e-3;
+let run: Sim | null = null;
+let inputs = new Map<number, InputEvent[]>();
+let played = 0;
+let steps = 0;
+let door: WorldDoor | null = null;
+/** What happened to the rider on the way: the ticks of his hits and of his turns, for the proof's choice of a clip. */
+const seen = { hits: [] as number[], turns: [] as number[] };
+
+function need(): Sim {
+  if (!run) throw new Error('No replay is loaded: call riderLevel.load first');
+  return run;
+}
+
+const riderLevel = {
+  width, height,
+  /** Load a replay file: the rules start as the file says; nothing is stepped yet. */
+  load(file: ReplayFile): { level: string; steps: number; hz: number; sameData: boolean; fileData: string; treeData: string; field: string; viewW: number; viewH: number } {
+    const data = buildData();
+    inputs = new Map();
+    for (const input of file.inputs) {
+      const list = inputs.get(input.tick);
+      if (list) list.push(input);
+      else inputs.set(input.tick, [input]);
+    }
+    // PICK (kit/REQUESTS.md R6 asks one replay in the four windows; game-plan/BALANCE-feel.md, section 1: every
+    // window shows view_area_L2 of ground): a replay holds the field of the window it was recorded in. Where
+    // this window has that shape, the file's own start is played. Where it has another, the same inputs are
+    // played with this window's own field (`viewOf`), so that the picture has the game's own pixels a L in this
+    // window; the ride is then these inputs in this field, not the recorded one, and `field` says so.
+    const own = Math.abs(file.start.view.w / file.start.view.h - width / height) > SAME_SHAPE;
+    const start = own ? { ...file.start, view: viewOf(width / height, data) } : file.start;
+    run = createSim(start, file.seed, file.capRow, buildModules(), { data, buildCommit: file.buildCommit });
+    played = 0;
+    steps = file.steps;
+    seen.hits.length = 0;
+    seen.turns.length = 0;
+    scene.reset();
+    return { level: levelId(run.state.meta.level), steps, hz: stepHz(), sameData: file.dataHash === data.hash, fileData: file.dataHash, treeData: data.hash, field: own ? "the window's own (viewOf)" : "the replay's", viewW: start.view.w, viewH: start.view.h };
+  },
+  /** Step the rules to the step `to` of the replay, the scene ticked with every step's events, as the app ticks it. */
+  stepTo(to: number): { step: number; tick: number; end: string | null; enemies: number; hits: number[]; turns: number[] } {
+    const sim = need();
+    while (played < Math.min(to, steps) && sim.state.run.end === null) {
+      const facing = sim.state.rider.facing;
+      const report = sim.step(inputs.get(played) ?? []);
+      scene.tick(sim.state, report.events);
+      played += 1;
+      if (report.events.some((e) => e.type === 'riderHit')) seen.hits.push(played);
+      if (sim.state.rider.facing !== facing) seen.turns.push(played);
+    }
+    return { step: played, tick: sim.state.clock.tick, end: sim.state.run.end === null ? null : String(sim.state.run.end.route ?? 'ended'), enemies: sim.state.enemies.length, hits: [...seen.hits], turns: [...seen.turns] };
+  },
+  /** The app's way in: the rider's painter named, then `install(base)` and the door's `enter` of the run's level. */
+  async world(base: string): Promise<{ level: string; pack: string; ready: boolean; stood: boolean; faults: string[]; rider: boolean; named: number }> {
+    const level = levelId(need().state.meta.level);
+    const named = installRider();
+    door = install(base);
+    const ready = await door.ready;
+    const stood = await door.enter(level);
+    return { level, pack: packOf(level), ready, stood, faults: [...door.faults()], rider: lookFor('rider', '', '') !== null, named };
+  },
+  /** One picture on the canvas; what the scene's view counted for it, and where the rider stands on it in pixels. */
+  show(alpha: number): { parts: number; pictures: number; standIns: string[]; rider: { x: number; y: number; pxPerL: number } } {
+    const sim = need();
+    scene.setDiagnostic('none');
+    scene.draw(sim.state, alpha);
+    stage.renderer.render(top);
+    finish(stage);
+    const counts = (scene as LevelView).counts();
+    const v = sim.state.view;
+    const pxPerL = Math.max(width / v.w, height / v.h);
+    return { parts: counts.parts, pictures: counts.pictures, standIns: scene.standIns().map((s) => s.id).sort(), rider: { x: width / 2 + (sim.state.rider.pos.x - v.x) * pxPerL, y: height / 2 + (sim.state.rider.pos.y - v.y) * pxPerL, pxPerL } };
+  },
+  /** One picture, as a PNG data address: drawn and read in one call, before the browser lets the canvas go. */
+  png(alpha: number): string {
+    riderLevel.show(alpha);
+    return canvas.toDataURL('image/png');
+  },
+  /** The same as a JPEG, for the pictures of a clip. */
+  jpeg(alpha: number, quality: number): string {
+    riderLevel.show(alpha);
+    return canvas.toDataURL('image/jpeg', quality);
+  },
+};
+declare global { interface Window { riderLevel: typeof riderLevel } }
+window.riderLevel = riderLevel;

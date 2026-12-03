@@ -5,7 +5,7 @@
 // and the land he opens are read from his section of the plan (numbers.ts, lordSection).
 import type { Ctx } from '../../contract/index';
 import { classOf, gateCallCard, nameOf, runCard, sweepCard, thrustCard, timesOf } from './cards';
-import { laid, lay, spend } from './frame';
+import { laid, lay, moment, sinkProps, spend, standProp } from './frame';
 import type { Lord, LordCard, LordHelpers } from './frame';
 import { TURN, along, gateAngle, lane } from './geometry';
 import { PLACE, countWord, measure, measureCount, named, words } from './numbers';
@@ -59,15 +59,18 @@ function pikeWall(code: string, heading: string): LordCard {
       }
       if (c.own.props.some((p) => p.card === code)) return;
       // "Upright pikes block but do not hurt" and "the pikes sink before the next tell" (l.87, l.90): the
-      // rows stand as props to the recovery's end. THE SEAM (seam.ts, ask 1h): they block nothing today.
+      // rows stand as props to the recovery's end, laid with the field as barriers (frame.ts, standProp;
+      // contract 3, S1), and say their two moments (V3: 'propsRise' here; 'propsSink' wherever they are taken
+      // off, at the recovery's end or by a gate, a death or a Rise again: frame.ts, sinkProps).
       const until = c.own.until + c.ctx.ticks(recoveryS);
       for (const h of laid(c)) {
-        c.own.props.push({ card: code, kind: 'pikes', shape: h.shape, from: c.state.clock.tick, until, solid: true });
+        standProp(c, { card: code, kind: 'pikes', shape: h.shape, from: c.state.clock.tick, until, solid: true, sinks: 'propsSink' });
         spend(c, h);
       }
+      moment(c.ctx, c.body, 'propsRise');
     },
     done(c) {
-      c.own.props = c.own.props.filter((p) => p.card !== code);
+      sinkProps(c, (p) => p.card === code);
     },
   };
 }

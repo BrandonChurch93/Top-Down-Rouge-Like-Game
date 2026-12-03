@@ -11,12 +11,12 @@
 // today's contract does not carry stands behind one seam, seam.ts.
 import { atan2 } from '../../../core/math';
 import { addEnemy, addHazard, enemyById, firstHit, moveRound, noteDeparture, placeFree, solidCircle, solidsOf } from '../../contract/index';
-import type { BossFight, Ctx, DamageClass, DataId, Enemy, EnemyHit, EnemyHitResult, Hazard, JsonObject, Shape, Solid, State, Tick, Vec } from '../../contract/index';
+import type { BossFight, Ctx, DamageClass, DataId, Enemy, EnemyHit, EnemyHitResult, Hazard, JsonObject, Shape, Solid, SolidShape, State, Tick, Vec } from '../../contract/index';
 import { bodyIdOf } from '../kit';
 import { TURN, along, dist, gateAngle, inShape } from './geometry';
 import { gateHealth, lordHealth, lordKit, lordRaw, lordSection } from './numbers';
 import type { LordKit, LordSection } from './numbers';
-import { clearSolids, owe } from './seam';
+import { LORD_ROLE, clearSolids, owe, shows } from './seam';
 import type { LordMark, LordOwed, LordProp } from './seam';
 
 /** Where a lord is in his fight. */
@@ -170,6 +170,11 @@ export interface LordCard {
    * that begins at `strikeAt`, and gives the ticks of that strike.
    */
   tell(c: CardCtx, strikeAt: Tick): number;
+  /**
+   * The tell stands: the way-out check let the card through, on the tick its tell begins. For a card's own
+   * moment at its wind-up (contract 3, V3: `moment`), which a card that was swapped for the fallback never says.
+   */
+  told?(c: CardCtx): void;
   /** A tick of the strike: `t` from 0, of `of` ticks. The card makes its marks live and moves them. */
   strike(c: CardCtx, t: number, of: number): void;
   /** Every tick of the tell and of the strike, after the strike's own: what the card does beside its marks (W5's wolves). */
@@ -325,6 +330,48 @@ export function spend(c: CardCtx, h: Hazard): void {
   c.own.hazards = c.own.hazards.filter((id) => id !== h.id);
 }
 
+/**
+ * A card stands a thing in the ring for a while (V3's upright pikes). A solid one is laid with the field as a
+ * barrier (contract 3, S1: `field.raise?`), which "blocks and never hurts": a round-ended row shape of a card
+ * (geometry.ts `lane`) is the barrier's capsule point for point. `passUntilClear`: "If the rider occupies a
+ * pike segment as it locks, do not move or pin the rider: that segment stays non-solid to the rider until
+ * they leave its footprint once" (ENEMIES-lords.md, V3's Strike). A field with no `raise` lays nothing and
+ * the prop stands for the picture alone.
+ */
+export function standProp(c: CardCtx, prop: LordProp): void {
+  const { state, ctx, body } = c;
+  const row = prop.shape;
+  if (prop.solid && row.kind === 'capsule') {
+    const shape: SolidShape = { kind: 'capsule', x: (row.x0 + row.x1) / 2, y: (row.y0 + row.y1) / 2, hx: (row.x1 - row.x0) / 2, hy: (row.y1 - row.y0) / 2, r: row.r };
+    const id = ctx.modules.field.raise?.(state, ctx, { shape, until: prop.until, owner: 'boss', ownerId: body.id, passUntilClear: true });
+    if (id !== undefined) prop.barrier = id;
+  }
+  c.own.props.push(prop);
+}
+
+/**
+ * The props for which `goes` says so sink: off the bag's list, a laid barrier is taken off the field, and the
+ * moment a prop names for its end (`LordProp.sinks`) is said, once a name.
+ */
+export function sinkProps(c: CardCtx, goes: (prop: LordProp) => boolean): number {
+  const { state, ctx, own, body } = c;
+  const kept: LordProp[] = [];
+  const said: string[] = [];
+  let sank = 0;
+  for (const prop of own.props) {
+    if (!goes(prop)) {
+      kept.push(prop);
+      continue;
+    }
+    sank += 1;
+    if (prop.barrier !== undefined) ctx.modules.field.lower?.(state, ctx, prop.barrier);
+    if (prop.sinks !== undefined && !said.includes(prop.sinks)) said.push(prop.sinks);
+  }
+  own.props = kept;
+  for (const name of said) moment(ctx, body, name);
+  return sank;
+}
+
 /** How many helpers of his live. */
 export function helpersAlive(c: CardCtx): number {
   return c.own.helpers.length;
@@ -347,6 +394,7 @@ export function callHelpers(c: CardCtx, places: Vec[]): void {
   const n = ctx.data.number;
   const clock = 1 + n('hp_clock_growth') * (state.clock.wave / ctx.ticks(level.lengthS));
   const hpMult = clock * (1 + n('level_hp_step') * (level.level - 1)) * (1 + n('land_hp_step') * (level.land - 1));
+  let called = 0;
   for (const pos of places) {
     if (own.helpers.length >= helpers.cap) break;
     const e = ctx.modules.enemies.spawn(state, ctx, { body: bodyId, form: 'helper', pos: { ...pos }, hpMult, hp: null, slot: -1 });
@@ -354,7 +402,10 @@ export function callHelpers(c: CardCtx, places: Vec[]): void {
     e.contact = false;
     holdHelper(c, e);
     own.helpers.push({ id: e.id, born: state.clock.tick });
+    called += 1;
   }
+  // Contract 3 (V3): the lords' moment, once a call that brought a helper out.
+  if (called > 0) moment(ctx, c.body, 'helpersCalled');
 }
 
 /**
@@ -439,6 +490,16 @@ function departs(state: State, enemy: Enemy, credit: boolean, weapon: DataId | n
 }
 
 /** Step 14 for a lord's fight: the entrance begins (l.26, l.27). */
+/**
+ * Contract 3 (V3): "a boss card's own moment that no attack's beat carries", by its short name. The names of
+ * lands 1 to 4 (events.ts lists them; work/reports/lords_builder.md): 'lordEnters', 'gateReached',
+ * 'breakEnds', 'victoryLocked', 'ringBreaks', 'helpersCalled', 'helperReleased', 'helpersMoved', 'propsRise',
+ * 'propsSink', 'bodySinks', 'bodyRises', 'pivot', and the march's 'step'.
+ */
+export function moment(ctx: Ctx, body: Enemy, name: string): void {
+  ctx.emit({ type: 'bossBeat', id: body.id, body: body.body, moment: name });
+}
+
 export function lordWarning(state: State, ctx: Ctx, index: number): void {
   const level = ctx.data.level(state.meta.start.level);
   const row = level.fights[index]!;
@@ -447,7 +508,8 @@ export function lordWarning(state: State, ctx: Ctx, index: number): void {
   const tick = state.clock.tick;
   // "Suspend waves and freeze the level clock" (l.26).
   state.clock.held = 'warning';
-  const ring = { x: state.rider.pos.x, y: state.rider.pos.y, r: kit.ringR, locked: false };
+  // Contract 3 (B6): the entry side stands on the ring from the warning's first tick.
+  const ring = { x: state.rider.pos.x, y: state.rider.pos.y, r: kit.ringR, locked: false, gate: gateAngle() };
   // "At that beat the lord appears harmless at the entry gate" (l.26): the gate is the rim point at the top.
   const pos = along(ring, gateAngle(), kit.ringR - kit.bodyR);
   const hp = lordHealth(ctx.data, level.land, level.level);
@@ -533,7 +595,9 @@ export function lordWarning(state: State, ctx: Ctx, index: number): void {
     openUntil: 0,
     own,
   };
-  ctx.emit({ type: 'bossWarning', fight: index, card: lord.section.name });
+  shows(ctx.data, state.boss);
+  ctx.emit({ type: 'bossWarning', fight: index, card: lord.section.name, role: LORD_ROLE });
+  moment(ctx, body, 'lordEnters');
   ctx.checkpoint('bossWarning');
 }
 
@@ -644,9 +708,9 @@ const HELD_SHARE = 1 / 16;
  * sooner than the game's own movement brings him clear at the no-upgrades riding speed"; the boss agent's
  * pick, taken so that a boss and a lord count alike): the length of the way out over the no-upgrades stride
  * of a tick, rounded up to whole ticks, taken from the ride. To undo: take the bare length.
- * OWED (CONTRACT 3, RiderModule.shoveWay): until the contract carries the method it is read guarded, and with
- * a rider's module that has none the check runs from his own place with the body whole: NO time is taken for
- * coming clear.
+ * The method is the contract's (contract 3, R12: RiderModule.shoveWay, optional, "a rider that has none is
+ * read guarded"): with a rider's module that has none the check runs from his own place with the body whole
+ * and NO time is taken for coming clear.
  * The path is the straight line from his place, clear of every solid by rider_body_radius_L; where a solid
  * stands in that line, the ride of a knight steered straight at the place for the ticks of his reach, the
  * solid sliding him along its edge and the ring's wall holding him (ridesTo, after the boss agent's). No mark of
@@ -675,10 +739,6 @@ export type LordWay = {
   place: { x: number; y: number };
 };
 
-/** What the rider's module answers for the shove's way (addendum 008, rule 3), in the form the boss agent's check reads. */
-interface ShoveWay { x: number; y: number; at: Vec; far: number }
-type ShoveWayOf = (state: State, ctx: Ctx, body: Enemy, from?: Vec) => ShoveWay | null;
-
 function wayOutOf(c: CardCtx, shapes: Shape[], tellS: number, refuge: ((p: Vec) => boolean) | undefined, places: Vec[]): LordWay | null {
   const { state, ctx, body } = c;
   const ring = c.fight.ring!;
@@ -690,9 +750,9 @@ function wayOutOf(c: CardCtx, shapes: Shape[], tellS: number, refuge: ((p: Vec) 
   let rideTicks = ctx.ticks(Math.max(0, tellS - c.kit.reachMarginS));
   let ride = Math.max(0, tellS - c.kit.reachMarginS) * c.kit.rideLs;
   let clear: LordWay['clear'] = null;
-  const shoveWay = (ctx.modules.rider as { shoveWay?: ShoveWayOf }).shoveWay;
-  if (shoveWay && !body.gone && dist(from, body.pos) < body.radius + riderR - EDGE) {
-    const way = shoveWay(state, ctx, body, from);
+  const riders = ctx.modules.rider;
+  if (riders.shoveWay && !body.gone && dist(from, body.pos) < body.radius + riderR - EDGE) {
+    const way = riders.shoveWay(state, ctx, body, from);
     if (way === null) return null;
     const ticks = Math.ceil(way.far / stride);
     rideTicks -= ticks;
@@ -845,6 +905,7 @@ function startTell(c: CardCtx, card: LordCard, fallback: boolean): void {
   own.step = 'tell';
   own.from = tick;
   own.until = tick + tellTicks;
+  card.told?.(c);
 }
 
 /** A slot begins: its card at once when it is ready, or a walk up first (l.40). */
@@ -926,6 +987,7 @@ function nextStep(c: CardCtx): void {
     case 'break':
       // "the next phase begins with a full tell" (l.38): its loop from its first slot.
       body.targetable = true;
+      moment(ctx, body, 'breakEnds');
       own.loop = 0;
       {
         // "any phase-entry card is used once and does not stand in for the loop's last card" (l.40): it is
@@ -1055,6 +1117,8 @@ function tendHelpers(c: CardCtx): void {
     const first = enemyById(state, still[0]!.id)!;
     own.reserved = first.id;
     first.stunUntil = Math.min(first.stunUntil, tick);
+    // Contract 3 (V3): the lords' moment, a helper let go to attack.
+    moment(ctx, c.body, 'helperReleased');
   }
 }
 
@@ -1070,7 +1134,7 @@ function cancel(c: CardCtx): void {
   removeHelpers(c);
   own.held = [];
   own.marks = [];
-  own.props = [];
+  sinkProps(c, () => true);
   own.mem = {};
   own.card = '';
   own.fallback = false;
@@ -1091,7 +1155,8 @@ function gate(c: CardCtx): void {
   own.breakFrom = { x: body.pos.x, y: body.pos.y };
   // "During lord_phase_break_s = 2.0 s the lord is unhittable and harmless" (l.38).
   body.targetable = false;
-  owe(own, { type: 'lordPhase', tick, fight: c.fight.fight, card: c.fight.card, phase: own.phase });
+  owe(state, ctx, own, { type: 'lordPhase', tick, fight: c.fight.fight, card: c.fight.card, phase: own.phase });
+  moment(ctx, body, 'gateReached');
 }
 
 function lock(c: CardCtx, weapon: DataId | null): void {
@@ -1107,7 +1172,8 @@ function lock(c: CardCtx, weapon: DataId | null): void {
   own.until = tick + ctx.ticks(kit.deathS);
   own.killer = weapon;
   state.stats.bossKillTicks.push(tick);
-  owe(own, { type: 'lordKilled', tick, fight: c.fight.fight, card: c.fight.card, land: own.land, mount: c.lord.section.mount, opensLand: c.lord.section.opensLand });
+  owe(state, ctx, own, { type: 'lordKilled', tick, fight: c.fight.fight, card: c.fight.card, land: own.land, mount: c.lord.section.mount, opensLand: c.lord.section.opensLand });
+  moment(ctx, body, 'victoryLocked');
 }
 
 /** The death's end (l.43): the ring breaks into gems, the fight pays once, the level is cleared. */
@@ -1130,6 +1196,10 @@ function finish(c: CardCtx): void {
   state.stats.killsByMinute[minute]! += 1;
   departs(state, body, true, own.killer);
   ctx.emit({ type: 'enemyKilled', id: body.id, body: body.body, form: body.form, weapon: own.killer, credit: true, pos: { ...body.pos } });
+  // "the ring breaks into gems" (l.43): the lords' moment, and contract 3's end of a ring (V9), which "the
+  // fight's frame sends" once at every end of a ring.
+  moment(ctx, body, 'ringBreaks');
+  ctx.emit({ type: 'ringFell', fight: fight.fight });
   ctx.emit({ type: 'bossKilled', fight: fight.fight, card: fight.card, last: fight.last });
   ctx.checkpoint('bossDeath');
 }
@@ -1137,8 +1207,13 @@ function finish(c: CardCtx): void {
 // ---------------------------------------------------------------------------------------------------
 // The module's three steps for a lord
 
-/** Step 6 for a lord's fight. */
+/** Step 6 for a lord's fight; at its end the fight says its phase, its role and its pose (contract 3, seam.ts `shows`). */
 export function lordMove(state: State, ctx: Ctx): void {
+  moveLord(state, ctx);
+  if (isLordFight(state.boss)) shows(ctx.data, state.boss);
+}
+
+function moveLord(state: State, ctx: Ctx): void {
   const fight = state.boss;
   if (!isLordFight(fight) || fight.stage === 'dead') return;
   const body = enemyById(state, fight.enemyId);
@@ -1184,7 +1259,7 @@ export function lordMove(state: State, ctx: Ctx): void {
       // way out, so that "the way-out check, the placing of a card's shapes and every body's path count such a
       // prop as not there" from this tick.
       if (LORD_RING_CLEARS_PROPS) own.propsCleared = clearSolids(state, ctx, ring.x, ring.y, kit.ringR + kit.bandL).length;
-      ctx.emit({ type: 'ringLocked', fight: fight.fight });
+      ctx.emit({ type: 'ringLocked', fight: fight.fight, role: LORD_ROLE });
       fight.stage = 'fight';
       state.clock.held = 'fight';
       state.stats.bossStartTicks.push(tick);
@@ -1253,6 +1328,13 @@ function emitHit(ctx: Ctx, enemy: Enemy, hit: EnemyHit, dealt: number): void {
 
 /** A weapon's hit on the lord's body. */
 export function lordDamage(state: State, ctx: Ctx, enemy: Enemy, hit: EnemyHit): EnemyHitResult {
+  const result = damageLord(state, ctx, enemy, hit);
+  // A gate or the death came by this hit: the fight says so on this tick.
+  if (isLordFight(state.boss)) shows(ctx.data, state.boss);
+  return result;
+}
+
+function damageLord(state: State, ctx: Ctx, enemy: Enemy, hit: EnemyHit): EnemyHitResult {
   const fight = state.boss;
   if (!isLordFight(fight) || enemy.id !== fight.enemyId) return { dealt: 0, killed: false };
   if (enemy.gone || enemy.hp <= 0 || hit.amount <= 0 || fight.stage !== 'fight') return { dealt: 0, killed: false };
@@ -1285,6 +1367,11 @@ export function lordDamage(state: State, ctx: Ctx, enemy: Enemy, hit: EnemyHit):
  * from its first slot". No first-pass hold after it (l.33).
  */
 export function lordRest(state: State, ctx: Ctx, seconds: number): void {
+  restLord(state, ctx, seconds);
+  if (isLordFight(state.boss)) shows(ctx.data, state.boss);
+}
+
+function restLord(state: State, ctx: Ctx, seconds: number): void {
   const fight = state.boss;
   if (!isLordFight(fight) || fight.stage !== 'fight') return;
   const body = enemyById(state, fight.enemyId);
@@ -1298,7 +1385,7 @@ export function lordRest(state: State, ctx: Ctx, seconds: number): void {
   closeWindow(c);
   own.held = [];
   own.marks = [];
-  own.props = [];
+  sinkProps(c, () => true);
   own.mem = {};
   // "every tell and strike cancelled" (l.43): a card's shield goes with its card, and he is hittable in the rest.
   if (own.shielded) shield(c, false);

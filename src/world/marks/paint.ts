@@ -1,0 +1,360 @@
+// The painters of the marks on the ground (Q6): a danger mark of the four shapes the level lays (sector,
+// capsule, circle, ring), the entry mark of a boss's call, the boss's ring with its faint ring of the
+// warning, and the scene's own rings. All of it is code: no picture is drawn.
+//
+// A danger mark (GAME-PLAN-settings.md section 3): the card's shape grown by `mark_paint_outset_L`; the wash;
+// the front, which tells the time by the hazard's own ticks (`item.t`, the share of the tell gone:
+// ENEMIES-animation.md section 6, one clock for mark and body); the dark outer edge and the pale inner edge,
+// painted inward from the grown outline. The order of painting is the plan's (l.137): wash, fill, surround,
+// pale lines, dark edge, pale edge. A painter reads the item and the sink and nothing else: no clock, no
+// chance, no state of its own.
+import type { WorldItem, WorldSink } from '../../contracts/world';
+import { settingNumber } from '../../data/index';
+import { ARENA_TICKS, CUE, GLOW_STEPS, NEUTRAL, coneShare, diskShare, paintNumbers, ringShare, shockShare, type PaintNumbers } from './numbers';
+import { arcLine, fill, share, stroke, wedgeBuild, type Card, type Lay } from './shapes';
+
+const TURN = Math.PI * 2;
+const HALF = Math.PI / 2;
+const RAD = Math.PI / 180;
+const FLAG_SET = 128;
+
+function layer(sink: WorldSink, colour: number, alpha: number): Lay {
+  return (shape, x, y, sx, sy, rot, p0, p1) => sink.add(shape, x, y, sx, sy, rot, colour, alpha, p0, p1);
+}
+
+/** The widths of the paint in L at this picture: each holds its floor in points of the screen. */
+export interface Widths { readonly dark: number; readonly pale: number; readonly surround: number; readonly point: number }
+
+export function widths(n: PaintNumbers, pointL: number | undefined): Widths {
+  const point = pointL && pointL > 0 ? pointL : 0;
+  const plain = Math.max(n.darkL, n.darkPt * point);
+  return {
+    dark: plain + (n.highlight ? n.highlightDarkPt * point : 0),
+    pale: Math.max(plain * n.paleShare, n.palePt * point),
+    surround: Math.max(n.surroundL, n.surroundPt * point),
+    point,
+  };
+}
+
+/** The card's shape of an item of the rows `hazard` and `warning`, by the first word of its look. */
+export function cardOf(it: WorldItem): Card {
+  const dot = it.look.indexOf('.');
+  const shape = dot < 0 ? it.look : it.look.slice(0, dot);
+  switch (shape) {
+    case 'circle': return { kind: 'round', x: it.x, y: it.y, r: it.size, hole: 0 };
+    case 'capsule': return { kind: 'lane', x: it.x, y: it.y, x2: it.x2, y2: it.y2, r: it.size, square: paintNumbers().squareLanes };
+    case 'sector': return { kind: 'wedge', x: it.x, y: it.y, r: it.size, hole: it.size2, dir: it.angle, half: it.arc };
+    case 'ring':
+      // A ring with an open gap (the scene gives the gap's bearing and half its arc): a wedge that faces away
+      // from the gap, whose safe wedge is the gap. It shrinks and closes as every safe wedge does.
+      if (it.kind === 'warning' && it.arc > 0) return { kind: 'wedge', x: it.x, y: it.y, r: it.size, hole: it.size2, dir: it.angle + Math.PI, half: Math.PI - it.arc, ring: true };
+      return { kind: 'round', x: it.x, y: it.y, r: it.size, hole: it.size2 };
+    default:
+      throw new Error(`The marks have no shape "${shape}" (${it.kind} ${it.id}, look "${it.look}")`);
+  }
+}
+
+/** A danger mark: the grown footprint, its wash, its front at the share `t` of the tell, its two edges. */
+export function paintDanger(card: Card, t: number, live: boolean, sink: WorldSink): void {
+  const n = paintNumbers();
+  const w = widths(n, sink.pointL);
+  const p = live ? 1 : t < 0 ? 0 : t > 1 ? 1 : t;
+  // What is translucent ends under the middle of the pale edge, which is laid over it at full strength.
+  const under = n.outsetL - w.dark - w.pale / 2;
+  fill(layer(sink, n.palette.fill, n.washFrom + n.washClimb * p), card, under);
+  front(card, p, live, sink, n, w, under);
+  stroke(layer(sink, n.edge, 1), card, n.outsetL, w.dark);
+  stroke(layer(sink, n.palette.bright, 1), card, n.outsetL - w.dark, w.pale);
+}
+
+function front(card: Card, p: number, live: boolean, sink: WorldSink, n: PaintNumbers, w: Widths, under: number): void {
+  const core = layer(sink, n.palette.core, n.coreStrength);
+  const dark = layer(sink, n.edge, 1);
+  const pale = layer(sink, n.palette.bright, 1);
+  const line = w.pale;
+  const around = line + w.surround * 2;
+  if (card.kind === 'lane') {
+    laneFront(card, p, live, core, dark, pale, w, under);
+    if (!live && n.glowMost > 0) laneGlow(card, p, sink, n, w, under);
+    return;
+  }
+  const build = card.kind === 'wedge' ? wedgeBuild(card, under) : 'round';
+  if (card.kind === 'wedge' && build === 'pie') {
+    // A Cone: one thin arc about the apex, short of the card's angle at each side, on its way to a stopping
+    // place short of the far rim (GAME-PLAN-settings.md l.135).
+    const stop = card.r + n.outsetL - n.coneInsetL;
+    const r = coneShare(p) * stop;
+    const half = card.half - n.coneSideRad;
+    if (half <= 0) return;
+    arcLine(dark, card.x, card.y, r, card.dir - half, card.dir + half, around);
+    arcLine(pale, card.x, card.y, r, card.dir - half, card.dir + half, line);
+    return;
+  }
+  const painted = card.r + n.outsetL;
+  const most = card.r + under;
+  if (live) {
+    // The strike: the whole footprint is filled.
+    fill(core, card, under);
+    return;
+  }
+  const hole = card.hole - under;
+  if (!(hole > 0) && build === 'round') {
+    // A Disk: a fill from the centre, and the ring at its edge.
+    const r = Math.min(most, diskShare(p) * painted);
+    core('discBig', card.x, card.y, r, r, 0);
+    roundGlow(card, r, 0, false, sink, n, w);
+    arcLine(dark, card.x, card.y, r - line / 2, 0, TURN, around);
+    arcLine(pale, card.x, card.y, r - line / 2, 0, TURN, line);
+    return;
+  }
+  // A shockwave: a fill from the hole outward, and the arc at its head. On a ring (a round card whose hole
+  // stays open, or the same with a gap) the head crosses the band by the tell's share of the band's own width.
+  const open = card.hole - n.outsetL;
+  const r = Math.min(most, hole > 0 && (card.kind === 'round' || card.ring === true) ? open + ringShare(p) * (painted - open) : shockShare(p) * painted);
+  const from = hole > 0 ? hole : 0;
+  if (r <= from) return;
+  // The fill's inner end lies under the hole's two edges. Its share of the fill's radius is kept in steps as
+  // wide as those edges allow, so a fill that moves makes few shapes.
+  let inner = 0;
+  if (from > 0) {
+    const room = (w.dark + w.pale) / 2;
+    const step = Math.log1p(room / from);
+    inner = share(Math.exp(Math.round(Math.log(from / r) / step) * step));
+    if (inner >= 1) return;
+  }
+  if (card.kind === 'round' || build === 'round') {
+    core('annulus', card.x, card.y, r, r, 0, inner);
+    roundGlow(card, r, from, false, sink, n, w);
+    arcLine(dark, card.x, card.y, r - line / 2, 0, TURN, around);
+    arcLine(pale, card.x, card.y, r - line / 2, 0, TURN, line);
+    return;
+  }
+  core('sector', card.x, card.y, r, r, card.dir, card.half, inner);
+  roundGlow(card, r, from, true, sink, n, w);
+  // The part of each grown side the fill has reached: a box that ends inside the fill's circle.
+  const reach = Math.min(card.r, Math.sqrt(Math.max(0, r * r - under * under)));
+  const start = build === 'band' ? card.hole : under / Math.tan(Math.PI - card.half);
+  if (under > 0 && reach > start) {
+    for (const side of [-1, 1] as const) {
+      const e = card.dir + side * card.half;
+      const mid = (start + reach) / 2;
+      core('box', card.x + Math.cos(e) * mid + Math.cos(e + side * HALF) * (under / 2), card.y + Math.sin(e) * mid + Math.sin(e + side * HALF) * (under / 2), reach - start, under, e);
+    }
+  }
+  // The arc runs on over the two grown sides, as far as they are wide where it stands: beside a side's
+  // round corner (past the card's rim, or short of its hole) the side is narrower.
+  const mid = r - line / 2;
+  let wide = under > 0 ? under : 0;
+  const past = mid + around / 2 - card.r;
+  if (past > 0) wide = Math.min(wide, Math.sqrt(Math.max(0, under * under - past * past)));
+  const short = build === 'band' ? card.hole - (mid - around / 2) : 0;
+  if (short > 0) wide = Math.min(wide, Math.sqrt(Math.max(0, under * under - short * short)));
+  const more = wide > 0 && mid > wide ? Math.asin(wide / mid) : 0;
+  const half = Math.min(Math.PI, card.half + more);
+  arcLine(dark, card.x, card.y, mid, card.dir - half, card.dir + half, around);
+  arcLine(pale, card.x, card.y, mid, card.dir - half, card.dir + half, line);
+}
+
+/**
+ * The brightening of a round front's fill toward its head (numbers.ts, `glowShare`): rings behind the head's
+ * line, side by side and never one on another, whose strength rises evenly to `glowMost` at the head. Every
+ * ring's inner radius is one fixed share of its outer and the next ring starts there, so the rings of every
+ * mark at every tick are one made shape. A ring that would reach into the hole is left out.
+ */
+function roundGlow(card: Exclude<Card, { kind: 'lane' }>, r: number, from: number, wedge: boolean, sink: WorldSink, n: PaintNumbers, w: Widths): void {
+  if (!(n.glowMost > 0)) return;
+  let outer = r - w.pale - w.surround;
+  const inner = share(Math.pow(1 - n.glowShare, 1 / GLOW_STEPS));
+  // Ring `i` counts from the head inward: the first is the strongest.
+  for (let i = 0; i < GLOW_STEPS; i++) {
+    if (!(outer * inner >= from) || !(outer > 0)) return;
+    const lay = layer(sink, n.palette.bright, (n.glowMost * (GLOW_STEPS - i)) / GLOW_STEPS);
+    if (wedge && card.kind === 'wedge') lay('sector', card.x, card.y, outer, outer, card.dir, card.half, inner);
+    else lay('annulus', card.x, card.y, outer, outer, 0, inner);
+    outer *= inner;
+  }
+}
+
+// How many slices a round end of a lane is cut into where the band's head stands inside it.
+const END_SLICES = 32;
+
+/**
+ * A Lane: the band over the full painted width from the attacker's end; its head is at the tell's share of
+ * the painted length (GAME-PLAN-settings.md l.135), with the pale line at the head. Inside a round end the
+ * band is laid in slices that end inside the round.
+ */
+function laneFront(card: Extract<Card, { kind: 'lane' }>, p: number, live: boolean, core: Lay, dark: Lay, pale: Lay, w: Widths, under: number): void {
+  const big = card.r + under;
+  if (big <= 0) return;
+  const dx = card.x2 - card.x;
+  const dy = card.y2 - card.y;
+  const len = Math.hypot(dx, dy);
+  const turn = Math.atan2(dy, dx);
+  const ux = Math.cos(turn);
+  const uy = Math.sin(turn);
+  // The head, along the lane from the card's first end: from the painted back end to the painted far end.
+  const head = live ? len + big : -big + p * (len + big * 2);
+  const slices = (from: number, to: number, centre: number): void => {
+    const each = Math.max(big / END_SLICES, w.point);
+    for (let a = from; a < to; a += each) {
+      const b = Math.min(a + each, to);
+      const far = Math.max(Math.abs(a - centre), Math.abs(b - centre));
+      const across = Math.sqrt(Math.max(0, big * big - far * far)) * 2;
+      if (across > 0) core('box', card.x + ux * ((a + b) / 2), card.y + uy * ((a + b) / 2), b - a, across, turn);
+    }
+  };
+  if (card.square) {
+    // Square ends: one box from the painted back end to the head, and the head's line right across.
+    core('box', card.x + ux * ((head - big) / 2), card.y + uy * ((head - big) / 2), head + big, big * 2, turn);
+    if (live) return;
+    const mid = head - w.pale / 2;
+    dark('box', card.x + ux * mid, card.y + uy * mid, w.pale + w.surround * 2, big * 2, turn);
+    pale('box', card.x + ux * mid, card.y + uy * mid, w.pale, big * 2, turn);
+    return;
+  }
+  if (head >= 0) core('half', card.x, card.y, big, big, turn + Math.PI);
+  else slices(-big, head, 0);
+  const body = Math.min(head, len);
+  if (body > 0) core('box', card.x + ux * (body / 2), card.y + uy * (body / 2), body, big * 2, turn);
+  if (head >= len + big) core('half', card.x2, card.y2, big, big, turn);
+  else if (head > len) slices(len, head, len);
+  if (live) return;
+  const off = head < 0 ? -head : head > len ? head - len : 0;
+  const across = Math.sqrt(Math.max(0, big * big - off * off)) * 2;
+  if (!(across > 0)) return;
+  const at = head - w.pale / 2;
+  dark('box', card.x + ux * at, card.y + uy * at, w.pale + w.surround * 2, across, turn);
+  pale('box', card.x + ux * at, card.y + uy * at, w.pale, across, turn);
+}
+
+/**
+ * The brightening of a lane's fill toward its head (numbers.ts, the look ruled by the approved FX6-3): steps
+ * of `Bright interior motion` over the fill, rising evenly from nothing `glowReachL` behind the head to
+ * `glowMost` at it. Laid on a lane with square ends only: across a round end the steps would overrun it.
+ */
+function laneGlow(card: Extract<Card, { kind: 'lane' }>, p: number, sink: WorldSink, n: PaintNumbers, w: Widths, under: number): void {
+  if (!card.square) return;
+  const big = card.r + under;
+  const dx = card.x2 - card.x;
+  const dy = card.y2 - card.y;
+  const len = Math.hypot(dx, dy);
+  if (big <= 0) return;
+  const turn = Math.atan2(dy, dx);
+  const ux = Math.cos(turn);
+  const uy = Math.sin(turn);
+  const head = -big + p * (len + big * 2) - w.pale - w.surround;
+  const each = n.glowReachL / GLOW_STEPS;
+  for (let i = 0; i < GLOW_STEPS; i++) {
+    const to = head - each * (GLOW_STEPS - 1 - i);
+    const from = Math.max(to - each, -big);
+    if (to <= from) continue;
+    layer(sink, n.palette.bright, (n.glowMost * (i + 1)) / GLOW_STEPS)('box', card.x + ux * ((from + to) / 2), card.y + uy * ((from + to) / 2), to - from, big * 2, turn);
+  }
+}
+
+/** The row `hazard`: a danger mark in its tell or its strike. */
+export function hazard(it: WorldItem, sink: WorldSink): void {
+  paintDanger(cardOf(it), it.t, it.form === 'live', sink);
+}
+
+let riderBody = -1;
+
+/**
+ * The row `warning`. Two things reach it (src/scenes/level/model.ts, `hazard` and `wallMarks`): the mark of
+ * an event of the level (the Stampede lane, the Ring, a Landing ring), which is a tell of the families the
+ * plan approved as danger marks (FX6-4 to FX6-7) and is painted as one; and the entry marks of a boss's
+ * call, which hurt nobody and are a neutral cue. PICK (src/contracts/world.ts, WorldItem.look: the seam has
+ * no word that tells the two apart): a circle of the rider's body radius is an entry mark, as the scene lays
+ * it (model.ts, `wallMarks`); every other warning is an event's mark. A word of the look is asked for.
+ */
+export function warning(it: WorldItem, sink: WorldSink): void {
+  if (riderBody < 0) riderBody = settingNumber('rider_body_radius_L');
+  if (it.look === 'circle' && it.size === riderBody) {
+    entryMark(it, sink);
+    return;
+  }
+  paintDanger(cardOf(it), it.t, it.form === 'live', sink);
+}
+
+/**
+ * A neutral cue on a circle (GAME-PLAN-settings.md l.119 and l.120): arcs that never close, each with a
+ * graphite outer and an off-white inner; no wash, no front, no countdown. It is not grown (l.138).
+ */
+function entryMark(it: WorldItem, sink: WorldSink): void {
+  const n = paintNumbers();
+  const w = widths(n, sink.pointL);
+  const wide = w.dark * CUE.widthInDarks;
+  const r = it.size + wide / 2;
+  const outer = layer(sink, NEUTRAL.outer, 1);
+  const inner = layer(sink, NEUTRAL.inner, 1);
+  const half = (CUE.arcDeg * RAD) / 2;
+  // The inner line stops short of the arc's two ends by the outer's width.
+  const short = w.dark / r;
+  for (let i = 0; i < CUE.arcs; i++) {
+    const mid = CUE.firstDeg * RAD + (TURN * i) / CUE.arcs + half;
+    arcLine(outer, it.x, it.y, r, mid - half, mid + half, wide);
+    arcLine(inner, it.x, it.y, r, mid - half + short, mid + half - short, wide - w.dark * 2);
+  }
+}
+
+/**
+ * The row `arena`: a boss's ring. A band of the plan's width outside the wall, a solid thing and no tell:
+ * its dark and pale edges lie on the material alone and nothing is filled inside the ring. In the boss's
+ * warning it is faint, at the plan's share of its strength (ENEMIES-bosses.md l.78), where the scene and the
+ * rules place it; locked, it grows to its whole strength as the wall rises (`t`); when the boss is dead it
+ * fades (`t`).
+ */
+export function arena(it: WorldItem, sink: WorldSink): void {
+  const r = it.size;
+  if (!(r > 0)) return;
+  const n = paintNumbers();
+  const w = widths(n, sink.pointL);
+  const t = it.t < 0 ? 0 : it.t > 1 ? 1 : it.t;
+  const dead = it.form === 'dead';
+  const locked = (it.flags & FLAG_SET) !== 0 && !dead;
+  const strength = dead ? 1 - t : locked ? n.arenaWarningShare + (1 - n.arenaWarningShare) * t : n.arenaWarningShare;
+  if (!(strength > 0)) return;
+  const outer = r + n.arenaBandL;
+  const edge = w.dark + w.pale;
+  const band: Card = { kind: 'round', x: it.x, y: it.y, r: outer, hole: r };
+  // The material between the edges.
+  const top = outer - edge;
+  sink.add('annulus', it.x, it.y, top, top, 0, locked || dead ? NEUTRAL.band : NEUTRAL.bandWarning, strength, share((r + edge) / top));
+  // The ticks that point inward.
+  const tick = layer(sink, NEUTRAL.inner, strength);
+  const step = (locked || dead ? ARENA_TICKS.stepDeg : ARENA_TICKS.stepDegWarning) * RAD;
+  const from = Math.max(ARENA_TICKS.fromL, edge);
+  const to = Math.min(ARENA_TICKS.toL, n.arenaBandL - edge);
+  if (to > from) {
+    const count = Math.round(TURN / step);
+    for (let i = 0; i < count; i++) {
+      const a = i * step;
+      const at = r + (from + to) / 2;
+      tick('box', it.x + Math.cos(a) * at, it.y + Math.sin(a) * at, to - from, w.dark * ARENA_TICKS.widthInDarks, a);
+    }
+  }
+  stroke(layer(sink, NEUTRAL.outer, strength), band, 0, w.dark);
+  stroke(layer(sink, NEUTRAL.inner, strength), { kind: 'round', x: it.x, y: it.y, r: outer - w.dark, hole: r + w.dark }, 0, w.pale);
+}
+
+// PICK (src/scenes/level/standin-style.ts, RATIO.ringFrom and RATIO.ringTo: the stand-in's ring grows from
+// 0.6 to 2.2 of its size; no line of the plan sizes these rings): the scene's own ring keeps the stand-in's growth.
+const RING_GROWS = { from: 0.6, to: 2.2 } as const;
+
+/**
+ * The row `ring`: the scene's own ring of an event that hurts nobody (a pickup, a heal, a level, a chest):
+ * a neutral cue, a line with a graphite outer and an off-white inner that grows and fades with its age. It
+ * never wears a danger colour and is never filled.
+ */
+export function ring(it: WorldItem, sink: WorldSink): void {
+  const n = paintNumbers();
+  const w = widths(n, sink.pointL);
+  const t = it.t < 0 ? 0 : it.t > 1 ? 1 : it.t;
+  const strength = 1 - t;
+  if (!(strength > 0)) return;
+  const r = it.size * (RING_GROWS.from + (RING_GROWS.to - RING_GROWS.from) * t);
+  if (!(r > 0)) return;
+  // Straight pieces of the static box: a ring that grows makes no shape of its own.
+  arcLine(layer(sink, NEUTRAL.outer, strength), it.x, it.y, r - w.dark / 2, 0, TURN, w.dark);
+  arcLine(layer(sink, NEUTRAL.inner, strength), it.x, it.y, r - w.dark - w.pale / 2, 0, TURN, w.pale);
+}
