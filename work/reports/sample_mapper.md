@@ -6,6 +6,68 @@ stand the entries of the lords of lands 5 to 8 (branch agent/lords-2, to its rev
 whole from that branch on Dec 3, 2026 (this branch's own copy of the file was older than rev 7). The
 frame of the land rules is the enemies' agent's (work/reports/enemies_builder.md).
 
+## LAND RULES 7-8 rev 5, Dec 3, 2026, 12:32 PM MT: the carriers' answer kept by the body's id (my rules slowed a first-level ride)
+
+On rev 4 (de990ce6) and a merge of origin/main d6a3d888 (merge e6182caf; the code's commit 1bd5880d).
+`src/data/MANIFEST.json` not moved by me. D's files untouched.
+
+WHY: the lead asked a whole `npm test` on rev 4's tree (11:34 AM MT). MEASURED on de990ce6, niced, 11:35
+to 11:55 AM MT: 603 files, 602 passed, 1 failed; tests 9,336 passed, 1 failed, 46 skipped, 15 todo; build
+exit 0. The red one: `tests/sim/weapons/iron_bulwark.real.test.ts`, "owned at rank 1 from the start",
+timed out at its own limit of 72 s (it ran 76.7 s). No file of mine, and a fault of mine all the same:
+`glamour.ts` asked `landrule.carries` of every body on every tick on every land (its `tick`, its `step`
+and its `start`), and `carries` finds a body's name by `rosterBody`, a walk of the catalogue and the
+rosters. MEASURED by a loop of calls: 532 ns a call. Rev 2's glamour.ts (01b12cf3, in t32) held the
+same three lines.
+
+### What changed (four files of mine)
+
+- `src/sim/enemies/glamour.ts`, `carriesGlamour`: the owner and the form are tested on every call, as
+  `carries` tests them; the name's answer is kept by the body's id in a WeakMap by the data, as
+  `bodies.ts` and `lords/numbers.ts` keep theirs. MEASURED: 28 ns a call. Nothing of a run stands in it.
+- `src/sim/enemies/formation.ts`, `gridPart`: the same for a body's part in the grid.
+- `tests/sim/enemies/glamour.test.ts` (one test more): the kept answer beside `landrule.carries`' own for
+  every carrier and a body of the first Ride under each owner and form, there and back.
+- `tests/sim/enemies/formation.test.ts` (37 tests, one more): the kept part for each of the three bodies
+  and a body of LA1 under each owner and form, there and back.
+- No behaviour of either rule changes. No PICK is new.
+
+### MEASURED (this sandbox, niced; the whole run on e6182caf, 12:12 to 12:30 PM MT)
+
+- `npm test` whole (plan-values, tsc, vitest): exit 0. 603 files, 603 passed, 0 failed; tests 9,339
+  passed, 0 failed, 46 skipped, 15 todo (the skipped and the todo are in others' files: integration,
+  boss, world, cards; none in mine). 1,076.6 s (rev 4's whole run: 1,218.5 s).
+- `npm run build`: exit 0 (dist 2,782 files).
+- In that whole run, the weapons' rank 1 rides: iron_bulwark.real 62.5 s (rev 4: 76.7 s, red),
+  censer.real 57.2 s (rev 4: 70.4 s), frost_horn.real 50.6 s (rev 4: 62.0 s). Their limit is 72 s.
+- That one ride alone on the quiet machine (`iron_bulwark.real.test.ts -t "rank 1"`), in the dev copy:
+  rev 4: 67.6 s (the clone) and 69.6 s. Rev 5: 62.8 s, 65.0 s, 63.3 s. My two rules out of `rules.ts`'s
+  list (D's two left): 59.7 s, 62.9 s. No rule at all: 60.9 s, 61.0 s. The runs differ by about 2 s from
+  one to the next, so what is left of my two rules' cost (about 2 s by the means) is near the noise.
+- Rule-offs of the new lines: 11 of 11 red (`/tmp/memo_mut.py`, in the dev copy: no test of the owner
+  and the form; the owner not tested; an elite refused; the answer always yes, always no; one answer
+  for every body; and five of gridPart's). The 73 of rev 4 were not run again: no line of theirs moved.
+
+### NOT DONE, and what is not mine
+
+- With no land rule at all that ride takes about 61 s alone against its 72 s. In my whole run of 5:22
+  AM MT, on an older tree, the same rides took 34.6 to 41.0 s. UNKNOWN which revs the rest of the time
+  came with: not traced by me. The limit is the weapons' agent's; the lead has asked it.
+- What is left of the rules' cost on a land that holds none of their bodies is four calls a body a tick
+  (the frame's `rulesTick`, `rulesStep`, `rulesStart`, `rulesMarch`). A list of rules by land would end
+  it; the frame is D's, and I ask nothing of it now.
+- The mapper's O608 (its mail of 12:25 PM MT: "65 to 85% of Acolyte file requests enter as files",
+  ENEMIES-behaviours.md l.533): YES, I take the count. The rule decides which files march (taken or
+  denied), so the share is the rule's to count: files the director sent against files the rule marched,
+  on LA8's levels with the real director. Not counted in this rev; it is the next rev's.
+- The mapper's O504 (the Winter Sovereign's fight with the rider held across the ring did not end in
+  60,000 ticks): mine, unchanged, UNKNOWN still.
+- The lords' citations (the first lords' agent's note of 11:31 AM MT on my four lords' files): read by
+  a script and by eye against game-plan/ENEMIES-lords.md; 27 lines of comments stand on a wrong plan
+  line or quote words the line does not hold (sovereign.ts 18, archon.ts 3, monarch.ts 1,
+  sovereign-cards.test.ts 2, queen-fight.test.ts 1, march-late.test.ts 1). The mend is comments alone
+  and is the lords' next rev (agent/lords-2), not this branch's.
+
 ## LAND RULES 7-8 rev 4, Dec 3, 2026, 11:25 AM MT: the file's word is the director's (never written by the rule); the two sides played together
 
 On rev 3b (f960b374) and a merge of ENEMIES 15 (d154ab8d, at agent/enemies 2776eaeb; merge c5d51ced).
