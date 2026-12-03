@@ -1,5 +1,28 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## OWED rev 10: the reports of the fetches of 1:05, 1:13 and 1:20 PM MT; trial/t33b read; main 3717e06c merged (Dec 3, 2026, 1:38 PM MT, read from the clock)
+
+OWED rev 10 is `0f9d625e` on `agent/phase2-map` (`work/OWED.md`, pushed 1:37 PM MT). It holds main 3717e06c, which is T32's landing 470a8a74 and one commit of 1:33 PM MT (one file, `research/round7/compose/screens/land_view.py`, 6 lines in and 6 out, one parent: MEASURED), merged into both branches with the trailer (`agent/parts` dafa1384, `agent/phase2-map` cee9ddb9). ASKS stays rev 24.
+
+- Counts (MEASURED by the script that writes the file): 490 open rows of 701 ids; 0 closed in this rev, 5 new (O697 to O701), 19 moved to another wait (18 from nothing to the lead, 1 from another owner to the lead). By wait: nothing 173, the lead 168, another owner 97, not owed 25, Brandon 16, CONTRACT 4 8, the data 3, UNKNOWN 0, CONTRACT 3 0.
+- What was read: the added lines of 18 reports of other agents that moved between the fetch of 12:45 PM MT and the fetch of 1:20 PM MT; 43 rows changed. Every quoted piece of the new words was checked by script against its source.
+- The 18 rows that went from nothing to the lead are revs their owners report built and handed in that no trial's list names yet. The revs, each on origin, none on main and none in `trial/t33b` (MEASURED by ancestry at the fetch of 1:30 PM MT): SCENE 29 rev 7 4485c112 and rev 8 9133e59a, the first boss agent's 4941fef7, SIGNS B 9d459d98, SIGNS A CLAPPER d5c8d91f, MARKS 15 98056cb9, LINE BREAKS 77eebbac, WORDS 2 86bd35c9, ELITES 14 e1d79b6e, ENEMIES 19 2d2dcd40, SOUND 13 9f463c74, KIT 8 245f34ef, PACKS d975e516, the giants' proof 53714b64, B KEG cd2b6a2a, WEAPONS 11 3748fd45, SAVES 11 0bf90158, the data's fb7d5dcb.
+- `trial/t33b` 2aea8a8f came onto origin between my fetches of 1:20 and 1:30 PM MT (its newest commits of 1:09 PM MT by their own time). MEASURED by ancestry: it holds the 20 revs of the lead's list, J2's cure of the ride's test b3fcda16 and WORLD 10 85bc7e17. I merge nothing of it.
+- O699 (new): tsc red where CONTRACT 3B meets T32's main (`tests/sim/boss/warlord-ride.ts`). Cured in the trial's tree by b3fcda16 (MEASURED by reading the file there).
+- O701 (new): reds on a tree that holds the whole kit packed. The sheets' report of WORLD 10 (ed22afee, STATED): its whole run on a scratch was red by 4 tests of `tests/ui`, three of WORDS 1's painter against the kit's register (cause A) and one of `tests/ui/compose-dead.test.ts` l.59 (cause B). For cause B the app's builder pushed `agent/screens-dead` 1bfba5dd (not in the trial: MEASURED). Who cures cause A is UNKNOWN to me.
+- Other new rows: O697 (SCENE 29 rev 7 and rev 8), O698 (addendum 014 rule 4, the lines owed to the manager through the lead), O700 (R72, the swing sheet of a Boar Raider's Hook).
+
+MEASURED: no whole run for this rev (PICK of mine: the lead's "do not start a whole npm test only to pass the time", and the machine is the trial's). Rev 9's run stands for 470a8a74 alone (620 files, 619 passed, 1 failed by the runner's time limit; 9,502 tests passed, 47 skipped, 14 todo; tsc passed; build exit 0). On dafa1384: `node pipeline/parts.mjs --check` PASS (1:36 PM MT); no tsc, no vitest, no build. Whether a test's result moves with main's one changed file is NOT MEASURED.
+
+Faults of mine in this rev:
+
+- My mail to the lead of 1:21 PM MT said t33's 20 revs hold neither cure of the ride's test. That is so of the 20, but the trial had b3fcda16 merged at 1:09 PM MT by the commit's time; the branch reached origin after my fetch of 1:20 PM MT. The mail asked for a thing already done.
+- Rev 9's opening line and its commit's subject said "31 moved"; the store's list holds 29.
+- About twenty quoted pieces in my drafts had a changed first letter or changed words; the checking script found them and they were mended before the store was written.
+- A first draft of rev 10 carried a time one minute ahead of the clock, and a line that no file under `src/`, `tests/`, `pipeline/` or `tools/` names the composer's folder; `rg` showed that false before the push, and the line went out.
+
+NOT DONE: the fetches of 1:30 and 1:35 PM MT are not read beyond the top block of the sheets' report (DV25's report, ENEMIES 20, INTEGRATION's set after t33, SAVES 11's browser control, BUILD-31 A, BODY ICE, FLOOR 6, the giants' proof on T32's main, the knight's work toward RIDER 12); `work/manager/BUILD-31.md` is not on main at the fetch of 1:35 PM MT; ASKS not moved.
+
 ## OWED rev 9 at T32's landing (Dec 3, 2026, 1:13 PM MT, read from the clock)
 
 OWED rev 9 is `5f6e2ba6` on `agent/phase2-map` (`work/OWED.md`, pushed 1:13 PM MT). It holds main 470a8a74 (T32's landing, merged into both branches with the trailer: `agent/parts` e6f41350, `agent/phase2-map` 2779badf). ASKS stays rev 24.
