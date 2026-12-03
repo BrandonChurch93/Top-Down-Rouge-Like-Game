@@ -544,176 +544,348 @@
       "CaptainRallyTargets": {
         "file": "game-plan/ENEMIES-elites.md",
         "how": "the plan's words \"Selects up to `CaptainRallyTargets` <n> nearest walking regulars\" (pipeline/views.where.tsv line 17)",
-        "line": 42
+        "line": 42,
+        "words": "Selects up to `CaptainRallyTargets` 6 nearest walking regulars"
       },
       "GuardMultiplier": {
         "file": "game-plan/ENEMIES-behaviours.md",
         "how": "the plan's words \"reduces eligible direct frontal damage to <w> (`GuardMultiplier`)\" (pipeline/views.where.tsv line 14)",
-        "line": 163
+        "line": 163,
+        "words": "reduces eligible direct frontal damage to half (`GuardMultiplier`)"
       },
       "WarningBudget": {
         "file": "game-plan/BALANCE.md",
         "how": "the plan's words \"`WarningBudget` (<list> by land)\" (pipeline/views.where.tsv line 15)",
-        "line": 331
+        "line": 331,
+        "words": "`WarningBudget` (2, 2, 2, 3, 3, 3, 3, 4 by land)"
       },
       "bell_chain_jump_gap_s": {
         "file": "game-plan/BALANCE-weapons.md",
         "how": "the plan's words \"<n> s for the Bell chain and Stormward bolts\" (pipeline/views.where.tsv line 25)",
-        "line": 102
+        "line": 102,
+        "words": "0.08 s for the Bell chain and Stormward bolts"
       },
       "boss_entry_keys": {
         "file": "game-plan/LEAD-RULINGS.md",
         "how": "the plan's words \"so a boss's <w> keys take\" (pipeline/views.where.tsv line 28)",
-        "line": 165
+        "line": 165,
+        "words": "so a boss's four keys take"
       },
       "boss_entry_s": {
         "file": "game-plan/LEAD-RULINGS.md",
         "how": "the plan's words \"keys take <n> s and a giant's\" (pipeline/views.where.tsv line 29)",
-        "line": 165
+        "line": 165,
+        "words": "keys take 1.0 s and a giant's"
       },
       "boss_warning_field_clears_at_s": {
         "file": "game-plan/ENEMIES-bosses.md",
         "how": "the plan's words \"At <n> s: the field clears\" (pipeline/views.where.tsv line 3)",
-        "line": 60
+        "line": 60,
+        "words": "At 1.0 s: the field clears"
       },
       "breaker.quake.gap_turn_step_deg": {
         "file": "game-plan/ENEMIES-bosses.md",
         "how": "the plan's words \"the gap turns toward the rider in <n> degree steps until it is in reach\" (pipeline/views.where.tsv line 38)",
-        "line": 280
+        "line": 280,
+        "words": "the gap turns toward the rider in 15 degree steps until it is in reach"
       },
       "cut_in_range_L": {
         "file": "game-plan/ENEMIES-behaviours.md",
         "how": "the plan's words \"- **When**: From <n> to <n> L, after approaching the assigned half\" (pipeline/views.where.tsv line 9)",
-        "line": 129
+        "line": 129,
+        "words": "- **When**: From 0.70 to 1.60 L, after approaching the assigned half"
       },
       "cut_ins_active_max": {
         "file": "game-plan/ENEMIES-behaviours.md",
         "how": "the plan's words \"<w> active Cut-ins, <w> if this is the first lesson beat\" (pipeline/views.where.tsv line 10)",
-        "line": 129
+        "line": 129,
+        "words": "two active Cut-ins, one if this is the first lesson beat"
+      },
+      "f_unbroken_couched_lane_L": {
+        "file": "game-plan/BALANCE-weapons.md",
+        "how": "number 1 of 2 of the plan's words \"Couched lane <n> L, half damage past <n> L, pierce all.\" (pipeline/views.where.tsv line 47)",
+        "line": 1101,
+        "words": "Couched lane 6.0 L, half damage past 4.5 L, pierce all."
+      },
+      "f_unbroken_far_past_L": {
+        "file": "game-plan/BALANCE-weapons.md",
+        "how": "number 2 of 2 of the plan's words \"Couched lane <n> L, half damage past <n> L, pierce all.\" (pipeline/views.where.tsv line 47)",
+        "line": 1101,
+        "words": "Couched lane 6.0 L, half damage past 4.5 L, pierce all."
       },
       "flank_near_L": {
         "file": "game-plan/ENEMIES-behaviours.md",
         "how": "the plan's words \"Run until `flank_near_L` <n> L\" (pipeline/views.where.tsv line 5)",
-        "line": 125
+        "line": 125,
+        "words": "Run until `flank_near_L` 1.70 L"
       },
       "flanker_lead_cap_L": {
         "file": "game-plan/ENEMIES-behaviours.md",
         "how": "the plan's words \"`flanker_lead_cap_L` <n> L\" (pipeline/views.where.tsv line 7)",
-        "line": 125
+        "line": 125,
+        "words": "`flanker_lead_cap_L` 1.25 L"
       },
       "flanker_lead_time_s": {
         "file": "game-plan/ENEMIES-behaviours.md",
         "how": "the plan's words \"`flanker_lead_time_s` <n> s\" (pipeline/views.where.tsv line 6)",
-        "line": 125
+        "line": 125,
+        "words": "`flanker_lead_time_s` 0.40 s"
       },
       "flanker_side_offset_L": {
         "file": "game-plan/ENEMIES-behaviours.md",
         "how": "the plan's words \"`flanker_side_offset_L` <n> L\" (pipeline/views.where.tsv line 8)",
-        "line": 125
+        "line": 125,
+        "words": "`flanker_side_offset_L` 0.85 L"
       },
       "giant_entry_keys": {
         "file": "game-plan/LEAD-RULINGS.md",
         "how": "the plan's words \"s and a giant's <w> take\" (pipeline/views.where.tsv line 30)",
-        "line": 165
+        "line": 165,
+        "words": "s and a giant's three take"
       },
       "giant_entry_s": {
         "file": "game-plan/LEAD-RULINGS.md",
         "how": "the plan's words \"and a giant's <_> take <n> s\" (pipeline/views.where.tsv line 31)",
-        "line": 165
+        "line": 165,
+        "words": "and a giant's three take 0.75 s"
       },
       "heavy_regular_push_share": {
         "agreesWith": "setting:elite_push_root_share",
         "file": "game-plan/BALANCE-build.md",
         "how": "the plan's words \"| Heavy regular |<cells>| <n> x requested distance |\" (pipeline/views.where.tsv line 32)",
-        "line": 101
+        "line": 101,
+        "words": "| 0.50 x requested distance |"
       },
       "lesson_beat_s": {
         "file": "game-plan/ENEMIES-behaviours.md",
         "how": "the plan's words \"The <n> s `lesson_beat_s` reserves\" (pipeline/views.where.tsv line 13)",
-        "line": 646
+        "line": 646,
+        "words": "The 18 s `lesson_beat_s` reserves"
+      },
+      "mutation_ranked_stage": {
+        "file": "game-plan/BALANCE-build.md",
+        "how": "number 2 of 2 of the plan's words \"take a matching weapon to rank <n> for stage <n>,\" (pipeline/views.where.tsv line 48)",
+        "line": 140,
+        "words": "take a matching weapon to rank 3 for stage 2,"
+      },
+      "mutation_ranked_stage_rank": {
+        "file": "game-plan/BALANCE-build.md",
+        "how": "number 1 of 2 of the plan's words \"take a matching weapon to rank <n> for stage <n>,\" (pipeline/views.where.tsv line 48)",
+        "line": 140,
+        "words": "take a matching weapon to rank 3 for stage 2,"
       },
       "named_elite_push_share_moving": {
         "file": "game-plan/BALANCE-build.md",
         "how": "the plan's words \"| Named elite |<cells>| <n> x while moving;\" (pipeline/views.where.tsv line 33)",
-        "line": 102
+        "line": 102,
+        "words": "| 0.25 x while moving;"
       },
       "named_elite_push_share_named_recovery": {
         "agreesWith": "setting:elite_push_root_share",
         "file": "game-plan/BALANCE-build.md",
         "how": "the plan's words \"| Named elite |<cells>; <n> x in a named recovery;\" (pipeline/views.where.tsv line 34)",
-        "line": 102
+        "line": 102,
+        "words": "; 0.50 x in a named recovery;"
       },
       "named_elite_push_share_planted": {
         "file": "game-plan/BALANCE-build.md",
         "how": "the plan's words \"| Named elite |<cells>; <n> x in a planted tell or strike |\" (pipeline/views.where.tsv line 35)",
-        "line": 102
+        "line": 102,
+        "words": "; 0 x in a planted tell or strike |"
       },
       "other_elite_push_share_most": {
         "agreesWith": "setting:elite_push_root_share",
         "file": "game-plan/BALANCE-build.md",
         "how": "the plan's words \"| Other elite |<cells>| At most <n> x,\" (pipeline/views.where.tsv line 36)",
-        "line": 103
+        "line": 103,
+        "words": "| At most 0.50 x,"
       },
       "other_elite_push_share_planted": {
         "file": "game-plan/BALANCE-build.md",
         "how": "the plan's words \"| Other elite |<cells>, <n> x during a planted tell or strike |\" (pipeline/views.where.tsv line 37)",
-        "line": 103
+        "line": 103,
+        "words": ", 0 x during a planted tell or strike |"
       },
       "pickup_pull_ramp_after_s": {
         "file": "game-plan/BALANCE-feel.md",
         "how": "the plan's words \"L/s` after `<n> s` of flight\" (pipeline/views.where.tsv line 20)",
-        "line": 194
+        "line": 194,
+        "words": "L/s` after `0.25 s` of flight"
       },
       "pickup_pull_ramp_speed_L_s": {
         "file": "game-plan/BALANCE-feel.md",
         "how": "the plan's words \"accelerating to `<n> L/s` after\" (pipeline/views.where.tsv line 19)",
-        "line": 194
+        "line": 194,
+        "words": "accelerating to `16.0 L/s` after"
       },
       "pickup_pull_ramps_to_L_s": {
         "agreesWith": "pickup_pull_ramp_speed_L_s",
         "file": "game-plan/BALANCE-feel.md",
         "how": "the plan's words \"(ramps to <n> L/s)\" (pipeline/views.where.tsv line 21)",
-        "line": 486
+        "line": 486,
+        "words": "(ramps to 16.0 L/s)"
       },
       "rune_stone_jump_gap_s": {
         "file": "game-plan/BALANCE-weapons.md",
         "how": "the plan's words \"a Rune Stone uses <n> s too\" (pipeline/views.where.tsv line 26)",
-        "line": 102
+        "line": 102,
+        "words": "a Rune Stone uses 0.08 s too"
       },
       "skip_credit_least_xp": {
         "file": "game-plan/GAME-PLAN-exact-rules.md",
         "how": "the plan's words \"rounded down in the smallest XP unit and never less than <n> (LR\" (pipeline/views.where.tsv line 24)",
-        "line": 41
+        "line": 41,
+        "words": "rounded down in the smallest XP unit and never less than 1 (LR"
       },
       "stampede_lane_wide_L": {
         "file": "game-plan/BALANCE.md",
         "how": "the plan's words \"Fodder or Light, lane <n> L wide\" (pipeline/views.where.tsv line 16)",
-        "line": 325
+        "line": 325,
+        "words": "Fodder or Light, lane 2 L wide"
       },
       "swarmer_hooks_in_progress_max": {
         "file": "game-plan/ENEMIES-behaviours.md",
         "how": "the plan's words \"At most <w> Swarmer Hooks in progress\" (pipeline/views.where.tsv line 11)",
-        "line": 80
+        "line": 80,
+        "words": "At most two Swarmer Hooks in progress"
       },
       "swarmer_hooks_in_progress_max_from_land": {
         "file": "game-plan/ENEMIES-behaviours.md",
         "how": "the plan's words \"Swarmer Hooks in progress; at most <w> from LA<n> onward\" (pipeline/views.where.tsv line 12)",
-        "line": 80
+        "line": 80,
+        "words": "Swarmer Hooks in progress; at most three from LA6 onward"
       },
       "travelling_band_thick_L": {
         "file": "game-plan/ENEMIES-bosses.md",
         "how": "the plan's words \"Travelling bands are <n> L thick unless the card says otherwise\" (pipeline/views.where.tsv line 4)",
-        "line": 157
+        "line": 157,
+        "words": "Travelling bands are 0.6 L thick unless the card says otherwise"
+      },
+      "w_bulwark_wave_from_L": {
+        "file": "game-plan/BALANCE-weapons.md",
+        "how": "number 1 of 3 of the plan's words \"| bulwark |<cells>The wave grows from <n> L to its radius between <n> and <n> s;\" (pipeline/views.where.tsv line 46)",
+        "line": 133,
+        "words": "The wave grows from 0.3 L to its radius between 0.10 and 0.40 s;"
+      },
+      "w_bulwark_wave_grows_from_s": {
+        "file": "game-plan/BALANCE-weapons.md",
+        "how": "number 2 of 3 of the plan's words \"| bulwark |<cells>The wave grows from <n> L to its radius between <n> and <n> s;\" (pipeline/views.where.tsv line 46)",
+        "line": 133,
+        "words": "The wave grows from 0.3 L to its radius between 0.10 and 0.40 s;"
+      },
+      "w_bulwark_wave_grows_to_s": {
+        "file": "game-plan/BALANCE-weapons.md",
+        "how": "number 3 of 3 of the plan's words \"| bulwark |<cells>The wave grows from <n> L to its radius between <n> and <n> s;\" (pipeline/views.where.tsv line 46)",
+        "line": 133,
+        "words": "The wave grows from 0.3 L to its radius between 0.10 and 0.40 s;"
+      },
+      "w_greatsword_cut1_arc_minus_deg": {
+        "file": "game-plan/BALANCE-weapons.md",
+        "how": "number 1 of 2 of the plan's words \"| greatsword |<cells>sweeps from (arc minus <n>) deg left of facing to <n> deg right\" (pipeline/views.where.tsv line 39)",
+        "line": 124,
+        "words": "sweeps from (arc minus 10) deg left of facing to 10 deg right"
+      },
+      "w_greatsword_cut1_hit_from_s": {
+        "file": "game-plan/BALANCE-weapons.md",
+        "how": "number 1 of 2 of the plan's words \"| greatsword |<cells>deg right, hit from <n> to <n> s;\" (pipeline/views.where.tsv line 40)",
+        "line": 124,
+        "words": "deg right, hit from 0.12 to 0.27 s;"
+      },
+      "w_greatsword_cut1_hit_to_s": {
+        "file": "game-plan/BALANCE-weapons.md",
+        "how": "number 2 of 2 of the plan's words \"| greatsword |<cells>deg right, hit from <n> to <n> s;\" (pipeline/views.where.tsv line 40)",
+        "line": 124,
+        "words": "deg right, hit from 0.12 to 0.27 s;"
+      },
+      "w_greatsword_cut1_to_right_deg": {
+        "file": "game-plan/BALANCE-weapons.md",
+        "how": "number 2 of 2 of the plan's words \"| greatsword |<cells>sweeps from (arc minus <n>) deg left of facing to <n> deg right\" (pipeline/views.where.tsv line 39)",
+        "line": 124,
+        "words": "sweeps from (arc minus 10) deg left of facing to 10 deg right"
+      },
+      "w_greatsword_cut2_hit_from_s": {
+        "file": "game-plan/BALANCE-weapons.md",
+        "how": "number 1 of 2 of the plan's words \"| greatsword |<cells>mirrors it, hit from <n> to <n> s.\" (pipeline/views.where.tsv line 41)",
+        "line": 124,
+        "words": "mirrors it, hit from 0.40 to 0.55 s."
+      },
+      "w_greatsword_cut2_hit_to_s": {
+        "file": "game-plan/BALANCE-weapons.md",
+        "how": "number 2 of 2 of the plan's words \"| greatsword |<cells>mirrors it, hit from <n> to <n> s.\" (pipeline/views.where.tsv line 41)",
+        "line": 124,
+        "words": "mirrors it, hit from 0.40 to 0.55 s."
+      },
+      "w_greatsword_cut3_end_s": {
+        "file": "game-plan/BALANCE-weapons.md",
+        "how": "number 3 of 3 of the plan's words \"| greatsword |<cells>turning clockwise, hit from <n> to <n> s, end <n> s.\" (pipeline/views.where.tsv line 42)",
+        "line": 124,
+        "words": "turning clockwise, hit from 0.70 to 0.95 s, end 1.05 s."
+      },
+      "w_greatsword_cut3_hit_from_s": {
+        "file": "game-plan/BALANCE-weapons.md",
+        "how": "number 1 of 3 of the plan's words \"| greatsword |<cells>turning clockwise, hit from <n> to <n> s, end <n> s.\" (pipeline/views.where.tsv line 42)",
+        "line": 124,
+        "words": "turning clockwise, hit from 0.70 to 0.95 s, end 1.05 s."
+      },
+      "w_greatsword_cut3_hit_to_s": {
+        "file": "game-plan/BALANCE-weapons.md",
+        "how": "number 2 of 3 of the plan's words \"| greatsword |<cells>turning clockwise, hit from <n> to <n> s, end <n> s.\" (pipeline/views.where.tsv line 42)",
+        "line": 124,
+        "words": "turning clockwise, hit from 0.70 to 0.95 s, end 1.05 s."
+      },
+      "w_lance_couched_end_s": {
+        "file": "game-plan/BALANCE-weapons.md",
+        "how": "number 4 of 4 of the plan's words \"| lance |<cells>Couched thrust: wind-up <n> s, hit from <n> to <n> s, end <n> s.\" (pipeline/views.where.tsv line 44)",
+        "line": 125,
+        "words": "Couched thrust: wind-up 0.08 s, hit from 0.08 to 0.23 s, end 0.40 s."
+      },
+      "w_lance_couched_hit_from_s": {
+        "file": "game-plan/BALANCE-weapons.md",
+        "how": "number 2 of 4 of the plan's words \"| lance |<cells>Couched thrust: wind-up <n> s, hit from <n> to <n> s, end <n> s.\" (pipeline/views.where.tsv line 44)",
+        "line": 125,
+        "words": "Couched thrust: wind-up 0.08 s, hit from 0.08 to 0.23 s, end 0.40 s."
+      },
+      "w_lance_couched_hit_to_s": {
+        "file": "game-plan/BALANCE-weapons.md",
+        "how": "number 3 of 4 of the plan's words \"| lance |<cells>Couched thrust: wind-up <n> s, hit from <n> to <n> s, end <n> s.\" (pipeline/views.where.tsv line 44)",
+        "line": 125,
+        "words": "Couched thrust: wind-up 0.08 s, hit from 0.08 to 0.23 s, end 0.40 s."
+      },
+      "w_lance_couched_windup_s": {
+        "file": "game-plan/BALANCE-weapons.md",
+        "how": "number 1 of 4 of the plan's words \"| lance |<cells>Couched thrust: wind-up <n> s, hit from <n> to <n> s, end <n> s.\" (pipeline/views.where.tsv line 44)",
+        "line": 125,
+        "words": "Couched thrust: wind-up 0.08 s, hit from 0.08 to 0.23 s, end 0.40 s."
+      },
+      "w_lance_far_past_L_evolved": {
+        "file": "game-plan/BALANCE-weapons.md",
+        "how": "the plan's words \"(share): Sunderlance's line past <n> L from the knight\" (pipeline/views.where.tsv line 45)",
+        "line": 209,
+        "words": "(share): Sunderlance's line past 4.5 L from the knight"
+      },
+      "w_lance_jab_hit_from_s": {
+        "file": "game-plan/BALANCE-weapons.md",
+        "how": "number 1 of 2 of the plan's words \"| lance |<cells>Jab: a straight lane on the facing, hit from <n> to <n> s.\" (pipeline/views.where.tsv line 43)",
+        "line": 125,
+        "words": "Jab: a straight lane on the facing, hit from 0.10 to 0.22 s."
+      },
+      "w_lance_jab_hit_to_s": {
+        "file": "game-plan/BALANCE-weapons.md",
+        "how": "number 2 of 2 of the plan's words \"| lance |<cells>Jab: a straight lane on the facing, hit from <n> to <n> s.\" (pipeline/views.where.tsv line 43)",
+        "line": 125,
+        "words": "Jab: a straight lane on the facing, hit from 0.10 to 0.22 s."
       },
       "window_rest_ms": {
         "file": "game-plan/rulings/LR515.md",
         "how": "the plan's words \"When the size has rested for <n> ms\" (pipeline/views.where.tsv line 22)",
-        "line": 21
+        "line": 21,
+        "words": "When the size has rested for 200 ms"
       },
       "window_side_change_pct": {
         "file": "game-plan/rulings/LR515.md",
         "how": "the plan's words \"either side of the window changed by more than <n>% since the last layout\" (pipeline/views.where.tsv line 23)",
-        "line": 21
+        "line": 21,
+        "words": "either side of the window changed by more than 15% since the last layout"
       }
     }
   },

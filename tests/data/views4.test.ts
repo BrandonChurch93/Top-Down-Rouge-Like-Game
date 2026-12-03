@@ -9,6 +9,8 @@ import {
 } from '../../src/data/index';
 import type { BossHelperRole, EnemyAttackCard, EnemyAttackMeasure, KitCardCode, ProseValueName, SettingName } from '../../src/data/index';
 
+import viewsProvenance from '../../src/data/provenance/views.json';
+
 const numbersOf = (text: string): number[] => (text.match(/\d+(?:\.\d+)?/g) ?? []).map(Number);
 
 const names = Object.keys(settings) as SettingName[];
@@ -147,5 +149,47 @@ describe('the step by which the Quake\'s gap turns toward the rider', () => {
     expect(numbersOf(views.prose['breaker.quake.gap_turn_step_deg'].raw)).toEqual([step]);
     expect(step).toBeGreaterThan(0);
     expect(step).toBeLessThan(settingNumber('breaker.quake.gap_deg'));
+  });
+});
+
+describe('the numbers the plan writes only in its prose, by name', () => {
+  const provenance = viewsProvenance.prose.values as Record<string, { file: string; line: number; words: string }>;
+  const all = Object.keys(views.prose) as ProseValueName[];
+  it('gives every one with its plan file, its line and the plan\'s words, and the value is a number of those words', () => {
+    for (const n of all) {
+      const p = provenance[n]!;
+      expect(p.file.startsWith('game-plan/'), n).toBe(true);
+      expect(p.line, n).toBeGreaterThan(0);
+      expect(views.prose[n].raw.includes(p.words), n).toBe(true);
+      if (views.prose[n].value !== undefined && numbersOf(p.words).length > 0 && !/\b(half|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)\b/.test(p.words)) expect(numbersOf(p.words), n).toContain(proseNumber(n));
+    }
+  });
+  it('gives the windows of the weapons\' attacks in the order the plan writes them: a hit opens before it closes, and ends no later than its attack', () => {
+    const from = all.filter((n) => n.endsWith('_hit_from_s'));
+    expect(from.length).toBeGreaterThan(0);
+    for (const n of from) {
+      const stem = n.slice(0, -'_hit_from_s'.length);
+      const to = `${stem}_hit_to_s` as ProseValueName, end = `${stem}_end_s` as ProseValueName, windup = `${stem}_windup_s` as ProseValueName;
+      expect(proseNumber(n), n).toBeLessThan(proseNumber(to));
+      if (all.includes(end)) expect(proseNumber(to)).toBeLessThanOrEqual(proseNumber(end));
+      if (all.includes(windup)) expect(proseNumber(windup)).toBe(proseNumber(n));
+      expect(numbersOf(provenance[n]!.words)).toEqual(expect.arrayContaining([proseNumber(n), proseNumber(to)]));
+    }
+  });
+  it('gives the first cut of the Greatsword and the jab of the lance as the settings of the same row give them', () => {
+    expect(proseNumber('w_greatsword_cut1_hit_from_s')).toBe(settingNumber('w_greatsword_windup_s'));
+    expect(proseNumber('w_greatsword_cut1_hit_to_s')).toBeCloseTo(settingNumber('w_greatsword_windup_s') + settingNumber('w_greatsword_hit_s'));
+    expect(proseNumber('w_lance_jab_hit_from_s')).toBe(settingNumber('w_lance_windup_s'));
+    expect(proseNumber('w_lance_jab_hit_to_s')).toBeCloseTo(settingNumber('w_lance_windup_s') + settingNumber('w_lance_hit_s'));
+    expect(proseNumber('w_bulwark_wave_grows_from_s')).toBe(settingNumber('w_bulwark_windup_s'));
+    expect(proseNumber('w_bulwark_wave_grows_to_s')).toBeCloseTo(settingNumber('w_bulwark_windup_s') + settingNumber('w_bulwark_hit_s'));
+    expect(proseNumber('w_bulwark_wave_from_L')).toBeGreaterThan(0);
+  });
+  it('gives the far part of the couched lane, and the rank a weapon needs for the stage the plan names', () => {
+    expect(proseNumber('f_unbroken_far_past_L')).toBeLessThan(proseNumber('f_unbroken_couched_lane_L'));
+    expect(proseNumber('f_unbroken_far_past_L')).toBe(proseNumber('w_lance_far_past_L_evolved'));
+    expect(proseNumber('mutation_ranked_stage_rank')).toBeLessThanOrEqual(settingNumber('rank_cap'));
+    expect(Number.isInteger(proseNumber('mutation_ranked_stage'))).toBe(true);
+    expect(numbersOf(provenance.mutation_ranked_stage_rank!.words)).toEqual([proseNumber('mutation_ranked_stage_rank'), proseNumber('mutation_ranked_stage')]);
   });
 });
