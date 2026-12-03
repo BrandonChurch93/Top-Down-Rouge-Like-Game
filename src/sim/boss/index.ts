@@ -11,10 +11,11 @@ import { addEnemy, addHazard, enemyById, firstHit, hitOrigin, moveRound, noteDep
 import { proseNumber } from '../../data/index';
 import type { SettingName } from '../../data/index';
 import type { Barrier, BossFight, BossModule, Bounds, Ctx, DamageClass, DataId, Departure, Enemy, EnemyHit, EnemyHitResult, Hazard, Shape, Solid, SolidHit, SolidShape, State, Tick, Vec } from '../contract/index';
-import { beatsBegin, kitNameOf, sayAct, sayMarks, sayMoment } from './beats';
+import { beatsBegin, kitCodeOf, kitNameOf, sayAct, sayMarks, sayMoment } from './beats';
 import type { BeatsOwn, Playing } from './beats';
 import { bodyIdOf, bossHealth, giantOf, kindOf, kitOf } from './kit';
 import type { AttackTimes, BossKind, GiantOf, Kit, LungeLane } from './kit';
+import type { Interlude } from './beat';
 import { isPart } from './role';
 import type { Frame, LoopOwn, Role, RoleName } from './role';
 import { breakerSign } from './breaker';
@@ -3063,10 +3064,42 @@ function play(state: State, ctx: Ctx): void {
 // ---------------------------------------------------------------------------------------------------
 // The beats (beats.ts: the one sender of attackBeat, hazardEnded and bossBeat for a middle boss)
 
+/**
+ * The kit card a role's beat plays in the place of, while that beat's tell, strike or recovery runs; null
+ * where no beat runs, or the beat stands in no card's place.
+ * A signature's beat laid `instead` of an attack of the kit (beat.ts, Beat.instead) is that card played with
+ * the beat's marks: LA5-frostpeak-pass.md l.106 "When she lands for Glacial Breath and Call (S3) ... a 90 deg,
+ * 3.0 L Cone ... with no 360 deg Shockwave ring". The beat's marks carry the beat's name and no card, and the
+ * frame writes no card into Enemy.act for it, so the card's own tell and strike are said here: sound.json B686
+ * "tell of S3 Rookery Call on every member card", B571 "strike of S3 Glacial Breath and Call, with the breath,
+ * only when the breath is not interrupted: the call that brings up to 3 Crag Wyverns".
+ * PICK (sound.json B571 "with the breath, only when the breath is not interrupted"; LA5-frostpeak-pass.md
+ * l.107 lets a blow cut her in the breath too): the card's strike is said where the breath ran through, on
+ * the first tick of the beat's recovery, the tick its helpers are called, never at the breath's first tick.
+ * To undo: say 'strike' for the beat's part `strike` below.
+ * The card is found by the kit's own name of the attack the joint named (the role's kit holds each attack
+ * under the loop's word for it); a joint that names no attack of the kit (`rest`, `perch`) names no card.
+ */
+function stoodFor(state: State, ctx: Ctx, fight: BossFight): Playing | null {
+  const role = roleFor(state, ctx, fight);
+  if (!role) return null;
+  const bag = fight.own[role.key] as unknown as (LoopOwn & { inter?: Interlude | null }) | undefined;
+  const it = bag?.inter;
+  if (!bag || !it || !it.instead || it.part === 'come' || it.part === 'stand') return null;
+  const kit = role.kitOf(ctx.data, state.meta.level.land) as unknown as Record<string, { name?: unknown } | null | undefined>;
+  const attack = Object.hasOwn(kit, it.next) ? kit[it.next]?.name : undefined;
+  if (typeof attack !== 'string') return null;
+  const card = kitCodeOf(attack);
+  if (card === '') return null;
+  return { state: it.part === 'recovery' ? 'recover' : 'tell', card, attack, until: bag.until, standIn: true };
+}
+
 /** What the fight's body plays on this tick, read off the act the frame wrote (showFight), with the kit's own name of the card. */
 function playingOf(state: State, ctx: Ctx, fight: BossFight, body: Enemy): Playing {
   const act = body.act;
   const own = bossOwn(fight);
+  const stood = own.phase === 'role' ? stoodFor(state, ctx, fight) : null;
+  if (stood) return stood;
   if (!act || act.state === 'move' || act.card === '') return { state: 'move', card: '', attack: '', until: state.clock.tick };
   // A role's card is a kit card by its code; a giant's and the Breaker's attack is named by the frame's kit
   // (a giant's inherited move is no kit card: its name is the enemy card's own).
