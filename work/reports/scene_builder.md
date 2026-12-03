@@ -3,6 +3,108 @@
 Every claim is MEASURED (run by F: the command and the number), STATED (read, not run) or UNKNOWN.
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
+## SCENE 29 rev 8: the Smite's spark (R76), the window's height and cap row (R77), the gate's ticks since the end (R79), the frozen body, the coming cue under the top strip, the stand-in rings as dashes (written Dec 3, 1:09 PM MT by my clock)
+
+Branch `agent/scene-29`. Commits on rev 7 f0826fa4: 9133e59a (the rev), then this report. Built on the main
+of rev 7 (470a8a74, T32); `src/data/MANIFEST.json` not moved. Ordered by the lead's mails of 12:37 PM, 12:48 PM
+and 12:58 PM MT.
+
+### What it holds
+
+1. R76, THE SMITE'S SPARK. The spark of a hit whose event says `smite` carries the look `smite`
+   (`SPARK_SMITE`, kinds.ts; model.ts l.516). `SPARK_LOOKS` (now in kinds.ts) is '', guard, smite. The rays
+   are the effects' painter's. The scene's stand-in: the plain cross and an upright cross over it, pale gold.
+2. R77, on the sink (src/contracts/world.ts l.320 and l.326, lent): `heightPx` beside `widthPx` (the
+   window's height in device pixels, written at resize) and `capRow` ('phone', 'ipad', 'computer').
+3. R79, on the sink (src/contracts/world.ts l.302, lent, and one doc line on `now`): `sinceEnd` = the
+   gate's ticks since the run's end, absent while the run lives. `now` is not moved after the end. The
+   end's gate tick is read from the rules' own checkpoint `end` of `state.log.checkpoints`
+   (`endGateTick`, kinds.ts), so a view that saw no tick of the ride says the same count.
+   MEASURED in the test's ride of the real rules: at the step that ended the run `state.run.gateTick`
+   equals the checkpoint's gate tick (the count is 0 plus the share), then one a step while
+   `state.clock.tick` stands.
+4. THE FROZEN BODY (R78's answer; the form agreed with the bodies' painter, 12:56 PM MT): where
+   `Enemy.shown` holds 'frozen', one item of kind `status`, look `frozen`, form '', right after its body:
+   the body's id, drawn place, radius, facing and flags. It stands in the place of the item `stunned` (a
+   Freeze writes `stunUntil` too); FLAG.stunned stays on the body's own item. No new word of the contract.
+   The scene's stand-in: a pale blue see-through square over the body.
+5. THE COMING CUE (the lead's two YES of 12:10 PM MT, asked by the marks' painter): `y2` is held under
+   the top strip as the rules hold it (`state.view.base.hudTop` times `state.view.zoom`, L of the view
+   shown), and `size2` = how far over the body's place the top of its health mark is, in L (0 on a form
+   with no health mark).
+6. THE STAND-IN RINGS OF THE ROW `ring` (the lead's YES of 12:58 PM MT): laid with the shape `dash`, not a
+   closed line: a pickup taken, a heal, a level, a chest dropped, a rise.
+
+### MEASURED (on 9133e59a's tree, before the commit; nothing changed after the runs)
+
+- `npx tsc --noEmit -p .`: 0 lines.
+- `npx vitest run tests/scenes/level tests/no-clock.test.ts tests/engine-math.test.ts tests/world/marks
+  tests/world/effects/rings.test.ts tests/world/sheets/door.test.ts tests/capture tests/app tests/world/rider`
+  (/tmp/r8.log): 87 files, 85 passed, 2 failed; 981 tests, 977 passed, 4 failed. My folder: 38 files of 38
+  passed. tests/no-clock.test.ts and tests/engine-math.test.ts passed. The 4 red are the same 4 of rev 7,
+  of other parts: tests/world/sheets/door.test.ts R46 (the class `hitTint`, the sheets' painter's row) and
+  tests/world/marks/marks.test.ts, 3 tests (green with WORLD 9 13f452fb, MEASURED at rev 7 in a scratch
+  tree; not run again with this rev).
+- `npm run build` (/tmp/r8-build.log): exit 0; paths in dist/index.html that are not relative 0; outside
+  addresses in dist/ that could be loaded 0.
+- Mutations, each run against its test and put back (python3 /tmp/mut.py): the cue's top without the strip
+  1 failed; `size2` 0 1 failed; `sinceEnd` without the share 2 failed; the view's own sight before the
+  checkpoint 1 failed; no `smite` look 1 failed; smite over guard 1 failed; the stun's item kept on a
+  frozen body 2 failed; no frozen item 2 failed; the ring back to `edgeThin` 1 failed; `capRow` fixed to
+  one word 1 failed; `heightPx` = the width 1 failed.
+- A first form of the Smite's stand-in with a line of its own (`level.smite.spark`) made
+  tests/scenes/level/parts.test.ts red (the register parts/PARTS.json is the pipeline's and holds no such
+  line): taken back before the commit, see PICK 6.
+- PICKS in my folders: 82 (`node tools/picks.mjs`, `rg -c` on the lines of src/scenes/level and
+  tests/scenes/level; work/PICKS.md put back, not committed). 76 at rev 7; the six new are below.
+
+### PICKS of this rev
+
+1. `src/scenes/level/kinds.ts` l.848: a hit a guard halved that is a Smite's too shows the guard's spark.
+2. `src/scenes/level/kinds.ts` l.411: on a frozen body the item `frozen` stands in the place of the item
+   `stunned` (agreed with the bodies' painter).
+3. `src/scenes/level/view.ts` l.303: `sinceEnd` carries the share between two steps, as `now` does (agreed
+   with the knight's painter).
+4. `src/scenes/level/view.ts` l.305: a state made by hand with an end and no checkpoint of it: counted from
+   the gate's tick at which this view first drew that end.
+5. `src/scenes/level/view.ts` l.316: `capRow` is the run's row (`state.meta.capRow.name`), the row the
+   window rule chose at the run's start, not a row worked out again from the window drawn now.
+6. `src/scenes/level/table.ts` l.967: the Smite's stand-in is a look of `level.weapon.spark`, with no line
+   of its own in the stand-ins' list (a new line stands in no register until `npm run parts` runs again).
+The PICK at `src/scenes/level/model.ts` l.1306 (the rectangle of the coming cue) is rewritten, not new.
+
+### The stills, looked at (the dev page's made-up state at the wide window, no ride; painted bodies)
+
+- `out/work/scene/attach/rev8-dev-page-wide-frozen-body-ice-block-stand-in-400pct.png` (sha256
+  99da34692ec3). What I see: a red body with a pale, see-through square laid over it; the body shows
+  through, dulled; the top of the body's picture stands out over the square's upper edge (the square is
+  sized by the body's radius, the picture is taller). No stun mark beside it. A second frozen body of the
+  still stands in the crowd by the knight and is hard to tell there.
+- `out/work/scene/attach/rev8-dev-page-wide-chest-ring-of-dashes-200pct.png` (sha256 620bb9fc9b94). What I
+  see: three chests. On the left one a small yellow ring of separated dashes (the row `ring`, a chest
+  dropped). Round the middle chest a thin closed gold ring and round the right one a thick closed pale
+  ring: those two are parts of the chest's own stand-in (the lord's chest, the set's mark; table.ts l.852
+  and l.853), not the row `ring`, and are NOT broken by this rev.
+- No still holds the Smite's spark: the dev page's state has no such hit. Its picture is held by the test
+  alone (tests/scenes/level/model.test.ts).
+
+### Told to the other parts (by mail, with the sha)
+
+The effects' painter (the look `smite`; the stand-in rings as dashes), the bodies' painter (the item
+`frozen`; `heightPx`, `capRow`), the knight's painter (`sinceEnd`, 0 at the end's step MEASURED), the marks'
+painter (the cue's `y2` and `size2`; the status look `frozen`), the app's builder (`sinceEnd` counts on
+`state.run.gateTick`), the sheets' painter (three new fields of the sink).
+
+### NOT DONE
+
+- The page ride on the main that holds T33, with the stills of a Hook's wind-up and of a Cut-in at play
+  size: owed when that main stands.
+- The two closed rings of the chest's stand-in (above): not in the lead's yes; asked.
+- The marks' painter's word of 1:08 PM MT: the plan lays the Captain's aura "under all danger marks"
+  (game-plan/ENEMIES-elites.md l.43), an order of my rows: not looked at in this rev.
+- R71's four words read by name, the item `swing` (R72), O407 and O443, BUILD-30 3 (b), the narrow type of
+  RING_LOOKS: as listed at rev 7.
+
 ## SCENE 29 rev 7, the flash rev: the flash by the word, the knight's capped pulse (R75), the rise's safety and the fall on the rider's item, the slow's ring as dashes (written Dec 3, 12:50 PM MT by my clock)
 
 Branch `agent/scene-29`. Commits on rev 6 08e5cea9: 4485c112 (the rev), c2d805e2 (the merge of origin/main
