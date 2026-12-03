@@ -8,8 +8,8 @@
 // it only through BombardierSeams (below) and the seams every role has (beat.ts).
 //
 // No number of the game is typed here: every one is read by its name (the settings bombardier.*, the kit
-// cards Bo1 to Bo4). Counts and lengths the data holds in a card's words and does not name yet are read off
-// those words (cardCount, cardWords of role.ts, cardNote here) and WAIT for a name of the data agent.
+// cards Bo1 to Bo4). What a card's field holds without a measure of its own is read by the data's view of
+// the kit cards' numbers (kitNumber).
 //
 // THE CLOCKS. A keg's ring is a hazard on its own clock (`blasts` of the bag): it locks, it bursts when its
 // tell ends, it is spent when its strike ends, whatever the Bombardier does meanwhile ("A mark and its
@@ -25,18 +25,18 @@
 //   signature gives the seconds (the seam `blasted`).
 // - The frame's hand for a blast of its own that would end its health: the death is the frame's and asks a
 //   weapon (boss.damage); a blast of its own takes no health it cannot spare (the pick is below).
-// - A solid on the lane of a Fuse Roll (l.154): the role clips the lane at the ring wall only.
+// - A solid prop on the lane of a Fuse Roll (l.154; LR71, the props stop no mark): the lane ends at the
+//   first wall, the ring's or the map's (role.ts, toFirstWall), and at no prop.
 // - The kegs on its back, the ground keg and the great barrel (LR106, l.370) are a picture of supply, the
 //   art's: the bag holds what the picture needs (the kegs thrown, the roll, the rings that wait).
 import { TAU } from '../../core/math';
-import { bossHelperCap, kitCard, kitCardDurationS, kitCardNumber, proseNumber } from '../../data/index';
-import type { KitCardCode } from '../../data/index';
+import { bossHelperCap, kitCard, kitCardDurationS, kitCardNumber, kitNumber, proseNumber } from '../../data/index';
 import { addHazard, leftOf, rightOf } from '../contract/index';
 import type { BossFight, Ctx, DamageClass, Enemy, Shape, SimData, State, Tick, Vec } from '../contract/index';
 import { beats, beatsOwn } from './beat';
 import type { BeatMark, BeatSeams, BeatsOwn, Ground } from './beat';
-import { angleTo, cardCount, cardWords, dist, fleeStep, held, holdInRing, layOwn, leadingBand, namedOrNull, ownOf, seamsOf, setOpen, stepBody, stepToward, strongerForm, tellSeconds, toRingWall, unitOf, stamped } from './role';
-import type { Frame, LoopOwn, Role, RoleKit, Signature } from './role';
+import { angleTo, dist, fleeStep, footingOf, held, holdOnGround, layOwn, leadingBand, namedOrNull, noRound, ownOf, rideToward, seamsOf, setOpen, stepBody, strongerForm, tellSeconds, toFirstWall, unitOf, stamped } from './role';
+import type { Frame, LoopOwn, Role, RoleKit, Round, Signature } from './role';
 
 /** The key of fight.own this role keeps its state under. */
 export const BOMBARDIER_KEY = 'bombardier';
@@ -145,16 +145,6 @@ export interface BombardierKit extends RoleKit {
   barrel: Card & { class: DamageClass; radiusL: number; windupS: number; strikeS: number };
 }
 
-/**
- * A number a kit card gives in the note of a field's label ("Wind-up, 0.6 s before the first throw") and the
- * data does not name yet: the number that stands where the pattern's one group is. WAITS for a name.
- */
-function cardNote(code: KitCardCode, field: string, pattern: RegExp): number {
-  const found = (kitCard(code).fields[field]?.note ?? '').match(pattern)?.[1];
-  const value = found === undefined ? NaN : Number(found);
-  if (!Number.isFinite(value)) throw new Error(`the card ${code} names no number in the note of ${field} by ${pattern}`);
-  return value;
-}
 
 const cache = new WeakMap<SimData, Map<number, BombardierKit>>();
 
@@ -192,11 +182,11 @@ export function bombardierKit(data: SimData, land: number): BombardierKit {
       // Card Bo1, Strike (l.377): "the whole ring hurts at once, 0.15 s. Heavy."
       class: 'Heavy',
       // "three Landing rings", "throws are 0.4 s apart" (l.375), "Wind-up, 0.6 s before the first throw"
-      // (l.376): the card's words; WAIT for names.
-      count: cardCount('Bo1', 'Tell', /^(\w+) Landing rings/),
+      // (l.376).
+      count: kitNumber('Bo1', 'Tell', 'count'),
       radiusL: kitCardNumber('Bo1', 'Tell', 'radius_L'),
-      gapS: cardWords('Bo1', 'Tell', /throws are ([\d.]+) s apart/),
-      windupS: cardNote('Bo1', 'Wind-up', /^([\d.]+) s before the first throw/),
+      gapS: kitNumber('Bo1', 'Tell', 'gap_s'),
+      windupS: kitNumber('Bo1', 'Wind-up', 'before_s'),
       tellS: data.number('bombardier.lob.tell_s'),
       strikeS: kitCardNumber('Bo1', 'Strike', 'time_s'),
       recoveryS: kitCardDurationS('Bo1', 'Recovery'),
@@ -219,11 +209,10 @@ export function bombardierKit(data: SimData, land: number): BombardierKit {
       name: kitCard('Bo3').name,
       // Card Bo3, Strike (l.399): "all four burst together. Heavy."
       class: 'Heavy',
-      // "four Landing rings of radius 1.5 L centred 2.5 L from the Bombardier" (l.397): the card's words;
-      // WAIT for names.
-      count: cardCount('Bo3', 'Tell', /^(\w+) Landing rings/),
+      // "four Landing rings of radius 1.5 L centred 2.5 L from the Bombardier" (l.397).
+      count: kitNumber('Bo3', 'Tell', 'count'),
       radiusL: kitCardNumber('Bo3', 'Tell', 'radius_L'),
-      awayL: cardWords('Bo3', 'Tell', /centred ([\d.]+) L from/),
+      awayL: kitNumber('Bo3', 'Tell', 'away_L'),
       tellS: data.number('bombardier.ring.tell_s'),
       strikeS: kitCardDurationS('Bo3', 'Strike'),
       // "Recovery: straight into the opening" (l.400).
@@ -278,6 +267,8 @@ export type BombardierOwn = LoopOwn & BeatsOwn & {
   head: number;
   turn: number;
   wall: boolean;
+  /** The turn it keeps round a solid prop in its way (role.ts, roundSolids). */
+  round: Round;
 };
 
 export function bombardierOwn(fight: BossFight): BombardierOwn {
@@ -616,7 +607,7 @@ export function bombardier(frame: Frame, signs: readonly Signature<BombardierSea
     const aim = angleTo(body.pos, rider, own.aim);
     const u = unitOf(aim);
     const from = { x: body.pos.x + u.x * body.hurtRadius, y: body.pos.y + u.y * body.hurtRadius };
-    const length = Math.max(0, Math.min(c.longL, toRingWall(ring, from, aim)));
+    const length = Math.max(0, Math.min(c.longL, toFirstWall(state.field.bounds ?? null, ring, from, aim)));
     const lane = { x0: from.x + 0, y0: from.y + 0, x1: from.x + u.x * length + 0, y1: from.y + u.y * length + 0, length };
     const half = Math.min(c.wideL, length) / 2;
     const mark: Shape = {
@@ -700,6 +691,7 @@ export function bombardier(frame: Frame, signs: readonly Signature<BombardierSea
     frame,
     bag: bombardierOwn,
     seams: seamsFor,
+    round: (fight) => bombardierOwn(fight).round,
     go(state, ctx, fight, body, next, instead) {
       const own = bombardierOwn(fight);
       switch (next) {
@@ -899,13 +891,16 @@ export function bombardier(frame: Frame, signs: readonly Signature<BombardierSea
     const own = bombardierOwn(fight);
     const tick = state.clock.tick;
     const ring = fight.ring!;
+    // The solid props stop its body (GAME-PLAN-systems.md l.449): it rides round them (role.ts, footing).
+    const footing = footingOf(state);
     const flee = (from: Vec, stride: number): void => {
-      const to = fleeStep(ring, body.radius, from, { x: body.pos.x, y: body.pos.y, head: own.head, turn: own.turn, wall: own.wall }, stride);
+      const to = fleeStep(ring, body.radius, from, { x: body.pos.x, y: body.pos.y, head: own.head, turn: own.turn, wall: own.wall, round: own.round }, stride, footing);
       body.pos.x = to.x;
       body.pos.y = to.y;
       own.head = to.head;
       own.turn = to.turn;
       own.wall = to.wall;
+      if (to.round) own.round = to.round;
     };
     const run = ((own.pace ?? kit.runLs) * body.slowMult) / ctx.data.stepHz;
     const walk = ((own.pace ?? kit.walkLs) * body.slowMult) / ctx.data.stepHz;
@@ -918,9 +913,9 @@ export function bombardier(frame: Frame, signs: readonly Signature<BombardierSea
       own.aim = angleTo(body.pos, rider, own.aim) + 0;
       if (kit.fleeL !== null && away < kit.fleeL) flee(rider, run);
       else if (kit.keepFromL !== null && away < kit.keepFromL) flee(rider, Math.min(walk, kit.keepFromL - away));
-      else if (kit.keepToL !== null && away > kit.keepToL) stepToward(body, rider, Math.min(walk, away - kit.keepToL));
+      else if (kit.keepToL !== null && away > kit.keepToL) rideToward(footing, ring, body, rider, Math.min(walk, away - kit.keepToL), own.round);
     }
-    holdInRing(ring, body);
+    holdOnGround(footingOf(state), ring, body);
   }
 
   return stamped({
@@ -956,6 +951,7 @@ export function bombardier(frame: Frame, signs: readonly Signature<BombardierSea
         head: 0,
         turn: 1,
         wall: false,
+        round: noRound(),
         ...beatsOwn(),
       });
       seamsFor(state)?.begin?.(state, ctx, fight, body);

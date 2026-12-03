@@ -2,6 +2,57 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## CONTRACT 3 on T26: stopsShots for the Glaive, the Stones and the Hunt's arrows; two shapes (Dec 3, 2026, 5:06 AM MT)
+
+The rev is the commit that adds this section. It holds main 4d7e88cd (T26) and origin/agent/weapons 406bb517
+(C's cut of CONTRACT 3: frame.ts `beat`, `show`, `shotStop`, `contract3Events`; C's fills of my six files).
+Three merges, none with a conflict. No whole `npm test` on it: C's whole run held the two cores (C's word of
+4:53 and 5:02 AM MT: my own files and tsc only); C carries the rev in WEAPONS 5 and runs it whole there.
+
+What is mine in it (four files of src/sim/weapons, one new test file; frame.ts and contract3.test.ts untouched):
+- rime_glaive.ts: a barrier with `stopsShots` ends a glaive at its near edge, on the out leg and the back leg
+  alike. What stood in the stretch before the edge is hit, nothing past it; the glaive is gone there, says the
+  beat `end` at the edge (`last` true when no glaive of the weapon flies after it) and is not caught.
+- rune_stones.ts: the same barrier ends a stone in flight at its near edge and the stone says `end` there. It
+  does not turn at the barrier as at the box's edge, and a hit in that last stretch turns it to no next foe; a
+  hit there with nowhere to go still pays its returns (a return is no flight).
+- the_wild_hunt.ts: its arrows end at the barrier's near edge as the Longbow's; each arrow is now a shape in
+  flight (a capsule from where it was to where it is, one id for its flight, under the fusion's id).
+- storm_falcons.ts: the Storm Eagles' lightning is said as a circle of its own radius on the tick it strikes
+  (C's cut had the dive's circle only; the scene had no way to the lightning's radius).
+- tests/sim/weapons/stops_shots.test.ts, 17 tests: each of the three with a barrier that stops shots, with one
+  whose flag is false and with one that has none (the last two give the same facts); the Ray and the Falcons
+  behind such a barrier do what they do with none (hits, beats and shapes equal); the Hunt's dives strike
+  behind it while its arrows end at it; the arrows' shapes tick after tick; the lightning's circle.
+
+PICKS, three new, each in its file with the plan's file and line (game-plan/ENEMIES-behaviours.md l.564:
+"Straight floor-level projectiles from either side, including the rider's arrows, terminate at the near edge
+with a small sand puff, no bounce or penetration; area spells and explicitly airborne travel keep their card
+rules"). The line names the arrows and no other weapon:
+1. rime_glaive.ts: the glaive is such a shot and is gone at the edge. I had mailed C "it turns back at the
+   near edge"; on reading the line's own words ("terminate", "no bounce") I took the reading that invents no
+   turn. To undo: one line, named in the comment (the out leg then ends at the edge and the glaive comes home).
+2. rune_stones.ts: the stone is such a shot and ends at the edge. I had mailed C "it turns as at the box's
+   edge"; the line says "no bounce". To undo: turn it by the barrier's normal in place of ending it.
+3. the_wild_hunt.ts: a homing arrow is the rider's arrow, each tick's stretch straight; it ends at the edge.
+MEASURED `rg -o PICK` on my six files: saints_ray 2, rime_glaive 3, rune_stones 6, storm_falcons 9 (8 mine,
+1 C's: `quiet`), the_wild_hunt 6, stormward_snares 4.
+
+For C (frame.ts is C's): the PICK in the comment of `shotStop` (frame.ts l.176 to l.178) says "of the weapons'
+shots the Longbow's arrows alone are straight floor-level shots. The Wild Hunt's arrows curve, a hatchet, a
+glaive and a stone are thrown and turn". With this rev three of those read `shotStop`; the comment wants a mend.
+
+C's fills of my six files, read line by line (STATED): nothing found wrong. The beats: ray `end`; glaive
+`catch`; stones `bounce` (a turn, a box edge, a return of LR78 by game-plan/SOUND.md l.313) and `end`;
+falcons `summon`, `fire`, `land`; the Hunt `quiet`; Stormward `jump` (a jump and a return, SOUND.md l.311).
+One thing missing, added: the lightning's circle above.
+
+MEASURED (5:04 AM MT, on the tree of this rev before this file was added):
+- `npx tsc --noEmit`: exit 0.
+- `npx vitest run` on stops_shots, contract3, the unit and real test of each of my six, engine-math: Test
+  Files 15 passed (15); Tests 514 passed (514).
+NOT MEASURED on this rev: the whole `npm test`, `npm run build`.
+
 ## ON T22 — rev 6376fe8, then a comment's mend + this file (Dec 3, 2026, 3:28 AM MT)
 
 6376fe8 = 7e13f09 + merge of origin/main fa0ae7a (T22 LANDED). No conflict; origin/agent/weapons had nothing

@@ -1,6 +1,6 @@
 // The values the plan words in prose, read through the typed views of src/data/ (proseNumber, proseNumbers).
 // Every such read of the enemies goes through this file.
-import { proseNumber, proseNumbers } from '../../data/index';
+import { pickWord, proseNumber, proseNumbers } from '../../data/index';
 
 const READS = {
   flank_near_L: () => proseNumber('flank_near_L'),
@@ -37,7 +37,11 @@ export function planNumber(name: PlanName): number {
   return READS[name]();
 }
 
-/** WarningBudget: the most elite attacks in progress at once on a land (1 is the first). */
+/**
+ * WarningBudget (ENEMIES-behaviours.md l.38; BALANCE.md l.331, "(2, 2, 2, 3, 3, 3, 3, 4 by land)"): the places
+ * of a land (1 is the first) for the attacks under way at once, of regulars and elites together, whatever
+ * the card. An event has one place of its own outside it.
+ */
 export function warningBudget(land: number): number {
   const byLand = proseNumbers('WarningBudget');
   const v = byLand[land - 1];
@@ -53,3 +57,38 @@ export function hookCap(land: number): number {
   const [count, fromLand] = proseNumbers('swarmer_hooks_in_progress_max_from_land');
   return count !== undefined && fromLand !== undefined && land >= fromLand ? count : proseNumber('swarmer_hooks_in_progress_max');
 }
+
+/**
+ * StartGap (ENEMIES-behaviours.md l.38): "`StartGap` is 0.25 s between starts of different enemies in the same
+ * behaviour, even when two places exist; do not shorten it across lands", in seconds: the data's own name
+ * (DV19).
+ */
+export function startGapS(): number {
+  return proseNumber('StartGap');
+}
+
+/**
+ * The side of the picture the elite Boar Raider's weapon is on, 1 for the screen's lower side (y grows
+ * downward) or -1 for its upper side. The data's pick `elite_boar_raider_weapon_hand` names the hand that holds
+ * the weapon while he faces the picture's right (the bodies' painter's eye on EN27, a PICK of the data's, not
+ * measured); the picture is mirrored with the facing, so the weapon keeps its side of the screen in both
+ * facings (the lead's word of Dec 3, 2026, 6:14 AM MT).
+ */
+export function weaponSide(): 1 | -1 {
+  const hand = pickWord('elite_boar_raider_weapon_hand');
+  if (hand !== 'right' && hand !== 'left') throw new Error(`The data's weapon hand is "${hand}": neither right nor left`);
+  return hand === 'right' ? 1 : -1;
+}
+
+/**
+ * THE SWITCH (the manager's order, BUILD-25 point 3, Dec 3, 2026; ENEMIES-behaviours.md l.38, "An unmarked
+ * authored strike still reserves its behaviour place and one `WarningBudget` place", and l.745, "If so, stop
+ * counting unmarked swings against the global budget"): whether a regular's strike that lays no ground mark
+ * in its tell takes a place of the land's WarningBudget. True, the plan's line, is the default; false is the
+ * other state of his play review. It is read on the tick a card would begin, by this name and no other; the
+ * behaviour's own cap and StartGap hold in both states.
+ * PICK (ENEMIES-behaviours.md l.745 says "unmarked swings" and names no card): an unmarked strike is every
+ * card of a regular whose tell lays no ground mark, the Single Bolt and the Acid Glob among them. To undo:
+ * narrow `unmarked` where a card asks its place (index.ts, think and Host.place).
+ */
+export const SWITCHES = { unmarkedStrikeTakesPlace: true };

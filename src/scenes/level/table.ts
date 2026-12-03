@@ -3,7 +3,7 @@
 // (view.ts) only puts each part on the canvas. A painted sprite swaps in at one place: the kind's row.
 //
 // STAND-IN: every row draws stand-in art, and names its line of standins.ts.
-import { FLAG, ITEM_KINDS, COIN_LOOKS, asWorldItem, bodyIds, gemLook, SOLID_CLASSES, SPARK_GUARD, arenaBandL, arenaWarningShare, lineFloorPt, numberColours, numberFloorPt, bodyLook, gemEdgeColour, gemTiers, DAMAGE_CLASSES, HAZARD_SHAPES, PICKUP_LOOKS, PROP_LOOKS, RING_LOOKS, ENEMY_FORMS, CHEST_SOURCES, FORMS_WITH_HEALTH, WARNING_ENTRY, WARNING_LOOKS } from './kinds';
+import { FLAG, ITEM_KINDS, COIN_LOOKS, ELITE_FORMS, RING_GOING, asWorldItem, bodyIds, gemLook, SOLID_CLASSES, SPARK_GUARD, arenaBandL, arenaWarningShare, lineFloorPt, numberColours, numberFloorPt, bodyLook, gemEdgeColour, gemTiers, DAMAGE_CLASSES, HAZARD_SHAPES, PICKUP_LOOKS, PROP_LOOKS, RING_LOOKS, ENEMY_FORMS, CHEST_SOURCES, FORMS_WITH_HEALTH, WARNING_ENTRY, WARNING_LOOKS } from './kinds';
 import type { BodyLook, DrawItem, ItemKind, Silhouette, PickupLook, PropLook, RingLook, HazardShape } from './kinds';
 import type { DamageClass, EnemyForm } from '../../sim/contract/index';
 import { mix32 } from '../../core/rng';
@@ -29,6 +29,11 @@ export type ShapeName = StaticShape | DynamicShape;
  */
 export interface PartSink {
   add(shape: ShapeName, x: number, y: number, sx: number, sy: number, rot: number, colour: number, alpha: number, p0?: number, p1?: number): void;
+  /**
+   * A part of the wash of a danger mark, counted by the one who draws (src/contracts/world.ts, `wash`;
+   * kit/REQUESTS.md R28). Absent: a sink that counts nothing; the wash goes through `add`.
+   */
+  wash?(shape: ShapeName, x: number, y: number, sx: number, sy: number, rot: number, colour: number, alpha: number, p0?: number, p1?: number): void;
   /**
    * The length of one point of the screen in L, at this picture (the view sets it from the canvas, the
    * logical view and the pixels of a point). Absent or 0: no floor is held (a list drawn for no screen).
@@ -57,6 +62,8 @@ export interface PictureSink extends PartSink {
   readonly brightnessPct?: number;
   readonly highlightAttacks?: boolean;
   readonly markPalette?: string;
+  readonly flashing?: string;
+  inMark?: WorldSink['inMark'];
 }
 
 /** The seam holds: the scene's sink is the contract's, and its shapes are the contract's, one for one. */
@@ -331,20 +338,26 @@ function enemySlow(it: DrawItem, s: PartSink, a: number): void {
 }
 
 /**
- * The marks laid on a body: a gold carrier's dot, the stun mark and the going's cue. The health mark is an
- * item of its own (the row `health`, kit/REQUESTS.md R38).
+ * The marks laid on a body: a gold carrier's dot and the stun mark. The health mark is an item of its own
+ * (the row `health`, kit/REQUESTS.md R38), and so is the cue of an elite's going (the row `ring`, the look
+ * `going`, R36).
  */
 function enemyMarks(it: DrawItem, s: PartSink, a: number): void {
   const r = it.size;
   if (it.flags & FLAG.carriesGold) s.add('disc', it.x, it.y + r * 0.2, r * 0.32, r * 0.32, 0, COLOUR.goldCarrier, a);
   if (it.flags & FLAG.stunned) s.add('dash', it.x, it.y - r * 1.5, r * 0.6, r * 0.6, 0, COLOUR.stun, a);
-  if (it.flags & FLAG.leaving) {
-    // An elite going off at a boss's warning: the gold cue of his going, two points ahead of him the way
-    // he goes (the form's own gold, never a danger's red).
-    const ahead = r * RATIO.formRing;
-    for (const step of [RATIO.leavingNear, RATIO.leavingFar]) {
-      s.add('tri', it.x + Math.cos(it.angle) * ahead * step, it.y + Math.sin(it.angle) * ahead * step, r * RATIO.leavingPoint, r * RATIO.leavingPoint, it.angle, COLOUR.elite, a);
-    }
+}
+
+/**
+ * The gold cue of an elite going off at a boss's warning (the row `ring`, the look `going`, R36): two points
+ * ahead of him the way he goes (the form's own gold, never a danger's red). `size` is his radius, `angle`
+ * his way.
+ */
+function goingCue(it: DrawItem, s: PartSink): void {
+  const r = it.size;
+  const ahead = r * RATIO.formRing;
+  for (const step of [RATIO.leavingNear, RATIO.leavingFar]) {
+    s.add('tri', it.x + Math.cos(it.angle) * ahead * step, it.y + Math.sin(it.angle) * ahead * step, r * RATIO.leavingPoint, r * RATIO.leavingPoint, it.angle, COLOUR.elite, 1);
   }
 }
 
@@ -363,8 +376,8 @@ function health(it: DrawItem, s: PartSink): void {
 
 /**
  * Over a painted body (the picture seam): the painter lays the shadow, the body, the form's mark and the hit
- * flash; the scene keeps the status marks (the slow ring, the gold carrier's dot, the stun mark), the health
- * mark and the going's cue, so that no sign is lost by a painted body.
+ * flash; the scene keeps the status marks (the slow ring, the gold carrier's dot, the stun mark), so that
+ * no sign is lost by a painted body. The health mark and the going's cue are items of their own.
  */
 function enemyOver(it: DrawItem, s: PartSink): void {
   // No mark of the scene's over a dead body (src/contracts/world.ts, WorldItem.deadAt).
@@ -451,19 +464,28 @@ for (const shape of HAZARD_SHAPES) {
   for (const cls of DAMAGE_CLASSES) HAZARD_ROWS.set(`${shape}.${cls}`, { shape, tell: COLOUR.tell[cls as DamageClass], strike: COLOUR.strike[cls as DamageClass] });
 }
 
+/**
+ * A part laid as any part, or, `washed`, as a part of a danger mark's wash: counted where the sink counts
+ * (src/contracts/world.ts, `wash`; kit/REQUESTS.md R28), and through `add` where it does not.
+ */
+function lay(s: PartSink, washed: boolean, shape: ShapeName, x: number, y: number, sx: number, sy: number, rot: number, colour: number, alpha: number, p0?: number, p1?: number): void {
+  if (washed && s.wash) s.wash(shape, x, y, sx, sy, rot, colour, alpha, p0, p1);
+  else s.add(shape, x, y, sx, sy, rot, colour, alpha, p0, p1);
+}
+
 /** A capsule from one place to another: a box its length and a half disc at each end, so no part lies over another. */
-function capsule(s: PartSink, x0: number, y0: number, x1: number, y1: number, r: number, colour: number, alpha: number): void {
+function capsule(s: PartSink, x0: number, y0: number, x1: number, y1: number, r: number, colour: number, alpha: number, washed = false): void {
   const dx = x1 - x0;
   const dy = y1 - y0;
   const len = Math.hypot(dx, dy);
   if (len === 0) {
-    s.add('disc', x0, y0, r, r, 0, colour, alpha);
+    lay(s, washed, 'disc', x0, y0, r, r, 0, colour, alpha);
     return;
   }
   const turn = Math.atan2(dy, dx);
-  s.add('box', (x0 + x1) / 2, (y0 + y1) / 2, len, 2 * r, turn, colour, alpha);
-  s.add('half', x1, y1, r, r, turn, colour, alpha);
-  s.add('half', x0, y0, r, r, turn + Math.PI, colour, alpha);
+  lay(s, washed, 'box', (x0 + x1) / 2, (y0 + y1) / 2, len, 2 * r, turn, colour, alpha);
+  lay(s, washed, 'half', x1, y1, r, r, turn, colour, alpha);
+  lay(s, washed, 'half', x0, y0, r, r, turn + Math.PI, colour, alpha);
 }
 
 /**
@@ -477,20 +499,27 @@ function hazard(it: DrawItem, s: PartSink): void {
   const tell = it.form === 'tell';
   const colour = tell ? row.tell : row.strike;
   const whole = tell ? ALPHA.tellFill : ALPHA.strike;
+  // The faint fill of a tell is the mark's wash: the one who draws counts it, and no pixel carries more than
+  // `mark_overlap_wash_cap` of them (kit/REQUESTS.md R28). PICK (game-plan/GAME-PLAN-settings.md l.167,
+  // l.168: the wash is counted, "Fronts, lines and the Bolt's track are not counted or capped"; the stand-in
+  // of a strike is one fill, which the plan names neither): a strike's fill is its front, and is not counted.
+  // The fill that grows as the tell runs is the stand-in's front of the tell and is not counted either: where
+  // tells lie over each other it stacks. It ends with the painted marks, whose one wash climbs.
+  const washed = tell;
   const r = it.size;
   switch (row.shape) {
     case 'circle':
-      s.add('discBig', it.x, it.y, r, r, 0, colour, whole);
+      lay(s, washed, 'discBig', it.x, it.y, r, r, 0, colour, whole);
       if (tell) s.add('discBig', it.x, it.y, r * it.t, r * it.t, 0, colour, ALPHA.tellGrow);
       markLine(s, 'edgeThin', it.x, it.y, r, colour, ALPHA.tellEdge);
       break;
     case 'capsule':
-      capsule(s, it.x, it.y, it.x2, it.y2, r, colour, whole);
+      capsule(s, it.x, it.y, it.x2, it.y2, r, colour, whole, washed);
       if (tell) capsule(s, it.x, it.y, it.x + (it.x2 - it.x) * it.t, it.y + (it.y2 - it.y) * it.t, r, colour, ALPHA.tellGrow);
       break;
     case 'sector': {
       const inner = r > 0 ? it.size2 / r : 0;
-      s.add('sector', it.x, it.y, r, r, it.angle, colour, whole, it.arc, inner);
+      lay(s, washed, 'sector', it.x, it.y, r, r, it.angle, colour, whole, it.arc, inner);
       if (tell) {
         // The fill grows from the inner edge to the outer.
         const reach = it.size2 + (r - it.size2) * it.t;
@@ -500,7 +529,7 @@ function hazard(it: DrawItem, s: PartSink): void {
     }
     case 'ring': {
       const inner = r > 0 ? it.size2 / r : 0;
-      s.add('annulus', it.x, it.y, r, r, 0, colour, whole, inner);
+      lay(s, washed, 'annulus', it.x, it.y, r, r, 0, colour, whole, inner);
       if (tell) {
         const reach = it.size2 + (r - it.size2) * it.t;
         if (reach > 0) s.add('annulus', it.x, it.y, reach, reach, 0, colour, ALPHA.tellGrow, it.size2 / reach);
@@ -819,6 +848,7 @@ function burst(it: DrawItem, s: PartSink): void {
 }
 
 function ring(it: DrawItem, s: PartSink): void {
+  if (it.look === RING_GOING) return goingCue(it, s);
   const colour = COLOUR.ring[it.look as RingLook];
   if (colour === undefined) throw new Error(`The scene has no row for the ring look "${it.look}"`);
   const r = it.size * (RATIO.ringFrom + (RATIO.ringTo - RATIO.ringFrom) * it.t);
@@ -873,7 +903,7 @@ export const DRAW_TABLE: Record<ItemKind, Row> = {
   chest: { standIns: ['level.chest'], parts: chest },
   enemy: {
     standIns: ['level.enemy', 'level.enemy.form', 'level.enemy.flash', 'level.elite.going'], parts: enemy,
-    over: { standIns: ['level.enemy.flash', 'level.elite.going'], parts: enemyOver },
+    over: { standIns: ['level.enemy.flash'], parts: enemyOver },
   },
   health: { standIns: ['level.enemy.health'], parts: health },
   rider: { standIns: ['level.rider'], parts: rider },
@@ -883,7 +913,8 @@ export const DRAW_TABLE: Record<ItemKind, Row> = {
   trace: { standIns: ['level.weapon.trace'], parts: trace },
   spark: { standIns: ['level.weapon.spark', 'level.guard.spark'], parts: spark },
   burst: { standIns: ['level.burst'], parts: burst },
-  ring: { standIns: ['level.ring'], parts: ring },
+  // The cue of an elite's going is a look of this row (R36): its stand-in is the going's own.
+  ring: { standIns: ['level.ring', 'level.elite.going'], parts: ring },
   number: { standIns: ['level.number'], parts: number },
 };
 
@@ -996,6 +1027,12 @@ export function standInIdsLeft(): Set<string> {
       GROUND_LOOKS.forEach((look, i) => {
         if (!lookFor(kind, look, '')) left.add(row.standIns[i]!);
       });
+      continue;
+    }
+    if (kind === 'ring') {
+      // The going's cue is one look of this row, with the elites' forms: its id goes when each has a painter.
+      if (!wholeKindPainted(kind)) left.add(row.standIns[0]!);
+      if (!ELITE_FORMS.every((form) => lookFor(kind, RING_GOING, form))) left.add(row.standIns[1]!);
       continue;
     }
     const ids = wholeKindPainted(kind) ? (row.over ? row.over.standIns : []) : row.standIns;

@@ -5,6 +5,7 @@
 // that tick, and holds the events sent against it. Nothing of the game is typed here.
 import { describe, expect, it } from 'vitest';
 import { cos, sin } from '../../../../src/core/math';
+import { shapeBox } from '../../../../src/sim/contract/index';
 import type { DamageClass, Hazard, Shape, SimEvent, Vec } from '../../../../src/sim/contract/index';
 import { hasLord, lordOf, lordRest } from '../../../../src/sim/boss/lords/frame';
 import { marksOf, placeOf, sayMarks } from '../../../../src/sim/boss/lords/beats';
@@ -274,6 +275,10 @@ describe('beats.ts by itself', () => {
     const p = placeOf({ kind: 'sector', x: 1, y: 1, rInner: 2, rOuter: 6, dir: Math.PI / 2, halfAngle: 1 });
     expect(p.x).toBeCloseTo(1, 12);
     expect(p.y).toBeCloseTo(5, 12);
+  });
+
+  it('placeOf: a box\'s middle (CONTRACT 3, H1: a hazard\'s shape is any shape of the contract)', () => {
+    expect(placeOf(shapeBox(1, 1, 5, -3, 1))).toEqual({ x: 3, y: -1 });
   });
 
   it('a mark laid and taken back between two looks says nothing; one that stays says its tell, then its strike, then its end, once each', () => {

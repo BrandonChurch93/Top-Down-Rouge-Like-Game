@@ -1,5 +1,141 @@
 # Report of core_math_builder (newest on top)
 
+## SOUND 10 (on T29; the hole of SOUND 9's proof closed: a boss's line names only an attack that boss owns), Dec 3, 2026, Mountain Time
+
+Branch `agent/sound`, holds main 7fcf9876 (T29). Changed since SOUND 9 (2c8c2d62): `tests/sound/gen/pairing-gen.ts`,
+`tests/sound/pairing.test.ts`, the remade `src/sound/pairing-ahead.json`. src/data/MANIFEST.json not moved by me.
+ElevenLabs: 0 calls; no sound file; nothing plays.
+
+### What changed
+
+- The maker reads what each of the 72 bosses owns from the data (`bossAttackCards()`: a kit card and a giant's added
+  attack by the kit's name, a giant's inherited move by its card's name; its signature from levels.json; the rule
+  of its land from the behaviours' cards). STATED: a kit card goes by the kit's name in every land
+  (src/sim/boss/marksman.ts l.159, `name: kitCard('M1').name`), not by the land's own name for it ("Marsh Jar Toss").
+- A row of several bodies or several attacks was every body with every attack. A line whose boss does not own the
+  attack can never fire and is not made now: 39 lines, in B451, B452, B572, B697, B699, B701, B703 (a Breaker with
+  the Runner's Wheel and Gore; a warlord with Giant Hook; the Hollow Herald, a warlord, with either giant move of
+  B452). A row that would keep no line keeps them all (none does).
+- New proof, tests/sound/pairing.test.ts: every line at `attackBeat` whose body is a boss names an attack that boss
+  owns: 514 lines, 0 strange. It catches a giant keyed by its regular's card, the hole the lead left with me at 7:39 AM MT.
+- `pairing-ahead.json`: 64 cues ahead of DV18 (SOUND 9's 61, less B572, which is the view's line again, and B697,
+  B699, B701, B703).
+
+### MEASURED
+
+- On this tree, 7:55 to 7:56 AM MT, focused: `npx tsc --noEmit` exit 0, no line; `npx vitest run tests/sound
+  tests/engine-math.test.ts tests/no-clock.test.ts`: 8 files, 82 passed, 0 failed. Printed: 1,356 cues; 64 ahead; 924
+  lines of attackBeat in 618 cues, 0 name no attack of the data; 72 bosses, 514 lines, 0 not owned, 39 not made;
+  1,275 cues of the rules, 81 waiting; the rides as in SOUND 9. `npm run build`: exit 0; 2,536 files, 67,978,705 bytes.
+- On SOUND 9's tree (2c8c2d62), 7:38 to 7:53 AM MT, the whole `npm test`: exit 0; 520 files passed; 7,972 tests
+  passed, 46 skipped, 21 todo. The whole run on SOUND 10's tree: NOT run.
+
+### PICKS: 27 marked, none new. NOT DONE: as in SOUND 9.
+
+## SOUND 9 (on T29; every attack name of the pairing is a name the data holds), Dec 3, 2026, Mountain Time
+
+Branch `agent/sound`, holds main 7fcf9876 (T29, which holds SOUND 7 and DV18), merged at 7:31 AM MT (9ad108eb).
+Changed since SOUND 8 (5c31be9e): `tests/sound/gen/pairing-gen.ts`, `tests/sound/pairing.test.ts`, and the remade
+`src/sound/pairing-ahead.json`. src/data/MANIFEST.json not moved by me. ElevenLabs: 0 calls; no sound file; nothing plays.
+
+### What changed (the 26 lines of SOUND 8's "found on the way", and the data's answer of 6:40 AM MT)
+
+The maker now names an attack as its card does, read from the data, in 24 cues:
+
+- E064, E065: `Acid Glob and Puddle` (was `Acid Glob`). The card is "Acid Glob and Puddle, LA3 Venom Toad"; the
+  rules send the heading up to its comma (STATED: src/sim/enemies/skirmisher.ts l.22, l.80). Rule: where no
+  behaviour card has the row's words as its whole name and one card alone begins with them, it is that card.
+- B114: `Briar Snags` (was `Briar Snag`), by the same rule; the giant carries its land's rule (ENEMIES-bosses.md l.612).
+- B134: `False Moorings` (was `gas pocket of the signature False Moorings`): a signature by its name.
+- A giant's inherited move carries its card's name, `Giant Hook`, `Giant Cut-in`, `Giant Shield Shove`, `Giant Ram`
+  (the four cards "Giant ..., inherited giant ... move" of ENEMIES-behaviours.md; STATED: src/sim/boss/kit.ts l.117
+  `name: 'Giant Hook'`; the other three are not built by their owner yet). A row may say it short ("the inherited
+  Cut-in", "an inherited Hook or Shield Shove"): B421, B610, B663, B676 were keyed by the regular's card (`Ram`,
+  `Hook`, `Shield Shove`), which no giant sends; B452 was `Hook or Shield Shove`, now two lines a body. Rows that name
+  a kit card and an inherited move had the kit card alone; they have both now: B117, B208, B210, B245, B248, B249,
+  B272, B273, B276, B277, B451, B572. A PROPOSAL of a row is not built (B241, B244, B344 stay as they were).
+- B127, B128, B554 ("the tell of every spit ...: five together in the M1 tell, ... M2 ..., M4"): PICK, in the maker:
+  a row that names no attack before its colon and names kit cards after it sounds at that beat of each of those cards
+  (Fan Volley, Tracking Burst, Bolt Wall; Keg Lob, Powder Ring, Great Barrel). They named no attack at all before.
+- New proof, tests/sound/pairing.test.ts: every line at `attackBeat` names an attack the data holds (a card's heading
+  up to its comma without a lord's code, a kit card, a boss's own attack, a boss's signature).
+- `pairing-ahead.json`: 61 cues ahead of the view on main (DV18): SOUND 8's 37 and these 24.
+
+### MEASURED on the tree of this head (7:36 to 7:38 AM MT), focused
+
+- `npx tsc --noEmit`: exit 0, no line.
+- `npx vitest run tests/sound tests/engine-math.test.ts tests/no-clock.test.ts`: 8 files, 81 tests passed, 0 failed.
+  Printed: 1,356 cues; 61 ahead; 963 lines of attackBeat in 618 cues, 0 name no attack of the data; 1,275 cues of the
+  rules, 81 waiting (app 61, scene 20); the rides on T29's rules: 2,697 events, 35 cues; 4,588 events, 43 cues; no
+  loop left sounding. (The pairing test alone after the last comment: 7 passed.)
+- `npm run build`: exit 0; dist 2,536 files, 67,977,185 bytes (T29: 67,974,752; the 2,433 more are the ahead file).
+- The whole `npm test` on this head: NOT run.
+- In the ride of the first level no `attackBeat`, `hazardEnded` or `weaponFired` is sent yet (MEASURED by a scratch
+  test, deleted: the event types of the every-tick ride). So the names above are proved against the data, not
+  against a beat the rules sent. UNKNOWN until the owners' flips: whether each owner sends the card's name.
+
+### PICKS: 27 marked in src/sound and tests/sound (26 of SOUND 8 and B127/B128/B554's)
+
+### NOT DONE
+
+- The proof does not catch a giant keyed by its regular's card name (`Hook` is a card too); the maker no longer makes one.
+- The data's offer of 6:40 AM MT (a view of the bosses' signature names by enemy id): not needed for the keys
+  (they are read from levels.json already); answered so.
+- As in SOUND 8: `hazardEnded.body` optional; 81 cues wait on app and scene; ends.ts and triggers.ts do not read the
+  data's views yet.
+
+## SOUND 8 (on T28; two finds of the elites' owner taken into the maker), Dec 3, 2026, Mountain Time
+
+Branch `agent/sound`, holds main b636686e (T28, which holds SOUND 6; SOUND 7 is in the trial t29). One change since
+SOUND 7 (6e30de04) beside the merge: `tests/sound/gen/pairing-gen.ts` and the remade `src/sound/pairing-ahead.json`.
+src/data/MANIFEST.json not moved by me. ElevenLabs: 0 calls; no sound file; nothing plays.
+
+### What changed (the data's mail of 5:47 AM MT, point 4: the finds of the elites' owner, 5:33 AM MT)
+
+- L032, L033: keyed `enemy_la4_obsidian_scarab_guard|Obsidian Lance-Charge|tell` and `|strike` (they were
+  `|Lance-Charge|`). The maker now reads an elite's attack name from the data's attack cards (`attackCardsOf('elites')`,
+  the heading "Obsidian Lance-Charge, Obsidian Scarab-Guard", ENEMIES-elites.md l.238): the card of that elite whose
+  name is the row's words or ends with them. Of the 66 lines of the elites' attacks, 64 were the card's name already.
+- A059 ("the ridge crumbles after 2.00 s"): keyed `*|Sand Ridges|recovery` (it was `|strike`). PICK, in the maker
+  (ENEMIES-behaviours.md l.565: the Strike packs the crest for its 2.00 s; the Recovery is the crumbling). The pick
+  is the elites' owner's; I took it.
+- `pairing-ahead.json` remade on T28's data (DV17): 37 cues ahead (the 34 of SOUND 6 that DV17 does not hold: 17
+  stages, 16 gates, E066; and these 3). The 44 the view holds by now are out of the file. The data follows in its
+  next cut (its pick of the order: the maker first).
+
+### MEASURED on the tree of this head (the run ended 6:16 AM MT), focused, as the lead ordered at 5:40 AM MT
+
+- `npx tsc --noEmit`: exit 0, no line.
+- `npx vitest run tests/sound`: 6 files, 64 tests passed. Printed: 1,356 cues; 37 ahead of the view; no trigger of
+  the sound the view does not name; 1,275 cues of the rules, 81 waiting (app 61, scene 20); the two rides as in SOUND 6
+  (14,011 events, 51 cues; 2,159 events, 29 cues), no loop left sounding.
+- The whole `npm test` and the build on this head: NOT run (no whole run beside a trial; the trial is the judge).
+
+### The lead's question of 5:52 AM MT (a lord's tell with no liveAt), answered about 6:13 AM MT, and one word of it mended
+
+No row of SOUND.md for a lord's attack needs the live tick at the tell; the 'strike' beat on the live tick serves.
+MEASURED on the pairing and src/data/sound.json: 170 D cues; 55 sound at a 'tell', all one-shots, none a loop to the
+strike; 56 at 'strike'; 1 at 'recovery' (D019); the one loop (D061) starts at a bossBeat; `liveAt` is read nowhere
+in src/sound/. MENDED: my line said all 55 are shorter than their tell. 54 are; D036 (W4 Call the Hunt) is 1.1 s for
+a tell of 1.10 s, as long as it. The answer stands.
+
+### Found on the way, NOT DONE (MEASURED by a script on the pairing and src/data/attack-cards.json, 6:16 AM MT)
+
+Of the 935 lines of the pairing at `attackBeat`, 909 name an attack by a name the data's attack cards hold (a card's
+heading before its comma, a lord's card without its code, a boss's attack by name). 26 do not, at 24 cues:
+- E064, E065: `Acid Glob`; the card is "Acid Glob and Puddle, LA3 Venom Toad". Which name the hazard carries: the
+  enemies' owner's word.
+- 24 lines of the bosses (22 cues): B086 Thorn Stakes; B098 Bare-Wing Volley; B100 Broken Hunt Count; B114 Briar
+  Snag; B127 "every spit"; B128 "each glob"; B134 "gas pocket of the signature False Moorings"; B139 Feeding Reach;
+  B151 Committed Landing; B165 Venom Spray; B170 Sun-Mirror Flank; B197 Sand-Plunge Collapse; B223 Wall-Shatter
+  Ricochet; B230 Interruptible Frost Breath; B284 Standing Stone; B292 Follow Her Through; B333 Pin the Shadow; B376
+  Snag the Chain; B404 Rails; B452 Hook or Shield Shove (3 lines); B554 "every jar"; B651 Chain Blast. Four are the
+  row's prose and no name (B127, B128, B134, B554): the maker's to mend with the boss owners' names. The others may
+  be names the bosses' own tables hold and the data's view does not: UNKNOWN, not looked at.
+These cues are silent until the name their owner sends is the name in the key. Nothing breaks.
+
+### PICKS: 1 new (A059 at the recovery), 26 marked in src/sound and tests/sound. NOT DONE otherwise: as SOUND 7.
+
 ## SOUND 7 (two tracks at one trigger: the named one alone; and SOUND 6b, the game's chunk made light again), Dec 3, 2026, Mountain Time
 
 Branch `agent/sound`, holds main 4d7e88cd (T26). Two changes since SOUND 6 (cdd9dcfc), both in `src/sound/` and

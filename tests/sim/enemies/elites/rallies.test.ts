@@ -5,7 +5,9 @@
 // names and the bodies it does not.
 import { describe, expect, it } from 'vitest';
 import type { Enemy } from '../../../../src/sim/contract/index';
+import { proseNumber } from '../../../../src/data/index';
 import { eliteCards, eliteHas, eliteNumber } from '../../../../src/sim/enemies/elites/index';
+import { hostOf } from '../../../../src/sim/enemies/index';
 import { hazardsOf, makeBed } from '../driver';
 import { gaitWord, half, idByName, makeEliteBed, NEVER, runOut, start } from './bed';
 import type { EliteBed } from './bed';
@@ -204,5 +206,133 @@ describe('Drowned Toll, Coven Mire-Witch (l.206): the gate names a mire regular,
     runOut(bed, start(bed, heading));
     const linked = new Set(bed.links.flatMap((l) => l.targets));
     expect(names.filter((_, i) => linked.has(bodies[i]!.id))).toEqual(['Bog Drowned', 'Boar Raider']);
+  });
+});
+
+// The manager's BUILD-26, point 4: "CaptainBraceKnockback is not built: `0.50x push cap on linked regulars
+// while linked` (game-plan/ENEMIES-elites.md l.45)". The hand hands the cap to the module's Host.link with the
+// Captain's links, by the plan's own name; the module keeps it on each linked body and takes the smaller of it
+// and the body's class share.
+describe('CaptainBraceKnockback (l.45): the Captain\'s Rally hands its push cap to the link, and no other rally hands one', () => {
+  const cap = proseNumber('CaptainBraceKnockback');
+  const rallies = all.filter((c) => c.rally !== null);
+
+  it('the cap is a share of a push, and the five rallies are found', () => {
+    expect(cap).toBeGreaterThan(0);
+    expect(cap).toBeLessThan(1);
+    expect(rallies.map((c) => c.heading).sort()).toEqual(CASES.map((c) => c.heading).concat('Drowned Toll, Coven Mire-Witch').sort());
+  });
+
+  it('in the hand\'s bed: every link of the Captain\'s Rally carries the cap by its name', () => {
+    const { bed, at } = laid(CAPTAIN, CASES[0]!.yes.map(([name]) => name));
+    bed.step();
+    expect(bed.bag().card).toBe(at);
+    runOut(bed, at);
+    expect(bed.links.length).toBeGreaterThan(0);
+    for (const l of bed.links) expect(l.pushCap).toBe(cap);
+  });
+
+  for (const c of CASES.filter((k) => k.heading !== CAPTAIN)) {
+    it(`in the hand's bed: ${c.heading} hands no cap`, () => {
+      const { bed, at } = laid(c.heading, c.yes.map(([name]) => name));
+      bed.step();
+      expect(bed.bag().card).toBe(at);
+      runOut(bed, at);
+      expect(bed.links.length).toBeGreaterThan(0);
+      for (const l of bed.links) expect('pushCap' in l).toBe(false);
+    });
+  }
+
+  it('in the hand\'s bed: Drowned Toll, Coven Mire-Witch hands no cap (its links are laid behind its own gate, l.206)', () => {
+    const heading = 'Drowned Toll, Coven Mire-Witch';
+    const { bed } = laid(heading, ['Bog Drowned']);
+    // The rider so near her raft that no spawn spot is clear of him, as in the Toll's own tests above.
+    bed.rider(half(half(eliteNumber(heading, 'spot_L'))), 0);
+    runOut(bed, start(bed, heading));
+    expect(bed.links.length).toBeGreaterThan(0);
+    for (const l of bed.links) expect('pushCap' in l).toBe(false);
+  });
+
+  it('in the real module on LA1.1: a Boar Raider the Captain links holds the cap while linked, and not once the link is over', () => {
+    const card = all.find((c) => c.heading === CAPTAIN)!;
+    const cards = all.filter((c) => c.elite === card.elite);
+    const far = Math.max(...cards.filter((c) => eliteHas(c.heading, 'range_L')).map((c) => eliteNumber(c.heading, 'range_L')));
+    const bed = makeBed();
+    const rider = bed.state.rider.pos;
+    const e = bed.put(idByName(card.elite).id, 'namedElite', { x: rider.x + far, y: rider.y });
+    const side = half(card.rally!.reach);
+    const raider = bed.put(idByName('Boar Raider').id, 'regular', { x: e.pos.x + half(side), y: e.pos.y + side });
+    expect(raider.ai['rallyPush']).toBeUndefined();
+    // The module's own record of a link: `rallyUntil` its last tick, `rallyPush` the cap it was handed.
+    const isLinked = (): boolean => typeof raider.ai['rallyUntil'] === 'number' && (raider.ai['rallyUntil'] as number) > bed.state.clock.tick;
+    let seen = false;
+    let held = true;
+    let after = false;
+    let kept = false;
+    bed.step(cards.reduce((sum, c) => sum + c.cooldown, 0) + card.rally!.ticks, () => {
+      if (raider.gone) return;
+      if (isLinked()) {
+        seen = true;
+        if (raider.ai['rallyPush'] !== cap) held = false;
+      } else if (seen) {
+        after = true;
+        if (raider.ai['rallyPush'] !== undefined) kept = true;
+      }
+    });
+    expect(seen, 'the raider was linked').toBe(true);
+    expect(held, 'the cap on every linked tick').toBe(true);
+    // The module clears the cap when the link runs out or is laid again without one: asked only where the test saw the link end.
+    expect(after, 'the link was seen to end').toBe(true);
+    expect(kept, 'no cap once the link is over').toBe(false);
+  });
+});
+
+// The manager's BUILD-26, point 6: "Run stays Run is not kept." The plan: "1 speed class up: Slow to Walk,
+// Walk to Run; Run stays Run" (game-plan/ENEMIES-elites.md l.25), and of Pack Snarl, the one rally that names a
+// running body, "1 speed class up; Run stays Run, never raises damage class" (l.122). The top is the module's
+// line; asked here through its own Host of the bodies the Snarl links.
+describe('Run stays Run (l.25, l.122): Pack Snarl in the real module', () => {
+  const SNARL = 'Pack Snarl, Alpha Dire Wolf';
+
+  it('the roster names the Dire Wolf a runner and the Briar Thrall a walker', () => {
+    expect(gaitOf('Dire Wolf')).toBe('Run');
+    expect(gaitOf('Briar Thrall')).toBe('Walk');
+  });
+
+  it('a linked Dire Wolf goes at Run and no faster; a linked Briar Thrall goes at Run, one class up', () => {
+    const card = all.find((c) => c.heading === SNARL)!;
+    const cards = all.filter((c) => c.elite === card.elite);
+    const at = cards.indexOf(card);
+    const far = Math.max(...cards.filter((c) => eliteHas(c.heading, 'range_L')).map((c) => eliteNumber(c.heading, 'range_L')));
+    const bed = makeBed();
+    const rider = bed.state.rider.pos;
+    // The Alpha stands past the reach of its other card, so the Snarl is the card it may begin.
+    const e = bed.put(idByName(card.elite).id, 'namedElite', { x: rider.x + far + far, y: rider.y });
+    const side = half(card.rally!.reach);
+    const wolf = bed.put(idByName('Dire Wolf').id, 'regular', { x: e.pos.x + half(side), y: e.pos.y + side });
+    const thrall = bed.put(idByName('Briar Thrall').id, 'regular', { x: e.pos.x + half(side), y: e.pos.y - side });
+    const host = hostOf(bed.state, bed.ctx);
+    const stride = (o: Enemy, gait: 'Walk' | 'Run' | 'Sprint'): number => host.stride(o, gait) / o.slowMult;
+    // Unlinked: three gaits, three speeds, the same for both bodies.
+    const walk = stride(thrall, 'Walk');
+    const run = stride(thrall, 'Run');
+    const sprint = stride(thrall, 'Sprint');
+    expect(walk).toBeLessThan(run);
+    expect(run).toBeLessThan(sprint);
+    expect(stride(wolf, 'Run')).toBe(run);
+    const isLinked = (o: Enemy): boolean => typeof o.ai['rallyUntil'] === 'number' && (o.ai['rallyUntil'] as number) > bed.state.clock.tick;
+    let both = 0;
+    bed.step(cards.reduce((sum, c) => sum + c.cooldown, 0), () => {
+      // The Snarl waits on the Lunge's cooldown (l.119): the Lunge is held on it, the Snarl is ready.
+      const bag = e.ai['elite'] as { cds?: number[] } | undefined;
+      if (bag?.cds && both === 0) bag.cds = bag.cds.map((cd, i) => (i === at ? Math.min(cd, bed.state.clock.tick) : NEVER));
+      if (wolf.gone || thrall.gone || !isLinked(wolf) || !isLinked(thrall)) return;
+      both += 1;
+      expect(stride(wolf, 'Run'), 'Run stays Run').toBe(run);
+      expect(stride(thrall, 'Walk'), 'Walk to Run').toBe(run);
+      expect(stride(thrall, 'Run'), 'Run stays Run').toBe(run);
+      expect(stride(wolf, 'Sprint'), 'a sprint keeps its own').toBe(sprint);
+    });
+    expect(both, 'both were linked on some tick').toBeGreaterThan(0);
   });
 });

@@ -16,7 +16,10 @@
 import { atan2, cos, sin } from '../../core/math';
 import { stepSeconds } from '../contract/index';
 import type { Enemy, Json, JsonObject, Tick, Vec } from '../contract/index';
-import { DEG, addChill, aimable, animScale, byNearThenOld, cycle, dist, facingAngle, foes, hit, inCapsule, nearestFirst, num, ownList, ownNumber, periodS, row, strikeProps, wrap } from './frame';
+import {
+  addChill, aimable, animScale, byNearThenOld, cycle, DEG, dist, facingAngle, foes, hit, inCapsule, nameOf, nearestFirst,
+  num, ownList, ownNumber, periodS, row, shotStop, show, strikeProps, wrap,
+} from './frame';
 import type { Fire, WeaponDef } from './frame';
 import { sized } from './shapes';
 import { flock } from './storm_falcons';
@@ -36,6 +39,8 @@ interface Arrow extends JsonObject {
   damage: number; step: number; radius: number; turn: number; chill: number; pierces: boolean;
   /** The share of the row's hit it deals (1, or Quiver's), whether Quiver added it, and its volley. */
   share: number; extra: boolean; shot: number;
+  /** The tick it was loosed, and its own number for the scene (frame.ts, nameOf). */
+  born: Tick; n: number;
 }
 
 /**
@@ -73,6 +78,7 @@ function loose(f: Fire, arrows: Arrow[], marks: Mark[]): void {
       radius: sized(f, num('w_longbow_arrow_radius_L')), turn: row(f, 'turn_deg_s') * DEG * stepSeconds(),
       chill: row(f, 'chill_stacks'), pierces: pierce > 0,
       share: extra ? f.d.more['quiverHitShare'] ?? 1 : 1, extra, shot: ownNumber(f.own, 'attackNo', 0),
+      born: f.now, n: nameOf(f),
     });
   }
 }
@@ -93,6 +99,22 @@ function fly(f: Fire, a: Arrow, quiver: [number, number][]): boolean {
   a.x += cos(a.heading) * go;
   a.y += sin(a.heading) * go;
   a.left -= go;
+  // PICK (game-plan/ENEMIES-behaviours.md l.564, "Straight floor-level projectiles from either side,
+  // including the rider's arrows, terminate at the near edge ..., no bounce or penetration"; BALANCE-weapons.md
+  // l.1121, "From the Longbow: arrows"): the Hunt's arrows are the rider's arrows, and an arrow that homes
+  // flies each tick's stretch straight. A barrier that stops shots (src/sim/contract/types.ts,
+  // Barrier.stopsShots; frame.ts, shotStop) ends it at the barrier's near edge, as the Longbow's arrow
+  // (longbow.ts): what stood in the stretch before the edge is hit, nothing past it. To undo: take this
+  // block out, and a homing arrow passes the barrier.
+  const stop = shotStop(f, from.x, from.y, a.x, a.y, a.radius);
+  if (stop) {
+    a.x = stop.x;
+    a.y = stop.y;
+    a.left = 0;
+  }
+  // For the scene (contract 3, W1): the arrow in flight, from where it was to where it is on this tick, as
+  // the Longbow's arrow is said.
+  show(f, `arrow${a.n}`, { kind: 'capsule', x0: from.x, y0: from.y, x1: a.x, y1: a.y, r: a.radius }, { from: a.born, until: f.now, flight: true });
   const inPath = (b: { pos: Vec; hurtRadius: number }) => inCapsule(b, from.x, from.y, a.x, a.y, a.radius);
   // A prop in the arrow's path breaks and spends none of its hits (frame.ts, strikeProps).
   strikeProps(f, inPath);
