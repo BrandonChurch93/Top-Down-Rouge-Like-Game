@@ -36,6 +36,14 @@ NOT DONE: as MARKS 7. F's box footprint comes as the look `capsule` with the cap
 end (F's mail of 8:12 AM MT), and a square lane is `len + 2r` long, so a `clamp` or a `fissure` painted
 square gives back F's box: STATED by reading shapes.ts l.72 to l.76, not seen on a page (no card lays one).
 
+AFTER THE MAIL (8:40 AM MT, to F by the lead's word of 8:30): the exact case of "one step is not one
+picture", MEASURED. `still.mjs --steps 40009,40047 --painted --interface off`: the still of step 40047 is
+sha256 225e56c1b73b (the number 77 old, high and faded); `--steps 40047` alone: sha256 821d88c877b6 (young,
+about 56 px lower), the same bytes in two runs. 1,304 px differ, all in x 1307 to 1344, y 375 to 457. The
+ogre (enemy 3980) was last hit in step 40014 (headless, StepReport.events), 33 steps before the still, and
+a number lives 45 steps: the still taken after step 40009 is what the rules say; the one that came from the
+replay's start is off. The commit that holds this note changes no code: MARKS 8 is 90df7886.
+
 ## MARKS 7 (Dec 3, 2026, 8:00 to 8:22 AM MT): a swept shot's line is round at both ends; nothing of my folder throws the picture away
 
 Branch `agent/world-marks`, rev 04d84865 (the code) and the commit after it (the proof made again and this
