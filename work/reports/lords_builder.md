@@ -3,6 +3,112 @@
 Newest on top. Times in Mountain Time. MEASURED means I ran it and read the output; STATED means a line of
 the plan or of a mail; UNKNOWN means neither.
 
+## LAND RULE Sand Ridges 2 (LA4), branch agent/landrule-ridges, for t33, Dec 3, 2026, 11:29 AM MT
+
+THE REV: this file's own commit, on 03516a42 (the code). The order: the lead's mail of 11:02 AM MT ("YOURS
+for t33 on main 2b954df4: Sand Ridges (land 4)"), BUILD-30 point 2 (10:35 AM MT), the contract's owner's mail
+of 11:12 AM MT ("the Sand Ridges' tell says `effect: 'solid'` ... footprint as it will stand, liveAt the tick
+you raise the barrier, kept to endAt, no spend at liveAt").
+
+WHAT THE BRANCH HOLDS, by merges and no rebase (each `git merge-base --is-ancestor`, MEASURED):
+- origin/main 34a176cf (T31 LANDED 2b954df4 and kit landing 32). Not main ba580d08 (addendum 013, the rear
+  hoof point, 11:23 AM MT: two files of kit/, no LANDED mail).
+- agent/lords c6ee604c (Rev 18 below), agent/landrule-shards 1749d05e (in t32), D's ENEMIES 14 d14b3d24.
+- CONTRACT 3B 3619d19e (A, agent/integration): `Hazard.effect` takes 'solid'.
+- SCENE 29 rev 4b f484d3a5 (F, agent/scene-29): with 3B alone tsc is red on one line that is the scene's
+  (MEASURED on 2219a969: src/scenes/level/model.ts(1232,129) TS2345, `keptLane(lane, h.shape)`); this rev of
+  the scene's cures it (keptLane takes AnyShape) and reads neutral from the effect. The scene's rev 4
+  bd06a9a4 that A's mail names is an ancestor of it and stands on an older main; 4b f484d3a5 is the head of
+  agent/scene-29, on main 34a176cf.
+- B SOLID 2 ae69026c (B, agent/rider-field, on 3B): the way out reads a hazard of effect 'solid'.
+None of the three is my code and no line of them is changed; each is its owner's hand-in for t33. Without
+them: 3B is the word itself; the scene's is what makes tsc green on 3B; B's is the reader the route's new
+test asks.
+
+WHAT CHANGED SINCE Sand Ridges 1 (24ca0dec), two files:
+1. src/sim/enemies/ridges.ts: the ridge's hazard says `effect: 'solid'` (was 'none'); `own.effect` is gone
+   (one word, the contract's; D's two readers of own.effect read Hazard.effect first: index.ts l.196, l.586).
+   Unchanged and as A's mail asks: the shape is the footprint of the barrier, liveAt the tick the barrier is
+   raised, the hazard kept to endAt, nothing spent at liveAt; a ridge that crumbles is spent on that tick.
+   Comments set on 3B's words. Still raw 0.
+2. tests/sim/enemies/sand-ridges.test.ts, 40 tests (was 39). New: "the route at the tell's end by the
+   rider's own reader (contract 3B)": B's wayOut and tellWayOut in the rider's place, a real ridge laid by the
+   rule; in its tell a wall is put from each tip outward and a danger warned over the knight's whole side, to
+   hurt before the crest's end. Three grounds: the plug of the doorway crumbles (no barrier, spent, the rider
+   told cancelled); with no walls (a way round the tips) it is raised; with the walls and the hazard's word
+   set back to 'none' (the control: the reader before 3B) it is raised.
+
+BUILD-30 (a) to (f) stand as in Sand Ridges 1 below, with one more for (c): in the tell the previews' reader
+(B's way out, which every lay of an attack asks through the frame) takes the ridge as the solid it will be
+from liveAt to endAt; once it stands, the field's barrier. Its red controls: the faults "the word before 3B:
+effect 'none'", "the word of a patch: effect 'slow'", "the route asked with the ridge live".
+
+FAULTS BY HAND, 46 (/tmp/faults_r2.py and one more by hand, each put into ridges.ts alone, the rule's test and
+m9.test.ts run, the file put back; MEASURED): 46 red. The two rule-offs: no bracket at an end (33 tests red,
+both files), no crest at the tell's end (14 red). New since rev 1: no effect on the hazard (5 red, both
+files), the word 'none' (2), the word 'slow' (2), a second word in own (1), a crumble not spent on its tick
+(5), the phase not put back after the asking (2).
+
+MEASURED ON 03516a42's tree (11:20 to 11:29 AM MT, my own machine, niced): `npx tsc --noEmit -p .` exit 0. vitest
+tests/sim/enemies, tests/sim/boss/lords, tests/sim/contract, tests/sim/integration, tests/sim/rider,
+tests/sim/field, tests/engine-math.test.ts, tests/no-clock.test.ts: 180 files passed, 0 failed; 2,891 passed,
+29 skipped. vitest tests/bots, tests/capture, tests/sim/loop, tests/scenes/level, tests/data/modules.test.ts:
+65 files passed, 0 failed; 663 passed. `npm run build` exit 0. The whole `npm test`: NOT run on this tree.
+
+PICKS: 4, unchanged, all in src/sim/enemies/ridges.ts (the capsule, l.562; the tips' widths all round, l.561;
+against a barrier, a doorway, a dead-end mouth, l.561; a rush stopped short is completed, l.561).
+
+NOT DONE, and whose it is:
+- STATED of B's reader (way-out.ts, wayOut: "Nothing is laid and nothing hurts: there is nothing to get out
+  of"): where no danger stands or is warned the recheck of "one complete reachable route" (l.564) answers
+  that he is where he is, whatever the ridge would shut. So a ridge is refused for its route only before a
+  danger. A ridge that pens a knight whom nothing threatens is raised: the rule's own tests of the ground
+  (both tips, a barrier's width) are what stand against it. B's; said here, no ask made.
+- The gate rider's reader (bots/policy.ts l.336, H's, ordered by A) takes every hazard not spent as a threat:
+  H's cure of it is not in this branch. MEASURED: tests/bots green here.
+- A regular Skirmisher's shot at a crest (stopsShots), a warned Bolt made shorter (l.564): D's hands', as in
+  rev 1. Nothing ends a ridge at an arena's boundary or a stage's end (l.517). The pictures and sounds.
+
+## Rev 18, LORD O524 and O527, branch agent/lords c6ee604c, Dec 3, 2026, 11:29 AM MT
+
+This section is written on agent/landrule-ridges alone (which holds agent/lords c6ee604c): the land rules'
+sections sit above Rev 17 here, and a second copy of the file's top on agent/lords would meet them in a
+conflict. agent/lords is pushed at c6ee604c and carries no line of this section.
+
+THE REV: c6ee604c = cf1dada7 (the code) and the merge of origin/main 34a176cf (T31 LANDED). Since Rev 17:
+
+1. O524 (the mapper, 9:45 AM MT), D7 of the Pharaoh, the route during the harmless pivot. frame.ts:
+   `LordCard.orElse?(c, tellS, held)`, asked by `answerable` after the frame's own check; `ridesOn` exported.
+   pharaoh.ts: D7's `orElse` validates a route of two legs (a place clear of the first pair reached in the
+   tell; then the foot on the second corridor's middle line reached in the pause), kept in `mem['way']`.
+   `ROUTE_TRIES` is a fineness of the search, no number of the game. 10 tests in pharaoh-cards.test.ts.
+   FAULTS BY HAND: 18 red (/tmp/faults_d7.py, /tmp/faults_d7b.py).
+2. O527 (the mapper), every `l.N` of my files read beside game-plan/ENEMIES-lords.md by script and by eye.
+   Set right: vane.ts 5, warden.ts 7, baron.ts 15, pharaoh.ts 9, cards.ts 4, frame.ts 9, beats.ts 1,
+   numbers.ts 2, and the ranges in seven test files. One sentence was quoted as l.43's that the plan does
+   not hold ("every tell and strike cancelled", three places of frame.ts, one of beats.ts): replaced by
+   l.43's own words. B4's pieces: the typed `CHORDS` is gone, the count is `Math.ceil(over / depth)` of the
+   plan's two measures (the same count), with a test and 3 faults red.
+   The files of lands 5 to 8 (sovereign.ts, monarch.ts, queen.ts, archon.ts) are L2's and not touched;
+   STATED by the same script: they carry citations off their lines too (sovereign.ts about 20).
+
+MEASURED ON c6ee604c (11:08 to 11:13 AM MT, my own machine, niced): tsc --noEmit exit 0. vitest tests/sim/boss,
+tests/data/modules.test.ts, tests/engine-math.test.ts, tests/no-clock.test.ts: 123 files passed, 0 failed;
+2,142 passed, 10 skipped, 11 todo. vitest tests/bots, tests/capture, tests/sim/loop, tests/sim/integration,
+tests/sim/contract: 51 files passed, 0 failed; 753 passed, 29 skipped. `npm run build` exit 0. The whole
+`npm test`: NOT run on this tree (one was begun and stopped at 34 files, none red, when T31 LANDED came).
+
+PICKS: 5.
+1. src/sim/boss/lords/frame.ts, `ridesOn`: no read time is taken off the pause; the distance is between the
+   two disks' middles (ENEMIES-lords.md l.30).
+2. src/sim/boss/lords/pharaoh.ts, D7's validation: the two legs as above (l.363, l.369).
+3. src/sim/boss/lords/warden.ts, W6: the knot's middle is the front foot (l.196, "Plant at the locked
+   origin"). To undo: the body's middle.
+4. src/sim/boss/lords/baron.ts, B4: both wakes from the front foot on the locked bearing (l.252, l.254).
+5. src/sim/boss/lords/baron.ts, B4: the pieces' count from the two measures (l.252, l.255).
+
+NOT DONE: L2's four files' citations (L2's). The whole npm test on this tree.
+
 ## LAND RULE Sand Ridges 1 (LA4), branch agent/landrule-ridges, Dec 3, 2026, 10:42 AM MT
 
 NOT MAILED AS A REV YET: the lead's word of 10:18 and 10:35 AM MT is that Sand Ridges is built on CONTRACT 3B
