@@ -6,21 +6,14 @@
 // shapes in flight and the Storm Eagles' lightning as a shape for the scene (contract 3, W1). The Longbow's
 // own case stands in contract3.test.ts.
 // Every expected number is read from the data, from the slot or from what the weapons said.
-import { afterAll, describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import { settingNumber } from '../../../src/data/index';
 import { solidCapsule, solidCircle } from '../../../src/sim/contract/index';
 import type { BarrierAsk, Enemy, SimEvent, SolidShape, WeaponShape } from '../../../src/sim/contract/index';
-import { contract3Events, TURN } from '../../../src/sim/weapons/frame';
+import { TURN } from '../../../src/sim/weapons/frame';
 import { weapons } from '../../../src/sim/weapons/index';
 import { checkRows, fusionRow, rowSetting, still, weaponFixture } from './helper';
 import type { CheckRow, WeaponFixture } from './helper';
-
-// The weapons send weaponFired only when the contract's EVENT_TYPES names it (frame.ts, contract3Events).
-// This file reads the beats as they will be sent, so it sets the switch for itself and puts it back, as
-// contract3.test.ts does.
-const AS_SHIPPED = contract3Events.on;
-contract3Events.on = true;
-afterAll(() => { contract3Events.on = AS_SHIPPED; });
 
 type Fired = Extract<SimEvent, { type: 'weaponFired' }> & { tick: number };
 

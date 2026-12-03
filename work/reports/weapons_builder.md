@@ -2,6 +2,21 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## WEAPONS 6 (Dec 3, 2026, 7:32 AM MT): main 7fcf9876 (T29) merged; the two events are sent, and a hit that spends a Shock says so
+
+The rev is the commit that adds this section, on main 7fcf9876 (T29; it holds WEAPONS 4 and CONTRACT 3A2 at 865bf051), merged in e1273b73, never rebased. The whole `npm test` and the build are run on this commit itself after it is made; their numbers are in the mail WEAPONS 6 (a report cannot hold the measure of its own commit).
+
+What it holds, over WEAPONS 5 22a50659 (files: src/sim/weapons/frame.ts, tests/sim/weapons/contract3.test.ts, tests/sim/weapons/stops_shots.test.ts):
+- `weaponFired` and `statusLaid` are SENT. The switch `contract3Events` of frame.ts is gone (it was a stand-in of WEAPONS 4, fault 19): the bed takes a name of CONTRACT_3_EVENTS from 3A2 on (bed.ts l.330), and tests/sim/integration/contract3-events.test.ts holds each new name to one more than the same run without its table (A's mend 865bf051 of my finding of 5:22 AM MT). The two tests of the switch are replaced by one: the weapons send only events the contract names in either list, weaponFired and statusLaid among them. No test lost an assertion: the tests that set the switch on for themselves now run without setting it.
+- `shockSpent` (W4; EnemyHit.shockSpent of 8f40cd56; fault 15 is closed): frame.ts `deal()` sets `shockSpent: true` on the request of the hit that takes a Shock off a body, before `enemies.damage`; absent otherwise, never false. Three tests in contract3.test.ts, no number typed: the Greatsword's first cut on a Shocked body carries the flag and the bonus (`status_shock_bonus`), and no other hit of the two rides has the key; on the Thunder Bell's rows that lay Shock, every hit that says it spent one fell on a body that showed `shock` after the tick before, and some do.
+- 3B line: done, see the section below (unchanged here).
+
+STATED, not mine to do: the copy of `shockSpent` from the request to the event `enemyHit` is the enemies' and the boss's (as `smite`); my tests read the request.
+
+PICKS: 95 marks in 28 files (`rg -c "PICK \(" src/sim/weapons tests/sim/weapons`), none new, none dropped.
+
+NOT DONE: shapes for the Blight Curse's threads, the Lance's and the Bulwark's tells, the Storm line's arc and the Holy line's glory strikes (strikes on bodies, with no area of their own). The ridge question (ENEMIES-behaviours.md l.564) is with the manager; nothing more is built on it.
+
 ## 3B line (Dec 3, 2026, 7:25 AM MT): a weapon may be null — done since WEAPONS 4, proved again on 22a50659
 
 The lead's mail of 7:25 AM MT, line 3 (C: tests/sim/weapons/burn.test.ts l.47, mutation.test.ts l.98). A's probe ran on fb5d6f71 (main b636686e with A's revs), a tree that does not hold WEAPONS 4; the cure is in 8b81b7d3 (WEAPONS 4) and so in WEAPONS 5 22a50659: burn.test.ts l.26, `Paid.weapon: DataId | null` (the type the old l.47 fills), and mutation.test.ts l.98, `!h.weapon?.startsWith('mutation_')`.
