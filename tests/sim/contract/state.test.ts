@@ -4,7 +4,8 @@ import { describe, expect, it } from 'vitest';
 import { DATA_SET_HASH, levels, settingNumber } from '../../../src/data/index';
 import {
   CAP_ROW_NAMES, EVENT_TYPES, MODEL_WAY_STREAM, MODULE_NAMES, PLAN_DRAWS, REPLAY_FORMAT, RULE_STREAMS, STREAM_NAMES, SimCtx, addEnemy, buildData, capRowOf,
-  enemyById, firstRideStart, gateClosed, hashState, levelId, makeFixture, makeState, parseLevelId, quarterMarksS, setViewBase, stubModules, viewOf, ZOOM_NONE,
+  OPTION_NAMES, enemyById, firstRideStart, gateClosed, hashState, levelId, makeFixture, makeState, optionOn, parseLevelId, quarterMarksS, setOptions, setViewBase, stubModules, viewOf,
+  ZOOM_NONE,
 } from '../../../src/sim/contract/index';
 import type { Enemy, InputEvent, RuleStream } from '../../../src/sim/contract/index';
 import { buildModules } from '../../../src/sim/index';
@@ -110,6 +111,52 @@ describe('the data reader', () => {
     // A zoom that came back to 1.00x on the window hashes as rest again.
     zoomed.view.zoom = ZOOM_NONE;
     expect(hashState(zoomed)).toBe(rest);
+  });
+
+  it('the player\'s options: a start that gives none holds none, and each reads as the data\'s default', () => {
+    const { state, ctx } = makeFixture();
+    expect(state.options).toEqual({});
+    expect(state.meta.start.options).toBeUndefined();
+    expect(optionOn(state, ctx.data, 'quickChests')).toBe(ctx.data.on('quick_chests'));
+    // The data's Reduce motion is the device's own (`auto`), which the rules cannot read: not on (the PICK of optionOn).
+    expect(() => ctx.data.on('reduce_motion')).toThrow(/neither on nor off/);
+    expect(optionOn(state, ctx.data, 'reduceMotion')).toBe(false);
+  });
+
+  it('the player\'s options: what the start gives stands over the data\'s default, each option by itself, and a change sets the keys it holds', () => {
+    for (const name of OPTION_NAMES) {
+      const plain = makeFixture();
+      const standing = optionOn(plain.state, plain.ctx.data, name);
+      const { state, ctx } = makeFixture({ start: { options: { [name]: !standing } } });
+      expect(state.options).toEqual({ [name]: !standing });
+      expect(optionOn(state, ctx.data, name)).toBe(!standing);
+      for (const other of OPTION_NAMES) if (other !== name) expect(optionOn(state, ctx.data, other)).toBe(optionOn(plain.state, plain.ctx.data, other));
+      // A change of another option leaves this one; a change of this one sets it; a change with no key changes nothing.
+      for (const other of OPTION_NAMES) if (other !== name) setOptions(state, { [other]: true });
+      expect(optionOn(state, ctx.data, name)).toBe(!standing);
+      setOptions(state, { [name]: standing });
+      expect(optionOn(state, ctx.data, name)).toBe(standing);
+      const held = structuredClone(state.options);
+      setOptions(state, {});
+      expect(state.options).toEqual(held);
+    }
+  });
+
+  it('the hash, rule 7: options with no key are hashed as if not there; an option given is hashed, on or off', () => {
+    const { state } = makeFixture();
+    const none = hashState(state);
+    const before = structuredClone(state) as unknown as Record<string, unknown>;
+    delete before['options'];
+    expect(hashState(before as unknown as typeof state)).toBe(none);
+    const hashes = [none];
+    for (const name of OPTION_NAMES) {
+      for (const value of [true, false]) {
+        const given = structuredClone(state);
+        setOptions(given, { [name]: value });
+        hashes.push(hashState(given));
+      }
+    }
+    expect(new Set(hashes).size).toBe(hashes.length);
   });
 
   it('a view holds view_area_L2 at any aspect', () => {

@@ -6,6 +6,7 @@
 // data; nothing of the game is typed here. Another module is reached only through ctx.modules.
 import { STEER_GRID, MODEL_WAY_STREAM, ZOOM_NONE, enemyById, stepSeconds } from '../contract/index';
 import type { Ctx, DamageClass, InputEvent, RiderHit, RiderHitResult, RiderModule, State } from '../contract/index';
+import { proseNumber } from '../../data/index';
 import type { SettingName } from '../../data/index';
 import { exp, hypot, pow, powInt } from '../../core/math';
 import { shapeTouchesRider } from './geometry';
@@ -72,14 +73,6 @@ interface CameraOwn {
 }
 
 /**
- * The stake and wall band outside a ring's floor, in L, on each side (game-plan/BALANCE-feel.md l.132: "a
- * `0.40 L` outer stake/wall band on each side (`outer = 2 * radius + 0.80 L`)"). No setting holds it yet: it
- * is the one number written here, by the lead's word of Dec 2, 2026, 8:17 PM MT, until the pipeline's data
- * view of it is on main; then this line reads the view.
- */
-export const RING_BAND_L = 0.40;
-
-/**
  * The camera at a ring (work/CAMERA.md, The rule; BALANCE-feel.md l.132 to l.149, l.176), the last thing of
  * step 5. state.view is the rectangle really shown: its centre, and the window's sides times the zoom.
  *
@@ -118,7 +111,10 @@ function camera(state: State, ctx: Ctx): void {
   let zoomTo = ZOOM_NONE;
   let onTo = 0;
   if (ring !== null) {
-    const outer = (ring.r + RING_BAND_L) + (ring.r + RING_BAND_L);
+    // The stake and wall band outside the ring's floor, on each side (BALANCE-feel.md l.132: "a `0.40 L`
+    // outer stake/wall band on each side"): the data's view boss_arena_band_L.
+    const band = proseNumber('boss_arena_band_L');
+    const outer = (ring.r + band) + (ring.r + band);
     const need = Math.max(ZOOM_NONE, outer / base.w, outer / (base.h - base.hudTop));
     const cap = ctx.data.number(base.h > base.w ? 'boss_camera_phone_portrait_max_zoom_out' : 'boss_camera_max_zoom_out');
     if (ctx.data.word('boss_camera_fit') === 'on') zoomTo = Math.min(need, cap);

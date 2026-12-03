@@ -5,8 +5,8 @@ import { describe, expect, it } from 'vitest';
 import { settingNumber } from '../../../src/data/index';
 import { STEPS, stubBoss, stubCards, stubModules, stubRider, ticksOf } from '../../../src/sim/contract/index';
 import type { BossModule, InputBody, Modules, RiderModule } from '../../../src/sim/contract/index';
-import { VIEW_UNITS_PER_L, ZOOM_NONE } from '../../../src/sim/contract/index';
-import { createSim } from '../../../src/sim/loop/index';
+import { OPTION_NAMES, VIEW_UNITS_PER_L, ZOOM_NONE, optionOn } from '../../../src/sim/contract/index';
+import { checkReplay, createSim } from '../../../src/sim/loop/index';
 import type { Sim } from '../../../src/sim/loop/index';
 import { TEST_SEED, TestRider, idle, level, ride, scriptedField, spied, testModules, testScript, testSim, testStart } from './doubles';
 
@@ -184,6 +184,62 @@ describe('the gate (step 0)', () => {
     expect(sim.state.view.zoom).toBe(zoom);
     expect(sim.state.view.base).toEqual({ w: wide.h / VIEW_UNITS_PER_L, h: wide.w / VIEW_UNITS_PER_L, hudTop: 0 });
     expect([sim.state.view.w, sim.state.view.h]).toEqual([(wide.h / VIEW_UNITS_PER_L) * zoom, (wide.w / VIEW_UNITS_PER_L) * zoom]);
+  });
+
+  it('the player\'s options: a change is taken at the gate of its call, in Pause too, stands from then on, and the replay holds it', () => {
+    const modules = (): Modules => stubModules();
+    const sim = testSim(modules());
+    const data = sim.ctx.data;
+    const first = OPTION_NAMES.map((name) => optionOn(sim.state, data, name));
+    const none = sim.hash();
+    expect(sim.state.options).toEqual({});
+    sim.step();
+    // In the field: the option that changed, and no other.
+    const [one, two] = OPTION_NAMES;
+    const gate = sim.state.run.gateTick;
+    expect(sim.step([{ type: 'options', [one]: !first[0] }]).worldTick).toBe(true);
+    expect(sim.state.options).toEqual({ [one]: !first[0] });
+    expect(OPTION_NAMES.map((name) => optionOn(sim.state, data, name))).toEqual([!first[0], ...first.slice(1)]);
+    // In Pause (Settings opens from Pause): taken at once, with no world tick and no checkpoint of its own.
+    sim.step([{ type: 'pause' }]);
+    const paused = sim.state.run.gateTick;
+    const report = sim.step([{ type: 'options', [two]: !first[1] }]);
+    expect(report.worldTick).toBe(false);
+    expect(report.checkpoints).toEqual([]);
+    expect(optionOn(sim.state, data, two)).toBe(!first[1]);
+    expect(optionOn(sim.state, data, one)).toBe(!first[0]);
+    sim.step([{ type: 'resume' }]);
+    sim.step();
+    // Logged with the gate's tick, and the replay ends on the same state.
+    const file = sim.replay();
+    expect(file.inputs.filter((i) => i.type === 'options')).toEqual([
+      { type: 'options', [one]: !first[0], tick: gate },
+      { type: 'options', [two]: !first[1], tick: paused },
+    ]);
+    expect(checkReplay(file, modules()).equal).toBe(true);
+    // The same calls with no option given: another hash at the end, and the hash of the start as before.
+    const plain = testSim(modules());
+    expect(plain.hash()).toBe(none);
+    plain.step();
+    plain.step();
+    plain.step([{ type: 'pause' }]);
+    plain.step();
+    plain.step([{ type: 'resume' }]);
+    plain.step();
+    expect(plain.state.clock.tick).toBe(sim.state.clock.tick);
+    expect(plain.hash()).not.toBe(sim.hash());
+  });
+
+  it('the player\'s options: a run started with one holds it in its start, and so in its replay file', () => {
+    const base = testSim(stubModules());
+    const standing = optionOn(base.state, base.ctx.data, OPTION_NAMES[0]);
+    const sim = createSim({ ...testStart(), options: { [OPTION_NAMES[0]]: !standing } }, TEST_SEED, 'computer', stubModules());
+    expect(optionOn(sim.state, sim.ctx.data, OPTION_NAMES[0])).toBe(!standing);
+    sim.step();
+    const file = sim.replay();
+    expect(file.start.options).toEqual({ [OPTION_NAMES[0]]: !standing });
+    expect(checkReplay(file, stubModules()).equal).toBe(true);
+    expect(sim.hash()).not.toBe((() => { base.step(); return base.hash(); })());
   });
 
   it('every input is stamped with the tick of the gate at which it was taken', () => {

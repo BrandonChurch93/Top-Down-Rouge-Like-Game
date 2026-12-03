@@ -1,0 +1,62 @@
+// The bed's run on the plan's wide window with its top HUD strip (the lead's job of Dec 2, 2026, 8:36 PM MT;
+// work/CAMERA.md; game-plan/BALANCE-feel.md, the tables of l.55 and l.139): the kiter rides a whole run on
+// the real modules in the first window of the plan's table (the computer's), and from the ease's end to the
+// fight's end the whole outer ring lies inside the HUD-clear rectangle at the table's zoom.
+// PICK: "the wide window" is read as the first row of the table of l.55 (Computer 16:9), the row the run's
+// cap is named after; the sideways phone is wider and is ridden by the rider's own test, not here.
+import { expect, it } from 'vitest';
+import { planTable } from '../../../src/data/index';
+import { ZOOM_NONE, viewOf } from '../../../src/sim/contract/index';
+import { BED_SEEDS, EveryTickRider, data, start } from './bed';
+import { bedSuite } from './suite';
+
+const PER_CENT = 100;
+/** The two places the table writes a zoom to. */
+const PLACES = 2;
+
+const tables = planTable('BALANCE-feel').tables;
+const shapes = tables.find((t) => t.header.includes('Top HUD share'))!;
+const zooms = tables.find((t) => t.header.includes('Zoom applied'))!;
+const row = shapes.rows[0]!;
+const size = /`(\d+)x(\d+)`/.exec(row[0]!)!;
+const device = row[0]!.slice(0, row[0]!.indexOf('(')).trim().replace(/\s+\d[\d.:]*$/, '');
+const zoomRow = zooms.rows.find((z) => z[0]!.startsWith(device) && z[zooms.header.indexOf('Ring')]!.startsWith('Boss'))!;
+const WINDOW = {
+  aspect: Number(size[1]) / Number(size[2]),
+  share: parseFloat(row[shapes.header.indexOf('Top HUD share')]!) / PER_CENT,
+  zoom: parseFloat(zoomRow[zooms.header.indexOf('Zoom applied')]!),
+  fits: zoomRow[zooms.header.indexOf('Full outer fits?')] === 'Yes',
+};
+
+bedSuite({
+  name: `a new steer every tick on the window ${device} with its top HUD strip, seed ${BED_SEEDS[0]}`,
+  seed: BED_SEEDS[0],
+  rider: () => new EveryTickRider(BED_SEEDS[0]),
+  start: { ...start, view: viewOf(WINDOW.aspect, data, WINDOW.share) },
+  also: (run) => {
+    it('the window is the plan\'s: wider than tall, with a strip, a zoom over ZOOM_NONE and a ring that fits', () => {
+      expect(WINDOW.aspect).toBeGreaterThan(1);
+      expect(WINDOW.share).toBeGreaterThan(0);
+      expect(WINDOW.zoom).toBeGreaterThan(ZOOM_NONE);
+      expect(WINDOW.fits).toBe(true);
+      expect(run().file.start.view.hudTop).toBeGreaterThan(0);
+    });
+
+    it('the run meets a ring fight and rides it past the ease\'s end', () => {
+      expect(run().facts.boss.ringsLocked).toBeGreaterThan(0);
+      expect(run().facts.ring.watched).toBeGreaterThan(0);
+    });
+
+    it('from the ease\'s end to the fight\'s end the zoom is the table\'s', () => {
+      const ring = run().facts.ring;
+      expect(ring.zoomLeast).toBeCloseTo(WINDOW.zoom, PLACES);
+      expect(ring.zoomMost).toBeCloseTo(WINDOW.zoom, PLACES);
+    });
+
+    it('from the ease\'s end to the fight\'s end the whole outer ring lies inside the HUD-clear rectangle', () => {
+      const ring = run().facts.ring;
+      expect(ring.firstCut).toBe('');
+      expect(ring.cutTicks).toBe(0);
+    });
+  },
+});
