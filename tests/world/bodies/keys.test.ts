@@ -81,7 +81,7 @@ describe(`the ${B.name}'s keys`, () => {
   });
 
   it.skipIf(B.of === '')('holds, as an elite, the head of every key as a layer of its own, cut by code from that key (ENEMIES-animation.md l.32)', () => {
-    const crest = read<{ still: string[]; heads: Record<string, [number, number, number, number]> }>('crest.json');
+    const crest = read<{ still: string[]; heads: Record<string, [number, number, number, number, number?]> }>('crest.json');
     const keys = Object.keys(index.keys);
     expect(Object.keys(crest.heads).sort()).toEqual(keys.slice().sort());
     const { width, height } = index.canvas;

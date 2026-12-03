@@ -449,20 +449,20 @@
    ]
   },
   "strike-4": {
-   "sheet": "original/e2_strike.png",
-   "sheetSha256": "d1ff8916cf0f065bd39bd5ebfbf77c6bad133af5f2fb47e4cc707203d5749ae4",
+   "sheet": "original/e6_strike.png",
+   "sheetSha256": "14f22ebe0cf98a7e97ea59b1d695a53a8cb8051d05d1e6ddaa70d193501038ae",
    "sheetBox": [
-    1831,
-    274,
-    2149,
-    477
+    1803,
+    285,
+    2102,
+    496
    ],
-   "factor": 1.39695,
+   "factor": 1.37594,
    "box": [
-    363,
-    316,
-    444,
-    284
+    384,
+    310,
+    411,
+    290
    ]
   },
   "death-1": {
