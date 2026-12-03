@@ -1,5 +1,174 @@
 # Reports of tools (/root/tools_builder), newest on top
 
+## SEAMS (Dec 3, 2026, 7:45 AM MT): `npm run seams`, the seams' commands of M12 alone, on a built tree
+
+The ask (the lead, 7:38 AM MT): "one command that runs only the seams' commands of M12 on a built tree (the
+rows of the seams' ledger, each PASS or FAIL in one line, exit 1 on a FAIL), so the trial runs it after its
+build; tell me its words and how long it takes on your machine."
+
+Its words: `npm run build && npm run seams` (the script line `seams`: `node tools/seams.mjs`). It builds
+nothing and runs no test: it reads tools/store-seams.tsv, takes the rows whose `how` is `command`, and runs
+each command once on dist/ as it lies: `hostcheck` as `node tools/hostcheck.mjs --no-build`, and the words
+`node <file> ...`. One line a command: PASS (exit code 0), FAIL (any other; with the command's own last line)
+or NOT BUILT (its file is not in the tree; no failure, as the gate reads it), each with the seams it proves
+and its seconds. Exit code 1 on a FAIL or on a ledger row that is no such command; 2 when there is no
+dist/index.html. Every command's own output goes to out/work/seams/seams.log, the record to
+out/work/seams/seams.json. The gate runs the same commands by the same ledger (a test holds the two lists
+equal), so a row added to the ledger is run by both.
+
+What it does not run: the tests titled "M12.<n>: ..." (npm test's), the row `line` (seam 6 is M4) and the
+row `file` (seam 8's list). The whole of M12 stays the gate's.
+
+MEASURED on b4ee1183 (main 7fcf9876 and the tools' files), dist/ built by `npm run build` exit 0 (2,536
+files, 67,974,752 bytes):
+
+- `node tools/seams.mjs`, 7:40 AM MT, exit 1, 153.6 s (a pack's check ran beside it): 4 commands, 2 passed, 2
+  failed, 0 not built. FAIL M12.1 and M12.2, hostcheck exit 1 (1.1 s): 2 faults, both
+  `/public/assets/ui/kit/register.json`, a path from the root, in assets/game-CENL1yGK.js. FAIL M12.7,
+  `node tests/doorways/lost-context-check.mjs` exit 1 (99.8 s): two lines ("wide: the pictures load again"
+  and "played: the run goes on after the return"). PASS M12.8, `node tests/doorways/picture-memory-check.mjs`
+  (52.4 s). PASS M12.16, `node src/app/doorways/touch-wordings.mjs` (0.2 s). These are the two faults of
+  main the lead named at 7:38 AM MT.
+- `npm run seams` again, 7:44 AM MT, with nothing beside it: exit 1, 36.8 s, the same four lines (hostcheck
+  1.1 s, lost-context 23.7 s, picture-memory 11.8 s, touch-wordings 0.2 s).
+- `node node_modules/vitest/vitest.mjs run tests/tools`: 16 files, 320 passed, 0 failed (tests/tools/seams.test.ts:
+  7). `tsc --noEmit` exit 0.
+
+PICKS (1, tools/seams.mjs): a command whose file is not in the tree reads NOT BUILT and does not fail the
+command, as the gate reads it.
+
+The disk (MEASURED): at 7:37 AM MT the machine fell to 5.1 MB free: `node tools/walk.mjs` on main 7fcf9876
+keeps 732 stills of 47 screens in 4 windows (1.7 GB under out/work/walk/) and 82 more failed on ENOSPC. Cured
+on my side: .git held two packs of 7.2 GB and 6.7 GB, and every one of the 38,519 objects of the second is
+in the first (`git show-index` of both, compared; `git verify-pack` of the first exit 0), so the second was
+removed: 7.9 GB free. Nothing of the repo changed. The walk now needs about 2 GB free on any machine that
+runs it.
+
+## GATE T28 (Dec 3, 2026, 7:14 AM MT): the whole gate on 3c65545a, which holds origin/main b636686e
+
+The order (the lead, 6:11 AM MT): "the whole gate again on main b636686e (T28 LANDED), mailed as 37 lines."
+The tree is main b636686e with the tools' own files of agent/gate laid over (BUILD LICENCE, GATE M9's sum
+rule); nothing of another owner differs from main.
+
+MEASURED: `nice -n 15 npm run gate -- --phase 2`, started 6:16:44 AM MT, ended 7:14:19 AM MT (57 min 35 s),
+exit 1. It ran whole, with its own npm test, in my own sandbox (`nproc` 4; no trial runs here). Beside it, from
+6:17 to 6:23 AM MT, R49's proof ran in a second worktree (two test folders twice, tsc twice, the kit's compose
+once, marks ten times), so the 57 minutes are a little long. The text is /tmp/g/gate-t28.txt on this machine;
+the log out/work/gate/phase-2.log.
+
+37 lines: 19 PASS, 4 FAIL, 13 NOT BUILT, 1 NOT DUE: line for line the readings of GATE T26.
+
+M1's npm test (the one whole run on 3c65545a): 398 files, all passed; 5,839 tests passed, 0 failed, 93 skipped,
+22 todo; 623.7 s. `npm run build` exit 0 (7.2 s); the 172 approved pictures equal their manifest.
+
+PASS (19): M1, M2 (2,310 parts beside the data's 2,310; 27 lines marked gone), M3 (1,191 settings read, 0
+differ; 2 override rows; 120 first tests passed), M11 (45 tests), M12.1, M12.2, M12.3, M12.4, M12.5, M12.7,
+M12.8, M12.9, M12.12, M12.13, M12.16, M13 (29 tests: 1 on the showcase build, 28 of 28 on the proof build), M15
+(largest file 17.236 MiB; 0 keys found), WALK (80 of 80 screens and windows), MARKS (102 pictures, 102 whole
+blocks, 3 of 3 shipped files traced).
+
+FAIL (4), by owner:
+
+- the riders (H): M4. The 3 committed replays are refused by the replay command (ReplayDataSetError: ridden on
+  an older data set); none was played twice. M12.6 is red only because its proof is M4. The lead's word of
+  6:11 AM MT: refused until RIDE T28.
+- the riders (H): M5. `npm run bots -- --check` exit 1 on one thing: the committed table bots/out/LA1.1.md
+  names the data set c6ca5081 and the run made 63ca7460 (DV17). The rides are whole: 60 of 60 reached an end
+  (58 clear, 2 death), 60 of 60 replays of the run play again exactly; 7 rows read not met (no failed check).
+- the enemies (D) with D2, L1, L2, J, J2: M9. 31 tests in tests/sim/enemies/m9.test.ts passed; 1 printed line
+  read (the enemies' hands: 17 with a ground mark, 13 without); the sum is 30 of the list's 228 cards (203 with
+  a mark, 25 with none; by set: behaviours 41 (31 and 10), elites 32 (23 and 9), lords 55 (51 and 4), kit 28
+  (26 and 2), boss 48 (48 and 0), giant 24 (24 and 0)). Present on main: the enemies' line. Owed: every other
+  line (198 cards). The lead's word of 7:06 AM MT: the roles' line (J2 44a49ce7), the lords' late line (L1
+  fd1e8d43) and the elites' (D2) are for t30.
+
+NOT BUILT (13), by owner:
+
+- the riders (H2): M6 (no record carries the counts by row, the field `caps`; the test scene reaches the event
+  cap in the four windows), LEVELS (no ride of every level), M10 with the sound events (S1) (no field `cues`).
+- the screens (G1): M7 (no test titled "M7:"; the plan's check of record on a copy exits 0 and equals the
+  build's kept report), M8 (no test titled "M8:").
+- the screens in the app (G): M12.10, M12.11 (no proof named).
+- the rider (B1) with the saves (V1): M12.17 (no proof named).
+- the capture (I): PLAY (the play proof has no phase 2), LANDS with the saves (V1).
+- the lead: M12.14 (the icon, Phase 4), JUDGED (the list reads none; 70 views not set).
+- the marks' painter (Q6): FLOOR (no list src/world/marks/dev/screens.json on main: named only, no land's
+  painted floor is on main).
+
+NOT DUE (1): M12.15 (Phase 6).
+
+What moved since GATE T26 (29a78c95 on main 4d7e88cd), all MEASURED by the two gate texts: M1 347 files and
+4,694 passed to 398 and 5,839; M3 1,166 settings to 1,191; M5's made data set 23fe4078 (DV16) to 63ca7460
+(DV17); MARKS 35 pictures to 102; M9's text now shows the list by set and the sum of the printed lines (GATE M9
+3c65545a). No line changed its reading.
+
+The tip that is mailed: f831b21d and the commit of this report on it (R49 e1b513d5 and a merge of origin/main
+5e88c7a7, which is the planning record under research/ alone: 36 files, none outside research/). The gate was
+not run again on it: against 3c65545a it differs in tools/marks.mjs, tests/tools/marks.test.ts, this report
+and research/. Its whole npm test, tsc and build are in the mail.
+
+STATED, from the scaffold's builder (6:21 and 6:34 AM MT; nothing of it is on main): tests titled `M12.7:` in
+tests/core/context.test.ts at 393ea730; `node tests/core/context-page-check.mjs` forces the loss on the built
+site; `node tests/app/save/hidden-page-check.mjs` at 3b377183 hides a real page for M12.12 (a page opened
+through tools/browser.mjs `launch` can never be hidden: playwright-core sets focus emulation on every page).
+M12.7's proof today is the doorways' own command (`node tests/doorways/lost-context-check.mjs`, run by the
+gate, exit 0). Neither new command is a row of tools/store-seams.tsv yet: my pick is to add each as a `command` row when its
+file is on main, since a row that names a file not on main reads NOT BUILT.
+
+NOT DONE: the gate on the main that T29 makes, with M9's lines by owner and the sum with the three t30 revs
+laid over in a scratch (the lead's order of 7:06 AM MT): it starts when the lead mails the sha.
+
+
+## MARKS LICENCE (R49) (Dec 3, 2026, 6:23 AM MT): `npm run marks` knows a licence's text beside a font
+
+The order (the lead, 6:11 AM MT): "one new row, R49: `npm run marks` knows a licence text beside a font
+(public/assets/ui/fonts/OFL.txt) as a text original by its sha256 (the kit's painter's ask, yes by the lead)."
+
+What it holds (tools/marks.mjs, tests/tools/marks.test.ts; nothing else):
+
+- An original named by a pack.json whose every shipped file is a licence beside a font, by the build's own rule
+  (tools/lib/outside.mjs `licencesBesideFonts`: the name passes rights.mjs `LICENCE_NAME` and a font stands in
+  the same folder), is a text original. No block, no row of ASSETS.md and no why-line are asked of it.
+- Held of it: its sha256 as pack.json's `originals` holds it; it is a text by its bytes (`isPlainText`: some
+  bytes, whole UTF-8, no zero byte, no picture's and no typeface's); every shipped file is its copy byte for
+  byte.
+- The run prints it on the shipped file's line and in the last line ("1 licence text beside a font held by
+  sha256"); the record out/work/marks/marks.json holds `texts`.
+- Nothing is loosened: a picture under a licence's name fails by name; the same text shipped as notes.txt, or
+  as OFL.txt with no font beside it, is an original like any other (a block or a why-line, and a row).
+
+MEASURED, in a second worktree at 3c65545a with these two files (the gate ran in the clone):
+
+- `node node_modules/vitest/vitest.mjs run tests/tools tests/doorways`: 19 files, 330 passed, 0 failed, 0
+  skipped (tests/tools/marks.test.ts: 55, 5 of them new). `tsc --noEmit` exit 0.
+- `node tools/marks.mjs` on the tree as main holds it: exit 0, PASS, 102 pictures read, 3 shipped files traced,
+  0 faults (no licence ships on main yet, so the last line has no licence clause).
+- With the kit of origin/agent/world-kit 6a27cc69 laid over (assets-src/ui-kit, pipeline/art, tests/world/kit,
+  its ASSETS.md merged by `git merge-file`; `node pipeline/art/ui_kit.mjs` exit 0: 54 files, 8,721,844 bytes)
+  and taken away again after, never committed. The overlay is no whole merge of the kit's branch, so 49 faults
+  of other rows stand in every one of the four runs; what is measured is the difference:
+  - as the kit writes it today (the licence's frame names no original): 49 faults; the line says "made by
+    code: register".
+  - the frame given `from: [assets-src/ui-kit/fonts/Vollkorn-OFL.txt]` and `originals` its sha256 (by hand, in
+    the written pack.json): 49 faults, so 0 of the licence; the line says "sha256 as the row holds, a licence's
+    text beside a font: no block and no row are asked of it, the shipped file its copy byte for byte"; the
+    last line "1 licence text beside a font held by sha256".
+  - one byte added to public/assets/ui/fonts/OFL.txt: 50 faults, the one more "a licence that ships beside a
+    font is not its original ... byte for byte".
+  - the same text shipped as fonts/notes.txt: 51 faults, the two more "carries no block ... and no line says
+    why" and "has no row in the table Pictures".
+
+STATED: before R49 the same `from` gave 2 faults (the kit's painter's report); the fourth run above shows the
+same two. R49 is not yet a row of kit/REQUESTS.md on main b636686e (read: `rg R49 kit/REQUESTS.md` finds
+nothing); the comment names it by the lead's mail.
+
+PICKS (1, tools/marks.mjs): a licence's text is told by what ships from it (a licence beside a font by the
+build's rule), never by its own name; the shipped copy must be whole.
+
+NOT DONE: the kit's pack.json does not yet name the text as an original (the kit's painter's to write: told
+at 6:23 AM MT); until it does, marks reads the shipped licence as made by code and holds nothing of its text.
+
+
 ## GATE T26 (Dec 3, 2026, 5:45 AM MT): the whole gate on 29a78c95, which holds origin/main 4d7e88cd
 
 The order (the lead, 4:49 AM MT): "one whole gate on 4d7e88cd, niced, now; mail GATE T26 with its lines by

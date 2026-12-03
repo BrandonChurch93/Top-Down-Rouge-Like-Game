@@ -5,7 +5,7 @@
 import { addHazard } from '../contract/index';
 import type { Ctx, Enemy, JsonObject, State, Vec } from '../contract/index';
 import type { Hand, Host } from './frame';
-import { bagOf, bearing, dist, enter, faceRider, hazardBy, keysOf, lock, over, spendOwn, tierOf } from './hand';
+import { bagOf, bearing, dist, enter, faceRider, hazardBy, keysOf, lock, over, rooted, spendOwn, takePlace, tierOf } from './hand';
 import { classOf, num, tierNum } from './reads';
 
 const ROLE = 'Telegraphed Charger';
@@ -124,6 +124,10 @@ function endStrike(state: State, ctx: Ctx, e: Enemy, heading: string): void {
 }
 
 export const charger: Hand = {
+  // The lane is locked from the feet for the tell, and no push moves the charge ("Ignore external push
+  // during authored strike travel", ENEMIES-behaviours.md l.28).
+  planted: (): boolean => true,
+
   // The card under way, for the module's copy into Enemy.act (contract 3, E15).
   card: (_ctx: Ctx, e: Enemy): string => headingOf(e),
 
@@ -149,7 +153,9 @@ export const charger: Hand = {
     }
     if (k.st === 'strike') {
       // "Stop the body at a wall, pillar or ridge and cut the remaining lane; no extra collision hit" (l.207).
-      if (over(state, e) || !advance(state, ctx, e, host, heading)) endStrike(state, ctx, e, heading);
+      // A root stops the travel as a solid does: the unreached lane is cleared and the Recovery begins where
+      // the body stands (l.28; BALANCE-build.md LR80).
+      if (over(state, e) || rooted(state, e) || !advance(state, ctx, e, host, heading)) endStrike(state, ctx, e, heading);
       return 'busy';
     }
     if (k.st === 'recover') {
@@ -184,9 +190,14 @@ export const charger: Hand = {
     const lane = legOf(state, ctx, e, 0);
     // "With a straight passable lane" (l.205).
     if (host.way(e, dir.x * lane.len, dir.y * lane.len) < 1 || !mayCharge(state, e, dir, lane.len)) return 'free';
+    // The land's place, asked last (Host.place; ENEMIES-behaviours.md l.38).
+    if (!takePlace(host, e)) return 'free';
     startTell(state, ctx, e, host, heading, 0, dir);
     return 'busy';
   },
+
+  // "One reserved place for both" legs of the Twin Line (l.216): the first recovery keeps the place.
+  keeps: (_state: State, _ctx: Ctx, e: Enemy): boolean => tierOf(e) === 'elite' && keysOf(e).st === 'recover' && playOf(e).leg === 0,
 
   hold(): void {
     // One hazard, the module's to shift (ai.hz); the hand keeps no clock of its own.

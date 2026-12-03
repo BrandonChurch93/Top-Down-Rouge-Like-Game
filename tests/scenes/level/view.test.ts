@@ -10,6 +10,7 @@ import { SceneModel } from '../../../src/scenes/level/model';
 import { STAND_IN_FLAG_COLOUR } from '../../../src/scenes/level/standin-style';
 import { STAND_INS } from '../../../src/scenes/level/standins';
 import { rowOf } from '../../../src/scenes/level/table';
+import { WASH_TURN } from '../../../src/scenes/level/wash';
 import { PHASE_1_WINDOWS, aspectOf, copy, madeRun, recorder, windowPx } from './run';
 
 type ViewModule = typeof import('../../../src/scenes/level/view');
@@ -24,7 +25,8 @@ beforeAll(async () => {
 });
 
 const world = (scene: LevelScene): Container => scene.root.children[0] as Container;
-const laid = (scene: LevelScene): Container[] => (world(scene).children as Container[]).filter((c) => c.visible);
+/** The parts shown: a node that turns the wash's gate (wash.ts) is no part. */
+const laid = (scene: LevelScene): Container[] => (world(scene).children as Container[]).filter((c) => c.visible && c.label !== WASH_TURN);
 
 /** The parts the table gives for a state, as the view should lay them. */
 function expectedParts(dev: ReturnType<typeof demoScene>, alpha: number, ticked: (m: SceneModel) => void) {
@@ -215,7 +217,7 @@ describe('the view of a level\'s scene', () => {
     expect(ghost.alpha).toBe(1);
     expect(ghost.scale.x).toBeCloseTo(scaleBefore);
     // The rectangle before was the smaller: it holds parts, and no more than the picture of the tick does.
-    const before = (ghost.children as Container[]).filter((c) => c.visible).length;
+    const before = (ghost.children as Container[]).filter((c) => c.visible && c.label !== WASH_TURN).length;
     expect(before).toBeGreaterThan(0);
     expect(before).toBeLessThanOrEqual(laid(scene).length);
     // It fades by the tick, is laid once, and is gone when the cross-fade has run.

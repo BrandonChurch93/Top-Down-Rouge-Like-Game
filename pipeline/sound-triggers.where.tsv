@@ -47,37 +47,37 @@ trigger		lastGone.form	rules:enemyKilled	form
 trigger		weaponLaidDown	rules	weapon
 trigger		runBegins	rules	
 trigger		runBegins.land	rules	land
-trigger		weaponFired	contract3	weapon|beat
-trigger		statusLaid	contract3	status
-trigger		attackBeat	contract3	body|attack|beat
-trigger		riderMoved	contract3	moving or stopped
-trigger		riderMoved.mount	contract3	mount
-trigger		riderTurned	contract3	
-trigger		riderBumped	contract3	small, heavy or boss
-trigger		riderBumped.land	contract3	land
-trigger		enemyBeat	contract3	body|beat
-trigger		hazardEnded	contract3	
-trigger		propBroken	contract3	
-trigger		itemDropped	contract3	kind
-trigger		freezeEnded	contract3	
-trigger		auraEnded	contract3	
-trigger		pickupCollected.size	contract3	size
-trigger		eliteArrived.veteran	contract3	
-trigger		bossWarning.dread	contract3	
-trigger		bossBeat	contract3	body|moment
+trigger		weaponFired	rules:weaponFired	weapon|beat (a mutation line: the id of its stage)
+trigger		statusLaid	rules:statusLaid	status
+trigger		attackBeat	rules:attackBeat	body|attack|beat
+trigger		riderMoved	rules:riderMoved	moving or stopped
+trigger		riderMoved.mount	rules:riderMoved	mount
+trigger		riderTurned	rules:riderTurned	
+trigger		riderBumped	rules:riderBumped	small, heavy or boss
+trigger		riderBumped.land	rules:riderBumped	land
+trigger		enemyBeat	rules:enemyBeat	body|beat
+trigger		hazardEnded	rules:hazardEnded	body
+trigger		propBroken	rules:propBroken	
+trigger		itemDropped	rules:itemDropped	kind
+trigger		freezeEnded	rules:freezeEnded	
+trigger		auraEnded	rules:auraEnded	
+trigger		pickupCollected.size	rules:pickupCollected	large
+trigger		eliteArrived.veteran	rules:eliteArrived	
+trigger		bossWarning.dread	rules:bossWarning	
+trigger		bossBeat	rules:bossBeat	body|moment
 trigger		runnerBeat	contract3	beat
 trigger		runnerEscaped	contract3	card
 trigger		lordWarning	contract3	card
 trigger		lordRingLocked	contract3	card
-trigger		lordPhase	contract3	card|phase
-trigger		lordKilled	contract3	card
+trigger		lordPhase	rules:lordPhase	card|phase
+trigger		lordKilled	rules:lordKilled	card
 trigger		bossBeatEnded	contract3	body|moment
-trigger		weaponFired.last	contract3	weapon
-trigger		ringFell	contract3	
-trigger		bossEscaped	contract3	card
-trigger		bossWarning.lord	contract3	card
-trigger		ringLocked.lord	contract3	card
-trigger		hazardEnded.owner	contract3	body|attack
+trigger		weaponFired.last	rules:weaponFired	weapon
+trigger		ringFell	rules:ringFell	
+trigger		bossEscaped	rules:bossEscaped	card
+trigger		bossWarning.lord	rules:bossWarning	card
+trigger		ringLocked.lord	rules:ringLocked	card
+trigger		hazardEnded.owner	rules:hazardEnded	body|attack
 trigger		app.pause	app	
 trigger		app.resume	app	
 trigger		app.panelOpens	app	
@@ -124,7 +124,6 @@ hand	W070	Holy hit: Smite on an elite, giant, boss or lord	enemyHit.smite
 hand	E027	The horde on the move, heard as one mass	enemySpawned.form	regular
 hand	E031	A burrower digs under	enemyBeat	*|dig
 hand	E034	A plunderer gets away	enemyBeat	*|escape
-hand	E066	A shot stops on the ground or a wall	hazardEnded	
 hand	L003	elite arrival: gold edge arrow and 0.40 s entry clip	eliteArrived	*
 hand	L003	elite arrival: gold edge arrow and 0.40 s entry clip	eliteReturned	*
 hand	L004	elite withdraws on a boss warning: gold departure cue	eliteWithdrawn	

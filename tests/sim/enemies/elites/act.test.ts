@@ -5,7 +5,7 @@
 import { describe, expect, it } from 'vitest';
 import type { EnemyAct } from '../../../../src/sim/contract/index';
 import type { CardKeys } from '../../../../src/sim/enemies/frame';
-import { eliteCards, eliteHas, eliteNumber, elites } from '../../../../src/sim/enemies/elites/index';
+import { eliteCards, eliteHas, eliteNumber } from '../../../../src/sim/enemies/elites/index';
 import { hazardsOf, makeBed } from '../driver';
 import { half, idByName, makeEliteBed, runOut, start, walkerOf } from './bed';
 import type { EliteBed } from './bed';
@@ -71,7 +71,7 @@ describe('Enemy.act of a named elite (CONTRACT 3, E15)', () => {
     bed.rider(half(eliteNumber(heading, 'reach_L')), 0);
     start(bed, heading);
     expect(bed.e.act?.state).toBe('tell');
-    elites.leave(bed.state, bed.ctx, bed.e);
+    bed.leave();
     expect(bed.e.act).toBeUndefined();
   });
 });

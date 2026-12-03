@@ -33,7 +33,7 @@ import { beats, beatsOwn } from './beat';
 import type { BeatSeams, BeatsOwn, Ground } from './beat';
 import { rad } from './kit';
 import { atan2 } from '../../core/math';
-import { angleTo, chord, dist, held, holdInRing, layOwn, leadingBand, ownOf, setOpen, spend, stepBody, stepToward, strongerForm, tellSeconds, unitOf, stamped } from './role';
+import { angleTo, chord, dist, held, holdInRing, layOwn, leadingBand, ownOf, ownShape, setOpen, spend, stepBody, stepToward, strongerForm, tellSeconds, unitOf, stamped } from './role';
 import { seamsOf } from './role';
 import type { Frame, LoopOwn, Role, RoleKit, Signature } from './role';
 
@@ -1061,7 +1061,9 @@ export function skylord(frame: Frame, signs: readonly Signature<SkylordSeams>[] 
           const second = state.hazards.find((h) => h.id === own.preview);
           const tellS = tellSeconds(ctx.data, own, kit.cross.tellS);
           own.preview = -1;
-          if (second && frame.wayOut(state, ctx, fight, state.rider.pos, tellS, [second.shape])) {
+          // The lane is the Skylord's own, laid as a capsule: a box is no lane of its (contract 3B, role.ts).
+          const lane = second ? ownShape(second.shape) : null;
+          if (second && lane && frame.wayOut(state, ctx, fight, state.rider.pos, tellS, [lane])) {
             second.own['mark_state'] = 'tell';
             if (second.mark) delete second.mark.preview;
             own.hazard = second.id;

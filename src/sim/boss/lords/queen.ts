@@ -14,16 +14,15 @@
 // No number of the game is typed here: every time, reach, width and angle is the card's own measure in the
 // data, read by its name there or by its place in the plan's words (THE SEAM OF THE DATA).
 import { cos } from '../../../core/math';
-import { attackCard } from '../../../data/index';
+import { attackCard, proseNumber } from '../../../data/index';
 import type { BossFigure, Ctx, Shape, Vec } from '../../contract/index';
-import { bodyIdOf } from '../kit';
 import { callCard, classOf, nameOf } from './cards';
 import { followedBy, frontFoot, heldMarks, hold, holdInRing, laid, lay, sinkProps, spend, wayOut } from './frame';
-import type { CardCtx, Lord, LordCard, LordHelpers } from './frame';
+import type { CardCtx, Lord, LordCard } from './frame';
 import type { LordProp } from './seam';
 import { TURN, along, bearing, dist, fan, gateAngle, head, lane, rad, toWall } from './geometry';
-import { QUARTER, base, say, tellSeconds } from './late';
-import { PLACE, countWord, measure, named, words } from './numbers';
+import { QUARTER, base, curveOf, say, tellSeconds } from './late';
+import { PLACE, countWord, lordHelpers, measure, named, words } from './numbers';
 import type { LordKit, LordSection } from './numbers';
 
 export const QUEEN_LAND = 7;
@@ -45,17 +44,14 @@ function legalFloor(c: CardCtx, at: Vec): boolean {
 }
 /** A copy among the bag's props carries its number among the fight's figures (contract 3, B14: "the ids are the fight's own, from 1"). */
 type Copy = LordProp & { id: number };
-/**
- * The fight's last figure number, kept in the lord's bag beside the frame's own fields: the bag's `mem` is
- * the card's and is emptied at every tell, and a number must not come twice in a fight.
- */
-type Counted = { figureSeq?: number };
+/** The name, in the bag's lasting memory (frame.ts, `LordOwn.keep`), of the fight's last figure number: a number must not come twice in a fight. */
+const FIGURE_SEQ = 'figureSeq';
 function copyAt(c: CardCtx, code: string, at: Vec, until: number): boolean {
   if (!legalFloor(c, at)) return false;
   const shape: Shape = { kind: 'circle', x: at.x, y: at.y, r: c.body.radius };
-  const bag = c.own as typeof c.own & Counted;
-  const id = (bag.figureSeq ?? 0) + 1;
-  bag.figureSeq = id;
+  const last = c.own.keep?.[FIGURE_SEQ];
+  const id = (typeof last === 'number' ? last : 0) + 1;
+  c.own.keep = { ...c.own.keep, [FIGURE_SEQ]: id };
   const copy: Copy = { card: code, kind: COPY, shape, from: c.state.clock.tick, until, solid: false, id };
   c.own.props.push(copy);
   return true;
@@ -73,7 +69,9 @@ const FOLD = 'figuresFold';
 const VANISH = 'figureVanishes';
 /**
  * The copies standing now, written for the scene as the contract's figures (contract 3, B14). The bag's
- * props stay what the cards move; this is their picture, written wherever a copy of hers comes, goes or moves.
+ * props stay what the cards move; this is their picture, written where the frame writes what the fight
+ * says of itself (frame.ts, the lord's `shown`: the end of each of the frame's steps), so it is true on
+ * every tick, the tick of a gate, a Rise again and her death among them.
  * PICK (B14 gives a figure a `facing` and no line says which way a copy looks): the way she looks herself.
  */
 function showFigures(c: CardCtx): void {
@@ -86,18 +84,18 @@ function showFigures(c: CardCtx): void {
 }
 /**
  * The tell of a card with copies stands (frame.ts, the card's `told`: the way-out check let it through): its
- * copies are shown and said. A placement the frame gave to the fallback is never shown, said or folded.
+ * copies are said, and carry the word of their end from here. A placement the frame gave to the fallback is
+ * never said or folded, and is gone before it is shown.
  */
 function copiesTold(c: CardCtx): void {
   const mine = c.own.props.filter((p) => p.kind === COPY && p.card === c.own.card);
   if (mine.length === 0) return;
   for (const p of mine) p.sinks = FOLD;
   say(c, APPEAR);
-  showFigures(c);
 }
-/** The copies for which `goes` says so are taken off, with the word each carries, and the picture follows. */
+/** The copies for which `goes` says so are taken off, with the word each carries. */
 function foldCopies(c: CardCtx, goes: (p: LordProp) => boolean): void {
-  if (sinkProps(c, (p) => p.kind === COPY && goes(p)) > 0) showFigures(c);
+  sinkProps(c, (p) => p.kind === COPY && goes(p));
 }
 /** The copies of a card fold. */
 function fold(c: CardCtx, code: string): void {
@@ -379,10 +377,16 @@ function silverFootfall(code: string, heading: string): LordCard {
   // DV16): the tell holds the card's own count of keys or the count its length asks, whichever is more; the
   // last key stands at its named share of the tell and the others evenly before it, the first at the tell's
   // start. LORD 7 rev 1 said "no line names a key's time"; that was wrong, these lines do.
-  // STAND-IN, one thing the rules cannot read by name on this main: the curve between keys (l.49; the data
-  // names it from DV17 on, row R23). Until it lands the curve is the plain cubic that starts and ends at rest
-  // (arithmetic alone, no number of the game).
-  const ease = (s: number): number => s * s * (3 - 2 * s);
+  // The curve is the plan's own between keys (ENEMIES-animation.md l.49, "Between keys each moving layer
+  // travels with `ease-in-out`"), its two handles by name from the data's view of the plan's words (DV17,
+  // row R23). Her step ends on the fourth key of five, not on the last, so it is not l.49's other curve
+  // ("the travel into the last key").
+  const ease = curveOf(
+    proseNumber('tell_key_curve_x1'),
+    proseNumber('tell_key_curve_y1'),
+    proseNumber('tell_key_curve_x2'),
+    proseNumber('tell_key_curve_y2'),
+  );
   /** The share of the tell at which a key of the wind-up stands, the keys counted from one. */
   const keyAt = (c: CardCtx, key: number, tellS: number): number => {
     const number = c.ctx.data.number;
@@ -455,7 +459,6 @@ function silverFootfall(code: string, heading: string): LordCard {
         const prop = c.own.props.find((q) => q.card === code && q.kind === COPY && (q as Copy).id === id);
         if (prop) prop.shape = { kind: 'circle', x: p.x, y: p.y, r: c.body.radius };
       });
-      showFigures(c);
     },
     strike(c, t, of) {
       for (const h of laid(c)) {
@@ -576,39 +579,14 @@ function lastCourt(code: string, heading: string): LordCard {
   };
 }
 
-/** "Two base Gloam Hounds at most. G4 calls them once. Post-call rest: 1.55 s" (l.558). */
-function queenHelpers(ctx: Ctx, section: LordSection): LordHelpers {
-  const line = words(section.heading, 'Helpers');
-  const found = /^(\w+) base (.+?) at most\./.exec(line);
-  if (!found) throw new Error(`${section.name}'s Helpers line names no base regular and no count at most`);
-  // The line names the pack ("Gloam Hounds"); the catalogue names one of it: the land's base regular is the
-  // one whose shown name the pack's is the plural of.
-  const pack = found[2]!;
-  const stem = (s: string): string => s.replace(/s$/, '');
-  let name: string | null = null;
-  for (const group of Object.values(ctx.data.tables.catalogue)) {
-    for (const id of group.order) {
-      const shown = group.items[id]!['Shown name']?.raw;
-      if (name !== null || !shown || stem(shown) !== stem(pack)) continue;
-      try {
-        bodyIdOf(ctx.data, section.land, shown);
-        name = shown;
-      } catch {
-        // Not a body of this land.
-      }
-    }
-  }
-  if (name === null) throw new Error(`${section.name}'s helpers, "${pack}", are no body of land ${section.land} in the catalogue`);
-  // "Post-call rest: 1.55 s": the line's first time.
-  return { name, cap: countWord(found[1]!.toLowerCase()), postCallRestS: measure(section.heading, 'Helpers', 's', PLACE.FIRST) };
-}
-
 export function queen(ctx: Ctx, section: LordSection, _kit: LordKit): Lord {
   const h = section.cardHeading;
   const g4 = h['G4']!;
   return {
     section,
-    helpers: queenHelpers(ctx, section),
+    // "Two base Gloam Hounds at most. G4 calls them once. Post-call rest" (l.558), from the data's view of her
+    // fight (numbers.ts, lordHelpers: the body by its id, the most alive at once, the rest after a call).
+    helpers: lordHelpers(ctx.data, section.land),
     cards: {
       G1: thornCourtesy('G1', h['G1']!),
       G2: mirrorCourt('G2', h['G2']!),
@@ -641,9 +619,8 @@ export function queen(ctx: Ctx, section: LordSection, _kit: LordKit): Lord {
         for (const p of c.own.props) if (p.kind === COPY && p.card === 'G6' && p.sinks !== undefined) p.sinks = VANISH;
         fold(c, 'G6');
       }
-      // The picture of the copies as they stand at this tick's start: a gate, a Rise again or her death took
-      // them off the bag in the frame's own step (frame.ts, cancel), which said their fold.
-      showFigures(c);
     },
+    // The picture of her copies, on every tick and at each hit and rest (contract 3, B14).
+    shown: showFigures,
   };
 }
