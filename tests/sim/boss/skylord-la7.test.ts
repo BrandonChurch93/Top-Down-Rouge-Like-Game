@@ -8,7 +8,7 @@
 //
 // Every number of this signature has its name in the data: no stand-in is used.
 import { describe, expect, it } from 'vitest';
-import { kitCardNumber } from '../../../src/data/index';
+import { SOUND_KEY_JOIN, kitCardNumber, soundEnds } from '../../../src/data/index';
 import { skylord, skylordOwn } from '../../../src/sim/boss/skylord';
 import type { SkylordKit } from '../../../src/sim/boss/skylord';
 import { LOST_IN_THE_DUST_KEY, dustOwn, lostInTheDust } from '../../../src/sim/boss/skylord-la7';
@@ -474,5 +474,89 @@ describe('Lost in the Dust, its sounds (game-plan/sound/cues.tsv, B316 and B317)
     searched(f);
     tick(f);
     expect(saidAt(f, 'B317')).toHaveLength(2);
+  });
+});
+
+describe('Lost in the Dust, the hush of the hanging dust (game-plan/sound/cues.tsv, B314, a loop, and its end)', () => {
+  /** The moment that ends the hush, as the data's sound ends name it. */
+  const GONE = 'cloudGone';
+
+  it('the data starts B314 by a moment of the Deathshead Moth and ends it by another, of the Moth and of its stronger form', () => {
+    for (const strong of [false, true]) {
+      const f = moth(strong);
+      expect(cueAsks(f, 'B314', 'bossBeat', 'B314')).toBe(true);
+      const ends = (soundEnds.ends as Record<string, { key: string; trigger: string }[]>)['B314'] ?? [];
+      expect(ends.some((l) => l.trigger === 'bossBeat' && l.key === [f.body.body, GONE].join(SOUND_KEY_JOIN))).toBe(true);
+    }
+  });
+
+  it('B314 is said on the tick a Dust Ball bursts with no cloud hanging, and its end on the tick that cloud\'s life has run, once each; nothing between', () => {
+    const f = moth();
+    untilPhase(f, 'tell', 'drop');
+    expect(saidAt(f, 'B314')).toEqual([]);
+    const cloud = burst(f);
+    const hung = f.state.clock.tick;
+    expect(saidAt(f, 'B314')).toEqual([hung]);
+    rideTo(f, outOf(f, cloud));
+    until(f, () => {
+      if (dust(f).clouds.length > 0) expect(saidAt(f, GONE)).toEqual([]);
+      return dust(f).clouds.length === 0;
+    }, 'the cloud drifts away');
+    expect(f.state.clock.tick).toBe(cloud.until);
+    expect(saidAt(f, GONE)).toEqual([cloud.until]);
+    expect(saidAt(f, 'B314')).toEqual([hung]);
+    tick(f);
+    expect(saidAt(f, GONE)).toEqual([cloud.until]);
+  });
+
+  it('by the fan: the cloud the Moth is lost at hangs past its life and the hush with it; its end is said on the tick of the fan (B317), beside it', () => {
+    const f = moth();
+    const cloud = burst(f);
+    swoopDue(f, { x: cloud.x, y: cloud.y });
+    until(f, () => own(f).phase !== 'beat', 'the search is over');
+    expect(f.state.clock.tick).toBeGreaterThan(cloud.until);
+    expect(saidAt(f, GONE)).toEqual([]);
+    tick(f);
+    expect(dust(f).clouds).toEqual([]);
+    expect(saidAt(f, GONE)).toEqual([f.state.clock.tick]);
+    expect(saidAt(f, 'B317')).toEqual([f.state.clock.tick]);
+    expect(saidAt(f, 'B314')).toHaveLength(1);
+  });
+
+  it('one hush for all the clouds that hang: a second cloud while one hangs starts no second, and the end is said when the last is gone, not the first', () => {
+    const f = moth();
+    const cloud = burst(f);
+    rideTo(f, outOf(f, cloud));
+    tick(f);
+    // A second Dust Ball bursts beside the first (a stage of the test: the signature's own seam, asked as the role asks it).
+    const second = { id: cloud.id + 1, x: cloud.x, y: cloud.y, r: cloud.r, until: f.state.clock.tick };
+    S.landed!(f.state, f.ctx, f.fight, f.body, second);
+    expect(dust(f).clouds).toHaveLength(2);
+    const later = dust(f).clouds[1]!.until;
+    expect(later).toBeGreaterThan(cloud.until);
+    expect(saidAt(f, 'B314')).toHaveLength(1);
+    until(f, () => dust(f).clouds.length < 2, 'the first cloud drifts away');
+    expect(f.state.clock.tick).toBe(cloud.until);
+    expect(saidAt(f, GONE)).toEqual([]);
+    until(f, () => dust(f).clouds.length === 0, 'the second cloud drifts away');
+    expect(saidAt(f, GONE)).toEqual([later]);
+    expect(saidAt(f, 'B314')).toHaveLength(1);
+  });
+
+  it('the next loop\'s cloud starts the hush again and ends it again; the role with no signature says neither', () => {
+    const f = moth();
+    const cloud = burst(f);
+    rideTo(f, outOf(f, cloud));
+    until(f, () => own(f).loop === 1 && own(f).phase === 'flight', 'the next loop\'s Dust Ball');
+    const next = dust(f).clouds[dust(f).clouds.length - 1]!;
+    rideTo(f, outOf(f, next));
+    expect(saidAt(f, 'B314')).toHaveLength(2);
+    expect(saidAt(f, 'B314')[1]).toBe(f.state.clock.tick);
+    until(f, () => dust(f).clouds.length === 0, 'the cloud drifts away');
+    expect(saidAt(f, GONE)).toEqual([cloud.until, next.until]);
+    const p = plain();
+    until(p, () => own(p).loop >= 1, 'a whole loop');
+    expect(saidAt(p, 'B314')).toEqual([]);
+    expect(saidAt(p, GONE)).toEqual([]);
   });
 });
