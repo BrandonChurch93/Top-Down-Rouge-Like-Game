@@ -1499,6 +1499,7 @@ export function hostOf(state: State, ctx: Ctx): Host {
       }
       return child;
     },
+    small: (e: Enemy): boolean => e.owner === 'enemies' && aiOf(e).small === 1,
     hurt(target: Enemy, cls: DamageClass, _by: Enemy | null): boolean {
       // A part is broken by the rider alone (ENEMIES-elites.md l.540, "if the rider destroys the planted
       // Chime-Staff"): another body's blast leaves it.

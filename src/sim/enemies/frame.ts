@@ -182,6 +182,12 @@ export interface Host {
    */
   spawnChild(body: DataId, pos: Vec, parent: Enemy | null, small?: SmallChild): Enemy | null;
   /**
+   * True for a Small Child (ENEMIES-behaviours.md l.343): a body `spawnChild` made with `small`, and no
+   * other; a child born as its roster has it is none, nor is any body the waves or a fight brought.
+   * Optional in the type alone, as `place` is: a bed of one hand may have none.
+   */
+  small?(e: Enemy): boolean;
+  /**
    * A strike of a body lands on another body (a Sapper's blast, "Heavy to rider and enemies"): the class's
    * damage of the level is dealt to `target`; true when it died of it. The module rules what such a death
    * pays; it calls the dead body's hand (`died`, weapon null) as for a kill.
