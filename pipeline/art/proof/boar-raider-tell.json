@@ -1,7 +1,7 @@
 {
   "made": "node src/world/sheets/dev/tell.mjs --look enemy_la1_boar_raider --what \"Boar Raider\"",
-  "tree": "bbb5c2cba4a018802126f8cc668c297c041b71e3",
-  "head": "bbb5c2cba4a018802126f8cc668c297c041b71e3",
+  "tree": "6e04da7184b72484b7df03c76d7ec11c4fdda54a",
+  "head": "6e04da7184b72484b7df03c76d7ec11c4fdda54a",
   "browser": "159.0.8154.6",
   "drawing": "software (SwiftShader)",
   "window": "wide",
@@ -32,7 +32,7 @@
     "pool": 306,
     "dynamicShapes": 0,
     "pictures": 293,
-    "standIns": 16,
+    "standIns": 7,
     "standInIds": [
       "level.enemy",
       "level.enemy.form",
@@ -40,16 +40,7 @@
       "level.elite.going",
       "level.shot",
       "level.weapon.trace",
-      "level.weapon.spark",
-      "level.guard.spark",
-      "level.ring",
-      "level.ground.LA2",
-      "level.ground.LA3",
-      "level.ground.LA4",
-      "level.ground.LA5",
-      "level.ground.LA6",
-      "level.ground.LA7",
-      "level.ground.LA8"
+      "level.ring"
     ]
   },
   "tellClip": "windup",

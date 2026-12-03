@@ -19,7 +19,7 @@
     "pool": 295,
     "dynamicShapes": 1,
     "pictures": 0,
-    "standIns": 32,
+    "standIns": 25,
     "standInIds": [
       "level.ground",
       "level.rider",
@@ -45,14 +45,7 @@
       "level.guard.spark",
       "level.burst",
       "level.ring",
-      "level.number",
-      "level.ground.LA2",
-      "level.ground.LA3",
-      "level.ground.LA4",
-      "level.ground.LA5",
-      "level.ground.LA6",
-      "level.ground.LA7",
-      "level.ground.LA8"
+      "level.number"
     ]
   },
   "held": {
@@ -70,7 +63,7 @@
       "pool": 395,
       "dynamicShapes": 1,
       "pictures": 133,
-      "standIns": 25,
+      "standIns": 16,
       "standInIds": [
         "level.ground",
         "level.enemy",
@@ -87,16 +80,7 @@
         "level.solid.long",
         "level.prop",
         "level.weapon.trace",
-        "level.weapon.spark",
-        "level.guard.spark",
-        "level.ring",
-        "level.ground.LA2",
-        "level.ground.LA3",
-        "level.ground.LA4",
-        "level.ground.LA5",
-        "level.ground.LA6",
-        "level.ground.LA7",
-        "level.ground.LA8"
+        "level.ring"
       ]
     },
     "bodies": {
@@ -131,7 +115,7 @@
       "pool": 395,
       "dynamicShapes": 1,
       "pictures": 359,
-      "standIns": 16,
+      "standIns": 7,
       "standInIds": [
         "level.enemy",
         "level.enemy.form",
@@ -139,16 +123,7 @@
         "level.elite.going",
         "level.shot",
         "level.weapon.trace",
-        "level.weapon.spark",
-        "level.guard.spark",
-        "level.ring",
-        "level.ground.LA2",
-        "level.ground.LA3",
-        "level.ground.LA4",
-        "level.ground.LA5",
-        "level.ground.LA6",
-        "level.ground.LA7",
-        "level.ground.LA8"
+        "level.ring"
       ]
     },
     "bodies": {
