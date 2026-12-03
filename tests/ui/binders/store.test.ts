@@ -232,9 +232,7 @@ describe('the binder of the Store', () => {
 
 /** The controls a composed moment leaves live that the reducer does not take, each with its reason. */
 const DEAD: Readonly<Record<string, string>> = {
-  back: 'the Back arrow is the road\'s own and never reaches a reducer (src/ui/road.ts)',
-  turn_left: 'the arrows that turn the figure: the art carried is one still, so no turn can be shown (NOT DONE of the report)',
-  turn_right: 'as turn_left',
+  back: 'the Back arrow goes to the reducer first (src/ui/road.ts); nothing is open on this screen to close, so the reducer answers null and the road returns to the opener',
 };
 
 describe('the road of the Store', () => {

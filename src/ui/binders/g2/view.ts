@@ -3,4 +3,4 @@
 import type { BindContext } from '../../bind';
 
 /** The road's view of the screen, as the screen's own View; undefined where the road gave none. */
-export const viewIn = <V>(ctx: BindContext): V | undefined => (ctx as { view?: unknown }).view as V | undefined;
+export const viewIn = <V>(ctx: BindContext): V | undefined => ctx.view as V | undefined;

@@ -3,6 +3,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { each, find, kids, named } from '../../../src/ui/bind';
 import { deedTarget, idOn, itemOf, stateOn, tabOn, tilesOf } from '../../../src/ui/binders/store';
 import type { StoreView } from '../../../src/ui/binders/store';
+import { turnStepDeg, turnedOn } from '../../../src/ui/binders/g2/turn';
 import { endCell, isKind, isSingle, rowsOf } from '../../../src/ui/binders/upgrades';
 import type { ForgeView } from '../../../src/ui/binders/upgrades';
 import type { LayoutElement, LayoutFile } from '../../../src/ui/layouts';
@@ -63,6 +64,8 @@ export function storeOn(elements: LayoutElement[]): StoreView {
     revealed: ids.filter((id) => itemOf(id)!.lock.kind === 'reveal'),
     deeds,
     fresh: tiles.filter((t) => kids(t).some((k) => k.text_key === 'menu.main.new')).map((t) => idOn(t)!),
+    // A file that shows the stand-in of a turned figure is one step turned: the composed moment says no more of it.
+    ...(turnedOn(elements) ? { turn: turnStepDeg() } : {}),
   };
 }
 

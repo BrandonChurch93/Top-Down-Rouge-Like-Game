@@ -12,12 +12,15 @@ import type { Step } from '../road';
 import { clearedOf } from './g2/account';
 import type { Kept } from './g2/account';
 import { DEED } from './g2/deeds';
+import { turnView } from './g2/turn';
 import { viewIn } from './g2/view';
 
 export const screens = ['outfitter'] as const;
 
 /** What the Outfitter shows of the account. */
 export interface OutfitView {
+  /** The degrees the figure on the plinth stands turned to the right of its front (./g2/turn); absent: at its front. */
+  turn?: number;
   /** The wallet's gold; null while no wallet is kept (the layouts' mark of no value). */
   gold: number | null;
   /** The tab open, by its id (armour, dyes ...: the end of its text key menu.store.tab_<id>). */
@@ -277,6 +280,7 @@ export function viewOf(account: Kept, was?: OutfitView): OutfitView {
     cleared: clearedOf(account),
     deeds: { ...account.records.achievements },
     worn,
+    ...(was?.turn === undefined ? {} : { turn: was.turn }),
   };
 }
 
@@ -289,6 +293,8 @@ export function press(view: OutfitView, control: string): Step<OutfitView> | nul
     const item = pickedOf(view), kind = kindOf(view.tab);
     return item !== undefined && kind !== undefined && formOf(view) === 'owned' ? { kind: 'deed', view, deed: { type: DEED.equipLook, kind, look: item.id }, then: 'stay' } : null;
   }
+  const turnedTo = turnView(view, control);
+  if (turnedTo !== null) return { kind: 'stay', view: turnedTo };
   const tab = LOOK_TABS.find((t) => tabControl(t) === control);
   if (tab !== undefined) return { kind: 'stay', view: tab === view.tab ? view : { ...view, tab, picked: null } };
   const item = looksOf(view.tab).find((i) => lookControl(i.id) === control);
