@@ -1,5 +1,17 @@
 # giants_painter (Q3B, the big bodies of LA1.1): report, newest on top
 
+## Dec 3, 2026, CAPTAIN, the Rally's strike made right (holds main 4d7e88cd; branch agent/world-giants)
+
+Written at 5:27 AM MT. Ordered by the lead at 5:22 AM MT: one more take of the Rally's strike with changed words, judged beside take 2, the better kept.
+
+- The mistake: take 2 of the Rally's strike was asked with the words of take 1 (rule 5 of the task mail broken; mine).
+- Take 3 (`assets-src/body-la1-ironclad-captain/original/t3_rallystrike.png`, `model: "gpt_image_2_6_flare"`, MEASURED on its `caBX`: `gpt-image-2.6-flare`; EN3 and the EN3-1 cut passed in). What take 2 lacked, named in the words: one falchion through the four keys (take 2's blade grew in the rebound and near twice in the command). The blade's length is asked against his own body, and the command's arm bent.
+- Judged: both takes cut to keys and laid in two rows at the upright phone's size between the Rally's last tell key and first recovery key (`proof/Dusk Knight - Ironclad Captain Rally strike take 2 above take 3 at the upright phone's size - 2542x916.png`). KEPT: take 3. The blade holds one length from the tell through the strike into the recovery. What a fresh eye would still fault in take 3: the slam's blade lies foreshortened and reads short; the sword arm crosses the visor in the rebound; the command is a quieter peak than take 2's.
+- Take 2 stays in `original/`, bytes untouched, NOT in use (`keys.json`, `notInUse`). The four keys `rally-strike-1..4`, their edges, flashes and rims are cut again from take 3; the count of frames (168) and every name is as it was, so no code changed.
+- One row added at the end of table Pictures of `ASSETS.md` (it says which is kept and why). `RECIPE.md`: 15 takes made, Rally strike 3.
+- MEASURED: `npx vitest run tests/world/bodies/big`: 5 files, 76 passed. The whole `npm test` is run on the rev that is mailed, not on this commit.
+- NOT DONE: the level's stills and clip of the Captain show the Heavy Cleave, so none is made again; no still of the Rally's strike in the level exists (R19: the elite's state is not on the scene's item yet).
+
 ## Dec 3, 2026, CAPTAIN (the Ironclad Captain painted and moving in LA1.1; holds main 4d7e88cd; branch agent/world-giants)
 
 Start: 2:32 AM MT. Written at 5:09 AM MT. MEASURED is what I ran or measured on the files; STATED is what a file or a mail says; UNKNOWN is said so.
