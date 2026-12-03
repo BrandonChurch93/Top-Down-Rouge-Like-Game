@@ -196,6 +196,7 @@ describe(`${ID}, ridden from the lord's warning to the run's end on the real loo
   let kept: Ride | null = null;
   const run = (): Ride => (kept ??= ride(SEED));
   // The whole fight is ridden once, by whichever test asks first: that test's time is the ride's.
+  // The test of rule 8's locks rides its own ticks (1.2 s to 1.8 s alone, MEASURED Dec 3, 2026) and takes the same limit.
   const RIDE_MS = 60_000;
 
   it('the warning is the lord\'s, the field is cleared and the ring locks', () => {
@@ -267,7 +268,7 @@ describe(`${ID}, ridden from the lord's warning to the run's end on the real loo
     const sorted = [...counts].sort((x, y) => x - y);
     const median = (sorted[Math.floor((sorted.length - 1) / 2)]! + sorted[Math.floor(sorted.length / 2)]!) / 2;
     console.log(`LORD 009, rule 8, ${ID}, ${counts.length} locks (the field\'s own clearing): props with a part inside the outer edge after the lock 0; props cleared at a lock: median ${median}, most ${sorted[sorted.length - 1]}, sum ${counts.reduce((x, y) => x + y, 0)}; locks that cleared none ${counts.filter((n) => n === 0).length}; props cleared under his body on the walk in ${onWay}, of them whole outside the outer edge of the ring that locked ${outside}`);
-  });
+  }, RIDE_MS);
 
   it('he goes through his phases in order, each begun with its first card', () => {
     const r = run();
