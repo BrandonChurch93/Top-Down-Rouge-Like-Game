@@ -6,9 +6,9 @@ Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/
 
 On T29 LANDED (the lead, 7:30 AM MT). The branch holds main 7fcf9876 (merge 497c6daa; before it 5e88c7a7 by
 7f27c781) and G's ROAD 5 574f60b7 (merge a97cb5e3, which brings G's ROAD 3 with my banner's fade 154711f6 and
-G's line for it). No merge had a conflict. Rev 43c7ea7a. src/data/MANIFEST.json not moved.
+G's line for it). No merge had a conflict. Rev 523cdbcf. src/data/MANIFEST.json not moved.
 
-MEASURED on 43c7ea7a's tree, 7:32 to 7:34 AM MT, the quick list (the lead, 7:30 AM MT): `npx vitest run tests/ui
+MEASURED on 523cdbcf's tree, 7:32 to 7:34 AM MT, the quick list (the lead, 7:30 AM MT): `npx vitest run tests/ui
 tests/app tests/packs tests/engine-math.test.ts tests/no-clock.test.ts`: exit 0; 100 files: 100 passed, 0
 failed; 1,253 tests: 1,252 passed, 0 failed, 1 skipped. `npx tsc --noEmit`: no error. `npm run build`: exit 0;
 dist/ 2,612 files, 68,601,388 bytes; `face-table-*.js` 86,137 bytes; `game-*.js` 1,865,921 bytes. The whole
@@ -27,7 +27,7 @@ tests/app tests/packs: 98 files passed; 1,237 tests: 1,236 passed, 1 skipped.
   mine). `ResumeView.named` is still shown by no moment the reducer names (the `tile_name` file shows the item
   on the cell the lists focused).
 
-### 43c7ea7a: DV18's classes
+### 523cdbcf: DV18's classes
 
 - `src/ui/binders/codex_bestiary.ts`: `classesOf(id)` is the data's `bestiaryClasses(id)` for all 176 bodies
   (my road through the rosters and the lords' words is gone; my PICK of the gait under speed is now the
