@@ -49,7 +49,10 @@ Rides t31 (t30 holds f954bd63).
     `where.moments` to `resumeMoment`, the app shows `panel` and no plate. One line mailed to G.
 - NOT DONE (carry): QUARRELMASTER on the iPad (the manager's); stills of the page kinds not yet reached, the
   lord's page among them (wait for the save wiring); rules 13-18 not rerun on grown pages; the room of a
-  left-out box not closed; Bestiary land filter; the name plate of the run strip's tiles (`resume_strip`).
+  left-out box not closed; Bestiary land filter.
+- CORRECTION (8:03 AM MT): this section and my mail of ddf433b6 first listed "the name plate of the run strip's tiles
+  (`resume_strip`)" as carried. That was wrong: there is no such screen, and the older carried line "the resume
+  strip's name plate following `named`" is this very work, now done.
 
 ## THE LORDS' PHASES NAME THEIR ATTACKS (Dec 3, 2026, 7:48 AM MT)
 
