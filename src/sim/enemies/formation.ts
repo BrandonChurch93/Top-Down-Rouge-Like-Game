@@ -98,13 +98,27 @@ export function parallelLancers(): number {
   return n;
 }
 
+/**
+ * The name's part by a body's id, kept by the data it was read from (as bodies.ts keeps its bodies): the
+ * name's test walks the catalogue and the rosters (rosterBody), and the rule is asked at every aim of a
+ * card on every land. Nothing of a run stands here: the data's own answer, read once.
+ */
+const parts = new WeakMap<Ctx['data'], Map<Enemy['body'], 'file' | 'bolt' | 'ram' | null>>();
+
 /** What a body does in the grid: an Acolyte's file, a Cantor's bolt, a Lancer's ram; null for a body that carries none. */
 export function gridPart(ctx: Ctx, e: Enemy): 'file' | 'bolt' | 'ram' | null {
   if (e.owner !== 'enemies' || (e.form !== 'regular' && e.form !== 'elite')) return null;
-  const name = rosterBody(ctx.data, e.body).name;
-  if (name === FORMATION_CARRIERS.file) return 'file';
-  if (name === FORMATION_CARRIERS.bolt) return 'bolt';
-  return name === FORMATION_CARRIERS.ram ? 'ram' : null;
+  let of = parts.get(ctx.data);
+  if (!of) parts.set(ctx.data, (of = new Map()));
+  let part = of.get(e.body);
+  if (part === undefined) {
+    const name = rosterBody(ctx.data, e.body).name;
+    if (name === FORMATION_CARRIERS.file) part = 'file';
+    else if (name === FORMATION_CARRIERS.bolt) part = 'bolt';
+    else part = name === FORMATION_CARRIERS.ram ? 'ram' : null;
+    of.set(e.body, part);
+  }
+  return part;
 }
 
 /**

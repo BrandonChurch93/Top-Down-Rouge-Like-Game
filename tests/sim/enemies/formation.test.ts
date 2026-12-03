@@ -98,6 +98,25 @@ describe('Geometric Formation: what the rule reads', () => {
     expect(gridPart(bed.ctx, put(bed, ACOLYTE, 0, 0 - midRam()))).toBe('file');
   });
 
+  it('the part kept by a body\'s id is the name\'s own for every owner and form, whichever body is asked first (l.517)', () => {
+    // The name's part is kept by the body's id (formation.ts, `parts`); the owner and the form are tested on
+    // every call, before it: a regular or an elite of the enemies carries the rule and no other body does.
+    const bed = bedAt();
+    const forms: readonly EnemyForm[] = ['regular', 'elite', 'namedElite', 'giant', 'boss', 'helper', 'event', 'child', 'part'];
+    const owners: readonly Enemy['owner'][] = ['boss', 'enemies'];
+    const named: readonly [string, 'file' | 'bolt' | 'ram' | null][] = [[ACOLYTE, 'file'], [CANTOR, 'bolt'], [LANCER, 'ram']];
+    const asks: { e: Enemy; part: 'file' | 'bolt' | 'ram' | null }[] = [];
+    for (const [name, part] of named) {
+      const b = put(bed, name, midRam(), 0);
+      for (const owner of owners) {
+        for (const form of forms) asks.push({ e: { ...b, owner, form }, part: owner === 'enemies' && (form === 'regular' || form === 'elite') ? part : null });
+      }
+    }
+    const other = bed.put(idOf(bed, 'Brigand Crossbowman', 'LA1'), 'regular', { x: 0, y: 0 });
+    for (const owner of owners) for (const form of forms) asks.push({ e: { ...other, owner, form }, part: null });
+    for (const a of [...asks, ...[...asks].reverse()]) expect(gridPart(bed.ctx, a.e), `${a.e.body} ${a.e.owner} ${a.e.form}`).toBe(a.part);
+  });
+
   it('gives a body of another land its own aim back, and notes nothing on it (l.517)', () => {
     const bed = bedAt();
     const rider = bed.state.rider.pos;
