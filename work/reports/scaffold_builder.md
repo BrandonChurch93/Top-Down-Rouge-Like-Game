@@ -1,5 +1,44 @@
 # Reports of /root/scaffold_builder (newest on top)
 
+## SAVES 8 on main 7fcf9876 (T29): merged, and what K1's lost-context check shows there, Dec 3, 2026
+
+Written Dec 3, 2026, 7:37 AM MT. `agent/signs-b` = `agent/saves`: SAVES 8 3b377183 merged with main
+7fcf9876 (merge 3a1a9740, no conflict). No file of mine changed but this report.
+
+### 1. MEASURED on the merged tree
+
+- `npx tsc --noEmit` 0. `npx vitest run tests/sim/boss/ tests/core/ tests/capture/ tests/app/save/ tests/tools/
+  tests/no-clock.test.ts tests/engine-math.test.ts tests/sim/rider/rise.test.ts`: 135 files, 2399 passed, 11
+  skipped, 18 todo, 0 failed. `npm run build` 0. `npm run mathcheck` 0, the same bits.
+- `node tests/core/context-page-check.mjs` 15 lines ALL PASS; `node tests/app/save/page-check.mjs` 20 lines
+  ALL PASS; `node tests/app/save/hidden-page-check.mjs` 11 lines ALL PASS. Logs kept whole.
+- NOT RUN: the whole `npm test`.
+
+### 2. K1's `node tests/doorways/lost-context-check.mjs` (the gate's command of M12.7, tools/store-seams.tsv row 7)
+
+It passed on 393ea730 (main b636686e). The painted pictures ship since T29. MEASURED now, each tree built
+fresh, Chromium 159.0.8154.6:
+
+| tree | runs | "wide: the picture after the return is the twin's, byte for byte" | "played: the run goes on after the return" | last line |
+|---|---|---|---|---|
+| main 7fcf9876 alone (scratch tree, detached) | 3 | FAIL 3 of 3 (sha256 afdaab676cc6, the twin 19ce48aa93de) | FAIL 3 of 3 (screen `level_up`) | `lost-context: FAIL` |
+| 3a1a9740 = main 7fcf9876 + SAVES 8 (holds CORE 1) | 3 | PASS 3 of 3 (19ce48aa93de and 19ce48aa93de) | FAIL 3 of 3 (screen `level_up`) | `lost-context: FAIL` |
+
+- The first line: on main alone the game's picture after a lost context is not the picture of a run that
+  never lost it. With CORE 1's mend (`renderer.resetState()` at the return, `src/core/renderer.ts`) it is,
+  byte for byte. MEASURED: the mend is the only difference of `src/` between the two trees that the game
+  loads (`git diff --name-only origin/main`: src/core/context.ts, src/core/renderer.ts,
+  src/capture/frame-interface.ts and the save's files). STATED, not traced again on the game: that the
+  cause is the one of CORE 1's section 2 (pixi.js 8.23.0 leaves texture units 16 and over unbound after a
+  return), now met by the game because its batches hold more than sixteen pictures.
+- The second line fails on both trees and is not cured by me. Its condition (the check's l.186) asks,
+  beside a changed hash and more pictures drawn, that the screen after the return be the screen before
+  it (`p2.screen === p1.screen`); the played run now reaches a level-up in that stretch and stands on
+  `level_up`. The hash moved and no fault was thrown in every run. Whether the line should ride past a
+  hand or the run should be shorter is K1's pick: his file, not edited by me. Mailed to K1.
+- So the gate's M12.7 command is red on main today, and stays red on t30 with one cause less, until
+  K1's line is mended.
+
 ## SAVES 8: O161 done: `visibilitychange` in a real browser, the page hidden in a run, ended and opened again, Dec 3, 2026
 
 Written Dec 3, 2026, 6:34 AM MT. Rule: `game-plan/STORES.md` l.177 (M12.12): "When the page is hidden the
