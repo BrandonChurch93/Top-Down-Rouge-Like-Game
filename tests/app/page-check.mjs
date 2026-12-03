@@ -1,4 +1,4 @@
-// node tests/app/page-check.mjs [stills] [bound] [only=<screen or screen/moment> | only=live | only=devices | only=locks | only=save | only=fresh | only=bar]
+// node tests/app/page-check.mjs [stills] [bound] [only=<screen or screen/moment> | only=live | only=devices | only=locks | only=save | only=fresh | only=bar | only=menus]
 // The app's own headless check: the built page, with the game in the driven drive, opens at the three windows
 // (and the sideways phone), shows every screen moment it has a layout for, and reaches a hand from the Title by
 // the screens. With `stills` it keeps a still of every screen at every window under out/work/screens/.
@@ -32,7 +32,7 @@ async function still(page, name) {
 }
 
 try {
-  for (const [name, size] of only === 'devices' || only === 'locks' || only === 'save' || only === 'fresh' || only === 'bar' ? [] : windows) {
+  for (const [name, size] of only === 'devices' || only === 'locks' || only === 'save' || only === 'fresh' || only === 'bar' || only === 'menus' ? [] : windows) {
     const context = await browser.newContext({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1 });
     const page = await context.newPage();
     const faults = [];
@@ -697,6 +697,63 @@ try {
       say(t4 !== null && t5 !== null && t4.y0 === t0.y0 && t5.y0 > t4.y0 && t5.y0 - t4.y0 < by, `bar: a finger on the bar dragged ${by} px up drags the list (the thumb goes down, by less): from y ${t4?.y0} to ${t5?.y0}`);
     }
     say(faults.length === 0, `bar: page faults: ${faults.length}${faults.length ? ` ${faults.join(' | ').slice(0, 300)}` : ''}`);
+    await context.close();
+  }
+
+  // After a ride no menu is laid until the menus' pictures have come (the lead's ruling of Dec 3, 2026, 3:30 PM
+  // MT, O732; src/app/game.ts, refresh; src/app/world.ts, holding): the live page by its own clock, the kit's
+  // files held back on the way from the site. The picture of the screen before stays and nothing can be pressed.
+  if (only === null || only === 'menus') {
+    const name = windows[0][0];
+    const context = await browser.newContext({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1 });
+    const page = await context.newPage();
+    const faults = [];
+    page.on('pageerror', (e) => faults.push(String(e.message)));
+    let asked = 0;
+    let shut = false;
+    const waiting = [];
+    await page.route('**/assets/ui/kit/**', (route) => { asked += 1; if (shut) waiting.push(route); else void route.continue(); });
+    const run = (fn, arg) => page.evaluate(fn, arg).catch((e) => ({ fault: String(e.message ?? e).slice(0, 300) }));
+    const until = (fn, ms) => page.waitForFunction(fn, null, { timeout: ms }).then(() => true, () => false);
+    /** What the page says of itself on each of some painted frames. */
+    const frames = (count) => run(async (count) => {
+      const g = window.game;
+      const seen = [];
+      for (let n = 0; n < count; n++) {
+        await new Promise((next) => requestAnimationFrame(next));
+        seen.push({ controls: g.controls().length, holding: g.world().holding, laid: g.laid(), screen: g.screen().id });
+      }
+      return seen;
+    }, count);
+    await page.goto(`${site.url}?mode=live&window=${name}`);
+    await run(async () => { await window.showcase.ready; window.game.pressControl('menu.title.ride'); });
+    const riding = await until(() => window.game.screen().id === 'hud' && window.game.state() !== null && window.game.state().clock.tick > 0, 60000);
+    const inRide = await run(() => ({ held: window.game.world().held, holding: window.game.world().holding }));
+    await run(() => { const s = window.game.state(); s.rider.reviveLeft = 0; s.rider.hp = 0; });
+    const fell = await until(() => window.game.screen().id === 'defeat' && window.game.laid() !== null && window.game.laid().startsWith('defeat/'), 60000);
+    say(riding && fell && inRide.held === 'run' && inRide.holding === false, `menus: a live ride falls to Defeat; in the ride the kit holds the word run and nothing is waited for: ${JSON.stringify({ riding, fell, inRide })}`);
+    const askedBefore = asked;
+    shut = true;
+    await run(() => { window.game.pressControl('run.result.main_menu'); });
+    const SAMPLED = 30;
+    const held = await frames(SAMPLED);
+    // A key and a click while the wait stands: neither is a press on a menu that is not laid.
+    await page.keyboard.press('Enter');
+    await page.mouse.click(640, 360);
+    const after = await frames(2);
+    const all = Array.isArray(held) && Array.isArray(after) ? [...held, ...after] : [];
+    const waited = all.filter((f) => f.holding);
+    const fetched = waiting.length;
+    say(all.length === SAMPLED + 2 && all.every((f) => f.screen === 'main_menu') && waited.every((f) => f.laid.startsWith('defeat/') && f.controls === 0) && all.filter((f) => !f.holding).every((f) => f.laid.startsWith('main_menu/'))
+      && (fetched === 0 || waited.length === all.length),
+      `menus: Defeat left for Main with the kit's files held back (${fetched} asked of the site and held; ${askedBefore} asked before): on ${waited.length} of ${all.length} painted frames the page says holding, the canvas keeps ${JSON.stringify([...new Set(waited.map((f) => f.laid))])} and no control can be pressed; a key and a click change nothing: ${JSON.stringify(all[all.length - 1] ?? held)}`);
+    shut = false;
+    for (const route of waiting) void route.continue();
+    const came = await until(() => window.game.world().holding === false && window.game.laid() !== null && window.game.laid().startsWith('main_menu/'), 60000);
+    const settled = await frames(2);
+    say(came && Array.isArray(settled) && settled.every((f) => !f.holding && f.laid.startsWith('main_menu/') && f.controls > 0 && f.screen === 'main_menu'),
+      `menus: the files let through, the wait ends and Main is laid with its controls: ${JSON.stringify(Array.isArray(settled) ? settled[settled.length - 1] : settled)}`);
+    say(faults.length === 0, `menus: page faults: ${faults.length}${faults.length ? ` ${faults.join(' | ').slice(0, 300)}` : ''}`);
     await context.close();
   }
 } finally {

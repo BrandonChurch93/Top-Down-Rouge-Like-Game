@@ -58,6 +58,12 @@ export interface AppGame extends Game {
   openLive(id: string, moment?: string): void;
   /** What the door to the painted world did (src/app/world.ts): the level entered, whether its pictures stand, the quality told, the faults. */
   world(): WorldReport;
+  /**
+   * The screen moment whose composition stands on the canvas, as "id/moment"; null before the first. It is the
+   * screen before while the screen that stands waits to be laid: for its layout, or, after a ride, for the menus'
+   * pictures (`world().holding`).
+   */
+  laid(): string | null;
   /** The choices of the option Graphics quality, as the plan's settings table names them; and the option set (the scene is told at the next drawing). */
   graphicsQualities(): string[];
   setGraphicsQuality(word: string): void;
@@ -210,6 +216,19 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
 
   /** Compose the screen that stands, when its layout is loaded; ask for the layout when it is not. */
   function refresh(): void {
+    // The ride was left: the kit is told the menus' time before any menu is composed, and until its pictures
+    // have come no menu is laid (the lead's ruling of Dec 3, 2026, 3:30 PM MT, O732: a menu's first frame holds
+    // none of the kit's stand-ins; "the menu's first frame waits with the loading look"). The page says it by
+    // `window.game.world().holding`.
+    // PICK (the plan draws no loading look: kit/03-METHOD.md l.184 has only "never stall the frame while
+    // secondary assets load", kit/02-SUBJECT.md l.98 a control's "loading" state): the look is the one this page
+    // has for a screen whose layout has not come, below: the picture of the screen before stays, and nothing of
+    // it can be pressed. No new form is drawn.
+    if (core.state() === null) {
+      const coming = world.holds(kit, 'menus');
+      if (coming !== null) { pending.add(coming); void coming.finally(() => pending.delete(coming)); }
+      if (world.holding()) { stale = true; return; }
+    }
     const screen = core.screen();
     const lay = core.layout();
     const pct = core.store.textSizePct();
@@ -315,7 +334,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
     refresh();
     const state = core.state();
     // The run was left: its land's pictures are freed.
-    if (state === null) { world.end(); world.holds(kit, 'menus'); }
+    if (state === null) world.end();
     tellQuality();
     tellFlashing();
     const shown = state !== null && !world.entering();
@@ -566,6 +585,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
     seedNextRun(seed) { core.seedNextRun(seed); },
     playback(on) { core.setPlayback(on); },
     world: () => world.report(),
+    laid: () => (composed === null ? null : scrollOf),
     moments: () => layoutMoments(core.layout().family),
     handLimitSteps: () => 2 * Math.ceil((S_PER_MIN + core.data.number('card_input_delay_s')) * core.data.stepHz),
     pressControl(id) { refresh(); return core.act(id) !== 'none'; },
