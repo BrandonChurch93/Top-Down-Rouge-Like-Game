@@ -328,14 +328,14 @@ export interface HitResult {
   /** The health taken, as the enemies module gave it. */
   dealt: number;
   killed: boolean;
-  /** The status basis: the local hit after rider and rank bonuses, before crit and target effects (BLD l.57). */
+  /** The status basis: the local hit after rider and rank bonuses, before crit and target effects (BLD l.81). */
   basis: number;
   /** The amount sent, after crit and target effects (a lone return reads it). */
   amount: number;
   crit: boolean;
 }
 
-/** The forms Smite acts on (BALANCE-build.md l.63 and its recipient table). */
+/** The forms Smite acts on (BALANCE-build.md l.89 and its recipient table, l.98 to l.106). */
 export function isBig(e: Enemy): boolean {
   return e.form === 'elite' || e.form === 'namedElite' || e.form === 'giant' || e.form === 'boss';
 }
@@ -430,13 +430,17 @@ export function send(f: Fire, e: Enemy, amount: number): HitResult {
 }
 
 // ---------------------------------------------------------------------------------------------------
-// Statuses (BALANCE-build.md l.53 to l.77). They live in enemy.status, the weapons' own bag of a body.
+// Statuses (BALANCE-build.md l.77 to l.115). They live in enemy.status, the weapons' own bag of a body.
 
 interface Dot { until: Tick; next: Tick; basis: number; weapon: DataId; born: Tick }
+/** One Burn laid on a body: its own strength (the basis) and its own timer. */
+interface BurnShot { until: Tick; basis: number; weapon: DataId; born: Tick }
+/** The Burn of a body: the one tick cadence, and every unexpired Burn in the order they would pay. */
+interface Burn { next: Tick; shots: BurnShot[] }
 interface Mark { until: Tick; bonus: number; weapon: DataId }
 interface StatusBag {
   bleed?: Dot[];
-  burn?: Dot;
+  burn?: Burn;
   chill?: Tick[];
   /** The strength of each Chill stack beside it, as a share of a whole stack; absent while every stack is whole. */
   chillShare?: number[];
@@ -483,19 +487,44 @@ export function addBleed(f: Fire, e: Enemy, basis: number, seconds: number, stac
   }
 }
 
+const MUTATION = 'mutation_';
+/** The data id a mutation line's hits, marks and ledgers go by (mutation.ts gives it out). */
+export const mutationId = (line: string): DataId => `${MUTATION}${line}`;
+
+/** True when Burn `a` pays before Burn `b`: the stronger; at equal strength a weapon's before a mutation's, then the older. */
+function burnBefore(a: BurnShot, b: BurnShot): boolean {
+  if (a.basis !== b.basis) return a.basis > b.basis;
+  const am = a.weapon.startsWith(MUTATION);
+  const bm = b.weapon.startsWith(MUTATION);
+  if (am !== bm) return bm;
+  return a.born < b.born;
+}
+
 /**
- * Burn: one stack. A new Burn renews the timer and keeps the tick cadence; the stronger unexpired snapshot
- * stands. PICK (BLD l.60): a weaker renewal leaves the stronger Burn with its own timer, and is dropped.
+ * Burn: one stack on the one cadence (BALANCE-build.md l.86). A new Burn renews the timer and does not reset
+ * the tick cadence. The manager's ruling of Dec 2, 2026, 8:44 PM MT on that row: "each unexpired Burn keeps
+ * its own strength and its own timer; on the one cadence the strongest unexpired pays; a weaker one laid
+ * later pays on after the stronger ends, to its own timer; at equal strength a weapon before a mutation,
+ * then the older."
+ * So the body holds every unexpired Burn in the order they would pay. A Burn that can never pay is not
+ * held: one that an other outlasts (or ends with) and pays before. "The older" is read as the Burn laid
+ * first; a source that lays its own strength again renews its Burn's timer and keeps its age.
  */
 export function addBurn(f: Fire, e: Enemy, basis: number): void {
   if (!alive(e)) return;
   const s = bag(e);
-  const until = f.now + f.ctx.ticks(num('status_burn_s'));
-  if (s.burn && s.burn.until > f.now) {
-    if (basis >= s.burn.basis) s.burn = { ...s.burn, until, basis, weapon: f.id };
-    return;
+  const shot: BurnShot = { until: f.now + f.ctx.ticks(num('status_burn_s')), basis, weapon: f.id, born: f.now };
+  const burn = (s.burn ??= { next: f.now + f.ctx.ticks(num('status_dot_tick_s')), shots: [] });
+  // The same source at the same strength again: its Burn's timer is renewed, and it stays as old as it was.
+  const mine = burn.shots.find((x) => x.weapon === shot.weapon && x.basis === shot.basis);
+  if (mine) shot.born = mine.born;
+  const shots = burn.shots.filter((x) => x !== mine && !(shot.until >= x.until && burnBefore(shot, x)));
+  if (!shots.some((x) => x.until >= shot.until && burnBefore(x, shot))) {
+    let at = shots.length;
+    while (at > 0 && burnBefore(shot, shots[at - 1]!)) at--;
+    shots.splice(at, 0, shot);
   }
-  s.burn = { until, next: f.now + f.ctx.ticks(num('status_dot_tick_s')), basis, weapon: f.id, born: f.now };
+  burn.shots = shots;
 }
 
 /** Rot: one mark a source; all damage taken gains the strongest unexpired bonus. */
@@ -517,7 +546,7 @@ export function rotOn(state: State, e: Enemy): number {
 
 /**
  * Shock: one charge, renewed. The hit that lays it cannot consume it. `share` is the part of the status's
- * bonus this charge pays (a mutation's charge pays the bonus times f, BLD l.170); a renewal never weakens a
+ * bonus this charge pays (a mutation's charge pays the bonus times f, BLD l.171); a renewal never weakens a
  * live charge.
  */
 export function addShock(f: Fire, e: Enemy, share = 1): void {
@@ -544,7 +573,7 @@ function controlShare(e: Enemy): number {
 }
 
 /**
- * A control weakened at its source (the mount's mutations, BLD l.171 and mutation_cc_cap): the share of a
+ * A control weakened at its source (the mount's mutations, BLD l.172 and mutation_cc_cap, l.194): the share of a
  * Chill stack's slow and of a Freeze's length, the most one slow may take, the longest a Freeze may last.
  */
 export interface Control { share: number; slowMax?: number; freezeMaxS?: number }
@@ -630,7 +659,7 @@ export function addChill(f: Fire, e: Enemy, stacks = 1, control?: Control): void
         s.chillShare?.splice(at, 1);
       }
     } else if (list.length >= toFreeze) {
-      // A threshold Freeze takes the control of the stack that crossed the threshold (BLD l.171).
+      // A threshold Freeze takes the control of the stack that crossed the threshold (BLD l.172).
       freeze(f, e, control);
       return;
     }
@@ -662,10 +691,10 @@ export function root(f: Fire, e: Enemy, seconds: number): void {
 }
 
 /**
- * Push a body away from a point (a pull: a negative distance). The recipient table of BLD l.67: full on an
+ * Push a body away from a point (a pull: a negative distance). The recipient table of BLD l.98 to l.106: full on an
  * ordinary body, elite_push_root_share on a Heavy regular and an elite, none on a giant or a boss; never
  * more than control_push_cap_L.
- * The share by pose (BLD l.107, l.108: a named elite's quarter push while moving, its half in a named
+ * The share by pose (BLD l.112, LR67, "an enemy card may only lower it for a pose": a named elite's quarter push while moving, its half in a named
  * recovery, none in a planted tell or strike) is the enemies' to tell: the contract's
  * `enemies.pushShare(state, ctx, enemy)` is asked when the module has it, and its answer stands in place of
  * the class share here; without it this module cannot see a pose and takes the class ceiling.
@@ -685,7 +714,7 @@ export function push(f: Fire, e: Enemy, from: Vec, distance: number): void {
   if (len === 0) return;
   const s = bag(e);
   const asked = { x: (dx / len) * d, y: (dy / len) * d, tick: f.now };
-  // Same tick: the longest request stands (BLD l.77).
+  // Same tick: the longest request stands (BLD l.112).
   if (s.push && s.push.tick === f.now && hypot(s.push.x, s.push.y) >= Math.abs(d)) return;
   s.push = asked;
 }
@@ -699,7 +728,7 @@ export interface DotGate {
   paid(weapon: DataId, dealt: number): void;
 }
 
-function dotTick(state: State, ctx: Ctx, e: Enemy, d: Dot, share: number, tickS: number, gate?: DotGate): void {
+function dotTick(state: State, ctx: Ctx, e: Enemy, d: Pick<Dot, 'basis' | 'weapon'>, share: number, tickS: number, gate?: DotGate): void {
   let amount = d.basis * share * tickS * (1 + rotOn(state, e));
   // What a ledger has no room for is dropped, never carried forward (BALANCE-build.md l.196).
   if (gate) amount = Math.min(amount, gate.room(d.weapon));
@@ -736,11 +765,16 @@ export function tickStatuses(state: State, ctx: Ctx, gate?: DotGate): void {
       if (s.bleed.length === 0) delete s.bleed;
     }
     if (s.burn && !e.gone && e.hp > 0) {
-      if (now >= s.burn.next && s.burn.next <= s.burn.until) {
-        dotTick(state, ctx, e, s.burn, num('status_burn_dps_share'), tickS, gate);
-        s.burn.next += every;
+      const burn = s.burn;
+      if (now >= burn.next) {
+        // The one cadence: the first of the Burns that have not ended before this tick pays it (a tick at
+        // an expiry is paid before the Burn ends).
+        const payer = burn.shots.find((x) => x.until >= burn.next);
+        if (payer) dotTick(state, ctx, e, payer, num('status_burn_dps_share'), tickS, gate);
+        burn.next += every;
       }
-      if (s.burn.until <= now) delete s.burn;
+      burn.shots = burn.shots.filter((x) => x.until > now);
+      if (burn.shots.length === 0) delete s.burn;
     }
     if (s.chill) {
       if (s.chillShare) s.chillShare = s.chillShare.filter((_, i) => s.chill![i]! > now);
@@ -757,7 +791,7 @@ export function tickStatuses(state: State, ctx: Ctx, gate?: DotGate): void {
     if (s.frozenUntil !== undefined && s.frozenUntil <= now) delete s.frozenUntil;
     if (s.freezeImmuneUntil !== undefined && s.freezeImmuneUntil <= now) delete s.freezeImmuneUntil;
     if (s.rootUntil !== undefined && s.rootUntil <= now) delete s.rootUntil;
-    // Chill's stacks add their slows; a weakened stack adds its share of one (BLD l.171).
+    // Chill's stacks add their slows; a weakened stack adds its share of one (BLD l.172).
     const stacks = s.chillShare ? s.chillShare.reduce((sum, x) => sum + x, 0) : s.chill?.length ?? 0;
     const chill = stacks * num('status_chill_slow_per_stack');
     const loss = Math.max(chill, s.slow?.loss ?? 0, s.rootUntil !== undefined ? 1 : 0);

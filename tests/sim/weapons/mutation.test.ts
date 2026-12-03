@@ -170,14 +170,15 @@ describe('Fire', () => {
       run(fx, fx.ctx.ticks(tickS!) + 1, rideAlone);
       const ticks = sent(fx, 'fire').filter((h) => Math.abs(h.amount - hp! * pw.P) < Number.EPSILON * hp! * pw.P * cap);
       expect(ticks.length).toBeGreaterThanOrEqual(1);
-      const burn = foe.status['burn'] as { basis: number; weapon: string };
+      const burn = (foe.status['burn'] as unknown as { shots: { basis: number; weapon: string }[] }).shots[0]!;
       expect(burn.weapon).toBe(mutationId('fire'));
       expect(burn.basis).toBeCloseTo(burnBasis! * pw.P);
-      // Long after the trail's life nothing more is sent.
+      // Long after the trail's life the line sends nothing more. (The weapon's own weaker Burn, laid on the
+      // way, pays on to its own timer after the line's: BALANCE-build.md l.86; it is not the line's.)
       run(fx, fx.ctx.ticks(life!) + fx.ctx.ticks(settingNumber('status_burn_s')) + 1, rideAlone);
-      const before = fx.hits.length;
+      const before = sent(fx, 'fire').length;
       run(fx, fx.ctx.ticks(tickS!) * 2, rideAlone);
-      expect(fx.hits.length).toBe(before);
+      expect(sent(fx, 'fire').length).toBe(before);
     });
   }
 
@@ -226,7 +227,7 @@ describe('Storm', () => {
   });
 });
 
-describe('a mutation\'s marks and controls under the shared clip f (BLD l.170, l.171)', () => {
+describe('a mutation\'s marks and controls under the shared clip f (BLD l.171, l.172)', () => {
   it('Storm: the gallop\'s Shock pays the status bonus times f, and a weapon\'s hit on it takes that much more', () => {
     const [, gallopS, sparkRadius] = tuple('mutation_storm_static_charge');
     const fx = line('storm', 1);

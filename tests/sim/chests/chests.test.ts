@@ -3,7 +3,7 @@
 // chest of a first run. Every expected number is read from the data or from the plan's own text; none is typed.
 import { describe, expect, it } from 'vitest';
 import { bossChestOddsFromLevel, catalogue, fusions, gamblersBonesChestShift, levels, settingFlag, settingNumber, settingNumbers, settings, warChestOdds } from '../../../src/data/index';
-import { levelId } from '../../../src/sim/contract/index';
+import { levelId, setOptions } from '../../../src/sim/contract/index';
 import type { ChestPlace, DataId, GroundChest, InputEvent, Recipe, State } from '../../../src/sim/contract/index';
 import { poolOf } from '../../../src/sim/cards/hand';
 import { RELIC_IDS, WEAPON_IDS, baseOf, partnerRelic } from '../../../src/sim/cards/pool';
@@ -456,6 +456,35 @@ describe('the reveal (exact-rules D7; the contract\'s revision 1)', () => {
       expect(overlay.inputFrom).toBe(r.state.run.gateTick + delayOf(r));
       expect(r.ctx.takeEvents().filter((e) => e.type === 'chestOpened').length).toBe(r.state.stats.chests);
     }
+  });
+
+  it('Quick Chests given by the player stands over the data: on, a chest opens at its decision (the choice when a recipe is ready, else the summary) under the guard, and Collect takes it; off, at its reveal', () => {
+    const touch = (r: Rig, chest: GroundChest) => {
+      r.state.field.touchedChests.push(chest.id);
+      r.ctx.modules.chests.open(r.state, r.ctx, chest.id);
+      return chestOf(r.state);
+    };
+    const quick = rig(later);
+    setOptions(quick.state, { quickChests: true });
+    carry(quick.state, relicA, firstRank());
+    const summary = touch(quick, dropRolled(quick, COUNTS[0]!));
+    expect(summary).toMatchObject({ stage: 'summary', redraws: 0, inputFrom: quick.state.run.gateTick + delayOf(quick) });
+    expect(summary.places.length).toBe(summary.count);
+    // Inside the guard the Collect is not taken; after it the chest is collected, with no reveal in between.
+    press(quick, { type: 'prompt', prompt: 'chestCollect' });
+    expect(chestOf(quick.state)).toBe(summary);
+    answer(quick, { type: 'prompt', prompt: 'chestCollect' });
+    expect(quick.state.run.overlay).toBeNull();
+    expect(quick.ctx.takeEvents().filter((e) => e.type === 'chestCollected').length).toBe(quick.state.stats.chests);
+    // With a recipe ready the decision is the choice.
+    quick.ready.push(...j4Recipes());
+    const choice = touch(quick, dropRolled(quick, COUNTS[0]!));
+    expect(choice).toMatchObject({ stage: 'choice', places: [], choices: quick.ready.map((recipe) => recipe.into) });
+    // Given off, the reveal, whatever the data says.
+    const slow = rig(later);
+    setOptions(slow.state, { quickChests: false });
+    carry(slow.state, relicA, firstRank());
+    expect(touch(slow, dropRolled(slow, COUNTS[0]!)).stage).toBe('reveal');
   });
 
   it('a skip inside card_input_delay_s is dropped: not kept for later, the delay not started again; the first skip after it is taken', () => {
