@@ -1,5 +1,249 @@
 # Reports of /root/scaffold_builder (newest on top)
 
+## SAVES 11 on main 3717e06c: addendum 015, the save at the hiding, Dec 3, 2026
+
+Written Dec 3, 2026, 1:40 PM MT (the whole run and the mails after it added at 2:18 PM MT), on the lead's mails of 12:48 PM MT ("THE HOLD OF F IS LIFTED: build the cure
+now, in one piece with the write at the hiding") and 12:58 PM MT ("BUILD ON YOUR FIVE PICKS, each marked as a
+pick with file and line at the hand-in").
+
+### Revs
+
+- The rev: agent/saves 0d61317e = the code af740865 with main 3717e06c merged in (the merge moved one file
+  of research/, none of mine; trailer on the merge). It holds SAVES 10 5594a18d, which rides t33.
+- 10 files over SAVES 10, all mine: src/app/save/claim.ts, doorway.ts, record.ts, saves.ts;
+  tests/app/save/hiding.test.ts (new), web.ts (new: the browser stand-in, moved out of tabs.test.ts
+  unchanged), kit.ts, tabs.test.ts, page-check.mjs, hidden-page-check.mjs. No data rev is in it and
+  src/data/MANIFEST.json is not moved. Nothing of src/app/core.ts, game.ts, main.ts or saved-store.ts.
+- DECISION (what, why, where): this section is written on agent/signs-b, on top of the addendum 014
+  section, and agent/saves does not touch this file after SAVES 10. Why: "one report file, one history";
+  the 014 section went in on agent/signs-b (a9dc0dc8), and MEASURED with git merge-file, the same file
+  written on both branches does not merge clean (two blocks put on top of one line). The commit that holds
+  this section changes this file alone: agent/signs-b's code is a9dc0dc8's, as mailed.
+
+### What is built
+
+All in src/app/save/saves.ts unless named. The header's doc of the cure is l.31 to l.58.
+
+- Rules 2 and 3, the name. A ride is kept under `run.<token>` (`rideName`, l.231; `ownRide`, l.285). The
+  token is `<count>-<the browser's own name of the page>` (l.334, l.335).
+- Rule 4, the taking (`seize`, l.330): under the browser's claim the page reads the store's token, finds
+  the newest whole record of the ride the account names under the name of the holder before it (the old
+  build's `run` for a token that is a count alone, or for none), writes it under its own name, asks the
+  browser again, reads the store's token again, writes its own token, and removes the names of the
+  holders before it under the guard. `stand` (a launch, a Take over) and `retry` (Retry save) call it.
+- Rule 5, what a page reads: the ride under the name the store's `claim` names, and no other
+  (`readStore`, the lines after "The ride that counts").
+- Rule 1 and 6, the hiding (`leave`, l.778): the ride's record is written in the task that asked, on the
+  token read from the store, with no question to the browser (`owns(true)`, l.794); what else memory owes
+  (the account, the device's settings) follows in the queue under the guard. A page that reads only, that
+  cannot save (the banner), or that holds no ride writes nothing and answers `{ saved: false }` (l.779,
+  l.788). Told twice with the same state it writes once (l.784).
+- Rule 8 (`rideUnder`, l.295): within a name, a whole record of another ride than the account's is passed
+  over and removed with the next commit; the newest whole record of the account's ride is offered.
+- Rule 10: the account's record keeps its one name, under SAVES 10's guard. Rule 11: with no claim between
+  pages the name stays `run` and nothing new is asked.
+- src/app/save/doorway.ts l.14 to l.19: the one new word of the doorway, optional `names?()`; `webDoor` and
+  `memoryDoor` give it (`WebStore` got optional `length` and `key`). src/app/save/claim.ts l.72 to
+  l.82 and l.261: `WriterClaim.self()`. src/app/save/record.ts: `placesOf`, `keysOf`, `nameOfKey`.
+
+### The five picks, by file and line (the lead's YES of 12:58 PM MT)
+
+1. PICK (rule 3, "How it is made unique is the Builder's"): the token is the count of holders and the
+   browser's own name of the page (the client id its locks report for the page's own lock). No number is
+   drawn: tests/no-clock.test.ts forbids it in src. saves.ts l.36 to l.39 and l.334, l.335; claim.ts l.72
+   to l.82, l.261. Beside it, PICK at claim.ts l.78: where the browser's locks answer no question at all
+   (`query` not there; UNKNOWN to me whether any browser with the locks lacks it), the name is empty and
+   the token is the count alone; SAVES 10's guard is no guard there either.
+2. PICK (rule 4, "A taking cut short after any one of its writes leaves that save where the next page
+   finds it"): the order copy, then token, then removals. saves.ts l.40 to l.46 and l.336 to l.372.
+3. PICK (rule 5, "a name only where it can tell"): a name is of a holder before this page when its count
+   is less than this page's own, or when it is the old build's; the same or a higher count is never
+   removed. saves.ts l.47 to l.49 and l.356 to l.365.
+4. PICK: the doorway's optional word `names` (doorway.ts l.14 to l.19). A door without it has the name of
+   the holder the store named, and the old build's, removed, and no other (saves.ts l.357).
+5. PICK (rules 1, 2, 6): at the hiding the ride's record goes first and alone in the task; the account
+   follows in the queue under the guard. saves.ts l.50, l.51 and l.778 to l.814.
+- A reading, not a pick, said so that it can be undone: "cannot save" in rule 1 is read as the banner's
+  state (`status !== 'saved'`, saves.ts l.788): memory keeps the hiding's state for Retry save. To write
+  at a hiding under the banner instead: drop that term of l.788.
+
+### NOT STOPPED: the residual (told to the lead Dec 3, 2026, 12:55 PM MT, for the manager)
+
+The token's own write at a taking is the one write that names a page to every other. It can wait, so it
+stands under SAVES 10's guard (the browser is asked again before it, l.349; the store's token is read
+again, l.350), and under that guard's one hole: a page that falls silent inside its OWN taking, after the
+browser's answer and before the token's one write, while a newer page takes the claim, wakes and writes
+its token over the newer holder's. The window is one task of a taking. What is lost then, MEASURED by the
+test of that name: the store names the page that woke, the newer page's ride stands under a name the
+store no longer names, and a launch is offered the save from before the newer page's taking. The way to
+close it (a claim name for each holder, the highest count holds, a tie to the newer record) is NOT BUILT.
+
+### The lines owed, 5 (a), (c), (d), (e)
+
+- 5 (a), the account's record (rule 10), MEASURED by the test "NOT STOPPED, rule 10 and line 5 (a), the
+  measure" (hiding.test.ts l.659). An account write of the old tab that the browser answered before the
+  taking lands after it, on the account's one name. If the new tab made no account write since: the old
+  tab's record is the next count; the new tab's next account write finds the store moved, is refused, and
+  the tab reads only; a launch shows the old tab's account. If it made exactly one: the old tab's record
+  lands on the same place at the same count and replaces it, unseen; a page that ends then launches on
+  the old tab's account (wallet, receipts, `active_run`); the new tab's next account write stands over it
+  again. If it made two or more: the old tab's record is not the newest and changes nothing. The ride is
+  the new tab's in all three (its name is the one the store's token names).
+- 5 (c), the token: `<count>-<name>`. The name is the browser's own of the page (the client id of the
+  page's own lock; claim.ts `self`). The count is the greater of the count read from the store and the
+  page's own last count, plus one. A name is of a holder before when its count is less than the page's
+  own, or when it is the old build's `run`; the same or a higher count is never removed.
+- 5 (d), the order at the hiding and what a launch finds: the ride's record first and alone in the task;
+  the owed account write after it, in the queue, under the guard. A launch finds the new ride with the
+  new account, or the new ride with the old account (the page ended before the browser's answer). With
+  the ride's end in flight the page holds no ride and its hiding writes nothing: the launch offers the
+  ride as last saved, unpaid, and pays it once (receipts are keyed by the ride's id). With a ride's
+  beginning in flight the record is written under the page's name, the store's account names no ride, and
+  the launch brings nothing over, offers nothing and removes the name. MEASURED by the two tests named
+  "line 5 (d)" (hiding.test.ts l.583 and l.611).
+- 5 (e): the seven tests are named below; the control in a real browser is tests/app/save/page-check.mjs,
+  section 8 (l.280). MEASURED, Chromium 159.0.8154.6: on this rev 28 PASS, ALL PASS; with SAVES 10's
+  src/app/save (5594a18d) under the same file 25 PASS, 3 FAILED (the old tab's write landed on
+  `run.b`, the one name; a page that opened was offered the old tab's ride; the next taking left both).
+
+### The seven tests of rule 9, each with what it is red without
+
+tests/app/save/hiding.test.ts, on tests/app/save/kit.ts's `ownCopies` (l.136: every page its own copy,
+brought up to date only when the test says so) and `haltingDoor` (l.163). Each red control below was made in
+a tree never pushed, run and put back. MEASURED: 24 one-line changes of saves.ts and one change of order;
+all 25 turn a test red (one of them, M21, only once its test was written: see "Other tests").
+
+- (a) l.128, the old tab's hiding after the taking, the new tab's page ends. Red without the token in the
+  ride's name (`ownRide` writing to `run`; `rideName` giving `run` for every token), without the copy
+  of the last save, without the removals.
+- (b) l.153, the same after the new tab ended that ride and began another. Red without the token in the
+  name, without the copy, without the removals.
+- (c) l.171, the hiding told twice. Red when a second telling of the same state writes again (l.784
+  out), when the pass after a hiding does not wait for the later hiding, and without the token in the name.
+- (d) l.192, the new tab hidden with no answer of the browser. Red when `leave` waits for the browser
+  (`owns(true)` to `owns()`).
+- (e) l.214, a taking cut after each of its writes in turn. Red with the token written ahead of the copy
+  (the change of order), without the copy, without the removals.
+- (f) l.243, a write answered before the taking that lands after it. Red without the token in the name.
+- (g) l.294, a page that lost the claim in the middle of its own taking. HELD BY THE GUARD, and the test's
+  name says so: red without the second question to the browser before the token's write (l.349 out).
+  Its other half is the test "NOT STOPPED, the residual of (g)" (l.316), which asserts what is lost.
+- With the whole cure out (SAVES 10's src/app/save under this file) all eight are red; five of them at an
+  assertion on the name itself, so the one-line changes above are the controls that count.
+
+### Other tests, each with its red control
+
+hiding.test.ts, second group (l.360), 11 tests: rule 8 (a stray record newer in one place, with a claim
+and with one writer; red when strays count, and when they are not removed); rule 4 (the old build's name,
+under a count alone and under no token; red when the old name is not removed or not read); rule 5 (a door
+that lists no keys; red when it removes nothing); rule 4 (a ride torn in every place is brought over as
+it is and stays the player's to discard; red when the texts are left behind); the store names another
+holder by the token's write (red without the second read, l.350); rule 3 (a second holding of one page
+counts on; red when the count is the store's alone); rule 6 (a checkpoint waiting for the browser and a
+hiding the store has not answered: one write; red when the queue does not wait for the hiding); rule 2
+(the removals wait for the browser; red when they are not guarded); rule 2 and 5 (d) (red when the hiding
+writes the account's record too); 5 (d), the end and the beginning in flight (red when a ride is brought
+over for an account that names none: M21, and when a hiding writes with the end in flight); 5 (a).
+
+### Two tests changed by the addendum, and one made stricter (none loosened)
+
+tests/app/save/tabs.test.ts; the old titles are kept in comments above each.
+- l.458, was SAVES 10 "the account waits for the browser's answer as ever, and the ride's record behind
+  it" under the banner: rule 1 now says a page that cannot save writes nothing.
+- l.490, was SAVES 10 "what no guard stops (the open item)": now the cure; the old tab's record lands on
+  its own name and a page opened then is offered the new writer's ride.
+- l.388, SAVES 10's red control: its title says what it now shows (the checkpoint lands on the old tab's
+  own name), and three assertions were added (every line that landed is a ride's, every line of the new
+  writer stands).
+- tests/app/save/page-check.mjs, section 4 (l.129): it compared key names and lengths; a launch is now a
+  taking, so it compares every record letter for letter, with the token left out and the ride's key read
+  without its writer's name. Section 7's NOTE ("not guarded") is section 8's three checks.
+
+### The seam with the screens agent (its page calls, this store writes)
+
+Agreed by mail at 12:54 PM MT (`pause: core.away`, `save: saves.leave`) and told again at 1:18 PM MT with
+the sha to build over: `Saves.leave(state, why)` keeps its signature (saves.ts l.170); the one new word of
+the doorway is `names`; the ride's keys are now `run.<token>.a/.b`. No NO came back by the time of this
+writing. Its real-app proof is its own file.
+
+### Measures
+
+MEASURED on agent/saves 0d61317e, this machine (two cores, Node v20.20.2), Dec 3, 2026:
+- tsc --noEmit: exit 0. npm run build: exit 0.
+- Focused (tests/app/, tests/core/, tests/capture/, tests/tools/, tests/no-clock.test.ts,
+  tests/engine-math.test.ts): 57 files passed; 975 passed, 1 skipped.
+- tests/app/save/ alone: 5 files, 147 passed (hiding.test.ts 19).
+- tests/app/save/page-check.mjs: 28 PASS, ALL PASS. tests/app/save/hidden-page-check.mjs: ALL PASS.
+- Whole npm test (nice -n 15), started 1:39 PM MT, ended 2:12 PM MT, 2,000 s on a machine with a load of 9
+  to 12 (others' runs and one focused run of mine beside it): 607 files passed, 14 failed; 9,529 tests
+  passed, 17 failed, 1 expected fail, 47 skipped, 14 todo. Of the 17, 16 are time-outs (5 s, 72 s, 120 s)
+  and 1 is an assertion of tests/ui/carry.test.ts (a whole carry into a folder aside). None is in a file of
+  mine: tests/bots/run, tests/sim/director/ (3), tests/sim/weapons/*.real (6 files, 8 tests), tests/ui/ (3),
+  tests/world/kit/ui_kit.contrast (2).
+- Those 14 files alone on the same sha (nice -n 15, 2:13 PM to 2:18 PM MT): 14 files passed; 155 passed,
+  2 skipped. So the whole run's reds are of the load, not of the rev: MEASURED for each of the 14 files,
+  carry.test.ts among them.
+- Over origin agent/integration f3288dcb (the contract's c453fd49 and R73) in a scratch, never pushed:
+  0d61317e merges with no conflict; tsc gives 4 errors, the same 4 as f3288dcb alone gives, none in a file
+  of mine (src/scenes/level/model.ts, tests/sim/boss/warlord-ride.ts twice, tests/world/marks/footprints.test.ts).
+The trial in a fresh clone is the judge.
+
+### Open
+
+- UNKNOWN: whether a browser that has the locks can lack their `query` (claim.ts l.78's pick stands on it).
+- A name with the same count as the store's holder and another page's name (the residual's leftover) is
+  removed by the next taking, whose count is higher; until then it lies in the store unread. MEASURED in
+  the residual's test.
+- NOT RUN by me: tests/app/page-check.mjs and tests/app/hidden-page-check of the screens agent's page.
+
+### Beside SAVES 11: mails on the old work (SIGNS B), nothing built on them yet
+
+- J, 1:42 PM MT: src/sim/boss/beats.ts is built on agent/boss 2cbabb62 and NOT on main. DECISION: no file of
+  mine calls sayBeat or sayMoment until the lead says beats.ts is on main (J's word: "Call nothing of it
+  before the lead says it is on main"). Owed by me then, from J's table: the tells with no hazard under the
+  signature's name (Pin the Shadow B333, Rails B404), the bossBeat moments of the Skylord, Warlord and Runner
+  signatures of lands 6 to 8, and B314's loop.
+- SOUND, 1:45 PM and 1:49 PM MT, on B314 (LA7 Death's-Head Moth, Lost in the Dust). Answered at
+  1:50 PM MT from a reading of src/sim/boss/skylord-la7.ts on agent/signs-b a9dc0dc8 (nothing run):
+  the cloud is no hazard (neutral ground in fight.own['skylord.la7'].clouds, never the danger colour by the
+  card), so no hazardEnded comes for it and it carries no attack word; `clouds` is a list, so several can
+  hang at once in the code (UNKNOWN whether two overlap in a real loop).
+  DECISION (mine, with SOUND's row, STATED by SOUND as agent/sound aabb85ee, src/sound/ends.json, its PICK):
+  skylord-la7.ts will say bossBeat `B314` on the tick the list goes from none to one and bossBeat
+  `cloudGone` on the tick it goes back to none (by a life run out or by the fan; B317 stays its own cue).
+  Why: a hazard laid only to carry a sound's end would be a mark of owner 'boss' and would say a tell and a
+  strike the card does not have. NOT BUILT: it waits for beats.ts on main. STATED by SOUND: J's sayMoment
+  today drops a moment the data's triggers do not pair, so `cloudGone` is dropped silently until J's
+  MOMENTS read the ends too and the data holds the row; until then the loop ends at the body's death or the
+  run's end.
+- D, 1:42 PM MT: ENEMIES 20 (agent/enemies 81b7ee02) reads my `e.post` as it stands. STATED by D: measured
+  with a scratch line in roles.ts handing breakTheSquare() to the Warlord; without it 0 posts (my 014
+  report's NOT DONE 2: roles.ts hands it to no role, J's file).
+
+### The lead's mail of 1:58 PM MT: what was done on it
+
+- THE R73 SWAP: done, agent/signs-b a261843a. Its own commit of two files (src/sim/boss/warlord-la8.ts,
+  tests/sim/boss/warlord-la8.test.ts) over a9dc0dc8, on a tree that holds origin agent/integration f3288dcb
+  (merge a0dec92f; R73 0f1fc065 MEASURED by ancestry) and main 3717e06c (merge c1e586ad). The stand-in type
+  GuardPost is gone; the file writes the contract's Enemy.post (EnemyPost); the seam's test also holds each
+  post against the contract's postStrays. MEASURED on that tree before the commit: tests/sim/boss/ with
+  tests/engine-math.test.ts and tests/no-clock.test.ts, 124 files passed and 1 failed (2,224 passed, 1
+  failed, 10 skipped, 10 todo): the 1 is a 5 s time-out of tests/sim/boss/breaker-la7.test.ts (not mine)
+  beside the whole run; alone it gives 28 passed. tsc: 4 errors, the same 4 as on f3288dcb alone, none in a
+  file of mine. Whole npm test on a261843a: NOT RUN. The sha was mailed to the contract agent at 2:10 PM MT.
+- THE MOTH'S CLOUD: `cloudGone` named to the contract agent for the comment's list (events.ts l.141 to
+  l.152) at 2:10 PM MT, owner skylord-la7.ts. NOT BUILT: it waits for beats.ts on my tree.
+- THE TABLE OF ROLES: the nine export names mailed to the first boss agent at 2:06 PM MT: Skylord
+  shatterTheHotSlab (6), lostInTheDust (7), keepTheHead (8); Warlord emptyTheBanner (6), betweenTheStilts
+  (7), breakTheSquare (8); Runner moltenTrail (6), pinTheShadow (7), rails (8).
+- READ on agent/boss after that (f445f9be, taken back out by f9a64d05 on the lead's ruling of 2:11 PM MT):
+  his table hands seven of the nine and leaves two of mine NOT HANDED, STATED by him as red on the roles'
+  M9 (tests/sim/boss/m9-roles.test.ts) once in the table: skylord-la8 ("S1 is not told under its card")
+  and warlord-la6 ("W1 lays marks where its line names none"). NOT MEASURED by me yet; it is my next work
+  after this hand-in.
+- THE SQUARE (ride LA8 once the role's line is pushed, one line to the lead): NOT DONE. The line is not on
+  agent/boss's tip (f9a64d05 took the table back out).
+
 ## ADDENDUM 014, the Hierarch's standard: the seat of the signatures' part, Dec 3, 2026
 
 Written Dec 3, 2026, 1:05 PM MT, on the lead's mail of 11:39 AM MT (addendum 014 on main c406e7bc: rules 1
