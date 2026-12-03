@@ -3,8 +3,8 @@
 // keys of a body's status. No expected number is typed: each is read from the data or from the state.
 import { describe, expect, it } from 'vitest';
 import { settingNumber } from '../../../src/data/index';
-import { addHazard, firstRideStart, makeFixture, noteDeparture, sharedStatus, stubModules } from '../../../src/sim/contract/index';
-import type { CheckpointWhy, ChestSource, Fixture, InputEvent, Modules, RiderHit, RunStart } from '../../../src/sim/contract/index';
+import { addHazard, firstRideStart, killKind, makeFixture, noteDeparture, sharedStatus, stubModules } from '../../../src/sim/contract/index';
+import type { CheckpointWhy, ChestSource, EnemyForm, Fixture, InputEvent, Modules, RiderHit, RunStart, SimEvent } from '../../../src/sim/contract/index';
 import { createSim } from '../../../src/sim/loop/index';
 import { rider } from '../../../src/sim/rider/index';
 
@@ -70,7 +70,7 @@ describe('revision 1: state.departed, a death read across a tick', () => {
     const e = sim.modules.enemies.spawn(state, sim.ctx, { body: 'none', form: 'regular', pos: state.rider.pos, hpMult: SHARE, hp: null, slot: -1 });
     const weapon = state.meta.start.loadout.starter;
     const record = noteDeparture(state, e, true, weapon);
-    expect(record).toEqual({ enemyId: e.id, body: e.body, form: e.form, owner: e.owner, tick: state.clock.tick, credit: true, weapon, pos: { ...e.pos } });
+    expect(record).toEqual({ enemyId: e.id, body: e.body, form: e.form, owner: e.owner, tick: state.clock.tick, credit: true, helper: false, weapon, pos: { ...e.pos } });
     expect(record.pos).not.toBe(e.pos);
     const left = state.clock.tick;
     sim.step([]);
@@ -170,5 +170,29 @@ describe('revision 1: Hazard.raw and the boss\'s rest', () => {
     const f = risen(old);
     expect(f.state.run.overlay).toBeNull();
     expect(f.state.rider.hp).toBe(f.state.rider.maxHp * settingNumber('revive_health'));
+  });
+});
+
+describe('revision 1: the three kinds of a kill\'s credit', () => {
+  it('noteDeparture marks a helper from the body\'s form, and killKind names a true kill, a helper\'s kill and a removal', () => {
+    const { state, ctx } = makeFixture({});
+    const spawn = (form: EnemyForm) => ctx.modules.enemies.spawn(state, ctx, { body: 'none', form, pos: state.rider.pos, hpMult: SHARE, hp: null, slot: -1 });
+    const weapon = state.meta.start.loadout.starter;
+    const body = noteDeparture(state, spawn('regular'), true, weapon);
+    const helper = noteDeparture(state, spawn('helper'), true, weapon);
+    const faded = noteDeparture(state, spawn('helper'), false, null);
+    const cleared = noteDeparture(state, spawn('elite'), false, null);
+    expect([body.helper, helper.helper, faded.helper, cleared.helper]).toEqual([false, true, true, false]);
+    expect([body, helper, faded, cleared].map(killKind)).toEqual(['kill', 'helperKill', 'removal', 'removal']);
+  });
+
+  it('an enemyKilled event without the new field is read by its form; with it, by the field', () => {
+    const event = (form: EnemyForm, credit: boolean): Extract<SimEvent, { type: 'enemyKilled' }> =>
+      ({ type: 'enemyKilled', tick: 0, id: 0, body: 'none', form, weapon: null, credit, pos: { x: 0, y: 0 } });
+    expect(killKind(event('boss', true))).toBe('kill');
+    expect(killKind(event('helper', true))).toBe('helperKill');
+    expect(killKind(event('helper', false))).toBe('removal');
+    expect(killKind({ ...event('helper', true), helper: true })).toBe('helperKill');
+    expect(killKind({ ...event('regular', true), helper: false })).toBe('kill');
   });
 });

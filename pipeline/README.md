@@ -49,3 +49,15 @@ A page carries the data file of each name it uses and no other, whether it impor
 The split is made in `pipeline/lib/indexts.mjs` (`PARTS`: the line a part opens with, and its module). The pipeline stops when a part's line is gone, when two modules import one data file, or when a data file is imported by none.
 
 `planTable(name)` carries every file of `plan-tables/`: it answers at once, and a file loaded on demand would make it answer later (a promise), which would break its callers. A page should not use it; the tests do.
+
+## The enemy attacks under one set of names
+
+`views.json` holds `enemyAttacks`: the measures of the cards `pipeline/attacks.where.tsv` names, under the same names on every card (`range_L`, `rangeFrom_L`, `cooldown_s`, `tell_s`, `cuts`, `secondFanTurn_deg`, `strike_s`, `reach_L`, `laneWidth_L`, `cone_deg`, `recovery_s`; a name the plan writes in code marks keeps its spelling, with its unit after it: `CaptainRallyDuration_s`, `GuardArc_deg`), and `strikeClass`, the one damage class the first sentence of Strike names. The where file types no number: a row `card` names a card by the plan's heading, its plan file and the names it gives; a row `words` gives the names of the numbers in the plan's own words of one field (`<n>` a number, `<w>` a number written as a word, `^` the field's first words, `body:<label>` a field of the card above the attack). The pipeline stops, naming the card, when a card no longer gives a name its row lists, gives one it does not list, or gives one twice. The plan file and line of every name are in `provenance/views.json` under `enemyAttacks.cards`. Read with `enemyAttackNumber(card, name)`, `enemyAttackHas`, `enemyAttack(card).strikeClass`.
+
+## Two places that must agree
+
+Where the plan writes one value in two places the view reads one and checks the other, and the pipeline stops when they differ: `bossChestOddsFromLevel` (the prose line that names the setting and says "From level <n> of a land", against the cell of the setting's row), `armourSetPrices` (the setting's ladder, against the note's count of sets and the prices of the catalogue's sets in order of size), and every row of `views.where.tsv` with `agrees_with`.
+
+## Switches
+
+`settingFlag(name)` reads yes and no, and the words on and off of a setting of the unit `flag` or of a table that has no column of units (`cap_toughness_convert`). A setting of the unit `enum` is a choice of several words and is no switch, even when its word today is on or off (`flashing`, `mouse_control_mode`): `settingFlag` throws for it. The entry of `settings.json` is not changed.
