@@ -1,0 +1,717 @@
+{
+ "screen": "Mount won, sabre_cat_not_approved",
+ "screen_id": "UI81",
+ "shape": "computer",
+ "proposals": [
+  "STAND-IN: the scene is drawn from art that exists: the land's painting, the placeholder's wash over it, and the mount's own picture. The eight reveal paintings are owed (the mount in its lord's land, lit by a low sun).",
+  "P2C-161 (b), P2C-170 (b) (2): the head's seal and sprigs are marked `bleed` by the library (they rise over the top edge of the head's plate or panel); they lie inside the design box and go with the page's one block.",
+  "The name is a head (SHARED N6): `display` by fit on one line, one step for all eight mounts, never above the title's step. Why: the reveal looks the same whichever mount is won.",
+  "The name plate's size is the library's named value (P2-31, P2-34): 720 by 78 pt on the iPad, MEASURED on the Round 5 board UI46-2; 1008 by 109 px on the computer, the iPad's times 1.40, since its board paints no plate.",
+  "P2C-65 (i), P2C-147 (o): the riveted frame at the page's edge is the library's `w.page_frame`, as on the Ending (P2C-62), over the scene and under the plates; it is ground (P2C-161 (c)). STAND-IN: the page frame is laid from the kit's two pieces `frame.page.corners.t2` and `frame.page.rails.t1`, which both carry the status `fault` in the kit (P2C-147 (o)); it ends when the kit holds frame pieces that have passed.",
+  "CONTINUE stays `main` at the library's width (S.main_max_w), not the painted `hero` size (S1 keeps `hero` to four buttons, P2-34).",
+  "P2C-143 (s), item 110: the rule each side of the name starts one S.pad from the name, is 0.1 of the plate's width at the most, and takes the diamond rule's gold.",
+  "With keys or a controller last used the legend shows Continue and Back (Enter and Esc; A and B). Why: no arrow is drawn (M74), so the legend is where Back is told. It lies over the scene, so it stands on the library's dark ground of its own (P2C-183 (d))."
+ ],
+ "text_scale": 1.5,
+ "elements": [
+  {
+   "name": "scene: land painting LA4",
+   "box": [
+    0.0,
+    0.0,
+    1920.0,
+    1080.0
+   ],
+   "picture": "art/cache/LA4_2560.webp",
+   "fit": "cover",
+   "bleed": true,
+   "note": "STAND-IN: the land's painting, until the reveal painting of this mount lands (K)"
+  },
+  {
+   "name": "PLACEHOLDER reveal painting owed: Sabre Cat in its lord's land",
+   "box": [
+    0.0,
+    0.0,
+    1920.0,
+    1080.0
+   ],
+   "fill": "rgba(120,40,160,.35)",
+   "stroke": "rgba(200,120,255,.9)",
+   "stroke_w": 1,
+   "bleed": true
+  },
+  {
+   "name": "mount art mount_sabre_cat",
+   "box": [
+    628.0,
+    253.5,
+    664.0,
+    536.5
+   ],
+   "picture": "art/cache/mount_sabre_cat.webp",
+   "fit": "contain",
+   "note": "STAND-IN: the mount's own picture marks the room the painted mount keeps"
+  },
+  {
+   "name": "page frame",
+   "box": [
+    0.0,
+    0.0,
+    1920.0,
+    1080.0
+   ],
+   "bleed": true,
+   "page_frame": true,
+   "children": [
+    {
+     "name": "page frame corner, top left",
+     "box": [
+      0.0,
+      0.0,
+      42.0,
+      42.0
+     ],
+     "clip": true,
+     "page_frame": "top_left",
+     "children": [
+      {
+       "name": "page frame corner piece, top left",
+       "box": [
+        0.0,
+        0.0,
+        1050.0,
+        560.0
+       ],
+       "part": "frame.page.corners.t2"
+      }
+     ]
+    },
+    {
+     "name": "page frame corner, top right",
+     "box": [
+      1878.0,
+      0.0,
+      42.0,
+      42.0
+     ],
+     "clip": true,
+     "page_frame": "top_right",
+     "children": [
+      {
+       "name": "page frame corner piece, top right",
+       "box": [
+        -1008.0,
+        0.0,
+        1050.0,
+        560.0
+       ],
+       "part": "frame.page.corners.t2"
+      }
+     ]
+    },
+    {
+     "name": "page frame corner, foot left",
+     "box": [
+      0.0,
+      1038.0,
+      42.0,
+      42.0
+     ],
+     "clip": true,
+     "page_frame": "bottom_left",
+     "children": [
+      {
+       "name": "page frame corner piece, foot left",
+       "box": [
+        0.0,
+        -518.0,
+        1050.0,
+        560.0
+       ],
+       "part": "frame.page.corners.t2"
+      }
+     ]
+    },
+    {
+     "name": "page frame corner, foot right",
+     "box": [
+      1878.0,
+      1038.0,
+      42.0,
+      42.0
+     ],
+     "clip": true,
+     "page_frame": "bottom_right",
+     "children": [
+      {
+       "name": "page frame corner piece, foot right",
+       "box": [
+        -1008.0,
+        -518.0,
+        1050.0,
+        560.0
+       ],
+       "part": "frame.page.corners.t2"
+      }
+     ]
+    },
+    {
+     "name": "page frame rail, top 1",
+     "box": [
+      42.0,
+      0.0,
+      833.5,
+      42.0
+     ],
+     "clip": true,
+     "page_frame": "top",
+     "children": [
+      {
+       "name": "page frame rail piece, top 1",
+       "box": [
+        -42.5,
+        0.0,
+        918.0,
+        490.0
+       ],
+       "part": "frame.page.rails.t1"
+      }
+     ]
+    },
+    {
+     "name": "page frame rail, top 2",
+     "box": [
+      875.5,
+      0.0,
+      833.5,
+      42.0
+     ],
+     "clip": true,
+     "page_frame": "top",
+     "children": [
+      {
+       "name": "page frame rail piece, top 2",
+       "box": [
+        -42.0,
+        0.0,
+        918.0,
+        490.0
+       ],
+       "part": "frame.page.rails.t1",
+       "flip": "h"
+      }
+     ]
+    },
+    {
+     "name": "page frame rail, top 3",
+     "box": [
+      1709.0,
+      0.0,
+      169.0,
+      42.0
+     ],
+     "clip": true,
+     "page_frame": "top",
+     "children": [
+      {
+       "name": "page frame rail piece, top 3",
+       "box": [
+        -42.0,
+        0.0,
+        918.0,
+        490.0
+       ],
+       "part": "frame.page.rails.t1"
+      }
+     ]
+    },
+    {
+     "name": "page frame rail, foot 1",
+     "box": [
+      42.0,
+      1038.0,
+      657.5,
+      42.0
+     ],
+     "clip": true,
+     "page_frame": "bottom",
+     "children": [
+      {
+       "name": "page frame rail piece, foot 1",
+       "box": [
+        -42.5,
+        -448.0,
+        918.0,
+        490.0
+       ],
+       "part": "frame.page.rails.t1"
+      }
+     ]
+    },
+    {
+     "name": "page frame rail, foot 2",
+     "box": [
+      699.5,
+      1038.0,
+      501.5,
+      42.0
+     ],
+     "clip": true,
+     "page_frame": "bottom",
+     "children": [
+      {
+       "name": "page frame rail piece, foot 2",
+       "box": [
+        -218.0,
+        -448.0,
+        918.0,
+        490.0
+       ],
+       "part": "frame.page.rails.t1",
+       "flip": "h"
+      }
+     ]
+    },
+    {
+     "name": "page frame rail, foot 3",
+     "box": [
+      1201.0,
+      1038.0,
+      677.0,
+      42.0
+     ],
+     "clip": true,
+     "page_frame": "bottom",
+     "children": [
+      {
+       "name": "page frame rail piece, foot 3",
+       "box": [
+        -199.0,
+        -448.0,
+        918.0,
+        490.0
+       ],
+       "part": "frame.page.rails.t1"
+      }
+     ]
+    },
+    {
+     "name": "page frame rail, left 1",
+     "box": [
+      0.0,
+      42.0,
+      42.0,
+      300.0
+     ],
+     "clip": true,
+     "page_frame": "left",
+     "children": [
+      {
+       "name": "page frame rail piece, left 1",
+       "box": [
+        0.0,
+        -42.5,
+        918.0,
+        490.0
+       ],
+       "part": "frame.page.rails.t1"
+      }
+     ]
+    },
+    {
+     "name": "page frame rail, left 2",
+     "box": [
+      0.0,
+      342.0,
+      42.0,
+      295.0
+     ],
+     "clip": true,
+     "page_frame": "left",
+     "children": [
+      {
+       "name": "page frame rail piece, left 2",
+       "box": [
+        0.0,
+        -148.0,
+        918.0,
+        490.0
+       ],
+       "part": "frame.page.rails.t1",
+       "flip": "v"
+      }
+     ]
+    },
+    {
+     "name": "page frame rail, left 3",
+     "box": [
+      0.0,
+      637.0,
+      42.0,
+      401.0
+     ],
+     "clip": true,
+     "page_frame": "left",
+     "children": [
+      {
+       "name": "page frame rail piece, left 3",
+       "box": [
+        0.0,
+        -46.5,
+        918.0,
+        490.0
+       ],
+       "part": "frame.page.rails.t1"
+      }
+     ]
+    },
+    {
+     "name": "page frame rail, right 1",
+     "box": [
+      1878.0,
+      42.0,
+      42.0,
+      268.5
+     ],
+     "clip": true,
+     "page_frame": "right",
+     "children": [
+      {
+       "name": "page frame rail piece, right 1",
+       "box": [
+        -876.0,
+        -42.5,
+        918.0,
+        490.0
+       ],
+       "part": "frame.page.rails.t1"
+      }
+     ]
+    },
+    {
+     "name": "page frame rail, right 2",
+     "box": [
+      1878.0,
+      310.5,
+      42.0,
+      147.5
+     ],
+     "clip": true,
+     "page_frame": "right",
+     "children": [
+      {
+       "name": "page frame rail piece, right 2",
+       "box": [
+        -876.0,
+        -179.0,
+        918.0,
+        490.0
+       ],
+       "part": "frame.page.rails.t1",
+       "flip": "v"
+      }
+     ]
+    },
+    {
+     "name": "page frame rail, right 3",
+     "box": [
+      1878.0,
+      458.0,
+      42.0,
+      148.0
+     ],
+     "clip": true,
+     "page_frame": "right",
+     "children": [
+      {
+       "name": "page frame rail piece, right 3",
+       "box": [
+        -876.0,
+        -163.0,
+        918.0,
+        490.0
+       ],
+       "part": "frame.page.rails.t1"
+      }
+     ]
+    },
+    {
+     "name": "page frame rail, right 4",
+     "box": [
+      1878.0,
+      606.0,
+      42.0,
+      147.5
+     ],
+     "clip": true,
+     "page_frame": "right",
+     "children": [
+      {
+       "name": "page frame rail piece, right 4",
+       "box": [
+        -876.0,
+        -179.5,
+        918.0,
+        490.0
+       ],
+       "part": "frame.page.rails.t1",
+       "flip": "v"
+      }
+     ]
+    },
+    {
+     "name": "page frame rail, right 5",
+     "box": [
+      1878.0,
+      753.5,
+      42.0,
+      284.5
+     ],
+     "clip": true,
+     "page_frame": "right",
+     "children": [
+      {
+       "name": "page frame rail piece, right 5",
+       "box": [
+        -876.0,
+        -163.0,
+        918.0,
+        490.0
+       ],
+       "part": "frame.page.rails.t1"
+      }
+     ]
+    }
+   ],
+   "note": "STAND-IN: the page frame is laid from the kit's two pieces `frame.page.corners.t2` and `frame.page.rails.t1`, which both carry the status `fault` in the kit (P2C-147 (o)); it ends when the kit holds frame pieces that have passed"
+  },
+  {
+   "name": "title banner plate",
+   "box": [
+    638.0,
+    93.0,
+    644.0,
+    149.5
+   ],
+   "part": "header.plate",
+   "role": "read"
+  },
+  {
+   "name": "title banner word",
+   "box": [
+    675.0,
+    155.5,
+    570.0,
+    82.0
+   ],
+   "style": "title",
+   "size": 82.0,
+   "scales": false,
+   "line_height": 1.0,
+   "text_key": "menu.mount_won.title"
+  },
+  {
+   "name": "title banner crest",
+   "box": [
+    747.5,
+    48.0,
+    425.0,
+    112.0
+   ],
+   "bleed": true,
+   "children": [
+    {
+     "name": "title banner crest sprig left",
+     "box": [
+      0.0,
+      62.5,
+      175.5,
+      48.5
+     ],
+     "part": "panel.crest",
+     "bleed": true
+    },
+    {
+     "name": "title banner crest sprig right",
+     "box": [
+      249.5,
+      62.5,
+      175.5,
+      48.5
+     ],
+     "part": "panel.crest",
+     "flip": "h",
+     "bleed": true
+    },
+    {
+     "name": "title banner crest seal",
+     "box": [
+      156.5,
+      0.0,
+      112.0,
+      112.0
+     ],
+     "part": "seal",
+     "bleed": true,
+     "children": [
+      {
+       "name": "title banner crest seal star",
+       "box": [
+        29.0,
+        28.0,
+        53.5,
+        56.0
+       ],
+       "part": "seal.star.wax",
+       "bleed": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "key legend ground",
+   "box": [
+    48.0,
+    970.0,
+    573.0,
+    62.0
+   ],
+   "fill": "rgba(12,9,6,.75)"
+  },
+  {
+   "name": "key legend",
+   "box": [
+    59.0,
+    975.5,
+    551.0,
+    51.0
+   ],
+   "role": "read",
+   "children": [
+    {
+     "name": "cap Enter",
+     "box": [
+      0.0,
+      0.0,
+      125.0,
+      51.0
+     ],
+     "part": "key.wide",
+     "style": "small_bold",
+     "text": "Enter",
+     "free": true,
+     "size": 26,
+     "scales": true
+    },
+    {
+     "name": "legend CONTINUE",
+     "box": [
+      130.5,
+      0.0,
+      204.0,
+      51.0
+     ],
+     "style": "small",
+     "size": 26,
+     "scales": true,
+     "align": "left",
+     "text_key": "menu.mount_won.continue"
+    },
+    {
+     "name": "cap Esc",
+     "box": [
+      354.5,
+      0.0,
+      83.0,
+      51.0
+     ],
+     "part": "key.wide",
+     "style": "small_bold",
+     "text": "Esc",
+     "free": true,
+     "size": 26,
+     "scales": true
+    },
+    {
+     "name": "legend BACK",
+     "box": [
+      443.0,
+      0.0,
+      108.0,
+      51.0
+     ],
+     "style": "small",
+     "size": 26,
+     "scales": true,
+     "align": "left",
+     "text_key": "menu.common.back"
+    }
+   ]
+  },
+  {
+   "name": "mount name plate",
+   "box": [
+    456.0,
+    801.0,
+    1008.0,
+    109.0
+   ],
+   "part": "plate.name.mount",
+   "role": "read"
+  },
+  {
+   "name": "mount name word",
+   "box": [
+    590.0,
+    814.5,
+    740.0,
+    82.0
+   ],
+   "style": "title",
+   "size": 82.0,
+   "scales": false,
+   "line_height": 1.0,
+   "text_key": "menu.mount_won.name",
+   "vars": {
+    "mount_caps": "SABRE CAT"
+   }
+  },
+  {
+   "name": "rule left of the name",
+   "box": [
+    614.0,
+    855.0,
+    101.0,
+    1.0
+   ],
+   "fill": "linear-gradient(90deg,#0000,#b58a2e 40%,#b58a2e)"
+  },
+  {
+   "name": "rule right of the name",
+   "box": [
+    1205.0,
+    855.0,
+    101.0,
+    1.0
+   ],
+   "fill": "linear-gradient(90deg,#b58a2e,#b58a2e 60%,#0000)"
+  },
+  {
+   "name": "CONTINUE",
+   "box": [
+    736.0,
+    930.0,
+    448.0,
+    102.0
+   ],
+   "role": "primary",
+   "part": "button.gold",
+   "focus": true,
+   "style": "button_on_gold",
+   "size": 56.0,
+   "scales": false,
+   "text_key": "menu.mount_won.continue"
+  }
+ ]
+}

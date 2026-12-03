@@ -40,6 +40,8 @@ const isBody = (id: string): boolean => (held ?? bodyIds()).includes(id);
 /** The kinds of a body's page: the composed moments, one a kind. */
 export const PAGES = { body: 'entry', elite: 'elite_entry', lord: 'lord_entry', rule: 'land_rule_entry' } as const;
 const GRID = 'grid';
+/** The pane of a body's page, in a file. */
+const ENTRY = 'entry';
 const KIND = 'Kind and role';
 const LAND = 'Land';
 const cellOf = (id: string, cell: string): string | null => {
@@ -100,16 +102,42 @@ export const BESIDE: Readonly<Record<string, string>> = { [LAND_PAGES.lesson]: P
 /** Whether a body's page is the kind composed beside its own land's page. */
 export const fitsLand = (id: string, land: string): boolean => landOf(id) === land && bestiaryMoment(id) === BESIDE[landMoment(land)];
 /**
+ * The pages of the build's own: a land's page with a body's page of a kind the lists did not compose beside it
+ * (the lead's ruling of Dec 3, 2026, 8:22 AM MT: the land's pane from the land's file laid onto the body's own
+ * file, a layout of the build's own, not approved until Brandon has seen it). `besidePage` lays one; its
+ * moment's name holds the land's page, the body's page and the carry's mark of a file not approved.
+ */
+export const NOT_APPROVED = 'not_approved';
+export const pairMoment = (landPage: string, bodyPage: string): string => (BESIDE[landPage] === bodyPage ? landPage : `${landPage}_${bodyPage}_${NOT_APPROVED}`);
+/** The pairs of a land's page and a body's page that some body of the catalogue needs and the lists did not compose. */
+export function pairs(): { landPage: string; bodyPage: string; moment: string }[] {
+  const out: { landPage: string; bodyPage: string; moment: string }[] = [];
+  for (const landPage of Object.values(LAND_PAGES)) for (const bodyPage of Object.values(PAGES)) {
+    if (BESIDE[landPage] === bodyPage) continue;
+    if (!bodyIds().some((id) => bestiaryMoment(id) === bodyPage && landMoment(landOf(id)!) === landPage)) continue;
+    out.push({ landPage, bodyPage, moment: pairMoment(landPage, bodyPage) });
+  }
+  return out;
+}
+/** The moment of a land's page with a body of that land beside it, where `moments` (the road's) hold it; null where no file does. */
+export function besideMoment(id: string, land: string, moments: readonly string[] = []): string | null {
+  if (landOf(id) !== land) return null;
+  if (fitsLand(id, land)) return landMoment(land);
+  const pair = pairMoment(landMoment(land), bestiaryMoment(id)!);
+  return moments.includes(pair) ? pair : null;
+}
+/**
  * The moment of a view. With no land chosen, the body's page or the grid (`bestiaryMoment`). With a land
  * chosen: where a page stands alone (the phones), the land's page until a body is opened, then the body's;
- * where a page stands `beside` the grid, the land's page while the body opened is one the lists composed
- * beside it (`fitsLand`), and else the body's own moment, whose grid holds every land.
+ * where a page stands `beside` the grid, the land's page with the opened body beside it where a file holds
+ * the two (`besideMoment`: the lists' own, or one of the build's own among the road's `moments`), and else
+ * the body's own moment, whose grid holds every land.
  */
-export function viewMoment(view: BestiaryView, beside = false): string | null {
+export function viewMoment(view: BestiaryView, beside = false, moments: readonly string[] = []): string | null {
   const page = bestiaryMoment(view.opened ?? null);
   if (view.land === undefined) return page;
   if (!beside) return view.opened === undefined ? landMoment(view.land) : page;
-  return view.opened !== undefined && fitsLand(view.opened, view.land) ? landMoment(view.land) : page;
+  return (view.opened === undefined ? null : besideMoment(view.opened, view.land, moments)) ?? page;
 }
 
 /**
@@ -219,7 +247,7 @@ const WORDS = ' words';
  * with no group) the picture or the phases, the panel and the words that stand beside the header.
  */
 export function pageOf(elements: LayoutElement[]): LayoutElement[] {
-  const group = named(elements, 'entry');
+  const group = named(elements, ENTRY);
   if (group !== null) return [group];
   return named(elements, 'bodies') !== null ? [] : elements.filter((el) => el.name.startsWith(TILE) || el.name.startsWith('entry ') || el.name === 'phases');
 }
@@ -493,6 +521,45 @@ export function show(elements: LayoutElement[], view: BestiaryView, room?: Room)
 }
 
 /**
+ * A page of the build's own (`pairs`): the land's file with the body's page of the body's own file beside it.
+ * The body is the land's first of the kind the body's file was composed for; it is shown met, with the chosen
+ * tile's look, and its page is laid as `show` lays it on the body's file. Everything else is the land's file:
+ * the head, the row, the land's pane, the count.
+ */
+export function besidePage(land: LayoutFile, body: LayoutFile): LayoutFile {
+  const of = landIn(land.elements);
+  const [chosen, sample] = [entryIn(land.elements), entryIn(body.elements)];
+  if (of === null || chosen === null || sample === null) throw new Error("The Bestiary's page of a land with a body beside it is laid from a land's file and a body's file.");
+  const [landPage, bodyPage] = [landMoment(of), bestiaryMoment(sample)!];
+  const id = bodiesOf(of).find((b) => bestiaryMoment(b) === bodyPage);
+  if (id === undefined) throw new Error(`The land ${of} holds no body whose page is ${bodyPage}.`);
+  const base = shownView();
+  const right = structuredClone(body.elements);
+  show(right, { ...base, met: [...new Set([...base.met, sample, id])], opened: id }, body);
+  const left = structuredClone(land.elements);
+  const met = tilesOf(left).filter((t) => !isDark(t.tile)).map((t) => t.id);
+  show(left, { ...base, met: [...new Set([...met, id])], land: of }, land);
+  // The chosen look goes from the land file's body to this one.
+  type Loose = LayoutElement & Record<string, unknown>;
+  const [from, to] = [chosen, id].map((b) => tilesOf(left).find((t) => t.id === b)!.tile as Loose) as [Loose, Loose];
+  const nameIn = (tile: LayoutElement): LayoutElement | undefined => kids(tile).find((k) => k.name_id !== undefined);
+  if (from !== to) {
+    for (const k of ['part', 'effect']) {
+      [from[k], to[k]] = [to[k], from[k]];
+      for (const tile of [from, to]) if (tile[k] === undefined) delete tile[k];
+    }
+    const [a, b] = [nameIn(from), nameIn(to)];
+    if (a !== undefined && b !== undefined) [a.style, b.style] = [b.style, a.style];
+  }
+  const at = left.findIndex((el) => el.name === ENTRY);
+  const pane = right.find((el) => el.name === ENTRY);
+  if (at < 0 || pane === undefined) throw new Error("The Bestiary's files hold no pane of a body's page to lay beside the land's.");
+  left[at] = pane;
+  const moment = pairMoment(landPage, bodyPage);
+  return { ...land, screen: land.screen.endsWith(landPage) ? `${land.screen.slice(0, -landPage.length)}${moment}` : land.screen, elements: left };
+}
+
+/**
  * The road's view where it holds one (BindContext.view, as `press` left it) and this file is the page of the
  * body it opens (`bestiaryMoment`), with the boxes of that body's own words at the height they need. Until
  * the save exists the account is otherwise Save A. A file whose body that account has not met (the elite's,
@@ -531,7 +598,7 @@ export function closed(view: BestiaryView): BestiaryView {
  * tab and scroll"); with no page open, or where the page stands beside the grid (`beside`), it is null and the
  * road leaves the screen.
  */
-export function press(view: BestiaryView, control: string, beside = false): Step<BestiaryView> | null {
+export function press(view: BestiaryView, control: string, beside = false, moments: readonly string[] = []): Step<BestiaryView> | null {
   if (control === BACK) return view.opened !== undefined && !beside ? { kind: 'stay', view: closed(view) } : null;
   const tab = tabStep(view, control, screens[0]);
   if (tab !== null) return tab;
@@ -542,12 +609,13 @@ export function press(view: BestiaryView, control: string, beside = false): Step
   const land = rosters.find((l) => controlOf(`${CHIP}${nameOf(l.code)}`) === control);
   if (land !== undefined) {
     if (!beside) return { kind: 'stay', view: { ...view, land: land.code } };
-    const opened = view.opened !== undefined && fitsLand(view.opened, land.code) ? view.opened : bodiesOf(land.code).find((id) => view.met.includes(id) && fitsLand(id, land.code));
+    const held = (id: string): boolean => besideMoment(id, land.code, moments) !== null;
+    const opened = view.opened !== undefined && held(view.opened) ? view.opened : bodiesOf(land.code).find((id) => view.met.includes(id) && held(id));
     return opened === undefined ? null : { kind: 'stay', view: { ...view, land: land.code, opened } };
   }
   const body = bodyIds().find((id) => controlOf(`${TILE}${nameOf(id)}`) === control);
   if (body === undefined || !view.met.includes(body)) return null;
-  if (beside && view.land !== undefined && !fitsLand(body, view.land)) {
+  if (beside && view.land !== undefined && besideMoment(body, view.land, moments) === null) {
     const { land: _land, ...rest } = view;
     return { kind: 'stay', view: { ...rest, opened: body } };
   }

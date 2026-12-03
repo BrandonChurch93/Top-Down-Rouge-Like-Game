@@ -1,5 +1,15 @@
 {
  "source": "research/round7/compose/layouts",
+ "build": {
+  "source": "pipeline/compose/layouts",
+  "moments": [
+   "land_filter_selected_elite_entry_not_approved",
+   "land_filter_selected_lord_entry_not_approved",
+   "land_page_elite_entry_not_approved",
+   "land_page_entry_not_approved",
+   "land_page_lord_entry_not_approved"
+  ]
+ },
  "moments": [
   "elite_entry",
   "entry",
@@ -264,6 +274,36 @@
    "sha256": "fa3715aea70209eb7ae2809e179c948af2e220d7f37a494ac88d26a43aef111e",
    "bytes": 30027
   },
+  "land_filter_selected_elite_entry_not_approved_computer.json": {
+   "sha256": "be61c726e128cc8ea5a770ce3ca06059c66cf0384197e19232ba6747acd0b7d7",
+   "bytes": 31959,
+   "notApproved": true
+  },
+  "land_filter_selected_elite_entry_not_approved_computer_t125.json": {
+   "sha256": "be0d14596cf64323a280499a796188a3eaa260ab7a71588b83a93fad4a946680",
+   "bytes": 31544,
+   "notApproved": true
+  },
+  "land_filter_selected_elite_entry_not_approved_computer_t150.json": {
+   "sha256": "cf4a831c1e250b54541d1d46b71c0fe673a90f40f81b3e86172df5042f243804",
+   "bytes": 31216,
+   "notApproved": true
+  },
+  "land_filter_selected_elite_entry_not_approved_ipad.json": {
+   "sha256": "7e02f5e2e85a98ca33543c30ad9ae3af52f5cca7b0e767f3f5206bce5a2c6fd9",
+   "bytes": 30774,
+   "notApproved": true
+  },
+  "land_filter_selected_elite_entry_not_approved_ipad_t125.json": {
+   "sha256": "be33142eb4a8d0a239903ea023aeb507096bb80aabee07b22264ace3bc9e1d1d",
+   "bytes": 30914,
+   "notApproved": true
+  },
+  "land_filter_selected_elite_entry_not_approved_ipad_t150.json": {
+   "sha256": "c0db91315ae920f30aa2cd3256c318e7e50fa04d0c911fa0d0d02c8f796a570a",
+   "bytes": 30979,
+   "notApproved": true
+  },
   "land_filter_selected_ipad.json": {
    "sha256": "6b9dd612a921fcc0bad47217c1c940ba06b13da723eda6df0e17ae406a82a8e9",
    "bytes": 29806
@@ -275,6 +315,36 @@
   "land_filter_selected_ipad_t150.json": {
    "sha256": "10173eaaf4a6a8813d0c70b35c56be0b0335c67d0db8e234f711bd694b7422a5",
    "bytes": 29963
+  },
+  "land_filter_selected_lord_entry_not_approved_computer.json": {
+   "sha256": "d81cab506faabd44c62d9e4131629532eaf88aa8cae5d56ffe87f3a7dd61db13",
+   "bytes": 34573,
+   "notApproved": true
+  },
+  "land_filter_selected_lord_entry_not_approved_computer_t125.json": {
+   "sha256": "9685451b5ab5652c32641f8efbe4a3c9bd7671edd6b101a3d1f8cc07c15d554f",
+   "bytes": 34053,
+   "notApproved": true
+  },
+  "land_filter_selected_lord_entry_not_approved_computer_t150.json": {
+   "sha256": "f45e800f8fbe88dda433d1b2d22888b0219ade830a0d11baad524caba1a6f070",
+   "bytes": 33538,
+   "notApproved": true
+  },
+  "land_filter_selected_lord_entry_not_approved_ipad.json": {
+   "sha256": "5073bd6bee85d5168573d263bdd79ddd51f8d5df082b795ba9d572a74ecfd79d",
+   "bytes": 33621,
+   "notApproved": true
+  },
+  "land_filter_selected_lord_entry_not_approved_ipad_t125.json": {
+   "sha256": "b9018d5b5c1b46822751c92a1e8cc8ee18d71f4a45d020859ffe871e0c5b5240",
+   "bytes": 33196,
+   "notApproved": true
+  },
+  "land_filter_selected_lord_entry_not_approved_ipad_t150.json": {
+   "sha256": "0018aab565a567ad4f8584aacdc28d39f9ce534b6574daf7a765c41391d53fa9",
+   "bytes": 33253,
+   "notApproved": true
   },
   "land_filter_selected_sideways_phone.json": {
    "sha256": "9d37118609b7d5f3ff7fac7096592ed132998b045895eaa3a033117d3c252dc1",
@@ -312,6 +382,66 @@
    "sha256": "94586632ad32d8ef6c27233e329c2a959b07fe70b4a5fe5fe4659ea07cd1d0a4",
    "bytes": 31676
   },
+  "land_page_elite_entry_not_approved_computer.json": {
+   "sha256": "a69fc7f694b17fd610092e55af647e60acc5352aafb144d79d129a415fe62669",
+   "bytes": 32169,
+   "notApproved": true
+  },
+  "land_page_elite_entry_not_approved_computer_t125.json": {
+   "sha256": "f7d8c86eb028553fa49fafbc1b36c5d9349cb3ad7819c1f5a26596a8f16bab77",
+   "bytes": 32178,
+   "notApproved": true
+  },
+  "land_page_elite_entry_not_approved_computer_t150.json": {
+   "sha256": "0cd5031974fd386bfc526a7efb80981de11aa3cfc70a775e754291426ded1995",
+   "bytes": 31854,
+   "notApproved": true
+  },
+  "land_page_elite_entry_not_approved_ipad.json": {
+   "sha256": "58b4fcd7dae62f8fed9aff2cea54a409b986920a56c2298986a94d6da9b1d6ca",
+   "bytes": 31391,
+   "notApproved": true
+  },
+  "land_page_elite_entry_not_approved_ipad_t125.json": {
+   "sha256": "0ccf8ee037ceb766700cf63ec94a57c99eac5b58f58811b62f5d8571d05cb028",
+   "bytes": 31057,
+   "notApproved": true
+  },
+  "land_page_elite_entry_not_approved_ipad_t150.json": {
+   "sha256": "68860a950825b7d43c68310041fe43409117cf9a05caed0290c7ce3d2fe18333",
+   "bytes": 31135,
+   "notApproved": true
+  },
+  "land_page_entry_not_approved_computer.json": {
+   "sha256": "7f8e403e4f07b1cfb3fd82b08c7594d7cc436c648ea79dd049d3e5bbf59335c2",
+   "bytes": 30474,
+   "notApproved": true
+  },
+  "land_page_entry_not_approved_computer_t125.json": {
+   "sha256": "ddd976202d77260adac77740207245ec277c2eaff1b074754ab223d9e755b3e8",
+   "bytes": 30474,
+   "notApproved": true
+  },
+  "land_page_entry_not_approved_computer_t150.json": {
+   "sha256": "78ed9a9b1eb8645b4b8409a1d3cc5b8de129f92da00de6d355eedbc188de9d5a",
+   "bytes": 30145,
+   "notApproved": true
+  },
+  "land_page_entry_not_approved_ipad.json": {
+   "sha256": "591b31e7ba5829575b6a2ce4774186a054cfb5fd9d6518912e6ad8b45f096bb6",
+   "bytes": 29652,
+   "notApproved": true
+  },
+  "land_page_entry_not_approved_ipad_t125.json": {
+   "sha256": "f50ab3f8a0267e8079253eac23a063f372d331cbacfc64436f3891ef434bbde4",
+   "bytes": 29315,
+   "notApproved": true
+  },
+  "land_page_entry_not_approved_ipad_t150.json": {
+   "sha256": "9b56a38d053c45d0c92bb84a67ea24b78224d458db2b3ddc0c4f156b7fef8e80",
+   "bytes": 29391,
+   "notApproved": true
+  },
   "land_page_ipad.json": {
    "sha256": "876bbe4e2ecd35798f4812f29aa135fcc32b776b59b77fd7882d6045c0e2e77f",
    "bytes": 31509
@@ -323,6 +453,36 @@
   "land_page_ipad_t150.json": {
    "sha256": "2fedc0263362aa011803b0b27eb025e98bdbd90ae71031c0ef8d852cde68f176",
    "bytes": 31212
+  },
+  "land_page_lord_entry_not_approved_computer.json": {
+   "sha256": "cc20c10a15b2d36a1d730cfa6bd899ea55e81debb264573c9bf1a80cdfd36230",
+   "bytes": 34870,
+   "notApproved": true
+  },
+  "land_page_lord_entry_not_approved_computer_t125.json": {
+   "sha256": "085cdfb52cf72996e86930bd7dd7bc8bdd091b33002e7d1b4d7c76abc191a170",
+   "bytes": 34782,
+   "notApproved": true
+  },
+  "land_page_lord_entry_not_approved_computer_t150.json": {
+   "sha256": "d709a0437edab89438a70ba68a73a20525312e4c106f7dcb380b9b99fe1eca7a",
+   "bytes": 34233,
+   "notApproved": true
+  },
+  "land_page_lord_entry_not_approved_ipad.json": {
+   "sha256": "358b18ba94a419a59fdb5a60e2f0029dcf831a0d9e1279daba5113a2b32fb6ce",
+   "bytes": 34328,
+   "notApproved": true
+  },
+  "land_page_lord_entry_not_approved_ipad_t125.json": {
+   "sha256": "5a6a9ab909ddee81d8a24cb9540ecb6234e2f7a092d967230de8c8100334cda9",
+   "bytes": 33424,
+   "notApproved": true
+  },
+  "land_page_lord_entry_not_approved_ipad_t150.json": {
+   "sha256": "5d3d8ed4a3f8ca7d6ffe066a00b23f8cc9c375cca21600c0da1c4a0fc3b52fed",
+   "bytes": 33574,
+   "notApproved": true
   },
   "land_page_sideways_phone.json": {
    "sha256": "bb3aa06add0c763bd3f650fbb1f5b2e5ef4ce0ae67d5578b97c378022d5b9ba1",
