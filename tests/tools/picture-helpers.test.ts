@@ -312,11 +312,11 @@ describe('pack: the reviewers\' pack', () => {
   });
   it('writes files that carry nothing of where they came from, and the key apart', () => {
     // A source that names itself inside the file, as a maker's text would.
-    const secret = 'dusk-knight-builder-take';
-    const named = join(work, `${secret}.png`);
+    const maker = 'dusk-knight-builder-take';
+    const named = join(work, `${maker}.png`);
     const p = ramp(24, 16);
     const rows = Array.from({ length: 16 }, (_, y) => [...p.data.subarray(y * 96, (y + 1) * 96)]);
-    writeFileSync(named, handPng(24, 16, 8, 6, rows, 4, { extra: [chunk('tEXt', Buffer.from(`Source\0${secret}`, 'latin1'))] }));
+    writeFileSync(named, handPng(24, 16, 8, 6, rows, 4, { extra: [chunk('tEXt', Buffer.from(`Source\0${maker}`, 'latin1'))] }));
     const other = join(work, 'anchor.png');
     writeFileSync(other, encodePng(ramp(16, 24)));
     const folder = join(work, 'sent');
@@ -327,7 +327,7 @@ describe('pack: the reviewers\' pack', () => {
     for (const f of readdirSync(folder)) {
       const bytes = readFileSync(join(folder, f));
       expect(pngChunks(bytes).map((c: { type: string }) => c.type), f).toEqual(['IHDR', 'IDAT', 'IEND']);
-      expect(bytes.includes(Buffer.from(secret)), f).toBe(false);
+      expect(bytes.includes(Buffer.from(maker)), f).toBe(false);
     }
     expect(r.stdout).toMatch(/to know: the pictures are of 3 sizes/);
     const record = JSON.parse(readFileSync(key, 'utf8'));
@@ -335,7 +335,7 @@ describe('pack: the reviewers\' pack', () => {
     expect(record.files.map((f: { name: string }) => f.name)).toEqual(['01.png', '02.png', '03.png']);
     const cropped = record.files.find((f: { box: unknown }) => f.box !== null);
     expect(cropped).toMatchObject({ box: { x: 2, y: 3, w: 8, h: 8 }, width: 8, height: 8, scale: 1 });
-    expect(cropped.from.file).toContain(secret);
+    expect(cropped.from.file).toContain(maker);
     expect(pixelsSha256(decodePng(readFileSync(join(folder, cropped.name))))).toBe(pixelsSha256(crop(p, { x: 2, y: 3, w: 8, h: 8 })));
     // The same pictures in another order give the same pack; a second run leaves no file of the first.
     const again = run('pack.mjs', '--name', 'trial', other, named, '--out', folder, '--key', key);

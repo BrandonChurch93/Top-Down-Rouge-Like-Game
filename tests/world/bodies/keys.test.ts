@@ -9,8 +9,11 @@ import { planTable } from '../../../src/data/plan-tables';
 
 /** Each body: its part, its look, its class in the plan's table, and which side of the approved key stands for the drawn length. */
 const BODIES = [
-  { name: 'Boar Raider', part: 'body-la1-boar-raider', look: 'enemy_la1_boar_raider', className: 'Fodder', side: 'heightPx' },
-  { name: 'Gargoyle Hound', part: 'body-la1-gargoyle-hound', look: 'enemy_la1_gargoyle_hound', className: 'Light', side: 'lengthPx' },
+  { name: 'Boar Raider', part: 'body-la1-boar-raider', look: 'enemy_la1_boar_raider', className: 'Fodder', side: 'heightPx', form: 'regular', of: '' },
+  { name: 'Gargoyle Hound', part: 'body-la1-gargoyle-hound', look: 'enemy_la1_gargoyle_hound', className: 'Light', side: 'lengthPx', form: 'regular', of: '' },
+  // the elite of each: the regular's keys at the Elite's length (assets-src/<part>/make.py)
+  { name: 'elite Boar Raider', part: 'body-la1-boar-raider-elite', look: 'enemy_la1_boar_raider', className: 'Elite', side: 'heightPx', form: 'elite', of: 'body-la1-boar-raider' },
+  { name: 'elite Gargoyle Hound', part: 'body-la1-gargoyle-hound-elite', look: 'enemy_la1_gargoyle_hound', className: 'Elite', side: 'lengthPx', form: 'elite', of: 'body-la1-gargoyle-hound' },
 ] as const;
 
 interface Part {
@@ -119,7 +122,13 @@ describe(`the ${B.name}'s keys`, () => {
 
   it('is the body of the data', () => {
     expect(part.part).toBe(B.part);
-    expect(part.looks[0]).toMatchObject({ kind: 'enemy', look: B.look, form: 'regular' });
+    expect(part.looks[0]).toMatchObject({ kind: 'enemy', look: B.look, form: B.form });
+  });
+
+  it.skipIf(B.of === '')('holds, as an elite, its regular\'s keys and the tool\'s files byte for byte', () => {
+    const sha = (file: string): string => createHash('sha256').update(readFileSync(file)).digest('hex');
+    const files = [...Object.keys(index.keys).map((k) => `keys/${k}.png`), ...new Set(Object.values(index.keys).map((k) => k.sheet)), 'keys/index.json', 'keys.json'];
+    for (const f of files) expect(sha(join(PART, f)), f).toBe(sha(join('assets-src', B.of, f)));
   });
 });
 }

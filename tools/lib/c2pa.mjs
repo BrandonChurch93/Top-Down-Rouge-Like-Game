@@ -4,8 +4,10 @@
 // assertions and claim are CBOR (MEASURED by the lead on Dec 3, 2026, 1:13 AM MT, on nine files; ASSETS.md,
 // "Whether the tool's files carry a mark"). This file walks the chunks, the boxes and the CBOR and gives what
 // the block says of the making: the model (`softwareAgent`), the maker's service (`claim_generator_info`),
-// the second (`when`) and the source type (`digitalSourceType`). It checks no signature: it reads what the
-// block says, not whether the block is true.
+// the second (`when`) and the source type (`digitalSourceType`). A JPEG file holds the same store in its
+// APP11 segments and a WebP file in its chunk `C2PA` (C2PA, the embedding of a manifest in each kind of
+// file); both are read here too. It checks no signature: it reads what the block says, not whether the
+// block is true (that is tools/lib/c2pa-proof.mjs).
 //
 // Pure: bytes in, words out (tests/tools/marks.test.ts builds its own files).
 
@@ -188,17 +190,113 @@ export function readBlock(block) {
   return made;
 }
 
+/** Where a file of each kind holds its block. */
+export const BLOCK_PLACE = { png: BLOCK_CHUNK, jpeg: 'APP11', webp: 'C2PA' };
+
+/**
+ * The kind of a picture file by its first bytes: `png`, `jpeg`, `webp`, or null.
+ * @param {Uint8Array} bytes
+ */
+export function kindOf(bytes) {
+  if (bytes.length >= PNG_SIGN.length && PNG_SIGN.every((b, i) => bytes[i] === b)) return 'png';
+  if (bytes.length >= 3 && bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff) return 'jpeg';
+  const word = (at) => String.fromCharCode(bytes[at], bytes[at + 1], bytes[at + 2], bytes[at + 3]);
+  if (bytes.length >= 12 && word(0) === 'RIFF' && word(8) === 'WEBP') return 'webp';
+  return null;
+}
+
+/**
+ * The blocks of a JPEG file: the JUMBF boxes carried in its APP11 segments (ISO 19566-5: each segment holds
+ * the letters `JP`, the box's number, the packet's number from 1, the box's head again, and a piece of the
+ * box), each put together in the order of its packets. The segments are read up to the picture's own data.
+ * @param {Uint8Array} bytes @returns {Uint8Array[]} each a whole box, head and all
+ */
+export function jpegBlocks(bytes) {
+  const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+  /** @type {Map<number, { z: number, head: Uint8Array, piece: Uint8Array }[]>} */
+  const boxes = new Map();
+  let at = 2;
+  while (at + 4 <= bytes.length) {
+    if (bytes[at] !== 0xff) throw new Error(`byte ${at} is no marker of a JPEG file`);
+    const marker = bytes[at + 1];
+    if (marker === 0xff) { at += 1; continue; }
+    // The picture's own data follows the start of scan; the end of the image ends the file.
+    if (marker === 0xda || marker === 0xd9) break;
+    if ((marker >= 0xd0 && marker <= 0xd7) || marker === 0x01) { at += 2; continue; }
+    const length = view.getUint16(at + 2);
+    const end = at + 2 + length;
+    if (length < 2 || end > bytes.length) throw new Error(`the segment at byte ${at} runs past the file's end`);
+    if (marker === 0xeb && length >= 2 + 2 + 2 + 4 + 8 && bytes[at + 4] === 0x4a && bytes[at + 5] === 0x50) {
+      const en = view.getUint16(at + 6);
+      const z = view.getUint32(at + 8);
+      const headLength = view.getUint32(at + 12) === 1 ? 16 : 8;
+      const list = boxes.get(en) ?? [];
+      list.push({ z, head: bytes.subarray(at + 12, at + 12 + headLength), piece: bytes.subarray(at + 12 + headLength, end) });
+      boxes.set(en, list);
+    }
+    at = end;
+  }
+  const out = [];
+  for (const list of boxes.values()) {
+    list.sort((a, b) => a.z - b.z);
+    const whole = new Uint8Array(list[0].head.length + list.reduce((a, p) => a + p.piece.length, 0));
+    whole.set(list[0].head, 0);
+    let to = list[0].head.length;
+    for (const p of list) { whole.set(p.piece, to); to += p.piece.length; }
+    out.push(whole);
+  }
+  return out;
+}
+
+/**
+ * The chunks of a WebP file (RIFF): each its four letters and its bytes.
+ * @param {Uint8Array} bytes @returns {{ type: string, data: Uint8Array }[]}
+ */
+export function webpChunks(bytes) {
+  const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+  const out = [];
+  let at = 12;
+  while (at + 8 <= bytes.length) {
+    const type = String.fromCharCode(bytes[at], bytes[at + 1], bytes[at + 2], bytes[at + 3]);
+    const length = view.getUint32(at + 4, true);
+    if (at + 8 + length > bytes.length) throw new Error(`the chunk ${type} at byte ${at} runs past the file's end`);
+    out.push({ type, data: bytes.subarray(at + 8, at + 8 + length) });
+    at += 8 + length + (length % 2);
+  }
+  return out;
+}
+
+/** Is this run of boxes a content credentials store (a superbox labelled `c2pa`)? */
+function isStore(data) {
+  try { return jumbfBoxes(data).some((b) => b.type === 'jumb' && b.label === 'c2pa'); } catch { return false; }
+}
+
+/**
+ * The blocks a picture file holds, by its kind, and where that kind holds them. Throws on a file that is none
+ * of the three kinds or whose parts run past its end.
+ * @param {Uint8Array} bytes @returns {{ kind: string, place: string, blocks: Uint8Array[] }}
+ */
+export function blocksOf(bytes) {
+  const kind = kindOf(bytes);
+  if (kind === 'png') return { kind, place: BLOCK_PLACE.png, blocks: pngChunks(bytes).filter((c) => c.type === BLOCK_CHUNK).map((c) => c.data) };
+  // A JPEG file's APP11 boxes may hold other things than a store: only a store is a block.
+  if (kind === 'jpeg') return { kind, place: BLOCK_PLACE.jpeg, blocks: jpegBlocks(bytes).filter(isStore) };
+  if (kind === 'webp') return { kind, place: BLOCK_PLACE.webp, blocks: webpChunks(bytes).filter((c) => c.type === 'C2PA').map((c) => c.data) };
+  throw new Error('not a PNG, a JPEG or a WebP file');
+}
+
 /**
  * A picture's block, read from the file's bytes. `block` is false when the file carries none; `fault` says
  * why a file or a block could not be read (then nothing is known of it, which is not the same as none).
+ * `place` is where a file of its kind holds a block; `data` the block's bytes, for the one who asks more of it.
  * @param {Uint8Array} bytes
  */
 export function markOf(bytes) {
-  let chunks;
-  try { chunks = pngChunks(bytes); } catch (e) { return { block: null, bytes: 0, fault: String(e.message ?? e), made: null }; }
-  const blocks = chunks.filter((c) => c.type === BLOCK_CHUNK);
-  if (blocks.length === 0) return { block: false, bytes: 0, fault: null, made: null };
+  let found;
+  try { found = blocksOf(bytes); } catch (e) { return { block: null, bytes: 0, fault: String(e.message ?? e), made: null, place: null, data: null }; }
+  const { blocks, place } = found;
+  if (blocks.length === 0) return { block: false, bytes: 0, fault: null, made: null, place, data: null };
   const block = blocks[blocks.length - 1];
-  try { return { block: true, bytes: block.data.length, fault: null, made: readBlock(block.data) }; }
-  catch (e) { return { block: true, bytes: block.data.length, fault: String(e.message ?? e), made: null }; }
+  try { return { block: true, bytes: block.length, fault: null, made: readBlock(block), place, data: block }; }
+  catch (e) { return { block: true, bytes: block.length, fault: String(e.message ?? e), made: null, place, data: block }; }
 }

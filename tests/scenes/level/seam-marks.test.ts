@@ -127,6 +127,40 @@ describe('the scene\'s marks over a painted body, and the blow\'s way on a spark
     expect(numberOf(over).size2).toBeGreaterThan(drawnHeightL(body.radius));
   });
 
+  it('starts a damage number over a painted body with no health mark clear of the body\'s drawn top (R12)', () => {
+    for (const window of PHASE_1_WINDOWS) {
+      const dev = demoScene(aspectOf(window));
+      const state = dev.state;
+      const weapon = state.meta.start.loadout.starter;
+      const body = state.enemies.find((e) => !e.gone && !FORMS_WITH_HEALTH.includes(e.form))!;
+      const hit = (): SimEvent => ({ type: 'enemyHit', tick: state.clock.tick, id: body.id, weapon, amount: body.maxHp, crit: true, pos: { ...body.pos } });
+      const numberOf = (model: SceneModel): DrawItem => copy(model.list(state, 0)).find((item) => item.kind === 'number')!;
+      const digitsOf = (item: DrawItem): Part[] => {
+        const rec = recorder();
+        expect(layItem(item, rec.sink)).toBe(false);
+        return rec.parts;
+      };
+      // Over the stand-in's disk the figure starts at the blow's place, as it did.
+      const plain = new SceneModel();
+      plain.tick(state, [hit()]);
+      expect(numberOf(plain).size2).toBe(0);
+      const low = Math.max(...digitsOf(numberOf(plain)).map((p) => p.y + p.sy / 2));
+      register('enemy', ANY, ANY, () => {});
+      painted = true;
+      const over = new SceneModel();
+      over.tick(state, [hit()]);
+      const number = numberOf(over);
+      expect(number.size2).toBe(drawnHeightL(body.radius));
+      const digits = digitsOf(number);
+      expect(digits.length).toBeGreaterThan(0);
+      // Every stroke of the figure lies above the drawn top of the body, whose feet are at its place.
+      for (const p of digits) expect(p.y + p.sy / 2).toBeLessThan(body.pos.y - drawnHeightL(body.radius));
+      expect(Math.max(...digits.map((p) => p.y + p.sy / 2))).toBeLessThan(low);
+      unregister('enemy', ANY, ANY);
+      painted = false;
+    }
+  });
+
   it('gives a spark the direction of the blow: from the rider to the place it landed, and his facing where they are one place (R15)', () => {
     const run = madeRun();
     const state = run.dev.state;

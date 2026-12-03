@@ -1,0 +1,9 @@
+A sprite sheet of four game pickups, cut-outs on a fully transparent background: the four objects of the bottom row of picture 1 painted once more, the same shapes, the same colours, the same view from the front and steeply from above, in one row with wide clear empty space between them, none touching another, all four about the same size.
+
+Left to right: the golden-brown roast haunch of meat on the bone, its pale bone end pointing up to the right; the curved war horn of pale ivory with its brass bands, brass mouthpiece and leather strap, lying on its side; the small squat powder keg of dark wood with two iron hoops and a short unlit rope fuse in its lid, standing upright; the small round-bellied glass phial with a cork and a thin brass collar, half full of still pale teal-blue water.
+
+Each object has a crisp dark outline all round it, as in picture 1. No shadow at all: nothing under or beside any object, no ground, no floor, no grass; the game lays the shadows itself.
+
+Style and finish: the hand-painted game art of picture 2 (the finished game view): rich painterly colour, a little worn and hand-brushed rather than glossy, few and large parts, so that each still reads when it is drawn only 35 pixels wide. Light from the upper left. The haunch is a warm golden brown, as roasted meat, never red.
+
+No letters, no numbers, no symbols, no emblems, no red, no crimson, no orange-red, no magenta, no pink, no flame, no spark, no sparkle stars, no glow, no shadow, no people, no frame, no border, no background colour, no text.
