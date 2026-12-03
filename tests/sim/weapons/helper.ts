@@ -4,7 +4,7 @@
 // typed here: every expected number is read from the data or from the plan's own check files.
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { weapons as weaponRows } from '../../../src/data/index';
+import { settings, weapons as weaponRows } from '../../../src/data/index';
 import { makeFixture, stepSeconds, stubEnemies } from '../../../src/sim/contract/index';
 import type { EnemiesModule, Enemy, EnemyHit, Fixture, FixtureOptions, Slot } from '../../../src/sim/contract/index';
 import { weapons } from '../../../src/sim/weapons/index';
@@ -60,18 +60,43 @@ export function still(fx: Fixture, dx: number, dy: number, form: Enemy['form'] =
   });
 }
 
-/** Step 7 alone for `ticks` ticks: the weapons fire, the clock goes on. */
-export function run(fx: Fixture, ticks: number): void {
+/** Step 7 alone for `ticks` ticks: the weapons fire, the clock goes on. `each` runs before every tick's fire. */
+export function run(fx: Fixture, ticks: number, each?: (fx: Fixture) => void): void {
   for (let i = 0; i < ticks; i++) {
+    each?.(fx);
     weapons.fire(fx.state, fx.ctx);
     fx.state.clock.tick += 1;
   }
 }
 
+/**
+ * Takes Rot and Shock off every body: the check's columns count neither (BALANCE-weapons.md l.57: they are
+ * cross-weapon bonuses, shown apart), so a row is read with the marks lifted before each tick.
+ */
+export function liftMarks(fx: Fixture): void {
+  for (const e of fx.state.enemies) {
+    delete e.status['rot'];
+    delete e.status['shock'];
+  }
+}
+
+/** The knight rides straight along his facing at the build's mount speed, and every body rides with him. */
+export function rideStraight(fx: Fixture): void {
+  const r = fx.state.rider;
+  const step = fx.state.build.derived.mountSpeed * stepSeconds() * r.facing;
+  r.prev = { ...r.pos };
+  r.pos.x += step;
+  fx.state.view.x += step;
+  for (const e of fx.state.enemies) {
+    e.prev = { ...e.pos };
+    e.pos.x += step;
+  }
+}
+
 /** The damage a second sent in `ticks` ticks of step 7, counted from now. */
-export function dps(fx: WeaponFixture, ticks: number): number {
+export function dps(fx: WeaponFixture, ticks: number, each?: (fx: Fixture) => void): number {
   const from = fx.hits.length;
-  run(fx, ticks);
+  run(fx, ticks, each);
   let sum = 0;
   for (let i = from; i < fx.hits.length; i++) sum += fx.hits[i]!.amount;
   return sum / (ticks * stepSeconds());
@@ -107,4 +132,38 @@ export function impliedCrowd(row: CheckRow): { low: number; high: number; share:
   const n = row.crowd / row.one;
   const low = Math.floor(n);
   return { low, high: low + 1, share: n - low };
+}
+
+/**
+ * The steady damage a second of a weapon whose period is `periodS`: whole periods enough for its marks to
+ * stand at their steady count (as many periods as a damage-over-time tick has simulation ticks), and as many
+ * again to measure.
+ */
+export function settled(fx: WeaponFixture, periodS: number, each?: (fx: Fixture) => void): number {
+  const span = fx.ctx.ticks(periodS) * fx.ctx.ticks(fx.data.number('status_dot_tick_s'));
+  run(fx, span, each);
+  return dps(fx, span, each);
+}
+
+/**
+ * The Crowd column, read between the two whole crowds either side of the crowd the row implies.
+ * PICK (game-plan/model/check_weapons.py, the ev_ functions): the model's crowd is no whole count of foes.
+ * The crowd a row implies is Crowd over One target; `measure(n)` runs a crowd of n; the reading between the
+ * two is held to the check's own tolerance (TOL).
+ */
+export function crowdReads(row: CheckRow, measure: (n: number) => number): { read: number; off: number } {
+  const { low, high, share } = impliedCrowd(row);
+  const a = measure(low);
+  const b = measure(high);
+  const read = a + (b - a) * share;
+  return { read, off: Math.abs(read - row.crowd) / row.crowd };
+}
+
+/** A setting's value for a check row: the rank's entry of the list, or the `_evolved` setting. */
+export function rowSetting(name: string, row: CheckRow): number {
+  const s = settings as Record<string, { value: unknown } | undefined>;
+  const evolved = s[`${name}_evolved`];
+  if (row.form === 'evolved' && evolved) return evolved.value as number;
+  const v = s[name]!.value;
+  return Array.isArray(v) ? (v[row.rank - 1] as number) : (v as number);
 }
