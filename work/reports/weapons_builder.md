@@ -2,7 +2,7 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
-## Notes after the rev (Dec 3, 2026, 1:35 AM MT)
+## Notes after the rev (Dec 3, 2026, 1:32 AM MT by the clock; my two S1 mails are headed 1:34 AM, two minutes fast)
 
 - The lead, 1:30 AM MT: 2c7c1f7 is not listed while run-wall.test.ts is red on it. It is green on main b9888f88 (STATED by the lead; not run by me). After T21 LANDED: merge main and agent/weapons-2 97ddf21 (its report file and main alone, STATED by the helper), run the whole, mail one green rev for both branches.
 - A real ride a fusion: yes after T21 LANDED, by the one change of tests/sim/weapons/real_ride.ts, with the stand-ins' end (the lead).
