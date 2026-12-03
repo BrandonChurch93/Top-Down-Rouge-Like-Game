@@ -383,6 +383,15 @@ for (const shape of HAZARD_SHAPES) {
  */
 export const WARNING_ENTRY = 'entry';
 
+/**
+ * STOPGAP (the lead's order, Dec 3, 2026, 7:50 AM MT): the look the scene lays an entry mark with today, a
+ * circle's, as before R27. On main 7fcf9876 the marks' painter is named for every look of `warning` and
+ * its `cardOf` (src/world/marks/paint.ts l.53) has no case for `entry`: the picture threw in the Giant Boar
+ * Raider's War Cry of the built page. The cure is the marks' painter's (Q6: the case in `cardOf`). When
+ * that case is on main this line reads `= WARNING_ENTRY` again, and nothing else changes.
+ */
+export const ENTRY_MARK_LOOK: string = 'circle' satisfies HazardShape;
+
 /** Every look of the row `warning`: the four shapes of an event's mark, and the entry mark. */
 export const WARNING_LOOKS: readonly string[] = [...HAZARD_SHAPES, WARNING_ENTRY];
 

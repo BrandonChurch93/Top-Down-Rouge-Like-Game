@@ -11,7 +11,7 @@ import { CLOCKWISE, enemyById, leftOf, parseLevelId, stepSeconds, ticksOf } from
 import type { BossFight, Enemy, EnemyForm, Hazard, SimEvent, Solid, State, WeaponShape } from '../../sim/contract/index';
 import {
   ELITE_FORMS, FLAG, FORMS_WITH_HEALTH, MOUNT_HALF_LENGTH_L, SPARK_GUARD, eliteGoing, arenaBandFadesS, arenaWallRisesS, blankItem, bodyLook, coinLook, cutFadeS, damageNumbersWord, gemLook, hazardLook, hitFlashMostPerS, hitFlashS, isBigHit,
-  pickupLook, pickupSize, propLook, riderHitShakeL, riderRadius, shakeNumbers, slamShakeL, veteranFromLevel, warningLook, windShare, LORD_ROLE, MARK_DRAW_ORDER, SHAPE_KEPT_S, WARNING_ENTRY, WIND_UP_FORMS, RING_GOING,
+  pickupLook, pickupSize, propLook, riderHitShakeL, riderRadius, shakeNumbers, slamShakeL, veteranFromLevel, warningLook, windShare, LORD_ROLE, MARK_DRAW_ORDER, SHAPE_KEPT_S, ENTRY_MARK_LOOK, WIND_UP_FORMS, RING_GOING,
 } from './kinds';
 import type { DrawItem, ItemKind, RingLook } from './kinds';
 import { BodyMoments, drawnHeightL, facingAtFirst, paintedHealthBarLift, paintedHealthBarTop } from './bodies';
@@ -1177,7 +1177,7 @@ export class SceneModel {
       const y = m['y'];
       if (typeof x !== 'number' || typeof y !== 'number') continue;
       const it = this.item('warning', k, x, y, this.riderR);
-      it.look = WARNING_ENTRY;
+      it.look = ENTRY_MARK_LOOK; // STOPGAP: kinds.ts, ENTRY_MARK_LOOK (WARNING_ENTRY again once Q6's case is on main)
       it.form = call.phase;
       it.t = t;
       it.liveAt = call.liveAt;

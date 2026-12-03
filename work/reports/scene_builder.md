@@ -3,6 +3,33 @@
 Every claim is MEASURED (run by F: the command and the number), STATED (read, not run) or UNKNOWN.
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
+## SCENE 26: STOPGAP, the entry mark's look back to a circle's (written Dec 3, 7:53 AM MT)
+
+Branch `agent/scene-26`, on SCENE 25 2d82deea (it holds 22 to 25). The lead's order of 7:50 AM MT.
+
+- `src/scenes/level/kinds.ts`: `ENTRY_MARK_LOOK = 'circle'`, with the comment that names the cure (the case
+  for `entry` in `cardOf`, src/world/marks/paint.ts l.53, ordered of Q6) as the line that takes it out:
+  when that case is on main the constant reads `= WARNING_ENTRY` again. `src/scenes/level/model.ts`
+  (wallMarks): the one line, `it.look = ENTRY_MARK_LOOK`. `WARNING_ENTRY` and `WARNING_LOOKS` stand as they
+  were (the row of warnings still names `entry`, so a test of Q6 over every look the scene can lay finds it).
+- `tests/scenes/level/entry-mark.test.ts` (new, 2 tests): the marks' painters registered as the built page
+  registers them (`installMarks`), a War Cry call walked from the first tick of its tell to the tick after
+  it is spent in the three windows of Phase 1, two pictures a tick, every thing laid through `layItem`: no
+  throw; each entry mark laid by the painter with at least one part. PLAINLY: the state is the scene's demo
+  state with the call put on it by hand as the boss's module keeps it (fight.own: attack, hazard, marks),
+  its ring holder given the form `giant`; it is NO ride by the rules to the giant, and the built page was
+  not run again on this rev.
+- `tests/scenes/level/model.test.ts`: the entry marks are found by `ENTRY_MARK_LOOK`.
+- MEASURED control: with `ENTRY_MARK_LOOK = WARNING_ENTRY` the new test fails with "wide, tick 60: ... The
+  marks have no shape "entry" (warning 0, look "entry")"; put back, it passes.
+- MEASURED 7:52 AM MT on the working tree that became this rev: `npx tsc --noEmit` clean; `npx vitest run
+  tests/scenes/level tests/no-clock.test.ts tests/engine-math.test.ts`: 30 files, 201 passed, 0 failed, 0
+  skipped; `node pipeline/parts.mjs --check` PASS; `npm run build` exit 0, 0 outside addresses.
+- NOT DONE: a ride by the rules through the War Cry in a test (about 18600 ticks with the knight kept alive:
+  too long for my folder's quick list); the built page on this rev; the whole `npm test`.
+- What is seen changes: an entry mark is painted as a round danger mark of the knight's radius (as before
+  R27), not as an entry mark of its own. NOT looked at on a still of this rev.
+
 ## SCENE 25: main 7fcf9876 merged; the wind-up seen in four windows; the ring-spot still in the other three; four rows of update 17; the scene's side of O59 (written Dec 3, 7:48 AM MT)
 
 Branch `agent/scene-25`, on SCENE 24 801f78e0 (it holds 22, 23 and 24): five commits of code before the
