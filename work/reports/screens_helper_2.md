@@ -6,6 +6,128 @@ tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a
 
 ## Revs (newest on top)
 
+### After the lead's mail of 4:25 AM MT on SCREEN ROAD 0b93eedc (no code moved)
+
+- MISSING MOMENT, Main's lock tip: Main is composed in two moments, `early_locked` and `saved`; none shows a
+  locked door pressed. Asked by game-plan/SCREENS-menus.md l.576 ("Selecting a locked entry opens the
+  `tooltip` part with its lock line (`menu.main.codex_lock`, `menu.main.stable_lock`; LR243)", and on the
+  upright phone "a notice plate with no pointer"). Missing: a moment of `main_menu` with the tip open over
+  the Codex and one over the Stable (say `lock_tip_codex`, `lock_tip_stable`), in the four windows. The
+  reducer holds the tip (`MainView.tip`); nothing is drawn by guess.
+- MISSING MOMENT, the Loadout's turn: the Loadout is composed in two moments, `save_a` and `focus_ride_out`,
+  both with the figure as it first stands. Asked by game-plan/GAME-PLAN-settings.md l.295, the table of
+  bindings by screen, the row "Store, Outfitter, Loadout, Stable | Turn the plinth" (45 deg a tap). Missing:
+  a moment of `loadout` with the figure turned (say `turned`), as the Store, the Outfitter and the Stable
+  have none either: on all four the turn is a field of the view and no picture of a turned figure is carried.
+- QUESTION 1 ruled: both doors locked until the app gives `account.doors`; the save's seat names what tells
+  the first boss kill and the first mutation. QUESTION 2 ruled: Level Select opens `world_map`; G moves the app.
+- K1's seam for the Settings with packs on (`settingsLayout(where, family, textPct)`: one of the 51 carried
+  `packs_` files, the restore row's state bound): YES. My binder lays no restore row and needs no change:
+  it finds a row by its setting's label on whatever file it is handed and the Save group holds none, so a
+  `packs_` file leaves the binder as K1 laid it (MEASURED: a test added to tests/ui/binders/settings.test.ts
+  binds every file that holds no row of a setting, the `packs_` files among them, under four views, with
+  its siblings and alone, and each is equal to the file as it came; 14 of 14 in that file pass). The press on `menu.settings.restore` is not the Settings reducer's (in its DEAD list): G hands it on.
+  I had begun the row in the binder (G's cut of 3:39, part 3) and took it out again unpushed; nothing of it
+  is on the branch.
+- MEASURED 4:26 AM MT, for K1 and G (tests/ui/binders/g2-kit.ts `pressable`, the file as composed in its
+  own window): the row `menu.settings.restore` is not a live control on three of the carried files:
+  `packs_restore_answer_sideways_phone_t125`, `packs_restore_answer_sideways_phone_t150`,
+  `packs_save_sideways_phone_t150`; on the other 21 files of `packs_save` and `packs_restore_answer` it is.
+  UNKNOWN why (I did not look further: the list's place of scroll is my guess).
+
+### 34638bf6 (4:10 to 4:20 AM MT, trial 16): ROAD WHOLE (reducers of Main, the Title, the Land view, the Loadout), the Store's preview places
+
+G's cut of 3:39 AM MT, parts 1 and 2. Holds origin/main 1f6cef35 (T23) and origin/agent/screens 63c54853
+(WORLD BOOT 2), both merged with no conflict. Nothing had landed after T23 when the trial ran (the lead's mail of 4:17 AM MT: main 4db6db71 moves no code,
+test or data; not merged here, so the rev measured is the rev mailed, with this report alone on top).
+
+- MEASURED, trial 16, a worktree of 34638bf60324d26ebb8a5f65462a78b8086f2f68 (`/tmp/trial`), 4:10 to 4:20 AM MT: `npm test` exit 0: plan-values --check passed, tsc --noEmit clean, vitest 286 files, 285 passed, 0 failed, 1 skipped; 3,834 tests passed, 0 failed, 42 skipped.
+  `npm run build` exit 0 (0 outside addresses in dist/). `node tests/app/page-check.mjs stills bound only=<screen>`: main_menu, title, land_view, loadout, store each 32 PASS, 0 FAIL, exit 0; I looked at the wide stills of the Loadout (save_a) and Main (early_locked).
+- MEASURED, trial 15 (on 84501dba, before the merge of WORLD BOOT 2; 3:59 to 4:09 AM MT): `npm test` exit 1,
+  284 files, 282 passed, 1 failed, 1 skipped; 3,819 passed, 1 failed, 42 skipped. The one red was MY TRIAL'S
+  FAULT, not the rev's: I had cleared the worktree with `rm -rf out`, which deletes three tracked files
+  (`out/psnr/test-scene-wide-frame-120.png` among them), and `tests/tools/hostcheck.test.ts` reads that
+  picture. With `git checkout -- out` the file's 17 tests passed. Trial 16 clears `out/work` and `dist` only.
+  Build exit 0; page-check main_menu, title, land_view, loadout, store: 32 PASS, 0 FAIL each.
+- MEASURED, mutations (each one line of the binder changed, its test file run, then put back): 13 tried, 13
+  red. Main: a locked door opens its screen (1 red); a door never shown locked (2); Level Select opens the
+  Land view (2). Title: RIDE on a returning profile (1). Ride: a saved ride replaced with no prompt (2).
+  Land view: a locked seal picks (1); START rides the level to win next and not the pick (survived the
+  first time, a case added, then 1 red); the lane's frontier is the pick (6). Loadout: `Owned` not laid (1);
+  a won mount keeps its padlock (1); RIDE OUT with another mount (1); a locked mount takes no focus (5).
+  Store: the two preview places swapped (1).
+
+WHAT IT HOLDS.
+- `src/ui/binders/title.ts` (new): `screens`, a `bind` that lays nothing (the Title shows no wallet and no
+  record; every file stands as composed, with a view and with none), `TitleView { fresh, run }`,
+  `viewOf`, `momentOf` (`first_ride`, `returning_main`), `press`: RIDE on a fresh profile is the deed
+  `ride` of the first ride, then the ride's screen; MAIN MENU on a returning profile opens `main_menu`; Back
+  is a stay (SCREENS-menus.md l.575: "In-game Back stays here"). The Title's weight: the binder and what it
+  reads (`g2/ride.ts`, `g2/deeds.ts`, `g2/account.ts`) import nothing of `src/sim` or `src/app` by value;
+  the test reads their import lines. The first ride is read from src/data (the first level of the first
+  land, the first starter, the first mount) and the test holds it equal to the rules' `firstRideStart`.
+- `src/ui/binders/main_menu.ts` (new): `MainView { gold, open, run, doors, tip }`; `show` lays the wallet,
+  the land line and each earned door locked or open (the composed locked door's state); with no view of the
+  road the file stands as composed. `press`: Level Select opens `world_map` (l.576; the app today opens
+  `land_view`, src/app/core.ts l.384), Upgrades, Store, Stable, the Codex on the first of
+  `codex_armoury.ts`'s `TABS`, the Resume card `resume_panel` where a ride is saved; a locked door opens its
+  lock tip and no screen; Back closes an open tip (a stay) and else leaves (null).
+- `src/ui/binders/land_view.ts` (the frame's file; added, nothing taken out): `LandView { gold, land, level,
+  cleared }`, `frontierOf`, `isOpenLevel`, `momentOf`, `show`, `viewOf` (the opener's `with: { land }` from
+  the World Map's ENTER), `press`: a seal of an open level picks it; START opens `loadout` `with: { level }`
+  as the rules name a level. `bind` with no view is as before (its body is now `lay`, shared with `show`).
+- `src/ui/binders/loadout.ts` (the frame's file; added): `LoadoutView`, `STARTERS`, `tileControl`, `show`
+  (a mount won and not ridden open, the focus line with Equipped, Owned or the lord to beat, a starter owned
+  and not equipped as `Owned`), `viewOf` (the opener's `with: { level }`), `press`: RIDE OUT the deed `ride`
+  `{ level, starter, mount }` then the ride's screen; a starter owned the deed `equip_starter`, one not owned
+  opens `buy_confirm` over the Loadout; a mount won the deed `equip_mount`, a locked one takes the focus;
+  the two arrows turn; OUTFITTER opens `outfitter`. `bind` with no view is as before.
+- `src/ui/binders/g2/ride.ts` (new): `firstRide`, `rideDeed`, `rideStep`: where a ride is saved, a Ride
+  opens `abandon_confirm` `with: { road: 'ride', ride }` instead of the deed (SCREENS-menus.md l.578:
+  "confirm from Ride starts the requested ride"). `g2/deeds.ts`: `DEED.ride`, `DEED.equipStarter`, seven more
+  `OPENS`. `g2/change.ts`: what `equip_starter` changes. `g2/account.ts`: `rides` read off the save's
+  Account, `doors` (a HOLE, below), `openLevel`, `clearsOf`, `levelName`.
+- `src/ui/binders/store.ts`: `previewPlaces()` and `previewOn(elements)` (the prober's ask; mailed to
+  /root/sandbox_prober 3:58 AM MT, taken 4:00): the weapons' tab in the medallion, each look tab on the
+  plinth; the test holds the first against the second on every composed file of the Store.
+- Tests: `tests/ui/binders/title.test.ts` (10), `main_menu.test.ts` (12), `land_view-road.test.ts` (10),
+  `loadout-road.test.ts` (12), one more in `store.test.ts`; `g2-kit.ts` gains `look`, `contextOf`,
+  `boundOf`, `importsOf`. DEAD lists: `settings` (the gear is the app's), `pause` on the Title's
+  `first_ride_starting` (the run's), `back` where it leaves the screen.
+
+PICKS 26 to 32 (7; each marked in its file).
+- PICK 26 (`src/ui/binders/title.ts` l.32; exact-rules l.141, I1, names "a fresh profile" and "a returning
+  profile" and not what tells them apart): fresh until the save's count of rides begun is over none.
+- PICK 27 (`main_menu.ts` l.81; SCREENS-menus.md l.586 names no tab the Codex opens on): the first tab of
+  the Codex's own list (`codex_armoury`).
+- PICK 28 (`main_menu.ts` l.87; l.587 "closes on the next tap" does not say whether that tap is also taken):
+  a press on another control puts the tip away and is taken; on the same locked door it only closes.
+- PICK 29 (`land_view.ts` l.240; l.582 names no level the panel opens on): the level to win next of the
+  land; its last where all are won.
+- PICK 30 (`land_view.ts` l.254; l.582 "A locked level shows `Win the level before` ... in place of
+  `START`", but no file is composed with a locked level picked and a locked seal is no live control): a
+  locked seal takes no press.
+- PICK 31 (`loadout.ts` l.164; the lead's ruling of 1:37 AM MT): `Owned` on a starter's tile stands on the
+  line of `Equipped` (GAME-PLAN-text.md l.550, l.551: the same room, the shorter word).
+- PICK 32 (`loadout.ts` l.237; l.583 "Choose starter, mount"; LR441 "applies from the next ride started"):
+  a choice on the Loadout is the deed that equips, and the screen stays.
+
+HOLES AND NOT DONE.
+- HOLE: the account keeps no flag of the first boss kill or the first mutation (exact-rules l.145, I3).
+  `Kept.doors` (`g2/account.ts` l.42) is given by the app until the save keeps it; not named: both locked.
+- Main's lock tip is held in the view and not drawn: no file of Main is composed with the `tooltip` part or
+  the notice plate of l.576. The Resume card's lines are the Resume panel's to lay; `menu.main.view_victory`
+  is composed nowhere.
+- Land view: the lock line `menu.land.level_lock` in place of START (PICK 30). The backdrop is the composed
+  land's for every land.
+- Loadout: the turn is held and not drawn (no turned figure composed); the found weapons row stays as
+  composed (`found none`); the rider's look is not read.
+- The app is not wired to these four reducers by me (src/app is G's): its hard-wired presses of
+  src/app/core.ts l.384 to l.386 stand until G's road takes the reducers. When it does, Level Select goes
+  to the World Map and tests/app/flow.test.ts l.492 (level_select -> land_view) is G's to move.
+- Cut 3 (the Save group's restore row): waits for agent/packs on main; the prober named the seam
+  (`packPages.restoreRow(where)`, `pressRestoreRow()` of src/app/doorways/pack-pages.ts).
+
 ### f375f460 (3:25 to 3:36 AM MT, trial 14): SCREEN remap_keys, TURN (Store, Outfitter, Stable), SETTINGS 125/150
 
 Holds origin/main fa0ae7a1 (T22), origin/agent/screens 41445866 and the walk's four files of agent/capture
