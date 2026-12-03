@@ -1,5 +1,33 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## OWED rev 7: no landing; the answers, M9 card by owner, Keep a way out (Dec 3, 2026, 7:09 AM MT)
+
+Ordered by the lead at 6:34 AM MT (answers to rev 6's questions; t29 red) and 7:02 AM MT (a hole in the map: "Keep a way out"; rows for ROAD 4's and ENEMIES 4's not-done lists and Q2's pillar; "No whole test owed; one mail when rev 7 is pushed"). `work/OWED.md` on `agent/phase2-map`, rev `33f8231c`, on main `5e88c7a7` (T28 and one planning record; no landing since rev 6). ASKS stays rev 23. `src/data/MANIFEST.json` is not moved.
+
+### What it holds
+
+- 294 open rows of 355 ids (MEASURED by the script): nothing 103, the lead 87, another owner 67, not owed 21, CONTRACT 4 7, Brandon 7, the data 2, UNKNOWN 0. Closed 0, new 16 (O340 to O355), moved 20.
+- The lead's eight answers placed; every pick of rev 6 stands.
+- M9, whose each card of `pipeline/GROUND-MARKS.tsv` is (section 4.6; MEASURED on main: 228 rows, 203 with a mark, 25 with none): D 37 (27 and 10), D2 32 (23 and 9), L1 25 (23 and 2), L2 30 (28 and 2), J 44 (44 and 0), J2 60 (58 and 2). The split of the sets boss and kit is J's and J2's own (both mailed me the same one at 6:59 AM MT); the four giant rows of the set behaviours go to J. A find: on main the gate asks both of the list's counts of the printed `M9: ` lines together, which no one owner's line holds; T1's GATE M9 3c65545a (agent/gate e1b513d5, not on main) sums the owners' lines (O340).
+- "Keep a way out" (ENEMIES-behaviours.md l.39): O349 B (the function, B WAY OUT), O34 D (a regular's start), O50 D2 (the four cards' asks). Rev 6 held the rule as D's under other words; the lead's finding that no row named the line stands.
+- Trial t29 stopped red; `origin/trial/t29b` be70a28f holds the list and the two cures (O344 PILLAR CURE, O345 LORD RIDE FIX): MEASURED by ancestry. Whether it is green: UNKNOWN to me.
+- Built since rev 6 by their owners' reports, none on main or in t29b (MEASURED): ENEMIES BUDGET, ENEMIES 3, ENEMIES 4, DV19, B HITS, ELITES 5, CORE 1, SAVES 7 and 8, ROAD 4, FLOOR 5, GATE M9, LORD DATA 2. BUILD-25's and BUILD-26's rows now say **Built** and wait on the lead. New rows from the not-done lists: ROAD 4's six (O350 to O355), ENEMIES 4's two (O347, O348), ELITES 5's (O346), the pillar's (O342, O343).
+
+### MEASURED
+
+- No whole test (the lead's word). `node pipeline/parts.mjs --check` on `agent/parts` b16ef345 (the merge of 5e88c7a7): PASS. Main 5e88c7a7 differs from b636686e by 36 files under `research/round7/compose/` alone (`git diff --stat`).
+- PICKS: 0 new.
+
+### Faults of mine
+
+- My mails to J and J2 (M9's split) say "7:03 AM MT"; the clock read 7:01 AM MT after I sent them. I had not read it first.
+- The lead ordered me at 6:34 AM MT to mail the owners of O314 to O327. I read mail from J and J2 first and the owners' reports after; by then D, D2 and B had built their rows, so those owners get one mail each with rev 7 instead of the rows of rev 6.
+
+### NOT DONE
+
+- 28 of 30 reports have a newer head than at rev 6; I read the newest blocks of seven. The other 21 stand as rev 6 had them (section 6 of the file names them).
+- The gate line of "Keep a way out" is UNKNOWN (asked of the lead; my pick: none).
+
 ## OWED rev 6 on T28 (Dec 3, 2026, 6:31 AM MT)
 
 Ordered by the lead at 6:11 AM MT (two mails): keep OWED at the landing; a row for each of BUILD-26's points 1 to 7 with its owner; BUILD-27; the gate's lines by owner and M9's rows by owner; J2's RUNNER RING closes rule 8's last line for the Runner's ring. `work/OWED.md` on `agent/phase2-map`, rev `c4767179`, on main `b636686e` (T28 LANDED). ASKS stays rev 23. `src/data/MANIFEST.json` is not moved.
