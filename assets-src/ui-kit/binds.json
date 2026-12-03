@@ -1,5 +1,8 @@
 {
-  "note": "Written by hand; read by `node pipeline/art/ui_kit.mjs --take`. A name the screens ask whose row of the slicing record is a placeholder, bound to a piece: `source` a file of the kit under references/kit/parts/ (copied byte for byte like every other), or `piece` a file of this folder made from a kept take (`take`, the tool's file under original/takes/). A take is bound only after the lead has seen it (his word of Dec 3, 2026, 3:26 AM MT).",
+  "note": "Written by hand; read by `node pipeline/art/ui_kit.mjs --take`. A name the screens ask whose row of the slicing record is a placeholder, bound to a piece: `source` a file of the kit under references/kit/parts/ (copied byte for byte like every other), or `piece` a file of this folder made from a kept take (`take`, the tool's file under original/takes/). A take is bound only after the lead has seen it (his word of Dec 3, 2026, 3:26 AM MT). `also`: rows of the record that no screen of the order asks by name and the field's pictures are cut from (pipeline/art/ui_kit.field.py); they are taken with their files and laid in no register.",
+  "also": [
+    "bar.groove.track"
+  ],
   "rows": {
     "icon.boss_skull": {
       "source": "references/kit/parts/redraw/icon.skull.large.png",

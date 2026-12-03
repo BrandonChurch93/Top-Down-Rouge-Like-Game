@@ -81,6 +81,34 @@
       "by_code": true,
       "status": "not judged"
     },
+    "bar.groove.track": {
+      "kind": "plate",
+      "size": [
+        515,
+        30
+      ],
+      "way": 3,
+      "grain_from": "floor.iron",
+      "caps": [
+        30,
+        30
+      ],
+      "run": 455,
+      "status": "not judged",
+      "clear_from": [
+        11,
+        11
+      ],
+      "well": [
+        10,
+        6,
+        10,
+        7
+      ],
+      "source": "references/kit/parts/redraw/bar.groove.track.track.png",
+      "original": "original/redraw/bar.groove.track.track.png",
+      "sha256": "ce4196690bb61a35ad5063588497e628a2266102b134af91d0f8f098d3fa0139"
+    },
     "bar.health.track": {
       "kind": "plate",
       "size": [

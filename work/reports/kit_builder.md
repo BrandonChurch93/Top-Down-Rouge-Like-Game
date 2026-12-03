@@ -2,6 +2,41 @@
 
 Q8, the interface kit (P13 of work/SAMPLE-MAP.md 3.2; its section 1.8). Branch `agent/world-kit`. Start: Dec 3, 2026, 2:32 AM MT.
 
+## KIT FIELD and the icons offered (the numbers and an enemy's health mark as a part of the pack; two takes shown, none kept)
+
+Takes made: 2. Takes kept: 0 (both gpt_image_2_6_flare: `icon.guide_arrow` take 1, `icon.close` take 1; offered to the lead, used nowhere). Start Dec 3, 2026, 2:32 AM MT.
+
+### The icons (the lead's word of 3:26 AM MT)
+
+- `icon.guide_arrow` take 1 and `icon.close` take 1: the tool's files under `assets-src/ui-kit/original/takes/`, untouched; prompts whole, measures and faults in `assets-src/ui-kit/RECIPE.md`, Takes. Shown beside the kit's pause, skip and coin at the game's size: `assets-src/ui-kit/proof/Dusk Knight - kit icons offered, two takes beside the kit's icons at the game's size - 4711x718.png`.
+- CORRECTION of my KIT 1 list: `icon.boss_skull` was not lacking. The kit holds a skull, `references/kit/parts/redraw/icon.skull.large.png`; it is bound to the name by `assets-src/ui-kit/binds.json` and NO take was made of it.
+- What a fresh eye would fault: the arrow's outline is heavier than the kit's skip triangles and carries a bevel; the cross's strokes are about twice as heavy as the cross of `icon.banish` on the same gold button.
+
+### The field's pictures
+
+- `pipeline/art/ui_kit.field.py` makes `assets-src/ui-kit/field/` (ten digits, the health track, rim and fill), `part.json` and `field.json`; all sums and PICKS in `assets-src/ui-kit/RECIPE.md`, The field's pictures. Nothing generated.
+- The scene agent's answers (3:29 AM MT, STATED) are the shape: a digit a frame, white with a baked dark edge, tinted by the painter; the track at the bar's box, the fill in the groove from the left end, the rim over it.
+- `tests/world/kit/ui_kit.field.test.ts` (6 tests): the files by sha256, the pack's reader takes the part with no fault, the unit read by name, the digits' cells, the largest number of the four windows not enlarged, the track's ends the kit's pixel for pixel.
+- The proof: `assets-src/ui-kit/proof/Dusk Knight - kit field, the numbers and the enemy's health mark at the game's size in the four windows - 3752x1187.png`. No approved picture shows either thing; the sideways phone has no approved picture at all.
+
+### MEASURED on this rev (holds main 1f6cef35), Dec 3, 2026, 3:50 to 4:02 AM MT
+
+- `npm test`: exit 0; 238 test files passed, 1 skipped, 0 failed; 3,222 tests passed, 0 failed, 42 skipped; tsc inside it, no error.
+- `npm run build` with the kit written (`node pipeline/art/ui_kit.mjs`): exit 0; 756 files, 26,950,113 bytes.
+- `npm run art -- --check`: RED on this branch alone, 28 faults, every one "the frame ui-kit/... is named by the manifest and is not in the pack": the new part is not packed, because `public/assets/` is the sheets' agent's alone to commit. A trial pack by me (files put back after) was accepted.
+- `npm run marks`: 11 faults left, the 11 WebP originals (R13, ordered of the tools' agent); the four faults of my own of this rev (two takes whose row did not word the model as the file does, two PNG originals with no line that says why they hold no block) are mended: the words are added to my row of the takes (my own row, not yet on main) and to `assets-src/ui-kit/RECIPE.md`.
+
+### NOT DONE
+
+- No painter lays the digits or the health mark: who does is the lead's to name (the scene agent's pick: the marks' painter). The lift of the bar over a painted body is the scene's (SCENE 16, R12).
+- The HUD's bar fills over the tracks' rims (faults 2 and 3 of KIT): the mend is the same lay of three (track, fill, rim over). The drawing is PAINT's; the register carries no rim piece yet.
+- The Heal card's picture: the kit holds no haunch and draws none. The floors' haunch (`agent/world-floors` a68541e5, `assets-src/props-la1/pickup_food.png`) is the one drawing.
+
+### PAINT 2 (origin/agent/screens-3 51a3cca7), MEASURED by reading its diff, not by running it
+
+- The figures: `src/ui/paint.ts` loads the face with `featureSettings` from the register's `fonts.display.features`, which `public/assets/ui/kit/register.json` carries. HELD.
+- The silent load: a picture that fails to load is listed in `faults()` and `ready` is a promise of every load. HELD.
+
 ## KIT (the three screens painted with PAINT, at the four windows)
 
 Takes made: 0. Takes kept: 0. Nothing was generated.

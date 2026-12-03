@@ -170,6 +170,14 @@ export function take(root = ROOT, rev = 'origin/main') {
       for (const s of new Set([...a.states, row.default_state])) if (row.states[s]) lean(row.states[s]);
     } else lean(a.name);
   }
+  // The pieces the field's pictures are cut from (binds.json, `also`): rows of the record no screen of the
+  // order asks by name, taken with their files like the rest; the register lays only what a screen asks.
+  const bindsFile = join(root, SRC, BINDS);
+  const bindsAll = existsSync(bindsFile) ? readJson(bindsFile) : {};
+  for (const name of bindsAll.also ?? []) {
+    if (!record[name]) throw new Error(`${BINDS}: also names ${name}, no row of the slicing record`);
+    lean(name);
+  }
   const rows = {};
   const files = new Map();
   for (const name of [...want].sort()) {
@@ -195,7 +203,7 @@ export function take(root = ROOT, rev = 'origin/main') {
   // from the planning record like every other) or to a piece made here from a kept take (`piece`, a file of
   // this folder, read as it stands). The row says it is bound and why.
   const dir0 = join(root, SRC);
-  const binds = existsSync(join(dir0, BINDS)) ? readJson(join(dir0, BINDS)).rows ?? {} : {};
+  const binds = bindsAll.rows ?? {};
   for (const [bound, b] of Object.entries(binds)) {
     if (!asks.has(bound)) throw new Error(`${BINDS}: ${bound} is a name no screen of the order asks`);
     const row = { kind: 'piece', status: b.status, bound: b.why };
