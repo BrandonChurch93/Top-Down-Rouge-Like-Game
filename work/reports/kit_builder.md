@@ -45,7 +45,13 @@ The screens beside `UI2-1`, `UI18-1`, `UI18-2`, `UI3-1` and `UI13-1_m1` to `_m5`
 
 ### What I ran
 
-See the mail KIT 1 for the numbers of `npm test`, `tsc` and `npm run build` on the rev. `npm run marks` with `public/assets/ui/` written: 16 faults, 1 of them main's (the floors' row l.76), 11 the kit's WebP originals (`not a PNG file`: marks reads a PNG only), 2 the face and its licence (no row in the table Pictures, which takes pictures only), and the lines that repeat them.
+MEASURED on c85686e (holds main d8ad8b5b, merged, never rebased), Dec 3, 2026, 2:57 to 3:07 AM MT, in this sparse clone:
+
+- `npm test` (plan-values --check, tsc --noEmit, vitest), with `public/assets/ui/` not written, the tree as committed: exit 0; 227 files passed, 0 failed; 3,105 tests passed, 0 failed, 33 skipped; 484 s. `tsc --noEmit` is the second step of it: no error.
+- `npx vitest run tests/world/kit`: 1 file, 11 passed.
+- `npm run build`, with `public/assets/ui/` written by `node pipeline/art/ui_kit.mjs` first: exit 0; dist/ 755 files, 25.13 MiB; 0 outside addresses. (Before the licence's text was kept out: the build FAILED on its two addresses.)
+- The same tree before the merge of d8ad8b5b (old main d3960359 with agent/world-sheets and agent/gate): `npm test` exit 0, 210 files, 2,914 passed, 0 failed, 34 skipped.
+- `npm run marks` (not part of `npm test`) with `public/assets/ui/` written: FAIL, 14 fault lines: 11 are the kit's WebP originals (`the file cannot be read for a block (not a PNG file)`: marks reads a PNG only); 2 are the face (`carries no block ... and no line says why`, `has no row in the table Pictures`: its row is the last of ASSETS.md and says why, but marks takes no .ttf from a row); 1 is main's own (the floors' row l.76). Without `public/assets/ui/` it is main's 1 alone. `tools/marks.mjs` is not mine: asked of the lead in the mail.
 
 ### NOT DONE
 
