@@ -20,6 +20,6 @@ describe('picks', () => {
       expect(row[1]).toBe(e.value);
       for (const s of p.plan) expect(fs.readFileSync(s.file, 'utf8').split('\n')[s.line - 1]!.includes(s.words)).toBe(true);
     }
-    expect(() => pickWord(views.picks.order.join('+'))).toThrow();
+    expect(() => pickWord(views.picks.order.join('+') + '+')).toThrow();
   });
 });
