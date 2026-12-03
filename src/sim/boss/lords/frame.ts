@@ -446,8 +446,9 @@ function noteLanded(c: CardCtx): void {
   const still: number[] = [];
   for (const id of c.own.hazards) {
     const h = c.state.hazards.find((x) => x.id === id);
-    if (!h) continue;
-    if (h.phase === 'spent') landed = true;
+    // Spent by the rider's step, or spent and already swept away by the clean-up: it landed. (A mark the
+    // frame or a card ends itself leaves this list as it is ended.)
+    if (!h || h.phase === 'spent') landed = true;
     else still.push(id);
   }
   c.own.hazards = still;

@@ -81,25 +81,27 @@ export function lane(from: Vec, aim: number, length: number, wide: number): Shap
 }
 
 /**
- * The moving head of a lane: the part that hurts, `depth` front to back, its front edge `front` along the
- * lane from the lane's start.
- * PICK (the same lack of a rectangle): a head at least as deep as it is wide is a capsule inside its own
- * depth; a head wider than it is deep is a circle of the lane's half width on the head's middle, held inside
- * the lane's two ends, so that it never reaches past the mark along the lane.
+ * The moving head of a lane: the part that hurts, `depth` front to back and the lane's width across, its
+ * front edge `front` along the lane from the lane's start.
+ * PICK (the same lack of a rectangle): a head at least as deep as it is wide is a capsule along the lane,
+ * inside its own depth; a head wider than it is deep is a capsule across the lane, its round ends inside the
+ * lane's width. Either way its front edge is at `front` and it reaches no farther than the lane's end; only
+ * its corners are rounded off.
  */
-export function head(from: Vec, aim: number, length: number, wide: number, depth: number, front: number): Shape {
-  const r = wide / 2;
-  const reach = Math.max(length, wide);
-  const f = Math.min(reach, Math.max(0, front));
+export function head(from: Vec, aim: number, length: number, wide: number, depth: number, front: number): Shape & { kind: 'capsule' } {
+  const f = Math.min(length, Math.max(0, front));
   if (depth >= wide) {
-    const back = Math.max(0, f - depth);
-    const a = along(from, aim, Math.min(reach - r, back + r));
-    const b = along(from, aim, Math.max(r, f - r));
+    const r = wide / 2;
+    const a = along(from, aim, f - depth + r);
+    const b = along(from, aim, f - r);
     return { kind: 'capsule', x0: a.x, y0: a.y, x1: b.x, y1: b.y, r };
   }
-  const mid = Math.min(reach - r, Math.max(r, f - depth / 2));
-  const at = along(from, aim, mid);
-  return { kind: 'circle', x: at.x, y: at.y, r };
+  const r = depth / 2;
+  const mid = along(from, aim, f - r);
+  const half = wide / 2 - r;
+  const a = along(mid, aim + TURN / 4, -half);
+  const b = along(mid, aim + TURN / 4, half);
+  return { kind: 'capsule', x0: a.x, y0: a.y, x1: b.x, y1: b.y, r };
 }
 
 /** True when a point lies in a shape (the lords' own reading of their marks: the way out, a helper's entry). */
