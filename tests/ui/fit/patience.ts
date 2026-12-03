@@ -28,6 +28,8 @@ export const WALK_TOOK_MS = {
   iconOnWord: 11_841,
   /** compose-icon: an icon alone has its own box. */
   iconAlone: 3_274,
+  /** compose-icon: an icon named by a picture path is asked by its part (the greatest of five taken alone, 3:28 to 3:29 PM MT; not yet taken inside a whole test). */
+  iconByPath: 791,
   /** compose-icon: an icon the record draws by strokes lays no stand-in ring. */
   iconByStrokes: 8_725,
   /** compose-icon: a part in a dim state is told whole where the kit has its picture. */

@@ -7,6 +7,7 @@
 // typed here.
 import { describe, expect, it } from 'vitest';
 import { compose, SPENT_ARROW, STEPPER_ENDS, STEPPER_ICONS, STEPPER_PLATE } from '../../src/ui/compose';
+import { FILLED_ICONS } from '../../src/ui/icon-strokes';
 import type { Composed, Item } from '../../src/ui/compose';
 import type { LayoutElement, LayoutFile } from '../../src/ui/layouts';
 import { designBox, FAMILIES, layoutWindow, referenceInsets, referenceSize } from '../../src/ui/window-rule';
@@ -75,7 +76,8 @@ function holds(drawn: Drawn, el: LayoutElement, family: string, who: string): vo
   });
   // The stand-in of an icon the kit has not cut: a ring in the arrow's own box, at the arrow's strength.
   // (A plate its list's window cuts keeps its arrows' boxes, each with the part in sight; a ring whose middle is out of the window is not laid.)
-  if (plate.clip === undefined) expect(rings.length, `${who}: rings`).toBe(arrows.length);
+  // No ring where the painter draws the arrow from the data's own glyph (src/ui/icon-strokes.ts, FILLED_ICONS).
+  if (plate.clip === undefined) expect(rings.length, `${who}: rings`).toBe(arrows.filter((arrow) => !FILLED_ICONS.includes(arrow.piece!.part)).length);
   for (const ring of rings) {
     const mine = arrows.filter((arrow) => arrow.rect.x === ring.rect.x && arrow.rect.y === ring.rect.y && arrow.rect.width === ring.rect.width && arrow.rect.height === ring.rect.height);
     expect(mine.length, `${who}: a ring in an arrow's box`).toBe(1);

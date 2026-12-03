@@ -4,7 +4,8 @@
 // src/data/ui/ (styles.json, rules.json); a picture is a plain plate; a gradient is its first solid colour.
 import rules from '../data/ui/rules.json';
 import styles from '../data/ui/styles.json';
-import { STROKED_ICONS } from './icon-strokes';
+import kitParts from '../data/ui/kit_parts.json';
+import { FILLED_ICONS, STROKED_ICONS } from './icon-strokes';
 import type { LayoutElement, LayoutFile } from './layouts';
 import { linesTold } from './line-break';
 import { LINE_HEIGHT } from './own-words';
@@ -335,6 +336,25 @@ export const STEPPER_ENDS = ['less', 'more'] as const;
  * l.185, "the arrow dimmed because it cannot step"). The value's word keeps the two cells free (compose.py
  * l.1374).
  */
+/** Where the record keeps the kit's part pictures; a layout may name an icon by such a file (SCHEMA.md l.121). */
+const KIT_PICTURES = 'references/kit/parts/';
+const KIT_IDS: ReadonlySet<string> = new Set((kitParts.parts as unknown as { id: string }[]).map((one) => one.id));
+/**
+ * The kit's name of an icon. A layout names an icon by "a part id `icon.<name>` or a picture path" (research/
+ * round7/compose/SCHEMA.md l.121). The built site loads nothing of references/, and its kit is asked by a part's
+ * name: a path into the record's part pictures is read as the part whose name leads the file's name
+ * (`.../redraw/seal.seal.png`, the piece `seal` of the part `seal`: src/data/ui/kit_parts.json), the longest
+ * such name. Any other word is the name as it stands.
+ */
+export function iconPart(icon: string): string {
+  if (!icon.startsWith(KIT_PICTURES)) return icon;
+  const words = icon.slice(icon.lastIndexOf('/') + 1).split('.').slice(0, -1);
+  for (let n = words.length; n > 0; n--) {
+    const id = words.slice(0, n).join('.');
+    if (KIT_IDS.has(id)) return id;
+  }
+  return icon;
+}
 export const STEPPER_PLATE = 'stepper.plate';
 export const STEPPER_ICONS = ['icon.step_left', 'icon.step_right'] as const;
 /** The strength of an arrow that cannot step (styles.json `states["at end"].opacity`). */
@@ -615,7 +635,8 @@ export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOpt
         if (plain && shape === 'rect') plainFaces.add(items[items.length - 1]!);
       }
       // A stepper's two arrows, each in its end cell (STEPPER_PLATE's note). The icon's own box is told to the
-      // painter by its part; the ring is the STAND-IN of every icon the kit has not cut.
+      // painter by its part; the ring is the STAND-IN of an icon the kit has not cut and the painter does not
+      // draw from the data's own glyph (src/ui/icon-strokes.ts, FILLED_ICONS: the two arrows are such today).
       // PICK (research/round7/compose/compose.py l.1324, `ah = round(hs * 0.4, 2)`): the record's share of the
       // cell an arrow is high stands in no file of src/data/; the arrow is as high as an icon in a box is by
       // this file's own default, half of its cell (`icon_h`'s default below), until the data holds the share.
@@ -629,11 +650,12 @@ export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOpt
           const box = { x: mid.x - h / 2, y: mid.y - h / 2, width: h, height: h };
           const icon = STEPPER_ICONS[i]!;
           items.push({ kind: 'rect', rect: box, fill: null, stroke: null, strokeW: 0, radius: 0, alpha: strength, piece: { part: icon, pt, unit: scale }, ink: FACE.light });
-          if (options.cut?.(icon) !== true) items.push({ kind: 'ring', rect: box, fill: null, stroke: FACE.light, strokeW: Math.max(1, h / 8), radius: 0, alpha: strength });
+          if (options.cut?.(icon) !== true && !FILLED_ICONS.includes(icon)) items.push({ kind: 'ring', rect: box, fill: null, stroke: FACE.light, strokeW: Math.max(1, h / 8), radius: 0, alpha: strength });
         });
       }
       let beside: Beside | null = null;
       if (el.icon !== undefined) {
+        const icon = iconPart(el.icon);
         const h = (el.icon_h ?? bh / 2) * scale;
         // The colour of an icon drawn by strokes: the file's own, else dark on a plate whose label is dark, else light (SCHEMA.md l.390).
         const on = (el.icon_color !== undefined ? parsePaint(el.icon_color) : null) ?? (part !== undefined && fill === FACE.gold ? FACE.dark : FACE.light);
@@ -641,15 +663,15 @@ export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOpt
         const alone = el.text_key === undefined && el.text === undefined && el.name_id === undefined;
         // The icon's own box, told to the painter by its part (the kit's piece of that name, where one is cut).
         // It draws nothing as a stand-in; the faces below are the stand-in, left out where the kit has the piece.
-        if (alone) items.push({ kind: 'rect', rect: { x: mid.x - h / 2, y: mid.y - h / 2, width: h, height: h }, fill: null, stroke: null, strokeW: 0, radius: 0, alpha: off ? a / 2 : a, piece: { part: el.icon, pt, unit: scale }, ink: on });
+        if (alone) items.push({ kind: 'rect', rect: { x: mid.x - h / 2, y: mid.y - h / 2, width: h, height: h }, fill: null, stroke: null, strokeW: 0, radius: 0, alpha: off ? a / 2 : a, piece: { part: icon, pt, unit: scale }, ink: on });
         // An icon beside words rides on its word: the painter places the two as one group (Beside).
         // PICK (research/round7/compose/SCHEMA.md l.136, "`gap`: between icon and words (default 8)"; compose.py
         // l.1395): the default stands in no file of src/data/. Where the file names no gap, the label's inset
         // (rules.json `label_inset_pt`, the default room of a label in the same tool, l.1373) stands in.
-        else beside = { piece: { part: el.icon, pt, unit: scale }, h, gap: (el.gap ?? LABEL_INSET) * scale, side: el.icon_side === 'right' || el.icon_side === 'top' ? el.icon_side : 'left', alpha: off ? a / 2 : a, ink: on };
-        if (alone && (options.cut?.(el.icon) === true || STROKED_ICONS.includes(el.icon))) {
+        else beside = { piece: { part: icon, pt, unit: scale }, h, gap: (el.gap ?? LABEL_INSET) * scale, side: el.icon_side === 'right' || el.icon_side === 'top' ? el.icon_side : 'left', alpha: off ? a / 2 : a, ink: on };
+        if (alone && (options.cut?.(icon) === true || STROKED_ICONS.includes(icon))) {
           // the kit's piece stands for it, or the record's strokes in the box's ink (src/ui/icon-strokes.ts)
-        } else if (el.icon === 'icon.pause') {
+        } else if (icon === 'icon.pause') {
           for (const side of [-1, 1]) items.push({ kind: 'rect', rect: { x: mid.x + side * h / 4 - h / 8, y: mid.y - h / 2, width: h / 4, height: h }, fill: on, stroke: null, strokeW: 0, radius: 0, alpha: off ? a / 2 : a });
         } else if (alone) {
           // STAND-IN: every other icon is a ring until the kit's icons are cut.

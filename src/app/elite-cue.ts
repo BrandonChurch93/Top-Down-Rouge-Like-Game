@@ -34,7 +34,8 @@ export function createEliteCues(): EliteCues {
         // manager). The rules give the returned body a new id and hand the held ones back in the order they left
         // (src/sim/director/index.ts, `heldElites.shift()`, the event eliteReturned on the tick the body is asked
         // for, which is the tick the scene's cue of his coming begins): the oldest square is the one that ends.
-        // PICK (the event names the new body, not the one that left): by that order. A withdrawal that left no
+        // PICK (game-plan/ENEMIES-bosses.md l.71 names no pairing; the event names the new body, not the one
+        // that left): by that order. A withdrawal that left no
         // square (no record of its place) holds its turn too, so the squares stay in step with the rules' list.
         if (event.type === 'eliteReturned') { held.shift(); show(); continue; }
         if (event.type !== 'eliteWithdrawn') continue;
