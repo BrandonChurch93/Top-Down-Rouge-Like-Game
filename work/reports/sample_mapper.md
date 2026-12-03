@@ -6,7 +6,7 @@ stand the entries of the lords of lands 5 to 8 (branch agent/lords-2, to its rev
 whole from that branch on Dec 3, 2026 (this branch's own copy of the file was older than rev 7). The
 frame of the land rules is the enemies' agent's (work/reports/enemies_builder.md).
 
-## LAND RULES 7-8 rev 6, Dec 3, 2026, 2:02 PM MT: the count of the files (the mapper's O608), with the real director on LA8
+## LAND RULES 7-8 rev 6, Dec 3, 2026, 2:01 PM MT: the count of the files (the mapper's O608), with the real director on LA8
 
 On rev 5 (01ee6803) and two merges of origin/main: 470a8a74 (T32 LANDED; merge ccb1c529) and 3717e06c
 (the composer's land_view, a research file; merge 04eb7da4). `src/data/MANIFEST.json` not moved by me.
