@@ -10,7 +10,7 @@ import { hashUnit } from '../../core/rng';
 import { enemyById, ticksOf } from '../../sim/contract/index';
 import type { BossFight, Enemy, Hazard, SimEvent, State } from '../../sim/contract/index';
 import {
-  FLAG, FORMS_WITH_HEALTH, MOUNT_HALF_LENGTH_L, arenaBandFadesS, arenaWallRisesS, blankItem, bodyLook, coinLook, cutFadeS, damageNumbersWord, gemLook, hazardLook, hitFlashMostPerS, hitFlashS,
+  FLAG, FORMS_WITH_HEALTH, MOUNT_HALF_LENGTH_L, arenaBandFadesS, arenaWallRisesS, blankItem, bodyLook, coinLook, cutFadeS, damageNumbersWord, gemLook, hazardLook, hitFlashMostPerS, hitFlashS, isBigHit,
   pickupLook, pickupSize, propLook, riderHitShakeL, riderRadius, shakeNumbers, slamShakeL, warningLook,
 } from './kinds';
 import type { DrawItem, ItemKind, RingLook } from './kinds';
@@ -300,17 +300,15 @@ export class SceneModel {
     }
   }
 
-  /**
-   * Whether a hit is a big hit (GAME-PLAN-settings.md l.38, `big_hits`: "crits, Smite hits, evolved hits and
-   * boss hits"): a crit, a hit of a weapon past its base form, a hit on a boss's or a giant's body. PICK (the
-   * same line names "Smite hits" too; the event enemyHit does not say a hit was a Smite, and gets its flag
-   * with the contract's next revision): until then a Smite hit is big only when it is one of the other three.
-   */
+  /** Whether a hit is a big hit, by the one rule of kinds.ts (isBigHit): what the state says of the weapon and of the body. */
   private bigHit(state: State, enemyId: number, slot: number, crit: boolean): boolean {
-    if (crit) return true;
-    if (slot >= 0 && state.build.weapons[slot]!.form !== 'base') return true;
     const body = enemyById(state, enemyId);
-    return body !== undefined && (body.form === 'boss' || body.form === 'giant');
+    return isBigHit({
+      crit,
+      weaponForm: slot >= 0 ? state.build.weapons[slot]!.form : null,
+      bodyForm: body ? body.form : null,
+      fightsBody: state.boss !== null && state.boss.enemyId === enemyId,
+    });
   }
 
   /** Whether a hit gets a number (GAME-PLAN-settings.md l.38): `off` none; `all` every hit; `big_hits` the big ones. */

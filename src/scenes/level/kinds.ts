@@ -281,14 +281,49 @@ export function damageNumbersWord(): string {
 }
 
 /**
+ * The forms whose body is a boss's for a hit's number: a boss's and a giant's (src/sim/contract/types.ts
+ * l.367, EnemyForm, holds no form of a lord's own).
+ */
+export const BOSS_HIT_FORMS: readonly EnemyForm[] = ['boss', 'giant'];
+
+/** What the scene knows of a hit: the event's crit, the form of the weapon that dealt it, the body it landed on. */
+export interface HitFacts {
+  crit: boolean;
+  /** The form of the weapon in the build ('base', 'evolved', 'fusion'), or null for a hit of no weapon of the build. */
+  weaponForm: string | null;
+  /** The form of the body hit, or null for a body the state no longer holds. */
+  bodyForm: EnemyForm | null;
+  /** Whether the body is the fight's own (State.boss.enemyId): a boss's, a giant's or a lord's. */
+  fightsBody: boolean;
+}
+
+/**
+ * Whether a hit is a big hit (game-plan/GAME-PLAN-settings.md l.38, `big_hits`: "shows crits, Smite hits,
+ * evolved hits and boss hits only"). One set, for two things: the hits that `big_hits` shows and the hits
+ * that take the big face are the same (the manager's check of Dec 2, 2026, 10:43 PM MT, B7). A crit; a hit
+ * of a weapon past its base form; a boss hit, which is a hit on a boss's, a giant's or a lord's body: a body
+ * of the forms above, or the fight's own body whatever its form. PICK (the same line names "Smite hits"
+ * too; the event enemyHit does not say a hit was a Smite, and gets its flag with the contract's next
+ * revision): until then a Smite hit is big only when it is one of the other three.
+ */
+export function isBigHit(h: HitFacts): boolean {
+  if (h.crit) return true;
+  if (h.weaponForm !== null && h.weaponForm !== 'base') return true;
+  return h.fightsBody || (h.bodyForm !== null && BOSS_HIT_FORMS.includes(h.bodyForm));
+}
+
+/**
  * The two colours of a damage number, as numbers: a big hit's gold and the others' light. The starting look
  * of research/round7/compose/look/hud/RULES.md rule 44 (l.96): "big hits in `value` in gold, the other damage
  * numbers in `small`". The gold is the face of the HUD's gold numerals (the style `number_gold`) and the
  * light the face of its style `small`, both read from src/data/ui/styles.json. PICK
- * (game-plan/rulings/LR487.md l.25, table 7: the two sizes of that rule, `value` and `small`, are in no
- * data file and go by the window's family, which the scene is not told): the two faces come from the
- * styles, and the two sizes stay the scene's own ratios of the pickup's collect radius (standin-style.ts,
- * RATIO.digitBig and RATIO.digit) until the table is data and the family is told.
+ * (research/round7/compose/dk/README.md l.48 and l.55: a number in the field does not grow with Text size,
+ * so its two sizes are those of the roles that stay, `mark`, 16, 16, 22 and 34, and `hud`, 14, 14, 18 and
+ * 26, which are the sizes of `value` and `small`, the roles that grow, l.41 and l.38; the manager's ruling
+ * of Dec 2, 2026, 10:43 PM MT, C): the two faces come from the styles; the two sizes are to be read from
+ * the data under names of the field's own when the data holds them, and until then they stay the scene's
+ * own ratios of the pickup's collect radius (standin-style.ts, RATIO.digitBig and RATIO.digit), which stay
+ * with Text size too. The window's family, which those sizes go by, is not told to the scene: a need.
  */
 export function numberColours(): { big: number; plain: number } {
   const st = styles as unknown as { styles: Record<string, { treatment?: string }>; treatments: Record<string, { color?: string }> };
