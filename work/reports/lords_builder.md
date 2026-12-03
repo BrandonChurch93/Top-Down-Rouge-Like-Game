@@ -147,7 +147,12 @@ placed-lock tests on rule 3's bound among them); the read of shoveWay off: 8 fai
 
 ### MEASURED for the rev
 
-See the mail's counts and the bottom of this section once the whole run is read.
+In a fresh worktree at 84a844e (/tmp/rev/wt, detached, the deps of main fa0ae7a1 unchanged since the install),
+Dec 3, 2026, 3:28 to 3:36 AM MT: `npm test` exit 0: plan-values --check passed, tsc --noEmit passed, vitest
+249 files passed and 1 skipped (250), 3,367 tests passed, 0 failed, 43 skipped (3,410), 431 s; `npx tsc
+--noEmit` exit 0; `npm run build` exit 0, dist/ 702 files, 14,877,482 bytes. The lords' folder alone: 19 files,
+243 passed, 1 skipped. This section was written after that run: the head that holds it differs from 84a844e
+in this file only.
 
 ### PICKS of this rev (2)
 
