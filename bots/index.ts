@@ -8,3 +8,4 @@ export * from './riders';
 export * from './play';
 export * from './table';
 export * from './command';
+export * from './record';
