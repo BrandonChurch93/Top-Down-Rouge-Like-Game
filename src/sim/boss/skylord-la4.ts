@@ -28,15 +28,10 @@
 //
 // Every number is read by its name from src/data/. No number of the game is typed here.
 //
-// WAITS:
-// - Two numbers the card writes with no name (asked of the data agent): the cone's width, "60 degrees wide"
-//   (l.128), and the clear approach, "less than 2.0 L of clear approach" (l.131). Until they are named they
-//   are handed in (`given.coneDeg`, `given.clearL`); with either missing the signature is off whole.
-// - "a wall or pillar" (l.131): the ring wall is measured; the pillars (the Skylord's blocks) are no solids
-//   of the contract yet (skylord.ts, WAITS FOR CONTRACT 3), so no pillar is measured.
-// - S2's rolling drum (l.128 "S2 ... keeps its 3.0 L rolling column drum", `greatroc.roll_*`): the land's
-//   own S2, the role's kit, not this signature's: not built here (said to the lead).
+// WAITS: nothing. S2's rolling drum (l.128 "S2 ... keeps its 3.0 L rolling column drum", `greatroc.roll_*`)
+// is the land's own S2, the role's kit, not this signature's, and the role builds it (skylord.ts, `drop.roll`).
 import { atan2, cos, hypot, sin } from '../../core/math';
+import { firstHit, solidsOf } from '../contract/index';
 import type { BossFight, Json, Shape, Vec } from '../contract/index';
 import { rad } from './kit';
 import { angleTo, laySignOwn, signOwn, toRingWall, unitOf } from './role';
@@ -67,18 +62,8 @@ export function downdraftOwn(fight: BossFight): DowndraftOwn {
   return signOwn<DowndraftOwn>(fight, BUCK_THE_DOWNDRAFT_KEY);
 }
 
-/** What the card writes with no name, handed in until the data names it (see WAITS). */
-export type DowndraftGiven = {
-  /** The cone's whole width, in degrees (l.128). */
-  coneDeg?: number;
-  /** The clear approach the cone must have before a wall, in L (l.131). */
-  clearL?: number;
-};
-
-/** Buck the Downdraft, for the Skylord's role: `skylord(frame, [buckTheDowndraft(given)])`. */
-export function buckTheDowndraft(given: DowndraftGiven = {}): Signature<SkylordSeams> {
-  const coneDeg = given.coneDeg ?? null;
-  const clearL = given.clearL ?? null;
+/** Buck the Downdraft, for the Skylord's role: `skylord(frame, [buckTheDowndraft()])`. */
+export function buckTheDowndraft(): Signature<SkylordSeams> {
   return {
     land: LAND,
     role: 'Skylord',
@@ -101,12 +86,15 @@ export function buckTheDowndraft(given: DowndraftGiven = {}): Signature<SkylordS
        * PICK (l.128 "in one shown direction directly ahead of its chest" names neither): the direction is
        * from the Roc toward the rider on the beat's first tick, locked; the chest is the point of its body's
        * edge on that line.
-       * PICK (l.131 "never aims ... straight into a wall ... with less than 2.0 L of clear approach" does not
-       * say what it does instead): with less than the handed clear approach from the chest to the ring wall
-       * along the cone, there is no downdraft.
+       * PICK (l.131 "never aims ... straight into a wall or pillar with less than 2.0 L of clear approach"
+       * does not say what it does instead): with less than `greatroc.gust_clear_L` from the chest to the
+       * ring wall along the cone's middle line, or with a solid on that line nearer than that, there is no
+       * downdraft.
+       * PICK (l.131 "a wall or pillar" names no list): every solid the contract gives (solidsOf: the
+       * field's solids and its barriers, the Skylord's fallen blocks among them, which the role raises).
        */
       beat(state, ctx, fight, body, joint) {
-        if (coneDeg === null || clearL === null) return null;
+        const clearL = ctx.data.number('greatroc.gust_clear_L');
         if (joint.last !== 'call' || joint.next !== 'rest') return null;
         const own = downdraftOwn(fight);
         own.outside = false;
@@ -115,6 +103,7 @@ export function buckTheDowndraft(given: DowndraftGiven = {}): Signature<SkylordS
         const u = unitOf(face);
         const chest: Vec = { x: body.pos.x + u.x * body.radius + 0, y: body.pos.y + u.y * body.radius + 0 };
         if (toRingWall(fight.ring!, chest, face) < clearL) return null;
+        if (firstHit(solidsOf(state), chest.x, chest.y, chest.x + u.x * clearL, chest.y + u.y * clearL)) return null;
         own.x = chest.x;
         own.y = chest.y;
         own.dir = face;
@@ -125,7 +114,7 @@ export function buckTheDowndraft(given: DowndraftGiven = {}): Signature<SkylordS
           rInner: 0,
           rOuter: ctx.data.number('greatroc.gust_len_L'),
           dir: face,
-          halfAngle: rad(coneDeg) / 2,
+          halfAngle: rad(ctx.data.number('greatroc.gust_cone_deg')) / 2,
         };
         return {
           name: BUCK_THE_DOWNDRAFT,
@@ -152,7 +141,7 @@ export function buckTheDowndraft(given: DowndraftGiven = {}): Signature<SkylordS
        * within reach of the chest, his middle is inside the cone (its edge lines inside).
        */
       beatTick(state, ctx, fight, body, now) {
-        if (coneDeg === null || now.name !== BUCK_THE_DOWNDRAFT) return null;
+        if (now.name !== BUCK_THE_DOWNDRAFT) return null;
         const own = downdraftOwn(fight);
         if (own.bucked) return null;
         const rider = state.rider.pos;
@@ -164,7 +153,7 @@ export function buckTheDowndraft(given: DowndraftGiven = {}): Signature<SkylordS
         if (away > ctx.data.number('greatroc.gust_close_L')) return null;
         const off = away > 0 ? atan2(dy, dx) - own.dir : 0;
         const turn = atan2(sin(off), cos(off));
-        if ((turn < 0 ? -turn : turn) > rad(coneDeg) / 2) return null;
+        if ((turn < 0 ? -turn : turn) > rad(ctx.data.number('greatroc.gust_cone_deg')) / 2) return null;
         own.bucked = true;
         return { openS: ctx.data.number('greatroc.stall_open_s'), coins: 0, skip: 0, slowTo: null };
       },
