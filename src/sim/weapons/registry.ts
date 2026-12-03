@@ -21,6 +21,7 @@ import { rimeGlaive } from './rime_glaive';
 import { runeStones } from './rune_stones';
 import { saintsRay } from './saints_ray';
 import { stormFalcons } from './storm_falcons';
+import { stormwardSnares } from './stormward_snares';
 import { spikedFlail } from './spiked_flail';
 import { theWildHunt } from './the_wild_hunt';
 import { thunderBell } from './thunder_bell';
@@ -44,6 +45,7 @@ const LIST: WeaponDef[] = [
   cathedralOfDawn,
   frostfireMaelstrom,
   theWildHunt,
+  stormwardSnares,
 ];
 
 export const WEAPONS: Record<DataId, WeaponDef> = Object.fromEntries(LIST.map((w) => [w.id, w]));
