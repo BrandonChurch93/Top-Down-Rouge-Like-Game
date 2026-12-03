@@ -1,10 +1,8 @@
 // The dev page of the lands' floors (lands.ts): the demo state of the scene, or the rider alone, on the floor
 // of a land, through the scene on the one render path of the build, for dev/lands-still.mjs.
 //
-// STAND-IN OF THE WIRING: until the lead's T21 LANDED the scene's own files are not edited, so the draw table
-// has no row for a land's floor and the model no word for the land. This page puts the floor's row into the
-// table itself, here and nowhere else, for the land it is asked for; the first land keeps the table's own row.
-// The game draws no land's floor until the row and the model's word are wired in table.ts and model.ts.
+// The land is the state's own: the page writes the land's code into the id of the demo state's level and the
+// scene draws that land's floor, as it does in a run (model.ts gives the ground its land, table.ts the row).
 // It reads no clock.
 import { Container } from 'pixi.js';
 import { createStage, finish } from '../../../core/renderer';
@@ -12,9 +10,9 @@ import { levels } from '../../../data/index';
 import type { State } from '../../../sim/index';
 import type { SceneDiagnostic } from '../../../contracts/level-scene';
 import { createLevelScene } from '../index';
-import { hasLandFloor, landFloorParts } from '../lands';
+import { landCodeOf } from '../lands';
 import { groundParts, groundStandIn } from '../parts';
-import { DRAW_TABLE } from '../table';
+import { parseLevelId } from '../../../sim/contract/index';
 import type { LevelView } from '../view';
 import { demoScene } from './demo-state';
 
@@ -26,15 +24,16 @@ const top = new Container();
 const scene = createLevelScene();
 top.addChild(scene.root);
 scene.resize(width, height);
-const firstRow = DRAW_TABLE.ground;
 let shown: State | null = null;
 
 /** The demo state on the floor of a land; `bare`: the rider alone on it, with nothing else on the ground. */
 function load(code: string, bare: boolean): { land: string; standIn: string; parts: string[]; enemies: number; hazards: number } {
   if (!levels.some((l) => l.code === code)) throw new Error(`There is no land "${code}": the lands are ${levels.map((l) => l.code).join(', ')}`);
-  DRAW_TABLE.ground = hasLandFloor(code) ? { standIns: [groundStandIn(code)], parts: (it, s) => landFloorParts({ ...it, look: code }, s) } : firstRow;
   const dev = demoScene(width / height, 'computer');
   const state = dev.state;
+  // The same level of the land asked for: the land's code in the place of the demo's own.
+  const start = state.meta.start;
+  start.level = start.level.replace(landCodeOf(parseLevelId(start.level).land), code) as typeof start.level;
   if (bare) {
     state.enemies.length = 0;
     state.hazards.length = 0;

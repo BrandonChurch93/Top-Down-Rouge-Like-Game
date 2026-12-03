@@ -58,3 +58,50 @@ export const KEEP: Readonly<Record<string, number>> = { high: 1, medium: 0.5, lo
  * from each other's lines as a shift can be. The cost is one more layer the size of the view.
  */
 export const SECOND_LAYER = { shiftX: 0.382, shiftY: 0.618, alpha: 0.5 } as const;
+
+// ---------------------------------------------------------------------------------------------------
+// The things on the ground (src/world/floors/things.ts): the props, the gems, the gold.
+
+/**
+ * How wide a thing's contact shadow is, as a share of its painted body's width, by its kind. The shadow's
+ * colour, shape, opacity and soft edge are the plan's (game-plan/BALANCE-feel.md l.216, read by
+ * assets-src/props-la1/make.py into things.json); the plan sizes it for a rider and an enemy only (0.75 L),
+ * so its width under a thing is a PICK: a little wider than the body that stands on it, so that it shows
+ * round the foot of a thing seen from above (MEASURED in the scene's fixture: as wide as the body, the body
+ * hides it whole), and narrower under a gem, which stands on its point.
+ */
+export const SHADOW_WIDE: Readonly<Record<string, number>> = { prop: 1.3, coin: 1.25, gem: 0.7, chest: 1.2, pickup: 1.2 };
+
+/**
+ * The shadow's soft edge is laid as this many discs, each smaller (the sink has no soft shape). PICK: two, the
+ * least that is not a hard edge; a field can hold `gem_merge_over` gems and each step is one more shape.
+ */
+export const SHADOW_STEPS = 2;
+
+/**
+ * A gem's small motion (kit/03-METHOD.md l.131, "a small coded motion"; the plan gives no size or time for
+ * it): it stands between `lowL` and `highL` over its ground pivot and goes up and down once in `periodS`
+ * seconds of the rules' clock; two gems are `apart` of a beat from each other by their ids, so that a field of
+ * gems does not rise as one. PICK of the floors' builder.
+ */
+export const HOVER = { lowL: 0.03, highL: 0.08, periodS: 1.6, apart: 0.382 } as const;
+
+/**
+ * A breakable prop as it breaks (kit/REQUESTS.md R17; the plan gives the break no picture and no time). The
+ * scene lists a prop that broke for its own short named time and hands `t`, the share of that time that is
+ * spent (src/contracts/world.ts): no time is typed here. The prop is seen bursting where it stood for the
+ * first `burstShare` of the show, then as its wreck, which fades over the show's last `fadeShare`. PICK of
+ * the floors' builder: a burst as short as a hit's flash, and a wreck that is fading for half the show, so
+ * that the loot it dropped is not hidden for long.
+ */
+export const BREAK = { burstShare: 0.2, fadeShare: 0.5 } as const;
+
+// ---------------------------------------------------------------------------------------------------
+// The solid props (src/world/floors/solids.ts).
+
+/**
+ * How wide a solid's contact shadow is, as a share of its painted body's width (a wall: of its length). The
+ * shadow itself is the plan's (game-plan/BALANCE-feel.md l.216). PICK of the floors' builder: a little wider
+ * than the stone, so that it darkens the grass at its foot and is not seen as a shape of its own.
+ */
+export const SOLID_SHADOW = { wide: 1.15 } as const;

@@ -7,15 +7,16 @@
 // number, a flash, a ring), and the tick a hazard was first seen. Their age is arithmetic on the rules'
 // tick count, so the same run gives the same lists whatever draw() calls came between.
 import { hashUnit } from '../../core/rng';
-import { enemyById, stepSeconds, ticksOf } from '../../sim/contract/index';
+import { enemyById, parseLevelId, stepSeconds, ticksOf } from '../../sim/contract/index';
 import type { BossFight, Enemy, Hazard, SimEvent, Solid, State } from '../../sim/contract/index';
 import {
   ELITE_FORMS, FLAG, FORMS_WITH_HEALTH, MOUNT_HALF_LENGTH_L, SPARK_GUARD, eliteGoing, arenaBandFadesS, arenaWallRisesS, blankItem, bodyLook, coinLook, cutFadeS, damageNumbersWord, gemLook, hazardLook, hitFlashMostPerS, hitFlashS, isBigHit,
   pickupLook, pickupSize, propLook, riderHitShakeL, riderRadius, shakeNumbers, slamShakeL, warningLook,
 } from './kinds';
 import type { DrawItem, ItemKind, RingLook } from './kinds';
-import { BodyMoments, facingAtFirst, paintedHealthBarTop } from './bodies';
+import { BodyMoments, drawnHeightL, facingAtFirst, paintedHealthBarTop } from './bodies';
 import { BROKEN_SHOW_TICKS, BrokenProps } from './broken-props';
+import { landCodeOf } from './lands';
 import { PropSounds } from './prop-sounds';
 import type { PropSignal } from './prop-sounds';
 import { lookFor } from '../../world/index';
@@ -173,6 +174,8 @@ export class SceneModel {
   private readonly moments = new BodyMoments();
   private readonly props = new PropSounds();
   private readonly brokenProps = new BrokenProps();
+  private landId = '';
+  private landCode = '';
 
   private readonly life = {
     flash: ticksOf(hitFlashS()),
@@ -531,14 +534,19 @@ export class SceneModel {
    * l.38 says which hits get a number and not where they stand): a hit on a body whose figure still shows is
    * added to that figure, which starts its rise over again at the new hit's place; a big hit among them
    * keeps the figure a big hit's (gold and the larger size: research/round7/compose/look/hud/RULES.md rule 44). So the figure over a body is the damage of the blows since it last stood bare. Over a
-   * body with a health bar the figure starts clear of the bar's top.
+   * body with a health bar the figure starts clear of the bar's top; over a painted body with none, clear of
+   * the body's drawn top.
    */
   private number(state: State, enemyId: number, tick: number, x: number, y: number, amount: number, crit: boolean, big: boolean): void {
     const body = enemyById(state, enemyId);
     // Over a painted body the health mark lies clear of the body as drawn, measured from its feet
     // (bodies.ts, paintedHealthBarLift), and the figure starts clear of that.
     const painted = body !== undefined && lookFor('enemy', bodyLook(body.body).id, body.form) !== null;
-    const lift = body && FORMS_WITH_HEALTH.includes(body.form) ? (painted ? paintedHealthBarTop(body.radius) : healthBarTop(body.form === 'namedElite', body.radius)) : 0;
+    const barred = body !== undefined && FORMS_WITH_HEALTH.includes(body.form);
+    // A painted body with no health mark: the figure starts clear of the body as drawn, over its drawn
+    // top (kit/REQUESTS.md R12; the lead's mail of Dec 3, 2026, 3:45 AM MT), where over a stand-in's disk
+    // it starts at the blow's place.
+    const lift = !body ? 0 : barred ? (painted ? paintedHealthBarTop(body.radius) : healthBarTop(body.form === 'namedElite', body.radius)) : painted ? drawnHeightL(body.radius) : 0;
     for (const fx of this.effects) {
       if (fx.kind !== 'number' || fx.owner !== enemyId || tick - fx.born >= fx.life) continue;
       fx.value += amount;
@@ -572,6 +580,16 @@ export class SceneModel {
 
   // -------------------------------------------------------------------------------------------------
   // The list: changes nothing a later picture depends on
+
+  /** The code of the land the run's level lies in ("LA2" for the level "LA2.7"): read once a level, by its id. */
+  private landOf(state: State): string {
+    const id = state.meta.start.level;
+    if (id !== this.landId) {
+      this.landCode = landCodeOf(parseLevelId(id).land);
+      this.landId = id;
+    }
+    return this.landCode;
+  }
 
   private item(kind: ItemKind, id: number, x: number, y: number, size: number): DrawItem {
     let it = this.pool[this.used];
@@ -672,6 +690,9 @@ export class SceneModel {
       Math.abs(x - cam.x) <= halfW + reach + size * RATIO.cull && Math.abs(y - cam.y) <= halfH + reach + size * RATIO.cull;
 
     const ground = this.item('ground', 0, cam.x, cam.y, 0);
+    // The land the level lies in, by its code of the data: the ground's row draws that land's floor, and a
+    // painter of src/world/ can be named for one land alone.
+    ground.look = this.landOf(state);
     ground.x2 = cam.w + 2 * reach;
     ground.y2 = cam.h + 2 * reach;
 

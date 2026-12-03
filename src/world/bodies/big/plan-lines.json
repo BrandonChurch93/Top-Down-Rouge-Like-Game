@@ -1,0 +1,23 @@
+{
+ "note": "MADE BY src/world/bodies/big/plan-lines.mjs from game-plan/. Never edit by hand.",
+ "values": {
+  "boss_death_hitstop_s": {
+   "value": 0.12,
+   "unit": "s",
+   "file": "game-plan/ENEMIES-bosses.md",
+   "line": 231
+  },
+  "boss_death_key_s": {
+   "value": 0.25,
+   "unit": "s",
+   "file": "game-plan/ENEMIES-bosses.md",
+   "line": 231
+  },
+  "boss_death_fall_s": {
+   "value": 1,
+   "unit": "s",
+   "file": "game-plan/ENEMIES-bosses.md",
+   "line": 231
+  }
+ }
+}

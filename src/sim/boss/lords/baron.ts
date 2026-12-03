@@ -9,7 +9,7 @@
 import { atan2, cos, hypot, sin } from '../../../core/math';
 import type { Ctx, Shape, Vec } from '../../contract/index';
 import { classOf, nameOf, stampCard, timesOf } from './cards';
-import { answerable, endHazards, frontFoot, laid, lay, spend } from './frame';
+import { answerable, endHazards, frontFoot, laid, lay, moment, spend } from './frame';
 import type { CardCtx, Lord, LordCard } from './frame';
 import { TURN, along, bearing, dist, gateAngle, head, lane, rad, toWall, wrap } from './geometry';
 import { PLACE, measure, named } from './numbers';
@@ -226,7 +226,13 @@ function undertowMooring(code: string, heading: string): LordCard {
       endHazards(c);
       return place(c, this, strikeAt, false);
     },
+    // "Wind-up: Sets flukes down; sinks to hips" and "Strike: ... Flukes rise; shoulders surface": the card's
+    // two moments (contract 3, V3), the first when the tell stands, the second on the strike's first tick.
+    told(c) {
+      moment(c.ctx, c.body, 'bodySinks');
+    },
     strike(c, t) {
+      if (t === 0) moment(c.ctx, c.body, 'bodyRises');
       const at = { x: c.own.mem['x'] as number, y: c.own.mem['y'] as number };
       const mirror = c.own.mem['mirror'] === true;
       const stride = pace / c.ctx.data.stepHz;

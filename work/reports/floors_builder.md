@@ -2,11 +2,142 @@
 
 Start: Dec 3, 2026, 12:53 AM MT. Branch `agent/world-floors`.
 
+## 4:14 AM MT, Dec 3: FLOOR LAND (the ground's painter answers for land 1 alone); holds main 1f6cef3
+
+F's fault (mail of 4:02 AM MT, SCENE 17 of agent/scene 5a7c428f, not on main) and the lead's order of 4:06 AM MT: from SCENE 17 on the ground's item carries the code of the land its level lies in as its look ('LA1' to 'LA8'; '' where no level stands behind it), and the scene drops a land's stand-in ground when a painter answers for that code. The floor was named for every ground (`ANY`), so LA1's painted ground would have lain under LA2 to LA8.
+
+- `src/world/floors/index.ts`: `LANDS` = 'LA1' and ''. `paintFloors()`, `registerFloors()` and `unregisterFloors()` name the ground's painter for these two looks and no other. '' stays: it is the look of the ground on main today (before SCENE 17) and of a ground with no level behind it.
+- `tests/world/floors/floor.test.ts`: the painter is found for 'LA1' and '', and for none of 'LA2' to 'LA8'.
+- No picture, no take, no pick. No new call for Q1: `paintFloors()` as before.
+
+MEASURED on this tree: `npm test` exit 0: 238 files, 237 passed, 0 failed, 1 skipped; 3,249 tests, 3,207 passed, 0 failed, 42 skipped (4:07 to 4:14 AM MT). `npx tsc --noEmit` exit 0. `npm run build` exit 0, dist 703 files.
+
+## 4:05 AM MT, Dec 3: GEMS (the three gems retaken to PA3 by the manager's ruling; the chests open; the keg retaken); holds main 1f6cef3
+
+The gems are built as HIS RULING, not as a pick: the manager's mail BUILD-22, Dec 3, 2026, 3:39 AM MT (the lead's mail of 3:45 AM MT, point C.2): ruled against red; all three tiers are PA3's, small a slim cyan shard, middle a broad violet diamond, large three emerald peaks on one base, each in PA3's own shape; the breaks stay BALANCE.md l.351's numbers; the dark edge of l.352 on each. The open chest and the keg are the lead's order of 3:26 AM MT.
+
+What the rev holds:
+
+- `assets-src/props-la1/original/gem_sheet_t2.png` (generated; `gpt_image_2_6_flare`; passed in PA3's clean cut laid on a pale ground in memory, and SC1; the gems' take 2 of 2). `make.py` cuts `gem_tier0.png`, `gem_tier1.png`, `gem_tier2.png` from it, in the plan's dark edge, at LOOT's sizes; the loot sheet's three gems (a shard, a green cluster, a red diamond) are made no more; its gold stands. The frames' names and looks are as they were, so `things.json`, the painter and the scene's words (tier0, tier1, tier2) stand.
+- `assets-src/props-la1/original/pickup_keg_t2.png` (generated; `gpt_image_2_6_flare`; passed in my chests' and pickups' reference, SC1, my props' reference; the keg's take 2 of 2): a dark keg lying on its side with a long unlit fuse, so that it is not taken for a prop. `pickup_keg.png` is made from it; the keg of the pickups' sheet is made no more.
+- `assets-src/props-la1/original/chest_open_sheet_t1.png` (generated; `gpt_image_2_6_flare`; passed in my chests' and pickups' reference and SC1; take 1 of 1): the three chests with their lids open. `make.py` cuts `chest_elite_open.png`, `chest_boss_open.png`, `chest_war_open.png`, each as wide a box as the closed chest's and on the same foot; each chest look of `part.json` gains the set `open`, each chest row of `things.json` gains `open`.
+- The painter (`src/world/floors/things.ts`): a chest whose item carries the scene's flag `set` (a chest the rider touched) is laid with its open frame, on the same shadow; it reads the flag alone and holds no time.
+- Proofs (JPEG of quality 92), made again: `assets-src/props-la1/proof/Dusk Knight - Loot LA1 gems beside PA3 and gold beside its reference and SC1 at game size - 4024x1858.jpg` (PA3 beside the gem sheet, the gold beside its reference; the packed frames on the floor at the four windows at 100%; the scene's fixture through the seam); `assets-src/props-la1/proof/Dusk Knight - Chests and pickups LA1 beside their reference and SC1 at game size - 3784x1688.jpg` (the open chests' sheet and the keg added; the fixture's touched elite chest stands open through the seam). The stills ride no replay: they are the scene's own fixture through the seam.
+- Recipes: a new section at the foot of `assets-src/props-la1/RECIPE.md` (files and sha256, pictures passed in, takes, picks, faults, the three prompts whole); three rows at the end of ASSETS.md.
+
+MEASURED on this tree: `npm test` exit 0: 238 files, 237 passed, 0 failed, 1 skipped; 3,249 tests, 3,207 passed, 0 failed, 42 skipped (3:57 to 4:04 AM MT). `npx tsc --noEmit` exit 0. `npm run build` exit 0, dist 703 files. `python3 assets-src/props-la1/make.py --check` ok (24 files); `python3 assets-src/floor-la1/make.py --check` ok. My own tests: 3 files, 32 passed. The danger window: 0 pixels on the three gems, the keg and the three open chests (`make.py` and my own count). The pack by `npm run art -- --out /tmp/props/art` (never into public/): la1 187 frames, 2 sheets, 14,318,224 bytes of picture memory once loaded.
+
+Takes (made, kept): the gems 2, 1 (take 1 was the loot sheet's, ruled out); the keg 2, 1; the open chests' sheet 1, 1 (all `gpt_image_2_6_flare`). Standing: floor reference 2, 1; base 10, 1 in use; decals 4, 3; earth 6, 1; drifts 2, 0; props reference 1, 1; crate 1, 1; barrel 1, 1; loot reference 1, 1; loot sheet 1, 1 (its gold); chests' and pickups' reference 1, 1; chests' sheet 1, 1; pickups' sheet 1, 1; solids reference 1, 1; small, medium, long sheets 1, 1 each; break sheet 1, 1.
+
+PICKS: 4, in the recipe under PICKS with their lines: the keg's longest side 0.74 L (its fuse counted) and its look; `OPENS` (the rulers that keep an open chest's box and foot); the flag that opens a chest (`set`); the gems' sizes, unchanged from LOOT. The gems' shapes and colours are no pick.
+
+What a fresh eye would fault: the gems are cleaner and more of an icon than SC1's small worn gems, with a heavier outline than PA3's under the plan's dark edge; the first tier is small at the wide window. The open elite chest's wood is darker and redder than the closed one's. The open war chest's gold is duller than the line under the closed one's lid. The keg may read as a bound charge more than a keg; its fuse is thin at game size. One frame is a jump, not a lid that opens.
+
+Marks (origin/agent/gate 16a06c64, `node tools/marks.mjs --rev 4edb3c0a3883eec0c7d05bc1e3ea28e73d1814fe`): PASS; 48 pictures read, 41 named by a row of ASSETS.md, 7 with no row (Q3's takes not kept, as before), 48 with a block, 0 with none.
+
+For Q1: the retaken gems are in, so the row of `pipeline/art/held.json` (`props-la1` `gem_tier0`, `gem_tier1`, `gem_tier2`) may go; the chest looks hold one more set, `open`; the keg comes from its own file.
+
+NOT DONE: the loot's second pass (the coin single as SC1's, all of it less of an icon); the floor's third pass (the base that repeats by itself in one crisp layer, the wear as paths, the slabs); the frame time at the upright phone's window with one layer and with two (a phone itself UNKNOWN); the outline measure on painted bodies; a soft-edged shadow frame; F's SCENE 17 (not on main): the ground's painter named for 'LA1' and no more for every land, in the next rev; the casts on `clearedAt` and `brokenAt` go when SCENE 16 is on main.
+
+Whether generated pictures may ship in the game that is sold is open until Brandon names the account's plan.
+
+## 3:50 AM MT, Dec 3: SOLIDS (the three solid props of land 1, the break frames of the crate and the barrel); holds main 1f6cef3
+
+By the lead's order of 3:26 AM MT ("the three solids and the break frames, then the open chest frame, then the keg, then the floor's pass 3").
+
+What the rev holds:
+
+- The merge of origin/main 1f6cef3 (J OVER, addendum 008 on the boss's side), no conflict.
+- The reference first: `references/working/Dusk Knight - Working - Solids LA1 ruins and stumps - take 1 - 1536x1024.png` with its recipe and prompt (generated; `gpt_image_2_6_flare`; passed in LA1, the working sheet PR1 on a pale ground, SC1; take 1 of 1). Seven things: a broken pillar, a standing stone, a stump; a ruined round tower, a rubble mound; a ruined wall, a fallen log.
+- Three sheets, each take 1 of 1, `gpt_image_2_6_flare`, the tool's files untouched: `assets-src/floor-la1/original/solid_small_sheet_t1.png`, `solid_medium_sheet_t1.png`, `solid_long_sheet_t1.png` (each passed in the reference and LA1). `assets-src/floor-la1/solids.py` (called by `make.py`) cuts them into ten frames, each scaled down to the floor part's pixels a L: `solid_small_pillar`, `_stone`, `_stump`; `solid_medium_tower`, `_rubble`; `solid_long_a` to `_e` (one wall lying five ways). The body of each (its stone or wood, without leaves, flowers and outline) is sized by name: two of `prop_small_radius_L`, two of `prop_medium_radius_L`, `prop_long_length_L`. Each frame has its own `anchor` and its `from` in `part.json`.
+- The painter `src/world/floors/solids.ts` (named by `paintFloors()`, no new call for Q1): kind `solid`, looks `small`, `medium`, `long`, form `*`. Which painting a solid shows is its id modulo the count. A wall: of the five paintings and their mirrors the one nearest the scene's spine, turned by what is left (at most 14.5 degrees over every 15 degrees of spine, MEASURED in the proof script). The plan's contact shadow under each (BALANCE-feel.md l.216).
+- Addendum 009: a solid whose item holds `clearedAt` sinks to its foot and fades by the item's `t` (the share of its leaving that is spent; F's mail of 3:42 AM MT: the length is the scene's, I type none). No flash, ring, burst or danger colour; no new picture.
+- The break frames: `assets-src/props-la1/original/prop_break_sheet_t1.png` (generated; `gpt_image_2_6_flare`; passed in my props' reference and SC1; take 1 of 1), cut by `make.py` into `crate_break_0`, `crate_break_1`, `food_barrel_break_0`, `food_barrel_break_1` (the burst, the wreck), set `break` of the two prop looks. The painter (`things.ts`, `breakAt`): a prop whose item holds `brokenAt` shows its burst for the first `BREAK.burstShare` of the item's `t`, then its wreck, fading over the last `BREAK.fadeShare`.
+- `BODY_PX` of `props-la1` 512 to 360: the break sheet's props are 435 and 375 pixels wide and a picture is never scaled up. Every made file of the part is made again (same pictures, fewer pixels; the originals untouched); the three older proofs are made again.
+- Proofs (JPEG of quality 92): `assets-src/floor-la1/proof/Dusk Knight - Solids LA1 beside their reference and LA1 at game size - 2336x2642.jpg`; `assets-src/props-la1/proof/Dusk Knight - Break frames LA1 of the crate and the food barrel beside their reference at game size - 2042x1248.jpg`.
+
+Settled with others:
+
+- The haunch (the lead's point 1, 3:26 AM MT): the kit holds no approved picture of the haunch and Q8 draws none (Q8's mail, 3:27 AM MT). Mine stands as the one drawing (`assets-src/props-la1/pickup_food.png` and its original); the Heal card's picture is cut from my original when G asks, never drawn again.
+- The war chest's row and the two fields (F's mail, 3:42 AM MT): SCENE 16, agent/scene 6c866943, not on main: the demo row holds a war chest; a cleared solid carries `clearedAt` and `t`; a prop that broke carries `brokenAt` and `t` (R17). F's FAULT to know: the rules send no event at a break, so the scene reads "in the list last tick, gone this tick" as a break. None of it is run against my painter until SCENE 16 is on main.
+
+MEASURED on this tree: `npm test` exit 0: 238 files, 237 passed, 0 failed, 1 skipped; 3,248 tests, 3,206 passed, 0 failed, 42 skipped (3:42 to 3:49 AM MT, on the merge f95f2a9 with this rev's changes). `npx tsc --noEmit` exit 0. `npm run build` exit 0, dist 703 files. `python3 assets-src/floor-la1/make.py --check` exit 0; `python3 assets-src/props-la1/make.py --check` ok (21 files); `npx vitest run tests/world/floors` 3 files, 31 passed. `research/round6/tools/danger_check.py` on the ten solid frames: 0 pixels inside the danger window (0.000% each); the four break frames 0.0% (by `make.py`). The packer (`npm run art -- --out /tmp/props/art`, nothing committed of it): la1, 115 frames, 2 sheets, 13,236,880 bytes of picture memory once loaded. The marks tool of origin/agent/gate 16a06c64 on 1369ef08: PASS, 45 pictures read (38 named by a row of ASSETS.md, 7 with no row, none of them mine: Q3's not-kept takes), 45 with a block, 0 faults.
+
+Takes (made, kept): solids reference 1, 1; small sheet 1, 1; medium sheet 1, 1; long sheet 1, 1; break sheet 1, 1 (all `gpt_image_2_6_flare`). Standing: chests' and pickups' reference 1, 1; chests' sheet 1, 1; pickups' sheet 1, 1; loot reference 1, 1; loot sheet 1, 1; props reference 1, 1; crate 1, 1; barrel 1, 1; floor reference 2, 1; base 10 made, 1 in use; decals 4 made, 3 in use; earth 6 made, 1 in use; drifts 2 made, 0 in use. No piece is near the tripwire but the base (10).
+
+PICKS: 6 kinds, in the two recipes under PICKS with their lines: `solids.py` `FOOT_FLAT` 0.5 and `WALL_HIGH` 0.19 (where the rules' place lies in a painting, by ruler on the kept sheets) and the body's mask; `look.ts` `SOLID_SHADOW.wide` 1.15 and `BREAK` (burst for the first 0.2 of the show, the wreck fading over its last half); `make.py` `BREAKS` (the standing box of each prop in the sheet, by ruler), `BODY_PX` 360, `GROW_PX` 30; which things stand for which class (BALANCE-feel.md l.312: read off PR1 to PR6 and LA1).
+
+What a fresh eye would fault (no number): the wall is painted thinner than the ground it blocks (about 0.6 to 0.78 L of stone where the rules' capsule is 1.0 L). A wall is turned from its painting by up to 14.5 degrees and its light turns with it. The scene draws solids flat under every body and mark (model.ts l.611 to l.627; LR71), so a body north of the tall pillar is drawn over its top, not behind it. One long look only (no fallen log); all five walls are one wall. The tower is a low ring beside LA1's tower. Cleaner and more evenly lit than LA1's ruins, the flowers at the feet thicker. The barrel's wreck is 1.6 times as wide as the barrel, the crate's 1.28 times; the bursting barrel shows no food; two frames are a jump, not a motion. PR1, passed into the reference, is a working draft the plan names (BALANCE-feel.md l.312), not an approved picture.
+
+Proof and replays (the lead, 3:15 AM MT): my stills ride no committed replay. They are the scene's own fixture (the demo list) through the seam; the wall at every 15 degrees, the leaving solid and the break frames are drawn by the proof scripts from the made frames by the painter's rule, not by the game, and say so on the sheet.
+
+NOT DONE: the show of addendum 009 and the break show are unseen in the game until SCENE 16 is on main (tested against the item's fields only); the war chest unseen in the fixture until then; the open frame of a touched chest (its take is made, not in this rev); the keg; the loot's second pass; a soft-edged shadow frame; floor pass 3; the frame time at the upright phone's window; the outline measure on painted bodies; the things seen in a real run (Q1's WORLD).
+
+Whether generated pictures may ship in the game that is sold is open until Brandon names the account's plan.
+
+## 3:25 AM MT, Dec 3: CHEST (the three chests and the four pickups of land 1); holds main fa0ae7a1 (t22)
+
+By the lead's orders of 2:38 AM MT (then the chest) and 3:10 AM MT (the chest, the four pickups, the three solids and the break frames first), and of 3:15 AM MT (merge fa0ae7a1).
+
+What the rev holds:
+
+- The merges of origin/main 83c5599a (addendum 009) and fa0ae7a1 (t22), no conflict.
+- The reference first: `references/working/Dusk Knight - Working - Chests and pickups LA1 - take 1 - 1536x1024.png` with its recipe and prompt (generated; `gpt_image_2_6_flare`; passed in SC1, UI13-1_m1, PA4 without its withdrawn vial, my props' reference, LA1; take 1 of 1).
+- Two sheets, each take 1 of 1, `gpt_image_2_6_flare`, the tool's files untouched: `assets-src/props-la1/original/chest_sheet_t1.png` and `pickup_sheet_t1.png` (passed in the reference and SC1). `make.py` cuts them into `chest_elite`, `chest_boss`, `chest_war`, `pickup_food`, `pickup_horn`, `pickup_keg`, `pickup_phial`; `part.json` gives the scene's kind `chest` its three forms and the kind `pickup` its four looks, each frame with its `from`. The danger window: 0.0% of each, before and after (MEASURED by make.py).
+- The painter (`src/world/floors/things.ts`) is unchanged: the new rows of `things.json` give each chest and pickup the plan's contact shadow and its one picture. `paintFloors()` names them; no new call for Q1.
+- Proofs (JPEG of quality 92) in `assets-src/props-la1/proof/`: the chests and pickups (3784 x 1238); the loot's sheet made again (4024 x 1358).
+
+A correction of LOOT 3a26af26: the loot's reference has a clear ground (alpha) and no glow. My proof script dropped the alpha and showed its clear pixels black, with what looked like a glow, and I wrote that into the reference's recipe as a fault of the tool. Both are mended in this rev: the proof shows the reference on the pale ground that was asked, the recipe says what happened. The reference's file itself was always right; the sheet mailed at 3:07 AM MT showed it wrongly.
+
+MEASURED on this tree: `npm test` exit 0: 233 files, 232 passed, 0 failed, 1 skipped; 3,189 tests, 3,147 passed, 0 failed, 42 skipped (3:16 to 3:23 AM MT, on the merge 3e6df41d). `npx tsc --noEmit` exit 0. `npm run build` exit 0, dist 702 files. `python3 assets-src/props-la1/make.py --check` ok (17 files). Marks (`node tools/marks.mjs --rev 74e1b32b...` of origin/agent/gate 16a06c64, on the commit before this line): PASS, 32 pictures read, 32 with a block, 0 faults.
+
+Takes (made, kept): chests' and pickups' reference 1, 1; chests' sheet 1, 1; pickups' sheet 1, 1 (all `gpt_image_2_6_flare`). Standing: loot reference 1, 1; loot sheet 1, 1; floor reference 2, 1; base 10 made, 1 in use; decals 4 made, 3 in use; earth 6 made, 1 in use; drifts 2 made, 0 in use; props reference 1, 1; crate 1, 1; barrel 1, 1.
+
+PICKS: 5 kinds, all in `assets-src/props-la1/RECIPE.md` under PICKS with their lines: the chests' widths (0.54, 0.64, 0.88 L; the elite's by ruler on SC1), the pickups' sizes (0.50 to 0.58 L), which chest is which (elite SC1's, boss UI13-1_m1's, war new), the pickups' looks (haunch, horn, keg without flame, phial new), the pivots and `SHADOW_WIDE`.
+
+What a fresh eye would fault (no number): the elite's chest is half as wide as the stand-in it replaces (SC1's size); all seven are cleaner and more like icons than SC1's chest; the keg is dark and small and may be taken for a prop; the war chest's gold is only a bright line at game size; a touched chest is painted as an untouched one; the pickup's haunch and the barrel's haunch are two paintings.
+
+Proof and replays (the lead, 3:15 AM MT): my stills ride no committed replay. They are the scene's own fixture (`src/scenes/level/table.ts`, the demo list) through the seam, and the floor's renders hold no run.
+
+NOT DONE: the three solids; the props' break frames; the open frame of a touched chest; a soft-edged shadow frame; the show of addendum 009 on a painted solid (no solid is painted yet); the loot's second pass; floor pass 3; the frame time at the upright phone's window; the outline measure on painted bodies; a real run (waits for Q1's WORLD).
+
+Whether generated pictures may ship in the game that is sold is open until Brandon names the account's plan.
+
+## 3:05 AM MT, Dec 3: LOOT (the gems and the gold of land 1), the props' shadow and size mended; holds main d8ad8b5b
+
+By the lead's orders of 2:38 AM MT (gems and coins first, each to a reference first beside SC1; with that rev the props' shadow and size) and of 2:53 AM MT (merge origin/main d8ad8b5b).
+
+What the rev holds:
+
+- The merge of origin/main d8ad8b5b (batch 1), no conflict.
+- The reference first: `references/working/Dusk Knight - Working - Loot LA1 gems and gold - take 1 - 1536x1024.png` with its recipe and prompt (generated; `gpt_image_2_6_flare`; passed in SC1, LA1 and the working sheet PA3; take 1 of 1).
+- The sheet: `assets-src/props-la1/original/loot_sheet_t1.png` (generated; `gpt_image_2_6_flare`; passed in the reference and SC1; take 1 of 1), the tool's file untouched. `assets-src/props-la1/make.py` cuts it by its alpha into six frames: `gem_tier0`, `gem_tier1`, `gem_tier2`, `coin`, `pouch`, `purse`; `part.json` gives the scene's kinds `gem` (looks tier0, tier1, tier2) and `coin` (looks coin, pouch, purse) their frames, each with its `from`.
+- By script, each by a line of the plan: the gem's dark edge (`gem_edge_px`, `gem_edge_rgb` by name; game-plan/BALANCE.md l.352); the danger window's remedy by code (game-plan/GAME-PLAN-settings.md l.121, l.123): the red gem 0.197% of its pixels inside the window before, 0.0% after (MEASURED by make.py; 0.176% on the tool's file by research/round6/tools/danger_check.py); the props' painted shadow cut away.
+- The painter of the things, `src/world/floors/things.ts` (named by `paintFloors()`, no new call for Q1): under every prop, gem and kind of gold the plan's contact shadow (game-plan/BALANCE-feel.md l.216: `#101112`, 0.75 by 0.24 L, 35%, feathered by 0.052 L), scaled to the thing, laid as two discs; a gem hangs and sways by the scene's clock (`sink.now`), no wall clock, no random number; the painter reads the state and changes nothing in it (tested).
+- Proofs (JPEG of quality 92) in `assets-src/props-la1/proof/`: the loot sheet (4024 x 1358) and the props' sheet made again (2285 x 1228).
+
+The lead's two points on the props:
+
+- The shadow. Lines read: game-plan/BALANCE-feel.md l.216 (the contact shadow, centred on the body's ground pivot; "for grounding"), kit/03-METHOD.md l.131 ("a coded shadow") and l.152 (one light pass over the field, coded shadows). So no thing of mine carries a painted shadow any more.
+- The size. Lines read: game-plan/BALANCE-feel.md l.305 and l.316 (the small solid: `prop_small_radius_L` = 0.55, diameter 1.10 L): that is the round on the ground, and the painted body's width is made to it. No line of the plan gives a prop's height. MEASURED on the made files: the crate stands 1.06 L tall, the barrel with its food 1.48 L. MEASURED by ruler on SC1 (148 pixels a L by its knight): its chest is 77 pixels wide and 67 tall, 0.52 by 0.45 L. So my crate is about twice as wide as SC1's chest; the plan's round, not the picture, sets that. SC1's chest is a chest (the scene gives a chest the size `pickup_collect_radius_L`), not a breakable prop; SC1 shows no crate and no barrel.
+
+MEASURED on this tree: npm test 225 files, 3,058 passed, 0 failed, 33 skipped; tsc 0; build exit 0 (dist 702 files); `npx vitest run tests/world/floors` 2 files, 23 passed; `python3 assets-src/props-la1/make.py --check` ok (10 files). The marks tool of origin/agent/gate 16a06c64 run on 21663cb0 (this rev less this line of the report): PASS, 29 pictures read, 22 named by a row of ASSETS.md, 29 with a block, 0 with none; my two new files read `gpt-image-2.6-flare`.
+
+Takes (made, kept): loot reference 1, 1; loot sheet 1, 1 (both `gpt_image_2_6_flare`). Standing: floor reference 2, 1; base 10 made, 1 in use; decals 4 made, 3 in use; earth 6 made, 1 in use; drifts 2 made, 0 in use; props reference 1, 1; crate 1, 1; barrel 1, 1.
+
+PICKS: 4 kinds, in `assets-src/props-la1/make.py` (`LOOT`: the sizes 0.30, 0.38, 0.46 L of the gems and 0.30, 0.42, 0.55 L of the gold; the ground pivots) and `src/world/floors/look.ts` (`SHADOW_WIDE`, `SHADOW_STEPS`, `HOVER`); the shapes of the tiers (shard, cluster, octahedron) by the working sheet PA3. Each is marked with the line it leans on; the recipe lists them.
+
+What a fresh eye would fault (no number): cleaner, glossier and more like icons than SC1's small worn things; the plan's dark edge is heavy on a gem of 24 to 29 pixels; the coded shadow is two hard-edged steps and faint; the red gem is orange-red; the look `coin` is a stack of four coins; SC1 shows a large purple gem where the plan's third tier is red (game-plan/BALANCE.md l.351).
+
+NOT DONE: the chest (elite, boss, war); the four pickups (food, horn, keg, phial); the three solids; the props' break frames; a soft-edged shadow frame in place of the two discs; the things seen in a real run (waits for Q1's WORLD); the floor's third pass (base tile alone, the wear as paths, the slabs), the frame time at the upright phone's window with one layer and with two, and the outline measure on painted bodies alone: all ordered at 2:37 AM MT, after the chest.
+
+Whether generated pictures may ship in the game that is sold is open until Brandon names the account's plan.
+
 ## 2:37 AM MT, Dec 3: SEAM 2 merged (origin/agent/scene 1af14e7a), the sink's own word of quality
 
 - Merged 1af14e7a (holds d3960359), no conflict. `WorldSink.quality` is now a field of the contract (src/contracts/world.ts l.146), so `paintGround` (src/world/floors/index.ts) reads `sink.quality` with no cast, and else the setting's word as before. The line further down, "`sink.quality` is not in the contract yet", is answered by this: the word is the scene's sink's (F), set by G's `setQuality`; no line of ASKS is owed for it (the mapper's pick of 2:41 AM MT, mine too).
 - FLOOR 2 and PROPS were mailed to the lead on d69d1144 at 2:38 and 2:40 AM MT, each with its sheets.
-SEAM2_RUN
+- MEASURED on this tree (the merge 77b4cf1c and the one line of index.ts): npm test 199 files, 2,714 passed, 0 failed, 34 skipped; tsc 0; build exit 0 (dist 698 files).
 
 ## 2:36 AM MT, Dec 3: FLOOR 2 (the second pass, by the lead's fresh eye of 2:08 AM MT) and PROPS
 
