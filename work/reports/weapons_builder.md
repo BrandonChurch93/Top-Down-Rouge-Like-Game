@@ -2,9 +2,15 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## 3B line (Dec 3, 2026, 7:25 AM MT): a weapon may be null — done since WEAPONS 4, proved again on 22a50659
+
+The lead's mail of 7:25 AM MT, line 3 (C: tests/sim/weapons/burn.test.ts l.47, mutation.test.ts l.98). A's probe ran on fb5d6f71 (main b636686e with A's revs), a tree that does not hold WEAPONS 4; the cure is in 8b81b7d3 (WEAPONS 4) and so in WEAPONS 5 22a50659: burn.test.ts l.26, `Paid.weapon: DataId | null` (the type the old l.47 fills), and mutation.test.ts l.98, `!h.weapon?.startsWith('mutation_')`.
+
+MEASURED (7:25 AM MT, on the tree of 22a50659, nothing committed, the contract put back by `git checkout -- src/sim/contract` after): with `weapon: DataId | null` typed into `EnemyHit` (src/sim/contract/modules.ts l.90) and into the event `enemyHit` (src/sim/contract/events.ts l.65), `npx tsc --noEmit` prints 0 lines, for the whole tree and not only my folders; put back, it prints 0 lines again. To be named "3B line" in the mail of my next rev.
+
 ## WEAPONS 5 (Dec 3, 2026, 5:17 AM MT): the helper's WEAPONS-2 99aaff43 carried, and a ridge ends a hatchet too
 
-The rev is the commit that adds this section, on WEAPONS 4 406bb517 (main 4d7e88cd). The whole `npm test` and the build are run on this commit itself after it is made; their numbers are in the mail WEAPONS 5 (a report cannot hold the measure of its own commit). MEASURED before the commit, on this tree: `npx tsc --noEmit` prints nothing; `npx vitest run tests/sim/weapons --exclude '**/*.real.test.ts'`: 42 files passed, 1279 tests passed, 0 failed (5:16 AM MT).
+The rev is the last commit of this section's work, on main b636686e (T28), merged in ecf4da84; it began on WEAPONS 4 406bb517 (main 4d7e88cd). The whole `npm test` and the build are run on this commit itself after it is made; their numbers are in the mail WEAPONS 5 (a report cannot hold the measure of its own commit). MEASURED before the commit, on this tree: `npx tsc --noEmit` prints nothing; `npx vitest run tests/sim/weapons --exclude '**/*.real.test.ts'`: 42 files passed, 1279 tests passed, 0 failed (5:16 AM MT).
 
 MEASURED on WEAPONS 4 406bb517 (5:00 to 5:13 AM MT, mailed): `npm test` exit 0; files 374 passed, 0 failed; tests 5405 passed, 0 failed, 44 skipped, 11 todo; `npm run build` exit 0 (703 files, 18,587,968 bytes). The evolved Iron Snares' real ride on that tree: in the fight 21.6, to the boss 0.0; rank 1: 57.4 and 56.3.
 
@@ -17,6 +23,8 @@ What it holds:
 - Ready and NOT on this branch (STATED; they stand on a local scratch branch that holds origin/agent/contract-3a2 8f40cd56, and come in with the merge of the main that lands 3A2):
   - `shockSpent`: frame.ts `deal()` sets `shockSpent: true` on the request of the hit that takes a Shock off a body; three tests in contract3.test.ts (the Greatsword's first cut on a Shocked body carries the flag and the bonus and no other hit has the key; the Thunder Bell's flagged hits each fell on a body that showed `shock` the tick before). MEASURED on the scratch tree (5:26 AM MT): weapons folder 42 files, 1282 passed.
   - the switch `contract3Events` taken out, the two events sent always. Finding mailed to A (5:22 AM MT), MEASURED on the scratch tree with 3A2 1191800c: tests/sim/integration/contract3-events.test.ts l.101 fails ("weaponFired: expected 9 to be 1") when the weapons really send; it asks for exactly one event of each new name. Until that line is mended on main the switch stays, keyed on EVENT_TYPES.
+- ecf4da84 (6:12 AM MT): the merge of main b636686e (T28), no conflict, never rebased. STATED from that main: it holds CONTRACT 3A2 at 1191800c only. src/sim/contract/modules.ts `EnemyHit` has no `shockSpent` (it is in 8f40cd56), and tests/sim/integration/contract3-events.test.ts l.101 still asks for exactly one event of each new name (mended in 865bf051). So on this main: `shockSpent` is NOT SET (my line would not compile) and the switch `contract3Events` STAYS, keyed on EVENT_TYPES: the two events are worked out and tested and not sent. Both come in, from the scratch branch, on the main that lands 865bf051.
+- MEASURED on that scratch tree with agent/integration a12254a8 (BED C3) as well (5:29 AM MT): `npx vitest run tests/sim/integration/run-scripted.test.ts tests/sim/integration/run-purchases.test.ts`: 2 files, 26 passed, 4 skipped, 0 failed; the bed's watch of my fills (shape ids, whole from/until, beats, statuses) gave no fault.
 
 PICKS: 95 marks in 28 files (`rg -c "PICK \(" src/sim/weapons tests/sim/weapons`); new since WEAPONS 4: the helper's three (rime_glaive.ts, rune_stones.ts, the_wild_hunt.ts; ENEMIES-behaviours.md l.564). The shotStop PICK of frame.ts is reworded, not added.
 
