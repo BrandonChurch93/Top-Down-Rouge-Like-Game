@@ -3,6 +3,121 @@
 Newest on top. Times in Mountain Time. MEASURED means I ran it and read the output; STATED means a line of
 the plan or of a mail; UNKNOWN means neither.
 
+## LAND RULE Sand Ridges 3 (LA4), branch agent/landrule-ridges, Dec 3, 2026, 12:26 PM MT
+
+THE REV: this file's own commit, on 90ef2dab (the code), which stands on Sand Ridges 2 5c8630ba and holds
+nothing else new: no merge since. The order: the lead's mail of 11:45 AM MT ("l.564's recheck at the tell's
+end ... is held, where no danger stands, by your rule's own ground checks of l.561 run again at the tell's
+end on the solids and marks of that tick (a route round a tip at the way-out width, no doorway, no dead-end
+mouth, not against another barrier), and by wayOut where a danger stands or is warned ... If it does not,
+that is your next rev with its red control"), and its go of 12:10 PM MT.
+
+WHAT Sand Ridges 2 DID AT THE TELL'S END (my answer by mail, MEASURED by reading 5c8630ba): the overlap of
+the rider and of ground bodies, then the rider's way out. The ground of l.561 was asked at the lay alone.
+
+WHAT CHANGED, two files:
+1. src/sim/enemies/ridges.ts
+   - `routeRound(state, ctx, ridge)`, new: the route's part of the ground's tests on the solids and the marks
+     of the tick the tell ends: no part of the ridge on a solid and none nearer to a barrier than
+     `way_out_clear_L` (clearOfSolids, the function the lay calls); one tip or the other open at the two
+     way-out widths (tipOpen, the function the lay calls). So a prop, a barrier, another ridge's crest or a
+     danger that came in the tell crumbles the ridge where it would have refused its lay.
+   - `ridgeOf(h)`, new and exported: the ridge read back from the hazard's own capsule (tips in their order,
+     the middle, the half depth, the bearing a quarter turn back). The rule keeps no second copy of a ridge:
+     what is asked of at the tell's end is the footprint the bracket warned.
+   - tick's one line: `!overlapped && routeRound && routeOpen`. The ground before the way out, and the way
+     out asked only where the ground holds (a ridge the ground refuses tells the rider nothing: no 'begun',
+     no 'spoiled', for no way out was asked).
+   - NOT asked again, on purpose and said in the PICK: the view and the floor (a camera that moved in the
+     tell shuts no route; the floor does not change in a level), the cap, the site and the land's place (the
+     ridge holds them itself from its bracket), the feeler from the anchor (it is the lay's, for a Ram that
+     ended on a solid; the carrier has moved on by the tell's end).
+   - the comment of PICK 3 says in plain words what it always did: a doorway and a dead end's mouth that the
+     ridge would shut = neither tip open.
+2. tests/sim/enemies/sand-ridges.test.ts, 43 tests (Sand Ridges 2: 40):
+   - "the ground asked again at the tell's end": thirteen things that come between the lay and the tell's
+     last tick, each on a ridge that was laid on clear ground. Crumbled (no barrier, spent, the way out asked
+     once, at the lay, and told once): a post at each tip, a barrier within the width, a danger at each tip,
+     a solid under it, posts a hair inside the width, dangers a hair inside it. Raised (one barrier, live,
+     the way out asked twice): nothing, a post at one tip, a prop where the barrier refused, a danger at one
+     tip, a neutral shape at each tip, posts a hair outside the width, dangers a hair outside it. The hair is
+     a quarter of the ridge's half depth: the widths are measured from the ridge's round end.
+   - "two ridges tip to tip": the second ridge is laid one tick after the first (the first is a tell then,
+     not a solid, so the lay takes both); at its tell's end the first one's crest stands. Nearer than the
+     width: the first live, the second spent, one barrier. Farther: both live, two barriers.
+   - "the ridge asked of at the tell's end is the ridge that was laid": ridgeOf of the hazard against ridgeAt
+     for six bearings (the four axes and two skew), no minus zero; a shape that is no capsule throws; a
+     capsule of no length has no bearing and is read without a fault.
+   - the test of the rider's own reader asks B's `wayOut` itself on the tell's last tick (the plug of a
+     doorway before a warned danger: null; open tips, or no word 'solid': a way). It no longer goes through
+     the rule's tick: see the finding below.
+
+A FINDING (MEASURED while building the test, then reasoned): with l.561's widths as I read them, a ground
+that passes the tips' tests leaves a clear disk of the rider's body by the open tip, so on such a ground B's
+wayOut refuses a ridge only by time (a danger too near to leave in), never by shape. The two readers do not
+overlap much: the ground's tests refuse the shut door, the way out refuses the trap in a danger. That is the
+lead's pick stated from the code's side.
+
+RED CONTROLS (MEASURED, /tmp/faults_r3.py: each fault written into ridges.ts, the two files of the rule
+run, the file put back; `git status` clean of it after). 58 faults, 58 red, none not found. The twelve that
+are this rev's, with the tests of 79 that went red:
+- rule off, no ground asked at the tell's end (routeRound out of tick's line): 2 red, "the ground asked
+  again at the tell's end" and "two ridges tip to tip". These are the names the lead asked for.
+- the recheck asks the tips alone (no clearOfSolids): 2. The recheck asks the solids alone: 1. The recheck
+  wants both tips: 1. The way out asked before the ground: 1. The recheck reads one tip twice: 2. The
+  recheck's ridge of half its depth: 2 (the hair's cases).
+- ridgeOf: the bearing turned about 1; the bearing along the ridge 1; the middle at a tip 1; any shape taken
+  for a capsule 1; no guard for a ridge of no length 1.
+The 46 others are Sand Ridges 2's (the three that named tick's old line rewritten on the new one, the
+floor's in the one list now); the two older rule-offs: no bracket at an end 36 red, no crest at the tell's end 15.
+One fault I tried was green and I took the code out instead of the fault: `plain()` round ridgeOf's bearing
+and middle could never matter (the capsule holds no minus zero, a difference of equals is plus zero), so
+ridgeOf has no `plain` and the test asserts no minus zero.
+
+MEASURED on 90ef2dab (the code; this file's commit changes this file alone), all niced:
+- `npx tsc --noEmit -p .`: no error.
+- `npx vitest run tests/sim/enemies/sand-ridges.test.ts tests/sim/enemies/m9.test.ts`: 2 files, 79 passed.
+- `npx vitest run tests/sim/enemies tests/sim/boss/lords tests/sim/contract tests/sim/integration
+  tests/sim/rider tests/sim/field tests/engine-math.test.ts tests/no-clock.test.ts`: 180 files passed,
+  2,894 passed, 29 skipped, 0 failed (294 s).
+- `npx vitest run tests/bots tests/capture tests/sim/loop tests/scenes/level tests/data/modules.test.ts`:
+  65 files passed, 663 passed, 0 failed.
+- `npm run build`: exit 0.
+- A scratch merge with D's head 8c76bd0e (ENEMIES 18; holds ENEMIES 15 to 17 and main d6a3d888), not
+  committed, the worktree removed after: merge clean, tsc no error, `tests/sim/enemies tests/sim/rider
+  tests/sim/field tests/engine-math.test.ts tests/no-clock.test.ts`: 111 files, 1,865 passed, 0 failed.
+- `git merge-tree --write-tree` of this branch with origin/main d6a3d888 and with origin/agent/enemies
+  8c76bd0e: exit 0 each.
+NOT RUN on this rev: the whole `npm test` (the world's four are red on this tree until WORLD 8, as below).
+
+THE WHOLE TEST ON Sand Ridges 2 5c8630ba (MEASURED, 11:31 AM to 12:00 PM MT, `nice -n 15 npm test`, mailed
+12:05 PM MT): exit 1. plan-values --check and tsc passed. vitest 611 files: 599 passed, 12 failed; 9,406
+tests passed, 16 failed, 46 skipped, 15 todo. `npm run build` exit 0. The 16:
+- 4 of the world, the scene agent's measure of 3B with rev 4b until WORLD 8: tests/world/marks/marks.test.ts
+  3, tests/world/sheets/door.test.ts 1.
+- 12 TestTimeoutError, no assertion among them: 9 in tests/sim/weapons/*.real.test.ts at 72,000 ms (censer,
+  cinder_hatchets, frost_horn, pyre_nova, rime_glaive at rank 1; iron_bulwark and plague_mire at both), 3
+  at 5,000 ms (tests/ui/piece.test.ts, tests/sim/director/sweep.test.ts, tests/sim/field/court-ride.test.ts).
+  The same ten files run alone on the same tree: 10 files, 30 tests passed.
+A CORRECTION of that mail: it said of the ten files "none reads LA4", and I had not measured that. MEASURED
+by reading since: tests/sim/field/court-ride.test.ts rides a level of land 1 (l.32); the weapons' real rides
+ride "the first level" of the integration's bed (the header of censer.real.test.ts); and
+tests/sim/director/sweep.test.ts reads every level of the data, land by land (l.20 to l.25), LA4's among
+them, so for that file the line was wrong. Which of its tests timed out, and whether any of the ten runs a
+body of LA4, is UNKNOWN. What stands is the measure: the ten files alone on the same tree, 30 tests passed.
+
+THE CONTRACT'S OWNER'S R74 (mail of 12:25 PM MT, STATED by A): the bed counts a live hazard of effect 'solid'
+with no barrier under it as a fault; A measured 0 faults on 5c8630ba. This rev keeps what that asks:
+`until: h.endAt` on the raise and a crumbled ridge spent on its tick ("a crumble is not spent on its tick":
+6 red). R74 itself is not in this branch; its check on this rev is UNKNOWN.
+
+PICKS: 5 in src/sim/enemies/ridges.ts. 4 unchanged (the capsule, l.562; the tips' widths all round, l.561;
+against a barrier, a doorway, a dead end's mouth, l.561, its words made plain; a blocked rush completed,
+l.561). 1 new and the lead's own: the route of l.564 where no danger stands (routeRound's comment).
+
+NOT DONE: the whole npm test on this rev. The view and the floor at the tell's end (by the PICK). No M9 row
+is added: the row of Sand Ridges plays in the real module as before (m9.test.ts green, 36 tests).
+
 ## LAND RULE Sand Ridges 2 (LA4), branch agent/landrule-ridges, for t33, Dec 3, 2026, 11:29 AM MT
 
 THE REV: this file's own commit, on 03516a42 (the code). The order: the lead's mail of 11:02 AM MT ("YOURS
