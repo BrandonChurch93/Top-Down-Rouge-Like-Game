@@ -2,6 +2,27 @@
 
 Newest on top. Branch `agent/packs`. Times are Mountain Time, read by `TZ=America/Boise date`.
 
+## Dec 3, 2026, 1:18 PM MT: tests of the wired door (the real pack pages behind the real core)
+
+G's wiring is on main (src/app/game.ts hands `createDoorways().packPages` to `createCore`; the core tells the
+pages of a ride's start and end). tests/app/doors.test.ts (G's) hands the core pages that only note. New, mine:
+tests/packs/wired-door.test.ts, 4 tests, the real pages on the test adapter's store behind the real core
+(game-plan/PACKS.md l.169, "A run in flight keeps what it began with"):
+- a pack approved while a ride is in flight is not in that ride (`core.packThings()`), is in the menus at
+  once, is in the next ride; its notice waits for the first menu screen after the run, and is given once;
+- a pack refunded while a ride is in flight stays in that ride to its end and is gone from the next;
+- every way out of a ride tells the pages once (the Title shown from outside, a fixed moment shown from
+  outside, a live screen opened from outside, the run ended and its results left), and the same way with no
+  ride on hand tells them nothing;
+- a ride begun over a ride in flight ends the first before the second starts.
+RED CONTROLS, MEASURED 1:16 PM MT on scratch edits of src/app/core.ts, put back at once (never committed):
+`endPacksRun()` taken out of leaveRun: 3 of the 4 red; taken out of openLive: the ways-out test red.
+MEASURED on 1f21153c (= d975e516 + the report + this one test file; no file of src/ changed), 1:16 to 1:17 PM
+MT, niced: tsc exit 0; tests/packs + tests/doorways + tests/app/doors.test.ts + tests/engine-math +
+tests/no-clock: 16 files, 97 passed, 0 failed; `npm run packs` PASS, 56 of 56 in 9 files (it counts the new
+file); tests/tools + tests/world/marks (the tests that read the tree's files): 20 files, 462 passed, 0 failed.
+NOT MEASURED: a whole `npm test` on this rev (the last whole run is d975e516's, above).
+
 ## Dec 3, 2026, 1:14 PM MT: the two holds of the picture ledger (the lead's order of 12:03 PM MT)
 
 RULED by the lead (not a pick): the kit's pictures are held in two holds; the ledger's peak is the base and the
