@@ -236,6 +236,8 @@ export type EliteAttackMeasure =
   | "arc_deg"
   | "axis_L"
   | "batch"
+  | "boxDeep_L"
+  | "boxWide_L"
   | "brokenRecovery_s"
   | "childGrace_s"
   | "clear_L"
@@ -289,6 +291,121 @@ export type EliteAttackMeasure =
   | "travel_s"
   | "wave_s";
 export interface EliteAttack { heading: EliteAttackCard; file: string; numbers: Partial<Record<EliteAttackMeasure, number>>; strikeClass: string | null }
+/** A behaviour's card whose numbers the view reads by the keys of pipeline/behaviour-numbers.where.tsv. */
+export type BehaviourAttackCard =
+  | "Acid Glob and Puddle, LA3 Venom Toad"
+  | "Back Kick, Plunderer"
+  | "Backlog Brood, elite Splitter on death"
+  | "Crow Sweep, Carrion Crow-Swarm event only"
+  | "Dead Fuse, Sapper killed by the player or by another Sapper before a live blast"
+  | "Deep Fuse, elite Sapper"
+  | "Dive, Flier"
+  | "Double Break, elite Burrower"
+  | "Echo Dive, elite Flier"
+  | "Elite Shell Snap, elite Splitter"
+  | "Erupt, Burrower"
+  | "Fairy-ring Raise, LA7 Ring-Weaver"
+  | "Fairy-ring Rank Raise, LA7 elite Summoner"
+  | "Fan Shot, elite Skirmisher"
+  | "Lit Fuse, Sapper"
+  | "Marching Rally, elite War Banner"
+  | "Raise, Summoner"
+  | "Rally, War Banner"
+  | "Ram, Telegraphed Charger"
+  | "Rank Raise, elite Summoner"
+  | "Shell Snap, Splitter"
+  | "Single Bolt, Skirmisher"
+  | "Split, Splitter on death"
+  | "Turnback Ram, elite Telegraphed Charger";
+/** The keys of the behaviours' numbers: _L in L, _s in seconds, _deg in degrees; a key without a unit is a count. */
+export type BehaviourAttackMeasure =
+  | "boxLength_L"
+  | "boxWidth_L"
+  | "broodCap"
+  | "cap"
+  | "capInLessons"
+  | "capLater"
+  | "capLaterFromLand"
+  | "capThroughLand"
+  | "chainDelay_s"
+  | "childGrace_s"
+  | "childOffset_L"
+  | "circleRadius_L"
+  | "cone_deg"
+  | "cooldown_s"
+  | "coreRadius_L"
+  | "count"
+  | "descent_s"
+  | "digCooldown_s"
+  | "digFrom_L"
+  | "digTo_L"
+  | "dig_s"
+  | "diskAhead_L"
+  | "diskRadius_L"
+  | "eliteRadius_L"
+  | "fileSpot1_L"
+  | "fileSpot2_L"
+  | "fileSpot3_L"
+  | "frontDepth_L"
+  | "laneLength_L"
+  | "laneWidth_L"
+  | "leadCap_L"
+  | "lead_s"
+  | "limitPerBlock"
+  | "linkDuration_s"
+  | "liveAdds"
+  | "poolDiameter_L"
+  | "poolLive_s"
+  | "poolTell_s"
+  | "radius_L"
+  | "rangeFrom_L"
+  | "range_L"
+  | "raySpread_deg"
+  | "rays"
+  | "reach_L"
+  | "recovery_s"
+  | "refreshAfter_s"
+  | "returnLength_L"
+  | "returnStrike_s"
+  | "returnTell_s"
+  | "ringRadius_L"
+  | "rise_s"
+  | "seamBack_L"
+  | "secondChildren"
+  | "secondGap_s"
+  | "secondRingRadius_L"
+  | "secondSite_L"
+  | "secondStripLength_L"
+  | "secondStripWidth_L"
+  | "secondTell_s"
+  | "secondTravel_s"
+  | "shotDiameter_L"
+  | "shotReach_L"
+  | "shotTravel_s"
+  | "sideSpotAhead_L"
+  | "sideSpot_L"
+  | "spotFromRider_L"
+  | "strike_s"
+  | "stripLength_L"
+  | "stripWidth_L"
+  | "targets"
+  | "tell_s"
+  | "thirdSpotAhead_L"
+  | "tougher_burstRest_s"
+  | "tougher_cooldown_s"
+  | "tougher_digCooldown_s"
+  | "tougher_laneLength_L"
+  | "tougher_radius_L"
+  | "tougher_ringRadius_L"
+  | "tougher_strike_s"
+  | "tougher_stripLength_L"
+  | "tougher_stripWidth_L"
+  | "tougher_targets"
+  | "travelReach_L"
+  | "travelTime_s"
+  | "turn_deg"
+  | "windupKeys";
+export interface BehaviourAttack { heading: BehaviourAttackCard; file: string; numbers: Partial<Record<BehaviourAttackMeasure, number>>; strikeClass: string | null }
 /** A size of a number in the field, under the field's own name (pipeline/field-numbers.where.tsv names the type role it is read from). */
 export type FieldNumberFace =
   | "big"
@@ -325,6 +442,7 @@ export interface Views {
   bossHelperCaps: { ofSetting: SettingName; order: BossHelperRole[]; caps: Record<BossHelperRole, number>; strongerFormKeepsCap: boolean; record: string };
   enemyAttacks: { order: EnemyAttackCard[]; names: EnemyAttackMeasure[]; classes: string[]; cards: Record<EnemyAttackCard, EnemyAttack> };
   eliteAttacks: { order: EliteAttackCard[]; names: EliteAttackMeasure[]; cards: Record<EliteAttackCard, EliteAttack> };
+  behaviourAttacks: { order: BehaviourAttackCard[]; names: BehaviourAttackMeasure[]; cards: Record<BehaviourAttackCard, BehaviourAttack> };
   relicCardLines: { textFile: string; order: RelicId[]; relics: Record<RelicId, RelicCardLines> };
   fieldNumberSizes: { file: string; order: FieldNumberFace[]; families: FieldNumberFamily[]; unit: Record<FieldNumberFamily, string>; columns: Record<FieldNumberFamily, string>; faces: Record<FieldNumberFace, FieldNumberSize> };
   prose: Record<ProseValueName, ProseValue>;
@@ -424,6 +542,16 @@ export function eliteAttackHas(card: EliteAttackCard, name: EliteAttackMeasure):
 /** One number of a named elite's card by its key. Throws when the card holds none. */
 export function eliteAttackNumber(card: EliteAttackCard, name: EliteAttackMeasure): number {
   const v = views.eliteAttacks.cards[card].numbers[name];
+  if (v === undefined) throw new Error('the card ' + card + ' names no ' + name);
+  return v;
+}
+/** A behaviour's card: its numbers by key and the damage class of its strike (null: no direct damage; the first where the card names two). */
+export function behaviourAttack(card: BehaviourAttackCard): BehaviourAttack { return views.behaviourAttacks.cards[card]; }
+/** True when the behaviour's card holds this key. */
+export function behaviourAttackHas(card: BehaviourAttackCard, name: BehaviourAttackMeasure): boolean { return views.behaviourAttacks.cards[card].numbers[name] !== undefined; }
+/** One number of a behaviour's card by its key. Throws when the card holds none. */
+export function behaviourAttackNumber(card: BehaviourAttackCard, name: BehaviourAttackMeasure): number {
+  const v = views.behaviourAttacks.cards[card].numbers[name];
   if (v === undefined) throw new Error('the card ' + card + ' names no ' + name);
   return v;
 }

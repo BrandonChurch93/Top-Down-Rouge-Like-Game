@@ -40,6 +40,3139 @@
       "Skylord Swoop": 118
     }
   },
+  "behaviourAttacks": {
+    "cards": {
+      "Acid Glob and Puddle, LA3 Venom Toad": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "line": 263,
+        "names": {
+          "poolDiameter_L": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit L in the field",
+            "line": 266,
+            "read": "Tell#L0",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 166
+            }
+          },
+          "poolLive_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 1 (from nought) of the unit s in the field",
+            "line": 268,
+            "read": "Strike#s1",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 167
+            }
+          },
+          "poolTell_s": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 2 (from nought) of the unit s in the field",
+            "line": 266,
+            "read": "Tell#s2",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 165
+            }
+          }
+        }
+      },
+      "Back Kick, Plunderer": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "line": 490,
+        "names": {
+          "cone_deg": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit degree in the field",
+            "line": 496,
+            "read": "Strike#degree0",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 144
+            }
+          },
+          "range_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit L in the field",
+            "line": 492,
+            "read": "When#L0",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 140
+            }
+          },
+          "reach_L": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit L in the field",
+            "line": 496,
+            "read": "Strike#L0",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 143
+            }
+          },
+          "recovery_s": {
+            "field": "Recovery",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit s in the field",
+            "line": 497,
+            "read": "Recovery#s0",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 145
+            }
+          },
+          "strike_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit s in the field",
+            "line": 496,
+            "read": "Strike#s0",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 142
+            }
+          },
+          "tell_s": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit s in the field",
+            "line": 493,
+            "read": "Tell#s0",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 141
+            }
+          },
+          "tougher_burstRest_s": {
+            "field": "Changes",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit s in the field",
+            "line": 500,
+            "read": "Changes#s0",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 146
+            }
+          }
+        }
+      },
+      "Backlog Brood, elite Splitter on death": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "line": 349,
+        "names": {
+          "secondChildren": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "the plan's words at the group of the pattern /and (\\w+) new child on the second/ (the count word \"one\")",
+            "line": 354,
+            "read": "Strike/and (\\w+) new child on the second/",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 193
+            }
+          },
+          "secondGap_s": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit s in the field",
+            "line": 351,
+            "read": "When#s0",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 191
+            }
+          },
+          "secondTell_s": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 1 (from nought) of the unit s in the field",
+            "line": 352,
+            "read": "Tell#s1",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 192
+            }
+          }
+        }
+      },
+      "Crow Sweep, Carrion Crow-Swarm event only": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "line": 112,
+        "names": {
+          "frontDepth_L": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 2 (from nought) of the unit L in the field",
+            "line": 117,
+            "read": "Strike#L2",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 111
+            }
+          },
+          "laneWidth_L": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit L in the field",
+            "line": 117,
+            "read": "Strike#L0",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 108
+            }
+          },
+          "limitPerBlock": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "the plan's words at the group of the pattern /(\\w+) sweep per wave block/ (the count word \"One\")",
+            "line": 114,
+            "read": "When/(\\w+) sweep per wave block/",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 113
+            }
+          },
+          "recovery_s": {
+            "field": "Recovery",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit s in the field",
+            "line": 118,
+            "read": "Recovery#s0",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 112
+            }
+          },
+          "travelReach_L": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 1 (from nought) of the unit L in the field",
+            "line": 117,
+            "read": "Strike#L1",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 109
+            }
+          },
+          "travelTime_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit s in the field",
+            "line": 117,
+            "read": "Strike#s0",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 110
+            }
+          }
+        }
+      },
+      "Dead Fuse, Sapper killed by the player or by another Sapper before a live blast": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "line": 300,
+        "names": {
+          "chainDelay_s": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit s in the field",
+            "line": 302,
+            "read": "When#s0",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 160
+            }
+          },
+          "eliteRadius_L": {
+            "field": "Changes",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 1 (from nought) of the unit L in the field",
+            "line": 309,
+            "read": "Changes#L1",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 164
+            }
+          },
+          "radius_L": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit L in the field",
+            "line": 305,
+            "read": "Strike#L0",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 162
+            }
+          },
+          "strike_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit s in the field",
+            "line": 305,
+            "read": "Strike#s0",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 161
+            }
+          },
+          "tougher_radius_L": {
+            "field": "Changes",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit L in the field",
+            "line": 309,
+            "read": "Changes#L0",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 163
+            }
+          }
+        }
+      },
+      "Deep Fuse, elite Sapper": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "line": 289,
+        "names": {
+          "coreRadius_L": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 1 (from nought) of the unit L in the field",
+            "line": 292,
+            "read": "Tell#L1",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 158
+            }
+          },
+          "radius_L": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit L in the field",
+            "line": 292,
+            "read": "Tell#L0",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 157
+            }
+          },
+          "range_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit L in the field",
+            "line": 291,
+            "read": "When#L0",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 155
+            }
+          },
+          "strike_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit s in the field",
+            "line": 294,
+            "read": "Strike#s0",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 159
+            }
+          },
+          "tell_s": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit s in the field",
+            "line": 292,
+            "read": "Tell#s0",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 156
+            }
+          }
+        }
+      },
+      "Dive, Flier": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "line": 438,
+        "names": {
+          "cap": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "the plan's words at the group of the pattern /(\\w+) dive through/ (the count word \"One\")",
+            "line": 440,
+            "read": "When/(\\w+) dive through/",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 125
+            }
+          },
+          "capLater": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "the plan's words at the group of the pattern /LA\\d, (\\w+) from LA\\d/ (the count word \"two\")",
+            "line": 440,
+            "read": "When/LA\\d, (\\w+) from LA\\d/",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 126
+            }
+          },
+          "capLaterFromLand": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "the plan's words at the group of the pattern /LA\\d, \\w+ from LA(\\d)/",
+            "line": 440,
+            "read": "When/LA\\d, \\w+ from LA(\\d)/",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 127
+            }
+          },
+          "cooldown_s": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit s in the field",
+            "line": 440,
+            "read": "When#s0",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 116
+            }
+          },
+          "descent_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 1 (from nought) of the unit s in the field",
+            "line": 443,
+            "read": "Strike#s1",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 121
+            }
+          },
+          "leadCap_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 1 (from nought) of the unit L in the field",
+            "line": 440,
+            "read": "When#L1",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 118
+            }
+          },
+          "lead_s": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 1 (from nought) of the unit s in the field",
+            "line": 440,
+            "read": "When#s1",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 117
+            }
+          },
+          "rangeFrom_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "the plan's words at the group of the pattern /([\\d.]+) to [\\d.]+ L/",
+            "line": 440,
+            "read": "When/([\\d.]+) to [\\d.]+ L/",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 114
+            }
+          },
+          "range_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit L in the field",
+            "line": 440,
+            "read": "When#L0",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 115
+            }
+          },
+          "recovery_s": {
+            "field": "Recovery",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit s in the field",
+            "line": 444,
+            "read": "Recovery#s0",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 123
+            }
+          },
+          "ringRadius_L": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit L in the field",
+            "line": 443,
+            "read": "Strike#L0",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 122
+            }
+          },
+          "strike_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit s in the field",
+            "line": 443,
+            "read": "Strike#s0",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 120
+            }
+          },
+          "tell_s": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit s in the field",
+            "line": 441,
+            "read": "Tell#s0",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 119
+            }
+          },
+          "tougher_ringRadius_L": {
+            "field": "Changes",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit L in the field",
+            "line": 447,
+            "read": "Changes#L0",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 124
+            }
+          }
+        }
+      },
+      "Double Break, elite Burrower": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "line": 475,
+        "names": {
+          "digCooldown_s": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 2 (from nought) of the unit s in the field",
+            "line": 477,
+            "read": "When#s2",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 71
+            }
+          },
+          "digFrom_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "the plan's words at the group of the pattern /([\\d.]+) to [\\d.]+ L/",
+            "line": 477,
+            "read": "When/([\\d.]+) to [\\d.]+ L/",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 64
+            }
+          },
+          "digTo_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit L in the field",
+            "line": 477,
+            "read": "When#L0",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 65
+            }
+          },
+          "dig_s": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit s in the field",
+            "line": 477,
+            "read": "When#s0",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 67
+            }
+          },
+          "range_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 1 (from nought) of the unit L in the field",
+            "line": 477,
+            "read": "When#L1",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 66
+            }
+          },
+          "recovery_s": {
+            "field": "Recovery",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit s in the field",
+            "line": 481,
+            "read": "Recovery#s0",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 80
+            }
+          },
+          "seamBack_L": {
+            "card": "Erupt, Burrower",
+            "field": "When",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "as seamBack_L of the card \"Erupt, Burrower\": by place: the measure at place 1 (from nought) of the unit L in the field",
+            "line": 466,
+            "read": "Erupt, Burrower|=seamBack_L",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 68
+            }
+          },
+          "secondSite_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 2 (from nought) of the unit L in the field",
+            "line": 477,
+            "read": "When#L2",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 69
+            }
+          },
+          "secondStripLength_L": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 2 (from nought) of the unit L in the field",
+            "line": 480,
+            "read": "Strike#L2",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 78
+            }
+          },
+          "secondStripWidth_L": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 3 (from nought) of the unit L in the field",
+            "line": 480,
+            "read": "Strike#L3",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 79
+            }
+          },
+          "secondTell_s": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 1 (from nought) of the unit s in the field",
+            "line": 478,
+            "read": "Tell#s1",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 73
+            }
+          },
+          "secondTravel_s": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 1 (from nought) of the unit s in the field",
+            "line": 477,
+            "read": "When#s1",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 70
+            }
+          },
+          "strike_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit s in the field",
+            "line": 480,
+            "read": "Strike#s0",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 75
+            }
+          },
+          "stripLength_L": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit L in the field",
+            "line": 480,
+            "read": "Strike#L0",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 76
+            }
+          },
+          "stripWidth_L": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 1 (from nought) of the unit L in the field",
+            "line": 480,
+            "read": "Strike#L1",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 77
+            }
+          },
+          "tell_s": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit s in the field",
+            "line": 478,
+            "read": "Tell#s0",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 72
+            }
+          },
+          "turn_deg": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit degree in the field",
+            "line": 478,
+            "read": "Tell#degree0",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 74
+            }
+          },
+          "windupKeys": {
+            "field": "Frames to draw",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "the plan's words at the group of the pattern /^(\\d)/",
+            "line": 482,
+            "read": "Frames to draw/^(\\d)/",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 81
+            }
+          }
+        }
+      },
+      "Echo Dive, elite Flier": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "line": 449,
+        "names": {
+          "cooldown_s": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit s in the field",
+            "line": 451,
+            "read": "When#s0",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 130
+            }
+          },
+          "descent_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 1 (from nought) of the unit s in the field",
+            "line": 454,
+            "read": "Strike#s1",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 136
+            }
+          },
+          "leadCap_L": {
+            "card": "Dive, Flier",
+            "field": "When",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "as leadCap_L of the card \"Dive, Flier\": by place: the measure at place 1 (from nought) of the unit L in the field",
+            "line": 440,
+            "read": "Dive, Flier|=leadCap_L",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 132
+            }
+          },
+          "lead_s": {
+            "card": "Dive, Flier",
+            "field": "When",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "as lead_s of the card \"Dive, Flier\": by place: the measure at place 1 (from nought) of the unit s in the field",
+            "line": 440,
+            "read": "Dive, Flier|=lead_s",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 131
+            }
+          },
+          "rangeFrom_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "the plan's words at the group of the pattern /([\\d.]+) to [\\d.]+ L/",
+            "line": 451,
+            "read": "When/([\\d.]+) to [\\d.]+ L/",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 128
+            }
+          },
+          "range_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit L in the field",
+            "line": 451,
+            "read": "When#L0",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 129
+            }
+          },
+          "recovery_s": {
+            "field": "Recovery",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit s in the field",
+            "line": 455,
+            "read": "Recovery#s0",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 139
+            }
+          },
+          "ringRadius_L": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit L in the field",
+            "line": 454,
+            "read": "Strike#L0",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 137
+            }
+          },
+          "secondRingRadius_L": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 1 (from nought) of the unit L in the field",
+            "line": 454,
+            "read": "Strike#L1",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 138
+            }
+          },
+          "secondTell_s": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 1 (from nought) of the unit s in the field",
+            "line": 452,
+            "read": "Tell#s1",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 134
+            }
+          },
+          "strike_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit s in the field",
+            "line": 454,
+            "read": "Strike#s0",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 135
+            }
+          },
+          "tell_s": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit s in the field",
+            "line": 452,
+            "read": "Tell#s0",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 133
+            }
+          }
+        }
+      },
+      "Elite Shell Snap, elite Splitter": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "line": 327,
+        "names": {
+          "boxLength_L": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit L in the field",
+            "line": 332,
+            "read": "Strike#L0",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 183
+            }
+          },
+          "boxWidth_L": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 1 (from nought) of the unit L in the field",
+            "line": 332,
+            "read": "Strike#L1",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 184
+            }
+          },
+          "cooldown_s": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit s in the field",
+            "line": 329,
+            "read": "When#s0",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 180
+            }
+          },
+          "range_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit L in the field",
+            "line": 329,
+            "read": "When#L0",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 179
+            }
+          },
+          "recovery_s": {
+            "field": "Recovery",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit s in the field",
+            "line": 333,
+            "read": "Recovery#s0",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 185
+            }
+          },
+          "strike_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit s in the field",
+            "line": 332,
+            "read": "Strike#s0",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 182
+            }
+          },
+          "tell_s": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit s in the field",
+            "line": 330,
+            "read": "Tell#s0",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 181
+            }
+          }
+        }
+      },
+      "Erupt, Burrower": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "line": 464,
+        "names": {
+          "cap": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "the plan's words at the group of the pattern /(\\w+) active Erupt/ (the count word \"One\")",
+            "line": 466,
+            "read": "When/(\\w+) active Erupt/",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 60
+            }
+          },
+          "capLater": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "the plan's words at the group of the pattern /, (\\w+) later/ (the count word \"two\")",
+            "line": 466,
+            "read": "When/, (\\w+) later/",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 61
+            }
+          },
+          "capThroughLand": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "the plan's words at the group of the pattern /through LA(\\d)/",
+            "line": 466,
+            "read": "When/through LA(\\d)/",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 62
+            }
+          },
+          "digCooldown_s": {
+            "card": "Double Break, elite Burrower",
+            "field": "When",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "as digCooldown_s of the card \"Double Break, elite Burrower\": by place: the measure at place 2 (from nought) of the unit s in the field",
+            "line": 477,
+            "read": "Double Break, elite Burrower|=digCooldown_s",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 49
+            }
+          },
+          "digFrom_L": {
+            "card": "Double Break, elite Burrower",
+            "field": "When",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "as digFrom_L of the card \"Double Break, elite Burrower\": the plan's words at the group of the pattern /([\\d.]+) to [\\d.]+ L/",
+            "line": 477,
+            "read": "Double Break, elite Burrower|=digFrom_L",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 46
+            }
+          },
+          "digTo_L": {
+            "card": "Double Break, elite Burrower",
+            "field": "When",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "as digTo_L of the card \"Double Break, elite Burrower\": by place: the measure at place 0 (from nought) of the unit L in the field",
+            "line": 477,
+            "read": "Double Break, elite Burrower|=digTo_L",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 47
+            }
+          },
+          "dig_s": {
+            "card": "Double Break, elite Burrower",
+            "field": "When",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "as dig_s of the card \"Double Break, elite Burrower\": by place: the measure at place 0 (from nought) of the unit s in the field",
+            "line": 477,
+            "read": "Double Break, elite Burrower|=dig_s",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 48
+            }
+          },
+          "range_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit L in the field",
+            "line": 466,
+            "read": "When#L0",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 50
+            }
+          },
+          "recovery_s": {
+            "field": "Recovery",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit s in the field",
+            "line": 470,
+            "read": "Recovery#s0",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 56
+            }
+          },
+          "seamBack_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 1 (from nought) of the unit L in the field",
+            "line": 466,
+            "read": "When#L1",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 51
+            }
+          },
+          "strike_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit s in the field",
+            "line": 469,
+            "read": "Strike#s0",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 53
+            }
+          },
+          "stripLength_L": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit L in the field",
+            "line": 469,
+            "read": "Strike#L0",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 54
+            }
+          },
+          "stripWidth_L": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 1 (from nought) of the unit L in the field",
+            "line": 469,
+            "read": "Strike#L1",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 55
+            }
+          },
+          "tell_s": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit s in the field",
+            "line": 467,
+            "read": "Tell#s0",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 52
+            }
+          },
+          "tougher_digCooldown_s": {
+            "field": "Changes",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit s in the field",
+            "line": 473,
+            "read": "Changes#s0",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 59
+            }
+          },
+          "tougher_stripLength_L": {
+            "field": "Changes",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit L in the field",
+            "line": 473,
+            "read": "Changes#L0",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 57
+            }
+          },
+          "tougher_stripWidth_L": {
+            "field": "Changes",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 1 (from nought) of the unit L in the field",
+            "line": 473,
+            "read": "Changes#L1",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 58
+            }
+          },
+          "windupKeys": {
+            "field": "Frames to draw",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "the plan's words at the group of the pattern /^(\\d)/",
+            "line": 471,
+            "read": "Frames to draw/^(\\d)/",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 63
+            }
+          }
+        }
+      },
+      "Fairy-ring Raise, LA7 Ring-Weaver": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "line": 386,
+        "names": {
+          "childGrace_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 1 (from nought) of the unit s in the field",
+            "line": 391,
+            "read": "Strike#s1",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 248
+            }
+          },
+          "circleRadius_L": {
+            "card": "Raise, Summoner",
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "as circleRadius_L of the card \"Raise, Summoner\": by place: the measure at place 0 (from nought) of the unit L in the field",
+            "line": 367,
+            "read": "Raise, Summoner|=circleRadius_L",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 235
+            }
+          },
+          "cooldown_s": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit s in the field",
+            "line": 388,
+            "read": "When#s0",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 238
+            }
+          },
+          "count": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "the plan's words at the group of the pattern /up to (\\w+) of Raise/ (the count word \"two\")",
+            "line": 388,
+            "read": "When/up to (\\w+) of Raise/",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 244
+            }
+          },
+          "diskAhead_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 2 (from nought) of the unit L in the field",
+            "line": 388,
+            "read": "When#L2",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 242
+            }
+          },
+          "diskRadius_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 1 (from nought) of the unit L in the field",
+            "line": 388,
+            "read": "When#L1",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 241
+            }
+          },
+          "fileSpot1_L": {
+            "card": "Raise, Summoner",
+            "field": "When",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "as fileSpot1_L of the card \"Raise, Summoner\": the plan's words at the group of the pattern /use ([\\d.]+), [\\d.]+ and/",
+            "line": 366,
+            "read": "Raise, Summoner|=fileSpot1_L",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 232
+            }
+          },
+          "fileSpot2_L": {
+            "card": "Raise, Summoner",
+            "field": "When",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "as fileSpot2_L of the card \"Raise, Summoner\": the plan's words at the group of the pattern /use [\\d.]+, ([\\d.]+) and/",
+            "line": 366,
+            "read": "Raise, Summoner|=fileSpot2_L",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 233
+            }
+          },
+          "fileSpot3_L": {
+            "card": "Raise, Summoner",
+            "field": "When",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "as fileSpot3_L of the card \"Raise, Summoner\": the plan's words at the group of the pattern /and ([\\d.]+) L along/",
+            "line": 366,
+            "read": "Raise, Summoner|=fileSpot3_L",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 234
+            }
+          },
+          "liveAdds": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "the plan's words at the group of the pattern /at most (\\w+) live children/ (the count word \"four\")",
+            "line": 388,
+            "read": "When/at most (\\w+) live children/",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 240
+            }
+          },
+          "rangeFrom_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "the plan's words at the group of the pattern /([\\d.]+) to [\\d.]+ L/",
+            "line": 388,
+            "read": "When/([\\d.]+) to [\\d.]+ L/",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 236
+            }
+          },
+          "range_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit L in the field",
+            "line": 388,
+            "read": "When#L0",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 237
+            }
+          },
+          "recovery_s": {
+            "field": "Recovery",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit s in the field",
+            "line": 392,
+            "read": "Recovery#s0",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 249
+            }
+          },
+          "sideSpotAhead_L": {
+            "card": "Raise, Summoner",
+            "field": "When",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "as sideSpotAhead_L of the card \"Raise, Summoner\": by place: the measure at place 1 (from nought) of the unit L in the field",
+            "line": 366,
+            "read": "Raise, Summoner|=sideSpotAhead_L",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 231
+            }
+          },
+          "sideSpot_L": {
+            "card": "Raise, Summoner",
+            "field": "When",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "as sideSpot_L of the card \"Raise, Summoner\": by place: the measure at place 0 (from nought) of the unit L in the field",
+            "line": 366,
+            "read": "Raise, Summoner|=sideSpot_L",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 230
+            }
+          },
+          "spotFromRider_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 3 (from nought) of the unit L in the field",
+            "line": 388,
+            "read": "When#L3",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 243
+            }
+          },
+          "strike_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit s in the field",
+            "line": 391,
+            "read": "Strike#s0",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 247
+            }
+          },
+          "tell_s": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit s in the field",
+            "line": 389,
+            "read": "Tell#s0",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 246
+            }
+          },
+          "thirdSpotAhead_L": {
+            "card": "Raise, Summoner",
+            "field": "When",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "as thirdSpotAhead_L of the card \"Raise, Summoner\": by place: the measure at place 2 (from nought) of the unit L in the field",
+            "line": 366,
+            "read": "Raise, Summoner|=thirdSpotAhead_L",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 245
+            }
+          },
+          "tougher_cooldown_s": {
+            "card": "Raise, Summoner",
+            "field": "Changes",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "as tougher_cooldown_s of the card \"Raise, Summoner\": by place: the measure at place 0 (from nought) of the unit s in the field",
+            "line": 373,
+            "read": "Raise, Summoner|=tougher_cooldown_s",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 239
+            }
+          }
+        }
+      },
+      "Fairy-ring Rank Raise, LA7 elite Summoner": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "line": 397,
+        "names": {
+          "childGrace_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 1 (from nought) of the unit s in the field",
+            "line": 402,
+            "read": "Strike#s1",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 267
+            }
+          },
+          "circleRadius_L": {
+            "card": "Raise, Summoner",
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "as circleRadius_L of the card \"Raise, Summoner\": by place: the measure at place 0 (from nought) of the unit L in the field",
+            "line": 367,
+            "read": "Raise, Summoner|=circleRadius_L",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 255
+            }
+          },
+          "cooldown_s": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit s in the field",
+            "line": 399,
+            "read": "When#s0",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 258
+            }
+          },
+          "count": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "the plan's words at the group of the pattern /and up to (\\w+) Rank Raise spots/ (the count word \"three\")",
+            "line": 399,
+            "read": "When/and up to (\\w+) Rank Raise spots/",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 262
+            }
+          },
+          "diskAhead_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit L in the field",
+            "line": 399,
+            "read": "When#L0",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 260
+            }
+          },
+          "diskRadius_L": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit L in the field",
+            "line": 400,
+            "read": "Tell#L0",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 265
+            }
+          },
+          "fileSpot1_L": {
+            "card": "Raise, Summoner",
+            "field": "When",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "as fileSpot1_L of the card \"Raise, Summoner\": the plan's words at the group of the pattern /use ([\\d.]+), [\\d.]+ and/",
+            "line": 366,
+            "read": "Raise, Summoner|=fileSpot1_L",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 252
+            }
+          },
+          "fileSpot2_L": {
+            "card": "Raise, Summoner",
+            "field": "When",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "as fileSpot2_L of the card \"Raise, Summoner\": the plan's words at the group of the pattern /use [\\d.]+, ([\\d.]+) and/",
+            "line": 366,
+            "read": "Raise, Summoner|=fileSpot2_L",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 253
+            }
+          },
+          "fileSpot3_L": {
+            "card": "Raise, Summoner",
+            "field": "When",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "as fileSpot3_L of the card \"Raise, Summoner\": the plan's words at the group of the pattern /and ([\\d.]+) L along/",
+            "line": 366,
+            "read": "Raise, Summoner|=fileSpot3_L",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 254
+            }
+          },
+          "liveAdds": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "the plan's words at the group of the pattern /up to (\\w+) live/ (the count word \"six\")",
+            "line": 399,
+            "read": "When/up to (\\w+) live/",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 259
+            }
+          },
+          "rangeFrom_L": {
+            "card": "Rank Raise, elite Summoner",
+            "field": "When",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "as rangeFrom_L of the card \"Rank Raise, elite Summoner\": the plan's words at the group of the pattern /([\\d.]+) to [\\d.]+ L/",
+            "line": 377,
+            "read": "Rank Raise, elite Summoner|=rangeFrom_L",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 256
+            }
+          },
+          "range_L": {
+            "card": "Rank Raise, elite Summoner",
+            "field": "When",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "as range_L of the card \"Rank Raise, elite Summoner\": by place: the measure at place 0 (from nought) of the unit L in the field",
+            "line": 377,
+            "read": "Rank Raise, elite Summoner|=range_L",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 257
+            }
+          },
+          "recovery_s": {
+            "field": "Recovery",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit s in the field",
+            "line": 403,
+            "read": "Recovery#s0",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 268
+            }
+          },
+          "sideSpotAhead_L": {
+            "card": "Raise, Summoner",
+            "field": "When",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "as sideSpotAhead_L of the card \"Raise, Summoner\": by place: the measure at place 1 (from nought) of the unit L in the field",
+            "line": 366,
+            "read": "Raise, Summoner|=sideSpotAhead_L",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 251
+            }
+          },
+          "sideSpot_L": {
+            "card": "Raise, Summoner",
+            "field": "When",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "as sideSpot_L of the card \"Raise, Summoner\": by place: the measure at place 0 (from nought) of the unit L in the field",
+            "line": 366,
+            "read": "Raise, Summoner|=sideSpot_L",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 250
+            }
+          },
+          "spotFromRider_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 1 (from nought) of the unit L in the field",
+            "line": 399,
+            "read": "When#L1",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 261
+            }
+          },
+          "strike_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit s in the field",
+            "line": 402,
+            "read": "Strike#s0",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 266
+            }
+          },
+          "tell_s": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit s in the field",
+            "line": 400,
+            "read": "Tell#s0",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 264
+            }
+          },
+          "thirdSpotAhead_L": {
+            "card": "Rank Raise, elite Summoner",
+            "field": "When",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "as thirdSpotAhead_L of the card \"Rank Raise, elite Summoner\": by place: the measure at place 1 (from nought) of the unit L in the field",
+            "line": 377,
+            "read": "Rank Raise, elite Summoner|=thirdSpotAhead_L",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 263
+            }
+          }
+        }
+      },
+      "Fan Shot, elite Skirmisher": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "line": 252,
+        "names": {
+          "cooldown_s": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit s in the field",
+            "line": 254,
+            "read": "When#s0",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 18
+            }
+          },
+          "rangeFrom_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "the plan's words at the group of the pattern /([\\d.]+) to [\\d.]+ L/",
+            "line": 254,
+            "read": "When/([\\d.]+) to [\\d.]+ L/",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 16
+            }
+          },
+          "range_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit L in the field",
+            "line": 254,
+            "read": "When#L0",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 17
+            }
+          },
+          "raySpread_deg": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit degree in the field",
+            "line": 255,
+            "read": "Tell#degree0",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 20
+            }
+          },
+          "rays": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "the plan's words at the group of the pattern /for (\\w+) separate Bolt lines/ (the count word \"three\")",
+            "line": 255,
+            "read": "Tell/for (\\w+) separate Bolt lines/",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 21
+            }
+          },
+          "recovery_s": {
+            "field": "Recovery",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit s in the field",
+            "line": 258,
+            "read": "Recovery#s0",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 26
+            }
+          },
+          "shotDiameter_L": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit L in the field",
+            "line": 257,
+            "read": "Strike#L0",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 25
+            }
+          },
+          "shotReach_L": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 1 (from nought) of the unit L in the field",
+            "line": 257,
+            "read": "Strike#L1",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 23
+            }
+          },
+          "shotTravel_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit s in the field",
+            "line": 257,
+            "read": "Strike#s0",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 24
+            }
+          },
+          "strike_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 1 (from nought) of the unit s in the field",
+            "line": 257,
+            "read": "Strike#s1",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 22
+            }
+          },
+          "tell_s": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit s in the field",
+            "line": 255,
+            "read": "Tell#s0",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 19
+            }
+          }
+        }
+      },
+      "Lit Fuse, Sapper": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "line": 278,
+        "names": {
+          "cap": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "the plan's words at the group of the pattern /(\\w+) live fuse through/ (the count word \"One\")",
+            "line": 280,
+            "read": "When/(\\w+) live fuse through/",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 152
+            }
+          },
+          "capLater": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "the plan's words at the group of the pattern /, (\\w+) from LA\\d only/ (the count word \"two\")",
+            "line": 280,
+            "read": "When/, (\\w+) from LA\\d only/",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 153
+            }
+          },
+          "capLaterFromLand": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "the plan's words at the group of the pattern /from LA(\\d) only/",
+            "line": 280,
+            "read": "When/from LA(\\d) only/",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 154
+            }
+          },
+          "radius_L": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit L in the field",
+            "line": 283,
+            "read": "Strike#L0",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 150
+            }
+          },
+          "range_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit L in the field",
+            "line": 280,
+            "read": "When#L0",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 147
+            }
+          },
+          "strike_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit s in the field",
+            "line": 283,
+            "read": "Strike#s0",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 149
+            }
+          },
+          "tell_s": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit s in the field",
+            "line": 281,
+            "read": "Tell#s0",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 148
+            }
+          },
+          "tougher_radius_L": {
+            "field": "Changes",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit L in the field",
+            "line": 287,
+            "read": "Changes#L0",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 151
+            }
+          }
+        }
+      },
+      "Marching Rally, elite War Banner": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "line": 423,
+        "names": {
+          "cooldown_s": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit s in the field",
+            "line": 425,
+            "read": "When#s0",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 39
+            }
+          },
+          "linkDuration_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 1 (from nought) of the unit s in the field",
+            "line": 428,
+            "read": "Strike#s1",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 43
+            }
+          },
+          "range_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit L in the field",
+            "line": 425,
+            "read": "When#L0",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 38
+            }
+          },
+          "recovery_s": {
+            "field": "Recovery",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit s in the field",
+            "line": 429,
+            "read": "Recovery#s0",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 45
+            }
+          },
+          "refreshAfter_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 2 (from nought) of the unit s in the field",
+            "line": 428,
+            "read": "Strike#s2",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 44
+            }
+          },
+          "strike_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit s in the field",
+            "line": 428,
+            "read": "Strike#s0",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 42
+            }
+          },
+          "targets": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "the plan's words at the group of the pattern /up to (\\w+) targets/ (the count word \"six\")",
+            "line": 425,
+            "read": "When/up to (\\w+) targets/",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 40
+            }
+          },
+          "tell_s": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit s in the field",
+            "line": 426,
+            "read": "Tell#s0",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 41
+            }
+          }
+        }
+      },
+      "Raise, Summoner": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "line": 364,
+        "names": {
+          "cap": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "the plan's words at the group of the pattern /(\\w+) Summoner casting/ (the count word \"One\")",
+            "line": 366,
+            "read": "When/(\\w+) Summoner casting/",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 210
+            }
+          },
+          "capLater": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "the plan's words at the group of the pattern /casting, (\\w+) from LA\\d/ (the count word \"two\")",
+            "line": 366,
+            "read": "When/casting, (\\w+) from LA\\d/",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 211
+            }
+          },
+          "capLaterFromLand": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "the plan's words at the group of the pattern /casting, \\w+ from LA(\\d)/",
+            "line": 366,
+            "read": "When/casting, \\w+ from LA(\\d)/",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 212
+            }
+          },
+          "childGrace_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 1 (from nought) of the unit s in the field",
+            "line": 369,
+            "read": "Strike#s1",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 208
+            }
+          },
+          "circleRadius_L": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit L in the field",
+            "line": 367,
+            "read": "Tell#L0",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 205
+            }
+          },
+          "cooldown_s": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit s in the field",
+            "line": 366,
+            "read": "When#s0",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 196
+            }
+          },
+          "fileSpot1_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "the plan's words at the group of the pattern /use ([\\d.]+), [\\d.]+ and/",
+            "line": 366,
+            "read": "When/use ([\\d.]+), [\\d.]+ and/",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 202
+            }
+          },
+          "fileSpot2_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "the plan's words at the group of the pattern /use [\\d.]+, ([\\d.]+) and/",
+            "line": 366,
+            "read": "When/use [\\d.]+, ([\\d.]+) and/",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 203
+            }
+          },
+          "fileSpot3_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "the plan's words at the group of the pattern /and ([\\d.]+) L along/",
+            "line": 366,
+            "read": "When/and ([\\d.]+) L along/",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 204
+            }
+          },
+          "rangeFrom_L": {
+            "card": "Rank Raise, elite Summoner",
+            "field": "When",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "as rangeFrom_L of the card \"Rank Raise, elite Summoner\": the plan's words at the group of the pattern /([\\d.]+) to [\\d.]+ L/",
+            "line": 377,
+            "read": "Rank Raise, elite Summoner|=rangeFrom_L",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 194
+            }
+          },
+          "range_L": {
+            "card": "Rank Raise, elite Summoner",
+            "field": "When",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "as range_L of the card \"Rank Raise, elite Summoner\": by place: the measure at place 0 (from nought) of the unit L in the field",
+            "line": 377,
+            "read": "Rank Raise, elite Summoner|=range_L",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 195
+            }
+          },
+          "recovery_s": {
+            "field": "Recovery",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit s in the field",
+            "line": 370,
+            "read": "Recovery#s0",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 209
+            }
+          },
+          "sideSpotAhead_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 1 (from nought) of the unit L in the field",
+            "line": 366,
+            "read": "When#L1",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 199
+            }
+          },
+          "sideSpot_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit L in the field",
+            "line": 366,
+            "read": "When#L0",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 198
+            }
+          },
+          "spotFromRider_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 3 (from nought) of the unit L in the field",
+            "line": 366,
+            "read": "When#L3",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 201
+            }
+          },
+          "strike_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit s in the field",
+            "line": 369,
+            "read": "Strike#s0",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 207
+            }
+          },
+          "tell_s": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit s in the field",
+            "line": 367,
+            "read": "Tell#s0",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 206
+            }
+          },
+          "thirdSpotAhead_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 2 (from nought) of the unit L in the field",
+            "line": 366,
+            "read": "When#L2",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 200
+            }
+          },
+          "tougher_cooldown_s": {
+            "field": "Changes",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit s in the field",
+            "line": 373,
+            "read": "Changes#s0",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 197
+            }
+          }
+        }
+      },
+      "Rally, War Banner": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "line": 412,
+        "names": {
+          "cap": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "the plan's words at the group of the pattern /(\\w+) active cast/ (the count word \"one\")",
+            "line": 414,
+            "read": "When/(\\w+) active cast/",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 35
+            }
+          },
+          "capLater": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "the plan's words at the group of the pattern /cast, (\\w+) from LA\\d/ (the count word \"two\")",
+            "line": 414,
+            "read": "When/cast, (\\w+) from LA\\d/",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 36
+            }
+          },
+          "capLaterFromLand": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "the plan's words at the group of the pattern /cast, \\w+ from LA(\\d)/",
+            "line": 414,
+            "read": "When/cast, \\w+ from LA(\\d)/",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 37
+            }
+          },
+          "cooldown_s": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit s in the field",
+            "line": 414,
+            "read": "When#s0",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 28
+            }
+          },
+          "linkDuration_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 1 (from nought) of the unit s in the field",
+            "line": 417,
+            "read": "Strike#s1",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 33
+            }
+          },
+          "range_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit L in the field",
+            "line": 414,
+            "read": "When#L0",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 27
+            }
+          },
+          "recovery_s": {
+            "field": "Recovery",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit s in the field",
+            "line": 418,
+            "read": "Recovery#s0",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 34
+            }
+          },
+          "strike_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit s in the field",
+            "line": 417,
+            "read": "Strike#s0",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 32
+            }
+          },
+          "targets": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "the plan's words at the group of the pattern /`rally_targets` (\\w+)/ (the count word \"four\")",
+            "line": 414,
+            "read": "When/`rally_targets` (\\w+)/",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 29
+            }
+          },
+          "tell_s": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit s in the field",
+            "line": 415,
+            "read": "Tell#s0",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 31
+            }
+          },
+          "tougher_targets": {
+            "field": "Changes",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "the plan's words at the group of the pattern /target count (\\w+)/ (the count word \"five\")",
+            "line": 421,
+            "read": "Changes/target count (\\w+)/",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 30
+            }
+          }
+        }
+      },
+      "Ram, Telegraphed Charger": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "line": 203,
+        "names": {
+          "cap": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "the plan's words at the group of the pattern /(\\w+) active through/ (the count word \"One\")",
+            "line": 205,
+            "read": "When/(\\w+) active through/",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 93
+            }
+          },
+          "capLater": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "the plan's words at the group of the pattern /, (\\w+) thereafter/ (the count word \"two\")",
+            "line": 205,
+            "read": "When/, (\\w+) thereafter/",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 94
+            }
+          },
+          "capThroughLand": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "the plan's words at the group of the pattern /active through LA(\\d)/",
+            "line": 205,
+            "read": "When/active through LA(\\d)/",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 95
+            }
+          },
+          "cooldown_s": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit s in the field",
+            "line": 205,
+            "read": "When#s0",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 84
+            }
+          },
+          "frontDepth_L": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 2 (from nought) of the unit L in the field",
+            "line": 208,
+            "read": "Strike#L2",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 89
+            }
+          },
+          "laneLength_L": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit L in the field",
+            "line": 208,
+            "read": "Strike#L0",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 87
+            }
+          },
+          "laneWidth_L": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 1 (from nought) of the unit L in the field",
+            "line": 208,
+            "read": "Strike#L1",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 88
+            }
+          },
+          "rangeFrom_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "the plan's words at the group of the pattern /([\\d.]+) to [\\d.]+ L/",
+            "line": 205,
+            "read": "When/([\\d.]+) to [\\d.]+ L/",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 82
+            }
+          },
+          "range_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit L in the field",
+            "line": 205,
+            "read": "When#L0",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 83
+            }
+          },
+          "recovery_s": {
+            "field": "Recovery",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit s in the field",
+            "line": 209,
+            "read": "Recovery#s0",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 90
+            }
+          },
+          "strike_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit s in the field",
+            "line": 208,
+            "read": "Strike#s0",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 86
+            }
+          },
+          "tell_s": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit s in the field",
+            "line": 206,
+            "read": "Tell#s0",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 85
+            }
+          },
+          "tougher_laneLength_L": {
+            "field": "Changes",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit L in the field",
+            "line": 212,
+            "read": "Changes#L0",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 91
+            }
+          },
+          "tougher_strike_s": {
+            "field": "Changes",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit s in the field",
+            "line": 212,
+            "read": "Changes#s0",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 92
+            }
+          }
+        }
+      },
+      "Rank Raise, elite Summoner": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "line": 375,
+        "names": {
+          "childGrace_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 1 (from nought) of the unit s in the field",
+            "line": 380,
+            "read": "Strike#s1",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 228
+            }
+          },
+          "circleRadius_L": {
+            "card": "Raise, Summoner",
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "as circleRadius_L of the card \"Raise, Summoner\": by place: the measure at place 0 (from nought) of the unit L in the field",
+            "line": 367,
+            "read": "Raise, Summoner|=circleRadius_L",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 218
+            }
+          },
+          "cooldown_s": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit s in the field",
+            "line": 377,
+            "read": "When#s0",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 221
+            }
+          },
+          "count": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "the plan's words at the group of the pattern /Up to (\\w+) Fodder/ (the count word \"three\")",
+            "line": 377,
+            "read": "When/Up to (\\w+) Fodder/",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 224
+            }
+          },
+          "fileSpot1_L": {
+            "card": "Raise, Summoner",
+            "field": "When",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "as fileSpot1_L of the card \"Raise, Summoner\": the plan's words at the group of the pattern /use ([\\d.]+), [\\d.]+ and/",
+            "line": 366,
+            "read": "Raise, Summoner|=fileSpot1_L",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 215
+            }
+          },
+          "fileSpot2_L": {
+            "card": "Raise, Summoner",
+            "field": "When",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "as fileSpot2_L of the card \"Raise, Summoner\": the plan's words at the group of the pattern /use [\\d.]+, ([\\d.]+) and/",
+            "line": 366,
+            "read": "Raise, Summoner|=fileSpot2_L",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 216
+            }
+          },
+          "fileSpot3_L": {
+            "card": "Raise, Summoner",
+            "field": "When",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "as fileSpot3_L of the card \"Raise, Summoner\": the plan's words at the group of the pattern /and ([\\d.]+) L along/",
+            "line": 366,
+            "read": "Raise, Summoner|=fileSpot3_L",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 217
+            }
+          },
+          "liveAdds": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "the plan's words at the group of the pattern /`LiveAdds` (\\w+)/ (the count word \"six\")",
+            "line": 377,
+            "read": "When/`LiveAdds` (\\w+)/",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 225
+            }
+          },
+          "rangeFrom_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "the plan's words at the group of the pattern /([\\d.]+) to [\\d.]+ L/",
+            "line": 377,
+            "read": "When/([\\d.]+) to [\\d.]+ L/",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 219
+            }
+          },
+          "range_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit L in the field",
+            "line": 377,
+            "read": "When#L0",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 220
+            }
+          },
+          "recovery_s": {
+            "field": "Recovery",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit s in the field",
+            "line": 381,
+            "read": "Recovery#s0",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 229
+            }
+          },
+          "sideSpotAhead_L": {
+            "card": "Raise, Summoner",
+            "field": "When",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "as sideSpotAhead_L of the card \"Raise, Summoner\": by place: the measure at place 1 (from nought) of the unit L in the field",
+            "line": 366,
+            "read": "Raise, Summoner|=sideSpotAhead_L",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 214
+            }
+          },
+          "sideSpot_L": {
+            "card": "Raise, Summoner",
+            "field": "When",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "as sideSpot_L of the card \"Raise, Summoner\": by place: the measure at place 0 (from nought) of the unit L in the field",
+            "line": 366,
+            "read": "Raise, Summoner|=sideSpot_L",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 213
+            }
+          },
+          "spotFromRider_L": {
+            "card": "Raise, Summoner",
+            "field": "When",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "as spotFromRider_L of the card \"Raise, Summoner\": by place: the measure at place 3 (from nought) of the unit L in the field",
+            "line": 366,
+            "read": "Raise, Summoner|=spotFromRider_L",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 223
+            }
+          },
+          "strike_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit s in the field",
+            "line": 380,
+            "read": "Strike#s0",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 227
+            }
+          },
+          "tell_s": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit s in the field",
+            "line": 378,
+            "read": "Tell#s0",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 226
+            }
+          },
+          "thirdSpotAhead_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 1 (from nought) of the unit L in the field",
+            "line": 377,
+            "read": "When#L1",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 222
+            }
+          }
+        }
+      },
+      "Shell Snap, Splitter": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "line": 315,
+        "names": {
+          "boxLength_L": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit L in the field",
+            "line": 321,
+            "read": "Strike#L0",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 172
+            }
+          },
+          "boxWidth_L": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 1 (from nought) of the unit L in the field",
+            "line": 321,
+            "read": "Strike#L1",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 173
+            }
+          },
+          "cap": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "the plan's words at the group of the pattern /at most (\\w+) active/ (the count word \"one\")",
+            "line": 317,
+            "read": "When/at most (\\w+) active/",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 176
+            }
+          },
+          "capLater": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "the plan's words at the group of the pattern /, (\\w+) from LA\\d onward/ (the count word \"two\")",
+            "line": 317,
+            "read": "When/, (\\w+) from LA\\d onward/",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 177
+            }
+          },
+          "capLaterFromLand": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "the plan's words at the group of the pattern /from LA(\\d) onward/",
+            "line": 317,
+            "read": "When/from LA(\\d) onward/",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 178
+            }
+          },
+          "cooldown_s": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit s in the field",
+            "line": 317,
+            "read": "When#s0",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 169
+            }
+          },
+          "range_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit L in the field",
+            "line": 317,
+            "read": "When#L0",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 168
+            }
+          },
+          "recovery_s": {
+            "field": "Recovery",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit s in the field",
+            "line": 322,
+            "read": "Recovery#s0",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 174
+            }
+          },
+          "strike_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit s in the field",
+            "line": 321,
+            "read": "Strike#s0",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 171
+            }
+          },
+          "tell_s": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit s in the field",
+            "line": 318,
+            "read": "Tell#s0",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 170
+            }
+          },
+          "tougher_cooldown_s": {
+            "field": "Changes",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit s in the field",
+            "line": 325,
+            "read": "Changes#s0",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 175
+            }
+          }
+        }
+      },
+      "Single Bolt, Skirmisher": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "line": 240,
+        "names": {
+          "cap": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "the plan's words at the group of the pattern /lessons, (\\w+) normally/ (the count word \"two\")",
+            "line": 242,
+            "read": "When/lessons, (\\w+) normally/",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 13
+            }
+          },
+          "capInLessons": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "the plan's words at the group of the pattern /At most (\\w+) Skirmisher in early lessons/ (the count word \"one\")",
+            "line": 242,
+            "read": "When/At most (\\w+) Skirmisher in early lessons/",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 12
+            }
+          },
+          "capLater": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "the plan's words at the group of the pattern /and (\\w+) from LA\\d/ (the count word \"three\")",
+            "line": 242,
+            "read": "When/and (\\w+) from LA\\d/",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 14
+            }
+          },
+          "capLaterFromLand": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "the plan's words at the group of the pattern /and \\w+ from LA(\\d)/",
+            "line": 242,
+            "read": "When/and \\w+ from LA(\\d)/",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 15
+            }
+          },
+          "cooldown_s": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit s in the field",
+            "line": 242,
+            "read": "When#s0",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 4
+            }
+          },
+          "rangeFrom_L": {
+            "card": "Fan Shot, elite Skirmisher",
+            "field": "When",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "as rangeFrom_L of the card \"Fan Shot, elite Skirmisher\": the plan's words at the group of the pattern /([\\d.]+) to [\\d.]+ L/",
+            "line": 254,
+            "read": "Fan Shot, elite Skirmisher|=rangeFrom_L",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 2
+            }
+          },
+          "range_L": {
+            "card": "Fan Shot, elite Skirmisher",
+            "field": "When",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "as range_L of the card \"Fan Shot, elite Skirmisher\": by place: the measure at place 0 (from nought) of the unit L in the field",
+            "line": 254,
+            "read": "Fan Shot, elite Skirmisher|=range_L",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 3
+            }
+          },
+          "recovery_s": {
+            "field": "Recovery",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit s in the field",
+            "line": 247,
+            "read": "Recovery#s0",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 10
+            }
+          },
+          "shotDiameter_L": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 1 (from nought) of the unit L in the field",
+            "line": 246,
+            "read": "Strike#L1",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 9
+            }
+          },
+          "shotReach_L": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit L in the field",
+            "line": 246,
+            "read": "Strike#L0",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 7
+            }
+          },
+          "shotTravel_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 1 (from nought) of the unit s in the field",
+            "line": 246,
+            "read": "Strike#s1",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 8
+            }
+          },
+          "strike_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit s in the field",
+            "line": 246,
+            "read": "Strike#s0",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 6
+            }
+          },
+          "tell_s": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit s in the field",
+            "line": 243,
+            "read": "Tell#s0",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 5
+            }
+          },
+          "tougher_cooldown_s": {
+            "field": "Changes",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit s in the field",
+            "line": 250,
+            "read": "Changes#s0",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 11
+            }
+          }
+        }
+      },
+      "Split, Splitter on death": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "line": 338,
+        "names": {
+          "broodCap": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "the plan's words at the group of the pattern /Up to (\\w+) active broods/ (the count word \"two\")",
+            "line": 340,
+            "read": "When/Up to (\\w+) active broods/",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 190
+            }
+          },
+          "childGrace_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 1 (from nought) of the unit s in the field",
+            "line": 343,
+            "read": "Strike#s1",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 189
+            }
+          },
+          "childOffset_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit L in the field",
+            "line": 340,
+            "read": "When#L0",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 186
+            }
+          },
+          "rise_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit s in the field",
+            "line": 343,
+            "read": "Strike#s0",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 188
+            }
+          },
+          "tell_s": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit s in the field",
+            "line": 341,
+            "read": "Tell#s0",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 187
+            }
+          }
+        }
+      },
+      "Turnback Ram, elite Telegraphed Charger": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "line": 214,
+        "names": {
+          "cooldown_s": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit s in the field",
+            "line": 216,
+            "read": "When#s0",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 98
+            }
+          },
+          "frontDepth_L": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 3 (from nought) of the unit L in the field",
+            "line": 219,
+            "read": "Strike#L3",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 106
+            }
+          },
+          "laneLength_L": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit L in the field",
+            "line": 219,
+            "read": "Strike#L0",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 101
+            }
+          },
+          "laneWidth_L": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 2 (from nought) of the unit L in the field",
+            "line": 219,
+            "read": "Strike#L2",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 105
+            }
+          },
+          "rangeFrom_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "the plan's words at the group of the pattern /([\\d.]+) to [\\d.]+ L/",
+            "line": 216,
+            "read": "When/([\\d.]+) to [\\d.]+ L/",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 96
+            }
+          },
+          "range_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit L in the field",
+            "line": 216,
+            "read": "When#L0",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 97
+            }
+          },
+          "recovery_s": {
+            "field": "Recovery",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit s in the field",
+            "line": 220,
+            "read": "Recovery#s0",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 107
+            }
+          },
+          "returnLength_L": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 1 (from nought) of the unit L in the field",
+            "line": 219,
+            "read": "Strike#L1",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 103
+            }
+          },
+          "returnStrike_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 1 (from nought) of the unit s in the field",
+            "line": 219,
+            "read": "Strike#s1",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 104
+            }
+          },
+          "returnTell_s": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 1 (from nought) of the unit s in the field",
+            "line": 217,
+            "read": "Tell#s1",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 100
+            }
+          },
+          "strike_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit s in the field",
+            "line": 219,
+            "read": "Strike#s0",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 102
+            }
+          },
+          "tell_s": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit s in the field",
+            "line": 217,
+            "read": "Tell#s0",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 99
+            }
+          }
+        }
+      }
+    },
+    "counts": {
+      "byCard": 35,
+      "byName": 0,
+      "byPattern": 51,
+      "byPlace": 181,
+      "byWords": 0,
+      "cards": 24,
+      "numbers": 267
+    },
+    "file": "game-plan/ENEMIES-behaviours.md",
+    "how": "the cards of the where file: each key by its read (a named measure, a place among the field's measures, the plan's words before the number, the plan's words as a pattern, or the number another card holds)",
+    "line": 240,
+    "where": "pipeline/behaviour-numbers.where.tsv"
+  },
   "bossChestOddsFromLevel": {
     "agreesWith": {
       "file": "game-plan/BALANCE.md",
@@ -102,6 +3235,28 @@
         "file": "game-plan/ENEMIES-elites.md",
         "line": 172,
         "names": {
+          "boxDeep_L": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure deep_L",
+            "line": 177,
+            "read": "Strike.deep_L",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 307
+            }
+          },
+          "boxWide_L": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure wide_L",
+            "line": 177,
+            "read": "Strike.wide_L",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 306
+            }
+          },
           "cooldown_s": {
             "field": "When",
             "file": "game-plan/ENEMIES-elites.md",
@@ -553,6 +3708,28 @@
             "where": {
               "file": "pipeline/elite-numbers.where.tsv",
               "line": 270
+            }
+          },
+          "boxDeep_L": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure deep_L",
+            "line": 510,
+            "read": "Strike.deep_L",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 315
+            }
+          },
+          "boxWide_L": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure wide_L",
+            "line": 510,
+            "read": "Strike.wide_L",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 314
             }
           },
           "cooldown_s": {
@@ -1921,6 +5098,28 @@
         "file": "game-plan/ENEMIES-elites.md",
         "line": 437,
         "names": {
+          "boxDeep_L": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure deep_L",
+            "line": 442,
+            "read": "Strike.deep_L",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 313
+            }
+          },
+          "boxWide_L": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure wide_L",
+            "line": 442,
+            "read": "Strike.wide_L",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 312
+            }
+          },
           "cooldown_s": {
             "field": "When",
             "file": "game-plan/ENEMIES-elites.md",
@@ -2551,6 +5750,28 @@
         "file": "game-plan/ENEMIES-elites.md",
         "line": 238,
         "names": {
+          "boxDeep_L": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure deep_L",
+            "line": 243,
+            "read": "Strike.deep_L",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 309
+            }
+          },
+          "boxWide_L": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure wide_L",
+            "line": 243,
+            "read": "Strike.wide_L",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 308
+            }
+          },
           "cooldown_s": {
             "field": "When",
             "file": "game-plan/ENEMIES-elites.md",
@@ -3258,6 +6479,28 @@
               "line": 25
             }
           },
+          "boxDeep_L": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure deep_L",
+            "line": 111,
+            "read": "Strike.deep_L",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 305
+            }
+          },
+          "boxWide_L": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure wide_L",
+            "line": 111,
+            "read": "Strike.wide_L",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 304
+            }
+          },
           "cooldown_s": {
             "field": "When",
             "file": "game-plan/ENEMIES-elites.md",
@@ -3385,6 +6628,28 @@
         "file": "game-plan/ENEMIES-elites.md",
         "line": 370,
         "names": {
+          "boxDeep_L": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure deep_L",
+            "line": 375,
+            "read": "Strike.deep_L",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 311
+            }
+          },
+          "boxWide_L": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure wide_L",
+            "line": 375,
+            "read": "Strike.wide_L",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 310
+            }
+          },
           "cooldown_s": {
             "field": "When",
             "file": "game-plan/ENEMIES-elites.md",
@@ -3604,11 +6869,11 @@
       }
     },
     "counts": {
-      "byName": 195,
+      "byName": 207,
       "byPlace": 82,
       "byWords": 25,
       "cards": 30,
-      "numbers": 302
+      "numbers": 314
     },
     "file": "game-plan/ENEMIES-elites.md",
     "how": "the cards of the where file: each key by its read (a named measure, a place among the field's measures, or the plan's words before the number)",

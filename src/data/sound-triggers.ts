@@ -33,6 +33,7 @@ export type SoundTriggerName =
   | "attackBeat"
   | "auraEnded"
   | "bossBeat"
+  | "bossBeatEnded"
   | "bossKilled"
   | "bossKilled.land"
   | "bossOpen"
@@ -69,6 +70,9 @@ export type SoundTriggerName =
   | "handSkipped"
   | "hazardEnded"
   | "itemDropped"
+  | "lastGone.body"
+  | "lastGone.form"
+  | "levelGoesOn.land"
   | "lordKilled"
   | "lordPhase"
   | "lordRingLocked"
@@ -86,6 +90,7 @@ export type SoundTriggerName =
   | "riderMoved"
   | "riderMoved.mount"
   | "riderTurned"
+  | "ringFell"
   | "ringLocked"
   | "ringLocked.land"
   | "runBegins"
@@ -95,10 +100,13 @@ export type SoundTriggerName =
   | "runnerBeat"
   | "runnerEscaped"
   | "scene.propInView"
+  | "scene.propOutOfView"
   | "statusLaid"
   | "toolUsed"
   | "weaponCarried"
-  | "weaponFired";
+  | "weaponFired"
+  | "weaponFired.last"
+  | "weaponLaidDown";
 /** Who tells the trigger: the rules' events of today, the asks of CONTRACT 3, the app, the scene. */
 export type SoundTriggerSource =
   | "app"
