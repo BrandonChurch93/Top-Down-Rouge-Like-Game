@@ -8,7 +8,7 @@ import { NEAR, at, bossBody, bossFixture, enter, events, hazard, hit, inside, ow
 import { breakerSeams, breakerSign } from '../../../src/sim/boss/breaker';
 import { WRONG_FOOT_KEY, wrongFoot, wrongFootOwn } from '../../../src/sim/boss/breaker-la1';
 import { breakerSigns } from '../../../src/sim/boss/roles';
-import { levels } from '../../../src/data/index';
+import { bossSignature, levels, views } from '../../../src/data/index';
 import type { LevelId } from '../../../src/sim/contract/index';
 import type { BossFixture } from './helpers';
 
@@ -541,6 +541,26 @@ describe('the signatures of the Breaker (breaker.ts; BOSS-CARD-FORMAT.md l.46)',
     // A land with no signature among those handed in: the plain kit.
     expect(breakerSign([], wrongFoot().land)).toBeNull();
     expect(breakerSeams([], wrongFoot().land)).toBeNull();
+  });
+
+  it('each carries the name the data gives the signature of its land\'s Breaker (DV21, bossSignature), and every Breaker the data names a signature for has one built', () => {
+    const signs = breakerSigns();
+    // The data's Breakers, by the id of the Bestiary: one a land.
+    const ids = views.bossSignatures.order.filter((id) => bossSignature(id).role === 'Breaker');
+    expect(ids.length).toBeGreaterThan(0);
+    expect(new Set(ids.map((id) => bossSignature(id).land)).size).toBe(ids.length);
+    for (const id of ids) {
+      const told = bossSignature(id);
+      const sign = signs.find((x) => `LA${x.land}` === told.land);
+      expect(sign, `${told.land} ${told.shown}: ${told.name}`).toBeDefined();
+      expect(sign!.name).toBe(told.name);
+      // The body the land's fights show is the one the data names the signature for.
+      const land = levels.find((l) => l.number === sign!.land)!;
+      const shown = land.levels.flatMap((lv) => lv.fights).filter((x) => x.role === 'Breaker').map((x) => x.cardName);
+      expect(shown.length).toBeGreaterThan(0);
+      for (const name of shown) expect(name).toBe(told.shown);
+    }
+    expect(signs.length).toBe(ids.length);
   });
 
   it('the state of Wrong Foot is laid on the tick the Ogre stands in the ring, and is plain data', () => {
