@@ -6,6 +6,47 @@ tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a
 
 ## Revs (newest on top)
 
+### SCREEN ROAD 4 (Dec 3, 2026, 7:40 AM MT): the build's six banner moments and two turns bound; main 7fcf9876 (T29 LANDED) held
+
+- Holds: main 7fcf9876; G's carry 0505a22e (the second source `pipeline/compose/layouts`, each file
+  `notApproved: true` in its ledger) and G's 8d0e77af (tests/app/trouble.test.ts, the app's checks of the four
+  banner views); my 3dac8a21 (two more composed moments, 24 files) and 133d83c9 (the binders).
+- Title (`src/ui/binders/title.ts`): `momentOf` answers six moments, a fresh and a returning profile with no
+  trouble, under the storage banner and under the other tab's: `first_ride`, `first_ride_cannot_save`,
+  `first_ride_other_tab_not_approved`, `returning_main`, `returning_cannot_save_not_approved`,
+  `returning_other_tab_not_approved`. RIDE under the other tab's banner takes no press (exact rules H6; the
+  composed file lays it disabled); MAIN MENU opens Main under either banner.
+- Main (`src/ui/binders/main_menu.ts`): `momentOf` answers nine: the six of the planning and
+  `cannot_save_saved_not_approved`, `cannot_save_not_approved`, `other_tab_not_approved`.
+- The turn (`src/ui/binders/g2/turn.ts`, `STANDS`, `standTurned`): where a view's `turn` is not 0 the Stable
+  and the Outfitter show the build's composed stand-in for the figure's picture, read from the sibling moment
+  `stall_turned_not_approved` / `look_turned_not_approved` (the app hands `ctx.sibling`); with no sibling the
+  file stays. Stable: the stand-in takes the mount picture's own box in every file. Outfitter: in every file
+  whose plinth is the stand-in's own.
+- PICKS (3), all in `main_menu.ts` `momentOf`, exact rules H6 and H7 name no order of a banner and what else
+  Main shows: the other tab's banner wins over VIEW VICTORY and a lock tip (its moment alone dims what starts a
+  ride); VIEW VICTORY wins over the storage banner (no other control reaches the presentation owed); the
+  storage banner wins over a lock tip.
+- MEASURED on 8d0e77af: plan-values --check exit 0; tsc clean; vitest tests/ui tests/app tests/tools tests/packs
+  tests/engine-math.test.ts tests/no-clock.test.ts: 115 files passed, 0 failed; 1,565 passed, 0 failed,
+  2 skipped; node --test pipeline/tests 130 pass, 0 fail; the path-check diff against origin/main prints
+  nothing; src/data/MANIFEST.json not moved. MEASURED on 5607e5b8 (8d0e77af less one test file): build exit 0;
+  page-check `bound only=` title, main_menu, stable, outfitter: each exit 0, 32 PASS, 0 FAIL.
+- NOT RUN: the whole `npm test` (the trial is the judge).
+- NOT DONE: a lock tip or VIEW VICTORY beside a banner is not composed, so a locked door pressed under a
+  banner changes `tip` and shows nothing; the Outfitter's 6 ipad and sideways files of `focus_tab_grid` (a
+  moment no view asks for) keep the picture when turned; the Resume card on Main still shows the file's ride
+  (G's ask of 7:27, next); the Store's build moment (the lead's (3)).
+- NOT APPROVED: every file under `pipeline/compose/layouts/` and every moment whose name ends
+  `_not_approved`. Brandon has seen none of them.
+
+### The gate over the other 35 modules (Dec 3, 2026, background run, counts only)
+
+- MEASURED: 35 modules run through `lay.py --prove` with the real art, one at a time. 32 exit 0.
+  `boss_warning` exit 1: its 12 `warning_giant_*` files differ in the `ref` line alone, rooted at a third
+  planning root; that root is in ROOTS since 3dac8a21 and the module is NOT rerun yet. `land_rules` exit 2 and
+  `land_view` exit 1: logs NOT read yet. The totals of files are NOT summed yet.
+
 ### COMPOSER 4 (Dec 3, 2026, 7:05 AM MT): the composer on the planning's real art; 14 screens through the gate; the stand-in gone; the Outfitter's turn laid for O76, NOT APPROVED
 
 - Holds main 5e88c7a7 (the planning's `research/round7/compose/art/`, read only; a sparse pattern for that one
