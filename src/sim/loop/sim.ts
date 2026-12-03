@@ -6,7 +6,7 @@
 // The loop holds nothing of the run outside the state but the record of the inputs: the state, the start and
 // the inputs are the whole run.
 import {
-  MODULE_NAMES, REPLAY_FORMAT, SimCtx, VIEW_UNITS_PER_L, buildData, gateClosed, hashState, makeState, setViewBase,
+  MODULE_NAMES, REPLAY_FORMAT, SimCtx, VIEW_UNITS_PER_L, buildData, gateClosed, hashState, makeState, setOptions, setViewBase,
 } from '../contract/index';
 import type {
   CapRow, CapRowName, Checkpoint, CheckpointWhy, InputBody, InputEvent, Modules, Overlay, ReplayFile, RunStart, SimData,
@@ -186,6 +186,12 @@ class Loop implements Sim {
         // The camera at a ring (work/CAMERA.md): the window at 1.00x and its top HUD strip go to view.base; w
         // and h follow as the base's times the zoom that stands.
         setViewBase(state, input.w / VIEW_UNITS_PER_L, input.h / VIEW_UNITS_PER_L, (input.hudTop ?? 0) / VIEW_UNITS_PER_L);
+        return;
+      case 'options':
+        // The player's options (GAME-PLAN-settings.md l.18: "Every setting takes effect immediately without
+        // restarting a run"): stored at once, under any overlay and in Pause, as the view is. Storing them
+        // runs no world step and makes no checkpoint.
+        setOptions(state, input);
         return;
       case 'pause':
         if (run.pause === null) {

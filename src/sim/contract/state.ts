@@ -2,7 +2,45 @@
 import { buildData, parseLevelId } from './data';
 import type { SimData } from './data';
 import { RULE_STREAMS } from './streams';
-import type { CapRow, CapRowName, DataId, Departure, Enemy, EnemyForm, Hazard, KillKind, LevelId, NextIds, RunStart, SharedStatus, State, ViewSize } from './types';
+import type { CapRow, CapRowName, DataId, Departure, Enemy, EnemyForm, Hazard, KillKind, LevelId, NextIds, PlayerOptions, RunStart, SharedStatus, State, ViewSize } from './types';
+
+/** The names of the player's options that reach the rules, in the order they are read. */
+export const OPTION_NAMES = ['reduceMotion', 'quickChests'] as const satisfies readonly (keyof PlayerOptions)[];
+export type OptionName = (typeof OPTION_NAMES)[number];
+
+/** The data's switch behind each option: its default when the player gave nothing. */
+const OPTION_SETTINGS = { reduceMotion: 'reduce_motion', quickChests: 'quick_chests' } as const satisfies Record<OptionName, string>;
+/** The word the plan writes for a switch that is on (game-plan/BALANCE-feel.md l.466, l.467). */
+const WORD_ON = 'on';
+
+/** The options given, and no key for what was not given. */
+export function optionsGiven(given: PlayerOptions | undefined): PlayerOptions {
+  const out: PlayerOptions = {};
+  if (given === undefined) return out;
+  for (const name of OPTION_NAMES) {
+    const value = given[name];
+    if (value !== undefined) out[name] = value;
+  }
+  return out;
+}
+
+/** The loop's write of an option's change (the input `options`): the keys given are set, the others stand. */
+export function setOptions(state: State, given: PlayerOptions): void {
+  state.options = { ...state.options, ...optionsGiven(given) };
+}
+
+/**
+ * Whether an option of the player is on. What the player gave stands (RunStart.options, then the inputs
+ * `options`); where he gave nothing, the data's default: `quick_chests`, `reduce_motion`.
+ * PICK (game-plan/BALANCE-feel.md l.467, `reduce_motion = auto`, "Reads OS Reduce Motion on frame 1"): the
+ * rules read no machine, so `auto` is not on here; the app reads the device and says what it found in
+ * RunStart.options or by the input `options`. Any word but `on` is not on.
+ */
+export function optionOn(state: State, data: SimData, name: OptionName): boolean {
+  const given = state.options?.[name];
+  if (given !== undefined) return given;
+  return data.word(OPTION_SETTINGS[name]) === WORD_ON;
+}
 
 /** What makeState may be told beside the start, the seed and the cap row. */
 export interface MakeStateOptions {
@@ -53,6 +91,7 @@ export function makeState(start: RunStart, seed: number, capRow: CapRow, options
     due: { bossWarning: null, elites: [], quarters: [], minuteChanged: false },
     run: { phase: 'live', overlay: null, pause: null, frozen: false, gateTick: 0, settleUntil: 0, end: null },
     view: viewAtStart(start.view),
+    options: optionsGiven(start.options),
     rider: {
       pos: { x: 0, y: 0 }, prev: { x: 0, y: 0 }, vel: { x: 0, y: 0 }, facing: 1, steer: { x: 0, y: 0 },
       hp: health, maxHp: health, safetyUntil: 0, contactUntil: 0,
