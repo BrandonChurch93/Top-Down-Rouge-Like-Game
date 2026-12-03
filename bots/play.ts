@@ -71,14 +71,15 @@ export interface PlayOptions {
   aliveAtS: readonly number[];
 }
 
-/** Kills by each whole minute, whether the rules keep them a minute or summed (the sum of the first equals the total). */
+/**
+ * Kills counted up by each whole minute, whether the rules keep them a minute or already summed. A list kept
+ * a minute adds up to no more than the run's kills; a summed list of a run of some minutes adds up to more.
+ */
 function summedKills(byMinute: readonly number[], total: number): number[] {
   const sum = byMinute.reduce((a, b) => a + b, 0);
-  if (sum === total || byMinute.length === 0) {
-    let run = 0;
-    return byMinute.map((k) => (run += k));
-  }
-  return [...byMinute];
+  if (sum > total) return [...byMinute];
+  let run = 0;
+  return byMinute.map((k) => (run += k));
 }
 
 /** Play one run to its end and measure it. Throws when the run does not reach an end. */

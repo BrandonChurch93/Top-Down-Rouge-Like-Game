@@ -78,6 +78,11 @@ export interface SimApi {
   buildModules(): Modules;
   viewOf: typeof SimModule.viewOf;
   EVENT_TYPES: readonly string[];
+  /** The stand-in modules of the contract and the modules' names, to say which rules under the riders are stand-ins. */
+  stubModules(): Modules;
+  MODULE_NAMES: readonly (keyof Modules)[];
+  /** The loop's replay check: plays a file headless and compares every checkpoint and the end (M4). */
+  checkReplay?: (file: ReplayFile, modules: Modules, options?: { data?: SimData }) => { equal: boolean; checkpoints: number; matched: number };
   createSim?: (start: RunStart, seed: number, capRow: CapRowName, modules: Modules, options?: { data?: SimData; buildCommit?: string }) => {
     readonly state: State;
     step(inputs?: readonly InputBody[]): { worldTick: boolean; events: SimEvent[] };
@@ -136,6 +141,7 @@ export function runCommand(args: Args, sim: SimApi, io: CommandIo, buildCommit =
   const ways = args.modelWay ? [false, true] : [false];
   const total = ways.length * args.riders.length * seeds;
   const failures: string[] = [];
+  const replays: string[] = [];
   const runs: RiderRuns[] = [];
   let done = 0;
   for (const modelWay of ways) {
@@ -150,6 +156,12 @@ export function runCommand(args: Args, sim: SimApi, io: CommandIo, buildCommit =
           record = playRun(run, mind, { data, aliveAtS });
           records.push(record);
           io.write(replayPath(args.level, rider, modelWay, seed), `${JSON.stringify(record.replay)}\n`);
+          // The first run of each rider is played again from its file (map 5.4: a sample of the replays).
+          if (seed === modelSeeds.from && sim.checkReplay) {
+            const check = sim.checkReplay(record.replay, sim.buildModules(), { data });
+            replays.push(`${rider}${modelWay ? ", the model's way" : ''}, seed ${seed}: ${check.equal ? 'equal' : 'NOT EQUAL'} at ${check.matched} of ${check.checkpoints} checkpoints and at the end`);
+            if (!check.equal) failures.push(`${rider}${modelWay ? ", the model's way" : ''}, seed ${seed}: the replay of the run is not equal to the run (${check.matched} of ${check.checkpoints} checkpoints)`);
+          }
         } catch (error) {
           failures.push(`${rider}${modelWay ? ", the model's way" : ''}, seed ${seed}: ${error instanceof Error ? error.message : String(error)}`);
         }
@@ -159,11 +171,18 @@ export function runCommand(args: Args, sim: SimApi, io: CommandIo, buildCommit =
       runs.push({ rider, modelWay, records });
     }
   }
+  const real = sim.buildModules();
+  const stubs = sim.stubModules();
+  const standIns = sim.MODULE_NAMES.filter((name) => real[name] === stubs[name]);
+  const note = standIns.length === 0
+    ? 'The rules under the riders: every module of src/sim/ is the real one.'
+    : `STAND-IN RULES: ${standIns.length} of the ${sim.MODULE_NAMES.length} modules of src/sim/ are the contract's stubs in this build (${standIns.join(', ')}). The riders' readings below are of those stand-ins, not of the game, and no row of them says anything of the balance.`;
   const input: TableInput = {
     levelId: args.level, level, seedFrom: modelSeeds.from, seeds, dataHash: data.hash, buildCommit,
-    capRow: data.capRow(CAP_ROW), targets, model, balanceText, runs,
+    capRow: data.capRow(CAP_ROW), targets, model, balanceText, runs, note,
   };
   let text = printTable(input, sim.EVENT_TYPES);
+  if (replays.length > 0) text += `\n## Replays played again from their files (the first seed of each rider)\n\n${replays.map((r) => `- ${r}`).join('\n')}\n`;
   if (failures.length > 0) text += `\n## Runs that did not reach an end without error (${failures.length} of ${total})\n\n${failures.map((f) => `- ${f}`).join('\n')}\n`;
   if (args.out !== null) io.write(args.out, text);
   return { text, failures, runs: total };

@@ -1,0 +1,374 @@
+// One run measured, the table and the command, over a double of the loop and over the real loop on the
+// contract's stubs. The double's world is made up for the test: its lengths and counts are the test's own.
+import { describe, expect, it } from 'vitest';
+import * as simIndex from '../../src/sim/index';
+import type { CapRowName, RunStart, SimData, State } from '../../src/sim/contract/index';
+import { CAP_ROW, REPLAY_FOLDER, parseArgs, replayPath, runCommand } from '../../bots/command';
+import type { CommandIo, SimApi } from '../../bots/command';
+import { MANAGER_GOLD_ON_CLEAR, MANAGER_LEVEL, MANAGER_MIDDLE_BOSS_LEVERS, MANAGER_MIDDLE_BOSS_S } from '../../bots/manager';
+import { BALANCE_FILE, RIDER_NAMES, modelGold, modelReading, readCardScore, readLevers, readModelOutput, readModelSeeds, readRecipes, readTargets } from '../../bots/plan';
+import { STEP_GUARD, playRun } from '../../bots/play';
+import { makeMind } from '../../bots/policy';
+import { riderStart } from '../../bots/riders';
+import { inside, median } from '../../bots/stats';
+import { printTable, readingOf, show, verdictOf } from '../../bots/table';
+import type { TableInput } from '../../bots/table';
+import { weaponIdsByName } from '../../bots/command';
+import { DoubleSim } from './doubles';
+import type { DoubleScript } from './doubles';
+import { LEVEL_ID, balanceText, buildText, data, level, modelOutputText, modelText, read, systemsText } from './files';
+
+const score = readCardScore(modelText).value;
+const recipes = readRecipes(systemsText, buildText, weaponIdsByName(data)).value;
+const model = readModelOutput(modelOutputText, level);
+const targets = readTargets(balanceText, level);
+const view = simIndex.viewOf(2, data);
+const hz = data.stepHz;
+const aliveAtS = model.opening!.value.alive.map((a) => a.atS);
+const mind = (seed: number, modelWay = false) => makeMind({ data, seed, score, recipes, modelWay, lord: false });
+
+/** A made-up run of two minutes and a part: some kills, a hand, a chest, a hit taken, a boss fought. */
+const MINUTES = 2;
+const script = (route: 'clear' | 'death', more: Partial<DoubleScript> = {}): DoubleScript => ({
+  ticks: MINUTES * 60 * hz + hz,
+  route,
+  each(state: State, send) {
+    const t = state.clock.tick;
+    if (t === 0) {
+      state.stats.bossStartTicks.push(hz);
+      state.stats.bossKillTicks.push(3 * hz);
+      state.stats.firstCardTick = 2 * hz;
+      state.stats.firstChestTick = 4 * hz;
+      state.stats.cards = 3;
+      state.stats.chests = 1;
+      state.gold.banked = 5 + state.meta.seed;
+    }
+    if (t % hz === 0) {
+      state.stats.kills++;
+      send({ type: 'enemyKilled', tick: t, id: 1, body: 'b', form: 'regular', weapon: null, credit: true, pos: { x: 0, y: 0 } });
+    }
+    if (t === hz) send({ type: 'riderHit', tick: t, class: 'Hit', raw: 1, taken: 1, attack: 'contact', from: 1 });
+    if (t > 0 && t % (60 * hz) === 0) {
+      const m = t / (60 * hz) - 1;
+      state.stats.lostByMinute[m] = state.rider.maxHp / (4 * (m + 1));
+      state.stats.killsByMinute[m] = 60;
+      state.stats.levelByMinute[m + 1] = m + 2;
+    }
+  },
+  ...more,
+});
+
+const play = (route: 'clear' | 'death', seed = 1, more: Partial<DoubleScript> = {}) => {
+  const sim = new DoubleSim(riderStart('none', { level: LEVEL_ID, view, modelWay: false, data }), seed, CAP_ROW, script(route, more), data);
+  return { sim, record: playRun(sim, mind(seed), { data, aliveAtS }) };
+};
+
+describe('one run measured', () => {
+  it('reads the end, the counts and the times from the state, and keeps the replay file', () => {
+    const { sim, record } = play('clear', 4);
+    expect(record.seed).toBe(4);
+    expect(record.cleared).toBe(true);
+    expect(record.route).toBe('clear');
+    expect(record.steps).toBe(sim.steps);
+    expect(record.waveS).toBe(sim.state.clock.wave / hz);
+    expect(record.goldBanked).toBe(sim.state.gold.banked);
+    expect(record.kills).toBe(sim.state.stats.kills);
+    expect(record.cards).toBe(sim.state.stats.cards);
+    expect(record.chests).toBe(sim.state.stats.chests);
+    expect(record.firstCardS).toBe(sim.state.stats.firstCardTick / hz);
+    expect(record.firstChestS).toBe(sim.state.stats.firstChestTick / hz);
+    expect(record.firstEvolutionMin).toBeNull();
+    expect(record.bossKillS[0]).toBe((sim.state.stats.bossKillTicks[0]! - sim.state.stats.bossStartTicks[0]!) / hz);
+    expect(record.bossKillS[level.fights - 1]).toBeNull();
+    expect(record.replay.steps).toBe(sim.steps);
+    expect(record.replay.end).toEqual(sim.state.run.end);
+    expect(record.replay.start.modelWay).toBe(false);
+    expect(record.events['enemyKilled']).toBe(sim.state.stats.kills);
+    expect(record.events['runEnded']).toBe(1);
+  });
+
+  it('gives health lost a minute and the worst minute as shares of maximum health', () => {
+    const { sim, record } = play('clear');
+    const lost = sim.state.stats.lostByMinute;
+    const sum = lost.reduce((a, b) => a + b, 0);
+    expect(record.lostPerMinPct).toBeCloseTo((sum / (record.waveS / 60) / sim.state.rider.maxHp) * 100);
+    expect(record.worstMinutePct).toBeCloseTo((Math.max(...lost) / sim.state.rider.maxHp) * 100);
+  });
+
+  it('counts kills up by the minute whether the rules keep them a minute or summed', () => {
+    const a = play('clear').record;
+    expect(a.killsByMinute.slice(0, MINUTES)).toEqual([60, 120]);
+    // The same run with the list already summed: the total differs from the list's sum, so it is taken as it stands.
+    const sim = new DoubleSim(riderStart('none', { level: LEVEL_ID, view, modelWay: false, data }), 1, CAP_ROW, {
+      ...script('death'),
+      each(state, send) {
+        script('death').each!(state, send);
+        if (state.clock.tick > 0 && state.clock.tick % (60 * hz) === 0) state.stats.killsByMinute = state.stats.killsByMinute.map((_, i) => 60 * (i + 1));
+      },
+    }, data);
+    const b = playRun(sim, mind(1), { data, aliveAtS });
+    expect(b.killsByMinute.slice(0, MINUTES)).toEqual([60, 120]);
+  });
+
+  it('counts an ended run as level 0 from the minute after its end, as the model does', () => {
+    const { record } = play('death');
+    expect(record.cleared).toBe(false);
+    expect(record.levelByMinute.length).toBe(level.lengthS / 60 + 1);
+    expect(record.levelByMinute.slice(0, MINUTES + 1)).toEqual([1, 2, 3]);
+    expect(record.levelByMinute.slice(MINUTES + 1).every((l) => l === 0)).toBe(true);
+  });
+
+  it('counts the bodies alive at the opening clocks, the most alive and the hits that landed by kind', () => {
+    const { record } = play('clear', 1, {
+      lay(state) {
+        for (let i = 0; i < 3; i++) {
+          state.enemies.push({ ...({} as State['enemies'][number]), id: i + 1, owner: 'enemies', pos: { x: state.view.w * (i + 1), y: 0 }, prev: { x: state.view.w * (i + 1), y: 0 }, radius: 0, contact: false, gone: i === 2 });
+        }
+      },
+    });
+    expect(record.maxAlive).toBe(2);
+    expect(record.maxOnScreen).toBe(0);
+    aliveAtS.forEach((s, i) => expect(record.aliveAt[i]).toBe(s * hz < MINUTES * 60 * hz + hz ? 2 : null));
+    expect(record.attacks.contact.landed).toBe(1);
+    expect(record.attacks.tell.landed).toBe(0);
+  });
+
+  it('says so when a run reaches no end', () => {
+    const sim = new DoubleSim(riderStart('none', { level: LEVEL_ID, view, modelWay: false, data }), 1, CAP_ROW, { ticks: level.lengthS * hz * STEP_GUARD + 1, route: 'clear' }, data);
+    expect(() => playRun(sim, mind(1), { data, aliveAtS })).toThrow(/reached no end/);
+  });
+});
+
+describe('the table', () => {
+  const records = (route: 'clear' | 'death', n: number) => Array.from({ length: n }, (_, i) => play(route, i).record);
+  const input = (): TableInput => ({
+    levelId: LEVEL_ID, level, seedFrom: 0, seeds: 3, dataHash: data.hash, buildCommit: 'abc', capRow: data.capRow(CAP_ROW), targets, model, balanceText,
+    runs: [
+      ...RIDER_NAMES.map((rider) => ({ rider, modelWay: false, records: records(rider === 'all' ? 'clear' : 'death', 3) })),
+      { rider: 'none' as const, modelWay: true, records: records('clear', 3) },
+    ],
+    note: 'A note.',
+  });
+  const text = printTable(input(), simIndex.EVENT_TYPES);
+  const lines = text.split('\n');
+
+  it('prints one line for each target row that holds and each rider, and one for each row of another level', () => {
+    const steering = lines.slice(lines.findIndex((l) => l.startsWith('## Rows of steering')), lines.findIndex((l) => l.startsWith("## Rows of the model's way")));
+    for (const t of targets) {
+      const own = steering.filter((l) => l.startsWith(`| ${t.name} (l.${t.line}) |`));
+      expect(own.length, t.name).toBe(t.holds && t.measure !== null ? RIDER_NAMES.length : 1);
+      if (!t.holds) expect(own[0]).toContain('not this level');
+    }
+  });
+
+  it('prints the band, the model\'s reading with its line and seeds, the riders\' reading with its seeds and interval', () => {
+    const t = targets.find((x) => x.measure === 'clearRate' && x.holds)!;
+    const m = modelReading(model, 'clearRate', 'all', level);
+    const line = lines.find((l) => l.startsWith(`| ${t.name} (l.${t.line}) | all |`))!;
+    expect(line).toContain(`| ${t.bands.all.text} |`);
+    expect(line).toContain(`${m.text} (${m.seeds} seeds, l.${m.line})`);
+    expect(line).toContain('100% (3 seeds, 95% ');
+    expect(line).toContain('| met |');
+    const none = lines.find((l) => l.startsWith(`| ${t.name} (l.${t.line}) | none |`))!;
+    expect(none).toContain('0% (3 seeds, 95% ');
+    expect(none).toContain('| not met |');
+    // A row that is not met names the plan's lever with its line.
+    const lost = targets.find((x) => x.measure === 'lostPerMin' && x.holds)!;
+    const levers = readLevers(balanceText, 'lostPerMin', 'none', level)!;
+    const lostLine = lines.find((l) => l.startsWith(`| ${lost.name} (l.${lost.line}) | none |`))!;
+    expect(lostLine).toContain('| not met |');
+    expect(lostLine).toContain(`${levers.value.map((l) => `\`${l}\``).join(', ')} (${BALANCE_FILE} l.${levers.line})`);
+  });
+
+  it('reads with the words of LR93, and other words where the plan gives no edge or no band', () => {
+    const inputOf = input();
+    const all = inputOf.runs.find((r) => r.rider === 'all' && !r.modelWay)!.records;
+    const band = (measure: 'clearRate' | 'firstChestS' | 'cards' | 'fullBuild', rider: 'none' | 'expected' | 'all') => targets.find((x) => x.measure === measure && x.holds)!.bands[rider];
+    expect(verdictOf(readingOf('clearRate', all, level), band('clearRate', 'all'))).toBe('met');
+    expect(verdictOf(readingOf('firstChestS', all, level), band('firstChestS', 'all'))).toMatch(/not judged/);
+    expect(verdictOf(readingOf('cards', all, level), band('cards', 'none'))).toMatch(/no band/);
+    expect(verdictOf(readingOf('fullBuild', all, level), band('fullBuild', 'all'))).toBe('met');
+    expect(verdictOf(readingOf('firstEvolutionMin', all, level), targets.find((x) => x.measure === 'firstEvolutionMin')!.bands.all)).toBe('no reading');
+    // A reading outside with an interval that reaches the band is at the edge: one clear of three against "or more".
+    const mixed = [...all.slice(0, 1), ...inputOf.runs.find((r) => r.rider === 'none' && !r.modelWay)!.records.slice(0, 2)];
+    const reading = readingOf('clearRate', mixed, level);
+    expect(inside(reading.value!, band('clearRate', 'all'))).toBe(false);
+    expect(verdictOf(reading, band('clearRate', 'all'))).toBe(reading.interval!.hi >= band('clearRate', 'all').lo! ? 'at the edge' : 'not met');
+  });
+
+  it('counts each measure as the model counts it', () => {
+    const all = input().runs.find((r) => r.rider === 'all' && !r.modelWay)!.records;
+    expect(readingOf('cards', all, level).value).toBe(median(all.map((r) => r.cards)));
+    expect(readingOf('bossMiddleS', all, level).value).toBe(median(all.map((r) => r.bossKillS[0]!)));
+    expect(readingOf('bossLastS', all, level).of).toBe(0);
+    expect(readingOf('lostPerMin', all, level).of).toBe(all.length);
+    const defeats = input().runs.find((r) => r.rider === 'none' && !r.modelWay)!.records;
+    expect(readingOf('cards', defeats, level).value).toBeNull();
+    expect(readingOf('clearRate', defeats, level).value).toBe(0);
+  });
+
+  it('prints the gold beside the model\'s printed gold and the manager\'s corrected reading (ruling O4)', () => {
+    expect(LEVEL_ID).toBe(MANAGER_LEVEL);
+    const at = lines.findIndex((l) => l.startsWith('### Gold banked'));
+    const rows = lines.slice(at, at + 9);
+    for (const rider of RIDER_NAMES) {
+      const g = modelGold(model, rider);
+      const line = rows.find((l) => l.startsWith(`| ${rider} |`))!;
+      expect(line).toContain(`${show(g.clear)} (${g.seeds} seeds, l.${g.line})`);
+      expect(line).toContain(`| ${show(MANAGER_GOLD_ON_CLEAR[rider])} |`);
+      // The corrected reading leaves out a purse the model counts: it reads under the printed one.
+      expect(MANAGER_GOLD_ON_CLEAR[rider]).toBeLessThan(g.clear!);
+    }
+    expect(rows[0]).toContain('ruling O4');
+    expect(rows.join('\n')).toContain('not settings');
+  });
+
+  it('prints the middle boss beside both readings and the levers in the manager\'s order (ruling O8)', () => {
+    const at = lines.findIndex((l) => l.startsWith('### The middle boss'));
+    const rows = lines.slice(at, at + 9);
+    const band = targets.find((x) => x.measure === 'bossMiddleS')!.bands;
+    for (const rider of RIDER_NAMES) {
+      const line = rows.find((l) => l.startsWith(`| ${rider} |`))!;
+      const m = modelReading(model, 'bossMiddleS', rider, level);
+      expect(line).toContain(`${m.text} (${m.seeds} seeds, l.${m.line})`);
+      expect(line).toContain(`| ${MANAGER_MIDDLE_BOSS_S[rider]} s |`);
+      expect(line.indexOf(MANAGER_MIDDLE_BOSS_LEVERS[0])).toBeGreaterThan(0);
+      expect(line.indexOf(MANAGER_MIDDLE_BOSS_LEVERS[0])).toBeLessThan(line.indexOf(MANAGER_MIDDLE_BOSS_LEVERS[1]));
+      // The manager's reading: the printed time is long, and the corrected one reads not met where there is a band.
+      expect(MANAGER_MIDDLE_BOSS_S[rider]).toBeLessThan(m.value!);
+      if (band[rider].kind === 'range') expect(inside(MANAGER_MIDDLE_BOSS_S[rider], band[rider])).toBe(false);
+    }
+    for (const lever of MANAGER_MIDDLE_BOSS_LEVERS) expect(data.tables.settings[lever], lever).toBeDefined();
+  });
+
+  it('prints the attacks avoided by kind beside the model\'s share, the lines by minute, the opening minute, the cap and the events', () => {
+    const section = (title: string) => {
+      const at = lines.findIndex((l) => l.startsWith(title));
+      expect(at, title).toBeGreaterThan(0);
+      const end = lines.findIndex((l, i) => i > at && l.startsWith('#'));
+      return lines.slice(at, end < 0 ? undefined : end);
+    };
+    const attacks = section('### Attacks really avoided');
+    for (const kind of ['contact', 'tell', 'boss'] as const) {
+      const line = attacks.find((l) => l.startsWith(`| none | ${kind} |`))!;
+      expect(line.trim().endsWith(`| ${model.dodge.value[kind]} |`)).toBe(true);
+    }
+    expect(attacks.join('\n')).toContain(`l.${model.dodge.line}`);
+    const levels = section('### Rider level by minute');
+    expect(levels.find((l) => l.startsWith('| Model'))).toContain(model.levelByMinute.value.map((v) => show(v)).join(' | '));
+    expect(levels.filter((l) => l.startsWith('| Riders,')).length).toBe(RIDER_NAMES.length);
+    const kills = section('### Kills by minute');
+    expect(kills.find((l) => l.startsWith('| Model'))).toContain(model.killsByMinute.value.map((v) => show(v)).join(' | '));
+    const opening = section('### Bodies alive in the opening minute');
+    const o = model.opening!.value;
+    expect(opening.find((l) => l.startsWith('| Model'))).toContain(o.alive.map((a) => `${a.least} / ${a.median} / ${a.most}`).join(' | '));
+    const cap = section('### The highest count of bodies alive');
+    expect(cap.find((l) => l.startsWith('| none |'))).toContain(`| ${data.number('cap_computer')} | ${data.number('cap_event_computer')} |`);
+    const events = section('### Events fired');
+    for (const name of simIndex.EVENT_TYPES) expect(events.some((l) => l.startsWith(`| ${name} |`)), name).toBe(true);
+    expect(events.find((l) => l.startsWith('| runEnded |'))).toContain('| 3 | 3 | 3 |');
+  });
+
+  it('prints the rows of the model\'s way apart, under their own heading', () => {
+    const at = lines.findIndex((l) => l.startsWith("## Rows of the model's way"));
+    expect(at).toBeGreaterThan(lines.findIndex((l) => l.startsWith('## Rows of steering')));
+    expect(lines[at]).toContain('RunStart.modelWay');
+    const t = targets.find((x) => x.measure === 'clearRate' && x.holds)!;
+    expect(lines.slice(at).filter((l) => l.startsWith(`| ${t.name} (l.${t.line}) |`)).length).toBe(1);
+    expect(text).toContain('A note.');
+    expect(text).toContain(`data ${data.hash}, build abc, cap row ${CAP_ROW}`);
+  });
+});
+
+describe('the command', () => {
+  const api = (make: (start: RunStart, seed: number, capRow: CapRowName, d?: SimData) => DoubleSim): SimApi => ({
+    buildData: simIndex.buildData, buildModules: simIndex.buildModules, viewOf: simIndex.viewOf, EVENT_TYPES: simIndex.EVENT_TYPES,
+    stubModules: simIndex.stubModules, MODULE_NAMES: simIndex.MODULE_NAMES,
+    createSim: (start, seed, capRow, _modules, options) => make(start, seed, capRow, options?.data),
+  });
+  const io = () => {
+    const written = new Map<string, string>();
+    const made: CommandIo = { read, write: (file, text) => void written.set(file, text) };
+    return { made, written };
+  };
+
+  it('reads its words and refuses those it does not know', () => {
+    expect(parseArgs(['--level', LEVEL_ID, '--seeds', '20'])).toEqual({ level: LEVEL_ID, seeds: 20, riders: [...RIDER_NAMES], modelWay: false, out: null });
+    expect(parseArgs(['--level', LEVEL_ID, '--rider', 'all', '--model-way', '--out', 'x.md'])).toEqual({ level: LEVEL_ID, seeds: null, riders: ['all'], modelWay: true, out: 'x.md' });
+    expect(() => parseArgs(['--seeds', '2'])).toThrow(/--level is needed/);
+    expect(() => parseArgs(['--level', LEVEL_ID, '--seeds', '0'])).toThrow(/whole number/);
+    expect(() => parseArgs(['--level', LEVEL_ID, '--rider', 'some'])).toThrow(/none, expected or all/);
+    expect(() => parseArgs(['--level', 'first'])).toThrow(/level id/);
+    expect(() => parseArgs(['--level', LEVEL_ID, '--pause'])).toThrow(/no word of this command/);
+  });
+
+  it('plays every seed of every rider, writes each replay under out/work/bots/ and the table where asked', () => {
+    const { made, written } = io();
+    const starts: RunStart[] = [];
+    const result = runCommand(parseArgs(['--level', LEVEL_ID, '--seeds', '2', '--out', 'out/work/bots/table.md']), api((start, seed, capRow, d) => {
+      starts.push(start);
+      return new DoubleSim(start, seed, capRow, script('clear'), d);
+    }), made, 'abc');
+    const from = readModelSeeds(modelText).value.from;
+    expect(result.failures).toEqual([]);
+    expect(result.runs).toBe(RIDER_NAMES.length * 2);
+    for (const rider of RIDER_NAMES) {
+      for (const seed of [from, from + 1]) {
+        const file = written.get(replayPath(LEVEL_ID, rider, false, seed))!;
+        expect(file, `${rider} ${seed}`).toBeDefined();
+        expect(replayPath(LEVEL_ID, rider, false, seed).startsWith(`${REPLAY_FOLDER}/`)).toBe(true);
+        const replay = JSON.parse(file) as { seed: number; start: RunStart; end: { route: string } };
+        expect(replay.seed).toBe(seed);
+        expect(replay.start.modelWay).toBe(false);
+        expect(replay.end.route).toBe('clear');
+      }
+    }
+    expect(written.get('out/work/bots/table.md')).toBe(result.text);
+    expect(starts.every((s) => s.level === LEVEL_ID && !s.modelWay)).toBe(true);
+    // The wide window of config/showcase.json: wider than high, with the area every window shows.
+    expect(starts[0]!.view.w).toBeGreaterThan(starts[0]!.view.h);
+    expect(starts[0]!.view.w * starts[0]!.view.h).toBeCloseTo(data.number('view_area_L2'));
+    expect(result.text).toContain('STAND-IN RULES');
+  });
+
+  it('plays the model\'s seed count when none is asked, and the model\'s way only when asked, named in the replay', () => {
+    const { made, written } = io();
+    const short = script('clear', { ticks: 2 });
+    const result = runCommand(parseArgs(['--level', LEVEL_ID, '--rider', 'none', '--model-way']), api((start, seed, capRow, d) => new DoubleSim(start, seed, capRow, short, d)), made);
+    const seeds = readModelSeeds(modelText).value;
+    expect(result.runs).toBe(2 * seeds.seeds);
+    const file = JSON.parse(written.get(replayPath(LEVEL_ID, 'none', true, seeds.from))!) as { start: RunStart };
+    expect(file.start.modelWay).toBe(true);
+    expect(result.text).toContain("## Rows of the model's way");
+  });
+
+  it('fails only when a run did not reach an end without error, and still prints the others', () => {
+    const { made } = io();
+    const from = readModelSeeds(modelText).value.from;
+    const result = runCommand(parseArgs(['--level', LEVEL_ID, '--seeds', '2', '--rider', 'none']), api((start, seed, capRow, d) => {
+      if (seed === from + 1) throw new Error('a fault of the rules');
+      return new DoubleSim(start, seed, capRow, script('death'), d);
+    }), made);
+    expect(result.failures.length).toBe(1);
+    expect(result.failures[0]).toContain(`seed ${from + 1}: a fault of the rules`);
+    expect(result.text).toContain('did not reach an end without error (1 of 2)');
+    // A defeat is an end: a row that reads not met is no failure.
+    expect(result.text).toContain('| not met |');
+  });
+
+  it('says so when the loop is not there', () => {
+    const { made } = io();
+    expect(() => runCommand(parseArgs(['--level', LEVEL_ID]), { ...api(() => { throw new Error('unused'); }), createSim: undefined }, made)).toThrow(/no createSim/);
+  });
+
+  it('plays a run through the real loop on the modules of this build, to an end, and its replay is equal', () => {
+    const { made, written } = io();
+    const result = runCommand(parseArgs(['--level', LEVEL_ID, '--seeds', '1', '--rider', 'all']), simIndex, made);
+    expect(result.failures).toEqual([]);
+    const from = readModelSeeds(modelText).value.from;
+    const replay = JSON.parse(written.get(replayPath(LEVEL_ID, 'all', false, from))!) as { end: { route: string } | null; start: RunStart };
+    expect(replay.end).not.toBeNull();
+    expect(replay.start.purchases.revive).toBe(true);
+    expect(result.text).toMatch(/all, seed \d+: equal at \d+ of \d+ checkpoints and at the end/);
+  }, 120000);
+});

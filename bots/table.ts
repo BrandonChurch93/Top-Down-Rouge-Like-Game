@@ -126,7 +126,7 @@ function targetLines(input: TableInput, group: RiderRuns[]): string[] {
   ];
   for (const row of input.targets) {
     if (!row.holds || row.measure === null) {
-      out.push(bar([`${row.name} (l.${row.line})`, 'all', '-', '-', '-', row.holds ? 'no measure of the riders answers this row' : 'not this level', '-']));
+      out.push(bar([`${row.name} (l.${row.line})`, 'every rider', '-', '-', '-', row.holds ? 'no measure of the riders answers this row' : 'not this level', '-']));
       continue;
     }
     for (const runs of group) {

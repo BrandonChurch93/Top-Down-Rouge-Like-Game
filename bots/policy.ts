@@ -36,6 +36,8 @@ export const OWN = {
   goalPull: 0.6,
   /** The cost of a place inside a seen mark, against which no goal and no crowd weighs. */
   markCost: 1000,
+  /** How many places along the way to the look-ahead place a mark is judged at. */
+  pathSamples: 4,
   /** The least gap counted between two bodies, in L, so that a touching body weighs much and not endlessly. */
   leastGap: 0.05,
   /** A small liking for the heading he already holds, so that he does not shake between two equal ones. */
@@ -325,13 +327,20 @@ export function goalOf(state: State, mind: Mind): Vec | null {
   return null;
 }
 
-/** The cost of standing at a place after the look ahead: marks, bodies, the locked ring. */
+/**
+ * The cost of riding from where he is to a place after the look ahead: the marks on the way there (so that of
+ * two ways out of a mark the shorter one costs less), the bodies and the locked ring at the place itself.
+ */
 function placeCost(x: number, y: number, seen: Seen, state: State, senses: Senses): number {
   let cost = 0;
   const margin = senses.hurtR + senses.bodyR;
+  const p = state.rider.pos;
   for (const shape of seen.shapes) {
-    const d = shapeDistance(shape, x, y);
-    if (d < margin) cost += OWN.markCost * (1 + (margin - d));
+    for (let i = 1; i <= OWN.pathSamples; i++) {
+      const t = i / OWN.pathSamples;
+      const d = shapeDistance(shape, p.x + (x - p.x) * t, p.y + (y - p.y) * t);
+      if (d < margin) cost += (OWN.markCost * (1 + (margin - d))) / OWN.pathSamples;
+    }
   }
   for (const b of seen.bodies) {
     const gap = Math.max(OWN.leastGap, dist(x, y, b.x, b.y) - b.r - senses.bodyR);
