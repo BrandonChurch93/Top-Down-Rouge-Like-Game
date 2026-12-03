@@ -83,7 +83,7 @@ wins", kit/00-README.md l.46).
   The boss's ring: warning 18219, locked 18399, gone 20352; warning 38637, locked 38817, dead 40994.
 - The moments of a pair are the approved ones': the share 0, 0.5 and 0.9 of the tell (mark_paint.py STEPS).
 
-### Proof (`src/world/marks/proof/`; all of my own ride, as said above)
+### Proof (`assets-src/marks/proof/`, moved there from `src/world/marks/proof/` by the lead's ruling of Dec 3, 2026, 5:10 AM MT: a proof does not live under src/; all of my own ride, as said above)
 
 - `Dusk Knight - Marks boss ring faint in the warning left and locked right LA1.1 steps 18300 and 18450 - 1832x900.png`
 - `Dusk Knight - Marks clip LA1.1 Breaker Charge tell from its start to its strike 5 seconds - 1920x1080.mp4`
