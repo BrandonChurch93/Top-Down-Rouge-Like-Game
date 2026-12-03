@@ -1,16 +1,29 @@
 // The pairing of every sound cue with what fires it, as code reads it.
 //
-// src/sound/pairing.json is made by tests/sound/gen/pairing-gen.ts from the cues of src/data/sound.json and
-// the plan's own map (game-plan/sound/coverage.tsv), and held to it by tests/sound/pairing.test.ts. It is a
-// stand-in on the sound's side until the data agent's view of the same thing is on main (DATA2 of
-// work/PHASE-2-MAP.md); then this file reads that view, and nothing that calls cuesOf() changes.
-import pairingJson from './pairing.json';
+// The lines are the data's view (src/data/sound-triggers.json, made by pipeline/data.mjs from the plan; DV15):
+// `soundTriggers.cues`, in the data's cue order. Over it lie the cues that are ahead of the view: a line the
+// sound has mailed to the data as a row and the view does not hold yet (src/sound/pairing-ahead.json, made by
+// tests/sound/gen/pairing-gen.ts and held to it by tests/sound/pairing.test.ts; never mended by hand). The file
+// empties as the view takes the rows, and nothing that calls cuesOf() changes.
+import { soundTriggers } from '../data/index';
+import aheadJson from './pairing-ahead.json';
 import { readerOf } from './match';
 import { sourceOf } from './triggers';
 import type { Pair, Signal, TriggerSource } from './triggers';
 
+type Lines = Readonly<Record<string, readonly Pair[]>>;
+
+const view = soundTriggers.cues as unknown as Lines;
+const ahead = aheadJson as unknown as Lines;
+
+/** The cues whose lines are the sound's own, ahead of the data's view. */
+export const CUES_AHEAD: readonly string[] = Object.keys(ahead);
+
 /** Cue id to its lines, in the data's cue order. */
-export const pairing = pairingJson as unknown as Readonly<Record<string, readonly Pair[]>>;
+export const pairing: Lines = /* @__PURE__ */ (() => {
+  for (const cue of CUES_AHEAD) if (view[cue] === undefined) throw new Error(`The pairing is ahead on ${cue}, a cue the data's view does not hold`);
+  return Object.fromEntries(Object.keys(view).map((cue) => [cue, ahead[cue] ?? view[cue]!]));
+})();
 
 /** Every cue id of the pairing, in the data's order. */
 export const CUE_IDS: readonly string[] = Object.keys(pairing);

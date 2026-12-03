@@ -1,13 +1,17 @@
-// The maker of src/sound/pairing.json: for every cue of the plan's sound list, what fires it.
+// The sound's maker of the pairing: for every cue of the plan's sound list, what fires it.
 //
 // It reads the cues as the data holds them (src/data/sound.json: name, plays_when, group), the plan's own
 // map of which thing uses which sound (game-plan/sound/coverage.tsv, 4,248 rows: the `member` rows name the
 // weapons, bodies, lands and screens of a cue), and the ids of the catalogue. It types no number of the game.
-// A stand-in on the sound's side until the data agent's view (DATA2: "for every sound cue the event that
-// fires it") is on main; then src/sound/pairing.ts reads that view and this file goes.
 //
-// tests/sound/pairing.test.ts makes the pairing again and holds src/sound/pairing.json to it, so the file is
-// never mended by hand. To write it: SOUND_PAIRING_WRITE=1 npx vitest run tests/sound/pairing.test.ts
+// The data's view of the same thing is on main (DV15: src/data/sound-triggers.json, `soundTriggers`), and
+// src/sound/pairing.ts reads it. This maker stays as the sound's own reading of the plan: where its lines for a
+// cue are not the view's, the cue is "ahead" (a row mailed to the data that its view does not hold yet), and
+// its lines stand in src/sound/pairing-ahead.json, which the pairing lays over the view. The file empties as
+// the data's view takes the rows; when it is empty for good, it and this maker go.
+//
+// tests/sound/pairing.test.ts makes the pairing again and holds src/sound/pairing-ahead.json to it, so the file
+// is never mended by hand. To write it: SOUND_PAIRING_WRITE=1 npx vitest run tests/sound/pairing.test.ts
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { catalogue, fusions, kitCards, levels, soundCues, weapons } from '../../../src/data/index';
@@ -20,7 +24,7 @@ import type { Pair, TriggerName } from '../../../src/sound/triggers';
 
 export const ROOT = join(__dirname, '..', '..', '..');
 export const COVERAGE_FILE = 'game-plan/sound/coverage.tsv';
-export const PAIRING_FILE = 'src/sound/pairing.json';
+export const AHEAD_FILE = 'src/sound/pairing-ahead.json';
 
 export interface Made {
   /** Cue id to its lines, in the data's cue order. */
@@ -500,8 +504,16 @@ export function makePairing(): Made {
   return { pairing, unresolved, loose };
 }
 
+const same = (a: readonly Pair[], b: readonly { trigger: string; key: string }[] | undefined): boolean =>
+  b !== undefined && a.length === b.length && a.every((pair, i) => pair.trigger === b[i]!.trigger && pair.key === b[i]!.key);
+
+/** The cues whose lines by this maker are not the lines of the data's view, with the maker's lines. */
+export function aheadOf(made: Made, view: Readonly<Record<string, readonly { trigger: string; key: string }[]>>): Record<string, Pair[]> {
+  return Object.fromEntries(Object.entries(made.pairing).filter(([id, pairs]) => !same(pairs, view[id])));
+}
+
 /** The file's text, as it is written and compared: one cue a line. */
-export function textOf(made: Made): string {
-  const lines = Object.entries(made.pairing).map(([id, pairs]) => `  ${JSON.stringify(id)}: ${JSON.stringify(pairs)}`);
-  return `{\n${lines.join(',\n')}\n}\n`;
+export function textOf(lines: Readonly<Record<string, readonly Pair[]>>): string {
+  const rows = Object.entries(lines).map(([id, pairs]) => `  ${JSON.stringify(id)}: ${JSON.stringify(pairs)}`);
+  return rows.length === 0 ? '{}\n' : `{\n${rows.join(',\n')}\n}\n`;
 }
