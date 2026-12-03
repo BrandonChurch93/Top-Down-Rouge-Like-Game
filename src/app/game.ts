@@ -21,8 +21,11 @@ import { hasLayout, layoutMoments, loadLayout, loadedLayout } from '../ui/layout
 import type { LayoutElement, LayoutFile } from '../ui/layouts';
 import { widthsOwed } from '../ui/own-words';
 import { committedKit, ScreenPainter, STAND_IN_FACE } from '../ui/paint';
+import { wellOf } from '../ui/kit-register';
+import type { Piece } from '../ui/kit-register';
 import { nameOf, words } from '../ui/words';
 import { referenceWindow } from '../ui/window-rule';
+import type { Rect } from '../ui/window-rule';
 import styles from '../data/ui/styles.json';
 import { parsePaint } from '../ui/compose';
 import { createCore, SETTINGS } from './core';
@@ -129,6 +132,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
   // a still taken after it shows the kit as it will stay. A picture that fails stays its stand-in, named in the list.
   const kit = committedKit();
   const cut = (part: string): boolean => kit.register.parts[part] !== undefined;
+  // A bar's fill lies in the well of its track's picture (SCHEMA.md l.544): read from the same register the painter draws by.
+  const well = (piece: Piece, rect: Rect): Rect => wellOf(kit.register, piece, rect);
   const painter = new ScreenPainter(kit);
   const root = new Container();
   root.addChild(scene.root, painter.root);
@@ -277,7 +282,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
     const key = JSON.stringify([screen, lay, pct, scrollAt, laid === file ? 0 : laid.elements]);
     if (key === composedKey) return;
     composedKey = key;
-    composed = compose(laid, lay, { overScene: core.state() !== null, words, nameOf, deviceScale: core.window().deviceScale, scroll: scrollAt, cut });
+    composed = compose(laid, lay, { overScene: core.state() !== null, words, nameOf, deviceScale: core.window().deviceScale, scroll: scrollAt, cut, well });
   }
 
   /** The list that scrolls under a point of the canvas, if one stands there. */

@@ -9,6 +9,11 @@ gives its LEVEL SELECT the iron face.
 Laid Dec 3, 2026, 8 AM MT (the lead's mail of 7:50 AM MT: "the two NOT LAID moments of Main, composed as not
 approved"): a lock tip and VIEW VICTORY beside each of the two banners, six moments. Until them the binder showed
 one of the two and not the other (three PICKS of an order in src/ui/binders/main_menu.ts `momentOf`).
+
+Laid Dec 3, 2026, 10:45 AM MT (the lead's ruling of 10:41 AM MT, a PICK, told by G at 10:42): `view_victory_not_approved`
+is the planning's `view_victory` in the planning's own state, nothing added. The planning's 12 files name the seal
+of VIEW VICTORY by a file of the kit (`references/kit/parts/redraw/seal.seal.png`), which the game cannot load; a
+file laid by lay.py names the kit's row (`seal`) instead. The planning's 12 stay byte for byte as they are.
 """
 
 
@@ -44,6 +49,11 @@ def more(mod):
                    'open. PICK (H6, "can view the last saved menu and settings read-only"; P2C-189 (d), "looking stays open"): a locked '
                    'door still tells why it is locked in a read-only tab.'}
           for door, end, twin in TIPS],
+        {'id': 'view_victory_not_approved',
+         'entry': 'Save B after the first lord clear, the reveal not yet seen (the planning\'s `view_victory`, its seal named by the kit\'s row)',
+         'state': {'view': 'victory'},
+         'note': 'NOT APPROVED. The planning\'s `view_victory` laid again in its own state: equal to it but for the icon of View '
+                 'victory, named by the kit\'s row `seal` and not by the path of the kit\'s file (and for the name of the moment).'},
         {'id': 'cannot_save_view_victory_not_approved',
          'entry': 'Save B after the first lord clear, the reveal not yet seen, then storage refuses a write (exact rules F6, H7)',
          'state': {'view': 'victory', 'banner': 'cannot_save'},

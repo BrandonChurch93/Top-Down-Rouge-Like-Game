@@ -35,7 +35,10 @@ if (packed.status !== 0) { process.stderr.write(packed.stderr); process.exit(1);
 const pack = JSON.parse(readFileSync(at(PACK_OUT, 'test', 'pack.json'), 'utf8'));
 
 const server = await createServer({
-  configFile: false, root: ROOT, logLevel: 'error',
+  // appType 'mpa': a path that is not there is answered 404, as a plain host of files answers it. Vite's default
+  // answers such a path with the root index.html, whose script (src/app/main.ts) this server cannot transform:
+  // `virtual:showcase-config` is made by the project's own config, which is not read here (configFile: false).
+  configFile: false, root: ROOT, logLevel: 'error', appType: 'mpa',
   server: { host: '127.0.0.1', port: 0, strictPort: false, hmr: false, watch: null },
   optimizeDeps: { entries: ['src/world/sheets/dev/index.html', 'src/world/sheets/dev/level.html'] },
   cacheDir: at('out/work/sheets/.vite'),

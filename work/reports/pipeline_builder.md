@@ -2,6 +2,36 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## DV24 (addendum 013's setting), written Dec 3, 2026, 11:38 AM MT
+
+The lead's order of 11:34 AM MT: the one setting of kit/addenda/013-the-rear-hoof-point.md, laid as addendum 012's nine were. Branch agent/data-views: DV23 7b122c42, the report commit 06afc04e, a merge of origin/main ba580d08 (T31's main 2b954df4 and the commits after it, addendum 013 among them; merged, never rebased) and one commit. src/data/MANIFEST.json MOVES: data set sha256 c7e1bc39ca014f476dac871fbabab4697d83b793d1dd14bedde271f1a4c7c0f6 (DV23: 4e0298f7).
+
+### What it holds
+
+- One new row of pipeline/addenda.where.tsv (013-the-rear-hoof-point.md, heading "## The setting"). No code of the pipeline changed: the reader of DV22 takes the row.
+- `rider_rear_hoof_back_L` in src/data/settings.json: kind number, raw "0.36 L", value 0.36, unitInValue L; read by settingNumber / ctx.data.number; SettingName gains the name. provenance/settings.json: kit/addenda/013-the-rear-hoof-point.md l.11, source 'addendum', the heading, the row of the where file. MANIFEST.json: the addendum is a source with its hash; counts.settings 1,240, counts.settingsFromAddenda 10, counts.addendaRead two files.
+- What moves: settings.json (one key added), provenance/settings.json (one key added), settings.ts (one name added), MANIFEST.json. No view moves; views.json, index.ts and every other made file equal DV23. No name is renamed, no entry changes shape or kind.
+- Tests: none new and none changed. tests/data/addenda-settings.test.ts and pipeline/tests/addenda.test.mjs read every addendum of the where file from its own lines, so they hold the new line as they hold the nine (MEASURED: both green with the new row).
+- The pair: the reader in src/sim/rider/index.ts is the rider and field agent's (told 11:38 AM MT with the name's place); the lead: "both land or neither". The data alone changes no step: `rider_body_radius_L` stands as it was.
+
+### MEASURED on this rev (the tree holds origin/main ba580d08)
+
+- npm run data: exit 0; 1,240 settings read (765 tables, 349 sentences, 116 the plan's words, 10 the addenda), 0 differ; OVERRIDES rows 4; pipeline tests 146 pass, 0 fail.
+- npm run data:check: equals a fresh build, 99 files. plan-values --check: passes. tsc: 0.
+- npx vitest run tests/data tests/sound tests/sim/boss tests/sim/enemies tests/tools tests/engine-math.test.ts tests/no-clock.test.ts: 239 files, 238 passed, 1 failed; 3,521 tests passed, 1 failed, 11 skipped, 11 todo. The one red is DV23's, not this rev's: tests/sim/enemies/elites/obsidian-scarab-guard.test.ts (OWED_CUES), cured by ELITES 12 b7f92c05, which is in t32 with DV23 and not yet on main.
+- With ELITES 12 b7f92c05 on a never-pushed local merge (tmp/dv24-elites12): npx vitest run tests/sim/enemies tests/data tests/sound: 105 files, 105 passed; 1,190 tests passed, 0 failed.
+- npm run build: dist/ 2,782 files; npm run hostcheck: PASS.
+
+### PICKS
+
+None new.
+
+### NOT DONE
+
+- A whole npm test on this rev: not run (UNKNOWN; the trial is the judge).
+- STATED by the sound, 11:23 AM MT (SOUND 12 4c7f6474): W076 is keyed `the_wild_hunt|volley` by the manager's ruling BUILD-30; it is one new row of the sound's pairing-ahead file. The view still gives the old key; a move of the view to it is not ordered and not in this rev.
+- The scene's flash (the lead, 11:02 AM MT): the data holds the name already, `flash_hit_pulse_s` (proseNumber, 0.05; game-plan/GAME-PLAN-settings.md l.96, "0.05 s local warm-white hit pulse"); told to the scene agent.
+
 ## DV23 (the rest of the one move), written Dec 3, 2026, 9:46 AM MT
 
 Branch agent/data-views: DV22 0012a75e (addendum 012's settings, the block below) and one merge commit that brings the four commits of this move (the elites' keys; the boss attacks' names and what a boss owns; the PICK's lines; views.landRuleAttacks), built on DV21 before the lead's order of 9:30 AM MT put the addendum first; merged, never rebased; src/data made again by `npm run data` in the merge. The tree holds origin/main 261d92f5. src/data/MANIFEST.json MOVES: data set sha256 `4e0298f7cd449b056588b7ffcc1483068614fe842e297ec532ad79cb6343d641` (DV22: `18904aaa...`). The second move within the hour, by the lead's yes of 9:42 AM MT ("the rest of the one move as DV23 on top of DV22, for t32"). The push time and the head are in the mail.
@@ -38,7 +68,7 @@ This rev CHANGES entries that were there: the keys of 30 cues of src/data/sound-
 - npx vitest run tests/data tests/sound tests/sim/boss tests/sim/enemies tests/tools tests/engine-math.test.ts tests/no-clock.test.ts: 233 files, 232 passed, 1 failed (the elites' test above and no other); 3,384 tests passed, 1 failed, 11 skipped, 11 todo.
 - npm run build: dist/ 2,708 files; npm run hostcheck: PASS; npm run seams: 4 passed, 0 failed.
 - Additive against DV22: sound-triggers.json (the keys of the 30 cues, counts.lines) and its provenance change; views.json and views.ts only gain; MANIFEST.json (hashes, three counts). MEASURED on the commits before the merge against DV21 (`git diff abb56015 -- 'src/data/*.ts'` removes no line); the merge adds DV22's nine settings and nothing else.
-- A whole npm test: started at 9:22 AM MT on the earlier tree of this move and stopped at 9:34 AM MT for the lead's order (32 files passed, the elites' one failed, by then); NOT run whole on this rev (UNKNOWN; the trial is the judge).
+- A whole npm test: started at 9:22 AM MT on the earlier tree of this move and stopped at 9:34 AM MT for the lead's order (32 files passed, the elites' one failed, by then); Run whole on this rev after the push (niced, 9:47:25 to about 10:08 AM MT), MEASURED: 575 files, 573 passed, 2 failed; 8,821 tests passed, 2 failed, 47 skipped, 14 todo; 1,273.69 s. The two reds: the elites' test above (cured by ELITES 12 b7f92c05; STATED by the elites, 10:05 AM MT: the pair's whole run 578 files passed, 8,880 tests passed) and tests/ui/carry.test.ts, "a whole carry into a folder aside", timed out at 120,000 ms after 411 s (the red the lead named for t30's partial clone; not the data's). No other test is coupled to the changed keys. STATED by the lead, 10:05 AM MT: DV23 7b122c42 is listed for t32 as a pair with ELITES 12 b7f92c05.
 
 ### PICKS
 
