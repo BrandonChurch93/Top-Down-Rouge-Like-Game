@@ -14,7 +14,7 @@ import { skylord, skylordOwn } from '../../../src/sim/boss/skylord';
 import type { Lane, SkylordSeams } from '../../../src/sim/boss/skylord';
 import { CLAPPER, warlord, warlordOwn } from '../../../src/sim/boss/warlord';
 import type { WarlordSeams } from '../../../src/sim/boss/warlord';
-import { NEAR, events, fightOf, rawOfClass, rideTo, roleFixture, standing, tick, ticks, until, untilPhase } from './role-helpers';
+import { NEAR, events, fightOf, rawOfClass, rideTo, roleFixture, sharedClock, standing, tick, ticks, until, untilPhase } from './role-helpers';
 import type { RoleFixture } from './role-helpers';
 
 type F = RoleFixture;
@@ -864,6 +864,24 @@ describe('the Warlord\'s own seams', () => {
     until(f, () => own(f).inter?.part === 'stand', 'the stand');
     expect(f.body.pos).toEqual(to);
     expect(f.fight.open).toBe(true);
+  });
+
+  it('ground that stays is lingering ground: its patches of one laying share one clock, a hit at most once in lingering_ground_every_s (ENEMIES-bosses.md l.158); ground a hit spends carries no such word', () => {
+    const laid = (once: boolean) => {
+      const f = make({
+        called: (_s, _c, _f, _b, marks) => ({ name: 'G', class: 'Graze', tellS: T.tell, lifeS: 4 * T.open, once, marks: marks.map((m) => ({ kind: 'circle', x: m.x, y: m.y, r: R })) }),
+      });
+      untilPhase(f, 'recovery', 'call');
+      return { f, marks: marksOf(f, 'G') };
+    };
+    const stays = laid(false);
+    expect(stays.marks.length).toBeGreaterThan(1);
+    // The rider's own reading: one hit a clock's length through the ground's life, whatever he touches.
+    const life = stays.marks[0]!.endAt - stays.marks[0]!.liveAt;
+    expect(sharedClock(stays.f, stays.marks)).toBe(Math.ceil(life / stays.f.ctx.ticks(stays.f.data.number('lingering_ground_every_s'))));
+    const spent = laid(true);
+    expect(spent.marks.length).toBeGreaterThan(1);
+    expect(spent.marks.every((h) => h.once && h.group === undefined && h.again === undefined)).toBe(true);
   });
 
   it('called: on the tick the guards step out the signature\'s ground is laid at the entry marks, a tell and then live for its time, beside the loop', () => {

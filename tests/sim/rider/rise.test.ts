@@ -84,7 +84,7 @@ function risen(f: Fixture): unknown {
   return state;
 }
 
-describe('the run\'s extra try (STORES.md l.184, l.620)', () => {
+describe('M12.17: the run\'s extra try (STORES.md l.184, l.620)', () => {
   it('it is in the run\'s state from the start, false when the Ride starts, with the Revive bought or not', () => {
     for (const start of [{}, BOUGHT]) {
       const f = makeFixture({ start, modules: { rider } });
@@ -105,7 +105,7 @@ describe('the run\'s extra try (STORES.md l.184, l.620)', () => {
   });
 });
 
-describe('the rise, one routine that takes its source (STORES.md l.184, l.621; exact-rules G2)', () => {
+describe('M12.17: the rise, one routine that takes its source (STORES.md l.184, l.621; exact-rules G2)', () => {
   it('each source gives the rise of exact-rules G2: revive_health of the maximum, shots and tells cleared and a pool kept, the push and the boss\'s rest asked once, revive_safety_s', () => {
     for (const source of SOURCES) {
       const { f, routes, pushes, rests, shot, tell, pool } = fallen();

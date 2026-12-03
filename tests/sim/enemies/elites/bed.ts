@@ -7,22 +7,32 @@
 // their tell, for the card's time), it hurts where the plan says (a live shape that covers the places named and
 // none of the places beside them), and it ends (the recovery, then the cooldown).
 import { expect } from 'vitest';
-import { catalogue, rosters } from '../../../../src/data/index';
+import { catalogue, rosters, SOUND_KEY_ANY, SOUND_KEY_JOIN, soundTriggers } from '../../../../src/data/index';
 import type { SettingName } from '../../../../src/data/index';
 import { addEnemy, makeFixture } from '../../../../src/sim/contract/index';
-import type { DamageClass, DataId, Enemy, Fixture, Hazard, Vec } from '../../../../src/sim/contract/index';
+import type { DamageClass, DataId, Enemy, Fixture, Hazard, SimEvent, Vec } from '../../../../src/sim/contract/index';
 import type { CardKeys, Gait, HandSays, Host } from '../../../../src/sim/enemies/frame';
 import { bagOf, cardsOfElite, eliteNumber, elites } from '../../../../src/sim/enemies/elites/index';
 import type { Card, EliteBag } from '../../../../src/sim/enemies/elites/index';
 import { shapeTouchesRider } from '../../../../src/sim/rider/geometry';
 import { rider as riderModule } from '../../../../src/sim/rider/index';
 
-export interface Link { by: number; targets: number[]; until: number; speedOnly: boolean }
+/** A link the hand asked of the host; `pushCap` is there only where the hand handed one in. */
+export interface Link { by: number; targets: number[]; until: number; speedOnly: boolean; pushCap?: number }
 
 export interface EliteBed extends Fixture {
   e: Enemy;
   cards: Card[];
-  host: Host;
+  /** The frame's host and the two calls of the land's shared count (the module adds them to the frame in ENEMIES BUDGET). */
+  host: Host & { place(e: Enemy): boolean; free(e: Enemy): void };
+  /** What the host answers to `place`: whether the land's count has a place free. */
+  room: boolean;
+  /** The body holds a place of the count. */
+  held: boolean;
+  /** The ticks a place was taken, given back and refused. */
+  places: { took: number[]; gave: number[]; refused: number[] };
+  /** The body leaves as the module has it leave: the hand's `leave`, and the module frees its place. */
+  leave(): void;
   links: Link[];
   /** Every unlink the hand asked of the host. */
   unlinks: { by: number; tick: number; targets?: number[] }[];
@@ -85,6 +95,25 @@ export function actHolds(bed: EliteBed): void {
   expect(Math.hypot(act!.dir.x, act!.dir.y)).toBeCloseTo(1);
 }
 
+/** True when a mark of the body that hurts lies in its tell or live (what a card leaves to the land holds no place). */
+export function canHurtNow(bed: EliteBed): boolean {
+  return bed.hazards().some((h) => h.phase !== 'spent' && h.own['harm'] === true && (h.own['stays'] !== true || h.phase === 'tell'));
+}
+
+/**
+ * The land's shared count (ENEMIES-behaviours.md l.38: "from first tell through last possible damage or active
+ * spawn cue, including linked attacks"), asked on every tick of every bed: while a mark of the body that hurts
+ * lies in its tell or live, the body holds its place; and it holds none with no card under way, no such mark
+ * and none waiting to be laid.
+ */
+export function placeHolds(bed: EliteBed): void {
+  const tick = bed.state.clock.tick;
+  const bag = bed.bag();
+  if (canHurtNow(bed)) expect(bed.held, `a mark that hurts lies and the place is held (tick ${tick})`).toBe(true);
+  if (bed.held) expect(bag.card >= 0 || canHurtNow(bed) || bag.later.length > 0, `a place is held for something (tick ${tick})`).toBe(true);
+  expect(bag.place, 'the hand\'s own note of its place is the host\'s').toBe(bed.held);
+}
+
 /** The id and the land of a body by its shown name. */
 export function idByName(name: string): { id: DataId; land: string } {
   for (const group of Object.values(catalogue)) {
@@ -100,9 +129,14 @@ export function idByName(name: string): { id: DataId; land: string } {
  * tick, src/sim/rider/index.ts takeHits), so that a `once` hazard is spent by the hit it lands and his safety
  * time turns away the next. Without it the rider is a place alone and nothing is ever taken.
  */
-export function makeEliteBed(elite: string, takes = false): EliteBed {
+/**
+ * `veteran`: the bed's level is the first on which the elites wear their veteran trim (ENEMIES-elites.md l.24),
+ * by the data's own name of it, and `cards` are the veteran's.
+ */
+export function makeEliteBed(elite: string, takes = false, veteran = false): EliteBed {
   const f = takes ? makeFixture({ modules: { rider: riderModule } }) : makeFixture();
   const { state, ctx, data } = f;
+  if (veteran) state.meta.level = { ...state.meta.level, level: data.number('elite_veteran_from_level') };
   const links: Link[] = [];
   const children: Enemy[] = [];
   const body = (id: DataId, form: Enemy['form'], x: number, y: number, radius: number): Enemy => addEnemy(state, {
@@ -120,9 +154,31 @@ export function makeEliteBed(elite: string, takes = false): EliteBed {
   const e = body(found.id, 'namedElite', 0, 0, radius);
   const bed: EliteBed = {
     ...f, e, links, unlinks: [], gaits: [], children, says: null, may: true, wall: null, hits: [],
-    cards: cardsOfElite((s) => ctx.ticks(s), data.stepHz, elite),
+    room: true, held: false, places: { took: [], gave: [], refused: [] },
+    leave: () => {
+      elites.leave(state, ctx, e);
+      bed.held = false;
+    },
+    cards: cardsOfElite((s) => ctx.ticks(s), data.stepHz, elite, veteran),
     host: {
       mayStart: () => bed.may,
+      // The land's shared count, as the module's owner worded the seam (Dec 3, 2026, 5:42 AM MT): `place` is
+      // true while the body holds one and changes nothing; `free` twice does nothing.
+      place: () => {
+        if (bed.held) return true;
+        if (!bed.room) {
+          bed.places.refused.push(state.clock.tick);
+          return false;
+        }
+        bed.held = true;
+        bed.places.took.push(state.clock.tick);
+        return true;
+      },
+      free: () => {
+        if (!bed.held) return;
+        bed.held = false;
+        bed.places.gave.push(state.clock.tick);
+      },
       // No card of the sixteen moves at a gait (a rush is a fixed travel over the strike's time, ENEMIES-elites.md
       // l.177): the one that asks is the band between cards. The module's rule without what slows a body: the
       // gait's share of the knight's riding speed (BALANCE.md, the speed classes), a tick of it.
@@ -141,8 +197,8 @@ export function makeEliteBed(elite: string, takes = false): EliteBed {
       hurt: () => { throw new Error('An elite card asked the host to hurt a body'); },
       perish: () => { throw new Error('An elite card asked the host for its own death'); },
       escape: () => { throw new Error('An elite card asked the host to leave'); },
-      link: (by, targets, until, speedOnly) => {
-        links.push({ by: by.id, targets: targets.map((t) => t.id), until, speedOnly });
+      link: (by, targets, until, speedOnly, pushCap) => {
+        links.push({ by: by.id, targets: targets.map((t) => t.id), until, speedOnly, ...(pushCap === undefined ? {} : { pushCap }) });
         // The module's own record of a link (src/sim/enemies/hand.ts `linked` reads it).
         for (const t of targets) t.ai['rallyUntil'] = until;
       },
@@ -192,6 +248,7 @@ export function makeEliteBed(elite: string, takes = false): EliteBed {
           bed.says = null;
         } else bed.says = elites.think(state, ctx, e, bed.host);
         actHolds(bed);
+        placeHolds(bed);
         if (takes) {
           riderModule.takeHits(state, ctx);
           for (const ev of ctx.takeEvents()) if (ev.type === 'riderHit') bed.hits.push({ tick: state.clock.tick, class: ev.class, attack: ev.attack });
@@ -209,7 +266,7 @@ export function makeEliteBed(elite: string, takes = false): EliteBed {
 /** What a run of one card showed. */
 export interface Seen {
   /** Every hazard the card laid: the tick it was laid (`at`) and its two ticks as the list last showed them. */
-  laid: { id: number; form: string; cls: DamageClass; harm: boolean; group: number; at: number; liveAt: number; endAt: number }[];
+  laid: { id: number; form: string; attack: string; cls: DamageClass; harm: boolean; group: number; at: number; liveAt: number; endAt: number }[];
   /** The ticks the body stood in each of the module's stages. */
   stages: Record<string, number>;
   /** The tick the card's recovery ended. */
@@ -239,6 +296,31 @@ export interface Proof {
   after?(bed: EliteBed, seen: Seen, n: (key: string) => number): void;
 }
 
+export type Beat = Extract<SimEvent, { type: 'attackBeat' }>;
+export type Moment = Extract<SimEvent, { type: 'enemyBeat' }>;
+
+/** The beats of attacks the bed's elite has sent so far (CONTRACT 3, V1), in order. */
+export function beatsOf(bed: EliteBed): Beat[] {
+  return bed.ctx.events.filter((x): x is Beat => x.type === 'attackBeat' && x.id === bed.e.id);
+}
+
+/** The moments that are no attack the bed's elite has sent so far (CONTRACT 3, V2), in order. */
+export function momentsOf(bed: EliteBed): Moment[] {
+  return bed.ctx.events.filter((x): x is Moment => x.type === 'enemyBeat' && x.id === bed.e.id);
+}
+
+/** True when a cue of the sound's data is fired by the event with the key made of these parts (src/data/sound-triggers.json). */
+export function cued(trigger: 'attackBeat' | 'enemyBeat', parts: string[]): boolean {
+  const lines = Object.values(soundTriggers.cues as Record<string, { trigger: string; key: string }[]>).flat().filter((l) => l.trigger === trigger);
+  return lines.some((l) => {
+    const want = l.key.split(SOUND_KEY_JOIN);
+    return want.length === parts.length && want.every((w, i) => w === SOUND_KEY_ANY || w === parts[i]);
+  });
+}
+
+/** The cards the sound's data holds no cue for under their own name (see `prove`). */
+const OWED_CUES: readonly string[] = ['Obsidian Lance-Charge'];
+
 /** A tick no cooldown of a test reaches. */
 export const NEVER = Number.MAX_SAFE_INTEGER;
 
@@ -266,7 +348,7 @@ export function runOut(bed: EliteBed, at: number, each?: () => void): Seen {
         known.endAt = h.endAt;
         continue;
       }
-      seen.laid.push({ id: h.id, form: String(h.own['form']), cls: h.class, harm: h.own['harm'] === true, group: Number(h.own['g']), at: bed.state.clock.tick, liveAt: h.liveAt, endAt: h.endAt });
+      seen.laid.push({ id: h.id, form: String(h.own['form']), attack: h.attack, cls: h.class, harm: h.own['harm'] === true, group: Number(h.own['g']), at: bed.state.clock.tick, liveAt: h.liveAt, endAt: h.endAt });
     }
   };
   note();
@@ -321,6 +403,11 @@ export function prove(p: Proof): { bed: EliteBed; seen: Seen } {
   expect(bed.e.act).toEqual({ state: 'tell', since: began, until: began + ctx.ticks(n(tellKey)), card: p.heading, dir: { x: bed.keys().fx, y: bed.keys().fy } });
   expect(bed.keys().hz).toBe(first[0]!.id);
   expect(Math.hypot(bed.keys().fx, bed.keys().fy)).toBeCloseTo(1);
+  // The land's shared count (ENEMIES-behaviours.md l.38): its place is taken on the tell's first tick.
+  expect(bed.places.took, 'a place is taken on the tell\'s first tick').toEqual([began]);
+  expect(bed.held).toBe(true);
+  // The last tick a mark of the card that hurts lay in its tell or live.
+  let lastHarm = canHurtNow(bed) ? began : -1;
 
   // It hurts where it says, and nowhere before the tell is over.
   const hits = p.hits?.(n) ?? [];
@@ -331,6 +418,7 @@ export function prove(p: Proof): { bed: EliteBed; seen: Seen } {
   let neutralLive = false;
   const seen = runOut(bed, at, () => {
     const tick = state.clock.tick;
+    if (canHurtNow(bed)) lastHarm = tick;
     const live = bed.hazards().filter((h) => h.phase === 'live');
     if (live.length > 0 && tick < began + ctx.ticks(n(tellKey))) early = true;
     if (live.some((h) => h.own['harm'] !== true)) neutralLive = true;
@@ -342,6 +430,52 @@ export function prove(p: Proof): { bed: EliteBed; seen: Seen } {
   expect(hit, 'the places the card hurts').toEqual(hits.map(() => true));
   expect(missed, 'the places beside it').toEqual(misses.map(() => false));
   if (hits.length === 0) expect(seen.laid.every((l) => !l.harm), 'a card of no damage lays neutral marks only').toBe(true);
+
+  // One place for the whole card, linked acts and a chained card with it, given back once: on the first tick
+  // after the last on which a mark of it that hurts lay in its tell or live ("through last possible damage");
+  // a card of no damage, on the strike's first tick ("Non-damaging buffs count while announced", "active
+  // spawn cue").
+  expect(bed.places.took, 'one place for the whole card').toEqual([began]);
+  expect(bed.places.gave, 'the place is given back at the last possible damage').toEqual([lastHarm >= 0 ? lastHarm + 1 : began + card.acts[0]!.tell]);
+  expect(bed.places.refused).toEqual([]);
+  expect(bed.held).toBe(false);
+
+  // It sends its beats (CONTRACT 3, V1): a tell for every mark of the first tick, with the mark's class (none
+  // for a neutral mark) and the tick it goes live; a strike for every mark that hurts, on the tick it goes
+  // live, and one with no hazard for a card that hurts nothing; one recovery. The sound's data holds a cue
+  // for the card's tell and one for its strike, keyed by the body, the card's name and the beat.
+  const beats = beatsOf(bed).filter((b) => b.attack === card.name);
+  const tells = beats.filter((b) => b.beat === 'tell' && b.tick === began);
+  expect(tells.map((b) => b.hazard).sort(), 'a tell a mark').toEqual(first.map((h) => h.id).sort());
+  for (const b of tells) {
+    const l = seen.laid.find((x) => x.id === b.hazard)!;
+    expect(b.body).toBe(bed.e.body);
+    expect(b.class).toBe(l.harm ? l.cls : 'none');
+    expect(b.liveAt).toBe(first.find((h) => h.id === b.hazard)!.liveAt === began + ctx.ticks(n(tellKey)) ? began + ctx.ticks(n(tellKey)) : b.liveAt);
+    expect(b.liveAt).toBeGreaterThan(began);
+  }
+  const strikes = beats.filter((b) => b.beat === 'strike');
+  // The card's own marks: a chained card's are under its own name, and a pool left on the ground is no strike
+  // of the card (the sound's data holds no cue for it).
+  const harmful = seen.laid.filter((l) => l.harm && l.attack === card.name && l.form !== 'pool');
+  expect(strikes.filter((b) => b.hazard >= 0).map((b) => b.hazard).sort(), 'a strike a mark that hurts').toEqual(harmful.map((l) => l.id).sort());
+  for (const b of strikes.filter((x) => x.hazard >= 0)) {
+    const l = harmful.find((x) => x.id === b.hazard)!;
+    expect(b.tick, 'on the tick it goes live').toBe(l.liveAt);
+    expect(b.class).toBe(l.cls);
+  }
+  expect(strikes.filter((b) => b.hazard < 0).length, 'a card that hurts nothing strikes once, with no hazard').toBe(card.acts[0]!.marks.some((m) => m.cls !== null) ? 0 : 1);
+  expect(strikes.length).toBeGreaterThan(0);
+  // One recovery for the run: a card that turns into its chained card recovers under that card's name.
+  const recoveries = (card.chain ? beatsOf(bed) : beats).filter((b) => b.beat === 'recovery');
+  expect(recoveries.map((b) => b.hazard)).toEqual([-1]);
+  if (card.acts.length === 1 && !card.chain) expect(seen.end - recoveries[0]!.tick).toBe(card.from === 'start' ? card.recovery - card.acts[0]!.strike : card.recovery);
+  // OWED by the sound's data, not by the hand (found Dec 3, 2026, 5:33 AM MT; the data's owner measured it and
+  // passed it to the sound's owner at 5:52 AM MT): the cues L032 and L033 are keyed `Lance-Charge` where the
+  // card's name is `Obsidian Lance-Charge` (ENEMIES-elites.md l.238), so no cue answers this card's beats yet.
+  // The list says so and is asked to be true: the day the key is mended this goes red and the name comes off.
+  const owed = OWED_CUES.includes(card.name);
+  for (const beat of ['tell', 'strike']) expect(cued('attackBeat', [bed.e.body, card.name, beat]), `a cue for ${card.name}, ${beat}`).toBe(!owed);
 
   // It ends: the body is the module's again and the card waits its cooldown from the recovery's end (a card
   // whose effect stays: from that effect's end, which its own test measures).

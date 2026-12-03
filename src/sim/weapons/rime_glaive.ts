@@ -10,7 +10,7 @@ import { stepSeconds } from '../contract/index';
 import type { Json, Vec } from '../contract/index';
 import {
   addChill, aimable, animScale, beat, byNearThenOld, cycle, foes, hit, inCapsule, nameOf, nearestFirst, num, ownList,
-  ownNumber, periodS, row, rowFlag, show, strikeProps,
+  ownNumber, periodS, row, rowFlag, shotStop, show, strikeProps,
 } from './frame';
 import type { Fire, WeaponDef } from './frame';
 import { sized } from './shapes';
@@ -78,11 +78,14 @@ function tick(f: Fire): void {
   const flying = glaives.map((g) => g.shot);
   const quiver = ownList<[number, number]>(f.own, 'quiver').filter((q) => flying.includes(q[0]));
   const live: Glaive[] = [];
+  /** The glaives a barrier that stops shots ended on this tick. */
+  const ended: Glaive[] = [];
   for (const g of glaives) {
     let go = g.step;
     let home = false;
+    let stopped = false;
     // A tick's flight is one stretch, or two when the glaive turns back inside it.
-    while (go > 0 && !home) {
+    while (go > 0 && !home && !stopped) {
       const from: Vec = { x: g.x, y: g.y };
       let leg: number;
       if (!g.back) {
@@ -101,6 +104,21 @@ function tick(f: Fire): void {
       g.x += g.dx * leg;
       g.y += g.dy * leg;
       go -= leg;
+      // PICK (game-plan/ENEMIES-behaviours.md l.564, "Straight floor-level projectiles from either side,
+      // including the rider's arrows, terminate at the near edge ..., no bounce or penetration", names the
+      // arrows and no glaive; game-plan/SOUND.md l.295, the glaive is "flung flat from the hand"): the glaive
+      // is such a shot on both its legs, each stretch of which is straight. A barrier that stops shots
+      // (src/sim/contract/types.ts, Barrier.stopsShots; frame.ts, shotStop) ends it at the barrier's near
+      // edge: what stood in the stretch before the edge is hit, nothing past it, and the glaive is gone
+      // there; it does not turn back at the edge (that would be a bounce) and is not caught. To undo: on the
+      // out leg set `g.left` to nothing here in place of `stopped`, and the glaive turns back at the edge.
+      const stop = leg > 0 ? shotStop(f, from.x, from.y, g.x, g.y, g.radius) : null;
+      if (stop) {
+        g.x = stop.x;
+        g.y = stop.y;
+        stopped = true;
+        home = false;
+      }
       const reaches = (b: { pos: Vec; hurtRadius: number }) => inCapsule(b, from.x, from.y, g.x, g.y, g.radius);
       // A prop in the glaive's path breaks (frame.ts, strikeProps).
       strikeProps(f, reaches);
@@ -117,7 +135,7 @@ function tick(f: Fire): void {
         // Chill, one stack a hit (l.528): the frame's addChill lays one stack when no count is given.
         if (g.chill) addChill(f, e);
       }
-      if (!g.back && g.left <= 0) {
+      if (!stopped && !g.back && g.left <= 0) {
         // The turn: the back leg has its own list (l.527, "once per leg").
         g.back = true;
         g.taken = [];
@@ -126,11 +144,15 @@ function tick(f: Fire): void {
     // The beat `catch` (src/sim/contract/events.ts, WEAPON_BEATS; game-plan/BALANCE-weapons.md l.527): the
     // glaive is back in the knight's hand. Until then it is a shot in flight for the scene (W1).
     if (home) beat(f, 'catch', at);
+    else if (stopped) ended.push(g);
     else {
       show(f, `glaive${g.n}`, { kind: 'circle', x: g.x, y: g.y, r: g.radius }, { from: g.born, until: f.now, flight: true });
       live.push(g);
     }
   }
+  // The beat `end` (src/sim/contract/events.ts, WEAPON_BEATS): a glaive a barrier ended, where it ended; `last`
+  // is true on the one after which no glaive of this weapon flies (contract 3, V8).
+  ended.forEach((g, i) => beat(f, 'end', g, live.length === 0 && i === ended.length - 1));
   f.own['glaives'] = live;
   f.own['quiver'] = quiver;
 }

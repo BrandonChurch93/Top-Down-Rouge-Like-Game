@@ -6,6 +6,214 @@ tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a
 
 ## Revs (newest on top)
 
+### SCREEN ROAD 4 (Dec 3, 2026, 7:40 AM MT): the build's six banner moments and two turns bound; main 7fcf9876 (T29 LANDED) held
+
+- Holds: main 7fcf9876; G's carry 0505a22e (the second source `pipeline/compose/layouts`, each file
+  `notApproved: true` in its ledger) and G's 8d0e77af (tests/app/trouble.test.ts, the app's checks of the four
+  banner views); my 3dac8a21 (two more composed moments, 24 files) and 133d83c9 (the binders).
+- Title (`src/ui/binders/title.ts`): `momentOf` answers six moments, a fresh and a returning profile with no
+  trouble, under the storage banner and under the other tab's: `first_ride`, `first_ride_cannot_save`,
+  `first_ride_other_tab_not_approved`, `returning_main`, `returning_cannot_save_not_approved`,
+  `returning_other_tab_not_approved`. RIDE under the other tab's banner takes no press (exact rules H6; the
+  composed file lays it disabled); MAIN MENU opens Main under either banner.
+- Main (`src/ui/binders/main_menu.ts`): `momentOf` answers nine: the six of the planning and
+  `cannot_save_saved_not_approved`, `cannot_save_not_approved`, `other_tab_not_approved`.
+- The turn (`src/ui/binders/g2/turn.ts`, `STANDS`, `standTurned`): where a view's `turn` is not 0 the Stable
+  and the Outfitter show the build's composed stand-in for the figure's picture, read from the sibling moment
+  `stall_turned_not_approved` / `look_turned_not_approved` (the app hands `ctx.sibling`); with no sibling the
+  file stays. Stable: the stand-in takes the mount picture's own box in every file. Outfitter: in every file
+  whose plinth is the stand-in's own.
+- PICKS (3), all in `main_menu.ts` `momentOf`, exact rules H6 and H7 name no order of a banner and what else
+  Main shows: the other tab's banner wins over VIEW VICTORY and a lock tip (its moment alone dims what starts a
+  ride); VIEW VICTORY wins over the storage banner (no other control reaches the presentation owed); the
+  storage banner wins over a lock tip.
+- MEASURED on 8d0e77af: plan-values --check exit 0; tsc clean; vitest tests/ui tests/app tests/tools tests/packs
+  tests/engine-math.test.ts tests/no-clock.test.ts: 115 files passed, 0 failed; 1,565 passed, 0 failed,
+  2 skipped; node --test pipeline/tests 130 pass, 0 fail; the path-check diff against origin/main prints
+  nothing; src/data/MANIFEST.json not moved. MEASURED on 5607e5b8 (8d0e77af less one test file): build exit 0;
+  page-check `bound only=` title, main_menu, stable, outfitter: each exit 0, 32 PASS, 0 FAIL.
+- NOT RUN: the whole `npm test` (the trial is the judge).
+- NOT DONE: a lock tip or VIEW VICTORY beside a banner is not composed, so a locked door pressed under a
+  banner changes `tip` and shows nothing; the Outfitter's 6 ipad and sideways files of `focus_tab_grid` (a
+  moment no view asks for) keep the picture when turned; the Resume card on Main still shows the file's ride
+  (G's ask of 7:27, next); the Store's build moment (the lead's (3)).
+- NOT APPROVED: every file under `pipeline/compose/layouts/` and every moment whose name ends
+  `_not_approved`. Brandon has seen none of them.
+
+### The gate over the other 35 modules (Dec 3, 2026, background run, counts only)
+
+- MEASURED: 35 modules run through `lay.py --prove` with the real art, one at a time. 32 exit 0.
+  `boss_warning` exit 1: its 12 `warning_giant_*` files differ in the `ref` line alone, rooted at a third
+  planning root; that root is in ROOTS since 3dac8a21 and the module is NOT rerun yet. `land_rules` exit 2 and
+  `land_view` exit 1: logs NOT read yet. The totals of files are NOT summed yet.
+
+### COMPOSER 4 (Dec 3, 2026, 7:05 AM MT): the composer on the planning's real art; 14 screens through the gate; the stand-in gone; the Outfitter's turn laid for O76, NOT APPROVED
+
+- Holds main 5e88c7a7 (the planning's `research/round7/compose/art/`, read only; a sparse pattern for that one
+  folder, 36 files; git fetches each source picture by its path as the library asks for it).
+- `pipeline/compose/lay.py`: the art library is the planning's `art/artlib.py`. Its `REPO` names the planning
+  machine's root; where that holds no `.git`, lay.py points it at this repo, so each piece is cut from the git
+  objects at the revision the index names. `dk/art.py`'s `path` is restated line for line with one change: the
+  cache file is written to `--cache`, outside the repo (default `/tmp/dk-compose-cache/real`); the layout names
+  it `art/cache/<id>.webp` as on main. Needs numpy and scipy beside Pillow.
+- (a) THE CACHE, MEASURED by sha256 against `art/CACHE-SHA256.txt` (807 listed): 328 pictures built by the 14
+  runs; 328 equal, 0 differ, 0 not listed. The other 479 listed are of screens not run.
+- (b) THE COMPOSED FILES, MEASURED with `lay.py <screen> --prove` against origin/main 5e88c7a7, three Text
+  sizes, four shapes: 1,657 of the planning's files rebuilt; 1,489 byte-equal, 168 equal but for the root of a
+  path, 0 differ, 0 not on main. By screen (equal + rooted): title 84 + 0; main_menu 207 + 12; loadout 21 + 36;
+  stable 84 + 24; outfitter 75 + 24; store 182 + 0; codex_armoury 66 + 0; codex_bestiary 108 + 0; settings
+  302 + 0; packs 84 + 0; pack_page 168 + 0; save_notices 60 + 24; import_save 48 + 24; delete_save 0 + 24.
+  The rooted: main_menu the seal's `icon` of `view_victory_*`; every other the `ref` line (read line by line
+  for delete_save, save_notices, import_save here; loadout and stable at COMPOSER 2 and 3).
+- The stand-in went: `pipeline/compose/standin/` is removed and lay.py has no `--standin`. Its four screens
+  (title, main_menu, loadout, stable) rebuild with the real library to the same counts. The real index confirms
+  what was fitted: the knight 792 by 543; the Tourney Champion 1515 by 1038. The Wingless Drake's source is
+  1448 by 1086 with its lowest painted point at 918 (STATED by `art_index.json`); the stand-in's 1280 by 960
+  with 811 was a fit of the same share, not the source's size.
+- The build's own 60 files of COMPOSER 1 to 3 (title 24, main_menu 24, stable 12) laid again with the real
+  library: `git status` shows none changed; lint PASS for each.
+- New: `pipeline/compose/moments/outfitter.py` and `layouts/outfitter/look_turned_not_approved_*` (12), for O76.
+  The library's own `on_plinth(owed='TURNED')` is given to the preview's figure (the form the Store's
+  `preview_turned` lays, store.py `look_show`). MEASURED: each file differs from the planning's `owned_equip`
+  of its shape in the screen's name, the `ref` line and the figure (the placeholder and its word for the
+  picture; the 12 compared element by element); lint PASS; drawn on a copy in /tmp at three Text sizes, four
+  shapes: tool exit 0, 0 MISS lines; two pictures looked at (computer 100%, upright phone 150%).
+- TRIED, not taken: the same `owed='TURNED'` for the Stable. The planning's `screens/stable.py` reads the
+  picture's box of what `w.turning` returns, and stops on the iPad and the upright phone with no picture
+  (`'NoneType' object has no attribute 'w'`, 6 of 12). The Stable's turn stays as COMPOSER 3 laid it.
+- MEASURED after the runs: `git status --short` shows nothing of `research/`; no `art/cache` and no
+  `__pycache__` stands under `research/`; `git diff --name-only origin/main -- research/ references/
+  game-plan/ prompts/ PLAN.md` prints nothing.
+- NOT DONE: no binder reads a build's composed file (no screen's code is changed until the rev is listed). The
+  Store has no build moment laid. The other 35 screen modules of the planning were not run through the gate.
+
+### COMPOSER 3 (Dec 3, 2026, 6:42 AM MT): the Stable through the gate; the Stable's turn laid for O76, NOT APPROVED
+
+- The gate, MEASURED with `lay.py stable --prove` against origin/main b636686e: 84 equal, 24 equal but for the
+  root of a path (the `ref` line), 0 differ, of 108. Loadout 21 + 36, title 84, main_menu 207 + 12 run again
+  with the same index: 0 differ.
+- Fitted: the Wingless Drake's foot share, 811 of 960, from its three figure boxes of main (`widest_mount`, the
+  computer); 405 and 406 of 480 do not give them, so the stand-in states 1280 by 960 (its 640 cache is 640 by
+  480, the size loadout's head crops ask). UNKNOWN: its source's own size. The two stage paintings are longer
+  than 640 px (main names their 1280 cache); their shape is read by no layout (three shapes tried, 108 equal).
+- New: `pipeline/compose/moments/stable.py` and `pipeline/compose/layouts/stable/stall_turned_not_approved_*`
+  (12). The planning's module has no state of a turn; `build(mod, S, m)` wraps the library's `w.turning` for the
+  one build and puts the library's placeholder `TURNED` (the Store's `preview_turned`) in the mount's own box.
+  MEASURED: each file differs from the planning's `stall_save_a` of its shape in the screen's name, the `ref`
+  line and that one element (two shapes read line by line); lint PASS; drawn on a copy in /tmp at three Text
+  sizes, four shapes: tool exit 0, 0 MISS lines; two pictures looked at.
+- PICK (O76; no plan line names the turned stall): the placeholder stands in the mount's own box, not in the
+  library's default figure box at the stall's foot, so nothing else of the stall moves when the mount turns.
+- NOT DONE: no binder reads the new file (the lead's rule: no screen's code is changed until the rev is
+  listed); the Outfitter (99 differ) and the Store (146 differ) are not through the gate.
+
+### COMPOSER 2 (Dec 3, 2026, 6:30 AM MT): everything of COMPOSER 1 moved out of research/ into pipeline/compose/; loadout through the gate
+
+- The manager's BUILD-27 and the lead's mail of 6:11 AM MT: nothing is laid, changed, moved or removed under
+  `research/`. Done in 03b344b1: `research/` stands as on main. MEASURED on this rev:
+  `git diff --name-only origin/main -- research/ references/ game-plan/ prompts/ PLAN.md` prints nothing.
+  COMPOSER 1 (0e4e2545, 81dbf682) is superseded: its paths under `research/` are gone.
+- The folder (one line for the manager): the build's own composed files stand in
+  `pipeline/compose/layouts/<screen>/`, each with `not_approved` in its name. No planning file is mended yet.
+- `pipeline/compose/lay.py`: runs the planning's composer where it stands and writes nothing there (no
+  bytecode, no picture cache, no layout; MEASURED: `git status` shows only `pipeline/compose/` after every
+  run). The build's moments are `pipeline/compose/moments/main_menu.py` and `title.py` (`more(mod)`), laid over
+  the planning's modules by import: `screens/main_menu.py` and `screens/title.py` are byte-equal to main.
+- `pipeline/compose/standin/` (artlib.py, standin_index.json, README.md): the stand-in for the composer's `art/`.
+  The scripts of COMPOSER 1 (prove.sh, render_new.sh) are `lay.py --prove` and `lay.py --tool --render` now.
+- The gate, MEASURED with `lay.py <screen> --prove` on main b636686e's composer: title 84 equal; main_menu 207
+  equal and 12 equal but for the root of a path (the seal's `icon`, as the lead took it at 6:11); loadout 21
+  equal and 36 equal but for the root of a path (the `ref` line: `screens/loadout.py` names the reference from
+  `/home/user/workspace/r6_drafts/`, main's file from the repo root); 0 differ on the three.
+- Fitted for loadout: the knight's source 792 by 543; nine mounts, each the one whole-pixel size (searched 40 to
+  640 each way) that gives its 11 distinct head crops of main. Title and main_menu proven again with them.
+- The 48 files of `layouts/main_menu/` and `layouts/title/`: laid again by `lay.py` on the composer where it
+  stands; MEASURED byte-equal, each, to the 48 of COMPOSER 1 (81dbf682); lint PASS. One moment drawn after the
+  move on a copy of the composer in /tmp (`--tool --render`): 12 pictures, tool exit 0, 0 MISS lines.
+- Not through the gate, nothing laid: stable (57 equal, 24 but for a root, 3 differ, `mutation_preview` not
+  built: an id the index lacks), outfitter (99 differ), store (36 equal, 146 differ). Loadout has no moment
+  owed that I know of; the turn on the Outfitter and the Stable (O76) waits for their gate.
+- The word: the planning's composed file is "the planning's one"; where a section below says "approved" of a
+  planning file, read that.
+
+### COMPOSER 1 on 0e4e2545 (Dec 3, 2026, 6:01 AM MT): the stand-in for art/ proven on two screens; four moments laid for O88, NOT APPROVED
+
+- The gate the lead set (5:40 AM MT: a stand-in index for a screen only if every composed file of it rebuilds
+  byte-equal to main). MEASURED, the tool as on main, `--no-render`, `cmp` against origin/main 5228ca74:
+  - title: 84 of 84 (28 files at each of 100%, 125%, 150%).
+  - main_menu: 207 of 219 with `parts/parts.json` as committed; 219 of 219 with one row changed. The 12 that
+    differ are the `view_victory_*` files, one line each, the seal's `icon` path: main's files say
+    `references/kit/parts/redraw/seal.seal.png`, main's `parts.json` row `seal` says the same path under
+    `/home/user/workspace/tdr_r6/`, and `screens/_title_parts.py` `kit_file` writes the row as it stands. With
+    the row written from the repo root the 12 are byte-equal too. UNKNOWN: the form the row had when the 12
+    were composed. No new file draws the seal. So by the letter the gate is met on title and NOT on
+    main_menu as committed: the lead's call (question 1 of the mail).
+- The stand-in (`research/round7/compose/art_standin_not_approved/`: artlib.py, standin_index.json, README.md,
+  prove.sh, render_new.sh): it knows no picture. For each id it holds the width to the height, FITTED from
+  main's composed files: the knight in [1.45845, 1.45885] and Tourney Champion in [1.459225, 1.4598] (291
+  builds of main_menu and title, 0 bad at the two ends and the middle, run again at 6:00 AM MT); the five
+  LA1 foes of the Title's starting ride from 9,280 `foe N` boxes of 1,160 composed files of main (each
+  interval not empty; every cache path of them on main is the 640 px one).
+- New composed files, 48, each with `not_approved` in its name, none over a file of main:
+  - `layouts/main_menu/cannot_save_not_approved_*` (12): O88, the storage banner over the early menu.
+  - `layouts/main_menu/cannot_save_saved_not_approved_*` (12): the same over Main with a ride saved.
+  - `layouts/title/returning_other_tab_not_approved_*` (12): O88, the other tab's notice on a returning Title.
+  - `layouts/title/returning_cannot_save_not_approved_*` (12): the storage banner on a returning Title.
+  Laid by four entries added to `moments()` of `research/round7/compose/screens/main_menu.py` and `title.py`
+  (a view or an action and rule BN's banner: states the modules already lay; no other line of them moved).
+- MEASURED for the 48: the tool's lint PASS; `make.py` with render at the three sizes on the four shapes says
+  PASS with 0 MISS lines for each of the four moments (12 runs); each file is the same at the two ends and
+  the middle of the knight's interval (48 builds, 0 move); the render run's files equal the `--no-render`
+  ones (16 compared at 150%, 0 differ); no path of this machine in them. I looked at six of the 48 pictures
+  (both phones, the computer; 100% and 150%): the banner at the top, nothing over anything.
+- NOT DONE: the pictures are not in the repo. The stand-in draws no rider, so a picture of it is not the
+  screen Brandon would see; a render with the real `art/` is owed before he is asked. The other tab's
+  notice on a Title that holds a Resume card, and on a fresh Title: the Title's module has no read-only
+  state (H6 shuts starting and resuming there), so each is a change of the module, not a moment: not laid.
+- No screen's code is changed to fit them (the lead's bound 2): `momentOf` of Main and of the Title still
+  falls to the plain moment under these banners, and no file of them is in CARRY.json.
+- A thing of this clone only: with `layouts/` checked out in part, `tests/ui/carry.test.ts` fails (it
+  compares where the folder is there). The 48 are in the commit and not in my worktree.
+- Still held: the 6 faults (O76 1, O79 5); to compose: O76 3 turns, O83 2, O86 Codex details.
+
+### SCREEN ROAD 3 on cbeb891b (Dec 3, 2026, 5:49 AM MT): the six carried moments bound
+
+- Holds G's origin/agent/screens-carry6 c0f50cb1 (a fast-forward on aa3522af: CARRY.json, MANIFEST.json and
+  72 files, all G's; I wrote none of the three) and the bindings of its six moments.
+- Main (`src/ui/binders/main_menu.ts`): `momentOf` now names six moments. With a ride saved: `second_tab`
+  under the other tab's banner, else `saved`. With none: `view_victory` where a presentation is owed, else
+  `locked_row_tooltip` (Stable) or `locked_row_tooltip_codex` (Codex) for the open tip, else `early_locked`.
+  `MainView` gained `victory?` and `trouble?` (named only when set). VIEW VICTORY opens `OPENS.victory`
+  with `{ presentation }`. Read-only (exact rules H6; LR500), the four the composed moment dims (Resume
+  card, Level Select, Upgrades, Store) take no press; the Stable and the Codex open.
+- Land view (`land_view.ts`): `level_locked` is the moment of a pick past the frontier; a seal picks its
+  level, a locked one too; START takes no press on it; `viewOf` keeps a locked pick of the land. The old
+  PICK (a locked seal takes no press) is gone: SCREENS-menus.md l.581 and the composed moment answer it.
+- Title (`title.ts`): `first_ride_cannot_save` is the moment of a fresh profile under the storage banner;
+  `TitleView.trouble?` is the app's to lay and stays from view to view.
+- `src/ui/binders/g2/trouble.ts` (new, not a binder): `BANNERS`, the two troubles that lay a banner on
+  the Title and on Main, by the names of G3's `save_notices.ts` TROUBLES (held equal by two tests). A
+  banner's offers (`menu.save.retry`, `menu.save.export_btn`, `menu.save.take_over`) are taken by G3's
+  `save_notices` `press({ trouble, ground }, control)`, not by a reducer of mine: named DEAD in my tests
+  with that reason, and each test presses them through G3's reducer and finds a deed.
+- `g2/account.ts`: `Kept.pending?`; `g2/deeds.ts`: `OPENS.victory`.
+- MEASURED (focused, as the lead ordered beside trial t28; no whole npm test): `npx vitest run tests/ui`:
+  67 files passed, 0 failed; 768 tests passed, 0 failed, 1 skipped. `npx tsc --noEmit -p .` printed nothing.
+  The 12 tests G named red on c0f50cb1 are green. Also MEASURED on cbeb891b in my clone (niced): `npx
+  vitest run tests/app tests/tools tests/packs`: 36 files passed, 539 tests passed, 0 failed, 0 skipped;
+  `node tools/plan-values.mjs --check` passes; `npm run build` exit 0 (0 outside addresses); page-check
+  `bound`, 32 PASS and 0 FAIL each: main_menu (6 moments shown in each window), title (5), land_view (3).
+  UNKNOWN until a trial: the whole `npm test`.
+- PICK, new (1): `main_menu.ts` l.103, `viewOf`: the first entry of the account's `pending` is read as the
+  oldest (GAME-PLAN-exact-rules.md l.89, F6, "show the oldest first"; the save names no order).
+- NOT SHOWN, for no file is composed with them (each falls to the plain moment, held by a test): a lock
+  tip or VIEW VICTORY beside the Resume card; the other tab's banner on Main with no ride saved; the
+  storage banner on Main; the storage banner on a returning Title; the other tab's banner on the Title.
+- ASK to G (the frame): `src/ui/compose.ts` l.193 `OFF_STATES` holds `locked`, so a locked door of Main
+  and a locked seal are not live: the lock tip (SCREENS-menus.md l.576) and the locked level's panel
+  (l.581) cannot be reached by a pointer, though my reducers take those presses. And the app hands a
+  banner's offers to `save_notices.press`, and lays `trouble` on the view.
+
 ### SCREEN ROAD 2 on 431fda14 (Dec 3, 2026, 5:36 AM MT): WORLD BOOT 3 merged, one whole trial
 
 - Holds: main 4d7e88cd (T26 LANDED; merge 78f31232) and G's WORLD BOOT 3, origin/agent/screens 0946ed4d
