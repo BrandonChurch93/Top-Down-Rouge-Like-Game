@@ -9,8 +9,8 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { enemyCardNumber, settingNumber } from '../../../src/data/index';
-import { hashState, makeFixture, placeFree, shapeBox, solidCapsule, solidsOf, stepSeconds, ticksOf } from '../../../src/sim/contract/index';
-import type { AnyShape, BossFight, Fixture, Hazard, Shape, Solid, Vec } from '../../../src/sim/contract/index';
+import { WAY_OUT_OUTCOMES as CONTRACT_OUTCOMES, hashState, makeFixture, placeFree, shapeBox, solidCapsule, solidsOf, stepSeconds, ticksOf } from '../../../src/sim/contract/index';
+import type { AnyShape, BossFight, Fixture, Hazard, RiderModule, Shape, Solid, Vec } from '../../../src/sim/contract/index';
 import { shapeAway, shapeDeepest, shapeDepth, shapeGap, shapeTouchesRider } from '../../../src/sim/rider/geometry';
 import { rider } from '../../../src/sim/rider/index';
 import { WAY_OUT_OUTCOMES, diskCounts, diskDistances, probeBearings, probeStepS, tellWayOut, wayOut, wayOutCounts } from '../../../src/sim/rider/way-out';
@@ -94,8 +94,10 @@ describe('the plan and the data', () => {
     ]) expect(LINE, words).toContain(words);
   });
 
-  it('`route_probe_step_s` and `route_probe_directions` are what the line names today', () => {
+  it('`route_probe_step_s` and `route_probe_directions` are the data\'s two settings, and what the line names today', () => {
     const named = (name: string): number => Number(new RegExp('`' + name + '` ([0-9.]+)').exec(LINE)![1]);
+    expect(probeStepS()).toBe(settingNumber('route_probe_step_s'));
+    expect(N).toBe(settingNumber('route_probe_directions'));
     expect(probeStepS()).toBe(named('route_probe_step_s'));
     // The data's own named measure of the line's one time.
     expect(probeStepS()).toBe(enemyCardNumber('Marks, sound and reserved attacks', 'Keep a way out', 'time_s'));
@@ -690,6 +692,11 @@ describe('a pure function, and its teller', () => {
   it('the rider\'s object carries the two for a hand that reads them through ctx.modules', () => {
     expect(rider.wayOut).toBe(wayOut);
     expect(rider.tellWayOut).toBe(tellWayOut);
+    // The contract's own words, and the contract's two lines of a rider (Contract 3A5).
+    expect(WAY_OUT_OUTCOMES).toBe(CONTRACT_OUTCOMES);
+    const viaContract: RiderModule = rider;
+    expect(viaContract.wayOut).toBe(wayOut);
+    expect(viaContract.tellWayOut).toBe(tellWayOut);
   });
 
   it('tellWayOut counts each outcome into the rider\'s own bag, and wayOutCounts reads it; nothing is there until the first tell', () => {
