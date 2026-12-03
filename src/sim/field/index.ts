@@ -11,7 +11,6 @@ import { cos, hypot, sin } from '../../core/math';
 import { proseNumber, tacticalCarrierShares, tacticalItemChances } from '../../data/index';
 import type { SettingName } from '../../data/index';
 import { freePlace, freePlaceAlong, solidsNear, solidsWindow } from './solids';
-import type { SolidsPart } from './solids';
 
 // ---------------------------------------------------------------------------------------------------
 // Names. Code words and the plan's own gold lines; none is a number of the game.
@@ -444,7 +443,7 @@ function breakProp(state: State, ctx: Ctx, index: number): void {
 // ---------------------------------------------------------------------------------------------------
 // The pickups' effects
 
-function usePickup(state: State, ctx: Ctx, kind: string, amount: number): void {
+function usePickup(state: State, ctx: Ctx, kind: string, amount: number, at: Vec): void {
   if (kind === PICKUP.food) {
     // food_heal of missing health, not a share (BALANCE-build.md l.122).
     ctx.modules.rider.heal(state, ctx, amount, PICKUP.food);
@@ -466,7 +465,10 @@ function usePickup(state: State, ctx: Ctx, kind: string, amount: number): void {
       const form = e.form === 'namedElite' ? 'elite' : e.form;
       const large = largeOrder.indexOf(e.hpClass === 'Lord' ? 'lord' : form);
       if (large < 0) ctx.modules.enemies.kill(state, ctx, e.id, null);
-      else ctx.modules.enemies.damage(state, ctx, { enemyId: e.id, amount: Math.min(e.maxHp * pairs[large * 2]!, pairs[large * 2 + 1]!), weapon: PICKUP.keg, crit: false });
+      // CONTRACT 2, for a frontal guard: a keg's blast is an area hit and comes from where the keg lay
+      // (ENEMIES-behaviours.md l.163, "area hits ... bypass guard"; the manager's ruling of Dec 2, 2026,
+      // 10:43 PM MT, Part 1 point 1: "A keg's blast is one too").
+      else ctx.modules.enemies.damage(state, ctx, { enemyId: e.id, amount: Math.min(e.maxHp * pairs[large * 2]!, pairs[large * 2 + 1]!), weapon: PICKUP.keg, crit: false, kind: 'area', from: { x: at.x, y: at.y } });
     }
   } else if (kind === PICKUP.phial) {
     // The Stillwater Phial (BALANCE-build.md l.125; GAME-PLAN-systems.md l.127, "Freezes ordinary enemies on
@@ -588,7 +590,10 @@ function flyToward(pos: Vec, to: Vec, step: number, touch: number): boolean {
   return false;
 }
 
-export const field: FieldModule & SolidsPart = {
+/** The field as it is built: CONTRACT 2's three calls of the solids are optional on a field and are here. */
+type BuiltField = FieldModule & Required<Pick<FieldModule, 'solidsWindow' | 'solidsNear' | 'freePlace'>>;
+
+export const field: BuiltField = {
   init(state, ctx) {
     const own: FieldOwn = {
       flyGems: [], flyCoins: [], foodNext: 1, propNext: 1, foodMarkUntil: -1, foodCarriers: [], propLoot: {},
@@ -731,7 +736,7 @@ export const field: FieldModule & SolidsPart = {
       if (taken.length > 0) {
         f.pickups = f.pickups.filter((p) => distSq(p.pos, at) > touchSq);
         for (const p of taken) {
-          usePickup(state, ctx, p.kind, p.amount);
+          usePickup(state, ctx, p.kind, p.amount, p.pos);
           ctx.emit({ type: 'pickupCollected', kind: p.kind, amount: p.amount, pos: { x: p.pos.x, y: p.pos.y } });
         }
       }

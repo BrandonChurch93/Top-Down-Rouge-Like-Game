@@ -2,112 +2,14 @@
 // the view, the two calls of the other modules. Where a solid stands is a pure function of the run's seed,
 // the level and the place: no stream is drawn and nothing is kept between two calls.
 //
-// STAND-IN, until CONTRACT 2 is on main (A's draft of Dec 2, 2026, 10:05 PM MT, branch agent/contract-2):
-// the part marked so below wears the draft's own names and readings (Solid, SolidShape, solidCircle,
-// solidCapsule, solidTouch, solidGap, solidsOf, FieldModule.solidsWindow, solidsNear, freePlace), so that
-// the change is the import alone.
-import type { Ctx, FieldModule, State, Vec } from '../contract/index';
-import { cos, hypot, sin, PI } from '../../core/math';
+// The shapes, the list's one reader and the geometry are CONTRACT 2's (src/sim/contract/solids.ts, state.ts,
+// types.ts); the three calls of the field module are its FieldModule's (solidsWindow, solidsNear, freePlace).
+import { pushOut, solidCapsule, solidCircle, solidGap } from '../contract/index';
+import type { Ctx, Solid, SolidClass, SolidShape, State, Vec } from '../contract/index';
+import { hypot, PI } from '../../core/math';
 import { hashString, hashUnit } from '../../core/rng';
 import { planTable } from '../../data/index';
 import type { SettingName } from '../../data/index';
-
-// ---------------------------------------------------------------------------------------------------
-// STAND-IN for src/sim/contract/solids.ts and the contract's types
-
-export type SolidClass = 'small' | 'medium' | 'long';
-
-/**
- * A circle, or a capsule by its middle line: (x, y) the centre, (hx, hy) from the centre to one end of the
- * spine, r the half depth. No reader works an angle.
- */
-export type SolidShape =
-  | { kind: 'circle'; x: number; y: number; r: number }
-  | { kind: 'capsule'; x: number; y: number; hx: number; hy: number; r: number };
-
-export interface Solid {
-  id: number;
-  class: SolidClass;
-  shape: SolidShape;
-}
-
-export function solidCircle(x: number, y: number, r: number): SolidShape {
-  return { kind: 'circle', x, y, r };
-}
-
-/**
- * PICK (BALANCE-feel.md l.318 gives the Long solid as "`2.60 L` long x `1.00 L` deep" and its shape as a
- * capsule; it does not say whether the round ends are in the length): they are. The spine is the length
- * less the depth, and the half depth is the radius, so the whole shape is `length` long and `depth` deep.
- */
-export function solidCapsule(x: number, y: number, length: number, depth: number, angle: number): SolidShape {
-  const half = Math.max(0, (length - depth) / 2);
-  return { kind: 'capsule', x, y, hx: cos(angle) * half, hy: sin(angle) * half, r: depth / 2 };
-}
-
-/** The point of the shape's middle (a circle's centre, a capsule's spine) nearest to (x, y). */
-function spinePoint(shape: SolidShape, x: number, y: number): Vec {
-  if (shape.kind === 'circle') return { x: shape.x, y: shape.y };
-  const lenSq = shape.hx * shape.hx + shape.hy * shape.hy;
-  if (lenSq === 0) return { x: shape.x, y: shape.y };
-  const along = ((x - shape.x) * shape.hx + (y - shape.y) * shape.hy) / lenSq;
-  const t = Math.max(-1, Math.min(1, along));
-  return { x: shape.x + shape.hx * t, y: shape.y + shape.hy * t };
-}
-
-/** The clear ground between the shape's edge and a circle of radius r at (x, y); under zero they overlap. */
-export function solidGap(shape: SolidShape, x: number, y: number, r: number): number {
-  const q = spinePoint(shape, x, y);
-  return hypot(x - q.x, y - q.y) - shape.r - r;
-}
-
-/**
- * Where a circle of radius r at (x, y) that overlaps the shape must go: the way straight out (x, y: the
- * move; nx, ny: the unit normal off the shape), or null when the two are clear of each other. On the
- * spine itself there is no way out by the place: the normal is square to the spine (a circle: along y).
- */
-export function solidTouch(shape: SolidShape, x: number, y: number, r: number): { x: number; y: number; nx: number; ny: number } | null {
-  const q = spinePoint(shape, x, y);
-  const dx = x - q.x;
-  const dy = y - q.y;
-  const reach = shape.r + r;
-  const dSq = dx * dx + dy * dy;
-  if (dSq >= reach * reach) return null;
-  const d = Math.sqrt(dSq);
-  let nx: number;
-  let ny: number;
-  if (d > 0) {
-    nx = dx / d;
-    ny = dy / d;
-  } else {
-    const len = shape.kind === 'capsule' ? hypot(shape.hx, shape.hy) : 0;
-    nx = len > 0 && shape.kind === 'capsule' ? -shape.hy / len : 0;
-    ny = len > 0 && shape.kind === 'capsule' ? shape.hx / len : 1;
-  }
-  return { x: nx * (reach - d), y: ny * (reach - d), nx, ny };
-}
-
-/** What CONTRACT 2 adds to the field module. Optional there, as every new call of a revision. */
-export interface SolidsPart {
-  /** Make state.field.solids again for the view as it stands. */
-  solidsWindow(state: State, ctx: Ctx): void;
-  /** Every solid whose edge is within `reach` of `pos`, in id order. Reads no list: the same on every tick. */
-  solidsNear(state: State, ctx: Ctx, pos: Vec, reach: number): Solid[];
-  /** The place nearest to `pos` where a thing of that radius is free of every solid by the knight's way. */
-  freePlace(state: State, ctx: Ctx, pos: Vec, radius: number): Vec;
-}
-
-/** The field module as another module reads it until the contract holds the three calls. */
-export type FieldWithSolids = FieldModule & Partial<SolidsPart>;
-
-/** state.field.solids: the solids near the view, in id order. Never read bare. */
-export function solidsOf(state: State): Solid[] {
-  return (state.field as { solids?: Solid[] }).solids ?? [];
-}
-
-function writeSolids(state: State, list: Solid[]): void {
-  (state.field as { solids?: Solid[] }).solids = list;
-}
 
 // ---------------------------------------------------------------------------------------------------
 // The plan's rows
@@ -253,13 +155,13 @@ export function solidsNear(state: State, ctx: Ctx, pos: Vec, reach: number): Sol
 
 /**
  * state.field.solids: the solids of every cell within one cell's side of the rectangle shown, in id order.
- * That is more than the contract promises its readers (despawn_far_margin_L off the rectangle). The list is
+ * That is more than the contract promises its readers (solidsReach(data) off the rectangle). The list is
  * made from the place alone, so a ring that forms takes none away (l.326).
  */
 export function solidsWindow(state: State, ctx: Ctx): void {
   const v = state.view;
   const far = cellSide(ctx);
-  writeSolids(state, solidsOfCells(state, ctx, v.x - v.w / 2 - far, v.y - v.h / 2 - far, v.x + v.w / 2 + far, v.y + v.h / 2 + far));
+  state.field.solids = solidsOfCells(state, ctx, v.x - v.w / 2 - far, v.y - v.h / 2 - far, v.x + v.w / 2 + far, v.y + v.h / 2 + far);
 }
 
 /**
@@ -295,10 +197,10 @@ export function freePlace(state: State, ctx: Ctx, pos: Vec, radius: number): Vec
   for (let pass = 0; pass <= near.length; pass++) {
     let moved = false;
     for (const s of near) {
-      const t = solidTouch(s.shape, out.x, out.y, radius + clear);
-      if (!t) continue;
-      out.x += t.x;
-      out.y += t.y;
+      if (!(solidGap(s.shape, out.x, out.y, radius) < clear)) continue;
+      const to = pushOut(s.shape, out.x, out.y, radius, clear);
+      out.x = to.x;
+      out.y = to.y;
       moved = true;
     }
     if (!moved) break;

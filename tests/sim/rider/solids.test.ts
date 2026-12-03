@@ -5,11 +5,10 @@
 // computed from it; none is typed.
 import { describe, expect, it } from 'vitest';
 import { settingNumber } from '../../../src/data/index';
-import { STEER_GRID, makeFixture, stepSeconds, ticksOf } from '../../../src/sim/contract/index';
-import type { BossFight, Fixture, RiderHit, Vec } from '../../../src/sim/contract/index';
+import { STEER_GRID, makeFixture, solidGap, solidNormal, solidTouch, stepSeconds, ticksOf } from '../../../src/sim/contract/index';
+import type { BossFight, Fixture, RiderHit, Solid, SolidShape, Vec } from '../../../src/sim/contract/index';
 import { field } from '../../../src/sim/field/index';
-import { cellSide, solidGap, solidTouch, solidsNear } from '../../../src/sim/field/solids';
-import type { Solid, SolidShape } from '../../../src/sim/field/solids';
+import { cellSide, solidsNear } from '../../../src/sim/field/solids';
 import { phasing, rider } from '../../../src/sim/rider/index';
 import { body } from './helpers';
 import { BED_SEEDS } from '../integration/bed';
@@ -54,6 +53,10 @@ function oneOf(f: Fixture, cls: Solid['class']): SolidShape {
 function reach(s: SolidShape): number {
   return s.kind === 'circle' ? s.r : Math.sqrt(s.hx * s.hx + s.hy * s.hy) + s.r;
 }
+/** Where his body at a place that lies in the shape is put back to, and the way out there; null when it does not lie in it. */
+function inside(s: SolidShape, x: number, y: number): { x: number; y: number; nx: number; ny: number } | null {
+  return solidGap(s, x, y, BODY) < 0 ? solidTouch(s, x, y, BODY) : null;
+}
 /** The clear ground between his body and every solid about him; under zero he is in one. */
 function clearOf(f: Fixture): number {
   const p = f.state.rider.pos;
@@ -82,7 +85,7 @@ function outOf(f: Fixture, fight: BossFight): number {
 const ticksFor = (way: number): number => ACCEL + Math.ceil(way / (FULL * DT));
 
 describe('the knight and the solids of the field', () => {
-  it('a field without the call (a stub) has no solid: he rides through the place where one stands', () => {
+  it('a field without the call (a stub) and with no list has no solid: he rides through the place where one stands', () => {
     const real = fixture();
     const s = oneOf(real, 'medium');
     const stub = makeFixture({ seed: BED_SEEDS[0], modules: { rider } });
@@ -90,6 +93,21 @@ describe('the knight and the solids of the field', () => {
     steer(stub, 1, 0);
     tick(stub, ticksFor(BODY + s.r));
     expect(solidGap(s, stub.state.rider.pos.x, stub.state.rider.pos.y, BODY)).toBeLessThan(-BODY);
+  });
+
+  it('a field without the call (a stub) whose state holds a list: he is stopped by the list as it stands (the contract\'s solidsOf)', () => {
+    const real = fixture();
+    const solid = solidsNear(real.state, real.ctx, { x: 0, y: 0 }, SIDE * WAYS.length).find((x) => x.class === 'medium')!;
+    const s = solid.shape;
+    const stub = makeFixture({ seed: BED_SEEDS[0], modules: { rider } });
+    stub.state.field.solids = [solid];
+    stand(stub, s.x - s.r - BODY - BODY, s.y);
+    steer(stub, 1, 0);
+    for (let i = 0; i < ticksFor(BODY + s.r); i++) {
+      tick(stub);
+      expect(solidGap(s, stub.state.rider.pos.x, stub.state.rider.pos.y, BODY)).toBeGreaterThanOrEqual(-SMALL);
+    }
+    expect(solidGap(s, stub.state.rider.pos.x, stub.state.rider.pos.y, BODY)).toBeCloseTo(0, 9);
   });
 
   for (const cls of CLASSES) {
@@ -109,7 +127,7 @@ describe('the knight and the solids of the field', () => {
           const speed = f.state.build.derived.mountSpeed * Math.min(1, (i + 1) / ACCEL);
           const want = { x: (wx / len) * speed, y: (wy / len) * speed };
           const own = { x: before.x + want.x * DT, y: before.y + want.y * DT };
-          const t = solidTouch(s, own.x, own.y, BODY);
+          const t = inside(s, own.x, own.y);
           const v = f.state.rider.vel;
           const p = f.state.rider.pos;
           expect(solidGap(s, p.x, p.y, BODY)).toBeGreaterThanOrEqual(-SMALL);
@@ -121,8 +139,8 @@ describe('the knight and the solids of the field', () => {
           }
           touched += 1;
           // Put straight out of it, and no further: he stands on its edge.
-          expect(p.x).toBeCloseTo(own.x + t.x, 12);
-          expect(p.y).toBeCloseTo(own.y + t.y, 12);
+          expect(p.x).toBeCloseTo(t.x, 12);
+          expect(p.y).toBeCloseTo(t.y, 12);
           expect(solidGap(s, p.x, p.y, BODY)).toBeCloseTo(0, 9);
           // The part of his speed into it is taken; the part along its edge is whole.
           const into = Math.min(0, want.x * t.nx + want.y * t.ny);
@@ -158,7 +176,7 @@ describe('the knight and the solids of the field', () => {
             const p = f.state.rider.pos;
             expect(solidGap(s, p.x, p.y, BODY)).toBeGreaterThanOrEqual(-SMALL);
             const speed = f.state.build.derived.mountSpeed * Math.min(1, ticks / ACCEL);
-            const t = solidTouch(s, before.x + ux * speed * DT, before.y + uy * speed * DT, BODY);
+            const t = inside(s, before.x + ux * speed * DT, before.y + uy * speed * DT);
             if (t === null) continue;
             slid += 1;
             const v = f.state.rider.vel;
@@ -284,7 +302,8 @@ describe('the knight and the solids of the field', () => {
       boss.vel = { x: 0, y: 0 };
       // Steering out from between them, by the way of the compass nearest to it, he is out of both.
       const at = { ...f.state.rider.pos };
-      const off = solidTouch(s, at.x, at.y, BODY + BODY)!;
+      const out = solidNormal(s, at.x, at.y);
+      const off = { nx: out.x, ny: out.y };
       const apart = Math.sqrt((at.x - boss.pos.x) * (at.x - boss.pos.x) + (at.y - boss.pos.y) * (at.y - boss.pos.y));
       // Square to the line from the one's way out to the other's: on the side of both ways out together
       // (dead between the two, where they are one against the other, either side).
