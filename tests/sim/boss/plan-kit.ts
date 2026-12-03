@@ -1,17 +1,13 @@
-// The stand-in for a value that src/data/ does not hold: the step by which the Quake's gap turns (card B3's
-// Tell) and the helper cap of card G1, with the check outputs of the Quake's line that the tests read. Granted
-// as a stand-in by the lead Dec 2, 2026, 6:28 PM MT. Nothing is typed here: each value is matched on its own
-// line of game-plan/, the way tools/plan-values.mjs does, and written to src/sim/boss/kit-from-plan.json with
-// its file and line. The kit cards' other numbers and the entry times of LR108, which this file read at
-// first, come from the data's views now (kitCardNumber, kitCardDurationS, proseNumber).
-//
-// tests/sim/boss/kit-from-plan.test.ts fails when the committed file differs from the plan.
-// To make the file again:  BOSS_KIT_WRITE=1 npx vitest run tests/sim/boss/kit-from-plan.test.ts
+// The tests' own reading of a few lines of game-plan/: the step by which the Quake's gap turns (card B3's
+// Tell), the helper cap of card G1, and the check outputs of the Quake's line. Nothing is typed here: each
+// value is matched on its own line of game-plan/, the way tools/plan-values.mjs does, and carries its file and
+// line. It began as the stand-in for values src/data/ did not hold (granted by the lead Dec 2, 2026, 6:28 PM
+// MT); the rules read every one of them from the data now (src/sim/boss/kit.ts), and this stays as the tests'
+// second reading: tests/sim/boss/kit-from-plan.test.ts holds the data's views to these lines.
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 export const ROOT = join(import.meta.dirname, '..', '..', '..');
-export const KIT_FILE = join(ROOT, 'src', 'sim', 'boss', 'kit-from-plan.json');
 
 export interface PlanValue {
   value: number;
@@ -83,14 +79,7 @@ export function readKitFromPlan(): KitFromPlan {
   ]);
 
   return {
-    note: 'Made by tests/sim/boss/plan-kit.ts from the lines of game-plan/ named here. Not typed by hand; a stand-in until src/data/ names the turn step of the Quake gap and the helper cap of card G1.',
+    note: 'Read by tests/sim/boss/plan-kit.ts from the lines of game-plan/ named here. Not typed by hand.',
     values,
   };
-}
-
-/** The file as it is written: keys in sorted order, so that the same plan gives the same bytes. */
-export function kitFileText(kit: KitFromPlan): string {
-  const sorted: Record<string, PlanValue> = {};
-  for (const name of Object.keys(kit.values).sort()) sorted[name] = kit.values[name]!;
-  return `${JSON.stringify({ note: kit.note, values: sorted }, null, 2)}\n`;
 }

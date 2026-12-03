@@ -3,7 +3,7 @@
 import { describe, expect, it } from 'vitest';
 import { proseNumber, settingNumber } from '../../../src/data/index';
 import type { SettingName } from '../../../src/data/index';
-import { sharedStatus } from '../../../src/sim/contract/index';
+import { killKind, sharedStatus } from '../../../src/sim/contract/index';
 import type { Enemy, SimEvent } from '../../../src/sim/contract/index';
 import { baseHp } from '../../../src/sim/director/index';
 import { pastEdge } from '../../../src/sim/enemies/index';
@@ -173,7 +173,8 @@ describe('a hit, a kill, a removal', () => {
     expect(bed.calls.chests.length).toBe(0);
     const sent = of(bed, 'enemyKilled');
     expect(sent.length).toBe(1);
-    expect(sent[0]).toMatchObject({ id: e.id, body: e.body, form: 'regular', weapon: bed.state.meta.start.loadout.starter, credit: true });
+    expect(sent[0]).toMatchObject({ id: e.id, body: e.body, form: 'regular', weapon: bed.state.meta.start.loadout.starter, credit: true, helper: false });
+    expect(killKind(sent[0]!)).toBe('kill');
     // A second kill of the same body does nothing.
     enemies.kill(bed.state, bed.ctx, e.id, null);
     expect(bed.state.stats.kills).toBe(1);
@@ -195,7 +196,9 @@ describe('a hit, a kill, a removal', () => {
     bed.events.push(...bed.ctx.takeEvents());
     expect(bed.calls.drops.length).toBe(0);
     expect(bed.calls.chests.length).toBe(0);
-    expect(of(bed, 'enemyKilled')[0]).toMatchObject({ id: e.id, form: 'helper', credit: true });
+    expect(of(bed, 'enemyKilled')[0]).toMatchObject({ id: e.id, form: 'helper', credit: true, helper: true });
+    expect(killKind(of(bed, 'enemyKilled')[0]!)).toBe('helperKill');
+    expect(bed.state.departed[0]).toMatchObject({ enemyId: e.id, credit: true, helper: true });
     expect(bed.state.stats.kills).toBe(1);
   });
 
@@ -367,8 +370,8 @@ describe('revision 1 of the contract', () => {
     expect(sharedStatus(near).push!.tick).toBe(bed.state.clock.tick);
     expect(sharedStatus(out).push).toBeUndefined();
     expect(sharedStatus(giant).push).toBeUndefined();
-    // An elite takes elite_push_root_share of it, the other way here.
-    expect(sharedStatus(big).push!.x).toBeCloseTo(-Math.min(distance * settingNumber('elite_push_root_share'), cap));
+    // An elite that is not named takes other_elite_push_share_most of it, the other way here.
+    expect(sharedStatus(big).push!.x).toBeCloseTo(-Math.min(distance * proseNumber('other_elite_push_share_most'), cap));
     // Nothing moved in the call; the owner applies it whole in its next move and clears it.
     const from = { ...near.pos };
     near.slowMult = 0;
@@ -388,18 +391,171 @@ describe('revision 1 of the contract', () => {
     expect(sharedStatus(e).push!.x).toBeCloseTo(-cap);
   });
 
-  it('push: an elite planted in its tell takes none of it', () => {
+  it('push: a Heavy regular takes heavy_regular_push_share of it', () => {
+    const bed = makeBed();
+    const rider = bed.state.rider.pos;
+    const e = bed.put(regular.body, 'regular', { x: rider.x + radius / 2, y: rider.y });
+    // No body of the first land is Heavy: the class word is set on a regular.
+    e.hpClass = 'Heavy';
+    enemies.push!(bed.state, bed.ctx, rider, radius, distance);
+    expect(sharedStatus(e).push!.x).toBeCloseTo(Math.min(distance * proseNumber('heavy_regular_push_share'), cap));
+  });
+
+  it('push: an elite that is not named takes other_elite_push_share_planted in its tell and its strike', () => {
     const bed = makeBed();
     const rider = bed.state.rider.pos;
     const e = bed.put(elite.body, 'elite', { x: rider.x + regularReach(bed) * 2, y: rider.y });
     while (!attacking(e)) bed.step();
     const from = { ...e.pos };
     enemies.push!(bed.state, bed.ctx, rider, radius, distance);
-    expect(sharedStatus(e).push).toBeDefined();
+    const asked = Math.min(distance * proseNumber('other_elite_push_share_planted'), cap);
+    expect(len(sharedStatus(e).push)).toBeCloseTo(asked);
+    // A push a weapon left at the class's most is cut to the planted share in the move that applies it.
+    sharedStatus(e).push = { x: Math.min(distance * proseNumber('other_elite_push_share_most'), cap), y: 0, tick: bed.state.clock.tick };
     bed.step();
     expect(attacking(e)).toBe(true);
-    expect(e.pos).toEqual(from);
+    expect(e.pos.x - from.x).toBeCloseTo(asked);
+    expect(e.pos.y).toBe(from.y);
     expect(sharedStatus(e).push).toBeUndefined();
+  });
+
+  it('push: the named elite takes his share by pose: moving, planted in a tell or a strike, in a recovery', () => {
+    const bed = makeBed();
+    const rider = bed.state.rider.pos;
+    const e = bed.put(named.body, 'namedElite', { x: rider.x + radius / 2, y: rider.y });
+    const ask = (): number => {
+      delete sharedStatus(e).push;
+      enemies.push!(bed.state, bed.ctx, rider, radius, distance);
+      const asked = len(sharedStatus(e).push);
+      // Only asked, never applied: he stays where he stands.
+      delete sharedStatus(e).push;
+      return asked;
+    };
+    const share = (name: 'moving' | 'planted' | 'named_recovery'): number => Math.min(distance * proseNumber(`named_elite_push_share_${name}`), cap);
+    // Moving: before his grace ends he has not begun a card.
+    expect(attacking(e)).toBe(false);
+    expect(ask()).toBeCloseTo(share('moving'));
+    // Held where he stands, he plays his card: the hazard's phases give the pose (tell, live, then recovery).
+    e.slowMult = 0;
+    const seen = new Set<string>();
+    const limit = bed.ctx.ticks(settingNumber('despawn_far_delay_s'));
+    let wasBusy = false;
+    let endAt: number | undefined;
+    for (let i = 0; i < limit && !(wasBusy && !attacking(e)); i++) {
+      bed.step();
+      wasBusy ||= attacking(e);
+      if (!attacking(e)) continue;
+      // His damaging card (no walking regular is by, so no Rally): its hazard ends with the strike.
+      endAt ??= hazardsOf(bed, e)[0]!.endAt;
+      const pose = bed.state.clock.tick < endAt ? 'planted' : 'named_recovery';
+      seen.add(pose);
+      expect(ask(), `${pose} at step ${i}`).toBeCloseTo(share(pose));
+    }
+    expect([...seen].sort()).toEqual(['named_recovery', 'planted']);
+    expect(attacking(e)).toBe(false);
+    expect(ask()).toBeCloseTo(share('moving'));
+  });
+
+  describe('pushShare: the share of a push a body takes, by its class and its pose on this tick', () => {
+    /** Each pose's own share over one whole card of an elite (held where it stands, or walking in): the hazard's phases give the pose. */
+    function overOneCard(bed: Bed, e: Enemy, held: boolean): Map<string, number[]> {
+      const seen = new Map<string, number[]>();
+      const note = (pose: string): void => {
+        seen.set(pose, [...(seen.get(pose) ?? []), enemies.pushShare(bed.state, bed.ctx, e)]);
+      };
+      expect(attacking(e)).toBe(false);
+      note('moving');
+      if (held) e.slowMult = 0;
+      const limit = bed.ctx.ticks(settingNumber('despawn_far_delay_s'));
+      let wasBusy = false;
+      for (let i = 0; i < limit && !(wasBusy && !attacking(e)); i++) {
+        bed.step();
+        wasBusy ||= attacking(e);
+        if (!attacking(e)) continue;
+        // A hazard of its own that has not ended: the tell or the strike of a card (a pair plays two).
+        note(hazardsOf(bed, e).some((h) => bed.state.clock.tick < h.endAt) ? 'planted' : 'recovery');
+      }
+      expect(attacking(e)).toBe(false);
+      note('moving');
+      return seen;
+    }
+    const all = (seen: Map<string, number[]>, pose: string): number[] => [...new Set(seen.get(pose))];
+
+    it('an ordinary body, a helper and an event body take the whole; a Heavy regular heavy_regular_push_share', () => {
+      const bed = makeBed();
+      const rider = bed.state.rider.pos;
+      const at = { x: rider.x + radius / 2, y: rider.y };
+      for (const form of ['regular', 'helper', 'event'] as const) {
+        const e = bed.put(regular.body, form, at);
+        // The whole of it: the push asked of it is the request, uncut (the cap aside).
+        const before = enemies.pushShare(bed.state, bed.ctx, e);
+        enemies.push!(bed.state, bed.ctx, rider, radius, cap / 2);
+        expect(len(sharedStatus(e).push), form).toBeCloseTo((cap / 2) * before);
+        expect(len(sharedStatus(e).push), form).toBeCloseTo(cap / 2);
+        // No body of the first land is Heavy: the class word is set on it.
+        e.hpClass = 'Heavy';
+        expect(enemies.pushShare(bed.state, bed.ctx, e), form).toBe(proseNumber('heavy_regular_push_share'));
+      }
+    });
+
+    it('a giant and a boss take none, in any class', () => {
+      const bed = makeBed();
+      const rider = bed.state.rider.pos;
+      for (const form of ['giant', 'boss'] as const) {
+        const e = bed.put(regular.body, form, { x: rider.x + radius / 2, y: rider.y });
+        const none = enemies.pushShare(bed.state, bed.ctx, e);
+        e.hpClass = 'Heavy';
+        expect([none, enemies.pushShare(bed.state, bed.ctx, e)], form).toEqual([none, none]);
+        enemies.push!(bed.state, bed.ctx, rider, radius, distance);
+        expect(sharedStatus(e).push, form).toBeUndefined();
+        expect(none * distance, form).toBe(len(sharedStatus(e).push));
+      }
+    });
+
+    it('an elite that is not named: other_elite_push_share_most moving and in a recovery, _planted in a tell and a strike', () => {
+      const bed = makeBed();
+      const rider = bed.state.rider.pos;
+      const e = bed.put(elite.body, 'elite', { x: rider.x + regularReach(bed) * 2, y: rider.y });
+      const seen = overOneCard(bed, e, false);
+      expect([...seen.keys()].sort()).toEqual(['moving', 'planted', 'recovery']);
+      expect(all(seen, 'moving')).toEqual([proseNumber('other_elite_push_share_most')]);
+      expect(all(seen, 'recovery')).toEqual([proseNumber('other_elite_push_share_most')]);
+      expect(all(seen, 'planted')).toEqual([proseNumber('other_elite_push_share_planted')]);
+    });
+
+    it('the named elite: named_elite_push_share_moving, _planted in a tell and a strike, _named_recovery in a recovery', () => {
+      const bed = makeBed();
+      const rider = bed.state.rider.pos;
+      const e = bed.put(named.body, 'namedElite', { x: rider.x + radius / 2, y: rider.y });
+      const seen = overOneCard(bed, e, true);
+      expect([...seen.keys()].sort()).toEqual(['moving', 'planted', 'recovery']);
+      expect(all(seen, 'moving')).toEqual([proseNumber('named_elite_push_share_moving')]);
+      expect(all(seen, 'planted')).toEqual([proseNumber('named_elite_push_share_planted')]);
+      expect(all(seen, 'recovery')).toEqual([proseNumber('named_elite_push_share_named_recovery')]);
+    });
+
+    it('a body another module owns shows no pose: an elite of it takes its moving share', () => {
+      const bed = makeBed();
+      const rider = bed.state.rider.pos;
+      const mine = bed.put(named.body, 'namedElite', { x: rider.x + radius / 2, y: rider.y });
+      const other = bed.put(elite.body, 'elite', { x: rider.x - radius / 2, y: rider.y });
+      mine.owner = 'boss';
+      other.owner = 'boss';
+      expect(enemies.pushShare(bed.state, bed.ctx, mine)).toBe(proseNumber('named_elite_push_share_moving'));
+      expect(enemies.pushShare(bed.state, bed.ctx, other)).toBe(proseNumber('other_elite_push_share_most'));
+    });
+
+    it('the share is the one enemies.push asks by: the push left is the request times it, capped', () => {
+      const bed = makeBed();
+      const rider = bed.state.rider.pos;
+      const put = [
+        bed.put(regular.body, 'regular', { x: rider.x + radius / 2, y: rider.y }),
+        bed.put(elite.body, 'elite', { x: rider.x - radius / 2, y: rider.y }),
+        bed.put(named.body, 'namedElite', { x: rider.x, y: rider.y + radius / 2 }),
+      ];
+      enemies.push!(bed.state, bed.ctx, rider, radius, distance);
+      for (const e of put) expect(len(sharedStatus(e).push), e.form).toBeCloseTo(Math.min(distance * enemies.pushShare(bed.state, bed.ctx, e), cap));
+    });
   });
 
   it('a kill is noted in state.departed with credit, a removal and the far removal without', () => {

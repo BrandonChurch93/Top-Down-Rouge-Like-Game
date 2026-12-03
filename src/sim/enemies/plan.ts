@@ -13,6 +13,13 @@ const READS = {
   // "two active Cut-ins, one if this is the first lesson beat".
   cut_in_active_cap: () => proseNumbers('cut_ins_active_max')[0]!,
   cut_in_active_cap_lesson: () => proseNumbers('cut_ins_active_max')[1]!,
+  // The push table of BALANCE-build.md l.101 to l.103: the share of a requested push by class and pose.
+  heavy_regular_push_share: () => proseNumber('heavy_regular_push_share'),
+  named_elite_push_share_moving: () => proseNumber('named_elite_push_share_moving'),
+  named_elite_push_share_named_recovery: () => proseNumber('named_elite_push_share_named_recovery'),
+  named_elite_push_share_planted: () => proseNumber('named_elite_push_share_planted'),
+  other_elite_push_share_most: () => proseNumber('other_elite_push_share_most'),
+  other_elite_push_share_planted: () => proseNumber('other_elite_push_share_planted'),
   captain_guard_multiplier: () => proseNumber('GuardMultiplier'),
   captain_rally_targets: () => proseNumber('CaptainRallyTargets'),
 } as const;
