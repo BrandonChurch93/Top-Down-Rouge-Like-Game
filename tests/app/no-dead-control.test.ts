@@ -17,6 +17,7 @@ import { EARNED } from '../../src/ui/binders/main_menu';
 import { OFFERS } from '../../src/ui/binders/save_notices';
 import { settingControl } from '../../src/ui/binders/settings';
 import { settingRows } from '../../src/ui/settings-rows';
+import { words } from '../../src/ui/words';
 import { composed, makeCore, SEED, windowOf } from './helpers';
 import { browser, shutDoor } from './stand-ins';
 
@@ -26,6 +27,7 @@ const WALK_MS = 240_000;
 const RICH = Number.MAX_SAFE_INTEGER;
 const WINDOW = 'wide';
 const EXPORT = 'menu.settings.export';
+const EXPORT_DONE = 'menu.save.export_done';
 const SETTINGS_GEAR = 'settings';
 const STANDINGS: readonly SaveStatus[] = ['saved', 'cannotSave', 'elsewhere'];
 const settled = (saves: Saves): Promise<unknown> => saves.retry();
@@ -206,6 +208,32 @@ describe('the Settings\' own Export (H7, H8)', () => {
       expect(core.screen().id).toBe('settings');
     });
   }
+  // game-plan/GAME-PLAN-settings.md l.68 (Export code "copies the portable account code"); GAME-PLAN-text.md l.383
+  // (`menu.save.export_done`, "After Export"). The line is shown when the page says the copy was made, and only then.
+  it('a copy the page made shows the line of the text plan on the Save group; a copy refused shows none; the group\'s tab clears it', async () => {
+    const said = (core: Core): boolean => composed(core).items.some((item) => item.kind === 'text' && item.text === words(EXPORT_DONE));
+    const { core } = await page(await profile(), 'saved');
+    toSave(core);
+    const group = core.screen().moment;
+    core.onExport = () => core.exported(false);
+    expect(core.act(EXPORT)).toBe('screen');
+    expect(core.screen().moment, 'a copy refused').toBe(group);
+    expect(said(core)).toBe(false);
+    core.onExport = () => core.exported(true);
+    expect(core.act(EXPORT)).toBe('screen');
+    expect(core.screen().id).toBe('settings');
+    expect(core.screen().moment, 'a copy made').not.toBe(group);
+    expect(said(core), 'the line "Save code copied." is on the screen').toBe(true);
+    // The moment keeps the group's controls: Export is pressed again and the line stays; the tab shows the group bare.
+    expect(live(core)).toContain(EXPORT);
+    const told = core.screen().moment;
+    expect(core.act(EXPORT)).toBe('screen');
+    expect(core.screen().moment).toBe(told);
+    const tabs = composed(core).controls.map((c) => c.id).filter((id) => SETTINGS_TAB.test(id));
+    const back = tabs.some((tab) => { core.act(tab); return core.screen().moment === group; });
+    expect(back, 'the group\'s own tab shows it bare again').toBe(true);
+    expect(said(core)).toBe(false);
+  });
   it('a page with no save has no code: it is drawn dead and takes no press', () => {
     const core = makeCore(WINDOW);
     core.openScreen('title', 'returning_main');
