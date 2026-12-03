@@ -182,7 +182,8 @@ function open(state: State, ctx: Ctx, chestId: number): void {
   chest.opened = true;
   chest.touched = false;
   const baseline = ctx.draw<DropRoll>('chestDrop', chestId, 0, (stream) => rollDrop(state, stream, chest.source));
-  // Exact-rules D2: the first chest opened in the first run holds first_chest_rank_count, counted at opening.
+  // Exact-rules D2 (l.49): the first chest opened in the first run holds first_chest_rank_count, counted at opening.
+  // PICK (D2 names the count only): its gold stays the base stored at the drop.
   const first = state.meta.start.firstRun && state.stats.chests === 0;
   const count = first ? settingNumber('first_chest_rank_count') : baseline.count;
   state.stats.chests += 1;

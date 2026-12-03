@@ -11,7 +11,11 @@ import type { Deal } from './hand';
 import { kindOf } from './pool';
 import { xpNeed } from './xp';
 
-/** The source word of Skip's credit: the one source that is not multiplied by the Experience gain (exact-rules C5). */
+/**
+ * The source word of Skip's credit: the one source that is not multiplied by the Experience gain (exact-rules C5, l.41).
+ * PICK (the contract's gainXp takes "amount, source" and does not say which side multiplies): every other source
+ * is given raw and multiplied here by build.derived.xpMult.
+ */
 export const SKIP_SOURCE = 'skip';
 
 /**
@@ -45,6 +49,8 @@ function close(state: State): void {
   state.run.overlay = null;
 }
 
+// PICK (the contract's stats.levelByMinute names no writer): written here at each level-up, by the clock's minute;
+// a minute with no level-up is filled with the level held before it.
 function noteLevel(state: State): void {
   const list = state.stats.levelByMinute;
   const minute = state.clock.minute;

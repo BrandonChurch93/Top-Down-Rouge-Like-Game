@@ -21,7 +21,11 @@ export function slotOf(state: State, item: DataId): Slot | undefined {
   return state.build.weapons.find((s) => baseOf(s.item) === item);
 }
 
-/** Items closed by a fusion (exact-rules D4): those written in build.closed, and the parents of every carried fusion. */
+/**
+ * Items closed by a fusion (exact-rules D4, l.53): those written in build.closed, and the parents of every carried fusion.
+ * PICK (the contract does not say who writes build.closed): both are read, so a parent is closed whether the
+ * weapons module wrote it there or only put the fusion in its slot.
+ */
 function closedSet(state: State): Set<DataId> {
   const closed = new Set<DataId>(state.build.closed);
   for (const slot of state.build.weapons) for (const parent of fusionParents(slot.item)) closed.add(parent);
