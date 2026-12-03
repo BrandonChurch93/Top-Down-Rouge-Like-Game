@@ -83,12 +83,16 @@ export function makeEliteBed(elite: string, takes = false): EliteBed {
       // No card of the sixteen moves at a gait: a rush is a fixed travel over the strike's time (ENEMIES-elites.md l.176).
       stride: () => { throw new Error('An elite card asked the host for a gait'); },
       raw: (cls: DamageClass) => data.number(cls.toLowerCase() as SettingName),
+      way: (b, dx) => (bed.wall !== null && dx > 0 && b.pos.x + dx > bed.wall ? Math.max(0, (bed.wall - b.pos.x) / dx) : 1),
       step: (b, dx, dy) => {
-        const to = b.pos.x + dx;
-        const share = bed.wall !== null && dx > 0 && to > bed.wall ? Math.max(0, (bed.wall - b.pos.x) / dx) : 1;
+        const share = bed.host.way(b, dx, dy);
         b.pos = { x: b.pos.x + dx * share, y: b.pos.y + dy * share };
         return share;
       },
+      // No card of the sixteen as built strikes a body, dies of itself or leaves of itself.
+      hurt: () => { throw new Error('An elite card asked the host to hurt a body'); },
+      perish: () => { throw new Error('An elite card asked the host for its own death'); },
+      escape: () => { throw new Error('An elite card asked the host to leave'); },
       link: (by, targets, until, speedOnly) => void links.push({ by: by.id, targets: targets.map((t) => t.id), until, speedOnly }),
       unlink: () => undefined,
       spawnChild: (id, pos) => {
