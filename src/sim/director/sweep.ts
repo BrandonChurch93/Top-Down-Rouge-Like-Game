@@ -12,7 +12,7 @@ export const SWEEP_ROLE = 'Swarmer (event)';
 export const SWEEP_CARD = 'Crow Sweep, Carrion Crow-Swarm event only';
 
 /** The count words of the plan's sentences, each at the place of its count. */
-const COUNT_WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six'] as const;
+export const COUNT_WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six'] as const;
 
 function card(data: SimData): SimData['tables']['enemyCards'][number] {
   const found = data.tables.enemyCards.find((c) => c.heading === SWEEP_CARD);
