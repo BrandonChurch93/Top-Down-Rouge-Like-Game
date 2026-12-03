@@ -6,7 +6,7 @@
 import { bindHud, each, kids } from '../bind';
 import type { Binder } from '../bind';
 import type { LayoutElement } from '../layouts';
-import { planTable } from '../../data/index';
+import { settingNumber } from '../../data/index';
 import type { State } from '../../sim/contract/types';
 import { ticksOf } from '../../sim/contract/ticks';
 import { bind as bindWarning, hudKeys } from './boss_warning';
@@ -115,23 +115,9 @@ export function lessonNow(state: State, facts: LessonFacts): LessonNow | null {
   return null;
 }
 
-/**
- * How long the ride's lesson stays unsteered, in seconds. OWED BY THE DATA: `teach_ride_caption_s` is in no
- * setting and no view of src/data (game-plan/SCREENS-run.md l.69 sets it in prose); it is read here by its name
- * from the plan's own table that states it (SCREENS-run.md l.1264, the row of Screen 15). A plan that drops the
- * name from that row throws.
- */
+/** How long the ride's lesson stays unsteered, in seconds: the setting teach_ride_caption_s (game-plan/SCREENS-run.md l.69). */
 export const RIDE_CAPTION = 'teach_ride_caption_s';
-export function rideCaptionSeconds(): number {
-  const stated = new RegExp(`${RIDE_CAPTION} = ([0-9.]+) s`);
-  for (const table of planTable('SCREENS-run').tables) {
-    for (const row of table.rows) for (const cell of row) {
-      const found = stated.exec(cell);
-      if (found !== null) return Number(found[1]);
-    }
-  }
-  throw new Error(`the plan's tables do not state ${RIDE_CAPTION}`);
-}
+export const rideCaptionSeconds = (): number => settingNumber(RIDE_CAPTION);
 
 const PLATE = 'plate.lesson';
 const TEACH = 'run.teach.';

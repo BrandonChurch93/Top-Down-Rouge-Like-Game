@@ -10,7 +10,7 @@ import { at, config } from '../../../tools/lib.mjs';
 import { ensureBuilt, launch, openPage, pngBytes, serveDist } from '../../../tools/browser.mjs';
 import { windowsOf } from '../../../src/core/config.mjs';
 
-const SCREENS = ['credits', 'resume_panel', 'abandon_confirm', 'delete_save', 'import_save', 'save_notices', 'campaign_ending', 'kit_swatch', 'app_icon', 'codex_armoury', 'codex_bestiary', 'codex_achievements', 'teach_captions'];
+const SCREENS = ['credits', 'resume_panel', 'abandon_confirm', 'delete_save', 'import_save', 'save_notices', 'campaign_ending', 'kit_swatch', 'app_icon', 'codex_armoury', 'codex_bestiary', 'codex_achievements', 'teach_captions', 'found_banner', 'land_rules', 'fusion', 'revive_prompt', 'post_revive'];
 const asked = process.argv.slice(2);
 const screens = asked.length > 0 ? asked : SCREENS;
 const windows = windowsOf(config());
