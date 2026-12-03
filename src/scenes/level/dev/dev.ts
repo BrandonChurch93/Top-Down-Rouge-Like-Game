@@ -1,15 +1,17 @@
-// The dev page of a level's scene. It makes a fixture state (demo-state.ts), shows it through the scene on
+// The dev page of a level's scene. It makes a fixture state (demo-state.ts), or rides a run of the real rules
+// with the dev rider (ride.ts), shows it through the scene on
 // the one render path of the build, and gives dev/still.mjs a small interface on `window.sceneDev`.
 // It reads no clock: the still script times the draws from outside the page.
 import { Container } from 'pixi.js';
 import { createStage, finish } from '../../../core/renderer';
-import type { CapRowName } from '../../../sim/contract/index';
-import { CAP_ROW_NAMES } from '../../../sim/contract/index';
+import { settingNumber } from '../../../data/index';
+import { CAP_ROW_NAMES, buildModules, createSim, firstRideStart, viewOf } from '../../../sim/index';
+import type { CapRowName, Sim, State } from '../../../sim/index';
 import type { SceneDiagnostic } from '../../../contracts/level-scene';
 import { createLevelScene } from '../index';
 import type { LevelView } from '../view';
 import { capScene, demoScene } from './demo-state';
-import type { DevScene } from './demo-state';
+import { rideUntil } from './ride';
 
 const canvas = document.getElementById('stage') as HTMLCanvasElement;
 const width = window.innerWidth;
@@ -19,7 +21,8 @@ const top = new Container();
 const scene = createLevelScene();
 top.addChild(scene.root);
 scene.resize(width, height);
-let shown: DevScene | null = null;
+let shown: State | null = null;
+let run: Sim | null = null;
 
 function capRow(name: string): CapRowName {
   if (!(CAP_ROW_NAMES as readonly string[]).includes(name)) throw new Error(`There is no cap row "${name}": the rows are ${CAP_ROW_NAMES.join(', ')}`);
@@ -41,22 +44,68 @@ function load(which: string, row: string, after: number): { enemies: number; haz
     const now = dev.state.clock.tick;
     scene.tick(dev.state, i === after ? dev.late.map((e) => ({ ...e, tick: now })) : []);
   }
-  shown = dev;
+  shown = dev.state;
+  run = null;
   return { enemies: dev.state.enemies.length, hazards: dev.state.hazards.length, tick: dev.state.clock.tick };
 }
 
-function need(): DevScene {
-  if (!shown) throw new Error('No dev scene is loaded: call sceneDev.load first');
+function need(): State {
+  if (!shown) throw new Error('No dev scene is loaded: call sceneDev.load or sceneDev.startRun first');
   return shown;
+}
+
+/** Start a run of the real rules (the loop and the modules of the registry) in this window's view, for the dev rider (ride.ts). */
+function startRun(row: string, seed: number): { view: { w: number; h: number } } {
+  run = createSim({ ...firstRideStart(), view: viewOf(width / height) }, seed, capRow(row), buildModules());
+  scene.reset();
+  shown = run.state;
+  return { view: { w: run.state.view.w, h: run.state.view.h } };
+}
+
+/**
+ * Ride the run on to a stop: `seconds` of the rules' world clock, or the first boss's ring locked,
+ * `seconds` more of the fight, and then the first tick with a hit shape of the boss on the ground. The scene is ticked with every step's events, as the app ticks it.
+ */
+function rideTo(stop: 'clock' | 'ring', seconds: number): Record<string, number | string | boolean> {
+  if (!run) throw new Error('No run is started: call sceneDev.startRun first');
+  const sim = run;
+  const hz = settingNumber('sim_step_hz');
+  // The most steps a stop may take: the level's whole length twice over, overlays included.
+  const most = 2 * hz * firstLevelLengthS();
+  let lockedAt = -1;
+  const until = (state: State): boolean => {
+    if (stop === 'clock') return state.clock.tick >= seconds * hz;
+    if (lockedAt < 0 && state.boss?.ring?.locked) lockedAt = state.clock.tick;
+    if (lockedAt < 0 || state.clock.tick < lockedAt + seconds * hz) return false;
+    // The fight is stilled with a hit shape of the boss on the ground, if one comes within RING_WAIT_S more.
+    return state.hazards.some((h) => h.owner === 'boss' && h.phase !== 'spent') || state.clock.tick >= lockedAt + (seconds + RING_WAIT_S) * hz;
+  };
+  const out = rideUntil(sim, hz, most, until, (state, events) => scene.tick(state, events));
+  const st = sim.state;
+  return {
+    end: out.end, steps: out.steps, tick: st.clock.tick, clockS: st.clock.tick / hz, enemies: st.enemies.length, hazards: st.hazards.length,
+    warnings: st.hazards.filter((h) => h.raw === 0).length, bossHazards: st.hazards.filter((h) => h.owner === 'boss').length, gems: st.field.gems.length, hp: st.rider.hp, boss: st.boss ? st.boss.stage : 'none',
+    ringLocked: Boolean(st.boss?.ring?.locked), overlay: st.run.overlay ? st.run.overlay.kind : 'none', runEnd: st.run.end ? st.run.end.route : 'none',
+  };
+}
+
+/** How long the ring's still waits for a hit shape of the boss, in seconds of the clock: the dev page's own patience. */
+const RING_WAIT_S = 30;
+
+function firstLevelLengthS(): number {
+  if (!run) return 0;
+  return run.data.level(run.state.meta.start.level).lengthS;
 }
 
 const sceneDev = {
   width, height,
   load,
+  startRun,
+  rideTo,
   /** One picture on the canvas. */
   show(alpha: number, diagnostic: SceneDiagnostic): { parts: number; pool: number; dynamicShapes: number } {
     scene.setDiagnostic(diagnostic);
-    scene.draw(need().state, alpha);
+    scene.draw(need(), alpha);
     stage.renderer.render(top);
     finish(stage);
     return (scene as LevelView).counts();
@@ -68,13 +117,13 @@ const sceneDev = {
   },
   /** `n` calls of draw() alone, alpha stepping through a tick: the scene's own work for a picture. */
   drawOnly(n: number): number {
-    const state = need().state;
+    const state = need();
     for (let i = 0; i < n; i++) scene.draw(state, (i % 8) / 8);
     return n;
   },
   /** `n` pictures drawn and put on the canvas, each waited for. */
   drawAndRender(n: number): number {
-    const state = need().state;
+    const state = need();
     for (let i = 0; i < n; i++) {
       scene.draw(state, (i % 8) / 8);
       stage.renderer.render(top);

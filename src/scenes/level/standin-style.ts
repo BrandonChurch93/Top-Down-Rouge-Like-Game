@@ -13,10 +13,13 @@ export const COLOUR = {
   shadow: 0x0d1408,
   flash: 0xffffff,
   // The rider.
-  horse: 0x6b4428,
-  horseDark: 0x3f2616,
-  knight: 0xc9d2dc,
-  cape: 0xb3202a,
+  horse: 0xefe3c4,
+  horseDark: 0x8a6a45,
+  knight: 0xdfe8f2,
+  cape: 0x2f7dff,
+  riderMark: 0xffffff,
+  rim: 0x10140c,
+  warning: 0xd8f0ff,
   lance: 0xe8e0c8,
   // The marks of a form.
   elite: 0xffc93a,
@@ -51,6 +54,7 @@ export const COLOUR = {
   halo: 0xffffff,
   chestElite: 0xa8743a,
   chestBoss: 0xe0b84a,
+  chestWar: 0x8f2f2a,
   chestBand: 0x4a3018,
   chestLock: 0xfff4c2,
   crate: 0x8a6a42,
@@ -78,6 +82,10 @@ export const ALPHA = {
   halo: 0.5,
   trace: 0.6,
   tuft: 0.8,
+  riderMark: 0.55,
+  warningFill: 0.1,
+  warningGrow: 0.14,
+  warningEdge: 0.85,
 } as const;
 
 /** How long a mark of the scene's own stays, in seconds of the rules' clock. */
@@ -124,6 +132,14 @@ export const RATIO = {
   digitCrit: 0.7,
   digitStep: 0.62,
   numberRise: 2,
+  /** The dark rim round a body's mass, as a share of the body's radius. */
+  rim: 0.2,
+  /** The ground ring under the rider, as a share of the mount's half length. */
+  riderMark: 1.25,
+  /** A warning lane's edge line, and its chevrons' step and size, as shares of the lane's half width. */
+  warningEdge: 0.12,
+  chevronStep: 2.5,
+  chevron: 0.5,
 } as const;
 
 /** The ground's pattern repeats at this many L. A number of the stand-in's look alone. */

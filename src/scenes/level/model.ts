@@ -10,12 +10,22 @@ import { enemyById, ticksOf } from '../../sim/contract/index';
 import type { Enemy, Hazard, SimEvent, State } from '../../sim/contract/index';
 import {
   FLAG, FORMS_WITH_HEALTH, MOUNT_HALF_LENGTH_L, blankItem, bodyLook, coinLook, damageNumbersWord, gemLook, hazardLook,
-  pickupLook, pickupSize, propLook, riderRadius,
+  pickupLook, pickupSize, propLook, riderRadius, warningLook,
 } from './kinds';
 import type { DrawItem, ItemKind, RingLook } from './kinds';
 import { EFFECT_CAP, LIFE_S, RATIO } from './standin-style';
 
 type EffectKind = 'trace' | 'spark' | 'burst' | 'ring' | 'number';
+
+/**
+ * A hazard that is the warning of an event and no hurt: one that deals nothing (Hazard.raw 0, revision 1 of
+ * the contract; BALANCE.md l.325 to l.327). PICK (src/sim/contract/types.ts, Hazard.raw: the contract has no
+ * word for "a warning mark"): a raw of exactly 0 is read as that word. The ring's gap is read from the two
+ * keys the lead named (own.gapDir, own.gapL of src/sim/director/index.ts): a need of the contract.
+ */
+function isWarning(h: Hazard): boolean {
+  return h.raw === 0;
+}
 
 /**
  * A mark of the scene's own: it began at an event and lives a count of ticks. PICK
@@ -328,8 +338,24 @@ export class SceneModel {
     } else {
       throw new Error(`The scene has no row for the hazard shape "${(s as { kind: string }).kind}" (hazard ${h.id}, ${h.attack})`);
     }
-    it.look = hazardLook(s.kind, h.class);
     it.form = h.phase;
+    if (!shot && isWarning(h)) {
+      // The warning of an event (the director's ground mark): it deals nothing and is drawn as a notice.
+      it.kind = 'warning';
+      it.look = warningLook(s.kind);
+      if (s.kind === 'ring') {
+        // The ring's open gap: its bearing, and half its arc at the ring's middle (the gap's width over the radius).
+        const gapDir = h.own['gapDir'];
+        const gapL = h.own['gapL'];
+        const mid = (s.rInner + s.rOuter) / 2;
+        if (typeof gapDir === 'number' && typeof gapL === 'number' && mid > 0) {
+          it.angle = gapDir;
+          it.arc = Math.min(Math.PI, gapL / 2 / mid);
+        }
+      }
+    } else {
+      it.look = hazardLook(s.kind, h.class);
+    }
     if (h.phase === 'tell') {
       const from = this.hazardSeen.get(h.id) ?? now;
       const span = h.liveAt - from;
