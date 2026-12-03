@@ -2,6 +2,81 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## ELITES 4, the hand's side (Dec 3, 2026, 5:47 AM MT), branch agent/elites, code rev 1da69ebc
+
+By the lead's order of 5:32 AM MT (the manager's BUILD-25: one count of attacks under way for the land,
+ENEMIES-behaviours.md l.38, BALANCE.md l.331, ENEMIES-elites.md l.17). The count is the enemies' owner's
+(its rev ENEMIES BUDGET, STATED by about 7:40 AM MT, not on origin/agent/enemies at 5:46 AM MT). This rev
+is the hand's side of the seam the owner worded at 5:42 AM MT; it stands on ELITES 3 4278b00c and holds no
+newer main and no newer rev of the owner. The rev I mail as ELITES 4 is this one merged with the owner's.
+
+### 1. What the report said and what stands now
+
+- SAID (main's copy of this file, l.578 to l.579, under NOT DONE of ELITES 1): "Clipping at boundary walls
+  (LR71), the EscapeGap and clear-lane checks, the WarningBudget beyond `host.mayStart` at the card's start
+  (marks laid later in a card ask nothing)."
+- STANDS NOW, the WarningBudget: the hand counts nothing. It asks `host.place(e)` as its last question on
+  the tick a card would begin (after `host.mayStart`, the card's cooldown, its "When", the clear lane and
+  the sight line); true and the card begins on that tick, false and nothing begins, nothing is laid, and
+  the body asks again on the next tick it is ready. One place a body for the whole card: a card of several
+  strikes, the marks it lays later and a chained card ask nothing anew because the place is still the
+  body's. It says `host.free(e)` on the first tick nothing of the card can hurt (2 below).
+- STANDS NOW, the rest of that line: wall clipping of shots and strips is in since 3f2f71cb (ELITES 3,
+  section 4); the clear lane is in since ELITES 2; the EscapeGap of the pools waits on DV17 and DV18 on main
+  (built on a local branch, not pushed).
+- Until the owner's rev is merged the two calls are read by a cast where the host has them (`Places`,
+  play.ts); main's module has neither, so there the hand begins a card by `host.mayStart` alone, which is
+  the module's own count of elites, as before. MEASURED: tests/sim/enemies/elites/module.test.ts and
+  soak.test.ts (the real module of main) pass on this rev.
+
+### 2. When the place is given back (ENEMIES-behaviours.md l.38)
+
+"from first tell through last possible damage or active spawn cue, including linked attacks"; "Non-damaging
+buffs count while announced, not while their links sit on screen". `canHurt` (play.ts) is true while:
+
+- a mark of the body's card that hurts lies in its tell or live (a shot in flight after the recovery holds
+  the place: Sunburst Split-Orb, Glacial Cleave);
+- a mark that hurts waits to be laid (`bag.later`);
+- the act is in its tell, or the body turns to its next strike or its chained card, or it strikes with a
+  further strike or a chained card to come ("including linked attacks": Triple Briar Lunge, Tri-Orb Barrage,
+  Twin-Blade Rush into X-Cleave Finish hold one place from the first tell to the last hit).
+
+So a rally and a summon give the place back on the strike's first tick, which is the tick the links are on
+and every birth of the call is made (MEASURED for the four summons: every child's spawnTick is that tick).
+What a card leaves to the land (`own.stays`: pools, a ridge, when they are on this branch) holds no place.
+A held body does not think; its place is given back from the hand's `tick` when its last mark that hurts is
+gone. A body that leaves says nothing: the module frees the place of a body that is gone (the owner's word).
+
+One thing to know: a held body with a mark still waiting to be laid (Sunburst Split-Orb's split while the
+Sun-Priestess is frozen) keeps its place until it thaws and lays it, because the damage is still to come.
+
+### 3. Proof (MEASURED, 5:45 AM MT)
+
+- `npx tsc --noEmit`: exit 0. `npx vitest run tests/sim/enemies`: 47 files, 555 passed, 0 failed, 0 skipped.
+  No whole `npm test` and no `npm run build` on this rev (a trial runs; UNKNOWN).
+- Every card (32, `prove` in tests/sim/enemies/elites/bed.ts): the place is taken on the tell's first tick,
+  once, and given back once, on the first tick after the last on which a mark of it that hurts lay in its
+  tell or live; a card of no damage, on the strike's first tick.
+- Every tick of every bed of the folder (`placeHolds`): while a mark that hurts lies the place is held; a
+  held place is held for a card under way, such a mark or a mark waiting; the hand's note is the host's.
+- tests/sim/enemies/elites/places.test.ts (14): a refusal (nothing begins, nothing laid, asked on every
+  tick, begins on the tick a place is free); the place is asked after `mayStart` and after the "When"; the
+  three cards of several strikes with a rider who is struck; a shot in flight past the recovery; a held
+  body; a body that leaves; a rally; a zone that stays; the four summons.
+- Controls, each rule taken off play.ts alone, the elites' folder run (25 files, 250 tests), then restored
+  (`cmp` with the copy): the hand never asks, 85 fail; never gives, 98; gives at the card's end only, 49;
+  marks do not hold, 60; the tell does not hold, 15; links do not hold, 2; marks waiting do not hold, 1; a
+  refusal begins anyway, 2; a held body never gives, 1.
+
+### 4. NOT DONE in this rev
+
+- The owner's count itself, the plan's order for a free place and the StartGap: the owner's rev.
+- `places: true` on the Hand object, the casts dropped, `Enemy.pose` 'under' for "Burrowers underground",
+  `Hand.settle`: at the merge of the owner's rev.
+- The behaviour's own places of l.38 ("one of that behaviour's places"): an elite's card is no behaviour of
+  ENEMIES-behaviours.md; the hand asks the global place only. The switch on an unmarked strike: no card of
+  the 32 strikes with no mark on the ground through its tell (ELITES 3, section 3), so the hand reads none.
+
 ## ELITES 3 (Dec 3, 2026, 5:31 AM MT), branch agent/elites, code rev 8f16950b
 
 By the lead's order of 5:17 AM MT (the manager's BUILD-24, point 2, and its point 1 on `Enemy.act`). It
