@@ -1,0 +1,7 @@
+Image 1 is a part of the approved land painting of a top-down fantasy game, seen from a raised camera. Repaint its meadow as one square ground tile seen from straight above, flat, with no perspective, and with everything but the grass taken out: no paving slab, no loose stone, no worn path or bare patch of earth, no flower, no ruin, no shadow. Where those were, the same grass grows.
+
+Keep the painting of image 1's grass exactly: the crisp hand-painted blades and tufts, sharp at full size, the small sunlit tips, the tiny pale seeds and dry flecks, the little glimpses of warm tan soil between thin blades, and its colour: the deeper, varied green of its fuller grass, a dusky olive green that shifts from tuft to tuft between a cooler, darker green and a warmer, lighter one. Do not soften, blur or smooth it, and do not make it yellower or paler than image 1's fuller grass.
+
+Keep the blades and tufts as small as they are in image 1. Spread them evenly over the whole square, so that no area is clearly lighter, darker, barer or fuller than another and nothing stands out when the square is laid side by side with itself as a tile; the edges look like the middle.
+
+Even, shadowless, neutral light. No paving, no stones, no pebbles, no flowers, no paths, no bare patches, no cast shadows, no glow, no blur, no vignette, no frame, no people, no creatures, no props, no text, no letters, no numbers, no symbols, no marks.

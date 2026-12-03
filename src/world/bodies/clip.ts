@@ -205,6 +205,21 @@ function attackPose(a: AttackClips, state: 'tell' | 'strike' | 'recover', left: 
   return { clip: 'recovery', key: keyAt(c, t), t, squash: -sq * HUNCH_SHARE * Math.sin(Math.PI * share), tilt: tilt * (1 - easeInOut(share)), alpha: 1 };
 }
 
+/**
+ * The code's own, no number of the game: the share of a loop by which two bodies of neighbouring ids stand
+ * apart in it (the golden section, so that no run of ids falls into step and a crowd shows every key at once).
+ * PICK (game-plan/ENEMIES-animation.md l.66: "Play rate is painted keys over named phase seconds, not tied to
+ * display frames"; the plan sets the rate of a loop and no line of it sets where in the loop a body begins):
+ * the rate is the plan's, the place in the loop is the body's id.
+ */
+const APART_SHARE = (Math.sqrt(5) - 1) / 2;
+
+/** Where in a loop of `ticks` the body `id` stands at `now`: the rules' tick, moved on by the body's own share of the loop. */
+function phased(now: number, id: number, ticks: number): number {
+  const own = ((id * APART_SHARE) % 1) * ticks;
+  return (((now + own) % ticks) + ticks) % ticks;
+}
+
 /** The pose of a body at the moment `now` (ticks of the rules, with the share between two ticks). */
 export function poseAt(clips: BodyClips, at: Moment, now: number): Pose {
   const m = clips.motion, sq = m.squashShare, tilt = m.tiltRad;
@@ -229,11 +244,11 @@ export function poseAt(clips: BodyClips, at: Moment, now: number): Pose {
     return { clip: 'arrival', key: keyAt(c, t), t, squash: sq * Math.cos(Math.PI * share) * (1 - share), tilt: 0, alpha: 1 };
   }
   if (at.speed !== undefined && at.speed <= 0) {
-    const c = clips.idle, t = (((now + (at.id % c.ticks)) % c.ticks) + c.ticks) % c.ticks;
+    const c = clips.idle, t = phased(now, at.id, c.ticks);
     return { clip: 'idle', key: keyAt(c, t), t, squash: sq * BREATH_SHARE * Math.sin((TURN * t) / c.ticks), tilt: 0, alpha: 1 };
   }
-  // the walk: each body a step apart by its id, two bobs to a stride of two steps
-  const c = clips.move, t = (((now + (at.id % c.ticks)) % c.ticks) + c.ticks) % c.ticks;
+  // the walk: each body out of step with its neighbours by its id, two bobs to a stride of two steps
+  const c = clips.move, t = phased(now, at.id, c.ticks);
   return { clip: 'move', key: keyAt(c, t), t, squash: sq * BREATH_SHARE * Math.sin((TURN * 2 * t) / c.ticks), tilt: tilt * WALK_LEAN_SHARE, alpha: 1 };
 }
 
