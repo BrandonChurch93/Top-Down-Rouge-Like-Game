@@ -28,5 +28,6 @@
   "E064": [{"trigger":"attackBeat","key":"enemy_la3_venom_toad|Acid Glob and Puddle|tell"}],
   "E065": [{"trigger":"attackBeat","key":"enemy_la3_venom_toad|Acid Glob and Puddle|strike"}],
   "L032": [{"trigger":"attackBeat","key":"enemy_la4_obsidian_scarab_guard|Obsidian Lance-Charge|tell"}],
-  "L033": [{"trigger":"attackBeat","key":"enemy_la4_obsidian_scarab_guard|Obsidian Lance-Charge|strike"}]
+  "L033": [{"trigger":"attackBeat","key":"enemy_la4_obsidian_scarab_guard|Obsidian Lance-Charge|strike"}],
+  "W076": [{"trigger":"weaponFired","key":"the_wild_hunt|volley"}]
 }

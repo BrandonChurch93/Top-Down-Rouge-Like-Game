@@ -1,7 +1,7 @@
 // The printed footprint of a hazard as the scene lays it (src/sim/contract/types.ts, Hazard.mark, H7): which
 // hazards are ground, which are missiles, and the lane of a run with the part behind the body cleared.
 // Pure: the state's hazard and the tick, nothing kept, no clock.
-import type { AnyShape, Hazard, HazardMark, Shape } from '../../sim/contract/index';
+import type { AnyShape, Hazard, HazardMark } from '../../sim/contract/index';
 
 /** A lane as an item carries it: two ends on its middle line and its half width (a capsule's three). */
 export interface Lane { x0: number; y0: number; x1: number; y1: number; r: number }
@@ -37,9 +37,15 @@ export function printedOf(h: Hazard): HazardMark | null {
  * A missile: a live hazard spent by its first hit whose shape is a capsule, the place it was and the place it
  * is (types.ts, Hazard.once, Hazard.prev). One that carries a printed footprint is ground and no missile (the
  * lead's ruling above), but for the kinds of GROUND_AND_SHOT.
+ * One of the kind `none` is no missile either: it is a body's own blow (a regular's Hook, Cut-in, Shield
+ * Shove, Shell Snap, Back Kick; game-plan/ENEMIES-behaviours.md l.40, l.81, l.84), which the body's wind-up
+ * and strike picture show, and nothing of it is listed at all. A missile in flight carries no mark. So
+ * ruled by the lead on Dec 3, 2026, 12:10 PM MT: "a hazard of mark kind none is listed as nothing at all, a
+ * missile neither".
  */
 export function isShot(h: Hazard): boolean {
   if (h.phase !== 'live' || !h.once || h.shape.kind !== 'capsule') return false;
+  if (h.mark !== undefined && h.mark.kind === 'none') return false;
   const m = printedOf(h);
   return m === null || GROUND_AND_SHOT.includes(m.kind);
 }
@@ -86,8 +92,12 @@ export interface BodyCircle { x: number; y: number; r: number }
  * the leading body.
  * PICK (l.113 names no place where "behind" begins, and the state gives the scene the shape that hurts and
  * no other place of the body on the hazard): behind is behind the hindmost point of the shape that hurts
- * now, along the lane, so the ground being struck and the ground still to be struck stay drawn. A shape
- * that is neither a capsule nor a circle clears nothing. To undo: this function gives the lane back whole.
+ * now, along the lane, so the ground being struck and the ground still to be struck stay drawn. A box
+ * (the contract's owner, for all, Dec 3, 2026, 9:13 AM MT: "a reader of Hazard.shape takes AnyShape") is
+ * read by the same rule: its hindmost point along the lane is its hindmost corner, its middle less the
+ * reach of its half vector and of its half width along the lane; a box with no length has no way it lies,
+ * so its half width is taken whole. A shape that is none of the three (a sector, a ring) clears nothing.
+ * To undo: this function gives the lane back whole.
  * Where less of the lane is left than it is wide the two ends are one place, the far end (the same square
  * as laneOf's).
  * `body` (the lead's ruling of Dec 3, 2026, 8:41 AM MT: "the lane's cut lies at the back of the body's
@@ -97,7 +107,7 @@ export interface BodyCircle { x: number; y: number; r: number }
  * body whose circle does not touch the lane's band, or lies past either of its ends, cannot be crossed by a
  * cut of it and is not read. To undo: drop the test of `onLane`.
  */
-export function keptLane(lane: Lane, hurt: Shape, body: BodyCircle | null = null): Lane {
+export function keptLane(lane: Lane, hurt: AnyShape, body: BodyCircle | null = null): Lane {
   const dx = lane.x1 - lane.x0;
   const dy = lane.y1 - lane.y0;
   const len = Math.hypot(dx, dy);
@@ -108,7 +118,12 @@ export function keptLane(lane: Lane, hurt: Shape, body: BodyCircle | null = null
   let back: number;
   if (hurt.kind === 'capsule') back = Math.min(along(hurt.x0, hurt.y0), along(hurt.x1, hurt.y1)) - hurt.r;
   else if (hurt.kind === 'circle') back = along(hurt.x, hurt.y) - hurt.r;
-  else return lane;
+  else if (hurt.kind === 'box') {
+    const half = Math.hypot(hurt.hx, hurt.hy);
+    const reach = Math.abs(hurt.hx * ux + hurt.hy * uy);
+    const side = half > 0 ? Math.abs((-hurt.hy * ux + hurt.hx * uy) / half) : 1;
+    back = along(hurt.x, hurt.y) - reach - hurt.w * side;
+  } else return lane;
   if (body) {
     const at = along(body.x, body.y);
     const off = Math.abs((body.x - lane.x0) * -uy + (body.y - lane.y0) * ux);

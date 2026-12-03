@@ -1,0 +1,2019 @@
+{
+ "screen": "Store, layout B, dyes_item_short_gold_not_approved",
+ "screen_id": "store",
+ "shape": "computer",
+ "proposals": [
+  "CURE, computer at Text size 1.5: the stock is wide tiles (the name at the picture's right) in 1 column (the stock's give-way order).",
+  "CURE, computer at Text size 1.5: the rows are 211 high, not 207, so that whole rows fill the stock's window and nothing of the next row shows at rest (P2C-161 (d) (2): it showed 8 of 207 pt, under a third, and the rows' words ask their height, (d) (3)).",
+  "The pane of the selected thing is one size for every thing of a tab that can be bought: it keeps the room of the tallest name of that tab, the line's room and the plate. Why: nothing in the pane moves from card to card. A locked thing whose reason needs more height than that (a locked achievement at a larger Text size) takes it from the preview or the stock.",
+  "A locked or owned thing: its one line (or its lock lines) stands centred in the room the line and the plate take, with no coin and no price (store 3). Why: one place for the action and for the reason there is none.",
+  "Larger Text size, where two columns of tiles with the name under the picture do not hold a name or leave the picture under half of the tile: the stock keeps two columns as wide tiles (picture left, words right), and at the largest size one column of them. Why: the words keep their size, and more than one whole row stays in view (M55).",
+  "Phones at a larger Text size: the stock takes ONE step of its give-way order for all six tabs, the first at which every tab's cards hold their words and one row of them stands whole in the least window any case of that shape, Text size and device leaves (a NEW badge over the tabs, the key legend, the highest pane); where none does, the last step, the lowest card. Why: a card that never stands whole cannot be read in one look (P2C-70 (b)), and the stock does not change its form from tab to tab. At Text size 100% the cards stand as ruled (110 and 149).",
+  "A thing that cannot be bought, where its reason leaves the figure less than the least picture (the sideways phone at the largest Text size): the figure is not drawn, and the thing's name stands over its reason. Why: the reason is what the player needs there, and the thing's picture stands on its card beside the frame, in focus. It is the last step and changes the frame for that one thing.",
+  "Sideways phone: the preview's frame is 293 pt wide (P2C-102 (a), which amends line 542's 269) for all six tabs, on touch and with a controller; the Weapons preview takes the first step of its give-way order there (the medallion beside its words). At a larger Text size it may widen to half the page. Why: the frame does not jump from tab to tab; larger text takes room from the preview or the stock, never from a touch target (line 541).",
+  "The preview gives way in this order where its room is short: the show beside the name and the words; then the pool note leaves the preview and stands under the Found weapons heading. Why: the words keep their size and the action its place.",
+  "iPad and sideways phone: the two turns are named in the key legend, not under the arrows (P2C-70 (e)). Where the legend's second row leaves the preview no room (a controller, the largest Text size), the legend keeps the tabs' keys and Back and does not name the turns.",
+  "Computer and upright phone: the key legend carries the tabs' keys and Back; the plinth's turns are not said twice, their caps stand under the turn arrows. Why: the figure keeps its size with them (P2C-70 (e)); on the upright phone the legend with the two turns takes three rows (88 pt against 32) and leaves the stock 148 pt with a controller, under one card of 149.",
+  "Where the selected card is not in view from the top of the list, the stock is drawn scrolled so its row stands whole at the top of the window and the cut row is under it. Why: a cut row at the foot says there is more below (LR304); a cut row at the top shows names or prices without their pictures.",
+  "A thing gold can buy with gold enough: the rule with its diamond stands under the name, in the line's room, as painted; short of gold the line `Need N more gold.` takes that room. Why: the room is kept in every state (N11) and is never a hole. The sideways phone has no rule and keeps no room for it (P2C-74 (b)): the name stands straight over the button, and a thing short of gold takes the line's room from the figure, as a locked thing's lines do.",
+  "Sideways phone with keys or a controller: the two turn arrows are not drawn; the legend names the turns (P2C-74 (c)).",
+  "The low card is 110 pt on the upright phone (`store 1`, P2C-44) and 149 on the sideways phone, on all six tabs (P2C-70 (b)). On the iPad and the computer the tile is as high as lets two rows stand whole in the stock's window, one height in every state of a shape, and on every tab but one whose names take two lines (the computer's Dyes) (the paintings show two whole rows: about 245 by 250 pt and 495 by 388). Why: a second row cut through its pictures reads as broken.",
+  "NEW on a stock tile stands at the tile's upper right corner: on the picture's corner of a tile with its name under the picture, and on a wide row on the row's corner, never on the thing's picture nor on its name; where the name would meet it, the name yields (the lead, 8:21 PM MT Dec 1, point 3; a PROPOSAL of Project Planner). Why: the corner is where the tab carries its own (M53).",
+  "On the sideways phone, the iPad and the computer the stock stands in a frame of its own, as painted (UI75-4, UI75-2, UI75-1); on the upright phone it has none, as painted (UI75-3)."
+ ],
+ "text_scale": 1.5,
+ "elements": [
+  {
+   "name": "backdrop",
+   "box": [
+    0.0,
+    0.0,
+    1920.0,
+    1080.0
+   ],
+   "part": "floor.iron",
+   "bleed": true
+  },
+  {
+   "name": "header plate",
+   "box": [
+    48.0,
+    48.0,
+    1824.0,
+    128.0
+   ],
+   "part": "header.bar"
+  },
+  {
+   "name": "Back",
+   "box": [
+    68.0,
+    74.0,
+    76.0,
+    76.0
+   ],
+   "role": "iconbox",
+   "part": "button.iconbox",
+   "icon": "icon.back",
+   "icon_h": 38.0
+  },
+  {
+   "name": "wallet",
+   "box": [
+    1669.0,
+    73.0,
+    183.0,
+    78.0
+   ],
+   "role": "read",
+   "part": "plate.wallet",
+   "icon": "icon.coin",
+   "icon_h": 61.0,
+   "gap": 5.5,
+   "pad": [
+    29.5,
+    29.5
+   ],
+   "style": "number_gold",
+   "size": 46,
+   "scales": true,
+   "text": "0",
+   "free": true
+  },
+  {
+   "name": "header seal",
+   "box": [
+    784.5,
+    62.0,
+    100.0,
+    100.0
+   ],
+   "part": "seal",
+   "children": [
+    {
+     "name": "header seal star",
+     "box": [
+      26.0,
+      25.0,
+      48.0,
+      50.0
+     ],
+     "part": "seal.star.wax"
+    }
+   ]
+  },
+  {
+   "name": "screen title",
+   "box": [
+    895.5,
+    69.0,
+    240.0,
+    86.5
+   ],
+   "style": "title",
+   "size": 72.0,
+   "scales": false,
+   "align": "center",
+   "lines": 1,
+   "text_key": "menu.store.title"
+  },
+  {
+   "name": "key legend",
+   "box": [
+    48.0,
+    981.0,
+    750.5,
+    51.0
+   ],
+   "role": "read",
+   "children": [
+    {
+     "name": "cap Q",
+     "box": [
+      0.0,
+      0.0,
+      51.0,
+      51.0
+     ],
+     "part": "key.square",
+     "style": "small_bold",
+     "text": "Q",
+     "free": true,
+     "size": 26,
+     "scales": true
+    },
+    {
+     "name": "legend Previous Tab",
+     "box": [
+      56.5,
+      0.0,
+      239.0,
+      51.0
+     ],
+     "style": "small",
+     "size": 26,
+     "scales": true,
+     "align": "left",
+     "text_key": "menu.remap.previous_tab"
+    },
+    {
+     "name": "cap E",
+     "box": [
+      315.5,
+      0.0,
+      51.0,
+      51.0
+     ],
+     "part": "key.square",
+     "style": "small_bold",
+     "text": "E",
+     "free": true,
+     "size": 26,
+     "scales": true
+    },
+    {
+     "name": "legend Next Tab",
+     "box": [
+      372.0,
+      0.0,
+      162.0,
+      51.0
+     ],
+     "style": "small",
+     "size": 26,
+     "scales": true,
+     "align": "left",
+     "text_key": "menu.remap.next_tab"
+    },
+    {
+     "name": "cap Esc",
+     "box": [
+      554.0,
+      0.0,
+      83.0,
+      51.0
+     ],
+     "part": "key.wide",
+     "style": "small_bold",
+     "text": "Esc",
+     "free": true,
+     "size": 26,
+     "scales": true
+    },
+    {
+     "name": "legend BACK",
+     "box": [
+      642.5,
+      0.0,
+      108.0,
+      51.0
+     ],
+     "style": "small",
+     "size": 26,
+     "scales": true,
+     "align": "left",
+     "text_key": "menu.common.back"
+    }
+   ]
+  },
+  {
+   "name": "tabs",
+   "box": [
+    48.0,
+    187.0,
+    1824.0,
+    75.0
+   ],
+   "children": [
+    {
+     "name": "tab WEAPONS",
+     "box": [
+      0.0,
+      0.0,
+      288.5,
+      75.0
+     ],
+     "role": "tab",
+     "part": "tab",
+     "state": "unselected",
+     "style": "tab_unselected",
+     "pad": 26.0,
+     "size": 38.0,
+     "scales": false,
+     "text_key": "menu.store.tab_weapons",
+     "note": "tabs laid by RULINGS-G2 G2R-13 point 13, correction 13 and its point 18: step (b): one row of 6, each tab as wide as its word asks (the same room beside each label); every label 38 px on one line; 46.7 px or more beside every label; rows allowed: 1 (the writer named none)"
+    },
+    {
+     "name": "tab ARMOUR",
+     "box": [
+      299.5,
+      0.0,
+      269.5,
+      75.0
+     ],
+     "role": "tab",
+     "part": "tab",
+     "state": "unselected",
+     "style": "tab_unselected",
+     "pad": 26.0,
+     "size": 38.0,
+     "scales": false,
+     "text_key": "menu.store.tab_armour"
+    },
+    {
+     "name": "tab DYES",
+     "box": [
+      580.0,
+      0.0,
+      192.5,
+      75.0
+     ],
+     "role": "tab",
+     "part": "tab",
+     "state": "selected",
+     "style": "tab_selected",
+     "pad": 26.0,
+     "size": 38.0,
+     "scales": false,
+     "text_key": "menu.store.tab_dyes"
+    },
+    {
+     "name": "tab BANNERS",
+     "box": [
+      783.5,
+      0.0,
+      277.5,
+      75.0
+     ],
+     "role": "tab",
+     "part": "tab",
+     "state": "unselected",
+     "style": "tab_unselected",
+     "pad": 26.0,
+     "size": 38.0,
+     "scales": false,
+     "text_key": "menu.store.tab_banners"
+    },
+    {
+     "name": "tab CARD FRAMES",
+     "box": [
+      1072.0,
+      0.0,
+      373.0,
+      75.0
+     ],
+     "role": "tab",
+     "part": "tab",
+     "state": "unselected",
+     "style": "tab_unselected",
+     "pad": 26.0,
+     "size": 38.0,
+     "scales": false,
+     "text_key": "menu.store.tab_card_frames"
+    },
+    {
+     "name": "tab HORSE CLOTH",
+     "box": [
+      1456.0,
+      0.0,
+      368.0,
+      75.0
+     ],
+     "role": "tab",
+     "part": "tab",
+     "state": "unselected",
+     "style": "tab_unselected",
+     "pad": 26.0,
+     "size": 38.0,
+     "scales": false,
+     "text_key": "menu.store.tab_horse_cloth"
+    }
+   ]
+  },
+  {
+   "name": "card preview",
+   "box": [
+    1070.5,
+    273.0,
+    801.5,
+    697.0
+   ],
+   "part": "card.frame.dark"
+  },
+  {
+   "name": "plinth",
+   "box": [
+    1285.5,
+    569.0,
+    371.0,
+    90.0
+   ],
+   "part": "plinth"
+  },
+  {
+   "name": "preview art dye_azure_and_gold",
+   "box": [
+    1242.0,
+    287.0,
+    458.5,
+    314.0
+   ],
+   "picture": "art/cache/dye_azure_and_gold.webp",
+   "fit": "contain"
+  },
+  {
+   "name": "Turn left",
+   "box": [
+    1084.5,
+    526.0,
+    76.0,
+    76.0
+   ],
+   "role": "iconbox",
+   "icon": "icon.turn_left",
+   "icon_h": 38.0
+  },
+  {
+   "name": "Turn right",
+   "box": [
+    1782.0,
+    526.0,
+    76.0,
+    76.0
+   ],
+   "role": "iconbox",
+   "children": [
+    {
+     "name": "Turn right arrow",
+     "box": [
+      22.0,
+      19.0,
+      32.0,
+      38.0
+     ],
+     "part": "icon.turn_left",
+     "flip": "h"
+    }
+   ]
+  },
+  {
+   "name": "turn cap [",
+   "box": [
+    1097.0,
+    607.5,
+    51.0,
+    51.0
+   ],
+   "part": "key.square",
+   "style": "small_bold",
+   "text": "[",
+   "free": true,
+   "size": 26,
+   "scales": true
+  },
+  {
+   "name": "turn cap ]",
+   "box": [
+    1794.5,
+    607.5,
+    51.0,
+    51.0
+   ],
+   "part": "key.square",
+   "style": "small_bold",
+   "text": "]",
+   "free": true,
+   "size": 26,
+   "scales": true
+  },
+  {
+   "name": "card stock frame",
+   "box": [
+    48.0,
+    273.0,
+    1002.0,
+    697.0
+   ],
+   "part": "card.frame.dark"
+  },
+  {
+   "name": "stock",
+   "clip": "y",
+   "box": [
+    62.0,
+    287.0,
+    974.0,
+    669.0
+   ],
+   "content_h": 5331.0,
+   "children": [
+    {
+     "name": "tile Original Colours",
+     "box": [
+      7.0,
+      7.0,
+      942.5,
+      211.0
+     ],
+     "role": "row",
+     "fill": "#41291d",
+     "stroke": "#9e6d3d",
+     "stroke_w": 3.0,
+     "cut": 4.0,
+     "note": "STAND-IN: the rim and the ground of a wide tile are drawn by code in the colours of well.art, until well.art is painted as a nine-slice (fourth corrections, point 21 (a); redraw order 1.13; K)",
+     "children": [
+      {
+       "name": "Original Colours picture",
+       "box": [
+        3.0,
+        3.0,
+        205.0,
+        205.0
+       ],
+       "picture": "art/cache/knight.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "Original Colours name",
+       "box": [
+        213.5,
+        13.5,
+        720.5,
+        137.0
+       ],
+       "style": "heading",
+       "size": 42,
+       "scales": true,
+       "lines": 2,
+       "name_id": "dye_default"
+      },
+      {
+       "name": "Original Colours line 1",
+       "box": [
+        213.5,
+        150.5,
+        720.5,
+        47.0
+       ],
+       "style": "small",
+       "size": 26,
+       "scales": true,
+       "text_key": "menu.store.owned"
+      }
+     ]
+    },
+    {
+     "name": "tile Steel dye",
+     "box": [
+      7.0,
+      229.0,
+      942.5,
+      211.0
+     ],
+     "role": "row",
+     "fill": "#41291d",
+     "stroke": "#9e6d3d",
+     "stroke_w": 3.0,
+     "cut": 4.0,
+     "children": [
+      {
+       "name": "Steel dye picture",
+       "box": [
+        3.0,
+        3.0,
+        205.0,
+        205.0
+       ],
+       "picture": "art/cache/dye_steel.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "Steel dye name",
+       "box": [
+        213.5,
+        5.0,
+        720.5,
+        137.0
+       ],
+       "style": "heading",
+       "size": 42,
+       "scales": true,
+       "lines": 2,
+       "name_id": "dye_steel"
+      },
+      {
+       "name": "Steel dye line 1",
+       "box": [
+        213.5,
+        142.0,
+        720.5,
+        64.0
+       ],
+       "style": "number",
+       "size": 38,
+       "scales": true,
+       "lines": 2,
+       "icon": "icon.coin",
+       "icon_h": 50.5,
+       "gap": 5.5,
+       "text_key": "menu.store.price",
+       "vars": {
+        "price": "250"
+       }
+      }
+     ]
+    },
+    {
+     "name": "tile Fire dye",
+     "box": [
+      7.0,
+      451.0,
+      942.5,
+      211.0
+     ],
+     "role": "row",
+     "fill": "#41291d",
+     "stroke": "#9e6d3d",
+     "stroke_w": 3.0,
+     "cut": 4.0,
+     "children": [
+      {
+       "name": "Fire dye picture",
+       "box": [
+        3.0,
+        3.0,
+        205.0,
+        205.0
+       ],
+       "picture": "art/cache/dye_fire.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "Fire dye name",
+       "box": [
+        213.5,
+        5.0,
+        720.5,
+        137.0
+       ],
+       "style": "heading",
+       "size": 42,
+       "scales": true,
+       "lines": 2,
+       "name_id": "dye_fire"
+      },
+      {
+       "name": "Fire dye line 1",
+       "box": [
+        213.5,
+        142.0,
+        720.5,
+        64.0
+       ],
+       "style": "number",
+       "size": 38,
+       "scales": true,
+       "lines": 2,
+       "icon": "icon.coin",
+       "icon_h": 50.5,
+       "gap": 5.5,
+       "text_key": "menu.store.price",
+       "vars": {
+        "price": "250"
+       }
+      }
+     ]
+    },
+    {
+     "name": "tile Frost dye",
+     "box": [
+      7.0,
+      673.0,
+      942.5,
+      211.0
+     ],
+     "role": "row",
+     "fill": "#41291d",
+     "stroke": "#9e6d3d",
+     "stroke_w": 3.0,
+     "cut": 4.0,
+     "children": [
+      {
+       "name": "Frost dye picture",
+       "box": [
+        3.0,
+        3.0,
+        205.0,
+        205.0
+       ],
+       "picture": "art/cache/dye_frost.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "Frost dye name",
+       "box": [
+        213.5,
+        5.0,
+        720.5,
+        137.0
+       ],
+       "style": "heading",
+       "size": 42,
+       "scales": true,
+       "lines": 2,
+       "name_id": "dye_frost"
+      },
+      {
+       "name": "Frost dye line 1",
+       "box": [
+        213.5,
+        142.0,
+        720.5,
+        64.0
+       ],
+       "style": "number",
+       "size": 38,
+       "scales": true,
+       "lines": 2,
+       "icon": "icon.coin",
+       "icon_h": 50.5,
+       "gap": 5.5,
+       "text_key": "menu.store.price",
+       "vars": {
+        "price": "250"
+       }
+      }
+     ]
+    },
+    {
+     "name": "tile Storm dye",
+     "box": [
+      7.0,
+      895.0,
+      942.5,
+      211.0
+     ],
+     "role": "row",
+     "fill": "#41291d",
+     "stroke": "#9e6d3d",
+     "stroke_w": 3.0,
+     "cut": 4.0,
+     "children": [
+      {
+       "name": "Storm dye picture",
+       "box": [
+        3.0,
+        3.0,
+        205.0,
+        205.0
+       ],
+       "picture": "art/cache/dye_storm.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "Storm dye name",
+       "box": [
+        213.5,
+        5.0,
+        720.5,
+        137.0
+       ],
+       "style": "heading",
+       "size": 42,
+       "scales": true,
+       "lines": 2,
+       "name_id": "dye_storm"
+      },
+      {
+       "name": "Storm dye line 1",
+       "box": [
+        213.5,
+        142.0,
+        720.5,
+        64.0
+       ],
+       "style": "number",
+       "size": 38,
+       "scales": true,
+       "lines": 2,
+       "icon": "icon.coin",
+       "icon_h": 50.5,
+       "gap": 5.5,
+       "text_key": "menu.store.price",
+       "vars": {
+        "price": "250"
+       }
+      }
+     ]
+    },
+    {
+     "name": "tile Holy dye",
+     "box": [
+      7.0,
+      1117.0,
+      942.5,
+      211.0
+     ],
+     "role": "row",
+     "fill": "#41291d",
+     "stroke": "#9e6d3d",
+     "stroke_w": 3.0,
+     "cut": 4.0,
+     "children": [
+      {
+       "name": "Holy dye picture",
+       "box": [
+        3.0,
+        3.0,
+        205.0,
+        205.0
+       ],
+       "picture": "art/cache/dye_holy.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "Holy dye name",
+       "box": [
+        213.5,
+        5.0,
+        720.5,
+        137.0
+       ],
+       "style": "heading",
+       "size": 42,
+       "scales": true,
+       "lines": 2,
+       "name_id": "dye_holy"
+      },
+      {
+       "name": "Holy dye line 1",
+       "box": [
+        213.5,
+        142.0,
+        720.5,
+        64.0
+       ],
+       "style": "number",
+       "size": 38,
+       "scales": true,
+       "lines": 2,
+       "icon": "icon.coin",
+       "icon_h": 50.5,
+       "gap": 5.5,
+       "text_key": "menu.store.price",
+       "vars": {
+        "price": "250"
+       }
+      }
+     ]
+    },
+    {
+     "name": "tile Blight dye",
+     "box": [
+      7.0,
+      1339.0,
+      942.5,
+      211.0
+     ],
+     "role": "row",
+     "fill": "#41291d",
+     "stroke": "#9e6d3d",
+     "stroke_w": 3.0,
+     "cut": 4.0,
+     "children": [
+      {
+       "name": "Blight dye picture",
+       "box": [
+        3.0,
+        3.0,
+        205.0,
+        205.0
+       ],
+       "picture": "art/cache/dye_blight.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "Blight dye name",
+       "box": [
+        213.5,
+        5.0,
+        720.5,
+        137.0
+       ],
+       "style": "heading",
+       "size": 42,
+       "scales": true,
+       "lines": 2,
+       "name_id": "dye_blight"
+      },
+      {
+       "name": "Blight dye line 1",
+       "box": [
+        213.5,
+        142.0,
+        720.5,
+        64.0
+       ],
+       "style": "number",
+       "size": 38,
+       "scales": true,
+       "lines": 2,
+       "icon": "icon.coin",
+       "icon_h": 50.5,
+       "gap": 5.5,
+       "text_key": "menu.store.price",
+       "vars": {
+        "price": "250"
+       }
+      }
+     ]
+    },
+    {
+     "name": "tile Azure and gold",
+     "box": [
+      7.0,
+      1561.0,
+      942.5,
+      211.0
+     ],
+     "role": "row",
+     "fill": "#41291d",
+     "stroke": "#9e6d3d",
+     "stroke_w": 3.0,
+     "cut": 4.0,
+     "effect": "glow_gold_soft",
+     "children": [
+      {
+       "name": "Azure and gold picture",
+       "box": [
+        3.0,
+        3.0,
+        205.0,
+        205.0
+       ],
+       "picture": "art/cache/dye_azure_and_gold.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "Azure and gold gold rim",
+       "box": [
+        0.0,
+        0.0,
+        942.5,
+        211.0
+       ],
+       "stroke": "#ffcf4f",
+       "stroke_w": 3.0,
+       "cut": 4.0,
+       "note": "STAND-IN: a gold line drawn by code over the iron rim, with the tool's glow, stands in for `well.art.chosen` on a tile whose rim is drawn by code: the kit's chosen tile is painted in one shape (G2R-13 point 29; K)"
+      },
+      {
+       "name": "Azure and gold name",
+       "box": [
+        213.5,
+        5.0,
+        720.5,
+        137.0
+       ],
+       "style": "item_name",
+       "size": 42,
+       "scales": true,
+       "lines": 2,
+       "name_id": "dye_azure_and_gold"
+      },
+      {
+       "name": "Azure and gold line 1",
+       "box": [
+        213.5,
+        142.0,
+        720.5,
+        64.0
+       ],
+       "style": "number",
+       "size": 38,
+       "scales": true,
+       "lines": 2,
+       "icon": "icon.coin",
+       "icon_h": 50.5,
+       "gap": 5.5,
+       "text_key": "menu.store.price",
+       "vars": {
+        "price": "250"
+       }
+      }
+     ]
+    },
+    {
+     "name": "tile Forest green and silver",
+     "box": [
+      7.0,
+      1783.0,
+      942.5,
+      211.0
+     ],
+     "role": "row",
+     "fill": "#41291d",
+     "stroke": "#9e6d3d",
+     "stroke_w": 3.0,
+     "cut": 4.0,
+     "children": [
+      {
+       "name": "Forest green and silver picture",
+       "box": [
+        3.0,
+        3.0,
+        205.0,
+        205.0
+       ],
+       "picture": "art/cache/dye_forest_green_and_silver.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "Forest green and silver name",
+       "box": [
+        213.5,
+        5.0,
+        720.5,
+        137.0
+       ],
+       "style": "heading",
+       "size": 42,
+       "scales": true,
+       "lines": 2,
+       "name_id": "dye_forest_green_and_silver"
+      },
+      {
+       "name": "Forest green and silver line 1",
+       "box": [
+        213.5,
+        142.0,
+        720.5,
+        64.0
+       ],
+       "style": "number",
+       "size": 38,
+       "scales": true,
+       "lines": 2,
+       "icon": "icon.coin",
+       "icon_h": 50.5,
+       "gap": 5.5,
+       "text_key": "menu.store.price",
+       "vars": {
+        "price": "250"
+       }
+      }
+     ]
+    },
+    {
+     "name": "tile Sand and turquoise",
+     "box": [
+      7.0,
+      2005.0,
+      942.5,
+      211.0
+     ],
+     "role": "row",
+     "fill": "#41291d",
+     "stroke": "#9e6d3d",
+     "stroke_w": 3.0,
+     "cut": 4.0,
+     "children": [
+      {
+       "name": "Sand and turquoise picture",
+       "box": [
+        3.0,
+        3.0,
+        205.0,
+        205.0
+       ],
+       "picture": "art/cache/dye_sand_and_turquoise.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "Sand and turquoise name",
+       "box": [
+        213.5,
+        5.0,
+        720.5,
+        137.0
+       ],
+       "style": "heading",
+       "size": 42,
+       "scales": true,
+       "lines": 2,
+       "name_id": "dye_sand_and_turquoise"
+      },
+      {
+       "name": "Sand and turquoise line 1",
+       "box": [
+        213.5,
+        142.0,
+        720.5,
+        64.0
+       ],
+       "style": "number",
+       "size": 38,
+       "scales": true,
+       "lines": 2,
+       "icon": "icon.coin",
+       "icon_h": 50.5,
+       "gap": 5.5,
+       "text_key": "menu.store.price",
+       "vars": {
+        "price": "250"
+       }
+      }
+     ]
+    },
+    {
+     "name": "tile Royal purple and silver",
+     "box": [
+      7.0,
+      2227.0,
+      942.5,
+      211.0
+     ],
+     "role": "row",
+     "fill": "#41291d",
+     "stroke": "#9e6d3d",
+     "stroke_w": 3.0,
+     "cut": 4.0,
+     "children": [
+      {
+       "name": "Royal purple and silver picture",
+       "box": [
+        3.0,
+        3.0,
+        205.0,
+        205.0
+       ],
+       "picture": "art/cache/dye_royal_purple_and_silver.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "Royal purple and silver name",
+       "box": [
+        213.5,
+        5.0,
+        720.5,
+        137.0
+       ],
+       "style": "heading",
+       "size": 42,
+       "scales": true,
+       "lines": 2,
+       "name_id": "dye_royal_purple_and_silver"
+      },
+      {
+       "name": "Royal purple and silver line 1",
+       "box": [
+        213.5,
+        142.0,
+        720.5,
+        64.0
+       ],
+       "style": "number",
+       "size": 38,
+       "scales": true,
+       "lines": 2,
+       "icon": "icon.coin",
+       "icon_h": 50.5,
+       "gap": 5.5,
+       "text_key": "menu.store.price",
+       "vars": {
+        "price": "250"
+       }
+      }
+     ]
+    },
+    {
+     "name": "tile Tarnished finish",
+     "box": [
+      7.0,
+      2449.0,
+      942.5,
+      211.0
+     ],
+     "role": "row",
+     "fill": "#41291d",
+     "stroke": "#9e6d3d",
+     "stroke_w": 3.0,
+     "cut": 4.0,
+     "children": [
+      {
+       "name": "Tarnished finish picture",
+       "box": [
+        3.0,
+        3.0,
+        205.0,
+        205.0
+       ],
+       "picture": "art/cache/dye_tarnished.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "Tarnished finish name",
+       "box": [
+        213.5,
+        5.0,
+        720.5,
+        137.0
+       ],
+       "style": "heading",
+       "size": 42,
+       "scales": true,
+       "lines": 2,
+       "name_id": "dye_tarnished"
+      },
+      {
+       "name": "Tarnished finish line 1",
+       "box": [
+        213.5,
+        142.0,
+        720.5,
+        64.0
+       ],
+       "style": "number",
+       "size": 38,
+       "scales": true,
+       "lines": 2,
+       "icon": "icon.coin",
+       "icon_h": 50.5,
+       "gap": 5.5,
+       "text_key": "menu.store.price",
+       "vars": {
+        "price": "400"
+       }
+      }
+     ]
+    },
+    {
+     "name": "tile Gilded finish",
+     "box": [
+      7.0,
+      2671.0,
+      942.5,
+      211.0
+     ],
+     "role": "row",
+     "fill": "#41291d",
+     "stroke": "#9e6d3d",
+     "stroke_w": 3.0,
+     "cut": 4.0,
+     "children": [
+      {
+       "name": "Gilded finish picture",
+       "box": [
+        3.0,
+        3.0,
+        205.0,
+        205.0
+       ],
+       "picture": "art/cache/dye_gilded.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "Gilded finish name",
+       "box": [
+        213.5,
+        5.0,
+        720.5,
+        137.0
+       ],
+       "style": "heading",
+       "size": 42,
+       "scales": true,
+       "lines": 2,
+       "name_id": "dye_gilded"
+      },
+      {
+       "name": "Gilded finish line 1",
+       "box": [
+        213.5,
+        142.0,
+        720.5,
+        64.0
+       ],
+       "style": "number",
+       "size": 38,
+       "scales": true,
+       "lines": 2,
+       "icon": "icon.coin",
+       "icon_h": 50.5,
+       "gap": 5.5,
+       "text_key": "menu.store.price",
+       "vars": {
+        "price": "400"
+       }
+      }
+     ]
+    },
+    {
+     "name": "tile Blackened finish",
+     "box": [
+      7.0,
+      2893.0,
+      942.5,
+      211.0
+     ],
+     "role": "row",
+     "fill": "#41291d",
+     "stroke": "#9e6d3d",
+     "stroke_w": 3.0,
+     "cut": 4.0,
+     "children": [
+      {
+       "name": "Blackened finish picture",
+       "box": [
+        3.0,
+        3.0,
+        205.0,
+        205.0
+       ],
+       "picture": "art/cache/dye_blackened.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "Blackened finish name",
+       "box": [
+        213.5,
+        5.0,
+        720.5,
+        137.0
+       ],
+       "style": "heading",
+       "size": 42,
+       "scales": true,
+       "lines": 2,
+       "name_id": "dye_blackened"
+      },
+      {
+       "name": "Blackened finish line 1",
+       "box": [
+        213.5,
+        142.0,
+        720.5,
+        64.0
+       ],
+       "style": "number",
+       "size": 38,
+       "scales": true,
+       "lines": 2,
+       "icon": "icon.coin",
+       "icon_h": 50.5,
+       "gap": 5.5,
+       "text_key": "menu.store.price",
+       "vars": {
+        "price": "400"
+       }
+      }
+     ]
+    },
+    {
+     "name": "tile Pale bone finish",
+     "box": [
+      7.0,
+      3115.0,
+      942.5,
+      211.0
+     ],
+     "role": "row",
+     "fill": "#41291d",
+     "stroke": "#9e6d3d",
+     "stroke_w": 3.0,
+     "cut": 4.0,
+     "children": [
+      {
+       "name": "Pale bone finish picture",
+       "box": [
+        3.0,
+        3.0,
+        205.0,
+        205.0
+       ],
+       "picture": "art/cache/dye_pale_bone.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "Pale bone finish name",
+       "box": [
+        213.5,
+        5.0,
+        720.5,
+        137.0
+       ],
+       "style": "heading",
+       "size": 42,
+       "scales": true,
+       "lines": 2,
+       "name_id": "dye_pale_bone"
+      },
+      {
+       "name": "Pale bone finish line 1",
+       "box": [
+        213.5,
+        142.0,
+        720.5,
+        64.0
+       ],
+       "style": "number",
+       "size": 38,
+       "scales": true,
+       "lines": 2,
+       "icon": "icon.coin",
+       "icon_h": 50.5,
+       "gap": 5.5,
+       "text_key": "menu.store.price",
+       "vars": {
+        "price": "400"
+       }
+      }
+     ]
+    },
+    {
+     "name": "tile Yellow and black",
+     "box": [
+      7.0,
+      3337.0,
+      942.5,
+      211.0
+     ],
+     "role": "row",
+     "fill": "#41291d",
+     "stroke": "#9e6d3d",
+     "stroke_w": 3.0,
+     "cut": 4.0,
+     "children": [
+      {
+       "name": "Yellow and black picture",
+       "box": [
+        3.0,
+        3.0,
+        205.0,
+        205.0
+       ],
+       "picture": "art/cache/dye_yellow_and_black.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "Yellow and black name",
+       "box": [
+        213.5,
+        5.0,
+        720.5,
+        137.0
+       ],
+       "style": "heading",
+       "size": 42,
+       "scales": true,
+       "lines": 2,
+       "name_id": "dye_yellow_and_black"
+      },
+      {
+       "name": "Yellow and black line 1",
+       "box": [
+        213.5,
+        142.0,
+        720.5,
+        64.0
+       ],
+       "style": "number",
+       "size": 38,
+       "scales": true,
+       "lines": 2,
+       "icon": "icon.coin",
+       "icon_h": 50.5,
+       "gap": 5.5,
+       "text_key": "menu.store.price",
+       "vars": {
+        "price": "400"
+       }
+      }
+     ]
+    },
+    {
+     "name": "tile Black and white dye, quartered",
+     "box": [
+      7.0,
+      3559.0,
+      942.5,
+      211.0
+     ],
+     "role": "row",
+     "fill": "#41291d",
+     "stroke": "#9e6d3d",
+     "stroke_w": 3.0,
+     "cut": 4.0,
+     "children": [
+      {
+       "name": "Black and white dye, quartered picture",
+       "box": [
+        3.0,
+        3.0,
+        205.0,
+        205.0
+       ],
+       "picture": "art/cache/dye_black_and_white.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "Black and white dye, quartered name",
+       "box": [
+        213.5,
+        5.0,
+        720.5,
+        137.0
+       ],
+       "style": "heading",
+       "size": 42,
+       "scales": true,
+       "lines": 2,
+       "name_id": "dye_black_and_white"
+      },
+      {
+       "name": "Black and white dye, quartered line 1",
+       "box": [
+        213.5,
+        142.0,
+        720.5,
+        64.0
+       ],
+       "style": "number",
+       "size": 38,
+       "scales": true,
+       "lines": 2,
+       "icon": "icon.coin",
+       "icon_h": 50.5,
+       "gap": 5.5,
+       "text_key": "menu.store.price",
+       "vars": {
+        "price": "400"
+       }
+      }
+     ]
+    },
+    {
+     "name": "tile Verdigris copper",
+     "box": [
+      7.0,
+      3781.0,
+      942.5,
+      211.0
+     ],
+     "role": "row",
+     "fill": "#41291d",
+     "stroke": "#9e6d3d",
+     "stroke_w": 3.0,
+     "cut": 4.0,
+     "children": [
+      {
+       "name": "Verdigris copper picture",
+       "box": [
+        3.0,
+        3.0,
+        205.0,
+        205.0
+       ],
+       "picture": "art/cache/dye_verdigris_copper.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "Verdigris copper name",
+       "box": [
+        213.5,
+        5.0,
+        720.5,
+        137.0
+       ],
+       "style": "heading",
+       "size": 42,
+       "scales": true,
+       "lines": 2,
+       "name_id": "dye_verdigris_copper"
+      },
+      {
+       "name": "Verdigris copper line 1",
+       "box": [
+        213.5,
+        142.0,
+        720.5,
+        64.0
+       ],
+       "style": "number",
+       "size": 38,
+       "scales": true,
+       "lines": 2,
+       "icon": "icon.coin",
+       "icon_h": 50.5,
+       "gap": 5.5,
+       "text_key": "menu.store.price",
+       "vars": {
+        "price": "400"
+       }
+      }
+     ]
+    },
+    {
+     "name": "tile Patterned Damascus steel",
+     "box": [
+      7.0,
+      4003.0,
+      942.5,
+      211.0
+     ],
+     "role": "row",
+     "fill": "#41291d",
+     "stroke": "#9e6d3d",
+     "stroke_w": 3.0,
+     "cut": 4.0,
+     "children": [
+      {
+       "name": "Patterned Damascus steel picture",
+       "box": [
+        3.0,
+        3.0,
+        205.0,
+        205.0
+       ],
+       "picture": "art/cache/dye_damascus_steel.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "Patterned Damascus steel name",
+       "box": [
+        213.5,
+        5.0,
+        720.5,
+        137.0
+       ],
+       "style": "heading",
+       "size": 42,
+       "scales": true,
+       "lines": 2,
+       "name_id": "dye_damascus_steel"
+      },
+      {
+       "name": "Patterned Damascus steel line 1",
+       "box": [
+        213.5,
+        142.0,
+        720.5,
+        64.0
+       ],
+       "style": "number",
+       "size": 38,
+       "scales": true,
+       "lines": 2,
+       "icon": "icon.coin",
+       "icon_h": 50.5,
+       "gap": 5.5,
+       "text_key": "menu.store.price",
+       "vars": {
+        "price": "400"
+       }
+      }
+     ]
+    },
+    {
+     "name": "tile Hammered bronze",
+     "box": [
+      7.0,
+      4225.0,
+      942.5,
+      211.0
+     ],
+     "role": "row",
+     "fill": "#41291d",
+     "stroke": "#9e6d3d",
+     "stroke_w": 3.0,
+     "cut": 4.0,
+     "children": [
+      {
+       "name": "Hammered bronze picture",
+       "box": [
+        3.0,
+        3.0,
+        205.0,
+        205.0
+       ],
+       "picture": "art/cache/dye_hammered_bronze.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "Hammered bronze name",
+       "box": [
+        213.5,
+        5.0,
+        720.5,
+        137.0
+       ],
+       "style": "heading",
+       "size": 42,
+       "scales": true,
+       "lines": 2,
+       "name_id": "dye_hammered_bronze"
+      },
+      {
+       "name": "Hammered bronze line 1",
+       "box": [
+        213.5,
+        142.0,
+        720.5,
+        64.0
+       ],
+       "style": "number",
+       "size": 38,
+       "scales": true,
+       "lines": 2,
+       "icon": "icon.coin",
+       "icon_h": 50.5,
+       "gap": 5.5,
+       "text_key": "menu.store.price",
+       "vars": {
+        "price": "400"
+       }
+      }
+     ]
+    },
+    {
+     "name": "tile Weathered stone",
+     "box": [
+      7.0,
+      4447.0,
+      942.5,
+      211.0
+     ],
+     "role": "row",
+     "fill": "#41291d",
+     "stroke": "#9e6d3d",
+     "stroke_w": 3.0,
+     "cut": 4.0,
+     "children": [
+      {
+       "name": "Weathered stone picture",
+       "box": [
+        3.0,
+        3.0,
+        205.0,
+        205.0
+       ],
+       "picture": "art/cache/dye_weathered_stone.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "Weathered stone name",
+       "box": [
+        213.5,
+        5.0,
+        720.5,
+        137.0
+       ],
+       "style": "heading",
+       "size": 42,
+       "scales": true,
+       "lines": 2,
+       "name_id": "dye_weathered_stone"
+      },
+      {
+       "name": "Weathered stone line 1",
+       "box": [
+        213.5,
+        142.0,
+        720.5,
+        64.0
+       ],
+       "style": "number",
+       "size": 38,
+       "scales": true,
+       "lines": 2,
+       "icon": "icon.coin",
+       "icon_h": 50.5,
+       "gap": 5.5,
+       "text_key": "menu.store.price",
+       "vars": {
+        "price": "400"
+       }
+      }
+     ]
+    },
+    {
+     "name": "tile Galaxy dye",
+     "box": [
+      7.0,
+      4669.0,
+      942.5,
+      211.0
+     ],
+     "role": "row",
+     "fill": "#41291d",
+     "stroke": "#9e6d3d",
+     "stroke_w": 3.0,
+     "cut": 4.0,
+     "note": "STAND-IN for `well.art.locked` on a tile whose rim is drawn by code (the kit's locked tile is painted in one shape): the thing is drawn in full colour and the padlock is laid by code at its foot (G2R-13 point 30; K)",
+     "children": [
+      {
+       "name": "Galaxy dye picture",
+       "box": [
+        3.0,
+        3.0,
+        205.0,
+        205.0
+       ],
+       "picture": "art/cache/dye_galaxy.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "Galaxy dye padlock",
+       "box": [
+        86.5,
+        170.0,
+        38.0,
+        38.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 38.0
+      },
+      {
+       "name": "Galaxy dye name",
+       "box": [
+        213.5,
+        13.5,
+        720.5,
+        137.0
+       ],
+       "style": "heading",
+       "size": 42,
+       "scales": true,
+       "lines": 2,
+       "name_id": "dye_galaxy"
+      },
+      {
+       "name": "Galaxy dye line 1",
+       "box": [
+        213.5,
+        150.5,
+        720.5,
+        47.0
+       ],
+       "style": "small_gold",
+       "size": 26,
+       "scales": true,
+       "text_key": "menu.store.achievement"
+      }
+     ]
+    },
+    {
+     "name": "tile Many-coloured dye",
+     "box": [
+      7.0,
+      4891.0,
+      942.5,
+      211.0
+     ],
+     "role": "row",
+     "fill": "#41291d",
+     "stroke": "#9e6d3d",
+     "stroke_w": 3.0,
+     "cut": 4.0,
+     "children": [
+      {
+       "name": "Many-coloured dye picture",
+       "box": [
+        3.0,
+        3.0,
+        205.0,
+        205.0
+       ],
+       "picture": "art/cache/dye_many_coloured.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "Many-coloured dye padlock",
+       "box": [
+        86.5,
+        170.0,
+        38.0,
+        38.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 38.0
+      },
+      {
+       "name": "Many-coloured dye name",
+       "box": [
+        213.5,
+        13.5,
+        720.5,
+        137.0
+       ],
+       "style": "heading",
+       "size": 42,
+       "scales": true,
+       "lines": 2,
+       "name_id": "dye_many_coloured"
+      },
+      {
+       "name": "Many-coloured dye line 1",
+       "box": [
+        213.5,
+        150.5,
+        720.5,
+        47.0
+       ],
+       "style": "small_gold",
+       "size": 26,
+       "scales": true,
+       "text_key": "menu.store.achievement"
+      }
+     ]
+    },
+    {
+     "name": "tile Obsidian Ember dye",
+     "box": [
+      7.0,
+      5113.0,
+      942.5,
+      211.0
+     ],
+     "role": "row",
+     "fill": "#41291d",
+     "stroke": "#9e6d3d",
+     "stroke_w": 3.0,
+     "cut": 4.0,
+     "children": [
+      {
+       "name": "Obsidian Ember dye picture",
+       "box": [
+        3.0,
+        3.0,
+        205.0,
+        205.0
+       ],
+       "picture": "art/cache/dye_obsidian_ember.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "Obsidian Ember dye padlock",
+       "box": [
+        86.5,
+        170.0,
+        38.0,
+        38.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 38.0
+      },
+      {
+       "name": "Obsidian Ember dye name",
+       "box": [
+        213.5,
+        13.5,
+        720.5,
+        137.0
+       ],
+       "style": "heading",
+       "size": 42,
+       "scales": true,
+       "lines": 2,
+       "name_id": "dye_obsidian_ember"
+      },
+      {
+       "name": "Obsidian Ember dye line 1",
+       "box": [
+        213.5,
+        150.5,
+        720.5,
+        47.0
+       ],
+       "style": "small_gold",
+       "size": 26,
+       "scales": true,
+       "text_key": "menu.store.achievement"
+      }
+     ]
+    }
+   ],
+   "scroll": 1554.0
+  },
+  {
+   "name": "selected thing",
+   "box": [
+    1084.5,
+    664.0,
+    773.5,
+    132.0
+   ],
+   "style": "item_name",
+   "size": 55,
+   "scales": false,
+   "lines": 2,
+   "name_id": "dye_azure_and_gold"
+  },
+  {
+   "name": "buy",
+   "box": [
+    1084.5,
+    854.0,
+    773.5,
+    102.0
+   ],
+   "role": "primary",
+   "part": "button.disabled",
+   "state": "disabled",
+   "children": [
+    {
+     "name": "buy word",
+     "box": [
+      230.0,
+      0,
+      117,
+      102.0
+     ],
+     "style": "button_on_gold",
+     "size": 56.0,
+     "scales": false,
+     "as_label": true,
+     "text_key": "menu.store.buy"
+    },
+    {
+     "name": "buy price",
+     "box": [
+      362.5,
+      0,
+      264,
+      102.0
+     ],
+     "style": "button_on_gold",
+     "size": 56.0,
+     "scales": false,
+     "icon": "icon.coin",
+     "align": "left",
+     "pad": 0,
+     "as_label": true,
+     "text_key": "menu.store.price",
+     "vars": {
+      "price": "250"
+     },
+     "icon_h": 53.0,
+     "gap": 11.0
+    }
+   ]
+  },
+  {
+   "name": "short of gold",
+   "box": [
+    1084.5,
+    801.5,
+    773.5,
+    47.0
+   ],
+   "style": "small",
+   "size": 26,
+   "scales": true,
+   "text_key": "menu.store.short",
+   "vars": {
+    "amount": "250"
+   }
+  }
+ ]
+}

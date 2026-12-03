@@ -4,9 +4,10 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { beforeAll, describe, expect, it } from 'vitest';
-import { gameCalls, installGameInterface, refuseReplayFile } from '../../src/capture/game-interface';
-import { DATA_SET_HASH } from '../../src/data/index';
-import { REPLAY_FORMAT, ReplayDataSetError, ReplayFormatError, buildData, createSim, firstRideStart } from '../../src/sim/index';
+import { DEATH_MOMENT, deathMomentCalls, gameCalls, installGameInterface, refuseReplayFile } from '../../src/capture/game-interface';
+import type { Game } from '../../src/contracts/game';
+import { DATA_SET_HASH, settings } from '../../src/data/index';
+import { REPLAY_FORMAT, ReplayDataSetError, ReplayFormatError, buildData, createSim, firstRideStart, ticksOf } from '../../src/sim/index';
 import type { InputBody, ReplayFile } from '../../src/sim/index';
 import { createFakeGame } from './fake/game';
 import type { FakeWindow } from './fake/game';
@@ -28,9 +29,17 @@ function windows(): Record<string, FakeWindow> {
   return out;
 }
 
-function fake(window = 'wide') {
-  return createFakeGame({ windows: windows(), window });
+function fake(window = 'wide', endHold?: number) {
+  return createFakeGame({ windows: windows(), window, ...(endHold === undefined ? {} : { endHold }) });
 }
+
+/** The same game, with a run's end read as a death: what the capture asks before it passes the death moment. */
+function asDeath(game: Game): Game {
+  return { ...game, state: () => { const s = game.state(); return s === null || s.run.end === null ? s : { ...s, run: { ...s.run, end: { ...s.run.end, route: 'death' } } }; } };
+}
+
+/** The screen the fake shows at the end of the whole ride. */
+const endScreenId = (): string => (whole.end!.route === 'clear' ? 'victory' : 'defeat');
 
 /** A run of the fake's modules with steering, a pick on each hand and a Pause, for `stop` steps or to its end. */
 function handMade(seed: number, stop: number | null, buildCommit?: string, keptAlive = false): ReplayFile {
@@ -399,5 +408,90 @@ describe('clock and advanceUntil', () => {
     expect(now.screen.id).toBe(whole.end!.route === 'clear' ? 'victory' : 'defeat');
     expect(calls.checkReplay().equal).toBe(true);
     expect(calls.advanceUntil(0)).toMatchObject({ taken: 0 });
+  });
+
+  // kit/addenda/012, rule 4 (the death moment): after a death the app holds the field's screen for some calls of
+  // the loop. The fake's ride ends by a clear, so the tests read its end as a death (asDeath) and have the fake
+  // hold its screen for a second of calls; the moment's length is handed to the capture as the data would.
+  it('takes a run that ended by death on to the screen of its end, and counts the rules\' steps alone', async () => {
+    const calls = gameCalls(asDeath(fake('wide', hz)), { endMomentCalls: hz });
+    await calls.loadReplay(whole);
+    let taken = 0;
+    let now = calls.advanceUntil(whole.steps);
+    taken += now.taken;
+    for (let stops = 1; !now.clock!.ended && stops < whole.steps; stops++) {
+      now = calls.advanceUntil(whole.steps - now.clock!.step);
+      taken += now.taken;
+    }
+    expect(taken).toBe(whole.steps);
+    expect(now.clock).toMatchObject({ step: whole.steps, ended: true });
+    expect(now.screen.id).toBe(endScreenId());
+    expect(calls.checkReplay().equal).toBe(true);
+    // Asked again after the end, it takes nothing and the screen stays.
+    expect(calls.advanceUntil(0)).toMatchObject({ taken: 0, screen: { id: endScreenId() } });
+  });
+
+  it('goes to a ride\'s last step and shows the screen of its end there, and the field\'s screen a step before', async () => {
+    for (const hold of [undefined, hz]) {
+      const calls = gameCalls(asDeath(fake('wide', hold)), { endMomentCalls: hz });
+      await calls.loadReplay(whole);
+      expect(calls.toTick(whole.steps - 1)).toMatchObject({ step: whole.steps - 1, end: null });
+      expect(calls.screen().id, `hold ${hold}`).not.toBe(endScreenId());
+      expect(calls.toTick(whole.steps)).toMatchObject({ step: whole.steps });
+      expect(calls.screen().id, `hold ${hold}`).toBe(endScreenId());
+      expect(calls.checkReplay().equal, `hold ${hold}`).toBe(true);
+      // From the start in one call, and once more where it stands: the same.
+      expect(calls.toTick(0)).toMatchObject({ step: 0 });
+      expect(calls.toTick(whole.steps)).toMatchObject({ step: whole.steps });
+      expect(calls.screen().id, `hold ${hold}`).toBe(endScreenId());
+      expect(calls.toTick(whole.steps)).toMatchObject({ step: whole.steps });
+      expect(calls.screen().id, `hold ${hold}`).toBe(endScreenId());
+    }
+  });
+
+  it('calls nothing more after an end that is no death, and no more than the moment\'s length after a death', async () => {
+    // No death: the held screen stays, for the capture passes the moment of a death alone.
+    const clear = gameCalls(fake('wide', hz), { endMomentCalls: hz });
+    await clear.loadReplay(whole);
+    expect(clear.toTick(whole.steps)).toMatchObject({ step: whole.steps, end: whole.end });
+    expect(clear.screen().id).toBe('hud');
+    // A death whose screen comes later than the moment's length: the capture stops at that length and says nothing.
+    const late = gameCalls(asDeath(fake('wide', hz + 2)), { endMomentCalls: hz });
+    await late.loadReplay(whole);
+    late.toTick(whole.steps);
+    expect(late.screen().id).toBe('hud');
+    // Two calls short of the screen: one more leaves the field's screen, the next brings the end's.
+    late.advance(1);
+    expect(late.screen().id).toBe('hud');
+    late.advance(1);
+    expect(late.screen().id).toBe(endScreenId());
+    // No length handed and none in the data: no call.
+    const none = gameCalls(asDeath(fake('wide', hz)), { endMomentCalls: 0 });
+    await none.loadReplay(whole);
+    none.toTick(whole.steps);
+    expect(none.screen().id).toBe('hud');
+  });
+
+  it('says by name that a call of the loop after the end took a step of the rules', async () => {
+    const game = asDeath(fake('wide', hz));
+    let after = 0;
+    // A game that is wrong: after the end its count of steps goes on.
+    const wrong: Game = {
+      ...game,
+      state: () => { const s = game.state(); return s === null || s.run.end === null ? s : { ...s, run: { ...s.run, gateTick: s.run.gateTick + after } }; },
+      advance: (steps) => { if (game.state()?.run.end != null) after += steps; game.advance(steps); },
+    };
+    const calls = gameCalls(wrong, { endMomentCalls: hz });
+    await calls.loadReplay(whole);
+    expect(() => calls.toTick(whole.steps)).toThrow(new RegExp(`after the run's end at step ${whole.steps} took a step of the rules \\(the run stands at step ${whole.steps + 1}\\)`));
+  });
+
+  it('reads the moment\'s length from the data by its name, in ticks, and none where the data has no such setting', () => {
+    expect(deathMomentCalls({})).toBe(0);
+    expect(deathMomentCalls({ [DEATH_MOMENT]: { value: 'a word' } })).toBe(0);
+    for (const ticks of [1, hz, 2 * hz + 1]) expect(deathMomentCalls({ [DEATH_MOMENT]: { value: ticks / hz } })).toBe(ticksOf(ticks / hz));
+    expect(deathMomentCalls({ [DEATH_MOMENT]: { value: 1 } })).toBe(hz);
+    const ofData = (settings as Record<string, { value: unknown } | undefined>)[DEATH_MOMENT];
+    expect(deathMomentCalls()).toBe(ofData === undefined ? 0 : ticksOf(ofData.value as number));
   });
 });

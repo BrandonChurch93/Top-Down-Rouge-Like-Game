@@ -24,6 +24,12 @@ export interface FakeOptions {
   windows: Record<string, FakeWindow>;
   window: GameWindowAsk;
   dom?: FakeDom;
+  /**
+   * The moment after a run's end (kit/addenda/012, rule 4: the death moment, which the app counts): the calls of
+   * the loop after the ending step at the last of which the end's screen stands. Till then the field's screen
+   * stays and the rules take no step. Not given: the end's screen stands at the ending step.
+   */
+  endHold?: number;
 }
 
 /** What the fake adds to Game: a press by a control's id, for the tests. */
@@ -59,6 +65,8 @@ export function createFakeGame(options: FakeOptions): FakeGame {
   let byFocus = false;
   let queued: InputEvent[] = [];
   let waiting: InputBody[] = [];
+  /** The calls of the loop still to pass before the end's screen stands (`endHold`). */
+  let held = 0;
   let steer = { x: 0, y: 0 };
   let sent = { x: 0, y: 0 };
   const keys = new Set<string>();
@@ -131,6 +139,7 @@ export function createFakeGame(options: FakeOptions): FakeGame {
     screen = { id: 'hud', moment: null };
     queued = [];
     waiting = [];
+    held = 0;
     sent = { x: 0, y: 0 };
   }
 
@@ -353,6 +362,13 @@ export function createFakeGame(options: FakeOptions): FakeGame {
       if (!Number.isInteger(steps) || steps < 0) throw new Error(`A count of steps is a whole number from 0 up, got ${steps}.`);
       readPad();
       for (let i = 0; i < steps && sim !== null && !RESULTS.includes(screen.id); i++) {
+        const over = sim.state.run.end;
+        if (over !== null) {
+          // The moment after the end: no step of the rules, and the end's screen at its last call.
+          held -= 1;
+          if (held <= 0) screen = { id: over.route === 'clear' ? 'victory' : 'defeat', moment: null };
+          continue;
+        }
         const tick = sim.state.run.gateTick;
         const inputs: InputBody[] = [];
         for (const q of queued) {
@@ -369,7 +385,10 @@ export function createFakeGame(options: FakeOptions): FakeGame {
         const report = sim.step(inputs);
         for (const event of report.events) sounds[event.type] = (sounds[event.type] ?? 0) + 1;
         const end = sim.state.run.end;
-        if (end !== null) screen = { id: end.route === 'clear' ? 'victory' : 'defeat', moment: null };
+        if (end !== null) {
+          held = options.endHold ?? 0;
+          if (held <= 0) screen = { id: end.route === 'clear' ? 'victory' : 'defeat', moment: null };
+        }
       }
     },
     draw(asked = {}) {
