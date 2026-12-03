@@ -1,5 +1,82 @@
 # Reports of /root/scaffold_builder (newest on top)
 
+## BUILD-32B 3 (c): the readers of a box with no length (SIGNS B's one sentence), Dec 3, 2026
+
+Written Dec 3, 2026, 4:09 PM MT, on the lead's mail of 4:05 PM MT. Read on trial/t34 5e001e6f; of these files only
+src/scenes/level/model.ts and src/sim/boss/warlord-la8.ts differ from main f7c9f80a, and their box lines are
+word for word main's. A box with no length is `hx = 0, hy = 0` with a half width `w` (shapeBox of two equal
+ends makes one, src/sim/contract/state.ts l.229; tests/sim/contract/contract3.test.ts l.248 says of it
+"its middle and its width").
+
+THE ANSWER: NOT every reader reads it as its own middle only. Three do; one holds less; four read its
+width; the rest take a bound or a place and test nothing. Nothing is built for it (the lead's word).
+
+MEASURED by a run on 5e001e6f (a test of mine laid in the tree, run, taken out again; a box of no length at
+the origin, w = 2, a body of no radius at four places):
+
+| place | rider touch | rider away | bots distance | hole holds | enemies shapeTouches | lords inShape |
+|---|---|---|---|---|---|---|
+| the middle | true | 0 | 0 | false | true | true |
+| w/2 up | false | 1 | 1 | false | TRUE | TRUE |
+| w/2 right | false | 1 | 1 | false | false | TRUE |
+| 2w up | false | 4 | 4 | false | false | false |
+
+`laneOf` of it: both ends the middle, r = w. MEASURED too: the five tests of the tree named "no length"
+pass on 5e001e6f clean (warlord-la8 2, rider geometry 1, lords shapes 1, contract3c 1).
+
+The readers, each by file and line (MEASURED by reading, 5e001e6f):
+
+Its own middle only:
+- src/sim/boss/warlord-la8.ts l.179, `holds` (mine): the middle point and nothing else.
+- src/sim/rider/geometry.ts l.70 `boxTouchesRider` (asked by `shapeTouchesRider` l.120): the middle point,
+  no width; l.175 `shapeAway`: the way from the middle point; l.258 `shapeDepth`: 0 everywhere; l.211
+  `shapeDeepest`: 0. (The rider's.)
+- bots/policy.ts l.259 `boxDistance`: the middle alone. (The riders'.)
+
+Less than the middle:
+- src/sim/contract/shapes.ts l.30 `bodyInBox` (the hole of a shape with a hole): it holds no body, not even
+  a body of no radius on its middle. (A's.)
+
+Its width, NOT the middle only:
+- src/sim/enemies/hand.ts l.194 to l.201 `shapeTouches`: "it stands as its width along the x axis": a line
+  through the middle, `w` to either side of it up and down the screen. 16 callers, all in src/sim/enemies
+  (hand.ts l.227, elites/play.ts, burrower.ts, ridges.ts, glamour.ts, landrule.ts l.130). (D's.)
+- src/sim/enemies/landrule.ts l.105 to l.112 `disksOf`: three points, the middle and `w` above and below
+  it. (D's; tests/sim/enemies/land-frame.test.ts l.588, l.589 hold it.)
+- src/sim/boss/lords/geometry.ts l.131 `inShape`: a disc of radius `w` about the middle ("its half width is
+  all it has, round the middle"); l.115 `ownShape` refuses every box aloud. (The lords'.)
+- src/scenes/level/footprint.ts l.75 to l.82 `laneOf`: a square as wide as the box about the middle; l.124
+  `keptLane`: its half width taken whole. (The scene's; tests/scenes/level/hazard-mark.test.ts l.215.)
+
+A bound or a place, no test of what lies in it:
+- src/sim/rider/way-out.ts l.107 `circleAbout`: a circle of radius `w` about the middle, "no less than the
+  shape; it may be more"; read as a cull alone (l.388, l.459). The test proper is geometry.ts above.
+- src/sim/boss/runner-la2.ts l.86 `reachOf`: a reach of `w` from the middle (the Hart's gap keeps off it,
+  l.126). (SIGNS A's.)
+- src/scenes/level/dev/ride.ts l.21 `shapeCentre`: a circle of radius `w` (the dev rider).
+- src/sim/boss/lords/beats.ts l.70 `placeOf`: the middle, a point for an event.
+- src/sim/boss/role.ts l.367 `ownShape`: null for every box (a role reads none of them).
+- src/scenes/level/model.ts l.1584 (a weapon's shape as a row): both ends the middle, size `w`, angle
+  atan2(0, 0); table.ts l.769 lays a 'box' twice its length long, so of no length: STATED nothing is seen
+  (by reading; no picture taken).
+- src/world/marks/dev/on-floor.ts l.32, proof.mjs l.68 (dev measures): length 0, r = w.
+
+Test helpers that read one (not the game): tests/sim/boss/role-helpers.ts l.65 and tests/sim/boss/helpers.ts
+l.401 read it as a disc of radius `w`.
+
+UNKNOWN: whether any caller of shapeBox hands two equal ends in a run (src/sim/weapons/mutation.ts l.432,
+cathedral_of_dawn.ts l.62, saints_ray.ts l.74, src/sim/boss/index.ts l.1422): not ridden, not read through.
+
+## SIGNS B: the moments of the nine signatures, in preparation (no rev yet), Dec 3, 2026
+
+Written Dec 3, 2026, 4:09 PM MT. No file of this is on a pushed branch. On a local scratch over trial/t34 5e001e6f (never
+pushed; beats.ts is on the trial and not on main, and my branch merges main only): the nine signature files
+say their cues through J's `sayMoment` / `sayBeat`, tsc 0 there. STATED until the rev: 22 cue ids named
+(B260 B261 B590, B263 B264, B267 B268, B316 B317, B325 B326, B333 B334, B386 B388 B389, B393 B394 B395 B397,
+B404 B406). Their tests are being written (la6 trio done: warlord-la6 29 passed, runner-la6 25 passed on the
+scratch, MEASURED there). B314 with `cloudGone` waits for J's ec9a82a9 (agent/boss-ends) to be on main.
+The rev is built on agent/signs-b when t34 lands.
+
 ## THE SQUARE in a ridden fight of land 8, on trial/t34 5e001e6f, Dec 3, 2026
 
 Written Dec 3, 2026, 3:43 PM MT, on the lead's order of 1:58 PM MT ("When it is pushed, ride LA8 with it in a
