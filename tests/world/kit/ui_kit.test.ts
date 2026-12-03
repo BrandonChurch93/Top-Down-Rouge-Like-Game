@@ -11,7 +11,7 @@ import { OUT, PACKER, ROOT, SCREENS, SRC, asksOf, build, check, faceOf, listOf, 
 type Sides = { left: number; top: number; right: number; bottom: number };
 type Row = { file: string; size: [number, number]; frame: { x: number; y: number; w: number; h: number }; kind: string; slice?: Sides; slice_pt?: number; caps?: [number, number]; states?: Record<string, string>; from: string; floor?: string; copy_of?: string; ink?: boolean; asked_by?: string[] };
 type Lack = { name: string; what: string; states?: string[]; screens: string[]; why: string };
-type Register = { version: number; originals: Record<string, string>; fonts: Record<string, { family: string; file: string; weights?: string; licence: string }>; parts: Record<string, Row>; by_code: Record<string, unknown>; lacking: Lack[] };
+type Register = { version: number; originals: Record<string, string>; fonts: Record<string, { family: string; file: string; weights?: string; licence: string; licence_text: string }>; parts: Record<string, Row>; by_code: Record<string, unknown>; lacking: Lack[] };
 
 const WORK = join(ROOT, 'out/work/kit-vitest');
 const sha = (b: Uint8Array) => createHash('sha256').update(b).digest('hex');
@@ -88,13 +88,19 @@ describe('the interface kit, sliced for the HUD, the Level up screen and the che
     }
   });
 
-  it('ships the face with its licence, the family and the weights read from the file', () => {
+  it('ships the face that carries its licence, the family and the weights read from the file, and no outside address', () => {
     const face = register.fonts.display;
     expect(face).toBeDefined();
     const bytes = files.get(face!.file)!;
     expect(faceOf(bytes)).toEqual({ family: face!.family, weights: face!.weights ?? null });
     expect(face!.family.length).toBeGreaterThan(0);
-    expect(new TextDecoder().decode(files.get(face!.licence)!)).toContain('SIL OPEN FONT LICENSE');
+    // The licence's text stays beside the source (it names an address, and the built site names none);
+    // the face carries its licence in itself, and the register says where the text lies.
+    expect(face!.licence).toMatch(/^SIL OPEN FONT LICENSE/i);
+    expect(existsSync(join(ROOT, face!.licence_text))).toBe(true);
+    for (const [path, held] of files) {
+      if (/\.(html|js|css|json|svg|txt|map)$/.test(path)) expect(/https?:\/\//i.test(new TextDecoder().decode(held)), path).toBe(false);
+    }
   });
 
   it('names every shipped file in the row that npm run marks reads, each with its original or as made by code', () => {

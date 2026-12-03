@@ -18,7 +18,7 @@
 // picture's header. The pictures: the kit's own files (references/kit/parts/), byte for byte.
 //
 // WHAT IT WRITES. public/assets/ui/kit/<name>.<png|webp>, a byte copy of the kit's file; the face under
-// public/assets/ui/fonts/ with its licence; and public/assets/ui/kit/register.json in the shape the screens'
+// public/assets/ui/fonts/ (its licence's text stays under assets-src/ui-kit/fonts/: the face carries it); and public/assets/ui/kit/register.json in the shape the screens'
 // painter reads (src/ui/kit-register.ts of the build team: `parts{}` by the layout's name with `file`, `size`,
 // `kind` frame, plate or piece, `slice` and `slice_pt`, `caps`, `states`, `from`; `originals{}` path to sha256;
 // `fonts`). A row is written only when its file is written too. Beside these it holds `frame` (the part's box
@@ -307,9 +307,16 @@ export function build(root = ROOT) {
     if (sha256(bytes) !== f.sha256 || sha256(text) !== f.licence_sha256) faults.push(`the face ${f.file} or its licence is not the file kit.json holds (sha256)`);
     const { family, weights } = faceOf(bytes);
     if (!family) { faults.push(`the face ${f.file} names no family`); continue; }
+    // The licence's text names its home by an address, and the built site may name no outside address
+    // (tools/build.mjs, MEASURED Dec 3, 2026: the build fails on the text under public/). So the text stays
+    // beside the source, and what ships is the face alone, which carries its notice and its licence in its
+    // own name table: checked here, by the licence's name as the text's heading writes it.
+    const heading = text.toString('utf8').split('\n').map((l) => l.trim()).find((l) => /^SIL OPEN FONT LICENSE/i.test(l)) ?? '';
+    const words = heading.split(/\s+/).slice(0, 4).join(' ');
+    const held = words !== '' && bytes.toString('latin1').replaceAll('\0', '').toLowerCase().includes(words.toLowerCase());
+    if (!held) faults.push(`the face ${f.file} does not carry its licence's name in itself, and the licence's text cannot ship (the built site names no outside address)`);
     files.set(f.file, bytes);
-    files.set(f.licence, text);
-    fonts[role] = { family, file: f.file, ...(weights ? { weights } : {}), licence: f.licence, from: `${SRC}/${f.file}`, sha256: f.sha256 };
+    fonts[role] = { family, file: f.file, ...(weights ? { weights } : {}), licence: heading, licence_in: 'the face itself (its name table)', licence_text: `${SRC}/${f.licence}`, licence_sha256: f.licence_sha256, from: `${SRC}/${f.file}`, sha256: f.sha256 };
   }
 
   const asked = (name) => asks.get(name)?.screens;
@@ -326,6 +333,10 @@ export function build(root = ROOT) {
     lacking,
   };
   files.set('kit/register.json', Buffer.from(json(register)));
+  // No shipped text names an outside address: the build would fail on it (tools/build.mjs).
+  for (const [path, bytes] of files) {
+    if (/\.(html|js|css|json|svg|txt|map)$/.test(path) && /https?:\/\//i.test(bytes.toString('utf8'))) faults.push(`${path} names an outside address: the built site may name none`);
+  }
 
   // The row of what ships, in the shape `npm run marks` reads (rule 3): every file by name, each with the
   // original it is a byte copy of; the register is made by code and says so through its manifest.
@@ -337,11 +348,11 @@ export function build(root = ROOT) {
     const at = sheets.length;
     sheets.push({ file: path, bytes: bytes.length, sha256: sha256(bytes) });
     if (path === 'kit/register.json') { frames[`${made.part}/whole`] = { sheet: at }; continue; }
-    const font = Object.values(kit.fonts ?? {}).find((f) => f.file === path || f.licence === path);
+    const font = Object.values(kit.fonts ?? {}).find((f) => f.file === path);
     if (font) {
       const from = `${SRC}/${path}`;
       frames[`${path.slice(path.lastIndexOf('/') + 1)}/whole`] = { sheet: at, from: [from] };
-      packOriginals[from] = path === font.file ? font.sha256 : font.licence_sha256;
+      packOriginals[from] = font.sha256;
       continue;
     }
     const name = path.slice('kit/'.length, path.lastIndexOf('.'));

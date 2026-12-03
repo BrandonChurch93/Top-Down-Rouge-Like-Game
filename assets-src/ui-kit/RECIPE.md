@@ -80,7 +80,7 @@ MEASURED on the 49 files: none carries content credentials. The 38 PNG files hol
 
 ## The face
 
-`fonts/Vollkorn-wght.ttf` (577,864 bytes) and `fonts/Vollkorn-OFL.txt` (4,489 bytes), byte copies of `research/round7/compose/fonts/Vollkorn-wght.ttf` and `Vollkorn-OFL.txt`, the files `kit/06-ASSETS.md` l.366 names. STATED there: SIL Open Font License 1.1, copyright The Vollkorn Project Authors, fetched from the Google Fonts repository on Nov 30, 2026. Not generated. Vollkorn-wght.ttf: no content credentials (a typeface, not a picture). The family's name and the range of weights in the register are read from the file's own `name` and `fvar` tables by the script. The typeface is a working pick of the plan and still Brandon's to choose (`kit/06-ASSETS.md`, Typefaces).
+`fonts/Vollkorn-wght.ttf` (577,864 bytes) and `fonts/Vollkorn-OFL.txt` (4,489 bytes), byte copies of `research/round7/compose/fonts/Vollkorn-wght.ttf` and `Vollkorn-OFL.txt`, the files `kit/06-ASSETS.md` l.366 names. STATED there: SIL Open Font License 1.1, copyright The Vollkorn Project Authors, fetched from the Google Fonts repository on Nov 30, 2026. Not generated. Vollkorn-wght.ttf: no content credentials (a typeface, not a picture). The family's name and the range of weights in the register are read from the file's own `name` and `fvar` tables by the script. The typeface is a working pick of the plan and still Brandon's to choose (`kit/06-ASSETS.md`, Typefaces). Only the face ships (`public/assets/ui/fonts/Vollkorn-wght.ttf`): the licence's text names its home by an address and the built site may name none (`tools/build.mjs`), so the text stays here; the face carries its notice and licence in its own name table (MEASURED with fontTools: records 0, 13, 14).
 
 ## Takes
 
