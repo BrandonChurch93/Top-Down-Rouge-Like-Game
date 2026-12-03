@@ -207,6 +207,9 @@ export interface RiderPose {
  * gone. It changes its width only and never its brightness, so it is no flash (GAME-PLAN-systems.md l.608).
  * `steady` (Reduce Motion): one width from its first tick to its last (GAME-PLAN-settings.md l.96).
  * PICK (the rule says `one strength` and not which): the middle between the least and the widest.
+ * PICK (GAME-PLAN-settings.md l.97, `a steady 0.15 s outline tint` in the recoil's place; the lead's word of
+ * 10:26 AM MT, Dec 3, 2026): this one steady outline for the whole safety is that tint; no second, shorter one
+ * is drawn. Whether a second is meant is the manager's to say.
  */
 export function hurtWidth(m: RiderMoment, now: number, h: HurtPlan): number {
   if (m.hitAt === undefined) return 0;

@@ -21,6 +21,8 @@ Start: 2:32 AM MT (the lead's mail). Written at 10:21 AM MT, 469 minutes since t
 - Reduce Motion: one width, the middle of the least and the widest, for the whole safety, and no throw (`game-plan/GAME-PLAN-settings.md` l.96, l.97; rule 7 says `one strength` and not which).
 - Stopgap, by the lead's word of 9:41 AM MT: where the item carries no `endAt` the outline lasts `safety_after_hit_s` from `hitAt` (so after a hit of the lord's it ends before the safety does); where the sheets' `FLAG` names no `reduceMotion` he pulses and is thrown under every setting. Both end by themselves when the scene's rev and the sheets' word stand on one tree. The line that undoes it: the cast in `momentOf` (l.165), for `world.FLAG.reduceMotion`.
 
+- After the lead's answer of 10:26 AM MT (rev 2 of RIDER 9): Q3's pick stands and is marked PICK at `hurtWidth` (a comment only; no line of code changed): the one steady outline for the whole safety is l.97's tint, no second one. The fault of the pale line round the pale shape is written on the still's second bar, for Brandon's list; no cure until he has seen it. Q1 (the ring on the floor) and Q2 (the flash's length) are ordered of F by the lead. Q1 of the sheets has `reduceMotion` in `FLAG` from a65f43b9 on agent/world-sheets-7.
+
 ### MEASURED
 
 - The whole `npm test` in a thrown-away worktree of 1efdac14 (this rev's painter and tests, on main f9595466) after `npm run art` (the pack changed nothing; nothing of `public/assets/` committed): exit 0; 573 files passed, 0 failed; 8,816 tests passed, 0 failed, 49 skipped, 14 todo; `tsc` inside it, exit 0. `npm run build` there: exit 0.

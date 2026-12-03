@@ -55,7 +55,7 @@ font = ImageFont.truetype(FONT, 15)
 def bar(y, words):
     d.text((8, y + BAR // 2), words, font=font, fill=(232, 230, 222), anchor='lm')
 bar(0, f'AS IT WAS: the flash alone. Ticks after the hit: {", ".join(str(t) for t in ticks)} ({hz} ticks a second). 100 percent of the wide window. The painter\'s own ride of la1-1-none-seed-0 on this tree, no committed replay.')
-bar(BAR + CH, f'WITH THE HURT\'S OUTLINE: widest on the tick of the hit, drawn in as the safety runs out, gone on tick {safety}, the safety\'s end.')
+bar(BAR + CH, f'WITH THE HURT\'S OUTLINE: widest on the tick of the hit, drawn in as the safety runs out, gone on tick {safety}, the safety\'s end. A FRESH EYE WOULD FAULT: while the flash stands, the pale line round the pale shape reads as a fatter flash, not as a line.')
 for i, t in enumerate(ticks):
     sheet.paste(cut('off', hit + t, CW, CH), (i * CW, BAR))
     sheet.paste(cut('on', hit + t, CW, CH), (i * CW, BAR + CH + BAR))
