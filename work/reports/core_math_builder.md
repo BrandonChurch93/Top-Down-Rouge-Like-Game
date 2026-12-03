@@ -22,7 +22,8 @@ Holds main 3717e06c by merge (2f4054e1). src/data/MANIFEST.json not moved. Nothi
 
 ### MEASURED
 
-- aabb85ee alone (1:42 PM, on 6b4f69a4, before the rows of B368 and B314): tsc exit 1, 3 errors, none in my folders
+- My branch alone, on 6b4f69a4 (1:42 PM; the two commits after it, to aabb85ee, move only ends-gen.ts and
+  ends.json for B368 and B314, and were not measured alone as a whole): tsc exit 1, 3 errors, none in my folders
   (src/scenes/level/model.ts l.1266; tests/sim/boss/warlord-ride.ts l.182, l.187); focused (tests/sound,
   tests/engine-math.test.ts, tests/no-clock.test.ts) 10 files, 91 passed, 2 failed (tests/sound/hunt.test.ts, which
   waits for WEAPONS 10 81dcd209), 0 skipped. The owed list with four rides a row: 648 lines in 490 cues of 72 of 72
