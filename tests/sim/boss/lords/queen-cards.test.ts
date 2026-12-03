@@ -1017,3 +1017,152 @@ describe('G8 Last Court', () => {
     }
   });
 });
+
+// Contract 3 (src/sim/contract/types.ts, B14: BossFight.figures; events.ts, V3: bossBeat): her copies are
+// written for the scene as the fight's figures, with the moments of their coming and going.
+describe('her copies as the contract\'s figures and their moments (contract 3, B14 and V3)', () => {
+  const moments = (f: LordFixture): string[] => events(f, 'bossBeat').map((e) => e.moment);
+  const FIGURE_MOMENTS = ['figuresAppear', 'figureVanishes', 'figuresFold'];
+
+  it('on every tick of a fight through her three phases the figures are her copies, each with a number that comes once in the fight, her own body\'s name and the copy\'s place and ticks; a moment is said on each tick one comes or goes, and on no other', () => {
+    const f = queen();
+    const body = enter(f);
+    // A span of the test for each phase: long enough for each loop to come round more than once.
+    const span = f.ctx.ticks(f.data.number('lord_level_length_s')) / kit(f).phases / 6;
+    const seen = new Set<number>();
+    let last = 0;
+    let before: number[] = [];
+    let said = moments(f).length;
+    const came: Record<number, number> = {};
+    const faced = new Set<number>();
+    for (let phase = 1; phase <= kit(f).phases; phase++) {
+      toPhase(f, phase);
+      // What a gate or a break moved is not this test's (the next one): the count starts anew.
+      before = (f.state.boss!.figures ?? []).map((g) => g.id);
+      for (const id of before) { seen.add(id); last = Math.max(last, id); }
+      said = moments(f).length;
+      for (let t = 0; t < span; t++) {
+        // The rider rides round the arena's middle so that the copies stand in many places.
+        rideTo(f, on(f, (t * BESIDE) / 2, ringOf(f).r / 2));
+        tick(f);
+        const figures = f.state.boss!.figures ?? [];
+        const props = view(f).props.filter((p) => p.kind === 'copy');
+        expect(figures).toHaveLength(props.length);
+        if (figures.length === 0) expect(f.state.boss!.figures).toBeUndefined();
+        figures.forEach((g, i) => {
+          const s = props[i]!.shape as { x: number; y: number };
+          expect(g).toMatchObject({ kind: 'copy', body: body.body, x: s.x, y: s.y, since: props[i]!.from, until: props[i]!.until });
+          // PICK (queen.ts, showFigures): a copy looks the way she looks.
+          expect(g.facing).toBe(Math.cos(own(f).face) < 0 ? -1 : 1);
+          faced.add(g.facing);
+          if (i > 0) expect(g.id).toBeGreaterThan(figures[i - 1]!.id);
+        });
+        const now = figures.map((g) => g.id);
+        const fresh = now.filter((id) => !before.includes(id));
+        const gone = before.filter((id) => !now.includes(id));
+        for (const id of fresh) {
+          // A number that comes once in the fight, counted up from one.
+          expect(seen.has(id)).toBe(false);
+          expect(id).toBeGreaterThan(last);
+          seen.add(id);
+          last = id;
+        }
+        const told = moments(f).slice(said).filter((m) => FIGURE_MOMENTS.includes(m));
+        said = moments(f).length;
+        const want: string[] = [];
+        if (fresh.length > 0) want.push('figuresAppear');
+        if (gone.length > 0) want.push('figuresFold');
+        expect(told).toEqual(want);
+        if (fresh.length > 0) came[phase] = (came[phase] ?? 0) + 1;
+        before = now;
+      }
+    }
+    // Copies came in every phase (G2; G5 and G6; G7 and G8), and the first of the fight was number one.
+    for (let phase = 1; phase <= kit(f).phases; phase++) expect(came[phase] ?? 0).toBeGreaterThan(1);
+    expect(faced.size).toBe(2);
+    expect(seen.has(1)).toBe(true);
+    console.log(`the Queen's figures, ${kit(f).phases} phases of ${span} ticks each: ${seen.size} figures in all, the last number ${last}; ticks on which copies came, by phase: ${Object.values(came).join(', ')}`);
+  });
+
+  it('G6: the copy that goes on her first hit is said as a figure that vanishes, once, and not as a fold', () => {
+    const f = queen();
+    enter(f);
+    toPhase(f, 2);
+    toTell(f, 'G6', () => rideTo(f, ringOf(f)));
+    expect(f.state.boss!.figures).toHaveLength(1);
+    const said = moments(f).length;
+    hit(f, 1);
+    tick(f);
+    expect(f.state.boss!.figures).toBeUndefined();
+    expect(moments(f).slice(said).filter((m) => FIGURE_MOMENTS.includes(m))).toEqual(['figureVanishes']);
+    untilStep(f, 'recovery', 'G6');
+    expect(moments(f).slice(said).filter((m) => FIGURE_MOMENTS.includes(m))).toEqual(['figureVanishes']);
+  });
+
+  it('a gate reached while copies stand: the frame takes them off the bag and says their fold on that tick, once; MEASURED: the figures follow on her next tick, one tick later', () => {
+    const f = queen();
+    enter(f);
+    toTell(f, 'G2', () => rideTo(f, on(f, SOUTH, ringOf(f).r / 2)));
+    const stood = (f.state.boss!.figures ?? []).length;
+    expect(stood).toBeGreaterThan(0);
+    const said = moments(f).length;
+    toGate(f);
+    const gateTick = f.state.clock.tick;
+    expect(own(f).step).toBe('break');
+    expect(copies(f)).toHaveLength(0);
+    expect(events(f, 'bossBeat').filter((e) => e.moment === 'figuresFold').map((e) => e.tick)).toEqual([gateTick]);
+    // Until her next tick the contract's figures are the ones that stood.
+    expect(f.state.boss!.figures).toHaveLength(stood);
+    tick(f);
+    expect(f.state.boss!.figures).toBeUndefined();
+    until(f, () => own(f).step !== 'break', 'the break ends');
+    expect(moments(f).slice(said).filter((m) => FIGURE_MOMENTS.includes(m)).slice(0, 1)).toEqual(['figuresFold']);
+    expect(events(f, 'bossBeat').filter((e) => e.moment === 'figuresFold')).toHaveLength(1);
+  });
+
+  it('her death while copies stand: their fold is said on the tick victory is locked, once, and the figures are gone on her next tick and stay gone', () => {
+    const f = queen();
+    enter(f);
+    toPhase(f, kit(f).phases);
+    until(f, () => { rideTo(f, on(f, SOUTH, ringOf(f).r / 2)); return (f.state.boss!.figures ?? []).length > 0; }, 'copies stand in her last phase');
+    const folds = () => events(f, 'bossBeat').filter((e) => e.moment === 'figuresFold');
+    const before = folds().length;
+    hit(f, lordBody(f).hp);
+    const died = f.state.clock.tick;
+    expect(own(f).step).toBe('dying');
+    expect(copies(f)).toHaveLength(0);
+    expect(folds().slice(before).map((e) => e.tick)).toEqual([died]);
+    tick(f);
+    expect(f.state.boss!.figures).toBeUndefined();
+    until(f, () => { expect(f.state.boss?.figures).toBeUndefined(); return f.state.boss === null || f.state.boss.stage === 'dead'; }, 'the fight ends');
+    expect(folds().slice(before)).toHaveLength(1);
+    expect(events(f, 'bossBeat').filter((e) => e.tick > died && (e.moment === 'figuresAppear' || e.moment === 'figureVanishes'))).toHaveLength(0);
+  });
+
+  it('G7: her own step is said once, on the tick it begins; a Queen with no way to go says none', () => {
+    const [far, r] = take(G7, 'When', 'up to NUM L toward the locked rider along a straight visible path; shorten to nearest legal stop\\. Lock a NUM L radius disk');
+    const toG7 = (f: LordFixture, p: (f: LordFixture) => Vec): void => {
+      enter(f);
+      toPhase(f, 2);
+      rideTo(f, p(f));
+      toGate(f);
+      until(f, () => own(f).step !== 'break', 'the break ends');
+    };
+    const f = queen();
+    toG7(f, (g) => at(lordBody(g).pos, bearingOf(lordBody(g).pos, ringOf(g)), far! * 2 + r!));
+    const body = lordBody(f);
+    const start = { ...body.pos };
+    const said = moments(f).length;
+    until(f, () => away(body.pos, start) > 0, 'her step begins');
+    expect(moments(f).slice(said).filter((m) => m === 'lordSteps')).toHaveLength(1);
+    // Said on that very tick: a tick before she had not moved and nothing was said.
+    untilStep(f, 'recovery', 'G7');
+    expect(moments(f).slice(said).filter((m) => m === 'lordSteps')).toHaveLength(1);
+
+    const g = queen();
+    toG7(g, (h) => at(lordBody(h).pos, bearingOf(lordBody(h).pos, ringOf(h)), lordBody(h).radius + kit(h).riderBodyR));
+    const none = moments(g).length;
+    untilStep(g, 'recovery', 'G7');
+    expect(moments(g).slice(none).filter((m) => m === 'lordSteps')).toHaveLength(0);
+  });
+});

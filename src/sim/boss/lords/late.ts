@@ -5,7 +5,7 @@
 import { atan2, hypot } from '../../../core/math';
 import type { Shape, Vec } from '../../contract/index';
 import { classOf, nameOf, timesOf } from './cards';
-import { heldMarks, wayOut } from './frame';
+import { heldMarks, moment, wayOut } from './frame';
 import type { CardCtx, LordCard } from './frame';
 import { TURN } from './geometry';
 
@@ -23,8 +23,8 @@ export function base(code: string, heading: string): Pick<LordCard, 'code' | 'na
  * (F3); 'figuresAppear', 'figureVanishes', 'figuresFold' (the Queen's copies); 'lordSteps' (G7, R1);
  * 'handover' (R6).
  */
-export function say(c: CardCtx, moment: string): void {
-  c.ctx.emit({ type: 'bossBeat', id: c.body.id, body: c.body.body, moment });
+export function say(c: CardCtx, name: string): void {
+  moment(c.ctx, c.body, name);
 }
 
 /** The seconds of the tell under way, with the first loop's hold when it has one: what the frame gave the card. */
