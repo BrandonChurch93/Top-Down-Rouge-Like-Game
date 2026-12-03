@@ -1,0 +1,260 @@
+// Which key of a named elite's painted body shows at a moment, what the code adds to it, and its painter: pure
+// arithmetic on the tick of the rules, with no clock of the machine and no memory. The same moment gives the
+// same pose, live or in a replay.
+//
+// The keys are whole painted pictures, moved pose to pose by squash and tilt by code: the named fallback of
+// kit/03-METHOD.md (assets-src/body-la1-ironclad-captain/RECIPE.md, Layers). The rules this file holds:
+//   game-plan/ENEMIES-behaviours.md, The animation set, the column Elite   the keys and the time of each clip;
+//   game-plan/ENEMIES-animation.md l.46 to l.72   the tell's last key at a share of the tell, the snap, the
+//                                                 strike and the recovery, the small motion of a hold;
+//   game-plan/ENEMIES-animation.md l.31           an elite is driven by code as a regular, plus the elite rim
+//                                                 (LR70; LR175 and LR202 of game-plan/LEAD-RULINGS.md).
+// What a regular's painter does, it does as /root/bodies_builder built it (src/world/bodies/clip.ts, regular.ts);
+// what is the elite's own is said where it stands.
+import type { WorldItem, WorldPainter, WorldSink } from '../../../contracts/world';
+import { FLAG } from '../../index';
+import type { Clip } from '../clip';
+import { easeInOut, easeOut, keyAt, tellLoad } from '../clip';
+import type { CodeMotion } from '../plan';
+import { edgeAndShadow } from '../plan';
+import type { FrameBook } from '../regular';
+import { SHADOW_FRAME } from '../regular';
+
+/** The three clips of one card of an elite, with the card's times in ticks as the rules count them. */
+export interface EliteAttack {
+  /** The names the rules may say for it: the card's name (`Heavy Cleave`) and its heading in the plan. */
+  readonly names: readonly string[];
+  /** The clips' name in the part: frames are `<prefix>-tell-<n>`, `<prefix>-strike-<n>`, `<prefix>-recovery-<n>`. */
+  readonly prefix: string;
+  readonly tell: Clip;
+  readonly strike: Clip;
+  readonly recovery: Clip;
+}
+
+export interface EliteClips {
+  readonly move: Clip;
+  readonly idle: Clip;
+  readonly arrival: Clip;
+  readonly hit: Clip;
+  readonly death: Clip;
+  /** In the order of the body's cards in the rules (src/sim/enemies/bodies.ts, `cards`): `card` may name one by its place. */
+  readonly attacks: readonly EliteAttack[];
+  readonly motion: CodeMotion;
+}
+
+/**
+ * What the scene's item may say of an elite's moment. Every field but `id` is optional: what the item does not
+ * say, the body does not show. `state`, `until` and `card` are R19 of kit/REQUESTS.md (the rules' own:
+ * src/sim/enemies/index.ts, `ai.st`, `ai.until`, `ai.card`); `speed`, `since`, `hitAt` and `deadAt` the item
+ * holds today. Ticks are ticks of the rules.
+ */
+export interface EliteMoment {
+  readonly id: number;
+  readonly state?: string | undefined;
+  /** The tick the state ends. */
+  readonly until?: number | undefined;
+  /** The card it plays: a name of `EliteAttack.names`, or its place among the body's cards. Absent: the first. */
+  readonly card?: string | number | undefined;
+  readonly since?: number | undefined;
+  readonly hitAt?: number | undefined;
+  readonly speed?: number | undefined;
+  readonly deadAt?: number | undefined;
+}
+
+export function eliteMomentOf(item: WorldItem): EliteMoment {
+  const more = item as WorldItem & { state?: unknown; until?: unknown; card?: unknown };
+  return {
+    id: item.id,
+    state: typeof more.state === 'string' ? more.state : undefined,
+    until: typeof more.until === 'number' ? more.until : undefined,
+    card: typeof more.card === 'string' || typeof more.card === 'number' ? more.card : undefined,
+    since: item.since, hitAt: item.hitAt, speed: item.speed, deadAt: item.deadAt,
+  };
+}
+
+/** A pose: the frame's name within the part, and what the code adds. */
+export interface ElitePose {
+  /** `<clip>-<key from 1>`: `cleave-tell-3`, `idle-1`. */
+  readonly frame: string;
+  readonly clip: string;
+  /** The key within the clip, from 0. */
+  readonly key: number;
+  /** Ticks into the clip. */
+  readonly t: number;
+  /** The height's change as a share of the height: above 0 taller, under 0 squashed. Within the plan's limit. */
+  readonly squash: number;
+  /** The lean in radians, toward the facing above 0 and away from it under 0. Within the plan's limit. */
+  readonly tilt: number;
+  readonly alpha: number;
+  /** How much of the elite rim shows, 0 to 1, and how far it has gone dark, 0 to 1. */
+  readonly rim: number;
+  readonly rimDark: number;
+}
+
+// ---- the shares of the plan's two limits that the code motion uses ----
+// PICKS, every one a share of `enemy_squash_height_share` or of `enemy_facing_tilt_deg` (game-plan/
+// ENEMIES-animation.md l.29 gives the two limits, l.31 gives them to an elite "As regular", l.71: "the amplitude
+// stays under the squash limit"). The plan gives the limits and not their use clip by clip; the shares are
+// /root/bodies_builder's of the regular (src/world/bodies/clip.ts), so that an elite moves as the regulars round him.
+const BREATH_SHARE = 1 / 2;
+const WALK_LEAN_SHARE = 1 / 2;
+const LOAD_SHARE = 3 / 4;
+const TREMBLE_SHARE = 1 - LOAD_SHARE;
+const TREMBLE_FROM = 1 / 2;
+const TREMBLES_A_HOLD = 3;
+const HUNCH_SHARE = 1 / 2;
+/** The recoil of a hit where the hit keys do not show (in a tell, a strike, a recovery): half the limit, gone by the hit's end. */
+const RECOIL_SHARE = 1 / 2;
+const TURN = 2 * Math.PI;
+/** The golden section: two bodies of neighbouring ids stand apart by it in a loop. The code's own, no number of the game. */
+const APART_SHARE = (Math.sqrt(5) - 1) / 2;
+
+function phased(now: number, id: number, ticks: number): number {
+  const own = ((id * APART_SHARE) % 1) * ticks;
+  return (((now + own) % ticks) + ticks) % ticks;
+}
+const clamp = (v: number, lo: number, hi: number): number => Math.min(Math.max(v, lo), hi);
+
+/** The attack a moment names; the first where it names none or one this body does not have. */
+export function eliteAttackOf(clips: EliteClips, card: string | number | undefined): EliteAttack | undefined {
+  const named = typeof card === 'number' ? clips.attacks[card] : card !== undefined ? clips.attacks.find((a) => a.names.includes(card)) : undefined;
+  return named ?? clips.attacks[0];
+}
+
+type Bare = Omit<ElitePose, 'rim' | 'rimDark'>;
+
+function attackPose(a: EliteAttack, state: 'tell' | 'strike' | 'recover', left: number, m: CodeMotion): Bare {
+  const sq = m.squashShare, tilt = m.tiltRad;
+  if (state === 'tell') {
+    const c = a.tell, t = clamp(c.ticks - left, 0, c.ticks), key = keyAt(c, t), load = tellLoad(c, t);
+    const holdFrom = c.starts[c.starts.length - 1]!;
+    let tremble = 0;
+    if (t >= holdFrom && c.ticks > holdFrom) {
+      const build = TREMBLE_FROM + (1 - TREMBLE_FROM) * ((t - holdFrom) / (c.ticks - holdFrom));
+      tremble = TREMBLE_SHARE * build * Math.sin((TURN * (t - holdFrom) * TREMBLES_A_HOLD) / m.holdTicks);
+    }
+    // he sinks and leans away from where the blow will go: loaded like a drawn bow
+    return { frame: `${a.prefix}-tell-${key + 1}`, clip: `${a.prefix}-tell`, key, t, squash: -sq * (LOAD_SHARE * load + tremble), tilt: -tilt * load, alpha: 1 };
+  }
+  if (state === 'strike') {
+    const c = a.strike, t = clamp(c.ticks - left, 0, c.ticks), key = keyAt(c, t);
+    // the snap: full back on the tell's last tick, full forward on the strike's first
+    return { frame: `${a.prefix}-strike-${key + 1}`, clip: `${a.prefix}-strike`, key, t, squash: sq * (1 - easeOut(t / c.ticks)), tilt, alpha: 1 };
+  }
+  const c = a.recovery, t = clamp(c.ticks - left, 0, c.ticks), key = keyAt(c, t), share = t / c.ticks;
+  // forward and down, easing to upright: never back past upright, never toward the tell (ENEMIES-animation.md l.64)
+  return { frame: `${a.prefix}-recovery-${key + 1}`, clip: `${a.prefix}-recovery`, key, t, squash: -sq * HUNCH_SHARE * Math.sin(Math.PI * share), tilt: tilt * (1 - easeInOut(share)), alpha: 1 };
+}
+
+/** The pose of a living elite, without its rim. */
+function alive(clips: EliteClips, at: EliteMoment, now: number): Bare {
+  const m = clips.motion, sq = m.squashShare, tilt = m.tiltRad;
+  const hit = at.hitAt !== undefined && now - at.hitAt >= 0 && now - at.hitAt < clips.hit.ticks ? now - at.hitAt : -1;
+  if ((at.state === 'tell' || at.state === 'strike' || at.state === 'recover') && at.until !== undefined) {
+    const a = eliteAttackOf(clips, at.card);
+    if (a) {
+      const pose = attackPose(a, at.state, at.until - now, m);
+      if (hit < 0) return pose;
+      // PICK (the rules let no hit end or delay a tell, a strike or a recovery: src/sim/enemies/index.ts,
+      // `damage` writes no word of `ai`; with whole painted keys there is no layer under the attack's pose): the
+      // key stays the card's own and the hit shows as the code's recoil and the flash; the three hit keys of
+      // the column Elite show where he walks or stands.
+      const back = 1 - easeOut(hit / clips.hit.ticks);
+      return { ...pose, squash: clamp(pose.squash - sq * RECOIL_SHARE * back, -sq, sq), tilt: clamp(pose.tilt - tilt * RECOIL_SHARE * back, -tilt, tilt) };
+    }
+  }
+  if (hit >= 0) {
+    const c = clips.hit, key = keyAt(c, hit), back = 1 - easeOut(hit / c.ticks);
+    return { frame: `hit-${key + 1}`, clip: 'hit', key, t: hit, squash: -sq * back, tilt: -tilt * back, alpha: 1 };
+  }
+  if (at.since !== undefined && now - at.since >= 0 && now - at.since < clips.arrival.ticks) {
+    const c = clips.arrival, t = now - at.since, key = keyAt(c, t), share = t / c.ticks;
+    // he lands tall and settles: the stretch is gone by the clip's end
+    return { frame: `arrival-${key + 1}`, clip: 'arrival', key, t, squash: sq * Math.cos(Math.PI * share) * (1 - share), tilt: 0, alpha: 1 };
+  }
+  if (at.speed !== undefined && at.speed <= 0) {
+    const c = clips.idle, t = phased(now, at.id, c.ticks), key = keyAt(c, t);
+    return { frame: `idle-${key + 1}`, clip: 'idle', key, t, squash: sq * BREATH_SHARE * Math.sin((TURN * t) / c.ticks), tilt: 0, alpha: 1 };
+  }
+  // the walk: two bobs to a stride of two steps, leaning where he goes
+  const c = clips.move, t = phased(now, at.id, c.ticks), key = keyAt(c, t);
+  return { frame: `move-${key + 1}`, clip: 'move', key, t, squash: sq * BREATH_SHARE * Math.sin((TURN * 2 * t) / c.ticks), tilt: tilt * WALK_LEAN_SHARE, alpha: 1 };
+}
+
+/**
+ * How much of the rim shows while he arrives. PICK (ENEMIES-behaviours.md, the column Elite, Arrival: "boot or
+ * claws, upper silhouette, rim comes in, ready"; the line orders the four keys and says no more of the rim):
+ * no rim through the first two keys, the rim rising through the third, whole from the fourth.
+ */
+function rimIn(clips: EliteClips, at: EliteMoment, now: number): number {
+  const c = clips.arrival, n = c.starts.length;
+  if (at.since === undefined || n < 2) return 1;
+  const t = now - at.since, from = c.starts[n - 2]!, to = c.starts[n - 1]!;
+  return t < 0 || t >= to ? 1 : t <= from ? 0 : easeOut((t - from) / (to - from));
+}
+
+/** The pose of an elite at the moment `now` (ticks of the rules, with the share between two ticks). */
+export function elitePoseAt(clips: EliteClips, at: EliteMoment, now: number): ElitePose {
+  if (at.deadAt === undefined) return { ...alive(clips, at, now), rim: rimIn(clips, at, now), rimDark: 0 };
+  const c = clips.death, t = clamp(now - at.deadAt, 0, c.ticks), key = keyAt(c, t), last = c.starts[c.starts.length - 1]!;
+  // PICK (the column Elite, Death: "impact, crest/shape breaks stance, weight goes down, slow rim goes dark"):
+  // through the last key the rim goes dark, and the body lies and goes with it, as a regular's last key does
+  // (src/world/bodies/clip.ts): nothing is left of him at the clip's end.
+  const gone = t <= last ? 0 : easeInOut((t - last) / (c.ticks - last));
+  return { frame: `death-${key + 1}`, clip: 'death', key, t, squash: 0, tilt: 0, alpha: now - at.deadAt >= c.ticks ? 0 : 1 - gone, rim: 1, rimDark: gone };
+}
+
+export interface EliteBody {
+  /** The body's id in the data, the item's `look`. */
+  readonly id: string;
+  /** The part of the sheets that holds its keys: frames are `<part>/<clip>-<n>`, `<part>/edge-...`, `<part>/flash-...`, `<part>/rim-...`. */
+  readonly part: string;
+  readonly clips: EliteClips;
+  /** The radius the keys were painted for, in L: a body the rules made larger is drawn larger by the same share. */
+  readonly radiusL: number;
+  /** The share of the shared shadow's frame it wears. */
+  readonly shadowShare: number;
+  /** The colour the rim goes to as it goes dark (0xRRGGBB): the colour of its own dark line. */
+  readonly rimDarkRgb: number;
+}
+
+const WHITE = 0xffffff;
+const BYTE = 0xff;
+/** A tint between white and `to` (0xRRGGBB), channel by channel. */
+function towards(to: number, share: number): number {
+  let out = 0;
+  for (const shift of [16, 8, 0]) out |= Math.round(BYTE + (((to >> shift) & BYTE) - BYTE) * share) << shift;
+  return out;
+}
+
+/**
+ * The painter: the contact shadow, the key of the moment, the outline pair over it, the elite rim outside the
+ * pair, the flash of a hit. `frames` answers a frame's size and anchor (the sheets' `frameInfo`); `moment`,
+ * where given, says the body's moment in place of the item's own words (a dev page that reads the rules' state; a test).
+ */
+export function elitePainter(body: EliteBody, frames: FrameBook, moment: (item: WorldItem) => EliteMoment = eliteMomentOf): WorldPainter {
+  const look = edgeAndShadow();
+  return (item: WorldItem, sink: WorldSink): void => {
+    const pose = elitePoseAt(body.clips, moment(item), sink.now ?? 0);
+    if (pose.alpha <= 0) return;
+    const f = frames(`${body.part}/${pose.frame}`);
+    if (!f) return;
+    const scale = body.radiusL > 0 && item.size > 0 ? item.size / body.radiusL : 1;
+    const gone = (item.flags & FLAG.untargetable) !== 0 ? look.contourAlpha : 1;
+    const alpha = pose.alpha * gone;
+    const shadow = frames(SHADOW_FRAME);
+    if (shadow) {
+      sink.picture(SHADOW_FRAME, item.x, item.y, shadow.wL * body.shadowShare * scale, shadow.hL * body.shadowShare * scale, 0, look.shadowRgb, look.shadowAlpha * alpha, shadow.ax, shadow.ay);
+    }
+    // the height alone takes the squash, about the feet; the lean turns the picture about the feet
+    const tall = 1 + pose.squash, rot = pose.tilt * item.facing;
+    const lay = (name: string, tint: number, a: number): void => {
+      const over = frames(name);
+      if (over) sink.picture(name, item.x, item.y, over.wL * scale * item.facing, over.hL * scale * tall, rot, tint, a, over.ax, over.ay);
+    };
+    sink.picture(`${body.part}/${pose.frame}`, item.x, item.y, f.wL * scale * item.facing, f.hL * scale * tall, rot, WHITE, alpha, f.ax, f.ay);
+    lay(`${body.part}/edge-${pose.frame}`, WHITE, alpha);
+    if (pose.rim > 0) lay(`${body.part}/rim-${pose.frame}`, towards(body.rimDarkRgb, pose.rimDark), alpha * pose.rim);
+    if ((item.flags & FLAG.flash) !== 0) lay(`${body.part}/flash-${pose.frame}`, WHITE, alpha);
+  };
+}

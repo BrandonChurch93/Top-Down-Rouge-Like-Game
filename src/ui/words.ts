@@ -1,5 +1,5 @@
 // Every word a screen shows comes from src/data/ by its text key; none is typed in the screens.
-import { catalogue, relics, strings } from '../data/index';
+import { catalogue, levels, relics, strings } from '../data/index';
 
 /** The end of the braces opened at `from` (the index of a "{"); -1 when they never close. */
 function closing(text: string, from: number): number {
@@ -76,6 +76,9 @@ export function nameOf(id: string): string {
     // The relics are a table of their own (BALANCE-build.md), named by their setting ids.
     for (const [id, row] of Object.entries(relics.items)) { shown.set(norm(id), row.name); shown.set(norm(row.name), row.name); }
   }
+  // A land is named by its code (levels.json: "LA1" is Borderland Keep).
+  const land = levels.find((l) => l.code === id);
+  if (land !== undefined) return land.name;
   const tail = id.replace(/^(relic|weapon|mount|enemy|boss)_/, '');
   const known = shown.get(norm(id)) ?? shown.get(norm(tail));
   if (known !== undefined) return known;

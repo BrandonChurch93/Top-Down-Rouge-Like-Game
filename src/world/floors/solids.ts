@@ -70,8 +70,7 @@ export function wayFor(ways: readonly Way[], angle: number): { way: Way; turn: n
  * flash, no ring, no burst, no colour of danger, no new picture.
  */
 export function leftOf(item: WorldItem): number {
-  // `clearedAt` is a field of WorldItem from SCENE 16 (agent/scene 6c866943); until that is on main it is read so.
-  if ((item as WorldItem & { readonly clearedAt?: number | undefined }).clearedAt === undefined) return 1;
+  if (item.clearedAt === undefined) return 1;
   return item.t <= 0 ? 1 : item.t >= 1 ? 0 : 1 - item.t;
 }
 

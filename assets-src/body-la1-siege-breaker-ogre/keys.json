@@ -1,0 +1,215 @@
+{
+  "note": "Which key stands where on each sheet the picture tool returned (left to right). 'cal' is the pose asked as an unchanged copy of the Siege-Breaker Ogre of EN4 (EN4-1); it sets the sheet's scale and is not a key. 'unused' is a pose of a kept sheet that is no key. 'stance' names, for a key whose club stands or lies on the ground beside the boots, the boots' own first and last column on the sheet; 'ground' the ground line's row on the sheet under the boots. 'leaveOut' names, for a sheet, the boxes of stray marks of the tool that are no part of a figure and go into no key (the sheet keeps its bytes).",
+  "reference": {
+    "key": "EN4-1 Siege-Breaker Ogre",
+    "heightPx": 512
+  },
+  "canvas": {
+    "width": 1400,
+    "height": 1000,
+    "footX": 700,
+    "footY": 900
+  },
+  "sheets": {
+    "t1_move.png": [
+      "cal",
+      "move-1",
+      "move-2",
+      "move-3",
+      "move-4"
+    ],
+    "t1_entry.png": [
+      "cal",
+      "entry-1",
+      "entry-2",
+      "entry-3",
+      "entry-4"
+    ],
+    "t1_rest.png": [
+      "cal",
+      "rest-1",
+      "rest-2",
+      "rest-3"
+    ],
+    "t2_open.png": [
+      "cal",
+      "open-1",
+      "unused"
+    ],
+    "t1_openflinch.png": [
+      "cal",
+      "unused",
+      "flinch-1",
+      "flinch-2",
+      "flinch-3"
+    ],
+    "t1_chargetell.png": [
+      "cal",
+      "charge-tell-1",
+      "charge-tell-2",
+      "charge-tell-3",
+      "charge-tell-4"
+    ],
+    "t1_chargestrike.png": [
+      "cal",
+      "charge-strike-1",
+      "charge-strike-2"
+    ],
+    "t2_chargerecovery.png": [
+      "cal",
+      "charge-recovery-1",
+      "charge-recovery-2",
+      "charge-recovery-3"
+    ],
+    "t1_smash.png": [
+      "cal",
+      "smash-tell-1",
+      "smash-tell-2",
+      "smash-tell-3",
+      "smash-strike-1"
+    ],
+    "t1_smashrecovery.png": [
+      "cal",
+      "smash-recovery-1",
+      "smash-recovery-2",
+      "smash-recovery-3"
+    ],
+    "t1_quake.png": [
+      "cal",
+      "quake-tell-1",
+      "quake-tell-2",
+      "quake-tell-3",
+      "quake-strike-1"
+    ],
+    "t1_quakerecovery.png": [
+      "cal",
+      "quake-recovery-1",
+      "quake-recovery-2",
+      "quake-recovery-3"
+    ],
+    "t1_wrongfoot.png": [
+      "cal",
+      "wrongfoot-1",
+      "wrongfoot-2",
+      "wrongfoot-3"
+    ],
+    "t1_wrongfootdown.png": [
+      "cal",
+      "wrongfoot-4",
+      "wrongfoot-5"
+    ],
+    "t2_wallstun.png": [
+      "cal",
+      "wallstun-1",
+      "wallstun-2",
+      "unused",
+      "wallstun-4"
+    ],
+    "t3_wallstun.png": [
+      "cal",
+      "wallstun-3"
+    ],
+    "t1_death.png": [
+      "cal",
+      "death-1",
+      "death-2",
+      "death-3"
+    ]
+  },
+  "stance": {
+    "entry-1": [
+      318,
+      480
+    ],
+    "open-1": [
+      565,
+      900
+    ],
+    "charge-recovery-1": [
+      470,
+      760
+    ],
+    "charge-recovery-2": [
+      850,
+      1010
+    ],
+    "smash-strike-1": [
+      1204,
+      1420
+    ],
+    "smash-recovery-1": [
+      630,
+      800
+    ],
+    "smash-recovery-2": [
+      810,
+      1010
+    ],
+    "wrongfoot-4": [
+      545,
+      900
+    ],
+    "wrongfoot-5": [
+      1105,
+      1400
+    ],
+    "wallstun-2": [
+      835,
+      967
+    ],
+    "wallstun-3": [
+      812,
+      1157
+    ],
+    "death-2": [
+      765,
+      1010
+    ]
+  },
+  "ground": {
+    "wrongfoot-4": 815,
+    "wrongfoot-5": 845,
+    "death-2": 760
+  },
+  "notInUse": {
+    "note": "Sheets of the first round that stay in original/ with their bytes untouched and are cut into no key (RECIPE.md says what each lacked).",
+    "sheets": [
+      "t1_chargerecovery.png",
+      "t1_wallstun.png"
+    ]
+  },
+  "leaveOut": {
+    "t2_chargerecovery.png": [
+      [
+        1376,
+        248,
+        1416,
+        262
+      ],
+      [
+        1376,
+        262,
+        1411,
+        272
+      ],
+      [
+        1376,
+        272,
+        1407,
+        282
+      ],
+      [
+        1376,
+        282,
+        1402,
+        290
+      ],
+      [
+        1376,
+        290,
+        1397,
+        300
+      ]
+    ]
+  }
+}

@@ -19,6 +19,7 @@ import { existsSync, readFileSync, readdirSync, rmSync, statSync } from 'node:fs
 import { dirname, extname, join, posix, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { args, at, config, mt, writeJson } from './lib.mjs';
+import { licencesBesideFonts } from './lib/outside.mjs';
 
 // ---------------------------------------------------------------------------------------------
 // Pure parts (tests/tools/hostcheck.test.ts).
@@ -253,6 +254,9 @@ export function checkSite(dir, { links = [] } = {}) {
   /** @type {Hit[]} */ const addressFaults = [];
   /** @type {Hit[]} */ const namespaceNames = [];
   /** @type {Hit[]} */ const inBinary = [];
+  // A licence file beside a font holds its own text's addresses (tools/lib/outside.mjs; game-plan/STORES.md l.180).
+  /** @type {Hit[]} */ const inLicence = [];
+  const licenceFiles = licencesBesideFonts(rels);
   /** @type {Hit[]} */ const linksUsed = [];
   /** @type {{ file: string, line: number, column: number, how: string, path: string, why: string }[]} */
   const pathFaults = [];
@@ -274,6 +278,7 @@ export function checkSite(dir, { links = [] } = {}) {
     for (const f of findAddresses(text)) {
       const hit = { file: rel, line: f.line, column: f.column, kind: f.kind, address: f.address };
       if (binary) inBinary.push(hit);
+      else if (licenceFiles.has(rel)) inLicence.push(hit);
       else if (isNamespaceName(f.address)) namespaceNames.push(hit);
       else if (allowed.has(f.address) && anchors.has(f.address)) linksUsed.push(hit);
       else addressFaults.push(hit);
@@ -287,7 +292,7 @@ export function checkSite(dir, { links = [] } = {}) {
       }
     }
   }
-  return { dir: root, files: files.length, totalBytes, largest, largestPicture, addressFaults, namespaceNames, inBinary, linksUsed, pathsChecked, pathFaults };
+  return { dir: root, files: files.length, totalBytes, largest, largestPicture, addressFaults, namespaceNames, inBinary, inLicence, linksUsed, pathsChecked, pathFaults };
 }
 
 const mib = (n) => `${(n / 2 ** 20).toFixed(2)} MiB`;
@@ -333,6 +338,7 @@ function main() {
   for (const f of site.addressFaults) say(`  FAULT ${f.file}:${f.line}:${f.column}  ${f.address}  (${f.kind === 'bare' ? 'a scheme alone, from which an address can be built' : f.kind === 'relative' ? 'protocol-relative' : 'an address'})`);
   say(`XML namespace names (names, never fetched): ${site.namespaceNames.length}${site.namespaceNames.length ? ` (${[...new Set(site.namespaceNames.map((n) => n.address))].join(', ')})` : ''}`);
   say(`addresses inside binary files (a font's or a picture's own notes, never fetched by the page): ${site.inBinary.length}${site.inBinary.length ? ` in ${[...new Set(site.inBinary.map((n) => n.file))].join(', ')}` : ''}`);
+  say(`addresses inside a licence file that stands beside a font (the licence's own text, game-plan/STORES.md l.180; never fetched by the page): ${site.inLicence.length}${site.inLicence.length ? ` in ${[...new Set(site.inLicence.map((n) => n.file))].join(', ')}` : ''}`);
   if (links.length) say(`links a visitor may be pointed to (in <a href> only, never loaded): ${site.linksUsed.length} of ${links.length} allowed`);
   say(`paths the site loads: ${site.pathsChecked} checked, ${site.pathFaults.length} not relative or not in the site`);
   for (const f of site.pathFaults) say(`  FAULT ${f.file}:${f.line}:${f.column}  ${f.how}  ${f.path}  (${f.why})`);
@@ -378,6 +384,7 @@ function main() {
     outsideAddresses: site.addressFaults,
     namespaceNames: site.namespaceNames,
     addressesInBinaryFiles: site.inBinary,
+    addressesInLicenceFiles: site.inLicence,
     linksAllowed: links,
     linksUsed: site.linksUsed,
     pathsChecked: site.pathsChecked,

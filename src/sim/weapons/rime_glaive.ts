@@ -1,0 +1,138 @@
+// Weapon 9, the Rime Glaive (game-plan/BALANCE-weapons.md l.511 to l.555; timing l.132). Aim: Nearest
+// within aim_reach_nearest_L; holds when nothing is in reach. A boomerang thrown toward the nearest foe's
+// place: it flies straight out its throw distance, then back toward the knight's place of each tick, at
+// the same speed, and is gone when it reaches him. It hits every foe it passes, once on each leg; Chill
+// from the row. Evolved (Winter's Crescent): two glaives, one at the nearest and one the opposite way with
+// its own throw. Quiver adds glaives at the next nearest; Fletching speeds the flight and leaves the throw
+// as it is; Area sizes the glaive, not the throw; pierce and Duration do nothing; a crit rolls on each pass.
+import { hypot } from '../../core/math';
+import { stepSeconds } from '../contract/index';
+import type { Json, Vec } from '../contract/index';
+import {
+  addChill, aimable, animScale, beat, byNearThenOld, cycle, foes, hit, inCapsule, nameOf, nearestFirst, num, ownList,
+  ownNumber, periodS, row, rowFlag, show, strikeProps,
+} from './frame';
+import type { Fire, WeaponDef } from './frame';
+import { sized } from './shapes';
+
+interface Glaive {
+  [key: string]: Json;
+  x: number; y: number; dx: number; dy: number;
+  /** The out leg left in L; the back leg has begun when `back` is true. */
+  left: number; back: boolean;
+  /** The foes hit on this leg: one list a leg. */
+  taken: number[];
+  /** Taken at the throw (BALANCE-build.md l.34, "hit, speed and shape values snapshot at launch"). */
+  damage: number; step: number; radius: number; chill: boolean;
+  /** The share of the row's hit it deals (1, or Quiver's), whether Quiver added it, and its throw. */
+  share: number; extra: boolean; shot: number;
+  /** The tick it was thrown, and its own number for the scene (frame.ts, nameOf). */
+  born: number; n: number;
+}
+
+/** Throw the glaives of one attack. */
+function loose(f: Fire, glaives: Glaive[]): void {
+  const at = f.state.rider.pos;
+  const targets = nearestFirst(aimable(f.state), at, num('aim_reach_nearest_L'));
+  if (targets.length === 0) return;
+  const own = row(f, 'count');
+  const count = own + f.d.extraCount;
+  const way = (t: { pos: Vec }): Vec => {
+    const aim: Vec = { x: t.pos.x - at.x, y: t.pos.y - at.y };
+    const len = hypot(aim.x, aim.y);
+    // A foe on the knight himself: the glaive leaves on the facing.
+    return len === 0 ? { x: f.state.rider.facing, y: 0 } : { x: aim.x / len, y: aim.y / len };
+  };
+  const first = way(targets[0]!);
+  for (let i = 0; i < count; i++) {
+    // The row's first glaive flies at the nearest; the row's second (evolved) the opposite way, its own
+    // throw long (l.537); Quiver's fly at the next nearest in turn (l.539).
+    // PICK (BALANCE-weapons.md l.539, "Quiver: extra glaives at the next nearest", says nothing of fewer
+    // foes than glaives): a spare glaive flies at the nearest again, as the Longbow's spare arrows do.
+    const opposite = i > 0 && i < own;
+    const dir = i === 0 ? first : opposite ? { x: -first.x, y: -first.y } : way(targets[i - own + 1] ?? targets[0]!);
+    glaives.push({
+      x: at.x, y: at.y, dx: dir.x, dy: dir.y, left: opposite ? row(f, 'second_throw_L') : row(f, 'throw_L'), back: false, taken: [],
+      damage: row(f, 'damage'), step: row(f, 'speed_L_s') * f.d.flightSpeedMult * stepSeconds(),
+      radius: sized(f, num('w_glaive_radius_L')), chill: rowFlag(f, 'chill'),
+      share: i < own ? 1 : f.d.more['quiverHitShare'] ?? 1, extra: i >= own, shot: ownNumber(f.own, 'attackNo', 0),
+      born: f.now, n: nameOf(f),
+    });
+  }
+}
+
+function tick(f: Fire): void {
+  const cooldown = row(f, 'cooldown_s');
+  const at = f.state.rider.pos;
+  const inReach = nearestFirst(aimable(f.state), at, num('aim_reach_nearest_L')).length > 0;
+  if (cycle(f, cooldown, inReach)) f.own['loosed'] = false;
+  const glaives = ownList<Glaive>(f.own, 'glaives');
+  const startAt = ownNumber(f.own, 'startAt', -1);
+  const scale = animScale(periodS(f, cooldown), num('w_glaive_anim_s'));
+  if (startAt >= 0 && f.own['loosed'] === false && f.now >= startAt + f.ctx.ticks(num('w_glaive_windup_s') * scale)) {
+    f.own['loosed'] = true;
+    loose(f, glaives);
+  }
+  // Quiver's hits on one foe in one throw (quiver_extra_same_target_cap): pairs of throw and foe, kept
+  // while a glaive of that throw flies.
+  const flying = glaives.map((g) => g.shot);
+  const quiver = ownList<[number, number]>(f.own, 'quiver').filter((q) => flying.includes(q[0]));
+  const live: Glaive[] = [];
+  for (const g of glaives) {
+    let go = g.step;
+    let home = false;
+    // A tick's flight is one stretch, or two when the glaive turns back inside it.
+    while (go > 0 && !home) {
+      const from: Vec = { x: g.x, y: g.y };
+      let leg: number;
+      if (!g.back) {
+        leg = Math.min(go, g.left);
+        g.left -= leg;
+      } else {
+        // The back leg homes on the knight's place of this tick.
+        const far = hypot(at.x - g.x, at.y - g.y);
+        leg = Math.min(go, far);
+        if (far > 0) {
+          g.dx = (at.x - g.x) / far;
+          g.dy = (at.y - g.y) / far;
+        }
+        home = far <= go;
+      }
+      g.x += g.dx * leg;
+      g.y += g.dy * leg;
+      go -= leg;
+      const reaches = (b: { pos: Vec; hurtRadius: number }) => inCapsule(b, from.x, from.y, g.x, g.y, g.radius);
+      // A prop in the glaive's path breaks (frame.ts, strikeProps).
+      strikeProps(f, reaches);
+      for (const e of foes(f.state).filter((b) => !g.taken.includes(b.id) && reaches(b)).sort(byNearThenOld(from))) {
+        if (g.extra) {
+          if (quiver.filter((q) => q[0] === g.shot && q[1] === e.id).length >= num('quiver_extra_same_target_cap')) continue;
+          quiver.push([g.shot, e.id]);
+        }
+        g.taken.push(e.id);
+        // For a guard: a direct hit from the glaive's place, and it pierces (w_glaive_pierce is all).
+        // PICK (the manager's ruling of Dec 2, 2026, Part 1 point 1, "the flying ... body's place at the hit"):
+        // of the glaive's path this tick, the place the stretch began, as the Longbow's arrow.
+        hit(f, e, g.damage, { local: g.share, from, pierces: true });
+        // Chill, one stack a hit (l.528): the frame's addChill lays one stack when no count is given.
+        if (g.chill) addChill(f, e);
+      }
+      if (!g.back && g.left <= 0) {
+        // The turn: the back leg has its own list (l.527, "once per leg").
+        g.back = true;
+        g.taken = [];
+      }
+    }
+    // The beat `catch` (src/sim/contract/events.ts, WEAPON_BEATS; game-plan/BALANCE-weapons.md l.527): the
+    // glaive is back in the knight's hand. Until then it is a shot in flight for the scene (W1).
+    if (home) beat(f, 'catch', at);
+    else {
+      show(f, `glaive${g.n}`, { kind: 'circle', x: g.x, y: g.y, r: g.radius }, { from: g.born, until: f.now, flight: true });
+      live.push(g);
+    }
+  }
+  f.own['glaives'] = live;
+  f.own['quiver'] = quiver;
+}
+
+export const rimeGlaive: WeaponDef = { id: 'rime_glaive', key: 'glaive', prefix: 'w', tick };

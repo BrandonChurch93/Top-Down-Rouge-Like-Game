@@ -9,8 +9,8 @@ import { addHazard } from '../contract/index';
 import type { Ctx, DataId, Enemy, JsonObject, State, Vec } from '../contract/index';
 import { bodyDef, bodyId, rosterBody } from './bodies';
 import type { Hand, Host } from './frame';
-import { bagOf, bearing, clearAt, dist, enter, faceRider, holdHazard, inProgress, keysOf, lock, over, spendOwn, tierOf } from './hand';
-import { at, classOf, COUNT_WORDS, like, LOW, NEUTRAL_CLASS, num, standIns, tierNum, words } from './reads';
+import { bagOf, bearing, clearAt, dist, enter, faceRider, holdHazard, inProgress, keysOf, lock, over, spendOwn, strikeClass, tierOf } from './hand';
+import { classOf, COUNT_WORDS, NEUTRAL_CLASS, num, tierNum } from './reads';
 
 const ROLE = 'Summoner';
 /** The behaviour of "local Fodder swarm bodies" (l.364). */
@@ -19,39 +19,6 @@ const RAISE = 'Raise, Summoner';
 const RANK = 'Rank Raise, elite Summoner';
 const FAIRY = 'Fairy-ring Raise, LA7 Ring-Weaver';
 const FAIRY_RANK = 'Fairy-ring Rank Raise, LA7 elite Summoner';
-
-// STAND-INS until DATA2 names them (EB = ENEMIES-behaviours.md).
-const SPOTS = { sideSpot_L: like(RAISE, 'sideSpot_L'), sideSpotAhead_L: like(RAISE, 'sideSpotAhead_L'), fileSpot1_L: like(RAISE, 'fileSpot1_L'), fileSpot2_L: like(RAISE, 'fileSpot2_L'), fileSpot3_L: like(RAISE, 'fileSpot3_L'), circleRadius_L: like(RAISE, 'circleRadius_L') };
-standIns({
-  // EB l.364 to l.371. The band is the role's (l.362), which the data holds on the Rank Raise alone (l.375).
-  [RAISE]: {
-    rangeFrom_L: like(RANK, 'rangeFrom_L'), range_L: like(RANK, 'range_L'), cooldown_s: at('When', 's', 0), tougher_cooldown_s: at('Changes', 's', 0),
-    sideSpot_L: at('When', 'L', 0), sideSpotAhead_L: at('When', 'L', 1), thirdSpotAhead_L: at('When', 'L', 2), spotFromRider_L: at('When', 'L', 3),
-    fileSpot1_L: words('When', 'use ([\\d.]+), [\\d.]+ and'), fileSpot2_L: words('When', 'use [\\d.]+, ([\\d.]+) and'), fileSpot3_L: words('When', 'and ([\\d.]+) L along'),
-    circleRadius_L: at('Tell', 'L', 0), tell_s: at('Tell', 's', 0), strike_s: at('Strike', 's', 0), childGrace_s: at('Strike', 's', 1), recovery_s: at('Recovery', 's', 0),
-    cap: words('When', '(\\w+) Summoner casting'), capLater: words('When', 'casting, (\\w+) from LA\\d'), capLaterFromLand: words('When', 'casting, \\w+ from LA(\\d)'),
-  },
-  // EB l.375 to l.382.
-  [RANK]: {
-    ...SPOTS, rangeFrom_L: words('When', LOW), range_L: at('When', 'L', 0), cooldown_s: at('When', 's', 0), thirdSpotAhead_L: at('When', 'L', 1),
-    spotFromRider_L: like(RAISE, 'spotFromRider_L'), count: words('When', 'Up to (\\w+) Fodder'), liveAdds: words('When', '`LiveAdds` (\\w+)'),
-    tell_s: at('Tell', 's', 0), strike_s: at('Strike', 's', 0), childGrace_s: at('Strike', 's', 1), recovery_s: at('Recovery', 's', 0),
-  },
-  // EB l.386 to l.393.
-  [FAIRY]: {
-    ...SPOTS, rangeFrom_L: words('When', LOW), range_L: at('When', 'L', 0), cooldown_s: at('When', 's', 0), tougher_cooldown_s: like(RAISE, 'tougher_cooldown_s'),
-    liveAdds: words('When', 'at most (\\w+) live children'), diskRadius_L: at('When', 'L', 1), diskAhead_L: at('When', 'L', 2), spotFromRider_L: at('When', 'L', 3),
-    count: words('When', 'up to (\\w+) of Raise'), thirdSpotAhead_L: like(RAISE, 'thirdSpotAhead_L'),
-    tell_s: at('Tell', 's', 0), strike_s: at('Strike', 's', 0), childGrace_s: at('Strike', 's', 1), recovery_s: at('Recovery', 's', 0),
-  },
-  // EB l.397 to l.404.
-  [FAIRY_RANK]: {
-    ...SPOTS, rangeFrom_L: like(RANK, 'rangeFrom_L'), range_L: like(RANK, 'range_L'), cooldown_s: at('When', 's', 0),
-    liveAdds: words('When', 'up to (\\w+) live'), diskAhead_L: at('When', 'L', 0), spotFromRider_L: at('When', 'L', 1),
-    count: words('When', 'and up to (\\w+) Rank Raise spots'), thirdSpotAhead_L: like(RANK, 'thirdSpotAhead_L'),
-    tell_s: at('Tell', 's', 0), diskRadius_L: at('Tell', 'L', 0), strike_s: at('Strike', 's', 0), childGrace_s: at('Strike', 's', 1), recovery_s: at('Recovery', 's', 0),
-  },
-});
 
 /** The word a child's cue of this hand carries in Hazard.own.hand. */
 const CUE = 'summoner.cue';
@@ -189,7 +156,8 @@ function startCast(state: State, ctx: Ctx, e: Enemy, host: Host, heading: string
   // The ring (l.387, l.398): a Landing ring, whose disk "deals Graze once on that beat" (l.389).
   // PICK (ENEMIES-behaviours.md l.389, "on that beat ... the danger ring disappears after S1": the card
   // gives the beat no length): the disk is live for the one tick the tell ends on.
-  const cls = classOf(heading);
+  // A rally's raise is spent where the disk is laid, as for a card of the module's own (./hand.ts).
+  const cls = strikeClass(state, ctx, e, classOf(heading));
   const c = diskAt(e, heading, dir);
   k.hz = addHazard(state, {
     ownerId: e.id, owner: 'enemies', attack: heading.split(',')[0]!.trim(), class: cls, phase: 'tell',
@@ -216,6 +184,9 @@ function bear(state: State, ctx: Ctx, e: Enemy, host: Host, heading: string): vo
 }
 
 export const summoner: Hand = {
+  // The card under way, for the module's copy into Enemy.act (contract 3, E15).
+  card: (ctx: Ctx, e: Enemy): string => summonerCard(ctx, e),
+
   plays(e: Enemy): boolean {
     return e.role === ROLE && tierOf(e) !== null;
   },
@@ -267,8 +238,11 @@ export const summoner: Hand = {
       // the rules hold no screen): in the band it walks round the rider by its side, as a Skirmisher strafes.
       dir = { x: -away.y * k.side, y: away.x * k.side };
     }
-    // PICK (ENEMIES-behaviours.md l.362, "retreat at Walk inside 2.40 L": the data holds the band and not
-    // this distance): nearer than the band it walks directly away, which holds the retreat too.
+    // "retreat at Walk inside 2.40 L" (l.362, `summoner_retreat_inside_L`): nearer than that it walks
+    // directly away from the rider.
+    // PICK (ENEMIES-behaviours.md l.362, "preferring `RitualBand`", says nothing of the ground between the
+    // retreat's distance and the band): there it walks out to the band it prefers, directly away as well.
+    if (d < ctx.data.number('summoner_retreat_inside_L')) dir = away;
     const stepLen = host.stride(e, 'Walk');
     const went = host.step(e, dir.x * stepLen, dir.y * stepLen);
     const dt = 1 / ctx.data.stepHz;

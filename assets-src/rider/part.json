@@ -38,8 +38,17 @@
       "name": "cape-1",
       "file": "keys/cape-1.png",
       "anchor": [
-        712.98,
-        106.35
+        732.98,
+        126.35
+      ],
+      "from": "original/t1_rider.png"
+    },
+    {
+      "name": "edge-cape-1",
+      "file": "edge/cape-1.png",
+      "anchor": [
+        732.98,
+        126.35
       ],
       "from": "original/t1_rider.png"
     },
@@ -47,8 +56,8 @@
       "name": "flash-cape-1",
       "file": "flash/cape-1.png",
       "anchor": [
-        712.98,
-        106.35
+        732.98,
+        126.35
       ],
       "from": "original/t1_rider.png"
     },
@@ -56,8 +65,17 @@
       "name": "cape-2",
       "file": "keys/cape-2.png",
       "anchor": [
-        747.1,
-        75.57
+        767.1,
+        95.57
+      ],
+      "from": "original/t1_rider.png"
+    },
+    {
+      "name": "edge-cape-2",
+      "file": "edge/cape-2.png",
+      "anchor": [
+        767.1,
+        95.57
       ],
       "from": "original/t1_rider.png"
     },
@@ -65,8 +83,8 @@
       "name": "flash-cape-2",
       "file": "flash/cape-2.png",
       "anchor": [
-        747.1,
-        75.57
+        767.1,
+        95.57
       ],
       "from": "original/t1_rider.png"
     },
@@ -74,8 +92,17 @@
       "name": "cape-3",
       "file": "keys/cape-3.png",
       "anchor": [
-        680.77,
-        53.12
+        700.77,
+        73.12
+      ],
+      "from": "original/t1_rider.png"
+    },
+    {
+      "name": "edge-cape-3",
+      "file": "edge/cape-3.png",
+      "anchor": [
+        700.77,
+        73.12
       ],
       "from": "original/t1_rider.png"
     },
@@ -83,8 +110,8 @@
       "name": "flash-cape-3",
       "file": "flash/cape-3.png",
       "anchor": [
-        680.77,
-        53.12
+        700.77,
+        73.12
       ],
       "from": "original/t1_rider.png"
     },
@@ -92,8 +119,17 @@
       "name": "cape-hang-1",
       "file": "keys/cape-hang-1.png",
       "anchor": [
-        541.43,
-        34.61
+        561.43,
+        54.61
+      ],
+      "from": "original/t3_cape.png"
+    },
+    {
+      "name": "edge-cape-hang-1",
+      "file": "edge/cape-hang-1.png",
+      "anchor": [
+        561.43,
+        54.61
       ],
       "from": "original/t3_cape.png"
     },
@@ -101,8 +137,8 @@
       "name": "flash-cape-hang-1",
       "file": "flash/cape-hang-1.png",
       "anchor": [
-        541.43,
-        34.61
+        561.43,
+        54.61
       ],
       "from": "original/t3_cape.png"
     },
@@ -110,8 +146,17 @@
       "name": "cape-hang-2",
       "file": "keys/cape-hang-2.png",
       "anchor": [
-        530.82,
-        34.16
+        550.82,
+        54.16
+      ],
+      "from": "original/t3_cape.png"
+    },
+    {
+      "name": "edge-cape-hang-2",
+      "file": "edge/cape-hang-2.png",
+      "anchor": [
+        550.82,
+        54.16
       ],
       "from": "original/t3_cape.png"
     },
@@ -119,8 +164,8 @@
       "name": "flash-cape-hang-2",
       "file": "flash/cape-hang-2.png",
       "anchor": [
-        530.82,
-        34.16
+        550.82,
+        54.16
       ],
       "from": "original/t3_cape.png"
     },
@@ -128,8 +173,17 @@
       "name": "cape-hang-3",
       "file": "keys/cape-hang-3.png",
       "anchor": [
-        383.16,
-        32.22
+        403.16,
+        52.22
+      ],
+      "from": "original/t3_cape.png"
+    },
+    {
+      "name": "edge-cape-hang-3",
+      "file": "edge/cape-hang-3.png",
+      "anchor": [
+        403.16,
+        52.22
       ],
       "from": "original/t3_cape.png"
     },
@@ -137,8 +191,8 @@
       "name": "flash-cape-hang-3",
       "file": "flash/cape-hang-3.png",
       "anchor": [
-        383.16,
-        32.22
+        403.16,
+        52.22
       ],
       "from": "original/t3_cape.png"
     }

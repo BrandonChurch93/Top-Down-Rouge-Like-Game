@@ -22,6 +22,15 @@ describe('the door of the painted world', () => {
     expect(Object.keys(FLAG).length).toBeGreaterThan(0);
   });
 
+  it('gives every flag a bit of its own, the veteran\'s with them (kit/REQUESTS.md R46)', () => {
+    const bits = [...(Object.values(FLAG) as number[]), FLAG.veteran];
+    for (const b of bits) expect(Number.isInteger(Math.log2(b)), String(b)).toBe(true);
+    expect(new Set(bits).size).toBe(bits.length);
+    // read by its name; not among the keys until the scene's own list holds it (words.ts, the PICK)
+    expect('veteran' in FLAG).toBe(true);
+    expect(Object.keys(FLAG)).not.toContain('veteran');
+  });
+
   it('names the pack of a level by its land', () => {
     expect(packOf('LA1.1')).toBe('la1');
     expect(packOf('LA1')).toBe('la1');

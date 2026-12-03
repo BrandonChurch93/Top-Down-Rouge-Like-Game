@@ -19,7 +19,7 @@ export interface Bed extends Fixture {
   events: SimEvent[];
   /** One tick of the enemies' two steps: the move, then the clean-up. */
   step(n?: number, each?: () => void): void;
-  put(body: DataId, form: EnemyForm, pos: Vec, hpMult?: number): Enemy;
+  put(body: DataId, form: EnemyForm, pos: Vec, hpMult?: number, heading?: Vec): Enemy;
 }
 
 export function makeBed(seed?: number): Bed {
@@ -47,8 +47,8 @@ export function makeBed(seed?: number): Bed {
         each?.();
       }
     },
-    put(body, form, pos, hpMult = 1) {
-      const e = enemies.spawn(f.state, f.ctx, { body, form, pos, hpMult, hp: null, slot: -1 });
+    put(body, form, pos, hpMult = 1, heading) {
+      const e = enemies.spawn(f.state, f.ctx, { body, form, pos, hpMult, hp: null, slot: -1, ...(heading ? { heading } : {}) });
       take();
       return e;
     },

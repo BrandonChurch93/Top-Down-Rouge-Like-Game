@@ -3,14 +3,13 @@
 // (view.ts) only puts each part on the canvas. A painted sprite swaps in at one place: the kind's row.
 //
 // STAND-IN: every row draws stand-in art, and names its line of standins.ts.
-import { FLAG, ITEM_KINDS, COIN_LOOKS, asWorldItem, bodyIds, gemLook, SOLID_CLASSES, SPARK_GUARD, arenaBandL, arenaWarningShare, lineFloorPt, numberColours, numberFloorPt, bodyLook, gemEdgeColour, gemTiers, DAMAGE_CLASSES, HAZARD_SHAPES, PICKUP_LOOKS, PROP_LOOKS, RING_LOOKS, ENEMY_FORMS, CHEST_SOURCES } from './kinds';
+import { FLAG, ITEM_KINDS, COIN_LOOKS, asWorldItem, bodyIds, gemLook, SOLID_CLASSES, SPARK_GUARD, arenaBandL, arenaWarningShare, lineFloorPt, numberColours, numberFloorPt, bodyLook, gemEdgeColour, gemTiers, DAMAGE_CLASSES, HAZARD_SHAPES, PICKUP_LOOKS, PROP_LOOKS, RING_LOOKS, ENEMY_FORMS, CHEST_SOURCES, FORMS_WITH_HEALTH, WARNING_ENTRY, WARNING_LOOKS } from './kinds';
 import type { BodyLook, DrawItem, ItemKind, Silhouette, PickupLook, PropLook, RingLook, HazardShape } from './kinds';
 import type { DamageClass, EnemyForm } from '../../sim/contract/index';
 import { mix32 } from '../../core/rng';
 import type { WorldPainter, WorldShape, WorldSink } from '../../contracts/world';
 import { lookFor } from '../../world/index';
-import { ALPHA, COLOUR, GROUND_TILE_L, LINE_SHARE, RATIO, healthBarLift } from './standin-style';
-import { paintedHealthBarLift } from './bodies';
+import { ALPHA, COLOUR, GROUND_TILE_L, LINE_SHARE, RATIO } from './standin-style';
 import { FIRST_LAND, LAND_FLOORS, landFloorParts } from './lands';
 
 /** The unit shapes drawn once by code (shapes.ts) and laid many times. */
@@ -52,9 +51,12 @@ export interface PartSink {
 export interface PictureSink extends PartSink {
   picture: WorldSink['picture'];
   readonly now?: number;
+  readonly widthPx?: number;
   readonly quality?: string;
   readonly blood?: boolean;
   readonly brightnessPct?: number;
+  readonly highlightAttacks?: boolean;
+  readonly markPalette?: string;
 }
 
 /** The seam holds: the scene's sink is the contract's, and its shapes are the contract's, one for one. */
@@ -276,10 +278,49 @@ function enemy(it: DrawItem, s: PartSink): void {
   const a = it.flags & FLAG.untargetable ? ALPHA.untargetable : 1;
   const flash = (it.flags & FLAG.flash) !== 0;
   const r = it.size;
+  if (it.windPart) {
+    // The second item of a winding body (model.ts): its striking part alone, over the rider. On a dark rim,
+    // as every mass of a body is, so that it stays apart from the pack and from the knight.
+    // PICK, game-plan/ENEMIES-behaviours.md l.81 ("The wind-up is the warning"): the part is laid in a
+    // warning's own colour and not in the body's accent, which is the knight's mount's cream on a Boar
+    // Raider and cannot be told from him. The item carries no damage class, so it is the stand-in's colour
+    // of a ground mark of the middle class (COLOUR.tell.Hit) for every card.
+    const w = it.wind;
+    const share = Math.abs(w);
+    const by = r * (w < 0 ? w * RATIO.windBack : w * RATIO.windAhead);
+    const px = it.x + it.windX * (by + r * RATIO.windPartAt), py = it.y + it.windY * (by + r * RATIO.windPartAt);
+    const long = r * RATIO.windPartLong * share, wide = r * RATIO.windPartWide * share;
+    const turn = Math.atan2(it.windY, it.windX);
+    s.add('tri', px, py, long + 2 * r * RATIO.rim, wide + 2 * r * RATIO.rim, turn, COLOUR.rim, a);
+    s.add('tri', px, py, long, wide, turn, flash ? COLOUR.flash : COLOUR.tell.Hit, a);
+    return;
+  }
   shadow(it, s, r);
   mark(it, s, a);
   enemySlow(it, s, a);
+  // The wind-up by code (kinds.ts, windShare; the manager's BUILD-24 point 1): through a tell the body is
+  // drawn back along the locked aim, off its shadow and its form's mark, which keep the place the rules
+  // hold; at the strike it is let go, ahead of its place, and comes back to it by the strike's end. The
+  // striking part, a point in a warning's colour ahead of it along the aim, grows as it winds:
+  // it is laid by the body's second item, over the rider (above; model.ts).
+  // PICK, game-plan/ENEMIES-animation.md l.29 and l.50: the plan names a regular's layers (the body key and
+  // "the striking part") and, for a body with no moving layer, "the code squash and tilt carry the motion";
+  // a squash of 8% and a tilt of 8 degrees cannot be read on a stand-in of discs, so the lead's pick stands
+  // (5:17 AM MT, Dec 3, 2026: "the body drawn back along `dir` and let go at the strike").
+  const w = it.wind;
+  const x = it.x, y = it.y;
+  if (w !== 0) {
+    const by = r * (w < 0 ? w * RATIO.windBack : w * RATIO.windAhead);
+    it.x = x + it.windX * by;
+    it.y = y + it.windY * by;
+    it.size = r * (1 + RATIO.windSwell * Math.abs(w));
+  }
   SILHOUETTE[look.silhouette](it, s, look, flash ? COLOUR.flash : look.colour, flash ? COLOUR.flash : look.accent, a);
+  if (w !== 0) {
+    it.x = x;
+    it.y = y;
+    it.size = r;
+  }
   enemyMarks(it, s, a);
 }
 
@@ -290,31 +331,34 @@ function enemySlow(it: DrawItem, s: PartSink, a: number): void {
 }
 
 /**
- * The marks laid on a body: a gold carrier's dot, the stun mark, and the going's cue or the health mark.
- * `painted`: the body under them is a painter's, so the health mark lies clear of the body as drawn
- * (bodies.ts, paintedHealthBarLift) and not where the stand-in's own top is.
+ * The marks laid on a body: a gold carrier's dot, the stun mark and the going's cue. The health mark is an
+ * item of its own (the row `health`, kit/REQUESTS.md R38).
  */
-function enemyMarks(it: DrawItem, s: PartSink, a: number, painted = false): void {
+function enemyMarks(it: DrawItem, s: PartSink, a: number): void {
   const r = it.size;
   if (it.flags & FLAG.carriesGold) s.add('disc', it.x, it.y + r * 0.2, r * 0.32, r * 0.32, 0, COLOUR.goldCarrier, a);
   if (it.flags & FLAG.stunned) s.add('dash', it.x, it.y - r * 1.5, r * 0.6, r * 0.6, 0, COLOUR.stun, a);
   if (it.flags & FLAG.leaving) {
-    // An elite going off at a boss's warning: no health mark, and the gold cue of his going, two points
-    // ahead of him the way he goes (the form's own gold, never a danger's red).
+    // An elite going off at a boss's warning: the gold cue of his going, two points ahead of him the way
+    // he goes (the form's own gold, never a danger's red).
     const ahead = r * RATIO.formRing;
     for (const step of [RATIO.leavingNear, RATIO.leavingFar]) {
       s.add('tri', it.x + Math.cos(it.angle) * ahead * step, it.y + Math.sin(it.angle) * ahead * step, r * RATIO.leavingPoint, r * RATIO.leavingPoint, it.angle, COLOUR.elite, a);
     }
-    return;
   }
-  if (it.form === 'elite' || it.form === 'namedElite' || it.form === 'giant' || it.form === 'boss') {
-    // The health mark: a dark bar over the body and the share left, from its left end.
-    const wide = r * RATIO.hpWide;
-    const tall = r * RATIO.hpTall;
-    const y = it.y - (painted ? paintedHealthBarLift(r) : healthBarLift(it.form === 'namedElite', r));
-    s.add('box', it.x, y, wide * RATIO.hpBackWide, tall * RATIO.hpBackTall, 0, COLOUR.hpBack, a);
-    if (it.value > 0) s.add('box', it.x - (wide * (1 - it.value)) / 2, y, wide * it.value, tall, 0, COLOUR.hpFill, a);
-  }
+}
+
+/**
+ * The health mark of a body (the row `health`, kit/REQUESTS.md R38): a dark bar with its middle at the
+ * item's place and the share left, from its left end. `size` is the body's radius.
+ */
+function health(it: DrawItem, s: PartSink): void {
+  const r = it.size;
+  const a = it.flags & FLAG.untargetable ? ALPHA.untargetable : 1;
+  const wide = r * RATIO.hpWide;
+  const tall = r * RATIO.hpTall;
+  s.add('box', it.x, it.y, wide * RATIO.hpBackWide, tall * RATIO.hpBackTall, 0, COLOUR.hpBack, a);
+  if (it.value > 0) s.add('box', it.x - (wide * (1 - it.value)) / 2, it.y, wide * it.value, tall, 0, COLOUR.hpFill, a);
 }
 
 /**
@@ -327,7 +371,7 @@ function enemyOver(it: DrawItem, s: PartSink): void {
   if (it.deadAt !== undefined) return;
   const a = it.flags & FLAG.untargetable ? ALPHA.untargetable : 1;
   enemySlow(it, s, a);
-  enemyMarks(it, s, a, true);
+  enemyMarks(it, s, a);
 }
 
 function rider(it: DrawItem, s: PartSink): void {
@@ -476,7 +520,8 @@ function warning(it: DrawItem, s: PartSink): void {
   const c = COLOUR.warning;
   const r = it.size;
   const line = Math.max(r * RATIO.warningEdge, lineFloorL(s));
-  switch (it.look as HazardShape) {
+  // An entry mark of a boss's call (kinds.ts, WARNING_ENTRY) is drawn as a circle's warning is.
+  switch ((it.look === WARNING_ENTRY ? 'circle' : it.look) as HazardShape) {
     case 'circle':
       s.add('discBig', it.x, it.y, r, r, 0, c, ALPHA.warningFill);
       s.add('discBig', it.x, it.y, r * it.t, r * it.t, 0, c, ALPHA.warningGrow);
@@ -546,6 +591,37 @@ function arena(it: DrawItem, s: PartSink): void {
 function shot(it: DrawItem, s: PartSink): void {
   capsule(s, it.x2, it.y2, it.x, it.y, it.size * 0.5, COLOUR.shot, ALPHA.trace);
   s.add('disc', it.x, it.y, it.size, it.size, 0, COLOUR.shot, 1);
+}
+
+/**
+ * A weapon's shape of the rules (kit/REQUESTS.md R24), by its geometry: the place the weapon hits, washed
+ * faint in the colour of its slot (the trace's own), and half as strong before it is live and once it left
+ * the rules' list. It is the stand-in of every weapon's swing, shot and area.
+ */
+function weaponShape(it: DrawItem, s: PartSink): void {
+  const n = COLOUR.weapon.length;
+  const colour = COLOUR.weapon[((Math.trunc(it.value) % n) + n) % n]!;
+  const alpha = ALPHA.tellFill * (it.state === 'live' && it.endAt === undefined ? 1 : 0.5);
+  const r = it.size;
+  switch (it.shape) {
+    case 'circle':
+      s.add('discBig', it.x, it.y, r, r, 0, colour, alpha);
+      break;
+    case 'capsule':
+      capsule(s, it.x, it.y, it.x2, it.y2, r, colour, alpha);
+      break;
+    case 'sector':
+      s.add('sector', it.x, it.y, r, r, it.angle, colour, alpha, it.arc, r > 0 ? it.size2 / r : 0);
+      break;
+    case 'ring':
+      s.add('annulus', it.x, it.y, r, r, 0, colour, alpha, r > 0 ? it.size2 / r : 0);
+      break;
+    case 'box':
+      s.add('box', it.x, it.y, 2 * Math.hypot(it.x2 - it.x, it.y2 - it.y), 2 * r, it.angle, colour, alpha);
+      break;
+    default:
+      throw new Error(`The scene has no row for the weapon's shape "${String(it.shape)}" (shape ${it.id})`);
+  }
 }
 
 // ---------------------------------------------------------------------------------------------------
@@ -664,6 +740,11 @@ function solidFoot(s: PartSink, x: number, y: number, hx: number, hy: number, r:
 const SOLID_ROW: Record<(typeof SOLID_CLASSES)[number], (it: DrawItem, s: PartSink, x: number, y: number, top: number) => void> = {
   // A pillar or a stump: a dark dot at the middle of its top.
   small(_it, s, x, y, top) {
+    s.add('disc', x, y, top * 0.3, top * 0.3, 0, COLOUR.solidRim, ALPHA.shadow);
+  },
+  // A Walled Courtyard's pillar (the contract's class `pillar`): the Small solid size class
+  // (game-plan/BALANCE-feel.md l.305), drawn as a small until a painter says otherwise.
+  pillar(_it, s, x, y, top) {
     s.add('disc', x, y, top * 0.3, top * 0.3, 0, COLOUR.solidRim, ALPHA.shadow);
   },
   // A tower, a shrine, a boulder: a ring on its top.
@@ -791,11 +872,14 @@ export const DRAW_TABLE: Record<ItemKind, Row> = {
   pickup: { standIns: ['level.pickup'], parts: pickup },
   chest: { standIns: ['level.chest'], parts: chest },
   enemy: {
-    standIns: ['level.enemy', 'level.enemy.form', 'level.enemy.health', 'level.enemy.flash', 'level.elite.going'], parts: enemy,
-    over: { standIns: ['level.enemy.flash', 'level.enemy.health', 'level.elite.going'], parts: enemyOver },
+    standIns: ['level.enemy', 'level.enemy.form', 'level.enemy.flash', 'level.elite.going'], parts: enemy,
+    over: { standIns: ['level.enemy.flash', 'level.elite.going'], parts: enemyOver },
   },
+  health: { standIns: ['level.enemy.health'], parts: health },
   rider: { standIns: ['level.rider'], parts: rider },
   shot: { standIns: ['level.shot'], parts: shot },
+  // A weapon's shape shares the trace's stand-in: the two are the one stand-in of a weapon's swing.
+  shape: { standIns: ['level.weapon.trace'], parts: weaponShape },
   trace: { standIns: ['level.weapon.trace'], parts: trace },
   spark: { standIns: ['level.weapon.spark', 'level.guard.spark'], parts: spark },
   burst: { standIns: ['level.burst'], parts: burst },
@@ -815,7 +899,7 @@ export const LOOKS = {
   silhouettes: Object.keys(SILHOUETTE) as Silhouette[],
   forms: ENEMY_FORMS,
   hazards: [...HAZARD_ROWS.keys()],
-  warnings: HAZARD_SHAPES,
+  warnings: WARNING_LOOKS,
   gemTiers: gemTiers(),
   pickups: PICKUP_LOOKS,
   props: PROP_LOOKS,
@@ -879,13 +963,14 @@ export function casesOf(kind: ItemKind): [string, string][] {
     case 'solid': return pairs(SOLID_CLASSES, ['']);
     case 'prop': return pairs(PROP_LOOKS, ['']);
     case 'arena': return pairs([''], ARENA_STAGES);
-    case 'warning': return pairs(HAZARD_SHAPES, PHASES);
+    case 'warning': return pairs(WARNING_LOOKS, PHASES);
     case 'hazard': return pairs([...HAZARD_ROWS.keys()], PHASES);
     case 'gem': return pairs(Array.from({ length: gemTiers() }, (_, tier) => gemLook(tier)), ['']);
     case 'coin': return pairs(COIN_LOOKS, ['']);
     case 'pickup': return pairs(PICKUP_LOOKS, ['']);
     case 'chest': return pairs([''], CHEST_SOURCES);
     case 'enemy': return pairs(bodyIds(), ENEMY_FORMS);
+    case 'health': return pairs(bodyIds(), FORMS_WITH_HEALTH);
     default: return [[NO_SUCH, NO_SUCH]];
   }
 }

@@ -1,0 +1,115 @@
+// The screens of the menus on the road (game-plan/SCREENS-menus.md l.569, "Parent and Back"): a row a
+// screen, each with the three things the road asks of a screen's binder file (src/ui/road.ts): the view of
+// an account, what a press asks, and the composed moment that shows a view. The core walks the steps
+// (src/app/core.ts); nothing here holds a state. A screen with no row here is not on the road: a step that
+// names it is refused. The Settings are the core's own (their view is the store's values).
+import type { Step } from '../ui/road';
+import type { Kept } from '../ui/binders/g2/account';
+import * as buy from '../ui/binders/buy_confirm';
+import * as achievements from '../ui/binders/codex_achievements';
+import * as armoury from '../ui/binders/codex_armoury';
+import * as bestiary from '../ui/binders/codex_bestiary';
+import * as credits from '../ui/binders/credits';
+import * as erase from '../ui/binders/delete_save';
+import * as bring from '../ui/binders/import_save';
+import * as land from '../ui/binders/land_view';
+import * as loadout from '../ui/binders/loadout';
+import * as main from '../ui/binders/main_menu';
+import * as won from '../ui/binders/mount_won';
+import * as outfitter from '../ui/binders/outfitter';
+import * as refund from '../ui/binders/refund_confirm';
+import * as remap from '../ui/binders/remap_keys';
+import * as stable from '../ui/binders/stable';
+import * as store from '../ui/binders/store';
+import * as title from '../ui/binders/title';
+import * as forge from '../ui/binders/upgrades';
+import * as map from '../ui/binders/world_map';
+
+/** Where the road stands, for what a screen's moment or press depends on beside its view. */
+export interface Where {
+  /** The family of the window (src/ui/window-rule.ts). */
+  family: string;
+  /** The moments of the screen that this family holds a layout of. */
+  moments: readonly string[];
+  /** The screen is shown over a paused run (Settings from Pause, and what Settings open). */
+  paused: boolean;
+  /** The bindings the app holds (Remap keys). */
+  bindings: remap.Bindings;
+}
+
+/** One screen on the road. `was` is the opener's `with`, or the view the screen was left with; undefined on a first opening with nothing given. */
+export interface RoadScreen {
+  view(account: Kept, was: unknown, where: Where): unknown;
+  press(view: unknown, control: string, where: Where): Step<unknown> | null;
+  /** The composed moment of a view; null where the screen keeps the moment it stands on. */
+  moment(view: unknown, where: Where): string | null;
+  /** The moment a screen that names none of a view is opened on. */
+  opensOn?: string;
+}
+
+/** A row of the shape the screens of G2 share: `viewOf(account, was)`, `press(view, control)`, `momentOf(view)`. */
+function row<V>(file: { viewOf(account: Kept, was?: never): V; press(view: V, control: string): Step<V> | null }, moment: (view: V, where: Where) => string | null): RoadScreen {
+  return {
+    view: (account, was) => (file.viewOf as (account: Kept, was?: unknown) => V)(account, was),
+    press: (view, control) => file.press(view as V, control),
+    moment: (view, where) => moment(view as V, where),
+  };
+}
+/** A row whose view is not read off the account: `first()` where nothing is given, else what was given or left. */
+function held<V>(first: (where: Where) => V, press: (view: V, control: string, where: Where) => Step<V> | null, moment: (view: V, where: Where) => string | null): RoadScreen {
+  return {
+    view: (_account, was, where) => was ?? first(where),
+    press: (view, control, where) => press(view as V, control, where),
+    moment: (view, where) => moment(view as V, where),
+  };
+}
+
+/**
+ * The moment the Loadout stands on. STAND-IN: the Loadout's file names no moment of a view (its two composed
+ * moments are one screen, with the focus on RIDE OUT in the second), so the road shows the one it showed before.
+ */
+const LOADOUT_MOMENT = 'save_a';
+/** The moment Remap keys open on: the keyboard's list at rest, the device its view opens on (src/ui/binders/remap_keys.ts lays every other form over it from its siblings). */
+const REMAP_MOMENT = 'list';
+
+export const ROADS: Readonly<Record<string, RoadScreen>> = {
+  title: row(title, (view) => title.momentOf(view)),
+  main_menu: row(main, (view) => main.momentOf(view)),
+  world_map: row(map, (view) => map.momentOf(view)),
+  land_view: row(land, (view) => land.momentOf(view)),
+  loadout: row(loadout, () => LOADOUT_MOMENT),
+  outfitter: row(outfitter, (view) => outfitter.momentOf(view)),
+  store: row(store, (view) => store.momentOf(view)),
+  stable: row(stable, (view) => stable.momentOf(view)),
+  upgrades: row(forge, (view) => forge.momentOf(view)),
+  buy_confirm: row(buy, (view) => buy.momentOf(view)),
+  refund_confirm: row(refund, (view) => refund.momentOf(view)),
+  mount_won: row(won, (view, where) => won.momentOf(view, where.moments)),
+  // The Codex (G3): its views are the lists' fixture until the save keeps what they read (the PICK is each file's own).
+  // PICK (game-plan/SCREENS-menus.md l.586 names no entry the Armoury opens on; every composed file of it holds
+  // a detail beside or under its list): with no entry chosen the Armoury stands on its first composed moment.
+  codex_armoury: held(() => armoury.shownView(), (view, control) => armoury.press(view, control), (view) => (view.chosen === undefined ? armoury.SHAPES.evolve : armoury.armouryMoment(view.chosen))),
+  codex_bestiary: held(() => bestiary.shownView(), (view, control, where) => bestiary.press(view, control, !bestiary.pagedIn(where.family)), (view) => bestiary.bestiaryMoment(view.opened ?? null)),
+  codex_achievements: held(() => achievements.shownView(), (view, control) => achievements.press(view, control), (view) => achievements.achievementsMoment(view)),
+  // What the Settings open (l.577: "Delete Save has two steps"; l.547; l.588).
+  delete_save: held((): erase.DeleteView => ({ step: erase.STEPS[0] }), (view, control) => erase.press(view, control), (view) => erase.deleteMoment(view.step)),
+  import_save: held((): bring.ImportView => ({ pasted: '', refusal: null, facts: null }), (view, control) => bring.press(view, control), (view) => bring.importMoment(view)),
+  // The later viewing (l.588: "Credits from Settings only on later viewing"). The account keeps no word of the ending seen yet.
+  credits: held(() => credits.shownView(), (view, control) => credits.press(view, control), (_view, where) => credits.creditsMoment({ finale: false, paused: where.paused, endingSeen: false })),
+  remap_keys: {
+    view: (_account, was, where) => remap.viewOf(where.bindings, was as remap.RemapView | undefined),
+    press: (view, control) => remap.press(view as remap.RemapView, control),
+    moment: () => null,
+    opensOn: REMAP_MOMENT,
+  },
+};
+
+/** The rows of the Settings that open a screen, by their control, and the screens they open (l.577, l.588; game-plan/GAME-PLAN-settings.md l.299). */
+export const SETTINGS_OPENS: Readonly<Record<string, string>> = {
+  'menu.settings.key_bindings.label': 'remap_keys',
+  'menu.settings.delete': 'delete_save',
+  'menu.settings.import': 'import_save',
+  'menu.settings.credits': 'credits',
+};
+/** The rows that take no press over a paused run (the composed `save_from_pause`: Import and Delete are dim, with the line "not in a run"). */
+export const NOT_IN_RUN: readonly string[] = ['menu.settings.delete', 'menu.settings.import'];
