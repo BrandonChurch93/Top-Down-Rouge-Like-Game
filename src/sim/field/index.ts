@@ -12,7 +12,7 @@ import { proseNumber, tacticalCarrierShares, tacticalItemChances } from '../../d
 import type { SettingName } from '../../data/index';
 import { clearSolids, freePlace, freePlaceAlong, solidsNear, solidsWindow } from './solids';
 import type { ClearedSolid } from './solids';
-import { gatesOf, wallsOf } from './maps';
+import { borderInside, gatesOf, nearestOnBorder, wallGap, wallsOf } from './maps';
 import type { Gate, Walls } from './maps';
 
 // ---------------------------------------------------------------------------------------------------
@@ -95,8 +95,16 @@ interface FieldOwn {
   flyGemAge: number[];
   flyCoinAge: number[];
   receipt: Receipt | null;
-  /** The solids a lord's ring cleared in this level, by id: the tick of the clearing (./solids.ts, clearSolids). */
-  cleared: Record<string, number>;
+  /**
+   * The solids a lord's ring cleared in this level, by id: the tick of the clearing (./solids.ts,
+   * clearSolids). Absent until the first clearing, so a level with none carries the state it carried before.
+   */
+  cleared?: Record<string, number>;
+  /**
+   * The breakables due that had no legal place off the screen inside the walls, by kind, oldest first
+   * (placeProp). Absent until one waits.
+   */
+  propOwed?: string[];
 }
 
 function ownOf(state: State): FieldOwn {
@@ -359,34 +367,76 @@ function inView(state: State, p: Vec, radius = 0): boolean {
  * has no name in the data): the prop's centre lies spawn_ring_margin_L and its radius past the edge, as the
  * director lays a body (src/sim/director/index.ts, spawnPlace). That is never less than the plan's
  * distance, so the whole prop is out of the rectangle on the tick it is laid (l.404).
- * OWED with the first walled level: the first legal place of playable floor. LA1.1 is an Open Field and the
- * rules' state holds no wall and no solid prop, so every place is legal.
+ * On a walled map (./maps.ts) the place drawn stands where the whole prop lies inside the walls. Where it
+ * does not, the prop goes to the nearest place of the same edge, the rectangle grown by the margin, that
+ * does lie inside them, by the straight line; and where that edge has no part inside the walls, or a solid
+ * has the place, the prop waits and is tried again on the next tick of the wave clock (BALANCE-feel.md
+ * l.398, of an enemy's spawn: "strictly inside the map walls at legally off-camera locations ...; if a
+ * spawn arc has no legally off-camera spot inside the walls on a given tick, that spawn shifts to another
+ * open off-camera arc or defers"; BALANCE-build.md l.122, "the first legal location").
+ * PICK (BALANCE-build.md l.132, "Breakables exist only while legal on playable floor; placements and
+ * fallback use the feel sheet": the feel sheet gives the shift and the wait for an enemy's spawn, l.398,
+ * and none for a breakable; it does not say which other arc): a breakable takes the enemy's rule, and the
+ * other arc is the nearest legal place to the one drawn. Gives false when the prop waits.
  * prop_start_clear_L (BALANCE-feel.md l.548) is the solid-prop-free radius about the player's spawn: it is
  * not read here, and is owed with the solid props.
  * A standard prop's gold is rolled at its spawn (BALANCE-build.md l.130: a pouch by
  * breakable_gold_pouch_chance, else a single coin), and with it the prop's one tactical roll (rollPropItem).
  * A food prop gives food only and has no roll (l.130).
  */
-function placeProp(state: State, ctx: Ctx, kind: string): void {
-  const stream = ctx.stream('prop.drop');
-  const angle = stream.next() * 2 * Math.PI;
+function placeProp(state: State, ctx: Ctx, kind: string): boolean {
   const radius = ctx.data.number('prop_small_radius_L');
   const out = ctx.data.number('spawn_ring_margin_L') + radius;
-  // Where the bearing from the rectangle's middle crosses the rectangle grown by `out` on every side.
   const v = state.view;
+  const walls = wallsOf(state, ctx);
+  // The parts of the grown rectangle's edge that lie inside the walls; with none there is no place to
+  // draw, and no stream is read.
+  const open = walls === null ? null : borderInside(walls, v.x, v.y, v.w / 2 + out, v.h / 2 + out, radius);
+  if (open !== null && open.length === 0) return false;
+  const stream = ctx.stream('prop.drop');
+  const angle = stream.next() * 2 * Math.PI;
+  // Where the bearing from the rectangle's middle crosses the rectangle grown by `out` on every side.
   const cx = cos(angle);
   const cy = sin(angle);
   const t = Math.min(cx === 0 ? Infinity : (v.w / 2 + out) / Math.abs(cx), cy === 0 ? Infinity : (v.h / 2 + out) / Math.abs(cy));
-  const id = takeId(state, 'prop');
-  // PICK (the plan names no health of a breakable): hp is not used; a prop breaks at the rider's touch.
+  const drawn = { x: v.x + cx * t, y: v.y + cy * t };
   // Free of the solids by the knight's way (./solids.ts). PICK (the plan does not say where a breakable
   // goes whose place a solid has: BALANCE-feel.md l.326, l.404): a place inside a solid, or too near one
   // for him to ride round the prop, goes on along its bearing to the solid's far side, never back, so the
   // whole prop is still out of the rectangle by the margin or more on the tick it is laid.
-  state.field.props.push({ id, pos: freePlaceAlong(state, ctx, { x: v.x + cx * t, y: v.y + cy * t }, radius, cx, cy), kind, hp: 0, radius });
+  let pos: Vec;
+  if (open === null) {
+    pos = freePlaceAlong(state, ctx, drawn, radius, cx, cy);
+  } else {
+    const at = wallGap(walls, drawn.x, drawn.y, radius) >= 0 ? drawn : nearestOnBorder(open, drawn.x, drawn.y)!;
+    pos = freePlace(state, ctx, at, radius);
+    // A solid or a wall moved it into the rectangle: no legal place off the screen on this tick (l.404).
+    if (inView(state, pos, radius)) return false;
+  }
+  const id = takeId(state, 'prop');
+  // PICK (the plan names no health of a breakable): hp is not used; a prop breaks at the rider's touch.
+  state.field.props.push({ id, pos, kind, hp: 0, radius });
   if (kind === PROP.standard) {
     ownOf(state).propLoot[String(id)] = stream.next() < ctx.data.number('breakable_gold_pouch_chance') ? LINE.pouch : LINE.coin;
     rollPropItem(state, ctx, id);
+  }
+  return true;
+}
+
+/** A breakable that is due: laid now, or kept to be tried again where the walls leave it no place off the screen. */
+function dueProp(state: State, ctx: Ctx, kind: string): void {
+  const own = ownOf(state);
+  // One that waits already is the older: the new one waits behind it.
+  if (own.propOwed !== undefined || !placeProp(state, ctx, kind)) (own.propOwed ??= []).push(kind);
+}
+
+/** The breakables that wait are tried again, oldest first, until one has no place. */
+function owedProps(state: State, ctx: Ctx): void {
+  const own = ownOf(state);
+  while (own.propOwed !== undefined) {
+    if (!placeProp(state, ctx, own.propOwed[0]!)) return;
+    own.propOwed.shift();
+    if (own.propOwed.length === 0) delete own.propOwed;
   }
 }
 
@@ -397,9 +447,10 @@ function schedule(state: State, ctx: Ctx): void {
   markCarriers(state, ctx);
   // No food or prop source is made by time spent in a fight with the wave clock stopped (BALANCE-build.md l.132).
   if (state.clock.held !== 'none') return;
+  owedProps(state, ctx);
   while (wave >= own.propNext * ctx.ticks(ctx.data.number('breakable_every_s'))) {
     own.propNext += 1;
-    placeProp(state, ctx, PROP.standard);
+    dueProp(state, ctx, PROP.standard);
   }
   while (wave >= own.foodNext * ctx.ticks(ctx.data.number('food_every_s'))) {
     const n = own.foodNext;
@@ -407,14 +458,14 @@ function schedule(state: State, ctx: Ctx): void {
     // Food due while its limit is full skips that opportunity (BALANCE-build.md l.132).
     if (foodCount(state) >= ctx.data.number('food_field_cap')) continue;
     // Odd opportunities place a food breakable; even ones mark the next eligible regular (BALANCE-build.md l.122).
-    if (n % 2 === 1) placeProp(state, ctx, PROP.food);
+    if (n % 2 === 1) dueProp(state, ctx, PROP.food);
     else own.foodMarkUntil = wave + ctx.ticks(ctx.data.number('food_carrier_fallback_s'));
   }
   // The wait for an eligible regular to come (markCarriers gives the mark at its spawn) is
   // food_carrier_fallback_s of the wave clock; past it a food breakable is placed instead (l.122).
   if (own.foodMarkUntil >= 0 && wave >= own.foodMarkUntil) {
     own.foodMarkUntil = -1;
-    placeProp(state, ctx, PROP.food);
+    dueProp(state, ctx, PROP.food);
   }
   // A carrier that left without a kill lifts its reservation.
   own.foodCarriers = own.foodCarriers.filter((id) => {
@@ -617,7 +668,6 @@ export const field: BuiltField = {
     const own: FieldOwn = {
       flyGems: [], flyCoins: [], foodNext: 1, propNext: 1, foodMarkUntil: -1, foodCarriers: [], propLoot: {},
       propItem: {}, carriers: {}, seenEnemy: state.nextId.enemy, flyGemAge: [], flyCoinAge: [], receipt: null,
-      cleared: {},
     };
     state.field.own = own as unknown as JsonObject;
     solidsWindow(state, ctx);

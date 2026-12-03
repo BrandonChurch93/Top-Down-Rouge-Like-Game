@@ -7,6 +7,7 @@ import { planTable, settingNumber } from '../../../src/data/index';
 import { STEER_GRID, levelId, pushOut, solidGap, solidsOf, solidsReach, stepSeconds, ticksOf } from '../../../src/sim/contract/index';
 import type { BossFight, Fixture, Solid, SolidShape, Vec } from '../../../src/sim/contract/index';
 import { PICKUP, field } from '../../../src/sim/field/index';
+import { heldIn, wallsOf } from '../../../src/sim/field/maps';
 import { OPEN_FIELD, cellId, cellSide, freePlace, freePlaceAlong, longSize, mapShape, solidsNear, wayClear } from '../../../src/sim/field/solids';
 import { rider } from '../../../src/sim/rider/index';
 import { body } from '../rider/helpers';
@@ -106,7 +107,9 @@ describe('where the solids stand', () => {
         other += 1;
         expect(all).toEqual([]);
         expect(solidsOf(f.state)).toEqual([]);
-        expect(freePlace(f.state, f.ctx, { x: SIDE, y: SIDE }, BODY)).toEqual({ x: SIDE, y: SIDE });
+        // No solid moves a place there; the walls alone hold it (./walls.test.ts).
+        const held = heldIn(wallsOf(f.state, f.ctx), SIDE, SIDE, BODY);
+        expect(freePlace(f.state, f.ctx, { x: SIDE, y: SIDE }, BODY)).toEqual({ x: held.x, y: held.y });
       }
     }
     expect(open).toBeGreaterThan(0);

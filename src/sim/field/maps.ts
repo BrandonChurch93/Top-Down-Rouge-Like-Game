@@ -12,7 +12,26 @@
 // Asked of the lead for the data agent on Dec 3, 2026.
 import type { Ctx, State, Vec } from '../contract/index';
 import type { SettingName } from '../../data/index';
-import { mapShape, OPEN_FIELD } from './solids';
+import { planTable } from '../../data/index';
+
+/** The plan's word for the map shape with no wall, which holds the hashed solids (GAME-PLAN-systems.md l.437; BALANCE-feel.md l.303). */
+export const OPEN_FIELD = 'Open Field';
+
+/** The map shape of each level of a land, by the level's number (GAME-PLAN-systems.md l.437 to l.449). */
+const MAP_SHAPE: ReadonlyMap<number, string> = (() => {
+  const table = planTable('GAME-PLAN-systems').tables.find((t) => t.header.includes('Map shape'));
+  if (!table) throw new Error('the plan has no table of the map shapes (GAME-PLAN-systems.md, How the ten levels differ)');
+  const level = table.header.indexOf('Level');
+  const shape = table.header.indexOf('Map shape');
+  return new Map(table.rows.map((row) => [Number(row[level]), row[shape] as string]));
+})();
+
+/** The map shape of the run's level, in the plan's words. */
+export function mapShape(state: State): string {
+  const shape = MAP_SHAPE.get(state.meta.level.level);
+  if (shape === undefined) throw new Error(`the plan gives level ${state.meta.level.level} no map shape`);
+  return shape;
+}
 
 /** The plan's words for the two walled shapes (GAME-PLAN-systems.md l.437 to l.449; BALANCE-feel.md l.303). */
 export const WALLED_COURTYARD = 'Walled Courtyard';
@@ -87,6 +106,45 @@ export function heldIn(walls: Walls | null, x: number, y: number, r = 0, clear =
     }
   }
   return out;
+}
+
+/**
+ * The parts of the border of a rectangle (its middle (cx, cy), its half sizes hw and hh) where a circle of
+ * radius r lies whole inside the walls: its four sides, each cut to the walls' ground less the radius. A
+ * side that lies outside the walls, or a ground narrower than the circle, gives none. In a fixed order:
+ * the sides at -x, +x, -y, +y.
+ */
+export function borderInside(walls: Walls | null, cx: number, cy: number, hw: number, hh: number, r = 0): { x0: number; y0: number; x1: number; y1: number }[] {
+  const mostX = walls === null || walls.halfX === null ? Infinity : walls.halfX - r;
+  const mostY = walls === null || walls.halfY === null ? Infinity : walls.halfY - r;
+  const out: { x0: number; y0: number; x1: number; y1: number }[] = [];
+  if (mostX < 0 || mostY < 0) return out;
+  const ya = Math.max(cy - hh, -mostY);
+  const yb = Math.min(cy + hh, mostY);
+  const xa = Math.max(cx - hw, -mostX);
+  const xb = Math.min(cx + hw, mostX);
+  for (const x of [cx - hw, cx + hw]) if (Math.abs(x) <= mostX && ya <= yb) out.push({ x0: x, y0: ya, x1: x, y1: yb });
+  for (const y of [cy - hh, cy + hh]) if (Math.abs(y) <= mostY && xa <= xb) out.push({ x0: xa, y0: y, x1: xb, y1: y });
+  return out;
+}
+
+/**
+ * The point of those parts nearest to (x, y), or null where there is none. Of two as near, the one of the
+ * part named first.
+ */
+export function nearestOnBorder(parts: readonly { x0: number; y0: number; x1: number; y1: number }[], x: number, y: number): Vec | null {
+  let best: Vec | null = null;
+  let bestSq = Infinity;
+  for (const p of parts) {
+    const qx = Math.min(Math.max(x, p.x0), p.x1);
+    const qy = Math.min(Math.max(y, p.y0), p.y1);
+    const sq = (qx - x) * (qx - x) + (qy - y) * (qy - y);
+    if (sq < bestSq) {
+      bestSq = sq;
+      best = { x: qx, y: qy };
+    }
+  }
+  return best;
 }
 
 /**

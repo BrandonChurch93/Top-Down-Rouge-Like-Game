@@ -8,8 +8,11 @@ import { pushOut, solidCapsule, solidCircle, solidGap } from '../contract/index'
 import type { Ctx, Solid, SolidClass, SolidShape, State, Vec } from '../contract/index';
 import { hypot, PI } from '../../core/math';
 import { hashString, hashUnit } from '../../core/rng';
-import { planTable, proseNumber } from '../../data/index';
+import { proseNumber } from '../../data/index';
 import type { SettingName } from '../../data/index';
+import { heldIn, mapShape, OPEN_FIELD, wallsOf } from './maps';
+
+export { mapShape, OPEN_FIELD };
 
 // ---------------------------------------------------------------------------------------------------
 // The plan's rows
@@ -20,25 +23,6 @@ const DENSITY: SettingName = 'prop_density_per_100L2';
 
 /** The ground the density is counted over, in L^2: the number in the setting's own name. */
 const DENSITY_GROUND_L2 = Number(/_per_(\d+)L2$/.exec(DENSITY)?.[1]);
-
-/** The plan's word for the map shape that holds these solids (GAME-PLAN-systems.md l.437; BALANCE-feel.md l.303). */
-export const OPEN_FIELD = 'Open Field';
-
-/** The map shape of each level of a land, by the level's number (GAME-PLAN-systems.md l.437 to l.449). */
-const MAP_SHAPE: ReadonlyMap<number, string> = (() => {
-  const table = planTable('GAME-PLAN-systems').tables.find((t) => t.header.includes('Map shape'));
-  if (!table) throw new Error('the plan has no table of the map shapes (GAME-PLAN-systems.md, How the ten levels differ)');
-  const level = table.header.indexOf('Level');
-  const shape = table.header.indexOf('Map shape');
-  return new Map(table.rows.map((row) => [Number(row[level]), row[shape] as string]));
-})();
-
-/** The map shape of the run's level, in the plan's words. */
-export function mapShape(state: State): string {
-  const shape = MAP_SHAPE.get(state.meta.level.level);
-  if (shape === undefined) throw new Error(`the plan gives level ${state.meta.level.level} no map shape`);
-  return shape;
-}
 
 /**
  * The Long solid's length and depth, in L (BALANCE-feel.md l.318, "`2.60 L` long x `1.00 L` deep"), by the
@@ -242,11 +226,19 @@ export function wayClear(ctx: Ctx): number {
  * back as it is. Two solids are prop_min_gap_L apart, more than twice the radius and the clear of the widest
  * thing there is to place (a lord's body), so the way out of one never ends in another; the loop below holds
  * it all the same.
+ * On a walled map the thing is first held whole inside the walls (./maps.ts; BALANCE-build.md l.132,
+ * "Breakables exist only while legal on playable floor"; BALANCE-feel.md l.398, "strictly inside the map
+ * walls"): its edge at the wall's face at the nearest, with no clear of the wall, for a wall has no far
+ * side to ride round to and the knight reaches a thing that lies against it. A solid is prop_min_gap_L
+ * from a wall as from another solid (l.324), so the ground between the two holds the thing; the loop holds
+ * that too.
  */
 export function freePlace(state: State, ctx: Ctx, pos: Vec, radius: number): Vec {
   const clear = wayClear(ctx);
-  const out = { x: pos.x, y: pos.y };
-  const near = solidsNear(state, ctx, pos, radius + clear);
+  const walls = wallsOf(state, ctx);
+  const held = heldIn(walls, pos.x, pos.y, radius);
+  const out = { x: held.x, y: held.y };
+  const near = solidsNear(state, ctx, out, radius + clear);
   for (let pass = 0; pass <= near.length; pass++) {
     let moved = false;
     for (const s of near) {
@@ -257,6 +249,9 @@ export function freePlace(state: State, ctx: Ctx, pos: Vec, radius: number): Vec
       moved = true;
     }
     if (!moved) break;
+    const back = heldIn(walls, out.x, out.y, radius);
+    out.x = back.x;
+    out.y = back.y;
   }
   return out;
 }
