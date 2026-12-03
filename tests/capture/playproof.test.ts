@@ -1,9 +1,9 @@
 // The parts of tools/playproof.mjs with no browser in them: a rider's replay turned into device actions.
 // The whole proof runs in the machine's Chromium (`node tools/playproof.mjs`), not here.
 import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { ANSWER_KINDS, GATE_PHASES, INPUTS, LANDS_FILE, LANDS_RECORD, OUT, SEAM, WINDOWS, answersTaken, landLine, landRides, axesOf, firstLaunchInput, focusFollower, gatePairs, gateRecord, keysOf, padScript, stickOffset, tapeOf, windowSpecs } from '../../tools/playproof.mjs';
+import { ANSWER_KINDS, GATE_PHASES, INPUTS, LANDS_FILE, LANDS_OUT, LANDS_RECORD, OUT, SEAM, WINDOWS, answersTaken, landLine, landRides, landsPlace, axesOf, firstLaunchInput, focusFollower, gatePairs, gateRecord, keysOf, padScript, stickOffset, tapeOf, windowSpecs } from '../../tools/playproof.mjs';
 import { Focus } from '../../src/app/inputs/intents';
 import { Stream, hashString } from '../../src/core/rng';
 import { STEER_GRID, firstRideStart } from '../../src/sim/index';
@@ -260,6 +260,20 @@ describe('the ride a land (--lands)', () => {
     expect(Object.hasOwn(line, 'fault')).toBe(false);
     // A death is a whole ride too: the end is the ride's, whatever it is.
     expect(landLine(ride, { steps, end: { route: 'death' } }, { ...played, run: { ...played.run, end: { route: 'death' } } }, null)).toMatchObject({ end: 'death', passed: true });
+  });
+
+  it('says a ride with the knight kept alive in its line, and keeps such a ride away from the record the gate reads', () => {
+    const kept = landLine(ride, { ...replay, start: { keptAlive: true } }, played, null);
+    expect(kept).toMatchObject({ passed: true, keptAlive: true });
+    expect(landLine(ride, { ...replay, start: { keptAlive: true } }, null, null)).toMatchObject({ passed: false, keptAlive: true });
+    expect(Object.hasOwn(landLine(ride, replay, played, null), 'keptAlive')).toBe(false);
+    expect(Object.hasOwn(landLine(ride, { ...replay, start: {} }, played, null), 'keptAlive')).toBe(false);
+    expect(landsPlace(false)).toEqual({ record: LANDS_RECORD, out: LANDS_OUT });
+    const place = landsPlace(true);
+    expect(place.record).not.toBe(LANDS_RECORD);
+    expect(place.out).not.toBe(LANDS_OUT);
+    expect(dirname(place.record)).toBe(dirname(LANDS_RECORD));
+    expect(place.out.startsWith(`${LANDS_OUT}-`)).toBe(true);
   });
 
   it('fails a land with no ride, a page that faulted, another end, another step, and a screen that is no Results', () => {

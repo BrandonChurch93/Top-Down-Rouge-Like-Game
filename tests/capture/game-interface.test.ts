@@ -33,8 +33,10 @@ function fake(window = 'wide') {
 }
 
 /** A run of the fake's modules with steering, a pick on each hand and a Pause, for `stop` steps or to its end. */
-function handMade(seed: number, stop: number | null, buildCommit?: string): ReplayFile {
-  const run = createSim(firstRideStart(), seed, 'computer', buildModules(), buildCommit === undefined ? { data } : { data, buildCommit });
+function handMade(seed: number, stop: number | null, buildCommit?: string, keptAlive = false): ReplayFile {
+  const start = firstRideStart();
+  if (keptAlive) start.keptAlive = true;
+  const run = createSim(start, seed, 'computer', buildModules(), buildCommit === undefined ? { data } : { data, buildCommit });
   let n = 0;
   while (stop === null ? run.state.run.end === null : n < stop) {
     const inputs: InputBody[] = [];
@@ -186,6 +188,17 @@ describe('the run by hand', () => {
     expect(record.checkpoints).toEqual(short.checkpoints);
     expect(calls.replayInfo()).toBeNull();
     expect(() => calls.advance(-1)).toThrow(/whole number/);
+  });
+
+  it('says of a replay whether its ride was a test\'s with the knight kept alive, and starts it with the file\'s switch (RunStart.keptAlive, Contract 3)', async () => {
+    const calls = gameCalls(fake());
+    expect((await calls.loadReplay(short)).keptAlive).toBe(false);
+    expect(Object.hasOwn(short.start, 'keptAlive')).toBe(false);
+    const kept = handMade(short.seed, SHORT_STEPS, undefined, true);
+    expect(kept.start.keptAlive).toBe(true);
+    expect((await calls.loadReplay(kept)).keptAlive).toBe(true);
+    calls.toTick(kept.steps);
+    expect(calls.checkReplay()).toMatchObject({ equal: true, whole: true, matched: kept.checkpoints.length });
   });
 
   it('plays a replay under the file\'s own build name, so that the page meets its checkpoints (Game.startRun, Contract 3)', async () => {

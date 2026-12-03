@@ -78,6 +78,8 @@ export interface ReplayInfo {
   capRow: CapRowName;
   level: string;
   modelWay: boolean;
+  /** Contract 3 (RunStart.keptAlive): true where the file's ride was a test's, with the knight kept alive; no run started from a screen is one. */
+  keptAlive: boolean;
   steps: number;
   inputs: number;
   checkpoints: number;
@@ -272,7 +274,7 @@ export function gameCalls(game: Game, deps: GameCallDeps = {}): GameCalls {
     if (loaded === null) return null;
     const { name, file } = loaded;
     return {
-      name, seed: file.seed, capRow: file.capRow, level: file.start.level, modelWay: file.start.modelWay, steps: file.steps,
+      name, seed: file.seed, capRow: file.capRow, level: file.start.level, modelWay: file.start.modelWay, keptAlive: file.start.keptAlive === true, steps: file.steps,
       inputs: file.inputs.length, checkpoints: file.checkpoints.length, end: file.end === null ? null : { ...file.end },
       dataHash: file.dataHash, buildCommit: file.buildCommit, at: run()?.step ?? 0,
     };

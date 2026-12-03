@@ -28,6 +28,9 @@
 //                         rides its first level unless --levels LA2.3,LA8.2 names another; --rider, --seed, --window say
 //                         otherwise than the all-upgrades rider, the config's seed and the first window of the proof.
 //                         The lands ridden are laid into the record of the same commit, tree and site.
+//                         --kept-alive rides with the contract's switch of a test (RunStart.keptAlive: the knight's
+//                         health never falls under 1); such a ride says so in its file and its line, and its record is
+//                         out/work/playproof/lands-kept-alive.json, never the gate's.
 //   --pairs a-b,c-d       only these windows and inputs of the grid (wide-keyboard,ipad-touch,phoneUpright-touch)
 //   --text-change PCT     with --live: the Text size set to PCT once inside each run (the app then sends the input 'view')
 //   --options a,b         with --live: reduceMotion (on from the first step) and, or quickChests (changed after the
@@ -51,7 +54,7 @@ import { ensureBuilt, launch, pngBytes, record, serveDist } from './browser.mjs'
 import { distSum, sameDist } from './lib/dist-sum.mjs';
 import { REPLAY_DIR, checkFile, committedReplays, differenceWords, openRules, readReplay, replayFaults } from './lib/replay-run.mjs';
 import { windowsAsked } from './lib/game-page.mjs';
-import { recordRide, windowStart } from './lib/judged-ride.mjs';
+import { keptAlive, recordRide, windowStart } from './lib/judged-ride.mjs';
 import { headlessHashes, writeWindow } from './views.mjs';
 
 export const WINDOWS = ['wide', 'ipad', 'phoneUpright'];
@@ -71,6 +74,16 @@ export const gatePairs = () => WINDOWS.flatMap((w) => INPUTS.map((i) => `${w}-${
 export const LANDS_RECORD = `${OUT}/lands.json`;
 export const LANDS_OUT = `${OUT}/lands`;
 export const LANDS_FILE = 'src/data/levels.json';
+/**
+ * Where a ride of the lands is kept. PICK (src/sim/contract/types.ts l.111 to l.117, "a test's switch", and
+ * kit/PROGRESS.md l.568, a rider kept alive "is refused for the gate's own table", name no record of the lands):
+ * a ride with the knight kept alive has a record and a folder of its own, so the record the gate's LANDS reads
+ * never holds one.
+ * @param {boolean} kept the ride is asked with --kept-alive
+ */
+export function landsPlace(kept) {
+  return kept ? { record: `${OUT}/lands-kept-alive.json`, out: `${OUT}/lands-kept-alive` } : { record: LANDS_RECORD, out: LANDS_OUT };
+}
 const git = (...words) => { try { return execFileSync('git', words, { cwd: at('.'), encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim(); } catch { return null; } };
 
 /**
@@ -1030,7 +1043,7 @@ export function landRides(levelsFile, levelId, only = null, levels = []) {
 export function landLine(ride, replay, played, fault, results = SEAM.screens.results) {
   if (replay === null) return { land: ride.land, level: ride.level, end: null, passed: false, fault: fault ?? 'no ride' };
   const end = replay.end?.route ?? null;
-  const base = { land: ride.land, level: ride.level, end, steps: replay.steps };
+  const base = { land: ride.land, level: ride.level, end, steps: replay.steps, ...(keptAlive(replay) ? { keptAlive: true } : {}) };
   if (played === null || played.fault) return { ...base, passed: false, fault: played?.fault ?? fault ?? 'the page played nothing' };
   const faults = [];
   const pageEnd = played.run?.end?.route ?? null;
@@ -1070,20 +1083,22 @@ async function lands(a) {
     const seed = a.seed === undefined ? cfg.seed : Number(a.seed);
     if (!Number.isInteger(seed)) throw new Error('--seed takes a whole number.');
     const start = await windowStart(rules, cfg, window.name);
+    const kept = Boolean(a['kept-alive']);
+    const place = landsPlace(kept);
     const io = { read: (file) => readFileSync(at(file), 'utf8') };
     const buildCommit = git('rev-parse', '--short', 'HEAD') ?? '';
     ensureBuilt();
     const site = at('dist');
     const distBefore = distSum(site);
     const started = Date.now();
-    mkdirSync(at(LANDS_OUT), { recursive: true });
-    console.log(`playproof: LANDS  ${rides.length} land${rides.length === 1 ? '' : 's'} on data ${rules.data.hash.slice(0, 12)}: rider ${rider}, seed ${seed}, window ${window.name} (cap row ${start.capRow})`);
+    mkdirSync(at(place.out), { recursive: true });
+    console.log(`playproof: LANDS  ${rides.length} land${rides.length === 1 ? '' : 's'} on data ${rules.data.hash.slice(0, 12)}: rider ${rider}, seed ${seed}, window ${window.name} (cap row ${start.capRow})${kept ? '; the knight kept alive (a test\'s switch, RunStart.keptAlive): no ride for the gate' : ''}`);
     // The rides, headless: a level the rules cannot ride yet is a land not passed, with the rules' own words.
     const ridden = [];
     for (const ride of rides) {
-      const path = `${LANDS_OUT}/${ride.land}.json`;
+      const path = `${place.out}/${ride.land}.json`;
       try {
-        const replay = await recordRide(rules, io, { level: ride.level, rider, seed, start, buildCommit });
+        const replay = await recordRide(rules, io, { level: ride.level, rider, seed, start, buildCommit, keptAlive: kept });
         writeFileSync(at(path), `${JSON.stringify(replay)}\n`);
         ridden.push({ ride, replay, path, fault: null });
       } catch (e) {
@@ -1098,7 +1113,7 @@ async function lands(a) {
       server = await serveDist(site);
       const launched = await launch({ gpu: Boolean(a.gpu) });
       browser = launched.browser;
-      played = await writeWindow(browser, server.url, window, jobs, rules.data.stepHz, rules.data.stepHz, LANDS_OUT, false, headlessHashes(rules));
+      played = await writeWindow(browser, server.url, window, jobs, rules.data.stepHz, rules.data.stepHz, place.out, false, headlessHashes(rules));
     }
     const moved = !sameDist(distBefore, distSum(site));
     const lines = ridden.map((r) => {
@@ -1106,22 +1121,22 @@ async function lands(a) {
       if (moved) { line.passed = false; line.fault = [line.fault, 'dist/ moved while the proof ran'].filter(Boolean).join('; '); }
       return line;
     });
-    for (const l of lines) console.log(`playproof: LAND ${l.passed ? 'PASS' : 'FAIL'}  ${l.land} ${l.level}: ${l.end === null ? 'no end' : `ends in ${l.end} at step ${l.steps}`}${l.screen ? `, the screen ${l.screen}` : ''}${l.stateEqual ? `, the page's state equal by ${l.stateEqual}` : ''}${l.fault ? `; ${l.fault}` : ''}`);
+    for (const l of lines) console.log(`playproof: LAND ${l.passed ? 'PASS' : 'FAIL'}  ${l.land} ${l.level}: ${l.end === null ? 'no end' : `ends in ${l.end} at step ${l.steps}`}${l.keptAlive ? ' (kept alive)' : ''}${l.screen ? `, the screen ${l.screen}` : ''}${l.stateEqual ? `, the page's state equal by ${l.stateEqual}` : ''}${l.fault ? `; ${l.fault}` : ''}`);
     const head = { commit: git('rev-parse', 'HEAD'), tree: git('rev-parse', 'HEAD^{tree}'), dirty: (git('status', '--porcelain', '--untracked-files=no') ?? '').length > 0, dist: { files: distBefore.files, bytes: distBefore.bytes, sha256: distBefore.sha256 } };
     let old = null;
-    try { old = existsSync(at(LANDS_RECORD)) ? readJson(LANDS_RECORD) : null; } catch { old = null; }
-    const same = old !== null && old.commit === head.commit && old.tree === head.tree && sameDist(old.dist, head.dist) && Array.isArray(old.lands) && old.rider === rider && old.seed === seed && old.window === window.name;
+    try { old = existsSync(at(place.record)) ? readJson(place.record) : null; } catch { old = null; }
+    const same = old !== null && old.commit === head.commit && old.tree === head.tree && sameDist(old.dist, head.dist) && Array.isArray(old.lands) && old.rider === rider && old.seed === seed && old.window === window.name && (old.keptAlive === true) === kept;
     const every = landRides(readJson(LANDS_FILE), rules.sim.levelId).map((r) => r.land);
     const merged = [...(same ? old.lands.filter((l) => !lines.some((n) => n.land === l.land)) : []), ...lines].sort((x, y) => every.indexOf(x.land) - every.indexOf(y.land));
     const missing = every.filter((land) => !merged.some((l) => l.land === land));
     const notPassed = merged.filter((l) => !l.passed).map((l) => l.land);
     const pass = !moved && missing.length === 0 && notPassed.length === 0;
-    writeJson(LANDS_RECORD, record({
-      ...head, pass, missing, notPassed, distMovedDuringTheProof: moved, made: mt(), rider, seed, window: window.name, dataHash: rules.data.hash,
+    writeJson(place.record, record({
+      ...head, pass, missing, notPassed, distMovedDuringTheProof: moved, made: mt(), rider, seed, window: window.name, ...(kept ? { keptAlive: true } : {}), dataHash: rules.data.hash,
       start: `the all-upgrades rider's start on the land's level (bots/riders.ts), given by startRun: a stand-in for the save that opens everything, which reaches no run's start in the app yet`,
       wallMs: (same ? old.wallMs ?? 0 : 0) + (Date.now() - started), lands: merged,
     }));
-    console.log(`playproof: LANDS ${pass ? 'PASS' : 'FAIL'}  ${merged.length - notPassed.length} of ${every.length} lands ridden whole${missing.length ? `; not ridden: ${missing.join(', ')}` : ''}${notPassed.length ? `; not passed: ${notPassed.join(', ')}` : ''}${moved ? '; dist/ MOVED while the proof ran' : ''}; record: ${LANDS_RECORD}`);
+    console.log(`playproof: LANDS ${pass ? 'PASS' : 'FAIL'}  ${merged.length - notPassed.length} of ${every.length} lands ridden whole${missing.length ? `; not ridden: ${missing.join(', ')}` : ''}${notPassed.length ? `; not passed: ${notPassed.join(', ')}` : ''}${moved ? '; dist/ MOVED while the proof ran' : ''}; record: ${place.record}`);
     return pass ? 0 : 1;
   } finally {
     if (browser) await browser.close();
