@@ -293,6 +293,12 @@
             "how": "the plan's words \"^<n> s, fixed <n> L, <n>-degree Cone\"",
             "line": 56
           },
+          "recoveryPushShare": {
+            "field": "Recovery",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words \"elite recovery push (<n>x per\"",
+            "line": 57
+          },
           "recovery_s": {
             "field": "Recovery",
             "file": "game-plan/ENEMIES-elites.md",
@@ -486,6 +492,12 @@
             "how": "the plan's words \"targets inside <n> L;\"",
             "line": 45
           },
+          "recoveryPushShare": {
+            "field": "Recovery",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words \"<n>x guarded push per\"",
+            "line": 46
+          },
           "recovery_s": {
             "field": "Recovery",
             "file": "game-plan/ENEMIES-elites.md",
@@ -510,6 +522,25 @@
     "file": "pipeline/attacks.where.tsv",
     "how": "each card by the plan's heading; each name by the plan's own words in the card's field; the plan file and line of each stand under cards",
     "line": 1
+  },
+  "fieldNumberSizes": {
+    "faces": {
+      "big": {
+        "file": "research/round7/compose/dk/README.md",
+        "how": "the row of the type role `mark` (pipeline/field-numbers.where.tsv line 3): a size under each window family, and \"no\" under \"grows with Text size\"",
+        "line": 48
+      },
+      "plain": {
+        "file": "research/round7/compose/dk/README.md",
+        "how": "the row of the type role `hud` (pipeline/field-numbers.where.tsv line 2): a size under each window family, and \"no\" under \"grows with Text size\"",
+        "line": 55
+      }
+    },
+    "file": "research/round7/compose/dk/README.md",
+    "how": "the table of type roles (pipeline/field-numbers.where.tsv); the unit of a family is the one its column gives in brackets, else the first of line 22; the line of each role stands under faces",
+    "line": 25,
+    "sha256": "39fbb5537614c0825af13005331732cf69471d79c294b876ada418397e8654b1",
+    "unitLine": 22
   },
   "frameStallPause": {
     "file": "game-plan/BALANCE-feel.md",
@@ -709,6 +740,18 @@
         "line": 177,
         "words": "trauma clamped at `1.0` so stacked weapon procs never blur danger marks"
       },
+      "cardinal_bastion_march_recovery_push_share_front": {
+        "file": "game-plan/ENEMIES-elites.md",
+        "how": "number 1 of 2 of the plan's words \"<n>x guarded push front / <n>x elite recovery push rear per\" (pipeline/views.where.tsv line 89)",
+        "line": 511,
+        "words": "0.25x guarded push front / 0.50x elite recovery push rear per"
+      },
+      "cardinal_bastion_march_recovery_push_share_rear": {
+        "file": "game-plan/ENEMIES-elites.md",
+        "how": "number 2 of 2 of the plan's words \"<n>x guarded push front / <n>x elite recovery push rear per\" (pipeline/views.where.tsv line 89)",
+        "line": 511,
+        "words": "0.25x guarded push front / 0.50x elite recovery push rear per"
+      },
       "cut_in_range_L": {
         "file": "game-plan/ENEMIES-behaviours.md",
         "how": "the plan's words \"- **When**: From <n> to <n> L, after approaching the assigned half\" (pipeline/views.where.tsv line 9)",
@@ -885,6 +928,18 @@
         "how": "the plan's words \"| Named elite |<cells>; <n> x in a planted tell or strike |\" (pipeline/views.where.tsv line 35)",
         "line": 102,
         "words": "; 0 x in a planted tell or strike |"
+      },
+      "obsidian_lance_charge_recovery_push_share_flanks_or_rear": {
+        "file": "game-plan/ENEMIES-elites.md",
+        "how": "number 2 of 2 of the plan's words \"(<n>x guarded push front) while rear bronze wing-cases flare open and take <n>x elite recovery push from flanks or rear\" (pipeline/views.where.tsv line 88)",
+        "line": 244,
+        "words": "(0.25x guarded push front) while rear bronze wing-cases flare open and take 0.50x elite recovery push from flanks or rear"
+      },
+      "obsidian_lance_charge_recovery_push_share_front": {
+        "file": "game-plan/ENEMIES-elites.md",
+        "how": "number 1 of 2 of the plan's words \"(<n>x guarded push front) while rear bronze wing-cases flare open and take <n>x elite recovery push from flanks or rear\" (pipeline/views.where.tsv line 88)",
+        "line": 244,
+        "words": "(0.25x guarded push front) while rear bronze wing-cases flare open and take 0.50x elite recovery push from flanks or rear"
       },
       "other_elite_push_share_most": {
         "agreesWith": "setting:elite_push_root_share",
@@ -1203,6 +1258,89 @@
     "file": "game-plan/BALANCE.md",
     "how": "the setting's text; clocks in seconds; the length of a list is twice its middle mark, checked against the rule the text opens with and against the minutes of the label where it names them",
     "line": 1009
+  },
+  "relicCardLines": {
+    "file": "game-plan/GAME-PLAN-text.md",
+    "how": "the keys of the text file whose second and third parts are a relic's setting name, in the order of the plan's rows: the first row of a relic is its description, the rest its tag lines; the line of each stands under relics",
+    "line": 950,
+    "relics": {
+      "relic_barding": {
+        "desc": 952,
+        "lines": [
+          953
+        ]
+      },
+      "relic_fletching": {
+        "desc": 965,
+        "lines": [
+          966,
+          967
+        ]
+      },
+      "relic_gamblers_bones": {
+        "desc": 973,
+        "lines": [
+          974,
+          975
+        ]
+      },
+      "relic_gilded_spurs": {
+        "desc": 954,
+        "lines": [
+          955
+        ]
+      },
+      "relic_grimoire": {
+        "desc": 961,
+        "lines": [
+          962
+        ]
+      },
+      "relic_hourglass": {
+        "desc": 959,
+        "lines": [
+          960
+        ]
+      },
+      "relic_lodestone": {
+        "desc": 971,
+        "lines": [
+          972
+        ]
+      },
+      "relic_quiver": {
+        "desc": 956,
+        "lines": [
+          957,
+          958
+        ]
+      },
+      "relic_reliquary": {
+        "desc": 963,
+        "lines": [
+          964
+        ]
+      },
+      "relic_scholars_crown": {
+        "desc": 976,
+        "lines": [
+          977
+        ]
+      },
+      "relic_trolls_heart": {
+        "desc": 968,
+        "lines": [
+          969,
+          970
+        ]
+      },
+      "relic_whetstone": {
+        "desc": 950,
+        "lines": [
+          951
+        ]
+      }
+    }
   },
   "splitterChildren": {
     "file": "game-plan/BALANCE.md",

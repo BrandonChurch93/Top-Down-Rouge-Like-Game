@@ -607,6 +607,7 @@
           "cuts": 1,
           "range_L": 2.3,
           "reach_L": 2.5,
+          "recoveryPushShare": 0.5,
           "recovery_s": 0.78,
           "strike_s": 0.16,
           "tell_s": 0.95
@@ -654,6 +655,7 @@
           "cuts": 1,
           "range_L": 3,
           "reach_L": 3,
+          "recoveryPushShare": 0.25,
           "recovery_s": 0.45,
           "strike_s": 0.2,
           "tell_s": 0.9
@@ -677,6 +679,7 @@
       "rangeFrom_L",
       "range_L",
       "reach_L",
+      "recoveryPushShare",
       "recovery_s",
       "secondFanTurn_deg",
       "strike_s",
@@ -690,6 +693,55 @@
       "Shield-Wall Rally, Ironclad Captain",
       "Heavy Cleave, Ironclad Captain"
     ]
+  },
+  "fieldNumberSizes": {
+    "columns": {
+      "computer": "computer (px)",
+      "ipad": "iPad",
+      "sideways_phone": "sideways phone",
+      "upright_phone": "upright phone"
+    },
+    "faces": {
+      "big": {
+        "growsWithTextSize": false,
+        "raw": "| `mark` | 16 | 16 | 22 | 34 | no |",
+        "role": "mark",
+        "sizes": {
+          "computer": 34,
+          "ipad": 22,
+          "sideways_phone": 16,
+          "upright_phone": 16
+        }
+      },
+      "plain": {
+        "growsWithTextSize": false,
+        "raw": "| `hud` | 14 | 14 | 18 | 26 | no |",
+        "role": "hud",
+        "sizes": {
+          "computer": 26,
+          "ipad": 18,
+          "sideways_phone": 14,
+          "upright_phone": 14
+        }
+      }
+    },
+    "families": [
+      "upright_phone",
+      "sideways_phone",
+      "ipad",
+      "computer"
+    ],
+    "file": "research/round7/compose/dk/README.md",
+    "order": [
+      "plain",
+      "big"
+    ],
+    "unit": {
+      "computer": "px",
+      "ipad": "pt",
+      "sideways_phone": "pt",
+      "upright_phone": "pt"
+    }
   },
   "frameStallPause": {
     "raw": "0.50 s",
@@ -933,6 +985,18 @@
       "unit": "",
       "value": 1
     },
+    "cardinal_bastion_march_recovery_push_share_front": {
+      "raw": "0.25x guarded push front / 0.50x elite recovery push rear per",
+      "readFromProse": true,
+      "unit": "",
+      "value": 0.25
+    },
+    "cardinal_bastion_march_recovery_push_share_rear": {
+      "raw": "0.25x guarded push front / 0.50x elite recovery push rear per",
+      "readFromProse": true,
+      "unit": "",
+      "value": 0.5
+    },
     "cut_in_range_L": {
       "raw": "- **When**: From 0.70 to 1.60 L, after approaching the assigned half",
       "readFromProse": true,
@@ -1112,6 +1176,18 @@
       "readFromProse": true,
       "unit": "",
       "value": 0
+    },
+    "obsidian_lance_charge_recovery_push_share_flanks_or_rear": {
+      "raw": "(0.25x guarded push front) while rear bronze wing-cases flare open and take 0.50x elite recovery push from flanks or rear",
+      "readFromProse": true,
+      "unit": "",
+      "value": 0.5
+    },
+    "obsidian_lance_charge_recovery_push_share_front": {
+      "raw": "(0.25x guarded push front) while rear bronze wing-cases flare open and take 0.50x elite recovery push from flanks or rear",
+      "readFromProse": true,
+      "unit": "",
+      "value": 0.25
     },
     "other_elite_push_share_most": {
       "raw": "| Other elite | Full | Full | 0.50 x duration; same Chill strength | At most 0.50 x,",
@@ -1445,6 +1521,101 @@
       }
     ],
     "setting": "quarter_bonus_marks"
+  },
+  "relicCardLines": {
+    "order": [
+      "relic_whetstone",
+      "relic_barding",
+      "relic_gilded_spurs",
+      "relic_quiver",
+      "relic_hourglass",
+      "relic_grimoire",
+      "relic_reliquary",
+      "relic_fletching",
+      "relic_trolls_heart",
+      "relic_lodestone",
+      "relic_gamblers_bones",
+      "relic_scholars_crown"
+    ],
+    "relics": {
+      "relic_barding": {
+        "desc": "card.relic.barding.desc",
+        "lines": [
+          "card.relic.barding.armour"
+        ]
+      },
+      "relic_fletching": {
+        "desc": "card.relic.fletching.desc",
+        "lines": [
+          "card.relic.fletching.proj_speed",
+          "card.relic.fletching.pierce"
+        ]
+      },
+      "relic_gamblers_bones": {
+        "desc": "card.relic.gamblers_bones.desc",
+        "lines": [
+          "card.relic.gamblers_bones.crit",
+          "card.relic.gamblers_bones.chests"
+        ]
+      },
+      "relic_gilded_spurs": {
+        "desc": "card.relic.gilded_spurs.desc",
+        "lines": [
+          "card.relic.gilded_spurs.mount_speed"
+        ]
+      },
+      "relic_grimoire": {
+        "desc": "card.relic.grimoire.desc",
+        "lines": [
+          "card.relic.grimoire.area"
+        ]
+      },
+      "relic_hourglass": {
+        "desc": "card.relic.hourglass.desc",
+        "lines": [
+          "card.relic.hourglass.attack_speed"
+        ]
+      },
+      "relic_lodestone": {
+        "desc": "card.relic.lodestone.desc",
+        "lines": [
+          "card.relic.lodestone.pickup"
+        ]
+      },
+      "relic_quiver": {
+        "desc": "card.relic.quiver.desc",
+        "lines": [
+          "card.relic.quiver.extra_damage",
+          "card.relic.quiver.projectiles"
+        ]
+      },
+      "relic_reliquary": {
+        "desc": "card.relic.reliquary.desc",
+        "lines": [
+          "card.relic.reliquary.duration"
+        ]
+      },
+      "relic_scholars_crown": {
+        "desc": "card.relic.scholars_crown.desc",
+        "lines": [
+          "card.relic.scholars_crown.experience"
+        ]
+      },
+      "relic_trolls_heart": {
+        "desc": "card.relic.trolls_heart.desc",
+        "lines": [
+          "card.relic.trolls_heart.health",
+          "card.relic.trolls_heart.mend"
+        ]
+      },
+      "relic_whetstone": {
+        "desc": "card.relic.whetstone.desc",
+        "lines": [
+          "card.relic.whetstone.damage"
+        ]
+      }
+    },
+    "textFile": "game-plan/GAME-PLAN-text.md"
   },
   "splitterChildren": {
     "count": 2,

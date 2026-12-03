@@ -85,3 +85,5 @@ elite_return_wait_s	ENEMIES-bosses.md	and each waits <n> s before it may attack
 elite_due_in_fight_arrives_after_s	ENEMIES-bosses.md	the elite arrives <n> s after the waves resume. All five elites of a level stay scheduled.	
 elite_due_in_fight_arrives_after_s_spine	ENEMIES-bosses.md	If play moves a time so that an elite falls due during a fight, the boss goes first and the elite arrives <n> s after the waves resume	elite_due_in_fight_arrives_after_s
 field_clearing_ash_fade_s	ENEMIES-bosses.md	each crumples and fades to grey ash in <n> s	
+obsidian_lance_charge_recovery_push_share_front, obsidian_lance_charge_recovery_push_share_flanks_or_rear	ENEMIES-elites.md	(<n>x guarded push front) while rear bronze wing-cases flare open and take <n>x elite recovery push from flanks or rear	
+cardinal_bastion_march_recovery_push_share_front, cardinal_bastion_march_recovery_push_share_rear	ENEMIES-elites.md	<n>x guarded push front / <n>x elite recovery push rear per	
