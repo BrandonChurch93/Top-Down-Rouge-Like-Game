@@ -1,0 +1,67 @@
+// Lossless WebP through Pillow (libwebp), which the build machine holds for the data's tests
+// (kit/PROGRESS.md, Pinned versions: "Python 3.14.8 with Pillow and NumPy"). The pixels are handed over raw
+// and read back from the written file by the same call: the file is kept only when every pixel that shows
+// is the same, so "lossless" is checked on every sheet and never taken on trust.
+import { spawnSync } from 'node:child_process';
+
+const SCRIPT = `
+import sys, io
+from PIL import Image, features
+w, h = int(sys.argv[1]), int(sys.argv[2])
+raw = sys.stdin.buffer.read()
+im = Image.frombytes('RGBA', (w, h), raw)
+buf = io.BytesIO()
+# method 4 at effort 75: MEASURED (PACK.md) 2 percent larger than the slowest search (method 6, effort 100)
+# for a fifteenth of its time. exact: the colour under a clear pixel is kept as given (the pack has set it
+# to 0), so the file depends on the pixels alone.
+im.save(buf, 'WEBP', lossless=True, quality=75, method=4, exact=True)
+back = Image.open(io.BytesIO(buf.getvalue())).convert('RGBA')
+if back.size != im.size or back.tobytes() != raw:
+    sys.stderr.write('the WebP read back differs from the pixels given')
+    sys.exit(3)
+sys.stdout.buffer.write(buf.getvalue())
+`;
+
+let found = null;
+
+/** Whether python3 with a Pillow that writes WebP is on this machine, and its versions. */
+export function webpEncoder() {
+  if (found) return found;
+  const r = spawnSync('python3', ['-c', "import PIL, sys\nfrom PIL import features\nprint(PIL.__version__, features.version('webp'), features.check('webp'), sys.version.split()[0])"], { encoding: 'utf8' });
+  if (r.status !== 0) return (found = { ok: false, why: 'python3 with Pillow is not on this machine' });
+  const [pillow, libwebp, ok, python] = r.stdout.trim().split(' ');
+  found = ok === 'True' ? { ok: true, pillow, libwebp, python } : { ok: false, why: `Pillow ${pillow} was built without WebP` };
+  return found;
+}
+
+/** `{ width, height, data }` (RGBA, 8 bit) to the bytes of a lossless WebP file, checked by reading it back. */
+export function encodeWebp(img) {
+  const enc = webpEncoder();
+  if (!enc.ok) throw new Error(`no WebP writer: ${enc.why}`);
+  const r = spawnSync('python3', ['-c', SCRIPT, String(img.width), String(img.height)], { input: Buffer.from(img.data.buffer, img.data.byteOffset, img.data.byteLength), maxBuffer: 1 << 30 });
+  if (r.status !== 0) throw new Error(`the WebP writer failed: ${String(r.stderr).trim() || `exit ${r.status}`}`);
+  return r.stdout;
+}
+
+const LOSSY = `
+import sys, io
+from PIL import Image
+w, h, q = int(sys.argv[1]), int(sys.argv[2]), int(sys.argv[3])
+im = Image.frombytes('RGBA', (w, h), sys.stdin.buffer.read()).convert('RGB')
+buf = io.BytesIO()
+im.save(buf, 'WEBP', quality=q, method=6)
+sys.stdout.buffer.write(buf.getvalue())
+`;
+
+/**
+ * An opaque picture as a lossy WebP of a quality from 1 to 100: for a floor whose bytes rule (PACK.md, the
+ * measure: a fifth of the lossless bytes at 90, the colour off by 5 of 255 in the mean). Never for a frame
+ * with alpha: the measure shows the colour at an edge washed out.
+ */
+export function encodeWebpLossy(img, quality) {
+  const enc = webpEncoder();
+  if (!enc.ok) throw new Error(`no WebP writer: ${enc.why}`);
+  const r = spawnSync('python3', ['-c', LOSSY, String(img.width), String(img.height), String(quality)], { input: Buffer.from(img.data.buffer, img.data.byteOffset, img.data.byteLength), maxBuffer: 1 << 30 });
+  if (r.status !== 0) throw new Error(`the WebP writer failed: ${String(r.stderr).trim() || `exit ${r.status}`}`);
+  return r.stdout;
+}
