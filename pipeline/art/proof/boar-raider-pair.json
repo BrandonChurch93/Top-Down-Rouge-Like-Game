@@ -21,7 +21,7 @@
     "pool": 295,
     "dynamicShapes": 1,
     "pictures": 0,
-    "standIns": 32,
+    "standIns": 25,
     "standInIds": [
       "level.ground",
       "level.rider",
@@ -47,14 +47,7 @@
       "level.guard.spark",
       "level.burst",
       "level.ring",
-      "level.number",
-      "level.ground.LA2",
-      "level.ground.LA3",
-      "level.ground.LA4",
-      "level.ground.LA5",
-      "level.ground.LA6",
-      "level.ground.LA7",
-      "level.ground.LA8"
+      "level.number"
     ],
     "looks": {
       "enemy_la1_boar_raider": {
@@ -68,7 +61,7 @@
     "pool": 295,
     "dynamicShapes": 1,
     "pictures": 78,
-    "standIns": 27,
+    "standIns": 20,
     "standInIds": [
       "level.ground",
       "level.rider",
@@ -89,14 +82,7 @@
       "level.guard.spark",
       "level.burst",
       "level.ring",
-      "level.number",
-      "level.ground.LA2",
-      "level.ground.LA3",
-      "level.ground.LA4",
-      "level.ground.LA5",
-      "level.ground.LA6",
-      "level.ground.LA7",
-      "level.ground.LA8"
+      "level.number"
     ],
     "looks": {
       "enemy_la1_boar_raider": {
