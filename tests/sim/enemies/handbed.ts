@@ -29,6 +29,8 @@ export interface HandBed extends Fixture {
   escaped: number[];
   /** A kill of the rider's on a body, as the module plays it: the hand's `died`, then its `leave`. */
   kill(e: Enemy): void;
+  /** The share of a way a body may go: 1 everywhere until a test sets a wall of its own. */
+  wall: (e: Enemy, dx: number, dy: number) => number;
   /** Set false to refuse every new tell (the arrival grace, the screen, the budget). */
   allow: { start: boolean };
   /** Every hazard ever seen in the list, by id: its first phase and its first shape. */
@@ -47,14 +49,16 @@ export function makeHandBed(hands: readonly Hand[], seed?: number): HandBed {
   const { state, ctx, data } = f;
   const dt = 1 / data.stepHz;
   const bed: HandBed = {
-    ...f, links: [], unlinks: [], children: [], touches: [], hurts: [], perished: [], escaped: [], allow: { start: true }, seen: new Map(),
+    ...f, links: [], unlinks: [], children: [], touches: [], hurts: [], perished: [], escaped: [], allow: { start: true }, seen: new Map(), wall: () => 1,
     host: {
       mayStart: () => bed.allow.start,
       raw: (cls) => CLASSES.indexOf(cls) + 1,
       stride: (e: Enemy, gait: Gait) => gaitSpeed(data, GAITS.indexOf(gait)) * e.slowMult * dt,
+      way: (e, dx, dy) => bed.wall(e, dx, dy),
       step(e, dx, dy) {
-        e.pos = { x: e.pos.x + dx, y: e.pos.y + dy };
-        return 1;
+        const share = bed.wall(e, dx, dy);
+        e.pos = { x: e.pos.x + dx * share, y: e.pos.y + dy * share };
+        return share;
       },
       link: (by, targets, until, speedOnly) => void bed.links.push({ by: by.id, targets: targets.map((t) => t.id), until, speedOnly }),
       unlink: (by) => void bed.unlinks.push(by.id),

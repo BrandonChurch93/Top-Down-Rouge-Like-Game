@@ -3,7 +3,8 @@
 // no number of the game and no rule stands here. A hand keeps the cards of some bodies (the sixteen named
 // elites in ./elites/, a behaviour's own file beside this one); the module keeps the body: its place, its
 // motion between attacks, the push, the guard, the freeze, the stun, the leaving. A hand imports this file,
-// the contract, the data and the core's rng and math, and nothing else of this folder.
+// the folder's shared parts (hand.ts, reads.ts, radians of bodies.ts), the contract, the data and the core's
+// rng and math, and nothing else of this folder: never index.ts.
 import type { Ctx, DamageClass, DataId, Enemy, State, Tick, Vec } from '../contract/index';
 
 /** The words of the gaits (BALANCE.md, the speed classes), slowest first. */
@@ -54,6 +55,11 @@ export interface Host {
    * share of the way it went, 1 when nothing stood in it: a hand never writes `pos` across a solid itself.
    */
   step(e: Enemy, dx: number, dy: number): number;
+  /**
+   * The share of the way (dx, dy) the body could go from where it stands before a solid or a ring's wall
+   * stops it, 1 when the way is clear. It moves nothing: a card asks it of a lane before it commits.
+   */
+  way(e: Enemy, dx: number, dy: number): number;
   /** A rally: link the targets to `by` until the tick; `speedOnly` leaves their next Graze as it is. */
   link(by: Enemy, targets: Enemy[], until: Tick, speedOnly: boolean): void;
   /** End every link `by` holds. */
