@@ -7,7 +7,7 @@ import { MARK_ROWS, cardOf, dangerPalette, fill, guarded, installMarks, painterF
 import { casesOf } from '../../../src/scenes/level/table';
 import type { ItemKind } from '../../../src/scenes/level/kinds';
 import { ACCENT_TICKS, COMING, GLOW_STEPS, GOING, NEUTRAL, coneShare, diskShare, edgeLook, eliteRadiusL, flashes, paintLook, spawnMarginL } from '../../../src/world/marks/numbers';
-import { COMING_LOOK, ENTRY_LOOK, GOING_LOOK, arena, coming, going, hazard, ring, strikesNow, warning } from '../../../src/world/marks/paint';
+import { COMING_LOOK, ENTRY_LOOK, GOING_LOOK, SOLID_LOOK, arena, coming, going, hazard, strikesNow, warning } from '../../../src/world/marks/paint';
 import { ELITE_CLASS, drawnLengthL, eliteRim } from '../../../src/world/bodies/plan';
 import type { WorldItem, WorldPainter, WorldSink } from '../../../src/contracts/world';
 import { health, number } from '../../../src/world/marks/field';
@@ -356,22 +356,12 @@ describe('the rows', () => {
     expect(gone.parts).toEqual([]);
   });
 
-  it('the scene\'s ring is a neutral line that grows and fades', () => {
-    const at = (t: number): Part[] => {
-      const rec = recorder(1 / 32);
-      ring(item('ring', { look: 'riderHit', size: 1, t }), rec.sink);
-      return rec.parts;
-    };
-    for (const p of at(0.2)) expect(danger.has(p.colour)).toBe(false);
-    expect(at(0.2)[0]!.alpha).toBeCloseTo(0.8, 10);
-    expect(at(1)).toEqual([]);
-    expect(count(at(0.2), 0, 0)).toBe(0);
-  });
-
   it('registers its rows through the seam, and a second call changes nothing', () => {
     const seen: string[] = [];
     expect(installMarks((kind, look, form) => { seen.push(`${kind}|${look}|${form}`); })).toBe(MARK_ROWS.length);
-    expect(seen).toEqual(['hazard|*|*', 'warning|*|*', 'arena|*|*', 'ring|riderHit|*', 'ring|going|*', 'ring|coming|*']);
+    expect(seen).toEqual(['hazard|*|*', 'warning|*|*', 'arena|*|*', 'ring|going|*', 'ring|coming|*']);
+    // The ring of a hit on the rider is no row of this part since MARKS 13 (index.ts, MARK_ROWS).
+    expect(seen.join(' ')).not.toContain('riderHit');
     try {
       installMarks();
       installMarks();
@@ -412,12 +402,12 @@ describe('the scene\'s words of a mark', () => {
     }
   });
 
-  it('R28: a neutral cue, the boss\'s ring and the scene\'s ring lay no wash', () => {
+  it('R28: a neutral cue, a solid\'s bracket and the boss\'s ring lay no wash', () => {
     const rec = recorder(1 / 32);
     const sink = { ...rec.sink, wash() { throw new Error('a mark that hurts nobody has no wash'); } } as WorldSink;
     warning(item('warning', { look: ENTRY_LOOK, form: 'tell', t: 0.3, size: 0.5 }), sink);
     arena(item('arena', { size: 6, form: 'fight', flags: 128, t: 1 }), sink);
-    ring(item('ring', { look: 'riderHit', size: 1, t: 0.2 }), sink);
+    warning(item('warning', { look: SOLID_LOOK, shape: 'capsule', form: 'tell', t: 0.3, x: 0, y: 0, x2: 1, y2: 0, size: 0.3 }), sink);
     expect(rec.parts.length).toBeGreaterThan(3);
   });
 
@@ -636,7 +626,8 @@ describe('every look the scene can lay on a mark has a case and draws', () => {
       expect(cases.length).toBeGreaterThan(0);
       const caught = painterFaults().length;
       for (const [l, form] of cases) {
-        const it0 = item(kind, { ...geometry, look: l, form });
+        // A solid's mark says its geometry in `shape` (the scene's model.ts): asked here as the ridge's, a lane.
+        const it0 = item(kind, { ...geometry, look: l, form, ...(l === SOLID_LOOK ? { shape: 'capsule' } : {}) });
         const rec = recorder(1 / 32);
         expect(() => painter(it0, rec.sink), `${kind} look "${l}" form "${form}"`).not.toThrow();
         expect(rec.parts.length, `${kind} look "${l}" form "${form}" lays something`).toBeGreaterThan(0);
@@ -963,7 +954,7 @@ describe('a throw inside a painter of the marks never stops the picture', () => 
         expect(rec.parts, name).toEqual([]);
       }
       // The bare painters do throw on it: the guard is what holds the picture.
-      for (const bare of [hazard, warning, arena, ring, going, coming, number, health]) expect(() => bare(poisoned(), recorder(1 / 32).sink)).toThrow();
+      for (const bare of [hazard, warning, arena, going, coming, number, health]) expect(() => bare(poisoned(), recorder(1 / 32).sink)).toThrow();
     } finally {
       warn.mockRestore();
     }

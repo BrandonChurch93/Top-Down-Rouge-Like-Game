@@ -1,7 +1,105 @@
 # Report of marks_painter (Q6, the marks on the ground)
 
 Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/world/marks/`. Times in Mountain Time.
-Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes).
+Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes).
+
+## MARKS 13 (Dec 3, 2026, 11:04 to 11:30 AM MT): the solid's bracket, the ring of a hit let go, the test of the two lists
+
+The lead's order of 11:02 AM MT, and the scene's finds (mails of 10:55 and 11:10 AM MT; the lead's of 11:14).
+Code sha 55e5a373, on my merge of main 34a176cf (9c330753, T31 landed 2b954df4). Takes: 0 made, 0 kept.
+
+WHAT IT HOLDS
+- The look `solid` of the row `warning` (paint.ts, SOLID_LOOK, solidMark; numbers.ts, BRACKET; PICK 17): the tell
+  of a thing that will stand solid. `cardOf` has its case: a solid's card is the card of the shape the item
+  names in `shape` (circle, capsule, sector, ring), with the fields a hazard's item has for it, as the scene
+  writes it (agent/scene-29 f484d3a5, model.ts, hazard). It is painted as game-plan/ENEMIES-behaviours.md l.562
+  words it: a neutral broken bracket, the cue's graphite outer and off-white inner (GAME-PLAN-settings.md
+  l.120), no wash, no fill, no front, no glow, no arrow, no closed outline, nothing at an origin (settings
+  l.119; LEAD-RULINGS.md l.377, LR290), not grown and wholly inside the footprint (settings l.138), steady
+  ("Keep the bracket static", l.563): nothing changes with `t`, the form or the moment.
+    a box or lane (the ridge): the four open corner brackets of the fixture FX9-3 (research/round6/tools/
+      mark_paint.py l.358 to l.364), as shares of the footprint, on the rectangle that holds the capsule;
+    a circle, a ring: the cue's separated arcs (three, as the entry mark's), a ring on both rims where its
+      band has room;
+    a wedge: separated pieces that never meet (an arc in the middle of each half of the rim, a dash in the
+      middle of each side), the corners and the apex bare. My first draw joined rim and side at the corners
+      and I looked at it: a joined corner askew stands as an arrow head, which l.562 forbids; drawn again.
+  A solid that names no shape, or one nobody knows, is never thrown for: the bracket of a plain circle of
+  its size, said once (`unknownLooks()` holds `warning solid <shape>`).
+- The row `ring`, look `riderHit`, is gone with its painter `ring` (index.ts, MARK_ROWS: five rows now): the
+  scene lists no ring at the knight's hit (its kinds.ts RING_LOOKS as of SCENE 29; addendum 012 rule 7).
+  STATED: on a main without SCENE 29 the scene still lists that ring and its own stand-in is laid for it.
+- The look `coming` (R67) is as MARKS 11 built it; the scene's item as built (its mail of 10:55 AM MT: x2, y2
+  his drawn place held to the whole view, equal to x, y once inside) is what the edge rule reads. No change.
+- tests/world/marks/looks.test.ts (31 tests): THE TEST OF THE TWO LISTS. The marks' list is WARNING_CASES of
+  paint.ts, built from the table of the painter's own cases (CARD_OF's keys, the entry, the solid), so it
+  cannot part from the cases; the scene's is WARNING_LOOKS of src/scenes/level/kinds.ts. The check `agree`
+  is red where either list holds a look the other does not. Two RED CONTROLS run the same check on a
+  scene's list with one look added and on one with one look taken, and ask that it throws. On a base whose
+  scene has no word WARNING_SOLID (main 34a176cf) the solid's look is the one look the marks may be ahead
+  by; where the scene has the word (SCENE 29) the two lists are held equal with nothing set aside. Beside
+  it: every look of the marks' list draws, is no unknown look and nothing is caught by the guard; the ring
+  looks the marks register are `going` and `coming` alone and, where the scene lists the row's looks, are in
+  its list; 25 tests of the bracket (lines alone, the cue's two colours, no wash, no danger colour, inside
+  the footprint, bare middle, outline at least a fifth bare, steady, the fixture's four brackets, no apex,
+  no joined corner, not the danger mark of its shape, no throw on an unknown shape).
+- seam.ts: `markOf`'s cast is gone, the contract's own `WorldItem.mark` is read (main 2b954df4).
+- dev/solid-on-floor.ts (with its config): lays the bracket on every shape for a floor picture; the box's
+  size is given by the command as its card words it (the data holds no length of the ridge).
+
+MEASURED on 55e5a373 (my branch, main 34a176cf under it), Dec 3, 2026, 11:22 to 11:27 AM MT, this machine:
+- `npx tsc --noEmit`: exit 0.
+- vitest, tests/world/marks tests/engine-math.test.ts tests/no-clock.test.ts tests/doorways/rights.test.ts
+  tests/world/index.test.ts tests/tools/mark-floor.test.ts: 9 files, 9 passed; 216 tests passed, 0 failed.
+- vitest, tests/scenes tests/world tests/capture: 78 files, 78 passed; 973 passed, 0 failed, 4 skipped, 1 todo.
+- `npm run -s build`: exit 0; dist/ 2,782 files, 73,303,840 bytes.
+- `npm run -s mark-floor -- --check`: PASS, 3 pairs, 3 measured, 3 passed (LA1 3.84:1, 3.84:1, 98.6%; LA2
+  3.39:1, 3.39:1, 100.0%; LA8 6.27:1, 6.25:1, 100.0%). `npm run -s marks`: PASS, 229 pictures, 0 faults.
+- NOT RUN on this sha: the whole `npm test`.
+MEASURED on a scratch merge of 55e5a373 with the scene's agent/scene-29 f484d3a5 (never pushed), 11:25 AM MT:
+- `npx tsc --noEmit`: exit 0. vitest tests/world/marks: 5 files, 5 passed; 179 tests passed, 0 failed.
+- The three tests the scene named red are green there: "the row warning: the scene names its looks, 12
+  cases"; the row ring riderHit is no row any more ("the row ring going ... 2 cases", "the row ring coming
+  ... 2 cases" are green); "a look nobody knows never throws the picture away". The test of the two lists
+  ran in its strict half there ("the two lists hold the same looks (the scene names the solid's)").
+- vitest tests/scenes tests/world tests/capture on the scratch merge of the first draw of this rev (before
+  the wedge was drawn again; not run again after): 82 files, 81 passed, 1 failed; 1,006 passed, 1 failed, 4
+  skipped, 1 todo. The one red is tests/world/sheets/door.test.ts, "gives every flag a bit of its own"
+  (R46): the scene's list of flags has `reduceMotion` and the door's has not. It is the sheets' and the
+  scene's to meet; nothing of the marks is in it. Told to both.
+
+THE PICTURE (assets-src/marks/proof/, two files, MADE.txt): the bracket on the land 8 floor record and on
+the approved land 2 floor, 96.4 px a L: the ridge's box level and askew, a larger box, a circle, a ring, a
+wedge and a wedge with a hole. Painted by code, marked painted, not approved; no approved picture shows the
+bracket (the draft FX9-3 of round 5 is no approved picture).
+What a fresh eye would fault (kit/FAULTS.md's kinds):
+- at the ridge's own size each of the four pieces is as short as it is thick: they read as four dark dashes
+  more than as brackets, and the off-white inside them is a hair wide. That is the fixture's own measure;
+  the larger box beside it shows the same shares reading as brackets.
+- the plan's word is "tan" and this is the cue's graphite and off-white (settings l.120; the fixture paints
+  FX9-3 in them too). The draft picture of round 5 shows tan.
+- flat code paint with a hard edge; the grains that run inward (l.562) are no part of it (motion, the
+  effects').
+- on the dark land 2 floor the graphite is lost and the off-white line alone carries the bracket; on land 8
+  the graphite carries it. Neither floor is land 4, the ridge's own.
+
+PICKS: 17 in all; new: PICK 17 (numbers.ts, BRACKET: mark_paint.py l.358 to l.364, l.90, l.505;
+LEAD-RULINGS.md l.219, LR162; ENEMIES-behaviours.md l.562, l.563; LR290 at l.377; settings l.119, l.120, l.138).
+
+NOT DONE
+- A still of the game with the `coming` cue and with the solid's bracket: no maker of the rules writes the
+  effect solid, so no page lays the bracket; the cue's still needs a ride on the new data set on a scratch
+  merge with the scene's branch. Next.
+- The whole proof on the main after T31 (the round line, the Clamp box, the Fissure strip on real cards).
+- Event marks with an `effect` now come on the row `warning` with their shape's look (the scene's mail of
+  10:55 AM MT) and are painted as danger marks, as every event's mark is (FX6-4 to FX6-7). STATED: a `slow`
+  patch (Briar Snags) would be painted as a danger mark too, which LR162 does not want (a broken amber root
+  circle); no maker writes one today. QUESTION 1 below.
+
+QUESTIONS
+1. A hazard with the effect `slow` reaches the row `warning` with its shape's look, the same look as an
+   event's danger mark, so the painter cannot tell the two apart. My pick: the scene gives it a look of its
+   own (as `solid` has) when the first maker writes one, and the marks paint it then; nothing now.
 
 ## MARKS 12 (Dec 3, 2026, 10:31 to 10:38 AM MT): what land 2's pair measures against what, and the test that holds a pair to its floor
 

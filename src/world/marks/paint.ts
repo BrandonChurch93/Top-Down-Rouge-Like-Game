@@ -10,9 +10,9 @@
 // chance, no state of its own.
 import type { WorldItem, WorldSink } from '../../contracts/world';
 import { attackCards, type AttackMarkShape } from '../../data/index';
-import { ACCENT_TICKS, ARENA_TICKS, COMING, CUE, GLOW_STEPS, GOING, NEUTRAL, coneShare, diskShare, flashes, paintNumbers, ringShare, shockShare, eliteRadiusL, spawnMarginL, type PaintNumbers } from './numbers';
+import { ACCENT_TICKS, ARENA_TICKS, BRACKET, COMING, CUE, GLOW_STEPS, GOING, NEUTRAL, coneShare, diskShare, flashes, paintNumbers, ringShare, shockShare, eliteRadiusL, spawnMarginL, type PaintNumbers } from './numbers';
 import { ELITE_CLASS, drawnLengthL, eliteRim } from '../bodies/plan';
-import { markOf, type MarkKind } from './seam';
+import type { MarkKind } from './seam';
 import { arcLine, fill, share, stroke, wedgeBuild, type Card, type Lay } from './shapes';
 
 const TURN = Math.PI * 2;
@@ -89,22 +89,49 @@ export function squareEnded(mark: string | undefined): boolean {
   return mark === undefined || !shapesOf(mark).includes(ROUND_SHAPE);
 }
 
-/** The card of a look this file has a case for, or null. */
+/**
+ * The shapes a mark can have, each with its card: the scene's four (src/scenes/level/kinds.ts, HAZARD_SHAPES).
+ * One table, so that the list of the looks this file has a case for (WARNING_CASES) is read from the cases
+ * themselves and cannot part from them.
+ */
+const CARD_OF: Readonly<Record<string, (it: WorldItem) => Card>> = {
+  circle: (it) => ({ kind: 'round', x: it.x, y: it.y, r: it.size, hole: 0 }),
+  capsule: (it) => ({ kind: 'lane', x: it.x, y: it.y, x2: it.x2, y2: it.y2, r: it.size, square: paintNumbers().squareLanes && squareEnded(it.mark) }),
+  sector: (it) => ({ kind: 'wedge', x: it.x, y: it.y, r: it.size, hole: it.size2, dir: it.angle, half: it.arc }),
+  ring: (it) =>
+    // A ring with an open gap (the scene gives the gap's bearing and half its arc): a wedge that faces away
+    // from the gap, whose safe wedge is the gap. It shrinks and closes as every safe wedge does.
+    it.kind === 'warning' && it.arc > 0
+      ? { kind: 'wedge', x: it.x, y: it.y, r: it.size, hole: it.size2, dir: it.angle + Math.PI, half: Math.PI - it.arc, ring: true }
+      : { kind: 'round', x: it.x, y: it.y, r: it.size, hole: it.size2 },
+};
+
+/** The look of an entry mark of a boss's call, on the row `warning` (src/contracts/world.ts, WorldItem.look; kit/REQUESTS.md R27). */
+export const ENTRY_LOOK = 'entry';
+/**
+ * The look of the mark of a thing that will stand solid and hurts nobody, on the row `warning` (the scene's
+ * kinds.ts, WARNING_SOLID; the lead's order of Dec 3, 2026, 11:02 AM MT). Its geometry is said in the item's
+ * `shape`, one of the shapes above, with the fields a hazard's item has for it.
+ */
+export const SOLID_LOOK = 'solid';
+/**
+ * Every look of the row `warning` this file has a case for: the shapes of an event's mark, the entry mark and
+ * a solid's mark. tests/world/marks/looks.test.ts holds it against the scene's own list (kinds.ts,
+ * WARNING_LOOKS) and is red where the two part.
+ */
+export const WARNING_CASES: readonly string[] = [...Object.keys(CARD_OF), ENTRY_LOOK, SOLID_LOOK];
+
+/** The card of a look this file has a case for, or null. A solid's is the card of the shape it names. */
 function known(it: WorldItem): Card | null {
-  const dot = it.look.indexOf('.');
-  const shape = dot < 0 ? it.look : it.look.slice(0, dot);
-  switch (shape) {
-    case 'circle': return { kind: 'round', x: it.x, y: it.y, r: it.size, hole: 0 };
-    case 'capsule': return { kind: 'lane', x: it.x, y: it.y, x2: it.x2, y2: it.y2, r: it.size, square: paintNumbers().squareLanes && squareEnded(markOf(it)) };
-    case 'sector': return { kind: 'wedge', x: it.x, y: it.y, r: it.size, hole: it.size2, dir: it.angle, half: it.arc };
-    case 'ring':
-      // A ring with an open gap (the scene gives the gap's bearing and half its arc): a wedge that faces away
-      // from the gap, whose safe wedge is the gap. It shrinks and closes as every safe wedge does.
-      if (it.kind === 'warning' && it.arc > 0) return { kind: 'wedge', x: it.x, y: it.y, r: it.size, hole: it.size2, dir: it.angle + Math.PI, half: Math.PI - it.arc, ring: true };
-      return { kind: 'round', x: it.x, y: it.y, r: it.size, hole: it.size2 };
-    default:
-      return null;
+  let shape: string | undefined;
+  if (it.look === SOLID_LOOK) {
+    shape = it.shape;
+  } else {
+    const dot = it.look.indexOf('.');
+    shape = dot < 0 ? it.look : it.look.slice(0, dot);
   }
+  const card = shape !== undefined && Object.hasOwn(CARD_OF, shape) ? CARD_OF[shape] : undefined;
+  return card ? card(it) : null;
 }
 
 /**
@@ -133,10 +160,10 @@ export function unknownLooks(): readonly string[] {
 function cardFor(it: WorldItem): Card {
   const card = known(it);
   if (card) return card;
-  const key = `${it.kind} ${it.look}`;
+  const key = it.look === SOLID_LOOK ? `${it.kind} ${it.look} ${it.shape ?? ''}`.trimEnd() : `${it.kind} ${it.look}`;
   if (!unknown.has(key)) {
     unknown.add(key);
-    console.warn(`The marks have no shape for the look "${it.look}" of the row ${it.kind}: a plain circle of the mark's size is drawn in its place.`);
+    console.warn(`The marks have no shape for the look "${it.look}"${it.look === SOLID_LOOK ? ` of the shape "${it.shape ?? ''}"` : ''} of the row ${it.kind}: a plain circle of the mark's size is drawn in its place.`);
   }
   return { kind: 'round', x: it.x, y: it.y, r: it.size, hole: 0 };
 }
@@ -363,21 +390,131 @@ export function hazard(it: WorldItem, sink: WorldSink): void {
   paintDanger(cardFor(it), it.t, it.form === 'live', sink, strikesNow(it, sink));
 }
 
-/** The look of an entry mark of a boss's call, on the row `warning` (src/contracts/world.ts, WorldItem.look; kit/REQUESTS.md R27). */
-export const ENTRY_LOOK = 'entry';
-
 /**
- * The row `warning`. Two things reach it (src/scenes/level/model.ts, `hazard` and `wallMarks`): the mark of
+ * The row `warning`. Three things reach it (src/scenes/level/model.ts, `hazard` and `wallMarks`): the mark of
  * an event of the level (the Stampede lane, the Ring, a Landing ring), which is a tell of the families the
- * plan approved as danger marks (FX6-4 to FX6-7) and is painted as one; and the entry marks of a boss's
- * call, which hurt nobody, wear the look `entry` and are a neutral cue.
+ * plan approved as danger marks (FX6-4 to FX6-7) and is painted as one; the entry marks of a boss's call,
+ * which hurt nobody, wear the look `entry` and are a neutral cue; and the tell of a thing that will stand
+ * solid, which hurts nobody, wears the look `solid` and is a neutral broken bracket.
  */
 export function warning(it: WorldItem, sink: WorldSink): void {
   if (it.look === ENTRY_LOOK) {
     entryMark(it, sink);
     return;
   }
+  if (it.look === SOLID_LOOK) {
+    solidMark(cardFor(it), sink);
+    return;
+  }
   paintDanger(cardFor(it), it.t, it.form === 'live', sink, strikesNow(it, sink));
+}
+
+/** A line of a neutral cue: its graphite outer, and its off-white inner one dark edge short of every side. */
+interface CueLine { readonly wide: number; readonly dark: number; readonly outer: Lay; readonly inner: Lay }
+
+/** A straight piece of a cue's line from `a` to `b` along the way `ux, uy`, its middle `off` to the left of that way. */
+function cuePiece(c: CueLine, x: number, y: number, ux: number, uy: number, a: number, b: number, off: number): void {
+  const from = Math.min(a, b);
+  const to = Math.max(a, b);
+  const rot = Math.atan2(uy, ux);
+  const lay = (l: Lay, f: number, t: number, w: number): void => {
+    if (!(t > f) || !(w > 0)) return;
+    const m = (f + t) / 2;
+    l('box', x + ux * m - uy * off, y + uy * m + ux * off, t - f, w, rot);
+  };
+  lay(c.outer, from, to, c.wide);
+  lay(c.inner, from + c.dark, to - c.dark, c.wide - c.dark * 2);
+}
+
+/** A piece of a cue's line on a circle, its middle at the radius `r`. */
+function cueArc(c: CueLine, x: number, y: number, r: number, from: number, to: number): void {
+  if (!(r > 0)) return;
+  const short = c.dark / r;
+  arcLine(c.outer, x, y, r, from, to, c.wide);
+  arcLine(c.inner, x, y, r, from + short, to - short, c.wide - c.dark * 2);
+}
+
+/**
+ * The tell of a thing that will stand solid (game-plan/ENEMIES-behaviours.md l.562, the Sand Ridges: "neutral
+ * broken tan bracket bounds a 1.50 L ridge ... No arrows, red fill or glow spilling outside the footprint";
+ * "Keep the bracket static", l.563): open brackets at the corners of the footprint and nothing between them,
+ * each a line with the cue's graphite outer and off-white inner (GAME-PLAN-settings.md l.120); no wash, no
+ * fill, no front, no glow, no arrow, no closed outline and no point at an origin (l.119; LEAD-RULINGS.md
+ * l.377, LR290 (1) and (2)); not grown, and every line lies inside the footprint (settings l.138: "Harmless
+ * cues are not grown"). It is steady: nothing of it changes with the item's `t`, its form or the moment.
+ *   - a lane (the ridge: a box, given as the capsule that lies in it): the four open corner brackets of the
+ *     fixture FX9-3 (numbers.ts, BRACKET) on the rectangle that holds the capsule;
+ *   - a circle, and a ring on its outer rim and, where its band has room, on its hole's: separated arcs, the
+ *     cue's own (CUE; LR290 (2): "A ring-shaped cue is broken into separated segments");
+ *   - a wedge: separated pieces that never meet, an arc in the middle of each half of its rim (and of its
+ *     hole's rim, where the band has room) and a dash in the middle of each side; its corners and its apex
+ *     are bare, so that no two pieces stand as an arrow head.
+ */
+function solidMark(card: Card, sink: WorldSink): void {
+  const n = numbersFor(sink);
+  const w = widths(n, sink.pointL, false, sink.pixelL);
+  const line = (room: number): CueLine | null => {
+    const wide = Math.min(w.dark * CUE.widthInDarks, room * BRACKET.mostOfRoom);
+    return wide > 0 ? { wide, dark: w.dark, outer: layer(sink, NEUTRAL.outer, 1), inner: layer(sink, NEUTRAL.inner, 1) } : null;
+  };
+  if (card.kind === 'lane') {
+    const dx = card.x2 - card.x;
+    const dy = card.y2 - card.y;
+    const len = Math.hypot(dx, dy);
+    const ux = len > 0 ? dx / len : 1;
+    const uy = len > 0 ? dy / len : 0;
+    const mx = (card.x + card.x2) / 2;
+    const my = (card.y + card.y2) / 2;
+    const h = len / 2 + card.r;
+    const c = line(Math.min(card.r, h));
+    if (!c) return;
+    const along = h * BRACKET.along;
+    const across = card.r * BRACKET.across;
+    for (const sx of [-1, 1]) {
+      for (const sy of [-1, 1]) {
+        // the arm along the long side, from the corner toward the middle
+        cuePiece(c, mx, my, ux, uy, sx * h, sx * (h - along), sy * (card.r - c.wide / 2));
+        // the arm across the end, from the corner toward the middle of the end
+        cuePiece(c, mx, my, -uy, ux, sy * card.r, sy * (card.r - across), -sx * (h - c.wide / 2));
+      }
+    }
+    return;
+  }
+  const arcs = (r: number, turned: number, c: CueLine): void => {
+    const half = (CUE.arcDeg * RAD) / 2;
+    for (let i = 0; i < CUE.arcs; i++) {
+      const mid = CUE.firstDeg * RAD + turned + (TURN * i) / CUE.arcs + half;
+      cueArc(c, card.x, card.y, r, mid - half, mid + half);
+    }
+  };
+  if (card.kind === 'round' || card.half >= Math.PI) {
+    const band = card.hole > 0 ? card.r - card.hole : card.r;
+    const c = line(band);
+    if (!c) return;
+    arcs(card.r - c.wide / 2, 0, c);
+    // The hole's rim, where the band holds two lines and floor between them; its arcs stand between the outer ones.
+    if (card.hole > 0 && band > c.wide * 2) arcs(card.hole + c.wide / 2, TURN / CUE.arcs / 2, c);
+    return;
+  }
+  const hole = card.hole > 0 ? card.hole : 0;
+  const deep = card.r - hole;
+  const c = line(Math.min(deep, card.r * Math.min(card.half, HALF)));
+  if (!c) return;
+  // No piece touches another: a corner where a rim's piece met a side's would stand as an arrow head, and
+  // the plan allows the cue none (ENEMIES-behaviours.md l.562, "No arrows"). Each half of a rim wears one
+  // arc in its own middle and each side one dash in its middle, so that the corners, the rim's middle and
+  // the apex are bare.
+  const turn = card.half * BRACKET.along;
+  const run = deep * BRACKET.along;
+  for (const side of [-1, 1]) {
+    const a = card.dir + side * card.half;
+    const mid = card.dir + (side * card.half) / 2;
+    // The side's dash lies on the wedge's own side of its edge: to the right of the way out for the side
+    // that is turned on from the middle, to the left for the other.
+    cuePiece(c, card.x, card.y, Math.cos(a), Math.sin(a), hole + (deep - run) / 2, hole + (deep + run) / 2, -side * (c.wide / 2));
+    cueArc(c, card.x, card.y, card.r - c.wide / 2, mid - turn / 2, mid + turn / 2);
+    if (hole > 0 && deep > c.wide * 2) cueArc(c, card.x, card.y, hole + c.wide / 2, mid - turn / 2, mid + turn / 2);
+  }
 }
 
 /**
@@ -439,28 +576,6 @@ export function arena(it: WorldItem, sink: WorldSink): void {
   }
   stroke(layer(sink, NEUTRAL.outer, strength), band, 0, w.dark);
   stroke(layer(sink, NEUTRAL.inner, strength), { kind: 'round', x: it.x, y: it.y, r: outer - w.dark, hole: r + w.dark }, 0, w.pale);
-}
-
-// PICK (src/scenes/level/standin-style.ts, RATIO.ringFrom and RATIO.ringTo: the stand-in's ring grows from
-// 0.6 to 2.2 of its size; no line of the plan sizes these rings): the scene's own ring keeps the stand-in's growth.
-const RING_GROWS = { from: 0.6, to: 2.2 } as const;
-
-/**
- * The row `ring`: the scene's own ring of an event that hurts nobody (a pickup, a heal, a level, a chest):
- * a neutral cue, a line with a graphite outer and an off-white inner that grows and fades with its age. It
- * never wears a danger colour and is never filled.
- */
-export function ring(it: WorldItem, sink: WorldSink): void {
-  const n = numbersFor(sink);
-  const w = widths(n, sink.pointL, false, sink.pixelL);
-  const t = it.t < 0 ? 0 : it.t > 1 ? 1 : it.t;
-  const strength = 1 - t;
-  if (!(strength > 0)) return;
-  const r = it.size * (RING_GROWS.from + (RING_GROWS.to - RING_GROWS.from) * t);
-  if (!(r > 0)) return;
-  // Straight pieces of the static box: a ring that grows makes no shape of its own.
-  arcLine(layer(sink, NEUTRAL.outer, strength), it.x, it.y, r - w.dark / 2, 0, TURN, w.dark);
-  arcLine(layer(sink, NEUTRAL.inner, strength), it.x, it.y, r - w.dark - w.pale / 2, 0, TURN, w.pale);
 }
 
 /** The look of the row `ring` that is the gold cue of an elite going off (src/contracts/world.ts, the row's look `going`). */
