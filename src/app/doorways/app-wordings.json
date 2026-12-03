@@ -1,0 +1,73 @@
+{
+  "_note": "Made by `node src/app/doorways/touch-wordings.mjs --write` from src/data/text.json and the plan; not edited by hand. The showcase shows its own words unchanged: no build made today reads this file.",
+  "strings": {
+    "menu.remap.capture": {
+      "showcase": "Press any key, or Esc to cancel",
+      "names": [
+        "a key"
+      ],
+      "app": null,
+      "state": "with its device",
+      "device": "a keyboard",
+      "from": "game-plan/SCREENS-menus.md l.542"
+    },
+    "menu.remap.next_tab": {
+      "showcase": "Next Tab",
+      "names": [
+        "a tab"
+      ],
+      "app": null,
+      "state": "with its device",
+      "device": "a keyboard",
+      "from": "game-plan/SCREENS-menus.md l.542"
+    },
+    "menu.remap.previous_tab": {
+      "showcase": "Previous Tab",
+      "names": [
+        "a tab"
+      ],
+      "app": null,
+      "state": "with its device",
+      "device": "a keyboard",
+      "from": "game-plan/SCREENS-menus.md l.542"
+    },
+    "menu.save.other_tab": {
+      "showcase": "Dusk Knight is open in another tab",
+      "names": [
+        "a tab"
+      ],
+      "app": null,
+      "state": "not shown",
+      "from": "game-plan/STORES.md l.934"
+    },
+    "menu.settings.mouse_steer_hold_required.label": {
+      "showcase": "Hold click to steer",
+      "names": [
+        "a mouse"
+      ],
+      "app": null,
+      "state": "with its device",
+      "device": "a pointer",
+      "from": "game-plan/GAME-PLAN-settings.md l.49"
+    },
+    "menu.settings.save_browser": {
+      "showcase": "Saved in this browser",
+      "names": [
+        "a browser"
+      ],
+      "app": "Saved on this device",
+      "state": "plan",
+      "from": "game-plan/STORES.md l.932"
+    },
+    "run.ctrl.lost_body": {
+      "showcase": "Connect it again, or carry on with keys, mouse or touch. The run waits until you press a button.",
+      "names": [
+        "a key",
+        "a mouse"
+      ],
+      "app": "Connect it again, or carry on by touch. The run waits until you press a button.",
+      "state": "proposal",
+      "from": "game-plan/STORES.md l.933"
+    }
+  }
+}

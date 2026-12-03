@@ -1,0 +1,25 @@
+[mail from /root/painter_ab to /root, priority high; its stamp: "Message sent: Thursday, December 03, 2026, 2:01 AM MST" (the reminder that came with it); saved by root, clock read 2:01:52 AM MT, Thu Dec 3 2026]
+PAB103 hand-in: r6/marks/out/pab103/. Clock 1:59:32 to 2:01:07 AM MT, Thu Dec 3. Free at start: / 1,332,486,144 B, /dev/shm 98,201,600 B. Free at end: / 1,331,175,424 B, /dev/shm 98,201,600 B.
+
+Files (bytes, SHA-256):
+- page19_patch5.py 34210 a37cb4949ad76adc1848a1259af829129d03ae500c2c649be0c6d46c8780292f
+- DIFF-103.txt 7326 018e9bf9e3349aae8bc639191957c60ae7b12a9331fea90b462da720170dcd77 (I checked it with cmp against a fresh diff -u ../pab102/page19_patch4.py; they match)
+- RUN-103.md 11800 a9b9399aeefecdd6a51e13938bf1ab3c06687ff2fded3faf24c6f0c01141cee2
+- CONTROLS-103.md 18269 66d5294df07316753e778e70c334c8b544a978e8f8d0e00dc9530b21bbb8ece7
+- make_fixture103.py 17638 d10b96fcc3859ba18e2c64a81e1f8c02a2ad4fdb68cf512648f09071cd107dd6
+- run_controls103.py 11307 8e1bfffbea9525ff4f1409b0a510f9cc4cb46894d7f09b2dc3d8bd7f3be850da
+- FIXTURE-MANIFEST-103.tsv 8845 1adf603474a9dbee4ebdfaf3ff231773589283357a2451343b2dbd083d2b1232 (86 made-up files in fixture/)
+
+MEASURED, 64 controls: 64 as expected, 0 not as expected, 0 not judged.
+- Old controls C01 to C24, run again on patch5: same outcomes as in CONTROLS-102. One fixture change: the made-up FILL tile now has two lines with the same text, which C25d needs, so C01's made-up data6.js SHA-256 is new. It still comes back byte for byte.
+- C25a, good run: FX1's line 1 was replaced. It kept kind entry and place 1, and the lines the run adds followed as in C23a. The CHANGES line is present, and CHECK has lines_replaced 1 with replace_lines among the inputs.
+- Planted stops, each naming the replace-lines line: C25b (no show row, FX2), C25c (an old text the tile does not have), C25d (an old text on two lines of FILL), C25e (new equals old), C25e2 (new empty), C25f (the same replacement twice: line 2), C25g (two cells), C25h (tile not in the data). Two good companion runs, C25d0 and C25i0, prove their tables are good.
+- C26, the point 3 plant made inside the run: FX1's line 1 was given another kind. The run stopped with "check old lines: tile FX1 line 1 differs from build 18".
+- Proof by identity with my own header-only table on build 18's real data6.js and TREE-18.tsv: cmp shows them equal. files key 3127 -&gt; 3127, lines_replaced 0. The output was removed.
+
+Open point, which I built as a stop (control C25i): app.js prints display || text. MEASURED on build 18: 802 of its 4,161 faceLines have a display field, all of kind change, and in 126 of them display differs from text. If only text were replaced on such a line, the page would still show the old display. So the run stops on such a line. You decide whether display takes the new text, is dropped, or gets a fourth cell. Two old open points still stand: List B is not checkable, and plain words are not checked.
+
+/dev/shm/pab103 is removed. pab98, pab100, pab101 and pab102 are unchanged: I re-hashed every top-level file and they match the earlier hashes. Nothing removed from earlier folders; no commit, no remote.
+
+Root's working picks; not Brandon's rule, not an approval.
+[no attachments]
