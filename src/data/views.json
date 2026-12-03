@@ -922,6 +922,1693 @@
       "Fairy-ring Rank Raise, LA7 elite Summoner"
     ]
   },
+  "bestiaryWords": {
+    "entries": {
+      "enemy_la1_battering_rammer": {
+        "from": "rosters",
+        "id": "enemy_la1_battering_rammer",
+        "kind": "Regular: Telegraphed Charger",
+        "land": "LA1",
+        "lore": "Built for smashing postern gates when timber rams rotted in the rain, these brutes bolt half a stove door to their brows and call it a helmet. They cannot steer once their heels dig in, which is the only mercy they offer a rider.",
+        "name": "Battering Rammer"
+      },
+      "enemy_la1_battlement_gargoyle": {
+        "from": "text",
+        "healthCaps": "BOSS",
+        "id": "enemy_la1_battlement_gargoyle",
+        "kind": "Boss: Skylord",
+        "land": "LA1",
+        "lore": "A moss-grown gargoyle that tears blocks from the walls and drops them. A fallen block stops its swoop short, so keep one between you.",
+        "name": "Battlement Gargoyle"
+      },
+      "enemy_la1_boar_raider": {
+        "from": "rosters",
+        "id": "enemy_la1_boar_raider",
+        "kind": "Regular: Swarmer",
+        "land": "LA1",
+        "lore": "Half-man, half-tusker, and wholly convinced that anything left unbolted belongs in his cookpot. Borderland garrisons hang iron bells along the ditch because Boar Raiders never arrive in fewer than twenty.",
+        "name": "Boar Raider"
+      },
+      "enemy_la1_brigand_crossbowman": {
+        "from": "rosters",
+        "id": "enemy_la1_brigand_crossbowman",
+        "kind": "Regular: Skirmisher",
+        "land": "LA1",
+        "lore": "Deserters from three rival baronies who pooled their crossbows and agreed on one rule: never stand within a lance's reach of a warhorse. Their crimson-fletched quarrels are painted bright by old poaching custom so they can retrieve the iron heads after a kill.",
+        "name": "Brigand Crossbowman"
+      },
+      "enemy_la1_brigand_quarrelmaster": {
+        "from": "text",
+        "healthCaps": "BOSS",
+        "id": "enemy_la1_brigand_quarrelmaster",
+        "kind": "Boss: Marksman",
+        "land": "LA1",
+        "lore": "A masked brigand in a green hood with a crossbow that fires five bolts. After each volley he cranks it, and he cannot leap while it spins.",
+        "name": "Brigand Quarrelmaster"
+      },
+      "enemy_la1_camp_looter": {
+        "from": "rosters",
+        "id": "enemy_la1_camp_looter",
+        "kind": "Regular: Plunderer",
+        "land": "LA1",
+        "lore": "No battle ends before the Camp Looters finish tallying the silver left on the field. Outrun one before it slips past the ruined gate and its spilled silver becomes your own.",
+        "name": "Camp Looter"
+      },
+      "enemy_la1_carrion_crow_swarm": {
+        "from": "rosters",
+        "id": "enemy_la1_carrion_crow_swarm",
+        "kind": "Regular: Swarmer (event)",
+        "land": "LA1",
+        "lore": "After three siege winters without a proper burial detail, the keep's crows grew bold enough to test whether a riding knight is already meat. They fly in arrow-tight murders that strip a distracted rider to the saddle straps.",
+        "name": "Carrion Crow-Swarm"
+      },
+      "enemy_la1_castellan_vane": {
+        "from": "lords",
+        "healthCaps": "LORD",
+        "id": "enemy_la1_castellan_vane",
+        "kind": "Lord",
+        "land": "LA1",
+        "lore": "The last castellan still defends a courtyard his banner no longer flies over. He fights like a guard captain, then like a man with nothing left to defend.",
+        "name": "Castellan Vane"
+      },
+      "enemy_la1_fox_plunder_rider": {
+        "from": "text",
+        "healthCaps": "BOSS",
+        "id": "enemy_la1_fox_plunder_rider",
+        "kind": "Boss: Runner",
+        "land": "LA1",
+        "lore": "A fox thief riding a boar loaded with treasure. Its dust trail shows its path, so cut across and wait on the trail.",
+        "name": "Fox Plunder-Rider"
+      },
+      "enemy_la1_gargoyle_hound": {
+        "from": "rosters",
+        "id": "enemy_la1_gargoyle_hound",
+        "kind": "Regular: Pack Flanker",
+        "land": "LA1",
+        "lore": "Carved to guard the keep's gutters from trespassers, these stone curs never learned that the garrison fell a century ago. They still hunt in silent flanking packs, grinding their stone teeth on rusted spurs.",
+        "name": "Gargoyle Hound"
+      },
+      "enemy_la1_giant_battering_rammer": {
+        "from": "text",
+        "healthCaps": "BOSS",
+        "id": "enemy_la1_giant_battering_rammer",
+        "kind": "Giant: Telegraphed Charger",
+        "land": "LA1",
+        "lore": "A Rammer the size of a gatehouse, with a whole tree trunk for a ram. Its long charge ends in a ring at the end of the lane. Step out of both, then strike while its ram is stuck in the ground.",
+        "name": "Giant Battering Rammer"
+      },
+      "enemy_la1_giant_boar_raider": {
+        "from": "text",
+        "healthCaps": "BOSS",
+        "id": "enemy_la1_giant_boar_raider",
+        "kind": "Giant: Swarmer",
+        "land": "LA1",
+        "lore": "A Boar Raider grown as big as a cart, cleaver and shield to match. Once each round it gives a war cry in a ring round itself and calls up to six more. Be outside the ring when it braces.",
+        "name": "Giant Boar Raider"
+      },
+      "enemy_la1_giant_gargoyle_hound": {
+        "from": "text",
+        "healthCaps": "BOSS",
+        "id": "enemy_la1_giant_gargoyle_hound",
+        "kind": "Giant: Pack Flanker",
+        "land": "LA1",
+        "lore": "The oldest gutter cur of the Keep, its stone gone green and its chain still on. It pounces three times along marked lanes. Turn hard after each one, because a straight line away loses.",
+        "name": "Giant Gargoyle Hound"
+      },
+      "enemy_la1_houndmaster": {
+        "from": "rosters",
+        "id": "enemy_la1_houndmaster",
+        "kind": "Named elite",
+        "land": "LA1",
+        "lore": "He wears the hide of the last beast that bit back and carries spare collars for everything still breathing. Kill the Houndmaster early or spend the rest of the battle dodging stone jaws from every blind angle.",
+        "name": "Houndmaster"
+      },
+      "enemy_la1_ironclad_captain": {
+        "from": "rosters",
+        "id": "enemy_la1_ironclad_captain",
+        "kind": "Named elite",
+        "land": "LA1",
+        "lore": "Once sergeant-at-arms to Castellan Vane, he still drills brigands and boars alike with the flat of his notched falchion. Even dying in the mud, his troops stand taller while that battered kite shield stays upright.",
+        "name": "Ironclad Captain"
+      },
+      "enemy_la1_ogre_knight": {
+        "from": "rosters",
+        "id": "enemy_la1_ogre_knight",
+        "kind": "Regular: Heavy Shieldbearer",
+        "land": "LA1",
+        "lore": "Some brigand lord once bolted stolen siege plate onto an ogre and lived just long enough to regret teaching it how to hold a shield. Strike its timber front and your blade rings uselessly; ride behind its heels and the bulk turns slow.",
+        "name": "Ogre-Knight"
+      },
+      "enemy_la1_powder_badger": {
+        "from": "text",
+        "healthCaps": "BOSS",
+        "id": "enemy_la1_powder_badger",
+        "kind": "Boss: Bombardier",
+        "land": "LA1",
+        "lore": "A badger in a leather cap with three kegs on its back and a lit match. It aims by your hoofbeats, so stand still outside the rings, though its helpers still come for you.",
+        "name": "Powder-Badger"
+      },
+      "enemy_la1_rookery_gargoyle": {
+        "from": "rosters",
+        "id": "enemy_la1_rookery_gargoyle",
+        "kind": "Regular: Flier",
+        "land": "LA1",
+        "lore": "Perched motionless along every ruined parapet until the scent of warm horseflesh drifts upward. Walls that hold back an entire pack of raiders are nothing more than stepping stones to the keep's rookery.",
+        "name": "Rookery Gargoyle"
+      },
+      "enemy_la1_siege_breaker_ogre": {
+        "from": "text",
+        "healthCaps": "BOSS",
+        "id": "enemy_la1_siege_breaker_ogre",
+        "kind": "Boss: Breaker",
+        "land": "LA1",
+        "lore": "An ogre in a horned helm who swings a log club bound in iron bands. He cannot sidestep, so after each charge or smash, ride close round his shoulder.",
+        "name": "Siege-Breaker Ogre"
+      },
+      "enemy_la1_siege_sapper": {
+        "from": "rosters",
+        "id": "enemy_la1_siege_sapper",
+        "kind": "Regular: Sapper",
+        "land": "LA1",
+        "lore": "Tunnel-bred badger-folk who sold their black-powder craft to whoever held the keep's cellar keys. A sharp rider lets a Sapper jog deep into his own friends before dropping him, turning one bad idea into twenty.",
+        "name": "Siege Sapper"
+      },
+      "enemy_la1_skull_banner_warchief": {
+        "from": "text",
+        "healthCaps": "BOSS",
+        "id": "enemy_la1_skull_banner_warchief",
+        "kind": "Boss: Warlord",
+        "land": "LA1",
+        "lore": "A boar-man chief who carries an ox-skull standard. Guards near the standard take less harm, so break the pole first.",
+        "name": "Skull-Banner Warchief"
+      },
+      "enemy_la1_warhorn_herald": {
+        "from": "rosters",
+        "id": "enemy_la1_warhorn_herald",
+        "kind": "Regular: War Banner",
+        "land": "LA1",
+        "lore": "Every rout begins when a herald loses his breath, so the keep's banners are lashed straight to their bearers' backs. Cut the horn-blower down first and the howling raiders around him suddenly remember why they feared cavalry.",
+        "name": "Warhorn Herald"
+      },
+      "enemy_la2_alpha_dire_wolf": {
+        "from": "rosters",
+        "id": "enemy_la2_alpha_dire_wolf",
+        "kind": "Named elite",
+        "land": "LA2",
+        "lore": "The iron chain still dangling from its foreleg belonged to a royal hunt kennel that tried to cage the king of Blackwood's pack. It hunts in three brutal dashes, daring any knight to guess which way it turns next.",
+        "name": "Alpha Dire Wolf"
+      },
+      "enemy_la2_barkskin_treant": {
+        "from": "rosters",
+        "id": "enemy_la2_barkskin_treant",
+        "kind": "Regular: Heavy Shieldbearer",
+        "land": "LA2",
+        "lore": "Centuries of woodcutters' axes chipped against these walking oaks until the forest decided to swing back. Ride wide of the bark slab, because hacking at it head-on dulls steel faster than it splinters timber.",
+        "name": "Barkskin Treant"
+      },
+      "enemy_la2_bramble_pod": {
+        "from": "rosters",
+        "id": "enemy_la2_bramble_pod",
+        "kind": "Regular: Splitter",
+        "land": "LA2",
+        "lore": "Each swollen husk rattles like a basket of angry wasps long before it breaks open. Never bring your horse to a dead stop while cracking one, or three snapping Briarlings will greet your stirrups.",
+        "name": "Bramble Pod"
+      },
+      "enemy_la2_briar_huntmistress": {
+        "from": "text",
+        "healthCaps": "BOSS",
+        "id": "enemy_la2_briar_huntmistress",
+        "kind": "Boss: Marksman",
+        "land": "LA2",
+        "lore": "A huntress with grey bark for skin and a bow that is still alive. Two missed darts grow a vine; draw her next shot across it from the far side.",
+        "name": "Briar Huntmistress"
+      },
+      "enemy_la2_briar_thrall": {
+        "from": "rosters",
+        "id": "enemy_la2_briar_thrall",
+        "kind": "Regular: Swarmer",
+        "land": "LA2",
+        "lore": "Wanderers who slept beneath the Weald's elder oaks woke to find the roots had already taken up residence behind their ribs. They march with the slow stubbornness of weeds pushing through flagstones.",
+        "name": "Briar Thrall"
+      },
+      "enemy_la2_coven_hexer": {
+        "from": "rosters",
+        "id": "enemy_la2_coven_hexer",
+        "kind": "Regular: Summoner",
+        "land": "LA2",
+        "lore": "Exiled hedge-witches who traded bread and hearthfire for a pact with the roots beneath the Weald. Leave a Hexer undisturbed at the edge of the clearing and the woods themselves will bury you.",
+        "name": "Coven Hexer"
+      },
+      "enemy_la2_dire_wolf": {
+        "from": "rosters",
+        "id": "enemy_la2_dire_wolf",
+        "kind": "Regular: Pack Flanker",
+        "land": "LA2",
+        "lore": "Bigger than a warhound and twice as patient, Blackwood wolves never chase a horse's tail when they can cut across its nose. A single howl from the treeline usually means four more are already trotting beside your stirrups.",
+        "name": "Dire Wolf"
+      },
+      "enemy_la2_elder_briar_witch": {
+        "from": "rosters",
+        "id": "enemy_la2_elder_briar_witch",
+        "kind": "Named elite",
+        "land": "LA2",
+        "lore": "Oldest of the Weald's coven, she stopped walking decades ago and lets a writhing hem of briars carry her through the dark. Break her twin wands quickly, or her crimson hexes will herd you straight into the roots.",
+        "name": "Elder Briar Witch"
+      },
+      "enemy_la2_giant_barkskin_treant": {
+        "from": "text",
+        "healthCaps": "BOSS",
+        "id": "enemy_la2_giant_barkskin_treant",
+        "kind": "Giant: Heavy Shieldbearer",
+        "land": "LA2",
+        "lore": "A walking oak taller than the others, with a bark slab like a door. Its slam strikes a wide ring with a gap at its back. Ride round behind it before the shield comes down.",
+        "name": "Giant Barkskin Treant"
+      },
+      "enemy_la2_giant_briar_thrall": {
+        "from": "text",
+        "healthCaps": "BOSS",
+        "id": "enemy_la2_giant_briar_thrall",
+        "kind": "Giant: Swarmer",
+        "land": "LA2",
+        "lore": "A Briar Thrall so old the roots in its ribs have grown into a thicket. Once each round it gives a war cry in a ring round itself and calls up to six more. Be outside the ring when it braces.",
+        "name": "Giant Briar Thrall"
+      },
+      "enemy_la2_giant_dire_wolf": {
+        "from": "text",
+        "healthCaps": "BOSS",
+        "id": "enemy_la2_giant_dire_wolf",
+        "kind": "Giant: Pack Flanker",
+        "land": "LA2",
+        "lore": "The oldest wolf of the Blackwood, grey at the muzzle and as big as a horse. It pounces three times along marked lanes. Turn hard after each one, because a straight line away loses.",
+        "name": "Giant Dire Wolf"
+      },
+      "enemy_la2_hollow_sentinel": {
+        "from": "text",
+        "healthCaps": "BOSS",
+        "id": "enemy_la2_hollow_sentinel",
+        "kind": "Boss: Breaker",
+        "land": "LA2",
+        "lore": "A hollow tree giant split down the middle, with embers glowing in its chest. Cross the root seam and back, and the roots pull its chest open.",
+        "name": "Hollow Sentinel"
+      },
+      "enemy_la2_hollowmoon_owl": {
+        "from": "text",
+        "healthCaps": "BOSS",
+        "id": "enemy_la2_hollowmoon_owl",
+        "kind": "Boss: Skylord",
+        "land": "LA2",
+        "lore": "A barred owl as big as a hut that roosts on dead branches. From its second perch it sheds quills; come in through the clear flank and strike the bare wing.",
+        "name": "Hollowmoon Owl"
+      },
+      "enemy_la2_night_owlkin": {
+        "from": "rosters",
+        "id": "enemy_la2_night_owlkin",
+        "kind": "Regular: Flier",
+        "land": "LA2",
+        "lore": "You never hear the wingbeat of a Blackwood owl until its talons click against your pauldron. The leather straps around its breast are the last remnant of falconers who thought they could tame the Weald.",
+        "name": "Night Owlkin"
+      },
+      "enemy_la2_relic_stag": {
+        "from": "rosters",
+        "id": "enemy_la2_relic_stag",
+        "kind": "Regular: Plunderer",
+        "land": "LA2",
+        "lore": "Pilgrims who vanish in Blackwood Weald leave their coffers behind, and the forest binds the spoils onto its swiftest fawn stags as bait. Run one down before it clears the bramble line and you earn a lord's ransom without paying the woods its toll.",
+        "name": "Relic Stag"
+      },
+      "enemy_la2_reliquary_hart": {
+        "from": "text",
+        "healthCaps": "BOSS",
+        "id": "enemy_la2_reliquary_hart",
+        "kind": "Boss: Runner",
+        "land": "LA2",
+        "lore": "A tawny fawn stag with a gold chest caught in its antlers. Ride level with it on the inside and strike the hinge from the side.",
+        "name": "Reliquary Hart"
+      },
+      "enemy_la2_root_creeper": {
+        "from": "rosters",
+        "id": "enemy_la2_root_creeper",
+        "kind": "Regular: Burrower",
+        "land": "LA2",
+        "lore": "Farmers near the forest edge swear the earth itself has teeth, and one look at a Root Creeper proves them right. Keep your mount moving whenever the moss begins to heave, because waiting invites a jawful of splinters.",
+        "name": "Root Creeper"
+      },
+      "enemy_la2_rotcap_sporemother": {
+        "from": "text",
+        "healthCaps": "BOSS",
+        "id": "enemy_la2_rotcap_sporemother",
+        "kind": "Boss: Bombardier",
+        "land": "LA2",
+        "lore": "A crone with shelf fungus for a hat and a spore sack on her back. Steer her rolling ball through her own cloud, and the backdraft bursts the sack.",
+        "name": "Rotcap Sporemother"
+      },
+      "enemy_la2_spore_puff": {
+        "from": "rosters",
+        "id": "enemy_la2_spore_puff",
+        "kind": "Regular: Sapper",
+        "land": "LA2",
+        "lore": "Hunters call them widow's caps because one careless boot heel turns a quiet footpath into a coughing fit you never finish. Smart riders clip them from horseback while a pack of Briar Thralls crowds their flanks.",
+        "name": "Spore Puff"
+      },
+      "enemy_la2_the_horned_warden": {
+        "from": "lords",
+        "healthCaps": "LORD",
+        "id": "enemy_la2_the_horned_warden",
+        "kind": "Lord",
+        "land": "LA2",
+        "lore": "A stag-skull keeper who wears what the forest grows over the fallen. He chooses where the hunt will happen, then waits for his wolves to make the rider turn.",
+        "name": "The Horned Warden"
+      },
+      "enemy_la2_thorn_archer": {
+        "from": "rosters",
+        "id": "enemy_la2_thorn_archer",
+        "kind": "Regular: Skirmisher",
+        "land": "LA2",
+        "lore": "They grow their own bowstrings from sinew-vine and pluck fresh arrows from their own shoulders whenever a quiver runs dry. Stand still beneath the canopy and you will hear the twang a heartbeat too late.",
+        "name": "Thorn Archer"
+      },
+      "enemy_la2_wolfmother_thane": {
+        "from": "text",
+        "healthCaps": "BOSS",
+        "id": "enemy_la2_wolfmother_thane",
+        "kind": "Boss: Warlord",
+        "land": "LA2",
+        "lore": "A wolf chieftain with a spear for a standard. Leave the first wolf's lane, then strike her raised hand before the next wolf is marked.",
+        "name": "Wolfmother Thane"
+      },
+      "enemy_la3_bile_belly_troll": {
+        "from": "rosters",
+        "id": "enemy_la3_bile_belly_troll",
+        "kind": "Named elite",
+        "land": "LA3",
+        "lore": "Too stubborn to die from drinking bog poison, this brute simply grew a thicker belt and started spitting it back. Never ride straight behind its heels, because its footprints hiss long after it passes.",
+        "name": "Bile-Belly Troll"
+      },
+      "enemy_la3_bloat_corpse": {
+        "from": "rosters",
+        "id": "enemy_la3_bloat_corpse",
+        "kind": "Regular: Sapper",
+        "land": "LA3",
+        "lore": "Swamp gas turns a drowned dockhand into a walking powder keg with far worse manners. Lance one while it waddles through a cluster of Bog Drowned and let the mire clean up its own mess.",
+        "name": "Bloat Corpse"
+      },
+      "enemy_la3_bloodfen_mosquito_queen": {
+        "from": "text",
+        "healthCaps": "BOSS",
+        "id": "enemy_la3_bloodfen_mosquito_queen",
+        "kind": "Boss: Skylord",
+        "land": "LA3",
+        "lore": "A mosquito as long as a horse that rules the Bloodfen. When she aims her needle, ride out past the dashed rim.",
+        "name": "Bloodfen Mosquito Queen"
+      },
+      "enemy_la3_bog_drowned": {
+        "from": "rosters",
+        "id": "enemy_la3_bog_drowned",
+        "kind": "Regular: Swarmer",
+        "land": "LA3",
+        "lore": "Pole-men who missed the rotten boardwalk by a single step and stayed down long enough to forget why they tried to swim. Their rusted boat-hooks still reach out for any warm boot passing the reeds.",
+        "name": "Bog Drowned"
+      },
+      "enemy_la3_coven_mire_witch": {
+        "from": "rosters",
+        "id": "enemy_la3_coven_mire_witch",
+        "kind": "Named elite",
+        "land": "LA3",
+        "lore": "Her salvaged ship's bell tolls for every sailor who never made harbour, and the mire answers with fresh hands. Silence the bell-ringer before her drowned chorus turns the bog into a wall of iron hooks.",
+        "name": "Coven Mire-Witch"
+      },
+      "enemy_la3_drowned_bell_captain": {
+        "from": "text",
+        "healthCaps": "BOSS",
+        "id": "enemy_la3_drowned_bell_captain",
+        "kind": "Boss: Warlord",
+        "land": "LA3",
+        "lore": "A drowned captain with a lantern boathook who tolls the shore bells. Strike the clapper of a bell on the quiet bank to stop the next toll.",
+        "name": "Drowned Bell-Captain"
+      },
+      "enemy_la3_drowned_colossus": {
+        "from": "text",
+        "healthCaps": "BOSS",
+        "id": "enemy_la3_drowned_colossus",
+        "kind": "Boss: Breaker",
+        "land": "LA3",
+        "lore": "A stone knight hung with weed, with a bell for an arm. Its sinkhole has a dashed outline; dodge toward the bell side and ride round the marked lip.",
+        "name": "Drowned Colossus"
+      },
+      "enemy_la3_fen_hydra_spawn": {
+        "from": "text",
+        "healthCaps": "BOSS",
+        "id": "enemy_la3_fen_hydra_spawn",
+        "kind": "Boss: Marksman",
+        "land": "LA3",
+        "lore": "A six-headed coil that lives in the deep pools. One spit ends in a marked pool; lead its retreat through it and the heads choke.",
+        "name": "Fen Hydra-Spawn"
+      },
+      "enemy_la3_giant_bog_drowned": {
+        "from": "text",
+        "healthCaps": "BOSS",
+        "id": "enemy_la3_giant_bog_drowned",
+        "kind": "Giant: Swarmer",
+        "land": "LA3",
+        "lore": "A Bog Drowned grown huge on the water it swallowed, its boat-hook as long as a mast. Once each round it gives a war cry in a ring round itself and calls up to six more. Be outside the ring when it braces.",
+        "name": "Giant Bog Drowned"
+      },
+      "enemy_la3_giant_marsh_leech": {
+        "from": "text",
+        "healthCaps": "BOSS",
+        "id": "enemy_la3_giant_marsh_leech",
+        "kind": "Giant: Pack Flanker",
+        "land": "LA3",
+        "lore": "A leech as long as a punt that has fed on the Mire for years. It pounces three times along marked lanes. Turn hard after each one, because a straight line away loses.",
+        "name": "Giant Marsh Leech"
+      },
+      "enemy_la3_giant_mire_troll": {
+        "from": "text",
+        "healthCaps": "BOSS",
+        "id": "enemy_la3_giant_mire_troll",
+        "kind": "Giant: Heavy Shieldbearer",
+        "land": "LA3",
+        "lore": "A troll that has lashed a whole stretch of causeway to its arm. Its slam strikes a wide ring with a gap at its back. Ride round behind it before the shield comes down.",
+        "name": "Giant Mire Troll"
+      },
+      "enemy_la3_leech_broodmother": {
+        "from": "rosters",
+        "id": "enemy_la3_leech_broodmother",
+        "kind": "Regular: Splitter",
+        "land": "LA3",
+        "lore": "A single Broodmother weighs more than a cart horse and carries an entire ditch's worth of hungry young tucked into its folds. Strike it on the move so the hatchlings wake up staring at your horse's dust.",
+        "name": "Leech Broodmother"
+      },
+      "enemy_la3_marsh_gas_ferryman": {
+        "from": "text",
+        "healthCaps": "BOSS",
+        "id": "enemy_la3_marsh_gas_ferryman",
+        "kind": "Boss: Bombardier",
+        "land": "LA3",
+        "lore": "A ferryman with a punt pole and jars of marsh gas. Burst one of the linked pockets; the trench sets off the pair and the jars blow open.",
+        "name": "Marsh-Gas Ferryman"
+      },
+      "enemy_la3_marsh_leech": {
+        "from": "rosters",
+        "id": "enemy_la3_marsh_leech",
+        "kind": "Regular: Pack Flanker",
+        "land": "LA3",
+        "lore": "Fen-dwellers smear tallow on their boots to keep the little leeches off, though nothing short of a heavy lance discourages one the size of a hog. They cut wide through the shallows to strike a horse's soft belly.",
+        "name": "Marsh Leech"
+      },
+      "enemy_la3_mire_troll": {
+        "from": "rosters",
+        "id": "enemy_la3_mire_troll",
+        "kind": "Regular: Heavy Shieldbearer",
+        "land": "LA3",
+        "lore": "Whenever a section of the Mire's old causeway vanishes overnight, you can be sure a Mire Troll has lashed it to his forearm. Circle his blind flank and let his own soggy lumber weigh him down.",
+        "name": "Mire Troll"
+      },
+      "enemy_la3_mud_lurker": {
+        "from": "rosters",
+        "id": "enemy_la3_mud_lurker",
+        "kind": "Regular: Burrower",
+        "land": "LA3",
+        "lore": "Half-catfish, half-nightmare, and entirely patient enough to wait three days beneath a puddle for a passing hoof. When the mud splits along a crimson fissure, cut sideways across the narrow seam before the whiskers break the surface.",
+        "name": "Mud Lurker"
+      },
+      "enemy_la3_plague_mosquito": {
+        "from": "rosters",
+        "id": "enemy_la3_plague_mosquito",
+        "kind": "Regular: Flier",
+        "land": "LA3",
+        "lore": "Whatever fever lives in the Blighted Mire grows wings the length of a dagger and hunts anything with a pulse. Neither mud nor broken bridges slow them down, so swing high when the buzzing thickens.",
+        "name": "Plague Mosquito"
+      },
+      "enemy_la3_sunken_peddler": {
+        "from": "rosters",
+        "id": "enemy_la3_sunken_peddler",
+        "kind": "Regular: Plunderer",
+        "land": "LA3",
+        "lore": "Nobody knows who buys rugs and brassware in a sunken bog, yet the Peddlers still trudge through waist-deep mire hauling half a market stall on their spines. Cut their pack straps before they vanish into the mist and claim every coin they hoarded.",
+        "name": "Sunken Peddler"
+      },
+      "enemy_la3_swamp_hag": {
+        "from": "rosters",
+        "id": "enemy_la3_swamp_hag",
+        "kind": "Regular: War Banner",
+        "land": "LA3",
+        "lore": "Travellers mistake her swinging lantern for a ferryman's beacon right up until the Bog Drowned close the path behind them. Snuff the lamp first and the swamp's dead lose their nerve.",
+        "name": "Swamp Hag"
+      },
+      "enemy_la3_the_drowned_baron": {
+        "from": "lords",
+        "healthCaps": "LORD",
+        "id": "enemy_la3_the_drowned_baron",
+        "kind": "Lord",
+        "land": "LA3",
+        "lore": "A drowned noble still hauling the iron that held his crossing. The bog does his fencing for him, but the rusted anchor keeps him pinned when he swings too far.",
+        "name": "The Drowned Baron"
+      },
+      "enemy_la3_toadback_smuggler": {
+        "from": "text",
+        "healthCaps": "BOSS",
+        "id": "enemy_la3_toadback_smuggler",
+        "kind": "Boss: Runner",
+        "land": "LA3",
+        "lore": "A smuggler riding a huge toad with a strongbox on its back. Cross its lane and wait inside; catch the toad when the end ring stops hurting.",
+        "name": "Toadback Smuggler"
+      },
+      "enemy_la3_venom_toad": {
+        "from": "rosters",
+        "id": "enemy_la3_venom_toad",
+        "kind": "Regular: Skirmisher",
+        "land": "LA3",
+        "lore": "No bird in the Mire dares peck a Venom Toad twice, and even the trolls step around their puddles. Watch the pale throat swell, sidestep the glob, and never ride through the hiss it leaves behind.",
+        "name": "Venom Toad"
+      },
+      "enemy_la4_cinder_dung_roller": {
+        "from": "text",
+        "healthCaps": "BOSS",
+        "id": "enemy_la4_cinder_dung_roller",
+        "kind": "Boss: Bombardier",
+        "land": "LA4",
+        "lore": "A beetle that rolls a ball of hot cinders across the sand. Herd a Sand Skitterer close, and the beetle's own blast sets it off under its belly.",
+        "name": "Cinder Dung-Roller"
+      },
+      "enemy_la4_cinder_scarab": {
+        "from": "rosters",
+        "id": "enemy_la4_cinder_scarab",
+        "kind": "Regular: Sapper",
+        "land": "LA4",
+        "lore": "Bred inside sunken braziers beneath the sun temples, these beetles swallow coal dust until their shells crack open from the heat. One arrow into a pack of Cinder Scarabs saves an entire lance charge.",
+        "name": "Cinder Scarab"
+      },
+      "enemy_la4_desert_roc_chick": {
+        "from": "rosters",
+        "id": "enemy_la4_desert_roc_chick",
+        "kind": "Regular: Flier",
+        "land": "LA4",
+        "lore": "Even barely fledged from the cliff eyries, a Roc-Chick stands taller than a mastiff and treats armoured riders like oversized desert tortoises. Be grateful their mothers nest too high to notice a single horseman.",
+        "name": "Desert Roc-Chick"
+      },
+      "enemy_la4_dune_scorpion": {
+        "from": "rosters",
+        "id": "enemy_la4_dune_scorpion",
+        "kind": "Regular: Telegraphed Charger",
+        "land": "LA4",
+        "lore": "Old desert guides say you can outrun a scorpion only if you step sideways the moment its tail dips below its eyes. Ride straight back and its pincers will catch your stirrups before your horse finds solid footing.",
+        "name": "Dune Scorpion"
+      },
+      "enemy_la4_dune_wyrmling": {
+        "from": "rosters",
+        "id": "enemy_la4_dune_wyrmling",
+        "kind": "Regular: Burrower",
+        "land": "LA4",
+        "lore": "When a ridge of smooth sand begins racing upwind without a breeze, spur hard and never look down. Dune Wyrmlings hunt from underneath because horse hooves sound like dinner bells through warm grit.",
+        "name": "Dune Wyrmling"
+      },
+      "enemy_la4_giant_dune_scorpion": {
+        "from": "text",
+        "healthCaps": "BOSS",
+        "id": "enemy_la4_giant_dune_scorpion",
+        "kind": "Boss: Breaker",
+        "land": "LA4",
+        "lore": "A scorpion so big it carries a watchtower on its back. When the stinger pins the floor, stay out of the ring and ride into a gap between the eight lines near its flank.",
+        "name": "Giant Dune Scorpion"
+      },
+      "enemy_la4_giant_jackal_raider": {
+        "from": "text",
+        "healthCaps": "BOSS",
+        "id": "enemy_la4_giant_jackal_raider",
+        "kind": "Giant: Pack Flanker",
+        "land": "LA4",
+        "lore": "A jackal outrider taller than a camel, still running on bare paws. It pounces three times along marked lanes. Turn hard after each one, because a straight line away loses.",
+        "name": "Giant Jackal Raider"
+      },
+      "enemy_la4_giant_sand_skitterer": {
+        "from": "text",
+        "healthCaps": "BOSS",
+        "id": "enemy_la4_giant_sand_skitterer",
+        "kind": "Giant: Swarmer",
+        "land": "LA4",
+        "lore": "A Sand Skitterer the size of a wagon, its shell scoured white. Once each round it gives a war cry in a ring round itself and calls up to six more. Be outside the ring when it braces.",
+        "name": "Giant Sand Skitterer"
+      },
+      "enemy_la4_giant_sandstone_golem": {
+        "from": "text",
+        "healthCaps": "BOSS",
+        "id": "enemy_la4_giant_sandstone_golem",
+        "kind": "Giant: Heavy Shieldbearer",
+        "land": "LA4",
+        "lore": "A tomb guard carved to hold up a whole roof, its domed shield cracked. Its slam strikes a wide ring with a gap at its back. Ride round behind it before the shield comes down.",
+        "name": "Giant Sandstone Golem"
+      },
+      "enemy_la4_gold_thief_on_a_sand_strider": {
+        "from": "text",
+        "healthCaps": "BOSS",
+        "id": "enemy_la4_gold_thief_on_a_sand_strider",
+        "kind": "Boss: Runner",
+        "land": "LA4",
+        "lore": "A thief riding a racing lizard with stolen gold. When it stops to dig, ride onto its tail and it cannot burrow.",
+        "name": "Gold-Thief on a Sand Strider"
+      },
+      "enemy_la4_great_roc": {
+        "from": "text",
+        "healthCaps": "BOSS",
+        "id": "enemy_la4_great_roc",
+        "kind": "Boss: Skylord",
+        "land": "LA4",
+        "lore": "A great bird of the Wastes that carries a column drum in its talons. When it lands to cry and beats its wings to rise, ride straight up into its sand wind to stall it.",
+        "name": "Great Roc"
+      },
+      "enemy_la4_jackal_raider": {
+        "from": "rosters",
+        "id": "enemy_la4_jackal_raider",
+        "kind": "Regular: Pack Flanker",
+        "land": "LA4",
+        "lore": "Desert outriders who run faster on bare paws than most levies march in boots. They never block a road; they race alongside your stirrups waiting for your horse to stumble in soft sand.",
+        "name": "Jackal Raider"
+      },
+      "enemy_la4_jackal_sun_archer": {
+        "from": "text",
+        "healthCaps": "BOSS",
+        "id": "enemy_la4_jackal_sun_archer",
+        "kind": "Boss: Marksman",
+        "land": "LA4",
+        "lore": "A jackal archer who carries two mirrors to catch the sun. Watch which mirror is lit, then ride round its dark back to his shaded side.",
+        "name": "Jackal Sun-Archer"
+      },
+      "enemy_la4_mirage_priest": {
+        "from": "rosters",
+        "id": "enemy_la4_mirage_priest",
+        "kind": "Regular: Summoner",
+        "land": "LA4",
+        "lore": "Sun-bleached priests who forgot the names of their gods but never forgot how to call beetles out of an empty dune. Ride past the beetles and break the crystal staff, or the desert will never stop emptying its pockets.",
+        "name": "Mirage Priest"
+      },
+      "enemy_la4_obsidian_scarab_guard": {
+        "from": "rosters",
+        "id": "enemy_la4_obsidian_scarab_guard",
+        "kind": "Named elite",
+        "land": "LA4",
+        "lore": "Forged from volcanic glass and temple bronze to stand watch outside royal crypts until the desert turns back to sea. Nothing stops its horn-charge head-on, so let it pass and strike the softer bronze joints behind its wing-cases.",
+        "name": "Obsidian Scarab-Guard"
+      },
+      "enemy_la4_pharaoh_of_dust": {
+        "from": "lords",
+        "healthCaps": "LORD",
+        "id": "enemy_la4_pharaoh_of_dust",
+        "kind": "Lord",
+        "land": "LA4",
+        "lore": "A ruler held upright by wind and carried stones, long after his tomb broke open. His hands aim the ruins themselves and his body can slip back into the desert.",
+        "name": "Pharaoh of Dust"
+      },
+      "enemy_la4_sand_khan_of_the_jackals": {
+        "from": "text",
+        "healthCaps": "BOSS",
+        "id": "enemy_la4_sand_khan_of_the_jackals",
+        "kind": "Boss: Warlord",
+        "land": "LA4",
+        "lore": "A jackal lord in a lion skin with a sun-disc standard. Ripples in the sand show his outriders; cut inside the fork and down the nearer one first.",
+        "name": "Sand-Khan of the Jackals"
+      },
+      "enemy_la4_sand_skitterer": {
+        "from": "rosters",
+        "id": "enemy_la4_sand_skitterer",
+        "kind": "Regular: Swarmer",
+        "land": "LA4",
+        "lore": "Caravans hang copper bells under their wagon axles because the vibration keeps Sand Skitterers from climbing into the grain sacks. Alone, a boot crushes one; in a hundred, they strip a pack mule to bleached ribs.",
+        "name": "Sand Skitterer"
+      },
+      "enemy_la4_sand_wraith": {
+        "from": "rosters",
+        "id": "enemy_la4_sand_wraith",
+        "kind": "Regular: Splitter",
+        "land": "LA4",
+        "lore": "Cut a desert wind in two and you only have two winds blowing grit into your visor. Keep riding through the swirl when a Sand Wraith collapses, because its lesser shades strike before the dust settles.",
+        "name": "Sand Wraith"
+      },
+      "enemy_la4_sandstone_golem": {
+        "from": "rosters",
+        "id": "enemy_la4_sandstone_golem",
+        "kind": "Regular: Heavy Shieldbearer",
+        "land": "LA4",
+        "lore": "Masons carved them to hold up tomb roofs, and even after the roofs fell in they never got orders to sit down. Ride around the domed shield and strike the mortar joints at its back.",
+        "name": "Sandstone Golem"
+      },
+      "enemy_la4_sun_cult_archer": {
+        "from": "rosters",
+        "id": "enemy_la4_sun_cult_archer",
+        "kind": "Regular: Skirmisher",
+        "land": "LA4",
+        "lore": "They stare straight into the desert noon until their eyes burn clear of pity, then spend the rest of their lives loosing gilded arrows at anyone casting a shadow. Break their stance early before three lines cross your saddle at once.",
+        "name": "Sun-Cult Archer"
+      },
+      "enemy_la4_sun_priestess": {
+        "from": "rosters",
+        "id": "enemy_la4_sun_priestess",
+        "kind": "Named elite",
+        "land": "LA4",
+        "lore": "High cantor of the scorched shrines, she turns stray raiders into fanatics simply by lifting her gilded sunburst against the sky. Ride straight through the sand to topple her banner before her splitting solar orb pins you down.",
+        "name": "Sun-Priestess"
+      },
+      "enemy_la5_avalanche_ettin": {
+        "from": "text",
+        "healthCaps": "BOSS",
+        "id": "enemy_la5_avalanche_ettin",
+        "kind": "Boss: Breaker",
+        "land": "LA5",
+        "lore": "A two-headed giant who swings a pine trunk. Hold its blind side and the heads fight over the club.",
+        "name": "Avalanche Ettin"
+      },
+      "enemy_la5_blizzard_caller": {
+        "from": "rosters",
+        "id": "enemy_la5_blizzard_caller",
+        "kind": "Named elite",
+        "land": "LA5",
+        "lore": "Mountaineers tell stories of a pale woman who walks barefoot in whiteouts and calls frozen dead out of snowbanks with a whisper. Ride through the gaps in her crimson crystal fan and cut the storm off at its throat.",
+        "name": "Blizzard Caller"
+      },
+      "enemy_la5_crag_wyvern": {
+        "from": "rosters",
+        "id": "enemy_la5_crag_wyvern",
+        "kind": "Regular: Flier",
+        "land": "LA5",
+        "lore": "Smaller than true dragons yet meaner by half, Crag Wyverns nest under glacial overhangs where no archer can reach them. Watch the snow for a gliding wing shadow before their teeth find your shoulder.",
+        "name": "Crag Wyvern"
+      },
+      "enemy_la5_crag_wyvern_matriarch": {
+        "from": "text",
+        "healthCaps": "BOSS",
+        "id": "enemy_la5_crag_wyvern_matriarch",
+        "kind": "Boss: Skylord",
+        "land": "LA5",
+        "lore": "The mother of the crag wyverns, with wings like grey sails. She lands to breathe; ride round the edge of the breath to her folded wings.",
+        "name": "Crag Wyvern Matriarch"
+      },
+      "enemy_la5_draugr_sled_robber": {
+        "from": "text",
+        "healthCaps": "BOSS",
+        "id": "enemy_la5_draugr_sled_robber",
+        "kind": "Boss: Runner",
+        "land": "LA5",
+        "lore": "A draugr on a stolen sled pulled by two Snow Stalkers. At half health he cuts them loose and the sled slows to a walk.",
+        "name": "Draugr Sled-Robber"
+      },
+      "enemy_la5_frost_draugr": {
+        "from": "rosters",
+        "id": "enemy_la5_frost_draugr",
+        "kind": "Regular: Swarmer",
+        "land": "LA5",
+        "lore": "Soldiers who marched over Frostpeak Pass without winter rations still keep their watch, their fingers frozen permanently round their hilts. Their blades are notched and rusted, yet they never tire and never feel the cold.",
+        "name": "Frost Draugr"
+      },
+      "enemy_la5_frost_giant_jarl": {
+        "from": "rosters",
+        "id": "enemy_la5_frost_giant_jarl",
+        "kind": "Named elite",
+        "land": "LA5",
+        "lore": "He ruled three valleys before the endless winter swallowed them, and he still settles every dispute with both hands on the same giant axe. Ride wide the instant the blade rises past his crown, because the snow itself breaks when it lands.",
+        "name": "Frost Giant Jarl"
+      },
+      "enemy_la5_frost_revenant": {
+        "from": "rosters",
+        "id": "enemy_la5_frost_revenant",
+        "kind": "Regular: Splitter",
+        "land": "LA5",
+        "lore": "Old oaths sworn in the pass freeze harder than river ice, keeping these crowned dead walking long after their clans vanished. Stay at a canter when the greatsword shatters, because its splintered halves move twice as fast.",
+        "name": "Frost Revenant"
+      },
+      "enemy_la5_frostbow_draugr": {
+        "from": "text",
+        "healthCaps": "BOSS",
+        "id": "enemy_la5_frostbow_draugr",
+        "kind": "Boss: Marksman",
+        "land": "LA5",
+        "lore": "A draugr archer with a bow of horn and ice. Lead him to an ice wall and sidestep his shot, so the arrow strikes the ice beside him and its shard hits his bow arm.",
+        "name": "Frostbow Draugr"
+      },
+      "enemy_la5_giant_frost_draugr": {
+        "from": "text",
+        "healthCaps": "BOSS",
+        "id": "enemy_la5_giant_frost_draugr",
+        "kind": "Giant: Swarmer",
+        "land": "LA5",
+        "lore": "A frozen soldier taller than the pass gate, still keeping watch. Once each round it gives a war cry in a ring round itself and calls up to six more. Be outside the ring when it braces.",
+        "name": "Giant Frost Draugr"
+      },
+      "enemy_la5_giant_glacial_ram": {
+        "from": "text",
+        "healthCaps": "BOSS",
+        "id": "enemy_la5_giant_glacial_ram",
+        "kind": "Giant: Telegraphed Charger",
+        "land": "LA5",
+        "lore": "A ram buck big enough to knock down a whole byre. Its long charge ends in a ring at the end of the lane. Step out of both, then strike while its horns are stuck in the ground.",
+        "name": "Giant Glacial Ram"
+      },
+      "enemy_la5_giant_snow_stalker": {
+        "from": "text",
+        "healthCaps": "BOSS",
+        "id": "enemy_la5_giant_snow_stalker",
+        "kind": "Giant: Pack Flanker",
+        "land": "LA5",
+        "lore": "The grey leader of the Snow Stalkers, as big as a bear. It pounces three times along marked lanes. Turn hard after each one, because a straight line away loses.",
+        "name": "Giant Snow Stalker"
+      },
+      "enemy_la5_glacial_ram": {
+        "from": "rosters",
+        "id": "enemy_la5_glacial_ram",
+        "kind": "Regular: Telegraphed Charger",
+        "land": "LA5",
+        "lore": "Mountain shepherds stopped trying to pen Glacial Rams after a single buck knocked down three stone byres in one morning. Step wide the moment its hoof scuffs the crust, and it will carry itself straight past your stirrups.",
+        "name": "Glacial Ram"
+      },
+      "enemy_la5_ice_burrower": {
+        "from": "rosters",
+        "id": "enemy_la5_ice_burrower",
+        "kind": "Regular: Burrower",
+        "land": "LA5",
+        "lore": "When frost cracks like pistol shot beneath your horse's shoes, do not wait to see whether it is thin ice or an Ice Burrower. They chew straight through granite shelves and consider plate steel a crunchy crust.",
+        "name": "Ice Burrower"
+      },
+      "enemy_la5_icebound_huskarl": {
+        "from": "rosters",
+        "id": "enemy_la5_icebound_huskarl",
+        "kind": "Regular: Heavy Shieldbearer",
+        "land": "LA5",
+        "lore": "Sworn bodyguards of long-dead jarls who still answer horns blown on the mountain wind. Frontal lances glance off their ice-rimmed timber shields, so wheel round their flanks and strike before they turn.",
+        "name": "Icebound Huskarl"
+      },
+      "enemy_la5_icebound_mortarman": {
+        "from": "text",
+        "healthCaps": "BOSS",
+        "id": "enemy_la5_icebound_mortarman",
+        "kind": "Boss: Bombardier",
+        "land": "LA5",
+        "lore": "A frost dwarf with a mortar on his back. His shells leave ice spikes; circle close so three of them hem in the mortar.",
+        "name": "Icebound Mortarman"
+      },
+      "enemy_la5_mammoth_bull": {
+        "from": "text",
+        "healthCaps": "BOSS",
+        "id": "enemy_la5_mammoth_bull",
+        "kind": "Boss: Warlord",
+        "land": "LA5",
+        "lore": "A mammoth bull with a war platform and two javelin throwers on its back. Read the throwers' lines and strike the flank behind its hind legs.",
+        "name": "Mammoth Bull"
+      },
+      "enemy_la5_rime_javelineer": {
+        "from": "rosters",
+        "id": "enemy_la5_rime_javelineer",
+        "kind": "Regular: Skirmisher",
+        "land": "LA5",
+        "lore": "Slatted iron visors save them from snow-blindness and give them a hunter's cold patience on the ridge. A single step off their sightline turns a killing throw into wasted firewood.",
+        "name": "Rime Javelineer"
+      },
+      "enemy_la5_runecarver": {
+        "from": "rosters",
+        "id": "enemy_la5_runecarver",
+        "kind": "Regular: War Banner",
+        "land": "LA5",
+        "lore": "Every mallet blow against his rune-pillar puts fresh iron into the frozen dead around him. Ride past the front shields and break the carver's stone before the whole ridge wakes up.",
+        "name": "Runecarver"
+      },
+      "enemy_la5_shatter_wisp": {
+        "from": "rosters",
+        "id": "enemy_la5_shatter_wisp",
+        "kind": "Regular: Sapper",
+        "land": "LA5",
+        "lore": "Dwarven mine-wardens once hung iron frost-globes across mountain narrows to stop avalanches, though the pass eventually taught the globes how to hunt instead. Break one while a pack of Draugr clusters under its shadow.",
+        "name": "Shatter Wisp"
+      },
+      "enemy_la5_snow_stalker": {
+        "from": "rosters",
+        "id": "enemy_la5_snow_stalker",
+        "kind": "Regular: Pack Flanker",
+        "land": "LA5",
+        "lore": "Grey as winter scree and twice as silent, Snow Stalkers herd stray horses toward sheer drops before ever drawing blood. Keep your head turning whenever the pass narrows, because they always attack from the uphill side.",
+        "name": "Snow Stalker"
+      },
+      "enemy_la5_the_winter_sovereign": {
+        "from": "lords",
+        "healthCaps": "LORD",
+        "id": "enemy_la5_the_winter_sovereign",
+        "kind": "Lord",
+        "land": "LA5",
+        "lore": "A crowned figure who keeps a pass long after the road vanished in snow. He wins ground by taking it away, then holds the little space left with the staff in his hand.",
+        "name": "The Winter Sovereign"
+      },
+      "enemy_la6_ash_drake": {
+        "from": "rosters",
+        "id": "enemy_la6_ash_drake",
+        "kind": "Regular: Flier",
+        "land": "LA6",
+        "lore": "Hatched in the soot-choked chimneys of the outer keep, Ash Drakes treat molten iron like warm nesting straw. Neither walls nor fire trenches turn them aside, so keep your spear angled high when smoke thickens overhead.",
+        "name": "Ash Drake"
+      },
+      "enemy_la6_ash_thrall": {
+        "from": "rosters",
+        "id": "enemy_la6_ash_thrall",
+        "kind": "Regular: Swarmer",
+        "land": "LA6",
+        "lore": "When the citadel's outer wall burned, its defenders simply kept marching after their flesh turned to cinders. They weigh half as much as living soldiers and twice as many spill out of every breach.",
+        "name": "Ash Thrall"
+      },
+      "enemy_la6_ashen_tithe_rider": {
+        "from": "text",
+        "healthCaps": "BOSS",
+        "id": "enemy_la6_ashen_tithe_rider",
+        "kind": "Boss: Runner",
+        "land": "LA6",
+        "lore": "A tax rider on a Hellhound who drips molten gold. The puddles cool into coins; ride the cooled line and gather three to make him skid.",
+        "name": "Ashen Tithe-Rider"
+      },
+      "enemy_la6_banner_of_ruin": {
+        "from": "rosters",
+        "id": "enemy_la6_banner_of_ruin",
+        "kind": "Regular: War Banner",
+        "land": "LA6",
+        "lore": "Citadel discipline is simple: as long as the brazier-banner burns upright, no soldier is allowed to lie down and die. Snap the pole early and the whole phalanx loses its steel.",
+        "name": "Banner of Ruin"
+      },
+      "enemy_la6_basalt_behemoth": {
+        "from": "text",
+        "healthCaps": "BOSS",
+        "id": "enemy_la6_basalt_behemoth",
+        "kind": "Boss: Breaker",
+        "land": "LA6",
+        "lore": "A beast of black stone with lava running in its seams. A burning crack cools into a grey plate; stand on it before the crush, then step clear.",
+        "name": "Basalt Behemoth"
+      },
+      "enemy_la6_brimstone_warlock": {
+        "from": "rosters",
+        "id": "enemy_la6_brimstone_warlock",
+        "kind": "Named elite",
+        "land": "LA6",
+        "lore": "Once court astrologer to the Ashen Monarch, he burned off everything soft and kept only the crown, the sceptre, and three orbiting stars of malice. Dodge the first two bolts only to meet the third if you turn too soon.",
+        "name": "Brimstone Warlock"
+      },
+      "enemy_la6_cinder_acolyte": {
+        "from": "rosters",
+        "id": "enemy_la6_cinder_acolyte",
+        "kind": "Regular: Skirmisher",
+        "land": "LA6",
+        "lore": "They weld iron grates over their own faces so they never blink away from the citadel's furnaces. Step off their aim line and break their stance before they volley in chorus.",
+        "name": "Cinder Acolyte"
+      },
+      "enemy_la6_dread_champion": {
+        "from": "rosters",
+        "id": "enemy_la6_dread_champion",
+        "kind": "Named elite",
+        "land": "LA6",
+        "lore": "He threw away his shield the day he realised a second red-hot sword ended arguments twice as fast. Let his twin-blade rush pass clean by your flank, then punish him while the heavy steel swings wide.",
+        "name": "Dread Champion"
+      },
+      "enemy_la6_dread_herald": {
+        "from": "rosters",
+        "id": "enemy_la6_dread_herald",
+        "kind": "Regular: Summoner",
+        "land": "LA6",
+        "lore": "He carries a whole hearthfire behind his neck so his dead can find him through the thickest smoke. Cut down the Dread Herald first, or every foot soldier you bury climbs straight back out of the ash.",
+        "name": "Dread Herald"
+      },
+      "enemy_la6_ember_husk": {
+        "from": "rosters",
+        "id": "enemy_la6_ember_husk",
+        "kind": "Regular: Splitter",
+        "land": "LA6",
+        "lore": "When the citadel ran short of siege shells, its smiths packed fallen soldiers into molten slag and sent them walking toward the gates. Break the crust on the move, because whatever climbs out is already swinging.",
+        "name": "Ember Husk"
+      },
+      "enemy_la6_ember_wyrm": {
+        "from": "text",
+        "healthCaps": "BOSS",
+        "id": "enemy_la6_ember_wyrm",
+        "kind": "Boss: Skylord",
+        "land": "LA6",
+        "lore": "A wyrm with an iron collar that sheds cinders as it flies. Step between the four shard lines and break the slab, and the smoke brings it down.",
+        "name": "Ember Wyrm"
+      },
+      "enemy_la6_giant_ash_thrall": {
+        "from": "text",
+        "healthCaps": "BOSS",
+        "id": "enemy_la6_giant_ash_thrall",
+        "kind": "Giant: Swarmer",
+        "land": "LA6",
+        "lore": "An Ash Thrall built from a whole burned wall, light as cinders for its size. Once each round it gives a war cry in a ring round itself and calls up to six more. Be outside the ring when it braces.",
+        "name": "Giant Ash Thrall"
+      },
+      "enemy_la6_giant_hellhound": {
+        "from": "text",
+        "healthCaps": "BOSS",
+        "id": "enemy_la6_giant_hellhound",
+        "kind": "Giant: Pack Flanker",
+        "land": "LA6",
+        "lore": "A Hellhound as big as a horse that leaves burning prints on stone. It pounces three times along marked lanes. Turn hard after each one, because a straight line away loses.",
+        "name": "Giant Hellhound"
+      },
+      "enemy_la6_giant_iron_juggernaut": {
+        "from": "text",
+        "healthCaps": "BOSS",
+        "id": "enemy_la6_giant_iron_juggernaut",
+        "kind": "Giant: Telegraphed Charger",
+        "land": "LA6",
+        "lore": "A Juggernaut the size of a siege tower, with a forge burning in its helm. Its long charge ends in a ring at the end of the lane. Step out of both, then strike while it is stuck fast at the end.",
+        "name": "Giant Iron Juggernaut"
+      },
+      "enemy_la6_hellhound": {
+        "from": "rosters",
+        "id": "enemy_la6_hellhound",
+        "kind": "Regular: Pack Flanker",
+        "land": "LA6",
+        "lore": "Raised on forge slag and kennel ash, these hounds leave glowing pawprints on cold stone. They flank in silent pairs to force a horse straight into the path of an Iron Juggernaut.",
+        "name": "Hellhound"
+      },
+      "enemy_la6_iron_juggernaut": {
+        "from": "rosters",
+        "id": "enemy_la6_iron_juggernaut",
+        "kind": "Regular: Telegraphed Charger",
+        "land": "LA6",
+        "lore": "Built like a walking siege engine with an entire brazier bolted inside his helmet to keep his blood boiling. Give him a wide berth the moment his gauntlets clash, then strike his back while he fights his own weight to turn.",
+        "name": "Iron Juggernaut"
+      },
+      "enemy_la6_magma_imp": {
+        "from": "rosters",
+        "id": "enemy_la6_magma_imp",
+        "kind": "Regular: Sapper",
+        "land": "LA6",
+        "lore": "Half forge-gremlin, half walking furnace, and completely thrilled whenever its boiler pressure climbs past safe limits. Clip one at lance length while it jogs beside Obsidian Knights and watch the plate buckle.",
+        "name": "Magma Imp"
+      },
+      "enemy_la6_marshal_of_ruin": {
+        "from": "text",
+        "healthCaps": "BOSS",
+        "id": "enemy_la6_marshal_of_ruin",
+        "kind": "Boss: Warlord",
+        "land": "LA6",
+        "lore": "The citadel's marshal, who carries a burning banner. Keep two of his guards alive and lead them away from the banner's glow until it goes out, then turn back and strike him.",
+        "name": "Marshal of Ruin"
+      },
+      "enemy_la6_obsidian_knight": {
+        "from": "rosters",
+        "id": "enemy_la6_obsidian_knight",
+        "kind": "Regular: Heavy Shieldbearer",
+        "land": "LA6",
+        "lore": "Forged inside the citadel's inner kilns and sealed shut while the steel still glowed red. Strike their lava-veined shield head-on and you only wake the heat; ride behind their heavy boots instead.",
+        "name": "Obsidian Knight"
+      },
+      "enemy_la6_ruin_arbalester": {
+        "from": "text",
+        "healthCaps": "BOSS",
+        "id": "enemy_la6_ruin_arbalester",
+        "kind": "Boss: Marksman",
+        "land": "LA6",
+        "lore": "A gaunt siege marksman in charred mail and a furnace-visor helm, with a heavy iron arbalest. Sidestep each narrow bolt and stay inside the heat band, so its shots run down one line and foul the groove.",
+        "name": "Ruin Arbalester"
+      },
+      "enemy_la6_the_ashen_monarch": {
+        "from": "lords",
+        "healthCaps": "LORD",
+        "id": "enemy_la6_the_ashen_monarch",
+        "kind": "Lord",
+        "land": "LA6",
+        "lore": "The citadel's war king is now a furnace with a man still standing inside it. His lance states the beat; the chained censer makes the rider wait for the answer.",
+        "name": "The Ashen Monarch"
+      },
+      "enemy_la6_twin_forge_wardens": {
+        "from": "text",
+        "healthCaps": "BOSS",
+        "id": "enemy_la6_twin_forge_wardens",
+        "kind": "Boss: Bombardier",
+        "land": "LA6",
+        "lore": "Two forge guards who share one life, one with a cannon and one with a hammer. Lead the hammer warden into the cannon's rings and the blast stuns him.",
+        "name": "Twin Forge-Wardens"
+      },
+      "enemy_la7_armillary_countess": {
+        "from": "rosters",
+        "id": "enemy_la7_armillary_countess",
+        "kind": "Named elite",
+        "land": "LA7",
+        "lore": "Her porcelain smile never cracks, whether she is welcoming a lost duke to supper or ringing him with Redcaps beneath the standing stones. Ride cleanly outside her glowing floor ring and ride straight through her split archway to shatter the silver hoop in her hands.",
+        "name": "Armillary Countess"
+      },
+      "enemy_la7_blackthorn_knight": {
+        "from": "rosters",
+        "id": "enemy_la7_blackthorn_knight",
+        "kind": "Regular: Heavy Shieldbearer",
+        "land": "LA7",
+        "lore": "Nobody remembers whether a man once stood inside that thorny bronze shell or if the glade simply grew armour around a standing stone. Wheel past its carved slab, because iron bends faster than elder-stone chips.",
+        "name": "Blackthorn Knight"
+      },
+      "enemy_la7_briar_boggart": {
+        "from": "text",
+        "healthCaps": "BOSS",
+        "id": "enemy_la7_briar_boggart",
+        "kind": "Boss: Breaker",
+        "land": "LA7",
+        "lore": "A boggart with toadstools on its scalp and a spiral stone in its hand. Its Smash leaves the stone as shelter; step out and get behind it before the quake.",
+        "name": "Briar Boggart"
+      },
+      "enemy_la7_cap_blight_toadstool": {
+        "from": "rosters",
+        "id": "enemy_la7_cap_blight_toadstool",
+        "kind": "Regular: Sapper",
+        "land": "LA7",
+        "lore": "The low blue mushrooms beside the lily pool stay rooted where they belong, unlike these tall, swaying clusters of lantern-bells that stalk the twilight moss on knotted roots. Clip their slender stems at lance reach before all three glowing caps burst together beside your stirrups.",
+        "name": "Cap-Blight Toadstool"
+      },
+      "enemy_la7_deaths_head_moth": {
+        "from": "text",
+        "healthCaps": "BOSS",
+        "id": "enemy_la7_deaths_head_moth",
+        "kind": "Boss: Skylord",
+        "land": "LA7",
+        "lore": "A charcoal hawk-moth with a skull on its back. Its dust cloud never hurts you, so wait inside while it rests, though its helpers still come.",
+        "name": "Death's-Head Moth"
+      },
+      "enemy_la7_giant_blackthorn_knight": {
+        "from": "text",
+        "healthCaps": "BOSS",
+        "id": "enemy_la7_giant_blackthorn_knight",
+        "kind": "Giant: Heavy Shieldbearer",
+        "land": "LA7",
+        "lore": "A thorn-bronze shell grown round a whole standing stone. Its slam strikes a wide ring with a gap at its back. Ride round behind it before the shield comes down.",
+        "name": "Giant Blackthorn Knight"
+      },
+      "enemy_la7_giant_gloam_hound": {
+        "from": "text",
+        "healthCaps": "BOSS",
+        "id": "enemy_la7_giant_gloam_hound",
+        "kind": "Giant: Pack Flanker",
+        "land": "LA7",
+        "lore": "A Gloam Hound with a coat as pale as moonlight and a horse's height. It pounces three times along marked lanes. Turn hard after each one, because a straight line away loses.",
+        "name": "Giant Gloam Hound"
+      },
+      "enemy_la7_giant_redcap_cutthroat": {
+        "from": "text",
+        "healthCaps": "BOSS",
+        "id": "enemy_la7_giant_redcap_cutthroat",
+        "kind": "Giant: Swarmer",
+        "land": "LA7",
+        "lore": "A Redcap grown as tall as a birch, its sickle as long as a scythe. Once each round it gives a war cry in a ring round itself and calls up to six more. Be outside the ring when it braces.",
+        "name": "Giant Redcap Cutthroat"
+      },
+      "enemy_la7_gilded_hob": {
+        "from": "rosters",
+        "id": "enemy_la7_gilded_hob",
+        "kind": "Regular: Plunderer",
+        "land": "LA7",
+        "lore": "Hobs collect every lost horseshoe nail, wedding band, and forgotten debt ever dropped in the forest, hauling the lot back to the glade's queen. Catch one before it vaults the birch roots and the whole tithe is yours.",
+        "name": "Gilded Hob"
+      },
+      "enemy_la7_glamour_changeling": {
+        "from": "rosters",
+        "id": "enemy_la7_glamour_changeling",
+        "kind": "Regular: Splitter",
+        "land": "LA7",
+        "lore": "Fae courts never send one spy when a cracked mirror can lend them a twin for free. Watch which figure casts a true shadow on the moss, because only the solid one bleeds when your lance strikes home.",
+        "name": "Glamour Changeling"
+      },
+      "enemy_la7_gloam_hound": {
+        "from": "rosters",
+        "id": "enemy_la7_gloam_hound",
+        "kind": "Regular: Pack Flanker",
+        "land": "LA7",
+        "lore": "Hounds of the moonlit glade bark only after the quarry has stopped breathing. Their pale coats flash like birch bark between the ferns right before their jaws close across a horse's path.",
+        "name": "Gloam Hound"
+      },
+      "enemy_la7_gloom_piper": {
+        "from": "rosters",
+        "id": "enemy_la7_gloom_piper",
+        "kind": "Regular: War Banner",
+        "land": "LA7",
+        "lore": "Those who dance to the glade's pipes do not stop until their boots wear through to the bone. Silence the piper before his reel turns slow Blackthorn Knights into charging timber.",
+        "name": "Gloom Piper"
+      },
+      "enemy_la7_gorget_moth": {
+        "from": "rosters",
+        "id": "enemy_la7_gorget_moth",
+        "kind": "Regular: Flier",
+        "land": "LA7",
+        "lore": "Drawn not to hearth-candles but to the glint of polished gorgets beneath the birch canopy. Its soft wingbeat carries across the lily pool without a ripple until its hooked legs strike your visor.",
+        "name": "Gorget Moth"
+      },
+      "enemy_la7_hob_horse_thief": {
+        "from": "text",
+        "healthCaps": "BOSS",
+        "id": "enemy_la7_hob_horse_thief",
+        "kind": "Boss: Runner",
+        "land": "LA7",
+        "lore": "A hob thief on a water horse, heavy with gold, that makes for the gate. Stay on its tail, and when its shadow stretches out behind, ride onto the shadow's head.",
+        "name": "Hob Horse-Thief"
+      },
+      "enemy_la7_hollow_herald": {
+        "from": "text",
+        "healthCaps": "BOSS",
+        "id": "enemy_la7_hollow_herald",
+        "kind": "Boss: Warlord",
+        "land": "LA7",
+        "lore": "A herald on tall stilts who calls the court to order. When it plants its stilts wide, ride between its legs.",
+        "name": "Hollow Herald"
+      },
+      "enemy_la7_huntsman_of_the_glade": {
+        "from": "rosters",
+        "id": "enemy_la7_huntsman_of_the_glade",
+        "kind": "Named elite",
+        "land": "LA7",
+        "lore": "Master of the moonlit chase, he hunts mounted knights the way barons hunt stags, letting his broken chains rattle just loud enough to spoil your nerve. Pop the pale outline trailing beside his stride before he steps through it and spears you from the flank you left open.",
+        "name": "Huntsman of the Glade"
+      },
+      "enemy_la7_lantern_courtier": {
+        "from": "text",
+        "healthCaps": "BOSS",
+        "id": "enemy_la7_lantern_courtier",
+        "kind": "Boss: Marksman",
+        "land": "LA7",
+        "lore": "A fae courtier in a gown of moth wings and a half-mask. Follow her through the vine arch.",
+        "name": "Lantern Courtier"
+      },
+      "enemy_la7_redcap_cutthroat": {
+        "from": "rosters",
+        "id": "enemy_la7_redcap_cutthroat",
+        "kind": "Regular: Swarmer",
+        "land": "LA7",
+        "lore": "Old border ballads warn never to shelter under a moonlit birch where iron boots scuff the moss. Redcaps dip their caps in whatever spills across the roots, and their curved sickles never rust.",
+        "name": "Redcap Cutthroat"
+      },
+      "enemy_la7_ring_weaver": {
+        "from": "rosters",
+        "id": "enemy_la7_ring_weaver",
+        "kind": "Regular: Summoner",
+        "land": "LA7",
+        "lore": "Every village elder knows you never step inside a fairy circle after dusk, yet these bare-headed weavers spin fresh ones straight from the floating willow hoops orbiting their ribs. Ride wide of the crimson floor ring and cut through the hovering weaver before its hands snap shut.",
+        "name": "Ring-Weaver"
+      },
+      "enemy_la7_spore_duchess": {
+        "from": "text",
+        "healthCaps": "BOSS",
+        "id": "enemy_la7_spore_duchess",
+        "kind": "Boss: Bombardier",
+        "land": "LA7",
+        "lore": "A fae duchess with skirts like the gills of a mushroom. Ride over her buds before they hatch into new foes.",
+        "name": "Spore Duchess"
+      },
+      "enemy_la7_the_gloaming_queen": {
+        "from": "lords",
+        "healthCaps": "LORD",
+        "id": "enemy_la7_the_gloaming_queen",
+        "kind": "Lord",
+        "land": "LA7",
+        "lore": "A fae queen who treats the glade as a court and the rider as a guest who has overstayed. She offers doubly convincing exits, but never a hidden hit.",
+        "name": "The Gloaming Queen"
+      },
+      "enemy_la7_will_o_wisp": {
+        "from": "rosters",
+        "id": "enemy_la7_will_o_wisp",
+        "kind": "Regular: Skirmisher",
+        "land": "LA7",
+        "lore": "Lost riders follow its soft lantern glow hoping for a roadside inn and find only cold iron bars staring back. Never ride straight toward a swaying light in Gloaming Glade; cut sideways as the aim locks.",
+        "name": "Will-o'-Wisp"
+      },
+      "enemy_la8_arbiter_of_rays": {
+        "from": "text",
+        "healthCaps": "BOSS",
+        "id": "enemy_la8_arbiter_of_rays",
+        "kind": "Boss: Marksman",
+        "land": "LA8",
+        "lore": "A judge of the terrace with a halo of eight blades. It shoots only along eight bearings, so stay between two.",
+        "name": "Arbiter of Rays"
+      },
+      "enemy_la8_brazen_eye_wheel": {
+        "from": "rosters",
+        "id": "enemy_la8_brazen_eye_wheel",
+        "kind": "Regular: Pack Flanker",
+        "land": "LA8",
+        "lore": "No axle holds them and no hand pushes them, yet they roll across the marble terrace with the quiet precision of a clockmaker's saw. Cut their angle short before three wheels box your horse against a balustrade.",
+        "name": "Brazen Eye-Wheel"
+      },
+      "enemy_la8_chime_caller": {
+        "from": "rosters",
+        "id": "enemy_la8_chime_caller",
+        "kind": "Named elite",
+        "land": "LA8",
+        "lore": "Its three notched halos hum in cool marble silence while its planted chime-staff rings the terrace into a glowing bell-arc. Ride straight through the open wedge to shatter the golden staff before the chime lands, silencing both blast and choir in one blow.",
+        "name": "Chime Caller"
+      },
+      "enemy_la8_choir_cantor": {
+        "from": "rosters",
+        "id": "enemy_la8_choir_cantor",
+        "kind": "Regular: Skirmisher",
+        "land": "LA8",
+        "lore": "They need no eyes behind their bronze slats because every hoofbeat rings clear across the stone terrace. Sidestep their chime-line early, because their bolts fly truer than any archer's shaft.",
+        "name": "Choir Cantor"
+      },
+      "enemy_la8_dawn_lancer": {
+        "from": "rosters",
+        "id": "enemy_la8_dawn_lancer",
+        "kind": "Regular: Telegraphed Charger",
+        "land": "LA8",
+        "lore": "They joust without horses, crossing twenty paces of polished marble in a single breathless slide of bronze boots. Read the gap between paired crimson lanes and thread cleanly through while their lances stay locked straight.",
+        "name": "Dawn Lancer"
+      },
+      "enemy_la8_gate_prelate": {
+        "from": "rosters",
+        "id": "enemy_la8_gate_prelate",
+        "kind": "Regular: Summoner",
+        "land": "LA8",
+        "lore": "He carries a doorway on his back so reinforcements never need to climb the terrace steps. Snap the gilded key-staff before his silent ranks turn the marble into a chessboard of bronze swords.",
+        "name": "Gate Prelate"
+      },
+      "enemy_la8_giant_brazen_eye_wheel": {
+        "from": "text",
+        "healthCaps": "BOSS",
+        "id": "enemy_la8_giant_brazen_eye_wheel",
+        "kind": "Giant: Pack Flanker",
+        "land": "LA8",
+        "lore": "A Brazen Eye-Wheel as wide as a gate that turns with no axle. It rolls three times along marked lanes. Turn hard after each one, because a straight line away loses.",
+        "name": "Giant Brazen Eye-Wheel"
+      },
+      "enemy_la8_giant_dawn_lancer": {
+        "from": "text",
+        "healthCaps": "BOSS",
+        "id": "enemy_la8_giant_dawn_lancer",
+        "kind": "Giant: Telegraphed Charger",
+        "land": "LA8",
+        "lore": "A Dawn Lancer twice a man's height whose lance is a temple beam. Its long charge ends in a ring at the end of the lane. Step out of both, then strike while its lance is stuck in the ground.",
+        "name": "Giant Dawn Lancer"
+      },
+      "enemy_la8_giant_marble_acolyte": {
+        "from": "text",
+        "healthCaps": "BOSS",
+        "id": "enemy_la8_giant_marble_acolyte",
+        "kind": "Giant: Swarmer",
+        "land": "LA8",
+        "lore": "A witness statue as tall as the colonnade, still marching in step. Once each round it gives a war cry in a ring round itself and calls up to six more. Be outside the ring when it braces.",
+        "name": "Giant Marble Acolyte"
+      },
+      "enemy_la8_gold_seam_titan": {
+        "from": "text",
+        "healthCaps": "BOSS",
+        "id": "enemy_la8_gold_seam_titan",
+        "kind": "Boss: Breaker",
+        "land": "LA8",
+        "lore": "A marble titan mended with gold seams that guards the terrace gate. Get a drum between you and it, then push the drum into it.",
+        "name": "Gold-Seam Titan"
+      },
+      "enemy_la8_hierarch_of_the_host": {
+        "from": "text",
+        "healthCaps": "BOSS",
+        "id": "enemy_la8_hierarch_of_the_host",
+        "kind": "Boss: Warlord",
+        "land": "LA8",
+        "lore": "The high priest of the host, with a sun standard and a square of guards. Ride to the open side of the square right after the chime.",
+        "name": "Hierarch of the Host"
+      },
+      "enemy_la8_judicator_of_the_gate": {
+        "from": "rosters",
+        "id": "enemy_la8_judicator_of_the_gate",
+        "kind": "Named elite",
+        "land": "LA8",
+        "lore": "First guardian of the high gate and last to yield an inch of marble. Let his cardinal shield-march spend itself on empty stone, then step onto the diagonal before the halberd splits the marble.",
+        "name": "Judicator of the Gate"
+      },
+      "enemy_la8_marble_acolyte": {
+        "from": "rosters",
+        "id": "enemy_la8_marble_acolyte",
+        "kind": "Regular: Swarmer",
+        "land": "LA8",
+        "lore": "Carved as silent witness statues along the high colonnade, they stepped down from their plinths the hour the terrace gates closed. They march with the terrible neatness of soldiers who never learned how to panic.",
+        "name": "Marble Acolyte"
+      },
+      "enemy_la8_marble_praetor": {
+        "from": "rosters",
+        "id": "enemy_la8_marble_praetor",
+        "kind": "Regular: Heavy Shieldbearer",
+        "land": "LA8",
+        "lore": "Built to hold the high archway against armies, a Praetor turns only when its counterweight gears allow it. Circle wide behind its star-etched bronze slab and crack the carved knee joints from the rear.",
+        "name": "Marble Praetor"
+      },
+      "enemy_la8_seraph_of_the_long_watch": {
+        "from": "text",
+        "healthCaps": "BOSS",
+        "id": "enemy_la8_seraph_of_the_long_watch",
+        "kind": "Boss: Skylord",
+        "land": "LA8",
+        "lore": "A seraph with six iron wings that has watched the terrace for an age. After its head drops, wait beside it and watch the gold hand that marks its next dive.",
+        "name": "Seraph of the Long Watch"
+      },
+      "enemy_la8_shattered_idol": {
+        "from": "rosters",
+        "id": "enemy_la8_shattered_idol",
+        "kind": "Regular: Splitter",
+        "land": "LA8",
+        "lore": "Priests mended the terrace's broken idols with molten gold rather than sweep them into the clouds below. Shatter one at full gallop, because the gilded pieces refuse to stay on the floor.",
+        "name": "Shattered Idol"
+      },
+      "enemy_la8_smoke_chain_bearer": {
+        "from": "text",
+        "healthCaps": "BOSS",
+        "id": "enemy_la8_smoke_chain_bearer",
+        "kind": "Boss: Bombardier",
+        "land": "LA8",
+        "lore": "A priest who swings a censer on a long chain. After the burst, ride straight across its lane, not round it.",
+        "name": "Smoke-Chain Bearer"
+      },
+      "enemy_la8_standard_of_dawn": {
+        "from": "rosters",
+        "id": "enemy_la8_standard_of_dawn",
+        "kind": "Regular: War Banner",
+        "land": "LA8",
+        "lore": "While its astrolabe rings spin in step, every living statue on the terrace marches twice as crisp and twice as hard. Ride past the shields and topple the standard to break their clockwork tempo.",
+        "name": "Standard of Dawn"
+      },
+      "enemy_la8_the_dawn_archon": {
+        "from": "lords",
+        "healthCaps": "LORD",
+        "id": "enemy_la8_the_dawn_archon",
+        "kind": "Lord",
+        "land": "LA8",
+        "lore": "The last lord commands a host that has kept watch so long it no longer admits anyone through. It brings the terrace itself to attention, holds the rider to its order, and only then steps down from the light.",
+        "name": "The Dawn Archon"
+      },
+      "enemy_la8_treasury_chariot": {
+        "from": "text",
+        "healthCaps": "BOSS",
+        "id": "enemy_la8_treasury_chariot",
+        "kind": "Boss: Runner",
+        "land": "LA8",
+        "lore": "A winged marble horse drawing a chariot of gold on gold rails. Stand ahead of a junction so it turns inward, then cut across to the tight curve.",
+        "name": "Treasury Chariot"
+      },
+      "enemy_la8_votive_censer": {
+        "from": "rosters",
+        "id": "enemy_la8_votive_censer",
+        "kind": "Regular: Sapper",
+        "land": "LA8",
+        "lore": "Meant to swing peacefully above marble altars, these brass censers grew legs when the terrace fell silent and now run straight at any unblessed guest. Clip one while it trots past a Praetor's blind side.",
+        "name": "Votive Censer"
+      },
+      "enemy_la8_winged_sentinel": {
+        "from": "rosters",
+        "id": "enemy_la8_winged_sentinel",
+        "kind": "Regular: Flier",
+        "land": "LA8",
+        "lore": "Forged from temple iron to keep trespassers off the high terrace, their blackened feathers ring like knives whenever they bank against the sun. Neither canals nor fallen columns slow their swoop, so keep your flank clear.",
+        "name": "Winged Sentinel"
+      }
+    },
+    "healthCaps": {
+      "Boss": "BOSS",
+      "Giant": "BOSS",
+      "Lord": "LORD"
+    },
+    "lordClassCaps": {
+      "order": [
+        "menu.codex.health",
+        "menu.codex.damage",
+        "menu.codex.speed"
+      ],
+      "words": {
+        "menu.codex.damage": "CRUSHING",
+        "menu.codex.health": "LORD",
+        "menu.codex.speed": "WALK"
+      }
+    },
+    "order": [
+      "enemy_la1_boar_raider",
+      "enemy_la1_gargoyle_hound",
+      "enemy_la1_ogre_knight",
+      "enemy_la1_brigand_crossbowman",
+      "enemy_la1_siege_sapper",
+      "enemy_la1_warhorn_herald",
+      "enemy_la1_battering_rammer",
+      "enemy_la1_rookery_gargoyle",
+      "enemy_la1_carrion_crow_swarm",
+      "enemy_la1_camp_looter",
+      "enemy_la1_ironclad_captain",
+      "enemy_la1_houndmaster",
+      "enemy_la1_giant_boar_raider",
+      "enemy_la1_giant_gargoyle_hound",
+      "enemy_la1_giant_battering_rammer",
+      "enemy_la1_siege_breaker_ogre",
+      "enemy_la1_brigand_quarrelmaster",
+      "enemy_la1_powder_badger",
+      "enemy_la1_battlement_gargoyle",
+      "enemy_la1_skull_banner_warchief",
+      "enemy_la1_fox_plunder_rider",
+      "enemy_la1_castellan_vane",
+      "enemy_la2_briar_thrall",
+      "enemy_la2_dire_wolf",
+      "enemy_la2_barkskin_treant",
+      "enemy_la2_thorn_archer",
+      "enemy_la2_spore_puff",
+      "enemy_la2_bramble_pod",
+      "enemy_la2_coven_hexer",
+      "enemy_la2_night_owlkin",
+      "enemy_la2_root_creeper",
+      "enemy_la2_relic_stag",
+      "enemy_la2_alpha_dire_wolf",
+      "enemy_la2_elder_briar_witch",
+      "enemy_la2_giant_briar_thrall",
+      "enemy_la2_giant_dire_wolf",
+      "enemy_la2_giant_barkskin_treant",
+      "enemy_la2_hollow_sentinel",
+      "enemy_la2_briar_huntmistress",
+      "enemy_la2_rotcap_sporemother",
+      "enemy_la2_hollowmoon_owl",
+      "enemy_la2_wolfmother_thane",
+      "enemy_la2_reliquary_hart",
+      "enemy_la2_the_horned_warden",
+      "enemy_la3_bog_drowned",
+      "enemy_la3_marsh_leech",
+      "enemy_la3_mire_troll",
+      "enemy_la3_venom_toad",
+      "enemy_la3_bloat_corpse",
+      "enemy_la3_leech_broodmother",
+      "enemy_la3_swamp_hag",
+      "enemy_la3_plague_mosquito",
+      "enemy_la3_mud_lurker",
+      "enemy_la3_sunken_peddler",
+      "enemy_la3_bile_belly_troll",
+      "enemy_la3_coven_mire_witch",
+      "enemy_la3_giant_bog_drowned",
+      "enemy_la3_giant_marsh_leech",
+      "enemy_la3_giant_mire_troll",
+      "enemy_la3_drowned_colossus",
+      "enemy_la3_fen_hydra_spawn",
+      "enemy_la3_marsh_gas_ferryman",
+      "enemy_la3_bloodfen_mosquito_queen",
+      "enemy_la3_drowned_bell_captain",
+      "enemy_la3_toadback_smuggler",
+      "enemy_la3_the_drowned_baron",
+      "enemy_la4_sand_skitterer",
+      "enemy_la4_jackal_raider",
+      "enemy_la4_sandstone_golem",
+      "enemy_la4_sun_cult_archer",
+      "enemy_la4_cinder_scarab",
+      "enemy_la4_dune_scorpion",
+      "enemy_la4_sand_wraith",
+      "enemy_la4_mirage_priest",
+      "enemy_la4_desert_roc_chick",
+      "enemy_la4_dune_wyrmling",
+      "enemy_la4_obsidian_scarab_guard",
+      "enemy_la4_sun_priestess",
+      "enemy_la4_giant_sand_skitterer",
+      "enemy_la4_giant_jackal_raider",
+      "enemy_la4_giant_sandstone_golem",
+      "enemy_la4_giant_dune_scorpion",
+      "enemy_la4_jackal_sun_archer",
+      "enemy_la4_cinder_dung_roller",
+      "enemy_la4_great_roc",
+      "enemy_la4_sand_khan_of_the_jackals",
+      "enemy_la4_gold_thief_on_a_sand_strider",
+      "enemy_la4_pharaoh_of_dust",
+      "enemy_la5_frost_draugr",
+      "enemy_la5_snow_stalker",
+      "enemy_la5_icebound_huskarl",
+      "enemy_la5_rime_javelineer",
+      "enemy_la5_shatter_wisp",
+      "enemy_la5_glacial_ram",
+      "enemy_la5_frost_revenant",
+      "enemy_la5_runecarver",
+      "enemy_la5_crag_wyvern",
+      "enemy_la5_ice_burrower",
+      "enemy_la5_frost_giant_jarl",
+      "enemy_la5_blizzard_caller",
+      "enemy_la5_giant_frost_draugr",
+      "enemy_la5_giant_snow_stalker",
+      "enemy_la5_giant_glacial_ram",
+      "enemy_la5_avalanche_ettin",
+      "enemy_la5_frostbow_draugr",
+      "enemy_la5_icebound_mortarman",
+      "enemy_la5_crag_wyvern_matriarch",
+      "enemy_la5_mammoth_bull",
+      "enemy_la5_draugr_sled_robber",
+      "enemy_la5_the_winter_sovereign",
+      "enemy_la6_ash_thrall",
+      "enemy_la6_hellhound",
+      "enemy_la6_obsidian_knight",
+      "enemy_la6_cinder_acolyte",
+      "enemy_la6_magma_imp",
+      "enemy_la6_iron_juggernaut",
+      "enemy_la6_ember_husk",
+      "enemy_la6_dread_herald",
+      "enemy_la6_banner_of_ruin",
+      "enemy_la6_ash_drake",
+      "enemy_la6_dread_champion",
+      "enemy_la6_brimstone_warlock",
+      "enemy_la6_giant_ash_thrall",
+      "enemy_la6_giant_hellhound",
+      "enemy_la6_giant_iron_juggernaut",
+      "enemy_la6_basalt_behemoth",
+      "enemy_la6_ruin_arbalester",
+      "enemy_la6_twin_forge_wardens",
+      "enemy_la6_ember_wyrm",
+      "enemy_la6_marshal_of_ruin",
+      "enemy_la6_ashen_tithe_rider",
+      "enemy_la6_the_ashen_monarch",
+      "enemy_la7_redcap_cutthroat",
+      "enemy_la7_gloam_hound",
+      "enemy_la7_blackthorn_knight",
+      "enemy_la7_will_o_wisp",
+      "enemy_la7_cap_blight_toadstool",
+      "enemy_la7_glamour_changeling",
+      "enemy_la7_ring_weaver",
+      "enemy_la7_gloom_piper",
+      "enemy_la7_gorget_moth",
+      "enemy_la7_gilded_hob",
+      "enemy_la7_huntsman_of_the_glade",
+      "enemy_la7_armillary_countess",
+      "enemy_la7_giant_redcap_cutthroat",
+      "enemy_la7_giant_gloam_hound",
+      "enemy_la7_giant_blackthorn_knight",
+      "enemy_la7_briar_boggart",
+      "enemy_la7_lantern_courtier",
+      "enemy_la7_spore_duchess",
+      "enemy_la7_deaths_head_moth",
+      "enemy_la7_hollow_herald",
+      "enemy_la7_hob_horse_thief",
+      "enemy_la7_the_gloaming_queen",
+      "enemy_la8_marble_acolyte",
+      "enemy_la8_brazen_eye_wheel",
+      "enemy_la8_marble_praetor",
+      "enemy_la8_choir_cantor",
+      "enemy_la8_votive_censer",
+      "enemy_la8_dawn_lancer",
+      "enemy_la8_shattered_idol",
+      "enemy_la8_gate_prelate",
+      "enemy_la8_standard_of_dawn",
+      "enemy_la8_winged_sentinel",
+      "enemy_la8_judicator_of_the_gate",
+      "enemy_la8_chime_caller",
+      "enemy_la8_giant_marble_acolyte",
+      "enemy_la8_giant_brazen_eye_wheel",
+      "enemy_la8_giant_dawn_lancer",
+      "enemy_la8_gold_seam_titan",
+      "enemy_la8_arbiter_of_rays",
+      "enemy_la8_smoke_chain_bearer",
+      "enemy_la8_seraph_of_the_long_watch",
+      "enemy_la8_hierarch_of_the_host",
+      "enemy_la8_treasury_chariot",
+      "enemy_la8_the_dawn_archon"
+    ]
+  },
   "bossChestOddsFromLevel": {
     "level": 5,
     "ofSetting": "boss_chest_odds_from_level5"
@@ -1129,6 +2816,15 @@
           "boxWide_L": 0.95,
           "cooldown_s": 4.2,
           "laneWidth_L": 0.95,
+          "poolCap": 1,
+          "poolCapLater": 2,
+          "poolCapLaterFromLevel": 4,
+          "poolDiameter_L": 1,
+          "poolEscapeGap_L": 2.1,
+          "poolLive_s": 2.5,
+          "poolSiteRest_s": 1.5,
+          "poolTell_s": 0.74,
+          "poolTrailSpot_L": 1.5,
           "rangeFrom_L": 1.2,
           "range_L": 3.4,
           "reach_L": 3.6,
@@ -1260,6 +2956,16 @@
         "heading": "Crossed Hex-Wands, Elder Briar Witch",
         "numbers": {
           "cooldown_s": 3.5,
+          "glyphAcross_L": 0.9,
+          "glyphCap": 1,
+          "glyphCapLater": 2,
+          "glyphCapLaterFromLevel": 4,
+          "glyphFade_s": 0.3,
+          "glyphLive_s": 2,
+          "glyphSiteRest_s": 1.5,
+          "glyphTell_s": 0.6,
+          "glyphToDamage_L": 1.63,
+          "glyphToSolid_L": 1.16,
           "rangeFrom_L": 2,
           "range_L": 4.8,
           "recovery_s": 0.56,
@@ -1394,6 +3100,13 @@
           "boxDeep_L": 0.7,
           "boxWide_L": 0.6,
           "cooldown_s": 4,
+          "glamourAppear_s": 0.25,
+          "glamourAt_L": 0.96,
+          "glamourClearance_L": 0.1,
+          "glamourDissolve_s": 0.2,
+          "glamourOffset_L": 0.75,
+          "glamourPopRadius_L": 0.43,
+          "glamourStep_s": 0.22,
           "laneWidth_L": 0.6,
           "rangeFrom_L": 1.5,
           "range_L": 4.2,
@@ -1430,6 +3143,14 @@
           "range_L": 2.5,
           "reach_L": 2.6,
           "recovery_s": 0.8,
+          "ridgeAhead_L": 0.1,
+          "ridgeDeep_L": 0.45,
+          "ridgeLong_L": 1.5,
+          "ridgeSiteRest_s": 1.5,
+          "ridgeSolid_s": 2,
+          "ridgeTell_s": 0.7,
+          "ridgeToDamage_L": 1.63,
+          "ridgeToSolid_L": 1.16,
           "strike_s": 0.18,
           "tell_s": 0.9
         },
@@ -1497,6 +3218,15 @@
           "range_L": 3.6,
           "reach_L": 3.8,
           "recovery_s": 0.68,
+          "ridgeAheadOfBody_L": 0.05,
+          "ridgeAhead_L": 0.48,
+          "ridgeDeep_L": 0.45,
+          "ridgeLong_L": 1.5,
+          "ridgeSiteRest_s": 1.5,
+          "ridgeSolid_s": 2,
+          "ridgeTell_s": 0.7,
+          "ridgeToDamage_L": 1.63,
+          "ridgeToSolid_L": 1.16,
           "strike_s": 0.6,
           "tell_s": 0.95
         },
@@ -1604,6 +3334,12 @@
           "range_L": 3,
           "reach_L": 2.4,
           "recovery_s": 0.75,
+          "snagDiameter_L": 0.9,
+          "snagLive_s": 2,
+          "snagSiteRest_s": 1.5,
+          "snagTell_s": 0.6,
+          "snagToDamage_L": 1.63,
+          "snagToSolid_L": 1.16,
           "strike_s": 0.28,
           "tell2_s": 0.82,
           "tell3_s": 0.82,
@@ -1637,6 +3373,12 @@
           "cone_deg": 65,
           "cooldown_s": 3.6,
           "far_deg": 75,
+          "finalityEscapeGap_L": 2.1,
+          "finalityFadeKeys": 3,
+          "finalityFade_s": 0.4,
+          "finalityRadius_L": 1.1,
+          "finalityStrike_s": 0.14,
+          "finalityTell_s": 0.9,
           "near_deg": 10,
           "range_L": 2.2,
           "reach_L": 2.4,
@@ -1664,7 +3406,30 @@
       "core_L",
       "duration_s",
       "far_deg",
+      "finalityEscapeGap_L",
+      "finalityFadeKeys",
+      "finalityFade_s",
+      "finalityRadius_L",
+      "finalityStrike_s",
+      "finalityTell_s",
       "gap_s",
+      "glamourAppear_s",
+      "glamourAt_L",
+      "glamourClearance_L",
+      "glamourDissolve_s",
+      "glamourOffset_L",
+      "glamourPopRadius_L",
+      "glamourStep_s",
+      "glyphAcross_L",
+      "glyphCap",
+      "glyphCapLater",
+      "glyphCapLaterFromLevel",
+      "glyphFade_s",
+      "glyphLive_s",
+      "glyphSiteRest_s",
+      "glyphTell_s",
+      "glyphToDamage_L",
+      "glyphToSolid_L",
       "grow_s",
       "headDeep_L",
       "inner_L",
@@ -1680,13 +3445,37 @@
       "pause_s",
       "pivot_s",
       "plant_L",
+      "poolCap",
+      "poolCapLater",
+      "poolCapLaterFromLevel",
+      "poolDiameter_L",
+      "poolEscapeGap_L",
+      "poolLive_s",
+      "poolSiteRest_s",
+      "poolTell_s",
+      "poolTrailSpot_L",
       "rangeFrom_L",
       "range_L",
       "reach_L",
       "recovery_s",
       "refresh_s",
+      "ridgeAheadOfBody_L",
+      "ridgeAhead_L",
+      "ridgeDeep_L",
+      "ridgeLong_L",
+      "ridgeSiteRest_s",
+      "ridgeSolid_s",
+      "ridgeTell_s",
+      "ridgeToDamage_L",
+      "ridgeToSolid_L",
       "shot_L",
       "side_L",
+      "snagDiameter_L",
+      "snagLive_s",
+      "snagSiteRest_s",
+      "snagTell_s",
+      "snagToDamage_L",
+      "snagToSolid_L",
       "span_deg",
       "splinterShot_L",
       "splinterTell_s",
@@ -1863,6 +3652,196 @@
       }
     ],
     "setting": "elite_times_s"
+  },
+  "eliteTrims": {
+    "cards": {
+      "Acid Stampede, Bile-Belly Troll": null,
+      "Armillary Ring-Volley, Armillary Countess": null,
+      "Belly Belch, Bile-Belly Troll": "Bile-Belly Troll",
+      "Briar Ring Call, Elder Briar Witch": null,
+      "Cardinal Bastion March, Judicator of the Gate": null,
+      "Chain-Collar Lash, Houndmaster": "Houndmaster",
+      "Chain-Snare Orbit, Huntsman of the Glade": "Huntsman of the Glade",
+      "Cinder Muster, Brimstone Warlock": null,
+      "Crossed Hex-Wands, Elder Briar Witch": "Elder Briar Witch",
+      "Crystal Hail Fan, Blizzard Caller": "Blizzard Caller",
+      "Drift Summon, Blizzard Caller": null,
+      "Drowned Toll, Coven Mire-Witch": null,
+      "Fairy Ring Snare, Armillary Countess": "Armillary Countess",
+      "Frost-Wake Drag, Frost Giant Jarl": null,
+      "Glacial Cleave, Frost Giant Jarl": "Frost Giant Jarl",
+      "Glamour Spear-Vault, Huntsman of the Glade": null,
+      "Harmonic Cadence, Chime Caller": null,
+      "Heavy Cleave, Ironclad Captain": "Ironclad Captain",
+      "Horn-Toss Fissure, Obsidian Scarab-Guard": null,
+      "Judgement Halberd-Cross, Judicator of the Gate": "Judicator of the Gate",
+      "Kennel Call, Houndmaster": null,
+      "Mire Grasp, Coven Mire-Witch": "Coven Mire-Witch",
+      "Obsidian Lance-Charge, Obsidian Scarab-Guard": "Obsidian Scarab-Guard",
+      "Pack Snarl, Alpha Dire Wolf": null,
+      "Resonant Chime-Staff, Chime Caller": "Chime Caller",
+      "Shield-Wall Rally, Ironclad Captain": null,
+      "Solar Standard, Sun-Priestess": null,
+      "Sunburst Split-Orb, Sun-Priestess": "Sun-Priestess",
+      "Tri-Orb Barrage, Brimstone Warlock": "Brimstone Warlock",
+      "Triple Briar Lunge, Alpha Dire Wolf": "Alpha Dire Wolf",
+      "Twin-Blade Rush, Dread Champion": null,
+      "X-Cleave Finish, Dread Champion": "Dread Champion"
+    },
+    "elites": {
+      "Alpha Dire Wolf": {
+        "card": "Triple Briar Lunge, Alpha Dire Wolf",
+        "heading": "3. Alpha Dire Wolf (LA2 Named Elite 1)",
+        "land": "LA2",
+        "name": "Alpha Dire Wolf",
+        "trim": "Fourth Snapping Lunge",
+        "verb": "adds"
+      },
+      "Armillary Countess": {
+        "card": "Fairy Ring Snare, Armillary Countess",
+        "heading": "14. Armillary Countess (LA7 Named Elite 2)",
+        "land": "LA7",
+        "name": "Armillary Countess",
+        "trim": "Closing Rim Echo",
+        "verb": "adds"
+      },
+      "Bile-Belly Troll": {
+        "card": "Belly Belch, Bile-Belly Troll",
+        "heading": "5. Bile-Belly Troll (LA3 Named Elite 1)",
+        "land": "LA3",
+        "name": "Bile-Belly Troll",
+        "trim": "Flank Bile Spill",
+        "verb": "adds"
+      },
+      "Blizzard Caller": {
+        "card": "Crystal Hail Fan, Blizzard Caller",
+        "heading": "10. Blizzard Caller (LA5 Named Elite 2)",
+        "land": "LA5",
+        "name": "Blizzard Caller",
+        "trim": "Staggered Twin-Wave",
+        "verb": "upgrades"
+      },
+      "Brimstone Warlock": {
+        "card": "Tri-Orb Barrage, Brimstone Warlock",
+        "heading": "12. Brimstone Warlock (LA6 Named Elite 2)",
+        "land": "LA6",
+        "name": "Brimstone Warlock",
+        "trim": "Cinder Burst",
+        "verb": "adds"
+      },
+      "Chime Caller": {
+        "card": "Resonant Chime-Staff, Chime Caller",
+        "heading": "16. Chime Caller (LA8 Named Elite 2)",
+        "land": "LA8",
+        "name": "Chime Caller",
+        "trim": "Harmonic Echo-Ring",
+        "verb": "adds"
+      },
+      "Coven Mire-Witch": {
+        "card": "Mire Grasp, Coven Mire-Witch",
+        "heading": "6. Coven Mire-Witch (LA3 Named Elite 2)",
+        "land": "LA3",
+        "name": "Coven Mire-Witch",
+        "trim": "Three-Ring Snare",
+        "verb": "adds"
+      },
+      "Dread Champion": {
+        "card": "X-Cleave Finish, Dread Champion",
+        "heading": "11. Dread Champion (LA6 Named Elite 1)",
+        "land": "LA6",
+        "name": "Dread Champion",
+        "trim": "Ashen Finality",
+        "verb": "adds"
+      },
+      "Elder Briar Witch": {
+        "card": "Crossed Hex-Wands, Elder Briar Witch",
+        "heading": "4. Elder Briar Witch (LA2 Named Elite 2)",
+        "land": "LA2",
+        "name": "Elder Briar Witch",
+        "trim": "Double-X Volley",
+        "verb": "adds"
+      },
+      "Frost Giant Jarl": {
+        "card": "Glacial Cleave, Frost Giant Jarl",
+        "heading": "9. Frost Giant Jarl (LA5 Named Elite 1)",
+        "land": "LA5",
+        "name": "Frost Giant Jarl",
+        "trim": "Jarl Frost-Splinters",
+        "verb": "widens"
+      },
+      "Houndmaster": {
+        "card": "Chain-Collar Lash, Houndmaster",
+        "heading": "2. Houndmaster (LA1 Named Elite 2)",
+        "land": "LA1",
+        "name": "Houndmaster",
+        "trim": "Cross-Snap",
+        "verb": "adds"
+      },
+      "Huntsman of the Glade": {
+        "card": "Chain-Snare Orbit, Huntsman of the Glade",
+        "heading": "13. Huntsman of the Glade (LA7 Named Elite 1)",
+        "land": "LA7",
+        "name": "Huntsman of the Glade",
+        "trim": "Inward Chain Snap",
+        "verb": "adds"
+      },
+      "Ironclad Captain": {
+        "card": "Heavy Cleave, Ironclad Captain",
+        "heading": "1. Ironclad Captain (LA1 Named Elite 1)",
+        "land": "LA1",
+        "name": "Ironclad Captain",
+        "trim": "Backhand Follow-Through",
+        "verb": "adds"
+      },
+      "Judicator of the Gate": {
+        "card": "Judgement Halberd-Cross, Judicator of the Gate",
+        "heading": "15. Judicator of the Gate (LA8 Named Elite 1)",
+        "land": "LA8",
+        "name": "Judicator of the Gate",
+        "trim": "45-Degree Star-Turn",
+        "verb": "adds"
+      },
+      "Obsidian Scarab-Guard": {
+        "card": "Obsidian Lance-Charge, Obsidian Scarab-Guard",
+        "heading": "7. Obsidian Scarab-Guard (LA4 Named Elite 1)",
+        "land": "LA4",
+        "name": "Obsidian Scarab-Guard",
+        "trim": "Turnback Lance",
+        "verb": "adds"
+      },
+      "Sun-Priestess": {
+        "card": "Sunburst Split-Orb, Sun-Priestess",
+        "heading": "8. Sun-Priestess (LA4 Named Elite 2)",
+        "land": "LA4",
+        "name": "Sun-Priestess",
+        "trim": "Four-Way Solar Cross",
+        "verb": "upgrades"
+      }
+    },
+    "fromLevel": 6,
+    "order": [
+      "Ironclad Captain",
+      "Houndmaster",
+      "Alpha Dire Wolf",
+      "Elder Briar Witch",
+      "Bile-Belly Troll",
+      "Coven Mire-Witch",
+      "Obsidian Scarab-Guard",
+      "Sun-Priestess",
+      "Frost Giant Jarl",
+      "Blizzard Caller",
+      "Dread Champion",
+      "Brimstone Warlock",
+      "Huntsman of the Glade",
+      "Armillary Countess",
+      "Judicator of the Gate",
+      "Chime Caller"
+    ],
+    "verbs": [
+      "adds",
+      "upgrades",
+      "widens"
+    ]
   },
   "enemyAttacks": {
     "cards": {
@@ -2096,6 +4075,80 @@
   },
   "kitNumbers": {
     "cards": {
+      "B4": {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "heading": "B4",
+        "numbers": {
+          "Recovery.skid_s": 0.9
+        },
+        "strikeClass": "Heavy"
+      },
+      "Bo1": {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "heading": "Bo1",
+        "numbers": {
+          "Tell.count": 3,
+          "Tell.gap_s": 0.4,
+          "Wind-up.before_s": 0.6
+        },
+        "strikeClass": "Heavy"
+      },
+      "Bo3": {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "heading": "Bo3",
+        "numbers": {
+          "Tell.away_L": 2.5,
+          "Tell.count": 4
+        },
+        "strikeClass": "Heavy"
+      },
+      "Bo4": {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "heading": "Bo4",
+        "numbers": {
+          "Tell.count": 3
+        },
+        "strikeClass": "Heavy"
+      },
+      "M1": {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "heading": "M1",
+        "numbers": {
+          "Tell.count": 5,
+          "Tell.fan_deg": 40,
+          "When.from_L": 2.5
+        },
+        "strikeClass": "Hit"
+      },
+      "M2": {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "heading": "M2",
+        "numbers": {
+          "Tell.count": 3
+        },
+        "strikeClass": "Hit"
+      },
+      "M3": {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "heading": "M3",
+        "numbers": {
+          "Strike.leap_L": 3,
+          "Tell.apart_L": 1.4,
+          "Tell.count": 4,
+          "Tell.inside_L": 1
+        },
+        "strikeClass": "Graze"
+      },
+      "M4": {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "heading": "M4",
+        "numbers": {
+          "Tell.count": 10,
+          "Tell.gap_slots": 2,
+          "Tell.rider_slot": 6
+        },
+        "strikeClass": "Hit"
+      },
       "R1": {
         "file": "game-plan/ENEMIES-bosses.md",
         "heading": "R1",
@@ -2178,15 +4231,25 @@
     "names": [
       "Recovery.back_L",
       "Recovery.inside_L",
+      "Recovery.skid_s",
       "Strike.across_L",
       "Strike.count",
       "Strike.leading_L",
+      "Strike.leap_L",
+      "Tell.apart_L",
+      "Tell.away_L",
       "Tell.clear_L",
       "Tell.cone_deg",
       "Tell.count",
       "Tell.fan_deg",
       "Tell.gap_L",
-      "Tell.step_L"
+      "Tell.gap_s",
+      "Tell.gap_slots",
+      "Tell.inside_L",
+      "Tell.rider_slot",
+      "Tell.step_L",
+      "When.from_L",
+      "Wind-up.before_s"
     ],
     "order": [
       "S1",
@@ -2197,7 +4260,128 @@
       "W4",
       "R1",
       "R2",
-      "R4"
+      "R4",
+      "M1",
+      "M2",
+      "M3",
+      "M4",
+      "Bo1",
+      "Bo3",
+      "Bo4",
+      "B4"
+    ]
+  },
+  "landMults": {
+    "earlyLands": {
+      "from": 1,
+      "to": 3,
+      "value": 1
+    },
+    "lands": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "mults": {
+      "boss_hit_land_mult": {
+        "byLand": [
+          1,
+          1,
+          1,
+          1.5,
+          1.55,
+          1.55,
+          1.6,
+          1.5
+        ],
+        "excepted": {},
+        "name": "boss_hit_land_mult"
+      },
+      "crowd_land_mult": {
+        "byLand": [
+          1,
+          1,
+          1,
+          1.08,
+          1.09,
+          1.09,
+          1.1,
+          1.09
+        ],
+        "excepted": {},
+        "name": "crowd_land_mult"
+      },
+      "lord_crowd_land_mult": {
+        "byLand": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "excepted": {},
+        "name": "lord_crowd_land_mult"
+      },
+      "lord_hit_land_mult": {
+        "byLand": [
+          1.08,
+          1,
+          1,
+          1.3,
+          1.22,
+          1.17,
+          1.3,
+          1.04
+        ],
+        "excepted": {
+          "1": 1.08
+        },
+        "name": "lord_hit_land_mult"
+      },
+      "lord_wave_dmg_land_mult": {
+        "byLand": [
+          1,
+          1,
+          1,
+          1.05,
+          1.06,
+          1.08,
+          1.08,
+          1.08
+        ],
+        "excepted": {},
+        "name": "lord_wave_dmg_land_mult"
+      },
+      "wave_dmg_land_mult": {
+        "byLand": [
+          1,
+          1,
+          1,
+          1.15,
+          1.18,
+          1.18,
+          1.2,
+          1.18
+        ],
+        "excepted": {},
+        "name": "wave_dmg_land_mult"
+      }
+    },
+    "order": [
+      "wave_dmg_land_mult",
+      "crowd_land_mult",
+      "boss_hit_land_mult",
+      "lord_wave_dmg_land_mult",
+      "lord_crowd_land_mult",
+      "lord_hit_land_mult"
     ]
   },
   "landRuleDamageShare": {
@@ -2553,6 +4737,74 @@
       "The Gloaming Queen",
       "The Dawn Archon"
     ]
+  },
+  "lordRules": {
+    "baseRest": {
+      "byLand_s": [
+        0.65,
+        0.6142857142857143,
+        0.5785714285714286,
+        0.5428571428571429,
+        0.5071428571428571,
+        0.4714285714285714,
+        0.4357142857142857,
+        0.4
+      ],
+      "drop_s": 0.25,
+      "shown_s": [
+        0.65,
+        0.614,
+        0.579,
+        0.543,
+        0.507,
+        0.471,
+        0.436,
+        0.4
+      ],
+      "start_s": 0.65,
+      "steps": 7
+    },
+    "deathKeys_s": {
+      "times_s": [
+        0,
+        0.5,
+        1,
+        1.5,
+        2,
+        2.5
+      ],
+      "within": "lord_death_s"
+    },
+    "gateKeys_s": {
+      "times_s": [
+        0,
+        0.85,
+        1.7
+      ],
+      "within": "lord_phase_break_s"
+    },
+    "gateShares": {
+      "order": [
+        "lord_three_phase_gate_first_share",
+        "lord_three_phase_gate_second_share"
+      ],
+      "shares": {
+        "lord_three_phase_gate_first_share": {
+          "denominator": 3,
+          "name": "lord_three_phase_gate_first_share",
+          "numerator": 2,
+          "value": 0.6666666666666666,
+          "words": "two thirds"
+        },
+        "lord_three_phase_gate_second_share": {
+          "denominator": 3,
+          "name": "lord_three_phase_gate_second_share",
+          "numerator": 1,
+          "value": 0.3333333333333333,
+          "words": "one third"
+        }
+      }
+    }
   },
   "pricePerRank": {
     "note": "they add up to 15, as base x rank did",
@@ -3113,6 +5365,54 @@
         3,
         6
       ]
+    },
+    "tell_key_curve_x1": {
+      "raw": "Between keys each moving layer travels with `ease-in-out`, cubic-bezier(0.42, 0, 0.58, 1)",
+      "readFromProse": true,
+      "unit": "",
+      "value": 0.42
+    },
+    "tell_key_curve_x2": {
+      "raw": "Between keys each moving layer travels with `ease-in-out`, cubic-bezier(0.42, 0, 0.58, 1)",
+      "readFromProse": true,
+      "unit": "",
+      "value": 0.58
+    },
+    "tell_key_curve_y1": {
+      "raw": "Between keys each moving layer travels with `ease-in-out`, cubic-bezier(0.42, 0, 0.58, 1)",
+      "readFromProse": true,
+      "unit": "",
+      "value": 0
+    },
+    "tell_key_curve_y2": {
+      "raw": "Between keys each moving layer travels with `ease-in-out`, cubic-bezier(0.42, 0, 0.58, 1)",
+      "readFromProse": true,
+      "unit": "",
+      "value": 1
+    },
+    "tell_last_key_curve_x1": {
+      "raw": "the travel into the last key uses `ease-out`, cubic-bezier(0, 0, 0.58, 1)",
+      "readFromProse": true,
+      "unit": "",
+      "value": 0
+    },
+    "tell_last_key_curve_x2": {
+      "raw": "the travel into the last key uses `ease-out`, cubic-bezier(0, 0, 0.58, 1)",
+      "readFromProse": true,
+      "unit": "",
+      "value": 0.58
+    },
+    "tell_last_key_curve_y1": {
+      "raw": "the travel into the last key uses `ease-out`, cubic-bezier(0, 0, 0.58, 1)",
+      "readFromProse": true,
+      "unit": "",
+      "value": 0
+    },
+    "tell_last_key_curve_y2": {
+      "raw": "the travel into the last key uses `ease-out`, cubic-bezier(0, 0, 0.58, 1)",
+      "readFromProse": true,
+      "unit": "",
+      "value": 1
     },
     "travelling_band_thick_L": {
       "raw": "Travelling bands are 0.6 L thick unless the card says otherwise",

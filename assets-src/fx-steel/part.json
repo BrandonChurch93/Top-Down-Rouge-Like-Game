@@ -1,0 +1,25 @@
+{
+  "part": "fx-steel",
+  "pack": "common",
+  "size": {
+    "px": 112,
+    "setting": "enemy_fodder_body_radius_L",
+    "upTo": "enemy_elite_body_radius_L"
+  },
+  "anchor": [512, 512],
+  "alpha": "asis",
+  "frames": [
+    { "name": "spark-1", "file": "pieces/spark-1.png", "from": "original/t1_glow.png" },
+    { "name": "spark-2", "file": "pieces/spark-2.png", "from": "original/t1_glow.png" },
+    { "name": "spark-3", "file": "pieces/spark-3.png", "from": "original/t1_glow.png" },
+    { "name": "guard-1", "file": "pieces/guard-1.png", "from": "original/t1_glow.png" },
+    { "name": "guard-2", "file": "pieces/guard-2.png", "from": "original/t1_glow.png" },
+    { "name": "embers", "file": "pieces/embers.png", "from": "original/t1_glow.png" },
+    { "name": "dust-1", "file": "pieces/dust-1.png", "from": "original/t1_matter.png" },
+    { "name": "dust-2", "file": "pieces/dust-2.png", "from": "original/t1_matter.png" },
+    { "name": "shards", "file": "pieces/shards.png", "from": "original/t1_matter.png" },
+    { "name": "blood-1", "file": "pieces/blood-1.png", "from": "original/t1_matter.png" },
+    { "name": "blood-2", "file": "pieces/blood-2.png", "from": "original/t1_matter.png" },
+    { "name": "grit", "file": "pieces/grit.png", "from": "original/t1_matter.png" }
+  ]
+}
