@@ -525,7 +525,7 @@ export function otherBuild(record, fresh, freshNote = '') {
  * PICKS (the lead's ruling of Dec 3, 2026, 12:27 AM MT, (2)(b); work/PHASE-2-MAP.md, 4.3, CAPTURE: "written so
  * that a new screen joins by its folder alone"): the composed screens are the folders of src/ui/layouts/; the
  * walk is the capture's `node tools/walk.mjs`, which writes out/work/walk/walk.json with `dist` (the sum of
- * the site it walked) and `stills`, one { screen, window, still } a screen and window; no such tool reads
+ * the site it walked) and `stills`, one { screen, window, still } or more a screen and window; no such tool reads
  * NOT BUILT; no record, or a record of another build, reads NOT GREEN with the command (the gate does not
  * open a browser itself); a screen and window with no still, or whose still is gone, reads FAIL.
  * @param {{ built: boolean, path: string, record: any, command: string, screens: string[], windows: string[], exists: (p: string) => boolean, fresh: any, freshNote?: string }} m
@@ -537,24 +537,36 @@ export function readWalk(m) {
   if (m.record.fault) return { state: 'NOT GREEN', text: `${m.path} cannot be read (${m.record.fault}). ${run}` };
   const other = otherBuild(m.record, m.fresh, m.freshNote);
   if (other) return { state: 'NOT GREEN', text: `${m.path}: ${other}. ${run}` };
+  // A screen and window may hold more than one still (a moment, a text size): each named still must be
+  // there; a still's path is the repo's or stands under the record's folder (the capture's mail of Dec 3,
+  // 2026, 1:26 AM MT).
+  const dir = m.path.slice(0, m.path.lastIndexOf('/'));
+  const there = (still) => m.exists(still) || m.exists(`${dir}/${still}`);
   const have = new Map();
-  for (const s of Array.isArray(m.record.stills) ? m.record.stills : []) have.set(`${s.screen} ${s.window}`, s);
+  for (const s of Array.isArray(m.record.stills) ? m.record.stills : []) {
+    const key = `${s.screen} ${s.window}`;
+    have.set(key, [...(have.get(key) ?? []), s]);
+  }
   const lacking = [];
   const gone = [];
   let kept = 0;
   for (const screen of m.screens) {
     for (const window of m.windows) {
-      const s = have.get(`${screen} ${window}`);
-      if (!s || typeof s.still !== 'string' || s.fault) lacking.push(`${screen} in ${window}${s?.fault ? ` (${String(s.fault).slice(0, 60)})` : ''}`);
-      else if (!m.exists(s.still)) gone.push(s.still);
+      const of = have.get(`${screen} ${window}`) ?? [];
+      const bad = of.find((s) => typeof s.still !== 'string' || s.fault);
+      if (of.length === 0 || bad) { lacking.push(`${screen} in ${window}${bad?.fault ? ` (${String(bad.fault).slice(0, 60)})` : ''}`); continue; }
+      const lost = of.filter((s) => !there(s.still));
+      if (lost.length) gone.push(...lost.map((s) => s.still));
       else kept++;
     }
   }
   const faults = [];
+  if (m.record.pass === false) faults.push('the walk\'s own record says it did not pass');
+  if (m.record.whole === false) faults.push('the record is of a part of the walk');
   if (m.screens.length === 0) faults.push('src/ui/layouts/ holds no composed screen');
   if (lacking.length) faults.push(`${plural(lacking.length, 'screen and window')} with no still: ${list(lacking, 5)}`);
   if (gone.length) faults.push(`${plural(gone.length, 'still')} named and gone: ${list(gone, 3)}`);
-  const text = `${kept} of ${m.screens.length * m.windows.length} stills kept: the ${plural(m.screens.length, 'composed screen')} of src/ui/layouts/ in the ${m.windows.length} windows (${m.windows.join(', ')}), on this build; record ${m.path}` +
+  const text = `${kept} of ${m.screens.length * m.windows.length} screens and windows with every still kept: the ${plural(m.screens.length, 'composed screen')} of src/ui/layouts/ in the ${m.windows.length} windows (${m.windows.join(', ')}), on this build; record ${m.path}` +
     `${faults.length ? `; ${plural(faults.length, 'fault')}: ${faults.join('; ')}` : ''}`;
   return { state: faults.length ? 'FAIL' : 'PASS', text };
 }

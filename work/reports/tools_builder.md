@@ -1,5 +1,56 @@
 # Reports of tools (/root/tools_builder), newest on top
 
+## MARKS: what a generated picture's own file says of its making (Dec 3, 2026, 1:27 AM MT)
+
+The lead's order of 1:15 AM MT. New files only: tools/marks.mjs (the command), tools/lib/c2pa.mjs (the reader: PNG chunks, JUMBF boxes, CBOR), tests/tools/marks.test.ts (20 tests; every file in them is built in the test, no picture of the repo is opened).
+
+What it does. `node tools/marks.mjs` reads this tree; `node tools/marks.mjs --rev <commit>` reads a commit's pictures and its ASSETS.md from git, nothing checked out (a painter's branch before its merge). It reads every picture under `assets-src/<part>/original/` and `references/working/`: the ones a row of the table Pictures names, and the ones no row names (a take not kept), which are printed and held to the first rule alone. One line a picture: block or none, the model, the maker's service, the second of making (as the block says it and by the Mountain clock), the source type, its row. It fails by name: (1) a block whose model is the refused maker's, or is not the one its row names; (2) a kept original with no block and no line that says why; and a file or block it cannot read, and a file a row names that is not there. It writes one file, its record out/work/marks/marks.json, and never a picture (a test holds that). It checks no signature.
+
+Where the rules come from, so that no name is typed in the tool: the refused model is read from the line of ASSETS.md "no take is made with `...`"; its maker and the known models from the table Terms of the tools. With `--rev`, a commit whose ASSETS.md is older than the ruling takes the rules from this tree's ASSETS.md, and the last line says so.
+
+MEASURED on the nine files (each read from its commit by git, none from a copy):
+
+- `node tools/marks.mjs --rev origin/agent/world-bodies` (875c1de6): exit 1; 8 pictures read, 7 named by a row and 1 with no row (not-kept/t1_move.png); 8 with a block (caBX, 21,815 or 23,588 bytes); every model `gpt-image-2.6-flare`, service `OpenAI Media Service API`, source trainedAlgorithmicMedia; made between 12:56:16 AM and 1:02:06 AM MT; none the refused maker's; 7 faults, one a kept file: its row names no model (the cell says "the default model"), with the word to write.
+- `node tools/marks.mjs --rev origin/agent/world-floors` (acfa0275): exit 1; 1 picture, block of 23,578 bytes, model `gpt-image`, made 12:58:00 AM MT; 1 fault: its row names no model.
+- `node tools/marks.mjs` on this tree: exit 0, 0 pictures (main holds none yet), the refused model read as `seedream_5` (ByteDance).
+- The eight rows are red by the ruling itself (a row says by which model), not by a fault of the files: each turns green when its keeper writes the file's word (`gpt-image-2.6-flare`; `gpt-image` for the floor) in the cell Tool and model. STATED, not run on a real row: the green path is run in the tests alone.
+
+```
+marks: assets-src/body-la1-boar-raider/original/not-kept/t1_move.png: block (caBX, 21815 bytes); model gpt-image-2.6-flare; service OpenAI Media Service API; made 2026-12-03T07:56:16Z (Dec 3, 2026, 12:56:16 AM MT); source trainedAlgorithmicMedia; no row of ASSETS.md (a take not kept)
+marks: assets-src/body-la1-boar-raider/original/t1_arrival.png: block (caBX, 21815 bytes); model gpt-image-2.6-flare; service OpenAI Media Service API; made 2026-12-03T07:56:18Z (Dec 3, 2026, 12:56:18 AM MT); source trainedAlgorithmicMedia; row at ASSETS.md l.49; FAULT
+marks: assets-src/body-la1-boar-raider/original/t1_death.png: block (caBX, 21815 bytes); model gpt-image-2.6-flare; service OpenAI Media Service API; made 2026-12-03T07:56:16Z (Dec 3, 2026, 12:56:16 AM MT); source trainedAlgorithmicMedia; row at ASSETS.md l.53; FAULT
+marks: assets-src/body-la1-boar-raider/original/t1_idlehit.png: block (caBX, 23588 bytes); model gpt-image-2.6-flare; service OpenAI Media Service API; made 2026-12-03T07:56:17Z (Dec 3, 2026, 12:56:17 AM MT); source trainedAlgorithmicMedia; row at ASSETS.md l.48; FAULT
+marks: assets-src/body-la1-boar-raider/original/t1_recovery.png: block (caBX, 21815 bytes); model gpt-image-2.6-flare; service OpenAI Media Service API; made 2026-12-03T07:56:17Z (Dec 3, 2026, 12:56:17 AM MT); source trainedAlgorithmicMedia; row at ASSETS.md l.52; FAULT
+marks: assets-src/body-la1-boar-raider/original/t1_strike.png: block (caBX, 23588 bytes); model gpt-image-2.6-flare; service OpenAI Media Service API; made 2026-12-03T07:56:18Z (Dec 3, 2026, 12:56:18 AM MT); source trainedAlgorithmicMedia; row at ASSETS.md l.51; FAULT
+marks: assets-src/body-la1-boar-raider/original/t1_windup.png: block (caBX, 23588 bytes); model gpt-image-2.6-flare; service OpenAI Media Service API; made 2026-12-03T07:56:18Z (Dec 3, 2026, 12:56:18 AM MT); source trainedAlgorithmicMedia; row at ASSETS.md l.50; FAULT
+marks: assets-src/body-la1-boar-raider/original/t2_move.png: block (caBX, 23588 bytes); model gpt-image-2.6-flare; service OpenAI Media Service API; made 2026-12-03T08:02:06Z (Dec 3, 2026, 1:02:06 AM MT); source trainedAlgorithmicMedia; row at ASSETS.md l.47; FAULT
+marks: FAULT assets-src/body-la1-boar-raider/original/t1_arrival.png: the file says gpt-image-2.6-flare, its row (ASSETS.md l.49) names no model: write `gpt-image-2.6-flare` in its cell Tool and model
+marks: FAULT assets-src/body-la1-boar-raider/original/t1_death.png: the file says gpt-image-2.6-flare, its row (ASSETS.md l.53) names no model: write `gpt-image-2.6-flare` in its cell Tool and model
+marks: FAULT assets-src/body-la1-boar-raider/original/t1_idlehit.png: the file says gpt-image-2.6-flare, its row (ASSETS.md l.48) names no model: write `gpt-image-2.6-flare` in its cell Tool and model
+marks: FAULT assets-src/body-la1-boar-raider/original/t1_recovery.png: the file says gpt-image-2.6-flare, its row (ASSETS.md l.52) names no model: write `gpt-image-2.6-flare` in its cell Tool and model
+marks: FAULT assets-src/body-la1-boar-raider/original/t1_strike.png: the file says gpt-image-2.6-flare, its row (ASSETS.md l.51) names no model: write `gpt-image-2.6-flare` in its cell Tool and model
+marks: FAULT assets-src/body-la1-boar-raider/original/t1_windup.png: the file says gpt-image-2.6-flare, its row (ASSETS.md l.50) names no model: write `gpt-image-2.6-flare` in its cell Tool and model
+marks: FAULT assets-src/body-la1-boar-raider/original/t2_move.png: the file says gpt-image-2.6-flare, its row (ASSETS.md l.47) names no model: write `gpt-image-2.6-flare` in its cell Tool and model
+marks: FAIL  8 pictures read of commit 875c1de6 (origin/agent/world-bodies) (7 named by a row of ASSETS.md, 1 with no row); 8 with a block, 0 with none, 0 not read; the refused model: `seedream_5` (ByteDance (BytePlus Pte. Ltd.)), read from this tree's ASSETS.md since the commit's does not name one yet; 7 faults; record: out/work/marks/marks.json
+```
+
+```
+marks: references/working/Dusk Knight - Working - Floor LA1 Borderland Keep flat calm - take 2 - 1254x1254.png: block (caBX, 23578 bytes); model gpt-image; service OpenAI Media Service API; made 2026-12-03T07:58:00Z (Dec 3, 2026, 12:58:00 AM MT); source trainedAlgorithmicMedia; row at ASSETS.md l.35; FAULT
+marks: FAULT references/working/Dusk Knight - Working - Floor LA1 Borderland Keep flat calm - take 2 - 1254x1254.png: the file says gpt-image, its row (ASSETS.md l.35) names no model: write `gpt-image` in its cell Tool and model
+marks: FAIL  1 picture read of commit acfa0275 (origin/agent/world-floors) (1 named by a row of ASSETS.md, 0 with no row); 1 with a block, 0 with none, 0 not read; the refused model: `seedream_5` (ByteDance (BytePlus Pte. Ltd.)), read from this tree's ASSETS.md since the commit's does not name one yet; 1 fault; record: out/work/marks/marks.json
+```
+
+The picks, 2 (tools/marks.mjs l.111 and l.194):
+
+- How a block of the refused maker is told (no file of that maker has been measured: UNKNOWN what its block says): its model is the refused model or a model of the same maker's row (signs evened out, one allowed to be the start of the other), or the model, agent or service it names holds one of the maker's names (each word of the maker's cell with a capital and five letters or more) or the letters the refused model's name begins with.
+- How a row names a model: a word in code marks of its cell Tool and model that is the file's model (signs evened out: `gpt_image_2_6_flare` is `gpt-image-2.6-flare`); a row more exact than the file (`gpt_image_2_6_flare` where the file says `gpt-image`) agrees as far as the file says and is printed so; a row that names none fails; a file with no block is explained by the words `no content credentials` in the row's cell or on a line of its recipe that also holds the file's name; a row holding `dropped` forgives a file that is gone.
+
+Where it sits among the checks, my judgment: its own command, run by the keeper before the commit that keeps a picture and by the lead with `--rev` before a painter's merge. Not in `npm test` and not a line of the Phase 2 gate: a row a painter owes would redden every agent's tree, and the gate's lines are ruled. In `npm test` stand the reader's 20 tests, one of which holds that the repo's ASSETS.md still has what the tool reads (the table Pictures with its two columns, the terms' models, the line of the refused model and its maker), so the tool cannot lose its rules unseen.
+
+NOT DONE: the package.json line `"marks": "node tools/marks.mjs"` (not my file). A block in a JPEG or WebP file is not read (the tool gives PNG; such a file fails as not read). A Google model's file: UNKNOWN whether it carries a block, none measured.
+
+Also in this rev, from the capture's mail of 1:26 AM MT (agent/capture 4894ed4, `node tools/walk.mjs`): the gate's WALK takes more than one still a screen and window, a still's path under the record's folder, and the record's own `pass` and `whole`.
+
 ## GATE2: the Phase 2 gate, wired (Dec 3, 2026, 1:17 AM MT)
 
 Branch `agent/gate`. The rev is this file's commit; its parent is e823141, which holds origin/main 43c6bc8 by merge (never rebased, never forced). Labels: MEASURED (I ran it, the command and the number are given), STATED (read, not run), UNKNOWN.

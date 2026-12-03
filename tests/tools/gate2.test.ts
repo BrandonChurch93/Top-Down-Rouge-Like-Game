@@ -256,11 +256,19 @@ describe('the blockout proof', () => {
       expect(g.readWalk({ ...base, record: { dist: { ...dist, sha256: 'other' }, stills } }).state).toBe('NOT GREEN');
       expect(g.readWalk({ ...base, fresh: null, freshNote: 'no build' }).state).toBe('NOT GREEN');
       expect(g.readWalk(base)).toMatchObject({ state: 'PASS' });
-      expect(g.readWalk(base).text).toContain('4 of 4 stills kept');
+      expect(g.readWalk(base).text).toContain('4 of 4 screens and windows with every still kept');
     });
     it('fails on a screen and window with no still and on a still that is gone', () => {
       expect(g.readWalk({ ...base, record: { dist, stills: stills.slice(1) } }).text).toContain('1 screen and window with no still: pause in wide');
       expect(g.readWalk({ ...base, exists: (p: string) => !p.includes('title-phone') }).text).toContain('1 still named and gone');
+    });
+    it('takes more than one still a screen and window, a still under the record\'s folder, and the walk\'s own word', () => {
+      const more = [...stills, { screen: 'title', window: 'wide', still: 'title-wide-large.png' }];
+      const under = { ...base, path: 'out/walk/walk.json', record: { dist, stills: more, pass: true, whole: true } };
+      expect(g.readWalk({ ...under, exists: (p: string) => p.startsWith('out/') }).state).toBe('PASS');
+      expect(g.readWalk({ ...under, exists: (p: string) => p.startsWith('out/') && !p.includes('large') }).text).toContain('1 still named and gone: title-wide-large.png');
+      expect(g.readWalk({ ...base, record: { dist, stills, pass: false } }).state).toBe('FAIL');
+      expect(g.readWalk({ ...base, record: { dist, stills, whole: false } }).state).toBe('FAIL');
     });
   });
 
