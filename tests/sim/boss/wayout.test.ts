@@ -294,12 +294,23 @@ describe('the one measure of every card (LR471 (1), game-plan/LEAD-RULINGS.md l.
     }
   });
 
-  it("the rider's pivot has to get to the nearest point of the disk, not to its centre: in the open ring the cry is played from the distance that gives", () => {
+  it("the rider's pivot has to get to the nearest point of the disk, not to its centre: in the open ring the cry is played from the distance that gives, the ride out of the giant's body counted in whole ticks (addendum 008 rule 3)", () => {
     const f1 = giant(1, 2);
     const cry = planNumber('giant.warcry.radius_L');
+    const tellS = planNumber('giant.warcry.tell_s');
     // The disk's centre stands boss_safe_gap_L / 2 outside the cry; the pivot rides to way_out_clear_L / 2 short of it.
-    const from = cry + fromDamage(f1) - centreIn(f1, planNumber('giant.warcry.tell_s'));
-    expect(from).toBeGreaterThan(NEAR);
+    const bare = cry + fromDamage(f1) - centreIn(f1, tellS);
+    expect(bare).toBeGreaterThan(NEAR);
+    // From there his circle lies over the giant's body (the cry is told round the giant itself). Addendum 008
+    // rule 3: he first rides out of it, straight out on open ground, and the whole ticks of that are taken
+    // from his reach; from the body's edge it is the same line on to the disk. So the cry is played from where
+    // the way out of the body is as many whole strides as the reach has to spare, and no deeper.
+    const touch = bossBody(f1).radius + f1.data.number('rider_body_radius_L');
+    expect(bare).toBeLessThan(touch);
+    const stride = f1.data.number('knight_ride_speed_L_s') / f1.data.stepHz;
+    const spare = reach(f1, tellS) - (cry + fromDamage(f1) - f1.data.number('way_out_clear_L') / 2 - touch);
+    const from = touch - Math.floor(spare / stride) * stride;
+    expect(from).toBeGreaterThanOrEqual(bare);
     for (const [more, attack] of [[NEAR, 'warcry'], [-NEAR, 'hook']] as const) {
       const f = giant(1, 2);
       const ring = ringOf(f);
