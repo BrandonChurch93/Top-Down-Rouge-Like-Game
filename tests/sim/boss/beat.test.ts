@@ -370,6 +370,138 @@ describe.each(CASES)('a beat\'s helpers and its fall, on the $name', (c) => {
   });
 });
 
+describe.each(CASES)('a beat that asks its joint again (Beat.again) and a mark that locks later (BeatMark.afterS), on the $name', (c) => {
+  /** A beat B at the first attack's joint with `again`; where its joint is asked once more, `then` answers. */
+  function twice(then: (body: Enemy) => Beat | null, over: Partial<Beat> = {}) {
+    const joints: Joint[] = [];
+    const seams: BeatSeams = {
+      beat(_state, _ctx, _fight, body, joint) {
+        joints.push({ ...joint });
+        if (joint.next !== c.first) return null;
+        if (joint.last === '') return beatOf(body, { marks: [], again: true, ...over });
+        return joint.last === 'B' ? then(body) : null;
+      },
+    };
+    const f = fixture(c, seams);
+    run(c, f, () => bag(f).phase === 'beat', 'the beat');
+    return { f, joints, seams };
+  }
+  const beatTicks = (f: F, first: boolean) => f.ctx.ticks(T.tell + (first ? extra(f) : 0)) + f.ctx.ticks(T.strike) + f.ctx.ticks(T.recovery);
+
+  it('at its own end the same joint is asked once more; a beat laid there stands in the same place, whatever it says of itself, and what follows the attack follows the two', () => {
+    const { f, joints } = twice((body) => beatOf(body, { name: 'C', marks: [], instead: false }));
+    const o = bag(f);
+    expect(o.inter).toMatchObject({ name: 'B', again: true, instead: true });
+    ticks(f, beatTicks(f, true) - 1);
+    expect(o.inter!.name).toBe('B');
+    tick(f);
+    // The joint of the first attack, asked again on the tick the beat ended, the beat the last.
+    expect(joints[joints.length - 1]).toEqual({ next: c.first, last: 'B', nth: 1, step: 0, loop: 0 });
+    expect(o.phase).toBe('beat');
+    expect(o.inter).toMatchObject({ part: 'tell', name: 'C', began: f.state.clock.tick, next: c.first, instead: true, again: false });
+    expect(JSON.parse(JSON.stringify(o.inter))).toEqual(o.inter);
+    ticks(f, beatTicks(f, true));
+    // The attack was not played: its rest follows the second beat.
+    expect(o.phase).toBe('rest');
+    expect(o.played).toEqual({ B: 1, C: 1 });
+    expect(joints[joints.length - 1]).toEqual({ next: 'rest', last: 'C', nth: 1, step: 0, loop: 0 });
+  });
+
+  it('with no beat at the joint asked again, the loop is taken up as after any beat played in an attack\'s place', () => {
+    const { f, joints } = twice(() => null);
+    const o = bag(f);
+    ticks(f, beatTicks(f, true));
+    expect(o.phase).toBe('rest');
+    expect(o.played).toEqual({ B: 1 });
+    expect(joints.slice(-2)).toEqual([
+      { next: c.first, last: 'B', nth: 1, step: 0, loop: 0 },
+      { next: 'rest', last: 'B', nth: 1, step: 0, loop: 0 },
+    ]);
+  });
+
+  it('a beat ended early does not ask again: after its stand the loop goes on; a beat played before an attack does not either', () => {
+    const { f, joints, seams } = twice((body) => beatOf(body, { name: 'C', marks: [] }));
+    const o = bag(f);
+    seams.beatTick = () => ({ openS: T.open, coins: 0, skip: 0, slowTo: null });
+    tick(f);
+    seams.beatTick = undefined;
+    expect(o.inter).toMatchObject({ part: 'stand', again: false });
+    until(f, () => o.phase !== 'beat', 'the stand\'s end');
+    expect(o.played).toEqual({ B: 1 });
+    expect(joints.some((j) => j.next === c.first && j.last === 'B')).toBe(false);
+
+    // Before the attack (instead false): the joint is asked again as after every such beat, and what is laid
+    // there says for itself whether it stands in the attack's place.
+    const before = twice((body) => beatOf(body, { name: 'C', marks: [], instead: false }), { instead: false });
+    expect(bag(before.f).inter).toMatchObject({ name: 'B', again: false, instead: false });
+    ticks(before.f, beatTicks(before.f, true));
+    expect(bag(before.f).inter).toMatchObject({ name: 'C', instead: false });
+  });
+
+  /** A beat at the first attack's joint whose second danger mark locks after the test's short time. */
+  function late(afterS: number) {
+    const ring = (body: Enemy): Shape => ({ kind: 'circle', x: body.pos.x + R, y: body.pos.y, r: R / 2 });
+    const seams: BeatSeams = {
+      beat: (_state, _ctx, _fight, body, joint) => (joint.next === c.first && joint.last !== 'B'
+        ? beatOf(body, { marks: [{ shape: { kind: 'circle', x: body.pos.x, y: body.pos.y, r: R }, class: 'Hit' }, { shape: ring(body), class: 'Heavy', once: true, afterS }] })
+        : null),
+    };
+    const f = fixture(c, seams);
+    run(c, f, () => bag(f).phase === 'beat', 'the beat');
+    return { f, seams, ring: ring(f.body) };
+  }
+
+  it('a mark with a time of its own locks that long after the beat\'s first tick, fills to the tell\'s end, is live with the others and spent with them; the way-out check runs at the first tick on every danger mark, with the time of the shortest fill', () => {
+    const { f, ring } = late(T.short);
+    const o = bag(f);
+    const tell = f.ctx.ticks(T.tell + extra(f));
+    const after = f.ctx.ticks(T.short);
+    expect(marksOf(f)).toHaveLength(1);
+    expect(o.inter!.later).toEqual([{ shape: ring, class: 'Heavy', once: true, by: f.body.id, raw: rawOfClass(f, 'Heavy'), at: o.inter!.began + after }]);
+    expect(JSON.parse(JSON.stringify(o.inter))).toEqual(o.inter);
+    const check = f.calls.wayOut[f.calls.wayOut.length - 1]!;
+    expect(check.marks).toHaveLength(2);
+    expect(check.marks[1]).toEqual(ring);
+    expect(check.tellS).toBeCloseTo((tell - after) / f.data.stepHz, 9);
+    ticks(f, after - 1);
+    expect(marksOf(f)).toHaveLength(1);
+    tick(f);
+    expect(marksOf(f)).toHaveLength(2);
+    expect(o.inter!.later).toEqual([]);
+    const mark = marksOf(f)[1]!;
+    expect(mark).toMatchObject({ owner: 'boss', ownerId: f.body.id, class: 'Heavy', phase: 'tell', once: true, raw: rawOfClass(f, 'Heavy'), liveAt: o.until, shape: ring });
+    expect(mark.liveAt).toBe(marksOf(f)[0]!.liveAt);
+    expect(mark.endAt).toBe(marksOf(f)[0]!.endAt);
+    ticks(f, tell - after);
+    expect(o.inter!.part).toBe('strike');
+    expect(marksOf(f).map((h) => h.phase)).toEqual(['live', 'live']);
+    ticks(f, f.ctx.ticks(T.strike));
+    expect(marksOf(f).map((h) => h.phase)).toEqual(['spent', 'spent']);
+  });
+
+  it('a time longer than the tell: the mark locks on the tick before the tell\'s end; a beat ended before a mark locked lays none of it', () => {
+    const { f } = late(T.tell + T.open + T.open);
+    const o = bag(f);
+    const tell = f.ctx.ticks(T.tell + extra(f));
+    expect(o.inter!.later[0]!.at).toBe(o.inter!.began + tell - 1);
+    ticks(f, tell - 2);
+    expect(marksOf(f)).toHaveLength(1);
+    tick(f);
+    expect(marksOf(f)).toHaveLength(2);
+    expect(marksOf(f)[1]!.phase).toBe('tell');
+    tick(f);
+    expect(marksOf(f)[1]!.phase).toBe('live');
+
+    const ended = late(T.short);
+    ended.seams.beatTick = () => ({ openS: T.open, coins: 0, skip: 0, slowTo: null });
+    tick(ended.f);
+    ended.seams.beatTick = undefined;
+    expect(bag(ended.f).inter).toMatchObject({ part: 'stand', later: [] });
+    until(ended.f, () => bag(ended.f).phase !== 'beat', 'the stand\'s end');
+    expect(marksOf(ended.f).filter((h) => h.class === 'Heavy')).toHaveLength(0);
+  });
+});
+
 describe.each(CASES)('a hit on the $name told to its signature', (c) => {
   const END: BeatEnd = { openS: T.open, coins: 0, skip: 0, slowTo: null };
 
