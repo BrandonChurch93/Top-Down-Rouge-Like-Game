@@ -7,8 +7,11 @@
 import { atan2, cos, hypot, sin } from '../../core/math';
 import { settings } from '../../data/index';
 import type { Setting, SettingName } from '../../data/index';
-import { leftOf } from '../contract/index';
-import type { Ctx, DataId, Derived, Enemy, EnemyHit, Json, JsonObject, Slot, State, Tick, Vec } from '../contract/index';
+import { EVENT_TYPES, firstHit, LAID_STATUSES, leftOf, SHOWN_STATUSES } from '../contract/index';
+import type {
+  AnyShape, Ctx, DataId, Derived, Enemy, EnemyHit, Json, JsonObject, LaidStatus, ShownStatus, Slot, State, Tick, Vec, WeaponBeat,
+  WeaponShape,
+} from '../contract/index';
 
 // ---------------------------------------------------------------------------------------------------
 // Units (no number of the game)
@@ -147,7 +150,7 @@ export function animScale(period: number, endS: number): number {
  * (aim_hold_when_empty): the attack starts on the first tick it is true.
  * PICK (BALANCE-weapons.md l.71): a weapon's first attack starts on the first tick it is carried.
  */
-export function cycle(f: Fire, rowSeconds: number, ready = true): boolean {
+export function cycle(f: Fire, rowSeconds: number, ready = true, named: WeaponBeat | null = 'fire'): boolean {
   const next = typeof f.own['nextAt'] === 'number' ? f.own['nextAt'] : f.now;
   if (f.now < next || !ready) {
     f.own['nextAt'] = next;
@@ -156,7 +159,137 @@ export function cycle(f: Fire, rowSeconds: number, ready = true): boolean {
   f.own['nextAt'] = f.now + f.ctx.ticks(periodS(f, rowSeconds));
   f.own['startAt'] = f.now;
   f.own['attackNo'] = (typeof f.own['attackNo'] === 'number' ? f.own['attackNo'] : 0) + 1;
+  // Contract 3 (W3): the start of an attack is the beat `fire`, sent here for every weapon; a weapon whose
+  // clock is not an attack's start names its own beat, or none (null).
+  if (named !== null) beat(f, named, f.state.rider.pos);
   return true;
+}
+
+// ---------------------------------------------------------------------------------------------------
+// A straight floor-level shot and a barrier that stops shots (contract 3, S1)
+
+/**
+ * Where a straight floor-level shot of radius `r` that flies from (x0, y0) to (x1, y1) on this tick ends on
+ * a barrier that stops shots (src/sim/contract/types.ts, Barrier.stopsShots; game-plan/ENEMIES-behaviours.md
+ * l.564, "Straight floor-level projectiles from either side, including the rider's arrows, terminate at the
+ * near edge ... no bounce or penetration"); null when no such barrier is in its way.
+ * PICK (ENEMIES-behaviours.md l.564 names the rider's arrows and no other weapon): of the weapons' shots the
+ * Longbow's arrows alone are straight floor-level shots. The Wild Hunt's arrows curve, a hatchet, a glaive
+ * and a stone are thrown and turn, and every other weapon is an area or a strike with no flight.
+ * PICK (l.564, "at the near edge"): the shot ends where its own circle first touches the barrier's shape.
+ */
+export function shotStop(f: Fire, x0: number, y0: number, x1: number, y1: number, r: number): Vec | null {
+  const stops = (f.state.field.barriers ?? []).filter((b) => b.stopsShots === true);
+  if (stops.length === 0) return null;
+  const met = firstHit(stops, x0, y0, x1, y1, r);
+  return met ? { x: met.x, y: met.y } : null;
+}
+
+// ---------------------------------------------------------------------------------------------------
+
+// The named moments and the shapes for the scene (contract 3: W1, W3, V8; no rule reads them)
+
+/** The contract's word for the slot of a mutation line's beat and shape (events.ts, weaponFired; types.ts, WeaponShape). */
+export const LINE_SLOT = -1;
+
+/** The index in build.weapons of the weapon a Fire is for; a mutation line has none. */
+function slotIndex(f: Pick<Fire, 'id' | 'slot' | 'state'>): number {
+  return f.id.startsWith(MUTATION) ? LINE_SLOT : f.state.build.weapons.indexOf(f.slot);
+}
+
+/** The form a beat and a shape say: the slot's; a mutation line's is the base form. */
+function formOf(f: Pick<Fire, 'id' | 'slot'>): Slot['form'] {
+  return f.id.startsWith(MUTATION) ? 'base' : f.slot.form;
+}
+
+/**
+ * Whether the weapons send their two events of contract 3, weaponFired and statusLaid.
+ * A stand-in on my side, not a rule: on main 4d7e88cd the two names stand in CONTRACT_3_EVENTS and not in
+ * EVENT_TYPES (src/sim/contract/events.ts l.207 to l.226, the contract's pick 14), and the integration bed
+ * faults every event whose name is not in EVENT_TYPES (tests/sim/integration/bed.ts l.326, l.331), so the first
+ * weapon that sends one turns the bed's rides red. Until the names are in EVENT_TYPES the weapons work the two
+ * events out and send neither; the day the contract moves the names, this reads true with no edit here. The
+ * weapons' own tests set `on` and so prove the events as they will be sent. To undo: `on: true`.
+ */
+export const contract3Events = {
+  on: (EVENT_TYPES as readonly string[]).includes('weaponFired') && (EVENT_TYPES as readonly string[]).includes('statusLaid'),
+};
+
+/**
+ * A named moment of a weapon (the event weaponFired): `pos` is where it happens. `last` is given only with
+ * the beat `end`: true when none of that weapon's things is open on the field after it (V8).
+ */
+export function beat(f: Fire, name: WeaponBeat, pos: Vec, last?: boolean): void {
+  const event = { type: 'weaponFired' as const, slot: slotIndex(f), weapon: f.id, form: formOf(f), beat: name, pos: { x: pos.x, y: pos.y } };
+  if (contract3Events.on) f.ctx.emit(last === undefined ? event : { ...event, last });
+}
+
+/** What a weapon says of one of its shapes on a tick it stands. */
+export interface Shown {
+  /** The tick it began and the last tick it is live. */
+  from: Tick;
+  until: Tick;
+  /** 'tell' before it can hit, 'armed' while it waits, 'live' while it hits; absent = 'live'. */
+  phase?: WeaponShape['phase'];
+  /** True on a shot in flight. */
+  flight?: boolean;
+}
+
+/** The shapes said in this call of fire, in the order they were said: the weapons in slot order, then the lines. */
+let said: { key: string; shape: Omit<WeaponShape, 'id'> }[] = [];
+
+/**
+ * One shape of a weapon as it stands on this tick (state.shapes). A weapon says each of its shapes on every
+ * tick it stands; one it does not say is ended. `name` is the shape's own within its weapon for its whole
+ * life (a shot's birth tick and place in the volley, a field's birth tick): the frame keeps the shape's id by
+ * the weapon's id and this name.
+ */
+export function show(f: Fire, name: string, shape: AnyShape, at: Shown): void {
+  const out: Omit<WeaponShape, 'id'> = {
+    slot: slotIndex(f), weapon: f.id, form: formOf(f), from: at.from, until: at.until, phase: at.phase ?? 'live', shape,
+  };
+  if (at.flight) out.flight = true;
+  said.push({ key: `${f.id}|${name}`, shape: out });
+}
+
+/**
+ * A number for a thing a weapon lays (a shot, a field), its own within the slot for the whole run: the
+ * count is kept in the slot's own. A weapon keeps it in the thing and names the thing's shape by it.
+ */
+export function nameOf(f: Fire): number {
+  const n = (typeof f.own['named'] === 'number' ? f.own['named'] : 0) + 1;
+  f.own['named'] = n;
+  return n;
+}
+
+/** Before the weapons tick: nothing is said yet. */
+export function openShapes(): void {
+  said = [];
+}
+
+/**
+ * At the end of step 7: state.shapes written whole, in the order said. A shape keeps its id for its whole
+ * life: the ids of the shapes that stand are kept in build.own (W2) by the weapon's id and the shape's name,
+ * and the count of the ids given beside them; a shape not said on a tick loses its id.
+ */
+export function writeShapes(state: State): void {
+  const own = state.build.own;
+  const before = (own['shapeIds'] ?? {}) as Record<string, number>;
+  const now: Record<string, number> = {};
+  let next = typeof own['shapeNext'] === 'number' ? own['shapeNext'] : 0;
+  const shapes: WeaponShape[] = [];
+  for (const one of said) {
+    // Said twice on a tick under one name: the first stands.
+    if (now[one.key] !== undefined) continue;
+    const id = before[one.key] ?? (next += 1);
+    now[one.key] = id;
+    shapes.push({ id, ...one.shape });
+  }
+  said = [];
+  state.shapes = shapes;
+  if (shapes.length > 0) own['shapeIds'] = now;
+  else delete own['shapeIds'];
+  if (next > 0) own['shapeNext'] = next;
 }
 
 /** True while the window [fromS, toS) of the attack that started at `startAt` is live. */
@@ -370,7 +503,8 @@ export interface HitResult {
 
 /** The forms Smite acts on (BALANCE-build.md l.89 and its recipient table, l.98 to l.106). */
 export function isBig(e: Enemy): boolean {
-  return e.form === 'elite' || e.form === 'namedElite' || e.form === 'giant' || e.form === 'boss';
+  // Contract 3 (B15, types.ts, EnemyForm): "A reader that sorts by form treats a part as the boss's".
+  return e.form === 'elite' || e.form === 'namedElite' || e.form === 'giant' || e.form === 'boss' || e.form === 'part';
 }
 
 /** A body killed by a hit or a mark of this module, in this tick's fire: the mount's mutations read them. */
@@ -379,11 +513,34 @@ export interface Kill { [key: string]: Json; id: number; x: number; y: number; r
 // Filled and emptied inside one call of fire (index.ts takes it at the start and the mutations at the end):
 // nothing of it lives from one tick to the next.
 let kills: Kill[] = [];
+/** How many of `kills` Halo has been asked for already (mutation.ts, payHalo). */
+let haloAt = 0;
 
 export function takeKills(): Kill[] {
   const out = kills;
   kills = [];
+  haloAt = 0;
   return out;
+}
+
+/** The kill effects noted so far in this call of fire, in their order. */
+export function killsNoted(): Kill[] {
+  return [...kills];
+}
+
+/** The kill effects noted this tick that Halo has not been asked for yet; they count as asked from here on. */
+export function killsForHalo(): number {
+  const n = kills.length - haloAt;
+  haloAt = kills.length;
+  return n;
+}
+
+// The ledgers of the mount's mutations for this call of fire (index.ts opens them at its start and shuts them
+// at its end, as `kills`): every damage event of the frame is held to them and written in them.
+let books: Books | undefined;
+
+export function openBooks(gate: Books | undefined): void {
+  books = gate;
 }
 
 /**
@@ -403,7 +560,7 @@ export function bossSteps(e: Enemy, hp: number = e.hp): number {
  * state.departed.
  */
 export function stepped(e: Pick<Enemy, 'form' | 'owner'>): boolean {
-  return e.owner === 'boss' && (e.form === 'boss' || e.form === 'giant');
+  return e.owner === 'boss' && (e.form === 'boss' || e.form === 'giant' || e.form === 'part');
 }
 
 /**
@@ -440,17 +597,88 @@ export function hit(f: Fire, e: Enemy, rowHit: number, options: HitOptions = {})
     if (crit) amount *= num('crit_damage_mult');
     smote = options.smite === true && isBig(e);
     if (smote) amount *= 1 + num('status_smite_bonus');
-    amount *= 1 + num('status_shock_bonus') * takeShock(f.state, e);
-    amount *= 1 + rotOn(f.state, e);
   }
-  const rotted = rotOn(f.state, e) > 0;
-  const before = e.hp;
   const sent: EnemyHit = { enemyId: e.id, amount, weapon: f.id, crit, ...guardFacts(f.state, options) };
-  if (smote) sent.smite = true;
-  const result = f.ctx.modules.enemies.damage(f.state, f.ctx, sent);
-  credit(f.state, f.id, result.dealt);
+  if (smote) {
+    sent.smite = true;
+    if (!smitten.includes(e.id)) smitten.push(e.id);
+  }
+  if (options.plain) {
+    const rotted = rotOn(f.state, e) > 0;
+    const before = e.hp;
+    const result = f.ctx.modules.enemies.damage(f.state, f.ctx, sent);
+    credit(f.state, f.id, result.dealt);
+    noteKills(e, rotted, before, result.killed);
+    return { dealt: result.dealt, killed: result.killed, basis, amount, crit };
+  }
+  const result = deal(f.state, f.ctx, e, sent, takeShock(f.state, e));
+  return { dealt: result.dealt, killed: result.killed, basis, amount: sent.amount, crit };
+}
+
+/** A Shock charge taken off a body: the share of the bonus it pays, and the line of the mount it is, if it is one's. */
+interface Charge { share: number; weapon?: DataId }
+
+/**
+ * ONE damage event under the marks and the ledgers (BALANCE-build.md l.198): `sent.amount` comes in with
+ * every factor but Shock and Rot and goes out as the amount sent. The order is the plan's: "first compute the
+ * hit with all factors other than mutation-owned marks, including the best live weapon Rot if any. Apply a
+ * mutation-owned Shock bonus first. Then add only the further HP gained by replacing the weapon Rot
+ * multiplier with the stronger mutation multiplier, or adding mutation Rot if none was live. Charge each
+ * increase to its contributing line. If there is not enough room for that bonus, clip just the bonus and
+ * still land the underlying hit; consume the Shock as normal. For a direct mutation hit, charge the
+ * underlying damage to its own line before a separate line's mark gains."
+ * The event's own id is a weapon's (no ledger: all the room there is) or a line's (its own ledger).
+ * PICK (BALANCE-build.md l.198, "Do not add overkill, warded damage or phase-gated overflow to the
+ * ledgers", names no split of a hit the body took less of than was sent): each part is written in its
+ * ledger by the share of the sent amount the body took.
+ */
+export function deal(state: State, ctx: Ctx, e: Enemy, sent: EnemyHit, charge: Charge | null = null): { dealt: number; killed: boolean } {
+  const own = sent.weapon ?? '';
+  const mine = charge !== null && charge.weapon === undefined;
+  const shockMult = charge ? 1 + num('status_shock_bonus') * charge.share : 1;
+  // A weapon's own charge is a factor of the hit itself.
+  const base = mine ? sent.amount * shockMult : sent.amount;
+  const rot = rotParts(state, e);
+  const best = Math.max(rot.weapon, rot.line);
+  // The hit as it stands when no ledger clips it: Shock, then the strongest Rot.
+  const whole = sent.amount * shockMult * (1 + best);
+  const underWhole = base * (1 + rot.weapon);
+  const under = books ? Math.min(underWhole, books.room(own)) : underWhole;
+  let held = own.startsWith(MUTATION) ? under : 0;
+  let byShock = 0;
+  let byRot = 0;
+  let clipped = under < underWhole;
+  if (charge && !mine) {
+    const want = under * (shockMult - 1);
+    byShock = books ? Math.min(want, books.room(charge.weapon!, held)) : want;
+    clipped ||= byShock < want;
+    held += byShock;
+  }
+  if (rot.line > rot.weapon) {
+    const want = ((under + byShock) * (rot.line - rot.weapon)) / (1 + rot.weapon);
+    byRot = books ? Math.min(want, books.room(rot.by!, held)) : want;
+    clipped ||= byRot < want;
+  }
+  const marked = byShock > 0 || byRot > 0;
+  sent.amount = clipped || !marked ? under + byShock + byRot : whole;
+  // A line's own event and a status's tick that come to nothing are not sent; a weapon's hit always is.
+  if (sent.amount <= 0 && (own.startsWith(MUTATION) || sent.kind === 'status')) return { dealt: 0, killed: false };
+  const rotted = best > 0;
+  const before = e.hp;
+  const result = ctx.modules.enemies.damage(state, ctx, sent);
+  credit(state, own, result.dealt);
+  if (books && result.dealt > 0) {
+    const took = result.dealt / sent.amount;
+    if (marked) {
+      books.paid(own, under * took);
+      if (byShock > 0) books.paid(charge!.weapon!, byShock * took);
+      if (byRot > 0) books.paid(rot.by!, byRot * took);
+    } else {
+      books.paid(own, result.dealt);
+    }
+  }
   noteKills(e, rotted, before, result.killed);
-  return { dealt: result.dealt, killed: result.killed, basis, amount, crit };
+  return result;
 }
 
 /**
@@ -492,7 +720,8 @@ interface StatusBag {
   chillShare?: number[];
   frozenUntil?: Tick;
   freezeImmuneUntil?: Tick;
-  shock?: { until: Tick; from: Tick; share?: number };
+  /** `weapon`: the line of the mount the charge is, while no weapon's own charge stands in its place. */
+  shock?: { until: Tick; from: Tick; share?: number; weapon?: DataId };
   rot?: Mark[];
   rootUntil?: Tick;
   slow?: { until: Tick; loss: number };
@@ -509,8 +738,39 @@ function alive(e: Enemy): boolean {
 
 /** True for a giant or a boss: the hard bodies of the recipient table. */
 function hardBody(e: Enemy): boolean {
-  return e.form === 'giant' || e.form === 'boss';
+  return e.form === 'giant' || e.form === 'boss' || e.form === 'part';
 }
+
+/** The statuses the event statusLaid names: what a Fire or a Clock must carry to say who laid one. */
+type Layer = Pick<Fire, 'state'> & { id?: DataId };
+
+/**
+ * Who laid each status first since the statuses were last shown, by the body's id and the status. It is no
+ * state of the run: it is filled and emptied inside one tick (a Freeze laid by another step waits here for
+ * step 7 at most), and it is kept by the run's state so that two runs in one process never share it.
+ */
+const layers = new WeakMap<State, Map<string, DataId>>();
+
+/**
+ * Contract 3 (W4): a status was laid on a body that did not hold it; `weapon` is what laid it (a weapon's
+ * id, a line's `mutation_<line>`, a relic's id for the Phial's Freeze). The layer is noted here; the event
+ * statusLaid is sent by showStatuses.
+ * PICK (src/sim/contract/events.ts, statusLaid, "a status was laid on a body that did not hold it; sent on
+ * that tick only"): the event is sent once for a body and a status, at the end of step 7 of the tick the
+ * body starts to show the status (Enemy.shown gains it), under the first that laid it on that tick. A Shock
+ * spent by a hit and laid again inside one tick is so told once and not for every bolt, and Chill's stacks
+ * that a Freeze takes on the tick they are laid are told as the Freeze alone.
+ */
+function laid(f: Layer, e: Enemy, status: LaidStatus): void {
+  if (f.id === undefined) return;
+  let noted = layers.get(f.state);
+  if (!noted) layers.set(f.state, (noted = new Map()));
+  const key = `${e.id}|${status}`;
+  if (!noted.has(key)) noted.set(key, f.id);
+}
+
+/** The bodies a hit took the Smite bonus on in this call of fire: Smite is a flag of the hit (BLD l.89), shown on its tick. */
+let smitten: number[] = [];
 
 /**
  * Bleed: `stacks` entries, each with its own timer. At the full count the stack earliest to expire is
@@ -519,6 +779,7 @@ function hardBody(e: Enemy): boolean {
 export function addBleed(f: Fire, e: Enemy, basis: number, seconds: number, stacks = 1): void {
   if (!alive(e)) return;
   const s = bag(e);
+  if (!s.bleed?.some((d) => d.until > f.now)) laid(f, e, 'bleed');
   const list = (s.bleed ??= []);
   const max = num('status_bleed_max_stacks');
   for (let i = 0; i < stacks; i++) {
@@ -561,6 +822,7 @@ export function addBurn(f: Fire, e: Enemy, basis: number): void {
   if (!alive(e)) return;
   const s = bag(e);
   const shot: BurnShot = { until: f.now + f.ctx.ticks(num('status_burn_s')), basis, weapon: f.id, born: f.now };
+  if (!s.burn?.shots.some((x) => x.until > f.now)) laid(f, e, 'burn');
   const burn = (s.burn ??= { next: f.now + f.ctx.ticks(num('status_dot_tick_s')), shots: [] });
   // The same source at the same strength again: its Burn's timer is renewed, and it stays as old as it was.
   const mine = burn.shots.find((x) => x.weapon === shot.weapon && x.basis === shot.basis);
@@ -579,10 +841,29 @@ export function addBurn(f: Fire, e: Enemy, basis: number): void {
 export function addRot(f: Fire, e: Enemy, seconds: number, bonus = num('status_rot_damage_taken')): void {
   if (!alive(e)) return;
   const list = (bag(e).rot ??= []);
+  if (!list.some((m) => m.until > f.now)) laid(f, e, 'rot');
   const until = f.now + f.ctx.ticks(seconds);
   const mine = list.find((m) => m.weapon === f.id && m.bonus === bonus);
   if (mine) mine.until = Math.max(mine.until, until);
   else list.push({ until, bonus, weapon: f.id });
+}
+
+/**
+ * The Rot on a body now by who laid it (BALANCE-build.md l.171, "mutation Blight accounts only for what it
+ * adds above any simultaneously live weapon Rot"): the strongest unexpired mark of a weapon, the strongest of
+ * a line of the mount, and that line.
+ */
+function rotParts(state: State, e: Enemy): { weapon: number; line: number; by: DataId | null } {
+  const out: { weapon: number; line: number; by: DataId | null } = { weapon: 0, line: 0, by: null };
+  for (const m of bag(e).rot ?? []) {
+    if (m.until <= state.clock.tick) continue;
+    if (!m.weapon.startsWith(MUTATION)) out.weapon = Math.max(out.weapon, m.bonus);
+    else if (m.bonus > out.line) {
+      out.line = m.bonus;
+      out.by = m.weapon;
+    }
+  }
+  return out;
 }
 
 /** The Rot bonus on a body now: the strongest unexpired mark, 0 when none. */
@@ -601,18 +882,24 @@ export function addShock(f: Fire, e: Enemy, share = 1): void {
   if (!alive(e)) return;
   const s = bag(e);
   const live = s.shock && s.shock.until > f.now ? s.shock.share ?? 1 : 0;
+  if (!(s.shock && s.shock.until > f.now)) laid(f, e, 'shock');
   const best = Math.max(live, share);
+  // Whose the charge is: a weapon's as soon as a weapon lays it (a weapon's charge is whole, so never the
+  // weaker); a line's when the line lays the stronger one, or renews its own.
+  const line = !f.id.startsWith(MUTATION) ? undefined : share > live ? f.id : s.shock?.weapon;
   s.shock = { until: f.now + f.ctx.ticks(num('status_shock_s')), from: f.now };
   if (best !== 1) s.shock.share = best;
+  if (line !== undefined) s.shock.weapon = line;
 }
 
-/** Consume the body's Shock charge if one stood before this hit: the share of the bonus it pays, 0 when none. */
-function takeShock(state: State, e: Enemy): number {
+/** Consume the body's Shock charge if one stood before this hit: null when none. */
+function takeShock(state: State, e: Enemy): Charge | null {
   const s = bag(e);
-  if (!s.shock || s.shock.until <= state.clock.tick) return 0;
-  const share = s.shock.share ?? 1;
+  if (!s.shock || s.shock.until <= state.clock.tick) return null;
+  const charge: Charge = { share: s.shock.share ?? 1 };
+  if (s.shock.weapon !== undefined) charge.weapon = s.shock.weapon;
   delete s.shock;
-  return share;
+  return charge;
 }
 
 /** The share of a control's length a body takes (boss_freeze_resistance for elites, giants and bosses). */
@@ -627,7 +914,7 @@ function controlShare(e: Enemy): number {
 export interface Control { share: number; slowMax?: number; freezeMaxS?: number }
 
 /** What a control needs of a firing: the tick, the run's services and the state. */
-export type Clock = Pick<Fire, 'now' | 'ctx' | 'state'>;
+export type Clock = Pick<Fire, 'now' | 'ctx' | 'state'> & { id?: DataId };
 
 /**
  * A Freeze that is no weapon's, on one body (the contract's revision 1: the Stillwater Phial,
@@ -645,6 +932,7 @@ export function freezeFrom(c: Clock, e: Enemy, freezeS: number, hardSlow: number
   const until = c.now + c.ctx.ticks(freezeS * controlShare(e));
   // A Freeze that stands longer is not cut short.
   if ((s.frozenUntil ?? 0) >= until) return;
+  if (!((s.frozenUntil ?? 0) > c.now)) laid(c, e, 'freeze');
   s.chill = [];
   delete s.chillShare;
   s.frozenUntil = until;
@@ -679,8 +967,17 @@ export function freeze(f: Clock, e: Enemy, control?: Control): void {
     slow(f, e, num('hard_body_control_slow'), until);
     return;
   }
+  laid(f, e, 'freeze');
   s.frozenUntil = until;
   e.stunUntil = Math.max(e.stunUntil, until);
+}
+
+/**
+ * True while the body is Frozen: the mark `freeze` and `freezeFrom` lay (status.frozenUntil), read here for a
+ * weapon that asks it (the Frostfire Maelstrom's shatter, BALANCE-weapons.md l.1033).
+ */
+export function frozen(f: Clock, e: Enemy): boolean {
+  return (bag(e).frozenUntil ?? 0) > f.now;
 }
 
 /** Chill: stacks with their own timers; at status_chill_stacks_to_freeze they are consumed by a Freeze. */
@@ -689,6 +986,7 @@ export function addChill(f: Fire, e: Enemy, stacks = 1, control?: Control): void
   const s = bag(e);
   if ((s.frozenUntil ?? 0) > f.now) return;
   const list = (s.chill ??= []);
+  if (!list.some((until) => until > f.now)) laid(f, e, 'chill');
   // The strengths are kept only once a weakened stack has been laid; until then every stack is whole.
   if (control && !s.chillShare) s.chillShare = list.map(() => 1);
   const per = num('status_chill_slow_per_stack');
@@ -735,6 +1033,7 @@ export function root(f: Fire, e: Enemy, seconds: number): void {
   }
   const until = f.now + f.ctx.ticks(seconds * (isBig(e) ? share : 1));
   const s = bag(e);
+  if (!((s.rootUntil ?? 0) > f.now)) laid(f, e, 'root');
   s.rootUntil = Math.max(s.rootUntil ?? 0, until);
 }
 
@@ -769,27 +1068,21 @@ export function push(f: Fire, e: Enemy, from: Vec, distance: number): void {
 }
 
 /**
- * A gate on the ticks of Bleed and Burn, by the weapon they are counted under: the room left for a tick's
- * amount, and the note of what it dealt. The mount's mutations hold their marks' ticks to their ledgers so.
+ * The ledgers of the mount's mutations, by the id damage is counted under (mutation.ts gives them): the
+ * room left for an amount of that id, and the note of what it dealt. A weapon's id has all the room there is
+ * and no note. `held` is the health of the same event that is spoken for already in the build's ledger and
+ * not yet written (the underlying hit before a mark's gain).
  */
-export interface DotGate {
-  room(weapon: DataId): number;
+export interface Books {
+  room(weapon: DataId, held?: number): number;
   paid(weapon: DataId, dealt: number): void;
 }
 
-function dotTick(state: State, ctx: Ctx, e: Enemy, d: Pick<Dot, 'basis' | 'weapon'>, share: number, tickS: number, gate?: DotGate): void {
-  let amount = d.basis * share * tickS * (1 + rotOn(state, e));
-  // What a ledger has no room for is dropped, never carried forward (BALANCE-build.md l.196).
-  if (gate) amount = Math.min(amount, gate.room(d.weapon));
-  if (amount <= 0) return;
-  const rotted = rotOn(state, e) > 0;
-  const before = e.hp;
+/** A tick of a Bleed or a Burn: one damage event (deal), with no Shock: a tick is no hit that spends a charge. */
+function dotTick(state: State, ctx: Ctx, e: Enemy, d: Pick<Dot, 'basis' | 'weapon'>, share: number, tickS: number): void {
   // A tick of a status is no direct hit and has no place: no guard halves it (the manager's Part 1 point 1).
-  const sent: EnemyHit = { enemyId: e.id, amount, weapon: d.weapon, crit: false, kind: 'status' };
-  const result = ctx.modules.enemies.damage(state, ctx, sent);
-  credit(state, d.weapon, result.dealt);
-  gate?.paid(d.weapon, result.dealt);
-  noteKills(e, rotted, before, result.killed);
+  // What a ledger has no room for is dropped, never carried forward (BALANCE-build.md l.198).
+  deal(state, ctx, e, { enemyId: e.id, amount: d.basis * share * tickS, weapon: d.weapon, crit: false, kind: 'status' });
 }
 
 /**
@@ -797,7 +1090,7 @@ function dotTick(state: State, ctx: Ctx, e: Enemy, d: Pick<Dot, 'basis' | 'weapo
  * the mark ends), the ends of the marks, and the two fields the contract gives the weapons: slowMult (the
  * greatest single slow; Chill's own stacks add) and stunUntil.
  */
-export function tickStatuses(state: State, ctx: Ctx, gate?: DotGate): void {
+export function tickStatuses(state: State, ctx: Ctx): void {
   const now = state.clock.tick;
   const tickS = num('status_dot_tick_s');
   const every = ctx.ticks(tickS);
@@ -808,7 +1101,7 @@ export function tickStatuses(state: State, ctx: Ctx, gate?: DotGate): void {
       for (const d of s.bleed) {
         if (e.gone || e.hp <= 0) break;
         if (now >= d.next && d.next <= d.until) {
-          dotTick(state, ctx, e, d, num('status_bleed_dps_share'), tickS, gate);
+          dotTick(state, ctx, e, d, num('status_bleed_dps_share'), tickS);
           d.next += every;
         }
       }
@@ -821,7 +1114,7 @@ export function tickStatuses(state: State, ctx: Ctx, gate?: DotGate): void {
         // The one cadence: the first of the Burns that have not ended before this tick pays it (a tick at
         // an expiry is paid before the Burn ends).
         const payer = burn.shots.find((x) => x.until >= burn.next);
-        if (payer) dotTick(state, ctx, e, payer, num('status_burn_dps_share'), tickS, gate);
+        if (payer) dotTick(state, ctx, e, payer, num('status_burn_dps_share'), tickS);
         burn.next += every;
       }
       burn.shots = burn.shots.filter((x) => x.until > now);
@@ -851,6 +1144,52 @@ export function tickStatuses(state: State, ctx: Ctx, gate?: DotGate): void {
     const loss = Math.max(chill, s.slow?.loss ?? 0, s.rootUntil !== undefined ? 1 : 0);
     e.slowMult = Math.max(0, 1 - loss);
   }
+}
+
+/** Before the weapons tick: no hit has taken the Smite bonus yet. */
+export function openSmites(): void {
+  smitten = [];
+}
+
+/**
+ * Contract 3 (E14): what every body shows now, written once a tick at the end of step 7 from the status
+ * bags, in the order of SHOWN_STATUSES; absent = none.
+ * PICK (BALANCE-build.md l.89, "Flag of this hit, not a debuff"): `smite` is shown on the tick a hit on
+ * the body took the Smite bonus, and on that tick only.
+ * PICK (src/sim/contract/types.ts, Enemy.shown, "its `slow` stands for what the scene read from slowMult
+ * before"): `slow` is shown while the body's slowMult is under the whole, whatever slows it (Chill's
+ * stacks, a slow of a weapon, a root), as the scene read it before.
+ */
+export function showStatuses(state: State, ctx: Ctx): void {
+  const now = state.clock.tick;
+  const noted = layers.get(state);
+  for (const e of state.enemies) {
+    if (e.gone) continue;
+    const s = bag(e);
+    const before = e.shown ?? [];
+    const holds: Record<ShownStatus, boolean> = {
+      bleed: s.bleed?.some((d) => d.until > now) === true,
+      burn: s.burn?.shots.some((x) => x.until > now) === true,
+      chill: s.chill?.some((until) => until > now) === true,
+      frozen: (s.frozenUntil ?? 0) > now,
+      rot: s.rot?.some((m) => m.until > now) === true,
+      shock: s.shock !== undefined && s.shock.until > now,
+      smite: smitten.includes(e.id),
+      slow: e.slowMult < 1,
+      root: (s.rootUntil ?? 0) > now,
+    };
+    const shown = SHOWN_STATUSES.filter((name) => holds[name]);
+    if (shown.length > 0) e.shown = shown;
+    else delete e.shown;
+    // Contract 3 (W4): a status the body starts to show on this tick is told laid, by the one that laid it.
+    for (const status of LAID_STATUSES) {
+      const name = status === 'freeze' ? 'frozen' : status;
+      const weapon = noted?.get(`${e.id}|${status}`);
+      if (contract3Events.on && weapon !== undefined && holds[name] && !before.includes(name)) ctx.emit({ type: 'statusLaid', id: e.id, status, weapon });
+    }
+  }
+  layers.delete(state);
+  smitten = [];
 }
 
 // ---------------------------------------------------------------------------------------------------

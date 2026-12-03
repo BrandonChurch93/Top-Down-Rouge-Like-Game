@@ -4,7 +4,7 @@
 // number is read from the data or from the state.
 import { describe, expect, it } from 'vitest';
 import { proseNumber, settingNumber } from '../../../src/data/index';
-import { solidCapsule, solidCircle, solidGap, solidsOf } from '../../../src/sim/contract/index';
+import { PROP_CLASSES, solidCapsule, solidCircle, solidGap, solidsOf } from '../../../src/sim/contract/index';
 import type { Solid } from '../../../src/sim/contract/index';
 import { demoScene } from '../../../src/scenes/level/dev/demo-state';
 import { SOLID_CLASSES, blankItem } from '../../../src/scenes/level/kinds';
@@ -153,7 +153,17 @@ describe('the solid props of a level\'s scene', () => {
     const it: DrawItem = { ...blankItem(), kind: 'solid', id: 7, size: 1, look: 'no_such_class' };
     expect(() => partsOf(it)).toThrow(/no_such_class/);
     const ids = STAND_INS.map((s) => s.id);
-    for (const c of SOLID_CLASSES) expect(ids).toContain(`level.solid.${c}`);
-    expect(rowOf('solid').standIns).toEqual(SOLID_CLASSES.map((c) => `level.solid.${c}`));
+    // Each class of a prop has a stand-in of its own; a pillar is drawn as a Small solid and shares its stand-in.
+    for (const c of PROP_CLASSES) expect(ids).toContain(`level.solid.${c}`);
+    expect(rowOf('solid').standIns).toEqual(PROP_CLASSES.map((c) => `level.solid.${c}`));
+    expect(SOLID_CLASSES.filter((c) => !(PROP_CLASSES as readonly string[]).includes(c))).toEqual(['pillar']);
+  });
+
+  it('draws a Walled Courtyard\'s pillar as a Small solid: the same parts at the same place and size', () => {
+    const r = settingNumber('prop_small_radius_L');
+    const at = (look: string): DrawItem => ({ ...blankItem(), kind: 'solid', id: 7, x: 3, y: -2, size: r, look });
+    const pillar = partsOf(at('pillar'));
+    expect(pillar.length).toBeGreaterThan(0);
+    expect(pillar).toEqual(partsOf(at('small')));
   });
 });

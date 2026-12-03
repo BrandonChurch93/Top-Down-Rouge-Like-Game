@@ -1,5 +1,153 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J POSE ae17e97c on main 4d7e88cd (Dec 3, 2026, 5:14 AM MT)
+
+Branch agent/boss. It holds origin/main 4d7e88cd (T26; the merge 56c10297) and BOSSES P3 c1777721. It does not
+hold J2's newer revs (origin/agent/boss-2 b8a5caf8), DV17 or B INSIDE. Code: ff6c3c0c (J POSE), 5bc0f28e (land
+3), 09ca5806 and 24a6d364 (land 6), 5c613430 (the shown spot's test), 799c4a0b (the two events behind a
+switch), ae17e97c (the steerer's test, tests only).
+
+### MEASURED
+
+- On 799c4a0b, a clean worktree: `npm test` exit 0: 352 files passed, 0 failed; 4,739 tests passed, 0 failed,
+  92 skipped, 14 todo. `npm run build` exit 0. `npx tsc --noEmit -p .` exit 0.
+- On ae17e97c (799c4a0b and tests/sim/boss/over-ride.test.ts alone): `npx tsc --noEmit -p .` exit 0;
+  `npx vitest run tests/sim/boss`: 68 files passed, 949 passed, 0 failed, 10 skipped, 11 todo. No whole run
+  on it (the lead's word of 5:07 AM MT: tests/sim/boss only).
+- A red found by the first whole run (on 24a6d364, before the switch) and its cure: 3 failed tests, the
+  every-tick rides of tests/sim/integration (run-every-tick, run-wide, run-wide-block), each "an event of
+  no kind of the contract: ringFell". The bed knows an event by EVENT_TYPES alone (bed.ts, KINDS) and the
+  cut's new names stand in CONTRACT_3_EVENTS. The bed is not mine. Stand-in on my side: TELLS_NEW_EVENTS
+  (src/sim/boss/index.ts l.1985), off: neither bossEscaped nor ringFell is sent. With it on (not committed
+  so): death.test.ts and roles.test.ts, 51 passed, the events as the contract writes them.
+
+### What it holds, and where each is written (src/sim/boss/index.ts)
+
+- BossFight.role, 'giant' or 'boss', at the warning (l.2164, fightRole l.1995); on bossWarning (l.2169) and
+  on ringLocked (l.378). A lord's row is the lords' own: my index.ts writes nothing there (their wrapper
+  calls lordWarning, lordMove, lordDamage and lordRest in place of mine; STATED, read in lords/index.ts).
+- BossFight.pose on every tick and at a Rise again (showFight l.2028: l.2034, l.2040, l.2054; '' at the last
+  boss's death, l.1913). Words: entry, approach, tell, strike, recovery, rest, opening, wallStun; through a
+  signature's own opening or beat its word (wrongFoot, graftSplit, graft; earned and sign where it names
+  none). For a role of the kit: entry, then the phase word of the role's own bag.
+- Enemy.act on the fight's body (l.2041 for a role, l.2055 for a giant and the Breaker): state, since, until,
+  card, dir.
+- BossFight.ringShown and ringShownOff: at the warning's first tick (l.2166, l.2167) and on every tick
+  (l.2030, l.2031), the same numbers as fight.own's two, which stay until the lead's word.
+  tests/sim/boss/ringshown.test.ts, "near a prop ...": both pairs equal on the tick the fight is made, on
+  every tick of a warning with a prop at the wall and a second that comes to stand partway through it or
+  on its last tick but one, and through the glide the lock leaves; it fails when the contract's pair is
+  not written (tried).
+- Hazard.card on every hazard of the frame's own attacks (l.1196).
+- bossEscaped and ringFell (l.1861, l.1862, l.1912, l.1933), behind TELLS_NEW_EVENTS, off (above).
+- The Breaker's signature of land 3, Bellside Sinkhole (src/sim/boss/breaker-la3.ts; LA3-blighted-mire.md
+  l.31 to l.36), and of land 6, Cracked Step Plates (src/sim/boss/breaker-la6.ts; LA6-ashen-citadel.md l.27
+  to l.31), on new seams of breaker.ts (locked, struck, recovering, tick, over) and BreakerNow.raw. 15 and
+  13 tests.
+- tests/sim/boss/helpers.ts: `inside` takes the contract's AnyShape (A's line, l.349: done); the fixture's
+  field ends a barrier at its `until` (fieldStep), the stand-in for the field's own step.
+- tests/sim/boss/over-ride.test.ts (the lead's order of 5:07 AM MT, for B INSIDE 2): the steerer's test
+  reads the rider's SOLID_INSIDE off the module (absent is off). On: no lock finds him inside the body. Off:
+  locks do, and rule 6 is ridden from them. "Inside" is over the body by more than the soft shove takes him
+  out in one tick (enemy_sep_push_L_s / stepHz). MEASURED in a scratch tree (never pushed), this file alone,
+  4 passed each time: on this branch (no switch): 56 locks over, 10 inside, 56 ridden, 0 hits; with
+  178c0b73, on: 2 over, 0 inside, 2 ridden, 0 hits; with a1d037ad, on: 0, 0, 0, 0; with a1d037ad and the
+  switch set off: 56, 10, 56, 0. Rule 6 itself is asked with the knight put over the body (160 locks, 0
+  hits, on all four).
+  Why not "none over the body" to the last bit: on 178c0b73 two locks of the Breaker find him 0.0022 L over
+  its rim, so that asking is red on 178c0b73 and cannot be green on both, as the order asks.
+
+### PICKS (14 new, and one stand-in)
+
+- src/sim/boss/index.ts (3): fight.role's words 'giant' and 'boss' (the contract's example reads 'breaker');
+  since and until of an act in a phase of no attack are that phase's own; `card` of a role's act is read
+  off the role's bag where its builder writes one, '' where not.
+- src/sim/boss/breaker-la3.ts (6): the bell arm is the Colossus's right, the lip a quarter turn on from its
+  facing; the lip's width is measured along the rim; the lip fits where the rider's body at its ends and
+  middle is inside the ring's wall with no solid between, else plain B2; he reaches the lip between the
+  disk's rim and one rider's body beyond it, within the arc; open_s counts from the recovery's first tick;
+  a Rise again takes the lip off and leaves the disk.
+- src/sim/boss/breaker-la6.ts (5): a cooled plate stays until it is shattered or the fight ends; "under the
+  ring" is any overlap, and the kit alone chooses and aims the Smash; the plates that count are those cooled
+  at the lock; a crack that burns at a shatter cools from that tick; at a Rise again burning cracks cool
+  from that tick and plates stay.
+- STAND-IN: TELLS_NEW_EVENTS off (above); twinSkidS in kit.ts until DV17 is on main.
+
+### NOT DONE
+
+- attackBeat, bossBeat, hazardEnded; `dread` on bossWarning; BossFight.phase; the form `part` (role.ts
+  PART_FORM is J2's and reads 'event'); ring.gates and ring.next.
+- bossEscaped and ringFell are not sent (the switch).
+- LoopOwn.card of the roles (J2's): a role's act carries card ''.
+- The Breaker's signatures of lands 4, 5, 7 and 8: their cards hold measures the data does not name yet
+  (asked of the data agent, 4:33 AM MT). Land 7 also needs a stone the field raises, land 8 a solid that rolls.
+- Cracked Step Plates: "Graze once per second inside" (LA6 l.28) waits for a name of that second; the crack
+  is a hazard with no clock of its own.
+- Bellside Sinkhole's disk stands only where the field has `raise` (the contract's optional call): B's field
+  has none yet (STATED: no `raise` in src/sim/field/ on main 4d7e88cd), so in a real ride no disk stands; the
+  lip and the longer opening do not wait for it (the lip is reckoned off the Smash's own ring).
+- The seam of Crossed Graft is unseen by the scene (BossFight.grounds, CONTRACT 4, N4): a NOT DONE of the
+  look, not of the rules.
+- No picture was looked at.
+
+## J BED on B INSIDE: the two riders at the giant, the switch on and off (Dec 3, 2026, 4:47 AM MT)
+
+The lead's order of 4:38 AM MT (the manager's BUILD-22 point 1 and BUILD-23 point 2). Run in a scratch tree
+that holds agent/boss d28ec7cd and origin/agent/rider-field 178c0b73 (merged there; never pushed, never
+listed). Nothing of it is on this branch but this section. The scratch test is /tmp/wedge/keep/zz-inside.test.ts
+(not committed): the bed's own first ride (tests/sim/integration/bed.ts, `start`, the no-upgrades kiter, seeds
+20261202 and 20261203) until a ring locks; from the lock on the rider's steer is replaced on every tick.
+
+- Rider "middle": steers at the giant's middle, full tilt.
+- Rider "wall": steers straight out of the ring's middle until he is within a tick's ride of the wall, then
+  along the wall, the way the giant's middle lies from him, full tilt.
+- "Over the body" is B's measure (tests/sim/rider/inside.test.ts): apart < reach - sqrt(EPSILON) x reach, the
+  reach being the giant's body radius plus rider_body_radius_L (0.96 L here). A grace is the rider's own
+  graceUntil. "Longest stay" is the longest run of ticks over the body with no grace on any of them.
+- "Hooks told" counts the giant's tells of its Hook; "hit" counts riderHit of the attack "Giant Hook".
+
+MEASURED, the first fight (the giant of LA1.1, ring locked on tick 18180), `WTAG=.. WWAY=.. WSEED=..
+npx vitest run tests/sim/boss/zz-inside.test.ts`, 8 runs, each exit 0. The switch off is SOLID_INSIDE = false in
+src/sim/rider/index.ts of the scratch tree, nothing else changed.
+
+| rider | switch | seed | fight ticks | over, outside a grace | longest stay | Hooks told | Hooks hit | the fight's end |
+|---|---|---|---|---|---|---|---|---|
+| middle | on | 20261202 | 977 | 139 | 19 | 4 | 3 | the knight dies on tick 19156 (11 hits) |
+| middle | on | 20261203 | 1,022 | 154 | 19 | 4 | 3 | the knight dies on tick 19201 (12 hits) |
+| middle | off | 20261202 | 10,275 | 10,042 | 9,608 | 62 | 1 | the giant dies on tick 28455 |
+| middle | off | 20261203 | 10,275 | 10,042 | 9,601 | 62 | 1 | the giant dies on tick 28455 |
+| wall | on | 20261202 | 10,341 | 9,897 | 9,492 | 63 | 1 | the giant dies on tick 28521 |
+| wall | on | 20261203 | 10,341 | 9,837 | 9,492 | 63 | 1 | the giant dies on tick 28521 |
+| wall | off | 20261202 | 10,341 | 9,898 | 9,492 | 63 | 1 | the giant dies on tick 28521 |
+| wall | off | 20261203 | 10,341 | 9,838 | 9,492 | 63 | 1 | the giant dies on tick 28521 |
+
+What the lines say:
+
+- The middle-steerer is cured by the switch. Off, he lies under the giant for the whole fight and one Hook of
+  62 hits him (the line of 3:16 AM MT again: 10,275 fight ticks). On, he is over the body outside a grace on
+  139 ticks of 977, never longer than 19 ticks on end (the shove takes him out at enemy_sep_push_L_s after a
+  grace ends), 3 Hooks of 4 hit him, and the no-upgrades knight dies in 16 s of the fight.
+- The wall-steerer is NOT cured: the switch on and off give the same ride to the run's last hash on both seeds
+  (ff093c06bf894111, 954ebf89f2eceedc) but for one tick's count. He lies over the body 9,897 ticks outside a
+  grace, 9,492 on end, and one Hook of 63 hits him.
+- Where he lies (MEASURED, the wall rider, the switch on, seed 20261202, ticks 19329 to 19342, a run cut at
+  tick 21000): the giant stands still with its middle 0.7200 L inside the wall; the knight is on the wall,
+  0.3600 to 0.3801 L from the giant's middle, and rocks along the wall across the giant's foot: 0.110 to
+  0.124 L a tick, one way and back, his steer turning each one or two ticks as the middle passes him.
+  That step is his own tick's ride (0.0667 L) and the shove's way round along the wall added to it (0.05 L):
+  the shove goes his thumb's way (sideOf), and his thumb is along the wall toward the giant's foot, so the
+  shove carries him under the middle, not out. He would be clear 0.89 L along the wall from the foot
+  (sqrt(0.96^2 - 0.36^2)); he never gets farther than 0.12 L. So of the manager's two causes it is (a), the
+  shove's side, with his own step along the flank kept whole (it points across the line to the middle, not
+  at it, so throughBodies takes nothing of it).
+- Why the Hooks miss him (STATED, read in src/sim/boss/index.ts, `front` and `hookFan`): the Hook's fan is
+  measured from the front edge of the body (ENEMIES-bosses.md l.152), the hurt radius from the middle; the
+  knight lies 0.36 to 0.38 L from the middle, behind the fan's point. That is the plan's line, not a pick of
+  the fan; the pick there is which radius the edge is.
+
+NOT DONE: the six no-upgrades rides beside their lines of today (not in the order of 4:38; no whole run).
+The second fight (the Breaker) was reached only by the middle rider with the switch off; no line of it here.
+
 ## J BOSSES P3, code f2f5851a on main 1f6cef35 (Dec 3, 2026, 4:10 AM MT)
 
 Branch agent/boss. It holds origin/main 1f6cef35 (T23; the merge 3c61e181) and origin/agent/boss-2 1ea6a8e2

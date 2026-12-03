@@ -23,12 +23,12 @@ function carrying(items: string[], rank: number): Fixture {
 }
 
 describe('the pool and its recipes', () => {
-  it('holds ten weapons, and the two fusions whose parents are both in it', () => {
+  it('holds every weapon that has a file, and every fusion that has one has both parents in it', () => {
     expect(pool.length).toBe(Object.keys(WEAPONS).length - reachable.length);
     for (const id of reachable) expect(fusions[id]!.parents.every((p) => pool.includes(p))).toBe(true);
-    // No other fusion of the data has both parents in the pool.
-    const others = Object.keys(fusions).filter((id) => !reachable.includes(id));
-    expect(others.every((id) => !fusions[id]!.parents.every((p) => pool.includes(p)))).toBe(true);
+    // Phase 2 (C1, C2): every weapon of the data is in the pool, so a fusion with no file yet has both parents
+    // in it too; which fusions those are is held by registry.test.ts, against the data.
+    expect(pool).toEqual(catalogue['Armoury and build IDs']!.order.filter((id) => fusions[id] === undefined && factsOf(id) !== undefined));
   });
 
   for (const id of pool) {

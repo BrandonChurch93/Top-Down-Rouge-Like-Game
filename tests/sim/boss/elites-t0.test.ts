@@ -129,10 +129,15 @@ describe('an elite alive at a warning, on the real modules', () => {
     expect(ordinary()).toBeGreaterThan(0);
     // The warning is due: the boss module takes it on this step.
     state.due.bossWarning = 0;
+    // Where he stands as the warning's step begins: the place the event names (contract 3, eliteWithdrawn.pos).
+    const stood = { x: elite.pos.x, y: elite.pos.y };
     const first = ride.step();
     const tick0 = state.clock.tick;
     expect(first.some((e) => e.type === 'bossWarning')).toBe(true);
-    expect(first.filter((e) => e.type === 'eliteWithdrawn')).toEqual([{ type: 'eliteWithdrawn', id, body: elite.body, hp, tick: tick0 }]);
+    const gone = first.filter((e) => e.type === 'eliteWithdrawn');
+    expect(gone).toEqual([{ type: 'eliteWithdrawn', id, body: elite.body, hp, pos: stood, tick: tick0 }]);
+    // A copy, not the body's own place: what moves the row later moves no event.
+    expect((gone[0] as Extract<SimEvent, { type: 'eliteWithdrawn' }>).pos).not.toBe(elite.pos);
     const off = enemyById(state, id);
     expect(off === undefined || off.gone).toBe(true);
     expect(state.director.heldElites.map((h) => h.hp)).toEqual([hp]);
@@ -178,9 +183,10 @@ describe('an elite alive at a warning, on the real modules', () => {
     const hp = elite.hp;
     const last = sim.data.level(state.meta.start.level).fights.findIndex((f) => f.last);
     state.due.bossWarning = last;
+    const stood = { x: elite.pos.x, y: elite.pos.y };
     const first = ride.step();
     const tick0 = state.clock.tick;
-    expect(first.filter((e) => e.type === 'eliteWithdrawn')).toEqual([{ type: 'eliteWithdrawn', id: elite.id, body: elite.body, hp, tick: tick0 }]);
+    expect(first.filter((e) => e.type === 'eliteWithdrawn')).toEqual([{ type: 'eliteWithdrawn', id: elite.id, body: elite.body, hp, pos: stood, tick: tick0 }]);
     const off = enemyById(state, elite.id);
     expect(off === undefined || off.gone).toBe(true);
     const lockAt = sim.ctx.ticks(sim.data.number('boss_warning_s'));

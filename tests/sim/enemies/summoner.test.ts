@@ -219,6 +219,15 @@ describe('Raise, Summoner', () => {
     expect(summoner.think(state, ctx, e, bed.host)).toBe('busy');
     expect(e.pos.x).toBeCloseTo(0 - stride);
     expect(e.pos.y).toBeCloseTo(0);
+    // The retreat (l.362, `summoner_retreat_inside_L`): at Walk, directly away, the rider nearer than that.
+    const retreat = ctx.data.number('summoner_retreat_inside_L');
+    expect(retreat).toBeLessThan(num(RAISE, 'rangeFrom_L'));
+    e.pos = { x: 0, y: 0 };
+    bed.rider({ x: retreat - stride, y: 0 });
+    expect(summoner.think(state, ctx, e, bed.host)).toBe('busy');
+    expect(e.pos.x).toBeCloseTo(0 - stride);
+    expect(e.pos.y).toBeCloseTo(0);
+    expect([e.vel.x, e.vel.y].map((v) => v / ctx.data.stepHz)).toEqual([expect.closeTo(0 - stride), expect.closeTo(0)]);
     e.pos = { x: 0, y: 0 };
     bed.rider({ x: mid(RAISE), y: 0 });
     expect(summoner.think(state, ctx, e, bed.host)).toBe('busy');

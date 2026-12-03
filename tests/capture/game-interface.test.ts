@@ -33,8 +33,10 @@ function fake(window = 'wide') {
 }
 
 /** A run of the fake's modules with steering, a pick on each hand and a Pause, for `stop` steps or to its end. */
-function handMade(seed: number, stop: number | null): ReplayFile {
-  const run = createSim(firstRideStart(), seed, 'computer', buildModules(), { data });
+function handMade(seed: number, stop: number | null, buildCommit?: string, keptAlive = false): ReplayFile {
+  const start = firstRideStart();
+  if (keptAlive) start.keptAlive = true;
+  const run = createSim(start, seed, 'computer', buildModules(), buildCommit === undefined ? { data } : { data, buildCommit });
   let n = 0;
   while (stop === null ? run.state.run.end === null : n < stop) {
     const inputs: InputBody[] = [];
@@ -186,6 +188,49 @@ describe('the run by hand', () => {
     expect(record.checkpoints).toEqual(short.checkpoints);
     expect(calls.replayInfo()).toBeNull();
     expect(() => calls.advance(-1)).toThrow(/whole number/);
+  });
+
+  it('says of a replay whether its ride was a test\'s with the knight kept alive, and starts it with the file\'s switch (RunStart.keptAlive, Contract 3)', async () => {
+    const calls = gameCalls(fake());
+    expect((await calls.loadReplay(short)).keptAlive).toBe(false);
+    expect(Object.hasOwn(short.start, 'keptAlive')).toBe(false);
+    const kept = handMade(short.seed, SHORT_STEPS, undefined, true);
+    expect(kept.start.keptAlive).toBe(true);
+    expect((await calls.loadReplay(kept)).keptAlive).toBe(true);
+    calls.toTick(kept.steps);
+    expect(calls.checkReplay()).toMatchObject({ equal: true, whole: true, matched: kept.checkpoints.length });
+  });
+
+  it('plays a replay under the file\'s own build name, so that the page meets its checkpoints (Game.startRun, Contract 3)', async () => {
+    const name = 'a-build-name';
+    const named = handMade(short.seed, SHORT_STEPS, name);
+    expect(named.buildCommit).toBe(name);
+    expect(named.checkpoints).not.toEqual(short.checkpoints);
+    const calls = gameCalls(fake());
+    expect((await calls.loadReplay(named)).buildCommit).toBe(name);
+    expect(calls.gameState()!.meta.buildCommit).toBe(name);
+    calls.toTick(named.steps);
+    expect(calls.checkReplay()).toMatchObject({ equal: true, whole: true, matched: named.checkpoints.length });
+    // Backwards is from the start again: the name is given again with it.
+    calls.toTick(0);
+    expect(calls.gameState()!.meta.buildCommit).toBe(name);
+    // By hand: the name where one is given, the app's own where not.
+    calls.startRun(structuredClone(named.start), named.seed, named.capRow, name);
+    expect(calls.gameState()!.meta.buildCommit).toBe(name);
+    calls.startRun(structuredClone(named.start), named.seed, named.capRow);
+    expect(calls.gameState()!.meta.buildCommit).toBe(short.buildCommit);
+  });
+
+  it('hands a diagnostic view\'s name on to the Game where the Game has the call, and has no call where it has none', () => {
+    expect('setDiagnostic' in gameCalls(fake())).toBe(false);
+    const asked: string[] = [];
+    const calls = gameCalls(Object.assign(fake(), { setDiagnostic: (view: string) => { asked.push(view); } }));
+    calls.setDiagnostic!('standins');
+    calls.setDiagnostic!('none');
+    expect(asked).toEqual(['standins', 'none']);
+    // The scene's own refusal of a name it has no view for comes through as it is.
+    const refusing = gameCalls(Object.assign(fake(), { setDiagnostic: (view: string) => { throw new Error(`no view "${view}"`); } }));
+    expect(() => refusing.setDiagnostic!('windows')).toThrow(/no view "windows"/);
   });
 
   it('counts the sound events of the run', async () => {

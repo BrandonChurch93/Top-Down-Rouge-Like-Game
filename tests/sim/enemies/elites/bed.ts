@@ -7,7 +7,7 @@
 // their tell, for the card's time), it hurts where the plan says (a live shape that covers the places named and
 // none of the places beside them), and it ends (the recovery, then the cooldown).
 import { expect } from 'vitest';
-import { catalogue } from '../../../../src/data/index';
+import { catalogue, rosters } from '../../../../src/data/index';
 import type { SettingName } from '../../../../src/data/index';
 import { addEnemy, makeFixture } from '../../../../src/sim/contract/index';
 import type { DamageClass, DataId, Enemy, Fixture, Hazard, Vec } from '../../../../src/sim/contract/index';
@@ -38,7 +38,10 @@ export interface EliteBed extends Fixture {
   bag(): EliteBag;
   keys(): CardKeys;
   rider(x: number, y: number): void;
+  /** A walking regular of the elite's own land (the body every rally's When line names). */
   regular(x: number, y: number): Enemy;
+  /** A regular by its shown name. */
+  named(name: string, x: number, y: number): Enemy;
   /** One tick: the clock, the module's flip, the hand's tick, its think (its hold on a held tick), the clean-up. */
   step(n?: number, each?: () => void): void;
   hazards(): Hazard[];
@@ -46,6 +49,40 @@ export interface EliteBed extends Fixture {
   touched(p: Vec): boolean;
   /** With the real rider (`takes`): every hit that landed on him, in order. */
   hits: { tick: number; class: DamageClass; attack: string }[];
+}
+
+/** The word of a body's gait in its land's roster, read here apart from the hand's own reader. */
+export function gaitWord(land: string, name: string): string | undefined {
+  const classes = rosters.find((l) => l.code === land)?.bodies.find((b) => b.name === name)?.fields['Stats']?.classes;
+  return (classes?.['speed'] ?? classes?.['gait'])?.class;
+}
+
+/** The first body of a land's roster that walks: its shown name. */
+export function walkerOf(land: string): string {
+  const found = rosters.find((l) => l.code === land)?.bodies.find((b) => gaitWord(land, b.name) === 'Walk');
+  if (!found) throw new Error(`The roster of ${land} holds no walking body`);
+  return found.name;
+}
+
+/**
+ * CONTRACT 3, E15 (src/sim/contract/types.ts, EnemyAct), asked on every tick of every bed: the body's `act`
+ * reads as the module's keys do. Between cards it holds none; in a card its state is the key's, its `until`
+ * the key's (the shifted one on a held tick), its `card` the heading of the card under way, its `dir` a unit
+ * vector, and the tick lies in it. Every hazard of the body holds the heading of its own card as `card`.
+ */
+export function actHolds(bed: EliteBed): void {
+  const k = bed.keys();
+  const act = bed.e.act;
+  const tick = bed.state.clock.tick;
+  for (const h of bed.hazards()) expect(bed.cards.find((c) => c.heading === h.card)?.name, 'a hazard holds its card\'s heading').toBe(h.attack);
+  if (k.st === 'move') return void expect(act, 'no act between cards').toBeUndefined();
+  expect(act, `an act in the stage ${k.st}`).toBeDefined();
+  expect(act!.state).toBe(k.st);
+  expect(act!.until).toBe(k.until);
+  expect(act!.card).toBe(bed.cards[bed.bag().card]?.heading);
+  expect(act!.since).toBeLessThanOrEqual(tick);
+  expect(tick).toBeLessThan(act!.until);
+  expect(Math.hypot(act!.dir.x, act!.dir.y)).toBeCloseTo(1);
 }
 
 /** The id and the land of a body by its shown name. */
@@ -127,7 +164,8 @@ export function makeEliteBed(elite: string, takes = false): EliteBed {
       state.rider.pos = { x, y };
       state.rider.prev = { x, y };
     },
-    regular: (x, y) => body(found.id, 'regular', x, y, radius),
+    regular: (x, y) => body(idByName(walkerOf(found.land)).id, 'regular', x, y, radius),
+    named: (name, x, y) => body(idByName(name).id, 'regular', x, y, radius),
     step: (n = 1, each) => {
       for (let i = 0; i < n; i++) {
         state.clock.tick += 1;
@@ -153,6 +191,7 @@ export function makeEliteBed(elite: string, takes = false): EliteBed {
           elites.hold(state, ctx, e);
           bed.says = null;
         } else bed.says = elites.think(state, ctx, e, bed.host);
+        actHolds(bed);
         if (takes) {
           riderModule.takeHits(state, ctx);
           for (const ev of ctx.takeEvents()) if (ev.type === 'riderHit') bed.hits.push({ tick: state.clock.tick, class: ev.class, attack: ev.attack });
@@ -278,6 +317,8 @@ export function prove(p: Proof): { bed: EliteBed; seen: Seen } {
   for (const h of first) expect(h.phase).toBe('tell');
   expect(first.some((h) => h.liveAt - began === ctx.ticks(n(tellKey))), 'a mark warns for the card\'s tell').toBe(true);
   expect(bed.keys().st).toBe('tell');
+  // CONTRACT 3, E15: the body's `act` reads the tell from its first tick, with the card's heading and the lock.
+  expect(bed.e.act).toEqual({ state: 'tell', since: began, until: began + ctx.ticks(n(tellKey)), card: p.heading, dir: { x: bed.keys().fx, y: bed.keys().fy } });
   expect(bed.keys().hz).toBe(first[0]!.id);
   expect(Math.hypot(bed.keys().fx, bed.keys().fy)).toBeCloseTo(1);
 
