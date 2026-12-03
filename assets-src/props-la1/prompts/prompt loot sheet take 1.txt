@@ -1,0 +1,10 @@
+A sprite sheet of six small game pickups, cut-outs on a fully transparent background: the six objects of picture 1 painted once more, the same shapes, the same colours, the same view from the front and steeply from above, in the same two rows of three with wide clear empty space between them, none touching another.
+
+Top row, left to right: the slim sky-blue crystal shard; the low cluster of three emerald-green crystals; the broad cut gem of warm ruby red shading to orange-red.
+Bottom row, left to right: the little stack of thick gold coins; the small round pouch of brown leather tied with a cord, two gold coins at its foot; the wide open sack of dark leather heaped with gold coins that spill over its front.
+
+Each object has a crisp dark outline all round it, as in picture 1. No shadow at all: nothing under or beside any object, no ground, no floor, no grass; the game lays the shadows itself.
+
+Style and finish: the hand-painted game art of picture 2 (the finished game view; see its blue crystals and its gold coins on the grass): rich painterly colour, a little worn and hand-brushed rather than glossy, few and large facets and parts, so that each still reads when it is drawn only 30 pixels tall. Light from the upper left; a small bright light on the crystals' upper facets and no glow round them.
+
+No letters, no numbers, no symbols, no emblems, no crimson, no magenta, no pink, no sparkle stars, no glow, no shadow, no people, no frame, no border, no background colour, no text.

@@ -9,6 +9,7 @@ import type { InputBody, Modules, Sim, SimEvent } from '../../../src/sim/index';
 import { boss, bossOwn } from '../../../src/sim/boss/index';
 import { rider } from '../../../src/sim/rider/index';
 import { NEAR, bossBody, bossFixture, enter, events, hazard, hit, hookMeasure, own, rideRound, tick, ticks, until, untilPhase, warn } from './helpers';
+import { wrongFootOwn } from '../../../src/sim/boss/breaker-la1';
 import type { BossFixture } from './helpers';
 
 /** The rest the rider asks for at a Rise again. */
@@ -144,10 +145,10 @@ describe('boss.rest, the rest after a Rise again', () => {
       tick(f);
     }
     expect(own(f).phase).toBe('rest');
-    expect(own(f).turns.length).toBeGreaterThan(0);
+    expect(wrongFootOwn(f.state.boss!).turns.length).toBeGreaterThan(0);
     rest(f);
-    expect(own(f).turns).toEqual([]);
-    expect(own(f).faceSet).toBe(false);
+    expect(wrongFootOwn(f.state.boss!).turns).toEqual([]);
+    expect(wrongFootOwn(f.state.boss!).faceSet).toBe(false);
   });
 
   it("helpers stay; the giant starts again from its inherited move's place of the loop", () => {

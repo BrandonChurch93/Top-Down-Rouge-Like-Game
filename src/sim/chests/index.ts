@@ -372,6 +372,10 @@ function payUnopened(state: State, ctx: Ctx): number {
   // The field calls this at every Clear, with or without a gem to settle. The cards own xp.handQueue and drop
   // what is pending in it at their first call from Clear on (exact-rules F4): a gain of no experience is that
   // call, so that no hand stays owed in the state when the settlement credits nothing.
+  // CONTRACT 3 (C1; src/sim/contract/README.md, "What each owner fills"): the cards' atClear stands in this
+  // call's place, and the cards have it. This call goes in the rev after the field's beginClear calls
+  // cards.atClear (the field's row of the same table): until then it is the only call that drops the hands
+  // at a Clear with no gem to settle.
   ctx.modules.cards.gainXp(state, ctx, 0, CLEAR_SOURCE);
   let paid = 0;
   for (const chest of state.field.chests) {

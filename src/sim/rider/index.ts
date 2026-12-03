@@ -412,9 +412,57 @@ function kindOf(state: State, contact: boolean, from: number, owner: 'enemies' |
   return (owner ?? maker?.owner) === 'boss' ? 'boss' : 'tell';
 }
 
+/**
+ * The switch of the solid body inside as at its rim (the manager's mail BUILD-22, Dec 3, 2026, 3:39 AM MT,
+ * point 1: "One switch, on"; his ruling, not a pick). The grace is not touched (BALANCE-feel.md l.251). After
+ * it a giant's, a boss's or a lord's body is solid again by l.250, inside as at its rim: while his circle
+ * lies over such a body and no grace runs, the part of his own step that points at the body's middle is not
+ * taken, the part along the flank is kept whole, and the shove of addendum 008 carries him out. On:
+ *  - the shove's thumb (sideOf) is his steer as his step keeps it, less the part that points at the body's
+ *    middle: a knight who steers at the middle of a body that stands over him at a wall has no thumb along
+ *    the wall, and the shove takes him out the shorter way. MEASURED before it, Dec 3, 2026 (a giant
+ *    enemy_boss_body_radius_L inside a Courtyard wall, the knight between its middle and the wall, steering
+ *    at its middle on every tick): he lay over it on 600 ticks of 600; the thumb read whole had a part along
+ *    the wall back toward the middle, and the shove went "his way" back under the body;
+ *  - at the rim, of a step that would end inside the body the part at its middle is taken to the rim and no
+ *    farther (throughBodies): he stands on the rim, and does not step into the body and wait for the shove;
+ *  - where the shove moves nothing because neither side is free (addendum 008, rule 2, fifth bound) his step
+ *    is taken whole and that body's shove is not laid on it (throughBodies, shutIn; "zero hard pin",
+ *    BALANCE-feel.md l.250);
+ *  - where a line of the plan carries him through a body, that line governs: the grace (phasing), and the
+ *    Herald on its wide stilts (standOf; ENEMIES-bosses.md l.128 and its card l.166).
+ * Regular enemies and elites are not touched; a lord's body is as a boss's (addendum 008, rule 7); the shove
+ * takes nothing from his riding. Off: the rider is as he was before the ruling. To undo, false here.
+ */
+export const SOLID_INSIDE = true;
+
+/**
+ * The key of the boss fight's own state under which the Hollow Herald keeps its stilts (the boss module's
+ * BETWEEN_THE_STILTS_KEY, src/sim/boss/warlord-la7.ts; `wide` is true while they are planted wide). A name,
+ * read here as the manager's mail BUILD-22 orders: "read V1's fight.own['warlord.la7'].wide".
+ */
+const STILTS_KEY = 'warlord.la7';
+
+/**
+ * True for the Herald of LA7 while its stilts are planted wide (ENEMIES-bosses.md l.128: "One case gives no
+ * shove: the Herald of LA7 while its stilts are planted wide"; its card, LA7-gloaming-glade.md l.166: "While
+ * the stilts are planted wide the Herald's body gives no shove ... and the stilts are thin posts that do not
+ * block the knight"): he rides straight under it.
+ */
+function onWideStilts(state: State, e: Enemy): boolean {
+  if (!SOLID_INSIDE) return false;
+  const fight = state.boss;
+  if (fight === null || fight.enemyId !== e.id) return false;
+  const stilts = fight.own[STILTS_KEY];
+  return typeof stilts === 'object' && stilts !== null && !Array.isArray(stilts) && stilts['wide'] === true;
+}
+
 /** How a body stands against the rider's mount (BALANCE-feel.md l.249, l.250). */
 type Stand = 'small' | 'heavy' | 'solid' | 'none';
-function standOf(form: string, hpClass: string): Stand {
+function standOf(state: State, e: Enemy): Stand {
+  const form: string = e.form;
+  const hpClass: string = e.hpClass;
+  if (onWideStilts(state, e)) return 'none';
   if (form === 'giant' || form === 'boss' || hpClass === 'Boss' || hpClass === 'Lord') return 'solid';
   if (form === 'elite' || form === 'namedElite' || hpClass === 'Heavy' || hpClass === 'Elite') return 'heavy';
   if (hpClass === 'Fodder' || hpClass === 'Light' || hpClass === 'Medium') return 'small';
@@ -433,22 +481,42 @@ function standOf(form: string, hpClass: string): Stand {
  * the small ones sideways is the enemies module's. No body is moved here and no place is corrected: the
  * place is shoveOff's, for the solid bodies alone.
  */
-function throughBodies(state: State, ctx: Ctx): void {
+function throughBodies(state: State, ctx: Ctx): readonly Enemy[] {
   const r = state.rider;
   const body = ctx.data.number('rider_body_radius_L');
+  let whole: Enemy[] | null = null;
   let small = 0;
   let heavy = false;
   let vx = r.vel.x;
   let vy = r.vel.y;
   for (const e of state.enemies) {
     if (e.gone) continue;
-    const stand = standOf(e.form, e.hpClass);
+    const stand = standOf(state, e);
     if (stand === 'none') continue;
     const nx = e.pos.x - r.pos.x;
     const ny = e.pos.y - r.pos.y;
     const reach = body + e.radius;
     const dSq = nx * nx + ny * ny;
-    if (dSq > reach * reach) continue;
+    if (dSq > reach * reach) {
+      // The rim of a solid body (the manager's mail BUILD-22, point 1: "solid again by l.250, inside as at
+      // its rim"): of a step that would end inside it, the part at its middle is taken to the rim and no
+      // farther; the part along the flank is whole.
+      // PICK (game-plan/BALANCE-feel.md l.250, "solid-slide (tangent slide at full tangent speed, zero hard
+      // pin)", and the ruling name no step that begins outside the rim and ends inside it): that step ends
+      // on the rim. MEASURED before it, Dec 3, 2026: a shove ends him on the rim to the machine's last
+      // digit, to either side of it; from the far side his next step at the body's middle was taken whole,
+      // a step deep into the body, the shove took two ticks to put him out again, and he rocked at the rim
+      // for as long as he steered so. To undo: `continue` here for every body, as before the ruling.
+      if (!SOLID_INSIDE || stand !== 'solid') continue;
+      const d = Math.sqrt(dSq);
+      const inward = (vx * nx + vy * ny) / d;
+      const most = (d - reach) / stepSeconds();
+      if (inward > most) {
+        vx -= ((inward - most) * nx) / d;
+        vy -= ((inward - most) * ny) / d;
+      }
+      continue;
+    }
     if (stand === 'small') {
       small += 1;
       continue;
@@ -463,6 +531,12 @@ function throughBodies(state: State, ctx: Ctx): void {
     let tx = vx - inward * ux;
     let ty = vy - inward * uy;
     if (stand === 'solid') {
+      // The manager's mail BUILD-22, point 1: where the shove moves nothing because neither side is free,
+      // his step is taken whole (zero hard pin).
+      if (SOLID_INSIDE && shutIn(state, ctx, e, reach, dSq)) {
+        (whole ??= []).push(e);
+        continue;
+      }
       vx = tx;
       vy = ty;
       continue;
@@ -486,6 +560,55 @@ function throughBodies(state: State, ctx: Ctx): void {
   if (heavy) mult = Math.min(mult, ctx.data.number('rider_heavy_block_mult'));
   r.vel.x = vx * mult;
   r.vel.y = vy * mult;
+  return whole ?? NO_BODIES;
+}
+
+/** No body: the list of the bodies through which his step of the tick is taken whole, where there is none. */
+const NO_BODIES: readonly Enemy[] = [];
+
+/**
+ * True where he lies inside a solid body and the shove of addendum 008 brings him clear of it round neither
+ * side from where he stands (rule 2, fifth bound: "Where neither side is free it moves nothing"): a corner of
+ * walls or solids that the body stands over. There his own step is taken whole (the manager's mail BUILD-22,
+ * Dec 3, 2026, 3:39 AM MT, point 1: "where the shove moves nothing because neither side is free ... his step
+ * is taken whole (zero hard pin)"): he rides through the body, and past its middle the shove has a free side
+ * again. A knight who does not ride at the body's middle is shoved as before, and stands in the corner as
+ * before. On the rim the shove has nothing to move and the slide is the plan's (BALANCE-feel.md l.250).
+ * PICK (the ruling gives him his step whole and does not say what the body's shove does on that tick;
+ * game-plan/BALANCE-feel.md l.250, "zero hard pin"): on that tick that body's shove is not laid on his step
+ * (move). It could bring him nowhere but back into the corner, against the step the ruling gives him, and
+ * at a tilt whose speed is under the soft pace he would stand: a hard pin. To undo: no body in the list
+ * that throughBodies returns.
+ * Read with his velocity as the steering made it; standingWay leaves the state as it was, to the bit.
+ */
+function shutIn(state: State, ctx: Ctx, body: Enemy, reach: number, dSq: number): boolean {
+  if (!SHOVE_GOES_ROUND) return false;
+  if (reach * reach - dSq <= reach * reach * WAY_HAIR) return false;
+  const { left, right } = bothWays(state, ctx, body, state.rider.pos);
+  return left === null && right === null;
+}
+
+/**
+ * His thumb for a shove's side (sideOf): his steer in parts of the whole tilt. With SOLID_INSIDE it is the
+ * steer as his own step keeps it over the body (throughBodies): less the part that points at the body's
+ * middle. A part that points away from the middle stays. Where the centres are one there is no such part.
+ * PICK (the manager's mail BUILD-22, point 1, says "the shove of addendum 008 carries him out" and does not
+ * name the thumb; kit/addenda/008-a-boss-over-the-knight.md, rule 2: "Where his own steer has a part along
+ * the wall, the shove goes his way", and its leave to build a pick where a measure speaks against a bound;
+ * game-plan/BALANCE-feel.md l.250): the steer the shove goes with is the steer his step keeps. MEASURED (see
+ * SOLID_INSIDE): with the whole steer for a thumb a knight who steers at the body's middle is never carried
+ * out. To undo: the whole steer here.
+ */
+function thumbOf(r: State['rider'], body: Enemy): Vec {
+  const sx = r.steer.x / STEER_GRID;
+  const sy = r.steer.y / STEER_GRID;
+  if (!SOLID_INSIDE) return { x: sx, y: sy };
+  const mx = body.pos.x - r.pos.x;
+  const my = body.pos.y - r.pos.y;
+  const d = Math.sqrt(mx * mx + my * my);
+  if (d === 0) return { x: sx, y: sy };
+  const inward = Math.max(0, (sx * mx + sy * my) / d);
+  return { x: sx - (inward * mx) / d, y: sy - (inward * my) / d };
 }
 
 /**
@@ -502,17 +625,16 @@ function throughBodies(state: State, ctx: Ctx): void {
  * velocity is not touched, so his steering is whole. Where the centres are one, the way out is his facing.
  * The bodies in id order. The ring's wall holds him after it (holdInRing): the part of a shove that would
  * pass the wall is taken back along the line from the ring's centre, and what is left runs along the wall.
- * OWED (ENEMIES-bosses.md l.128, "One case gives no shove: the Herald of LA7 while its stilts are planted
- * wide"): with that boss; the state holds no word for it yet.
+ * The Herald of LA7 while its stilts are planted wide gives no shove (ENEMIES-bosses.md l.128; standOf).
  */
-function shoveOff(state: State, ctx: Ctx): Shove[] {
+function shoveOff(state: State, ctx: Ctx, but: readonly Enemy[] = NO_BODIES): Shove[] {
   const r = state.rider;
   const body = ctx.data.number('rider_body_radius_L');
   const soft = ctx.data.number('enemy_sep_push_L_s');
   const dt = stepSeconds();
   const shoves: Shove[] = [];
   for (const e of state.enemies) {
-    if (e.gone || standOf(e.form, e.hpClass) !== 'solid') continue;
+    if (e.gone || standOf(state, e) !== 'solid' || but.includes(e)) continue;
     const dx = r.pos.x - e.pos.x;
     const dy = r.pos.y - e.pos.y;
     const reach = body + e.radius;
@@ -701,11 +823,13 @@ function sideOf(state: State, ctx: Ctx, s: Shove, tx: number, ty: number): Side 
   const r = state.rider;
   const { left, right } = bothWays(state, ctx, s.body, r.pos);
   const part = ctx.data.number('facing_flip_deadzone');
+  // His steer as his step keeps it over the body (SOLID_INSIDE): a steer at the body's middle is no thumb.
+  const steer = thumbOf(r, s.body);
   if (left === null || right === null) {
     if (left === null && right === null) return 0;
     const free: Side = left === null ? -1 : 1;
     // His thumb is on the shut side: the shove does not go against it, and there is no way with it.
-    return ((r.steer.x * tx + r.steer.y * ty) / STEER_GRID) * free < -part ? 0 : free;
+    return (steer.x * tx + steer.y * ty) * free < -part ? 0 : free;
   }
   const lx = left.at.x - right.at.x;
   const ly = left.at.y - right.at.y;
@@ -713,7 +837,7 @@ function sideOf(state: State, ctx: Ctx, s: Shove, tx: number, ty: number): Side 
   // The two ways are one: from here on the wall stops nothing of the shove, and what it stopped on this
   // tick goes the side that way lies on.
   if (!(line > s.reach * WAY_TIE)) return (left.at.x - r.pos.x) * tx + (left.at.y - r.pos.y) * ty < 0 ? -1 : 1;
-  const thumb = (r.steer.x * lx + r.steer.y * ly) / (line * STEER_GRID);
+  const thumb = (steer.x * lx + steer.y * ly) / line;
   if (thumb > part) return 1;
   if (thumb < -part) return -1;
   return right.far < left.far - s.reach * WAY_TIE ? -1 : 1;
@@ -1153,7 +1277,8 @@ export const rider: RiderModule & {
     r.vel.x = own.dirX * speed;
     r.vel.y = own.dirY * speed;
     // In the post-hit grace no enemy body slows or turns him (BALANCE-feel.md l.251).
-    if (speed > 0 && state.enemies.length > 0 && !phasing(state)) throughBodies(state, ctx);
+    // The bodies through which his step is taken whole (SOLID_INSIDE: neither side of the shove is free).
+    const whole = speed > 0 && state.enemies.length > 0 && !phasing(state) ? throughBodies(state, ctx) : NO_BODIES;
     r.prev.x = r.pos.x;
     r.prev.y = r.pos.y;
     const dt = stepSeconds();
@@ -1164,13 +1289,13 @@ export const rider: RiderModule & {
       // His own step is held first, so that a body shoves him from where he really stands: a step through
       // the wall, taken back onto it after the shove, would else slip him under a body the shove never met.
       holdBySolids(state, ctx);
-      const shoves = shoveOff(state, ctx);
+      const shoves = shoveOff(state, ctx, whole);
       const shoved = { x: r.pos.x, y: r.pos.y };
       holdBySolids(state, ctx);
       // The part of a shove that this hold took back goes round the body, along the wall.
       if (shoves.length > 0) roundBodies(state, ctx, shoves, shoved, 0);
     } else {
-      if (state.enemies.length > 0 && !phasing(state)) shoveOff(state, ctx);
+      if (state.enemies.length > 0 && !phasing(state)) shoveOff(state, ctx, whole);
       // What is solid to him holds him last, so no shove ends inside a solid or through the wall.
       holdBySolids(state, ctx);
     }

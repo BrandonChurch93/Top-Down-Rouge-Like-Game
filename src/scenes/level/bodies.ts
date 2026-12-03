@@ -107,6 +107,29 @@ export function deadBodyListedS(): number {
   return deathS;
 }
 
+/** The forms whose body is a fight's own: a giant, a boss, a lord (a lord's body has the form `boss`). */
+export const FIGHT_FORMS: readonly Enemy['form'][] = ['giant', 'boss'];
+
+/**
+ * The seconds a dead body of a fight stays on the scene's list (kit/REQUESTS.md R20; the lead's mail of
+ * Dec 3, 2026, 3:45 AM MT): a dead giant or boss stays for its hitstop and its fall
+ * (game-plan/ENEMIES-bosses.md l.223, l.231), where the regular's time cut its death short.
+ * PICK (the data names no hitstop and no fall of a boss's death yet: R21 asks the names boss_death_hitstop_s,
+ * boss_death_key_s and boss_death_fall_s of the data, and the item's form tells no lord from a boss): a dead
+ * body of a fight is listed for the lord's death, `lord_death_s` (game-plan/ENEMIES-lords.md l.892), the
+ * longest death the plan gives such a body, over a boss's hitstop and fall of l.223. A painter draws nothing
+ * once its own death is spent (src/contracts/world.ts, WorldItem.deadAt), so the longer listing shows
+ * nothing more. Never shorter than a regular's. To undo: the sum of R21's two names for a giant and a boss.
+ */
+export function deadFightBodyListedS(): number {
+  return Math.max(settingNumber('lord_death_s'), deadBodyListedS());
+}
+
+/** The ticks a dead body of the form `form` stays on the scene's list. */
+export function deadBodyListedTicks(form: Enemy['form']): number {
+  return ticksOf(FIGHT_FORMS.includes(form) ? deadFightBodyListedS() : deadBodyListedS());
+}
+
 /** The side a body looks to with nothing remembered of it: the way it moves; one that stands, to the rider. */
 export function facingAtFirst(e: Enemy, riderX: number, x: number = e.pos.x): 1 | -1 {
   const toward = e.vel.x !== 0 ? e.vel.x : riderX - x;
@@ -146,7 +169,6 @@ export class BodyMoments {
   private readonly memo = new Map<number, Memo>();
   private readonly deadShare = facingDeadShare();
   private readonly hold = ticksOf(facingHoldS());
-  private readonly listed = ticksOf(deadBodyListedS());
   /** The bodies that died and are still listed, the oldest first. */
   readonly dead: DeadBody[] = [];
 
@@ -174,11 +196,12 @@ export class BodyMoments {
     const known = m && m.body !== '' ? m : undefined;
     if (!known && !body) return null;
     const facing = m && m.facing !== 0 ? m.facing : body ? facingAtFirst(body, riderX) : 1;
+    const form = known ? known.form : body!.form;
     const dead: DeadBody = {
-      id, at: tick, until: tick + this.listed, x, y,
+      id, at: tick, until: tick + deadBodyListedTicks(form), x, y,
       radius: known ? known.radius : body!.radius,
       body: known ? known.body : body!.body,
-      form: known ? known.form : body!.form,
+      form,
       facing,
       since: known ? known.since : body!.onScreenTick >= 0 ? body!.onScreenTick : undefined,
       hitAt: m ? m.hitAt : undefined,

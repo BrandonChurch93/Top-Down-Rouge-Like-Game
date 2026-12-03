@@ -28,7 +28,7 @@ import { addEnemy } from '../contract/index';
 import type { BossFight, Ctx, DamageClass, Enemy, EnemyForm, Json, Shape, SimData, State, Tick, Vec } from '../contract/index';
 
 /** The roles of this hand, by the word the level's row gives them (LevelFight.row.role). */
-export type RoleName = 'Skylord' | 'Warlord' | 'Runner' | 'Marksman' | 'Bombardier';
+export type RoleName = 'Skylord' | 'Warlord' | 'Runner' | 'Marksman' | 'Bombardier' | 'Breaker';
 
 /** What the frame hands a role. */
 export interface Frame {

@@ -3,6 +3,124 @@
 Newest on top. Times in Mountain Time. MEASURED means I ran it and read the output; STATED means a line of
 the plan or of a mail; UNKNOWN means neither.
 
+## Rev 9 in the making, Dec 3, 2026, 4:27 AM MT: the lords on CONTRACT 3 (LORD 009 1 and the wider move)
+
+STATE: BUILT IN A SCRATCH, NOT ON THIS BRANCH YET. The scratch is trial/t24 2a4755c1 with 74798b59's lords
+laid over it; it is never pushed and never merged (a trial branch is for reading only). The work is kept as a
+patch of src/sim/boss/lords/ and tests/sim/boss/lords/ alone (seven rule files and tests touched, 1,348 patch
+lines) and goes on agent/lords after the lead's T26 LANDED mail, on the new main, with its whole run. Until
+then this branch's head stays 74798b59's code.
+
+What it holds (each MEASURED in the scratch: tsc 0; tests/sim/boss/lords 33 files, 475 passed, 0 failed):
+
+- LORD 009 1, the seam's casts dropped for the contract's own names: `FieldModule.clearSolids?` and
+  `RiderModule.shoveWay?` are read as the contract types them, guarded; the tests' casts go with them. The
+  test's stand-in for the field's clearing is gone: `clearing-field.ts` only keeps the calls of the field's
+  own clearing (and throws on a field that has none). MEASURED on the real field, 8 lands x 50 locks: 0 props
+  with a part inside the outer edge after the lock; props cleared at a lock, sums 72, 73, 71, 65, 69, 72, 64,
+  75 for lands 1 to 8. One new test on the contract's stub field: the cleared carry the lock's tick in
+  `clearedAt`, stay in the field's list and are left out of `solidsOf`.
+- B1, B7, B11, what the fight says of itself: `seam.ts shows` writes `fight.phase`, `fight.phases`,
+  `fight.role = 'lord'` and `fight.pose` at the warning and at the end of each of the module's three steps for
+  a lord (move, damage, rest). The lords' own `bossWarning` and `ringLocked` carry `role: 'lord'`.
+- B6: `ring.gate` from the warning's first tick (the side the frame brings him in by).
+- B3, B4: `owe` sends the contract's `lordPhase` and `lordKilled` on their tick and writes
+  `state.stats.lordKilled = { card, mount, opensLand }` at the lock. The bag's `owed` list stays (a reader that
+  came after the tick).
+- V9: `ringFell` once, at the death's end, before `bossKilled`.
+- V3, `bossBeat`: the frame's moments `lordEnters`, `gateReached`, `breakEnds`, `victoryLocked`, `ringBreaks`,
+  `helpersCalled` (when a helper stepped in), `helperReleased`; the cards': V3 `propsRise`, `propsSink`; W5
+  `helpersMoved` (only with a wolf alive); B4 and D3 `bodySinks` (the tick the tell begins) and `bodyRises`
+  (B4: the strike's first tick; D3: the eruption's instant); D7 `pivot` (the instant the first beams go out).
+  A card has a new optional hook `told(c)`, called once the tell stands. These are the names the contract
+  lists for lands 1 to 4 (events.ts, bossBeat).
+- S1: V3's upright pikes are barriers of the field: `standProp` asks `field.raise?` (owner 'boss', the lord's
+  id, `passUntilClear: true`, until the recovery's end) and `sinkProps` asks `field.lower?`; a gate, a death
+  and a Rise again lower them too. A prop names the moment of its end (`LordProp.sinks`), said wherever it is
+  taken off, so a reader that began a thing at `propsRise` always gets `propsSink`.
+- The ride of every level 10 (ride-suite.ts) now takes the loop's own events: `lordPhase` once a gate,
+  `lordKilled` once, `state.stats.lordKilled` at the run's end, the role on the warning and the lock,
+  `ringFell` once before `bossKilled`, the frame's moments once each.
+
+PICKS (2, both in src/sim/boss/lords/seam.ts and frame.ts):
+- the pose words the contract does not list for a lord (types.ts, BossFight.pose: "a lord's are his steps
+  (approach, tell, strike, recovery, rest, break, dying)"): the entrance shows 'entry' (phase 1's word), the
+  wait for an old mark to drain (ENEMIES-lords.md l.33) shows 'rest'. To undo: other words in `POSE`.
+- `propsSink` is said also when a gate, a death or a Rise again takes standing pikes off (ENEMIES-lords.md
+  l.90 "the pikes sink before the next tell" names the card's own end alone). To undo: drop `sinks` from V3's
+  props and say the moment in the card's `done`.
+
+QUESTIONS, each with my pick:
+- B2, the stages 'break' and 'dying'. The frame can write them (a switch in seam.ts,
+  `LORD_WRITES_BREAK_AND_DYING_STAGES`), and it is OFF: MEASURED on trial/t24, every reader outside this
+  folder reads `stage === 'fight'` alone for "the fight is on" (src/ui/binders/boss_bar.ts l.24, src/ui/flow.ts
+  l.27 and l.74, src/ui/edge-marker.ts l.19 and l.109, src/scenes/level/model.ts l.267, src/sim/field/index.ts
+  l.597) and none reads 'break' or 'dying', so with it on the bar and the ring's mark would go for the break's
+  seconds and through the death. MY PICK: off until G and F read the two stages; the pose ('break', 'dying')
+  tells both today. One line turns it on; the test of it turns round with it.
+- The shield has no field on the contract (the break's and a card's own, the manager's ruling C.3). A reader
+  can tell it from the contract alone: after the lock, the lord's body is not `targetable` and the pose is not
+  'dying'. MEASURED on every tick of a whole fight of each of the eight lords: that rule and
+  `lordView(...).shield` never differ. MY PICK: G reads that rule; no ask for CONTRACT 4.
+
+NOT DONE, each with why:
+- the march's moment `step` (sound rows D009, D026, D043, D061): the step length of ENEMIES-lords.md l.840
+  ("a step of about 1.2 L on a 3x body") is in no file of src/data (MEASURED: 0 matches). Asked of the data
+  agent at 4:20 AM MT, low.
+- the neutral entry marks as hazards with `effect: 'none'` (H6): they stay in the bag's `marks`.
+- a helper's hold by `Enemy.holdAttackUntil` (E7): no rule of src/sim/enemies/ reads it on trial/t24
+  (MEASURED), so the hold stays `stunUntil`.
+- lanes as the contract's `box` shape (H1): they stay capsules.
+- the real field on trial/t24 has no `raise` (MEASURED: only the contract's stub has it), so on the real loop
+  V3's pikes stand for the picture and block nothing until the field has it; the frame's side is done and
+  tested on the stub field and on a field with no `raise`.
+
+FAULTS BY HAND, 35, each caught by `tests/sim/boss/lords/contract3.test.ts` (38 tests): role, phase, phases
+and pose not written; `shows` left out after the move, the damage or the rest; `lordPhase`, `lordKilled`, the
+state's record, `ringFell` left out; `ringFell` after `bossKilled`; the role off the warning or the lock;
+`ring.gate` off; the switch on; each of the twelve moments left out or moved by a tick; the barrier's id not
+kept, `passUntilClear` off, its `until` a tick late, `lower` left out, the gate not sinking the pikes, the
+end's moment not said.
+
+ALSO MEASURED in the scratch (4:25 AM MT), the folders that read a fight: tests/sim/boss (the others'),
+tests/sound, tests/ui, tests/sim/contract: 72 files, 71 passed, 1 failed: tests/sim/boss/runner-la7.test.ts,
+an empty suite, the red the lead's mail of 4:17 AM MT names as t24's own (DV16's data), not of this work.
+
+MAILS: J (4:20 AM MT, low): the one line on `fight.role` for a lord (the lords write it themselves; J's
+index.ts writes nothing on a lord's row). Data agent (4:20 AM MT, low): the march's step length under a name.
+A (contract), 4:13 AM MT, FYI read: CONTRACT 3A makes LA2.10 to LA8.10 `lord_level_length_s` long; the frame
+divides the wave clock by `level.lengthS` for the health's growth (frame.ts) and the ride's cap is twice
+`level.lengthS`: both read the level, no number typed, so they move with it; the sums of this report measured
+on LA2.10 to LA8.10 may move at t26.
+
+## Rev 8 SHIELD, Dec 3, 2026: 74798b59, a card's own shield outside a break (L2's ask for F3's wait)
+
+THE MANAGER'S RULING, not a pick: the manager's mail BUILD-22, Dec 3, 2026, 3:39 AM MT, C.3 (in the lead's
+mail of 3:45 AM MT): from the end of F3's strike, while the rider is outside the wall drawn in, the Winter
+Sovereign is "as in a phase break, unhittable and harmless (l.38), shown as one (shield hatch and text cue,
+l.42)". The card is L2's (lands 5 to 8); L2 asked two places of the frame at 3:49 AM MT.
+
+- `frame.ts`: `LordOwn.shielded: boolean` (false at the start; absent in an older save reads as off) and
+  `export function shield(c, on)`: sets it and `body.targetable = !on` (in a break or once dying the frame
+  holds the body untargetable itself and the call leaves it so).
+- `lordDamage`: while it is on every hit is turned away (dealt 0, no `enemyHit`, no gate crossed).
+- `seam.ts lordView`: `shield` is true in a break or while it is on.
+- It does not outlive its card: dropped, with `targetable` true again, at the start of the next tell and at
+  `lordRest` (a Rise again: he is hittable in the rest, l.43).
+- LEFT OUT of L2's list: a reset in `cancel()`. `cancel()` is called by the gate and the death only, both come
+  by a hit, and no hit deals while the shield is on. MEASURED: with the line in and with it out the tests gave
+  the same, so it is not there.
+- "Harmless" is the card's: the frame lays no hazard of its own outside a card.
+- MEASURED: `tests/sim/boss/lords/shield.test.ts` 8 passed (lands 1 to 4 on and off; the next tell; a Rise
+  again; in a break; an older save). Five faults by hand, each caught: the read in lordDamage out (4 fail), the
+  read in lordView out (4), the drop at the next tell out (1), the drop at lordRest out (1), `shield` writing
+  `targetable` in a break (1).
+- 74798b59, the whole run, MEASURED 3:57 to 4:04 AM MT in a fresh worktree: npm test exit 0, 250 files passed,
+  1 skipped; 3,379 passed, 0 failed, 43 skipped; build exit 0 (702 files, 14,877,482 bytes). Its five changed
+  files laid over trial/t24 2a4755c1 (read only): tests/sim/boss/lords 32 files, 428 passed, 0 failed; tsc 0.
+- e5b3d1f9, the whole run, MEASURED 3:49 to 3:57 AM MT in a fresh worktree: npm test exit 0, 249 files passed,
+  1 skipped; 3,371 passed, 0 failed, 43 skipped; build exit 0 (702 files, 14,877,482 bytes).
+
 ## Rev 8 FIX, Dec 3, 2026: e5b3d1f9, two tests mended for trial t24; rule 7's "2 of 469" measured again
 
 No rule moved: two test files only (clear.test.ts, ride-suite.ts). Still on main fa0ae7a1; trial/t24 was

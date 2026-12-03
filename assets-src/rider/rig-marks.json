@@ -1,0 +1,201 @@
+{
+ "note": "The painter's marks: where on the tool's sheets the layers join, in pixels of each sheet from its top left, and the lengths read off the approved figure KN1-1. They place pictures; no size, speed or time of the game stands here. build-rig.py reads them and measures the rest.",
+ "approved": {
+  "file": "references/approved/Dusk Knight - Approved - KN1-1 - Knight on the horse game view left figure of three on sheet KN1 - 1672x941.png",
+  "figureBox": [
+   39,
+   238,
+   829,
+   780
+  ],
+  "note": "pixels of the left figure, from the box's top left; the horse's rump to its muzzle is 1 L (game-plan/BALANCE-feel.md l.19)",
+  "rumpX": 205,
+  "muzzleX": 632,
+  "helmTopY": 62,
+  "footY": 400,
+  "capeLeftX": 5,
+  "capeCollarX": 355,
+  "tailLeftX": 45,
+  "tailRootX": 215
+ },
+ "horse": {
+  "sheet": "assets-src/mount-destrier/original/t2_horse.png",
+  "keys": [
+   "gallop-1",
+   "gallop-2",
+   "gallop-3",
+   "gallop-4",
+   "gallop-5",
+   "gallop-6",
+   "halt-1",
+   "halt-2"
+  ],
+  "markKey": "halt-1",
+  "pivot": [
+   1075,
+   872
+  ],
+  "seat": [
+   1040,
+   614
+  ],
+  "withers": [
+   1080,
+   606
+  ],
+  "dock": [
+   926,
+   648
+  ],
+  "touch": {
+   "note": "the gallop keys that stand on a hoof (2 the hind landing, 3 the drive off the hind toes, 4 the fore landing, 5 the fore support); 1 and 6 are in the air",
+   "keys": [
+    "gallop-2",
+    "gallop-3",
+    "gallop-4",
+    "gallop-5"
+   ]
+  },
+  "polls": {
+   "gallop-1": [
+    338,
+    150
+   ],
+   "gallop-2": [
+    750,
+    150
+   ],
+   "gallop-3": [
+    1178,
+    160
+   ],
+   "gallop-4": [
+    1580,
+    165
+   ],
+   "gallop-5": [
+    336,
+    600
+   ],
+   "gallop-6": [
+    755,
+    598
+   ],
+   "halt-1": [
+    1162,
+    575
+   ],
+   "halt-2": [
+    1582,
+    615
+   ]
+  }
+ },
+ "mane": {
+  "sheet": "assets-src/mount-destrier/original/t2_mane.png",
+  "keys": [
+   "mane-1",
+   "mane-2",
+   "mane-3"
+  ],
+  "overhang": 1.8,
+  "inset": 0.15,
+  "sink": 0.25
+ },
+ "tail": {
+  "sheet": "assets-src/mount-destrier/original/t1_manetail.png",
+  "row": "lower",
+  "keys": [
+   "tail-1",
+   "tail-2",
+   "tail-3"
+  ],
+  "order": [
+   1,
+   0,
+   2
+  ],
+  "rootInset": 0.3
+ },
+ "knight": {
+  "sheet": "assets-src/rider/original/t2_rider.png",
+  "helmTop": [
+   792,
+   143
+  ],
+  "footY": 875,
+  "seat": [
+   677,
+   575
+  ],
+  "collar": [
+   640,
+   290
+  ],
+  "ride": {
+   "note": "how the knight rides the stride, a key of the horse: [how far he lifts out of the saddle, as a share of 1 L; how far he leans, in radians, forward for a rider looking right]. lean: the lean of every gallop key, to the line of the lance and of his back on the approved KN1-1. The painter's eye; no number of the game.",
+   "lean": 0.06,
+   "keys": {
+    "gallop-1": [
+     0.0,
+     -0.03
+    ],
+    "gallop-2": [
+     0.0,
+     0.0
+    ],
+    "gallop-3": [
+     0.03,
+     0.04
+    ],
+    "gallop-4": [
+     0.02,
+     0.05
+    ],
+    "gallop-5": [
+     0.01,
+     0.02
+    ],
+    "gallop-6": [
+     0.0,
+     -0.01
+    ]
+   }
+  }
+ },
+ "cape": {
+  "sheet": "assets-src/rider/original/t1_rider.png",
+  "keys": [
+   "cape-1",
+   "cape-2",
+   "cape-3"
+  ],
+  "widthKey": "cape-2",
+  "order": [
+   1,
+   0,
+   2
+  ],
+  "collarInset": 0.05
+ },
+ "halt": {
+  "note": "how far the tail hangs at a halt, turned about its root, in radians (clockwise on the screen for a rider looking right), and how far the tail and the hanging cape swing about that: the painter's eye, no number of the game",
+  "tailTurn": -1.0,
+  "swing": 0.05
+ },
+ "capeHang": {
+  "sheet": "assets-src/rider/original/t3_cape.png",
+  "keys": [
+   "cape-hang-1",
+   "cape-hang-2",
+   "cape-hang-3"
+  ],
+  "order": [
+   0,
+   1,
+   2
+  ],
+  "claspShare": 0.06,
+  "note": "the cape painted hanging, for the halt: hung by its clasp, the upper right end of each shape; claspShare is how much of the cape's length round that end is taken as the clasp"
+ }
+}
