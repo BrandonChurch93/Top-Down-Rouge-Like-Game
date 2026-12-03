@@ -102,6 +102,11 @@ export interface Core {
   setReduceMotion(word: MotionWord): void;
   setQuickChests(on: boolean): void;
   setDeviceReduceMotion(on: boolean): void;
+  /**
+   * The word of `flashing` the scene's painters are told: the player's own, but the row's middle choice
+   * (reduced) while Reduce Motion is active and the player's is not the last (off).
+   */
+  flashing(): string;
   /** `buildCommit` (contract 3, P2): the commit this run's state carries; where not given, the app's own. */
   startRun(start: RunStart, seed: number, capRow: CapRowName, buildCommit?: string): void;
   seedNextRun(seed: number): void;
@@ -552,6 +557,16 @@ export function createCore(options: CoreOptions): Core {
     calmWas = calm;
   }
   calmFlashing();
+  /**
+   * The word of `flashing` for the scene (the lead's order of Dec 3, 2026, 12:10 PM MT; game-plan/GAME-PLAN-settings.md
+   * l.36, l.96; agreed with the scene agent, 12:14 PM MT: "the player's own of on/reduced/off, but reduced while
+   * Reduce Motion is active and the player's is not off"). The words are the row's own choices, in the plan's order.
+   */
+  function flashingWord(): string {
+    const own = String(store.setting(FLASHING)), row = settingRow(FLASHING);
+    if (row === null || row.kind !== 'choice' || !optionsNow().reduceMotion) return own;
+    return choiceAt(row, own) === 0 ? row.choices[1]! : own;
+  }
   /** One value of the Settings set: the Text size by its own road (a run that stands is told), the others in the store. */
   function setSetting(name: string, value: string | number): void {
     if (name === TEXT_SIZE) core.setTextSize(Number(value)); else store.setSetting(name, value);
@@ -903,6 +918,7 @@ export function createCore(options: CoreOptions): Core {
     setReduceMotion(word) { store.setReduceMotionWord(word); calmFlashing(); },
     setQuickChests(on) { store.setQuickChests(on); },
     setDeviceReduceMotion(on) { deviceCalm = on; calmFlashing(); },
+    flashing: () => flashingWord(),
     startRun(start, seed, capRow, buildCommit) { begin(start, seed, capRow, buildCommit); },
     seedNextRun(seed) { oneSeed = seed; },
     queueInputs(inputs) { queued.push(...inputs.map((i) => ({ ...i }))); },

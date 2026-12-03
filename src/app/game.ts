@@ -45,7 +45,7 @@ import { createLevelScene } from './scene';
 import type { Saves } from './save/index';
 import { choicesOf } from './store';
 import { failedPacks, WorldBoot } from './world';
-import type { TakesQuality, WorldReport } from './world';
+import type { TakesFlashing, TakesQuality, WorldReport } from './world';
 
 /** What the app adds to the contract's Game for its own page and its own checks. */
 export interface AppGame extends Game {
@@ -61,6 +61,10 @@ export interface AppGame extends Game {
   /** The choices of the option Graphics quality, as the plan's settings table names them; and the option set (the scene is told at the next drawing). */
   graphicsQualities(): string[];
   setGraphicsQuality(word: string): void;
+  /** The choices of the setting Flashing, the setting set (the scene is told at the next drawing), and whether Reduce Motion is active. */
+  flashings(): string[];
+  setFlashing(word: string): void;
+  reduceMotion(): boolean;
   /** Every screen moment that has a layout, as "id/moment". */
   moments(): string[];
   /** The most steps after which a hand must have opened on what the registry holds: a minute of the wave clock and the delay of a hand, twice. */
@@ -127,7 +131,11 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
   // its scene is shown, and left at its end. The player's graphics quality is told to the scene at boot and at each change.
   const world = new WorldBoot();
   const tellQuality = (): void => world.quality(scene as TakesQuality, core.store.graphicsQuality());
+  // The word of the player's flashing, after the quality: at boot before the first drawing, and at each change
+  // (the setting's, Reduce Motion's, the device's).
+  const tellFlashing = (): void => world.flashing(scene as TakesFlashing, core.flashing());
   tellQuality();
+  tellFlashing();
   // The kit committed in the tree (src/ui/paint.ts): its pictures load once; the page's `ready` waits for them, so
   // a still taken after it shows the kit as it will stay. A picture that fails stays its stand-in, named in the list.
   const kit = committedKit();
@@ -302,6 +310,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
     // The run was left: its land's pictures are freed.
     if (state === null) world.end();
     tellQuality();
+    tellFlashing();
     const shown = state !== null && !world.entering();
     scene.root.visible = shown;
     if (shown) scene.draw(state, alpha);
@@ -520,6 +529,9 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
     setTextSize(pct) { core.setTextSize(pct); },
     graphicsQualities: () => choicesOf('graphics_quality'),
     setGraphicsQuality(word) { core.store.setGraphicsQuality(word); },
+    flashings: () => choicesOf('flashing'),
+    setFlashing(word) { core.store.setSetting('flashing', word); },
+    reduceMotion: () => core.options().reduceMotion,
     state: () => core.state(),
     stateHash: () => core.stateHash(),
     replay: () => core.replay(),

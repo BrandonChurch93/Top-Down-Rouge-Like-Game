@@ -47,7 +47,7 @@ try {
     say(!opened.fault && opened.screen.id === 'title' && opened.layout.widthPx === size.width && opened.layout.heightPx === size.height && opened.controls > 0,
       `${name}: opens on ${JSON.stringify(opened).slice(0, 260)}`);
     // WORLD BOOT (kit/REQUESTS.md R8): at boot no land is entered, the scene has been told a graphics quality, no load failed.
-    say(!opened.fault && opened.world.level === null && typeof opened.world.quality === 'string' && opened.world.faults.length === 0, `${name}: the painted world at boot: ${JSON.stringify(opened.world)}`);
+    say(!opened.fault && opened.world.level === null && typeof opened.world.quality === 'string' && typeof opened.world.flashing === 'string' && opened.world.faults.length === 0, `${name}: the painted world at boot: ${JSON.stringify(opened.world)}`);
     const loaded = await Promise.all(loads.splice(0));
     const missing = loaded.filter((l) => l.status >= 400);
     say(missing.length === 0, `${name}: the Title loads ${loaded.length} files, ${loaded.reduce((sum, l) => sum + l.bytes, 0)} bytes, none refused${missing.length ? ': ' + missing.map((l) => `${l.status} ${l.url}`).join(', ') : ''}`);
@@ -101,6 +101,18 @@ try {
       return { first, seen };
     });
     say(told.seen.length > 1 && told.seen.every(([asked, got]) => asked === got) && told.seen.at(-1)[1] === told.first, `${name}: the scene is told each change of the graphics quality: ${JSON.stringify(told)}`);
+    // The setting Flashing changed in the live page: the level's scene takes each word at the next drawing, and the first one again.
+    const flash = await page.evaluate(async () => {
+      const g = window.game;
+      const first = g.world().flashing;
+      const seen = [];
+      const all = g.flashings();
+      // While Reduce Motion is active the first choice is told as the middle one (src/app/core.ts, flashingWord).
+      const want = (word) => (g.reduceMotion() && word === all[0] ? all[1] : word);
+      for (const word of [...all.filter((w) => w !== first), first]) { g.setFlashing(word); await g.draw(); seen.push([want(word), g.world().flashing]); }
+      return { first, calm: g.reduceMotion(), seen };
+    });
+    say(flash.seen.length > 1 && flash.seen.every(([asked, got]) => asked === got) && flash.seen.at(-1)[1] === flash.first, `${name}: the scene is told each change of the flashing: ${JSON.stringify(flash)}`);
     // The level's land was entered before its scene was drawn; with no pack on disk it answers false and the scene shows its stand-ins.
     say(!hand.fault && hand.world.level === hand.level && hand.world.entering === false && hand.world.faults.length === 0 && (hand.world.painted || packs.length === 0), `${name}: the painted world in the run: ${JSON.stringify(hand.world)}; packs of the built site [${packs.join(', ')}]`);
     await still(page, `${name}--live--hand`);
