@@ -1,5 +1,55 @@
 # giants_painter (Q3B, the big bodies of LA1.1): report, newest on top
 
+## Dec 3, 2026, OGRE 2 (the Charge runs; with the Captain's Rally strike made right; holds main 5228ca74; branch agent/world-giants)
+
+Start: 2:32 AM MT. Written at 5:46 AM MT. MEASURED is what I ran or measured on the files; STATED is what a file or a mail says; UNKNOWN is said so.
+
+### What the rev holds, over CAPTAIN f7d52ed4
+
+- main 5228ca74 merged (no trial branch).
+- The Captain's Rally strike, take 3, kept in the place of take 2 (the section below).
+- The Ogre's Charge (the lead's word of 4:34 AM MT: the Charge's slide first). The one travel pose was held for the whole lane. Now `charge-strike` is 5 keys: four steps of a run (the clip table's row Move: near step, rise, far step, drop), then the impact.
+- Pictures: three takes of the piece (Charge strike 2, 3, 4), each with the travel pose of take 1 passed in for everything above the belt (`passed-in/t1-chargestrike-run-crop.png`, cut by `crop-run.py`). Take 2: two clubs in every run figure. Take 3: one club, two hafts. Take 4: KEPT. Takes 2 and 3 stay in `original/`, not in use. Take 2 was generated at about 5:22 AM MT, before the lead's mail of 5:22 (the Rally's strike first) was read; it was looked at after the Rally's take.
+- Code: `src/world/bodies/big/ogre.ts` `chargeStrike`: where the part holds more than two strike keys, the keys before the last loop as the run's steps and the last shows while the run covers its last leading edge. `BigAttack.strikeKeys` (`big.ts`) names the key each start of a strike shows. `bossChargePoseRate()` (`plan.ts`) reads the rate.
+- `keys.json` of the part: `stance` for run keys 2 to 4 sets the club's leading end on the column it has in key 1 (one boot is in the air, so the boots' middle would move the body from key to key).
+- `level-proof.py` of the Ogre: a third word names the attack, and the clip's strip follows the body frame by frame.
+- Three rows added at the end of table Pictures of `ASSETS.md`.
+
+### PICKS
+
+- `src/world/bodies/big/plan.ts`, `bossChargePoseRate`: the run's poses a second are the rate of the gait Sprint (`game-plan/ENEMIES-behaviours.md` l.624 gives the rates by gait; `game-plan/boss-cards/LA1-borderland-keep.md` l.31 names "a charging run" and gives none). To undo: name another gait there.
+- `src/world/bodies/big/ogre.ts`, `chargeStrike`: the card's "travel pose" (l.31) is painted as four steps. To undo: a part with two strike keys shows one travel pose again.
+
+### Proof (`assets-src/body-la1-siege-breaker-ogre/proof/`, names holding `Breaker Charge`)
+
+- From my own ride of this tree (rider none, seed 0), as the lead's word of 3:10 AM MT lets it stand; the committed replay waits for H's ride. The Ogre is told by the rules' own state (R19: the scene's item does not carry it yet on main).
+- The four windows at one tick of the run (step 39717), each beside EN4-1 and FX7-1; the wide and the upright close looks at 100 and 400 percent; the three sayings; the clip's strip every third tick; the clip (MP4, 5 seconds: tell from frame 41, run from 119, recovery 179 to 221).
+- The two strips of every key alone made again (53 keys); the kept-keys sheet made again.
+
+### What a fresh eye would fault in the Charge
+
+- its two long steps read alike (the far boot is not told from the near one), so the run reads as one leg stepping twice;
+- the run's poses are not timed to the ground he covers: the planted boot may slip (not measured);
+- the four steps are enlarged from their sheet by 1.26 and are softer at 400 percent than their neighbours; the body is a little larger in the run than in the tell and the impact beside it;
+- from the tell's last key to the first step, and from the last step to the impact, the pose changes in one tick with no smear.
+
+### NOT DONE
+
+- Of the Ogre's other faults named in OGRE 0c28c746 (the club's length from key to key; the keys not laid against EN4-1 one by one), none is taken in this rev.
+- Layers (the named fallback stands as an open item): whole painted keys with squash and tilt by code.
+
+## Dec 3, 2026, CAPTAIN, the Rally's strike made right (holds main 4d7e88cd; branch agent/world-giants)
+
+Written at 5:26 AM MT. Ordered by the lead at 5:22 AM MT: one more take of the Rally's strike with changed words, judged beside take 2, the better kept.
+
+- The mistake: take 2 of the Rally's strike was asked with the words of take 1 (rule 5 of the task mail broken; mine).
+- Take 3 (`assets-src/body-la1-ironclad-captain/original/t3_rallystrike.png`, `model: "gpt_image_2_6_flare"`, MEASURED on its `caBX`: `gpt-image-2.6-flare`; EN3 and the EN3-1 cut passed in). What take 2 lacked, named in the words: one falchion through the four keys (take 2's blade grew in the rebound and near twice in the command). The blade's length is asked against his own body, and the command's arm bent.
+- Judged: both takes cut to keys and laid in two rows at the upright phone's size between the Rally's last tell key and first recovery key (`proof/Dusk Knight - Ironclad Captain Rally strike take 2 above take 3 at the upright phone's size - 2542x916.png`). KEPT: take 3. The blade holds one length from the tell through the strike into the recovery. What a fresh eye would still fault in take 3: the slam's blade lies foreshortened and reads short; the sword arm crosses the visor in the rebound; the command is a quieter peak than take 2's.
+- Take 2 stays in `original/`, bytes untouched, NOT in use (`keys.json`, `notInUse`). The four keys `rally-strike-1..4`, their edges, flashes and rims are cut again from take 3; the count of frames (168) and every name is as it was, so no code changed.
+- One row added at the end of table Pictures of `ASSETS.md` (it says which is kept and why). `RECIPE.md`: 15 takes made, Rally strike 3.
+- MEASURED: `npx vitest run tests/world/bodies/big`: 5 files, 76 passed. The whole `npm test` is run on the rev that is mailed, not on this commit.
+- NOT DONE: the level's stills and clip of the Captain show the Heavy Cleave, so none is made again; no still of the Rally's strike in the level exists (R19: the elite's state is not on the scene's item yet).
+
 ## Dec 3, 2026, CAPTAIN (the Ironclad Captain painted and moving in LA1.1; holds main 4d7e88cd; branch agent/world-giants)
 
 Start: 2:32 AM MT. Written at 5:09 AM MT. MEASURED is what I ran or measured on the files; STATED is what a file or a mail says; UNKNOWN is said so.

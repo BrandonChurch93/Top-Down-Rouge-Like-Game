@@ -13,7 +13,7 @@ import { attackOf, bigPoseAt } from '../../../../src/world/bodies/big/big';
 import type { BigMoment } from '../../../../src/world/bodies/big/big';
 import { OGRE_PART, ogreBody } from '../../../../src/world/bodies/big/ogre';
 import { bigPainter } from '../../../../src/world/bodies/big/painter';
-import { bigTimes, codeMotionOfBig, kitOfLand, landOf, partKeys } from '../../../../src/world/bodies/big/plan';
+import { bigTimes, bossChargePoseRate, codeMotionOfBig, kitOfLand, landOf, partKeys } from '../../../../src/world/bodies/big/plan';
 
 const body = ogreBody();
 const clips = body.clips;
@@ -60,7 +60,8 @@ describe('the Ogre\'s clips are timed by the rules\' kit of a Breaker', () => {
       const need = Math.max(settingNumber('boss_tell_pose_min'), Math.ceil(card.tellS / settingNumber('boss_tell_pose_every_s')));
       expect(a.tell.starts.length).toBeGreaterThanOrEqual(need);
       expect(a.tell.starts.length).toBe(keys[`${code}-tell`]);
-      expect(a.strike.starts.length).toBe(keys[`${code}-strike`]);
+      // the keys a strike shows: its starts, or where its steps repeat (the Charge) the keys they name
+      expect(new Set(a.strikeKeys ?? a.strike.starts.map((_, k) => k)).size).toBe(keys[`${code}-strike`]);
       expect(a.recovery.starts.length).toBe(keys[`${code}-recovery`]);
       if (card.strikeS !== null) expect(a.strike.ticks).toBe(Math.max(1, ticksOf(card.strikeS)));
     }
@@ -70,7 +71,8 @@ describe('the Ogre\'s clips are timed by the rules\' kit of a Breaker', () => {
     for (const a of clips.attacks) {
       const code = a.names[0]!;
       expect(shown(at({ state: 'tell', until: a.tell.ticks, card: code }), 0, a.tell.ticks)).toEqual(named(`${a.prefix}-tell`));
-      expect(shown(at({ state: 'strike', until: a.strike.ticks, card: code }), 0, a.strike.ticks)).toEqual(named(`${a.prefix}-strike`));
+      // every strike key, in its order; the Charge's steps come round more than once
+      expect([...new Set(shown(at({ state: 'strike', until: a.strike.ticks, card: code }), 0, a.strike.ticks))]).toEqual(named(`${a.prefix}-strike`));
       expect(shown(at({ state: 'recovery', until: a.recovery.ticks, card: code }), 0, a.recovery.ticks)).toEqual(named(`${a.prefix}-recovery`));
     }
   });
@@ -80,23 +82,48 @@ describe('the Breaker Charge\'s run', () => {
   const charge = attackOf(clips, 'charge')!;
   const run = ticksOf(b.charge.lengthL / b.charge.paceLs);
   const edge = ticksOf(kit.leadingEdgeL / b.charge.paceLs);
+  const all = named('charge-strike'), steps = all.slice(0, -1), impact = all[all.length - 1]!;
+  const step = stepHz() / bossChargePoseRate();
 
   it('is as long as the card\'s lane at its pace, and shows the impact while it covers its last leading edge', () => {
     expect(charge.strike.ticks).toBe(run);
-    expect(charge.strike.starts).toEqual([0, run - edge]);
+    expect(charge.strike.starts[charge.strike.starts.length - 1]).toBe(run - edge);
     expect(edge).toBeGreaterThan(0);
     expect(edge).toBeLessThan(run);
   });
 
-  it('ends on the tick the run ends, however short the lane: travel, then the impact', () => {
+  it('runs: the steps of the Move row, again and again at the gait Sprint\'s poses a second, then the impact', () => {
+    expect(steps.length).toBe(regularClipTable().moveKeys);
+    expect(bossChargePoseRate()).toBe(regularClipTable().movePoseRate.Sprint);
+    const starts = charge.strike.starts, shown = charge.strikeKeys!;
+    expect(shown.length).toBe(starts.length);
+    expect(shown[shown.length - 1]).toBe(all.length - 1);
+    for (let k = 0; k + 1 < starts.length; k++) {
+      expect(starts[k]).toBeCloseTo(k * step, 9);
+      expect(shown[k]).toBe(k % steps.length);
+      expect(starts[k]!).toBeLessThan(run - edge);
+    }
+    // it steps more than one whole stride on the card's lane, so no step is held as a slide
+    expect(starts.length - 1).toBeGreaterThan(steps.length);
+    const m = at({ state: 'strike', until: 1000 + run, card: 'charge' });
+    const seen: string[] = [];
+    for (let t = 1000; t < 1000 + run; t++) {
+      const f = bigPoseAt(clips, m, t).frame;
+      if (seen[seen.length - 1] !== f) seen.push(f);
+    }
+    expect(seen[seen.length - 1]).toBe(impact);
+    seen.slice(0, -1).forEach((f, k) => expect(f).toBe(steps[k % steps.length]));
+  });
+
+  it('ends on the tick the run ends, however short the lane: steps, then the impact', () => {
     for (const lane of [run, Math.ceil(run / 2), edge + 1]) {
       const m = at({ state: 'strike', until: 1000 + lane, card: 'charge' });
-      expect(shown(m, 1000, 1000 + lane)).toEqual(['charge-strike-1', 'charge-strike-2']);
-      expect(bigPoseAt(clips, m, 1000 + lane - edge - 1).frame).toBe('charge-strike-1');
-      expect(bigPoseAt(clips, m, 1000 + lane - edge).frame).toBe('charge-strike-2');
+      expect(steps).toContain(bigPoseAt(clips, m, 1000 + lane - edge - 1).frame);
+      expect(bigPoseAt(clips, m, 1000 + lane - edge).frame).toBe(impact);
+      expect(bigPoseAt(clips, m, 1000 + lane - 1).frame).toBe(impact);
     }
     // a lane no longer than the leading edge is all impact
-    expect(shown(at({ state: 'strike', until: 1000 + edge, card: 'charge' }), 1000, 1000 + edge)).toEqual(['charge-strike-2']);
+    expect(shown(at({ state: 'strike', until: 1000 + edge, card: 'charge' }), 1000, 1000 + edge)).toEqual([impact]);
   });
 });
 

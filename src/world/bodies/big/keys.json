@@ -31,7 +31,7 @@
     "open": 1,
     "flinch": 3,
     "charge-tell": 4,
-    "charge-strike": 2,
+    "charge-strike": 5,
     "charge-recovery": 3,
     "smash-tell": 3,
     "smash-strike": 1,
