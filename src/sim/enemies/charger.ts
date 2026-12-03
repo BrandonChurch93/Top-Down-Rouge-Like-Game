@@ -4,8 +4,8 @@
 // while turning a blind corner" (l.201: the state holds no sight line).
 import { addHazard } from '../contract/index';
 import type { Ctx, Enemy, JsonObject, State, Vec } from '../contract/index';
-import type { Hand, Host } from './frame';
-import { bagOf, bearing, dist, enter, faceRider, hazardBy, keysOf, lock, over, rooted, spendOwn, takePlace, tierOf } from './hand';
+import type { Hand, Host, Laid } from './frame';
+import { bagOf, bearing, dist, enter, hasRoom, faceRider, hazardBy, keysOf, lock, over, rooted, spendOwn, takePlace, tierOf } from './hand';
 import { classOf, num, tierNum } from './reads';
 
 const ROLE = 'Telegraphed Charger';
@@ -63,6 +63,19 @@ function mayCharge(state: State, e: Enemy, dir: Vec, len: number): boolean {
  * PICK (the contract's Shape holds no rectangle before CONTRACT 3's `box`): the lane is the capsule that
  * lies in the rectangle, its ends rounded: as wide as the lane, from the origin to the lane's far end.
  */
+/** The whole lane of a leg from the body's feet along a bearing: the capsule that lies in the rectangle. */
+function laneOf(e: Enemy, heading: string, dir: Vec, len: number): { kind: 'capsule'; x0: number; y0: number; x1: number; y1: number; r: number } {
+  const r = num(heading, 'laneWidth_L') / 2;
+  return { kind: 'capsule', x0: e.pos.x + dir.x * r, y0: e.pos.y + dir.y * r, x1: e.pos.x + dir.x * (len - r), y1: e.pos.y + dir.y * (len - r), r };
+}
+
+/** What a leg would lay if its tell began on this tick, for Keep a way out (l.39): the whole lane the charge crosses, from the tell's end through the travel. */
+function legLaid(state: State, ctx: Ctx, e: Enemy, heading: string, leg: number, dir: Vec): Laid[] {
+  const lane = legOf(state, ctx, e, leg);
+  const from = state.clock.tick + ctx.ticks(lane.tell);
+  return [{ shape: laneOf(e, heading, dir, lane.len), from, to: from + ctx.ticks(lane.seconds) }];
+}
+
 function startTell(state: State, ctx: Ctx, e: Enemy, host: Host, heading: string, leg: number, dir: Vec): void {
   const k = keysOf(e);
   const play = playOf(e);
@@ -75,11 +88,10 @@ function startTell(state: State, ctx: Ctx, e: Enemy, host: Host, heading: string
   play.len = lane.len;
   play.n = ctx.ticks(lane.seconds);
   play.leg = leg;
-  const r = num(heading, 'laneWidth_L') / 2;
   const cls = classOf(heading);
   const h = addHazard(state, {
     ownerId: e.id, owner: 'enemies', attack: heading.split(',')[0]!.trim(), class: cls, phase: 'tell',
-    shape: { kind: 'capsule', x0: e.pos.x + dir.x * r, y0: e.pos.y + dir.y * r, x1: e.pos.x + dir.x * (lane.len - r), y1: e.pos.y + dir.y * (lane.len - r), r },
+    shape: laneOf(e, heading, dir, lane.len),
     liveAt: k.until, endAt: k.until + play.n, once: true, raw: host.raw(cls), own: { hand: LANE },
   });
   k.hz = h.id;
@@ -168,7 +180,7 @@ export const charger: Hand = {
       if (tierOf(e) === 'elite' && play.leg === 0) {
         const dir = toRider();
         const back = legOf(state, ctx, e, 1);
-        if (inRange() && host.way(e, dir.x * back.len, dir.y * back.len) >= 1) {
+        if (inRange() && host.way(e, dir.x * back.len, dir.y * back.len) >= 1 && hasRoom(host, e, legLaid(state, ctx, e, heading, 1, dir))) {
           startTell(state, ctx, e, host, heading, 1, dir);
           return 'busy';
         }
@@ -191,7 +203,7 @@ export const charger: Hand = {
     // "With a straight passable lane" (l.205).
     if (host.way(e, dir.x * lane.len, dir.y * lane.len) < 1 || !mayCharge(state, e, dir, lane.len)) return 'free';
     // The land's place, asked last (Host.place; ENEMIES-behaviours.md l.38).
-    if (!takePlace(host, e)) return 'free';
+    if (!takePlace(host, e, () => legLaid(state, ctx, e, heading, 0, dir))) return 'free';
     startTell(state, ctx, e, host, heading, 0, dir);
     return 'busy';
   },
