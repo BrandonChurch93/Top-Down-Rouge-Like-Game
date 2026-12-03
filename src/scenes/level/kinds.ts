@@ -3,11 +3,12 @@
 import { catalogue, proseNumber, settingNumber, settingNumbers, settingWord } from '../../data/index';
 import styles from '../../data/ui/styles.json';
 import { CAP_ROW_NAMES } from '../../sim/contract/index';
-import type { DamageClass, EnemyForm } from '../../sim/contract/index';
+import type { DamageClass, EnemyForm, SolidClass } from '../../sim/contract/index';
+import type { WorldFlags, WorldItem, WorldKind } from '../../contracts/world';
 
 /** The kinds, in no order of drawing (the model sets the order). Each has one row in the draw table (table.ts). */
 export const ITEM_KINDS = [
-  'ground', 'prop', 'arena', 'warning', 'hazard', 'gem', 'coin', 'pickup', 'chest', 'enemy', 'rider',
+  'ground', 'solid', 'prop', 'arena', 'warning', 'hazard', 'gem', 'coin', 'pickup', 'chest', 'enemy', 'rider',
   'shot', 'trace', 'spark', 'burst', 'ring', 'number',
 ] as const;
 export type ItemKind = (typeof ITEM_KINDS)[number];
@@ -32,7 +33,7 @@ export const FLAG = {
   down: 256,
   /** An elite going off at a boss's warning (eliteGoing): no health mark, and the gold cue of his going. */
   leaving: 1024,
-} as const;
+} as const satisfies WorldFlags;
 
 /**
  * One thing to draw. Places and sizes are in L, on the ground of the rules (x to the right, y down the
@@ -68,6 +69,17 @@ export interface DrawItem {
 
 export function blankItem(): DrawItem {
   return { kind: 'ground', id: 0, x: 0, y: 0, x2: 0, y2: 0, size: 0, size2: 0, angle: 0, arc: 0, facing: 1, look: '', form: '', t: 0, value: 0, flags: 0 };
+}
+
+/**
+ * The picture seam (src/contracts/world.ts): an item of the scene is the item a painter of src/world/ reads,
+ * and the scene's kinds are the contract's, one for one. Neither side can move alone: this does not compile
+ * when they differ.
+ */
+type Same<A, B> = [A] extends [B] ? ([B] extends [A] ? true : never) : never;
+export const KINDS_ARE_THE_SEAMS: Same<ItemKind, WorldKind> = true;
+export function asWorldItem(it: DrawItem): WorldItem {
+  return it;
 }
 
 // ---------------------------------------------------------------------------------------------------
@@ -150,6 +162,12 @@ let bodyLooks: Map<string, BodyLook> | null = null;
 /** The looks already found, by the text as the state writes it: one look-up a body a picture. */
 const bodyLookAsWritten = new Map<string, BodyLook>();
 
+/** The id of every body of the bestiary, each once: every look an enemy's row can be asked to draw. */
+export function bodyIds(): string[] {
+  bodyLooks ??= buildBodyLooks();
+  return [...new Set([...bodyLooks.values()].map((l) => l.id))];
+}
+
 /** The look of a body of the data. Throws by name on a body the bestiary does not hold. */
 export function bodyLook(body: string): BodyLook {
   const known = bodyLookAsWritten.get(body);
@@ -176,7 +194,9 @@ export const ELITE_FORMS: readonly EnemyForm[] = ['elite', 'namedElite'];
  * line gives no length of the halt, no speed and no end, so each of the three is picked here.
  * PICK (ENEMIES-elites.md l.19, "halts"): he stands for `arrival_grace_s`, the grace his arrival has.
  * PICK (ENEMIES-elites.md l.19, "withdraws"): he goes at the Run class, `speed_run` of the riding speed.
- * PICK (ENEMIES-elites.md l.19, "the instant ... warning begins"): he is off by the end of `boss_warning_s`.
+ * PICK (ENEMIES-elites.md l.19, "the instant ... warning begins"): he is off by the warning's end, the tick
+ * the rules hold for it (BossFight.warningUntil), whichever tick of the warning he is taken at; where the
+ * state shows no warning under way, `boss_warning_s` after he was taken.
  */
 export function eliteGoing(): { haltS: number; speedLs: number; lastS: number } {
   return {
@@ -188,6 +208,9 @@ export function eliteGoing(): { haltS: number; speedLs: number; lastS: number } 
 
 /** The forms whose health the scene marks over the body (the boss bar itself is the screens'). */
 export const FORMS_WITH_HEALTH: readonly EnemyForm[] = ['elite', 'namedElite', 'giant', 'boss'];
+
+/** Every class of a solid prop of the contract. The draw table has a row for each (table.ts, SOLID_ROW). */
+export const SOLID_CLASSES = ['small', 'medium', 'long'] as const satisfies readonly SolidClass[];
 
 export const DAMAGE_CLASSES = ['Graze', 'Hit', 'Heavy', 'Crushing'] as const satisfies readonly DamageClass[];
 
@@ -239,6 +262,9 @@ export function gemEdgeColour(fallback: number): number {
   const m = /^#([0-9a-fA-F]{6})$/.exec(settingWord('gem_edge_rgb'));
   return m ? parseInt(m[1]!, 16) : fallback;
 }
+
+/** The looks of gold on the ground. */
+export const COIN_LOOKS = ['coin', 'pouch', 'purse'] as const;
 
 /**
  * The look of loose gold by what it holds: a purse from the setting `purse` up, a pouch from `pouch` up,
@@ -313,7 +339,7 @@ export const BOSS_HIT_FORMS: readonly EnemyForm[] = ['boss', 'giant'];
 /** What the scene knows of a hit: the event's crit, the form of the weapon that dealt it, the body it landed on. */
 export interface HitFacts {
   crit: boolean;
-  /** The hit was a Smite's (the event's `smite`). */
+  /** The hit was a Smite's: the event's `smite` (src/sim/contract/events.ts, enemyHit; absent is no). */
   smite: boolean;
   /** The form of the weapon in the build ('base', 'evolved', 'fusion'), or null for a hit of no weapon of the build. */
   weaponForm: string | null;
@@ -329,23 +355,12 @@ export interface HitFacts {
  * that take the big face are the same (the manager's check of Dec 2, 2026, 10:43 PM MT, B7). A crit; a hit
  * of a weapon past its base form; a boss hit, which is a hit on a boss's, a giant's or a lord's body: a body
  * of the forms above, or the fight's own body whatever its form. A Smite hit is one the event says is a
- * Smite's (hitWords).
+ * Smite's (enemyHit.smite).
  */
 export function isBigHit(h: HitFacts): boolean {
   if (h.crit || h.smite) return true;
   if (h.weaponForm !== null && h.weaponForm !== 'base') return true;
   return h.fightsBody || (h.bodyForm !== null && BOSS_HIT_FORMS.includes(h.bodyForm));
-}
-
-/**
- * The two words the contract's second revision adds to the event enemyHit (src/sim/contract/events.ts, the
- * contract agent's mail of Dec 2, 2026, 11:02 PM MT): `smite`, true for a Smite's hit, and `guarded`, true
- * for a hit a guard halved. They are read by their names, so that the scene holds with the event as it is
- * on main today, which has neither, and with the revision; a hit that carries neither is neither.
- */
-export function hitWords(event: object): { smite: boolean; guarded: boolean } {
-  const words = event as { smite?: unknown; guarded?: unknown };
-  return { smite: words.smite === true, guarded: words.guarded === true };
 }
 
 /** The look of the spark of a hit a guard halved (model.ts and table.ts): the shield's, in place of the plain one. */
