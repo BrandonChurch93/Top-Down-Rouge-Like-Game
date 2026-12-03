@@ -1,7 +1,339 @@
+# The land rules of lands 7 and 8 (L2), agent sample_mapper, branch agent/land-rules-78
+
+Newest on top. Times in Mountain Time. MEASURED means I ran it and read the output; STATED means a line of
+the plan or of a mail; UNKNOWN means neither. One report file, one history: below the land rules' entries
+stand the entries of the lords of lands 5 to 8 (branch agent/lords-2, to its rev 10, 6c0fc5f2), copied
+whole from that branch on Dec 3, 2026 (this branch's own copy of the file was older than rev 7). The
+frame of the land rules is the enemies' agent's (work/reports/enemies_builder.md).
+
+## LAND RULES 7-8 rev 1, Dec 3, 2026, 10:16 AM MT: Geometric Formation (LA8), the Choir Cantor's bolt and the Dawn Lancer's ram on the floor's axes
+
+Branch agent/land-rules-78, from the lords' rev 5c2f68ea, with the enemies' ENEMIES 12 (a98e4608, merge
+dcf4dd90) and ENEMIES 13 (3e8108ab, merge 53a4c924) merged in, neither rebased nor forced; each merge
+commit ends with the trailer. `src/data/MANIFEST.json` not moved by me. Ordered by the lead's mails of
+9:22, 9:26 and 9:30 AM MT: each rule its own rev, its M9 row played in the real module, its rule-offs red;
+no line of mine in the frame's files but on the frame's owner's written word.
+
+### What it holds
+
+- `src/sim/enemies/formation.ts` (the frame's stub of that name, now the rule): `formation: LandRule` with
+  the one call `aim` (frame.ts, LandRule.aim; asked by the Skirmisher's hand and the Charger's where the
+  card would otherwise begin, before the land's place: the frame's owner's lines, ENEMIES 13). A Choir
+  Cantor's Single Bolt goes down the floor axis whose ray holds the rider within the card's sideways bound
+  (l.605), and until an axis holds him the Cantor starts no tell and strafes on; a Dawn Lancer's Ram goes
+  down the axis that holds the rider in the card's band and within its sideways bound, with a passable way
+  (Host.way), beside lanes that run along it and never across (l.605, l.612), at most the card's count of
+  parallel Lancers, a single lane in a lesson (l.612, "use a single eligible lane"). With the rule's cap
+  full (`LandRule.GeometricFormationCap`, read by the frame's ruleCap) or no legal axis, a taught body is
+  given its plain aim and a body in its lesson none (l.609). The rule counts a pattern from its tell to
+  the end of its strike or its bolt's flight. The hit, the times, the push, the way out, the place and
+  StartGap stay the parent card's and the host's.
+- `tests/sim/enemies/formation.test.ts`: 18 tests in the real module (makeBed), every number read from the
+  data: the measures by the card's sentences, the carriers, another land's body untouched, the axes, the
+  Cantor (axis, no tell off the axes, the count, the cap taught and in a lesson, the elite's fan, the
+  tie-break), the Lancer (axis and row kept, plain when taught, nothing in a lesson, the walk that brings
+  an axis in reach, parallel and crossing lanes, the lesson's single lane, the count of parallel lanes, an
+  impassable axis, the near and far bounds).
+- `tests/sim/enemies/formation.m9.ts`: the rule's M9 row (the frame's stub of that name; read by the
+  frame's m9.test.ts, which is unchanged): a Dawn Lancer plays its Ram in the real module on an axis; the
+  row throws if the lane lies on no axis or outside the rule's count. MEASURED in m9.test.ts's printed
+  line: 33 cards played, with a ground mark 25 (the list's 25), without 8 (the list's 8), 0 not built.
+- `tests/sim/enemies/land-calls.test.ts`, ONE TEST of the frame's owner's file, changed on its owner's
+  written word (the enemies' agent's mail of 10:11 AM MT: "YES, my written word ... take the real rules
+  off RULES for its span and put them back in a finally, as you wrote; no other line of the file"): 'the
+  host lends the aim and the start only while a rule of the list has one' read the real list as holding
+  no aim, which the rule's `aim` ends; it now reads the lending with the test's own rules alone.
+
+### PICKS (5, all in src/sim/enemies/formation.ts, each with its plan line and its undo)
+
+1. The floor's axes are the state's x and y, both ways (l.605 "a clear ground-axis ray", "a legal
+   grid-axis Ram"; l.608 "the locked cardinal ray": no bearing of the grid is named).
+2. The Bolt's and the Ram's sideways bounds are read by their place among the When's lengths (the data
+   names `from_L` and `to_L` of the When and no name for the two bounds); the test reads each by its
+   sentence.
+3. "the nearest clockwise bearing" (l.605): of two axes as near the rider, the one a clockwise turn from
+   the body's own bearing.
+4. "seeks" (l.605): the Cantor's search is its own strafe; no time after which it is given up.
+5. "looks for" (l.605): a Lancer whose straight walk at the rider can still bring an axis in reach walks
+   on; else it is denied (plain when taught).
+
+### NOT BUILT (by name)
+
+- The Marble Acolytes' file (l.605, "the waves' rostered column budget"; rev 3): it needs the director's
+  side to send a file onto the field. QUESTION below.
+- "clear" of the Cantor's ray (l.605, "a clear ground-axis ray"): no test of what stands on the ray; the
+  bolt's own rule for a solid is the parent's.
+- The elite Lancer's return leg on the grid: plain (the frame never asks `aim` for a return leg).
+- The frame's side, STATED by its owner (10:09 AM MT): the elites' hand asks no `aim`.
+
+### MEASURED (by this sandbox's clock)
+
+- 10:11 AM MT: `node tools/plan-values.mjs --check` exit 0.
+- 10:12 AM MT: `npx tsc --noEmit` 0 errors (after the one test's change).
+- 10:12 to 10:15 AM MT, niced, one run: `npx vitest run tests/sim/enemies tests/sim/director
+  tests/engine-math.test.ts tests/no-clock.test.ts tests/data/modules.test.ts tests/tools`: 97 files
+  passed, 0 failed; 1,492 tests passed, 0 failed, 0 skipped.
+- `npm run build` niced, after it on the same tree: exit 0 (10:15 AM MT; dist/ holds 2,708 files).
+- THE RULE-OFFS, red (10:13 AM MT, in a copy of this tree, each change of formation.ts run against
+  formation.test.ts): 22 of 22 red (the rule off; the cap ignored; lesson and taught swapped, both ways;
+  each sideways bound as the other's; a bolt behind allowed; a Cantor with no axis given its plain aim;
+  the Ram's near bound, its far bound, the parallel test, the way, the lanes' count, the lesson's single
+  lane, each dropped; the walk-on dropped and always; the tie-break flipped; the least side dropped; the
+  pattern's flight forgotten; the pattern at any stage; a non-carrier carrying; the two bounds swapped by
+  place). And the rule off against m9.test.ts: red (the row throws, and the count's line with it).
+- No whole `npm test` of mine: the lead's word (focused folders, the trial is the judge).
+
+### The disk, twice (9:27 and 9:42 AM MT), and its cause
+
+An 8.1 GB `tmp_pack` filled this sandbox's disk twice. Cause, likely by its timing and by 66 packs in the
+clone: git's automatic gc and repack after a fetch in a partial clone, not a lazy fetch. Ended by removing
+the temporary pack and by the clone's local config `gc.auto 0`, `maintenance.auto false`,
+`gc.autoDetach false`; every fetch, merge and push of mine also carries `-c gc.auto=0`. Nothing of the
+repo was lost; no file of the tree moved.
+
+### QUESTION, with my pick (rev 3, the Acolytes' file)
+
+Who sends the file's bodies (l.605, "the waves' rostered column budget")? My pick: the director's side (the
+enemies' agent's) requests the file's bodies in a line along a floor axis at the card's spacing and writes
+a file id and its bearing in each body's bag; formation.ts marches them by the frame's `march`, releases
+them and lays the bracket. I build that side of it after Fae Glamour (rev 2).
+
+---
+
+# Below: the lords of lands 5 to 8, as on branch agent/lords-2 at 6c0fc5f2 (copied whole)
+
 # The lords of lands 5 to 8 (L2), agent sample_mapper, branch agent/lords-2
 
 Newest on top. Times in Mountain Time. MEASURED means I ran it and read the output; STATED means a line of
 the plan or of a mail; UNKNOWN means neither. The frame is the first lords' agent's (work/reports/lords_builder.md).
+
+## LORDS 5 TO 8 rev 10, Dec 3, 2026, 9:48 AM MT: the mapper's O528: 13 plan lines of my citations set right, one unmarked reading marked a PICK
+
+Holds rev 9 (97bed7b0). `src/data/MANIFEST.json` not moved by me. Comments alone moved: no line of code,
+no test. Asked by the mapper's mail of 9:45 AM MT (its second reading of my 30 cards beside the plan, on
+main f9595466: 28 AGREE, 2 DIFFER by a marked PICK, A2 and R4, both with the lead and not mine to do yet).
+
+### What it holds
+
+- 13 citations of the form l.N "words" named a plan line that did not hold the words (MEASURED by a script
+  of mine over sovereign.ts, monarch.ts, queen.ts, archon.ts beside game-plan/ENEMIES-lords.md: 66 citations,
+  13 off; the mapper counted the same 13: sovereign.ts 10, monarch.ts 2, queen.ts 1). Each now names the
+  line that holds its words: sovereign.ts l.385 to l.387, l.32 to l.31, l.395 to l.397 (twice), l.403 to
+  l.404, l.436 to l.437, l.434 to l.436, l.428 to l.430, l.439 to l.441, l.450 to l.452; monarch.ts l.32 to
+  l.31, l.29 to l.28; queen.ts l.29 to l.28. After: 66 citations, 0 off (one of them, queen.ts, cites
+  ENEMIES-animation.md l.49, which holds its words).
+- monarch.ts, A2's PICK: the words quoted from l.533 closed a bracket the plan's line does not close there;
+  the quote now ends with its omission marked.
+- archon.ts, R6 (the mapper: "one reading no PICK names"): after a hit of the first pair the later pair is
+  not on the floor at all. Now a PICK with its plan line (l.722, l.726) and its undo, where the strike ends
+  the first pair. PICK lines in archon.ts: 11 (was 10).
+
+### MEASURED (9:48 AM MT by this sandbox's clock)
+
+- `node tools/plan-values.mjs --check` exit 0; `tsc --noEmit` 0 errors; `npx vitest run tests/sim/boss/lords
+  tests/engine-math.test.ts tests/no-clock.test.ts` niced: 48 files passed, 0 failed; 720 passed, 0 failed.
+- NOT RUN: the whole `npm test`, `npm run build` (comments alone moved; the trial is the judge).
+
+### NOT DONE
+
+- A2's hit area (the mapper's O525, with the lead) and R4's squares (O526, waits on CONTRACT 3B, a box in
+  `Hazard.shape`): not mine to do yet. Carried: `Hazard.liveAt` per mark OFF; the lord's own step onto the
+  knight; R6's 0.94 L footprint UNKNOWN (l.720).
+
+## LORDS 5 TO 8 rev 9, Dec 3, 2026, 9:21 AM MT: main d2f4fe5b merged (T30 LANDED); R6 under the lord's body with the real rider's shove
+
+Holds rev 8 (6c1cf3e5), main d2f4fe5b (T30 LANDED, the lead's mail of 9:13 AM MT; merged at ae37929e, the
+trailer on the merge) and the first lords' agent's frame at f645beea, with its reset (614ad8d1) as it came
+with main. `src/data/MANIFEST.json` not moved by me. The rev is the commit that lays this report on the
+branch; the code under it is db7395d0. No file under src/ of mine moved: one test more in
+`tests/sim/boss/lords/archon-cards.test.ts`.
+
+### MANAGER
+
+- Nothing new for him.
+
+### What it holds
+
+- The line rev 8 left open ("can a fight bring R6 to no axis with room?"), asked of the real rider, whose
+  shove is on main (`RiderModule.shoveWay`, addendum 008, rule 3): the knight under the lord's body at six
+  places of the lord (where he stands, the ring's middle, at the wall on the gate line, on a diagonal and
+  between them, and a knight's width off the wall), 36 bearings and 12 distances from his middle to his rim,
+  at the card's named tell. Held: the shove names a way at every place, and an axis has room at every place.
+  So in his ring, where the wall is round and no prop stands (addendum 009, rule 8), no place asked brings
+  R6 to "no axis has room" at its own tell. It is a measure of 2,592 asks, not a proof; the case itself is
+  still held by rev 8's test, by the test's hand.
+
+### MEASURED (9:14 to 9:21 AM MT by this sandbox's clock; whole runs niced, one at a time)
+
+- NO whole `npm test` (the trial is the judge). On the tree of db7395d0: `node tools/plan-values.mjs --check`
+  exit 0; `tsc --noEmit` 0 errors; `npx vitest run tests/sim/boss tests/engine-math.test.ts
+  tests/no-clock.test.ts tests/data/modules.test.ts tests/tools`: 136 files passed, 0 failed; 2,416 tests:
+  2,395 passed, 0 failed, 10 skipped, 11 todo; exit 0 (tests/sim/boss/lords is 46 files of them). `npm run
+  build` exit 0: dist/ 2,708 files, 69,383,165 bytes, no file of 50 MB or more. (The merge alone, ae37929e:
+  the same list 136 files, 2,394 passed, 0 failed; build exit 0.)
+- Before each push, the lords' folder whole with engine-math and no-clock, in the copy: the merge 719
+  passed, 0 failed; with the new test 720 passed, 0 failed.
+- R6 with the real rider under the body: 2,592 asks (272 of them held at the ring's wall; the lord's middle
+  is asked once a bearing): the shove names no way at 0; no axis with room at 0.
+- A fault put in archon.ts in the copy, the later pair counted as marks on the first beat (l.719 "so it does
+  not close floor on the first beat"): 2 tests red, the two of rev 8 and rev 9 and no other (35 passed).
+  A second, no axis ever fits: 6 red.
+- On main's data (DV20 is in it) the gates' sound lines are keyed by a number and are said: lines asked and
+  said, land 5: 31 of 31; land 6: 31 of 31; land 7: 33 of 33; land 8: 33 of 33; 0 lines no event can say; 0
+  waiting. Still not asked: D006 for the three lords who call no helper.
+- The rides (seed 20261203): LA5.10 152, LA6.10 138, LA7.10 154, LA8.10 184 locks, as rev 6; the knight
+  over the body at a lock 0 in all four. M9: 28 with a ground mark, 2 without. The march: as rev 6.
+
+### PICKS
+
+- None new.
+
+### NOT DONE
+
+1. `Hazard.liveAt` per mark: ruled OFF by the lead. The lord's own step onto the knight: with the manager
+   (my five lines of 8:17 AM MT). R6's grown footprint of 0.94 L: UNKNOWN by the plan (l.720). The measures
+   by place wait for names.
+
+### QUESTIONS
+
+- None.
+
+## LORDS 5 TO 8 rev 8, Dec 3, 2026, 8:23 AM MT: R6 brought to "no axis has room" (the lead's ask of 8:15 AM MT)
+
+Holds rev 7 (42036d47), main 7fcf9876 and the first lords' agent's frame at f645beea, as rev 7. `src/data/
+MANIFEST.json` not moved by me. The rev is the commit that lays this report on the branch; the code under it
+is 17afc30c. No file under src/ moved: one test more in `tests/sim/boss/lords/archon-cards.test.ts`.
+
+### MANAGER
+
+- The lord's own step onto the knight went to the lead for him at 8:17 AM MT (five lines, my pick: build
+  nothing). MEASURED for it by a throwaway of mine, not on the branch: on the fixture of rule 8 (b) all 96
+  of land 6 fall in the strike of A1 Furnace Lance (the Ashen Monarch's charge, game-plan/ENEMIES-lords.md
+  l.475, l.477; his body went up to 0.139 L on such a tick) and the one of land 8 in the strike of R1
+  Justiciar Point (the Dawn Archon's step, l.664; 0.024 L).
+
+### What it holds
+
+- R6 First Light, the test owed (game-plan/ENEMIES-lords.md l.719 "the one nearest the bearing ... that
+  still passes the room-to-answer check"): the card asked by hand at 432 places of the ring and 5 lengths of
+  tell, in phase III. Held at every ask: where an axis has room both of the later pair are laid as previews;
+  where none has, no later pair is laid. Held: at the card's named tell an axis has room at every place;
+  no axis has room only with the knight's circle over the lord's own body and a tell shorter than the
+  card's. Then, by the test's hand, a mark kept over the whole floor at the named tell, clear of his body:
+  the card's word to the frame is "no way", the first pair alone is laid on the axis nearest the rider, no
+  preview stands, and the frame's own check says no too.
+- Can a fight bring R6 there? Not shown either way, so the test is the answer. What is MEASURED: with the
+  stub rider (no shove of its own; the contract's moveRound stands for it in the frame's check) the named
+  tell left an axis with room at all 432 places, 7 of them under his body. With the real rider the frame
+  asks his shove for the way out of the body first (addendum 008, rule 3); a shove that names no way, or one
+  longer than the tell, would leave no axis with room. Whether the rider's shove ever answers so in his ring
+  is UNKNOWN to me (it is the rider's).
+
+### MEASURED (8:18 to 8:23 AM MT by this sandbox's clock)
+
+- NO whole `npm test` (the lead's word of 7:30 AM MT). On the tree of 17afc30c: `node tools/plan-values.mjs
+  --check` exit 0; `tsc --noEmit` 0 errors; `npx vitest run tests/sim/boss tests/engine-math.test.ts
+  tests/no-clock.test.ts tests/data/modules.test.ts tests/tools`: 126 files passed, 0 failed; 2,212 tests:
+  2,184 passed, 0 failed, 10 skipped, 18 todo; exit 0. `npm run build` exit 0: dist/ 2,536 files,
+  67,974,752 bytes, no file of 50 MB or more.
+- R6 asked by hand, 2,160 asks: no axis with room at 4, all four with the knight's circle over the lord's
+  body (0.29 to 0.67 L from its middle; the body's radius 0.72 L, the knight's 0.36 L) at the shortest tell
+  tried, 18 ticks of 114 (the read time alone: the test's hand, no tell of the game); at the named tell 0 of
+  432.
+- The fault of rev 7 that no test caught (the later pair laid though no axis has room) is red now: 1 test
+  of archon-cards (35 passed, 1 failed). A second fault, the later pair never laid: 5 tests red.
+- Before the push, the lords' folder whole with engine-math and no-clock, in the copy: 718 passed, 0 failed.
+
+### PICKS
+
+- None new.
+
+### NOT DONE
+
+1. R6 at "no axis has room" with the real rider's shove (above): not built; it waits for a shove that can
+   answer "no way" in a ring, if there is one.
+2. `Hazard.liveAt` per mark: ruled OFF by the lead. The lord's own step onto the knight: with the manager.
+   R6's grown footprint of 0.94 L: UNKNOWN by the plan (l.720). The measures by place wait for names.
+
+### QUESTIONS
+
+- None.
+
+## LORDS 5 TO 8 rev 7, Dec 3, 2026, 8:16 AM MT: R6's later pair is the contract's preview, on the card's own list
+
+Holds main 7fcf9876 (as rev 6; not 717d0290: main is merged after T30 LANDED, the lead's word of 8:01 AM MT)
+and the first lords' agent's frame at f645beea (LORD PREVIEW, its mail of 8:08 AM MT; merged at c2a03b6c).
+Not held: agent/lords-reset 614ad8d1 (the first agent's word: not to be merged). `src/data/MANIFEST.json`
+not moved by me. The rev is the commit that lays this report on the branch; the code is under it.
+
+### MANAGER
+
+- Nothing new for him.
+
+### What it holds
+
+- R6 First Light's later pair (`src/sim/boss/lords/archon.ts`; game-plan/ENEMIES-lords.md l.717 to l.726):
+  no prop of kind 'preview' any more. In the tell the card lays the later pair by the frame's `lay`, on its
+  own list, each a hazard in its tell with `mark.preview` true (src/sim/contract/types.ts, `HazardMark`:
+  "shown as an outline only and cannot hurt yet"), `tellAt` the tick the first pair has struck, `liveAt` the
+  handover's end. On the tick the first pair has struck the card deletes the key ("its owner clears the key
+  when the fill starts"). The frame does the rest (f645beea, my patch taken as sent): its way-out check
+  leaves a preview out ("so it does not close floor on the first beat", l.719), and its beats say `preview`
+  when the outline is first seen and `tell` when the key goes. No card of mine says either event itself.
+  Gone with it: the constant `PREVIEW`, the lord's `tend`, the second `lay` in the strike.
+  PICK (l.720 "Four Cone marks in two opposite pairs"): the mark's kind is the contract's `cone`.
+- `tests/sim/boss/lords/archon-cards.test.ts`, R6's six tests rewritten for it: the two previews at the
+  tell's first tick (kind, shape, `from`, `tellAt`, `liveAt`), the beat `preview` once a mark on that tick
+  and `tell` at `tellAt`, the key gone and not false, the later pair on the quarter axes, one hit only (the
+  later pair, a preview still, ends with the first pair's fellows and never fills), his death in the tell
+  ends 4 marks and says each end.
+
+### MEASURED (8:07 to 8:15 AM MT by this sandbox's clock)
+
+- NO whole `npm test` (the lead's word of 7:30 AM MT). On the tree of 8e82e214: `node tools/plan-values.mjs
+  --check` exit 0; `tsc --noEmit` 0 errors; `npx vitest run tests/sim/boss tests/engine-math.test.ts
+  tests/no-clock.test.ts tests/data/modules.test.ts tests/tools`: 126 files passed, 0 failed; 2,211 tests:
+  2,183 passed, 0 failed, 10 skipped, 18 todo; exit 0 (tests/sim/boss/lords is 46 files of them). `npm run
+  build` exit 0: dist/ 2,536 files, 67,974,752 bytes, no file of 50 MB or more. After it one test's title
+  was reworded (no line of its body): tsc 0, archon-cards 35 passed.
+- Before the push, the lords' folder whole with engine-math and no-clock, in the copy: 717 passed, 0 failed
+  (the first agent's beats.test.ts and preview.test.ts among them: the test that be0d700a made red is green).
+- 13 faults put in archon.ts in the copy, one at a time, run against archon-cards, archon-fight, beats,
+  m9-late and the ride of LA8.10; 12 red, 1 NOT caught:
+  red: the mark no preview (4 tests); the key never cleared (2); no `tellAt` (1); `tellAt` a tick late (1);
+  the later pair live with the first (1); live a tick early (1); on the first pair's axes (2); its part not
+  'second' (4, M9 among them); the mark's `from` the strike (1); the mark a ring (1); the key set false, not
+  deleted (1); one of the pair only (6).
+  NOT caught: the later pair laid though no axis has room for the first beat. No test of mine reaches that
+  case with R6 (the frame takes the fallback and ends the card's marks then; whether a fight ever comes to
+  it is UNKNOWN).
+- The ride of LA8.10 (seed 20261203): 184 locks, as before; the knight over the body at a lock 0. M9: 28
+  with a ground mark, 2 without, as the plan. The sound rows of land 8: 31 of 31 asked and said; of the 170
+  rows D none asks the beat `preview` (recovery 1, strike 99, tell 55): the event is said and no row hears it.
+- The trial's neighbours, 8:02 to 8:04 AM MT, in the copy: rev 6's tree with DV20 08bb3421 and LORD RESET
+  614ad8d1 laid on by patch (each its diff from its merge base): tsc 0 errors; the lords' folder with
+  engine-math and no-clock 711 passed, 0 failed. With DV20's sound triggers the gates' lines are keyed by a
+  number and are said: lines asked and said, lands 5 to 8: 31 of 31, 31 of 31, 33 of 33, 33 of 33; 0 lines
+  no event can say. (LORD RESET without DV20's view is red: `LordFight.reset` is not there.) Not measured
+  with this rev's preview on top.
+
+### PICKS
+
+- 1 new: the preview mark's kind `cone` (l.720), in src/sim/boss/lords/archon.ts. The pick of rev 4 that
+  stood a prop for the preview is gone with the prop.
+
+### NOT DONE
+
+1. `Hazard.liveAt` per mark: ruled OFF by the lead (6:26 AM MT). Not built.
+2. The lord's own step onto the knight (land 6: 96, land 8: 1 on the fixture of rule 8 (b)): with the
+   manager through the lead; nothing built on it.
+3. R6's grown footprint of 0.94 L: UNKNOWN by the plan (l.720). The measures by place wait for names. The
+   soft shove is the rider's.
+4. A test that brings R6 to "no axis has room" (the fault not caught above).
+
+### QUESTIONS
+
+- None.
 
 ## LORDS 5 TO 8 rev 6, Dec 3, 2026, 7:59 AM MT: the march's step asked of the four lords; R6's preview still waits for the frame
 
