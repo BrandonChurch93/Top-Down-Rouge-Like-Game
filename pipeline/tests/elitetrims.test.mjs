@@ -8,9 +8,10 @@ import { readEliteTrims, EliteTrimError } from '../lib/elitetrims.mjs';
 const view = loadData('views.json').eliteTrims, prov = loadData('provenance/views.json').eliteTrims;
 const enemyCards = loadData('enemy-cards.json'), enemyProv = loadData('provenance/enemy-cards.json');
 const settings = loadData('settings.json');
+const classWords = loadData('attack-cards.json').classes;
 const lines = recordText(prov.file).split('\n');
 const clone = (v) => JSON.parse(JSON.stringify(v));
-const run = (change = () => {}) => { const cards = clone(enemyCards); change(cards); return readEliteTrims(cards, enemyProv, prov.file); };
+const run = (change = () => {}) => { const cards = clone(enemyCards); change(cards); return readEliteTrims(cards, enemyProv, prov.file, classWords); };
 const fails = (change, words) => assert.throws(() => run(change), (e) => e instanceof EliteTrimError && words.test(e.message), String(words));
 const cardOf = (cards, heading) => cards.cards.find((c) => c.file === prov.file && c.heading === heading);
 
@@ -49,4 +50,20 @@ test('elite trims: the reader stops by name; nothing is fallen back to', () => {
   fails((c) => { const f = cardOf(c, first.card).fields.Changes; f.raw = f.raw.replace(first.trim, first.trim.toLowerCase()); }, /no name/);
   fails((c) => { delete cardOf(c, first.card).fields.Changes; }, /has no field Changes/);
   fails((c) => { const shared = c.cards.find((x) => x.file === prov.file && /^Shared rules/.test(x.heading)); const label = Object.keys(shared.fields).find((l) => /veteran trim/.test(l)); shared.fields[label].raw = shared.fields[label].raw.replace('Starting on Level', 'Beginning on Level'); }, /no longer reads/);
+});
+
+test('elite trims: the classes of a trim are the ones its Changes write as "<Class> once", in the plan\'s order', () => {
+  assert.deepEqual(Object.keys(view.strikeClasses).sort(), [...view.order].sort());
+  let some = 0;
+  for (const name of view.order) {
+    const p = prov.elites[name], line = lines[p.line - 1], got = view.strikeClasses[name];
+    const there = [...new Set([...line.matchAll(/\b([A-Z][a-z]+) once\b/g)].map((m) => m[1]).filter((w) => classWords.includes(w)))];
+    assert.deepEqual(got, there, name);
+    for (const w of got) assert.ok(classWords.includes(w), `${name}: ${w}`);
+    some += got.length;
+  }
+  assert.ok(some > 0);
+  // a reader given no class words names none
+  const cards = clone(enemyCards);
+  assert.ok(Object.values(readEliteTrims(cards, enemyProv, prov.file).value.strikeClasses).every((l) => l.length === 0));
 });

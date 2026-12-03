@@ -333,6 +333,20 @@
     "unitInValue": "L",
     "value": 2.1
   },
+  "boggart.stone_across_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1.5 L",
+    "unitInValue": "L",
+    "value": 1.5
+  },
+  "boggart.stone_min_from_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1.2 L",
+    "unitInValue": "L",
+    "value": 1.2
+  },
   "boggart.tantrum_open_s": {
     "kind": "number",
     "parsed": true,
@@ -1746,11 +1760,54 @@
     "unit": "L",
     "value": 2
   },
+  "ettin.blind_arc_deg": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "120",
+    "value": 120
+  },
+  "ettin.blind_from_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1.5",
+    "value": 1.5
+  },
   "ettin.blind_hold_s": {
     "kind": "number",
     "parsed": true,
     "raw": "1.5",
     "value": 1.5
+  },
+  "ettin.blind_to_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "3.5 L",
+    "unitInValue": "L",
+    "value": 3.5
+  },
+  "ettin.chunk.bearing_first_deg": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "90",
+    "value": 90
+  },
+  "ettin.chunk.bearing_second_deg": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "180",
+    "value": 180
+  },
+  "ettin.chunk.bearing_third_deg": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "270",
+    "value": 270
+  },
+  "ettin.chunk.class": {
+    "kind": "word",
+    "parsed": true,
+    "raw": "Hit",
+    "value": "Hit"
   },
   "ettin.chunk.dist_L": {
     "kind": "number",
@@ -1758,6 +1815,20 @@
     "raw": "3.5 L",
     "unitInValue": "L",
     "value": 3.5
+  },
+  "ettin.chunk.ring_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1.2 L",
+    "unitInValue": "L",
+    "value": 1.2
+  },
+  "ettin.chunk.tell_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1.0 s",
+    "unitInValue": "s",
+    "value": 1
   },
   "ettin.quarrel_open_s": {
     "kind": "number",
@@ -3334,6 +3405,12 @@
     "raw": "600",
     "value": 600
   },
+  "lingering_ground_every_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "a",
+    "value": 1
+  },
   "loot_catch_share": {
     "kind": "number",
     "parsed": true,
@@ -3559,6 +3636,13 @@
     "raw": "900",
     "value": 900
   },
+  "lord_march_step_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1.2 L",
+    "unitInValue": "L",
+    "value": 1.2
+  },
   "lord_moving_head_depth_L": {
     "kind": "number",
     "parsed": true,
@@ -3617,6 +3701,33 @@
     "unitInValue": "percentage points",
     "value": 20
   },
+  "mammoth.crew_arc_deg": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "240",
+    "value": 240
+  },
+  "mammoth.crew_bolt_len_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "5.0 L",
+    "unitInValue": "L",
+    "value": 5
+  },
+  "mammoth.crew_bolt_tell_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.90 s",
+    "unitInValue": "s",
+    "value": 0.9
+  },
+  "mammoth.crew_bolt_wide_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.25 L",
+    "unitInValue": "L",
+    "value": 0.25
+  },
   "mammoth.crew_window_s": {
     "kind": "number",
     "parsed": true,
@@ -3628,6 +3739,18 @@
     "parsed": true,
     "raw": "1.5",
     "value": 1.5
+  },
+  "mark_draw_order": {
+    "kind": "word",
+    "parsed": true,
+    "raw": "soonest_on_top",
+    "value": "soonest_on_top"
+  },
+  "mark_overlap_paint": {
+    "kind": "word",
+    "parsed": true,
+    "raw": "stacked",
+    "value": "stacked"
   },
   "mark_overlap_wash_cap": {
     "kind": "number",
@@ -3786,11 +3909,31 @@
     "raw": "0.90",
     "value": 0.9
   },
+  "matriarch.breath_cone_deg": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "90",
+    "value": 90
+  },
   "matriarch.breath_interrupt_open_s": {
     "kind": "number",
     "parsed": true,
     "raw": "1.8",
     "value": 1.8
+  },
+  "matriarch.breath_len_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "3.0 L",
+    "unitInValue": "L",
+    "value": 3
+  },
+  "matriarch.breath_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.4 s",
+    "unitInValue": "s",
+    "value": 0.4
   },
   "matriarch.s3_tell_s": {
     "kind": "number",
@@ -4155,6 +4298,18 @@
       3.25,
       2.55
     ]
+  },
+  "neutral_cue_inner_rgb": {
+    "kind": "colour",
+    "parsed": true,
+    "raw": "#DEDFDD",
+    "value": "#DEDFDD"
+  },
+  "neutral_cue_outer_rgb": {
+    "kind": "colour",
+    "parsed": true,
+    "raw": "#30343C",
+    "value": "#30343C"
   },
   "offscreen_arrows": {
     "kind": "word",
@@ -5248,11 +5403,64 @@
     "raw": "4.0",
     "value": 4
   },
+  "scorpion.spray_class": {
+    "kind": "word",
+    "parsed": true,
+    "raw": "Hit",
+    "value": "Hit"
+  },
+  "scorpion.spray_clear_from_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "3.1 L",
+    "unitInValue": "L",
+    "value": 3.1
+  },
+  "scorpion.spray_flank_within_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "2.5 L",
+    "unitInValue": "L",
+    "value": 2.5
+  },
+  "scorpion.spray_line_apart_deg": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "45",
+    "value": 45
+  },
+  "scorpion.spray_line_len_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "5 L",
+    "unitInValue": "L",
+    "value": 5
+  },
+  "scorpion.spray_line_wide_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.25 L",
+    "unitInValue": "L",
+    "value": 0.25
+  },
+  "scorpion.spray_lines": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "eight",
+    "value": 8
+  },
   "scorpion.spray_open_s": {
     "kind": "number",
     "parsed": true,
     "raw": "2.0",
     "value": 2
+  },
+  "scorpion.spray_strike_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.25 s",
+    "unitInValue": "s",
+    "value": 0.25
   },
   "scorpion.spray_tell_s": {
     "kind": "number",
@@ -5509,6 +5717,13 @@
     "raw": "1.2",
     "value": 1.2
   },
+  "sled.cut_loose_arrival_grace_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.60 s",
+    "unitInValue": "s",
+    "value": 0.6
+  },
   "sled.cut_loose_open_s": {
     "kind": "number",
     "parsed": true,
@@ -5520,6 +5735,13 @@
     "parsed": true,
     "raw": "0.50",
     "value": 0.5
+  },
+  "sled.cut_loose_tell_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.9 s",
+    "unitInValue": "s",
+    "value": 0.9
   },
   "sled.fishtail.coins": {
     "kind": "number",
@@ -5986,12 +6208,33 @@
     "raw": "1.5",
     "value": 1.5
   },
+  "titan.drum_across_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.7 L",
+    "unitInValue": "L",
+    "value": 0.7
+  },
   "titan.drum_life_s": {
     "kind": "number",
     "parsed": true,
     "raw": "8.0 s",
     "unitInValue": "s",
     "value": 8
+  },
+  "titan.drum_line_within_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1 L",
+    "unitInValue": "L",
+    "value": 1
+  },
+  "titan.drum_long_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1.0 L",
+    "unitInValue": "L",
+    "value": 1
   },
   "titan.drum_roll_speed_L_s": {
     "kind": "number",
