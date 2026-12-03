@@ -7,12 +7,14 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { settingNumber } from '../../../src/data/index';
-import { NO_TICK, STEER_GRID, hashState, makeFixture, stepSeconds, ticksOf } from '../../../src/sim/contract/index';
-import type { BossFight, Enemy, Fixture, RunStart, SimEvent } from '../../../src/sim/contract/index';
+import { NO_TICK, STEER_GRID, buildData, hashState, makeFixture, stepSeconds, ticksOf } from '../../../src/sim/contract/index';
+import type { BossFight, Enemy, Fixture, RunStart, SimData, SimEvent } from '../../../src/sim/contract/index';
 import { phasing, rider } from '../../../src/sim/rider/index';
 import { ROOT, body } from './helpers';
 
 const BODY = settingNumber('rider_body_radius_L');
+/** How far behind his place the rear hoof point lies (kit/addenda/013-the-rear-hoof-point.md, the setting). */
+const HOOF = settingNumber('rider_rear_hoof_back_L');
 const RING_R = settingNumber('boss_arena_radius_L');
 const WIDE = settingNumber('enemy_boss_body_radius_L');
 const SAFETY = ticksOf(settingNumber('safety_after_hit_s'));
@@ -131,8 +133,8 @@ describe('stats.firstSteerTick (Contract 3, G3; SCREENS-run.md l.907): the tick 
   });
 });
 
-describe('rider.rearHoof (Contract 3, W5; BALANCE-build.md l.149): behind his place along his heading, written in step 5', () => {
-  it('absent until the first step 5; then his body\'s radius behind his final place, along the way he rides', () => {
+describe('rider.rearHoof (Contract 3, W5; BALANCE-build.md l.149; kit/addenda/013-the-rear-hoof-point.md, rule 1): behind his place along his heading, written in step 5', () => {
+  it('absent until the first step 5; then rider_rear_hoof_back_L behind his final place, along the way he rides', () => {
     const f = fixture();
     expect('rearHoof' in f.state.rider).toBe(false);
     const ways: readonly (readonly [number, number])[] = [[1, 0], [0, 1], [-1, 0], [0, -1]];
@@ -140,8 +142,8 @@ describe('rider.rearHoof (Contract 3, W5; BALANCE-build.md l.149): behind his pl
       steer(f, x, y);
       tick(f, ACCEL + STOP);
       const r = f.state.rider;
-      expect(r.rearHoof!.x).toBe(r.pos.x - x * BODY);
-      expect(r.rearHoof!.y).toBe(r.pos.y - y * BODY);
+      expect(r.rearHoof!.x).toBe(r.pos.x - x * HOOF);
+      expect(r.rearHoof!.y).toBe(r.pos.y - y * HOOF);
     }
   });
 
@@ -153,13 +155,58 @@ describe('rider.rearHoof (Contract 3, W5; BALANCE-build.md l.149): behind his pl
     tick(f, STOP + 1);
     const r = f.state.rider;
     expect(r.vel).toEqual({ x: 0, y: 0 });
-    expect(r.rearHoof).toEqual({ x: r.pos.x, y: r.pos.y - BODY });
+    expect(r.rearHoof).toEqual({ x: r.pos.x, y: r.pos.y - HOOF });
     // A wall that holds him: the point is behind the place the hold left him on, not the one he steered to.
     f.state.field.bounds = { x0: null, y0: null, x1: null, y1: r.pos.y };
     steer(f, 0, 1);
     tick(f);
     expect(r.pos.y).toBe(f.state.field.bounds.y1! - BODY);
-    expect(r.rearHoof).toEqual({ x: r.pos.x, y: r.pos.y - BODY });
+    expect(r.rearHoof).toEqual({ x: r.pos.x, y: r.pos.y - HOOF });
+  });
+
+  // Addendum 013, rule 1 and rule 2: "a change to the body's circle no longer moves the trail, and a change
+  // to the trail no longer moves the body". Each ride is the same ride with one name of the data doubled:
+  // he rides up to a wall that holds him, and stands.
+  describe('the point moves with rider_rear_hoof_back_L alone, and his body\'s circle with rider_body_radius_L alone', () => {
+    type Name = 'rider_rear_hoof_back_L' | 'rider_body_radius_L';
+    /** How far behind his place the point lies, and how far from the wall's face the wall holds his place. */
+    function ride(doubled: Name | null): { hoof: number; held: number } {
+      const real = buildData();
+      const data: SimData = { ...real, number: (name) => real.number(name) * (name === doubled ? TWO : 1) };
+      const f = makeFixture({ modules: { rider }, data });
+      const wall = f.state.rider.pos.y + (BODY + HOOF) * TWO;
+      f.state.field.bounds = { x0: null, y0: null, x1: null, y1: wall };
+      steer(f, 0, 1);
+      const r = f.state.rider;
+      // Until the wall holds him: a tick more leaves him where he is.
+      let before = r.pos.y - 1;
+      for (let i = ticksOf(1); i > 0 && r.pos.y !== before; i--) {
+        before = r.pos.y;
+        tick(f);
+      }
+      expect(r.pos.y).toBe(before);
+      expect(r.rearHoof!.x).toBe(r.pos.x);
+      return { hoof: r.pos.y - r.rearHoof!.y, held: wall - r.pos.y };
+    }
+    const plain = ride(null);
+
+    it('the plain ride: the point lies rider_rear_hoof_back_L behind him, and the wall holds him at rider_body_radius_L', () => {
+      expect(plain.hoof).toBeCloseTo(HOOF);
+      expect(plain.held).toBeCloseTo(BODY);
+    });
+
+    it('rider_rear_hoof_back_L doubled: the point lies twice as far behind him, and the wall holds him where it did', () => {
+      const moved = ride('rider_rear_hoof_back_L');
+      expect(moved.hoof).toBeCloseTo(HOOF * TWO);
+      expect(moved.held).toBe(plain.held);
+    });
+
+    it('rider_body_radius_L doubled: the wall holds him twice as far off, and the point lies where it did behind him', () => {
+      const moved = ride('rider_body_radius_L');
+      expect(moved.held).toBeCloseTo(BODY * TWO);
+      expect(moved.hoof).toBeCloseTo(plain.hoof);
+      expect(moved.hoof).toBeCloseTo(HOOF);
+    });
   });
 });
 

@@ -7,7 +7,7 @@ import type { Binder } from '../bind';
 import type { LayoutElement } from '../layouts';
 import { nameOf, words } from '../words';
 import { shownStart, showMount, showStarter } from './loadout';
-import { FOUND_TAB, ITEMS, itemOf, newSaveView as newStore, pickedOf, show as showStore, stateOf, tabOn, viewOf as storeOf } from './store';
+import { FOUND_TAB, ITEMS, LORD_TAB, itemOf, newSaveView as newStore, pickedOf, show as showStore, stateOf, tabOn, viewOf as storeOf } from './store';
 import type { StoreView } from './store';
 import { isSingle, newSaveView as newForge, priceOf as forgePrice, rankOf, rowsOf, show as showForge, valueOf, varsOf, viewOf as forgeOf } from './upgrades';
 import type { ForgeView } from './upgrades';
@@ -57,15 +57,31 @@ const isFound = (id: string | undefined): boolean => id !== undefined && itemOf(
 /**
  * The composed moment of a view (research/round7/compose/list/SCREENS-menus.md, buy_confirm): over the Store a
  * look or a weapon, over the Loadout a starter or a found weapon, over the forge a rank or a single. Over the
- * Store only two are composed: a look on the tab of the lands' sets, and a found weapon; a starter bought at
- * the Store is shown on the found weapon's, without the found weapon's line.
+ * Store the planning composed two: a look on the tab of the lands' sets, and a found weapon; a starter bought at
+ * the Store is shown on the found weapon's, without the found weapon's line. A look of another tab takes the
+ * build's moment over that tab (`ownOf`) where `moments`, the moments the screen holds in this window, has it:
+ * a binder shows a stock on the tiles a file holds, and the file of `look` holds the tiles of the lands' tab.
  */
-export function momentOf(view: BuyView): string {
+export function momentOf(view: BuyView, moments: readonly string[] = []): string {
   const id = thingOf(view);
   if (view.over === 'upgrades') return id !== undefined && isSingle(id) ? 'single_purchase' : 'upgrade_rank';
   if (view.over === 'loadout') return isFound(id) ? 'found_weapon_over_loadout' : 'starter_weapon';
-  const weapons = ITEMS.find((i) => i.lock.kind === 'reveal')?.tab;
-  return id !== undefined && itemOf(id)?.tab === weapons ? 'found_weapon_over_store' : 'look';
+  if (id !== undefined && itemOf(id)?.tab === FOUND_TAB) return 'found_weapon_over_store';
+  const own = ownOf(view);
+  return own !== null && moments.includes(own) ? own : LOOK;
+}
+const LOOK = 'look';
+/** The end of the name of a moment the build composed (pipeline/compose/moments/buy_confirm.py): none of the planning's. */
+export const BUILT = '_not_approved';
+/**
+ * The build's moment of a look bought on a tab other than the lands' (not approved): `look`, the tab, the end.
+ * Null over another screen, on the lands' tab (the planning's `look`) and on the tab of the found weapons.
+ * `momentOf` names it only where the screen holds it.
+ */
+export function ownOf(view: BuyView): string | null {
+  if (view.over !== 'store') return null;
+  const tab = pickedOf(view.store)?.tab;
+  return tab === undefined || tab === LORD_TAB || tab === FOUND_TAB ? null : `${LOOK}_${tab}${BUILT}`;
 }
 
 /** The elements of a file under its dim, and those from the dim on. */
