@@ -244,6 +244,11 @@ describe('Rails, Sees (LA8 l.198): the chariot drives only on the rails', () => 
       // Herded inward at every junction of the outer circle: it rides all three rails.
       if (leg.rail === 'outer') stand(f, by(f, leg.at + leg.way, outer(f) + inner(f) / 2, (leg.way * inner(f)) / 2));
       tick(f);
+      // At every tick, the one that takes it over a junction too, it heads along the leg it stands on.
+      const now = rl(f).leg!;
+      const c = f.fight.ring!;
+      const o = now.rail === 'spoke' ? OUT[now.at]! : { x: -(f.body.pos.y - c.y) / out(f), y: (f.body.pos.x - c.x) / out(f) };
+      expect((o.x * Math.cos(own(f).head) + o.y * Math.sin(own(f).head)) * now.way).toBeGreaterThan(1 - NEAR);
       if (!sameLeg(leg, rl(f).leg)) continue;
       const rodeBy = { x: f.body.pos.x - before.x, y: f.body.pos.y - before.y };
       const long = Math.hypot(rodeBy.x, rodeBy.y);
@@ -685,6 +690,27 @@ describe('Rails, Happens (LA8 l.199): the inner rail', () => {
     expect(open).toBe(tiltTicks(f));
     expect(closed).toBeGreaterThan(0);
     expect(rl(f).leg!.rail).toBe('spoke');
+  });
+
+  it('the knight who cuts across and meets it on the tight curve finds it open: while it tips it begins no attack on him', () => {
+    const f = onInner(chariot());
+    // Across the chord to the ring's middle (l.200): within the reach of every attack of its loop.
+    stand(f, f.fight.ring!);
+    tick(f);
+    let open = 0;
+    until(f, () => {
+      if (rl(f).leg!.rail === 'inner') {
+        expect(f.fight.open).toBe(true);
+        expect(own(f).attack).toBe('');
+        open += 1;
+      }
+      return rl(f).leg!.rail !== 'inner';
+    }, 'it leaves the inner rail');
+    expect(open).toBeGreaterThan(glintTicks(f));
+    // The wheel is down: now its loop's attack is told.
+    until(f, () => own(f).attack !== '', 'an attack of its loop is begun');
+    expect(rl(f).leg!.rail).not.toBe('inner');
+    expect(f.fight.open).toBe(false);
   });
 
   it('each visit has its own time: a second visit is open again', () => {

@@ -35,10 +35,9 @@
 //   3.0 L", "One second before each junction"): three numbers the card writes with no name, asked of the
 //   data agent (its DV16). While the data lacks one of them there are no rails: every seam leaves the Runner
 //   to the role's own flight.
-// - "open ... for as long as it stays on the inner rail" (l.199): the role asks `tips` only while the
-//   Runner flees with no attack under way, and begins an attack whose When holds whether it is tipped or
-//   not (runner.ts, seek). So an attack begun or under way on the inner rail closes the opening for its
-//   time. Asked of J2: the opening through such an attack, or no attack begun while it is tipped.
+// - Nothing of l.199's opening: the role begins no attack while `tips` answers true (runner.ts, J2's rev
+//   a0503367, asked for with the card's line), so the opening is whole for the visit. A tell that was
+//   already running when it came onto the inner rail plays out as it was marked, and it tips after it.
 import type { BossFight, Ctx, Json, Vec } from '../contract/index';
 import { CLOCKWISE, leftOf, rightOf } from '../contract/index';
 import { angleTo, dist, laySignOwn, namedOrNull, signOwn, unitOf } from './role';
