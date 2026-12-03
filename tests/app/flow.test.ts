@@ -327,11 +327,16 @@ describe('the results', () => {
       expect(amountOf('run.result.gold_lost')).toBe(count(r.notKept));
     }
     // Damage per weapon: a row for each weapon of the build, its name from the catalogue.
-    const rows = [...each(elements)].filter((el) => /^damage row [^,]*$/.test(el.name) && el.hidden !== true);
-    expect(rows.length).toBe(state.build.weapons.length);
+    const places = [...each(elements)].filter((el) => /^damage row [^,]*$/.test(el.name));
+    const rows = places.filter((el) => el.hidden !== true);
+    const dealt = Object.keys(state.stats.damageByWeapon);
+    expect(dealt.length).toBeGreaterThan(0);
+    expect(rows.length).toBe(Math.min(dealt.length, places.length));
     const shown = rows.map((row) => (row.children ?? []).find((k) => /^damage name /.test(k.name))?.text);
-    expect([...shown].sort()).toEqual(state.build.weapons.map((slot) => nameOf(slot.item)).sort());
-    expect(state.build.weapons.length).toBeGreaterThan(0);
+    const names = dealt.map((item) => nameOf(item));
+    for (const name of shown) expect(names, String(name)).toContain(name);
+    // Every source of damage has a name to show: none falls back to its id in brackets.
+    for (const name of names) expect(name.startsWith('[')).toBe(false);
     const again = ridden();
     expect(again.stateHash()).toBe(core.stateHash());
   }, 240_000);

@@ -94,6 +94,9 @@ export const createGame: CreateGame = (options): AppGame => {
   const ring = { color: parsePaint(styles.focus_ring.gold)!.color, width: styles.focus_ring.gold_w };
   let stage: Stage | null = null;
   let composed: Composed | null = null;
+  /** True while the screen showing waits for its layout: the controls laid are the screen before's. */
+  let stale = false;
+  const controlsNow = (): Composed['controls'] => (stale || composed === null ? [] : composed.controls);
   let composedKey = '';
   let lastDevice: 'pointer' | 'keys' | 'pad' = 'pointer';
   let padSteered = false;
@@ -130,8 +133,11 @@ export const createGame: CreateGame = (options): AppGame => {
       const load = loadLayout(screen.id, moment, lay.family, pct);
       pending.add(load);
       void load.finally(() => pending.delete(load));
+      // The picture of the screen before stays until the new one is laid; its controls do not: nothing of it can be pressed.
+      stale = true;
       return;
     }
+    stale = false;
     const state = core.fixed() ? null : core.state();
     const laid = bound(screen.id, file, state, core.ui(), !core.fixed());
     const key = JSON.stringify([screen, lay, pct, laid === file ? 0 : laid.elements]);
@@ -146,7 +152,7 @@ export const createGame: CreateGame = (options): AppGame => {
     const state = core.state();
     scene.root.visible = state !== null;
     if (state !== null) scene.draw(state, alpha);
-    const id = lastDevice === 'pointer' || composed === null ? null : focus.on(core.screen(), composed.controls);
+    const id = lastDevice === 'pointer' || composed === null ? null : focus.on(core.screen(), controlsNow());
     const box = id === null ? null : composed!.controls.find((c) => c.id === id && c.enabled)?.drawn ?? null;
     painter.show(composed, box, ring);
     stage.renderer.render(root);
@@ -159,7 +165,7 @@ export const createGame: CreateGame = (options): AppGame => {
   }
   function intent(i: Intent): void {
     refresh();
-    takeIntent(core, focus, composed?.controls ?? [], i);
+    takeIntent(core, focus, controlsNow(), i);
   }
 
   /** The controller, read once per step in both drives. */
@@ -206,7 +212,7 @@ export const createGame: CreateGame = (options): AppGame => {
   };
   function controlAt(p: { x: number; y: number }): string | null {
     refresh();
-    const list = composed?.controls ?? [];
+    const list = controlsNow();
     // The inner control wins where two lie over each other: the later in the layout.
     for (let i = list.length - 1; i >= 0; i--) {
       const c = list[i]!;
@@ -282,7 +288,7 @@ export const createGame: CreateGame = (options): AppGame => {
     openScreen(id, moment) { core.openScreen(id, moment); },
     controls(): readonly ControlBox[] {
       refresh();
-      return (composed?.controls ?? []).map((c) => ({ id: c.id, x: c.hit.x, y: c.hit.y, width: c.hit.width, height: c.hit.height, enabled: c.enabled }));
+      return controlsNow().map((c) => ({ id: c.id, x: c.hit.x, y: c.hit.y, width: c.hit.width, height: c.hit.height, enabled: c.enabled }));
     },
     layout() {
       const lay = core.layout();

@@ -318,12 +318,15 @@ export function createCore(options: CoreOptions): Core {
     fixed: () => fixed !== null,
     openScreen(id, moment) {
       // The two routes of the gate open here: the Title of a first launch and the Title of a save.
-      if (id === 'title' && sim === null && (moment === undefined || moment === 'first_ride' || moment === 'returning_main')) {
+      if (id === 'title' && (moment === undefined || moment === 'first_ride' || moment === 'returning_main')) {
         if (moment !== undefined) store.setHasSave(moment === 'returning_main');
+        if (sim !== null) { sim = null; ui = freshRunUi(); }
         menu = at('title', titleMoment());
         fixed = null;
         return;
       }
+      // A fixed moment is shown from outside with no press and no state: a run on hand is left (the rules stop; nothing steps under the screen).
+      if (sim !== null) { sim = null; ui = freshRunUi(); }
       fixed = at(id, moment ?? id);
     },
     window: () => win,

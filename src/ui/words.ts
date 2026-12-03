@@ -73,5 +73,13 @@ export function nameOf(id: string): string {
     for (const [id, row] of Object.entries(relics.items)) { shown.set(norm(id), row.name); shown.set(norm(row.name), row.name); }
   }
   const tail = id.replace(/^(relic|weapon|mount|enemy|boss)_/, '');
-  return shown.get(norm(id)) ?? shown.get(norm(tail)) ?? `[${id}]`;
+  const known = shown.get(norm(id)) ?? shown.get(norm(tail));
+  if (known !== undefined) return known;
+  // A stage of the mount's mutation is named by its own text key.
+  if (hasWords(`card.mutation.${id}.name`)) return words(`card.mutation.${id}.name`);
+  // PICK (game-plan/GAME-PLAN-systems.md, the results' damage per weapon; the weapons module counts a mutation
+  // line's damage under "mutation_<line>", src/sim/weapons/mutation.ts l.31): the row shows the line's element word.
+  const line = /^mutation_(\w+)$/.exec(id)?.[1];
+  if (line !== undefined && hasWords(`card.element.${line}`)) return words(`card.element.${line}`);
+  return `[${id}]`;
 }

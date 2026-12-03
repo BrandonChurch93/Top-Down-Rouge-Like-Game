@@ -68,6 +68,23 @@ describe('the core of the app on the stubs', () => {
     expect(again.screen()).toEqual(first.screen());
   });
 
+  it('a screen opened from outside leaves the run on hand: nothing steps under it, and the Title opened so is the live Title', () => {
+    const core = make();
+    core.act('menu.title.ride');
+    expect(core.step()).toBe(true);
+    core.openScreen('pause', 'pause_build');
+    expect(core.fixed()).toBe(true);
+    expect(core.state()).toBeNull();
+    expect(core.step()).toBe(false);
+    core.act('menu.title.ride');
+    core.openScreen('title', 'first_ride');
+    expect(core.fixed()).toBe(false);
+    expect(core.state()).toBeNull();
+    expect(core.screen()).toEqual({ id: 'title', moment: 'first_ride' });
+    expect(core.act('menu.title.ride')).toBe('screen');
+    expect(core.step()).toBe(true);
+  });
+
   it('counts only sound events the plan\'s sound list holds', () => {
     const ids = new Set(Object.keys(soundCues));
     for (const id of everyCue()) expect(ids.has(id), id).toBe(true);
