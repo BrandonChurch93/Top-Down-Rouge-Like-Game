@@ -1,0 +1,90 @@
+# The lords of lands 5 to 8 (L2), agent sample_mapper, branch agent/lords-2
+
+Newest on top. Times in Mountain Time. MEASURED means I ran it and read the output; STATED means a line of
+the plan or of a mail; UNKNOWN means neither. The frame is the first lords' agent's (work/reports/lords_builder.md).
+
+## LORD 5 rev 1, Dec 3, 2026: the Winter Sovereign (land 5, Frostpeak Pass)
+
+### MANAGER
+
+- Addendum 008, rule 7 (one line): the Sovereign's body is read as l.28 writes it and, where l.28 is silent, as addendum 008 rules 1 to 4: he never leaves his stand and no card of his moves his body onto the knight, so the only meeting is the knight riding into him; the lords' way-out check counts his body as it does every lord's (frame.ts, the first agent's), and I build no shove and no wayOut of my own: both are read from B's shove and J's wayOut when t22 lands.
+- Addendum 007, rule 8 (one line): his ring is built as l.27 writes it (8 L, locked on the rider at the entrance by the frame), and F3 draws its wall in once to 6.25 L (l.406 to l.413); nothing else of his moves the ring.
+
+### What the rev holds
+
+- `src/sim/boss/lords/sovereign.ts` (new): his seven cards and his `tend`; `index.ts`: one import and
+  `registerLord(SOVEREIGN_LAND, sovereign)`; `late.ts` (new, my kinds file): what the lords of lands 5 to 8
+  share (a card's times, the rider's steer, the first placement that leaves a way out with the kept marks). He calls no helpers (l.380) and never walks (every card is "Any range").
+  - F1 Boreal Sweep: one mark, the fan of the whole sweep; in the strike a 0.75 L beam of fixed length turns
+    from 40 degrees to his left to 40 degrees to his right at a steady pace, and only the beam hurts. Heavy.
+  - F2 Needles in the Snow: three rings, on the rider and 2.2 L to either side of the line he steers (the
+    line from the lord to him when he is still); a point outside the wall is dropped; they hurt from 0.22 s
+    to 0.76 s of the strike. Hit. The plain fallback.
+  - F3 Glacier Draws In: the one-time entry of Phase II (the frame's `entry`, slot -1). No danger mark; the
+    future rim is a prop of kind `rim` (seam.ts shows it). In the strike the wall stands at the rider's outer
+    edge or at 6.25 L, whichever is farther out, and only ever comes in; while he is outside the strike is
+    held and no tell follows. Its own plain recovery, never open.
+  - F4 Low Diamonds: two cuts from two diamonds 1.8 L apart, the first straight down the locked aim on the
+    side the rider steers to, the second turned 35 degrees away; a 0.5 L head glides down each at 5.5 L per
+    0.82 s; each is cut off where the wall stops it. Hit. Open (0.90 s) in the last slot of Phase I.
+  - F5 Glass Faults: two ridges at a right angle from a corner on the rider, one toward the gate (or its
+    nearest quarter-turn that leaves a way out), the other toward the ring's middle; live from 0.12 s.
+    Crushing once. When F2 follows (Phase III), both ridges are kept live 1.30 s after the strike's end by the
+    frame's `hold`, under the same one hit, and F2 drops a side ring that would shut the way out with them.
+  - F6 Avalanche Gate: two banks of a 120-degree arc about the ring's middle, radius 6 L to 3.2 L, on the
+    rider's bearing, a 36-degree gate between them; a 0.70 L front rolls from 6 L to 3.2 L in the strike.
+    Heavy. Open (0.92 s) in the last slot of Phase II.
+  - F7 Crown of Rime: two bands round a 1.8 L refuge, split at 4.05 L, out to the wall, one 75-degree wedge
+    clear; the outer band hurts 0.00 to 0.45 s, the inner 0.90 to 1.50 s; Crushing once for both. The
+    signature: open (1.10 s).
+  - `tend`: when F3 was cut short before the wall stood (a Rise again in it, or the second gate reached in
+    it), the wall still comes in, harmless, with no card.
+- Tests (mine): `sovereign-cards.test.ts` (23: each card from tell to strike to recovery, the hold, the hits),
+  `sovereign-fight.test.ts` (6: the suite every lord is put to, with a rider who rides at his plain speed to
+  the nearest place the plan counts as safe), `ride-la5-10.test.ts` (8: LA5.10's last ride from the lord's
+  warning to victory, the mount and the next land behind the seam).
+
+### MEASURED
+
+- `npx vitest run tests/sim/boss/lords/sovereign`: 2 files, 29 passed, 0 failed (after the merge of the frame at fed6072).
+- The whole `npm test` at 2:04 AM MT, on the frame at fed6072: 182 files passed, 2,413 tests passed, 0 failed, 33 skipped, exit 0 (tsc --noEmit is its second step); `npm run build` exit 0. `late.ts` was split out of `sovereign.ts` after that run, with no change of what the code does; the run was made again on the commit before the mail.
+- From the data, by a probe: `lordKit(5)` ring 8 L, stand 4 L, rest 0.507 s; the three loops run 9.37, 10.07
+  and 13.74 s, the table's (lord-suite, green); with the frame's reading the section gives entry F3 for
+  Phase II, the War Bear (MO5-3) and land 6.
+- Faults of the frame's reader that I found and the first agent mended (its BARON and FRAME revs): the Fight
+  order of lands 5 and 7 threw on a one-time entry card; the reward line of lands 5 to 8 threw or gave no mount.
+
+### STATED, not measured
+
+- F7's wedge has 0.09 L to spare and F6's gate counts from radius 3.40 L (l.450, l.441; the checker's report). I did not run the checker again.
+
+### PICKS (13, all in `src/sim/boss/lords/sovereign.ts`, each with its plan line in the code)
+
+1. F1 (l.385): the cone is drawn from his front foot.
+2. F1 (l.384, l.32): the mark is the cone of the whole sweep, its edges half a beam's width outside the beam's first and last middle lines.
+3. F2 (l.395): an illegal point is a point outside the wall.
+4. F2 after F5 (l.436, l.395): while the ridges are kept, a side ring that shuts the way out is dropped, one side, then the other, then both.
+5. F3 (l.411): the wall has no pace of its own; it stands at the rider's outer edge and comes in with him.
+6. F3 (l.411): no end of the wait; he waits as long as the rider stays outside.
+7. F4 (l.417): the diamonds hang either side of his front foot, square to the aim; the first cut runs straight down the aim on the side the rider steers to, the second turns away from it.
+8. F4: a still rider has no lateral direction; the lord's own right.
+9. F5 (l.428): the corner is the rider's locked point.
+10. F5 (l.428): the second ridge turns to the side the ring's middle is on, the other side next.
+11. F6 (l.439, l.447, l.40): the gate lies beside the rider's bearing on the lord's side, its near edge on the rider's bearing at the most; the other side next, then on the rider.
+12. F7 (l.450, l.960): the wedge is on the lord's bearing from the ring's middle, then turned by 32nds of a turn to the nearest that leaves a way out.
+13. `tend` (l.411, l.43, l.376): the harmless rim reset when F3 was cut short.
+
+### NOT DONE
+
+- The events of the rim (the contract has none for a ring that changes; asks B13 and V3 are with the mapper). The rules move `ring.r`; nothing tells the screen but the state.
+- F1, F6 and F7 are sectors and F4, F5 capsules: the contract has no rectangle, so a beam's or a ridge's end is round.
+- The soft shove of his body (l.28; addendum 008): built by others with t22.
+- Lands 6, 7 and 8.
+
+### QUESTIONS (each with my pick, built)
+
+1. F4, "the rider's locked lateral direction" and where the diamonds hang: pick 7.
+2. F5, where the corner stands: pick 9 (the other reading, a corner beside him, puts him inside the elbow).
+3. F6, where the gate lies in the arc: pick 11.
+4. F7, "nearest legal bearing", nearest to what: pick 12 (the lord's, by l.960).
+5. F3 has no end for a rider who stays outside, and the lord can be hit meanwhile: pick 6; a cap is the plan's to name.

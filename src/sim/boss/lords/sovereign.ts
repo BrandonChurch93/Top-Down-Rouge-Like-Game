@@ -9,47 +9,20 @@
 // lordSection). He calls no helpers (l.380 "Helpers: None").
 // No number of the game is typed here: every time, reach, width and angle is the card's own measure in the
 // data, read by its place in the plan's words (THE SEAM OF THE DATA: the data names none of them).
-import { atan2, hypot, sin } from '../../../core/math';
+import { sin } from '../../../core/math';
 import type { Ctx, Hazard, Shape, Vec } from '../../contract/index';
-import { classOf, nameOf, timesOf } from './cards';
-import { frontFoot, holdInRing, laid, lay, spend, wayOut } from './frame';
+import { classOf } from './cards';
+import { followedBy, frontFoot, heldMarks, hold, holdInRing, laid, lay, spend } from './frame';
 import type { CardCtx, Lord, LordCard } from './frame';
 import { TURN, along, bearing, dist, gateAngle, head, lane, rad, toWall, wrap } from './geometry';
+import { QUARTER, base, firstLegal, steerOf } from './late';
 import { PLACE, measure } from './numbers';
 import type { LordKit, LordSection } from './numbers';
 
 export const SOVEREIGN_LAND = 5;
 
-/** A quarter of a turn: a right angle, no number of the game. */
-const QUARTER = TURN / 4;
 /** The fineness of the search for a legal bearing of F7's wedge: a fineness of the search, no number of the game. */
 const WEDGE_STEPS = 32;
-
-function base(code: string, heading: string): Pick<LordCard, 'code' | 'name' | 'cls' | 'tellS' | 'recoveryS' | 'openS' | 'call'> {
-  return { code, name: nameOf(heading), cls: classOf(heading), ...timesOf(heading), call: false };
-}
-
-/** The seconds of the tell under way, with the first loop's hold when it has one: what the frame gave the card. */
-function tellSeconds(c: CardCtx, strikeAt: number): number {
-  return (strikeAt - c.state.clock.tick) / c.ctx.data.stepHz;
-}
-
-/**
- * The first of a card's placements that leaves room to answer (l.30 "Try the card's legal placement, then
- * mirror and nearest legal rotation"), by its place in the list; the first when none does, and the frame
- * then takes the fallback.
- */
-function firstLegal(c: CardCtx, strikeAt: number, placements: Shape[][]): number {
-  const tellS = tellSeconds(c, strikeAt);
-  const at = placements.findIndex((shapes) => shapes.length === 0 || wayOut(c, shapes, tellS));
-  return Math.max(0, at);
-}
-
-/** The direction the rider steers; null when he is still. */
-function steerOf(c: CardCtx): number | null {
-  const s = c.state.rider.steer;
-  return hypot(s.x, s.y) > 0 ? atan2(s.y, s.x) : null;
-}
 
 /**
  * F1 Boreal Sweep (l.384 to l.391): "Face the locked rider; lay the beam's start 40 degrees left of that
@@ -118,15 +91,22 @@ function needles(code: string, heading: string): LordCard {
       const rider = c.state.rider.pos;
       const line = steerOf(c) ?? c.own.aim;
       const of = c.ctx.ticks(strikeS);
-      const points = [rider, along(rider, line - QUARTER, aside), along(rider, line + QUARTER, aside)];
       // PICK (l.395 "Drop any illegal point" does not say what makes a point illegal; l.403 "use legal fit
       // instead of packing the rings against the smaller wall"): a point outside the ring's wall. The
       // rider's own point never is; a ring that lies partly over the wall is cut by it (l.28 "Clip damage at
       // the actual ring").
-      for (const p of points) {
-        if (dist(p, ring) > ring.r) continue;
-        lay(c, this, { kind: 'circle', x: p.x, y: p.y, r }, strikeAt, of);
+      const disk = (p: Vec): Shape[] => (dist(p, ring) > ring.r ? [] : [{ kind: 'circle', x: p.x, y: p.y, r }]);
+      const own = disk(rider);
+      const sides = [disk(along(rider, line - QUARTER, aside)), disk(along(rider, line + QUARTER, aside))];
+      let rings = [...own, ...sides[0]!, ...sides[1]!];
+      // PICK (F5 l.436 "When followed by F2 ... Place the rings so the broad outside remains reachable" names
+      // no way to place them; l.395 "Drop any illegal point"): while F5's ridges are kept, a side ring that
+      // shuts the way out with them is illegal and is dropped, one side, then the other, then both.
+      if (heldMarks(c).length > 0) {
+        const tries = [rings, [...own, ...sides[0]!], [...own, ...sides[1]!], own];
+        rings = tries[firstLegal(c, strikeAt, tries)]!;
       }
+      for (const s of rings) lay(c, this, s, strikeAt, of);
       return of;
     },
     strike(c, t) {
@@ -268,7 +248,9 @@ function lowDiamonds(code: string, heading: string): LordCard {
  * the gate or its nearest legal quarter-turn ... Both fixed ridges rise and turn live at 0.12 s; they remain
  * active through the strike".
  */
-function glassFaults(code: string, heading: string): LordCard {
+function glassFaults(code: string, heading: string, followUp: string): LordCard {
+  // "When followed by F2, both arms stay live for 1.30 s after strike end" (l.436).
+  const holdS = measure(heading, 'What changes', 's', PLACE.FIRST);
   const wide = measure(heading, 'When', 'L', PLACE.FIRST);
   const long = measure(heading, 'When', 'L', PLACE.SECOND);
   const strikeS = measure(heading, 'Strike', 's', PLACE.FIRST);
@@ -304,9 +286,14 @@ function glassFaults(code: string, heading: string): LordCard {
       for (const s of placements[firstLegal(c, strikeAt, placements)]!) lay(c, this, s, strikeAt, of);
       return of;
     },
-    strike(c, t) {
+    strike(c, t, of) {
       if (t < c.ctx.ticks(liveS)) return;
       for (const h of laid(c)) h.phase = 'live';
+      // "they remain active through the strike and its named hold" (l.431): on the strike's last tick the
+      // ridges that have hurt nobody are kept, live, for the hold's time after the strike's end.
+      if (t !== of - 1 || followedBy(c) !== followUp) return;
+      const until = c.state.clock.tick + 1 + c.ctx.ticks(holdS);
+      for (const h of laid(c)) hold(c, h, until);
     },
   };
 }
@@ -452,7 +439,9 @@ export function sovereign(_ctx: Ctx, section: LordSection, _kit: LordKit): Lord 
       F2: needles('F2', h['F2']!),
       F3: glacier('F3', h['F3']!),
       F4: lowDiamonds('F4', h['F4']!),
-      F5: glassFaults('F5', h['F5']!),
+      // "Only the named Hit follow-up can start while a warning-marked area from the previous card remains
+      // live: ... F5 to F2" (l.33).
+      F5: glassFaults('F5', h['F5']!, 'F2'),
       F6: avalancheGate('F6', h['F6']!),
       F7: crownOfRime('F7', h['F7']!),
     },

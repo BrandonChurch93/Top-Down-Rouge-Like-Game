@@ -457,6 +457,7 @@ describe('F5 Glass Faults', () => {
   const [tellS] = take(F5, 'Tell', '^Two joined Bolt lines forming an elbow, NUM s\\.');
   const [strikeS, liveS] = take(F5, 'Strike', '^NUM s, Crushing once\\. Both fixed ridges rise and turn live at NUM s');
   const [recoveryS] = take(F5, 'Recovery', '^NUM s\\.');
+  const [holdS] = take(F5, 'What changes', 'When followed by F2, both arms stay live for NUM s after strike end');
   /** The ridge that runs from the corner in a direction; undefined when none does. */
   const ridge = (f: LordFixture, corner: Vec, dir: number): Hazard | undefined => hazards(f).find((h) => inside(h.shape, at(corner, dir, wide!)));
 
@@ -499,6 +500,52 @@ describe('F5 Glass Faults', () => {
     expect(lasts(f)).toBe(f.ctx.ticks(recoveryS!));
   });
 
+  it('followed by F2: both ridges stay live for the hold after the strike, through his recovery and his rest into the tell of F2, whose rings leave a way out with them; then they are gone', () => {
+    const f = sovereign();
+    enter(f);
+    toThird(f, (x) => ({ x: ringOf(x).x + 2, y: ringOf(x).y + 1 }));
+    const corner = { ...f.state.rider.pos };
+    untilStep(f, 'recovery', 'F5');
+    const arms = (): Hazard[] => hazards(f).filter((h) => h.attack === 'Glass Faults');
+    // The strike ended on the tick the recovery began.
+    const gone = own(f).from + f.ctx.ticks(holdS!);
+    let followed = 0;
+    while (f.state.clock.tick < gone) {
+      expect(arms()).toHaveLength(2);
+      expect(arms().every((h) => h.phase === 'live')).toBe(true);
+      expect(hurts(f, corner)).toBe(true);
+      expect(hurts(f, at(corner, NORTH, long! - NEAR))).toBe(true);
+      if (own(f).step === 'tell') {
+        // The named follow-up starts while they stand (l.33), with rings of its own, and is no fallback.
+        expect(own(f)).toMatchObject({ card: 'F2', slot: 1, fallback: false });
+        expect(hazards(f).filter((h) => h.attack === 'Needles in the Snow').length).toBeGreaterThan(0);
+        followed += 1;
+      }
+      tick(f);
+    }
+    expect(followed).toBeGreaterThan(0);
+    expect(arms()).toHaveLength(0);
+    expect(own(f)).toMatchObject({ step: 'tell', card: 'F2' });
+  });
+
+  it('in the hold the ridges still hurt once, as the same Crushing hit, and end with it', () => {
+    const f = sovereign(true);
+    enter(f);
+    toThird(f, (x) => ({ x: ringOf(x).x + 2, y: ringOf(x).y + 1 }));
+    const corner = { ...f.state.rider.pos };
+    // He leaves the elbow for the broad outside before it rises, and rides back onto a ridge in the recovery.
+    rideTo(f, at(corner, SOUTH - QUARTER / 2, long!));
+    untilStep(f, 'recovery', 'F5');
+    expect(events(f, 'riderHit')).toHaveLength(0);
+    rideTo(f, at(corner, NORTH, long! / 2));
+    tick(f);
+    tick(f);
+    const hits = events(f, 'riderHit');
+    expect(hits).toHaveLength(1);
+    expect(hits[0]).toMatchObject({ class: 'Crushing', attack: 'Glass Faults', from: lordBody(f).id });
+    expect(hazards(f).filter((h) => h.attack === 'Glass Faults')).toHaveLength(0);
+  });
+
   it('a ridge the wall stops ends at the wall', () => {
     const f = sovereign();
     enter(f);
@@ -522,6 +569,8 @@ describe('F5 Glass Faults', () => {
     const hits = events(f, 'riderHit');
     expect(hits).toHaveLength(1);
     expect(hits[0]).toMatchObject({ class: 'Crushing', attack: 'Glass Faults', from: lordBody(f).id });
+    // A ridge that has hurt is not kept.
+    expect(hazards(f).filter((h) => h.attack === 'Glass Faults')).toHaveLength(0);
   });
 });
 
