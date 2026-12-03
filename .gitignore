@@ -4,3 +4,4 @@ dist/
 out/work/
 references/cache/
 .vercel/
+.vitest/
