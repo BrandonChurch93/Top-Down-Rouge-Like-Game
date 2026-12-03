@@ -85,3 +85,23 @@ export const SHADOW_STEPS = 2;
  * gems does not rise as one. PICK of the floors' builder.
  */
 export const HOVER = { lowL: 0.03, highL: 0.08, periodS: 1.6, apart: 0.382 } as const;
+
+/**
+ * A breakable prop as it breaks (kit/REQUESTS.md R17; the plan gives the break no picture and no time). The
+ * scene lists a prop that broke for its own short named time and hands `t`, the share of that time that is
+ * spent (src/contracts/world.ts): no time is typed here. The prop is seen bursting where it stood for the
+ * first `burstShare` of the show, then as its wreck, which fades over the show's last `fadeShare`. PICK of
+ * the floors' builder: a burst as short as a hit's flash, and a wreck that is fading for half the show, so
+ * that the loot it dropped is not hidden for long.
+ */
+export const BREAK = { burstShare: 0.2, fadeShare: 0.5 } as const;
+
+// ---------------------------------------------------------------------------------------------------
+// The solid props (src/world/floors/solids.ts).
+
+/**
+ * How wide a solid's contact shadow is, as a share of its painted body's width (a wall: of its length). The
+ * shadow itself is the plan's (game-plan/BALANCE-feel.md l.216). PICK of the floors' builder: a little wider
+ * than the stone, so that it darkens the grass at its foot and is not seen as a shape of its own.
+ */
+export const SOLID_SHADOW = { wide: 1.15 } as const;

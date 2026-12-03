@@ -7,7 +7,7 @@
 import type { WorldItem, WorldKind, WorldPainter, WorldSink } from '../../contracts/world';
 import { ticksOf } from '../../sim/contract/index';
 import { lay, paint, register, unregister } from '../index';
-import { HOVER, SHADOW_STEPS, SHADOW_WIDE } from './look';
+import { BREAK, HOVER, SHADOW_STEPS, SHADOW_WIDE } from './look';
 import made from './things.json';
 
 /** One row of things.json (assets-src/props-la1/make.py): what a kind, a look and a form are painted with. */
@@ -19,12 +19,15 @@ export interface Thing {
   readonly wL: number;
   /** Whether it hovers over its shadow (a gem). */
   readonly hovers: boolean;
+  /** A breakable prop: the two frames it is seen in as it breaks, bursting and then its wreck. */
+  readonly breaks?: readonly string[];
 }
 
 export const THINGS: readonly Thing[] = made.things;
 export const THINGS_PACK: string = made.pack;
 
 const PER_CENT = 100;
+const WHITE = 0xffffff;
 const TURN = 2 * Math.PI;
 /** The plan's contact shadow (things.json names the plan's line it was read from): colour, shape, most opacity, soft edge. */
 const SHADOW_RGB = parseInt(made.shadow.rgb.slice(1), 16);
@@ -36,15 +39,16 @@ const STEP_ALPHA = 1 - Math.pow(1 - made.shadow.alphaPct / PER_CENT, 1 / SHADOW_
 /**
  * The contact shadow of a thing `wL` wide, with its middle on the ground pivot: the plan's ellipse, scaled to
  * the thing, in the plan's colour. Its soft edge is laid as steps (the sink has no soft shape): the plan's
- * feather is the same share of the short axis as on a body's shadow, cut into SHADOW_STEPS rings.
+ * feather is the same share of the short axis as on a body's shadow, cut into SHADOW_STEPS rings. `rot`: the
+ * way its long axis runs (a wall's spine); `alpha`: the share of it that is left (a solid that leaves).
  */
-export function shadowOf(sink: WorldSink, x: number, y: number, wL: number, wide: number): void {
+export function shadowOf(sink: WorldSink, x: number, y: number, wL: number, wide: number, rot = 0, alpha = 1): void {
   const rx = 0.5 * wL * wide;
   const ry = rx * SHADOW_FLAT;
   const feather = 2 * ry * SHADOW_FEATHER;
   for (let i = 0; i < SHADOW_STEPS; i++) {
     const in_ = SHADOW_STEPS > 1 ? feather * i / (SHADOW_STEPS - 1) : 0;
-    sink.add('disc', x, y, rx - in_, ry - in_, 0, SHADOW_RGB, STEP_ALPHA);
+    sink.add('disc', x, y, rx - in_, ry - in_, rot, SHADOW_RGB, STEP_ALPHA * alpha);
   }
 }
 
@@ -54,9 +58,30 @@ export function hoverOf(id: number, now: number): number {
   return HOVER.lowL + (HOVER.highL - HOVER.lowL) * 0.5 * (1 + Math.sin(TURN * beat));
 }
 
+/**
+ * What a broken prop is seen as (kit/REQUESTS.md R17): `spent` is the share of the scene's show that is over,
+ * the `t` of an item that carries `brokenAt` (src/contracts/world.ts). Its bursting frame for the first
+ * BREAK.burstShare, then its wreck, which fades over the last BREAK.fadeShare; at 1 nothing. `null`: nothing
+ * is drawn.
+ */
+export function breakAt(thing: Thing, spent: number): { frame: string; alpha: number } | null {
+  const [burst, wreck] = thing.breaks ?? [];
+  if (!burst || !wreck || spent >= 1) return null;
+  if (spent < BREAK.burstShare) return { frame: burst, alpha: 1 };
+  return { frame: wreck, alpha: Math.min(1, (1 - spent) / BREAK.fadeShare) };
+}
+
 function painterOf(thing: Thing): WorldPainter {
   const wide = SHADOW_WIDE[thing.kind] ?? 1;
   return (item: WorldItem, sink: WorldSink): void => {
+    // `brokenAt` is a field of WorldItem from SCENE 16 (agent/scene 6c866943); until that is on main it is read so.
+    if ((item as WorldItem & { readonly brokenAt?: number | undefined }).brokenAt !== undefined) {
+      const seen = breakAt(thing, item.t);
+      if (!seen) return;
+      shadowOf(sink, item.x, item.y, thing.wL, wide, 0, seen.alpha);
+      lay(sink, seen.frame, item.x, item.y, 1, false, 0, WHITE, seen.alpha);
+      return;
+    }
     shadowOf(sink, item.x, item.y, thing.wL, wide);
     const up = thing.hovers ? hoverOf(item.id, sink.now ?? 0) : 0;
     lay(sink, thing.frame, item.x, item.y - up);

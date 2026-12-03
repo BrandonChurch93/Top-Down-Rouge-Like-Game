@@ -14,8 +14,8 @@ import type { WorldItem, WorldSink } from '../../../src/contracts/world';
 import { CHEST_SOURCES, COIN_LOOKS, PICKUP_LOOKS, PROP_LOOKS, blankItem, gemLook, gemTiers } from '../../../src/scenes/level/kinds';
 import { ticksOf } from '../../../src/sim/contract/index';
 import { lookFor } from '../../../src/world/index';
-import { HOVER, SHADOW_STEPS, SHADOW_WIDE } from '../../../src/world/floors/look';
-import { THINGS, THINGS_PACK, hoverOf, registerThings, unregisterThings } from '../../../src/world/floors/things';
+import { BREAK, HOVER, SHADOW_STEPS, SHADOW_WIDE } from '../../../src/world/floors/look';
+import { THINGS, THINGS_PACK, breakAt, hoverOf, registerThings, unregisterThings } from '../../../src/world/floors/things';
 import things from '../../../src/world/floors/things.json';
 import { hold, drop } from '../../../src/world/sheets/pack';
 import { PACK } from '../../../src/world/floors/layout';
@@ -36,7 +36,7 @@ const part = JSON.parse(readFileSync(join(SRC, 'part.json'), 'utf8')) as Part;
 // The body is the solid paint (make.py, SOLID).
 const SOLID = 250;
 const setting = (name: string): { unit?: string; value?: unknown } => (settings as Record<string, { unit?: string; value?: unknown }>)[name]!;
-const framesOf = (kind: string): Frame[] => part.looks.filter((l) => l.kind === kind).map((l) => part.frames.find((f) => f.name === Object.values(l.sets).flat()[0])!);
+const framesOf = (kind: string): Frame[] => part.looks.filter((l) => l.kind === kind).map((l) => part.frames.find((f) => f.name === l.sets.still![0])!);
 
 describe('the things on the ground of land 1 (assets-src/props-la1)', () => {
   it('go to the land\'s pack and are sized by the name of the rules\' round, no size typed', () => {
@@ -62,9 +62,11 @@ describe('the things on the ground of land 1 (assets-src/props-la1)', () => {
     expect(part.looks.map((l) => `${l.kind} ${l.look} ${l.form}`).sort()).toEqual(want);
     expect(THINGS.map((t) => `${t.kind} ${t.look} ${t.form}`).sort()).toEqual(want);
     for (const l of part.looks) {
-      const frames = Object.values(l.sets).flat();
+      const frames = l.sets.still ?? [];
       expect(frames).toHaveLength(1);
       expect(part.frames.some((f) => f.name === frames[0])).toBe(true);
+      // a breakable prop holds one more set, the two frames of its break; nothing else holds another set
+      expect(Object.keys(l.sets).sort()).toEqual(l.kind === 'prop' ? ['break', 'still'] : ['still']);
       // the painter's row names the same frame
       expect(THINGS.find((t) => t.kind === l.kind && t.look === l.look && t.form === l.form)!.frame).toBe(`${part.part}/${frames[0]}`);
     }
@@ -196,5 +198,49 @@ describe('the painter of the things (src/world/floors/things.ts)', () => {
     for (let now = 0; now <= period; now += period / 64) { const h = hoverOf(1, now); low = Math.min(low, h); high = Math.max(high, h); }
     expect(low).toBeCloseTo(HOVER.lowL, 3);
     expect(high).toBeCloseTo(HOVER.highL, 3);
+  });
+
+  it('shows a prop that broke bursting where it stood, then as its wreck, then not at all, by the tick of the rules (R17)', () => {
+    const all = { packer: 1, pack: PACK, frames: Object.fromEntries(part.frames.map((f) => [`${part.part}/${f.name}`, { sheet: 0, x: 0, y: 0, w: 8, h: 8, wL: 1, hL: 1, ax: 0.5, ay: 1, from: [] }])) };
+    hold(all as never);
+    registerThings();
+    try {
+      const props = THINGS.filter((t) => t.kind === 'prop');
+      expect(props.length).toBeGreaterThan(0);
+      for (const t of props) {
+        // the two frames of its break are frames of the part, each traced to the tool's file
+        expect(t.breaks).toHaveLength(2);
+        for (const b of t.breaks!) expect(part.frames.some((f) => `${part.part}/${f.name}` === b), b).toBe(true);
+        // `t` of the item is the share of the scene's show that is spent (src/contracts/world.ts): no time is typed
+        expect(breakAt(t, 0)).toEqual({ frame: t.breaks![0], alpha: 1 });
+        expect(breakAt(t, BREAK.burstShare / 2)).toEqual({ frame: t.breaks![0], alpha: 1 });
+        expect(breakAt(t, BREAK.burstShare)).toEqual({ frame: t.breaks![1], alpha: 1 });
+        expect(breakAt(t, 1)).toBeNull();
+        let before = 1;
+        const steps = 60;
+        for (let k = 0; k < steps; k++) {
+          const seen = breakAt(t, BREAK.burstShare + (1 - BREAK.burstShare) * k / steps)!;
+          expect(seen.frame).toBe(t.breaks![1]);
+          expect(seen.alpha).toBeLessThanOrEqual(before);
+          expect(seen.alpha).toBeGreaterThan(0);
+          before = seen.alpha;
+        }
+        expect(before).toBeLessThan(1);
+        // through the scene's register: a whole prop is its one picture; a broken one is the frame of its moment
+        const whole = Object.freeze({ ...blankItem(), kind: 'prop', id: 3, look: t.look, form: '', x: 1, y: 1, size: 0.5 }) as unknown as WorldItem;
+        const broken = (spent: number) => Object.freeze({ ...whole, brokenAt: 100, t: spent }) as unknown as WorldItem;
+        laid.length = 0; lookFor('prop', t.look, '')!(whole, sink(100));
+        expect(laid[laid.length - 1]!.what).toBe(t.frame);
+        laid.length = 0; lookFor('prop', t.look, '')!(broken(0), sink(100));
+        expect(laid).toHaveLength(SHADOW_STEPS + 1);
+        expect(laid[laid.length - 1]!.what).toBe(t.breaks![0]);
+        // the wall clock and the sink's tick change nothing: the share alone is read
+        const first = JSON.stringify(laid);
+        laid.length = 0; lookFor('prop', t.look, '')!(broken(0), sink(9_999));
+        expect(JSON.stringify(laid)).toBe(first);
+        laid.length = 0; lookFor('prop', t.look, '')!(broken(1), sink(130));
+        expect(laid).toEqual([]);
+      }
+    } finally { unregisterThings(); drop(all as never); }
   });
 });
