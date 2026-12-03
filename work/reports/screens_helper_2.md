@@ -6,6 +6,93 @@ tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a
 
 ## Revs (newest on top)
 
+### MAIN MOMENTS 1 (Dec 3, 2026, 8:08 AM MT): a lock tip and VIEW VICTORY beside each banner
+
+Asked by the lead (7:50 AM MT): "the two NOT LAID moments of Main, composed as not approved". Holds G's carry
+2602db37 (CHEVRONS 1 6cbad24e + my f17594e7 + the carry of the six).
+
+- Composed, `pipeline/compose/moments/main_menu.py`, 72 files in `pipeline/compose/layouts/main_menu/`, lint
+  (dk.measure --fit-layout) PASS, the planning's module not changed:
+  `cannot_save_tooltip_not_approved`, `cannot_save_tooltip_codex_not_approved`,
+  `other_tab_tooltip_not_approved`, `other_tab_tooltip_codex_not_approved`,
+  `cannot_save_view_victory_not_approved`, `other_tab_view_victory_not_approved`.
+- MEASURED on the 48 tooltip files (boxes of the top-level elements): the tooltip, or on the upright phone the
+  notice of P2C-147 (g), covers no control and not the banner. On the upright phone 10 of its 12 files lap
+  the foot of the rider's box by 6.5 to 31 pt of its 204.5 (the banner takes the page's top and the rider
+  stands lower); the planning's two tooltip moments lap him on the sideways phone and on iPad at 125% and 150%,
+  not on the upright phone.
+- SEEN by me, 16 pictures rendered outside the repo at 100% (and the upright other-tab tooltip at 150%): the
+  four shapes of `other_tab_tooltip`, `cannot_save_tooltip_codex`, `other_tab_view_victory`,
+  `cannot_save_view_victory`. Nothing cut, nothing over a control. Brandon has seen none of them.
+- Bound, `src/ui/binders/main_menu.ts`: `momentOf` answers fifteen moments (under no banner, the storage banner
+  and the other tab's: the menu alone, each lock tip, VIEW VICTORY, the Resume card). The three PICKS of an order
+  between a banner and a tip or VIEW VICTORY (SCREEN ROAD 4) are gone: both are shown.
+- PICK (exact rules H6, F6), in the composed moment and in `SHUT_READ_ONLY`: VIEW VICTORY is shown disabled and
+  takes no press in a read-only tab, as the Resume card of the planning's `second_tab` is: H6 names "starting,
+  resuming, buying ..." and not the reveal, and F6's Next "plays the mount reveal, then opens the revealed land",
+  which changes a profile this tab cannot write. The banner is its one reason line (P2C-111 (b)).
+- PICK (H6 "can view the last saved menu ... read-only"; P2C-189 (d) "looking stays open"): a locked door still
+  opens its lock tip in a read-only tab.
+- `tests/ui/binders/main_menu.test.ts` restated: each of the fifteen is a moment of its own with as many files as
+  the early menu; under the storage banner VIEW VICTORY and a locked door are pressed as without it; read-only,
+  what is shut is absent from every file's live controls and wears one state.
+- NOT DONE: a lock tip beside VIEW VICTORY (VIEW VICTORY is shown, the tip is not) and a lock tip or VIEW VICTORY
+  beside the Resume card are not composed; the planning's module lays neither.
+
+### COMPOSER 5 (Dec 3, 2026, 7:55 AM MT): the gate over the other 35 modules, counts only
+
+- MEASURED, `lay.py <module> --prove`, one module at a time, three Text sizes, four shapes: 35 modules,
+  2256 of the planning's files rebuilt: 1764 byte-equal, 432 equal but for the root of a path, 60 differ,
+  0 not on origin/main. The table by module is in `pipeline/compose/README.md`.
+- The 60 that differ are `land_view`'s (5 moments): the `ref` line alone, MEASURED line by line. The planning's
+  module names `/tmp/land_view_ref/...` and the planning's files on main name `references/drafts/round-6/clean/...`;
+  the two disagree on main. The gate exits 1 for it and I did not teach the gate to pass it.
+- Two cures of `pipeline/compose/lay.py` on the way: ROOTS' third root (3dac8a21; `boss_warning` 12 files
+  now equal but for the root, was 12 differ) and a cache picture opened by its relative name (`land_rules`
+  84 equal, was "a layout not built").
+- With the 14 screens of COMPOSER 4: 49 modules, 3913 files, 3253 byte-equal, 600 equal but for the
+  root, 60 differ. The cache: 368 built, 368 equal to CACHE-SHA256.txt (807 listed), 0 differ.
+- This older section's "32 exit 0" line below is replaced by this one: 34 exit 0, `land_view` exit 1.
+- After the `lay.py` cure of this rev: `title --prove` run again, 84 equal; `node --test pipeline/tests`
+  130 pass, 0 fail. NOT DONE: the other 13 screens were not run again (the cure answers only for a path that
+  did not open before it: STATED by the code, not run).
+
+### STORE MEDALLION 1 (Dec 3, 2026, 7:50 AM MT): a turn is not shown on the Store's weapons; my pick for the lead's (3) taken back
+
+- MY PICK OF 7:38 AM MT WAS WRONG, and the line of O76 it came from ("the arrows are not drawn on the Store's
+  weapons tab") is not a thing owed. STATED by the planning's module, `research/round7/compose/screens/store.py`
+  `lay_preview`: `if tab == WEAPONS: scr.add(medallion(...))`, and its comment on the give-way order, "as
+  painted: the show (medallion, or figure on its plinth)". A weapon stands in a medallion; only a look stands
+  on the plinth between the two arrows. `tests/ui/binders/store.test.ts` already holds it against every file
+  ("the weapons in the medallion, each look on the plinth"). Arrows beside the medallion would be a form the
+  planning did not compose and the plan does not name. NEW PICK: nothing is composed for it.
+- A FAULT FOUND BY IT, MEASURED before the cure on all 12 files of the weapons' tab at the base text size
+  (tab_weapons, new_badge, weapons_found_none, four shapes): with a turn kept from a look's tab (my own PICK in
+  `g2/turn.ts`: the turn stays through a pick and a tab) the binder took the medallion's picture out and laid
+  the look's `PLACEHOLDER TURNED` in its place.
+- THE CURE (`src/ui/binders/store.ts`): on the weapons' tab `show` lays no turn (the medallion stands as at the
+  front) and `press` takes no arrow (null); the turn the view holds is kept and shows again on a look's tab.
+- MEASURED: `tests/ui/binders/g2-turn.test.ts` 8 passed (1 new: no arrow is composed on any file of the
+  weapons' tab, an arrow takes no press there, a turned view shows as the front's on all of them, the turn is
+  kept through the tab); tsc clean; vitest tests/ui tests/app tests/tools tests/packs
+  tests/engine-math.test.ts tests/no-clock.test.ts: 115 files passed, 0 failed; 1,569 passed, 0 failed,
+  2 skipped. NOT RUN: build, page-check, the whole npm test.
+
+### MAIN CARD 1 (Dec 3, 2026, 7:45 AM MT): the Resume card on Main tells the ride kept (G's ask of 7:27 AM MT)
+
+- `src/ui/binders/g2/account.ts` `rideOf(account)`: the saved ride whole where `account.run` is a SavedRun of
+  `src/ui/binders/fixtures/account.ts` (land, level, clock in ticks, weapons, relics); else none.
+- `src/ui/binders/main_menu.ts`: `MainView.ride?: SavedRun`, set by `viewOf`; `show` lays the card by the
+  Resume panel's own `show` (the land and its picture, the level, the clock, the build strip) where a ride is
+  saved and told. With no ride told the card stands as its file composes it (as before).
+- MEASURED: with the fixture's ride every file with a card (saved, second_tab,
+  cannot_save_saved_not_approved; 36 files) shows as composed; with another ride the card's land, level,
+  clock, picture and slots are that ride's, no box of the card moves, and nothing off the card changes.
+  tsc clean; vitest tests/ui tests/app tests/tools tests/packs tests/engine-math.test.ts tests/no-clock.test.ts:
+  115 files passed, 0 failed; 1,568 passed, 0 failed, 2 skipped. NOT RUN: build, page-check, the whole npm test.
+- NOT DONE: the app handing `account.run` as a SavedRun (G's); a ride saved at a boss (`atBoss`) shows the
+  clock as any other (the card has no piece for it in the files).
+
 ### SCREEN ROAD 4 (Dec 3, 2026, 7:40 AM MT): the build's six banner moments and two turns bound; main 7fcf9876 (T29 LANDED) held
 
 - Holds: main 7fcf9876; G's carry 0505a22e (the second source `pipeline/compose/layouts`, each file

@@ -1,5 +1,192 @@
 # Report of /root/enemies_builder (D), newest on top
 
+## Dec 3, 2026, 8:42 AM MT. ENEMIES 9: the unasked starts cured, the sum of Keep a way out
+
+The lead's order of 8:30 AM MT, on ENEMIES 8 d33899a8 (no merge in this rev).
+
+**THE LINE OWED.** `begunWithNone` is the fourth outcome of B's `tellWayOut`: a start that begins though
+the way out answered none. The enemies never tell it: no path of src/sim/enemies (outside elites/) that
+asks begins on none (rule-off "a refused start begins" is red). Two paths began with no asking at all in
+ENEMIES 8, a fault by l.39, and both are cured here: the Toad's pool where its glob stops, and the Crow
+Sweep's lane. Still unasked after this rev: every card of the elites' hands (D2's folder; D2 passes its
+shapes after T30 LANDED, its mail of 8:36) and, by the rule's own words, the cards that lay no damage
+shape (a rally, a cast with no ring, a burrow's start; the death cues Dead Fuse and Split, harmless).
+
+**What it holds**
+
+- The Toad's pool (src/sim/enemies/skirmisher.ts, `poolsFollow`): ENEMIES 8 asked for the pool with the
+  shot, where the reach ends, and laid it where the glob stopped, unasked. Now the shot asks for its rays
+  only, and the pool is asked for by `Host.room` with no body (a thing with no body holds no place) at the
+  point the glob stopped, before its ring is drawn; with none there is no ring and no pool (l.265: the
+  harmless splash). The PICK of ENEMIES 8 on the pool's place is gone.
+- The Crow Sweep (crow.ts): the flock's first body asks for the lane (`mayBegin`, the new `Host.hold`)
+  before the lane is marked; with none the flock waits where it formed, is told `delayed` once and asks
+  again one `route_probe_step_s` later. `Host.hold` is a start that takes no place of the land's budget
+  (the sweep's warning is the flock's, counted as one by `inProgress`), held as `place` holds one.
+- Held at the end: `wayHeld(state)` exported from src/sim/enemies/index.ts counts the bodies whose start
+  was told `delayed` and is neither begun nor cancelled. asked = begun + cancelled + `wayHeld` at every
+  moment (a body that died holding a start is counted until the clean-up of its tick cancels it). The
+  integration bed's facts are not mine to print: the number is there for the bed's owner to read.
+- `Host.room?(e: Enemy | null, laid)`: the body may be null. `hostOf`, `Host.place`, `Host.free`,
+  `Hand.died`, `host.raw` are unchanged.
+
+**MEASURED** (8:33 to 8:42 AM MT, on the working tree that is this rev)
+
+- `npx tsc --noEmit`: exit 0.
+- `npx vitest run tests/sim/enemies tests/sim/director tests/engine-math.test.ts tests/no-clock.test.ts`:
+  71 files, 921 passed, 0 failed, 0 skipped (8:36). After it `wayHeld` lost its `!e.gone` (below) and
+  tests/sim/enemies/wayout.test.ts with m9.test.ts were run again: 2 files, 64 passed.
+- The riding set (tests/sim/integration, tests/sim/loop, tests/bots, tests/sim/field/loop.test.ts,
+  tests/app/elite-cue.test.ts, tests/scenes/level/seam-bodies.test.ts, tests/world/bodies/clip.test.ts,
+  tests/sim/boss/warlord-la2.test.ts, tests/sound), run after the last edit: 40 files, 535 passed, 0
+  failed, 29 skipped (8:42).
+- Rule-offs over wayout.test.ts (/tmp/mut12.py, each applied alone and taken back): 37 red, among them the
+  new ones (the pool not asked; the sweep not asked; every crow asking; the host with no `hold`; `hold`
+  asked again every tick; held not counted). One was green, "held counts the gone": at a tick's end it
+  is the same number, and between a death and the clean-up the sum holds only when the gone body is
+  counted, so the `!e.gone` was dropped rather than tested.
+- The sum test: eight boars round the rider, the way out refused twice in three, one held body killed;
+  starts = begun + cancelled + `wayHeld` asserted at every tick, and all three ends met in the ride.
+- PICK lines in src/sim/enemies and src/sim/director outside elites/: 87 in 17 files (one fewer).
+
+**NOT RUN**: the whole `npm test`; `npm run build`. The every-tick rider's counts of ENEMIES 8 were not
+measured again (LA1.1 holds no Toad and no crow flock is STATED, not measured).
+
+**NOT DONE**: the seven land rules (Briar Snags is the next rev); the list of ENEMIES 8 otherwise stands.
+
+## Dec 3, 2026, 8:26 AM MT. ENEMIES 8: Keep a way out (ENEMIES-behaviours.md l.39), on B WAY OUT 2
+
+The lead's order of 7:59 AM MT. The tree holds main 7fcf9876 and B WAY OUT 2 50288e8e (merge ec20811f).
+The enemies ask the rider's way out through `ctx.modules.rider.wayOut` / `tellWayOut` (a guarded read; the
+enemies' folder imports nothing of src/sim/rider).
+
+**What it holds**
+
+- A card's first warning (src/sim/enemies/index.ts, `takePlace`, `wayKept`): the damage shapes the card
+  would lay, with the ticks they would hurt in, are asked of the way out last, when the place is the body's
+  to take by the land's budget and before any mark or wind-up. With a way out the start is told `begun`.
+  With none it begins nothing, takes no place and notes no claim; it is told `delayed` once, asked again no
+  sooner than one `route_probe_step_s` later, told `begun` when a way out is found, and told `cancelled`
+  (cleanUp) on the first tick its body asks for its place no more, or is gone.
+- A later warning of a card under way (`Host.room`, `hasRoom`, `roomFor`): asked once; with none it is
+  given up and told `cancelled`: the second attack of the module's own pair, the Turnback Ram's return, the
+  Echo Dive's second dive, the Burrower's strip at each surfacing (given up for the harmless emergence).
+- What each hand asks for (the `Laid` of src/sim/enemies/frame.ts: a shape, from, to): the charger's lane
+  of a leg; the flier's disk; the sapper's blast; the splitter's box; the plunderer's cone; the summoner's
+  ring disk (a cast with no ring lays nothing and is not asked); the skirmisher's lane of each ray and the
+  Toad's pool where the reach ends; the module's own cards' fan or lane.
+- A card that lays no damage shape, and a bed with no rider's answer, ask nothing and are told nothing.
+- The neutral cues now carry the contract's `effect: 'none'` on the hazard itself (a rally's outline, a
+  cast's circles, a pool's reservation, a dead fuse's spark, a brood's births and the mark that waits for
+  an elite's second brood): the way out reads a hazard with no effect as damage.
+
+**MEASURED** (8:07 to 8:25 AM MT, on the working tree that is this rev)
+
+- tsc --noEmit: exit 0.
+- Focused (tests/sim/enemies, tests/sim/director, engine-math, no-clock): 71 files, 918 passed, 0 failed,
+  0 skipped (30 new: tests/sim/enemies/wayout.test.ts).
+- The riding set with tests/sound (integration, loop, bots, field/loop, app/elite-cue, seam-bodies, clip,
+  warlord-la2, sound): 40 files, 535 passed, 0 failed, 29 skipped. Run before the last changes, which
+  were to the test file alone.
+- Rule-offs (/tmp/mut10.py and /tmp/mut11.py, each put back): 31, all red in wayout.test.ts: the first
+  warning not asked; asked before the budget; delayed told at each asking; delayed not told; asked again
+  every tick; asked again after one tick; not given up in cleanUp; given up while it asks; begun not told;
+  a refused start begins; the room tells nothing; the room always given; the pair's second not asked; the
+  host with no room; a card with no shape asked; each of the ten hands' askings dropped (charger 2, flier
+  2, sapper, splitter, plunderer, summoner, skirmisher, burrower); each of the six cues without its effect.
+- Whole rides of LA1.1 on the real modules by the bed's every-tick rider (a scratch test, not committed),
+  with the way out asked and with it taken off the rider's module:
+  - seed 20261202: asked 291 times; begun 291, delayed 0, cancelled 0. The ride is the same by every line
+    of the bed's facts (46,991 world ticks, 19 hits, 1,507 kills, 320 hazards) but the count of
+    field.solidsNear calls; the hash differs, the counts being in the state.
+  - seed 20261203: asked 88 times; begun 82, delayed 3, cancelled 0. All three asked for a sector (a fan
+    of the module's own cards), while the giant's fight ran. Two began 22 and 21 ticks after their first refusal; the third was refused 3 ticks
+    before the rider died and the run ended with it held. This ride is not the same: the rider dies at
+    tick 57,912 for 68,471, with 16 hits both times.
+
+**NOT RUN**: the whole `npm test`; `npm run build`.
+
+**PICKS** (88 lines in 17 files; 4 new)
+
+- src/sim/enemies/index.ts, `wayKept` (l.39, "delay the later attack, or cancel it", no rule between the
+  two): delayed while the body goes on asking, cancelled when it stops. To undo: cancel at the first
+  refusal.
+- src/sim/enemies/index.ts, `wayKept` (l.38): a held start notes no claim on a place.
+- src/sim/enemies/plan.ts, `routeProbeStepS` (l.39): read from the plan's words of the card "Marks, sound
+  and reserved attacks"; the data's `settingNumber('route_probe_step_s')` (DV20) was not on this main. To
+  undo: one line, when it is.
+- src/sim/enemies/skirmisher.ts, `shotLaid` (l.266): the Toad's pool is asked for where the glob's reach
+  ends, not where the glob will really stop.
+
+**NOT DONE**
+
+- A start held when the run ends is told no end (measured once, above).
+- The Crow Sweep event's own start (the director's event) asks nothing; its band counts as a standing
+  hazard for the others.
+- The death cards (Dead Fuse, Split) ask nothing: they are laid by a death, not begun.
+- D2's elites' hands ask nothing until they pass their shapes to `takePlace` / `hasRoom`.
+- `begunWithNone` is never told: no start begins with none.
+- The seven land rules; attackBeat preview/lock/end; hazardEnded; Hazard.mark; the rest of the owed list.
+
+## Dec 3, 2026, 7:56 AM MT. ENEMIES 7: CONTRACT 3A3 (a part of the enemies' own; shockSpent), and M9's printed pair
+
+The lead's order of 7:42 AM MT (3A3 first, within the half hour); A's three asks of the enemies. The tree
+holds main 7fcf9876 and B WAY OUT 2806a947 (merged by the lead's order of 7:42 AM MT, e57620ba; nothing of
+mine reads it yet). The code and the tests are baee689d; the M9 line is 28191998.
+
+**What it holds**
+
+- A part of the enemies' own (`EnemyForm` 'part', owner 'enemies'; src/sim/enemies/index.ts):
+  it names its holder in `parent` (SpawnRequest.parent, as before); it is planted where it is asked and not
+  moved to a free place; it is no body of `move` (no thought, no card, no crowd's push, no pose, act or
+  facing), `contact` stays false and `pushShare` is 0; the far removal never takes it; it stands in no cap
+  (Host.spawnChild's count, and the director's `bodies`: alive, on screen, the caps, the room made).
+- A hit on it (`enemies.damage`): the amount, after a `takenMult` written on it, is handed to its holder's
+  hand by the new `Hand.partHit?(state, ctx, holder, part, amount, hit, host): number` (src/sim/enemies/
+  frame.ts), which keeps the part's own health and gives back what landed; that is told as enemyHit and as
+  `dealt`, `killed` is always false, the part's `hp` and the holder's are never spent.
+- It leaves with its holder, killed or removed, with no kill and no reward; cleared on screen it leaves
+  nothing on the ground; another body's blast (Host.hurt) leaves it.
+- `EnemyHit.shockSpent` is copied to the event enemyHit, for a body and for a part, absent when not true.
+- For D2 (mailed): plant with `ctx.modules.enemies.spawn(state, ctx, { body, form: 'part', pos, hpMult, hp,
+  slot: -1, parent: holder.id })`; write its size and health on the body it gets back; break or recall it
+  with `host.escape(part)`; `Hand.partHit` on the hand that plays the holder.
+- M9 (the tools agent's mail of 7:50 AM MT): the printed pair now counts by the list's cell `mark`, as the
+  gate does: 23 with a ground mark (17 laid it before the hit; 6 are a regular's card whose mark the plan
+  gives to an elite, a giant, a boss or a lord alone, played as a regular, none laid, as the line says),
+  7 without; the count by the form played (17 and 13) stays held beside it.
+
+**MEASURED** (7:44 to 7:56 AM MT, on the tree of baee689d; the M9 line after it, alone)
+
+- tsc --noEmit: exit 0 (after both commits).
+- Focused (tests/sim/enemies, tests/sim/director, engine-math, no-clock): 70 files, 888 passed, 0 failed,
+  0 skipped (11 new: tests/sim/enemies/part.test.ts 10, tests/sim/director/part.test.ts 1).
+- The riding set with tests/sound: 40 files, 535 passed, 0 failed, 29 skipped.
+- tests/sim/enemies/m9.test.ts after its change: 31 passed; its line: "M9: enemies' hands: with a ground
+  mark 23 (the list's 23; ...), without 7 (the list's 7); 30 cards played ..., 0 not built".
+- Rule-offs (/tmp/mut9.py, each put back): 20, all red: the part in the child cap; a blast hurts it; it
+  outlives its holder; every part leaves with any holder; it thinks and moves; the far removal takes it; it
+  is moved to a free place; it takes damage as a body; no takenMult; the hand not asked; the asked amount
+  told; the asked amount dealt; no shockSpent on a part; none on a body; shockSpent always; a kill takes
+  it; a cleared part drops; it takes a push; the director counts it. One more was not red and was CUT: a
+  part named in `paysNothing` (no kill reaches it, so the word was dead).
+
+**NOT run**: the whole npm test; npm run build. No ride holds a part: no card plants one until D2's does.
+
+**PICKS** (84 lines in 17 files; 2 new, both src/sim/enemies/index.ts)
+
+1. `enemies.damage` on a part whose holder's hand takes no `partHit` (the contract names no such case): the
+   whole amount is told as dealt and nothing is kept. To undo: the line of `landed`.
+2. `enemies.kill` asked of a part does nothing (the contract says "never removes the part by `hp`" and
+   names no kill of a part): its holder's hand alone takes it off the field. To undo: one line.
+
+**QUESTION** for the lead and the tools agent, with my pick: the six regular's cards (Hook, Cut-in, Shield
+Shove, Single Bolt, Shell Snap, Back Kick) are counted "with a ground mark" by the list, and no form my
+module plays lays their mark (an elite plays its own card; the giants' inherited moves are J's four rows; a
+boss's or a lord's use is theirs). My pick, written in the line itself so that no reader is misled: they
+count with the list's 23 as "held as the line says for a regular", and the line says how many laid a mark
+(17) and how many are such cards (6).
+
 ## Dec 3, 2026, 7:40 AM MT. ENEMIES 6: BEATS, with the 3B line, on main 7fcf9876 (T29 LANDED)
 
 The lead's orders of 6:58 and 7:22 AM MT (BEATS), of 7:25 AM MT (the 3B line) and of 7:30 AM MT (merge main).
