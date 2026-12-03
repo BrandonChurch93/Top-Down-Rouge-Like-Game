@@ -57,3 +57,22 @@ camera_ring_centre_weight, camera_ring_knight_min_edge_L	BALANCE-feel.md	knight 
 boss_arena_wall_rises_s	ENEMIES-bosses.md	a low wall of the land's own material rises in <n> s at the end of the warning	
 boss_arena_band_fades_s	ENEMIES-bosses.md	and the band fades in <n> s.	
 boss_arena_warning_band_strength_share	ENEMIES-bosses.md	the band at a <w> of its strength	
+camera_shake_light_hit_min_L, camera_shake_light_hit_max_L	BALANCE-feel.md	Light weapon hits apply `<n> to <n> L`	
+camera_shake_rider_hit_L	BALANCE-feel.md	rider hit applies `<n> L`	
+camera_shake_boss_slam_min_L, camera_shake_boss_slam_max_L	BALANCE-feel.md	boss slams and crushes apply `<n> to <n> L`	
+camera_shake_trauma_max	BALANCE-feel.md	trauma clamped at `<n>` so stacked weapon procs never blur danger marks	
+HitFlash_s	GAME-PLAN-settings.md	enemies play <n> s `HitFlash` and recoil	
+HitFlash_lasts_s	ENEMIES-animation.md	`HitFlash` lasts <n> s; no global freeze	HitFlash_s
+flash_hit_pulse_s	GAME-PLAN-settings.md	<n> s local warm-white hit pulse	
+flash_vignette_pulse_max_per_s	GAME-PLAN-settings.md	boss warning edge vignette pulse (up to <n>/s)	
+reduce_motion_screen_shake_pct	GAME-PLAN-settings.md	Forced to `<n>` (zero camera translation and zero roll).	
+reduce_motion_rider_hit_tint_s, reduce_motion_rider_hit_jolt_L	GAME-PLAN-settings.md	rider hit recoil becomes a steady <n> s outline tint with `<n> L` sprite jolt	
+reduce_motion_HitFlash_tint_s	GAME-PLAN-settings.md	enemy `HitFlash` becomes a gentle <n> s opacity tint with no bright pulse	HitFlash_s
+reduce_motion_chest_fade_s	GAME-PLAN-settings.md	a calm open-chest frame and a <n> s opacity fade straight into the chest summary	
+reduce_motion_card_fade_s	GAME-PLAN-settings.md	Steady golden glow border and crisp <n> s opacity fade	
+reduce_motion_boss_camera_crossfade_s	GAME-PLAN-settings.md	Replaces zoom swoop with a <n> s opacity cross-fade (or single step cut) to the framed ring view	
+reduce_motion_camera_lead_s	GAME-PLAN-settings.md	sets `camera_lead_s` = <n> s so camera never drifts ahead of movement	
+reduce_motion_facing_flip_s	GAME-PLAN-settings.md	<n> s crisp instant mirror flip.	
+reduce_motion_mark_step1_pct, reduce_motion_mark_step2_pct, reduce_motion_mark_step3_pct	GAME-PLAN-settings.md	a steady positional step at <n>%, <n>% and <n>% of the authored tell	
+reduce_motion_mark_preview_fade_s	GAME-PLAN-settings.md	The missing pieces of the edge fade in over the same <n> s without growing along the outline	setting:mark_preview_close_s
+reduce_motion_plinth_snap_deg	GAME-PLAN-settings.md	Crisp <n> deg angle snaps on button press	

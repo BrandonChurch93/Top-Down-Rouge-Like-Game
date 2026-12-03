@@ -253,3 +253,59 @@ describe('the ring and the camera at it, from the plan\'s prose and its two tabl
     expect(runner.length).toBe(shapes.rows.length);
   });
 });
+
+describe('the shake and the flashes, from the plan\'s prose', () => {
+  it('gives each end of the shake\'s amounts in rising order, the hardest at the ceiling the setting gives', () => {
+    const amounts = (['camera_shake_light_hit_min_L', 'camera_shake_light_hit_max_L', 'camera_shake_rider_hit_L', 'camera_shake_boss_slam_min_L', 'camera_shake_boss_slam_max_L'] as const).map((n) => proseNumber(n));
+    amounts.forEach((a, i) => { if (i > 0) expect(a).toBeGreaterThan(amounts[i - 1]!); });
+    expect(proseNumber('camera_shake_boss_slam_max_L')).toBe(settingNumber('camera_shake_max_L'));
+    expect(views.prose.camera_shake_light_hit_min_L.unit).toBe(settings.camera_shake_max_L.unit);
+    expect(views.prose.camera_shake_rider_hit_L.unit).toBe(settings.camera_shake_max_L.unit);
+    expect(proseNumber('camera_shake_trauma_max')).toBeGreaterThan(0);
+  });
+  it('gives the hit flash as both plan files write it, the hit pulse, and the most pulses of the warning in a second', () => {
+    expect(proseNumber('HitFlash_s')).toBe(proseNumber('HitFlash_lasts_s'));
+    expect(views.prose.HitFlash_s.raw).toContain('`HitFlash`');
+    expect(proseNumber('flash_hit_pulse_s')).toBe(proseNumber('HitFlash_s'));
+    expect(views.prose.flash_hit_pulse_s.unit).toBe(settings.camera_shake_decay_s.unit);
+    expect(Number.isInteger(proseNumber('flash_vignette_pulse_max_per_s'))).toBe(true);
+    expect(views.prose.flash_vignette_pulse_max_per_s.raw).toMatch(/up to \d+\/s/);
+  });
+});
+
+describe('what Reduce Motion changes, from the third column of the plan\'s list', () => {
+  const provenance = viewsProvenance.prose.values as Record<string, { file: string; line: number; words: string }>;
+  const names = (Object.keys(views.prose) as ProseValueName[]).filter((n) => n.startsWith('reduce_motion_'));
+  it('reads every number from the row of its effect, in the column of Reduce Motion', () => {
+    const table = planTable('GAME-PLAN-settings').tables.find((t) => t.header.some((h) => h.startsWith('With Reduce Motion')))!;
+    const column = table.header.findIndex((h) => h.startsWith('With Reduce Motion'));
+    expect(names.length).toBeGreaterThan(0);
+    for (const n of names) {
+      const p = provenance[n]!;
+      expect(p.file, n).toBe('game-plan/GAME-PLAN-settings.md');
+      expect(table.rows.filter((r) => r[column]!.includes(p.words)).length, n).toBe(1);
+      expect(numbersOf(p.words), n).toContain(proseNumber(n));
+    }
+  });
+  it('gives the still forms: no shake, no jolt, no lead, no flip time, and fades no longer than the motions they replace', () => {
+    for (const n of ['reduce_motion_screen_shake_pct', 'reduce_motion_rider_hit_jolt_L', 'reduce_motion_camera_lead_s', 'reduce_motion_facing_flip_s'] as const) expect(proseNumber(n), n).toBe(0);
+    expect(proseNumber('reduce_motion_screen_shake_pct')).toBeLessThan(settingNumber('screen_shake_pct'));
+    expect(proseNumber('reduce_motion_rider_hit_jolt_L')).toBeLessThan(settingNumber('rider_hit_recoil_L'));
+    expect(proseNumber('reduce_motion_camera_lead_s')).toBeLessThan(settingNumber('camera_lead_s'));
+    expect(proseNumber('reduce_motion_facing_flip_s')).toBeLessThan(settingNumber('facing_flip_s'));
+    expect(proseNumber('reduce_motion_boss_camera_crossfade_s')).toBeLessThan(settingNumber('boss_camera_ease_s'));
+    expect(proseNumber('reduce_motion_HitFlash_tint_s')).toBe(proseNumber('HitFlash_s'));
+    expect(proseNumber('reduce_motion_mark_preview_fade_s')).toBe(settingNumber('mark_preview_close_s'));
+    expect(proseNumber('reduce_motion_rider_hit_tint_s')).toBeGreaterThan(settingNumber('rider_hit_recoil_s'));
+    expect(proseNumber('reduce_motion_chest_fade_s')).toBeGreaterThan(0);
+    expect(proseNumber('reduce_motion_card_fade_s')).toBeGreaterThan(0);
+    expect(views.prose.reduce_motion_plinth_snap_deg.unit).toBe(views.prose['breaker.quake.gap_turn_step_deg'].unit);
+  });
+  it('gives the three steps of a danger mark in rising order, as shares of the tell', () => {
+    const steps = (['reduce_motion_mark_step1_pct', 'reduce_motion_mark_step2_pct', 'reduce_motion_mark_step3_pct'] as const).map((n) => proseNumber(n));
+    expect(steps[0]!).toBeLessThan(steps[1]!);
+    expect(steps[1]!).toBeLessThan(steps[2]!);
+    expect(steps[2]!).toBeLessThan(100); // a share of the tell, in percent
+    for (const n of ['reduce_motion_mark_step1_pct', 'reduce_motion_mark_step2_pct', 'reduce_motion_mark_step3_pct'] as const) expect(views.prose[n].unit).toBe(settings.screen_shake_pct.unit);
+  });
+});

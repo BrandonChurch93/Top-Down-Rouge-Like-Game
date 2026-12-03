@@ -1,6 +1,6 @@
 # The camera at a ring
 
-The lead's line, Dec 2, 2026, 8:19 PM MT, on point 3 of the manager's mail of 8:05 PM MT (kit/PROGRESS.md, Open items). It is Phase 1's: built before the stills of Play review 1.
+The lead's line, Dec 2, 2026, 8:15 PM MT (commit 1138d3cd; the contract's line and the rulings below it brought to what was built and ruled, 8:28 PM MT), on point 3 of the manager's mail of 8:05 PM MT (kit/PROGRESS.md, Open items). It is Phase 1's: built before the stills of Play review 1.
 
 The plan's lines: `game-plan/BALANCE-feel.md` l.55 to l.60 (the windows and their top HUD), l.132 to l.149 (the rule and the table), l.176 (the lock), l.404 and l.405 (off screen; the edge markers); `game-plan/ENEMIES-bosses.md` l.78 (the faint ring rides with the knight for the 3 s of the warning, then locks) and l.81.
 
@@ -13,13 +13,24 @@ The plan's lines: `game-plan/BALANCE-feel.md` l.55 to l.60 (the windows and thei
 5. Where the ring does not fit at the cap. A window taller than wide (the upright phone, 12.23 L wide for 12.8 L): the zoom stays 1.00 and the rectangle follows the knight as in the field; the HUD pins edge markers on the HUD-safe border of l.405 for a boss out of view. A window wider than tall (a lord's or the Runner's ring: not in LA1.1): the zoom is the cap, the axis that fits stands on the ring, the other takes `camera_ring_follow_weight` of the knight and the rest of the ring's centre (l.176). Built now only if it costs B under 15 minutes; else it is owed to the phase of the first lord, and the rider's file says so.
 6. The way back. PICK (the plan gives none): from the tick the fight's stage turns `dead` the zoom eases back to 1 over `boss_camera_ease_s` by the same curve, and the centre goes from the ring to the knight by the same share.
 7. A window that changes in a fight (a phone turned): the zoom eases from where it stands to the new window's zoom over `boss_camera_ease_s`.
-8. What stays the drawing's: the lead (0 inside a fitted ring, l.173), the rest position, the shake, and Reduce motion's cut (the rules ease the same on every device, so a replay does not hang on a device's setting; the drawing may cut to the end rectangle). None of the four is built in Phase 1.
+8. (Withdrawn in part by the manager's ruling of 8:40 PM MT, below: the rest position, the lead and the catch-up are the rules'; only the shake and Reduce motion's cut stay the drawing's.) As first written: What stays the drawing's: the lead (0 inside a fitted ring, l.173), the rest position, the shake, and Reduce motion's cut (the rules ease the same on every device, so a replay does not hang on a device's setting; the drawing may cut to the end rectangle). None of the four is built in Phase 1.
 
 ## The contract's lines (A writes them)
 
 - The input `view` and `RunStart.view` carry the top HUD strip: `{ type: 'view'; w; h; hudTop? }` in thousandths of L, and `ViewSize { w; h; hudTop? }` in L, both at 1.00x; absent is 0.
-- `State.view` is `{ x, y, w, h, zoom, base: { w, h, hudTop } }`. `base` is the window at 1.00x, written by the loop from the start and from the input `view` (the loop no longer writes `w` and `h`). `x, y, w, h, zoom` are written by the rider's step every tick: the centre and the sides of the rectangle shown, `w = base.w x zoom`, `h = base.h x zoom`; `zoom` is 1 outside a ring fight. At the start `w, h` are `base`'s and `zoom` is 1.
-- `viewOf(aspect, data, hudTopShare = 0)` of the fixture gives `hudTop = share x h`.
+- `State.view` is `{ x, y, w, h, zoom, base: { w, h, hudTop } }`. `base` is the window at 1.00x. The loop writes `base` from the start and from the input `view`, and with it `w` and `h` as the base's times the zoom that stands (`setViewBase(state, w, h, hudTop)` of the contract), so nothing is stale before the rider's step runs. `x, y, w, h, zoom` are written by the rider's step every tick: the centre and the sides of the rectangle shown, `w = base.w x zoom`, `h = base.h x zoom`; `zoom` is `ZOOM_NONE` (1) at the start and outside a ring fight.
+- The hash (the contract agent's pick, kept): a zoom of `ZOOM_NONE`, and a base that is the view's own `w` and `h` with no strip, are hashed as if not there; anything else is hashed whole. So no hash moves until a camera moves or a start carries a `hudTop`.
+- `viewOf(aspect, data, hudTopShare = 0)` of the fixture gives `hudTop = share x h`. A share of 0 gives no `hudTop` (absent is 0).
+- Built as `CONTRACT CAMERA cf21509` on agent/integration (STATED by the contract agent, 8:23 PM MT; on `main` when the Push log names it).
+
+## Rulings after the line
+
+Dec 2, 2026, by the lead, on the boss agent's facts (its mails between 8:07 and 8:22 PM MT) and the enemies agent's (8:25 PM MT).
+
+1. The way back of rule 6, a middle boss. The boss's module clears `state.boss` when a middle boss's fight is over, so the stage `dead` may stand for no tick the rider's step sees. The rider's step keys the way back on this: `state.boss` was a fight on the tick before and is null now. It keeps the ring's centre in its own state from the lock on, and eases from that centre to the knight.
+2. The way back, the last boss. There is none: the rectangle stays on the ring through the settling of the level's end (the run ends on it).
+3. The clearing of LR33 runs at tick 60 of the warning (1.0 s of the 3 s) and reads the rectangle of that tick, which is 0.74 of the way through the ease (the smooth step at 1.0 s of `boss_camera_ease_s` 1.5 s). Nothing waits for the ease's end.
+4. Every reader of the enemies and the director wants the rectangle really shown and none wants `base` (STATED by the enemies agent with its lines: off screen, the far removal, no attack begun out of sight, the elite held at the edge, the spawn places, the ring's reach and mark, the stampede, the top-up). One line is owed there once the contract is on `main`: the top side of an event ring's mark is lowered by `base.hudTop` times the zoom, so the mark is clear of the top HUD.
 
 ## Who builds what
 
@@ -27,7 +38,38 @@ The plan's lines: `game-plan/BALANCE-feel.md` l.55 to l.60 (the windows and thei
 - B: the rule above in the rider's step 5 (`src/sim/rider/`), with tests from the four windows (the zoom of the table; the ring inside the HUD-clear rectangle from the end of the ease to the end of the fight; no jump at the lock; the upright phone follows; the way back).
 - C: the radial cap reads `state.view.base`.
 - F: the scene already draws `state.view`; it checks the floors of a mark's line and of the numbers at the largest zoom, and that the faint ring and the wall read at 64 px a L.
-- G: the app sends `hudTop` at the start and in every input `view`: the bottom of the top HUD strip as it stands in a ring fight (the boss's bar with it), from the family's composed layout, as a pure function of `src/ui/` the riders and the capture can call under Node; it states the four heights beside the plan's shares (12%, 11%, 16%, 14% of the height). The edge marker of a boss out of view on the HUD-safe border (l.405), from the composed marker's form; no new form.
+- G: the app sends `hudTop` at the start and in every input `view`: the bottom of the top HUD strip (first written as "as it stands in a ring fight (the boss's bar with it)"; withdrawn at 8:54 PM MT, below: the row alone, without the boss's bar), from the family's composed layout, as a pure function of `src/ui/` the riders and the capture can call under Node; it states the four heights beside the plan's shares (12%, 11%, 16%, 14% of the height). The edge marker of a boss out of view on the HUD-safe border (l.405), from the composed marker's form; no new form.
 - H: the riders start from the window's view with its `hudTop`.
 - I: the replays are recorded again once the camera is on main.
 - The pipeline: the band's 0.40 L as a data view.
+
+## The manager's rulings of 8:40 PM MT and what the lead ruled on them
+
+Dec 2, 2026. The manager's mail stands word for word in `kit/PROGRESS.md`, Open items. In short, with what was ordered at 8:52 PM MT:
+
+1. The picture is the rules' rectangle, in the field as in a ring; save the shake (`game-plan/BALANCE-feel.md`, l.177) the drawing adds no offset of its own. So the rest position (l.172: `camera_rest_x` 0.50, `camera_rest_y_landscape` 0.54, `camera_rest_y_portrait` 0.47), the lead (l.173: `camera_lead_s` 0.25, capped at `camera_lead_max_L` 1.20; 0 in a fitted ring or with Reduce motion) and the catch-up (l.174: `camera_catchup_rate` 5.5) are written by the rider's step with the centre (`B CAMERA 3`). The clamp at a map edge (l.175, `camera_wall_overscan_L`) is owed with the first walled level: LA1.1 is an Open Field.
+2. Reduce motion sets the lead to 0 and so reaches the rules as a logged input, as the window does; Quick Chests with it (the manager, 8:44 PM MT, point 13). The contract's line is `CONTRACT OPTIONS` (the contract agent): options at the start and an input at a change inside a run; a run that gives none keeps its hash.
+3. When the drawing cuts for Reduce motion it cuts out when the rules' ease ends and cuts back when the rules' ease back starts, so the picture is never wider than the rules' rectangle (the clearing of LR33 reads the rules' rectangle).
+4. A window wider than about 2.39 to 1 fails a boss's ring at the cap (12.8 / (0.88 x 11.64) = 1.25): the rider's file says, and a test holds, what a wide window does when a ring does not fit at the cap. The debt is not the first lord's: the Runner comes in land 1 level 3.
+5. The way back starts when the fight ends, however it ends (the boss dead, the rider dead, the level's end, a Runner gone), not at `dead` alone.
+6. The strip at the three text sizes. MEASURED by the app agent on the composed layouts (`tests/ui/hud-top.test.ts` at b59b043), the same at Text 100, 125 and 150:
+
+| Window (L at 1.00x) | The plan's share | The top row | The row with the boss's bar |
+|---|---|---|---|
+| wide 24.00 x 13.50 | 12% | 12.7% | 19.2% (2.59 L) |
+| iPad 20.78 x 15.59 | 11% | 13.2% | 20.6% (3.21 L) |
+| upright phone 12.23 x 26.50 | 16% | 14.8% | 22.5% (5.96 L) |
+| sideways phone 26.50 x 12.23 | 14% | 15.3% | 24.0% (2.94 L) |
+
+   The lead's ruling of 8:54 PM MT, mailed to the manager with these figures (it stands unless the manager says otherwise): `hudTop` is the bottom of the top row as composed (experience bar, plates, clock, Pause), WITHOUT the boss's bar. The lead's arithmetic (ring 12.8 L across, cap 1.25; the rider's agent prints it as a test's table in `B CAMERA 3`): with the bar in the strip the sideways phone needs 12.8 / (0.760 x 12.23) = 1.38, over the cap, in a window whose row of the plan's table says Yes at 1.22x; the wide window needs 1.17 for the table's 1.08 and the iPad 1.03 for 1.00. With the row alone: 1.09, 1.00 and 1.24, each under the cap; the upright phone follows at 1.00. What it costs: the boss's bar lies over the top of the ring's middle, about 1.0 L of ground on the wide window, 0.8 L on the iPad, 1.3 L on the sideways phone. Named at Play review 1 with two levers: the bar counted in the strip, or the bar's place in the composed form. The boss's edge marker at the top border stands below the boss's bar while a bar shows (the app's own knowledge; the rules read the row).
+
+## The manager's ruling of 9:16 PM MT on the strip (it overrules the lead's of 8:54 PM MT)
+
+Dec 2, 2026. The manager's mail stands word for word in `kit/PROGRESS.md`, Open items. The lead's ruling of 8:54 PM MT above (`hudTop` is the row without the boss's bar) is overruled and withdrawn; item 8 of the rule stands as first written ("the boss's bar with it"). What holds now:
+
+1. `hudTop` is the bottom of the boss's block as composed (the row, the boss's bar and its name plate), the same value always, for the ease, the lock and the way back: the last column of the table above (wide 19.2% = 2.59 L, iPad 20.6% = 3.21 L, upright phone 22.5% = 5.96 L, sideways phone 24.0% = 2.94 L). `main` holds it since the app's `APP CAMERA` (a7d2a39b; `src/ui/hud-top.ts`, `hudTopShare`). The app's `APP 3` had moved it to the row alone on the lead's word; `APP 4` puts it back.
+2. Why (the manager's reading of the plan): the boss's bar must never cover the arena floor or a danger mark (`game-plan/SCREENS-run.md`, l.993); the camera locks on the ring's centre if the full outer ring fits inside the HUD-clear rectangle (`game-plan/BALANCE-feel.md`, l.176); the whole ring should fit in view (`game-plan/ENEMIES-bosses.md`, l.81). The plan's table of zooms (1.08 wide, 1.00 iPad) is arithmetic from the row's share and moves: the wide window takes 1.174 and the iPad 1.034 (MEASURED by the rider's agent's table in `B CAMERA 3` and by the lead's own whole-level runs of 8:59 to 9:10 PM MT, which carried the block). The manager carries the table's numbers to Play review 1.
+3. The sideways phone needs 1.379, over the cap of 1.25: its ring does not fit and it takes l.176's branch for a ring over the cap (the zoom at the cap, the fitting axis clamped, the blend of `camera_ring_follow_weight` on the other axis, the knight never nearer than `camera_ring_knight_min_edge_L` to the edge, the HUD-safe markers). The row's "Yes at 1.22x" of the plan's table is not met; the manager carries it to Play review 1 with the levers. That window is not one of Phase 1's three (`kit/08-BUILD-ORDER.md`, l.86); the branch is owed before the sideways phone is first shown to Brandon. The rider's agent tests it at that window's composed block (`B CAMERA 4`).
+4. The upright phone: the plan's 16% is "the lowest HUD edge" (`game-plan/SCREENS-run.md`, l.277); `hudTop` there is the lowest edge of the HUD's block as composed, the boss's block in a fight (22.5%).
+5. The field: no second value in the contract. The field's rules read the whole rectangle (`game-plan/BALANCE-feel.md`, l.404); the app's border of l.405 is laid from the HUD as it stands on the screen (no boss's block in the field). The event ring's mark keeps the one value, the fight's, so it lies lower than the screen asks by the bar's depth (0.88 L on the wide window): the lead's weighing, which the manager left to the lead; named at Play review 1.
+6. Deeper blocks (the Twins' label, a lord's tags, a Dread frame; none in land 1 level 1): the block that counts is that fight's; the lead mails the manager when the first of them is built.

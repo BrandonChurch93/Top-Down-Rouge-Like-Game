@@ -1,8 +1,8 @@
 // The mount's mutation stage EFFECTS (game-plan/BALANCE-build.md l.138 to l.196): six lines, three stages
 // each, every number a tuple `mutation_<line>_<stage name>` read in its written order. The stage itself is
-// kept by recipes.ts. The power of a line follows LR56 (BLD l.165 to l.170): D, the build's nominal crowd
+// kept by recipes.ts. The power of a line follows LR56 (BLD l.167 to l.172): D, the build's nominal crowd
 // damage a second; f, the shared clip; P = D / mutation_dps_reference x f on damage, bases and Halo's heal;
-// G = clamp(sqrt(P)) on lengths; the ten-second ledgers of BLD l.194.
+// G = clamp(sqrt(P)) on lengths; the ten-second ledgers of BLD l.196.
 //
 // Where a line's own timers live: the contract gives the weapons no bag of their own but the slots, so a
 // line's state is kept in the `own` of a carried slot (the slot that already holds it, else the first).
@@ -14,10 +14,10 @@
 import { fusions, weapons as weaponRows } from '../../data/index';
 import { stepSeconds } from '../contract/index';
 import type { Ctx, DataId, Enemy, Json, JsonObject, Slot, State } from '../contract/index';
-import { DEG, addBleed, addBurn, addChill, addRot, addShock, aimable, byNearThenOld, credit, dist, facingAngle, foes, freeze, inCapsule, inCircle, inSector, isBig, nearestFirst, num, nums, ownList, ownNumber, push, rotOn } from './frame';
+import { DEG, addBleed, addBurn, addChill, addRot, addShock, aimable, byNearThenOld, credit, dist, facingAngle, foes, freeze, inCapsule, inCircle, inSector, isBig, nearestFirst, num, nums, ownList, ownNumber, push, rotOn, mutationId } from './frame';
 import type { Control, DotGate, Fire, Kill } from './frame';
 
-/** The stage names of each line in stage order: the settings are mutation_<line>_<name> (BLD l.142 to l.160). */
+/** The stage names of each line in stage order: the settings are mutation_<line>_<name> (BLD l.146 to l.163). */
 const LINES: Record<string, [string, string, string]> = {
   steel: ['forged_plate', 'war_barding', 'ironclad'],
   fire: ['ember_hooves', 'blazing_hooves', 'scorched_earth'],
@@ -28,7 +28,7 @@ const LINES: Record<string, [string, string, string]> = {
 };
 
 /** The weapon id damage of a line is counted under. PICK (the contract's damageByWeapon): `mutation_<line>`. */
-export const mutationId = (line: string): DataId => `mutation_${line}`;
+export { mutationId };
 
 const lineOf = (element: string) => element.toLowerCase();
 
@@ -66,8 +66,8 @@ function crowdBudget(slot: Slot): number {
 export interface Power { D: number; f: number; P: number; G: number }
 
 /**
- * LR56 (BLD l.167 to l.170). D: the sum of the carried weapons' crowd budgets at their rank or form, each
- * times the build's damage and attack rate. PICK (BLD l.167, "effective attack-rate multiplier"): the
+ * LR56 (BLD l.167 to l.172). D: the sum of the carried weapons' crowd budgets at their rank or form, each
+ * times the build's damage and attack rate. PICK (BLD l.169, "effective attack-rate multiplier"): the
  * build's attack rate is taken whole; the floor cooldown_min_s is not looked at for each weapon.
  */
 export function power(state: State): Power {
@@ -143,7 +143,7 @@ function strike(m: M, line: string, own: JsonObject, e: Enemy, hp: number, smite
 }
 
 /**
- * The gate of the statuses' ticks (BLD l.170, l.196: "a DoT keeps its applied snapshot, subject to the live
+ * The gate of the statuses' ticks (BLD l.171, l.196: "a DoT keeps its applied snapshot, subject to the live
  * damage ledger"; "direct mutation and its DoT count as the line's own contribution"): a tick of a Bleed or a
  * Burn that a line laid is held to the room of the line's ledger and the build's, and written in both. A
  * weapon's own marks pass untouched.
@@ -185,7 +185,7 @@ function rearmed(m: M, e: Enemy, name: string, seconds: number): boolean {
 }
 
 /**
- * A mutation's control (BLD l.171; mutation_cc_cap: the slow share, the push in L, the hard Freeze in s): Chill
+ * A mutation's control (BLD l.172; mutation_cc_cap, l.194: the slow share, the push in L, the hard Freeze in s): Chill
  * strength and Freeze length times f, under the cap's slow and Freeze.
  */
 function controlOf(m: M): Control {
@@ -253,7 +253,7 @@ function fire(m: M, stage: number, own: JsonObject): void {
     delete own['stampAt'];
   }
   own['trail'] = pieces as Json;
-  // PICK (BLD l.163): one tick clock for the whole trail; a foe inside takes the newest piece's damage.
+  // PICK (BLD l.165): one tick clock for the whole trail; a foe inside takes the newest piece's damage.
   const due = every(m, own, 'tickAt', tickS!);
   for (const e of foes(m.state)) {
     const inside = [...pieces].reverse().find((p) => inCapsule(e, p.x0, p.y0, p.x1, p.y1, p.half));
@@ -367,7 +367,7 @@ function holy(m: M, stage: number, own: JsonObject): void {
 function blight(m: M, stage: number, own: JsonObject): void {
   const f = fireOf(m, 'blight', own);
   const at = m.state.rider.pos;
-  // The mark of this line: the status bonus x f; stage 3 raises its own new marks (BLD l.160).
+  // The mark of this line: the status bonus x f; stage 3 raises its own new marks (BLD l.163).
   const bonus = num('status_rot_damage_taken') * m.pw.f * (stage >= 3 ? tuple('blight', 3)[4]! : 1);
   const mark = (e: Enemy) => addRot(f, e, num('status_rot_s'), bonus);
   for (const e of touching(m)) if (rearmed(m, e, 'mutBlight', tuple('blight', 1)[0]!)) mark(e);
