@@ -1,9 +1,270 @@
-// Sand Ridges, LA4 Flanker, Heavy Shieldbearer and Charger (game-plan/ENEMIES-behaviours.md l.559 to l.568): NOT BUILT. This file is the rule's own, written by its
-// builder (the lords builder); the module's list (rules.ts) holds it, and calls what it names of LandRule (frame.ts).
-import type { LandRule } from './frame';
-import { cardOf } from './reads';
+// Sand Ridges, the land rule of LA4 (game-plan/ENEMIES-behaviours.md l.559 to l.568; the table of l.511; the
+// cap of l.529; the shared placement of l.519; the caps of l.524). A broken bracket across the bearing where
+// a carrier's attack ended, then a short solid that blocks and never hurts, then nothing.
+// The frame is the enemies' builder's (landrule.ts: the cap, the site, the land's place, the way out, the
+// rest of the site; frame.ts: LandRule and the calls). This file holds the rule alone: who carries it, where
+// the ridge stands, the tests of its ground, the raise and the crumble.
+import { firstHit, placeFree, solidGap, solidsOf } from '../contract/index';
+import type { Ctx, Enemy, Hazard, Solid, SolidShape, State, Vec } from '../contract/index';
+import { hypot } from '../../core/math';
+import { enemyCardNumber } from '../../data/index';
+import { measure, rosterBody } from './bodies';
+import type { Host, LandRule, RuleEnd } from './frame';
+import { shapeTouches } from './hand';
+import { carries, layRule, onFloor } from './landrule';
+import { NEUTRAL_CLASS, cardOf } from './reads';
 
-const CARD = 'Sand Ridges, LA4 Flanker, Heavy Shieldbearer and Charger';
+const RIDGES = 'Sand Ridges, LA4 Flanker, Heavy Shieldbearer and Charger';
+/** The rule's name, as its hazard carries it in `attack` and in `own.rule`. */
+export const RIDGE_RULE = RIDGES.split(',')[0]!.trim();
+/** The word a ridge carries in Hazard.own.hand. */
+export const RIDGE = 'ridges.ridge';
+/** The bodies that carry Sand Ridges (l.511, the land rule table; l.561), in the card's order: a rush, a shove, a rush. */
+export const RIDGE_CARRIERS: readonly string[] = ['Jackal Raider', 'Sandstone Golem', 'Dune Scorpion'];
+/** The carrier whose parent attack is a shove: its ridge is anchored at the cone's tip, not at its feet (l.561). */
+const SHOVER = RIDGE_CARRIERS[1]!;
 
-/** The rule as the module's list holds it: its name, read off its card's heading, and no call yet. */
-export const ridges: LandRule = { rule: cardOf(CARD).heading.split(',')[0]!.trim() };
+/** A number with no minus zero (the engine-math ruling: the sign of a zero is never read, so none is kept). */
+const plain = (v: number): number => v + 0;
+
+/** True for a body that carries the rule: one of the three, as a regular or an elite (l.517; l.568, "Later tiers keep the same ridge"). */
+export const carriesRidges = (ctx: Ctx, e: Enemy): boolean => carries(ctx, e, RIDGE_CARRIERS);
+
+/** The nth measure of a unit in a field of the card. */
+function read(field: string, unit: string, n: number): number {
+  const v = measure(cardOf(RIDGES), field, unit, n);
+  if (v === null) throw new Error(`The card "${RIDGES}" holds no ${unit} measure ${n} in its field ${field}`);
+  return v;
+}
+
+/**
+ * The card's measures: the tell and the solid's time in seconds (l.562, l.564); the ridge across the bearing
+ * and its thickness along it in L (l.562: "a 1.50 L ridge across the locked bearing, 0.45 L thick along
+ * it"); how far ahead of a rush's stopped feet, past the body's radius, and of a shove's cone tip the near
+ * face stands (l.561: "one source body radius plus 0.05 L forward of the stopped feet, or 0.10 L forward of
+ * the Cone tip").
+ */
+export function ridgeMeasures(): { tell: number; solid: number; across: number; thick: number; pastFeet: number; pastTip: number } {
+  return {
+    tell: enemyCardNumber(RIDGES, 'Tell', 'time_s'),
+    solid: enemyCardNumber(RIDGES, 'Strike', 'time_s'),
+    across: read('Tell', 'L', 0),
+    thick: enemyCardNumber(RIDGES, 'Tell', 'thick_L'),
+    pastFeet: read('When', 'L', 0),
+    pastTip: read('When', 'L', 1),
+  };
+}
+
+/** A ridge as it would stand: its middle, the unit bearing it lies across, its two tips, its half thickness. */
+export interface Ridge { mid: Vec; dir: Vec; tips: [Vec, Vec]; r: number }
+
+/**
+ * Where a carrier's ridge would stand (l.561): "Anchor at the actual stopped feet for a rush or the Cone tip
+ * for the shove. Centre the near face on that bearing", the ridge across it. Null for a bearing of no length.
+ * PICK (l.562, "a 1.50 L ridge across the locked bearing, 0.45 L thick along it", names a bracket and no
+ * ends; the contract's solid is a circle or a capsule, types.ts SolidShape): a capsule 1.50 L from tip to
+ * tip, the round ends inside the length (as solids.ts solidCapsule takes a long prop's), 0.45 L deep. To
+ * undo: this function.
+ */
+export function ridgeAt(ctx: Ctx, e: Enemy, at: Vec, bearing: Vec): Ridge | null {
+  const far = hypot(bearing.x, bearing.y);
+  if (!(far > 0)) return null;
+  const m = ridgeMeasures();
+  const dir = { x: plain(bearing.x / far), y: plain(bearing.y / far) };
+  const ahead = (rosterBody(ctx.data, e.body).name === SHOVER ? m.pastTip : e.radius + m.pastFeet) + m.thick / 2;
+  const mid = { x: plain(at.x + dir.x * ahead), y: plain(at.y + dir.y * ahead) };
+  const half = (m.across - m.thick) / 2;
+  // Across the bearing: the bearing turned a quarter.
+  const tip = (side: number): Vec => ({ x: plain(mid.x - dir.y * half * side), y: plain(mid.y + dir.x * half * side) });
+  return { mid, dir, tips: [tip(-1), tip(1)], r: m.thick / 2 };
+}
+
+/** The ridge as the shape a hazard carries: its two tips and its half thickness. */
+function shapeOf(ridge: Ridge): Hazard['shape'] {
+  const [a, b] = ridge.tips;
+  return { kind: 'capsule', x0: a.x, y0: a.y, x1: b.x, y1: b.y, r: ridge.r };
+}
+
+/**
+ * The solid of a ridge's hazard: the very footprint its bracket warned (l.564, "its exact footprint is
+ * solid"), made from the hazard's own capsule and from nothing else.
+ */
+export function ridgeSolid(h: Hazard): SolidShape {
+  if (h.shape.kind !== 'capsule') throw new Error(`A ridge is a capsule, not a ${h.shape.kind}`);
+  const s = h.shape;
+  return { kind: 'capsule', x: plain((s.x0 + s.x1) / 2), y: plain((s.y0 + s.y1) / 2), hx: plain((s.x1 - s.x0) / 2), hy: plain((s.y1 - s.y0) / 2), r: s.r };
+}
+
+/** True where a disk lies whole inside the camera's rectangle. */
+function wholeInView(state: State, at: Vec, r: number): boolean {
+  return Math.abs(at.x - state.view.x) + r <= state.view.w / 2 && Math.abs(at.y - state.view.y) + r <= state.view.h / 2;
+}
+
+/** The ridge's disks from tip to tip, no farther apart than their radius: its whole shape as a chain. */
+function spine(ridge: Ridge): Vec[] {
+  const [a, b] = ridge.tips;
+  const n = Math.max(1, Math.ceil(hypot(b.x - a.x, b.y - a.y) / ridge.r));
+  const out: Vec[] = [];
+  for (let i = 0; i <= n; i++) out.push({ x: plain(a.x + ((b.x - a.x) * i) / n), y: plain(a.y + ((b.y - a.y) * i) / n) });
+  return out;
+}
+
+/**
+ * "at least one route around a tip at the way-out width: 1.63 L between the tip and a damage shape
+ * (`way_out_solid_L`), 1.16 L between the tip and another solid (`way_out_clear_L`)" (l.561): true for a tip
+ * that no solid stands nearer than the one width and no damage shape nearer than the other.
+ * A damage shape is a hazard that can hurt and is not spent, whoever laid it; a shape that hurts nothing
+ * (Hazard.effect) is none.
+ * PICK (l.561 names the two widths and no direction of the measure): the widths are read all round the tip's
+ * round end, not along the ridge's own line alone. To undo: this function.
+ */
+function tipOpen(state: State, ctx: Ctx, tip: Vec, r: number): boolean {
+  if (!placeFree(solidsOf(state), tip.x, tip.y, r, ctx.data.number('way_out_clear_L'))) return false;
+  const reach = r + ctx.data.number('way_out_solid_L');
+  return !state.hazards.some((h) => h.effect === undefined && h.phase !== 'spent' && shapeTouches(h.shape, tip, reach));
+}
+
+/**
+ * The tests of the ground that are the rule's own (l.561), before the frame's (the cap, the site, the land's
+ * place, the way out):
+ *  - "If a Ram ended on a solid, do not spawn behind or through it": nothing solid between the anchor and
+ *    the ridge's far face on the bearing (a feeler from the stopped feet, or from the cone's tip).
+ *  - "require the whole shape and both tips on visible, open floor, clear of current marks and solids": both
+ *    tips whole in the camera's rectangle (and so the whole, which lies between them); every part on floor
+ *    (the frame's onFloor) and clear of every solid. The marks are the frame's siteFree, in layRule.
+ *  - "at least one route around a tip at the way-out width": tipOpen of one tip or the other.
+ *  - "Do not raise in a doorway, dead-end mouth or against another barrier".
+ *    PICK (l.561 names the three and no measure): against another barrier = nearer to one than
+ *    `way_out_clear_L`, the floor that counts as open between two solids; a doorway = neither tip open,
+ *    which the tips' test refuses already; a dead-end mouth is left to the way out, which the frame asks
+ *    with the ridge on the ground. To undo: the barrier's width in clearOfSolids.
+ */
+function groundHolds(state: State, ctx: Ctx, at: Vec, ridge: Ridge): boolean {
+  if (!clearOfSolids(solidsOf(state), at, ridge, ctx.data.number('way_out_clear_L'))) return false;
+  const [a, b] = ridge.tips;
+  if (!wholeInView(state, a, ridge.r) || !wholeInView(state, b, ridge.r)) return false;
+  for (const p of spine(ridge)) if (!onFloor(state, ctx, p, ridge.r)) return false;
+  return tipOpen(state, ctx, a, ridge.r) || tipOpen(state, ctx, b, ridge.r);
+}
+
+/**
+ * The solids' part of the ground's tests (groundHolds): nothing solid between the anchor and the ridge's far
+ * face on the bearing; no part of the ridge on a solid; no part nearer to a barrier than `fromBarrier`.
+ * Exported for its test: at the card's measures every solid on the ridge or on the step before it stands
+ * within the way-out width of both tips, which the tips' test refuses already, so the first two are shown
+ * on a ridge of other measures. They stay for a card whose measures change.
+ */
+export function clearOfSolids(solids: readonly Solid[], at: Vec, ridge: Ridge, fromBarrier: number): boolean {
+  if (firstHit(solids, at.x, at.y, ridge.mid.x + ridge.dir.x * ridge.r, ridge.mid.y + ridge.dir.y * ridge.r)) return false;
+  const chain = spine(ridge);
+  for (const s of solids) for (const p of chain) if (solidGap(s.shape, p.x, p.y, ridge.r) < (s.class === 'barrier' ? fromBarrier : 0)) return false;
+  return true;
+}
+
+/**
+ * "At tell end recheck no rider or ground body overlaps" (l.564): the knight's body circle and every body on
+ * the ground against the ridge's solid. A body in the air, under the ground or out of the view (Enemy.pose)
+ * is no ground body.
+ */
+function overlapped(state: State, ctx: Ctx, shape: SolidShape): boolean {
+  if (solidGap(shape, state.rider.pos.x, state.rider.pos.y, ctx.data.number('rider_body_radius_L')) < 0) return true;
+  return state.enemies.some((o) => !o.gone && (o.pose === undefined || o.pose === 'ground') && solidGap(shape, o.pos.x, o.pos.y, o.radius) < 0);
+}
+
+/** What the rider's module gives for Keep a way out, read guarded as the frame reads it (index.ts, WayOutSide): the contract's RiderModule does not name the two. */
+interface WayOutSide {
+  wayOut?(state: State, ctx: Ctx, laid: readonly unknown[]): object | null;
+  tellWayOut?(state: State, outcome: 'begun' | 'cancelled'): void;
+}
+
+/**
+ * "at least one complete reachable route stays open through the full 2.00 s solid window" (l.564): the
+ * rider's way out, asked once with nothing more laid and told as begun or cancelled, as the frame asks it
+ * of a follow-up at its lay (index.ts, followUp). The frame's Host.room asks nothing where nothing more is
+ * laid, so the asking is made here.
+ * The ridge is asked of as it was warned, in its tell, on the tick its solid would begin: a reader of the
+ * way out takes a solid to be from a hazard in its tell (the contract's owner's word and the rider's
+ * builder's, Dec 3, 2026, 9:53 AM MT), and the module made the ridge live before this call.
+ * True where no rider's module answers (a bed).
+ */
+function routeOpen(state: State, ctx: Ctx, h: Hazard): boolean {
+  const rider = ctx.modules.rider as unknown as WayOutSide;
+  if (rider.wayOut === undefined) return true;
+  const phase = h.phase;
+  h.phase = 'tell';
+  const open = rider.wayOut(state, ctx, []) !== null;
+  h.phase = phase;
+  rider.tellWayOut?.(state, open ? 'begun' : 'cancelled');
+  return open;
+}
+
+/** The harmless crumble (l.564, l.565): the ridge is over on this tick, and the rest of a site no crest stood on with it. */
+function crumble(state: State, h: Hazard): void {
+  h.phase = 'spent';
+  for (const rest of state.hazards) if (rest.own['rest'] === true && rest.own['rule'] === RIDGE_RULE && rest.own['of'] === h.id) rest.phase = 'spent';
+}
+
+export const ridges: LandRule = {
+  rule: RIDGE_RULE,
+
+  /**
+   * A carrier's attack ended (l.561, "Once after a completed Jackal Raider Cut-in, Sandstone Golem Shield
+   * Shove or Dune Scorpion Ram"; l.568, "Only the last completed movement of a pair can raise one": the
+   * module tells an end once, after the last): the bracket where the ridge would stand, for its tell. One
+   * hazard is the ridge from its tell's first tick to its solid's last. It hurts nothing and slows nothing
+   * (l.564, "No damage or speed status"): Hazard.effect 'none'. The frame's cap and the land's place hold it
+   * "from its tell to the last possible ... block" (l.519).
+   * PICK (l.561, "Once after a completed ..."; the lead's word of Dec 3, 2026, 10:18 AM MT on Shatter Shards,
+   * "A stop is not a cancel"): a rush that a root or a solid stopped short (RuleEnd.blocked) is completed
+   * where it stopped; whether a ridge may stand before it is the ground's tests' to say (a Ram on a solid:
+   * none). To undo: return on end.blocked.
+   * NOT DONE: Hazard.effect 'solid' (the contract's owner's word of 9:53 AM MT, not on main): until it is
+   * there no reader of the way out takes the ridge in its tell for the solid it will be.
+   */
+  ended(state: State, ctx: Ctx, host: Host, e: Enemy, end: RuleEnd): void {
+    if (!carriesRidges(ctx, e)) return;
+    const ridge = ridgeAt(ctx, e, end.at, end.dir);
+    if (!ridge || !groundHolds(state, ctx, end.at, ridge)) return;
+    const m = ridgeMeasures();
+    const tick = state.clock.tick;
+    const liveAt = tick + ctx.ticks(m.tell);
+    layRule(state, ctx, host, e, 'LandRule.SandRidgesCap', [{
+      ownerId: e.id, owner: 'enemies', attack: RIDGE_RULE, class: NEUTRAL_CLASS, phase: 'tell',
+      shape: shapeOf(ridge), liveAt, endAt: liveAt + ctx.ticks(m.solid), once: false, raw: 0, effect: 'none', card: RIDGES, tellAt: tick,
+      own: { hand: RIDGE, rule: RIDGE_RULE, stays: true, effect: 'none' },
+    }]);
+  },
+
+  /**
+   * The tell's end (l.564): "recheck no rider or ground body overlaps and at least one complete reachable
+   * route stays open through the full 2.00 s solid window. If either fails, go straight to harmless crumble;
+   * do not delay or displace anything." Otherwise the field raises the solid for its time (contract 3, S1: a
+   * barrier, which stops the straight floor-level shots of either side). Nothing is raised to be asked of
+   * and taken off again: a raise moves what lies under it.
+   * "At solid expiry collision drops immediately" (l.565): the field takes the barrier off in the clean-up
+   * of the tick of its `until`, the hazard's end. The knight moves before the enemies in a tick, so he meets
+   * the crest from the tick after its raise to that tick: the solid's time in ticks.
+   * A ridge that another hand spent before its time is lowered with it.
+   */
+  tick(state: State, ctx: Ctx): void {
+    const tick = state.clock.tick;
+    for (const h of state.hazards) {
+      if (h.own['hand'] !== RIDGE) continue;
+      const solid = h.own['solid'];
+      if (h.phase === 'spent') {
+        if (typeof solid === 'number' && tick < h.endAt) {
+          ctx.modules.field.lower?.(state, ctx, solid);
+          delete h.own['solid'];
+        }
+        continue;
+      }
+      if (solid !== undefined || tick < h.liveAt) continue;
+      const shape = ridgeSolid(h);
+      const id = !overlapped(state, ctx, shape) && routeOpen(state, ctx, h)
+        ? ctx.modules.field.raise?.(state, ctx, { shape, until: h.endAt, owner: 'enemies', ownerId: h.ownerId, stopsShots: true })
+        : undefined;
+      if (id === undefined) crumble(state, h);
+      else h.own['solid'] = id;
+    }
+  },
+};
