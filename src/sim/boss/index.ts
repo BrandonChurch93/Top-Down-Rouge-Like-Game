@@ -1666,7 +1666,13 @@ function runLane(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): (Shape 
   // ground body's, meets the solid; the ring wall's end stays measured from its front, as built. The
   // radius is less the arithmetic's own width, so that a body that leans on a solid may charge away.
   const far = { x: boss.pos.x + cos(own.aim) * c.lengthL, y: boss.pos.y + sin(own.aim) * c.lengthL };
-  const met = firstHit(solidsOf(state), boss.pos.x, boss.pos.y, far.x, far.y, boss.radius - EDGE);
+  // A low thing of the land's signature clips no mark (breaker.ts, BreakerSeams.low).
+  // PICK (LA8-dawnreach-terrace.md l.56 "It is solid to bodies ... It is low: it does not clip marks" names
+  // no Titan that runs its lane over its own drum): the run goes the lane's whole length, over the drum,
+  // which lies on. To undo: the filter.
+  const low = signOf(state)?.seams.low?.(fight) ?? [];
+  const solids = low.length === 0 ? solidsOf(state) : solidsOf(state).filter((s) => !(s.class === 'barrier' && low.includes(s.id)));
+  const met = firstHit(solids, boss.pos.x, boss.pos.y, far.x, far.y, boss.radius - EDGE);
   const end = met === null ? wall : Math.min(wall, met.t * c.lengthL);
   own.toWall = end <= c.lengthL;
   own.lane = Math.min(c.lengthL, end);
@@ -2024,6 +2030,24 @@ function earns(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): boolean {
   return true;
 }
 
+/**
+ * A tell of the Breaker, tick by tick: the land's signature may stun it (breaker.ts, BreakerSeams.stunned;
+ * land 8: Loose Drum, breaker-la8.ts). The shared rule on interrupts (ENEMIES-bosses.md l.161): "if the boss
+ * is stunned ... its marks not yet live are cleared; marks already striking finish". The mark of the tell is
+ * spent, and the Breaker stands open as after an opening the rider earned; the loop goes on from the attack's
+ * place, its rest used up. Gives true when it was stunned.
+ */
+function stuns(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): boolean {
+  const own = bossOwn(fight);
+  const sign = signOf(state);
+  const got = sign?.seams.stunned?.(state, ctx, fight, boss) ?? null;
+  if (sign === null || got === null) return false;
+  for (const h of state.hazards) if (h.owner === 'boss' && h.ownerId === boss.id && h.phase === 'tell') h.phase = 'spent';
+  own.hazard = -1;
+  openBy(state, ctx, fight, sign, got.openS);
+  return true;
+}
+
 /** The Breaker stands open for the seconds a signature earned the rider, in place of a rest. */
 function openBy(state: State, ctx: Ctx, fight: BossFight, sign: BreakerSignature, openS: number): void {
   const own = bossOwn(fight);
@@ -2255,6 +2279,9 @@ function runLoop(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void {
       break;
     case 'sign':
       signOf(state)?.seams.beat?.(state, ctx, fight, boss);
+      break;
+    case 'tell':
+      if (own.kind === 'breaker') stuns(state, ctx, fight, boss);
       break;
     case 'strike': {
       const hazard = hazardOf(state, own);
