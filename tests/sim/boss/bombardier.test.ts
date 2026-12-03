@@ -1,0 +1,1150 @@
+// The Bombardier (game-plan/ENEMIES-bosses.md, section 2.3, l.356 to l.416): one test a kit card and more, Bo1
+// Keg Lob, Bo2 Fuse Roll, Bo3 Powder Ring, Bo4 Great Barrel, and the loop, its helpers, its own side under
+// its blasts, the Freeze, the Rise again and the seams of a land's signature that hold them. Every expected
+// number is read from the data (the settings `bombardier.*`, the kit cards' named measures and words), never
+// from the role's own kit. A signature here is the test's own (no land's card): its seconds and lengths are
+// stand-ins of the test.
+import { describe, expect, it } from 'vitest';
+import { bossHelperCap, kitCard, kitCardDurationS, kitCardNumber } from '../../../src/data/index';
+import type { KitCardCode } from '../../../src/data/index';
+import { leftOf, rightOf } from '../../../src/sim/contract/index';
+import type { Enemy, Hazard, Shape, Vec } from '../../../src/sim/contract/index';
+import type { Ground } from '../../../src/sim/boss/beat';
+import { bombardier, bombardierOwn } from '../../../src/sim/boss/bombardier';
+import type { BombardierAttack, BombardierKit, BombardierSeams, Burst, Keg } from '../../../src/sim/boss/bombardier';
+import { at, fightOf, hazardById, HEALTH, inside, NEAR, phaseLog, rawOfClass, rideTo, roleFixture, standing, tick, ticks, until, untilPhase } from './role-helpers';
+import type { RoleFixture } from './role-helpers';
+
+type F = RoleFixture<BombardierKit>;
+type Capsule = Shape & { kind: 'capsule' };
+type Circle = Shape & { kind: 'circle' };
+
+/** The test's own seconds and lengths: stand-ins, no number of the game. */
+const T = { tell: 1 / 2, life: 1 / 4, open: 1, delay: 1 / 4 };
+
+const fixture = (strong = false, seams?: BombardierSeams): F =>
+  roleFixture((frame) => bombardier(frame, seams ? [{ land: fightOf('Bombardier', strong).land, role: 'Bombardier', name: 'a test', key: 'test', seams }] : []), 'Bombardier', strong);
+const own = (f: F) => bombardierOwn(f.fight);
+const n = (f: F, name: Parameters<F['data']['number']>[0]) => f.data.number(name);
+/** A setting the data may not name yet: its number, or null. */
+const named = (f: F, name: string): number | null => {
+  try {
+    return f.data.number(name as Parameters<F['data']['number']>[0]);
+  } catch {
+    return null;
+  }
+};
+/** The extra of a first loop's tell (l.146). */
+const extra = (f: F) => n(f, 'boss_first_loop_extra_tell_s');
+/** A number a card writes in its words, as this test reads them (the data names it not yet). */
+const wordsOf = (code: KitCardCode, field: string, words: RegExp, where: 'raw' | 'note' = 'raw'): number => {
+  const found = words.exec(kitCard(code).fields[field]![where] ?? '');
+  expect(found).not.toBeNull();
+  return Number(found![1]);
+};
+/** The words the plan counts with, as this test reads them: no number of the game. */
+const WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'];
+/** A count a card's Tell writes as a word before some words ("three Landing rings"). */
+const countOf = (code: KitCardCode, words: RegExp): number => {
+  const found = words.exec(kitCard(code).fields['Tell']!.raw);
+  expect(found).not.toBeNull();
+  const count = WORDS.indexOf(found![1]!.toLowerCase());
+  expect(count).toBeGreaterThan(0);
+  return count;
+};
+/** The cards' numbers, as the data holds them. */
+const lobCount = () => countOf('Bo1', /^(\w+) Landing rings/);
+const lobGapS = () => wordsOf('Bo1', 'Tell', /throws are ([\d.]+) s apart/);
+const lobWindupS = () => wordsOf('Bo1', 'Wind-up', /^([\d.]+) s before the first throw/, 'note');
+const ringCount = () => countOf('Bo3', /^(\w+) Landing rings/);
+const ringAwayL = () => wordsOf('Bo3', 'Tell', /centred ([\d.]+) L from/);
+
+const run = (f: F) => n(f, 'speed_run') * n(f, 'knight_ride_speed_L_s');
+const walk = (f: F) => n(f, 'speed_walk') * n(f, 'knight_ride_speed_L_s');
+const restTicks = (f: F) => f.ctx.ticks(f.data.numbers('boss_rest_by_land_s')[f.state.meta.level.land - 1]!);
+/** A strike's ticks: a ring hurts for one tick at least (l.157). */
+const strikeTicks = (f: F, seconds: number) => Math.max(1, f.ctx.ticks(seconds));
+const middle = (f: F): Vec => ({ x: f.fight.ring!.x, y: f.fight.ring!.y });
+const far = (a: Vec, b: Vec) => Math.hypot(a.x - b.x, a.y - b.y);
+const bearing = (from: Vec, to: Vec) => Math.atan2(to.y - from.y, to.x - from.x);
+const near = (got: Vec, want: Vec) => {
+  expect(got.x).toBeCloseTo(want.x, 9);
+  expect(got.y).toBeCloseTo(want.y, 9);
+};
+/** The rings of an attack that have locked and whose strike is not over, in their order, as their hazards stand. */
+const ringsOf = (f: F, attack: BombardierAttack) => own(f).blasts.filter((b) => b.attack === attack).map((b) => ({ fuse: b, hazard: hazardById(f, b.id), shape: hazardById(f, b.id).shape as Circle }));
+const helpersOf = (f: F): Enemy[] => f.state.enemies.filter((e) => e.form === 'helper' && !e.gone);
+
+/**
+ * The rider stands in the ring's middle: the Bombardier, as the frame lays it, stands by the wall, so every
+ * card of its loop leaves him a way out there and no blast reaches the Bombardier or a helper at the wall.
+ */
+function park(f: F): void {
+  rideTo(f, middle(f));
+}
+
+/** Set the scene: the Bombardier stands at a place and the rider at another. */
+function stage(f: F, body: Vec, rider: Vec): void {
+  f.body.pos = { ...body };
+  f.body.prev = { ...body };
+  rideTo(f, rider);
+}
+
+/** Play on, the rider in the middle, to the last tick before the loop's place `step` begins (its attack would start on the next). */
+function before(f: F, step: number, loop = 0): void {
+  until(f, () => {
+    const o = own(f);
+    if (o.loop === loop) {
+      if (step === 0 && o.phase === 'start') return true;
+      if (o.phase === 'rest' && o.step === step - 1 && f.state.clock.tick + 1 >= o.until) return true;
+    }
+    if (step === 0 && o.loop === loop - 1 && o.phase === 'opening' && f.state.clock.tick + 1 >= o.until) return true;
+    park(f);
+    return false;
+  }, `the place ${step} of the loop ${loop}`);
+}
+
+/** Play on, the rider in the middle, to the last tick of a phase (what follows it begins on the next). */
+function lastTickOf(f: F, phase: string, attack: string): void {
+  until(f, () => {
+    const o = own(f);
+    if (o.phase === phase && o.attack === attack && f.state.clock.tick + 1 >= o.until) return true;
+    park(f);
+    return false;
+  }, `the end of ${attack} ${phase}`);
+}
+
+/** Play on, the rider where he is, to the tick a hazard is live. */
+function toBurst(f: F, h: Hazard): void {
+  until(f, () => f.state.clock.tick >= h.liveAt, 'the burst');
+}
+
+describe('the Bombardier\'s kit', () => {
+  it('reads every number by its name or off its card\'s words, and none of its own', () => {
+    const f = fixture(true);
+    const k = f.kit;
+    expect(k.ringR).toBe(n(f, 'boss_arena_radius_L'));
+    expect(k.restS).toBe(f.data.numbers('boss_rest_by_land_s')[f.state.meta.level.land - 1]);
+    expect(k.openingS).toBe(n(f, 'boss_opening_s'));
+    expect(k.walkLs).toBe(walk(f));
+    expect(k.runLs).toBe(run(f));
+    expect(k.selfShare).toBe(n(f, 'bombardier.self_blast_share'));
+    expect(k.helperCap).toBe(bossHelperCap('Bombardier'));
+    // The lengths of its ride and the seconds of its stun: the data's when it names them, none until then.
+    expect(k.keepFromL).toBe(named(f, 'bombardier.keep_from_L'));
+    expect(k.keepToL).toBe(named(f, 'bombardier.keep_to_L'));
+    expect(k.fleeL).toBe(named(f, 'bombardier.flee_within_L'));
+    expect(k.stunS).toBe(named(f, 'bombardier.self_blast_stun_s'));
+    expect(k.lob).toEqual({
+      name: kitCard('Bo1').name, class: 'Heavy', count: lobCount(), radiusL: kitCardNumber('Bo1', 'Tell', 'radius_L'), gapS: lobGapS(), windupS: lobWindupS(),
+      tellS: n(f, 'bombardier.lob.tell_s'), strikeS: kitCardNumber('Bo1', 'Strike', 'time_s'), recoveryS: kitCardDurationS('Bo1', 'Recovery'),
+    });
+    expect(k.roll).toEqual({
+      name: kitCard('Bo2').name, class: 'Hit', endClass: 'Heavy', wideL: kitCardNumber('Bo2', 'Tell', 'wide_L'), longL: kitCardNumber('Bo2', 'Tell', 'long_L'),
+      radiusL: kitCardNumber('Bo2', 'Tell', 'radius_L'), leadingL: n(f, 'boss_leading_edge_L'), tellS: n(f, 'bombardier.roll.tell_s'), recoveryS: kitCardDurationS('Bo2', 'Recovery'),
+    });
+    expect(k.ring).toEqual({
+      name: kitCard('Bo3').name, class: 'Heavy', count: ringCount(), radiusL: kitCardNumber('Bo3', 'Tell', 'radius_L'), awayL: ringAwayL(),
+      tellS: n(f, 'bombardier.ring.tell_s'), strikeS: kitCardDurationS('Bo3', 'Strike'), recoveryS: 0,
+    });
+    expect(k.barrel).toEqual({
+      name: kitCard('Bo4').name, class: 'Heavy', radiusL: kitCardNumber('Bo4', 'Tell', 'radius_L'), tellS: n(f, 'bombardier.barrel.tell_s'),
+      windupS: kitCardDurationS('Bo4', 'Wind-up'), strikeS: kitCardDurationS('Bo4', 'Strike'), recoveryS: 0,
+    });
+  });
+});
+
+describe('the Bombardier\'s loop (l.366)', () => {
+  it('plain: Keg Lob, rest, Fuse Roll, rest, Powder Ring, opening; the first loop\'s tells are longer by the extra, its wind-up is not', () => {
+    const f = fixture();
+    const t = (s: number) => f.ctx.ticks(s);
+    const log = phaseLog(f, () => {
+      park(f);
+      return own(f).loop >= 1;
+    });
+    const travel = Math.max(1, t(kitCardNumber('Bo2', 'Tell', 'long_L') / run(f)));
+    expect(log).toEqual([
+      { phase: 'start', attack: '', loop: 0, ticks: 1 },
+      { phase: 'windup', attack: 'lob', loop: 0, ticks: t(lobWindupS()) },
+      { phase: 'tell', attack: 'lob', loop: 0, ticks: t(n(f, 'bombardier.lob.tell_s') + extra(f)) },
+      // The strike lasts from the first ring's burst to the end of the last.
+      { phase: 'strike', attack: 'lob', loop: 0, ticks: t((lobCount() - 1) * lobGapS()) + strikeTicks(f, kitCardNumber('Bo1', 'Strike', 'time_s')) },
+      { phase: 'recovery', attack: 'lob', loop: 0, ticks: t(kitCardDurationS('Bo1', 'Recovery')) },
+      { phase: 'rest', attack: '', loop: 0, ticks: restTicks(f) },
+      { phase: 'tell', attack: 'roll', loop: 0, ticks: t(n(f, 'bombardier.roll.tell_s') + extra(f)) },
+      // The keg rolls its lane at Run and bursts at the end, one tick.
+      { phase: 'strike', attack: 'roll', loop: 0, ticks: travel + 1 },
+      { phase: 'recovery', attack: 'roll', loop: 0, ticks: t(kitCardDurationS('Bo2', 'Recovery')) },
+      { phase: 'rest', attack: '', loop: 0, ticks: restTicks(f) },
+      { phase: 'tell', attack: 'ring', loop: 0, ticks: t(n(f, 'bombardier.ring.tell_s') + extra(f)) },
+      { phase: 'strike', attack: 'ring', loop: 0, ticks: strikeTicks(f, kitCardDurationS('Bo3', 'Strike')) },
+      // "Recovery: straight into the opening" (l.400).
+      { phase: 'opening', attack: '', loop: 0, ticks: t(n(f, 'boss_opening_s')) },
+    ]);
+    expect(own(f).blasted).toBe(0);
+    // From the second loop its tells are plain.
+    const second = phaseLog(f, () => {
+      park(f);
+      return own(f).loop >= 2;
+    });
+    expect(second.filter((l) => l.phase === 'windup' || l.phase === 'tell')).toEqual([
+      { phase: 'windup', attack: 'lob', loop: 1, ticks: t(lobWindupS()) },
+      { phase: 'tell', attack: 'lob', loop: 1, ticks: t(n(f, 'bombardier.lob.tell_s')) },
+      { phase: 'tell', attack: 'roll', loop: 1, ticks: t(n(f, 'bombardier.roll.tell_s')) },
+      { phase: 'tell', attack: 'ring', loop: 1, ticks: t(n(f, 'bombardier.ring.tell_s')) },
+    ]);
+  });
+
+  it('the stronger form: the Great Barrel after the Powder Ring and a rest, before the opening (l.404)', () => {
+    const f = fixture(true);
+    const t = (s: number) => f.ctx.ticks(s);
+    const log = phaseLog(f, () => {
+      park(f);
+      return own(f).loop >= 1;
+    });
+    expect(log.slice(-5)).toEqual([
+      { phase: 'strike', attack: 'ring', loop: 0, ticks: strikeTicks(f, kitCardDurationS('Bo3', 'Strike')) },
+      { phase: 'rest', attack: '', loop: 0, ticks: restTicks(f) },
+      { phase: 'tell', attack: 'barrel', loop: 0, ticks: t(n(f, 'bombardier.barrel.tell_s') + extra(f)) },
+      { phase: 'strike', attack: 'barrel', loop: 0, ticks: strikeTicks(f, kitCardDurationS('Bo4', 'Strike')) },
+      // "Recovery: none for the barrel; the Bombardier goes straight into the opening" (l.408).
+      { phase: 'opening', attack: '', loop: 0, ticks: t(n(f, 'boss_opening_s')) },
+    ]);
+    expect(log.filter((l) => l.phase === 'tell' || l.phase === 'windup').map((l) => l.attack)).toEqual(['lob', 'lob', 'roll', 'ring', 'barrel']);
+    // It ran clear of its own barrel.
+    expect(own(f).blasted).toBe(0);
+    expect(f.body.hp).toBe(HEALTH);
+  });
+
+  it('is open in its opening and at no other time of a loop', () => {
+    const f = fixture(true);
+    until(f, () => {
+      park(f);
+      expect(f.fight.open).toBe(own(f).phase === 'opening');
+      return own(f).loop >= 1;
+    }, 'a loop');
+  });
+
+  it('calls its helpers at the start of each loop: the land\'s Swarmers, up to its cap, in through the ring wall (l.362)', () => {
+    const f = fixture();
+    const cap = bossHelperCap('Bombardier');
+    expect(f.calls.helpers).toHaveLength(0);
+    tick(f);
+    expect(f.calls.helpers).toHaveLength(cap);
+    expect(helpersOf(f)).toHaveLength(cap);
+    const ring = f.fight.ring!;
+    const back = bearing(f.state.rider.pos, f.body.pos);
+    f.calls.helpers.forEach((call, k) => {
+      expect(call.behaviour).toBe('Swarmer');
+      // On the ring wall, evenly round it, none through the Bombardier's own back.
+      expect(far(call.mark, ring)).toBeCloseTo(ring.r, 9);
+      near(call.mark, at(ring, back + (2 * Math.PI * (k + 1 / 2)) / cap, ring.r));
+      expect(far(call.mark, f.body.pos)).toBeGreaterThan(f.body.radius);
+    });
+    // While all it called live, the next loop calls none.
+    before(f, 0, 1);
+    tick(f);
+    expect(own(f).loop).toBe(1);
+    expect(f.calls.helpers).toHaveLength(cap);
+    // One has died: the next loop calls one, and no more than the cap stand.
+    helpersOf(f)[0]!.gone = true;
+    before(f, 0, 2);
+    tick(f);
+    expect(f.calls.helpers).toHaveLength(cap + 1);
+    expect(helpersOf(f)).toHaveLength(cap);
+  });
+});
+
+describe('Bo1 Keg Lob (l.372 to l.381)', () => {
+  it('a wind-up with no mark, then the card\'s count of Landing rings, each where the rider is at its throw, the card\'s seconds apart, each with its own tell; each bursts Heavy for the card\'s time; then the recovery', () => {
+    const f = fixture();
+    const t = (s: number) => f.ctx.ticks(s);
+    const tell = t(n(f, 'bombardier.lob.tell_s') + extra(f));
+    const strike = strikeTicks(f, kitCardNumber('Bo1', 'Strike', 'time_s'));
+    const radius = kitCardNumber('Bo1', 'Tell', 'radius_L');
+    const count = lobCount();
+    const places = Array.from({ length: count }, (_, k) => at(middle(f), 1 + 2 * k, 1 + k / 2));
+    rideTo(f, places[0]!);
+    tick(f);
+    // The wind-up: no mark and no check.
+    expect(own(f)).toMatchObject({ phase: 'windup', attack: 'lob', step: 0 });
+    ticks(f, t(lobWindupS()) - 1);
+    expect(own(f).phase).toBe('windup');
+    expect(standing(f)).toHaveLength(0);
+    expect(f.calls.wayOut).toHaveLength(0);
+    // The throws.
+    const thrown: number[] = [];
+    for (let k = 0; k < count; k++) {
+      rideTo(f, places[k]!);
+      tick(f);
+      thrown.push(f.state.clock.tick);
+      const rings = ringsOf(f, 'lob');
+      expect(rings).toHaveLength(k + 1);
+      const ring = rings[k]!;
+      expect(ring.shape).toEqual({ kind: 'circle', x: places[k]!.x, y: places[k]!.y, r: radius });
+      expect(ring.hazard).toMatchObject({ attack: kitCard('Bo1').name, class: 'Heavy', phase: 'tell', once: true, owner: 'boss', ownerId: f.body.id, raw: rawOfClass(f, 'Heavy') });
+      expect(ring.hazard.liveAt - f.state.clock.tick).toBe(tell);
+      expect(ring.hazard.endAt - ring.hazard.liveAt).toBe(strike);
+      expect(ring.fuse).toMatchObject({ attack: 'lob', nth: k });
+      // Each ring's own way-out check (l.158), with the rings that wait.
+      expect(f.calls.wayOut).toHaveLength(k + 1);
+      expect(f.calls.wayOut[k]!.marks).toHaveLength(k + 1);
+      expect(f.calls.wayOut[k]!.marks[0]).toEqual(ring.shape);
+      expect(f.calls.wayOut[k]!.tellS).toBeCloseTo(n(f, 'bombardier.lob.tell_s') + extra(f), 12);
+      // It faces its throw.
+      expect(own(f).aim).toBeCloseTo(bearing(f.body.pos, places[k]!), 9);
+      // The tick before the next throw no ring more shows.
+      if (k + 1 < count) {
+        ticks(f, t((k + 1) * lobGapS()) - t(k * lobGapS()) - 1);
+        expect(ringsOf(f, 'lob')).toHaveLength(k + 1);
+      }
+    }
+    expect(thrown.map((x) => x - thrown[0]!)).toEqual(Array.from({ length: count }, (_, k) => t(k * lobGapS())));
+    expect(own(f).lob).toMatchObject({ thrown: count, cancelled: false });
+    // Each bursts when its own tell ends and is spent when its strike ends.
+    const hazards = ringsOf(f, 'lob').map((r) => r.hazard);
+    rideTo(f, middle(f));
+    for (const h of hazards) {
+      until(f, () => f.state.clock.tick >= h.liveAt - 1, 'the tick before a burst');
+      expect(h.phase).toBe('tell');
+      tick(f);
+      expect(h.phase).toBe('live');
+      expect(own(f)).toMatchObject({ phase: 'strike', attack: 'lob' });
+      ticks(f, strike - 1);
+      expect(h.phase).toBe('live');
+      tick(f);
+      expect(h.phase).toBe('spent');
+    }
+    // No more than the card's count.
+    expect(f.calls.wayOut).toHaveLength(count);
+    expect(own(f)).toMatchObject({ phase: 'recovery', attack: 'lob' });
+    expect(own(f).until - f.state.clock.tick).toBe(t(kitCardDurationS('Bo1', 'Recovery')));
+    expect(own(f).blasts).toEqual([]);
+    expect(standing(f)).toHaveLength(0);
+  });
+
+  it('a later ring with no way out is cancelled with the ones after it, and the recovery starts when the rings that locked have burst (l.158)', () => {
+    const f = fixture();
+    park(f);
+    f.answer = () => (f.calls.wayOut.length >= 1 ? false : undefined);
+    untilPhase(f, 'tell', 'lob');
+    const first = ringsOf(f, 'lob')[0]!.hazard;
+    ticks(f, f.ctx.ticks(lobGapS()));
+    expect(f.calls.wayOut).toHaveLength(2);
+    expect(f.calls.wayOut[1]!.answer).toBe(false);
+    expect(ringsOf(f, 'lob')).toHaveLength(1);
+    expect(own(f).lob).toMatchObject({ thrown: 1, cancelled: true });
+    untilPhase(f, 'recovery', 'lob');
+    // No third keg was asked for, and the first ring burst as it told.
+    expect(f.calls.wayOut).toHaveLength(2);
+    expect(f.state.clock.tick).toBe(first.endAt);
+    expect(first.phase).toBe('spent');
+  });
+
+  it('a first ring with no way out: it takes its rest instead (l.145)', () => {
+    const f = fixture();
+    park(f);
+    f.answer = () => false;
+    untilPhase(f, 'windup', 'lob');
+    until(f, () => own(f).phase !== 'windup', 'the wind-up\'s end');
+    expect(f.calls.wayOut).toHaveLength(1);
+    expect(own(f)).toMatchObject({ phase: 'rest', attack: '', step: 0 });
+    expect(own(f).until - f.state.clock.tick).toBe(restTicks(f));
+    expect(standing(f)).toHaveLength(0);
+    // What follows the Keg Lob follows the rest.
+    f.answer = () => undefined;
+    until(f, () => own(f).phase !== 'rest', 'the rest\'s end');
+    expect(own(f)).toMatchObject({ phase: 'tell', attack: 'roll', step: 1 });
+  });
+});
+
+describe('Bo2 Fuse Roll (l.383 to l.392)', () => {
+  /** A scene off every axis: the lane has its whole length inside the ring. */
+  function scene(f: F): { body: Vec; rider: Vec; aim: number; from: Vec; end: Vec } {
+    const body = at(middle(f), 2 / 3, f.fight.ring!.r / 2);
+    const rider = at(middle(f), 2 / 3 + Math.PI - 1 / 4, 1);
+    const aim = bearing(body, rider);
+    const from = at(body, aim, f.body.hurtRadius);
+    const end = at(from, aim, kitCardNumber('Bo2', 'Tell', 'long_L'));
+    expect(far(end, middle(f))).toBeLessThan(f.fight.ring!.r);
+    return { body, rider, aim, from, end };
+  }
+
+  it('a Charge lane of the card\'s width and length from its front edge at the rider, ending in a Landing ring; lane and ring are one check; the keg rolls at Run and hurts in its leading band, Hit; it bursts in the end ring, Heavy; then the recovery', () => {
+    const f = fixture();
+    const t = (s: number) => f.ctx.ticks(s);
+    const wide = kitCardNumber('Bo2', 'Tell', 'wide_L');
+    const long = kitCardNumber('Bo2', 'Tell', 'long_L');
+    const radius = kitCardNumber('Bo2', 'Tell', 'radius_L');
+    const lead = n(f, 'boss_leading_edge_L');
+    before(f, 1);
+    const s = scene(f);
+    stage(f, s.body, s.rider);
+    const asked = f.calls.wayOut.length;
+    tick(f);
+    expect(own(f)).toMatchObject({ phase: 'tell', attack: 'roll', step: 1 });
+    const tell = t(n(f, 'bombardier.roll.tell_s') + extra(f));
+    const travel = Math.max(1, t(long / run(f)));
+    // The lane: from the front edge of its body (l.153), the card's length, the card's width.
+    const lane = hazardById(f, own(f).roll.id);
+    const mark = lane.shape as Capsule;
+    expect(mark.kind).toBe('capsule');
+    expect(mark.r).toBe(wide / 2);
+    near({ x: mark.x0, y: mark.y0 }, at(s.from, s.aim, wide / 2));
+    near({ x: mark.x1, y: mark.y1 }, at(s.end, s.aim, -wide / 2));
+    expect(inside(mark, at(s.from, s.aim, NEAR))).toBe(true);
+    expect(inside(mark, at(s.from, s.aim, -NEAR))).toBe(false);
+    expect(inside(mark, at(s.end, s.aim, -NEAR))).toBe(true);
+    expect(inside(mark, at(s.end, s.aim, NEAR))).toBe(false);
+    expect(lane).toMatchObject({ attack: kitCard('Bo2').name, class: 'Hit', phase: 'tell', once: false, raw: rawOfClass(f, 'Hit') });
+    expect(lane.liveAt - f.state.clock.tick).toBe(tell);
+    expect(lane.endAt - lane.liveAt).toBe(travel);
+    near({ x: own(f).roll.x0, y: own(f).roll.y0 }, s.from);
+    near({ x: own(f).roll.x1, y: own(f).roll.y1 }, s.end);
+    expect(own(f).aim).toBeCloseTo(s.aim, 9);
+    // The end ring: its middle the lane's end, the card's radius; it bursts when the keg comes there, one tick.
+    const rings = ringsOf(f, 'roll');
+    expect(rings).toHaveLength(1);
+    const end = rings[0]!;
+    near(end.shape, s.end);
+    expect(end.shape.r).toBe(radius);
+    expect(end.hazard).toMatchObject({ attack: kitCard('Bo2').name, class: 'Heavy', phase: 'tell', once: true, raw: rawOfClass(f, 'Heavy') });
+    expect(end.hazard.liveAt).toBe(lane.endAt);
+    expect(end.hazard.endAt - end.hazard.liveAt).toBe(1);
+    // One check on the lane and the ring together (LR29).
+    expect(f.calls.wayOut).toHaveLength(asked + 1);
+    const check = f.calls.wayOut[asked]!;
+    expect(check.marks).toEqual([mark, end.shape]);
+    expect(check.tellS).toBeCloseTo(n(f, 'bombardier.roll.tell_s') + extra(f), 12);
+    // Through the tell nothing hurts.
+    ticks(f, tell - 1);
+    expect(lane.phase).toBe('tell');
+    expect(end.hazard.phase).toBe('tell');
+    // The keg rolls: on each tick only its leading band hurts, where the keg is (l.155).
+    for (let k = 0; k < travel; k++) {
+      tick(f);
+      expect(own(f)).toMatchObject({ phase: 'strike', attack: 'roll' });
+      expect(lane.phase).toBe('live');
+      expect(end.hazard.phase).toBe('tell');
+      const front = (long * (k + 1)) / travel;
+      const band = lane.shape;
+      expect(inside(band, at(s.from, s.aim, front - NEAR))).toBe(true);
+      expect(inside(band, at(s.from, s.aim, front + NEAR))).toBe(false);
+      expect(inside(band, at(s.from, s.aim, front - lead + NEAR))).toBe(true);
+      expect(inside(band, at(s.from, s.aim, front - lead - NEAR))).toBe(false);
+      expect(inside(band, at(at(s.from, s.aim, front - lead / 2), s.aim + Math.PI / 2, wide / 2 - NEAR))).toBe(true);
+      expect(inside(band, at(at(s.from, s.aim, front - lead / 2), s.aim + Math.PI / 2, wide / 2 + NEAR))).toBe(false);
+    }
+    // At the lane's end the keg is spent and the end ring bursts, one tick.
+    tick(f);
+    expect(lane.phase).toBe('spent');
+    expect(own(f).roll.id).toBe(-1);
+    expect(end.hazard.phase).toBe('live');
+    expect(own(f)).toMatchObject({ phase: 'strike', attack: 'roll' });
+    tick(f);
+    expect(end.hazard.phase).toBe('spent');
+    expect(own(f)).toMatchObject({ phase: 'recovery', attack: 'roll' });
+    expect(own(f).until - f.state.clock.tick).toBe(t(kitCardDurationS('Bo2', 'Recovery')));
+    expect(standing(f)).toHaveLength(0);
+    expect(own(f).blasted).toBe(0);
+  });
+
+  it('the lane ends at the ring wall, and the keg\'s travel is the clipped length at Run (l.154)', () => {
+    const f = fixture();
+    const ring = f.fight.ring!;
+    before(f, 1);
+    const way = 4 / 3;
+    const body = at(middle(f), way, 1);
+    stage(f, body, at(middle(f), way, 3));
+    tick(f);
+    expect(own(f)).toMatchObject({ phase: 'tell', attack: 'roll' });
+    const length = ring.r - 1 - f.body.hurtRadius;
+    expect(length).toBeLessThan(kitCardNumber('Bo2', 'Tell', 'long_L'));
+    expect(own(f).roll.length).toBeCloseTo(length, 9);
+    near({ x: own(f).roll.x1, y: own(f).roll.y1 }, at(middle(f), way, ring.r));
+    const lane = hazardById(f, own(f).roll.id);
+    expect(lane.endAt - lane.liveAt).toBe(Math.max(1, f.ctx.ticks(own(f).roll.length / run(f))));
+    const end = ringsOf(f, 'roll')[0]!;
+    near(end.shape, at(middle(f), way, ring.r));
+    expect(end.hazard.liveAt).toBe(lane.endAt);
+  });
+
+  it('with no way out it throws its Keg Lob in the Fuse Roll\'s place (l.144, l.145)', () => {
+    const f = fixture();
+    before(f, 1);
+    f.answer = (marks) => (marks.some((m) => m.kind === 'capsule') ? false : undefined);
+    tick(f);
+    expect(own(f)).toMatchObject({ phase: 'windup', attack: 'lob', step: 1 });
+    expect(standing(f)).toHaveLength(0);
+    expect(own(f).roll.id).toBe(-1);
+    // The loop goes on from the Fuse Roll's place.
+    lastTickOf(f, 'recovery', 'lob');
+    tick(f);
+    expect(own(f)).toMatchObject({ phase: 'rest', step: 1 });
+    until(f, () => own(f).phase !== 'rest', 'the rest\'s end');
+    expect(own(f)).toMatchObject({ phase: 'tell', attack: 'ring', step: 2 });
+  });
+});
+
+describe('Bo3 Powder Ring (l.394 to l.402)', () => {
+  it('the card\'s count of Landing rings the card\'s length ahead of it, behind it, left and right, locked and checked as one; they burst together, Heavy; the middle is its own; then straight into the opening', () => {
+    const f = fixture();
+    const t = (s: number) => f.ctx.ticks(s);
+    const radius = kitCardNumber('Bo3', 'Tell', 'radius_L');
+    const away = ringAwayL();
+    before(f, 2);
+    const body = at(middle(f), 5 / 3, 1 / 2);
+    const rider = at(middle(f), 1 / 3, 4);
+    stage(f, body, rider);
+    const asked = f.calls.wayOut.length;
+    tick(f);
+    expect(own(f)).toMatchObject({ phase: 'tell', attack: 'ring', step: 2 });
+    const aim = bearing(body, rider);
+    expect(own(f).aim).toBeCloseTo(aim, 9);
+    const rings = ringsOf(f, 'ring');
+    expect(rings).toHaveLength(ringCount());
+    const ways = [aim, aim + Math.PI, leftOf(aim), rightOf(aim)];
+    const tell = t(n(f, 'bombardier.ring.tell_s') + extra(f));
+    const strike = strikeTicks(f, kitCardDurationS('Bo3', 'Strike'));
+    rings.forEach((ring, k) => {
+      near(ring.shape, at(body, ways[k]!, away));
+      expect(ring.shape.r).toBe(radius);
+      expect(ring.hazard).toMatchObject({ attack: kitCard('Bo3').name, class: 'Heavy', phase: 'tell', once: true, raw: rawOfClass(f, 'Heavy') });
+      expect(ring.hazard.liveAt - f.state.clock.tick).toBe(tell);
+      expect(ring.hazard.endAt - ring.hazard.liveAt).toBe(strike);
+      expect(ring.fuse).toMatchObject({ attack: 'ring', nth: k });
+      // "The middle is the Bombardier's own: it cowers there clear of its four blasts" (l.397).
+      expect(far(ring.shape, body) - ring.shape.r).toBeGreaterThan(f.body.hurtRadius);
+    });
+    // Locked together and checked as one mark (l.158).
+    expect(f.calls.wayOut).toHaveLength(asked + 1);
+    expect(f.calls.wayOut[asked]!.marks).toEqual(rings.map((r) => r.shape));
+    // It stands through the tell, and all burst together.
+    ticks(f, tell - 1);
+    expect(f.body.pos).toEqual(body);
+    for (const r of rings) expect(r.hazard.phase).toBe('tell');
+    tick(f);
+    expect(own(f)).toMatchObject({ phase: 'strike', attack: 'ring' });
+    for (const r of rings) expect(r.hazard.phase).toBe('live');
+    ticks(f, strike - 1);
+    for (const r of rings) expect(r.hazard.phase).toBe('live');
+    tick(f);
+    for (const r of rings) expect(r.hazard.phase).toBe('spent');
+    // "Recovery: straight into the opening" (l.400).
+    expect(own(f)).toMatchObject({ phase: 'opening', attack: '' });
+    expect(f.fight.open).toBe(true);
+    expect(f.fight.openUntil - f.state.clock.tick).toBe(t(n(f, 'boss_opening_s')));
+    expect(own(f).blasted).toBe(0);
+    expect(f.body.hp).toBe(HEALTH);
+  });
+
+  it('with no way out it throws its Keg Lob in the Powder Ring\'s place', () => {
+    const f = fixture();
+    before(f, 2);
+    f.answer = (marks) => (marks.length >= ringCount() ? false : undefined);
+    tick(f);
+    expect(own(f)).toMatchObject({ phase: 'windup', attack: 'lob', step: 2 });
+    expect(standing(f)).toHaveLength(0);
+    // The Keg Lob is the loop's last attack then: the opening follows its recovery.
+    lastTickOf(f, 'recovery', 'lob');
+    tick(f);
+    expect(own(f)).toMatchObject({ phase: 'opening', attack: '' });
+  });
+});
+
+describe('Bo4 Great Barrel (the stronger form; l.404 to l.411)', () => {
+  it('one Landing ring of the card\'s radius around the spot where it is set; after the wind-up it runs away at Run; the barrel bursts Heavy for the card\'s time; then straight into the opening where it has run to', () => {
+    const f = fixture(true);
+    const t = (s: number) => f.ctx.ticks(s);
+    const radius = kitCardNumber('Bo4', 'Tell', 'radius_L');
+    before(f, 3);
+    const spot = at(middle(f), 7 / 3, 1);
+    const rider = at(spot, 1 / 2, radius + 1);
+    stage(f, spot, rider);
+    const asked = f.calls.wayOut.length;
+    tick(f);
+    expect(own(f)).toMatchObject({ phase: 'tell', attack: 'barrel', step: 3 });
+    const tell = t(n(f, 'bombardier.barrel.tell_s') + extra(f));
+    const strike = strikeTicks(f, kitCardDurationS('Bo4', 'Strike'));
+    const windup = t(kitCardDurationS('Bo4', 'Wind-up'));
+    const rings = ringsOf(f, 'barrel');
+    expect(rings).toHaveLength(1);
+    const barrel = rings[0]!;
+    expect(barrel.shape).toEqual({ kind: 'circle', x: spot.x, y: spot.y, r: radius });
+    expect(barrel.hazard).toMatchObject({ attack: kitCard('Bo4').name, class: 'Heavy', phase: 'tell', once: true, raw: rawOfClass(f, 'Heavy') });
+    expect(barrel.hazard.liveAt - f.state.clock.tick).toBe(tell);
+    expect(barrel.hazard.endAt - barrel.hazard.liveAt).toBe(strike);
+    expect(own(f).spot).toEqual(spot);
+    expect(f.calls.wayOut).toHaveLength(asked + 1);
+    expect(f.calls.wayOut[asked]!.marks).toEqual([barrel.shape]);
+    // The wind-up: it sets the barrel down, where it stands.
+    ticks(f, windup - 1);
+    expect(f.body.pos).toEqual(spot);
+    // Then it runs, at Run, away from where the rider stood when the barrel was set, wherever he rides since.
+    rideTo(f, at(spot, 3, 1));
+    const stride = run(f) / f.data.stepHz;
+    const away = bearing(rider, spot);
+    for (let k = 1; k <= 5; k++) {
+      tick(f);
+      near(f.body.pos, at(spot, away, stride * k));
+    }
+    expect(own(f).phase).toBe('tell');
+    until(f, () => own(f).phase !== 'tell', 'the tell\'s end');
+    expect(f.state.clock.tick).toBe(barrel.hazard.liveAt);
+    expect(barrel.hazard.phase).toBe('live');
+    // It is clear of its barrel: no blast of its own.
+    expect(far(f.body.pos, spot)).toBeGreaterThan(radius + f.body.hurtRadius);
+    expect(own(f).blasted).toBe(0);
+    // It stays inside the ring wall.
+    expect(far(f.body.pos, middle(f))).toBeLessThanOrEqual(f.fight.ring!.r - f.body.radius + NEAR);
+    const stood = { ...f.body.pos };
+    ticks(f, strike);
+    expect(barrel.hazard.phase).toBe('spent');
+    // "Recovery: none for the barrel; ... straight into the opening wherever it has run to" (l.408).
+    expect(own(f)).toMatchObject({ phase: 'opening', attack: '' });
+    expect(f.fight.open).toBe(true);
+    expect(f.body.pos).toEqual(stood);
+  });
+
+  it('"If it is still inside the ring when it bursts, it takes its own blast" (l.408): the share of its health', () => {
+    const f = fixture(true);
+    before(f, 3);
+    const spot = at(middle(f), 7 / 3, 1);
+    stage(f, spot, at(spot, 1 / 2, kitCardNumber('Bo4', 'Tell', 'radius_L') + 1));
+    tick(f);
+    // A slow on it (the rider's doing): it does not get out in time.
+    f.body.slowMult = 1 / 4;
+    const barrel = ringsOf(f, 'barrel')[0]!;
+    toBurst(f, barrel.hazard);
+    expect(far(f.body.pos, spot)).toBeLessThan(barrel.shape.r + f.body.hurtRadius);
+    expect(far(f.body.pos, spot)).toBeGreaterThan(0);
+    expect(own(f).blasted).toBe(1);
+    expect(f.body.hp).toBeCloseTo(HEALTH * (1 - n(f, 'bombardier.self_blast_share')), 9);
+  });
+
+  it('"Any of its other kegs ... inside the ring go off with it" (l.407): a keg that waits inside bursts on the barrel\'s tick, one outside on its own', () => {
+    const seams: BombardierSeams = {};
+    const f = fixture(true, seams);
+    before(f, 3);
+    const spot = at(middle(f), 7 / 3, 1);
+    const radius = kitCardNumber('Bo4', 'Tell', 'radius_L');
+    const rider = at(spot, 1 / 2, radius + 1);
+    const inner: Keg = { ...at(spot, 4, radius - NEAR), r: 1 / 4 };
+    const outer: Keg = { ...at(spot, 4, radius + NEAR), r: 1 / 4 };
+    seams.rings = (_s, _c, _f, _b, attack, _nth, rings) => (attack === 'barrel' ? { rings: [...rings, inner, outer], delayS: [0, T.delay, T.delay] } : null);
+    stage(f, spot, rider);
+    tick(f);
+    const [barrel, a, b] = ringsOf(f, 'barrel');
+    expect(a!.hazard.liveAt).toBe(barrel!.hazard.liveAt + f.ctx.ticks(T.delay));
+    expect(b!.hazard.liveAt).toBe(barrel!.hazard.liveAt + f.ctx.ticks(T.delay));
+    const span = a!.hazard.endAt - a!.hazard.liveAt;
+    toBurst(f, barrel!.hazard);
+    expect(barrel!.hazard.phase).toBe('live');
+    expect(a!.hazard.phase).toBe('live');
+    expect(a!.hazard.liveAt).toBe(f.state.clock.tick);
+    expect(a!.hazard.endAt).toBe(f.state.clock.tick + span);
+    expect(b!.hazard.phase).toBe('tell');
+    toBurst(f, b!.hazard);
+    expect(b!.hazard.phase).toBe('live');
+    expect(f.state.clock.tick).toBe(barrel!.hazard.liveAt + f.ctx.ticks(T.delay));
+  });
+});
+
+describe('"Its blasts hurt its own side" (l.362)', () => {
+  it('a helper caught in a blast dies, by the ring\'s reach of its hurt circle on the tick it bursts; one the ring does not reach lives; `burst` is told who fell; `catches` may take the helper for the signature\'s own', () => {
+    const bursts: Burst[] = [];
+    const asked: { helper: number; attack: string; nth: number }[] = [];
+    let takes = false;
+    const seams: BombardierSeams = {
+      burst: (_s, _c, _f, _b, blast) => {
+        bursts.push(structuredClone(blast));
+        return null;
+      },
+      catches: (_s, _c, _f, _b, helper, blast) => {
+        asked.push({ helper: helper.id, attack: blast.attack, nth: blast.nth });
+        return takes;
+      },
+    };
+    for (const taken of [false, true]) {
+      takes = taken;
+      bursts.length = 0;
+      asked.length = 0;
+      const f = fixture(false, seams);
+      park(f);
+      untilPhase(f, 'tell', 'lob');
+      const ring = ringsOf(f, 'lob')[0]!;
+      const [a, b] = helpersOf(f);
+      // The size of a helper here is the test's own (the stub's helpers have none).
+      a!.hurtRadius = 1 / 4;
+      b!.hurtRadius = 1 / 4;
+      a!.pos = at(ring.shape, 1, ring.shape.r + 1 / 4 - NEAR);
+      b!.pos = at(ring.shape, 2, ring.shape.r + 1 / 4 + NEAR);
+      // Away from the kegs to come.
+      rideTo(f, at(middle(f), 1 + Math.PI, 3));
+      until(f, () => f.state.clock.tick >= ring.hazard.liveAt - 1, 'the tick before the burst');
+      expect(a!.gone).toBe(false);
+      tick(f);
+      expect(asked).toEqual([{ helper: a!.id, attack: 'lob', nth: 0 }]);
+      expect(a!.gone).toBe(!taken);
+      expect(b!.gone).toBe(false);
+      ticks(f, ring.hazard.endAt - f.state.clock.tick);
+      expect(bursts).toEqual([{ attack: 'lob', nth: 0, x: ring.shape.x, y: ring.shape.y, r: ring.shape.r, hit: false, self: false, fell: taken ? [] : [a!.id] }]);
+      // It has not caught the Bombardier.
+      expect(own(f).blasted).toBe(0);
+    }
+  });
+
+  it('a blast that catches the Bombardier takes the share of its whole health, by the ring\'s reach of its hurt circle; it never takes its last health', () => {
+    const share = (f: F) => n(f, 'bombardier.self_blast_share');
+    const radius = kitCardNumber('Bo1', 'Tell', 'radius_L');
+    for (const [off, caught] of [[-NEAR, true], [NEAR, false]] as const) {
+      const f = fixture();
+      // The rider rides past it: the first keg lands by the Bombardier.
+      rideTo(f, at(f.body.pos, bearing(f.body.pos, middle(f)), radius + f.body.hurtRadius + off));
+      untilPhase(f, 'tell', 'lob');
+      const first = ringsOf(f, 'lob')[0]!;
+      park(f);
+      until(f, () => f.state.clock.tick >= first.hazard.liveAt - 1, 'the tick before the burst');
+      expect(f.body.hp).toBe(HEALTH);
+      tick(f);
+      expect(first.fuse.self).toBe(caught);
+      expect(own(f).blasted).toBe(caught ? 1 : 0);
+      expect(f.body.hp).toBeCloseTo(caught ? HEALTH * (1 - share(f)) : HEALTH, 9);
+    }
+    // The share is of its whole health, whatever it has left.
+    const g = fixture();
+    g.body.hp = HEALTH / 2;
+    rideTo(g, at(g.body.pos, bearing(g.body.pos, middle(g)), radius));
+    untilPhase(g, 'tell', 'lob');
+    park(g);
+    toBurst(g, ringsOf(g, 'lob')[0]!.hazard);
+    expect(g.body.hp).toBeCloseTo(HEALTH / 2 - HEALTH * share(g), 9);
+    // Where the share is all it has left, the blast takes none: its death is the rider's.
+    const h = fixture();
+    h.body.hp = HEALTH * share(h);
+    rideTo(h, at(h.body.pos, bearing(h.body.pos, middle(h)), radius));
+    untilPhase(h, 'tell', 'lob');
+    park(h);
+    toBurst(h, ringsOf(h, 'lob')[0]!.hazard);
+    expect(own(h).blasted).toBe(1);
+    expect(h.body.hp).toBe(HEALTH * share(h));
+    expect(h.body.gone).toBe(false);
+  });
+
+  it('blasted: stunned, open, for the seconds the signature gives; rings not yet burst are cleared and the ring that struck finishes; the stun stands in the place of what is left of the attack and of the rest after it', () => {
+    const told: string[] = [];
+    const seams: BombardierSeams = {
+      blasted: (_s, _c, _f, _b, blast) => {
+        told.push(`${blast.attack} ${blast.nth}`);
+        return { openS: T.open };
+      },
+    };
+    const f = fixture(false, seams);
+    rideTo(f, at(f.body.pos, bearing(f.body.pos, middle(f)), kitCardNumber('Bo1', 'Tell', 'radius_L')));
+    untilPhase(f, 'tell', 'lob');
+    const first = ringsOf(f, 'lob')[0]!.hazard;
+    park(f);
+    until(f, () => f.state.clock.tick >= first.liveAt - 1, 'the tick before the burst');
+    const later = ringsOf(f, 'lob').slice(1).map((r) => r.hazard);
+    expect(later.length).toBeGreaterThan(0);
+    tick(f);
+    expect(told).toEqual(['lob 0']);
+    expect(own(f).blasted).toBe(1);
+    expect(own(f)).toMatchObject({ phase: 'beat', attack: '' });
+    expect(own(f).inter).toMatchObject({ part: 'stand', next: 'blasted', instead: true });
+    expect(f.fight.open).toBe(true);
+    expect(f.fight.openUntil).toBe(f.state.clock.tick + f.ctx.ticks(T.open));
+    // "its marks not yet live are cleared; marks already striking finish" (l.160).
+    for (const h of later) expect(h.phase).toBe('spent');
+    expect(first.phase).toBe('live');
+    const stood = { ...f.body.pos };
+    ticks(f, first.endAt - f.state.clock.tick);
+    expect(first.phase).toBe('spent');
+    expect(own(f).blasts).toEqual([]);
+    // No keg more of the Keg Lob broken off is thrown.
+    until(f, () => own(f).phase !== 'beat', 'the stun\'s end');
+    expect(standing(f).filter((h) => h.attack === kitCard('Bo1').name)).toHaveLength(0);
+    expect(f.body.pos).toEqual(stood);
+    // The loop's next attack follows the stun, with no rest between.
+    expect(f.fight.open).toBe(false);
+    expect(own(f)).toMatchObject({ phase: 'tell', attack: 'roll', step: 1 });
+    expect(told).toEqual(['lob 0']);
+  });
+
+  it.todo('with no signature it is stunned, open, for the kit\'s seconds (l.362 "stunned for 1.5 s, open"): waits for the data\'s name bombardier.self_blast_stun_s (DV17)');
+});
+
+describe('how it moves (l.362)', () => {
+  it('stands through its rests while the data names none of its lengths, and inside the ring wall always', () => {
+    const f = fixture();
+    if (f.kit.keepFromL !== null || f.kit.keepToL !== null || f.kit.fleeL !== null) return;
+    const stood = { ...f.body.pos };
+    until(f, () => {
+      // The rider rides at it, nearer each rest.
+      if (own(f).phase === 'rest') rideTo(f, at(f.body.pos, bearing(f.body.pos, middle(f)), 1));
+      else park(f);
+      expect(f.body.pos).toEqual(stood);
+      return own(f).loop >= 1;
+    }, 'a loop');
+  });
+
+  it.todo('keeps 3 to 4 L from the rider at Walk in its rests: waits for the data\'s names bombardier.keep_from_L and bombardier.keep_to_L (DV17)');
+  it.todo('waddles away at Run when the rider comes within 2 L: waits for the data\'s name bombardier.flee_within_L (DV17)');
+});
+
+describe('a Freeze and a Rise again', () => {
+  it('a Freeze holds its recovery, its rest and its opening, each longer by the hold, and holds no wind-up, no tell and no strike (LR67)', () => {
+    const f = fixture();
+    const hold = 9;
+    // A wind-up and a tell are not held.
+    tick(f);
+    expect(own(f).phase).toBe('windup');
+    const began = f.state.clock.tick;
+    f.body.stunUntil = f.state.clock.tick + 5;
+    untilPhase(f, 'tell', 'lob');
+    expect(f.state.clock.tick).toBe(began + f.ctx.ticks(lobWindupS()));
+    const live = ringsOf(f, 'lob')[0]!.hazard.liveAt;
+    f.body.stunUntil = f.state.clock.tick + 5;
+    untilPhase(f, 'strike', 'lob');
+    expect(f.state.clock.tick).toBe(live);
+    untilPhase(f, 'recovery', 'lob');
+    // The ticks after this one and before the freeze's end are held.
+    f.body.stunUntil = f.state.clock.tick + 1 + hold;
+    let log = phaseLog(f, () => own(f).phase !== 'recovery');
+    expect(log[0]!.ticks).toBe(f.ctx.ticks(kitCardDurationS('Bo1', 'Recovery')) + hold);
+    // Its rest is held.
+    expect(own(f).phase).toBe('rest');
+    f.body.stunUntil = f.state.clock.tick + 1 + hold;
+    const until_ = own(f).until;
+    ticks(f, hold);
+    expect(own(f).until).toBe(until_ + hold);
+    // Its opening is longer by the hold.
+    lastTickOf(f, 'strike', 'ring');
+    tick(f);
+    expect(own(f).phase).toBe('opening');
+    f.body.stunUntil = f.state.clock.tick + 1 + hold;
+    log = phaseLog(f, () => own(f).phase !== 'opening');
+    expect(log[0]!.ticks).toBe(f.ctx.ticks(n(f, 'boss_opening_s')) + hold);
+    expect(f.fight.open).toBe(false);
+  });
+
+  it('at a Rise again its rings are spent, an opening closes, it rests the seconds given and starts the loop again from the first attack, its helpers called, with plain tells (LR34)', () => {
+    const f = fixture();
+    const cap = bossHelperCap('Bombardier');
+    park(f);
+    untilPhase(f, 'tell', 'lob');
+    ticks(f, f.ctx.ticks(lobGapS()));
+    expect(standing(f).length).toBeGreaterThan(1);
+    const seconds = n(f, 'revive_boss_rest_s');
+    f.role.rest(f.state, f.ctx, f.fight, f.body, seconds);
+    expect(standing(f)).toHaveLength(0);
+    expect(own(f)).toMatchObject({ phase: 'rest', attack: '', blasts: [], rose: true });
+    helpersOf(f)[0]!.gone = true;
+    const log = phaseLog(f, () => own(f).phase !== 'rest');
+    expect(log[0]!.ticks).toBe(f.ctx.ticks(seconds));
+    // No keg of the Keg Lob that was broken off was thrown in the rest.
+    expect(standing(f)).toHaveLength(0);
+    expect(own(f)).toMatchObject({ phase: 'windup', attack: 'lob', step: 0 });
+    expect(f.calls.helpers).toHaveLength(cap + 1);
+    // Plain tells: the first loop's extra is gone.
+    untilPhase(f, 'tell', 'lob');
+    expect(own(f).until - own(f).from).toBe(f.ctx.ticks(n(f, 'bombardier.lob.tell_s')));
+    expect(ringsOf(f, 'lob')).toHaveLength(1);
+
+    const g = fixture();
+    lastTickOf(g, 'strike', 'ring');
+    tick(g);
+    expect(g.fight.open).toBe(true);
+    g.role.rest(g.state, g.ctx, g.fight, g.body, seconds);
+    expect(g.fight.open).toBe(false);
+    expect(own(g).phase).toBe('rest');
+  });
+
+  it('its bag is plain data: it survives a save as it stands, in every phase of a loop', () => {
+    const f = fixture(true);
+    let last = '';
+    until(f, () => {
+      const o = own(f);
+      const now = `${o.step}/${o.attack}/${o.phase}/${o.blasts.length}`;
+      if (now !== last) expect(JSON.parse(JSON.stringify(f.fight.own))).toEqual(f.fight.own);
+      last = now;
+      park(f);
+      return o.loop >= 1;
+    }, 'a loop');
+  });
+});
+
+describe('the seams of a land\'s signature (BombardierSeams)', () => {
+  it('before: asked when an attack of the loop would begin; with a place it walks there, stands open for the seconds, and the attack begins with its full tell; with `skip` the attack is left out', () => {
+    const asked: string[] = [];
+    let mode: 'stand' | 'skip' = 'stand';
+    let answered = 0;
+    const seams: BombardierSeams = {};
+    const f = fixture(false, seams);
+    const place = () => at(middle(f), 2, f.fight.ring!.r / 2);
+    seams.before = (_s, _c, _f, _b, attack) => {
+      asked.push(attack);
+      if (attack !== 'roll' || answered > 0) return null;
+      answered += 1;
+      return mode === 'stand' ? { at: place(), openS: T.open } : { skip: true };
+    };
+    until(f, () => {
+      park(f);
+      return own(f).phase === 'beat';
+    }, 'the stand before the Fuse Roll');
+    expect(asked).toEqual(['lob', 'roll']);
+    expect(own(f).inter).toMatchObject({ part: 'come', next: 'roll', instead: false });
+    expect(standing(f)).toHaveLength(0);
+    // It comes there at Walk.
+    const from = { ...f.body.pos };
+    tick(f);
+    expect(far(from, f.body.pos)).toBeCloseTo(Math.min(walk(f) / f.data.stepHz, far(from, place())), 9);
+    until(f, () => own(f).inter?.part === 'stand', 'the stand');
+    expect(f.body.pos).toEqual(place());
+    expect(f.fight.open).toBe(true);
+    ticks(f, f.ctx.ticks(T.open));
+    expect(f.fight.open).toBe(false);
+    expect(own(f)).toMatchObject({ phase: 'tell', attack: 'roll', step: 1 });
+    expect(own(f).until - own(f).from).toBe(f.ctx.ticks(n(f, 'bombardier.roll.tell_s') + extra(f)));
+    // Asked again after the stand it answered, and that once.
+    expect(asked).toEqual(['lob', 'roll', 'roll']);
+
+    mode = 'skip';
+    answered = 0;
+    asked.length = 0;
+    const g = fixture(false, seams);
+    const log = phaseLog(g, () => {
+      park(g);
+      return own(g).loop >= 1;
+    });
+    // The Fuse Roll is left out: what follows it follows, the rest.
+    expect(log.filter((l) => l.phase === 'tell').map((l) => l.attack)).toEqual(['lob', 'ring']);
+    expect(log.filter((l) => l.phase === 'rest')).toHaveLength(2);
+    // The last is the next loop's first.
+    expect(asked).toEqual(['lob', 'roll', 'ring', 'lob']);
+  });
+
+  it('rings and locked: the answer\'s rings stand in the place of the kit\'s and are checked with its other marks; a neutral mark is no hazard; each ring bursts its delay after the tell\'s end; `locked` is told what locked', () => {
+    const seams: BombardierSeams = {};
+    const f = fixture(false, seams);
+    const seen: { attack: string; nth: number; rings: Keg[] }[] = [];
+    const told: { attack: string; nth: number; rings: Keg[] }[] = [];
+    const pool: Shape = { kind: 'circle', x: middle(f).x, y: middle(f).y + 3, r: 1 / 2 };
+    const sign_: Shape = { kind: 'circle', x: middle(f).x + 1, y: middle(f).y, r: 1 / 4 };
+    seams.rings = (_s, _c, _f, _b, attack, nth, rings) => {
+      seen.push({ attack, nth, rings: structuredClone(rings) });
+      if (attack !== 'ring') return null;
+      // The first two rings only, each half as wide, the second later than the first.
+      return { rings: rings.slice(0, 2).map((r) => ({ ...r, r: r.r / 2 })), also: [{ shape: pool, class: 'Graze' }, { shape: sign_, class: null }], delayS: [0, T.delay] };
+    };
+    seams.locked = (_s, _c, _f, _b, attack, nth, rings) => {
+      told.push({ attack, nth, rings: structuredClone(rings) });
+    };
+    // Each ring of a Keg Lob is asked with its number; the end ring of a Fuse Roll alone.
+    before(f, 2);
+    const count = lobCount();
+    expect(seen.map((s) => `${s.attack} ${s.nth} ${s.rings.length}`)).toEqual([...Array.from({ length: count }, (_, k) => `lob ${k} 1`), 'roll 0 1']);
+    expect(told).toEqual(seen);
+    seen.length = 0;
+    told.length = 0;
+    const asked = f.calls.wayOut.length;
+    tick(f);
+    expect(own(f)).toMatchObject({ phase: 'tell', attack: 'ring' });
+    expect(seen).toHaveLength(1);
+    expect(seen[0]).toMatchObject({ attack: 'ring', nth: 0 });
+    expect(seen[0]!.rings).toHaveLength(ringCount());
+    const rings = ringsOf(f, 'ring');
+    expect(rings).toHaveLength(2);
+    rings.forEach(({ shape }, k) => {
+      const kit = seen[0]!.rings[k]!;
+      expect(shape).toEqual({ kind: 'circle', x: kit.x, y: kit.y, r: kit.r / 2 });
+    });
+    // The check ran on the answer's rings and its mark of a class, not on the neutral one.
+    expect(f.calls.wayOut).toHaveLength(asked + 1);
+    expect(f.calls.wayOut[asked]!.marks).toEqual([rings[0]!.shape, rings[1]!.shape, pool]);
+    // The mark of a class is a hazard that tells and strikes with the rings; the neutral one is kept for the picture.
+    const tell = f.ctx.ticks(n(f, 'bombardier.ring.tell_s') + extra(f));
+    const strike = strikeTicks(f, kitCardDurationS('Bo3', 'Strike'));
+    expect(own(f).also).toHaveLength(1);
+    const also = hazardById(f, own(f).also[0]!.id);
+    expect(also).toMatchObject({ class: 'Graze', phase: 'tell', once: false, shape: pool, raw: rawOfClass(f, 'Graze'), attack: kitCard('Bo3').name });
+    expect(also.liveAt - f.state.clock.tick).toBe(tell);
+    expect(also.endAt - also.liveAt).toBe(strike);
+    expect(own(f).neutral).toEqual([sign_]);
+    expect(standing(f)).toHaveLength(3);
+    // The delays.
+    expect(rings[0]!.hazard.liveAt - f.state.clock.tick).toBe(tell);
+    expect(rings[1]!.hazard.liveAt - f.state.clock.tick).toBe(tell + f.ctx.ticks(T.delay));
+    expect(told).toEqual([{ attack: 'ring', nth: 0, rings: rings.map((r) => ({ x: r.shape.x, y: r.shape.y, r: r.shape.r })) }]);
+    // The strike lasts until the last ring has burst; the neutral mark goes when the attack is over.
+    untilPhase(f, 'strike', 'ring');
+    expect(own(f).until - own(f).from).toBe(f.ctx.ticks(T.delay) + strike);
+    expect(also.phase).toBe('live');
+    until(f, () => own(f).phase !== 'strike', 'the strike\'s end');
+    expect(own(f).phase).toBe('opening');
+    expect(also.phase).toBe('spent');
+    expect(own(f).neutral).toEqual([]);
+    expect(standing(f)).toHaveLength(0);
+    // A ring whose check fails is not told.
+    f.answer = () => (own(f).attack === 'lob' && own(f).lob.thrown >= 1 ? false : undefined);
+    seen.length = 0;
+    told.length = 0;
+    untilPhase(f, 'recovery', 'lob');
+    expect(seen.map((s) => `${s.attack} ${s.nth}`)).toEqual(['lob 0', 'lob 1']);
+    expect(told.map((s) => `${s.attack} ${s.nth}`)).toEqual(['lob 0']);
+  });
+
+  it('burst: told when each ring\'s strike is over, with whether it hit; ground it answers is laid beside the loop, a tell and then live', () => {
+    const seams: BombardierSeams = {};
+    const f = fixture(false, seams);
+    const bursts: Burst[] = [];
+    seams.burst = (_s, _c, _f, _b, blast) => {
+      bursts.push(structuredClone(blast));
+      if (blast.attack !== 'lob' || blast.nth !== 0) return null;
+      const ground: Ground = { name: 'a pool', class: 'Graze', tellS: T.tell, lifeS: T.life, once: false, marks: [{ kind: 'circle', x: blast.x, y: blast.y, r: 1 / 2 }] };
+      return ground;
+    };
+    park(f);
+    untilPhase(f, 'strike', 'lob');
+    expect(bursts).toEqual([]);
+    const rings = ringsOf(f, 'lob');
+    // The second keg lands on the knight: the rider's hand spends it.
+    toBurst(f, rings[1]!.hazard);
+    rings[1]!.hazard.phase = 'spent';
+    untilPhase(f, 'recovery', 'lob');
+    expect(bursts.map((b) => `${b.attack} ${b.nth}`)).toEqual(rings.map((_, k) => `lob ${k}`));
+    expect(bursts.map((b) => b.hit)).toEqual(rings.map((_, k) => k === 1));
+    bursts.forEach((b, k) => expect(b).toMatchObject({ x: rings[k]!.shape.x, y: rings[k]!.shape.y, r: rings[k]!.shape.r, self: false, fell: [] }));
+    // The ground: one mark, its own tell (longer by the first loop's extra) and its life.
+    const pools = f.state.hazards.filter((h) => h.attack === 'a pool');
+    expect(pools).toHaveLength(1);
+    const pool = pools[0]!;
+    expect(pool).toMatchObject({ class: 'Graze', once: false, raw: rawOfClass(f, 'Graze') });
+    expect(pool.liveAt - rings[0]!.hazard.endAt).toBe(f.ctx.ticks(T.tell + extra(f)));
+    expect(pool.endAt - pool.liveAt).toBe(f.ctx.ticks(T.life));
+    until(f, () => {
+      park(f);
+      return f.state.clock.tick >= pool.liveAt;
+    }, 'the pool\'s strike');
+    expect(pool.phase).toBe('live');
+    ticks(f, pool.endAt - pool.liveAt);
+    expect(pool.phase).toBe('spent');
+  });
+
+  it('staggers: rings not yet burst are cleared and a ring that strikes finishes; it stands open for the seconds and what follows the attack follows; with `blast` it takes the share of a blast of its own; it is not asked in an opening or a stand', () => {
+    let armed = false;
+    let asked = 0;
+    const seams: BombardierSeams = {};
+    const f = fixture(false, seams);
+    seams.staggers = () => {
+      asked += 1;
+      if (!armed) return null;
+      armed = false;
+      return { openS: T.open, blast: true };
+    };
+    park(f);
+    // In the Keg Lob, when its first ring strikes and its later rings still tell.
+    untilPhase(f, 'strike', 'lob');
+    const first = ringsOf(f, 'lob')[0]!.hazard;
+    expect(first.phase).toBe('live');
+    const unlit = ringsOf(f, 'lob').slice(1).map((r) => r.hazard);
+    expect(unlit.length).toBeGreaterThan(0);
+    armed = true;
+    tick(f);
+    // "its marks not yet live are cleared; marks already striking finish" (l.160).
+    for (const h of unlit) expect(h.phase).toBe('spent');
+    expect(first.phase).toBe('live');
+    expect(own(f)).toMatchObject({ phase: 'beat', attack: '' });
+    expect(own(f).inter).toMatchObject({ part: 'stand', next: 'lob', instead: true });
+    expect(f.fight.open).toBe(true);
+    expect(f.fight.openUntil).toBe(f.state.clock.tick + f.ctx.ticks(T.open));
+    // The share of a blast of its own.
+    expect(own(f).blasted).toBe(1);
+    expect(f.body.hp).toBeCloseTo(HEALTH * (1 - n(f, 'bombardier.self_blast_share')), 9);
+    // The ring that strikes finishes on its own clock; no later keg is thrown.
+    ticks(f, first.endAt - f.state.clock.tick);
+    expect(first.phase).toBe('spent');
+    expect(own(f).blasts).toEqual([]);
+    expect(standing(f)).toHaveLength(0);
+    // It is not asked while it stands.
+    const inStand = asked;
+    until(f, () => own(f).phase !== 'beat', 'the stand\'s end');
+    expect(asked).toBe(inStand);
+    expect(f.fight.open).toBe(false);
+    // What follows the attack follows the stand: the rest.
+    expect(own(f)).toMatchObject({ phase: 'rest', attack: '', step: 0 });
+    expect(f.state.hazards.filter((h) => h.attack === kitCard('Bo1').name)).toHaveLength(1 + unlit.length);
+    // A keg that waits to roll is cleared with its end ring.
+    untilPhase(f, 'tell', 'roll');
+    const lane = hazardById(f, own(f).roll.id);
+    const end = ringsOf(f, 'roll')[0]!.hazard;
+    armed = true;
+    tick(f);
+    expect(lane.phase).toBe('spent');
+    expect(end.phase).toBe('spent');
+    expect(own(f).roll.id).toBe(-1);
+    expect(own(f).inter).toMatchObject({ part: 'stand', next: 'roll', instead: true });
+    // Not asked in the opening.
+    lastTickOf(f, 'strike', 'ring');
+    tick(f);
+    expect(own(f).phase).toBe('opening');
+    const inOpening = asked;
+    ticks(f, 3);
+    expect(asked).toBe(inOpening);
+  });
+
+  it('recovers: asked when an attack\'s recovery would begin; it stands open for the seconds in the recovery\'s place, and what follows the attack follows', () => {
+    const asked: string[] = [];
+    const seams: BombardierSeams = {};
+    const f = fixture(false, seams);
+    seams.recovers = (_s, _c, _f, _b, attack) => {
+      asked.push(attack);
+      return attack === 'lob' && asked.length === 1 ? { openS: T.open } : null;
+    };
+    park(f);
+    untilPhase(f, 'strike', 'lob');
+    until(f, () => own(f).phase !== 'strike', 'the strike\'s end');
+    expect(asked).toEqual(['lob']);
+    expect(own(f)).toMatchObject({ phase: 'beat', attack: '' });
+    expect(own(f).inter).toMatchObject({ part: 'stand', next: 'lob', instead: true });
+    expect(f.fight.open).toBe(true);
+    ticks(f, f.ctx.ticks(T.open) - 1);
+    expect(f.fight.open).toBe(true);
+    tick(f);
+    expect(f.fight.open).toBe(false);
+    expect(own(f)).toMatchObject({ phase: 'rest', attack: '', step: 0 });
+    // The next attack's recovery is asked for by its own word, and is the card's.
+    untilPhase(f, 'recovery', 'roll');
+    expect(asked).toEqual(['lob', 'roll']);
+    expect(own(f).until - f.state.clock.tick).toBe(f.ctx.ticks(kitCardDurationS('Bo2', 'Recovery')));
+    // The Powder Ring's, whose recovery is none, is asked too.
+    until(f, () => own(f).phase === 'opening', 'the opening');
+    expect(asked).toEqual(['lob', 'roll', 'ring']);
+  });
+
+  it('a beat that calls helpers gets none past its cap: the Bombardier\'s cap is the data\'s', () => {
+    const seams: BombardierSeams = {};
+    const f = fixture(false, seams);
+    let played = false;
+    seams.beat = (_s, _c, _f, body, joint) => {
+      if (played || joint.next !== 'rest') return null;
+      played = true;
+      return {
+        name: 'a call', marks: [], clearOf: null, tellS: T.tell, strikeS: T.life, recoveryS: T.life, openS: 0, instead: true, by: body.id, face: null,
+        helpers: { behaviour: 'Swarmer', count: 2 },
+      };
+    };
+    const cap = bossHelperCap('Bombardier');
+    tick(f);
+    expect(helpersOf(f)).toHaveLength(cap);
+    // Two have died: the beat's call fills the cap and no more.
+    helpersOf(f)[0]!.gone = true;
+    until(f, () => {
+      park(f);
+      return played && own(f).phase !== 'beat';
+    }, 'the beat\'s end');
+    expect(played).toBe(true);
+    expect(f.calls.helpers).toHaveLength(cap + 1);
+    expect(helpersOf(f)).toHaveLength(cap);
+  });
+});
