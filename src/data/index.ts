@@ -21,5 +21,6 @@ export * from './relics';
 export * from './tables';
 export * from './attack-cards';
 export * from './sound-triggers';
+export * from './sound-ends';
 export * from './plan-tables';
 export * from './manifest';

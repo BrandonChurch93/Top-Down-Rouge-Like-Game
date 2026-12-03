@@ -1,0 +1,103 @@
+start 03:56:02 AM MT, Thu Dec 03 2026; git 2.53.0; free / and /dev/shm: 1303384064   91709440 
+gitff8 b1a4b2d68ba91431858d5f98091d2304f4a5b8352541621f3e7fbffb554c875e; gitff9 03c72aae57d05309f78f2cd3c1221d45fdfb620ce4b1fac3caf85873efe55952; gitland10 c86edf07f2249fd5d7f329c5c3e709d26523aec4a05ea3bd6d18f996a433b439
+## case 1: no variable, gitff8 and gitff9 on twin builds
+incoming: 2 commit(s), 14 path(s): A 6, D 2, M 6
+to write: 8 file(s), 0 B held in the store, 8 blob(s) not held (size unknown until fetched)
+to skip (skip-worktree, not written): 4 file(s), 0 B held, 4 not held; skipped working files to remove: 2 (14 B)
+to delete: 2 path(s), 2 working file(s) (10 B); floor 60000000 B, free on / 1303150592 B
+written 8 file(s) 49 B; skipped 4 (skip-worktree); skipped working files removed 2 (14 B); deleted paths 2
+fast-forwarded b562ee0 -> 2eacadd (origin/main); blobs fetched one by one: 8; index differs from HEAD outside root's folders on 0 path(s)
+rc 0
+  HEAD=2eacadd origin=2eacadd status='' marks: H assets-src/a1.png;H assets-src/new.png;H assets-src/old.png;H pipeline/n.txt;H pipeline/p1.txt;H pipeline/p2.txt;H references/approved/p.png;S references/approved/q.png;S research/round7/a.txt;H research/round7/keep.txt;S research/round7/new.txt;S research/round7/stale.txt;
+skip list: research/round7/, references/approved/ (0 from GITFF_SKIP)
+incoming: 2 commit(s), 14 path(s): A 6, D 2, M 6
+to write: 8 file(s), 0 B held in the store, 8 blob(s) not held (size unknown until fetched)
+to skip (skip-worktree, not written): 4 file(s), 0 B held, 4 not held; skipped working files to remove: 2 (14 B)
+to delete: 2 path(s), 2 working file(s) (10 B); floor 60000000 B, free on / 1304641536 B
+written 8 file(s) 49 B; skipped 4 (skip-worktree); skipped working files removed 2 (14 B); deleted paths 2
+fast-forwarded 295b462 -> 6daf29e (origin/main); blobs fetched one by one: 8; index differs from HEAD outside root's folders on 0 path(s)
+rc 0
+  HEAD=6daf29e origin=6daf29e status='' marks: H assets-src/a1.png;H assets-src/new.png;H assets-src/old.png;H pipeline/n.txt;H pipeline/p1.txt;H pipeline/p2.txt;H references/approved/p.png;S references/approved/q.png;S research/round7/a.txt;H research/round7/keep.txt;S research/round7/new.txt;S research/round7/stale.txt;
+RESULT 1: exit gitff8 rc 0 gitff9 rc 0; index (ls-files -s -v) equal yes; working files equal yes; HEAD tree = origin tree: 8 yes 9 yes; trees equal yes; output differs only by the skip list line and the free bytes yes
+## case 2: GITFF_SKIP=assets-src/:pipeline/
+/dev/shm/pab107c/c2/clone/assets-src: a1.png old.png  /dev/shm/pab107c/c2/clone/pipeline: p1.txt p2.txt 
+skip list: research/round7/, references/approved/, assets-src/, pipeline/ (2 from GITFF_SKIP)
+incoming: 2 commit(s), 14 path(s): A 6, D 2, M 6
+to write: 4 file(s), 0 B held in the store, 4 blob(s) not held (size unknown until fetched)
+to skip (skip-worktree, not written): 8 file(s), 0 B held, 8 not held; skipped working files to remove: 4 (26 B)
+to delete: 2 path(s), 2 working file(s) (10 B); floor 60000000 B, free on / 1309650944 B
+written 4 file(s) 25 B; skipped 8 (skip-worktree); skipped working files removed 4 (26 B); deleted paths 2
+fast-forwarded 75b1d50 -> bafa2c0 (origin/main); blobs fetched one by one: 4; index differs from HEAD outside root's folders on 0 path(s)
+  HEAD=bafa2c0 origin=bafa2c0 status='' marks: S assets-src/a1.png;S assets-src/new.png;H assets-src/old.png;S pipeline/n.txt;S pipeline/p1.txt;H pipeline/p2.txt;H references/approved/p.png;S references/approved/q.png;S research/round7/a.txt;H research/round7/keep.txt;S research/round7/new.txt;S research/round7/stale.txt;
+RESULT 2: exit 0; old a1 blob 3f3ebe1 was the working file;  assets-src/a1.png: file gone, new blob absent, index=new yes, mark S; assets-src/new.png: file gone, new blob absent, index=new yes, mark S; pipeline/p1.txt: file gone, new blob absent, index=new yes, mark S; pipeline/n.txt: file gone, new blob absent, index=new yes, mark S; written: plain/x.txt =origin; plain/z.txt =origin; top.md =origin; top2.md =origin; research/round7/keep.txt =origin; assets-src/old.png =origin; pipeline/p2.txt =origin; plain/y.txt gone; HEAD=origin yes; status lines 0
+## case 3: a changed path under a skip prefix with an edited working file
+skip list: research/round7/, references/approved/, assets-src/, pipeline/ (2 from GITFF_SKIP)
+STOP: 1 working files differ from HEAD and would be overwritten, e.g. ['assets-src/a1.png']
+  HEAD=9d88276 origin=0200e96 status=' M assets-src/a1.png;' marks: H assets-src/a1.png;H assets-src/old.png;H pipeline/p1.txt;H pipeline/p2.txt;H references/approved/p.png;H research/round7/a.txt;H research/round7/b.txt;H research/round7/keep.txt;H research/round7/stale.txt;
+RESULT 3: exit 1; working files same yes; index same yes; HEAD same yes; the edit kept 1
+## case 4: refused prefixes (incoming waiting, so a run that went on would write)
+RESULT 4 '': exit 2; STOP: GITFF_SKIP prefix '' empty; nothing read or written; working same yes; index same yes; HEAD same yes; object files same yes
+RESULT 4 'assets-src': exit 2; STOP: GITFF_SKIP prefix 'assets-src' does not end with "/"; nothing read or written; working same yes; index same yes; HEAD same yes; object files same yes
+RESULT 4 '/assets-src/': exit 2; STOP: GITFF_SKIP prefix '/assets-src/' starts with "/"; nothing read or written; working same yes; index same yes; HEAD same yes; object files same yes
+RESULT 4 'assets-src/../pipeline/': exit 2; STOP: GITFF_SKIP prefix 'assets-src/../pipeline/' holds ".."; nothing read or written; working same yes; index same yes; HEAD same yes; object files same yes
+RESULT 4 'assets-src//': exit 2; STOP: GITFF_SKIP prefix 'assets-src//' holds "//"; nothing read or written; working same yes; index same yes; HEAD same yes; object files same yes
+RESULT 4 'assets-src/::pipeline/': exit 2; STOP: GITFF_SKIP prefix '' empty; nothing read or written; working same yes; index same yes; HEAD same yes; object files same yes
+RESULT 4 'references/drafts/round-6/': exit 2; STOP: GITFF_SKIP prefix 'references/drafts/round-6/' is one of root's four folders; nothing read or written; working same yes; index same yes; HEAD same yes; object files same yes
+RESULT 4 'references/kit/parts/': exit 2; STOP: GITFF_SKIP prefix 'references/kit/parts/' is one of root's four folders; nothing read or written; working same yes; index same yes; HEAD same yes; object files same yes
+RESULT 4 'references/drafts/round-7/kit/records/': exit 2; STOP: GITFF_SKIP prefix 'references/drafts/round-7/kit/records/' lies under one of root's four folders; nothing read or written; working same yes; index same yes; HEAD same yes; object files same yes
+RESULT 4 'research/round6/run-tools/x/': exit 2; STOP: GITFF_SKIP prefix 'research/round6/run-tools/x/' lies under one of root's four folders; nothing read or written; working same yes; index same yes; HEAD same yes; object files same yes
+RESULT 4 'references/': exit 2; STOP: GITFF_SKIP prefix 'references/' holds one of root's four folders; nothing read or written; working same yes; index same yes; HEAD same yes; object files same yes
+RESULT 4 'references/drafts/': exit 2; STOP: GITFF_SKIP prefix 'references/drafts/' holds one of root's four folders; nothing read or written; working same yes; index same yes; HEAD same yes; object files same yes
+RESULT 4 'research/': exit 2; STOP: GITFF_SKIP prefix 'research/' holds one of root's four folders; nothing read or written; working same yes; index same yes; HEAD same yes; object files same yes
+RESULT 4 taken 'references/working/' (--dry): exit 0; skip list: research/round7/, references/approved/, references/working/ (1 from GITFF_SKIP)
+  HEAD=8ba7d73 origin=ae1d365 status='' marks: H assets-src/a1.png;H assets-src/old.png;H pipeline/p1.txt;H pipeline/p2.txt;H references/approved/p.png;H research/round7/a.txt;H research/round7/b.txt;H research/round7/keep.txt;H research/round7/stale.txt;
+## case 5: a second fast-forward after case 2: origin changes one skipped path and deletes another
+skip list: research/round7/, references/approved/, assets-src/, pipeline/ (2 from GITFF_SKIP)
+incoming: 1 commit(s), 1 path(s): D 1
+to write: 0 file(s), 0 B held in the store, 0 blob(s) not held (size unknown until fetched)
+to skip (skip-worktree, not written): 0 file(s), 0 B held, 0 not held; skipped working files to remove: 0 (0 B)
+to delete: 1 path(s), 0 working file(s) (0 B); floor 60000000 B, free on / 1308815360 B
+written 0 file(s) 0 B; skipped 0 (skip-worktree); skipped working files removed 0 (0 B); deleted paths 1
+fast-forwarded bafa2c0 -> 45fd431 (origin/main); blobs fetched one by one: 0; index differs from HEAD outside root's folders on 0 path(s)
+  HEAD=45fd431 origin=45fd431 status='' marks: S assets-src/a1.png;S assets-src/new.png;H assets-src/old.png;S pipeline/n.txt;H pipeline/p2.txt;H references/approved/p.png;S references/approved/q.png;S research/round7/a.txt;H research/round7/keep.txt;S research/round7/new.txt;S research/round7/stale.txt;
+RESULT 5: exit 0; a1 index=new yes mark S blob absent; p1 in index 0; working files same yes; blobs in store 8 -> 8; HEAD=origin yes; status lines 0
+## case 6: gitland10 with GITFF=gitff9 and GITFF_SKIP; origin moves during the push
+skip list: research/round7/, references/approved/, assets-src/, pipeline/ (2 from GITFF_SKIP)
+incoming: 2 commit(s), 14 path(s): A 6, D 2, M 6
+to write: 4 file(s), 0 B held in the store, 4 blob(s) not held (size unknown until fetched)
+to skip (skip-worktree, not written): 8 file(s), 0 B held, 8 not held; skipped working files to remove: 4 (26 B)
+to delete: 2 path(s), 2 working file(s) (10 B); floor 60000000 B, free on / 1308495872 B
+written 4 file(s) 25 B; skipped 8 (skip-worktree); skipped working files removed 4 (26 B); deleted paths 2
+fast-forwarded dad39ca -> e6f547e (origin/main); blobs fetched one by one: 4; index differs from HEAD outside root's folders on 0 path(s)
+NOTE: origin moved. Run mkspec6.py and assign6.py if references/ROUND6-ENTRIES.json changed.
+committed 4589f63 Brandon Church <200545962+BrandonChurch93@users.noreply.github.com> Land: test
+changes:       1 A 
+landcheck1: base e6f547e1f41d commit 4589f6392e7d allow references/drafts/round-7/kit/records/: 1 path(s); by status: A 1
+landcheck1: by folder (first five parts):
+  A references/drafts/round-7/kit/records 1
+landcheck1: PASS
+To file:///dev/shm/pab107c/c6/origin.git
+ ! [remote rejected] HEAD -> main (incorrect old value provided)
+error: failed to push some refs to 'file:///dev/shm/pab107c/c6/origin.git'
+push refused: fetch, merge if main moved, and measure again
+skip list: research/round7/, references/approved/, assets-src/, pipeline/ (2 from GITFF_SKIP)
+incoming: 2 commit(s), 2 path(s): A 2
+to write: 1 file(s), 0 B held in the store, 1 blob(s) not held (size unknown until fetched)
+to skip (skip-worktree, not written): 1 file(s), 0 B held, 1 not held; skipped working files to remove: 0 (0 B)
+to delete: 0 path(s), 0 working file(s) (0 B); floor 60000000 B, free on / 1308315648 B
+written 1 file(s) 6 B; skipped 1 (skip-worktree); skipped working files removed 0 (0 B); deleted paths 0
+fast-forwarded 4589f63 -> e9605c4 (the merge); blobs fetched one by one: 1; index differs from HEAD outside root's folders on 0 path(s)
+merged e9605c4: parents 4589f63 (root) and 768d9b4 (origin); merges 1
+landcheck1: base 768d9b4111d6 commit e9605c43d868 allow references/drafts/round-7/kit/records/: 1 path(s); by status: A 1
+landcheck1: by folder (first five parts):
+  A references/drafts/round-7/kit/records 1
+landcheck1: PASS
+pushed: e9605c4; behind 0 ahead 0; free 85475328 B
+https://github.com/BrandonChurch93/Top-Down-Rouge-Like-Game/commit/e9605c4
+  HEAD=e9605c4 origin=e9605c4 status='' marks: S assets-src/a1.png;S assets-src/h1.png;S assets-src/new.png;H assets-src/old.png;S pipeline/n.txt;S pipeline/p1.txt;H pipeline/p2.txt;H references/approved/p.png;S references/approved/q.png;S research/round7/a.txt;H research/round7/keep.txt;S research/round7/new.txt;S research/round7/stale.txt;
+RESULT 6: gitland10 exit 0; skip list lines 2; merges 1; landcheck PASS 2; origin=HEAD yes; parents of HEAD 2; mine1 on origin yes; assets-src/h1.png file gone mark S blob absent; plain/h1.txt written h1 v1; assets-src/new.png file gone; status lines 0
+## case 7: the floor (FLOOR_B above the free bytes), gitff8, gitff9 without and with the variable, on triplet builds
+RESULT 7 8: exit 1; STOP (working tree partly written: 0 file(s), 0 B; index and HEAD untouched; a rerun finishes): free on / 1307947008 B less 6 B is under the floor 999; HEAD same yes; index same yes; working: 89dcebe969d8
+RESULT 7 9: exit 1; STOP (working tree partly written: 0 file(s), 0 B; index and HEAD untouched; a rerun finishes): free on / 1307688960 B less 6 B is under the floor 999; HEAD same yes; index same yes; working: 89dcebe969d8
+RESULT 7 9v: exit 1; STOP (working tree partly written: 0 file(s), 0 B; index and HEAD untouched; a rerun finishes): free on / 1307426816 B less 5 B is under the floor 999; HEAD same yes; index same yes; working: bd2a6a9181a1
+end 03:56:46 AM MT; free / and /dev/shm: 1307418624   82591744 

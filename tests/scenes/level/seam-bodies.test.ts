@@ -10,6 +10,7 @@ import { ticksOf } from '../../../src/sim/contract/index';
 import type { Enemy, SimEvent, State } from '../../../src/sim/contract/index';
 import { deadBodyListedS, facingDeadShare, facingHoldS } from '../../../src/scenes/level/bodies';
 import { demoScene } from '../../../src/scenes/level/dev/demo-state';
+import { bodyLook } from '../../../src/scenes/level/kinds';
 import type { DrawItem } from '../../../src/scenes/level/kinds';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { layItem } from '../../../src/scenes/level/table';
@@ -150,7 +151,7 @@ describe('the moment of a body on the scene\'s item', () => {
     for (const item of asked) expect([item.deadAt !== undefined, item.speed]).toEqual([true, 0]);
   });
 
-  it('lists a burst a painter answers for at every death, beside a painted body too: one a kill, the form its look', () => {
+  it('lists a burst a painter answers for at every death, beside a painted body too: one a kill, the body its look and its form the form (R16), the blow\'s way its angle (R15)', () => {
     const asked: DrawItem[] = [];
     paintBodies(() => {});
     register('burst', ANY, ANY, (item) => { asked.push({ ...(item as DrawItem) }); });
@@ -162,11 +163,13 @@ describe('the moment of a body on the scene\'s item', () => {
     const seen = new Map<string, string>();
     for (let n = 0; n < STEPS; n++) {
       const events = run.step();
-      for (const e of events) if (e.type === 'enemyKilled') kills.set(`${e.pos.x} ${e.pos.y}`, e.form);
+      // The blow's way: from the rider, where he stands at the kill's tick, to the place of the death.
+      for (const e of events) if (e.type === 'enemyKilled') kills.set(`${e.pos.x} ${e.pos.y}`, `${bodyLook(e.body).id} ${e.form} ${Math.atan2(e.pos.y - state.rider.pos.y, e.pos.x - state.rider.pos.x)}`);
       model.tick(state, events);
       const list = copy(model.list(state, 0.5));
       for (const item of list.filter((it) => it.kind === 'burst')) {
-        seen.set(`${item.x} ${item.y}`, item.look);
+        // The same at every tick of its life: the burst keeps what it was born with.
+        seen.set(`${item.x} ${item.y}`, `${item.look} ${item.form} ${item.angle}`);
         // The painter's parts and nothing of the scene's: no stand-in ring.
         const rec = recorder();
         expect(layItem(item, rec.sink)).toBe(true);
@@ -178,6 +181,8 @@ describe('the moment of a body on the scene\'s item', () => {
     expect(kills.size).toBeGreaterThan(1);
     expect([...seen]).toEqual([...kills]);
     expect(asked.length).toBeGreaterThan(0);
+    // The painter got the same words on the contract's item.
+    for (const item of asked) expect([...kills.values()]).toContain(`${item.look} ${item.form} ${item.angle}`);
   });
 
   it('turns a body by a dead zone and a hold, counted in ticks', () => {

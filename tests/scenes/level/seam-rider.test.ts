@@ -109,6 +109,28 @@ describe('the rider\'s moments on his item', () => {
     expect([it.since, it.hitAt, it.angle]).toEqual([undefined, undefined, 0]);
   });
 
+  it('carries no `since` under Reduce motion, so a painter\'s flip is at once (R18), and carries it again without', () => {
+    const { model, state } = begin();
+    const r = state.rider;
+    step(model, state);
+    r.facing = r.facing === 1 ? -1 : 1;
+    const turned = state.clock.tick + 1;
+    expect(step(model, state).since).toBe(turned);
+    model.setReduceMotion(true);
+    let it = step(model, state);
+    expect(it.since).toBeUndefined();
+    // The side he faces is still said, and a turn under the setting is still a turn of the rules.
+    expect(it.facing).toBe(r.facing);
+    r.facing = r.facing === 1 ? -1 : 1;
+    it = step(model, state);
+    const again = state.clock.tick;
+    expect([it.since, it.facing]).toEqual([undefined, r.facing]);
+    // The setting off: the tick of his last turn, the one made under it.
+    model.setReduceMotion(false);
+    expect(step(model, state).since).toBe(again);
+    expect(again).toBeGreaterThan(turned);
+  });
+
   it('carries none of the four on any other item but a body\'s', () => {
     const { model, state } = begin();
     step(model, state, [hit(state, state.enemies[0]!.id)]);

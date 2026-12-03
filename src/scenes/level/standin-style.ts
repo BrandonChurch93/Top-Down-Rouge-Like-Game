@@ -103,6 +103,13 @@ export const LIFE_S = {
   number: 0.75,
 } as const;
 
+/**
+ * How long a solid prop that a lord's ring cleared takes to leave the picture, in ticks of the rules.
+ * PICK (kit/addenda/009-a-lords-ring.md, rule 3: "a short show made by code: the Builder's pick, logged", gives
+ * no length; the lead's mail of Dec 3, 2026, 3:06 AM MT: "sinks to its foot and fades over 30 ticks").
+ */
+export const CLEARED_SHOW_TICKS = 30;
+
 /** The most marks of the scene's own kept at once; the oldest gives way. */
 export const EFFECT_CAP = 768;
 
@@ -154,6 +161,9 @@ export const RATIO = {
   leavingPoint: 0.7,
   hpWide: 2.4,
   hpTall: 0.28,
+  /** The dark back of the health mark: how much taller than its fill, and how much wider. */
+  hpBackTall: 1.5,
+  hpBackWide: 1.06,
   hpLift: 2.2,
   gemByTier: [0.45, 0.62, 0.85],
   coin: 0.4,

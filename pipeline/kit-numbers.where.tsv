@@ -1,0 +1,16 @@
+card	key	read
+S1	Recovery.inside_L	Recovery~standing
+S1	Strike.leading_L	Strike~the lane's leading
+S2	Strike.across_L	Strike~solid obstacle
+S3	Strike.count	Strike/Up to (\w+) Fliers/
+W1	Tell.count	Tell/at (\w+) points of the ring/
+W1	Tell.clear_L	Tell~at least
+W1	Strike.count	Strike/up to (\w+) guards/
+W3	Tell.cone_deg	Tell/Cone \(to be drawn\) of ([\d.]+) degrees/
+W3	Recovery.back_L	Recovery~steps back
+W4	Tell.gap_L	Tell~has one gap
+W4	Tell.step_L	Tell~in steps of
+R1	Tell.count	Tell/^(\w+) Landing rings/
+R2	Tell.count	Tell/^(\w+) Bolt lines/
+R2	Tell.fan_deg	Tell/in a fan of ([\d.]+) degrees/
+R4	Tell.cone_deg	Tell/^Cone of ([\d.]+) degrees/
