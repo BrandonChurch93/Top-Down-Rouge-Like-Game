@@ -40,6 +40,9 @@ export interface CardKeys {
 export type GuardPose = 'up' | 'down';
 
 /** What the module lends a hand. Every call is the module's own rule, so that each is kept in one place. */
+/** A Small Child of a body (ENEMIES-behaviours.md l.343): its health class and the id of the parent it broke from. */
+export interface SmallChild { hpClass: string; of: number }
+
 export interface Host {
   /**
    * The arrival grace is over, the body is on screen and, for an elite, the land's WarningBudget has a place.
@@ -64,8 +67,13 @@ export interface Host {
   link(by: Enemy, targets: Enemy[], until: Tick, speedOnly: boolean): void;
   /** End every link `by` holds. */
   unlink(by: Enemy): void;
-  /** Put a child of `parent` on the field; null when the cap is full or the place is not legal. */
-  spawnChild(body: DataId, pos: Vec, parent: Enemy): Enemy | null;
+  /**
+   * Put a child of `parent` on the field; null when the cap is full or the place is not legal. The parent is
+   * null when it is dead and gone by the birth (a Splitter's brood rises after its tell). With `small` the
+   * child is a Small Child of the body (ENEMIES-behaviours.md l.343: the health class given, Walk, Graze on
+   * touch only, no card of its own, no experience and no loot); without it, a body as the roster has it.
+   */
+  spawnChild(body: DataId, pos: Vec, parent: Enemy | null, small?: SmallChild): Enemy | null;
   /**
    * A strike of a body lands on another body (a Sapper's blast, "Heavy to rider and enemies"): the class's
    * damage of the level is dealt to `target`; true when it died of it. The module rules what such a death
