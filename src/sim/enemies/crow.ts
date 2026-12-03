@@ -16,7 +16,7 @@ const SWEEP = 'Crow Sweep, Carrion Crow-Swarm event only';
 // STAND-INS until DATA2 names them (ENEMIES-behaviours.md l.114, l.117, l.118).
 standIns({
   [SWEEP]: {
-    laneWidth_L: at('Strike', 'L', 0), travelReach_L: at('Strike', 'L', 1), travelTime_s: at('Strike', 's', 0), bandDepth_L: at('Strike', 'L', 2),
+    laneWidth_L: at('Strike', 'L', 0), travelReach_L: at('Strike', 'L', 1), travelTime_s: at('Strike', 's', 0), frontDepth_L: at('Strike', 'L', 2),
     recovery_s: at('Recovery', 's', 0), limitPerBlock: words('When', '(\\w+) sweep per wave block'),
   },
 });
@@ -104,7 +104,7 @@ export const crowSweep: Hand = {
   tick(state: State, ctx: Ctx): void {
     const tick = state.clock.tick;
     const perTick = sweepSpeed() / ctx.data.stepHz;
-    const half = num(SWEEP, 'bandDepth_L') / 2;
+    const half = num(SWEEP, 'frontDepth_L') / 2;
     const reach = num(SWEEP, 'laneWidth_L') / 2 - half;
     for (const h of state.hazards) {
       if (h.own['hand'] !== BAND || h.phase === 'spent') continue;

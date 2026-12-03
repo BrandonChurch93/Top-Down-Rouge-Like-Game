@@ -1,8 +1,8 @@
 // What every hand of this folder shares (Phase 2, wave 0): the keys of a body's bag a hand reads and writes,
 // the stages of a card, the bearing to the rider, the count of a card's attacks in progress. No rule of a
 // card stands here and no number of the game.
-import { hypot } from '../../core/math';
-import type { Ctx, Enemy, Hazard, JsonObject, State, Vec } from '../contract/index';
+import { atan2, hypot } from '../../core/math';
+import type { Ctx, Enemy, Hazard, JsonObject, Shape, State, Vec } from '../contract/index';
 import type { CardKeys, CardStage } from './frame';
 import { rosterBody } from './bodies';
 import { cardOf } from './reads';
@@ -121,4 +121,33 @@ export function headingFor(ctx: Ctx, e: Enemy, regular: string, elite: string, b
   if (own) return cardOf(own).heading;
   if (e.form === 'regular' || e.form === 'event' || e.form === 'helper') return regular;
   return e.form === 'elite' ? elite : null;
+}
+
+/** True when a circle touches a hazard's shape. A sector is read by the bearing of the circle's centre. */
+export function shapeTouches(shape: Shape, p: Vec, r: number): boolean {
+  if (shape.kind === 'capsule') {
+    const ax = shape.x1 - shape.x0;
+    const ay = shape.y1 - shape.y0;
+    const len2 = ax * ax + ay * ay;
+    const t = len2 > 0 ? Math.min(Math.max(((p.x - shape.x0) * ax + (p.y - shape.y0) * ay) / len2, 0), 1) : 0;
+    return hypot(p.x - shape.x0 - ax * t, p.y - shape.y0 - ay * t) <= shape.r + r;
+  }
+  const d = hypot(p.x - shape.x, p.y - shape.y);
+  if (shape.kind === 'circle') return d <= shape.r + r;
+  if (d > shape.rOuter + r || d < shape.rInner - r) return false;
+  if (shape.kind === 'ring' || d <= r) return true;
+  const turn = Math.PI + Math.PI;
+  const off = Math.abs(atan2(p.y - shape.y, p.x - shape.x) - shape.dir) % turn;
+  return Math.min(off, turn - off) <= shape.halfAngle;
+}
+
+/**
+ * Clear ground for a body to appear on (ENEMIES-behaviours.md l.340, "clear ground not inside the rider or a
+ * live hazard"): no solid of the field, not on the rider's body, in no live hazard.
+ */
+export function clearAt(state: State, ctx: Ctx, p: Vec, r: number): boolean {
+  const free = ctx.modules.field.freePlace?.(state, ctx, p, r);
+  if (free !== undefined && (free.x !== p.x || free.y !== p.y)) return false;
+  if (dist(p, state.rider.pos) < r + ctx.data.number('rider_body_radius_L')) return false;
+  return !state.hazards.some((h) => h.phase === 'live' && shapeTouches(h.shape, p, r));
 }

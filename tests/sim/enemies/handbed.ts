@@ -6,7 +6,7 @@ import { addEnemy, makeFixture } from '../../../src/sim/contract/index';
 import type { SettingName } from '../../../src/data/index';
 import type { DamageClass, DataId, Enemy, EnemyForm, Fixture, Hazard, Vec } from '../../../src/sim/contract/index';
 import { GAITS, bodyId, gaitSpeed, rosterBody } from '../../../src/sim/enemies/bodies';
-import type { Gait, Hand, Host } from '../../../src/sim/enemies/frame';
+import type { Gait, Hand, Host, SmallChild } from '../../../src/sim/enemies/frame';
 import { keysOf } from '../../../src/sim/enemies/hand';
 import { shapeTouchesRider } from '../../../src/sim/rider/geometry';
 
@@ -31,8 +31,8 @@ export interface HandBed extends Fixture {
   kill(e: Enemy): void;
   /** The share of a way a body may go: 1 everywhere until a test sets a wall of its own. */
   wall: (e: Enemy, dx: number, dy: number) => number;
-  /** Set false to refuse every new tell (the arrival grace, the screen, the budget). */
-  allow: { start: boolean };
+  /** Set `start` false to refuse every new tell (the arrival grace, the screen, the budget); `child` says whether a child may be put at a place (the cap). */
+  allow: { start: boolean; child: (pos: Vec) => boolean };
   /** Every hazard ever seen in the list, by id: its first phase and its first shape. */
   seen: Map<number, { phase: Hazard['phase']; tick: number; hazard: Hazard }>;
   put(land: string, name: string, form: EnemyForm, pos: Vec): Enemy;
@@ -49,7 +49,7 @@ export function makeHandBed(hands: readonly Hand[], seed?: number): HandBed {
   const { state, ctx, data } = f;
   const dt = 1 / data.stepHz;
   const bed: HandBed = {
-    ...f, links: [], unlinks: [], children: [], touches: [], hurts: [], perished: [], escaped: [], allow: { start: true }, seen: new Map(), wall: () => 1,
+    ...f, links: [], unlinks: [], children: [], touches: [], hurts: [], perished: [], escaped: [], allow: { start: true, child: () => true }, seen: new Map(), wall: () => 1,
     host: {
       mayStart: () => bed.allow.start,
       raw: (cls) => CLASSES.indexOf(cls) + 1,
@@ -62,9 +62,10 @@ export function makeHandBed(hands: readonly Hand[], seed?: number): HandBed {
       },
       link: (by, targets, until, speedOnly) => void bed.links.push({ by: by.id, targets: targets.map((t) => t.id), until, speedOnly }),
       unlink: (by) => void bed.unlinks.push(by.id),
-      spawnChild(body: DataId, pos: Vec, parent: Enemy) {
-        const child = make(body, 'regular', pos);
-        child.ai['parent'] = parent.id;
+      spawnChild(body: DataId, pos: Vec, parent: Enemy | null, small?: SmallChild) {
+        if (!bed.allow.child(pos)) return null;
+        const child = make(body, 'regular', pos, small?.hpClass);
+        child.ai['parent'] = parent ? parent.id : small ? small.of : -1;
         bed.children.push(child);
         return child;
       },
@@ -146,12 +147,12 @@ export function makeHandBed(hands: readonly Hand[], seed?: number): HandBed {
     e.targetable = false;
   }
 
-  function make(body: DataId, form: EnemyForm, pos: Vec): Enemy {
+  function make(body: DataId, form: EnemyForm, pos: Vec, small?: string): Enemy {
     const row = rosterBody(data, body);
     const classes = row.fields['Stats']?.classes;
     const role = row.fields['Behaviour']!.raw;
     const elite = form === 'elite' || form === 'namedElite';
-    const hpClass = elite ? 'Elite' : classes!['health']!.class;
+    const hpClass = small ?? (elite ? 'Elite' : classes!['health']!.class);
     const size = hpClass.toLowerCase();
     const hp = data.number(`hp_${size}` as SettingName);
     const e = addEnemy(state, {
