@@ -11,7 +11,7 @@ import type { SimApi } from '../../bots/command';
 import { MODEL_FILE, RIDER_NAMES, readModelSeeds } from '../../bots/plan';
 import {
   CAP_KINDS, EVENT_FORM, FAMILY_COMPUTER, FAMILY_IPAD, PROBE_RECORD, PROBE_RIDER, PROBE_TABLE, capLines, capRowOfFamily, everyLevel, levelsAsked, parseProbeArgs, printProbe,
-  probeCommand, probeRecordOf, probeRide, probeSetup, probeWindows, thrownAt,
+  gatherRides, probeCommand, probePlan, probeRecordOf, probeResult, probeRide, probeRides, probeSetup, probeWindows, thrownAt,
 } from '../../bots/probe-rides';
 import type { CueMap, ProbeIo, ProbeRide, WindowRule } from '../../bots/probe-rides';
 import { DoubleSim } from './doubles';
@@ -95,13 +95,16 @@ const sims = api((start, seed, capRow, d) => {
 
 describe('the words of the probe', () => {
   it('rides every level in every window by the probe\'s rider on one seed when no word is given', () => {
-    expect(parseProbeArgs([])).toEqual({ levels: null, windows: null, rider: PROBE_RIDER, seeds: 1, out: null });
+    expect(parseProbeArgs([])).toEqual({ levels: null, windows: null, rider: PROBE_RIDER, seeds: 1, out: null, jobs: null, part: null });
     expect(RIDER_NAMES).toContain(PROBE_RIDER);
   });
 
   it('reads the levels, a land, the windows, the rider, the seeds and the file, and refuses a word it does not know', () => {
     expect(parseProbeArgs(['--levels', `${first},${second}`, '--windows', 'a,b', '--rider', RIDER_NAMES[0], '--seeds', '2', '--out', 'x.md']))
-      .toEqual({ levels: [first, second], windows: ['a', 'b'], rider: RIDER_NAMES[0], seeds: 2, out: 'x.md' });
+      .toEqual({ levels: [first, second], windows: ['a', 'b'], rider: RIDER_NAMES[0], seeds: 2, out: 'x.md', jobs: null, part: null });
+    expect(parseProbeArgs(['--jobs', '3', '--part', '1/3'])).toMatchObject({ jobs: 3, part: { index: 1, of: 3 } });
+    expect(() => parseProbeArgs(['--jobs', '0'])).toThrow(/whole number/);
+    expect(() => parseProbeArgs(['--part', '3/3'])).toThrow(/index below the count/);
     const land = parseLevelId(levels[levels.length - 1]!).land;
     const ofLand = levelsAsked(parseProbeArgs(['--land', String(land)]), data);
     expect(ofLand).toEqual(levels.filter((id) => parseLevelId(id).land === land));
@@ -178,8 +181,9 @@ describe('one ride of the probe', () => {
   it('rides a level to its end: the end, the counts, the cues and the highest count beside each cap', () => {
     const ride = probeRide(setup, first, window, seedFrom);
     expect(ride.thrown).toBeNull();
-    expect(ride.record!.route).toBe('clear');
-    expect(ride.record!.seed).toBe(seedFrom);
+    expect(ride.end!.route).toBe('clear');
+    expect(ride.seed).toBe(seedFrom);
+    expect(ride.end!.steps).toBe(TICKS);
     expect(ride.waveS).toBe(TICKS / hz);
     // Two bodies; three more of an event from the first second to the second.
     expect(ride.most).toEqual({ ordinary: 2, event: 5 });
@@ -193,11 +197,11 @@ describe('one ride of the probe', () => {
 
   it('keeps a throw of the start and a throw of a step, with what the ride had counted', () => {
     const atStart = probeRide(setup, second, window, seedFrom);
-    expect(atStart.record).toBeNull();
+    expect(atStart.end).toBeNull();
     expect(atStart.thrown).toEqual({ message: 'the made-up start is refused', file: 'tests/bots/probe.test.ts', line: lineOfMark('MARK-START') });
     expect(atStart.events).toEqual({});
     const inStep = probeRide(setup, third, window, seedFrom);
-    expect(inStep.record).toBeNull();
+    expect(inStep.end).toBeNull();
     expect(inStep.thrown).toEqual({ message: 'the made-up step is refused', file: 'tests/bots/probe.test.ts', line: lineOfMark('MARK-STEP') });
     expect(inStep.waveS).toBe(1);
     expect(inStep.cues).toEqual({ [`begin ${third}`]: 1 });
@@ -228,7 +232,7 @@ describe('the probe', () => {
     expect(result.levels).toEqual(asked);
     expect(result.thrown).toBe(2 * windowsOfFile.length);
     expect(result.levelsEnded).toBe(asked.length - 2);
-    for (const r of result.rides) expect(r.record === null).toBe(r.level === second || r.level === third);
+    for (const r of result.rides) expect(r.end === null).toBe(r.level === second || r.level === third);
     expect(written.get(PROBE_TABLE)).toBe(result.text);
   });
 
@@ -271,7 +275,7 @@ describe('the probe', () => {
   });
 
   it('prints the count of every sound cue fired, the cues not reached and the cues the list lacks (M10)', () => {
-    const ended = result.rides.filter((r) => r.record !== null).length;
+    const ended = result.rides.filter((r) => r.end !== null).length;
     expect(lines).toContain(`| kill | ${ended * (TICKS / hz)} | ${ended} |`);
     expect(lines).toContain(`| begin ${first} | ${windowsOfFile.length} | ${windowsOfFile.length} |`);
     // A ride that threw in a step keeps the cue of its beginning; one that threw at its start has none.
@@ -283,7 +287,7 @@ describe('the probe', () => {
 
   it('prints the count of every event of the rules, also one that never fired', () => {
     for (const name of simIndex.EVENT_TYPES) expect(lines.filter((l) => l.startsWith(`| ${name} |`)).length).toBe(1);
-    expect(lines).toContain(`| bossWarning | ${result.rides.filter((r) => r.record !== null).length} | ${result.rides.filter((r) => r.record !== null).length} |`);
+    expect(lines).toContain(`| bossWarning | ${result.rides.filter((r) => r.end !== null).length} | ${result.rides.filter((r) => r.end !== null).length} |`);
   });
 
   it('gives the gate its record: every level once with its end or its error, the cues and the six caps', () => {
@@ -297,7 +301,7 @@ describe('the probe', () => {
     expect(record.levels.find((l) => l.level === first)).toMatchObject({ end: 'clear', error: null });
     expect(record.levels.find((l) => l.level === second)).toMatchObject({ end: null, file: 'tests/bots/probe.test.ts', line: lineOfMark('MARK-START') });
     expect(record.levels.find((l) => l.level === second)!.error).toContain('the made-up start is refused');
-    expect(record.cues['kill']).toBe(result.rides.filter((r) => r.record !== null).length * (TICKS / hz));
+    expect(record.cues['kill']).toBe(result.rides.filter((r) => r.end !== null).length * (TICKS / hz));
     expect(record.caps.length).toBe(CAP_ROW_NAMES.length * CAP_KINDS.length);
     for (const c of record.caps) expect(c.cap).toBe(data.number((c.kind === 'ordinary' ? `cap_${c.row}` : `cap_event_${c.row}`) as Parameters<typeof data.number>[0]));
     expect(record.rides.length).toBe(result.rides.length);
@@ -305,6 +309,22 @@ describe('the probe', () => {
 
   it('gives the same table twice', () => {
     expect(run().result.text).toBe(result.text);
+  });
+
+  it('gives the same table when the rides are ridden in shares, side by side, and put back in order', () => {
+    const args = parseProbeArgs(['--levels', asked.join(','), '--out', PROBE_TABLE]);
+    const options = { buildCommit: 'abc1234', rules: 'The rules of the test.', windowRule: rule, cues };
+    const plan = probePlan(args, sims, { read }, options);
+    expect(plan.todo.length).toBe(result.rides.length);
+    const of = 3;
+    // The shares come back as a file gives them: plain data, and the last share first.
+    const shares = Array.from({ length: of }, (_, index) => JSON.parse(JSON.stringify(probeRides(plan, { index, of }))) as ProbeRide[]).reverse();
+    expect(shares.reduce((n, share) => n + share.length, 0)).toBe(plan.todo.length);
+    const again = probeResult(plan, gatherRides(plan, shares), args, sims, io().made, options);
+    expect(again.text).toBe(result.text);
+    expect(again.rides).toEqual(result.rides);
+    expect(() => gatherRides(plan, shares.slice(1))).toThrow(/hold 0 rides/);
+    expect(() => gatherRides(plan, [...shares, shares[0]!])).toThrow(/hold 2 rides/);
   });
 
   it('refuses a window config/showcase.json does not hold', () => {

@@ -16,7 +16,7 @@ import type { CommandIo, SimApi } from './command';
 import { BUILD_FILE, FEEL_FILE, MODEL_FILE, RIDER_NAMES, SYSTEMS_FILE, S_PER_MIN, readCardScore, readModelSeeds, readRecipes, readTopHudShare } from './plan';
 import type { RiderName } from './plan';
 import { playRun } from './play';
-import type { RunRecord, SimLike } from './play';
+import type { SimLike } from './play';
 import { makeMind } from './policy';
 import { riderStart } from './riders';
 import { show } from './table';
@@ -107,12 +107,16 @@ export interface ProbeArgs {
   seeds: number;
   /** A file to write the table to, from the repo's root; null for none. */
   out: string | null;
+  /** How many commands ride side by side; null for the command's own count. The table is the same for every count. */
+  jobs: number | null;
+  /** One share of the rides, for a command that rides side by side with others: the rides whose place leaves `index` over `of`. */
+  part: { index: number; of: number } | null;
 }
 
 /** The words after the command, read. Throws with the usage on a word it does not know. */
 export function parseProbeArgs(argv: readonly string[]): ProbeArgs {
-  const usage = 'Usage: node bots/probe.mjs [--levels LA1.1,LA1.2 | --land N] [--windows wide,ipad] [--rider none|expected|all] [--seeds N] [--out FILE]';
-  const args: ProbeArgs = { levels: null, windows: null, rider: PROBE_RIDER, seeds: 1, out: null };
+  const usage = 'Usage: node bots/probe.mjs [--levels LA1.1,LA1.2 | --land N] [--windows wide,ipad] [--rider none|expected|all] [--seeds N] [--out FILE] [--jobs N]';
+  const args: ProbeArgs = { levels: null, windows: null, rider: PROBE_RIDER, seeds: 1, out: null, jobs: null, part: null };
   let land: number | null = null;
   for (let i = 0; i < argv.length; i++) {
     const word = argv[i]!;
@@ -137,6 +141,14 @@ export function parseProbeArgs(argv: readonly string[]): ProbeArgs {
       if (!Number.isInteger(args.seeds) || args.seeds < 1) throw new Error(`--seeds needs a whole number, one or more. ${usage}`);
     } else if (word === '--out') {
       args.out = value();
+    } else if (word === '--jobs') {
+      args.jobs = Number(value());
+      if (!Number.isInteger(args.jobs) || args.jobs < 1) throw new Error(`--jobs needs a whole number, one or more. ${usage}`);
+    } else if (word === '--part') {
+      // The command's own word to the commands it starts: "--part 2/4".
+      const m = /^(\d+)\/(\d+)$/.exec(value());
+      if (!m || Number(m[1]) >= Number(m[2])) throw new Error(`--part needs a share as "index/count", the index below the count. ${usage}`);
+      args.part = { index: Number(m[1]), of: Number(m[2]) };
     } else throw new Error(`"${word}" is no word of the probe. ${usage}`);
   }
   if (land !== null) {
@@ -214,14 +226,26 @@ export function thrownAt(error: unknown): Thrown {
   return { message, file: null, line: null };
 }
 
-/** One ride of the probe: a level in a window on a seed, to its end or its throw. */
+/** The end of a ride that reached one: what the probe keeps of the run measured (bots/play.ts, RunRecord). */
+export interface ProbeEnd {
+  route: string;
+  /** The calls of step(). */
+  steps: number;
+  kills: number;
+  /** The rider's level at the end. */
+  runLevel: number;
+  /** The fights won, of the level's fights. */
+  fightsWon: number;
+}
+
+/** One ride of the probe: a level in a window on a seed, to its end or its throw. Plain data: it can ride in a file. */
 export interface ProbeRide {
   level: LevelId;
   window: string;
   capRow: CapRowName;
   seed: number;
-  /** The run measured; null when the ride threw. */
-  record: RunRecord | null;
+  /** The run's end; null when the ride threw. */
+  end: ProbeEnd | null;
   thrown: Thrown | null;
   /** How often each event of the rules fired, to the end or to the throw. */
   events: Record<string, number>;
@@ -269,7 +293,7 @@ export function probeSetup(sim: SimApi, io: Pick<CommandIo, 'read'>, rider: Ride
  */
 export function probeRide(setup: ProbeSetup, level: LevelId, window: ProbeWindow, seed: number): ProbeRide {
   const { sim, data } = setup;
-  const ride: ProbeRide = { level, window: window.name, capRow: window.capRow, seed, record: null, thrown: null, events: {}, cues: {}, mostAlive: 0, mostAliveS: 0, mostOnScreen: 0, most: { ordinary: null, event: null }, waveS: 0 };
+  const ride: ProbeRide = { level, window: window.name, capRow: window.capRow, seed, end: null, thrown: null, events: {}, cues: {}, mostAlive: 0, mostAliveS: 0, mostOnScreen: 0, most: { ordinary: null, event: null }, waveS: 0 };
   let run: SimLike | null = null;
   try {
     if (!sim.createSim) throw new Error('src/sim/index.ts gives no createSim: the loop of the rules (src/sim/loop/) is not on this branch');
@@ -316,7 +340,8 @@ export function probeRide(setup: ProbeSetup, level: LevelId, window: ProbeWindow
       replay: () => made.replay(),
     };
     const mind = makeMind({ data, seed, score: setup.score, recipes: setup.recipes, modelWay: false, lord: facts.lord });
-    ride.record = playRun(counted, mind, { data, aliveAtS: [] });
+    const record = playRun(counted, mind, { data, aliveAtS: [] });
+    ride.end = { route: record.route, steps: record.steps, kills: record.kills, runLevel: record.runLevel, fightsWon: record.bossKillS.filter((s) => s !== null).length };
   } catch (error) {
     ride.thrown = thrownAt(error);
   }
@@ -387,7 +412,7 @@ function placeText(t: Thrown): string {
 
 /** A ride's end in a cell: the route and the wave clock, or the throw. */
 function endCell(ride: ProbeRide): string {
-  if (ride.record) return `${ride.record.route} at ${clockText(ride.record.waveS)}`;
+  if (ride.end) return `${ride.end.route} at ${clockText(ride.waveS)}`;
   return `THROWS at ${clockText(ride.waveS)}`;
 }
 
@@ -412,7 +437,7 @@ export function printProbe(input: ProbeTableInput): string {
   const { rides, levels, windows, data } = input;
   const out: string[] = [];
   const ofLevel = (level: LevelId) => rides.filter((r) => r.level === level);
-  const ended = levels.filter((level) => ofLevel(level).length > 0 && ofLevel(level).every((r) => r.record !== null));
+  const ended = levels.filter((level) => ofLevel(level).length > 0 && ofLevel(level).every((r) => r.end !== null));
   const thrown = rides.filter((r) => r.thrown !== null);
   const last = input.seedFrom + input.seeds - 1;
   out.push(`# Dusk Knight, the probe: ${levels.length} levels, ${windows.length} windows`);
@@ -437,9 +462,9 @@ export function printProbe(input: ProbeTableInput): string {
     out.push(bar([
       level, facts.fights.length,
       ...windows.map((w) => of(w).map(endCell).join('; ') || '-'),
-      lead?.record ? lead.record.kills : '-',
-      lead?.record ? lead.record.runLevel : '-',
-      lead?.record ? `${lead.record.bossKillS.filter((s) => s !== null).length} of ${facts.fights.length}` : '-',
+      lead?.end ? lead.end.kills : '-',
+      lead?.end ? lead.end.runLevel : '-',
+      lead?.end ? `${lead.end.fightsWon} of ${facts.fights.length}` : '-',
       Math.max(0, ...mine.map((r) => r.mostAlive)),
       throwOf ? `${throwOf.message} (${placeText(throwOf)})` : '-',
     ]));
@@ -528,7 +553,7 @@ export function probeRecordOf(result: ProbeResult, facts: { commit: string; tree
     const mine = result.rides.filter((r) => r.level === level);
     const threw = mine.find((r) => r.thrown !== null)?.thrown ?? null;
     return {
-      level, end: threw ? null : (mine[0]?.record?.route ?? null),
+      level, end: threw ? null : (mine[0]?.end?.route ?? null),
       error: threw ? `${threw.message} (${threw.file === null ? 'no file of the repo in the stack' : `${threw.file}:${threw.line}`})` : null,
       file: threw?.file ?? null, line: threw?.line ?? null,
     };
@@ -537,14 +562,31 @@ export function probeRecordOf(result: ProbeResult, facts: { commit: string; tree
   for (const r of result.rides) for (const [cue, n] of Object.entries(r.cues)) cues[cue] = (cues[cue] ?? 0) + n;
   const sorted = Object.fromEntries(Object.keys(cues).sort().map((cue) => [cue, cues[cue]!]));
   const rides = result.rides.map((r) => ({
-    level: r.level, window: r.window, capRow: r.capRow, seed: r.seed, end: r.record?.route ?? null, waveS: r.waveS, steps: r.record?.steps ?? null,
+    level: r.level, window: r.window, capRow: r.capRow, seed: r.seed, end: r.end?.route ?? null, waveS: r.waveS, steps: r.end?.steps ?? null,
     mostAlive: r.mostAlive, mostAliveS: r.mostAliveS, mostOnScreen: r.mostOnScreen, most: r.most, thrown: r.thrown, cues: r.cues, events: r.events,
   }));
   return `${JSON.stringify({ commit: facts.commit, tree: facts.tree, dataHash: facts.dataHash, table: facts.table, levels, cues: sorted, caps: result.caps, levelsEnded: result.levelsEnded, thrown: result.thrown, rides }, null, 1)}\n`;
 }
 
-/** Ride the probe and print its table. It goes on after a throw. */
-export function probeCommand(args: ProbeArgs, sim: SimApi, io: ProbeIo, options: { buildCommit?: string; rules?: string; windowRule?: WindowRule; cues?: CueMap } = {}): ProbeResult {
+/** What a probe rides, settled before its first ride: the same for every command that rides a share of it. */
+export interface ProbePlan {
+  setup: ProbeSetup;
+  levels: LevelId[];
+  windows: ProbeWindow[];
+  seedFrom: number;
+  /** Every ride, in the table's order: level, then window, then seed. */
+  todo: { level: LevelId; window: ProbeWindow; seed: number }[];
+}
+
+export interface ProbeOptions {
+  buildCommit?: string;
+  rules?: string;
+  windowRule?: WindowRule;
+  cues?: CueMap;
+}
+
+/** The plan of a probe from its words. */
+export function probePlan(args: ProbeArgs, sim: SimApi, io: Pick<CommandIo, 'read'>, options: ProbeOptions = {}): ProbePlan {
   const setup = probeSetup(sim, io, args.rider, options.cues, options.buildCommit ?? '');
   const { data } = setup;
   const levels = levelsAsked(args, data);
@@ -555,22 +597,48 @@ export function probeCommand(args: ProbeArgs, sim: SimApi, io: ProbeIo, options:
     return found;
   });
   const seedFrom = readModelSeeds(io.read(MODEL_FILE)).value.from;
-  const total = levels.length * windows.length * args.seeds;
+  const todo: ProbePlan['todo'] = [];
+  for (const level of levels) for (const window of windows) for (let seed = seedFrom; seed < seedFrom + args.seeds; seed++) todo.push({ level, window, seed });
+  return { setup, levels, windows, seedFrom, todo };
+}
+
+/** Ride a plan's rides, or the share of them a part names, in the plan's order. It goes on after a throw. */
+export function probeRides(plan: ProbePlan, part: ProbeArgs['part'], io: Pick<ProbeIo, 'progress'> = {}): ProbeRide[] {
+  const mine = plan.todo.filter((_, i) => part === null || i % part.of === part.index);
   const rides: ProbeRide[] = [];
-  for (const level of levels) {
-    for (const window of windows) {
-      for (let seed = seedFrom; seed < seedFrom + args.seeds; seed++) {
-        const ride = probeRide(setup, level, window, seed);
-        rides.push(ride);
-        io.progress?.(rides.length, total, ride);
-      }
-    }
+  for (const { level, window, seed } of mine) {
+    const ride = probeRide(plan.setup, level, window, seed);
+    rides.push(ride);
+    io.progress?.(rides.length, mine.length, ride);
   }
+  return rides;
+}
+
+/** The rides of the shares put back in the plan's order. Throws when a ride of the plan is missing or there twice. */
+export function gatherRides(plan: ProbePlan, shares: readonly (readonly ProbeRide[])[]): ProbeRide[] {
+  const all = shares.flat();
+  return plan.todo.map(({ level, window, seed }) => {
+    const found = all.filter((r) => r.level === level && r.window === window.name && r.seed === seed);
+    if (found.length !== 1) throw new Error(`The shares of the probe hold ${found.length} rides of ${level} in ${window.name} on seed ${seed}; one was looked for`);
+    return found[0]!;
+  });
+}
+
+/** The table and the counts of a plan's rides; the table is written where the words ask. */
+export function probeResult(plan: ProbePlan, rides: ProbeRide[], args: ProbeArgs, sim: Pick<SimApi, 'EVENT_TYPES'>, io: Pick<CommandIo, 'write'>, options: ProbeOptions = {}): ProbeResult {
+  const { levels, windows, seedFrom } = plan;
+  const { data } = plan.setup;
   const text = printProbe({
     rides, levels, windows, data, rider: args.rider, seedFrom, seeds: args.seeds, buildCommit: options.buildCommit ?? '', rules: options.rules ?? '', eventTypes: sim.EVENT_TYPES,
     ...(options.cues ? { cues: options.cues } : {}), ...(options.windowRule ? { windowRule: options.windowRule } : {}),
   });
   if (args.out !== null) io.write(args.out, text);
-  const levelsEnded = levels.filter((level) => rides.filter((r) => r.level === level).every((r) => r.record !== null)).length;
+  const levelsEnded = levels.filter((level) => rides.filter((r) => r.level === level).every((r) => r.end !== null)).length;
   return { text, rides, thrown: rides.filter((r) => r.thrown !== null).length, levels, levelsEnded, caps: capLines(rides, data) };
+}
+
+/** Ride the probe and print its table. It goes on after a throw. */
+export function probeCommand(args: ProbeArgs, sim: SimApi, io: ProbeIo, options: ProbeOptions = {}): ProbeResult {
+  const plan = probePlan(args, sim, io, options);
+  return probeResult(plan, probeRides(plan, args.part, io), args, sim, io, options);
 }
