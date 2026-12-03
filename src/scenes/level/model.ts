@@ -12,7 +12,7 @@ import type { AnyShape, BossFight, Enemy, EnemyForm, Hazard, Shape, SimEvent, So
 import {
   ELITE_FORMS, FLAG, FORMS_WITH_HEALTH, MOUNT_HALF_LENGTH_L, SPARK_GUARD, SPARK_SMITE, STATUS_FROZEN, eliteGoing, arenaBandFadesS, arenaWallRisesS, blankItem, bodyLook, coinLook, cutFadeS, damageNumbersWord, gemLook, hazardLook, hitFlashMostPerS, hitFlashS, isBigHit,
   pickupLook, pickupSize, propLook, riderHitShakeL, riderRadius, shakeNumbers, slamShakeL, veteranFromLevel, warningLook, windShare, LORD_ROLE, MARK_DRAW_ORDER, SHAPE_KEPT_S, ENTRY_MARK_LOOK, WARNING_SOLID, WARNING_NEUTRAL, isNeutralHazard, isPlainNeutral, isSolidHazard, WIND_UP_FORMS, RING_GOING, RING_COMING, eliteComingS, eliteComingFromL, riderFlashS, FLASHING, FLASHING_WORDS, RIDER_STATE, isGroundShape,
-  STATUS_MARKS,
+  STATUS_MARKS, RING_REVIVE, RING_REVIVE_FLOOR, SWING_FORMS, SWING_STATE,
 } from './kinds';
 import type { DrawItem, ItemKind, RingLook } from './kinds';
 import { BodyMoments, drawnHeightL, facingAtFirst, facingHoldS, paintedHealthBarLift, paintedHealthBarTop } from './bodies';
@@ -115,11 +115,21 @@ export class SceneModel {
 
   private effects: Effect[] = [];
   private nextEffectId = 1;
-  /** An enemy's id to the tick its last hit flash began. */
+  /** An enemy's id to the tick its last hit flash began, by the flash's own count (stoodBefore). */
   private readonly flashAt = new Map<number, number>();
   /** The ticks from one flash of a body to its next, at the least (kinds.ts, hitFlashMostPerS). */
   private readonly flashEvery = ticksOf(1 / hitFlashMostPerS());
   private riderFlashUntil = 0;
+  /**
+   * The world's tick the scene was last ticked with, and the gate's tick at which it was first seen: while
+   * the world stands (a prompt, a pause, a run's end) the gate counts on, and the difference is how long the
+   * world has stood, in the gate's ticks (stoodFor). `stoodBefore` is the sum of what it stood at the ticks
+   * before this one: the flash's own count is the world's tick and all it has stood, so a
+   * flash that ended while the world stood does not come back when the world goes on.
+   */
+  private worldTickSeen = -1;
+  private gateAtWorldTick = 0;
+  private stoodBefore = 0;
   /**
    * The rider's moments, for a painter that keeps no memory (the lead's R9): the tick of his last hit (-1:
    * none), the way that hit threw him, the side he faced at the last tick (0: not yet seen) and the tick his
@@ -254,6 +264,9 @@ export class SceneModel {
     this.props.reset();
     this.brokenProps.reset();
     this.riderFlashUntil = 0;
+    this.worldTickSeen = -1;
+    this.gateAtWorldTick = 0;
+    this.stoodBefore = 0;
     this.riderHitAt = -1;
     this.riderHitAngle = 0;
     this.riderHitSafeUntil = -1;
@@ -321,6 +334,15 @@ export class SceneModel {
   /** After each tick of the rules, with the events of that tick. */
   tick(state: State, events: readonly SimEvent[]): void {
     const now = state.clock.tick;
+    if (now !== this.worldTickSeen) {
+      // What the world stood since the scene first saw its last tick: the gate's ticks that went by, less the
+      // world's own (the gate counts one for each step, the world one for each step it is not held in).
+      if (this.worldTickSeen >= 0) this.stoodBefore += Math.max(0, state.run.gateTick - this.gateAtWorldTick - (now - this.worldTickSeen));
+      this.worldTickSeen = now;
+      this.gateAtWorldTick = state.run.gateTick;
+    }
+    // The flash's own count at this tick of the world : an event of this tick is stamped by it.
+    const flashTick = now + this.stoodBefore;
     // The rules' view of this tick and of the one before: a picture between two ticks lies between the two.
     const v = state.view;
     const before = this.viewNow;
@@ -444,7 +466,7 @@ export class SceneModel {
     let kept = 0;
     for (const fx of this.effects) if (now - fx.born < fx.life) this.effects[kept++] = fx;
     this.effects.length = kept;
-    for (const [id, at] of this.flashAt) if (now - at >= this.flashEvery) this.flashAt.delete(id);
+    for (const [id, at] of this.flashAt) if (flashTick - at >= this.flashEvery) this.flashAt.delete(id);
 
     // The weapon's shapes (R24): each kept as it lay at this tick, with its move since the tick before; one
     // that left the list is kept on for the scene's short time and then forgotten.
@@ -509,7 +531,7 @@ export class SceneModel {
         // l.163: "Show a shield spark rather than a body hit-flinch on a blocked front hit").
         const guarded = e.guarded === true;
         if (!guarded) this.moments.hit(e.id, e.tick);
-        if (!guarded && (!this.flashAt.has(e.id) || e.tick - this.flashAt.get(e.id)! >= this.flashEvery)) this.flashAt.set(e.id, e.tick);
+        if (!guarded && (!this.flashAt.has(e.id) || e.tick + this.stoodBefore - this.flashAt.get(e.id)! >= this.flashEvery)) this.flashAt.set(e.id, e.tick + this.stoodBefore);
         const slot = state.build.weapons.findIndex((w) => w.item === e.weapon);
         this.add('trace', String(slot < 0 ? 0 : slot), e.tick, this.life.trace, r.x, r.y, e.pos.x, e.pos.y, 0, 0, 0, false);
         // The spark carries the direction of the blow (kit/REQUESTS.md R15; blowAngle below).
@@ -546,7 +568,7 @@ export class SceneModel {
         break;
       }
       case 'riderHit': {
-        this.riderFlashUntil = e.tick + this.life.riderFlash;
+        this.riderFlashUntil = e.tick + this.stoodBefore + this.life.riderFlash;
         // The way the hit throws him: away from the body that struck, where the event names one that stands
         // on the field at another place than his.
         // PICK (src/sim/contract/events.ts, riderHit: `from` is -1 for a hit no body dealt, a mark on the
@@ -579,7 +601,15 @@ export class SceneModel {
         break;
       case 'revived':
         this.riderRoseAt = e.tick;
-        this.ring('revive', e.tick, r.x, r.y, this.riderR, true);
+        // PICK (game-plan/GAME-PLAN-settings.md l.96 gives the pulse of a hit its seconds and says nothing of
+        // a rise that comes inside them; MEASURED by the knight's painter on Dec 3, 2026, 2:19 PM MT: the
+        // pulse of the hit that felled him ran out its ticks on the first ticks of the rise): the pulse of a
+        // hit ends at a rise. The tick of the hit stays on his item (riderHitAt): it is still his last hit.
+        // To undo: drop the line.
+        this.riderFlashUntil = 0;
+        // Its paint on the floor first: an item of its own, listed with the ground's things (RING_REVIVE_FLOOR).
+        this.ring(RING_REVIVE_FLOOR, e.tick, r.x, r.y, this.riderR, true);
+        this.ring(RING_REVIVE, e.tick, r.x, r.y, this.riderR, true);
         break;
       case 'levelEarned':
         this.ring('level', e.tick, r.x, r.y, this.riderR, true);
@@ -779,6 +809,14 @@ export class SceneModel {
   // -------------------------------------------------------------------------------------------------
   // The list: changes nothing a later picture depends on
 
+  /**
+   * How long the world has stood at its tick, in the gate's ticks: 0 while it runs, and for a state the scene
+   * was not ticked with (it is looked at as it stands).
+   */
+  private stoodFor(state: State): number {
+    return this.worldTickSeen === state.clock.tick ? Math.max(0, state.run.gateTick - this.gateAtWorldTick) : 0;
+  }
+
   /** The code of the land of the level last listed ("LA1"); empty before the first list. */
   landInHand(): string {
     return this.landCode;
@@ -892,6 +930,14 @@ export class SceneModel {
   list(state: State, alpha: number, beforeCut = false): readonly DrawItem[] {
     const a = beforeCut ? 0 : clamp01(alpha);
     const now = state.clock.tick;
+    // A hit's flash is a length of time (game-plan/GAME-PLAN-settings.md l.96, l.97), and the world's tick
+    // stands under a prompt, a pause and after a run's end (src/sim/loop/sim.ts: the gate counts on).
+    // PICK (those lines give the flash's seconds and say nothing of a world that stands; MEASURED by the
+    // knight's painter on Dec 3, 2026, 1:37 PM MT: the rider's item kept the bit `flash` of the hit that
+    // felled him on every picture of the fall): a flash ends by the gate's ticks as well, so no body is
+    // held white for as long as the world stands. While the world runs the two counts are one. To undo:
+    // `flashNow` is `now` again, and the stamps of the hits their events' own ticks.
+    const flashNow = now + this.stoodBefore + this.stoodFor(state);
     this.used = 0;
     this.out.length = 0;
 
@@ -1028,6 +1074,11 @@ export class SceneModel {
     // this one call.
     this.shapes(state, now, a, rx, ry, true);
 
+    // A revive's paint on the floor (kinds.ts, RING_REVIVE_FLOOR; the lead's order of Dec 3, 2026, 1:52 PM
+    // MT: "They are floor paint: laid under every body"): under every body and the knight, over the ground
+    // shapes and outside their one capped layer (view.ts, isGroundLook: a `shape` alone is of it).
+    for (const fx of this.effects) if (isFloorPaint(fx)) this.effect(fx, now, a, rx, ry);
+
     for (const g of state.field.gems) {
       if (!seen(g.pos.x, g.pos.y, this.loose)) continue;
       this.item('gem', g.id, g.pos.x, g.pos.y, this.loose).look = gemLook(g.tier);
@@ -1084,7 +1135,7 @@ export class SceneModel {
       it.deadAt = d.at;
       it.flags |= this.veteranBit(state, d.form);
       const flashed = this.flashAt.get(d.id);
-      if (flashed !== undefined && now - flashed < this.life.flash && this.flashing !== FLASHING.off) it.flags |= FLAG.flash;
+      if (flashed !== undefined && flashNow - flashed < this.life.flash && this.flashing !== FLASHING.off) it.flags |= FLAG.flash;
     }
 
     // Bodies by their y, the farther first; two at one y in id order. A regular or an elite that winds up
@@ -1117,7 +1168,7 @@ export class SceneModel {
       it.hitAt = this.moments.hitAtOf(e.id);
       if (FORMS_WITH_HEALTH.includes(e.form)) it.value = e.maxHp > 0 ? clamp01(e.hp / e.maxHp) : 0;
       const flashed = this.flashAt.get(e.id);
-      if (flashed !== undefined && now - flashed < this.life.flash && this.flashing !== FLASHING.off) it.flags |= FLAG.flash;
+      if (flashed !== undefined && flashNow - flashed < this.life.flash && this.flashing !== FLASHING.off) it.flags |= FLAG.flash;
       if (e.stunUntil > now) it.flags |= FLAG.stunned;
       if (e.slowMult < 1) it.flags |= FLAG.slowed;
       if (!e.targetable) it.flags |= FLAG.untargetable;
@@ -1159,6 +1210,22 @@ export class SceneModel {
         st.look = STATUS_FROZEN;
         st.facing = facing;
         st.flags = flags;
+      }
+      // The swing of his close strike (kinds.ts, SWING_FORMS; kit/REQUESTS.md R72): an item of its own, for
+      // the ticks his own act is in the strike, after his marks.
+      if (act && act.state === SWING_STATE && SWING_FORMS.includes(e.form)) {
+        const look = it.look;
+        const sw = this.item('swing', e.id, x, y, e.radius);
+        sw.look = look;
+        sw.form = e.form;
+        sw.facing = facing;
+        sw.flags = flags;
+        sw.angle = Math.atan2(act.dir.y, act.dir.x);
+        sw.state = act.state;
+        sw.stateSince = act.since;
+        sw.until = act.until;
+        sw.card = act.card;
+        sw.t = act.until > act.since ? clamp01((now + a - act.since) / (act.until - act.since)) : 0;
       }
     }
 
@@ -1227,7 +1294,7 @@ export class SceneModel {
       r.turnFrom = this.riderTurnFrom;
     }
     // By the word of `flashing` (setFlashing): his pulse, or his capped pulse, or neither; one length.
-    if (this.riderFlashUntil > now) {
+    if (this.riderFlashUntil > flashNow) {
       if (this.flashing === FLASHING.on) r.flags |= FLAG.flash;
       else if (this.flashing === FLASHING.reduced) r.flags |= FLAG.hitTint;
     }
@@ -1323,7 +1390,7 @@ export class SceneModel {
     }
 
     // The scene's own marks, in the order they began; the numbers last, on top of all.
-    for (const fx of this.effects) if (fx.kind !== 'number' && (fx.kind !== 'burst' || burstShown(fx.look, fx.form))) this.effect(fx, now, a, rx, ry);
+    for (const fx of this.effects) if (fx.kind !== 'number' && !isFloorPaint(fx) && (fx.kind !== 'burst' || burstShown(fx.look, fx.form))) this.effect(fx, now, a, rx, ry);
     for (const fx of this.effects) if (fx.kind === 'number') this.effect(fx, now, a, rx, ry);
 
     return this.out;
@@ -1686,6 +1753,11 @@ function numberLift(look: string, form: EnemyForm | '', r: number): number {
   if (form === '') return 0;
   if (FORMS_WITH_HEALTH.includes(form)) return healthTop(look, form, r);
   return lookFor('enemy', look, form) !== null ? drawnHeightL(r) : 0;
+}
+
+/** True for a mark of the scene's own that is paint on the floor: listed under every body (list). */
+function isFloorPaint(fx: { kind: string; look: string }): boolean {
+  return fx.kind === 'ring' && fx.look === RING_REVIVE_FLOOR;
 }
 
 /**

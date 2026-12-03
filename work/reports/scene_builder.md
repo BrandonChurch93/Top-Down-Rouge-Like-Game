@@ -3,6 +3,115 @@
 Every claim is MEASURED (run by F: the command and the number), STATED (read, not run) or UNKNOWN.
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
+## SCENE 29 rev 9: the swing (R72), a revive's floor paint, the harmless rings broken, the table of forms held by a test (BUILD-33, 3), a flash that ends where the world stands and at a rise (written Dec 3, 2:26 PM MT by my clock)
+
+Branch `agent/scene-29`. One commit on rev 8 05e31912, with this report. Built on the main of rev 8
+(470a8a74, T32; origin/main 3717e06c is not merged: t33d rides on it); `src/data/MANIFEST.json` not moved.
+Ordered by the lead's mail of 1:52 PM MT and the effects' painter's word of 1:58 PM MT.
+
+### What it holds
+
+1. THE SWING (R72). `'swing'` on the line of WorldKind (src/contracts/world.ts, lent) and in ITEM_KINDS
+   after `status`. One item for each living body of form regular (`SWING_FORMS`) whose own act is in
+   `strike` (`SWING_STATE`), right after its body and its status marks: `id` the body's, `look` the body's
+   id of the data, `form`, `x`, `y` its drawn place, `size` its radius, `facing` and `flags` the body's,
+   `angle` = atan2 of the act's locked `dir`, `state`, `stateSince`, `until`, `card` the act's, `t` the share
+   of the strike that is spent (0 for a strike of no length). NO stand-in: the row's list is empty and
+   nothing is laid with no painter; `casesOf('swing')` is the bodies in SWING_FORMS. The demo state holds
+   one regular in a Hook's strike (dev/demo-state.ts).
+2. A REVIVE'S FLOOR PAINT. At `revived` two items of kind `ring`: look `reviveFloor` (new word of
+   RING_LOOKS) listed right after the weapons' ground shapes (outside the one capped ground layer: view.ts
+   caps `shape` alone), under the gems, the gold, the pickups, the chests, every body and the knight; and
+   look `revive` where it was, over the knight. Same x, y, size, t; both follow him. The stand-in's one
+   ring of dashes is laid by the floor's item; `revive` lays nothing of the stand-in (PICK).
+3. THE HARMLESS RINGS (the lead's YES of 1:52 PM MT): the stand-ins of a chest (the boss's ring, the ring
+   of a touched one), a purse, a pickup's halo, a burst, a guard's spark and the knight's ground ring are
+   laid with `dash`, no closed line. STAND-INS.md says so.
+4. THE TABLE OF FORMS, HELD FROM THE OTHER SIDE (BUILD-33, point 3). FORMS_OF_KIND is wider: a Regular
+   also as `child`, a Boss and a Lord also as `part`; ENEMY_FORMS holds the contract's nine words; `child`
+   and `part` are drawn as the regular body with no form mark (`PLAIN_FORMS`). New test
+   tests/scenes/level/forms-held.test.ts plays each stored ride of replays/ by its inputs (today's rules;
+   the data hash is not asked) and a circling ride of each land's first level, and is red on any pair of
+   body and form on the field that the table lacks. Two red controls in the file.
+5. A FLASH WHERE THE WORLD STANDS (the knight's painter's finds of 1:37 PM and 2:19 PM MT). The flash of
+   a hit (the knight's pulse, his capped pulse, a body's flash) now ends by the gate's ticks while the
+   world's tick stands (a prompt, a pause, the end), and does not come back when the world goes on (PICK).
+   The knight's pulse ends at a rise (PICK); `hitAt` stays: it is still his last hit.
+
+### MEASURED (on the tree of the commit, before the commit; nothing changed after the runs)
+
+- `npx tsc --noEmit -p .`: 0 lines.
+- `npx vitest run tests/scenes/level tests/no-clock.test.ts tests/engine-math.test.ts tests/world/marks
+  tests/world/effects tests/world/sheets/door.test.ts tests/capture tests/app tests/world/rider
+  tests/sim/boss/roles-wayout.test.ts` (/tmp/r9.log): 99 files, 96 passed, 3 failed; 1151 tests, 1145
+  passed, 5 failed, 1 expected fail. My folder: 42 files of 42 passed. tests/no-clock.test.ts and
+  tests/engine-math.test.ts passed. The 5 red, all of other parts: the 4 of rev 8
+  (tests/world/sheets/door.test.ts R46, tests/world/marks/marks.test.ts, 3) and ONE NEW that this rev
+  makes: tests/world/effects/rings.test.ts l.55 (the scene's RING_LOOKS holds `reviveFloor`, the effects'
+  list not yet: green with the effects' painter's pair).
+- tests/scenes/level/forms-held.test.ts alone, run again after its two log lines were added (the only
+  change after the run above): 7 tests passed in 97.2 s (/tmp/forms2.log): the three stored rides take
+  35 s, 48 s and 8 s, the eight land rides 5.7 s together. This is the test's cost on this machine.
+- `npm run build`: exit 0 (/tmp/r9-build.log; 2911 files, 0 paths not relative, 0 outside addresses).
+- MUTATIONS, each run and each red, each restored (cmp with the kept copy): the swing's item listed as
+  another kind: swing.test.ts 4 of 4 failed; the floor's item not listed, and listed at the end: revive-
+  floor.test.ts 2 of 4 failed each; `dash` back to `edge` on a touched chest, on a burst, on the knight's
+  ground ring: harmless-rings.test.ts 2, 2 and 1 of 4 failed; `revive` laying the stand-in again: revive-
+  floor.test.ts 1 failed; the flash's count without the standing ticks, and without the ticks stood before:
+  flashing.test.ts 1 of 8 failed each; no end at a rise: flashing.test.ts 1 failed; `event` taken from the
+  Regular's row: forms-held.test.ts 3 of 7 failed, naming "enemy_la1_boar_raider as event" and
+  "enemy_la1_gargoyle_hound as event" (/tmp/mutforms.log).
+- The pairs of body and form the rides put on the field, as the test's own log says them
+  (/tmp/forms2.log). The stored rides la1-1-all-seed-0 and la1-1-none-seed-0, each: boar_raider as
+  regular, elite, event, helper; gargoyle_hound as regular, elite, event; giant_boar_raider as giant;
+  ironclad_captain as namedElite; siege_breaker_ogre as boss. la1-1-none-seed-3: boar_raider as regular,
+  event; gargoyle_hound as regular; ironclad_captain as namedElite. The land rides, all as regular: LA1.1
+  boar_raider, gargoyle_hound; LA2.1 briar_thrall, dire_wolf; LA3.1 bog_drowned; LA4.1 sand_skitterer;
+  LA5.1 frost_draugr; LA6.1 ash_thrall; LA7.1 redcap_cutthroat; LA8.1 marble_acolyte.
+  No `child` and no `part` was seen on any ride: the two words are in the table by reading alone (STATED).
+- `node src/scenes/level/dev/still.mjs --windows wide`: out/work/scene/level-wide.png, sha256
+  ad592792afabcbc4..., 1920x1080, bodies 35, parts 564, requests to another site 0. LOOKED AT: the boss's
+  chest stands in a gold ring of dashes, the touched chest in a white ring of dashes, the purse and the
+  four pickups each in a ring of dashes; the elite's, the named elite's, the giant's and the boss's form
+  marks are closed lines as before. FAULTS SEEN: the knight's ground ring cannot be told under the crowd
+  of bodies and the weapons' lines at the middle; the swing shows nothing here (no stand-in, and the dev
+  page registers no painter); the picture holds no revive.
+
+### PICKS
+
+85 in my folders (`node tools/picks.mjs`, then counted and work/PICKS.md restored), 82 at rev 8. New:
+- src/scenes/level/table.ts l.992: the stand-in of a revive is laid by the floor's item alone.
+- src/scenes/level/model.ts l.935: a flash ends by the gate's ticks where the world stands
+  (game-plan/GAME-PLAN-settings.md l.96, l.97 give its seconds and no clock).
+- src/scenes/level/model.ts l.604: the knight's pulse ends at a rise.
+Widened, not new: src/scenes/level/kinds.ts l.249 (FORMS_OF_KIND: + `child`, + `part`).
+
+### CLASSES ADDED TO LISTS ANOTHER PART'S TEST READS
+
+- ITEM_KINDS: + `swing` (tests/world/marks/marks.test.ts reads `casesOf` by kind).
+- RING_LOOKS: + `reviveFloor` (tests/world/effects/rings.test.ts l.55: red until the effects' pair).
+- ENEMY_FORMS, `casesOf('enemy')`: + `child` for every regular body, + `part` for every boss and lord.
+
+### NOT DONE
+
+- The page ride and the Hook and Cut-in stills: owed on the main that holds t33d's landing.
+- The Captain's aura listed first among the hazards (ENEMIES-elites.md l.43): needs HazardMark.kind on my
+  base; after the merge.
+- `size2` on the GOING's item (asked by the marks' painter, 2:13 PM MT): not handed. An elite going off is
+  drawn with no health mark (tests/scenes/level/going.test.ts l.397), so the honest value stays 0.
+- The marks' painter's point (3) of 2:13 PM MT (the coming cue's time counted from the tick his body's top
+  is under the strip): not weighed yet.
+- R12: the bar's lift does not know a pose's raised weapon (the giants' painter's two stills of 1:59 PM MT):
+  a need, no code.
+- R71's words by name; O407, O443; the BUILD-30 3(b) test; RING_LOOKS as a narrow type; the Warlord's pose.
+
+### NEEDS (the contract gives the scene no way to see the thing)
+
+- A tougher form, a stronger boss form and a lord's phases (LR65): WorldItem has no field for them, and no
+  test of the scene asks for them.
+- The drawn top of a painted body in its pose (R12): the scene lifts a bar and a number by the class's
+  drawn length, and a raised cleaver or club stands above it.
+
 ## SCENE 29 rev 8: the Smite's spark (R76), the window's height and cap row (R77), the gate's ticks since the end (R79), the frozen body, the coming cue under the top strip, the stand-in rings as dashes (written Dec 3, 1:09 PM MT by my clock)
 
 Branch `agent/scene-29`. Commits on rev 7 f0826fa4: 9133e59a (the rev), then this report. Built on the main
