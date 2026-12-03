@@ -2,6 +2,32 @@
 
 Branch `agent/rider-field`. Labels: MEASURED (run here: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## Dec 3, 2026, 12:50 AM MT: the lead's rulings on B1-W0, and the mapper's nine asks
+
+The lead, 12:43 AM MT (STATED, his mail): B1-W0 `7aa339c5` is listed for the first trial after T21 LANDED. The three picks stand.
+
+- Q1: the routine does not refuse; the offer gates it (`STORES.md` l.623). The routine sets `extra_try_used` true at the moment it writes the rise when its source is the extra try (l.620). The test that holds that line: `rise.test.ts`, "the extra try's rise spends no charge and sets extraTryUsed".
+- Q2: stands as my ask to CONTRACT 3 item 7. If the contract is cut to another shape, the tests follow the contract.
+- Q3: `state.stats.rises`, both sources (l.631). The Pause's "Revives left" counts bought charges only and is not this count.
+- The red of `tests/sim/boss/ring.test.ts` is the boss builder's and is mended in the stage. I do not touch it.
+- The nine skipped tests stay skipped by name. Each name of `rise.test.ts` now carries its plan line (`STORES.md` l.184); the two of `pickups.test.ts` already did.
+
+The mapper, 12:44 AM MT: nine things other owners asked of my modules. My answers, mailed 12:47 AM MT (all STATED):
+
+| Ask | Answer | My line |
+|---|---|---|
+| H12, a lord's hit holds him safe for `lord_hit_grace_s` | keep | No code reads the setting today (`BALANCE.md` l.72, l.1035; `ENEMIES-lords.md` l.34). |
+| W5, `Rider.rearHoof` for the Fire trail | keep | Written in step 5 after his place is final (`BALANCE-build.md` l.149). The offset has no setting I know of; it must be one. |
+| R5, `rider.reviveSafetyUntil` | keep | `SCREENS-run.md` l.1130, l.1142. It moves with rewardsClosed, as safetyUntil does. |
+| R6, riderMoved, riderTurned, riderBumped | keep | My pick: each on the change only, never every tick. |
+| R7, propBroken, itemDropped, freezeEnded | keep | freezeEnded as one event of the Phial, sent by the field `phial_freeze_s` after the touch. A body's own thaw would be the weapons'. |
+| R8, what RunEnd can add | C4 | |
+| R9, a resume | C4 | |
+| B9, a boss calls `field.place` for coins while it lives | yes, no cut | `field.place` is already for any module. |
+| C1, `cards.atClear?` in beginClear | yes | One line in my beginClear after `run.phase = 'settling'`. |
+
+The timed solid (five owners asked one): the mapper's pick is my `state.barriers` and `solidsOf`, raised by one call of the field, with passUntilClear on a barrier. I said it is right, and asked three things of the cut: `field.raise(...)` giving an id and `field.lower?(id)`, taken off at `until` in step 15; `solidsOf` and `field.solidsNear` give laid solids and live barriers alike; passUntilClear is per barrier, and at the raise the field moves the things on the ground under it to the nearest free place.
+
 ## B1-W0, Dec 3, 2026, 12:41 AM MT: the tests of Wave 0
 
 Commit `d5c18042` (on `a4665707`, which is `191d7c17` and main `7d93ec3d`). New files only; no file of `src/` is changed.
