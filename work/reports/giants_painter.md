@@ -26,11 +26,12 @@ Start: 2:32 AM MT. Written at 2:53 PM MT. MEASURED is what I ran on the files; S
 - `tests/world/bodies/big/top.test.ts` (new, 17 tests, under a second): the mark of each part made again from its files is the kept one (red controls: a frame's bytes, a frame gone, the anchor, the size); the frames the file names reach its numbers pixel by pixel; every frame of the part in the committed pack (public/assets/la1/pack.json) stands at or under the frames' top and side, and the named frames stand at them (red controls: the number a pixel lower names the top frame; one frame of the sheet a pack pixel taller is named, alone); every corner of every frame stretched and leaned to the limits and between stands under the number; the painters, through every state of a fight and the death, hit and not, lay no picture above it, show the top frame, and a number a hair under the highest laid is caught; a body of twice the radius is drawn under twice the number and above the single one.
 - Four changes made by hand and taken back, each red: the Ogre's kept top lowered (2 tests), the stretch dropped (3), the lean dropped (3), one byte added to a key file of the Captain (1).
 - On this tree: `nice -n 15 npx tsc --noEmit` exit 0; `npx vitest run tests/world/bodies tests/engine-math.test.ts tests/no-clock.test.ts`: 13 files, 229 passed, 4 skipped (his keys.test.ts).
+- Added at 3:13 PM MT: the whole `npm test` on d34a109b, the commit that holds the number (nice -n 15, alone): exit 0 in 18.5 minutes; 622 test files passed of 622; 9,548 tests passed, 1 expected fail, 46 skipped, 14 todo; no red. The commit after it changes this report alone.
 - GIANTS HIT 2, as the lead ordered at 2:00 PM MT. The whole `npm test` on f443f1dc (nice -n 15, alone): exit 0 in 18.8 minutes; 621 test files passed of 621; 9,531 tests passed, 1 expected fail, 46 skipped, 14 todo; no red. The level proof on febc9095 (`proof.mjs`, no `--pack made`, the committed replay, data set 4e0298f7, build b7bdb518f, 41,522 steps): exit 0 in 22.7 minutes, 34 pictures written, TO SEE 1 (the Captain's clip, 20 steps with a panel open); every picture byte for byte the committed one of 46281e72 (git sees no change), so none was looked at again.
 
 ### Not done
 
-- The build. The whole `npm test` on this last commit is named in the mail of the rev if it was run.
+- The build.
 - A tighter number by the frames' outline (see PICK). The scene's lift of the bar is the scene agent's (R12, O721).
 - A frozen and a reduced-hit still of each big body in the level: the lead's YES of 2:00 PM MT, once WORLD 11 is on main.
 
