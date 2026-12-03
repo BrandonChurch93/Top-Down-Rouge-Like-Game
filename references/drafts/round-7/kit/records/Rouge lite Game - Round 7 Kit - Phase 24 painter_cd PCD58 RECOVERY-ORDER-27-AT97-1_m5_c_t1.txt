@@ -1,0 +1,16 @@
+PCD58 DRAFT ONLY | Dusk Knight | Phase 24 row 27 | AT97-1_m5_c_t1
+TO: [ROOT TO APPOINT OR KEEP]; DUE: [ROOT]; NO DISPATCH BY PAINTER_CD.
+
+ONE JOB. Record whether to retain the held TIE-1 or authorize its previously prepared exact back-claw question for a proved unexposed reader. First verify the held packet custody and proof; no earlier seating or reading is established. Do not replace the page or judge the seven contour pixels [314,376,317,379) as body or shadow by inference.
+
+Allowed hands: Root-only disposition. No helper named as qualified; painter_ef is specifically withheld for TIE-1 controls under root pick 429.
+
+Root working directions do not approve a look. A test is proved before it judges. Return only the named disposition, precise binding, evidence file/line, time and UNKNOWN if applicability fails. Never send anyone a score, missed control, control identities, archived answers or keys. For a root-only lookup, no helper packet. For a later independent reading, the source context below stays private; root must first bind and prove a new neutral presentation. No paint, generator, admission or page change.
+
+Source/lookup payload (not attachments for a blind reader):
+- MEASURED `r6/clean/AT97-1_m5_c_t1.webp` (1079592 B; SHA-256 `cfd695e0c3e4606ff277af2dc7297db5b52e3fdbf36816100d41f0052376ce5b`); agrees with prior inventory.
+- STATED inventory only; not accessed: `r6/marks/out/pcd42/TIE-1-seats.tar.gz` (1008987 B; SHA-256 a84b445c5aaacc748121fa839a3fa444fd70c091c763b11334a982393660072f).
+- MEASURED `r6/marks/inbox/x_hbb_MW2_shell_inputs/hbb_mw2_shell_inputs_02.tar!AT97-1_m5_before_overlay.png` (1490265 B; SHA-256 `a70d6c525b32afc3b910fe46ff0b3204b727696646c60d45cbbb284f0f7fed51`); agrees with prior inventory.
+- MEASURED `r6/marks/inbox/x_kbb_KBB40_job2/AT97-1_m5_body_matte_d2.png` (3517 B; SHA-256 `e6ee3d1d2f613c6973ed128b8af34960a4775780b55500ec69a2c6e1e9217505`); agrees with prior inventory.
+- MEASURED `r6/marks/inbox/x_kbb_KBB40_job2/AT97-1_m5_paint_fp_d2.png` (1990 B; SHA-256 `8a8aba419904e92477c58f59afa8646eb9ba11d1daaf27d611534c8d5dfc3c6c`); agrees with prior inventory.
+- MEASURED `r6/marks/inbox/x_kbb_KBB40_job2/AT97-1_m5_unwitnessed_d2.png` (1530 B; SHA-256 `7339762606c617ab9da3820a0b0ed60f77ebf53312a16c3c75426c3a6326d459`); agrees with prior inventory.

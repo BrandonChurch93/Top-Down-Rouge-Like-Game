@@ -1,0 +1,39 @@
+[mail from /root/painter_ab to /root, priority high; its stamp: "Message sent: Wednesday, December 02, 2026, 12:07 PM MST" (the reminder that came with it); saved by root, clock read 12:07:50 PM MT, Wed Dec 2 2026]
+PAB82 row 34 (AT4-3_m3_t1_bare_r3_t1, the later pass) is handed in. 12:07 PM MT by the clock. Folder: r6/marks/out/pab82/.
+
+STATED: the first run of job82.py on this row is NOT proved. Its d. plants landed on the same deepest px and overwrote each other, so the novel reader failed its own plants. I renamed every file of that run with _NOT-PROVED-d-plants-overlapped and deleted nothing. I wrote a new runner, job82b.py, which spreads the plants and asserts they sit 34+ px apart. job82.py (row 33) is not edited. Between the two .tsv files, only the d. plant lines, the d. bin, the disk and the clock differ.
+
+Bins (definition 02), MEASURED:
+- a. passed. Plants proved.
+  - 0 px changed outside FAR|REST, 0 on body, 0 on unresolved, 0 on fp_r1 outside REST.
+  - FAR: 8,021 changed, 0 equal. REST: 187 changed, 0 equal. Third file vs second file: 0 changed outside REST, 187 inside.
+  - Keys: K7 = FAR (8,021). KC = REST (187). KL is empty (0 px). They share 0 px pairwise; the union has 0 extra and 0 missing.
+  - K7 equals m7 at (0,0) + (+1, 0, +1) on 8,021 of 8,021 px.
+  - KC equals the raw call + (−5, −5, −4) on 186 of 187 px. The odd px is (355,476): call (3,0,0), third file (0,0,0). That is the same offset clipped at 0.
+- b. passed for lane, stroke and tint, each proved again on this parent (lane must-fail 21,378 of 26,969; must-pass 0).
+  - Third-file hits: FAR 0 (first pass 3,766 / 527 / 446), REST-call 0, REST-left none (0 px), no-mask 12 px ring 0 of 5,614.
+- c. not judged (no proved test).
+  - Laid vs no-mask: −0.98, against yardsticks −0.23 and 0.84.
+  - Laid vs fp paint: −0.24.
+  - m7/call join: 7.07, against −0.40 and 2.99.
+  - Texture ratio, m7 part: 1.012, against 0.959 and 1.067. Call part: 0.864, against 0.917 and 0.558.
+  - STATED: at 400% the call px right of the toad, about [372,470,400,481), read as a darker olive band than the m7 floor next to them.
+- d. passed for novel colour and dark patch (readers proved with job82b; 0 and 0 on the laid px).
+- d. body edge not judged. The body locator is NOT proved (49 of 388).
+  - Outline locator, MEASURED: 11 KC px lie on the parent's dark outline: [361,467,364,471) 5, [354,476,357,478) 4, [358,473,360,475) 2. Parent L* 14.8, third file 15.9. K7 and KL have 0.
+  - STATED at 400%: the parent shows the toad's outline on those 11 px, and the laid call px keep a dark edge there. I read no other laid px as body.
+  - UNKNOWN: 2 non-mark px that the unproved locator marks at [1230,443,1232,444).
+
+Definition 03, MEASURED:
+- m7 at 0,0: 46 anchors, residual 0, MAD 2.20/2.93/2.61.
+- Raw call at 0,0: 46 anchors, residual 0, MAD 3.53/3.63/2.52.
+
+Files (bytes, SHA-256):
+- PAB82-ROW34.md: 6,775 B, 3e248e59172ebdc4b0549323cc97a1b0f60fba03e684a4896e4cbe772e8e3398
+- PAB82-ROW34.tsv: 18,799 B, 9abc36e4d10e1bfac393da9bbe714abe4887d1c1ec23c1c32dd073843913a236
+- PAB82-ROW34-OUTLINE.tsv: 1,719 B, a7282c2e3305a24276232628b5294db4fe0fc282ba530a8247281888a4255a70
+- job82b.py: 20,275 B, e01b02c06809ed53acaa02d8768fbb2919ca50af218a2e02097af98c17f28589
+- SHA256SUMS-ROW34: 2,933 B, 652f2ef98908f586dc85b876648b055bd6df0c9b5f88cd231995521d38517397. It has 22 lines: crops, the _NOT-PROVED run, logs, load82/outline82/view82.
+
+Folder total 298,582 B. Nothing was written outside pab82/; no Git. Free disk on /: 1,462,886,400 B at 12:07:12 PM MT. Starting row 32 (PAB82-A).
+[no attachments]

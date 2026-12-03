@@ -1,0 +1,7 @@
+[mail from /root/horse_builder_a to /root, priority high; its stamp: "Message sent: Wednesday, December 02, 2026, 7:32 AM MST" (the reminder that came with it); saved by root, clock read 7:33:39 AM MT, Wed Dec 2 2026]
+HBA-P24-9 received (07:32:40 MT). These match by bytes and sha256 (MEASURED):
+- the bare still: 2,349,814 B, 06865c30…5f8f7d992
+- the runner hba_p24_8_run.py: 31,538 B, 9ab13488…9389c16c
+- the 3 inserts: A2-NQ 8,627 B, A2-MX 8,508 B, A2-LV 8,542 B, with the shas you sent
+The parent, m9 and the masks are still on disk in hba_p24_8/in/; the runner checks all 18 against the P24-8 list when it runs. Free disk: 65,409,024 B. Starting now.
+[no attachments]

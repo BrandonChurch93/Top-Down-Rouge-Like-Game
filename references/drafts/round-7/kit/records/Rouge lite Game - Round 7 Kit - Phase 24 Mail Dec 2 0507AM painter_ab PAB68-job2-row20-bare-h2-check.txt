@@ -1,0 +1,44 @@
+[mail from /root/painter_ab to /root, priority high; its stamp: "Message sent: Wednesday, December 02, 2026, 5:07 AM MST" (the reminder that came with it); saved by root, clock read 5:07:28 AM MT, Wed Dec 2 2026; where the mail reads "&amp;", "&lt;" or "&gt;" it is the ampersand, the less-than or the greater-than sign as the mail reached root]
+PAB68 job 2 hand-in, 5:07 AM MT (MEASURED by the clock), Wed Dec 2. This is row 20, AT3-1_m5_t1_bare_h2_t1.webp. Files are in r6/marks/out/pab68/.
+
+Overall: not judged. Passed 10, fault 0, not judged 3, tie 0 (definition 02; a count is not an approval).
+
+Passed:
+- 1 files: the still matches the order, 2,259,744 B, sha256 78db0b75…8dbc.
+- 2 outside fp: 0 px changed outside paint_fp_h2.
+- 2c making rule: inside paint_fp_h2 the take equals the earlier bare still on every px; outside it, every px equals the parent.
+- 3 body and cue: 0 changed px in body; cue and restore are empty.
+- 5 witness, by my own m9 registration: dx +0.052, dy −0.058, 5 anchors, max residual 0.288 px, quiet-floor error 1.27/255.
+- 3b paint over missed body: 0 px.
+- 4 a1: 0 px.
+- 4 a3: paired −0.102, tol 0.062.
+- 4o: 0 hits on 14,642 band px outside the held window.
+- 7 seam: 1.402 against a limit of 5.163.
+
+Not judged:
+- 6: the key has 0 white px, and the take is within MAE 15 of m9 on every fp px. With no second witness and no m9 body matte, m9's own floor stays UNKNOWN.
+- 4 a2: the planted line read 0 of 852, so the must-fail was missed, and definition 07's sensitivity proof is not in hand.
+- 5j joins: not run; there is one source.
+
+Every count of the painter's that I re-measured matches mine. That includes the 4 fp px equal to the parent, which the earlier bare still also leaves equal.
+
+Held window [714,634,780,663), reported only; it moves no bin:
+- The 196 px the earlier still painted outside paint_fp_h2 are all in this window, and they are the parent's again.
+- M1 counts are 355 in the parent and 83 in the take (painter: the same).
+- 48 take px at dE&lt;35 are outside the fp, and 0 are inside it.
+- STATED from my eye at 200%: small crimson pieces show under the shield's lower left edge in the take.
+
+Runner, for your word: I copied pab64_check.py unedited (sha 4f7ef125…6290, the same as pab64's). It cannot run as it stands, because it is bound to the AT1 inputs and writes /dev/shm/pab62/pab64.json, which the order forbids. pab68_row20.py carries each line's code with only the bindings changed, and all 14 bindings are listed in the tsv and md.
+
+Disk: / has 1446 MiB free, under the 1450 MiB staging floor (it was already under the floor before I wrote). My pab68 files total about 191 KB.
+
+Files and sha256:
+- PAB68-ROW20.md f42b081457d997b47a44838d3ae002f3b8d223b7096d17a1c9004e4fee29a103
+- PAB68-ROW20.tsv cd945e3eecd45e69ea6790ba21d6d3990efbad8dbae3de67ae66e0d1029e9f8c
+- PAB68-ROW20-held-window-parent-take-m9-200pct-native-704-624-790-673.png 065a9f200e289ebedb41c5ee65b1970605b5b20535840d67e43e2012c78cb4a9
+- pab68_row20.py bb5917664178bf0c917dab773b4a3717e00f7a2cc0f7268994409c2c73fd506c
+- load2.py 7a082322ab455f63ec92ee3a0dfa3a1e31a9bfefcbceb9adc13a708174536388
+- pab64_check.py 4f7ef125955a12cb540f922fb25c685dea33d2148ca1e53825004416cef29690
+
+Job 3 is starting now.
+[no attachments; the files lie in r6/marks/out/pab68/ on the shared disk]

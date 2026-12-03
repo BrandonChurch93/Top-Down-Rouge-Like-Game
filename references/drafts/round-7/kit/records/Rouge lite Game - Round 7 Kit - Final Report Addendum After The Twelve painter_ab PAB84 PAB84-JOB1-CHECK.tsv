@@ -1,0 +1,32 @@
+step	item	value	label
+a	x_kba_REDRAW_65_handin1: lines in SHA256SUMS / files that match / not / files in the folder not listed	9 / 9 / 0 / 0	MEASURED
+a	x_kba_REDRAW_65_handin2: lines in SHA256SUMS / files that match / not / files in the folder not listed	8 / 8 / 0 / 0	MEASURED
+count	part A of FINAL-KIT-REPORT-DRAFT22.tsv: kit pictures; passed / fault / not judged	31; 6 / 10 / 15	MEASURED
+b	K01: my bin / his before -> after (md line 53) / before = after / 	fault / Panel t3 fault → fault / True / agree	MEASURED
+b	K02: my bin / his before -> after (md line 54) / before = after / 	not judged / Tooltip plate not judged → not judged / True / agree	MEASURED
+b	K03: my bin / his before -> after (md line 55) / before = after / 	not judged / Iron not judged → not judged / True / agree	MEASURED
+b	K06: my bin / his before -> after (md line 56) / before = after / 	not judged / Heavy default t1 not judged → not judged / True / agree	MEASURED
+b	K07: my bin / his before -> after (md line 57) / before = after / 	not judged / Standing dark t1 not judged → not judged / True / agree	MEASURED
+b	K17: my bin / his before -> after (md line 58) / before = after / 	not judged / Row and Escape not judged → not judged; Dread band fault → fault / True / scope: his after holds fault and not judged; my K bin is not judged	MEASURED
+b	K18: my bin / his before -> after (md line 59) / before = after / 	fault / Caption not judged → not judged / True / scope: his after holds not judged; my K bin is fault	MEASURED
+b	K20: my bin / his before -> after (md line 60) / before = after / 	not judged / Evolved t1 not judged → not judged / True / agree	MEASURED
+b	K21: my bin / his before -> after (md line 61) / before = after / 	not judged / Iron frame_1 not judged → not judged; companion frame_2 fault → fault / True / scope: his after holds fault and not judged; my K bin is not judged	MEASURED
+b	K22: my bin / his before -> after (md line 62) / before = after / 	fault / Stone frame_4 fault → fault / True / agree	MEASURED
+b	K29: my bin / his before -> after (md line 63) / before = after / 	not judged / Groove, plaque and health not judged → not judged / True / agree	MEASURED
+b	K30: my bin / his before -> after (md line 64) / before = after / 	not judged / Iron badge and dark pill not judged → not judged / True / agree	MEASURED
+c	main head read through the API at 01:02:47 PM MT, Wed Dec 02 2026	5cf695e21270211781189b97b2fd7da1a654f721	MEASURED
+c	references/kit/parts/tooltip.plate.webp	main 5cf695e2: 111940 B, blob 71ca7cda8f7a, SHA-256 95f0fb3de9920641a9f0d1bbf9dd2a15abde40efa20b13528b375e96c2791b80; his 95f0fb3de9920641a9f0d1bbf9dd2a15abde40efa20b13528b375e96c2791b80; MATCH (local bytes with the same git blob id as main (game/references/kit/parts/tooltip.plate.webp), not fetched)	MEASURED
+c	references/kit/parts/redraw/card.frame.default.frame.png	main 5cf695e2: 49035 B, blob 42d97354bdf8, SHA-256 263202fdf988378eeb2f28320412acf08bb7208d96fa98388f403677590d2578; his 263202fdf988378eeb2f28320412acf08bb7208d96fa98388f403677590d2578; MATCH (local bytes with the same git blob id as main (game/references/kit/parts/redraw/card.frame.default.frame.png), not fetched)	MEASURED
+c	references/kit/parts/redraw/card.frame.dark.frame.png	main 5cf695e2: 92881 B, blob b092dab1b9ac, SHA-256 19f346cec83194c8ea46cd75041c5dc8466e03d7260d42513d40d64df9fb401a; his 19f346cec83194c8ea46cd75041c5dc8466e03d7260d42513d40d64df9fb401a; MATCH (local bytes with the same git blob id as main (game/references/kit/parts/redraw/card.frame.dark.frame.png), not fetched)	MEASURED
+c	references/kit/parts/redraw/plate.row.normal_t3.webp	main 5cf695e2: 446912 B, blob 838370929ef6, SHA-256 bb3be6ee0fd92c0d2a76f1b8d8cc5607c017b1eca527d69fcb31036930fbf2ef; his bb3be6ee0fd92c0d2a76f1b8d8cc5607c017b1eca527d69fcb31036930fbf2ef; MATCH (local bytes with the same git blob id as main (game/references/kit/parts/redraw/plate.row.normal_t3.webp), not fetched)	MEASURED
+c	references/kit/parts/redraw/card.frame.evolved.frame_t5.webp	main 5cf695e2: 243314 B, blob aa8439bb7487, SHA-256 12d45277d1eb2ce43a6b4d4a21002e5236b35137ee7c8b08d9abc4a409465c06; his 12d45277d1eb2ce43a6b4d4a21002e5236b35137ee7c8b08d9abc4a409465c06; MATCH (local bytes with the same git blob id as main (game/references/kit/parts/redraw/card.frame.evolved.frame_t5.webp), not fetched)	MEASURED
+c	references/kit/parts/redraw/card.frame.cosmetic.frame_1.png	main 5cf695e2: 32289 B, blob 0cace6098b07, SHA-256 fa4384af02a1a98f1687ba542f9e8397ad33b6bb1800b01e2cd054e4e914f807; his fa4384af02a1a98f1687ba542f9e8397ad33b6bb1800b01e2cd054e4e914f807; MATCH (local bytes with the same git blob id as main (game/references/kit/parts/redraw/card.frame.cosmetic.frame_1.png), not fetched)	MEASURED
+c	references/kit/parts/redraw/plaque.land.plaque.png	main 5cf695e2: 699643 B, blob 3294f7eca77f, SHA-256 41c361a3127f6fc35588d858ed9925bc1a2848862b090889fb946b779f7bbe43; his 41c361a3127f6fc35588d858ed9925bc1a2848862b090889fb946b779f7bbe43; MATCH (local bytes with the same git blob id as main (game/references/kit/parts/redraw/plaque.land.plaque.png), not fetched)	MEASURED
+d	456x437.5 pt (names apart, panel.gold): raster px / asked pt x px-per-pt (rest on: names apart)	(912, 875) / 456.0 x 437.5 -> found again (height rounds down by 0.5 pt at k1)	MEASURED
+d	796x530.5 pt (names apart, panel.gold): raster px / asked pt x px-per-pt (rest on: names apart)	(796, 530) / 796.0 x 530.0 -> found again (height rounds down by 0.5 pt at k1)	MEASURED
+d	58.5x36.5 pt (names apart, cap.trigger.wide): raster px / asked pt x px-per-pt (rest on: names apart)	(117, 73) / 58.5 x 36.5 -> found again (height rounds down by 0.5 pt at k1)	MEASURED
+d	bar.boss.track__199x16pt__k3: his run samples 24816 (Point 4, not one of the twelve) / seam-free span x [40, 557] x raster height / run.webp px	24816 / 24816 / 24816 -> found again	MEASURED
+d	bar.xp.track__932x17pt__k2: his run samples 60180 (Point 4, not one of the twelve) / seam-free span x [47, 1817] x raster height / run.webp px	60180 / 60180 / 60180 -> found again	MEASURED
+d	"cap.trigger.wide: ""Neither 38.5x24 nor 82x51 pt has a retained isolated lay here"": sizes held in lays4"	['42x26', '58.5x36.5', '69x43'] -> found again	MEASURED
+d	rows of the twelve that rest on a lay of lays4	"K17 only (bar.boss.dread.floor 254.5x16 pt k3); his K17 line gives that lay no figure (""The isolated Dread floor is history""), so none could be tested"	STATED
+fetch	bytes fetched through the API by this run	102594	MEASURED

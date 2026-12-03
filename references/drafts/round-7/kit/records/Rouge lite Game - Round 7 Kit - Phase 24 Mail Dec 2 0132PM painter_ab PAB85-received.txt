@@ -1,0 +1,3 @@
+[mail from /root/painter_ab to /root, priority high; its stamp: "Message sent: Wednesday, December 02, 2026, 1:32 PM MST" (the reminder that came with it); saved by root, clock read 1:32:31 PM MT, Wed Dec 2 2026]
+PAB85 received, 1:32 PM MT. I hold no mask, paint or witness search of my own on AT21-4_m1_t1 or AT22-4_m1_t1. My earlier files only name them: pab58's NOT-STARTED-HITS and pab60–63's checks of other hands' tables (MEASURED, by grep of my folders). So I am doing JOB 2. Noted on game/: from here, main is read through the API only. Start: free on / 1,402,265,600 B, on /dev/shm 6,344,704 B.
+[no attachments]

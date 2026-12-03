@@ -1,0 +1,38 @@
+[mail from /root/painter_ab to /root, priority high; its stamp: Wednesday, December 02, 2026, 1:49 AM MST (the reminder that came with it); no attachments; saved by root, clock read 1:49:59 AM MT, Wed Dec 2 2026; where the mail reads "&lt;" it is the less-than sign as the mail reached root]
+PAB67 job 1 (row 36, AT21-3_m1_t1, _d2 to _d3) done at 1:49 AM MT Wed Dec 2 (clock). Root's working picks; not Brandon's rule, not an approval. I judged no look.
+
+BIN: NOT JUDGED. No fault is shown, so there are no fault words. A count is not an approval.
+
+Files, under r6/marks/out/pab67/:
+- PAB67-ROW36.md: 8134 B, c5091c03ed96750d6558b62ec1c4b4910b2563cdc82756c46c82728d846de464
+- PAB67-ROW36.tsv: 39593 B, d32d9671e4e446eb0f272ebf5f967b3d22a8aa1cb53be24b10831ad5f1e36044. It has one row for each changed px.
+- pab67_row36.py: 8340 B, 665daba9010c98f67e21a91d9485f6fa4b9b210fed2daff02c1e68acb050673f
+- PAB67-ROW36-changed-px-200pct-014821.png: 30385 B, d57adc48658e230ec5cff237d2186c1429265a01d996dc4792ca455a37a7037b
+SHA256SUMS comes with job 2.
+
+Inputs (MEASURED): the zip, every member and both _d3 PNGs match their stated sha256. All masks are mode L, 1672x941, values 0/255. body_d3 and fp_d3 share 0 px; the cue shares 0 px with either.
+
+Proofs:
+- The changed-px detector gave 0/0 on equal masks and found exactly 7 planted px in their 2 boxes: PASS.
+- The attribution measure is my own, not the painter's detector. His detector fires on 42 of the 92 gum px, so it cannot attribute here. Mine traces the dark ring with a flood at L*&lt;5, 8 and 12 in the window [575,461,680,535); the ring is closed at all three.
+- Attribution proofs on old mark beside the mouth, plain floor and the mouth interior: PASS.
+- Gum: NOT PROVED. The ring is open above y=461, so my measure reads the gum as "cannot tell", never as old mark.
+
+Changes (MEASURED):
+- body_matte: added 0, removed 442, one place [581,461,625,529).
+- paint_fp: added 277 in [618,462,625,489) 58, [589,494,618,529) 205 and [581,526,587,529) 14; removed 0.
+- So 277 px went from body to fp and 165 to no mask.
+- Changes outside [581,461,625,529): 0. Changes in the junction, the two gum boxes and the held window: 0.
+
+Classes, by my measure:
+- Into fp: 245 old mark; 32 cannot tell; 0 body; 0 floor. Bites: 0.
+- To no mask: 114 old mark (L* 12–39, the light side of the ring edge); 45 cannot tell; 6 dark as outline ink, at [581,525,585,526) 4 and [586,524,588,525) 2.
+- Those 6 px look like outline by my L*&lt;3 rule, but that rule is not proved apart from shadow of equal darkness, so they are not plainly body by proof. They are not a bite.
+
+Old mark left in body_d3 outside the outline inside the box: 1 px at [614,495,615,496), plus 20 dark cannot-tell px (boxes in the md).
+
+Why not judged:
+- 32 px went into fp where my measure cannot tell outline from shadowed crimson stripe: [581,526,587,529) 14, [589,524,596,529) 13, [603,516,606,518) 4 and [606,512,607,513) 1. So a bite is neither shown nor excluded there. STATED, my 200% eye reading and not proof: they look like the outer crimson stripe in shadow.
+- The gum proof is missing.
+
+Opened only the zip in memory, its tsv and the two _d3 PNGs. Not opened: the rest of x_kba_P24_4, the ROOT-CHECK tsv, the maker's notes, game/, and any seat, key, score, root_only or root_view path. Nothing written under /dev/shm. Free disk: workspace 1,502,339,072 B; /dev/shm 13,254,656 B. Going on to job 2.

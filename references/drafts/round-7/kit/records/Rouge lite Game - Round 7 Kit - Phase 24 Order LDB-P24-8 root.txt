@@ -1,0 +1,94 @@
+LDB-P24-8 | root to look_developer_b | Written 10:45:50 AM MT, Wed Dec 2 2026
+Receipt first: answer "LDB-P24-8 received" at priority high.
+
+This is Round 6 work (Phase 24, the removal of the old ground marks), not kit work. The order below was drafted by the helper who keeps the path table and is routed by root word for word; root filled five places in it: this head, the job name (twice), the list of what is attached and the due line. Nothing here is Brandon's rule.
+
+Root's own check of the draft, by code, before sending (MEASURED): the parent, the two witnesses and the five masks are the files named, by bytes and SHA-256; the px counts and boxes of the five masks, the three overlaps (0, 0 and 0), the old mark inside the footprint and its ring, the old mark under unsupported floor and the old mark outside both are as root counts them; each of the 24 lines quoted from a record stands in that record at the line named. Not counted again by root: the split of the footprint between the two witnesses (m12 first, m9 only, neither). Root checked only that its three figures add up to the footprint. Your own proof of step 3 decides it.
+
+The paths in the order are places on root's disk. The files reach you as attachments under their own names.
+
+One thing first (root's working pick, not an approval). You worked on this still before; the table of the helper who keeps the path has you as "earlier Queue C b3 v2 maker on exact still", and says NO to you as its painter on that ground. Root seats you all the same, on its working pick 404 of Dec 1: the line that keeps hands apart binds the hand that checks, not the hand that paints. Another hand, with no record on the still, checks your picture afterwards. So paint from the attached files only: open none of your earlier masks, traces, readings or takes of this still, and none of another hand's. If a place of the attached masks looks wrong to you now, on the parent as attached, say where in one line of your record, as STATED, and paint as ordered.
+
+Step 4 as root takes it: this pass is fed by the two witnesses only. No generator call is made on this order.
+
+ONE JOB LDB-P24-8: the bare floor of AT4-3_m1_t1 (Phase 24 row 32). Paint only; do not cut, push or change a page file. Root's working picks are not approvals or Brandon's rule. A test is proved before it judges (Project Planner).
+
+Why now: look_developer_a made the new _w1 and horse_builder_a froze his independent _f1, then compared them and handed in _r1 (HBA-P24-11). Use only this resolved set. Exact attachments named below are for root to pack.
+
+MEASURED by PCD55: all five masks are native 1672x941 mode L with values 0/255. Footprint 34492 px [355,431,1202,486), containing 21181 old-mark px and 13311 ring px; 0 px - beyond the permitted supported-mark 8 px disc. Required overlaps paint×body, paint×unresolved, paint×unsupported = [0, 0, 0]. No separate staying-cue mask was supplied; the earlier order required one only if present (r6/marks/briefs/dec01_p24/HBA-P24-10_sent.txt:27), so no numeric cue-overlap from a file is claimed. Do not copy any cue.
+
+LEAVE ALONE, OLD MARK UNDER UNSUPPORTED FLOOR: 4492 px [342,445,1374,472); pieces (px, box) [(4172, '[1185,445,1374,471)'), (320, '[342,446,361,472)')]. It stays visibly the parent's here until a proper witness is found. That is not a paint fault. Old mark outside footprint and outside unsupported: 19 px [340,449,351,470); also stays the parent's. Body×unresolved: 0 px -; neither is painted.
+
+HBA-P24-11's own final overlap/held lines, beside ours:
+- r6/marks/inbox/x_hba_P24_11_row32/HBA-P24-11 AT4-3_m1_t1.tsv:92 | old mark inside unsupported floor: px / box / parts | 4492 / [342,445,1374,472) | [2, [[4172, [1185, 445, 1374, 471]], [320, [342, 446, 361, 472]]]]
+- r6/marks/inbox/x_hba_P24_11_row32/HBA-P24-11 AT4-3_m1_t1.tsv:97 | body&fp ; fp&unresolved ; fp&unsupported | 0 ; 0 ; 0 | expected 0 ; 0 ; 0
+
+HBA-P24-11 words for the held and hard-to-read places (STATED by horse_builder_a; counts inside the quotation are his, not newly inferred from its box):
+- r6/marks/inbox/x_hba_P24_11_row32/HBA-P24-11 AT4-3_m1_t1.md:33: [322,500,337,513), 105 px, only the maker's: a pure-black wedge between two toes (L* 1.5). I cannot tell ink outline from cast shadow, and the witnesses show a toe there. The 35 px inside the window (y < 506) go into unresolved; the part below the window stays as in the base.
+- r6/marks/inbox/x_hba_P24_11_row32/HBA-P24-11 AT4-3_m1_t1.md:42: [342,451,350,464), 74 px, only mine. Mine is right: both witness sacs cover these px (a* 12 and 7), so no witness shows floor.
+- r6/marks/inbox/x_hba_P24_11_row32/HBA-P24-11 AT4-3_m1_t1.md:43: Five places only mine, kept unsupported as cannot tell: [1204,437,1320,441) 152 px; [351,438,394,480) 276 px; [1345,439,1382,478) 105 px; [1309,476,1335,479) 28 px; [1196,477,1248,479) 70 px.
+- r6/marks/inbox/x_hba_P24_11_row32/HBA-P24-11 AT4-3_m1_t1.md:44: At 400% I saw floor in parts of them: m12 below the lane start, and m9 on the far tip's arc.
+- r6/marks/inbox/x_hba_P24_11_row32/HBA-P24-11 AT4-3_m1_t1.md:45: My code rule for "witness shows bare floor" failed its own proof (FAULT below), so I cannot name a witness px by px. By step 05 they stay unsupported, which is the base.
+- r6/marks/inbox/x_hba_P24_11_row32/HBA-P24-11 AT4-3_m1_t1.md:48: [340,449,348,465), 42 px (41 only mine). Mine is right: same px as the first body place plus the sac rim. Sac rim and lane blend cannot be told apart at 1–2 px.
+- r6/marks/inbox/x_hba_P24_11_row32/HBA-P24-11 AT4-3_m1_t1.md:49: [345,452,350,463), 20 px, only the maker's. The maker is right: 20 black px (L* 3) on the sac outline, which my set held as old mark and unsupported floor. I cannot tell outline from lane there, so they go to unresolved.
+- r6/marks/inbox/x_hba_P24_11_row32/HBA-P24-11 AT4-3_m1_t1.md:64: My old-mark px that the maker leaves out, inside unsupported floor, in the far half of the window: 4,658 px [1170,445,1374,471). STATED at 200%: this reads as the old mark on the parent, the pink lane with its white lines and glow, to its end at about x 1374.
+- r6/marks/inbox/x_hba_P24_11_row32/HBA-P24-11 AT4-3_m1_t1.md:70: My clear-floor rule is: no lane hue within 3 px; no witness px of L* < 12 within 2 px; L* within 8 of the parent. Its proof was placed before the run and failed:
+- r6/marks/inbox/x_hba_P24_11_row32/HBA-P24-11 AT4-3_m1_t1.md:71: The must-pass floor box [1100,500,1150,520) reads 0.891 in m9 and 0.358 in m12, against a need of 0.90. That box lies inside the m12 ellipse's hull, so the placement was bad.
+- r6/marks/inbox/x_hba_P24_11_row32/HBA-P24-11 AT4-3_m1_t1.md:72: The must-fail m12 hatch box [1200,440,1300,470) reads 0.235, against a limit of 0.10.
+- r6/marks/inbox/x_hba_P24_11_row32/HBA-P24-11 AT4-3_m1_t1.md:73: The m9 splash must-fail passes at 0.003.
+- r6/marks/inbox/x_hba_P24_11_row32/HBA-P24-11 AT4-3_m1_t1.md:75: The rule is not proved. I did not re-place a box or tune a threshold. Run 1 had used it to make five places partly supported, and had also changed 70 px of unresolved outside the window.
+- r6/marks/inbox/x_hba_P24_11_row32/HBA-P24-11 AT4-3_m1_t1.md:77: Resolve run 2 (08:51:10, the run sent) has the code drop any split whose proof failed, and confines all changes to the window. Run 1's rows and masks are in the zip.
+The step-04 comparison extent in the quotation and the resolved old-mark × unsupported count are different sets; do not use the former as the unchanged-pixel count. The clear-floor proof fault above withheld the proposed splits; do not revive them.
+
+WITNESS PLAN (reprove before copying): the _f1 hand registered both at (0,0) integer, no resample, no stretch; m12 is narrower and its unsupported edge is not paint evidence. His 96x96 anchor readings (the HBA TSV carries the coordinates and per-anchor shifts):
+- r6/marks/inbox/x_hba_P24_10_row32/HBA-P24-10 AT4-3_m1_t1.md:33: m12: 10 anchors of 96x96 away from the toad, the lane and the witness marks. 10/10 are consistent; median (dy,dx) (0.02, 0.12); max residual 0.32 px. Quiet-floor error after sigma-25 blur is 3.49/255 (limit 9).
+- r6/marks/inbox/x_hba_P24_10_row32/HBA-P24-10 AT4-3_m1_t1.md:34: m9: 10/10 consistent; median (−0.02, 0.10); residual 0.23 px; quiet floor 5.79/255. Quiet px: 687,314.
+- r6/marks/inbox/x_hba_P24_10_row32/HBA-P24-10 AT4-3_m1_t1.md:35: Both are used at integer (0,0), with no resample. Proofs: parent vs itself 0; m12 rolled (2,3) is found (−2.05, −2.55); the quiet-floor must-fail of +20 reads 23.47/255.
+His stage-one guard uses each witness's own traced toad widened by 12 iterations and own mark hull widened by 6 iterations (runner's default cross; not a Euclidean disc). The old stage-one pair was (29663, 4847, 0) (m12 preferred, m9 only, neither), matching his record. MEASURED on the resolved footprint using the same read-only guards:
+- m12 primary, including overlap with m9: 29663 px [356,431,1075,486). 8-connected parts (px, box): [(29663, '[356,431,1075,486)')].
+- m9 supplemental only: 4829 px [355,436,1202,480). 8-connected parts (px, box): [(4776, '[1071,436,1202,480)'), (48, '[355,438,363,466)'), (2, '[367,476,369,477)'), (3, '[392,477,395,480)')].
+- neither reconstructed guard says clear: 0 px -. 8-connected parts (px, box): [].
+This is a routing map from the stage-one guards, not independent proof of bare floor at every px. HBA's later clear-floor rule failed; no held place is released by this replay. The mask order used these files for registration only (r6/marks/briefs/dec01_p24/HBA-P24-10_sent.txt:16,38–39). Use their paint-source role only on receipt of this new root order and after proving same visible floor in the assigned area. Exclude both witness figures, marks, shadows where not matched and all uncertain samples; no paint by inference.
+
+DO
+1. Check the picture and mask packets against the bindings below. Confirm the shared px before paint. No widen, no put-back, no edit of any mask.
+2. Start from AT4-3_m1_t1.webp; paint only AT4-3_m1_t1_paint_fp_r1.png. The unsupported, unresolved and body regions and all other px outside the footprint keep the parent's RGB.
+3. Use m12 first only on proved clear matched support, and m9 only where it proves clear matched floor that m12 cannot show; name both in the source TSV. Register afresh on common unchanged floor away from bodies and both marks; give dx, dy, max residual, anchors and a close check along the footprint. Declare witness guard widths and how their figures, cues, old marks and shadows are excluded. Reject a witness that does not register; any other moment is only admissible if independently proved on the same terms and named by its SHA-256. A painted or generated plate is not a witness.
+4. The resolved plan expects all footprint px witnessed. If a location inside it cannot be witnessed after your own proof, report its px and box, stop and wait for root before any generator call or mask change. Never generate, borrow or retouch floor in unsupported or unresolved px outside it. No blur. If root later orders a generator route, that is a separate scope decision, including the two-try cap.
+5. Save losslessly as AT4-3_m1_t1_bare_r1_t1.webp. Do not overwrite any file or earlier take.
+6. Decode saved still and count changed RGB px against the parent inside footprint and equal px in it; outside footprint, in body, in unresolved and in unsupported each must be 0 changed.
+7. Prove a lane-colour detector and a white-line detector on this parent with a known-mark must-fail and genuine clean floor must-pass; name proof boxes and declare an unproved channel UNKNOWN. Read within the footprint (any proved hit is a take fault; name the source), and in the unmasked ring within 12 px (a proved hit is a STOP for masks; report with no picture). Report body, unresolved and unsupported pixels within 12 px separately without judgment, as well as the intentionally retained old-mark region: it is not an unmasked hit.
+8. Look at 200% along the full edge and at the m12/m9 join: report seams, texture steps, tone steps and anything imported from the witnesses. At a cast-shadow crossing report place and mean RGB of the laid side and adjacent unpainted 3 px band. This is not a look approval. An independent hand takes lines a.–d. as in r6/marks/briefs/dec01_p24/PAB75_sent.txt:23–28.
+
+SEND BACK, one mail at priority high (attachments, each at most 3,400,000 B, at most 10 a message)
+- AT4-3_m1_t1_bare_r1_t1.webp and its sha256;
+- the counts of step 6, MEASURED;
+- "witness on N% of the footprint", the px with no witness, and a 1-bit key PNG of that part (AT4-3_m1_t1_unwitnessed_key_r1.png);
+- as a small tsv: which source (witness or generator take; dx, dy, residual, px covered) fed which part, and which you rejected and why;
+- what steps 7 and 8 read, and where, with the proof of step 7;
+- generator calls made, failed calls, and takes kept, with bytes and sha256 and where they lie;
+- one before and after sheet at 200% over the footprint (AT4-3_m1_t1_qa_200_r1.jpg);
+- one record, "LDB-P24-8 AT4-3_m1_t1.txt": the above, your words to the generator, the clock before and after, and one line on what could not be done as written and what you did instead.
+Disk: keep the raw takes where you have room and say where; delete no take and no record to make room; if a take cannot be kept, stop and say so before the call.
+You do not judge your own picture. Another hand checks it; any part still lacking witness goes back to root (P8-D3). A count is not an approval, and only Brandon approves a look.
+Labels MEASURED / STATED / UNKNOWN; clock by TZ=America/Boise date; give your free disk when you answer; no Git; nothing addressed to Brandon or to another helper.
+
+
+Attached, 10 loose files under their own names and no archive: the three pictures, the five masks and two of the second hand's records, HBA-P24-11 AT4-3_m1_t1.md (7803 B, SHA-256 782f18ae8e133773bbc93e470be7e29dfb9b1ff10e39a93c2e7fd38b3f96cd8b) and HBA-P24-11 AT4-3_m1_t1.tsv (20134 B, SHA-256 2f9e2b06df4aef43e287d524bfc1195dcaa4f17832f829fd3f0545761af02d46). The third record named in the last line below, HBA-P24-10 AT4-3_m1_t1.md, is not attached, since one mail takes ten files at most; what this order needs of it is quoted above. Exact loose-file bindings:
+- PARENT r5/clean/AT4-3_m1_t1.webp | 1672x941 | 648052 B | SHA-256 814a57c75a75fc1ab61e3b5ea362e25c760f049e4582b94471283ff3eaeef2a9 | matches r6/marks/briefs/dec01_p24/HBA-P24-10_sent.txt:35
+- PRIMARY r5/clean/AT4-3_m12_t1.webp | 1671x941 | 569250 B | SHA-256 34756df04e5626479361030cd009de0d82938e9a5c3fc1456b6b0da0cb469552 | matches r6/marks/briefs/dec01_p24/HBA-P24-10_sent.txt:38
+- SUPPLEMENTAL r5/clean/AT4-3_m9_t1.webp | 1672x941 | 556722 B | SHA-256 10a6974c7d1471b00f810bb7199dfca08298c7c163a2a45e22b53c086b8c4c87 | matches r6/marks/briefs/dec01_p24/HBA-P24-10_sent.txt:39
+- r6/marks/inbox/x_hba_P24_11_row32/AT4-3_m1_t1_body_matte_r1.png | PCD55 MEASURED 36882 px [80,344,362,557) | 3055 B | SHA-256 db1c2763943d82f4153749b0880897129a92975362c999481465b85942a8eecf
+  HBA-P24-11 r6/marks/inbox/x_hba_P24_11_row32/HBA-P24-11 AT4-3_m1_t1.tsv:2 MEASURED: 36882 px [80,344,362,557) | bytes 3055 sha256 db1c2763943d82f4153749b0880897129a92975362c999481465b85942a8eecf mode L 1672x941 values [0, 255] | MATCH.
+- r6/marks/inbox/x_hba_P24_11_row32/AT4-3_m1_t1_old_mark_r1.png | PCD55 MEASURED 25692 px [340,439,1374,478) | 2185 B | SHA-256 00235712811051f30f07834a3c04085ad73ddec0266c9c44e5115ddd463172ce
+  HBA-P24-11 r6/marks/inbox/x_hba_P24_11_row32/HBA-P24-11 AT4-3_m1_t1.tsv:3 MEASURED: 25692 px [340,439,1374,478) | bytes 2185 sha256 00235712811051f30f07834a3c04085ad73ddec0266c9c44e5115ddd463172ce mode L 1672x941 values [0, 255] | MATCH.
+- r6/marks/inbox/x_hba_P24_11_row32/AT4-3_m1_t1_paint_fp_r1.png | PCD55 MEASURED 34492 px [355,431,1202,486) | 2157 B | SHA-256 97c7fb3f4971d085614eeb537bb763a0c9a6fd09b3709e3443f1aaf453e48188
+  HBA-P24-11 r6/marks/inbox/x_hba_P24_11_row32/HBA-P24-11 AT4-3_m1_t1.tsv:4 MEASURED: 34492 px [355,431,1202,486) | bytes 2157 sha256 97c7fb3f4971d085614eeb537bb763a0c9a6fd09b3709e3443f1aaf453e48188 mode L 1672x941 values [0, 255] | MATCH.
+- r6/marks/inbox/x_hba_P24_11_row32/AT4-3_m1_t1_unresolved_r1.png | PCD55 MEASURED 182 px [322,439,361,506) | 1795 B | SHA-256 0f7b9ebc4e0dcedc59d2e835f452512e0c85747713340b69dd666e4893b5b0b8
+  HBA-P24-11 r6/marks/inbox/x_hba_P24_11_row32/HBA-P24-11 AT4-3_m1_t1.tsv:5 MEASURED: 182 px [322,439,361,506) | bytes 1795 sha256 0f7b9ebc4e0dcedc59d2e835f452512e0c85747713340b69dd666e4893b5b0b8 mode L 1672x941 values [0, 255] | MATCH.
+- r6/marks/inbox/x_hba_P24_11_row32/AT4-3_m1_t1_unsupported_floor_r1.png | PCD55 MEASURED 7881 px [340,437,1382,480) | 1957 B | SHA-256 faa2c5142ac2e1f8dc21ea99439312b97c2cd626e620414689c825ace2a2e3f8
+  HBA-P24-11 r6/marks/inbox/x_hba_P24_11_row32/HBA-P24-11 AT4-3_m1_t1.tsv:6 MEASURED: 7881 px [340,437,1382,480) | bytes 1957 sha256 faa2c5142ac2e1f8dc21ea99439312b97c2cd626e620414689c825ace2a2e3f8 mode L 1672x941 values [0, 255] | MATCH.
+- HBA records: r6/marks/inbox/x_hba_P24_11_row32/HBA-P24-11 AT4-3_m1_t1.md; r6/marks/inbox/x_hba_P24_11_row32/HBA-P24-11 AT4-3_m1_t1.tsv; r6/marks/inbox/x_hba_P24_10_row32/HBA-P24-10 AT4-3_m1_t1.md.
+
+DUE: 12:00 PM MT, Wed Dec 2. One mail to root at priority high.
+[sent by root with message_agent to /root/look_developer_b at priority high, with 10 attachments (/dev/shm/attach_ldbp248/); clock after the send 10:45:53 AM MT, Wed Dec 2 2026; result: {"target":"/root/look_developer_b","delivered":true}; 17243 characters]

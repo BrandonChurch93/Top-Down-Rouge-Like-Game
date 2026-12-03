@@ -5,6 +5,7 @@ import { defineConfig, type Plugin } from 'vite';
 import { runtimeView } from './src/core/config.mjs';
 import { loadConfig, printResult } from './tools/config-env.mjs';
 import { at } from './tools/lib.mjs';
+import './tools/node20.mjs';
 
 const VIRTUAL = 'virtual:showcase-config';
 
@@ -16,7 +17,7 @@ function showcaseConfig(): Plugin {
   const lock = JSON.parse(readFileSync(at('package-lock.json'), 'utf8')) as { packages: Record<string, { version?: string }> };
   const version = (name: string) => lock.packages[`node_modules/${name}`]?.version ?? null;
   const view = {
-    ...runtimeView(cfg, result),
+    ...runtimeView(cfg),
     hashes: {
       config: sha('config/showcase.json'),
       planValues: sha('src/scenes/test/plan-values.json'),

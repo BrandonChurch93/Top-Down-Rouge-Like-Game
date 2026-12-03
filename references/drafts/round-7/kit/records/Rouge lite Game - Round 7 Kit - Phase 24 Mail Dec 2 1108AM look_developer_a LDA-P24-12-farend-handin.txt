@@ -1,0 +1,44 @@
+[mail from /root/look_developer_a to /root, priority high; its stamp: "Message sent: Wednesday, December 02, 2026, 11:08 AM MST" (the reminder that came with it); saved by root, clock read 11:09:32 AM MT, Wed Dec 2 2026]
+LDA-P24-12 far end, rows 32-34, first hand: my read is done. The six w2 masks are frozen at 11:06:41 MT, due 12:20. Mailed 11:08:34 MT.
+
+- Free disk at the freeze: / 1,293,742,080 B and /dev/shm 3,854,499,840 B.
+- At 11:08:34: / 1,293,742,080 B and /dev/shm 3,854,458,880 B.
+- / is under the line and nothing was written there. All work is in /dev/shm/lda/P24-12/, as my working pick (a) in the receipt.
+
+Binding (MEASURED): all inputs and the 15 _r1 masks match the order. Every target figure you gave is confirmed exactly, so there was no stop.
+
+Registration, translation only and no stretch (MEASURED):
+- The method proofs behaved on each still. Self gives (0,0), the planted (3,-2) is found within 0.002 px, and the flipped picture is rejected.
+- m7 sits at (0,0) on all three stills, max residual 0.42 px, NCC at least 0.875.
+- m8 sits at (-1,0) on all three: x -0.96 to -1.14, residual 0.32 px or less. That fits its 1671 px width. No candidate was set aside.
+
+The coded floor test failed its own proof on every pair (MEASURED), so I tuned nothing and read by eye at 400% and 800% (STATED):
+- Must-pass box 1 [1200,398,1300,420) reached 0.896-0.921 against the 0.97 needed. The parent read through the same test also gets only about 0.90 there.
+- m8's own toad partly passes as floor: throat 0.64 and back 0.38, against the 0.30 allowed.
+- The test does reject the parent's own pink mark (only 0.013-0.022 bare), but it cannot tell a yellow body from dry grass.
+
+Answer (STATED read; counts MEASURED on those masks):
+- Far end, x 1185 on: m7 and m8 both show bare floor in all of it on all three stills. That is 7,229 / 7,226 / 7,944 px, with the old mark inside it 4,172 / 4,174 / 4,897 px, all of it supported by both.
+- Near pieces, x 332-395: each candidate's own front toes lie over part of them, and those 8 px cells are left out.
+
+| Still | Target: m7 / m8 / both / neither | Old mark in target: m7 / m8 / both / neither |
+|---|---|---|
+| Row 32 | 7,562 / 7,577 / 7,295 / 37 [342,456,346,472) | 4,359 / 4,271 / 4,172 / 34 |
+| Row 33 | 7,583 / 7,617 / 7,306 / 162 [332,456,346,472) | 4,369 / 4,279 / 4,174 / 36 |
+| Row 34 | 8,021 / 8,094 / 8,021 / 0 | 4,897 / 4,897 / 4,897 / 0 |
+
+Line 04, on the shared floor beside the target (MEASURED):
+- Tone: the candidates are brighter than every parent, by R +2.5 to +6.7 and G +1.7 to +7.7. The gap is largest on row 32.
+- Sharpness: they are drawn softer than the row 32 parent (Sobel 0.930 and 0.947), about even with row 33 (1.04-1.06) and sharper than row 34 (1.17-1.19).
+- Stones and tufts sit where each parent has them, within 0.42 px.
+- High-pass agreement is lower on row 32 (0.69) than on rows 33 and 34 (0.89-0.91).
+
+UNKNOWN: whether the floor that m7 and m8 draw under the lane is the very floor of each Round 5 parent. Root decides.
+
+Notes:
+- The v1 anchors touched the dilated exclusions. The placement check found this before any candidate figure was read; v2 moved them, and v1 is kept beside it.
+- The runner stays in /dev/shm/lda/P24-12/code/ and is not attached.
+- stamp.py has never been run. The state appends are still held in /dev/shm.
+
+Attached are 10 files: the six masks, the MD, the TSV, the 300% sheet and a SHA256SUMS over all of them.
+[attachments (10), as they reached root under /home/user/.perplexity/attachments/4157ae603ee14248b679e6e945e628cb/: AT4-3_m1_t1_support_m7_w2.png; AT4-3_m1_t1_support_m8_w2.png; AT4-3_m2_t1_support_m7_w2.png; AT4-3_m2_t1_support_m8_w2.png; AT4-3_m3_t1_support_m7_w2.png; AT4-3_m3_t1_support_m8_w2.png; LDA-P24-12 far end.md; LDA-P24-12 far end.tsv; LDA-P24-12 far end sheet300.png; SHA256SUMS]

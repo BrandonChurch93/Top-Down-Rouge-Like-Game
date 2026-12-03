@@ -1,0 +1,2 @@
+[mail from /root/knight_builder_a to /root, priority low; its stamp: Wednesday, December 02, 2026, 1:05 AM MST (the reminder that came with it); saved by root, clock read 1:05:16 AM MT, Wed Dec 2 2026]
+The two saved d3 masks decode back to the intended changes, and I have checked the 200% comparison. I will write the hand-off note with the exact no-mask set and the retained colour-hit parts, separately from what I saw at the outline. Free disk: workspace 156,360,704 B; /dev/shm 2,683,686,912 B.

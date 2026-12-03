@@ -1,0 +1,16 @@
+KBA-P24-7B | root to knight_builder_a | Written 3:59:50 PM MT, Wed Dec 2 2026
+Receipt first: answer "KBA-P24-7B received" at priority high.
+
+This is root's second mail under KBA-P24-7: stage 2 of the check a. to d. on row 26, AT97-1_m4_c_t1.
+Your stage 1 freeze mail (stamp 3:57 PM MT) is saved word for word with its 9 files. Root found the five SHA-256 your mail names (CONTROL-FREEZE.md and the locks A to D) equal to the files (MEASURED). What you froze is not changed after this: your control definitions, your a., b. and c. records and your locked bins for d. stand as frozen.
+ATTACH: the painter's own records, held back until now, 4 files, each under its own name; root measured each again before sending (bytes and SHA-256 as listed):
+AT97-1_m4_c_t1_bare_r1_t1_source.tsv | 831 B | SHA-256 284825e7e76f6cbd10d6ceedc15b3950736b18d6fc4e8f70572744951804ba00
+HBA-P24-17 AT97-1_m4_c_t1.md | 8,775 B | SHA-256 4385c2d3dcf97b7d2d998ea1f168edcf17cff392a23560962b1467e4f7fc3e3f
+HBA-P24-17 FREEZE_controls.txt | 2,983 B | SHA-256 25615eb129bbfd717fb423fbe97dcbc7bb83f56c7fae3cfd0e32a5b330e9ebb1
+hba_p24_17_run.py | 12,712 B | SHA-256 eda364923630efeb392543e2893be83cb38f0486273fb302d1d7e3b4b9ca20d3
+What to do, in the words of KBA-P24-7: "Stage 2: when root holds your freeze mail, root sends you the painter's own records (4 small files) in a second mail. Only then do you write the side-by-side of your notes against the painter's, and you send the hand-in the order describes."
+HAND-IN: one high-priority mail to root containing independent control/freeze record (real clock and digest), per-line a.–d. figures with native boxes and passed/fault/not-judged bins, and side-by-side independent versus painter notes only after the independent lock. Attach measurement script, exact source/guard bindings and SHA256SUMS; if a measure is not proved, supply the recorded stop, not a proposed retake. Nothing addressed to anyone else.
+Where the painter's record and yours differ, give both figures with the native box and say what each rests on. Move no frozen bin: a difference is written beside the frozen bin, not in its place.
+Root tells you no figure of its own and none of another hand's. Root has read your freeze mail to file it and to answer what it asks, no further.
+DUE: your hand-in, one mail to root at priority high, by 4:40 PM MT, Wed Dec 2. Nothing is written outside your own working folder; no Git; nothing addressed to Brandon or to another helper.
+[sent by root with message_agent to /root/knight_builder_a at priority high, with 4 attachments (/dev/shm/attach_kbap247b/); clock after the send 3:59:51 PM MT, Wed Dec 2 2026; result: {"target":"/root/knight_builder_a","delivered":true}; 2462 characters]

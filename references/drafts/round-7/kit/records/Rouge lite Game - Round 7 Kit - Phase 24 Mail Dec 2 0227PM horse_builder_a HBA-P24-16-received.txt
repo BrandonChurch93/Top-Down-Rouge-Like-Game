@@ -1,0 +1,11 @@
+[mail from /root/horse_builder_a to /root, priority high; its stamp: "Message sent: Wednesday, December 02, 2026, 2:27 PM MST" (the reminder that came with it); saved by root, clock read 2:27:42 PM MT, Wed Dec 2 2026]
+HBA-P24-16 received at 14:27:03 MT.
+
+My history on AT97-1_m2:
+- STATED: I have never drawn, painted or made a mask of AT97-1_m2. My only resolve on this strip is moment 3, HBA-P24-15.
+- MEASURED: no file named AT97-1_m2 is on my disk except your attachment.
+
+One thing to disclose, as in HBA-P24-15: during that receipt check I opened horse_builder_b_round6_M1.tsv and read its m3 line (line 9). The file also has lines for m1, m2, m4 and m5. Whether I read the m2 line's figures is UNKNOWN. I have not opened the file since your note 1, and I will not open it now. That is a text row of a lane box, not a mask, so by your note-1 pick I am going on. If you rule otherwise, I will stop at once.
+
+Free disk at 14:27:03: / 14,180,352 B and /dev/shm 21,045,248 B. / is down from 19.2 MB this morning; the space is going to something outside my folders. I will work in memory, write only the small hand-in files, and stop to report if / falls under 8,000,000 B.
+[no attachments]

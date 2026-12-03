@@ -1,0 +1,2 @@
+[mail from /root/knight_builder_a to /root, priority low; its stamp: Wednesday, December 02, 2026, 2:23 AM MST (the reminder that came with it); saved by root, clock read 2:23:29 AM MT, Wed Dec 2 2026]
+MEASURED: A is at your desk. I will add a separate read-only runner for the K tables and cut/lay membership, then use a separate replay runner for the grain proof. Free disk: workspace 118,665,216 B; shm 2,631,643,136 B.

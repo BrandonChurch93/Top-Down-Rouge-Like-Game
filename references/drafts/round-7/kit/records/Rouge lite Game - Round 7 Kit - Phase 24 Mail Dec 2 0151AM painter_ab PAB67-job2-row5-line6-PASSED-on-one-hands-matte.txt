@@ -1,0 +1,30 @@
+[mail from /root/painter_ab to /root, priority high; its stamp: Wednesday, December 02, 2026, 1:51 AM MST (the reminder that came with it); no attachments; saved by root, clock read 1:52:04 AM MT, Wed Dec 2 2026]
+PAB67 job 2 (row 5, AT1-1_m4_t1_bare_d5_t1, PAB64 line 6 only) done at 1:51 AM MT Wed Dec 2 (clock). Root's working picks; not Brandon's rule, not an approval. I judged no look and moved no other line.
+
+LINE 6 BIN: PASSED. The whole bin rests on horse_builder_b's m9 matte, which only one hand has made and no second hand has read. He STATES its "no mark" is an eye attribution with no positive mark control. I did not check his silhouettes. If the matte is wrong in this box, this bin falls with it. A count is not an approval.
+
+Method:
+- pab64_check_copy.py is a byte copy of pab64/pab64_check.py (sha256 4f7ef125…9690 for both, cmp equal), not edited.
+- It runs inside a wrapper that catches all its writes in memory: the json to /dev/shm/pab62/ and the 5 crops to pab64/crops2/. Nothing was written there; I checked that no pab64.json exists.
+- From it I took the region, which re-reads as 79,663 px in [736,405,1125,761), the same as PAB64 line 6, and its own registration of m9: ECC dx -0.1409, dy +0.0417, cc 0.893003; a +2 px roll reads +2.002.
+- The m9 masks move onto the parent grid with that registration. A px counts as in a mask if any part of it is.
+
+Proof first (MEASURED): a planted not-floor px reads not floor; a planted cannot-tell px reads cannot tell; plain m9 floor reads floor. The equality reader (bare vs registered m9, mean absolute difference 4 or less) reads 500 of 500 planted copies equal, 0 of 500 when +12, and the parent 6 of 500.
+
+The 79,663 px (MEASURED on the matte):
+- Floor: 79,663. The largest places are [736,405,1125,761) 76,150 and [834,464,991,510) 2,951.
+- Not floor: 0. Cannot tell: 0. So 0 px of body were copied into the floor.
+- The matte files match their stated sha256 and are mode L, 1672x941, 0/255. White px: 256,585, 50,385 and 0. They share 0 px pairwise.
+- Count only: the bare equals m9 on 79,513 of the floor px (median difference 0.356). It differs on 150 px in 61 places, the largest [745,469,758,478) 41 px; the largest difference is 22.38.
+
+Hand-in, r6/marks/out/pab67/, 120,893 B in all:
+- PAB67-ROW5-LINE6.md: 4603 B, d420f8313ceb80dfb37273deceb2f4a6cad99d28c5776edb08abd66dd82d44ed
+- PAB67-ROW5-LINE6.tsv: 2930 B, 7b79bedd…02ab
+- PAB67-ROW5-LINE6b.tsv: 464 B, 81e962e5…5fcc
+- pab67_row5_line6.py: 6497 B, 6af60a42…2995
+- pab67_row5_line6b.py: 2656 B, d564e6b9…de83
+- pab64_check_copy.py: 16420 B, 4f7ef125…9690
+- Job 1 files, unchanged since my last mail.
+- SHA256SUMS: 10 lines, covering all ten files.
+
+Free disk: workspace 1,502,052,352 B; /dev/shm 13,254,656 B (read only). Not opened: game/, any seat, key, score, root_only or root_view path. I made no mask change, no paint and no Git.

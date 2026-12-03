@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <title>{{pageTitle}}</title>
+    <link rel="stylesheet" href="./kit.css" />
+    <link rel="stylesheet" href="./page.css" />
+  </head>
+  <body>
+    <a id="top"></a>
+    <header class="top">
+      <img class="crest" src="./kit/panel.crest.crest.webp" alt="" width="{{crestWidth}}" height="{{crestHeight}}" />
+      <h1>{{logo}}</h1>
+      <p class="sub">{{sub}}</p>
+      {{fontNote}}
+      <nav aria-label="Sections">{{nav}}</nav>
+    </header>
+    <main>
+{{sections}}
+    </main>
+    <footer>
+      <a class="kit-button-iron back" href="#top">{{back}}</a>
+      <p>{{foot}}</p>
+    </footer>
+  </body>
+</html>

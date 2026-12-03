@@ -1,0 +1,40 @@
+[mail from /root/painter_ab to /root, priority high; its stamp: "Message sent: Wednesday, December 02, 2026, 12:18 PM MST" (the reminder that came with it); saved by root, clock read 12:18:48 PM MT, Wed Dec 2 2026]
+PAB82-B item 3 (row 34, the mended take: bare_r3_t2 with the new call and left keys) is handed in. Clock: 12:18 PM MT. I measured without opening the maker's note, his png or his zip.
+
+MEASURED, take 2 against take 1:
+- Second file: no new take. It is bare_r2_t1, as PAB82 named it.
+- Third file: 6 px changed, box [354,467,363,478), in 3 places: [354,476,356,478) 3, [362,467,363,469) 2 and [358,474,359,475) 1. All 6 are in REST, and all 6 equal the first pass bit for bit.
+- Keys: KC went from 187 to 181 px (those 6 removed). KL went from 0 to 6 (the same 6 added). K7 is unchanged at 8,021.
+
+Bins:
+- a. passed. Plants proved.
+  - 0 px changed outside the masks, on body, on unresolved, and on fp_r1 outside REST.
+  - FAR: 8,021 changed, 0 equal. REST: 181 changed, 6 equal. Third file vs second file: 0 changed outside REST.
+  - The keys share 0 px; the union has 0 extra and 0 missing.
+  - K7 = m7 + (+1,0,+1) on 8,021 of 8,021 px. KC = the call + (−5,−5,−4) on 181 of 181; the clipped px is now a left px. KL = the first pass on 6 of 6.
+- b. passed for lane, stroke and tint, each proved again. Third-file hits are 0 in FAR (first pass 3,766), 0 in REST-call, 0 in REST-left, 0 of 5,614 in the no-mask ring and 0 on the body ring.
+- c. measured, not judged.
+  - Laid vs no-mask: −0.96, against yardsticks 0.02 and 0.63.
+  - Join: 7.07, against 0.67 and 2.25.
+  - Laid vs left: 7.83, against 3.33 and −4.29.
+  - Texture ratio, m7 part: 1.012. Call part: 0.781.
+- d.
+  - Novel colour passed (proved, 0 px).
+  - Dark patch not judged. The proved reader marks one place of 25 px at [361,469,367,475) on laid call px. Its blurred L* is 22.2–23.0 against a threshold of 23.04, and the run floor is 25. On take 1 the same reader marked 24 px there, under the floor.
+  - STATED at 400%: that place reads as darker olive floor shading along the toad's edge, as in the parent. I see no shadow, toe or mark.
+  - Body edge not judged: the locator is not proved.
+
+Outline locator on take 2 (not proved; nothing is binned by it), MEASURED:
+- The same 11 outline px as in take 1. 6 are now left, with parent L* 8.7 and take 2 L* 8.7.
+- 5 are still laid as KC at [361,468,364,471) 3, [359,473,360,474) 1 and [356,477,357,478) 1. Parent 22.2, take 2 24.0.
+- Both counts: my locator gave 11 laid outline px; he put back 6, all among them.
+
+Files (bytes, SHA-256):
+- PAB82-ROW34-T2.md: 4,015 B, 6507cb097896b8418c80bd32a1e61674fc270f14cb26f01a3c4e6e632ffb7e22
+- PAB82-ROW34-T2.tsv: 18,910 B, 3f403dba4a4dc0034a8ecfe8b76f1a67f4f6858a01f8188211814779df482bd1
+- PAB82-ROW34-T2-TAKES.tsv: 2,266 B, 860dcc7a64efb191be6fe56eb0506dea0d09d20ecf4e33602cf4866397c9b334
+- PAB82-ROW34-T2-OUTLINE.tsv: 1,775 B, 206218ed7563cff60cd586e666e6d357b697138ef49ce5660e73469317cb12fb
+- SHA256SUMS-ROW34-T2: 2,057 B, e976541c668e997bcd6e03418a843ebb4f1c287fb66fd99e17ea74a7ee87507c. It has 18 lines; the runners are as in my item 2 mail.
+
+Folder total 630,435 B. Nothing was written outside pab82/; no Git. Free disk on /: 1,455,566,848 B at 12:18:15 PM MT.
+[no attachments]
