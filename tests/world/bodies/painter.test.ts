@@ -222,7 +222,9 @@ describe('the painter of a regular painted body', () => {
     expect(plain.laid.filter((l) => l.frame.includes('/flash-'))).toHaveLength(n * 2);
     expect(regularBody(BOAR.id, BOAR.part, false, true).veteran).toBe(false);
     // no line of the register is a veteran's until the seam says which body is one
-    expect(bodyLines().length).toBe(PAINTED.reduce((sum, b) => sum + b.forms.length, 0));
+    // (the lines of this folder's own bodies: the big bodies' folder adds its own after them, index.ts)
+    const own = bodyLines().filter((l) => PAINTED.some((b) => b.id === l.look && b.forms.includes(l.form)));
+    expect(own.length).toBe(PAINTED.reduce((sum, b) => sum + b.forms.length, 0));
   });
 
   it('reads the plan\'s lines as they stand in game-plan/ today', () => {
