@@ -5,6 +5,9 @@ parts named, cut out of that still and shown larger (each pixel a square, nothin
     python3 assets-src/ui-kit/proof_cuts.py "<what the sheet shows>" <times> \\
         <still> <layout> "<caption>" <part>[/<state>]=<word> ... [-- <still> <layout> "<caption>" ...]
 
+`--out <folder>` before the rest: the sheet is written into that folder, not under proof/.
+A cut is the part's own box, to the pixel: no ground of the page is kept round it (tests/world/kit/ui_kit.proof.test.ts).
+
 `<times>` with a `c` behind it (`1c`): the cuts alone, the stills left out, each band's caption naming its still.
 
 Each still is drawn by tests/world/kit/stills.mjs (through the door, by the game's own painter) of the layout
@@ -19,10 +22,18 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 kit = json.load(open(os.path.join(HERE, 'kit.json')))
 font = ImageFont.truetype(os.path.join(HERE, kit['fonts']['display']['file']), 26)
 PAPER, INK = (24, 25, 28), (236, 232, 220)
-GAP, HEAD, MARGIN = 24, 54, 6  # the sheet's own: margins, the caption's band, the ground kept round a cut (px of the still)
+GAP, HEAD = 24, 54  # the sheet's own: margins, the caption's band
+# No ground is kept round a cut: a cut is the part's own box and nothing else. Until KIT 6 rev 4 a cut kept 6 px
+# of the page round it, and what stood beside a part read as a mark of the part (the lead's finding of Dec 3,
+# 2026, 11:02 AM MT: "a small yellow tick outside its lower right corner" of button.danger on the upright
+# phone, which was the gold inner line of the panel the button stands in).
+MARGIN = 0
 
 # `<times>` ending in `c` (as `1c`): the cuts alone, the still left out (a sheet of many screens stays small);
 # the band's caption then names the still's file, so that the whole page can be opened beside it.
+# `--out <folder>` before everything else: the sheet is written there, not under proof/ (the kit's test of the cutter).
+OUT = os.path.join(HERE, 'proof')
+if len(sys.argv) > 2 and sys.argv[1] == '--out': OUT = sys.argv[2]; del sys.argv[1:3]
 what, alone = sys.argv[1], sys.argv[2].endswith('c')
 times = int(sys.argv[2].rstrip('c'))
 groups, rest = [], sys.argv[3:]
@@ -81,6 +92,6 @@ for still, caption, cuts in bands:
         sheet.paste(c[0], (x, top + HEAD))
         x += wide(c) + GAP
     y += HEAD + band_h(still, cuts) + GAP
-out = os.path.join(HERE, 'proof', f'Dusk Knight - {what} - {width}x{height}.png')
+out = os.path.join(OUT, f'Dusk Knight - {what} - {width}x{height}.png')
 sheet.save(out)
 print(out)

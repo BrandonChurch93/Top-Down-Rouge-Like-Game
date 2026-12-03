@@ -2,6 +2,40 @@
 
 Q8, the interface kit (P13 of work/SAMPLE-MAP.md 3.2; its section 1.8). Branch `agent/world-kit`. Start: Dec 3, 2026, 2:32 AM MT.
 
+## KIT 6 rev 4: the wells as pictures, the knob, the gold fill's mark, the sheet's cut
+
+Written Dec 3, 2026, 11:22 AM MT. On main 34a176cf merged into the branch (880e2e4e; the lead's order of 11:02 AM and 11:14 AM MT). The whole of what was done and seen: `assets-src/ui-kit/RECIPE.md`, KIT 6 rev 4. No take, nothing generated.
+
+What it holds:
+- `well_mask` on the five tracks with a well (`bar.xp.track`, `bar.health.track`, `bar.boss.track`, `bar.groove.track`, `scroll.track`): `kit/<name>.well.png`, the track picture's own size, white and whole in the well, clear elsewhere; made by `assets-src/ui-kit/wells/make.py`, which runs the record's own method (`research/round7/compose/compose.py` `well`, read from git by its blob) and types none of its numbers. PICK: only the piece of the well that holds the middle is kept.
+- `well` of `bar.xp.track` is now [28, 9, 29, 11], the mask's own bounds; the record's [9, 9, 29, 11] stays beside it as `well_record` (G3's finding of 11:14 AM MT: the record's flood leaks along a hairline under the left stud; MEASURED, 34 px of islands). The four others are the record's, number for number. `kit.json` is the record's, untouched.
+- `knob.round`: a row (piece, 111 x 111, the record's file byte for byte), in the new list `BUILT`; `built_into` Slider and Toggle, read from `src/data/ui/kit_parts.json`.
+- `bar.fill.gold` (and `bar.fill.cyan`) by code carry `proposal`, the record's own words, and the record's `status` `not judged` (the lead's pick of 11:14 AM MT). No colour typed.
+- The sheet cutter keeps no ground round a cut (`proof_cuts.py`, `MARGIN = 0`); `tests/world/kit/ui_kit.proof.test.ts` goes red if it does (MEASURED with the margin set back to 6: 2 failed).
+- A turned row's mapping is MEASURED (compose.py `image`, `Image.ROTATE_90`): `caps[0]` the file's top, `caps[1]` its bottom; `well` [left, top, right, bottom] = [the file's top, right, bottom, left].
+
+MEASURED on the working tree before the commit: `node pipeline/art/ui_kit.mjs --check`: 182 parts on 173 pictures, 6 by code, 1 lacking, 177 files, 23,043,253 bytes, whole. `npx vitest run tests/world/kit tests/engine-math.test.ts tests/no-clock.test.ts`: 7 files, 60 passed, 0 failed, 0 skipped. `npx tsc --noEmit`: 0. `npm run marks`: PASS, 342 pictures, 0 faults. `python3 assets-src/ui-kit/wells/make.py --check`: 5 masks, whole. The whole run of the rev: below, when it is done.
+
+NOT DONE:
+- No still shows a fill inside a mask: no painter of this branch reads `well_mask` (it is read on `agent/screens-3`, G3's). The proof is the sheet of the five tracks' ends, made from the pictures.
+- The licence frame's `from` (R49): `tools/marks.mjs` of main 34a176cf does not yet take a licence's text (MEASURED: `grep -c "licence text beside a font"` gives 0).
+- The seal's row (`references/kit/parts/redraw/seal.seal.png`) is still the one lacking; it is G's layout that names a path for a part.
+
+Findings that are not the kit's to mend:
+- The record's measure of `bar.xp.track` (`research/round7/compose/parts/parts.json`, `well` [9, 9, 29, 11]) holds the leak; the record is the planning side's.
+- `original/panel.frame.frame.webp`, the record's file: 126 whole px of dark magenta along the inner edge of its gold line (of 171,276 whole px). UNKNOWN whether the record's fault list names them.
+- On the upright phone, Delete save step 2, the lower right corner of `button.danger`'s box reaches the panel's inner gold line by one px of the still (the layout's).
+
+## The lead's three faults of 11:02 AM MT and the gold fill: answered 11:08 AM MT
+
+Written Dec 3, 2026, 11:22 AM MT (the answers were mailed at about 11:08 AM MT; the lead READ each cited line on main and found it as said, his mail of 11:14 AM MT).
+
+- The yellow tick outside `button.danger` on the upright phone: the kit's SHEET, not the part. `proof_cuts.py` kept 6 px of the page round a cut and caught the gold inner line of `panel.frame` (still `delete_save/step2_phoneUpright.png`, x 1068 to 1080, y 1656 to 1666). Mended in rev 4.
+- `79 / 100` running to the chevron's dot on the upright phone: G's layout. `src/ui/layouts/hud/hud_wave_upright_phone.json` l.429, box [116.5, 82.0, 57.5, 21.0]: its right edge at 174.0 pt is past the track's `clear_from` (172.95 pt); 3 pt of air where the library asks 8 (`research/round7/compose/SCHEMA.md` l.542).
+- The Pause button nearly black on Level up: G's layout. `src/ui/layouts/level_up/hand_standard_computer.json` l.459 (upright l.384): `state: dimmed` on a part placed before the `dim layer`, so it is dimmed twice.
+- A gold fill from a painted file of the references: NONE. `references/kit/CHANGES.md` l.102 removed the painted fills; the record's row is a PROPOSAL (top #F6AD35, bottom #D18019, gloss #FFDE78, "the gloss is a guess"). UNKNOWN whether another approved picture shows a gold fill. The lead's pick of 11:14 AM MT: the register takes the record's row as it stands, marked as the record's proposal.
+- To G3 (10:44 AM and 11:00 AM MT): all 14 icon names it listed are rows of rev 3 (`icon.tick.dark` is `copy_of` `icon.tick` with `ink`); the seal's path is the row `seal`; `bar.fill.gold` and `bar.groove.track` are held; `knob.round` and `well_mask` promised for rev 4 and made above.
+
 ## The experience bar is cyan: the approved pictures
 
 Written Dec 3, 2026, 10:33 AM MT. The lead's word of 10:31 AM MT (R68 is his row; which colour is right is the approved picture's). Mailed to the lead and to G3 (`/root/screens_helper_3`).

@@ -14,6 +14,7 @@
 // screens under src/ui/layouts/ (SCREENS: hud, level_up, chest, the first run's HUD, Level up and chest opening;
 // victory and defeat, the run's two ends, since KIT 5; pause since KIT 6).
 // And the names taken ahead of their screens (AHEAD): parts the layouts of screens outside that list name.
+// And the names the plan's part list builds a thing from that no carried layout names (BUILT): the knob.
 // The slices: the row of that name in the compose tool's record, research/round7/compose/parts/parts.json,
 // "the slices the game is built from" (game-plan/LEAD-RULINGS.md l.638, LR479 (c)). No slice, cap, size or
 // colour is worked out or typed here: each is the record's own number, and the size is checked against the
@@ -26,7 +27,8 @@
 // `fonts`). A row is written only when its file is written too. Beside these it holds `frame` (the part's box
 // on its file), what the record says more of the part (`floor`, `floor_inset_pt`, `floor_fill`,
 // `inner_shadow_pt`, `px_per_pt`, `run`, `way`, `well`, `clear_from`, `fixed`, `middle`, `ink`, `status`;
-// the words of a fault stay in assets-src/ui-kit/kit.json), `by_code{}` (the parts the kit draws by code, no picture) and `lacking[]` (the names the screens
+// the words of a fault stay in assets-src/ui-kit/kit.json; and of a bar's track `well_mask`, the shape of its well as a
+// picture, see WELLS below), `by_code{}` (the parts the kit draws by code, no picture) and `lacking[]` (the names the screens
 // ask and the kit does not hold, each with the screens that ask it).
 //
 // It reads no clock and no random number: the same sources give the same bytes.
@@ -72,6 +74,15 @@ export const AHEAD = [
   'base.knight', 'card.frame.evolved', 'seal.collar', 'scroll.thumb', 'scroll.track', 'button.disabled.run970',
   'pill.dark.plain.h160', 'cap.small', 'button.danger.c.t1', 'button.danger',
 ];
+/**
+ * Names taken for the painter that no carried layout names: a part the plan's part list builds a thing from
+ * (src/data/ui/kit_parts.json, `built_from_parts`: a row's `built_from` names its parts in code marks). KIT 6
+ * rev 4, `knob.round`: the knob of the Slider and of the Toggle (asked by the screens' painter, G3, by mail of
+ * Dec 3, 2026, 10:44 AM MT, with bar.groove.track; the lead's yes of 11:14 AM MT). The things it is built into
+ * are read from the list (the register's `built_into`), not typed.
+ */
+export const BUILT = ['knob.round'];
+export const BUILT_LIST = 'src/data/ui/kit_parts.json';
 export const LAYOUTS = 'src/ui/layouts';
 /** The slicing record (LR479 (c)) and the kit's files, in the planning record. */
 export const RECORD = 'research/round7/compose/parts/parts.json';
@@ -94,6 +105,17 @@ export const BINDS = 'binds.json';
 export const TAKES = 'takes';
 /** The manifest that says the register is made by code (marks reads `"made": "code"` from a part.json among the pack's `sources`). Not in the folder's root, where `npm run art` would take it for a part of its own. */
 const MADE = 'made/part.json';
+/**
+ * The shapes of the wells (KIT 6 rev 4; asked by the screens' painter, G3, by mail of Dec 3, 2026, 11:00 AM MT:
+ * "for each track with a `well` ... a picture of the well's shape and one field on the track's row,
+ * `well_mask`. The picture has the track picture's own size ..., white and opaque where the well is, clear
+ * everywhere else"). The pictures and their index are made by assets-src/ui-kit/wells/make.py with the record's
+ * own measure and lie in that folder; this script ships each beside its track as kit/<name>.well.png, names it
+ * on the track's row and gives the row the mask's own bounds as `well` (where they are not the record's, the
+ * record's stay beside them as `well_record`).
+ */
+export const WELLS = 'wells/wells.json';
+export const WELL_FILE = (name) => `kit/${name}.well.png`;
 /** What a row of the register carries over from the record as it stands. */
 const CARRIED = ['turned', 'slice_pt', 'floor', 'floor_inset_pt', 'floor_fill', 'inner_shadow_pt', 'px_per_pt', 'run', 'way', 'well', 'clear_from', 'fixed', 'middle', 'status', 'bound', 'take'];
 /** The record's kinds by the register's three: how the painter lays the picture. */
@@ -228,6 +250,15 @@ export function asksOf(root = ROOT) {
     }
   }
   for (const name of AHEAD) if (!asks.has(name)) throw new Error(`AHEAD names ${name}, which no carried layout asks`);
+  // The names the plan's part list builds a thing from (BUILT): no screen asks them; the things are read from the list.
+  const builds = BUILT.length ? readJson(join(root, BUILT_LIST)).built_from_parts ?? [] : [];
+  for (const name of BUILT) {
+    const into = builds.filter((b) => typeof b.built_from === 'string' && b.built_from.includes(`\`${name}\``)).map((b) => b.thing).sort();
+    if (into.length === 0) throw new Error(`BUILT names ${name}, which ${BUILT_LIST} builds nothing from`);
+    const a = asks.get(name) ?? { name, what: 'part', states: [], screens: [] };
+    a.built_into = into;
+    asks.set(name, a);
+  }
   for (const a of asks.values()) a.states.sort();
   return new Map([...asks].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)));
 }
@@ -277,7 +308,11 @@ export function take(root = ROOT, rev = 'origin/main') {
   const rows = {};
   const files = new Map();
   for (const name of [...want].sort()) {
-    const { file, made: _made, ...row } = record[name];
+    const { file, made, ...row } = record[name];
+    // A row by code the record's own words call a proposal (the lead's pick of Dec 3, 2026, 11:14 AM MT, of
+    // bar.fill.gold: "the register takes the record's row as it stands ..., marked in the register as the
+    // record's proposal, not approved"): the words are carried whole, read and not typed.
+    if (BY_CODE.includes(row.kind) && typeof made === 'string' && made.includes('PROPOSAL')) row.proposal = made;
     if (row.states) row.states = sorted(Object.fromEntries(Object.entries(row.states).filter(([, to]) => want.has(to))));
     if (typeof file === 'string') {
       // The record names its files by the path of the machine it was made on; the repo's path begins at `references/`.
@@ -362,6 +397,29 @@ export function build(root = ROOT) {
   const byCode = {};
   const lacking = [];
   const lack = (a, why) => lacking.push({ name: a.name, what: a.what, ...(a.states.length ? { states: a.states } : {}), screens: a.screens, why });
+  const wells = existsSync(join(root, SRC, WELLS)) ? readJson(join(root, SRC, WELLS)).rows ?? {} : {};
+  /** The shipped masks: path to the track's name. */
+  const wellFiles = new Map();
+
+  /** The mask of a track's well: shipped once, held to its index and to the track's picture it was read on. */
+  const wellOf = (name) => {
+    const w = wells[name];
+    const row = kit.rows[name];
+    if (!w) return null;
+    const from = `${SRC}/${w.file}`;
+    const out = WELL_FILE(name);
+    if (!existsSync(join(root, from))) { faults.push(`${name}: the picture of its well ${from} is not there (run ${SRC}/wells/make.py)`); return null; }
+    const bytes = readFileSync(join(root, from));
+    if (sha256(bytes) !== w.sha256) faults.push(`${name}: ${from} is not the file ${SRC}/${WELLS} holds (sha256)`);
+    if (w.of !== row.original || w.of_sha256 !== row.sha256) faults.push(`${name}: ${from} was read on another picture than the track's (${SRC}/${WELLS}: run ${SRC}/wells/make.py)`);
+    if (JSON.stringify(w.record_well) !== JSON.stringify(row.well)) faults.push(`${name}: ${SRC}/${WELLS} holds another well of the record than kit.json (run ${SRC}/wells/make.py)`);
+    const size = sizeOf(bytes, from);
+    const said = own(row);
+    if (size[0] !== said[0] || size[1] !== said[1]) faults.push(`${name}: ${from} is ${size.join(' x ')}, its track ${said.join(' x ')}`);
+    files.set(out, bytes);
+    wellFiles.set(out, name);
+    return { file: out, well: w.well, record: w.record_well };
+  };
 
   /** The picture of a row: copied once, its header's size held to the record's. */
   const picture = (name) => {
@@ -407,6 +465,12 @@ export function build(root = ROOT) {
     if (kind === 'plate') out.caps = row.caps;
     for (const k of CARRIED) if (row[k] !== undefined) out[k] = row[k];
     if (row.kind !== kind) out.kit_kind = row.kind;
+    const mask = wellOf(name);
+    if (mask) {
+      out.well = mask.well;
+      if (JSON.stringify(mask.well) !== JSON.stringify(mask.record)) out.well_record = mask.record;
+      out.well_mask = mask.file;
+    }
     // A row whose file the record holds outside the kit's parts (references/kit/parts/): a draft's or a proof's
     // file, not a part's. The row says so by the record's path, so that Brandon's list can name it (the lead's
     // word of Dec 3, 2026, 9:15 AM MT).
@@ -419,7 +483,9 @@ export function build(root = ROOT) {
     if (parts[name] || byCode[name]) return true;
     const row = kit.rows[name];
     if (!row) return false;
-    if (BY_CODE.includes(row.kind)) { const { status: _s, by_code: _b, ...rest } = row; byCode[name] = rest; return true; }
+    // A row by code: the record's numbers. Where the record calls the row a proposal the row keeps the record's
+    // words (`proposal`) and the record's own word of how far it is judged (`status`).
+    if (BY_CODE.includes(row.kind)) { const { status, by_code: _b, ...rest } = row; byCode[name] = typeof rest.proposal === 'string' ? { ...rest, status } : rest; return true; }
     if (typeof row.copy_of === 'string') {
       // The same picture in another colour: one file, the colour given by the code (`ink`).
       const base = kit.rows[row.copy_of];
@@ -486,7 +552,7 @@ export function build(root = ROOT) {
   }
 
   const asked = (name) => asks.get(name)?.screens;
-  for (const [name, row] of Object.entries(parts)) { const s = asked(name); if (s) row.asked_by = s; }
+  for (const [name, row] of Object.entries(parts)) { const s = asked(name); if (s) row.asked_by = s; const into = asks.get(name)?.built_into; if (into) row.built_into = into; }
   const register = {
     version: VERSION,
     note: 'Written by `node pipeline/art/ui_kit.mjs`; never by hand. The interface kit\'s parts for the HUD, the Level up screen, the chest opening, Victory and Defeat: each row is a part by the layout\'s name, its file under assets/ui/, its box on that file (`frame`), how it is laid (`kind`, `slice` with `slice_pt`, `caps`), and the original it is a byte copy of (`from`, with its sha256 under `originals`). The numbers are those of the slicing record.',
@@ -528,6 +594,9 @@ export function build(root = ROOT) {
     // holds the bytes.
     const licence = licences.get(path);
     if (licence) { frames[`${made.part}/licence`] = { sheet: at }; texts[path] = { copy_of: licence.from, sha256: licence.sha256 }; continue; }
+    // The picture of a well: made by assets-src/ui-kit/wells/make.py from its track's picture, which is its original.
+    const track = wellFiles.get(path);
+    if (track) { const [w, h] = own(kit.rows[track]); frames[`${track}.well/whole`] = { sheet: at, x: 0, y: 0, w, h, from: [`${SRC}/${kit.rows[track].original}`] }; continue; }
     const name = path.slice('kit/'.length, path.lastIndexOf('.'));
     const [w, h] = own(kit.rows[name]);
     frames[`${name}/whole`] = { sheet: at, x: 0, y: 0, w, h, from: [kit.rows[name].take ? `${SRC}/${kit.rows[name].take}` : `${SRC}/${kit.rows[name].original}`] };
