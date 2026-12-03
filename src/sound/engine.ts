@@ -35,6 +35,9 @@ export interface SoundLevels {
   musicPct: number;
 }
 
+// PICK (game-plan/STORES.md l.176 says the gate "silences and restores", not how): the master volume goes to nothing
+// under a cover and back to the setting's share after it, and a context the cover put to sleep is woken.
+
 /** A hundred per cent: a unit, not a number of the game. */
 const PERCENT = 100;
 const SILENT = 0;

@@ -60,7 +60,8 @@ export function signalsOf(event: SimEvent, memory: SoundMemory): Signal[] {
       // A weapon first seen in a hit (a loan, a weapon of a chest) is carried from then.
       carries(memory, event.weapon, out);
       if (event.guarded) {
-        // A guarded hit shows a shield spark and no flinch of the body (the contract's note on enemyHit).
+        // PICK (game-plan/ENEMIES-behaviours.md l.163, and the contract's note on enemyHit: a shield spark and no flinch of
+        // the body): a guarded hit sounds as the guard (E050, E051) and not as the body struck.
         if (of) out.push(signal('enemyHit.guarded', of.body));
       } else if (of) out.push(signal('enemyHit.body', of.body), signal('enemyHit.form', of.form));
       out.push(signal('enemyHit.weapon', event.weapon));
@@ -70,7 +71,8 @@ export function signalsOf(event: SimEvent, memory: SoundMemory): Signal[] {
     }
     case 'enemyKilled':
       delete memory.bodies[event.id];
-      // A removal the rider did not earn (the field's clearing, the level's end) is no fall: `credit` says so.
+      // PICK (game-plan/SOUND.md l.1073, B490: "no kills are added"): a removal the rider did not earn (the field's clearing,
+      // the level's end) is no fall; `credit` says so.
       if (!event.credit) break;
       out.push(signal('enemyKilled.body', event.body), signal('enemyKilled.form', event.form));
       if (event.weapon !== null) out.push(signal('enemyKilled.weapon', event.weapon));
@@ -88,6 +90,8 @@ export function signalsOf(event: SimEvent, memory: SoundMemory): Signal[] {
       memory.earned = true;
       break;
     case 'handOpened':
+      // PICK (game-plan/SOUND.md l.1520, R002: "Several levels were gained at once: after a pick the next hand shows"): a hand
+      // that opens with no level earned since the hand before it is the next of a chain.
       out.push(signal('handOpened'));
       if (!memory.earned) out.push(signal('handOpened.chain'));
       memory.earned = false;

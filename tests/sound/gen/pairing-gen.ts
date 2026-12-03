@@ -103,7 +103,7 @@ function weaponsOf(element: string): string[] {
     const f = factsOf(id);
     if (f?.element === element) out.push(id, f.evolvedId);
   }
-  // PICK (game-plan/SOUND.md l.409 to l.414, the six finishes, name no fusion): a fusion's fall takes the
+  // PICK (game-plan/SOUND.md l.408 to l.413, the six finishes, name no fusion): a fusion's fall takes the
   // finish of its first parent, as the catalogue orders the parents.
   for (const [id, f] of Object.entries(fusions)) if (factsOf(f.parents[0]!)?.element === element) out.push(id);
   out.push(mutationId(element.toLowerCase()));
@@ -168,6 +168,7 @@ const BY_HAND: Record<string, Pair[]> = {
   E027: [pair('enemySpawned.form', 'regular')], E031: [pair('enemyBeat', key(ANY, 'dig'))], E034: [pair('enemyBeat', key(ANY, 'escape'))],
   E066: [pair('hazardEnded')],
   // Elites (6.5)
+  // PICK (game-plan/SOUND.md l.500: "an elite enters from a camera edge"): an elite that comes back after a boss enters again, so its return sounds too.
   L003: [pair('eliteArrived', ANY), pair('eliteReturned', ANY)], L004: [pair('eliteWithdrawn')],
   L005: [pair('enemyHit.form', 'elite'), pair('enemyHit.form', 'namedElite')], L006: [pair('enemyKilled.form', 'elite'), pair('enemyKilled.form', 'namedElite')],
   L007: [pair('enemyBeat', key(ANY, 'summon'))], L081: [pair('eliteArrived.veteran')],
@@ -178,7 +179,8 @@ const BY_HAND: Record<string, Pair[]> = {
   D001: [pair('lordPhase', key(ANY, ANY))], D002: [pair('bossOpen', ANY)], D006: [pair('enemyBeat', key(ANY, 'helperRemoved'))], D007: [pair('lordKilled', ANY)],
   // Pickups (6.8)
   P001: [pair('pickupCollected', 'gem')], P002: [pair('pickupCollected.size', 'large')],
-  // P003 (l.1462): "after the Rallying Horn, after a boss ring breaks, at the final fly-in".
+  // PICK (game-plan/SOUND.md l.1462: "after the Rallying Horn, after a boss ring breaks, at the final fly-in"): the three
+  // moments by the events of today that mark them; the rules send no event for many gems at once.
   P003: [pair('pickupCollected', PICKUP.horn), pair('bossKilled', ANY), pair('runEnded', 'clear')],
   // PICK (game-plan/SOUND.md l.1463: "A coin (1 gold)"; the field's line `breakable` is a prop's gold): a prop's gold sounds as a coin.
   P004: [pair('pickupCollected', LINE.coin), pair('pickupCollected', LINE.breakable)],
@@ -209,7 +211,8 @@ const BY_HAND: Record<string, Pair[]> = {
   // The warning, the fight, the ends, the menus (6.12)
   S017: [pair('bossWarning', ANY)], S018: [pair('ringLocked', ANY)], S019: [pair('bossKilled', ANY)], S020: [pair('lordRingLocked', ANY)],
   S022: [pair('lordKilled', ANY)],
-  // S023 (l.1632: "At the last kill of levels 1 to 9, as the gems sweep in before Victory"): the run's end by a clear.
+  // PICK (game-plan/SOUND.md l.1706: "At the last kill of levels 1 to 9, as the gems sweep in before Victory"): the run's end by
+  // a clear. Phase 1 (src/sound/cues.ts) paired it with fieldCleared, the field's clearing at a boss warning.
   S023: [pair('runEnded', 'clear')],
   S024: [pair('app.screen', 'victory')], S025: [pair('runEnded', 'death')], S026: [pair('app.screen', 'defeat')], S027: [pair('app.screen', 'title')],
   S028: [pair('app.screen', 'map')], S029: [pair('app.screen', 'store')], S030: [pair('app.mountWon', ANY)], S031: [pair('app.landOpens')],
@@ -363,6 +366,7 @@ export function makePairing(): Made {
             // A moment of the card's own (a signature, a counter, a Dread look) that no attack's beat carries:
             // the body's own beat, named by the cue until the rules name it.
             loose.push(id);
+            // PICK (game-plan/SOUND.md section 6.6, l.580 on: the row names its moment in words only): keyed by the cue's id.
             out = [pair('bossBeat', key(body.id, id))];
           }
         }
@@ -428,6 +432,7 @@ export function makePairing(): Made {
     } else if (group === 'A' && land) {
       const code = landCode(Number(land[1]));
       if (/the air of the land/.test(name)) out = [pair('runBegins.land', code)];
+      // PICK (game-plan/SOUND.md l.1564 on: "While the drawn prop is in view"; the scene names no prop yet): keyed by the cue's id.
       else if (/the drawn prop/.test(when)) out = [pair('scene.propInView', id)];
       else if (/^When a boss ring locks/.test(when)) out = [pair('ringLocked.land', code)];
       else if (/the ring wall rises/.test(name) || /^From ring lock/.test(when)) out = [pair('ringLocked.land', code)];
