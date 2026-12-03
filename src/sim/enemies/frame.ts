@@ -5,7 +5,7 @@
 // motion between attacks, the push, the guard, the freeze, the stun, the leaving. A hand imports this file,
 // the folder's shared parts (hand.ts, reads.ts, radians of bodies.ts), the contract, the data and the core's
 // rng and math, and nothing else of this folder: never index.ts.
-import type { AnyShape, Ctx, DamageClass, DataId, Enemy, EnemyHit, State, Tick, Vec } from '../contract/index';
+import type { AnyShape, Ctx, DamageClass, DataId, Enemy, EnemyHit, Hazard, State, Tick, Vec } from '../contract/index';
 
 /** The words of the gaits (BALANCE.md, the speed classes), slowest first. */
 export type Gait = 'Slow' | 'Walk' | 'Run' | 'Sprint';
@@ -97,6 +97,19 @@ export interface Host {
    * Optional in the type alone, as `place` is.
    */
   hold?(e: Enemy, laid: readonly Laid[]): boolean;
+  /**
+   * A land rule's follow-up of the body's attack that just ended (Shared placement, ENEMIES-behaviours.md
+   * l.519: "A delayed follow-up consumes one `WarningBudget` place from its tell to the last possible
+   * harmful hit, slow or block, transferring the parent place when one is still held rather than counting
+   * twice. An already warned effect keeps its place; never evict it for a new one ... the rider must keep a
+   * reachable `EscapeGap` ... If a follow-up cannot meet the tests, use the plain parent result"). The
+   * effect is laid as given, with `own.place: true`, and is the answer; null, and nothing is laid, when no
+   * place of the land is its to take or the rider would keep no way out with it on the ground. The place
+   * the body holds passes to the effect; a body that holds none takes a free one. The module tells the
+   * rider how the asking went.
+   * Optional in the type alone, as `place` is: a hand of a bed with none lays its effect itself.
+   */
+  follow?(e: Enemy, init: Omit<Hazard, 'id'>): Hazard | null;
   /**
    * The place is given back: said by a hand with `places` on the tick the last possible damage of the card
    * is over; twice does nothing. The module gives it back itself when the body is gone, and for every body
