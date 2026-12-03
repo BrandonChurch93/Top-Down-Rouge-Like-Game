@@ -331,5 +331,7 @@ Not on the contract. With Reduce motion the zoom's step at a ring is the rules' 
 8. `burning` reaches the record through one shared status key that the weapons keep (`types.ts`, `SharedStatus.burning`), and is written only when true.
 9. A spawn is put on free ground in `enemies.spawn`, not by each caller: the director and the boss both spawn through it (this page; no line of code holds it yet).
 
-Owed by the data (`src/data/` is not the contract's): no word says which ground a level has (`BALANCE-feel.md` l.303 to l.306 name the levels of the Open Field, the Walled Courtyard and the Bridge); the feelers' `1.2 L` (l.331) is in no setting and no view; the Long solid's two sizes (l.321) are in the plan's table alone until DV11 (`prop_long_length_L`, `prop_long_depth_L`).
+Which ground a level has is in the data: the plan's table with the header `Map shape` (`GAME-PLAN-systems.md` l.437; `planTable('GAME-PLAN-systems')`), read by the level's number in its land (`state.meta.level.level`). The field reads it; no pick is needed for `LA1.1`.
+
+Owed by the data (`src/data/` is not the contract's): the feelers' `1.2 L` (`BALANCE-feel.md` l.331) is in no setting and no view; the Long solid's two sizes (l.321) are in the plan's table alone (`planTable('BALANCE-feel')`, the table whose header opens with `Prop class`) until DV11 (`prop_long_length_L`, `prop_long_depth_L`).
 
