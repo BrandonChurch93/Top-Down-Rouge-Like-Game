@@ -2,7 +2,8 @@
 
     python3 src/world/marks/dev/pairs.py --out <out.png> <still.png> <approved.png> <marked.png> <bare.png> [...]
 
-Four files a row; a sheet may hold several rows (the moments of one mark). In a row, left: the game's still,
+Four files a row; a sheet may hold several rows (the moments of one mark). `--same-fixture`: every row's
+approved picture is a moment of one family, so one box (the middle one by size) places the mark in all. In a row, left: the game's still,
 cut about its mark; right: the approved moment, scaled so that its mark is as long as the game's (the longer
 side of each: the approved pictures draw their bodies larger than the game's view does, so the size is
 matched on the mark and not on the L), cut to the same size about its mark. Under each, the middle third of
@@ -64,16 +65,25 @@ def main():
     i = argv.index("--out")
     out = argv[i + 1]
     del argv[i:i + 2]
+    same = "--same-fixture" in argv
+    if same:
+        argv.remove("--same-fixture")
     if not argv or len(argv) % 4:
         raise SystemExit(__doc__)
+    fixture = None
+    if same:
+        # The moments of one approved family show one fixture: its mark lies at one place in all of them. A
+        # faint first moment can be missed by its colour, so the box of the middle size is taken for every row.
+        boxes = sorted((approved_patch(Image.open(argv[k + 1]).convert("RGB")) for k in range(0, len(argv), 4)), key=lambda b: b[2] * b[3])
+        fixture = boxes[len(boxes) // 2]
     rows = []
     for k in range(0, len(argv), 4):
         still, approved, marked, bare = (Image.open(p).convert("RGB") for p in argv[k:k + 4])
         own = game_patch(marked, bare)
-        box = approved_patch(approved)
+        box = fixture or approved_patch(approved)
         scale = max(own[2], own[3]) / max(box[2], box[3])
         approved = approved.resize((round(approved.width * scale), round(approved.height * scale)), Image.Resampling.LANCZOS)
-        rows.append((still, own, approved, approved_patch(approved), scale, argv[k]))
+        rows.append((still, own, approved, tuple(round(v * scale) for v in box), scale, argv[k]))
     size = (max([CUT[0]] + [r[1][2] + ROOM for r in rows]), max([CUT[1]] + [r[1][3] + ROOM for r in rows]))
     size = (size[0] - size[0] % ZOOM, size[1] - size[1] % ZOOM)
     small = (size[0] // ZOOM, size[1] // ZOOM)
