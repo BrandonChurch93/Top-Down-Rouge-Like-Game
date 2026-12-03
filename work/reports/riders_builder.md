@@ -3,6 +3,61 @@
 Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time,
 read from `TZ=America/Boise date`.
 
+## The ride on trial/t27 (Dec 3, 2026, 5:23 AM MT): measured in a scratch, nothing of it committed yet
+
+The lead's mail of 4:56 AM: ride now, once, niced, in a scratch worktree at trial/t27 750dc7737 (main 4d7e88cd
+with CONTRACT 3A, DV17, B INSIDE and nine revs more); commit nothing from the scratch until a LANDED. The
+lead's mail of 5:03 AM: t27 will be red (two tests of the Bombardier), the ride goes on. The scratch is
+750dc7737 merged with agent/riders bf6aa2932, head 603edbf3a, never pushed. Every command ran under
+`nice -n 10`. The made files are kept in /tmp/t27 on my machine, not in the repo.
+
+MEASURED on 603edbf3a (data 63ca746001f29ce1a71deec1fefe7defdf72454078c999e9a38c86ba6762ca97; rider
+178c0b730, field 287e55f06, weapons ade637fe8, enemies ef46f0288, director 2bc7639af, boss 2ce9dd30f, cards
+d9fec88e8, chests 2dfc96edf):
+
+- `node bots/run.mjs --out bots/out/LA1.1.md`: 60 of 60 rides played, the table written at 5:22 AM (the 60
+  rides took about 21 minutes with the replay checks and the second scratch beside them).
+- `node bots/run.mjs --record replays`: exit 0, 3 of 3 in 136.4 s: none seed 0 clear at tick 40633 (41,279
+  steps, 113 checkpoints), none seed 1 death at tick 11172 (11,433 steps, 37 checkpoints), all seed 0 clear at
+  tick 38220 (39,170 steps, 130 checkpoints).
+- `npm run replay`: exit 0, PASS 3 of 3 at every checkpoint, at the end and at 30, 60, 120 pictures a second.
+  `node tools/determinism.mjs --replays-only`: exit 0, PASS 3 of 3 over two plays.
+- The table against trial/t24's: no reading moved, 21 of 43 numbers moved. Judged readings: 14 met, 3 at the
+  edge, 6 not met. Clear rate 95% (none), 95% (expected), 100% (all). The giant: won by none and expected in
+  19 of 20 (median 31.6 s, 95% 22.6 to 42.9; met for expected), by all in 20 of 20 (12.2 s, not met). The last
+  boss: none 28.1 s in 19 of 20; all 13.3 s, at the edge.
+
+The lines owed to the manager (mailed to the lead at 5:23 AM):
+
+(a) The six rides of the no-upgrades rider with B INSIDE's switch on and off. PICK (the lead's mail names "the
+six no-upgrades rides of LA1.1" and no seeds): I read them as his six deaths on T22, seeds 1, 3, 5, 16, 17
+and 18. The switch is `SOLID_INSIDE`, src/sim/rider/index.ts l.437: on as trial/t27 has it; off in a second
+scratch of the same commit with that one line flipped (`node bots/run.mjs --rider none`, 20 of 20 rides to an
+end, exit 0). The fight's ticks are read by playing each run's own file again and listing `bossWarning`,
+`ringLocked`, `bossKilled` and `runEnded` (a scratch script, not committed). The giant is warned of at tick
+18000 and its ring locks at 18180 in every ride that reaches it.
+
+| Seed | T22, death at | Switch on | Switch off |
+| --- | --- | --- | --- |
+| 1 | t11744 | death t11172, before the giant | death t11172, before the giant |
+| 3 | t9731 | giant killed t19315, clear t39253 | giant killed t19275, clear t38654 |
+| 5 | t19692 | giant killed t20073, clear t40238 | giant killed t20271, clear t40094 |
+| 16 | t8227 | giant killed t19566, clear t38772 | giant killed t19623, clear t39253 |
+| 17 | t40510 | giant killed t20754, clear t41842 | giant killed t20754, clear t41748 |
+| 18 | t14125 | giant killed t19798, clear t39562 | giant killed t19780, clear t39218 |
+
+All 20 seeds of his: 19 clear and 1 death (seed 1), with the switch on and off alike. No ride of his dies in
+the giant's fight either way. With the switch off the five clears end at the ticks of trial/t24's rides. STATED
+(read in bots/policy.ts, not measured): the riders steer round a body and never at its middle, so the death
+J's bed finds (the knight who steers at the giant's middle, t19156) is a case these riders do not ride into.
+
+(b) The gate's riders on LA1.1 with the slide on (`RING_SLIDES_OFF_PROPS = true`, src/sim/boss/index.ts l.235
+on trial/t27; `SOLID_INSIDE` on): 60 of 60 rides to an end; the giant won by none in 19 of 20, by expected in
+19 of 20, by all in 20 of 20; clear rate 95%, 95%, 100%. Beside it T22 (slide on, main fa0ae7a1, data
+eaac330b): 15 of 20, 15 of 20, 20 of 20; clear rate 70%, 70%, 100%. No ride with the slide off was run.
+
+LEVELS on trial/t27: riding (the gate's ride chains it); its lines come under this section when it ends.
+
 ## ON T26 (Dec 3, 2026, 5:00 AM MT), branch agent/riders, bf6aa2932
 
 The lead's mail of 4:49 AM: T26 landed, main 4d7e88cd (what its mails called T24 and T25); t24 itself ended red
