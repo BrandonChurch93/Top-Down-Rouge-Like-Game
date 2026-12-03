@@ -1,5 +1,35 @@
 # capture_replay_builder (agent I): reports, newest on top
 
+## CAPTURE C3 (my lines of CONTRACT 3; `--gate 2`; `--lands`; the map's way for the proof's lead), written Dec 3, 2026, 5:14 AM MT (sandbox clock, TZ=America/Boise date)
+
+Orders: the lead's mail of Dec 3, 4:49 AM MT (T26 LANDED 4d7e88cd: merge main, move onto my row of src/sim/contract/README.md l.459, "`keptAlive` in a ride; `buildCommit` handed to `startRun`", one whole run on the rev mailed); G's ask of 4:14 AM MT (`world_map` in SEAM.lead). The rev tested is 126293f0 (on a5309145, the merge of main 4d7e88cd); this section is a commit of work/reports alone on top of it.
+
+### What it holds, a line a thing
+1. `buildCommit` HANDED TO `startRun` (cc62d028). `restart(file)` of src/capture/game-interface.ts starts a replay's run with `game.startRun(start, seed, capRow, file.buildCommit)`: the name is a part of the state hash, so the page meets a file's checkpoints only under the file's own name. `GameCalls.startRun` takes the name as its fourth, optional. `setDiagnostic(name)` goes on to the Game and is there only where the Game has it.
+2. `keptAlive` IN A RIDE (126293f0). `ReplayInfo.keptAlive` says of a loaded replay whether its start holds the switch; the run is started from the file's own start, so the switch plays as recorded. `recordRide` (tools/lib/judged-ride.mjs) takes `keptAlive` and writes it into the start; `keptAlive(replay)` reads a file. `node tools/playproof.mjs --lands --kept-alive` rides with it, says so in each line and in the record, and writes out/work/playproof/lands-kept-alive.json and its own folder: the record the gate's LANDS reads (lands.json) never holds such a ride. `node tools/judged.mjs --check` fails a view whose replay says `keptAlive`; the setter never asks for the switch.
+3. `--gate 2` (cafc64e8): `node tools/playproof.mjs --gate 2` plays the same nine pairs as `--gate 1` and writes out/work/playproof/phase-2.json, the record tools/gate.mjs reads for Phase 2.
+4. `--lands [LA1,LA5] [--levels LA2.3] [--rider] [--seed] [--window]` (026e81b6): one whole ride in each land of the data on the built site. The ride is the all-upgrades rider's on the land's first level, recorded headless; the page plays the file step by step to its last and must stand there in the same state with a Results screen up. Record: out/work/playproof/lands.json, read by `readLands` of tools/lib/gate2.mjs.
+5. `world_map: 'menu.map.enter'` in SEAM.lead (cafc64e8, G's word): the lead of the proof finds the ride through the World Map once G's ROAD 1 puts it after Level Select; harmless before.
+
+### MEASURED on this machine, on 126293f0
+- npm test exit 0: 346 files passed, 0 failed; 4,650 tests passed, 0 failed, 92 skipped, 11 todo. tsc --noEmit clean. npm run build exit 0: 703 files, 18,557,282 bytes. (On cc62d028, before `keptAlive`: 346 files; 4,648 passed, 0 failed, 92 skipped, 11 todo; 703 files, 18,557,249 bytes.)
+- `node tools/playproof.mjs --lands`, 5:09 to 5:14 AM MT, data 23fe4078319c (DV16), rider all, seed 20261202, window wide: exit 1, 3 of 8 lands ridden whole. PASS: LA1.1 a clear at step 39,615; LA5.1 a clear at step 41,355; LA7.1 a clear at step 41,393; each on the screen victory/victory_first_clear, the page's state equal by headless. FAIL, no ride: LA2.1 ("Giant Dire Wolf"), LA3.1 ("Marsh-Gas Ferryman"), LA4.1 ("Giant Jackal Raider"), LA6.1 ("Giant Hellhound"), LA8.1 ("Giant Brazen Eye-Wheel"): each "is no fight the boss module holds: it holds the Giant Swarmer, the Breaker, the Skylord, the Warlord, the Runner and the Marksman". The fault is the rules', said in their own words; the proof has no fault of its own on the three it played.
+- The page's state is held equal "by headless" (the rules played again under the page's build name to the same hash), not by the file's checkpoints: the app does not take `buildCommit` in its startRun on main 4d7e88cd (STATED by G, 5:13 AM MT: his next rev ROAD 1 fills it and `Game.setDiagnostic`).
+- `--lands --kept-alive` and `--gate 2` were not ridden (no order; the rider's rule of `keptAlive` is B's and is not in the rules on main: MEASURED, no file of src/sim but the contract names it).
+
+### UNKNOWN
+- Whether a ride with `keptAlive` ends by its level's own end: the rule is not built.
+- Whether the page meets a file's checkpoints once the app takes `buildCommit`: not run, the app's side is not on main.
+
+### PICKS
+41 in 12 files (MEASURED by findPicks of tools/picks.mjs over my files). Three since JUDGED 3: tools/playproof.mjs, `lands` (the all-upgrades rider's start stands in for the save that opens everything: no save reaches a run's start); tools/playproof.mjs, `landsPlace` (a kept-alive ride of the lands has a record of its own); tools/judged.mjs, `check` (a replay that says `keptAlive` is no judged view).
+
+### NOT DONE
+- `sample` and `game` are not set (0 of 70): the riders' RIDE is not on main, and H rides once, on trial/t27. A set on DV16 would be refused by name when DV17 lands.
+- The nine pairs of `--gate 2` are not ridden.
+- `--lands` does not start from a save: it waits for a save that reaches the Ride.
+- TRIALS of the setter, nothing of the repo written (`--trial`): on trial/t24's tree, data 23fe4078319c, seed 20261202, rider none, LA1.1: phoneUpright a clear at step 46,484, wide a clear at step 44,382, ipad a clear at step 44,691, each the screen Victory; every view of `sample` and `game` found on that one seed.
+
 ## WALK MARK (a composed moment the plan's lists do not name is a marked row of the walk), written Dec 3, 2026, 3:29 AM MT (sandbox clock, TZ=America/Boise date)
 
 Orders: screens_helper_2's ask of Dec 3, 3:06 AM MT and the lead's ruling of 3:12 AM MT ("a composed moment neither list names becomes a row of the walk of its own, marked `composed, not in the plan's list` and printed; the test holds that every moment a folder holds is a row of the walk (listed or marked); a listed moment with no folder stays as today; nothing is dropped"). The change is f6d1cb6b; 47ac0ba7 is it merged with main fa0ae7a1 (T22 LANDED). The line was lent to G for WORLD BOOT 2; G wrote nothing and takes these files byte for byte (its mail of 3:16 AM MT).
