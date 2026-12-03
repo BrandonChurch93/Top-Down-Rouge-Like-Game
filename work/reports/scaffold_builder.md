@@ -1,5 +1,170 @@
 # Reports of /root/scaffold_builder (newest on top)
 
+## J3, SIGNS B: land 7, the Gloaming Glade, branch `agent/signs-b`, Dec 3, 2026
+
+Written Dec 3, 2026, 3:30 AM MT. The branch holds main fa0ae7a1 (T22 LANDED) and `agent/boss-2` 4e5128c.
+The counts of the whole tree are in the mail `SIGNS B LA7 <rev>`. Card:
+`game-plan/boss-cards/LA7-gloaming-glade.md`.
+
+| Signature | File and test | Seams it answers at | Its state (`fight.own[...]`) |
+|---|---|---|---|
+| Lost in the Dust (Death's-Head Moth, Skylord, l.136 to l.142) | `src/sim/boss/skylord-la7.ts`, `tests/sim/boss/skylord-la7.test.ts` (23 tests, 1 todo) | `begin`, `tick` (the clouds' time; the search over), `landed` (no block lies, l.132; the cloud), `before` (the Swoop after the Dust Ball: lost) | `skylord.la7`: `{ clouds: [{ id, x, y, r, until }], burst, lost, searched }` |
+| Between the Stilts (Stilt Herald, Warlord, l.164 to l.170) | `src/sim/boss/warlord-la7.ts`, `tests/sim/boss/warlord-la7.test.ts` (15 tests, 1 todo) | `begin`, `tick` (planted wide or drawn in; the feet; the knight's stride), `staggers` (the topple) | `warlord.la7`: `{ wide, x0, y0, x1, y1, crossed, fell }` |
+| Pin the Shadow (Horse-Thief, Runner, l.192 to l.198) | `src/sim/boss/runner-la7.ts`, `tests/sim/boss/runner-la7.test.ts` (28 tests, 3 todo) | `begin`, `tick` (the stretch owed, running, over), `holds` (the rest lasts while the shadow is long), `shies` (the stretch begins; the pin) | `runner.la7`: `{ owed, stretch: { from, until, step }, pinned }` |
+
+### MEASURED
+
+- `npx vitest run tests/sim/boss/{skylord,warlord,runner}-la7.test.ts`: 61 passed, 0 failed, 5 todo.
+- The mutation check of point 9, run again on the tree that holds fa0ae7a1 and J2's Runner on DV15 (it
+  bursts and lets its helpers loose now): 26 changes of `skylord-la7.ts`, 26 caught; 22 of `warlord-la7.ts`, 22 caught; 27 of `runner-la7.ts`,
+  27 caught. The first run caught 21 of 25, 19 of 21 and 22 of 29. Of those 13 left alive, 5 sat on guards that could not
+  change an answer (the guards are gone from the sources); 8 were holes of the tests, and each has its test
+  now: the cloud's place off the floor's axes, the lost cloud fanned away and not a tick sooner, a Rise
+  again in the search, the feet drawn in under the body, a Freeze in the pinned opening, a Rise again in
+  it, the rest of a Rise again at the Pin Flick's place, the stretch held back in that rest. One more
+  (two clouds whose times end a tick apart) was found in the second run and has its test.
+- The Moth can be lost by the plan's numbers: its flight after the Dust Ball is 72 ticks (S2 Recovery,
+  1.2 s) and the cloud hangs 180 (`deathshead.cloud_life_s` 3.0 s).
+- The Burr Spill's patches outlast the Pin Flick: with the knight on its tail they lie 99 ticks into the
+  rest after the Pin Flick in the first loop and 111 in the second (plan fault 1 below).
+
+### PLAN FAULTS, with the pick (mailed to the lead)
+
+1. l.193 "in the rest after Pin Flick" the shadow stretches, and l.196 "No mark of the Horse-Thief's is
+   showing or live while the shadow is stretched". Both cannot hold: the Burr Spill thrown before the Pin
+   Flick still lies (kit life 4 s) when that rest begins. PICK: the rest is held until no mark of its own
+   stands, then the stretch begins (`runner-la7.ts`, `shies`).
+2. The land's rest (`boss_rest_by_land_s`, land 7: 0.586 s) is shorter than the stretch
+   (`horsethief.shadow_s` 3.0 s). PICK: the rest lasts until the shadow has shrunk back (`holds`).
+
+### PICKS (each a PICK comment in the file, with the card's line)
+
+- Skylord: the cloud's size is the Dust Ball's ring (S2 Tell `radius_L`, l.137 "where the ring was"); the
+  knight is inside by his middle (l.138); the Moth is lost once a loop in both forms (l.142 writes it under
+  the stronger form); only the Swoop at the loop's next place after the Dust Ball can be lost (l.140); where
+  the cloud's nearest edge lies beyond the wall it lands a body's radius inside the wall; the cloud it is
+  lost at hangs past its 3.0 s until the search is over, when it is fanned away (l.137, l.138).
+- Skylord: l.132 `skylord.block_life_s` = 0 is the land's own value of a kit setting; it is given as the
+  seam's word "no block lies", no number of the game.
+- Warlord: the feet stand to its left and right as it faces the knight at the tick it plants (l.165 names
+  no bearing); a stride passes over the line when it starts on one side and ends on the other or on the
+  line, between the feet or on a foot (l.166).
+- Runner: the shadow runs from the body's middle against its heading (l.193); the head's middle is the
+  point half a head from the far end (l.194); the footprint is `rider_body_radius_L` (l.194); a stretch
+  snaps back at a Rise again and at the escape (l.194, l.196 name no fate).
+
+### NOT DONE, and WAITS (named in each file's header)
+
+- Between the Stilts cannot be earned in a ridden game yet. `src/sim/rider/index.ts` l.387 to l.388
+  (`standOf`) makes every body of form `boss` solid, in the slide (l.415) and the shove (l.485); its own
+  header owes it (l.475 "the state holds no word for it yet"). The word is there now:
+  `fight.own['warlord.la7'].wide`. The rider's module is not mine. In the tests the knight is set down on
+  either side of the line.
+- `horsethief.shadow_head_L` (l.193 "its head, the last 1.0 L") has no name in the data (asked of the data
+  agent, for DV16): on the real data the shadow never stretches, proved by a test; the rule is proved on a
+  stand-in (`herald.stilt_gap_L` stands for it), and its own value's test is `named(...)`, todo now.
+- The marks drawn over the haze (l.140), the dim silhouette, the shadow's picture: the picture's.
+- A Fae Glamour copy cannot be pinned (l.196): the hounds' land rule, CONTRACT 3; only the Horse-Thief's
+  own body throws this shadow.
+
+### Set right in land 6's section below
+
+- Nine numbers were asked, not eight (five of the Wyrm, two of the Marshal, two of the Rider).
+- The land tables' Overrides of lands 6, 7 and 8 need no view by land and nothing of J2. MEASURED from the
+  three cards: LA6 l.152 `tithe_rider.r1_patch_life_s` (done, `patchLifeS`); LA7 l.132
+  `skylord.block_life_s` = 0 (done, `landed`); LA8 l.135 `skylord.swoop.aim`, l.138 `skylord.cross.aim`
+  (land 8's, `laneOf`) and l.195 `runner.fishtail.source` (the picture's). Every other row writes none.
+
+## J3, SIGNS B: land 6, the Ashen Citadel, branch `agent/signs-b`, Dec 3, 2026
+
+Written Dec 3, 2026, 2:38 AM MT. The branch is cut from `agent/boss-2` and holds its 8781c30 (the seams and
+their tests), which holds main d3960359 (T21 LANDED). The counts of the whole tree are in the mail
+`SIGNS B LA6 <rev>`. Card: `game-plan/boss-cards/LA6-ashen-citadel.md`.
+
+| Signature | File and test | Seams it answers at | Its state (`fight.own[...]`) |
+|---|---|---|---|
+| Shatter the Hot Slab (Ember Wyrm, Skylord, l.105 to l.110) | `src/sim/boss/skylord-la6.ts`, `tests/sim/boss/skylord-la6.test.ts` (24 tests, 3 todo) | `begin`, `landed` (four Slab Shard lines as the role's ground), `struck` (a hit on the slab: breaks, and the smoke's opening) | `skylord.la6`: `{ slabs: [{ block, hits }] }` |
+| Empty the Banner (Marshal of Ruin, Warlord, l.131 to l.136) | `src/sim/boss/warlord-la6.ts`, `tests/sim/boss/warlord-la6.test.ts` (24 tests, 3 todo) | `begin`, `tick` (the aura), `staggers` (the banner goes out), `called` (the Ember Rifts) | `warlord.la6`: `{ aura: 'warm' or 'ash' or 'off', empty, out }` |
+| Molten Trail and Greed Turn (Ashen Tithe-Rider, Runner, l.157 to l.163) | `src/sim/boss/runner-la6.ts`, `tests/sim/boss/runner-la6.test.ts` (20 tests, 1 todo) | `begin`, `tick` (the sweep is watched), `patchLifeS` (`tithe_rider.r1_patch_life_s`), `cooled` (a puddle's coins, or slag at the cap), `shies` (the Greed Turn) | `runner.la6`: `{ puddles, heard, turned, seen }` |
+
+`tests/sim/boss/signs-b-helpers.ts` is shared by the tests of lands 6, 7 and 8: a role's fixture on a
+land's own fight with a data handed in, and the stand-ins (below). It is outside the two patterns of the
+lead's list; nothing of `src/` reads it.
+
+### The numbers with no name (rule 2)
+
+Nine numbers the card writes with no name, asked of the data agent (its mail of 2:00 AM MT: laid as
+spelled, for DV16): `ember_wyrm.shard_tell_s`, `ember_wyrm.shard_length_L`, `ember_wyrm.shard_width_L`,
+`ember_wyrm.slab_break_hits`, `ember_wyrm.slab_vent_range_L` (l.106, l.107); `marshal.rift_radius_L`,
+`marshal.isolate_min_guards` (l.132, l.133); `tithe_rider.greed_coins`, `tithe_rider.greed_window_s`
+(l.159). Each is read through `namedOrNull`; while the data holds none of a name its rule is off (no shard,
+no break, no smoke; no rift, the banner never out; no Greed Turn), and a test of each file proves that on
+the real data. The rule behind each number is proved on a stand-in: another number of the data stands for
+the name (never a typed number), and from the data set that holds the name on, the same tests run on the
+plan's number with no edit. The value's own tests are `named(...)`: todo now, tests then (5 of the 7 todo).
+
+### PICKS (each a PICK comment in the file, with the card's line)
+
+- Skylord: the four shards fly along the floor's own axes, from the slab's edge (l.106 names no bearing).
+- Skylord: a shard's live time is the kit's Bolt-line strike, card M1 `Strike` (ENEMIES-bosses.md l.316),
+  and it is spent by its hit (l.106 writes the tell and no flight time). A QUESTION to the lead.
+- Skylord: every hit of a weapon that dealt damage is one hit (l.107 names no least damage).
+- Skylord: "hovering" is: not on the ground and no strike of its own under way; a Swoop's tell, where the
+  role holds it out of the view, is the card's "next tell" (l.107); a diving Wyrm is never dropped (l.674).
+- Warlord: the aura lies round the Marshal's body, not the banner's place; a guard is inside by its middle;
+  the living guards are those of this fight's calls (l.132 to l.134).
+- Warlord: a strike or an opening under way is played out first; in a tell, a recovery or a rest he kneels
+  at once (l.133 names no phase; l.674). The count runs on into the next loop.
+- Runner: a trail is the puddles of one spill; a second sweep in a loop earns nothing and is not kept; a
+  coin swept on the tick it hardens counts; a clink heard as it leaves for the gate is lost (l.159).
+- Runner: a sweep in an attack is played out, the skid comes on the first fleeing tick after (l.674).
+
+### MEASURED
+
+- `npx vitest run tests/sim/boss/{runner,skylord,warlord}-la6.test.ts`: 68 passed, 0 failed, 7 todo.
+- The mutation check of point 9: 26 changes of `skylord-la6.ts`, 25 caught (the one left, the length's name
+  not checked for null, cannot change an answer: a null length lays no line; one first missed, the tell's
+  name alone lacking, has its test now); 23 of `warlord-la6.ts`, 23 caught; 6 of `runner-la6.ts` on this
+  tree, 6 caught, and 21 of 21 at its first rev (154a5f8; its rule is not changed since).
+- Through the role, not beside it: the shards and the rifts are hazards the role itself laid at the seams'
+  word (their tell longer by `boss_first_loop_extra_tell_s` in the first loop, the role's rule); the slab
+  breaks through the role's own door `hit`; the puddles cool on the role's own clock and their coins are
+  placed by the role's capped spill; the kneel and the skid are the role's own stands.
+
+### NOT DONE, and WAITS (named in each file's header)
+
+- The slab as a body a weapon can hit: the frame lays none yet (J's frame calls `role.hit` at t22) and the
+  slab's target size is the manager's to name (the lead's mail of 2:30 AM MT). No size is typed; the test
+  hands in a body that stands in the slab.
+- "never triggers Cinder Fall when any called guard dies" (l.135): the enemies' and the frame's, CONTRACT 3.
+- (Set right Dec 3, 3:30 AM MT.) The land table's Overrides (l.100 to l.103, l.126 to l.129, l.152 to
+  l.155) write one thing, the puddles' life (l.152), and it rides the seam `patchLifeS`: nothing is left.
+- The Marshal walks only by `warlord.keep_L`, which the data does not name: in the tests he stands.
+
+## SAVES 2: the account's holes the menu screens found, branch `agent/saves`, Dec 3, 2026
+
+Written Dec 3, 2026, 2:22 AM MT. The holes are those of `work/reports/screens_helper_2.md` (agent/screens-2
+4535f761, "HOLES of the save's account"). The branch holds main d3960359 (merge 6b0ae3f, no conflict). The
+counts of the whole tree are in the mail `SAVES 2 <rev>`.
+
+| Hole | What the save holds now | By the plan's line, or UNKNOWN |
+|---|---|---|
+| No saved ride in the account | Not a key of the account. `saves.hasRun(): boolean`: true from `beginRun` until `settle` or `discardRun`, in the page that rides and in the page opened again, and true for a ride this build refuses (it is kept whole until discarded). | exact-rules l.119 (H1: "one local profile and at most one active run"); GAME-PLAN-settings.md l.340 (the export holds the account only); l.135 (H9). PICK: a refused ride counts as saved. |
+| No reveal flag of a found weapon | `account.revealed: string[]`, weapon ids, each once and each a weapon of the data. Apart from `unlocks.weapons` (what is bought). | exact-rules l.71 (E3: "write the reveal flag"). The name is G2's, taken by the lead. Who writes it: the app, at the first loan card's showing (`changeAccount`). |
+| No list of things not yet seen (NEW) | `account.fresh: string[]`, ids, each once: a weapon, a mount, a cosmetic, a level, a Bestiary entry or a deed of the data. | LEAD-RULINGS.md LR430 (1) as LR511 (17)(ae) amends it. PICK: which kinds of id may stand in it (the ruling says "a thing"). Who shows a thing takes its id out. |
+| No land last ridden | `account.last_land: string | null`, a land's code; `beginRun` writes it in the ride's own commit. | UNKNOWN in the plan: H1 has the profile store the "map", SCREENS-menus.md l.603 and LR412 speak of "the current land", and no line says which land is current. PICK: the land of the last ride begun. |
+| `pending` has no shape | `account.pending: Pending[]`, oldest first: `{ run_id, mount, land, ending }`: the Victory's run (it must have a receipt), the mount whose reveal is unseen (or empty), the code of the land whose fog is to lift (or empty), whether the ending is unseen. An entry with nothing unseen, a run named twice, a run with no receipt: refused. | exact-rules l.89 (F6: "it points to that saved Victory", "show the oldest first") and l.127 (H5: "Save the result navigation when earned reveals or the ending remain unseen"). PICK: the four names; the plan names none. Who writes it: the app, in `settle`'s `also` (the receipt's own commit), and `changeAccount` as each part is seen. |
+
+All four keys may be left out of a code (it is then empty): a code written before them is still an account
+(`account_schema_version` is not moved; no save is in the wild). `landCode(number)` gives a land's code.
+
+MEASURED, `npx vitest run tests/app/save`: 3 files, 76 passed, 0 failed (68 before). The mutation check: 12
+changes of `account.ts` and `saves.ts` (each check off, `hasRun` wrong two ways, the land not written), 12
+caught by a test of `tests/app/save`.
+
+NOT DONE: nothing of `src/ui` or `src/app/game.ts` is touched; the app hands the screens
+`{ ...saves.account(), run: saves.hasRun() ? true : null }` where G2's `Kept.run` is read.
+
 ## SAVES (V1 of work/PHASE-2-MAP.md l.200), branch `agent/saves`, Dec 3, 2026
 
 Written Dec 3, 2026, 12:56 AM MT. Every claim is MEASURED (I ran it and read the answer), STATED (another
