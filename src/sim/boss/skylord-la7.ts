@@ -136,8 +136,8 @@ export function lostInTheDust(): Signature<SkylordSeams> {
         const burst = own.burst;
         const follows = burst !== null && burst.loop === role.loop && burst.step + 1 === role.step;
         if (attack !== 'swoop' || !follows || own.searched === role.loop) return null;
-        const tick = state.clock.tick;
-        const cloud = own.clouds.find((c) => tick < c.until && dist(state.rider.pos, c) <= c.r);
+        // The clouds of the state all hang: `tick`, asked first on every tick, has taken off those whose time ran.
+        const cloud = own.clouds.find((c) => dist(state.rider.pos, c) <= c.r);
         if (!cloud) return null;
         own.lost = { cloud: cloud.id };
         own.searched = role.loop;

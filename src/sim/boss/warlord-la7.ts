@@ -86,6 +86,13 @@ function passesOver(f0: Vec, f1: Vec, from: Vec, to: Vec): boolean {
   return t0 * t1 <= 0;
 }
 
+/** The stilts are drawn in: both feet under the body. */
+function drawIn(own: StiltsOwn, body: Vec): void {
+  own.wide = false;
+  own.x0 = own.x1 = body.x + 0;
+  own.y0 = own.y1 = body.y + 0;
+}
+
 /** Between the Stilts, for the Warlord's role: `warlord(frame, [betweenTheStilts()])`. */
 export function betweenTheStilts(): Signature<WarlordSeams> {
   return {
@@ -122,10 +129,10 @@ export function betweenTheStilts(): Signature<WarlordSeams> {
           own.x1 = body.pos.x + u.x * half + 0;
           own.y1 = body.pos.y + u.y * half + 0;
         } else if (!wide && own.wide) {
-          own.x0 = own.x1 = body.pos.x + 0;
-          own.y0 = own.y1 = body.pos.y + 0;
+          drawIn(own, body.pos);
         }
-        own.crossed = wide && passesOver({ x: own.x0, y: own.y0 }, { x: own.x1, y: own.y1 }, state.rider.prev, state.rider.pos);
+        // Feet drawn in are one place, and nothing passes over the line between them.
+        own.crossed = passesOver({ x: own.x0, y: own.y0 }, { x: own.x1, y: own.y1 }, state.rider.prev, state.rider.pos);
         own.wide = wide;
       },
 
@@ -135,13 +142,13 @@ export function betweenTheStilts(): Signature<WarlordSeams> {
        * `toppled`). Once per loop. The role asks in a tell and a recovery, never in a strike, and clears
        * the call's or the roar's mark that is not yet live.
        */
-      staggers(_state, ctx, fight) {
+      staggers(_state, ctx, fight, body) {
         const own = stiltsOwn(fight);
         const role = warlordOwn(fight);
-        if (!own.crossed || !own.wide || own.fell === role.loop) return null;
+        if (!own.crossed || own.fell === role.loop) return null;
         own.crossed = false;
         own.fell = role.loop;
-        own.wide = false;
+        drawIn(own, body.pos);
         return { openS: ctx.data.number('herald.topple_open_s'), toppled: true };
       },
     },

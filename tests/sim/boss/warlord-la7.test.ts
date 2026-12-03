@@ -80,6 +80,9 @@ describe('Between the Stilts, Sees (LA7 l.165)', () => {
         const began = { phase: own(f).phase, attack: own(f).attack };
         tick(f);
         expect(stilts(f).wide).toBe(plantsIn(began.phase, began.attack));
+        // Drawn in, both feet are under its body.
+        if (!stilts(f).wide) expect(stilts(f)).toMatchObject({ x0: f.body.prev.x, y0: f.body.prev.y, x1: f.body.prev.x, y1: f.body.prev.y });
+        else expect(far(feet(f).a, feet(f).b)).toBeGreaterThan(0);
         (stilts(f).wide ? wideIn : narrowIn).add(`${began.phase} ${began.attack}`.trim());
         return own(f).loop >= 2;
       }, 'two loops');
@@ -136,7 +139,7 @@ describe('Between the Stilts, Happens (LA7 l.166)', () => {
     expect(own(f).toppled).toBe(true);
     expect(standing(f)).toEqual([]);
     expect(stilts(f).fell).toBe(0);
-    expect(stilts(f).wide).toBe(false);
+    expect(stilts(f)).toMatchObject({ wide: false, crossed: false, x0: f.body.pos.x, y0: f.body.pos.y, x1: f.body.pos.x, y1: f.body.pos.y });
     const open = until(f, () => {
       expect(own(f).toppled).toBe(f.fight.open);
       return !f.fight.open;
