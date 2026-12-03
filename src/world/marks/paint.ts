@@ -10,7 +10,7 @@
 // chance, no state of its own.
 import type { WorldItem, WorldSink } from '../../contracts/world';
 import { settingNumber } from '../../data/index';
-import { ARENA_TICKS, CUE, NEUTRAL, coneShare, diskShare, paintNumbers, shockShare, type PaintNumbers } from './numbers';
+import { ARENA_TICKS, CUE, NEUTRAL, coneShare, diskShare, paintNumbers, ringShare, shockShare, type PaintNumbers } from './numbers';
 import { arcLine, fill, share, stroke, wedgeBuild, type Card, type Lay } from './shapes';
 
 const TURN = Math.PI * 2;
@@ -105,8 +105,10 @@ function front(card: Card, p: number, live: boolean, sink: WorldSink, n: PaintNu
     arcLine(pale, card.x, card.y, r - line / 2, 0, TURN, line);
     return;
   }
-  // A shockwave: a fill from the hole outward, and the arc at its head.
-  const r = Math.min(most, shockShare(p) * painted);
+  // A shockwave: a fill from the hole outward, and the arc at its head. On a ring (a round card whose hole
+  // stays open) the head crosses the band by the tell's share of the band's own width.
+  const open = card.hole - n.outsetL;
+  const r = Math.min(most, card.kind === 'round' && hole > 0 ? open + ringShare(p) * (painted - open) : shockShare(p) * painted);
   const from = hole > 0 ? hole : 0;
   if (r <= from) return;
   // The fill's inner end lies under the hole's two edges. Its share of the fill's radius is kept in steps as

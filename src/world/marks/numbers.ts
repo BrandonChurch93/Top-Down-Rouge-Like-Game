@@ -141,7 +141,7 @@ const CONE = { from: 0.25, run: 0.46, of: 0.71 } as const;
 // PICK (GAME-PLAN-settings.md l.136: a shockwave's radial fill is the fixture's of mark_paint.py, function
 // `fixture`, "r = 1.18 + 4.64 * f" on a card of 6 L, "the same share of the painted footprint's ... radius
 // as the fixture's is of the card's").
-const SHOCK = { from: 1.18, run: 4.64, of: 6 } as const;
+const SHOCK = { from: 1.18, run: 4.64, of: 6, hole: 1 } as const;
 
 const clamp01 = (v: number): number => (v < 0 ? 0 : v > 1 ? 1 : v);
 
@@ -151,6 +151,14 @@ export function diskShare(p: number): number { return (DISK.from + DISK.run * cl
 export function coneShare(p: number): number { return (CONE.from + CONE.run * clamp01(p)) / CONE.of; }
 /** A shockwave's fill: its radius as a share of the painted radius. */
 export function shockShare(p: number): number { return (SHOCK.from + SHOCK.run * clamp01(p)) / SHOCK.of; }
+/**
+ * A ring's fill: how far its head stands across the band, from the painted hole to the painted rim, as a
+ * share. PICK (GAME-PLAN-settings.md l.136, "the same share of the painted footprint's length or radius as
+ * the fixture's is of the card's"): on a ring that lies far from its centre the share of the radius would
+ * keep the head inside the hole for most of the tell, and the mark would tell no time; the share of the
+ * band's width (the fixture's own: its band runs from 1 L to 6 L) is taken there instead.
+ */
+export function ringShare(p: number): number { return (SHOCK.from - SHOCK.hole + SHOCK.run * clamp01(p)) / (SHOCK.of - SHOCK.hole); }
 
 // The neutral cue (GAME-PLAN-settings.md l.120: "a neutral graphite `#30343C` outer and off-white `#DEDFDD`
 // inner"; mark_paint.py, PALETTES `neutral`): the two colours of a cue that hurts nobody, and the material
