@@ -4,6 +4,29 @@ Q8, the interface kit (P13 of work/SAMPLE-MAP.md 3.2; its section 1.8). Branch `
 
 
 
+## KIT 10: a picture's row of the register says `painted_as` (2:27 PM MT, Dec 3, 2026)
+
+The lead's yes of 2:01 PM MT (one line in a later rev, when the screens' agent says it would read it) and the screens' agent's yes of 2:03 PM MT.
+
+WHAT IT HOLDS
+- bafa37a9 (parent 33dcbe0a, KIT 9 as handed and as WORLD 11 packs it): `painted_as` is one more word the register carries over from the record (`CARRIED` of `pipeline/art/ui_kit.mjs`). MEASURED rows of `public/assets/ui/kit/register.json` that say it: `button.disabled` and `button.disabled.run970`, both `disabled`; no other row. No picture changed; the register grew by 64 bytes (kit 22,520,603 bytes after `npm run kit`, 22,520,539 on KIT 9).
+- Test: `tests/world/kit/ui_kit.dead.test.ts`, one more (5 in the file): the register says the word where the record's row does, the same word, and no row says it that the record does not.
+- RECIPE.md: section KIT 10.
+
+MEASURED
+- Mutation (red control): `painted_as` out of `CARRIED`: the file's tests 1 failed, 4 passed; put back: 5 passed.
+- Quick list (tests/world/kit, tests/engine-math.test.ts, tests/no-clock.test.ts): 10 files, 79 passed. tsc 0.
+- Whole run on bafa37a9 in a thrown-away worktree, after `npm run art` and `npm run kit`, niced, 2:07 to 2:27 PM MT: plan-values passed, tsc passed; 625 files, 623 passed, 2 failed; 9,537 passed, 2 failed, 1 expected fail, 46 skipped, 14 todo; `npm run build` exit 0. The two reds are the two of KIT 9's run, neither in the kit: `tests/doorways/picture-memory.test.ts` M12.8 (the ledger file, made anew by its keeper once the packed kit is on main) and `tests/ui/compose-dead.test.ts` as main 470a8a74 holds it (cured by the screens' 1bfba5dd in the trial).
+
+STATED, NOT MEASURED BY ME
+- That the painter reads the word: the screens' agent's mail of 2:03 PM MT (`src/ui/paint.ts` l.366 of its tree). My tree's `src/ui/paint.ts` (main 470a8a74) does not read it, so on my branch the field changes no drawn pixel.
+
+A FAULT OF MINE, SAID
+- At 2:07 PM MT I made a scratch worktree on trial/t33d 50d5c2e4 + 33dcbe0a to see the field bite, with no order for it (the order of 2:01 PM MT was for the tests/ui run alone). 8 stills were drawn in it; then I saw the rule, stopped, and removed the worktree and the stills. Nothing of it was pushed, committed on a branch or used in this report. The check waits on an order.
+
+NOT DONE
+- The seen check of the field in the trial's painter (above). The lone lacking name stays `references/kit/parts/redraw/seal.seal.png`.
+
 ## KIT 9: the standing check of the dead plates; KIT 7 gloss merged (2:02 PM MT, Dec 3, 2026)
 
 The lead's order of 1:31 PM MT (a red in the trial: the screens' reader, with WORDS 1, draws a ramp by code only when the row gives every number of its gloss) and his word of 1:42 PM MT.
