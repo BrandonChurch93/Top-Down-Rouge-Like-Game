@@ -162,10 +162,7 @@ export class LevelView implements LevelScene {
     this.model.tick(state, events);
   }
 
-  /**
-   * The signals for the sound since the last taking (prop-sounds.ts). Not yet a word of the contract
-   * (src/contracts/level-scene.ts is the lead's): asked of the lead, and until then a caller reads it by this name.
-   */
+  /** The signals for the sound since the last taking (prop-sounds.ts; src/contracts/level-scene.ts, takeSignals). */
   takeSignals(): PropSignal[] {
     return this.model.takeSignals();
   }

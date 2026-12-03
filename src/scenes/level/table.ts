@@ -630,13 +630,8 @@ function prop(it: DrawItem, s: PartSink): void {
  * `r` may be less than the solid's own, for the layers inside its rim; the spine is the same for each.
  */
 function solidFoot(s: PartSink, x: number, y: number, hx: number, hy: number, r: number, colour: number, alpha: number): void {
-  if (hx === 0 && hy === 0) {
-    s.add('disc', x, y, r, r, 0, colour, alpha);
-    return;
-  }
-  s.add('box', x, y, 2 * Math.hypot(hx, hy), 2 * r, Math.atan2(hy, hx), colour, alpha);
-  s.add('disc', x - hx, y - hy, r, r, 0, colour, alpha);
-  s.add('disc', x + hx, y + hy, r, r, 0, colour, alpha);
+  // A band and two half discs that meet and do not lie over one another: thinned, it is one even shape.
+  capsule(s, x - hx, y - hy, x + hx, y + hy, r, colour, alpha);
 }
 
 /** What a class adds on the pale top of its solid, at the top's place (x, y) and radius. */
@@ -659,6 +654,17 @@ function solid(it: DrawItem, s: PartSink): void {
   const row = SOLID_ROW[it.look as (typeof SOLID_CLASSES)[number]];
   if (!row) throw new Error(`The scene has no row for the solid class "${it.look}" (id ${it.id})`);
   const r = it.size;
+  if (it.clearedAt !== undefined) {
+    // Cleared by a lord's ring (kit/addenda/009-a-lords-ring.md, rule 3): it sinks to its foot and fades. The
+    // pale top comes down onto the foot and draws in to nothing, the foot keeps its place and its size, and
+    // all of it thins evenly; its own stone colours to the end, with no flash, no ring and no mark on its top.
+    const left = 1 - it.t;
+    solidFoot(s, it.x, it.y + r * RATIO.solidShadow * left, it.x2, it.y2, r, COLOUR.shadow, ALPHA.shadow * left);
+    solidFoot(s, it.x, it.y, it.x2, it.y2, r, COLOUR.solidRim, left);
+    solidFoot(s, it.x, it.y, it.x2, it.y2, r * (1 - RATIO.solidRim), COLOUR.solid, left);
+    solidFoot(s, it.x, it.y - r * RATIO.solidLift * left, it.x2, it.y2, r * RATIO.solidTop * left, COLOUR.solidTop, left);
+    return;
+  }
   // A shadow a little below; the foot itself, dark, to the size the rules stop a body at and no larger;
   // the stone inside the rim; a pale top a little up, so that it reads as a thing that stands.
   solidFoot(s, it.x, it.y + r * RATIO.solidShadow, it.x2, it.y2, r, COLOUR.shadow, ALPHA.shadow);

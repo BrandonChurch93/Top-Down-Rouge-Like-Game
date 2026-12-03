@@ -104,6 +104,14 @@ export interface WorldItem {
   readonly since?: number | undefined;
   readonly hitAt?: number | undefined;
   readonly deadAt?: number | undefined;
+  /**
+   * kind solid: the tick a lord's ring cleared it (kit/addenda/009-a-lords-ring.md, rule 2: it blocks nobody
+   * from that tick). Absent on a solid that stands and on every other kind. The scene lists a cleared solid
+   * for the length of its leaving and no longer, beneath every danger mark as every solid is, with `t` the
+   * share of that leaving that is spent (0 at the tick it was cleared, towards 1): by rule 3 it sinks to its
+   * foot and fades, with no flash, no ring, no burst, no colour of danger and no new picture.
+   */
+  readonly clearedAt?: number | undefined;
 }
 
 /**

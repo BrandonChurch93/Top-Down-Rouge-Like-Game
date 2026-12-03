@@ -7,8 +7,8 @@
 // number, a flash, a ring), and the tick a hazard was first seen. Their age is arithmetic on the rules'
 // tick count, so the same run gives the same lists whatever draw() calls came between.
 import { hashUnit } from '../../core/rng';
-import { enemyById, solidsOf, stepSeconds, ticksOf } from '../../sim/contract/index';
-import type { BossFight, Enemy, Hazard, SimEvent, State } from '../../sim/contract/index';
+import { enemyById, stepSeconds, ticksOf } from '../../sim/contract/index';
+import type { BossFight, Enemy, Hazard, SimEvent, Solid, State } from '../../sim/contract/index';
 import {
   ELITE_FORMS, FLAG, FORMS_WITH_HEALTH, MOUNT_HALF_LENGTH_L, SPARK_GUARD, eliteGoing, arenaBandFadesS, arenaWallRisesS, blankItem, bodyLook, coinLook, cutFadeS, damageNumbersWord, gemLook, hazardLook, hitFlashMostPerS, hitFlashS, isBigHit,
   pickupLook, pickupSize, propLook, riderHitShakeL, riderRadius, shakeNumbers, slamShakeL, warningLook,
@@ -18,7 +18,7 @@ import { BodyMoments, facingAtFirst } from './bodies';
 import { PropSounds } from './prop-sounds';
 import type { PropSignal } from './prop-sounds';
 import { lookFor } from '../../world/index';
-import { CUT, EFFECT_CAP, GOING, LIFE_S, RATIO, SHAKE, healthBarTop } from './standin-style';
+import { CLEARED_SHOW_TICKS, CUT, EFFECT_CAP, GOING, LIFE_S, RATIO, SHAKE, healthBarTop } from './standin-style';
 
 type EffectKind = 'trace' | 'spark' | 'burst' | 'ring' | 'number';
 
@@ -563,7 +563,7 @@ export class SceneModel {
     this.used++;
     it.kind = kind; it.id = id; it.x = x; it.y = y; it.size = size;
     it.x2 = 0; it.y2 = 0; it.size2 = 0; it.angle = 0; it.arc = 0; it.facing = 1; it.look = ''; it.form = ''; it.t = 0; it.value = 0; it.flags = 0;
-    it.speed = undefined; it.since = undefined; it.hitAt = undefined; it.deadAt = undefined;
+    it.speed = undefined; it.since = undefined; it.hitAt = undefined; it.deadAt = undefined; it.clearedAt = undefined;
     this.out.push(it);
     return it;
   }
@@ -662,12 +662,22 @@ export class SceneModel {
     // PICK, game-plan/BALANCE-feel.md l.316-326: a solid is drawn flat, under every ground body too, and no body
     // is ever hidden behind one; the plan says what a solid stops, not what it covers, and a flat foot is the
     // reading that hides nothing until the painted props come with their own height.
-    for (const so of solidsOf(state)) {
+    // A solid a lord's ring cleared (kit/addenda/009-a-lords-ring.md, rules 2 and 3) leaves in a short show:
+    // listed here, where every solid is, beneath every danger mark, for the show's length from the tick it
+    // was cleared, with `t` the share spent; then no more. The list is read and not solidsOf(state): the
+    // reader of what blocks leaves a cleared solid out (the lead's mail of Dec 3, 2026, 3:08 AM MT, line 3).
+    for (const so of state.field.solids ?? NO_SOLIDS) {
       const sh = so.shape;
       const half = sh.kind === 'capsule' ? Math.hypot(sh.hx, sh.hy) : 0;
+      const cleared = clearedAtOf(so);
+      if (cleared !== undefined && now + a - cleared >= CLEARED_SHOW_TICKS) continue;
       if (!seen(sh.x, sh.y, half + sh.r)) continue;
       const it = this.item('solid', so.id, sh.x, sh.y, sh.r);
       it.look = so.class;
+      if (cleared !== undefined) {
+        it.clearedAt = cleared;
+        it.t = clamp01((now + a - cleared) / CLEARED_SHOW_TICKS);
+      }
       if (sh.kind === 'capsule') {
         it.x2 = sh.hx;
         it.y2 = sh.hy;
@@ -911,6 +921,19 @@ export class SceneModel {
     it.flags = fx.flags;
     it.size2 = fx.lift;
   }
+}
+
+const NO_SOLIDS: readonly Solid[] = [];
+
+/**
+ * The tick a solid was cleared by a lord's ring, or undefined for one that stands. The field stamps
+ * `clearedAt` on the cleared entries of state.field.solids (the lead's mail of Dec 3, 2026, 3:08 AM MT, line
+ * 2); the word comes into the rules' contract with its next cut (`Solid.clearedAt?: number`), and until then
+ * it is read here by its name, in this one place: a solid without it stands.
+ */
+export function clearedAtOf(solid: Solid): number | undefined {
+  const at = (solid as { clearedAt?: unknown }).clearedAt;
+  return typeof at === 'number' ? at : undefined;
 }
 
 /** A shot: a live capsule that is spent by its first landed hit. It flies over the bodies. */
