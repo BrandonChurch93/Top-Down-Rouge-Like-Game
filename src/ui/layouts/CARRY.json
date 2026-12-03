@@ -126,7 +126,13 @@
     "main_menu": [
       "cannot_save_not_approved",
       "cannot_save_saved_not_approved",
-      "other_tab_not_approved"
+      "other_tab_not_approved",
+      "cannot_save_tooltip_not_approved",
+      "cannot_save_tooltip_codex_not_approved",
+      "other_tab_tooltip_not_approved",
+      "other_tab_tooltip_codex_not_approved",
+      "cannot_save_view_victory_not_approved",
+      "other_tab_view_victory_not_approved"
     ]
   }
 }
