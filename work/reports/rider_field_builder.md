@@ -2,7 +2,7 @@
 
 Branch `agent/rider-field`. Labels: MEASURED (run here: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
-## Dec 3, 2026, 10:40 AM MT: on the way to the rev for t33 (3c345854 the cost with solids to be; 4ed1e80f freePlaceAlong's way of no length; BUILD-30's readers' line)
+## Dec 3, 2026, 10:37 AM MT: on the way to the rev for t33 (3c345854 the cost with solids to be; 4ed1e80f freePlaceAlong's way of no length; BUILD-30's readers' line)
 
 Held by the lead at 10:02 AM MT: B SOLID TO BE waits for A's CONTRACT 3B sha (the casts go, the word is read by the contract's type), for t33. Not yet in hand at this hour; main is 261d92f5.
 
@@ -21,7 +21,7 @@ Held by the lead at 10:02 AM MT: B SOLID TO BE waits for A's CONTRACT 3B sha (th
 - MEASURED on 4ed1e80f: `npx tsc --noEmit` clean; the same focused run: 40 files, 774 passed, 0 failed; `npm run build` exit 0.
 - NOT DONE: the wiring on the field module and its test ("the module's call is the function") wait for the contract's line (3B). MEASURED on a scratch tree only (/tmp/rf-trial: 3c345854 + A's 3636bc1c + a scratch line in modules.ts): `field.freePlaceAlong` is the function, tsc clean.
 
-### BUILD-30 (the manager's, by the lead's mail of 10:35 AM MT), point 2 (b), (c), (e): my readers' line to A (10:38 AM MT)
+### BUILD-30 (the manager's, by the lead's mail of 10:35 AM MT), point 2 (b), (c), (e): my readers' line to A (sent at 10:36 AM MT by the clock; the mail's own head says 10:38, a guessed clock)
 
 STATED from the code at 4ed1e80f, each with the test that holds it (all green in the focused run above):
 1. `src/sim/rider/words.ts` l.36 `hurts(h)` (effect === undefined), read by the hit step (`src/sim/rider/index.ts` l.1519, l.1562): a 'solid' is passed over whole: no hit, no health, no status, in the tell or live, in his safety or out of it. tests/sim/rider/words.test.ts.
