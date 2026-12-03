@@ -1,0 +1,926 @@
+// The Runner (game-plan/ENEMIES-bosses.md, section 2.6): one test a kit card and more, R1 Caltrop Spill, R2
+// Knife Flick, R3 Wheel and Gore, R4 Cart Fishtail, and the run, the escape and the gold that hold them. Every
+// expected number is read from the data (the settings `runner.*` and `fox.*`, the kit cards' named measures
+// and words), never from the role's own kit.
+import { describe, expect, it } from 'vitest';
+import { bossHelperCap, kitCard, kitCardDurationS, kitCardNumber } from '../../../src/data/index';
+import type { KitCardCode } from '../../../src/data/index';
+import type { Shape, Vec } from '../../../src/sim/contract/index';
+import { runner, runnerOwn } from '../../../src/sim/boss/runner';
+import type { RunnerKit } from '../../../src/sim/boss/runner';
+import { HEALTH, NEAR, at, hazardById, inside, phaseLog, rawOfClass, rideTo, roleFixture, standing, tick, ticks, until, untilPhase } from './role-helpers';
+import type { RoleFixture } from './role-helpers';
+import { radians } from './helpers';
+
+type F = RoleFixture<RunnerKit>;
+
+const fixture = (strong = false): F => roleFixture(runner, 'Runner', strong);
+const own = (f: F) => runnerOwn(f.fight);
+const n = (f: F, name: Parameters<F['data']['number']>[0]) => f.data.number(name);
+/** The extra of a first loop's tell (l.146). */
+const extra = (f: F) => n(f, 'boss_first_loop_extra_tell_s');
+/** The one measure of a unit a field of a card holds (the data names it not yet). */
+const measureOf = (code: KitCardCode, field: string, unit: string): number => {
+  const found = kitCard(code).fields[field]!.measures.filter((m) => m.unit === unit);
+  expect(found).toHaveLength(1);
+  return found[0]!.value;
+};
+/** The words the plan counts with, as this test reads them: no number of the game. */
+const WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six'];
+/** A count a card's Tell opens with as a word ("five Landing rings"). */
+const countOf = (code: KitCardCode, after: string): number => {
+  const raw = kitCard(code).fields['Tell']!.raw;
+  const count = WORDS.indexOf(raw.slice(0, raw.indexOf(after)).trim().toLowerCase());
+  expect(count).toBeGreaterThan(0);
+  return count;
+};
+const run = (f: F) => n(f, 'speed_run') * n(f, 'knight_ride_speed_L_s');
+const sprint = (f: F) => n(f, 'speed_sprint') * n(f, 'knight_ride_speed_L_s');
+const restTicks = (f: F) => f.ctx.ticks(f.data.numbers('boss_rest_by_land_s')[f.state.meta.level.land - 1]!);
+const middle = (f: F): Vec => ({ x: f.fight.ring!.x, y: f.fight.ring!.y });
+const fromMiddle = (f: F, p: Vec) => Math.hypot(p.x - f.fight.ring!.x, p.y - f.fight.ring!.y);
+/** The same direction, whatever the turns counted. */
+const sameWay = (a: number, b: number) => {
+  expect(Math.cos(a)).toBeCloseTo(Math.cos(b), 9);
+  expect(Math.sin(a)).toBeCloseTo(Math.sin(b), 9);
+};
+
+/** The places of the loop, by the attack played there. */
+const placeOf = (f: F, attack: string) => (own(f).strong ? ['caltrop', 'flick', 'cart', 'gore'] : ['caltrop', 'flick', 'gore']).indexOf(attack);
+
+/** The rider stands as far from the Runner as the ring lets him: beyond every card's range. */
+function park(f: F): void {
+  const ring = f.fight.ring!;
+  const out = Math.atan2(f.body.pos.y - ring.y, f.body.pos.x - ring.x);
+  rideTo(f, at(ring, out + Math.PI, ring.r / 2));
+}
+
+/**
+ * The rider chases: he rides where the Runner rode a few ticks ago, nearer than every card's range (half
+ * the least of them behind it).
+ */
+function chaser(f: F): () => void {
+  const trail: Vec[] = [];
+  const nearest = Math.min(...(['R1', 'R2', 'R3', 'R4'] as const).map((c) => kitCardNumber(c, 'When', 'within_L')));
+  const lag = Math.max(1, Math.round((nearest / 2 / run(f)) * f.data.stepHz));
+  return () => {
+    trail.push({ ...f.body.pos });
+    if (trail.length > lag) rideTo(f, trail[trail.length - 1 - lag]!);
+  };
+}
+
+/** Play the loop, the rider chasing, until the Runner flees at the place of an attack with the rider far off. */
+function reach(f: F, attack: string): void {
+  const place = placeOf(f, attack);
+  const chase = chaser(f);
+  until(f, () => {
+    const o = own(f);
+    if (o.step === place && o.phase === 'run') return true;
+    if ((o.step === place - 1 && o.phase === 'rest') || o.phase === 'start') park(f);
+    else chase();
+    return false;
+  }, `the place of ${attack}`);
+}
+
+/** Set the scene: the Runner stands at a place and the rider at another. */
+function stage(f: F, body: Vec, rider: Vec): void {
+  f.body.pos = { ...body };
+  f.body.prev = { ...body };
+  rideTo(f, rider);
+}
+
+/** The scene of most cards: the Runner in the middle of the ring, the rider behind it at a distance. */
+function behindIt(f: F, away: number): { lock: Vec; rider: Vec; head: number } {
+  const lock = middle(f);
+  const head = own(f).head;
+  const rider = at(lock, head + Math.PI, away);
+  stage(f, lock, rider);
+  return { lock, rider, head };
+}
+
+describe('card R1, Caltrop Spill (l.553 to l.562)', () => {
+  function toCaltrop(f: F) {
+    reach(f, 'caltrop');
+    const scene = behindIt(f, kitCardNumber('R1', 'When', 'within_L') / 2);
+    tick(f);
+    expect(own(f).phase).toBe('tell');
+    expect(own(f).attack).toBe('caltrop');
+    return scene;
+  }
+
+  it('is the first of the loop, played when the rider is behind it within the card\'s range: the card\'s count of Landing rings of its radius in a line behind it, rim to rim, for the card\'s time, locked while the run goes on', () => {
+    const f = fixture();
+    const { lock, head } = toCaltrop(f);
+    const count = countOf('R1', 'Landing rings');
+    const radius = kitCardNumber('R1', 'Tell', 'radius_L');
+    const spacing = n(f, 'runner.caltrop.spacing_L');
+    // The plan's own sum: the rings touch rim to rim and make a line of the card's length (l.556).
+    expect(spacing).toBeCloseTo(radius + radius, 9);
+    expect(count * spacing).toBeCloseTo(kitCardNumber('R1', 'Tell', 'long_L'), 9);
+    expect(own(f).hazards).toHaveLength(count);
+    const back = at(lock, head + Math.PI, f.body.hurtRadius);
+    own(f).hazards.forEach((id, k) => {
+      const h = hazardById(f, id);
+      expect(h.attack).toBe('Caltrop Spill');
+      expect(h.owner).toBe('boss');
+      expect(h.ownerId).toBe(f.body.id);
+      expect(h.phase).toBe('tell');
+      expect(h.class).toBe('Graze');
+      expect(h.raw).toBe(rawOfClass(f, 'Graze'));
+      const where = at(back, head + Math.PI, radius + k * spacing);
+      const shape = h.shape as Shape & { kind: 'circle' };
+      expect(shape.kind).toBe('circle');
+      expect(shape.x).toBeCloseTo(where.x, 9);
+      expect(shape.y).toBeCloseTo(where.y, 9);
+      expect(shape.r).toBe(radius);
+      // The tick the tell began is the tick before this one's end: its clock is whole.
+      expect(h.liveAt - f.state.clock.tick).toBe(f.ctx.ticks(kitCardNumber('R1', 'Tell', 'time_s') + extra(f)));
+    });
+    // The rings lock together and are checked as one mark.
+    expect(f.calls.wayOut[f.calls.wayOut.length - 1]!.marks).toHaveLength(count);
+    // Locked (l.152), and "0.9 s inside the run" (l.557): the marks stay and the Runner rides on at Run.
+    const before = own(f).hazards.map((id) => structuredClone(hazardById(f, id).shape));
+    const from = { ...f.body.pos };
+    const tellTicks = 7;
+    ticks(f, tellTicks);
+    expect(own(f).phase).toBe('tell');
+    expect(own(f).hazards.map((id) => hazardById(f, id).shape)).toEqual(before);
+    expect(Math.hypot(f.body.pos.x - from.x, f.body.pos.y - from.y)).toBeCloseTo((run(f) * tellTicks) / f.data.stepHz, 6);
+  });
+
+  it('strikes when the tell ends: the caltrops lie for the card\'s time and hurt, Graze, for as long; no recovery, the rest follows at once', () => {
+    const f = fixture();
+    toCaltrop(f);
+    const ids = [...own(f).hazards];
+    const liveAt = hazardById(f, ids[0]!).liveAt;
+    until(f, () => f.state.clock.tick === liveAt, 'the strike');
+    for (const id of ids) {
+      const h = hazardById(f, id);
+      expect(h.phase).toBe('live');
+      expect(h.once).toBe(false);
+      expect(h.endAt - liveAt).toBe(f.ctx.ticks(kitCardNumber('R1', 'Strike', 'for_s')));
+    }
+    // "Recovery: none; the run goes on" (l.559).
+    expect(own(f).phase).toBe('rest');
+    expect(own(f).attack).toBe('');
+    expect(own(f).until - f.state.clock.tick).toBe(restTicks(f));
+    expect(own(f).patches.map((p) => p.id)).toEqual(ids);
+    // They lie for their time and are taken up.
+    park(f);
+    const endAt = hazardById(f, ids[0]!).endAt;
+    until(f, () => f.state.clock.tick === endAt - 1, 'the last tick of the patches');
+    for (const id of ids) expect(hazardById(f, id).phase).toBe('live');
+    tick(f);
+    for (const id of ids) expect(hazardById(f, id).phase).toBe('spent');
+    expect(own(f).patches).toHaveLength(0);
+  });
+
+  it('is not played while the rider is beyond its range: the Runner flees on at the loop\'s place', () => {
+    const f = fixture();
+    reach(f, 'caltrop');
+    behindIt(f, kitCardNumber('R1', 'When', 'within_L') + f.body.hurtRadius);
+    tick(f);
+    expect(own(f).phase).toBe('run');
+    expect(standing(f)).toHaveLength(0);
+    // One stride of the Runner's is shorter than the knight's: he rides into its range and it plays the card.
+    behindIt(f, kitCardNumber('R1', 'When', 'within_L') - NEAR);
+    tick(f);
+    expect(own(f).phase).toBe('tell');
+    expect(own(f).attack).toBe('caltrop');
+  });
+
+  it('lays no ring whose middle lies beyond the ring wall (l.154)', () => {
+    const f = fixture();
+    reach(f, 'caltrop');
+    const ring = f.fight.ring!;
+    // It stands at the wall and heads along it, as it does when it flees a rider in the middle: the line
+    // behind it leaves the ring.
+    const head = own(f).head;
+    stage(f, { ...f.body.pos }, at(f.body.pos, head + Math.PI, kitCardNumber('R1', 'When', 'within_L') / 2));
+    tick(f);
+    expect(own(f).attack).toBe('caltrop');
+    const count = countOf('R1', 'Landing rings');
+    expect(own(f).hazards.length).toBeGreaterThan(0);
+    expect(own(f).hazards.length).toBeLessThan(count);
+    for (const id of own(f).hazards) {
+      const shape = hazardById(f, id).shape as Shape & { kind: 'circle' };
+      expect(fromMiddle(f, shape)).toBeLessThanOrEqual(ring.r);
+    }
+  });
+});
+
+describe('card R2, Knife Flick (l.565 to l.573)', () => {
+  function toFlick(f: F) {
+    reach(f, 'flick');
+    const scene = behindIt(f, kitCardNumber('R2', 'When', 'within_L') / 2);
+    tick(f);
+    expect(own(f).phase).toBe('tell');
+    expect(own(f).attack).toBe('flick');
+    return scene;
+  }
+
+  it('follows the Caltrop Spill and the rest: the card\'s count of Bolt lines of its width in a fan of its angle, backward at the rider, from its body\'s edge to the ring wall, for the card\'s time, checked as one mark', () => {
+    const f = fixture();
+    const { lock, rider } = toFlick(f);
+    const count = countOf('R2', 'Bolt lines');
+    const fan = radians(measureOf('R2', 'Tell', 'degree'));
+    const ring = f.fight.ring!;
+    const aim = Math.atan2(rider.y - lock.y, rider.x - lock.x);
+    const origin = at(lock, aim, f.body.hurtRadius);
+    expect(own(f).hazards).toHaveLength(count);
+    own(f).hazards.forEach((id, k) => {
+      const h = hazardById(f, id);
+      expect(h.attack).toBe('Knife Flick');
+      expect(h.phase).toBe('tell');
+      expect(h.class).toBe('Hit');
+      expect(h.raw).toBe(rawOfClass(f, 'Hit'));
+      // A shot is spent by its first landed hit.
+      expect(h.once).toBe(true);
+      const shape = h.shape as Shape & { kind: 'capsule' };
+      expect(shape.kind).toBe('capsule');
+      expect(shape.r).toBe(kitCardNumber('R2', 'Tell', 'wide_L') / 2);
+      expect(shape.x0).toBeCloseTo(origin.x, 9);
+      expect(shape.y0).toBeCloseTo(origin.y, 9);
+      // The first and the last line stand the card's angle apart, the middle one on the rider.
+      sameWay(Math.atan2(shape.y1 - shape.y0, shape.x1 - shape.x0), aim + (k / (count - 1) - 1 / 2) * fan);
+      // Drawn up to the ring wall (l.154).
+      expect(fromMiddle(f, { x: shape.x1, y: shape.y1 })).toBeCloseTo(ring.r, 9);
+      expect(h.liveAt - f.state.clock.tick).toBe(f.ctx.ticks(kitCardNumber('R2', 'Tell', 'time_s') + extra(f)));
+    });
+    expect(f.calls.wayOut[f.calls.wayOut.length - 1]!.marks).toHaveLength(count);
+    // "while keeping up the chase" (l.572): it rides on through the tell, and the lines stay.
+    const before = own(f).hazards.map((id) => structuredClone(hazardById(f, id).shape));
+    const from = { ...f.body.pos };
+    ticks(f, 5);
+    expect(own(f).hazards.map((id) => hazardById(f, id).shape)).toEqual(before);
+    expect(Math.hypot(f.body.pos.x - from.x, f.body.pos.y - from.y)).toBeGreaterThan(0);
+  });
+
+  it('strikes for the card\'s time: each knife flies its whole line and hurts only where it is; then the card\'s recovery and the rest', () => {
+    const f = fixture();
+    toFlick(f);
+    const ids = [...own(f).hazards];
+    const lines = ids.map((id) => structuredClone(hazardById(f, id).shape) as Shape & { kind: 'capsule' });
+    untilPhase(f, 'strike', 'flick');
+    const strike = f.ctx.ticks(kitCardDurationS('R2', 'Strike'));
+    expect(own(f).until - own(f).from).toBe(strike);
+    for (let t = 1; t <= strike; t++) {
+      ids.forEach((id, k) => {
+        const h = hazardById(f, id);
+        const line = lines[k]!;
+        expect(h.phase).toBe('live');
+        const piece = h.shape as Shape & { kind: 'capsule' };
+        const length = Math.hypot(line.x1 - line.x0, line.y1 - line.y0);
+        const along = (p: Vec) => ((p.x - line.x0) * (line.x1 - line.x0) + (p.y - line.y0) * (line.y1 - line.y0)) / length;
+        // The piece of the line the knife flew through on this tick.
+        expect(along({ x: piece.x0, y: piece.y0 })).toBeCloseTo((length * (t - 1)) / strike, 6);
+        expect(along({ x: piece.x1, y: piece.y1 })).toBeCloseTo((length * t) / strike, 6);
+        // Where the knife has been, and where it is not yet, nothing hurts.
+        if (t === strike) expect(inside(piece, { x: line.x0, y: line.y0 })).toBe(false);
+        if (t === 1) expect(inside(piece, { x: line.x1, y: line.y1 })).toBe(false);
+      });
+      tick(f);
+    }
+    expect(own(f).phase).toBe('recovery');
+    for (const id of ids) expect(hazardById(f, id).phase).toBe('spent');
+    expect(own(f).until - f.state.clock.tick).toBe(f.ctx.ticks(kitCardDurationS('R2', 'Recovery')));
+    park(f);
+    untilPhase(f, 'rest');
+    expect(own(f).until - f.state.clock.tick).toBe(restTicks(f));
+  });
+
+  it('is the plain attack: played in the place of a card with no way out (l.144), and with none of its own the Runner rests (l.145)', () => {
+    const f = fixture();
+    reach(f, 'caltrop');
+    // No place is clear of the caltrops' rings.
+    f.answer = (marks) => (marks[0]!.kind === 'circle' ? false : undefined);
+    behindIt(f, kitCardNumber('R1', 'When', 'within_L') / 2);
+    tick(f);
+    expect(own(f).attack).toBe('flick');
+    expect(own(f).phase).toBe('tell');
+    expect(own(f).step).toBe(placeOf(f, 'caltrop'));
+    // Played with its own full tell (l.144).
+    expect(own(f).until - f.state.clock.tick).toBe(f.ctx.ticks(kitCardNumber('R2', 'Tell', 'time_s') + extra(f)));
+    // The loop goes on as written: after it the rest, then the place of the Knife Flick.
+    park(f);
+    untilPhase(f, 'rest');
+    untilPhase(f, 'run');
+    expect(own(f).step).toBe(placeOf(f, 'flick'));
+
+    const g = fixture();
+    reach(g, 'caltrop');
+    g.answer = () => false;
+    behindIt(g, kitCardNumber('R1', 'When', 'within_L') / 2);
+    tick(g);
+    expect(own(g).phase).toBe('rest');
+    expect(own(g).attack).toBe('');
+    expect(standing(g)).toHaveLength(0);
+    expect(own(g).until - g.state.clock.tick).toBe(restTicks(g));
+  });
+});
+
+describe('card R3, Wheel and Gore (l.575 to l.583)', () => {
+  /** The Runner in the middle of the ring and the rider beside it, within the card's range. */
+  function toGore(f: F, body = middle(f), angle = 2) {
+    reach(f, 'gore');
+    const rider = at(body, angle, kitCardNumber('R3', 'When', 'within_L') / 2);
+    stage(f, body, rider);
+    tick(f);
+    expect(own(f).phase).toBe('tell');
+    expect(own(f).attack).toBe('gore');
+    return { lock: body, rider, aim: angle, hazard: hazardById(f, own(f).hazards[0]!) };
+  }
+
+  it('is the loop\'s last, played when the rider is within the card\'s range: a Charge lane of the card\'s width and length from its front edge toward the rider, for runner.gore.tell_s, and it stands through the tell', () => {
+    const f = fixture();
+    const { lock, aim, hazard } = toGore(f);
+    expect(own(f).hazards).toHaveLength(1);
+    expect(hazard.attack).toBe('Wheel and Gore');
+    expect(hazard.phase).toBe('tell');
+    expect(hazard.class).toBe('Heavy');
+    expect(hazard.raw).toBe(rawOfClass(f, 'Heavy'));
+    const wide = kitCardNumber('R3', 'Tell', 'wide_L');
+    const long = kitCardNumber('R3', 'Tell', 'long_L');
+    const shape = hazard.shape as Shape & { kind: 'capsule' };
+    expect(shape.kind).toBe('capsule');
+    expect(shape.r).toBe(wide / 2);
+    // The mark's round ends are the lane's ends: it starts at the front edge and is the card's length long.
+    const start = at(lock, aim, f.body.hurtRadius);
+    const end = at(start, aim, long);
+    expect(inside(shape, at(start, aim, NEAR))).toBe(true);
+    expect(inside(shape, at(start, aim, -NEAR))).toBe(false);
+    expect(inside(shape, at(end, aim, -NEAR))).toBe(true);
+    expect(inside(shape, at(end, aim, NEAR))).toBe(false);
+    expect(inside(shape, at(at(start, aim, long / 2), aim + Math.PI / 2, wide / 2 - NEAR))).toBe(true);
+    expect(inside(shape, at(at(start, aim, long / 2), aim + Math.PI / 2, wide / 2 + NEAR))).toBe(false);
+    expect(hazard.liveAt - f.state.clock.tick).toBe(f.ctx.ticks(n(f, 'runner.gore.tell_s') + extra(f)));
+    // "the boar plants its forefeet and wheels round" (l.579): it stands, turned to the rider, and the lane stays.
+    sameWay(own(f).head, aim);
+    const before = structuredClone(hazard.shape);
+    rideTo(f, at(lock, aim + 1, 1));
+    until(f, () => f.state.clock.tick === hazard.liveAt - 1, 'the last tick of the tell');
+    expect(f.body.pos).toEqual(lock);
+    expect(f.body.vel).toEqual({ x: 0, y: 0 });
+    expect(hazard.shape).toEqual(before);
+  });
+
+  it('charges the lane in runner.gore.travel_s, only its leading edge hurting (boss_leading_edge_L deep), then stands open for runner.opening_s and runs again', () => {
+    const f = fixture();
+    const { lock, aim, hazard } = toGore(f);
+    const long = kitCardNumber('R3', 'Tell', 'long_L');
+    const wide = kitCardNumber('R3', 'Tell', 'wide_L');
+    const deep = n(f, 'boss_leading_edge_L');
+    untilPhase(f, 'strike', 'gore');
+    const travel = f.ctx.ticks(n(f, 'runner.gore.travel_s'));
+    expect(own(f).until - own(f).from).toBe(travel);
+    const start = at(lock, aim, f.body.hurtRadius);
+    for (let t = 1; t <= travel; t++) {
+      expect(hazard.phase).toBe('live');
+      const front = (long * t) / travel;
+      // Its body has come as far as its front edge has.
+      expect(f.body.pos.x).toBeCloseTo(at(lock, aim, front).x, 9);
+      expect(f.body.pos.y).toBeCloseTo(at(lock, aim, front).y, 9);
+      // The band: as wide as the lane, the setting's depth behind the front edge, and nothing behind that.
+      expect(inside(hazard.shape, at(start, aim, front - NEAR))).toBe(true);
+      expect(inside(hazard.shape, at(start, aim, front + NEAR))).toBe(false);
+      expect(inside(hazard.shape, at(start, aim, front - deep + NEAR))).toBe(true);
+      expect(inside(hazard.shape, at(start, aim, front - deep - NEAR))).toBe(false);
+      expect(inside(hazard.shape, at(at(start, aim, front - deep / 2), aim + Math.PI / 2, wide / 2 - NEAR))).toBe(true);
+      expect(inside(hazard.shape, at(at(start, aim, front - deep / 2), aim + Math.PI / 2, wide / 2 + NEAR))).toBe(false);
+      tick(f);
+    }
+    // "Recovery: the opening (1.5 s), then it turns and runs" (l.581).
+    expect(hazard.phase).toBe('spent');
+    expect(own(f).phase).toBe('opening');
+    expect(f.fight.open).toBe(true);
+    const stood = { ...f.body.pos };
+    const log = phaseLog(f, () => own(f).phase !== 'opening');
+    expect(log[0]!.ticks).toBe(f.ctx.ticks(n(f, 'runner.opening_s')));
+    expect(f.body.prev).toEqual(stood);
+    expect(f.fight.open).toBe(false);
+    expect(own(f).loop).toBe(1);
+    expect(own(f).step).toBe(0);
+  });
+
+  it('a lane that meets the ring wall is drawn up to it, and its travel is the shorter by as much (l.154)', () => {
+    const f = fixture();
+    const ring = f.fight.ring!;
+    const long = kitCardNumber('R3', 'Tell', 'long_L');
+    // It stands half a lane from the wall, the rider between it and the wall.
+    const { lock, hazard } = toGore(f, { x: ring.x + ring.r - f.body.hurtRadius - long / 2, y: ring.y }, 0);
+    const shape = hazard.shape as Shape & { kind: 'capsule' };
+    expect(shape.x1 + shape.r).toBeCloseTo(ring.x + ring.r, 9);
+    untilPhase(f, 'strike', 'gore');
+    expect(own(f).until - own(f).from).toBe(f.ctx.ticks(n(f, 'runner.gore.travel_s') / 2));
+    untilPhase(f, 'opening');
+    // Its front edge stops at the wall.
+    expect(f.body.pos.x - lock.x).toBeLessThanOrEqual(long / 2 + NEAR);
+    expect(fromMiddle(f, f.body.pos)).toBeLessThanOrEqual(ring.r - f.body.radius + NEAR);
+  });
+
+  it('with no way out of its lane, the Knife Flick is played in its place and the opening follows it', () => {
+    const f = fixture();
+    reach(f, 'gore');
+    f.answer = (marks) => (marks.length === 1 ? false : undefined);
+    stage(f, middle(f), at(middle(f), 2, kitCardNumber('R3', 'When', 'within_L') / 2));
+    tick(f);
+    expect(own(f).attack).toBe('flick');
+    expect(own(f).step).toBe(placeOf(f, 'gore'));
+    untilPhase(f, 'opening');
+    expect(f.fight.open).toBe(true);
+  });
+});
+
+describe('card R4, Cart Fishtail (the stronger form; l.587 to l.595)', () => {
+  function toCart(f: F) {
+    reach(f, 'cart');
+    // The rider rides behind the cart, within the card's range of it.
+    const scene = behindIt(f, f.body.hurtRadius + kitCardNumber('R4', 'When', 'within_L') / 2);
+    tick(f);
+    expect(own(f).phase).toBe('tell');
+    expect(own(f).attack).toBe('cart');
+    return { ...scene, hazard: hazardById(f, own(f).hazards[0]!) };
+  }
+
+  it('is not in the plain form\'s loop', () => {
+    const f = fixture();
+    expect(own(f).strong).toBe(false);
+    expect(placeOf(f, 'cart')).toBe(-1);
+    const chase = chaser(f);
+    const log = phaseLog(f, () => {
+      chase();
+      return own(f).loop === 1;
+    });
+    expect(log.some((l) => l.attack === 'cart')).toBe(false);
+  });
+
+  it('follows the Knife Flick and its rest: a cone of the card\'s angle and reach behind the cart, for the card\'s time, locked while the run goes on', () => {
+    const f = fixture(true);
+    expect(own(f).strong).toBe(true);
+    const { lock, head, hazard } = toCart(f);
+    expect(own(f).step).toBe(placeOf(f, 'flick') + 1);
+    expect(hazard.attack).toBe('Cart Fishtail');
+    expect(hazard.phase).toBe('tell');
+    expect(hazard.class).toBe('Heavy');
+    expect(hazard.raw).toBe(rawOfClass(f, 'Heavy'));
+    const back = at(lock, head + Math.PI, f.body.hurtRadius);
+    const shape = hazard.shape as Shape & { kind: 'sector' };
+    expect(shape.kind).toBe('sector');
+    expect(shape.x).toBeCloseTo(back.x, 9);
+    expect(shape.y).toBeCloseTo(back.y, 9);
+    expect(shape.rInner).toBe(0);
+    expect(shape.rOuter).toBe(kitCardNumber('R4', 'Tell', 'reach_L'));
+    sameWay(shape.dir, head + Math.PI);
+    expect(shape.halfAngle).toBeCloseTo(radians(measureOf('R4', 'Tell', 'degree')) / 2, 9);
+    expect(hazard.liveAt - f.state.clock.tick).toBe(f.ctx.ticks(kitCardNumber('R4', 'Tell', 'time_s') + extra(f)));
+    const before = structuredClone(hazard.shape);
+    const from = { ...f.body.pos };
+    ticks(f, 5);
+    expect(hazard.shape).toEqual(before);
+    expect(Math.hypot(f.body.pos.x - from.x, f.body.pos.y - from.y)).toBeGreaterThan(0);
+  });
+
+  it('strikes for the card\'s time, Heavy, in the cone and not ahead of the cart; in its recovery the cart thumps down and spills the land\'s extra coins, counted in the fight\'s gold', () => {
+    const f = fixture(true);
+    const { lock, head, hazard } = toCart(f);
+    untilPhase(f, 'strike', 'cart');
+    expect(hazard.phase).toBe('live');
+    expect(own(f).until - own(f).from).toBe(f.ctx.ticks(kitCardDurationS('R4', 'Strike')));
+    const back = at(lock, head + Math.PI, f.body.hurtRadius);
+    const reach_ = kitCardNumber('R4', 'Tell', 'reach_L');
+    expect(inside(hazard.shape, at(back, head + Math.PI, reach_ - NEAR))).toBe(true);
+    expect(inside(hazard.shape, at(back, head + Math.PI, reach_ + NEAR))).toBe(false);
+    expect(inside(hazard.shape, at(back, head, NEAR))).toBe(false);
+    expect(f.calls.placed).toHaveLength(0);
+    untilPhase(f, 'recovery', 'cart');
+    expect(hazard.phase).toBe('spent');
+    expect(own(f).until - f.state.clock.tick).toBe(f.ctx.ticks(kitCardDurationS('R4', 'Recovery')));
+    // The Keep's card names them: fox.cart_thump.coins coins (LA1-borderland-keep.md l.181).
+    const coins = n(f, 'fox.cart_thump.coins');
+    expect(f.calls.placed).toHaveLength(coins);
+    for (const thing of f.calls.placed) expect(thing).toMatchObject({ kind: 'coin', gold: n(f, 'coin'), line: 'coin' });
+    expect(own(f).spilt).toBe(coins * n(f, 'coin'));
+    park(f);
+    untilPhase(f, 'rest');
+    expect(own(f).until - f.state.clock.tick).toBe(restTicks(f));
+  });
+
+  it('with no way out of its cone, the Knife Flick is played in its place', () => {
+    const f = fixture(true);
+    reach(f, 'cart');
+    f.answer = (marks) => (marks[0]!.kind === 'sector' ? false : undefined);
+    behindIt(f, f.body.hurtRadius + kitCardNumber('R4', 'When', 'within_L') / 2);
+    tick(f);
+    expect(own(f).attack).toBe('flick');
+    expect(own(f).step).toBe(placeOf(f, 'cart'));
+  });
+});
+
+describe('the Runner\'s run (l.540, l.541)', () => {
+  it('fights in the larger ring, boss_arena_radius_runner_L', () => {
+    const f = fixture();
+    expect(f.fight.ring!.r).toBe(n(f, 'boss_arena_radius_runner_L'));
+    expect(f.role.ringR(f.data)).toBe(n(f, 'boss_arena_radius_runner_L'));
+  });
+
+  it('runs at Run, straight away from the rider', () => {
+    const f = fixture();
+    reach(f, 'caltrop');
+    const from = middle(f);
+    const rider = at(from, 1, kitCardNumber('R1', 'When', 'within_L') + f.body.hurtRadius + 1);
+    stage(f, from, rider);
+    const some = 20;
+    ticks(f, some);
+    expect(own(f).phase).toBe('run');
+    const to = at(from, 1 + Math.PI, (run(f) * some) / f.data.stepHz);
+    expect(f.body.pos.x).toBeCloseTo(to.x, 6);
+    expect(f.body.pos.y).toBeCloseTo(to.y, 6);
+    expect(Math.hypot(f.body.vel.x, f.body.vel.y)).toBeCloseTo(run(f), 6);
+    sameWay(own(f).head, 1 + Math.PI);
+  });
+
+  it('curves along the inside of the ring wall and never corners itself: a rider who rides straight at it never stops it', () => {
+    const f = fixture();
+    reach(f, 'caltrop');
+    const ring = f.fight.ring!;
+    const stride = run(f) / f.data.stepHz;
+    // Beyond every card's range of it, on the line from the ring's middle through it: he drives it at the wall.
+    const off = Math.max(...(['R1', 'R2', 'R3'] as const).map((c) => kitCardNumber(c, 'When', 'within_L'))) + f.body.hurtRadius + 1;
+    let turned = 0;
+    for (let i = 0; i < f.ctx.ticks(n(f, 'runner.escape_s') / 2); i++) {
+      const out = Math.atan2(f.body.pos.y - ring.y, f.body.pos.x - ring.x);
+      rideTo(f, at(f.body.pos, out + Math.PI, Math.min(off, fromMiddle(f, f.body.pos))));
+      const before = { ...f.body.pos };
+      tick(f);
+      expect(own(f).phase).toBe('run');
+      // It keeps its pace along the wall, but for what the wall's curve takes of a straight stride.
+      expect(Math.hypot(f.body.pos.x - before.x, f.body.pos.y - before.y)).toBeGreaterThan(stride * (1 - stride / ring.r));
+      expect(fromMiddle(f, f.body.pos)).toBeLessThanOrEqual(ring.r - f.body.radius + NEAR);
+      turned += Math.atan2(Math.sin(Math.atan2(f.body.pos.y - ring.y, f.body.pos.x - ring.x) - out), Math.cos(Math.atan2(f.body.pos.y - ring.y, f.body.pos.x - ring.x) - out));
+    }
+    // It went round the wall one way and did not dither at one place.
+    expect(Math.abs(turned)).toBeGreaterThan(Math.PI);
+  });
+
+  it('turns back along the wall when the rider cuts it off', () => {
+    const f = fixture();
+    reach(f, 'caltrop');
+    const ring = f.fight.ring!;
+    const out = Math.atan2(f.body.pos.y - ring.y, f.body.pos.x - ring.x);
+    const far = kitCardNumber('R1', 'When', 'within_L') + f.body.hurtRadius + 1;
+    // The rider stands on the wall ahead of it, the way the angle grows, then the other way: it rides from him.
+    for (const side of [1, -1]) {
+      const rider = at(ring, out + (side * far) / ring.r, ring.r - f.body.radius);
+      stage(f, at(ring, out, ring.r - f.body.radius), rider);
+      const gap = Math.hypot(f.body.pos.x - rider.x, f.body.pos.y - rider.y);
+      ticks(f, 10);
+      expect(own(f).turn).toBe(-side);
+      expect(Math.hypot(f.body.pos.x - rider.x, f.body.pos.y - rider.y)).toBeGreaterThan(gap);
+    }
+  });
+
+  it('every runner.burst_every_s it bursts to Sprint for runner.burst_s, and rides at Run between (l.541)', () => {
+    const f = fixture();
+    const every = f.ctx.ticks(n(f, 'runner.burst_every_s'));
+    const lasts = f.ctx.ticks(n(f, 'runner.burst_s'));
+    const atRun = run(f) / f.data.stepHz;
+    const atSprint = sprint(f) / f.data.stepHz;
+    expect(atSprint).toBeGreaterThan(atRun);
+    // The rider keeps as far off as the ring lets him: no card is played, it flees on.
+    park(f);
+    tick(f);
+    const began: number[] = [];
+    let fast = 0;
+    // Long enough for two whole bursts.
+    for (let i = 0; i < 2 * every + lasts; i++) {
+      park(f);
+      const before = { ...f.body.pos };
+      const was = own(f).burstLeft;
+      tick(f);
+      expect(own(f).phase).toBe('run');
+      const moved = Math.hypot(f.body.pos.x - before.x, f.body.pos.y - before.y);
+      if (own(f).burstLeft > 0) {
+        fast += 1;
+        if (was === 0) began.push(i);
+        // At Sprint, but for what the wall's curve takes of a straight stride.
+        expect(moved).toBeGreaterThan(atRun);
+        expect(moved).toBeLessThanOrEqual(atSprint + NEAR * atSprint);
+      } else {
+        expect(moved).toBeLessThanOrEqual(atRun + NEAR * atRun);
+      }
+    }
+    expect(began).toHaveLength(2);
+    expect(began[1]! - began[0]!).toBe(every);
+    expect(fast).toBe(2 * lasts);
+  });
+
+  it('at runner.helpers_at_s of live fight the land\'s Pack Flankers are let loose, up to the cap, through the ring wall on the rider\'s two flanks, once (l.546)', () => {
+    const f = fixture();
+    const ring = f.fight.ring!;
+    const cap = bossHelperCap('Runner');
+    const last = f.ctx.ticks(n(f, 'runner.helpers_at_s')) - 1;
+    until(f, () => {
+      park(f);
+      return own(f).lived === last;
+    }, 'the tick before the helpers');
+    expect(f.calls.helpers).toHaveLength(0);
+    const rider = { ...f.state.rider.pos };
+    const from = { ...f.body.pos };
+    tick(f);
+    expect(f.calls.helpers).toHaveLength(cap);
+    const along = { x: rider.x - from.x, y: rider.y - from.y };
+    const sides = f.calls.helpers.map((h) => {
+      expect(h.behaviour).toBe('Pack Flanker');
+      // On the ring wall, on the line through the rider at right angles to the line from the Runner to him.
+      expect(fromMiddle(f, h.mark)).toBeCloseTo(ring.r, 6);
+      expect((h.mark.x - rider.x) * along.x + (h.mark.y - rider.y) * along.y).toBeCloseTo(0, 6);
+      return Math.sign((h.mark.x - rider.x) * -along.y + (h.mark.y - rider.y) * along.x);
+    });
+    // One on each of his flanks.
+    expect([...sides].sort()).toEqual([-1, 1]);
+    expect(f.state.enemies.filter((e) => e.form === 'helper')).toHaveLength(cap);
+    // Once: no more come while the fight goes on.
+    for (let i = 0; i < f.ctx.ticks(n(f, 'runner.burst_every_s')); i++) {
+      park(f);
+      tick(f);
+    }
+    expect(f.calls.helpers).toHaveLength(cap);
+  });
+});
+
+describe('the Runner\'s escape (l.542, l.543)', () => {
+  /** The escape clock stands a tick before its end. */
+  function lastTick(f: F): void {
+    own(f).lived = f.ctx.ticks(n(f, 'runner.escape_s')) - 1;
+  }
+
+  it('after runner.escape_s of live fight it rides at Run for the gate farthest from the knight, top or bottom, and is away when it stands at it', () => {
+    const f = fixture();
+    const ring = f.fight.ring!;
+    // The rider keeps as far off as the ring lets him: no card is played.
+    const last = f.ctx.ticks(n(f, 'runner.escape_s')) - 1;
+    const ran = until(f, () => {
+      park(f);
+      return own(f).lived === last;
+    }, 'the last tick of the escape clock');
+    // The first tick is the entry's end, before the fight's clock runs.
+    expect(ran - 1).toBe(last);
+    expect(own(f).phase).toBe('run');
+    expect(own(f).leaving).toBe(false);
+    expect(own(f).gate).toBe(null);
+    // The Runner in the middle and the rider nearer the top of the ring: the bottom gate is the farther.
+    stage(f, middle(f), { x: ring.x, y: ring.y - ring.r / 2 });
+    tick(f);
+    expect(own(f).leaving).toBe(true);
+    expect(own(f).phase).toBe('gate');
+    // y grows down the screen: the bottom gate is where y is most.
+    const gate = own(f).gate!;
+    expect(gate.x).toBeCloseTo(ring.x, 9);
+    expect(gate.y).toBeCloseTo(ring.y + ring.r, 9);
+    const under = { x: ring.x, y: ring.y + ring.r - f.body.radius };
+    let away = Math.hypot(f.body.pos.x - under.x, f.body.pos.y - under.y);
+    while (own(f).phase === 'gate') {
+      tick(f);
+      const now = Math.hypot(f.body.pos.x - under.x, f.body.pos.y - under.y);
+      // Straight for the gate at Run, "with its usual Sprint bursts" (l.542).
+      const stride = (own(f).burstLeft > 0 ? sprint(f) : run(f)) / f.data.stepHz;
+      expect(away - now).toBeCloseTo(Math.min(stride, away), 6);
+      away = now;
+      expect(standing(f)).toHaveLength(0);
+    }
+    expect(own(f).phase).toBe('gone');
+    expect(own(f).escaped).toBe(true);
+    expect(f.body.pos.x).toBeCloseTo(under.x, 9);
+    expect(f.body.pos.y).toBeCloseTo(under.y, 9);
+    // It stands there for the frame to take out, and its bag can be saved.
+    ticks(f, 3);
+    expect(f.body.vel).toEqual({ x: 0, y: 0 });
+    expect(JSON.parse(JSON.stringify(f.fight.own))).toEqual(f.fight.own);
+  });
+
+  it('picks the top gate when the knight is nearer the bottom', () => {
+    const f = fixture();
+    const ring = f.fight.ring!;
+    reach(f, 'caltrop');
+    lastTick(f);
+    rideTo(f, { x: ring.x, y: ring.y + ring.r / 2 });
+    ticks(f, 2);
+    expect(own(f).phase).toBe('gate');
+    expect(own(f).gate!.y).toBeCloseTo(ring.y - ring.r, 9);
+  });
+
+  it('finishes the attack under way and starts no other: no rest follows the Knife Flick, and no card is played on the way to the gate', () => {
+    const f = fixture();
+    reach(f, 'flick');
+    behindIt(f, kitCardNumber('R2', 'When', 'within_L') / 2);
+    tick(f);
+    expect(own(f).attack).toBe('flick');
+    lastTick(f);
+    const chase = chaser(f);
+    const log = phaseLog(f, () => {
+      chase();
+      return own(f).phase === 'gone';
+    });
+    expect(log.map((l) => `${l.phase} ${l.attack}`.trim())).toEqual(['tell flick', 'strike flick', 'recovery flick', 'gate']);
+  });
+
+  it('has no opening while it is running for the gate (l.550): after the Wheel and Gore it rides at once, and an opening under way closes', () => {
+    const f = fixture();
+    reach(f, 'gore');
+    stage(f, middle(f), at(middle(f), 2, kitCardNumber('R3', 'When', 'within_L') / 2));
+    tick(f);
+    expect(own(f).attack).toBe('gore');
+    lastTick(f);
+    const log = phaseLog(f, () => own(f).phase === 'gone');
+    expect(log.map((l) => `${l.phase} ${l.attack}`.trim())).toEqual(['tell gore', 'strike gore', 'gate']);
+    expect(f.ctx.events.some((e) => e.type === 'bossOpen')).toBe(false);
+
+    const g = fixture();
+    reach(g, 'gore');
+    stage(g, middle(g), at(middle(g), 2, kitCardNumber('R3', 'When', 'within_L') / 2));
+    tick(g);
+    untilPhase(g, 'opening');
+    expect(g.fight.open).toBe(true);
+    lastTick(g);
+    ticks(g, 2);
+    expect(own(g).phase).toBe('gate');
+    expect(g.fight.open).toBe(false);
+  });
+
+  it('its clock stands while the Runner cannot be hit (LR63)', () => {
+    const f = fixture();
+    reach(f, 'caltrop');
+    const lived = own(f).lived;
+    f.body.targetable = false;
+    ticks(f, 9);
+    expect(own(f).lived).toBe(lived);
+    f.body.targetable = true;
+    ticks(f, 9);
+    expect(own(f).lived).toBe(lived + 9);
+  });
+
+  it.todo('the gate unbars in the ring wall and the Runner that got away is taken out, its helpers faded, the ring paid at runner.escape_payout_levels (l.542, l.543): waits for CONTRACT 3 (ring.gates, bossEscaped)');
+  it.todo('it steers round a solid block in its way to the gate, along the wall (l.542): waits for CONTRACT 3 (field.raise, solidsOf)');
+});
+
+describe('the Runner\'s gold (l.544, l.545)', () => {
+  /** It loses so many fifths of its health in one hit. */
+  function lose(f: F, parts: number): void {
+    f.body.hp = HEALTH - (HEALTH * parts * n(f, 'runner.spill_every_share'));
+    f.role.hit!(f.state, f.ctx, f.fight, f.body, 0);
+  }
+
+  it('each fifth of its health lost spills the land\'s pouches and coins behind it, once', () => {
+    const f = fixture();
+    reach(f, 'caltrop');
+    const pouches = n(f, 'fox.spill.pouches');
+    const coins = n(f, 'fox.spill.coins');
+    // A hit short of the first fifth spills nothing.
+    f.body.hp = HEALTH - (HEALTH * n(f, 'runner.spill_every_share')) / 2;
+    f.role.hit!(f.state, f.ctx, f.fight, f.body, 0);
+    expect(f.calls.placed).toHaveLength(0);
+    lose(f, 1);
+    const placed = f.calls.placed as { kind: string; pos: Vec; gold: number; line: string }[];
+    expect(placed).toHaveLength(pouches + coins);
+    expect(placed.filter((t) => t.line === 'pouch' && t.gold === n(f, 'pouch') && t.kind === 'coin')).toHaveLength(pouches);
+    expect(placed.filter((t) => t.line === 'coin' && t.gold === n(f, 'coin') && t.kind === 'coin')).toHaveLength(coins);
+    // "a spray of coins behind it": none ahead of its middle, each at its own place.
+    const head = { x: Math.cos(own(f).head), y: Math.sin(own(f).head) };
+    for (const t of placed) expect((t.pos.x - f.body.pos.x) * head.x + (t.pos.y - f.body.pos.y) * head.y).toBeLessThanOrEqual(NEAR);
+    expect(new Set(placed.map((t) => `${t.pos.x},${t.pos.y}`)).size).toBe(placed.length);
+    expect(own(f).spilt).toBe(pouches * n(f, 'pouch') + coins * n(f, 'coin'));
+    // The same fifth pays once; a hit that takes two more fifths pays two spills.
+    f.role.hit!(f.state, f.ctx, f.fight, f.body, 0);
+    expect(placed).toHaveLength(pouches + coins);
+    lose(f, 3);
+    expect(placed).toHaveLength(3 * (pouches + coins));
+    expect(own(f).spills).toBe(3);
+  });
+
+  it('a coin event past runner.trail_gold_cap spills nothing', () => {
+    const f = fixture();
+    reach(f, 'caltrop');
+    const one = n(f, 'fox.spill.pouches') * n(f, 'pouch') + n(f, 'fox.spill.coins') * n(f, 'coin');
+    // The fight has spilled so much that one more spill would pass the cap by one coin.
+    own(f).spilt = n(f, 'runner.trail_gold_cap') - one + n(f, 'coin');
+    lose(f, 1);
+    expect(f.calls.placed).toHaveLength(0);
+    // And one that just fits is spilled.
+    own(f).spilt = n(f, 'runner.trail_gold_cap') - one;
+    lose(f, 2);
+    expect(f.calls.placed).toHaveLength(n(f, 'fox.spill.pouches') + n(f, 'fox.spill.coins'));
+    expect(own(f).spilt).toBe(n(f, 'runner.trail_gold_cap'));
+  });
+});
+
+describe('the Runner\'s loop (l.550, l.552)', () => {
+  it('plays Caltrop Spill, rest, Knife Flick, rest, Wheel and Gore, opening with the rider at its heels', () => {
+    const f = fixture();
+    const chase = chaser(f);
+    const log = phaseLog(f, () => {
+      chase();
+      return own(f).loop === 1;
+    });
+    expect(log.map((l) => `${l.phase} ${l.attack}`.trim()).filter((p) => p !== 'start' && p !== 'run')).toEqual([
+      'tell caltrop', 'rest',
+      'tell flick', 'strike flick', 'recovery flick', 'rest',
+      'tell gore', 'strike gore',
+      'opening',
+    ]);
+  });
+
+  it('the stronger form plays the Cart Fishtail and a rest after the Knife Flick\'s rest', () => {
+    const f = fixture(true);
+    const chase = chaser(f);
+    const log = phaseLog(f, () => {
+      chase();
+      return own(f).loop === 1;
+    });
+    expect(log.map((l) => `${l.phase} ${l.attack}`.trim()).filter((p) => p !== 'start' && p !== 'run')).toEqual([
+      'tell caltrop', 'rest',
+      'tell flick', 'strike flick', 'recovery flick', 'rest',
+      'tell cart', 'strike cart', 'recovery cart', 'rest',
+      'tell gore', 'strike gore',
+      'opening',
+    ]);
+  });
+
+  it('the second loop tells plain', () => {
+    const f = fixture();
+    const chase = chaser(f);
+    until(f, () => {
+      chase();
+      return own(f).loop === 1 && own(f).phase === 'tell';
+    }, 'the second loop\'s first tell');
+    expect(own(f).attack).toBe('caltrop');
+    expect(own(f).until - own(f).from).toBe(f.ctx.ticks(kitCardNumber('R1', 'Tell', 'time_s')));
+  });
+
+  it('stays inside the ring wall through two loops, and writes a bag that can be saved', () => {
+    const f = fixture(true);
+    const chase = chaser(f);
+    const ring = f.fight.ring!;
+    for (let i = 0; own(f).loop < 2; i++) {
+      chase();
+      tick(f);
+      expect(fromMiddle(f, f.body.pos)).toBeLessThanOrEqual(ring.r - f.body.radius + NEAR);
+      if (i % 7 === 0) expect(JSON.parse(JSON.stringify(f.fight.own))).toEqual(f.fight.own);
+    }
+  });
+
+  it('at a Rise again spends its marks and its caltrops, closes its opening, rests the seconds given and starts the loop again with plain tells; its clock keeps its count', () => {
+    const f = fixture();
+    reach(f, 'flick');
+    // The caltrops of the first place still lie.
+    expect(standing(f).length).toBeGreaterThan(0);
+    const seconds = n(f, 'revive_boss_rest_s');
+    const lived = own(f).lived;
+    f.role.rest(f.state, f.ctx, f.fight, f.body, seconds);
+    expect(standing(f)).toHaveLength(0);
+    expect(own(f).patches).toHaveLength(0);
+    park(f);
+    const log = phaseLog(f, () => own(f).phase !== 'rest');
+    expect(log[0]!.ticks).toBe(f.ctx.ticks(seconds));
+    expect(own(f).phase).toBe('run');
+    expect(own(f).step).toBe(0);
+    expect(own(f).lived).toBe(lived + f.ctx.ticks(seconds));
+    behindIt(f, kitCardNumber('R1', 'When', 'within_L') / 2);
+    tick(f);
+    expect(own(f).attack).toBe('caltrop');
+    expect(own(f).until - own(f).from).toBe(f.ctx.ticks(kitCardNumber('R1', 'Tell', 'time_s')));
+
+    const g = fixture();
+    reach(g, 'gore');
+    stage(g, middle(g), at(middle(g), 2, kitCardNumber('R3', 'When', 'within_L') / 2));
+    untilPhase(g, 'opening');
+    g.role.rest(g.state, g.ctx, g.fight, g.body, seconds);
+    expect(g.fight.open).toBe(false);
+  });
+
+  it('a Freeze holds its run and its opening, which is longer by the hold, and holds no tell (LR67)', () => {
+    const f = fixture();
+    reach(f, 'gore');
+    // Its run is held: it stands for the freeze.
+    const stood = { ...f.body.pos };
+    const hold = 9;
+    f.body.stunUntil = f.state.clock.tick + 1 + hold;
+    ticks(f, hold);
+    expect(f.body.pos).toEqual(stood);
+    tick(f);
+    expect(f.body.pos).not.toEqual(stood);
+    // A tell is not held.
+    stage(f, middle(f), at(middle(f), 2, kitCardNumber('R3', 'When', 'within_L') / 2));
+    tick(f);
+    const h = hazardById(f, own(f).hazards[0]!);
+    f.body.stunUntil = f.state.clock.tick + 5;
+    untilPhase(f, 'strike', 'gore');
+    expect(f.state.clock.tick).toBe(h.liveAt);
+    untilPhase(f, 'opening');
+    // The ticks after this one and before the freeze's end are held.
+    f.body.stunUntil = f.state.clock.tick + 1 + hold;
+    const log = phaseLog(f, () => own(f).phase !== 'opening');
+    expect(log[0]!.ticks).toBe(f.ctx.ticks(n(f, 'runner.opening_s')) + hold);
+  });
+
+  it.todo('touching any number of caltrop patches is one Graze at most once a second, on one shared clock (l.157): waits for the contract to carry lingering ground\'s clock');
+});

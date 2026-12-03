@@ -1,0 +1,315 @@
+// The Skirmisher (game-plan/ENEMIES-behaviours.md l.236 to l.261): a body that keeps the FireBand, strafes in
+// it and shoots. Its cards here: Single Bolt (the regular), Fan Shot (the elite) and the Venom Toad's Acid
+// Glob and Puddle (l.263 to l.272: the Bolt's band, aim, cooldown and cap, and a pool where the glob stops).
+// The LA8 Cantor's cardinal ray (l.603) and the land rules that hang on a Bolt's end (l.537, l.570, l.592)
+// are not built: a body whose card they are plays the plain card of its form.
+// NOT BUILT of the pool: "Recheck the safe route at that lock" (l.266: the way out rule, l.39); "clipped
+// against solid terrain" and the glob's stop at a wall (l.266, l.267); "A boss boundary cancels both"
+// (l.268); "A regular reveal teaches one pool before mixing it" (l.272); the other two carriers of the
+// Lingering Bile (l.550: the Marsh Leech, the Bloat Corpse), whose deposits would count under the same cap.
+import { atan2, cos, sin } from '../../core/math';
+import { addHazard } from '../contract/index';
+import type { Ctx, Enemy, Hazard, JsonObject, State, Vec } from '../contract/index';
+import type { Hand, Host } from './frame';
+import { bagOf, bearing, dist, enter, faceRider, hazardBy, headingFor, holdHazard, inLesson, inProgress, keysOf, lock, over, spendOwn, tierOf } from './hand';
+import { at, classOf, classesOf, has, marked, num, standIns, tierNum } from './reads';
+import { radians } from './bodies';
+
+const ROLE = 'Skirmisher';
+const REGULAR = 'Single Bolt, Skirmisher';
+const ELITE = 'Fan Shot, elite Skirmisher';
+
+const ACID = 'Acid Glob and Puddle, LA3 Venom Toad';
+/** The land rule whose deposit the Toad's pool is (l.548). */
+const BILE = 'Lingering Bile, LA3 Flanker, Skirmisher and Sapper';
+
+// STAND-INS until DATA2 names them (EB l.266, l.267).
+standIns({
+  [ACID]: { poolTell_s: at('Tell', 's', 2), poolDiameter_L: at('Tell', 'L', 0), poolLive_s: at('Strike', 's', 1) },
+});
+
+/** The word a shot of this hand carries in Hazard.own.hand. */
+const SHOT = 'skirmisher.shot';
+/** The words a Toad's pool carries in Hazard.own.hand: its reservation until the glob stops, the ring after. */
+const RESERVE = 'skirmisher.reserve';
+const POOL = 'skirmisher.pool';
+const isPool = (h: Hazard): boolean => (h.own['hand'] === POOL || h.own['hand'] === RESERVE) && h.phase !== 'spent';
+
+/** True for the body the Acid Glob's card names (l.261: "LA3 Venom Toad uses Acid Glob and Puddle"). */
+function isToad(ctx: Ctx, e: Enemy): boolean {
+  return headingFor(ctx, e, REGULAR, ELITE, [ACID]) === ACID;
+}
+
+/** The land rule's name on a deposit (Hazard.own.deposit), whichever carrier laid it. */
+const DEPOSIT = BILE.split(',')[0]!.trim();
+
+/**
+ * The deposits in play, reserved, warned or live, by the land rule's name on them (l.265: the cap "covers
+ * pending and live deposits from all three carriers").
+ */
+function poolsInPlay(state: State): number {
+  let n = 0;
+  for (const h of state.hazards) if (h.own['deposit'] === DEPOSIT && h.phase !== 'spent') n += 1;
+  return n;
+}
+
+/**
+ * The places of the Skirmisher cap that pools hold for bodies that stand in no attack (l.268: "Reserve the
+ * original Skirmisher and warning place through the last live damage if there is a pool").
+ */
+function heldByPools(state: State): number {
+  let n = 0;
+  for (const h of state.hazards) {
+    if (!isPool(h)) continue;
+    const by = state.enemies.find((o) => o.id === h.ownerId && !o.gone);
+    if (!by || keysOf(by).st === 'move') n += 1;
+  }
+  return n;
+}
+
+/**
+ * Reserve a pool at the Toad's tell (l.265: "Reserve at the Venom Toad's original tell; if unavailable, it
+ * fires a glob with a harmless splash instead"), under the land rule's cap. It outlives its Toad once the
+ * glob is loosed (l.268).
+ * PICK (the contract holds no reservation apart from a hazard, and a spent glob is gone from the list before
+ * a hand can see it end): the reservation is a neutral hazard of no size that never goes live and follows
+ * its glob's tip, so nothing is drawn and nothing hurts until the glob stops (l.266: "No ground mark for a
+ * regular before release"); the ring is a hazard of its own, laid when the glob stops. The warning place of
+ * l.268 is the module's budget: not held here.
+ */
+function reservePool(state: State, ctx: Ctx, e: Enemy, host: Host): void {
+  if (poolsInPlay(state) >= ctx.data.number('LandRule.LingeringBileCap')) return;
+  const cls = classesOf(ACID)[1]!;
+  const never = Number.MAX_SAFE_INTEGER;
+  addHazard(state, {
+    ownerId: e.id, owner: 'enemies', attack: ACID.split(',')[0]!.trim(), class: cls, phase: 'tell',
+    shape: { kind: 'circle', x: e.pos.x, y: e.pos.y, r: 0 }, liveAt: never, endAt: never, once: true, raw: host.raw(cls),
+    own: { hand: RESERVE, deposit: DEPOSIT, glob: -1, effect: 'none', stays: true },
+  });
+}
+
+/** The hand's own bag on a body: the marks of the tell under way. */
+interface Play extends JsonObject { marks: number[] }
+
+function playOf(e: Enemy): Play {
+  return bagOf<Play>(e, 'skirmisher', () => ({ marks: [] }));
+}
+
+function headingOf(e: Enemy): string {
+  return tierOf(e) === 'elite' ? ELITE : REGULAR;
+}
+
+/**
+ * The most Skirmishers attacking at once on this level (l.242): the lessons' count, the usual count through
+ * the early lands and the later count from the land the card names.
+ * PICK (ENEMIES-behaviours.md l.242, "in early lessons": the card names no time): the first lesson beat of
+ * a role, the director's lessonUntil, as the Cut-in's lesson cap reads it today.
+ * NOT BUILT: "when the safe gap remains" (l.242) and "a visible free line" (l.242): no solid of the field
+ * stops a shot (BALANCE-feel.md l.326, the contract's Solid), so nothing in the state can hide a line.
+ */
+export function skirmisherCap(state: State): number {
+  if (inLesson(state)) return num(REGULAR, 'capInLessons');
+  return state.meta.level.land >= num(REGULAR, 'capLaterFromLand') ? num(REGULAR, 'capLater') : num(REGULAR, 'cap');
+}
+
+/** The bearings of a card's rays round the locked aim: the centre, then a pair to each side for a fan. */
+export function rayBearings(heading: string, aim: Vec): Vec[] {
+  const out = [aim];
+  if (!has(heading, 'raySpread_deg')) return out;
+  const spread = radians(num(heading, 'raySpread_deg'));
+  const centre = atan2(aim.y, aim.x);
+  const pairs = (num(heading, 'rays') - out.length) / (out.length + out.length);
+  for (let i = 1; i <= pairs; i++) {
+    out.push({ x: cos(centre - spread * i), y: sin(centre - spread * i) });
+    out.push({ x: cos(centre + spread * i), y: sin(centre + spread * i) });
+  }
+  return out;
+}
+
+function startTell(state: State, ctx: Ctx, e: Enemy, host: Host, heading: string): void {
+  // The aim is taken once, at the rider's ground centre, and never steered after (l.242, l.245, l.256).
+  const k = keysOf(e);
+  const aim = bearing(e.pos, state.rider.pos, { x: k.fx, y: k.fy });
+  lock(e, aim);
+  enter(state, ctx, e, 'tell', num(heading, 'tell_s'));
+  e.vel = { x: 0, y: 0 };
+  const play = playOf(e);
+  play.marks = [];
+  k.hz = -1;
+  if (isToad(ctx, e)) reservePool(state, ctx, e, host);
+  // A regular's wind-up is its only warning (l.243: "No ground mark for a regular before release"). Any other
+  // body lays a Bolt line for each ray, as wide as the bolt's damage, to the bolt's far end (l.244, l.255).
+  // PICK (the contract holds no mark apart from a hazard): a line is a hazard that is spent on the tick its
+  // tell ends, so it is drawn as a tell and never hurts; the shots are laid at the release.
+  if (!marked(heading, tierOf(e) === 'regular')) return;
+  const cls = classOf(heading);
+  const reach = num(heading, 'shotReach_L');
+  for (const dir of rayBearings(heading, aim)) {
+    const h = addHazard(state, {
+      ownerId: e.id, owner: 'enemies', attack: (isToad(ctx, e) ? ACID : heading).split(',')[0]!.trim(), class: cls, phase: 'tell',
+      shape: { kind: 'capsule', x0: e.pos.x, y0: e.pos.y, x1: e.pos.x + dir.x * reach, y1: e.pos.y + dir.y * reach, r: num(heading, 'shotDiameter_L') / 2 },
+      liveAt: k.until, endAt: k.until, once: true, raw: host.raw(cls), own: { hand: 'skirmisher.line' },
+    });
+    play.marks.push(h.id);
+  }
+  k.hz = play.marks[0] ?? -1;
+}
+
+/** The release (l.246, l.257): a disk a ray, each flying its whole reach in the travel's time. */
+function release(state: State, ctx: Ctx, e: Enemy, host: Host, heading: string): void {
+  const k = keysOf(e);
+  const cls = classOf(heading);
+  const ticks = ctx.ticks(num(heading, 'shotTravel_s'));
+  const step = num(heading, 'shotReach_L') / ticks;
+  const dirs = rayBearings(heading, { x: k.dx, y: k.dy });
+  const toad = isToad(ctx, e);
+  const attack = (toad ? ACID : heading).split(',')[0]!.trim();
+  let group = -1;
+  for (const dir of dirs) {
+    // The shot's first step is flown on the tick of its release, so that its last ends at the reach.
+    const h = addHazard(state, {
+      ownerId: e.id, owner: 'enemies', attack, class: cls, phase: 'live',
+      shape: { kind: 'capsule', x0: e.pos.x, y0: e.pos.y, x1: e.pos.x + dir.x * step, y1: e.pos.y + dir.y * step, r: num(heading, 'shotDiameter_L') / 2 },
+      liveAt: state.clock.tick, endAt: state.clock.tick + ticks, once: true, raw: host.raw(cls),
+      // "Shooter death does not cancel a warned released glob" (l.268).
+      own: { hand: SHOT, vx: dir.x * step, vy: dir.y * step, group: -1, rays: dirs.length, stays: toad },
+    });
+    if (group < 0) {
+      group = h.id;
+      // "Only the centre glob can reserve and make a puddle" (l.270): the reservation rides the first ray.
+      const pool = state.hazards.find((p) => p.own['hand'] === RESERVE && p.ownerId === e.id && p.own['glob'] === -1 && p.phase !== 'spent');
+      if (pool && h.shape.kind === 'capsule') {
+        pool.own['glob'] = h.id;
+        pool.shape = { kind: 'circle', x: h.shape.x1, y: h.shape.y1, r: 0 };
+      }
+    }
+    h.own['group'] = group;
+  }
+}
+
+/**
+ * The pools that wait for a glob (l.266, l.267): "At wall, rider impact or maximum range stop and begin the
+ * pool tell": a ring of the pool's size where the glob was last, filling for its tell, then live for its
+ * window, "Graze once to the first eligible rider overlap". Until then the mark follows its glob's tip.
+ * PICK (ENEMIES-behaviours.md l.270, "The fan as a group still deals at most one Hit", names no end for a
+ * centre glob whose side glob landed): it stops with its group, and its pool is laid where it was.
+ */
+function poolsFollow(state: State, ctx: Ctx): void {
+  // The list as it stands: the rings are added to it below.
+  for (const held of [...state.hazards]) {
+    if (held.own['hand'] !== RESERVE || held.phase === 'spent') continue;
+    const id = held.own['glob'] as number;
+    if (id < 0 || held.shape.kind !== 'circle') continue;
+    const glob = hazardBy(state, id);
+    if (glob && glob.phase !== 'spent' && glob.shape.kind === 'capsule') {
+      held.shape = { kind: 'circle', x: glob.shape.x1, y: glob.shape.y1, r: 0 };
+      continue;
+    }
+    held.phase = 'spent';
+    const liveAt = state.clock.tick + ctx.ticks(num(ACID, 'poolTell_s'));
+    addHazard(state, {
+      ownerId: held.ownerId, owner: 'enemies', attack: held.attack, class: held.class, phase: 'tell',
+      shape: { kind: 'circle', x: held.shape.x, y: held.shape.y, r: num(ACID, 'poolDiameter_L') / 2 },
+      liveAt, endAt: liveAt + ctx.ticks(num(ACID, 'poolLive_s')), once: true, raw: held.raw ?? 0,
+      own: { hand: POOL, deposit: DEPOSIT, stays: true },
+    });
+  }
+}
+
+export const skirmisher: Hand = {
+  plays(e: Enemy): boolean {
+    return e.role === ROLE && tierOf(e) !== null;
+  },
+
+  /** The shots in flight: each a capsule from where it was to where it is (the swept test). */
+  tick(state: State, ctx: Ctx): void {
+    const left = new Map<number, number>();
+    for (const h of state.hazards) {
+      if (h.own['hand'] !== SHOT || h.phase !== 'live') continue;
+      const group = h.own['group'] as number;
+      left.set(group, (left.get(group) ?? 0) + 1);
+    }
+    for (const h of state.hazards) {
+      if (h.own['hand'] !== SHOT || h.phase !== 'live' || h.shape.kind !== 'capsule') continue;
+      // "The fan deals one Hit maximum to the rider, not one per ray" (l.257): a ray that landed is gone from
+      // the list, and the rays that flew with it go with it.
+      if ((left.get(h.own['group'] as number) ?? 0) < (h.own['rays'] as number)) {
+        h.phase = 'spent';
+        continue;
+      }
+      const { x1, y1, r } = h.shape;
+      h.shape = { kind: 'capsule', x0: x1, y0: y1, x1: x1 + (h.own['vx'] as number), y1: y1 + (h.own['vy'] as number), r };
+    }
+    poolsFollow(state, ctx);
+  },
+
+  think(state: State, ctx: Ctx, e: Enemy, host: Host) {
+    const k = keysOf(e);
+    const heading = headingOf(e);
+    const tick = state.clock.tick;
+    if (k.st === 'tell' && over(state, e)) {
+      enter(state, ctx, e, 'strike', num(heading, 'strike_s'));
+      release(state, ctx, e, host, heading);
+      k.hz = -1;
+      playOf(e).marks = [];
+    } else if (k.st === 'strike' && over(state, e)) {
+      enter(state, ctx, e, 'recover', num(heading, 'recovery_s'));
+    } else if (k.st === 'recover' && over(state, e)) {
+      k.st = 'move';
+      // The cooldown runs from the recovery's end (l.254); the tougher tier's is the regular's alone (l.250).
+      k.cds[0] = tick + ctx.ticks(tierOf(e) === 'regular' ? tierNum(state, ctx, heading, 'cooldown_s') : num(heading, 'cooldown_s'));
+    }
+    if (k.st !== 'move') {
+      e.vel = { x: 0, y: 0 };
+      return 'busy';
+    }
+
+    const d = dist(e.pos, state.rider.pos);
+    const from = num(heading, 'rangeFrom_L');
+    const to = num(heading, 'range_L');
+    // Farther than the band: the module's pursuit at the body's gait brings it in.
+    if (d > to) return 'free';
+    const away = bearing(state.rider.pos, e.pos, { x: -k.fx, y: -k.fy });
+    let stepLen = 0;
+    let dir = away;
+    if (d < from) {
+      // Nearer than the band: "retreat at Run directly away" (l.238).
+      stepLen = host.stride(e, 'Run');
+    } else {
+      // "Wait for the projectile to leave play before starting its next tell" (l.247, l.258).
+      // PICK (ENEMIES-behaviours.md l.268, "Reserve the original Skirmisher and warning place through the
+      // last live damage if there is a pool", names no rule for the Toad's own next tell): the Toad whose
+      // place its pool holds starts no tell until that pool is over, so one Toad never holds two places.
+      const inPlay = state.hazards.some((h) => h.ownerId === e.id && ((h.own['hand'] === SHOT && h.phase !== 'spent') || isPool(h)));
+      if (!inPlay && host.mayStart(e) && tick >= (k.cds[0] ?? 0) && inProgress(state, ROLE) + heldByPools(state) < skirmisherCap(state)) {
+        startTell(state, ctx, e, host, heading);
+        return 'busy';
+      }
+      // In the band with no place to shoot from: "strafe with assigned side" (l.238), at its Walk.
+      stepLen = host.stride(e, 'Walk');
+      dir = { x: -away.y * k.side, y: away.x * k.side };
+    }
+    const went = host.step(e, dir.x * stepLen, dir.y * stepLen);
+    const dt = 1 / ctx.data.stepHz;
+    e.vel = { x: dir.x * stepLen * went / dt, y: dir.y * stepLen * went / dt };
+    faceRider(state, e);
+    return 'busy';
+  },
+
+  hold(state: State, _ctx: Ctx, e: Enemy): void {
+    // The module shifts the first line (ai.hz); the fan's other lines are shifted here.
+    for (const id of playOf(e).marks.slice(1)) holdHazard(state, id);
+  },
+
+  /**
+   * The body leaves: the lines of a tell under way go with it.
+   * PICK (ENEMIES-behaviours.md l.246, l.257: the Bolt's cards do not say what a shot in flight does when its
+   * shooter falls; l.268 says it of the glob alone): a shot in flight goes with its shooter, as every hazard
+   * of a body that leaves does today (the module's own leaving).
+   */
+  leave(state: State, _ctx: Ctx, e: Enemy): void {
+    spendOwn(state, e);
+    // A Toad that falls in its tell loosed no glob: its reservation goes with it. A loosed glob and its pool stay (l.268).
+    for (const h of state.hazards) if (h.own['hand'] === RESERVE && h.ownerId === e.id && h.own['glob'] === -1) h.phase = 'spent';
+  },
+};

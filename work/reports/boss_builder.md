@@ -1,5 +1,104 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J BOSSES P2, code 29481467 on main fa0ae7a1 (Dec 3, 2026, 3:36 AM MT)
+
+Branch agent/boss. It holds origin/main fa0ae7a1 (T22; the merge 401f451) and origin/agent/boss-2 4e5128c1
+(J2's ROLE Marksman, over ROLE Warlord 09be63f; the merge 8d310ede), so it lands with J2's revs or after
+them. Built to the lead's order of 3:11 AM MT ("BOSSES P2 with J2's asks of 09be63f: the frame's hand for a
+part, role.hit, role.died"). Code: 474feaae (the frame), c935443e (the Marksman), 29481467 (two comments).
+Tests: tests/sim/boss/roles.test.ts and roles-wayout.test.ts (new); the fixture of helpers.ts takes a level.
+
+### What it holds
+
+- THE FRAME PLAYS A ROLE (src/sim/boss/index.ts, `roleOf`, `roleFor`; src/sim/boss/roles.ts, `rolesOn`): a
+  fight whose row names the Skylord, the Warlord, the Runner or the Marksman no longer throws at its warning.
+  The frame keeps what is its own for every boss (the warning, the clearing, the ring's lock and its shown
+  spot, the body's health by `bossHealth`, the stats, the death's pay) and hands the fight to the role through
+  role.ts: the ring's radius is `role.ringR` (the Runner's own), the body's two radii `role.bodySize`, the
+  entry `role.kitOf(...).entryS`; `role.begin` on the tick of the lock; the body stands through the entry
+  (LR108) and `role.move` is called on every tick from the entry's end (BossOwn.kind 'role', phase 'role').
+  The Bombardier is not built and still throws, by the fight's name.
+- THE FRAME'S HAND (`FRAME`, exported for the tests): `wayOut` is the one way-out check of this file (the
+  wall, the props, the boss's body, the way out of the body of addendum 008) on a role's list of shapes;
+  `raw` is `rawOf`; `helper` is `helperOn`, the place and the health of `callHelpers`, now one function.
+- THE CHECK ON A ROLE'S SHAPES (`shapeMark`, `shapesMark`, `bandMark`, `pieceMark`): a circle, a ring, a
+  capsule, a sector from its middle and a sector with an inner radius; several shapes are one mark (a place
+  counts when it counts for each; every crossing of two of their edges is a corner of the whole). A list of
+  no shape answers by the solids alone.
+- A PART (J2's ask 1 and 2; role.ts `isPart`): `boss.damage` on a part of the fight lowers its health by
+  min(hp, amount), emits enemyHit, takes no opening bonus, never calls enemies.kill and never removes it,
+  answers killed false, then tells the role (`role.hit(part, dealt)`). The boss's own body takes the role
+  kit's `openBonus` when open, and `role.hit(body, dealt)` when it lives after the hit.
+- THE DEATH (J2's ask 3): `role.died` is called before what the boss made is cleared; a part still standing
+  is faded by the frame (enemies.remove 'faded', a departure with no credit); marks spent, helpers faded
+  (`clearMade`). The pay, the pile, the chest and the last boss's clearing are as before.
+- THE RISE AGAIN: `boss.rest` hands the seconds to `role.rest` (the role keeps its marks, its opening, its
+  loop) and marks BossOwn.rose.
+- THE RUNNER THAT GOT AWAY (`gotAway`, `leave`; ENEMIES-bosses.md l.543; BALANCE.md l.407; LR32): on the tick
+  the role's bag says `escaped`, the frame takes the body off with no kill (enemies.remove 'faded', no
+  credit, no bossKilled), fades its helpers and parts, spends its marks, lays the gems, pays no chest and no
+  pile, resumes the director, frees the clock, lists the fight as done, asks the checkpoint `runnerExit`.
+- THE RUNNER THAT IS CAUGHT (l.544; BALANCE.md l.406): its chest is dropped with the source `war` (what it
+  holds and its gold are the chests'); the payment and the pile are a middle boss's (l.399).
+
+### MEASURED
+
+- Whole run on 29481467 (worktree /tmp/wedge/tree): `npm test` exit 0: 243 files (242 passed, 1 skipped);
+  3,378 passed, 0 failed, 51 skipped, 8 todo. `npm run build` exit 0. `npx tsc --noEmit -p .` exit 0.
+- `npx vitest run tests/sim/boss`: 30 files passed; 422 passed, 10 skipped, 8 todo.
+- tests/sim/boss/roles.test.ts, 26 passed. For each of the four roles, plain and stronger (8 fights, the
+  data's first of each): the ring, the body, the radii, the health and the bag at the lock; the body stands
+  for the entry's ticks with the role's bag untouched; then, tick for tick, the role in the real frame is in
+  the same phase, attack, step and loop as the same role alone on J2's test frame (role-helpers.ts), over
+  runner.escape_s + boss_warning_s of ticks. The Warlord's standard through boss.damage (half its bar with the
+  fight open: dealt plain; more than it has: what it had, not gone, no kill, no removal, toppled on that
+  tick); the open body's bonus; the death of a middle Warlord and of a last one; the Rise again; the Runner
+  that got away, plain and stronger; the Runner caught.
+- tests/sim/boss/roles-wayout.test.ts, 8 passed: 896 cases (7 kinds of mark, 4 riders, 4 tells, 8 sizes), the
+  exact answer held between two trials of places on a net round the rider. The line it prints: a circle 53
+  yes, 61 no, 14 between; a ring 73, 38, 17; a capsule 47, 61, 20; two capsules with an aisle 75, 12, 41; a
+  sector from its middle 65, 54, 9; a piece of a ring 75, 24, 29; several shapes 84, 25, 19. No case
+  decided by a trial was answered the other way.
+- The fights of the data by what plays them (`npx tsx /tmp/p2/count.ts`, a one-off script, not in the repo):
+  224 fights; 24 giants; 40 Breakers; 11 of a role with its land's signature (the Skylord, the Warlord and the
+  Runner of land 1); 109 of a built role with no signature of its land (they play the role's plain kit: the 4
+  Marksman fights of land 1, and every Skylord, Warlord, Runner and Marksman of lands 2 to 8); 32 Bombardier
+  (throw); 8 with no role and no giant (the lords').
+- `node tools/picks.mjs --check` on this tree: red ("481 picks in 132 files"); work/PICKS.md is the lead's.
+- J DEEP (mailed 3:15 AM MT; scratch 4324bbc + BED 22B, /tmp/wedge/keep/zz-deep.test.ts, seeds 20261202 and
+  20261203): the middle-steering rider first gets inside the giant by his own step in the grace after a hit
+  (BALANCE-feel.md l.251): the Hook hits him at 0.960 L on tick 18294; from 18295 he rides in 0.0667 L a tick
+  to 0.027 L with the giant standing; from 18324 the shove moves him out 0.05 L a tick. Not rerun on fa0ae7a1.
+
+### PICKS (3 new, all in src/sim/boss/index.ts, at `leave`)
+
+1. The escape's gems (l.543 names their worth, "nothing flies to the knight", and neither how many nor
+   where): one gem of the whole worth (runner.escape_payout_levels of his level-ups as they stand on that
+   tick) laid at the ring's middle through field.place. To undo: pay at once through cards.gainXp.
+2. The marks of a Runner that got away are spent on the tick it leaves, as at a death (the line names the
+   coins only).
+3. stats.bossKillTicks takes -1 for a fight whose boss got away, so it stays in step with bossStartTicks.
+
+### STATED, not run
+
+- The role's own play in its ring is J2's and is tested by J2's files; this rev reads none of a role's
+  numbers but entryS, bodyR, hurtR, openBonus and ringR.
+- A caught Runner's war chest holds war_chest_gold and its odds by the chests' module (source `war`); only
+  the source handed over is tested here.
+
+### NOT DONE
+
+- The event `bossEscaped`, the Runner's gate on the ring, a part's form `part`, BossFight.phase and role: they
+  are CONTRACT 3's (A's 83b27c6f on origin/agent/contract-3, not on main). Today a part has the form 'event'
+  (role.ts PART_FORM) and an escape tells no event. A's ask (tests/sim/boss/helpers.ts `inside` takes
+  `AnyShape`) waits for the same landing: main exports no AnyShape.
+- The Skylord's blocks and the Runner's neutral solids are not solids of the frame's way-out check.
+- The Marksman's asks: the shared Graze clock of lingering ground, a solid on a bolt's line.
+- No ride of a whole level with a role's fight in it (the bed rides LA1.1: a giant and the Breaker); no
+  picture of a role was looked at.
+- The Breakers of lands 2 to 8, the giants G2 to G4, the Bombardier, `ringFell`, D's M9 convention on the
+  inherited moves, 007 rule 5 and 008 rule 8.
+
 ## J OVER eb016f9, on main d8ad8b5b as 4324bbc (Dec 3, 2026, 3:08 AM MT)
 
 Branch agent/boss, over J STEER 851aa70. It holds origin/main d8ad8b5b (BATCH 1; the merge 4324bbc, no

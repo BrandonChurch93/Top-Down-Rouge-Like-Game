@@ -4,6 +4,7 @@
 //   node src/scenes/level/dev/still.mjs --windows wide   only the windows named (comma separated)
 //   node src/scenes/level/dev/still.mjs --run [--seed 2] a run of the real rules ridden by the dev rider (ride.ts), stilled at
 //                                                        0:30, at 2:00 and in the first boss's locked ring, at the four windows
+//   node src/scenes/level/dev/still.mjs --cleared        the solid props a lord's ring cleared, six stills in each window (addendum 009)
 //   node src/scenes/level/dev/still.mjs --going          the elites' going at a boss's warning, five stills in each window, in a view that stands and in one that eases out
 //   --time --row computer --window wide [--small]        the row and the window timed; --small: a tenth of the window's sides
 // The page is served by the pinned Vite from the source, with no build: nothing here is in dist/.
@@ -229,7 +230,31 @@ try {
     }
   }
 
-  for (const name of a.run || a.camera || a.zoom || a.going ? [] : names) {
+  if (a.cleared) {
+    // The solid props a lord's ring cleared (kit/addenda/009-a-lords-ring.md, rule 3): the demo state with
+    // every solid cleared, stilled before it, at the tick of the clearing, a third and two thirds of the way
+    // through the show, at its last tick and a tick after it.
+    for (const name of names) {
+      const { width, height } = cfg.windows[name];
+      const p = await open(width, height);
+      const first = await p.page.evaluate(() => window.sceneDev.loadCleared('computer', 0));
+      const n = first.showTicks;
+      const stops = [['0-standing', -1], ['1-cleared', 0], ['2-third', Math.round(n / 3)], ['3-two-thirds', Math.round((2 * n) / 3)], ['4-last-tick', n - 1], ['5-after', n]];
+      for (const [label, after] of stops) {
+        const loaded = await p.page.evaluate(([k, c]) => window.sceneDev.loadCleared('computer', k, c), [Math.max(after, 0), after >= 0]);
+        const counts = await p.page.evaluate(() => window.sceneDev.show(0, 'none'));
+        const bytes = pngBytes(await p.page.evaluate(() => window.sceneDev.png(0, 'none')));
+        const file = `${OUT}/cleared-${name}-${label}.png`;
+        writeFileSync(at(file), bytes);
+        console.log(`scene cleared: ${file}  ${width}x${height}  ${after >= 0 ? `solids cleared ${loaded.cleared}, ${after} ticks after (the show ${n} ticks)` : 'no solid cleared'}, parts ${counts.parts}  sha256 ${createHash('sha256').update(bytes).digest('hex')}`);
+      }
+      if (p.errors.length) { failed = true; console.error(`scene cleared: errors of the page at ${name}: ${p.errors.join(' | ')}`); }
+      console.log(`scene cleared: ${name}: requests to another site: ${p.outside.length}`);
+      await p.close();
+    }
+  }
+
+  for (const name of a.run || a.camera || a.zoom || a.going || a.cleared ? [] : names) {
     const { width, height } = cfg.windows[name];
     const p = await open(width, height);
     const loaded = await p.page.evaluate(() => window.sceneDev.load('demo', 'computer', 8));

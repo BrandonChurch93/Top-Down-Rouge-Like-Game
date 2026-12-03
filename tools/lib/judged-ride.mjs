@@ -10,6 +10,9 @@ export const BOTS = 'bots/index.ts';
 const WINDOW_RULE = 'src/ui/window-rule.ts';
 const HUD_TOP = 'src/ui/hud-top.ts';
 const DATA_INDEX = 'src/data/index.ts';
+const FLOW = 'src/ui/flow.ts';
+/** The plan's lists of screens, where a screen has its name (the same two the walk reads, tools/lib/walk-list.mjs). */
+export const SCREEN_LISTS = ['src/data/ui/screens_run.json', 'src/data/ui/screens_menus.json'];
 
 /**
  * What a run starts with in a window: the camera's rectangle at 1.00x with the top HUD strip, and the cap row.
@@ -76,7 +79,26 @@ export function traceOf(rules, replay) {
     run.step(inputs.get(step) ?? []);
     trace.push(factsOf(run.state, step + 1));
   }
-  return { trace, hash: run.hash(), end: run.state.run.end === null ? null : { ...run.state.run.end } };
+  return { trace, hash: run.hash(), end: run.state.run.end === null ? null : { ...run.state.run.end }, state: run.state };
+}
+
+/**
+ * The screen that stands at a ride's end, as the game's page picks it (src/ui/flow.ts, runScreen, the pure
+ * function the app itself asks), with the screen's name from the plan's lists (`title` of
+ * src/data/ui/screens_run.json: "Victory", "Defeat"). Nothing is mapped here by hand.
+ * @param {{ load: (file: string) => Promise<object> }} rules
+ * @param {{ read: (file: string) => string }} io
+ * @param {object} state the state after the ride's last step (traceOf gives it)
+ */
+export async function endScreen(rules, io, state) {
+  if (state.run.end === null) throw new Error('the ride is not over: no screen of an end stands');
+  const flow = await rules.load(FLOW);
+  const { id, moment } = flow.runScreen(state, flow.freshRunUi());
+  for (const file of SCREEN_LISTS) {
+    const screen = (JSON.parse(io.read(file)).screens ?? []).find((s) => s.id === id);
+    if (screen && typeof screen.title === 'string') return { id, moment, title: screen.title, route: state.run.end.route };
+  }
+  throw new Error(`the screen "${id}" at the ride's end has no title in ${SCREEN_LISTS.join(' or ')}`);
 }
 
 /** What one state holds for the rules: the enemies in the view (as bots/play.ts counts them), what stops the world, the boss and its marks. */

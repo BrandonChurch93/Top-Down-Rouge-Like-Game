@@ -198,6 +198,9 @@ describe('the floors of the screen at the camera\'s largest zoom', () => {
       view.draw(dev.state, 1);
       const k = Math.max(w.widthPx / dev.state.view.w, w.heightPx / dev.state.view.h);
       expect(view.pointL()).toBeCloseTo(w.deviceScale / k, 12);
+      // A device pixel in L (kit/REQUESTS.md R11): the canvas's pixels over the view, whatever a point is.
+      expect(view.pixelL()).toBeCloseTo(1 / k, 12);
+      expect(view.pixelL() * w.deviceScale).toBeCloseTo(view.pointL(), 12);
       // The plan's own scale, to its printed figure.
       expect(Math.abs(k * zoom - w.pxPerL)).toBeLessThan(0.1);
       view.destroy();

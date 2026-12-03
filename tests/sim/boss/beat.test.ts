@@ -1,0 +1,738 @@
+// A signature's beats, stands and ground (src/sim/boss/beat.ts), as the three roles ask at them: one test a
+// seam, on each role where the seam is every role's, on its own role where it is one role's. The signature is
+// the test's own (no land's card): its seconds and lengths are stand-ins of the test, no number of the game.
+// Every expected number of the game is read from the data.
+import { describe, expect, it } from 'vitest';
+import { kitCardNumber } from '../../../src/data/index';
+import type { Enemy, Shape, Vec } from '../../../src/sim/contract/index';
+import type { Beat, BeatEnd, BeatNow, BeatSeams, BeatsOwn, Ground, Joint } from '../../../src/sim/boss/beat';
+import { ownOf } from '../../../src/sim/boss/role';
+import type { Frame, LoopOwn, Role, RoleName, Signature } from '../../../src/sim/boss/role';
+import { runner, runnerOwn } from '../../../src/sim/boss/runner';
+import type { RunnerSeams } from '../../../src/sim/boss/runner';
+import { skylord, skylordOwn } from '../../../src/sim/boss/skylord';
+import type { Lane, SkylordSeams } from '../../../src/sim/boss/skylord';
+import { warlord, warlordOwn } from '../../../src/sim/boss/warlord';
+import type { WarlordSeams } from '../../../src/sim/boss/warlord';
+import { NEAR, events, fightOf, rawOfClass, rideTo, roleFixture, standing, tick, ticks, until, untilPhase } from './role-helpers';
+import type { RoleFixture } from './role-helpers';
+
+type F = RoleFixture;
+
+/** The test's own seconds and lengths: stand-ins, no number of the game. */
+const T = { tell: 1 / 2, strike: 1 / 4, recovery: 1 / 4, open: 1, short: 1 / 8 };
+const R = 3 / 8;
+const NEUTRAL: Shape = { kind: 'circle', x: 0, y: 0, r: R / 2 };
+
+interface Case {
+  name: RoleName;
+  /** The first attack of its loop, in the role's own word. */
+  first: string;
+  make(seams: BeatSeams): (frame: Frame) => Role;
+}
+
+const sign = <S>(role: RoleName, seams: S): Signature<S> => ({ land: fightOf(role, false).land, role, name: 'a test', key: 'test', seams });
+
+const CASES: Case[] = [
+  { name: 'Skylord', first: 'drop', make: (seams) => (frame) => skylord(frame, [sign('Skylord', seams)]) },
+  { name: 'Warlord', first: 'call', make: (seams) => (frame) => warlord(frame, [sign('Warlord', seams)]) },
+  { name: 'Runner', first: 'caltrop', make: (seams) => (frame) => runner(frame, [sign('Runner', seams)]) },
+];
+
+const bag = (f: F) => ownOf<LoopOwn & BeatsOwn>(f.fight, f.role.key);
+const extra = (f: F) => f.data.number('boss_first_loop_extra_tell_s');
+const far = (a: Vec, b: Vec) => Math.hypot(a.x - b.x, a.y - b.y);
+
+/** A role with the test's seams; every way-out check passes unless the test says otherwise. */
+function fixture(c: Case, seams: BeatSeams): F {
+  const f = roleFixture(c.make(seams), c.name);
+  f.answer = () => true;
+  return f;
+}
+
+/**
+ * What the rider does before a tick: he chases the Runner (he rides where it rode a few ticks ago, nearer
+ * than every card's range), so that its cards' When hold; before the other two he stands.
+ */
+function driver(c: Case, f: F): () => void {
+  if (c.name !== 'Runner') return () => undefined;
+  const trail: Vec[] = [];
+  const nearest = Math.min(...(['R1', 'R2', 'R3', 'R4'] as const).map((k) => kitCardNumber(k, 'When', 'within_L')));
+  const pace = f.data.number('speed_run') * f.data.number('knight_ride_speed_L_s');
+  const lag = Math.max(1, Math.round((nearest / 2 / pace) * f.data.stepHz));
+  return () => {
+    if (bag(f).phase === 'beat') return;
+    trail.push({ ...f.body.pos });
+    if (trail.length > lag) rideTo(f, trail[trail.length - 1 - lag]!);
+  };
+}
+
+/** Run, the rider driven, until a thing holds. */
+function run(c: Case, f: F, holds: () => boolean, what: string, drive = driver(c, f)): () => void {
+  until(f, () => {
+    if (holds()) return true;
+    drive();
+    return false;
+  }, what);
+  return drive;
+}
+
+/** The test's beat: a danger mark at the body, a neutral mark, in the place of what was about to begin. */
+function beatOf(body: Enemy, over: Partial<Beat> = {}): Beat {
+  return {
+    name: 'B',
+    marks: [{ shape: { kind: 'circle', x: body.pos.x, y: body.pos.y, r: R }, class: 'Hit' }, { shape: NEUTRAL, class: null }],
+    clearOf: null, tellS: T.tell, strikeS: T.strike, recoveryS: T.recovery, openS: 0, instead: true, by: body.id, face: null, helpers: null,
+    ...over,
+  };
+}
+
+const marksOf = (f: F, name = 'B') => f.state.hazards.filter((h) => h.attack === name);
+
+describe.each(CASES)('a beat at a joint of the $name\'s loop', (c) => {
+  /** A beat at the first attack's joint, once. */
+  function atFirst(over: Partial<Beat> = {}) {
+    const joints: Joint[] = [];
+    const seams: BeatSeams = {
+      beat(_state, _ctx, _fight, body, joint) {
+        joints.push({ ...joint });
+        return joint.next === c.first && joint.last !== 'B' ? beatOf(body, over) : null;
+      },
+    };
+    const f = fixture(c, seams);
+    const drive = run(c, f, () => bag(f).phase === 'beat', 'the beat');
+    return { f, joints, seams, drive };
+  }
+
+  it('is asked with the role\'s own word of what is about to begin; in its place it plays its tell (the first loop\'s extra added), its strike and its recovery, its danger mark a hazard and its neutral mark none, and what follows the attack follows it', () => {
+    const { f, joints } = atFirst();
+    const o = bag(f);
+    expect(joints[joints.length - 1]).toEqual({ next: c.first, last: '', nth: 0, step: 0, loop: 0 });
+    expect(o.attack).toBe('B');
+    expect(o.inter).toMatchObject({ part: 'tell', name: 'B', began: f.state.clock.tick, neutral: [NEUTRAL], next: c.first, instead: true });
+    expect(marksOf(f)).toHaveLength(1);
+    const mark = marksOf(f)[0]!;
+    expect(mark).toMatchObject({ owner: 'boss', ownerId: f.body.id, class: 'Hit', phase: 'tell', once: false, raw: rawOfClass(f, 'Hit') });
+    expect(mark.shape).toEqual({ kind: 'circle', x: f.body.pos.x, y: f.body.pos.y, r: R });
+    const stood = { ...f.body.pos };
+    // The tell: the beat's own and the first loop's extra (l.146).
+    const tell = f.ctx.ticks(T.tell + extra(f));
+    expect(o.until - o.from).toBe(tell);
+    ticks(f, tell - 1);
+    expect(o.inter!.part).toBe('tell');
+    expect(mark.phase).toBe('tell');
+    tick(f);
+    expect(o.inter!.part).toBe('strike');
+    expect(mark.phase).toBe('live');
+    // The strike: the mark is live for the beat's time.
+    ticks(f, f.ctx.ticks(T.strike) - 1);
+    expect(mark.phase).toBe('live');
+    tick(f);
+    expect(mark.phase).toBe('spent');
+    expect(o.inter!.part).toBe('recovery');
+    expect(f.body.pos).toEqual(stood);
+    ticks(f, f.ctx.ticks(T.recovery) - 1);
+    expect(o.phase).toBe('beat');
+    tick(f);
+    // The attack was not played: its rest follows, and the joint of the rest was asked with the beat as the last.
+    expect(o.phase).toBe('rest');
+    expect(o.inter).toBeNull();
+    expect(o.played).toEqual({ B: 1 });
+    expect(joints[joints.length - 1]).toEqual({ next: 'rest', last: 'B', nth: 1, step: 0, loop: 0 });
+    expect(standing(f)).toHaveLength(0);
+  });
+
+  it('before what was about to begin (instead false): the attack begins when the beat is over, and its joint is asked again', () => {
+    const { f, joints, drive } = atFirst({ instead: false });
+    run(c, f, () => bag(f).phase !== 'beat', 'the beat\'s end', drive);
+    expect(joints[joints.length - 1]).toEqual({ next: c.first, last: 'B', nth: 1, step: 0, loop: 0 });
+    expect(bag(f).phase).toBe('tell');
+    expect(bag(f).attack).toBe(c.first);
+    expect(bag(f).played).toEqual({ B: 1, [c.first]: 1 });
+  });
+
+  it('with no way out of its danger marks it is not played and the loop goes on plain (l.144); with `clearOf` the check runs on those shapes instead', () => {
+    const seams: BeatSeams = { beat: (_s, _c, _f, body, joint) => (joint.next === c.first ? beatOf(body) : null) };
+    const f = fixture(c, seams);
+    f.answer = (marks) => !marks.some((m) => m.kind === 'circle' && m.r === R);
+    run(c, f, () => bag(f).phase === 'tell', 'the first attack');
+    expect(bag(f).attack).toBe(c.first);
+    expect(marksOf(f)).toHaveLength(0);
+    const asked = f.calls.wayOut.find((w) => w.marks.some((m) => m.kind === 'circle' && m.r === R))!;
+    expect(asked.answer).toBe(false);
+    expect(asked.tellS).toBe(T.tell + extra(f));
+
+    const rim: Shape = { kind: 'circle', x: 0, y: 0, r: R * 2 };
+    const g = fixture(c, { beat: (_s, _c, _f, body, joint) => (joint.next === c.first && joint.last !== 'B' ? beatOf(body, { clearOf: [rim] }) : null) });
+    g.answer = (marks) => !marks.some((m) => m.kind === 'circle' && m.r === R);
+    run(c, g, () => bag(g).phase === 'beat', 'the beat');
+    expect(g.calls.wayOut[g.calls.wayOut.length - 1]!.marks).toEqual([rim]);
+    expect(marksOf(g)).toHaveLength(1);
+  });
+
+  it('stands open from its first tick for its opening\'s seconds, and faces where it says', () => {
+    const { f } = atFirst({ openS: T.short, face: 1 });
+    expect(f.fight.open).toBe(true);
+    expect(f.fight.openUntil).toBe(f.state.clock.tick + f.ctx.ticks(T.short));
+    expect(bag(f).aim).toBe(1);
+    ticks(f, f.ctx.ticks(T.short) - 1);
+    expect(f.fight.open).toBe(true);
+    tick(f);
+    expect(f.fight.open).toBe(false);
+    expect(bag(f).inter!.part).toBe('tell');
+    expect(events(f, 'bossOpen').map((e) => (e as { open: boolean }).open).slice(-2)).toEqual([true, false]);
+  });
+
+  it('calls its helpers at the end of its strike, under the role\'s cap', () => {
+    const { f } = atFirst({ helpers: { behaviour: 'Swarmer', count: 1 } });
+    const before = f.calls.helpers.length;
+    until(f, () => bag(f).inter?.part === 'strike', 'the strike');
+    ticks(f, f.ctx.ticks(T.strike) - 1);
+    expect(f.calls.helpers).toHaveLength(before);
+    tick(f);
+    const cap = (f.kit as unknown as { helperCap: number }).helperCap;
+    expect(f.calls.helpers.slice(before).map((h) => h.behaviour)).toEqual(cap > 0 ? ['Swarmer'] : []);
+  });
+
+  it('beatTick is told every tick of the beat; its answer ends the beat: the marks are spent, it stands open for the answer\'s seconds, skips the places it says, keeps the pace it says, and goes on', () => {
+    const { f, seams } = atFirst();
+    const nows: BeatNow[] = [];
+    const end: BeatEnd = { openS: T.open, coins: 0, skip: 1, slowTo: R };
+    seams.beatTick = (_s, _c, _f, _b, now) => {
+      nows.push({ ...now });
+      return now.phase === 'strike' ? end : null;
+    };
+    const began = f.state.clock.tick;
+    const tell = f.ctx.ticks(T.tell + extra(f));
+    ticks(f, tell);
+    expect(nows).toHaveLength(tell);
+    expect(nows[0]).toEqual({ name: 'B', phase: 'tell', from: began, until: began + tell, began });
+    expect(nows[tell - 1]!.phase).toBe('strike');
+    const o = bag(f);
+    expect(o.inter!.part).toBe('stand');
+    expect(marksOf(f).every((h) => h.phase === 'spent')).toBe(true);
+    expect(f.fight.open).toBe(true);
+    expect(f.fight.openUntil).toBe(f.state.clock.tick + f.ctx.ticks(T.open));
+    expect(o.step).toBe(1);
+    expect(o.pace).toBe(R);
+    ticks(f, f.ctx.ticks(T.open) - 1);
+    expect(o.phase).toBe('beat');
+    expect(nows).toHaveLength(tell);
+    tick(f);
+    expect(f.fight.open).toBe(false);
+    expect(o.phase).toBe('rest');
+  });
+
+  it('a hit that ends the beat under way is told the beat; a Rise again spends the beat\'s marks and nothing waits', () => {
+    const { f, seams } = atFirst();
+    const heard: (BeatNow | null)[] = [];
+    seams.hit = (_s, _c, _f, _b, _dealt, now) => {
+      heard.push(now);
+      return { openS: T.open, coins: 0, skip: 0, slowTo: null };
+    };
+    f.role.hit!(f.state, f.ctx, f.fight, f.body, 1);
+    expect(heard[0]).toMatchObject({ name: 'B', phase: 'tell' });
+    expect(bag(f).inter!.part).toBe('stand');
+    expect(marksOf(f).every((h) => h.phase === 'spent')).toBe(true);
+    expect(f.fight.open).toBe(true);
+
+    const again = atFirst();
+    again.f.role.rest(again.f.state, again.f.ctx, again.f.fight, again.f.body, T.open);
+    expect(marksOf(again.f).every((h) => h.phase === 'spent')).toBe(true);
+    expect(bag(again.f)).toMatchObject({ phase: 'rest', inter: null, queued: null, last: '', played: {} });
+  });
+});
+
+describe.each(CASES)('a hit on the $name told to its signature', (c) => {
+  const END: BeatEnd = { openS: T.open, coins: 0, skip: 0, slowTo: null };
+
+  it('in an attack of the kit its answer waits for the attack\'s end: then the role stands open, and goes on', () => {
+    const seams: BeatSeams = {};
+    const f = fixture(c, seams);
+    const drive = run(c, f, () => bag(f).phase === 'tell', 'the first attack');
+    const heard: (BeatNow | null)[] = [];
+    seams.hit = (_s, _c, _f, _b, _dealt, now) => {
+      heard.push(now);
+      return heard.length === 1 ? END : null;
+    };
+    f.role.hit!(f.state, f.ctx, f.fight, f.body, 1);
+    expect(heard).toEqual([null]);
+    expect(bag(f).phase).toBe('tell');
+    expect(bag(f).queued).toEqual(END);
+    expect(f.fight.open).toBe(false);
+    run(c, f, () => bag(f).phase === 'beat', 'the stand', drive);
+    expect(bag(f).inter!.part).toBe('stand');
+    expect(bag(f).queued).toBeNull();
+    expect(bag(f).played).toEqual({ [c.first]: 1 });
+    expect(f.fight.open).toBe(true);
+    expect(f.fight.openUntil).toBe(f.state.clock.tick + f.ctx.ticks(T.open));
+    ticks(f, f.ctx.ticks(T.open));
+    expect(f.fight.open).toBe(false);
+    expect(bag(f).phase).not.toBe('beat');
+  });
+
+  it('in a rest its answer is played at once: a stand is open from that tick and the loop\'s next place follows it; a beat begins on that tick', () => {
+    const seams: BeatSeams = {};
+    const f = fixture(c, seams);
+    run(c, f, () => bag(f).phase === 'rest', 'a rest');
+    const step = bag(f).step;
+    seams.hit = () => END;
+    f.role.hit!(f.state, f.ctx, f.fight, f.body, 1);
+    expect(bag(f)).toMatchObject({ phase: 'beat', attack: '' });
+    expect(bag(f).inter).toMatchObject({ part: 'stand', next: 'rest', instead: true });
+    expect(f.fight.open).toBe(true);
+    seams.hit = undefined;
+    ticks(f, f.ctx.ticks(T.open));
+    expect(f.fight.open).toBe(false);
+    expect(bag(f).phase).not.toBe('beat');
+    expect(bag(f).step).toBe(step + 1);
+
+    const g = fixture(c, seams);
+    run(c, g, () => bag(g).phase === 'rest', 'a rest');
+    seams.hit = (_s, _c, _f, body) => beatOf(body);
+    g.role.hit!(g.state, g.ctx, g.fight, g.body, 1);
+    expect(bag(g)).toMatchObject({ phase: 'beat', attack: 'B' });
+    expect(bag(g).inter).toMatchObject({ part: 'tell', next: 'rest', instead: true });
+    expect(marksOf(g)).toHaveLength(1);
+  });
+});
+
+describe.each(CASES)('the $name\'s every tick', (c) => {
+  it('tick is called first thing on every tick the role is moved, a held tick too; begin once, when the role has laid its bag', () => {
+    let begun = 0;
+    let told = 0;
+    const seams: BeatSeams = {
+      begin: (_s, _c, fight) => {
+        begun += 1;
+        expect(fight.own[c.name.toLowerCase()]).toBeDefined();
+      },
+      tick: () => {
+        told += 1;
+      },
+    };
+    const f = fixture(c, seams);
+    expect(begun).toBe(1);
+    const ran = (() => {
+      const from = f.state.clock.tick;
+      run(c, f, () => bag(f).phase === 'rest', 'a rest');
+      return f.state.clock.tick - from;
+    })();
+    expect(told).toBe(ran);
+    // A Freeze holds its rest (LR67): the signature's clock runs on.
+    f.body.stunUntil = f.state.clock.tick + 3;
+    const until0 = bag(f).until;
+    ticks(f, 2);
+    expect(bag(f).until).toBe(until0 + 2);
+    expect(told).toBe(ran + 2);
+  });
+});
+
+// ---------------------------------------------------------------------------------------------------
+// The Skylord's own seams
+
+describe('the Skylord\'s own seams', () => {
+  const C = CASES[0]!;
+  const own = (f: F) => skylordOwn(f.fight);
+  const make = (seams: SkylordSeams): F => fixture(C, seams);
+  const AT = (f: F): Vec => ({ x: f.fight.ring!.x - 1, y: f.fight.ring!.y + 1 });
+
+  it('staggers: in a tell its mark that is not yet live is cleared, it comes to the place at its Run, lands there, stands open for the seconds given, and the land\'s rest follows; it is not asked in a strike, an opening or the stand', () => {
+    let armed = false;
+    let asked = 0;
+    const seams: SkylordSeams = {};
+    const f = make(seams);
+    seams.staggers = () => {
+      asked += 1;
+      if (!armed) return null;
+      armed = false;
+      return { openS: T.open, at: AT(f) };
+    };
+    untilPhase(f, 'strike', 'drop');
+    const inStrike = asked;
+    tick(f);
+    expect(asked).toBe(inStrike);
+    untilPhase(f, 'tell', 'swoop');
+    expect(standing(f)).toHaveLength(1);
+    armed = true;
+    tick(f);
+    expect(standing(f)).toHaveLength(0);
+    expect(own(f)).toMatchObject({ phase: 'beat', attack: '', air: 'air', hazard: -1 });
+    expect(own(f).inter).toMatchObject({ part: 'come', next: 'swoop', instead: true });
+    expect(f.body.targetable).toBe(true);
+    expect(f.fight.open).toBe(false);
+    // The way there, at Run.
+    const stride = (f.data.number('speed_run') * f.data.number('knight_ride_speed_L_s')) / f.data.stepHz;
+    const from = { ...f.body.pos };
+    tick(f);
+    expect(far(from, f.body.pos)).toBeCloseTo(Math.min(stride, far(from, AT(f))), 9);
+    until(f, () => own(f).inter?.part === 'stand', 'the stand');
+    expect(f.body.pos).toEqual(AT(f));
+    expect(own(f).air).toBe('ground');
+    expect(f.fight.open).toBe(true);
+    expect(f.fight.openUntil).toBe(f.state.clock.tick + f.ctx.ticks(T.open));
+    const inStand = asked;
+    ticks(f, f.ctx.ticks(T.open) - 1);
+    expect(asked).toBe(inStand);
+    expect(own(f).phase).toBe('beat');
+    tick(f);
+    expect(f.fight.open).toBe(false);
+    expect(own(f).phase).toBe('rest');
+    expect(own(f).step).toBe(1);
+  });
+
+  it('landed: the block\'s life is the answer\'s (none: no block lies), and its lines are laid as ground, a tell and then live for their time, beside the flight', () => {
+    const lines: Ground = { name: 'L', class: 'Hit', tellS: T.tell, lifeS: T.strike, once: true, marks: [{ kind: 'capsule', x0: 0, y0: 0, x1: 1, y1: 0, r: R }] };
+    const blocks: number[] = [];
+    const f = make({
+      landed: (_s, _c, _f, _b, block) => {
+        blocks.push(block.id);
+        return { lifeS: 0, lines };
+      },
+    });
+    untilPhase(f, 'flight');
+    expect(blocks).toEqual([0]);
+    expect(own(f).blocks).toEqual([]);
+    expect(own(f).fallen).toBe(1);
+    const laid = marksOf(f, 'L');
+    expect(laid).toHaveLength(1);
+    expect(laid[0]).toMatchObject({ phase: 'tell', class: 'Hit', once: true, ownerId: f.body.id, raw: rawOfClass(f, 'Hit') });
+    expect(laid[0]!.shape).toEqual(lines.marks[0]);
+    const tell = f.ctx.ticks(T.tell + extra(f));
+    ticks(f, tell - 1);
+    expect(laid[0]!.phase).toBe('tell');
+    tick(f);
+    expect(laid[0]!.phase).toBe('live');
+    ticks(f, f.ctx.ticks(T.strike));
+    expect(laid[0]!.phase).toBe('spent');
+    expect(own(f).ground).toEqual([]);
+
+    // With a life of its own the block lies that long; with no way out of the lines none is laid.
+    const g = make({ landed: () => ({ lifeS: T.open, lines }) });
+    g.answer = (marks) => !marks.some((m) => m.kind === 'capsule' && m.r === R);
+    untilPhase(g, 'flight');
+    expect(own(g).blocks).toHaveLength(1);
+    expect(own(g).blocks[0]!.until).toBe(g.state.clock.tick + g.ctx.ticks(T.open));
+    expect(marksOf(g, 'L')).toHaveLength(0);
+  });
+
+  it('struck: a hit on a body that stands in a fallen block is the block\'s; it breaks when the answer says so, and with seconds the Skylord drops where it hovers, open, and its loop goes on after', () => {
+    const heard: { block: number; dealt: number; body: number }[] = [];
+    let answer: { breaks: boolean; openS: number | null } | null = { breaks: false, openS: null };
+    const f = make({
+      struck: (_s, _c, _f, body, block, dealt) => {
+        heard.push({ block: block.id, dealt, body: body.id });
+        return answer;
+      },
+    });
+    untilPhase(f, 'flight');
+    const block = own(f).blocks[0]!;
+    const part: Enemy = { ...f.body, id: f.body.id + 1, pos: { x: block.x, y: block.y } };
+    f.role.hit!(f.state, f.ctx, f.fight, part, 7);
+    expect(heard).toEqual([{ block: block.id, dealt: 7, body: f.body.id }]);
+    expect(own(f).blocks).toHaveLength(1);
+    expect(own(f).phase).toBe('flight');
+    // A body of the fight that stands in no block is no block's.
+    f.role.hit!(f.state, f.ctx, f.fight, { ...part, pos: { x: block.x + block.r * 2, y: block.y } }, 7);
+    expect(heard).toHaveLength(1);
+    answer = { breaks: true, openS: T.open };
+    const step = own(f).step;
+    f.role.hit!(f.state, f.ctx, f.fight, part, 7);
+    expect(own(f).blocks).toEqual([]);
+    expect(own(f).phase).toBe('beat');
+    expect(own(f).inter).toMatchObject({ part: 'stand' });
+    expect(own(f).air).toBe('ground');
+    expect(f.fight.open).toBe(true);
+    expect(f.fight.openUntil).toBe(f.state.clock.tick + f.ctx.ticks(T.open));
+    ticks(f, f.ctx.ticks(T.open));
+    expect(f.fight.open).toBe(false);
+    expect(own(f).step).toBe(step + 1);
+    expect(own(f).attack).toBe('swoop');
+  });
+
+  it('before: asked when an attack\'s tell would start; with a place it lands there, open, and then that attack starts with its full tell, asked once; with a block\'s number the block is taken off the floor', () => {
+    const asked: string[] = [];
+    let mode: 'stand' | 'take' = 'stand';
+    const seams: SkylordSeams = {};
+    const f = make(seams);
+    seams.before = (_s, _c, _f, _b, attack) => {
+      asked.push(attack);
+      if (attack !== 'swoop') return null;
+      return mode === 'stand' ? { openS: T.open, at: AT(f) } : { take: own(f).blocks[0]!.id };
+    };
+    until(f, () => own(f).phase === 'beat', 'the stand before the Swoop');
+    expect(asked).toEqual(['drop', 'swoop']);
+    expect(own(f).inter).toMatchObject({ part: 'come', next: 'swoop', instead: false });
+    expect(standing(f)).toHaveLength(0);
+    until(f, () => own(f).inter?.part === 'stand', 'the landing');
+    expect(f.body.pos).toEqual(AT(f));
+    expect(own(f).air).toBe('ground');
+    expect(f.fight.open).toBe(true);
+    ticks(f, f.ctx.ticks(T.open));
+    expect(f.fight.open).toBe(false);
+    expect(own(f)).toMatchObject({ phase: 'tell', attack: 'swoop' });
+    expect(own(f).until - own(f).from).toBe(f.ctx.ticks(f.data.number('skylord.swoop.tell_s') + extra(f)));
+    expect(asked).toEqual(['drop', 'swoop']);
+
+    const g = make(seams);
+    mode = 'take';
+    untilPhase(g, 'flight');
+    expect(own(g).blocks).toHaveLength(1);
+    untilPhase(g, 'tell', 'swoop');
+    expect(own(g).blocks).toEqual([]);
+  });
+
+  it('laneOf: the lane of a dive is the answer\'s in place of the line through the rider, for the Swoop and for each dive of the Cross Swoop', () => {
+    const asked: string[] = [];
+    const lanes: Lane[] = [];
+    const seams: SkylordSeams = {};
+    const f = roleFixture((frame) => skylord(frame, [{ ...sign('Skylord', seams), land: fightOf('Skylord', true).land }]), 'Skylord', true);
+    f.answer = () => true;
+    const ring = f.fight.ring!;
+    const across: Lane = { x0: ring.x - ring.r, y0: ring.y, x1: ring.x + ring.r, y1: ring.y, length: ring.r * 2 };
+    const down: Lane = { x0: ring.x, y0: ring.y - ring.r, x1: ring.x, y1: ring.y + ring.r, length: ring.r * 2 };
+    seams.laneOf = (_s, _c, _f, _b, attack, dive) => {
+      asked.push(`${attack} ${dive}`);
+      const lane = dive === 2 ? down : across;
+      lanes.push(lane);
+      return lane;
+    };
+    // The rider stands off both lanes: neither runs through him.
+    rideTo(f, { x: ring.x + 1, y: ring.y + 1 });
+    untilPhase(f, 'tell', 'swoop');
+    expect(asked).toEqual(['swoop 1']);
+    expect(own(f).lane).toEqual(across);
+    expect(own(f).aim).toBeCloseTo(0, 12);
+    const mark = standing(f)[0]!.shape;
+    expect(mark).toMatchObject({ kind: 'capsule', x0: across.x0, y0: across.y0, x1: across.x1, y1: across.y1 });
+    untilPhase(f, 'tell', 'cross');
+    expect(asked.slice(-2)).toEqual(['cross 1', 'cross 2']);
+    expect(own(f).lane).toEqual(across);
+    expect(own(f).second).toEqual(down);
+  });
+});
+
+// ---------------------------------------------------------------------------------------------------
+// The Warlord's own seams
+
+describe('the Warlord\'s own seams', () => {
+  const C = CASES[1]!;
+  const own = (f: F) => warlordOwn(f.fight);
+  const make = (seams: WarlordSeams): F => fixture(C, seams);
+
+  it('staggers: in the Call to Arms\' tell its marks are cleared and no guard steps in; it stands open, its standard down while the answer says so, and the land\'s rest follows; it is not asked in the stand', () => {
+    let armed = false;
+    let asked = 0;
+    const f = make({
+      staggers: () => {
+        asked += 1;
+        if (!armed) return null;
+        armed = false;
+        return { openS: T.open, toppled: true };
+      },
+    });
+    untilPhase(f, 'tell', 'call');
+    expect(own(f).marks.length).toBeGreaterThan(0);
+    armed = true;
+    tick(f);
+    expect(own(f)).toMatchObject({ phase: 'beat', attack: '', marks: [], toppled: true, staggered: true, planted: true });
+    expect(own(f).inter).toMatchObject({ part: 'stand', next: 'call', instead: true });
+    expect(f.fight.open).toBe(true);
+    expect(f.fight.openUntil).toBe(f.state.clock.tick + f.ctx.ticks(T.open));
+    const inStand = asked;
+    ticks(f, f.ctx.ticks(T.open) - 1);
+    expect(asked).toBe(inStand);
+    tick(f);
+    expect(f.fight.open).toBe(false);
+    expect(own(f)).toMatchObject({ phase: 'rest', toppled: false, staggered: false, step: 0 });
+    expect(f.calls.helpers).toHaveLength(0);
+    expect(own(f).guards).toEqual([]);
+  });
+
+  it('staggers with a place: it runs there before it stands open', () => {
+    let armed = false;
+    const seams: WarlordSeams = {};
+    const f = make(seams);
+    const to = { x: f.fight.ring!.x, y: f.fight.ring!.y };
+    seams.staggers = () => {
+      if (!armed) return null;
+      armed = false;
+      return { openS: T.open, at: to };
+    };
+    untilPhase(f, 'rest');
+    armed = true;
+    tick(f);
+    expect(own(f).inter).toMatchObject({ part: 'come', next: 'rest', instead: true });
+    expect(own(f).toppled).toBe(false);
+    const from = { ...f.body.pos };
+    tick(f);
+    const stride = (f.data.number('speed_run') * f.data.number('knight_ride_speed_L_s')) / f.data.stepHz;
+    expect(far(from, f.body.pos)).toBeCloseTo(Math.min(stride, far(from, to)), 9);
+    expect(f.fight.open).toBe(false);
+    until(f, () => own(f).inter?.part === 'stand', 'the stand');
+    expect(f.body.pos).toEqual(to);
+    expect(f.fight.open).toBe(true);
+  });
+
+  it('called: on the tick the guards step out the signature\'s ground is laid at the entry marks, a tell and then live for its time, beside the loop', () => {
+    const given: Vec[][] = [];
+    const f = make({
+      called: (_s, _c, _f, _b, marks) => {
+        given.push(marks.map((m) => ({ ...m })));
+        return { name: 'G', class: 'Graze', tellS: T.tell, lifeS: T.open, once: false, marks: marks.map((m) => ({ kind: 'circle', x: m.x, y: m.y, r: R })) };
+      },
+    });
+    untilPhase(f, 'recovery', 'call');
+    expect(given).toEqual([own(f).marks]);
+    const laid = marksOf(f, 'G');
+    expect(laid).toHaveLength(own(f).marks.length);
+    expect(laid.map((h) => h.shape)).toEqual(own(f).marks.map((m) => ({ kind: 'circle', x: m.x, y: m.y, r: R })));
+    expect(laid.every((h) => h.phase === 'tell' && h.class === 'Graze' && !h.once && h.raw === rawOfClass(f, 'Graze'))).toBe(true);
+    const tell = f.ctx.ticks(T.tell + extra(f));
+    ticks(f, tell);
+    expect(laid.every((h) => h.phase === 'live')).toBe(true);
+    ticks(f, f.ctx.ticks(T.open) - 1);
+    expect(laid.every((h) => h.phase === 'live')).toBe(true);
+    tick(f);
+    expect(laid.every((h) => h.phase === 'spent')).toBe(true);
+    expect(own(f).ground).toEqual([]);
+  });
+});
+
+// ---------------------------------------------------------------------------------------------------
+// The Runner's own seams
+
+describe('the Runner\'s own seams', () => {
+  const C = CASES[2]!;
+  const own = (f: F) => runnerOwn(f.fight);
+  const make = (seams: RunnerSeams): F => fixture(C, seams);
+  const caltropTell = (f: F) => f.ctx.ticks(kitCardNumber('R1', 'Tell', 'time_s') + extra(f));
+
+  it('spill: the Caltrop Spill\'s rings are neutral: no hazard and no way-out check; from the tell\'s end they stand in the bag for the seconds given', () => {
+    const given: { rings: { x: number; y: number; r: number }[]; tellS: number }[] = [];
+    const f = make({
+      spill: (_s, _c, _f, _b, rings, tellS) => {
+        given.push({ rings: rings.map((r) => ({ ...r })), tellS });
+        return { neutral: true, solidS: T.open };
+      },
+    });
+    run(C, f, () => own(f).attack === 'caltrop', 'the Caltrop Spill');
+    expect(given).toHaveLength(1);
+    expect(given[0]!.tellS).toBe(kitCardNumber('R1', 'Tell', 'time_s') + extra(f));
+    expect(given[0]!.rings.length).toBeGreaterThan(0);
+    expect(given[0]!.rings.every((r) => r.r === kitCardNumber('R1', 'Tell', 'radius_L'))).toBe(true);
+    expect(standing(f)).toHaveLength(0);
+    expect(f.calls.wayOut).toHaveLength(0);
+    const from = f.state.clock.tick + caltropTell(f);
+    expect(own(f).solids).toEqual(given[0]!.rings.map((r) => ({ ...r, from, until: from + f.ctx.ticks(T.open) })));
+    until(f, () => f.state.clock.tick === from + f.ctx.ticks(T.open) - 1, 'the solids\' last tick');
+    expect(own(f).solids).toHaveLength(given[0]!.rings.length);
+    expect(own(f).patches).toEqual([]);
+    tick(f);
+    expect(own(f).solids).toEqual([]);
+  });
+
+  it('patchLifeS and cooled: the patches lie for the land\'s seconds, and where each lay its time the signature\'s coins are spilt at its middle, counted in the fight\'s gold', () => {
+    const cooledAt: Vec[] = [];
+    const f = make({
+      patchLifeS: () => T.open,
+      cooled: (_s, _c, _f, _b, at) => {
+        cooledAt.push({ ...at });
+        return { coins: 1 };
+      },
+    });
+    run(C, f, () => own(f).attack === 'caltrop', 'the Caltrop Spill');
+    const rings = standing(f);
+    expect(rings.length).toBeGreaterThan(0);
+    const liveAt = f.state.clock.tick + caltropTell(f);
+    expect(rings.every((h) => h.liveAt === liveAt && h.endAt === liveAt + f.ctx.ticks(T.open))).toBe(true);
+    const middles = rings.map((h) => (h.shape.kind === 'circle' ? { x: h.shape.x, y: h.shape.y } : { x: 0, y: 0 }));
+    until(f, () => f.state.clock.tick === liveAt + f.ctx.ticks(T.open) - 1, 'the patches\' last tick');
+    expect(cooledAt).toEqual([]);
+    const placed = f.calls.placed.length;
+    const spilt = own(f).spilt;
+    tick(f);
+    expect(cooledAt).toEqual(middles);
+    expect(f.calls.placed.slice(placed)).toEqual(middles.map((pos) => ({ kind: 'coin', pos, gold: f.data.number('coin'), line: 'coin' })));
+    expect(own(f).spilt).toBe(spilt + middles.length * f.data.number('coin'));
+    expect(own(f).patches).toEqual([]);
+  });
+
+  it('holds: asked when a rest ends; while it says so the Runner stays in its rest, fleeing, a tick at a time', () => {
+    let hold = 3;
+    let asked = 0;
+    const f = make({
+      holds: () => {
+        asked += 1;
+        hold -= 1;
+        return hold >= 0;
+      },
+    });
+    const drive = run(C, f, () => own(f).phase === 'rest', 'a rest');
+    const step = own(f).step;
+    const ends = own(f).until;
+    run(C, f, () => f.state.clock.tick === ends - 1, 'the rest\'s last tick', drive);
+    expect(asked).toBe(0);
+    for (let k = 1; k <= 3; k++) {
+      const from = { ...f.body.pos };
+      tick(f);
+      expect(asked).toBe(k);
+      expect(own(f)).toMatchObject({ phase: 'rest', step });
+      expect(far(from, f.body.pos)).toBeGreaterThan(0);
+    }
+    tick(f);
+    expect(asked).toBe(4);
+    expect(own(f).step).toBe(step + 1);
+    expect(own(f).phase).not.toBe('rest');
+  });
+
+  it('pace and tips: its stride is the signature\'s pace in place of its Run; while it tips it rides on, open, and the opening closes when it tips no more', () => {
+    let pace: number | null = null;
+    let tips = false;
+    const f = make({ pace: () => pace, tips: () => tips });
+    // In its rest it flees: no card begins for these ticks.
+    run(C, f, () => own(f).phase === 'rest', 'a rest');
+    const ring = f.fight.ring!;
+    f.body.pos = { x: ring.x, y: ring.y };
+    const run0 = (f.data.number('speed_run') * f.data.number('knight_ride_speed_L_s')) / f.data.stepHz;
+    let from = { ...f.body.pos };
+    tick(f);
+    expect(far(from, f.body.pos)).toBeGreaterThanOrEqual(run0 - NEAR);
+    expect(f.fight.open).toBe(false);
+    pace = (run0 * f.data.stepHz) / 4;
+    tips = true;
+    from = { ...f.body.pos };
+    tick(f);
+    expect(far(from, f.body.pos)).toBeCloseTo(run0 / 4, 9);
+    expect(f.fight.open).toBe(true);
+    expect(own(f).tipped).toBe(true);
+    expect(own(f).phase).toBe('rest');
+    tick(f);
+    expect(f.fight.open).toBe(true);
+    tips = false;
+    tick(f);
+    expect(f.fight.open).toBe(false);
+    expect(own(f).tipped).toBe(false);
+    expect(events(f, 'bossOpen').map((e) => (e as { open: boolean }).open)).toEqual([true, false]);
+  });
+
+  it('a beat\'s end spills its coins through the capped spill, and the pace it sets holds to the fight\'s end', () => {
+    const seams: RunnerSeams = {
+      beat: (_s, _c, _f, body, joint) => (joint.next === 'caltrop' && joint.last !== 'B' ? beatOf(body) : null),
+      beatTick: () => ({ openS: T.short, coins: 2, skip: 0, slowTo: 1 }),
+    };
+    const f = make(seams);
+    const placed = f.calls.placed.length;
+    run(C, f, () => own(f).inter?.part === 'stand', 'the beat\'s end');
+    expect(f.calls.placed.slice(placed).map((p) => (p as { line: string }).line)).toEqual(['coin', 'coin']);
+    expect(own(f).spilt).toBe(2 * f.data.number('coin'));
+    expect(own(f).pace).toBe(1);
+    seams.beat = undefined;
+    seams.beatTick = undefined;
+    rideTo(f, { x: f.fight.ring!.x - f.fight.ring!.r / 2, y: f.fight.ring!.y });
+    until(f, () => own(f).phase === 'rest' || own(f).phase === 'run', 'its flight');
+    f.body.pos = { x: f.fight.ring!.x, y: f.fight.ring!.y };
+    const from = { ...f.body.pos };
+    tick(f);
+    expect(far(from, f.body.pos)).toBeCloseTo(1 / f.data.stepHz, 9);
+  });
+});
