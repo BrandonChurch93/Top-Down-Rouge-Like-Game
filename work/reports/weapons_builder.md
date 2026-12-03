@@ -2,7 +2,26 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
-## WEAPONS 6 (Dec 3, 2026, 7:32 AM MT): main 7fcf9876 (T29) merged; the two events are sent, and a hit that spends a Shock says so
+## WEAPONS 7 (Dec 3, 2026, 9:16 AM MT): main d2f4fe5b (T30) merged; a part of the enemies is no hard body (contract 3A3)
+
+The rev is the commit that adds this section, on main d2f4fe5b (T30; it holds WEAPONS 6 eab1bca8 and CONTRACT 3A3 to 3A5), merged in c92061c6, never rebased. The whole `npm test` and the build are run on this commit itself after it is made; their numbers are in the mail WEAPONS 7 (a report cannot hold the measure of its own commit).
+
+A fault of mine against the contract as it stands on this main, found by reading 3A3 after the merge (STATED from src/sim/contract/types.ts l.454 to l.465, EnemyForm 'part'): "a part may be the enemies' as well, owner 'enemies'"; "A reader that sorts by form reads `owner` beside it"; its pick, "an enemies' part is aimed at and hit like the elite that holds it". Until this rev src/sim/weapons/frame.ts `hardBody` read the form alone, so the Chime Caller's planted Chime-Staff was a boss's body to the weapons: it counted `boss_crowd_count` centres in the densest-group aim, took the hard body's slow in place of a Freeze or a Root, and took no push.
+
+What it holds (files: src/sim/weapons/frame.ts, tests/sim/weapons/contract3.test.ts):
+- frame.ts, `hardBody`: a part is a hard body only when its owner is 'boss'. An enemies' part is big, as an elite is (`isBig` unchanged), so it takes a control at the elite's share, a push by `enemies.pushShare` and one place in a crowd. `stepped` already read the owner. No number is new.
+- contract3.test.ts, one new test, no number typed: over the first rows of the Iron Snares, the Frost Horn and the Thunder Bell, a field of parts of the enemies takes the same hits (tick, body, amount, kind, smite), the same statuses told and shown, the same slow and the same pushes as the same field of elites; under the Snares it is told a root, and a boss's part is not. MEASURED: with `hardBody` as it was, this test fails (1 failed, 234 passed in the file); with the mend 235 pass.
+- contract3.test.ts, the test "a giant, a boss and a part take a hard body's slow for a root": its part is now made a boss's (`owner = 'boss'`) before the ride, as its giant and its boss are by the fixture's stub; the stub leaves a part the enemies', which was a boss's part by the contract's words before 3A3. Its assertions are unchanged, word for word.
+
+PICKS: 95 marks in 28 files, none new (the pick read here is the contract's own, 3A3).
+
+NOT DONE: as WEAPONS 6 below.
+
+## G's ask on the Victory panel's row of a mutation line (Dec 3, 2026, 7:50 AM MT): no tick added
+
+The lead's mail of 7:50 AM MT: the row "Holy" (`mutation_holy`, my pick in src/sim/weapons/mutation.ts l.32) shows a total and no DPS, because the state holds no tick the line began; G's pick is to leave it so. STATED, read and not run: the plan asks no DPS of a mutation line. game-plan/SCREENS-run.md l.820 and l.1357 list "each weapon carried" with total and DPS, and every checked sample of game-plan/BALANCE.md l.707 to l.724 lists weapons only; game-plan/GAME-PLAN-text.md l.303 words `run.result.damage_dps` as an "Optional value in the existing results row when known", and l.77 as shown "when its ledger supplies the value"; SCREENS-run.md l.821 allows it "only for a ledger-backed inline DPS value". So G's pick stands with the plan, no tick is added, and no mail goes out (the lead: "else nothing"). To undo, if the manager wants one: one tick in `build.own` of the line, written the tick its stage first stands above 0.
+
+## WEAPONS 6 (Dec 3, 2026, 7:31 AM MT): main 7fcf9876 (T29) merged; the two events are sent, and a hit that spends a Shock says so
 
 The rev is the commit that adds this section, on main 7fcf9876 (T29; it holds WEAPONS 4 and CONTRACT 3A2 at 865bf051), merged in e1273b73, never rebased. The whole `npm test` and the build are run on this commit itself after it is made; their numbers are in the mail WEAPONS 6 (a report cannot hold the measure of its own commit).
 
