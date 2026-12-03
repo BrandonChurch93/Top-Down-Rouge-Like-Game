@@ -121,6 +121,12 @@ describe('M6, the highest count beside the cap, a row and a kind', () => {
     expect(g.readM6({ scene: { ok: false, text: 'x' }, caps, seen: all() }).state).toBe('FAIL');
     expect(g.readM6({ scene, caps: g.capsOfData({}), seen: [] }).state).toBe('FAIL');
   });
+  it('reads a count the record gives as null as not measured, never as none alive', () => {
+    const none = g.readM6({ scene, caps, seen: all().map((s, i) => (i === 0 ? { ...s, highest: null } : s)) });
+    expect(none.state).toBe('FAIL');
+    expect(none.text).toContain('not measured: computer ordinary');
+    expect(none.text).not.toContain('gives no whole count');
+  });
 });
 
 describe('M10, the cues fired across the probe', () => {
@@ -213,8 +219,16 @@ describe('the blockout proof', () => {
   });
 
   describe('the probe', () => {
+    it('is ridden by the riders\' own command, by the script only where the script is that file, else by the option, else not at all', () => {
+      const own = gate.PHASE2.probe.own;
+      expect(gate.probeCommand({ scripts: {}, own: false, option: false })).toBeNull();
+      expect(gate.probeCommand({ scripts: {}, own: true, option: false })?.argv).toEqual(['node', own]);
+      expect(gate.probeCommand({ scripts: { probe: `node ${own}` }, own: true, option: true })?.argv).toEqual(['npm', 'run', 'probe']);
+      expect(gate.probeCommand({ scripts: { probe: 'node tools/probe.mjs' }, own: true, option: false })?.argv).toEqual(['node', own]);
+      expect(gate.probeCommand({ scripts: { bots: 'node bots/run.mjs' }, own: false, option: true })?.argv).toEqual(['npm', 'run', 'bots', '--', gate.PHASE2.probe.option]);
+    });
     const levels = data.levels.map((level) => ({ level, end: 'death', error: null }));
-    const base = { built: true, command: { shown: 'node bots/run.mjs --probe', code: 0 }, path: 'probe.json', record: { commit: 'h1', levels }, levels: data.levels, head: 'h1' };
+    const base = { built: true, command: { shown: 'node bots/probe.mjs', code: 0 }, path: 'probe.json', record: { commit: 'h1', levels }, levels: data.levels, head: 'h1' };
     it('is not built without the riders\' option, passes when every level reached an end with no throw', () => {
       expect(g.readProbe({ ...base, built: false }).state).toBe('NOT BUILT');
       const r = g.readProbe(base);

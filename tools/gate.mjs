@@ -57,7 +57,8 @@ export const playCommand = (phase) => `node tools/playproof.mjs --gate ${phase}`
 export const PHASE2 = {
   testReport: 'out/work/gate/phase-2-tests.json',
   parts: { script: 'parts', words: ['node', 'pipeline/parts.mjs'], tool: 'pipeline/parts.mjs', record: 'out/work/parts/check.json' },
-  probe: { option: '--probe', tool: 'bots/run.mjs', record: `${BOTS_OUT}/probe.json` },
+  // The riders' probe: its own command bots/probe.mjs (the riders' mail of Dec 3, 2026, 1:11 AM MT), or the option --probe of bots/run.mjs once that hands over to it.
+  probe: { script: 'probe', own: 'bots/probe.mjs', option: '--probe', tool: 'bots/run.mjs', record: `${BOTS_OUT}/probe.json` },
   walk: { tool: 'tools/walk.mjs', command: 'node tools/walk.mjs', record: 'out/work/walk/walk.json', screens: 'src/ui/layouts' },
   lands: { option: '--lands', tool: 'tools/playproof.mjs', command: 'node tools/playproof.mjs --lands', record: `${PLAYPROOF_OUT}/lands.json` },
   packs: { script: 'packs', words: ['node', 'tools/packs.mjs'], tool: 'tools/packs.mjs', record: 'out/work/packs/packs.json' },
@@ -100,6 +101,23 @@ export function commandFor(scripts, name, ruled, extra = []) {
   return { argv, shown: `${argv.join(' ')} (package.json has no script "${name}" yet: these are the words the lead ruled for it)`, script: false };
 }
 
+/**
+ * The words that ride the probe, or null while the riders have built none. Their own command first
+ * (bots/probe.mjs, by the script `probe` only where that script is this file: the kit gives the same word to
+ * the measurement page, kit/05-ARCHITECTURE.md l.118), else the option --probe of the riders' command.
+ * @param {{ scripts: Record<string, string> | null, own: boolean, option: boolean }} m
+ */
+export function probeCommand(m) {
+  const P = PHASE2.probe;
+  if (m.own) {
+    const script = m.scripts?.[P.script];
+    if (typeof script === 'string' && script.includes(P.own)) return { argv: ['npm', 'run', P.script], shown: `npm run ${P.script}`, script: true };
+    return { argv: ['node', P.own], shown: `node ${P.own}`, script: false };
+  }
+  if (m.option) return commandFor(m.scripts, 'bots', RULED.bots, [P.option]);
+  return null;
+}
+
 const short = (hash) => (typeof hash === 'string' && hash.length > 12 ? hash.slice(0, 12) : String(hash));
 const list = (items, most = 6) => (items.length > most ? `${items.slice(0, most).join(', ')} and ${items.length - most} more` : items.join(', '));
 
@@ -129,6 +147,7 @@ export function readM4(m) {
     if (!r) faults.push(`${file} is not in the record of the replay command`);
     else if (r.pass !== true) faults.push(`${file} did not pass the replay command${r.refused ? ` (refused: ${r.refused})` : ''}`);
     if (!t) faults.push(`${file} is not in the record of the two plays`);
+    else if (t.refused && typeof t.hashFirst !== 'string') faults.push(`${file} was refused and not played twice (${t.refused})`);
     else if (t.equal !== true || typeof t.hashFirst !== 'string' || t.hashFirst !== t.hashSecond) faults.push(`${file}: the two plays differ (${short(t.hashFirst)} against ${short(t.hashSecond)})${t.refused ? ` (refused: ${t.refused})` : ''}`);
     else {
       if (r && r.pass === true && r.hash !== t.hashFirst) faults.push(`${file}: the replay command ends in ${short(r.hash)} where the two plays end in ${short(t.hashFirst)}`);
@@ -638,11 +657,11 @@ if (riding) {
   // ---- The probe (phase 2) is ridden here, before the lines that read its record (M6, M10); its own line stands with the blockout proof.
   if (two) {
     const P = PHASE2.probe;
-    const built = existsSync(at(P.tool)) && readFileSync(at(P.tool), 'utf8').includes(P.option);
+    const c = probeCommand({ scripts, own: existsSync(at(P.own)), option: existsSync(at(P.tool)) && readFileSync(at(P.tool), 'utf8').includes(P.option) });
+    const built = c !== null;
     let command = null;
-    if (built) {
+    if (c) {
       rmSync(at(P.record), { force: true });
-      const c = commandFor(scripts, 'bots', RULED.bots, [P.option]);
       const r = runWords(c.shown, c.argv);
       command = { shown: c.shown, code: r.code };
     }
@@ -689,7 +708,7 @@ if (two) {
     const sound = readRecord(P.cues);
     const cueList = Array.isArray(sound?.cueOrder) ? sound.cueOrder : sound?.cues && typeof sound.cues === 'object' ? Object.keys(sound.cues) : [];
     const rec = p2.probe?.record && !p2.probe.record.fault ? p2.probe.record : null;
-    const read = readM10({ list: cueList, fired: rec?.cues ?? null, from: P.probe.record, rides: Array.isArray(rec?.levels) ? rec.levels.length : null });
+    const read = readM10({ list: cueList, fired: rec?.cues ?? null, from: P.probe.record, rides: Array.isArray(rec?.rides) ? rec.rides.length : Array.isArray(rec?.levels) ? rec.levels.length : null });
     log.push(`===== M10, ${mt()}: the cues of ${P.cues} not reached (${read.notReached.length}):`, read.notReached.join(' '), `fired and not named by the list (${read.notNamed.length}):`, read.notNamed.join(' '));
     say('M10', read.state, read.text);
   }

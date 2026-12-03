@@ -204,7 +204,7 @@ export function capsSeen(record, from) {
  * counts are read from the field `caps` of the riders' records of this run (the run of M5 and the probe);
  * the cap a record names must be the data's setting of that name; a row and kind no record measured reads
  * NOT BUILT while no record carries the field at all, and FAIL once one does.
- * @param {{ scene: { ok: boolean, text: string }, caps: Record<string, Record<string, number | null>>, seen: { row: string, kind: string, highest: number, cap: number, level: string | null, from: string }[] }} m
+ * @param {{ scene: { ok: boolean, text: string }, caps: Record<string, Record<string, number | null>>, seen: { row: string, kind: string, highest: number | null, cap: number, level: string | null, from: string }[] }} m
  */
 export function readM6(m) {
   const faults = [];
@@ -216,7 +216,8 @@ export function readM6(m) {
       const cap = m.caps[row][kind];
       const name = capSetting(row, kind);
       if (cap === null) { faults.push(`the data holds no number for ${name}`); continue; }
-      const of = m.seen.filter((s) => s.row === row && s.kind === kind);
+      // A record that names the row and kind with `highest: null` saw no step of that kind: not measured, not 0.
+      const of = m.seen.filter((s) => s.row === row && s.kind === kind && s.highest !== null && s.highest !== undefined);
       if (of.length === 0) { unmeasured.push(`${row} ${kind}`); continue; }
       const bad = of.filter((s) => !isCount(s.highest));
       if (bad.length) { faults.push(`${row} ${kind}: ${bad[0].from} gives no whole count`); continue; }
@@ -459,14 +460,14 @@ export function levelsOfData(levels) {
 /**
  * The blockout proof, (a): each level of the data ridden once by the headless rules to an end with no throw.
  * PICKS (kit/08-BUILD-ORDER.md l.120, "the blockout plays"; the lead's ruling of Dec 3, 2026, 12:27 AM MT,
- * (2)(a), his pick until the manager answers): the probe is the riders' command `node bots/run.mjs --probe`,
+ * (2)(a), his pick until the manager answers): the probe is the riders' command `node bots/probe.mjs` (their mail of Dec 3, 2026, 1:11 AM MT),
  * which writes out/work/bots/probe.json with `levels`, one { level, end, error } a level; no such option in
  * the riders' command reads NOT BUILT; a level of the data that the record lacks, that has no end or that
  * names an error reads FAIL, and so does a record of another commit or a command that exits other than 0.
  * @param {{ built: boolean, command: { shown: string, code: number | null } | null, path: string, record: any, levels: string[], head: string }} m
  */
 export function readProbe(m) {
-  if (!m.built) return { state: 'NOT BUILT', text: `not built: the riders' command has no probe over every level yet (node bots/run.mjs --probe, which writes ${m.path}). Owner: the riders (H2)` };
+  if (!m.built) return { state: 'NOT BUILT', text: `not built: the riders have no probe over every level yet (node bots/probe.mjs, which writes ${m.path}). Owner: the riders (H2)` };
   const faults = [];
   if (m.command && m.command.code !== 0) faults.push(`${m.command.shown} exit code ${m.command.code ?? 'none'}`);
   if (m.record === null || m.record === undefined) return { state: 'FAIL', text: `${m.command ? `${m.command.shown} exit code ${m.command.code ?? 'none'}; ` : ''}there is no record ${m.path}: no level was ridden` };
