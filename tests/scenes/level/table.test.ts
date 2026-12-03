@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { catalogue } from '../../../src/data/index';
+import { catalogue, proseNumber } from '../../../src/data/index';
 import { PHASE_1_BODIES, demoScene } from '../../../src/scenes/level/dev/demo-state';
 import { CHEST_SOURCES, DAMAGE_CLASSES, ENEMY_FORMS, FLAG, FORMS_WITH_HEALTH, HAZARD_SHAPES, ITEM_KINDS, MOUNT_HALF_LENGTH_L, PICKUP_LOOKS, PROP_LOOKS, RING_LOOKS, blankItem, bodyLook, gemLook, gemTiers, hazardLook } from '../../../src/scenes/level/kinds';
 import type { DrawItem, ItemKind } from '../../../src/scenes/level/kinds';
@@ -139,7 +139,6 @@ describe('the draw table of a level\'s scene', () => {
       item('hazard', { look: hazardLook('circle', 'Hit'), form: 'live', t: 1 }),
       item('hazard', { look: hazardLook('ring', 'Heavy'), form: 'tell', t: 0.5, size2: 0.5 }),
       item('hazard', { look: hazardLook('sector', 'Graze'), form: 'tell', t: 0.5, size2: 0.25, arc: 0.5, angle: 1 }),
-      item('arena', { flags: FLAG.set }),
       item('gem', { look: gemLook(0) }),
       item('chest', { form: CHEST_SOURCES[0] }),
       item('prop', { look: PROP_LOOKS[0] }),
@@ -149,6 +148,13 @@ describe('the draw table of a level\'s scene', () => {
       const one = reach(partsOf(it), 0, 0);
       const two = reach(partsOf({ ...it, size: it.size * 2, size2: it.size2 * 2 }), 0, 0);
       expect(two, `${it.kind} ${it.look}`).toBeCloseTo(one * 2, 9);
+    }
+    // A boss's ring: its wall is at the ring's own radius and its band reaches the plan's width outside it,
+    // whatever the ring's size (game-plan/BALANCE-feel.md l.132).
+    for (const size of [1, 2]) {
+      const ring = partsOf(item('arena', { flags: FLAG.set, form: 'fight', t: 1, size }));
+      expect(reach(ring, 0, 0)).toBeCloseTo(size + proseNumber('boss_arena_band_L'), 9);
+      expect(ring.some((p) => p.shape === 'arena' && p.sx === size)).toBe(true);
     }
     // A circle's strike is a disc of the hazard's own radius, at its own place.
     const strike = partsOf(item('hazard', { look: hazardLook('circle', 'Hit'), form: 'live', t: 1, x: 3, y: -2, size: 1.5 }));

@@ -1,6 +1,6 @@
 // The kinds of things the scene draws, and the looks inside a kind. No PixiJS here: the model and the
 // tests read this file. A kind or a look the tables lack throws by name: nothing is ever drawn as nothing.
-import { catalogue, settingNumber, settingNumbers, settingWord } from '../../data/index';
+import { catalogue, proseNumber, settingNumber, settingNumbers, settingWord } from '../../data/index';
 import { CAP_ROW_NAMES } from '../../sim/contract/index';
 import type { DamageClass, EnemyForm } from '../../sim/contract/index';
 
@@ -303,4 +303,27 @@ export function lineFloorPt(): number {
  */
 export function numberFloorPt(): number {
   return settingNumber('status_icon_min_pt');
+}
+
+// ---------------------------------------------------------------------------------------------------
+// A boss's ring
+
+/** The width of the ring's band, outside its wall, in L (game-plan/BALANCE-feel.md l.132). */
+export function arenaBandL(): number {
+  return proseNumber('boss_arena_band_L');
+}
+
+/** The strength of the band in the boss's warning, as a share of its whole (game-plan/ENEMIES-bosses.md l.78). */
+export function arenaWarningShare(): number {
+  return proseNumber('boss_arena_warning_band_strength_share');
+}
+
+/** The seconds the wall takes to rise at the end of the warning (game-plan/ENEMIES-bosses.md l.83). */
+export function arenaWallRisesS(): number {
+  return proseNumber('boss_arena_wall_rises_s');
+}
+
+/** The seconds the band takes to fade when the boss dies (game-plan/ENEMIES-bosses.md l.86). */
+export function arenaBandFadesS(): number {
+  return proseNumber('boss_arena_band_fades_s');
 }
