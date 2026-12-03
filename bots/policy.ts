@@ -11,12 +11,12 @@
 // the rules) against the model's share (dodge_contact, dodge_tell, dodge_boss, dodge_lord) decides whether the
 // rider reacts in time. An attack he did not react to is not in his steering while it lasts.
 import { Stream } from '../src/core/rng';
-import { STEER_GRID } from '../src/sim/contract/index';
+import { STEER_GRID, solidsOf } from '../src/sim/contract/index';
 import type { ChestOverlay, Enemy, HandCard, HandOverlay, Hazard, InputBody, Shape, SimData, State, Vec } from '../src/sim/contract/index';
 import type { SettingName } from '../src/data/index';
 import type { CardScore } from './plan';
 import { atan2, cos, hypot, sin } from '../src/core/math';
-import { slideTo, solidsSeen, solidsWithin, wayRound } from './solids';
+import { slideTo, solidsWithin, wayRound } from './solids';
 
 /** The name of the rider's own stream. It is no stream of the rules (RULE_STREAMS) and no draw of the plan. */
 export const SKILL_STREAM = 'bots.skill';
@@ -508,7 +508,7 @@ export function steerOf(state: State, mind: Mind): Vec {
   // The solids of the field (bots/solids.ts): a goal behind one is ridden for by a place beside it, and a
   // heading into one takes him where the slide along it leaves him. With no solid in the state's list both
   // are what they were: the goal itself and the straight place.
-  const solids = OWN.roundSolids > 0 ? solidsSeen(state) : [];
+  const solids = OWN.roundSolids > 0 ? solidsOf(state) : [];
   const about = solids.length > 0 ? solidsWithin(solids, p.x, p.y, reach + senses.bodyR) : [];
   const wanted = goalOf(state, mind, strike);
   let goal = wanted;

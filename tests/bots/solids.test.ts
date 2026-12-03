@@ -1,15 +1,15 @@
 // The riders among the solids of the Open Field (bots/solids.ts, and steerOf of bots/policy.ts).
 // The solids laid here are the test's own scene: their sizes are the plan's (prop_small_radius_L,
 // prop_medium_radius_L, read from the data) or multiples of them, and every expected number is worked from
-// those. The ride below moves the knight by a stand-in of the rules' slide (a straight step at his mount's
-// speed, then straight out of the solid), since the rules' own slide is not on this main yet.
+// those. The shapes, the list and the geometry are CONTRACT 2's (solidsOf, solidGap, pushOut, firstHit). The
+// ride below moves the knight by the contract's moveRound (a straight step at his mount's speed, slid past
+// every solid it would enter): the step the contract gives every ground body among the solids.
 import { describe, expect, it } from 'vitest';
-import { STEER_GRID, makeFixture } from '../../src/sim/contract/index';
-import type { State, Vec } from '../../src/sim/contract/index';
+import { STEER_GRID, makeFixture, moveRound, pushOut, solidGap, solidsOf } from '../../src/sim/contract/index';
+import type { Solid, SolidShape, State, Vec } from '../../src/sim/contract/index';
 import { OWN, makeMind, steerOf } from '../../bots/policy';
 import type { Mind } from '../../bots/policy';
-import { crosses, gapOf, putOut, slideTo, solidsSeen, solidsWithin, wayRound } from '../../bots/solids';
-import type { SolidLike, SolidShapeLike } from '../../bots/solids';
+import { crosses, slideTo, solidsWithin, wayRound } from '../../bots/solids';
 import { readCardScore, readRecipes } from '../../bots/plan';
 import { weaponIdsByName } from '../../bots/command';
 import { buildText, data, modelText, systemsText } from './files';
@@ -25,12 +25,14 @@ const medium = data.number('prop_medium_radius_L');
 const clear = body * OWN.solidClear;
 const far = (ax: number, ay: number, bx: number, by: number): number => Math.sqrt((ax - bx) * (ax - bx) + (ay - by) * (ay - by));
 
-const circle = (x: number, y: number, r: number): SolidShapeLike => ({ kind: 'circle', x, y, r });
+const circle = (x: number, y: number, r: number): SolidShape => ({ kind: 'circle', x, y, r });
 /** A long solid lying along x: its spine's half length is twice its radius. */
-const long = (x: number, y: number, r: number): SolidShapeLike => ({ kind: 'capsule', x, y, hx: 2 * r, hy: 0, r });
-const lay = (state: State, ...shapes: SolidShapeLike[]): SolidLike[] => {
-  const list = shapes.map((shape, i) => ({ id: i + 1, shape }));
-  (state.field as { solids?: SolidLike[] }).solids = list;
+const long = (x: number, y: number, r: number): SolidShape => ({ kind: 'capsule', x, y, hx: 2 * r, hy: 0, r });
+/** A solid of the list: its class by its shape (a capsule is the long one; a round one is small or medium by its radius). */
+const solid = (id: number, shape: SolidShape): Solid => ({ id, class: shape.kind === 'capsule' ? 'long' : shape.r === small ? 'small' : 'medium', shape });
+const lay = (state: State, ...shapes: SolidShape[]): Solid[] => {
+  const list = shapes.map((shape, i) => solid(i + 1, shape));
+  state.field.solids = list;
   return list;
 };
 const chestAt = (state: State, pos: Vec): void => {
@@ -39,47 +41,47 @@ const chestAt = (state: State, pos: Vec): void => {
 
 describe('the shapes', () => {
   it('measures the gap to a round solid and to a long one', () => {
-    expect(gapOf(circle(0, 0, medium), 3 * medium, 0)).toBeCloseTo(2 * medium, 12);
-    expect(gapOf(circle(0, 0, medium), 3 * medium, 0, body)).toBeCloseTo(2 * medium - body, 12);
-    expect(gapOf(circle(0, 0, medium), 0, 0)).toBeCloseTo(-medium, 12);
+    expect(solidGap(circle(0, 0, medium), 3 * medium, 0)).toBeCloseTo(2 * medium, 12);
+    expect(solidGap(circle(0, 0, medium), 3 * medium, 0, body)).toBeCloseTo(2 * medium - body, 12);
+    expect(solidGap(circle(0, 0, medium), 0, 0)).toBeCloseTo(-medium, 12);
     const wall = long(0, 0, small);
     // Beside its middle the spine is the nearest; past its end, the end's round cap.
-    expect(gapOf(wall, 0, 3 * small)).toBeCloseTo(2 * small, 12);
-    expect(gapOf(wall, small, 3 * small)).toBeCloseTo(2 * small, 12);
-    expect(gapOf(wall, 5 * small, 0)).toBeCloseTo(2 * small, 12);
+    expect(solidGap(wall, 0, 3 * small)).toBeCloseTo(2 * small, 12);
+    expect(solidGap(wall, small, 3 * small)).toBeCloseTo(2 * small, 12);
+    expect(solidGap(wall, 5 * small, 0)).toBeCloseTo(2 * small, 12);
   });
 
   it('puts a body straight out of a solid, and leaves a clear one where it is', () => {
     const rock = circle(0, 0, medium);
-    const out = putOut(rock, medium / 2, 0, body);
+    const out = pushOut(rock, medium / 2, 0, body);
     expect(out.x).toBeCloseTo(medium + body, 12);
     expect(out.y).toBe(0);
-    expect(gapOf(rock, out.x, out.y, body)).toBeCloseTo(0, 12);
-    expect(putOut(rock, 3 * medium, 0, body)).toEqual({ x: 3 * medium, y: 0 });
+    expect(solidGap(rock, out.x, out.y, body)).toBeCloseTo(0, 12);
+    expect(pushOut(rock, 3 * medium, 0, body)).toEqual({ x: 3 * medium, y: 0 });
     // On the spine itself: out across it, to the same side every time.
     const wall = long(0, 0, small);
-    const a = putOut(wall, small, 0, body);
-    expect(a).toEqual(putOut(wall, small, 0, body));
-    expect(gapOf(wall, a.x, a.y, body)).toBeCloseTo(0, 12);
+    const a = pushOut(wall, small, 0, body);
+    expect(a).toEqual(pushOut(wall, small, 0, body));
+    expect(solidGap(wall, a.x, a.y, body)).toBeCloseTo(0, 12);
     expect(a.x).toBeCloseTo(small, 12);
   });
 
   it('says whether a straight line crosses a solid', () => {
     const rock = circle(0, 0, medium);
-    expect(crosses(rock, { x: -3 * medium, y: 0 }, { x: 3 * medium, y: 0 })).toBe(true);
-    expect(crosses(rock, { x: -3 * medium, y: 2 * medium }, { x: 3 * medium, y: 2 * medium })).toBe(false);
+    expect(crosses(solid(1, rock), { x: -3 * medium, y: 0 }, { x: 3 * medium, y: 0 })).toBe(true);
+    expect(crosses(solid(1, rock), { x: -3 * medium, y: 2 * medium }, { x: 3 * medium, y: 2 * medium })).toBe(false);
     // A body's width makes a line that passes beside it cross it.
-    expect(crosses(rock, { x: -3 * medium, y: medium + body / 2 }, { x: 3 * medium, y: medium + body / 2 })).toBe(false);
-    expect(crosses(rock, { x: -3 * medium, y: medium + body / 2 }, { x: 3 * medium, y: medium + body / 2 }, body)).toBe(true);
+    expect(crosses(solid(1, rock), { x: -3 * medium, y: medium + body / 2 }, { x: 3 * medium, y: medium + body / 2 })).toBe(false);
+    expect(crosses(solid(1, rock), { x: -3 * medium, y: medium + body / 2 }, { x: 3 * medium, y: medium + body / 2 }, body)).toBe(true);
     // A line that ends before it does not.
-    expect(crosses(rock, { x: -5 * medium, y: 0 }, { x: -3 * medium, y: 0 })).toBe(false);
+    expect(crosses(solid(1, rock), { x: -5 * medium, y: 0 }, { x: -3 * medium, y: 0 })).toBe(false);
     const wall = long(0, 0, small);
-    expect(crosses(wall, { x: 0, y: -4 * small }, { x: 0, y: 4 * small })).toBe(true);
-    expect(crosses(wall, { x: 4 * small, y: -4 * small }, { x: 4 * small, y: 4 * small })).toBe(false);
+    expect(crosses(solid(1, wall), { x: 0, y: -4 * small }, { x: 0, y: 4 * small })).toBe(true);
+    expect(crosses(solid(1, wall), { x: 4 * small, y: -4 * small }, { x: 4 * small, y: 4 * small })).toBe(false);
   });
 
   it('keeps the solids near a place, in the order of the list', () => {
-    const list: SolidLike[] = [{ id: 1, shape: circle(10 * medium, 0, medium) }, { id: 2, shape: circle(2 * medium, 0, small) }, { id: 3, shape: long(0, -2 * medium, small) }];
+    const list: Solid[] = [solid(1, circle(10 * medium, 0, medium)), solid(2, circle(2 * medium, 0, small)), solid(3, long(0, -2 * medium, small))];
     expect(solidsWithin(list, 0, 0, 3 * medium).map((s) => s.id)).toEqual([2, 3]);
     expect(solidsWithin(list, 0, 0, medium / 2)).toEqual([]);
   });
@@ -87,19 +89,19 @@ describe('the shapes', () => {
 
 describe('the slide as the rider reckons it', () => {
   it('stands him against a round solid he rides straight at, and carries him round one he rides at aslant', () => {
-    const rock: SolidLike[] = [{ id: 1, shape: circle(0, 0, medium) }];
+    const rock: Solid[] = [solid(1, circle(0, 0, medium))];
     const start = { x: -(medium + body), y: 0 };
     const dead = slideTo(rock, start.x, start.y, body, 2 * medium, 0);
     expect(dead.x).toBeCloseTo(start.x, 9);
     expect(dead.y).toBeCloseTo(0, 9);
     const aslant = slideTo(rock, start.x, start.y, body, 2 * medium, 2 * medium);
-    expect(gapOf(rock[0]!.shape, aslant.x, aslant.y, body)).toBeGreaterThan(-1e-9);
+    expect(solidGap(rock[0]!.shape, aslant.x, aslant.y, body)).toBeGreaterThan(-1e-9);
     expect(aslant.y).toBeGreaterThan(medium);
     expect(aslant.x).toBeGreaterThan(start.x);
   });
 
   it('is the straight step where no solid is in the way', () => {
-    const rock: SolidLike[] = [{ id: 1, shape: circle(0, 5 * medium, medium) }];
+    const rock: Solid[] = [solid(1, circle(0, 5 * medium, medium))];
     const at = slideTo(rock, 0, 0, body, 2 * medium, 0);
     expect(at.x).toBeCloseTo(2 * medium, 12);
     expect(at.y).toBe(0);
@@ -112,23 +114,23 @@ describe('the way round', () => {
   const to = { x: 4 * medium, y: 0 };
 
   it('is the goal itself when the line to it is clear', () => {
-    const list: SolidLike[] = [{ id: 1, shape: circle(0, 3 * medium, medium) }];
+    const list: Solid[] = [solid(1, circle(0, 3 * medium, medium))];
     expect(wayRound(list, from, to, body, clear)).toBe(to);
     expect(wayRound([], from, to, body, clear)).toBe(to);
   });
 
   it('leads over a place beside a round solid, his body and the clear length off its edge', () => {
     const rock = circle(0, 0, medium);
-    const place = wayRound([{ id: 1, shape: rock }], from, to, body, clear);
+    const place = wayRound([solid(1, rock)], from, to, body, clear);
     expect(place).not.toBe(to);
     expect(place.x).toBeCloseTo(0, 12);
     expect(Math.abs(place.y)).toBeCloseTo(medium + body + clear, 12);
-    expect(gapOf(rock, place.x, place.y, body)).toBeCloseTo(clear, 12);
+    expect(solidGap(rock, place.x, place.y, body)).toBeCloseTo(clear, 12);
     // The same place every time, and the nearer side when he stands off the line.
-    expect(wayRound([{ id: 1, shape: rock }], from, to, body, clear)).toEqual(place);
-    const below = wayRound([{ id: 1, shape: rock }], { x: from.x, y: medium / 4 }, { x: to.x, y: medium / 4 }, body, clear);
+    expect(wayRound([solid(1, rock)], from, to, body, clear)).toEqual(place);
+    const below = wayRound([solid(1, rock)], { x: from.x, y: medium / 4 }, { x: to.x, y: medium / 4 }, body, clear);
     expect(below.y).toBeGreaterThan(0);
-    const above = wayRound([{ id: 1, shape: rock }], { x: from.x, y: -medium / 4 }, { x: to.x, y: -medium / 4 }, body, clear);
+    const above = wayRound([solid(1, rock)], { x: from.x, y: -medium / 4 }, { x: to.x, y: -medium / 4 }, body, clear);
     expect(above.y).toBeLessThan(0);
   });
 
@@ -136,19 +138,19 @@ describe('the way round', () => {
     const wall = long(0, 0, small);
     const north = { x: small, y: -4 * small };
     const south = { x: small, y: 4 * small };
-    const place = wayRound([{ id: 1, shape: wall }], north, south, body, clear);
+    const place = wayRound([solid(1, wall)], north, south, body, clear);
     expect(place.y).toBeCloseTo(0, 12);
     expect(place.x).toBeCloseTo(2 * small + small + body + clear, 12);
-    expect(crosses(wall, north, place)).toBe(false);
-    expect(crosses(wall, place, south)).toBe(false);
-    const other = wayRound([{ id: 1, shape: wall }], { x: -small, y: -4 * small }, { x: -small, y: 4 * small }, body, clear);
+    expect(crosses(solid(1, wall), north, place)).toBe(false);
+    expect(crosses(solid(1, wall), place, south)).toBe(false);
+    const other = wayRound([solid(1, wall)], { x: -small, y: -4 * small }, { x: -small, y: 4 * small }, body, clear);
     expect(other.x).toBeCloseTo(-place.x, 12);
   });
 
   it('rides straight for a thing that lies against a solid, where his body cannot stand', () => {
     const rock = circle(0, 0, medium);
     const against = { x: medium + body / 2, y: 0 };
-    expect(wayRound([{ id: 1, shape: rock }], from, against, body, clear)).toBe(against);
+    expect(wayRound([solid(1, rock)], from, against, body, clear)).toBe(against);
   });
 });
 
@@ -158,17 +160,16 @@ describe('the rider among the solids', () => {
    * The ride: he thinks on every tick, moves at his mount's speed where he steers, and a solid puts him straight
    * out. He has come to the goal when it lies within half a look ahead and one tick's step of him: nearer than
    * that every heading's place lies past it, so he stands (the rules' touch of a chest reaches him there or
-   * his own speed carries him on; neither is in this stand-in).
+   * his own speed carries him on; neither is in this ride).
    */
-  function ride(state: State, steerNow: () => Vec, solids: readonly SolidLike[], goal: Vec, ticks: number): { reached: boolean; least: number } {
+  function ride(state: State, steerNow: () => Vec, solids: readonly Solid[], goal: Vec, ticks: number): { reached: boolean; least: number } {
     const speed = state.build.derived.mountSpeed / data.stepHz;
     const near = (state.build.derived.mountSpeed * mind0.senses.lookS) / 2 + speed;
     let least = Infinity;
     for (let i = 0; i < ticks; i++) {
       const steer = steerNow();
       const p = state.rider.pos;
-      let at = { x: p.x + (steer.x / STEER_GRID) * speed, y: p.y + (steer.y / STEER_GRID) * speed };
-      for (const s of solids) at = putOut(s.shape, at.x, at.y, body);
+      const at = moveRound(solids, p.x, p.y, body, (steer.x / STEER_GRID) * speed, (steer.y / STEER_GRID) * speed);
       state.rider.prev = { x: p.x, y: p.y };
       state.rider.pos = at;
       state.clock.tick++;
@@ -178,7 +179,7 @@ describe('the rider among the solids', () => {
     return { reached: false, least };
   }
 
-  const scenes: [string, (d: number) => SolidShapeLike][] = [
+  const scenes: [string, (d: number) => SolidShape][] = [
     ['a medium round solid', (d) => circle(d / 2, 0, medium)],
     ['a small round solid', (d) => circle(d / 2, 0, small)],
     ['a long solid lying across his way', (d) => ({ kind: 'capsule', x: d / 2, y: 0, hx: 0, hy: 2 * small, r: small })],
@@ -195,8 +196,8 @@ describe('the rider among the solids', () => {
       chestAt(blind, { x: d, y: 0 });
       const straight = steerOf(blind, mindOf());
       expect(straight).toEqual({ x: STEER_GRID, y: 0 });
-      const solid: SolidLike[] = [{ id: 1, shape: shapeAt(d) }];
-      const stood = ride(blind, () => straight, solid, { x: d, y: 0 }, ticks);
+      const inWay: Solid[] = [solid(1, shapeAt(d))];
+      const stood = ride(blind, () => straight, inWay, { x: d, y: 0 }, ticks);
       expect(stood.reached).toBe(false);
       expect(stood.least).toBeGreaterThan(d / 2);
 
@@ -204,7 +205,7 @@ describe('the rider among the solids', () => {
       const state = fresh();
       chestAt(state, { x: d, y: 0 });
       const list = lay(state, shapeAt(d));
-      expect(solidsSeen(state)).toBe(list);
+      expect(solidsOf(state)).toBe(list);
       const mind = mindOf();
       const went = ride(state, () => (mind.steer = steerOf(state, mind)), list, { x: d, y: 0 }, ticks);
       expect(went.reached).toBe(true);
@@ -215,7 +216,7 @@ describe('the rider among the solids', () => {
     const d = 12 * medium;
     const half = 2 * small;
     const aslant = half / Math.SQRT2;
-    const shapes: [string, (y: number) => SolidShapeLike][] = [
+    const shapes: [string, (y: number) => SolidShape][] = [
       ['medium', (y) => circle(d / 2, y, medium)],
       ['small', (y) => circle(d / 2, y, small)],
       ['long across', (y) => ({ kind: 'capsule', x: d / 2, y, hx: 0, hy: half, r: small })],
@@ -247,7 +248,7 @@ describe('the rider among the solids', () => {
       return state;
     };
     const none = scene();
-    expect(solidsSeen(none)).toEqual([]);
+    expect(solidsOf(none)).toEqual([]);
     const want = steerOf(none, mindOf());
     const empty = scene();
     lay(empty);
