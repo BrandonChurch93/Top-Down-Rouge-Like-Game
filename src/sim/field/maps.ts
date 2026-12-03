@@ -1,0 +1,177 @@
+// The walled maps (game-plan/BALANCE-feel.md l.302 to l.307, LR71, LR91; GAME-PLAN-systems.md l.437 to
+// l.451): the Walled Courtyard's square and the Bridge's corridor, their walls and their gates, as pure
+// functions of the level and the data. Nothing is kept and no stream is drawn.
+//
+// The contract carries no wall yet (asked as L1 of CONTRACT 3, Dec 3, 2026, 12:32 AM MT: a place for the
+// bounds in the state, and the classes wall, pillar and gate). Until it does, the field's object carries
+// two calls of its own, walls and gates, which the rider reads as it reads solidsNear, and every other
+// module reads nothing: the enemies are not held by the walls yet.
+//
+// OWED, the Courtyard's eight pillars (l.305): their places, "(-7.5, +7.5) ..." and "(-12.5, +12.5) ...",
+// are in the plan's prose and in no setting or view of the data, and no number of the game is typed here.
+// Asked of the lead for the data agent on Dec 3, 2026.
+import type { Ctx, State, Vec } from '../contract/index';
+import type { SettingName } from '../../data/index';
+import { mapShape, OPEN_FIELD } from './solids';
+
+/** The plan's words for the two walled shapes (GAME-PLAN-systems.md l.437 to l.449; BALANCE-feel.md l.303). */
+export const WALLED_COURTYARD = 'Walled Courtyard';
+export const BRIDGE = 'Bridge';
+
+/**
+ * The walls of a map about the start (0, 0), by the clear ground inside them: how far it reaches from the
+ * start each way along x and along y. Null along a way that has no wall (the Bridge is "endless along X").
+ */
+export interface Walls {
+  halfX: number | null;
+  halfY: number | null;
+}
+
+/**
+ * The walls of the run's level, or null on an Open Field ("no edge in any direction", SYS l.451).
+ *  - Walled Courtyard: "closed square of clear interior width courtyard_size_L ... with interior walls at
+ *    x = +/- 18.0 L and y = +/- 18.0 L around player start (0, 0)" (BALANCE-feel.md l.304).
+ *  - Bridge: "endless along X, walled top and bottom at clear interior width bridge_width_L" (l.306).
+ * A shape the plan adds is an error here until it is built.
+ */
+export function wallsOf(state: State, ctx: Ctx): Walls | null {
+  const shape = mapShape(state);
+  if (shape === OPEN_FIELD) return null;
+  if (shape === WALLED_COURTYARD) {
+    const half = ctx.data.number('courtyard_size_L') / 2;
+    return { halfX: half, halfY: half };
+  }
+  if (shape === BRIDGE) return { halfX: null, halfY: ctx.data.number('bridge_width_L') / 2 };
+  throw new Error(`the field knows no walls for the map shape "${shape}"`);
+}
+
+/**
+ * The clear ground between a circle's edge and the nearest wall, in L: zero where it touches a wall, under
+ * zero by the depth where it is through one. Infinity where the map has no wall.
+ */
+export function wallGap(walls: Walls | null, x: number, y: number, r = 0): number {
+  if (walls === null) return Infinity;
+  const gx = walls.halfX === null ? Infinity : walls.halfX - r - Math.abs(x);
+  const gy = walls.halfY === null ? Infinity : walls.halfY - r - Math.abs(y);
+  return Math.min(gx, gy);
+}
+
+/**
+ * A circle held inside the walls, its edge `clear` L off them at the least: the place nearest to (x, y)
+ * that is so, and the unit ways the walls pushed it (nx along x, ny along y: -1, 0 or 1 each; in a corner
+ * both). A place that is inside already comes back as it is, with no push. Each wall is straight, so the
+ * push is square to it and the part of a step along it is whole (BALANCE-feel.md l.330, the tangent slide).
+ * A thing wider than the ground between two walls is put on the middle line.
+ */
+export function heldIn(walls: Walls | null, x: number, y: number, r = 0, clear = 0): { x: number; y: number; nx: number; ny: number } {
+  const out = { x, y, nx: 0, ny: 0 };
+  if (walls === null) return out;
+  if (walls.halfX !== null) {
+    const most = Math.max(0, walls.halfX - r - clear);
+    if (x > most) {
+      out.x = most;
+      out.nx = -1;
+    } else if (x < -most) {
+      out.x = -most;
+      out.nx = 1;
+    }
+  }
+  if (walls.halfY !== null) {
+    const most = Math.max(0, walls.halfY - r - clear);
+    if (y > most) {
+      out.y = most;
+      out.ny = -1;
+    } else if (y < -most) {
+      out.y = -most;
+      out.ny = 1;
+    }
+  }
+  return out;
+}
+
+/**
+ * An escape gate of a walled map (BALANCE-feel.md l.307: "permanent NPC-only barred perimeter gates
+ * (escape_gate_width_L = 2.0 L ...; solid to the knight and ordinary enemies, passable only by an escaping
+ * Plunderer once its chase timer ends)"). Its middle lies on the wall's inner face; it runs along the wall,
+ * half its width each way: along x where `along` is 'x' (a wall at y = +/- half), along y else.
+ */
+export interface Gate {
+  id: string;
+  x: number;
+  y: number;
+  along: 'x' | 'y';
+  width: number;
+}
+
+/**
+ * The Courtyard's gates in the plan's order: "IDs G1 North at (0, +18), G2 East at (+18, 0), G3 South at
+ * (0, -18), G4 West at (-18, 0)" (l.307), each "centred on its four walls". The places are the plan's
+ * coordinates as written, on the walls of wallsOf.
+ * PICK (BALANCE-feel.md l.307 names North at +y; the rider's own pick has y grow down the screen): the
+ * coordinates stand as the plan writes them and the gate keeps its ID; which wall the screen shows on top
+ * is the scene's. The layout is the same turned either way.
+ */
+const COURTYARD_GATES: readonly { id: string; x: -1 | 0 | 1; y: -1 | 0 | 1 }[] = [
+  { id: 'G1', x: 0, y: 1 },
+  { id: 'G2', x: 1, y: 0 },
+  { id: 'G3', x: 0, y: -1 },
+  { id: 'G4', x: -1, y: 0 },
+];
+
+const GATE_COUNT: SettingName = 'courtyard_escape_gate_count';
+
+/**
+ * The gates of the run's level whose middle lies within x0 to x1 along x, in a fixed order: the
+ * Courtyard's by their IDs; the Bridge's by their place along it, the +y wall's before the -y wall's at
+ * one place. None on an Open Field.
+ *  - Bridge: "side-wall gates every bridge_escape_gate_spacing_L = 24.0 L along both parapets, staggered
+ *    12.0 L between top and bottom walls" (l.307): half the spacing.
+ *    PICK (l.307 does not say where the row starts, nor which wall is the staggered one, nor the gates'
+ *    names): the wall at +y has a gate at every whole spacing from the start's x (one of them level with
+ *    the start), the wall at -y half a spacing on; the IDs are N and S (as the Courtyard's North is +y)
+ *    with the gate's whole number along the bridge, "N0", "S0", "N-1".
+ */
+export function gatesOf(state: State, ctx: Ctx, x0 = -Infinity, x1 = Infinity): Gate[] {
+  const shape = mapShape(state);
+  const walls = wallsOf(state, ctx);
+  if (walls === null) return [];
+  const width = ctx.data.number('escape_gate_width_L');
+  if (shape === WALLED_COURTYARD) {
+    const half = walls.halfX as number;
+    if (ctx.data.number(GATE_COUNT) !== COURTYARD_GATES.length) {
+      throw new Error(`the plan places ${COURTYARD_GATES.length} gates on the Courtyard's walls (BALANCE-feel.md l.307) and ${GATE_COUNT} is ${ctx.data.number(GATE_COUNT)}`);
+    }
+    return COURTYARD_GATES
+      .map((g): Gate => ({ id: g.id, x: g.x * half, y: g.y * half, along: g.x === 0 ? 'x' : 'y', width }))
+      .filter((g) => g.x >= x0 && g.x <= x1);
+  }
+  if (!Number.isFinite(x0) || !Number.isFinite(x1)) throw new Error('the Bridge is endless along x: its gates are asked for between two places');
+  const half = walls.halfY as number;
+  const spacing = ctx.data.number('bridge_escape_gate_spacing_L');
+  const out: Gate[] = [];
+  for (let k = Math.ceil(x0 / spacing - 1); k <= Math.floor(x1 / spacing); k++) {
+    const north = k * spacing;
+    const south = north + spacing / 2;
+    if (north >= x0 && north <= x1) out.push({ id: `N${k}`, x: north, y: half, along: 'x', width });
+    if (south >= x0 && south <= x1) out.push({ id: `S${k}`, x: south, y: -half, along: 'x', width });
+  }
+  return out;
+}
+
+/** The gate nearest to a place, by the way to its middle; null on an Open Field. Ties go to the first in gatesOf's order. */
+export function nearestGate(state: State, ctx: Ctx, pos: Vec): Gate | null {
+  const walls = wallsOf(state, ctx);
+  if (walls === null) return null;
+  const spacing = walls.halfX === null ? ctx.data.number('bridge_escape_gate_spacing_L') : 0;
+  const gates = walls.halfX === null ? gatesOf(state, ctx, pos.x - spacing, pos.x + spacing) : gatesOf(state, ctx);
+  let best: Gate | null = null;
+  let least = Infinity;
+  for (const g of gates) {
+    const d = (g.x - pos.x) * (g.x - pos.x) + (g.y - pos.y) * (g.y - pos.y);
+    if (d < least) {
+      least = d;
+      best = g;
+    }
+  }
+  return best;
+}

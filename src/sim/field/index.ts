@@ -12,6 +12,8 @@ import { proseNumber, tacticalCarrierShares, tacticalItemChances } from '../../d
 import type { SettingName } from '../../data/index';
 import { clearSolids, freePlace, freePlaceAlong, solidsNear, solidsWindow } from './solids';
 import type { ClearedSolid } from './solids';
+import { gatesOf, wallsOf } from './maps';
+import type { Gate, Walls } from './maps';
 
 // ---------------------------------------------------------------------------------------------------
 // Names. Code words and the plan's own gold lines; none is a number of the game.
@@ -601,6 +603,13 @@ type BuiltField = FieldModule & Required<Pick<FieldModule, 'solidsWindow' | 'sol
    * of the field's until the contract's FieldModule carries it as clearSolids?.
    */
   clearSolids(state: State, ctx: Ctx, x: number, y: number, r: number): ClearedSolid[];
+  /**
+   * The walls of the run's level by the clear ground inside them, or null on an Open Field (./maps.ts). A
+   * stand-in of the field's until the contract carries the bounds (the ask L1 of CONTRACT 3).
+   */
+  walls(state: State, ctx: Ctx): Walls | null;
+  /** The escape gates of the run's level whose middle lies within x0 to x1 along x (./maps.ts). A stand-in as walls is. */
+  gates(state: State, ctx: Ctx, x0?: number, x1?: number): Gate[];
 };
 
 export const field: BuiltField = {
@@ -884,5 +893,15 @@ export const field: BuiltField = {
    */
   clearSolids(state, ctx, x, y, r) {
     return clearSolids(state, ctx, x, y, r);
+  },
+
+  /** The walls of the Walled Courtyard and of the Bridge (BALANCE-feel.md l.304, l.306); null on an Open Field. */
+  walls(state, ctx) {
+    return wallsOf(state, ctx);
+  },
+
+  /** The escape gates on those walls (BALANCE-feel.md l.307). */
+  gates(state, ctx, x0, x1) {
+    return gatesOf(state, ctx, x0, x1);
   },
 };
