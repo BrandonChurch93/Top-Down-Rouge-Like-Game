@@ -16,7 +16,7 @@ import { bodyIdOf } from '../kit';
 import { TURN, along, dist, gateAngle, inShape } from './geometry';
 import { gateHealth, lordHealth, lordKit, lordRaw, lordSection } from './numbers';
 import type { LordKit, LordSection } from './numbers';
-import { owe } from './seam';
+import { clearSolids, owe } from './seam';
 import type { LordMark, LordOwed, LordProp } from './seam';
 
 /** Where a lord is in his fight. */
@@ -38,6 +38,15 @@ export type LordStep =
   | 'break'
   /** Victory is locked: lord_death_s, then the ring breaks into gems. */
   | 'dying';
+
+/**
+ * Addendum 009, rule 7 (kit/addenda/009-a-lords-ring.md): "The clearing sits behind one switch, on. Off gives
+ * the field as built at rev 8bffc41." On: when a lord's ring locks the frame asks the field to clear every
+ * solid prop of which any part lies inside the ring's outer edge (rule 2), and on his walk in the ones his
+ * body comes to (rule 6). Off: the frame asks the field nothing.
+ * A lord's ring takes no slide off a prop either way (rule 1): it locks at the rider's point (l.27).
+ */
+export const LORD_RING_CLEARS_PROPS: boolean = true;
 
 /** The lord's own bag (BossFight.own). A type, not an interface, so that it is a JsonObject. */
 export type LordOwn = {
@@ -86,6 +95,12 @@ export type LordOwn = {
   mem: JsonObject;
   /** The Freeze of LR67: a stun older than this tick is not held again. */
   unheld: number;
+  /**
+   * Addendum 009, rule 8: the solid props the field cleared when the ring locked (their count; -1 before the
+   * lock and with the switch off), and the ones it cleared for his walk in (rule 6).
+   */
+  propsCleared: number;
+  propsClearedOnWay: number;
   /** The weapon of the blow that locked victory. */
   killer: string | null;
   /** THE SEAM (seam.ts): what waits for CONTRACT 3. */
@@ -473,6 +488,8 @@ export function lordWarning(state: State, ctx: Ctx, index: number): void {
     hazards: [],
     held: [],
     landedAt: -1,
+    propsCleared: -1,
+    propsClearedOnWay: 0,
     helpers: [],
     window: false,
     reserved: -1,
@@ -1076,9 +1093,21 @@ export function lordMove(state: State, ctx: Ctx): void {
     const at = along(ring, gateAngle(), away);
     body.pos.x = at.x;
     body.pos.y = at.y;
+    // Addendum 009, rule 6: "If a prop outside the wall can stand in the lord's way at his gate or on his walk
+    // in, it goes as the props of rule 2 go, when his walk needs it."
+    // PICK (the rule names a prop outside the wall; his walk in runs inside the faint ring's line, which no
+    // prop whole outside the outer edge reaches, and the props inside it stand until the lock): a solid prop
+    // his body comes to on the walk in goes at that tick, wherever the ring locks afterwards. Not on the tick
+    // of the lock: there he stands inside the ring and the lock's own clearing counts it (rule 8).
+    if (LORD_RING_CLEARS_PROPS && tick < fight.warningUntil) own.propsClearedOnWay += clearSolids(state, ctx, body.pos.x, body.pos.y, body.radius).length;
     if (tick >= fight.warningUntil) {
       // "close the Arena ring and open with the first move's full warning. There is no entry hit" (l.26).
       ring.locked = true;
+      // Addendum 009, rule 2: "At the tick of the lock, every solid prop of which any part lies inside the
+      // outer edge of the locked ring stops blocking every body". Before the first card's tell is asked its
+      // way out, so that "the way-out check, the placing of a card's shapes and every body's path count such a
+      // prop as not there" from this tick.
+      if (LORD_RING_CLEARS_PROPS) own.propsCleared = clearSolids(state, ctx, ring.x, ring.y, kit.ringR + kit.bandL).length;
       ctx.emit({ type: 'ringLocked', fight: fight.fight });
       fight.stage = 'fight';
       state.clock.held = 'fight';

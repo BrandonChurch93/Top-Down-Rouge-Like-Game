@@ -17,7 +17,7 @@
 // - the lords' rest by land: the table "Fight tempo" of ENEMIES-lords.md (planTable, column "Base rest, s");
 // - a lord's fight order, helpers, mount and land: the words of his section card (Fight order, Helpers, Death
 //   and reward), read by their pattern.
-import { enemyCardNumber, enemyCards, levels, planTable } from '../../../data/index';
+import { enemyCardNumber, enemyCards, levels, planTable, proseNumber } from '../../../data/index';
 import type { SettingName } from '../../../data/index';
 import type { DataId, SimData } from '../../contract/index';
 
@@ -88,6 +88,8 @@ export interface LordKit {
   ringR: number;
   insideL: number;
   standL: number;
+  /** BALANCE-feel.md l.132: the stake and wall band outside the ring's floor; the ring's outer edge is ringR and this. */
+  bandL: number;
   /** l.33: what every tell gains in the first pass through the loop of Phase I. */
   firstLoopExtraS: number;
   /** l.34: the grace after a hit of a lord. */
@@ -161,6 +163,9 @@ export function lordKit(data: SimData, land: number): LordKit {
     insideL: measure(SHARED_SPACE, 'Arena', 'L', FIRST),
     ringR: measure(SHARED_SPACE, 'Arena', 'L', SECOND),
     standL: named(SHARED_SPACE, 'Arena', 'to_L'),
+    // BALANCE-feel.md l.132: "plus a `0.40 L` outer stake/wall band on each side ... lord ring `8 L` (`16.0 L`
+    // floor / `16.8 L` outer)" (the data's view of the plan's words, DV15).
+    bandL: proseNumber('boss_arena_band_L'),
     // Tell floors: "0.90 to 1.05 s ... never below 1.20 s. Add 0.20 s to every tell in the first pass".
     firstLoopExtraS: measure(SHARED_SPACE, 'Tell floors', 's', THIRD),
     hitGraceS: n('lord_hit_grace_s'),
