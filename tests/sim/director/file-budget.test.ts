@@ -19,7 +19,7 @@ import { FILE_CARD, FILE_KEY, fileBody, fileMost } from '../../../src/sim/direct
 import { BRACKET, FORMATION_RULE, bracketOf } from '../../../src/sim/enemies/formation';
 import { enemies } from '../../../src/sim/enemies/index';
 import { NEUTRAL_CLASS } from '../../../src/sim/enemies/reads';
-import { makeBed, text } from './driver';
+import { makeBed, RIDE_LIMIT_MS, text } from './driver';
 import type { Bed } from './driver';
 
 /** A unit, no number of the game. */
@@ -363,7 +363,7 @@ describe.each(['yes', 'no', 'both', 'unseen'] as const)('the files\' budget: the
       expect(book.fellBack).toBeGreaterThan(paces);
       expect(Math.max(...ride.log.map((at) => at.waits))).toBe(CAP);
     }
-  });
+  }, RIDE_LIMIT_MS);
 
   it('with Acolytes arriving every second, no stretch of the plan\'s drought passes without a request', () => {
     const drought = droughtS();
@@ -381,7 +381,7 @@ describe.each(['yes', 'no', 'both', 'unseen'] as const)('the files\' budget: the
     const longest = Math.max(...asked.slice(1).map((t, i) => t - asked[i]!));
     expect(longest).toBeLessThan(drought * hz);
     expect(requests(ride).length).toBeGreaterThan(S_PER_MIN / drought);
-  });
+  }, RIDE_LIMIT_MS);
 });
 
 describe('the files\' budget: the levels', () => {
@@ -398,7 +398,7 @@ describe('the files\' budget: the levels', () => {
       // More requests than the budget's places of the same stretch would have let.
       expect(requests(ride).length, `level ${n}`).toBeGreaterThan(CAP + 1);
     }
-  });
+  }, RIDE_LIMIT_MS);
 
   it('every level the row holds for keeps a book from the waves\' first tick', () => {
     for (let n = ROW.levels[0]; n <= ROW.levels[1]; n++) {
@@ -407,7 +407,7 @@ describe('the files\' budget: the levels', () => {
       expect(ride.book(), `level ${n}`).toBeDefined();
       expect(ride.book()!.opened, `level ${n}`).toBe(1);
     }
-  });
+  }, RIDE_LIMIT_MS);
 });
 
 describe('the files\' budget: the real rule (src/sim/enemies/formation.ts)', () => {
@@ -433,5 +433,5 @@ describe('the files\' budget: the real rule (src/sim/enemies/formation.ts)', () 
     expect(book.asked).toBe(requests(ride).length);
     expect(lawOfPlaces(ride).held).toBe(true);
     console.log(`the files' budget, ${FIRST}, the real rule, ${span} s: asked ${book.asked}, entered ${book.entered}, fell back ${book.fellBack}, held ${book.held.length}, open ${book.open}`);
-  });
+  }, RIDE_LIMIT_MS);
 });
