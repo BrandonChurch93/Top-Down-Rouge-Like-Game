@@ -28,7 +28,7 @@ Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minute
   `{ "screens": [ { "land", "marked", "bare", "made" } ] }`, two rows: LA1 (the Breaker Charge's lane at
   half its tell, step 38916, the wide window, the interface off) and LA8 (the painter's own parts of the
   same lane on the clean floor picture of land 8). The four stills lie under `tests/world/marks/screens/`
-  (PICK: a file a check reads on a fresh clone is a test's file, and out/ is git-ignored; not under src/,
+  (PICK 18, by tests/doorways/rights.test.ts and the lead's ruling of 5:10 AM MT: a file a check reads on a fresh clone is a test's file, and out/ is git-ignored; not under src/,
   where a picture must be named by a pack). `tests/world/marks/screens.test.ts` holds the list to files
   of the repo, a land once, the two of a pair of one size, none under src/ or public/.
   MEASURED by the tools agent's `tools/mark-floor.mjs --check` of origin/agent/gate 29a78c95 (its two
