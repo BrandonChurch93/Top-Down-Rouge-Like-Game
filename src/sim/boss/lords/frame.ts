@@ -13,6 +13,8 @@ import { atan2 } from '../../../core/math';
 import { addEnemy, addHazard, enemyById, firstHit, moveRound, noteDeparture, placeFree, solidCircle, solidsOf } from '../../contract/index';
 import type { BossFight, Ctx, DamageClass, DataId, Enemy, EnemyHit, EnemyHitResult, Hazard, JsonObject, Shape, Solid, SolidShape, State, Tick, Vec } from '../../contract/index';
 import { bodyIdOf } from '../kit';
+import { marksOf, sayBeat, sayMarks } from './beats';
+import type { StoodMark } from './beats';
 import { TURN, along, dist, gateAngle, inShape } from './geometry';
 import { gateHealth, lordHealth, lordKit, lordRaw, lordSection } from './numbers';
 import type { LordKit, LordSection } from './numbers';
@@ -905,6 +907,8 @@ function startTell(c: CardCtx, card: LordCard, fallback: boolean): void {
   own.step = 'tell';
   own.from = tick;
   own.until = tick + tellTicks;
+  // A card that hurts nobody lays no mark to say its tell (beats.ts says a mark's beats): the frame says it.
+  if (card.cls === null) sayBeat(ctx, body, card.name, null, 'tell', own.until);
   card.told?.(c);
 }
 
@@ -938,11 +942,14 @@ function nextStep(c: CardCtx): void {
       // The old area has drained (noteLanded runs before this): the plain fallback, once.
       startTell(c, c.lord.cards[c.lord.section.fallback]!, true);
       return;
-    case 'tell':
+    case 'tell': {
+      const card = cardNow(c);
       own.step = 'strike';
       own.from = tick;
       own.until = tick + own.strikeTicks;
+      if (card && card.cls === null) sayBeat(ctx, body, card.name, null, 'strike');
       return;
+    }
     case 'strike': {
       const card = cardNow(c)!;
       endHazards(c);
@@ -955,6 +962,9 @@ function nextStep(c: CardCtx): void {
       own.step = 'recovery';
       own.from = tick;
       own.until = tick + ctx.ticks(open ? card.openS! : card.recoveryS);
+      // "'recovery' when the recovery starts" (contract 3, V1): once a card, after its strike; the harmless
+      // recovery of a card that never told (l.30) says none.
+      sayBeat(ctx, body, card.name, card.cls, 'recovery');
       if (open) setOpen(state, ctx, fight, true, own.until);
       return;
     }
@@ -1209,8 +1219,28 @@ function finish(c: CardCtx): void {
 
 /** Step 6 for a lord's fight; at its end the fight says its phase, its role and its pose (contract 3, seam.ts `shows`). */
 export function lordMove(state: State, ctx: Ctx): void {
+  const was = stoodMarks(state, ctx);
   moveLord(state, ctx);
+  saysMarks(state, ctx, was, false);
   if (isLordFight(state.boss)) shows(ctx.data, state.boss);
+}
+
+/** The lord's marks as they stand now, for the beats (beats.ts): none where no lord fights. */
+function stoodMarks(state: State, ctx: Ctx): StoodMark[] {
+  const fight = state.boss;
+  if (!isLordFight(fight)) return [];
+  const own = lordOwn(fight);
+  const cards = lordOf(ctx, own.land).cards;
+  return marksOf(state, own.hazards, own.card, own.held, (code) => cards[code]?.name ?? code);
+}
+
+/** After a step of the module for a lord: the beats of his marks and their ends, by what changed in the step. */
+function saysMarks(state: State, ctx: Ctx, was: StoodMark[], cancelled: boolean): void {
+  const fight = state.boss;
+  if (!isLordFight(fight)) return;
+  const body = enemyById(state, fight.enemyId);
+  if (!body) return;
+  sayMarks(state, ctx, body, was, stoodMarks(state, ctx), cancelled);
 }
 
 function moveLord(state: State, ctx: Ctx): void {
@@ -1328,8 +1358,10 @@ function emitHit(ctx: Ctx, enemy: Enemy, hit: EnemyHit, dealt: number): void {
 
 /** A weapon's hit on the lord's body. */
 export function lordDamage(state: State, ctx: Ctx, enemy: Enemy, hit: EnemyHit): EnemyHitResult {
+  const was = stoodMarks(state, ctx);
   const result = damageLord(state, ctx, enemy, hit);
-  // A gate or the death came by this hit: the fight says so on this tick.
+  // A gate or the death came by this hit: the fight says so on this tick, and his marks say their end.
+  saysMarks(state, ctx, was, false);
   if (isLordFight(state.boss)) shows(ctx.data, state.boss);
   return result;
 }
@@ -1367,7 +1399,10 @@ function damageLord(state: State, ctx: Ctx, enemy: Enemy, hit: EnemyHit): EnemyH
  * from its first slot". No first-pass hold after it (l.33).
  */
 export function lordRest(state: State, ctx: Ctx, seconds: number): void {
+  const was = stoodMarks(state, ctx);
   restLord(state, ctx, seconds);
+  // "every tell and strike cancelled" (l.43): each mark says its end, none as a hit (beats.ts, the pick).
+  saysMarks(state, ctx, was, true);
   if (isLordFight(state.boss)) shows(ctx.data, state.boss);
 }
 
