@@ -3,6 +3,39 @@
 Newest on top. Times in Mountain Time. MEASURED means I ran it and read the output; STATED means a line of
 the plan or of a mail; UNKNOWN means neither. The frame is the first lords' agent's (work/reports/lords_builder.md).
 
+## LORDS 5 TO 8 rev 10, Dec 3, 2026, 9:48 AM MT: the mapper's O528: 13 plan lines of my citations set right, one unmarked reading marked a PICK
+
+Holds rev 9 (97bed7b0). `src/data/MANIFEST.json` not moved by me. Comments alone moved: no line of code,
+no test. Asked by the mapper's mail of 9:45 AM MT (its second reading of my 30 cards beside the plan, on
+main f9595466: 28 AGREE, 2 DIFFER by a marked PICK, A2 and R4, both with the lead and not mine to do yet).
+
+### What it holds
+
+- 13 citations of the form l.N "words" named a plan line that did not hold the words (MEASURED by a script
+  of mine over sovereign.ts, monarch.ts, queen.ts, archon.ts beside game-plan/ENEMIES-lords.md: 66 citations,
+  13 off; the mapper counted the same 13: sovereign.ts 10, monarch.ts 2, queen.ts 1). Each now names the
+  line that holds its words: sovereign.ts l.385 to l.387, l.32 to l.31, l.395 to l.397 (twice), l.403 to
+  l.404, l.436 to l.437, l.434 to l.436, l.428 to l.430, l.439 to l.441, l.450 to l.452; monarch.ts l.32 to
+  l.31, l.29 to l.28; queen.ts l.29 to l.28. After: 66 citations, 0 off (one of them, queen.ts, cites
+  ENEMIES-animation.md l.49, which holds its words).
+- monarch.ts, A2's PICK: the words quoted from l.533 closed a bracket the plan's line does not close there;
+  the quote now ends with its omission marked.
+- archon.ts, R6 (the mapper: "one reading no PICK names"): after a hit of the first pair the later pair is
+  not on the floor at all. Now a PICK with its plan line (l.722, l.726) and its undo, where the strike ends
+  the first pair. PICK lines in archon.ts: 11 (was 10).
+
+### MEASURED (9:48 AM MT by this sandbox's clock)
+
+- `node tools/plan-values.mjs --check` exit 0; `tsc --noEmit` 0 errors; `npx vitest run tests/sim/boss/lords
+  tests/engine-math.test.ts tests/no-clock.test.ts` niced: 48 files passed, 0 failed; 720 passed, 0 failed.
+- NOT RUN: the whole `npm test`, `npm run build` (comments alone moved; the trial is the judge).
+
+### NOT DONE
+
+- A2's hit area (the mapper's O525, with the lead) and R4's squares (O526, waits on CONTRACT 3B, a box in
+  `Hazard.shape`): not mine to do yet. Carried: `Hazard.liveAt` per mark OFF; the lord's own step onto the
+  knight; R6's 0.94 L footprint UNKNOWN (l.720).
+
 ## LORDS 5 TO 8 rev 9, Dec 3, 2026, 9:21 AM MT: main d2f4fe5b merged (T30 LANDED); R6 under the lord's body with the real rider's shove
 
 Holds rev 8 (6c1cf3e5), main d2f4fe5b (T30 LANDED, the lead's mail of 9:13 AM MT; merged at ae37929e, the
