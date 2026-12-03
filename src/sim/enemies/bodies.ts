@@ -166,9 +166,17 @@ export interface BodyDef {
   gait: number;
   contactClass: DamageClass;
   cards: CardDef[];
-  /** The frontal guard of the named elite: its half angle in radians (0 when none) and what it leaves of a hit. */
+  /**
+   * The frontal guard: its half angle in radians (0 when none) and what it leaves of a hit. A named elite's is
+   * his cards'; the Heavy Shieldbearer's is its behaviour's (ENEMIES-behaviours.md l.163).
+   */
   guardHalf: number;
   guardMult: number;
+  /**
+   * The half angle on a level of the tougher tier (ENEMIES-behaviours.md l.175, "Tougher tier stays Heavy and
+   * uses a 120-degree GuardArc"); guardHalf itself where the plan names no other for the tier.
+   */
+  guardHalfTough: number;
   /**
    * True for a body that flies: no solid of the field stops it (BALANCE-feel.md l.326, l.332;
    * ENEMIES-behaviours.md l.25, "Fliers pass above them").
@@ -190,6 +198,9 @@ function guardArcDeg(own: EnemyCard[], cards: readonly EnemyCard[], name: string
   const words = cards.find((c) => c.heading.includes(name) && c.fields['Class words']);
   return words ? measure(words, 'Class words', 'degree', 0) : null;
 }
+
+/** The behaviour whose bodies carry the guard of ENEMIES-behaviours.md l.163 (its named elites carry their own). */
+const SHIELD_ROLE = 'Heavy Shieldbearer';
 
 /** The behaviours whose bodies fly (BodyDef.flies holds the reading). */
 const FLYING_ROLES = ['Flier', 'Swarmer (event)'] as const;
@@ -276,7 +287,14 @@ export function bodyDef(data: SimData, id: DataId, form: EnemyForm): BodyDef {
   const sizeClass = lower(hpClass);
   const share = elite && !named ? data.numbers('elite_version_hp_by_class')[classRow(data, baseClass).index] : 1;
   if (share === undefined) throw new Error(`elite_version_hp_by_class holds no share for the class ${baseClass}`);
-  const guardDeg = named ? guardArcDeg(own, cards, body.name) : null;
+  // The guard. A named elite: his own cards'. A body of the behaviour Heavy Shieldbearer, regular or elite:
+  // the behaviour's GuardArc (ENEMIES-behaviours.md l.163 stands over its three cards; the elite's Braced Shove
+  // says "0.72 s unguarded" of its Recovery, so the elite guards outside it). The tougher tier's wider arc is
+  // the regular's alone (l.175 is a line of the regular's Shield Shove; the Braced Shove, l.186: "No additional
+  // tier variant").
+  const shield = !named && role === SHIELD_ROLE;
+  const guardDeg = named ? guardArcDeg(own, cards, body.name) : shield ? planNumber('shieldbearer_guard_arc_deg') : null;
+  const toughDeg = shield && !elite ? planNumber('shieldbearer_tougher_guard_arc_deg') : guardDeg;
   const def: BodyDef = {
     id, name: body.name, role, hpClass,
     hp: data.number(`hp_${sizeClass}` as SettingName) * share,
@@ -287,6 +305,7 @@ export function bodyDef(data: SimData, id: DataId, form: EnemyForm): BodyDef {
     cards: own.map((c) => cardDef(c, role)),
     guardHalf: guardDeg === null ? 0 : radians(guardDeg) / 2,
     guardMult: guardDeg === null ? 1 : planNumber('captain_guard_multiplier'),
+    guardHalfTough: toughDeg === null ? 0 : radians(toughDeg) / 2,
     flies: FLYING_ROLES.some((r) => r === role),
   };
   byKey.set(key, def);
