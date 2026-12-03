@@ -373,6 +373,27 @@
     "level": 5,
     "ofSetting": "boss_chest_odds_from_level5"
   },
+  "bossHelperCaps": {
+    "caps": {
+      "Bombardier": 3,
+      "Breaker": 0,
+      "Marksman": 0,
+      "Runner": 2,
+      "Skylord": 4,
+      "Warlord": 6
+    },
+    "ofSetting": "boss_helper_cap",
+    "order": [
+      "Breaker",
+      "Marksman",
+      "Bombardier",
+      "Skylord",
+      "Warlord",
+      "Runner"
+    ],
+    "record": "D8",
+    "strongerFormKeepsCap": true
+  },
   "bossTimes": {
     "rows": [
       {
@@ -802,6 +823,12 @@
       "unit": "s",
       "value": 1
     },
+    "breaker.quake.gap_turn_step_deg": {
+      "raw": "the gap turns toward the rider in 15 degree steps until it is in reach",
+      "readFromProse": true,
+      "unit": "degree",
+      "value": 15
+    },
     "cut_in_range_L": {
       "raw": "- **When**: From 0.70 to 1.60 L, after approaching the assigned half",
       "readFromProse": true,
@@ -856,11 +883,47 @@
       "unit": "s",
       "value": 0.75
     },
+    "heavy_regular_push_share": {
+      "raw": "| Heavy regular | Full | None | Full duration and slow; Freeze works | 0.50 x requested distance |",
+      "readFromProse": true,
+      "unit": "",
+      "value": 0.5
+    },
     "lesson_beat_s": {
       "raw": "The 18 s `lesson_beat_s` reserves",
       "readFromProse": true,
       "unit": "s",
       "value": 18
+    },
+    "named_elite_push_share_moving": {
+      "raw": "| Named elite | Full | Full | `boss_freeze_resistance` = 0.50 x duration; same Chill strength | 0.25 x while moving;",
+      "readFromProse": true,
+      "unit": "",
+      "value": 0.25
+    },
+    "named_elite_push_share_named_recovery": {
+      "raw": "| Named elite | Full | Full | `boss_freeze_resistance` = 0.50 x duration; same Chill strength | 0.25 x while moving; 0.50 x in a named recovery;",
+      "readFromProse": true,
+      "unit": "",
+      "value": 0.5
+    },
+    "named_elite_push_share_planted": {
+      "raw": "| Named elite | Full | Full | `boss_freeze_resistance` = 0.50 x duration; same Chill strength | 0.25 x while moving; 0.50 x in a named recovery; 0 x in a planted tell or strike |",
+      "readFromProse": true,
+      "unit": "",
+      "value": 0
+    },
+    "other_elite_push_share_most": {
+      "raw": "| Other elite | Full | Full | 0.50 x duration; same Chill strength | At most 0.50 x,",
+      "readFromProse": true,
+      "unit": "",
+      "value": 0.5
+    },
+    "other_elite_push_share_planted": {
+      "raw": "| Other elite | Full | Full | 0.50 x duration; same Chill strength | At most 0.50 x, 0 x during a planted tell or strike |",
+      "readFromProse": true,
+      "unit": "",
+      "value": 0
     },
     "pickup_pull_ramp_after_s": {
       "raw": "L/s` after `0.25 s` of flight",
