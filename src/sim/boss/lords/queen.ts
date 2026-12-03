@@ -320,15 +320,20 @@ function silverFootfall(code: string, heading: string): LordCard {
   // C.7): "G7: eased, not an even pace (ENEMIES-lords.md l.632), and the disk is locked at the actual endpoint
   // before moving (l.630)". Her step is one ease in and out from the earlier key to the later one over the
   // distance marked: she starts from rest, is fastest midway and comes to rest on the disk's middle.
-  // STAND-IN, two things the rules cannot read by name today (src/data holds neither; asked of the lead):
-  // the keys' times and the curve. game-plan/ENEMIES-animation.md l.47 to l.48 put the last key at a share of
-  // the tell and the others evenly before it, and l.49 names the picture's curve between keys. Until the data
-  // names them the keys stand evenly through the whole tell, the first on its first tick and the last at the
-  // strike, and the curve is the plain cubic that starts and ends at rest (arithmetic alone, no number of the
-  // game). LORD 7 rev 1 said "no line names a key's time"; that was wrong, l.47 to l.48 do.
+  // The keys' times are the plan's (game-plan/ENEMIES-animation.md l.46 to l.48, by name from the data since
+  // DV16): the tell holds the card's own count of keys or the count its length asks, whichever is more; the
+  // last key stands at its named share of the tell and the others evenly before it, the first at the tell's
+  // start. LORD 7 rev 1 said "no line names a key's time"; that was wrong, these lines do.
+  // STAND-IN, one thing the rules cannot read by name on this main: the curve between keys (l.49; the data
+  // names it from DV17 on, row R23). Until it lands the curve is the plain cubic that starts and ends at rest
+  // (arithmetic alone, no number of the game).
   const ease = (s: number): number => s * s * (3 - 2 * s);
-  const stepFrom = (ordinal(between[1]!) - 1) / (keyCount - 1);
-  const stepTo = (ordinal(between[2]!) - 1) / (keyCount - 1);
+  /** The share of the tell at which a key of the wind-up stands, the keys counted from one. */
+  const keyAt = (c: CardCtx, key: number, tellS: number): number => {
+    const number = c.ctx.data.number;
+    const count = Math.max(keyCount, number('tell_keys_min'), Math.ceil(tellS / number('tell_key_every_s')));
+    return (number('tell_last_key_share') * (key - 1)) / (count - 1);
+  };
   /** Her copies' places beside a point of her path. */
   const flanks = (at: Vec, path: number): Vec[] => [-1, 1].map((side) => along(at, path + side * QUARTER, aside));
   return {
@@ -350,6 +355,9 @@ function silverFootfall(code: string, heading: string): LordCard {
       c.own.mem['travel'] = travel;
       c.own.mem['from'] = c.state.clock.tick;
       c.own.mem['strikeAt'] = strikeAt;
+      const tellS = tellSeconds(c, strikeAt);
+      c.own.mem['stepFrom'] = keyAt(c, ordinal(between[1]!), tellS);
+      c.own.mem['stepTo'] = keyAt(c, ordinal(between[2]!), tellS);
       // "If stationary use the gate line": the copies stand to either side of that line.
       const path = travel > 0 ? c.own.aim : gateAngle();
       c.own.mem['path'] = path;
@@ -373,6 +381,8 @@ function silverFootfall(code: string, heading: string): LordCard {
       const from = c.own.mem['from'] as number;
       const strikeAt = c.own.mem['strikeAt'] as number;
       const travel = c.own.mem['travel'] as number;
+      const stepFrom = c.own.mem['stepFrom'] as number;
+      const stepTo = c.own.mem['stepTo'] as number;
       const told = (c.state.clock.tick - from + 1) / Math.max(1, strikeAt - from);
       const share = ease(Math.max(0, Math.min(1, (told - stepFrom) / (stepTo - stepFrom))));
       const at = along({ x: c.own.mem['x'] as number, y: c.own.mem['y'] as number }, c.own.aim, travel * share);

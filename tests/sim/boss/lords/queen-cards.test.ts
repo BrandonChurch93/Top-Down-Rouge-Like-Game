@@ -635,8 +635,13 @@ describe('G7 Silver Footfall', () => {
   const [stepFirst, stepLast] = takeWords(G7, 'Wind-up', 'Ease movement between the (\\w+) and (\\w+) keys');
   const [keyCount] = takeWords(G7, 'Keys', '^(\\w+) wind-up keys');
   const keys = COUNTS.indexOf(keyCount!.toLowerCase());
-  const stepFrom = PLACES.indexOf(stepFirst!) / (keys - 1);
-  const stepTo = PLACES.indexOf(stepLast!) / (keys - 1);
+  // The keys' times are the plan's (game-plan/ENEMIES-animation.md l.46 to l.48, by name from the data): as many
+  // keys as the card names or as the tell's length asks, whichever is more; the last at its named share of the
+  // tell, the others evenly before it.
+  const lordData = queen().data;
+  const count = Math.max(keys, lordData.number('tell_keys_min'), Math.ceil(tellS! / lordData.number('tell_key_every_s')));
+  const stepFrom = (lordData.number('tell_last_key_share') * PLACES.indexOf(stepFirst!)) / (count - 1);
+  const stepTo = (lordData.number('tell_last_key_share') * PLACES.indexOf(stepLast!)) / (count - 1);
   /** To the first tell of Phase III, G7, with the bodiless rider at a place. */
   function toG7(f: LordFixture, p: (f: LordFixture) => Vec): void {
     enter(f);
@@ -654,7 +659,11 @@ describe('G7 Silver Footfall', () => {
     expect(own(f)).toMatchObject({ step: 'tell', card: 'G7', phase: 3, slot: 0, fallback: false });
     expect(tellR).toBe(r);
     expect(keys).toBeGreaterThan(2);
+    // The card's own count is the tell's count: its length asks no more keys than it names.
+    expect(count).toBe(keys);
     expect(stepTo).toBeGreaterThan(stepFrom);
+    // The later key is not the tell's last: she stands on the disk's middle before the strike.
+    expect(stepTo).toBeLessThan(lordData.number('tell_last_key_share'));
     const aim = own(f).aim;
     const start = { ...body.pos };
     const stop = at(start, aim, far!);
@@ -684,7 +693,8 @@ describe('G7 Silver Footfall', () => {
     expect(away(body.pos, stop)).toBeLessThan(NEAR);
     // HIS RULING (the manager's mail BUILD-22, Dec 3, 2026, 3:39 AM MT, point 7): "eased, not an even pace
     // (l.632)". Her steps of one tick each: none goes back; they grow to the middle of the way and shrink
-    // from it, the same going in as coming out; the longest is longer than an even pace would make it.
+    // from it; the longest is longer than an even pace would make it and the first shorter. (The keys fall
+    // between ticks, so the steps going in are not tick for tick the steps coming out.)
     const first = gone.findIndex((d) => d > NEAR);
     const last = gone.findIndex((d) => d > far! - NEAR);
     const paces = gone.slice(first, last + 1).map((d, i) => d - (gone[first + i - 1] ?? 0));
@@ -694,7 +704,6 @@ describe('G7 Silver Footfall', () => {
       expect(p).toBeGreaterThan(0);
       if (i > 0 && i <= mid - 1) expect(p).toBeGreaterThan(paces[i - 1]!);
       if (i > mid + 1) expect(p).toBeLessThan(paces[i - 1]!);
-      expect(Math.abs(p - paces[paces.length - 1 - i]!)).toBeLessThan(NEAR);
     });
     expect(Math.max(...paces)).toBeGreaterThan(far! / paces.length + NEAR);
     expect(paces[0]!).toBeLessThan(far! / paces.length - NEAR);
