@@ -38,28 +38,39 @@ export function widths(): Promise<void> {
 export const widthsOwed = (): Promise<void> | null => (owed && faces === null ? asked : null);
 
 /** dk/measure.py l.1497: the line height where the element names none. */
-const LINE_HEIGHT = 1.2;
+export const LINE_HEIGHT = 1.2;
 /** dk/measure.py l.54, l.60 (_over): the browser lays out in 64ths of a px, and a line one 64th over still stays. */
 const SUB = 64;
 /** The composed boxes stand on halves of a unit of the layout: a box of words is its lines' height, up to the next half. */
 const HALF = 2;
 /** Less than this of a unit is the same place (the files write three decimals at the most). */
 const HAIR = 1e-3;
-const WJ = '\u2060';
-const NBSP = '\u00a0';
+export const WJ = '\u2060';
+export const NBSP = '\u00a0';
 const [X, Y, W, H] = [0, 1, 2, 3] as const;
 
-function faceOf(style: string | undefined): { face: Face; tracking: number } | null {
+function faceOf(style: string | undefined, weight?: number, trackingEm?: number): { face: Face; tracking: number } | null {
   const row = style === undefined ? undefined : styleRows[style];
   if (row === undefined) return null;
   if (faces === null) { owed = true; void widths(); return null; }
-  const tracking = row.tracking_em ?? 0;
-  const face = faces[row.font]?.[String(row.weight)]?.[tracking !== 0 ? 'tracked' : 'plain'];
+  const tracking = trackingEm ?? row.tracking_em ?? 0;
+  const face = faces[row.font]?.[String(weight ?? row.weight)]?.[tracking !== 0 ? 'tracked' : 'plain'];
   return face === undefined ? null : { face, tracking };
 }
 
-const clean = (text: string): string => text.replace(/[ \t\r\n\f]+/g, ' ').replace(/^ +| +$/g, '');
-const over = (w: number, room: number): boolean => Math.ceil(w * SUB - 1e-6) > Math.floor(room * SUB + 1e-6) + 1;
+/**
+ * The measure of a style for the breaker's port (src/ui/line-break.ts; dk/measure.py `_style` and `_w`): the
+ * width of one line at a size, `hangs` when a space that hangs follows it. An element's own `weight` or
+ * `tracking_em` stands for the style's where it gives one. Null where the style, its face at that weight, or
+ * the table (not come yet: `widthsOwed`) is not known.
+ */
+export function lineMeasure(style: string | undefined, weight?: number, trackingEm?: number): ((line: string, size: number, hangs?: boolean) => number) | null {
+  const known = faceOf(style, weight, trackingEm);
+  return known === null ? null : (line, size, hangs = false) => lineWidth(line, known.face, known.tracking, size, hangs);
+}
+
+export const clean = (text: string): string => text.replace(/[ \t\r\n\f]+/g, ' ').replace(/^ +| +$/g, '');
+export const over = (w: number, room: number): boolean => Math.ceil(w * SUB - 1e-6) > Math.floor(room * SUB + 1e-6) + 1;
 const isDigit = (c: string): boolean => c >= '0' && c <= '9';
 const isAlnum = (c: string): boolean => /[\p{L}\p{N}]/u.test(c);
 
@@ -76,7 +87,7 @@ function lineWidth(line: string, face: Face, tracking: number, size: number, han
 }
 
 /** dk/measure.py _breaks: where a line may end (before t[i]). */
-function breaks(t: string): number[] {
+export function breaks(t: string): number[] {
   const out: number[] = [];
   for (let i = 1; i < t.length; i++) {
     const a = t[i - 1]!, b = t[i]!;

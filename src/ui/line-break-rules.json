@@ -1,0 +1,21 @@
+{
+  "_note": "MADE BY tests/ui/breaks/record-lines.py --fixture from research/round7/compose/dk (the record's tool, read and run only). Never edit by hand. little: dk/measure.py LITTLE (l.358), the little words a line does not end on. sentence_keys: the keys of dk/strings.py sentence_lines() (l.907 to l.911), whose words start each sentence on a line.",
+  "little": [
+    "a",
+    "an",
+    "and",
+    "at",
+    "but",
+    "by",
+    "for",
+    "in",
+    "of",
+    "on",
+    "or",
+    "the",
+    "to"
+  ],
+  "sentence_keys": [
+    "run.teach.first_chest"
+  ]
+}

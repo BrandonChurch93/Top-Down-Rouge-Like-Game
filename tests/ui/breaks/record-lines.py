@@ -13,6 +13,15 @@ Run (the record's files are read out of git into a folder outside the tree; noth
     for f in dk/__init__.py dk/measure.py dk/strings.py styles.json rules.json fonts/Vollkorn-wght.ttf fonts/NotoSans-var.ttf; do
       git show origin/main:research/round7/compose/$f > $R/$f; done
     DK_COMPOSE=$R DK_REPO=$PWD python3 tests/ui/breaks/record-lines.py [out/work/breaks/page.jsonl]
+    DK_COMPOSE=$R DK_REPO=$PWD python3 tests/ui/breaks/record-lines.py --fixture          # step 2: also writes the two made files
+
+--fixture (the lead's mail of Dec 3, 2026, 12:14 PM MT, step 2: "the record's lines of every such string as a fixture made
+once by a command named in the fixture's head (the record's tool run on the layouts, its output committed)") writes
+  tests/ui/breaks/record-lines.json   a row for every string of the carried layouts that the record or the page sets on two
+                                      lines or more (one row for one set of what the breaker reads: the element's keys, the
+                                      shape, the Text size, the words), `differs` on those the page broke otherwise at step 1
+  src/ui/line-break-rules.json        the two lists the record's code holds in itself: dk/measure.py LITTLE, and the keys of
+                                      dk/strings.py sentence_lines()
 
 Needs: pip install uharfbuzz fonttools (dk/measure.py's own needs).
 
@@ -84,12 +93,47 @@ def record(el, txt, size, ts, shape):
     return [l.replace(WJ, '') for l, _w in laid], how or 'dot'
 
 
+READ = ('style', 'size', 'lines', 'scales', 'fixed_size', 'pad', 'role', 'part', 'state', 'padlock', 'icon', 'icon_h', 'icon_side', 'gap',
+        'align', 'break', 'hl', 'weight', 'tracking_em', 'line_height')          # what the breaker's path reads of an element (beside its box's width and height)
+
+
+def row_of(el, text, shape, ts, rec, how, screen):
+    e = {k: el[k] for k in READ if k in el}; e['name'] = ''; e['box'] = [0, 0, el['box'][2], el['box'][3]]
+    return dict(screen=screen, shape=shape, text_scale=ts, how=how, el=e, text=text, lines=[l.replace(WJ, '') for l in rec])
+
+
+def write_fixture(rows, counts):
+    from dk import strings as st
+    names = {str(st.names.name(i) or '').replace(NBSP, ' ').strip() for i in st.names.ids()}
+    import re, subprocess
+    marked = st.sentence_lines(); keys = sorted(k for k in st.keys() if st.text(k).replace(NBSP, ' ').replace(WJ, '') in marked) if hasattr(st, 'keys') and hasattr(st, 'text') else sorted(st.SENTENCE_LINES)
+    sha = subprocess.run(['git', 'log', '-1', '--format=%H', 'origin/main', '--', 'research/round7/compose/dk/measure.py'], capture_output=True, text=True).stdout.strip()
+    made = 'MADE BY tests/ui/breaks/record-lines.py --fixture from research/round7/compose/dk (the record\'s tool, read and run only). Never edit by hand.'
+    rules = dict(_note=made + ' little: dk/measure.py LITTLE (l.358), the little words a line does not end on. sentence_keys: the keys of dk/strings.py '
+                 'sentence_lines() (l.907 to l.911), whose words start each sentence on a line.', little=sorted(m.LITTLE), sentence_keys=keys)
+    json.dump(rules, open('src/ui/line-break-rules.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=2); open('src/ui/line-break-rules.json', 'a').write('\n')
+    head = dict(_note=made + ' The lines research/round7/compose/dk/measure.py gives every string of the carried layouts that it or the page sets on two lines or more, '
+                'by the path of research/round7/compose/compose.py (text_html, glue_last). A row: the element\'s keys the path reads, its box\'s width and height, '
+                'the shape and Text size of its file, the words, the record\'s lines; `differs` where the page broke them otherwise before the port; `n` how many '
+                'elements of the carried files the row stands for; `screen` the first of them. `how`: sentence, hl, dot (dk/measure.py broken), or icon: the words '
+                'beside an icon, which the tool hands a browser as they are, laid here by the record\'s breaker in the room the icon leaves (a square of the icon\'s height and the gap).',
+                command='node tests/ui/breaks/page-lines.mjs && DK_COMPOSE=/tmp/rec DK_REPO=$PWD python3 tests/ui/breaks/record-lines.py --fixture',
+                record=dict(file='research/round7/compose/dk/measure.py', last_commit=sha),
+                names=dict(all=len(names - {''}), of_two_words=sum(1 for n in names if ' ' in n), hyphened=sum(1 for n in names if re.search(r'[A-Za-z]-[A-Za-z]', n))),
+                counts=counts, rows=rows)
+    with open('tests/ui/breaks/record-lines.json', 'w', encoding='utf-8') as f:
+        f.write('{\n'); keys_ = [k for k in head if k != 'rows']
+        for k in keys_: f.write(f' {json.dumps(k)}: {json.dumps(head[k], ensure_ascii=False)},\n')
+        f.write(' "rows": [\n' + ',\n'.join('  ' + json.dumps(r, ensure_ascii=False) for r in rows) + '\n ]\n}\n')
+
+
 def wordsOf(lines): return [[q for q in l.replace(WJ, '').replace(NBSP, ' ').split() if q not in SEP] for l in lines]
 def key(text, w, s, n): return (text, round(w, 2), round(s, 3), n)
 
 
 def main():
-    src = sys.argv[1] if len(sys.argv) > 1 else 'out/work/breaks/page.jsonl'
+    args = [a for a in sys.argv[1:] if not a.startswith('--')]; fixture = '--fixture' in sys.argv[1:]; rows = {}
+    src = args[0] if args else 'out/work/breaks/page.jsonl'
     n = collections.Counter(); screens = collections.defaultdict(collections.Counter); why = collections.Counter(); shapes = collections.Counter(); out = []
     for line in open(src, encoding='utf-8'):
         f = json.loads(line); ts = float(f.get('text_scale') or 1); n['files'] += 1
@@ -110,7 +154,11 @@ def main():
             try: rec, how = record(el, e['text'], e['size'], ts, f['shape'])
             except Exception as x: n['the record\'s tool raised'] += 1; why[f'raised {type(x).__name__}'] += 1; continue
             if rec is None: n['room not known here'] += 1; why[how] += 1; continue
-            if len(rec) > 1 or len(g['page']) > 1: n['on two lines or more by either'] += 1
+            if len(rec) > 1 or len(g['page']) > 1:
+                n['on two lines or more by either'] += 1
+                r = row_of(el, e['text'], f['shape'], ts, rec, how, f['screen']); rk = json.dumps([r['el'], r['shape'], r['text_scale'], r['text']], sort_keys=True)
+                r = rows.setdefault(rk, r); r['n'] = r.get('n', 0) + 1
+                if wordsOf(rec) != wordsOf(g['page']): r['differs'] = True
             if wordsOf(rec) == wordsOf(g['page']): continue
             kind = ('more lines by the record' if len(rec) > len(g['page']) else 'more lines by the page' if len(rec) < len(g['page']) else 'the same count, other breaks')
             other.add(k); n['BREAK OTHERWISE'] += 1; screens[f['screen']][kind] += 1; why[f'{how}: {kind}'] += 1; shapes[f"{f['shape']} x{ts:g}"] += 1
@@ -120,6 +168,11 @@ def main():
         n['words drawn on two lines or more'] += sum(1 for it in f['items'] if len(it['page']) > 1)
     os.makedirs('out/work/breaks', exist_ok=True)
     json.dump(out, open('out/work/breaks/differ.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
+    if fixture:
+        rs = sorted(rows.values(), key=lambda r: (r['screen'], r['shape'], r['text_scale'], r['text'], json.dumps(r['el'], sort_keys=True)))
+        write_fixture(rs, dict(files=n['files'], words_drawn=n['words drawn by the page'], rows=len(rs), rows_that_differ=sum(1 for r in rs if r.get('differs')),
+                               elements_that_differ=n['BREAK OTHERWISE'], screens_that_differ=len(screens)))
+        print('fixture: tests/ui/breaks/record-lines.json', len(rs), 'rows,', sum(1 for r in rs if r.get('differs')), 'differ; src/ui/line-break-rules.json')
     distinct = {(d['screen'], d['who'].split(' > ')[-1], json.dumps(d['record']), json.dumps(d['page'])) for d in out}
     print('record-lines:', ', '.join(f'{k} {v}' for k, v in n.items()))
     print('distinct (screen, element, record lines, page lines):', len(distinct), '; distinct strings:', len({' '.join(sum(wordsOf(d['record']), [])) for d in out}))

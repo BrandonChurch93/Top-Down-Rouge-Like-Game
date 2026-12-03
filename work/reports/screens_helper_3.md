@@ -2,6 +2,97 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
+## LINE BREAKS, STEP 1: THE MEASURE (Dec 3, 2026, 12:22 PM MT)
+
+The lead's ruling of 12:14 PM MT, step 1: on every string of the carried layouts, the lines the record's own
+tool gives beside the lines the page gives today; how many break otherwise, and on which screens.
+
+MEASURED with the files 8152164a5 holds (both runs ended by 12:21 PM MT, this machine's clock; the two
+commands are in the head of `tests/ui/breaks/record-lines.py`):
+
+- 3,093 files; 77,480 elements with words; 56,347 words drawn by the page (G's own count), every one of them
+  answered to by an element (0 not), 3,700 of them on two lines or more.
+- **1,196 of the 56,347 words drawn break otherwise**, on 37 screens. At Text size 100% alone: 390, on 31
+  screens. They are 131 different strings (405 different element-and-lines on a screen).
+- By shape and Text size: computer 97, 86, 152 (100%, 125%, 150%); iPad 98, 89, 116; sideways phone 73, 58,
+  82; upright phone 122, 129, 94.
+- By the record's rule that made the lines: `sentence` (rules.json `sentence_first`, with `sentence_even`
+  and `pair_last_word`) 1,149: the same count of lines with other breaks 1,131, a line more by the record 17,
+  a line more by the page 1. An icon beside the words 40 (below). `hl` 6 (found_banner: the weapon's name
+  alone on the last line). `dot` 1 (world_map: the separator dot gives way to a line end).
+
+The screens, each with its count:
+
+- codex_bestiary 127: the same count, other breaks 120, more lines by the record 7
+- evolve_fuse_choice 93: the same count, other breaks 93
+- buy_confirm 89: the same count, other breaks 89
+- level_up 88: the same count, other breaks 88
+- settings 78: the same count, other breaks 77, more lines by the record 1
+- store 75: the same count, other breaks 75
+- upgrades 66: the same count, other breaks 66
+- import_save 58: the same count, other breaks 58
+- codex_achievements 48: the same count, other breaks 48
+- resume_panel 43: the same count, other breaks 37, more lines by the record 6
+- banish_confirm 41: the same count, other breaks 41
+- save_notices 36: the same count, other breaks 30, more lines by the record 6
+- refund_confirm 33: the same count, other breaks 31, more lines by the record 2
+- controller_lost 25: the same count, other breaks 25
+- land_rules 25: the same count, other breaks 25
+- codex_armoury 22: the same count, other breaks 22
+- main_menu 22: the same count, other breaks 12, more lines by the record 10
+- delete_save 21: the same count, other breaks 21
+- teach_captions 21: the same count, other breaks 21
+- chest 20: the same count, other breaks 20
+- fusion 19: the same count, other breaks 19
+- evolution 17: the same count, other breaks 17
+- land_view 16: the same count, other breaks 15, more lines by the record 1
+- abandon_confirm 15: the same count, other breaks 12, more lines by the record 3
+- leave_prompt 14: the same count, other breaks 14
+- stable 13: the same count, other breaks 13
+- end_run_confirm 12: the same count, other breaks 11, more lines by the record 1
+- restart_confirm 12: the same count, other breaks 11, more lines by the record 1
+- pause 10: the same count, other breaks 10
+- outfitter 8: the same count, other breaks 8
+- found_banner 6: more lines by the record 6
+- victory 6: more lines by the record 3, the same count, other breaks 3
+- defeat 4: the same count, other breaks 3, more lines by the record 1
+- title 4: more lines by the record 4
+- world_map 4: the same count, other breaks 3, more lines by the record 1
+- kit_swatch 3: the same count, other breaks 2, more lines by the page 1
+- remap_keys 2: the same count, other breaks 2
+
+How it is measured. The page: `tests/ui/breaks/page-lines.mjs` composes every file in its own shape's window
+in a browser (compose.ts as the app calls it) and breaks each word with the canvas and the painter's own
+style of it (`CanvasTextMetrics.measureText`, the kit's face loaded). The record:
+`tests/ui/breaks/record-lines.py` runs research/round7/compose/dk/measure.py as it is (read out of git into
+/tmp/rec, with the record's rules.json, styles.json and fonts; nothing of research/ checked out or edited)
+on each element, by compose.py's own path (text_html l.931-939, glue_last l.801-846, the room l.1373-1392).
+A word of the page and an element are one where the words, the room, the size and the lines agree; lines are
+compared word by word. 58,848 elements were compared (some stand for one drawn word together: an element not
+drawn that has the words, room and size of one that is); 18,626 elements are not drawn as words; 6 hidden.
+
+SEEN, one proof: gallery/abandon_confirm/abandon_and_ride_upright_phone.webp reads "You keep 266 gold." /
+"No survival or clear bonuses.", the lines my run of the record's tool gives; the page gives "You keep 266
+gold. No survival or clear" / "bonuses.". G's own find (level_up, "Sharpens every weapon" / "you carry.") is
+among the 1,196.
+
+THE 40 WITH AN ICON are no rule of the breaker: with an icon beside the words the record's tool hands the
+browser the words as they are and the browser wraps them in what the icon leaves; the page wraps them at the
+whole room (paint.ts `word`, `wordWrapWidth` the item's rect). On resume_panel 14, main_menu 10, save_notices
+4, title 4, victory 3, settings 2, defeat 1, land_view 1, teach_captions 1. STATED: my count takes the icon
+for a square of its height and its gap, as the record's glyphs are; a wider picture would leave less. Cure:
+mine, in the painter (the room less the icon and the gap), with step 2.
+
+FOUND beside it, READ not measured: the page draws no letter spacing. The record writes
+`letter-spacing:<tracking_em>em` (compose.py l.943) for title, title_red, heading, the four button styles,
+the two tab styles and ink_tag (0.01 to 0.03 em); paint.ts and compose.ts hold no `letterSpacing`. A word of
+those styles is narrower on the page than on the proof by that much a letter. Not asked; named to G.
+
+STEP 2 (the lead: "If some differ: YES, yours"): `src/ui/line-break.ts`, a port of `broken`; the fixture is
+the record's lines of every such string, made by the command above; every row equal on the page; a red
+control. The call in compose.ts is G's: asked of G by mail which of the two (G cuts it, or gives me the word
+for that line).
+
 ## PAINT: THE ONE-COLOUR TREATMENTS' SHADOW; THE LINE OF 1.2 SEEN (Dec 3, 2026, 12:11 PM MT)
 
 Head b5a968ddc holds origin/agent/screens fe418fb6 (G's `LINE_HEIGHT` 1.2 and `unit` on a word's item) and
