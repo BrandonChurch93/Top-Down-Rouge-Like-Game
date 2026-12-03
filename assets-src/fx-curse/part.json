@@ -1,0 +1,25 @@
+{
+  "part": "fx-curse",
+  "pack": "common",
+  "size": {
+    "px": 800,
+    "setting": "w_curse_jump_range_L"
+  },
+  "anchor": [
+    512,
+    512
+  ],
+  "alpha": "asis",
+  "frames": [
+    {
+      "name": "vine",
+      "file": "pieces/vine.png",
+      "from": "original/t1_curse.png"
+    },
+    {
+      "name": "strike",
+      "file": "pieces/strike.png",
+      "from": "original/t1_curse.png"
+    }
+  ]
+}

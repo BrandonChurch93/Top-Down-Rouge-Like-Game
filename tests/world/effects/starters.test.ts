@@ -4,10 +4,13 @@ import { describe, expect, it } from 'vitest';
 import type { WorldItem, WorldSink } from '../../../src/contracts/world';
 import { settingNumber, settingNumbers } from '../../../src/data/index';
 import type { EffectSettings, FrameBook } from '../../../src/world/effects/steel';
-import { ARROW_PART_SETTING, FLAIL, FLAIL_PART, FLAIL_PART_SETTING, LANCE, LANCE_PART, LANCE_PART_SETTING, LONGBOW_PART, arrowFlight, flailBall, lanceThrust } from '../../../src/world/effects/starters';
+import { ARROW_PART_SETTING, FLAIL, FLAIL_PART, FLAIL_PART_SETTING, LANCE, LANCE_PART, LANCE_PART_SETTING, LONGBOW_PART, SUNDER, SUNDER_PART, SUNDER_PART_SETTING, arrowFlight, flailBall, lanceThrust, sunderBurst } from '../../../src/world/effects/starters';
+import { sunderLifeTicks } from '../../../src/world/effects/index';
 import lancePart from '../../../assets-src/fx-lance/part.json';
 import flailPart from '../../../assets-src/fx-flail/part.json';
 import longbowPart from '../../../assets-src/fx-longbow/part.json';
+import sunderPart from '../../../assets-src/fx-sunder/part.json';
+import sunderPieces from '../../../assets-src/fx-sunder/pieces/index.json';
 import flailPieces from '../../../assets-src/fx-flail/pieces/index.json';
 import arrowPieces from '../../../assets-src/fx-longbow/pieces/index.json';
 
@@ -26,11 +29,14 @@ const dim = (): EffectSettings => ({ blood: true, brightness: 0.5 });
 const item = (over: Partial<WorldItem>): WorldItem => ({ kind: 'trace', id: 1, x: 0, y: 0, x2: 0, y2: 0, size: 0, size2: 0, angle: 0, arc: 0, facing: 1, look: '', form: '', t: 0, value: 0, flags: 0, ...over } as WorldItem);
 // a book in the pack's manner: sizes in L for the part's setting; the lance's pieces end on their anchor
 const LANE = settingNumber('w_lance_lane_width_L');
+// the burst's canvas is three of its rim's radii across in this book (the pack's is its own)
+const BURST = settingNumber('w_lance_burst_radius_L_evolved');
 const book: FrameBook = (name) => {
   if (name === `${LANCE_PART}/thrust-tip`) return { wL: LANE * 1.5, hL: LANE, ax: 1, ay: 0.5 };
   if (name === `${LANCE_PART}/thrust-body` || name === `${LANCE_PART}/after`) return { wL: LANE * 5, hL: LANE * 0.9, ax: 1, ay: 0.5 };
   if (name === `${FLAIL_PART}/ball`) return { wL: 0.8, hL: 0.8, ax: 0.5, ay: 0.5 };
   if (name === `${FLAIL_PART}/chain`) return { wL: 0.9, hL: 0.14, ax: 0.5, ay: 0.5 };
+  if (name === `${SUNDER_PART}/burst`) return { wL: BURST * 3, hL: BURST * 3, ax: 0.5, ay: 0.5 };
   if (name === `${LONGBOW_PART}/arrow`) return { wL: 0.96, hL: 0.15, ax: 0.89, ay: 0.5 };
   return null;
 };
@@ -198,5 +204,62 @@ describe("the Longbow's arrow", () => {
     expect(still[0]!.sx).toBeCloseTo(1.92, 12);
     expect(run(paint, item({ x: 5, y: 5, x2: 4, y2: 4, size: 0 }))).toEqual([]);
     expect(run(arrowFlight(() => null, r), item({ x: 5, y: 5, x2: 4, y2: 4, size: r }))).toEqual([]);
+  });
+});
+
+describe("the Sunder's burst (the evolved Lance)", () => {
+  const paint = sunderBurst(book, bright, BURST);
+  const burst = (over: Partial<WorldItem>, p = paint): Laid[] => run(p, item({ x: 7, y: 2, size: BURST, ...over }));
+  it('its part sizes the rim by the burst radius of the data, never grown from the painted rim, in the pack common', () => {
+    expect(sunderPart.part).toBe(SUNDER_PART);
+    expect(sunderPart.size.setting).toBe(SUNDER_PART_SETTING);
+    expect(sunderPart.pack).toBe('common');
+    expect(sunderPart.alpha).toBe('asis');
+    expect(sunderPart.anchor).toEqual([sunderPieces.canvas / 2, sunderPieces.canvas / 2]);
+    expect(sunderPart.size.px).toBe(sunderPieces.rimPx);
+    expect(sunderPieces.rimOnCanvas).toBe(sunderPieces.rimPx);
+    for (const r of sunderPieces.rimPainted) expect(sunderPieces.rimPx).toBeLessThanOrEqual(r);
+    expect(sunderPieces.reachPx).toBeLessThan(sunderPieces.canvas / 2);
+  });
+  it('lays nothing without a radius or its frame', () => {
+    expect(burst({ size: 0 })).toEqual([]);
+    expect(run(sunderBurst(() => null, bright, BURST), item({ size: BURST }))).toEqual([]);
+    expect(run(sunderBurst(book, bright, 0), item({ size: BURST }))).toEqual([]);
+  });
+  it('is laid twice on the middle of the circle, as paint and then as light', () => {
+    const l = burst({ t: 0 });
+    expect(l.map((p) => p.add)).toEqual([false, true]);
+    for (const p of l) { expect([p.x, p.y]).toEqual([7, 2]); expect(p.frame).toBe(`${SUNDER_PART}/burst`); }
+    expect(l[0]!.alpha).toBeCloseTo(SUNDER.body);
+    expect(l[1]!.alpha).toBeCloseTo(SUNDER.glow);
+  });
+  it('is thrown open to the circle that hurts and never past it: the rim lies on it from the share the picks name', () => {
+    // the book's canvas is three radii across: the rim is at a third of the width from the middle
+    const rim = (t: number): number => burst({ t })[0]!.sx / 3;
+    expect(rim(0)).toBeCloseTo(BURST * SUNDER.from);
+    let before = 0;
+    for (let t = 0; t < 1; t += 0.05) { const r = rim(t); expect(r).toBeGreaterThanOrEqual(before - 1e-9); expect(r).toBeLessThanOrEqual(BURST + 1e-9); before = r; }
+    expect(rim(SUNDER.outBy)).toBeCloseTo(BURST);
+    expect(rim(0.9)).toBeCloseTo(BURST);
+  });
+  it('is whole until its fade begins, then goes out, and is gone on its last tick', () => {
+    expect(burst({ t: SUNDER.fadeFrom })[0]!.alpha).toBeCloseTo(SUNDER.body);
+    const mid = burst({ t: (1 + SUNDER.fadeFrom) / 2 })[0]!.alpha;
+    expect(mid).toBeLessThan(SUNDER.body);
+    expect(mid).toBeGreaterThan(0);
+    expect(burst({ t: 1 })).toEqual([]);
+    expect(burst({ t: 4 })).toEqual([]);
+  });
+  it('scales with the radius the item carries, turns with its angle, and dims with the brightness', () => {
+    expect(burst({ t: 0.6, size: BURST * 2 })[0]!.sx).toBeCloseTo(burst({ t: 0.6 })[0]!.sx * 2);
+    expect(burst({ t: 0.6, angle: 1.25 }).map((p) => p.rot)).toEqual([1.25, 1.25]);
+    const d = burst({ t: 0 }, sunderBurst(book, dim, BURST));
+    expect(d[0]!.alpha).toBeCloseTo(SUNDER.body * 0.5);
+    expect(burst({ t: 0 }, sunderBurst(book, () => ({ blood: true, brightness: 2 }), BURST))[0]!.alpha).toBeCloseTo(SUNDER.body);
+  });
+  it('is a function of its item alone, and its life is whole ticks of the data', () => {
+    expect(burst({ t: 0.37 })).toEqual(burst({ t: 0.37 }));
+    expect(Number.isInteger(sunderLifeTicks())).toBe(true);
+    expect(sunderLifeTicks()).toBeGreaterThan(1);
   });
 });

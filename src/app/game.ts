@@ -30,6 +30,8 @@ import type { Core } from './core';
 import { PadReader } from './inputs/gamepad';
 import type { PadLike } from './inputs/gamepad';
 import { fieldNumbersPt } from './field-numbers';
+import { createDoorways } from './doorways/index';
+import { wireDoorways } from './doors';
 import { Focus, listsFor, takeIntent } from './inputs/intents';
 import type { Intent } from './inputs/intents';
 import { KeySteer, keyIntent, steerOn } from './inputs/keyboard';
@@ -111,7 +113,9 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
   // Reduce motion on `auto` follows the device (game-plan/BALANCE-feel.md l.467). A window asked for by name is a
   // reference window and no device: it asks for nothing, so a still or a recording is the same on every machine.
   const calm = options.window === undefined ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
-  const core = createCore({ window: askedWindow(options.window), seed: config.seed, buildCommit: config.hashes.config, deviceReduceMotion: calm?.matches ?? false, ...(saves === undefined ? {} : { saves }) });
+  // The doorways to what only a store build fills in, made once (game-plan/STORES.md section 4; src/app/doorways/index.ts).
+  const doors = createDoorways();
+  const core = createCore({ window: askedWindow(options.window), seed: config.seed, buildCommit: config.hashes.config, deviceReduceMotion: calm?.matches ?? false, packs: doors.packPages, ...(saves === undefined ? {} : { saves }) });
   // PICK (src/app/core.ts, `offered`): Export code lays the code on the clipboard, where the page has one; a page without says nothing.
   core.onExport = (code) => { void navigator.clipboard?.writeText(code).catch(() => undefined); };
   calm?.addEventListener('change', () => core.setDeviceReduceMotion(calm.matches));
@@ -427,11 +431,13 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
   };
   /** The window lost the keyboard: no keyup will come for a key that is down, so no key is held any more. */
   const onBlur = (): void => { keys.clear(); steerFromKeys(); };
-  const onHide = (): void => {
-    if (!document.hidden) return;
+  /** The game went out of sight (the page hidden, the phone's pause): no key is held, and the rules are told. */
+  const toBackground = (): void => {
     onBlur();
     if (core.data.on('pause_on_focus_loss')) core.press({ type: 'background' });
   };
+  const onHide = (): void => { if (document.hidden) toBackground(); };
+  let stopDoors: (() => void) | null = null;
   const onResize = (): void => { if (followsPage) { core.setWindow(realWindow()); fit(); } };
   const onPadGone = (): void => { /* seen at the next step by pollPad */ };
 
@@ -466,6 +472,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
     window.addEventListener('pointerup', onPointerUp);
     window.addEventListener('pointercancel', onPointerUp);
     document.addEventListener('visibilitychange', onHide);
+    // The phone's Back takes Escape's route (exact-rules l.147, I4); its pause is the hidden page's.
+    stopDoors = wireDoorways({ onTitle: () => core.screen().id === 'title', back: () => intent({ kind: 'pause' }), background: toBackground }, doors);
     window.addEventListener('resize', onResize);
     window.addEventListener('gamepaddisconnected', onPadGone);
     paint(0);
@@ -542,6 +550,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
       window.removeEventListener('pointerup', onPointerUp);
       window.removeEventListener('pointercancel', onPointerUp);
       document.removeEventListener('visibilitychange', onHide);
+      stopDoors?.();
       window.removeEventListener('resize', onResize);
       window.removeEventListener('gamepaddisconnected', onPadGone);
       scene.destroy();

@@ -77,6 +77,11 @@ export interface DrawItem {
   since: number | undefined;
   /** kind rider: the tick of his turn before `since` (src/contracts/world.ts, WorldItem.sinceBefore; kit/REQUESTS.md R22). */
   sinceBefore: number | undefined;
+  /**
+   * kind rider: the tick a whole flip to his facing would have begun for him to stand where he stands now;
+   * given wherever `since` is (src/contracts/world.ts, WorldItem.turnFrom).
+   */
+  turnFrom: number | undefined;
   hitAt: number | undefined;
   deadAt: number | undefined;
   /**
@@ -96,6 +101,8 @@ export interface DrawItem {
   card: string | undefined;
   /** kind shape: the kind of its geometry (src/contracts/world.ts, WorldItem.shape; kit/REQUESTS.md R24). */
   shape: string | undefined;
+  /** kinds hazard and warning: the kind of the printed footprint it is drawn from (src/contracts/world.ts, WorldItem.mark). */
+  mark: string | undefined;
   /** kind ground: a lord's locked ring as it is drawn (src/contracts/world.ts, WorldItem.lordRing). */
   lordRing: { x: number; y: number; r: number } | undefined;
   /**
@@ -115,8 +122,8 @@ export interface DrawItem {
 export function blankItem(): DrawItem {
   return {
     kind: 'ground', id: 0, x: 0, y: 0, x2: 0, y2: 0, size: 0, size2: 0, angle: 0, arc: 0, facing: 1, look: '', form: '', t: 0, value: 0, flags: 0,
-    speed: undefined, since: undefined, sinceBefore: undefined, hitAt: undefined, deadAt: undefined, clearedAt: undefined, brokenAt: undefined, liveAt: undefined, endAt: undefined,
-    state: undefined, stateSince: undefined, until: undefined, card: undefined, shape: undefined, lordRing: undefined,
+    speed: undefined, since: undefined, sinceBefore: undefined, turnFrom: undefined, hitAt: undefined, deadAt: undefined, clearedAt: undefined, brokenAt: undefined, liveAt: undefined, endAt: undefined,
+    state: undefined, stateSince: undefined, until: undefined, card: undefined, shape: undefined, mark: undefined, lordRing: undefined,
     wind: 0, windX: 0, windY: 0, windPart: false,
   };
 }
