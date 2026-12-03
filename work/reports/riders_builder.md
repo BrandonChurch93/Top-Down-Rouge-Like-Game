@@ -3,6 +3,44 @@
 Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time,
 read from `TZ=America/Boise date`.
 
+## RIDE DV15 (Dec 3, 2026, 2:42 AM MT), branch agent/riders
+
+The lead's order of 2:21 AM: ride the tree that holds origin/agent/data-views 6079b13bb (DV15 on main d39603596,
+t21), not main's own data set. The merge is 22602f531 (clean, no conflict mended).
+
+MEASURED, all on 22602f531:
+
+- `node bots/run.mjs --out bots/out/LA1.1.md`: exit 0, 60 of 60 rides reached an end without error. The table's
+  head: 20 seeds a rider (seeds 0 to 19), data eaac330b8a2ded0d26824c09d7083e4152a250d3490a742b972fc90282d85327,
+  build 22602f531, cap row computer; the tree holds main d3960359; the last commit of each module: rider
+  587b9964f, field ba5868bb6, weapons ade637fe8, enemies 81e9eb03b, director e1c8a8044, boss 42426d474, cards
+  d9fec88e8, chests 2dfc96edf.
+- `node bots/run.mjs --record replays`: exit 0, 3 of 3 recorded, each ending as its line says (none seed 0
+  clear at tick 40728; none seed 1 death at tick 11744; all seed 0 clear at tick 38078); 657,187 bytes together.
+- `npm run replay`: exit 0, 3 of 3 equal at every checkpoint and at the end, at 30, 60 and 120 pictures a second.
+- `node tools/determinism.mjs --replays-only`: exit 0, 3 of 3 equal over two plays.
+- `npm test`: 198 files, 2,698 passed, 0 failed, 35 skipped (it ran on the merge with the new replays in the
+  tree, while the table's ride ended; `npx vitest run tests/bots` again with the new table: 12 files, 159
+  passed). `npx tsc --noEmit` exit 0. `npm run build` exit 0 (698 files, 13,679,385 bytes, 0 outside addresses).
+- Against the table before t21 (main 5e0d6de6's, data c6ca5081): 24 of 43 judged cells moved their number; two
+  readings moved, both the no-upgrades rider's: health lost a minute, not met to at the edge (15.9% to 15.3%);
+  worst single minute, met to at the edge (60% to 50%). Readings now: 13 met, 5 at the edge, 5 not met.
+- Addendum 007, rule 9, rule 1 alone (t21's rules, DV15's data), by the riders of the table and not the six
+  rides of the boss agent's report (kiter, far, straight on two seeds: those are the bed's riders): the giant
+  killed in 15 of 20 runs by the no-upgrades rider (median 44.0 s) and in 20 of 20 by the all-upgrades rider
+  (median 12.0 s). The seconds shut in: NOT DONE, the riders have no measure of a pocket.
+
+How long a ride takes (MEASURED): the table's 60 rides alone on the machine, 575 s (the ride of Dec 2, before
+t21); here 1,047 s, with the replays' record, replay, determinism and the last nine minutes the whole npm test
+beside it on 4 cores. The record 114 s, `npm run replay` about 270 s, determinism about 120 s, npm test 439 s
+beside the ride (219 s alone before t21, 422 s alone on t21). From the order to the mail: about 22 minutes.
+
+The ride on d39603596's own data set (RIDE T21) was stopped at 40 of 60 rides by the same order; it left no
+table. Its replays were recorded, replayed (exit 0) and proved (determinism exit 0) and then dropped unpushed.
+
+STALE: `bots/out/levels.md` is still the table of 8c7da2501 (before t21, data c6ca5081). It is made again next.
+`node bots/run.mjs --check` was not run on this tree (it is a second whole ride).
+
 ## LEVELS, H2 (Dec 3, 2026, about 2:00 AM MT), branch agent/riders
 
 The lead's order of 1:28 AM (BUILD-19) stands over the H2 of 12:27 AM: the name `probe` is the measurement
