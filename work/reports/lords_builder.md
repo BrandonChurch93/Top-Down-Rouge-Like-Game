@@ -3,6 +3,81 @@
 Newest on top. Times in Mountain Time. MEASURED means I ran it and read the output; STATED means a line of
 the plan or of a mail; UNKNOWN means neither.
 
+## Sand Ridges 4: a ridge is dropped on an arena's boundary and at a stage's end, branch agent/landrule-ridges 3b3e5d9e (merged here as fe3848aa; this section is the commit above it), Dec 3, 2026, 4:31 PM MT
+
+A RULE MOVER (the lead's word of 4:05 PM MT): LA4 alone, at a boss's or a lord's ring and at a level's end.
+
+THE ORDER: my list of 2:08 PM, item 5 (the land rule LA4, by the lead's order of 9:26 AM: a file of my own a
+rule, each rule its own rev); the lead's 4:05 PM MT mail (QUESTION 1 yes: the rev on agent/landrule-ridges,
+its report here; "build it as you say in ridges.ts; name it a RULE MOVER").
+
+THE PLAN'S LINE: game-plan/ENEMIES-behaviours.md l.517, "Drop pending or live land effects on an arena
+boundary or stage end, not merely because their source gets hit"; l.269 says the same of a Venom Toad's
+glob and pool, "A boss boundary cancels both".
+
+WHAT IT HOLDS (one commit, 3b3e5d9e, four files):
+- src/sim/enemies/ridges.ts: `atBoundary(state)` (exported), read from the contract's own fields
+  (BossFight.stage, BossFight.warningUntil, Clock.held) and nothing of a boss's own: true on the warning's
+  last tick ("The tick the warning ends", types.ts; the boss's step comes after the enemies' in a tick and
+  locks the ring on it), in a fight that is over ('dying', 'dead') and while the clock is held 'cleared'.
+  On such a tick the rule's `tick` crumbles every ridge, pending or live (its crest is lowered on the same
+  tick, its site's rest goes with it), and `ended` pends none.
+- src/sim/boss/lords/frame.ts, `clearField`: a lord's clearing no longer spends a hazard of effect 'solid'.
+  FOUND while playing the rule in the lords' module: the lords' clearing spent every hazard in boss.move;
+  the clean-up of the same tick took the spent ridge out of the list before the rule's next tick, so the
+  rule never lowered its crest and the barrier stood on to its `until` with no hazard (MEASURED: the
+  test's first run, a barrier of the enemies' with no ridge after the clearing). The middle bosses'
+  clearing (src/sim/boss/index.ts) spends no hazard at all, so there the ridge stood to the lock and
+  through the fight; both now end on the tick the ring locks.
+- tests/sim/enemies/sand-ridges-arena.test.ts (new, 13 tests): which ticks are a boundary; a pending and a
+  live ridge on the warning's last tick; a warning not yet at its last tick drops nothing; a ridge inside a
+  fight and a break is left; the fight over (dying, dead, cleared); nothing pended on a tick that drops;
+  the site free again after; and in the game's own boss module (`lords`, the real enemies, the field's own
+  barriers, the loop's order) at a middle fight of LA4 and at its lord's: a ridge laid just before the
+  clearing outlives its carrier and the clearing, stands its crest to the tick before the lock, is gone on
+  the lock's tick and does not come back.
+- tests/sim/boss/lords/clearing-hazards.test.ts (new, 8 tests, lands 1 to 4): the clearing spends every
+  other hazard, in its tell and live, of the enemies and of the boss, with each effect of HAZARD_EFFECTS
+  but 'solid', on the clearing's tick and none before; a wall, pending and live, and its barrier are left.
+
+PICKS (2):
+1. ridges.ts, `atBoundary` (l.517 "an arena boundary" names no tick): the boundary is the wall's rise, the
+   lock, and its fall, the fight's end. Between the two ('fight', 'break') a ridge is left: none begins
+   there today (the field is cleared of carriers in the warning, the elites withdraw, and "arena helpers
+   keep the plain attack unless the fight explicitly calls for the land variant", l.517). To undo: the body
+   of the function.
+2. frame.ts, `clearField` (ENEMIES-lords.md l.26 "Clear existing hostile shots and damaging ground";
+   ENEMIES-bosses.md l.72): a hazard that stands as a wall is neither a shot nor damaging ground, and its
+   barrier is its maker's to lower; it is left to its maker. To undo: the one condition.
+
+RED CONTROLS, by hand, /tmp/faults_ridge4.py, each run alone on the two new files and put back (MEASURED,
+18 of 18 red): atBoundary never true (10 red); no drop in the rule's tick (8); no guard in `ended` (1); the
+warning's boundary a tick late (7); a tick early (6); the whole warning a boundary (7); a fight counted (3);
+a break counted (2); dying not counted (2); dead not counted (2); cleared not counted (2); only the live
+dropped (4); only the pending dropped (7); spent without the site's rest (3); the lords' clearing spending
+walls as before (5); spending nothing (8); leaving every effect (4); leaving the tells (4).
+
+MEASURED on agent/landrule-ridges before the commit (the tree of 3b3e5d9e): tsc --noEmit 0 lines; the list
+tests/sim/enemies, tests/sim/boss/lords, tests/sim/contract, tests/sim/integration, engine-math, no-clock:
+151 files passed, 2,376 passed, 29 skipped, 0 failed.
+MEASURED on fe3848aa (agent/lords): tsc 0 lines; npm run build exit 0; git merge-tree --write-tree clean
+with origin/main f7c9f80a and with origin/trial/t34 5e001e6f.
+MEASURED, the whole npm test, niced, alone, on a scratch never pushed (parents: origin/trial/t34 5e001e6f
+and fe3848aa, merged with no conflict, not committed), 4:12 PM to 4:30 PM MT: exit 0; plan-values --check
+equal; 710 files passed; 10,867 passed, 0 failed, 1 expected fail, 46 skipped, 13 todo
+(/tmp/t34z_npmtest22.out). LORD 21's run on the same trial tip was 708 files and 10,846: the two new files
+and their 21 tests.
+THE STORED RIDES: the whole run replays them and none moved (they are of LA1.1; the rule is LA4's).
+
+NOT DONE:
+- A middle boss's clearing still spends no hazard of the enemies' (src/sim/boss/index.ts, J's): a shot or
+  a patch of an ordinary body lives on past the clearing there. Told to J; not mine to change.
+- The last boss's Clear falls in the tick of his death and no enemies' step runs after it: a ridge that
+  stood in a last fight is never crumbled by the rule (none can stand there today, PICK 1).
+- D's frame has no call of a land rule in the clean-up, before the spent leave: a ridge another hand
+  spends after the enemies' step is still orphaned of its crest. One line to D.
+- R74's count on the landed tree: R74 cd5e18b9 is not an ancestor of main f7c9f80a (MEASURED at 4:31 PM MT).
+
 ## Rev 21, LORD SEAM (O126) and the gates' sound lines held (O445), branch agent/lords 3c249c8e (the code; this section is the commit above it), Dec 3, 2026, 4:00 PM MT
 
 THE ORDERS: the lead's 1:58 PM MT and 2:35 PM MT mails (my list of 2:08 PM, items 3 and 4); his 3:30 PM MT
