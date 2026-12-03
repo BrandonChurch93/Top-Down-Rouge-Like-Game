@@ -40,7 +40,12 @@ export const COLOUR = {
   shot: 0xfff7d6,
   arena: 0xb04cff,
   // Things on the ground.
-  gem: [0x4fd1ff, 0x53e07a, 0xff5fa8],
+  // The gems by tier, small to large: cyan, violet, emerald. HIS RULING (the manager's mail BUILD-22,
+  // Dec 3, 2026, 3:39 AM MT, point 2: all three tiers are PA3's, a cyan shard, a violet diamond, three
+  // emerald peaks; ruled against red; the colour words of game-plan/BALANCE.md l.351 and l.353 give way).
+  // The data names no colour of a gem but its edge (gem_edge_rgb): the three are the stand-in's own and
+  // end with the painted gems.
+  gem: [0x4fd1ff, 0x9a6bff, 0x35d07f],
   gemEdgeFallback: 0x141018,
   coin: 0xffd84a,
   pouch: 0xd9a441,

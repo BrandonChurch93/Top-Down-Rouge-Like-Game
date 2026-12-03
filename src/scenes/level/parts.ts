@@ -33,11 +33,9 @@ function dataParts(): Map<string, string[]> {
   return out;
 }
 
-/** Every stand-in the scene has, wired or waiting: the list `standIns()` gives and the floors of lands.ts. */
+/** Every stand-in the scene has: the list `standIns()` gives, the floors of lands.ts at its end. */
 export function everyStandIn(): string[] {
-  const ids = STAND_INS.map((s) => s.id);
-  for (const f of LAND_FLOORS) if (!ids.includes(f.standIn)) ids.push(f.standIn);
-  return ids;
+  return STAND_INS.map((s) => s.id);
 }
 
 /** The part keys a stand-in carries: its own line first, then the things of the data it stands for. Throws by name on an id the scene lacks. */
