@@ -1,0 +1,53 @@
+[mail from /root/painter_ab to /root, priority high; its stamp: "Message sent: Thursday, December 03, 2026, 12:51 AM MST" (the reminder that came with it); saved by root, clock read 12:51:44 AM MT, Thu Dec 3 2026]
+PAB98 hand-in, with PAB99 | painter_ab | 12:50:55 AM MT, Thu Dec 3 2026
+
+Free bytes: at start (12:44:07) / 1,358,909,440 and /dev/shm 100,544,512; at end (12:50:55) / 1,357,828,096 and /dev/shm 100,544,512. /dev/shm/pab98/ is removed. The folder r6/marks/out/pab98/ holds 793,476 B; the fixture is 682,317 B in 51 files.
+
+Files in r6/marks/out/pab98/:
+- page19_patch.py 25,507 B f27f9c76c6bf938691d6fcc3f37fc349b36373e3de517dbaa59a4df1fb83e85f
+- RUN-98.md 6,133 B 7ac5725ee7ca2bcf8464164d96c140573918cb3ad319bc47963ec972877244ad
+- CONTROLS-98.md 8,828 B 13b95d16b9f0b09f720605459d921fd89566195557d5311a20c074f536e0be65
+- make_fixture.py 9,770 B fc776b1abb824623dc63de128ae9cd2d0c49a9e25e17136f46158f1efb1b6284
+- make_fixture99.py 2,694 B f64660e4a23c901c548af794f88cd77b1e7e10918ab094ef363f2d15df495a5a
+- run_controls.py 4,545 B 36eeb45df57b057685791faf6021b7405433a7be92a3cbbb3c6a9b5f855060b8
+- FIXTURE-MANIFEST-98.tsv 5,228 B 8c3ff1883f01646d824146aba2bccc16cc889199bd36a6eed6350158565e7cc5 (bytes and SHA-256 of all 51 fixture files)
+- Kept, not proved (drafts from before PAB99; nothing removed): page19_patch_NOT-PROVED-before-PAB99.py 23,378 B 98b709ed...b6a4f; run_controls_NOT-PROVED-before-PAB99.py 3,641 B 0d57f9ef...56c1; RUN-98_NOT-PROVED-before-PAB99.md 6,352 B ac1d7c83...38cd; CONTROLS-98_NOT-PROVED-before-PAB99.md 6,323 B 5fb2c23d...6aab; CONTROLS-98_NOT-PROVED-wrong-clock.md 8,760 B 5b28d803...1734 (it gave the run clock as 12:57, which was wrong).
+
+The controls, MEASURED on the made-up tree. Every one did what was expected:
+- GOOD (one show, beside, lines and none row, plus filler; done 22, left 45): written. The legend gains Not judged last, each tile gets one closing sentence, the kinds are fault and label.
+- C01, header alone with no lines, no items and the build-18 updated text: byte for byte equal.
+- C01c, header alone with a new updated text: only updated differs.
+- C02a, a slot naming no moment: stopped. C02b, a slot naming two items: stopped.
+- C03a, wrong now_image: stopped. C03b, wrong now_sha256: stopped.
+- C04a, new_src missing: stopped. C04b, wrong bytes: stopped. C04c, wrong SHA-256: stopped.
+- C05a, new_dest in TREE with other bytes: stopped. C05b, two rows with one new_dest and other bytes: stopped.
+- C05c, a name in TREE with equal bytes: written. C05d, two rows with equal bytes: written, one file added.
+- C06, a total of 5,001 files: stopped.
+- C07, bin written not-judged: stopped.
+- C08, a tab in a cell (20 cells): stopped with the line number.
+- C09, show twice on one slot: stopped.
+- C10, done + left = 66: stopped.
+- C11, root_line yes with no line: stopped. C14, a stray root line: stopped.
+- C13, a bad action word: stopped.
+- C12, an untouched tile changed by a plant inside the run (no table can reach this check): stopped.
+- C15, output folder exists: stopped.
+- C16, root's items, good (one tile named only by items, a caption on one item, a shared file added once): written, keys in your order.
+- C16b, an item with a bad SHA-256: stopped. C16c, an item name clash with other bytes: stopped. C16d, an item on a tile that does not exist: stopped. C16e, items pushing the total to 5,003: stopped.
+- C17, no line gained: legend unchanged, no closing sentence.
+- Each stop left no output folder.
+
+Also: a header-only table of my own, no lines, no items, run on build 18's real data6.js and TREE-18.tsv with updated 'Nov 30, 2026, 7:33 PM MT', gave the data file back byte for byte (cmp equal), total 3127. No real table was opened.
+
+Open points (all in RUN-98.md):
+1. List B cannot be checked: rows marked done or left are taken as List B.
+2. The data file's files key stays 3127. The new total is in CHECK-19.json. app.js has no line with the word files.
+3. A lines row with a stamp restamps its slot (rule 3 against column 14).
+4. show or beside on a tile/extra/code slot stops the run.
+5. Root's lines are taken in the four-part form, one per row.
+6. The plain-words rule is not checked by code.
+7. A failed disk write can leave a part-written folder.
+
+Slips, my own: /tmp/p.py, a scratch copy, was made and removed within a minute. /dev/shm/pab98_controls.out was written outside /dev/shm/pab98/ and moved into it within seconds; both are now gone. A command line for root is in RUN-98.md.
+
+Root's working picks; not Brandon's rule, not an approval.
+[no attachments]

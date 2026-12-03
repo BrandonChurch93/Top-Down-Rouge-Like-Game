@@ -1,0 +1,31 @@
+{
+  "note": "The sample list (game-plan/PACKS.md section 10, P2C-185 b): three sample packs for the proof build and the pictures only, made of things the game already has. Only the test adapter loads it. Names, lines and what each gives are the plan's table and the composed layouts of the pack pages (src/packs/layouts/).",
+  "packs": [
+    {
+      "id": "sample_a", "appleId": "sample.pack.a", "googleId": "sample.pack.a",
+      "name": "Sample Pack A", "line": "Sample only. Not a real pack.",
+      "picture": "art/cache/LA1.webp",
+      "gives": ["knight_lance", "armour_tourney_champion", "dye_steel", "banner_charging_boar", "card_frame_riveted_iron", "horse_cloth_midnight_chevrons"],
+      "order": 1, "sample": true
+    },
+    {
+      "id": "sample_b", "appleId": "sample.pack.b", "googleId": "sample.pack.b",
+      "name": "Sample Pack B", "line": "Sample only. Not a real pack.",
+      "picture": "art/cache/LA2.webp",
+      "gives": ["spiked_flail", "armour_lion_knight"],
+      "order": 2, "sample": true
+    },
+    {
+      "id": "sample_long", "appleId": "sample.pack.long", "googleId": "sample.pack.long",
+      "name": "Sample pack of 25 letters", "line": "Sample line at the longest a line may be: 45.",
+      "picture": "art/cache/LA3.webp",
+      "gives": ["longbow", "pyre_nova", "armour_raven_knight", "armour_old_legion", "dye_frost", "dye_storm", "banner_silver_crescent", "banner_black_raven", "card_frame_gold_filigree", "card_frame_castle_stone", "horse_cloth_amber_steps", "horse_cloth_ivory_loops"],
+      "order": 3, "sample": true
+    }
+  ],
+  "store": {
+    "note": "What the test adapter's store holds at the start: the price strings of the plan's table and the one sample that is owned.",
+    "prices": { "sample_a": "$0.00", "sample_b": "$0.00", "sample_long": "Rp 249.000,00" },
+    "owned": ["sample_b"]
+  }
+}

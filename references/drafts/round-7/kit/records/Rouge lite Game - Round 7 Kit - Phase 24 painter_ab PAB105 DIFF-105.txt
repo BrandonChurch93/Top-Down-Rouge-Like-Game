@@ -1,0 +1,315 @@
+--- ../pab103/page19_patch5.py	2026-12-03 08:59:52.363989818 +0000
++++ page_patch6.py	2026-12-03 10:25:46.403989818 +0000
+@@ -1,12 +1,13 @@
+ #!/usr/bin/env python3 -B
+-"""page19_patch5.py | PAB98 with PAB99 to PAB103 | lands PAGE-PLAN-24.tsv on build 18's data6.js.
++"""page_patch6.py | PAB98 with PAB99 to PAB105 | lands PAGE-PLAN-24.tsv on the data6.js of
++the build before N and makes build N (--build N).
+ 
+ Standard library only. Run with python3 -B.
+ Every check runs before anything is written. A failed check stops the run,
+ names the row, and leaves no output folder. Root's working picks; not
+ Brandon's rule, not an approval.
+ """
+-import argparse, copy, hashlib, json, os, sys
++import argparse, copy, hashlib, json, os, re, sys
+ 
+ PREFIX = 'window.RR6_DATA='
+ SUFFIX = ';\n'
+@@ -39,6 +40,27 @@
+     pass
+ 
+ 
++def find_entries(text, entries):
++    """PAB105 point 2: each entry found in text without regard to case, with
++    no letter and no digit directly before or after it."""
++    low = text.lower()
++    found = []
++    for e in entries:
++        el = e.lower()
++        start = 0
++        while True:
++            j = low.find(el, start)
++            if j < 0:
++                break
++            end = j + len(el)
++            if ((j == 0 or not low[j - 1].isalnum())
++                    and (end == len(low) or not low[end].isalnum())):
++                found.append(e)
++                break
++            start = j + 1
++    return found
++
++
+ def sha_file(path):
+     h = hashlib.sha256()
+     n = 0
+@@ -94,8 +116,14 @@
+ 
+ def main():
+     ap = argparse.ArgumentParser()
+-    ap.add_argument('--data', required=True, help="build 18's data6.js")
+-    ap.add_argument('--tree', required=True, help='TREE-18.tsv')
++    ap.add_argument('--build', default=None,
++                    help='N, the build being made: a whole number of 2 or more '
++                         '(required); the records are ADD-N.tsv, CHANGES-N.md, '
++                         'CHECK-N.json')
++    ap.add_argument('--data', required=True,
++                    help="the data6.js of the build before N")
++    ap.add_argument('--tree', required=True,
++                    help='the TREE file of the build before N')
+     ap.add_argument('--table', required=True, help='PAGE-PLAN-24.tsv')
+     ap.add_argument('--root-lines', default=None,
+                     help="root's lines file: path_row, a tab, the text (optional)")
+@@ -103,7 +131,12 @@
+                     help='pick lines file: path_row, a tab, the words (optional)')
+     ap.add_argument('--replace-lines', default=None,
+                     help='replace lines file: tile id, a tab, old text, a tab, '
+-                         'new text (optional)')
++                         'new text (optional). A line with a display field '
++                         'quotes the plan and is never replaced: the run stops '
++                         'on it.')
++    ap.add_argument('--plain-words', default=None,
++                    help='plain words file: one word or phrase on a line, no '
++                         'header (optional)')
+     ap.add_argument('--items', default=None,
+                     help="root's own items file, 9 columns (optional)")
+     ap.add_argument('--updated', required=True, help='the text for updated')
+@@ -117,6 +150,17 @@
+         checks.append({'check': name, 'result': 'passed', 'detail': detail})
+ 
+     try:
++        # PAB105 point 1: the build number is an input.
++        if a.build is None:
++            raise Stop('check build: --build N is required (the build being '
++                       'made)')
++        if not re.fullmatch(r'[1-9][0-9]*', a.build):
++            raise Stop(f'check build: --build {a.build!r} is not a whole number '
++                       f'(digits, no leading zero)')
++        N = int(a.build)
++        if N < 2:
++            raise Stop(f'check build: --build {N} is under 2')
++        P = N - 1
+         if os.path.lexists(a.out):
+             raise Stop(f'output folder exists: {a.out}')
+ 
+@@ -199,6 +243,7 @@
+ 
+         # ---- root's lines
+         rlines = {}
++        rl_line = {}        # line of the file -> path_row (PAB105)
+         for i, ln in enumerate(read_tsv_rows(a.root_lines, 'root lines')
+                                if a.root_lines else [], 1):
+             c = ln.split('\t')
+@@ -207,6 +252,7 @@
+             if c[0] in rlines:
+                 raise Stop(f'root lines line {i}: path_row {c[0]} twice')
+             rlines[c[0]] = c[1]
++            rl_line[i] = c[0]
+         missing = [r['path_row'] for r in rows
+                    if r['root_line'] == 'yes' and r['path_row'] not in rlines]
+         if missing:
+@@ -222,6 +268,7 @@
+         # ---- pick lines (PAB101 point 3)
+         by_pr = {r['path_row']: r for r in rows}
+         picks = {}
++        pk_line = {}        # line of the file -> path_row (PAB105)
+         for i, ln in enumerate(read_tsv_rows(a.pick_lines, 'pick lines')
+                                if a.pick_lines else [], 1):
+             c = ln.split('\t')
+@@ -240,6 +287,7 @@
+             if not words.strip():
+                 raise Stop(f'{w}: check pick line: path_row {pr} has empty words')
+             picks[pr] = words
++            pk_line[i] = pr
+         for r in rows:
+             if r['action'] == 'show' and r['path_row'] not in picks:
+                 raise Stop(f'{rid(r)}: check pick line: a show row without '
+@@ -281,9 +329,9 @@
+                 raise Stop(f'{w}: check replace: the new text is empty or equal '
+                            f'to the old text')
+             if 'display' in tl['faceLines'][hits[0]]:
+-                raise Stop(f'{w}: check replace: the line has a display field '
+-                           f'as well as its text; the format does not say '
+-                           f'whether display changes (RUN-103.md)')
++                raise Stop(f'{w}: check replace: the line has a display field; '
++                           f'a line with a display field quotes the plan and '
++                           f'is never replaced (RUN-105.md)')
+             replaces.append((tid, hits[0], old, new, w))
+         ok('replace lines', f'{len(replaces)} lines to replace'
+            if a.replace_lines else 'no replace lines file')
+@@ -351,7 +399,7 @@
+         for r in rows:
+             slot = r['slot']
+             if slot == '':
+-                # PAB101 point 1: a still build 18 does not show at all.
++                # PAB101 point 1: a still the build before N does not show at all.
+                 if r['action'] != 'none':
+                     raise Stop(f'{rid(r)}: check empty slot: action '
+                                f'{r["action"]!r}, not none')
+@@ -448,6 +496,63 @@
+         ok('new_src exists with the table bytes and SHA-256',
+            f'{sum(1 for r in rows if r["action"] in ("show", "beside"))} rows')
+         ok('new_dest is new or byte-equal', f'{len(adds)} files to add')
++
++        # ---- plain words (PAB105 point 2)
++        pw = None
++        if a.plain_words:
++            entries = []
++            seen_e = {}
++            for i, ln in enumerate(read_tsv_rows(a.plain_words, 'plain words'), 1):
++                w = f'plain words line {i}'
++                if not ln.strip():
++                    raise Stop(f'{w}: check plain words: an empty line')
++                if '\t' in ln:
++                    raise Stop(f'{w}: check plain words: the line holds a tab')
++                if ln.lower() in seen_e:
++                    raise Stop(f'{w}: check plain words: {ln!r} is given twice '
++                               f'(also on line {seen_e[ln.lower()]}, compared '
++                               f'without regard to case)')
++                seen_e[ln.lower()] = i
++                entries.append(ln)
++            texts = []          # (input file, row or line, part, text)
++            tf = f'table {a.table}'
++            for r in rows:
++                where = rid(r)
++                if r['action'] in ('show', 'beside'):
++                    texts.append((tf, where, 'new_name', r['new_name']))
++                if r['action'] in ('show', 'beside', 'lines') and r['stamp']:
++                    texts.append((tf, where, 'stamp', r['stamp']))
++                if r['lines']:
++                    for j, ln in enumerate(r['lines'].split(' || '), 1):
++                        _, scope, words, _ = parse_line(ln, f'{where} line {j}')
++                        texts.append((tf, f'{where} line {j}', 'scope', scope))
++                        texts.append((tf, f'{where} line {j}', 'words', words))
++            rlf = f'root lines {a.root_lines}'
++            for i, pr in rl_line.items():
++                _, scope, words, _ = parse_line(rlines[pr], f'root lines line {i}')
++                texts.append((rlf, f'root lines line {i}', 'scope', scope))
++                texts.append((rlf, f'root lines line {i}', 'words', words))
++            for i, pr in pk_line.items():
++                texts.append((f'pick lines {a.pick_lines}', f'pick lines line {i}',
++                              'words', picks[pr]))
++            for tid, pos, old, new, w in replaces:
++                texts.append((f'replace lines {a.replace_lines}', w, 'new text', new))
++            for it, tid, w in items:
++                for cn in ('code', 'new_dest', 'new_name', 'stamp', 'caption'):
++                    if it[cn]:
++                        texts.append((f'items {a.items}', w, cn, it[cn]))
++            texts.append(('command line', '--updated', 'updated', a.updated))
++            finds = []
++            for f_, where, part, txt in texts:
++                for e in find_entries(txt, entries):
++                    finds.append(f'{f_} | {where} | {part} | {e!r}')
++            if finds:
++                raise Stop(f'check plain words: {len(finds)} found in '
++                           f'{len(texts)} texts read:\n  ' + '\n  '.join(finds))
++            pn, ph = sha_file(a.plain_words)
++            pw = {'path': a.plain_words, 'bytes': pn, 'sha256': ph}
++            ok('plain words', f'{len(entries)} entries, {len(texts)} texts '
++               f'read, nothing found')
+         ok('no slot has show twice', f'{len(show_slots)} show slots')
+         ok('bins are one of the three words', 'all lines')
+ 
+@@ -485,7 +590,7 @@
+         for tid, pos, old, new, w in replaces:
+             tile_of(after, tid)['faceLines'][pos]['text'] = new
+ 
+-        changes = ['# CHANGES-19', '',
++        changes = [f'# CHANGES-{N}', '',
+                    'One line for each slot of the table, in table order: '
+                    'before, after, and the source of each gained line. '
+                    "Root's working picks; not Brandon's rule, not an approval.",
+@@ -500,7 +605,7 @@
+                 continue
+             t = tile_of(after, tid)
+             tgt = (t['moments'] if k is not None else t['extra'])[pos]
+-            # PAB101 point 4: the before is build 18's, not the build's.
++            # PAB101 point 4: the before is the build before N's, not the build's.
+             tb = tile_of(before, tid)
+             b18 = (tb['moments'] if k is not None else tb['extra'])[pos]
+             b_img, b_stamp = b18.get('image'), b18.get('stamp')
+@@ -587,7 +692,7 @@
+                                      'gained, or it has "Not judged" already)'))
+         changes.append(f'files key: {before["files"]} -> {after["files"]} '
+                        f'(TREE {tree_total} plus {len(adds)} new names in '
+-                       f'ADD-19.tsv)')
++                       f'ADD-{N}.tsv)')
+ 
+         # ---- after-checks
+         named = ({tid for _, tid, _, _, _, _ in plan if tid is not None}
+@@ -598,7 +703,7 @@
+         if len(before['tiles']) != len(after['tiles']):
+             raise Stop('check untouched tiles: tile count changed')
+         if after['files'] != tree_total + len(adds):
+-            raise Stop('check files key: after is not TREE plus ADD-19')
++            raise Stop(f'check files key: after is not TREE plus ADD-{N}')
+         allowed = {'updated', 'legend', 'groundMarks', 'tiles', 'tellKeys',
+                    'files'}
+         for key in set(before) | set(after):
+@@ -611,7 +716,7 @@
+         if tb != ta or gb != ga or after['legend'][:len(before['legend'])] != before['legend']:
+             raise Stop('check nothing else changes: tellKeys, groundMarks or '
+                        'legend changed outside the rules')
+-        # PAB103 point 3: a named tile keeps its build-18 lines.
++        # PAB103 point 3: a named tile keeps the lines of the build before N.
+         rep_at = {(tid, pos): new for tid, pos, _, new, _ in replaces}
+         for tid in sorted(named):
+             old_l = tile_of(before, tid)['faceLines']
+@@ -627,8 +732,8 @@
+                     g['text'] = f.get('text')
+                 if g != f:
+                     raise Stop(f'check old lines: tile {tid} line {j + 1} '
+-                               f'differs from build 18')
+-        ok('named tiles keep their build-18 lines (number, order, kind, text '
++                               f'differs from build {P}')
++        ok(f'named tiles keep their build-{P} lines (number, order, kind, text '
+            'but the replaced)', f'{len(named)} tiles, {len(replaces)} replaced')
+         ok('every tile the table does not name is equal before and after',
+            f'{len(tiles) - len(named)} tiles compared')
+@@ -651,7 +756,7 @@
+             'counts_written': bool(rows),
+             'data_equal_to_input': out_raw == data_raw}
+         return write_all(a, out_raw, adds, changes, checks, counts,
+-                         total_after, data_sha)
++                         total_after, data_sha, N, pw)
+     except Stop as e:
+         print(f'FAULT: {e}', file=sys.stderr)
+         print('Nothing was written.', file=sys.stderr)
+@@ -663,19 +768,20 @@
+         return 1
+ 
+ 
+-def write_all(a, out_raw, adds, changes, checks, counts, total_after, data_sha):
++def write_all(a, out_raw, adds, changes, checks, counts, total_after, data_sha,
++              N, pw):
+     os.mkdir(a.out)  # stops if it exists
+     with open(os.path.join(a.out, 'data6.js'), 'xb') as f:
+         f.write(out_raw)
+-    with open(os.path.join(a.out, 'ADD-19.tsv'), 'x', encoding='utf-8',
++    with open(os.path.join(a.out, f'ADD-{N}.tsv'), 'x', encoding='utf-8',
+               newline='\n') as f:
+         f.write('new_dest\tnew_src\tbytes\tsha256\n')
+         for d, s, n, h in adds:
+             f.write(f'{d}\t{s}\t{n}\t{h}\n')
+-    with open(os.path.join(a.out, 'CHANGES-19.md'), 'x', encoding='utf-8',
++    with open(os.path.join(a.out, f'CHANGES-{N}.md'), 'x', encoding='utf-8',
+               newline='\n') as f:
+         f.write('\n'.join(changes) + '\n')
+-    rec = {'tool': 'page19_patch5.py (PAB98 with PAB99 to PAB103)',
++    rec = {'tool': 'page_patch6.py (PAB98 with PAB99 to PAB105)',
+            'inputs': {'data': a.data, 'data_sha256': data_sha, 'tree': a.tree,
+                       'table': a.table, 'root_lines': a.root_lines,
+                       'items': a.items, 'pick_lines': a.pick_lines,
+@@ -688,7 +794,10 @@
+            'data6_js_out': {'bytes': len(out_raw),
+                             'sha256': hashlib.sha256(out_raw).hexdigest()},
+            'note': "Root's working picks; not Brandon's rule, not an approval."}
+-    with open(os.path.join(a.out, 'CHECK-19.json'), 'x', encoding='utf-8',
++    if pw is not None:
++        # PAB105 point 5: named among the inputs only with the file.
++        rec['inputs']['plain_words'] = pw
++    with open(os.path.join(a.out, f'CHECK-{N}.json'), 'x', encoding='utf-8',
+               newline='\n') as f:
+         json.dump(rec, f, ensure_ascii=False, indent=1)
+         f.write('\n')
