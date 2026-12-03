@@ -7,6 +7,7 @@
 // data. Another module is reached only through ctx.modules.
 import { enemyById, stepSeconds, takeId } from '../contract/index';
 import type { Coin, Ctx, EndRoute, Enemy, FieldModule, Gem, GroundThing, JsonObject, RunPhase, State, Vec } from '../contract/index';
+import { cos, hypot, sin } from '../../core/math';
 import { proseNumber, tacticalCarrierShares, tacticalItemChances } from '../../data/index';
 import type { SettingName } from '../../data/index';
 
@@ -342,7 +343,7 @@ function placeProp(state: State, ctx: Ctx, kind: string): void {
   const r = state.rider.pos;
   const id = takeId(state, 'prop');
   // PICK (the plan names no health of a breakable): hp is not used; a prop breaks at the rider's touch.
-  state.field.props.push({ id, pos: { x: r.x + Math.cos(angle) * far, y: r.y + Math.sin(angle) * far }, kind, hp: 0, radius: ctx.data.number('prop_small_radius_L') });
+  state.field.props.push({ id, pos: { x: r.x + cos(angle) * far, y: r.y + sin(angle) * far }, kind, hp: 0, radius: ctx.data.number('prop_small_radius_L') });
   if (kind === PROP.standard) {
     ownOf(state).propLoot[String(id)] = stream.next() < ctx.data.number('breakable_gold_pouch_chance') ? LINE.pouch : LINE.coin;
     rollPropItem(state, ctx, id);
@@ -553,7 +554,7 @@ export function pullSpeed(ctx: Ctx, age: number): number {
 function flyToward(pos: Vec, to: Vec, step: number, touch: number): boolean {
   const dx = to.x - pos.x;
   const dy = to.y - pos.y;
-  const d = Math.hypot(dx, dy);
+  const d = hypot(dx, dy);
   if (d <= touch + step) return true;
   pos.x += (dx / d) * step;
   pos.y += (dy / d) * step;
