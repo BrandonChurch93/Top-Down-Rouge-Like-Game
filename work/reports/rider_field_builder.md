@@ -2,6 +2,52 @@
 
 Branch `agent/rider-field`. Labels: MEASURED (run here: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## Dec 3, 2026, 9:37 AM MT: B WAY OUT 3 3645f790, B DEATH MOMENT 2a0e3dd5 (main d2f4fe5b merged; DV20; 3A5; the keg on the standard; addendum 012)
+
+Main held: d2f4fe5b (T30 LANDED), by the merge df35e222 (no rebase, no force; the merge commit ends with the trailer). Main has since moved to f9595466 (addendum 012, kit/addenda alone): read whole, not merged (the lead has not said that main moved).
+
+### B WAY OUT 3 (3645f790): the two lines owed after t30
+
+- DV20: `src/sim/rider/way-out.ts` reads the probe's two numbers by name: `settingNumber('route_probe_step_s')` and `settingNumber('route_probe_directions')`. The read of the card's raw words (namedInLine, enemyCards) and its PICK are gone: one PICK fewer in the file (6 now).
+- 3A5: the four words are the contract's, read from '../contract/index' and re-exported: `WAY_OUT_OUTCOMES`, and the types `Laid` (the contract's LaidShape), `WayOut`, `WayOutOutcome`. `RiderWayOut` is gone from `src/sim/rider/index.ts`; the rider's object is `RiderModule & Required<Pick<RiderModule, 'shoveWay' | 'rise' | 'wayOut' | 'tellWayOut'>>`. No name a caller uses changes; no rule of the probe changes.
+- `tests/sim/rider/way-out.test.ts`: the probe's two numbers are asked by the data's names (and still by the line's words); the rider carries the two as a RiderModule; WAY_OUT_OUTCOMES is the contract's own list.
+
+### B DEATH MOMENT (2a0e3dd5): addendum 012, rule 4 (the lead's word of 9:30 AM MT)
+
+- Where it is counted today: nowhere; it has no length. The rider's step 12 (`death`, src/sim/rider/index.ts) on the tick of the lethal hit with no revive left, and the rider's `overlayInput` on the press of Fall, call `field.endRun('death')` at once: the run is settled in that step (receipt, run.phase 'defeat', run.end, runEnded route 'death', checkpoint 'end').
+- PICK (one new, in the head of tests/sim/rider/death-moment.test.ts; addendum 012 rule 4 names the length and the first tick and no clock): the rider and the field settle at that tick as before; the moment is counted in gate ticks from the step of runEnded by whoever opens Defeat (G). No rule, no hash and no replay moves. To undo: a phase of the run in which the world ticks on through the moment, a word of the contract (the lead rules).
+- `tests/sim/rider/death-moment.test.ts` (new; real loop, buildModules, both bed seeds). MEASURED: the lethal step and the step of the press of Fall each give one runEnded of route 'death', phase 'defeat', run.end.tick the tick of the lethal hit, and one checkpoint 'end' whose gateTick is that step's gate tick and one; in the steps after it no world tick runs, the world's clock stands, run.end stands, and state.run.gateTick rises by one a step. death_moment_s is not read: the data's sha with the nine settings has not come.
+- Rule 8 (the rear hoof point): nothing changed; the pick of src/sim/rider/index.ts stands as built.
+- Mailed to G (screens_app_builder) at 9:33 AM MT: the same, in one mail.
+
+### The keg on the standard (owed by the lead's mail of 9:02 AM MT)
+
+MEASURED on a scratch tree in /tmp/rf-trial, never pushed: my 3645f790 merged with J2's origin/agent/boss-2 416773f0 (which holds J2's part, 824e409d, and main d2f4fe5b); `npx vitest run` of one scratch file, 4 rides, 4 passed. The real loop, buildModules, the Warchief's own levels, the wave's clock put one tick before its fight (J2's tests/sim/boss/warlord-ride.ts: fightOf, AtTheStandard over the bed's EveryTickRider), both bed seeds. The measure's hand lays one keg under the rider on the first step at which the standard is a target.
+
+| Ride | Keg laid before tick | Hit at tick | The standard's body (id 2) | Event amount | The role's standardHp | Killed | Its id at the ride's end |
+|---|---|---|---|---|---|---|---|
+| plain, LA1.6, seed 20261202 | 242 | 242 | 352.044 to 334.4418, not gone | 17.6022 = maxHp x the boss's share | 352.044 to 334.4418 | 0 | 2 |
+| plain, LA1.6, seed 20261203 | 242 | 242 | the same | the same | the same | 0 | 2 |
+| strong, LA1.9, seed 20261202 | 242 | 242 | 496.188 to 471.3786, not gone | 24.8094 | 496.188 to 471.3786 | 0 | 2 |
+| strong, LA1.9, seed 20261203 | 242 | 242 | the same | the same | the same | 0 | 2 |
+
+The Warchief took the keg's hit on the same tick (293.37 plain, the share; 300 strong, the cap). The standard did not topple by it. The rides ended with the knight's fall (ticks 805, 886, 1355, 1290); no enemyKilled of the standard's body in any. The scratch test is not in the repo: it reads J2's files, which main does not hold yet.
+
+### MEASURED
+
+- On 3645f790 (9:15 to 9:35 AM MT): `nice -n 15 npm test`: plan-values check and tsc passed; vitest 572 files: 571 passed, 1 failed; tests 8809 passed, 1 failed, 47 skipped, 14 todo; 1164 s. The one red: tests/ui/carry.test.ts, "the carry writes nothing under pipeline/compose/ ...", a timeout at 120 s (G's file, the same file as the red of the lead's trial of t30; the machine was shared with the scratch rides). Not mine; STATED to be the clone's, not looked into.
+- On 2a0e3dd5 (one new test file over 3645f790, no line of src): `npx tsc --noEmit` clean; `npx vitest run tests/sim/rider tests/sim/field tests/engine-math.test.ts tests/no-clock.test.ts`: 40 files, 759 passed, 0 failed; `npm run build` passed. No whole run on 2a0e3dd5.
+
+### PICKS
+
+way-out.ts 6 (one fewer: the read of the raw words), death-moment.test.ts 1 (new). The others as they stood.
+
+### NOT DONE
+
+- Nothing of rule 4 beyond the test: who counts the moment is G's by my pick, or the contract's if the lead rules the other reading.
+- A test of the keg on the standard in the repo: when J2's part is on main.
+- Main f9595466 is not merged.
+
 ## Dec 3, 2026, 9:01 AM MT: B KEG PART d24adc35 (a keg never kills a boss's part)
 
 Not ordered by the lead: a finding of J2 (boss_roles_builder) in my file, mailed to me at 8:49 AM MT, MEASURED by J2 in the real loop (LA1.6 and LA1.9, the Warchief's fight): a Powder Keg killed the Warchief's planted standard (form 'part' from J2's rev 824e409d; 'event' on main 7fcf9876), one enemyKilled with credit, stats.kills +1.

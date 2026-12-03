@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { each, kids, named } from '../../../src/ui/bind';
 import { rosters } from '../../../src/data/index';
 import { controlOf, isDark } from '../../../src/ui/binders/codex_armoury';
-import { BESIDE, LAND_PAGES, PAGES, bestiaryMoment, bind, bodiesOf, entryIn, fitsLand, landIn, landMoment, landOf, pagedIn, press, show, shownView, teachesRule, tilesOf, viewMoment } from '../../../src/ui/binders/codex_bestiary';
+import { BESIDE, LAND_PAGES, PAGES, bestiaryMoment, bind, bodiesOf, entryIn, fitsLand, landIn, landMoment, landOf, pagedIn, pairs, press, show, shownView, teachesRule, tilesOf, viewMoment } from '../../../src/ui/binders/codex_bestiary';
 import type { BestiaryView } from '../../../src/ui/binders/codex_bestiary';
 import { widths } from '../../../src/ui/own-words';
 import type { LayoutElement, LayoutFile } from '../../../src/ui/layouts';
@@ -69,7 +69,13 @@ describe('the land pages of the Bestiary (research/round7/compose/screens/codex_
       if (entry !== null) { expect(bestiaryMoment(entry), at).toBe(BESIDE[moment]); expect(fitsLand(entry, land), at).toBe(true); }
     }
     // A file that is no land's page names no land.
-    for (const { file, moment } of files) if (!pages.includes(moment)) expect(landIn(file.elements), moment).toBeNull();
+    // (A pair of the build's own is a land's page with a body's page beside it: codex_bestiary_pairs.test.ts.)
+    const paired = pairs();
+    for (const { file, moment } of files) {
+      const pair = paired.find((p) => p.moment === moment);
+      if (pair !== undefined) expect(landMoment(landIn(file.elements)!), moment).toBe(pair.landPage);
+      else if (!pages.includes(moment)) expect(landIn(file.elements), moment).toBeNull();
+    }
   });
 
   it('shows every land on every file of its page: its painting, its name, its lesson or its rule, its bodies in order, the met ones named, its chip lit', () => {
@@ -158,7 +164,8 @@ describe('the land pages of the Bestiary (research/round7/compose/screens/codex_
         const sample = entryIn(file.elements);
         const view: BestiaryView = { ...a, met: bodiesOf(land), land, ...(sample === null ? {} : { opened: bodiesOf(land).find((id) => fitsLand(id, land))! }) };
         const tiles = tilesOf(laid(file, view));
-        if (lines(tiles) !== lines(theirs)) continue;
+        // A page that took fewer columns for its names is the plan's (codex_bestiary_plan.test.ts), not this rule's.
+        if (tiles[0]!.tile.box![W] !== mine[0]!.tile.box![W] || lines(tiles) !== lines(theirs)) continue;
         held += 1;
         const open = theirs.find((t) => !isDark(t.tile))!.tile;
         for (const { tile } of tiles) {
@@ -175,7 +182,7 @@ describe('the land pages of the Bestiary (research/round7/compose/screens/codex_
     console.log(`bestiary: the names' rule held against the composed page of two lines ${held} times`);
   });
 
-  it('OWED: the names that do not fit their tile with every body of the land met, by name (a word wider than the tile: the lists take fewer columns there)', () => {
+  it('OWED: the names that do not fit their tile with every body of the land met, by name (a word wider than the tile at the fewest columns of the plan: the lists lay the wide tile there)', () => {
     const found: string[] = [];
     for (const { file, moment, family, size } of landFiles) {
       const sample = entryIn(file.elements);
@@ -229,13 +236,16 @@ describe('the Bestiary\'s reducer and its moment, with a land chosen', () => {
     }
   });
 
-  it('where a page stands beside the grid: a chip opens the land\'s page with a body of the kind composed beside it, or does nothing where none is met', () => {
+  it('where a page stands beside the grid: a chip opens the land\'s page with a body of the kind composed beside it, or does nothing where no file holds a page beside the land\'s', () => {
     for (const land of lands) {
       const fitting = bodiesOf(land).filter((id) => fitsLand(id, land));
       expect(fitting.length, land).toBeGreaterThan(0);
       const other = bodiesOf(land).find((id) => !fitsLand(id, land))!;
-      // None of the kind met: the chip does nothing.
-      expect(press({ ...a, met: [other] }, chip(land), true), land).toBeNull();
+      // None of the kind met: the land's first body not met, whose page is the plain one (the lock's detail),
+      // where the lists composed that page beside the land's; nothing where no file holds the two.
+      const none: BestiaryView = { ...a, met: [other] };
+      const first = bodiesOf(land).find((id) => id !== other)!;
+      expect(press(none, chip(land), true), land).toEqual(BESIDE[landMoment(land)] === PAGES.body ? { kind: 'stay', view: { ...none, land, opened: first } } : null);
       // One met: the land's page, that body opened beside it.
       const met = [other, fitting[fitting.length - 1]!];
       const chosen = press({ ...a, met }, chip(land), true)!;
