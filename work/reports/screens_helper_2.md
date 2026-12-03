@@ -6,6 +6,101 @@ tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a
 
 ## Revs (newest on top)
 
+### COMPOSER 5 (Dec 3, 2026, 7:55 AM MT): the gate over the other 35 modules, counts only
+
+- MEASURED, `lay.py <module> --prove`, one module at a time, three Text sizes, four shapes: 35 modules,
+  2256 of the planning's files rebuilt: 1764 byte-equal, 432 equal but for the root of a path, 60 differ,
+  0 not on origin/main. The table by module is in `pipeline/compose/README.md`.
+- The 60 that differ are `land_view`'s (5 moments): the `ref` line alone, MEASURED line by line. The planning's
+  module names `/tmp/land_view_ref/...` and the planning's files on main name `references/drafts/round-6/clean/...`;
+  the two disagree on main. The gate exits 1 for it and I did not teach the gate to pass it.
+- Two cures of `pipeline/compose/lay.py` on the way: ROOTS' third root (3dac8a21; `boss_warning` 12 files
+  now equal but for the root, was 12 differ) and a cache picture opened by its relative name (`land_rules`
+  84 equal, was "a layout not built").
+- With the 14 screens of COMPOSER 4: 49 modules, 3913 files, 3253 byte-equal, 600 equal but for the
+  root, 60 differ. The cache: 368 built, 368 equal to CACHE-SHA256.txt (807 listed), 0 differ.
+- This older section's "32 exit 0" line below is replaced by this one: 34 exit 0, `land_view` exit 1.
+- After the `lay.py` cure of this rev: `title --prove` run again, 84 equal; `node --test pipeline/tests`
+  130 pass, 0 fail. NOT DONE: the other 13 screens were not run again (the cure answers only for a path that
+  did not open before it: STATED by the code, not run).
+
+### STORE MEDALLION 1 (Dec 3, 2026, 7:50 AM MT): a turn is not shown on the Store's weapons; my pick for the lead's (3) taken back
+
+- MY PICK OF 7:38 AM MT WAS WRONG, and the line of O76 it came from ("the arrows are not drawn on the Store's
+  weapons tab") is not a thing owed. STATED by the planning's module, `research/round7/compose/screens/store.py`
+  `lay_preview`: `if tab == WEAPONS: scr.add(medallion(...))`, and its comment on the give-way order, "as
+  painted: the show (medallion, or figure on its plinth)". A weapon stands in a medallion; only a look stands
+  on the plinth between the two arrows. `tests/ui/binders/store.test.ts` already holds it against every file
+  ("the weapons in the medallion, each look on the plinth"). Arrows beside the medallion would be a form the
+  planning did not compose and the plan does not name. NEW PICK: nothing is composed for it.
+- A FAULT FOUND BY IT, MEASURED before the cure on all 12 files of the weapons' tab at the base text size
+  (tab_weapons, new_badge, weapons_found_none, four shapes): with a turn kept from a look's tab (my own PICK in
+  `g2/turn.ts`: the turn stays through a pick and a tab) the binder took the medallion's picture out and laid
+  the look's `PLACEHOLDER TURNED` in its place.
+- THE CURE (`src/ui/binders/store.ts`): on the weapons' tab `show` lays no turn (the medallion stands as at the
+  front) and `press` takes no arrow (null); the turn the view holds is kept and shows again on a look's tab.
+- MEASURED: `tests/ui/binders/g2-turn.test.ts` 8 passed (1 new: no arrow is composed on any file of the
+  weapons' tab, an arrow takes no press there, a turned view shows as the front's on all of them, the turn is
+  kept through the tab); tsc clean; vitest tests/ui tests/app tests/tools tests/packs
+  tests/engine-math.test.ts tests/no-clock.test.ts: 115 files passed, 0 failed; 1,569 passed, 0 failed,
+  2 skipped. NOT RUN: build, page-check, the whole npm test.
+
+### MAIN CARD 1 (Dec 3, 2026, 7:45 AM MT): the Resume card on Main tells the ride kept (G's ask of 7:27 AM MT)
+
+- `src/ui/binders/g2/account.ts` `rideOf(account)`: the saved ride whole where `account.run` is a SavedRun of
+  `src/ui/binders/fixtures/account.ts` (land, level, clock in ticks, weapons, relics); else none.
+- `src/ui/binders/main_menu.ts`: `MainView.ride?: SavedRun`, set by `viewOf`; `show` lays the card by the
+  Resume panel's own `show` (the land and its picture, the level, the clock, the build strip) where a ride is
+  saved and told. With no ride told the card stands as its file composes it (as before).
+- MEASURED: with the fixture's ride every file with a card (saved, second_tab,
+  cannot_save_saved_not_approved; 36 files) shows as composed; with another ride the card's land, level,
+  clock, picture and slots are that ride's, no box of the card moves, and nothing off the card changes.
+  tsc clean; vitest tests/ui tests/app tests/tools tests/packs tests/engine-math.test.ts tests/no-clock.test.ts:
+  115 files passed, 0 failed; 1,568 passed, 0 failed, 2 skipped. NOT RUN: build, page-check, the whole npm test.
+- NOT DONE: the app handing `account.run` as a SavedRun (G's); a ride saved at a boss (`atBoss`) shows the
+  clock as any other (the card has no piece for it in the files).
+
+### SCREEN ROAD 4 (Dec 3, 2026, 7:40 AM MT): the build's six banner moments and two turns bound; main 7fcf9876 (T29 LANDED) held
+
+- Holds: main 7fcf9876; G's carry 0505a22e (the second source `pipeline/compose/layouts`, each file
+  `notApproved: true` in its ledger) and G's 8d0e77af (tests/app/trouble.test.ts, the app's checks of the four
+  banner views); my 3dac8a21 (two more composed moments, 24 files) and 133d83c9 (the binders).
+- Title (`src/ui/binders/title.ts`): `momentOf` answers six moments, a fresh and a returning profile with no
+  trouble, under the storage banner and under the other tab's: `first_ride`, `first_ride_cannot_save`,
+  `first_ride_other_tab_not_approved`, `returning_main`, `returning_cannot_save_not_approved`,
+  `returning_other_tab_not_approved`. RIDE under the other tab's banner takes no press (exact rules H6; the
+  composed file lays it disabled); MAIN MENU opens Main under either banner.
+- Main (`src/ui/binders/main_menu.ts`): `momentOf` answers nine: the six of the planning and
+  `cannot_save_saved_not_approved`, `cannot_save_not_approved`, `other_tab_not_approved`.
+- The turn (`src/ui/binders/g2/turn.ts`, `STANDS`, `standTurned`): where a view's `turn` is not 0 the Stable
+  and the Outfitter show the build's composed stand-in for the figure's picture, read from the sibling moment
+  `stall_turned_not_approved` / `look_turned_not_approved` (the app hands `ctx.sibling`); with no sibling the
+  file stays. Stable: the stand-in takes the mount picture's own box in every file. Outfitter: in every file
+  whose plinth is the stand-in's own.
+- PICKS (3), all in `main_menu.ts` `momentOf`, exact rules H6 and H7 name no order of a banner and what else
+  Main shows: the other tab's banner wins over VIEW VICTORY and a lock tip (its moment alone dims what starts a
+  ride); VIEW VICTORY wins over the storage banner (no other control reaches the presentation owed); the
+  storage banner wins over a lock tip.
+- MEASURED on 8d0e77af: plan-values --check exit 0; tsc clean; vitest tests/ui tests/app tests/tools tests/packs
+  tests/engine-math.test.ts tests/no-clock.test.ts: 115 files passed, 0 failed; 1,565 passed, 0 failed,
+  2 skipped; node --test pipeline/tests 130 pass, 0 fail; the path-check diff against origin/main prints
+  nothing; src/data/MANIFEST.json not moved. MEASURED on 5607e5b8 (8d0e77af less one test file): build exit 0;
+  page-check `bound only=` title, main_menu, stable, outfitter: each exit 0, 32 PASS, 0 FAIL.
+- NOT RUN: the whole `npm test` (the trial is the judge).
+- NOT DONE: a lock tip or VIEW VICTORY beside a banner is not composed, so a locked door pressed under a
+  banner changes `tip` and shows nothing; the Outfitter's 6 ipad and sideways files of `focus_tab_grid` (a
+  moment no view asks for) keep the picture when turned; the Resume card on Main still shows the file's ride
+  (G's ask of 7:27, next); the Store's build moment (the lead's (3)).
+- NOT APPROVED: every file under `pipeline/compose/layouts/` and every moment whose name ends
+  `_not_approved`. Brandon has seen none of them.
+
+### The gate over the other 35 modules (Dec 3, 2026, background run, counts only)
+
+- MEASURED: 35 modules run through `lay.py --prove` with the real art, one at a time. 32 exit 0.
+  `boss_warning` exit 1: its 12 `warning_giant_*` files differ in the `ref` line alone, rooted at a third
+  planning root; that root is in ROOTS since 3dac8a21 and the module is NOT rerun yet. `land_rules` exit 2 and
+  `land_view` exit 1: logs NOT read yet. The totals of files are NOT summed yet.
+
 ### COMPOSER 4 (Dec 3, 2026, 7:05 AM MT): the composer on the planning's real art; 14 screens through the gate; the stand-in gone; the Outfitter's turn laid for O76, NOT APPROVED
 
 - Holds main 5e88c7a7 (the planning's `research/round7/compose/art/`, read only; a sparse pattern for that one

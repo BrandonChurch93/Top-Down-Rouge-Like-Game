@@ -1,0 +1,350 @@
+{
+ "screen": "Main menu, other_tab_view_victory_not_approved",
+ "screen_id": "main_menu",
+ "shape": "upright_phone",
+ "proposals": [
+  "The Title's painting is a marked placeholder and the rider is a layer of his own, whole in the room the lettering and the actions leave him: made smaller where a card stands, as painted (UI68-3_m2), never cut by a card, and not under 0.5 of his size on the shape. Why: no clean painting exists, and Main shows the look that is equipped (M5, M7).",
+  "In a read-only second tab the Resume card, LEVEL SELECT, UPGRADES and STORE are dimmed; STABLE and CODEX stay open and the focus goes to the first open entry (M33 dims starting, resuming and buying; looking is harmless). P2C-111 (b), as ruled: the banner of rule BN is the one reason line of rule DR here; the sentence is not drawn a second time by the doors. P2C-111 (c): with a banner the column may scroll at 100%; what goes under the fold is dimmed and cannot be pressed."
+ ],
+ "text_scale": 1.0,
+ "elements": [
+  {
+   "name": "PLACEHOLDER ART OWED: Title painting, 1179 x 2556 px",
+   "box": [
+    0.0,
+    0.0,
+    393.0,
+    852.0
+   ],
+   "fill": "rgba(120,40,160,.35)",
+   "stroke": "rgba(200,120,255,.9)",
+   "stroke_w": 1,
+   "bleed": true,
+   "children": [
+    {
+     "name": "placeholder words ART OWED: Title painting, 1179 x 2556 px",
+     "box": [
+      16.0,
+      176.0,
+      190.0,
+      48.0
+     ],
+     "text": "ART OWED: Title painting",
+     "free": true,
+     "style": "small",
+     "size": 12,
+     "scales": false
+    }
+   ]
+  },
+  {
+   "name": "rider layer (knight; Greatsword rider owed)",
+   "box": [
+    65.0,
+    353.5,
+    263.5,
+    180.5
+   ],
+   "picture": "art/cache/knight_1280.webp",
+   "fit": "contain",
+   "bleed": true
+  },
+  {
+   "name": "lettering crest",
+   "box": [
+    88.5,
+    232.0,
+    216.0,
+    57.0
+   ],
+   "children": [
+    {
+     "name": "lettering crest sprig left",
+     "box": [
+      0.0,
+      32.0,
+      89.0,
+      25.0
+     ],
+     "part": "panel.crest"
+    },
+    {
+     "name": "lettering crest sprig right",
+     "box": [
+      127.0,
+      32.0,
+      89.0,
+      25.0
+     ],
+     "part": "panel.crest",
+     "flip": "h"
+    },
+    {
+     "name": "lettering crest seal",
+     "box": [
+      79.5,
+      0.0,
+      57.0,
+      57.0
+     ],
+     "part": "seal",
+     "children": [
+      {
+       "name": "lettering crest seal star",
+       "box": [
+        15.0,
+        14.0,
+        27.5,
+        28.5
+       ],
+       "part": "seal.star.wax"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "lettering word",
+   "box": [
+    16.0,
+    285.0,
+    361.0,
+    53.5
+   ],
+   "style": "title",
+   "size": 44.5,
+   "scales": false,
+   "line_height": 1.2,
+   "text_key": "menu.title.logo",
+   "note": "Title lettering: STAND-IN, the word set by code; the painted lettering is art owed (LR246 (3)) and the kit holds no part for it"
+  },
+  {
+   "name": "lettering divider",
+   "box": [
+    41.0,
+    327.5,
+    311.0,
+    18.0
+   ],
+   "part": "divider"
+  },
+  {
+   "name": "wallet",
+   "box": [
+    218.0,
+    183.0,
+    103.0,
+    34.0
+   ],
+   "role": "read",
+   "part": "plate.wallet",
+   "icon": "icon.coin",
+   "icon_h": 18.0,
+   "gap": 4.0,
+   "pad": [
+    14.5,
+    14.5
+   ],
+   "style": "number_gold",
+   "size": 18,
+   "scales": true,
+   "text": "6,533",
+   "free": true
+  },
+  {
+   "name": "Settings",
+   "box": [
+    329.0,
+    176.0,
+    48.0,
+    48.0
+   ],
+   "role": "iconbox",
+   "part": "button.iconbox",
+   "icon": "icon.gear",
+   "icon_h": 24.0
+  },
+  {
+   "name": "VIEW VICTORY",
+   "box": [
+    25.0,
+    542.0,
+    343.0,
+    56.0
+   ],
+   "role": "primary",
+   "part": "button.disabled",
+   "state": "disabled",
+   "style": "button_on_gold",
+   "size": 32.0,
+   "scales": false,
+   "icon": "/home/user/workspace/tdr_r6/references/kit/parts/redraw/seal.seal.png",
+   "icon_h": 28.0,
+   "text_key": "menu.main.view_victory",
+   "note": "STAND-IN: the seal worn as this button's icon is the kit's `seal` without the star `seal.star.wax` that the library lays on every seal it draws: a button's icon is one picture."
+  },
+  {
+   "name": "LEVEL SELECT",
+   "box": [
+    25.0,
+    606.0,
+    343.0,
+    72.0
+   ],
+   "role": "secondary",
+   "part": "button.disabled",
+   "state": "disabled",
+   "kind": "second2",
+   "children": [
+    {
+     "name": "LEVEL SELECT word",
+     "box": [
+      0.0,
+      12.0,
+      343.0,
+      34.0
+     ],
+     "style": "button_on_iron",
+     "size": 28.0,
+     "scales": false,
+     "text_key": "menu.main.level_select"
+    },
+    {
+     "name": "LEVEL SELECT helper",
+     "box": [
+      10.5,
+      46.0,
+      321.5,
+      14.5
+     ],
+     "style": "small",
+     "size": 12,
+     "scales": true,
+     "text_key": "menu.main.land_line",
+     "vars": {
+      "land": "Borderland Keep",
+      "level": 10
+     }
+    }
+   ]
+  },
+  {
+   "name": "UPGRADES",
+   "box": [
+    25.0,
+    686.0,
+    343.0,
+    52.0
+   ],
+   "role": "secondary",
+   "part": "button.disabled",
+   "state": "disabled",
+   "style": "button_on_iron",
+   "size": 28.0,
+   "scales": false,
+   "text_key": "menu.main.upgrades"
+  },
+  {
+   "name": "door STORE",
+   "box": [
+    25.0,
+    746.0,
+    106.0,
+    56.0
+   ],
+   "role": "secondary",
+   "part": "button.disabled",
+   "state": "disabled",
+   "style": "button_on_iron",
+   "size": 15,
+   "scales": false,
+   "icon": "icon.coin",
+   "icon_h": 20.0,
+   "kind": "dock",
+   "text_key": "menu.main.store"
+  },
+  {
+   "name": "door STABLE",
+   "box": [
+    139.0,
+    746.0,
+    113.0,
+    56.0
+   ],
+   "role": "secondary",
+   "part": "button.dock",
+   "style": "button_on_iron",
+   "size": 15,
+   "scales": false,
+   "icon": "icon.horse.gold",
+   "icon_h": 26.5,
+   "kind": "dock",
+   "text_key": "menu.main.stable"
+  },
+  {
+   "name": "door CODEX",
+   "box": [
+    260.0,
+    746.0,
+    108.0,
+    56.0
+   ],
+   "role": "secondary",
+   "part": "button.dock",
+   "style": "button_on_iron",
+   "size": 15,
+   "scales": false,
+   "icon": "icon.book",
+   "icon_h": 17.0,
+   "kind": "dock",
+   "text_key": "menu.main.codex"
+  },
+  {
+   "name": "banner other_tab",
+   "box": [
+    16.0,
+    60.0,
+    361.0,
+    108.0
+   ],
+   "role": "read",
+   "part": "banner.save",
+   "children": [
+    {
+     "name": "banner other_tab words",
+     "box": [
+      12.0,
+      8.0,
+      337.0,
+      48.0
+     ],
+     "style": "label",
+     "size": 20,
+     "scales": true,
+     "align": "left",
+     "lines": 2,
+     "icon": "icon.warning",
+     "icon_h": 19.0,
+     "gap": 4.0,
+     "text_key": "menu.save.other_tab"
+    },
+    {
+     "name": "Take over",
+     "box": [
+      12.0,
+      60.0,
+      337.0,
+      40.0
+     ],
+     "role": "small",
+     "part": "button.small",
+     "state": "gold",
+     "style": "button_on_gold",
+     "size": 18.0,
+     "scales": false,
+     "text_key": "menu.save.take_over"
+    }
+   ]
+  }
+ ]
+}
