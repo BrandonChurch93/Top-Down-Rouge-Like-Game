@@ -1,0 +1,98 @@
+{
+  "note": "Which key stands where on each sheet the picture tool returned (left to right). 'cal' is the pose asked as an unchanged copy of the Giant Boar Raider of EN3; it sets the sheet's scale and is not a key. 'unused' is a pose of a kept sheet that is no key. 'stance' names, for a key whose blade or shield stands on the ground beside the boots, the boots' own first and last column on the sheet; 'ground' the ground line's row on the sheet.",
+  "reference": {
+    "key": "EN3 Giant Boar Raider",
+    "heightPx": 484
+  },
+  "canvas": {
+    "width": 1024,
+    "height": 800,
+    "footX": 512,
+    "footY": 740
+  },
+  "sheets": {
+    "t1_move.png": [
+      "cal",
+      "move-1",
+      "move-2",
+      "move-3",
+      "move-4"
+    ],
+    "t1_entry.png": [
+      "cal",
+      "entry-1",
+      "entry-2",
+      "entry-3"
+    ],
+    "t2_rest.png": [
+      "cal",
+      "rest-1",
+      "unused",
+      "unused"
+    ],
+    "t3_rest.png": [
+      "cal",
+      "rest-2",
+      "rest-3"
+    ],
+    "t1_openflinch.png": [
+      "cal",
+      "open-1",
+      "flinch-1",
+      "flinch-2",
+      "flinch-3"
+    ],
+    "t1_hooktell.png": [
+      "cal",
+      "hook-tell-1",
+      "hook-tell-2",
+      "hook-tell-3"
+    ],
+    "t1_hookstrike.png": [
+      "cal",
+      "hook-strike-1",
+      "hook-strike-2",
+      "hook-strike-3"
+    ],
+    "t1_hookrecovery.png": [
+      "cal",
+      "hook-recovery-1",
+      "hook-recovery-2",
+      "hook-recovery-3"
+    ],
+    "t1_crytell.png": [
+      "cal",
+      "cry-tell-1",
+      "cry-tell-2",
+      "cry-tell-3"
+    ],
+    "t1_cryrelease.png": [
+      "cal",
+      "cry-strike-1",
+      "cry-recovery-1",
+      "cry-recovery-2",
+      "cry-recovery-3"
+    ],
+    "t1_death.png": [
+      "cal",
+      "death-1",
+      "death-2",
+      "death-3"
+    ]
+  },
+  "stance": {
+    "open-1": [
+      485,
+      795
+    ],
+    "hook-strike-2": [
+      796,
+      1127
+    ],
+    "hook-strike-3": [
+      1180,
+      1470
+    ]
+  },
+  "ground": {}
+}
