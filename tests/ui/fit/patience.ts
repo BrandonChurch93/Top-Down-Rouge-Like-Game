@@ -67,7 +67,7 @@ export const WALK_TOOK_MS = {
   // printed for the walk in the quick lists of Dec 3, 2026 on a sandbox of two cores, the whole quick list
   // running beside it (1:46 PM and 2:27 PM MT; paint-beside's is the first screens agent's of 1:26 PM MT).
   /** paint-clip: each word or mark that carries a clip is drawn under a mask of it. */
-  paintClipMask: 3_232,
+  paintClipMask: 3_862,
   /** paint-beside: every word that carries an icon is laid as a group, the icon first. */
   paintBesideGroup: 2_406,
   /** paint-fill-rows: a fill in the well of a track asks a part the register draws by code. */
@@ -102,8 +102,8 @@ export const WALK_TOOK_MS = {
   holdRideLost: 3_224,
   /** paint-hold-ride: two rides of a page that cannot save, walked in one window (the same run). */
   holdRideUnsaved: 638,
-  /** paint-fade: every carried file whose window names a fade is laid, one mask a window. PROVISIONAL until measured. */
-  paintFadeEveryFile: 3_232,
+  /** paint-fade: every carried file whose window names a fade is laid, one mask a window (two busy loops beside it, Dec 3, 2026, 3:35 PM MT). */
+  paintFadeEveryFile: 2_579,
 } as const;
 
 export type Walk = keyof typeof WALK_TOOK_MS;
