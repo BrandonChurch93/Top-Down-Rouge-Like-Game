@@ -1,5 +1,115 @@
 # Report of /root/enemies_builder (D), newest on top
 
+## Dec 3, 2026, 1:47 AM MT. WAVE 0, D1: a hand a behaviour, the event, the hands' list, M9's test
+
+Head of agent/enemies at this note: the commit that holds it (see `git log`). New files only (T21 has not
+landed): nothing of src/sim/enemies/index.ts or bodies.ts is touched, so on this branch the module still
+plays the old reader; the hands are driven by their tests through `tests/sim/enemies/handbed.ts`.
+
+### What stands (each MEASURED by its own test file, all green together)
+
+- The frame: `src/sim/enemies/frame.ts` (Hand, Host, CardKeys), `hand.ts` (what the hands share; `linked()`),
+  `reads.ts` (a card's measures by name: the data's where the view names the card, a stand-in read off the
+  plan's card otherwise; `standInTable()` lists all 264 stand-ins).
+- Ten hands, a file and a test each: skirmisher, sapper, charger, crow (the event) with
+  `src/sim/director/sweep.ts` (the event's cap by the wave block), plunderer, splitter, summoner, banner,
+  flier, burrower. `hands.ts`: the list in order, `handOf(e)`; `tests/sim/enemies/hands.test.ts` holds every
+  roster body in every form against it (one hand at most; the 16 bodies of two behaviours are the second
+  hand's as named elites, and nobody's otherwise).
+- The second hand: origin/agent/elites merged at 40c91c7 (its 97704ab: 16 named elites, 32 cards, in
+  `src/sim/enemies/elites/`, its report `work/reports/elites_builder.md`).
+- M9: `tests/sim/enemies/m9.test.ts`, titles `M9:`, one line `M9: ...` on the console: 23 cards played once
+  each with all hands in one bed: 20 lay a mark in their tell before anything can hurt, 3 lay none (Single
+  Bolt, Shell Snap, Back Kick as regulars). THE PLAN'S SIDE IS A STAND-IN ("No ground mark" at the head of
+  the Tell, for a regular) until pipeline/GROUND-MARKS.tsv; the bosses' cards are J's.
+
+### The cards with their forms (23 played; the numbers in brackets are what the stand-in reads off the card today)
+
+| Card | Hand | form | class | Mark laid today | The names the hand reads [value] |
+|---|---|---|---|---|---|
+| Single Bolt, Skirmisher | skirmisher | shot | Hit | none (regular) | rangeFrom_L [2.5], range_L [4.8], cooldown_s [3.1], tell_s [0.75], strike_s [0.14], shotReach_L [5], shotTravel_s [0.65], shotDiameter_L [0.22], recovery_s [0.54], tougher_cooldown_s [2.75], capInLessons [1], cap [2], capLater [3], capLaterFromLand [6] |
+| Fan Shot, elite Skirmisher | skirmisher | shot | Hit | 3 Bolt lines | rangeFrom_L [2.5], range_L [4.8], cooldown_s [3.1], tell_s [0.92], raySpread_deg [18], rays [3], strike_s [0.14], shotReach_L [5], shotTravel_s [0.65], shotDiameter_L [0.22], recovery_s [0.54] |
+| Lit Fuse, Sapper | sapper | fuse | Heavy | Landing ring | range_L [1.35], tell_s [1.05], strike_s [0.12], radius_L [1.35], tougher_radius_L [1.5], cap [1], capLater [2], capLaterFromLand [6] |
+| Deep Fuse, elite Sapper | sapper | fuse | Heavy | ring + core | range_L [1.35], tell_s [1.25], radius_L [1.8], coreRadius_L [0.75], strike_s [0.12] |
+| Dead Fuse, Sapper killed by the player or... | sapper | deadFuse | Heavy | neutral spark | chainDelay_s [0.1], strike_s [0.1], radius_L [1.35], tougher_radius_L [1.5], eliteRadius_L [1.8] |
+| Ram, Telegraphed Charger | charger | lane | Heavy | Charge lane | rangeFrom_L [1.1], range_L [3], cooldown_s [3.8], tell_s [0.9], strike_s [0.55], laneLength_L [3.2], laneWidth_L [0.75], frontDepth_L [0.75], recovery_s [0.72], tougher_laneLength_L [3.55], tougher_strike_s [0.61], cap [1], capLater [2], capThroughLand [5] |
+| Turnback Ram, elite Telegraphed Charger | charger | lane | Heavy | lane, then the return lane | rangeFrom_L [1.1], range_L [3], cooldown_s [3.8], tell_s [1], returnTell_s [0.9], laneLength_L [3.5], strike_s [0.6], returnLength_L [2.4], returnStrike_s [0.42], laneWidth_L [0.95], frontDepth_L [0.95], recovery_s [0.72] |
+| Shell Snap, Splitter | splitter | box | Graze | none (regular) | range_L [0.75], cooldown_s [2.75], tell_s [0.75], strike_s [0.12], boxLength_L [0.8], boxWidth_L [0.62], recovery_s [0.45], tougher_cooldown_s [2.45], cap [1], capLater [2], capLaterFromLand [6] |
+| Elite Shell Snap, elite Splitter | splitter | box | Hit | Clamp box | range_L [0.95], cooldown_s [2.75], tell_s [0.9], strike_s [0.12], boxLength_L [1], boxWidth_L [0.8], recovery_s [0.45] |
+| Split, Splitter on death | splitter | split | Graze | neutral birth circles | childOffset_L [0.85], tell_s [0.6], rise_s [0.2], childGrace_s [0.5], broodCap [2] |
+| Backlog Brood, elite Splitter on death | splitter | split | - | neutral birth circles, twice | secondGap_s [0.55], secondTell_s [0.75], secondChildren [1] |
+| Raise, Summoner | summoner | raise | - | neutral spawn circles | rangeFrom_L [3.2], range_L [5], cooldown_s [6], tougher_cooldown_s [5.4], sideSpot_L [0.9], sideSpotAhead_L [0.45], thirdSpotAhead_L [0.7], spotFromRider_L [1.5], fileSpot1_L [0.55], fileSpot2_L [1.1], fileSpot3_L [1.65], circleRadius_L [0.35], tell_s [1], strike_s [0.18], childGrace_s [0.6], recovery_s [0.52], cap [1], capLater [2], capLaterFromLand [7] |
+| Rank Raise, elite Summoner | summoner | raise | - | neutral spawn circles | sideSpot_L [0.9], sideSpotAhead_L [0.45], fileSpot1_L [0.55], fileSpot2_L [1.1], fileSpot3_L [1.65], circleRadius_L [0.35], rangeFrom_L [3.2], range_L [5], cooldown_s [6], thirdSpotAhead_L [0.7], spotFromRider_L [1.5], count [3], liveAdds [6], tell_s [1.2], strike_s [0.18], childGrace_s [0.6], recovery_s [0.52] |
+| Fairy-ring Raise, LA7 Ring-Weaver | summoner | raiseRing | Graze | Landing ring + circles | sideSpot_L [0.9], sideSpotAhead_L [0.45], fileSpot1_L [0.55], fileSpot2_L [1.1], fileSpot3_L [1.65], circleRadius_L [0.35], rangeFrom_L [3.2], range_L [5], cooldown_s [6], tougher_cooldown_s [5.4], liveAdds [4], diskRadius_L [1.2], diskAhead_L [0.65], spotFromRider_L [1.5], count [2], thirdSpotAhead_L [0.7], tell_s [1.15], strike_s [0.18], childGrace_s [0.6], recovery_s [0.52] |
+| Fairy-ring Rank Raise, LA7 elite Summoner | summoner | raiseRing | Graze | Landing ring + circles | sideSpot_L [0.9], sideSpotAhead_L [0.45], fileSpot1_L [0.55], fileSpot2_L [1.1], fileSpot3_L [1.65], circleRadius_L [0.35], rangeFrom_L [3.2], range_L [5], cooldown_s [6], liveAdds [6], diskAhead_L [0.65], spotFromRider_L [1.5], count [3], thirdSpotAhead_L [0.7], tell_s [1.2], diskRadius_L [1.4], strike_s [0.18], childGrace_s [0.6], recovery_s [0.52] |
+| Rally, War Banner | banner | rally | Graze | neutral outline | range_L [2.4], cooldown_s [5], targets [4], tougher_targets [5], tell_s [0.7], strike_s [0.18], linkDuration_s [3], recovery_s [0.55], cap [1], capLater [2], capLaterFromLand [7] |
+| Marching Rally, elite War Banner | banner | rally | Graze | neutral outline | range_L [3], cooldown_s [5], targets [6], tell_s [0.92], strike_s [0.18], linkDuration_s [4], refreshAfter_s [1.5], recovery_s [0.55] |
+| Dive, Flier | flier | dive | Hit | Landing ring | rangeFrom_L [1.25], range_L [3.3], cooldown_s [3.35], lead_s [0.2], leadCap_L [0.6], tell_s [0.95], strike_s [0.28], descent_s [0.18], ringRadius_L [0.9], recovery_s [0.6], tougher_ringRadius_L [1.05], cap [1], capLater [2], capLaterFromLand [4] |
+| Echo Dive, elite Flier | flier | dive | Hit | Landing ring, twice | rangeFrom_L [1.25], range_L [3.3], cooldown_s [3.35], lead_s [0.2], leadCap_L [0.6], tell_s [1.12], secondTell_s [1], strike_s [0.28], descent_s [0.18], ringRadius_L [1.15], secondRingRadius_L [0.9], recovery_s [0.6] |
+| Erupt, Burrower | burrower | erupt | Hit | Fissure strip | digFrom_L [1.8], digTo_L [4], dig_s [0.24], digCooldown_s [4.3], range_L [3], seamBack_L [0.35], tell_s [0.95], strike_s [0.18], stripLength_L [1.9], stripWidth_L [0.65], recovery_s [0.68], tougher_stripLength_L [2.2], tougher_stripWidth_L [0.72], tougher_digCooldown_s [3.85], cap [1], capLater [2], capThroughLand [5], windupKeys [3] |
+| Double Break, elite Burrower | burrower | erupt | Hit | Fissure strip, twice | digFrom_L [1.8], digTo_L [4], range_L [3], dig_s [0.24], seamBack_L [0.35], secondSite_L [0.65], secondTravel_s [0.45], digCooldown_s [4.3], tell_s [1.1], secondTell_s [0.9], turn_deg [90], strike_s [0.18], stripLength_L [2.4], stripWidth_L [0.8], secondStripLength_L [1.9], secondStripWidth_L [0.65], recovery_s [0.68], windupKeys [4] |
+| Back Kick, Plunderer | plunderer | backCone | Graze | none (regular) | range_L [0.7], tell_s [0.7], strike_s [0.12], reach_L [0.75], cone_deg [60], recovery_s [0.42], tougher_burstRest_s [2.4] |
+| Crow Sweep, Carrion Crow-Swarm event only | crow + director/sweep | sweep | Graze | Stampede lane | laneWidth_L [1.4], travelReach_L [8], travelTime_s [1.15], frontDepth_L [0.45], recovery_s [0.4], limitPerBlock [1] |
+| Acid Glob and Puddle, LA3 Venom Toad | NOT BUILT (the Toad plays Single Bolt) | shotPool | Hit, pool Graze | none (regular) | the shot's; the pool's as asked at 12:40 AM |
+
+Names not on any card, read by a stand-in off another card or absent: the Burrower's dig band, dig time and
+dig cooldown (EB l.462) are read off Double Break's When (l.477); `burrower_soil_travel_s` (l.462, 1.20 s) is
+on no card and in no setting: the hand reads `soilTravel_s` of Erupt when the data names it and travels with
+no time cap until then. `flier_orbit_L` (l.436) is in no setting: the orbit is not built.
+
+### PICKS (each marked PICK in the code with its plan line; EB = game-plan/ENEMIES-behaviours.md)
+
+- skirmisher.ts: the Bolt lines of a tell are hazards that never go live (l.244); "early lessons" is the
+  director's lessonUntil (l.242); a shot in flight goes with its shooter (l.246, l.257).
+- sapper.ts: enemies in a blast are tested once, on the tick of the impact (l.285); the Dead Fuse's spark is
+  a hazard that never hurts the rider (l.303); a blast's damage to enemies goes through the Host (BALANCE.md l.191).
+- charger.ts: "non-crossing" lanes (l.205); the lane is the capsule in the rectangle; the hurtbox is the
+  body's leading edge (l.207); the cooldown runs from the recovery's end (l.205, l.216).
+- crow.ts: lane and band as capsules. director/sweep.ts: a wave block is one minute row (l.114, l.645); "crowded" (l.114).
+- plunderer.ts: the camera edge (l.486); before it is first seen it runs at the rider (l.486); "behind" is the kick's own cone (l.490).
+- splitter.ts: the order of the quarter turns (l.340); the second group's points lie midway (l.351); the
+  cooldown from the recovery's end (l.317, l.329); at the brood cap the brood is none (l.340); the box as a capsule.
+- summoner.ts: the ring's disk is live for one tick (l.389); the adds are born on the tell's end (l.367); the
+  cooldown from the recovery's end (l.364, l.375); in its band it walks round the rider as a Skirmisher does,
+  nearer it walks directly away (l.362).
+- banner.ts: "air or underground units" are the behaviours Flier and Burrower (l.412); the cooldown from the recovery's end (l.412, l.423).
+- flier.ts: the tell's drift is at the body's Run (l.441); the cooldown from the last recovery's end (l.440, l.449).
+- burrower.ts: the strip as a capsule (l.466); a harmless emergence starts the cooldown for the regular too
+  (l.462, l.477); the wind-up keys share the tell evenly, so the body turns targetable after the first key's
+  share (l.468); the second site is the point `secondSite_L` from the first seam toward the rider (l.477).
+
+### NOT BUILT (each named in the head of its file)
+
+Acid Glob and Puddle (l.263); the seven land twists (l.537 to l.603) and the Cantor's cardinal ray; walls
+that stop a shot or clip a blast, a lane, a strip (waits for CONTRACT 3's SolidClass 'wall'); the way-out
+rule ("safe gap", "open route", "visible free line": l.39, BALANCE-feel.md l.326); the Charger's blind corner
+(l.201); the tougher tier's health classes; the Plunderer's escape gates and the gold-runner event clock;
+the Crow Sweep's "safe crossing"; the Summoner's "inner screen edge"; a summon's no XP and no loot (the
+module reads `isSummon` at the wiring); the Banner's group seeking (l.410), its octagon skin and refresh
+pulse; the Flier's orbit; the Burrower's 1.20 s travel cap and the strip's clip; the four giant moves (J's).
+
+### The wiring, after T21 LANDED (files of main, untouched today)
+
+1. index.ts: `think`, `spawn`, `kill`, `remove` call `handOf(e)`; a real Host (mayStart = grace, screen,
+   WarningBudget; stride; raw; step and way by the solids; link, unlink writing `ai.rallyUntil`; spawnChild
+   with the small form and `ai.parent`; hurt, perish, escape); a held body: shift `ai.until` and the `ai.hz`
+   hazard, then `hand.hold`; a leaver: its links ended, then `hand.leave`; `own.stays` honoured.
+2. bodies.ts: `classes.speed ?? classes.gait` (the lead's fault 1 of 1:30 AM: MEASURED not mended on this
+   branch, 22 throws of 78); the reader skips a card a hand owns and throws on a card with no named form
+   (after DATA2); the guess by the count of times (l.120 to l.124) goes.
+3. The director calls `sweep.ts` in its events; the module copies `Enemy.act` from the frame's keys once a
+   tick if E15 is in CONTRACT 3; Hazard.mark and effect 'none' replace NEUTRAL_CLASS and the never-live lines;
+   `box` replaces the capsules; SolidClass 'wall' ends the enemies' shots (EB l.246).
+4. The elites' notes for the wiring (its mail of 1:05 AM): its hand sets `ai.hz` -1 once a hazard is a
+   loosed shot; `hold` expects the shift of `ai.until` and of the hz hazard first; a body that returns gets
+   the same `ai.elite` bag back; its neutral marks are hazards with liveAt = endAt and raw 0.
+
+### Throws today (the lead's point 3 of 1:30 AM; mailed to /root/riders_builder)
+
+MEASURED on main f878077 and on this branch alike: bodyDef throws for 45 roster bodies as regulars and 33 as
+elites: every Skirmisher (regular), Sapper, Telegraphed Charger and its mixes, Summoner and its mixes,
+Plunderer, Burrower (regular), and the Crow-Swarm.
+
 ## Dec 3, 2026, 12:40 AM MT. WAVE 0: the forms asked of the data (DATA2), card by card
 
 STATED from game-plan/ENEMIES-behaviours.md (EB) as read today; nothing of this list is built yet. Sent to
