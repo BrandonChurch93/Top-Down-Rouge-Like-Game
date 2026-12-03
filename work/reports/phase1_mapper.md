@@ -6,11 +6,11 @@ Ordered by the lead at 2:53 AM MT (OWED rev 2 on d8ad8b5b) and at 3:06 and 3:08 
 
 ### What it holds
 
-- ASKS rev 21: `36ec599`. One new line, S5 (section 1.4): `Solid.clearedAt?: number` and `FieldModule.clearSolids?(state, ctx, x, y, r): Solid[]`, B's pick as the lead's mail of 3:08 AM MT states it; A says whether it is CONTRACT 3 or 3B. L1's answers of 2:46 AM MT laid on V3 and B3. 83 lines, 67 confirmed (MEASURED by the State cells: 82 and 66 before S5). A mailed at 3:07 AM MT, with J2's fact for B15.
+- ASKS rev 21: `36ec599`. One new line, S5 (section 1.4): `Solid.clearedAt?: number` and `FieldModule.clearSolids?(state, ctx, x, y, r): Solid[]`, B's pick as the lead's mail of 3:08 AM MT states it; A says whether it is CONTRACT 3 or 3B. L1's answers of 2:46 AM MT laid on V3 and B3. 83 lines, 67 confirmed (MEASURED by the State cells: 82 and 66 before S5). A mailed between 3:06 and 3:08 AM MT (the clock read before and after, not at the mail), with J2's fact for B15.
 - OWED rev 2: `127fd5b`, `work/OWED.md`, 643 lines. 238 open rows (MEASURED by the script that wrote it): nothing 60, the lead 38, CONTRACT 3 37, UNKNOWN 36, another owner 35, not owed 11, the data 10, Brandon 6, CONTRACT 4 5. 11 rows closed since rev 1 (section 3.1), 60 new, 38 moved to another wait. Ids are kept from rev to rev; a changed row carries `*`, a new one **new**.
 - New in the file: section 2.2 (21 rows built and waiting on a landing or on t22), 2.3 (what moved), 3.1 (closed), and in section 5 the head read for each rev and whether the branch holds BATCH 1 (12 of 27 at 2:59 AM MT, MEASURED).
 - Addendum 009: ten rows (O240 to O249), one an owner, from the lead's two mails.
-- One mail to G (3:09 AM MT): the wait of O203 to O205 (three keys of the plan's text no screen names).
+- One mail to G (between 3:08 and 3:09 AM MT): the wait of O203 to O205 (three keys of the plan's text no screen names).
 
 ### NOT DONE
 
