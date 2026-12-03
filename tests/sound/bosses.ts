@@ -17,8 +17,16 @@ const RIDE_S = 180;
 const LAG_S = 0.25;
 /** The first blow of a ride that kills takes this share of the body's health: the script's own. */
 const FIRST_BLOW = 0.5;
+/** The sweeper goes from the body out to the ring's edge and back in this long, in seconds: the script's own. */
+const SWEEP_S = 40;
 
-export type Rider = 'standing' | 'chasing';
+/**
+ * `standing`: where the fixture puts him. `chasing`: where the body was LAG_S ago (a Runner is reached from
+ * behind). `sweeping`: on the line from the body to the ring's middle, at a distance that goes from none to the
+ * ring's radius and back, so that a card that asks the knight so far away (a giant's added card) finds him there
+ * for a while, whatever its distance is.
+ */
+export type Rider = 'standing' | 'chasing' | 'sweeping';
 export type End = 'long' | 'kill';
 
 export interface BossRow {
@@ -64,6 +72,9 @@ export function middleBosses(): BossRow[] {
   return out;
 }
 
+/** The half of a sweep: out, then back. */
+const HALF = 0.5;
+
 const bossOf = (f: BossFixture) => (f.state.boss ? f.state.enemies.find((e) => e.id === f.state.boss!.enemyId) : undefined);
 
 /**
@@ -76,6 +87,8 @@ export function bossRide(row: BossRow, rider: Rider, end: End): BossRide {
   warn(f, row.fight);
   const length = f.ctx.ticks(RIDE_S);
   const lag = Math.max(1, f.ctx.ticks(LAG_S));
+  const sweep = Math.max(1, f.ctx.ticks(SWEEP_S));
+  let swept = 0;
   const trail: Vec[] = [];
   const out: BossRide = { ...row, rider, end, body: '', start: { ...start, level: row.level }, events: f.ctx.events as SimEvent[], fought: 0, killed: false };
   let seenEvents = 0;
@@ -87,6 +100,15 @@ export function bossRide(row: BossRow, rider: Rider, end: End): BossRide {
       if (rider === 'chasing') {
         trail.push({ ...body.pos });
         if (trail.length > lag) rideTo(f, trail[trail.length - 1 - lag]!);
+      }
+      const ring = f.state.boss?.ring;
+      if (rider === 'sweeping' && ring) {
+        const at = (swept++ % sweep) / sweep;
+        const away = ring.r * (at < HALF ? at / HALF : (1 - at) / HALF);
+        const dx = ring.x - body.pos.x;
+        const dy = ring.y - body.pos.y;
+        const far = Math.sqrt(dx * dx + dy * dy);
+        rideTo(f, far > 0 ? { x: body.pos.x + (dx / far) * away, y: body.pos.y + (dy / far) * away } : { x: body.pos.x + away, y: body.pos.y });
       }
     }
     tick(f);

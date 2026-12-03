@@ -24,9 +24,18 @@ const RUN_BEGINS = pair('runBegins');
 const TAKEN_BY: Readonly<Record<string, string>> = { B038: 'B045', B384: 'B391' };
 
 // The boss's moments that last, and end before the body does (SOUND.md l.897, B314, and l.951, B368: "ground effect
-// that stays"; l.941, B358: "release or travel of Loose Drum"). The other two loops of a moment (B045, B391) are
-// the Dread form's body: they end with it.
-const LASTING: readonly string[] = ['B314', 'B358', 'B368'];
+// that stays"). The other two loops of a moment (B045, B391) are the Dread form's body: they end with it.
+const LASTING: readonly string[] = ['B314', 'B368'];
+
+// The Loose Drum's roll (SOUND.md l.941, B358: "release or travel of Loose Drum") ends where the drum breaks: on the
+// Titan (l.942, B359: "A rolling marble drum strikes stone shins ... then the drum bursts") or on the ring, a body or
+// a solid (l.1239, B666: "the rolling drum reaches the ring of light or a helper and breaks"). The word of the boss's
+// owner (the first boss agent's mail of Dec 3, 2026, 1:36 PM MT): no hazard ever carries the roll, the lying drum is
+// the field's barrier and the rolling one is neutral; he sends bossBeat B358 on the tick the push starts the roll and
+// B359 or B666 on the tick it breaks.
+// PICK (SOUND.md l.941, l.942, l.1239: the plan names one roll and its two ends, and no count of drums): of two drums
+// that roll at once, the first to break ends the loop.
+const ENDED_BY: Readonly<Record<string, readonly string[]>> = { B358: ['B359', 'B666'] };
 
 // SOUND.md l.1345, D061: "the vortex turns for as long as the Pharaoh lives". The maker does not know the lord's card
 // name, so the line is any lord's death; one lord stands in a fight.
@@ -82,9 +91,11 @@ function endsOfLine(cue: string, start: Pair): Pair[] {
     // The horde (l.414): the last regular is gone.
     case 'enemySpawned.form': return [pair('lastGone.form', first), RUN_ENDS];
     // A boss's lasting thing ends at its hazard's end, named by its owner (rev 18, V7: `hazardEnded { attack, hit, id?,
-    // body? }`); the lord's vortex turns "for as long as the Pharaoh lives" (l.1345).
+    // body? }`), or at the moment that ends it (ENDED_BY); the lord's vortex turns "for as long as the Pharaoh lives"
+    // (l.1345).
     case 'bossBeat': return [
       ...(LASTING.includes(cue) ? [pair('hazardEnded.owner', start.key)] : []),
+      ...(ENDED_BY[cue] ?? []).map((moment) => pair('bossBeat', first, moment)),
       ...(WHILE_THE_LORD_LIVES.includes(cue) ? [pair('lordKilled', ANY)] : []),
       pair('lastGone.body', first), RUN_ENDS,
     ];

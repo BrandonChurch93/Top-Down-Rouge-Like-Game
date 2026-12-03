@@ -3,7 +3,7 @@
 // by boss, in the way of tests/engine-math-owed.json, so no sender can be dropped unseen").
 //
 // Each middle boss of the data (the six roles and the giants, not the lords) is ridden in the real boss module
-// (tests/sound/bosses.ts): a knight who stands, a knight who chases, and a chase with blows that kills. The
+// (tests/sound/bosses.ts): a knight who stands, one who chases, one who sweeps from the boss to the ring's edge and back, and a chase with blows that kills. The
 // sound hears the rides' events as it hears a run's (signalsOf, cuesOf). A line of the pairing is a boss's
 // when its key begins with the boss's body or is the boss's card. A line no ride asked for is silent.
 //
@@ -74,7 +74,7 @@ const silentOf = (boss: Boss, keep?: (event: SimEvent) => boolean): string[] => 
 const bosses: Boss[] = (() => {
   const byName = new Map<string, Boss>();
   for (const row of middleBosses()) {
-    const rides = [bossRide(row, 'standing', 'long'), bossRide(row, 'chasing', 'long'), bossRide(row, 'chasing', 'kill')];
+    const rides = [bossRide(row, 'standing', 'long'), bossRide(row, 'chasing', 'long'), bossRide(row, 'sweeping', 'long'), bossRide(row, 'chasing', 'kill')];
     const boss = byName.get(nameOf(row)) ?? { name: nameOf(row), body: rides[0]!.body, card: row.card, lines: [], rides: [] };
     boss.rides.push(...rides);
     byName.set(boss.name, boss);
