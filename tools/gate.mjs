@@ -936,7 +936,8 @@ if (two) {
     const screens = existsSync(at(P.walk.screens)) ? readdirSync(at(P.walk.screens), { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => e.name).sort() : [];
     const windows = Object.keys(cfg.windows).filter((k) => cfg.windows[k] !== null && typeof cfg.windows[k] === 'object');
     const rec = readRecord(P.walk.record);
-    const read = readWalk({ built: exists(P.walk.tool), path: P.walk.record, record: rec, command: P.walk.command, screens, windows, exists, fresh, freshNote });
+    const layouts = (screen) => { try { return readdirSync(at(P.walk.screens, screen)); } catch { return []; } };
+    const read = readWalk({ built: exists(P.walk.tool), path: P.walk.record, record: rec, command: P.walk.command, screens, windows, exists, fresh, freshNote, layouts });
     log.push(`===== WALK, ${mt()}`, JSON.stringify({ screens, windows, record: rec }, null, 1));
     say('WALK', read.state, read.text);
   }
