@@ -2,6 +2,44 @@
 
 Claims are MEASURED (the command and the number), STATED (read, not run) or UNKNOWN. Times are Mountain Time, read from the clock.
 
+## DOORWAYS 1 (holds CARRY 2): the doorways made once at boot; a word past its window carries its part in sight. Dec 3, 2026, 8:17 AM MT
+
+Rev: the commit that adds this section, on `agent/screens`. It stands on G2's MAIN MOMENTS 1 10f6a020, which is CHEVRONS 1 6cbad24e + my carry 2602db37 + G2's binder of Main. It holds main 7fcf9876 (t30 runs; main is merged again after T30 LANDED).
+
+### CARRY 2 (10f6a020)
+
+- Mine in it (2602db37): six more moments of Main carried from the build's composed files (`pipeline/compose/layouts/main_menu/`, G2's f17594e7), named not approved: `cannot_save_tooltip_not_approved`, `cannot_save_tooltip_codex_not_approved`, `other_tab_tooltip_not_approved`, `other_tab_tooltip_codex_not_approved`, `cannot_save_view_victory_not_approved`, `other_tab_view_victory_not_approved`. 72 files; `src/ui/layouts/CARRY.json` `build`, `src/ui/layouts/MANIFEST.json`.
+- G2's in it: `src/ui/binders/main_menu.ts` and its test (`momentOf` answers fifteen moments; VIEW VICTORY shut under the other tab's banner).
+- MEASURED: `node src/ui/carry-layouts.mjs --check`: 900 layouts, 18,725,278 bytes; 144 the build's own; 0 missing; 0 differ.
+
+### DOORWAYS 1
+
+- `src/app/doors.ts` (new) `wireDoorways(host, doors)`: K1's `createDoorways()` (src/app/doorways/index.ts) is called once in `createAppGame` (`src/app/game.ts`) and handed here. The phone's Back takes Escape's route (exact-rules l.147, I4) and on the Title hands to the system (l.151; the browser's doorway answers no, the Title stays). The phone's pause does what the hidden page does (STORES.md l.939). The phone's resume, and the launch, tell the pack pages to read what the account owns (PACKS.md l.169). The listening ends with the game.
+- `src/app/core.ts`: option `packs` (the pages' `runStarts`, `runEnds`; null with `packs` off): a ride begun from a screen is told once at its start, and once when the run is left (the results left, Retry, a screen opened from outside). `core.packThings()` gives the things of the owned packs the ride began with.
+- `src/ui/compose.ts`: `Item.clip` (G3's list rule, the lead's mail of 7:55 AM MT): a word or a mark kept in a window that cuts and reaching past it carries the part of its own box inside the window, inside every window that cut it. The painter (`src/ui/paint.ts`, G3's) masks by it; until it does, nothing changes on the screen. Mailed to G3.
+- Tests: `tests/app/doors.test.ts` (6), `tests/ui/compose-clip.test.ts` (5; over the carried files: 1,666 hold a window that cuts, 584 items carry a clip).
+
+### MEASURED (on the rev's tree)
+
+- `npx tsc --noEmit`: clean. The six quick folders with `tests/engine-math.test.ts` and `tests/no-clock.test.ts`, alone: 147 files passed, 0 failed; 1,895 passed, 4 skipped. No whole `npm test` (the lead's ruling of 5:40 AM MT).
+- `npm run build`: exit 0; dist/ 2,780 files, 69,622,322 bytes; paths not relative 0; outside addresses 0.
+- `node tests/app/page-check.mjs` (whole, without `bound`): 64 PASS, 0 FAIL, exit 0.
+
+### PICKS
+
+0.
+
+### NOT DONE
+
+- With `packs` on: the door on Main, the pack pages as a screen of the app (`screen`, `layout`, `act`, `focus`, `back`), the notices on the first menu screen after a run (`takeNotices`), the Settings row. None is reachable in the showcase build (`packPages` is null); each needs a place on a screen that G2's binders own or a road of its own.
+- Nothing of a ride reads the pack's things yet (`RunStart` has no place for them: the contract's).
+- F's `LevelView.setFlashing` (SCENE 25) is not on this tree; called in the rev after T30 LANDED.
+- The phone's pause is the hidden page's as it stands today: the rules' `background` under `pause_on_focus_loss`; the checkpoint through the save on a hidden page (`src/app/save/page-hidden.ts`) is still owed (O352).
+
+### Fault
+
+- My mail to G3 about `Item.clip` was headed 8:11 AM MT without a read of the clock; the clock read 8:09 AM MT just after it was sent.
+
 ## CHEVRONS 1: a ring's warning carries one chevron a side, none on the side the gap leaves by. Dec 3, 2026, 8:00 AM MT
 
 Rev: the commit that adds this section, on `agent/screens`. It stands on HUD SLOTS 1 (5786389c) and holds main 7fcf9876.

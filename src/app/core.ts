@@ -33,6 +33,7 @@ import type { Deed, Step } from '../ui/road';
 import { NOT_IN_RUN, ROADS, SETTINGS_OPENS } from './roads';
 import type { RoadScreen, Where } from './roads';
 import { choiceAt, settingRow } from '../ui/settings-rows';
+import type { PackPages } from './doorways/pack-pages';
 import type { Saves } from './save/index';
 import { savedStore } from './saved-store';
 import { settlementOf } from './settle';
@@ -62,6 +63,12 @@ export interface CoreOptions {
    * that is held in memory and is gone with the page, as before.
    */
   saves?: Saves;
+  /**
+   * The pack pages' word on a run (src/app/doorways/pack-pages.ts; game-plan/PACKS.md l.169: "A run in flight
+   * keeps what it began with"): told when a ride begins from a screen and when a run is over or left. Null or
+   * absent in a build with `packs` off.
+   */
+  packs?: Pick<PackPages, 'runStarts' | 'runEnds'> | null;
 }
 
 /** Whether a press was taken, and what it became: an input of the rules, a move between screens, or nothing. */
@@ -119,6 +126,8 @@ export interface Core {
   frame(frameS: number): number;
   ui(): RunUi;
   state(): State | null;
+  /** The things of the owned packs the ride on hand began with (PACKS.md l.169); none with `packs` off or no ride from a screen. */
+  packThings(): readonly string[];
   /** The elites that withdrew at the boss's warning that stands, for their edge cue (src/app/elite-cue.ts); none outside a run. */
   leaving(): readonly Leaving[];
   stateHash(): string | null;
@@ -265,7 +274,16 @@ export function createCore(options: CoreOptions): Core {
     if (!stand(menu.id, road, view, menu.moment)) menuView = view;
   }
 
+  // The pack pages' run: told of a ride begun from a screen, and once of its end, however the run goes.
+  const packs = options.packs ?? null;
+  let packThings: readonly string[] | null = null;
+  function endPacksRun(): void {
+    if (packThings === null) return;
+    packThings = null;
+    packs?.runEnds();
+  }
   function begin(start: RunStart, seed: number, capRow: CapRowName, buildCommit?: string): void {
+    endPacksRun();
     sim = createSim(start, seed, capRow, modules(), { data, buildCommit: buildCommit ?? options.buildCommit ?? '' });
     ours = false;
     last = { start: structuredClone(start), capRow };
@@ -300,6 +318,9 @@ export function createCore(options: CoreOptions): Core {
     // Whether the level was won before is the save's to say (the first-clear bonus reads it, exact-rules G3).
     if (saves !== null) start.clearedBefore = clearedBefore(String(start.level));
     begin(start, seed, capRowOfWindow());
+    // The things of the owned packs as this ride keeps them to its end. NOT DONE: nothing of a ride reads them
+    // yet (RunStart has no place for a pack's thing: the contract's).
+    if (packs !== null) packThings = packs.runStarts();
     keepRide();
   }
   /** Whether the account holds the level as cleared, by the level as the rules name it. */
@@ -359,6 +380,7 @@ export function createCore(options: CoreOptions): Core {
   }
   function leaveRun(): void {
     sim = null;
+    endPacksRun();
     aside = false;
     store.setHasSave(true);
     fixed = null;
@@ -789,7 +811,7 @@ export function createCore(options: CoreOptions): Core {
       // The two routes of the gate open here: the Title of a first launch and the Title of a save.
       if (id === 'title' && (moment === undefined || moment === 'first_ride' || moment === 'returning_main')) {
         if (moment !== undefined) store.setHasSave(moment === 'returning_main');
-        if (sim !== null) { sim = null; ui = freshRunUi(); }
+        if (sim !== null) { sim = null; ui = freshRunUi(); endPacksRun(); }
         menu = at('title', titleMoment());
         menuView = undefined;
         aside = false;
@@ -798,12 +820,12 @@ export function createCore(options: CoreOptions): Core {
         return;
       }
       // A fixed moment is shown from outside with no press and no state: a run on hand is left (the rules stop; nothing steps under the screen).
-      if (sim !== null) { sim = null; ui = freshRunUi(); }
+      if (sim !== null) { sim = null; ui = freshRunUi(); endPacksRun(); }
       aside = false;
       fixed = at(id, moment ?? id);
     },
     openLive(id, moment) {
-      if (sim !== null) { sim = null; ui = freshRunUi(); }
+      if (sim !== null) { sim = null; ui = freshRunUi(); endPacksRun(); }
       aside = false;
       toMain();
       trail.push({ at: { ...menu }, view: menuView });
@@ -858,6 +880,7 @@ export function createCore(options: CoreOptions): Core {
     ui: () => ui,
     view: () => (fixed !== null || (sim !== null && !aside) ? undefined : menu.id === SETTINGS ? settingsView() : menuView),
     state: () => (sim === null ? null : sim.state),
+    packThings: () => packThings ?? [],
     leaving: () => (sim === null ? [] : cues.standing(sim.state)),
     stateHash: () => (sim === null ? null : sim.hash()),
     replay: () => (sim === null ? null : sim.replay()),
