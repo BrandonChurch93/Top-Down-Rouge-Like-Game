@@ -33,10 +33,10 @@ function cardParts(card: LayoutElement): Record<string, LayoutElement | undefine
   return Object.assign(out, { body, feet, pictures, badges, pips });
 }
 
-/** The place of a box's top among its four numbers. */
+/** The places of a box's left, top and width among its four numbers. */
 const X = 0;
-const WIDTH = 2;
 const Y = 1;
+const WIDTH = 2;
 
 /**
  * The share of its size a glyph of the stand-in face is wide, on average: only to tell how many lines a

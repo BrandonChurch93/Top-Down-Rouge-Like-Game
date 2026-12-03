@@ -8,8 +8,8 @@ import {
   checkFile, comparePlay, differenceWords, isRefusal, openRules, pictureRates, playFile, replayFaults, sameEnd,
 } from '../../tools/lib/replay-run.mjs';
 import { proveFile } from '../../tools/replay.mjs';
-import { REPLAY_FORMAT, buildData, firstRideStart, stubModules } from '../../src/sim/contract/index';
-import type { InputBody, ReplayFile } from '../../src/sim/contract/index';
+import { REPLAY_FORMAT, buildData, firstRideStart, optionOn, stubModules } from '../../src/sim/contract/index';
+import type { InputBody, ReplayFile, RunStart } from '../../src/sim/contract/index';
 
 const ROOT = join(import.meta.dirname, '..', '..');
 type Rules = Awaited<ReturnType<typeof openRules>>;
@@ -206,5 +206,53 @@ describe('the picture rates', () => {
     const bent: ReplayFile = structuredClone(short);
     bent.checkpoints[1]!.tick += 1;
     expect(proveFile(rules, bent, { rates, ...stubs }).pass).toBe(false);
+  });
+});
+
+describe("the player's options (RunStart.options and the input options)", () => {
+  /** The hand-made run again, to its end, with Reduce motion given at the start and Quick Chests changed in its Pause. */
+  function withOptions(seed: number): ReplayFile {
+    const start: RunStart = { ...firstRideStart(), options: { reduceMotion: true } };
+    const run = rules.sim.createSim(start, seed, 'computer', stubModules(), { data: rules.data });
+    const hz = rules.data.stepHz;
+    const level = rules.data.level(start.level);
+    const bound = (level.fights[level.fights.length - 1]!.atS * 2 + 60) * hz;
+    for (let n = 0; run.state.run.end === null && n < bound; n++) {
+      const inputs: InputBody[] = [];
+      if (n % hz === 0) inputs.push({ type: 'steer', x: ((n * 37) % 2001) - 1000, y: ((n * 91) % 2001) - 1000 });
+      if (n === 2 * hz) inputs.push({ type: 'pause' });
+      // Inside the Pause, as from Settings: the other of what stands.
+      if (n === 2 * hz + 1) inputs.push({ type: 'options', quickChests: !optionOn(run.state, rules.data, 'quickChests') });
+      if (n === 3 * hz) inputs.push({ type: 'resume' });
+      run.step(inputs);
+    }
+    return run.replay() as ReplayFile;
+  }
+
+  it('a run with an option at the start and one changed inside it replays equal, and the file holds both', () => {
+    const file = withOptions(7);
+    expect(file.end).not.toBeNull();
+    expect(file.start.options).toEqual({ reduceMotion: true });
+    const changed = file.inputs.filter((i) => i.type === 'options');
+    expect(changed.length).toBe(1);
+    expect(changed[0]).toMatchObject({ type: 'options', quickChests: !optionOn(rules.sim.makeState(firstRideStart(), 7, 'computer', { data: rules.data }), rules.data, 'quickChests') });
+    const check = checkFile(rules, file, stubs);
+    expect(check.equal).toBe(true);
+    expect(check.play.steps).toBe(file.steps);
+    // Twice, and through the accumulator at every picture rate of the plan.
+    expect(proveFile(rules, file, { rates: pictureRates().rates, twice: true, ...stubs }).pass).toBe(true);
+    // The options are in the hash: the same inputs with no option given are another run.
+    expect(file.steps).toBe(whole.steps);
+    expect(playFile(rules, file, stubs).hash).not.toBe(playFile(rules, whole, stubs).hash);
+  });
+
+  it('the option taken out of the file, or out of the start, fails the check', () => {
+    const file = withOptions(7);
+    const noInput: ReplayFile = structuredClone(file);
+    noInput.inputs = noInput.inputs.filter((i) => i.type !== 'options');
+    expect(checkFile(rules, noInput, stubs).equal).toBe(false);
+    const noStart: ReplayFile = structuredClone(file);
+    delete noStart.start.options;
+    expect(checkFile(rules, noStart, stubs).equal).toBe(false);
   });
 });

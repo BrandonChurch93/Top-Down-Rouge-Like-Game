@@ -3,7 +3,7 @@
 The three riders of `game-plan/BALANCE.md`, section 1 (no upgrades, the expected upgrades, all upgrades), playing the real rules headless through the loop's `createSim` and `step`, by logged inputs only, and the command that prints their numbers beside the model's (`kit/07-QUALITY-BAR.md`, M5; `work/PHASE-1-MAP.md`, section 5).
 
 ```
-node bots/run.mjs --level LA1.1 --seeds N [--rider none|expected|all] [--model-way] [--out FILE]
+node bots/run.mjs [--level LA1.1 --seeds N] [--rider none|expected|all] [--model-way] [--out FILE] [--check]
 ```
 
 - Plays seeds from the model's first seed (`balance_model.py`, `def cell`) for each rider; without `--seeds`, the model's own count for a cell.
@@ -12,6 +12,8 @@ node bots/run.mjs --level LA1.1 --seeds N [--rider none|expected|all] [--model-w
 - `--model-way` adds the rows of the model's way (`RunStart.modelWay`: the rules waive a hit by a draw), under their own heading. The switch is off unless asked and stands in the replay file's start.
 - Two riders whose starts are equal (on a new save the expected rider holds no rank) ride the same runs: each is played once and counted for both, and the table's head says so.
 - `--out FILE` also writes the table to a file. The committed table is `bots/out/<level>.md`.
+- With neither `--level` nor `--seeds` it rides what the Phase 1 gate names (`GATE_LEVEL`, `GATE_SEEDS` of `bots/command.ts`: LA1.1, 20 seeds, the three riders; the lead's ruling of Dec 2, 2026, 9:34 PM MT). Every run empties `out/work/bots/<level>/` first, writes each ride's replay to `out/work/bots/<level>/<rider>/seed-<n>.json` and the record `out/work/bots/<level>/run.json` (`commit`, `tree`, `dataHash`, `rides` with `rider`, `seed`, `end`, `steps`, `hash`, `error`, and `table`, the committed table's path). `--check` compares the table made with the committed `bots/out/<level>.md`, every line of it with the commits masked (`build 21b770a` and the like; the data set's hash and every reading are compared), and exits 1 on a difference or on a ride that ended in an error. The last line of the output begins `bots: PASS` or `bots: FAIL`.
+- `node bots/run.mjs --record replays` plays nothing but the committed replays: it reads the lines of `replays/README.md` (the file, the level, the rider, the seed), plays each run on this tree, plays it again from its file, and writes each file and its line anew (`bots/record.ts`). It is run after every merge that moves the rules or the data, since a committed replay plays equal only on the tree it was recorded on (machine check M4). About a minute for the three replays of LA1.1.
 - Exit 1 only when a run did not reach an end without error, or a replay played again is not equal. A row that reads `not met` is no failed check.
 
 | File | What |
@@ -64,5 +66,5 @@ Beside the level and the kills by minute the table prints, for each rider, the g
 ## The grace after a hit, and the window
 
 - After a hit that landed, for as long as that hit's safety runs, no body slows or turns the knight (`game-plan/BALANCE-feel.md` l.251). The rider module keeps the tick it ends at as `state.rider.own.graceUntil`; `graceLeftS` of `policy.ts` reads it, and while it runs the rider weighs a body only from the moment the grace is over: he rides out through the pack to the clearest place one look ahead on. `OWN.graceUse` is the switch of the trial that measured what the use gains.
-- The riders start from the window's view with its top HUD strip (`work/CAMERA.md`): the wide window of `config/showcase.json`, and `hudTop` = the plan's top HUD share of the row of that shape (`game-plan/BALANCE-feel.md`, the table of device shapes) times the height, as `viewOf(aspect, data, share)` of the contract gives it. The share stands until the function of `src/ui/` that measures the composed HUD is on main. The table's head prints the window.
+- The riders start from the window's view with its top HUD strip (`work/CAMERA.md`): the wide window of `config/showcase.json`, and `hudTop` = the strip's share of the height times the height, through the contract's `viewOf(aspect, data, share)`. `bots/run.mjs` takes the share from the app's own pure function (`src/ui/hud-top.ts`, `hudTopShareOf`, at the first Text size) and hands it to the command; a caller that hands none in (the tests) gets the plan's share of the row of that shape (`game-plan/BALANCE-feel.md`, the table of device shapes). The table's head prints the window, the strip, where it is from and the plan's share beside it.
 - The ground by minute prints the XP lying in the gems beside their count.

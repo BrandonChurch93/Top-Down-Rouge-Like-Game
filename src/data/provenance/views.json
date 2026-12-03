@@ -865,6 +865,12 @@
         "line": 486,
         "words": "(ramps to 16.0 L/s)"
       },
+      "plinth_turn_deg_per_s": {
+        "file": "game-plan/GAME-PLAN-settings.md",
+        "how": "the plan's words \"Smooth <n> deg/s continuous turn on drag or stick hold\" (pipeline/views.where.tsv line 79)",
+        "line": 105,
+        "words": "Smooth 90 deg/s continuous turn on drag or stick hold"
+      },
       "reduce_motion_HitFlash_tint_s": {
         "agreesWith": "HitFlash_s",
         "file": "game-plan/GAME-PLAN-settings.md",
