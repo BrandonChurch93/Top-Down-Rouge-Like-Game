@@ -9,7 +9,7 @@ import { healthVars, named } from '../../../src/ui/bind';
 import { BINDERS } from '../../../src/ui/bound';
 import {
   BOSS_MOMENTS, CARD_TOOLS, CHEST_COLLECT, CHEST_MOMENTS, FIRST, FIRST_BOSS, FIRST_BOSS_ALT, FIRST_CARD, FIRST_CHEST, HAND_MOMENTS, RIDE,
-  RIDE_CAPTION, RIDE_MOMENTS, RIDE_POINT, bind, hasSteered, holdsLesson, lessonNow, lessonsOf, platesOf, rideCaptionSeconds, screens, show, shownFacts,
+  RIDE_CAPTION, RIDE_MOMENTS, RIDE_POINT, bind, hasSteered, holdsLesson, lessonNow, lessonsOf, lessonsOver, platesOf, rideCaptionSeconds, screens, show, shownFacts,
 } from '../../../src/ui/binders/teach_captions';
 import type { LessonFacts, RideDevice } from '../../../src/ui/binders/teach_captions';
 import { newAccountLessons } from '../../../src/ui/binders/fixtures/account';
@@ -103,18 +103,25 @@ describe('the first hand\'s lesson', () => {
     expect(lessonNow(hand(FIRST), facts())).toEqual({ moment: HAND_MOMENTS.first, keys: [FIRST_CARD, CARD_TOOLS] });
     expect(lessonNow(hand(FIRST), facts({ firstHandHoldsTools: false }))).toEqual({ moment: HAND_MOMENTS.first, keys: [FIRST_CARD] });
   });
-  it('gives the tools\' lesson on the second hand where the first hand had no room for it, and only there', () => {
-    expect(lessonNow(hand(FIRST + FIRST), facts({ firstHandHoldsTools: false }))).toEqual({ moment: HAND_MOMENTS.second, keys: [CARD_TOOLS] });
-    expect(lessonNow(hand(FIRST + FIRST), facts())).toBeNull();
-    expect(lessonNow(hand(FIRST + FIRST + FIRST), facts({ firstHandHoldsTools: false }))).toBeNull();
+  it('gives the tools\' lesson alone on the next hand where the first hand had no room for it', () => {
+    const next = FIRST + FIRST;
+    expect(lessonNow(hand(next), facts({ seen: [FIRST_CARD], firstHandHoldsTools: false }))).toEqual({ moment: HAND_MOMENTS.second, keys: [CARD_TOOLS] });
+    // A hand whose layout held no plate for it did not show it: it stands on the hand after, until it is seen.
+    expect(lessonNow(hand(next + FIRST), facts({ seen: [FIRST_CARD], firstHandHoldsTools: false }))).toEqual({ moment: HAND_MOMENTS.second, keys: [CARD_TOOLS] });
+    expect(lessonNow(hand(next), facts({ seen: [FIRST_CARD, CARD_TOOLS] }))).toBeNull();
   });
-  it('is shown once: what was seen is not shown again, and the tools\' alone stands on the first hand', () => {
+  it('is shown once: what was seen is not shown again, and the tools\' alone stands on a later run\'s first hand', () => {
     expect(lessonNow(hand(FIRST), facts({ seen: [FIRST_CARD, CARD_TOOLS] }))).toBeNull();
     expect(lessonNow(hand(FIRST), facts({ seen: [CARD_TOOLS] }))).toEqual({ moment: HAND_MOMENTS.first, keys: [FIRST_CARD] });
-    for (const firstHandHoldsTools of [true, false]) {
-      expect(lessonNow(hand(FIRST), facts({ seen: [FIRST_CARD], firstHandHoldsTools }))).toEqual({ moment: HAND_MOMENTS.second, keys: [CARD_TOOLS] });
-      expect(lessonNow(hand(FIRST + FIRST), facts({ seen: [FIRST_CARD], firstHandHoldsTools }))).toBeNull();
-    }
+    for (const firstHandHoldsTools of [true, false]) expect(lessonNow(hand(FIRST), facts({ seen: [FIRST_CARD], firstHandHoldsTools }))).toEqual({ moment: HAND_MOMENTS.second, keys: [CARD_TOOLS] });
+  });
+  it('is marked as seen when the hand closes, and only what a plate showed', () => {
+    const both = lessonNow(hand(FIRST), facts())!;
+    const all = (): boolean => true;
+    expect(lessonsOver(both, both, all)).toEqual([]);
+    expect(lessonsOver(both, lessonNow(fresh(), facts({ steered: true })), all)).toEqual([FIRST_CARD, CARD_TOOLS]);
+    expect(lessonsOver(both, null, (key) => key === FIRST_CARD)).toEqual([FIRST_CARD]);
+    expect(lessonsOver(null, both, all)).toEqual([]);
   });
   it('stays while the hand is open, whatever the clock and the rider', () => {
     const state = hand(FIRST);

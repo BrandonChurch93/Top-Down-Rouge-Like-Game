@@ -36,7 +36,7 @@ export const BOSS_MOMENTS = { marks: 'teach_first_boss', alt: 'teach_first_boss_
 
 /** What the rules do not hold and a lesson needs: the app's and the save's. */
 export interface LessonFacts {
-  /** The keys of the lessons the account had seen when the run began (the save's). */
+  /** The keys of the lessons the account has seen (the save's): a lesson is marked when its showing is over (lessonsOver), not while it stands. */
   seen: readonly string[];
   /** The device that last steered (the app's). */
   device: RideDevice;
@@ -47,13 +47,21 @@ export interface LessonFacts {
   /** Whether the rider has steered this run. Left out, it is read from the state (hasSteered) until the contract holds the tick of the first steer. */
   steered?: boolean;
 }
+/**
+ * The lessons to mark as seen in the save: those that stood a step ago, on a plate the layout held, and stand
+ * no longer. A lesson due with no plate in the window's file was not shown and is not marked (l.907, LR497).
+ */
+export function lessonsOver(before: LessonNow | null, now: LessonNow | null, held: (key: string) => boolean): string[] {
+  if (before === null) return [];
+  return before.keys.filter((key) => held(key) && (now === null || !now.keys.includes(key)));
+}
 /** The number of a run's first hand and of its first chest: both are counted from one (src/sim/contract/types.ts, HandOverlay.handNo; Stats.chests). */
 export const FIRST = 1;
 /** The lesson that stands now: the moment of teach_captions and the keys of its plates. */
 export interface LessonNow { moment: string; keys: string[] }
 
 /**
- * Whether the rider has steered. PICK (game-plan/SCREENS-run.md l.905, "fades as soon as the player steers"):
+ * Whether the rider has steered. PICK (game-plan/SCREENS-run.md l.907, "fades as soon as the player steers"):
  * until the contract holds the tick of the first steer (asked of CONTRACT 3), a rider that steers, moves or
  * has moved this step has steered; the app may say it outright (LessonFacts.steered).
  */
@@ -67,7 +75,7 @@ export function hasSteered(state: State): boolean {
  * run (Screen 15): a lesson the account had seen is never due.
  * - The ride's: from the Ride until the rider steers or `teach_ride_caption_s` has run.
  * - The first card's: on the run's first hand, until the hand closes. The tools' stands beside it where the
- *   layout holds both; else on the second hand; where the first card's was seen before, on the first hand alone.
+ *   layout holds both; else on the next hand, alone (the moment of the second hand).
  * - The first chest's: on the run's first chest, the reveal's while the show plays, the summary's before Collect.
  * - The first boss's: through the warning of the run's first boss, in the words the marks' palette calls for.
  */
@@ -79,12 +87,11 @@ export function lessonNow(state: State, facts: LessonFacts): LessonNow | null {
   if (overlay !== null) {
     if (overlay.kind === 'hand') {
       // The hands of a run are numbered from the first (the contract's HandOverlay.handNo).
-      const first = overlay.handNo === FIRST;
-      const second = overlay.handNo === FIRST + FIRST;
-      const card = first && !seen(FIRST_CARD);
-      const beside = first && (!card || facts.firstHandHoldsTools);
-      const after = second && !seen(FIRST_CARD) && !facts.firstHandHoldsTools;
-      const tools = !seen(CARD_TOOLS) && (beside || after);
+      // The first card's stands on the run's first hand. The tools' stands beside it where that layout holds
+      // both, and else on the next hand (l.907, LR497): the app draws it there only where that hand's file
+      // holds its plate, and marks it seen only when it was drawn (lessonsOver).
+      const card = overlay.handNo === FIRST && !seen(FIRST_CARD);
+      const tools = !seen(CARD_TOOLS) && (!card || facts.firstHandHoldsTools);
       if (card) return { moment: HAND_MOMENTS.first, keys: tools ? [FIRST_CARD, CARD_TOOLS] : [FIRST_CARD] };
       return tools ? { moment: HAND_MOMENTS.second, keys: [CARD_TOOLS] } : null;
     }
@@ -158,8 +165,8 @@ export function show(elements: LayoutElement[], due: LessonNow | null): void {
 }
 
 /**
- * The facts shown until the save and the app's settings reach a binder. PICK (game-plan/SCREENS-run.md l.885,
- * each caption once; l.889, touch is the first device named): a new account that has seen no lesson, the touch
+ * The facts shown until the save and the app's settings reach a binder. PICK (game-plan/SCREENS-run.md l.889,
+ * each caption once; l.898, the run's start): a new account that has seen no lesson, the touch
  * device, the default palette of the marks; whether the tools' lesson stands beside the first card's is the file's.
  */
 export const shownFacts = (elements: LayoutElement[]): LessonFacts => ({
