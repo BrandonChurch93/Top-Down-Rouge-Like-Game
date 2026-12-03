@@ -2,11 +2,11 @@
 // or the data a replay of before is refused, and every still of the proof is of another ride.
 //
 //   node src/world/marks/dev/proof.mjs --replay <file> --ride "<whose ride, on which main>" [--level LA1.1]
-//        [--out assets-src/marks/proof] [--work out/work/marks-proof] [--fresh]
+//        [--out assets-src/marks/proof] [--work out/work/marks-proof] [--fresh] [--field <step>:<x>,<y>,<w>,<h>]
 //
 // 1. ticks.mjs plays the replay headless and lists the steps at which each mark of the level is on the ground.
-// 2. still.mjs takes the stills at those steps: the marks on the painted floor, the same floor bare, the
-//    stand-in ground; the four windows; the clip of one tell from its start to its strike.
+// 2. still.mjs takes the stills at those steps: the marks on the painted floor (the game's own page), the
+//    same floor bare, the marks on the stand-in ground (the packs held back); the four windows; the clip of one tell from its start to its strike.
 // 3. pairs.py lays each mark beside its approved moment at the same size and at 300%; sheet.py lays the four
 //    windows on one sheet, the boss's ring of the warning beside the locked one, and the strike's first
 //    step beside the one after it at 300% (the rim accent; only on a tree whose scene hands the tick: R29).
@@ -14,6 +14,9 @@
 //    in it, and MADE.txt there lists them; the files an earlier MADE.txt lists are taken away first, so the
 //    folder never holds two rides of one picture. A run of still.mjs whose files all stand in --work is not
 //    made again (--fresh makes it again).
+//    --field: a number and a health mark of the field, the stand-in page at the left and the game's own at
+//    the right, the box of the wide window handed (picked by eye in a still of the ride), at the same size
+//    and at 300%.
 // 5. The level's land's pair of the contrast screen (screens.json beside this file; `npm run mark-floor --
 //    --check` measures it) is the lane at half its tell, marked and bare: its two stills are put under
 //    tests/world/marks/screens/ and its row of the list names them.
@@ -46,11 +49,16 @@ const run = (cmd, words) => execFileSync(cmd, words, { cwd: at('.'), encoding: '
 process.stdout.write(run('node', [`${DEV}/ticks.mjs`, '--replay', a.replay]).split('\n').filter((l) => l.length > 0).map((l) => `ticks: ${l}\n`).join(''));
 const ticks = JSON.parse(readFileSync(at('out/work/marks-paint/ticks.json'), 'utf8'));
 
-/** The first laying of an attack, by its name: the step it is first seen and the step its tell ends. */
+/**
+ * A laying of an attack, by its name: the step it is first seen and the step its tell ends. The first one
+ * that ticks.mjs lists; of a lane (a capsule) the longest of those it lists, since a lane laid beside the
+ * boss's ring is cut short there and shows little of a lane.
+ */
 function laying(attack) {
   const row = ticks.attacks.find((r) => r.attack === attack);
   if (!row) throw new Error(`marks proof: the ride lays no "${attack}"`);
-  const f = row.first[0];
+  const reach = (l) => (l.shape.kind === 'capsule' ? Math.hypot(l.shape.x1 - l.shape.x0, l.shape.y1 - l.shape.y0) : 0);
+  const f = row.first.reduce((best, l) => (reach(l) > reach(best) ? l : best), row.first[0]);
   // An event's mark is never seen live: it ends at its strike.
   return { from: f.step, strike: f.liveStep ?? f.lastStep, last: f.lastStep };
 }
@@ -97,7 +105,19 @@ const mids = [steps.lane[1], steps.disk[1], steps.wave[1]];
 const shown = [steps.laneLive, steps.waveLive, steps.ring, steps.landing];
 stills(paired, ['--painted'], '-painted', true);
 stills(paired, ['--bare'], '-bare', true);
-stills(mids, ['--stand-ins'], '-standins', true);
+// The app's own door names the marks at boot: a dev page that did not take them back after it would give a
+// bare floor that holds every mark (after-boot.ts). Held here: the two stills of a step are never one file.
+for (const s of paired) {
+  if (readFileSync(still(s, 'wide', '-painted', true)).equals(readFileSync(still(s, 'wide', '-bare', true)))) throw new Error(`marks proof: the bare floor of step ${s} is the marked one, byte for byte: the dev page took no mark away`);
+}
+stills(mids, [], '', true);
+// The field (--field <step>:<x>,<y>,<w>,<h>): the same step on the stand-in page and on the game's own.
+const fieldAsk = typeof a.field === 'string' ? /^(\d+):(\d+,\d+,\d+,\d+)$/.exec(a.field) : null;
+if (typeof a.field === 'string' && !fieldAsk) throw new Error('marks proof: --field <step>:<x>,<y>,<w>,<h>');
+if (fieldAsk) {
+  stills([Number(fieldAsk[1])], [], '', true);
+  stills([Number(fieldAsk[1])], ['--painted'], '-painted', true);
+}
 stills([steps.lane[1]], ['--painted'], '-painted', false, WINDOWS);
 stills(shown, ['--painted'], '-painted', false);
 const CLIP_S = 5;
@@ -145,7 +165,7 @@ pair(`pair Quake Stomp sector beside FX6-9 moments 1 to 3 on the painted floor $
 pair(`pair Stampede lane beside FX6-5 moment 2 on the painted floor ${of} step ${steps.stampede}`, [row(steps.stampede, 'FX6-5_m2')], false);
 pair(`pair Ring beside FX6-9 moment 2 and Landing ring beside FX6-7 moment 2 on the painted floor ${of} steps ${steps.ring} ${steps.landing}`, [row(steps.ring, 'FX6-9_m2'), row(steps.landing, 'FX6-7_m2')], false);
 pair(`pair lane circle and sector beside their approved moment 2 on the stand-in ground ${of} steps ${mids.join(' ')}`,
-  [row(mids[0], 'FX6-3_m2', still(mids[0], 'wide', '-standins', true)), row(mids[1], 'FX6-7_m2', still(mids[1], 'wide', '-standins', true)), row(mids[2], 'FX6-9_m2', still(mids[2], 'wide', '-standins', true))], false);
+  [row(mids[0], 'FX6-3_m2', still(mids[0], 'wide', '', true)), row(mids[1], 'FX6-7_m2', still(mids[1], 'wide', '', true)), row(mids[2], 'FX6-9_m2', still(mids[2], 'wide', '', true))], false);
 
 const sheet = join(work, 'windows.png');
 process.stdout.write(run('python3', [`${DEV}/sheet.py`, 'windows', '--out', sheet, ...['wide', 'ipad', 'phoneUpright', 'phoneSideways'].map((w) => still(steps.lane[1], w, '-painted', false))]));
@@ -177,6 +197,12 @@ if (readFileSync(at('src/contracts/world.ts'), 'utf8').includes('liveAt')) {
   keep(accent, `rim accent Breaker Charge first live step ${first} left and the step after right at 300 per cent ${of}`);
 } else {
   console.log('marks proof: the scene of this tree hands a mark no tick of its going live (kit/REQUESTS.md R29): no picture of the rim accent');
+}
+if (fieldAsk) {
+  const fs = Number(fieldAsk[1]);
+  const sheetOfField = join(work, 'field.png');
+  process.stdout.write(run('python3', [`${DEV}/sheet.py`, 'field', '--out', sheetOfField, '--box', fieldAsk[2], still(fs, 'wide', '', true), p(fs)]));
+  keep(sheetOfField, `pair field number and health mark stand-in left and the game's own painted right ${of} step ${fs} same size above and 300 per cent under`);
 }
 const shownSize = sizeOf(still(steps.lane[1], 'wide', '-painted', false));
 keep(clip, `clip ${of} Breaker Charge tell from its start at step ${lane.from} to its strike ${CLIP_S} seconds`, shownSize, 'mp4');

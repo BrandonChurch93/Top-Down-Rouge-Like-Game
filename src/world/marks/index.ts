@@ -10,7 +10,7 @@ import { ANY, register as world } from '../index';
 import { fieldPictures, health, number } from './field';
 import { arena, hazard, ring, warning } from './paint';
 
-export { paintDanger, cardOf, strikesNow, widths } from './paint';
+export { paintDanger, cardOf, strikesNow, unknownLooks, widths } from './paint';
 export { fill, stroke, arcLine, wedgeBuild, type Card, type Lay } from './shapes';
 export { paintNumbers, dangerPalette } from './numbers';
 export { fieldPictures, health, healthTopL, number, paintHealth } from './field';

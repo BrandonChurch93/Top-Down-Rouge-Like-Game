@@ -1,9 +1,11 @@
 // The marks on the ground (Q6): what the painters lay, read as true shapes (raster.ts).
 import { readFileSync, readdirSync } from 'node:fs';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { proseNumber, settingNumber, settingWord } from '../../../src/data/index';
 import { ANY, lookFor, unregister } from '../../../src/world/index';
-import { MARK_ROWS, cardOf, dangerPalette, fill, installMarks, paintDanger, paintNumbers, stroke, wedgeBuild, widths, type Card, type Lay } from '../../../src/world/marks/index';
+import { MARK_ROWS, cardOf, dangerPalette, fill, installMarks, paintDanger, paintNumbers, stroke, unknownLooks, wedgeBuild, widths, type Card, type Lay } from '../../../src/world/marks/index';
+import { casesOf } from '../../../src/scenes/level/table';
+import type { ItemKind } from '../../../src/scenes/level/kinds';
 import { ACCENT_TICKS, GLOW_STEPS, NEUTRAL, coneShare, diskShare, edgeLook, paintLook } from '../../../src/world/marks/numbers';
 import { ENTRY_LOOK, arena, hazard, ring, strikesNow, warning } from '../../../src/world/marks/paint';
 import type { MarkSink } from '../../../src/world/marks/seam';
@@ -293,7 +295,7 @@ describe('the rows', () => {
       expect(a.parts).toEqual(b.parts);
       expect(a.parts.length).toBeGreaterThan(3);
     }
-    expect(() => hazard(item('hazard', { look: 'square.Hit' }), recorder().sink)).toThrow(/square/);
+    expect(() => cardOf(item('hazard', { look: 'square.Hit' }))).toThrow(/square/);
   });
 
   it('paints the same parts for the same item, whatever the moment of the picture', () => {
@@ -601,6 +603,56 @@ describe('the source', () => {
       expect(text, f).not.toMatch(/Math\.random|Date\.now|new Date|performance\.now|setTimeout|setInterval|requestAnimationFrame/);
       // The danger colours are the plan's table's: none is typed here.
       for (const c of Object.values(n.palette)) expect(text.toLowerCase(), f).not.toContain(c.toString(16).padStart(6, '0'));
+    }
+  });
+});
+
+// The fault of main 7fcf9876 (the lead's mail of Dec 3, 2026, 7:50 AM MT): the scene laid a warning of the
+// look `entry` and the painter on main had no case for it, so the picture threw. The looks below are the
+// scene's own list (src/scenes/level/table.ts, casesOf: "every look and form a kind's row can be asked to
+// draw, as the model writes them"); none is typed here.
+describe('every look the scene can lay on a mark has a case and draws', () => {
+  const geometry = { x: 3, y: 4, x2: 6, y2: 5, size: 2, size2: 1, angle: 0.3, arc: 0.6, t: 0.5, value: 1 };
+  for (const [kind, look, painter] of MARK_ROWS) {
+    const listed = casesOf(kind as ItemKind);
+    const isList = listed.every(([l, f]) => !l.includes('\u0000') && !f.includes('\u0000'));
+    // A kind whose looks are no list of the scene (`ring`: its looks are words of the contract) is asked for
+    // the one look this part registers, read from its own row.
+    const cases: [string, string][] = isList ? listed.filter(([l]) => look === ANY || l === look) : look === ANY ? [] : [[look, '']];
+    it(`the row ${kind}${look === ANY ? '' : ` ${look}`}: the scene names its looks, ${cases.length} cases`, () => {
+      expect(cases.length).toBeGreaterThan(0);
+      for (const [l, form] of cases) {
+        const it0 = item(kind, { ...geometry, look: l, form });
+        const rec = recorder(1 / 32);
+        expect(() => painter(it0, rec.sink), `${kind} look "${l}" form "${form}"`).not.toThrow();
+        expect(rec.parts.length, `${kind} look "${l}" form "${form}" lays something`).toBeGreaterThan(0);
+        expect(unknownLooks(), `${kind} look "${l}" has a case`).not.toContain(`${kind} ${l}`);
+        if ((kind === 'hazard' || kind === 'warning') && l !== ENTRY_LOOK) expect(() => cardOf(it0), `cardOf, ${kind} look "${l}"`).not.toThrow();
+      }
+    });
+  }
+
+  it('a look nobody knows never throws the picture away: its plain circle is drawn and the look is said once', () => {
+    const said = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    try {
+      const strange = item('hazard', { ...geometry, look: 'spiral.Heavy', form: 'tell' });
+      expect(() => cardOf(strange)).toThrow(/no shape "spiral\.Heavy"/);
+      const first = recorder(1 / 32);
+      expect(() => hazard(strange, first.sink)).not.toThrow();
+      const again = recorder(1 / 32);
+      warning(item('warning', { ...geometry, look: 'spiral', form: 'tell' }), again.sink);
+      hazard(strange, again.sink);
+      // a circle of the mark's size at its place, as a danger mark: its wash lies on the middle and on no place beyond it
+      const round = recorder(1 / 32);
+      hazard(item('hazard', { ...geometry, look: 'circle.Heavy', form: 'tell' }), round.sink);
+      expect(first.parts).toEqual(round.parts);
+      expect(count(first.parts, geometry.x, geometry.y)).toBeGreaterThan(0);
+      expect(count(first.parts, geometry.x + geometry.size * 2, geometry.y)).toBe(0);
+      expect(said).toHaveBeenCalledTimes(2);
+      expect(String(said.mock.calls[0]![0])).toContain('spiral.Heavy');
+      expect(unknownLooks()).toEqual(['hazard spiral.Heavy', 'warning spiral']);
+    } finally {
+      said.mockRestore();
     }
   });
 });

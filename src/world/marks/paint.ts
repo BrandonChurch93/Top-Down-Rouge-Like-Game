@@ -60,8 +60,8 @@ export function widths(n: PaintNumbers, pointL: number | undefined, danger = tru
   };
 }
 
-/** The card's shape of an item of the rows `hazard` and `warning`, by the first word of its look. */
-export function cardOf(it: WorldItem): Card {
+/** The card of a look this file has a case for, or null. */
+function known(it: WorldItem): Card | null {
   const dot = it.look.indexOf('.');
   const shape = dot < 0 ? it.look : it.look.slice(0, dot);
   switch (shape) {
@@ -74,8 +74,42 @@ export function cardOf(it: WorldItem): Card {
       if (it.kind === 'warning' && it.arc > 0) return { kind: 'wedge', x: it.x, y: it.y, r: it.size, hole: it.size2, dir: it.angle + Math.PI, half: Math.PI - it.arc, ring: true };
       return { kind: 'round', x: it.x, y: it.y, r: it.size, hole: it.size2 };
     default:
-      throw new Error(`The marks have no shape "${shape}" (${it.kind} ${it.id}, look "${it.look}")`);
+      return null;
   }
+}
+
+/**
+ * The card's shape of an item of the rows `hazard` and `warning`, by the first word of its look. It THROWS
+ * on a look it has no case for: the test of tests/world/marks/marks.test.ts asks it of every look the scene's
+ * own list names (src/scenes/level/table.ts, casesOf), and is red there, before a player meets the look.
+ */
+export function cardOf(it: WorldItem): Card {
+  const card = known(it);
+  if (!card) throw new Error(`The marks have no shape "${it.look}" (${it.kind} ${it.id}, look "${it.look}")`);
+  return card;
+}
+
+const unknown = new Set<string>();
+/** The looks a painter of this file was asked for and has no case for (`<kind> <look>`), in the order met. */
+export function unknownLooks(): readonly string[] {
+  return [...unknown];
+}
+
+/**
+ * The card a painter lays: the look's own, and for a look this file has no case for the mark's plain shape,
+ * a circle of the item's size at its place, painted as the danger mark it may be. A picture is never thrown
+ * away for a look (the fault of main 7fcf9876: the lead's mail of Dec 3, 2026, 7:50 AM MT); the look is said
+ * once on the console and kept in `unknownLooks()`.
+ */
+function cardFor(it: WorldItem): Card {
+  const card = known(it);
+  if (card) return card;
+  const key = `${it.kind} ${it.look}`;
+  if (!unknown.has(key)) {
+    unknown.add(key);
+    console.warn(`The marks have no shape for the look "${it.look}" of the row ${it.kind}: a plain circle of the mark's size is drawn in its place.`);
+  }
+  return { kind: 'round', x: it.x, y: it.y, r: it.size, hole: 0 };
 }
 
 /**
@@ -297,7 +331,7 @@ export function strikesNow(it: WorldItem, sink: WorldSink): boolean {
 
 /** The row `hazard`: a danger mark in its tell or its strike. */
 export function hazard(it: WorldItem, sink: WorldSink): void {
-  paintDanger(cardOf(it), it.t, it.form === 'live', sink, strikesNow(it, sink));
+  paintDanger(cardFor(it), it.t, it.form === 'live', sink, strikesNow(it, sink));
 }
 
 /** The look of an entry mark of a boss's call, on the row `warning` (src/contracts/world.ts, WorldItem.look; kit/REQUESTS.md R27). */
@@ -314,7 +348,7 @@ export function warning(it: WorldItem, sink: WorldSink): void {
     entryMark(it, sink);
     return;
   }
-  paintDanger(cardOf(it), it.t, it.form === 'live', sink, strikesNow(it, sink));
+  paintDanger(cardFor(it), it.t, it.form === 'live', sink, strikesNow(it, sink));
 }
 
 /**
