@@ -12,7 +12,7 @@
 //   swing(...)     the Greatsword's cut on the data's sector on a flat ground, a figure a moment, by the
 //                  painter of greatsword.ts through a sink of the page's own (the scene lists no such item yet).
 // Nothing here is in the built site, and nothing here is a number of the game: the page's own choices are named.
-import { Application, Container, Graphics, Sprite } from 'pixi.js';
+import { Application, Container, Graphics, Sprite, Texture } from 'pixi.js';
 import { createStage, finish } from '../../../core/renderer';
 import { settingNumber, settingNumbers } from '../../../data/index';
 import { CAP_ROW_NAMES, STEER_GRID, buildData, buildModules, createSim, firstRideStart, refuseReplay, viewOf } from '../../../sim/index';
@@ -25,7 +25,7 @@ import { ANY, enter, entered, frame, frameInfo, install, lookFor, unregister } f
 import type { WorldDoor } from '../../index';
 import { PAINTED } from '../../bodies/index';
 import { regularBody, regularPainter } from '../../bodies/regular';
-import { GUARD, PACK, effects, greatswordPainter, installEffects, paintedForL, setEffects } from '../index';
+import { GUARD, PACK, bigDeathSpray, effects, greatswordPainter, installEffects, paintedForL, setEffects } from '../index';
 import { guardSpark, hitSpark, steelDeath } from '../steel';
 
 const canvas = document.getElementById('stage') as HTMLCanvasElement;
@@ -77,7 +77,9 @@ let seen: { type: string; tick: number; x: number; y: number; guarded: boolean }
 let app: Application | null = null;
 const row = new Container();
 const BOAR = PAINTED[0]!;
-type StripMoment = { what: 'death' | 'hit' | 'guard'; t: number; id: number; body?: boolean };
+/** A key of another painter's body laid under a big body's spray: its PNG, its pixels a L and its foot in it. */
+type UnderKey = { url: string; pxPerL: number; ax: number; ay: number };
+type StripMoment = { what: 'death' | 'hit' | 'guard' | 'big'; t: number; id: number; body?: boolean; facing?: 1 | -1 };
 /**
  * One figure of the Greatsword's sheet: a cut of the data's shape at a share of its life. `cut`: 1 or 2 of the
  * pair (BALANCE-weapons.md l.124), 3 the evolved cut all the way round. `rank`: 0 to 4, or -1 for the evolved
@@ -186,9 +188,27 @@ const effectsDev = {
    * pixels show), on a ground of one colour. `body`: the painted Boar Raider under a death, dying by its own
    * painter at the same share of the death. Gives the PNG's data address and its size.
    */
-  async strip(moments: StripMoment[], px: number, zoom: number, ground: number): Promise<{ url: string; width: number; height: number; laid: string[][] }> {
-    /** The page's own: the room a figure gets, in L, and where its feet stand in it. */
-    const CELL_W = 1.6, CELL_H = 1.5, FOOT = 0.72;
+  async strip(moments: StripMoment[], px: number, zoom: number, ground: number, under?: UnderKey): Promise<{ url: string; width: number; height: number; laid: string[][]; riseL: number }> {
+    /** The page's own: the room a figure gets, in L, and where its feet stand in it; a big body gets more. */
+    const roomy = moments.some((m) => m.what === 'big');
+    const CELL_W = roomy ? 2.4 : 1.6, CELL_H = roomy ? 2.0 : 1.5, FOOT = roomy ? 0.8 : 0.72;
+    // the key of another painter's body under a big body's spray (a file of its branch, given by the caller):
+    // its texture, and how far over its foot the middle of what is painted lies
+    let key: Texture | null = null, riseL = 0;
+    if (under) {
+      const img = new Image();
+      img.src = under.url;
+      await img.decode();
+      const c = document.createElement('canvas');
+      c.width = img.width; c.height = img.height;
+      const g = c.getContext('2d')!;
+      g.drawImage(img, 0, 0);
+      const d = g.getImageData(0, 0, c.width, c.height).data;
+      let top = c.height, bottom = 0;
+      for (let yy = 0; yy < c.height; yy++) for (let xx = 0; xx < c.width; xx++) if (d[(yy * c.width + xx) * 4 + 3]! > 0) { if (yy < top) top = yy; if (yy > bottom) bottom = yy; }
+      riseL = (under.ay - (top + bottom) / 2) / under.pxPerL;
+      key = Texture.from(c);
+    }
     const w = Math.ceil(moments.length * CELL_W * px), h = Math.ceil(CELL_H * px);
     const alone = document.getElementById('strip') as HTMLCanvasElement;
     if (!app) { app = new Application(); await app.init({ canvas: alone, width: w, height: h, background: ground, antialias: false, preference: 'webgl', preserveDrawingBuffer: true }); app.stage.addChild(row); }
@@ -201,6 +221,7 @@ const effectsDev = {
     const boarPainter = regularPainter(boar, frameInfo);
     const painters: Record<StripMoment['what'], WorldPainter> = {
       death: steelDeath(frameInfo, effects, r), hit: hitSpark(frameInfo, effects, r), guard: guardSpark(frameInfo, effects, r),
+      big: bigDeathSpray(frameInfo),
     };
     const laid: string[][] = [];
     moments.forEach((m, i) => {
@@ -232,20 +253,37 @@ const effectsDev = {
         const at = m.what === 'death' ? { deadAt: 0 } : {};
         boarPainter({ ...base, kind: 'enemy', size: r, look: BOAR.id, form: 'regular', t: 0, ...at } as WorldItem, { ...sink, now: m.what === 'death' ? m.t * Math.min(lifeTicks, hz) : 0 });
       }
-      const item = m.what === 'death'
+      if (m.what === 'big' && key && under) {
+        // the giants' last death key under the spray, fading over the spray's life as its painter fades it
+        // (src/world/bodies/big/big.ts of agent/world-giants: 1 - easeInOut of the share)
+        const b = new Sprite(key);
+        b.anchor.set(under.ax / key.width, under.ay / key.height);
+        b.position.set(x * px, y * px);
+        b.scale.set(((m.facing ?? 1) * px) / under.pxPerL, px / under.pxPerL);
+        b.alpha = 1 - (m.t < 0.5 ? 2 * m.t * m.t : 1 - 2 * (1 - m.t) * (1 - m.t));
+        row.addChild(b);
+      } else if (m.what === 'big') {
+        // the big body's size, a thin ring of its radius where it lies: the body is the giants' painter's
+        const ring = new Graphics().circle(x * px, y * px, settingNumber('enemy_giant_body_radius_L') * px).stroke({ width: 1, color: 0x000000, alpha: 0.35 });
+        row.addChild(ring);
+      }
+      // a big body's spray: the item its painter would hand over, the body's radius the giant's of the data
+      const item = m.what === 'big'
+        ? { ...base, y: y - riseL, kind: 'enemy', look: 'enemy_la1_giant_boar_raider', form: 'giant', size: settingNumber('enemy_giant_body_radius_L'), t: m.t, facing: m.facing ?? 1 }
+        : m.what === 'death'
         ? { ...base, kind: 'burst', look: 'regular', form: '', size: r, t: m.t }
         : { ...base, kind: 'spark', look: m.what === 'guard' ? GUARD : '', form: '', size: settingNumber('pickup_collect_radius_L'), t: m.t };
       painters[m.what](item as WorldItem, sink);
       laid.push(names);
     });
     app.renderer.render(app.stage);
-    if (zoom === 1) return { url: alone.toDataURL('image/png'), width: w, height: h, laid };
+    if (zoom === 1) return { url: alone.toDataURL('image/png'), width: w, height: h, laid, riseL };
     const big = document.createElement('canvas');
     big.width = w * zoom; big.height = h * zoom;
     const c = big.getContext('2d')!;
     c.imageSmoothingEnabled = false;
     c.drawImage(alone, 0, 0, w * zoom, h * zoom);
-    return { url: big.toDataURL('image/png'), width: w * zoom, height: h * zoom, laid };
+    return { url: big.toDataURL('image/png'), width: w * zoom, height: h * zoom, laid, riseL };
   },
   /**
    * The Greatsword's cut on a flat ground at `px` pixels a L: a figure a moment, the rider facing the right of

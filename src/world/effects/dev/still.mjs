@@ -102,13 +102,27 @@ try {
       hit: { blood: true, moments: SHARES.map((t) => ({ what: 'hit', t, id: 3, body: true })) },
       guard: { blood: true, moments: SHARES.map((t) => ({ what: 'guard', t, id: 3, body: true })) },
       'hit-half-bright': { blood: true, brightness: 50, moments: SHARES.map((t) => ({ what: 'hit', t, id: 3, body: true })) },
+      'giant-spray-blood-on': { blood: true, moments: SHARES.map((t) => ({ what: 'big', t, id: 5 })) },
+      'giant-spray-blood-off': { blood: false, moments: SHARES.map((t) => ({ what: 'big', t, id: 5 })) },
+      'giant-spray-facing-left': { blood: true, moments: SHARES.map((t) => ({ what: 'big', t, id: 5, facing: -1 })) },
     };
+    // --giant <folder>: a checkout of the giants' part (assets-src/body-la1-giant-boar-raider of agent/world-giants,
+    // not of this branch): its last death key lies under the spray, by its own part.json
+    let under = null;
+    if (typeof a.giant === 'string') {
+      const part = JSON.parse(readFileSync(`${a.giant}/part.json`, 'utf8'));
+      const keys = part.frames.filter((f) => /^death-\d+$/.test(f.name));
+      const last = keys[keys.length - 1];
+      under = { url: `data:image/png;base64,${readFileSync(`${a.giant}/${last.file}`).toString('base64')}`, pxPerL: part.size.px / part.size.L, ax: part.anchor[0], ay: part.anchor[1], key: `${part.part}/${last.name}` };
+    }
     for (const [label, r] of Object.entries(rows)) {
+      if (typeof a.only === 'string' && !label.startsWith(a.only)) continue;
       await w.page.evaluate(([b, p]) => window.effectsDev.set(b, p), [r.blood, r.brightness ?? 100]);
+      const big = r.moments.some((m) => m.what === 'big');
       for (const zoom of [1, 4]) {
-        const s = await w.page.evaluate(([m, p, z, g]) => window.effectsDev.strip(m, p, z, g), [r.moments, px, zoom, GROUND]);
+        const s = await w.page.evaluate(([m, p, z, g, u]) => window.effectsDev.strip(m, p, z, g, u ?? undefined), [r.moments, px, zoom, GROUND, big ? under : null]);
         const file = `${OUT}/strip-${label}-${zoom}x.png`;
-        facts.push({ file, strip: label, width: s.width, height: s.height, pxPerL: px, zoom, shares: SHARES, blood: r.blood, brightnessPct: r.brightness ?? 100, laid: s.laid, sha256: save(file, s.url) });
+        facts.push({ file, strip: label, width: s.width, height: s.height, pxPerL: px, zoom, shares: SHARES, blood: r.blood, brightnessPct: r.brightness ?? 100, ...(big && under ? { under: under.key, riseL: s.riseL } : {}), laid: s.laid, sha256: save(file, s.url) });
         console.log(`effects still: ${file}  ${s.width}x${s.height}  ${px.toFixed(2)} px a L, ${zoom}x`);
       }
     }
