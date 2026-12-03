@@ -1,6 +1,7 @@
 // The one doorway of the app to what a player's device would keep. Phase 1 saves nothing: the settings and
 // the save's few facts are held in memory and are gone with the page (work/PHASE-1-MAP.md, 6; ruling O2).
-import { planTable, settingNumber, settingWord } from '../data/index';
+import { planTable } from '../data/index';
+import { choiceAt, choiceValue, flagWords, onStep, settingRow, settingRows } from '../ui/settings-rows';
 import { textScales } from '../ui/window-rule';
 
 export interface Store {
@@ -31,6 +32,14 @@ export interface Store {
    */
   graphicsQuality(): string;
   setGraphicsQuality(word: string): void;
+  /**
+   * The value of a setting of the plan's master table (game-plan/GAME-PLAN-settings.md l.26; src/ui/settings-rows.ts),
+   * the data's default until a row of the Settings sets it; and every value by its setting. A value set is one
+   * of the row's choices, or a number of its range laid on its steps; anything else is refused.
+   */
+  setting(name: string): string | number;
+  setSetting(name: string, value: string | number): void;
+  settings(): Record<string, string | number>;
   /** Runs started since the page loaded: the seed of the next run is drawn from it. */
   runsStarted(): number;
   countRun(): void;
@@ -59,35 +68,55 @@ export function choicesOf(setting: string): string[] {
   throw new Error(`The plan's table of settings has no row "${setting}".`);
 }
 
+/** The settings the app itself reads, by the plan's names. */
+const NAME = { text: 'text_size_pct', motion: 'reduce_motion', quick: 'quick_chests', arrows: 'offscreen_arrows', quality: 'graphics_quality' } as const;
+
 export function createStore(): Store {
-  let textSize = settingNumber('text_size_pct');
+  const values = new Map<string, string | number>(settingRows().map((row) => [row.setting, row.default]));
   let save = false;
   let runs = 0;
-  let motion = motionWord(settingWord('reduce_motion'));
-  let quick = settingWord('quick_chests') === ON;
-  let arrows = settingWord('offscreen_arrows') === ON;
-  let quality = settingWord('graphics_quality');
+  const value = (name: string): string | number => {
+    const held = values.get(name);
+    if (held === undefined) throw new Error(`The plan's table of settings has no row "${name}".`);
+    return held;
+  };
+  const flag = (on: boolean): string => flagWords()[on ? 0 : 1];
+  function set(name: string, to: string | number): void {
+    const row = settingRow(name);
+    if (row === null) throw new Error(`The plan's table of settings has no row "${name}".`);
+    if (row.kind === 'range') {
+      if (!Number.isFinite(Number(to))) throw new Error(`The setting ${name} is a number from ${row.least} to ${row.most}, not "${to}".`);
+      values.set(name, onStep(row, Number(to)));
+    } else if (row.kind === 'choice') {
+      const at = choiceAt(row, to);
+      if (at < 0) throw new Error(`The setting ${name} is one of ${row.choices.join(', ')}, not "${to}".`);
+      values.set(name, choiceValue(row.choices[at]!));
+    } else throw new Error(`The setting ${name} is not set by a row of the Settings.`);
+  }
   return {
-    textSizePct: () => textSize,
+    textSizePct: () => Number(value(NAME.text)),
     setTextSizePct(pct) {
       const allowed = textScales().map((s) => s * PCT);
       if (!allowed.includes(pct)) throw new Error(`Text size is one of ${allowed.join(', ')} %, not ${pct}.`);
-      textSize = pct;
+      set(NAME.text, pct);
     },
     hasSave: () => save,
     setHasSave(has) { save = has; },
-    reduceMotionWord: () => motion,
-    setReduceMotionWord(word) { motion = motionWord(word); },
-    quickChests: () => quick,
-    setQuickChests(on) { quick = on; },
-    guideArrows: () => arrows,
-    setGuideArrows(on) { arrows = on; },
-    graphicsQuality: () => quality,
+    reduceMotionWord: () => motionWord(String(value(NAME.motion))),
+    setReduceMotionWord(word) { set(NAME.motion, motionWord(word)); },
+    quickChests: () => value(NAME.quick) === ON,
+    setQuickChests(on) { set(NAME.quick, flag(on)); },
+    guideArrows: () => value(NAME.arrows) === ON,
+    setGuideArrows(on) { set(NAME.arrows, flag(on)); },
+    graphicsQuality: () => String(value(NAME.quality)),
     setGraphicsQuality(word) {
-      const allowed = choicesOf('graphics_quality');
+      const allowed = choicesOf(NAME.quality);
       if (!allowed.includes(word)) throw new Error(`Graphics quality is one of ${allowed.join(', ')}, not "${word}".`);
-      quality = word;
+      set(NAME.quality, word);
     },
+    setting: (name) => value(name),
+    setSetting(name, to) { if (name === NAME.text) this.setTextSizePct(Number(to)); else set(name, to); },
+    settings: () => Object.fromEntries(values),
     runsStarted: () => runs,
     countRun() { runs += 1; },
   };

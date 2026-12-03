@@ -20,6 +20,9 @@ import { SoundSession } from '../sound/session';
 import { createEliteCues } from './elite-cue';
 import type { Leaving } from '../ui/edge-marker';
 import { withStandInXp, xpIsStandIn } from './standins/modules';
+import { press as pressSetting, SET, viewOf as settingsViewOf } from '../ui/binders/settings';
+import type { SettingsView } from '../ui/binders/settings';
+import { choiceAt, settingRow } from '../ui/settings-rows';
 import { createStore } from './store';
 import type { MotionWord, Store } from './store';
 import type { Modules } from '../sim/contract/index';
@@ -74,7 +77,13 @@ export interface Core {
   /** The steering of the devices, on the grid of the contract; sent when it changes. */
   steer(x: number, y: number): void;
   /** Press a control of the screen showing, by its id (src/ui/controls.ts names them). */
-  act(control: string): Taken;
+  /**
+   * `along`: where along a slider the press landed, from its left end to its right, none to all (a pointer's
+   * press on its groove; game-plan/GAME-PLAN-settings.md l.297).
+   */
+  act(control: string, along?: number): Taken;
+  /** The view the road holds of the screen showing, for its binder (BindContext.view); undefined where the road holds none. */
+  view(): unknown;
   /** The controller that steered went away, or came back (SETTINGS l.311). */
   setControllerLost(lost: boolean): void;
   /** One call of step() of the rules; false outside a run and after its end. */
@@ -100,11 +109,13 @@ const at = (id: string, moment: string | null = id): ScreenNow => ({ id, moment 
 /** The id the way back is pressed by: the Back arrow of a screen (src/ui/compose.ts gives an icon box its name), Escape and the controller's B. */
 export const BACK = 'back';
 /** The gear of the Title and of Main, and the screen it opens. */
-const SETTINGS = 'settings';
+export const SETTINGS = 'settings';
 /** A tab of the Settings' rail by its text key, and the moment of its group: `group_<name>`, or `group_<name>_<kind of device>`. */
-const SETTINGS_TAB = /^menu\.settings\.(group_\w+)$/;
+export const SETTINGS_TAB = /^menu\.settings\.(group_\w+)$/;
 /** PICK (game-plan/SCREENS-menus.md l.516, "The six groups in a left rail of `tab` parts"; no line names the group the Settings open on): the first tab of the rail, Sound. */
 const SETTINGS_FIRST = 'group_sound';
+/** The setting whose change is the app's own road (the layouts follow it), and the one Reduce Motion sets (the plan's names). */
+const TEXT_SIZE = 'text_size_pct', FLASHING = 'flashing';
 
 export function createCore(options: CoreOptions): Core {
   const data = buildData();
@@ -204,6 +215,28 @@ export function createCore(options: CoreOptions): Core {
     trail.push({ ...menu });
     menu = to;
     return 'screen';
+  }
+
+  /** The Settings' view: every value the store holds, and what the device asks of motion. */
+  const settingsView = (): SettingsView => settingsViewOf(store.settings(), { values: {}, calm: deviceCalm });
+  /**
+   * Reduce Motion, while active, "defaults `flashing` to `reduced` (if player had `on`; keeps `off` if player chose
+   * `off`)" (game-plan/GAME-PLAN-settings.md l.94).
+   * PICK (the same line; it does not say what Flashing is when Reduce Motion ends, nor whether the player may
+   * set it on again meanwhile): the value itself is set once, when Reduce Motion becomes active, and is the
+   * player's to change after; it is not set back when Reduce Motion ends.
+   */
+  let calmWas = false;
+  function calmFlashing(): void {
+    const calm = optionsNow().reduceMotion, row = settingRow(FLASHING);
+    if (calm && !calmWas && row !== null && row.kind === 'choice' && choiceAt(row, store.setting(FLASHING)) === 0) store.setSetting(FLASHING, row.choices[1]!);
+    calmWas = calm;
+  }
+  calmFlashing();
+  /** One value of the Settings set: the Text size by its own road (a run that stands is told), the others in the store. */
+  function setSetting(name: string, value: string | number): void {
+    if (name === TEXT_SIZE) core.setTextSize(Number(value)); else store.setSetting(name, value);
+    calmFlashing();
   }
 
   /** The moment of a group of the Settings that this window's family has a layout of; null when it has none. */
@@ -318,7 +351,7 @@ export function createCore(options: CoreOptions): Core {
     return 'none';
   }
 
-  function actInMenu(control: string): Taken {
+  function actInMenu(control: string, along?: number): Taken {
     // The way back: the opener, as it was left (game-plan/SCREENS-menus.md l.571; the Title has none, l.575).
     if (control === BACK) {
       const to = trail.pop();
@@ -329,8 +362,11 @@ export function createCore(options: CoreOptions): Core {
     if (menu.id === SETTINGS) {
       const group = SETTINGS_TAB.exec(control)?.[1];
       const moment = group === undefined ? null : settingsMoment(group);
-      if (moment === null) return 'none';
-      menu = at(SETTINGS, moment);
+      if (moment !== null) { menu = at(SETTINGS, moment); return 'screen'; }
+      // A row of the list: its binder answers the press with the one value to set, and the screen stays.
+      const step = pressSetting(settingsView(), control, along);
+      if (step === null || step.kind !== 'deed' || step.deed.type !== SET) return 'none';
+      setSetting(String(step.deed.setting), step.deed.value as string | number);
       return 'screen';
     }
     // The gear of the Title and of Main opens the Settings (l.575, l.576), on the first group of its rail.
@@ -467,19 +503,19 @@ export function createCore(options: CoreOptions): Core {
       if (sim !== null && sim.state.run.end === null) held.push(viewInput());
     },
     options: () => optionsNow(),
-    setReduceMotion(word) { store.setReduceMotionWord(word); },
+    setReduceMotion(word) { store.setReduceMotionWord(word); calmFlashing(); },
     setQuickChests(on) { store.setQuickChests(on); },
-    setDeviceReduceMotion(on) { deviceCalm = on; },
+    setDeviceReduceMotion(on) { deviceCalm = on; calmFlashing(); },
     startRun(start, seed, capRow) { begin(start, seed, capRow); },
     seedNextRun(seed) { oneSeed = seed; },
     queueInputs(inputs) { queued.push(...inputs.map((i) => ({ ...i }))); },
     setPlayback(on) { playback = on; },
     press(body) { if (sim !== null) held.push(body); },
     steer(x, y) { steering = { x, y }; },
-    act(control) {
+    act(control, along) {
       if (fixed !== null) return 'none';
       if (playback && sim !== null) return 'none';
-      return sim !== null ? actInRun(control, sim.state) : actInMenu(control);
+      return sim !== null ? actInRun(control, sim.state) : actInMenu(control, along);
     },
     setControllerLost(lost) {
       if (sim === null || sim.state.run.end !== null || playback) return;
@@ -497,6 +533,7 @@ export function createCore(options: CoreOptions): Core {
       return carry;
     },
     ui: () => ui,
+    view: () => (fixed === null && sim === null && menu.id === SETTINGS ? settingsView() : undefined),
     state: () => (sim === null ? null : sim.state),
     leaving: () => (sim === null ? [] : cues.standing(sim.state)),
     stateHash: () => (sim === null ? null : sim.hash()),

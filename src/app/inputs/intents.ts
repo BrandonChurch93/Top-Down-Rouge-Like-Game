@@ -2,14 +2,18 @@
 // set of intents, the same for the three devices, and how each is taken on the screen that shows.
 // The bindings are game-plan/GAME-PLAN-settings.md l.276 to l.295 (the default map; key_bindings = defaults).
 import type { ScreenNow } from '../../ui/flow';
-import { BACK } from '../core';
+import { settingControl } from '../../ui/binders/settings';
+import { STEPPER_ENDS } from '../../ui/compose';
+import { settingRows } from '../../ui/settings-rows';
+import { BACK, SETTINGS, SETTINGS_TAB } from '../core';
 import type { Core, Taken } from '../core';
 
 export type Intent =
   | { kind: 'confirm' }
   | { kind: 'back' }
   | { kind: 'pause' }
-  | { kind: 'focus'; step: 1 | -1 }
+  /** `across`: the press was Left or Right (a slider in focus takes it, game-plan/GAME-PLAN-settings.md l.297). */
+  | { kind: 'focus'; step: 1 | -1; across?: boolean }
   | { kind: 'quick'; position: number }
   | { kind: 'reroll' | 'banish' | 'hold' | 'skip' }
   | { kind: 'tab'; step: 1 | -1 };
@@ -48,6 +52,9 @@ export class Focus {
   }
 }
 
+/** The controls of the Settings' sliders: the rows of the plan's table that are ranges. */
+const sliderIds = (): string[] => settingRows().filter((r) => r.kind === 'range').map((r) => settingControl(r.setting));
+
 const HAND = ['level_up', 'banish_confirm'];
 const PROMPTS = ['leave_prompt', 'end_run_confirm', 'restart_confirm'];
 const LIVE = ['hud', 'boss_bar', 'boss_warning', 'teach_captions'];
@@ -61,7 +68,12 @@ export function takeIntent(core: Core, focus: Focus, controls: readonly ControlL
       const id = focus.on(screen, controls);
       return id === null ? 'none' : core.act(id);
     }
-    case 'focus': return focus.move(screen, controls, intent.step) ? 'screen' : 'none';
+    case 'focus': {
+      // GAME-PLAN-settings.md l.297: "`Left`/`Right` adjust sliders in single-press steps"; the D-pad's too.
+      const on = intent.across === true ? focus.peek(screen, controls) : null;
+      if (on !== null && sliderIds().includes(on)) return core.act(`${on}:${STEPPER_ENDS[intent.step > 0 ? 1 : 0]}`);
+      return focus.move(screen, controls, intent.step) ? 'screen' : 'none';
+    }
     case 'quick': return HAND.includes(screen.id) ? core.act(`card:${intent.position}`) : 'none';
     case 'reroll':
       if (screen.id === 'chest') return core.act('run.chest.redraw');
@@ -72,6 +84,13 @@ export function takeIntent(core: Core, focus: Focus, controls: readonly ControlL
       if (screen.id === 'chest') return core.act('run.chest.skip');
       return screen.id === 'level_up' ? core.act('run.card.tool_skip') : 'none';
     case 'tab':
+      // GAME-PLAN-settings.md l.297: "`Q`/`E` switch category", "`LB`/`RB` ... switch category": the tab beside the one shown, and no way round.
+      if (screen.id === SETTINGS) {
+        const tabs = controls.filter((c) => SETTINGS_TAB.test(c.id));
+        const now = tabs.findIndex((c) => { const group = SETTINGS_TAB.exec(c.id)![1]!; return screen.moment === group || screen.moment?.startsWith(`${group}_`) === true; });
+        const to = now < 0 ? undefined : tabs[now + intent.step];
+        return to === undefined || !to.enabled ? 'none' : core.act(to.id);
+      }
       if (screen.id !== 'pause') return 'none';
       return core.act(intent.step > 0 ? 'run.pause.tab_stats' : 'run.pause.tab_build');
     case 'pause':
