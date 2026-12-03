@@ -1,23 +1,38 @@
 // What the painted bodies read of the plan, every number by its name in src/data/ (or, for the few that
-// src/data/ does not name yet, in plan-lines.json, made from game-plan/ by plan-lines.mjs). Nothing is typed.
+// src/data/ does not name, in plan-lines.json, made from game-plan/ by plan-lines.mjs). Nothing is typed.
 import {
-  catalogue, enemyAttackNumber, planTable, proseNumber, rosters, settingNumber, views,
+  catalogue, enemyAttackNumber, planTable, proseNumber, rosters, settingNumber, settingWord, views,
 } from '../../data/index';
-import type { EnemyAttackCard, PlanFileTable } from '../../data/index';
+import type { EnemyAttackCard, PlanFileTable, SettingName } from '../../data/index';
 import { ticksOf } from '../../sim/contract/ticks';
 import planLinesJson from './plan-lines.json';
 
 type LineName = keyof typeof planLinesJson.values;
-/** A number the plan gives on a line of prose (plan-lines.json: its file and line stand beside it). */
+/**
+ * The lines the data names since DV16 (d79eb59, on main with T26): the code reads these from src/data by the
+ * same names. plan-lines.json keeps them for the scripts that make the outline pair and the head's layer
+ * (assets-src/<part>/derive.py, crest.py, which read no TypeScript); tests/world/bodies/painter.test.ts fails
+ * where the two part.
+ */
+export const LINES_IN_DATA = [
+  'tell_keys_min', 'tell_key_every_s', 'tell_last_key_share', 'hold_still_max_s', 'hold_shift_min_px',
+  'edge_dark_rgb', 'edge_dark_L', 'edge_dark_inside_L', 'edge_dark_outside_max_L', 'edge_contour_alpha_pct',
+  'edge_ivory_rgb', 'edge_ivory_L', 'contact_shadow_rgb', 'contact_shadow_w_L', 'contact_shadow_h_L',
+  'contact_shadow_alpha_pct', 'contact_shadow_feather_L', 'enemy_contact_shadow_w_L',
+] as const satisfies readonly (LineName & SettingName)[];
+const inData = (name: LineName): name is (typeof LINES_IN_DATA)[number] => (LINES_IN_DATA as readonly string[]).includes(name);
+
+/** A number of the plan: by its name in src/data where the data names it, else from its line of prose (plan-lines.json: its file and line stand beside it). */
 export function lineNumber(name: LineName): number {
+  if (inData(name)) return settingNumber(name);
   const v = planLinesJson.values[name].value;
   if (typeof v !== 'number') throw new Error(`plan-lines.json: ${name} is no number`);
   return v;
 }
-/** A colour the plan gives on a line of prose, as 0xRRGGBB. */
+/** A colour of the plan, as 0xRRGGBB: by its name in src/data (a setting of the kind `colour`) where the data names it, else from its line of prose. */
 export function lineColour(name: LineName): number {
-  const v = planLinesJson.values[name].value;
-  if (typeof v !== 'string' || !/^#[0-9a-f]{6}$/i.test(v)) throw new Error(`plan-lines.json: ${name} is no colour`);
+  const v = inData(name) ? settingWord(name) : planLinesJson.values[name].value;
+  if (typeof v !== 'string' || !/^#[0-9a-f]{6}$/i.test(v)) throw new Error(`${inData(name) ? 'src/data/settings.json' : 'plan-lines.json'}: ${name} is no colour`);
   return parseInt(v.slice(1), 16);
 }
 

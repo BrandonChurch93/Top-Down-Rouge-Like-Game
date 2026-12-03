@@ -40,6 +40,8 @@ export interface BodyClips {
   readonly motion: CodeMotion;
   /** An elite's death: its rim goes dark over the last key before the body goes (ENEMIES-behaviours.md l.629). */
   readonly rimGoesDark: boolean;
+  /** A body with a moving layer (an elite's head, ENEMIES-animation.md l.32): its poses say where the layer travels (l.49). */
+  readonly layered: boolean;
 }
 
 /** The keys a painter has for a body: how many pictures stand for each clip. */
@@ -60,7 +62,7 @@ export function tellKeys(tellS: number, tellTicks: number, cardKeys: number, m: 
 }
 
 /** The clips of a regular body, timed by the plan's clip table and by the cards of its role. */
-export function clipsOf(body: BodyOfPlan, table: RegularClips = regularClipTable(), m: CodeMotion = codeMotionOfRegular(), rimGoesDark = false): BodyClips {
+export function clipsOf(body: BodyOfPlan, table: RegularClips = regularClipTable(), m: CodeMotion = codeMotionOfRegular(), rimGoesDark = false, layered = false): BodyClips {
   const hz = stepHz();
   const attacks = new Map<string, AttackClips>();
   for (const card of body.cards) {
@@ -83,6 +85,7 @@ export function clipsOf(body: BodyOfPlan, table: RegularClips = regularClipTable
     attacks,
     motion: m,
     rimGoesDark,
+    layered,
   };
 }
 
@@ -130,6 +133,13 @@ export interface Pose {
   readonly alpha: number;
   /** How far an elite's rim has gone dark: 0 or absent its own colours, 1 the dark line's. */
   readonly rimDark?: number;
+  /**
+   * Of a body with a moving layer: the frame (`<clip>-<n>`) whose pose the layer travels toward, and how far
+   * it has gone, 0 to 1, eased as the plan eases that clip (ENEMIES-animation.md l.49, l.59, l.63). Absent:
+   * the layer stands in its key (a body with no moving layer; a key the clip leaves by a cut, l.50, l.55).
+   */
+  readonly toward?: string;
+  readonly travel?: number;
 }
 
 // ---- easings of the plan (ENEMIES-animation.md l.49): CSS cubic-bezier through (x1, y1), (x2, y2) ----
@@ -228,8 +238,48 @@ function phased(now: number, id: number, ticks: number): number {
   return (((now + own) % ticks) + ticks) % ticks;
 }
 
+/** The loop a body is in when no clip plays: it stands idle at speed 0 and walks at any other. */
+function loopOf(clips: BodyClips, at: Moment): Clip {
+  return at.speed !== undefined && at.speed <= 0 ? clips.idle : clips.move;
+}
+
+/**
+ * Where the moving layer of a pose travels and how far it has gone (ENEMIES-animation.md):
+ *   l.49  a tell: `ease-in-out` from key to key and `ease-out` into the last; none in the last key's hold;
+ *   l.55  the snap is a cut: the last tell key travels nowhere;
+ *   l.59  a strike: `ease-out` between its keys;
+ *   l.63  a recovery: `ease-in-out`, and its last key eases into the idle or move clip over its own share;
+ * PICK (the plan eases the attack's clips by name and no other): a loop, an arrival, a hit and a death travel
+ * `ease-in-out` from key to key as a recovery does, a loop from its last key round to its first; the last key
+ * of an arrival, a hit, a strike and a death travels nowhere (the clip ends by a cut or by the body's going).
+ */
+function travelOf(clips: BodyClips, at: Moment, pose: Pose): { toward?: string; travel?: number } {
+  const attack = pose.clip === 'windup' || pose.clip === 'strike' || pose.clip === 'recovery'
+    ? (at.card !== undefined ? clips.attacks.get(at.card) : undefined) ?? clips.attacks.values().next().value
+    : undefined;
+  const c = attack ? attack[pose.clip as 'windup' | 'strike' | 'recovery'] : clips[pose.clip as 'move' | 'idle' | 'arrival' | 'hit' | 'death'];
+  const n = c.starts.length, k = pose.key, last = k + 1 >= n;
+  let toward: string;
+  if (!last) toward = `${c.name}-${k + 2}`;
+  else if (c.loop) toward = `${c.name}-1`;
+  else if (c.name === 'recovery' && at.until !== undefined) {
+    const loop = loopOf(clips, at);
+    toward = `${loop.name}-${keyAt(loop, phased(at.until, at.id, loop.ticks)) + 1}`;
+  } else return {};
+  const from = c.starts[k]!, to = last ? c.ticks : c.starts[k + 1]!;
+  const share = to > from ? Math.min(Math.max((pose.t - from) / (to - from), 0), 1) : 1;
+  const ease = c.name === 'strike' || (c.name === 'windup' && k + 1 === n - 1) ? easeOut : easeInOut;
+  return { toward, travel: ease(share) };
+}
+
 /** The pose of a body at the moment `now` (ticks of the rules, with the share between two ticks). */
 export function poseAt(clips: BodyClips, at: Moment, now: number): Pose {
+  const pose = keyPose(clips, at, now);
+  return clips.layered ? { ...pose, ...travelOf(clips, at, pose) } : pose;
+}
+
+/** The key and the code motion of a pose, before any layer's travel. */
+function keyPose(clips: BodyClips, at: Moment, now: number): Pose {
   const m = clips.motion, sq = m.squashShare, tilt = m.tiltRad;
   if (at.deadAt !== undefined) {
     const c = clips.death, t = Math.min(Math.max(now - at.deadAt, 0), c.ticks);
