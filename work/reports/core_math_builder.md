@@ -1,5 +1,57 @@
 # Report of core_math_builder (newest on top)
 
+## SOUND 14 (aabb85ee and this report's commit on agent/sound), Dec 3, 2026, Mountain Time
+
+Asked by the first boss agent's mail of 1:36 PM MT (routed by the lead's order of 12:58 PM MT); no order of the lead.
+Holds main 3717e06c by merge (2f4054e1). src/data/MANIFEST.json not moved. Nothing played; ElevenLabs 0.
+
+### What it holds
+
+- tests/sound/bosses.ts: a fourth rider, `sweeping`: the knight on the line from the body to the ring's middle, at a
+  distance that goes from none to the ring's radius and back (the script's own period; no number of the game). A
+  giant's added card (Pounce Chain, Wall Breaker) finds him inside its When. tests/sound/owed.test.ts rides it for
+  each of the 120 rows beside the three of SOUND 13.
+- src/sound/ends.json (made by tests/sound/gen/ends-gen.ts), three rows, each on the word of the boss's owner:
+  - B358 (Loose Drum's roll): bossBeat `enemy_la8_gold_seam_titan|B359` and `...|B666`; lastGone.body; runEnded.
+    STATED by J (1:36 PM): no hazard ever carries the roll. tests/sound/ends.test.ts holds it (one new test).
+  - B368 (the Arbiter's spark patch): hazardEnded.owner `enemy_la8_arbiter_of_rays|Fall Back`, the kit's name of M3,
+    read from the data. STATED by J2 (1:50 PM by his mail), read from marksman.ts, not measured in a fight.
+  - B314 (the Moth's dust cloud): bossBeat `enemy_la7_deaths_head_moth|cloudGone`. STATED by SIGNS B: the cloud is
+    no hazard and no mark (LA7-gloaming-glade.md l.137), so no hazardEnded ever comes.
+- Keys that stand, by J2's word: `body|Fuse Roll|end` (6 lines) and B137's `lock` (2), said by sayBeat in his files.
+
+### MEASURED
+
+- aabb85ee alone (1:42 PM, on 6b4f69a4, before the rows of B368 and B314): tsc exit 1, 3 errors, none in my folders
+  (src/scenes/level/model.ts l.1266; tests/sim/boss/warlord-ride.ts l.182, l.187); focused (tests/sound,
+  tests/engine-math.test.ts, tests/no-clock.test.ts) 10 files, 91 passed, 2 failed (tests/sound/hunt.test.ts, which
+  waits for WEAPONS 10 81dcd209), 0 skipped. The owed list with four rides a row: 648 lines in 490 cues of 72 of 72
+  bosses, unchanged; tests/sound/owed.json untouched.
+- aabb85ee itself: tests/sound/ends.test.ts 1 file, 10 passed; tsc shows no error in src/sound or tests/sound.
+- Never-pushed scratch 4bcd1325 = aabb85ee + WEAPONS 10 81dcd209 + the scene's 08e5cea9 + agent/boss-2 9c8a88a3
+  (1:48 to 1:49 PM): tsc exit 0; focused 10 files, 93 passed, 0 failed, 0 skipped; build exit 0, 2,911 files,
+  77,484,933 bytes.
+- The fall, on never-pushed scratch ef661cb5 = 4bcd1325 + agent/boss 2cbabb62 (J's beats.ts) (1:50 PM): the owed
+  test is red as it must be (test 5: listed lines sound). Lowered by the one command, not committed: 153 lines in
+  139 cues of 58 bosses (bossBeat 134, attackBeat 19), from 648 in 490 of 72. The 19: 16 signature tells, `Powder
+  Ring|recovery` twice (B031, B306), `Briar Snags|tell` (B114).
+- Whole npm test: not run on this rev.
+
+### PICKS: 30 marked, 3 new, all in tests/sound/gen/ends-gen.ts
+
+1. B358: of two drums that roll at once, the first to break ends the loop (SOUND.md l.941, l.942, l.1239).
+2. B368: the first patch's end ends the loop; whether two Fall Backs' patches lie at once is UNKNOWN, J2 measures
+   it when he builds the sends (SOUND.md l.951).
+3. B314: the loop sounds from the first cloud to the last, and ends at a moment named `cloudGone`, no cue's id: no
+   cue of the plan plays at a cloud's life run out (SOUND.md l.897; LA7-gloaming-glade.md l.137, l.138).
+
+### NOT DONE, and who holds it
+
+- tests/sound/owed.json is not lowered: no sender is on main. The lead rules who lowers it (SOUND 13's question).
+- `cloudGone` reaches no ear until three things hold: the data's view takes the row (asked, 1:49 PM), J's
+  sayMoment reads the bossBeat keys of the ends beside the triggers' (asked, 1:49 PM), SIGNS B sends it.
+- The data's src/data/sound-ends.json still has the three rows with the cue's id; mine are ahead of it.
+
 ## The keys of the middle bosses against the seam's rules 1 and 2 (the lead's mail of 12:58 PM MT; J's seam mail), Dec 3, 2026, Mountain Time
 
 No code changed. Read and ridden on 9f463c74 (main 470a8a74 with CONTRACT 3B). The scripts were scratch, deleted.
