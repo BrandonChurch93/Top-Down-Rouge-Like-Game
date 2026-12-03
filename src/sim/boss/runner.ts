@@ -36,8 +36,8 @@ import type { SettingName } from '../../data/index';
 import { addHazard } from '../contract/index';
 import type { BossFight, Ctx, DamageClass, Enemy, Shape, SimData, State, Tick, Vec } from '../contract/index';
 import { rad } from './kit';
-import { angleTo, cardCount, cardMeasure, dist, held, holdInRing, layOwn, leadingBand, namedOrNull, ownOf, seamsOf, setOpen, stepBody, stepToward, strongerForm, tellSeconds, toRingWall, unitOf } from './role';
-import type { Frame, LoopOwn, Ring, Role, RoleKit, Signature } from './role';
+import { angleTo, cardCount, cardMeasure, dist, fleeStep, held, holdInRing, layOwn, leadingBand, namedOrNull, ownOf, seamsOf, setOpen, stepBody, stepToward, strongerForm, tellSeconds, toRingWall, unitOf } from './role';
+import type { Flight, Frame, LoopOwn, Role, RoleKit, Signature } from './role';
 
 /** The key of fight.own this role keeps its state under. */
 export const RUNNER_KEY = 'runner';
@@ -274,15 +274,6 @@ function orderOf(own: RunnerOwn): RunnerAttack[] {
 
 const NO_LINE: Line = { x0: 0, y0: 0, x1: 0, y1: 0, length: 0 };
 
-/** Where a fleeing body stands and how it rides: its place, where it heads, the side it keeps along the wall, and whether its last stride was along the wall. */
-export interface Flight {
-  x: number;
-  y: number;
-  head: number;
-  turn: number;
-  wall: boolean;
-}
-
 /**
  * The seams a land's signature may fill (role.ts, Signature). Every seam is optional and answers in plain
  * data; the role does the motion, the opening and the gold.
@@ -305,52 +296,11 @@ export interface RunnerSeams {
   halt?(state: State, ctx: Ctx, fight: BossFight): void;
 }
 
-/**
- * One stride of the Runner's flight (l.541): "always away from the rider, curving along the inside of the
- * ring wall so it never corners itself". The role's own rule, as a plain reckoning from a place: the role
- * rides by it, and a signature that shows the way ahead reckons the way by it.
- * PICK (the same line names no rule of the curve): it rides straight away from the rider; where that
- * stride would carry it into the wall it rides along the wall instead, to the side its way from the rider
- * leans. Along the wall it keeps the side it rides to, and turns back only when the rider is more ahead of
- * it than beside it: when its way from him leans against its ride by more than it leans out to the wall.
- * So a rider who comes straight at it does not pin it where the wall is farthest from him: it breaks along
- * the wall, and it neither stands nor dithers there.
- */
-export function fleeStep(ring: Ring, bodyR: number, rider: Vec, from: Flight, stride: number): Flight {
-  const away = angleTo(rider, from, from.head);
-  let u = unitOf(away);
-  let turn = from.turn;
-  const out = dist(from, ring);
-  let wall = false;
-  if (out > 0) {
-    const nx = (from.x - ring.x) / out;
-    const ny = (from.y - ring.y) / out;
-    const outward = u.x * nx + u.y * ny;
-    if (out + outward * stride > ring.r - bodyR) {
-      // Along the wall: the step at right angles to the line from the ring's middle.
-      wall = true;
-      const lean = u.y * nx - u.x * ny;
-      if (from.wall) {
-        if (-lean * turn > outward) turn = -turn;
-      } else if (lean !== 0) {
-        turn = lean > 0 ? 1 : -1;
-      }
-      u = { x: -ny * turn, y: nx * turn };
-    }
-  }
-  let x = from.x + u.x * stride;
-  let y = from.y + u.y * stride;
-  // It stays inside the ring wall (holdInRing).
-  const far = dist({ x, y }, ring);
-  const most = ring.r - bodyR;
-  if (far > most && far > 0) {
-    x = ring.x + ((x - ring.x) / far) * most;
-    y = ring.y + ((y - ring.y) / far) * most;
-  }
-  return { x: x + 0, y: y + 0, head: angleTo({ x: 0, y: 0 }, u, from.head) + 0, turn, wall };
-}
+// The Runner's flight is role.ts's fleeStep: one stride away from the rider, along the ring wall where the wall
+// is in its way. It is given on from here for the signatures that reckon by it.
+export { fleeStep } from './role';
+export type { Flight } from './role';
 
-/** The Runner, on the frame's hand. */
 export function runner(frame: Frame, signs: readonly Signature<RunnerSeams>[] = []): Role<RunnerKit> {
   function kitFor(state: State, ctx: Ctx): RunnerKit {
     return runnerKit(ctx.data, state.meta.level.land);

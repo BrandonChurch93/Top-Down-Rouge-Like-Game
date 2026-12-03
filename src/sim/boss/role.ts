@@ -11,7 +11,8 @@
 //   hit    after a hit lowered the body's health and left it alive;
 //   died   on the tick the body dies, before the frame clears what the boss made.
 // A role keeps its state under ONE key of fight.own, plain data that can be saved and hashed (no class, no
-// Map, no undefined in a list, no minus zero). The keys taken: `skylord`, `warlord`, `runner` (a key a role, so
+// Map, no undefined in a list, no minus zero). The keys taken: `skylord`, `warlord`, `runner`, `marksman`,
+// `bombardier`, and a signature's `<role key>.la<land>` (a key a role, so
 // that two roles could stand in one fight). Besides its bag a role writes only: its hazards (owner 'boss'),
 // the body's pos, prev, vel and targetable, and fight.open / fight.openUntil with the event bossOpen.
 //
@@ -26,7 +27,7 @@ import type { KitCardCode, SettingName } from '../../data/index';
 import type { BossFight, Ctx, DamageClass, Enemy, Json, Shape, SimData, State, Tick, Vec } from '../contract/index';
 
 /** The roles of this hand, by the word the level's row gives them (LevelFight.row.role). */
-export type RoleName = 'Skylord' | 'Warlord' | 'Runner';
+export type RoleName = 'Skylord' | 'Warlord' | 'Runner' | 'Marksman' | 'Bombardier';
 
 /** What the frame hands a role. */
 export interface Frame {
@@ -312,6 +313,61 @@ export function holdInRing(ring: Ring, body: Enemy): void {
   }
 }
 
+/** Where a fleeing body stands and how it rides: its place, where it heads, the side it keeps along the wall, and whether its last stride was along the wall. */
+export interface Flight {
+  x: number;
+  y: number;
+  head: number;
+  turn: number;
+  wall: boolean;
+}
+
+/**
+ * One stride of a body that flees the rider (the Runner's flight, ENEMIES-bosses.md l.541: "always away from the rider, curving along the inside of the
+ * ring wall so it never corners itself"). The Runner's own rule, as a plain reckoning from a place: the role
+ * rides by it, and a signature that shows the way ahead reckons the way by it.
+ * PICK (the same line names no rule of the curve): it rides straight away from the rider; where that
+ * stride would carry it into the wall it rides along the wall instead, to the side its way from the rider
+ * leans. Along the wall it keeps the side it rides to, and turns back only when the rider is more ahead of
+ * it than beside it: when its way from him leans against its ride by more than it leans out to the wall.
+ * So a rider who comes straight at it does not pin it where the wall is farthest from him: it breaks along
+ * the wall, and it neither stands nor dithers there.
+ */
+export function fleeStep(ring: Ring, bodyR: number, rider: Vec, from: Flight, stride: number): Flight {
+  const away = angleTo(rider, from, from.head);
+  let u = unitOf(away);
+  let turn = from.turn;
+  const out = dist(from, ring);
+  let wall = false;
+  if (out > 0) {
+    const nx = (from.x - ring.x) / out;
+    const ny = (from.y - ring.y) / out;
+    const outward = u.x * nx + u.y * ny;
+    if (out + outward * stride > ring.r - bodyR) {
+      // Along the wall: the step at right angles to the line from the ring's middle.
+      wall = true;
+      const lean = u.y * nx - u.x * ny;
+      if (from.wall) {
+        if (-lean * turn > outward) turn = -turn;
+      } else if (lean !== 0) {
+        turn = lean > 0 ? 1 : -1;
+      }
+      u = { x: -ny * turn, y: nx * turn };
+    }
+  }
+  let x = from.x + u.x * stride;
+  let y = from.y + u.y * stride;
+  // It stays inside the ring wall (holdInRing).
+  const far = dist({ x, y }, ring);
+  const most = ring.r - bodyR;
+  if (far > most && far > 0) {
+    x = ring.x + ((x - ring.x) / far) * most;
+    y = ring.y + ((y - ring.y) / far) * most;
+  }
+  return { x: x + 0, y: y + 0, head: angleTo({ x: 0, y: 0 }, u, from.head) + 0, turn, wall };
+}
+
+/** The Runner, on the frame's hand. */
 /** One stride toward a place, no farther than the place. Gives true when the body stands on it. */
 export function stepToward(body: Enemy, to: Vec, stride: number): boolean {
   const away = dist(body.pos, to);
