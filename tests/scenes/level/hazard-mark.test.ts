@@ -163,6 +163,39 @@ describe('a hazard\'s printed footprint in the picture', () => {
     // Past the far end nothing is left to cut: the two ends are one place. Behind the start nothing is cut.
     expect(keptLane(laneOf(told)!, capsule(b, R * 40, R * 41))).toMatchObject({ x0: b.x + R * 21, x1: b.x + R * 21 });
     expect(keptLane(laneOf(told)!, capsule(b, -R * 9, -R * 8))).toEqual(laneOf(told));
+    // The body that runs it (the lead's ruling of Dec 3, 2026, 8:41 AM MT): where its circle's back lies
+    // farther back than the back of what hurts, the cut lies there, so it never crosses the body.
+    const whole = laneOf(told)!;
+    const hurt = capsule(b, R * 10, R * 11);
+    const bare = keptLane(whole, hurt);
+    expect(bare.x0).toBeCloseTo(b.x + R * 10);
+    // A body twice as wide as what hurts, its middle at the middle of what hurts: its back is farther back.
+    expect(keptLane(whole, hurt, { x: b.x + R * 10.5, y: b.y, r: R * 2 }).x0).toBeCloseTo(b.x + R * 10.5 - R * 2 + R);
+    // A body ahead of the back of what hurts moves nothing.
+    expect(keptLane(whole, hurt, { x: b.x + R * 14, y: b.y, r: R })).toEqual(bare);
+    // A body off the lane's band, or past either end of it, is not read.
+    expect(keptLane(whole, hurt, { x: b.x + R * 5, y: b.y + R * 3, r: R })).toEqual(bare);
+    expect(keptLane(whole, hurt, { x: b.x - R * 4, y: b.y, r: R })).toEqual(bare);
+    expect(keptLane(whole, hurt, { x: b.x + R * 30, y: b.y, r: R })).toEqual(bare);
+    // A body touching the band from the side, behind what hurts: the cut is at its back.
+    expect(keptLane(whole, hurt, { x: b.x + R * 5, y: b.y + R * 1.5, r: R }).x0).toBeCloseTo(b.x + R * 5);
+    // In the picture: the hazard's owner is a living body of the state, drawn where the picture has it.
+    const runner = b.state.enemies.find((e) => !e.gone)!;
+    const kept = { pos: { ...runner.pos }, prev: { ...runner.prev } };
+    h.ownerId = runner.id;
+    h.shape = hurt;
+    runner.pos = { x: b.x + R * 6, y: b.y };
+    runner.prev = { x: b.x + R * 4, y: b.y };
+    expect(itemsOf(b, h, 0)[0]!.x).toBeCloseTo(b.x + R * 4 - runner.radius + R);
+    expect(itemsOf(b, h, 1 / 2)[0]!.x).toBeCloseTo(b.x + R * 5 - runner.radius + R);
+    // A body that is gone, and a hazard of no body, are cut at the back of what hurts.
+    runner.gone = true;
+    expect(itemsOf(b, h, 0)[0]!.x).toBeCloseTo(bare.x0);
+    runner.gone = false;
+    h.ownerId = -1;
+    expect(itemsOf(b, h, 0)[0]!.x).toBeCloseTo(bare.x0);
+    runner.pos = kept.pos;
+    runner.prev = kept.prev;
     // What hurts as a disc that travels (a capsule of no length, as the Skylord's herd is kept): the lane's
     // way is the footprint's, the back is the disc's middle less its radius.
     h.shape = { kind: 'capsule', x0: b.x + R * 12, y0: b.y, x1: b.x + R * 12, y1: b.y, r: R };
