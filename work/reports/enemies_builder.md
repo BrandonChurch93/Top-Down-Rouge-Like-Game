@@ -1,5 +1,72 @@
 # Report of /root/enemies_builder (D), newest on top
 
+## Dec 3, 2026, 12:34 PM MT. ENEMIES 18: a regular's own blow carries mark kind none
+
+The lead's order of 12:03 PM MT, point (1), and its ruling of 12:10 PM MT. Code 8c76bd0e on b4cbf83e
+(ENEMIES 16 + 17). origin/main is d6a3d888 at 12:31 PM MT (read by git fetch): nothing to merge.
+MANIFEST not moved. Nothing of the contract asked: `Hazard.mark` and its kind 'none' are the contract's.
+
+**What it holds**
+
+- `src/sim/enemies/reads.ts`, `unmarked(heading, regular, shape, tick)`: the mark of a blow whose card lays
+  none for this body: `{ kind: 'none', shape, from: tick }`; null where the card lays its own (the data's
+  `groundMark` of the card, through `marked`).
+- `src/sim/enemies/index.ts`, `strikeHazard`: the hazard of a card that lays no mark for this body (the
+  data's `CardDef.mark` false) carries that mark from the strike's first tick. The Cut-in's lane moves as
+  the body runs: its mark's shape follows the hazard's.
+- `src/sim/enemies/plunderer.ts` (Back Kick) and `src/sim/enemies/splitter.ts` (Shell Snap): the same, by
+  `unmarked`, for a body of the tier regular (forms regular, event, helper: `tierOf` of hand.ts).
+- The five blows: Hook, Cut-in, Shield Shove, Shell Snap, Back Kick (ENEMIES-behaviours.md l.81, "No ground
+  mark for a regular (LR467 (1)). The wind-up is the warning", on the Hook's card; l.36 for the rule).
+- Kept as they were: an elite's, a giant's, a boss's and a lord's marks (an elite plays its own card, laid
+  in the tell, with no `mark` field on the hazard); a regular's attack of 2.0 L or more of ground travel
+  (l.36, `regular_mark_min_travel_L`: the Ram, the Dive and the others keep theirs); a missile in flight (Single Bolt, Fan Shot, Acid
+  Glob) carries no mark and is drawn as a shot (the ruling of 12:10 PM MT).
+- Where the data holds it: which card lays no mark for a regular is the data's flag
+  `groundMark.regularNone` of each attack card (src/data/attack-cards.ts l.83), read through `marked`. The
+  2.0 L of l.36 is held by the data only as words of the card file, not as a number: no number was needed
+  (the per-card flag settles each card) and none was asked of the data agent.
+
+**Tests** (`tests/sim/enemies/mark-none.test.ts`, 15 tests)
+
+Each of the five blows by a regular: the hazard's mark is kind none, its shape the hazard's, its `from` the
+strike's first tick, and no hazard of the body stands in the tell. The Cut-in's mark moves with its lane.
+An event body and a helper: the same. The elite of each card: its hazard stands in the tell and carries no
+`mark` field. A regular Ram: its lane stands in the tell, no `mark` field. A Skirmisher's bolt: no `mark`
+field. The list of cards with `regularNone` in the data is the five named, read from the data.
+
+**MEASURED**
+
+- Rule-offs: 14 red of 14 (the script of the run: each one line of the code or of a read changed, the test
+  file run, the line put back; the tree unchanged after).
+- Focused, on 8c76bd0e: tests/sim/enemies/mark-none.test.ts 15 passed; tsc --noEmit 0.
+- Whole, on 8c76bd0e, `nice -n 15 npm test`, begun 12:13 PM MT: plan-values check passed, tsc 0, vitest
+  603 files passed, 0 failed; 9,297 tests passed, 0 failed, 47 skipped, 15 todo; 1,050.76 s. EXIT 0.
+- `npm run build` on 8c76bd0e: EXIT 0.
+- This section's commit adds this file alone to 8c76bd0e.
+
+**PICKS**: 100 lines in 19 files of src/sim/enemies and src/sim/director (elites/ not counted); none new.
+
+**NOT DONE**
+
+- BUILD-31 item 7 (e) (the Burrower asks its place when the travel ends) and (f) (a regular's cone strike
+  takes no push): the next rev, ENEMIES 19, on the landed main's tip.
+- The Hierarch's guards (the post): built and tested in a side tree, not in this rev: ENEMIES 20.
+- `Host.rest?(e, hazard)` for the second hand; a `solid` hazard bars a rule's site (after 3B lands).
+
+**The line owed on BUILD-31 7(f), READ from the code at 8c76bd0e**
+
+A regular in the tell of one of the module's cards takes no push today: `planted` (index.ts l.683 to
+l.691) is true in the tell of every card, by ENEMIES-behaviours.md l.36 ("the body stays planted for the
+tell and the aim stays locked from its first frame"), and `shareOf` gives 0 for it (l.732). So no push
+moves it in the wind-up. Were it moved, the cone would strike from where the body stands on the strike's
+first tick (`strikeHazard`, l.925: the body's place as the hazard is laid; for a card with no mark that is
+the tell's end, l.1145) along the bearing locked on the tell's first tick (`startTell`, l.867, l.868; never
+turned after). That is the manager's reading. The cone's strike takes its push today (the pick he refused):
+the cone lies where it was laid and the body slides out from under it.
+The manager's (f) says the wind-up keeps the table's push (l.83); l.36 says the body stays planted for the
+tell. The two do not agree: asked of the lead in the mail.
+
 ## Dec 3, 2026, 12:05 PM MT. ENEMIES 16: a shot ends at the first wall and at a standing Sand Ridge; the free line; BUILD-30 2(b). ENEMIES 17: the plan's lines cited where they stand (comments only)
 
 BUILD-30 point 2(b) (the lead, 10:35 AM MT) and L1's open line of 11:31 AM MT ("a regular Skirmisher's
