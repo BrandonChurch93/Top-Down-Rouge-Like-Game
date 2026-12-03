@@ -1,0 +1,213 @@
+// The sound engine: Web Audio buffers only, a tap to start, and a gate that silences and restores the game's
+// sound round anything that covers the whole screen (game-plan/STORES.md section 4: "sound staying silent
+// after a full screen ad is on the ad plugin's own fault list").
+//
+// It plays nothing today: it holds no buffer, reads no file and calls no address (kit/08: "every sound event
+// fires in code and is counted, silent until a file exists"; ElevenLabs is 0). A buffer is handed to it
+// decoded, by whoever one day holds a file. It reads no clock and schedules nothing: a cue starts when it is
+// fired. Sound never holds a gate: nothing here is awaited and nothing here throws at the caller.
+//
+// The engine names no window: the app hands it the maker of the audio context, a test hands it a fake.
+import { musicList, settingNumber } from '../data/index';
+import { Loops, isLoop } from './loops';
+
+/** The faces of Web Audio the engine uses. An AudioContext, a GainNode and an AudioBufferSourceNode fit them. */
+export interface GainLike {
+  gain: { value: number };
+  connect(to: unknown): unknown;
+}
+export interface SourceLike {
+  buffer: unknown;
+  loop: boolean;
+  connect(to: unknown): unknown;
+  start(): void;
+  stop(): void;
+}
+export interface ContextLike {
+  readonly state: string;
+  readonly destination: unknown;
+  resume(): Promise<void>;
+  createGain(): GainLike;
+  createBufferSource(): SourceLike;
+}
+
+/** The three volumes of the settings screen, in per cent. */
+export interface SoundLevels {
+  masterPct: number;
+  sfxPct: number;
+  musicPct: number;
+}
+
+// PICK (game-plan/STORES.md l.176 says the gate "silences and restores", not how): the master volume goes to nothing
+// under a cover and back to the setting's share after it, and a context the cover put to sleep is woken.
+
+/** A hundred per cent: a unit, not a number of the game. */
+const PERCENT = 100;
+const SILENT = 0;
+const RUNNING = 'running';
+
+/** The volumes as the plan's settings open them. */
+export const planLevels = (): SoundLevels => ({
+  masterPct: settingNumber('audio_master_pct'),
+  sfxPct: settingNumber('audio_sfx_pct'),
+  musicPct: settingNumber('audio_music_pct'),
+});
+
+/** The names of what may cover the sound: a thing over the whole screen (an ad, a store sheet), the page in the background. */
+export const COVER = { fullScreen: 'fullScreen', background: 'background' } as const;
+
+interface Buses {
+  context: ContextLike;
+  master: GainLike;
+  sfx: GainLike;
+  music: GainLike;
+}
+
+export class SoundEngine {
+  private buses: Buses | null = null;
+  private readonly buffers = new Map<string, unknown>();
+  private readonly covers = new Set<string>();
+  private readonly loops = new Loops<SourceLike>();
+  private levels: SoundLevels;
+
+  constructor(private readonly makeContext: () => ContextLike, levels: SoundLevels = planLevels()) {
+    this.levels = { ...levels };
+  }
+
+  /** True once a tap has started the sound. */
+  get started(): boolean {
+    return this.buses !== null;
+  }
+
+  /** True while something covers the whole screen (or the page is away) and the sound is held silent. */
+  get covered(): boolean {
+    return this.covers.size > 0;
+  }
+
+  /** The master volume as it stands: nothing while covered or before the tap, else the setting's share. */
+  get level(): number {
+    return this.buses ? this.buses.master.gain.value : SILENT;
+  }
+
+  /**
+   * The tap to start: a browser lets sound begin only inside a touch or a press. The first tap makes the
+   * audio context and its three volumes; every tap wakes a context the browser has put to sleep.
+   */
+  tap(): void {
+    if (!this.buses) {
+      const context = this.makeContext();
+      const master = context.createGain();
+      const sfx = context.createGain();
+      const music = context.createGain();
+      sfx.connect(master);
+      music.connect(master);
+      master.connect(context.destination);
+      this.buses = { context, master, sfx, music };
+      this.set();
+      // A loop asked for before the tap gets its voice now.
+      this.fill();
+    }
+    this.wake();
+  }
+
+  private wake(): void {
+    const context = this.buses?.context;
+    // The browser may refuse (no touch yet): the next tap asks again.
+    if (context && context.state !== RUNNING) context.resume().catch(() => undefined);
+  }
+
+  private set(): void {
+    if (!this.buses) return;
+    this.buses.master.gain.value = this.covered ? SILENT : this.levels.masterPct / PERCENT;
+    this.buses.sfx.gain.value = this.levels.sfxPct / PERCENT;
+    this.buses.music.gain.value = this.levels.musicPct / PERCENT;
+  }
+
+  /** The settings screen moved a volume. */
+  setLevels(levels: SoundLevels): void {
+    this.levels = { ...levels };
+    this.set();
+  }
+
+  /** Something covers the whole screen: the game's sound is silent until every cover is off again. */
+  cover(why: string = COVER.fullScreen): void {
+    this.covers.add(why);
+    this.set();
+  }
+
+  /** The cover is off: with no other cover left the sound is back as it was, and a sleeping context is woken. */
+  uncover(why: string = COVER.fullScreen): void {
+    this.covers.delete(why);
+    this.set();
+    if (!this.covered) this.wake();
+  }
+
+  /** A decoded buffer for a cue. No file of the game holds one today. */
+  hold(cue: string, buffer: unknown): void {
+    this.buffers.set(cue, buffer);
+    // A loop asked for before it had a buffer gets its voice now.
+    this.fill();
+  }
+
+  /** True when the cue has a buffer to play. */
+  has(cue: string): boolean {
+    return this.buffers.has(cue);
+  }
+
+  /** A voice for a cue, joined to its volume and started; null before the tap or with no buffer for it. */
+  private voice(cue: string, loop: boolean): SourceLike | null {
+    const buses = this.buses;
+    if (!buses || !this.buffers.has(cue)) return null;
+    const source = buses.context.createBufferSource();
+    source.buffer = this.buffers.get(cue);
+    source.loop = loop;
+    source.connect(cue in musicList ? buses.music : buses.sfx);
+    source.start();
+    return source;
+  }
+
+  private fill(): string[] {
+    return this.loops.fill((cue) => this.voice(cue, true));
+  }
+
+  /**
+   * A cue fires. With no buffer for it (every cue, today) or before the tap, nothing sounds. True when a
+   * voice was started.
+   *
+   * A cue played once is dropped under a cover: its moment is past when the cover is off. A loop (src/sound/
+   * loops.ts) is held: it has one voice, a firing while it sounds starts no second one, and under a cover it
+   * runs on unheard below the silent master, so that the sound is back whole when the cover is off.
+   */
+  // PICK (game-plan/SOUND.md l.15 says a loop "is made to repeat without a gap", and the cue rows name the time
+  // a loop sounds, e.g. l.414; the plan says not what a second asking does while it sounds, nor what a cover
+  // does to either kind): one voice a loop, a second asking makes none (the lead's order of Dec 3, 1:04 AM
+  // MT); a loop asked for before the tap or its buffer is remembered; under a cover a loop runs on unheard and
+  // a cue played once is dropped.
+  fire(cue: string): boolean {
+    if (isLoop(cue)) {
+      this.loops.ask(cue);
+      return this.fill().includes(cue);
+    }
+    if (this.covered) return false;
+    return this.voice(cue, false) !== null;
+  }
+
+  /**
+   * A loop ends (the horde is gone, the weapon is laid down, the screen is left): its voice stops. What ends
+   * each loop is src/sound/ends.json.
+   */
+  stop(cue: string): void {
+    this.loops.end(cue);
+  }
+
+  /** The moves of one moment (SoundCounter.eventMoves): the loops that end stop, then the cues fire. */
+  hear(moves: { end: readonly string[]; fire: readonly string[] }): void {
+    for (const cue of moves.end) this.stop(cue);
+    for (const cue of moves.fire) this.fire(cue);
+  }
+
+  /** True while a loop has its voice. */
+  sounding(cue: string): boolean {
+    return this.loops.sounding(cue);
+  }
+}
