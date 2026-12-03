@@ -26,8 +26,8 @@
     "ground": true,
     "left": {
       "entered": false,
-      "pictures": 2,
-      "parts": 822
+      "pictures": 12,
+      "parts": 800
     },
     "bare": {
       "entered": false,
@@ -65,11 +65,11 @@
     }
   },
   "after": {
-    "parts": 450,
+    "parts": 428,
     "pool": 822,
     "dynamicShapes": 0,
-    "pictures": 336,
-    "standIns": 18,
+    "pictures": 346,
+    "standIns": 17,
     "looks": {
       "enemy_la1_boar_raider": {
         "count": 65,
@@ -93,8 +93,8 @@
     },
     "painted": {
       "file": "pipeline/art/proof/Dusk Knight - the level through the door painted, seed 20261202 tick 7200 - 1920x1080.png",
-      "bytes": 4987877,
-      "sha256": "9ef8ef057637f3a54ee504f01fcaf6e6cb2e27798cadea8c40f15b5c9c81fd62"
+      "bytes": 5008711,
+      "sha256": "0cd94006fb3a00cd9ce318a66dde472c5824771a3c9001a0c5bc82bef9fdf247"
     }
   },
   "outside": 0,

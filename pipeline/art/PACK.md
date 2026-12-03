@@ -191,36 +191,36 @@ UNKNOWN: the load time on a phone and on a graphics card (measured here in softw
 
 ## PAINTED 1 and WORLD: the floor, the props and the bodies through the whole path
 
-MEASURED on the joined rev of WORLD 3 (main d8ad8b5b with the first batch, which holds SEAM 2 1af14e7a and PACK 4244efc0; the floors' 3a26af26 with FLOOR 2, the props and the gems and gold of land 1; the bodies' f9cbc8b3 with BODY RIM, the elite of both regulars). `npm run marks` (the tools builder's, on main since the batch): PASS, 55 pictures read, 3 files under `public/assets/`, 3 traced to marked originals or to code, 0 faults (the bodies' daaa74fc alone gave 18 faults, all of ASSETS.md; f9cbc8b3 mends them). `npm run art` packs seven parts of `assets-src/` (WORLD 2, 54c7c73c: five parts, `la1` 157 frames, `la1-0.webp` 2048x688, 1,297,186 bytes, 11,926,160 bytes of picture memory):
+MEASURED on the joined rev of WORLD 3: main fa0ae7a1 (T22; it holds the first batch d8ad8b5b), the floors' a68541e5 (FLOOR 2, the props, the gems and gold, the chests and the pickups of land 1), the bodies' f9cbc8b3 (BODY RIM, the elite of both regulars), the effects' 3ad0a13 (`fx-steel`, in the shared pack) and the rider's b9594977 (`mount-destrier` and `rider`, in the shared pack). `npm run marks` (the tools builder's): PASS, 65 pictures read, 3 files under `public/assets/`, 3 traced to marked originals or to code, 0 faults (the bodies' daaa74fc alone gave 18 faults, all of ASSETS.md; f9cbc8b3 mends them). `npm run art` packs ten parts of `assets-src/` (WORLD 2, 54c7c73c: five parts, `la1` 157 frames, `la1-0.webp` 2048x688, 1,297,186 bytes, 11,926,160 bytes of picture memory; `common` one frame, 632 bytes):
 
 | Pack | Parts | Frames | Sheets | Bytes | Picture memory once loaded |
 | --- | --- | --- | --- | --- | --- |
-| `la1` | `body-la1-boar-raider`, `body-la1-boar-raider-elite`, `body-la1-gargoyle-hound`, `body-la1-gargoyle-hound-elite`, `floor-la1`, `props-la1` | 301 | `la1-0.webp` 2048x1648, 2,725,332; `la1-1.webp` 1254x1254 (the floor's base tile, alone and opaque), 2,204,588 | 4,929,920 | 19,790,480 |
-| `common` | `body-common` (made by code) | 1 | `common-0.webp` 128x32, 632 | 632 | 16,384 |
+| `la1` | `body-la1-boar-raider`, `body-la1-boar-raider-elite`, `body-la1-gargoyle-hound`, `body-la1-gargoyle-hound-elite`, `floor-la1`, `props-la1` | 308 | `la1-0.webp` 2048x1652, 2,763,618; `la1-1.webp` 1254x1254 (the floor's base tile, alone and opaque), 2,204,588 | 4,968,206 | 19,823,248 |
+| `common` | `body-common` (made by code), `fx-steel`, `mount-destrier`, `rider` | 64 | `common-0.webp` 1024x732, 461,240 | 461,240 | 2,998,272 |
 
-`la1/pack.json` holds 38 originals by path and sha256 and a `from` on every frame. `npm run art -- --check`: 7 parts, 2 packs, 3 sheets, 302 frames, 4,930,552 bytes, whole, exit 0. The elite's frames are the regular's keys again at the Elite's length with a rim by code (STATED by the bodies' builder): they are 138 of the 301 frames and most of what `la1-0.webp` grew by.
+`la1/pack.json` holds 40 originals by path and sha256, `common/pack.json` 7, and every frame a `from`. `npm run art -- --check`: 10 parts, 2 packs, 3 sheets, 372 frames, 5,429,446 bytes, whole, exit 0. The elite's frames are the regular's keys again at the Elite's length with a rim by code (STATED by the bodies' builder): they are 138 of the 308 frames and most of what `la1-0.webp` grew by.
 
 What the page asks for, MEASURED as the files' bytes (a host may send the JSON smaller):
 
 | When | Files | Bytes |
 | --- | --- | --- |
-| the page's first load (`install()`): the shared pack | `common/pack.json` 795, `common-0.webp` 632 | 1,427 |
-| the page's first load: the code of `src/world/` in the page's script: `npx esbuild src/world/index.ts --bundle --minify --format=esm --external:pixi.js --external:../../data/index --external:../../data/settings`, counted with `wc -c` (PixiJS and `src/data` left out: the app holds them already) | | 27,550 (WORLD 2's tree by the same command: 23,275; the 22,343 mailed with WORLD 2 was by a command I did not keep) |
-| the level's start (`enter('LA1.1')`): the land's pack | `la1/pack.json` 131,509, `la1-0.webp` 2,725,332, `la1-1.webp` 2,204,588 | 5,061,429 (WORLD 2: 3,568,667) |
+| the page's first load (`install()`): the shared pack | `common/pack.json` 25,076, `common-0.webp` 461,240 | 486,316 (WORLD 2: 1,427; the rider, his horse and the steel effects lie in it now) |
+| the page's first load: the code of `src/world/` in the page's script: `npx esbuild src/world/index.ts --bundle --minify --format=esm --external:pixi.js --external:../../data/index --external:../../data/settings`, counted with `wc -c` (PixiJS and `src/data` left out: the app holds them already) | | 35,091 (WORLD 2's tree by the same command: 23,275; the 22,343 mailed with WORLD 2 was by a command I did not keep) |
+| the level's start (`enter('LA1.1')`): the land's pack | `la1/pack.json` 135,323, `la1-0.webp` 2,763,618, `la1-1.webp` 2,204,588 | 5,103,529 (WORLD 2: 3,568,667) |
 
-The `la1` pack adds nothing to the first load: no file of it is asked for before a level's start. Of the level's start, 2,204,588 bytes are the floor's one base tile, kept lossless; the floors' builder may set `"lossy": 90` on it (the measure of the texture format: about a quarter of the bytes, colours off by 4.82 of 255 on the mean), which is its choice and Brandon's eye, not the pack's.
+The `la1` pack adds nothing to the first load: no file of it is asked for before a level's start. What grew the first load is the shared pack: what every land shows (the rider, the horse, the hits) lies in `common` by its painters' choice, and the door loads `common` at boot. Of the level's start, 2,204,588 bytes are the floor's one base tile, kept lossless; the floors' builder may set `"lossy": 90` on it (the measure of the texture format: about a quarter of the bytes, colours off by 4.82 of 255 on the mean), which is its choice and Brandon's eye, not the pack's.
 
 The stills are of the real level at the wide window (1920x1080), seed 20261202, cap row `computer`, on this page's own rider (a slow round; `src/world/sheets/dev/level.ts`), each tick stilled twice: with nothing entered, then with the pictures. Nothing else differs between two pictures of a pair.
 
 | What | Command | Tick | Bodies | Stand-in: bytes, parts | Painted: bytes, parts, of them pictures |
 | --- | --- | --- | --- | --- | --- |
-| the Boar Raider (PAINTED 1): `installBodies()` and `enter` of `common` and `la1`, the floor's painter not named | `node src/world/sheets/dev/painted.mjs --what "Boar Raider"` | 1800 | 27, all `enemy_la1_boar_raider` | 99,516, 294 | 209,534, 164, 78 |
-| the floor and the Boar Raider (WORLD): the app's door, `install('/assets/')` and `enter('LA1.1')` | `node src/world/sheets/dev/painted.mjs --what "floor and Boar Raider" --door --box 743,77,983,347` | 1800 | 27 | 99,516, 294 | 4,941,690, 205, 141 |
-| the level through the door two minutes in | `node src/world/sheets/dev/painted.mjs --what "the level through the door" --door --at 120` | 7200 | 91: 65 Boar Raiders and 25 Gargoyle Hounds painted, 1 Ironclad Captain a stand-in | 150,310, 822 | 4,987,412, 450, 334 |
+| the Boar Raider (PAINTED 1): `installBodies()` and `enter` of `common` and `la1`, the floor's painter not named | `node src/world/sheets/dev/painted.mjs --what "Boar Raider"` | 1800 | 27, all `enemy_la1_boar_raider` | 99,516, 294 | 209,647, 164, 78 |
+| the floor and the Boar Raider (WORLD): the app's door, `install('/assets/')` and `enter('LA1.1')` | `node src/world/sheets/dev/painted.mjs --what "floor and Boar Raider" --door --box 743,77,983,347` | 1800 | 27 | 99,516, 294 | 4,962,811, 183, 151 (the rider and his horse painted) |
+| the level through the door two minutes in | `node src/world/sheets/dev/painted.mjs --what "the level through the door" --door --at 120` | 7200 | 91: 65 Boar Raiders and 25 Gargoyle Hounds painted, 1 Ironclad Captain a stand-in | 150,310, 822 | 5,008,711, 428, 346 |
 
 The files are `proof/Dusk Knight - <what> stand-in, seed 20261202 tick <tick> - 1920x1080.png`, the same with `painted`, and `proof/Dusk Knight - <what> stand-in and painted at 400 percent - 1928x1080.jpg`; the facts are in `proof/boar-raider-pair.json`, `floor-and-boar-raider-pair.json` and `the-level-through-the-door-pair.json`. In the first row the crate is painted too: the pack `la1` names the props' looks itself, so they stand as soon as the pack does.
 
-The door is tried in the same run, MEASURED: with a base that holds no pack, `ready` and `enter` answer false, `faults()` names `common` and `la1`, and the level draws 0 pictures; after the door's `leave` the level draws 0 pictures and the stand-ins' own count of parts again (294 at tick 1800, 822 at tick 7200).
+The door is tried in the same run, MEASURED: with a base that holds no pack, `ready` and `enter` answer false, `faults()` names `common` and `la1`, and the level draws 0 pictures; after the door's `leave` the land's pack stands no more and the pictures left are those of the shared pack, which the door keeps for the page's life (the rider, his horse and the hits: 10 pictures at tick 1800, 12 at tick 7200); with the shared pack let go too (`leaveShared()` of the proof's page) the level draws 0 pictures and the stand-ins' own count of parts again (294 at tick 1800, 822 at tick 7200). Of the scene's 25 stand-ins, 17 are still drawn in these two stills (25 before).
 
 My look. Tick 1800: the field is the painted grass of FLOOR 2 with its worn paving, tan wear, stones and flowers, with no seam and no repeat that I can find in the window; every Boar Raider is painted with its shadow under its feet and its light rim, none is cut, none has a box around it, and each stands where its stand-in stood; the crate is painted. Tick 7200: the Gargoyle Hounds are painted among the Boar Raiders and the food barrel is painted. A regular body is 44 pixels tall at the wide window (0.55 L): the plan's size for the class, not the pack's. Still stand-ins in these pictures: the knight and his mount, the Small solid (the stone disc), the gems, the pouch, the elite (the Ironclad Captain, his form mark and health mark), the stampede's warning lane and the hit shape.
 
@@ -231,7 +231,7 @@ MEASURED: `src/scenes/level/standins.ts` holds 25 ids on this rev (the sample ma
 | # | Stand-in | Painted by | State on this rev |
 | --- | --- | --- | --- |
 | 1 | `level.ground` | Q2 floors (P3), /root/floors_builder | painted (FLOOR, `floor-la1`) |
-| 2 | `level.rider` | Q4 rider (P5), /root/knight_painter | stand-in; at work since 2:33 AM MT |
+| 2 | `level.rider` | Q4 rider (P5), /root/knight_painter | painted (the knight on the destrier, `rider` and `mount-destrier` in `common`; MEASURED in the stills of WORLD 3) |
 | 3 | `level.enemy` | Q3 bodies (P4, P8, P9), /root/bodies_builder; the giants Q3B, /root/giants_painter | Boar Raider and Gargoyle Hound painted, their elites too (STATED by the bodies' builder, BODY RIM; no elite stands in my stills); Ironclad Captain, Giant Boar Raider, Siege-Breaker Ogre stand-ins |
 | 4 | `level.enemy.form` | Q3 bodies (P8 elite rim, P9; the scene's ruling 7: the painter owes the form mark) | stand-in |
 | 5 | `level.enemy.health` | Q8 interface kit (P13) | stand-in |
@@ -243,29 +243,29 @@ MEASURED: `src/scenes/level/standins.ts` holds 25 ids on this rev (the sample ma
 | 11 | `level.shot` | PICK: Q7 effects (no package names an enemy's shot) | stand-in |
 | 12 | `level.gem` | Q2 floors and props (P10) | painted (three tiers, `props-la1`; MEASURED in the stills of WORLD 3) |
 | 13 | `level.coin` | Q2 (P10) | painted (coin, pouch, purse, `props-la1`) |
-| 14 | `level.pickup` | Q2 (P10) | stand-in |
-| 15 | `level.chest` | Q2 (P10) | stand-in |
+| 14 | `level.pickup` | Q2 (P10) | painted (food, horn, keg, phial, `props-la1`; STATED by the floors' builder, none lies in my stills) |
+| 15 | `level.chest` | Q2 (P10) | painted for the forms elite, boss and war (`props-la1`; STATED, none lies in my stills) |
 | 16 | `level.solid.small` | PICK: Q2 (the land's prop sheet; P10 names only the breakables) | stand-in |
 | 17 | `level.solid.medium` | PICK: Q2, as 16 | stand-in |
 | 18 | `level.solid.long` | PICK: Q2, as 16 | stand-in |
 | 19 | `level.prop` | Q2 (P10), /root/floors_builder | painted (crate and food barrel, `props-la1`) |
 | 20 | `level.weapon.trace` | Q7 effects (P11, waits on R3) | stand-in |
-| 21 | `level.weapon.spark` | Q7 effects (P12) | stand-in |
-| 22 | `level.guard.spark` | Q7 effects (P12) | stand-in |
-| 23 | `level.burst` | Q7 effects (P12); the bodies' painted death lies under it today (the scene's word of 2:13 AM MT) | stand-in |
+| 21 | `level.weapon.spark` | Q7 effects (P12), /root/effects_painter | painted (`fx-steel` in `common`) |
+| 22 | `level.guard.spark` | Q7 effects (P12) | painted (`fx-steel`; STATED, no guard's hit lies in my stills) |
+| 23 | `level.burst` | Q7 effects (P12); the bodies draw the fall, the burst draws flash, sparks, dust and blood or grit over it (agreed between Q3 and Q7) | painted (`fx-steel`) |
 | 24 | `level.ring` | Q6 marks (P7 names the row `ring`); the pickup, heal and level rings Q7 (P12) | stand-in |
 | 25 | `level.number` | Q8 interface kit (P13) | stand-in |
 
 ## The measure of mipmaps
 
-`node src/world/sheets/dev/mip.mjs` (facts in `proof/mipmaps.json`). MEASURED on the real level at the wide window, seed 20261202, tick 1800, the bodies' painters named and the packs `common` and `la1` entered once without and once with mipmaps (PixiJS 8.23.0, Chromium on software drawing; taken again on the packing of WORLD 3, the sheet `la1-0.webp` 2048x1648, which stood with 1 level and with 12). 16 pictures of the one tick, the draw's alpha stepping from 0 toward 1, so that the bodies move by parts of a pixel. `edge` is the summed step of brightness between neighbours in the bodies' box (higher is crisper); `flicker` is how much that sum swings over the 16 pictures, its standard deviation over its mean.
+`node src/world/sheets/dev/mip.mjs` (facts in `proof/mipmaps.json`). MEASURED on the real level at the wide window, seed 20261202, tick 1800, the bodies' painters named and the packs `common` and `la1` entered once without and once with mipmaps (PixiJS 8.23.0, Chromium on software drawing; taken again on the packing of WORLD 3, the sheet `la1-0.webp` 2048x1652, which stood with 1 level and with 12). 16 pictures of the one tick, the draw's alpha stepping from 0 toward 1, so that the bodies move by parts of a pixel. `edge` is the summed step of brightness between neighbours in the bodies' box (higher is crisper); `flicker` is how much that sum swings over the 16 pictures, its standard deviation over its mean.
 
 | Zoom of the rules' camera | Pixels of the sheet a screen pixel | Mipmaps | Edge | Flicker |
 | --- | --- | --- | --- | --- |
-| 1 | 1.23 | off | 1,283,988 | 0.142% |
-| 1 | 1.23 | on | 1,046,300 | 0.137% |
-| 1.25 (`boss_camera_max_zoom_out`) | 1.54 | off | 1,067,797 | 0.396% |
-| 1.25 | 1.54 | on | 702,293 | 0.264% |
+| 1 | 1.23 | off | 1,283,980 | 0.142% |
+| 1 | 1.23 | on | 1,046,297 | 0.137% |
+| 1.25 (`boss_camera_max_zoom_out`) | 1.54 | off | 1,067,795 | 0.396% |
+| 1.25 | 1.54 | on | 702,305 | 0.263% |
 
 RULING: mipmaps stay off. With them the bodies lose 19% of their edges at zoom 1 and 34% at the widest zoom; the flicker is 0.005 of a percent lower at zoom 1 and 0.13 lower at the widest zoom, on a swing that is under 0.4% either way. On the packing of WORLD (8d9775c3, the sheet 2048x732) the same measure gave edges 1,283,989 and 1,047,889 at zoom 1, 1,067,791 and 704,688 at the widest zoom, and a flicker of 0.143 and 0.155, 0.396 and 0.304: the loss of edges is the same within a point on every packing, and without mipmaps the numbers do not move with the packing; with them the flicker moves by more from packing to packing than mipmaps change it at zoom 1. What mipmaps do buy is the widest zoom's flicker, a quarter to a third less of a swing that is 0.4% of the edges; it is paid with a third of the edges. My look at the sheet `proof/Dusk Knight - mipmaps off and on at 400 percent, zoom 1 above and the widest zoom below - 1928x1088.jpg` (off left, on right): off, the dark rim, the tusks and the shield's ring read; on, the body goes soft at zoom 1 and muddy at the widest zoom, the face is lost. No shimmer shows in either. The loader keeps `mipmaps` as an option of `enter` for this measure alone.
 
@@ -273,7 +273,7 @@ RULING: mipmaps stay off. With them the bodies lose 19% of their edges at zoom 1
 
 `npm run view` (tools/view.mjs, the capture's) has no drawing of its own: it opens the game's page of the build, loads the replay there and reads the canvas. The painted world comes into that page by the app's door alone, so the judged views show painted pieces from the rev on in which the app calls `install()` (G's WORLD BOOT, `src/app/world.ts`), with no line in `tools/` and none here: the app asks for the land at the run's start (`core.onRun`), holds the promise among its pending loads, and `game.draw()`, which `gamePng` calls, waits for them before it draws. A view can not be taken between the asking and the answer.
 
-MEASURED by `node src/world/sheets/dev/view-door.mjs` (record `proof/view-door.json`), in a scratch join that was never pushed: this branch at 59cda77e (main d8ad8b5b, the floors' 3a26af26, the bodies' daaa74fc) with `origin/agent/screens` c37771d1, which holds WORLD BOOT. The game's page says of its door `{ level: 'LA1.1', entering: false, painted: true, faults: [] }`; it asked for `la1/pack.json` and both sheets, each answered 200; `npm run view -- --replay <the run> --tick 530 --interface off` wrote `proof/Dusk Knight - npm run view through the app's door, seed 20261202 step 530 - 1920x1080.png` (4,927,670 bytes, sha256 27fe3973f1d3): the painted ground, the props and the Boar Raiders. On this branch alone the same command says the app has no door and exits 1: the app here does not call `install()` yet.
+MEASURED by `node src/world/sheets/dev/view-door.mjs` (record `proof/view-door.json`), in a scratch join that was never pushed: this branch as it stood at 59cda77e (main d8ad8b5b, the floors' 3a26af26, the bodies' daaa74fc; before T22, the effects and the rider) with `origin/agent/screens` c37771d1, which holds WORLD BOOT. The game's page says of its door `{ level: 'LA1.1', entering: false, painted: true, faults: [] }`; it asked for `la1/pack.json` and both sheets, each answered 200; `npm run view -- --replay <the run> --tick 530 --interface off` wrote `proof/Dusk Knight - npm run view through the app's door, seed 20261202 step 530 - 1920x1080.png` (4,927,670 bytes, sha256 27fe3973f1d3): the painted ground, the props and the Boar Raiders. On this branch alone the same command says the app has no door and exits 1: the app here does not call `install()` yet.
 
 NOT DONE, and not mine: every replay of `replays/` is of the data set before DV15 and `npm run view` refuses each by name (`ReplayDataSetError`), so no judged view can be made on d8ad8b5b until the riders commit replays of this data set. The script's run is one made in the page from a committed replay's `start` on the seed of `config/showcase.json`, with no input, to the step before the first hand opens; `npm run view` names it as NOT committed.
 
