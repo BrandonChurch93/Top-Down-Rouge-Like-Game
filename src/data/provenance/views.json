@@ -13304,6 +13304,73 @@
     "how": "the setting's text; the length of a list is the minutes its label names",
     "line": 975
   },
+  "inheritedAttacks": {
+    "cards": {
+      "Giant Ram, inherited giant Telegraphed Charger move": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "line": 225,
+        "names": {
+          "frontDepth_L": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "the plan's words at the group of the pattern / and leading depth ([\\d.]+) L clipped to the lane/",
+            "line": 230,
+            "read": "Strike/ and leading depth ([\\d.]+) L clipped to the lane/",
+            "where": {
+              "file": "pipeline/inherited-numbers.where.tsv",
+              "line": 5
+            }
+          },
+          "laneLength_L": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "the plan's words at the group of the pattern /^([\\d.]+) L in /",
+            "line": 230,
+            "read": "Strike/^([\\d.]+) L in /",
+            "where": {
+              "file": "pipeline/inherited-numbers.where.tsv",
+              "line": 2
+            }
+          },
+          "laneWidth_L": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "the plan's words at the group of the pattern / s, ([\\d.]+) L wide /",
+            "line": 230,
+            "read": "Strike/ s, ([\\d.]+) L wide /",
+            "where": {
+              "file": "pipeline/inherited-numbers.where.tsv",
+              "line": 4
+            }
+          },
+          "strike_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "the plan's words at the group of the pattern / L in ([\\d.]+) s, /",
+            "line": 230,
+            "read": "Strike/ L in ([\\d.]+) s, /",
+            "where": {
+              "file": "pipeline/inherited-numbers.where.tsv",
+              "line": 3
+            }
+          }
+        }
+      }
+    },
+    "counts": {
+      "byCard": 0,
+      "byName": 0,
+      "byPattern": 4,
+      "byPlace": 0,
+      "byWords": 0,
+      "cards": 1,
+      "numbers": 4
+    },
+    "file": "game-plan/ENEMIES-behaviours.md",
+    "how": "the cards of the where file: each key by its read (a named measure, a place among the field's measures, the plan's words before the number, the plan's words as a pattern, or the number another card holds)",
+    "line": 225,
+    "where": "pipeline/inherited-numbers.where.tsv"
+  },
   "kitNumbers": {
     "cards": {
       "B4": {
@@ -13403,6 +13470,51 @@
             "where": {
               "file": "pipeline/kit-numbers.where.tsv",
               "line": 32
+            }
+          }
+        }
+      },
+      "G2": {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "line": 635,
+        "names": {
+          "Tell.count": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-bosses.md",
+            "how": "the plan's words at the group of the pattern /^(\\w+) Charge lanes/ (the count word \"three\")",
+            "line": 638,
+            "read": "Tell/^(\\w+) Charge lanes/",
+            "where": {
+              "file": "pipeline/kit-numbers.where.tsv",
+              "line": 35
+            }
+          }
+        }
+      },
+      "G3": {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "line": 646,
+        "names": {
+          "Strike.ring_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-bosses.md",
+            "how": "the first number after the plan's words \"the end ring hurts, Heavy,\"",
+            "line": 651,
+            "read": "Strike~the end ring hurts, Heavy,",
+            "where": {
+              "file": "pipeline/kit-numbers.where.tsv",
+              "line": 37
+            }
+          },
+          "When.from_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-bosses.md",
+            "how": "the first number after the plan's words \"the rider is\"",
+            "line": 648,
+            "read": "When~the rider is",
+            "where": {
+              "file": "pipeline/kit-numbers.where.tsv",
+              "line": 36
             }
           }
         }
@@ -13775,11 +13887,11 @@
     "counts": {
       "byCard": 0,
       "byName": 0,
-      "byPattern": 20,
+      "byPattern": 21,
       "byPlace": 0,
-      "byWords": 13,
-      "cards": 17,
-      "numbers": 33
+      "byWords": 15,
+      "cards": 19,
+      "numbers": 36
     },
     "file": "game-plan/ENEMIES-bosses.md",
     "how": "the kit cards of the where file: each key (the field's label, a point, the name) by its read (a place among the field's measures, the plan's words before the number, or the plan's words as a pattern: figures or a count in a word)",
