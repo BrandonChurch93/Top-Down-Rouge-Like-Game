@@ -60,7 +60,7 @@ describe('the hurt\'s outline: the rider\'s painter on the scene\'s own item', (
     expect(poseAt(item, end).hurt).toBe(0);
   });
 
-  it('holds at most two steady widths, the wider first and the least last, and is not thrown while the scene says Reduce Motion is on (the bit reduceMotion, R63): skipped until the scene sets it and FLAG names it', (ctx) => {
+  it('holds one steady width for the whole safety and is thrown by reduce_motion_rider_hit_jolt_L only while the scene says Reduce Motion is on (the bit reduceMotion, R63): skipped until the scene sets it and FLAG names it', (ctx) => {
     const bit = (FLAG as { reduceMotion?: number }).reduceMotion;
     const { model, state } = begin();
     model.setReduceMotion(true);
@@ -68,19 +68,17 @@ describe('the hurt\'s outline: the rider\'s painter on the scene\'s own item', (
     let item = step(model, state, true);
     if (bit === undefined || (item.flags & bit) === 0) ctx.skip();
     const at = state.clock.tick, end = item.endAt ?? at + safety;
-    const widths: number[] = [];
+    const widths = new Set<number>();
     for (let now = at; now < end; now++) {
       const pose = poseAt(item, now);
-      if (widths[widths.length - 1] !== pose.hurt) widths.push(pose.hurt);
-      expect(Math.hypot(pose.dx, pose.dy)).toBe(proseNumber('reduce_motion_rider_hit_jolt_L'));
+      widths.add(pose.hurt);
+      expect(Math.hypot(pose.dx, pose.dy)).toBeLessThanOrEqual(proseNumber('reduce_motion_rider_hit_jolt_L'));
       item = step(model, state);
     }
-    // no pulse: one cut at most, from the tint's width to the least
-    expect(widths.length).toBeGreaterThanOrEqual(1);
-    expect(widths.length).toBeLessThanOrEqual(2);
-    expect(widths[0]!).toBeGreaterThanOrEqual(widths[widths.length - 1]!);
-    expect(widths[widths.length - 1]).toBe(riderPlan().hurt.leastL);
-    expect(widths[widths.length - 1]!).toBeGreaterThanOrEqual(lineNumber('edge_dark_L'));
+    // no pulse and no step: one width from the hit to the safety's end
+    const plan = riderPlan().hurt;
+    expect([...widths]).toEqual([(plan.leastL + plan.peakL) / 2]);
+    expect([...widths][0]!).toBeGreaterThanOrEqual(lineNumber('edge_dark_L'));
     expect(poseAt(item, end).hurt).toBe(0);
   });
 
