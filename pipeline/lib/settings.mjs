@@ -11,6 +11,11 @@ const RANK_COL = /^(Rank|Land) \d+$/;
 const UNIT_COL = /^(Unit|Unit and effect)$/;
 // A row that says its value is another file's: a mirror, not the owner.
 const MIRROR = /Mirror: |mirrored here|(^|\| )Owner |no value here|; no value here/;
+// The same with the value itself in code marks, where it is one plain number: `name` = `1`.
+const INLINE_CODE = /`([A-Za-z][A-Za-z0-9_]*(?:\.[A-Za-z0-9_]+)*)` = `([+-]?\d+(?:,\d{3})*(?:\.\d+)?)`/g;
+// And with the name and the value in one pair of code marks: `name = 5.0 s`. A name of one small word (`x`,
+// `scale`) is a coordinate or a measure of a picture there, not a setting: the name must hold "_", "." or a capital.
+const INLINE_ONE = /`([A-Za-z][A-Za-z0-9_]*(?:\.[A-Za-z0-9_]+)*) = ([+-]?\d+(?:,\d{3})*(?:\.\d+)?(?:%| ?(?:L\/s|L|s|HP|deg|x|ms|px|pt))?)`/g;
 const INLINE = /`([A-Za-z][A-Za-z0-9_]*(?:\.[A-Za-z0-9_]+)*)` = (\(([^()`]+)\)|[+-]?\d+(?:,\d{3})*(?:\.\d+)?(?:\/\d+)?(?:%| ?(?:L\/s|L|s|HP|deg|x|ms|px|pt)(?![A-Za-z0-9_]))?)/g;
 
 function settingTableShape(header) {
@@ -127,13 +132,19 @@ export function readSettingOccurrences(files) {
     }
     // Settings stated in a sentence or inside a table cell: `name` = value.
     md.lines.forEach((text, i) => {
-      for (const m of text.matchAll(INLINE)) {
-        const entry = parseValue(m[2]);
-        occurrences.push({ file: path, line: i + 1, source: 'sentence', mirror: false, owns: false, name: m[1], entry });
+      for (const re of [INLINE, INLINE_CODE, INLINE_ONE]) {
+        for (const m of text.matchAll(re)) {
+          if (re === INLINE_ONE && !/[_.A-Z]/.test(m[1])) continue;
+          const entry = parseValue(m[2]);
+          occurrences.push({ file: path, line: i + 1, source: 'sentence', mirror: false, owns: false, name: m[1], entry, ...(re === INLINE_ONE ? { inOneMark: true } : {}) });
+        }
       }
     });
   }
-  return { occurrences, skipped, tablesRead };
+  // A name the plan states in another way too (a row, a sentence with the name in its own marks) keeps those
+  // places only: the form in one pair of marks gives a setting where it is the plan's one way of stating it.
+  const elsewhere = new Set(occurrences.filter((o) => !o.inOneMark).map((o) => o.name));
+  return { occurrences: occurrences.filter((o) => !(o.inOneMark && elsewhere.has(o.name))).map(({ inOneMark, ...o }) => o), skipped, tablesRead };
 }
 
 const sameValue = (a, b) => {

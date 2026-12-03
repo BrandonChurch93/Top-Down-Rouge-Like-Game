@@ -28,7 +28,7 @@ const readPlan = (dir, byPath) => { for (const f of fs.readdirSync(path.join(ROO
 const flat = (rows) => rows.flatMap((r) => r.times_s);
 // The views readViews makes: every view but the ones made over the enemy cards (lib/attacks.mjs), the boss cards,
 // the text file's rows and the type roles (lib/extras.mjs; their tests are in extras.test.mjs).
-const { enemyAttacks: attacks, bossHelperCaps: helperCaps, relicCardLines: _cardLines, fieldNumberSizes: _numberSizes, ...viewsOfThePlan } = views;
+const { enemyAttacks: attacks, eliteAttacks: _eliteAttacks, bossHelperCaps: helperCaps, relicCardLines: _cardLines, fieldNumberSizes: _numberSizes, ...viewsOfThePlan } = views;
 
 test('views: every view has its plan file and line; a view of a setting stands on the setting\'s own line', () => {
   assert.deepEqual(Object.keys(views).sort(), Object.keys(prov).sort());
@@ -222,7 +222,12 @@ test('relics: one row for every setting of the relics, keyed by the setting\'s n
 test('plan tables: the module plan-tables.ts imports every file of src/data/plan-tables, and index.ts gives its names, so no test opens them by path', () => {
   assert.ok(fs.readFileSync(path.join(ROOT, CONFIG.paths.data, 'index.ts'), 'utf8').includes("export * from './plan-tables';"));
   const index = fs.readFileSync(path.join(ROOT, CONFIG.paths.data, 'plan-tables.ts'), 'utf8');
-  const files = fs.readdirSync(path.join(ROOT, CONFIG.paths.data, 'plan-tables'));
+  // The tables of the packs file are the one file the module does not import: only packs.ts does (MANIFEST).
+  const packs = loadData('MANIFEST.json').onlyThePacksRead;
+  const kept = packs.files.filter((f) => f.startsWith('plan-tables/')).map((f) => f.slice('plan-tables/'.length));
+  assert.ok(kept.length > 0);
+  for (const f of kept) assert.ok(!index.includes(f), `${f} is named by plan-tables.ts`);
+  const files = fs.readdirSync(path.join(ROOT, CONFIG.paths.data, 'plan-tables')).filter((f) => !kept.includes(f));
   assert.ok(files.length > 0);
   for (const f of files) assert.ok(index.includes(`from './plan-tables/${f}';`), f);
   assert.equal(index.split("from './plan-tables/").length - 1, files.length);
@@ -448,7 +453,9 @@ test('views: a value of a table\'s row is bound to its row, and a row that says 
       assert.ok(head.startsWith('| ') && line.startsWith(head) && line.includes(v.raw), `${view}: ${pp.file}:${pp.line}`);
       // the value is a number of the words quoted (the words after <cells>), in the order of the names
       assert.ok(v.raw.endsWith(pp.words) && pp.words.length < v.raw.length, view);
-      assert.equal(v.value, numbersIn(pp.words).at(i - names.length), view);
+      // one name for a list of the words holds every number of them, in their order
+      if (v.values) assert.deepEqual(v.values, numbersIn(pp.words), view);
+      else assert.equal(v.value, numbersIn(pp.words).at(i - names.length), view);
       if (agrees) { assert.equal(v.value, settings[agrees.slice('setting:'.length)].value, view); assert.equal(pp.agreesWith, agrees); }
     });
   }

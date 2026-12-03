@@ -14,6 +14,8 @@ import {
   pickupLook, pickupSize, propLook, riderHitShakeL, riderRadius, shakeNumbers, slamShakeL, warningLook,
 } from './kinds';
 import type { DrawItem, ItemKind, RingLook } from './kinds';
+import { BodyMoments, facingAtFirst } from './bodies';
+import { lookFor } from '../../world/index';
 import { CUT, EFFECT_CAP, GOING, LIFE_S, RATIO, SHAKE, healthBarTop } from './standin-style';
 
 type EffectKind = 'trace' | 'spark' | 'burst' | 'ring' | 'number';
@@ -151,6 +153,8 @@ export class SceneModel {
   private used = 0;
   private readonly out: DrawItem[] = [];
   private readonly bodies: Enemy[] = [];
+  /** The moment of every body, for a painter of src/world/ (bodies.ts): its steady facing, its last hit, the dead. */
+  private readonly moments = new BodyMoments();
 
   private readonly life = {
     flash: ticksOf(hitFlashS()),
@@ -170,6 +174,7 @@ export class SceneModel {
     this.effects = [];
     this.nextEffectId = 1;
     this.flashAt.clear();
+    this.moments.reset();
     this.riderFlashUntil = 0;
     this.viewNow = null;
     this.viewBefore = null;
@@ -232,6 +237,7 @@ export class SceneModel {
       this.ringDiedAt = -1;
     }
     for (const e of events) this.onEvent(state, e);
+    this.moments.tick(state);
     if (this.ringSeen && this.ringDiedAt >= 0 && now - this.ringDiedAt >= this.bandFades) {
       this.ringSeen = null;
       this.ringDiedAt = -1;
@@ -304,6 +310,7 @@ export class SceneModel {
         // A hit a guard halved shows a shield spark and no flash of the body (game-plan/ENEMIES-behaviours.md
         // l.163: "Show a shield spark rather than a body hit-flinch on a blocked front hit").
         const guarded = e.guarded === true;
+        if (!guarded) this.moments.hit(e.id, e.tick);
         if (!guarded && (!this.flashAt.has(e.id) || e.tick - this.flashAt.get(e.id)! >= this.flashEvery)) this.flashAt.set(e.id, e.tick);
         const slot = state.build.weapons.findIndex((w) => w.item === e.weapon);
         this.add('trace', String(slot < 0 ? 0 : slot), e.tick, this.life.trace, r.x, r.y, e.pos.x, e.pos.y, 0, 0, 0, false);
@@ -320,6 +327,11 @@ export class SceneModel {
         break;
       case 'enemyKilled': {
         const body = enemyById(state, e.id);
+        // A dead body is kept only where a painter answers for it: with none the burst alone is its death.
+        // PICK (game-plan/ENEMIES-behaviours.md l.629, the death a body's painter plays, names no burst of the
+        // scene's beside it): the burst is laid over a painted death too, as an item of its own kind, which
+        // a painter of src/world/ may answer for or leave to the stand-in.
+        if (lookFor('enemy', bodyLook(e.body).id, e.form)) this.moments.killed(e.id, e.tick, e.pos.x, e.pos.y, body, r.x);
         this.add('burst', e.form, e.tick, this.life.burst, e.pos.x, e.pos.y, 0, 0, body ? body.radius : this.loose, 0, 0, false);
         break;
       }
@@ -503,6 +515,7 @@ export class SceneModel {
     this.used++;
     it.kind = kind; it.id = id; it.x = x; it.y = y; it.size = size;
     it.x2 = 0; it.y2 = 0; it.size2 = 0; it.angle = 0; it.arc = 0; it.facing = 1; it.look = ''; it.form = ''; it.t = 0; it.value = 0; it.flags = 0;
+    it.speed = undefined; it.since = undefined; it.hitAt = undefined; it.deadAt = undefined;
     this.out.push(it);
     return it;
   }
@@ -677,6 +690,25 @@ export class SceneModel {
       it.flags = FLAG.leaving;
     }
 
+    // The bodies that died: each at the place it died, for a painter alone (bodies.ts).
+    // PICK (game-plan/ENEMIES-behaviours.md l.629, a death settles or goes down, and no line orders the dead
+    // among the living): the dead are laid under every living body, in the order they died.
+    for (const d of this.moments.dead) {
+      if (now + a >= d.until || !seen(d.x, d.y, d.radius)) continue;
+      const look = bodyLook(d.body).id;
+      if (!lookFor('enemy', look, d.form)) continue;
+      const it = this.item('enemy', d.id, d.x, d.y, d.radius);
+      it.look = look;
+      it.form = d.form;
+      it.facing = d.facing;
+      it.speed = 0;
+      it.since = d.since;
+      it.hitAt = d.hitAt;
+      it.deadAt = d.at;
+      const flashed = this.flashAt.get(d.id);
+      if (flashed !== undefined && now - flashed < this.life.flash) it.flags |= FLAG.flash;
+    }
+
     // Bodies by their y, the farther first; two at one y in id order.
     const bodies = this.bodies;
     bodies.length = 0;
@@ -691,8 +723,13 @@ export class SceneModel {
       it.form = e.form;
       // PICK (src/sim/contract/types.ts l.335 on: an enemy holds a speed and no facing, where the rider holds
       // one at l.230): a body faces the way it moves; one that stands faces the rider.
-      const toward = e.vel.x !== 0 ? e.vel.x : rx - x;
-      it.facing = toward < 0 ? -1 : 1;
+      // It turns by bodies.ts (a dead zone and a hold, counted in ticks); a state the scene was not ticked
+      // with is looked at as it stands.
+      const side = this.moments.facingOf(e.id, now);
+      it.facing = side !== 0 ? side : facingAtFirst(e, rx, x);
+      it.speed = Math.hypot(e.vel.x, e.vel.y);
+      it.since = e.onScreenTick >= 0 ? e.onScreenTick : undefined;
+      it.hitAt = this.moments.hitAtOf(e.id);
       if (FORMS_WITH_HEALTH.includes(e.form)) it.value = e.maxHp > 0 ? clamp01(e.hp / e.maxHp) : 0;
       const flashed = this.flashAt.get(e.id);
       if (flashed !== undefined && now - flashed < this.life.flash) it.flags |= FLAG.flash;

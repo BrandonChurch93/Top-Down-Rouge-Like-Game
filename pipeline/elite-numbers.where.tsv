@@ -1,0 +1,303 @@
+card	key	read
+Kennel Call, Houndmaster	rangeFrom_L	When~between
+Kennel Call, Houndmaster	range_L	When#L0
+Kennel Call, Houndmaster	cooldown_s	When.cooldown_s
+Kennel Call, Houndmaster	spot_L	When#L1
+Kennel Call, Houndmaster	clear_L	When#L2
+Kennel Call, Houndmaster	batch	When~min(
+Kennel Call, Houndmaster	liveAdds	When~LiveAdds`
+Kennel Call, Houndmaster	mark_L	Tell.radius_L
+Kennel Call, Houndmaster	tell_s	Tell.for_s
+Kennel Call, Houndmaster	strike_s	Strike.duration_s
+Kennel Call, Houndmaster	childGrace_s	Strike#s1
+Kennel Call, Houndmaster	recovery_s	Recovery.duration_s
+Chain-Collar Lash, Houndmaster	rangeFrom_L	When.from_L
+Chain-Collar Lash, Houndmaster	range_L	When.to_L
+Chain-Collar Lash, Houndmaster	cooldown_s	When.cooldown_s
+Chain-Collar Lash, Houndmaster	tell_s	Tell.time_s
+Chain-Collar Lash, Houndmaster	reach_L	Tell.long_L
+Chain-Collar Lash, Houndmaster	laneWidth_L	Tell.wide_L
+Chain-Collar Lash, Houndmaster	strike_s	Strike.duration_s
+Chain-Collar Lash, Houndmaster	headDeep_L	Strike.deep_L
+Chain-Collar Lash, Houndmaster	recovery_s	Recovery.duration_s
+Triple Briar Lunge, Alpha Dire Wolf	rangeFrom_L	When.from_L
+Triple Briar Lunge, Alpha Dire Wolf	range_L	When.to_L
+Triple Briar Lunge, Alpha Dire Wolf	again_L	When~re-check range (within
+Triple Briar Lunge, Alpha Dire Wolf	cooldown_s	When.cooldown_s
+Triple Briar Lunge, Alpha Dire Wolf	reach_L	Tell.long_L
+Triple Briar Lunge, Alpha Dire Wolf	laneWidth_L	Tell.wide_L
+Triple Briar Lunge, Alpha Dire Wolf	tell_s	Tell#s0
+Triple Briar Lunge, Alpha Dire Wolf	tell2_s	Tell~Lunge 2 tell
+Triple Briar Lunge, Alpha Dire Wolf	tell3_s	Tell~Lunge 3 tell
+Triple Briar Lunge, Alpha Dire Wolf	strike_s	Strike.duration_s
+Triple Briar Lunge, Alpha Dire Wolf	pivot_s	Recovery.duration_s
+Triple Briar Lunge, Alpha Dire Wolf	recovery_s	Recovery#s1
+Pack Snarl, Alpha Dire Wolf	range_L	When.inside_L
+Pack Snarl, Alpha Dire Wolf	cooldown_s	When.cooldown_s
+Pack Snarl, Alpha Dire Wolf	reach_L	Tell.radius_L
+Pack Snarl, Alpha Dire Wolf	tell_s	Tell.for_s
+Pack Snarl, Alpha Dire Wolf	strike_s	Strike.duration_s
+Pack Snarl, Alpha Dire Wolf	targets	Strike~SnarlTargets`
+Pack Snarl, Alpha Dire Wolf	duration_s	Strike~SnarlDuration`
+Pack Snarl, Alpha Dire Wolf	recovery_s	Recovery.duration_s
+Crossed Hex-Wands, Elder Briar Witch	rangeFrom_L	When.from_L
+Crossed Hex-Wands, Elder Briar Witch	range_L	When.to_L
+Crossed Hex-Wands, Elder Briar Witch	cooldown_s	When.cooldown_s
+Crossed Hex-Wands, Elder Briar Witch	tell_s	Tell.time_s
+Crossed Hex-Wands, Elder Briar Witch	side_L	Tell#L0
+Crossed Hex-Wands, Elder Briar Witch	travel_L	Tell.to_L
+Crossed Hex-Wands, Elder Briar Witch	strike_s	Strike.duration_s
+Crossed Hex-Wands, Elder Briar Witch	shot_L	Strike#L0
+Crossed Hex-Wands, Elder Briar Witch	travel_s	Strike.over_s
+Crossed Hex-Wands, Elder Briar Witch	recovery_s	Recovery.duration_s
+Briar Ring Call, Elder Briar Witch	range_L	When.inside_L
+Briar Ring Call, Elder Briar Witch	cooldown_s	When.cooldown_s
+Briar Ring Call, Elder Briar Witch	spot_L	When#L1
+Briar Ring Call, Elder Briar Witch	spot_deg	When#degree0
+Briar Ring Call, Elder Briar Witch	clear_L	When#L2
+Briar Ring Call, Elder Briar Witch	batch	When~min(
+Briar Ring Call, Elder Briar Witch	liveAdds	When~LiveAdds`
+Briar Ring Call, Elder Briar Witch	mark_L	Tell.radius_L
+Briar Ring Call, Elder Briar Witch	tell_s	Tell.for_s
+Briar Ring Call, Elder Briar Witch	strike_s	Strike.duration_s
+Briar Ring Call, Elder Briar Witch	childGrace_s	Strike#s1
+Briar Ring Call, Elder Briar Witch	recovery_s	Recovery.duration_s
+Acid Stampede, Bile-Belly Troll	rangeFrom_L	When.from_L
+Acid Stampede, Bile-Belly Troll	range_L	When.to_L
+Acid Stampede, Bile-Belly Troll	cooldown_s	When.cooldown_s
+Acid Stampede, Bile-Belly Troll	tell_s	Tell#s0
+Acid Stampede, Bile-Belly Troll	reach_L	Tell.long_L
+Acid Stampede, Bile-Belly Troll	laneWidth_L	Tell.wide_L
+Acid Stampede, Bile-Belly Troll	strike_s	Strike.duration_s
+Acid Stampede, Bile-Belly Troll	recovery_s	Recovery.duration_s
+Belly Belch, Bile-Belly Troll	range_L	When.within_L
+Belly Belch, Bile-Belly Troll	near_L	When.inside_L
+Belly Belch, Bile-Belly Troll	cooldown_s	When.cooldown_s
+Belly Belch, Bile-Belly Troll	tell_s	Tell#s0
+Belly Belch, Bile-Belly Troll	reach_L	Tell.radius_L
+Belly Belch, Bile-Belly Troll	strike_s	Strike.duration_s
+Belly Belch, Bile-Belly Troll	recovery_s	Recovery.duration_s
+Drowned Toll, Coven Mire-Witch	range_L	When.within_L
+Drowned Toll, Coven Mire-Witch	reach_L	When.inside_L
+Drowned Toll, Coven Mire-Witch	cooldown_s	When.cooldown_s
+Drowned Toll, Coven Mire-Witch	spot_L	When#L2
+Drowned Toll, Coven Mire-Witch	clear_L	When#L3
+Drowned Toll, Coven Mire-Witch	batch	When~min(
+Drowned Toll, Coven Mire-Witch	liveAdds	Kennel Call, Houndmaster|When~LiveAdds`
+Drowned Toll, Coven Mire-Witch	mark_L	Tell#L0
+Drowned Toll, Coven Mire-Witch	tell_s	Tell.for_s
+Drowned Toll, Coven Mire-Witch	strike_s	Strike.duration_s
+Drowned Toll, Coven Mire-Witch	childGrace_s	Strike#s1
+Drowned Toll, Coven Mire-Witch	targets	Strike~up to
+Drowned Toll, Coven Mire-Witch	duration_s	Strike~TollDuration`
+Drowned Toll, Coven Mire-Witch	recovery_s	Recovery.duration_s
+Mire Grasp, Coven Mire-Witch	rangeFrom_L	When.from_L
+Mire Grasp, Coven Mire-Witch	range_L	When.to_L
+Mire Grasp, Coven Mire-Witch	cooldown_s	When.cooldown_s
+Mire Grasp, Coven Mire-Witch	reach_L	Tell.radius_L
+Mire Grasp, Coven Mire-Witch	ahead_L	Tell#L1
+Mire Grasp, Coven Mire-Witch	ahead2_L	Tell#L2
+Mire Grasp, Coven Mire-Witch	tell_s	Tell#s0
+Mire Grasp, Coven Mire-Witch	tell2_s	Tell#s1
+Mire Grasp, Coven Mire-Witch	strike_s	Strike#s0
+Mire Grasp, Coven Mire-Witch	recovery_s	Recovery.duration_s
+Obsidian Lance-Charge, Obsidian Scarab-Guard	rangeFrom_L	When.from_L
+Obsidian Lance-Charge, Obsidian Scarab-Guard	range_L	When.to_L
+Obsidian Lance-Charge, Obsidian Scarab-Guard	cooldown_s	When.cooldown_s
+Obsidian Lance-Charge, Obsidian Scarab-Guard	tell_s	Tell#s0
+Obsidian Lance-Charge, Obsidian Scarab-Guard	reach_L	Tell.long_L
+Obsidian Lance-Charge, Obsidian Scarab-Guard	laneWidth_L	Tell.wide_L
+Obsidian Lance-Charge, Obsidian Scarab-Guard	strike_s	Strike.duration_s
+Obsidian Lance-Charge, Obsidian Scarab-Guard	recovery_s	Recovery.duration_s
+Horn-Toss Fissure, Obsidian Scarab-Guard	rangeFrom_L	When.from_L
+Horn-Toss Fissure, Obsidian Scarab-Guard	range_L	When.to_L
+Horn-Toss Fissure, Obsidian Scarab-Guard	cooldown_s	When.cooldown_s
+Horn-Toss Fissure, Obsidian Scarab-Guard	tell_s	Tell#s0
+Horn-Toss Fissure, Obsidian Scarab-Guard	reach_L	Tell.long_L
+Horn-Toss Fissure, Obsidian Scarab-Guard	laneWidth_L	Tell.wide_L
+Horn-Toss Fissure, Obsidian Scarab-Guard	strike_s	Strike.duration_s
+Horn-Toss Fissure, Obsidian Scarab-Guard	recovery_s	Recovery.duration_s
+Solar Standard, Sun-Priestess	range_L	When.inside_L
+Solar Standard, Sun-Priestess	cooldown_s	When.cooldown_s
+Solar Standard, Sun-Priestess	reach_L	Tell.radius_L
+Solar Standard, Sun-Priestess	tell_s	Tell.for_s
+Solar Standard, Sun-Priestess	strike_s	Strike.duration_s
+Solar Standard, Sun-Priestess	duration_s	Strike~SolarStandardDuration`
+Solar Standard, Sun-Priestess	targets	Strike~SolarStandardTargets`
+Solar Standard, Sun-Priestess	recovery_s	Recovery.duration_s
+Sunburst Split-Orb, Sun-Priestess	rangeFrom_L	When.from_L
+Sunburst Split-Orb, Sun-Priestess	range_L	When.to_L
+Sunburst Split-Orb, Sun-Priestess	cooldown_s	When.cooldown_s
+Sunburst Split-Orb, Sun-Priestess	tell_s	Tell#s0
+Sunburst Split-Orb, Sun-Priestess	travel_L	Tell#L0
+Sunburst Split-Orb, Sun-Priestess	shot_L	Strike#L0
+Sunburst Split-Orb, Sun-Priestess	travel_s	Strike#s0
+Sunburst Split-Orb, Sun-Priestess	strike_s	Strike#s1
+Sunburst Split-Orb, Sun-Priestess	pause_s	Strike#s2
+Sunburst Split-Orb, Sun-Priestess	split_L	Strike#L4
+Sunburst Split-Orb, Sun-Priestess	splitShot_L	Strike#L5
+Sunburst Split-Orb, Sun-Priestess	split_s	Strike#s3
+Sunburst Split-Orb, Sun-Priestess	recovery_s	Recovery.in_s
+Glacial Cleave, Frost Giant Jarl	range_L	When.within_L
+Glacial Cleave, Frost Giant Jarl	cooldown_s	When.cooldown_s
+Glacial Cleave, Frost Giant Jarl	tell_s	Tell#s0
+Glacial Cleave, Frost Giant Jarl	reach_L	Tell.radius_L
+Glacial Cleave, Frost Giant Jarl	ahead_L	Tell#L1
+Glacial Cleave, Frost Giant Jarl	core_L	Tell#L2
+Glacial Cleave, Frost Giant Jarl	strike_s	Strike.duration_s
+Glacial Cleave, Frost Giant Jarl	wave_s	Strike#s2
+Glacial Cleave, Frost Giant Jarl	thick_L	Strike.thick_L
+Glacial Cleave, Frost Giant Jarl	grow_s	Strike#s4
+Glacial Cleave, Frost Giant Jarl	splinter_L	Strike#L5
+Glacial Cleave, Frost Giant Jarl	splinter_deg	Strike#degree0
+Glacial Cleave, Frost Giant Jarl	splinterTell_s	Strike#s6
+Glacial Cleave, Frost Giant Jarl	splinterShot_L	Strike#L6
+Glacial Cleave, Frost Giant Jarl	splinter_s	Strike#s7
+Glacial Cleave, Frost Giant Jarl	recovery_s	Recovery.duration_s
+Frost-Wake Drag, Frost Giant Jarl	rangeFrom_L	When.from_L
+Frost-Wake Drag, Frost Giant Jarl	range_L	When.to_L
+Frost-Wake Drag, Frost Giant Jarl	cooldown_s	When.cooldown_s
+Frost-Wake Drag, Frost Giant Jarl	tell_s	Tell#s0
+Frost-Wake Drag, Frost Giant Jarl	reach_L	Tell.radius_L
+Frost-Wake Drag, Frost Giant Jarl	cone_deg	Tell.angle_deg
+Frost-Wake Drag, Frost Giant Jarl	strike_s	Strike.duration_s
+Frost-Wake Drag, Frost Giant Jarl	recovery_s	Recovery.duration_s
+Crystal Hail Fan, Blizzard Caller	rangeFrom_L	When.from_L
+Crystal Hail Fan, Blizzard Caller	range_L	When.to_L
+Crystal Hail Fan, Blizzard Caller	cooldown_s	When.cooldown_s
+Crystal Hail Fan, Blizzard Caller	tell_s	Tell.time_s
+Crystal Hail Fan, Blizzard Caller	span_deg	Tell#degree0
+Crystal Hail Fan, Blizzard Caller	step_deg	Tell.angle_deg
+Crystal Hail Fan, Blizzard Caller	travel_L	Tell.long_L
+Crystal Hail Fan, Blizzard Caller	strike_s	Strike.duration_s
+Crystal Hail Fan, Blizzard Caller	shot_L	Strike#L0
+Crystal Hail Fan, Blizzard Caller	travel_s	Strike.over_s
+Crystal Hail Fan, Blizzard Caller	recovery_s	Recovery.duration_s
+Drift Summon, Blizzard Caller	range_L	When.inside_L
+Drift Summon, Blizzard Caller	cooldown_s	When.cooldown_s
+Drift Summon, Blizzard Caller	spot_L	When#L1
+Drift Summon, Blizzard Caller	clear_L	When#L2
+Drift Summon, Blizzard Caller	batch	When~min(
+Drift Summon, Blizzard Caller	liveAdds	When~LiveAdds`
+Drift Summon, Blizzard Caller	mark_L	Tell.radius_L
+Drift Summon, Blizzard Caller	tell_s	Tell.for_s
+Drift Summon, Blizzard Caller	strike_s	Strike.duration_s
+Drift Summon, Blizzard Caller	childGrace_s	Strike#s1
+Drift Summon, Blizzard Caller	recovery_s	Recovery.duration_s
+Twin-Blade Rush, Dread Champion	rangeFrom_L	When.from_L
+Twin-Blade Rush, Dread Champion	range_L	When.to_L
+Twin-Blade Rush, Dread Champion	cooldown_s	When.cooldown_s
+Twin-Blade Rush, Dread Champion	tell_s	Tell#s0
+Twin-Blade Rush, Dread Champion	reach_L	Tell.long_L
+Twin-Blade Rush, Dread Champion	laneWidth_L	Tell.wide_L
+Twin-Blade Rush, Dread Champion	strike_s	Strike.duration_s
+Twin-Blade Rush, Dread Champion	pivot_s	Recovery.duration_s
+Twin-Blade Rush, Dread Champion	link_L	Recovery.within_L
+Twin-Blade Rush, Dread Champion	recovery_s	Recovery#s1
+X-Cleave Finish, Dread Champion	range_L	When#L1
+X-Cleave Finish, Dread Champion	cooldown_s	When.cooldown_s
+X-Cleave Finish, Dread Champion	tell_s	Tell#s0
+X-Cleave Finish, Dread Champion	reach_L	Tell#L0
+X-Cleave Finish, Dread Champion	cone_deg	Tell#degree0
+X-Cleave Finish, Dread Champion	near_deg	Tell#degree1
+X-Cleave Finish, Dread Champion	far_deg	Tell#degree2
+X-Cleave Finish, Dread Champion	strike_s	Strike.duration_s
+X-Cleave Finish, Dread Champion	recovery_s	Recovery.duration_s
+Tri-Orb Barrage, Brimstone Warlock	rangeFrom_L	When.from_L
+Tri-Orb Barrage, Brimstone Warlock	range_L	When.to_L
+Tri-Orb Barrage, Brimstone Warlock	cooldown_s	When.cooldown_s
+Tri-Orb Barrage, Brimstone Warlock	travel_L	Tell.long_L
+Tri-Orb Barrage, Brimstone Warlock	tell_s	Tell#s0
+Tri-Orb Barrage, Brimstone Warlock	tell2_s	Tell#s1
+Tri-Orb Barrage, Brimstone Warlock	gap_s	Tell#s2
+Tri-Orb Barrage, Brimstone Warlock	tell3_s	Tell~Orb 3 tell
+Tri-Orb Barrage, Brimstone Warlock	shot_L	Strike#L0
+Tri-Orb Barrage, Brimstone Warlock	travel_s	Strike.over_s
+Tri-Orb Barrage, Brimstone Warlock	strike_s	Strike#s2
+Tri-Orb Barrage, Brimstone Warlock	recovery_s	Recovery.duration_s
+Cinder Muster, Brimstone Warlock	range_L	When.inside_L
+Cinder Muster, Brimstone Warlock	cooldown_s	When.cooldown_s
+Cinder Muster, Brimstone Warlock	spot_L	When#L1
+Cinder Muster, Brimstone Warlock	clear_L	When#L2
+Cinder Muster, Brimstone Warlock	batch	When~min(
+Cinder Muster, Brimstone Warlock	liveAdds	When~LiveAdds`
+Cinder Muster, Brimstone Warlock	mark_L	Tell.radius_L
+Cinder Muster, Brimstone Warlock	tell_s	Tell.for_s
+Cinder Muster, Brimstone Warlock	strike_s	Strike.duration_s
+Cinder Muster, Brimstone Warlock	childGrace_s	Strike#s1
+Cinder Muster, Brimstone Warlock	recovery_s	Recovery.duration_s
+Glamour Spear-Vault, Huntsman of the Glade	rangeFrom_L	When.from_L
+Glamour Spear-Vault, Huntsman of the Glade	range_L	When.to_L
+Glamour Spear-Vault, Huntsman of the Glade	cooldown_s	When.cooldown_s
+Glamour Spear-Vault, Huntsman of the Glade	tell_s	Tell#s0
+Glamour Spear-Vault, Huntsman of the Glade	reach_L	Tell.long_L
+Glamour Spear-Vault, Huntsman of the Glade	laneWidth_L	Tell.wide_L
+Glamour Spear-Vault, Huntsman of the Glade	strike_s	Strike.duration_s
+Glamour Spear-Vault, Huntsman of the Glade	recovery_s	Recovery.duration_s
+Chain-Snare Orbit, Huntsman of the Glade	range_L	When.within_L
+Chain-Snare Orbit, Huntsman of the Glade	cooldown_s	When.cooldown_s
+Chain-Snare Orbit, Huntsman of the Glade	tell_s	Tell.time_s
+Chain-Snare Orbit, Huntsman of the Glade	inner_L	Strike#L0
+Chain-Snare Orbit, Huntsman of the Glade	reach_L	Strike.radius_L
+Chain-Snare Orbit, Huntsman of the Glade	strike_s	Strike.duration_s
+Chain-Snare Orbit, Huntsman of the Glade	recovery_s	Recovery.duration_s
+Fairy Ring Snare, Armillary Countess	rangeFrom_L	When.from_L
+Fairy Ring Snare, Armillary Countess	range_L	When.to_L
+Fairy Ring Snare, Armillary Countess	cooldown_s	When.cooldown_s
+Fairy Ring Snare, Armillary Countess	reach_L	When.radius_L
+Fairy Ring Snare, Armillary Countess	ahead_L	When#L3
+Fairy Ring Snare, Armillary Countess	clear_L	When#L4
+Fairy Ring Snare, Armillary Countess	batch	When~min(
+Fairy Ring Snare, Armillary Countess	liveAdds	Kennel Call, Houndmaster|When~LiveAdds`
+Fairy Ring Snare, Armillary Countess	tell_s	Tell.time_s
+Fairy Ring Snare, Armillary Countess	mark_L	Tell#L1
+Fairy Ring Snare, Armillary Countess	strike_s	Strike.duration_s
+Fairy Ring Snare, Armillary Countess	childGrace_s	Strike#s1
+Fairy Ring Snare, Armillary Countess	recovery_s	Recovery.duration_s
+Armillary Ring-Volley, Armillary Countess	rangeFrom_L	When.from_L
+Armillary Ring-Volley, Armillary Countess	range_L	When.to_L
+Armillary Ring-Volley, Armillary Countess	cooldown_s	When.cooldown_s
+Armillary Ring-Volley, Armillary Countess	tell_s	Tell.time_s
+Armillary Ring-Volley, Armillary Countess	travel_L	Tell#L0
+Armillary Ring-Volley, Armillary Countess	inner_deg	Tell#degree1
+Armillary Ring-Volley, Armillary Countess	outer_deg	Tell#degree2
+Armillary Ring-Volley, Armillary Countess	strike_s	Strike.duration_s
+Armillary Ring-Volley, Armillary Countess	shot_L	Strike#L0
+Armillary Ring-Volley, Armillary Countess	travel_s	Strike.over_s
+Armillary Ring-Volley, Armillary Countess	recovery_s	Recovery.duration_s
+Cardinal Bastion March, Judicator of the Gate	rangeFrom_L	When.from_L
+Cardinal Bastion March, Judicator of the Gate	range_L	When.to_L
+Cardinal Bastion March, Judicator of the Gate	axis_L	When.within_L
+Cardinal Bastion March, Judicator of the Gate	cooldown_s	When.cooldown_s
+Cardinal Bastion March, Judicator of the Gate	tell_s	Tell#s0
+Cardinal Bastion March, Judicator of the Gate	reach_L	Tell.long_L
+Cardinal Bastion March, Judicator of the Gate	laneWidth_L	Tell.wide_L
+Cardinal Bastion March, Judicator of the Gate	strike_s	Strike.duration_s
+Cardinal Bastion March, Judicator of the Gate	recovery_s	Recovery.duration_s
+Judgement Halberd-Cross, Judicator of the Gate	range_L	When.within_L
+Judgement Halberd-Cross, Judicator of the Gate	cooldown_s	When.cooldown_s
+Judgement Halberd-Cross, Judicator of the Gate	tell_s	Tell#s0
+Judgement Halberd-Cross, Judicator of the Gate	reach_L	Tell.long_L
+Judgement Halberd-Cross, Judicator of the Gate	laneWidth_L	Tell.wide_L
+Judgement Halberd-Cross, Judicator of the Gate	strike_s	Strike.duration_s
+Judgement Halberd-Cross, Judicator of the Gate	recovery_s	Recovery.duration_s
+Resonant Chime-Staff, Chime Caller	rangeFrom_L	When.from_L
+Resonant Chime-Staff, Chime Caller	range_L	When.to_L
+Resonant Chime-Staff, Chime Caller	cooldown_s	When.cooldown_s
+Resonant Chime-Staff, Chime Caller	plant_L	When#L1
+Resonant Chime-Staff, Chime Caller	arc_deg	When.angle_deg
+Resonant Chime-Staff, Chime Caller	tell_s	Tell.duration_s
+Resonant Chime-Staff, Chime Caller	notch_deg	Tell#degree1
+Resonant Chime-Staff, Chime Caller	reach_L	Strike.radius_L
+Resonant Chime-Staff, Chime Caller	strike_s	Strike.over_s
+Resonant Chime-Staff, Chime Caller	recovery_s	Recovery.duration_s
+Resonant Chime-Staff, Chime Caller	brokenRecovery_s	Recovery#s1
+Harmonic Cadence, Chime Caller	range_L	When.inside_L
+Harmonic Cadence, Chime Caller	cooldown_s	When.cooldown_s
+Harmonic Cadence, Chime Caller	reach_L	Tell.radius_L
+Harmonic Cadence, Chime Caller	tell_s	Tell.for_s
+Harmonic Cadence, Chime Caller	strike_s	Strike.duration_s
+Harmonic Cadence, Chime Caller	duration_s	Strike~SeraphRallyDuration`
+Harmonic Cadence, Chime Caller	targets	Strike~SeraphRallyTargets`
+Harmonic Cadence, Chime Caller	refresh_s	Strike#s2
+Harmonic Cadence, Chime Caller	recovery_s	Recovery.duration_s
