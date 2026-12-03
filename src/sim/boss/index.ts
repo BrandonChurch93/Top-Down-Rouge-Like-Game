@@ -6,8 +6,9 @@
 // giants (l.597 to l.633); game-plan/boss-cards/LA1-borderland-keep.md (Wrong Foot, Wall Stun);
 // game-plan/BALANCE.md (health l.177, payment l.363 to l.373, pile l.399, opening bonus l.1029).
 // Every number is read in kit.ts; this file holds none.
-import { addEnemy, addHazard, enemyById } from '../contract/index';
-import type { BossFight, BossModule, Ctx, Enemy, EnemyHit, EnemyHitResult, Hazard, Shape, State, Tick, Vec } from '../contract/index';
+import { addEnemy, addHazard, enemyById, noteDeparture } from '../contract/index';
+import type { SettingName } from '../../data/index';
+import type { BossFight, BossModule, Ctx, DamageClass, DataId, Enemy, EnemyHit, EnemyHitResult, Hazard, Shape, State, Tick, Vec } from '../contract/index';
 import { bodyIdOf, bossHealth, kindOf, kitOf } from './kit';
 import type { AttackTimes, BossKind, Kit } from './kit';
 
@@ -65,8 +66,8 @@ export type BossOwn = {
   faceSet: boolean;
   turns: number[];
   tripped: boolean;
-  /** How many shares of boss_kill_proc_every_share the boss has lost (BALANCE-weapons.md l.112). */
-  killProcs: number;
+  /** True once the rider rose again in this fight: the loop it starts again tells plain (LR34; l.196). */
+  rose: boolean;
 };
 
 /** The bag of a fight, as this module shapes it. */
@@ -75,6 +76,7 @@ export function bossOwn(fight: BossFight): BossOwn {
 }
 
 /** The order of the attacks of a loop: three places; the last is followed by the opening. */
+const FIRST_STEP = 0;
 const LAST_STEP = 2;
 
 const TURN = Math.PI * 2;
@@ -451,6 +453,31 @@ function plainOf(own: BossOwn): AttackName {
   return own.kind === 'giant' ? 'hook' : 'charge';
 }
 
+/**
+ * The damage of a class on this level before armour (Hazard.raw, the contract's revision 1, line 8): the
+ * class's number of land 1, level 1 (BALANCE.md l.83 to l.86, the settings graze, hit, heavy, crushing) times
+ * the level's and the land's damage steps.
+ * PICK (game-plan/BALANCE.md l.93 "Later levels and lands multiply them (section 5)"): the two steps
+ * level_dmg_step and land_dmg_step only, as the rider module reads a hazard that names no damage; the tuning
+ * of lands 4 to 8 (boss_hit_land_mult) is outside Phase 1.
+ */
+function rawOf(state: State, ctx: Ctx, cls: DamageClass): number {
+  const { land, level } = state.meta.level;
+  const n = ctx.data.number;
+  return n(cls.toLowerCase() as SettingName) * (1 + n('level_dmg_step') * (level - 1)) * (1 + n('land_dmg_step') * (land - 1));
+}
+
+/**
+ * The record of a body of the boss's that left the field (state.departed; the contract's revision 1, line
+ * 12). A body handed to enemies.kill or enemies.remove is noted there: this notes it only when no record of
+ * this tick holds it, so that the two together make one.
+ */
+function departs(state: State, enemy: Enemy, credit: boolean, weapon: DataId | null): void {
+  const tick = state.clock.tick;
+  if (state.departed.some((d) => d.enemyId === enemy.id && d.tick === tick)) return;
+  noteDeparture(state, enemy, credit, weapon);
+}
+
 /** A tell starts: the aim locks, the mark is laid as a hazard that cannot hurt yet (l.152). */
 function startTell(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, attack: AttackName): void {
   const kit = kitFor(state, ctx);
@@ -465,7 +492,8 @@ function startTell(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, attack
   own.turns = [];
   own.attack = attack;
   // The first loop of a boss's first fight plays every tell longer (l.146). Each boss of LA1.1 is met once.
-  const tellS = card.tellS + (own.loop === 0 ? kit.firstLoopExtraTellS : 0);
+  // After a Rise again the loop starts again with plain tells (LR34; l.196; the contract's revision 1, line 14).
+  const tellS = card.tellS + (own.loop === 0 && !own.rose ? kit.firstLoopExtraTellS : 0);
   let strikeS = card.strikeS ?? 0;
   let shape: Shape;
   switch (attack) {
@@ -523,7 +551,8 @@ function startTell(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, attack
   // A strike is at least one tick long.
   const endAt = liveAt + Math.max(1, ctx.ticks(strikeS));
   const hazard = addHazard(state, {
-    ownerId: boss.id, owner: 'boss', attack: card.name, class: card.class, phase: 'tell', shape, liveAt, endAt, once: false, own: {},
+    ownerId: boss.id, owner: 'boss', attack: card.name, class: card.class, phase: 'tell', shape, liveAt, endAt, once: false,
+    raw: rawOf(state, ctx, card.class), own: {},
   });
   own.hazard = hazard.id;
   own.phase = 'tell';
@@ -709,7 +738,7 @@ function nextPhase(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void 
   const tick = state.clock.tick;
   switch (own.phase) {
     case 'entry':
-      return beginStep(state, ctx, fight, boss, 0);
+      return beginStep(state, ctx, fight, boss, FIRST_STEP);
     case 'tell': {
       const hazard = hazardOf(state, own);
       if (hazard) hazard.phase = 'live';
@@ -754,7 +783,7 @@ function nextPhase(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void 
       setOpen(state, ctx, fight, false, tick);
       own.loop += 1;
       own.tripped = false;
-      return beginStep(state, ctx, fight, boss, 0);
+      return beginStep(state, ctx, fight, boss, FIRST_STEP);
     case 'approach':
       return;
   }
@@ -834,7 +863,11 @@ function die(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, hit: EnemyHi
   for (const h of state.hazards) if (h.owner === 'boss') h.phase = 'spent';
   bossOwn(fight).hazard = -1;
   // Its helpers fade with it: no kill, no on-kill effect (ENEMIES-bosses.md l.111).
-  for (const e of [...state.enemies]) if (e.form === 'helper' && !e.gone) ctx.modules.enemies.remove(state, ctx, e.id, 'faded');
+  for (const e of [...state.enemies]) {
+    if (e.form !== 'helper' || e.gone) continue;
+    ctx.modules.enemies.remove(state, ctx, e.id, 'faded');
+    departs(state, e, false, null);
+  }
 
   // The fight pays once (BALANCE.md l.363 to l.373): so many of the rider's level-ups, as they stand now.
   const levels = fight.last ? n('last_boss_payout_levels') : n('boss_payout_levels');
@@ -853,6 +886,7 @@ function die(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, hit: EnemyHi
     const minute = state.clock.minute;
     while (state.stats.killsByMinute.length <= minute) state.stats.killsByMinute.push(0);
     state.stats.killsByMinute[minute]! += 1;
+    departs(state, boss, true, hit.weapon);
     ctx.emit({ type: 'enemyKilled', id: boss.id, body: boss.body, form: boss.form, weapon: hit.weapon, credit: true, pos: { ...boss.pos } });
     ctx.emit({ type: 'bossKilled', fight: fight.fight, card: fight.card, last: true });
     ctx.checkpoint('bossDeath');
@@ -865,6 +899,7 @@ function die(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, hit: EnemyHi
   // enemies.kill come to drop a chest for a body of the boss's, this one line goes.
   ctx.modules.chests.drop(state, ctx, { x: boss.pos.x, y: boss.pos.y }, 'boss');
   ctx.modules.enemies.kill(state, ctx, boss.id, hit.weapon);
+  departs(state, boss, true, hit.weapon);
   ctx.modules.director.resume(state, ctx);
   state.clock.held = 'none';
   state.boss = null;
@@ -919,7 +954,7 @@ export const boss: BossModule = {
       faceSet: false,
       turns: [],
       tripped: false,
-      killProcs: 0,
+      rose: false,
     };
     state.boss = {
       fight: index,
@@ -979,11 +1014,47 @@ export const boss: BossModule = {
     const dealt = Math.min(enemy.hp, hit.amount * (1 + bonus));
     enemy.hp -= dealt;
     emitHit(ctx, enemy, hit, dealt);
-    // A kill effect on a boss goes off once for every share of its health taken (BALANCE-weapons.md l.112).
-    own.killProcs = Math.floor((enemy.maxHp - enemy.hp) / (enemy.maxHp * kit.killProcShare));
+    // The kill effects of a boss (boss_kill_proc_every_share, BALANCE-weapons.md l.112) are counted by the
+    // weapons, from the health they take off it (the contract's revision 1, line 13): no count is kept here.
     if (enemy.hp > 0) return { dealt, killed: false };
     enemy.hp = 0;
     die(state, ctx, fight, enemy, hit);
     return { dealt, killed: true };
+  },
+
+  /**
+   * For the rider, at a Rise again (exact-rules J10; LR34; ENEMIES-bosses.md l.196; the contract's revision 1,
+   * line 14): the boss keeps its health; every tell and strike of its own is spent, an opening closes, it
+   * rests for the seconds given (revive_boss_rest_s) and then starts its loop again from the first attack,
+   * with plain tells. The Wrong Foot log is emptied. Helpers stay. Nothing happens outside a fight, or
+   * before the boss has entered the ring.
+   * PICK (l.196 "starts its loop again from the first attack" does not say whether the loop is a new one):
+   * the loop's number does not move, so the Quake's gap keeps the side of the loop that was cut short and a
+   * Wrong Foot already tripped in it stays used.
+   * PICK (l.196 "returns to its rest pose"): the rest is the loop's own rest, in which the boss walks up and
+   * the Ogre may be wrong-footed, from an empty log.
+   */
+  rest(state, ctx, seconds) {
+    const fight = state.boss;
+    if (!fight || fight.stage !== 'fight') return;
+    const body = enemyById(state, fight.enemyId);
+    if (!body || body.gone) return;
+    const own = bossOwn(fight);
+    if (own.phase === 'entry') return;
+    const tick = state.clock.tick;
+    for (const h of state.hazards) if (h.owner === 'boss') h.phase = 'spent';
+    own.hazard = -1;
+    if (fight.open) setOpen(state, ctx, fight, false, tick);
+    own.phase = 'rest';
+    own.from = tick;
+    own.until = tick + ctx.ticks(seconds);
+    // The place before the loop's first: the rest's end begins the place after it.
+    own.step = FIRST_STEP - 1;
+    own.attack = '';
+    own.rose = true;
+    own.faceSet = false;
+    own.turns = [];
+    body.vel.x = 0;
+    body.vel.y = 0;
   },
 };

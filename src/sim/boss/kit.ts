@@ -64,7 +64,6 @@ export interface Kit {
   safeGapL: number;
   wayOutClearL: number;
   helperClearanceL: number;
-  killProcShare: number;
   giant: {
     entryS: number;
     bodyR: number;
@@ -136,7 +135,6 @@ export function kitOf(data: SimData, land: number): Kit {
     safeGapL: n('boss_safe_gap_L'),
     wayOutClearL: n('way_out_clear_L'),
     helperClearanceL: n('boss_helper_clearance_L'),
-    killProcShare: n('boss_kill_proc_every_share'),
     giant: {
       entryS: plan('giant.entry_s'),
       bodyR: n('enemy_giant_body_radius_L'),
