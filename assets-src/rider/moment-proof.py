@@ -87,7 +87,7 @@ elif mode == 'fall':
     ages, death = fact['ages'], round(fact['deathTicks'])
     cx, cy = round(fact['rider']['x']), round(fact['rider']['y'])
     CW, CH, ACROSS, BIG, BW, BH, LEFT, LIFT = 480, 300, 4, 3, 212, 150, 50, 55
-    large = [ages[0], ages[len(ages) // 2 - 1], ages[-1]]
+    large = [ages[0], min(ages, key=lambda a: abs(a - death * 2 / 9)), ages[-1]]   # the first, one in the air, the last
     W = CW * ACROSS
     down = -(-len(ages) // ACROSS)
     H = BAR + CH * down + BAR + BH * BIG + BAR
@@ -95,7 +95,7 @@ elif mode == 'fall':
     def cut(age, w, h):
         im = Image.open(os.path.join(folder, f'{age:05d}.png')).convert('RGB')
         return im.crop((cx - LEFT - w // 2, cy - LIFT - h // 2, cx - LEFT + w // 2, cy - LIFT + h // 2))
-    bar(d, W, 0, f'THE FALL, A WORKING PICTURE: the horse rears, the knight is thrown and lies. Ticks since the end: {", ".join(str(a) for a in ages)} of the {death} of death_moment_s ({hz} a second). The world stands still. 100 percent.')
+    bar(d, W, 0, f'THE FALL, A WORKING PICTURE: the horse rears, the knight is thrown and lies. Ticks since the end: {", ".join(str(a) for a in ages)} of the {death} of death_moment_s ({hz} a second). The world stands still.')
     for i, age in enumerate(ages):
         sheet.paste(cut(age, CW, CH), ((i % ACROSS) * CW, BAR + (i // ACROSS) * CH))
     y = BAR + CH * down
