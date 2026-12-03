@@ -239,6 +239,10 @@ const FORM_MARK: Record<EnemyForm, (it: DrawItem, s: PartSink, a: number) => voi
   event(it, s, a) {
     s.add('dash', it.x, it.y, it.size * RATIO.formRing, it.size * RATIO.formRing, 0, COLOUR.event, a);
   },
+  // A boss's part that is a target (EnemyForm 'part', CONTRACT 3, B15): no mark of a form.
+  part() {},
+  // A summoned child (EnemyForm 'child', CONTRACT 3, E2): no mark of a form.
+  child() {},
 };
 
 function shadow(it: DrawItem, s: PartSink, half: number): void {
