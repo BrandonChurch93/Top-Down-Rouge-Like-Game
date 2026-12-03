@@ -308,8 +308,8 @@
       "name": "tail-1",
       "file": "keys/tail-1.png",
       "anchor": [
-        130.25,
-        38.77
+        133.95,
+        48.18
       ],
       "from": "original/t1_manetail.png"
     },
@@ -317,8 +317,8 @@
       "name": "edge-tail-1",
       "file": "edge/tail-1.png",
       "anchor": [
-        130.25,
-        38.77
+        133.95,
+        48.18
       ],
       "from": "original/t1_manetail.png"
     },
@@ -326,8 +326,8 @@
       "name": "flash-tail-1",
       "file": "flash/tail-1.png",
       "anchor": [
-        130.25,
-        38.77
+        133.95,
+        48.18
       ],
       "from": "original/t1_manetail.png"
     },
@@ -335,8 +335,8 @@
       "name": "tail-2",
       "file": "keys/tail-2.png",
       "anchor": [
-        135.1,
-        22.59
+        139.2,
+        31.18
       ],
       "from": "original/t1_manetail.png"
     },
@@ -344,8 +344,8 @@
       "name": "edge-tail-2",
       "file": "edge/tail-2.png",
       "anchor": [
-        135.1,
-        22.59
+        139.2,
+        31.18
       ],
       "from": "original/t1_manetail.png"
     },
@@ -353,8 +353,8 @@
       "name": "flash-tail-2",
       "file": "flash/tail-2.png",
       "anchor": [
-        135.1,
-        22.59
+        139.2,
+        31.18
       ],
       "from": "original/t1_manetail.png"
     },
@@ -362,8 +362,8 @@
       "name": "tail-3",
       "file": "keys/tail-3.png",
       "anchor": [
-        134.16,
-        20.92
+        137.5,
+        29.2
       ],
       "from": "original/t1_manetail.png"
     },
@@ -371,8 +371,8 @@
       "name": "edge-tail-3",
       "file": "edge/tail-3.png",
       "anchor": [
-        134.16,
-        20.92
+        137.5,
+        29.2
       ],
       "from": "original/t1_manetail.png"
     },
@@ -380,8 +380,8 @@
       "name": "flash-tail-3",
       "file": "flash/tail-3.png",
       "anchor": [
-        134.16,
-        20.92
+        137.5,
+        29.2
       ],
       "from": "original/t1_manetail.png"
     }

@@ -12,6 +12,7 @@ Every picture of `original/` was generated, by the model `gpt_image_2_6_flare` (
 - `keys/`: `knight` (the knight's body with his lance and his plume, no cape; the tool's own pixels) and `cape-1` to `-3` (the cape alone, scaled by Lanczos to the knight's pixels a L). `edge/knight.png`: the outline pair, left out where the horse lies under him in every key; the cape has none (`game-plan/BALANCE-feel.md` l.212). `flash/`: each key's shape in white.
 - `part.json`: pack `common`; 924.7 px of the source are 1 L (PICK below); the knight's anchor is his seat, the cape's its collar.
 - `rigdraw.py`: lays the layers as `src/world/rider/index.ts` does, for the proofs. `proof.py`: makes `proof/Dusk Knight - Rider keys beside KN1-1 and MO1-1 - 3600x1900.png` (its rows are told at the script's top; no word stands on the picture).
+- The level's proofs: `src/world/rider/dev/proof.mjs` (the build's scene on the rules stepped by the inputs of `replays/la1-1-none-seed-0.json`, the world entered by the app's door after `installRider()`) writes into `proof/` a still a window, the clip and `level.json` (what was measured); `level-proof.py` lays each still beside the approved sheets KN1 and SC1, every picture at its own pixels, and cuts the rider at 100 % and 400 % beside KN1-1. Made by `npm run art -- --out out/work/rider/assets`, then `node src/world/rider/dev/proof.mjs --clip 330 --seconds 5 --still 1900`, then `python3 assets-src/rider/level-proof.py`. The replay is of the data set `c6ca5081`, this tree holds `eaac330b`: the build's own player refuses the file, and the page plays its inputs on this tree's rules, so the ride shown is not the recorded one.
 
 ## Tool, model, pictures passed in
 
@@ -23,7 +24,7 @@ Every picture of `original/` was generated, by the model `gpt_image_2_6_flare` (
 
 ## PICKS
 
-- PICK (`kit/03-METHOD.md` l.93; `game-plan/ENEMIES-animation.md` l.36): layers. The rider's upper body and his lance are one painted key (the lance stays in his hand; the code moves the whole knight), the cape is its own three keys.
+- PICK (`kit/03-METHOD.md` l.96; `game-plan/ENEMIES-animation.md` l.36): layers. The rider's upper body and his lance are one painted key (the lance stays in his hand; the code moves the whole knight), the cape is its own three keys.
 - PICK (`game-plan/BALANCE-feel.md` l.19): 1 L is the horse from rump to muzzle, 427 px on KN1-1's left figure by the marks of `rig-marks.json`; the knight stands 338 px there from helm to foot, 0.792 L, which is 732 px on the tool's sheet: so `part.json` says 924.7 px are 1 L. The cape reaches 0.82 L on KN1-1 and is scaled to that.
 - PICK (no line of the plan gives a hanging cape): at a halt the tail and the cape are turned down about their roots and swing a little by the tick (`rig-marks.json`, `halt`): a look, no number of the game.
 
@@ -70,4 +71,4 @@ Fully transparent background. No ground, no cast shadow, no dust, no motion line
 - Against KN1-1: the lance shows its butt knob behind the elbow, where the approved one is hidden by the arm; the knight sits a little more upright.
 - One key of the knight: his body does not rise and fall with the stride; only the horse, the hair and the cape move under and behind him.
 - At a halt the cape is the streaming cape turned down, not a painted hanging cape: its sunburst stands tilted.
-- At the game's size the outline pair takes much of the lance's width (the plan's widths, `game-plan/BALANCE-feel.md` l.214 to l.216).
+- At the game's size the outline pair takes much of the lance's width, so the lance reads pale more than red (the plan's widths, `game-plan/BALANCE-feel.md` l.214 to l.216; on the lance and the plume's hairs the companion stands in the outer strip, as l.215 rules for a fine tip, and the dark inside).

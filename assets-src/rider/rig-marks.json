@@ -76,7 +76,7 @@
    0,
    2
   ],
-  "rootInset": 0.06
+  "rootInset": 0.3
  },
  "knight": {
   "sheet": "assets-src/rider/original/t2_rider.png",

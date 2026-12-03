@@ -17,6 +17,7 @@ The rig is laid by rigdraw.py as src/world/rider/index.ts lays it.
 """
 import json, os, re, sys
 import numpy as np
+from scipy import ndimage
 from PIL import Image, ImageDraw
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -42,7 +43,12 @@ def approved():
     src = os.environ.get('KN1_1', '/tmp/ref/KN1-1.png')
     if not os.path.exists(src):
         raise SystemExit(f'{src}: fetch the approved sheet first (git show "origin/main:{ap["file"]}" > /tmp/ref/KN1-1.png)')
-    return Image.open(src).convert('RGBA').crop(ap['figureBox']), ap['muzzleX'] - ap['rumpX']
+    fig = np.array(Image.open(src).convert('RGBA').crop(ap['figureBox']))
+    # the box also catches a speck of the sheet's next figure: only the left figure's own shape is shown
+    lab, n = ndimage.label(fig[..., 3] > 0)
+    big = 1 + int(np.argmax(ndimage.sum(fig[..., 3] > 0, lab, range(1, n + 1))))
+    fig[lab != big] = 0
+    return Image.fromarray(fig, 'RGBA'), ap['muzzleX'] - ap['rumpX']
 
 
 def shadow(canvas, origin, px_per_l):

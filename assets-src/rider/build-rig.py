@@ -117,6 +117,16 @@ def edge_of(im, px_per_l, hide=None):
     m = im[..., 3].astype(float) >= level
     s = np.where(m, ndimage.distance_transform_edt(m) - 0.5, -(ndimage.distance_transform_edt(~m) - 0.5))
     cd, ci = band(s, -outside, inside), band(s, inside, inside + ivory)
+    # a fine tip (the lance, a hair of the plume) has no room for the companion inside: there it moves to the
+    # allowed outer strip and the dark stays inside, the outer envelope not grown (game-plan/BALANCE-feel.md l.215)
+    room = inside + ivory                                                 # under it the two companions would meet
+    half = ndimage.maximum_filter(np.where(m, s, 0), size=2 * int(math.ceil(2 * room)) + 1)   # the paint's half width near a pixel
+    near = ndimage.distance_transform_edt(~m, return_distances=False, return_indices=True)
+    fine = ((half < room) & (half > 0))[near[0], near[1]].astype(float)
+    wide = 2 * int(math.ceil(room)) + 1
+    fine = np.clip(ndimage.uniform_filter(fine, size=wide) * 2 - 0.5, 0, 1)   # one soft change along the edge, no speckle
+    cd = cd * (1 - fine) + band(s, 0, inside) * fine
+    ci = ci * (1 - fine) + band(s, -outside, 0) * fine
     total = np.clip(cd + ci, 0, 1)
     if hide is not None:
         total = total * (1 - np.clip(hide, 0, 1))
@@ -268,7 +278,8 @@ def main():
     if len(lower) != len(tm['keys']):
         raise SystemExit(f"{tm['sheet']}: {len(lower)} shapes in the lower row, {len(tm['keys'])} keys named")
     widths = [f[1][1].stop - f[1][1].start for f in lower]
-    tail_factor = tail_l * horse_px / (sum(widths) / len(widths))
+    # the tail's root lies under the rump by half its inset; what shows past the dock is the approved tail's length
+    tail_factor = tail_l * horse_px / (sum(widths) / len(widths) * (1 - tm['rootInset'] / 2))
     roots = []
     for name, at in zip(tm['keys'], tm['order']):
         piece = lower[at]

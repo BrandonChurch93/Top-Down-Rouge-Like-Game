@@ -1,6 +1,6 @@
 // The painted rider: the knight on the Destrier, laid in layers in the place of the scene's stand-in
 // (kind `rider`). Painted keys: the horse's body and legs (six of a gallop, two of a halt), the mane and the
-// tail (three each), the knight's upper body with his lance (one), the cape (three); kit/03 l.93,
+// tail (three each), the knight's upper body with his lance (one), the cape (three); kit/03 l.96,
 // game-plan/ENEMIES-animation.md l.36. The code picks the keys by the tick of the rules and by the rider's
 // speed, mirrors and squashes the turn (`facing_flip_s`), throws him back on a hit (`rider_hit_recoil_L`
 // over `rider_hit_recoil_s`), and lays the contact shadow and the outline pair (LR323, LR113, LR114;
