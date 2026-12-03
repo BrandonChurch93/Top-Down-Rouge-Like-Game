@@ -79,22 +79,22 @@
    "stance": 195.0
   },
   "entry-1": {
-   "sheet": "original/t1_entry.png",
-   "sheetSha256": "9b57fe315a664733b0e8af4ff5d02c548a4cac77aab2f44ed9d466c581f9a4c7",
+   "sheet": "original/t2_entry.png",
+   "sheetSha256": "3283e0669ca06d638f2fc6f46702b12b270e63e4b61ea1bebd4aed4ede96ed36",
    "sheetBox": [
-    308,
-    279,
-    635,
-    743
+    738,
+    136,
+    1472,
+    955
    ],
-   "factor": 1.06445,
+   "factor": 0.53556,
    "box": [
-    603,
-    406,
-    348,
-    494
+    532,
+    461,
+    393,
+    439
    ],
-   "stance": 96.9
+   "stance": 168.0
   },
   "entry-2": {
    "sheet": "original/t1_entry.png",

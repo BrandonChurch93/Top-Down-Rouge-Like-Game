@@ -18,9 +18,13 @@
       "move-3",
       "move-4"
     ],
+    "t2_entry.png": [
+      "cal",
+      "entry-1"
+    ],
     "t1_entry.png": [
       "cal",
-      "entry-1",
+      "unused",
       "entry-2",
       "entry-3",
       "entry-4"
@@ -124,10 +128,6 @@
     ]
   },
   "stance": {
-    "entry-1": [
-      318,
-      480
-    ],
     "open-1": [
       565,
       900

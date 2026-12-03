@@ -326,6 +326,19 @@ ONE_HAFT = ("The club is one single straight pole with exactly two ends: the fat
 P["t4_chargestrike"] = P["t3_chargestrike"].replace(ONE_CLUB, ONE_CLUB + " " + ONE_HAFT)
 assert P["t4_chargestrike"] != P["t3_chargestrike"]
 
+# Round 5, one key: the entry's first. What take 1 lacked: a first entry key that holds only his body and his gear. Its
+# two stakes were asked for in the words (giants_painter's fault, not the tool's): painted into the key, they travel
+# with his body for that key's time and leave with it, and they cross his leg, so no cut takes them out. The ring's
+# stakes are props of the level. Two figures only, so each is larger; the wall he breaks through is not drawn, and the
+# pose alone says the push: the leading shoulder down and forward, the head ducked, the rear leg driving.
+P["t2_entry"] = make(2,
+    "2. He shoulders his way through a wall that is NOT drawn: the leading shoulder thrust far forward and down toward the "
+    "right, the head ducked low behind that shoulder, the whole body leaning hard to the right over the deeply bent leading "
+    "knee, the rear leg stretched back and driving off its toe, the leading arm tucked across his chest with the bracer turned "
+    "forward like a ram, the club still lying over his rear shoulder, held there by the rear hand alone. Figure 2 holds nothing "
+    "but his own body and gear: no stakes, no posts, no poles, no fence, no wall, no planks, no splinters, and no wood other "
+    "than his one club.")
+
 os.makedirs(os.path.join(HERE, "original"), exist_ok=True)
 path = os.path.join(HERE, "original", "prompts.json")
 old = {}

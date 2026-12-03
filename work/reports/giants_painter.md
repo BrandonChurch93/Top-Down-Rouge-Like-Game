@@ -1,5 +1,89 @@
 # giants_painter (Q3B, the big bodies of LA1.1): report, newest on top
 
+## Dec 3, 2026, GIANTS CODES 2 (the first loop's longer tell reckoned from the item's own ticks; holds main 7fcf9876; branch agent/world-giants)
+
+Start: 2:32 AM MT. Written at 7:55 AM MT. MEASURED is what I ran on the files; STATED is what another hand said.
+
+### What it holds, over GIANTS CODES 935944a6
+
+- The fault, mine, found while making the lead's stills of 7:42 AM MT (the Ogre in the tell of the Overhead Smash and of the Quake Stomp, as the scene's item says it): MEASURED on a ride of 935944a6 (rider none, seed 0, data set 941f3be4), wide window: at the strike's first tick the still as the item says it and the still as the rules say it are the same bytes; in the first loop's tell they were not. The scene's item says no `first`, so my painter held the tell's first key through the first loop's extra hold and ran the keys late; LR79 spends the extra hold in the last key. The contract says whose it is: "Whether a tell is the card's first is the painter's to reckon (`until` less `stateSince` beside the card's tell)" (src/contracts/world.ts).
+- The cure: `src/world/bodies/big/big.ts` reads the item's `stateSince`; a tell that runs longer than its card's own carries the extra hold, never more than the plan's. PICK (written at `extraTellOf`): a tell the rules shift while the body is held reads as a longer tell. Two tests ask it (tests/world/bodies/big/big.test.ts, painter.test.ts).
+- MEASURED after the cure, the same ride, the first loop's Overhead Smash tell early in it, wide: the still as the item says it and the still as the rules say it are the same bytes. The second loop's Smash tell and strike: the same bytes too.
+- `assets-src/body-la1-siege-breaker-ogre/tell-strike-proof.py`: the lead's picture (the tell's still beside the strike's first tick, as the scene's item says it, each over its Ogre at 400 percent). The pictures themselves wait until WORLD 5 or 6 is green on this machine (the lead's word); none is committed yet.
+- MEASURED: `npx tsc --noEmit` exit 0; `npx vitest run tests/world/bodies/big tests/engine-math.test.ts tests/no-clock.test.ts`: 7 files, 96 tests passed, 0 failed. NOT run: the whole `npm test`, the build.
+
+### Seen in the stills, not mine to cure (for the lead)
+
+- In this ride the knight stands over the Ogre through the first Overhead Smash, and the Smash's ground mark tints him: his raised club reads poorly in the real level at the wide window.
+- In the second loop he stands at the ring's top and the boss's name and health bar of the screen cover his head and the raised club.
+
+### Not done
+
+- No picture changed; no take made. The proof of the three bodies from the committed replay waits for RIDE T30.
+- FALLBACK stays an open item (whole painted keys moved by code, no layers). Whether generated pictures may ship in the game that is sold is open until Brandon names the account's plan.
+
+## Dec 3, 2026, GIANTS CODES (an attack answers to its card's code; holds main 7fcf9876; branch agent/world-giants)
+
+Start: 2:32 AM MT. Written at 7:40 AM MT. MEASURED is what I ran on the files; STATED is what another hand said.
+
+### The fault, mine, found by the lead's question of 7:36 AM MT (what is drawn through each tell on main today)
+
+- MEASURED on main 7fcf9876 (`src/world/bodies/big/cards.ts`, the same file as on this branch before this rev): the rules write the kit's card code on a fight's body (`Enemy.act.card`, src/sim/boss/index.ts, showFight) and the scene says it on the item (src/scenes/level/model.ts). My attacks answered to the boss module's name and the card's name, not to the code, so `attackOf` fell to the body's first attack.
+- MEASURED by a sweep of every tick of each tell with the item's own card (`bigPoseAt`, `elitePoseAt`), on main's code: Giant Boar Raider, Giant Hook: `hook-tell-1..3` (right); Warcry Rally: `hook-tell-1..3` (wrong, its own are `cry-tell-1..3`). Siege-Breaker Ogre, Breaker Charge: `charge-tell-1..4` (right); Overhead Smash and Quake Stomp: `charge-tell-1..4` (wrong, their own are `smash-tell-1..3`, `quake-tell-1..3`). The strike and the recovery of the three wrong cards fall to the first attack's keys the same way. Ironclad Captain (an elite; its code is the card's heading, which my names hold): Shield-Wall Rally `rally-tell-1..4`, Heavy Cleave `cleave-tell-1..4` (right).
+- No tell of the three bodies is drawn with nothing: a painted key is shown from the tell's first tick to its last. MEASURED on main's `public/assets/la1/pack.json`: every tell key named above is a frame of the pack.
+- Why my tests did not catch it: they asked `attackOf` by my own names (`a.names[0]`), never by the code the rules write.
+
+### The cure (three files of mine)
+
+- `src/world/bodies/big/cards.ts`: `CardTimes` reads the card's `code`; `cardAttack` adds it to the attack's names. No code is typed: it is read from the kit's card.
+- `tests/world/bodies/big/ogre.test.ts`, `tests/world/bodies/big/big.test.ts`: each kit card's code finds its own attack, and the tell, strike and recovery it shows carry that attack's clip name.
+- MEASURED after the cure, the same sweep: Warcry Rally `cry-tell-1..3`, Overhead Smash `smash-tell-1..3`, Quake Stomp `quake-tell-1..3`; the others unchanged.
+- MEASURED: `npx tsc --noEmit` exit 0; `npx vitest run tests/world/bodies/big tests/engine-math.test.ts tests/no-clock.test.ts`: 7 files, 95 tests passed, 0 failed. NOT run: the whole `npm test`, the build, a ride.
+
+### Not done
+
+- No picture changed; no take made. The proof of the three bodies from the committed replay waits for RIDE T30.
+- The scene never sets `item.first`; nothing of mine needs it today.
+- FALLBACK stays an open item (whole painted keys moved by code, no layers). Whether generated pictures may ship in the game that is sold is open until Brandon names the account's plan.
+
+## Dec 3, 2026, OGRE 3 (the entry's first key without stakes; the Wrong Foot's open time by its setting's name; holds main b636686e; branch agent/world-giants)
+
+Start: 2:32 AM MT. Written at 6:09 AM MT, the proof made again at 6:32 AM MT on main b636686e, the run's boots measured at 6:35 AM MT. MEASURED is what I ran or measured on the files; STATED is what a file or a mail says; UNKNOWN is said so.
+
+### What the rev holds, over OGRE 2 6f1fbdcf
+
+- main 69ba195c, then main b636686e (T28 LANDED) merged (no trial branch).
+- GIANTS CURE 8e1393a2 (branch `agent/world-giants-cure`, one rev on f7d52ed4, the two lines only) was made at the lead's word of 6:11 AM MT for trial t29; this branch carries the same two lines.
+- My mistake, said to the lead at 5:57 AM MT: the QUESTION of OGRE 2 named the Captain's Cleave tell as the next piece (the falchion "longer where the Cleave is wound"). MEASURED on `assets-src/body-la1-ironclad-captain/original/t1_cleavetell.png`: the blade is within about a twentieth of its length at his side (about 159, 150 and 167 px in its first, fourth and fifth figures). No take was due and none was made; the line is struck in the Captain's recipe.
+- The Ogre's `entry-1`, take 2 of the entry, kept. What take 1 lacked: a first entry key that holds only his body and his gear. Its two stakes were asked for in my own words; painted into the key, they travelled with his body for that key's time and left with it, and they crossed his leg, so no cut took them out. The words changed: the wall is not drawn, no wood but the one club, the pose alone says the push; two figures only, so the key is brought down (0.54) and not enlarged. Judged beside take 1's key at the upright phone's size and at 400 percent (`proof/`, `entry key 1 take 1 beside take 2`). `t1_entry.png` gives `entry-2` to `entry-4` still.
+- Q1's word of 5:59 AM MT (STATED: `b.wrongFoot.openS` is gone from the boss kit in trial/t28, tsc exit 1 there on `src/world/bodies/big/ogre.ts` and its test): both lines read `settingNumber('ogre.wrongfoot_open_s')` now. MEASURED on this main: tsc exit 0, the folder's tests pass. Not measured by me on the trial (no trial branch is merged here).
+- One row added at the end of table Pictures of `ASSETS.md`.
+- The run's slipping boot, named as a fault until measured (the lead's word of 6:11 AM MT), is MEASURED: `assets-src/body-la1-siege-breaker-ogre/run-steps.py` with `src/world/bodies/big/dev/run-ground.mjs` (the rules read by name). One cycle of the four step keys is painted over 2.264 L of ground; the rules cover 2.286 L in the cycle's time (99.0 percent): over a cycle the boots keep their ground. Key to key they do not: the boot on the ground asks for 0.768, 0.242, 0.65 and 0.603 L where the rules give 0.571 L a pose (0.2 L short into the rise, 0.33 L past its place into the far step). No key and no time was changed for it: the keys are set on the club's leading end, and setting them on the boots would shake the club.
+
+### Proof (`assets-src/body-la1-siege-breaker-ogre/proof/`, names holding `Ogre entry`)
+
+- From my own ride of this tree on main b636686e (rider none, seed 0, data set 63ca7460); the committed replay is refused until RIDE T28. Told by the rules' own state (R19).
+- The four windows at one tick of the entry (step 39322, 7 ticks in), each beside EN4-1 and FX7-1; the wide close look at 100 and 400 percent; the three sayings; the clip (MP4, 5 seconds: the warning's end, the entry from frame 59, the first Charge's tell from 119, its run from 197, the Wall Stun from 256).
+- MEASURED on the stills: he enters at the ring's edge, 5.4 L left of the view's middle (5.36 L right of it on the ride of the main before). The upright phone shows 3.65 L to each side at that tick, so on the upright phone the entry is off the screen; its still holds no Ogre. The camera is the scene's, not this package's.
+- The two strips of every key alone and the kept-keys sheet made again.
+
+### What a fresh eye would fault in the entry
+
+- motion that stutters or floats: `entry-1` is a wide low lunge and `entry-2` an upright stamp; the change is a large one in one tick.
+- does not match the approved picture: the leading arm covers the chest grate in `entry-1`.
+- a thing the picture leaves out: the stakes he breaks through are not shown bending or breaking (the level's props, Q2; an effect, Q7).
+- reads at game size: the health mark lies over the club (R12).
+
+### NOT DONE
+
+- FALLBACK, open item: whole painted keys with squash and tilt by code; no layers (three tries on the giant, none held).
+- The Smash's raised club was looked at as the next piece and is no fault: laid beside EN4-1 it is the same club (thin haft, fat banded head); no take made. The line of the Ogre's recipe that calls it longer and thinner stays until it is measured key by key.
+- The whole npm test and the build on this rev wait for the main that T29 lands (the lead's word of 6:20 AM MT).
+- The Charge's faults of OGRE 2 stand (the two long steps read alike; the boot's place key to key, measured above; no smear into and out of the run).
+- Q7's `bigDeathSpray` is not called (not on main). The proof from the committed replay waits for H's ride.
+
+Whether generated pictures may ship in the game that is sold is open until Brandon names the account's plan.
+
 ## Dec 3, 2026, OGRE 2 (the Charge runs; with the Captain's Rally strike made right; holds main 5228ca74; branch agent/world-giants)
 
 Start: 2:32 AM MT. Written at 5:46 AM MT. MEASURED is what I ran or measured on the files; STATED is what a file or a mail says; UNKNOWN is said so.
