@@ -13968,6 +13968,12 @@
         "line": 97,
         "words": "enemies play 0.05 s `HitFlash` and recoil"
       },
+      "StartGap": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "how": "the plan's words \"`StartGap` is <n> s between starts of different enemies in the same behaviour\" (pipeline/views.where.tsv line 113)",
+        "line": 38,
+        "words": "`StartGap` is 0.25 s between starts of different enemies in the same behaviour"
+      },
       "WarningBudget": {
         "file": "game-plan/BALANCE.md",
         "how": "the plan's words \"`WarningBudget` (<list> by land)\" (pipeline/views.where.tsv line 15)",
@@ -14579,6 +14585,12 @@
         "how": "the plan's words \"Fodder or Light, lane <n> L wide\" (pipeline/views.where.tsv line 16)",
         "line": 325,
         "words": "Fodder or Light, lane 2 L wide"
+      },
+      "status_icon_L": {
+        "file": "game-plan/BALANCE-feel.md",
+        "how": "the plan's words \"| Overhead enemy status icon | <n> L (min\" (pipeline/views.where.tsv line 114)",
+        "line": 161,
+        "words": "| Overhead enemy status icon | 0.40 L (min"
       },
       "swarmer_hooks_in_progress_max": {
         "file": "game-plan/ENEMIES-behaviours.md",

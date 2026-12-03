@@ -6248,6 +6248,12 @@
       "unit": "s",
       "value": 0.05
     },
+    "StartGap": {
+      "raw": "`StartGap` is 0.25 s between starts of different enemies in the same behaviour",
+      "readFromProse": true,
+      "unit": "s",
+      "value": 0.25
+    },
     "WarningBudget": {
       "raw": "`WarningBudget` (2, 2, 2, 3, 3, 3, 3, 4 by land)",
       "readFromProse": true,
@@ -6852,6 +6858,12 @@
       "readFromProse": true,
       "unit": "L",
       "value": 2
+    },
+    "status_icon_L": {
+      "raw": "| Overhead enemy status icon | 0.40 L (min",
+      "readFromProse": true,
+      "unit": "L",
+      "value": 0.4
     },
     "swarmer_hooks_in_progress_max": {
       "raw": "At most two Swarmer Hooks in progress",
