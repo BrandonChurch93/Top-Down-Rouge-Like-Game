@@ -38,6 +38,12 @@ export interface LayoutElement {
   /** Whether the word grows with the Text size setting; false for a label in capitals, a title, a numeral. */
   scales?: boolean;
   line_height?: number;
+  /** How the record breaks the words into lines: "sentence", "hl", "dot" (src/data/ui/rules.json; read by src/ui/line-break.ts). */
+  break?: string;
+  /** The words a break of "hl" keeps whole on a line. */
+  hl?: string[];
+  /** The room between letters, in em of the word's size, where the element gives its own (else its style's). */
+  tracking_em?: number;
   /** A frame's band, in units of the layout, where the file gives its own (research/round7/compose, `frame()`). */
   slice_pt?: number;
   /** What lies behind a frame: a floor's name, or false for a hollow frame. */

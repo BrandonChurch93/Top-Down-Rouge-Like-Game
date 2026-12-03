@@ -17,7 +17,7 @@ import { nameOf, words } from '../../src/ui/words';
 import { everyElement, layoutsOf, screenFolders, tally } from './fit/walk';
 
 const st = styles as unknown as {
-  styles: Record<string, { treatment: string }>;
+  styles: Record<string, { treatment: string; tracking_em?: number }>;
   treatments: Record<string, { color?: string; fill?: string; halo?: boolean }>;
   states: Record<string, { label?: string } | string>;
 };
@@ -105,6 +105,33 @@ describe('a word names its treatment', () => {
     const [bare] = wordsOf(composed({ ...file, elements: [{ ...el, style: `${names.join('')}?` }] }));
     expect(bare).toBeDefined();
     expect('treatment' in bare!).toBe(false);
+  });
+
+  // G3's find of Dec 3, 2026, 12:24 PM MT: "the page draws no letter spacing; the record writes
+  // letter-spacing:<tracking_em>em (compose.py l.943)". The word tells it; the painter (G3's) draws it.
+  it('a word tells the room between its letters: its style\'s `tracking_em`, or its element\'s own; no field where none is given', () => {
+    const { file, el } = sample();
+    const names = Object.keys(st.styles);
+    const spaced = names.filter((n) => st.styles[n]!.tracking_em !== undefined);
+    expect(spaced.length).toBeGreaterThan(0);
+    expect(spaced.length).toBeLessThan(names.length);
+    for (const style of names) {
+      const [word] = wordsOf(composed({ ...file, elements: [{ ...el, style }] }));
+      const row = st.styles[style]!.tracking_em;
+      if (row === undefined) expect('tracking' in word!, `style "${style}"`).toBe(false);
+      else expect(word!.tracking, `style "${style}"`).toBe(row);
+    }
+    // The element's own wins over its style's: here the sum of every style's, which is no style's own.
+    const own = spaced.reduce((sum, n) => sum + st.styles[n]!.tracking_em!, 0);
+    for (const style of [spaced[0]!, names.find((n) => !spaced.includes(n))!]) {
+      const [word] = wordsOf(composed({ ...file, elements: [{ ...el, style, tracking_em: own }] }));
+      expect(word!.tracking, `style "${style}"`).toBe(own);
+    }
+    // No word says its lines are told: the record's breaks are not called yet (src/ui/line-break.ts, G3's).
+    let said = 0;
+    for (const style of names) for (const word of wordsOf(composed({ ...file, elements: [{ ...el, style }] }))) if (word.told !== undefined) said++;
+    expect(said).toBe(0);
+    console.log(`compose-treatment: ${spaced.length} of ${names.length} styles give a tracking_em: ${spaced.join(', ')}`);
   });
 
   it('a dim state: the word names the dead label\'s treatment, its own and the label of a dead control; a control a binder turned off the same', () => {
