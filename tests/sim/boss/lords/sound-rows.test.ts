@@ -4,11 +4,11 @@
 // made of). This file rides each of the lords of lands 1 to 4 from his warning to his death, works out the keys
 // of every event sent, and asks that every line of every row of his is said at least once.
 //
-// Two kinds of line are counted and logged, not asked:
-//  - a line no event of the contract can say (a beat that is no member of ATTACK_BEATS, a phase that is no whole
-//    number): the data's to mend, read here from the line itself and from no list of ids;
-//  - the march's line (bossBeat, the moment `step`): the lords send it once the setting of the step's length
-//    is on main (DATA's DV18, lord_march_step_L; ENEMIES-lords.md l.840). WAITS below names it.
+// One kind of line is counted and logged, not asked: a line no event of the contract can say (a beat that is
+// no member of ATTACK_BEATS, a phase that is no whole number): the data's to mend, read here from the line
+// itself and from no list of ids. The march's line (bossBeat, the moment `step`; ENEMIES-lords.md l.840, the
+// setting lord_march_step_L) is asked as every other: WAITS below is empty, and stays as the place of a
+// moment that waits on another's work.
 //
 // Nothing of the game is typed here: the rows, the keys, the bodies and the names are read from the data.
 import { describe, expect, it } from 'vitest';
@@ -28,7 +28,7 @@ const CUES = soundTriggers.cues as Record<string, SoundTriggerLine[]>;
 const ROWS = Object.keys(CUES).filter((id) => /^D\d+$/.test(id)).sort();
 
 /** The moments of bossBeat the lords do not send yet, each with what it waits for. */
-const WAITS: Readonly<Record<string, string>> = { step: 'the march\'s step: the setting lord_march_step_L on main (DV18)' };
+const WAITS: Readonly<Record<string, string>> = {};
 
 const join = (...parts: (string | number)[]): string => parts.join(SOUND_KEY_JOIN);
 
@@ -148,7 +148,7 @@ describe('the lords\' sound rows are said by the events of a fight (SOUND.md, se
   });
 
   for (const land of LANDS) {
-    it(`land ${land}: from his warning to his death every line of every row of his is said, but the lines no event can say and the march's`, () => {
+    it(`land ${land}: from his warning to his death every line of every row of his is said, the march's too, but the lines no event can say`, () => {
       const r = ridden(land);
       const missing: string[] = [];
       const unsaid: string[] = [];

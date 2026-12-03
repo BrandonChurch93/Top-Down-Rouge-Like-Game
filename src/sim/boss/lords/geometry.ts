@@ -126,7 +126,8 @@ export function inShape(s: AnyShape, p: Vec, grow = 0): boolean {
   switch (s.kind) {
     case 'box': {
       const half = hypot(s.hx, s.hy);
-      // No length along: no side to lie along, so its half width is all it has, round the middle.
+      // PICK (types.ts, BoxShape, names no box of no length; shapeBox of two equal ends makes one): no
+      // side to lie along, so its half width is all it has, round the middle. No lord lays a box.
       if (half === 0) return hypot(p.x - s.x, p.y - s.y) <= s.w + grow;
       const along = Math.abs((p.x - s.x) * s.hx + (p.y - s.y) * s.hy) / half;
       const across = Math.abs((p.y - s.y) * s.hx - (p.x - s.x) * s.hy) / half;

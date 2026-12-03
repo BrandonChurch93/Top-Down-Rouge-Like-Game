@@ -111,6 +111,8 @@ export interface LordKit {
   bodyR: number;
   hurtR: number;
   walkLs: number;
+  /** l.840: the length of one step of a lord's march, a weight transfer. */
+  marchStepL: number;
   rideLs: number;
   riderBodyR: number;
   /** l.30: the room to answer. */
@@ -170,6 +172,7 @@ export function lordKit(data: SimData, land: number): LordKit {
     bodyR: n('enemy_lord_body_radius_L'),
     hurtR: n('enemy_lord_hurt_radius_L'),
     walkLs: n('speed_walk') * n('knight_ride_speed_L_s'),
+    marchStepL: n('lord_march_step_L'),
     rideLs: n('knight_ride_speed_L_s'),
     riderBodyR: n('rider_body_radius_L'),
     reachMarginS: n('boss_reach_margin_s'),

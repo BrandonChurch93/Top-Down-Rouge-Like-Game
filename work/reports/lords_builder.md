@@ -3,6 +3,90 @@
 Newest on top. Times in Mountain Time. MEASURED means I ran it and read the output; STATED means a line of
 the plan or of a mail; UNKNOWN means neither.
 
+## Rev 15, LORD MARCH and the 3B line, Dec 3, 2026, 7:40 AM MT
+
+THE REV: the head mailed as LORD MARCH (this file's own commit is that head). Since Rev 14 (6d4e9770):
+
+1. 3acee0bd, THE 3B LINE (the lead's mail of 7:25 AM MT: Hazard.shape becomes AnyShape with CONTRACT 3B;
+   "archon.ts l.402, frame.ts l.845, late.ts l.34, queen.ts l.466, vane.ts l.67 and your tests"). Made on
+   6d4e9770, before the merge of T29. No rule moves: no lord lays a box (frame.ts, `lay` takes a Shape).
+   - src/sim/boss/lords/frame.ts: `wayOut` and its worker take AnyShape[]. That one parameter cures
+     archon.ts l.402, late.ts l.34, queen.ts l.466 and frame.ts `answerable`; those three files of lands 5
+     to 8 are NOT touched.
+   - geometry.ts: `inShape` takes any shape and reads a box by the contract's own words of it (types.ts,
+     BoxShape: a middle, a half length along as a vector, a half width across, square ends), grown round as
+     the other shapes are. PICK 1 (types.ts, BoxShape, names no box of no length): such a box is its half
+     width round its middle. `ownShape(AnyShape): Shape`, new: a lord's own mark handed on as the Shape it
+     was laid as; a box is refused aloud ("a lord lays no box").
+   - beats.ts: `placeOf` takes any shape (a line of lords/ the lead's list did not name: beats.ts l.91, the
+     `pos` of attackBeat); a box's middle.
+   - vane.ts l.67: the pikes' props stand on `ownShape(h.shape)`; the seam's LordProp.shape stays a Shape, so
+     the picture's reader of the seam does not move.
+   - tests: the helpers that read a hazard's shape take AnyShape (baron-cards `sector`, pharaoh-cards
+     `circle`, monarch-cards and queen-cards `room` and `turned`, the four `marks` of archon-fight,
+     monarch-fight, sovereign-fight and queen-fight, m9-early's `kind`). Seven of those files are of lands 5
+     to 8 (L2's): one word each, told to L2. New: shapes.test.ts (6 tests: the box at its sides, ends and
+     corner, grown, of no length; ownShape), beats.test.ts (placeOf of a box).
+   - THE PROOF, MEASURED on my own tree (the flip put on src/sim/contract/types.ts by hand, tsc, the file put
+     back by git; nothing of the contract committed): before the cure, with J's helper of 57fb7bc4 laid over
+     tests/sim/boss/helpers.ts, 52 lines of tsc named lords/ (278 without J's helper); after the cure, 0
+     lines name lords/ (the other owners' lines stand). Today's tree, no flip, main's helper: tsc 0.
+     STATED, not mine: the calls of my tests into J's `inside` compile after the flip only with J's helper
+     (J GIANTS 57fb7bc4, listed for t30).
+   - FAULTS BY HAND, 5, all red in shapes.test.ts: the width used for the length; grown square; round ends;
+     a box let through ownShape; a box of no length read as nothing.
+   - MEASURED on 3acee0bd's tree, before the merge: tsc 0; tests/sim/boss/lords 41 files passed, 611 passed.
+
+2. f641ae66, the merge of origin/main 7fcf9876 (T29 LANDED, the lead's mail of 7:30 AM MT). No conflict.
+
+3. THE MARCH'S STEP (the moment `step` of bossBeat; the asks' rev 19; ENEMIES-lords.md l.840 "March and
+   stop"; SOUND.md D009, D026, D043 "one sound on each weight transfer", D061 the Pharaoh's vortex). It
+   waited on the setting `lord_march_step_L` (DV18, on main with T29).
+   - numbers.ts: LordKit.marchStepL = the setting, read by name.
+   - frame.ts, `march(c, moved)`: called on each tick he marches with the length he went. A march's first
+     tick says `step`; then one each time he had gone the step's whole length when a tick began, so the
+     steps are the step's length over his speed apart ("each weight transfer lasts the drawn step length
+     divided by the lord's speed", l.840: 30 ticks at Walk). A tick's stop ends a march; the next opens with
+     its own first step. Called in three places: the entrance (the length down the gate line of the ring, not
+     the world's: the ring rides with the rider through the warning and that is no step of the lord's), the
+     walk up of `approach`, and the break of a lord who resets (Vane). A walk up that follows the entrance
+     with no tick's stop is the same march and keeps its count.
+   - PICK 2 (l.840 "K1 first weight transfer; K2 opposite transfer"; l.56 "K1 left heel takes weight"; the
+     plan names no instant of the first sound): the first `step` on the first tick he moves.
+   - PICK 3 (l.840 "Floating bodies shift weight through their vortex, cloth or wings instead of borrowing
+     boot contact"; D061 is a loop the data begins at `step`): a floating lord says `step` on the same rule.
+   - It is the frame's: the lords of lands 5 to 8 say `step` by it too (told to L2).
+   - tests/sim/boss/lords/march.test.ts, new, 14 tests: l.840's own sentence read again (0.50 s at Walk 2.4
+     L/s, 0.67 s at Slow 1.8 L/s, a step of 1.2 L) against the setting and the kit; a land of 1 to 4: the
+     walk up (a step on a march's first tick, then the plan's time apart; none on a tick he does not march),
+     the entrance (one as he sets off and one a step's length, however the rider rides), none in a tell, a
+     strike, a recovery, a rest; Vane's reset through a break, and the three who stand through it say none.
+     MEASURED, logged by the test: lands 1 to 3, 3 walks up, 9 steps, a step every 30 ticks; land 4, the
+     Pharaoh, walks up to no card of phase I with the rider across the ring (0 walks, 0 steps there; his
+     entrance says his).
+   - sound-rows.test.ts: WAITS is empty; the march's lines are asked as every other. MEASURED, logged (my
+     scratch, 6:45 AM MT, the same code): lines asked and not said: Vane 25/0, Warden 25/0, Baron 26/0,
+     Pharaoh 29/0 (each one more than Rev 13; the Pharaoh's one more); 2 lines a lord no event can say (the
+     gates keyed |first, |second: DV19 moves them, t30).
+   - contract3.test.ts: `step` is a shared moment, and every lord of lands 1 to 4 says it.
+   - FAULTS BY HAND, 8, all red in march.test.ts: no first step; a step a tick early (29); the rider's riding
+     counted in the entrance; no step in the break; none on the walk up; every tick a new march; none in
+     the entrance; a step in a tell.
+
+MEASURED on this rev's tree (f641ae66 with the march), 7:31 to 7:38 AM MT: tsc 0; tests/sim/boss,
+tests/data/modules.test.ts, tests/engine-math.test.ts, tests/no-clock.test.ts: 107 files passed, 0 failed;
+1,817 tests passed, 0 failed, 10 skipped, 18 todo. The readers of bossBeat outside my folder
+(tests/sim/integration, tests/sim/contract, tests/sound, tests/capture, the paths that begin tests/scene): 63
+files passed, 0 failed; 707 passed, 29 skipped. `npm run build` exit 0, dist/ 2,536 files, 67,974,752 bytes.
+NO WHOLE `npm test` (not run: the rev goes for the list of t30).
+
+PREPARED, NOT IN THIS REV (it needs DV19 d0974678, listed for t30; MEASURED in a scratch of my head with
+d0974678 merged, never pushed: tsc 0, tests/sim/boss/lords 41 files, 619 passed): numbers.ts reads a lord's
+reset from `lordFightOfLand(land).reset` and the pattern RESETS goes; numbers.test.ts reads every lord's
+Fight order for it (2 faults by hand, both red). It is mailed when DV19 is on main.
+
+NOT DONE: the reset from the view (above); the 55 reads (no new name in the data's measures).
+
 ## Rev 14, LORD DATA 2 (first part) and the ride's fix, Dec 3, 2026, 6:37 AM MT
 
 THE REV: the head mailed as LORD DATA 2 (this file's own commit follows 1d0b8c44). Since Rev 13 (36d8642b):
