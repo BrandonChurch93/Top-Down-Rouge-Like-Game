@@ -77,3 +77,5 @@ A row of `views.where.tsv` may give several names apart by commas in its first c
 A number the plan writes as a word is read at `<w>`; the words known are the keys of `NUMBER_WORDS` in `pipeline/lib/views.mjs` (`half`, `third`, `one` to `twelve`). `the band at a <w> of its strength` gives one third, and the record keeps the plan's word in `raw`.
 
 Where the prose gives a number beside a name in code marks that is no setting, the view keeps that name: `HitFlash_s` is the time of the plan's `HitFlash`, and `HitFlash_lasts_s` is its second place, which the build holds equal to the first.
+
+The names that begin `reduce_motion_` are the numbers of the third column of the plan's list of what Reduce Motion changes (`GAME-PLAN-settings.md`); where the row names a setting, the view's name ends in it (`reduce_motion_camera_lead_s`, `reduce_motion_screen_shake_pct`).

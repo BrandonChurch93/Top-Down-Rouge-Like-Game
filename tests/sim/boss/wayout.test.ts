@@ -1,12 +1,16 @@
 // The way-out check (lead ruling LR29; ENEMIES-bosses.md l.144, l.145, and card B3's Tell at l.280): run once
-// when a tell locks. The rider, at the plain riding speed of the knight (knight_ride_speed_L_s), must be able
-// to reach a place clear of the mark, where a clear disk of way_out_clear_L fits, in the tell less
-// boss_reach_margin_s. The Quake's gap turns toward him by the step of its card until he can; an attack with
-// no such place is swapped for its role's plain attack, played with its own full tell.
+// when a tell locks. The measure is LR471 (1) (game-plan/LEAD-RULINGS.md l.594). Point 1: a place counts when a
+// clear disk of way_out_clear_L fits there, its centre boss_safe_gap_L / 2 or more from every damage shape and
+// way_out_clear_L / 2 or more from every solid (way_out_solid_L between a mark and a solid). Point 2: it is in
+// reach when the rider's ground pivot, at the plain riding speed of the knight (knight_ride_speed_L_s), can
+// get to any point of such a disk in the tell less boss_reach_margin_s. The Quake's gap turns toward him by the
+// step of its card until he can; an attack with no such place is swapped for its role's plain attack, played
+// with its own full tell; a plain attack with no such place gives way to the rest (l.145).
 // Every expected number is read from the settings or from the plan's own line (plan-kit.ts). The distance to
 // the gap is found here by a search over a grid of places, not by the module's own arithmetic.
 import { describe, expect, it } from 'vitest';
-import { at, bossBody, bossFixture, enter, hazard, own, planNumber, radians, rideTo, tick, until, untilPhase } from './helpers';
+import { NEAR, at, bossBody, bossFixture, enter, hazard, hookMeasure, own, planNumber, radians, rideTo, tick, until, untilPhase } from './helpers';
+import { boss } from '../../../src/sim/boss/index';
 import type { BossFixture } from './helpers';
 import type { Vec } from '../../../src/sim/contract/index';
 
@@ -27,6 +31,16 @@ function reach(f: BossFixture, tellS: number): number {
   return (tellS - f.data.number('boss_reach_margin_s')) * f.data.number('knight_ride_speed_L_s');
 }
 
+/** How far the centre of a disk that counts may be from the rider: his pivot gets to the nearest point of the disk (LR471 (1) point 2). */
+function centreIn(f: BossFixture, tellS: number): number {
+  return reach(f, tellS) + f.data.number('way_out_clear_L') / 2;
+}
+
+/** How far the centre of a disk that counts keeps from a damage shape (LR471 (1) point 1). */
+function fromDamage(f: BossFixture): number {
+  return f.data.number('boss_safe_gap_L') / 2;
+}
+
 /** True when a clear disk of way_out_clear_L at a place stands on the floor of the ring. */
 function onFloor(f: BossFixture, p: Vec): boolean {
   const ring = ringOf(f);
@@ -34,18 +48,19 @@ function onFloor(f: BossFixture, p: Vec): boolean {
 }
 
 /**
- * How far a place is from the nearest way out of a Quake whose gap has its middle at an angle: a place of the
- * gap, at least as far from the Ogre as where the gap is boss_safe_gap_L wide, where a clear disk of
- * way_out_clear_L touches neither edge of the gap nor the ring wall. A search over a grid; Infinity for none.
+ * How far a place is from the nearest way out of a Quake whose gap has its middle at an angle: the centre of a
+ * disk in the gap, boss_safe_gap_L / 2 or more from both edges of the gap (so no nearer the Ogre than where the
+ * gap is boss_safe_gap_L wide) and way_out_clear_L / 2 or more from the ring wall. A search over a grid;
+ * Infinity for none.
  */
 function gapAway(f: BossFixture, ogre: Vec, mid: number, from: Vec): number {
   const half = radians(f.data.number('breaker.quake.gap_deg')) / 2;
-  const clear = f.data.number('way_out_clear_L') / 2;
+  const clear = fromDamage(f);
   const wide = f.data.number('boss_safe_gap_L') / (2 * Math.sin(half));
   let least = Infinity;
   for (let r = wide; r <= ringOf(f).r * 2; r += GRID_L) {
     for (let a = -half; a <= half; a += GRID_RAD) {
-      // The disk is clear of both edges of the gap.
+      // The disk's centre keeps its distance from both edges of the gap.
       if (r * Math.sin(half - Math.abs(a)) < clear) continue;
       const p = at(ogre, mid + a, r);
       if (!onFloor(f, p)) continue;
@@ -76,7 +91,7 @@ function ogre(loop = 1): BossFixture {
 }
 
 /** Run to the last tick of the rest under way, place the Ogre and the rider, and take the tick the next tell locks on. */
-function lockWith(f: BossFixture, ogreAt: Vec, riderAt: Vec): void {
+function lockWith(f: BossFixture, ogreAt: Vec, riderAt: Vec, phase = 'tell'): void {
   until(f, () => own(f).phase === 'rest' && own(f).until - f.state.clock.tick <= 1, 'the last tick of the rest');
   const b = bossBody(f);
   b.pos = { ...ogreAt };
@@ -84,8 +99,8 @@ function lockWith(f: BossFixture, ogreAt: Vec, riderAt: Vec): void {
   rideTo(f, riderAt);
   // The tell locks at the top of the tick, before any walk: the two are where the test put them.
   tick(f);
-  expect(own(f).phase).toBe('tell');
-  expect(b.pos).toEqual(ogreAt);
+  expect(own(f).phase).toBe(phase);
+  if (phase === 'tell') expect(b.pos).toEqual(ogreAt);
 }
 
 describe("the way-out check on the Quake Stomp's gap", () => {
@@ -122,7 +137,7 @@ describe("the way-out check on the Quake Stomp's gap", () => {
         if (own(f).attack !== 'quake') continue;
         const b = bossBody(f).pos;
         const aim = Math.atan2(riderAt.y - b.y, riderAt.x - b.x);
-        const can = reach(f, f.data.number('breaker.quake.tell_s'));
+        const can = centreIn(f, f.data.number('breaker.quake.tell_s'));
         // The second loop: the gap starts on the right, the aim plus the offset (the module's PICK of l.280).
         const k = Math.round((offset - turn(gapMiddle(f) - aim)) / step);
         expect(turn(gapMiddle(f) - aim)).toBeCloseTo(offset - k * step);
@@ -154,7 +169,7 @@ describe("the way-out check on the Quake Stomp's gap", () => {
     expect(k).toBeGreaterThan(0);
     expect(turn(gapMiddle(f) - aim)).toBeCloseTo(-(offset - k * step));
     // The first loop tells longer, and the rider's reach is longer by it.
-    const can = reach(f, f.data.number('breaker.quake.tell_s') + f.data.number('boss_first_loop_extra_tell_s'));
+    const can = centreIn(f, f.data.number('breaker.quake.tell_s') + f.data.number('boss_first_loop_extra_tell_s'));
     expect(gapAway(f, b, gapMiddle(f), riderAt)).toBeLessThanOrEqual(can + SLACK_L);
     expect(gapAway(f, b, aim - offset + (k - 1) * step, riderAt)).toBeGreaterThan(can - SLACK_L);
   });
@@ -177,8 +192,9 @@ describe("the way-out check on the Quake Stomp's gap", () => {
   it('with no way out even from a gap on his own line, the Ogre plays its plain attack, the Charge, with its own full tell, and the loop goes on to its opening', () => {
     const f = ogre();
     const ring = ringOf(f);
-    // A ring so small that no clear disk stands in it as far from the Ogre as the gap counts from.
-    ring.r = f.data.number('way_out_clear_L');
+    // A ring whose wall is where the gap starts to count: no disk of the gap stands on its floor. Behind the
+    // Ogre the floor has a place clear of the Charge's lane.
+    ring.r = planNumber('breaker.quake.gap_from_L');
     lockWith(f, { x: ring.x, y: ring.y }, at(ring, 0, ring.r / 2));
     expect(gapAway(f, bossBody(f).pos, 0, f.state.rider.pos)).toBe(Infinity);
     expect(own(f).attack).toBe('charge');
@@ -197,8 +213,10 @@ describe('the way-out check on a round mark', () => {
     enter(f, 1);
     until(f, () => own(f).phase === 'rest' && own(f).step === 0, 'the rest before the Smash');
     const ring = ringOf(f);
-    // A ring that lies whole under the Smash's mark: its middle where the mark's middle falls, the rider there.
-    ring.r = planNumber('breaker.smash.radius_L');
+    // A ring round the Smash's mark with its wall boss_safe_gap_L / 2 from the mark: no disk between the two is
+    // that far from the mark and way_out_clear_L / 2 from the wall. Its middle is where the mark's middle
+    // falls, the rider there; to the side of the Charge's lane the floor has a place clear of it.
+    ring.r = planNumber('breaker.smash.radius_L') + fromDamage(f);
     const b = bossBody(f);
     lockWith(f, at(ring, Math.PI, b.hurtRadius + planNumber('breaker.smash.offset_L')), { x: ring.x, y: ring.y });
     expect(b.pos).toEqual(at(ring, Math.PI, b.hurtRadius + planNumber('breaker.smash.offset_L')));
@@ -230,6 +248,154 @@ describe('the way-out check on a round mark', () => {
     until(open, () => own(open).phase === 'rest' && own(open).step === 1, 'the rest before the Warcry');
     untilPhase(open, 'tell');
     expect(own(open).attack).toBe('warcry');
+  });
+});
+
+/** The giant at the last tick's rest before a place of a loop (the second loop tells plain). */
+function giant(loop: number, step: number): BossFixture {
+  const f = bossFixture();
+  enter(f, 0);
+  until(f, () => own(f).loop === loop && own(f).phase === 'rest' && own(f).step === step - 1, 'the rest before the place');
+  return f;
+}
+
+describe('the one measure of every card (LR471 (1), game-plan/LEAD-RULINGS.md l.594)', () => {
+  it('way_out_solid_L is the two distances of a disk that counts: boss_safe_gap_L / 2 from damage and way_out_clear_L / 2 from a solid', () => {
+    const n = f0().data.number;
+    expect(n('boss_safe_gap_L') / 2 + n('way_out_clear_L') / 2).toBeCloseTo(n('way_out_solid_L'));
+  });
+
+  it('a lane between the cry and the ring wall counts from way_out_solid_L wide, and no narrower (l.144)', () => {
+    for (const [more, attack] of [[NEAR, 'warcry'], [-NEAR, 'hook']] as const) {
+      const f = giant(0, 2);
+      const ring = ringOf(f);
+      const cry = planNumber('giant.warcry.radius_L');
+      // The giant at the ring's middle, the wall round its cry at the lane's width, the rider at the cry's edge.
+      ring.r = cry + f.data.number('way_out_solid_L') + more;
+      lockWith(f, { x: ring.x, y: ring.y }, at(ring, 0, cry));
+      expect(own(f).attack).toBe(attack);
+    }
+  });
+
+  it("the rider's pivot has to get to the nearest point of the disk, not to its centre: in the open ring the cry is played from the distance that gives", () => {
+    const f1 = giant(1, 2);
+    const cry = planNumber('giant.warcry.radius_L');
+    // The disk's centre stands boss_safe_gap_L / 2 outside the cry; the pivot rides to way_out_clear_L / 2 short of it.
+    const from = cry + fromDamage(f1) - centreIn(f1, planNumber('giant.warcry.tell_s'));
+    expect(from).toBeGreaterThan(NEAR);
+    for (const [more, attack] of [[NEAR, 'warcry'], [-NEAR, 'hook']] as const) {
+      const f = giant(1, 2);
+      const ring = ringOf(f);
+      lockWith(f, { x: ring.x, y: ring.y }, at(ring, 0, from + more));
+      expect(own(f).attack).toBe(attack);
+    }
+  });
+});
+
+describe('the way-out check on the plain attack itself (ENEMIES-bosses.md l.145)', () => {
+  /** Places of a boss and a rider in the ring: the boss from the middle out to the wall, the rider all round it. */
+  function places(f: BossFixture, aways: number[]): { boss: Vec; rider: Vec }[] {
+    const ring = ringOf(f);
+    const out: { boss: Vec; rider: Vec }[] = [];
+    const ROUND = 8;
+    const OUT = 4;
+    for (let i = 0; i <= OUT; i++) {
+      const boss = at(ring, 0, ((ring.r - bossBody(f).radius) * i) / OUT);
+      for (let k = 0; k < ROUND; k++) {
+        for (const away of aways) {
+          const rider = at(boss, (k * 2 * Math.PI) / ROUND, away);
+          // The rider stands in the ring. One place is his nearest to the wall: pinned between it and the boss.
+          const far = ring.r - f.data.number('rider_body_radius_L');
+          if (Math.hypot(rider.x - ring.x, rider.y - ring.y) > far) {
+            if (k !== 0) continue;
+            out.push({ boss, rider: at(ring, 0, far) });
+          } else out.push({ boss, rider });
+        }
+      }
+    }
+    return out;
+  }
+
+  it("in a ring with no block the giant's Hook never fails it: a plain tell, the rider anywhere in its range, the giant anywhere from the middle to the wall", () => {
+    const range = hookMeasure('When', 'L');
+    const all = places(giant(1, 1), [range / 4, range / 2, range - NEAR]);
+    expect(all.length).toBeGreaterThan(0);
+    for (const p of all) {
+      const f = giant(1, 1);
+      lockWith(f, p.boss, p.rider);
+      expect(own(f).attack).toBe('hook');
+    }
+  });
+
+  it("in a ring with no block the Ogre's Charge never fails it: a plain tell, the rider near and far, the Ogre anywhere from the middle to the wall", () => {
+    const f1 = bossFixture();
+    enter(f1, 1);
+    const ring = ringOf(f1);
+    const all = places(f1, [f1.data.number('breaker.smash.range_L') / 2, ring.r / 2, ring.r, ring.r * 2 - NEAR]);
+    let charges = 0;
+    for (const p of all) {
+      const f = bossFixture();
+      enter(f, 1);
+      // The rest after a Rise again: the loop starts again at its first place, the Charge, with plain tells.
+      untilPhase(f, 'tell');
+      boss.rest!(f.state, f.ctx, f.data.number('revive_boss_rest_s'));
+      expect(own(f).phase).toBe('rest');
+      lockWith(f, p.boss, p.rider);
+      expect(own(f).attack).toBe('charge');
+      expect(own(f).until - f.state.clock.tick).toBe(f.ctx.ticks(f.data.number('breaker.charge.tell_s')));
+      charges += 1;
+    }
+    expect(charges).toBe(all.length);
+    expect(charges).toBeGreaterThan(0);
+  });
+
+  it('a Hook with no place clear of its fan in reach is not told: the giant takes its rest instead, lays no mark, and the loop goes on to its opening', () => {
+    const f = giant(1, 1);
+    const ring = ringOf(f);
+    // A ring with no floor but its middle point, and the giant on it: the fan's point is nearer than a disk may stand.
+    ring.r = f.data.number('way_out_clear_L') / 2;
+    expect(bossBody(f).hurtRadius).toBeLessThan(fromDamage(f));
+    const marks = f.state.hazards.length;
+    lockWith(f, { x: ring.x, y: ring.y }, at(ring, 0, ring.r / 2), 'rest');
+    expect(own(f).attack).toBe('');
+    expect(own(f).step).toBe(1);
+    expect(own(f).until - f.state.clock.tick).toBe(f.ctx.ticks(f.data.numbers('boss_rest_by_land_s')[f.state.meta.level.land - 1]!));
+    // The last place: the Warcry has no way out, its swap the Hook has none, a rest stands for it; then the opening.
+    const seen: string[] = [];
+    until(f, () => {
+      if (seen[seen.length - 1] !== own(f).phase) seen.push(own(f).phase);
+      const b = bossBody(f);
+      b.pos = { x: ring.x, y: ring.y };
+      return own(f).phase === 'opening';
+    }, 'the opening');
+    expect(seen).toEqual(['rest', 'opening']);
+    expect(own(f).step).toBe(2);
+    expect(own(f).loop).toBe(1);
+    expect(f.state.boss!.open).toBe(true);
+    expect(f.state.hazards.length).toBe(marks);
+  });
+
+  it('a Charge with no place clear of its lane in reach is not told: the Ogre takes its rest instead, and after the rest that stands for the last attack the opening comes', () => {
+    const f = ogre();
+    const ring = ringOf(f);
+    // A ring so small that no clear disk stands in it clear of the gap or of the lane.
+    ring.r = f.data.number('way_out_clear_L');
+    const marks = f.state.hazards.length;
+    lockWith(f, { x: ring.x, y: ring.y }, at(ring, 0, ring.r / 2), 'rest');
+    expect(own(f).attack).toBe('');
+    expect(own(f).step).toBe(2);
+    const rest = f.ctx.ticks(f.data.numbers('boss_rest_by_land_s')[f.state.meta.level.land - 1]!);
+    expect(own(f).until - f.state.clock.tick).toBe(rest);
+    const b = bossBody(f);
+    let waited = 0;
+    until(f, () => {
+      b.pos = { x: ring.x, y: ring.y };
+      waited += 1;
+      return own(f).phase === 'opening';
+    }, 'the opening');
+    expect(waited).toBe(rest + 1);
+    expect(f.state.boss!.open).toBe(true);
+    expect(f.state.hazards.length).toBe(marks);
   });
 });
 
