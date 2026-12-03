@@ -547,7 +547,7 @@ What the watch holds (each from the contract's own comment in `src/sim/contract/
 | `state.shapes` (W1) | ids unique; `from`, `until` whole | C (weapons) |
 | `Solid.clearedAt` (addendum 009) | a prop's class alone; a tick that has run; never changed, never taken back | B (field) |
 | `field.barriers` (S1) | class 'barrier'; an id no solid and no other barrier has; gone after step 15 of the first tick at or past `until` | B (field), for J, D and the director |
-| form 'part' (B15) | owner 'boss', no contact | J |
+| form 'part' (B15; 3A3 for the enemies') | no contact; an enemies' part names a holder in `parent` that is no part | J; D, D2 |
 | a killed 'child' or 'part' (E2, B15) | no pickup and no chest where it fell | D, J |
 | `fight.phase`, `phases` (B1) | whole, the phase no higher than the count, never back (ENEMIES-lords.md l.38, l.870) | J, L1 |
 | `fight.escapeLeft` (B5) | whole, never below 0, never rises | J |
@@ -581,4 +581,8 @@ Its second commit, `8f40cd56` (the lead's order of 5:17 AM MT, C's ask of 4:23 A
 Its third commit, `865bf051` (C's finding of 5:22 AM MT, MEASURED by C on a merge of `1191800c` with his weapons sending for real: the short run's count of `weaponFired` was over one): the short run is ridden twice, without the table and with it, and each new name is held to one more than the run without the table counted, with the same end hash and the same steps. MEASURED on `865bf051`: tsc clean; the file's 22 tests pass. MEASURED in scratch (never committed), with the real weapons made to send `weaponFired` at every call of `fire`: 472 without the table, 473 with it, the 22 pass.
 
 BED C3 holds 3A2 by three merges (one hunk of `bed.ts` taken from 3A2 by hand at the first: the same line with 3A2's comment).
+
+## Contract 3A3: a part of the enemies (`agent/integration`, on main `b636686e`; Dec 3, 2026, 6:20 AM MT)
+
+D2's ask of 5:36 AM MT, taken by the lead (his mail of 5:40 AM MT): the form `part` may be owner 'enemies' as well as 'boss' (the Chime Caller's planted Chime-Staff, ENEMIES-elites.md l.551, l.554). Words in `src/sim/contract/types.ts` (`EnemyForm`, `Enemy.parent`) and the README; no field, no call. Two PICKs marked there: an enemies' part names its holder in `parent`; it is aimed at and hit like the elite that holds it. The bed's watch no longer holds a part to the owner 'boss'; it holds an enemies' part to a holder in `parent` that is no part. One test in `tests/sim/contract/contract3.test.ts`; two wrong writes and one right one in `contract3-fills.test.ts` (34 tests now). It rides on the bed's branch because the watch is there: it holds BED C3 and main `b636686e` (T28, merged clean at `54d274f8`).
 

@@ -9,7 +9,7 @@ import {
   PROP_CLASSES, shapeBox, SHOWN_STATUSES, solidCircle, solidsOf, stubModules, WEAPON_BEATS,
 } from '../../../src/sim/contract/index';
 import type {
-  AnyShape, Barrier, BarrierAsk, BossFight, CardsModule, EnemyForm, EnemyHit, SimEvent, Solid, State, WeaponShape,
+  AnyShape, Barrier, BarrierAsk, BossFight, CardsModule, Enemy, EnemyForm, EnemyHit, SimEvent, Solid, State, WeaponShape,
 } from '../../../src/sim/contract/index';
 
 const SMALL = settingNumber('prop_small_radius_L');
@@ -283,6 +283,27 @@ describe('contract 3: the box, the forms and the closed lists', () => {
     expect(events.map((x) => x.type)).toEqual(['enemyHit', 'attackBeat', 'hazardEnded', 'weaponFired', 'ringFell']);
     expect(events.every((x) => x.tick === state.clock.tick)).toBe(true);
     for (const x of events) expect([...EVENT_TYPES, ...CONTRACT_3_EVENTS]).toContain(x.type);
+  });
+});
+
+describe('contract 3A3: a part of the enemies', () => {
+  it('the enemies may own a part: the stub spawns one as asked, with its holder in `parent` when the frame writes it; its kill pays nothing', () => {
+    const { state, ctx, modules } = makeFixture({});
+    const holder = modules.enemies.spawn(state, ctx, { body: 'none', form: 'elite', pos: state.rider.pos, hpMult: FULL, hp: null, slot: -1 });
+    const part = modules.enemies.spawn(state, ctx, { body: 'none', form: 'part', pos: state.rider.pos, hpMult: FULL, hp: null, slot: -1 });
+    part.parent = holder.id;
+    expect([part.form, part.owner, part.contact, part.parent]).toEqual(['part', 'enemies', false, holder.id]);
+    // A part pays nothing by its form, whoever owns it: its credited kill is a kill, no helper's.
+    const owners: Enemy['owner'][] = ['enemies', 'boss'];
+    for (const owner of owners) {
+      part.owner = owner;
+      expect(killKind({ credit: true, form: part.form })).toBe('kill');
+      expect(killKind({ credit: false, form: part.form })).toBe('removal');
+    }
+    // Written or not, the holder's id is hashed with the body.
+    const held = hashState(state);
+    delete part.parent;
+    expect(hashState(state)).not.toBe(held);
   });
 });
 
