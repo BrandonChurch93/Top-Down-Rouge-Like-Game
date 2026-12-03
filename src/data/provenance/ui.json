@@ -8,6 +8,36 @@
     "sha256": "5b5624256aa89f664bca30c634319d3e392982f99859668370cf9b70ec602933"
   },
   "rules": {
+    "added": {
+      "by": "pipeline/lib/windowpromise.mjs",
+      "note": "_window_rule_promised",
+      "values": {
+        "window_rule.phone_from": {
+          "file": "game-plan/rulings/LR515.md",
+          "how": "the number at place 1 of the sentence",
+          "line": 19,
+          "nameIsAPick": "the plan gives it no name in code marks; the name is the one the touch test reads",
+          "raw": "0.916",
+          "words": "Promised on every touch window whose family is the iPad family or a phone family at 0.916 or more: smallest text 11 pt or more and every hit side 44 pt or more"
+        },
+        "window_rule.promised_hit_side_pt": {
+          "file": "game-plan/rulings/LR515.md",
+          "how": "the number at place 3 of the sentence",
+          "line": 19,
+          "nameIsAPick": "the plan gives it no name in code marks; the name is the one the touch test reads",
+          "raw": "44",
+          "words": "Promised on every touch window whose family is the iPad family or a phone family at 0.916 or more: smallest text 11 pt or more and every hit side 44 pt or more"
+        },
+        "window_rule.promised_text_pt": {
+          "file": "game-plan/rulings/LR515.md",
+          "how": "the number at place 2 of the sentence",
+          "line": 19,
+          "nameIsAPick": "the plan gives it no name in code marks; the name is the one the touch test reads",
+          "raw": "11",
+          "words": "Promised on every touch window whose family is the iPad family or a phone family at 0.916 or more: smallest text 11 pt or more and every hit side 44 pt or more"
+        }
+      }
+    },
     "file": "research/round7/compose/rules.json",
     "sha256": "4efd955b43dc1ef5935bbadc43e7eb77b0277aeb1c3304b8eec4bab589bf61fb"
   },

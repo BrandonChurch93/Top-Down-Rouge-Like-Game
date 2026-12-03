@@ -1,0 +1,26 @@
+kind	name	words	shape
+shapes	ENEMIES-behaviours.md	shows a hit before it lands: <…>. Every attack of an elite	
+regularList	ENEMIES-behaviours.md	`attack.<card>.ground_mark_for_regular = none` on <…>; each of those cards keeps its mark shape	
+treatments	ENEMIES-lords.md	**FX6 assignments (LR17)**:	
+mark	Cone	Cone | Cones	cone
+mark	Charge lane	Charge lane | Charge lanes | FX6-3 lane | FX6-3 sweeping lane	lane
+mark	Stampede lane	Stampede lane | Stampede lanes | Stampede band | Stampede bank | Stampede arc | Stampede funnels	lane
+mark	Bolt line	Bolt line | Bolt lines | Bolt segments | Bolt line segments	line
+mark	Landing ring	Landing ring | Landing rings | Landing patches	ring
+mark	Shockwave ring	Shockwave ring | Shockwave rings | Shockwave bands | Donut Ring	ring
+mark	Clamp box	Clamp box	box
+mark	Fissure strip	Fissure strip | Fissure strips | Fissure-style arms	strip
+mark	Bell-Arc	Bell-Arc	cone
+regular	none for a regular	No ground mark for a regular | has no ground mark before release	
+elite	the elite's mark	Mark when an elite, a giant, a boss or a lord uses this move	
+neutral	no danger mark	No red danger mark | No danger mark | no danger mark | No damaging mark | non-damaging | no danger fill	
+neutral	spawn cue	Neutral broken spawn circles | neutral broken spawn circle | neutral spawn marks | broken birth circles	
+neutral	neutral cue	Neutral broken | neutral broken | Neutral gust | neutral gust	
+neutral	entry cue	entry marks	
+neutral	nothing drawn	nothing is drawn on the floor	
+treatment	way A	Way A:	
+treatment	way B	Way B:	
+treatment	crescent	use a crescent	
+treatment	line	use line or joined fissure treatment	
+treatment	neutral	are broken neutral entry cues	
+treatment	neutral	is a neutral arena bracket	
