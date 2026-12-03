@@ -845,3 +845,16 @@ NOT DONE: no ride (`npm run bots`, the play proof); no build and no replay on `8
 ## The names of bossBeat's moments, words only (`agent/integration`, on main `f7c9f80a`; Dec 3, 2026, 3:51 PM MT)
 
 `src/sim/contract/events.ts`, the comment over `bossBeat`: the list of the names so far takes the Skylord's `cloudGone` (the stores' agent's name of 2:10 PM MT for the land 7 signature, not built yet; the lead's yes of 2:00 PM MT) and the Breaker's eighteen, each the id of its cue in the plan's sound list (the first boss agent's list of 2:33 PM MT), with the one attackBeat that owner names by the data's key. `moment` stays a string; no type, no rule and no test moves. No PICK.
+
+## A box of no length is its middle point, in the hole's reader too (`agent/integration`, on `38ecb4cc`; Dec 3, 2026, 4:17 PM MT)
+
+The lead's order of 4:12 PM MT, from the stores' agent's measure on trial t34 for BUILD-32B 3 (c) ("V1's box with no length: yes, if every reader of the box reads it so"): `bodyInBox` of `src/sim/contract/shapes.ts` (the hole of a shape with a hole) held no body at all for a box whose half length is zero, where the rider's readers (`src/sim/rider/geometry.ts`, `boxTouchesRider` and the three beside it) read such a box as its middle point alone. Now the hole's reader reads it so: the body is wholly inside when its centre is that point and it has no radius (`hypot(dx, dy) + r <= 0`). What moves: one answer, for the body of no radius on the very point; a body with a radius is wholly inside a point nowhere, before and after. The pick it replaces is gone from the file's marks and row 4 of the README's table says the ruling.
+
+Who hands such a box today: nobody. MEASURED by `git grep` for `bodyInBox`, `touchesHoled`, `shapeHoled` and `isHoled` under `src`, `bots` and `tests` on `origin/trial/t34` `5e001e6f`, `origin/main` `f7c9f80a`, the first boss agent's `03a7199c` and the tips of `agent/boss`, `agent/signs-b`, `agent/scene-29`, `agent/riders`, `agent/weapons`, `agent/enemies`, `agent/elites`: no file outside the contract and its own tests names one of them. No run can move.
+
+Files: `src/sim/contract/shapes.ts`, `src/sim/contract/README.md`, `tests/sim/contract/contract3c.test.ts` (one test turned, one new: 12 tests). No PICK; one pick fewer.
+
+MEASURED:
+- Red first, the two tests on the file as it was: 2 failed, 10 passed (`expected false to be true` for the body of no radius on the point). With the change: 12 passed.
+- The new test asks, for five boxes (three with a length, two with none) on a grid of 49 places each, that a body of no radius is wholly inside exactly where the rider's own `shapeTouchesRider` says it touches: the two readers read every box alike.
+- Red by hand on the one line, each put back: `r <= 0` alone (the place not asked), 2 fail; the width laid as a disc (`hypot(dx, dy) <= box.w && r <= 0`), 2 fail; the body's radius within the width (`hypot(dx, dy) + r <= box.w`), 2 fail; `false` as before, 2 fail.
