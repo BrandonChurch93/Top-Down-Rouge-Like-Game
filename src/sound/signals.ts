@@ -27,13 +27,15 @@ export interface SoundMemory {
   earned: boolean;
   /** The stage each line of the mount's mutations has reached, by the line's word in lower case. */
   stages: Record<string, number>;
+  /** The fights whose role is a lord's, by fight number. */
+  lords: Record<number, true>;
 }
 
 /** The land's code of a level's id: "LA3" of "LA3.7". */
 export const landOf = (level: RunStart['level']): string => level.split('.')[0]!;
 
 export function newMemory(start: RunStart): SoundMemory {
-  return { land: landOf(start.level), mount: start.loadout.mount, bodies: {}, cards: {}, carried: [], alive: {}, earned: false, stages: {} };
+  return { land: landOf(start.level), mount: start.loadout.mount, bodies: {}, cards: {}, carried: [], alive: {}, earned: false, stages: {}, lords: {} };
 }
 
 /** A count's step and its floor: the reader's own, no number of the game. */
@@ -222,16 +224,26 @@ export function signalsOf(event: SimEvent, memory: SoundMemory): Signal[] {
       memory.cards[event.fight] = event.card;
       out.push(signal('bossWarning', event.card), signal('bossWarning.land', memory.land));
       if (event.dread) out.push(signal('bossWarning.dread'));
-      if (event.role === LORD) out.push(signal('bossWarning.lord', event.card));
+      if (event.role === LORD) {
+        memory.lords[event.fight] = true;
+        out.push(signal('bossWarning.lord', event.card));
+      }
       break;
     case 'fieldCleared':
       out.push(signal('fieldCleared'));
       break;
     case 'ringLocked': {
       const card = memory.cards[event.fight];
-      if (card !== undefined) out.push(signal('ringLocked', card));
+      if (event.role === LORD) memory.lords[event.fight] = true;
+      // PICK (game-plan/SOUND.md l.1689, S018: "From ring lock to the death of a boss, Giant, Runner or Dread boss";
+      // l.1690, S020: "From ring lock to the last hit on a lord"): a lord's ring sounds by the lords' rows and not by
+      // the rows of "a boss" too. The contract sends ringLocked and, later, bossKilled for a lord's fight as for any
+      // (B4: "bossKilled stays for the ring's end"); of those the sound keeps what a ring does in its land (the wall
+      // that rises and breaks) and sends the fight's own part as the lord's. To undo: send both.
+      if (memory.lords[event.fight]) {
+        if (card !== undefined) out.push(signal('ringLocked.lord', card));
+      } else if (card !== undefined) out.push(signal('ringLocked', card));
       out.push(signal('ringLocked.land', memory.land));
-      if (event.role === LORD && card !== undefined) out.push(signal('ringLocked.lord', card));
       break;
     }
     case 'bossOpen': {
@@ -240,7 +252,9 @@ export function signalsOf(event: SimEvent, memory: SoundMemory): Signal[] {
       break;
     }
     case 'bossKilled':
-      out.push(signal('bossKilled', event.card), signal('bossKilled.land', memory.land));
+      // A lord's death sounds at lordKilled (the pick at ringLocked above): the ring's end keeps the land's part.
+      if (!memory.lords[event.fight]) out.push(signal('bossKilled', event.card));
+      out.push(signal('bossKilled.land', memory.land));
       if (!event.last) out.push(signal('levelGoesOn.land', memory.land));
       break;
     case 'revivePrompt':

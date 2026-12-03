@@ -5,7 +5,7 @@ import { describe, expect, it } from 'vitest';
 import { musicList, soundCues } from '../../src/data/index';
 import type { SimEvent } from '../../src/sim/index';
 import {
-  CUES_OF_TODAY, CUE_IDS, SoundCounter, TRIGGERS, TRIGGER_NAMES, cueCounts, cuesFrom, cuesOf, cuesOfSignals, cuesWaiting, ends, isLoop, newMemory, pairing, reachOf, signalsOf, signalsOfStart, sourceOf, sourcesOf,
+  CUES_OF_TODAY, CUE_IDS, OWN_TRACKS, SoundCounter, TRIGGERS, TRIGGER_NAMES, cueCounts, cuesFrom, cuesOf, cuesOfSignals, cuesWaiting, ends, isLoop, newMemory, pairing, reachOf, signalsOf, signalsOfStart, sourceOf, sourcesOf,
 } from '../../src/sound/index';
 import type { TriggerFacts } from '../../src/sound/index';
 import { EVENT_NAMES, madeFor, theRest } from './events';
@@ -66,7 +66,8 @@ describe('the cues and their triggers', () => {
     const reached = new Set<string>();
     for (const line of lines) {
       const made = line.made!;
-      const counts = cueCounts(made.events, made.start);
+      // A track of a place's own fires where its file is supplied (src/sound/tracks.ts): here it is.
+      const counts = cueCounts(made.events, made.start, line.cue in OWN_TRACKS ? new Set([line.cue]) : undefined);
       expect(counts[line.cue], `${line.cue} by ${line.pair.trigger} ${line.pair.key}`).toBeGreaterThan(0);
       for (const cue of Object.keys(counts)) reached.add(cue);
     }

@@ -7,13 +7,18 @@ import { isLoop } from './loops';
 import { CUES_OF_TODAY, CUE_IDS, cuesOf } from './pairing';
 import { newMemory, signalsOf, signalsOfStart } from './signals';
 import type { SoundMemory } from './signals';
+import { TRACKS_SUPPLIED, oneTrack } from './tracks';
 import type { Signal } from './triggers';
 
-/** The cues a list of signals fires: a cue two signals of one moment both name fires once. */
-export function cuesOfSignals(signals: readonly Signal[]): string[] {
+/**
+ * The cues a list of signals fires: a cue two signals of one moment both name fires once, and of a track of a
+ * place's own and the track that stands in for it one fires (src/sound/tracks.ts; `supplied` names the tracks of
+ * their own that have a file).
+ */
+export function cuesOfSignals(signals: readonly Signal[], supplied: ReadonlySet<string> = TRACKS_SUPPLIED): string[] {
   const found: string[] = [];
   for (const signal of signals) for (const cue of cuesOf(signal)) if (!found.includes(cue)) found.push(cue);
-  return found;
+  return oneTrack(found, supplied);
 }
 
 /** What one moment does to the sound: the loops it ends, then the cues it fires. */
@@ -30,8 +35,8 @@ export interface Moves {
  * Title and Main; the plan says not what a moment does that both ends and starts a loop): the loop is left
  * sounding. The evolved weapon keeps the loop of its base, the bed of two screens runs on from one to the other.
  */
-export function movesOf(signals: readonly Signal[]): Moves {
-  const fire = cuesOfSignals(signals);
+export function movesOf(signals: readonly Signal[], supplied: ReadonlySet<string> = TRACKS_SUPPLIED): Moves {
+  const fire = cuesOfSignals(signals, supplied);
   const end: string[] = [];
   for (const signal of signals) for (const cue of endsOf(signal)) if (!fire.includes(cue) && !end.includes(cue)) end.push(cue);
   return { end, fire };
@@ -44,7 +49,8 @@ export class SoundCounter {
   private readonly held = new Set<string>();
   private readonly endings: Record<string, number> = {};
 
-  constructor(private readonly start: RunStart) {
+  /** `supplied`: the tracks of their own that have a file (src/sound/tracks.ts); none today. */
+  constructor(private readonly start: RunStart, private readonly supplied: ReadonlySet<string> = TRACKS_SUPPLIED) {
     this.memory = newMemory(start);
   }
 
@@ -77,17 +83,17 @@ export class SoundCounter {
 
   /** As begin(), with the loops it ends: what the engine is handed (SoundEngine.hear). */
   beginMoves(): Moves {
-    return this.take(movesOf(signalsOfStart(this.memory, this.start)));
+    return this.take(movesOf(signalsOfStart(this.memory, this.start), this.supplied));
   }
 
   /** As event(), with the loops it ends. */
   eventMoves(event: SimEvent): Moves {
-    return this.take(movesOf(signalsOf(event, this.memory)));
+    return this.take(movesOf(signalsOf(event, this.memory), this.supplied));
   }
 
   /** As signal(), with the loops it ends. */
   signalMoves(signal: Signal): Moves {
-    return this.take(movesOf([signal]));
+    return this.take(movesOf([signal], this.supplied));
   }
 
   /** The loops that sound now, in the data's order: started, and not ended since. */
@@ -110,8 +116,8 @@ export class SoundCounter {
  * The riders' one function: a run's events in, the count by cue out. The run's beginning is counted with
  * them (the land's bed, its music, the starter's loop), as the start alone tells it.
  */
-export function cueCounts(events: readonly SimEvent[], start: RunStart): Record<string, number> {
-  const counter = new SoundCounter(start);
+export function cueCounts(events: readonly SimEvent[], start: RunStart, supplied: ReadonlySet<string> = TRACKS_SUPPLIED): Record<string, number> {
+  const counter = new SoundCounter(start, supplied);
   counter.begin();
   for (const event of events) counter.event(event);
   return counter.counts();
