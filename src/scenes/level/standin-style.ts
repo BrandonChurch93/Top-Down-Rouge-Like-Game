@@ -161,6 +161,9 @@ export const RATIO = {
   leavingPoint: 0.7,
   hpWide: 2.4,
   hpTall: 0.28,
+  /** The dark back of the health mark: how much taller than its fill, and how much wider. */
+  hpBackTall: 1.5,
+  hpBackWide: 1.06,
   hpLift: 2.2,
   gemByTier: [0.45, 0.62, 0.85],
   coin: 0.4,

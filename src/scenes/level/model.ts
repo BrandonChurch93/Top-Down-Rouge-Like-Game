@@ -14,7 +14,8 @@ import {
   pickupLook, pickupSize, propLook, riderHitShakeL, riderRadius, shakeNumbers, slamShakeL, warningLook,
 } from './kinds';
 import type { DrawItem, ItemKind, RingLook } from './kinds';
-import { BodyMoments, facingAtFirst } from './bodies';
+import { BodyMoments, facingAtFirst, paintedHealthBarTop } from './bodies';
+import { BROKEN_SHOW_TICKS, BrokenProps } from './broken-props';
 import { PropSounds } from './prop-sounds';
 import type { PropSignal } from './prop-sounds';
 import { lookFor } from '../../world/index';
@@ -57,6 +58,10 @@ interface Effect {
   /** A number's body: the enemy's id (-1 for a mark of no body), and how far over it the number starts, in L. */
   owner: number;
   lift: number;
+  /** A burst: the form of the body that died. Else ''. */
+  form: string;
+  /** A spark and a burst: the direction of the blow, in radians. Else 0. */
+  angle: number;
 }
 
 /** The centre of the picture, in L. */
@@ -167,6 +172,7 @@ export class SceneModel {
   /** The moment of every body, for a painter of src/world/ (bodies.ts): its steady facing, its last hit, the dead. */
   private readonly moments = new BodyMoments();
   private readonly props = new PropSounds();
+  private readonly brokenProps = new BrokenProps();
 
   private readonly life = {
     flash: ticksOf(hitFlashS()),
@@ -196,6 +202,7 @@ export class SceneModel {
     this.flashAt.clear();
     this.moments.reset();
     this.props.reset();
+    this.brokenProps.reset();
     this.riderFlashUntil = 0;
     this.riderHitAt = -1;
     this.riderHitAngle = 0;
@@ -268,6 +275,7 @@ export class SceneModel {
     if (this.riderFaced !== 0 && faces !== this.riderFaced) this.riderTurnedAt = now;
     this.riderFaced = faces;
     this.props.tick(state);
+    this.brokenProps.tick(state);
     if (this.ringSeen && this.ringDiedAt >= 0 && now - this.ringDiedAt >= this.bandFades) {
       this.ringSeen = null;
       this.ringDiedAt = -1;
@@ -344,7 +352,8 @@ export class SceneModel {
         if (!guarded && (!this.flashAt.has(e.id) || e.tick - this.flashAt.get(e.id)! >= this.flashEvery)) this.flashAt.set(e.id, e.tick);
         const slot = state.build.weapons.findIndex((w) => w.item === e.weapon);
         this.add('trace', String(slot < 0 ? 0 : slot), e.tick, this.life.trace, r.x, r.y, e.pos.x, e.pos.y, 0, 0, 0, false);
-        this.add('spark', guarded ? SPARK_GUARD : '', e.tick, this.life.spark, e.pos.x, e.pos.y, 0, 0, this.loose, 0, 0, false);
+        // The spark carries the direction of the blow (kit/REQUESTS.md R15; blowAngle below).
+        this.add('spark', guarded ? SPARK_GUARD : '', e.tick, this.life.spark, e.pos.x, e.pos.y, 0, 0, this.loose, 0, 0, false).angle = blowAngle(state, e.pos.x, e.pos.y);
         // PICK (game-plan/BALANCE-feel.md l.177, "Light weapon hits apply `0.03 to 0.05 L`", says not which hit
         // takes which end; the event names no weight of a weapon): a plain hit the low end, a crit the high end.
         this.jolt(e.crit ? this.shakeBy.lightMaxL : this.shakeBy.lightMinL);
@@ -366,7 +375,14 @@ export class SceneModel {
         // 2:38 AM), so the two painters settle between them what is seen.
         const painted = lookFor('enemy', bodyLook(e.body).id, e.form) !== null;
         if (painted) this.moments.killed(e.id, e.tick, e.pos.x, e.pos.y, body, r.x);
-        if (!painted || lookFor('burst', e.form, '')) this.add('burst', e.form, e.tick, this.life.burst, e.pos.x, e.pos.y, 0, 0, body ? body.radius : this.loose, 0, 0, false);
+        // The burst's item names the body that died, as the body's own item does: its id of the data in
+        // `look`, its form in `form` (kit/REQUESTS.md R16), and the direction of the blow in `angle` (R15).
+        const look = bodyLook(e.body).id;
+        if (!painted || lookFor('burst', look, e.form)) {
+          const fx = this.add('burst', look, e.tick, this.life.burst, e.pos.x, e.pos.y, 0, 0, body ? body.radius : this.loose, 0, 0, false);
+          fx.form = e.form;
+          fx.angle = blowAngle(state, e.pos.x, e.pos.y);
+        }
         break;
       }
       case 'riderHit': {
@@ -519,7 +535,10 @@ export class SceneModel {
    */
   private number(state: State, enemyId: number, tick: number, x: number, y: number, amount: number, crit: boolean, big: boolean): void {
     const body = enemyById(state, enemyId);
-    const lift = body && FORMS_WITH_HEALTH.includes(body.form) ? healthBarTop(body.form === 'namedElite', body.radius) : 0;
+    // Over a painted body the health mark lies clear of the body as drawn, measured from its feet
+    // (bodies.ts, paintedHealthBarLift), and the figure starts clear of that.
+    const painted = body !== undefined && lookFor('enemy', bodyLook(body.body).id, body.form) !== null;
+    const lift = body && FORMS_WITH_HEALTH.includes(body.form) ? (painted ? paintedHealthBarTop(body.radius) : healthBarTop(body.form === 'namedElite', body.radius)) : 0;
     for (const fx of this.effects) {
       if (fx.kind !== 'number' || fx.owner !== enemyId || tick - fx.born >= fx.life) continue;
       fx.value += amount;
@@ -546,7 +565,7 @@ export class SceneModel {
   ): Effect {
     // At the cap the oldest gives way: the list is in the order the marks were made.
     if (this.effects.length >= EFFECT_CAP) this.effects.shift();
-    const fx: Effect = { kind, id: this.nextEffectId++, look, born, life, x, y, x2, y2, size, value, flags, follow, owner: -1, lift: 0 };
+    const fx: Effect = { kind, id: this.nextEffectId++, look, born, life, x, y, x2, y2, size, value, flags, follow, owner: -1, lift: 0, form: '', angle: 0 };
     this.effects.push(fx);
     return fx;
   }
@@ -563,7 +582,7 @@ export class SceneModel {
     this.used++;
     it.kind = kind; it.id = id; it.x = x; it.y = y; it.size = size;
     it.x2 = 0; it.y2 = 0; it.size2 = 0; it.angle = 0; it.arc = 0; it.facing = 1; it.look = ''; it.form = ''; it.t = 0; it.value = 0; it.flags = 0;
-    it.speed = undefined; it.since = undefined; it.hitAt = undefined; it.deadAt = undefined; it.clearedAt = undefined;
+    it.speed = undefined; it.since = undefined; it.hitAt = undefined; it.deadAt = undefined; it.clearedAt = undefined; it.brokenAt = undefined;
     this.out.push(it);
     return it;
   }
@@ -684,6 +703,17 @@ export class SceneModel {
       }
     }
 
+    // The props that broke (R17): each where it stood, for a painter alone, under the ones that stand. The
+    // stand-in has no break of its own: its prop is gone at the tick it broke, as it was.
+    for (const b of this.brokenProps.broken) {
+      if (now + a >= b.at + BROKEN_SHOW_TICKS || !seen(b.x, b.y, b.radius)) continue;
+      const look = propLook(b.kind);
+      if (!lookFor('prop', look, '')) continue;
+      const it = this.item('prop', b.id, b.x, b.y, b.radius);
+      it.look = look;
+      it.brokenAt = b.at;
+      it.t = clamp01((now + a - b.at) / BROKEN_SHOW_TICKS);
+    }
     for (const p of state.field.props) {
       if (!seen(p.pos.x, p.pos.y, p.radius)) continue;
       this.item('prop', p.id, p.pos.x, p.pos.y, p.radius).look = propLook(p.kind);
@@ -808,7 +838,9 @@ export class SceneModel {
       r.hitAt = this.riderHitAt;
       r.angle = this.riderHitAngle;
     }
-    if (this.riderTurnedAt >= 0) r.since = this.riderTurnedAt;
+    // Under Reduce motion he carries no `since` (R18): a painter's flip is then at once, a crisp mirror
+    // (game-plan/BALANCE-feel.md l.178), with no word of the setting in the painter.
+    if (this.riderTurnedAt >= 0 && !this.reduceMotion) r.since = this.riderTurnedAt;
     if (this.riderFlashUntil > now) r.flags |= FLAG.flash;
     if (rider.hp <= 0) r.flags |= FLAG.down;
 
@@ -920,7 +952,25 @@ export class SceneModel {
     it.value = fx.value;
     it.flags = fx.flags;
     it.size2 = fx.lift;
+    it.form = fx.form;
+    it.angle = fx.angle;
   }
+}
+
+/**
+ * The direction of a blow that landed at (x, y), in radians: the way from the rider to that place; where the
+ * two are one place, the way he faces.
+ * PICK (src/sim/contract/events.ts, enemyHit and enemyKilled: each names the place the blow landed and the
+ * weapon, and neither the place it came from nor its way; kit/REQUESTS.md R15): every blow is the rider's
+ * and is taken as dealt from where he stands, the way the scene's own trace of a hit runs. A shot that
+ * flew another way, a blade that swept, a burn and a field's clearing are read the same until the events
+ * carry the blow's own way: a need of the rules' contract.
+ */
+function blowAngle(state: State, x: number, y: number): number {
+  const r = state.rider.pos;
+  const dx = x - r.x;
+  const dy = y - r.y;
+  return dx !== 0 || dy !== 0 ? Math.atan2(dy, dx) : state.rider.facing > 0 ? 0 : Math.PI;
 }
 
 const NO_SOLIDS: readonly Solid[] = [];

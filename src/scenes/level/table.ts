@@ -10,6 +10,7 @@ import { mix32 } from '../../core/rng';
 import type { WorldPainter, WorldShape, WorldSink } from '../../contracts/world';
 import { lookFor } from '../../world/index';
 import { ALPHA, COLOUR, GROUND_TILE_L, LINE_SHARE, RATIO, healthBarLift } from './standin-style';
+import { paintedHealthBarLift } from './bodies';
 
 /** The unit shapes drawn once by code (shapes.ts) and laid many times. */
 export const STATIC_SHAPES = [
@@ -33,6 +34,8 @@ export interface PartSink {
    * logical view and the pixels of a point). Absent or 0: no floor is held (a list drawn for no screen).
    */
   readonly pointL?: number;
+  /** The length of one device pixel in L, at this picture (the view sets it). Absent or 0: no screen. */
+  readonly pixelL?: number;
   /**
    * The two sizes of a number in the field, in points of the screen, a big hit's and the others', as the app
    * hands them for the window's family (view.ts, resize). Absent: the scene's own two ratios stand.
@@ -49,6 +52,8 @@ export interface PictureSink extends PartSink {
   picture: WorldSink['picture'];
   readonly now?: number;
   readonly quality?: string;
+  readonly blood?: boolean;
+  readonly brightnessPct?: number;
 }
 
 /** The seam holds: the scene's sink is the contract's, and its shapes are the contract's, one for one. */
@@ -267,8 +272,12 @@ function enemySlow(it: DrawItem, s: PartSink, a: number): void {
   if (it.flags & FLAG.slowed) s.add('edgeThin', it.x, it.y, r * 1.15, r * 1.15, 0, COLOUR.slow, a);
 }
 
-/** The marks laid on a body: a gold carrier's dot, the stun mark, and the going's cue or the health mark. */
-function enemyMarks(it: DrawItem, s: PartSink, a: number): void {
+/**
+ * The marks laid on a body: a gold carrier's dot, the stun mark, and the going's cue or the health mark.
+ * `painted`: the body under them is a painter's, so the health mark lies clear of the body as drawn
+ * (bodies.ts, paintedHealthBarLift) and not where the stand-in's own top is.
+ */
+function enemyMarks(it: DrawItem, s: PartSink, a: number, painted = false): void {
   const r = it.size;
   if (it.flags & FLAG.carriesGold) s.add('disc', it.x, it.y + r * 0.2, r * 0.32, r * 0.32, 0, COLOUR.goldCarrier, a);
   if (it.flags & FLAG.stunned) s.add('dash', it.x, it.y - r * 1.5, r * 0.6, r * 0.6, 0, COLOUR.stun, a);
@@ -285,8 +294,8 @@ function enemyMarks(it: DrawItem, s: PartSink, a: number): void {
     // The health mark: a dark bar over the body and the share left, from its left end.
     const wide = r * RATIO.hpWide;
     const tall = r * RATIO.hpTall;
-    const y = it.y - healthBarLift(it.form === 'namedElite', r);
-    s.add('box', it.x, y, wide * 1.06, tall * 1.5, 0, COLOUR.hpBack, a);
+    const y = it.y - (painted ? paintedHealthBarLift(r) : healthBarLift(it.form === 'namedElite', r));
+    s.add('box', it.x, y, wide * RATIO.hpBackWide, tall * RATIO.hpBackTall, 0, COLOUR.hpBack, a);
     if (it.value > 0) s.add('box', it.x - (wide * (1 - it.value)) / 2, y, wide * it.value, tall, 0, COLOUR.hpFill, a);
   }
 }
@@ -301,7 +310,7 @@ function enemyOver(it: DrawItem, s: PartSink): void {
   if (it.deadAt !== undefined) return;
   const a = it.flags & FLAG.untargetable ? ALPHA.untargetable : 1;
   enemySlow(it, s, a);
-  enemyMarks(it, s, a);
+  enemyMarks(it, s, a, true);
 }
 
 function rider(it: DrawItem, s: PartSink): void {
@@ -843,7 +852,7 @@ function pairs(looks: readonly string[], forms: readonly string[]): [string, str
 
 /**
  * Every look and form a kind's row can be asked to draw, as the model writes them. A kind whose looks are not
- * a list of the data (a trace's slot, a burst's form, a number) is covered only by a painter of every look and
+ * a list of the data (a trace's slot, a burst's body, a number) is covered only by a painter of every look and
  * every form.
  */
 export function casesOf(kind: ItemKind): [string, string][] {
