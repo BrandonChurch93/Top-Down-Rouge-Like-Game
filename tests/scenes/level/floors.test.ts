@@ -116,6 +116,42 @@ describe('the floors of the screen at the camera\'s largest zoom', () => {
     }
   });
 
+  it('draws a number in the field at the size the app hands for the window, in points of the screen, and at its own ratio where none is handed', () => {
+    // Two sizes for the check, made of the plan's floors so that neither is typed: both stand over the floor,
+    // and the big one over the plain one.
+    const sizes = { plain: numberFloorPt() + lineFloorPt(), big: numberFloorPt() + numberFloorPt() };
+    expect(sizes.big).toBeGreaterThan(sizes.plain);
+    for (const n of NAMES) {
+      const w = WINDOWS[n]!;
+      for (const zoom of [1, largestZoom(w)]) {
+        const point = pointL(w, zoom);
+        for (const flags of [0, FLAG.big]) {
+          const it = item('number', { value: 18, size: pickupSize(), flags });
+          const rec = recorder();
+          rowOf('number').parts(it, { add: rec.sink.add, pointL: point, numbersPt: sizes });
+          expect(rec.parts.length).toBeGreaterThan(0);
+          // The same height on the screen at every zoom of the camera: the size in points, times a point.
+          for (const p of rec.parts) expect(p.sy, `a digit's height in ${n}`).toBeCloseTo((flags === FLAG.big ? sizes.big : sizes.plain) * point, 12);
+          // None handed: the scene's own ratio of the pickup's reach, or the floor where that is less.
+          const ratio = partsOf(it, 0)[0]!.sy;
+          expect(ratio / pickupSize() / (flags === FLAG.big ? RATIO.digitBig : RATIO.digit)).toBeCloseTo(partsOf(item('number', { value: 18, size: pickupSize(), flags: FLAG.big - flags }), 0)[0]!.sy / pickupSize() / (flags === FLAG.big ? RATIO.digit : RATIO.digitBig), 12);
+          for (const p of partsOf(it, point)) expect(p.sy).toBeCloseTo(Math.max(ratio, numberFloorPt() * point), 12);
+          // A list drawn for no screen has no point to measure by: the ratio stands, whatever is handed.
+          const none = recorder();
+          rowOf('number').parts(it, { add: none.sink.add, numbersPt: sizes });
+          for (const p of none.parts) expect(p.sy).toBeCloseTo(ratio, 12);
+        }
+      }
+    }
+    // A size under the floor is held at the floor.
+    const w = WINDOWS[NAMES[0]!]!;
+    const point = pointL(w, largestZoom(w));
+    const small = recorder();
+    rowOf('number').parts(item('number', { value: 18, size: pickupSize() }), { add: small.sink.add, pointL: point, numbersPt: { plain: lineFloorPt(), big: lineFloorPt() } });
+    expect(lineFloorPt()).toBeLessThan(numberFloorPt());
+    for (const p of small.parts) expect(p.sy).toBeCloseTo(numberFloorPt() * point, 12);
+  });
+
   it('draws a boss\'s ring in its warning as the band alone at the plan\'s share of its strength, locked as the band whole with the wall rising, and dead as the band fading', () => {
     const r = settingNumber('boss_arena_radius_L');
     const band = proseNumber('boss_arena_band_L');
@@ -176,6 +212,14 @@ describe('the floors of the screen at the camera\'s largest zoom', () => {
     view.draw(dev.state, 1);
     expect(view.pointL() * Math.max(w.widthPx / dev.state.view.w, w.heightPx / dev.state.view.h)).toBeCloseTo(1, 12);
     expect(() => view.resize(w.widthPx, w.heightPx, 0)).toThrow(/point/);
+    // The two sizes of a number in the field: kept as handed, dropped where a later call hands none, refused at 0.
+    const sizes = { plain: numberFloorPt() + lineFloorPt(), big: numberFloorPt() + numberFloorPt() };
+    expect(view.fieldNumbersPt()).toBeNull();
+    view.resize(w.widthPx, w.heightPx, w.deviceScale, sizes);
+    expect(view.fieldNumbersPt()).toEqual(sizes);
+    view.resize(w.widthPx, w.heightPx, w.deviceScale);
+    expect(view.fieldNumbersPt()).toBeNull();
+    expect(() => view.resize(w.widthPx, w.heightPx, w.deviceScale, { plain: sizes.plain, big: 0 })).toThrow(/size above 0 points/);
     view.destroy();
   });
 });
