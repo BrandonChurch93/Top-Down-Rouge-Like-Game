@@ -2,6 +2,164 @@
 
 Newest on top. Every claim is MEASURED (run: command and number), STATED (read, not run) or UNKNOWN.
 
+One whole run stands for the three sections below (LA5, the Hart's gap, LA4): on 6b4b1d17, 4:11 to 4:18 AM MT.
+
+## SIGNS A (J3), LA5, Frostpeak Pass: three signatures. Dec 3, 2026, 4:20 AM MT
+Branch agent/signs-a, code rev 6b4b1d17: holds main 1f6cef35 (T23) and agent/boss-2 3d4c6ced.
+
+Files (mine, and nothing else of src/sim/boss/):
+- src/sim/boss/skylord-la5.ts, tests/sim/boss/skylord-la5.test.ts: Interruptible Frost Breath, the Crag Wyvern Matriarch (LA5 l.105 to l.110).
+- src/sim/boss/warlord-la5.ts, tests/sim/boss/warlord-la5.test.ts: Platform Crew, the Frost-Skull War Mammoth (LA5 l.131 to l.137).
+- src/sim/boss/runner-la5.ts, tests/sim/boss/runner-la5.test.ts: Cut Loose, the Draugr Sled-Robber (LA5 l.158 to l.163).
+
+MEASURED on 6b4b1d17:
+- npm test exit 0: 264 files, 263 passed, 1 skipped; 3,927 tests passed, 0 failed, 99 skipped, 34 todo.
+- npm run build exit 0; npm run mathcheck exit 0.
+- The three LA5 test files alone (npx vitest run tests/sim/boss/*-la5.test.ts): 3 files, 52 passed, 9 todo.
+- Mutation check (point 9, python3 /tmp/mut/run.py): skylord-la5 7 of 7 caught; runner-la5 10 of 10 caught;
+  warlord-la5 8 by the script, 6 caught, 2 lived: the script swapped mammoth.crew_window_s and
+  mammoth.platform_stagger_s for each other, and both read 1.5, so the swap changes nothing. Each of the two
+  doubled by hand instead: caught. Four more by hand on warlord-la5.ts (the silenced crew throws anyway; a
+  rattle silences nobody; a line is not turned out of the blind spot; a bolt is not spent by its hit): 4 of
+  4 caught.
+
+What each gives its role (STATED from the files' heads; proved by the tests):
+- Interruptible Frost Breath: a beat in place of S3 (`instead` at the joint before the call): one Hit cone
+  from the front edge of her body (ENEMIES-bosses.md l.152) toward the rider, told matriarch.s3_tell_s, live
+  the handed breath, the kit's S3 recovery, the kit's Fliers called at its end; `hit` in the inhale or the
+  breath with the rider outside the cone's own width about its locked way: the breath is cut, no helper is
+  called, she stands open matriarch.breath_interrupt_open_s. Through the role: MEASURED, undisturbed and cut,
+  base and stronger form.
+- Platform Crew: a beat of its own at the first joint after each W1 and each W2 (not `instead`: the rest
+  after it stands whole): two Hit lines, one from each rail, locked toward the rider and turned out of the
+  blind spot, told the handed time, thrown for one tick (each spent by its first hit), then what
+  mammoth.crew_window_s leaves as the recovery; `hit` in that recovery with the rider at flank or rump: open
+  mammoth.platform_stagger_s, at most once a loop, and the crew misses its next beat. Through the role:
+  MEASURED: the loop with the crew is the loop without it, part for part and tick for tick, plus the beats;
+  base and stronger form.
+- Cut Loose: at sled.cut_loose_share of its health (asked at each hit and at each joint), once a fight, not
+  when it already rides for the gate: a neutral ring on its body's rim for the handed time, then the
+  Runner's own helpers under its cap (none if the role's own call already came), open sled.cut_loose_open_s,
+  and Walk (the kit's Run by speed_walk over speed_run) to the fight's end. Through the role: MEASURED: no
+  hazard, not open in the ring's time, the stall's ticks, the helpers, the stride never over Walk's
+  afterward; base and stronger form.
+
+PICKS (each a PICK comment with the card's line in its file):
+- skylord-la5.ts: "forward" is toward the rider at the beat's first tick, locked (l.106); the cone's
+  recovery is the kit's S3 recovery (l.107); the Fliers and their cap are the kit's own (l.107); a blow
+  comes from where the rider is; "her exposed flanks or back" is all of her the cone's width does not cover
+  (l.107).
+- warlord-la5.ts: a Javelineer at each side, on the body's rim a quarter turn off its facing (l.132); each
+  line runs toward the rider at the beat's first tick and a way in the blind spot is turned to the arc's
+  nearer edge (l.132); the throw is the role's least strike, one tick, and the card's 0.60 s stands whole
+  after it, so the beat is one tick longer than mammoth.crew_window_s (l.133); a blow comes from where the
+  rider is; "flank or rump" is everywhere but the quarter before its tusks (no further ahead than aside,
+  l.133).
+- runner-la5.ts: the ring is on the rim of its body where it stands (l.159); health lost with no blow shows
+  the ring at the next joint (l.159); the helpers are the kit's helper and cap (l.160); Walk is the kit's Run
+  by speed_walk over speed_run (l.160); no cut once it rides for the gate (l.159).
+
+NOT DONE (each behind an it.todo, each named under WAITS in its file's head):
+- Nine numbers the LA5 cards write with no name (mailed to the data agent, 4:10 AM MT): the cone's 90 deg and
+  3.0 L and the breath's 0.4 s (the Matriarch); the Bolt line's 0.90 s, 5.0 L, 0.25 L and the arc's 240 deg
+  (the Mammoth); the release ring's 0.9 s and the Stalkers' 0.60 s grace (the Sled-Robber). The first eight
+  are handed in by the tests, so all three LA5 signatures are off in the game until they are named.
+- Asked of J2 (4:10 AM MT, five asks): a beat that lands the Skylord; what follows a cone with no way out;
+  a beat's helper call counted as the Runner's own 15 s call; a beat's helpers at named places with a grace;
+  the two Javelineers counted in the Warlord's cap.
+
+## SIGNS A, the Hart's gap: the first case, by the manager's readings. Dec 3, 2026, 4:20 AM MT
+The manager's mail BUILD-22, Dec 3, 2026, 3:39 AM MT, ruling 6 (the lead's mail of 3:45 AM MT). Built as HIS
+RULING in src/sim/boss/runner-la2.ts (commit 297ac547), tests in tests/sim/boss/runner-la2.test.ts.
+
+His readings, as built:
+- The inside end is the end of the row nearer the ring's centre.
+- The Hart's side is the side of the row's line on which the ring's centre lies.
+- A link is legal for a rider on the outer side when a clear disk way_out_clear_L across fits round that
+  end within his reach.
+
+The two lines owed:
+- How the Hart's side is tested today: by the sign of the cross product of the row's line (its first disc
+  to the Hart's middle) with the step to the ring's centre, against the same for the rider (`sideOf`). On
+  the line itself there is no side, and no link.
+- Where l.167's arrow is drawn: nowhere by me. The signature keeps the inside end disc's middle
+  (fight.own['runner.la2'].end) and the clear disk's middle (`.gap`, null when none fits) for the scene; no
+  sound is sent.
+
+The check owed (a ring that lies across the ring's wall is laid up to the wall and is solid, not dropped
+whole): MEASURED by reading and by test on runner.ts l.446 (`if (dist(at, ring) <= ring.r)`): a ring whose
+middle is inside the wall is laid whole and is solid; a ring whose middle is beyond the wall is dropped
+whole. The second half is against the ruling and is the role's, not mine (J2 owns runner.ts): asked of J2
+(3:56 AM MT); my test of it is an it.todo until the role lays such a ring.
+
+PICKS of the first case (each a PICK comment in runner-la2.ts):
+- The clear disk lies on the row's line, past the inside end, rim to rim with the end disc.
+- "Clear of any other solid": the ring's wall and the state's solids; the Hart's own body is not counted.
+- "Clear of any danger mark": the disk's middle keeps way_out_solid_L less half the disk from every mark
+  that is not spent (a mark that is no circle by its bounding circle).
+- "Within his 2.4 L": from his middle to the disk's middle, by a straight line clear of solids.
+- A wall whose line runs through the ring's middle has no Hart's side: no link.
+
+MEASURED: tests/sim/boss/runner-la2.test.ts alone: 35 passed, 2 todo, on 6b4b1d17. Mutation (python3 /tmp/mut/run2.py runner-la2,
+which also switches off the `return { end: at, gap: null }` rules): 21 of 21 caught, on 6b4b1d17.
+
+## SIGNS A (J3), LA4, the Scorched Wastes: three signatures. Dec 3, 2026, 4:20 AM MT
+Branch agent/signs-a, code rev 6b4b1d17 (the LA4 files as committed at 3d60725, 463a383, b78e1fb): holds main 1f6cef35 (T23) and agent/boss-2 3d4c6ced.
+
+Files (mine, and nothing else of src/sim/boss/):
+- src/sim/boss/skylord-la4.ts, tests/sim/boss/skylord-la4.test.ts: Buck the Downdraft, the Great Roc (LA4 l.127 to l.133).
+- src/sim/boss/warlord-la4.ts, tests/sim/boss/warlord-la4.test.ts: Outrider Fork, the Sand-Khan (LA4 l.156 to l.162).
+- src/sim/boss/runner-la4.ts, tests/sim/boss/runner-la4.test.ts: Sand-Plunge Collapse, the Gold-Thief (LA4 l.185 to l.192).
+
+MEASURED on 6b4b1d17:
+- npm test exit 0: 264 files, 263 passed, 1 skipped; 3,927 tests passed, 0 failed, 99 skipped, 34 todo.
+- npm run build exit 0; npm run mathcheck exit 0.
+- The three LA4 test files alone: 3 files, 37 passed, 5 todo.
+- Mutation check (point 9, python3 /tmp/mut/run.py, run again on 6b4b1d17): skylord-la4 12 of 12 caught; runner-la4 10 of 10 caught;
+  warlord-la4 3 of 3 caught. The script swaps number names and switches off "return null" and "continue"
+  rules only; warlord-la4.ts keeps its rules in `tick` as plain returns, which the script does not reach:
+  each of them (the window's last tick, W2's strike, a guard that is no Outrider, one opening a fork) is held
+  by a named test instead. STATED.
+
+What each gives its role (STATED from the files' heads; proved by the tests):
+- Buck the Downdraft: a beat at the joint after S3: one neutral cone (greatroc.gust_len_L, the handed width)
+  from the chest toward the rider, no tell, no strike, recovery greatroc.gust_s; `beatTick`: the rider who
+  was outside S3's ring and comes up the cone to within greatroc.gust_close_L of the chest stalls it, open
+  greatroc.stall_open_s. Through the role: MEASURED, undisturbed and bucked, base and stronger form.
+- Outrider Fork: `tick` names the call's first two guards its Outriders and keeps their window
+  (sandkhan.fork_window_s from arrival, shut when W2's strike begins); one felled in it: `staggers` gives
+  the opening of sandkhan.fork_open_s, once a fork. Through the role: MEASURED, base and stronger form.
+- Sand-Plunge Collapse: a beat in place of the rest right before R3: the neutral swirl
+  (goldthief.burrow_ring_L) for goldthief.plunge_tell_s; `beatTick`: the rider's middle in the swirl in the
+  dig ends it: open goldthief.collapse_open_s, goldthief.collapse.coins spilt (in the role's cap), R3 passed.
+  Through the role: MEASURED, base and stronger form.
+
+PICKS (each a PICK comment with the card's line in its file):
+- skylord-la4.ts: the joint after S3, before the rest (l.128); the wingbeats are the beat's recovery, and the
+  role's first-loop tell is still added (l.128); the cone points from the Roc to the rider at the beat's
+  first tick, its point on the body's edge (l.128); less than the clear approach to the ring wall: no
+  downdraft at all (l.131); "from outside the 3 L ring" is on any tick of the downdraft, by the kit's S3
+  ring (l.129); "straight up" is his middle inside the cone when he comes within reach (l.129).
+- warlord-la4.ts: the Outriders are the first guard of each arm, the call's first two (l.157); arrival is
+  the tick the bag first holds them (l.158); "before W2 fires" is before the first tick of the Roar's
+  strike (l.158).
+- runner-la4.ts: the dig is the beat's tell (l.186); in the stronger form it takes the rest after R4, right
+  before R3, so that a collapse passes R3 in both forms (l.186, l.191); his middle within the swirl's reach,
+  from the dig's first tick (l.187, l.188); after the collapse's opening the loop's own opening follows
+  (l.187 against l.192, said to the lead).
+
+NOT DONE (each behind an it.todo, each named under WAITS in its file's head):
+- Eight numbers the LA4 cards write with no name (mailed to the data agent, 3:42 AM MT): the cone's 60
+  degrees and the 2.0 L clear approach (the Roc: handed in, so Buck the Downdraft is off in the game until
+  they are named); the fork's 4.0 L, 2.0 L and 1.0 s (the Khan); the wake's 5.0 L, the Landing ring's 1.4 L
+  and its 1.0 s fill (the Gold-Thief).
+- The Gold-Thief's dive and breach (l.187): needs those three numbers and a beat that takes the body under
+  (asked of J2, 3:42 AM MT). Until then a dig the rider does not reach ends with no dive and R3 follows.
+- The Khan's V-fork marks and trails (l.157) and what the snapped tether does to the guards (l.158): the
+  role's (asked of J2 in the same mail).
+- The Roc: no pillar is measured for the clear approach (CONTRACT 3); S2's rolling drum (l.128,
+  greatroc.roll_*) is the land's own S2, the role's kit, not built by me.
+
 ## SIGNS A (J3), LA3, the Blighted Mire: three signatures. Dec 3, 2026, 3:31 AM MT
 Branch agent/signs-a, rev 1122d96: holds agent/boss-2 09be63f and main fa0ae7a1 (T22).
 
