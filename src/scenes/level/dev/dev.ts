@@ -26,6 +26,7 @@ const scene = createLevelScene();
 top.addChild(scene.root);
 scene.resize(width, height);
 let shown: State | null = null;
+let pointPx = 1;
 let run: Sim | null = null;
 
 function capRow(name: string): CapRowName {
@@ -209,7 +210,17 @@ const sceneDev = {
   floors,
   /** The pixels of one point of the screen, told to the scene as the app tells it: by resize. */
   pointScale(pxPerPt: number): void {
+    pointPx = pxPerPt;
     scene.resize(width, height, pxPerPt);
+  },
+  /** Reduce motion on or off: the scene's own option (model.ts, setReduceMotion). */
+  reduceMotion(on: boolean): void {
+    (scene as LevelView).setReduceMotion(on);
+  },
+  /** The pixels of one L in the last picture, as the scene drew it (not as the rules' view has it). */
+  drawnPxPerL(): number {
+    const point = (scene as LevelView).pointL();
+    return point > 0 ? pointPx / point : 0;
   },
   load,
   startRun,
