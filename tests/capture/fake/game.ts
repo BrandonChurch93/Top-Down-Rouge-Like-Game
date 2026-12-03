@@ -29,8 +29,6 @@ export interface FakeOptions {
 /** What the fake adds to Game: a press by a control's id, for the tests. */
 export interface FakeGame extends Game {
   press(controlId: string): void;
-  /** The control in focus, read and not moved: null until a key or a button was used. */
-  focus(): string | null;
   /** What was called, for the tests: draws, window changes. */
   readonly seen: { draws: { interface: boolean; alpha: number }[]; windows: GameWindowAsk[]; destroyed: boolean };
 }

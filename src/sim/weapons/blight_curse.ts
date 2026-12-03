@@ -43,7 +43,9 @@ function strike(f: Fire, t: Thread, e: Enemy, marks: Mark[]): void {
   t.x = e.pos.x;
   t.y = e.pos.y;
   const before = bossSteps(e);
-  const result = hit(f, e, row(f, 'damage'), { local: t.share });
+  // For a guard: a curse, a direct hit with no place on the ground, on its first strike and on its jumps: it
+  // passes (the lead's pick of Dec 2, 2026, 10:47 PM MT).
+  const result = hit(f, e, row(f, 'damage'), { local: t.share, from: null });
   t.amount = result.amount;
   addRot(f, e, row(f, 'rot_s'));
   if (!rowHas(f, 'pestilence_share')) return;

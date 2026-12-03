@@ -3,7 +3,7 @@
 import { describe, expect, it } from 'vitest';
 import { levels } from '../../../src/data/index';
 import { bind, bossName, fightOf, fightsOf, kindKey, screens } from '../../../src/ui/binders/boss_warning';
-import { clockText, count, each, named } from '../../../src/ui/bind';
+import { clockText, count, each, healthVars, named } from '../../../src/ui/bind';
 import { BINDERS, bound } from '../../../src/ui/bound';
 import { freshRunUi, runScreen } from '../../../src/ui/flow';
 import { clearLines } from '../../../src/ui/compose';
@@ -60,7 +60,7 @@ describe('the binder of the boss warning', () => {
       const file = layout('boss_warning', 'warning_giant', family);
       const elements = structuredClone(file.elements);
       bind(elements, { screen: 'boss_warning', state, ui: freshRunUi(), file });
-      expect(shown(elements, 'health')).toBe(words('run.hud.health', { hp: count(Math.ceil(state.rider.hp)), max_hp: count(state.rider.maxHp) }));
+      expect(shown(elements, 'health')).toBe(words('run.hud.health', healthVars(state.rider)));
       expect(shown(elements, 'level')).toBe(words('run.hud.level', { run_level: state.xp.level }));
       expect(shown(elements, 'gold')).toBe(count(state.gold.collected));
       expect(shown(elements, 'kills')).toBe(count(state.stats.kills));
