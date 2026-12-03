@@ -285,6 +285,35 @@ describe('Keep the Head, Happens (LA8 l.142)', () => {
     expect(own(f).blocks.map((b) => ({ id: b.id, x: b.x, y: b.y }))).toEqual([{ id: head.id, x: head.x, y: head.y }]);
   });
 
+  // The role's own stand brings a place beyond the wall inside it too (beat.ts, standAt: the seam's law for
+  // every signature), so the test above is green on either cure. This one asks the signature itself, with
+  // no role between: it is red when this file gives the head's own place there, whatever the seam does.
+  it('the place the signature gives the role for that reach is one the Seraph\'s body can stand on: asked at its own seam, it is the nearest such place to the head', () => {
+    const f = seraph();
+    const ring = f.fight.ring!;
+    const m = mid(f);
+    const w = onWall(f, 1 / 2);
+    const share = (ring.r - n(f, 'rider_body_radius_L')) / ring.r;
+    const head = dropped(f, { x: m.x + (w.x - m.x) * share, y: m.y + (w.y - m.y) * share });
+    const most = ring.r - f.body.radius;
+    expect(far(head, m)).toBeGreaterThan(most);
+    rideTo(f, beside(f, head, n(f, 'seraph.guard_range_L') / 2));
+    const given = keepTheHead().seams.before!(f.state, f.ctx, f.fight, f.body, 'swoop');
+    if (!given || !('at' in given) || !given.at) throw new Error('the signature gave no stand with a place');
+    expect(given.openS).toBe(n(f, 'seraph.reach_open_s'));
+    // Its own radius inside the wall, on the line from the ring's middle to the head: no nearer place holds it.
+    expect(far(given.at, m)).toBeCloseTo(most, 9);
+    expect(far(given.at, head)).toBeCloseTo(far(head, m) - most, 9);
+    // A head the body can stand on is reached at its own place, as before.
+    const g = seraph();
+    const inner = dropped(g);
+    expect(far(inner, mid(g))).toBeLessThanOrEqual(g.fight.ring!.r - g.body.radius);
+    rideTo(g, beside(g, inner, n(g, 'seraph.guard_range_L') / 2));
+    const plainly = keepTheHead().seams.before!(g.state, g.ctx, g.fight, g.body, 'swoop');
+    if (!plainly || !('at' in plainly) || !plainly.at) throw new Error('the signature gave no stand with a place');
+    expect(plainly.at).toEqual({ x: inner.x, y: inner.y });
+  });
+
   it('after the reach it fights on: the Swoop is told with its full tell, on its diameter, and the head lies on', () => {
     const p = plain();
     rideTo(p, offLanes(p));
