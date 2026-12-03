@@ -2,7 +2,7 @@
 
 Branch `agent/rider-field`. Labels: MEASURED (run here: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
-## Dec 3, 2026, 12:56 PM MT: B KEG ON THE STANDARD cd2b6a2a (the repo test owed on T32's main); the merge of main 470a8a74; a red of tsc where 3B meets T32's main
+## Dec 3, 2026, 12:53 PM MT: B KEG ON THE STANDARD cd2b6a2a (the repo test owed on T32's main); the merge of main 470a8a74; a red of tsc where 3B meets T32's main
 
 The lead's mail of 12:48 PM MT (T32 LANDED, origin/main 470a8a74; T33 started on it with 0195e23f).
 
@@ -10,11 +10,11 @@ The lead's mail of 12:48 PM MT (T32 LANDED, origin/main 470a8a74; T33 started on
 - cd2b6a2a: `tests/sim/field/keg-standard.test.ts`, new, a test alone (no source changes). The real loop with every real module of the registry, on the Warchief's own level in both forms (fightOf: today LA1.6 plain, LA1.9 stronger), the bed's two seeds: four tests. The measure's hand, and nothing else: the wave's clock is put one tick before his fight and the fights before it are marked done (as J2's tests/sim/boss/warlord-ride.ts does); the knight rides at the standard (J2's AtTheStandard over the bed's EveryTickRider); at the first tick the standard is a target and stands, one keg is laid under the knight. Asked of each ride: the keg is taken on the step after it is laid; one keg hit on the standard's body, of min(max health x share, cap) by the boss's pair of keg_large_hit_by_class; the bar held more than the hit (so no topple is asked for by chance); no enemyKilled of that body through the step of the hit and the one after; the body is not gone; the role's standard is the same id and is not toppled; what the body and the role's bar lost is the hits sent on it, in their order, and nothing more. No number typed: the pair is found by the word 'boss' in the order of the pairs.
 - It reads, and writes nothing of, J2's tests/sim/boss/warlord-ride.ts and role-helpers.ts and src/sim/boss/warlord.ts.
 
-MEASURED, on a never-pushed merge of this branch with DV24 f1ed3a93 and the scene's rev 6 08e5cea9 (local tmp/scratch-t33, cdd19e4d), 12:50 to 12:55 PM MT:
+MEASURED, on a never-pushed merge of this branch with DV24 f1ed3a93 and the scene's rev 6 08e5cea9 (local tmp/scratch-t33, cdd19e4d), between 12:49 and 12:53 PM MT (the clock read at 12:48:51, 12:52:25 and 12:53:33):
 - `npx vitest run tests/sim/field/keg-standard.test.ts`: 1 file, 4 passed. The amounts seen in the scratch form of the same ride (console, before the test was cut down): plain LA1.6: the standard 352.044 of 352.044, the hit 17.6022, tick 242; stronger LA1.9: 496.188, the hit 24.8094, tick 242; both seeds the same.
 - Red controls (src/sim/field/index.ts changed and put back, never committed): a part is no boss to the keg (the PICK undone): 4 of 4 red; a part takes the elite's pair: 4 of 4 red.
 - The focused set (rider, field, contract/hazard-effect, engine-math, no-clock, data/addenda-settings): 43 files, 793 passed, 0 failed.
-- `npx tsc --noEmit`: 2 errors, both tests/sim/boss/warlord-ride.ts (l.182, l.187), J2's file, not mine: `onChief` is a `Set<DataId>` and CONTRACT 3B's enemyHit carries `weapon: DataId | null`. It is red on any tree that holds 3B 3619d19e and T32's main (the file came to main with T32); none of T33's 17 other revs I could read touches the file, and no branch of origin holds a cure (read 12:53 PM MT). With `new Set<DataId | null>()` at l.177 in a local, never committed copy: tsc 0 errors. `npm run build` not run on this tree (it stops at that tsc).
+- `npx tsc --noEmit`: 2 errors, both tests/sim/boss/warlord-ride.ts (l.182, l.187), J2's file, not mine: `onChief` is a `Set<DataId>` and CONTRACT 3B's enemyHit carries `weapon: DataId | null`. It is red on any tree that holds 3B 3619d19e and T32's main (the file came to main with T32); none of T33's 17 other revs I could read touches the file, and no branch of origin holds a cure (read between 12:49 and 12:53 PM MT). With `new Set<DataId | null>()` at l.177 in a local, never committed copy: tsc 0 errors. `npm run build` not run on this tree (it stops at that tsc).
 - On cd2b6a2a alone: red, as the pair with DV24 must be: tsc 5 errors (2 the name before DV24, 1 the scene's of 3B, 2 J2's above); the keg test 4 of 4 red at "setting rider_rear_hoof_back_L is not a number".
 - NOT RUN: the whole `npm test` on this tree (T33 is the judge of it).
 
