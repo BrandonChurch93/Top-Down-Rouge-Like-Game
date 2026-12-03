@@ -2,6 +2,36 @@
 
 Newest on top. Branch `agent/packs`. Times are Mountain Time, read by `TZ=America/Boise date`.
 
+## Dec 3, 2026, 8:06 AM MT: seam 8, "loaded per land and released", proved on the built page (for t31)
+
+Not mailed yet: it rides in the rev after T30 LANDED (t31). PACKS 0a0dfd2d is in trial t30 as it was mailed.
+The lead's mail of 8:01 AM MT: the trial runs `npm run seams` now (tools/store-seams.tsv: hostcheck,
+lost-context-check, picture-memory-check, touch-wordings). MEASURED on main 7fcf9876's tree, 8:02 AM MT, before
+any edit: `node tests/doorways/picture-memory-check.mjs` exit 0 (13 PASS lines) and
+`node src/app/doorways/touch-wordings.mjs` exit 0 (7 of 799 strings, 0 open).
+What changed on main since my last run of the picture check (6:14 AM MT: 10 textures, peak 2.0 MB, stand-ins):
+the painted pictures ship and the page loads them. MEASURED 8:02 AM MT: 30 to 31 textures made, peak 77.3 to
+79.4 MB over the four windows, widest texture 4096 px; src/app/world.ts (the world's) enters the land at a
+level's start and leaves it when no run stands (src/app/game.ts l.161, l.284).
+So the half of STORES.md l.175 that was NOT DONE can be measured, and tests/doorways/picture-memory-check.mjs
+now holds it, three new lines a window (12 new lines; the 13 old lines and their expects are unchanged):
+- the land's sheets are loaded with the run: the bytes held rise from the Title by the ledger's group of the
+  level's land at least (the group whose code opens the level's id; read from the ledger, no number typed);
+- they are released when the run is left: no run stands, the bytes given back are the group's at least and
+  the textures given back the group's files at least;
+- the next ride loads the land again and holds no second copy: held bytes rise by the group again, are no
+  more than in the first ride, and the peak of the whole stays under the danger line.
+MEASURED, 8:04 and 8:06 AM MT, 2 of 2 runs, exit 0, 25 PASS lines and 0 FAIL, on each of the four windows:
+group LA1 of level LA1.1, 2 files, 65.5 MB; 2 textures given back, 65.5 MB, the group to the byte; held after
+11.7 to 13.9 MB; the next ride holds what the first held (77.3, 79.4, 78.3, 78.4 MB), which is also the peak.
+Limits, said in seams.json row 8 too: one land's sheets ship, so a second land beside the first is UNKNOWN; the
+run is left by `window.game.openScreen('title', 'first_ride')` (MEASURED by a probe: a press on `pause` opens
+no pause screen in the driven page yet, so the pause's own way out is not pressed); UNKNOWN on a phone. Still
+NOT DONE of seam 8: the peak on the measurement's results screen (the tools agent's page).
+seams.json row 8: state and the third proof's words made current. Row 7 is made current after T30 LANDED (it
+says green; on main 7fcf9876 alone the wide byte-for-byte line is red until CORE 1 lands, MEASURED 7:44 AM MT).
+MEASURED after the edits: tests/packs + tests/doorways 12 files, 69 of 69.
+
 ## Dec 3, 2026, 7:47 AM MT: the lead's order of 7:38 AM: lost-context-check line (b) mended; the tests of `unseen` and of the Store's preview places; holds 7fcf9876
 
 Main 7fcf9876 merged at 8cec5818 (7:31 AM MT, no conflict).

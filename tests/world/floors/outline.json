@@ -1,70 +1,167 @@
 {
  "made_by": "tests/world/floors/outline_measure.py",
  "line": 3.0,
- "bodies": "the stand-in bodies of the scene, as it drew them",
+ "found": "all the scene drew on the ground with the pack standing: painted bodies, stand-ins, things and solids",
+ "regular_bodies": "the found things under 0.75 L on both sides: by the plate, the painted Boar Raiders",
  "windows": {
   "phoneUpright": {
-   "bodies_measured": 12,
-   "worst_p10": 2.173,
-   "the_largest_body_p10 (the rider, by its size)": 4.463,
-   "the_largest_body_p10_on_the_standin_ground": 2.404,
-   "worst_p10_of_the_others": 2.173,
-   "others_under_the_line": 3,
-   "median_p10": 4.438,
-   "under_the_line": 3,
-   "worst_at": [
-    312,
-    1140,
-    192,
-    192
+   "found": 11,
+   "regular_bodies": 8,
+   "regular_worst_p10": 3.097,
+   "regular_median_p10": 3.37,
+   "regular_best_p10": 3.69,
+   "regular_under_the_line": 0,
+   "regular_worst_p10_on_the_standin_ground": 4.001,
+   "regular_median_of_the_contour_medians": 5.346,
+   "the_rest (x, y, w, h, p10, p10 on the stand-in ground)": [
+    [
+     327,
+     131,
+     219,
+     130,
+     1.99,
+     2.523
+    ],
+    [
+     303,
+     1131,
+     364,
+     159,
+     1.976,
+     2.299
+    ],
+    [
+     531,
+     2106,
+     115,
+     419,
+     3.102,
+     4.178
+    ]
    ]
   },
   "wide": {
-   "bodies_measured": 11,
-   "worst_p10": 1.929,
-   "the_largest_body_p10 (the rider, by its size)": 2.512,
-   "the_largest_body_p10_on_the_standin_ground": 2.029,
-   "worst_p10_of_the_others": 1.929,
-   "others_under_the_line": 2,
-   "median_p10": 4.672,
-   "under_the_line": 3,
-   "worst_at": [
-    0,
-    527,
-    27,
-    117
+   "found": 11,
+   "regular_bodies": 7,
+   "regular_worst_p10": 2.673,
+   "regular_median_p10": 3.115,
+   "regular_best_p10": 3.319,
+   "regular_under_the_line": 3,
+   "regular_worst_p10_on_the_standin_ground": 3.031,
+   "regular_median_of_the_contour_medians": 4.391,
+   "the_rest (x, y, w, h, p10, p10 on the stand-in ground)": [
+    [
+     901,
+     520,
+     133,
+     124,
+     2.31,
+     2.029
+    ],
+    [
+     0,
+     534,
+     39,
+     91,
+     1.887,
+     2.586
+    ],
+    [
+     1329,
+     644,
+     108,
+     84,
+     1.807,
+     2.181
+    ],
+    [
+     976,
+     977,
+     151,
+     103,
+     2.982,
+     3.973
+    ]
    ]
   },
   "ipad": {
-   "bodies_measured": 8,
-   "worst_p10": 2.1,
-   "the_largest_body_p10 (the rider, by its size)": 2.443,
-   "the_largest_body_p10_on_the_standin_ground": 2.029,
-   "worst_p10_of_the_others": 2.1,
-   "others_under_the_line": 2,
-   "median_p10": 4.39,
-   "under_the_line": 3,
-   "worst_at": [
-    445,
-    725,
-    108,
-    108
+   "found": 8,
+   "regular_bodies": 5,
+   "regular_worst_p10": 2.689,
+   "regular_median_p10": 3.235,
+   "regular_best_p10": 3.727,
+   "regular_under_the_line": 1,
+   "regular_worst_p10_on_the_standin_ground": 3.955,
+   "regular_median_of_the_contour_medians": 5.577,
+   "the_rest (x, y, w, h, p10, p10 on the stand-in ground)": [
+    [
+     421,
+     685,
+     141,
+     128,
+     1.919,
+     2.627
+    ],
+    [
+     946,
+     706,
+     164,
+     153,
+     2.592,
+     2.029
+    ],
+    [
+     1889,
+     852,
+     150,
+     158,
+     2.411,
+     3.043
+    ]
    ]
   },
   "phoneSideways": {
-   "bodies_measured": 12,
-   "worst_p10": 1.97,
-   "the_largest_body_p10 (the rider, by its size)": 1.97,
-   "the_largest_body_p10_on_the_standin_ground": 1.301,
-   "worst_p10_of_the_others": 2.089,
-   "others_under_the_line": 3,
-   "median_p10": 4.303,
-   "under_the_line": 4,
-   "worst_at": [
-    2267,
-    393,
-    250,
-    112
+   "found": 12,
+   "regular_bodies": 8,
+   "regular_worst_p10": 2.831,
+   "regular_median_p10": 3.122,
+   "regular_best_p10": 3.405,
+   "regular_under_the_line": 3,
+   "regular_worst_p10_on_the_standin_ground": 3.898,
+   "regular_median_of_the_contour_medians": 5.066,
+   "the_rest (x, y, w, h, p10, p10 on the stand-in ground)": [
+    [
+     2250,
+     380,
+     283,
+     99,
+     2.51,
+     3.179
+    ],
+    [
+     0,
+     389,
+     82,
+     107,
+     2.136,
+     3.071
+    ],
+    [
+     1081,
+     472,
+     131,
+     102,
+     1.908,
+     2.347
+    ],
+    [
+     1194,
+     559,
+     161,
+     149,
+     2.251,
+     2.029
+    ]
    ]
   }
  },

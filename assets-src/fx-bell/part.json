@@ -1,0 +1,25 @@
+{
+  "part": "fx-bell",
+  "pack": "common",
+  "size": {
+    "px": 72,
+    "setting": "w_bell_strike_radius_L"
+  },
+  "anchor": [
+    512,
+    512
+  ],
+  "alpha": "asis",
+  "frames": [
+    {
+      "name": "bolt",
+      "file": "pieces/bolt.png",
+      "from": "original/t1_bell.png"
+    },
+    {
+      "name": "strike",
+      "file": "pieces/strike.png",
+      "from": "original/t1_bell.png"
+    }
+  ]
+}

@@ -2,6 +2,7 @@
 // PixiJS is asked for only here and only inside `loadPack`, when a page with a document calls it: the
 // tests and the bots import src/world/ and load no picture and no drawing code (kit/05-ARCHITECTURE.md).
 import type { Texture } from 'pixi.js';
+import { overSide } from './pack';
 import type { PackJson } from './pack';
 import packsJson from './packs.json';
 
@@ -28,12 +29,50 @@ export function canLoad(): boolean {
   return typeof document !== 'undefined' && typeof fetch === 'function';
 }
 
+/** The device's largest picture, once asked: a number, null where it could not be asked, undefined before the asking. */
+let side: number | null | undefined;
+
+/**
+ * The largest side of a picture this device draws, in pixels: WebGL's MAX_TEXTURE_SIZE, asked once, of a
+ * WebGL 2 context of its own on a canvas that is never shown, and that context is let go at once. The plan
+ * cuts a sheet to 4096 px a side at most (game-plan/STORES.md l.175) and names WebGL 2 as the base (l.174);
+ * WebGL 2 itself promises 2048 and no more, so the device is asked and not trusted. Null where the page gives
+ * no such context (and under Node): then no pack is refused here, and the game's own stage says what is wrong.
+ */
+export function deviceSide(): number | null {
+  if (side !== undefined) return side;
+  side = null;
+  if (typeof document === 'undefined' || typeof document.createElement !== 'function') return side;
+  try {
+    const gl = document.createElement('canvas').getContext('webgl2');
+    if (gl) {
+      const most: unknown = gl.getParameter(gl.MAX_TEXTURE_SIZE);
+      if (typeof most === 'number' && most > 0) side = most;
+      gl.getExtension('WEBGL_lose_context')?.loseContext();
+    }
+  } catch {
+    side = null;
+  }
+  return side;
+}
+
+/**
+ * A test's and a dev page's: hold the device to a largest side (the proof that a pack over it is refused on a
+ * machine that draws more). `null`: the device is asked again at the next load. No part of the game calls it.
+ */
+export function holdSide(px: number | null): void {
+  side = px === null ? undefined : px;
+}
+
 /**
  * Load `<base><pack>/pack.json` and every sheet it names. A sheet is one texture source, filtered linear,
  * with no mipmaps (PACK.md, The texture: the pack is cut for the sharpest window and the camera never shows a
  * frame under about two thirds of its pixels). A frame is a sub-rect of its sheet with the pack's anchor as
  * its `defaultAnchor`; no trim and no turn is set (the frame as packed is "the whole frame" of the seam).
  * `mipmaps` is for the measure of PACK.md (mipmaps on against off); the game loads without.
+ * A pack with a sheet over the device's largest picture (deviceSide) is refused by name before a sheet is
+ * asked for: a texture over that side is not drawn, or is drawn black, and says nothing; the door keeps the
+ * fault and the scene its stand-ins.
  */
 export async function loadPack(pack: string, base: string = ASSETS, mipmaps = false): Promise<LoadedPack> {
   if (!canLoad()) throw new Error('loadPack needs a page: under Node no picture is loaded.');
@@ -42,6 +81,9 @@ export async function loadPack(pack: string, base: string = ASSETS, mipmaps = fa
   if (!answer.ok) throw new Error(`The pack ${dir}pack.json did not load (${answer.status}). Run: npm run art`);
   // A site that answers its own page for a path it does not hold gives no JSON: the same fault, said the same way.
   const json = (await answer.json().catch(() => { throw new Error(`The pack ${dir}pack.json did not load (no pack lies there). Run: npm run art`); })) as PackJson;
+  const most = deviceSide();
+  const over = most === null ? null : overSide(json, most);
+  if (over) throw new Error(`The pack ${pack} was not loaded: its sheet ${over.file} is ${over.width} by ${over.height} px, and this device draws no picture over ${most} px a side (WebGL MAX_TEXTURE_SIZE).`);
   const { Assets, Rectangle, Texture: Tex } = await import('pixi.js');
   const urls = json.sheets.map((s) => `${dir}${s.file}`);
   // PixiJS keeps the first `data` it was given for a name: the measure's load with mipmaps goes under a name of its own.

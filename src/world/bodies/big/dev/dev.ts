@@ -199,7 +199,7 @@ function moments(): StripMoment[] {
   for (const a of c.attacks) {
     const name = a.names[a.names.length - 1]!;
     mids(a.tell.starts, a.tell.ticks).forEach((t, k) => out.push({ at: { state: 'tell', until: base + a.tell.ticks, card: a.names[0] }, now: base + t, label: `${name}, tell ${k + 1}` }));
-    mids(a.strike.starts, a.strike.ticks).forEach((t, k) => out.push({ at: { state: 'strike', until: base + a.strike.ticks, card: a.names[0] }, now: base + t, label: `${name}, strike ${k + 1}` }));
+    mids(a.strike.starts, a.strike.ticks).forEach((t, k) => out.push({ at: { state: 'strike', until: base + a.strike.ticks, card: a.names[0] }, now: base + t, label: `${name}, strike ${(a.strikeKeys?.[k] ?? k) + 1}` }));
     mids(a.recovery.starts, a.recovery.ticks).forEach((t, k) => out.push({ at: { state: 'recovery', until: base + a.recovery.ticks, card: a.names[0] }, now: base + t, label: `${name}, recovery ${k + 1}` }));
   }
   for (const [state, o] of Object.entries(c.own ?? {})) {
