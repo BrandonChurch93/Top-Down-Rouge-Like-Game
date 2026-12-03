@@ -154,12 +154,13 @@ export function demoScene(aspect: number, capRow: CapRowName = 'computer'): DevS
   (['coin', 'pouch', 'purse'] as const).forEach((line, i) => things.push(() => state.field.coins.push({ id: takeId(state, 'coin'), pos: place(3 + i, 10, -0.42), gold: settingNumber(line), line })));
   (['food', 'horn', 'keg', 'phial'] as const).forEach((kind, i) => things.push(() => state.field.pickups.push({ id: takeId(state, 'pickup'), pos: place(6 + i, 10, -0.42), kind, amount: kind === 'food' ? settingNumber('food_heal') : 0 })));
   for (const thing of things) thing();
-  const chestAt = (i: number) => place(i, 5, -0.33);
+  const chestAt = (i: number) => place(i, 6, -0.33);
   state.field.chests.push({ id: takeId(state, 'chest'), pos: chestAt(0), source: 'elite', baseGold: 0, opened: false, touched: false });
   state.field.chests.push({ id: takeId(state, 'chest'), pos: chestAt(1), source: 'boss', baseGold: 0, opened: false, touched: false });
   state.field.chests.push({ id: takeId(state, 'chest'), pos: chestAt(2), source: 'elite', baseGold: 0, opened: false, touched: true });
-  state.field.props.push({ id: takeId(state, 'prop'), pos: chestAt(3), kind: 'standard', hp: 0, radius: settingNumber('prop_small_radius_L') });
-  state.field.props.push({ id: takeId(state, 'prop'), pos: chestAt(4), kind: 'food', hp: 0, radius: settingNumber('prop_small_radius_L') });
+  state.field.chests.push({ id: takeId(state, 'chest'), pos: chestAt(3), source: 'war', baseGold: 0, opened: false, touched: false });
+  state.field.props.push({ id: takeId(state, 'prop'), pos: chestAt(4), kind: 'standard', hp: 0, radius: settingNumber('prop_small_radius_L') });
+  state.field.props.push({ id: takeId(state, 'prop'), pos: chestAt(5), kind: 'food', hp: 0, radius: settingNumber('prop_small_radius_L') });
   // The solid props, one of each class, at the sides of the picture: the field's own list (it holds a
   // level's solids by ids of its own, never takeId), with the plan's sizes.
   const longAngle = Math.PI / 6;
