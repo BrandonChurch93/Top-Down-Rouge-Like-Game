@@ -76,7 +76,7 @@ export interface AppGame extends Game {
 const MS_PER_S = 1000;
 const S_PER_MIN = 60;
 const LIVE = LIVE_SCREENS;
-const HAND = ['level_up', 'banish_confirm', 'chest', 'evolve_fuse_choice'];
+const HAND = ['level_up', 'banish_confirm', 'chest', 'evolve_fuse_choice', 'evolution', 'fusion'];
 
 /** The system's insets in CSS px (pt), read from the page: env(safe-area-inset-*) through a probe. */
 function readInsets(): Insets {

@@ -4,12 +4,15 @@
 import { frameStallPauseS } from '../data/index';
 import { mix32 } from '../core/rng';
 import type { WindowSpec } from '../core/window';
-import { buildData, firstRideStart, newSaveStart, OPTION_NAMES, optionOn, viewOf } from '../sim/contract/index';
+import { buildData, firstRideStart, newSaveStart, OPTION_NAMES, optionOn, ticksOf, viewOf } from '../sim/contract/index';
 import type { CapRowName, InputBody, InputEvent, PlayerOptions, ReplayFile, RunStart, SimData, SimEvent, State, ViewSize } from '../sim/contract/index';
 import { redrawDim } from '../ui/binders/chest';
+import { madeChange, momentOf as evolutionMoment } from '../ui/binders/evolution';
+import { atRest, momentOf as fusionMoment, onward, press as pressReveal } from '../ui/binders/fusion';
 import { freshRunUi, runScreen } from '../ui/flow';
 import { layoutMoments } from '../ui/layouts';
-import type { RunUi, ScreenNow } from '../ui/flow';
+import type { ScreenNow } from '../ui/flow';
+import type { RunUiFacts } from '../ui/run-moments';
 import { hudTopShare } from '../ui/hud-top';
 import { changeAsksPause, layoutWindow } from '../ui/window-rule';
 import type { WindowLayout } from '../ui/window-rule';
@@ -131,7 +134,7 @@ export interface Core {
   step(): boolean;
   /** The page's own loop: one picture's worth of steps by the accumulator. Returns the alpha of the drawing. */
   frame(frameS: number): number;
-  ui(): RunUi;
+  ui(): RunUiFacts;
   state(): State | null;
   /** The things of the owned packs the ride on hand began with (PACKS.md l.169); none with `packs` off or no ride from a screen. */
   packThings(): readonly string[];
@@ -192,7 +195,12 @@ export function createCore(options: CoreOptions): Core {
   let lay = layoutWindow(win);
   let sim: Sim | null = null;
   let last: { start: RunStart; capRow: CapRowName } | null = null;
-  let ui = freshRunUi();
+  let ui: RunUiFacts = freshRunUi();
+  /**
+   * The settings of the lengths of a reveal's moments that pass by themselves, in their order (kit/addenda/012
+   * rule 9); the moment after the last of them is the card at rest.
+   */
+  const REVEAL_MOMENTS = ['transformation.moment_1_s', 'transformation.moment_2_s', 'transformation.moment_3_s'] as const;
   let menu: ScreenNow = at('title', 'first_ride');
   let fixed: ScreenNow | null = null;
   /** The way back: the screens left to come to this one, the opener last (game-plan/SCREENS-menus.md l.569, "Parent and Back"). */
@@ -721,11 +729,57 @@ export function createCore(options: CoreOptions): Core {
         if (control === 'run.chest.not_now') return send({ type: 'prompt', prompt: 'chestChoice', choice: null });
         return 'none';
       }
+      // The reveal of the change the chest made (kit/addenda/012 rule 9; SCREENS-run.md l.633, l.677): Skip lands
+      // on the card at rest and CONTINUE there leaves it. Neither is an input of the rules (exact-rules D7:
+      // "Continue from the reveal is visual only"), and nothing else is taken while it stands: it never collects.
+      const reveal = revealNow(state);
+      if (reveal !== null) {
+        const next = pressReveal(reveal, control);
+        if (next === reveal) return 'none';
+        ui.reveal = next;
+        ui.revealLeft = 0;
+        return 'screen';
+      }
       if (control === 'run.chest.collect') return send({ type: 'prompt', prompt: 'chestCollect' });
       if (control === 'run.chest.redraw') return redrawDim(state, overlay) === null ? send({ type: 'prompt', prompt: 'chestRedraw' }) : 'none';
       return 'none';
     }
     return 'none';
+  }
+
+  /** The reveal that shows now: the one the app holds, while its screen is the one that stands (src/ui/flow.ts). */
+  function revealNow(state: State): NonNullable<RunUiFacts['reveal']> | null {
+    const reveal = ui.reveal ?? null;
+    return reveal !== null && (fusionMoment(state, ui) ?? evolutionMoment(state, ui)) !== null ? reveal : null;
+  }
+
+  /**
+   * The reveal of an evolution and of a fusion, a step on (kit/addenda/012 rule 9). It starts at the step that
+   * takes the choice of a change; Moments 1, 2 and 3 pass by themselves, each for its setting's length, counted
+   * in the steps of the page's loop as the death moment is (the step a moment begins in is its first); Moment 4
+   * stands. While Pause or a lost controller stands over it the count stands too.
+   * PICK (game-plan/GAME-PLAN-exact-rules.md l.59, D7: "Quick Chests omits reveal motion and pauses directly at
+   * the required recipe choice, then summary"): with Quick Chests on no reveal of a change starts; the summary
+   * stands at once.
+   */
+  function revealStep(state: State, events: readonly SimEvent[]): void {
+    for (const event of events) {
+      if (event.type !== 'chestChoice' || event.choice === null || optionOn(state, data, 'quickChests') || madeChange(state) === null) continue;
+      ui.reveal = { chestId: event.id, step: 0 };
+      ui.revealLeft = ticksOf(data.number(REVEAL_MOMENTS[0]));
+    }
+    const reveal = ui.reveal ?? null;
+    if (reveal === null) return;
+    const open = state.run.overlay;
+    // The chest is collected or gone: its reveal goes with it.
+    if (open === null || open.kind !== 'chest' || open.chestId !== reveal.chestId) { ui.reveal = null; ui.revealLeft = 0; return; }
+    if (atRest(reveal) || revealNow(state) === null) return;
+    ui.revealLeft = (ui.revealLeft ?? 0) - 1;
+    if (ui.revealLeft > 0) return;
+    const next = onward(reveal);
+    const length = REVEAL_MOMENTS[next.step];
+    ui.reveal = next;
+    ui.revealLeft = atRest(next) || length === undefined ? 0 : ticksOf(data.number(length));
   }
 
   function actInMenu(control: string, along?: number): Taken {
@@ -773,8 +827,12 @@ export function createCore(options: CoreOptions): Core {
   function step(): boolean {
     if (sim === null) return false;
     const state = sim.state;
-    // The run has ended: the results stand and the rules take no more steps.
-    if (state.run.end !== null) return false;
+    // The run has ended: the results stand and the rules take no more steps. The death moment is counted by the
+    // steps the loop would have taken (kit/addenda/012 rule 4): one a call, as the gate counts one a step.
+    if (state.run.end !== null) {
+      if ((ui.deathMomentLeft ?? 0) > 0) ui.deathMomentLeft = ui.deathMomentLeft! - 1;
+      return false;
+    }
     if (relay !== null) {
       if (relay.stepsLeft <= 0) { const spec = relay.spec; relay = null; applyWindow(spec); } else relay.stepsLeft -= 1;
     }
@@ -819,9 +877,16 @@ export function createCore(options: CoreOptions): Core {
     }
     for (const event of report.events) {
       sounds.event(event);
-      if (event.type === 'runEnded') { settle(state); afterEnd(event.route); }
+      if (event.type === 'runEnded') {
+        settle(state);
+        afterEnd(event.route);
+        // The death moment (kit/addenda/012 rule 4) lasts `death_moment_s` from the tick of the lethal hit with no
+        // revive left or of the press of Fall: this step is its first tick, so the steps still to pass are one fewer.
+        if (event.route === 'death' && sim !== null) ui.deathMomentLeft = Math.max(0, ticksOf(data.number('death_moment_s')) - 1);
+      }
     }
     if (sim !== null && state.run.overlay !== hadOverlay) ui.handMode = 'pick';
+    if (sim !== null) revealStep(state, report.events);
     cues.note(state, report.events);
     core.onStep?.(state, report.events);
     return true;

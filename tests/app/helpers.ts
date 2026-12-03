@@ -67,3 +67,10 @@ export function toHand(core: Core): void {
   const overlay = state.run.overlay!;
   while (core.state()!.run.gateTick < overlay.inputFrom) core.step();
 }
+
+/** Step the death moment out (kit/addenda/012 rule 4; src/app/core.ts): the steps the app still counts before Defeat opens. Returns how many. */
+export function pastDeathMoment(core: Core): number {
+  let n = 0;
+  while ((core.ui().deathMomentLeft ?? 0) > 0) { core.step(); n += 1; }
+  return n;
+}
