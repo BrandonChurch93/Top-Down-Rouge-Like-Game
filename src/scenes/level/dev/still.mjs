@@ -106,14 +106,38 @@ try {
     const call = mid(runs.call);
     const draw = (mid(runs.draw) - call) / N;
     const both = (mid(runs.both) - call) / 60;
+
+    // Where the time of a picture goes: a CPU profile of the page over draw() and render. The wait for the card
+    // (readPixels, finish) is the software drawing of this machine; the rest is the work a real machine does too.
+    const P = 120;
+    const cdp = await p.page.context().newCDPSession(p.page);
+    await cdp.send('Profiler.enable');
+    await cdp.send('Profiler.setSamplingInterval', { interval: 200 });
+    await cdp.send('Profiler.start');
+    await p.page.evaluate((n) => window.sceneDev.drawAndRender(n), P);
+    const { profile } = await cdp.send('Profiler.stop');
+    const nodes = new Map(profile.nodes.map((n) => [n.id, n]));
+    const share = { card: 0, scene: 0, pixi: 0, other: 0 };
+    profile.samples.forEach((id, i) => {
+      const f = nodes.get(id).callFrame;
+      const us = profile.timeDeltas[i];
+      if (!f.url && (f.functionName === 'readPixels' || f.functionName === 'finish')) share.card += us;
+      else if (f.url.includes('/src/scenes/level/')) share.scene += us;
+      else if (f.url.includes('/.vite/') || f.url.includes('pixi') || (!f.url && /^(bufferSubData|bufferData|drawElements|drawArrays|uniform|bindBuffer|useProgram)/.test(f.functionName))) share.pixi += us;
+      else share.other += us;
+    });
+    const each = (us) => Number((us / 1000 / P).toFixed(3));
     const report = {
       row, window: windowName, width, height, bodies: loaded.enemies, hazards: loaded.hazards, parts: counts.parts, pool: counts.pool,
-      drawMs: Number(draw.toFixed(4)), drawAndRenderMs: Number(both.toFixed(3)), drawsTimed: N, runs: 5, browser: version, drawing,
-      note: 'draw() alone is JavaScript; draw and render waits for the picture, and in this sandbox WebGL is drawn in software.',
+      drawMs: Number(draw.toFixed(4)), drawAndRenderMs: Number(both.toFixed(3)), drawsTimed: N, runs: 5,
+      profileMsAPicture: { waitingForTheCard: each(share.card), sceneCode: each(share.scene), pixiAndGlCalls: each(share.pixi), other: each(share.other), pictures: P },
+      browser: version, drawing,
+      note: 'draw() alone is JavaScript; draw and render waits for the picture, and in this sandbox WebGL is drawn in software. "other" in the profile holds the engine\'s own time (idle, garbage collection, the dev page).',
     };
     writeFileSync(at(`${OUT}/draw-time-${row}-${windowName}${a.small ? '-small' : ''}.json`), JSON.stringify(report, null, 2) + '\n');
     console.log(`scene time: row ${row}, window ${windowName} ${width}x${height}: ${loaded.enemies} bodies, ${counts.parts} parts`);
     console.log(`scene time: draw() alone ${report.drawMs} ms a picture (median of 5 runs of ${N}); draw() and render ${report.drawAndRenderMs} ms a picture (median of 5 runs of 60)`);
+    console.log(`scene time: profile of ${P} pictures, ms a picture: waiting for the card ${report.profileMsAPicture.waitingForTheCard}; the scene's code ${report.profileMsAPicture.sceneCode}; PixiJS and its GL calls ${report.profileMsAPicture.pixiAndGlCalls}; other ${report.profileMsAPicture.other}`);
     console.log(`scene time: browser ${version}, drawn in ${drawing}`);
     if (p.errors.length) { failed = true; console.error(`scene time: errors of the page: ${p.errors.join(' | ')}`); }
     await p.close();
