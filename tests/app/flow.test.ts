@@ -7,7 +7,8 @@ import { firstRideStart, hashState } from '../../src/sim/index';
 import { receiptOf } from '../../src/sim/field/index';
 import { momentOf as mainMoment } from '../../src/ui/binders/main_menu';
 import type { MainView } from '../../src/ui/binders/main_menu';
-import { bind as bindResults, goldLines } from '../../src/ui/binders/results';
+import { fightsOf } from '../../src/ui/binders/boss_warning';
+import { CONTINUE, NEXT, bind as bindResults, goldLines } from '../../src/ui/binders/results';
 import { clockText, count, each, named } from '../../src/ui/bind';
 import { redrawDim } from '../../src/ui/binders/chest';
 import { freshRunUi, runScreen } from '../../src/ui/flow';
@@ -399,6 +400,16 @@ describe('the results', () => {
     for (const id of ['run.victory.next', 'run.result.upgrades', 'run.result.retry', 'run.result.main_menu']) expect(controls.some((c) => c.id === id), id).toBe(true);
     expect(controls.filter((c) => c.enabled).map((c) => c.id).sort()).toEqual(['run.result.main_menu', 'run.result.retry']);
     expect(goldLines(state)!['run.result.ground_chests']).toBe(r.chestGoldAtEnd);
+    // A lord's level (contract 3, B4): with the lord whose victory locked held in the state, the main button
+    // reads CONTINUE in place of NEXT LEVEL (exact-rules F6), and is dim still: its road waits for the save.
+    state.stats.lordKilled = { card: fightsOf(state).at(-1)!.card, mount: null, opensLand: null };
+    const lord = composed(core).controls;
+    expect(lord.map((c) => c.id)).toEqual(controls.map((c) => (c.id === NEXT ? CONTINUE : c.id)));
+    expect(lord.filter((c) => c.enabled).map((c) => c.id).sort()).toEqual(['run.result.main_menu', 'run.result.retry']);
+    const word = [...each(boundLines(core).elements)].find((el) => el.text_key === CONTINUE)!;
+    expect(words(word.text_key!, word.vars)).toBe(words(CONTINUE));
+    delete state.stats.lordKilled;
+    expect(composed(core).controls.map((c) => c.id)).toEqual(controls.map((c) => c.id));
   }, 120_000);
   it('Victory with a chest left unopened: its gold has its own line, Collected is the rest, and the lines add to the total', () => {
     // The chests' module as it stands, with one one-item chest's stored gold left to pay at the Clear (exact-rules D9).
