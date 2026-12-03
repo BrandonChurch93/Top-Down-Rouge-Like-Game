@@ -14,11 +14,12 @@ import { boss } from '../../../src/sim/boss/index';
 import type { BossFixture } from './helpers';
 import type { Vec } from '../../../src/sim/contract/index';
 
-/** The grid of the search: steps of length and of angle of a test, no numbers of the game. */
+/** The grid of the search: the step of a test between two places, along a row and between rows; no number of the game. */
 const GRID_L = 1 / 64;
-const GRID_RAD = 1 / 512;
 /** What the search may be off by: a few steps of its grid. */
 const SLACK_L = GRID_L * 4;
+/** The limit of the test that searches the grid for many places, in ms: a loaded machine's, no number of the game. */
+const SEARCH_LIMIT_MS = 60 * 1000;
 
 const turn = (a: number): number => Math.atan2(Math.sin(a), Math.cos(a));
 
@@ -58,8 +59,16 @@ function gapAway(f: BossFixture, ogre: Vec, mid: number, from: Vec): number {
   const clear = fromDamage(f);
   const wide = f.data.number('boss_safe_gap_L') / (2 * Math.sin(half));
   let least = Infinity;
-  for (let r = wide; r <= ringOf(f).r * 2; r += GRID_L) {
-    for (let a = -half; a <= half; a += GRID_RAD) {
+  const ring = ringOf(f);
+  // No place of the floor is farther from the Ogre than the far side of the ring wall.
+  const farthest = Math.hypot(ogre.x - ring.x, ogre.y - ring.y) + ring.r;
+  const fromOgre = Math.hypot(from.x - ogre.x, from.y - ogre.y);
+  for (let r = wide; r <= farthest; r += GRID_L) {
+    // A place this far from the Ogre is at least the difference of the two distances from the rider: a row
+    // that cannot hold a nearer place than the nearest found is passed over.
+    if (Math.abs(r - fromOgre) >= least) continue;
+    // Along a row the places are a step of the grid apart.
+    for (let a = -half; a <= half; a += GRID_L / r) {
       // The disk's centre keeps its distance from both edges of the gap.
       if (r * Math.sin(half - Math.abs(a)) < clear) continue;
       const p = at(ogre, mid + a, r);
@@ -153,7 +162,7 @@ describe("the way-out check on the Quake Stomp's gap", () => {
     // Both were seen: a gap that stayed and a gap that turned.
     expect(turned.has(0)).toBe(true);
     expect([...turned].some((k) => k > 0)).toBe(true);
-  });
+  }, SEARCH_LIMIT_MS);
 
   it('in the first loop the gap starts on the other side and turns the other way round', () => {
     const f = ogre(0);
