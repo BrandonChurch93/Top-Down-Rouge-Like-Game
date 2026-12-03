@@ -5,7 +5,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { ANY, CUE_IDS, LOOP_CUES, SoundCounter, TRIGGERS, endSourcesOf, ends, endsOf, isLoop, linesFrom, movesOf, pairing, sourcesOf, unsent } from '../../src/sound/index';
+import { ANY, CUE_IDS, LOOP_CUES, OWN_TRACKS, SoundCounter, TRIGGERS, endSourcesOf, ends, endsOf, isLoop, linesFrom, movesOf, pairing, sourcesOf, unsent } from '../../src/sound/index';
 import type { Signal } from '../../src/sound/index';
 import type { SimEvent } from '../../src/sim/index';
 import { ENDS_FILE, endsText, makeEnds } from './gen/ends-gen';
@@ -49,10 +49,12 @@ describe('what ends each loop of the sound list', () => {
     for (const cue of LOOP_CUES) {
       for (const from of pairing[cue]!) {
         for (const to of ends[cue]!) {
-          const counter = new SoundCounter(start);
+          // A track of a place's own sounds where its file is supplied (src/sound/tracks.ts): here it is.
+          const supplied = cue in OWN_TRACKS ? new Set([cue]) : undefined;
+          const counter = new SoundCounter(start, supplied);
           counter.signal(from);
           expect(counter.loops(), `${cue} by ${from.trigger} ${from.key}`).toContain(cue);
-          const moves = movesOf([to]);
+          const moves = movesOf([to], supplied);
           // A line with `*` that names the loop's own start too ends it only when the start is not in the same moment.
           if (moves.fire.includes(cue)) continue;
           counter.signalMoves(to);
