@@ -106,18 +106,33 @@ export function regularClipTable(): RegularClips {
 }
 
 /**
- * The clip table of an elite: its own death (game-plan/ENEMIES-behaviours.md l.629, the column Elite: `4 over
- * 0.44 s: impact, crest/shape breaks stance, weight goes down, slow rim goes dark`), read from the table.
- * PICK (game-plan/ENEMIES-animation.md l.32, an elite is painted `As its regular`; ENEMIES-behaviours.md l.622
- * to l.628, the column Elite gives it more keys in its other clips too): only the death is painted for the
- * elite so far, so every other clip is its regular's, keys and times.
+ * The clip table of an elite (game-plan/ENEMIES-behaviours.md l.622 to l.629, the column Elite), read from the
+ * table whole: `6 frames, 10 frames/s at Walk, 12 Run, 14 Sprint, 8 Slow` of the walk, `3 at 3 frames/s` of
+ * the idle, `4 over arrival_grace_s`, `4 / 4 / 3` of wind-up, strike and recovery, `3 over 0.18 s` of the hit
+ * and `4 over 0.44 s: impact, crest/shape breaks stance, weight goes down, slow rim goes dark` of the death.
+ * The keys are the elite's own (assets-src/<part>-elite/own.json); the recovery's count is the regular's, and
+ * its keys are the regular's still.
  */
 let eliteClips: RegularClips | null = null;
 export function eliteClipTable(): RegularClips {
   if (eliteClips) return eliteClips;
   const t = table('ENEMIES-behaviours', ['Clip', 'Regular', 'Elite', 'Flier']);
-  const [deathKeys, deathS] = numbers(cell(t, 'Death', ELITE_CLASS), /^(\d+) over ([\d.]+) s/, 'the death keys of an elite and their time');
-  eliteClips = { ...regularClipTable(), deathKeys: deathKeys!, deathS: deathS! };
+  const of = (row: string) => cell(t, row, ELITE_CLASS);
+  // the Elite's cell writes the gaits in its own order: Walk, Run, Sprint, Slow
+  const [moveKeys, walk, run, sprint, slow] = numbers(of('Move'), /^(\d+) frames, (\d+) frames\/s at Walk, (\d+) Run, (\d+) Sprint, (\d+) Slow/, 'the walk keys of an elite and the pose rates of the gaits');
+  const [idleKeys, idlePoseRate] = numbers(of('Idle'), /^(\d+) at (\d+) frames\/s/, 'the idle poses of an elite and their rate');
+  const [arrivalKeys] = numbers(of('Arrival'), /^(\d+) over `arrival_grace_s`/, 'the count of arrival keys of an elite');
+  const [tellKeys, strikeKeys, recoveryKeys] = numbers(of('Wind-up'), /^(\d+) \/ (\d+) \/ (\d+),/, 'the keys of wind-up, strike and recovery of an elite');
+  const [hitKeys, hitS] = numbers(of('Hit'), /^(\d+) over ([\d.]+) s/, 'the hit keys of an elite and their time');
+  const [deathKeys, deathS] = numbers(of('Death'), /^(\d+) over ([\d.]+) s/, 'the death keys of an elite and their time');
+  eliteClips = {
+    moveKeys: moveKeys!,
+    movePoseRate: { Slow: slow!, Walk: walk!, Run: run!, Sprint: sprint! },
+    idleKeys: idleKeys!, idlePoseRate: idlePoseRate!,
+    arrivalKeys: arrivalKeys!, arrivalS: settingNumber('arrival_grace_s'),
+    tellKeys: tellKeys!, strikeKeys: strikeKeys!, recoveryKeys: recoveryKeys!,
+    hitKeys: hitKeys!, hitS: hitS!, deathKeys: deathKeys!, deathS: deathS!,
+  };
   return eliteClips;
 }
 
@@ -231,9 +246,13 @@ export function drawnLengthL(className: string): number {
   return v;
 }
 
-/** A body of the data as its painter needs it: its class, its gait and the cards of its role. */
+/**
+ * A body of the data as its painter needs it: its class, its gait and the cards of its role. `elite`: the
+ * cards of its role's elite first (`<card>, elite <role>`: its own tell, strike and recovery, as
+ * ENEMIES-behaviours.md l.88 and l.137 say, `use their own cards`), then the regular's.
+ */
 export interface BodyOfPlan { id: string; name: string; role: string; className: string; gait: Gait; cards: EnemyAttackCard[] }
-export function bodyOfPlan(id: string): BodyOfPlan {
+export function bodyOfPlan(id: string, elite = false): BodyOfPlan {
   for (const group of Object.values(catalogue)) {
     const item = group.items[id];
     if (!item) continue;
@@ -244,7 +263,8 @@ export function bodyOfPlan(id: string): BodyOfPlan {
     const className = classes?.['health']?.class;
     const gait = GAITS.find((g) => g === classes?.['speed']?.class);
     if (!body || !role || !className || !gait) break;
-    const cards = views.enemyAttacks.order.filter((h) => h.endsWith(`, ${role}`) && !h.endsWith(`, elite ${role}`));
+    const own = views.enemyAttacks.order.filter((h) => h.endsWith(`, ${role}`) && !h.endsWith(`, elite ${role}`));
+    const cards = elite ? [...views.enemyAttacks.order.filter((h) => h.endsWith(`, elite ${role}`)), ...own] : own;
     return { id, name: body.name, role, className, gait, cards };
   }
   throw new Error(`The data holds no roster body with a role, a class and a gait for the id "${id}"`);

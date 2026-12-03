@@ -43,17 +43,16 @@ export interface RegularBody {
 }
 
 /**
- * A body of the data and the part that holds its keys. `elite`: the body's elite, the same keys at the Elite's
- * length (its part is made of the regular's by assets-src/<part>/make.py) with the rim round it.
- * PICK (game-plan/ENEMIES-animation.md l.32: an elite is painted `As its regular, plus head or crest, and
- * cloak`, and the clip table gives it more keys): the elite has its own death (its part's own.json); until
- * the rest is painted it plays the regular's keys on the regular's clips in every other clip (plan.ts,
- * eliteClipTable).
+ * A body of the data and the part that holds its keys. `elite`: the body's elite, drawn at the Elite's length
+ * (its part is made by assets-src/<part>/make.py) with the rim round it.
+ * The elite's keys are its own in every clip but the recovery (game-plan/ENEMIES-behaviours.md l.622 to
+ * l.629, the column Elite; assets-src/<part>/own.json), at the Elite's counts and rates (plan.ts,
+ * eliteClipTable), and its attack is timed by the cards of its role's elite (plan.ts, bodyOfPlan).
  * `veteran`: an elite of a level from the plan's on (LR202). No form of the seam and no flag of an item says
  * so today, so no line of the register is a veteran's yet (asked for kit/REQUESTS.md).
  */
 export function regularBody(id: string, part: string, elite = false, veteran = false): RegularBody {
-  const body = bodyOfPlan(id);
+  const body = bodyOfPlan(id, elite);
   // PICK (game-plan/ENEMIES-animation.md l.32, an Elite is painted `As its regular, plus head or crest`; the
   // lead's word of Dec 3, 2026, 4:32 AM MT): the elite's head is its own layer, cut from each key by code
   // (assets-src/<part>/crest.py), and travels between keys by the tick (clip.ts, travelOf).

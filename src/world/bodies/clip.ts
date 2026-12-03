@@ -221,6 +221,22 @@ function attackPose(a: AttackClips, state: 'tell' | 'strike' | 'recover', left: 
 }
 
 /**
+ * The attack clips of the card the item names. The rules name a card by its code, whose form is the data's to
+ * name (src/sim/contract/types.ts, EnemyAct.card and Hazard.card), so it is found by its heading in the plan
+ * (`Hook, Swarmer`), then by its bare name (`Hook`); a word that names no card of the body, and no word at
+ * all, is the first card of the body's role, so that no form of the code can hide a tell (the wind-up is a
+ * regular's only warning: ENEMIES-behaviours.md, `No ground mark for a regular`).
+ */
+export function attackOf(clips: BodyClips, card: string | undefined): AttackClips | undefined {
+  if (card !== undefined && card !== '') {
+    const named = clips.attacks.get(card);
+    if (named) return named;
+    for (const [heading, a] of clips.attacks) if (heading.split(',')[0]!.trim() === card) return a;
+  }
+  return clips.attacks.values().next().value;
+}
+
+/**
  * The code's own, no number of the game: the share of a loop by which two bodies of neighbouring ids stand
  * apart in it (the golden section, so that no run of ids falls into step and a crowd shows every key at once).
  * PICK (game-plan/ENEMIES-animation.md l.66: "Play rate is painted keys over named phase seconds, not tied to
@@ -255,7 +271,7 @@ function loopOf(clips: BodyClips, at: Moment): Clip {
  */
 function travelOf(clips: BodyClips, at: Moment, pose: Pose): { toward?: string; travel?: number } {
   const attack = pose.clip === 'windup' || pose.clip === 'strike' || pose.clip === 'recovery'
-    ? (at.card !== undefined ? clips.attacks.get(at.card) : undefined) ?? clips.attacks.values().next().value
+    ? attackOf(clips, at.card)
     : undefined;
   const c = attack ? attack[pose.clip as 'windup' | 'strike' | 'recovery'] : clips[pose.clip as 'move' | 'idle' | 'arrival' | 'hit' | 'death'];
   const n = c.starts.length, k = pose.key, last = k + 1 >= n;
@@ -297,7 +313,7 @@ function keyPose(clips: BodyClips, at: Moment, now: number): Pose {
     return { clip: 'death', key, t, squash: 0, tilt: 0, alpha: 1 - easeInOut(into) };
   }
   if ((at.state === 'tell' || at.state === 'strike' || at.state === 'recover') && at.until !== undefined) {
-    const a = (at.card !== undefined ? clips.attacks.get(at.card) : undefined) ?? clips.attacks.values().next().value;
+    const a = attackOf(clips, at.card);
     if (a) return attackPose(a, at.state, at.until - now, m);
   }
   if (at.hitAt !== undefined && now - at.hitAt >= 0 && now - at.hitAt < clips.hit.ticks) {

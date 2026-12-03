@@ -151,14 +151,17 @@ describe(`the ${B.name}'s keys`, () => {
 
   it('has the count of keys the plan gives a regular for each clip, and an elite for a clip of its own', () => {
     const set = part.looks[0]!.sets;
-    expect(set.move).toHaveLength(leading(clipRow('Move')));
-    expect(set.idle).toHaveLength(leading(clipRow('Idle or waiting')));
-    expect(set.arrival).toHaveLength(leading(clipRow('Arrival')));
-    expect(set.hit).toHaveLength(leading(clipRow('Hit')));
-    expect(set.death).toHaveLength(leading(clipRow('Death', ownClips.has('death') ? 'Elite' : 'Regular')));
-    if (B.of !== '') expect([...ownClips]).toEqual(['death']);
-    const attack = clipRow('Wind-up / Strike / Recovery').split(',')[0]!.split('/').map((n) => Number(n.trim()));
-    expect([set.windup!.length, set.strike!.length, set.recovery!.length]).toEqual(attack);
+    // a clip of the part's own sheets is counted by the column Elite, every other by the column Regular
+    const column = (clip: string): string => (ownClips.has(clip) ? 'Elite' : 'Regular');
+    expect(set.move).toHaveLength(leading(clipRow('Move', column('move'))));
+    expect(set.idle).toHaveLength(leading(clipRow('Idle or waiting', column('idle'))));
+    expect(set.arrival).toHaveLength(leading(clipRow('Arrival', column('arrival'))));
+    expect(set.hit).toHaveLength(leading(clipRow('Hit', column('hit'))));
+    expect(set.death).toHaveLength(leading(clipRow('Death', column('death'))));
+    // an elite's keys are its own in every clip but the recovery, whose count is the regular's (4 / 4 / 3)
+    if (B.of !== '') expect([...ownClips].sort()).toEqual(['arrival', 'death', 'hit', 'idle', 'move', 'strike', 'windup']);
+    const attack = (clip: string): number[] => clipRow('Wind-up / Strike / Recovery', column(clip)).split(',')[0]!.split('/').map((n) => Number(n.trim()));
+    expect([set.windup!.length, set.strike!.length, set.recovery!.length]).toEqual([attack('windup')[0], attack('strike')[1], attack('recovery')[2]]);
     for (const names of Object.values(set)) for (const n of names) expect(index.keys[n], n).toBeDefined();
   });
 
