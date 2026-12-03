@@ -4,7 +4,8 @@ import { readFileSync } from 'node:fs';
 import showcase from '../../config/showcase.json';
 import { createCore } from '../../src/app/core';
 import type { Core } from '../../src/app/core';
-import { stepHz } from '../../src/sim/index';
+import { buildModules, stepHz, stubBoss, stubDirector, stubEnemies } from '../../src/sim/index';
+import type { Modules } from '../../src/sim/index';
 import { bound } from '../../src/ui/bound';
 import { compose } from '../../src/ui/compose';
 import type { Composed } from '../../src/ui/compose';
@@ -16,7 +17,10 @@ const windows = showcase.windows as unknown as Record<string, { width: number; h
 export const WINDOW_NAMES = Object.keys(windows);
 export const windowOf = (name: string) => referenceWindow(name, windows[name]!);
 export const SEED = showcase.seed;
-export const makeCore = (window = 'wide', seed = SEED): Core => createCore({ window: windowOf(window), seed });
+export const makeCore = (window = 'wide', seed = SEED, modules?: () => Modules): Core => createCore({ window: windowOf(window), seed, ...(modules ? { modules } : {}) });
+
+/** The registry with no foe on the field: the enemies, the director and the boss are the contract's stubs, every other module the real one. The one way a test rides a whole level to its Clear. */
+export const quietField = (): Modules => ({ ...buildModules(), enemies: stubEnemies, director: stubDirector, boss: stubBoss });
 
 export function layoutFile(id: string, moment: string, family: string): LayoutFile {
   return JSON.parse(readFileSync(new URL(`../../src/ui/layouts/${id}/${moment}_${family}.json`, import.meta.url), 'utf8')) as LayoutFile;

@@ -2,7 +2,7 @@
 // is used, a pick closes it; a chest; Pause and its prompts; the results from the run's end.
 import { describe, expect, it } from 'vitest';
 import type { Core } from '../../src/app/core';
-import type { SimEvent, State } from '../../src/sim/index';
+import type { Modules, SimEvent, State } from '../../src/sim/index';
 import { firstRideStart, hashState } from '../../src/sim/index';
 import { receiptOf } from '../../src/sim/field/index';
 import { bind as bindResults, goldLines } from '../../src/ui/binders/results';
@@ -12,7 +12,7 @@ import { freshRunUi, runScreen } from '../../src/ui/flow';
 import { words } from '../../src/ui/words';
 import { nameOf } from '../../src/ui/words';
 import { weapons } from '../../src/data/index';
-import { composed, layoutFile, makeCore, toHand } from './helpers';
+import { composed, layoutFile, makeCore, quietField, toHand } from './helpers';
 
 /** The events of every step from now on. */
 function listen(core: Core): SimEvent[] {
@@ -290,20 +290,51 @@ describe('Pause and its prompts', () => {
 });
 
 describe('the results', () => {
-  /** A whole run to its Clear: the hands are picked as they open. */
-  function cleared(): Core {
-    const core = makeCore();
+  /** A whole run to its end: the hands are picked as they open, a chest is collected. */
+  function ridden(modules?: () => Modules): Core {
+    const core = makeCore(undefined, undefined, modules);
     core.act('menu.title.ride');
     const level = core.data.level(firstRideStart().level);
     const limit = (level.lengthS * core.data.stepHz) * 2;
     let n = 0;
     while (core.state()!.run.end === null && n < limit) {
-      if (core.screen().id === 'level_up' && core.act('card:0') === 'none') core.act('run.card.tool_skip');
+      const id = core.screen().id;
+      if (id === 'level_up' && core.act('card:0') === 'none') core.act('run.card.tool_skip');
+      if (id === 'evolve_fuse_choice') core.act('card:0');
+      if (id === 'chest') core.act('run.chest.collect');
       if (!core.step()) break;
       n += 1;
     }
     return core;
   }
+  /** The Clear: a whole level with no foe on the field (the Victory route). */
+  const cleared = (): Core => ridden(quietField);
+  it('a whole run on the registry as it stands ends on its results, every line the receipt\'s (the Defeat route by death, or the Clear)', () => {
+    const core = ridden();
+    const state = core.state()!;
+    expect(state.run.end).not.toBeNull();
+    const route = state.run.end!.route;
+    expect(core.screen().id).toBe(route === 'clear' ? 'victory' : 'defeat');
+    const r = receiptOf(state)!;
+    const { text, amountOf, elements } = boundLines(core);
+    expect(text('stat TIME value')).toBe(clockText(state.clock.wave));
+    expect(text('stat KILLS value')).toBe(count(r.kills));
+    expect(text('stat LEVEL value')).toBe(count(r.runLevel));
+    expect(text('total gold amount')).toBe(words('run.chest.gold', { amount: count(r.total) }));
+    expect(r.total).toBe(state.run.end!.bankedGold);
+    if (route !== 'clear') {
+      expect(amountOf('run.result.gold_kept')).toBe(count(r.kept));
+      expect(amountOf('run.result.gold_lost')).toBe(count(r.notKept));
+    }
+    // Damage per weapon: a row for each weapon of the build, its name from the catalogue.
+    const rows = [...each(elements)].filter((el) => /^damage row [^,]*$/.test(el.name) && el.hidden !== true);
+    expect(rows.length).toBe(state.build.weapons.length);
+    const shown = rows.map((row) => (row.children ?? []).find((k) => /^damage name /.test(k.name))?.text);
+    expect([...shown].sort()).toEqual(state.build.weapons.map((slot) => nameOf(slot.item)).sort());
+    expect(state.build.weapons.length).toBeGreaterThan(0);
+    const again = ridden();
+    expect(again.stateHash()).toBe(core.stateHash());
+  }, 240_000);
   function boundLines(core: Core, family = 'computer') {
     const screen = core.screen();
     const file = layoutFile(screen.id, screen.moment!, family);
@@ -320,7 +351,7 @@ describe('the results', () => {
     };
     return { elements, text, amountOf };
   }
-  it('Victory from a whole run on the registry: time, kills, run level, every gold line apart, the total', () => {
+  it('Victory from a whole level with no foe on the field: time, kills, run level, every gold line apart, the total', () => {
     const core = cleared();
     const state = core.state()!;
     expect(state.run.end?.route).toBe('clear');
