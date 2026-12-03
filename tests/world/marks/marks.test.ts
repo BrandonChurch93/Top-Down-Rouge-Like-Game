@@ -1,11 +1,15 @@
 // The marks on the ground (Q6): what the painters lay, read as true shapes (raster.ts).
 import { readFileSync, readdirSync } from 'node:fs';
-import { describe, expect, it } from 'vitest';
-import { settingNumber, settingWord } from '../../../src/data/index';
+import { describe, expect, it, vi } from 'vitest';
+import { proseNumber, settingNumber, settingWord } from '../../../src/data/index';
 import { ANY, lookFor, unregister } from '../../../src/world/index';
-import { MARK_ROWS, cardOf, dangerPalette, fill, installMarks, paintDanger, paintNumbers, stroke, wedgeBuild, widths, type Card, type Lay } from '../../../src/world/marks/index';
-import { GLOW_STEPS, NEUTRAL, edgeLook, paintLook } from '../../../src/world/marks/numbers';
-import { arena, hazard, ring, warning } from '../../../src/world/marks/paint';
+import { MARK_ROWS, cardOf, dangerPalette, fill, installMarks, paintDanger, paintNumbers, stroke, unknownLooks, wedgeBuild, widths, type Card, type Lay } from '../../../src/world/marks/index';
+import { casesOf } from '../../../src/scenes/level/table';
+import type { ItemKind } from '../../../src/scenes/level/kinds';
+import { ACCENT_TICKS, GLOW_STEPS, NEUTRAL, coneShare, diskShare, edgeLook, paintLook } from '../../../src/world/marks/numbers';
+import { ENTRY_LOOK, arena, hazard, ring, strikesNow, warning } from '../../../src/world/marks/paint';
+import type { MarkSink } from '../../../src/world/marks/seam';
+import type { WorldItem, WorldSink } from '../../../src/contracts/world';
 import { count, grid, item, outside, recorder, type Part } from './raster';
 
 const n = paintNumbers();
@@ -291,7 +295,7 @@ describe('the rows', () => {
       expect(a.parts).toEqual(b.parts);
       expect(a.parts.length).toBeGreaterThan(3);
     }
-    expect(() => hazard(item('hazard', { look: 'square.Hit' }), recorder().sink)).toThrow(/square/);
+    expect(() => cardOf(item('hazard', { look: 'square.Hit' }))).toThrow(/square/);
   });
 
   it('paints the same parts for the same item, whatever the moment of the picture', () => {
@@ -315,7 +319,7 @@ describe('the rows', () => {
 
     const entry = recorder(1 / 32);
     const r = settingNumber('rider_body_radius_L');
-    warning(item('warning', { look: 'circle', form: 'tell', t: 0.3, size: r }), entry.sink);
+    warning(item('warning', { look: ENTRY_LOOK, form: 'tell', t: 0.3, size: r }), entry.sink);
     expect(entry.parts.length).toBeGreaterThan(0);
     for (const p of entry.parts) expect(danger.has(p.colour)).toBe(false);
     // Open between its arcs, and nothing in its middle.
@@ -380,6 +384,215 @@ describe('the rows', () => {
   });
 });
 
+// What the scene's seam carries by kit/REQUESTS.md R27 to R30. R28's `wash` is not in the contract of main
+// yet (src/world/marks/seam.ts): it is read where it is there, and nothing changes where it is not.
+describe('the scene\'s words of a mark', () => {
+  const pal = n.palette;
+  const lane = { look: 'capsule.Heavy', size: 0.8, x2: 5, y2: 1 } as const;
+  const withTicks = (more: Partial<WorldItem>, liveAt: number, endAt: number): WorldItem => ({ ...item('hazard', more), liveAt, endAt }) as WorldItem;
+
+  it('R28: the wash goes through the sink\'s `wash` where there is one, and the fronts and the lines never', () => {
+    for (const [name, card] of Object.entries(CARDS)) {
+      for (const [t, live] of [[0.37, false], [1, true]] as const) {
+        const plain = recorder(1 / 32);
+        paintDanger(card, t, live, plain.sink);
+        const counted = recorder(1 / 32);
+        const washes: Part[] = [];
+        const wash: MarkSink['wash'] = (shape, x, y, sx, sy, rot, colour, alpha, p0 = 0, p1 = 0) => { washes.push({ shape, x, y, sx, sy, rot, colour, alpha, p0, p1 }); };
+        const sink = { ...counted.sink, wash } as WorldSink;
+        paintDanger(card, t, live, sink);
+        const washOf = plain.parts.filter((p) => p.colour === pal.fill);
+        expect(washes, name).toEqual(washOf);
+        expect(washes.length, name).toBeGreaterThan(0);
+        // The wash is the first thing laid, so the two lists in order are the one list of a sink that counts nothing.
+        expect([...washes, ...counted.parts], name).toEqual(plain.parts);
+        expect(counted.parts.some((p) => p.colour === pal.fill), name).toBe(false);
+      }
+    }
+  });
+
+  it('R28: a neutral cue, the boss\'s ring and the scene\'s ring lay no wash', () => {
+    const rec = recorder(1 / 32);
+    const sink = { ...rec.sink, wash() { throw new Error('a mark that hurts nobody has no wash'); } } as WorldSink;
+    warning(item('warning', { look: ENTRY_LOOK, form: 'tell', t: 0.3, size: 0.5 }), sink);
+    arena(item('arena', { size: 6, form: 'fight', flags: 128, t: 1 }), sink);
+    ring(item('ring', { look: 'riderHit', size: 1, t: 0.2 }), sink);
+    expect(rec.parts.length).toBeGreaterThan(3);
+  });
+
+  it('R27: a warning of the look `entry` is a neutral cue at any size; the same circle of another look is a danger tell', () => {
+    const danger = new Set([n.edge, pal.core, pal.fill, pal.bright]);
+    for (const size of [0.3, 1.7]) {
+      const entry = recorder(1 / 32);
+      warning(item('warning', { look: ENTRY_LOOK, form: 'tell', t: 0.3, size }), entry.sink);
+      expect(entry.parts.length).toBeGreaterThan(0);
+      for (const p of entry.parts) expect(danger.has(p.colour)).toBe(false);
+      expect(count(entry.parts, 0, 0)).toBe(0);
+    }
+    const tell = recorder(1 / 32);
+    warning(item('warning', { look: 'circle', form: 'tell', t: 0.3, size: 1.7 }), tell.sink);
+    expect(tell.parts.some((p) => p.colour === pal.fill)).toBe(true);
+  });
+
+  it('R29: the strike\'s first tick lays the dark outer edge pale, once, and changes nothing else', () => {
+    expect(settingWord('flashing')).toBe('on');
+    expect(n.accent).toBe(true);
+    const live = withTicks({ ...lane, form: 'live', t: 1 }, 500, 540);
+    const steady = recorder(1 / 32, 500 + ACCENT_TICKS + 1 / 64);
+    hazard(live, steady.sink);
+    expect(strikesNow(live, steady.sink)).toBe(false);
+    // The first live state, drawn at any share between two ticks: a running game's 0 up to 1, a still's 1 whole.
+    for (const now of [500, 500 + ACCENT_TICKS / 2, 500 + ACCENT_TICKS]) {
+      const first = recorder(1 / 32, now);
+      hazard(live, first.sink);
+      expect(strikesNow(live, first.sink)).toBe(true);
+      expect(first.parts.length).toBe(steady.parts.length);
+      let changed = 0;
+      first.parts.forEach((p, i) => {
+        const q = steady.parts[i]!;
+        expect({ ...p, colour: 0 }).toEqual({ ...q, colour: 0 });
+        if (p.colour !== q.colour) {
+          changed++;
+          expect([q.colour, q.alpha, p.colour]).toEqual([n.edge, 1, pal.bright]);
+        }
+      });
+      expect(changed).toBe(steady.parts.filter((p) => p.colour === n.edge).length);
+      expect(changed).toBeGreaterThan(0);
+    }
+    // Not before it is live, not in the tell however near its end, not in a later tick, not with no tick on the item.
+    const before = recorder(1 / 32, 499.5);
+    expect(strikesNow(live, before.sink)).toBe(false);
+    const tell = withTicks({ ...lane, form: 'tell', t: 0.999 }, 500, 540);
+    expect(strikesNow(tell, recorder(1 / 32, 500).sink)).toBe(false);
+    expect(strikesNow(live, recorder(1 / 32, 539).sink)).toBe(false);
+    // The state after the first live one, as a still draws it: no second accent.
+    expect(strikesNow(live, recorder(1 / 32, 500 + ACCENT_TICKS + 1).sink)).toBe(false);
+    expect(strikesNow(item('hazard', { ...lane, form: 'live', t: 1 }), recorder(1 / 32, 500).sink)).toBe(false);
+    const noMoment = recorder(1 / 32);
+    delete (noMoment.sink as { now?: number }).now;
+    expect(strikesNow(live, noMoment.sink)).toBe(false);
+    // An event's warning that has gone live strikes the same way.
+    const event = { ...item('warning', { look: 'capsule', form: 'live', t: 1, size: 1, x2: 20, y2: 5 }), liveAt: 500 } as WorldItem;
+    const a = recorder(1 / 32, 500.25);
+    warning(event, a.sink);
+    expect(a.parts.some((p) => p.colour === n.edge)).toBe(false);
+    const b = recorder(1 / 32, 520);
+    warning(event, b.sink);
+    expect(b.parts.some((p) => p.colour === n.edge)).toBe(true);
+  });
+
+  it('R30: the sink\'s two settings paint the picture; absent, the settings\' own starts do', () => {
+    // (An earlier test turned the look and back, which makes the numbers again: the same numbers, a new object.)
+    expect(paintNumbers()).toEqual(n);
+    expect(paintNumbers()).toBe(paintNumbers());
+    expect(paintNumbers(n.highlight, settingWord('danger_mark_palette'))).toBe(paintNumbers());
+    const high = paintNumbers(true);
+    expect(high).toBe(paintNumbers(true));
+    expect(high.highlight).toBe(true);
+    expect(high.palette).toEqual(n.palette);
+    const point = 1 / 32;
+    expect(widths(high, point).dark).toBeCloseTo(widths(n, point).dark + high.highlightDarkPt * point, 10);
+    // The switch widens a danger mark's rim: a neutral cue's and the boss's ring's stay as they were.
+    expect(widths(high, point, false)).toEqual(widths(n, point, false));
+    expect(widths(n, point, false)).toEqual(widths(n, point));
+
+    const card = CARDS.lane!;
+    const plain = recorder(point);
+    paintDanger(card, 0.37, false, plain.sink);
+    const lit = recorder(point);
+    paintDanger(card, 0.37, false, { ...lit.sink, highlightAttacks: true } as WorldSink);
+    const washOf = (parts: Part[]): number => parts.find((p) => p.colour === pal.fill)!.alpha;
+    expect(washOf(lit.parts)).toBeCloseTo(washOf(plain.parts) + (high.washFrom - n.washFrom), 10);
+    expect(high.washFrom).toBeGreaterThan(n.washFrom);
+    const off = recorder(point);
+    paintDanger(card, 0.37, false, { ...off.sink, highlightAttacks: false } as WorldSink);
+    expect(off.parts).toEqual(plain.parts);
+
+    const words = ['default', 'red_green', 'blue_yellow'];
+    expect(words).toContain(settingWord('danger_mark_palette'));
+    expect(new Set(words.map((word) => dangerPalette(word).core)).size).toBe(words.length);
+    for (const word of words) {
+      const rec = recorder(point);
+      paintDanger(card, 0.37, false, { ...rec.sink, markPalette: word } as WorldSink);
+      const want = dangerPalette(word);
+      expect(rec.parts[0]!.colour, word).toBe(want.fill);
+      expect(rec.parts.some((p) => p.colour === want.core), word).toBe(true);
+      expect(rec.parts[rec.parts.length - 1]!.colour, word).toBe(want.bright);
+    }
+    const cue = recorder(point);
+    arena(item('arena', { size: 6, form: 'fight', flags: 128, t: 1 }), cue.sink);
+    const cueLit = recorder(point);
+    arena(item('arena', { size: 6, form: 'fight', flags: 128, t: 1 }), { ...cueLit.sink, highlightAttacks: true } as WorldSink);
+    expect(cueLit.parts).toEqual(cue.parts);
+  });
+});
+
+// The plan's numbers of the paint, by the names the data gives them (DV18; kit/REQUESTS.md R31).
+describe('the numbers by their names', () => {
+  it('the wash and what the switch adds are the plan\'s per cent, as shares', () => {
+    const from = proseNumber('mark_fill_from_pct');
+    const release = proseNumber('mark_fill_release_pct');
+    expect(n.washFrom).toBeCloseTo(from / 100, 12);
+    expect(n.washFrom + n.washClimb).toBeCloseTo(release / 100, 12);
+    expect(release).toBeGreaterThan(from);
+    const high = paintNumbers(true);
+    expect(high.washFrom).toBeCloseTo((from + proseNumber('highlight_mark_fill_add_pct')) / 100, 12);
+    expect(high.washFrom + high.washClimb).toBeCloseTo((release + proseNumber('highlight_mark_fill_add_pct')) / 100, 12);
+    expect(high.highlightDarkPt).toBe(proseNumber('highlight_dark_rim_add_pt'));
+  });
+
+  it('the edges: the dark edge in L, the pale edge its share and its floor in points, the surround\'s floor in device pixels', () => {
+    expect(n.darkL).toBe(proseNumber('danger_border_L'));
+    expect(n.paleShare).toBe(proseNumber('pale_edge_dark_share'));
+    expect(n.palePt).toBe(proseNumber('pale_edge_min_pt'));
+    expect(n.surroundPx).toBe(proseNumber('front_surround_min_px'));
+    expect(n.surroundL).toBe(settingNumber('front_surround_L'));
+    // No screen: the width in L. A screen whose pixel is long in L: the floor in pixels holds.
+    expect(widths(n, 1 / 32).surround).toBe(n.surroundL);
+    expect(widths(n, 1 / 32, true, 0).surround).toBe(n.surroundL);
+    const fine = n.surroundL / n.surroundPx / 4;
+    expect(widths(n, 1 / 32, true, fine).surround).toBe(n.surroundL);
+    const coarse = (n.surroundL / n.surroundPx) * 3;
+    expect(widths(n, 1 / 32, true, coarse).surround).toBeCloseTo(n.surroundPx * coarse, 12);
+    expect(widths(n, 1 / 32, false, coarse).surround).toBeCloseTo(n.surroundPx * coarse, 12);
+    // The painter hands the sink's pixel on: a front on a coarse screen is laid with the wider surround.
+    const card = CARDS.lane!;
+    const plain = recorder(1 / 32);
+    paintDanger(card, 0.4, false, plain.sink);
+    const wide = recorder(1 / 32);
+    paintDanger(card, 0.4, false, { ...wide.sink, pixelL: coarse } as WorldSink);
+    expect(wide.parts).not.toEqual(plain.parts);
+    const same = recorder(1 / 32);
+    paintDanger(card, 0.4, false, { ...same.sink, pixelL: fine } as WorldSink);
+    expect(same.parts).toEqual(plain.parts);
+  });
+
+  it('the fronts: the Disk\'s and the Cone\'s laws, the Cone\'s side, the plan\'s strength of the core', () => {
+    const d = { from: proseNumber('disk_front_from'), run: proseNumber('disk_front_run'), of: proseNumber('disk_front_of') };
+    const c = { from: proseNumber('cone_front_from'), run: proseNumber('cone_front_run'), of: proseNumber('cone_front_of') };
+    for (const t of [0, 0.25, 0.5, 1]) {
+      expect(diskShare(t)).toBeCloseTo((d.from + d.run * t) / d.of, 12);
+      expect(coneShare(t)).toBeCloseTo((c.from + c.run * t) / c.of, 12);
+    }
+    expect(diskShare(-1)).toBe(diskShare(0));
+    expect(coneShare(2)).toBe(coneShare(1));
+    expect(coneShare(1)).toBeCloseTo(1, 12);
+    expect(n.coneSideRad).toBeCloseTo((proseNumber('cone_arc_side_deg') * Math.PI) / 180, 12);
+    try {
+      expect(paintLook('plan')).toBe('plan');
+      expect(paintNumbers().coreStrength).toBe(proseNumber('core_stroke_strength'));
+    } finally {
+      paintLook('approved');
+    }
+  });
+
+  it('the neutral cue\'s two colours are the settings\'', () => {
+    expect(NEUTRAL.outer).toBe(parseInt(settingWord('neutral_cue_outer_rgb').slice(1), 16));
+    expect(NEUTRAL.inner).toBe(parseInt(settingWord('neutral_cue_inner_rgb').slice(1), 16));
+    expect(NEUTRAL.outer).not.toBe(NEUTRAL.inner);
+  });
+});
+
 describe('the source', () => {
   it('reads no wall clock and no chance, and types no colour of danger', () => {
     const dir = new URL('../../../src/world/marks/', import.meta.url);
@@ -391,5 +604,102 @@ describe('the source', () => {
       // The danger colours are the plan's table's: none is typed here.
       for (const c of Object.values(n.palette)) expect(text.toLowerCase(), f).not.toContain(c.toString(16).padStart(6, '0'));
     }
+  });
+});
+
+// The fault of main 7fcf9876 (the lead's mail of Dec 3, 2026, 7:50 AM MT): the scene laid a warning of the
+// look `entry` and the painter on main had no case for it, so the picture threw. The looks below are the
+// scene's own list (src/scenes/level/table.ts, casesOf: "every look and form a kind's row can be asked to
+// draw, as the model writes them"); none is typed here.
+describe('every look the scene can lay on a mark has a case and draws', () => {
+  const geometry = { x: 3, y: 4, x2: 6, y2: 5, size: 2, size2: 1, angle: 0.3, arc: 0.6, t: 0.5, value: 1 };
+  for (const [kind, look, painter] of MARK_ROWS) {
+    const listed = casesOf(kind as ItemKind);
+    const isList = listed.every(([l, f]) => !l.includes('\u0000') && !f.includes('\u0000'));
+    // A kind whose looks are no list of the scene (`ring`: its looks are words of the contract) is asked for
+    // the one look this part registers, read from its own row.
+    const cases: [string, string][] = isList ? listed.filter(([l]) => look === ANY || l === look) : look === ANY ? [] : [[look, '']];
+    it(`the row ${kind}${look === ANY ? '' : ` ${look}`}: the scene names its looks, ${cases.length} cases`, () => {
+      expect(cases.length).toBeGreaterThan(0);
+      for (const [l, form] of cases) {
+        const it0 = item(kind, { ...geometry, look: l, form });
+        const rec = recorder(1 / 32);
+        expect(() => painter(it0, rec.sink), `${kind} look "${l}" form "${form}"`).not.toThrow();
+        expect(rec.parts.length, `${kind} look "${l}" form "${form}" lays something`).toBeGreaterThan(0);
+        expect(unknownLooks(), `${kind} look "${l}" has a case`).not.toContain(`${kind} ${l}`);
+        if ((kind === 'hazard' || kind === 'warning') && l !== ENTRY_LOOK) expect(() => cardOf(it0), `cardOf, ${kind} look "${l}"`).not.toThrow();
+      }
+    });
+  }
+
+  it('a look nobody knows never throws the picture away: its plain circle is drawn and the look is said once', () => {
+    const said = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    try {
+      const strange = item('hazard', { ...geometry, look: 'spiral.Heavy', form: 'tell' });
+      expect(() => cardOf(strange)).toThrow(/no shape "spiral\.Heavy"/);
+      const first = recorder(1 / 32);
+      expect(() => hazard(strange, first.sink)).not.toThrow();
+      const again = recorder(1 / 32);
+      warning(item('warning', { ...geometry, look: 'spiral', form: 'tell' }), again.sink);
+      hazard(strange, again.sink);
+      // a circle of the mark's size at its place, as a danger mark: its wash lies on the middle and on no place beyond it
+      const round = recorder(1 / 32);
+      hazard(item('hazard', { ...geometry, look: 'circle.Heavy', form: 'tell' }), round.sink);
+      expect(first.parts).toEqual(round.parts);
+      expect(count(first.parts, geometry.x, geometry.y)).toBeGreaterThan(0);
+      expect(count(first.parts, geometry.x + geometry.size * 2, geometry.y)).toBe(0);
+      expect(said).toHaveBeenCalledTimes(2);
+      expect(String(said.mock.calls[0]![0])).toContain('spiral.Heavy');
+      expect(unknownLooks()).toEqual(['hazard spiral.Heavy', 'warning spiral']);
+    } finally {
+      said.mockRestore();
+    }
+  });
+
+  it('a palette word of the sink that the plan\'s table does not hold paints the setting\'s own and is said once', () => {
+    const said = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    try {
+      const own = paintNumbers(undefined, settingWord('danger_mark_palette'));
+      expect(paintNumbers(undefined, 'no such palette').palette).toEqual(own.palette);
+      expect(paintNumbers(undefined, 'no such palette').palette).toEqual(own.palette);
+      expect(said).toHaveBeenCalledTimes(1);
+      const sink = { ...recorder(1 / 32).sink, markPalette: 'no such palette' } as WorldSink;
+      expect(() => hazard(item('hazard', { ...geometry, look: 'circle.Heavy', form: 'tell' }), sink)).not.toThrow();
+    } finally {
+      said.mockRestore();
+    }
+  });
+});
+
+// The lead's mail of Dec 3, 2026, 7:55 AM MT (BUILD-28 2d): a swept shot's line is "as wide as the disk, round
+// at both ends, half a disk past the length and half a disk behind the origin"; the charge's lane of the
+// approved FX6-3 stays square. The item tells the two apart by the kind of its printed footprint (seam.ts).
+describe('the ends of a lane by the kind of its printed footprint', () => {
+  const lane = item('hazard', { look: 'capsule.Hit', form: 'tell', t: 0.5, x: 0, y: 0, x2: 4, y2: 0, size: 0.5 });
+  const marked = (mark: string): WorldItem => ({ ...lane, mark }) as WorldItem;
+
+  it('no word, `none`, `lane`, `stampede`, `clamp` and `fissure` are square; `boltLine` is the capsule, round at both ends', () => {
+    expect(cardOf(lane)).toMatchObject({ kind: 'lane', square: true });
+    for (const mark of ['lane', 'stampede', 'none', 'clamp', 'fissure', 'a word nobody knows']) expect(cardOf(marked(mark)), mark).toMatchObject({ square: true });
+    expect(cardOf(marked('boltLine'))).toMatchObject({ square: false });
+  });
+
+  it('a round line is as wide as the disk and reaches half a disk past each end, and no corner of the square is painted', () => {
+    const n = paintNumbers();
+    const grow = n.outsetL;
+    const r = lane.size + grow;
+    const round = recorder(1 / 32);
+    hazard(marked('boltLine'), round.sink);
+    const square = recorder(1 / 32);
+    hazard(lane, square.sink);
+    // on the axis, just inside half a disk past the far end and behind the origin: painted
+    expect(count(round.parts, 4 + r * 0.9, 0)).toBeGreaterThan(0);
+    expect(count(round.parts, -r * 0.9, 0)).toBeGreaterThan(0);
+    // beside the axis at the line's own half width: painted along the length
+    expect(count(round.parts, 2, r * 0.9)).toBeGreaterThan(0);
+    // the square's corner, beyond the round end: painted on the square lane, not on the round line
+    expect(count(square.parts, 4 + r * 0.9, r * 0.9)).toBeGreaterThan(0);
+    expect(count(round.parts, 4 + r * 0.9, r * 0.9)).toBe(0);
+    expect(count(round.parts, -r * 0.9, -r * 0.9)).toBe(0);
   });
 });

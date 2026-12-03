@@ -6,7 +6,8 @@ import type { WorldItem, WorldSink } from '../../../src/contracts/world';
 import { fieldNumberSize, settingNumber, views } from '../../../src/data/index';
 import { FLAG } from '../../../src/world/index';
 import { drop, hold, type FrameInfo, type PackJson } from '../../../src/world/sheets/pack';
-import { DIGIT_FRAMES, DIGIT_TALL_OF_EM, FIELD_PART, FIELD_UNIT_SETTING, HEALTH_FRAMES, STEP_OF_EM, fieldNumbers, fieldPictures, health, healthTopL, number, numberEmL, paintHealth } from '../../../src/world/marks/field';
+import { installField } from '../../../src/world/marks/index';
+import { DIGIT_FRAMES, DIGIT_TALL_OF_EM, FIELD_PART, FIELD_UNIT_SETTING, HEALTH_FRAMES, NUMBER_STYLES, STEP_OF_EM, faceOf, fieldNumbers, fieldPictures, health, healthTopL, number, numberEmL, paintHealth } from '../../../src/world/marks/field';
 
 interface Picture { frame: string; x: number; y: number; sx: number; sy: number; rot: number; tint: number; alpha: number; ax: number | undefined; ay: number | undefined; add: boolean }
 
@@ -108,6 +109,15 @@ describe('with the field\'s pictures held', () => {
     expect(a.pictures[0]!.sy / b.pictures[0]!.sy).toBeCloseTo(screen.numbersPt.big / screen.numbersPt.plain, 9);
   });
 
+  it('the two styles of a number have a plain colour in the data, and a style with none is told apart', () => {
+    const n = fieldNumbers();
+    expect(faceOf(NUMBER_STYLES.big)).toBe(n.big);
+    expect(faceOf(NUMBER_STYLES.plain)).toBe(n.plain);
+    expect(faceOf(NUMBER_STYLES.big)).not.toBeNull();
+    expect(faceOf(NUMBER_STYLES.plain)).not.toBeNull();
+    expect(faceOf('no such style')).toBeNull();
+  });
+
   it('a number\'s size is never under the floor in points of the screen, and no size of the type table is under it', () => {
     const n = fieldNumbers();
     const tiny = { pointL: 0.02, numbersPt: { big: 2, plain: 1 } };
@@ -195,6 +205,29 @@ describe('with the field\'s pictures held', () => {
     paintHealth(thin.sink, 0, 0, unitL, 1, 0.4);
     for (const p of thin.pictures) expect(p.alpha).toBe(0.4);
     expect(paintHealth(recorder().sink, 0, 0, 0, 1)).toBe(false);
+  });
+
+  it('the row `health` (R38): registered with the numbers for any look and form; a body that cannot be aimed at wears it faint; nothing is turned', () => {
+    const seen: string[] = [];
+    const painters: unknown[] = [];
+    expect(installField((kind, look, form, painter) => { seen.push(`${kind}|${look}|${form}`); painters.push(painter); })).toBe(true);
+    expect(seen).toEqual(['number|*|*', 'health|*|*']);
+    expect(painters).toEqual([number, health]);
+    const plain = recorder();
+    health(item({ x: 2, y: 5, size: unitL, value: 0.6 }), plain.sink);
+    const faint = recorder();
+    health(item({ x: 2, y: 5, size: unitL, value: 0.6, flags: FLAG.untargetable }), faint.sink);
+    expect(faint.pictures.length).toBe(plain.pictures.length);
+    faint.pictures.forEach((p, i) => {
+      expect({ ...p, alpha: 1 }).toEqual(plain.pictures[i]);
+      expect(p.alpha).toBeGreaterThan(0);
+      expect(p.alpha).toBeLessThan(1);
+    });
+    // The other flags of a body are not the bar's: they change nothing.
+    const other = recorder();
+    health(item({ x: 2, y: 5, size: unitL, value: 0.6, flags: FLAG.big | FLAG.crit }), other.sink);
+    expect(other.pictures).toEqual(plain.pictures);
+    for (const p of [...plain.pictures, ...faint.pictures]) expect(p.rot).toBe(0);
   });
 
   it('the top of the health mark over the bar\'s middle is the top of the track as it is laid (R39)', () => {

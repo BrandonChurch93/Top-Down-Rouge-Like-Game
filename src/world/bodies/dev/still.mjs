@@ -15,6 +15,20 @@
 //                          painter on, and the first of them with the painter off (death-<window>-<n>.png, DEATH.json)
 //   --part body-x-elite    with --death: only a death of that part (an elite's: one still a key, at the key's middle)
 //   --within 300           with --death: how many seconds past that second a death is waited for (90 where none is given)
+//   --act 200              instead of the stills: ride to that second, then on to the first painted body that plays its
+//                          attack card whole well inside the view, as the rules say it (Enemy.act): the tell, the
+//                          strike and the recovery of each cut; then the same run again from its start (the rules are
+//                          seeded) with a still at the middle and the last tick of each tell, the first tick and
+//                          the middle of each strike and the middle of each recovery, the painter on, and the
+//                          first of them with the painter off (act-<window>-<n>-<state>.png, ACT.json)
+//   --cuts 2               with --act: how many cuts the card must play (1 where none is given; a pair's is 2)
+//   --part, --within       with --act as with --death
+//   --meet                 the page's rider rides towards an elite of a painted body once one lives, and stands still
+//                          while it attacks (else he rides his slow round, and no elite of LA1.1 catches him); the run is
+//                          then started with the contract's test switch keptAlive (RunStart, R11): he does not die
+//   --cross                as --meet, and with the elite of --part he stands through its tell, rides off along the
+//                          line from it through its strike and stands through its recovery, so that a pair that is
+//                          cut in twice finds him in range for its second cut (ENEMIES-behaviours.md l.141, l.147)
 //   --clip 5              also the frames of that many seconds at the wide window, Hook on (out/work/bodies/clip/)
 // The page is served by the pinned Vite from the source, with no build: nothing here is in dist/.
 // The browser is the machine's own Chromium through playwright-core, headless, as tools/still.mjs has it.
@@ -36,6 +50,11 @@ const seed = typeof a.seed === 'string' ? Number(a.seed) : 1;
 const second = typeof a.at === 'string' ? Number(a.at) : 30;
 const clipS = typeof a.clip === 'string' ? Number(a.clip) : 0;
 const OUT = typeof a.out === 'string' ? a.out : 'out/work/bodies';
+/** --meet: the meeting rider, in a run started with the contract's test switch `keptAlive` (he rides into the swarm). */
+const CROSS = a.cross !== undefined;
+const MEET = a.meet !== undefined || CROSS;
+const RIDER = CROSS ? 'cross' : MEET ? 'meet' : 'round';
+if (CROSS && typeof a.part !== 'string') throw new Error('--cross needs --part: the elite whose lane is crossed');
 const PAGE = '/src/world/bodies/dev/index.html';
 /** The ground of the strips: the page's own flat colour (proof.py takes it as the median of FX7-1's grass). */
 const GROUND = typeof a.ground === 'string' ? parseInt(a.ground, 16) : 0x626e24;
@@ -59,6 +78,7 @@ const { browser, version, drawing } = await launch({ gpu: Boolean(a.gpu) });
 let failed = false;
 const facts = [];
 const deaths = [];
+const acts = [];
 const save = (file, url) => { const bytes = pngBytes(url); writeFileSync(at(file), bytes); return createHash('sha256').update(bytes).digest('hex'); };
 
 try {
@@ -80,7 +100,7 @@ try {
     await page.goto(base + PAGE);
     await page.waitForFunction(() => Boolean(window.bodiesDev), null, { timeout: 60000 }).catch(() => { throw new Error(`the bodies page did not start: ${errors.join(' | ') || 'no error was given'}`); });
     const loaded = await page.evaluate(() => window.bodiesDev.load());
-    await page.evaluate(([s]) => window.bodiesDev.startRun('computer', s), [seed]);
+    await page.evaluate(([s, m, k, p]) => { window.bodiesDev.ride(m, p); window.bodiesDev.startRun('computer', s, k); }, [seed, RIDER, MEET, CROSS ? a.part : null]);
     if (typeof a.probe === 'string') {
       // which second shows the crowd: the boars in the view at each second named, and nothing else
       for (const sec of a.probe.split(',').map(Number)) {
@@ -116,6 +136,40 @@ try {
       await context.close();
       continue;
     }
+    if (typeof a.act === 'string') {
+      const from = Number(a.act);
+      const within = typeof a.within === 'string' ? Number(a.within) : 90;
+      const only = typeof a.part === 'string' ? a.part : null;
+      const cuts = typeof a.cuts === 'string' ? Number(a.cuts) : 1;
+      const start = await page.evaluate(([sec]) => { const got = window.bodiesDev.rideTo(sec); window.bodiesDev.paint('on'); return got; }, [from]);
+      const hz = Math.round(start.tick / start.clockS);
+      const rode = await page.evaluate(([w, n, p]) => window.bodiesDev.rideToAct(w, n, p ?? undefined), [within, cuts, only]);
+      const found = rode.found;
+      const onTheWay = `attacks of painted bodies that ended on the way, by part and cut: ${Object.entries(rode.seen).map(([k, n]) => `${k} x${n}`).join(', ') || 'none'}; of the kind asked, out of the frame ${rode.missed.outOfFrame}, not whole ${rode.missed.notWhole}`;
+      if (!found) { failed = true; console.error(`bodies still: ${name}: no painted body${only ? ` of ${only}` : ''} played a card of ${cuts} cut${cuts > 1 ? 's' : ''} whole and well inside the view within ${within} s of second ${from} (the ride stood at tick ${rode.tick}${rode.end ? `, the run ended: ${rode.end}` : ''}); ${onTheWay}`); await context.close(); continue; }
+      console.log(`bodies still: ${name}: ${found.part} (${found.form}, id ${found.id}) played "${found.card}": ${found.stages.map((g) => `${g.state} ${g.since} to ${g.until}`).join(', ')}; ${onTheWay}`);
+      // the same run again from its start: the rules are seeded, so the same body plays the same card on the same ticks
+      await page.evaluate(([s, k]) => { window.bodiesDev.startRun('computer', s, k); window.bodiesDev.paint('on'); }, [seed, MEET]);
+      const moments = found.stages.flatMap((g) => {
+        const mid = Math.floor((g.since + g.until) / 2);
+        const ticks = g.state === 'tell' ? [['middle', mid], ['last', g.until - 1]] : g.state === 'strike' ? [['first', g.since], ['middle', mid]] : [['middle', mid]];
+        return ticks.filter(([, t], i, all) => all.findIndex(([, u]) => u === t) === i).map(([at, tick]) => ({ ...g, at, tick }));
+      });
+      for (const [k, m] of moments.entries()) {
+        for (const mode of k === 0 ? ['off', 'on'] : ['on']) {
+          const shot = await page.evaluate(([t, h, mo, id]) => { const rode = window.bodiesDev.rideTo((t - 0.5) / h); window.bodiesDev.paint(mo); window.bodiesDev.show(0); const url = window.bodiesDev.png(0); window.bodiesDev.paint('on'); window.bodiesDev.show(0); return { url, tick: rode.tick, at: window.bodiesDev.where(id) }; }, [m.tick, hz, mode, found.id]);
+          const file = `${OUT}/act-${name}-${String(k + 1).padStart(2, '0')}-cut${m.cut + 1}-${m.state}-${m.at}-${mode}.${STILL_KIND}`;
+          if (shot.tick !== m.tick || !shot.at) { failed = true; console.error(`bodies still: ${name}: tick ${m.tick} was not shown (the run stood at ${shot.tick}; the body ${shot.at ? 'was' : 'was not'} handed to its painter)`); }
+          // the painter must be handed the state the rules were in, and lay a key of that state's clip
+          const clip = { tell: 'windup', strike: 'strike', recover: 'recovery' }[m.state];
+          if (mode === 'on' && shot.at && (shot.at.state !== m.state || !shot.at.key.startsWith(`${clip}-`))) { failed = true; console.error(`bodies still: ${name}: tick ${m.tick}: the rules say ${m.state}, the scene handed "${shot.at.state}", the painter laid "${shot.at.key}"`); }
+          acts.push({ file, window: name, width, height, seed, tick: m.tick, clockS: m.tick / hz, painter: mode, body: found.look, form: found.form, part: found.part, id: found.id, card: found.card, cut: m.cut + 1, state: m.state, at: m.at, since: m.since, until: m.until, handed: shot.at, pxPerL: start.pxPerL, sha256: save(file, shot.url) });
+        }
+      }
+      if (errors.length) { failed = true; console.error(`bodies still: errors of the page at ${name}: ${errors.join(' | ')}`); }
+      await context.close();
+      continue;
+    }
     const got = await page.evaluate(([sec]) => window.bodiesDev.rideTo(sec), [second]);
     if (got.end !== 'reached') { failed = true; console.error(`bodies still: ${name}: second ${second} was not reached (${got.end})`); }
     for (const mode of ['off', 'on', 'hook', 'bare']) {
@@ -133,6 +187,7 @@ try {
     }
     // The strips of each body alone, at this window's pixels a L: 100 percent and 400 percent.
     const bodies = await page.evaluate(() => window.bodiesDev.bodies);
+    const mids = (starts, total) => starts.map((s, k) => (s + (k + 1 < starts.length ? starts[k + 1] : total)) / 2);
     const mid = (starts, total, from) => starts.map((s, k) => ({ hook: from + (s + (k + 1 < starts.length ? starts[k + 1] : total)) / 2 }));
     for (const { id, part, elite, hook, clips } of bodies) {
       const short = part.replace(/^body-[a-z0-9]+-/, '');
@@ -140,19 +195,21 @@ try {
         // each key of the attack at the middle of its time; then the last tick of the tell and the first of the strike (the snap)
         hook: [...mid(hook.keys.windup, hook.tell, 0), ...mid(hook.keys.strike, hook.strike, hook.tell), ...mid(hook.keys.recovery, hook.recovery, hook.tell + hook.strike)],
         snap: [{ hook: hook.tell - 2 }, { hook: hook.tell - 1 }, { hook: hook.tell }, { hook: hook.tell + 1 }],
-        walk: [0, 1, 2, 3].map((k) => ({ walk: (clips.move * (k + 0.5)) / 4 })),
+        // every key of the walk at its middle: 4 of a regular, 6 of an elite
+        walk: mids(clips.moveStarts, clips.move).map((t) => ({ walk: t })),
         // the death: each key at its middle; then, of an elite's last key, the rim half gone dark and the body half gone
         // each key at its middle; an elite's last key at five moments in the order of time (its rim goes dark
         // over the key's first half, the body goes over the second)
         death: [...clips.deathStarts.map((s, k) => ({ death: (s + (k + 1 < clips.deathStarts.length ? clips.deathStarts[k + 1] : clips.death)) / 2 })).slice(0, elite ? -1 : undefined), ...(elite ? [0, 1 / 6, 1 / 3, 1 / 2, 3 / 4].map((q) => ({ death: clips.deathStarts.at(-1) + (clips.death - clips.deathStarts.at(-1)) * q })) : [])],
-        rest: [{ idle: clips.idle / 4 }, { idle: (clips.idle * 3) / 4 }, { arrival: clips.arrival / 6 }, { arrival: clips.arrival / 2 }, { arrival: (clips.arrival * 5) / 6 }, { hit: 0 }, { hit: clips.hit * 0.75 }, { death: clips.death / 6 }, { death: clips.death / 2 }, { death: clips.death * 0.7 }],
+        // every key of the idle, the arrival and the hit at its middle (the hit's first at its first tick, where the flash is), and three moments of the death
+        rest: [...mids(clips.idleStarts, clips.idle).map((t) => ({ idle: t })), ...mids(clips.arrivalStarts, clips.arrival).map((t) => ({ arrival: t })), ...mids(clips.hitStarts, clips.hit).map((t, k) => ({ hit: k === 0 ? 0 : t })), { death: clips.death / 6 }, { death: clips.death / 2 }, { death: clips.death * 0.7 }],
       };
       // an elite's head on its own layer (the crest): the first key of the walk from its first tick to its
       // last and the second key's first tick; then the same of the tell's first key and of the strike's
       const through = (make, from, to) => [0, 1 / 4, 1 / 2, 3 / 4, 31 / 32].map((q) => make(from + (to - from) * q)).concat([make(to)]);
       if (elite) {
         strips.crest = [
-          ...through((t) => ({ walk: t }), 0, clips.move / 4),
+          ...through((t) => ({ walk: t }), clips.moveStarts[0], clips.moveStarts[1]),
           ...through((t) => ({ hook: t }), hook.keys.windup[0], hook.keys.windup[1]),
           ...through((t) => ({ hook: hook.tell + t }), hook.keys.strike[0], hook.keys.strike[1]),
         ];
@@ -167,15 +224,15 @@ try {
         }
       }
     }
-    // the veteran ring (LR202) round each elite: the walk again, as a veteran
+    // the veteran ring (LR202) round each elite: the walk again, as a veteran, the ring's lines at this window's width
     for (const { id, part, elite, clips } of bodies) {
       if (!elite) continue;
       const short = part.replace(/^body-[a-z0-9]+-/, '');
-      const moments = [0, 1].map((k) => ({ walk: (clips.move * (k + 0.5)) / 4 }));
+      const moments = mids(clips.moveStarts, clips.move).slice(0, 2).map((t) => ({ walk: t }));
       for (const zoom of [1, 3]) {
-        const s = await page.evaluate(([m, px, z, g, b]) => window.bodiesDev.strip(m, px, z, g, 1, b, true), [moments, got.pxPerL, zoom, GROUND, part]);
+        const s = await page.evaluate(([m, px, z, g, b, w]) => window.bodiesDev.strip(m, px, z, g, 1, b, true, w), [moments, got.pxPerL, zoom, GROUND, part, width]);
         const file = `${OUT}/strip-${name}-${short}-veteran-${zoom}x.${STILL_KIND}`;
-        facts.push({ file, window: name, body: id, part, elite, veteran: true, width: s.width, height: s.height, pxPerL: got.pxPerL, zoom, strip: 'veteran', moments, frames: s.frames, sha256: save(file, s.url) });
+        facts.push({ file, window: name, body: id, part, elite, veteran: true, windowWidthPx: width, width: s.width, height: s.height, pxPerL: got.pxPerL, zoom, strip: 'veteran', moments, frames: s.frames, sha256: save(file, s.url) });
       }
     }
     console.log(`bodies still: ${name}: strips hook, snap, walk, death, rest at 1x and 4x (an elite's 3x) of ${bodies.map((b) => b.part).join(', ')}`);
@@ -200,7 +257,8 @@ try {
     await context.close();
   }
   const pack = JSON.parse(readFileSync(at(`${OUT}/pack/la1/pack.json`), 'utf8'));
-  if (typeof a.death === 'string') writeFileSync(at(`${OUT}/DEATH.json`), JSON.stringify({ browser: version, drawing, seed, from: Number(a.death), packPxPerL: pack.pxPerL, stills: deaths }, null, 2) + '\n');
+  if (typeof a.act === 'string') writeFileSync(at(`${OUT}/ACT.json`), JSON.stringify({ browser: version, drawing, seed, from: Number(a.act), rider: RIDER, keptAlive: MEET, packPxPerL: pack.pxPerL, stills: acts }, null, 2) + '\n');
+  else if (typeof a.death === 'string') writeFileSync(at(`${OUT}/DEATH.json`), JSON.stringify({ browser: version, drawing, seed, from: Number(a.death), packPxPerL: pack.pxPerL, stills: deaths }, null, 2) + '\n');
   else if (typeof a.probe !== 'string') writeFileSync(at(`${OUT}/FACTS.json`), JSON.stringify({ browser: version, drawing, seed, second, packPxPerL: pack.pxPerL, stills: facts }, null, 2) + '\n');
   console.log(`bodies still: ${version}, ${drawing}`);
 } finally {

@@ -863,7 +863,9 @@ export function tellSOf(c: CardCtx, card: LordCard): number {
 
 /** True when the marks a card has laid leave the rider a way out in its tell (l.30): a card's own try of a placement. */
 export function answerable(c: CardCtx, card: LordCard): boolean {
-  const shapes = laid(c).map((h) => h.shape);
+  // A mark that is a preview yet ("shown as an outline only and cannot hurt yet", types.ts HazardMark.preview)
+  // closes no floor: it is left out until its card clears the key.
+  const shapes = laid(c).filter((h) => h.mark?.preview !== true).map((h) => h.shape);
   if (shapes.length === 0) return true;
   // "Recheck LR29 at the follow-up lock against the full current mark and revised rider position" (l.33): a
   // mark the card before left live counts with the card's own.
