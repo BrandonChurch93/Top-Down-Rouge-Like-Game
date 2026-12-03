@@ -1,6 +1,95 @@
 # J, the bosses (boss_builder): reports, newest on top
 
-## J BED on B INSIDE: the two riders at the giant, the switch on and off (Dec 3, 2026, 4:48 AM MT)
+## J POSE ae17e97c on main 4d7e88cd (Dec 3, 2026, 5:14 AM MT)
+
+Branch agent/boss. It holds origin/main 4d7e88cd (T26; the merge 56c10297) and BOSSES P3 c1777721. It does not
+hold J2's newer revs (origin/agent/boss-2 b8a5caf8), DV17 or B INSIDE. Code: ff6c3c0c (J POSE), 5bc0f28e (land
+3), 09ca5806 and 24a6d364 (land 6), 5c613430 (the shown spot's test), 799c4a0b (the two events behind a
+switch), ae17e97c (the steerer's test, tests only).
+
+### MEASURED
+
+- On 799c4a0b, a clean worktree: `npm test` exit 0: 352 files passed, 0 failed; 4,739 tests passed, 0 failed,
+  92 skipped, 14 todo. `npm run build` exit 0. `npx tsc --noEmit -p .` exit 0.
+- On ae17e97c (799c4a0b and tests/sim/boss/over-ride.test.ts alone): `npx tsc --noEmit -p .` exit 0;
+  `npx vitest run tests/sim/boss`: 68 files passed, 949 passed, 0 failed, 10 skipped, 11 todo. No whole run
+  on it (the lead's word of 5:07 AM MT: tests/sim/boss only).
+- A red found by the first whole run (on 24a6d364, before the switch) and its cure: 3 failed tests, the
+  every-tick rides of tests/sim/integration (run-every-tick, run-wide, run-wide-block), each "an event of
+  no kind of the contract: ringFell". The bed knows an event by EVENT_TYPES alone (bed.ts, KINDS) and the
+  cut's new names stand in CONTRACT_3_EVENTS. The bed is not mine. Stand-in on my side: TELLS_NEW_EVENTS
+  (src/sim/boss/index.ts l.1985), off: neither bossEscaped nor ringFell is sent. With it on (not committed
+  so): death.test.ts and roles.test.ts, 51 passed, the events as the contract writes them.
+
+### What it holds, and where each is written (src/sim/boss/index.ts)
+
+- BossFight.role, 'giant' or 'boss', at the warning (l.2164, fightRole l.1995); on bossWarning (l.2169) and
+  on ringLocked (l.378). A lord's row is the lords' own: my index.ts writes nothing there (their wrapper
+  calls lordWarning, lordMove, lordDamage and lordRest in place of mine; STATED, read in lords/index.ts).
+- BossFight.pose on every tick and at a Rise again (showFight l.2028: l.2034, l.2040, l.2054; '' at the last
+  boss's death, l.1913). Words: entry, approach, tell, strike, recovery, rest, opening, wallStun; through a
+  signature's own opening or beat its word (wrongFoot, graftSplit, graft; earned and sign where it names
+  none). For a role of the kit: entry, then the phase word of the role's own bag.
+- Enemy.act on the fight's body (l.2041 for a role, l.2055 for a giant and the Breaker): state, since, until,
+  card, dir.
+- BossFight.ringShown and ringShownOff: at the warning's first tick (l.2166, l.2167) and on every tick
+  (l.2030, l.2031), the same numbers as fight.own's two, which stay until the lead's word.
+  tests/sim/boss/ringshown.test.ts, "near a prop ...": both pairs equal on the tick the fight is made, on
+  every tick of a warning with a prop at the wall and a second that comes to stand partway through it or
+  on its last tick but one, and through the glide the lock leaves; it fails when the contract's pair is
+  not written (tried).
+- Hazard.card on every hazard of the frame's own attacks (l.1196).
+- bossEscaped and ringFell (l.1861, l.1862, l.1912, l.1933), behind TELLS_NEW_EVENTS, off (above).
+- The Breaker's signature of land 3, Bellside Sinkhole (src/sim/boss/breaker-la3.ts; LA3-blighted-mire.md
+  l.31 to l.36), and of land 6, Cracked Step Plates (src/sim/boss/breaker-la6.ts; LA6-ashen-citadel.md l.27
+  to l.31), on new seams of breaker.ts (locked, struck, recovering, tick, over) and BreakerNow.raw. 15 and
+  13 tests.
+- tests/sim/boss/helpers.ts: `inside` takes the contract's AnyShape (A's line, l.349: done); the fixture's
+  field ends a barrier at its `until` (fieldStep), the stand-in for the field's own step.
+- tests/sim/boss/over-ride.test.ts (the lead's order of 5:07 AM MT, for B INSIDE 2): the steerer's test
+  reads the rider's SOLID_INSIDE off the module (absent is off). On: no lock finds him inside the body. Off:
+  locks do, and rule 6 is ridden from them. "Inside" is over the body by more than the soft shove takes him
+  out in one tick (enemy_sep_push_L_s / stepHz). MEASURED in a scratch tree (never pushed), this file alone,
+  4 passed each time: on this branch (no switch): 56 locks over, 10 inside, 56 ridden, 0 hits; with
+  178c0b73, on: 2 over, 0 inside, 2 ridden, 0 hits; with a1d037ad, on: 0, 0, 0, 0; with a1d037ad and the
+  switch set off: 56, 10, 56, 0. Rule 6 itself is asked with the knight put over the body (160 locks, 0
+  hits, on all four).
+  Why not "none over the body" to the last bit: on 178c0b73 two locks of the Breaker find him 0.0022 L over
+  its rim, so that asking is red on 178c0b73 and cannot be green on both, as the order asks.
+
+### PICKS (14 new, and one stand-in)
+
+- src/sim/boss/index.ts (3): fight.role's words 'giant' and 'boss' (the contract's example reads 'breaker');
+  since and until of an act in a phase of no attack are that phase's own; `card` of a role's act is read
+  off the role's bag where its builder writes one, '' where not.
+- src/sim/boss/breaker-la3.ts (6): the bell arm is the Colossus's right, the lip a quarter turn on from its
+  facing; the lip's width is measured along the rim; the lip fits where the rider's body at its ends and
+  middle is inside the ring's wall with no solid between, else plain B2; he reaches the lip between the
+  disk's rim and one rider's body beyond it, within the arc; open_s counts from the recovery's first tick;
+  a Rise again takes the lip off and leaves the disk.
+- src/sim/boss/breaker-la6.ts (5): a cooled plate stays until it is shattered or the fight ends; "under the
+  ring" is any overlap, and the kit alone chooses and aims the Smash; the plates that count are those cooled
+  at the lock; a crack that burns at a shatter cools from that tick; at a Rise again burning cracks cool
+  from that tick and plates stay.
+- STAND-IN: TELLS_NEW_EVENTS off (above); twinSkidS in kit.ts until DV17 is on main.
+
+### NOT DONE
+
+- attackBeat, bossBeat, hazardEnded; `dread` on bossWarning; BossFight.phase; the form `part` (role.ts
+  PART_FORM is J2's and reads 'event'); ring.gates and ring.next.
+- bossEscaped and ringFell are not sent (the switch).
+- LoopOwn.card of the roles (J2's): a role's act carries card ''.
+- The Breaker's signatures of lands 4, 5, 7 and 8: their cards hold measures the data does not name yet
+  (asked of the data agent, 4:33 AM MT). Land 7 also needs a stone the field raises, land 8 a solid that rolls.
+- Cracked Step Plates: "Graze once per second inside" (LA6 l.28) waits for a name of that second; the crack
+  is a hazard with no clock of its own.
+- Bellside Sinkhole's disk stands only where the field has `raise` (the contract's optional call): B's field
+  has none yet (STATED), so in a real ride no disk stands; the lip and the longer opening need the disk.
+- The seam of Crossed Graft is unseen by the scene (BossFight.grounds, CONTRACT 4, N4): a NOT DONE of the
+  look, not of the rules.
+- No picture was looked at.
+
+## J BED on B INSIDE: the two riders at the giant, the switch on and off (Dec 3, 2026, 4:47 AM MT)
 
 The lead's order of 4:38 AM MT (the manager's BUILD-22 point 1 and BUILD-23 point 2). Run in a scratch tree
 that holds agent/boss d28ec7cd and origin/agent/rider-field 178c0b73 (merged there; never pushed, never
@@ -57,24 +146,6 @@ What the lines say:
 
 NOT DONE: the six no-upgrades rides beside their lines of today (not in the order of 4:38; no whole run).
 The second fight (the Breaker) was reached only by the middle rider with the switch off; no line of it here.
-
-## J HELD: J POSE and Bellside Sinkhole, built and not on this branch yet (Dec 3, 2026, 4:30 AM MT)
-
-Both are built over CONTRACT 3 (EnemyAct, BossFight.pose and role, Hazard.card, bossEscaped, ringFell,
-field.raise and lower, Barrier), which origin/main does not hold: main is 4db6db71 (1f6cef35 and records). They
-are kept in a scratch tree of mine over origin/trial/t24 (read only, never merged here, never pushed) and come
-onto this branch when the lead's mail says the trial landed. Nothing below is on agent/boss.
-
-- J POSE (the lead's order R19, 4:03 AM MT): fight.role, fight.pose, Enemy.act, fight.ringShown and
-  ringShownOff, Hazard.card, the events bossEscaped and ringFell.
-- Bellside Sinkhole, land 3 (LA3-blighted-mire.md l.31 to l.36): breaker-la3.ts, four new seams of the Breaker
-  (locked, struck, recovering, over), 15 tests.
-- MEASURED in the scratch tree, on the two together: `npx tsc --noEmit -p .` exit 0; `npx vitest run
-  tests/sim/boss`: 72 files, 70 passed, 2 failed; 1,046 passed, 2 failed, 10 skipped, 16 todo. The two red
-  files are not mine and the trial after carries their cures: lords/clear.test.ts (2 tests) and
-  runner-la7.test.ts (a suite with no test in it).
-- NOT MEASURED: the whole `npm test` and `npm run build` on either (the lead's word of 4:17 AM MT: no whole
-  run before the trial lands).
 
 ## J BOSSES P3, code f2f5851a on main 1f6cef35 (Dec 3, 2026, 4:10 AM MT)
 
