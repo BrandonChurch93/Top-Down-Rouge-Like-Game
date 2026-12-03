@@ -1445,9 +1445,10 @@ function cutAim(state: State, kit: Kit, own: BossOwn, boss: Enemy): number {
  * point 3), as for the Giant Hook.
  * The manager's addendum 010 (kit/addenda/010-a-giant-against-its-body.md), rule 1: "At giant size the
  * inherited rush has no near end. The When of the Giant Cut-in and the When of the Giant Ram hold from the
- * row's far end down to the touch and nearer. Nothing else of the two rows changes". So the rows' near ends
- * (`fromL` of the kit, the plan's 1.05 and 1.65 L) are read by nothing here; rule 3 lays the two as named
- * overrides of the data, which is the data's to do, and with them the value read would be no near end too.
+ * row's far end down to the touch and nearer. Nothing else of the two rows changes". Rule 3 lays the two near
+ * ends as named overrides of the data, and the kit reads the range by those names (kit.ts, giantCutIn and
+ * giantRam: `giant_cut_in_from_L`, `giant_ram_from_L` and their far ends): the near end read here is the
+ * data's, which holds none, and the rows' own near ends (the regulars') are read by nothing.
  * The range is measured from centre to centre (addendum 010, rule 6: "A When's range is measured from the
  * giant's middle to the rider's middle").
  * PICK (l.227 "a passable straight path"; no line says how long): as the Cut-in's clear flank, a run of at
@@ -1459,7 +1460,7 @@ function lungeHolds(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, move:
   const c = move === 'cutin' ? kit.giant.cutin : kit.giant.ram;
   const rider = state.rider.pos;
   const away = dist(rider, boss.pos);
-  if (away > c.toL) return false;
+  if (away < c.fromL || away > c.toL) return false;
   const l = lungeFrom(state, ctx, fight, boss, c, boss.pos, lungeAim(state, kit, own, boss, move));
   return l !== null && wayOut(state, ctx, fight, kit, rider, tellOf(kit, own, c), laneMark(lungeTold(c, l)));
 }

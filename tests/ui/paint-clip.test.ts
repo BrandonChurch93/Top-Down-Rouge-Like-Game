@@ -8,6 +8,7 @@ import type { LayoutFile } from '../../src/ui/layouts';
 import type { Kit } from '../../src/ui/paint';
 import { layoutWindow, referenceInsets, referenceSize } from '../../src/ui/window-rule';
 import type { Family, Rect } from '../../src/ui/window-rule';
+import { iconStrokes } from '../../src/ui/icon-strokes';
 import { NO_KIT } from '../../src/ui/kit-register';
 import { nameOf, words } from '../../src/ui/words';
 import { everyElement, layoutsOf, screenFolders } from './fit/walk';
@@ -34,11 +35,13 @@ describe('the painter and a part in sight (Item.clip)', () => {
     pixi = await import('pixi.js');
     paint = await import('../../src/ui/paint');
     kit = { register: NO_KIT, texture: () => undefined, face: () => paint.STAND_IN_FACE, stamp: () => 0, ready: Promise.resolve(), faults: () => [] };
-    // Node has no canvas to measure a word on: the word is made and laid unmeasured; its mask is what is read here.
+    // Node has no canvas to measure a word on: the word is made and laid unmeasured (a word with an icon beside it
+    // is asked its size: it is told its room's); its mask is what is read here.
     Painter = class extends paint.ScreenPainter {
       protected override word(item: Item & { kind: 'text' }) {
         const made = new pixi.Text({ text: item.text });
         made.label = item.text;
+        Object.defineProperties(made, { width: { value: item.rect.width }, height: { value: item.rect.height } });
         return made;
       }
     };
@@ -100,6 +103,7 @@ describe('the painter and a part in sight (Item.clip)', () => {
   it('in every carried file with a window that cuts: each word or mark that carries a clip is drawn under a mask of it, and no other', () => {
     let files = 0;
     let masked = 0;
+    let stoodFor = 0;
     const kinds: Record<string, number> = {};
     for (const folder of screenFolders()) for (const { name, file } of layoutsOf(folder)) {
       if (!everyElement(file).some(({ el }) => el.clip !== undefined && el.clip !== false)) continue;
@@ -107,7 +111,15 @@ describe('the painter and a part in sight (Item.clip)', () => {
       const ref = referenceSize(family);
       const win = { name: null, width: ref.width * ref.pxPerPt, height: ref.height * ref.pxPerPt, deviceScale: ref.pxPerPt, touch: family !== 'computer', insets: referenceInsets(family) };
       const made = compose(file as LayoutFile, layoutWindow(win), { overScene: false, words, nameOf, deviceScale: win.deviceScale });
-      const carried = made.items.filter((item) => item.clip !== undefined);
+      // An icon drawn by strokes (src/ui/icon-strokes.ts) stands for its stand-in ring, the item after its box: one mark, one mask.
+      const stood = (at: number): boolean => {
+        const [box, ring] = [made.items[at - 1], made.items[at]!];
+        if (box === undefined || box.kind !== 'rect' || ring.kind !== 'ring' || ring.stroke === null) return false;
+        const part = (box as { piece?: { part: string } }).piece?.part;
+        return part !== undefined && iconStrokes(part, box.rect) !== null && (['x', 'y', 'width', 'height'] as const).every((side) => box.rect[side] === ring.rect[side]);
+      };
+      const carried = made.items.filter((item, at) => item.clip !== undefined && !stood(at));
+      stoodFor += made.items.filter((item, at) => item.clip !== undefined && stood(at)).length;
       if (carried.length === 0) continue;
       files += 1;
       const painter = new Painter(kit);
@@ -120,6 +132,6 @@ describe('the painter and a part in sight (Item.clip)', () => {
       painter.destroy();
     }
     expect(files).toBeGreaterThan(0);
-    console.log(`paint-clip: ${files} carried files hold an item with a clip; ${masked} drawn under a mask (${Object.entries(kinds).map(([k, n]) => `${k} ${n}`).join(', ')})`);
+    console.log(`paint-clip: ${files} carried files hold an item with a clip; ${masked} drawn under a mask (${Object.entries(kinds).map(([k, n]) => `${k} ${n}`).join(', ')}); ${stoodFor} stand-in rings left out for an icon drawn by strokes`);
   });
 });

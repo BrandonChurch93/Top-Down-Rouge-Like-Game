@@ -105,6 +105,7 @@ describe('a solid prop a lord\'s ring cleared', () => {
     const { model, state, solids } = begin();
     step(model, state);
     const kindsBefore = copy(model.list(state, 0)).map((item) => item.kind);
+    const notStatus = (kind: string): boolean => kind !== 'status';
     expect(kindsBefore.some((kind) => DANGER_KINDS.includes(kind))).toBe(true);
     for (const so of solids) clear(so, state.clock.tick);
     for (let k = 0; k < CLEARED_SHOW_TICKS; k++) {
@@ -115,7 +116,10 @@ describe('a solid prop a lord\'s ring cleared', () => {
         expect(lastSolid).toBeGreaterThanOrEqual(0);
         expect(firstDanger).toBeGreaterThan(lastSolid);
         // No flash, no ring, no burst, no spark, no number: the list holds the kinds it held, each as often.
-        expect(kinds).toEqual(kindsBefore);
+        // A body's status marks lie right after it (R62), so they move among the bodies as the bodies' own
+        // order by y does between two ticks: they are counted, and the others are held to their order.
+        expect(kinds.filter(notStatus)).toEqual(kindsBefore.filter(notStatus));
+        expect(kinds.length).toBe(kindsBefore.length);
       }
       step(model, state);
       expect(model.takeSignals()).toEqual([]);

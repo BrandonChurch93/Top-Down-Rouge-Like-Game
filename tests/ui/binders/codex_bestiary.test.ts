@@ -16,7 +16,7 @@ import owed from './codex_owed.json';
 import { freshRunUi } from '../../../src/ui/flow';
 import { hasWords, nameOf, words } from '../../../src/ui/words';
 import { WINDOWS, boundBy, everyFile, familyOf, fileOf, inWindow, momentsOf, said, wordFaults } from './screens3_helpers';
-import { BACK, PAGED, closed, pagedIn, press } from '../../../src/ui/binders/codex_bestiary';
+import { BACK, PAGED, WIDE_SAMPLE, closed, pagedIn, press } from '../../../src/ui/binders/codex_bestiary';
 import { FAMILIES } from './screens3_helpers';
 import { TABS as TAB_SCREENS, controlOf } from '../../../src/ui/binders/codex_armoury';
 import { liveControls, pressFaults } from './screens3_helpers';
@@ -140,7 +140,8 @@ describe('the binder of the Bestiary', () => {
       for (const moment of momentsOf(SCREEN)) {
         const made = inWindow(bind, SCREEN, moment, window);
         // A moment a family does not hold (a page beside the grid, where the page stands alone) has no file to compose there.
-        if (!files.some((f) => f.moment === moment && f.family === familyOf(window))) { expect(made).toBeNull(); continue; }
+        // (So has a moment held at a larger Text size alone: the wide tile's sample.)
+        if (!files.some((f) => f.moment === moment && f.family === familyOf(window) && f.size === '')) { expect(made).toBeNull(); continue; }
         expect(made).not.toBeNull();
         expect(made!.items.length).toBeGreaterThan(0);
         if (named(fileOf(SCREEN, moment).elements, 'tabs') !== null && made!.controls.some((k) => TABS.includes(k.id))) for (const id of TABS) expect(made!.controls.filter((k) => k.id === id).length).toBe(1);
@@ -313,7 +314,8 @@ describe('the Bestiary\'s reducer', () => {
   const DEAD: Dead[] = [];
 
   it('takes every control a composed moment leaves live, or names it dead', () => {
-    for (const moment of momentsOf(SCREEN)) {
+    // (The wide tile's sample is shown from outside and never opened by a press: the app lays the wide tiles on the land's own page.)
+    for (const moment of momentsOf(SCREEN).filter((m) => m !== WIDE_SAMPLE)) {
       const view = viewIn(fileOf(SCREEN, moment).elements);
       const ids = liveControls((elements) => { if (entryIn(elements) === null || view.met.includes(entryIn(elements)!)) show(elements, view); }, SCREEN, moment);
       expect(ids.length, moment).toBeGreaterThan(0);

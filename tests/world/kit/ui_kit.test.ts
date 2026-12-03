@@ -3,15 +3,15 @@
 // byte for byte its original; the slices are the record's and lie inside the picture; the same sources give
 // the same bytes; and the check names what moved.
 import { createHash } from 'node:crypto';
-import { existsSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
 import { decodePng } from '../../../pipeline/art/lib/png.mjs';
-import { AHEAD, LICENCE_FILE, OUT, PACKER, ROOT, SCREENS, SRC, asksOf, build, check, faceOf, listOf, sizeOf, write } from '../../../pipeline/art/ui_kit.mjs';
+import { AHEAD, GLYPHS, LAYOUTS, LICENCE_FILE, OUT, PACKER, ROOT, SCREENS, SRC, asksOf, build, check, faceOf, listOf, sizeOf, write } from '../../../pipeline/art/ui_kit.mjs';
 import { LICENCE_NAME } from '../../../src/app/doorways/rights.mjs';
 
 type Sides = { left: number; top: number; right: number; bottom: number };
-type Row = { file: string; size: [number, number]; frame: { x: number; y: number; w: number; h: number }; kind: string; slice?: Sides; slice_pt?: number; caps?: [number, number]; states?: Record<string, string>; from: string; floor?: string; copy_of?: string; ink?: boolean; asked_by?: string[] };
+type Row = { file: string; size: [number, number]; frame: { x: number; y: number; w: number; h: number }; kind: string; slice?: Sides; slice_pt?: number; caps?: [number, number]; states?: Record<string, string>; from: string; floor?: string; copy_of?: string; ink?: boolean; asked_by?: string[]; turned?: boolean; not_a_part?: string };
 type Lack = { name: string; what: string; states?: string[]; screens: string[]; why: string };
 type Register = { version: number; originals: Record<string, string>; fonts: Record<string, { family: string; file: string; weights?: string; features?: string; licence: string; licence_file: string; licence_text: string }>; parts: Record<string, Row>; by_code: Record<string, unknown>; lacking: Lack[] };
 
@@ -21,14 +21,16 @@ const made = build(ROOT);
 const register = made.register as Register;
 const files = made.files as Map<string, Uint8Array>;
 const codeStates = Object.keys(JSON.parse(readFileSync(join(ROOT, 'src/data/ui/styles.json'), 'utf8')).states).filter((k) => !k.startsWith('_'));
+/** Every screen whose layouts are carried (a folder of src/ui/layouts/). */
+const carried = readdirSync(join(ROOT, LAYOUTS), { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name).sort();
 
 afterAll(() => rmSync(WORK, { recursive: true, force: true }));
 
-describe('the interface kit, sliced for the HUD, the Level up screen, the chest opening, Victory and Defeat', () => {
+describe('the interface kit, sliced for the HUD, the Level up screen, the chest opening, Victory, Defeat and Pause', () => {
   it('builds with no fault and lays parts', () => {
     expect(made.faults).toEqual([]);
     expect(Object.keys(register.parts).length).toBeGreaterThan(0);
-    expect(SCREENS).toEqual(['hud', 'level_up', 'chest', 'victory', 'defeat']);
+    expect(SCREENS).toEqual(['hud', 'level_up', 'chest', 'victory', 'defeat', 'pause']);
   });
 
   it('every part and icon the screens\' layouts name has a part, is drawn by code, or is listed as lacking with the screens that ask it', () => {
@@ -50,28 +52,91 @@ describe('the interface kit, sliced for the HUD, the Level up screen, the chest 
     for (const l of register.lacking) {
       expect(asks.has(l.name), l.name).toBe(true);
       expect(l.screens.length, l.name).toBeGreaterThan(0);
-      for (const s of l.screens) expect(SCREENS).toContain(s);
+      for (const s of l.screens) expect(carried, l.name).toContain(s);
       expect(l.why.length, l.name).toBeGreaterThan(0);
       if (l.states === undefined) expect(register.parts[l.name], l.name).toBeUndefined();
     }
   });
 
-  it('lays the names taken ahead of their screens: the chosen and the locked tile, each a picture of its own, asked by screens outside the order', () => {
-    expect(AHEAD).toEqual(['well.art.chosen', 'well.art.locked']);
+  it('lays the names taken ahead of their screens, each with the screens that ask it; the chosen and the locked tile are pictures of their own', () => {
+    expect(AHEAD.slice(0, 2)).toEqual(['well.art.chosen', 'well.art.locked']);
+    expect(new Set(AHEAD).size).toBe(AHEAD.length);
     const asks = asksOf(ROOT);
-    const files = new Set<string>([register.parts['well.art'].file]);
     for (const name of AHEAD) {
+      const screens = asks.get(name)!.screens;
+      // Asked by a screen outside the order: that is why it is taken ahead.
+      expect(screens.some((s) => !SCREENS.includes(s)), name).toBe(true);
+      // Laid: a picture (of its own, or of each state the layouts ask) or a part by code; never lacking.
+      expect(register.lacking.filter((l) => l.name === name), name).toEqual([]);
       const row = register.parts[name];
-      expect(row, name).toBeDefined();
+      if (row === undefined) { expect(register.by_code[name], name).toBeDefined(); continue; }
+      expect(row.asked_by, name).toEqual(screens);
+      expect(made.files.has(row.file), name).toBe(true);
+    }
+    const files = new Set<string>([register.parts['well.art'].file]);
+    for (const name of AHEAD.slice(0, 2)) {
+      const row = register.parts[name];
       expect(row.from, name).toBe(`assets-src/ui-kit/original/redraw/${name}.png`);
       expect(row.size, name).toEqual(register.parts['well.art'].size);
-      expect(row.asked_by, name).toEqual(asks.get(name)!.screens);
-      expect(row.asked_by?.length ?? 0, name).toBeGreaterThan(0);
-      for (const screen of row.asked_by ?? []) expect(SCREENS, `${name} asked by ${screen}`).not.toContain(screen);
       files.add(row.file);
     }
     // Three tiles, three pictures: no one of them stands in for another.
-    expect(files.size).toBe(AHEAD.length + 1);
+    expect(files.size).toBe(3);
+  });
+
+  it('holds every icon a carried layout of any screen names: a picture, a glyph by code, or listed; none is left to the composer\'s ring unsaid', () => {
+    // The lead's asking of Dec 3, 2026, 9:15 AM MT: on every screen outside the order each icon stood as a ring,
+    // the composer's stand-in where the register holds no row of the name.
+    const names = new Map<string, Set<string>>();
+    for (const screen of carried) for (const f of readdirSync(join(ROOT, LAYOUTS, screen)).filter((n) => n.endsWith('.json'))) {
+      const walk = (e: { icon?: unknown; children?: unknown[] }) => {
+        if (typeof e.icon === 'string') names.set(e.icon, (names.get(e.icon) ?? new Set()).add(screen));
+        for (const c of e.children ?? []) walk(c as { icon?: unknown; children?: unknown[] });
+      };
+      for (const e of JSON.parse(readFileSync(join(ROOT, LAYOUTS, screen, f), 'utf8')).elements ?? []) walk(e);
+    }
+    expect(names.size).toBeGreaterThan(0);
+    const unsaid: string[] = [];
+    for (const [name, screens] of names) {
+      const row = register.parts[name];
+      const lack = register.lacking.find((l) => l.name === name && l.states === undefined);
+      if (row === undefined && register.by_code[name] === undefined && lack === undefined) { unsaid.push(name); continue; }
+      if (row !== undefined) { expect(row.kind, name).toBe('piece'); expect(files.has(row.file), name).toBe(true); for (const screen of screens) expect(row.asked_by ?? [], name).toContain(screen); }
+      if (lack !== undefined) expect([...lack.screens].sort(), name).toEqual([...screens].sort());
+    }
+    expect(unsaid).toEqual([]);
+    // No name of the record's kind (`icon.` and a name) is lacking: what is listed is a layout that names a file's path.
+    expect(register.lacking.filter((l) => l.what === 'icon' && !l.name.includes('/')).map((l) => l.name)).toEqual([]);
+  });
+
+  it('lays the compose tool\'s glyphs by code with the record\'s own numbers: the arrow and the plus', () => {
+    // The lead's ruling of Dec 3, 2026, 9:21 AM MT: not lacking; under by_code, as the bar fills are.
+    const rows = JSON.parse(readFileSync(join(ROOT, SRC, 'kit.json'), 'utf8')).rows as Record<string, { kind: string; glyph?: string; record?: string; record_sha256?: string }>;
+    type Glyph = { kind: string; box: [number, number]; strokes: { d: string; width: number }[]; cap: string; join: string; glyph: string; record: string; record_sha256: string };
+    const glyphs = Object.entries(register.by_code as Record<string, Glyph>).filter(([, r]) => r.kind === 'glyph');
+    expect(glyphs.map(([name]) => name).sort()).toEqual(['icon.arrow', 'icon.plus']);
+    for (const [name, g] of glyphs) {
+      expect(register.parts[name], name).toBeUndefined();
+      expect(g.record, name).toBe(GLYPHS);
+      expect(g.record_sha256, name).toBe(rows[name]!.record_sha256);
+      expect(g.glyph, name).toBe(rows[name]!.glyph);
+      // A square box, and every stroke a path of the glyph as the record writes it, of a width above nothing and under the box.
+      expect(g.box[0], name).toBe(g.box[1]);
+      expect(g.box[0], name).toBeGreaterThan(0);
+      expect(g.strokes.length, name).toBeGreaterThan(0);
+      expect(g.strokes.length, name).toBe(g.glyph.split('<path').length - 1);
+      for (const s of g.strokes) {
+        expect(g.glyph, name).toContain(`d='${s.d}'`);
+        expect(g.glyph, name).toContain(`stroke-width='${s.width}'`);
+        expect(s.width, name).toBeGreaterThan(0);
+        expect(s.width, name).toBeLessThan(g.box[0]);
+        // Every number of the path lies inside the box or is a step no longer than it.
+        for (const n of s.d.match(/-?[\d.]+/g) ?? []) expect(Math.abs(Number(n)), `${name}: ${s.d}`).toBeLessThanOrEqual(g.box[0]);
+      }
+      // The record's file, where it is checked out, holds the same glyph under the name.
+      const at = join(ROOT, GLYPHS);
+      if (existsSync(at)) expect(JSON.parse(readFileSync(at, 'utf8')).glyphs[name.slice('icon.'.length)], name).toBe(g.glyph);
+    }
   });
 
   it('holds a part in every state a carried layout of any screen names: a picture of its own, or a state the styles make by code', () => {
@@ -120,11 +185,41 @@ describe('the interface kit, sliced for the HUD, the Level up screen, the chest 
       }
       if (row.kind === 'plate') {
         const [l, r] = row.caps!;
-        expect(l > 0 && r > 0 && l + r < w, name).toBe(true);
+        // A plate the record marks `turned` runs down its picture: its caps are the top and the bottom.
+        expect(l > 0 && r > 0 && l + r < (row.turned === true ? h : w), name).toBe(true);
       }
       for (const [state, to] of Object.entries(row.states ?? {})) expect(register.parts[to], `${name} | ${state}`).toBeDefined();
       if (row.floor !== undefined) expect(register.parts[row.floor], `${name}: floor`).toBeDefined();
       if (row.copy_of !== undefined) expect(register.parts[row.copy_of]?.file, name).toBe(row.file);
+    }
+  });
+
+  it('says `turned` of the two pictures the record measured lying down, with the file\'s own upright box', () => {
+    const rows = JSON.parse(readFileSync(join(ROOT, SRC, 'kit.json'), 'utf8')).rows as Record<string, { size: [number, number]; turned?: boolean; original?: string }>;
+    const turned = Object.entries(register.parts).filter(([, row]) => row.turned !== undefined).map(([name]) => name).sort();
+    expect(turned).toEqual(Object.keys(rows).filter((name) => rows[name]!.turned !== undefined && register.parts[name] !== undefined).sort());
+    expect(turned).toEqual(['scroll.thumb', 'scroll.track']);
+    for (const name of turned) {
+      const row = register.parts[name]!;
+      expect(row.turned, name).toBe(true);
+      // The record's size is the picture after a quarter turn; the register's is the file's own, taller than wide.
+      expect(row.size, name).toEqual([rows[name]!.size[1], rows[name]!.size[0]]);
+      expect(row.size[1] > row.size[0], name).toBe(true);
+      expect(row.kind, name).toBe('plate');
+    }
+  });
+
+  it('says of a row whose picture is not a part of the kit (a draft\'s or a proof\'s file) the record\'s own path to it', () => {
+    const rows = JSON.parse(readFileSync(join(ROOT, SRC, 'kit.json'), 'utf8')).rows as Record<string, { source?: string; original?: string }>;
+    const named = Object.entries(register.parts).filter(([, row]) => row.not_a_part !== undefined).map(([name]) => name).sort();
+    expect(named).toEqual(['cap.trigger.wide', 'panel.gold', 'slot.hud.final']);
+    for (const [name, row] of Object.entries(register.parts)) {
+      const source = rows[name]?.source;
+      const outside = typeof source === 'string' && !source.startsWith('references/kit/parts/');
+      expect(row.not_a_part, name).toBe(outside ? source : undefined);
+      if (!outside) continue;
+      expect(source!.startsWith('references/drafts/'), name).toBe(true);
+      expect(row.from.startsWith(`${SRC}/original/drafts/`), name).toBe(true);
     }
   });
 
@@ -181,18 +276,20 @@ describe('the interface kit, sliced for the HUD, the Level up screen, the chest 
   });
 
   it('checks what it wrote as whole, and names a file that moved, one that is missing and one it did not write', () => {
+    // One build for the writing and the four checks (the test above holds that two builds give the same bytes):
+    // the sources are read once here, so the test's time does not grow fivefold with the kit.
     rmSync(WORK, { recursive: true, force: true });
-    write(ROOT, WORK);
-    expect(check(ROOT, WORK).faults).toEqual([]);
+    write(ROOT, WORK, made);
+    expect(check(ROOT, WORK, made).faults).toEqual([]);
     const first = Object.values(register.parts)[0]!.file;
     const kept = readFileSync(join(WORK, first));
     writeFileSync(join(WORK, first), Buffer.concat([kept, Buffer.from([0])]));
-    expect(check(ROOT, WORK).faults).toEqual([`${OUT}/${first} is not what the sources give now`]);
+    expect(check(ROOT, WORK, made).faults).toEqual([`${OUT}/${first} is not what the sources give now`]);
     rmSync(join(WORK, first));
-    expect(check(ROOT, WORK).faults).toEqual([`${OUT}/${first} is not there`]);
+    expect(check(ROOT, WORK, made).faults).toEqual([`${OUT}/${first} is not there`]);
     writeFileSync(join(WORK, first), kept);
     writeFileSync(join(WORK, 'kit/stray.png'), kept);
-    expect(check(ROOT, WORK).faults).toEqual([`${OUT}/kit/stray.png is a file the kit did not write`]);
+    expect(check(ROOT, WORK, made).faults).toEqual([`${OUT}/kit/stray.png is a file the kit did not write`]);
   });
 
   it('holds what lies in public/assets/ui/, where it lies there, to the sources as they are now', () => {
@@ -203,7 +300,7 @@ describe('the interface kit, sliced for the HUD, the Level up screen, the chest 
   it('lays a piece made from a kept take under the name it is bound to, and traces it to the take, the tool\'s file as it came', () => {
     const binds = JSON.parse(readFileSync(join(ROOT, SRC, 'binds.json'), 'utf8')).rows as Record<string, { piece?: string; take?: string }>;
     const taken = Object.entries(binds).filter(([, b]) => b.piece !== undefined);
-    expect(taken.map(([name]) => name).sort()).toEqual(['icon.close', 'icon.guide_arrow']);
+    expect(taken.map(([name]) => name).sort()).toEqual(['icon.close', 'icon.guide_arrow', 'icon.quit', 'icon.restart', 'icon.resume']);
     const kit = JSON.parse(readFileSync(join(ROOT, SRC, 'kit.json'), 'utf8')).rows as Record<string, { sha256: string; take: string; take_sha256: string; original: string }>;
     const pack = JSON.parse(Buffer.from(files.get('pack.json')!).toString('utf8'));
     for (const [name, b] of taken) {
