@@ -19,7 +19,7 @@ import { STAND_IN_FLAG_COLOUR } from './standin-style';
 import { layItem, standInIdsLeft } from './table';
 import type { DynamicShape, PictureSink, ShapeName, StaticShape } from './table';
 import { frame as worldFrame } from '../../world/index';
-import { endGateTick, groundAlphaMax, isGroundShape, markWashCap, MARK_OVERLAP_PAINT } from './kinds';
+import { endGateTick, groundAlphaMax, groundShownAt, isGroundShape, markWashCap, MARK_OVERLAP_PAINT } from './kinds';
 import type { DrawItem } from './kinds';
 import { WashGate, WASH_TURN } from './wash';
 import { inMark, shotClearL } from './in-mark';
@@ -456,7 +456,9 @@ export class LevelView implements LevelScene {
     if (!ground) {
       ground = makeLayer(groundAlphaMax());
       ground.box.label = GROUND_LAYER;
-      ground.cap = new AlphaFilter({ alpha: ground.most, resolution: 'inherit', antialias: 'inherit' });
+      // Shown at the cap's floor on a screen's channel, never at a strength a screen rounds up over it
+      // (kinds.ts, groundShownAt). A part's own strength stays its share of the cap itself (`most`).
+      ground.cap = new AlphaFilter({ alpha: groundShownAt(), resolution: 'inherit', antialias: 'inherit' });
       ground.head = this.makeTurn();
       layer.ground = ground;
     }

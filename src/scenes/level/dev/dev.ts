@@ -288,6 +288,34 @@ function loadLane(row: string, share: number): Record<string, number | string> {
 }
 
 /**
+ * The demo state with a box of no length laid on it by hand (hx = hy = 0, the half width `wide` knight's
+ * radii): for the still of what is seen of it (dev/point-still.mjs; the lead's order of Dec 3, 2026, 4:12 PM
+ * MT: "if a picture is needed to say what is seen today, take it on the dev page"). The hazard's own shape
+ * is the box, in its tell half run (`live` false) or striking; it stands under the knight, where the demo is
+ * emptiest. It is no ride of the rules; its lengths are the page's own, in the knight's radii, no number of
+ * the game. Gives its middle and the box's half width in px of the canvas.
+ */
+function loadPoint(row: string, live: boolean, wide: number): Record<string, number | string> {
+  load('demo', row, 0);
+  const state = need();
+  const r = riderRadius();
+  const POINT = { below: 8 };
+  const x = state.rider.pos.x;
+  const y = state.rider.pos.y + r * POINT.below;
+  const span = ticksOf(settingNumber('facing_flip_s')) * 8;
+  const tick = state.clock.tick;
+  const point = addHazard(state, {
+    ownerId: -1, owner: 'boss', attack: 'a box with no length of the dev page', class: 'Heavy', phase: live ? 'live' : 'tell',
+    shape: { kind: 'box', x, y, hx: 0, hy: 0, w: r * wide }, liveAt: live ? tick - span : tick + span, endAt: tick + span * 2, once: false, own: {},
+    tellAt: live ? tick - span * 3 : tick - span,
+  });
+  state.clock.tick++;
+  scene.tick(state, []);
+  const px = Math.max(width / state.view.w, height / state.view.h);
+  return { hazard: point.id, phase: point.phase, x: width / 2 + (x - state.view.x) * px, y: height / 2 + (y - state.view.y) * px, halfPx: r * wide * px, riderPx: r * px, pxPerL: px };
+}
+
+/**
  * The demo state with the marks of SCENE 29's fourth revision laid on it by hand, for their still
  * (dev/neutral-still.mjs): three hazards whose effect is solid (kinds.ts, WARNING_SOLID: a round, a lane and
  * a cut), each beside the same shape as a danger's tell; and the demo's first elite put outside the right
@@ -754,6 +782,12 @@ const sceneDev = {
   loadCleared,
   loadLane,
   loadNeutral,
+  loadPoint,
+  /** Takes a hazard off the state in hand (point-still.mjs: the same picture with and without its mark). */
+  dropHazard(id: number): void {
+    const state = need();
+    state.hazards = state.hazards.filter((h) => h.id !== id);
+  },
   loadGround,
   enterWorld,
   loadGroundCap,

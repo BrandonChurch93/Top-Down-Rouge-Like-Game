@@ -807,6 +807,22 @@ export function groundAlphaMax(): number {
   return most;
 }
 
+/** The whole of a screen's channel in steps: a picture is shown in 8 bits a channel. A fact of the screen, no number of the game. */
+export const CHANNEL_WHOLE = 255;
+
+/**
+ * The strength the ground looks' one layer is shown at (view.ts, GROUND_LAYER): the most (groundAlphaMax)
+ * brought down to a whole step of a screen's channel. By the letter of game-plan/BALANCE-weapons.md l.1211
+ * ("never draw above this opacity anywhere") and the lead's order of Dec 3, 2026, 4:28 PM MT ("90 of 255 IS
+ * above. The ground layer is shown so that the greatest on bare floor reads 89 of 255 or less (a floor, not
+ * a round ...)"): a layer shown at the cap itself hides the cap's share of a whole channel, which is no
+ * whole number of steps, and the screen rounds it, on some pixels up; at the floor it hides a whole number
+ * of steps on every pixel, and that number is not over the cap.
+ */
+export function groundShownAt(): number {
+  return Math.floor(groundAlphaMax() * CHANNEL_WHOLE) / CHANNEL_WHOLE;
+}
+
 // ---------------------------------------------------------------------------------------------------
 // Sizes read from the data
 

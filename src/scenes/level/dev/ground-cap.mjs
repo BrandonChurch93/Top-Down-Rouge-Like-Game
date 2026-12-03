@@ -10,7 +10,9 @@
 //    ride's, with the painters of src/world/ answering (the shared pack and the level's land entered), and
 //    reads on every pixel of the canvas how strongly the ground looks lie over the ground: the ground
 //    looks alone drawn over black and over white, opacity = 1 - (white - black) / the whole of a channel.
-//    The greatest is to be at or under the cap, read from the data, within one step of an 8-bit channel.
+//    The greatest is to be at or under the cap, read from the data, with no allowance: by the letter of the
+//    plan no pixel reads over it (the lead's order of Dec 3, 2026, 4:28 PM MT; before it one step of an
+//    8-bit channel was allowed, and the layer shown at the cap itself read one step over on some pixels).
 // 3. RED CONTROL: the same with the layer's cap switched off (view.ts, setGroundCapped: the looks laid
 //    plainly, as a view with no such layer lays them) is to read over the cap.
 // 4. --time: the time of a picture on the crowd of the cap row (dev.ts, load 'cap') with the same shapes,
@@ -42,7 +44,8 @@ const riderAsk = typeof a.rider === 'string' ? a.rider : 'all';
 const maxTicks = typeof a.ticks === 'string' ? Number(a.ticks) : 6000;
 const ROW = 'computer';
 // One step of an 8-bit channel: what two pictures rounded to whole steps can differ by.
-const STEP = 1 / 255;
+const WHOLE = 255;
+const STEP = 1 / WHOLE;
 const OUT = 'out/work/scene/ground-cap';
 const PAGE = '/src/scenes/level/dev/index.html';
 
@@ -131,7 +134,7 @@ try {
     for (const capped of [true, false]) {
       const m = await page.evaluate(([shapes, rider, tick, on, r, step]) => {
         const loaded = window.sceneDev.loadGroundCap('demo', r, shapes, rider, tick, on, true);
-        const opacity = window.sceneDev.groundOpacity(loaded.most + step);
+        const opacity = window.sceneDev.groundOpacity(on ? loaded.most : loaded.most + step);
         return { loaded, opacity, url: window.sceneDev.png(0, 'none') };
       }, [found.shapes, found.rider, found.tick, capped, ROW, STEP]);
       const bytes = pngBytes(m.url);
@@ -143,7 +146,8 @@ try {
       console.log(`ground cap: ${name} ${width}x${height} ${capped ? 'CAPPED ' : 'CONTROL (cap off)'}: greatest opacity on a pixel ${m.opacity.greatest.toFixed(4)} (mean of its three channels at most ${m.opacity.greatestMean.toFixed(4)}) at (${m.opacity.x}, ${m.opacity.y}); the cap ${most}; pixels the looks lie on ${m.opacity.covered}, over the cap and a step ${m.opacity.overCount}; parts in the layer ${m.opacity.layerParts}, parts the ground looks laid ${inLayer}; painted looks ${world.painted.join(', ') || 'none'}  ${file}`);
       if (m.opacity.covered === 0) fail(`${name}: the ground looks lie on no pixel`);
       if (m.opacity.layerParts !== inLayer) fail(`${name}: ${inLayer} parts were laid for the ground looks and ${m.opacity.layerParts} lie in their layer`);
-      if (capped && m.opacity.greatest > most + STEP) fail(`${name}: the greatest opacity ${m.opacity.greatest} is over the cap ${most} by more than a step`);
+      // By the letter (game-plan/BALANCE-weapons.md l.1211, "never draw above this opacity anywhere"; the lead's order of Dec 3, 2026, 4:28 PM MT): no allowance, no pixel over the cap by any part of a step.
+      if (capped && (m.opacity.greatest > most || m.opacity.overCount > 0)) fail(`${name}: the greatest opacity ${m.opacity.greatest} (${Math.round(m.opacity.greatest * WHOLE)} of ${WHOLE}) is over the cap ${most} (${most * WHOLE} of ${WHOLE}) on ${m.opacity.overCount} pixels`);
       if (!capped && !(m.opacity.greatest > most + STEP)) fail(`${name}: the control with the cap off reads ${m.opacity.greatest}, not over the cap ${most}: the measure does not bite`);
     }
     if (a.time) {

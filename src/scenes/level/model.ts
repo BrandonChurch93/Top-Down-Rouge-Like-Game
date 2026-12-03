@@ -21,6 +21,7 @@ import { BROKEN_SHOW_TICKS, BrokenProps } from './broken-props';
 import { CUT_BEHIND, isGround, isShot, keptLane, laneOf, printedOf } from './footprint';
 import type { BodyCircle } from './footprint';
 import { landCodeOf } from './lands';
+import { PROP_COPY, PROP_SEAM, lordProps, trailOf } from './lord-props';
 import { PropSounds } from './prop-sounds';
 import type { PropSignal } from './prop-sounds';
 import { lookFor } from '../../world/index';
@@ -1088,6 +1089,9 @@ export class SceneModel {
       }
     }
 
+    // The props a lord's card stands in the ring (lord-props.ts): on the ground, under every mark of danger.
+    if (fight) this.lordProps(state, fight, a);
+
     // Hazards under the bodies: every tell, and every strike that is no shot.
     // In the order of `mark_draw_order` (kit/REQUESTS.md R28; game-plan/GAME-PLAN-settings.md l.166): the mark
     // that lands last is laid first, the one that lands soonest last, on top; a mark that is live has landed.
@@ -1623,6 +1627,70 @@ export class SceneModel {
       const from = h.tellAt ?? this.hazardSeen.get(h.id) ?? now;
       const span = h.liveAt - from;
       it.t = span > 0 ? clamp01((now + alpha - from) / span) : 1;
+    }
+  }
+
+  /**
+   * The props of a lord's fight as the lords' view gives them (lord-props.ts, lordProps; the lead's order of
+   * Dec 3, 2026, 4:05 PM MT), each a `warning` of the look `neutral` with its geometry said in `shape`: none
+   * of them hurts (src/sim/boss/lords/seam.ts, LordProp: a thing "for the picture"), so none wears a danger
+   * look, and they lie under every hazard's mark. Its two ticks are the prop's own (`from`, `until`).
+   *  - A seam (PROP_SEAM): the trail behind the lord's body, a thin lane from the seam's first end to his
+   *    drawn place on it (trailOf).
+   *    PICK (game-plan/ENEMIES-lords.md l.320, "a thin neutral trail": the plan names no width, and the
+   *    lords' shape has none, "a capsule of no width, the line itself; its stroke is the picture's"): the
+   *    stand-in's trace width (standin-style.ts, RATIO.traceWide) for its half width, a number of the
+   *    picture alone. PICK (the marks' painter has no case for a seam, and a look added to WARNING_LOOKS
+   *    with no case of his is red in his test): the look `neutral` with the shape `capsule`, which he draws
+   *    as a neutral lane's broken sides. To undo both: a look of the seam's own when he has its case.
+   *  - A solid prop (pikes) is a solid of the field's list when the field laid it (LordProp.barrier) and is
+   *    drawn there; a false figure (PROP_COPY) is a body's picture and no mark (BossFight.figures, B14, not
+   *    drawn by the scene: NOT DONE). Neither is laid here.
+   *  - PICK (the order says "the props" and names no rule for a kind the scene has no word for; the
+   *    Sovereign's 'rim' is one, game-plan/ENEMIES-lords.md l.409, and src/sim/contract/types.ts l.1053 to
+   *    l.1060 has the scene draw the warned rim): every other prop is laid as the neutral mark of its own
+   *    shape. To undo: skip it.
+   * The ids are below zero, the first prop's the nearest to it: a prop has no id of the rules, and no
+   * hazard's id is below zero (src/sim/contract/state.ts, takeId: the state's count, which goes up).
+   */
+  private lordProps(state: State, fight: BossFight, alpha: number): void {
+    const body = enemyById(state, fight.enemyId);
+    const props = lordProps(fight, body);
+    for (let k = 0; k < props.length; k++) {
+      const p = props[k]!;
+      if (p.solid || p.kind === PROP_COPY) continue;
+      const s = p.shape;
+      let it: DrawItem;
+      if (p.kind === PROP_SEAM && s.kind === 'capsule') {
+        this.runner.x = body ? lerp(body.prev.x, body.pos.x, alpha) : 0;
+        this.runner.y = body ? lerp(body.prev.y, body.pos.y, alpha) : 0;
+        const trail = trailOf(s.x0, s.y0, s.x1, s.y1, body ? this.runner : null);
+        if (!trail) continue;
+        it = this.item('warning', -1 - k, trail.x0, trail.y0, RATIO.traceWide);
+        it.x2 = trail.x1;
+        it.y2 = trail.y1;
+      } else if (s.kind === 'circle') {
+        it = this.item('warning', -1 - k, s.x, s.y, s.r);
+      } else if (s.kind === 'capsule') {
+        it = this.item('warning', -1 - k, s.x0, s.y0, s.r);
+        it.x2 = s.x1;
+        it.y2 = s.y1;
+      } else if (s.kind === 'sector') {
+        it = this.item('warning', -1 - k, s.x, s.y, s.rOuter);
+        it.size2 = s.rInner;
+        it.angle = s.dir;
+        it.arc = s.halfAngle;
+      } else if (s.kind === 'ring') {
+        it = this.item('warning', -1 - k, s.x, s.y, s.rOuter);
+        it.size2 = s.rInner;
+      } else {
+        throw new Error(`The scene has no row for the shape "${(s as { kind: string }).kind}" of a lord's prop (${p.kind}, ${p.card})`);
+      }
+      it.look = WARNING_NEUTRAL;
+      it.shape = s.kind;
+      it.t = 1;
+      it.liveAt = p.from;
+      it.endAt = p.until;
     }
   }
 

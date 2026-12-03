@@ -17,7 +17,7 @@ import { ticksOf } from '../../../src/sim/contract/index';
 import type { AnyShape, State, WeaponShape } from '../../../src/sim/contract/index';
 import type { WorldPainter } from '../../../src/contracts/world';
 import { demoScene } from '../../../src/scenes/level/dev/demo-state';
-import { GROUND_SHAPE_LOOKS, groundAlphaMax, riderRadius } from '../../../src/scenes/level/kinds';
+import { CHANNEL_WHOLE, GROUND_SHAPE_LOOKS, groundAlphaMax, groundShownAt, riderRadius } from '../../../src/scenes/level/kinds';
 import { WASH_TURN } from '../../../src/scenes/level/wash';
 import { ANY, register, unregister } from '../../../src/world/index';
 import { PHASE_1_WINDOWS, aspectOf, windowPx } from './run';
@@ -113,7 +113,19 @@ describe('the cap of the ground effects over a painter\'s work: kinds over each 
     const filters = layer.filters as unknown as InstanceType<Pixi['AlphaFilter']>[];
     expect(filters.length).toBe(1);
     expect(filters[0]).toBeInstanceOf(pixi.AlphaFilter);
-    expect(filters[0]!.alpha).toBe(MOST);
+    // By the letter of the plan (game-plan/BALANCE-weapons.md l.1211, "never draw above this opacity
+    // anywhere"; the lead's order of Dec 3, 2026, 4:28 PM MT: "a floor, not a round"): the layer is shown
+    // at a whole number of a screen channel's steps, the greatest that is not over the cap, so that no
+    // pixel rounds up over it. The next step up would pass the cap.
+    const steps = filters[0]!.alpha * CHANNEL_WHOLE;
+    expect(steps).toBeCloseTo(Math.round(steps), 9);
+    expect(Math.round(steps)).toBeLessThanOrEqual(MOST * CHANNEL_WHOLE);
+    expect(Math.round(steps) + 1).toBeGreaterThan(MOST * CHANNEL_WHOLE);
+    expect(filters[0]!.alpha).toBe(groundShownAt());
+    expect(filters[0]!.alpha).toBeLessThanOrEqual(MOST);
+    // RED CONTROL: the cap itself, where it is no whole number of steps, is not such a strength: a screen
+    // rounds it, and may round it up.
+    if (!Number.isInteger(MOST * CHANNEL_WHOLE)) expect(Math.abs(MOST * CHANNEL_WHOLE - Math.round(MOST * CHANNEL_WHOLE))).toBeGreaterThan(1 / CHANNEL_WHOLE / CHANNEL_WHOLE);
     expect(layer.alpha).toBe(1);
     // Inside: the four parts of each of the two stamps of each kind, in the order laid, each at its asked
     // strength over the cap and none over the whole.
@@ -157,7 +169,7 @@ describe('the cap of the ground effects over a painter\'s work: kinds over each 
     scene.draw(dev.state, 0);
     const filters = layer.filters as unknown as InstanceType<Pixi['AlphaFilter']>[];
     expect(filters.length).toBe(1);
-    expect(filters[0]!.alpha).toBe(MOST);
+    expect(filters[0]!.alpha).toBe(groundShownAt());
     const capped = shown(layer);
     expect(capped.map((g) => g.alpha)).toEqual(capped.map((_, i) => Math.min(1, STAMP[i % STAMP.length]! / MOST)));
     scene.destroy();
