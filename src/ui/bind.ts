@@ -12,7 +12,15 @@ import type { RunUi } from './flow';
 import type { LayoutElement, LayoutFile } from './layouts';
 
 /** What a binder is given. `screen` is the screen's id in the composed lists (its folder under src/ui/layouts/; a file's own screen_id is a code of the composing round and is not it). `state` is the run's state, null on a screen of the menus (no run on hand). */
-export interface BindContext { screen: string; state: State | null; ui: RunUi; file: LayoutFile }
+export interface BindContext {
+  screen: string; state: State | null; ui: RunUi; file: LayoutFile;
+  /**
+   * Another moment's file of the same screen, in the same family and Text size; null where the screen has none,
+   * or on the page while it has not come yet (the screen is laid again when it has). Never changed by a binder.
+   * Absent where a test binds a file by hand and gives none.
+   */
+  sibling?(moment: string): LayoutFile | null;
+}
 /** A binder changes the elements it is given (a copy of the file's) in place and returns nothing. */
 export type Binder = (elements: LayoutElement[], ctx: BindContext) => void;
 /** What a file of src/ui/binders/ exports: the screen ids it binds, and the binder. */

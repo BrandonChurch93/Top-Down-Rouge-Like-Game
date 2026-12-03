@@ -27,7 +27,7 @@ export class Focus {
   peek(screen: ScreenNow, controls: readonly ControlLike[]): string | null {
     const live = controls.filter((c) => c.enabled && c.id !== 'pause');
     const kept = `${screen.id}/${screen.moment}` === this.screen && this.id !== null && live.some((c) => c.id === this.id);
-    // PICK (game-plan/SCREENS-menus.md l.576, "`MAIN MENU` on the Title and `LEVEL SELECT` on Main lead and hold the
+    // PICK (game-plan/SCREENS-menus.md l.578, "`MAIN MENU` on the Title and `LEVEL SELECT` on Main lead and hold the
     // focus"; no line names where the focus first lands on the other screens): on a new screen the focus lands on
     // its first control that is not of the header (Back, the gear, a panel's X), so Confirm never leaves by Back.
     return kept ? this.id : (live.find((c) => c.aside !== true) ?? live[0])?.id ?? null;

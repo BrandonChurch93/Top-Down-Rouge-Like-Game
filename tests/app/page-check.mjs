@@ -1,13 +1,16 @@
-// node tests/app/page-check.mjs [stills]
+// node tests/app/page-check.mjs [stills] [bound] [only=<screen or screen/moment>]
 // The app's own headless check: the built page, with the game in the driven drive, opens at the three windows
 // (and the sideways phone), shows every screen moment it has a layout for, and reaches a hand from the Title by
 // the screens. With `stills` it keeps a still of every screen at every window under out/work/screens/.
+// With `bound` each moment is also opened as the road shows it (window.game.openLive: its binder's content laid
+// over the file, its controls live), with a still named `...--bound`: a binder's work, not the file as composed.
 // It reads the game through window.game (src/contracts/game.ts) and nothing inner.
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { ensureBuilt, launch, serveDist } from '../../tools/browser.mjs';
 import { at, config } from '../../tools/lib.mjs';
 
 const stills = process.argv.includes('stills');
+const boundToo = process.argv.includes('bound');
 const only = process.argv.find((a) => a.startsWith('only='))?.slice('only='.length) ?? null;
 const windows = Object.entries(config().windows).filter(([, w]) => typeof w === 'object');
 ensureBuilt();
@@ -57,6 +60,12 @@ try {
       }, [id, moment]);
       if (r.fault || r.screen.id !== id || r.screen.moment !== moment) say(false, `${name}: ${m}: ${JSON.stringify(r).slice(0, 200)}`); else shown += 1;
       await still(page, `${name}--${id}--${moment}`);
+      if (!boundToo) continue;
+      const b = await page.evaluate(async ([i, mo]) => {
+        try { window.game.openLive(i, mo); await window.game.draw(); return { screen: window.game.screen(), controls: window.game.controls().length }; } catch (e) { return { fault: String(e.message ?? e) }; }
+      }, [id, moment]);
+      if (b.fault || b.screen.id !== id) say(false, `${name}: ${m} bound: ${JSON.stringify(b).slice(0, 200)}`);
+      await still(page, `${name}--${id}--${moment}--bound`);
     }
     say(shown > 0 || only === 'live', `${name}: ${shown} screen moments shown by id and moment`);
 

@@ -1,0 +1,78 @@
+// Mount won's binder: the name of the mount won, in capitals, from the Stable's table; one composed moment a
+// mount. Every expectation is read from the data or from the layouts as carried.
+import { readFileSync, readdirSync } from 'node:fs';
+import { describe, expect, it } from 'vitest';
+import { catalogue, levels } from '../../../src/data/index';
+import { LONGEST, MOUNTS, WON, bind, landOfMount, longestNamed, momentOf, mountOn, screens, show, shownView } from '../../../src/ui/binders/mount_won';
+import { find, named } from '../../../src/ui/bind';
+import { BINDERS, bound } from '../../../src/ui/bound';
+import { freshRunUi } from '../../../src/ui/flow';
+import type { LayoutElement, LayoutFile } from '../../../src/ui/layouts';
+import { nameOf, words } from '../../../src/ui/words';
+
+const FAMILIES = ['computer', 'ipad', 'upright_phone', 'sideways_phone'] as const;
+const TEXT_SIZES = ['', '_t125', '_t150'] as const;
+const FOLDER = new URL('../../../src/ui/layouts/mount_won/', import.meta.url);
+/** The moments the folder holds, by its files' names. */
+const MOMENTS = [...new Set(readdirSync(FOLDER).map((f) => f.slice(0, f.indexOf(`_${FAMILIES[0]}`))).filter((m) => m !== ''))].filter((m) => readdirSync(FOLDER).includes(`${m}_${FAMILIES[0]}.json`));
+const layout = (moment: string, family: string = FAMILIES[0], size = ''): LayoutFile => JSON.parse(readFileSync(new URL(`${moment}_${family}${size}.json`, FOLDER), 'utf8')) as LayoutFile;
+const every = (): { moment: string; file: LayoutFile }[] => MOMENTS.flatMap((moment) => FAMILIES.flatMap((family) => TEXT_SIZES.map((size) => ({ moment, file: layout(moment, family, size) }))));
+const said = (el: LayoutElement): string => (el.text_key !== undefined ? words(el.text_key, el.vars) : el.text ?? '');
+const boundOf = (file: LayoutFile): LayoutElement[] => {
+  const elements = structuredClone(file.elements);
+  bind(elements, { screen: 'mount_won', state: null, ui: freshRunUi(), file });
+  return elements;
+};
+const caps = (mount: string): string => words('menu.mount_won.name', { mount_caps: nameOf(mount).toUpperCase() });
+
+describe('the binder of Mount won', () => {
+  it('is found by its file; every land\'s lord gives one mount, the start\'s mount is given by none', () => {
+    for (const id of screens) expect(BINDERS[id]).toBe(bind);
+    expect(MOUNTS).toEqual(catalogue['Stable']!.order);
+    expect(WON.map(landOfMount)).toEqual(levels.map((l) => l.code));
+    expect(MOUNTS.filter((m) => !WON.includes(m)).map(landOfMount)).toEqual([null]);
+  });
+
+  it('every file names the mount it is composed for, from the Stable\'s table, over the land whose lord gives it', () => {
+    expect(MOMENTS.length).toBeGreaterThan([].length);
+    for (const { moment, file } of every()) {
+      const mount = mountOn(file.elements)!;
+      expect(WON).toContain(mount);
+      expect(shownView(file.elements)).toEqual({ mount });
+      expect(momentOf({ mount }, MOMENTS)).toBe(moment);
+      const elements = boundOf(file);
+      expect(said(named(elements, 'mount name word')!)).toBe(caps(mount));
+      // The composed words are the data's own: the binder changes nothing a file already says rightly.
+      expect(elements).toEqual(file.elements);
+      expect(find(elements, (el) => el.name.startsWith('scene: land painting '))!.name.endsWith(` ${landOfMount(mount)}`)).toBe(true);
+    }
+  });
+
+  it('any mount of the Stable shown on any file says that mount\'s name; the longest name has the moment of its own', () => {
+    for (const { file } of every()) {
+      for (const mount of MOUNTS) {
+        const elements = structuredClone(file.elements);
+        show(elements, { mount });
+        expect(said(named(elements, 'mount name word')!)).toBe(caps(mount));
+      }
+    }
+    const longest = longestNamed()!;
+    for (const mount of WON) expect(nameOf(mount).length <= nameOf(longest).length).toBe(true);
+    expect(momentOf({ mount: longest }, MOMENTS)).toBe(LONGEST);
+    expect(mountOn(layout(LONGEST).elements)).toBe(longest);
+  });
+
+  it('a mount with no composed moment has none: the app is told, and shows no other mount\'s painting', () => {
+    const composed = new Set(MOMENTS.map((m) => mountOn(layout(m).elements)));
+    for (const mount of MOUNTS) expect(momentOf({ mount }, MOMENTS) !== null).toBe(composed.has(mount));
+    expect(momentOf({ mount: WON[0]! }, [])).toBeNull();
+  });
+
+  it('leaves the file untouched, and a screen opened from outside as its file stands', () => {
+    const file = layout(MOMENTS[0]!);
+    const before = JSON.stringify(file);
+    expect(bound('mount_won', file, null, freshRunUi(), true)).not.toBe(file);
+    expect(JSON.stringify(file)).toBe(before);
+    expect(bound('mount_won', file, null, freshRunUi(), false)).toBe(file);
+  });
+});

@@ -37,7 +37,8 @@ export function composed(core: Core): Composed {
   const own = layoutFile(screen.id, screen.moment ?? screen.id, lay.family);
   // The chest's summary takes Redraw and the overflow's note from other composed files, as the page does (src/app/game.ts).
   const file = screen.id === 'chest' ? chestFile(own, state, (moment, scale) => layoutFile(screen.id, moment, lay.family, scale))! : own;
-  const laid = bound(screen.id, file, state, core.ui(), !core.fixed());
+  const sibling = (moment: string): LayoutFile | null => { try { return layoutFile(screen.id, moment, lay.family); } catch { return null; } };
+  const laid = bound(screen.id, file, state, core.ui(), !core.fixed(), sibling);
   return compose(laid, lay, { overScene: core.state() !== null, words, nameOf, deviceScale: core.window().deviceScale });
 }
 

@@ -1,0 +1,786 @@
+{
+ "screen": "Outfitter, tab_horse_cloth",
+ "screen_id": "outfitter",
+ "shape": "computer",
+ "text_scale": 1.25,
+ "elements": [
+  {
+   "name": "backdrop",
+   "box": [
+    0.0,
+    0.0,
+    1920.0,
+    1080.0
+   ],
+   "part": "floor.iron",
+   "bleed": true
+  },
+  {
+   "name": "Back",
+   "box": [
+    48.0,
+    74.0,
+    76.0,
+    76.0
+   ],
+   "role": "iconbox",
+   "part": "button.iconbox",
+   "icon": "icon.back",
+   "icon_h": 38.0
+  },
+  {
+   "name": "wallet",
+   "box": [
+    1599.5,
+    73.0,
+    272.5,
+    78.0
+   ],
+   "role": "read",
+   "part": "plate.wallet",
+   "icon": "icon.coin",
+   "icon_h": 53.5,
+   "gap": 5.5,
+   "pad": [
+    29.5,
+    29.5
+   ],
+   "style": "number_gold",
+   "size": 46,
+   "scales": true,
+   "text": "1,297",
+   "free": true
+  },
+  {
+   "name": "screen title plate",
+   "box": [
+    752.5,
+    64.0,
+    415.0,
+    96.0
+   ],
+   "part": "header.plate",
+   "role": "read"
+  },
+  {
+   "name": "screen title word",
+   "box": [
+    780.0,
+    88.0,
+    360.0,
+    56.0
+   ],
+   "style": "title",
+   "size": 56.0,
+   "scales": false,
+   "line_height": 1.0,
+   "text_key": "menu.outfitter.title"
+  },
+  {
+   "name": "key legend",
+   "box": [
+    48.0,
+    989.0,
+    641.5,
+    43.0
+   ],
+   "role": "read",
+   "children": [
+    {
+     "name": "cap Q",
+     "box": [
+      0.0,
+      0.0,
+      43.0,
+      43.0
+     ],
+     "part": "key.square",
+     "style": "small_bold",
+     "text": "Q",
+     "free": true,
+     "size": 26,
+     "scales": true
+    },
+    {
+     "name": "legend Previous Tab",
+     "box": [
+      48.5,
+      0.0,
+      200.0,
+      43.0
+     ],
+     "style": "small",
+     "size": 26,
+     "scales": true,
+     "align": "left",
+     "text_key": "menu.remap.previous_tab"
+    },
+    {
+     "name": "cap E",
+     "box": [
+      268.5,
+      0.0,
+      43.0,
+      43.0
+     ],
+     "part": "key.square",
+     "style": "small_bold",
+     "text": "E",
+     "free": true,
+     "size": 26,
+     "scales": true
+    },
+    {
+     "name": "legend Next Tab",
+     "box": [
+      317.0,
+      0.0,
+      136.0,
+      43.0
+     ],
+     "style": "small",
+     "size": 26,
+     "scales": true,
+     "align": "left",
+     "text_key": "menu.remap.next_tab"
+    },
+    {
+     "name": "cap Esc",
+     "box": [
+      473.0,
+      0.0,
+      73.0,
+      43.0
+     ],
+     "part": "key.wide",
+     "style": "small_bold",
+     "text": "Esc",
+     "free": true,
+     "size": 26,
+     "scales": true
+    },
+    {
+     "name": "legend BACK",
+     "box": [
+      551.5,
+      0.0,
+      90.0,
+      43.0
+     ],
+     "style": "small",
+     "size": 26,
+     "scales": true,
+     "align": "left",
+     "text_key": "menu.common.back"
+    }
+   ]
+  },
+  {
+   "name": "tabs",
+   "box": [
+    48.0,
+    187.0,
+    1824.0,
+    75.0
+   ],
+   "children": [
+    {
+     "name": "tab ARMOUR",
+     "box": [
+      0.0,
+      0.0,
+      356.0,
+      75.0
+     ],
+     "role": "tab",
+     "part": "tab",
+     "state": "unselected",
+     "style": "tab_unselected",
+     "pad": 26.0,
+     "size": 38.0,
+     "scales": false,
+     "text_key": "menu.store.tab_armour",
+     "note": "tabs laid by RULINGS-G2 G2R-13 point 13, correction 13 and its point 18: step (a): one row of 5, equal widths (356); every label 38 px on one line; 38.3 px or more beside every label; rows allowed: 1"
+    },
+    {
+     "name": "tab DYES",
+     "box": [
+      367.0,
+      0.0,
+      356.0,
+      75.0
+     ],
+     "role": "tab",
+     "part": "tab",
+     "state": "unselected",
+     "style": "tab_unselected",
+     "pad": 26.0,
+     "size": 38.0,
+     "scales": false,
+     "text_key": "menu.store.tab_dyes"
+    },
+    {
+     "name": "tab BANNERS",
+     "box": [
+      734.0,
+      0.0,
+      356.0,
+      75.0
+     ],
+     "role": "tab",
+     "part": "tab",
+     "state": "unselected",
+     "style": "tab_unselected",
+     "pad": 26.0,
+     "size": 38.0,
+     "scales": false,
+     "text_key": "menu.store.tab_banners"
+    },
+    {
+     "name": "tab CARD FRAMES",
+     "box": [
+      1101.0,
+      0.0,
+      356.0,
+      75.0
+     ],
+     "role": "tab",
+     "part": "tab",
+     "state": "unselected",
+     "style": "tab_unselected",
+     "pad": 26.0,
+     "size": 38.0,
+     "scales": false,
+     "text_key": "menu.store.tab_card_frames"
+    },
+    {
+     "name": "tab HORSE CLOTH",
+     "box": [
+      1468.0,
+      0.0,
+      356.0,
+      75.0
+     ],
+     "role": "tab",
+     "part": "tab",
+     "state": "selected",
+     "style": "tab_selected",
+     "pad": 26.0,
+     "size": 38.0,
+     "scales": false,
+     "text_key": "menu.store.tab_horse_cloth"
+    }
+   ]
+  },
+  {
+   "name": "card preview",
+   "box": [
+    48.0,
+    273.0,
+    779.5,
+    534.0
+   ],
+   "part": "card.frame.dark"
+  },
+  {
+   "name": "plinth",
+   "box": [
+    207.0,
+    652.5,
+    462.0,
+    111.5
+   ],
+   "part": "plinth"
+  },
+  {
+   "name": "preview art horse_cloth_crimson_sunbursts",
+   "box": [
+    188.5,
+    302.0,
+    499.0,
+    385.0
+   ],
+   "picture": "art/cache/horse_cloth_crimson_sunbursts.webp",
+   "fit": "contain"
+  },
+  {
+   "name": "Turn left",
+   "box": [
+    62.0,
+    668.5,
+    76.0,
+    76.0
+   ],
+   "role": "iconbox",
+   "icon": "icon.turn_left",
+   "icon_h": 38.0,
+   "part": "button.iconbox"
+  },
+  {
+   "name": "Turn right",
+   "box": [
+    737.5,
+    668.5,
+    76.0,
+    76.0
+   ],
+   "role": "iconbox",
+   "part": "button.iconbox",
+   "children": [
+    {
+     "name": "Turn right arrow",
+     "box": [
+      22.0,
+      19.0,
+      32.0,
+      38.0
+     ],
+     "part": "icon.turn_left",
+     "flip": "h"
+    }
+   ]
+  },
+  {
+   "name": "turn cap [",
+   "box": [
+    78.5,
+    750.0,
+    43.0,
+    43.0
+   ],
+   "part": "key.square",
+   "style": "small_bold",
+   "text": "[",
+   "free": true,
+   "size": 26,
+   "scales": true
+  },
+  {
+   "name": "turn cap ]",
+   "box": [
+    754.0,
+    750.0,
+    43.0,
+    43.0
+   ],
+   "part": "key.square",
+   "style": "small_bold",
+   "text": "]",
+   "free": true,
+   "size": 26,
+   "scales": true
+  },
+  {
+   "name": "foot bar",
+   "box": [
+    48.0,
+    818.0,
+    779.5,
+    160.0
+   ],
+   "part": "plate.row"
+  },
+  {
+   "name": "Equipped pill",
+   "box": [
+    561.5,
+    871.0,
+    246.0,
+    54.0
+   ],
+   "role": "read",
+   "part": "pill.dark",
+   "style": "number_gold",
+   "size": 34,
+   "scales": true,
+   "text_key": "menu.loadout.equipped"
+  },
+  {
+   "name": "looks frame",
+   "box": [
+    848.0,
+    273.0,
+    1024.0,
+    705.0
+   ],
+   "part": "box.block"
+  },
+  {
+   "name": "looks",
+   "clip": "y",
+   "box": [
+    859.0,
+    278.0,
+    1002.0,
+    695.0
+   ],
+   "content_h": 695.0,
+   "children": [
+    {
+     "name": "card nameplate",
+     "box": [
+      0.0,
+      0.0,
+      1002.0,
+      87.5
+     ],
+     "part": "card.frame.dark"
+    },
+    {
+     "name": "look name",
+     "box": [
+      14.0,
+      14.0,
+      974.0,
+      59.5
+     ],
+     "style": "item_name",
+     "size": 42,
+     "scales": true,
+     "lines": 2,
+     "name_id": "horse_cloth_crimson_sunbursts"
+    },
+    {
+     "name": "tile look Crimson Sunbursts",
+     "box": [
+      0.0,
+      98.5,
+      326.0,
+      121.0
+     ],
+     "role": "row",
+     "fill": "#41291d",
+     "stroke": "#9e6d3d",
+     "stroke_w": 2.0,
+     "cut": 4.0,
+     "effect": "glow_gold_soft",
+     "focus": true,
+     "note": "STAND-IN: the rim and the ground of a wide tile are drawn by code in the colours of well.art, until well.art is painted as a nine-slice (fourth corrections, point 21 (a); redraw order 1.13; K)",
+     "children": [
+      {
+       "name": "look Crimson Sunbursts picture",
+       "box": [
+        2.0,
+        2.0,
+        117.0,
+        117.0
+       ],
+       "picture": "art/cache/horse_cloth_crimson_sunbursts.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "look Crimson Sunbursts gold rim",
+       "box": [
+        0.0,
+        0.0,
+        326.0,
+        121.0
+       ],
+       "stroke": "#ffcf4f",
+       "stroke_w": 3.0,
+       "cut": 4.0,
+       "note": "STAND-IN: a gold line drawn by code over the iron rim, with the tool's glow, stands in for `well.art.chosen` on a tile whose rim is drawn by code: the kit's chosen tile is painted in one shape (G2R-13 point 29; K)"
+      },
+      {
+       "name": "look Crimson Sunbursts name",
+       "box": [
+        124.5,
+        2.0,
+        194.0,
+        78.0
+       ],
+       "style": "small_gold",
+       "size": 26,
+       "scales": true,
+       "lines": 2,
+       "name_id": "horse_cloth_crimson_sunbursts"
+      },
+      {
+       "name": "look Crimson Sunbursts line 1",
+       "box": [
+        124.5,
+        80.0,
+        194.0,
+        39.0
+       ],
+       "style": "small_gold",
+       "size": 26,
+       "scales": true,
+       "text_key": "menu.outfitter.equipped"
+      }
+     ]
+    },
+    {
+     "name": "tile look Midnight Chevrons",
+     "box": [
+      338.0,
+      98.5,
+      326.0,
+      121.0
+     ],
+     "role": "row",
+     "fill": "#41291d",
+     "stroke": "#9e6d3d",
+     "stroke_w": 2.0,
+     "cut": 4.0,
+     "note": "STAND-IN for `well.art.locked` on a tile whose rim is drawn by code (the kit's locked tile is painted in one shape): the thing is drawn in full colour and the padlock is laid by code at its foot (G2R-13 point 30; K)",
+     "children": [
+      {
+       "name": "look Midnight Chevrons picture",
+       "box": [
+        2.0,
+        2.0,
+        117.0,
+        117.0
+       ],
+       "picture": "art/cache/horse_cloth_midnight_chevrons.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "look Midnight Chevrons padlock",
+       "box": [
+        49.5,
+        97.0,
+        22.0,
+        22.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 22.0
+      },
+      {
+       "name": "look Midnight Chevrons name",
+       "box": [
+        124.5,
+        21.5,
+        194.0,
+        78.0
+       ],
+       "style": "small_bold",
+       "size": 26,
+       "scales": true,
+       "lines": 2,
+       "name_id": "horse_cloth_midnight_chevrons"
+      }
+     ]
+    },
+    {
+     "name": "tile look Pine Leaves",
+     "box": [
+      676.0,
+      98.5,
+      326.0,
+      121.0
+     ],
+     "role": "row",
+     "fill": "#41291d",
+     "stroke": "#9e6d3d",
+     "stroke_w": 2.0,
+     "cut": 4.0,
+     "children": [
+      {
+       "name": "look Pine Leaves picture",
+       "box": [
+        2.0,
+        2.0,
+        117.0,
+        117.0
+       ],
+       "picture": "art/cache/horse_cloth_pine_leaves.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "look Pine Leaves padlock",
+       "box": [
+        49.5,
+        97.0,
+        22.0,
+        22.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 22.0
+      },
+      {
+       "name": "look Pine Leaves name",
+       "box": [
+        124.5,
+        21.5,
+        194.0,
+        78.0
+       ],
+       "style": "small_bold",
+       "size": 26,
+       "scales": true,
+       "lines": 2,
+       "name_id": "horse_cloth_pine_leaves"
+      }
+     ]
+    },
+    {
+     "name": "tile look Amber Steps",
+     "box": [
+      0.0,
+      230.5,
+      326.0,
+      121.0
+     ],
+     "role": "row",
+     "fill": "#41291d",
+     "stroke": "#9e6d3d",
+     "stroke_w": 2.0,
+     "cut": 4.0,
+     "children": [
+      {
+       "name": "look Amber Steps picture",
+       "box": [
+        2.0,
+        2.0,
+        117.0,
+        117.0
+       ],
+       "picture": "art/cache/horse_cloth_amber_steps.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "look Amber Steps padlock",
+       "box": [
+        49.5,
+        97.0,
+        22.0,
+        22.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 22.0
+      },
+      {
+       "name": "look Amber Steps name",
+       "box": [
+        124.5,
+        21.5,
+        194.0,
+        78.0
+       ],
+       "style": "small_bold",
+       "size": 26,
+       "scales": true,
+       "lines": 2,
+       "name_id": "horse_cloth_amber_steps"
+      }
+     ]
+    },
+    {
+     "name": "tile look Ivory Loops",
+     "box": [
+      338.0,
+      230.5,
+      326.0,
+      121.0
+     ],
+     "role": "row",
+     "fill": "#41291d",
+     "stroke": "#9e6d3d",
+     "stroke_w": 2.0,
+     "cut": 4.0,
+     "children": [
+      {
+       "name": "look Ivory Loops picture",
+       "box": [
+        2.0,
+        2.0,
+        117.0,
+        117.0
+       ],
+       "picture": "art/cache/horse_cloth_ivory_loops.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "look Ivory Loops padlock",
+       "box": [
+        49.5,
+        97.0,
+        22.0,
+        22.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 22.0
+      },
+      {
+       "name": "look Ivory Loops name",
+       "box": [
+        124.5,
+        21.5,
+        194.0,
+        78.0
+       ],
+       "style": "small_bold",
+       "size": 26,
+       "scales": true,
+       "lines": 2,
+       "name_id": "horse_cloth_ivory_loops"
+      }
+     ]
+    },
+    {
+     "name": "tile look Copper Lozenges",
+     "box": [
+      676.0,
+      230.5,
+      326.0,
+      121.0
+     ],
+     "role": "row",
+     "fill": "#41291d",
+     "stroke": "#9e6d3d",
+     "stroke_w": 2.0,
+     "cut": 4.0,
+     "children": [
+      {
+       "name": "look Copper Lozenges picture",
+       "box": [
+        2.0,
+        2.0,
+        117.0,
+        117.0
+       ],
+       "picture": "art/cache/horse_cloth_copper_lozenges.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "look Copper Lozenges padlock",
+       "box": [
+        49.5,
+        97.0,
+        22.0,
+        22.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 22.0
+      },
+      {
+       "name": "look Copper Lozenges name",
+       "box": [
+        124.5,
+        21.5,
+        194.0,
+        78.0
+       ],
+       "style": "small_bold",
+       "size": 26,
+       "scales": true,
+       "lines": 2,
+       "name_id": "horse_cloth_copper_lozenges"
+      }
+     ]
+    },
+    {
+     "name": "ring room under the last row",
+     "box": [
+      0.0,
+      351.5,
+      1002.0,
+      7.0
+     ]
+    }
+   ]
+  }
+ ]
+}

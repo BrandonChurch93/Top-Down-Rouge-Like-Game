@@ -2,6 +2,53 @@
 
 Claims are MEASURED (the command and the number), STATED (read, not run) or UNKNOWN. Times are Mountain Time, read from the clock.
 
+## G1, second rev: the composer's three faults mended, Back and the gear, M7 and M8 with no leave. Dec 3, 2026, 1:45 AM MT
+
+Rev: the commit that adds this section, on `agent/screens`. It holds origin/main b9888f8, origin/agent/screens-2 0c94bec (store, buy_confirm, refund_confirm, upgrades, mount_won, world_map) and origin/agent/screens-3 327a80e (the three Codex screens, credits, resume_panel and the other ten carried), each by a merge that carries the trailer.
+
+By the lead's ruling of 1:09 AM MT: "mend the three faults of src/ui/compose.ts now", and "M8 does not land with a line in OWED". Both tests now fail on any miss; neither holds a leave, an OWED line or a "still open" test.
+
+### What the rev holds
+
+- `src/ui/compose.ts`, fault 1: a control of a list that scrolls (an outer element with `clip`) is the part of it in sight; more than half out of sight, it takes no press (research/round7/compose/proof/touch_p2c141.py, its head; LR515 (f), "A row that the window cuts is pressed only on the part of it that shows").
+- `src/ui/compose.ts`, fault 2: the kinds of control are read from the data (the keys of rules.json `shapes.<family>.sizes`), so iconbox, icon, chip, small, field, slider and stepper take a press. A toggle is pressed by its row and is no touch thing of its own; a stepper is its two arrows, ids `<id>:less` and `<id>:more`, each a cell as wide as the plate is high (LR515 (f)). An icon box named Back has the id `back`, the gear `settings`. A control now says `aside` when it is of the header (an icon box or an icon).
+- `src/ui/compose.ts` and the new `src/ui/text-size.ts`, fault 3: a word is drawn at the size of its Text size (size plus its share, capped by rules.json `text_grow_max` of its shape) where it grows; it was drawn at the 100% size at 125% and 150%. The card binder (`src/ui/binders/level_up.ts`) reckons a line's room at the same size.
+- `src/ui/words.ts`: a land is named by its code (levels.json), so `[LA1]` no longer shows in the Bestiary and the import preview.
+- `src/app/core.ts`: the way back. Each screen opened from a screen keeps its opener; `back` returns to it as it was left; the Title has none (SCREENS-menus.md l.569 to l.577). The gear of the Title and of Main opens the Settings, carried in this rev (30 moments, 302 layouts, 4,444,881 bytes), and each tab of the rail opens its group; Back returns to the opener.
+- `src/app/inputs/intents.ts`: Escape and the controller's B take the way back on a menu screen; the focus of a new screen lands on its first control that is not of the header, so Confirm never leaves by Back.
+- `src/app/game.ts`: `moments()` gives the moments of the window's own family. With the helpers' screens in, a moment the source holds in fewer families (app_icon and kit_swatch on the computer only) had made page-check fail in the other windows.
+- `tests/ui/carry.test.ts`: a moment the source composed at one Text size alone (`text_size_125`, `text_size_150` of the Settings and the Store) is carried and not listed among the page's moments.
+- New tests: `tests/ui/compose-controls.test.ts` (the three mends and the lands' names, 14 tests), `tests/app/road.test.ts` (Back and the gear in the four windows, 16 tests).
+
+### MEASURED
+
+Command: `npm test`, then `npm run build`, then `node tests/app/page-check.mjs stills`, on the tree of this rev (the time in this section's heading was written into this file after the run; nothing else differs).
+
+- npm test: 187 files, 2466 passed, 0 failed, 31 skipped; exit 0.
+- build: exit 0; dist/ holds 2100 files, 36,383,204 bytes.
+- page-check: 60 PASS, 0 FAIL; exit 0.
+- M7's printed line: `M7: 40 screens, 2086 layouts, 53600 words measured; keys drawn 434; keys not in the text file 0; keys that do not fit 0; ids the build cannot name 0`.
+- M8's printed line: `M8: touch things tested ipad 3890, sideways_phone 3403, upright_phone 3347 (10640 in all); miss 0`.
+- M8's other lines: layouts ipad 515, sideways_phone 530, upright_phone 526; 17,038 controls not live (dim, off, under a prompt, or more than half out of their list's window); 315 toggles pressed by their row; 0 controls of the plan with no touch thing; 2 screens with no layout of a touch shape (app_icon, kit_swatch), printed and not failed.
+- M7's second count, printed and not failed as in the first rev: with every blank at its longest value, 6 keys (45 of 12,025 places) do not fit, all `achievement.*.task` keys of the Codex's deeds.
+
+### PICKS of this rev (2 new; the two of the first rev stand)
+
+- `src/app/core.ts` l.101: the Settings open on the first tab of their rail, Sound (SCREENS-menus.md l.516 names the six groups and no first).
+- `src/app/inputs/intents.ts` l.30: the focus of a new screen lands on its first control that is not of the header (SCREENS-menus.md l.578 names it for the Title and Main only).
+- The helpers' own PICKS are in `work/reports/screens_helper_2.md` and in their mails; G3's fixed account under `src/ui/binders/fixtures/` stands in for the save until the save's calls are wired.
+
+### NOT DONE, and faults found
+
+- remap_keys is not carried. FAULT of the composed files: its PlayStation caps hold the words `✕` and `○`, and the plan's typeface (Vollkorn) has no glyph for either (MEASURED: `tests/ui/fit/face-widths.py` listed both as missing when the screen was carried; the fit test failed on it). It goes to the composer's owner; my pick is that the two caps are pictures of the kit, as the other marks are.
+- The Settings show their files: no binder yet, so a row, a toggle, a slider and a stepper take the press and change nothing, and a stepper's id is the text key of the value its file shows. Wired with the road after T21 LANDED.
+- Turn left and Turn right of the Loadout take the press and turn nothing: the preview is a stand-in plate.
+- A list that scrolls sideways (`clip` x or both: the World map's lands, the Store's stock) does not scroll yet; only `clip: y` does. G2's ask 3.
+- G2's asks 1, 2 and 4 (a piece of `shape: line` is not drawn; a `free` box and a pill are not sized to their words; no live open of a menu screen from outside, so no still shows a binder's work) and the prober's (a `dim` with a box of its own is laid over the whole window) are open in `src/ui/compose.ts` and `src/app/`.
+- G2's ask 5, the composer's files: `refund_with_saved_run_sideways_phone_t150` holds no wallet above the dim; the Upgrades' computer file at 100% holds no "nothing to refund" line.
+- M8 runs in the three reference windows only until the data names LR515 (g)'s 44 pt and 0.916 (mailed to /root/pipeline_builder with the names asked for).
+- The road past Loadout, the five run screens, the save's three calls, the packs' door and the mapper's two asks stay for after T21 LANDED, as ordered.
+
 ## G1: the fit test (M7) and the touch test (M8). Dec 3, 2026, 1:03 AM MT
 
 Rev: the commit that adds this file, on `agent/screens`, on top of the merge of origin/main 89d4251.
