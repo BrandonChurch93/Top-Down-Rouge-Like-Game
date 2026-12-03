@@ -284,9 +284,11 @@ export function damageNumbersWord(): string {
  * The two colours of a damage number, as numbers: a big hit's gold and the others' light. The starting look
  * of research/round7/compose/look/hud/RULES.md rule 44 (l.96): "big hits in `value` in gold, the other damage
  * numbers in `small`". The gold is the face of the HUD's gold numerals (the style `number_gold`) and the
- * light the face of its style `small`, both read from src/data/ui/styles.json. The two sizes of that rule
- * are sizes of table 7 of game-plan/rulings/LR487.md (l.25), which is in no data file and goes by the
- * window's family, which the scene is not told: a need, and until then the two ratios of standin-style.ts.
+ * light the face of its style `small`, both read from src/data/ui/styles.json. PICK
+ * (game-plan/rulings/LR487.md l.25, table 7: the two sizes of that rule, `value` and `small`, are in no
+ * data file and go by the window's family, which the scene is not told): the two faces come from the
+ * styles, and the two sizes stay the scene's own ratios of the pickup's collect radius (standin-style.ts,
+ * RATIO.digitBig and RATIO.digit) until the table is data and the family is told.
  */
 export function numberColours(): { big: number; plain: number } {
   const st = styles as unknown as { styles: Record<string, { treatment?: string }>; treatments: Record<string, { color?: string }> };
@@ -299,7 +301,7 @@ export function numberColours(): { big: number; plain: number } {
   return { big: face('number_gold'), plain: face('small') };
 }
 
-/** The seconds of the cross-fade that stands for the zoom's ease under Reduce motion (GAME-PLAN-settings.md l.96). */
+/** The seconds of the cross-fade that stands for the zoom's ease under Reduce motion (game-plan/GAME-PLAN-settings.md l.101). */
 export function cutFadeS(): number {
   return proseNumber('reduce_motion_boss_camera_crossfade_s');
 }

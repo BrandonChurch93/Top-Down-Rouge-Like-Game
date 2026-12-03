@@ -190,6 +190,9 @@ export class SceneModel {
     // A cut: the rules' zoom steps after a tick it stood at (under Reduce motion the rules step it at the
     // first tick of a ring's warning, at the tick the ease back would end, and at a window changed in a
     // fight). The scene draws it as a cross-fade from the rules' rectangle of the tick before (cutFade).
+    // PICK (game-plan/GAME-PLAN-settings.md l.101, "Replaces zoom swoop with a 0.20 s opacity cross-fade (or
+    // single step cut)", says not what the scene takes for a cut): a change of the rules' zoom after a tick it stood at, under the scene's own
+    // Reduce motion; so a zoom that eases makes one cross-fade at its first tick, never one a tick.
     const from = this.viewBefore;
     const stepped = from !== null && Math.abs(v.zoom - from.zoom) > CUT.sameZoom;
     if (this.reduceMotion && stepped && this.zoomStood && from !== null) {
@@ -408,7 +411,7 @@ export class SceneModel {
 
   /**
    * How much of the picture before a cut still shows, from 1 at the cut to 0 when the cross-fade has run
-   * (GAME-PLAN-settings.md l.96, the Reduce Motion column: "Instant camera cut or 0.20 s cross-fade"; the
+   * (game-plan/GAME-PLAN-settings.md l.101: "a 0.20 s opacity cross-fade (or single step cut)"; the
    * lead's pick of Dec 2, 2026, 9:45 PM MT: the cross-fade, at both steps). By the tick and the picture's
    * `alpha`, never a clock. 0 where no cut is in flight.
    */
