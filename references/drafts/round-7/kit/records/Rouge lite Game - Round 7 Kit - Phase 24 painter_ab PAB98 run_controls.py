@@ -1,0 +1,96 @@
+#!/usr/bin/env python3 -B
+"""Runs the PAB98 controls on fixture/ with outputs under /dev/shm/pab98/.
+Prints one line per control: name, exit code, outputs left, first message."""
+import copy, hashlib, io, json, os, subprocess, sys, contextlib
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+FX = os.path.join(HERE, 'fixture')
+TOOL = os.path.join(HERE, 'page19_patch.py')
+OUT = '/dev/shm/pab98'
+os.makedirs(OUT, exist_ok=True)
+
+
+def args(table, out, tree='TREE-FX.tsv', rl='ROOT-LINES-FX.tsv', items=None,
+         updated='Dec 3, 2026, 1:00 AM MT'):
+    a = ['--data', os.path.join(FX, 'page', 'data6.js'),
+         '--tree', os.path.join(FX, tree),
+         '--table', os.path.join(FX, 'tables', table),
+         '--updated', updated, '--base', FX, '--out', os.path.join(OUT, out)]
+    if rl:
+        a += ['--root-lines', os.path.join(FX, rl)]
+    if items:
+        a += ['--items', os.path.join(FX, 'items', items)]
+    return a
+
+
+def run(name, table, expect, **kw):
+    a = args(table, name, **kw)
+    p = subprocess.run([sys.executable, '-B', TOOL] + a, capture_output=True, text=True)
+    left = os.path.exists(os.path.join(OUT, name))
+    msg = (p.stdout + p.stderr).strip().splitlines()[0]
+    good = (p.returncode == 0) == (expect == 'write') and left == (expect == 'write')
+    print(f'{name}\texit {p.returncode}\toutput {"written" if left else "none"}'
+          f'\texpected {expect}\t{"AS EXPECTED" if good else "NOT AS EXPECTED"}\t{msg}')
+    return p.returncode, left
+
+
+run('GOOD', 'GOOD.tsv', 'write')
+run('C01-header-alone', 'C01-header-alone.tsv', 'write', rl=None,
+    updated='Nov 30, 2026, 7:33 PM MT')
+a = open(os.path.join(FX, 'page', 'data6.js'), 'rb').read()
+b = open(os.path.join(OUT, 'C01-header-alone', 'data6.js'), 'rb').read()
+print(f'C01-byte-for-byte\t{"EQUAL" if a == b else "DIFFERENT"}\t'
+      f'{hashlib.sha256(a).hexdigest()} {hashlib.sha256(b).hexdigest()}')
+run('C01c-header-alone-new-updated', 'C01-header-alone.tsv', 'write', rl=None)
+c = open(os.path.join(OUT, 'C01c-header-alone-new-updated', 'data6.js'), 'rb').read()
+print(f'C01c-diff\tonly updated differs: '
+      f'{c == a.replace(b"Nov 30, 2026, 7:33 PM MT", b"Dec 3, 2026, 1:00 AM MT")}')
+for n in ['C02a-slot-none', 'C02b-slot-two-items', 'C03a-now-image', 'C03b-now-sha',
+          'C04a-new-src-missing', 'C04b-new-src-bytes', 'C04c-new-src-sha',
+          'C05a-dest-in-tree', 'C05b-dest-two-rows']:
+    run(n, n + '.tsv', 'stop')
+run('C05c-dest-equal-bytes-OK', 'C05c-dest-equal-bytes-OK.tsv', 'write')
+run('C05d-two-rows-equal-bytes-OK', 'C05d-two-rows-equal-bytes-OK.tsv', 'write')
+run('C06-file-total', 'C06-file-total.tsv', 'stop', tree='TREE-FX-4999.tsv')
+for n in ['C07-bin', 'C08-tab-in-cell', 'C09-show-twice', 'C10-counts-66',
+          'C11-root-line-missing', 'C13-action-word']:
+    run(n, n + '.tsv', 'stop')
+run('C14-root-line-stray', 'GOOD.tsv', 'stop', rl='ROOT-LINES-FX-STRAY.tsv')
+run('C16-items-good', 'GOOD.tsv', 'write', items='ITEMS-GOOD.tsv')
+run('C16b-items-bad-sha', 'GOOD.tsv', 'stop', items='ITEMS-BAD-sha.tsv')
+run('C16c-items-bad-dest', 'GOOD.tsv', 'stop', items='ITEMS-BAD-dest.tsv')
+run('C16d-items-bad-slot', 'GOOD.tsv', 'stop', items='ITEMS-BAD-slot.tsv')
+run('C16e-items-file-total', 'GOOD.tsv', 'stop', tree='TREE-FX-4999.tsv',
+    items='ITEMS-GOOD.tsv')
+run('C17-no-lines', 'C17-no-lines.tsv', 'write', rl=None)
+# C15: the run names an output folder that already exists (GOOD's):
+p = subprocess.run([sys.executable, '-B', TOOL] + args('GOOD.tsv', 'GOOD'),
+                   capture_output=True, text=True)
+print(f'C15b-out-exists-GOOD\texit {p.returncode}\t{p.stderr.strip().splitlines()[0]}')
+
+# C12: planted change to a tile the table does not name. A table cannot
+# reach it; the run patches the tool's copy step so tile FX3 is changed.
+sys.path.insert(0, HERE)
+import page19_patch as P
+real = copy.deepcopy
+calls = {'n': 0}
+
+
+def planted(x, *r):
+    y = real(x, *r)
+    calls['n'] += 1
+    if calls['n'] == 1 and isinstance(y, dict) and 'tiles' in y:
+        y['tiles'][2]['name'] += ' (planted)'
+    return y
+
+
+P.copy.deepcopy = planted
+sys.argv = ['page19_patch.py'] + args('GOOD.tsv', 'C12-untouched-tile')
+err = io.StringIO()
+with contextlib.redirect_stderr(err):
+    rc = P.main()
+P.copy.deepcopy = real
+left = os.path.exists(os.path.join(OUT, 'C12-untouched-tile'))
+print(f'C12-untouched-tile\texit {rc}\toutput {"written" if left else "none"}\t'
+      f'expected stop\t{"AS EXPECTED" if rc == 1 and not left else "NOT AS EXPECTED"}\t'
+      f'{err.getvalue().strip().splitlines()[0]}')
