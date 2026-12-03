@@ -1,5 +1,23 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## Dec 3, 2026, 9:44 AM MT. Fifteen reports read (9:13 to 9:40 AM MT); main 261d92f5 merged; a fault of the 9:35 block
+
+A FAULT OF MINE in the block of 9:35 AM MT below: it says the lanes' shared PICK S1 "is in the verdicts of 17 cards". It is in 18 (MEASURED by counting the table's own rows: V2, V3, V4, W1, W5, B6, D1, D2, F4, A1, A4, G2, G6, R1, R2, R3, R5, R7). The table itself was right; the count was typed, not counted.
+
+MAIN. `origin/main` is 261d92f5 since 9:37 AM MT (MEASURED by `git log`): the lead's commit 8df6d2d5 takes `replays/` and the riders' report from 93dada44 and `judged/` with `config/showcase.json` from f960b92c "by path alone, never merged". MEASURED by `git diff --name-only <rev> origin/main -- <paths>`: no line for either. Merged into `agent/parts` at 7ae02104 (no conflict; `package.json` and the lock not moved; the trailer on the merge). T31 is not landed at this fetch: none of its 14 revs is an ancestor of main (MEASURED).
+
+READ, oldest first, each to its end (the heads of my fetch of 9:36 to 9:40 AM MT): weapons_builder (WEAPONS 7), sandbox_prober (row 7), bodies_builder, scaffold_builder (a merge alone: no row), core_math_builder (SOUND 11), lords_builder (Rev 17), sample_mapper (rev 9), boss_builder (J LA7), enemies_builder (ENEMIES 11), scene_builder (SCENE 28), kit_builder (KIT 6 rev 1 and 2, the icons counted), screens_helper_3 (BESTIARY), tools_builder (GATE WALK and SEAMS ROWS), marks_painter (MARKS 9); the fifteenth is my own.
+
+ROWS (store of 9:44 AM MT on main 261d92f5; none is in `work/OWED.md` until rev 8 is cut):
+- New, 11: O529 C WEAPONS 7 built (the lead, t32); O530 L1 Rev 17, the registry's test (the lead); O531 J LA7's changed test of M9 and its two questions (the lead); O532 J LA7 NOT DONE (nothing; DV21's four names after T31); O533 F the Standing Stone's strip to draw from `lee` (another owner: J LA7 on main first); O534 F SCENE 28's stand-in list by land, 8 ids left in LA1 and why (the lead: who paints `health`, `shot`, `trace` and six rings is UNKNOWN); O535 Q3 the bodies' proof sheets are of 7fcf9876's rules (the lead: T31 LANDED); O536 Q6 MARKS 9 built, the gold cue of an elite going off (the lead); O537 G `tests/ui/binders/upgrades.test.ts` 2 red with CARRY 4 and without UPGRADES MEND (nothing); O538 G3 the painter's four owed things (another owner: Q8's KIT 6 rev 2, held local); O539 G no reader of an element's `flip`, a path where an icon's name belongs (nothing).
+- Updated, 12: O30 (Cinder Fall built in ENEMIES 11; five land rules left), O89 and O477 (the replays and the judged rides are on main by path; what is left is the gate's reading), O110 (the Standing Stone built in J LA7), O362 (SOUND 11), O372 and O460 (seam 7's command row and seam 12's, built by T1; K1's `seams.json` row 7), O374 (L2's rev 9: R6 with the real rider's shove, 2,592 asks), O503 (GATE WALK: the WALK line mended by a PICK; no gate on a main after T29's; `--play-record` asked), and the rows of SCENE 28 so far, BESTIARY: A LAND CHOSEN and KIT 6.
+
+ONE MAIL to the lead (9:42 AM MT), a row that changes t32's list: O537. MEASURED by me by ancestry on the heads fetched at 9:40 AM MT: `agent/screens` 0c33ad59 and `agent/screens-3` 7a288f98 hold CARRY 4 11090bcb and not UPGRADES MEND 37de6ebd; `agent/screens-2` 9ed35ba1 holds both; main neither. The two red tests are MEASURED by G3 (STATED by its report, section 5), the four red of `tests/app/road-walk.test.ts` with the mend STATED by G2 (8:54 AM MT). NOT MEASURED by me: no run of mine on any of the three trees. G's report holds no block for 0c33ad59.
+
+THE STORE (MEASURED by the patch's own print): 377 open of 539 ids; nothing 141, another owner 95, the lead 90, not owed 22, Brandon 11, the data 10, CONTRACT 4 8, UNKNOWN 0. Against rev 7: closed 101, new 184, moved 126.
+
+NOT DONE: rev 8 itself (it waits for T31 LANDED: the merge, the T31 pass over the rows, the lords' reading checked again where LORD 5-8 8 and DV21 move the files, one whole `npm test` niced, tsc, build, the list, the mails to the owners). `work/OWED.md` on `agent/phase2-map` is still rev 7's, and that branch holds d2f4fe5b, not 261d92f5.
+
 ## Dec 3, 2026, 9:35 AM MT. The second reading of the 55 lords' cards is done; addendum 012 laid again a line a rule; a fault of the 9:22 block
 
 The lead's mails of 9:21 AM MT (the second reader of the 55 cards) and 9:30 AM MT (addendum 012: nine settings and rules 1 to 10, each its line with the owner named).
