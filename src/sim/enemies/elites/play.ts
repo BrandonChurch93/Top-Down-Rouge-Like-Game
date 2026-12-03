@@ -8,7 +8,7 @@
 // module's keys of ../frame.ts CardKeys are written beside it, so its guard, push share and crowd read the body
 // as any other). The bag is plain JSON: a save carries it.
 import { cos, hypot, sin } from '../../../core/math';
-import { catalogue, rosters } from '../../../data/index';
+import { catalogue, rosterChild } from '../../../data/index';
 import { addHazard, enemyById, firstHit, sharedStatus, solidGap, solidsOf } from '../../contract/index';
 import type { AnyShape, Barrier, Ctx, DataId, Enemy, EnemyHit, Hazard, JsonObject, Shape, Solid, SolidShape, State, Vec } from '../../contract/index';
 import type { CardKeys, Gait, GuardPose, Hand, HandSays, Host, Laid as Asked } from '../frame';
@@ -180,30 +180,23 @@ function healthOf(id: DataId): string | null {
 }
 
 /**
- * True when the roster's own lines of a body name its children by `child` ("spills 3 small Briarling children",
- * "splits into 3 Briarling children on death", ENEMIES-rosters.md l.198): the words `<child> children`.
- * A STAND-IN until the data names a body's child on the body (asked of the data agent): the roster's words are
- * read here, as the module reads the same lines for the count of a brood (../splitter.ts, childCount).
- */
-function rosterNamesChild(land: string, name: string, child: string): boolean {
-  const lines = rosters.find((l) => l.code === land)?.bodies.find((b) => b.name === name)?.lines;
-  return lines !== undefined && Object.values(lines).some((l) => l.raw.includes(`${child} children`));
-}
-
-/**
  * True when a body is one a rally's line lists by name (ENEMIES-elites.md l.119, "(Briar Thrall, Dire Wolf,
- * Briarling)"): it bears the name itself, or it is the child its body's roster lines name by it.
+ * Briarling)"): it bears the name itself, or it is the child its body's roster lines name by it
+ * ("spills 3 small Briarling children", "splits into 3 Briarling children on death", ENEMIES-rosters.md l.198):
+ * the data names that child on the body (src/data, `rosterChild(body)`, the view `rosterChildren`).
  * PICK (ENEMIES-behaviours.md l.343, "Children are Fodder", l.347 "Tougher children are Light"; the module puts a
  * Splitter's child down with its parent's body, the id of the body it broke from and the child's class,
  * ../frame.ts `spawnChild`, and marks it in a key of its own that a hand does not read): a child is a body that
  * came of another (`Enemy.parent`) and whose health class is not its body's own in the roster. Such a body bears
  * its child's name and not its body's. To undo: a word of the frame for a Small Child, read here.
  */
-function named(o: Enemy, names: readonly string[]): boolean {
+export function named(o: Enemy, names: readonly string[]): boolean {
   const body = bodyOf(o.body);
   if (!body) return false;
   const child = o.parent !== undefined && o.hpClass !== healthOf(o.body);
-  return child ? names.some((n) => rosterNamesChild(body.land, body.name, n)) : names.includes(body.name);
+  if (!child) return names.includes(body.name);
+  const born = rosterChild(body.name);
+  return born !== null && names.includes(born.child);
 }
 
 /**
