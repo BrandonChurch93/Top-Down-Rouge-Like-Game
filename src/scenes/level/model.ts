@@ -17,7 +17,7 @@ import type { DrawItem, ItemKind, RingLook } from './kinds';
 import { BodyMoments, drawnHeightL, facingAtFirst, facingHoldS, paintedHealthBarLift, paintedHealthBarTop } from './bodies';
 import { topOver } from './measure';
 import { BROKEN_SHOW_TICKS, BrokenProps } from './broken-props';
-import { isGround, isShot, keptLane, laneOf, printedOf } from './footprint';
+import { CUT_BEHIND, isGround, isShot, keptLane, laneOf, printedOf } from './footprint';
 import { landCodeOf } from './lands';
 import { PropSounds } from './prop-sounds';
 import type { PropSignal } from './prop-sounds';
@@ -1203,8 +1203,8 @@ export class SceneModel {
   /**
    * One hazard as an item. On the ground it is drawn from its printed footprint where it carries one
    * (Hazard.mark, H7: "`shape` is what is drawn"), else from the shape that hurts, as before the mark; the
-   * item then says the footprint's kind in `mark`. A lane of a run that is live is kept from the back of
-   * the body that runs it to its far end (footprint.ts, keptLane). As a shot it is drawn from the shape
+   * item then says the footprint's kind in `mark`. A lane of a run that is live (footprint.ts, CUT_BEHIND) is
+   * kept from the back of the body that runs it to its far end (keptLane); a preview is drawn whole. As a shot it is drawn from the shape
    * that hurts, the place it was and the place it is.
    */
   private hazard(h: Hazard, now: number, alpha: number, shot: boolean): void {
@@ -1224,7 +1224,7 @@ export class SceneModel {
     } else if (s.kind === 'capsule' || s.kind === 'box') {
       // A lane: a capsule as it is, a box as the capsule that lies in it (footprint.ts, laneOf).
       let lane = laneOf(s)!;
-      if (printed && printed.kind === 'lane' && h.phase === 'live') lane = keptLane(lane, h.shape);
+      if (printed && h.phase === 'live' && printed.preview !== true && CUT_BEHIND.includes(printed.kind)) lane = keptLane(lane, h.shape);
       it = this.item('hazard', h.id, lane.x0, lane.y0, lane.r);
       it.x2 = lane.x1;
       it.y2 = lane.y1;
@@ -1267,9 +1267,10 @@ export class SceneModel {
     if (h.phase !== 'tell') {
       it.t = 1;
     } else if (printed && printed.preview === true) {
-      // A footprint shown ahead of its tell (types.ts l.655, `preview`: "shown as an outline only and cannot
-      // hurt yet"). PICK (the seam has no word for an outline only): the mark at the first moment of its
-      // tell, `t` 0, where nothing has grown; the item's `mark` says its kind. A need of the seam: a word.
+      // A footprint shown ahead of its tell (types.ts l.655, HazardMark.preview: "shown as an outline only
+      // and cannot hurt yet"; the lead's ruling of Dec 3, 2026, 8:14 AM MT: "a preview is drawn whole").
+      // PICK (the seam has no word for an outline only): the mark at the first moment of its tell, `t` 0,
+      // where nothing has grown; the item's `mark` says its kind. A need of the seam: a word.
       it.t = 0;
     } else {
       // The tick its tell began: the one its maker wrote (Hazard.tellAt, H6), else the first the scene saw it.

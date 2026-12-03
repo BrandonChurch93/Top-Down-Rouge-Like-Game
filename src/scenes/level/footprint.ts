@@ -18,6 +18,15 @@ export interface Lane { x0: number; y0: number; x1: number; y1: number; r: numbe
  */
 export const GROUND_AND_SHOT: readonly HazardMark['kind'][] = ['boltLine'];
 
+/**
+ * The kinds of a printed footprint that are a lane of a run, cleared behind the body that runs it while the
+ * hazard is live (keptLane). `lane`: the lead's order of Dec 3, 2026, 7:21 AM MT. `stampede`: his ruling of
+ * 8:14 AM MT, "a preview is drawn whole; once its key clears it is cut by your same rule, from the back of
+ * the hurt shape; where the hurt shape is the whole lane nothing is cut" (it stands until the lords' builder
+ * says what the Stampede's live hurt shape is).
+ */
+export const CUT_BEHIND: readonly HazardMark['kind'][] = ['lane', 'stampede'];
+
 /** The printed footprint a hazard carries, or null: absent, or `none` ("no mark at all", types.ts l.653). */
 export function printedOf(h: Hazard): HazardMark | null {
   const m = h.mark;

@@ -9,7 +9,7 @@ import { describe, expect, it } from 'vitest';
 import { addHazard, shapeBox, ticksOf } from '../../../src/sim/contract/index';
 import type { Hazard, HazardMark, Shape, State } from '../../../src/sim/contract/index';
 import { demoScene } from '../../../src/scenes/level/dev/demo-state';
-import { GROUND_AND_SHOT, isGround, isShot, keptLane, laneOf } from '../../../src/scenes/level/footprint';
+import { CUT_BEHIND, GROUND_AND_SHOT, isGround, isShot, keptLane, laneOf } from '../../../src/scenes/level/footprint';
 import { hazardLook, riderRadius } from '../../../src/scenes/level/kinds';
 import type { DrawItem } from '../../../src/scenes/level/kinds';
 import { SceneModel } from '../../../src/scenes/level/model';
@@ -163,10 +163,20 @@ describe('a hazard\'s printed footprint in the picture', () => {
     // Past the far end nothing is left to cut: the two ends are one place. Behind the start nothing is cut.
     expect(keptLane(laneOf(told)!, capsule(b, R * 40, R * 41))).toMatchObject({ x0: b.x + R * 21, x1: b.x + R * 21 });
     expect(keptLane(laneOf(told)!, capsule(b, -R * 9, -R * 8))).toEqual(laneOf(told));
-    // No other kind of footprint is cut while it is live.
-    h.mark = { kind: 'stampede', shape: { ...told }, from: h.mark!.from };
-    h.shape = capsule(b, R * 9, R * 10);
-    expect(itemsOf(b, h)[0]!).toMatchObject({ mark: 'stampede', x: b.x + R, x2: b.x + R * 21 });
+    // Every kind of CUT_BEHIND is cut by the one rule; where what hurts is the whole lane nothing is cut;
+    // a preview is drawn whole, whatever its phase says; no other kind of footprint is cut while it is live.
+    expect([...CUT_BEHIND].sort()).toEqual(['lane', 'stampede']);
+    for (const kind of OTHER_KINDS) {
+      const cut = CUT_BEHIND.includes(kind);
+      h.mark = { kind, shape: { ...told }, from: h.mark!.from };
+      h.shape = capsule(b, R * 9, R * 10);
+      expect(itemsOf(b, h)[0]!, kind).toMatchObject({ mark: kind, x: cut ? b.x + R * 9 : b.x + R, x2: b.x + R * 21 });
+      h.shape = { ...told };
+      expect(itemsOf(b, h)[0]!, kind).toMatchObject({ mark: kind, x: b.x + R, x2: b.x + R * 21 });
+      h.shape = capsule(b, R * 9, R * 10);
+      h.mark.preview = true;
+      expect(itemsOf(b, h)[0]!, kind).toMatchObject({ mark: kind, x: b.x + R, x2: b.x + R * 21 });
+    }
   });
 
   it('reads the tick a tell began from the hazard where its maker wrote it, and shows a preview at the first moment of its tell', () => {
