@@ -34,8 +34,18 @@ export const moreControl = (setting: string): string => `${PREFIX}${setting}:${M
 
 const LABEL = /^menu\.settings\.(\w+)\.label$/;
 const CHOICE = 'menu.settings.choice.';
-/** The slider that Reduce Motion forces to none, the setting that asks it, and the two moments that hold its two rows (GAME-PLAN-settings.md l.93, the table L93). */
-export const SHAKE = { setting: 'screen_shake_pct', by: 'reduce_motion', forced: 'slider_forced_zero', plain: 'group_display', words: 'menu.settings.shake_reduced' } as const;
+/**
+ * The slider that Reduce Motion forces to none, the setting that asks it, and the two moments that hold its two
+ * rows (GAME-PLAN-settings.md l.93, the table L93). `under` are the moments whose list is another list on a touch
+ * shape (it stands over the key legend of a controller); the forced list of each is the moment the build composed
+ * itself, named by `built` (pipeline/compose/moments/settings.py; not approved).
+ */
+export const SHAKE = {
+  setting: 'screen_shake_pct', by: 'reduce_motion', forced: 'slider_forced_zero', plain: 'group_display', words: 'menu.settings.shake_reduced',
+  under: ['focus_group_tab', 'focus_rail_and_row'], built: '_forced_zero_not_approved',
+} as const;
+/** The moments that hold the Screen shake row's two forms, pair by pair: [the plain list's, the forced list's]. */
+export const shakePairs = (): (readonly [string, string])[] => [[SHAKE.plain, SHAKE.forced], ...SHAKE.under.map((m) => [m, `${m}${SHAKE.built}`] as const)];
 /** The row that is dim unless another setting stands at one choice, and its reason line (GAME-PLAN-settings.md l.50, LR399). */
 export const NEEDS = { setting: 'mouse_steer_hold_required', by: 'mouse_control_mode', choice: 'steer', reason: 'menu.settings.needs_steer' } as const;
 const DISABLED = 'disabled';
@@ -119,10 +129,12 @@ function lay(row: LayoutElement, plan: SettingRow, view: SettingsView): void {
     const forcedForm = word?.text_key === SHAKE.words;
     // The forced row says its own words and stands at none: it is the file's, whole. So is a forced row no sibling could change for the plain one.
     if (forcedForm) return;
-    // PICK (GAME-PLAN-settings.md l.93: "Slider shows `0 (Reduce Motion)`"; the lead's ruling of Dec 3, 2026, 1:37 AM MT
-    // on a thing with no composed form): a list with no composed forced row (see shakeList) shows the plain row dim and
-    // at none, its value in the row's own form. The forced row's words are not laid there: MEASURED, they fit the plain
-    // row's value box in none of those files at any Text size (tests/ui/binders/settings.test.ts, OWED).
+    // Every composed list of the row has its forced list (see shakeList), so this is met only where no sibling is at
+    // hand: a file bound by hand, or the page before the sibling's file has come (src/ui/bind.ts: the screen is laid
+    // again when it has). PICK (GAME-PLAN-settings.md l.93: "Slider shows `0 (Reduce Motion)`"; the lead's ruling of
+    // Dec 3, 2026, 1:37 AM MT on a thing with no composed form): there the plain row is dim and at none, its value in
+    // the row's own form. The forced row's words are not laid on it: MEASURED, they do not fit the plain row's value
+    // box (tests/ui/binders/settings.test.ts).
     if (off) { dim(row, true); dim(slider, true); }
     const at = off ? plan.least : Number(value);
     slider.value = shareOf(plan, at);
@@ -149,10 +161,10 @@ const sameShape = (a: ListPart, b: ListPart): boolean => a.content_h === b.conte
  * boxes differ, and at the larger Text sizes its words wrap, the row is taller and every row under it stands
  * lower. So the list takes the rows, the box and the height of the moment that holds the row wanted (the
  * same family and Text size), and keeps its own place of scroll and its own ring of focus; the values are
- * laid on those rows after. It does so only where the list is, box for box, the list of the moment of its
- * own kind: a list of another shape (the list beside a touch device's key legend) has no composed forced row,
- * and with no sibling given (a test that binds a file by hand) nothing is known of either; there `lay` dims
- * the row it has, at none.
+ * laid on those rows after. It does so only where the list is, box for box, the list of a moment of its own
+ * kind: the pairs of `shakePairs` are tried in their order (the list beside a touch device's key legend is the
+ * list of the two controller moments, whose forced lists the build composed). With no sibling given (a test
+ * that binds a file by hand) nothing is known of either; there `lay` dims the row it has, at none.
  */
 function shakeList(elements: LayoutElement[], view: SettingsView, ctx: BindContext): void {
   const list: ListPart | null = listOf(elements, SHAKE.setting);
@@ -160,8 +172,12 @@ function shakeList(elements: LayoutElement[], view: SettingsView, ctx: BindConte
   const want = isCalm(view);
   if (list === null || row === null || (row.state === DISABLED) === want) return;
   const listIn = (moment: string): ListPart | null => { const file = ctx.sibling?.(moment) ?? null; return file === null ? null : listOf(file.elements, SHAKE.setting); };
-  const own = listIn(want ? SHAKE.plain : SHAKE.forced), from = listIn(want ? SHAKE.forced : SHAKE.plain);
-  if (own === null || from === null || from.name !== list.name || !sameShape(list, own)) return;
+  let from: ListPart | null = null;
+  for (const [plain, forced] of shakePairs()) {
+    const own = listIn(want ? plain : forced), other = listIn(want ? forced : plain);
+    if (own !== null && other !== null && other.name === list.name && sameShape(list, own)) { from = other; break; }
+  }
+  if (from === null) return;
   const ring = new Map(rowsOn([list]).map((r) => [r.setting, r.row as Ringed]));
   list.children = structuredClone(kids(from));
   if (from.box !== undefined) list.box = [...from.box];
