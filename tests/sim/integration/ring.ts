@@ -10,6 +10,8 @@ import type { State } from '../../../src/sim/contract/index';
 export interface RingFacts {
   /** The camera: the world ticks watched, from the ease's end while a fight stands with its ring. */
   watched: number;
+  /** The radius of the ring watched last, as the state holds it. */
+  ringR: number;
   /** The least and the most zoom in the watched ticks. */
   zoomLeast: number;
   zoomMost: number;
@@ -43,7 +45,7 @@ export interface RingFacts {
 
 export function newRingFacts(): RingFacts {
   return {
-    watched: 0, zoomLeast: Infinity, zoomMost: -Infinity, slackLeast: Infinity, slackTick: -1, cutTicks: 0, firstCut: '',
+    watched: 0, ringR: 0, zoomLeast: Infinity, zoomMost: -Infinity, slackLeast: Infinity, slackTick: -1, cutTicks: 0, firstCut: '',
     asked: 0, inFight: 0, pushes: 0, atWall: 0, notJudged: 0, pastWall: 0, farthestPast: 0, firstPast: '', farthestFromMeet: 0, farthestBeyondStep: 0, atWallBy: {},
   };
 }
@@ -66,7 +68,7 @@ export function newRingWatch(): RingWatch {
 
 const EASE = ticksOf(settingNumber('boss_camera_ease_s'));
 /** The band beyond the ring's radius that the outer ring holds (BALANCE-feel.md l.132), the data's view of it. */
-const RING_BAND_L = proseNumber('boss_arena_band_L');
+export const RING_BAND_L = proseNumber('boss_arena_band_L');
 const TERMS = 8;
 
 /**
@@ -160,6 +162,7 @@ export function watchRing(facts: RingFacts, watch: RingWatch, state: State, worl
   const slack = Math.min(cx - outer - (v.x - v.w / 2), v.x + v.w / 2 - (cx + outer), cy - outer - top, v.y + v.h / 2 - (cy + outer));
   const rounding = Number.EPSILON * (Math.abs(v.x) + Math.abs(v.y) + v.w + v.h) * TERMS;
   facts.watched += 1;
+  facts.ringR = ring.r;
   if (v.zoom < facts.zoomLeast) facts.zoomLeast = v.zoom;
   if (v.zoom > facts.zoomMost) facts.zoomMost = v.zoom;
   if (slack < facts.slackLeast) {
