@@ -1,6 +1,39 @@
-// NOT WRITTEN YET: a placeholder so that the registry is whole. It never fires.
+// Weapon 8, the Frost Horn (game-plan/BALANCE-weapons.md l.467 to l.509; timing l.130). Aim: Facing; fires on
+// every cooldown. One gust an attack: a cone on the facing, half its angle each side, live from the wind-up
+// for the hit span; each foe in it once a gust. A hit lays the row's Chill stacks; the evolved form (Horn of
+// the Long Winter) Freezes outright by the class rules of the frame. Area scales the cone's length, not its
+// angle; a crit rolls for each foe.
+import type { Json } from '../contract/index';
+import { DEG, addChill, animScale, cycle, facingAngle, foes, freeze, hit, inSector, inWindow, num, ownList, ownNumber, periodS, row, rowFlag } from './frame';
 import type { Fire, WeaponDef } from './frame';
+import { radial } from './shapes';
 
-function tick(_f: Fire): void {}
+function tick(f: Fire): void {
+  const cooldown = row(f, 'cooldown_s');
+  if (cycle(f, cooldown)) f.own['gust'] = [];
+  const startAt = ownNumber(f.own, 'startAt', -1);
+  if (startAt < 0) return;
+  const scale = animScale(periodS(f, cooldown), num('w_horn_anim_s'));
+  const from = num('w_horn_windup_s') * scale;
+  if (!inWindow(f, startAt, from, from + num('w_horn_hit_s') * scale)) return;
+  const at = f.state.rider.pos;
+  const facing = facingAngle(f.state);
+  // The cone is a rider-centred shape: its length takes the Area and the local cap (BALANCE-build.md l.36).
+  const length = radial(f, row(f, 'length_L'));
+  const half = (row(f, 'angle_deg') * DEG) / 2;
+  const damage = row(f, 'damage');
+  const stacks = row(f, 'chill_stacks');
+  const outright = rowFlag(f, 'freeze');
+  const taken = ownList<number>(f.own, 'gust');
+  for (const e of foes(f.state)) {
+    if (taken.includes(e.id) || !inSector(e, at.x, at.y, length, facing - half, facing + half)) continue;
+    taken.push(e.id);
+    hit(f, e, damage);
+    // After the damage, on the survivor (BALANCE-build.md l.45): the frame's statuses refuse a dead body.
+    if (outright) freeze(f, e);
+    else if (stacks > 0) addChill(f, e, stacks);
+  }
+  f.own['gust'] = taken as Json;
+}
 
 export const frostHorn: WeaponDef = { id: 'frost_horn', key: 'horn', prefix: 'w', tick };
