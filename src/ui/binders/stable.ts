@@ -117,15 +117,34 @@ export function formOf(view: StableView): Form {
  * The horse cloth's row is a stepper in one moment alone, `horse_cloth_stepper` (the composer's own fixture,
  * research/round7/compose/screens/stable.py: "the cloth strip is a stepper among the cloths owned (M64)"; in
  * every other a fact row, "no arrows (M64, P2-4)"): the mount ridden with no line previewed, shown where the
- * view may wear more than one cloth. With a line previewed, or another mount in the stall, no composed file
- * holds the stepper, and the row tells the cloth worn.
+ * view may wear more than one cloth. With a line previewed, or another mount in the stall, no file of the
+ * planning's holds the stepper, and its row tells the cloth worn: there the view takes the build's moment
+ * (`ownOf`) where `moments`, the moments the screen holds in this window, has it.
  */
-export function momentOf(view: StableView): string {
+export function momentOf(view: StableView, moments: readonly string[] = []): string {
+  const own = ownOf(view);
+  return own !== null && moments.includes(own) ? own : listed(view);
+}
+/** The planning's moment of a view. */
+function listed(view: StableView): string {
   const form = formOf(view);
   if (form === 'locked') return 'locked_mount';
   if (form === 'won') return 'earned_mount';
   if (Object.keys(LINES).some((line) => stageOf(view, line) > 0)) return 'mutation_preview';
-  return clothsOf(view).length > 1 ? 'horse_cloth_stepper' : 'stall_save_a';
+  return clothsOf(view).length > 1 ? STEPPER : 'stall_save_a';
+}
+const STEPPER = 'horse_cloth_stepper';
+/** The end of the name of a moment the build composed with the cloth's stepper (pipeline/compose/moments/stable.py): none of the planning's. */
+export const BUILT = '_stepper_not_approved';
+/**
+ * The build's moment of a view that may wear more than one cloth beside a mount under its lord, a mount won
+ * and not ridden, or a line previewed (not approved): the planning's moment of the view, then the end. Null
+ * where one cloth alone may be worn, and where the planning's own moment holds the stepper or needs none.
+ * `momentOf` names it only where the screen holds it.
+ */
+export function ownOf(view: StableView): string | null {
+  const of = listed(view);
+  return clothsOf(view).length > 1 && of !== STEPPER ? `${of}${BUILT}` : null;
 }
 
 type Loose = LayoutElement & Record<string, unknown>;
