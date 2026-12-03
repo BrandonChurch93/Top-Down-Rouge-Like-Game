@@ -4,7 +4,8 @@
 // (game-plan/SCREENS-menus.md l.29, l.197, l.503; LR23). See src/ui/bind.ts for a binder's shape.
 import { count, each, kids, named, setText } from '../bind';
 import type { Binder } from '../bind';
-import type { LayoutElement } from '../layouts';
+import type { LayoutElement, LayoutFile } from '../layouts';
+import { growOwnWords, ownNeeds } from '../own-words';
 import { fusions, levels, planTable, relics, weapons } from '../../data/index';
 import { hasWords, nameOf } from '../words';
 import { saveA } from './fixtures/account';
@@ -178,8 +179,23 @@ export function wear(tile: LayoutElement, head: string, sample: LayoutElement): 
   tile.children = lock === undefined ? [picture] : [picture, { ...structuredClone(lock), name: `${head}${PADLOCK}` }];
 }
 
-/** Lay a view over a copy of a file of the tab. */
-export function show(elements: LayoutElement[], view: ArmouryView): void {
+const OWN = /^(?:entry words|(?:evolve|fuse) \w+ line [12]|next to find words \d)$/;
+/**
+ * The words of a detail that are one entry's own (research/round7/compose/look/codex_armoury/RULES.md l.57 and
+ * l.68, rule 19): its words, each recipe's name and line, and where the next weapon is found.
+ */
+export const isOwn = (el: LayoutElement): boolean => OWN.test(el.name);
+
+/** The Text size and the window a file was composed for: what the measure of an entry's own words needs. */
+export type Room = Pick<LayoutFile, 'shape' | 'text_scale'>;
+
+/**
+ * Lay a view over a copy of a file of the tab. With the file's `room`, the detail's boxes take the height the
+ * shown entry's own words need, and the pane scrolls (src/ui/own-words.ts; the manager's mail BUILD-22, Dec 3,
+ * 2026, 3:39 AM MT, point 4); without it the boxes stay as composed.
+ */
+export function show(elements: LayoutElement[], view: ArmouryView, room?: Room): void {
+  const composed = room === undefined ? undefined : ownNeeds(elements, room, isOwn);
   setText(named(elements, 'wallet'), count(view.wallet));
   const tiles = tilesOf(elements);
   const sample = chosenIn(elements);
@@ -213,6 +229,7 @@ export function show(elements: LayoutElement[], view: ArmouryView): void {
   }
   if (chosen !== null && sample !== null && chosen !== sample) retarget(elements, sample, chosen);
   showDetail(elements, view, chosen);
+  if (room !== undefined) growOwnWords(elements, room, isOwn, composed);
 }
 
 const HEAD_KEY = { evolve: 'menu.codex.section_evolved', fuse: 'menu.codex.section_fusions' } as const;
@@ -338,10 +355,10 @@ function showDetail(elements: LayoutElement[], view: ArmouryView, chosen: string
  * Until the save exists the account is Save A. A file whose chosen entry that account has not met (the later
  * save's moments) is a moment the app cannot reach with it: it stays as composed.
  */
-export const bind: Binder = (elements) => {
+export const bind: Binder = (elements, ctx) => {
   const view = shownView();
   const chosen = chosenIn(elements);
-  if (chosen === null || isMet(view, chosen)) show(elements, view);
+  if (chosen === null || isMet(view, chosen)) show(elements, view, ctx.file);
 };
 
 /** The id compose gives a control that has no key of its own: its element's name in small letters (src/ui/compose.ts, controlId). */

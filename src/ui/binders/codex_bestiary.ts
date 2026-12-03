@@ -6,7 +6,9 @@ import type { Binder } from '../bind';
 import type { LayoutElement } from '../layouts';
 import { catalogue, planTable, rosters } from '../../data/index';
 import type { RosterBody } from '../../data/index';
-import { nameOf } from '../words';
+import { hasWords, nameOf, words } from '../words';
+import { growOwnWords, ownNeeds } from '../own-words';
+import type { LayoutFile } from '../layouts';
 import { controlOf, entryOf, isDark, tabStep, wear } from './codex_armoury';
 import { saveA } from './fixtures/account';
 import type { Step } from '../road';
@@ -82,8 +84,15 @@ const rosterOf = (id: string): RosterBody | null => {
   const land = rosters.find((l) => l.code === landOf(id));
   return land?.bodies.find((b) => b.name === nameOf(id)) ?? null;
 };
-/** The two sentences of a body (game-plan/ENEMIES-rosters.md, its line "Bestiary entry"), or null where the data holds none. */
-export const loreOf = (id: string): string | null => rosterOf(id)?.lines[LORE]?.raw ?? null;
+const LORE_KEY = (id: string): string => `bestiary.${id}.lore`;
+/**
+ * The two sentences of a body, or null where the data holds none: a regular's and a named elite's are its
+ * roster's line "Bestiary entry" (game-plan/ENEMIES-rosters.md); a giant's and a boss's are the text's own
+ * key (game-plan/GAME-PLAN-text.md l.1053 to l.1124, `bestiary.(id).lore`; the manager's mail BUILD-22, Dec 3,
+ * 2026, 3:39 AM MT, point 4). A lord's wait for the data (GAME-PLAN-text.md l.1047: the first two sentences
+ * under its heading of the lords file, read into the data under keys of the data agent's naming).
+ */
+export const loreOf = (id: string): string | null => rosterOf(id)?.lines[LORE]?.raw ?? (hasWords(LORE_KEY(id)) ? words(LORE_KEY(id)) : null);
 /**
  * The class words of a body, in the footer's order (health, damage, speed), or null where the data holds none.
  * PICK (game-plan/ENEMIES-rosters.md l.91, "Walk gait (Ram uses card travel distance and time)"; SCREENS-menus.md
@@ -199,8 +208,23 @@ function retarget(elements: LayoutElement[], sample: string, opened: string): vo
   for (const el of each(page)) if (rows.length === 0 && el.vars?.['attack'] !== undefined) leaveOut(el);
 }
 
-/** Lay a view over a copy of a file of the tab. */
-export function show(elements: LayoutElement[], view: BestiaryView): void {
+const OWN = ['lore', 'land rule name', 'land rule words'];
+/**
+ * The words of a page that are one body's own (research/round7/compose/look/codex_bestiary/RULES.md l.65, rule
+ * 19): its two sentences, its land's rule by name and in words, and its attacks' names.
+ */
+export const isOwn = (el: LayoutElement): boolean => OWN.includes(el.name) || (el.name.startsWith(ATTACK) && el.name.endsWith(WORDS));
+
+/** The Text size and the window a file was composed for: what the measure of a body's own words needs. */
+export type Room = Pick<LayoutFile, 'shape' | 'text_scale'>;
+
+/**
+ * Lay a view over a copy of a file of the tab. With the file's `room`, a body shown on the page composed for
+ * another of its kind has boxes of the height its own words need, and the pane scrolls (src/ui/own-words.ts;
+ * the manager's mail BUILD-22, Dec 3, 2026, 3:39 AM MT, point 4); without it the boxes stay as composed.
+ */
+export function show(elements: LayoutElement[], view: BestiaryView, room?: Room): void {
+  const composed = room === undefined ? undefined : ownNeeds(elements, room, isOwn);
   setText(named(elements, 'wallet'), count(view.wallet));
   const tiles = tilesOf(elements);
   const sample = entryIn(elements);
@@ -233,7 +257,10 @@ export function show(elements: LayoutElement[], view: BestiaryView): void {
     const to = tiles.find((t) => t.id === entry)?.tile as Loose | undefined;
     if (to !== undefined) { to.part = look.part; if (look.effect !== undefined) to['effect'] = look.effect; }
   }
-  if (entry !== null && sample !== null && entry !== sample) retarget(elements, sample, entry);
+  if (entry !== null && sample !== null && entry !== sample) {
+    retarget(elements, sample, entry);
+    if (room !== undefined) growOwnWords(elements, room, isOwn, composed);
+  }
   const tally = named(elements, 'count');
   if (tally !== null) tally.vars = { ...tally.vars, met: count(view.met.length), met_total: count(bodyIds().length) };
   const slain = named(elements, 'slain');
@@ -244,10 +271,10 @@ export function show(elements: LayoutElement[], view: BestiaryView): void {
  * Until the save exists the account is Save A. A file whose body that account has not met (the elite's, the
  * lord's and the land rule's pages) is a moment the app cannot reach with it: it stays as composed.
  */
-export const bind: Binder = (elements) => {
+export const bind: Binder = (elements, ctx) => {
   const view = shownView();
   const entry = entryIn(elements);
-  if (entry === null || view.met.includes(entry)) show(elements, view);
+  if (entry === null || view.met.includes(entry)) show(elements, view, ctx.file);
 };
 
 const CHIP = 'chip ';
