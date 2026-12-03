@@ -6,6 +6,7 @@ import { atan2, cos, hypot, powInt, sin } from '../../core/math';
 import { addEnemy, addHazard, enemyById, noteDeparture, sharedStatus } from '../contract/index';
 import type { Ctx, DamageClass, DataId, EnemiesModule, Enemy, EnemyHit, EnemyHitResult, Hazard, RemoveHow, SpawnRequest, State, Vec } from '../contract/index';
 import { GAITS, bodyDef, gaitSpeed } from './bodies';
+import { clipShare } from './clip';
 import type { BodyDef, CardDef } from './bodies';
 import { hookCap, planNumber, warningBudget } from './plan';
 
@@ -317,14 +318,16 @@ function think(state: State, ctx: Ctx, e: Enemy, def: BodyDef, active: Map<strin
 
   // The push that waits (revision 1 of the contract, SharedStatus.push): left by a weapon or by enemies.push
   // after the class rules; the body's owner applies it at the top of its move and clears it.
-  // PICK (BALANCE-build.md l.98 to l.112 give the distance, no time): the whole of it is applied in one tick.
+  // PICK (BALANCE-build.md l.98 to l.112 give the distance, no time): what the clip leaves of it is applied
+  // in one tick.
   // A guard for a writer that does not ask enemies.pushShare: an elite planted in a tell or a strike takes
   // its planted share of what waits (BALANCE-build.md l.112: "a pose written as planted has zero movement").
   // A push is applied here before the card moves on, so the pose is the one the asker saw: for a writer that
   // asked pushShare the guard changes nothing while the planted share is 0, as the data has it.
   const shared = sharedStatus(e);
   if (shared.push) {
-    const share = planted(e) ? shareOf(e) : 1;
+    // Then the clip (BALANCE-build.md l.112): along its own line, stopped at the wall of a locked ring.
+    const share = (planted(e) ? shareOf(e) : 1) * clipShare(state, e, shared.push);
     e.pos = { x: e.pos.x + shared.push.x * share, y: e.pos.y + shared.push.y * share };
     delete shared.push;
   }

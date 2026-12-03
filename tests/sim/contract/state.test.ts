@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { DATA_SET_HASH, levels, settingNumber } from '../../../src/data/index';
 import {
   CAP_ROW_NAMES, EVENT_TYPES, MODEL_WAY_STREAM, MODULE_NAMES, PLAN_DRAWS, REPLAY_FORMAT, RULE_STREAMS, STREAM_NAMES, SimCtx, addEnemy, buildData, capRowOf,
-  enemyById, firstRideStart, gateClosed, hashState, levelId, makeFixture, makeState, parseLevelId, quarterMarksS, stubModules, viewOf,
+  enemyById, firstRideStart, gateClosed, hashState, levelId, makeFixture, makeState, parseLevelId, quarterMarksS, setViewBase, stubModules, viewOf, ZOOM_NONE,
 } from '../../../src/sim/contract/index';
 import type { Enemy, InputEvent, RuleStream } from '../../../src/sim/contract/index';
 import { buildModules } from '../../../src/sim/index';
@@ -64,6 +64,54 @@ describe('the data reader', () => {
   it('refuses a level the data does not hold', () => {
     expect(() => data.level(levelId({ land: levels.length + 1, level: 1 }))).toThrow(/no level/);
   });
+  it('the camera at a ring: the view starts at 1.00x on the window, and the top HUD strip of the start stands in its base', () => {
+    const plain = makeFixture().state.view;
+    const v = { w: plain.w, h: plain.h };
+    expect(plain).toEqual({ x: 0, y: 0, w: v.w, h: v.h, zoom: ZOOM_NONE, base: { w: v.w, h: v.h, hudTop: 0 } });
+    // A share of the height (the plan's windows each give one): here what the zoom's cap stands over 1.00x.
+    const share = settingNumber('boss_camera_max_zoom_out') - ZOOM_NONE;
+    expect(share).toBeGreaterThan(0);
+    const withHud = viewOf(v.w / v.h, undefined, share);
+    expect(withHud.hudTop).toBe(share * withHud.h);
+    expect(viewOf(v.w / v.h)).toEqual({ w: v.w, h: v.h });
+    expect('hudTop' in viewOf(v.w / v.h)).toBe(false);
+    const held = makeFixture({ start: { view: withHud } }).state.view;
+    expect(held.base).toEqual({ w: withHud.w, h: withHud.h, hudTop: share * withHud.h });
+    expect(held.zoom).toBe(ZOOM_NONE);
+    expect([held.w, held.h]).toEqual([withHud.w, withHud.h]);
+  });
+
+  it('the camera at a ring: the loop\'s write of a window sets the base, and w and h as the base\'s times the zoom that stands', () => {
+    const { state } = makeFixture();
+    const { w, h } = state.view;
+    const zoom = settingNumber('boss_camera_max_zoom_out');
+    state.view.zoom = zoom;
+    setViewBase(state, h, w, h - w + h);
+    expect(state.view.base).toEqual({ w: h, h: w, hudTop: h - w + h });
+    expect([state.view.w, state.view.h]).toEqual([h * zoom, w * zoom]);
+    expect(state.view.zoom).toBe(zoom);
+  });
+
+  it('the hash, rule 6: a camera at rest is hashed as if its zoom and its base were not there; one that moved is hashed whole', () => {
+    const { state } = makeFixture();
+    const rest = hashState(state);
+    const before = structuredClone(state) as unknown as { view: Record<string, unknown> };
+    delete before.view['zoom'];
+    delete before.view['base'];
+    expect(hashState(before as unknown as typeof state)).toBe(rest);
+    const zoomed = structuredClone(state);
+    zoomed.view.zoom = settingNumber('boss_camera_max_zoom_out');
+    const stripped = structuredClone(state);
+    stripped.view.base.hudTop = settingNumber('boss_camera_max_zoom_out');
+    const other = structuredClone(state);
+    other.view.base.w = state.view.base.h + state.view.base.w;
+    const hashes = [rest, hashState(zoomed), hashState(stripped), hashState(other)];
+    expect(new Set(hashes).size).toBe(hashes.length);
+    // A zoom that came back to 1.00x on the window hashes as rest again.
+    zoomed.view.zoom = ZOOM_NONE;
+    expect(hashState(zoomed)).toBe(rest);
+  });
+
   it('a view holds view_area_L2 at any aspect', () => {
     for (const aspect of [1, 2, 0.5]) {
       const v = viewOf(aspect);

@@ -2,7 +2,7 @@
 // function of the state of the rules and of the few things only the app knows.
 import type { State } from '../sim/contract/index';
 import { fusions } from '../data/weapons';
-import { redrawDim } from './binders/chest';
+import { redrawDim, summaryForm } from './binders/chest';
 
 export interface ScreenNow { id: string; moment: string | null }
 
@@ -60,6 +60,10 @@ export function runScreen(state: State, ui: RunUi): ScreenNow {
       const first = overlay.choices[0];
       return at('evolve_fuse_choice', first !== undefined && first in fusions ? 'choice_one_fusion' : 'choice_one_evolution');
     }
+    // A chest of the most places, and one that pays gold for a rank it cannot give, have their own composed files.
+    const form = summaryForm(state, overlay);
+    if (form === 'five') return at('chest', 'chest_war_chest');
+    if (form === 'overflow') return at('chest', 'chest_overflow');
     const one = overlay.places.length <= 1;
     // Not bought: no Redraw is offered. Bought and dim: the file that carries the line saying why.
     if (!state.meta.start.purchases.chestRedraw) return at('chest', one ? 'chest_summary_one' : 'chest_summary_no_redraw');

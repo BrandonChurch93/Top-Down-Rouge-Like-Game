@@ -21,7 +21,7 @@ function fromCentre(f: BossFixture): number {
 }
 
 describe('the ring wall and the rider', () => {
-  it('a rider who rode past the wall is put back on it, on his line from the centre, and the view goes with him', () => {
+  it('a rider who rode past the wall is put back on it, on his line from the centre', () => {
     const f = bossFixture({ rider: true });
     enter(f, 0);
     const ring = f.state.boss!.ring!;
@@ -30,8 +30,6 @@ describe('the ring wall and the rider', () => {
     tickWithWall(f);
     expect(fromCentre(f)).toBeCloseTo(most(f));
     expect(Math.atan2(f.state.rider.pos.y - ring.y, f.state.rider.pos.x - ring.x)).toBeCloseTo(angle);
-    expect(f.state.view.x).toBe(f.state.rider.pos.x);
-    expect(f.state.view.y).toBe(f.state.rider.pos.y);
   });
 
   it('he slides along it: what he rides along the wall stays, what he rides into it is lost', () => {
@@ -118,7 +116,6 @@ describe('the ring wall, with the real rider in the loop of the rules', () => {
       const ring = fight.ring!;
       const out = Math.hypot(sim.state.rider.pos.x - ring.x, sim.state.rider.pos.y - ring.y);
       farthest = Math.max(farthest, out);
-      expect(sim.state.view.x).toBe(sim.state.rider.pos.x);
     }
     expect(inFight).toBeGreaterThan(sim.ctx.ticks(cross / 2));
     expect(farthest).toBeCloseTo(wall);

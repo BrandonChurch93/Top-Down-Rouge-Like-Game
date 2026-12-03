@@ -73,3 +73,5 @@ A row of `views.where.tsv` may write `<cells>` in its words: any words of the sa
 ## Several names for the numbers of one sentence
 
 A row of `views.where.tsv` may give several names apart by commas in its first column, one for each `<n>` or `<w>` of its words, in the order of the words (`w_lance_jab_hit_from_s, w_lance_jab_hit_to_s` for `hit from <n> to <n> s`). Each name is then one value, read by `proseNumber(name)`. Its unit is the one the words give right after its number, or after the next number where only `to` or `and` stands between. Such a row says no `agrees_with`. The record of every value of the prose in `provenance/views.json` holds its plan file, its line and `words`: the plan's own words as they stand on that line (for a row with `<cells>`, the words after it).
+
+A number the plan writes as a word is read at `<w>`; the words known are the keys of `NUMBER_WORDS` in `pipeline/lib/views.mjs` (`half`, `third`, `one` to `twelve`). `the band at a <w> of its strength` gives one third, and the record keeps the plan's word in `raw`.

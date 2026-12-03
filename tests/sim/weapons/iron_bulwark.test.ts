@@ -5,6 +5,7 @@
 // the data or computed from settings.
 import { describe, expect, it } from 'vitest';
 import { settingNumber } from '../../../src/data/index';
+import { ZOOM_NONE } from '../../../src/sim/contract/index';
 import type { Fixture, RiderHit } from '../../../src/sim/contract/index';
 import { weapons } from '../../../src/sim/weapons/index';
 import { bulwarkBlock } from '../../../src/sim/weapons/iron_bulwark';
@@ -132,6 +133,41 @@ describe('the Iron Bulwark: the wave', () => {
     still(fx, grown + radius(r), 0);
     run(fx, fx.ctx.ticks(pulse(r)));
     expect(direct(fx, r).map((h) => h.enemyId)).toEqual([far.id]);
+  });
+
+  it('the wave does not grow when the camera eases out at a ring (work/CAMERA.md: the radial cap reads the window at 1.00x, state.view.base)', () => {
+    const r = rows[0]!;
+    const area = settingNumber('area_mult_cap');
+    const zoom = settingNumber('boss_camera_max_zoom_out');
+    expect(zoom).toBeGreaterThan(ZOOM_NONE);
+    const struck = (out: number): number[] => {
+      const fx = weaponFixture(ID, r.rank, r.form);
+      fx.state.build.derived.areaMult = area;
+      const share = settingNumber('area_local_short_side_share');
+      // A window small enough for the cap to bite: its short side's share is the authored radius itself.
+      const side = radius(r) / share;
+      fx.state.view.base = { ...fx.state.view.base, w: side, h: side };
+      const base = fx.state.view.base;
+      // The rectangle shown, as the rider's step writes it at this zoom; the base stands.
+      fx.state.view.zoom = out;
+      fx.state.view.w = base.w * out;
+      fx.state.view.h = base.h * out;
+      const cap = Math.max(radius(r), share * Math.min(base.w, base.h));
+      const shown = Math.max(radius(r), share * Math.min(fx.state.view.w, fx.state.view.h));
+      const grown = Math.min(radius(r) * area, cap);
+      const wider = Math.min(radius(r) * area, shown);
+      expect(grown).toBeCloseTo(radius(r));
+      const inside = still(fx, grown / 2, 0);
+      // A foe past the radius at 1.00x: inside the radius a cap read from the rectangle shown would give.
+      const past = still(fx, out > ZOOM_NONE ? (grown + wider) / 2 : grown + radius(r), 0);
+      if (out > ZOOM_NONE) expect(wider).toBeGreaterThan(grown);
+      run(fx, fx.ctx.ticks(pulse(r)));
+      const ids = direct(fx, r).map((h) => h.enemyId);
+      expect(ids).toEqual([inside.id]);
+      expect(ids).not.toContain(past.id);
+      return ids;
+    };
+    expect(struck(zoom).length).toBe(struck(ZOOM_NONE).length);
   });
 
   it('attack speed shortens the pulse', () => {

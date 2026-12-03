@@ -11,7 +11,7 @@ import { noInsets } from '../core/window';
 import type { Insets, WindowSpec } from '../core/window';
 import { bound } from '../ui/bound';
 import { compose } from '../ui/compose';
-import type { Composed } from '../ui/compose';
+import type { Composed, Scroll } from '../ui/compose';
 import { hasLayout, layoutMoments, loadLayout, loadedLayout } from '../ui/layouts';
 import { ScreenPainter, STAND_IN_FACE } from '../ui/paint';
 import { nameOf, words } from '../ui/words';
@@ -98,6 +98,11 @@ export const createGame: CreateGame = (options): AppGame => {
   let stale = false;
   const controlsNow = (): Composed['controls'] => (stale || composed === null ? [] : composed.controls);
   let composedKey = '';
+  // The lists that scroll (LEAD-RULINGS.md LR363, LR377): how far each has been moved, in pixels, on the screen
+  // that stands; a new screen starts each at its top. The finger or the wheel moves the list under it.
+  let scrollAt: Record<string, number> = {};
+  let scrollOf = '';
+  let drag: { pointer: number; name: string; y: number } | null = null;
   let lastDevice: 'pointer' | 'keys' | 'pad' = 'pointer';
   let padSteered = false;
   let dead = false;
@@ -140,10 +145,22 @@ export const createGame: CreateGame = (options): AppGame => {
     stale = false;
     const state = core.fixed() ? null : core.state();
     const laid = bound(screen.id, file, state, core.ui(), !core.fixed());
-    const key = JSON.stringify([screen, lay, pct, laid === file ? 0 : laid.elements]);
+    const stands = `${screen.id}/${moment}`;
+    if (stands !== scrollOf) { scrollOf = stands; scrollAt = {}; drag = null; }
+    const key = JSON.stringify([screen, lay, pct, scrollAt, laid === file ? 0 : laid.elements]);
     if (key === composedKey) return;
     composedKey = key;
-    composed = compose(laid, lay, { overScene: core.state() !== null, words, nameOf, deviceScale: core.window().deviceScale });
+    composed = compose(laid, lay, { overScene: core.state() !== null, words, nameOf, deviceScale: core.window().deviceScale, scroll: scrollAt });
+  }
+
+  /** The list that scrolls under a point of the canvas, if one stands there. */
+  function scrollUnder(p: { x: number; y: number }): Scroll | null {
+    if (stale || composed === null) return null;
+    return composed.scrolls.find((sc) => p.x >= sc.rect.x && p.y >= sc.rect.y && p.x < sc.rect.x + sc.rect.width && p.y < sc.rect.y + sc.rect.height) ?? null;
+  }
+  /** Move a list by pixels: down the list is positive. It stops at its top and at its last row. */
+  function scrollBy(sc: Scroll, by: number): void {
+    scrollAt = { ...scrollAt, [sc.name]: Math.min(sc.over, Math.max(0, (scrollAt[sc.name] ?? 0) + by)) };
   }
 
   function paint(alpha: number): void {
@@ -206,7 +223,7 @@ export const createGame: CreateGame = (options): AppGame => {
     steerFromKeys();
   };
   const onKeyUp = (e: KeyboardEvent): void => { keys.release(e.code); steerFromKeys(); };
-  const toCanvas = (e: PointerEvent): { x: number; y: number } => {
+  const toCanvas = (e: MouseEvent): { x: number; y: number } => {
     const r = canvas.getBoundingClientRect();
     return { x: ((e.clientX - r.left) / r.width) * canvas.width, y: ((e.clientY - r.top) / r.height) * canvas.height };
   };
@@ -225,6 +242,8 @@ export const createGame: CreateGame = (options): AppGame => {
     const p = toCanvas(e);
     const id = controlAt(p);
     if (id !== null) { core.act(id); e.preventDefault(); return; }
+    const list = scrollUnder(p);
+    if (list !== null) { drag = { pointer: e.pointerId, name: list.name, y: p.y }; e.preventDefault(); return; }
     const win = core.window();
     if (e.pointerType !== 'mouse' && ground() === 'ride' && stick.pointer === null && p.y >= stickZoneTop(win.height)) {
       stick.begin(e.pointerId, p.x, p.y, { x: win.width / 2, y: (stickZoneTop(win.height) + win.height) / 2 });
@@ -232,13 +251,27 @@ export const createGame: CreateGame = (options): AppGame => {
     }
   };
   const onPointerMove = (e: PointerEvent): void => {
+    if (drag !== null && drag.pointer === e.pointerId) {
+      const p = toCanvas(e);
+      const list = composed?.scrolls.find((sc) => sc.name === drag!.name);
+      if (list !== undefined) scrollBy(list, drag.y - p.y);
+      drag.y = p.y;
+      return;
+    }
     if (stick.pointer !== e.pointerId) return;
     const p = toCanvas(e);
     stick.move(p.x, p.y);
     const s = stick.steer();
     core.steer(s.x, s.y);
   };
+  const onWheel = (e: WheelEvent): void => {
+    const list = scrollUnder(toCanvas(e));
+    if (list === null) return;
+    scrollBy(list, e.deltaY * core.window().deviceScale);
+    e.preventDefault();
+  };
   const onPointerUp = (e: PointerEvent): void => {
+    if (drag !== null && drag.pointer === e.pointerId) { drag = null; return; }
     if (stick.pointer !== e.pointerId) return;
     stick.end();
     core.steer(0, 0);
@@ -271,6 +304,7 @@ export const createGame: CreateGame = (options): AppGame => {
     window.addEventListener('keydown', onKeyDown);
     window.addEventListener('keyup', onKeyUp);
     canvas.addEventListener('pointerdown', onPointerDown);
+    canvas.addEventListener('wheel', onWheel, { passive: false });
     window.addEventListener('pointermove', onPointerMove);
     window.addEventListener('pointerup', onPointerUp);
     window.addEventListener('pointercancel', onPointerUp);
@@ -320,7 +354,7 @@ export const createGame: CreateGame = (options): AppGame => {
       screens: [
         { id: 'ui.face', what: `Every word is set in the browser's own "${STAND_IN_FACE}" face.`, endsWhen: 'The pipeline ships the font files of styles.json.' },
         ...(core.standInCards() ? [{ id: 'app.xp', what: 'While the enemies are the stub no body falls and no experience comes: at each new minute of the wave clock the rider is given what is missing to the next run level through the real cards module (src/app/standins/modules.ts). The hand itself is the real one.', endsWhen: 'buildModules() of src/sim/index.ts gives the real enemies module.' }] : []),
-        { id: 'ui.card-lines', what: 'A card of the hand shows its name, kind, rank and badge; its lines (what the rank changes, its partner, its mutation) are hidden.', endsWhen: 'The data gives a view of a card\'s lines by item and rank.' },
+        { id: 'ui.chest-lines', what: 'A row of the chest shows its item, kind and rank; what the rank changes is not shown there. On a card of the hand the mount\'s line ("Your mount gains ...") is not shown.', endsWhen: 'The chest rows take the lines of src/ui/card-lines.ts; the rules tell the mount\'s next stage for a card not yet picked.' },
         { id: 'ui.kit', what: 'Every part of the kit is a face drawn by code in a colour of the data; every picture is a plain plate; every icon but Pause is a ring.', endsWhen: 'The kit\'s cut pieces and the pictures are in the build.' },
       ],
     }),
@@ -335,6 +369,7 @@ export const createGame: CreateGame = (options): AppGame => {
       window.removeEventListener('keydown', onKeyDown);
       window.removeEventListener('keyup', onKeyUp);
       canvas.removeEventListener('pointerdown', onPointerDown);
+      canvas.removeEventListener('wheel', onWheel);
       window.removeEventListener('pointermove', onPointerMove);
       window.removeEventListener('pointerup', onPointerUp);
       window.removeEventListener('pointercancel', onPointerUp);
