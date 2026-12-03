@@ -232,7 +232,7 @@ describe('Pause and its prompts', () => {
     core.step();
     expect(core.state()!.clock.tick).toBeGreaterThan(tick);
   });
-  it('Settings shows dim; the build list holds the run\'s build', () => {
+  it('Settings takes a press; the build list holds the run\'s build', () => {
     const core = makeCore();
     toHand(core);
     core.act('card:0');
@@ -240,7 +240,7 @@ describe('Pause and its prompts', () => {
     core.act('pause');
     core.step();
     expect(core.screen().id).toBe('pause');
-    expect(composed(core).controls.find((k) => k.id === 'run.pause.settings')?.enabled).toBe(false);
+    expect(composed(core).controls.find((k) => k.id === 'run.pause.settings')?.enabled).toBe(true);
     const build = [...core.state()!.build.weapons, ...core.state()!.build.relics];
     expect(build.length).toBeGreaterThan(0);
     const shown = shownWords(core);

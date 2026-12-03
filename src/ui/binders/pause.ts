@@ -105,8 +105,6 @@ function bindBuildList(elements: LayoutElement[], state: State): void {
 function bindPause(elements: LayoutElement[], state: State): void {
   bindStats(elements, state);
   bindBuildList(elements, state);
-  // The settings of Phase 1 are not a screen of the map's 6.1: the button shows, dim.
-  for (const el of byKey(elements, 'run.pause.settings')) if (el.role !== undefined) el.off = true;
 }
 
 function bindPrompt(elements: LayoutElement[], state: State): void {

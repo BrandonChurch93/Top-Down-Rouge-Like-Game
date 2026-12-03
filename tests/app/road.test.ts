@@ -2,7 +2,8 @@
 // visible Back arrow ... take the same route"; l.575 "Gear opens Settings"; l.576 "Back returns to Title";
 // l.577 "Back returns to its exact opener"). Every press here is a press of a control the composed screen holds.
 import { describe, expect, it } from 'vitest';
-import { BACK } from '../../src/app/core';
+import { BACK, PAUSE_SETTINGS } from '../../src/app/core';
+import { NOT_IN_RUN } from '../../src/app/roads';
 import type { Core } from '../../src/app/core';
 import { Focus, takeIntent } from '../../src/app/inputs/intents';
 import { keyIntent } from '../../src/app/inputs/keyboard';
@@ -90,6 +91,56 @@ describe('the gear', () => {
         expect(core.screen()).toEqual(opener);
       });
     }
+  }
+});
+
+describe('the Settings from Pause (SCREENS-menus.md l.577, l.588: Back returns to its exact opener, Pause)', () => {
+  for (const window of WINDOWS) {
+    it(`${window}: Pause opens the Settings over the run, the run waits, the rows that are not a run's take no press, and Back returns to Pause`, () => {
+      const toPause = (): Core => {
+        const made = makeCore(window);
+        made.act('menu.title.ride');
+        made.step();
+        made.act('pause');
+        made.step();
+        expect(made.screen().id).toBe('pause');
+        return made;
+      };
+      // A twin that stays on Pause: the run under the Settings is the run under Pause, step for step.
+      const core = toPause(), twin = toPause();
+      const paused = core.screen();
+      expect(core.stateHash()).toBe(twin.stateHash());
+      press(core, PAUSE_SETTINGS);
+      expect(core.screen().id).toBe('settings');
+      expect(core.state(), 'the run is held under the Settings').not.toBeNull();
+      const held = layoutMoments(core.layout().family);
+      const tabs = composed(core).controls.filter((c) => c.id.startsWith('menu.settings.group_')).map((c) => c.id);
+      expect(tabs.length).toBeGreaterThan(1);
+      let fromPause = 0;
+      for (const tab of tabs) {
+        press(core, tab);
+        const now = core.screen();
+        expect(held).toContain(`settings/${now.moment}`);
+        // A group composed for a paused run is the one shown, where this family holds it.
+        const own = `${tab.slice('menu.settings.group_'.length)}_from_pause`;
+        if (held.includes(`settings/${own}`)) { expect(now.moment).toBe(own); fromPause += 1; }
+        for (const id of NOT_IN_RUN) {
+          if (!composed(core).controls.some((c) => c.id === id)) continue;
+          expect(core.act(id), `${id} over a paused run`).toBe('none');
+          expect(core.screen()).toEqual(now);
+        }
+      }
+      expect(fromPause, 'the Save group has a layout for a paused run').toBeGreaterThan(0);
+      core.step();
+      twin.step();
+      expect(core.stateHash(), 'under the Settings the run waits as it waits on Pause').toBe(twin.stateHash());
+      press(core, BACK);
+      expect(core.screen()).toEqual(paused);
+      // And the run goes on from Pause as before.
+      expect(core.act('run.pause.resume'), 'Resume is an input of the run').toBe('input');
+      core.step();
+      expect(core.screen().id).not.toBe('pause');
+    });
   }
 });
 
