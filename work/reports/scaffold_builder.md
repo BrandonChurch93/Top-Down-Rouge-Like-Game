@@ -45,31 +45,31 @@ measured on two local scratches, never pushed:
 
 ### PICKs (each written at its line with "To undo")
 
-- PICK B260 (skylord-la6.ts l.82 to l.90; cues.tsv B260 "the four shard lines fire together"): one sound a
+- PICK B260 (skylord-la6.ts l.83 to l.86; cues.tsv B260 "the four shard lines fire together"): one sound a
   volley, not one a line. Lines the role did not lay (LR29) and lines taken away in their tell say nothing.
 - PICK B263 (warlord-la6.ts l.103 to l.108; the cue names the flare, the ring and the burn, and one sound
   as long as `marshal.rift_life_s`): said as the rifts go live, so the roar ends as they do.
-- PICK B267 (runner-la6.ts l.172 to l.179; one chime, and a trail's puddles harden on one tick): one chime a
+- PICK B267 (runner-la6.ts l.176 to l.178; one chime, and a trail's puddles harden on one tick): one chime a
   trail; slag chimes nothing.
-- PICK B316 (skylord-la7.ts l.163 to l.167; the cue names no key pose): the tick it has lost him, when it
+- PICK B316 (skylord-la7.ts l.164 to l.167; the cue names no key pose): the tick it has lost him, when it
   turns from the Swoop to come down; the stand opens when it has come there.
 - PICK B317, B326, B389 (skylord-la7.ts l.101, warlord-la7.ts l.128, skylord-la8.ts l.150): a signature's
   `tick` is asked before the role's own step, so an end the role makes inside its tick is seen, and said,
   on the next tick. A stand broken off by a Rise again ends the same way.
-- PICK B386 (skylord-la8.ts l.141 to l.144): a hand that comes back to the lane it lay along (a dive told
+- PICK B386 (skylord-la8.ts l.142 to l.144): a hand that comes back to the lane it lay along (a dive told
   and never flown) has stepped nowhere and ticks nothing.
-- PICK B393 (warlord-la8.ts l.513 to l.521; the cue names a stretch of time, "PROPOSAL: a loop", and the
+- PICK B393 (warlord-la8.ts l.519 to l.524; the cue names a stretch of time, "PROPOSAL: a loop", and the
   data holds a one-shot): said once at the start of each stretch between two alignments. Off with the
   astrolabe (a data set with no `hierarch.align_s` or `hierarch.reform_s`). STATED, not a new build: the
   rings swing in a fight with no place for the standard as well (addendum 014, rule 4; `own.align` ran
   there before this rev), so B393 and B394 are said there; B395 and B397 cannot be.
-- PICK B395 (warlord-la8.ts l.624 to l.630; "each alignment" against l.173 and a fight with no square):
+- PICK B395 (warlord-la8.ts l.627 to l.630; "each alignment" against l.173 and a fight with no square):
   said where the square turns, at no alignment that turns nothing.
-- PICK B397 (warlord-la8.ts l.657 to l.662; l.171 a Mace Reave under way plays out first): said on the tick
+- PICK B397 (warlord-la8.ts l.660 to l.662; l.171 a Mace Reave under way plays out first): said on the tick
   the square breaks, not at the stand.
 - PICK B404, B333: the glint and the shadow are no hazards, so the tell is a bare one (sayBeat), as the
   data keys it (`...|Rails|tell`, `...|Pin the Shadow|tell`).
-- PICK B406 (runner-la8.ts l.388 to l.393): the role asks `tips` only while it flees with no attack, so a
+- PICK B406 (runner-la8.ts l.390 to l.393): the role asks `tips` only while it flees with no attack, so a
   chariot that came onto the inner rail in a tell screeches when the wheel lifts, after it.
 - RULED B314 / cloudGone (the lead's THE MOTH'S CLOUD on the sound's word): one hush for all the clouds.
 
@@ -80,10 +80,10 @@ measured on two local scratches, never pushed:
   10 skipped, 9 todo, 0 failed.
 - scratch 2 (8e2f0ecc, parents as above): `tsc --noEmit` exit 0. The same focused list: 142 files passed,
   2,575 passed, 10 skipped, 9 todo, 0 failed.
-- Red controls, each the one file's test with one line changed and put back: every one of the 24 call
-  lines taken out (1 to 3 tests red each), and 17 guards changed (the condition dropped or halved: B260,
-  B261, B263, B267, B393 at begin, B406, B386, B389 twice, B326 twice, B314, cloudGone four ways): each
-  red, 1 to 4 tests. None passed changed.
+- Red controls, each the one file's test with one line changed and put back: every call line taken out
+  (24 on scratch 1, 1 to 3 tests red each; the 2 of scratch 2, 4 red each), and 15 guards changed (the
+  condition dropped or halved: B260, B261, B263, B267, B393 at begin, B406, B386, B389 twice, B326 twice,
+  B314, cloudGone three ways): each red, 1 to 4 tests. None passed changed.
 - tests/sound/owed.json is the sound's file. It was lowered by the sound's own tool
   (`SOUND_OWED_WRITE=1 npx vitest run tests/sound/owed.test.ts`), not by hand: 16 lines fewer on scratch 1
   (B263 B264 B267 B268 B260 B316 B317 B333 B325 B326 B393 B394 B386 B388 B389 B404), one more on scratch 2
