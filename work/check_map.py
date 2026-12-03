@@ -23,7 +23,7 @@ def lines(short):
         if os.path.exists(path):
             text = open(path, encoding="utf-8").read()
         else:  # a sparse clone may not hold the file: read it from the commit
-            text = subprocess.run(["git", "show", "origin/main:" + path], capture_output=True, text=True, check=True).stdout
+            text = subprocess.run(["git", "show", "HEAD:" + path], capture_output=True, text=True, check=True).stdout
         _cache[short] = text.split("\n")
     return _cache[short]
 
