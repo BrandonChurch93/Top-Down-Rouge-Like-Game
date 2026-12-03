@@ -123,7 +123,7 @@ export function bridgeCell(ctx: Ctx): number {
  *  - Its class and a Long solid's angle: as on the Open Field (solidOfCell, PICK 44).
  *  - Its place along x: hashed in the cell's middle part, as on the Open Field, so two solids of one rail
  *    are never nearer than prop_min_gap_L (l.324).
- *  - PICK (l.323 says "near rails" and gives no distance and no rail; l.324 gives the least gap between a
+ *  - Its rail: PICK (l.323 says "near rails" and gives no distance and no rail; l.324 gives the least gap between a
  *    solid and a map wall): the solid stands at one rail, by the cell's hash each rail as likely, its edge
  *    prop_min_gap_L from the rail's face, which is the nearest the plan lets it stand. So the knight rides
  *    between it and the rail, an escape gate on the rail is as clear of it (l.307), and the lane between

@@ -2,6 +2,50 @@
 
 Branch `agent/rider-field`. Labels: MEASURED (run here: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## Dec 3, 2026, 3:33 AM MT: B 009 and B1 WALLS (holds fa0ae7a1): a lord's cleared solids, the walled maps, the Bridge's solids
+
+Commits since B1 cc8876a, in order:
+
+- 77a538f, B 009 (kit/addenda/009-a-lords-ring.md, rule 2; the lead's second mail of 3:08 AM): the field keeps the clearing.
+  - `field.clearSolids(state, ctx, x, y, r)`: every solid any part of which lies inside the circle (`solidGap(shape, x, y, 0) < r`; one that only touches from outside stays, rule 4) and that is not cleared yet gets the world tick in `state.field.own.cleared[id]`; the call gives back what it cleared, in id order, each with `clearedAt`. A solid cleared before keeps its first tick and is not given again. The bag is absent until the first clearing, so a level with none carries the state it carried before; `field.init` makes a fresh own object, so the next level starts with none.
+  - `solidsWindow` stamps `clearedAt` on the cleared entries of `state.field.solids` (they stay in the list for the picture); `solidsNear` leaves them out; `freePlace` and `freePlaceAlong` read `solidsNear`, so a gem, a coin, a pickup and a breakable count a cleared solid as not there.
+  - The rider: `solidsAbout` reads `field.solidsNear`; its fallback where a field has no such call reads the contract's `solidsOf(state)` less the entries with `clearedAt`.
+  - STAND-INS until CONTRACT 3 is on main (A's 83b27c6f has `Solid.clearedAt?` and `FieldModule.clearSolids?`, STATED from A's mail): the type `ClearedSolid` in `src/sim/field/solids.ts` and `clearSolids` on my own field object.
+  - MY READERS OF SOLIDS, all through the one reader: `src/sim/rider/index.ts` (`solidsAbout`, read by `slideOffSolids`, by `freeAt` for the hold and for the shove's way round, and by `shoveWay`); `src/sim/field/solids.ts` (`solidsNear`, `solidsWindow`, `freePlace`, `freePlaceAlong`); `src/sim/field/index.ts` (gems, coins, pickups through `freePlace`; breakables through `freePlaceAlong` and `freePlace`).
+  - Tests: `tests/sim/field/cleared.test.ts` (8), one in `tests/sim/rider/solids.test.ts`.
+- 2281ddc, the merge of origin/main fa0ae7a1 (T22 LANDED). No conflict.
+- 3dd4de2, the walled maps as geometry, `src/sim/field/maps.ts`: `wallsOf` (Courtyard: `courtyard_size_L / 2` each way; Bridge: `bridge_width_L / 2` across, no wall along x; null on an Open Field), `wallGap`, `heldIn`, `gatesOf` (Courtyard G1 to G4 at the plan's coordinates; Bridge `N<k>` every `bridge_escape_gate_spacing_L` on the wall at +y and `S<k>` half a spacing on, on the wall at -y), `nearestGate`. `field.walls` and `field.gates` are stand-ins of my field object until the contract carries the bounds (my ask L1). Tests: `tests/sim/field/maps.test.ts` (14).
+- c7c22e8, the rider and the camera at the walls. The rider's step is held inside the walls with the part of the step along the wall whole (BALANCE-feel.md l.330); the hit grace does not pass a wall (l.251); the shove of a body over him goes sideways along a map wall and takes the way round (addendum 008) with the walls as blocked ground; the hold between blocked grounds counts walls and solids alike. The camera stops `camera_wall_overscan_L` past a wall (l.175), in the ride and at `init`. Tests: `tests/sim/rider/walls.test.ts` (11), `tests/sim/rider/camera-walls.test.ts` (22).
+- 2429278, the field's own places inside the walls. `freePlace` holds a thing whole inside the walls (its edge at the wall's face). A breakable on a walled map is laid where it is drawn if that lies inside the walls, else at the nearest place of the same off-screen edge that does; where that edge has no part inside the walls (a window that shows the whole yard), or a solid has the place, the prop waits in `state.field.own.propOwed` (absent until one waits) and is tried again each tick of the wave clock, oldest first, drawing nothing while there is no place. The map shapes' words moved to `maps.ts` (`solids.ts` gives them on as before). Tests: `tests/sim/field/walls.test.ts` (41).
+- dfd43e0, the Bridge's solids (l.323): one solid in each stretch of the bridge of `100 / (prop_density_per_100L2_bridge x bridge_width_L)` L along x, at one rail by the cell's hash, its edge `prop_min_gap_L` from the rail's face; the three classes as on the Open Field; none within `prop_start_clear_L` of the start; every gate `prop_min_gap_L` clear of every solid. Tests: `tests/sim/field/bridge.test.ts` (12).
+
+WHAT THIS CHANGES FOR A RIDE. Nothing on an Open Field level (1, 2, 4, 7, 10): no wall, the same solids, the same draws of `prop.drop` in the same order, and no new field of the state at `init`. On levels 3, 6, 9 (Courtyard) and 5, 8 (Bridge) the rider's rules and the field's change: he is held, the camera stops at the edge, breakables and drops lie inside, and the Bridge has solids that every reader of `solidsNear` and of `state.field.solids` now meets.
+
+MEASURED, each a whole run in a second clone (`npm test`, then `npm run build`):
+- 2281ddc (B 009 on fa0ae7a1): `npm test` exit 0, 233 files passed, 3,142 tests passed, 0 failed, 36 skipped; tsc inside it, clean; build exit 0, 702 files, 14,878,188 bytes.
+- 2429278 (the walls, the rider, the camera, the field's places): `npm test` exit 0, 237 files passed, 3,230 passed, 0 failed, 36 skipped; build exit 0, 702 files, 14,881,934 bytes.
+- dfd43e0 (the Bridge's solids on top): `npm test` exit 0, 238 files passed, 3,242 passed, 0 failed, 36 skipped; build exit 0, 702 files, 14,882,709 bytes. The rev that carries this report differs from dfd43e0 by this file and by one line of a comment in `src/sim/field/solids.ts` (the PICK's mark moved after a colon); on it MEASURED `npx tsc --noEmit` clean and `npx vitest run tests/sim/rider tests/sim/field`: 26 files, 515 passed, 2 skipped. The whole run was not repeated on it.
+- The first whole run of 217f6d3 (the merge of 83c5599a) was red in 7 files of tests/bots, each `ENOENT research/round8/model/balance_model_corrected_output.txt`: my second clone's sparse checkout lacked that one path. Not a red of the tree: added the path, and the next run was green.
+
+FINDINGS:
+- In a corner of the Courtyard with a boss's body over him the shove still takes him out, along one wall (the tie goes to the greater y on the wall of the lesser x): `tests/sim/rider/walls.test.ts`.
+- A knight who rides dead on the middle of a round edge stands still against it (a tangent slide has no side there): met once in a test on the Bridge, where a Long solid's end on the rail's side is on one line for every Long solid of that rail (its edge is laid at the gap). He is free the moment he steers a hair to a side. STATED as the plan's own slide (l.330); no change made.
+- The enemies are not held by the walls and the ring's place does not read them: both wait on the bounds in the contract (L1). Until then a body can stand outside a wall; what it drops lies inside.
+
+PICKS, 6 new:
+1. `src/sim/field/maps.ts`, gates of the Courtyard (BALANCE-feel.md l.307): North is +y, as the plan writes the coordinates, though the rider's y grows down the screen.
+2. `src/sim/field/maps.ts`, gates of the Bridge (l.307): the row starts at x = 0 on the wall at +y, the wall at -y is the staggered one, the ids are `N<k>` and `S<k>`.
+3. `src/sim/rider/index.ts`, `heldAtEdge` (l.175): a window wider than the map and both overscans stands on the map's middle line.
+4. `src/sim/rider/index.ts`, `heldAtEdge` (l.175, l.176): the map's edge is the camera's last word in a ring fight too, and it is the rectangle's edge, not the HUD-clear one; a ring nearer the top wall than the strip less the overscan is cut by the strip.
+5. `src/sim/field/index.ts`, `placeProp` (BALANCE-build.md l.132; BALANCE-feel.md l.398): a breakable takes the enemy's spawn rule on a walled map (inside the walls, off the screen, shift or wait), and the other arc is the nearest legal place to the one drawn.
+6. `src/sim/field/solids.ts`, `solidOfBridgeCell` (BALANCE-feel.md l.323, l.324): "near rails" is the edge `prop_min_gap_L` from the rail's face, the rail by the cell's hash, each as likely.
+
+NOT DONE, mine:
+- The Courtyard's eight pillars: the data agent's DV16 d79eb59 (`courtyardPillars()`) is not on main yet (STATED from its mail of 3:28 AM). When it is: the pillars in `solidsOfCells`, the test against the plan's check outputs (game-plan/model/check_feel_output.txt l.201 to l.206), and `pickups.test.ts` l.167 unskipped.
+- The swap of the stand-ins for CONTRACT 3's names when it is on main: `Solid.clearedAt`, `FieldModule.clearSolids`, `ShoveWay`, `RiderModule.shoveWay`, `RiseSource`, `state.run.extraTryUsed`, `state.stats.rises`; and A's two asks of me: `shapeTouchesRider` takes `AnyShape` (src/sim/rider/geometry.ts l.58), `tacticalCount`'s `kind` takes `PickupKind` (src/sim/field/index.ts).
+- The slow patch and the timed solids (`Barrier`, `field.raise`/`lower`): with CONTRACT 3; `pickups.test.ts` l.189 stays skipped for it.
+- The Herald's no-shove stance: the pose's word as a constant of the contract (B11).
+
 ## Dec 3, 2026, 3:03 AM MT: B1 433c046 (holds d8ad8b5b): the raise routine, the lands' field, the merge of BATCH 1
 
 Three commits since B SHOVE, on main d8ad8b5b:
