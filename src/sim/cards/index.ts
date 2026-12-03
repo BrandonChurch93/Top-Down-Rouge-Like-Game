@@ -3,8 +3,8 @@
 //
 // Every hand is drawn through ctx.draw('levelUp', handNo, op, ...): op 0 is the first deal, and each Reroll
 // and each Banish refill takes the next op, so a hand shown again from the same state draws nothing new
-// (exact-rules H3). What the contract's HandOverlay does not name (which place a landed Hold took) is read
-// back from the hand's own stored deal in state.draws.levelUp.
+// (exact-rules H3). The place a landed Hold took is written once, at the hand's opening, in
+// HandOverlay.landedAt (the contract's revision 1).
 import type { CardsModule, Ctx, DataId, HandCard, HandOverlay, InputEvent, State } from '../contract/index';
 import { dealHand, canReroll, isRankTarget, itemCard, legalPicks, refillItem, rerollItems, slotOf, withFallbacks } from './hand';
 import type { Deal } from './hand';
@@ -121,7 +121,10 @@ function openHand(state: State, ctx: Ctx): void {
   // A Hold that landed is fulfilled: the charge stays spent and it is not held on for another hand.
   if (deal.arrived !== null) state.xp.held = null;
   const cards = withFallbacks(deal.items.map((item, i) => itemCard(state, item, item === deal.arrived, deal.guaranteed[i] === true)));
-  state.run.overlay = { kind: 'hand', handNo, level: entry.level, cost: entry.cost, cards, inputFrom: guard(state, ctx), banishAsk: null, op: 1 };
+  // Exact-rules C3: the visible place the held item took, null when no Hold landed here; a Reroll or a Banish
+  // refill does not move it.
+  const landedAt = deal.arrived === null ? null : cards.findIndex((card) => card.item === deal.arrived);
+  state.run.overlay = { kind: 'hand', handNo, level: entry.level, cost: entry.cost, cards, inputFrom: guard(state, ctx), banishAsk: null, op: 1, landedAt };
   if (state.stats.firstCardTick < 0) state.stats.firstCardTick = state.clock.tick;
   ctx.emit({ type: 'handOpened', handNo, cards: structuredClone(cards) });
 }
