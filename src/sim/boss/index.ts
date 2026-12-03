@@ -353,6 +353,9 @@ function beginStep(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, step: 
   if (own.kind === 'giant') {
     if (step === LAST_STEP) return startTell(state, ctx, fight, boss, 'warcry');
     // The inherited move is tried when the rider is in its range; otherwise the giant goes on walking up.
+    // PICK (ENEMIES-behaviours.md l.103 "Try if rider is within 2.13 L in front ...; otherwise continue regular
+    // giant approach" gives no limit to the wait): the place of the loop waits for as long as the rider keeps
+    // out of the range, so a rider who only kites gets no Hook, no Warcry and no opening from a giant.
     // PICK (ENEMIES-behaviours.md, the card Giant Hook, When): the range is measured from centre to centre.
     if (away <= kit.giant.hook.rangeL) return startTell(state, ctx, fight, boss, 'hook');
     own.phase = 'approach';
@@ -432,6 +435,34 @@ function walk(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void {
   boss.pos.x += ((rider.x - boss.pos.x) / away) * stride;
   boss.pos.y += ((rider.y - boss.pos.y) / away) * stride;
   holdInRing(fight, boss);
+}
+
+/**
+ * The ring wall and the rider (ENEMIES-bosses.md l.84: "Ours is a solid wall. Riding into it stops the horse
+ * against it ...; the rider slides along it"): a rider whose body has passed the wall of the locked ring is
+ * put back on it, on the line from the ring's centre, so what he rode along the wall stays and what he rode
+ * into it is lost. Touching it hurts nothing.
+ * Which edge (BALANCE-feel.md l.191, l.330): his body's circle of rider_body_radius_L against the wall, so his
+ * centre stands at most the ring's radius less that from the ring's centre.
+ * PICK (the lead's ruling of 7:14 PM, Dec 2: the rider's place has one writer, the rider module, src/sim/rider/,
+ * whose step 5 is to read state.boss.ring and hold him): a stand-in on the boss's side until the rider module
+ * holds him, in step 6, right after the rider's step 5. It writes rider.pos and the view's centre, and does
+ * nothing for a rider who is inside the wall, so the rider module's hold and this one together equal one.
+ * Undone by taking this one function and its call away.
+ */
+function holdRider(state: State, ctx: Ctx, fight: BossFight): void {
+  const ring = fight.ring;
+  if (!ring || !ring.locked) return;
+  const rider = state.rider;
+  const dx = rider.pos.x - ring.x;
+  const dy = rider.pos.y - ring.y;
+  const out = Math.sqrt(dx * dx + dy * dy);
+  const most = ring.r - ctx.data.number('rider_body_radius_L');
+  if (out <= most) return;
+  rider.pos.x = ring.x + (dx / out) * most;
+  rider.pos.y = ring.y + (dy / out) * most;
+  state.view.x = rider.pos.x;
+  state.view.y = rider.pos.y;
 }
 
 function holdInRing(fight: BossFight, boss: Enemy): void {
@@ -736,6 +767,7 @@ export const boss: BossModule = {
       if (tick >= fight.warningUntil) startFight(state, ctx, fight);
       return;
     }
+    holdRider(state, ctx, fight);
     const body = enemyById(state, fight.enemyId);
     if (!body || body.gone) return;
     runLoop(state, ctx, fight, body);

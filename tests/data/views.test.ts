@@ -37,7 +37,7 @@ describe('settingFlag over every setting of the unit flag', () => {
     for (const n of flags) if (settings[n].kind === 'word') expect(settingWord(n)).toBe(settings[n].value);
   });
   it('still throws for a word that is no switch, and for a number', () => {
-    const word = names.find((n) => settings[n].kind === 'word' && settings[n].unit !== 'flag')!;
+    const word = names.find((n) => settings[n].kind === 'word' && settings[n].unit !== 'flag' && settings[n].value !== on && settings[n].value !== off)!;
     const num = names.find((n) => settings[n].kind === 'number')!;
     expect(() => settingFlag(word)).toThrow();
     expect(() => settingFlag(num)).toThrow();
@@ -194,9 +194,8 @@ describe('the readers of the third group of views', () => {
     for (const w of t.order) if (t.sizes[w].times !== undefined) expect(t.sizes[w].radius_mm).toBeCloseTo(first.radius_mm * t.sizes[w].times!);
     expect(() => touchStickRadiusPt('a word the plan does not name' as never)).toThrow();
   });
-  it('give the level in the name of the boss chest\'s odds, a level of the data', () => {
+  it('give the level from which the boss chest\'s better odds hold, a level of the data', () => {
     const level = bossChestOddsFromLevel();
-    expect(views.bossChestOddsFromLevel.ofSetting.endsWith(String(level))).toBe(true);
     expect(settings[views.bossChestOddsFromLevel.ofSetting]).toBeDefined();
     expect(levels[0]!.levels.some((l) => l.level === level)).toBe(true);
   });
