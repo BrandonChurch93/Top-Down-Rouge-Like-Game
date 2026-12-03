@@ -7,13 +7,14 @@ import type { LayoutElement } from '../layouts';
 import { catalogue, planTable, rosters } from '../../data/index';
 import type { RosterBody } from '../../data/index';
 import { nameOf } from '../words';
-import { entryOf, isDark, wear } from './codex_armoury';
+import { controlOf, entryOf, isDark, tabStep, wear } from './codex_armoury';
 import { saveA } from './fixtures/account';
+import type { Step } from '../road';
 
 export const screens = ['codex_bestiary'] as const;
 
 /** What the tab shows: the wallet, the bodies met, and how many of each were slain (none where no tally is known). */
-export interface BestiaryView { wallet: number; met: readonly string[]; slain: Record<string, number>; opened?: string }
+export interface BestiaryView { wallet: number; met: readonly string[]; slain: Record<string, number>; opened?: string; land?: string }
 
 /**
  * The view shown until the save exists. PICK (research/round7/compose/list/SCREENS-menus.md l.193, "header 5 of
@@ -248,3 +249,28 @@ export const bind: Binder = (elements) => {
   const entry = entryIn(elements);
   if (entry === null || view.met.includes(entry)) show(elements, view);
 };
+
+const CHIP = 'chip ';
+const ALL_LANDS = 'menu.codex.filter_all';
+/** The view with no body opened: what the road's Back from a phone's page lays (SCREENS-menus.md l.586). */
+export function closed(view: BestiaryView): BestiaryView {
+  const { opened: _opened, ...rest } = view;
+  return rest;
+}
+/**
+ * A press on the Bestiary (src/ui/road.ts). A tab; a chip of the land jump row (SCREENS-menus.md l.524: all
+ * lands, or one land by its code); the tile of a body met (its page, on the moment `bestiaryMoment` names).
+ * Null for a body not met (SCREENS-menus.md l.246, "A lock stays a silhouette until its entry is earned").
+ */
+export function press(view: BestiaryView, control: string): Step<BestiaryView> | null {
+  const tab = tabStep(view, control, screens[0]);
+  if (tab !== null) return tab;
+  if (control === ALL_LANDS) {
+    const { land: _land, ...rest } = view;
+    return { kind: 'stay', view: rest };
+  }
+  const land = rosters.find((l) => controlOf(`${CHIP}${nameOf(l.code)}`) === control);
+  if (land !== undefined) return { kind: 'stay', view: { ...view, land: land.code } };
+  const body = bodyIds().find((id) => controlOf(`${TILE}${nameOf(id)}`) === control);
+  return body !== undefined && view.met.includes(body) ? { kind: 'stay', view: { ...view, opened: body } } : null;
+}

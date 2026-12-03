@@ -14,6 +14,10 @@ import owed from './codex_owed.json';
 import { freshRunUi } from '../../../src/ui/flow';
 import { hasWords, nameOf, words } from '../../../src/ui/words';
 import { WINDOWS, boundBy, everyFile, fileOf, inWindow, momentsOf, said, wordFaults } from './screens3_helpers';
+import { closed, press } from '../../../src/ui/binders/codex_bestiary';
+import { TABS as TAB_SCREENS, controlOf } from '../../../src/ui/binders/codex_armoury';
+import { liveControls, pressFaults } from './screens3_helpers';
+import type { Dead } from './screens3_helpers';
 
 const SCREEN = 'codex_bestiary';
 const files = everyFile(SCREEN);
@@ -223,5 +227,40 @@ describe('every body of the Bestiary on the composed page of its kind (the lead\
     console.log(['bestiary OWED: bodies whose page the data cannot fill: ' + holes.length, ...holes, 'bestiary OWED: bodies shown on the composed page of their kind whose words do not fit its boxes: ' + misses.size, ...[...misses].sort()].join('\n'));
     expect(holes).toEqual(owed.codex_bestiary_holes);
     expect([...misses].sort()).toEqual([...(owed.codex_bestiary as string[])].sort());
+  });
+});
+
+describe('the Bestiary\'s reducer', () => {
+  const DEAD: Dead[] = [
+    { is: (id) => id.startsWith(controlOf('tile unmet ')), why: 'a body not met is a silhouette with a padlock until its entry is earned (SCREENS-menus.md l.246)' },
+  ];
+
+  it('takes every control a composed moment leaves live, or names it dead', () => {
+    for (const moment of momentsOf(SCREEN)) {
+      const view = viewIn(fileOf(SCREEN, moment).elements);
+      const ids = liveControls((elements) => { if (entryIn(elements) === null || view.met.includes(entryIn(elements)!)) show(elements, view); }, SCREEN, moment);
+      expect(ids.length, moment).toBeGreaterThan(0);
+      expect(pressFaults((id) => press(view, id) !== null, ids, DEAD), moment).toEqual([]);
+    }
+  });
+
+  it('a tab stays or opens its sibling, a chip goes to its land or to all, a body met opens its page, a body not met does nothing', () => {
+    for (const [tab, screen] of Object.entries(TAB_SCREENS)) {
+      const step = press(a, tab)!;
+      if (screen === SCREEN) expect(step).toEqual({ kind: 'stay', view: a });
+      else expect(step).toEqual({ kind: 'open', view: a, screen, with: { sibling: true } });
+    }
+    for (const land of rosters) {
+      const step = press(a, controlOf(`chip ${nameOf(land.code)}`))!;
+      expect(step, land.code).toEqual({ kind: 'stay', view: { ...a, land: land.code } });
+      expect(press(step.view, 'menu.codex.filter_all'), land.code).toEqual({ kind: 'stay', view: a });
+    }
+    for (const id of bodyIds()) {
+      const step = press(a, controlOf(`tile ${nameOf(id)}`));
+      if (!a.met.includes(id)) { expect(step, id).toBeNull(); continue; }
+      expect(step, id).toEqual({ kind: 'stay', view: { ...a, opened: id } });
+      expect(closed(step!.view), id).toEqual(a);
+    }
+    expect(press(a, SCREEN)).toBeNull();
   });
 });

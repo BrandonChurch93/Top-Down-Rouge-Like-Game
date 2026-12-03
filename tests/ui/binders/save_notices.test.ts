@@ -8,6 +8,9 @@ import { freshRunUi } from '../../../src/ui/flow';
 import { levels } from '../../../src/data/index';
 import { words } from '../../../src/ui/words';
 import { WINDOWS, boundBy, everyFile, fileOf, inWindow, keysOf, momentsOf, said, wordFaults } from './screens3_helpers';
+import * as reducer from '../../../src/ui/binders/save_notices';
+import { liveControls, pressFaults } from './screens3_helpers';
+import type { Dead } from './screens3_helpers';
 
 const SCREEN = 'save_notices';
 const files = everyFile(SCREEN);
@@ -73,5 +76,36 @@ describe('the binder of the storage and tab notices', () => {
     expect(bound(SCREEN, file, null, freshRunUi(), true)).not.toBe(file);
     expect(JSON.stringify(file)).toBe(before);
     expect(bound(SCREEN, file, null, freshRunUi(), false)).toBe(file);
+  });
+});
+
+describe('the notices\' reducer', () => {
+  const offered = new Set(TROUBLES.flatMap((t) => OFFERS[t]));
+  const DEAD: Dead[] = [
+    { is: (id) => !offered.has(id), why: 'a control of the view under the notice (Title, Main Menu, Settings): that view\'s own reducer takes it, the notice none' },
+  ];
+
+  it('takes every offer a composed moment leaves live; what else is live is the view\'s under it', () => {
+    for (const { trouble, ground, moment } of held) {
+      const ids = liveControls(bind, SCREEN, moment);
+      const at = `${trouble} on ${ground}`;
+      for (const offer of OFFERS[trouble]) expect(ids, at).toContain(offer);
+      for (const id of ids) if (offered.has(id)) expect(OFFERS[trouble], `${at}: ${id}`).toContain(id);
+      expect(pressFaults((id) => reducer.press({ trouble, ground }, id) !== null, ids, DEAD), at).toEqual([]);
+    }
+  });
+
+  it('each offer is a deed of the save or a screen that has a binder; an offer of another trouble is none of this one\'s', () => {
+    for (const trouble of TROUBLES) {
+      for (const ground of GROUNDS) {
+        for (const offer of offered) {
+          const step = reducer.press({ trouble, ground }, offer);
+          if (!OFFERS[trouble].includes(offer)) { expect(step, `${trouble}: ${offer}`).toBeNull(); continue; }
+          expect(step, `${trouble}: ${offer}`).not.toBeNull();
+          if (step!.kind === 'open') expect(BINDERS[step!.screen], offer).toBeDefined();
+          else expect(step!.kind, offer).toBe('deed');
+        }
+      }
+    }
   });
 });

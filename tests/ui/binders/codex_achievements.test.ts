@@ -9,6 +9,10 @@ import type { AchievementsView } from '../../../src/ui/binders/codex_achievement
 import { freshRunUi } from '../../../src/ui/flow';
 import { nameOf, words } from '../../../src/ui/words';
 import { WINDOWS, boundBy, everyFile, fileOf, inWindow, momentsOf, said, wordFaults } from './screens3_helpers';
+import * as reducer from '../../../src/ui/binders/codex_achievements';
+import { liveControls, pressFaults } from './screens3_helpers';
+import type { Dead } from './screens3_helpers';
+import { TABS as TAB_SCREENS, controlOf } from '../../../src/ui/binders/codex_armoury';
 
 const SCREEN = 'codex_achievements';
 const files = everyFile(SCREEN);
@@ -165,5 +169,27 @@ describe('the binder of the Achievements', () => {
     expect(bound(SCREEN, file, null, freshRunUi(), true)).not.toBe(file);
     expect(JSON.stringify(file)).toBe(before);
     expect(bound(SCREEN, file, null, freshRunUi(), false)).toBe(file);
+  });
+});
+
+describe('the Achievements\' reducer', () => {
+  const DEAD: Dead[] = [];
+
+  it('takes every control a composed moment leaves live', () => {
+    for (const moment of momentsOf(SCREEN)) {
+      const ids = liveControls(bind, SCREEN, moment);
+      expect(ids.length, moment).toBeGreaterThan(0);
+      expect(pressFaults((id) => reducer.press(viewOfA, id) !== null, ids, DEAD), moment).toEqual([]);
+    }
+  });
+
+  it('a tab stays or opens its sibling; a task\'s row is chosen', () => {
+    for (const [tab, screen] of Object.entries(TAB_SCREENS)) {
+      const step = reducer.press(viewOfA, tab)!;
+      if (screen === SCREEN) expect(step).toEqual({ kind: 'stay', view: viewOfA });
+      else expect(step).toEqual({ kind: 'open', view: viewOfA, screen, with: { sibling: true } });
+    }
+    for (const id of achievementIds()) expect(reducer.press(viewOfA, controlOf(`row ${nameOf(id)}`)), id).toEqual({ kind: 'stay', view: { ...viewOfA, chosen: id } });
+    expect(reducer.press(viewOfA, SCREEN)).toBeNull();
   });
 });

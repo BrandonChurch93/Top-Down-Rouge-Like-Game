@@ -7,6 +7,10 @@ import { CONTINUE, MOMENT, TITLE, bind, screens } from '../../../src/ui/binders/
 import { freshRunUi } from '../../../src/ui/flow';
 import { words } from '../../../src/ui/words';
 import { FAMILIES, TEXT_SIZES, WINDOWS, boundBy, everyFile, fileOf, inWindow, keysOf, momentsOf, said, wordFaults } from './screens3_helpers';
+import * as reducer from '../../../src/ui/binders/campaign_ending';
+import { liveControls, pressFaults } from './screens3_helpers';
+import type { Dead } from './screens3_helpers';
+import { creditsMoment } from '../../../src/ui/binders/credits';
 
 const SCREEN = 'campaign_ending';
 const files = everyFile(SCREEN);
@@ -46,5 +50,26 @@ describe('the binder of the campaign\'s ending', () => {
     expect(bound(SCREEN, file, null, freshRunUi(), true)).not.toBe(file);
     expect(JSON.stringify(file)).toBe(before);
     expect(bound(SCREEN, file, null, freshRunUi(), false)).toBe(file);
+  });
+});
+
+describe('the ending\'s reducer', () => {
+  const DEAD: Dead[] = [];
+  const view: reducer.EndingView = {};
+
+  it('takes the one control the ending leaves live: CONTINUE opens the Credits\' first viewing', () => {
+    for (const moment of momentsOf(SCREEN)) {
+      const ids = liveControls(bind, SCREEN, moment);
+      expect(ids, moment).toEqual([CONTINUE]);
+      expect(pressFaults((id) => reducer.press(view, id) !== null, ids, DEAD), moment).toEqual([]);
+    }
+    const step = reducer.press(view, CONTINUE)!;
+    expect(step.kind).toBe('open');
+    if (step.kind !== 'open') return;
+    expect(step.screen).toBe(reducer.CREDITS);
+    expect(BINDERS[step.screen]).toBeDefined();
+    expect(momentsOf(step.screen)).toContain(creditsMoment(step.with as Parameters<typeof creditsMoment>[0]));
+    expect((step.with as { finale: boolean }).finale).toBe(true);
+    expect(reducer.press(view, SCREEN)).toBeNull();
   });
 });

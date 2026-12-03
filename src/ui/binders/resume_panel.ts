@@ -9,13 +9,14 @@ import type { LayoutElement } from '../layouts';
 import { nameOf } from '../words';
 import { saveA } from './fixtures/account';
 import type { Carried, SavedRun } from './fixtures/account';
+import type { Step } from '../road';
 
 export const screens = ['resume_panel'] as const;
 
 /** A saved run this build cannot read (exact rules H9): no value of it is shown. */
 export const UNREADABLE = 'unreadable';
 /** What the panel shows: the wallet and the level that is open (the menu behind), and the saved run. */
-export interface ResumeView { wallet: number; open: { land: string; level: number }; run: SavedRun | typeof UNREADABLE }
+export interface ResumeView { wallet: number; open: { land: string; level: number }; run: SavedRun | typeof UNREADABLE; discarding?: boolean; named?: string }
 
 /**
  * The view shown until the save exists. PICK (research/round7/compose/list/SCREENS-menus.md l.69, "Save A
@@ -34,7 +35,7 @@ export function shownView(): ResumeView {
  * folder are the app's: where the focus stands (`focus_resume`, `tile_name`) and the parent behind (`over_title`).
  */
 export function resumeMoment(view: ResumeView, discarding = false): string {
-  if (view.run === UNREADABLE) return discarding ? 'discard_prompt' : 'incompatible';
+  if (view.run === UNREADABLE) return discarding || view.discarding === true ? 'discard_prompt' : 'incompatible';
   return view.run.atBoss ? 'boss_note' : 'panel';
 }
 
@@ -256,3 +257,37 @@ export function show(elements: LayoutElement[], view: ResumeView): void {
 }
 
 export const bind: Binder = (elements) => show(elements, shownView());
+
+/** The controls of the panel and of its prompt, and the screens they lead to. */
+export const RESUME = 'menu.resume.resume';
+export const ABANDON = 'menu.resume.abandon';
+export const DISCARD = 'menu.resume.discard';
+export const DISCARD_GO = 'menu.resume.discard_btn';
+export const CANCEL = 'menu.common.cancel';
+export const CLOSE = 'close';
+export const ABANDON_CONFIRM = 'abandon_confirm';
+/** The ride's own screen in the composed lists: where a resumed run goes. */
+export const RIDE = 'hud';
+const STRIP_TILE = /^tile_(weapons|relics)_tile_\d+_(\w+)$/;
+/**
+ * A press on the Resume panel (src/ui/road.ts; game-plan/GAME-PLAN-exact-rules.md H9 for a run this build
+ * cannot read). The X returns to the opener. RESUME asks the save for the run and goes to the ride. ABANDON
+ * opens its prompt. On a run that cannot be read DISCARD RUN opens the prompt over the panel, whose DISCARD
+ * asks the save to drop the run and returns, and whose CANCEL closes the prompt. A tile of the build strip
+ * names its item (`named`, the moment `tile_name`).
+ */
+export function press(view: ResumeView, control: string): Step<ResumeView> | null {
+  const readable = view.run !== UNREADABLE;
+  if (view.discarding === true) {
+    if (control === CANCEL) return { kind: 'stay', view: { ...view, discarding: false } };
+    if (control === DISCARD_GO) return { kind: 'deed', view: { ...view, discarding: false }, deed: { type: 'discard_run' }, then: 'back' };
+    return null;
+  }
+  if (control === CLOSE) return { kind: 'back', view };
+  if (control === RESUME && readable) return { kind: 'deed', view, deed: { type: 'resume' }, then: { screen: RIDE } };
+  if (control === ABANDON && readable) return { kind: 'open', view, screen: ABANDON_CONFIRM, with: { road: 'resume' } };
+  if (control === DISCARD && !readable) return { kind: 'stay', view: { ...view, discarding: true } };
+  const tile = STRIP_TILE.exec(control);
+  if (tile !== null && readable) return { kind: 'stay', view: { ...view, named: tile[2]! } };
+  return null;
+}

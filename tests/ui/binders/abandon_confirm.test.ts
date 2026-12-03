@@ -9,6 +9,9 @@ import { freshRunUi } from '../../../src/ui/flow';
 import { levels } from '../../../src/data/index';
 import { words } from '../../../src/ui/words';
 import { WINDOWS, boundBy, everyFile, fileOf, inWindow, momentsOf, said, wordFaults } from './screens3_helpers';
+import * as reducer from '../../../src/ui/binders/abandon_confirm';
+import { liveControls, pressFaults } from './screens3_helpers';
+import type { Dead } from './screens3_helpers';
 
 const SCREEN = 'abandon_confirm';
 const files = everyFile(SCREEN);
@@ -80,5 +83,29 @@ describe('the binder of the Abandon prompt', () => {
     expect(bound(SCREEN, file, null, freshRunUi(), true)).not.toBe(file);
     expect(JSON.stringify(file)).toBe(before);
     expect(bound(SCREEN, file, null, freshRunUi(), false)).toBe(file);
+  });
+});
+
+describe('the Abandon prompt\'s reducer', () => {
+  const DEAD: Dead[] = [];
+
+  it('takes every control a composed moment leaves live', () => {
+    for (const moment of momentsOf(SCREEN)) {
+      const view = shownView(roadOf(fileOf(SCREEN, moment).elements));
+      const ids = liveControls(bind, SCREEN, moment);
+      expect(ids.sort(), moment).toEqual([ACTION, CANCEL].sort());
+      expect(pressFaults((id) => reducer.press(view, id) !== null, ids, DEAD), moment).toEqual([]);
+    }
+  });
+
+  it('CANCEL returns with the run kept; ABANDON asks the save to end the run, then the Main Menu from Resume and the ride from Ride', () => {
+    for (const road of ROADS) {
+      const view = shownView(road);
+      expect(reducer.press(view, CANCEL)).toEqual({ kind: 'back', view });
+      const step = reducer.press(view, ACTION)!;
+      expect(step).toEqual({ kind: 'deed', view, deed: { type: 'abandon', road }, then: { screen: road === 'ride' ? reducer.RIDE : reducer.MAIN_MENU } });
+      expect(reducer.press(view, SCREEN)).toBeNull();
+    }
+    expect(reducer.RIDE).not.toBe(reducer.MAIN_MENU);
   });
 });

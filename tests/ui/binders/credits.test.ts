@@ -9,6 +9,9 @@ import { freshRunUi } from '../../../src/ui/flow';
 import { words } from '../../../src/ui/words';
 import { runState } from './boss_helpers';
 import { WINDOWS, boundBy, everyFile, fileOf, inWindow, keysOf, momentsOf, said, wordFaults } from './screens3_helpers';
+import * as reducer from '../../../src/ui/binders/credits';
+import { liveControls, pressFaults } from './screens3_helpers';
+import type { Dead } from './screens3_helpers';
 
 const SCREEN = 'credits';
 const files = everyFile(SCREEN);
@@ -79,5 +82,23 @@ describe('the binder of the Credits', () => {
     expect(bound(SCREEN, file, null, freshRunUi(), true)).not.toBe(file);
     expect(JSON.stringify(file)).toBe(before);
     expect(bound(SCREEN, file, null, freshRunUi(), false)).toBe(file);
+  });
+});
+
+describe('the Credits\' reducer', () => {
+  const DEAD: Dead[] = [];
+
+  it('takes every control a composed moment leaves live: WORLD MAP in the finale, and Back alone (the road\'s) on a later viewing', () => {
+    for (const moment of momentsOf(SCREEN)) {
+      const ids = liveControls(bind, SCREEN, moment);
+      expect(ids, moment).toEqual(moment === creditsMoment({ finale: true, paused: false, endingSeen: false }) ? [reducer.TO_MAP] : []);
+      expect(pressFaults((id) => reducer.press(shownView(), id) !== null, ids, DEAD), moment).toEqual([]);
+    }
+  });
+
+  it('WORLD MAP tells the account the ending was seen and goes to the World Map with no way back', () => {
+    const view = shownView();
+    expect(reducer.press(view, reducer.TO_MAP)).toEqual({ kind: 'deed', view, deed: { type: 'ending_seen' }, then: { screen: reducer.WORLD_MAP } });
+    expect(reducer.press(view, SCREEN)).toBeNull();
   });
 });

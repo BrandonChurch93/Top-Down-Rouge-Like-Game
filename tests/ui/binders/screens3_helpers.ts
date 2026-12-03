@@ -70,3 +70,29 @@ export function inWindow(bind: Binder, screen: string, moment: string, window: s
   const laid: LayoutFile = { ...file, elements: boundBy(bind, screen, file, state) };
   return compose(laid, lay, { overScene: state !== null, words, nameOf, deviceScale: win.deviceScale });
 }
+
+/** The road's own arrow: it never reaches a reducer (src/ui/road.ts). */
+export const ROAD_BACK = 'back';
+/** The ids of the controls a moment leaves live in any of the four windows with the binder's content, the road's arrow left out. */
+export function liveControls(bind: Binder, screen: string, moment: string): string[] {
+  const ids = new Set<string>();
+  for (const window of WINDOWS) {
+    const made = inWindow(bind, screen, moment, window);
+    if (made !== null) for (const k of made.controls) if (k.enabled && k.id !== ROAD_BACK) ids.add(k.id);
+  }
+  return [...ids];
+}
+/** A control a reducer leaves dead on purpose: how it is told, and why. */
+export interface Dead { is: (id: string) => boolean; why: string }
+/**
+ * The faults of a reducer on a moment: a live control it does not take that no line of DEAD names, and a
+ * control a line of DEAD names that it takes (the line is stale).
+ */
+export function pressFaults(taken: (id: string) => boolean, ids: string[], dead: readonly Dead[]): string[] {
+  const out: string[] = [];
+  for (const id of ids) {
+    const named = dead.some((d) => d.is(id));
+    if (taken(id) === named) out.push(`${id}: ${named ? 'named dead and taken' : 'live, not taken, not named dead'}`);
+  }
+  return out;
+}

@@ -3,6 +3,7 @@
 // binder has no value to lay: it names the moment of each step. Settings behind is its own binder's.
 // See src/ui/bind.ts for a binder's shape.
 import type { Binder } from '../bind';
+import type { Step } from '../road';
 
 export const screens = ['delete_save'] as const;
 
@@ -20,3 +21,22 @@ export const TITLES: Record<DeleteStep, string> = { first: 'menu.save.delete1_ti
 export const GO_ON: Record<DeleteStep, string> = { first: 'menu.common.continue', second: 'menu.save.delete_btn' };
 
 export const bind: Binder = () => {};
+
+/** What the prompts show: the step alone. */
+export interface DeleteView { step: DeleteStep }
+export const CANCEL = 'menu.common.cancel';
+export const TITLE = 'title';
+/**
+ * A press on Delete Save (src/ui/road.ts; game-plan/SCREENS-menus.md l.577). CANCEL returns to the step
+ * before, or from the first to the opener. The first step's CONTINUE opens the second; the second's DELETE
+ * asks the save to delete the profile and goes to the Title.
+ */
+export function press(view: DeleteView, control: string): Step<DeleteView> | null {
+  if (control === CANCEL) {
+    const before = stepBefore(view.step);
+    return before === null ? { kind: 'back', view } : { kind: 'stay', view: { step: before } };
+  }
+  if (control !== GO_ON[view.step]) return null;
+  const after = stepAfter(view.step);
+  return after === null ? { kind: 'deed', view, deed: { type: 'delete_all' }, then: { screen: TITLE } } : { kind: 'stay', view: { step: after } };
+}

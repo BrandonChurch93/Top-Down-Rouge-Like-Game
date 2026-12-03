@@ -6,6 +6,9 @@ import { BINDERS, bound } from '../../../src/ui/bound';
 import { GO_ON, STEPS, TITLES, bind, deleteMoment, screens, stepAfter, stepBefore } from '../../../src/ui/binders/delete_save';
 import { freshRunUi } from '../../../src/ui/flow';
 import { WINDOWS, boundBy, everyFile, fileOf, inWindow, momentsOf, wordFaults } from './screens3_helpers';
+import * as reducer from '../../../src/ui/binders/delete_save';
+import { liveControls, pressFaults } from './screens3_helpers';
+import type { Dead } from './screens3_helpers';
 
 const SCREEN = 'delete_save';
 const files = everyFile(SCREEN);
@@ -56,5 +59,31 @@ describe('the binder of Delete Save', () => {
     expect(bound(SCREEN, file, null, freshRunUi(), true)).not.toBe(file);
     expect(JSON.stringify(file)).toBe(before);
     expect(bound(SCREEN, file, null, freshRunUi(), false)).toBe(file);
+  });
+});
+
+describe('Delete Save\'s reducer', () => {
+  const DEAD: Dead[] = [];
+
+  it('takes every control a composed moment leaves live', () => {
+    for (const moment of momentsOf(SCREEN)) {
+      const step = STEPS.find((s) => deleteMoment(s) === moment)!;
+      const ids = liveControls(bind, SCREEN, moment);
+      expect(ids.sort(), moment).toEqual([CANCEL, GO_ON[step]].sort());
+      expect(pressFaults((id) => reducer.press({ step }, id) !== null, ids, DEAD), moment).toEqual([]);
+    }
+  });
+
+  it('goes on step by step to the deed, and CANCEL goes back step by step to the opener', () => {
+    for (const step of STEPS) {
+      const [after, before] = [stepAfter(step), stepBefore(step)];
+      const on = reducer.press({ step }, GO_ON[step])!;
+      if (after === null) expect(on).toEqual({ kind: 'deed', view: { step }, deed: { type: 'delete_all' }, then: { screen: reducer.TITLE } });
+      else expect(on).toEqual({ kind: 'stay', view: { step: after } });
+      const off = reducer.press({ step }, CANCEL)!;
+      if (before === null) expect(off).toEqual({ kind: 'back', view: { step } });
+      else expect(off).toEqual({ kind: 'stay', view: { step: before } });
+      for (const other of STEPS) if (GO_ON[other] !== GO_ON[step]) expect(reducer.press({ step }, GO_ON[other])).toBeNull();
+    }
   });
 });

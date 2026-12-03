@@ -13,6 +13,9 @@ import { freshRunUi } from '../../../src/ui/flow';
 import type { LayoutElement, LayoutFile } from '../../../src/ui/layouts';
 import { nameOf, words } from '../../../src/ui/words';
 import { WINDOWS, boundBy, everyFile, fileOf, inWindow, keysOf, momentsOf, said, wordFaults } from './screens3_helpers';
+import * as reducer from '../../../src/ui/binders/resume_panel';
+import { liveControls, pressFaults } from './screens3_helpers';
+import type { Dead } from './screens3_helpers';
 
 const SCREEN = 'resume_panel';
 const files = everyFile(SCREEN);
@@ -203,5 +206,50 @@ describe('the binder of the Resume Run panel', () => {
     expect(bound(SCREEN, file, null, freshRunUi(), true)).not.toBe(file);
     expect(JSON.stringify(file)).toBe(before);
     expect(bound(SCREEN, file, null, freshRunUi(), false)).toBe(file);
+  });
+});
+
+describe('the Resume panel\'s reducer', () => {
+  const DEAD: Dead[] = [];
+  const saved = shownView();
+  const lost: ResumeView = { ...saved, run: UNREADABLE };
+  /** The view a moment was composed for. */
+  const viewAt = (moment: string): ResumeView => (moment === resumeMoment(lost, true) ? { ...lost, discarding: true } : moment === resumeMoment(lost) ? lost : saved);
+
+  it('takes every control a composed moment leaves live', () => {
+    for (const moment of momentsOf(SCREEN)) {
+      const view = viewAt(moment);
+      const ids = liveControls(bind, SCREEN, moment);
+      expect(ids.length, moment).toBeGreaterThan(0);
+      expect(pressFaults((id) => reducer.press(view, id) !== null, ids, DEAD), moment).toEqual([]);
+    }
+  });
+
+  it('the X returns, RESUME asks the save for the run and rides, ABANDON opens its prompt, a tile names its item', () => {
+    expect(reducer.press(saved, reducer.CLOSE)).toEqual({ kind: 'back', view: saved });
+    expect(reducer.press(saved, reducer.RESUME)).toEqual({ kind: 'deed', view: saved, deed: { type: 'resume' }, then: { screen: reducer.RIDE } });
+    expect(reducer.press(saved, reducer.ABANDON)).toEqual({ kind: 'open', view: saved, screen: reducer.ABANDON_CONFIRM, with: { road: 'resume' } });
+    expect(BINDERS[reducer.ABANDON_CONFIRM]).toBeDefined();
+    expect(reducer.press(saved, reducer.DISCARD)).toBeNull();
+    const run = saved.run as SavedRun;
+    for (const kind of KINDS) {
+      for (const [slot, cell] of cellsOf(fileOf(SCREEN, resumeMoment(saved)).elements, kind)) {
+        if (cell.tile === null || shownId(cell.tile) === '') continue;
+        const id = shownId(cell.tile);
+        const step = reducer.press(saved, cell.tile.name.toLowerCase().replace(/[^a-z0-9]+/g, '_'));
+        expect(step, `${kind} ${slot} of ${run.land}`).toEqual({ kind: 'stay', view: { ...saved, named: id } });
+      }
+    }
+  });
+
+  it('a run that cannot be read: DISCARD RUN opens the prompt, CANCEL closes it, DISCARD asks the save to drop the run and returns', () => {
+    expect(reducer.press(lost, reducer.RESUME)).toBeNull();
+    expect(reducer.press(lost, reducer.ABANDON)).toBeNull();
+    const asked = reducer.press(lost, reducer.DISCARD)!;
+    expect(asked).toEqual({ kind: 'stay', view: { ...lost, discarding: true } });
+    expect(resumeMoment(asked.view)).toBe(resumeMoment(lost, true));
+    expect(reducer.press(asked.view, reducer.CANCEL)).toEqual({ kind: 'stay', view: { ...lost, discarding: false } });
+    expect(reducer.press(asked.view, reducer.DISCARD_GO)).toEqual({ kind: 'deed', view: { ...lost, discarding: false }, deed: { type: 'discard_run' }, then: 'back' });
+    expect(reducer.press(asked.view, reducer.CLOSE)).toBeNull();
   });
 });

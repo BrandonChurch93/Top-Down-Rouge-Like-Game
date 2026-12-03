@@ -2,12 +2,14 @@
 // which are done (game-plan/SCREENS-menus.md l.33, l.269 to l.281; exact rules l.143; LR110, LR193, LR196).
 // See src/ui/bind.ts for a binder's shape.
 import { NO_VALUE, count, each, kids, named, setText, share } from '../bind';
-import { words } from '../words';
+import { nameOf, words } from '../words';
 import type { Binder } from '../bind';
 import type { LayoutElement } from '../layouts';
 import { catalogue, settingNumber } from '../../data/index';
 import type { SettingName } from '../../data/index';
 import { saveA } from './fixtures/account';
+import type { Step } from '../road';
+import { controlOf, tabStep } from './codex_armoury';
 
 export const screens = ['codex_achievements'] as const;
 
@@ -191,3 +193,14 @@ export function show(elements: LayoutElement[], view: AchievementsView): void {
 }
 
 export const bind: Binder = (elements) => show(elements, shownView());
+
+/**
+ * A press on the Achievements (src/ui/road.ts). A tab; a task's row (the row is chosen and its panel shows it).
+ * Null for what is no control of the tab.
+ */
+export function press(view: AchievementsView, control: string): Step<AchievementsView> | null {
+  const tab = tabStep(view, control, screens[0]);
+  if (tab !== null) return tab;
+  const task = achievementIds().find((id) => controlOf(`${ROW}${nameOf(id)}`) === control);
+  return task === undefined ? null : { kind: 'stay', view: { ...view, chosen: task } };
+}
