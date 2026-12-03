@@ -12,6 +12,8 @@
 //      when it is the view's own w and h with no top HUD strip, are hashed as if they were not there. Each
 //      is hashed whole when it is anything else, so two states that differ still differ in the hash; and a
 //      run in which no camera moves hashes as it did before the camera's lines.
+//   7. The player's options (`options`) are hashed only when the player gave one: with no key it is hashed
+//      as if it were not there, so a run that gives none hashes as it did before the options' lines.
 // The hash is 16 hexadecimal digits. It is no secret hash: it tells two states apart, nothing more.
 import { mix32 } from '../../core/rng';
 import { ZOOM_NONE } from './state';
@@ -92,10 +94,15 @@ function viewHashed(view: State['view']): Record<string, unknown> {
   return { ...view, zoom: view.zoom === ZOOM_NONE ? undefined : view.zoom, base: plain ? undefined : base };
 }
 
+/** Rule 7: options with no key that holds a value. */
+function nothingGiven(options: State['options'] | undefined): boolean {
+  return options === undefined || Object.values(options).every((v) => v === undefined);
+}
+
 /** The hash of a state, by the rule above. */
 export const hashState: HashState = (state) => {
   const h = new Hasher();
-  const keys = (Object.keys(state) as (keyof State)[]).filter((k) => k !== 'log').sort();
+  const keys = (Object.keys(state) as (keyof State)[]).filter((k) => k !== 'log' && !(k === 'options' && nothingGiven(state.options))).sort();
   h.feed(keys.length);
   for (const k of keys) {
     h.text(k);

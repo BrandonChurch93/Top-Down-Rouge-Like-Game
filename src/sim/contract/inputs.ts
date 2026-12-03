@@ -57,7 +57,14 @@ export type InputBody =
    * The window's logical camera rectangle changed, in thousandths of L (whole numbers), at 1.00x. See
    * RunStart.view. `hudTop` is the top HUD strip of that window in the same unit (work/CAMERA.md); absent is 0.
    */
-  | { type: 'view'; w: number; h: number; hudTop?: number };
+  | { type: 'view'; w: number; h: number; hudTop?: number }
+  /**
+   * The player changed an option that reaches the rules (PlayerOptions of types.ts). It holds the keys that
+   * changed; a key that is absent stays as it stands. Taken at the gate of the call it comes in, under any
+   * overlay and in Pause (Settings opens from Pause: GAME-PLAN-settings.md l.18), and it stands from that
+   * call's world tick on.
+   */
+  | { type: 'options'; reduceMotion?: boolean; quickChests?: boolean };
 
 /** An input as the rules take it and the replay file holds it. */
 export type InputEvent = InputBody & { tick: Tick };
