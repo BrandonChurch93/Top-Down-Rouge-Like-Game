@@ -128,7 +128,9 @@ def write_fixture(rows, counts):
 
 
 def wordsOf(lines): return [[q for q in l.replace(WJ, '').replace(NBSP, ' ').split() if q not in SEP] for l in lines]
-def key(text, w, s, n): return (text, round(w, 2), round(s, 3), n)
+def key(text, w, s, n):
+    # by its letters: a word whose lines are told carries line ends for blanks and no separator dot at a line's end
+    return (''.join(q for q in text.replace(WJ, '').replace(NBSP, ' ').split() if q not in SEP), round(w, 2), round(s, 3), n)
 
 
 def main():
@@ -166,6 +168,9 @@ def main():
         n['words drawn that no element of the file answers to'] += sum(len(v) for k, v in page.items() if k not in asked)
         n['of the words drawn, break otherwise'] += sum(len(page[k]) for k in other)
         n['words drawn on two lines or more'] += sum(1 for it in f['items'] if len(it['page']) > 1)
+        n['words drawn with their lines told'] += sum(1 for it in f['items'] if it.get('told'))
+        # a told line the canvas finds wider than its room (the painter then draws the word smaller): the canvas's width and the trailing letter spacing against the room, px
+        n['told and wider than the room on the canvas'] += sum(1 for it in f['items'] if it.get('told') and it['wide'] + it.get('spacing', 0) > it['widthPx'] + 1e-6)
     os.makedirs('out/work/breaks', exist_ok=True)
     json.dump(out, open('out/work/breaks/differ.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
     if fixture:

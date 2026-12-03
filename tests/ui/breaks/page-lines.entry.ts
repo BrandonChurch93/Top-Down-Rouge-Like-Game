@@ -8,26 +8,27 @@
 import { CanvasTextMetrics, TextStyle } from 'pixi.js';
 import { clearLines, compose, type Item } from '../../../src/ui/compose';
 import type { LayoutElement, LayoutFile } from '../../../src/ui/layouts';
-import { committedKit } from '../../../src/ui/paint';
+import { widths } from '../../../src/ui/own-words';
+import { committedKit, layingOf } from '../../../src/ui/paint';
 import { sizeAt } from '../../../src/ui/text-size';
 import { layoutWindow, referenceInsets, referenceSize, type Family } from '../../../src/ui/window-rule';
 import { nameOf, words } from '../../../src/ui/words';
 
 type Word = Extract<Item, { kind: 'text' }>;
 interface ElRow { who: string; text: string; size: number; lines: number; hidden: boolean; top: boolean; el: Omit<LayoutElement, 'children'> }
-interface ItemRow { text: string; w: number; s: number; lines: number; icon: boolean; widthPx: number; sizePx: number; page: string[]; wide: number }
+interface ItemRow { text: string; w: number; s: number; lines: number; icon: boolean; widthPx: number; sizePx: number; page: string[]; wide: number; /** The lines are told (src/ui/line-break.ts), not the canvas's own. */ told: boolean; /** The letter spacing, px. */ spacing: number }
 
 const kit = committedKit();
 const broken = new Map<string, { lines: string[]; width: number }>();
 
 /** The lines the canvas makes of a word, with the painter's own style of it. */
 function pageLines(item: Word): { lines: string[]; width: number } {
-  const wrap = item.lines > 1;
+  const { wrap, spacing } = layingOf(item);
   const face = kit.face();
-  const key = JSON.stringify([item.text, item.sizePx, item.weight, wrap ? item.rect.width : 0, face]);
+  const key = JSON.stringify([item.text, item.sizePx, item.weight, wrap ? item.rect.width : 0, face, spacing]);
   let got = broken.get(key);
   if (got === undefined) {
-    const style = new TextStyle({ fontFamily: face, fontSize: Math.max(1, item.sizePx), fontWeight: String(item.weight) as '700', align: item.align, wordWrap: wrap, wordWrapWidth: Math.max(1, item.rect.width) });
+    const style = new TextStyle({ fontFamily: face, fontSize: Math.max(1, item.sizePx), fontWeight: String(item.weight) as '700', align: item.align, wordWrap: wrap, wordWrapWidth: Math.max(1, item.rect.width), letterSpacing: spacing });
     const laid = CanvasTextMetrics.measureText(item.text, style);
     got = { lines: [...laid.lines], width: laid.maxLineWidth };
     broken.set(key, got);
@@ -45,7 +46,7 @@ function rowsOf(file: LayoutFile): { face: string; els: ElRow[]; items: ItemRow[
     if (item.kind !== 'text') continue;
     const unit = item.unit ?? 1;
     const got = pageLines(item);
-    items.push({ text: item.text, w: item.rect.width / unit, s: item.sizePx / unit, lines: item.lines, icon: item.icon !== undefined, widthPx: item.rect.width, sizePx: item.sizePx, page: got.lines, wide: got.width });
+    items.push({ text: item.text, w: item.rect.width / unit, s: item.sizePx / unit, lines: item.lines, icon: item.icon !== undefined, widthPx: item.rect.width, sizePx: item.sizePx, page: got.lines, wide: got.width, told: (item as { told?: true }).told === true, spacing: layingOf(item).spacing });
   }
   const els: ElRow[] = [];
   const walk = (el: LayoutElement, trail: string[], hidden: boolean): void => {
@@ -63,5 +64,6 @@ function rowsOf(file: LayoutFile): { face: string; els: ElRow[]; items: ItemRow[
 }
 
 declare global { interface Window { ready: Promise<void>; rowsOf: (files: LayoutFile[]) => ReturnType<typeof rowsOf>[] } }
-window.ready = kit.ready;
+// The table of widths first: until it has come no line is told (src/ui/line-break.ts) and the page wraps by the canvas.
+window.ready = Promise.all([kit.ready, widths()]).then(() => undefined);
 window.rowsOf = (files) => files.map(rowsOf);
