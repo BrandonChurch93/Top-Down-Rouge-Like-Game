@@ -187,6 +187,8 @@ try {
       'flail-evolved-shape': TURNS.filter((_, i) => i % 2 === 0).map((turn) => ({ what: 'flail', rank: -1, turn, shape: true })),
       'arrow-shape': TURNS.map((turn) => ({ what: 'arrow', rank: 0, turn, shape: true })),
       'arrow-bodies': TURNS.map((turn) => ({ what: 'arrow', rank: 0, turn, bodies: true })),
+      'sunder-shape': LIFE.map((t) => ({ what: 'sunder', rank: -1, t, shape: true })),
+      'sunder-bodies': LIFE.map((t) => ({ what: 'sunder', rank: -1, t, bodies: true })),
     };
     for (const [label, moments] of Object.entries(rows)) {
       // at the game's size only: the proof's script enlarges a strip pixel by pixel (a figure drawn at four

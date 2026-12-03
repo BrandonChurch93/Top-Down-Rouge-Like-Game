@@ -17,7 +17,7 @@ import { BELL_PART_SETTING, BULWARK_PART_SETTING, CENSER, CENSER_PART_SETTING, C
 import type { DeathFacts, EffectSettings, FrameBook } from './steel';
 import { RINGS_PART_SETTING, RING_LOOKS, ringLight } from './rings';
 import type { RingLook } from './rings';
-import { ARROW_PART_SETTING, FLAIL_PART_SETTING, LANCE_PART_SETTING, arrowFlight, flailBall, lanceThrust } from './starters';
+import { ARROW_PART_SETTING, FLAIL_PART_SETTING, LANCE_PART_SETTING, SUNDER_PART_SETTING, arrowFlight, flailBall, lanceThrust, sunderBurst } from './starters';
 import { bigDeathSpray as steelBigSpray, guardSpark, hitSpark, PART, steelDeath } from './steel';
 
 /** The pack the effects' frames lie in (assets-src/fx-steel/part.json). */
@@ -70,6 +70,17 @@ export function bigDeathSpray(book?: FrameBook): WorldPainter {
  */
 export function lancePainter(book: FrameBook): WorldPainter {
   return lanceThrust(book, effects, settingNumber(LANCE_PART_SETTING));
+}
+/**
+ * The ticks the Sunder's burst is shown, for the fit of weapons.ts. PICK (game-plan/BALANCE-weapons.md l.219, the couched thrust "ends
+ * in a light burst"; `w_lance_hit_s`, the time the thrust hurts): the burst is the end of the thrust and is
+ * seen as long as a thrust hurts. The rules give the burst itself one tick, which no eye sees.
+ */
+export function sunderLifeTicks(): number {
+  return ticksOf(settingNumber('w_lance_hit_s'));
+}
+export function sunderPainter(book: FrameBook): WorldPainter {
+  return sunderBurst(book, effects, settingNumber(SUNDER_PART_SETTING));
 }
 export function flailPainter(book: FrameBook): WorldPainter {
   return flailBall(book, effects, settingNumber(FLAIL_PART_SETTING));

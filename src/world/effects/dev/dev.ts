@@ -31,7 +31,7 @@ import { ANY, enter, entered, frame, frameInfo, install, lookFor, unregister } f
 import type { WorldDoor } from '../../index';
 import { PAINTED } from '../../bodies/index';
 import { regularBody, regularPainter } from '../../bodies/regular';
-import { GUARD, PACK, deathFacts, arrowPainter, bellPainter, bigDeathSpray, bulwarkPainter, censerPainter, cursePainter, effects, fireballBlastPainter, fireballFlightPainter, flailPainter, greatswordPainter, hornPainter, installEffects, ringPainter, lancePainter, paintedForL, setEffects } from '../index';
+import { GUARD, PACK, deathFacts, arrowPainter, bellPainter, bigDeathSpray, bulwarkPainter, censerPainter, cursePainter, effects, fireballBlastPainter, fireballFlightPainter, flailPainter, greatswordPainter, hornPainter, installEffects, ringPainter, lancePainter, sunderLifeTicks, sunderPainter, paintedForL, setEffects } from '../index';
 import { guardSpark, hitSpark, steelDeath } from '../steel';
 import { RING_LOOKS } from '../rings';
 import type { RingLook } from '../rings';
@@ -100,7 +100,7 @@ type StripMoment = { what: 'death' | 'hit' | 'guard' | 'big'; t: number; id: num
  * form. `shape`: the sector that hurts drawn as a thin line. `bodies`: painted Boar Raiders standing in it.
  */
 type OpenMoment = { what: 'ball' | 'blast' | 'horn' | 'bulwark' | 'bell' | 'censer' | 'curse'; rank: number; t?: number; front?: number; now?: number; gap?: number; shape?: boolean; bodies?: boolean; alone?: boolean };
-type StarterMoment = { what: 'lance' | 'flail' | 'arrow'; rank: number; reach?: 'jab' | 'couch' | 'evolved'; t?: number; turn?: number; facing?: 1 | -1; shape?: boolean; bodies?: boolean; alone?: boolean };
+type StarterMoment = { what: 'lance' | 'flail' | 'arrow' | 'sunder'; rank: number; reach?: 'jab' | 'couch' | 'evolved'; t?: number; turn?: number; facing?: 1 | -1; shape?: boolean; bodies?: boolean; alone?: boolean };
 type SwingMoment = { cut: 1 | 2 | 3; rank: number; t: number; shape?: boolean; bodies?: boolean; alone?: boolean };
 
 const effectsDev = {
@@ -402,7 +402,9 @@ const effectsDev = {
    *   lance: the lane from the rider along his facing (`facing` 1 right, -1 left), `reach` the jab's, the
    *          couched thrust's or the evolved couched thrust's length of the rank, the lane's width;
    *   flail: the ball at `turn` (a share of a turn, clockwise from the right) on the chain of the rank;
-   *   arrow: the arrow flying at `turn`, a few rider's widths ahead of him.
+   *   arrow: the arrow flying at `turn`, a few rider's widths ahead of him;
+   *   sunder: the burst the evolved Lance's line ends in, alone at the figure's middle (the rider is a whole
+   *          line away and is not drawn), its radius the data's, `t` the share of its life.
    * `shape`: the outline of what hurts. `bodies`: boars in the way, for the size.
    */
   async starters(moments: StarterMoment[], px: number, ground: number): Promise<{ url: string; width: number; height: number; laid: string[][]; shapes: Record<string, number>[] }> {
@@ -419,6 +421,10 @@ const effectsDev = {
         const d = 2 * (lengthL + settingNumber('w_flail_ball_radius_L'));
         return { w: d, h: d, lengthL };
       }
+      if (m.what === 'sunder') {
+        const d = 2 * settingNumber('w_lance_burst_radius_L_evolved');
+        return { w: d, h: d, lengthL: 0 };
+      }
       return { w: riderR * 14, h: riderR * 14, lengthL: riderR * 5 };
     };
     const spans = moments.map(span);
@@ -429,7 +435,7 @@ const effectsDev = {
     app.renderer.resize(w, h);
     app.renderer.background.color = ground;
     row.removeChildren().forEach((c) => c.destroy());
-    const painters = { lance: lancePainter(frameInfo), flail: flailPainter(frameInfo), arrow: arrowPainter(frameInfo) };
+    const painters = { lance: lancePainter(frameInfo), flail: flailPainter(frameInfo), arrow: arrowPainter(frameInfo), sunder: sunderPainter(frameInfo) };
     const boar = regularBody(BOAR.id, BOAR.part);
     const boarPainter = regularPainter(boar, frameInfo);
     const laid: string[][] = [];
@@ -479,6 +485,13 @@ const effectsDev = {
         line.circle(bx, by, r).circle(x, y, s.lengthL);
         Object.assign(item, { x: bx, y: by, x2: x, y2: y, size: r });
         shapes.push({ chainL: s.lengthL, ballRadiusL: r });
+      } else if (m.what === 'sunder') {
+        const r = settingNumber('w_lance_burst_radius_L_evolved');
+        // boars in the burst, on its rim and out of it
+        if (m.bodies) { body(x - r * 0.45, y + r * 0.2, 60 + i); body(x + r * 0.95, y - r * 0.3, 80 + i); body(x + r * 0.2, y - r * 1.25, 90 + i); }
+        line.circle(x, y, r);
+        Object.assign(item, { size: r, angle: 0 });
+        shapes.push({ burstRadiusL: r, lifeTicks: sunderLifeTicks() });
       } else {
         const r = settingNumber('w_longbow_arrow_radius_L');
         const ax = x + Math.cos(turn) * s.lengthL, ay = y + Math.sin(turn) * s.lengthL;
@@ -487,7 +500,7 @@ const effectsDev = {
         Object.assign(item, { x: ax, y: ay, x2: ax - Math.cos(turn) * r, y2: ay - Math.sin(turn) * r, size: r });
         shapes.push({ arrowRadiusL: r });
       }
-      if (!m.alone) {
+      if (!m.alone && m.what !== 'sunder') {
         const mark = new Graphics();
         mark.circle(x * px, y * px, riderR * px).fill({ color: 0x2a2a30, alpha: 0.9 });
         row.addChild(mark);

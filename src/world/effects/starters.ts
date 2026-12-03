@@ -14,10 +14,13 @@ import type { FrameBook, SettingsOf } from './steel';
 export const LANCE_PART = 'fx-lance';
 export const FLAIL_PART = 'fx-flail';
 export const LONGBOW_PART = 'fx-longbow';
+/** The burst the evolved Lance's line ends in (assets-src/fx-sunder/). */
+export const SUNDER_PART = 'fx-sunder';
 /** The setting each part.json sizes its pieces by: the painter is given that setting's number (index.ts reads it by name). */
 export const LANCE_PART_SETTING = 'w_lance_lane_width_L';
 export const FLAIL_PART_SETTING = 'w_flail_ball_radius_L';
 export const ARROW_PART_SETTING = 'w_longbow_arrow_radius_L';
+export const SUNDER_PART_SETTING = 'w_lance_burst_radius_L_evolved';
 
 const WHITE = 0xffffff;
 const TURN = Math.PI * 2;
@@ -87,6 +90,42 @@ export function lanceThrust(book: FrameBook, settings: SettingsOf, laneWidthL: n
     // the streak from the knight to where the point begins, stretched along the lane; then the point
     lay(`${LANCE_PART}/thrust-body`, body, px - ux * tipL, py - uy * tipL, out - tipL, light);
     lay(`${LANCE_PART}/thrust-tip`, tip, px, py, tipL, light);
+  };
+}
+
+// PICKS of the Sunder's burst (the evolved Lance), every one a share of its life or of its radius.
+export const SUNDER = {
+  /** The burst's rim is at this share of the circle that hurts on its first tick and on the circle at `outBy` of its life: thrown open, then standing. */
+  from: 0.5,
+  outBy: 0.45,
+  /** From this share of the life on its light goes out, by the square of what is left: gone on the last tick. */
+  fadeFrom: 0.3,
+  /** Laid twice, as the Lance's thrust is: as paint at `body` of its alpha, then as light, added, at `glow`. */
+  body: 0.7,
+  glow: 0.45,
+} as const;
+
+/**
+ * The burst the evolved Lance's line ends in (game-plan/BALANCE-weapons.md l.219: "ends in a light burst";
+ * src/sim/weapons/knight_lance.ts l.90 to l.99). It reads: x, y = the circle's middle; size = its radius;
+ * angle = the line's direction; t = the share of the burst's life. The rules lay its circle for one tick: the
+ * life is the fit's to give (weapons.ts; index.ts, `sunderLifeTicks`), counted from the tick it was laid.
+ * `radiusL`: the radius the piece's rim was laid for (the setting part.json names). The rim lies on the
+ * circle that hurts once the burst is open, and never past it.
+ */
+export function sunderBurst(book: FrameBook, settings: SettingsOf, radiusL: number): WorldPainter {
+  return (item: WorldItem, sink: WorldSink): void => {
+    if (!(item.size > 0) || !(radiusL > 0)) return;
+    const f = book(`${SUNDER_PART}/burst`);
+    if (!f) return;
+    const u = clamp01(item.t);
+    const left = 1 - clamp01((u - SUNDER.fadeFrom) / (1 - SUNDER.fadeFrom));
+    const alpha = Math.min(1, left * left * settings(sink).brightness);
+    if (alpha <= 0) return;
+    const k = (item.size / radiusL) * (SUNDER.from + (1 - SUNDER.from) * thrown(u / SUNDER.outBy));
+    const name = `${SUNDER_PART}/burst`;
+    sink.picture(name, item.x, item.y, f.wL * k, f.hL * k, item.angle, WHITE, alpha * SUNDER.body, f.ax, f.ay, false);
+    sink.picture(name, item.x, item.y, f.wL * k, f.hL * k, item.angle, WHITE, alpha * SUNDER.glow, f.ax, f.ay, true);
   };
 }
 
