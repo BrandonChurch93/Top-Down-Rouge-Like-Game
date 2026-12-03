@@ -121,7 +121,8 @@ export const createGame: CreateGame = (options): AppGame => {
     const k = followsPage ? 1 / win.deviceScale : Math.min(window.innerWidth / win.width, window.innerHeight / win.height, 1);
     canvas.style.width = `${win.width * k}px`;
     canvas.style.height = `${win.height * k}px`;
-    scene.resize(win.width, win.height);
+    // The window's device pixels of one point go with the size: a floor the plan gives in points holds on every device (the scene's interface).
+    scene.resize(win.width, win.height, win.deviceScale);
     const lay = core.layout();
     const radius = touchStickRadiusPt() * lay.scale;
     stick.setReach(radius * win.deviceScale);
