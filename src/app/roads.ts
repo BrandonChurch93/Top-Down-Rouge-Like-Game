@@ -81,7 +81,7 @@ export const ROADS: Readonly<Record<string, RoadScreen>> = {
   outfitter: row(outfitter, (view) => outfitter.momentOf(view)),
   store: row(store, (view) => store.momentOf(view)),
   stable: row(stable, (view) => stable.momentOf(view)),
-  upgrades: row(forge, (view) => forge.momentOf(view)),
+  upgrades: row(forge, (view, where) => forge.momentOf(view, where.moments)),
   buy_confirm: row(buy, (view) => buy.momentOf(view)),
   refund_confirm: row(refund, (view) => refund.momentOf(view)),
   mount_won: row(won, (view, where) => won.momentOf(view, where.moments)),
@@ -89,7 +89,7 @@ export const ROADS: Readonly<Record<string, RoadScreen>> = {
   // PICK (game-plan/SCREENS-menus.md l.586 names no entry the Armoury opens on; every composed file of it holds
   // a detail beside or under its list): with no entry chosen the Armoury stands on its first composed moment.
   codex_armoury: held(() => armoury.shownView(), (view, control) => armoury.press(view, control), (view) => (view.chosen === undefined ? armoury.SHAPES.evolve : armoury.armouryMoment(view.chosen))),
-  codex_bestiary: held(() => bestiary.shownView(), (view, control, where) => bestiary.press(view, control, !bestiary.pagedIn(where.family)), (view) => bestiary.bestiaryMoment(view.opened ?? null)),
+  codex_bestiary: held(() => bestiary.shownView(), (view, control, where) => bestiary.press(view, control, !bestiary.pagedIn(where.family), where.moments), (view, where) => bestiary.viewMoment(view, !bestiary.pagedIn(where.family), where.moments)),
   codex_achievements: held(() => achievements.shownView(), (view, control) => achievements.press(view, control), (view) => achievements.achievementsMoment(view)),
   // What the Settings open (l.577: "Delete Save has two steps"; l.547; l.588).
   delete_save: held((): erase.DeleteView => ({ step: erase.STEPS[0] }), (view, control) => erase.press(view, control), (view) => erase.deleteMoment(view.step)),
