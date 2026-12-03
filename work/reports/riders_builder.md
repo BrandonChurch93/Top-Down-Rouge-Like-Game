@@ -3,6 +3,62 @@
 Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time,
 read from `TZ=America/Boise date`.
 
+## RIDE T28 (Dec 3, 2026, 6:48 AM MT), branch agent/riders
+
+The lead's mail of 6:11 AM: T28 landed, main b636686e (data set 63ca7460, DV17); ride main's tree now. The
+merge is 29b53669a (no conflict mended, the trailer on it). Its src/ is the tree 6453bc8b of the scratch ride
+of trial/t28 (MEASURED: `git rev-parse HEAD:src` on both), so the rules ridden here are the trial's.
+
+MEASURED, all on 29b53669a, in my clone:
+
+- `node bots/run.mjs --level LA1.1 --seeds 20 --out bots/out/LA1.1.md` (the gate's 60 rides, named by their
+  level and seeds so that the ride of the levels is not chained): exit 0, 60 of 60 rides reached an end without
+  error, 1,822.9 s of wall time with the whole test and the levels' ride beside it. The table equals the one
+  of the scratch ride of trial/t28 line for line but for the build stamp and the name of main (lines 3 and
+  11), and that one equals trial/t27's but for the commits.
+- `node bots/run.mjs --record replays`: exit 0, 3 of 3 in 152.4 s, build stamp 29b53669a: none seed 0 clear at
+  tick 40633 (41,279 steps, 113 checkpoints, 279,963 characters); none seed 1 death at tick 11172 (11,433
+  steps, 37 checkpoints); all seed 0 clear at tick 38220 (39,170 steps, 130 checkpoints, 291,388 characters).
+- `npm run replay`: exit 0, PASS 3 of 3 at every checkpoint, at the end and at 30, 60, 120 pictures a second.
+  `node tools/determinism.mjs --replays-only`: exit 0, PASS 3 of 3 over two plays.
+- `npm test`, the whole, with the new replays in the tree: exit 0, 399 files passed, 0 failed; 5,868 tests
+  passed, 0 failed, 94 skipped, 22 todo (618.8 s). A first whole run, started while four shares of the levels'
+  ride, the table's ride, the replay check and the determinism check all ran on these four cores (load 9),
+  ended with 4 tests timed out (tests/sim/director/sweep.test.ts, tests/sim/weapons/frost_horn.real.test.ts,
+  tests/sim/boss/lords/over-ride.test.ts and over-ride-late.test.ts: three at 5,000 ms, one at 72,000 ms);
+  the run above is the second, with the levels' shares held still, and no file changed between the two.
+- `npx tsc --noEmit`: exit 0. `npm run build`: exit 0, 703 files, 23,535,492 bytes, 3 replays in
+  dist/replays/, 0 paths that are not relative, 0 outside addresses.
+
+The table (data 63ca7460; rider 178c0b730, field 287e55f06, weapons ade637fe8, enemies b43e9106a, director
+2bc7639af, boss abe0379e6, cards b3469868c, chests b3469868c). Judged readings: 14 met, 3 at the edge, 6 not
+met. Against RIDE T22's table (main fa0ae7a1, data eaac330b): 28 of 43 numbers moved, 7 readings moved:
+
+| Row | Rider | T22 | T28 |
+| --- | --- | --- | --- |
+| Clear rate, first attempt, level 1 (l.45) | none | 70%, at the edge | 95%, met |
+| Clear rate, first attempt, level 1 (l.45) | expected | 70%, not met | 95%, met |
+| Health lost per minute (l.51) | none | 16.8%, at the edge | 10.5%, not met |
+| Health lost per minute (l.51) | expected | 16.8%, met | 10.5%, not met |
+| Worst single minute (l.52) | none | 52.5%, at the edge | 38.2%, not met |
+| Worst single minute (l.52) | expected | 52.5%, met | 38.2%, at the edge |
+| Cards per 10 minute clear (l.54) | expected | 23 (14 clears), at the edge | 25 (19 clears), met |
+
+The giant (ruling O8: listed, not tuned): won by none and expected in 19 of 20 seeds, median 31.6 s (95% 22.6
+to 42.9; met for expected, 30 to 70 s); by all in 20 of 20, median 12.2 s (95% 9.3 to 14.7; not met, 20 to 60
+s). The last boss: none 28.1 s in 19 of 20; all 13.3 s, at the edge. T22: the giant 15 of 20 at 35.5 s, 20 of
+20 at 13.0 s.
+
+The lines owed to the manager stand on main's tree: the 20 rides of the no-upgrades rider here equal those
+of trial/t27 with `SOLID_INSIDE` on (the end, the inputs and the steps of each run's file, 20 of 20), so the
+table of the six rides under "The ride on trial/t27" below is main's too. The rides with the switch off were
+ridden on trial/t27 alone.
+
+NOT DONE in this rev: LEVELS on T28 (the ride runs in the scratch of trial/t28, whose src/ is main's; its
+table and lines come as LEVELS); `--check` (the ride above made the table on this very tree); 300 seeds;
+`--model-way` rows; the rider who skips the Revive; the frames half of determinism (UNKNOWN). BUILD-25: the
+gate's riders before and after ENEMIES BUDGET are owed when it lands; this table is the "before".
+
 ## The ride on trial/t27 (Dec 3, 2026, 5:23 AM MT): measured in a scratch, nothing of it committed yet
 
 The lead's mail of 4:56 AM: ride now, once, niced, in a scratch worktree at trial/t27 750dc7737 (main 4d7e88cd
