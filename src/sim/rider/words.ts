@@ -1,0 +1,134 @@
+// The rider's reading of a hazard's three words (Contract 3, H2 to H5: src/sim/contract/types.ts, Hazard;
+// the lead's mail of Dec 3, 2026, 5:17 AM MT: "the reader is you"):
+//  - `effect`: what a touch does. Absent, it hurts. 'none' and 'slow' never hurt (step 10 skips them); a
+//    'slow' patch slows him while his centre is inside it (step 5).
+//  - `again`: when a hazard that stays may land again. Absent, as soon as his safety is over; 'overlap',
+//    once an overlap; { every }, at most once in so many ticks.
+//  - `group`: the hazards of one cast share one hit.
+// The memories are his own (rider.own.words) and plain data. They are there only while they hold something,
+// so a run in which no hazard carries a word has the state, and the hash, it had before.
+import type { Hazard, Tick, Vec } from '../contract/index';
+import { shapeTouchesRider } from './geometry';
+
+/**
+ * What he remembers of the hazards (rider.own.words).
+ *  - spent: a group that a landed hit spent, by its number: the tick before which it stays spent
+ *    (Hazard.groupUntil), or WHILE_LIVE where its maker gave none.
+ *  - over: the clocks ('overlap') on which a hit landed in the overlap he is still in.
+ *  - next: the clocks ({ every }) and the first tick at which each may land again.
+ * A clock is a group's where the hazard has one, else the hazard's own (clockOf).
+ */
+export interface WordsOwn {
+  spent?: Record<string, number>;
+  over?: string[];
+  next?: Record<string, number>;
+}
+
+/** A spent group whose maker gave no `groupUntil`: spent until no live hazard carries its number (types.ts, H2). */
+const WHILE_LIVE = -1;
+
+/** The clock a hazard's `again` runs on: its group's, or its own with no group (types.ts, H3). */
+function clockOf(h: Hazard): string {
+  return h.group !== undefined ? `g${h.group}` : `h${h.id}`;
+}
+
+/** True for a hazard that can hurt: one with an `effect` never does (types.ts, H4, H5). */
+export function hurts(h: Hazard): boolean {
+  return h.effect === undefined;
+}
+
+/**
+ * Step 5: the share of his speed that the slow patches over him leave (types.ts, H5;
+ * game-plan/ENEMIES-behaviours.md l.542: "rider movement inside it uses `BriarSpeedShare` 0.85 of the
+ * current movement speed. No effect outside, no lingering slow, no stacking"; "acts when the rider's
+ * ground pivot is inside the painted shape"). The least share of the live patches his centre is in; one
+ * where he is in none. Nothing is kept: the tick he is out of it he rides at his own speed.
+ * PICK (src/sim/contract/types.ts l.771, "the speed share of an `effect: 'slow'` patch, above 0 and at most
+ * 1", does not say what a patch with no share, or one outside those bounds, does): it slows nothing. A
+ * share of zero or less would pin him, which no card of the plan does (ENEMIES-lords.md l.34: "No hit
+ * changes the knight's ground position or steering"). To undo: the one `if` below.
+ */
+export function slowShare(hazards: readonly Hazard[], centre: Vec): number {
+  let least = 1;
+  for (const h of hazards) {
+    if (h.effect !== 'slow' || h.phase !== 'live') continue;
+    const share = h.share;
+    if (share === undefined || !(share > 0) || !(share < least)) continue;
+    if (shapeTouchesRider(h.shape, centre, centre, 0)) least = share;
+  }
+  return least;
+}
+
+/**
+ * Step 10, before the hazards are read: a group whose time is over is spent no longer (the first tick at
+ * or past its `groupUntil`; with none, the first tick at which no live hazard carries its number), and a
+ * clock of { every } whose time has run is forgotten.
+ */
+export function wordsBegin(w: WordsOwn, hazards: readonly Hazard[], now: Tick): void {
+  if (w.spent !== undefined) {
+    for (const g of Object.keys(w.spent)) {
+      const until = w.spent[g]!;
+      const stays = until === WHILE_LIVE ? hazards.some((h) => h.phase === 'live' && h.group !== undefined && String(h.group) === g) : now < until;
+      if (!stays) delete w.spent[g];
+    }
+    if (Object.keys(w.spent).length === 0) delete w.spent;
+  }
+  if (w.next !== undefined) {
+    for (const c of Object.keys(w.next)) if (now >= w.next[c]!) delete w.next[c];
+    if (Object.keys(w.next).length === 0) delete w.next;
+  }
+}
+
+/**
+ * True for a `once` hazard of a group that is spent: "a mark laid under the same number after the hit
+ * landed is spent from its first tick" (types.ts, H2). The caller spends it, whatever its phase.
+ */
+export function ofSpentGroup(w: WordsOwn, h: Hazard): boolean {
+  return h.once && h.group !== undefined && w.spent !== undefined && w.spent[String(h.group)] !== undefined;
+}
+
+/** True where a hazard that stays, and touches him, may land now by its `again` (types.ts, H3). A `once` hazard has no `again`. */
+export function mayLand(w: WordsOwn, h: Hazard): boolean {
+  if (h.once || h.again === undefined) return true;
+  const clock = clockOf(h);
+  if (h.again === 'overlap') return !(w.over?.includes(clock) ?? false);
+  return w.next?.[clock] === undefined;
+}
+
+/**
+ * A hit of this hazard landed. Its group, where it has one, is spent, and every live `once` hazard of the
+ * group with it (types.ts, H2: "The hazards of one cast share one hit"); a hazard that stays starts the
+ * clock of its `again`.
+ * PICK (game-plan/ENEMIES-elites.md l.177, "Graze once per rider overlap"; ENEMIES-bosses.md l.158, "one
+ * Graze at most once a second"; types.ts l.754 to l.757 say "once" and not once of what): a hit that
+ * landed, as a `once` hazard is spent by "its first landed hit" (types.ts l.732). A touch that his safety,
+ * a block or the model's way turned away starts no clock. To undo: call this on a touch.
+ */
+export function wordsLanded(w: WordsOwn, hazards: readonly Hazard[], h: Hazard, now: Tick): void {
+  if (h.group !== undefined) {
+    (w.spent ??= {})[String(h.group)] = h.groupUntil ?? WHILE_LIVE;
+    for (const o of hazards) if (o.once && o.phase === 'live' && o.group === h.group) o.phase = 'spent';
+  }
+  if (h.once || h.again === undefined) return;
+  const clock = clockOf(h);
+  if (h.again === 'overlap') {
+    if (!(w.over ??= []).includes(clock)) w.over.push(clock);
+  } else {
+    (w.next ??= {})[clock] = now + h.again.every;
+  }
+}
+
+/** The clock of a staying 'overlap' hazard that touches him on this tick, for wordsEnd; null for any other hazard. */
+export function overlapClock(h: Hazard): string | null {
+  return !h.once && h.again === 'overlap' ? clockOf(h) : null;
+}
+
+/**
+ * Step 10, after the hazards are read: an overlap he has left is armed again (types.ts, H3: "armed again
+ * when the rider has left it"). He has left it on a tick on which no live hazard of that clock touches him.
+ */
+export function wordsEnd(w: WordsOwn, touched: readonly string[]): void {
+  if (w.over === undefined) return;
+  w.over = w.over.filter((c) => touched.includes(c));
+  if (w.over.length === 0) delete w.over;
+}

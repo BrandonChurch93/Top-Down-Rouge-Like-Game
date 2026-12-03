@@ -1,0 +1,168 @@
+# kit_builder: report (newest on top)
+
+Q8, the interface kit (P13 of work/SAMPLE-MAP.md 3.2; its section 1.8). Branch `agent/world-kit`. Start: Dec 3, 2026, 2:32 AM MT.
+
+## KIT 2 (the face's licence beside the face; the three screens drawn again on PAINT 2)
+
+Takes made: 2. Takes kept: 0. Nothing new was generated. Holds main 4d7e88cd (T26).
+
+### The licence (the lead's ruling of Dec 3, 2026, 5:09 AM MT; game-plan/STORES.md l.180)
+
+- `pipeline/art/ui_kit.mjs` writes `public/assets/ui/fonts/OFL.txt` beside the face: a byte copy of `assets-src/ui-kit/fonts/Vollkorn-OFL.txt`; the name is the script's `LICENCE_FILE`, held by the kit's test against `LICENCE_NAME` of `src/app/doorways/rights.mjs`. The register's face row gains `licence_file`.
+- MEASURED with the kit written: `tests/doorways/rights.test.ts` 5 passed (red before by the face with no licence beside it, as the sheets' agent found); `npm run build` exit 1 on the text's two outside addresses, which the tools' rev BUILD LICENCE is ordered to let be; without the kit written the build is as before.
+- `npm run marks`, MEASURED in a scratch tree with the tools' MARKS KIT c80eb0c4 (agent/gate 29a78c95) and the kit written: PASS, 0 faults, 56 files under public/assets traced. The licence's frame in `public/assets/ui/pack.json` names no original, because marks takes only a picture or a typeface for one (with a `from` it gave 2 faults that no row could cure): marks therefore prints it as "made by code: register". What it truly is, a byte copy of a text, stands in pack.json `texts` (source and sha256) and in `assets-src/ui-kit/made/part.json`, and the kit's test holds the bytes. ASKED of the lead: a row for the tools' agent so that marks knows a licence text beside a font as a text original by its sha256; then the frame names it.
+
+### MEASURED on 8ef541d5 (the rev before this report's lines), Dec 3, 2026, 5:14 to 5:25 AM MT
+
+- `npm test`: exit 0; 348 test files passed, 0 failed, 0 skipped; 4,668 tests passed, 0 failed, 91 skipped, 11 todo; tsc inside it, no error.
+- `npm run build`, the kit not written (as the branch is committed): exit 0; 703 files, 18,557,122 bytes.
+- In a scratch tree pushed nowhere (this rev with agent/gate, which holds the tools' BUILD LICENCE b8208bd2 and MARKS KIT c80eb0c4), the kit written: `npm run build` exit 0 ("2 in assets/ui/fonts/OFL.txt", let be as a licence beside a font; 0 other outside addresses); `npm run marks` PASS; `tests/doorways/rights.test.ts` and `tests/world/kit`, 22 passed.
+- `npm run art -- --check`: not run again; red on this branch alone until the sheets' agent packs the part `ui-kit` (as said under KIT FIELD).
+
+### The three screens on PAINT 2
+
+- Stills drawn Dec 3, 2026, 5:08 to 5:09 AM MT on a local tree pushed nowhere: `agent/world-kit` 7082323a with `origin/agent/screens-3` 468fd424 (PAINT 2 51a3cca7 and after). MEASURED: 80 stills, the kit's 51 files answered in each of the four windows. The twelve sheets `assets-src/ui-kit/proof/Dusk Knight - kit painted, ... .png` are made anew from them.
+- MENDED since KIT, seen on the stills: the figures are the lining ones (07:42, 79 / 100, as the approved pictures draw them); the cards and the chest's panels carry their parchment floor.
+- What a fresh eye still faults (kit/FAULTS.md's kinds), none of it mine to draw: the experience bar's fill lies flat over its track and hides the rim along its length; the health fill runs past the plate's right cap; the item pictures are dark stand-in squares (hand, chest, slots); the chest's tally shows a ring where the coin icon belongs (icons as pieces: G's compose); no chest and no burst (the effects' and the scene's); black four-pointed marks stand on the field behind the HUD. The sideways phone has no approved picture: its sheets stand alone.
+
+## KIT FIELD and the icons offered (the numbers and an enemy's health mark as a part of the pack; two takes shown, none kept)
+
+Takes made: 2. Takes kept: 0 (both gpt_image_2_6_flare: `icon.guide_arrow` take 1, `icon.close` take 1; offered to the lead, used nowhere). Start Dec 3, 2026, 2:32 AM MT.
+
+### The icons (the lead's word of 3:26 AM MT)
+
+- `icon.guide_arrow` take 1 and `icon.close` take 1: the tool's files under `assets-src/ui-kit/original/takes/`, untouched; prompts whole, measures and faults in `assets-src/ui-kit/RECIPE.md`, Takes. Shown beside the kit's pause, skip and coin at the game's size: `assets-src/ui-kit/proof/Dusk Knight - kit icons offered, two takes beside the kit's icons at the game's size - 4711x718.png`.
+- CORRECTION of my KIT 1 list: `icon.boss_skull` was not lacking. The kit holds a skull, `references/kit/parts/redraw/icon.skull.large.png`; it is bound to the name by `assets-src/ui-kit/binds.json` and NO take was made of it.
+- What a fresh eye would fault: the arrow's outline is heavier than the kit's skip triangles and carries a bevel; the cross's strokes are about twice as heavy as the cross of `icon.banish` on the same gold button.
+
+### The field's pictures
+
+- `pipeline/art/ui_kit.field.py` makes `assets-src/ui-kit/field/` (ten digits, the health track, rim and fill), `part.json` and `field.json`; all sums and PICKS in `assets-src/ui-kit/RECIPE.md`, The field's pictures. Nothing generated.
+- The scene agent's answers (3:29 AM MT, STATED) are the shape: a digit a frame, white with a baked dark edge, tinted by the painter; the track at the bar's box, the fill in the groove from the left end, the rim over it.
+- `tests/world/kit/ui_kit.field.test.ts` (6 tests): the files by sha256, the pack's reader takes the part with no fault, the unit read by name, the digits' cells, the largest number of the four windows not enlarged, the track's ends the kit's pixel for pixel.
+- The proof: `assets-src/ui-kit/proof/Dusk Knight - kit field, the numbers and the enemy's health mark at the game's size in the four windows - 3752x1187.png`. No approved picture shows either thing; the sideways phone has no approved picture at all.
+
+### MEASURED on this rev (holds main 1f6cef35), Dec 3, 2026, 3:44 to 4:03 AM MT (the whole test run twice: before the words for the marks were added, and on the rev itself)
+
+- `npm test`: exit 0; 238 test files passed, 1 skipped, 0 failed; 3,222 tests passed, 0 failed, 42 skipped; tsc inside it, no error.
+- `npm run build` with the kit written (`node pipeline/art/ui_kit.mjs`): exit 0; 756 files, 26,950,113 bytes.
+- `npm run art -- --check`: RED on this branch alone, 28 faults, every one "the frame ui-kit/... is named by the manifest and is not in the pack": the new part is not packed, because `public/assets/` is the sheets' agent's alone to commit. A trial pack by me (files put back after) was accepted.
+- `npm run marks`: 11 faults left, the 11 WebP originals (R13, ordered of the tools' agent); the four faults of my own of this rev (two takes whose row did not word the model as the file does, two PNG originals with no line that says why they hold no block) are mended: the words are added to my row of the takes (my own row, not yet on main) and to `assets-src/ui-kit/RECIPE.md`.
+
+### NOT DONE
+
+- No painter lays the digits or the health mark: who does is the lead's to name (the scene agent's pick: the marks' painter). The lift of the bar over a painted body is the scene's (SCENE 16, R12).
+- The HUD's bar fills over the tracks' rims (faults 2 and 3 of KIT): the mend is the same lay of three (track, fill, rim over). The drawing is PAINT's; the register carries no rim piece yet.
+- The Heal card's picture: the kit holds no haunch and draws none. The floors' haunch (`agent/world-floors` a68541e5, `assets-src/props-la1/pickup_food.png`) is the one drawing.
+
+### PAINT 2 (origin/agent/screens-3 51a3cca7), MEASURED by reading its diff, not by running it
+
+- The figures: `src/ui/paint.ts` loads the face with `featureSettings` from the register's `fonts.display.features`, which `public/assets/ui/kit/register.json` carries. HELD.
+- The silent load: a picture that fails to load is listed in `faults()` and `ready` is a promise of every load. HELD.
+
+## KIT (the three screens painted with PAINT, at the four windows)
+
+Takes made: 0. Takes kept: 0. Nothing was generated.
+
+### What the proof is
+
+MEASURED Dec 3, 2026, 3:16 to 3:24 AM MT. A local tree that is pushed nowhere: `agent/world-kit` 3e7cced0 merged with `origin/agent/screens-3` 68e76919 (PAINT 1 c823ed9 and G's compose line that tells a part's piece, c37771d), with no other line. `node pipeline/art/ui_kit.mjs` wrote `public/assets/ui/`; `node tests/world/kit/stills.mjs` built the site and drew 80 stills (every moment of `hud`, `level_up`, `chest` in the four windows of `config/showcase.json`, at the Text size the page opens at) with no page fault; in each window the page was answered for all 50 files of the kit (49 pictures and the face) before a still was kept. `python3 assets-src/ui-kit/proof_screens.py` laid 12 sheets under `assets-src/ui-kit/proof/`, `Dusk Knight - kit painted, <screen> at <window> - WxH.png`: the still at 100% beside its approved picture at the still's size.
+
+| Screen, moment | wide 1920x1080 | iPad 2048x1536 | upright phone 1179x2556 | sideways phone 2556x1179 |
+| --- | --- | --- | --- | --- |
+| HUD, `hud_wave` | `UI2-1` at the still's size | `UI18-1` at the still's size | `UI18-2` fitted to the still's width (another shape: 941x1672) | NO APPROVED PICTURE |
+| Level up, `hand_standard` | `UI3-1` at the still's size | no approved picture of this window | none | none |
+| Chest, `chest_lands`, `chest_peak_five`, `chest_summary_no_redraw` | `UI13-1_m1`, `_m4`, `_m5` at the still's size | none | none | none |
+
+`UI13-1_m2` and `_m3` (the lid, the burst) have no moment of their own among the composed layouts of `src/ui/layouts/chest/`: they are the chest's effect, not a part of the kit. The field behind the screens is the level on its stand-ins: the still's path (`?mode=capture&scene=game`, `window.showcase.openScreen`) does not enter the painted world on this tree.
+
+### What a fresh eye would fault (no number: there are no comparison sets), by the kinds of kit/FAULTS.md
+
+Seen by me on the stills at 100% and at half size; the owner is named where it is not the kit.
+
+| # | Where | Kind | What | Whose |
+| --- | --- | --- | --- | --- |
+| 1 | HUD, all windows: the timer, the health words, the counts | does not match the approved picture; one thing reads as another | the figures are old-style (a small 0 that reads as the letter o, a 1 like a small capital I); the approved pictures and the compose tool draw lining figures (`src/data/ui/styles.json` `features`, `'lnum','tnum'`) | PAINT. Mended in a trial by one word (`featureSettings` on the FontFace): seen lining in a still. The register holds `fonts.display.features` from 3e7cced0. Mailed to /root/screens_helper_3, 3:13 AM MT. |
+| 2 | HUD: the experience bar | flat or plastic material; does not match the approved picture | the fill is a flat block drawn over the whole bar, wider than the track's groove, and it hides the rim; the approved fill lies in the groove with a sheen | PAINT (`bar.fill.*` are made by code: the register's `well` is the groove). The fill's colour is the layout's. |
+| 3 | HUD: the health plate | flat or plastic material; parts pass through each other | the red fill is a flat block taller than the groove; it covers the plate's rim and its right cap | PAINT, as 2 |
+| 4 | Level up, all windows: the three cards; the HUD's and the hand's slots | empty or unfinished area | a frame stands on the field with no floor (the register's `floor`, `floor_inset_pt`, `floor_fill` are not drawn yet): the cards are hollow, their dark words are lost on the field, the wells hold no art | PAINT 2 (floors: its word of 2:40 AM MT); the art and the icons G's (items are stand-ins) |
+| 5 | Level up, wide: the cards | does not match the approved picture | `UI3-1` draws iron, gold and red frames with ornate corners over parchment and no tool hints; the composed layout names `card.frame.default` for all three and a row of four tools with keys | the layouts' (settled in the compose round: LR492 and its neighbours), not the kit's slicing |
+| 6 | Chest summary: the cards' art wells, the coin chip's icon (a ring), the second count chip of the HUD | empty or unfinished area | icons and item art are stand-ins | G (icons are not passed as pieces yet); `icon.boss_skull`, `icon.guide_arrow`, `icon.close` are lacking in the kit |
+| 7 | Chest: no chest, no light | does not match the approved picture | the chest and its burst are the scene's and the effects', not the kit's | Q2 (`level.chest`), Q7 |
+| 8 | Every screen: the field | empty or unfinished area | the level stands on stand-ins behind the screens | WORLD's door in the app (R8) |
+| 9 | Plates whose run is longer or shorter than the picture's (the Level plate, the tool buttons, the tags) | stretched or smeared surface | the middle run of a plate is stretched to the asked width (the register's `run` and `way`); seen at 100% I find no smear on these three screens, the gold buttons' grain is the widest stretch | to judge again when floors are in |
+
+Not a fault of the picture, and mended: a still drawn right after `openScreen` showed some parts as stand-ins (the painter loads each picture on its own after its first use and says nothing when all are there). `tests/world/kit/stills.mjs` now waits until the page has been answered for every file the register names and two draws are equal.
+
+### What I ran
+
+MEASURED on 3e7cced0 (holds main fa0ae7a1, T22), Dec 3, 2026, 3:16 to 3:23 AM MT, in this sparse clone:
+
+- `npm test`, the tree as committed (`public/assets/ui/` not written): exit 0; 234 files passed, 1 skipped, 0 failed; 3,194 tests passed, 0 failed, 42 skipped; 411 s. `tsc --noEmit` is its second step: no error.
+- `npm run build` with `public/assets/ui/` written first: exit 0; dist/ 755 files, 25.13 MiB; 0 outside addresses.
+- `npx vitest run tests/world/kit`: 1 file, 11 passed.
+- On the proof tree (3e7cced0 + screens-3 68e76919): the build inside `stills.mjs` exit 0, 0 outside addresses; 80 stills, no page fault. `npm test` was NOT run on the proof tree.
+
+### NOT DONE
+
+- The sheets must be drawn again when PAINT 2 (the floors) and the figures' features are in: faults 1 to 4 should then be gone.
+- The enemy's health bar and the numbers; the three lacking icons (on the lead's word, after this mail).
+
+## KIT 1 (the lead's package Q8, 2:32 AM MT): the script, the index, the list of parts lacking
+
+Takes made: 0. Takes kept: 0. Nothing was generated.
+
+### What it holds
+
+- `pipeline/art/ui_kit.mjs`. `node pipeline/art/ui_kit.mjs` writes `public/assets/ui/`; `--check` writes nothing and exits 0 only when the folder is whole and made from the sources as they are; `--list` prints the parts, the parts by code and the parts lacking; `--take` renews `assets-src/ui-kit/` from the planning record, read from git one file at a time.
+- `assets-src/ui-kit/`: `kit.json` (the record's rows of the names the three screens ask, written by `--take`), `original/` (the kit's 49 files, byte for byte), `fonts/` (Vollkorn and its licence), `made/part.json`, `RECIPE.md`, `proof.py`, `proof/`.
+- `tests/world/kit/ui_kit.test.ts`: 11 tests.
+- `ASSETS.md`: two rows at the end of the table Pictures (the 49 parts; the face).
+
+### The index: public/assets/ui/kit/register.json
+
+The shape is the one the screens' painter already reads (PAINT c823ed9 on agent/screens-3, `src/ui/kit-register.ts`), agreed with /root/screens_helper_3 in one mail each way (2:38 and 2:40 AM MT) and its place with /root/sheets_builder (2:41 AM MT).
+
+- `parts{}` by the layout's `part` or `icon` name: `file` (under `assets/ui/`, here `kit/<name>.<png|webp>`), `size`, `frame` (the part's box on its file), `kind` frame, plate or piece, `slice` in pixels with `slice_pt` on a frame, `caps` on a plate, `states` (the layout's state to another row), `from` (the original it is a byte copy of), and what the record says more of it: `floor`, `floor_inset_pt`, `floor_fill`, `inner_shadow_pt`, `px_per_pt`, `run`, `way`, `well`, `clear_from`, `fixed`, `middle`, `ink` with `ink_colour` and `copy_of`, `status`, `asked_by`.
+- `originals{}`: each original's path and sha256. `fonts.display`: family and weights read from the file. `by_code{}`: the record's rows of the three parts drawn by code. `lacking[]`: each name with the screens that ask it and why.
+- `public/assets/ui/pack.json` beside it: the row of what ships for `npm run marks` (every file, its original, its sha256), `"packer": "ui_kit"`, which `npm run art` leaves alone from Q1's efb9453e on.
+- No slice is worked out here. LR479 (c) (game-plan/LEAD-RULINGS.md l.638) names the compose tool's `research/round7/compose/parts/parts.json` as the slices the game is built from; the script copies its numbers and holds each size to the picture's header. PICK: the record, not a second cut of mine (LEAD-RULINGS.md l.638).
+
+### MEASURED (`node pipeline/art/ui_kit.mjs --list`, on this rev)
+
+- The three screens name 57 names over all families and Text sizes: 45 as a `part` and 12 as an `icon` only (`icon.coin` is asked both ways and counted once); hud 22 names, level_up 41, chest 32. Eleven states are asked with them.
+- 56 rows on 49 pictures: 4 frames, 20 plates, 32 pieces (the two floors are pieces with `px_per_pt`). 3 rows of states: `pips` (diamond empty, diamond filled, star filled), `button.small` (iron, gold), `section.strip` (iron). 4 rows in another ink of the same file: `icon.banish.light`, `icon.hold.light`, `icon.reroll.light`, `icon.horseshoe.ink`.
+- By code, no picture, no row (3): `bar.fill.cyan`, `bar.fill.red` (ramps), `button.tool.spent` (a dashed box).
+- LACKING (3), each with the screens that ask it:
+  - `icon.guide_arrow` (hud): the slicing record holds no row of this name.
+  - `icon.close` (level_up): the slicing record holds no row of this name.
+  - `icon.boss_skull` (hud, level_up, chest): the record holds only a placeholder the compose tool drew by code, no piece of the kit.
+- The states the layouts ask that are no picture (`dimmed`, `disabled`, `armed`, `selected`, `held`, `filled`, `ready`) are all rows of `states` of `src/data/ui/styles.json`: made by code from the one piece, so not lacking. The test holds that.
+- Status in the record of the 49 pictures: passed 7 (`bar.boss.notch`, `floor.iron`, `floor.parchment`, `frame.ready`, `key.square`, `node.badge`, `slot`), not judged 38, fault 4 (`panel.frame`: the joins failed the phone-size test; `divider`: the centre diamond interrupts the plain run; `button.disabled`: cap join read by eye; `pips.star.filled`: the alpha path's danger-hue row). A status is the reference chat's count, not an approval.
+- Weight: 52 files, 8,692,976 bytes; the pictures 8,054,482 bytes, of which the two floors 3,362,282. The painter loads every row's picture at the start (STATED by /root/screens_helper_3).
+- MEASURED Dec 3, 2026, 2:57 AM MT: with the licence's text written under `public/assets/ui/fonts/`, `npm run build` FAILS (`tools/build.mjs`: "outside addresses in dist/: 2 that could be loaded", both in `Vollkorn-OFL.txt`). So the text does not ship: it stays at `assets-src/ui-kit/fonts/Vollkorn-OFL.txt`, the register names it (`fonts.display.licence_text`, `licence_sha256`), and the face that ships carries its notice and its licence in its own name table (records 0, 13 and 14, read with fontTools). The script faults a face that does not carry the licence's name, and any shipped text that names an address; the test holds both.
+- Every shipped picture differs from its source in 0 pixels (MEASURED by `assets-src/ui-kit/proof.py`, printed under each pair).
+
+### Proof (assets-src/ui-kit/proof/)
+
+Each part as it ships beside its source at 100%, the register's slice drawn in green: six sheets, `Dusk Knight - kit sliced, frames`, `plates` (2), `pieces` (2), `floors`. What a fresh eye would fault on them, by kind: nothing of the copy (0 pixels differ). Of the parts themselves the record already names four faults (above). Of the laying, to be seen on the screens and not on these sheets: a plate's run is stretched by the painter where the kit crops or mirrors it (a fault of kind for KIT, agreed with /root/screens_helper_3); the hollow frames show the field through their middle until PAINT 2 draws the floor behind.
+
+The screens beside `UI2-1`, `UI18-1`, `UI18-2`, `UI3-1` and `UI13-1_m1` to `_m5`: NOT in this rev (they need PAINT and the composer's `piece`); the sideways phone has no approved picture.
+
+### What I ran
+
+MEASURED on c85686e (holds main d8ad8b5b, merged, never rebased), Dec 3, 2026, 2:57 to 3:07 AM MT, in this sparse clone:
+
+- `npm test` (plan-values --check, tsc --noEmit, vitest), with `public/assets/ui/` not written, the tree as committed: exit 0; 227 files passed, 0 failed; 3,105 tests passed, 0 failed, 33 skipped; 484 s. `tsc --noEmit` is the second step of it: no error.
+- `npx vitest run tests/world/kit`: 1 file, 11 passed.
+- `npm run build`, with `public/assets/ui/` written by `node pipeline/art/ui_kit.mjs` first: exit 0; dist/ 755 files, 25.13 MiB; 0 outside addresses. (Before the licence's text was kept out: the build FAILED on its two addresses.)
+- The same tree before the merge of d8ad8b5b (old main d3960359 with agent/world-sheets and agent/gate): `npm test` exit 0, 210 files, 2,914 passed, 0 failed, 34 skipped.
+- `npm run marks` (not part of `npm test`) with `public/assets/ui/` written: FAIL, 14 fault lines: 11 are the kit's WebP originals (`the file cannot be read for a block (not a PNG file)`: marks reads a PNG only); 2 are the face (`carries no block ... and no line says why`, `has no row in the table Pictures`: its row is the last of ASSETS.md and says why, but marks takes no .ttf from a row); 1 is main's own (the floors' row l.76). Without `public/assets/ui/` it is main's 1 alone. `tools/marks.mjs` is not mine: asked of the lead in the mail.
+
+### NOT DONE
+
+- `public/assets/ui/` is not committed: `public/assets/` is committed by the packs' owner alone (the lead, 2:40 AM MT). One command makes it.
+- No npm line: `package.json` is not mine (asked in the mail).
+- The three screens painted at the four windows (KIT).
+- The enemy's health bar and the numbers (`level.enemy.health`, `level.number`: Q8's by the lead's mail of 2:40 AM MT): not begun.
+- The three parts lacking: none generated; each goes to the lead first as a reference, with `UI17-1` passed in.

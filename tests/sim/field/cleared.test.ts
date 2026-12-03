@@ -9,7 +9,6 @@ import { STEER_GRID, levelId, solidGap, solidsOf, stepSeconds, ticksOf } from '.
 import type { Fixture, Solid, State } from '../../../src/sim/contract/index';
 import { PICKUP, field } from '../../../src/sim/field/index';
 import { cellSide, freePlace, solidsNear } from '../../../src/sim/field/solids';
-import type { ClearedSolid } from '../../../src/sim/field/solids';
 import { rider } from '../../../src/sim/rider/index';
 import { BED_SEEDS } from '../integration/bed';
 import { fieldFixture } from './helpers';
@@ -60,8 +59,8 @@ function stand(f: Fixture, x: number, y: number): void {
  * The list bare, as the field keeps it and the picture reads it (state.field.solids). The contract's solidsOf
  * is what blocks: from Contract 3 it leaves a cleared entry out, so it cannot show the mark the list keeps.
  */
-const listed = (state: State): readonly ClearedSolid[] => (state.field.solids ?? []) as ClearedSolid[];
-const marked = (state: State): ClearedSolid[] => listed(state).filter((s) => s.clearedAt !== undefined);
+const listed = (state: State): readonly Solid[] => (state.field.solids ?? []) as Solid[];
+const marked = (state: State): Solid[] => listed(state).filter((s) => s.clearedAt !== undefined);
 
 describe('addendum 009: the solids inside a lord\'s ring stop blocking for the rest of the level', () => {
   it('every solid any part of which lies inside the circle is cleared, in id order, with the tick; one whole outside stays', () => {
@@ -109,7 +108,7 @@ describe('addendum 009: the solids inside a lord\'s ring stop blocking for the r
     for (const s of listed(f.state)) expect(s.clearedAt).toBe(got.some((x) => x.id === s.id) ? lockTick : undefined);
     // What blocks (solidsOf) holds every entry that carries no mark, in the list's order, and none besides
     // but a cleared one where the contract still gives it.
-    expect((solidsOf(f.state) as ClearedSolid[]).filter((s) => s.clearedAt === undefined)).toEqual(listed(f.state).filter((s) => s.clearedAt === undefined));
+    expect((solidsOf(f.state) as Solid[]).filter((s) => s.clearedAt === undefined)).toEqual(listed(f.state).filter((s) => s.clearedAt === undefined));
     for (const s of solidsOf(f.state)) expect(listed(f.state)).toContain(s);
     // He rides away until none of them is in the list, and back.
     rider.steer(f.state, f.ctx, { type: 'steer', x: STEER_GRID, y: 0, tick: f.state.run.gateTick });

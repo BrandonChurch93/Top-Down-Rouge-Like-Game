@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { levels, planTable, settingNumber } from '../../../src/data/index';
-import { levelId } from '../../../src/sim/contract/index';
+import { levelId, planPoint } from '../../../src/sim/contract/index';
 import type { Fixture } from '../../../src/sim/contract/index';
 import { field } from '../../../src/sim/field/index';
 import { BRIDGE, WALLED_COURTYARD, gatesOf, heldIn, nearestGate, wallGap, wallsOf } from '../../../src/sim/field/maps';
@@ -132,9 +132,18 @@ describe('the escape gates', () => {
     const gates = gatesOf(f.state, f.ctx);
     expect(gates.length).toBe(GATE_COUNT);
     // "(IDs `G1` North at `(0, +18)`, `G2` East at `(+18, 0)`, `G3` South at `(0, -18)`, `G4` West at `(-18, 0)`)".
-    const written = [...GATE_LINE.matchAll(/`(G\d+)` \w+ at `\(([-+]?\d+), ([-+]?\d+)\)`/g)].map((m) => ({ id: m[1]!, x: Number(m[2]), y: Number(m[3]) }));
+    // The plan's y grows north and the state's down the screen: each point of the plan goes through
+    // planPoint (src/sim/contract/README.md, "Which way y grows": "G1 North stands at (0, -18) in the state,
+    // at the top of the screen").
+    const written = [...GATE_LINE.matchAll(/`(G\d+)` (\w+) at `\(([-+]?\d+), ([-+]?\d+)\)`/g)].map((m) => ({ id: m[1]!, side: m[2]!, ...planPoint(Number(m[3]), Number(m[4])) }));
     expect(written.length).toBe(GATE_COUNT);
-    expect(gates.map((g) => ({ id: g.id, x: g.x, y: g.y }))).toEqual(written);
+    expect(gates.map((g) => ({ id: g.id, x: g.x, y: g.y }))).toEqual(written.map((g) => ({ id: g.id, x: g.x, y: g.y })));
+    // North is the top of the screen, where y is least; South the bottom; East the right; West the left.
+    const of = (side: string) => gates.find((g) => g.id === written.find((w) => w.side === side)!.id)!;
+    expect(of('North').y).toBe(Math.min(...gates.map((g) => g.y)));
+    expect(of('South').y).toBe(Math.max(...gates.map((g) => g.y)));
+    expect(of('East').x).toBe(Math.max(...gates.map((g) => g.x)));
+    expect(of('West').x).toBe(Math.min(...gates.map((g) => g.x)));
     const walls = wallsOf(f.state, f.ctx)!;
     for (const g of gates) {
       expect(g.width).toBe(GATE_W);
@@ -170,6 +179,13 @@ describe('the escape gates', () => {
     for (const g of gates.filter((x) => x.y === half && x.x - from >= SPACING && to - x.x >= SPACING)) {
       expect(Math.min(...gates.filter((x) => x.y === -half).map((x) => Math.abs(x.x - g.x)))).toBe(stagger);
     }
+    // The north wall is the top of the screen, where y is the lesser (planPoint): its gates are the N's, one
+    // of them level with the start; the south wall's are the S's.
+    const north = planPoint(0, half).y;
+    expect(north).toBeLessThan(0);
+    expect(gates.filter((g) => g.y === north).every((g) => g.id.startsWith('N'))).toBe(true);
+    expect(gates.filter((g) => g.y !== north).every((g) => g.id.startsWith('S'))).toBe(true);
+    expect(gates.some((g) => g.y === north && g.x === 0)).toBe(true);
     // Every ID is its own, and the same gate has the same ID wherever it is asked from.
     expect(new Set(gates.map((g) => g.id)).size).toBe(gates.length);
     for (const g of gatesOf(f.state, f.ctx, SPACING, to + SPACING)) {

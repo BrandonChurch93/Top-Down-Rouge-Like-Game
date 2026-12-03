@@ -6,7 +6,10 @@
 import { hypot } from '../../core/math';
 import { stepSeconds } from '../contract/index';
 import type { Json, Vec } from '../contract/index';
-import { addChill, aimable, animScale, byNearThenOld, cycle, foes, freeze, hit, inCapsule, isBig, nearestFirst, num, ownList, ownNumber, periodS, row, rowFlag, rowHas, strikeProps } from './frame';
+import {
+  addChill, aimable, animScale, byNearThenOld, cycle, foes, freeze, hit, inCapsule, isBig, nameOf, nearestFirst, num,
+  ownList, ownNumber, periodS, row, rowFlag, rowHas, shotStop, show, strikeProps,
+} from './frame';
 import type { Fire, WeaponDef } from './frame';
 import { sized } from './shapes';
 
@@ -18,6 +21,8 @@ interface Arrow {
   taken: number[];
   /** The share of the row's hit it deals (1, or Quiver's), whether Quiver added it, and its shot. */
   share: number; extra: boolean; shot: number;
+  /** The tick it left, and its own number for the scene (frame.ts, nameOf). */
+  born: number; n: number;
 }
 
 /** Loose the arrows of one shot: one at each of the nearest in turn; spare arrows at the nearest again. */
@@ -37,6 +42,7 @@ function loose(f: Fire, arrows: Arrow[]): void {
     arrows.push({
       x: at.x, y: at.y, dx, dy, left: num('w_longbow_range_L'), hits: 1 + row(f, 'pierce') + f.d.extraPierce, taken: [],
       share: i < own ? 1 : f.d.more['quiverHitShare'] ?? 1, extra: i >= own, shot: ownNumber(f.own, 'attackNo', 0),
+      born: f.now, n: nameOf(f),
     });
   }
 }
@@ -64,6 +70,16 @@ function tick(f: Fire): void {
     a.x += a.dx * go;
     a.y += a.dy * go;
     a.left -= go;
+    // A barrier that stops shots ends the arrow at its near edge (frame.ts, shotStop): what stood in the
+    // stretch before the edge is hit, nothing past it.
+    const stop = shotStop(f, from.x, from.y, a.x, a.y, radius);
+    if (stop) {
+      a.x = stop.x;
+      a.y = stop.y;
+      a.left = 0;
+    }
+    // For the scene (contract 3, W1): the arrow in flight, from where it was to where it is on this tick.
+    show(f, `arrow${a.n}`, { kind: 'capsule', x0: from.x, y0: from.y, x1: a.x, y1: a.y, r: radius }, { from: a.born, until: f.now, flight: true });
     const met = foes(f.state).filter((e) => !a.taken.includes(e.id) && inCapsule(e, from.x, from.y, a.x, a.y, radius)).sort(byNearThenOld(from));
     // A prop in the arrow's path breaks and spends none of its hits (frame.ts, strikeProps).
     strikeProps(f, (b) => inCapsule(b, from.x, from.y, a.x, a.y, radius));

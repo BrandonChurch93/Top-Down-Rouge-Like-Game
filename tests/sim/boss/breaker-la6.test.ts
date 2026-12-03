@@ -1,0 +1,330 @@
+// Cracked Step Plates, the signature of the Breaker of Ashen Citadel (land 6):
+// game-plan/boss-cards/LA6-ashen-citadel.md l.27 to l.31. The crack a Charge leaves, its hot time and its
+// cooling, the plates a told Smash lies over, the shatter and the open stagger in the recovery's place.
+// Every expected number is read from the settings or off the kit's cards.
+import { describe, expect, it } from 'vitest';
+import { levels } from '../../../src/data/index';
+import type { SettingName } from '../../../src/data/index';
+import { boss } from '../../../src/sim/boss/index';
+import { CRACKED_STEP_PLATES_KEY, crackedStepPlates, platesOwn } from '../../../src/sim/boss/breaker-la6';
+import type { Crack } from '../../../src/sim/boss/breaker-la6';
+import type { Hazard, LevelId, Vec } from '../../../src/sim/contract/index';
+import { bossBody, bossFixture, enter, hazard, hit, inside, own, phaseLog, planNumber, rideTo, tick, until, untilPhase } from './helpers';
+import type { BossFixture } from './helpers';
+
+const SIGN = crackedStepPlates();
+const LAND = SIGN.land;
+
+/** The Breaker of the land in its ring, plain or stronger: the first such fight of the land. */
+function behemoth(strong = false): BossFixture {
+  for (const lv of levels.find((l) => l.number === LAND)!.levels) {
+    const fight = lv.fights.findIndex((x) => x.role === 'Breaker' && (x.strongerForm === true) === strong);
+    if (fight < 0) continue;
+    const level: LevelId = `LA${LAND}.${lv.level}`;
+    const f = bossFixture({ level });
+    enter(f, fight);
+    expect(own(f).kind).toBe('breaker');
+    return f;
+  }
+  throw new Error(`land ${LAND} has no ${strong ? 'stronger' : 'plain'} Breaker`);
+}
+
+function T(f: BossFixture, name: SettingName): number {
+  return f.ctx.ticks(f.data.number(name));
+}
+
+function cracks(f: BossFixture): Crack[] {
+  return platesOwn(f.state.boss!).cracks;
+}
+
+function hazardOf(f: BossFixture, crack: Crack): Hazard | undefined {
+  return f.state.hazards.find((h) => h.id === crack.hazard);
+}
+
+/** The marks of the signature that can hurt now. */
+function burning(f: BossFixture): Hazard[] {
+  return f.state.hazards.filter((h) => h.attack === SIGN.name && h.phase === 'live');
+}
+
+/** From the Behemoth's middle to the middle of the Smash's ring (card B2). */
+function reach(f: BossFixture): number {
+  return f.data.number('enemy_boss_hurt_radius_L') + planNumber('breaker.smash.offset_L');
+}
+
+/** To the tick a Charge's run is over: its recovery, or the Wall Stun in its place. Gives the lane as it was told. */
+function runCharge(f: BossFixture): { x0: number; y0: number; x1: number; y1: number; r: number } {
+  untilPhase(f, 'tell', 'charge');
+  const s = hazard(f).shape;
+  if (s.kind !== 'capsule') throw new Error('the Charge told no lane');
+  const lane = { x0: s.x0, y0: s.y0, x1: s.x1, y1: s.y1, r: s.r };
+  until(f, () => own(f).attack === 'charge' && (own(f).phase === 'recovery' || own(f).phase === 'wallStun'), 'the end of the Charge\'s run');
+  return lane;
+}
+
+/** The tick the rest before the Smash ends, with the ring's middle where the test wants it: the Behemoth a reach west of it and the rider on it. */
+function lockSmash(f: BossFixture, ringAt: Vec): void {
+  until(f, () => own(f).phase === 'rest' && own(f).attack === 'charge' && own(f).until - f.state.clock.tick <= 1, 'the last tick of the rest before the Smash');
+  const b = bossBody(f);
+  b.pos = { x: ringAt.x - reach(f), y: ringAt.y };
+  b.prev = { ...b.pos };
+  rideTo(f, ringAt);
+  tick(f);
+  expect(own(f).phase).toBe('tell');
+  expect(own(f).attack).toBe('smash');
+}
+
+function middle(c: { x0: number; y0: number; x1: number; y1: number }): Vec {
+  return { x: (c.x0 + c.x1) / 2, y: (c.y0 + c.y1) / 2 };
+}
+
+/** The distance from a place to a lane's middle line. */
+function away(c: { x0: number; y0: number; x1: number; y1: number }, p: Vec): number {
+  const dx = c.x1 - c.x0;
+  const dy = c.y1 - c.y0;
+  const t = Math.max(0, Math.min(1, ((p.x - c.x0) * dx + (p.y - c.y0) * dy) / (dx * dx + dy * dy)));
+  return Math.hypot(c.x0 + dx * t - p.x, c.y0 + dy * t - p.y);
+}
+
+/** A place for the Smash's ring that lies over no crack, with the Behemoth inside the wall. */
+function clearOfAll(f: BossFixture): Vec {
+  const ring = f.state.boss!.ring!;
+  const r = planNumber('breaker.smash.radius_L');
+  const STEPS = 16;
+  for (let far = STEPS; far > 0; far--) {
+    for (let k = 0; k < STEPS; k++) {
+      const a = (k / STEPS) * Math.PI * 2;
+      const p = { x: ring.x + Math.cos(a) * ((ring.r * far) / STEPS), y: ring.y + Math.sin(a) * ((ring.r * far) / STEPS) };
+      if (Math.hypot(p.x - reach(f) - ring.x, p.y - ring.y) > ring.r - bossBody(f).radius) continue;
+      if (Math.hypot(p.x - ring.x, p.y - ring.y) > ring.r - f.data.number('rider_body_radius_L')) continue;
+      if (cracks(f).every((c) => away(c, p) > r + c.r)) return p;
+    }
+  }
+  throw new Error('no place of the ring is clear of every crack');
+}
+
+/** The second loop's Smash, with the first loop's crack long cooled: locked with its ring where `at` says. */
+function secondSmash(f: BossFixture, at: (first: Crack) => Vec): Crack {
+  untilPhase(f, 'tell', 'charge');
+  // The second loop's Charge is told from where the first was, at the rider where he was: the same lane.
+  const from = { ...bossBody(f).pos };
+  const rider = { ...f.state.rider.pos };
+  runCharge(f);
+  const first = cracks(f)[0]!;
+  until(f, () => own(f).phase === 'opening' && own(f).until - f.state.clock.tick <= 1, 'the last tick of the first loop\'s opening');
+  const b = bossBody(f);
+  b.pos = { ...from };
+  b.prev = { ...from };
+  rideTo(f, rider);
+  tick(f);
+  expect(own(f).loop).toBe(1);
+  runCharge(f);
+  expect(own(f).phase).toBe('recovery');
+  expect(f.state.clock.tick).toBeGreaterThanOrEqual(first.cooledAt);
+  lockSmash(f, at(first));
+  return first;
+}
+
+describe('Cracked Step Plates: the crack (LA6-ashen-citadel.md l.28)', () => {
+  it('a Charge leaves its lane as a crack as its run ends: a Graze that stays, live at once for behemoth.crack_hot_s', () => {
+    const f = behemoth();
+    expect(cracks(f)).toEqual([]);
+    const lane = runCharge(f);
+    expect(cracks(f).length).toBe(1);
+    const c = cracks(f)[0]!;
+    expect({ x0: c.x0, y0: c.y0, x1: c.x1, y1: c.y1, r: c.r }).toEqual(lane);
+    expect(c.hotUntil - f.state.clock.tick).toBe(T(f, 'behemoth.crack_hot_s'));
+    expect(c.cooledAt - c.hotUntil).toBe(T(f, 'behemoth.plate_cool_s'));
+    const h = hazardOf(f, c)!;
+    expect(h.owner).toBe('boss');
+    expect(h.ownerId).toBe(bossBody(f).id);
+    expect(h.attack).toBe(SIGN.name);
+    expect(h.class).toBe('Graze');
+    expect(h.phase).toBe('live');
+    expect(h.once).toBe(false);
+    expect(h.shape).toEqual({ kind: 'capsule', ...lane });
+    expect(h.liveAt).toBe(f.state.clock.tick);
+    expect(h.endAt).toBe(c.hotUntil);
+    // The Graze of this level before armour, as the Charge's own mark carried its class's.
+    const n = f.data.number;
+    const { land, level } = f.state.meta.level;
+    expect(h.raw).toBeCloseTo(n('graze') * (1 + n('level_dmg_step') * (level - 1)) * (1 + n('land_dmg_step') * (land - 1)));
+    expect(inside(h.shape, middle(lane))).toBe(true);
+  });
+
+  it('it burns to the end of its hot time and never after: the mark is spent on that tick, and the plate is cooled behemoth.plate_cool_s later', () => {
+    const f = behemoth();
+    runCharge(f);
+    const c = cracks(f)[0]!;
+    const h = hazardOf(f, c)!;
+    until(f, () => f.state.clock.tick === c.hotUntil - 1, 'the last tick of the hot time');
+    expect(h.phase).toBe('live');
+    tick(f);
+    expect(h.phase).toBe('spent');
+    expect(c.hazard).toBe(-1);
+    until(f, () => f.state.clock.tick === c.cooledAt, 'the plate cooled');
+    expect(burning(f)).toEqual([]);
+    expect(cracks(f)).toContain(c);
+  });
+
+  it('a Charge that ends in the ring wall leaves its crack too', () => {
+    const f = behemoth();
+    const ring = f.state.boss!.ring!;
+    untilPhase(f, 'recovery', 'charge');
+    // The second loop's Charge, told from near the east wall at a rider beyond it on the same line.
+    until(f, () => own(f).phase === 'opening' && own(f).until - f.state.clock.tick <= 1, 'the last tick of the opening');
+    const b = bossBody(f);
+    b.pos = { x: ring.x, y: ring.y };
+    b.prev = { ...b.pos };
+    rideTo(f, { x: ring.x + ring.r - f.data.number('rider_body_radius_L'), y: ring.y });
+    const before = cracks(f).length;
+    until(f, () => own(f).phase === 'wallStun', 'the Wall Stun');
+    expect(own(f).attack).toBe('charge');
+    expect(cracks(f).length).toBe(before + 1);
+    expect(hazardOf(f, cracks(f)[before]!)!.phase).toBe('live');
+  });
+
+  it('the Smash and the Quake Stomp leave none', () => {
+    const f = behemoth();
+    runCharge(f);
+    untilPhase(f, 'opening');
+    expect(cracks(f).length).toBe(1);
+  });
+
+  it('the runs of a Twin Charge are card B4\'s and leave none', () => {
+    const f = behemoth(true);
+    runCharge(f);
+    until(f, () => own(f).attack === 'twin' && own(f).phase === 'tell', 'the Twin Charge');
+    const before = cracks(f).length;
+    untilPhase(f, 'opening');
+    expect(cracks(f).length).toBe(before);
+  });
+});
+
+describe('Cracked Step Plates: the shatter (l.29)', () => {
+  it('a Smash locked with its ring over a cooled plate marks it; as the strike ends the plate is gone and the recovery is the open stagger, behemoth.armour_break_open_s long', () => {
+    const f = behemoth();
+    const first = secondSmash(f, (c) => middle(c));
+    expect(first.flash).toBe(true);
+    // The second loop's own crack is not cooled: it is no plate yet.
+    const second = cracks(f)[1]!;
+    expect(f.state.clock.tick).toBeLessThan(second.cooledAt);
+    expect(second.flash).toBe(false);
+    untilPhase(f, 'strike', 'smash');
+    expect(cracks(f)).toContain(first);
+    untilPhase(f, 'recovery', 'smash');
+    const from = f.state.clock.tick;
+    expect(cracks(f)).toEqual([second]);
+    expect(platesOwn(f.state.boss!).calm).toBe(true);
+    const long = T(f, 'behemoth.armour_break_open_s');
+    expect(long).toBeGreaterThan(f.ctx.ticks(planNumber('breaker.smash.recovery_s')));
+    expect(own(f).until).toBe(from + long);
+    expect(f.state.boss!.open).toBe(true);
+    expect(f.state.boss!.openUntil).toBe(from + long);
+    until(f, () => f.state.clock.tick === from + long - 1, 'the last tick of the stagger');
+    expect(own(f).phase).toBe('recovery');
+    const amount = bossBody(f).hp / 4;
+    expect(hit(f, amount).dealt).toBeCloseTo(amount * (1 + f.data.number('open_bonus_boss')));
+    tick(f);
+    expect(own(f).phase).toBe('rest');
+    expect(f.state.boss!.open).toBe(false);
+    // Nothing of the shatter hurts (l.31).
+    expect(burning(f)).toEqual([]);
+  });
+
+  it('a plate that is not yet cooled at the lock is not marked: the Smash is the plain one and the crack stays', () => {
+    const f = behemoth();
+    runCharge(f);
+    const c = cracks(f)[0]!;
+    lockSmash(f, middle(c));
+    expect(f.state.clock.tick).toBeLessThan(c.cooledAt);
+    expect(c.flash).toBe(false);
+    untilPhase(f, 'recovery', 'smash');
+    expect(own(f).until - f.state.clock.tick).toBe(f.ctx.ticks(planNumber('breaker.smash.recovery_s')));
+    expect(cracks(f)).toEqual([c]);
+    expect(platesOwn(f.state.boss!).calm).toBe(false);
+  });
+
+  it('a Smash whose ring lies over no plate is the plain one', () => {
+    const f = behemoth();
+    const first = secondSmash(f, () => clearOfAll(f));
+    expect(first.flash).toBe(false);
+    untilPhase(f, 'recovery', 'smash');
+    expect(own(f).until - f.state.clock.tick).toBe(f.ctx.ticks(planNumber('breaker.smash.recovery_s')));
+    expect(cracks(f)).toContain(first);
+  });
+
+  it('the ring\'s edge over the plate\'s edge is enough, and a hair clear of it is not', () => {
+    const r = planNumber('breaker.smash.radius_L');
+    for (const [gap, flash] of [[-1, true], [1, false]] as const) {
+      const f = behemoth();
+      // The ring's middle square off the plate's middle, the two edges apart by a hundredth of the ring's radius, or lapped by it.
+      const first = secondSmash(f, (c) => {
+        const m = middle(c);
+        const long = Math.hypot(c.x1 - c.x0, c.y1 - c.y0);
+        const off = r + c.r + (gap * r) / 100;
+        return { x: m.x - ((c.y1 - c.y0) / long) * off, y: m.y + ((c.x1 - c.x0) / long) * off };
+      });
+      // Only the first loop's plate is asked about: the second's crack is not cooled.
+      expect(first.flash, flash ? 'lapped' : 'clear').toBe(flash);
+    }
+  });
+
+  it('a crack still burning at the shatter stops hurting on that tick and cools from it; the next loop\'s crack burns again', () => {
+    const f = behemoth();
+    secondSmash(f, (c) => middle(c));
+    const second = cracks(f)[1]!;
+    // The kit's own times let no crack burn as long as to the end of the next Smash (its hot time is over
+    // before that strike is): the test holds this one hot past it.
+    const again = hazardOf(f, second)!;
+    expect(again.phase).toBe('live');
+    const strikeEnd = own(f).until + f.ctx.ticks(planNumber('breaker.smash.strike_s'));
+    expect(second.hotUntil).toBeLessThan(strikeEnd);
+    const late = strikeEnd + T(f, 'behemoth.crack_hot_s');
+    second.hotUntil = late;
+    second.cooledAt = late + T(f, 'behemoth.plate_cool_s');
+    again.endAt = late;
+    untilPhase(f, 'recovery', 'smash');
+    const now = f.state.clock.tick;
+    expect(again.phase).toBe('spent');
+    expect(second.hazard).toBe(-1);
+    expect(second.hotUntil).toBe(now);
+    expect(second.cooledAt).toBe(now + T(f, 'behemoth.plate_cool_s'));
+    until(f, () => own(f).loop === 2, 'the third loop');
+    expect(platesOwn(f.state.boss!).calm).toBe(false);
+    runCharge(f);
+    const third = cracks(f)[cracks(f).length - 1]!;
+    expect(hazardOf(f, third)!.phase).toBe('live');
+  });
+});
+
+describe('Cracked Step Plates: what ends it', () => {
+  it('a Rise again spends the burning crack, which cools from that tick; a cooled plate stays', () => {
+    const f = behemoth();
+    runCharge(f);
+    const c = cracks(f)[0]!;
+    const h = hazardOf(f, c)!;
+    boss.rest!(f.state, f.ctx, f.data.number('revive_boss_rest_s'));
+    expect(h.phase).toBe('spent');
+    expect(c.hotUntil).toBe(f.state.clock.tick);
+    expect(c.cooledAt).toBe(f.state.clock.tick + T(f, 'behemoth.plate_cool_s'));
+    expect(cracks(f)).toEqual([c]);
+  });
+
+  it('the cracks and the plates leave the field with the Behemoth', () => {
+    const f = behemoth();
+    runCharge(f);
+    const h = hazardOf(f, cracks(f)[0]!)!;
+    expect(hit(f, bossBody(f).hp * 2).killed).toBe(true);
+    expect(h.phase).toBe('spent');
+    expect(cracks(f)).toEqual([]);
+  });
+
+  it('the Breaker of another land leaves no crack', () => {
+    const f = bossFixture();
+    enter(f, 1);
+    expect(f.state.boss!.own[CRACKED_STEP_PLATES_KEY]).toBeUndefined();
+    const log = phaseLog(f, () => own(f).loop === 1);
+    expect(log.length).toBeGreaterThan(0);
+    expect(f.state.hazards.some((h) => h.attack === SIGN.name)).toBe(false);
+  });
+});
