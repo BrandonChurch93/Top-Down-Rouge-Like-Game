@@ -5,7 +5,7 @@
 import { describe, expect, it } from 'vitest';
 import type { Hazard, Shape, Vec } from '../../../../src/sim/contract/index';
 import { lordOf, lordOwn } from '../../../../src/sim/boss/lords/index';
-import { wayOut } from '../../../../src/sim/boss/lords/frame';
+import { answerable, heldMarks, hold, laid, lay, wayOut } from '../../../../src/sim/boss/lords/frame';
 import type { CardCtx, LordCard } from '../../../../src/sim/boss/lords/frame';
 import { lane } from '../../../../src/sim/boss/lords/geometry';
 import { NEAR, at, enter, events, hazards, inside, kit, lordBody, lordFixture, own, radians, rideTo, tick, toGate, toPhase, until, untilStep, view } from './helpers';
@@ -1013,6 +1013,71 @@ describe('R6 First Light', () => {
       // Nothing had landed: the later pair was laid and swept the gap he had left.
       if (how === 'gap') expect(laid).toBe(2);
     }
+  });
+
+  it('where no axis has room to answer the first beat the later pair is not laid and the frame is told so (l.719 "the one nearest the bearing ... that still passes the room-to-answer check"); asked by hand over the ring an axis has room at every place at the named tell, and at a shorter tell everywhere but under his own body', () => {
+    const { f, c, ask } = byHand(ROMAN.indexOf('III'));
+    const card = c.lord.cards['R6']!;
+    const ring = ringOf(f);
+    const offLine = (axis: number, way: number): number => Math.min(turnBetween(axis, way), HALF - turnBetween(axis, way));
+    // MEASURED, and held: the card asked by hand at every place of the ring, from the read time alone to its
+    // named tell. A quarter of the floor on each side of the first pair is no mark on the first beat, and one
+    // of the four axes always leaves the rider a sixteenth of a turn or more inside such a quarter: where he
+    // stands counts, unless a solid is on him. The one solid in the ring is the lord (addendum 007, rule 1).
+    const named = f.ctx.ticks(tellS!);
+    let asked = 0;
+    let none = 0;
+    let noneAtNamed = 0;
+    let under = 0;
+    for (const ticks of tells(f, tellS!)) {
+      for (const p of places(f)) {
+        ask(card, p, ticks);
+        asked += 1;
+        // The knight's circle over the lord's body (the stub rider's module has no shove: the contract's
+        // moveRound stands for it in the frame's check).
+        const over = away(p, c.body.pos) < c.body.radius + kit(f).riderBodyR;
+        if (over && ticks === named) under += 1;
+        // The card's own word to the frame: the way it found on the axis it took, or none.
+        const fits = c.own.way !== null;
+        // Where no axis fits no later pair is laid; where one does, both of the pair are.
+        expect(previews(f), `ticks ${ticks}, place ${p.x}, ${p.y}`).toHaveLength(fits ? 2 : 0);
+        if (fits) continue;
+        none += 1;
+        if (ticks === named) noneAtNamed += 1;
+        // No axis has room only under his body, and only at a tell shorter than the card's (the test's hand).
+        expect(over, `ticks ${ticks}, place ${p.x}, ${p.y}`).toBe(true);
+      }
+    }
+    expect(noneAtNamed).toBe(0);
+    // The hand reached the case, and places under his body were asked at the named tell too.
+    expect(none).toBeGreaterThan(0);
+    expect(under).toBeGreaterThan(0);
+    // THE TEST'S HAND, a second way to the case, at the named tell and clear of his body: a mark kept over the
+    // whole floor. No card of his keeps a mark into R6 (his third phase runs R8, R7, R2, R6 and R8's sector is
+    // drained in R7).
+    const p = on(f, gate(f) + OFF_AXIS, ring.r / 2);
+    ask(card, p, f.ctx.ticks(tellS!));
+    for (const h of hazards(f)) h.phase = 'spent';
+    f.state.hazards.length = 0;
+    c.own.hazards = [];
+    c.own.mem = {};
+    const now = f.state.clock.tick;
+    hold(c, lay(c, card, { kind: 'circle', x: ring.x, y: ring.y, r: ring.r }, now + named + named, 1), now + named + named);
+    expect(heldMarks(c)).toHaveLength(1);
+    card.tell(c, now + named);
+    // No axis fits: the first pair alone is laid, on the axis nearest the rider's bearing, for the frame to
+    // read and end (its own check finds no way either, and it waits for the kept mark and takes the fallback).
+    expect(c.own.way).toBeNull();
+    expect(previews(f)).toHaveLength(0);
+    const first = laid(c);
+    expect(first).toHaveLength(2);
+    for (const h of first) {
+      expect(h.own['part']).toBe('first');
+      expect(h.mark?.preview).not.toBe(true);
+      expect(offLine(h.own['axis'] as number, gate(f))).toBeLessThan(NEAR);
+    }
+    expect(answerable(c, card)).toBe(false);
+    console.log(`R6 asked by hand at ${SPOKES * RINGS} places, ${TELLS + 1} lengths of tell, phase III (${asked} asks): no axis with room at ${none}, all with the knight's circle over the lord's body at a tell shorter than the card's; at the named tell ${noneAtNamed} of ${SPOKES * RINGS}, ${under} of those places under his body`);
   });
 });
 
