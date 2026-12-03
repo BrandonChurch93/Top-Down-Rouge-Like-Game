@@ -1,8 +1,9 @@
 // The lines of a card are the data's: the rank cards of text.json, the steps of the relics' settings, the
 // relics' table for the partners. No value is typed here; each is read from src/data/.
 import { describe, expect, it } from 'vitest';
-import { rankCards, relics, settingNumber, settings, weapons } from '../../src/data/index';
-import type { SettingName } from '../../src/data/index';
+import { rankCards, relicCardDescKey, relicCardLineKeys, relics, settingNumber, settings, weapons } from '../../src/data/index';
+import type { RelicId, SettingName } from '../../src/data/index';
+import linesOfPlan from '../../src/data/provenance/views.json';
 import { bodyLines, partnerLine, relicTags } from '../../src/ui/card-lines';
 import { hasWords, words } from '../../src/ui/words';
 
@@ -65,6 +66,69 @@ describe('the lines of a card', () => {
         if (step === 0) { expect(tags).toEqual([]); return; }
         expect(tags.length).toBe(STEP);
         expect(Number(first(Object.values(first(tags).vars)))).toBeCloseTo(step);
+      });
+    }
+  });
+
+  it("a relic's tag lines stand in the order of the plan's rows, for every relic and every rank (GAME-PLAN-text.md l.951-977)", () => {
+    const rows = (linesOfPlan as unknown as { relicCardLines: { relics: Record<string, { desc: number; lines: number[] }> } }).relicCardLines.relics;
+    let shown = 0;
+    let two = 0;
+    for (const id of relics.order) {
+      const order = relicCardLineKeys(id);
+      // The data's order is the plan's: the description's row, then each tag's row below the one before.
+      const at = [rows[id]!.desc, ...rows[id]!.lines];
+      expect(at.length).toBe(order.length + STEP);
+      at.forEach((line, i) => { if (i > 0) expect(line, `${id}: row ${i} of the plan`).toBeGreaterThan(at[i - STEP]!); });
+      Object.keys((settings[id as SettingName] as { raw: Record<string, string> }).raw).forEach((_, i) => {
+        const lines = bodyLines('relic', id, i + STEP, i + STEP);
+        expect(first(lines).key).toBe(relicCardDescKey(id));
+        const keys = lines.slice(STEP).map((l) => l.key);
+        // Every tag shown is a tag of the relic, once, and they stand as the plan's rows do.
+        const places = keys.map((k) => order.indexOf(k as (typeof order)[number]));
+        for (const [n, place] of places.entries()) {
+          expect(place, `${id} rank ${i + STEP}: ${keys[n]}`).toBeGreaterThanOrEqual(0);
+          if (n > 0) expect(place).toBeGreaterThan(places[n - STEP]!);
+        }
+        shown += keys.length;
+        if (keys.length > STEP) two += STEP;
+      });
+    }
+    expect(shown).toBeGreaterThan(0);
+    // The order is seen only where a card shows two tags: there are such cards.
+    expect(two).toBeGreaterThan(0);
+  });
+
+  it('the two the manager named: Projectile speed stands before Pierce, Critical chance before Better chests', () => {
+    const named: [RelicId, string, string][] = [
+      ['relic_fletching', 'card.relic.fletching.proj_speed', 'card.relic.fletching.pierce'],
+      ['relic_gamblers_bones', 'card.relic.gamblers_bones.crit', 'card.relic.gamblers_bones.chests'],
+    ];
+    for (const [id, before, after] of named) {
+      const both = Object.keys((settings[id] as { raw: Record<string, string> }).raw)
+        .map((_, i) => relicTags(id, i + STEP).map((t) => t.key))
+        .filter((keys) => keys.includes(before) && keys.includes(after));
+      expect(both.length, `${id}: a rank that shows both`).toBeGreaterThan(0);
+      for (const keys of both) expect(keys.indexOf(before)).toBeLessThan(keys.indexOf(after));
+    }
+  });
+
+  it('a relic of several values a rank: each tag with a blank shows the step of one value of the cell, each value once, a percentage where the blank is {pct}', () => {
+    for (const id of relics.order) {
+      const setting = settings[id as SettingName] as { raw: Record<string, string>; unit?: string };
+      const cells = Object.values(setting.raw).map((c) => c.split('/').map((p) => Number(p.trim())));
+      if (first(cells).length === STEP) continue;
+      const units = (setting.unit ?? '').split(' / ');
+      cells.forEach((cell, i) => {
+        const steps = cell.map((v, k) => v - (i === 0 ? 0 : cells[i - STEP]![k]!));
+        const left = steps.map((_, k) => k);
+        for (const tag of relicTags(id, i + STEP)) {
+          const [blank, value] = Object.entries(tag.vars)[0] ?? [];
+          if (blank === undefined) continue;
+          const k = left.find((n) => Math.abs(steps[n]! - Number(value)) < Number.EPSILON * PER_CENT && (blank !== 'pct' || /^(%|Percentage)/.test(units[n] ?? '')));
+          expect(k, `${id} rank ${i + STEP}: ${tag.key} = ${String(value)}`).toBeDefined();
+          left.splice(left.indexOf(k!), STEP);
+        }
       });
     }
   });
