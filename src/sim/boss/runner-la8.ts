@@ -75,7 +75,7 @@ export type RailsOwn = {
   leg: Leg | null;
   /** The branch the glint shows: the leg it will take at the junction ahead; null until it is lit (l.198). */
   glint: Leg | null;
-  /** The strides it has ridden on the inner rail in this visit (l.199). */
+  /** The strides it has ridden on the inner rail in this visit (l.199); nought on every other rail and off them. */
   visit: number;
 };
 
@@ -221,7 +221,8 @@ function nearest(ring: Ring, rails: { outer: number; inner: number }, p: Vec, ri
   let least = Infinity;
   const offer = (x: number, y: number, legs: Leg[]): void => {
     const far = dist(p, { x, y });
-    if (far >= least) return;
+    // As near as one offered before it, to the rounding of a length: the one before stands.
+    if (far >= least - SAME) return;
     least = far;
     best = { x: x + 0, y: y + 0, leg: away({ x, y }, rider, legs) };
   };
@@ -260,7 +261,7 @@ function leave(own: RailsOwn): void {
 
 /** True while it rides the inner rail within the card's time of a visit (l.199). */
 function tipped(ctx: Ctx, own: RailsOwn): boolean {
-  return own.on && own.leg !== null && own.leg.rail === 'inner' && own.visit <= ctx.ticks(ctx.data.number('chariot.tilt_open_s'));
+  return own.leg !== null && own.leg.rail === 'inner' && own.visit <= ctx.ticks(ctx.data.number('chariot.tilt_open_s'));
 }
 
 /** Rails, for the Runner's role: `runner(frame, [rails()])`. */
@@ -340,8 +341,6 @@ export function rails(): Signature<RunnerSeams> {
           left = Math.max(0, left - far);
           leg = to.leg;
           own.on = true;
-          own.glint = null;
-          own.visit = 0;
         } else {
           leg = own.leg;
         }
@@ -356,12 +355,12 @@ export function rails(): Signature<RunnerSeams> {
           }
           const end = endOf(ring, numbers, leg);
           const next: Leg = own.glint ?? away(end, rider, branchesAt(leg, end.point));
-          if (next.rail === 'inner' && leg.rail !== 'inner') own.visit = 0;
+          // A visit to the inner rail begins and ends at a junction (l.199 "a visit").
+          own.visit = 0;
           p = { x: end.x, y: end.y };
           left = Math.max(0, left - way);
           leg = next;
           own.glint = null;
-          head = along(ring, numbers, leg, p, 0).head;
         }
         own.leg = leg;
         if (leg.rail === 'inner') own.visit += 1;
@@ -375,7 +374,7 @@ export function rails(): Signature<RunnerSeams> {
 
       /** Happens (l.199): tipped up on one wheel, open, while it rides the inner rail, up to `chariot.tilt_open_s` a visit. */
       tips(_state, ctx, fight) {
-        return railsOf(ctx) !== null && tipped(ctx, railsOwn(fight));
+        return tipped(ctx, railsOwn(fight));
       },
 
       /**
@@ -384,7 +383,7 @@ export function rails(): Signature<RunnerSeams> {
        * wheel is down.
        */
       holds(_state, ctx, fight) {
-        return railsOf(ctx) !== null && tipped(ctx, railsOwn(fight));
+        return tipped(ctx, railsOwn(fight));
       },
     },
   };

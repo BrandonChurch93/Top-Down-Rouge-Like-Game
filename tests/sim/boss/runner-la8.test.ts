@@ -206,6 +206,9 @@ describe('Rails, Sees (LA8 l.198): the chariot drives only on the rails', () => 
       if (leg.rail === 'outer') stand(f, by(f, leg.at + leg.way, outer(f) + inner(f) / 2, (leg.way * inner(f)) / 2));
       tick(f);
       expect(rl(f).on).toBe(true);
+      // The rails hold it: it comes against no wall. Its visit is counted on the inner rail alone.
+      expect(own(f).wall).toBe(false);
+      if (rl(f).leg!.rail !== 'inner') expect(rl(f).visit).toBe(0);
       const at = railAt(f);
       // On a junction the floor names two rails; elsewhere the leg's own.
       if (at !== null && Math.abs(out(f) - outer(f)) > NEAR && Math.abs(out(f) - inner(f)) > NEAR) expect(rl(f).leg!.rail).toBe('spoke');
@@ -234,15 +237,21 @@ describe('Rails, Sees (LA8 l.198): the chariot drives only on the rails', () => 
 
   it('it heads the way it rides: along its rail', () => {
     const f = onRails(chariot());
-    for (let i = 0; i < f.ctx.ticks(n(f, 'runner.burst_every_s')); i++) {
+    const seen = new Set<string>();
+    for (let i = 0; i < f.ctx.ticks(n(f, 'runner.helpers_at_s')); i++) {
       const before = { ...f.body.pos };
       const leg = { ...rl(f).leg! };
+      // Herded inward at every junction of the outer circle: it rides all three rails.
+      if (leg.rail === 'outer') stand(f, by(f, leg.at + leg.way, outer(f) + inner(f) / 2, (leg.way * inner(f)) / 2));
       tick(f);
       if (!sameLeg(leg, rl(f).leg)) continue;
       const rodeBy = { x: f.body.pos.x - before.x, y: f.body.pos.y - before.y };
       const long = Math.hypot(rodeBy.x, rodeBy.y);
+      if (!(long > 0)) continue;
       expect((rodeBy.x * Math.cos(own(f).head) + rodeBy.y * Math.sin(own(f).head)) / long).toBeGreaterThan(1 - NEAR);
+      seen.add(leg.rail);
     }
+    expect([...seen].sort()).toEqual(['inner', 'outer', 'spoke']);
   });
 });
 
@@ -257,11 +266,32 @@ describe('Rails, Sees (LA8 l.198): at each junction the branch that leads away f
   });
 
   it('the knight outside the outer rail ahead of the junction: the spoke inward', () => {
-    const f = chariot();
+    const f = onRails(chariot());
+    const turn = own(f).turn;
+    expect(turn).toBe(rl(f).leg!.way);
     const point = herdIn(f);
     expect(point).toBe(SOUTH);
     expect(rl(f).leg).toEqual({ rail: 'spoke', at: SOUTH, way: -1 });
     expect(railAt(f)).toBe('spoke');
+    // A spoke turns it no way round: it keeps the way it rode the circle.
+    expect(own(f).turn).toBe(turn);
+  });
+
+  it('the knight on the outer rail itself ahead of the junction: the spoke inward, never back the way it came', () => {
+    const f = onRails(chariot());
+    stand(f, by(f, SOUTH, outer(f), inner(f)));
+    until(f, () => rl(f).glint !== null, 'the glint is lit');
+    expect(rl(f).glint).toEqual({ rail: 'spoke', at: SOUTH, way: -1 });
+    until(f, () => !riding(f, 'outer', E, 1)(), 'the junction');
+    expect(rl(f).leg).toEqual({ rail: 'spoke', at: SOUTH, way: -1 });
+  });
+
+  it('of the outer circle and the spoke alike away from him, the first: the rail it rides before the spoke', () => {
+    const f = onRails(chariot());
+    // As far outside the rail as behind the junction: on round the circle and down the spoke lead away alike.
+    stand(f, by(f, SOUTH, outer(f) + inner(f), -inner(f)));
+    until(f, () => rl(f).glint !== null, 'the glint is lit');
+    expect(rl(f).glint).toEqual({ rail: 'outer', at: SOUTH, way: 1 });
   });
 
   it('the knight outside the outer rail behind the junction: on round the outer circle', () => {
@@ -278,6 +308,8 @@ describe('Rails, Sees (LA8 l.198): at each junction the branch that leads away f
     until(f, riding(f, 'inner'), 'it reaches the inner rail');
     expect(rl(f).leg).toEqual({ rail: 'inner', at: point, way });
     expect(railAt(f)).toBe('inner');
+    // On a circle it turns the way it rides it.
+    expect(own(f).turn).toBe(way);
   });
 
   it.each([[1, 'with the clock'], [-1, 'against the clock']] as const)('up a spoke to the outer circle: round it away from the knight (%s, %s)', (way, _name) => {
@@ -301,7 +333,11 @@ describe('Rails, Sees (LA8 l.198): at each junction the branch that leads away f
     const f = onRails(chariot());
     until(f, () => far(f.body.pos, by(f, SOUTH, outer(f))) < inner(f) / 2 && rl(f).leg!.at === E, 'it nears the south point');
     // The end of a Leap the Rail: the role has carried it off the rail, inward.
-    const off = { x: f.body.pos.x * (1 - walk(f) * 3 / outer(f)), y: f.body.pos.y * (1 - walk(f) * 3 / outer(f)) };
+    // Two strides and a half of its Walk from the rail.
+    const share = 1 - (walk(f) * 5) / 2 / outer(f);
+    const off = { x: f.body.pos.x * share, y: f.body.pos.y * share };
+    const back = { x: f.body.pos.x, y: f.body.pos.y };
+    const turn = own(f).turn;
     expect(S.pace!(f.state, f.ctx, f.fight, f.body)).toBeNull();
     f.body.pos = { ...off };
     expect(S.pace!(f.state, f.ctx, f.fight, f.body)).toBe(n(f, 'speed_walk') * n(f, 'knight_ride_speed_L_s'));
@@ -309,11 +345,34 @@ describe('Rails, Sees (LA8 l.198): at each junction the branch that leads away f
     expect(rl(f)).toEqual({ on: false, leg: null, glint: null, visit: 0 });
     expect(far(off, f.body.pos)).toBeCloseTo(walk(f), 9);
     expect(S.pace!(f.state, f.ctx, f.fight, f.body)).toBe(n(f, 'speed_walk') * n(f, 'knight_ride_speed_L_s'));
-    // Straight back out to the outer circle, the nearest rail.
+    // Straight back out to the outer circle, the nearest rail: it heads there, and turns no other way round.
     expect(out(f)).toBeCloseTo(far(off, f.fight.ring!) + walk(f), 9);
-    until(f, () => rl(f).on, 'it is back on the rails');
+    expect((Math.cos(own(f).head) * back.x + Math.sin(own(f).head) * back.y) / outer(f)).toBeGreaterThan(1 - NEAR);
+    expect(own(f).turn).toBe(turn);
+    tick(f);
+    expect(rl(f).on).toBe(false);
+    expect(own(f).turn).toBe(turn);
+    // The third stride reaches the rail in its first half and rides its second half along it.
+    tick(f);
+    expect(rl(f).on).toBe(true);
     expect(railAt(f)).toBe('outer');
     expect(rl(f).leg!.rail).toBe('outer');
+    expect(rode(f, back, 'outer')).toBeCloseTo(walk(f) / 2, 9);
+  });
+
+  it.each([['a spoke', 'spoke'], ['the inner rail', 'inner']] as const)('carried off %s it is off the rails at once, its visit over', (_name, rail) => {
+    const f = chariot();
+    herdIn(f);
+    if (rail === 'inner') {
+      until(f, riding(f, 'inner'), 'it reaches the inner rail');
+      tick(f);
+      expect(rl(f).visit).toBeGreaterThan(0);
+    }
+    // Carried sideways off a spoke, inward off the inner rail.
+    const leg = rl(f).leg!;
+    f.body.pos = rail === 'spoke' ? by(f, leg.at, out(f), NEAR + NEAR) : { x: f.body.pos.x * (1 - NEAR), y: f.body.pos.y * (1 - NEAR) };
+    S.halt!(f.state, f.ctx, f.fight);
+    expect(rl(f)).toEqual({ on: false, leg: null, glint: null, visit: 0 });
   });
 
   it.each([
@@ -328,6 +387,31 @@ describe('Rails, Sees (LA8 l.198): at each junction the branch that leads away f
     until(f, () => rl(f).on, 'it is back on the rails');
     expect(railAt(f)).toBe(rail);
     expect(rl(f).leg!.rail).toBe(rail);
+  });
+
+  it('off the rails as near to both circles: the outer one before the inner', () => {
+    const f = onRails(chariot());
+    const c = f.fight.ring!;
+    const mid = (outer(f) + inner(f)) / 2;
+    f.body.pos = { x: c.x + mid * Math.SQRT1_2, y: c.y + mid * Math.SQRT1_2 };
+    until(f, () => !rl(f).on, 'it is off the rails');
+    tick(f);
+    expect(out(f)).toBeGreaterThan(mid);
+    until(f, () => rl(f).on, 'it is back on the rails');
+    expect(rl(f).leg!.rail).toBe('outer');
+  });
+
+  it('off the rails in the ring\'s middle, as near to the inner circle as to a spoke\'s end: a circle before a spoke', () => {
+    const f = onRails(chariot());
+    const c = f.fight.ring!;
+    f.body.pos = { x: c.x, y: c.y };
+    stand(f, by(f, SOUTH, outer(f)));
+    until(f, () => !rl(f).on, 'it is off the rails');
+    until(f, () => rl(f).on, 'it is back on the rails');
+    expect(railAt(f)).toBe('inner');
+    expect(rl(f).leg!.rail).toBe('inner');
+    // Where no way out of the middle is nearer than another: to the north.
+    expect(far(f.body.pos, by(f, N, inner(f)))).toBeLessThan(walk(f));
   });
 
   it('off the rails beside a spoke: the spoke is the nearest rail, ridden away from the knight', () => {
@@ -405,9 +489,8 @@ describe('Rails, Sees (LA8 l.198): the glint', () => {
         return !sameLeg(leg, rl(f).leg);
       }, 'the junction');
       if (burst) continue;
-      // The junction is passed on the stride that reaches it: no later than the glint's time, and within a stride of it.
-      expect(f.state.clock.tick - lit).toBeLessThanOrEqual(glintTicks(f));
-      expect(f.state.clock.tick - lit).toBeGreaterThanOrEqual(glintTicks(f) - 1);
+      // The junction is passed on the stride that reaches it: the glint's time after it was lit, to the tick.
+      expect(f.state.clock.tick - lit).toBe(glintTicks(f));
       return;
     }
   });
@@ -589,7 +672,8 @@ describe('Rails, Happens (LA8 l.199): the inner rail', () => {
     const f = onInner(chariot());
     until(f, riding(f, 'outer'), 'it is out on the outer rail again');
     expect(f.fight.open).toBe(false);
-    expect(rl(f).visit).toBeGreaterThan(0);
+    // The visit is over.
+    expect(rl(f).visit).toBe(0);
     const leg = rl(f).leg!;
     stand(f, by(f, leg.at + leg.way, outer(f) + inner(f) / 2, (leg.way * inner(f)) / 2));
     until(f, riding(f, 'spoke', undefined, -1), 'it takes a spoke inward again');

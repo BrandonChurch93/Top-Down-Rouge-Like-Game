@@ -2,7 +2,7 @@
 
 ## J3, SIGNS B FIX: the empty suite of runner-la7 on DV16's data, branch `agent/signs-b`, Dec 3, 2026
 
-Written Dec 3, 2026, 4:21 AM MT. The lead's mail of 4:12 AM MT: trial t24 ended red on
+Written Dec 3, 2026, 4:18 AM MT. The lead's mail of 4:12 AM MT: trial t24 ended red on
 `tests/sim/boss/runner-la7.test.ts`, "No test found in suite".
 
 - CAUSE (MEASURED by reading): the suite "Pin the Shadow, while the data names no length of the head"
