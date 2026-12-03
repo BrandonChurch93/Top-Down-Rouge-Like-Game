@@ -91,16 +91,23 @@ function pull(f: Fire, s: Snare): void {
   }
 }
 
-function tick(f: Fire): void {
-  const cooldown = row(f, 'cooldown_s');
+/**
+ * The drop on its cooldown: an attack starts on every cooldown and its snares land at the end of the
+ * wind-up, the wind-up scaled when the period is shorter than the attack (weapon_anim_scale_rule).
+ */
+export function dropOnCooldown(f: Fire, cooldown: number, snares: Snare[]): void {
   if (cycle(f, cooldown)) f.own['dropped'] = false;
-  const snares = ownList<Snare>(f.own, 'snares');
   const startAt = ownNumber(f.own, 'startAt', -1);
   const scale = animScale(periodS(f, cooldown), num('w_snares_anim_s'));
   if (startAt >= 0 && f.own['dropped'] === false && f.now >= startAt + f.ctx.ticks(num('w_snares_windup_s') * scale)) {
     f.own['dropped'] = true;
     drop(f, snares);
   }
+}
+
+function tick(f: Fire): void {
+  const snares = ownList<Snare>(f.own, 'snares');
+  dropOnCooldown(f, row(f, 'cooldown_s'), snares);
   f.own['snares'] = spring(f, snares, row(f, 'damage'), row(f, 'bleed_s')) as Json;
 }
 
