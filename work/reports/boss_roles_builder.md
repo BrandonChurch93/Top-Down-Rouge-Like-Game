@@ -70,7 +70,9 @@ Swoop, the Fuse Roll, the cart); the Runner steering round a block (todo); the M
 on DV17's kitNumber names (not on main).
 
 MEASURED: tsc 0; `npx vitest run tests/sim/boss` (5:18 AM MT): 67 files passed; 989 tests: 972 passed,
-10 skipped, 7 todo, 0 failed; mathcheck the same bits. The whole `npm test` and build: WHOLE_RUN_LINE
+10 skipped, 7 todo, 0 failed; mathcheck the same bits. On 31db0ca6 (5:20 to 5:29 AM MT) `npm test` EXIT 0: 351 files passed; 4,864 tests:
+4,763 passed, 91 skipped, 10 todo, 0 failed. `npm run build` EXIT 0: dist/ 703 files, 0 paths not
+relative, 0 outside addresses. The commit after it moves this file alone.
 
 ## BOMBARDIER 2: its test on a tree with DV17's names and on one without (Dec 3, 2026, 5:13 AM MT)
 
