@@ -2,6 +2,55 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
+## RESUME: A TILE NAMED SHOWS ITS NAME PLATE (Dec 3, 2026, 8:02 AM MT)
+
+Rev 047241de, one commit on f954bd63. Second of the NOT DONE of the d8477104 mail (`ResumeView.named` laid by no
+moment). MANIFEST.json not moved. Files: src/ui/binders/resume_panel.ts, tests/ui/binders/resume_panel.test.ts.
+Rides t31 (t30 holds f954bd63).
+
+- What was missing: `ResumeView.named` was a field of the view that no moment laid; the three composed files
+  `tile_name_sideways_phone{,_t125,_t150}.json` (game-plan/SCREENS-menus.md l.545, LR500: a tap on a tile shows
+  its name on the sideways phone) showed only the fixture's Greatsword over weapons tile 1.
+- Built:
+  - `resumeMoment(view, discarding, moments)`: gives `tile_name` when a tile is named, the run is readable and
+    not at its lord, and `moments` (the road's `where.moments`) holds it; `panel` otherwise. With no list of
+    moments handed it answers as before.
+  - `show(elements, view, room?)` and `bind` (hands `ctx.file` as the room): the plate is laid by the lists'
+    own rule, ported from research/round7/compose/dk/widgets.py l.3537-3586 and screens/resume_panel.py
+    l.614-626: width = the name's width, rounded up, plus the file's own pad (the composed plate's width less
+    its composed word's); centred over the tile; held inside the family's design box; above the tile, and under
+    it where above would cover the panel's head word; the pointer faces the tile (turned a half turn when the
+    plate stands under).
+  - `press(given, control)`: a press on a tile names it; a press on the tile already named, or any other step,
+    puts the name away (the lists' line, screens/resume_panel.py l.51: "Any tap or a move of the focus puts it
+    away").
+- MEASURED (tests/ui/binders/resume_panel.test.ts, 18 passed, 0 failed; 5 new):
+  - with the fixture's view the rule gives the three composed plates to the unit (boxes [286,190.5,101,51],
+    [293.5,190.5,120,51], [301.5,191.5,139,54.5]);
+  - every weapon, evolved form, fusion and relic named on every cell of the three files: the name on one line
+    and fitting (the fit judge of tests/ui/fit/measure.ts), the plate inside the design box, clear of its tile
+    and of the head word, the pointer the file's own distance from the tile;
+  - the widest plate: 186 / 226 / 267 units at Text size 1 / 1.25 / 1.5 (Horn of the Long Winter, evolved) of a
+    design box 734 wide;
+  - weapons tiles 1 to 4 put the plate under the tile, weapons 5 and 6 and every relic tile above it.
+- MEASURED, the quick list on this tree, 8:00-8:02 AM MT: 100 files passed; 1,260 tests: 1,259 passed, 0 failed,
+  1 skipped; tsc --noEmit clean; build exit 0, dist 2,612 files, 68,605,866 bytes; hostcheck --no-build exit 0
+  PASS. The whole `npm test` not run on this tree.
+- STATED, where this differs from the lists or is not closed:
+  - the lists break the name onto a second line past a cap `tip_max_w` (dk/shapes.py l.148: 329 at the
+    smallest), a number src/data does not hold. Here the name stays on one line; MEASURED the widest plate is
+    267, under that cap, so with today's names the two rules give the same plate;
+  - where the plate is pushed against the design box's edge, the pointer is held in from the plate's end by the
+    words' own `pad` field; the lists use their `S.pad`. They differ only in that pushed case;
+  - `boss_note` has no composed plate: a tile named at the lord shows no name;
+  - UNKNOWN whether the pointer is painted turned: `rotate` on an element is read by no file of src/ui or
+    src/app but layouts.ts (the type), edge-marker.ts (which writes it) and this binder;
+  - the Resume road's row is not yet in src/app/roads.ts as read on this branch: until G's row hands
+    `where.moments` to `resumeMoment`, the app shows `panel` and no plate. One line mailed to G.
+- NOT DONE (carry): QUARRELMASTER on the iPad (the manager's); stills of the page kinds not yet reached, the
+  lord's page among them (wait for the save wiring); rules 13-18 not rerun on grown pages; the room of a
+  left-out box not closed; Bestiary land filter; the name plate of the run strip's tiles (`resume_strip`).
+
 ## THE LORDS' PHASES NAME THEIR ATTACKS (Dec 3, 2026, 7:48 AM MT)
 
 Rev 360a8300, one commit on 5c12da87. First of the NOT DONE of the d8477104 mail, by the lead's word of 7:39 AM
