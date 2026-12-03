@@ -1,5 +1,29 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## PARTS 4: the register reads the data's own tables; holds d8ad8b5b (Dec 3, 2026, 3:05 AM MT)
+
+Ordered by the lead at 2:53 AM MT (BATCH 1 LANDED): merge main, never rebase; the readers' guesses give way to DV15's views. Branch `agent/parts`, over PARTS 3 `c243579` (on main since 2:49 AM MT). Files: `pipeline/parts.mjs`, `parts/PARTS.json`, this file. `src/data/MANIFEST.json` is not moved.
+
+### What it holds
+
+- `9a5c987`: the merge of main `d8ad8b5b`, no conflict. MEASURED before any edit: `npm run parts -- --check` PASS, the register byte for byte as on main.
+- `pipeline/parts.mjs`: the kinds `pickup`, `field_chest` and `status` read `src/data/tables.json` (the tables `pickups` and `statuses`, by the data's ids, in the plan's order) through one reader, `tableIds(d, name)`, which throws where the table is not there. They read the plan's table of `src/data/plan-tables/GAME-PLAN-systems.json` by the names' slugs before. The weapons' forms still read that file (the column "Starter or found"): the data has no view of it that I found.
+- `parts/PARTS.json`, made again: 2,310 parts in 25 kinds, every one `stand-in` (MEASURED by the command). Three ids are the data's now: `experience_gem_small_middle_large` to `experience_gem`, `gold_coin_gold_pouch` to `gold_coin`, `chill_then_freeze` to `chill`. The three old lines are kept as `gone` (27 kept lines, 24 before): the register drops no line.
+- PICK (the comment of `tableIds`; `kit/05-ARCHITECTURE.md`, the data is read by its own names): the data's id, not the slug of the plan's cell. Easy to undo: three lines of `KINDS`.
+
+### MEASURED (my sparse clone, on `9a5c987` with the two files changed, 2:54 to 3:04 AM MT)
+
+- `npm test` as its three steps (`plan-values --check`, `tsc --noEmit`, `vitest run`): exit 0; 223 files, 3,068 tests, 3,034 passed, 0 failed, 34 skipped, 0 todo. Two of the 34 are skipped by the clone alone (`references/kit/parts/`, `research/` not checked out); the lead's trial counts 33.
+- `tests/tools/parts.test.ts`: 17 passed (its l.34 counts the pickups and statuses from the plan's table, apart from the script, and still agrees). `tests/scenes/level/parts.test.ts`, "finds every key the wired scene carries in the register": passed.
+- `npm run build`: exit 0, 702 files. `npm run parts -- --check`: PASS.
+
+### NOT DONE
+
+- The `attack` kind is 87 lines read from the catalogue; DV15 holds 156 attack cards. Whether the kind follows the data's cards is open: my pick is to leave it until an owner of a painted attack names its part.
+- Main moved to `83c5599a` (PROGRESS update 14, addendum 009) after the run: MEASURED, it changes `kit/` and `work/PICKS.md` only. Not merged here.
+- A fault of mine that cannot be mended: the merge `c243579` of 2:11 AM MT carries no `Co-authored-by` trailer (`git merge --no-edit` leaves none), and it is on main. Every merge since has its message amended before the push.
+- The clock: three mails of 2:34 to 2:37 AM MT named times I had not read. I read `TZ=America/Boise date` before each time now.
+
 ## OWED rev 1 and ASKS rev 19 (Dec 3, 2026, 2:35 AM MT)
 
 Ordered by the lead at 2:08 AM MT: merge T21, one ON T21 line; then `work/OWED.md` on `agent/phase2-map`, kept as ASKS is.
