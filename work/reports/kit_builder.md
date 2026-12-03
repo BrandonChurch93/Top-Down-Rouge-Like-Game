@@ -2,6 +2,16 @@
 
 Q8, the interface kit (P13 of work/SAMPLE-MAP.md 3.2; its section 1.8). Branch `agent/world-kit`. Start: Dec 3, 2026, 2:32 AM MT.
 
+## PAUSE TAKES (three icons offered for KIT 6; no rev to merge)
+
+By the lead's order of Dec 3, 2026, 8:46 AM MT. Not KIT 6: Pause is not in the kit's screens yet (that waits for WORLD 7's cut), the pack is not moved (MEASURED: `node pipeline/art/ui_kit.mjs --check`, 68 parts, 65 files, 10,912,141 bytes, whole).
+
+- THE SEARCH (MEASURED on origin/main): `research/round7/compose/icons.json` names the three meanings in `aliases` (play, door, retry, reset) and holds no glyph of any; `references/kit/` holds no file of that meaning; KIT-PARTS.md l.284 lists the names as a PROPOSAL. So one take each.
+- THE TAKES: `icon.resume`, `icon.restart`, `icon.quit`, take 1 each, `gpt_image_2_6_flare`, transparent, square; UI17-1 and the kit's own icons passed in; the words written into RECIPE.md and pushed (b34e3117) before the calls. Takes: 8 made, 2 kept.
+- CORRECTION of my KIT 5 mail: Pause asks SIX parts the record holds, not three (`icon.gear`, `icon.hits_taken`, `key.wide`, `tab`, `tab.selected`, `tab.unselected`; on 5 files more), and three it lacks. MEASURED in a tree apart: 74 parts on 66 pictures, 3 lacking, 70 files, 11,446,250 bytes.
+- THE BINDER'S (MEASURED by reading, `src/ui/compose.ts` l.385 to 386): the composer draws no icon beside a word yet. With every piece cut, Pause's four buttons show no icon until that rule is built.
+- The sheet: `assets-src/ui-kit/proof/Dusk Knight - kit icons, Pause's three takes beside the kit's nearest icons at the game's size - 4267x1156.png` (`proof_pause.py`). Faults a fresh eye sees: RECIPE.md, Pause (KIT 6), at its end.
+
 ## KIT 5, after the mail (the off state reckoned; the lead's answers of 8:46 AM MT)
 
 The lead's answers (Dec 3, 2026, 8:46 AM MT; STATED): KIT 5 rides Q1's WORLD 7, where the ledger of picture memory is made anew. (a) YES: an off control asks the kit's state `disabled` (its plate and its label) in place of half alpha; the row for G in kit/REQUESTS.md is the lead's to write. NEXT LEVEL shown off on Victory is a fault of the binder's of its own (G's RESULTS 1). (b) Pause is ordered for KIT 6, after WORLD 7 is cut: the 3 parts the record holds; for `icon.quit`, `icon.restart`, `icon.resume` first a drawn icon of that meaning in `research/round7/compose/icons.json` and `references/kit/`; where there is none, one take each, named not approved, shown beside the kit's nearest icon at game size. The gradient's darkest stops go on Brandon's list as a measure, not a pass.
