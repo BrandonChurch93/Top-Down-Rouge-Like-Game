@@ -1,5 +1,39 @@
 # giants_painter (Q3B, the big bodies of LA1.1): report, newest on top
 
+## Dec 3, 2026, GIANT 2 (the Giant Boar Raider's keys, round 2; holds main 1f6cef35; branch agent/world-giants)
+
+Start: 2:32 AM MT. Written at 3:53 AM MT. MEASURED is what I ran or measured on the files; STATED is what a file or a mail says.
+
+### What the rev holds, over GIANT f8749277
+
+- The lead's order of 3:10 AM MT, items 2 to 4: EN3's cleaver (a long curved chopper with a bellied jagged edge and a notched blunt end) in the Hook's strike, `cry-tell-1` to `-3`, `rest-2` and `rest-3`; a walk whose second contact is not its first; two snapped stakes in `entry-1`.
+- Beyond the order: once the strike held EN3's cleaver, the Hook's tell, the opening with the flinch, and the death were taken again, so that the blade keeps one shape from clip to clip.
+- The same 33 key names and counts, so the painter's code and the pack's frames (99) do not change. `keys.json` names the sheets not in use; they stay in `original/`, bytes untouched.
+- `cut-keys.py`: a key whose blade or stakes stand lower on the sheet than its boots is set by the boots' own row (`ground`); a faint stray mark of the tool beside a figure is named by its box and goes into no key (`leaveOut`, one sheet).
+- `tests/world/bodies/big/keys.test.ts`: paint below the foot line is let through only for a key whose ground row `keys.json` names.
+- Merged: origin/main 1f6cef35 (no conflict). The level proof was made again on the merged tree.
+
+### MEASURED
+
+- Takes: 24 made in all, a piece: move 3 of 12, entry 2, rest 4, opening and flinch 2, Hook tell 2, Hook strike 2, Hook recovery 1, Warcry tell 2, Warcry strike and recovery 1, death 2, layers 3 pictures in 2 generated tries. Round 2: 9 made, 8 in use. 11 sheets in use.
+- Models, named in every call: `gpt_image_2_6_flare` on 8 of round 2 (each file's `caBX` says `gpt-image-2.6-flare`); `gpt_image_2_6_sunburst` on `t3_move.png` (STATED by the call; its `caBX` says version `gpt-image`, OpenAI).
+- The level, again on this tree: a ride of this tree (rider none, seed 0), the same moment as GIANT (step 19080, tick 18819, the second Giant Hook's tell); the giant drawn 126, 179, 298 and 168 px tall (wide, iPad, upright phone, sideways phone). The ground under him is still the scene's stand-in: my dev page enters the packs of the bodies only.
+- Tests, tsc, build: in the mail of this rev.
+
+### What a fresh eye would fault (kinds of `kit/FAULTS.md`; no number)
+
+- muddy or soft: the walk keys and the opening and flinch keys are enlarged 1.36 times from their sheets, the others 0.85 to 1.22 times; softer than their neighbours at 400 percent.
+- motion that stutters: the walk's second contact is a narrower stride than its first; a heavy step and a short step.
+- one key against the next: the cleaver lying on the ground in `death-2` and `death-3` shows less curve than in his hand.
+- a thing that moves with the wrong thing: the snapped stakes of `entry-1` travel with the body for that key's time.
+- From GIANT, still standing and not mine to cure: the health bar and the damage number across his head (R12), the item without the fight's state (R19), the death cut short (R20).
+
+### NOT DONE
+
+- The Siege-Breaker Ogre and the Ironclad Captain. A proof from a committed replay (waits on RIDE T24).
+
+Whether generated pictures may ship in the game that is sold is open until Brandon names the account's plan.
+
 ## Dec 3, 2026, GIANT (the Giant Boar Raider painted and moving in LA1.1; holds main fa0ae7a1; branch agent/world-giants)
 
 Start: 2:32 AM MT. Written at 3:30 AM MT. Labels: MEASURED is what I ran or measured on the files; STATED is what a file or a mail says; UNKNOWN is said so.
