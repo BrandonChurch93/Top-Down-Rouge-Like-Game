@@ -7,6 +7,8 @@
 // data. Another module is reached only through ctx.modules.
 import { enemyById, stepSeconds, takeId } from '../contract/index';
 import type { Coin, Ctx, EndRoute, Enemy, FieldModule, Gem, GroundThing, JsonObject, RunPhase, State, Vec } from '../contract/index';
+import { cos, hypot, sin } from '../../core/math';
+import { proseNumber, tacticalCarrierShares, tacticalItemChances } from '../../data/index';
 import type { SettingName } from '../../data/index';
 
 // ---------------------------------------------------------------------------------------------------
@@ -69,6 +71,10 @@ export interface Receipt {
  *  - foodMarkUntil: the wave tick at which a pending mark of a regular falls back to a food prop; -1 when none waits.
  *  - foodCarrier: the id of the regular marked to carry food; -1 when none.
  *  - propLoot: the gold rolled for a standard prop at its spawn, by the prop's id ('pouch' or 'coin').
+ *  - propItem: the tactical item rolled and reserved for a standard prop at its spawn, by the prop's id.
+ *  - carriers: the tactical item reserved on a marked regular at its spawn, by the body's id.
+ *  - seenEnemy: the next id of a body the tactical mark has not yet looked at.
+ *  - flyGemAge, flyCoinAge: the ticks each pulled gem and coin has flown, in the order of flyGems and flyCoins.
  *  - receipt: the results receipt; null until the run ends.
  */
 interface FieldOwn {
@@ -79,6 +85,11 @@ interface FieldOwn {
   foodMarkUntil: number;
   foodCarrier: number;
   propLoot: Record<string, string>;
+  propItem: Record<string, string>;
+  carriers: Record<string, string>;
+  seenEnemy: number;
+  flyGemAge: number[];
+  flyCoinAge: number[];
   receipt: Receipt | null;
 }
 
@@ -200,16 +211,112 @@ function foodCount(state: State): number {
   return n;
 }
 
-/** Put a pickup on the ground. A drop at its kind's cap is not made (BALANCE-build.md l.132). */
-function placePickup(state: State, ctx: Ctx, pos: Vec, kind: string, amount: number): boolean {
+/**
+ * The tactical items of a kind on the field, reserved and loose (BALANCE-build.md l.123 to l.125, "reserved+loose"):
+ * the loose pickups, the props that hold one and the marked carriers.
+ */
+export function tacticalCount(state: State, kind: string): number {
+  const own = ownOf(state);
+  let n = 0;
+  for (const p of state.field.pickups) if (p.kind === kind) n++;
+  for (const id in own.propItem) if (own.propItem[id] === kind) n++;
+  for (const id in own.carriers) if (own.carriers[id] === kind) n++;
+  return n;
+}
+
+/**
+ * Put a pickup on the ground. A drop at its kind's cap is not made (BALANCE-build.md l.132). `reserved` is
+ * the pickup of a reservation made at a spawn: its place under the cap was taken then and it always falls
+ * ("transfer the same reservation to the loose pickup", l.132).
+ */
+function placePickup(state: State, ctx: Ctx, pos: Vec, kind: string, amount: number, reserved = false): boolean {
   const cap = pickupCap(ctx, kind);
-  if (cap !== null) {
-    let n = 0;
-    for (const p of state.field.pickups) if (p.kind === kind) n++;
-    if (n >= cap) return false;
-  }
+  if (cap !== null && !reserved && (kind === PICKUP.food ? loosePickups(state, kind) : tacticalCount(state, kind)) >= cap) return false;
   state.field.pickups.push({ id: takeId(state, 'pickup'), pos: { x: pos.x, y: pos.y }, kind, amount });
   return true;
+}
+
+function loosePickups(state: State, kind: string): number {
+  let n = 0;
+  for (const p of state.field.pickups) if (p.kind === kind) n++;
+  return n;
+}
+
+// ---------------------------------------------------------------------------------------------------
+// The tactical items: the Rallying Horn, the Powder Keg, the Stillwater Phial
+
+/** The kind word of a tactical item of the plan's drop_chances: its short word ("Horn", "Keg", "Phial"). */
+function tacticalKind(word: string): string {
+  const kind = word.toLowerCase();
+  if (kind !== PICKUP.horn && kind !== PICKUP.keg && kind !== PICKUP.phial) throw new Error(`The plan's drop_chances name "${word}", which is no tactical item of the field`);
+  return kind;
+}
+
+/**
+ * Reserve a tactical item of a kind at a spawn. A roll that lands on a kind at its field limit loses only
+ * the new reservation: nothing loose is removed and nothing is rolled again (BALANCE-build.md l.132).
+ */
+function reserveTactical(state: State, ctx: Ctx, kind: string, into: Record<string, string>, id: number): void {
+  const cap = pickupCap(ctx, kind);
+  if (cap !== null && tacticalCount(state, kind) >= cap) return;
+  into[String(id)] = kind;
+}
+
+/**
+ * The one tactical roll of a standard prop at its spawn (BALANCE-build.md l.130: "one categorical tactical
+ * roll: Horn 8%, Keg 6%, Phial 4%, no tactical 82%"), by the plan's drop_chances in the plan's order.
+ * PICK (src/sim/contract/streams.ts names no stream of the tactical rolls, and the contract is frozen): the
+ * roll is drawn on prop.drop, the field's own stream, after the prop's place and its gold.
+ */
+function rollPropItem(state: State, ctx: Ctx, propId: number): void {
+  const u = ctx.stream('prop.drop').next();
+  let upTo = 0;
+  for (const item of tacticalItemChances()) {
+    upTo += item.share;
+    if (u >= upTo) continue;
+    if (item.pickup !== null) reserveTactical(state, ctx, tacticalKind(item.word), ownOf(state).propItem, propId);
+    return;
+  }
+}
+
+/** Eligible to carry: a natural, payout-eligible ordinary regular; no helper, elite, boss or Plunderer (BALANCE-build.md l.130). */
+function mayCarry(e: Enemy): boolean {
+  return !e.gone && e.owner === 'enemies' && e.form === 'regular' && e.role !== PLUNDERER;
+}
+
+/**
+ * The tactical mark of the carriers (BALANCE-build.md l.130): tactical_carrier_share of the eligible
+ * non-food carriers is marked at spawn, the item drawn among the tactics by the plan's carrier shares (one
+ * third each); the body's coin flag stands apart. Every body is looked at once, in id order, on the tick it
+ * came (step 15, after the spawns of the tick).
+ * PICK (the contract tells the field of no spawn and names no stream for this): the field reads the new ids
+ * of state.enemies itself, and draws on prop.drop: one draw for the mark of each eligible body, and one
+ * more for the kind of a marked one.
+ * PICK (BALANCE-build.md l.132, "No tactical or food source is created by time spent in a fight with the
+ * wave clock stopped"): a body that comes while the wave clock is held is not rolled, then or later.
+ */
+function markCarriers(state: State, ctx: Ctx): void {
+  const own = ownOf(state);
+  const next = state.nextId.enemy;
+  if (own.seenEnemy >= next) return;
+  const from = own.seenEnemy;
+  own.seenEnemy = next;
+  if (state.clock.held !== 'none') return;
+  const share = ctx.data.number('tactical_carrier_share');
+  const stream = ctx.stream('prop.drop');
+  for (const e of state.enemies) {
+    if (e.id < from || !mayCarry(e) || e.id === own.foodCarrier) continue;
+    if (stream.next() >= share) continue;
+    const u = stream.next();
+    const kinds = tacticalCarrierShares();
+    let upTo = 0;
+    let kind = kinds[kinds.length - 1]!;
+    for (const k of kinds) {
+      upTo += k.share;
+      if (u < upTo) { kind = k; break; }
+    }
+    reserveTactical(state, ctx, tacticalKind(kind.word), own.carriers, e.id);
+  }
 }
 
 /** True when a point lies in the logical camera rectangle. */
@@ -226,9 +333,8 @@ function inView(state: State, p: Vec, radius = 0): boolean {
  * PICK (BALANCE-build.md l.132: "placements and fallback use the feel sheet"; BALANCE-feel.md names no place
  * for a breakable): prop_start_clear_L from the rider, in a direction drawn on the stream prop.drop, with
  * the radius of the small class (prop_small_radius_L). A standard prop's gold is rolled at its spawn
- * (BALANCE-build.md l.130: a pouch by breakable_gold_pouch_chance, else a single coin).
- * NOT BUILT: the tactical roll of a standard prop (Horn, Keg, Phial). Its shares stand only in prose
- * (BALANCE-build.md l.123 to l.125, l.130); the data holds no setting `drop_chances`.
+ * (BALANCE-build.md l.130: a pouch by breakable_gold_pouch_chance, else a single coin), and with it the
+ * prop's one tactical roll (rollPropItem). A food prop gives food only and has no roll (l.130).
  */
 function placeProp(state: State, ctx: Ctx, kind: string): void {
   const stream = ctx.stream('prop.drop');
@@ -237,14 +343,18 @@ function placeProp(state: State, ctx: Ctx, kind: string): void {
   const r = state.rider.pos;
   const id = takeId(state, 'prop');
   // PICK (the plan names no health of a breakable): hp is not used; a prop breaks at the rider's touch.
-  state.field.props.push({ id, pos: { x: r.x + Math.cos(angle) * far, y: r.y + Math.sin(angle) * far }, kind, hp: 0, radius: ctx.data.number('prop_small_radius_L') });
-  if (kind === PROP.standard) ownOf(state).propLoot[String(id)] = stream.next() < ctx.data.number('breakable_gold_pouch_chance') ? LINE.pouch : LINE.coin;
+  state.field.props.push({ id, pos: { x: r.x + cos(angle) * far, y: r.y + sin(angle) * far }, kind, hp: 0, radius: ctx.data.number('prop_small_radius_L') });
+  if (kind === PROP.standard) {
+    ownOf(state).propLoot[String(id)] = stream.next() < ctx.data.number('breakable_gold_pouch_chance') ? LINE.pouch : LINE.coin;
+    rollPropItem(state, ctx, id);
+  }
 }
 
 /** The schedules of the wave clock: one food opportunity every food_every_s, one standard prop every breakable_every_s. */
 function schedule(state: State, ctx: Ctx): void {
   const own = ownOf(state);
   const wave = state.clock.wave;
+  markCarriers(state, ctx);
   // No food or prop source is made by time spent in a fight with the wave clock stopped (BALANCE-build.md l.132).
   if (state.clock.held !== 'none') return;
   while (wave >= own.propNext * ctx.ticks(ctx.data.number('breakable_every_s'))) {
@@ -264,7 +374,9 @@ function schedule(state: State, ctx: Ctx): void {
     // Eligible: a natural, payout-eligible ordinary regular, no helper, elite, boss or Plunderer
     // (BALANCE-build.md l.130). PICK (l.122, "mark the next eligible regular in stable order"): the first
     // live one in id order, at once if one is on the field, else the first that comes inside the fallback.
-    const mark = state.enemies.find((e) => !e.gone && e.owner === 'enemies' && e.form === 'regular' && e.role !== PLUNDERER);
+    // PICK (l.130 marks the "non-food carriers" for a tactic and says no more): a body holds one reservation,
+    // so the food mark passes over a regular that carries a tactic.
+    const mark = state.enemies.find((e) => mayCarry(e) && own.carriers[String(e.id)] === undefined);
     if (mark) {
       own.foodCarrier = mark.id;
       own.foodMarkUntil = -1;
@@ -277,6 +389,10 @@ function schedule(state: State, ctx: Ctx): void {
   if (own.foodCarrier >= 0) {
     const e = enemyById(state, own.foodCarrier);
     if (!e || e.gone) own.foodCarrier = -1;
+  }
+  for (const id in own.carriers) {
+    const e = enemyById(state, Number(id));
+    if (!e || e.gone) delete own.carriers[id];
   }
 }
 
@@ -291,6 +407,10 @@ function breakProp(state: State, ctx: Ctx, index: number): void {
     const loot = own.propLoot[String(prop.id)];
     delete own.propLoot[String(prop.id)];
     placeCoin(state, ctx, prop.pos, ctx.data.number(loot === LINE.pouch ? 'pouch' : 'coin'), LINE.breakable);
+    // Its reserved tactical item, as rolled at its spawn, falls with the gold (BALANCE-build.md l.130, l.132).
+    const item = own.propItem[String(prop.id)];
+    delete own.propItem[String(prop.id)];
+    if (item !== undefined) placePickup(state, ctx, prop.pos, item, 0, true);
   }
 }
 
@@ -305,9 +425,10 @@ function usePickup(state: State, ctx: Ctx, kind: string, amount: number): void {
     // Every visible floor XP gem, merged ones too, is pulled to the rider and picked up as ordinary XP on
     // arrival. No gold, chest, food or gem outside the screen (BALANCE-build.md l.123).
     const own = ownOf(state);
-    const fly = new Set(own.flyGems);
-    for (const g of state.field.gems) if (inView(state, g.pos)) fly.add(g.id);
-    own.flyGems = [...fly].sort((a, b) => a - b);
+    const fly = agesOf(own.flyGems, own.flyGemAge);
+    for (const g of state.field.gems) if (inView(state, g.pos) && !fly.has(g.id)) fly.set(g.id, 0);
+    own.flyGems = [...fly.keys()].sort((a, b) => a - b);
+    own.flyGemAge = own.flyGems.map((id) => fly.get(id)!);
   } else if (kind === PICKUP.keg) {
     // Kills the visible ordinary enemies, helpers too; an elite, a giant, a boss and a lord take one hit of
     // min(max health x share, cap) by the pairs of keg_large_hit_by_class (BALANCE-build.md l.124).
@@ -406,11 +527,34 @@ function settleRun(state: State, ctx: Ctx, route: EndRoute, phase: RunPhase): vo
   ctx.checkpoint('end');
 }
 
+/** The ticks each pulled thing has flown, by its id: the two lists of the field's own part, side by side. */
+function agesOf(ids: readonly number[], ages: readonly number[] | undefined): Map<number, number> {
+  const out = new Map<number, number>();
+  ids.forEach((id, i) => out.set(id, ages?.[i] ?? 0));
+  return out;
+}
+
+/**
+ * The speed of a pulled thing that has flown `age` ticks (BALANCE-feel.md l.194: "pickup_pull_speed_L_s =
+ * 10.0 L/s (... accelerating to 16.0 L/s after 0.25 s of flight)"; l.486: "Initial fly-in speed of
+ * magnetized pickups (ramps to 16.0 L/s)"). The two numbers of the prose are the data's
+ * pickup_pull_ramp_speed_L_s and pickup_pull_ramp_after_s.
+ * PICK (BALANCE-feel.md l.194 does not say how the speed rises): an even rise from the first speed on the
+ * first tick of the flight to the ramp's speed at pickup_pull_ramp_after_s, held from there on.
+ */
+export function pullSpeed(ctx: Ctx, age: number): number {
+  const first = ctx.data.number('pickup_pull_speed_L_s');
+  const top = proseNumber('pickup_pull_ramp_speed_L_s');
+  const over = ctx.ticks(proseNumber('pickup_pull_ramp_after_s'));
+  const share = over > 0 ? Math.min(1, age / over) : 1;
+  return first + (top - first) * share;
+}
+
 /** Move a thing toward the rider by a step; true when it arrives inside the touch radius. */
 function flyToward(pos: Vec, to: Vec, step: number, touch: number): boolean {
   const dx = to.x - pos.x;
   const dy = to.y - pos.y;
-  const d = Math.hypot(dx, dy);
+  const d = hypot(dx, dy);
   if (d <= touch + step) return true;
   pos.x += (dx / d) * step;
   pos.y += (dy / d) * step;
@@ -419,7 +563,10 @@ function flyToward(pos: Vec, to: Vec, step: number, touch: number): boolean {
 
 export const field: FieldModule = {
   init(state, _ctx) {
-    const own: FieldOwn = { flyGems: [], flyCoins: [], foodNext: 1, propNext: 1, foodMarkUntil: -1, foodCarrier: -1, propLoot: {}, receipt: null };
+    const own: FieldOwn = {
+      flyGems: [], flyCoins: [], foodNext: 1, propNext: 1, foodMarkUntil: -1, foodCarrier: -1, propLoot: {},
+      propItem: {}, carriers: {}, seenEnemy: state.nextId.enemy, flyGemAge: [], flyCoinAge: [], receipt: null,
+    };
     state.field.own = own as unknown as JsonObject;
   },
 
@@ -493,51 +640,59 @@ export const field: FieldModule = {
     const reach = state.build.derived.pickupRadius;
     const reachSq = reach * reach;
     const touch = ctx.data.number('pickup_collect_radius_L');
-    // NOT BUILT: the pull's rise to a faster speed after a part of its flight stands only in prose
-    // (BALANCE-feel.md l.194, l.486) and is no setting; the pull keeps pickup_pull_speed_L_s.
-    const step = ctx.data.number('pickup_pull_speed_L_s') * stepSeconds();
+    const step = (age: number): number => pullSpeed(ctx, age) * stepSeconds();
 
     if (f.gems.length > 0) {
-      const flying = new Set(own.flyGems);
+      const flying = agesOf(own.flyGems, own.flyGemAge);
       const stay: Gem[] = [];
       const fly: number[] = [];
+      const ages: number[] = [];
       for (const g of f.gems) {
-        if (!flying.has(g.id) && distSq(g.pos, at) > reachSq) {
+        const age = flying.get(g.id);
+        if (age === undefined && distSq(g.pos, at) > reachSq) {
           stay.push(g);
           continue;
         }
-        if (flyToward(g.pos, at, step, touch)) {
+        const flown = age ?? 0;
+        if (flyToward(g.pos, at, step(flown), touch)) {
           // XP is applied when collected; the cards multiply it (BALANCE-build.md l.43; exact-rules B1).
           ctx.modules.cards.gainXp(state, ctx, g.xp, 'gem');
           ctx.emit({ type: 'pickupCollected', kind: 'gem', amount: g.xp, pos: { x: at.x, y: at.y } });
         } else {
           stay.push(g);
           fly.push(g.id);
+          ages.push(flown + 1);
         }
       }
       f.gems = stay;
       own.flyGems = fly;
+      own.flyGemAge = ages;
     }
 
     if (f.coins.length > 0) {
-      const flying = new Set(own.flyCoins);
+      const flying = agesOf(own.flyCoins, own.flyCoinAge);
       const stay: Coin[] = [];
       const fly: number[] = [];
+      const ages: number[] = [];
       for (const c of f.coins) {
-        if (!flying.has(c.id) && distSq(c.pos, at) > reachSq) {
+        const age = flying.get(c.id);
+        if (age === undefined && distSq(c.pos, at) > reachSq) {
           stay.push(c);
           continue;
         }
-        if (flyToward(c.pos, at, step, touch)) {
+        const flown = age ?? 0;
+        if (flyToward(c.pos, at, step(flown), touch)) {
           const amount = credit(state, ctx, c.gold, c.line);
           ctx.emit({ type: 'pickupCollected', kind: c.line, amount, pos: { x: at.x, y: at.y } });
         } else {
           stay.push(c);
           fly.push(c.id);
+          ages.push(flown + 1);
         }
       }
       f.coins = stay;
       own.flyCoins = fly;
+      own.flyCoinAge = ages;
     }
 
     const touchSq = touch * touch;
@@ -600,6 +755,13 @@ export const field: FieldModule = {
     if (own.foodCarrier === from.id) {
       own.foodCarrier = -1;
       if (credit) placePickup(state, ctx, from.pos, PICKUP.food, ctx.data.number('food_heal'));
+    }
+    // A marked carrier's reservation goes to the loose pickup at its death; a body removed by the warning
+    // leaves no reserved tactic and its reservation is lifted (BALANCE-build.md l.132).
+    const tactic = own.carriers[String(from.id)];
+    if (tactic !== undefined) {
+      delete own.carriers[String(from.id)];
+      if (credit) placePickup(state, ctx, from.pos, tactic, 0, true);
     }
     if (from.form === 'helper' || from.form === 'giant' || from.form === 'boss') return;
     // Exact-rules F2, ruling O14: at a field clearing only a body on screen leaves its gem and its carried
