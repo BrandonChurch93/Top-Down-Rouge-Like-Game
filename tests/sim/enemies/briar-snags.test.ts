@@ -173,9 +173,9 @@ describe('Briar Snags: the patch a Briar Thrall\'s Hook leaves', () => {
     expect(bed.state.clock.tick).toBe(snag.liveAt);
     // Its site rests after it as any other's: the body's leaving takes neither.
     until(bed, () => snagsOf(bed).length === 0);
-    expect(siteFree(bed.state, centre(snag), snagRadius())).toBe(false);
+    expect(siteFree(bed.state, { kind: 'circle', ...centre(snag), r: snagRadius() })).toBe(false);
     bed.step(bed.ctx.ticks(snagTimes().rest));
-    expect(siteFree(bed.state, centre(snag), snagRadius())).toBe(true);
+    expect(siteFree(bed.state, { kind: 'circle', ...centre(snag), r: snagRadius() })).toBe(true);
   });
 
   it('a Hook that does not complete leaves none: the body gone in its strike', () => {
@@ -373,6 +373,20 @@ describe('Briar Snags: the cap, the site and the land\'s place (the shared place
     expect(lay(bed, e, apart(later + 1))).not.toBeNull();
   });
 
+  it('the cap asked of the data is the rule\'s own setting', () => {
+    const bed = makeBed();
+    atLevel(bed, laterLevel());
+    const e = idle(bed);
+    const asked: string[] = [];
+    const number = bed.ctx.data.number.bind(bed.ctx.data);
+    bed.ctx.data.number = ((name: Parameters<typeof number>[0]) => {
+      asked.push(name);
+      return number(name);
+    }) as typeof number;
+    expect(lay(bed, e)).not.toBeNull();
+    expect(asked.filter((n) => n.startsWith('LandRule.'))).toEqual(['LandRule.BriarSnagsCap']);
+  });
+
   it('no snag on a site that holds one, pending or live, nor for the site\'s rest after its live phase; then again', () => {
     const bed = makeBed();
     const e = idle(bed);
@@ -380,16 +394,16 @@ describe('Briar Snags: the cap, the site and the land\'s place (the shared place
     const first = lay(bed, e)!;
     const touching = { x: FAR.x + snagRadius() * 2, y: FAR.y };
     const clear = { x: FAR.x + snagRadius() * 2 + snagRadius() / 2, y: FAR.y };
-    expect(siteFree(bed.state, touching, snagRadius())).toBe(false);
-    expect(siteFree(bed.state, clear, snagRadius())).toBe(true);
+    expect(siteFree(bed.state, { kind: 'circle', ...touching, r: snagRadius() })).toBe(false);
+    expect(siteFree(bed.state, { kind: 'circle', ...clear, r: snagRadius() })).toBe(true);
     expect(lay(bed, e, touching)).toBeNull();
     // "Another pending or live rule footprint": of any rule, with or without a site of its own at rest.
     const other = { x: FAR.x, y: 0 - FAR.y };
-    expect(siteFree(bed.state, other, snagRadius())).toBe(true);
+    expect(siteFree(bed.state, { kind: 'circle', ...other, r: snagRadius() })).toBe(true);
     const foot = addHazard(bed.state, { ...first, shape: { kind: 'circle', x: other.x, y: other.y, r: snagRadius() }, own: { rule: `not ${SNAG_RULE}` } });
-    expect(siteFree(bed.state, other, snagRadius())).toBe(false);
+    expect(siteFree(bed.state, { kind: 'circle', ...other, r: snagRadius() })).toBe(false);
     foot.phase = 'spent';
-    expect(siteFree(bed.state, other, snagRadius())).toBe(true);
+    expect(siteFree(bed.state, { kind: 'circle', ...other, r: snagRadius() })).toBe(true);
     until(bed, () => first.phase === 'live');
     expect(lay(bed, e, touching)).toBeNull();
     until(bed, () => snagsOf(bed).length === 0);
