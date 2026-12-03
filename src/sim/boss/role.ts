@@ -96,6 +96,18 @@ export interface Signature<Seams> {
   seams: Seams;
 }
 
+/** A signature's own state under its key of fight.own: laid at the fight's start, read after. */
+export function laySignOwn<T extends Record<string, Json>>(fight: BossFight, key: string, own: T): T {
+  fight.own[key] = own;
+  return fight.own[key] as unknown as T;
+}
+
+export function signOwn<T>(fight: BossFight, key: string): T {
+  const own = fight.own[key];
+  if (own === undefined) throw new Error(`the fight holds no state of a signature under ${key}`);
+  return own as unknown as T;
+}
+
 /** The seams of a role's signature in a land; null where the land has none among those handed in. */
 export function seamsOf<Seams>(signs: readonly Signature<Seams>[], role: RoleName, land: number): Seams | null {
   for (const sign of signs) if (sign.role === role && sign.land === land) return sign.seams;

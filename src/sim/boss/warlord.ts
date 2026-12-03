@@ -34,7 +34,8 @@ import { addHazard } from '../contract/index';
 import type { BossFight, Ctx, DamageClass, Enemy, Shape, SimData, State, Tick, Vec } from '../contract/index';
 import { rad } from './kit';
 import { angleTo, cardCount, cardMeasure, cardWords, dist, held, holdInRing, layOwn, namedOrNull, ownOf, setOpen, stepBody, stepToward, strongerForm, tellSeconds, unitOf } from './role';
-import type { Frame, LoopOwn, Role, RoleKit } from './role';
+import { seamsOf } from './role';
+import type { Frame, LoopOwn, Role, RoleKit, Signature } from './role';
 
 /** The key of fight.own this role keeps its state under. */
 export const WARLORD_KEY = 'warlord';
@@ -64,7 +65,28 @@ export type WarlordPhase =
   /** After the Reave's recovery: the step back toward the banner (l.513). */
   | 'back'
   | 'rest'
-  | 'opening';
+  | 'opening'
+  /** The standard has toppled (a land's signature): it runs to the standard. */
+  | 'toBanner'
+  /** It heaves the standard upright, its back to the rider, open. */
+  | 'raise';
+
+/**
+ * The moments of the Warlord a land's signature may take (role.ts, Signature). Each is optional; without it
+ * the kit is played plain.
+ */
+export interface WarlordSeams {
+  /** The fight begins: the role has laid its own bag. `body` is the Warlord's. */
+  begin?(state: State, ctx: Ctx, fight: BossFight, body: Enemy): void;
+  /**
+   * A hit landed on the planted, standing standard: the damage it dealt. The answer, when this hit topples
+   * the standard, is how long the Warlord stands open while it raises it; null when the standard stands.
+   * The role breaks off what it was doing, runs to the standard and raises it (the phases `toBanner`, `raise`).
+   */
+  struck?(state: State, ctx: Ctx, fight: BossFight, body: Enemy, dealt: number): { openS: number } | null;
+  /** The standard stands again: raised by the Warlord, or stood up by a Rise again. */
+  raised?(state: State, ctx: Ctx, fight: BossFight): void;
+}
 
 interface Card {
   /** The attack's name on its card. */
@@ -78,8 +100,9 @@ export interface WarlordKit extends RoleKit {
   /** The land's rest between two attacks and the opening at the loop's end. */
   restS: number;
   openingS: number;
-  /** Its walk, in L a second (Slow, l.477). */
+  /** Its walk, in L a second (Slow, l.477), and its run (Run), for a land's signature that makes it run. */
   walkLs: number;
+  runLs: number;
   /** How far it keeps from the rider; null while the data does not name it. */
   keepL: number | null;
   /** How near the banner a guard takes less damage, and that share; the radius null while unnamed. */
@@ -121,6 +144,7 @@ export function warlordKit(data: SimData, land: number): WarlordKit {
     restS: rest,
     openingS: data.number('boss_opening_s'),
     walkLs: data.number('speed_slow') * ride,
+    runLs: data.number('speed_run') * ride,
     keepL: namedOrNull(data, 'warlord.keep_L'),
     bannerL: namedOrNull(data, 'warlord.banner_radius_L'),
     bannerGuardShare: data.number('warlord.banner_guard_share'),
@@ -190,6 +214,20 @@ export type WarlordOwn = LoopOwn & {
   hazards: number[];
   /** Where the banner stands: where the Warlord last planted it. */
   banner: { x: number; y: number };
+  /**
+   * True while the banner is planted in the ground: from the first Call to Arms, but for the Roar and the
+   * Muster Line, in whose wind-up and strike the Warlord holds it up (l.501, l.523).
+   */
+  planted: boolean;
+  /**
+   * True from the tick the standard topples (a land's signature) to the tick it stands again: no guard
+   * glows by it (the smaller damage of l.477 does not hold), and no hit on it counts.
+   */
+  toppled: boolean;
+  /** How long it stands open raising the standard, in seconds; nothing while the standard stands. */
+  raiseS: number;
+  /** True when what the topple broke off was the loop's opening: the next loop follows the raising. */
+  brokeOpening: boolean;
   /** Call to Arms: the entry marks on the ring wall, locked with the tell. */
   marks: { x: number; y: number }[];
   /** The guards this Warlord called that still live: the id of each and its behaviour. */
@@ -228,9 +266,14 @@ function leftOf(aim: number): Vec {
 }
 
 /** The Warlord, on the frame's hand. */
-export function warlord(frame: Frame): Role<WarlordKit> {
+export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] = []): Role<WarlordKit> {
   function kitFor(state: State, ctx: Ctx): WarlordKit {
     return warlordKit(ctx.data, state.meta.level.land);
+  }
+
+  /** The seams of the land's signature; null in a land whose signature was not handed in. */
+  function seamsFor(state: State): WarlordSeams | null {
+    return seamsOf(signs, 'Warlord', state.meta.level.land);
   }
 
   /** The helpers alive in the ring: the cap counts them all (l.107). */
@@ -262,6 +305,10 @@ export function warlord(frame: Frame): Role<WarlordKit> {
   /** A tell begins: its clock, and the guards' hold for as long as it lasts (l.485). */
   function tell(state: State, ctx: Ctx, own: WarlordOwn, attack: WarlordAttack, tellS: number): Tick {
     own.attack = attack;
+    // The banner is planted in the Call to Arms (l.491) and held up through the Roar and the Muster Line,
+    // until each plants it again (l.503, l.525).
+    if (attack === 'call') own.planted = true;
+    else if (attack === 'roar' || attack === 'muster') own.planted = false;
     phase(state, ctx, own, 'tell', tellS);
     own.guardsHeldUntil = own.until;
     return own.until;
@@ -546,11 +593,13 @@ export function warlord(frame: Frame): Role<WarlordKit> {
           own.passed = [];
           // "it slams the banner down again" (l.503): the banner stands where the Warlord stands now.
           own.banner = { x: body.pos.x, y: body.pos.y };
+          own.planted = true;
           return phase(state, ctx, own, 'recovery', kit.roar.recoveryS);
         }
         if (own.attack === 'reave') return phase(state, ctx, own, 'recovery', kit.reave.recoveryS);
         // "the standard is lowered and planted" (l.525).
         own.banner = { x: body.pos.x, y: body.pos.y };
+        own.planted = true;
         return phase(state, ctx, own, 'recovery', kit.muster.recoveryS);
       case 'recovery':
         if (own.attack === 'reave') {
@@ -575,7 +624,51 @@ export function warlord(frame: Frame): Role<WarlordKit> {
         setOpen(state, ctx, fight, false, tick);
         own.loop += 1;
         return beginStep(state, ctx, fight, body, 0);
+      case 'toBanner':
+        return;
+      case 'raise':
+        // The standard stands again; the guards may glow by it again.
+        setOpen(state, ctx, fight, false, tick);
+        own.toppled = false;
+        own.raiseS = 0;
+        seamsFor(state)?.raised?.(state, ctx, fight);
+        // PICK (the land cards' "breaks off what it was doing to run and raise it", LA1 l.149, name no place
+        // the loop is taken up at): what was broken off is over. What follows an attack follows the raising:
+        // the land's rest and the loop's next place, or the opening after the loop's last attack; where the
+        // opening itself was broken off, the land's rest and the next loop.
+        if (own.brokeOpening) {
+          own.brokeOpening = false;
+          own.loop += 1;
+          own.step = -1;
+          own.attack = '';
+          return phase(state, ctx, own, 'rest', kit.restS);
+        }
+        return after(state, ctx, fight, body);
     }
+  }
+
+  /**
+   * The standard topples (a land's signature): the Warlord breaks off what it was doing, its marks are
+   * spent, an opening closes, and it runs for the standard.
+   * PICK (LA1 l.149 "to run and raise it" names no pace): at Run, the plan's word for that pace.
+   */
+  function topple(state: State, ctx: Ctx, fight: BossFight, openS: number): void {
+    const own = warlordOwn(fight);
+    const tick = state.clock.tick;
+    spendAll(state, own);
+    own.marks = [];
+    own.gust = 0;
+    own.passed = [];
+    own.guardsHeldUntil = tick;
+    own.brokeOpening = own.phase === 'opening';
+    if (fight.open) setOpen(state, ctx, fight, false, tick);
+    own.toppled = true;
+    own.raiseS = openS;
+    own.attack = '';
+    own.phase = 'toBanner';
+    own.from = tick;
+    own.until = tick;
+    own.goal = { x: own.banner.x, y: own.banner.y };
   }
 
   /** What the body does in its phase on this tick. */
@@ -613,6 +706,14 @@ export function warlord(frame: Frame): Role<WarlordKit> {
       }
       case 'back':
         if (stepToward(body, own.goal, stride)) after(state, ctx, fight, body);
+        break;
+      case 'toBanner':
+        if (stepToward(body, own.goal, (kit.runLs * body.slowMult) / ctx.data.stepHz)) {
+          // At the standard: it heaves the pole upright with its back to the rider, open.
+          own.aim = angleTo(state.rider.pos, body.pos, own.aim);
+          phase(state, ctx, own, 'raise', own.raiseS);
+          setOpen(state, ctx, fight, true, own.until);
+        }
         break;
       case 'rest':
         // "hangs back at Slow, keeping 5 L away" (l.477). WAITS for the data's name of that length: while it
@@ -657,6 +758,10 @@ export function warlord(frame: Frame): Role<WarlordKit> {
         strong: strongerForm(state, ctx, fight),
         hazards: [],
         banner: { x: body.pos.x, y: body.pos.y },
+        planted: false,
+        toppled: false,
+        raiseS: 0,
+        brokeOpening: false,
         marks: [],
         guards: [],
         gust: 0,
@@ -666,6 +771,7 @@ export function warlord(frame: Frame): Role<WarlordKit> {
         gap: 0,
         goal: { x: body.pos.x, y: body.pos.y },
       });
+      seamsFor(state)?.begin?.(state, ctx, fight, body);
     },
 
     move(state, ctx, fight, body) {
@@ -675,7 +781,7 @@ export function warlord(frame: Frame): Role<WarlordKit> {
         tidy(state, own);
         // A Freeze holds its walk, its rest, its recovery and its opening, and no tell and no strike (LR67).
         if (own.phase !== 'start' && held(state, fight, body, own, own.phase === 'tell' || own.phase === 'strike')) return;
-        if (own.phase !== 'back' && tick >= own.until) next(state, ctx, fight, body);
+        if (own.phase !== 'back' && own.phase !== 'toBanner' && tick >= own.until) next(state, ctx, fight, body);
         act(state, ctx, fight, body);
       });
     },
@@ -694,6 +800,18 @@ export function warlord(frame: Frame): Role<WarlordKit> {
       own.passed = [];
       own.guardsHeldUntil = tick;
       if (fight.open) setOpen(state, ctx, fight, false, tick);
+      // A banner held up, or toppled, when the knight rose stands planted again: held up, where the Warlord
+      // stands; toppled, where it stood.
+      if (!own.planted) {
+        own.banner = { x: body.pos.x, y: body.pos.y };
+        own.planted = true;
+      }
+      if (own.toppled) {
+        own.toppled = false;
+        own.raiseS = 0;
+        seamsFor(state)?.raised?.(state, ctx, fight);
+      }
+      own.brokeOpening = false;
       own.attack = '';
       phase(state, ctx, own, 'rest', seconds);
       // The place before the loop's first: the rest's end begins the place after it.
@@ -701,6 +819,23 @@ export function warlord(frame: Frame): Role<WarlordKit> {
       own.rose = true;
       body.vel.x = 0;
       body.vel.y = 0;
+    },
+
+    /**
+     * A hit on a body of the fight that is not the Warlord's own is a hit on its standard (a land's
+     * signature). It counts while the standard is planted and stands; a standard held up or toppled is no
+     * target.
+     * WAITS for the frame and the data: the standard has no body of its own yet (no catalogue id, no named
+     * size), so no weapon reaches it. The frame is to add it and hand its hits here.
+     */
+    hit(state, ctx, fight, body, dealt) {
+      if (body.id === fight.enemyId) return;
+      const own = warlordOwn(fight);
+      if (own.phase === 'start' || !own.planted || own.toppled) return;
+      const mine = state.enemies.find((e) => e.id === fight.enemyId);
+      if (!mine) return;
+      const fall = seamsFor(state)?.struck?.(state, ctx, fight, mine, dealt) ?? null;
+      if (fall) topple(state, ctx, fight, fall.openS);
     },
   };
 }
