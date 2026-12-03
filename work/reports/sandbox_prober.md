@@ -2,6 +2,15 @@
 
 Newest on top. Branch `agent/packs`. Times are Mountain Time, read by `TZ=America/Boise date`.
 
+## Dec 3, 2026, 4:25 AM MT: G's answer on the two reds (crossed with my mail)
+
+G (4:22 AM MT, STATED): it takes both reds as its own. Red 1: the composer's `enabled` says live again, in sight
+or not, and a new `Control.unseen` says out of sight. Red 2: src/ui/carry-screen.mjs leaves out every moment
+whose name begins `packs_`, and the 51 files leave src/ui/layouts/settings/. My mend of red 1 in 8eada9cd stays:
+MEASURED it passes with the rule (t25's tree) and without it (my tree); that G's mend alone would also turn
+red 1 green is STATED by G's words, not measured by me (its rev is not pushed yet). NOT DONE: once
+`Control.unseen` is on main the test also wants the pressed card not `unseen`.
+
 ## Dec 3, 2026, 4:22 AM MT: the two reds between PACKS and the door (trial t25)
 
 Read on origin/trial/t25 bfaa6d7b in a scratch worktree (read only, removed). MEASURED there: tests/packs and
