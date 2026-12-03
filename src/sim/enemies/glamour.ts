@@ -42,8 +42,26 @@ export const COPY = 'landrule.glamour';
  */
 export const GLAMOUR_CARRIERS: readonly string[] = ['Gloam Hound', "Will-o'-Wisp", 'Glamour Changeling'];
 
-/** True for a body that can show a copy: one of the rule's three, as a regular or an elite (l.601). */
-export const carriesGlamour = (ctx: Ctx, e: Enemy): boolean => carries(ctx, e, GLAMOUR_CARRIERS);
+/**
+ * The name's answer by a body's id, kept by the data it was read from (as bodies.ts keeps its bodies): the
+ * rule is asked of every body on every tick on every land, and the name's test walks the catalogue and the
+ * rosters (landrule.carries, rosterBody). Nothing of a run stands here: the data's own answer, read once.
+ */
+const kept = new WeakMap<Ctx['data'], Map<Enemy['body'], boolean>>();
+
+/**
+ * True for a body that can show a copy: one of the rule's three, as a regular or an elite (l.601). The
+ * answer is landrule.carries' own: its test of the owner and the form first, as it makes it, then the
+ * name's, kept by the body's id.
+ */
+export function carriesGlamour(ctx: Ctx, e: Enemy): boolean {
+  if (e.owner !== 'enemies' || (e.form !== 'regular' && e.form !== 'elite')) return false;
+  let of = kept.get(ctx.data);
+  if (!of) kept.set(ctx.data, (of = new Map<Enemy['body'], boolean>()));
+  let yes = of.get(e.body);
+  if (yes === undefined) of.set(e.body, (yes = carries(ctx, e, GLAMOUR_CARRIERS)));
+  return yes;
+}
 
 /** A measure of the card by its place among the measures of one unit in one field. */
 function placed(field: string, unit: string, n: number): number {
