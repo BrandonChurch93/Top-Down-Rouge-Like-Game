@@ -1,0 +1,1011 @@
+{
+ "screen": "Outfitter, tab_banners",
+ "screen_id": "outfitter",
+ "shape": "upright_phone",
+ "text_scale": 1.25,
+ "elements": [
+  {
+   "name": "backdrop",
+   "box": [
+    0.0,
+    0.0,
+    393.0,
+    852.0
+   ],
+   "part": "floor.iron",
+   "bleed": true
+  },
+  {
+   "name": "Back",
+   "box": [
+    16.0,
+    72.0,
+    48.0,
+    48.0
+   ],
+   "role": "iconbox",
+   "part": "button.iconbox",
+   "icon": "icon.back",
+   "icon_h": 24.0
+  },
+  {
+   "name": "wallet",
+   "box": [
+    258.5,
+    79.0,
+    118.5,
+    34.0
+   ],
+   "role": "read",
+   "part": "plate.wallet",
+   "icon": "icon.coin",
+   "icon_h": 22.0,
+   "gap": 4.0,
+   "pad": [
+    14.5,
+    14.5
+   ],
+   "style": "number_gold",
+   "size": 18,
+   "scales": true,
+   "text": "1,297",
+   "free": true
+  },
+  {
+   "name": "screen title",
+   "box": [
+    91.0,
+    81.5,
+    140,
+    29.0
+   ],
+   "style": "title",
+   "size": 24.0,
+   "scales": false,
+   "align": "center",
+   "lines": 1,
+   "text_key": "menu.outfitter.title"
+  },
+  {
+   "name": "tabs",
+   "box": [
+    16.0,
+    338.0,
+    361.0,
+    112.0
+   ],
+   "children": [
+    {
+     "name": "tab ARMOUR",
+     "box": [
+      0.0,
+      0.0,
+      126.0,
+      52.0
+     ],
+     "role": "tab",
+     "part": "tab",
+     "state": "unselected",
+     "style": "tab_unselected",
+     "pad": 18.0,
+     "size": 18.0,
+     "scales": false,
+     "text_key": "menu.store.tab_armour",
+     "note": "tabs laid by RULINGS-G2 G2R-13 point 13, correction 13 and its point 18: step (b): 2 rows of 3 and 2 tabs, each row filling the width, each row for itself: equal widths where every label of the row holds them, else each tab as wide as its word asks (P2C-188 (a)); every label 18 pt on one line; 21.2 pt or more beside every label; rows allowed: 2"
+    },
+    {
+     "name": "tab DYES",
+     "box": [
+      134.0,
+      0.0,
+      89.5,
+      52.0
+     ],
+     "role": "tab",
+     "part": "tab",
+     "state": "unselected",
+     "style": "tab_unselected",
+     "pad": 18.0,
+     "size": 18.0,
+     "scales": false,
+     "text_key": "menu.store.tab_dyes"
+    },
+    {
+     "name": "tab BANNERS",
+     "box": [
+      231.5,
+      0.0,
+      129.5,
+      52.0
+     ],
+     "role": "tab",
+     "part": "tab",
+     "state": "selected",
+     "style": "tab_selected",
+     "pad": 18.0,
+     "size": 18.0,
+     "scales": false,
+     "text_key": "menu.store.tab_banners"
+    },
+    {
+     "name": "tab CARD FRAMES",
+     "box": [
+      0.0,
+      60.0,
+      176.5,
+      52.0
+     ],
+     "role": "tab",
+     "part": "tab",
+     "state": "unselected",
+     "style": "tab_unselected",
+     "pad": 18.0,
+     "size": 18.0,
+     "scales": false,
+     "text_key": "menu.store.tab_card_frames"
+    },
+    {
+     "name": "tab HORSE CLOTH",
+     "box": [
+      184.5,
+      60.0,
+      176.5,
+      52.0
+     ],
+     "role": "tab",
+     "part": "tab",
+     "state": "unselected",
+     "style": "tab_unselected",
+     "pad": 18.0,
+     "size": 18.0,
+     "scales": false,
+     "text_key": "menu.store.tab_horse_cloth"
+    }
+   ]
+  },
+  {
+   "name": "card preview",
+   "box": [
+    16.0,
+    140.0,
+    361.0,
+    190.0
+   ],
+   "part": "card.frame.dark"
+  },
+  {
+   "name": "plinth",
+   "box": [
+    106.5,
+    277.5,
+    180.0,
+    43.5
+   ],
+   "part": "plinth"
+  },
+  {
+   "name": "preview art banner_charging_boar",
+   "box": [
+    133.0,
+    146.0,
+    127.0,
+    145.0
+   ],
+   "picture": "art/cache/banner_charging_boar.webp",
+   "fit": "contain"
+  },
+  {
+   "name": "Turn left",
+   "box": [
+    24.0,
+    270.0,
+    52.0,
+    52.0
+   ],
+   "role": "iconbox",
+   "icon": "icon.turn_left",
+   "icon_h": 26.0,
+   "part": "button.iconbox"
+  },
+  {
+   "name": "Turn right",
+   "box": [
+    317.0,
+    270.0,
+    52.0,
+    52.0
+   ],
+   "role": "iconbox",
+   "part": "button.iconbox",
+   "children": [
+    {
+     "name": "Turn right arrow",
+     "box": [
+      15.0,
+      13.0,
+      22.0,
+      26.0
+     ],
+     "part": "icon.turn_left",
+     "flip": "h"
+    }
+   ]
+  },
+  {
+   "name": "foot bar",
+   "box": [
+    16.0,
+    720.0,
+    361.0,
+    82.0
+   ],
+   "part": "plate.row"
+  },
+  {
+   "name": "foot bar line 1",
+   "box": [
+    28.0,
+    749.0,
+    337.0,
+    24.0
+   ],
+   "style": "heading",
+   "size": 16,
+   "scales": true,
+   "lines": 2,
+   "text_key": "menu.outfitter.get_in_store"
+  },
+  {
+   "name": "looks frame",
+   "box": [
+    16.0,
+    458.0,
+    361.0,
+    254.0
+   ],
+   "part": "box.block"
+  },
+  {
+   "name": "looks",
+   "clip": "y",
+   "box": [
+    24.0,
+    463.0,
+    345.0,
+    244.0
+   ],
+   "content_h": 636.0,
+   "children": [
+    {
+     "name": "card nameplate",
+     "box": [
+      0.0,
+      0.0,
+      333.0,
+      76.0
+     ],
+     "part": "card.frame.dark"
+    },
+    {
+     "name": "look name",
+     "box": [
+      8.0,
+      23.0,
+      317.0,
+      30.0
+     ],
+     "style": "item_name",
+     "size": 21,
+     "scales": true,
+     "lines": 2,
+     "name_id": "banner_charging_boar"
+    },
+    {
+     "name": "tile look Crimson Standard",
+     "box": [
+      0.0,
+      84.0,
+      162.0,
+      65.0
+     ],
+     "role": "row",
+     "fill": "#41291d",
+     "stroke": "#9e6d3d",
+     "stroke_w": 1.0,
+     "cut": 3.0,
+     "note": "STAND-IN: the rim and the ground of a wide tile are drawn by code in the colours of well.art, until well.art is painted as a nine-slice (fourth corrections, point 21 (a); redraw order 1.13; K)",
+     "children": [
+      {
+       "name": "look Crimson Standard name",
+       "box": [
+        68.0,
+        2.5,
+        89.0,
+        42.0
+       ],
+       "style": "small_bold",
+       "size": 14,
+       "scales": true,
+       "lines": 2,
+       "name_id": "banner_default"
+      },
+      {
+       "name": "look Crimson Standard line 1",
+       "box": [
+        68.0,
+        44.5,
+        89.0,
+        18.0
+       ],
+       "style": "small_gold",
+       "size": 12,
+       "scales": true,
+       "text_key": "menu.outfitter.equipped"
+      }
+     ]
+    },
+    {
+     "name": "PLACEHOLDER ART",
+     "box": [
+      1.0,
+      85.0,
+      63.0,
+      63.0
+     ],
+     "fill": "rgba(120,40,160,.35)",
+     "stroke": "rgba(200,120,255,.9)",
+     "stroke_w": 1,
+     "bleed": true
+    },
+    {
+     "name": "tile look Charging Boar",
+     "box": [
+      170.0,
+      84.0,
+      162.0,
+      65.0
+     ],
+     "role": "row",
+     "fill": "#41291d",
+     "stroke": "#9e6d3d",
+     "stroke_w": 1.0,
+     "cut": 3.0,
+     "effect": "glow_gold_soft",
+     "note": "STAND-IN for `well.art.locked` on a tile whose rim is drawn by code (the kit's locked tile is painted in one shape): the thing is drawn in full colour and the padlock is laid by code at its foot (G2R-13 point 30; K)",
+     "children": [
+      {
+       "name": "look Charging Boar picture",
+       "box": [
+        1.0,
+        1.0,
+        63.0,
+        63.0
+       ],
+       "picture": "art/cache/banner_charging_boar.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "look Charging Boar gold rim",
+       "box": [
+        0.0,
+        0.0,
+        162.0,
+        65.0
+       ],
+       "stroke": "#ffcf4f",
+       "stroke_w": 2.0,
+       "cut": 3.0,
+       "note": "STAND-IN: a gold line drawn by code over the iron rim, with the tool's glow, stands in for `well.art.chosen` on a tile whose rim is drawn by code: the kit's chosen tile is painted in one shape (G2R-13 point 29; K)"
+      },
+      {
+       "name": "look Charging Boar padlock",
+       "box": [
+        26.5,
+        52.0,
+        12.0,
+        12.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 12.0
+      },
+      {
+       "name": "look Charging Boar name",
+       "box": [
+        68.0,
+        11.5,
+        89.0,
+        42.0
+       ],
+       "style": "small_gold",
+       "size": 14,
+       "scales": true,
+       "lines": 2,
+       "name_id": "banner_charging_boar"
+      }
+     ]
+    },
+    {
+     "name": "tile look White Tower",
+     "box": [
+      0.0,
+      164.0,
+      162.0,
+      65.0
+     ],
+     "role": "row",
+     "fill": "#41291d",
+     "stroke": "#9e6d3d",
+     "stroke_w": 1.0,
+     "cut": 3.0,
+     "children": [
+      {
+       "name": "look White Tower picture",
+       "box": [
+        1.0,
+        1.0,
+        63.0,
+        63.0
+       ],
+       "picture": "art/cache/banner_white_tower.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "look White Tower padlock",
+       "box": [
+        26.5,
+        52.0,
+        12.0,
+        12.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 12.0
+      },
+      {
+       "name": "look White Tower name",
+       "box": [
+        68.0,
+        11.5,
+        89.0,
+        42.0
+       ],
+       "style": "small_bold",
+       "size": 14,
+       "scales": true,
+       "lines": 2,
+       "name_id": "banner_white_tower"
+      }
+     ]
+    },
+    {
+     "name": "tile look Silver Crescent",
+     "box": [
+      170.0,
+      164.0,
+      162.0,
+      65.0
+     ],
+     "role": "row",
+     "fill": "#41291d",
+     "stroke": "#9e6d3d",
+     "stroke_w": 1.0,
+     "cut": 3.0,
+     "children": [
+      {
+       "name": "look Silver Crescent picture",
+       "box": [
+        1.0,
+        1.0,
+        63.0,
+        63.0
+       ],
+       "picture": "art/cache/banner_silver_crescent.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "look Silver Crescent padlock",
+       "box": [
+        26.5,
+        52.0,
+        12.0,
+        12.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 12.0
+      },
+      {
+       "name": "look Silver Crescent name",
+       "box": [
+        68.0,
+        11.5,
+        89.0,
+        42.0
+       ],
+       "style": "small_bold",
+       "size": 14,
+       "scales": true,
+       "lines": 2,
+       "name_id": "banner_silver_crescent"
+      }
+     ]
+    },
+    {
+     "name": "tile look Black Raven",
+     "box": [
+      0.0,
+      244.0,
+      162.0,
+      65.0
+     ],
+     "role": "row",
+     "fill": "#41291d",
+     "stroke": "#9e6d3d",
+     "stroke_w": 1.0,
+     "cut": 3.0,
+     "children": [
+      {
+       "name": "look Black Raven picture",
+       "box": [
+        1.0,
+        1.0,
+        63.0,
+        63.0
+       ],
+       "picture": "art/cache/banner_black_raven.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "look Black Raven padlock",
+       "box": [
+        26.5,
+        52.0,
+        12.0,
+        12.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 12.0
+      },
+      {
+       "name": "look Black Raven name",
+       "box": [
+        68.0,
+        11.5,
+        89.0,
+        42.0
+       ],
+       "style": "small_bold",
+       "size": 14,
+       "scales": true,
+       "lines": 2,
+       "name_id": "banner_black_raven"
+      }
+     ]
+    },
+    {
+     "name": "tile look Golden Stag",
+     "box": [
+      170.0,
+      244.0,
+      162.0,
+      65.0
+     ],
+     "role": "row",
+     "fill": "#41291d",
+     "stroke": "#9e6d3d",
+     "stroke_w": 1.0,
+     "cut": 3.0,
+     "children": [
+      {
+       "name": "look Golden Stag picture",
+       "box": [
+        1.0,
+        1.0,
+        63.0,
+        63.0
+       ],
+       "picture": "art/cache/banner_golden_stag.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "look Golden Stag padlock",
+       "box": [
+        26.5,
+        52.0,
+        12.0,
+        12.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 12.0
+      },
+      {
+       "name": "look Golden Stag name",
+       "box": [
+        68.0,
+        11.5,
+        89.0,
+        42.0
+       ],
+       "style": "small_bold",
+       "size": 14,
+       "scales": true,
+       "lines": 2,
+       "name_id": "banner_golden_stag"
+      }
+     ]
+    },
+    {
+     "name": "tile look Silver Wolf",
+     "box": [
+      0.0,
+      324.0,
+      162.0,
+      65.0
+     ],
+     "role": "row",
+     "fill": "#41291d",
+     "stroke": "#9e6d3d",
+     "stroke_w": 1.0,
+     "cut": 3.0,
+     "children": [
+      {
+       "name": "look Silver Wolf picture",
+       "box": [
+        1.0,
+        1.0,
+        63.0,
+        63.0
+       ],
+       "picture": "art/cache/banner_silver_wolf.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "look Silver Wolf padlock",
+       "box": [
+        26.5,
+        52.0,
+        12.0,
+        12.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 12.0
+      },
+      {
+       "name": "look Silver Wolf name",
+       "box": [
+        68.0,
+        11.5,
+        89.0,
+        42.0
+       ],
+       "style": "small_bold",
+       "size": 14,
+       "scales": true,
+       "lines": 2,
+       "name_id": "banner_silver_wolf"
+      }
+     ]
+    },
+    {
+     "name": "tile look Upright Bear",
+     "box": [
+      170.0,
+      324.0,
+      162.0,
+      65.0
+     ],
+     "role": "row",
+     "fill": "#41291d",
+     "stroke": "#9e6d3d",
+     "stroke_w": 1.0,
+     "cut": 3.0,
+     "children": [
+      {
+       "name": "look Upright Bear picture",
+       "box": [
+        1.0,
+        1.0,
+        63.0,
+        63.0
+       ],
+       "picture": "art/cache/banner_upright_bear.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "look Upright Bear padlock",
+       "box": [
+        26.5,
+        52.0,
+        12.0,
+        12.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 12.0
+      },
+      {
+       "name": "look Upright Bear name",
+       "box": [
+        68.0,
+        11.5,
+        89.0,
+        42.0
+       ],
+       "style": "small_bold",
+       "size": 14,
+       "scales": true,
+       "lines": 2,
+       "name_id": "banner_upright_bear"
+      }
+     ]
+    },
+    {
+     "name": "tile look Gold Key",
+     "box": [
+      0.0,
+      404.0,
+      162.0,
+      65.0
+     ],
+     "role": "row",
+     "fill": "#41291d",
+     "stroke": "#9e6d3d",
+     "stroke_w": 1.0,
+     "cut": 3.0,
+     "children": [
+      {
+       "name": "look Gold Key picture",
+       "box": [
+        1.0,
+        1.0,
+        63.0,
+        63.0
+       ],
+       "picture": "art/cache/banner_gold_key.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "look Gold Key padlock",
+       "box": [
+        26.5,
+        52.0,
+        12.0,
+        12.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 12.0
+      },
+      {
+       "name": "look Gold Key name",
+       "box": [
+        68.0,
+        11.5,
+        89.0,
+        42.0
+       ],
+       "style": "small_bold",
+       "size": 14,
+       "scales": true,
+       "lines": 2,
+       "name_id": "banner_gold_key"
+      }
+     ]
+    },
+    {
+     "name": "tile look Smith's Anvil",
+     "box": [
+      170.0,
+      404.0,
+      162.0,
+      65.0
+     ],
+     "role": "row",
+     "fill": "#41291d",
+     "stroke": "#9e6d3d",
+     "stroke_w": 1.0,
+     "cut": 3.0,
+     "children": [
+      {
+       "name": "look Smith's Anvil picture",
+       "box": [
+        1.0,
+        1.0,
+        63.0,
+        63.0
+       ],
+       "picture": "art/cache/banner_smiths_anvil.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "look Smith's Anvil padlock",
+       "box": [
+        26.5,
+        52.0,
+        12.0,
+        12.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 12.0
+      },
+      {
+       "name": "look Smith's Anvil name",
+       "box": [
+        68.0,
+        11.5,
+        89.0,
+        42.0
+       ],
+       "style": "small_bold",
+       "size": 14,
+       "scales": true,
+       "lines": 2,
+       "name_id": "banner_smiths_anvil"
+      }
+     ]
+    },
+    {
+     "name": "tile look Broad Oak",
+     "box": [
+      0.0,
+      484.0,
+      162.0,
+      65.0
+     ],
+     "role": "row",
+     "fill": "#41291d",
+     "stroke": "#9e6d3d",
+     "stroke_w": 1.0,
+     "cut": 3.0,
+     "children": [
+      {
+       "name": "look Broad Oak picture",
+       "box": [
+        1.0,
+        1.0,
+        63.0,
+        63.0
+       ],
+       "picture": "art/cache/banner_broad_oak.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "look Broad Oak padlock",
+       "box": [
+        26.5,
+        52.0,
+        12.0,
+        12.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 12.0
+      },
+      {
+       "name": "look Broad Oak name",
+       "box": [
+        68.0,
+        11.5,
+        89.0,
+        42.0
+       ],
+       "style": "small_bold",
+       "size": 14,
+       "scales": true,
+       "lines": 2,
+       "name_id": "banner_broad_oak"
+      }
+     ]
+    },
+    {
+     "name": "tile look White Horseshoe",
+     "box": [
+      170.0,
+      484.0,
+      162.0,
+      65.0
+     ],
+     "role": "row",
+     "fill": "#41291d",
+     "stroke": "#9e6d3d",
+     "stroke_w": 1.0,
+     "cut": 3.0,
+     "children": [
+      {
+       "name": "look White Horseshoe picture",
+       "box": [
+        1.0,
+        1.0,
+        63.0,
+        63.0
+       ],
+       "picture": "art/cache/banner_white_horseshoe.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "look White Horseshoe padlock",
+       "box": [
+        26.5,
+        52.0,
+        12.0,
+        12.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 12.0
+      },
+      {
+       "name": "look White Horseshoe name",
+       "box": [
+        68.0,
+        11.5,
+        89.0,
+        42.0
+       ],
+       "style": "small_bold",
+       "size": 14,
+       "scales": true,
+       "lines": 2,
+       "name_id": "banner_white_horseshoe"
+      }
+     ]
+    },
+    {
+     "name": "tile look Coiled Serpent",
+     "box": [
+      0.0,
+      564.0,
+      162.0,
+      65.0
+     ],
+     "role": "row",
+     "fill": "#41291d",
+     "stroke": "#9e6d3d",
+     "stroke_w": 1.0,
+     "cut": 3.0,
+     "children": [
+      {
+       "name": "look Coiled Serpent picture",
+       "box": [
+        1.0,
+        1.0,
+        63.0,
+        63.0
+       ],
+       "picture": "art/cache/banner_coiled_serpent.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "look Coiled Serpent padlock",
+       "box": [
+        26.5,
+        52.0,
+        12.0,
+        12.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 12.0
+      },
+      {
+       "name": "look Coiled Serpent name",
+       "box": [
+        68.0,
+        11.5,
+        89.0,
+        42.0
+       ],
+       "style": "small_bold",
+       "size": 14,
+       "scales": true,
+       "lines": 2,
+       "name_id": "banner_coiled_serpent"
+      }
+     ]
+    },
+    {
+     "name": "ring room under the last row",
+     "box": [
+      0.0,
+      629.0,
+      333.0,
+      7.0
+     ]
+    }
+   ]
+  }
+ ]
+}

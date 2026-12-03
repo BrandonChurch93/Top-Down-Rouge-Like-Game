@@ -11,7 +11,7 @@ export type TouchFamily = (typeof TOUCH_FAMILIES)[number];
 
 export interface Rect { x: number; y: number; width: number; height: number }
 
-interface ShapeRow { design_box: number[]; pt: number[]; px_per_pt: number; touch: boolean; touch_min: number[] }
+interface ShapeRow { design_box: number[]; pt: number[]; px_per_pt: number; scale: number; touch: boolean; touch_min: number[] }
 const shapes = rules.shapes as unknown as Record<Family, ShapeRow>;
 const rule = rules.window_rule as unknown as {
   ipad_from: number;
@@ -36,6 +36,8 @@ export function referenceSize(family: Family): { width: number; height: number; 
   const s = shapes[family];
   return { width: s.pt[0]!, height: s.pt[1]!, pxPerPt: s.px_per_pt };
 }
+/** How many of a family's layout units one pt of the kit is (LR-K4 (1): the computer's numbers are the kit's times its scale; the touch families' unit is the pt). */
+export const unitsPerPt = (family: Family): number => shapes[family].scale;
 export const referenceInsets = (family: Family): Insets => sides(rule.reference_insets[family]);
 export const ownMargin = (family: TouchFamily): Insets => sides(rule.own_margin[family]);
 export const textScales = (): readonly number[] => rules.text_scales;

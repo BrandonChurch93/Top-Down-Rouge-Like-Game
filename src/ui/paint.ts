@@ -1,18 +1,83 @@
-// The composed items of a screen put on the canvas with PixiJS: faces and lines by Graphics, words by Text.
-// STAND-IN FACE: the words are set in the browser's own serif face (no font file is loaded, so the built
-// site asks for nothing from outside); Vollkorn of styles.json is owed. A word wider than its box in this
-// face is scaled down to fit, so no word leaves its box.
-import { Container, Graphics, Text } from 'pixi.js';
-import type { Composed, Item } from './compose';
+// The composed items of a screen put on the canvas with PixiJS: faces and lines by Graphics, words by Text,
+// and a part of the interface kit by its picture where the kit's register has one (kit/REQUESTS.md R5;
+// src/ui/kit-register.ts): a frame or a plate as a nine-slice, a piece as a sprite. A part with no picture in
+// the register is the stand-in of compose.ts, as before. Behind a frame lies its floor, cropped from the floor's
+// picture and never stretched, with the soft dark edge inside it (kit-register.ts `floorOf`).
+// THE FACE: the words are set in the display face of the register when its file is committed and has loaded
+// (from the site's own folder, never from an outside address); with no file, or until it has loaded, in the
+// browser's own serif face (the stand-in). A word wider than its box is scaled down to fit, so no word leaves
+// its box.
+import { Assets, Container, Graphics, NineSliceSprite, Rectangle, Sprite, Text, Texture } from 'pixi.js';
+import styles from '../data/ui/styles.json';
+import { parsePaint, type Composed, type Item } from './compose';
+import { addressOf, addressesOf, COMMITTED, floorOf, lay, shadowSteps, type FloorTile, type KitRegister, type Piece } from './kit-register';
 import type { Rect } from './window-rule';
 
 /** PICK (the task's "safest way that keeps the build's check"): a generic family name; nothing is fetched. */
 export const STAND_IN_FACE = 'serif';
 
+/**
+ * The kit as the painter sees it: the register, a picture by its address once it has loaded (undefined before,
+ * and the part is then its stand-in), the face of the words, and a count that moves when either has changed.
+ */
+export interface Kit {
+  register: KitRegister;
+  texture(address: string): Texture | undefined;
+  face(): string;
+  stamp(): number;
+  /** Settles when every picture and the face have loaded or failed: a still taken after it shows the kit as it will stay. */
+  ready: Promise<void>;
+  /** The addresses that did not load (each part of them stays its stand-in). */
+  faults(): readonly string[];
+}
+
+/** How many bands the soft edge inside a frame is drawn in (a fineness of the drawing, no number of the game). */
+const SHADOW_STEPS = 12;
+
+/** The kit of a register: its pictures and its face are loaded once, in a browser; nothing is asked for a register with nothing. */
+export function kitOf(register: KitRegister): Kit {
+  const textures = new Map<string, Texture>();
+  let face = STAND_IN_FACE;
+  let stamp = 0;
+  const waits: Promise<void>[] = [];
+  const faults: string[] = [];
+  if (typeof document !== 'undefined') {
+    for (const address of addressesOf(register)) {
+      waits.push(Assets.load<Texture>(address).then((texture) => { textures.set(address, texture); stamp += 1; }, () => { faults.push(address); }));
+    }
+    const display = register.fonts.display;
+    if (display !== undefined && typeof FontFace !== 'undefined') {
+      // The face's own figures are old-style; the screens were composed with the styles' features (lining, tabular).
+      const font = new FontFace(display.family, `url(${JSON.stringify(addressOf(display.file))})`, { weight: display.weights, ...(display.features !== undefined ? { featureSettings: display.features } : {}) });
+      waits.push(font.load().then((loaded) => {
+        document.fonts.add(loaded);
+        face = `${JSON.stringify(display.family)}, ${STAND_IN_FACE}`;
+        stamp += 1;
+      }, () => { faults.push(addressOf(display.file)); }));
+    }
+  }
+  return { register, texture: (address) => textures.get(address), face: () => face, stamp: () => stamp, ready: Promise.all(waits).then(() => undefined), faults: () => faults };
+}
+
+let committed: Kit | null = null;
+/** The kit committed in the tree, loaded on its first use. */
+export function committedKit(): Kit {
+  committed ??= kitOf(COMMITTED);
+  return committed;
+}
+
+/** The part of a composed item, where compose.ts tells it (an item of a layout's `part`). */
+const pieceOf = (item: Item): Piece | undefined => (item as { piece?: Piece }).piece;
+
 export class ScreenPainter {
   readonly root = new Container();
   private key = '';
   private pool = new Map<string, Text[]>();
+  /** The crops of the floors' pictures, by picture and crop; one not used by the screen shown is let go. */
+  private crops = new Map<string, Texture>();
+  private used = new Set<string>();
+
+  constructor(private readonly kit: Kit = committedKit()) {}
 
   /**
    * Draw the composed screen, and a ring round the control in focus (keys and controller). `over` are the
@@ -22,7 +87,7 @@ export class ScreenPainter {
    * is still to draw): the ring passes under the tags, as the card's own edge does.
    */
   show(composed: Composed | null, focus: Rect | null, ring: { color: number; width: number } | null, over: readonly Item[] = []): void {
-    const key = composed === null ? '' : JSON.stringify([composed.items, focus, focus === null ? 0 : over.length]);
+    const key = composed === null ? '' : JSON.stringify([composed.items, focus, focus === null ? 0 : over.length, this.kit.stamp()]);
     if (key === this.key) return;
     this.key = key;
     for (const child of this.root.removeChildren()) {
@@ -32,45 +97,149 @@ export class ScreenPainter {
         this.pool.set(child.label, list);
       } else child.destroy();
     }
+    this.used.clear();
     if (composed === null) { this.drain(); return; }
+    this.lay(composed.items);
+    if (focus !== null && ring !== null) {
+      const f = new Graphics();
+      f.roundRect(focus.x - ring.width, focus.y - ring.width, focus.width + ring.width * 2, focus.height + ring.width * 2, ring.width * 2).stroke({ color: ring.color, width: ring.width });
+      this.root.addChild(f);
+      this.lay(over);
+    }
+    this.drain();
+  }
+
+  /** The items in their order: the shapes that follow one another share one Graphics; a word or a painted part stands between. */
+  private lay(items: readonly Item[]): void {
     let g: Graphics | null = null;
-    for (const item of composed.items) {
+    for (const item of items) {
       if (item.kind === 'text') {
         g = null;
         this.root.addChild(this.word(item));
         continue;
       }
+      const painted = item.kind === 'rect' ? this.painted(item) : null;
+      if (painted !== null) {
+        g = null;
+        for (const one of painted) this.root.addChild(one);
+        continue;
+      }
       if (g === null) { g = new Graphics(); this.root.addChild(g); }
       shape(g, item);
     }
-    if (focus !== null && ring !== null) {
-      const f = new Graphics();
-      f.roundRect(focus.x - ring.width, focus.y - ring.width, focus.width + ring.width * 2, focus.height + ring.width * 2, ring.width * 2).stroke({ color: ring.color, width: ring.width });
-      this.root.addChild(f);
-      let top: Graphics | null = null;
-      for (const item of over) {
-        if (item.kind === 'text') { top = null; this.root.addChild(this.word(item)); continue; }
-        if (top === null) { top = new Graphics(); this.root.addChild(top); }
-        shape(top, item);
+  }
+
+  /**
+   * The pictures of an item's part in their order (a frame's floor, the soft edge inside it, then the part), or
+   * null where the register has none or it has not loaded: the stand-in is drawn.
+   */
+  private painted(item: Item): Container[] | null {
+    const piece = pieceOf(item);
+    const laid = lay(this.kit.register, piece, item.rect);
+    if (laid.kind === 'stand_in') return null;
+    const texture = this.kit.texture(laid.address);
+    if (texture === undefined) return null;
+    if (laid.kind === 'tiles') return this.tiles(laid.part, laid.address, texture, laid.tiles, item.alpha);
+    const made: Container[] = [];
+    let part: Container;
+    if (laid.kind === 'slices') {
+      made.push(...this.floor(item, piece));
+      const slices = new NineSliceSprite({ texture, leftWidth: laid.cut.left, topHeight: laid.cut.top, rightWidth: laid.cut.right, bottomHeight: laid.cut.bottom });
+      slices.width = laid.width;
+      slices.height = laid.height;
+      slices.scale.set(laid.scale);
+      part = slices;
+    } else {
+      const whole = new Sprite(texture);
+      whole.width = laid.width;
+      whole.height = laid.height;
+      part = whole;
+    }
+    part.label = laid.part;
+    part.position.set(laid.x, laid.y);
+    part.alpha = item.alpha;
+    made.push(part);
+    return made;
+  }
+
+  /** What lies behind a frame: its floor's crops (or a flat fill) and the soft dark edge; nothing for any other part, or until the floor's picture has loaded. */
+  private floor(item: Item, piece: Piece | undefined): Container[] {
+    const floor = floorOf(this.kit.register, piece, item.rect);
+    if (floor === null) return [];
+    const made: Container[] = [];
+    if (floor.address !== null && floor.part !== null) {
+      const texture = this.kit.texture(floor.address);
+      if (texture === undefined) return [];
+      made.push(...this.tiles(floor.part, floor.address, texture, floor.tiles, item.alpha));
+    }
+    const g = new Graphics();
+    const r = floor.rect;
+    const fill = floor.fill !== null ? parsePaint(floor.fill) : null;
+    if (fill !== null) g.rect(r.x, r.y, r.width, r.height).fill({ color: fill.color, alpha: fill.alpha * item.alpha });
+    const dark = parsePaint(styles.inner_shadow);
+    if (dark !== null) {
+      const most = Math.min(r.width, r.height) / 2;
+      for (const step of shadowSteps(floor.shadow, SHADOW_STEPS)) {
+        const from = Math.min(step.from, most);
+        const to = Math.min(step.to, most);
+        if (to <= from) break;
+        const band = to - from;
+        const alpha = dark.alpha * step.share * item.alpha;
+        // The band as four strips that do not overlap: top and foot across, left and right between them.
+        g.rect(r.x + from, r.y + from, r.width - from * 2, band).fill({ color: dark.color, alpha });
+        g.rect(r.x + from, r.y + r.height - to, r.width - from * 2, band).fill({ color: dark.color, alpha });
+        g.rect(r.x + from, r.y + to, band, r.height - to * 2).fill({ color: dark.color, alpha });
+        g.rect(r.x + r.width - to, r.y + to, band, r.height - to * 2).fill({ color: dark.color, alpha });
       }
     }
-    this.drain();
+    g.label = 'floor.edge';
+    made.push(g);
+    return made;
+  }
+
+  /** The crops of a floor's picture, each a sprite of its own crop at the picture's own scale (a mirror tile is turned). */
+  private tiles(part: string, address: string, texture: Texture, tiles: readonly FloorTile[], alpha: number): Container[] {
+    return tiles.map((tile) => {
+      const key = JSON.stringify([address, tile.source]);
+      let crop = this.crops.get(key);
+      if (crop === undefined) {
+        crop = new Texture({ source: texture.source, frame: new Rectangle(texture.frame.x + tile.source.x, texture.frame.y + tile.source.y, tile.source.width, tile.source.height) });
+        this.crops.set(key, crop);
+      }
+      this.used.add(key);
+      const sprite = new Sprite(crop);
+      sprite.anchor.set(0.5);
+      sprite.width = tile.rect.width;
+      sprite.height = tile.rect.height;
+      if (tile.flipX) sprite.scale.x = -sprite.scale.x;
+      if (tile.flipY) sprite.scale.y = -sprite.scale.y;
+      sprite.position.set(tile.rect.x + tile.rect.width / 2, tile.rect.y + tile.rect.height / 2);
+      sprite.alpha = alpha;
+      sprite.label = part;
+      return sprite;
+    });
   }
 
   private drain(): void {
     for (const list of this.pool.values()) for (const t of list) t.destroy();
     this.pool.clear();
+    for (const [key, crop] of this.crops) {
+      if (this.used.has(key)) continue;
+      crop.destroy(false);
+      this.crops.delete(key);
+    }
   }
 
   private word(item: Item & { kind: 'text' }): Text {
     const wrap = item.lines > 1;
-    const label = JSON.stringify([item.text, Math.round(item.sizePx), item.weight, item.color.color, wrap ? Math.round(item.rect.width) : 0, item.align, item.lineHeight]);
+    const face = this.kit.face();
+    const label = JSON.stringify([item.text, Math.round(item.sizePx), item.weight, item.color.color, wrap ? Math.round(item.rect.width) : 0, item.align, item.lineHeight, face]);
     let text = this.pool.get(label)?.pop();
     if (!text) {
       text = new Text({
         text: item.text,
         style: {
-          fontFamily: STAND_IN_FACE, fontSize: Math.max(1, item.sizePx), fontWeight: String(item.weight) as '700', fill: item.color.color,
+          fontFamily: face, fontSize: Math.max(1, item.sizePx), fontWeight: String(item.weight) as '700', fill: item.color.color,
           align: item.align, wordWrap: wrap, wordWrapWidth: Math.max(1, item.rect.width), lineHeight: Math.max(1, item.sizePx * Math.max(item.lineHeight, 1)),
         },
       });
@@ -88,6 +257,7 @@ export class ScreenPainter {
   }
 
   destroy(): void {
+    this.used.clear();
     this.drain();
     this.root.destroy({ children: true });
   }

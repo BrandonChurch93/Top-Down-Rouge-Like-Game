@@ -1,13 +1,16 @@
-// node tests/app/page-check.mjs [stills]
+// node tests/app/page-check.mjs [stills] [bound] [only=<screen or screen/moment>]
 // The app's own headless check: the built page, with the game in the driven drive, opens at the three windows
 // (and the sideways phone), shows every screen moment it has a layout for, and reaches a hand from the Title by
 // the screens. With `stills` it keeps a still of every screen at every window under out/work/screens/.
+// With `bound` each moment is also opened as the road shows it (window.game.openLive: its binder's content laid
+// over the file, its controls live), with a still named `...--bound`: a binder's work, not the file as composed.
 // It reads the game through window.game (src/contracts/game.ts) and nothing inner.
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, writeFileSync } from 'node:fs';
 import { ensureBuilt, launch, serveDist } from '../../tools/browser.mjs';
 import { at, config } from '../../tools/lib.mjs';
 
 const stills = process.argv.includes('stills');
+const boundToo = process.argv.includes('bound');
 const only = process.argv.find((a) => a.startsWith('only='))?.slice('only='.length) ?? null;
 const windows = Object.entries(config().windows).filter(([, w]) => typeof w === 'object');
 ensureBuilt();
@@ -16,6 +19,9 @@ const { browser } = await launch({});
 let bad = 0;
 const say = (ok, text) => { if (!ok) bad += 1; console.log(`page-check: ${ok ? 'PASS' : 'FAIL'}  ${text}`); };
 const out = at('out', 'work', 'screens');
+// The packs of the painted world the built site holds (a folder of dist/assets with a pack.json); none: stand-ins.
+const packsAt = at('dist', 'assets');
+const packs = existsSync(packsAt) ? readdirSync(packsAt).filter((d) => existsSync(`${packsAt}/${d}/pack.json`)) : [];
 if (stills) mkdirSync(out, { recursive: true });
 
 async function still(page, name) {
@@ -36,10 +42,12 @@ try {
     await page.goto(`${site.url}?mode=capture&window=${name}&scene=game`);
     const opened = await page.evaluate(async () => {
       try { await window.showcase.ready; } catch (e) { return { fault: String(e.message ?? e) }; }
-      return { screen: window.game.screen(), layout: window.game.layout(), controls: window.game.controls().length };
+      return { screen: window.game.screen(), layout: window.game.layout(), controls: window.game.controls().length, world: window.game.world() };
     });
     say(!opened.fault && opened.screen.id === 'title' && opened.layout.widthPx === size.width && opened.layout.heightPx === size.height && opened.controls > 0,
       `${name}: opens on ${JSON.stringify(opened).slice(0, 260)}`);
+    // WORLD BOOT (kit/REQUESTS.md R8): at boot no land is entered, the scene has been told a graphics quality, no load failed.
+    say(!opened.fault && opened.world.level === null && typeof opened.world.quality === 'string' && opened.world.faults.length === 0, `${name}: the painted world at boot: ${JSON.stringify(opened.world)}`);
     const loaded = await Promise.all(loads.splice(0));
     const missing = loaded.filter((l) => l.status >= 400);
     say(missing.length === 0, `${name}: the Title loads ${loaded.length} files, ${loaded.reduce((sum, l) => sum + l.bytes, 0)} bytes, none refused${missing.length ? ': ' + missing.map((l) => `${l.status} ${l.url}`).join(', ') : ''}`);
@@ -57,8 +65,16 @@ try {
       }, [id, moment]);
       if (r.fault || r.screen.id !== id || r.screen.moment !== moment) say(false, `${name}: ${m}: ${JSON.stringify(r).slice(0, 200)}`); else shown += 1;
       await still(page, `${name}--${id}--${moment}`);
+      if (!boundToo) continue;
+      const b = await page.evaluate(async ([i, mo]) => {
+        try { window.game.openLive(i, mo); await window.game.draw(); return { screen: window.game.screen(), controls: window.game.controls().length }; } catch (e) { return { fault: String(e.message ?? e) }; }
+      }, [id, moment]);
+      if (b.fault || b.screen.id !== id) say(false, `${name}: ${m} bound: ${JSON.stringify(b).slice(0, 200)}`);
+      await still(page, `${name}--${id}--${moment}--bound`);
     }
-    say(shown > 0 || only === 'live', `${name}: ${shown} screen moments shown by id and moment`);
+    // A screen composed for some windows only (remap_keys: the computer and the iPad) has no moment here: a NOTE.
+    if (only !== null && only !== 'live' && !moments.some((m) => m.startsWith(only))) console.log(`page-check: NOTE  ${name}: no layout of ${only} for this window`);
+    else say(shown > 0 || only === 'live', `${name}: ${shown} screen moments shown by id and moment`);
 
     // From the Title of a first launch to a hand, by the screens, on what the registry holds.
     const hand = await page.evaluate(async () => {
@@ -73,9 +89,20 @@ try {
       let steps = 0;
       while (g.screen().id !== 'level_up' && steps < limit) { g.advance(60); steps += 60; }
       await g.draw();
-      return { screen: g.screen(), steps, cards: g.controls().filter((c) => c.id.startsWith('card:')).length, hash: g.stateHash(), standIns: g.standIns().screens.map((s) => s.id) };
+      return { screen: g.screen(), steps, cards: g.controls().filter((c) => c.id.startsWith('card:')).length, hash: g.stateHash(), standIns: g.standIns().screens.map((s) => s.id), world: g.world(), level: g.state().meta.start.level };
     });
     say(!hand.fault && hand.screen.id === 'level_up' && hand.cards > 0, `${name}: Title, Ride, a hand: ${JSON.stringify(hand).slice(0, 300)}`);
+    // The option Graphics quality changed in the live page: the scene is told each new word at the next drawing, and the first one again.
+    const told = await page.evaluate(async () => {
+      const g = window.game;
+      const first = g.world().quality;
+      const seen = [];
+      for (const word of [...g.graphicsQualities().filter((w) => w !== first), first]) { g.setGraphicsQuality(word); await g.draw(); seen.push([word, g.world().quality]); }
+      return { first, seen };
+    });
+    say(told.seen.length > 1 && told.seen.every(([asked, got]) => asked === got) && told.seen.at(-1)[1] === told.first, `${name}: the scene is told each change of the graphics quality: ${JSON.stringify(told)}`);
+    // The level's land was entered before its scene was drawn; with no pack on disk it answers false and the scene shows its stand-ins.
+    say(!hand.fault && hand.world.level === hand.level && hand.world.entering === false && hand.world.faults.length === 0 && (hand.world.painted || packs.length === 0), `${name}: the painted world in the run: ${JSON.stringify(hand.world)}; packs of the built site [${packs.join(', ')}]`);
     await still(page, `${name}--live--hand`);
 
     // The run's own screens, bound to the run (stills only): the HUD after a pick, Pause on both tabs, the
