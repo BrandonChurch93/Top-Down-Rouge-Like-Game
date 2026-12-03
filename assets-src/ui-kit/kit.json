@@ -172,7 +172,24 @@
       "gloss": "#FFDE78",
       "by_code": true,
       "status": "not judged",
-      "proposal": "by code (G22 way 5). Colours: PROPOSAL: UI17-1 shows no gold fill. Top and bottom are the gold button face of that sheet (rows 377 and 449, MEASURED by the compose tool builder); the gloss is a guess"
+      "proposal": "by code (G22 way 5). Colours: PROPOSAL: UI17-1 shows no gold fill. Top and bottom are the gold button face of that sheet (rows 377 and 449, MEASURED by the compose tool builder); the gloss is a guess",
+      "gloss_strength": 0.85,
+      "gloss_h": 0.12,
+      "gloss_at": 0.22,
+      "gloss_from": {
+        "file": "research/round7/compose/compose.py",
+        "blob": "a014e7210122e8c5e56dff3b9df29787f8adf28a",
+        "lines": [
+          530,
+          544
+        ],
+        "names": [
+          "gloss_strength",
+          "gloss_h",
+          "gloss_at"
+        ],
+        "what": "the compose tool's own value for a ramp whose row of the record names none"
+      }
     },
     "bar.fill.red": {
       "kind": "ramp",
