@@ -258,3 +258,17 @@ Each is marked `PICK` in a comment of `src/sim/loop/` with its plan file and lin
 10. `VIEW_UNITS_PER_L` was named in the loop; revision 1 moved it into the contract.
 
 Numbers typed in the loop and the bed that are units or the bed's own and no number of the game: `S_PER_MIN` (seconds in a minute), `VIEW_UNITS_PER_L` and `STEER_GRID` (the file format's grids), the bed's two seeds, the length of a compass leg of the scripted rider, the sixteen steers and the quarter-radius look ahead of the riders who keep away, the tests' time limits.
+
+## At A's limit (8:33 PM MT, Dec 2, 2026)
+
+The last green is the commit that holds this section: `agent/integration` with main 467c4c2 (the scene, the app, the picks list), B 30eca45, D 9285b0f, E cd3049e, J d96dc48, C af9bfe6. MEASURED on its tree at 8:13 PM: `npm test` exit 0, 118 files, 1578 passed, 20 skipped (138 s); `npm run build` exit 0, dist/ 647 files, 12,250,833 bytes, 0 outside addresses, 0 paths that are not relative; the owed list empty; `npx vitest run tests/sim/integration` inside it: 0 faults in the five runs, the readings as at the green of 8:11 PM.
+
+Not done, for whoever takes the bed next:
+
+1. No run of the bed reaches a Clear by riding (`clear-gold.test.ts` brings one about), and since addendum 005 no run kills the giant: the last fight, the boss's chest and the gold pile are not ridden. A rider strong enough to kill the giant is the riders' (H) work.
+2. Elites are never killed and nothing heals in any run of the bed.
+3. Still open from revision 1: a setting for the stall's length; "Pause clears old input" (exact-rules l.167) is not done by the loop; no headless replay command of `npm`.
+4. The later-revision list above (D's heading on a spawn request, `lessonUntil`, the bearing of a hit; E's `gainXp(0, 'clear')`; the scene's needs) is not written into the contract.
+5. D's `PushShareCall` and C's own type of `pushShare` stand in until main holds the contract's line; then one line each drops them.
+6. C's WEAPONS 4 (a giant's kill effects by health steps, the lead's ruling of 8:05 PM) and anything pushed after 8:10 PM did not go through the bed.
+7. The pinned rider meets no Warcry Rally: the lead ruled that nothing changes (the plan's l.144); the bed prints it and does not test it.
