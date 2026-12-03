@@ -1,0 +1,87 @@
+// Weapon 4, the Longbow (game-plan/BALANCE-weapons.md l.283 to l.327). Aim: Nearest within
+// aim_reach_nearest_L; holds when nothing is in reach. One arrow at the nearest foe, pierce, Chill. Evolved
+// (Bow of the Long Winter): three arrows, one at each of the three nearest, a bonus on big targets, and its
+// hits Freeze outright. Everything of the build counts: Quiver adds arrows at quiver_extra_hit_share,
+// Fletching speed and pierce, Area the arrow's size (not its range).
+import { stepSeconds } from '../contract/index';
+import type { Json, Vec } from '../contract/index';
+import { addChill, aimable, animScale, byNearThenOld, cycle, foes, freeze, hit, inCapsule, isBig, nearestFirst, num, ownList, ownNumber, periodS, row, rowFlag, rowHas } from './frame';
+import type { Fire, WeaponDef } from './frame';
+import { sized } from './shapes';
+
+interface Arrow {
+  [key: string]: Json;
+  x: number; y: number; dx: number; dy: number;
+  /** The flight left in L, and the foes it may still hit. */
+  left: number; hits: number;
+  taken: number[];
+  /** The share of the row's hit it deals (1, or Quiver's), whether Quiver added it, and its shot. */
+  share: number; extra: boolean; shot: number;
+}
+
+/** Loose the arrows of one shot: one at each of the nearest in turn; spare arrows at the nearest again. */
+function loose(f: Fire, arrows: Arrow[]): void {
+  const at = f.state.rider.pos;
+  const targets = nearestFirst(aimable(f.state), at, num('aim_reach_nearest_L'));
+  if (targets.length === 0) return;
+  const own = row(f, 'count');
+  const count = own + f.d.extraCount;
+  for (let i = 0; i < count; i++) {
+    const t = targets[i] ?? targets[0]!;
+    const aim: Vec = { x: t.pos.x - at.x, y: t.pos.y - at.y };
+    const len = Math.hypot(aim.x, aim.y);
+    // A foe on the knight himself: the arrow leaves on the facing.
+    const dx = len === 0 ? f.state.rider.facing : aim.x / len;
+    const dy = len === 0 ? 0 : aim.y / len;
+    arrows.push({
+      x: at.x, y: at.y, dx, dy, left: num('w_longbow_range_L'), hits: 1 + row(f, 'pierce') + f.d.extraPierce, taken: [],
+      share: i < own ? 1 : f.d.more['quiverHitShare'] ?? 1, extra: i >= own, shot: ownNumber(f.own, 'attackNo', 0),
+    });
+  }
+}
+
+function tick(f: Fire): void {
+  const cooldown = row(f, 'cooldown_s');
+  const at = f.state.rider.pos;
+  const inReach = nearestFirst(aimable(f.state), at, num('aim_reach_nearest_L')).length > 0;
+  if (cycle(f, cooldown, inReach)) f.own['loosed'] = false;
+  const arrows = ownList<Arrow>(f.own, 'arrows');
+  const startAt = ownNumber(f.own, 'startAt', -1);
+  const scale = animScale(periodS(f, cooldown), num('w_longbow_anim_s'));
+  if (startAt >= 0 && f.own['loosed'] === false && f.now >= startAt + f.ctx.ticks(num('w_longbow_windup_s') * scale)) {
+    f.own['loosed'] = true;
+    loose(f, arrows);
+  }
+  // Quiver's hits on one foe in one shot (quiver_extra_same_target_cap): pairs of shot and foe.
+  const quiver = ownList<[number, number]>(f.own, 'quiver').filter((q) => q[0] >= ownNumber(f.own, 'attackNo', 0) - 1);
+  const step = row(f, 'speed_L_s') * f.d.flightSpeedMult * stepSeconds();
+  const radius = sized(f, num('w_longbow_arrow_radius_L'));
+  const live: Arrow[] = [];
+  for (const a of arrows) {
+    const go = Math.min(step, a.left);
+    const from: Vec = { x: a.x, y: a.y };
+    a.x += a.dx * go;
+    a.y += a.dy * go;
+    a.left -= go;
+    const met = foes(f.state).filter((e) => !a.taken.includes(e.id) && inCapsule(e, from.x, from.y, a.x, a.y, radius)).sort(byNearThenOld(from));
+    for (const e of met) {
+      if (a.hits <= 0) break;
+      if (a.extra) {
+        if (quiver.filter((q) => q[0] === a.shot && q[1] === e.id).length >= num('quiver_extra_same_target_cap')) continue;
+        quiver.push([a.shot, e.id]);
+      }
+      a.taken.push(e.id);
+      a.hits -= 1;
+      const big = rowHas(f, 'big_bonus') && isBig(e) ? 1 + row(f, 'big_bonus') : 1;
+      hit(f, e, row(f, 'damage'), { local: a.share * big });
+      const chill = rowHas(f, 'chill_stacks') ? row(f, 'chill_stacks') : 0;
+      if (chill > 0) addChill(f, e, chill);
+      if (rowFlag(f, 'freeze')) freeze(f, e);
+    }
+    if (a.hits > 0 && a.left > 0) live.push(a);
+  }
+  f.own['arrows'] = live;
+  f.own['quiver'] = quiver;
+}
+
+export const longbow: WeaponDef = { id: 'longbow', key: 'longbow', prefix: 'w', tick };
