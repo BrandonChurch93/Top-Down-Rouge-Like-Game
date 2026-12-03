@@ -14,6 +14,16 @@ shown.test.ts; hold.test.ts, over-ride.test.ts, ride-suite.ts) and nothing else.
 MEASURED on this head before the whole run, 5:20 AM MT: tsc 0; tests/sim/boss/lords 35 files, 511 passed, 0
 failed (Rev 9: 33 files, 475).
 
+RED ONCE, and mended: the whole run on a5103d90 (5:22 to 5:32 AM MT) was red on one test, tests/engine-math.test.ts
+"no file outside the owed list has a fault": `Math.cos` and `Math.sin` in beats.ts `placeOf` (348 files
+passed, 1 failed; 4,723 tests passed, 1 failed). The commit after a5103d90 reads `cos` and `sin` from
+src/core/math, in beats.ts and in the test's own second writing of the place. a5103d90 was never mailed as a
+rev. With L2's head 407abf7b merged over a5103d90 in a scratch, never pushed: clean by git, tsc 0,
+tests/sim/boss/lords 36 files, 545 passed.
+
+ALSO PUSHED, by the lead's order of 5:22 AM MT: LORD LIMIT 9657be0e, one commit on 4972807e on its own branch
+agent/lords-limit (this branch never rewinds), the two files of the clock's limit alone; the same text as here.
+
 What it holds:
 
 - LORD BEATS, `attackBeat` (contract 3, V1 and V6): the row "J, boss, and the lords" is now whole on the

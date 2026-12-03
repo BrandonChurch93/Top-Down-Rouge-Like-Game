@@ -4,6 +4,7 @@
 // the state's own list of hazards (never at the frame's lists), works out what began, went live and ended in
 // that tick, and holds the events sent against it. Nothing of the game is typed here.
 import { describe, expect, it } from 'vitest';
+import { cos, sin } from '../../../../src/core/math';
 import type { DamageClass, Hazard, Shape, SimEvent, Vec } from '../../../../src/sim/contract/index';
 import { hasLord, lordOf, lordRest } from '../../../../src/sim/boss/lords/frame';
 import { marksOf, placeOf, sayMarks } from '../../../../src/sim/boss/lords/beats';
@@ -42,7 +43,7 @@ function middle(s: Shape): Vec {
   if (s.kind === 'capsule') return { x: s.x0 + (s.x1 - s.x0) / 2, y: s.y0 + (s.y1 - s.y0) / 2 };
   if (s.kind === 'sector') {
     const away = s.rInner + (s.rOuter - s.rInner) / 2;
-    return { x: s.x + away * Math.cos(s.dir), y: s.y + away * Math.sin(s.dir) };
+    return { x: s.x + away * cos(s.dir), y: s.y + away * sin(s.dir) };
   }
   return { x: s.x, y: s.y };
 }
