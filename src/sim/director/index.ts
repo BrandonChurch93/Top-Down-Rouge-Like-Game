@@ -1,0 +1,360 @@
+// S5, the director (work/PHASE-1-MAP.md, 3.1): the budget, the minute plan with its profiles and the
+// owed-count rule, the caps and the toughness conversion, the spawn places, the elite slots, the events, the
+// withdrawal and the return of the elites. It never imports the enemies' folder: it calls
+// ctx.modules.enemies.spawn and reads bodies by their data ids.
+import { enemyById } from '../contract/index';
+import type { Ctx, DataId, DirectorModule, Enemy, EnemyForm, JsonObject, LevelData, State, Vec } from '../contract/index';
+import { baseHp, bodyRadius, budgetAt, eliteSlots, hpGrowth, inClearWindow, lessonBeatS, minutePlan, owedCounts, owedSlot, taughtBodies } from './plan-of-level';
+import type { MinutePlan } from './plan-of-level';
+import { stampedeLaneWidthL } from './plan';
+
+export * from './plan-of-level';
+export { eliteSlotBodies, stampedeLaneWidthL } from './plan';
+
+/** The events that run (ruling O4): the stampede, the ring and the ambush; no gold runner before level 6. */
+export const EVENT_KINDS = ['stampede', 'ring', 'ambush'] as const;
+export type EventKind = (typeof EVENT_KINDS)[number];
+
+/** Degrees in half a turn: a unit of angle, not a number of the game. */
+const HALF_TURN_DEG = 180;
+
+/** An event between its warning and its landing. */
+interface Pending extends JsonObject {
+  kind: EventKind;
+  /** The tick its bodies land. */
+  at: number;
+  size: number;
+  body: DataId;
+  hpClass: string;
+  /** Where it is centred, and its bearing (the lane's heading, the ring's open gap, the ambush's first place). */
+  x: number;
+  y: number;
+  angle: number;
+}
+
+/** The director's own bag (state.director.own). */
+interface Own {
+  /** The budget of arrivals not yet spent, in bodies. */
+  acc: number;
+  /** The minute the counts belong to, and the arrivals so far in each slot. */
+  minute: number;
+  arrivals: number[];
+  /** The tick the lesson beat ends (0 when none ran). The enemies read it for the Cut-in's lesson cap. */
+  lessonUntil: number;
+  /** The live elites in arrival order. */
+  elites: { id: number; slot: number }[];
+  /** The elite slots that fell due and wait (a boss took priority, or a clear window). */
+  queue: number[];
+  /** No queued elite arrives before this tick, and the next held elite returns at this tick. */
+  resumeAt: number;
+  returnAt: number;
+  /** The wave second each event kind is next due, and the wave tick the last event started. */
+  next: Record<string, number>;
+  lastEvent: number;
+  pending: Pending[];
+  /** The health the cap's stopped budget has turned into so far. */
+  toughness: number;
+}
+
+const ownOf = (state: State): Own => state.director.own as unknown as Own;
+
+function levelOf(state: State, ctx: Ctx): LevelData {
+  return ctx.data.level(state.meta.start.level);
+}
+
+function waveS(state: State, ctx: Ctx): number {
+  return state.clock.wave / ctx.data.stepHz;
+}
+
+/** How far a box lies past the edge of the view (0 or less: some of it is inside). */
+function pastEdge(state: State, pos: Vec, radius: number): number {
+  return Math.max(Math.abs(pos.x - state.view.x) - state.view.w / 2 - radius, Math.abs(pos.y - state.view.y) - state.view.h / 2 - radius);
+}
+
+/** The bodies the enemies module moves that are on the field. */
+function bodies(state: State): Enemy[] {
+  return state.enemies.filter((e) => e.owner === 'enemies' && !e.gone);
+}
+
+/**
+ * The caps (BALANCE.md l.297 to l.301). PICK (the plan names "Cap, ordinary" and "Cap during an event" and says
+ * no more of which bodies each one counts): the arrivals of the waves and the elites stop at the ordinary
+ * cap, counted over every body of the field; only the bodies of an event may take the count past it, up to the
+ * event's cap.
+ */
+export function ordinaryCap(state: State): number {
+  return state.meta.capRow.ordinary;
+}
+
+/** The rider's heading: where he rides, or where he faces when he stands still. */
+function heading(state: State): number {
+  const v = state.rider.vel;
+  return v.x !== 0 || v.y !== 0 ? Math.atan2(v.y, v.x) : state.rider.facing > 0 ? 0 : Math.PI;
+}
+
+/**
+ * A spawn place (BALANCE.md l.336 to l.339; BALANCE-feel.md l.398): on a ring just outside the screen edge, the
+ * whole body spawn_ring_margin_L past it; spawn_ahead_share of the places fall in the arc of spawn_ahead_arc_deg
+ * ahead of the rider's heading, the others anywhere round the ring. Two numbers of the stream `spawn.place` each.
+ */
+export function spawnPlace(state: State, ctx: Ctx, radius: number): Vec {
+  const stream = ctx.stream('spawn.place');
+  const ahead = stream.next() < ctx.data.number('spawn_ahead_share');
+  const u = stream.next();
+  const arc = (ctx.data.number('spawn_ahead_arc_deg') * Math.PI) / HALF_TURN_DEG;
+  const angle = ahead ? heading(state) + (u - 1 / 2) * arc : u * 2 * Math.PI;
+  return edgePoint(state, angle, ctx.data.number('spawn_ring_margin_L') + radius);
+}
+
+/** The point where a ray from the view's centre crosses the view's rectangle grown by `out` on every side. */
+function edgePoint(state: State, angle: number, out: number): Vec {
+  const hx = state.view.w / 2 + out;
+  const hy = state.view.h / 2 + out;
+  const cx = Math.cos(angle);
+  const cy = Math.sin(angle);
+  const t = Math.min(cx === 0 ? Infinity : hx / Math.abs(cx), cy === 0 ? Infinity : hy / Math.abs(cy));
+  return { x: state.view.x + cx * t, y: state.view.y + cy * t };
+}
+
+function request(state: State, ctx: Ctx, body: DataId, form: EnemyForm, pos: Vec, slot: number, hp: number | null = null, hpMult: number | null = null): Enemy {
+  const mult = hpMult ?? hpGrowth(ctx.data, levelOf(state, ctx), waveS(state, ctx));
+  return ctx.modules.enemies.spawn(state, ctx, { body, form, pos, hpMult: mult, hp, slot });
+}
+
+/** Make room under the cap for a scripted body: the newest ordinary body off screen leaves in silence. */
+function makeRoom(state: State, ctx: Ctx): void {
+  const all = bodies(state);
+  if (all.length < ordinaryCap(state)) return;
+  const ordinary = all.filter((e) => e.form === 'regular');
+  const out = [...ordinary].reverse().find((e) => pastEdge(state, e.pos, e.radius) >= 0) ?? ordinary[ordinary.length - 1];
+  if (out) ctx.modules.enemies.remove(state, ctx, out.id, 'silent');
+}
+
+function arriveElite(state: State, ctx: Ctx, slot: number): void {
+  const level = levelOf(state, ctx);
+  const def = eliteSlots(ctx.data, level)[slot];
+  if (!def) return;
+  makeRoom(state, ctx);
+  const e = request(state, ctx, def.body, def.form, spawnPlace(state, ctx, bodyRadius(ctx.data, def.hpClass, def.form)), slot);
+  ownOf(state).elites.push({ id: e.id, slot });
+  ctx.emit({ type: 'eliteArrived', id: e.id, body: e.body, slot });
+}
+
+/** The events: a kind that is due starts its warning; a warning that is over lands its bodies. */
+function runEvents(state: State, ctx: Ctx, level: LevelData): void {
+  const own = ownOf(state);
+  const data = ctx.data;
+  const tick = state.clock.tick;
+  const now = waveS(state, ctx);
+  const taught = taughtBodies(data, level);
+
+  // PICK (BALANCE.md l.330): "no two within ev_min_gap_s" and "none in ev_boss_clear_s before a boss warning"
+  // are read as: a due event waits, and starts on the first tick both hold.
+  const gapOver = own.lastEvent < 0 || state.clock.wave - own.lastEvent >= ctx.ticks(data.number('ev_min_gap_s'));
+  const bossNear = level.fights.some((f, i) => !state.fightsDone.includes(i) && f.atS >= now && f.atS - now <= data.number('ev_boss_clear_s'));
+  const kind = gapOver && !bossNear ? EVENT_KINDS.find((k) => now >= own.next[k]!) : undefined;
+  if (kind) {
+    const stream = ctx.stream('spawn.event');
+    const range = data.tables.settings[`ev_${kind}_size`].value as { from: number; to: number };
+    const size = range.from + stream.int(range.to - range.from + 1);
+    // The bodies (BALANCE.md l.325 to l.327; ruling O4: the taught bodies): the ring is Fodder; the stampede
+    // Fodder or Light, by a draw; the ambush Light. A class the level has not taught falls to its first body.
+    const fodder = taught.find((b) => b.hpClass === 'Fodder') ?? taught[0]!;
+    const light = taught.find((b) => b.hpClass === 'Light') ?? taught[0]!;
+    const body = kind === 'ring' ? fodder : kind === 'ambush' ? light : [fodder, light][stream.int(2)]!;
+    own.pending.push({
+      kind, at: tick + ctx.ticks(data.number(`ev_${kind}_warn_s`)), size, body: body.id, hpClass: body.hpClass,
+      x: state.rider.pos.x, y: state.rider.pos.y, angle: stream.next() * 2 * Math.PI,
+    });
+    // PICK (BALANCE.md l.325): the stampede comes "about" every ev_stampede_every_s; it is taken as written.
+    own.next[kind] = own.next[kind]! + data.number(`ev_${kind}_every_s`);
+    own.lastEvent = state.clock.wave;
+    ctx.emit({ type: 'eventStarted', kind });
+  }
+
+  const landing = own.pending.filter((p) => p.at <= tick);
+  if (landing.length === 0) return;
+  own.pending = own.pending.filter((p) => p.at > tick);
+  for (const p of landing) land(state, ctx, p);
+}
+
+/** Land an event's bodies, never past the event's cap. */
+function land(state: State, ctx: Ctx, p: Pending): void {
+  const data = ctx.data;
+  const room = Math.max(0, state.meta.capRow.event - bodies(state).length);
+  const size = Math.min(p.size, room);
+  const r = bodyRadius(data, p.hpClass, 'event');
+  const out = data.number('spawn_ring_margin_L') + r;
+  const reach = Math.hypot(state.view.w, state.view.h) / 2 + out;
+  const cx = Math.cos(p.angle);
+  const cy = Math.sin(p.angle);
+  for (let i = 0; i < size; i++) {
+    let pos: Vec;
+    if (p.kind === 'stampede') {
+      // Rows of bodies off screen behind the lane's entry, side by side over the lane's width, heading down
+      // the lane through the place the rider stood at the warning. No draw: the rows are laid in order.
+      const width = stampedeLaneWidthL();
+      const columns = Math.max(1, Math.floor(width / (2 * r)));
+      const side = ((i % columns) + 1 / 2) * (width / columns) - width / 2;
+      const back = reach + Math.hypot(p.x - state.view.x, p.y - state.view.y) + Math.floor(i / columns) * 2 * r;
+      pos = { x: p.x - cx * back - cy * side, y: p.y - cy * back + cx * side };
+    } else if (p.kind === 'ring') {
+      // A circle round the rider, off screen, with the gap of ev_ring_gap_L left open at the drawn bearing.
+      const gap = data.number('ev_ring_gap_L') / reach;
+      const a = p.angle + gap / 2 + ((2 * Math.PI - gap) * (i + 1 / 2)) / size;
+      pos = { x: state.rider.pos.x + Math.cos(a) * reach, y: state.rider.pos.y + Math.sin(a) * reach };
+    } else {
+      // PICK (BALANCE.md l.327, "a group lands near the knight"): the plan gives no distance; the places lie on
+      // a circle round where the rider stood at the warning, as far as he rides in the warning's time.
+      const d = data.number('ev_ambush_warn_s') * state.build.derived.mountSpeed;
+      const a = p.angle + (2 * Math.PI * i) / size;
+      pos = { x: p.x + Math.cos(a) * d, y: p.y + Math.sin(a) * d };
+    }
+    const e = request(state, ctx, p.body, 'event', pos, -1);
+    // A stand-in: SpawnRequest holds no heading. The director gives a stampede body its heading as its
+    // velocity on the tick it spawns; the enemies keep it.
+    if (p.kind === 'stampede') e.vel = { x: cx, y: cy };
+  }
+}
+
+/** The ordinary arrivals of this tick. */
+function runWaves(state: State, ctx: Ctx, level: LevelData, plan: MinutePlan): void {
+  const own = ownOf(state);
+  const data = ctx.data;
+  const now = waveS(state, ctx);
+  const budget = budgetAt(data, level, now, state.fightsDone);
+  own.acc += budget.flowPerS / data.stepHz;
+  // Each second the director fills topup_share_per_s of the shortfall under the minimum (the model's order:
+  // the flow, then the top-up).
+  if (state.clock.wave % data.stepHz === 0) {
+    const short = budget.aliveMin - (state.director.alive + own.acc);
+    if (short > 0) own.acc += short * data.number('topup_share_per_s');
+  }
+  if (plan.slots.length === 0) {
+    own.acc = 0;
+    return;
+  }
+  const shares = plan.slots.map((s) => s.share);
+  const growth = hpGrowth(data, level, now);
+  let stopped = 0;
+  let count = bodies(state).length;
+  while (own.acc >= 1) {
+    own.acc -= 1;
+    const at = owedSlot(shares, own.arrivals);
+    const slot = plan.slots[at]!;
+    if (count >= ordinaryCap(state)) {
+      // The cap stops the director: the budget it could not spawn becomes health (cap_toughness_convert).
+      state.director.unspawned += 1;
+      stopped += baseHp(data, slot.hpClass, 'regular') * growth;
+      continue;
+    }
+    request(state, ctx, slot.body, 'regular', spawnPlace(state, ctx, bodyRadius(data, slot.hpClass, 'regular')), at);
+    own.arrivals[at] = (own.arrivals[at] ?? 0) + 1;
+    state.director.alive += 1;
+    count += 1;
+  }
+  state.director.owed = owedCounts(shares, own.arrivals);
+  if (stopped > 0 && data.on('cap_toughness_convert')) {
+    // Every alive ordinary enemy gets health in proportion to its own (BALANCE.md l.309).
+    const alive = bodies(state).filter((e) => e.form === 'regular');
+    const sum = alive.reduce((a, e) => a + e.maxHp, 0);
+    if (sum > 0) {
+      for (const e of alive) {
+        const add = (e.maxHp / sum) * stopped;
+        e.maxHp += add;
+        e.hp += add;
+      }
+      own.toughness += stopped;
+    }
+  }
+}
+
+export const director: DirectorModule = {
+  init(state: State, ctx: Ctx): void {
+    const data = ctx.data;
+    const next: Record<string, number> = {};
+    for (const kind of EVENT_KINDS) next[kind] = data.number(`ev_${kind}_first_s`);
+    const own: Own = {
+      acc: 0, minute: -1, arrivals: [], lessonUntil: 0, elites: [], queue: [], resumeAt: 0, returnAt: 0,
+      next, lastEvent: -1, pending: [], toughness: 0,
+    };
+    state.director.own = own as unknown as JsonObject;
+  },
+
+  spawn(state: State, ctx: Ctx): void {
+    const own = ownOf(state);
+    const data = ctx.data;
+    const tick = state.clock.tick;
+    const level = levelOf(state, ctx);
+    const all = bodies(state);
+    const ordinary = all.filter((e) => e.form === 'regular');
+    state.director.alive = ordinary.length;
+    state.director.onScreen = all.filter((e) => pastEdge(state, e.pos, e.radius) < 0).length;
+    own.elites = own.elites.filter((x) => {
+      const e = enemyById(state, x.id);
+      return e !== undefined && !e.gone;
+    });
+
+    // The elite slots that fall due are noted even while the clock is held: a boss takes priority (LR4).
+    for (const slot of state.due.elites) {
+      own.queue.push(slot);
+      state.director.eliteSlot = Math.max(state.director.eliteSlot, slot + 1);
+    }
+    // During a boss warning and a fight the spawn queue stands (ENEMIES-behaviours.md l.697).
+    if (state.clock.held !== 'none' || state.due.bossWarning !== null) {
+      own.pending = [];
+      return;
+    }
+
+    // The minute plan: the counts start anew at a minute change (ENEMIES-behaviours.md l.647).
+    const plan = minutePlan(data, level, state.clock.minute);
+    if (own.minute !== state.clock.minute) {
+      const first = own.minute < state.clock.minute;
+      own.minute = state.clock.minute;
+      own.arrivals = plan.slots.map(() => 0);
+      if (plan.lessonBeat && first) own.lessonUntil = tick + ctx.ticks(lessonBeatS(data));
+    }
+
+    // The elites: a held one returns, one every elite_return_gap_s; a due one arrives outside the clear windows.
+    const now = waveS(state, ctx);
+    if (state.director.heldElites.length > 0 && tick >= own.returnAt) {
+      const held = state.director.heldElites.shift()!;
+      const def = eliteSlots(data, level)[held.slot]!;
+      makeRoom(state, ctx);
+      const base = baseHp(data, def.hpClass, def.form);
+      const e = request(state, ctx, held.body, def.form, spawnPlace(state, ctx, bodyRadius(data, def.hpClass, def.form)), held.slot, held.hp, held.maxHp / base);
+      own.elites.push({ id: e.id, slot: held.slot });
+      own.returnAt = tick + ctx.ticks(data.number('elite_return_gap_s'));
+      ctx.emit({ type: 'eliteReturned', id: e.id, body: e.body, hp: e.hp });
+    }
+    if (own.queue.length > 0 && tick >= own.resumeAt && !inClearWindow(data, level, now)) {
+      for (const slot of own.queue) arriveElite(state, ctx, slot);
+      own.queue = [];
+    }
+
+    runEvents(state, ctx, level);
+    runWaves(state, ctx, level, plan);
+  },
+
+  withdrawElites(state: State, ctx: Ctx): void {
+    // LR4: an elite alive at a warning withdraws with its health, in arrival order, and drops no chest.
+    const own = ownOf(state);
+    for (const x of own.elites) {
+      const e = enemyById(state, x.id);
+      if (!e || e.gone) continue;
+      state.director.heldElites.push({ body: e.body, hp: e.hp, maxHp: e.maxHp, slot: x.slot });
+      ctx.emit({ type: 'eliteWithdrawn', id: e.id, body: e.body, hp: e.hp });
+      ctx.modules.enemies.remove(state, ctx, e.id, 'withdrawn');
+    }
+    own.elites = [];
+    own.pending = [];
+  },
+
+  resume(state: State, ctx: Ctx): void {
+    // A middle boss is dead: a spawn the fight held waits elite_resume_delay_s; the held elites return from
+    // now, in the order they arrived, one every elite_return_gap_s.
+    const own = ownOf(state);
+    own.resumeAt = state.clock.tick + ctx.ticks(ctx.data.number('elite_resume_delay_s'));
+    own.returnAt = state.clock.tick;
+  },
+};
