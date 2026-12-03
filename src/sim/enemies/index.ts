@@ -702,10 +702,13 @@ const isElite = (e: Enemy): boolean => e.form === 'elite' || e.form === 'namedEl
  * has zero movement"; ENEMIES-behaviours.md l.84, "heel planted", "Feet do not lunge"; l.171, "without moving
  * the feet anchor"): the cone lies where it was laid and the body stays under it. The Recovery is no such
  * pose (l.85, "Ordinary knockback and no extra damage").
- * PICK (BUILD-31 item 7 (f) reads the wind-up by l.83, "W1 halts lead foot", as not planted, with the table's
- * push; l.36 says "the body stays planted for the tell", and the manager's BUILD-26 point 3 built it so): the
- * tell stays planted, as l.36 and the code had it; the lead put l.36 against l.83 to the manager (12:37 PM
- * MT). To undo: `ai.st === 'strike'` on the last line.
+ * The tell is planted by ruling (the manager's BUILD-34, point 2, Dec 3, 2026, 2:20 PM MT: "a push moves no
+ * regular through the tell and the strike of the moves l.36 names, the close strikes and the shots whose
+ * wind-up is the warning"; "l.83's `W1 halts lead foot` draws that planting; it is no leave to move"; her
+ * sentence of BUILD-31 7 (f) that the wind-up keeps the table's push is withdrawn). The cards of the module's
+ * own code are of those moves, each of them (Hook, Cut-in, Shield Shove); a hand says its own (Hand.planted),
+ * and a hand that says nothing keeps the class's push in its tell (tests/sim/enemies/tell-planted.test.ts
+ * names every body of the rosters on either side).
  */
 function planted(e: Enemy): boolean {
   if (e.owner !== 'enemies') return false;
