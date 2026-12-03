@@ -880,6 +880,18 @@
         "line": 101,
         "words": "| 0.50 x requested distance |"
       },
+      "heavy_shieldbearer_GuardArc_deg": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "how": "the plan's words \"`GuardArc` <n> degrees full centred on its facing\" (pipeline/views.where.tsv line 90)",
+        "line": 163,
+        "words": "`GuardArc` 100 degrees full centred on its facing"
+      },
+      "heavy_shieldbearer_tougher_tier_GuardArc_deg": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "how": "the plan's words \"Tougher tier stays Heavy and uses a <n>-degree `GuardArc`\" (pipeline/views.where.tsv line 91)",
+        "line": 175,
+        "words": "Tougher tier stays Heavy and uses a 120-degree `GuardArc`"
+      },
       "lesson_beat_s": {
         "file": "game-plan/ENEMIES-behaviours.md",
         "how": "the plan's words \"The <n> s `lesson_beat_s` reserves\" (pipeline/views.where.tsv line 13)",
