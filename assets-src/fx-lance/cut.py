@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""Cuts the Knight's Lance's thrust out of the sheet the picture tool returned (original/t1_lance.png, bytes
-untouched) into three pieces (pieces/): the point, the streak behind it, the afterimage.
+"""Cuts the Knight's Lance's thrust out of the sheet the picture tool returned (original/t2_lance.png, bytes
+untouched; take 2, the warm burst; take 1's sheet stays beside it, cut by this script as it stood at 5a1c581a)
+into three pieces (pieces/): the burst at the point, the streak behind it, the afterimage.
 
 Run from the repository's root or from this folder: python3 assets-src/fx-lance/cut.py
 
@@ -9,9 +10,10 @@ What it does, and nothing else:
      the brightest of the three channels less the floor of the black, and the colour is divided by that alpha,
      so that colour times alpha is the painted pixel again (as assets-src/fx-steel/cut.py does);
   2. the upper half is the thrust, the lower half its afterimage (the prompt's two pieces);
-  3. the thrust is parted at TIP_BACK pixels behind the flare's heart: what is in front is `thrust-tip`, laid
-     TIP_LEN pixels long (its long fore ray shortened, so the point is not most of a short lane; its height
-     untouched); what is behind is `thrust-body`, which the code stretches to the lane's length, so the script
+  3. the thrust is parted at TIP_BACK pixels behind the flare's heart (the column with the most white-hot
+     paint), where the flame of the burst ends and the even band begins: what is in front is `thrust-tip`, laid
+     TIP_LEN pixels long (the burst drawn shorter along the lane, so it is a burst at the point and not most
+     of a short lane; its height untouched); what is behind is `thrust-body`, which the code stretches to the lane's length, so the script
      lays it BODY_LEN pixels long (shrunk along its length only; its height untouched);
   4. the afterimage is laid AFTER_LEN pixels long the same way;
   5. each piece is set on one square canvas (CANVAS) with its origin on the canvas's middle: the tip's origin
@@ -25,12 +27,13 @@ from PIL import Image
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-SHEET = 'original/t1_lance.png'
+SHEET = 'original/t2_lance.png'
 CANVAS = 1024
 BLACK_FLOOR = 6      # MEASURED on the sheet: its black is 0 to 1; 6 leaves the faintest haze out
 SEEN = 24            # an alpha that counts as paint when a box is measured
-TIP_BACK = 60        # PICK: the tip is the flare and this many pixels of the streak behind its heart
-TIP_LEN = 128        # PICK: two thirds of the painted 191: the fore ray shortened
+TIP_BACK = 540       # PICK, MEASURED on the sheet: the burst's flame reaches this far behind the flare's heart; behind it the band is even
+WHITE_HOT = 235      # a pixel whose three channels are all this bright is the white-hot heart
+TIP_LEN = 260        # PICK: the painted burst (about 620 long) drawn at about four tenths of its length: a burst at the point
 BODY_LEN = 480       # PICK: under half the canvas, so the body lies whole to the left of its origin
 AFTER_LEN = 480
 
@@ -71,14 +74,16 @@ def place(px, ox, oy):
 def main():
     path = os.path.join(HERE, SHEET)
     sha = hashlib.sha256(open(path, 'rb').read()).hexdigest()
-    px = glow_to_alpha(np.array(Image.open(path).convert('RGB')), BLACK_FLOOR)
+    rgb = np.array(Image.open(path).convert('RGB'))
+    px = glow_to_alpha(rgb, BLACK_FLOOR)
     half = px.shape[0] // 2
     upper, lower = px[:half], px[half:]
     x0, y0, x1, y1 = box(upper)
     thrust = upper[y0:y1, x0:x1]
-    # the flare's heart: the column where the paint stands tallest; the streak's middle line: the brightest row
+    # the flare's heart: the column with the most white-hot paint; the streak's middle line: the brightest row
     tall = (thrust[:, :, 3] > SEEN).sum(axis=0)
-    heart = int(np.argmax(tall))
+    white = (rgb[:half][y0:y1, x0:x1].min(axis=2) >= WHITE_HOT).sum(axis=0)
+    heart = int(np.argmax(white))
     mid = int(np.argmax(thrust[:, :heart - TIP_BACK, 3].astype(np.int64).sum(axis=1)))
     # the streak's height where the tip begins (alpha over a sixth: the band, not its haze): the code's measure
     band = int((thrust[:, heart - TIP_BACK, 3] > 42).sum())
@@ -94,7 +99,7 @@ def main():
         'after': place(squeeze(after, AFTER_LEN), AFTER_LEN, after_mid),
     }
     index = {'sheet': SHEET, 'sha256': sha, 'canvas': CANVAS, 'thrustBox': [x0, y0, x1, y1], 'heart': x0 + heart, 'middleRow': y0 + mid,
-             'bandPx': band, 'tipPxPainted': int(tip.shape[1]), 'tipPx': TIP_LEN, 'bodyPxPainted': int(body.shape[1]), 'bodyPx': BODY_LEN,
+             'bandPx': band, 'burstPx': int(tall[cut:].max()), 'tipPxPainted': int(tip.shape[1]), 'tipPx': TIP_LEN, 'bodyPxPainted': int(body.shape[1]), 'bodyPx': BODY_LEN,
              'afterBox': [ax0, ay0 + half, ax1, ay1 + half], 'afterPxPainted': int(after.shape[1]), 'afterPx': AFTER_LEN, 'pieces': {}}
     for name, canvas in pieces.items():
         Image.fromarray(canvas, 'RGBA').save(os.path.join(HERE, 'pieces', name + '.png'))

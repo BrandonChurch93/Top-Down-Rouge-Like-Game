@@ -175,12 +175,33 @@ describe('the painter of the knight on the Destrier', () => {
     }
   });
 
+  it('never lays a rider of no width between two ticks either (the scene draws at any share of a tick): at every quarter of every tick of a turn, and of a turn inside a turn, each layer is at least one part in the flip\'s ticks of its width, and as wide as on the whole tick', () => {
+    const flip = Math.round(settingNumber('facing_flip_s') * hz);
+    const least = 1 / flip;
+    const turns: Partial<WorldItem>[] = [{ facing: -1, since: 149 }, { facing: 1, since: 149 }];
+    for (let k = 1; k < flip; k++) turns.push({ facing: -1, since: 149, sinceBefore: 149 - k });
+    for (const over of turns) {
+      for (let n = 0; n < flip + 2; n++) {
+        const whole = paint(over, 149 + n).slice(1).map((l) => l.sx);
+        for (const share of [0, 0.25, 0.5, 0.75, 0.999]) {
+          const laid = paint(over, 149 + n + share).slice(1);
+          expect(laid.length).toBeGreaterThan(0);
+          for (const l of laid) expect(Math.abs(l.sx)).toBeGreaterThanOrEqual(least - 1e-9);
+          expect(laid.map((l) => l.sx)).toEqual(whole);
+        }
+      }
+    }
+    // Q1's measure: seed 20261202, the knight 2 ticks into a turn begun at tick 149, the picture drawn half way to the next tick
+    const q1 = paint({ facing: -1, since: 149 }, 151.5).slice(1);
+    for (const l of q1) expect(l.sx).not.toBe(0);
+  });
+
   it('takes a turn begun inside an unfinished turn up where that one stood, where the scene names the turn before (sinceBefore): no jump of width, and none of no width', () => {
     const ticks = settingNumber('facing_flip_s') * hz;
     const back = Math.floor(ticks / 2);
     // he turns to the left at 200 and back to the right before that turn is done
     const first = (tick: number) => poseAt(item({ facing: -1, since: 200 }), tick).width;
-    const second = (tick: number) => poseAt(item({ facing: 1, since: 200 + back, sinceBefore: 200 } as Partial<WorldItem>), tick).width;
+    const second = (tick: number) => poseAt(item({ facing: 1, since: 200 + back, sinceBefore: 200 }), tick).width;
     const widths = [1];
     for (let t = 200; t < 200 + back; t += 1) widths.push(first(t));
     for (let t = 200 + back; t <= 200 + back + ticks; t += 1) widths.push(second(t));
@@ -190,11 +211,44 @@ describe('the painter of the knight on the Destrier', () => {
     expect(Math.min(...widths)).toBeGreaterThan(0);
     expect(second(200 + 2 * back - 1)).toBeLessThan(1);
     expect(second(200 + 2 * back)).toBe(1);
-    // without the name of the turn before, the second turn starts from the old facing whole (today's scene)
+    // without the name of the turn before, the second turn starts from the old facing whole
     expect(poseAt(item({ facing: 1, since: 200 + back }), 200 + back).width).toBeCloseTo(-1 + 1 / ticks, 9);
     // a turn before that was long done changes nothing
     for (let t = 300; t <= 300 + ticks; t += 1)
-      expect(poseAt(item({ facing: 1, since: 300, sinceBefore: 300 - ticks } as Partial<WorldItem>), t).width).toBe(poseAt(item({ facing: 1, since: 300 }), t).width);
+      expect(poseAt(item({ facing: 1, since: 300, sinceBefore: 300 - ticks }), t).width).toBe(poseAt(item({ facing: 1, since: 300 }), t).width);
+  });
+
+  it('takes a third turn inside the second, and every turn of a row, up where he stood, where the scene gives the tick a whole flip would have begun (turnFrom, asked of the scene): on every row of five turns 1 to 7 ticks apart no jump of width and none of no width, at any quarter of a tick', () => {
+    const T = settingNumber('facing_flip_s') * hz;
+    // the rule as it was mailed to the scene's builder: on the tick `now` his facing changes
+    const turnFrom = (before: number | undefined, now: number): number => now - (T - (before === undefined ? T : Math.min(T, now - before)));
+    const gaps = [1, 2, 3, 4, 5, 6, 7];
+    let rows = 0;
+    for (const a of gaps) for (const b of gaps) for (const c of gaps) for (const d of gaps) {
+      rows += 1;
+      const at = [100, 100 + a, 100 + a + b, 100 + a + b + c, 100 + a + b + c + d];
+      let facing: 1 | -1 = 1, since: number | undefined, from: number | undefined, last = 1;
+      for (let tick = 98; tick <= at[4]! + T + 1; tick += 1) {
+        if (at.includes(tick)) { facing = facing === 1 ? -1 : 1; from = turnFrom(from, tick); since = tick; }
+        const it = item(since === undefined ? { facing } : { facing, since, turnFrom: from } as Partial<WorldItem>);
+        const w = poseAt(it, tick).width;
+        expect(Math.abs(w)).toBeGreaterThan(0);
+        expect(Math.abs(w - last), `turns at ${at.join(', ')}, tick ${tick}`).toBeLessThanOrEqual(2 / T + 1e-9);
+        for (const share of [0.25, 0.5, 0.75]) expect(poseAt(it, tick + share).width).toBe(w);
+        last = w;
+      }
+      // whole at his last facing once the last turn's flip is run
+      expect(last).toBe(facing);
+    }
+    expect(rows).toBe(gaps.length ** 4);
+    // one turn inside one turn: the same widths as by sinceBefore, tick for tick
+    for (let back = 1; back < T; back += 1)
+      for (let tick = 200 + back; tick <= 200 + back + T; tick += 1)
+        expect(poseAt(item({ facing: 1, since: 200 + back, turnFrom: turnFrom(200, 200 + back) } as Partial<WorldItem>), tick).width)
+          .toBeCloseTo(poseAt(item({ facing: 1, since: 200 + back, sinceBefore: 200 }), tick).width, 9);
+    // a lone turn: turnFrom is `since`, and the widths are the plain flip's
+    for (let tick = 300; tick <= 300 + T; tick += 1)
+      expect(poseAt(item({ facing: -1, since: 300, turnFrom: turnFrom(undefined, 300) } as Partial<WorldItem>), tick).width).toBe(poseAt(item({ facing: -1, since: 300 }), tick).width);
   });
 
   it('flips at once where the scene gives no tick of the turn (Reduce motion, R18): the full width of the new facing on the first tick, the same layers, no squash', () => {
