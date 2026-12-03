@@ -110,10 +110,10 @@
     "faults": [],
     "ground": true,
     "counts": {
-      "parts": 360,
+      "parts": 359,
       "pool": 395,
       "dynamicShapes": 1,
-      "pictures": 359,
+      "pictures": 358,
       "standIns": 6,
       "standInIds": [
         "level.enemy",
