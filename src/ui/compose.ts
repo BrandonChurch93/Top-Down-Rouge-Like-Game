@@ -4,6 +4,7 @@
 // src/data/ui/ (styles.json, rules.json); a picture is a plain plate; a gradient is its first solid colour.
 import rules from '../data/ui/rules.json';
 import styles from '../data/ui/styles.json';
+import { STROKED_ICONS } from './icon-strokes';
 import type { LayoutElement, LayoutFile } from './layouts';
 import { sizeAt } from './text-size';
 import { blockRect, FAMILIES, hitRects, pinnedRect, referenceSize, unitsPerPt } from './window-rule';
@@ -436,7 +437,9 @@ export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOpt
       const ink = off ? deadInk(state) : labelled ? above.ink : null;
       const part = el.off === true && el.part !== undefined ? DEAD_PLATE[el.part] ?? el.part : el.part;
       // A plate painted dead is whole; any other part in a dead state is dim (the STAND-IN of the state's grey).
-      const dimmed = off && !(part !== undefined && PAINTED_DEAD.includes(part));
+      // Where the kit has the part's picture the painter lays the state's own look on it (src/ui/paint.ts, THE
+      // STATES OF THE STYLES; styles.json `states`), so the picture is told whole and is not dimmed twice.
+      const dimmed = off && !(part !== undefined && (PAINTED_DEAD.includes(part) || options.cut?.(part) === true));
       let fill: Paint | null = el.fill !== undefined ? parsePaint(el.fill) : null;
       let stroke: Paint | null = el.stroke !== undefined ? parsePaint(el.stroke) : null;
       let radius = (el.radius ?? 0) * scale;
@@ -476,8 +479,8 @@ export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOpt
         // l.1395): the default stands in no file of src/data/. Where the file names no gap, the label's inset
         // (rules.json `label_inset_pt`, the default room of a label in the same tool, l.1373) stands in.
         else beside = { piece: { part: el.icon, pt, unit: scale }, h, gap: (el.gap ?? LABEL_INSET) * scale, side: el.icon_side === 'right' || el.icon_side === 'top' ? el.icon_side : 'left', alpha: off ? a / 2 : a, ink: on };
-        if (alone && options.cut?.(el.icon) === true) {
-          // the kit's piece stands for it
+        if (alone && (options.cut?.(el.icon) === true || STROKED_ICONS.includes(el.icon))) {
+          // the kit's piece stands for it, or the record's strokes in the box's ink (src/ui/icon-strokes.ts)
         } else if (el.icon === 'icon.pause') {
           for (const side of [-1, 1]) items.push({ kind: 'rect', rect: { x: mid.x + side * h / 4 - h / 8, y: mid.y - h / 2, width: h / 4, height: h }, fill: on, stroke: null, strokeW: 0, radius: 0, alpha: off ? a / 2 : a });
         } else if (alone) {
