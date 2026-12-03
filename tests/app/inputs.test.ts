@@ -5,7 +5,8 @@ import { Focus, takeIntent } from '../../src/app/inputs/intents';
 import type { Intent } from '../../src/app/inputs/intents';
 import { PAD, PAD_AXES, PadReader } from '../../src/app/inputs/gamepad';
 import type { PadLike } from '../../src/app/inputs/gamepad';
-import { KeySteer, keyIntent } from '../../src/app/inputs/keyboard';
+import { KeySteer, keyIntent, steerOn } from '../../src/app/inputs/keyboard';
+import type { KeyGround } from '../../src/app/inputs/keyboard';
 import { TouchStick, stickZoneTop } from '../../src/app/inputs/touch';
 import { settingNumber, settingWord } from '../../src/data/index';
 import { STEER_GRID } from '../../src/sim/index';
@@ -186,7 +187,7 @@ describe('Pause: the three devices give the same input events', () => {
     expect(reader.read(pad([], [under, 0]), false, false).intents).toEqual([]);
     expect(reader.read(pad([], lean), false, false).intents).toEqual(focusRight);
   });
-  it('the D-pad and the buttons as before: held from the ride they are no press on the screen that opens; a fresh press is one; forget() forgets what was held', () => {
+  it('the D-pad and the buttons as before: held from the ride they are no press on the screen that opens; a fresh press is one', () => {
     const reader = new PadReader();
     const focusRight: Intent[] = [{ kind: 'focus', step: 1 }];
     // The D-pad steers the ride; held into a hand it moves no focus; let go and pressed, it moves one place.
@@ -201,11 +202,96 @@ describe('Pause: the three devices give the same input events', () => {
     expect(reader.read(pad(held), false, false).intents).toEqual([]);
     reader.read(pad(), false, false);
     expect(reader.read(pad([PAD.a]), false, false).intents).toEqual([{ kind: 'confirm' }]);
-    // forget(): what was held is forgotten, the buttons and the stick alike.
-    expect(reader.read(pad([PAD.a], [1, 0]), false, false).intents).toEqual(focusRight);
-    expect(reader.read(pad([PAD.a], [1, 0]), false, false).intents).toEqual([]);
+  });
+  it('a controller that comes back: a button or a lean held at that moment is held, not fresh, until it has been at rest', () => {
+    const reader = new PadReader();
+    const focusRight: Intent[] = [{ kind: 'focus', step: 1 }];
+    const held = [PAD.a, PAD.b, PAD.menu, PAD.x, PAD.y, PAD.lb, PAD.rb];
+    // A controller seen for the first time: its press is a press (the page sees a controller only when it is pressed).
+    expect(reader.read(pad([PAD.a]), false, false).intents).toEqual([{ kind: 'confirm' }]);
+    // It goes, and comes back with every button down and the stick leaning: no press, no focus step, however long.
     reader.forget();
+    for (const _ of held) expect(reader.read(pad(held, [1, 0]), false, false).intents).toEqual([]);
+    // Let go and pressed again, each is one press; the stick at rest and leaning again is one step.
+    expect(reader.read(pad(), false, false).intents).toEqual([]);
     expect(reader.read(pad([PAD.a], [1, 0]), false, false).intents).toEqual([{ kind: 'confirm' }, ...focusRight]);
+    // It goes and comes back with the D-pad held: no focus step; let go and pressed, one.
+    reader.forget();
+    expect(reader.read(pad([PAD.right]), false, false).intents).toEqual([]);
+    expect(reader.read(pad(), false, false).intents).toEqual([]);
+    expect(reader.read(pad([PAD.right]), false, false).intents).toEqual(focusRight);
+    // On the ride, what is held at its coming back steers at once (a hold is a hold) and pauses nothing.
+    reader.forget();
+    const back = reader.read(pad([PAD.menu, PAD.b], [1, 0]), true, false);
+    expect(back.intents).toEqual([]);
+    expect(back.steer).toEqual({ x: STEER_GRID, y: 0 });
+    expect(back.active).toBe(true);
+    reader.read(pad(), true, false);
+    expect(reader.read(pad([PAD.menu]), true, false).intents).toEqual([{ kind: 'pause' }]);
+    // It comes back with nothing held: the next press is fresh.
+    reader.forget();
+    expect(reader.read(pad(), false, false).intents).toEqual([]);
+    expect(reader.read(pad([PAD.a]), false, false).intents).toEqual([{ kind: 'confirm' }]);
+  });
+  it('the held steering keys are kept on every screen and sent only on the ride', () => {
+    const grounds: KeyGround[] = ['hand', 'page'];
+    const rest = { x: 0, y: 0 };
+    const right = { x: STEER_GRID, y: 0 };
+    const down = { x: 0, y: STEER_GRID };
+    for (const off of grounds) {
+      const keys = new KeySteer();
+      // A key that goes down while a hand, a chest or a menu shows is held; it sends nothing there.
+      expect(keys.press('KeyD')).toBe(true);
+      expect(steerOn(off, keys.steer())).toEqual(rest);
+      // Held on, it steers when the ride comes back, with no new press.
+      expect(steerOn('ride', keys.steer())).toEqual(right);
+      // Let go while the next screen shows, it steers nothing after it.
+      keys.release('KeyD');
+      expect(steerOn('ride', keys.steer())).toEqual(rest);
+    }
+    // The key that is also the hand's own key: it is the hand's Skip once and, still down on the ride, it steers.
+    const keys = new KeySteer();
+    expect(keyIntent('KeyS', 'hand')).toEqual({ kind: 'skip' });
+    expect(keys.press('KeyS')).toBe(true);
+    expect(steerOn('hand', keys.steer())).toEqual(rest);
+    expect(steerOn('ride', keys.steer())).toEqual(down);
+    // A key that steers nothing is not held.
+    expect(keys.press('Enter')).toBe(false);
+    expect(steerOn('ride', keys.steer())).toEqual(down);
+  });
+  it('the held keys are cleared when the window loses the keyboard: no key steers until it is pressed again', () => {
+    const keys = new KeySteer();
+    keys.press('KeyD');
+    keys.press('KeyS');
+    expect(steerOn('ride', keys.steer())).not.toEqual({ x: 0, y: 0 });
+    keys.clear();
+    expect(steerOn('ride', keys.steer())).toEqual({ x: 0, y: 0 });
+    // The keyup that comes late, for a key no longer held, changes nothing; a new press steers.
+    keys.release('KeyD');
+    expect(keys.steer()).toEqual({ x: 0, y: 0 });
+    keys.press('KeyD');
+    expect(steerOn('ride', keys.steer())).toEqual({ x: STEER_GRID, y: 0 });
+  });
+  it('no steer leaves the app off the ride: the finger on the stick, the keys and the controller alike', () => {
+    const reach = settingNumber('touch_stick_zone_pct'); // a reach in px for the test: any positive length
+    const stick = new TouchStick(reach);
+    stick.begin(0, reach, reach, { x: reach, y: reach });
+    stick.move(reach + reach / settingNumber('touch_stick_sensitivity'), reach);
+    const leaning = stick.steer();
+    expect(leaning).toEqual({ x: STEER_GRID, y: 0 });
+    const keys = new KeySteer();
+    keys.press('ArrowRight');
+    const byPad = new PadReader().read(pad([], [1, 0]), false, false).steer;
+    for (const steer of [leaning, keys.steer(), byPad]) {
+      expect(steer).toEqual({ x: STEER_GRID, y: 0 });
+      for (const off of ['hand', 'page'] as KeyGround[]) expect(steerOn(off, steer)).toEqual({ x: 0, y: 0 });
+      expect(steerOn('ride', steer)).toEqual(steer);
+    }
+    // The finger still down when the ride comes back steers as it leans; lifted, nothing.
+    expect(steerOn('ride', stick.steer())).toEqual(leaning);
+    stick.end();
+    expect(stick.pointer).toBeNull();
+    expect(steerOn('ride', stick.steer())).toEqual({ x: 0, y: 0 });
   });
   it('the focus is read without moving it: peek answers what on() would, and stores nothing', () => {
     const core = makeCore();

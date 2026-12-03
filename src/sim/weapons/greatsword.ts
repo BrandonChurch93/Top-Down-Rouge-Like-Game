@@ -53,17 +53,23 @@ function tick(f: Fire): void {
     const [from, to] = cutWindow(i);
     if (!inWindow(f, startAt, from * scale, to * scale)) continue;
     const isCircle = i >= sideCuts;
-    // Cut 1 is the left side, cut 2 the right, and so on by turns. A side cut reaches from half the overlap
-    // past the facing to (arc - half the overlap) on its own side.
-    const left = (i % 2 === 0 ? 1 : -1) * LEFT > 0;
-    const lo = isCircle ? facing : left ? facing - over : facing - arc + over;
-    const hi = isCircle ? facing + TURN : left ? facing + arc - over : facing + over;
+    // Cut 1 is the left side, cut 2 the right, and so on by turns (l.124). A side cut reaches from half the
+    // overlap past the facing to (arc - half the overlap) on its own side: the plan's angles, positive to
+    // the knight's left (l.120), turned into the state's by LEFT. `grows` is true for the cut whose own side
+    // is the side of the growing angle.
+    // PICK (BALANCE-weapons.md l.124, "a full circle starting on the facing and turning clockwise"): the
+    // circle's whole round is live for its window, as a side cut's whole arc is for its own, so no body is
+    // hit sooner or later by the turn's way; the turn is the picture's (the contract's CLOCKWISE).
+    const grows = (i % 2 === 0 ? 1 : -1) * LEFT > 0;
+    const lo = isCircle ? facing : grows ? facing - over : facing - arc + over;
+    const hi = isCircle ? facing + TURN : grows ? facing + arc - over : facing + over;
     const taken = isCircle ? round : side;
     strikeProps(f, (b) => inSector(b, at.x, at.y, radius, lo, hi));
     for (const e of foes(f.state)) {
       if (taken.includes(e.id) || !inSector(e, at.x, at.y, radius, lo, hi)) continue;
       taken.push(e.id);
-      const result = hit(f, e, damage);
+      // For a guard: a cut made from the knight's place, direct, no pierce.
+      const result = hit(f, e, damage, { from: at });
       addBleed(f, e, result.basis, row(f, 'bleed_s'), num('w_greatsword_bleed_stacks_per_hit'));
     }
   }

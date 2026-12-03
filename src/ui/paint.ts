@@ -14,9 +14,15 @@ export class ScreenPainter {
   private key = '';
   private pool = new Map<string, Text[]>();
 
-  /** Draw the composed screen, and a ring round the control in focus (keys and controller). */
-  show(composed: Composed | null, focus: Rect | null, ring: { color: number; width: number } | null): void {
-    const key = composed === null ? '' : JSON.stringify([composed.items, focus]);
+  /**
+   * Draw the composed screen, and a ring round the control in focus (keys and controller). `over` are the
+   * focused control's own parts that stand over its edge (the tags of a card): they are drawn again on the ring.
+   * PICK (game-plan/GAME-PLAN-settings.md l.317, "a high-contrast warm-gold outer border", names no place for
+   * the ring where a control's tags stand on its edge; game-plan/SCREENS-run.md l.1282, the ring's picture
+   * is still to draw): the ring passes under the tags, as the card's own edge does.
+   */
+  show(composed: Composed | null, focus: Rect | null, ring: { color: number; width: number } | null, over: readonly Item[] = []): void {
+    const key = composed === null ? '' : JSON.stringify([composed.items, focus, focus === null ? 0 : over.length]);
     if (key === this.key) return;
     this.key = key;
     for (const child of this.root.removeChildren()) {
@@ -41,6 +47,12 @@ export class ScreenPainter {
       const f = new Graphics();
       f.roundRect(focus.x - ring.width, focus.y - ring.width, focus.width + ring.width * 2, focus.height + ring.width * 2, ring.width * 2).stroke({ color: ring.color, width: ring.width });
       this.root.addChild(f);
+      let top: Graphics | null = null;
+      for (const item of over) {
+        if (item.kind === 'text') { top = null; this.root.addChild(this.word(item)); continue; }
+        if (top === null) { top = new Graphics(); this.root.addChild(top); }
+        shape(top, item);
+      }
     }
     this.drain();
   }

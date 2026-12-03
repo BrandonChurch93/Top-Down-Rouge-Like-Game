@@ -13,13 +13,21 @@ export const screens = ['victory', 'defeat'] as const;
  * The amount of each gold line of the results, by the line's text key: every line apart, as the settlement's
  * receipt holds it (src/sim/field/index.ts, receiptOf: exact-rules G3, F5). Null before the run has ended.
  * "Base pay" is the receipt's defeat_floor; "Gold lost" is what the route did not keep.
+ * The gold of the chests left unopened is inside the receipt's `collected` (the field credits it at the Clear,
+ * src/sim/field/index.ts l.119 to l.123 and l.625) and has a line of its own, so "Collected" is the rest: the
+ * lines add to the total (LEAD-RULINGS.md LR373: 825 and 60 beside the 1,310; the lead's mail of Dec 2, 2026,
+ * 11:47 PM MT).
+ * PICK (game-plan/GAME-PLAN-exact-rules.md l.97, G3, "take whole gold only once per settlement line; round a
+ * partial share down", says nothing of two lines cut from one whole): the chests' line is rounded down and
+ * "Collected" takes what is left of the receipt's whole figure, so no gold is shown twice and none is lost.
  */
 export function goldLines(state: State): Record<string, number> | null {
   const r = receiptOf(state);
   if (r === null) return null;
+  const chests = Math.floor(r.chestGoldAtEnd);
   return {
-    'run.result.collected': r.collected,
-    'run.result.ground_chests': r.chestGoldAtEnd,
+    'run.result.collected': r.collected - chests,
+    'run.result.ground_chests': chests,
     'run.result.survival_bonus': r.quarterGold,
     'run.result.clear_bonus': r.clearBonus,
     'run.result.first_clear_bonus': r.firstClearBonus,
