@@ -31,9 +31,9 @@
 // Every number is read by its name from src/data/. No number of the game is typed here.
 //
 // WAITS:
-// - `horsethief.shadow_head_L` (l.193 "its head, the last 1.0 L"): a number the card writes with no name,
-//   asked of the data agent on Dec 3, 2026 (laid for its DV16). While the data holds none of the name no
-//   shadow stretches and no rest is held.
+// - `horsethief.shadow_head_L` (l.193 "its head, the last 1.0 L"): a number the card writes with no name.
+//   It waits no more: the data names it since its DV16 (main 4d7e88cd). On a data set that holds none of the
+//   name no shadow stretches and no rest is held.
 // - "its hounds' copies cannot be pinned" (l.196): a copy has no shadow here; only this body's is read.
 import type { BossFight, Ctx, Enemy, Json, State, Tick, Vec } from '../contract/index';
 import { dist, laySignOwn, namedOrNull, signOwn, unitOf } from './role';

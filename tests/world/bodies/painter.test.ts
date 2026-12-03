@@ -3,8 +3,10 @@ import { describe, expect, it } from 'vitest';
 import type { WorldItem, WorldSink } from '../../../src/contracts/world';
 import { FLAG, lookFor } from '../../../src/world/index';
 import { bodyLines, installBodies, PAINTED } from '../../../src/world/bodies/index';
-import { codeMotionOfRegular, drawnLengthL, edgeAndShadow, eliteRim } from '../../../src/world/bodies/plan';
-import { regularBody, regularPainter, SHADOW_FRAME } from '../../../src/world/bodies/regular';
+import { codeMotionOfRegular, drawnLengthL, edgeAndShadow, eliteClipTable, eliteRim, lineColour, lineNumber, LINES_IN_DATA, regularClipTable, veteranRing } from '../../../src/world/bodies/plan';
+import { settingNumber, settingWord } from '../../../src/data/index';
+import { mixRgb, regularBody, regularPainter, SHADOW_FRAME } from '../../../src/world/bodies/regular';
+import { planTable } from '../../../src/data/plan-tables';
 import type { FrameBook } from '../../../src/world/bodies/regular';
 // the numbers the plan gives on a line of prose are the plan's still (the same reading as `--check`)
 import { read } from '../../../src/world/bodies/plan-lines.mjs';
@@ -129,7 +131,203 @@ describe('the painter of a regular painted body', () => {
     expect(fading.laid.map((l) => l.frame)).toEqual([SHADOW_FRAME, key, `${ELITE.part}/edge-move-1`]);
   });
 
+  it('plays an elite\'s own death: the plan\'s keys over the plan\'s time, the rim gone dark before the body goes', () => {
+    const ELITE = PAINTED.find((b) => b.elite && b.id === BOAR.id)!;
+    const elite = regularBody(ELITE.id, ELITE.part, true);
+    // the row Death of the plan's table of clips, the column Elite, as it stands in src/data
+    const t = planTable('ENEMIES-behaviours').tables.find((x) => x.header[0] === 'Clip' && x.header.includes('Elite'))!;
+    const words = /^(\d+) over ([\d.]+) s/.exec(t.rows.find((r) => r[0] === 'Death')![t.header.indexOf('Elite')]!)!;
+    const death = elite.clips.death, table = eliteClipTable(), regular = regularClipTable();
+    expect([table.deathKeys, table.deathS]).toEqual([Number(words[1]), Number(words[2])]);
+    expect(table.deathKeys).toBeGreaterThan(regular.deathKeys);
+    expect(death.starts).toHaveLength(table.deathKeys);
+    expect(death.ticks).toBeGreaterThan(body.clips.death.ticks);
+    // every other clip is the regular's
+    expect({ ...table, deathKeys: regular.deathKeys, deathS: regular.deathS }).toEqual(regular);
+    const rim = eliteRim(), look = edgeAndShadow(), DEAD = 100, last = death.starts[death.starts.length - 1]!, tail = death.ticks - last;
+    const at = (t0: number): { key: string; golds: number[]; alpha: number; reach: number } => {
+      const s = sink(DEAD + t0);
+      regularPainter(elite, every)(item({ form: 'elite', deadAt: DEAD } as Partial<WorldItem>), s.sink);
+      const rings = s.laid.filter((l) => l.frame.includes('/flash-'));
+      const key = s.laid.find((l) => l.frame.startsWith(`${ELITE.part}/death-`))!;
+      // the rim's outermost reach about the body's place (the item of this test stands at 3, 4)
+      const reach = Math.max(0, ...rings.map((l) => Math.hypot(l.x - 3, l.y - 4)));
+      return { key: key.frame, golds: [...new Set(rings.slice(rings.length / 2).map((l) => l.tint))], alpha: key.alpha, reach };
+    };
+    // the four keys in turn, the rim gold and the body whole until the last key
+    death.starts.forEach((start, k) => {
+      const seen = at(start);
+      expect(seen.key).toBe(`${ELITE.part}/death-${k + 1}`);
+      expect(seen.golds).toEqual([rim.goldRgb]);
+      expect(seen.alpha).toBe(1);
+    });
+    // the last key's first half: the body whole, the gold on its way to the dark line's colour, dark at the half
+    const quarter = at(last + tail / 4);
+    expect(quarter.alpha).toBe(1);
+    expect(quarter.golds).toHaveLength(1);
+    expect(quarter.golds[0]).not.toBe(rim.goldRgb);
+    expect(quarter.golds[0]).not.toBe(rim.darkRgb);
+    expect(at(last + tail / 2).golds).toEqual([rim.darkRgb]);
+    expect(at(last + tail / 2).alpha).toBe(1);
+    // as it darkens the rim draws in: whole at the key's start, less at the quarter, at the body's own dark edge at the half
+    const whole = at(last).reach;
+    expect(whole).toBeCloseTo(look.darkOutsideL + rim.goldL + rim.darkL, 9);
+    expect(quarter.reach).toBeLessThan(whole);
+    expect(quarter.reach).toBeGreaterThan(look.darkOutsideL);
+    expect(at(last + tail / 2).reach).toBeCloseTo(look.darkOutsideL, 9);
+    // the second half: the body goes, and wears no rim while it does; nothing of it is left at the end
+    const going = at(last + (tail * 3) / 4);
+    expect(going.golds).toEqual([]);
+    expect(going.alpha).toBeGreaterThan(0);
+    expect(going.alpha).toBeLessThan(1);
+    expect(at(death.ticks).alpha).toBe(0);
+    // a regular's death has no such half: it fades over its whole last key
+    expect(body.clips.rimGoesDark).toBe(false);
+    expect(mixRgb(rim.goldRgb, rim.darkRgb, 0)).toBe(rim.goldRgb);
+    expect(mixRgb(rim.goldRgb, rim.darkRgb, 1)).toBe(rim.darkRgb);
+  });
+
+  it('lays the veteran ring outside the elite rim: light inside, dark outside, the plan\'s colours and px (LR202)', () => {
+    const ELITE = PAINTED.find((b) => b.elite && b.id === BOAR.id)!;
+    const veteran = regularBody(ELITE.id, ELITE.part, true, true);
+    const s = sink(0);
+    regularPainter(veteran, every)(item({ form: 'elite' }), s.sink);
+    const rim = eliteRim(), ring = veteranRing(), look = edgeAndShadow();
+    const rings = s.laid.filter((l) => l.frame.includes('/flash-'));
+    expect(rings.length % 4).toBe(0);
+    const n = rings.length / 4;
+    const reach = (from: number): number[] => rings.slice(from * n, (from + 1) * n).map((l) => Math.hypot(l.x - 3, l.y - 4));
+    const tints = (from: number): number[] => [...new Set(rings.slice(from * n, (from + 1) * n).map((l) => l.tint))];
+    // from the farthest in: the ring's dark, the ring's light, the rim's dark, the rim's gold
+    expect([tints(0), tints(1), tints(2), tints(3)]).toEqual([[ring.darkRgb], [ring.lightRgb], [rim.darkRgb], [rim.goldRgb]]);
+    const rimR = look.darkOutsideL + rim.goldL + rim.darkL;
+    for (const r of reach(3)) expect(r).toBeCloseTo(look.darkOutsideL + rim.goldL, 9);
+    for (const r of reach(2)) expect(r).toBeCloseTo(rimR, 9);
+    for (const r of reach(1)) expect(r).toBeCloseTo(rimR + ring.lightL, 9);
+    for (const r of reach(0)) expect(r).toBeCloseTo(rimR + ring.lightL + ring.darkL, 9);
+    // LR202's px on the upright phone, where LR175 measures a body of the Elite's length
+    const pxPerL = kept.values.elite_rim_proof_phone_px.value / drawnLengthL('Elite');
+    expect(ring.lightL * pxPerL).toBeCloseTo(kept.values.veteran_ring_light_px.value, 12);
+    expect(ring.darkL * pxPerL).toBeCloseTo(kept.values.veteran_ring_dark_px.value, 12);
+    expect(ring.fromLevel).toBe(kept.values.veteran_from_level.value);
+    // where the sink gives the length of a device pixel (R11), every line is its stated count of whole device px
+    const PIXEL_L = 1 / 64, px = sink(0);
+    regularPainter(veteran, every)(item({ form: 'elite' }), { ...px.sink, pixelL: PIXEL_L } as WorldSink);
+    const inPx = px.laid.filter((l) => l.frame.includes('/flash-')).map((l) => (Math.hypot(l.x - 3, l.y - 4) - look.darkOutsideL) / PIXEL_L);
+    const counts = [rim.goldPx + rim.darkPx + ring.lightPx + ring.darkPx, rim.goldPx + rim.darkPx + ring.lightPx, rim.goldPx + rim.darkPx, rim.goldPx];
+    counts.forEach((count, k) => { for (const got of inPx.slice(k * n, (k + 1) * n)) expect(got).toBeCloseTo(count, 9); });
+    expect([rim.goldPx, rim.darkPx, ring.lightPx, ring.darkPx]).toEqual([kept.values.elite_rim_gold_px.value, kept.values.elite_rim_dark_px.value, kept.values.veteran_ring_light_px.value, kept.values.veteran_ring_dark_px.value]);
+    // an elite that is no veteran wears the rim alone; a regular cannot be a veteran
+    const plain = sink(0);
+    regularPainter(regularBody(ELITE.id, ELITE.part, true), every)(item({ form: 'elite' }), plain.sink);
+    expect(plain.laid.filter((l) => l.frame.includes('/flash-'))).toHaveLength(n * 2);
+    expect(regularBody(BOAR.id, BOAR.part, false, true).veteran).toBe(false);
+    // no line of the register is a veteran's until the seam says which body is one
+    // (the lines of this folder's own bodies: the big bodies' folder adds its own after them, index.ts)
+    const own = bodyLines().filter((l) => PAINTED.some((b) => b.id === l.look && b.forms.includes(l.form)));
+    expect(own.length).toBe(PAINTED.reduce((sum, b) => sum + b.forms.length, 0));
+  });
+
+  it('moves an elite\'s head as a layer of its own between keys: eased by the tick, no farther than the squash limit, the same in a replay', () => {
+    const ELITE = PAINTED.find((b) => b.elite && b.id === BOAR.id)!;
+    const elite = regularBody(ELITE.id, ELITE.part, true);
+    expect(elite.clips.layered).toBe(true);
+    expect(body.clips.layered).toBe(false);
+    // a book whose heads stand `step` L farther along the facing with each key of a clip, and as far down
+    const HEAD = { wL: 0.4, hL: 0.5 };
+    const book = (step: number): FrameBook => (name) => {
+      const m = /\/(?:flash-)?head-[a-z]+-(\d+)$/.exec(name);
+      return m ? { ...HEAD, ax: 0.5 - (Number(m[1]) * step) / HEAD.wL, ay: 0.5 - (Number(m[1]) * step) / HEAD.hL } : { wL: 1, hL: 2, ax: 0.5, ay: 0.9 };
+    };
+    const move = elite.clips.move, half = (move.starts[0]! + move.starts[1]!) / 2;
+    const p = (n: string): string => `${ELITE.part}/${n}`;
+    const capL = drawnLengthL('Elite') * codeMotionOfRegular().squashShare;
+    const near = capL / 4;
+    // on the tick a key begins the head stands in its key: the whole key, as a body with no layer
+    const rest = sink(0);
+    regularPainter(elite, book(near))(item({ form: 'elite' }), rest.sink);
+    expect(rest.laid.slice(-2).map((l) => l.frame)).toEqual([p('move-1'), p('edge-move-1')]);
+    expect(rest.laid.some((l) => l.frame.includes('head-'))).toBe(false);
+    // half way through the key: what stays, then the head over it, moved (each holds its share of the outline pair)
+    const mid = sink(half);
+    regularPainter(elite, book(near))(item({ form: 'elite' }), mid.sink);
+    expect(mid.laid.slice(-2).map((l) => l.frame)).toEqual([p('nohead-move-1'), p('head-move-1')]);
+    const rings = mid.laid.slice(1, -2);
+    expect(rings.length).toBeGreaterThanOrEqual(32);
+    rings.forEach((l, i) => expect(l.frame).toBe(i % 2 === 0 ? p('flash-nohead-move-1') : p('flash-head-move-1')));
+    const moved = (laid: Laid[], frame: string): [number, number] => {
+      const l = laid.filter((x) => x.frame === frame).at(-1)!, home = book(near)(frame)!;
+      // the head moves by its anchor: the shift in L of the picture's own space
+      return [(home.ax - l.ax!) * home.wL, (home.ay - l.ay!) * home.hL];
+    };
+    // `ease-in-out` is half gone at half the time; the way is the whole way to the next key's head
+    // (to the 6th place: the easing is found by bisection, clip.ts)
+    for (const f of ['head-move-1', 'flash-head-move-1']) {
+      expect(moved(mid.laid, p(f))[0], f).toBeCloseTo(near / 2, 6);
+      expect(moved(mid.laid, p(f))[1], f).toBeCloseTo(near / 2, 6);
+    }
+    for (const l of mid.laid.slice(-2)) expect([l.x, l.y, l.alpha]).toEqual([3, 4, 1]);
+    expect(moved(mid.laid, p('nohead-move-1'))).toEqual([0, 0]);
+    // it only goes forward within a key, and arrives where the next key's head stands
+    let before = 0;
+    for (let t = move.starts[0]!; t < move.starts[1]!; t += (move.starts[1]! - move.starts[0]!) / 16) {
+      const s = sink(t);
+      regularPainter(elite, book(near))(item({ form: 'elite' }), s.sink);
+      const at = t === move.starts[0]! ? 0 : moved(s.laid, p('head-move-1'))[0];
+      expect(at).toBeGreaterThanOrEqual(before);
+      expect(at).toBeLessThanOrEqual(near + 1e-12);
+      before = at;
+    }
+    expect(before).toBeGreaterThan(near * 0.9);
+    // a head that would go farther than the limit goes the limit's length and no more
+    for (const share of [1 / 4, 1 / 2, 15 / 16]) {
+      const far = sink(move.starts[0]! + (move.starts[1]! - move.starts[0]!) * share);
+      regularPainter(elite, book(capL * 4))(item({ form: 'elite' }), far.sink);
+      const l = far.laid.filter((x) => x.frame === p('head-move-1')).at(-1)!, home = book(capL * 4)(p('head-move-1'))!;
+      const went = Math.hypot((home.ax - l.ax!) * home.wL, (home.ay - l.ay!) * home.hL);
+      expect(went).toBeLessThanOrEqual(capL + 1e-12);
+      if (share === 1 / 2) expect(went).toBeCloseTo(capL / 2, 6);
+    }
+    // the same moment lays the same parts, live or in a replay; a mirrored body mirrors the head with it
+    const again = sink(half), left = sink(half);
+    regularPainter(elite, book(near))(item({ form: 'elite' }), again.sink);
+    regularPainter(elite, book(near))(item({ form: 'elite', facing: -1 }), left.sink);
+    expect(again.laid).toEqual(mid.laid);
+    expect(left.laid.at(-1)!.sx).toBe(-mid.laid.at(-1)!.sx);
+    expect(left.laid.at(-1)!.ax).toBe(mid.laid.at(-1)!.ax);
+    // a fading body is drawn whole, and so is a body of a part with no head of its own
+    const fading = sink(half);
+    regularPainter(elite, book(near))(item({ form: 'elite', flags: FLAG.untargetable }), fading.sink);
+    expect(fading.laid.map((l) => l.frame)).toEqual([SHADOW_FRAME, p('move-1'), p('edge-move-1')]);
+    const none = sink(half);
+    regularPainter(elite, (name) => (name.includes('head-') ? null : { wL: 1, hL: 2, ax: 0.5, ay: 0.9 }))(item({ form: 'elite' }), none.sink);
+    expect(none.laid.slice(-2).map((l) => l.frame)).toEqual([p('move-1'), p('edge-move-1')]);
+    // a hit's flash covers both layers
+    const flash = sink(half);
+    regularPainter(elite, book(near))(item({ form: 'elite', flags: FLAG.flash }), flash.sink);
+    expect(flash.laid.slice(-2).map((l) => l.frame)).toEqual([p('flash-nohead-move-1'), p('flash-head-move-1')]);
+    // the last key of a tell is held and left by a cut: the head stands in it (ENEMIES-animation.md l.50, l.55)
+    const card = [...elite.clips.attacks.values()][0]!;
+    const hold = sink(card.times.tell - 1);
+    regularPainter(elite, book(near))(item({ form: 'elite', ...({ state: 'tell', until: card.times.tell } as object) }), hold.sink);
+    expect(hold.laid.some((l) => l.frame.includes('head-'))).toBe(false);
+  });
+
   it('reads the plan\'s lines as they stand in game-plan/ today', () => {
     expect((read() as { values: unknown }).values).toEqual(kept.values);
+  });
+
+  it('reads from src/data the lines the data names (DV16), and the scripts\' copy of them says the same', () => {
+    expect(LINES_IN_DATA).toHaveLength(18);
+    for (const name of LINES_IN_DATA) {
+      const line = kept.values[name].value;
+      if (typeof line === 'string') {
+        expect(settingWord(name).toLowerCase(), name).toBe(line.toLowerCase());
+        expect(lineColour(name), name).toBe(parseInt(line.slice(1), 16));
+      } else {
+        expect(settingNumber(name), name).toBe(line);
+        expect(lineNumber(name), name).toBe(line);
+      }
+    }
   });
 });

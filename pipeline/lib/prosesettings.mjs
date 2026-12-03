@@ -8,8 +8,9 @@ import { parseTsv } from './util.mjs';
 import { NUMBER_WORDS } from './views.mjs';
 
 export class ProseSettingError extends Error {}
-// The number words of the views, and nought as the plan writes it ("unreachable time is zero").
-const WORD_NUMBERS = { ...NUMBER_WORDS, zero: 0 };
+// The number words of the views, nought as the plan writes it ("unreachable time is zero"), and the plan's "a" where it
+// counts one of a unit ("at most once a second": one second). A row reads "a" only where it sets <w> in that place.
+const WORD_NUMBERS = { ...NUMBER_WORDS, zero: 0, a: NUMBER_WORDS.one };
 
 const HEADER = ['setting', 'plan_file', 'pattern', 'why_this_name'];
 const NUM = '\\d{1,3}(?:,\\d{3})+|\\d+(?:\\.\\d+)?';
@@ -32,32 +33,40 @@ export function readProseSettings(byPath, planDir, settings, where) {
     if (!/^[A-Za-z][A-Za-z0-9_]*(?:\.[A-Za-z][A-Za-z0-9_]*)*$/.test(name)) throw new ProseSettingError(`${at}: ${name} is no name of a setting`);
     if (Object.hasOwn(settings, name) || Object.hasOwn(values, name)) throw new ProseSettingError(`${at}: ${name} is a setting already; the plan's own stands and no second one is made`);
     // <n> is a number in figures; <w> is a number the plan writes as a word (the words of views.mjs), a capital allowed.
-    // <c> is a colour as the plan writes it (# and six figures); <any> stands for another number of the same words,
+    // <c> is a colour as the plan writes it (# and six figures); <k> is a named value of the plan written as a word with a
+    // capital (a damage class, "Hit"): the word in small letters must be a setting of the plan, so no word is taken that
+    // the plan does not name. <v> is a value the plan writes as a word inside the code marks of its own setting, and the
+    // row's words must be that whole code mark, `name = <v>`: the name is then the plan's own, and the word (small letters
+    // and underscores) is kept as the plan writes it. <any> stands for another number of the same words,
     // in figures, that this row does not read (so no number is typed to get past it).
-    const marks = ['<n>', '<w>', '<c>'].filter((m) => pattern.includes(m));
-    const byWord = marks[0] === '<w>', byColour = marks[0] === '<c>';
+    const marks = ['<n>', '<w>', '<c>', '<k>', '<v>'].filter((m) => pattern.includes(m));
+    const byWord = marks[0] === '<w>', byColour = marks[0] === '<c>', byName = marks[0] === '<k>', byCode = marks[0] === '<v>';
     const places = pattern.split(marks[0] ?? '<n>');
-    if (marks.length !== 1 || places.length !== 2) throw new ProseSettingError(`${at}: the words name ${marks.length === 1 ? places.length - 1 : marks.length} places of a value; one <n> (figures), one <w> (a number in a word) or one <c> (a colour) is needed`);
+    if (marks.length !== 1 || places.length !== 2) throw new ProseSettingError(`${at}: the words name ${marks.length === 1 ? places.length - 1 : marks.length} places of a value; one <n> (figures), one <w> (a number in a word), one <c> (a colour) one <k> (a named value in a word) or one <v> (a word in the code marks of its setting) is needed`);
+    if (byCode && pattern !== '`' + name + ' = <v>`') throw new ProseSettingError(`${at}: a row with <v> reads the code mark of its own setting; its words must be \`${name} = <v>\``);
     if (/\d/.test(places.join(''))) throw new ProseSettingError(`${at}: the words hold a number; a number of the plan is never typed here`);
     const file = `${planDir}/${planFile}`, md = byPath.get(file);
     if (!md) throw new ProseSettingError(`${at}: the plan file ${file} is not read`);
     const escOne = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     const esc = (t) => t.split('<any>').map(escOne).join(`(?:${NUM})`);
     const words = Object.keys(WORD_NUMBERS).filter((w) => Number.isInteger(WORD_NUMBERS[w])).flatMap((w) => [w, w[0].toUpperCase() + w.slice(1)]);
-    const re = new RegExp(`${esc(places[0])}(${byWord ? `(?<![A-Za-z])(?:${words.join('|')})(?![A-Za-z])` : byColour ? '#[0-9A-Fa-f]{6}(?![0-9A-Fa-f])' : NUM})${esc(places[1])}`, 'g');
+    const re = new RegExp(`${esc(places[0])}(${byWord ? `(?<![A-Za-z])(?:${words.join('|')})(?![A-Za-z])` : byColour ? '#[0-9A-Fa-f]{6}(?![0-9A-Fa-f])' : byName ? '(?<![A-Za-z])[A-Z][a-z]+(?![A-Za-z])' : byCode ? '[a-z]+(?:_[a-z]+)*' : NUM})${esc(places[1])}`, 'g');
     const hits = [];
     md.lines.forEach((l, i) => { for (const m of l.matchAll(re)) hits.push({ line: i + 1, m }); });
     if (hits.length !== 1) throw new ProseSettingError(`${at}: the words "${pattern}" stand ${hits.length} times in ${file}; once is needed`);
     const unit = UNIT.exec(places[1])?.[1];
     // A number in a word keeps the plan's word as its raw text; its value is the word's number.
+    if (byName && !Object.hasOwn(settings, hits[0].m[1].toLowerCase())) throw new ProseSettingError(`${at}: "${hits[0].m[1]}" of ${file} line ${hits[0].line} is no named value of the plan (no setting ${hits[0].m[1].toLowerCase()})`);
     const entry = byWord ? { ...parseValue(String(WORD_NUMBERS[hits[0].m[1].toLowerCase()])), raw: hits[0].m[1] } : parseValue(unit ? `${hits[0].m[1]} ${unit}` : hits[0].m[1]);
-    if (!entry.parsed || entry.kind !== (byColour ? 'colour' : 'number')) throw new ProseSettingError(`${at}: "${entry.raw}" of ${file} line ${hits[0].line} does not read as one ${byColour ? 'colour' : 'number'}`);
+    const kind = byColour ? 'colour' : byName || byCode ? 'word' : 'number';
+    if (!entry.parsed || entry.kind !== kind) throw new ProseSettingError(`${at}: "${entry.raw}" of ${file} line ${hits[0].line} does not read as one ${kind}`);
     values[name] = entry;
     // The name is a PICK (the row says so and why), or it is the plan's own: then the plan's line holds it in code marks.
     const isPick = why.startsWith('PICK: ');
-    if (!isPick && !md.lines[hits[0].line - 1].includes('`' + name + '`')) throw new ProseSettingError(`${at}: the row gives no PICK, so the name ${name} must be the plan's own, yet line ${hits[0].line} of ${file} does not hold it in code marks`);
+    if (byCode && isPick) throw new ProseSettingError(`${at}: a row with <v> reads the plan's own name; it gives no PICK`);
+    if (!isPick && !byCode && !md.lines[hits[0].line - 1].includes('`' + name + '`')) throw new ProseSettingError(`${at}: the row gives no PICK, so the name ${name} must be the plan's own, yet line ${hits[0].line} of ${file} does not hold it in code marks`);
     const naming = isPick ? { ownerBy: 'the plan\'s words; the plan gives the value no name in code marks', nameIsAPick: why } : { ownerBy: 'the plan\'s words; the name is the plan\'s own, in code marks on the same line', nameIsThePlans: why };
-    provenance[name] = { file, line: hits[0].line, source: 'prose', words: hits[0].m[0], ...(byWord ? { numberInAWord: true } : {}), ...naming, where: { file: where.path, line: r.line } };
+    provenance[name] = { file, line: hits[0].line, source: 'prose', words: hits[0].m[0], ...(byWord ? { numberInAWord: true } : {}), ...(byName ? { namedValue: hits[0].m[1].toLowerCase() } : {}), ...(byCode ? { wordInCodeMarks: true } : {}), ...naming, where: { file: where.path, line: r.line } };
   }
   return { values, provenance, count: Object.keys(values).length };
 }

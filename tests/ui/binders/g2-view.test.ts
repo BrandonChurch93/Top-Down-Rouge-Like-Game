@@ -1,0 +1,67 @@
+// The view the road hands a binder (BindContext.view): each binder of G2 shows it when it is there, and the
+// new save's view when it is not. The view is made of an account of the fixtures by the screen's own viewOf.
+import { describe, expect, it } from 'vitest';
+import type { BindContext, Binder } from '../../../src/ui/bind';
+import * as buy_confirm from '../../../src/ui/binders/buy_confirm';
+import { saveA } from '../../../src/ui/binders/fixtures/account';
+import { keptOf } from '../../../src/ui/binders/g2/account';
+import { viewIn } from '../../../src/ui/binders/g2/view';
+import * as mount_won from '../../../src/ui/binders/mount_won';
+import * as outfitter from '../../../src/ui/binders/outfitter';
+import * as refund_confirm from '../../../src/ui/binders/refund_confirm';
+import * as stable from '../../../src/ui/binders/stable';
+import * as store from '../../../src/ui/binders/store';
+import * as upgrades from '../../../src/ui/binders/upgrades';
+import * as world_map from '../../../src/ui/binders/world_map';
+import { freshRunUi } from '../../../src/ui/flow';
+import type { LayoutElement } from '../../../src/ui/layouts';
+import type { Family } from '../../../src/ui/window-rule';
+import { carried } from './g2-kit';
+import type { Carried } from './g2-kit';
+
+const ACCOUNT = keptOf(saveA());
+/** A screen: its binder, the view of the account, and its own showing of a view on a file's elements. */
+interface Screen { id: string; bind: Binder; view: unknown; show(elements: LayoutElement[], of: Carried): void }
+const SCREENS: Screen[] = [
+  { id: 'world_map', bind: world_map.bind, view: world_map.viewOf(ACCOUNT), show: (el, of) => world_map.show(el, world_map.viewOf(ACCOUNT), of.file.shape as Family) },
+  { id: 'mount_won', bind: mount_won.bind, view: mount_won.viewOf(ACCOUNT), show: (el) => mount_won.show(el, mount_won.viewOf(ACCOUNT)) },
+  { id: 'upgrades', bind: upgrades.bind, view: upgrades.viewOf(ACCOUNT), show: (el) => upgrades.show(el, upgrades.viewOf(ACCOUNT)) },
+  { id: 'refund_confirm', bind: refund_confirm.bind, view: refund_confirm.viewOf(ACCOUNT), show: (el) => refund_confirm.show(el, refund_confirm.viewOf(ACCOUNT)) },
+  { id: 'store', bind: store.bind, view: store.viewOf(ACCOUNT), show: (el) => store.show(el, store.viewOf(ACCOUNT)) },
+  { id: 'buy_confirm', bind: buy_confirm.bind, view: buy_confirm.viewOf(ACCOUNT), show: (el) => buy_confirm.show(el, buy_confirm.viewOf(ACCOUNT)) },
+  { id: 'outfitter', bind: outfitter.bind, view: outfitter.viewOf(ACCOUNT), show: (el) => outfitter.show(el, outfitter.viewOf(ACCOUNT)) },
+  { id: 'stable', bind: stable.bind, view: stable.viewOf(ACCOUNT), show: (el) => stable.show(el, stable.viewOf(ACCOUNT)) },
+];
+function bound(screen: Screen, of: Carried, view?: unknown): LayoutElement[] {
+  const elements = structuredClone(of.file.elements);
+  screen.bind(elements, { screen: screen.id, state: null, ui: freshRunUi(), file: { ...of.file, elements }, ...(view === undefined ? {} : { view }) } as BindContext);
+  return elements;
+}
+function showing(screen: Screen, of: Carried): LayoutElement[] {
+  const elements = structuredClone(of.file.elements);
+  screen.show(elements, of);
+  return elements;
+}
+
+describe('the view the road hands a binder of G2', () => {
+  it('is read off the context, and is none where the road gave none', () => {
+    const ctx = { screen: SCREENS[0]!.id, state: null, ui: freshRunUi(), file: carried(SCREENS[0]!.id)[0]!.file };
+    expect(viewIn(ctx)).toBeUndefined();
+    expect(viewIn({ ...ctx, view: ACCOUNT } as BindContext)).toBe(ACCOUNT);
+  });
+
+  for (const screen of SCREENS) {
+    it(`${screen.id}: a view given is the view shown, on every file; none given, the new save's`, () => {
+      const files = carried(screen.id);
+      expect(files.length).toBeGreaterThan([].length);
+      let differs = [].length;
+      for (const of of files) {
+        const given = bound(screen, of, screen.view);
+        expect(given, of.name).toEqual(showing(screen, of));
+        // The account of the fixture is not a new save: the view given is seen.
+        if (JSON.stringify(given) !== JSON.stringify(bound(screen, of))) differs += [of].length;
+      }
+      expect(differs).toBeGreaterThan([].length);
+    });
+  }
+});

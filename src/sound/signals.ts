@@ -4,7 +4,8 @@
 // the card's name, the land. What an event leaves out, this file remembers from the events before it and from
 // the run's start, and from nothing else: no state of the rules, no clock, no stream. The same events in the
 // same order give the same signals, so the riders count a run headless with the table the app counts with.
-import { dataTable, dataTableHas, settingNumbers } from '../data/index';
+import { settingNumbers } from '../data/index';
+import stagesJson from './stages.json';
 import type { DataId, EnemyForm, RunStart, SimEvent } from '../sim/contract/index';
 import { KEY_JOIN } from './triggers';
 import type { Signal, TriggerName } from './triggers';
@@ -88,13 +89,17 @@ const LORD = 'lord';
  * A weapon's named moment is keyed by the weapon. A line of the mount's mutations fires as `mutation_<line>`
  * from no slot (the contract's weaponFired: `slot` is under NONE): its cue is the stage's own (game-plan/SOUND.md
  * l.365 to l.382, X007 to X024), so the key is the id of the stage the line has reached, as the data's table of
- * the mutations names it. A line whose stage no event told keeps the line's own id.
+ * the mutations names it (src/sound/stages.json, made from that table by tests/sound/gen/stages-gen.ts: the
+ * table itself is not read here, it would ride whole in the game's chunk). A line whose stage no event told
+ * keeps the line's own id.
  */
+const STAGES: Record<string, Record<string, string>> = stagesJson;
+
 function firedBy(memory: SoundMemory, event: Extract<SimEvent, { type: 'weaponFired' }>): DataId {
   if (event.slot >= NONE) return event.weapon;
   const line = Object.keys(memory.stages).find((word) => event.weapon.endsWith(`_${word}`));
-  if (line === undefined || !dataTableHas('mutations', line)) return event.weapon;
-  return dataTable('mutations').rows[line].stages?.find((stage) => stage.stage === memory.stages[line])?.id ?? event.weapon;
+  if (line === undefined) return event.weapon;
+  return STAGES[line]?.[String(memory.stages[line])] ?? event.weapon;
 }
 
 /**
