@@ -2,6 +2,160 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## BUILD-32 point 2 (g), the manager's ASK (Dec 3, 2026, 3:10 PM MT): what the evolved Iron Snares do to a boss over the riders' whole fights
+
+Asked by the manager in BUILD-32 ("what the evolved Snares do to a boss over the riders' whole fights, not the bed's boss that stands on the knight") and given to me by the lead at 2:39 PM MT ("the riders' agent gives the rides, you read the hits"). No rule moved and nothing is tuned; this commit holds the report alone, no code and no test.
+
+Where the rides came from (STATED, and a stand-in): the riders' agent had not answered when the line was ready (asked by mail; the stamp 2:50 PM on that mail was typed by me and is wrong, it left at about 2:41 PM). So the rides are mine, played by the riders' own mind: a scratch file, printed whole at the foot of this section and committed nowhere, that makes the loop's `createSim` with the riders' start (`riderStart` of bots/riders.ts), steers every step by `decide` of bots/policy.ts with `makeMind` as bots/command.ts l.280 makes it, and plays to the run's end, as `playRun` does. One thing is not the riders': the knight holds `iron_snares` from the first tick (rank `rank_cap`, form evolved or base), put into the build as tests/sim/weapons/real_ride.ts puts it. The seeds are the riders' (from the model's first seed, 0, on). The riders `none` and `expected` ride the same runs on a new save (bots/README.md), so `none` and `all` are the two that differ.
+
+MEASURED on 27f3970b (agent/weapons, the scratch file its one untracked file), 2:52 PM to 3:09 PM MT, all rides to their end without a throw (40 of 40 tests passed; 39 rides cleared the level, 1 of the rank 5 rides of `none` ended in death):
+- `MAW_RIDERS=all MAW_FORM=evolved MAW_SEEDS=0,...,11 npx vitest run tests/sim/weapons/zz_maw.test.ts`: 12 passed.
+- the same with `MAW_RIDERS=none`: 12 passed.
+- `MAW_FORM=base` with `all` and with `none`, the same 12 seeds: 12 and 12 passed. In these the rider evolved the Snares by his own cards before 31 of the 44 fights the Snares were still held in, so they give a second sample of the Maw and a small one of rank 5.
+- `MAW_LEVEL=LA1.10 MAW_RIDERS=all MAW_FORM=evolved MAW_SEEDS=0,1,2,3`: 4 passed (three fights a ride, the last the lord Castellan Vane).
+
+What is counted: a fight is from the first tick the boss's stage is past `warning` to its end; the Snares' damage is the sum of `enemyHit` events on the boss's body whose `weapon` is `iron_snares` (bites and the Bleed they lay), "by all" the sum of every `enemyHit` on it; the three places are the boss's own on each world tick: its hurt circle touches the trigger circle of a jaw that waits, or it is nearer the knight than every waiting jaw, or farther. A fight before which the Snares had been fused away (Stormward Snares) is left out: 7 fights in all. In "share" and "a second" the first number is the pool's, the bracket holds the median of the fights and the least and most.
+
+| Rides | Boss | Fights | With no Snare damage | Snares of all damage | Share | Snares a second on the boss | Seconds a fight | Jaws sprung | Touching a waiting jaw | Nearer than every jaw | Farther |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| LA1.1, carried evolved, rider all | giant_boar_raider | 12 | 0 | 3120 of 21009 | 14.9% (14.0; 6.7 to 31.5) | 26.2 (22.9; 13.7 to 48.7) | 9.9 | 47 | 3.1% | 29.3% | 67.5% |
+| LA1.1, carried evolved, rider all | siege_breaker_ogre | 11 | 2 | 4633 of 48966 | 9.5% (8.7; 0.0 to 22.6) | 29.3 (32.5; 0.0 to 59.8) | 14.4 | 34 | 3.0% | 24.9% | 71.9% |
+| LA1.1, carried evolved, rider none | giant_boar_raider | 12 | 1 | 5455 of 21092 | 25.9% (30.1; 0.0 to 45.2) | 24.1 (24.4; 0.0 to 36.6) | 18.9 | 98 | 4.2% | 24.0% | 71.7% |
+| LA1.1, carried evolved, rider none | siege_breaker_ogre | 11 | 0 | 6899 of 49005 | 14.1% (10.5; 6.7 to 25.8) | 27.0 (24.0; 10.2 to 42.0) | 23.2 | 80 | 3.5% | 21.2% | 75.5% |
+| LA1.1, carried evolved, both riders | giant_boar_raider | 24 | 1 | 8575 of 42101 | 20.4% (16.9; 0.0 to 45.2) | 24.8 (24.2; 0.0 to 48.7) | 14.4 | 145 | 3.8% | 25.8% | 70.2% |
+| LA1.1, carried evolved, both riders | siege_breaker_ogre | 22 | 2 | 11532 of 97971 | 11.8% (10.1; 0.0 to 25.8) | 27.9 (29.8; 0.0 to 59.8) | 18.8 | 114 | 3.3% | 22.6% | 74.1% |
+| evolved by his own hand | giant_boar_raider | 12 | 0 | 4575 of 21084 | 21.7% (24.4; 2.0 to 42.3) | 27.5 (25.9; 3.6 to 48.9) | 13.8 | 73 | 4.9% | 24.3% | 70.8% |
+| evolved by his own hand | siege_breaker_ogre | 19 | 0 | 10453 of 84341 | 12.4% (12.6; 3.7 to 23.1) | 30.3 (30.2; 6.7 to 64.2) | 18.1 | 101 | 3.6% | 24.6% | 71.8% |
+| rank 5 | giant_boar_raider | 12 | 3 | 1382 of 21070 | 6.6% (4.8; 0.0 to 17.0) | 5.9 (3.6; 0.0 to 19.5) | 19.5 | 75 | 1.8% | 51.5% | 46.7% |
+| rank 5 | siege_breaker_ogre | 1 | 0 | 67 of 4455 | 1.5% (1.5; 1.5 to 1.5) | 2.6 (2.6; 2.6 to 2.6) | 25.7 | 3 | 0.4% | 25.3% | 74.3% |
+| LA1.10, carried evolved, rider all | skull_banner_warchief | 4 | 0 | 1195 of 16347 | 7.3% (6.5; 2.8 to 13.5) | 10.6 (11.4; 4.8 to 13.7) | 28.2 | 21 | 2.1% | 12.4% | 85.4% |
+| LA1.10, carried evolved, rider all | siege_breaker_ogre | 4 | 0 | 2830 of 24520 | 11.5% (11.5; 10.8 to 12.4) | 40.9 (40.0; 34.9 to 54.1) | 17.3 | 20 | 2.6% | 33.8% | 63.6% |
+| LA1.10, carried evolved, rider all | castellan_vane | 3 | 0 | 4987 of 97676 | 5.1% (3.4; 3.3 to 8.5) | 7.7 (6.1; 3.0 to 26.2) | 216.9 | 34 | 1.2% | 9.0% | 89.8% |
+
+What it says:
+- The Maw does hit a boss in a rider's fight. Carried evolved on LA1.1, both riders, 46 fights: about 25 to 28 a second on the boss, 20% of the giant's damage and 12% of the boss's; 3 fights of 46 with none at all. The plan's check row for the evolved Snares (BALANCE-weapons.md l.650) has 26.9 a second for a boss in reach and 21.5 for the boss in the model; the rides' numbers hold the build's own cards and relics, the check's do not, so the two are of one size and not one measure.
+- The bed's 0.0 is the bed's knight, not the Maw: he rides onto the boss and stays, so the ring lies round both. A rider moves, and the boss comes to him over the jaws laid a drop before: the boss is nearer the knight than every waiting jaw for about a quarter of a fight (23% to 26%), farther for about three quarters, and on a jaw's trigger 3% to 4% of the time.
+- Against rank 5 in the same fights (small: 12 fights of the giant, 1 of the boss): 5.9 a second and 6.6% of the giant's damage, 3 fights of 12 with none. In the riders' fights the evolved Snares do about four times what rank 5 does to the giant, where the bed read the other way round (rank 1: 56.3 to the boss; evolved: 0.0).
+- Over a whole ride the Snares give 28% to 29% of all damage (carried evolved, LA1.1); on the boss their share is lower, as a trap's would be.
+- Where it is weakest: the lord of LA1.10 (3 fights of about 217 s): 7.7 a second, 5.1% of his damage, and he is farther than every jaw 90% of the time. A boss who keeps his distance meets few jaws. The Warchief of the same level: 10.6 a second, 7.3%.
+
+For the manager's two levers (BUILD-32: "the ring's radius, or what springs a jaw"), what the rides show and no more: the case her lines do not fit (a boss inside the ring touches none) is a quarter of a rider's fight on LA1.1, not the whole of it; the fights with no Snare damage are 3 of 46.
+
+NOT DONE: no ride of the riders' own command with the Snares evolved by the cards alone from a first-rank start (the riders' agent is asked); one level of ten of the first land but for the four rides of LA1.10; no other land; no split of bites from Bleed.
+
+The scratch file (tests/sim/weapons/zz_maw.test.ts while it ran; deleted after; not in the tree):
+
+```ts
+// SCRATCH (never committed): the evolved Iron Snares carried from the start through a whole level, steered by
+// the riders' own mind (bots/policy.ts, decide), and what its jaws do to each boss of the level's fights.
+import { appendFileSync } from 'node:fs';
+import { describe, expect, it } from 'vitest';
+import { buildModules, createSim } from '../../../src/sim/index';
+import type { Modules, Slot, WeaponsModule } from '../../../src/sim/index';
+import { weapons } from '../../../src/sim/weapons/index';
+import { settingNumber } from '../../../src/data/index';
+import { decide, makeMind } from '../../../bots/policy';
+import { riderStart } from '../../../bots/riders';
+import type { RiderName } from '../../../bots/plan';
+import { readCardScore, readRecipes } from '../../../bots/plan';
+import { STEP_GUARD } from '../../../bots/play';
+import { levelFactsOf, weaponIdsByName } from '../../../bots/command';
+import { buildText, data, modelText, systemsText } from '../../bots/files';
+import { firstRideStart } from '../../../src/sim/contract/index';
+import type { LevelId } from '../../../src/sim/contract/index';
+
+const ITEM = 'iron_snares';
+const FORM = (process.env['MAW_FORM'] ?? 'evolved') as 'evolved' | 'base';
+const RANK = settingNumber('rank_cap');
+const LEVEL = (process.env['MAW_LEVEL'] ?? 'LA1.1') as LevelId;
+const RIDERS = (process.env['MAW_RIDERS'] ?? 'all').split(',') as RiderName[];
+const SEEDS = (process.env['MAW_SEEDS'] ?? '1').split(',').map(Number);
+const OUT = process.env['MAW_OUT'] ?? '/tmp/maw.txt';
+const score = readCardScore(modelText).value;
+const recipes = readRecipes(systemsText, buildText, weaponIdsByName(data)).value;
+const facts = levelFactsOf(LEVEL, data);
+const hz = data.stepHz;
+
+function carrying(): WeaponsModule {
+  return {
+    ...weapons,
+    init(state, ctx) {
+      weapons.init(state, ctx);
+      const slot: Slot = { item: ITEM, rank: RANK, form: FORM, since: state.clock.tick, own: {} };
+      state.build.weapons.push(slot);
+      weapons.rebuild(state, ctx);
+    },
+  };
+}
+
+interface Fight { form: string; boss: string; from: number; ticks: number; hits: number; dmg: number; all: number; hp: number; inside: number; band: number; outside: number; sprung: number; stage: string }
+
+describe('the Maw against the riders\' bosses (scratch)', () => {
+  for (const rider of RIDERS) for (const seed of SEEDS) {
+    it(`${LEVEL} ${rider} seed ${seed}`, () => {
+      const modules: Modules = { ...buildModules(), weapons: carrying() };
+      const start = riderStart(rider, { level: LEVEL, view: firstRideStart(data).view, modelWay: false, data });
+      const sim = createSim(structuredClone(start), seed, 'computer', modules);
+      const state = sim.state;
+      const mind = makeMind({ data, seed, score, recipes, modelWay: false, lord: facts.lord });
+      const ring = settingNumber('w_snares_trigger_radius_L');
+      const fights = new Map<number, Fight>();
+      const sprungSeen = new Set<string>();
+      const guard = facts.lengthS * hz * STEP_GUARD;
+      let steps = 0;
+      let before = 0;
+      while (state.run.end === null && steps < guard) {
+        steps += 1;
+        const b = state.boss;
+        const body = b ? state.enemies.find((e) => e.id === b.enemyId) : undefined;
+        let f: Fight | undefined;
+        if (b && body && b.stage !== 'warning') {
+          f = fights.get(body.id);
+          if (!f) {
+            f = { form: (() => { const w = state.build.weapons.find((x) => x.item === ITEM); return w ? `${w.form}${w.rank}` : 'none'; })(), boss: body.body, from: state.clock.tick, ticks: 0, hits: 0, dmg: 0, all: 0, hp: body.hp, inside: 0, band: 0, outside: 0, sprung: 0, stage: b.stage };
+            fights.set(body.id, f);
+          }
+        }
+        const report = sim.step(decide(state, mind));
+        for (const e of report.events) {
+          if (e.type !== 'enemyHit') continue;
+          const g = fights.get(e.id);
+          if (!g) continue;
+          g.all += e.amount;
+          if (e.weapon === ITEM) { g.hits += 1; g.dmg += e.amount; }
+        }
+        if (f && report.worldTick && state.clock.tick !== before) {
+          before = state.clock.tick;
+          f.ticks += 1;
+          f.stage = state.boss?.stage ?? 'gone';
+          const now = state.enemies.find((e) => e.id === body!.id);
+          const slot = state.build.weapons.find((w) => w.item === ITEM);
+          const snares = ((slot?.own['snares'] ?? []) as unknown as { x: number; y: number; sprungAt: number; born: number; n: number }[]);
+          for (const s of snares) {
+            const key = `${s.born}:${s.n}`;
+            if (s.sprungAt >= 0 && !sprungSeen.has(key)) { sprungSeen.add(key); f.sprung += 1; }
+          }
+          if (now) {
+            // Where the boss stands by the jaws waiting: touching one's trigger, or not; and whether it is
+            // nearer the knight than the nearest waiting jaw is (inside the ring) or farther.
+            const waiting = snares.filter((s) => s.sprungAt < 0);
+            const touch = waiting.some((s) => Math.sqrt((s.x - now.pos.x) * (s.x - now.pos.x) + (s.y - now.pos.y) * (s.y - now.pos.y)) <= ring + now.hurtRadius);
+            const dk = Math.sqrt((now.pos.x - state.rider.pos.x) * (now.pos.x - state.rider.pos.x) + (now.pos.y - state.rider.pos.y) * (now.pos.y - state.rider.pos.y));
+            const jk = Math.min(...waiting.map((s) => Math.sqrt((s.x - state.rider.pos.x) * (s.x - state.rider.pos.x) + (s.y - state.rider.pos.y) * (s.y - state.rider.pos.y))), Infinity);
+            if (touch) f.band += 1; else if (dk < jk) f.inside += 1; else f.outside += 1;
+          }
+        }
+      }
+      const end = state.run.end;
+      const head = `${LEVEL} ${rider} seed ${seed} form ${FORM}: end ${end ? end.route : 'NONE'} at tick ${state.clock.tick} (${(state.clock.tick / hz).toFixed(0)} s), snares in all ${(state.stats.damageByWeapon[ITEM] ?? 0).toFixed(0)} of ${Object.values(state.stats.damageByWeapon).reduce((a, n) => a + n, 0).toFixed(0)}, build ${state.build.weapons.map((w) => `${w.item}:${w.form}${w.rank}`).join(' ')}`;
+      const lines = [...fights.values()].map((g) => `  fight ${g.boss} from ${(g.from / hz).toFixed(0)} s, ${(g.ticks / hz).toFixed(1)} s, last stage ${g.stage}, hp at start ${g.hp.toFixed(0)}: snares ${g.hits} hits ${g.dmg.toFixed(0)} dmg of ${g.all.toFixed(0)} by all (${g.all > 0 ? ((100 * g.dmg) / g.all).toFixed(1) : '0'}%); jaws sprung in the fight ${g.sprung}; boss touching a waiting jaw ${(g.band / hz).toFixed(1)} s, nearer than the nearest waiting jaw ${(g.inside / hz).toFixed(1)} s, farther ${(g.outside / hz).toFixed(1)} s; snares at the fight's start ${g.form}`);
+      appendFileSync(OUT, `${[head, ...lines].join('\n')}\n`);
+      expect(end).not.toBeNull();
+    }, 3_600_000);
+  }
+});
+```
+
 ## WEAPONS 12 (Dec 3, 2026, 2:19 PM MT): the Lance's and the Bulwark's tells, the Storm line's arc, the Holy line's glory strikes, as shapes for the scene
 
 By the lead's mail of 1:58 PM MT ("NEXT, in your order, your NOT DONE list: the tells' shapes (Lance, Bulwark), the Storm line's arc, the Holy line's glory strikes"). The rev is the commit that adds this section, on WEAPONS 11 0f7b644a (main 470a8a74 in it). The whole run's numbers are in the mail.
