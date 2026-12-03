@@ -3,6 +3,81 @@
 Every claim is MEASURED (run by F: the command and the number), STATED (read, not run) or UNKNOWN.
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
+## SCENE 18: the ring at the shown spot; R24, R38, R39, R29, R27, R28 (order), R30, R22, R46, R47, R7/R19; the ground's lord ring; CONTRACT 3's lines (written Dec 3, 5:10 AM MT)
+
+Branch `agent/scene-18` (`agent/scene` and `agent/seam-pictures` stay at SCENE 17 5a7c428f, which trial t27
+holds). It holds main
+4d7e88cd (T26 LANDED) by one merge commit, and SCENE 17 5a7c428f under it. Outside my folders: only
+`src/contracts/world.ts`, lent by the lead's mails of 4:31 and 4:38 AM MT. `src/data/MANIFEST.json` not moved.
+Nothing of `src/world/`, `src/sim/`, `src/scenes/test/`, `tools/`, `pipeline/`, `work/PICKS.md`.
+
+### MEASURED on 1ccdf21c's tree (the report's own commit comes after and moves this file alone)
+
+- `nice npm test`: exit 0. Test files: 350 passed, 0 failed, 0 skipped (350). Tests: 4,667 passed, 0 failed, 92 skipped, 11 todo (4,770).
+- `nice npm run build`: exit 0. dist/ holds 703 files, 18,568,780 bytes; paths not relative: 0; outside addresses: 0.
+- `npx tsc --noEmit`: no line (inside npm test, and alone before it).
+- The scene's own: `npx vitest run tests/scenes/level tests/no-clock.test.ts`: 23 files, 158 passed, 0 failed (run again after the whole run).
+- `node pipeline/parts.mjs --check`: PASS (the stand-ins' ids did not move; `level.weapon.trace` gained words).
+- Controls, each one line broken, the scene's tests red by the named test, the file restored (`cmp`): 16.
+  ring not between two ticks (2 tests red); R28 no sort; R46 living body no bit; R46 one level late; R29 no
+  liveAt; R47 no width; R39 measured top dropped; R38 share not handed; R30 highlight stuck; lordRing kept on
+  a dead fight; lordRing on the rules' ring; R19 pose not read; R19 until wrong; R24 not between two ticks;
+  R24 sense flipped; R24 kept one tick short. (R22's control of a6e1f83a: one red and restored; a second
+  showed that the line that resets `riderTurnedBefore` at a reset cannot be seen by a test: STATED, it stays.)
+- PICKS in my folders: 50 rows of work/PICKS.md name `src/scenes/level` or `tests/scenes/level` (SCENE 17: 43) (`node tools/picks.mjs`, then `git checkout -- work/PICKS.md`).
+
+### Row by row: in, or not and why
+
+| Row | | What stands |
+|---|---|---|
+| The ring at the shown spot (4:38) | IN | The `arena` item, faint and locked, stands on `fight.ringShown` (typed, CONTRACT 3), else `fight.own.ringShown`, else `ring.x, y` (model.ts `shownRing`), between two ticks as every body (`ringAt`: the spot of this tick and of the one before). Tests, `ring-spot.test.ts`: the order field, bag, ring; between two ticks, the lock, the death; and the real boss with the real rider through a warning in which a prop appears at the wall (early and late): between two ticks the drawn ring moves by no more than the knight's move plus the glide's step, the camera's aim (`state.rider.own.cam.ax, ay`) and the drawn ring are one spot on every tick, nothing steps at the lock. The comment once at l.682 is set right. |
+| The dead ring's band | IN, said | The band stays where the ring was last DRAWN while locked (`ringSeen` keeps the shown spot, not `ring.x, y`). Where the shown spot had closed on the locked centre, that is the locked centre, as before. Where the boss dies before the glide closed, the band stays at the last shown spot and does not jump to the wall's centre: the band is then off the wall's true middle by what the glide had left. |
+| The ground's lord ring (Question 1) | IN | `lordRing { x, y, r }` on the ground's item while `fight.role === 'lord'`, the ring is locked and the fight not dead; x, y = the shown spot of that picture. Q2 told at 4:53. STATED: nothing on main writes `role`, so it is absent in every run of today. |
+| R24 | IN | Kind `shape`: one item for each of `state.shapes` (wording in world.ts, `WorldItem.shape`). Sense of a sector's sweep on `facing` (1 = clockwise), by the sector's middle beside the knight's facing at the tick the shape was last in the list. Kept 0.1 s after it leaves the list, with `endAt`. Stand-in: the shape washed faint in the slot's colour, under the stand-in id `level.weapon.trace` (a new id would need `pipeline/parts.mjs`, not mine). The demo state lays the Greatsword's first cut. STATED: nothing on main writes `state.shapes` (C's WEAPONS 4). Q7 told at 5:01. |
+| R38 | IN | Kind `health`, one item for each living body with a bar, after the bodies, under the rider. |
+| R39 | IN | A number starts over the painted mark: the scene lays the `health` painter once into a measuring sink (`measure.ts`, `topOver`) and takes the top of what it lays; Q6's `healthTopL` is not imported (it is not on main, and the measure holds for any painter). |
+| R29 | IN | `liveAt`, `endAt` on hazard, warning and shot items; an entry mark carries its call's. |
+| R27 | IN | An entry mark's look is `entry` (`WARNING_ENTRY`). |
+| R28 | HALF | The order is IN: the marks are listed latest strike first, the soonest laid last (on top), ties in the state's order. The wash's cap of two is NOT built: it is a count per pixel (GAME-PLAN-settings.md l.167, l.171, "one counter per pixel (a stencil)"), a painter lays its own wash, and the sink has no word that says "this part is wash"; the view has no counting stencil. It needs a word on the sink for a wash part and a pass in the view. |
+| R30 | IN | `sink.highlightAttacks`, `sink.markPalette`; the view's `setHighlightAttacks`, `setMarkPalette`. Absent until the app calls them (G). |
+| R22 | IN | `sinceBefore` on the rider's item (a6e1f83a). |
+| R46 | IN | `FLAG.veteran` = 2048 on a named elite's item, living, going off and dead, from the level the elites' cards name (6, read from the cards' line "Veteran trim from Level N"). In `WorldFlags` it is optional until `FLAG` of src/world/index.ts carries it. |
+| R47 | IN | `sink.widthPx`, the window's width in device px, at every picture. |
+| R7, R19 | IN | `state`, `stateSince`, `until`, `card` on a living body's item: `Enemy.act`, and `BossFight.pose` as `state` for a body of the fight. `first` is the painter's to reckon (the lead's row). STATED: nothing on main writes `act` or `pose` yet (D, J POSE). |
+| CONTRACT 3's lines | DONE | `dev/ride.ts` `shapeCentre` takes an `AnyShape`; `model.test.ts` l.302 writes past `PickupKind` by a cast and compiles with it; `Solid.clearedAt` and `fight.ringShown` are read typed. A's `part() {}`, `child() {}` rows stand. |
+| R32 | WORD | `DYNAMIC_SHAPES_KEPT = 96` (view.ts l.25) is no budget of the scene: it is the size of a pool. A shape made for its numbers (a sector, an annulus through `sink.add` with p0, p1) is kept by those numbers; when more than 96 are held, and no picture before a cut holds them, all are dropped and made anew at need (view.ts `dropDynamicShapes`). Nothing is refused and nothing is left undrawn; a fill that steps its inner share every frame costs a remake each time the pool turns over. A painter that wants no churn steps the share in a few fixed stops or lays a picture. |
+| R33 | WORD | The marks (rows hazard, warning, arena) lie in the one world layer, on the ground and the solids, under every body; the row `ring` is the scene's own mark over the bodies. The scene lays no grade, no filter and no light over any row today: nothing dims hazard, warning, arena or ring. `brightnessPct` is handed to painters and applied by none of the scene's own rows. When a light pass is built it must lie under these four rows or leave them out: that is the light owner's to keep. |
+| R35 | WORD, the plan has the line | game-plan/BALANCE-feel.md l.134 to l.137 and its table (l.139 on): the camera eases out during the warning only where the ring does not fit, capped at 1.25 (computer, iPad, sideways phone); on the upright phone it never zooms out, "follows the knight normally inside the ring, and uses HUD-safe edge markers for anything beyond the side edges"; the table's last column names the windows where the boss, the gates and the lanes are told by edge markers. So a lane longer than the window, and the boss off the upright phone's window, are the plan's own case, carried by the edge markers (src/ui/edge-marker), not by the camera. The camera is the rider module's (`state.view`); the scene draws the view it is given. Nothing for the manager. |
+| R36 | WORD, not built | Today the gold cue is the scene's own part over the `enemy` item that carries `FLAG.leaving` (stand-in `level.elite.going`), laid over a painted body too, so no painter can take it. My pick, for the next rev if the lead says yes: a look of its own on the kind `ring` (`going`), listed at the elite's place with his way in `angle`, so that a marks' painter registers `ring`, `going`; the over-part goes once it is painted. |
+| R45 | NOT, and why | The Hart's arrow lies in `fight.own['runner.la2']`: a bag. The scene reads no bag by guessing (the standing order); it comes with R26's contract word for a signature's neutral ground. |
+
+### PICKS new in this rev (each marked `PICK` in a comment with the plan's line)
+
+1. The health marks lie under the knight (model.ts; BALANCE-feel.md l.19).
+2. `MARK_DRAW_ORDER = 'soonest_on_top'` as a constant of kinds.ts: src/data has no row `mark_draw_order` (GAME-PLAN-settings.md l.113, l.166). Asked of the data agent through the lead: the names `mark_draw_order`, `mark_overlap_paint`.
+3. `measure.ts`: a part's turn is not reckoned in the top of a painted mark.
+4. `veteranFromLevel` reads the level off the cards' line: src/data has no setting of it.
+5. The veteran is a NAMED elite (ENEMIES-elites.md l.24), not every elite (ENEMIES-animation.md l.32 says "Elite").
+6. A weapon's shape lies over the bodies, the knight and the shots (no line of the plan orders it).
+7. `SHAPE_KEPT_S = 0.1` (R24 names no length).
+8. A sector on the facing itself, and a whole round, turn clockwise (BALANCE-weapons.md l.124).
+
+### NOT DONE
+
+- The picture for the status (the faint ring near a prop, wide, the camera's aim marked): not made; no still tool of mine stages a warning at a prop yet.
+- The wash's cap of R28; R36; R45 (above).
+- The rest of F's row of CONTRACT 3 (README l.455): a hazard's `mark`, the box in a hazard, `ring.next`, `ring.gates`, the fight's `figures`, `Enemy.shown`, `Enemy.pose`, `Enemy.facing`, `propBroken` for R17, `eliteWithdrawn.pos`. None is drawn yet.
+- A weapon's shape is not between two ticks in its very first tick.
+- `propsInView` (WORLD 3) is not read.
+
+### Needs, for others
+
+- Q1: `veteran: 2048` in `FLAG` of src/world/index.ts; then `veteran` in `WorldFlags` loses its `?`.
+- G: the app calls `setHighlightAttacks`, `setMarkPalette` (with setQuality, setBlood, setBrightness) and drains `takeSignals`.
+- J: `fight.role`, `fight.pose`, `Enemy.act` on the fight's bodies. D: `Enemy.act`. C: `state.shapes`.
+- The data agent: the settings' names `mark_draw_order`, `mark_overlap_paint`; R21's names.
+- The contract: a word on the sink for a wash part (R28); R26's neutral ground (R45).
+
 ## SCENE 17: the floors' wiring (the ground's look by the land's code), R12's number, R20's listing, the gems' stand-in colours by the manager's ruling (written Dec 3, 4:02 AM MT)
 
 Branch `agent/seam-pictures` (and `agent/scene`, the same commit). It holds main 1f6cef35 (T23 LANDED), by a
