@@ -4,6 +4,7 @@
 //   node pipeline/art/ui_kit.contrast.mjs                 the kit's screens (SCREENS of ui_kit.mjs)
 //   node pipeline/art/ui_kit.contrast.mjs victory defeat  these screens
 //   --words                                               every word, not one line a pair
+//   --off                                                 every control's word as it would stand turned off
 //
 // THE RULE. game-plan/LEAD-RULINGS.md l.394 (LR307): "Label contrast is the label's colour against the fill
 // directly behind it ... On a composed screen these are read from the layout file, not from pixels." The floors:
@@ -28,8 +29,16 @@
 //     the layout lays it. A face drawn inside such a window is a ground only inside it.
 //   Not measured, and said: a word with no part of the kit under it (it lies on the field or a stand-in), and a
 //     word on a WebP when python3 with Pillow is not on the machine.
-// What this does not see: what the binder does to a word beyond the styles (an off control drawn at half alpha,
-// src/ui/compose.ts l.343-344). That is the binder's, measured on a still, never here.
+// What the live measure does not see: what the binder does to a word beyond the styles.
+//
+// THE OFF STATE (--off). A binder turns a control off in the run (src/ui/binders/results.ts l.89: Next level and
+// Upgrades) and the composer draws it at a share of its alpha, plate and word alike (src/ui/compose.ts l.343 to
+// 344). No layout holds that state, so it is reckoned: the share is read from the composer's own line, never
+// typed here; the plate is laid at that share over the face under it, the word at that share over the plate so
+// laid, colour by colour as a canvas lays one picture over another; the floor is `contrast.disabled`. Every word
+// that lies on its own part (a plate with a label) is so reckoned, since any of them may be turned off. Beside
+// it the kit's own off form: the treatment the styles give an off state's label (`states.disabled.label`) on
+// the kit's `button.disabled`. A reckoning from the layout and the kit's faces, the measure on a still apart.
 //
 // It reads no clock and no random number.
 import { spawnSync } from 'node:child_process';
@@ -41,6 +50,12 @@ import { LAYOUTS, ROOT, SCREENS, build } from './ui_kit.mjs';
 
 const STYLES = 'src/data/ui/styles.json';
 const RULES = 'src/data/ui/rules.json';
+const COMPOSER = 'src/ui/compose.ts';
+/** The composer's line that dims a control a binder turned off: the alpha is divided by the number it names. */
+const OFF_LINE = /el\.off === true \? ([0-9.]+) : 1/;
+/** The kit's plate of a control that is off, and the state of the styles whose label is drawn on it. */
+const OFF_PART = 'button.disabled';
+const OFF_STATE = 'disabled';
 const readJson = (path) => JSON.parse(readFileSync(path, 'utf8'));
 const BYTE = 255;
 
@@ -182,9 +197,14 @@ export function wordsOf(root = ROOT, screens = SCREENS, made = build(root)) {
           const mx = rect.x + rect.w / 2, my = rect.y + rect.h / 2;
           const seen = win === null || (mx >= win.x0 && mx <= win.x1 && my >= win.y0 && my <= win.y1);
           let ground = own;
-          for (let i = drawn.length - 1; ground === null && i >= 0; i -= 1) {
+          let under = null; // the face under the word's own part: what an off control lets through
+          for (let i = drawn.length - 1; (ground === null || under === null) && i >= 0; i -= 1) {
+            if (drawn[i] === own) continue;
             const r = drawn[i].rect;
-            if (mx >= r.x && mx <= r.x + r.w && my >= r.y && my <= r.y + r.h) ground = drawn[i];
+            if (!(mx >= r.x && mx <= r.x + r.w && my >= r.y && my <= r.y + r.h)) continue;
+            if (ground === null) ground = drawn[i];
+            else if (under === null) under = drawn[i];
+            if (own === null) break;
           }
           const rule = isOff ? 'disabled' : typeof e.size === 'number' && e.size >= large ? 'large' : 'normal';
           const measured = seen && ground?.colour && inks.length > 0;
@@ -195,6 +215,7 @@ export function wordsOf(root = ROOT, screens = SCREENS, made = build(root)) {
             ratio: measured ? ratio(inks[0], ground.colour) : null,
             least: measured ? Math.min(...inks.map((c) => ratio(c, ground.colour))) : null,
             floor: rules.contrast[rule], rule,
+            own: own !== null, under: seen && own !== null && under?.colour ? { ground: under.ground, face: hex(under.colour) } : null,
             why: !seen ? 'out of sight: outside the window of a list that scrolls' : ground === null ? 'no part and no plain fill under it (the field, or a picture of the scene)' : ground.colour === null ? ground.why : inks.length === 0 ? 'its treatment names no opaque colour' : ground.why,
           });
         }
@@ -228,11 +249,63 @@ export function pairsOf(words) {
   return [...pairs.values()].sort((a, b) => (a.screen < b.screen ? -1 : a.screen > b.screen ? 1 : (a.ratio ?? Infinity) - (b.ratio ?? Infinity)));
 }
 
+/** The share of its alpha the composer leaves a control a binder turned off, read from its own line; null when the line is not found there. */
+export function offShare(root = ROOT) {
+  const m = OFF_LINE.exec(readFileSync(join(root, COMPOSER), 'utf8'));
+  const by = m ? Number(m[1]) : NaN;
+  return Number.isFinite(by) && by > 0 ? 1 / by : null;
+}
+
+/** One colour laid at a share of its alpha over another, channel by channel (a canvas's source-over). */
+const over = (top, under, share) => top.map((v, i) => v * share + under[i] * (1 - share));
+
+/**
+ * Every word in sight that lies on its own part, as it would stand were its control turned off: one row a
+ * screen, ground, treatment and face under the ground. `ratio` is null when nothing of the kit lies under the part.
+ */
+export function offOf(words, share, floor) {
+  const rows = new Map();
+  for (const w of words) {
+    if (!w.seen || !w.own || w.ratio === null) continue;
+    const key = [w.screen, w.ground, w.treatment, w.under?.face ?? '(none)'].join(' | ');
+    const row = rows.get(key) ?? { screen: w.screen, ground: w.ground, treatment: w.treatment, under: w.under?.ground ?? null, live: w.ratio, ink: null, face: null, ratio: null, floor, words: 0, at: `${w.file}: ${w.name}` };
+    row.words += 1;
+    if (w.under !== null && share !== null && row.ratio === null) {
+      const plate = over(coloursOf(w.face)[0], coloursOf(w.under.face)[0], share);
+      const ink = over(coloursOf(w.ink)[0], plate, share);
+      Object.assign(row, { ink: hex(ink), face: hex(plate), ratio: ratio(ink, plate) });
+    }
+    rows.set(key, row);
+  }
+  return [...rows.values()].sort((a, b) => (a.screen < b.screen ? -1 : a.screen > b.screen ? 1 : (a.ratio ?? Infinity) - (b.ratio ?? Infinity)));
+}
+
+/** The kit's own off form: the ink of the label the styles give an off state, on the kit's plate of a control that is off. */
+export function kitOff(root = ROOT, made = build(root)) {
+  const st = readJson(join(root, STYLES));
+  const rules = readJson(join(root, RULES));
+  const treatment = st.states[OFF_STATE]?.label;
+  const t = st.treatments[treatment] ?? {};
+  const [ink] = coloursOf(t.color ?? t.fill ?? '');
+  const face = facesOf(made).get(OFF_PART)?.colour ?? null;
+  return { part: OFF_PART, treatment, ink: ink ? hex(ink) : null, face: face ? hex(face) : null, ratio: ink && face ? ratio(ink, face) : null, floor: rules.contrast.disabled };
+}
+
 function main(argv) {
   const screens = argv.filter((a) => !a.startsWith('--'));
   const { words: all, floors } = wordsOf(ROOT, screens.length ? screens : SCREENS);
   const words = all.filter((w) => w.seen);
   const two = (n) => n.toFixed(2);
+  if (argv.includes('--off')) {
+    const share = offShare();
+    const rows = offOf(words, share, floors.disabled);
+    for (const r of rows) console.log(`${r.ratio === null ? 'not reckoned' : `${two(r.ratio)} to 1 ${r.ratio >= r.floor ? 'PASS' : 'MISS'}`} (disabled ${r.floor})  ${r.screen}: ${r.treatment} on ${r.ground} over ${r.under ?? 'nothing of the kit'}: ${r.ink ?? '-'} on ${r.face ?? '-'}; live ${two(r.live)}  [${r.words} words; first at ${r.at}]`);
+    const k = kitOff();
+    console.log(`ui kit contrast, the kit's own off form: ${k.treatment} ${k.ink} on ${k.part} ${k.face}: ${k.ratio === null ? 'not measured' : `${two(k.ratio)} to 1 ${k.ratio >= k.floor ? 'PASS' : 'MISS'}`} (disabled ${k.floor})`);
+    const got = rows.filter((r) => r.ratio !== null);
+    console.log(`ui kit contrast, off: ${share === null ? `the composer's line is not found in ${COMPOSER}: nothing reckoned` : `the composer leaves an off control ${share} of its alpha (${COMPOSER})`}; ${rows.length} pairs of a word on its own part, ${got.length} reckoned, ${got.filter((r) => r.ratio < r.floor).length} under the floor of ${floors.disabled} were they turned off (no fault of this script's: which control a binder turns off is the binder's)`);
+    return;
+  }
   const line = (p) => `${p.ratio === null ? 'not measured' : `${two(p.ratio)} to 1 ${p.ratio >= p.floor ? 'PASS' : 'MISS'}${two(p.least) !== two(p.ratio) ? ` (least stop ${two(p.least)})` : ''}`} (${p.rule} ${p.floor})  ${p.screen}: ${p.treatment} ${p.ink ?? '-'} on ${p.ground ?? 'no part'} ${p.face ?? '-'}`;
   if (argv.includes('--words')) for (const w of words) console.log(`${line(w)}  ${w.file}: ${w.name}`);
   else for (const p of pairsOf(words)) console.log(`${line(p)}  [${p.words} words; styles ${p.styles.join(', ')}${p.at ? `; least at ${p.at}` : `; ${p.why}`}]`);

@@ -2,6 +2,31 @@
 
 Q8, the interface kit (P13 of work/SAMPLE-MAP.md 3.2; its section 1.8). Branch `agent/world-kit`. Start: Dec 3, 2026, 2:32 AM MT.
 
+## KIT 5, after the mail (the off state reckoned; the lead's answers of 8:46 AM MT)
+
+The lead's answers (Dec 3, 2026, 8:46 AM MT; STATED): KIT 5 rides Q1's WORLD 7, where the ledger of picture memory is made anew. (a) YES: an off control asks the kit's state `disabled` (its plate and its label) in place of half alpha; the row for G in kit/REQUESTS.md is the lead's to write. NEXT LEVEL shown off on Victory is a fault of the binder's of its own (G's RESULTS 1). (b) Pause is ordered for KIT 6, after WORLD 7 is cut: the 3 parts the record holds; for `icon.quit`, `icon.restart`, `icon.resume` first a drawn icon of that meaning in `research/round7/compose/icons.json` and `references/kit/`; where there is none, one take each, named not approved, shown beside the kit's nearest icon at game size. The gradient's darkest stops go on Brandon's list as a measure, not a pass.
+
+The whole test of KIT 5 (5ec532ee), MEASURED in a thrown-away worktree after `npm run art` and `npm run kit`: 521 files, 520 passed, 1 failed; 7,979 tests passed, 1 failed, 45 skipped, 21 todo; tsc exit 0; `npm run build` exit 0, 2,547 files, 70,170,548 bytes. The one: `tests/doorways/picture-memory.test.ts` M12.8, `pipeline/PICTURE-MEMORY.tsv` not current once the kit is written (the peak then 123.0 MB of 300 MB; the ledger says 113.2). The ledger is Q1's, made with the pack. Without `npm run kit` (11 files run again, not the whole): the ledger passes, and `tests/world/kit/ui_kit.test.ts` "holds what lies in public/assets/ui/" fails in its place. Either way the rev is green only once Q1 has packed it.
+
+The off state, now in the script (`node pipeline/art/ui_kit.contrast.mjs victory defeat --off`) and its test (6 now), no longer a script apart. What it is: a RECKONING from the layout and the kit's faces, not a measure on a still. The share of alpha is read from the composer's own line (`src/ui/compose.ts` l.344), typed nowhere; the plate is laid at that share over the face under it and the word at that share over the plate so laid. Every word on its own part is reckoned, since which control a binder turns off is the binder's (`src/ui/binders/results.ts` l.89: Next level and Upgrades). MEASURED, the script's lines: `ui kit contrast, the kit's own off form: disabled #b9b1a1 on button.disabled #1b1b1a: 8.10 to 1 PASS (disabled 3)`; `ui kit contrast, off: the composer leaves an off control 0.5 of its alpha (src/ui/compose.ts); 12 pairs of a word on its own part, 12 reckoned, 6 under the floor of 3 were they turned off (no fault of this script's: which control a binder turns off is the binder's)`.
+
+| Screen | The word and its plate, over what | As drawn off (ink on plate) | Ratio off | Live | Floor | Words |
+|---|---|---|---|---|---|---|
+| defeat | `cut_in` on `button.gold` over `panel.frame` | #5d380c on #8c5411 | 1.67 to 1, MISS | 6.58 to 1 | disabled 3 | 36 |
+| defeat | `cut_in` on `section.strip.gold` over `panel.frame` | #5f3d0b on #905f0f | 1.77 to 1, MISS | 7.91 to 1 | disabled 3 | 8 |
+| defeat | `cut_in` on `section.strip.gold` over `box.block` | #5f3d0c on #906010 | 1.78 to 1, MISS | 7.91 to 1 | disabled 3 | 26 |
+| defeat | `cream` on `button.iron` over `panel.frame` | #918b7f on #26231f | 4.64 to 1, PASS | 13.73 to 1 | disabled 3 | 72 |
+| defeat | `cream` on `section.pill` over `box.block` | #8e8a7e on #211f1e | 4.74 to 1, PASS | 15.14 to 1 | disabled 3 | 11 |
+| defeat | `cream` on `section.pill` over `panel.frame` | #8e897d on #221f1d | 4.74 to 1, PASS | 15.14 to 1 | disabled 3 | 16 |
+| victory | `cut_in` on `button.gold` over `panel.frame` | #5d380c on #8c5411 | 1.67 to 1, MISS | 6.58 to 1 | disabled 3 | 36 |
+| victory | `cut_in` on `section.strip.gold` over `panel.frame` | #5f3d0b on #905f0f | 1.77 to 1, MISS | 7.91 to 1 | disabled 3 | 9 |
+| victory | `cut_in` on `section.strip.gold` over `box.block` | #5f3d0c on #906010 | 1.78 to 1, MISS | 7.91 to 1 | disabled 3 | 27 |
+| victory | `cream` on `button.iron` over `panel.frame` | #918b7f on #26231f | 4.64 to 1, PASS | 13.73 to 1 | disabled 3 | 108 |
+| victory | `cream` on `section.pill` over `box.block` | #8e8a7e on #211f1e | 4.74 to 1, PASS | 15.14 to 1 | disabled 3 | 10 |
+| victory | `cream` on `section.pill` over `panel.frame` | #8e897d on #221f1d | 4.74 to 1, PASS | 15.14 to 1 | disabled 3 | 20 |
+
+Against the still of the ride (tree 616775ec, step 41303): NEXT LEVEL #5b350c on #8d5a11, 1.84 to 1 MEASURED there; 1.67 to 1 reckoned here. The two differ by the plate's own shading where the word stands; both are under the floor of 3. The rows of `section.strip.gold` and `section.pill` are heads, not controls: no binder turns them off today (UNKNOWN whether one ever will); they are listed because the script cannot know.
+
 ## KIT 5 (Victory and Defeat in the kit; the words measured against the rule)
 
 Holds main 7fcf9876 (T29), merged, not rebased. By the lead's mails of Dec 3, 2026, 8:09 AM and 8:18 AM MT. No take was made: 5 made, 2 kept, as before.
