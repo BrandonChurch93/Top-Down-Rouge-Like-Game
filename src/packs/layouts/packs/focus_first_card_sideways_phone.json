@@ -1,0 +1,454 @@
+{
+ "screen": "Packs, the list, focus_first_card",
+ "screen_id": "packs",
+ "shape": "sideways_phone",
+ "proposals": [
+  "CURE, sideways_phone at Text size 1: the rows are 107.5 high, not 106, so that whole rows fill the window and nothing of the next row shows at rest (P2C-161 (d): it showed 2 of 106 pt).",
+  "STATED P2C-192 (g) (1), (2), (7), built as the writer proposed: how the cards stand. Upright phone: one column of tall cards, the picture across the card (321 by 180.5 pt) over the name, the line and the price place: two packs stand whole and the list scrolls. Sideways phone: one column of row cards, the picture at the left (160 by 90 pt), the name over the line, the price place at the right end, as Vampire Survivors lays its own list: two rows stand whole. iPad: two columns of tall cards. Computer: three columns of tall cards. Why: the painting is what sells a pack, so it is as large as the shape lets two packs be seen at once. The other arrangement (not drawn): row cards on every shape, three or more packs in view and each picture about a quarter of the size.",
+  "STATED P2C-192 (g) (1): the price place: at the card's foot, at its right end, in `number`: the store's price string; or `Owned` with the tick; or, while the price is not read yet, the waiting mark. One place, one thing in it. It is no button and has no plate: the whole card is the control and opens the page.",
+  "PROPOSAL, the store not reached: the price place of a pack not owned stands EMPTY (nothing stands in for a price that is not known, and a waiting mark would promise one); a note with `Cannot reach the store.` and `TRY AGAIN` stands over the list, under the header, and the list starts under it. An owned pack still reads `Owned`. The other arrangement (not drawn): the waiting mark stays in the price place.",
+  "STATED P2C-192 (g) (3), (4): `RESTORE PURCHASES` is a `second` button at the foot's trailing end on every shape, as wide as its word asks; it spans nowhere. The restore's answer is a line in the foot's row at the button's leading side, set against the button, on up to two lines (`small`); where it asks more than two lines there (the upright phone at 125% and 150%) it stands on a row of its own over the button (P2C-193); it stays until the list is left or the button is pressed again; the row has one height in every state at a Text size. No tooltip is drawn on this page. Which answer shows when: P2C-189 (g).",
+  "PROPOSAL, focus: the first focus stands on the first card; the order is the cards, `RESTORE PURCHASES`, Back. Nothing on this screen starts a purchase."
+ ],
+ "text_scale": 1.0,
+ "elements": [
+  {
+   "name": "backdrop",
+   "box": [
+    0.0,
+    0.0,
+    852.0,
+    393.0
+   ],
+   "part": "floor.iron",
+   "bleed": true
+  },
+  {
+   "name": "header plate",
+   "box": [
+    59.0,
+    12.0,
+    734.0,
+    52.0
+   ],
+   "part": "header.bar"
+  },
+  {
+   "name": "Back",
+   "box": [
+    67.0,
+    14.0,
+    48.0,
+    48.0
+   ],
+   "role": "iconbox",
+   "part": "button.iconbox",
+   "icon": "icon.back",
+   "icon_h": 24.0
+  },
+  {
+   "name": "header seal",
+   "box": [
+    354.5,
+    17.0,
+    42.0,
+    42.0
+   ],
+   "part": "seal",
+   "children": [
+    {
+     "name": "header seal star",
+     "box": [
+      11.0,
+      10.5,
+      20.0,
+      21.0
+     ],
+     "part": "seal.star.wax"
+    }
+   ]
+  },
+  {
+   "name": "screen title",
+   "box": [
+    404.5,
+    21.0,
+    93.0,
+    34.0
+   ],
+   "style": "title",
+   "size": 28.0,
+   "scales": false,
+   "align": "center",
+   "lines": 1,
+   "text_key": "menu.packs.title"
+  },
+  {
+   "name": "key legend",
+   "box": [
+    59.0,
+    345.0,
+    63.0,
+    24.0
+   ],
+   "role": "read",
+   "children": [
+    {
+     "name": "cap B",
+     "box": [
+      0.0,
+      0.0,
+      24.0,
+      24.0
+     ],
+     "part": "cap.round",
+     "style": "small_bold",
+     "text": "B",
+     "free": true,
+     "size": 12,
+     "scales": true
+    },
+    {
+     "name": "legend BACK",
+     "box": [
+      28.0,
+      0.0,
+      35.0,
+      24.0
+     ],
+     "style": "small",
+     "size": 12,
+     "scales": true,
+     "align": "left",
+     "text_key": "menu.common.back"
+    }
+   ]
+  },
+  {
+   "name": "restore purchases",
+   "box": [
+    557.0,
+    317.0,
+    236.0,
+    52.0
+   ],
+   "role": "secondary",
+   "part": "button.iron",
+   "style": "button_on_iron",
+   "size": 17.0,
+   "scales": false,
+   "text_key": "menu.packs.restore"
+  },
+  {
+   "name": "packs",
+   "clip": "y",
+   "box": [
+    59.0,
+    72.0,
+    734.0,
+    237.0
+   ],
+   "content_h": 352.5,
+   "children": [
+    {
+     "name": "card pack a",
+     "box": [
+      7.0,
+      7.0,
+      710.0,
+      107.5
+     ],
+     "role": "row",
+     "part": "card.frame.dark",
+     "focus": true
+    },
+    {
+     "name": "pack picture a",
+     "box": [
+      15.0,
+      16.0,
+      160.0,
+      90.0
+     ],
+     "picture": "art/cache/LA1.webp",
+     "fit": "contain",
+     "note": "STAND-IN: a land painting already under art/ with SAMPLE across it stands in for a pack's picture; no pack is painted (P2C-185 (b))"
+    },
+    {
+     "name": "sample band a",
+     "box": [
+      15.0,
+      42.5,
+      160.0,
+      37.0
+     ],
+     "dim": "panel",
+     "bleed": true
+    },
+    {
+     "name": "sample word a",
+     "box": [
+      15.0,
+      42.5,
+      160.0,
+      37.0
+     ],
+     "style": "item_name",
+     "size": 24,
+     "scales": false,
+     "text": "SAMPLE",
+     "free": true,
+     "at_edge": "picture"
+    },
+    {
+     "name": "pack name a",
+     "box": [
+      185.0,
+      40.5,
+      388.0,
+      19.5
+     ],
+     "style": "item_name",
+     "size": 16,
+     "scales": true,
+     "align": "left",
+     "valign": "top",
+     "lines": 2,
+     "text": "Sample Pack A",
+     "free": true
+    },
+    {
+     "name": "pack line a",
+     "box": [
+      185.0,
+      64.0,
+      388.0,
+      17.0
+     ],
+     "style": "text",
+     "size": 14,
+     "scales": true,
+     "align": "left",
+     "valign": "top",
+     "lines": 3,
+     "text": "Sample only. Not a real pack.",
+     "free": true
+    },
+    {
+     "name": "price place a",
+     "box": [
+      583.0,
+      15.0,
+      126.0,
+      91.5
+     ],
+     "style": "number_gold",
+     "size": 18,
+     "scales": true,
+     "align": "right",
+     "text": "$0.00",
+     "free": true
+    },
+    {
+     "name": "card pack b",
+     "box": [
+      7.0,
+      122.5,
+      710.0,
+      107.5
+     ],
+     "role": "row",
+     "part": "card.frame.dark"
+    },
+    {
+     "name": "pack picture b",
+     "box": [
+      15.0,
+      131.5,
+      160.0,
+      90.0
+     ],
+     "picture": "art/cache/LA2.webp",
+     "fit": "contain",
+     "note": "STAND-IN: a land painting already under art/ with SAMPLE across it stands in for a pack's picture; no pack is painted (P2C-185 (b))"
+    },
+    {
+     "name": "sample band b",
+     "box": [
+      15.0,
+      158.0,
+      160.0,
+      37.0
+     ],
+     "dim": "panel",
+     "bleed": true
+    },
+    {
+     "name": "sample word b",
+     "box": [
+      15.0,
+      158.0,
+      160.0,
+      37.0
+     ],
+     "style": "item_name",
+     "size": 24,
+     "scales": false,
+     "text": "SAMPLE",
+     "free": true,
+     "at_edge": "picture"
+    },
+    {
+     "name": "pack name b",
+     "box": [
+      185.0,
+      156.0,
+      388.0,
+      19.5
+     ],
+     "style": "item_name",
+     "size": 16,
+     "scales": true,
+     "align": "left",
+     "valign": "top",
+     "lines": 2,
+     "text": "Sample Pack B",
+     "free": true
+    },
+    {
+     "name": "pack line b",
+     "box": [
+      185.0,
+      179.5,
+      388.0,
+      17.0
+     ],
+     "style": "text",
+     "size": 14,
+     "scales": true,
+     "align": "left",
+     "valign": "top",
+     "lines": 3,
+     "text": "Sample only. Not a real pack.",
+     "free": true
+    },
+    {
+     "name": "price place b",
+     "box": [
+      583.0,
+      130.5,
+      126.0,
+      91.5
+     ],
+     "style": "number",
+     "size": 18,
+     "scales": true,
+     "align": "right",
+     "lines": 2,
+     "icon": "icon.tick",
+     "icon_h": 17.0,
+     "gap": 4.0,
+     "text_key": "menu.packs.owned"
+    },
+    {
+     "name": "card pack long",
+     "box": [
+      7.0,
+      238.0,
+      710.0,
+      107.5
+     ],
+     "role": "row",
+     "part": "card.frame.dark"
+    },
+    {
+     "name": "pack picture long",
+     "box": [
+      15.0,
+      247.0,
+      160.0,
+      90.0
+     ],
+     "picture": "art/cache/LA3.webp",
+     "fit": "contain",
+     "note": "STAND-IN: a land painting already under art/ with SAMPLE across it stands in for a pack's picture; no pack is painted (P2C-185 (b))"
+    },
+    {
+     "name": "sample band long",
+     "box": [
+      15.0,
+      273.5,
+      160.0,
+      37.0
+     ],
+     "dim": "panel",
+     "bleed": true
+    },
+    {
+     "name": "sample word long",
+     "box": [
+      15.0,
+      273.5,
+      160.0,
+      37.0
+     ],
+     "style": "item_name",
+     "size": 24,
+     "scales": false,
+     "text": "SAMPLE",
+     "free": true,
+     "at_edge": "picture"
+    },
+    {
+     "name": "pack name long",
+     "box": [
+      185.0,
+      271.5,
+      388.0,
+      19.5
+     ],
+     "style": "item_name",
+     "size": 16,
+     "scales": true,
+     "align": "left",
+     "valign": "top",
+     "lines": 2,
+     "text": "Sample pack of 25 letters",
+     "free": true
+    },
+    {
+     "name": "pack line long",
+     "box": [
+      185.0,
+      295.0,
+      388.0,
+      17.0
+     ],
+     "style": "text",
+     "size": 14,
+     "scales": true,
+     "align": "left",
+     "valign": "top",
+     "lines": 3,
+     "text": "Sample line at the longest a line may be: 45.",
+     "free": true
+    },
+    {
+     "name": "price place long",
+     "box": [
+      583.0,
+      246.0,
+      126.0,
+      91.5
+     ],
+     "style": "number_gold",
+     "size": 18,
+     "scales": true,
+     "align": "right",
+     "text": "Rp 249.000,00",
+     "free": true
+    }
+   ]
+  }
+ ]
+}

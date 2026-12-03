@@ -1,0 +1,273 @@
+// node src/app/doorways/picture-memory.mjs            writes the ledger pipeline/PICTURE-MEMORY.tsv
+// node src/app/doorways/picture-memory.mjs --check    exit 1 when the ledger is not current, a sheet is too
+//                                                     wide, or the peak stands at or over the danger line
+//
+// The ledger of picture memory of game-plan/STORES.md section 4, the eighth line: "Sprite sheets are ... px a
+// side at most, loaded per land and released. A written ledger of picture memory, with a danger line at about
+// ... MB. ... Proved by: the ledger file, and the peak shown on the measurement's results screen."
+//
+// What it counts: every picture file under public/ (kit/05-ARCHITECTURE.md l.36, "public/ what ships"), by its
+// own header. A picture held by the graphics card costs its width times its height times the bytes of a
+// pixel, whatever the file weighs on disk.
+//
+// PICK (game-plan/STORES.md l.175; kit/PROGRESS.md l.609: the data holds no setting for the sheet side or the
+// danger line): the two numbers are read from the plan's own sentence, by its words, and typed nowhere.
+// PICK (kit/05-ARCHITECTURE.md l.14, "Three ledgers are kept there: of picture memory, ..."): the ledger is
+// pipeline/PICTURE-MEMORY.tsv, a made file, never edited by hand.
+// PICK (game-plan/STORES.md l.175, "loaded per land and released"): a picture belongs to a land when a part of
+// its path under public/ is that land's code (src/data/levels.json), in any case; every other picture is of
+// the base, which stays loaded. The peak is the base and the heaviest land.
+// PICK (the same line, "about"): a megabyte is the decimal one, the lower and so the stricter line.
+import { existsSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
+import { dirname, join, relative, resolve, sep } from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+
+const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
+export const LEDGER = 'pipeline/PICTURE-MEMORY.tsv';
+export const SHIPS = 'public';
+export const PLAN = 'game-plan/STORES.md';
+/** The bytes of a pixel once a picture is held for drawing: red, green, blue and alpha, a byte each. */
+export const CHANNELS = ['red', 'green', 'blue', 'alpha'];
+const BYTES_A_PIXEL = CHANNELS.length;
+const BYTES_A_MB = 1e6; // a unit, no number of the game: the decimal megabyte
+export const PICTURE_ENDINGS = ['png', 'webp', 'jpg', 'jpeg', 'gif', 'avif', 'ktx2', 'basis', 'bmp'];
+export const BASE = 'base';
+
+/** The sheet side and the danger line, read from the plan's sentence. */
+export function planLine(text = readFileSync(join(ROOT, PLAN), 'utf8')) {
+  const lines = text.split('\n');
+  const at = lines.findIndex((l) => /Sprite sheets are \d+ px a side at most/.test(l));
+  if (at < 0) throw new Error(`${PLAN} holds no line "Sprite sheets are ... px a side at most".`);
+  const side = /Sprite sheets are (\d+) px a side at most/.exec(lines[at]);
+  const danger = /danger line at about (\d+) MB/.exec(lines[at]);
+  if (!danger) throw new Error(`${PLAN} l.${at + 1} names no danger line in MB.`);
+  return { line: at + 1, sideMax: Number(side[1]), dangerMb: Number(danger[1]), dangerBytes: Number(danger[1]) * BYTES_A_MB };
+}
+
+/** The codes of the lands, from the data. */
+export function landCodes() {
+  return JSON.parse(readFileSync(join(ROOT, 'src', 'data', 'levels.json'), 'utf8')).lands.map((l) => l.code);
+}
+
+const ascii = (bytes, from, to) => String.fromCharCode(...bytes.subarray(from, to));
+
+/** The width and height a picture file names in its own header; null when this reader cannot tell. */
+export function pictureSize(bytes) {
+  const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+  // PNG: the signature, then the IHDR chunk with width and height.
+  if (bytes.length >= 24 && ascii(bytes, 1, 4) === 'PNG' && ascii(bytes, 12, 16) === 'IHDR') {
+    return { width: view.getUint32(16), height: view.getUint32(20) };
+  }
+  if (bytes.length >= 10 && (ascii(bytes, 0, 6) === 'GIF87a' || ascii(bytes, 0, 6) === 'GIF89a')) {
+    return { width: view.getUint16(6, true), height: view.getUint16(8, true) };
+  }
+  if (bytes.length >= 26 && ascii(bytes, 0, 2) === 'BM') {
+    return { width: Math.abs(view.getInt32(18, true)), height: Math.abs(view.getInt32(22, true)) };
+  }
+  if (bytes.length >= 30 && ascii(bytes, 0, 4) === 'RIFF' && ascii(bytes, 8, 12) === 'WEBP') {
+    const kind = ascii(bytes, 12, 16);
+    if (kind === 'VP8X') {
+      const u24 = (o) => bytes[o] | (bytes[o + 1] << 8) | (bytes[o + 2] << 16);
+      return { width: u24(24) + 1, height: u24(27) + 1 };
+    }
+    if (kind === 'VP8L') {
+      const b = view.getUint32(21, true);
+      return { width: (b & 0x3fff) + 1, height: ((b >>> 14) & 0x3fff) + 1 };
+    }
+    if (kind === 'VP8 ') return { width: view.getUint16(26, true) & 0x3fff, height: view.getUint16(28, true) & 0x3fff };
+    return null;
+  }
+  // KTX 2: the identifier, the format, the type size, then width and height.
+  if (bytes.length >= 28 && ascii(bytes, 1, 7) === 'KTX 20') {
+    return { width: view.getUint32(20, true), height: view.getUint32(24, true) };
+  }
+  // JPEG: the first start-of-frame marker holds height and width.
+  if (bytes.length >= 4 && bytes[0] === 0xff && bytes[1] === 0xd8) {
+    let o = 2;
+    while (o + 9 < bytes.length) {
+      if (bytes[o] !== 0xff) { o += 1; continue; }
+      const marker = bytes[o + 1];
+      const frame = marker >= 0xc0 && marker <= 0xcf && marker !== 0xc4 && marker !== 0xc8 && marker !== 0xcc;
+      if (frame) return { width: view.getUint16(o + 7), height: view.getUint16(o + 5) };
+      if (marker === 0xd8 || (marker >= 0xd0 && marker <= 0xd7) || marker === 0x01 || marker === 0xff) { o += marker === 0xff ? 1 : 2; continue; }
+      o += 2 + view.getUint16(o + 2);
+    }
+    return null;
+  }
+  // AVIF and its kin: the first `ispe` box holds width and height.
+  if (bytes.length >= 12 && ascii(bytes, 4, 8) === 'ftyp') {
+    for (let o = 0; o + 20 <= bytes.length; o++) {
+      if (bytes[o] === 0x69 && ascii(bytes, o, o + 4) === 'ispe') return { width: view.getUint32(o + 8), height: view.getUint32(o + 12) };
+    }
+    return null;
+  }
+  return null;
+}
+
+/** Every picture file under a folder, by its path from that folder, sorted. */
+export function pictureFiles(dir) {
+  const found = [];
+  const walk = (d) => {
+    for (const name of readdirSync(d).sort()) {
+      const path = join(d, name);
+      if (statSync(path).isDirectory()) walk(path);
+      else if (PICTURE_ENDINGS.includes(name.split('.').pop().toLowerCase())) found.push(relative(dir, path).split(sep).join('/'));
+    }
+  };
+  if (existsSync(dir)) walk(dir);
+  return found.sort();
+}
+
+/** The land a picture belongs to, or the base. */
+export function groupOf(path, codes) {
+  const parts = path.toLowerCase().split(/[/._-]/);
+  return codes.find((c) => parts.includes(c.toLowerCase())) ?? BASE;
+}
+
+/** The ledger's rows and sums of the pictures under a folder. */
+export function measure({ dir = join(ROOT, SHIPS), plan = planLine(), codes = landCodes(), read = (p) => readFileSync(p) } = {}) {
+  const rows = pictureFiles(dir).map((file) => {
+    const size = pictureSize(new Uint8Array(read(join(dir, file))));
+    return { group: groupOf(file, codes), file, width: size?.width ?? null, height: size?.height ?? null, bytes: size ? size.width * size.height * BYTES_A_PIXEL : null };
+  });
+  return sum(rows, plan, codes);
+}
+
+/** The sums and the faults of a list of rows (kept apart from the files, so a test can hand it rows). */
+export function sum(rows, plan = planLine(), codes = landCodes()) {
+  const groups = [BASE, ...codes].map((group) => {
+    const mine = rows.filter((r) => r.group === group);
+    return { group, files: mine.length, bytes: mine.reduce((n, r) => n + (r.bytes ?? 0), 0) };
+  });
+  const base = groups[0].bytes;
+  const heaviest = groups.slice(1).reduce((a, b) => (b.bytes > a.bytes ? b : a));
+  const peakBytes = base + heaviest.bytes;
+  const faults = [];
+  for (const r of rows) {
+    if (r.bytes === null) faults.push(`${r.file}: its header names no size this ledger can read`);
+    else if (Math.max(r.width, r.height) > plan.sideMax) faults.push(`${r.file}: ${r.width} by ${r.height} px, wider than the ${plan.sideMax} px a side of ${PLAN} l.${plan.line}`);
+  }
+  if (peakBytes >= plan.dangerBytes) faults.push(`the peak, ${mb(peakBytes)} MB (the base and ${heaviest.group}), stands at or over the danger line of ${plan.dangerMb} MB (${PLAN} l.${plan.line})`);
+  return { plan, rows, groups, peakBytes, peakLand: heaviest.files > 0 ? heaviest.group : null, faults };
+}
+
+export const mb = (bytes) => (bytes / BYTES_A_MB).toFixed(1);
+
+/** The ledger file's text. */
+export function ledgerText(m) {
+  const out = [
+    `# The ledger of picture memory (${PLAN} l.${m.plan.line}). Made by \`node src/app/doorways/picture-memory.mjs\` from the pictures under ${SHIPS}/; never edited by hand.`,
+    `# A picture costs its width times its height times ${BYTES_A_PIXEL} bytes (${CHANNELS.join(', ')}) while it is loaded. The base stays loaded; a land's pictures are loaded for that land and released after it.`,
+    `# sheet side at most\t${m.plan.sideMax} px`,
+    `# danger line\t${m.plan.dangerMb} MB`,
+    ['group', 'file', 'width_px', 'height_px', 'bytes_loaded'].join('\t'),
+    ...m.rows.map((r) => [r.group, r.file, r.width ?? 'UNKNOWN', r.height ?? 'UNKNOWN', r.bytes ?? 'UNKNOWN'].join('\t')),
+    ...m.groups.map((g) => `# sum\t${g.group}\t${g.files} files\t${mb(g.bytes)} MB`),
+    `# peak\t${m.peakLand === null ? 'the base alone' : `the base and ${m.peakLand}`}\t${mb(m.peakBytes)} MB\tof ${m.plan.dangerMb} MB`,
+  ];
+  return out.join('\n') + '\n';
+}
+
+/**
+ * A count of picture memory made by the page itself, for a browser check or a measurement page: handed to the
+ * browser before the page's own scripts (Playwright's `addInitScript`), it counts every texture and render
+ * buffer the page asks of WebGL 2 and every one it gives back, and keeps the peak. Read it at
+ * `window.__pictureMemory`: `liveBytes`, `peakBytes`, `largestSide`, `made`, `released`.
+ */
+export const TALLY_SCRIPT = `(() => {
+  const P = typeof WebGL2RenderingContext === 'undefined' ? null : WebGL2RenderingContext.prototype;
+  const tally = { liveBytes: 0, peakBytes: 0, largestSide: 0, made: 0, released: 0, textures: 0, buffers: 0 };
+  window.__pictureMemory = tally;
+  if (!P) return;
+  const sizes = new Map();
+  const state = new WeakMap();
+  const of = (gl) => { let s = state.get(gl); if (!s) { s = { unit: gl.TEXTURE0, bound: new Map(), buffer: null }; state.set(gl, s); } return s; };
+  const pixel = (gl, f) => {
+    switch (f) {
+      case gl.R8: case gl.LUMINANCE: case gl.ALPHA: case gl.STENCIL_INDEX8: case gl.RED: return 1;
+      case gl.RG8: case gl.RG: case gl.LUMINANCE_ALPHA: case gl.DEPTH_COMPONENT16: case gl.RGB565: case gl.RGBA4: case gl.RGB5_A1: case gl.R16F: return 2;
+      case gl.RGBA16F: case gl.RG32F: return 8;
+      case gl.RGBA32F: return 16;
+      default: return 4;
+    }
+  };
+  const set = (holder, key, bytes) => {
+    let m = sizes.get(holder);
+    if (!m) { m = new Map(); sizes.set(holder, m); }
+    tally.liveBytes += bytes - (m.get(key) ?? 0);
+    m.set(key, bytes);
+    if (tally.liveBytes > tally.peakBytes) tally.peakBytes = tally.liveBytes;
+  };
+  const drop = (holder) => {
+    const m = sizes.get(holder);
+    if (!m) return;
+    for (const b of m.values()) tally.liveBytes -= b;
+    sizes.delete(holder);
+    tally.released += 1;
+  };
+  const wrap = (name, before) => {
+    const real = P[name];
+    if (typeof real !== 'function') return;
+    P[name] = function (...a) { try { before(this, a); } catch (e) { /* the count never breaks the page */ } return real.apply(this, a); };
+  };
+  const side = (w, h) => { if (w > tally.largestSide) tally.largestSide = w; if (h > tally.largestSide) tally.largestSide = h; };
+  const face = (gl, target) => (target === gl.TEXTURE_2D || target === gl.TEXTURE_3D || target === gl.TEXTURE_2D_ARRAY ? target : gl.TEXTURE_CUBE_MAP);
+  wrap('activeTexture', (gl, [unit]) => { of(gl).unit = unit; });
+  wrap('bindTexture', (gl, [target, tex]) => { of(gl).bound.set(of(gl).unit + ':' + target, tex); });
+  wrap('createTexture', () => { tally.made += 1; tally.textures += 1; });
+  wrap('deleteTexture', (gl, [tex]) => { if (tex && sizes.has(tex)) drop(tex); if (tex) tally.textures -= 1; });
+  wrap('texImage2D', (gl, a) => {
+    const [target, level, internal] = a;
+    const tex = of(gl).bound.get(of(gl).unit + ':' + face(gl, target));
+    if (!tex) return;
+    let w; let h;
+    if (a.length >= 9) { w = a[3]; h = a[4]; } else { const s = a[5]; w = s?.videoWidth ?? s?.naturalWidth ?? s?.displayWidth ?? s?.width ?? 0; h = s?.videoHeight ?? s?.naturalHeight ?? s?.displayHeight ?? s?.height ?? 0; }
+    side(w, h);
+    set(tex, target + ':' + level, w * h * pixel(gl, internal));
+  });
+  wrap('texStorage2D', (gl, [target, levels, internal, w, h]) => {
+    const tex = of(gl).bound.get(of(gl).unit + ':' + target);
+    if (!tex) return;
+    side(w, h);
+    let bytes = 0;
+    for (let i = 0, x = w, y = h; i < levels; i++, x = Math.max(1, x >> 1), y = Math.max(1, y >> 1)) bytes += x * y * pixel(gl, internal);
+    set(tex, 'storage', bytes * (target === gl.TEXTURE_CUBE_MAP ? 6 : 1));
+  });
+  wrap('texStorage3D', (gl, [target, levels, internal, w, h, d]) => {
+    const tex = of(gl).bound.get(of(gl).unit + ':' + target);
+    if (!tex) return;
+    side(w, h);
+    let bytes = 0;
+    for (let i = 0, x = w, y = h; i < levels; i++, x = Math.max(1, x >> 1), y = Math.max(1, y >> 1)) bytes += x * y * d * pixel(gl, internal);
+    set(tex, 'storage', bytes);
+  });
+  wrap('generateMipmap', (gl, [target]) => {
+    const tex = of(gl).bound.get(of(gl).unit + ':' + target);
+    const m = tex && sizes.get(tex);
+    if (!m) return;
+    let top = 0;
+    for (const [k, b] of m) if (k.endsWith(':0')) top += b;
+    set(tex, 'mips', Math.ceil(top / 3));
+  });
+  wrap('bindRenderbuffer', (gl, [, rb]) => { of(gl).buffer = rb; });
+  wrap('createRenderbuffer', () => { tally.made += 1; tally.buffers += 1; });
+  wrap('deleteRenderbuffer', (gl, [rb]) => { if (rb && sizes.has(rb)) drop(rb); if (rb) tally.buffers -= 1; });
+  wrap('renderbufferStorage', (gl, [, internal, w, h]) => { const rb = of(gl).buffer; if (rb) { side(w, h); set(rb, 'storage', w * h * pixel(gl, internal)); } });
+  wrap('renderbufferStorageMultisample', (gl, [, samples, internal, w, h]) => { const rb = of(gl).buffer; if (rb) { side(w, h); set(rb, 'storage', w * h * pixel(gl, internal) * Math.max(1, samples)); } });
+})();`;
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const m = measure();
+  const text = ledgerText(m);
+  const file = join(ROOT, LEDGER);
+  const check = process.argv.includes('--check');
+  const faults = [...m.faults];
+  if (check) {
+    if (!existsSync(file)) faults.push(`${LEDGER} does not exist`);
+    else if (readFileSync(file, 'utf8') !== text) faults.push(`${LEDGER} is not current: make it again`);
+  } else writeFileSync(file, text);
+  for (const f of faults) console.log(`picture-ledger: FAIL  ${f}`);
+  console.log(`picture-ledger: ${m.rows.length} pictures under ${SHIPS}/; peak ${mb(m.peakBytes)} MB of ${m.plan.dangerMb} MB; sheet side at most ${m.plan.sideMax} px (${PLAN} l.${m.plan.line})`);
+  console.log(`picture-ledger: ${faults.length === 0 ? 'PASS' : 'FAIL'}`);
+  process.exit(faults.length === 0 ? 0 : 1);
+}

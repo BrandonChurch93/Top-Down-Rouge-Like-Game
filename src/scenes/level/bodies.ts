@@ -6,6 +6,62 @@
 import { planTable, settingNumber } from '../../data/index';
 import { ticksOf } from '../../sim/contract/index';
 import type { Enemy, State } from '../../sim/contract/index';
+import { RATIO } from './standin-style';
+
+const CLASS_COLUMN = 'Enemy class';
+const DRAWN_COLUMN = 'Drawn length (L)';
+const RADIUS_COLUMN = 'Body radius (L)';
+let drawnRows: { radius: number; drawn: number }[] | null = null;
+
+/** The rows of the plan's table of body classes, the shortest drawn first: the body's radius and the drawn length, in L. */
+function drawnTable(): { radius: number; drawn: number }[] {
+  if (drawnRows) return drawnRows;
+  const table = planTable('BALANCE-feel').tables.find((t) => t.header[0] === CLASS_COLUMN && t.header.includes(DRAWN_COLUMN) && t.header.includes(RADIUS_COLUMN));
+  if (!table) throw new Error(`The plan's BALANCE-feel has no table of "${CLASS_COLUMN}" with the columns "${DRAWN_COLUMN}" and "${RADIUS_COLUMN}" (game-plan/BALANCE-feel.md l.233)`);
+  const rows = table.rows.map((r) => ({ radius: Number(r[table.header.indexOf(RADIUS_COLUMN)]), drawn: Number(r[table.header.indexOf(DRAWN_COLUMN)]) }));
+  for (const r of rows) if (!(r.radius > 0) || !(r.drawn > 0)) throw new Error(`A row of the plan's table of "${CLASS_COLUMN}" gives no radius or no drawn length above 0 (game-plan/BALANCE-feel.md l.233)`);
+  if (rows.length === 0) throw new Error(`The plan's table of "${CLASS_COLUMN}" has no row (game-plan/BALANCE-feel.md l.233)`);
+  drawnRows = rows.sort((a, b) => a.drawn - b.drawn);
+  return drawnRows;
+}
+
+/**
+ * How high a painted body of the radius `r` stands over its feet, in L: the drawn length of its class
+ * (game-plan/BALANCE-feel.md l.233 to l.242; the Elite's row is l.239). A painter lays a body with its feet
+ * at the item's place and the scene's marks over it must clear it as drawn (kit/REQUESTS.md R12).
+ * PICK (the item carries a body's radius and no class of the table, src/contracts/world.ts; l.233 on gives
+ * each class its radius): the rows are those of the least body radius that is no smaller than the body's,
+ * and of them the tallest, so the mark clears whatever class the radius is of; a body wider than every row
+ * takes the tallest row's length grown by its radius over that row's.
+ */
+export function drawnHeightL(r: number): number {
+  const rows = drawnTable();
+  let radius = Infinity;
+  for (const row of rows) if (row.radius >= r && row.radius < radius) radius = row.radius;
+  // The tallest of the rows of that radius: two classes may share one (Light and Medium, Giant and Boss).
+  let drawn = 0;
+  for (const row of rows) if (row.radius === radius && row.drawn > drawn) drawn = row.drawn;
+  if (drawn > 0) return drawn;
+  const last = rows[rows.length - 1]!;
+  return (last.drawn * r) / last.radius;
+}
+
+/**
+ * How far over the feet of a painted body the middle of its health mark lies, in L (kit/REQUESTS.md R12:
+ * "the health bar over a painted body clears the body as drawn: its lower side above the drawn height").
+ * PICK (no line of the plan places a bar over a body: its lines on a health bar are the HUD's, the boss
+ * bar's and the one under the mount, game-plan/GAME-PLAN-systems.md l.551 and l.556): the lower side of the
+ * mark's dark back lies the height of its fill above the drawn height.
+ */
+export function paintedHealthBarLift(r: number): number {
+  const tall = r * RATIO.hpTall;
+  return drawnHeightL(r) + tall + (tall * RATIO.hpBackTall) / 2;
+}
+
+/** How far over the feet of a painted body the top of its health mark is, dark back and all (in L). */
+export function paintedHealthBarTop(r: number): number {
+  return paintedHealthBarLift(r) + (r * RATIO.hpTall * RATIO.hpBackTall) / 2;
+}
 
 /**
  * How far sideways a body's direction must lean before it turns to that side, as a share of the direction's
