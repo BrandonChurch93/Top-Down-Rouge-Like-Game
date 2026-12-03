@@ -4,12 +4,17 @@
 // src/sim/contract/, src/data/ and src/core/rng.ts, never another module's folder: what it needs of another
 // module it calls through ctx.modules. Every function takes (state, ctx, ...). A step function changes the
 // state in place and returns nothing.
+//
+// Revision 1 (Dec 2, 2026) added five calls: weapons.block, weapons.freeze, enemies.push, boss.rest and
+// field.hitProp; and state.departed, the record of the bodies that left on the last tick. Each is an OPTIONAL member (`name?(...)`), so that a module merged before the revision still
+// builds: call it as `ctx.modules.weapons.block?.(state, ctx, hit)`. The stubs hold every one. When each
+// owner has filled his own, one line of the lead makes them required.
 import type { Stream } from '../../core/rng';
 import type { SimData } from './data';
 import type { SimEventBody } from './events';
 import type { InputEvent } from './inputs';
 import type { PlanDraw, RuleStream } from './streams';
-import type { CheckpointWhy, DamageClass, DataId, EndRoute, Enemy, EnemyForm, GroundChest, Json, State, Vec } from './types';
+import type { CheckpointWhy, ChestSource, DamageClass, DataId, EndRoute, Enemy, EnemyForm, GroundChest, Json, State, Vec } from './types';
 
 /** What every function of a module is given beside the state. */
 export interface Ctx {
@@ -74,6 +79,7 @@ export interface EnemyHitResult {
 
 /** What the director or the boss asks of the enemies module. */
 export interface SpawnRequest {
+  /** The catalogue's id of the body (`enemy_la1_boar_raider`), never its shown name (revision 1). */
   body: DataId;
   form: EnemyForm;
   pos: Vec;
@@ -158,10 +164,19 @@ export interface FieldModule {
   drop(state: State, ctx: Ctx, from: Enemy, credit: boolean): void;
   /** For any module: put one thing on the ground. */
   place(state: State, ctx: Ctx, thing: GroundThing): void;
-  /** For any module: credit gold at once to a gold line of the plan. */
+  /**
+   * For any module: credit gold at once to a gold line of the plan. The amount is RAW: the field alone
+   * multiplies by build.derived.goldMult, once (revision 1 writes the ruled reading down).
+   */
   addGold(state: State, ctx: Ctx, amount: number, line: string): void;
   /** For the rider and the loop: end the run by a route other than Clear; settle and set the phase. */
   endRun(state: State, ctx: Ctx, route: Exclude<EndRoute, 'clear'>): void;
+  /**
+   * Revision 1, for the weapons: a weapon's hit reached a breakable prop (by its id in state.field.props; the
+   * weapon tests its own shape against the prop's pos and radius). Breaks it as the rider's touch does and
+   * gives true; false when there is no such prop. `by` is the weapon's data id.
+   */
+  hitProp?(state: State, ctx: Ctx, propId: number, by: DataId): boolean;
 }
 
 /** S3, src/sim/weapons/: timers, aim, hit shapes, hits, statuses, the stat order, evolved forms, fusions, mutation. */
@@ -176,6 +191,22 @@ export interface WeaponsModule {
   readyRecipes(state: State, ctx: Ctx): Recipe[];
   /** For the chests: make a ready recipe; then rebuild. */
   applyRecipe(state: State, ctx: Ctx, recipe: Recipe): void;
+  /**
+   * Revision 1, for the rider: may this hit be blocked (the Iron Bulwark)? Asked by rider.hurt after the
+   * safety windows and the model's way and before armour, so only for a hit that would take health. True
+   * spends what the block spends (a charge) and the hit takes nothing: no health, no timer, no count of a
+   * landed hit, no riderHit event.
+   */
+  block?(state: State, ctx: Ctx, hit: RiderHit): boolean;
+  /**
+   * Revision 1, for the field: a Freeze that is no weapon's, on one body (the Stillwater Phial,
+   * BALANCE-build.md l.125). It is the weapons' because the Freeze, its immunity, the elites' share and the
+   * strongest-slow rule all stand in their status bag. `freezeS` is the nominal length in seconds before
+   * the body's own share (phial_freeze_s): through the ordinary Freeze immunity, then starting it. A body
+   * that never hard-freezes (a giant, a boss, a lord) takes instead the speed loss `hardSlow` for
+   * `hardSlowS` seconds, on locomotion only, the strongest slow standing. `source` is the pickup's kind word.
+   */
+  freeze?(state: State, ctx: Ctx, enemyId: number, freezeS: number, hardSlow: number, hardSlowS: number, source: string): void;
 }
 
 /** S4, src/sim/enemies/: the regular bodies, their elite forms, the named elite, attack cards, contact, removal. */
@@ -187,12 +218,29 @@ export interface EnemiesModule {
   cleanUp(state: State, ctx: Ctx): void;
   /** For the director and the boss (helpers): put a body on the field. */
   spawn(state: State, ctx: Ctx, request: SpawnRequest): Enemy;
-  /** For the weapons: a hit on any enemy. A body owned by the boss is passed on to boss.damage. */
+  /**
+   * For the weapons: a hit on any enemy. A body owned by the boss is passed on to boss.damage. Whichever of
+   * the two lands the hit emits `enemyHit`, once; the weapons never do (revision 1). A hit on a gone or an
+   * untargetable body is turned away HERE, for the boss's bodies too: this is the one place, and boss.damage
+   * is never asked for such a body.
+   */
   damage(state: State, ctx: Ctx, hit: EnemyHit): EnemyHitResult;
-  /** For the weapons and the boss: kill a body: the kill count, its drop, its chest, its on-kill effects. */
+  /**
+   * For the weapons and the boss: kill a body: the kill count, its drop, an elite's chest, its on-kill
+   * effects, `enemyKilled` with credit true, and its record in state.departed (noteDeparture). Revision 1:
+   * the middle boss's chest is dropped by the boss (chests.drop(pos, 'boss')), not here.
+   */
   kill(state: State, ctx: Ctx, enemyId: number, weapon: DataId | null): void;
-  /** For the boss and the director: take a body off the field without a kill. */
+  /** For the boss and the director: take a body off the field without a kill. Revision 1: noted in state.departed with credit false. */
   remove(state: State, ctx: Ctx, enemyId: number, how: RemoveHow): void;
+  /**
+   * Revision 1, for the rider (Rise again) and the weapons: push every live body whose centre is within
+   * `radius` of `from` straight away from it by `distance` L, each reduced by the push rules of
+   * BALANCE-build.md for its class and pose (none on a giant or a boss). Nothing moves in this call: the
+   * push is left in enemy.status.push (SharedStatus) and the body's owner applies it at the top of its next
+   * move, limited to legal space.
+   */
+  push?(state: State, ctx: Ctx, from: Vec, radius: number, distance: number): void;
 }
 
 /** S5, src/sim/director/: the budget, the minute plan, caps, spawn places, elite slots, events. */
@@ -215,6 +263,14 @@ export interface BossModule {
   warning(state: State, ctx: Ctx): void;
   /** For the enemies: a weapon's hit on a body the boss owns. On the last boss's death sets clock.held to 'cleared'. */
   damage(state: State, ctx: Ctx, enemy: Enemy, hit: EnemyHit): EnemyHitResult;
+  /**
+   * Revision 1, for the rider: the boss's rest after a Rise again (exact-rules J10; the setting
+   * revive_boss_rest_s). The boss keeps its health and its phase. It spends every hazard of its own (tells
+   * and strikes), closes any opening, puts its loop in a rest of `seconds`, then starts the loop again from
+   * the first attack of that phase with plain tells (no first-loop extra: LR34, ENEMIES-bosses.md l.196),
+   * and empties the Wrong Foot log. Helpers stay. Nothing happens outside a fight.
+   */
+  rest?(state: State, ctx: Ctx, seconds: number): void;
 }
 
 /** S7, src/sim/cards/: XP, levels, the hand queue, building a hand, the four tools, fallbacks. */
@@ -241,9 +297,17 @@ export interface ChestsModule {
   open(state: State, ctx: Ctx, chestId: number): void;
   /** Step 0: an input while a chest is open. */
   overlayInput(state: State, ctx: Ctx, input: InputEvent): void;
-  /** For the enemies and the boss: a chest drops on the ground, with its base gold fixed. */
-  drop(state: State, ctx: Ctx, pos: Vec, source: GroundChest['source']): GroundChest;
-  /** For the field at Clear: pay the base gold of every chest never opened (exact-rules D9). Gives the gold paid. */
+  /**
+   * For the enemies and the boss: a chest drops on the ground, with its base gold fixed. Revision 1: the
+   * source may be `war`, the war chest of a caught Runner.
+   */
+  drop(state: State, ctx: Ctx, pos: Vec, source: ChestSource): GroundChest;
+  /**
+   * For the field at Clear: close every chest never opened and give the sum of their base gold (exact-rules
+   * D9). Revision 1 (the lead's ruling, D9 with G3): the sum is RAW and the chests credit nothing; the
+   * field credits it as gold earned at the clear, with the land and Gold gain multipliers ONCE, as an opened
+   * chest's gold is.
+   */
   payUnopened(state: State, ctx: Ctx): number;
 }
 

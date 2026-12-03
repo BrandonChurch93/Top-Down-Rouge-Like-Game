@@ -12,6 +12,13 @@ import type { DataId, Tick } from './types';
  */
 export const STEER_GRID = 1000;
 
+/**
+ * Revision 1 (moved here from the loop): the input `view` holds the camera rectangle in whole parts of L,
+ * this many to one L. A code constant of the file format, not a number of the game: the width in L is
+ * w / VIEW_UNITS_PER_L. PICK (work/PHASE-1-MAP.md section 3.3: the inputs hold whole numbers only).
+ */
+export const VIEW_UNITS_PER_L = 1000;
+
 /** The answers of a prompt (exact-rules D3 to D8, G1, G6). */
 export type PromptAnswer =
   /** A chest's choice: a ready recipe by its data id, or Not now (null). */

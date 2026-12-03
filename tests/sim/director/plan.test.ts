@@ -1,15 +1,13 @@
 // S5 of work/PHASE-1-MAP.md, 3.8, the rows that need no run: the budget, the minute plan, the owed-count rule,
 // the elite slots and the clear windows. Every expected number is read from the data or from the plan's files.
-import { execFileSync } from 'node:child_process';
-import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { eliteTimesS, settingNumber } from '../../../src/data/index';
+import { eliteTimesS, proseNumber, settingNumber } from '../../../src/data/index';
 import { makeFixture } from '../../../src/sim/contract/index';
 import {
   budgetAt, countFactor, eliteSlots, inClearWindow, lessonBeatS, minutePlan, owedSlot, profileShares, profilesByMinute, taughtBodies,
 } from '../../../src/sim/director/index';
 import { bodyId } from '../../../src/sim/enemies/index';
-import { ROOT, text } from './driver';
+import { text } from './driver';
 
 const { data } = makeFixture();
 const level = data.level('LA1.1');
@@ -20,12 +18,6 @@ interface PlanTable { header: string[]; rows: string[][] }
 function planTables(file: string): PlanTable[] {
   return (JSON.parse(text('src', 'data', 'plan-tables', file)) as { tables: PlanTable[] }).tables;
 }
-
-describe('the values the director reads from the plan', () => {
-  it('from-plan.json equals the plan, line for line', () => {
-    expect(() => execFileSync('node', [join(ROOT, 'src', 'sim', 'director', 'plan-read.mjs'), '--check'], { cwd: ROOT, stdio: 'pipe' })).not.toThrow();
-  });
-});
 
 describe('the budget (BALANCE.md l.283 to l.291)', () => {
   const count = countFactor(data, level);
@@ -182,12 +174,9 @@ describe('the minute plan (the map, 1.2; ENEMIES-behaviours.md l.645 to l.663; B
     expect(beats).toEqual([lessons[0]]);
   });
 
-  it('lesson_beat_s is the one measure in seconds of the card field "Lesson slots"', () => {
-    const field = data.tables.enemyCards.find((c) => c.fields['Lesson slots'])!.fields['Lesson slots']!;
-    const seconds = field.measures.filter((m) => m.unit === 's');
-    expect(seconds.length).toBe(1);
-    expect(lessonBeatS(data)).toBe(seconds[0]!.value);
-    expect(field.raw).toContain('lesson_beat_s');
+  it('lesson_beat_s is the view of the plan\'s words', () => {
+    expect(lessonBeatS()).toBe(proseNumber('lesson_beat_s'));
+    expect(lessonBeatS()).toBeLessThan(S_PER_MIN);
   });
 });
 

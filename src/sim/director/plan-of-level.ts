@@ -47,6 +47,18 @@ export function taughtBodies(data: SimData, level: LevelData): WaveBody[] {
   return out;
 }
 
+/**
+ * The gold runner of a level, or null (kit/addenda/004, rule 4; ENEMIES-rosters.md): it is the land's Plunderer,
+ * and it runs from the level on which the roster first meets it. A land whose roster holds none has none.
+ */
+export function goldRunner(data: SimData, level: LevelData): { name: string; id: DataId } | null {
+  const land = data.tables.rosters.find((l) => l.code === level.landCode);
+  const body = land?.bodies.find((b) => b.fields['Behaviour']?.raw === 'Plunderer');
+  const met = body?.fields['First met']?.level;
+  if (!body || met === undefined || met > level.level) return null;
+  return { name: body.name, id: idOf(data, level.landCode, body.name) };
+}
+
 /** The roles first met on this very level, in roster order (the level's first-meeting entry). */
 export function newRoles(data: SimData, level: LevelData): string[] {
   const land = data.tables.rosters.find((l) => l.code === level.landCode)!;
@@ -128,14 +140,6 @@ export function minutePlan(data: SimData, level: LevelData, minute: number): Min
     slots: used.map((share, i) => ({ role: order[i]!.role, body: order[i]!.id, hpClass: order[i]!.hpClass, share: share / sum })),
     lessonBeat,
   };
-}
-
-/** lesson_beat_s: no setting holds it; the card "The minute pattern inside a level" gives it in its field "Lesson slots" (its one measure in s). */
-export function lessonBeatS(data: SimData): number {
-  const field = data.tables.enemyCards.find((c) => c.fields['Lesson slots'])?.fields['Lesson slots'];
-  const s = field?.measures.find((m) => m.unit === 's')?.value;
-  if (s === undefined) throw new Error('The data holds no lesson_beat_s in the field "Lesson slots"');
-  return s;
 }
 
 /**

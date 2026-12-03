@@ -5,7 +5,8 @@ import { describe, expect, it } from 'vitest';
 import { settingNumber } from '../../../src/data/index';
 import { STEPS, stubBoss, stubCards, stubModules, stubRider, ticksOf } from '../../../src/sim/contract/index';
 import type { BossModule, InputBody, Modules, RiderModule } from '../../../src/sim/contract/index';
-import { VIEW_UNITS_PER_L, createSim } from '../../../src/sim/loop/index';
+import { VIEW_UNITS_PER_L } from '../../../src/sim/contract/index';
+import { createSim } from '../../../src/sim/loop/index';
 import type { Sim } from '../../../src/sim/loop/index';
 import { TEST_SEED, TestRider, idle, level, ride, scriptedField, spied, testModules, testScript, testSim, testStart } from './doubles';
 

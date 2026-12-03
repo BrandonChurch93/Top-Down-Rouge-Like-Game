@@ -206,11 +206,12 @@ function land(state: State, ctx: Ctx, hit: RiderHit, kind: HitKind): RiderHitRes
     count.waived += 1;
     return { landed: false, taken: 0, waived: true };
   }
-  // REVISION: weapons.block(state, ctx, hit) here. The contract's one revision adds it (the lead's mail of
+  // Revision 1 of the contract: weapons.block(state, ctx, hit) is asked here (the lead's mail of
   // Dec 2, 2026, 6:44 PM MT; BALANCE-weapons.md l.573, BALANCE-build.md l.39): a hit it blocks returns
   // { landed: false, taken: 0, waived: false } from this line. Nothing is spent above it: no health, no
   // timer, no count of a landed hit, no event; and a hit the timers or the model's way turned away never
   // reaches it, so a charge is spent only on a hit that would take health.
+  if (ctx.modules.weapons.block?.(state, ctx, hit)) return { landed: false, taken: 0, waived: false };
   // BALANCE-build.md l.41: after_armour = max(raw x armour_floor_share, raw - armour); a Crushing attack
   // gives min(after_armour, max_HP x crushing_cap_share).
   let taken = Math.max(hit.raw * ctx.data.number('armour_floor_share'), hit.raw - state.build.derived.armour);
@@ -319,7 +320,7 @@ export const rider: RiderModule = {
     for (const h of state.hazards) {
       if (h.phase !== 'live') continue;
       if (!shapeTouchesRider(h.shape, r.prev, r.pos, radius)) continue;
-      const given = h.own['raw'];
+      const given = h.raw ?? h.own['raw']; // Revision 1 of the contract: Hazard.raw first, the older own.raw after.
       const raw = typeof given === 'number' ? given : classDamage(state, ctx, h.class);
       const result = land(state, ctx, { class: h.class, raw, attack: h.attack, from: h.ownerId, contact: false }, kindOf(state, false, h.ownerId, h.owner));
       // A shot is spent by its first landed hit; a pool stays.
@@ -399,6 +400,8 @@ export const rider: RiderModule = {
       e.prev.x = e.pos.x;
       e.prev.y = e.pos.y;
     }
+    // Revision 1 of the contract: the boss rests after a Rise again (exact-rules J10; revive_boss_rest_s).
+    ctx.modules.boss.rest?.(state, ctx, ctx.data.number('revive_boss_rest_s'));
     // The safety starts with live play, after any pending card or touched chest (G2): the loop then calls
     // rewardsClosed. It is also set here, so that it stands whichever way the gate closes.
     ownOf(state).riseTick = state.clock.tick;
