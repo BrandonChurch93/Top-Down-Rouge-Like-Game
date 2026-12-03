@@ -303,14 +303,14 @@ describe('an elite that withdraws and returns', () => {
     expect(at.pos.x).toBeLessThan(bed.state.view.x);
     expect(at.pos.y - bed.state.view.y).toBeCloseTo(left.y);
     expect(pastEdge(bed.state, { ...r, pos: at.pos })).toBeCloseTo(settingNumber('spawn_ring_margin_L'));
-    // Beside the rider again at once: it may not attack before the cooldown it left with has run out, and it
-    // does on that very tick.
-    const returned = r.spawnTick;
+    // Beside the rider again at once: what was left of its cooldown runs on from the end of its arrival's
+    // grace (ENEMIES-elites.md l.19: "arrival_grace_s 0.40 s, resuming cooldown after grace"); it may not
+    // attack before that has run out, and it does on that very tick.
     beside(r);
     began = -1;
     free = -1;
     while (began < 0) bed.steps(1, watch(r.id));
-    expect(began).toBe(returned + cooldown - ran);
-    expect(began).toBeGreaterThan(r.onScreenTick + grace);
+    expect(r.onScreenTick).toBeGreaterThanOrEqual(r.spawnTick);
+    expect(began).toBe(r.onScreenTick + grace + cooldown - ran);
   });
 });

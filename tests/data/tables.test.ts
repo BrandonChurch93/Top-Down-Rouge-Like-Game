@@ -133,8 +133,12 @@ describe('the settings the saves and the host check read by name', () => {
     expect(fromWords.length).toBeGreaterThan(0);
     for (const name of fromWords) {
       const s = settings[name], raw = s.raw as string, number = raw.split(' ')[0] as string;
+      const prov = settingsProv[name] as { words: string; numberInAWord?: boolean };
+      expect(prov.words, name).toContain(number);
+      // a colour is held as the plan writes it; a number the plan writes as a word keeps the word as its raw text
+      if ((s.kind as string) === 'colour') { expect(s.value, name).toBe(raw); expect(raw, name).toMatch(/^#[0-9A-Fa-f]{6}$/); continue; }
+      if (prov.numberInAWord) { expect(raw, name).toMatch(/^[A-Za-z]+$/); expect(Number.isInteger(settingNumber(name)), name).toBe(true); continue; }
       expect(settingNumber(name), name).toBe(Number(number.replace(/,/g, '')));
-      expect(settingsProv[name]!.words, name).toContain(number);
       if (s.unitInValue) expect(settingsProv[name]!.words).toContain(`${number} ${s.unitInValue}`);
     }
     expect(fromWords).toContain('wallet_gold_max');

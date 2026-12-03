@@ -58,7 +58,7 @@ export function judgedRows(cfg, env) {
       const row = {
         unit, view: entry.name, viewWord: viewWord(entry.name), kind: entry.kind, shows: typeof view.shows === 'string' ? view.shows : NONE,
         window: windowName, windowWord: windowName === null ? NONE : (cfg.windows?.[windowName]?.name ?? windowName),
-        seed: null, level: null, second: null, lengthSeconds: null, screen: null, moment: null, replay: null,
+        seed: null, level: null, second: null, lengthSeconds: null, screen: null, moment: null, replay: null, end: null,
         set: false, state: NONE,
       };
       const lacks = viewLacks(entry, names);
@@ -79,6 +79,8 @@ export function judgedRows(cfg, env) {
       row.seed = view.seed;
       row.level = view.level;
       row.second = view.second;
+      // A view of a ride's end names the screen that stands there (tools/judged.mjs writes it: Victory or Defeat).
+      if (typeof view.end === 'string' && view.end.trim() !== '') row.end = view.end.trim();
       if (entry.kind === 'clip') row.lengthSeconds = view.lengthSeconds;
       try {
         const found = find(entry, clip, { name: windowName, ...env.windows[windowName] }, env.files);
@@ -107,12 +109,18 @@ export function judgedRows(cfg, env) {
 const cell = (text) => String(text).replace(/\|/g, '/').replace(/\s*\n\s*/g, ' ').trim();
 const code = (text) => `\`${text}\``;
 
+/** What a row of a ride's end says of the end, after the table's own words. */
+export const endWords = (end) => `This ride ends on the ${end} screen.`;
+
 /** The cells of one row, in the order of COLUMNS. */
 export function rowCells(row) {
   const second = row.second === null ? NONE : row.kind === 'clip' ? `${secondWord(row.second)}, for ${secondWord(row.lengthSeconds)} s` : secondWord(row.second);
   const window = row.window === null ? NONE : `${row.windowWord} (${code(row.window)})`;
   const replay = row.set && row.replay !== null ? code(row.replay) : row.state;
-  return [code(row.unit), row.viewWord, row.shows, row.seed === null ? NONE : String(row.seed), row.level ?? NONE, second, window, replay].map(cell);
+  // The lead's ruling of Dec 3, 2026, 2:37 AM MT: a row of a ride's end says which end its window shows, by the
+  // screen's name, "so that a reader of the judged list sees it without opening the picture".
+  const shows = row.end === null ? row.shows : `${row.shows}${row.shows === NONE ? '' : '. '}${endWords(row.end)}`;
+  return [code(row.unit), row.viewWord, shows, row.seed === null ? NONE : String(row.seed), row.level ?? NONE, second, window, replay].map(cell);
 }
 
 /**
