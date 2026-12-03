@@ -168,6 +168,9 @@ export function demoScene(aspect: number, capRow: CapRowName = 'computer'): DevS
   const late: SimEvent[] = [];
   crowd.slice(7, 13).forEach((e, i) => (i < 3 ? events : late).push({ type: 'enemyHit', tick, id: e.id, weapon, amount: settingNumber('hp_fodder') * (i + 1), crit: i % 2 === 0, pos: { ...e.pos } }));
   events.push({ type: 'enemyHit', tick, id: boss.id, weapon, amount: settingNumber('hp_elite'), crit: false, pos: { ...boss.pos } });
+  // One hit a guard halved (the contract's second revision: `guarded`), for the shield's spark; late, so that a still holds it.
+  const guard = crowd[13]!;
+  late.push({ type: 'enemyHit', tick, id: guard.id, weapon, amount: settingNumber('hp_fodder'), crit: false, guarded: true, pos: { ...guard.pos } } as SimEvent);
   const dead = crowd[14]!;
   late.push({ type: 'enemyKilled', tick, id: dead.id, body: dead.body, form: dead.form, weapon, credit: true, pos: { ...dead.pos } });
   late.push({ type: 'pickupCollected', tick, kind: 'gem', amount: 1, pos: { x: w * 0.12, y: h * 0.06 } });
