@@ -3,6 +3,79 @@
 Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time,
 read from `TZ=America/Boise date`.
 
+## REPLAYS T32 (Dec 3, 2026, 11:30 AM MT), branch agent/riders: the three replays of trial/t32's tree
+
+The lead's mail of 11:15 AM: trial/t32 b7bdb518 moves the data set (DV22, DV23), so the stored rides are refused
+there; record the three on that tree, files alone, taken by path into T32's landing. MEASURED in a scratch
+worktree of trial/t32 (detached b7bdb518f, nothing merged, nothing pushed from it; assets-src/ left out of its
+checkout; its bots/ is my branch's and main's, `git diff --stat HEAD origin/agent/riders -- bots` empty):
+
+- `node bots/run.mjs --record replays`: exit 0, 3 of 3 in 192.3 s, data
+  4e0298f7cd449b056588b7ffcc1483068614fe842e297ec532ad79cb6343d641, build b7bdb518f. EVERY RIDE ENDS AS ON
+  trial/t31, step for step: none seed 0 clear at tick 40753 (41,522 steps, 120 checkpoints), none seed 3 death
+  at tick 10044 (10,244 steps, 31 checkpoints), all seed 0 clear at tick 38232 (39,183 steps, 129 checkpoints);
+  the files have the lengths they had (293,769, 70,508 and 290,948 characters).
+- `node tools/replay.mjs --twice --all-rates` on the three files: exit 0, "PASS 3 of 3 replays equal at every
+  checkpoint and at the end, and at 30, 60, 120 pictures a second".
+- `npx vitest run tests/bots/replays.test.ts tests/bots/record.test.ts`: 2 files, 8 passed, 0 failed.
+- The four paths: replays/README.md, replays/la1-1-none-seed-0.json, replays/la1-1-none-seed-3.json,
+  replays/la1-1-all-seed-0.json.
+
+NOT DONE on that tree: the whole `npm test`, `npm run replay` with the capture agent's judged rides (theirs,
+refused where the data moved), `node tools/determinism.mjs`, the riders' table, the levels' ride.
+
+### RIDE T30, line (c), and the clean measure of the budget (mailed 10:56 and 11:11 AM MT)
+
+MEASURED in a scratch of trial/t30 1827c42b (src/ tree 198fc5e8, equal to main d2f4fe5b's; data d48a39fe),
+niced. Nothing of it is committed: the tables are of T30's rules and main is past them.
+
+- The 80 levels, `node bots/levels.mjs`: exit 1, 320 rides. 79 of 80 levels reach their own end in every
+  ride (T28: 56); 319 clear, 0 end another way, 1 throws. Of T28's 96 throws at src/sim/boss/index.ts l.2129
+  none is left. The six caps hold (phone 150 of 150 on LA4.7 and 191 of 220; ipad 184 of 220 and 220 of 300;
+  computer 191 of 300 and 237 of 450). M10: 670 cues fired, of 1,275 the rules can fire, of 1,356; 0 outside
+  the list. Events never fired: toolUsed, handSkipped, chestRedrawn, fused, revivePrompt, revived.
+- The one throw, LA2.10 in the upright phone, is read below: it is the rider's, mine.
+- The clean measure BUILD-25 asked, `node bots/run.mjs --level LA1.1 --rider none --seeds 20`, both columns
+  from the one tree, as it is | the count lifted by one hand-edited line (src/sim/enemies/index.ts l.291,
+  `budget: warningBudget(state.meta.level.land)` to `budget: Number.MAX_SAFE_INTEGER`; put back, never
+  committed): tell attacks met 692 | 688, hits 20 | 17, really avoided 97.1% | 97.5%; contact met 20,764 |
+  22,587, hits 278 | 295, 98.7% | 98.7%; boss met 330 | 335, hits 71 | 75, 78.5% | 77.6%; health lost a
+  minute 12.0% | 13.3%; worst minute 47.5% | 40.8%; clear 90% | 85% (deaths: seeds 1, 3 | 3, 4, 10); giant
+  won 18 | 18 of 20 in 31.5 | 35.6 s. With the count lifted 0 of 20 rides keep their state hash, so the line
+  bites; yet every row lies inside the other column's 95% span. The count is not what took the tell attacks
+  met from T28's 1,956 to 692; what did is UNKNOWN. The hits by contact: not the count either (the same
+  98.7%); the cause is UNKNOWN.
+- The bands (the lead's question of 11:14 AM): game-plan/BALANCE.md l.51 names "Health lost per minute
+  (median, before healing, share of maximum)", 25 to 40% for the no-upgrades rider, and l.52 "Worst single
+  minute (median)", 60 to 90%. The plan's own row for the first (l.882) says land 1 level 1 is "not met as it
+  reads (under, easier)" in the model too (15.5%), and names the levers: the base damage classes `graze`,
+  `hit`, `heavy`, `crushing`, which are the data's and the manager's. For the worst minute the plan names no
+  lever ("Targets met or not", l.854 on). STATED from the plan; the riders tune neither.
+
+### The LA2.10 throw in the upright phone: the rider's, mine (MEASURED 11:12 to 11:20 AM MT)
+
+One ride of LA2.10 in the window phoneUpright, seed 0, on the scratch of trial/t30, by a probe never committed
+that reads the state once a second of the fight (6,895 seconds of it before my cap of 432,000 steps):
+
+- The Wolfmother Thane (Warlord, the stronger form) stands at its banner the whole fight, at (-1.81, 17.86),
+  5.40 L from the ring's centre (3.59, 17.86; the ring's radius is 6). Its health falls from 4,534.5 to
+  4,448.6 in the first 8 seconds and never again. It plays its loop as written (tell 1,861 s, strike 2,077 s,
+  recovery 1,094 s, rest 985 s, opening 874 s; 874 openings); the Muster Line hits the rider 626 times, the
+  Shield Shove 46 times; the kept-alive rider stands at 1 to 20 health of 160.
+- The rider stays on the far side: 8.51 L from the Thane at the median (least 4.32). The window is 12.23 L
+  wide, so the Thane is on screen in 8 of 6,895 seconds, and a weapon aims only at a body in the view
+  (src/sim/weapons/frame.ts l.297). He kills the 3,501 wolves it musters and never strikes it.
+- What holds him there is a horn that lies in the ring at (8.54, 16.31), 5.19 L from the centre, the whole
+  fight. His goal reads a thing as reached at the reach of the gems (`pickupRadius`, 2.25 L here; bots/policy.ts,
+  goalOf), and the rules take a food, a horn, a keg or a phial only at the touch (`pickup_collect_radius_L`,
+  0.40 L; game-plan/BALANCE-build.md l.118; src/sim/field/index.ts l.797, l.848). So outside 2.25 L he rides
+  for the horn, inside it he rides for the boss and leaves the 2.25 L again: his distance to the horn is 2.26 L
+  at the median (2.06 to 2.97 L in 8 seconds of 10) and never under 0.86 L; the horn is never taken.
+- So: no fault of the Warlord's or of the ring is shown. It is a fault of the rider's goal, and it bites in
+  every level (a pickup he never takes on purpose), most where the window is narrow. In the wide window, the
+  iPad and the phone on its side the same level clears because the Thane is in the view from where he stands.
+- NOT DONE yet: the mend (a pickup is reached at the touch) with its test and the ride of LA2.10 anew.
+
 ## REPLAYS T31 (Dec 3, 2026, 10:16 AM MT), branch agent/riders: the three replays of trial/t31's tree
 
 The lead's mail of 9:49 AM: record the three on trial/t31 8aea6fc6 (data 9572e632), files alone, taken by path
