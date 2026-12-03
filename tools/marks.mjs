@@ -40,6 +40,11 @@
 //   typeface's is asked for no block. It is held to the rest: its row in the table Pictures, the sha256 its
 //   pack.json holds, and a line that says why it has no block. A file named as a typeface whose bytes are a
 //   picture's fails by name, so no picture passes under a typeface's name.
+//   A licence's text (R49 of kit/REQUESTS.md, the lead's mail of Dec 3, 2026, 6:11 AM MT; game-plan/STORES.md
+//   l.180, "Licence files stand beside the fonts") is no picture either: an original whose every shipped file
+//   is a licence beside a font (tools/lib/outside.mjs, the build's own rule) is a text original. It is held by
+//   its sha256 as its pack.json holds it, it must be a text by its bytes, and the shipped file must be its copy
+//   byte for byte. No block, no row and no why-line are asked of it. A picture under a licence's name fails.
 // It never writes a picture: it opens them to read, and writes one record, out/work/marks/marks.json.
 // What it does not check, and says in every line: whether the certificate a block carries leads to a root
 // anybody trusts (no list of roots is held here), and whether it was revoked. A block that passes is whole,
@@ -51,6 +56,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { BLOCK_PLACE, kindOf as kindOfPicture, markOf } from './lib/c2pa.mjs';
 import { proofOf } from './lib/c2pa-proof.mjs';
+import { licencesBesideFonts } from './lib/outside.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -192,6 +198,11 @@ const inFolders = (path) => MARKS.folders.some((f) => f.test(path)) && MARKS.pic
 const namedFace = (path) => MARKS.typefaceUnder.test(path) && MARKS.typeface.test(path);
 /** Are these the bytes of a typeface, by their first four? */
 export const isTypeface = (bytes) => bytes.length >= 4 && MARKS.typefaceSigns.includes(String.fromCharCode(bytes[0], bytes[1], bytes[2], bytes[3]));
+/** Are these the bytes of a text: some, no picture's and no typeface's by their first, whole UTF-8, with no zero byte? */
+export function isPlainText(bytes) {
+  if (bytes.length === 0 || kindOfPicture(bytes) || isTypeface(bytes) || bytes.includes(0)) return false;
+  try { new TextDecoder('utf-8', { fatal: true }).decode(bytes); return true; } catch { return false; }
+}
 
 /**
  * The rows of the table Pictures: the pictures each names under the kept folders, the typefaces it names
@@ -458,10 +469,10 @@ export function check(source, rules = null) {
   const text = (path) => new TextDecoder('utf-8').decode(source.read(path));
   const faults = [];
   const lines = [];
-  if (!source.paths.includes(MARKS.ledger)) return { lines, faults: [`there is no ${MARKS.ledger}`], pictures: [], faces: [], refused: null, lent: false, shipped: [] };
+  if (!source.paths.includes(MARKS.ledger)) return { lines, faults: [`there is no ${MARKS.ledger}`], pictures: [], faces: [], texts: [], refused: null, lent: false, shipped: [] };
   const ledger = text(MARKS.ledger);
   const rows = rowsOf(ledger);
-  if (rows === null) return { lines, faults: [`${MARKS.ledger} holds no table ${MARKS.pictures} with the columns File and Tool and model`], pictures: [], faces: [], refused: null, lent: false, shipped: [] };
+  if (rows === null) return { lines, faults: [`${MARKS.ledger} holds no table ${MARKS.pictures} with the columns File and Tool and model`], pictures: [], faces: [], texts: [], refused: null, lent: false, shipped: [] };
   const lent = refusedOf(ledger) === null && rules !== null && refusedOf(rules) !== null;
   const ruled = lent ? /** @type {string} */ (rules) : ledger;
   const refused = refusedOf(ruled);
@@ -509,6 +520,9 @@ export function check(source, rules = null) {
   // (3) What ships, traced to its marked originals.
   const traced = tracesOf(source);
   const state = new Map();
+  // The licences that ship beside a font, by the build's own rule, and the texts they are copies of.
+  const licences = licencesBesideFonts(source.paths.filter((p) => p.startsWith(`${MARKS.shipped}/`)));
+  const texts = [];
   for (const [path, held] of [...traced.originals].sort((a, b) => (a[0] < b[0] ? -1 : 1))) {
     const of = `an original of ${held.files.length === 1 ? held.files[0] : `${held.files.length} shipped files (${held.files[0]} the first)`}`;
     const own = [];
@@ -518,6 +532,26 @@ export function check(source, rules = null) {
       const bytes = source.read(path);
       const now = sha256(bytes);
       const recipePath = recipeFor(path, source.paths);
+      if (held.files.every((f) => licences.has(f))) {
+        // A licence's text among the originals: its sha256 as its pack's row holds it, a text by its bytes,
+        // and each shipped file its copy byte for byte.
+        // PICK (R49 of kit/REQUESTS.md by the lead's mail of Dec 3, 2026, 6:11 AM MT: "knows a licence text
+        // beside a font ... as a text original by its sha256"; game-plan/STORES.md l.180; no file says how a
+        // licence's text is told or what else is held of it): it is told by what ships from it, a licence
+        // beside a font by the build's own rule, and never by its own name; the copy must be whole because the
+        // licence asks that its text travel with the font. Easy to undo: this branch alone.
+        const kind = kindOfPicture(bytes);
+        const isText = isPlainText(bytes);
+        if (held.sha256 !== null && now !== held.sha256) own.push(`${path}: ${of} is not the file the row was written from (sha256 now ${now.slice(0, 12)}, the row's ${held.sha256.slice(0, 12)}): an original is never changed`);
+        if (!isText) own.push(`${path}: ${of}: a licence's original is a text, and its bytes are ${kind ? `a picture's (${kind}): a picture is kept under a picture's name, where its block is read` : isTypeface(bytes) ? 'a typeface\'s' : 'no text (empty, or not whole UTF-8)'}`);
+        const changed = held.files.filter((f) => sha256(source.read(f)) !== now);
+        for (const f of changed) own.push(`${f}: a licence that ships beside a font is not its original ${path} byte for byte: a licence's text travels unchanged`);
+        words = `sha256 ${held.sha256 === null ? 'not in the row' : now === held.sha256 ? 'as the row holds' : 'NOT the row\'s'}, ${isText ? 'a licence\'s text beside a font: no block and no row are asked of it' : 'NOT a text by its bytes'}, ${changed.length ? 'the shipped file is NOT its copy' : 'the shipped file its copy byte for byte'}`;
+        texts.push({ path, files: held.files, text: isText, sha256: held.sha256 === null ? null : now === held.sha256, copies: changed.length === 0, faults: own });
+        state.set(path, words);
+        faults.push(...own);
+        continue;
+      }
       if (namedFace(path)) {
         // A typeface among the originals: its sha256 as its pack's row holds it, its own row, its why-line.
         const row = faceRow.get(path) ?? null;
@@ -554,7 +588,7 @@ export function check(source, rules = null) {
     lines.push(`${f.file}: ships; ${parts.join('; ')}${f.faults.length ? '; FAULT' : ''}`);
   }
   faults.push(...traced.faults);
-  return { lines, faults, pictures, faces, refused, lent, shipped: traced.files };
+  return { lines, faults, pictures, faces, texts, refused, lent, shipped: traced.files };
 }
 
 // ---------------------------------------------------------------------------------------------------
@@ -598,11 +632,11 @@ function main() {
   const there = r.pictures.filter((p) => p.there);
   const count = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
   const summary = `${count(there.length, 'picture')} read of ${from} (${there.filter((p) => p.row !== null).length} named by a row of ${MARKS.ledger}, ${there.filter((p) => p.row === null).length} with no row); ` +
-    `${r.faces.length ? `${count(r.faces.filter((f) => f.there).length, 'typeface')} named by a row; ` : ''}${there.filter((p) => p.block === true).length} with a block, ${there.filter((p) => p.block === false).length} with none, ${there.filter((p) => p.block === null).length} not read; ` +
+    `${r.faces.length ? `${count(r.faces.filter((f) => f.there).length, 'typeface')} named by a row; ` : ''}${r.texts.length ? `${count(r.texts.length, 'licence text')} beside a font held by sha256; ` : ''}${there.filter((p) => p.block === true).length} with a block, ${there.filter((p) => p.block === false).length} with none, ${there.filter((p) => p.block === null).length} not read; ` +
     `the refused model: ${r.refused ? `\`${r.refused.model}\` (${r.refused.maker ?? 'maker not in the terms table'})${r.lent ? `, read from this tree's ${MARKS.ledger} since the commit's does not name one yet` : ''}` : 'not named'}; ` +
     `${count(r.shipped.filter((f) => f.file.startsWith(`${MARKS.shipped}/`)).length, 'file')} under ${MARKS.shipped}/, ${count(r.shipped.filter((f) => !f.file.startsWith(`${MARKS.shipped}/`)).length, 'picture')} that ship from elsewhere, ${r.shipped.filter((f) => f.faults.length === 0).length} traced to ${r.shipped.some((f) => f.code.length) ? 'marked originals or to code' : 'marked originals'}; ${count(r.faults.length, 'fault')}`;
   mkdirSync(dirname(join(ROOT, MARKS.record)), { recursive: true });
-  writeFileSync(join(ROOT, MARKS.record), `${JSON.stringify({ from, rev, refused: r.refused, rulesFromThisTree: r.lent, pictures: r.pictures, faces: r.faces, shipped: r.shipped, faults: r.faults }, null, 1)}\n`);
+  writeFileSync(join(ROOT, MARKS.record), `${JSON.stringify({ from, rev, refused: r.refused, rulesFromThisTree: r.lent, pictures: r.pictures, faces: r.faces, texts: r.texts, shipped: r.shipped, faults: r.faults }, null, 1)}\n`);
   for (const f of r.faults) console.log(`marks: FAULT ${f}`);
   console.log(`marks: ${r.faults.length ? 'FAIL' : 'PASS'}  ${summary}; record: ${MARKS.record}`);
   process.exit(r.faults.length ? 1 : 0);

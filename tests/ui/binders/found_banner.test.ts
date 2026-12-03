@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { settingNumber, weapons } from '../../../src/data/index';
 import { ticksOf } from '../../../src/sim/index';
 import { byKey, count, named } from '../../../src/ui/bind';
-import { KEY, MOMENT, STAYS, bind, foundOf, momentOf, screens } from '../../../src/ui/binders/found_banner';
+import { FADES, KEY, MOMENT, STAYS, bind, foundOf, momentOf, screens, shareAt } from '../../../src/ui/binders/found_banner';
 import { BINDERS } from '../../../src/ui/bound';
 import { nameOf, words } from '../../../src/ui/words';
 import { atTick, rideOn, uiWith } from './run_screens_helpers';
@@ -18,6 +18,7 @@ const [LOAN, OTHER] = Object.keys(weapons).reverse();
 const lent = rideOn({ loan: LOAN! }).state;
 const plain = rideOn().state;
 const stays = ticksOf(settingNumber(STAYS));
+const fades = ticksOf(settingNumber(FADES));
 
 describe('the binder of the found-weapon banner', () => {
   it('is found by its file; the folder holds its one moment', () => {
@@ -31,8 +32,12 @@ describe('the binder of the found-weapon banner', () => {
     expect(foundOf(plain)).toBeNull();
     expect(stays).toBeGreaterThan(0);
     expect(momentOf(lent, uiWith())).toBe(MOMENT);
+    expect(fades).toBeGreaterThan(0);
     expect(momentOf(atTick(lent, stays - 1), uiWith())).toBe(MOMENT);
-    expect(momentOf(atTick(lent, stays), uiWith())).toBeNull();
+    // The fade of found_weapon_banner_fade_s follows the stay: the banner is gone at its end.
+    expect(momentOf(atTick(lent, stays), uiWith())).toBe(MOMENT);
+    expect(momentOf(atTick(lent, stays + fades - 1), uiWith())).toBe(MOMENT);
+    expect(momentOf(atTick(lent, stays + fades), uiWith())).toBeNull();
     expect(momentOf(plain, uiWith())).toBeNull();
     expect(momentOf(lent, { ...uiWith(), controllerLost: true })).toBeNull();
     const paused = rideOn({ loan: LOAN! });
@@ -56,6 +61,25 @@ describe('the binder of the found-weapon banner', () => {
         expect(byKey(elements, 'run.hud.gold').map(said)).toEqual([words('run.hud.gold', { gold: count(state.gold.collected) })]);
         expect(wordFaults(elements)).toEqual([]);
       }
+    }
+  });
+
+  it('stands whole for its stay, then shows less at every tick of its fade, evenly, and nothing at its end', () => {
+    expect(shareAt(lent.clock.tick)).toBe(1);
+    expect(shareAt(stays)).toBe(1);
+    expect(shareAt(stays + fades)).toBe(0);
+    for (let tick = stays + 1; tick < stays + fades; tick += 1) {
+      expect(shareAt(tick)).toBeLessThan(shareAt(tick - 1));
+      expect(shareAt(tick)).toBeCloseTo((stays + fades - tick) / fades);
+    }
+    for (const { file } of files) {
+      const composed = named(file.elements, BANNER)!.opacity ?? 1;
+      expect(named(boundBy(bind, SCREEN, file, atTick(lent, stays)), BANNER)!.opacity ?? 1).toBe(composed);
+      const tick = stays + Math.floor(fades / 2);
+      const faded = boundBy(bind, SCREEN, file, atTick(lent, tick));
+      expect(named(faded, BANNER)!.opacity).toBeCloseTo(composed * shareAt(tick));
+      // The HUD under the banner does not fade with it.
+      for (const el of faded) if (el !== named(faded, BANNER)) expect(el.opacity).toBe(file.elements.find((e) => e.name === el.name)?.opacity);
     }
   });
 

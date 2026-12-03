@@ -297,6 +297,8 @@
       "offscreen_arrows",
       "rider_body_radius_L",
       "rider_hurt_radius_L",
+      "route_probe_directions",
+      "route_probe_step_s",
       "safety_after_hit_s",
       "spawn_ring_margin_L",
       "splitter_children",

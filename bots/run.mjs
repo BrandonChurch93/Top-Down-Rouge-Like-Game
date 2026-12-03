@@ -4,11 +4,16 @@
 //   node bots/run.mjs --check               the gate's ride (LA1.1, 20 seeds, the three riders) against the committed table
 //   node bots/run.mjs --record replays      the committed replays alone, recorded again on this tree
 //
+// The gate's ride (no --level, --seeds, --rider or --model-way: what `npm run bots` runs) also prints M10 under
+// the table: the count of every sound event over the rides of the levels, read from the record of
+// `node bots/levels.mjs`; when that record is not of this tree's src/ it rides the levels first. It fails on a
+// sound event the list does not name.
+//
 // It plays every seed of each rider to an end through the loop of the rules, writes each run's replay file
 // under out/work/bots/ and prints the table. It fails (exit 1) only when a run did not reach an end without
 // error; a row that reads not met is no failed check. The wall time printed at the end is read here, outside
 // the rules, and reaches neither a rule nor a pixel nor the table.
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -96,6 +101,29 @@ try {
     : bots.recordCommand(record.replace(/\/+$/, ''), sim, io, commit(), rulesOf(sim.MODULE_NAMES), strip);
   const seconds = Number(process.hrtime.bigint() - began) / 1e9;
   process.stdout.write(result.text);
+  // M10 under the gate's ride (the lead's mail of Dec 3, 2026, 1:28 AM MT, order 2), from the record of the levels' ride.
+  // PICK (the mail says `npm run bots` prints it, not which rides of this command do): the gate's ride alone
+  // prints it; a ride of one rider, of a few seeds or of another level is a trial and does not ride 80 levels.
+  let sound = null;
+  if (record === null && !words.some((word) => ['--level', '--seeds', '--rider', '--model-way'].includes(word))) {
+    const srcTree = gitWord('rev-parse', 'HEAD:src');
+    const readRecord = () => {
+      try {
+        return bots.soundRecordOf(io.read(bots.LEVELS_RECORD));
+      } catch {
+        return null;
+      }
+    };
+    let levelsRecord = readRecord();
+    if (!bots.soundRecordFresh(levelsRecord, srcTree)) {
+      process.stderr.write(`${bots.LEVELS_RECORD} is not of this tree's src/: the levels are ridden first (node bots/levels.mjs).\n`);
+      // Its exit is not read: it is 1 while a level is not built, which is no failure of M10; the record says what M10 needs.
+      spawnSync(process.execPath, [path.join(ROOT, 'bots/levels.mjs')], { cwd: ROOT, stdio: ['ignore', 'ignore', 'inherit'] });
+      levelsRecord = readRecord();
+    }
+    sound = bots.soundSaid(bots.soundRecordFresh(levelsRecord, srcTree) ? levelsRecord : null);
+    process.stdout.write(sound.text);
+  }
   let last = '';
   if (record === null) {
     // The record the gate reads (machine check M5), and with --check the table against the committed one.
@@ -121,6 +149,10 @@ try {
         said += `; the table differs from ${table} at line ${diff.line}, commits apart: made "${diff.made.slice(0, 200)}" against committed "${diff.committed.slice(0, 200)}"`;
       } else said += `; the table equals ${table}, commits apart${bots.elitesApart(result.text, committed) ? ' and the section of the elites apart, which the committed table was made before' : ''}`;
     } else said += `; the table was not compared (no --check)`;
+    if (sound !== null) {
+      said += `; ${sound.last}`;
+      if (!sound.pass) pass = false;
+    }
     last = `bots: ${pass ? 'PASS' : 'FAIL'}  ${said}; record: ${recordFile}\n`;
     if (!pass) code = 1;
   }

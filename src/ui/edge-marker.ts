@@ -5,7 +5,7 @@
 // rectangle pins its marker cleanly along that border." The two numbers are the data's views; the strip is
 // the view's own hudTop (src/ui/hud-top.ts sends it). The form is the composed marker's, `boss edge marker,
 // right` of boss_warning (a dark backing with the guide arrow): no new form. Pure: no Pixi, no page.
-import { cos, sin, TAU } from '../core/math';
+import { cos, sin } from '../core/math';
 import { proseNumber } from '../data/index';
 import { enemyById } from '../sim/contract/index';
 import type { Hazard, State } from '../sim/contract/index';
@@ -168,18 +168,26 @@ function exitOf(safe: SafeRect, from: { x: number; y: number }, bearing: number)
 }
 
 /**
- * The bearings a ring's mark is shown at: the circle is cut in steps as wide as the gap is at the landing
- * radius, counted from the gap's bearing; the gap's own step is bare.
- * PICK (the ruling says "along the bearings the ring comes from" and no count): one bearing for each width of
- * the gap round the ring at the radius it lands at; entryChevrons then leaves out those whose place on the
- * border lies in the open lane.
+ * The sides of the border a ring's mark is shown on: each side the ring comes over (the radius it lands at
+ * lies beyond that side, from the ring's centre), but the side the gap's bearing leaves the border by.
+ * PICK, ordered by the lead on Dec 3, 2026, 7:50 AM MT (the manager's ruling of Dec 2, 8:44 PM MT says "along
+ * the bearings the ring comes from" and no count; one chevron for each width of the gap round the ring gave 43
+ * to 44 at the wide window, which "read as clutter and hide the field's edge"): one chevron at the middle of
+ * each side of the border the ring comes over, none on the side the gap's bearing leaves by.
  */
-export function ringBearings(gapDir: number, gapL: number, landR: number): number[] {
-  if (!(gapL > 0) || !(landR > 0)) return [];
-  const steps = Math.floor(TAU / (gapL / landR));
-  const out: number[] = [];
-  for (let k = 1; k < steps; k++) out.push(gapDir + (TAU * k) / steps);
-  return out;
+export function ringSides(safe: SafeRect, centre: { x: number; y: number }, gapDir: number, landR: number): Side[] {
+  if (!(landR > 0)) return [];
+  const from = { x: Math.min(safe.right, Math.max(safe.left, centre.x)), y: Math.min(safe.bottom, Math.max(safe.top, centre.y)) };
+  const open = exitOf(safe, from, gapDir).side;
+  const beyond: Record<Side, number> = { left: centre.x - safe.left, right: safe.right - centre.x, top: centre.y - safe.top, bottom: safe.bottom - centre.y };
+  return (Object.keys(TURNS) as Side[]).filter((side) => side !== open && beyond[side] < landR);
+}
+/** The middle of a side of the rectangle. */
+function middleOf(safe: SafeRect, side: Side): Pinned {
+  const HALF = 2;
+  const x = side === 'left' ? safe.left : side === 'right' ? safe.right : (safe.left + safe.right) / HALF;
+  const y = side === 'top' ? safe.top : side === 'bottom' ? safe.bottom : (safe.top + safe.bottom) / HALF;
+  return { x, y, side };
 }
 
 const num = (h: Hazard, key: string): number | null => (typeof h.own[key] === 'number' ? (h.own[key] as number) : null);
@@ -203,14 +211,13 @@ export function entryChevrons(form: LayoutElement, state: State, lay: WindowLayo
       const gapL = num(h, 'gapL');
       const landR = num(h, 'landR');
       if (gapDir === null || gapL === null || landR === null) continue;
-      const from = { x: Math.min(safe.right, Math.max(safe.left, h.shape.x)), y: Math.min(safe.bottom, Math.max(safe.top, h.shape.y)) };
       // Bare over the gap: the open lane is the strip gapL wide from the ring's centre along gapDir (D's mail of
       // Dec 2, 8:58 PM MT: "gapL / 2 to each side of that ray"); no chevron's place on the border lies in it.
       const ux = cos(gapDir);
       const uy = sin(gapDir);
       const HALF = 2;
-      for (const bearing of ringBearings(gapDir, gapL, landR)) {
-        const pin = exitOf(safe, from, bearing);
+      for (const side of ringSides(safe, h.shape, gapDir, landR)) {
+        const pin = middleOf(safe, side);
         const along = (pin.x - h.shape.x) * ux + (pin.y - h.shape.y) * uy;
         const across = (pin.y - h.shape.y) * ux - (pin.x - h.shape.x) * uy;
         if (along > 0 && Math.abs(across) < gapL / HALF) continue;

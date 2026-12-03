@@ -2,7 +2,7 @@
 // recovery (game-plan/ENEMIES-lords.md l.295 to l.370). What a test expects is the plan's own line
 // (plan-lords.ts) or a setting; the shapes are read the way step 10 reads them (inside, of the boss's tests).
 import { describe, expect, it } from 'vitest';
-import type { Enemy, Hazard, Shape, Solid, Vec } from '../../../../src/sim/contract/index';
+import type { AnyShape, Enemy, Hazard, Shape, Solid, Vec } from '../../../../src/sim/contract/index';
 import { lordOf } from '../../../../src/sim/boss/lords/index';
 import { answerable, lordOwn, wayOut } from '../../../../src/sim/boss/lords/frame';
 import type { CardCtx, LordCard } from '../../../../src/sim/boss/lords/frame';
@@ -32,7 +32,7 @@ const of = (f: LordFixture, code: string): Hazard[] => hazards(f).filter((h) => 
 const marked = (f: LordFixture, p: Vec): boolean => hazards(f).some((h) => inside(h.shape, p));
 const far = (a: Vec, b: Vec): number => Math.hypot(a.x - b.x, a.y - b.y);
 const range = (from: number, to: number): number[] => Array.from({ length: Math.max(0, to - from) }, (_, i) => from + i);
-const circle = (s: Shape): Shape & { kind: 'circle' } => {
+const circle = (s: AnyShape): Shape & { kind: 'circle' } => {
   if (s.kind !== 'circle') throw new Error(`a ${s.kind} is no circle`);
   return s;
 };
