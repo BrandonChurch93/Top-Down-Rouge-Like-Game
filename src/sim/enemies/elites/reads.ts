@@ -135,7 +135,9 @@ export function eliteBand(elite: string): EliteBand | null {
 /** The word of an elite's gait as the roster names it ("Elite health, Hit damage, Slow speed"); null when it names none. */
 export function eliteGait(elite: string): string | null {
   for (const land of rosters) {
-    const word = land.bodies.find((b) => b.name === elite)?.fields['Stats']?.classes?.['speed']?.class;
+    // The roster writes a gait under `speed` or under `gait` ("Run gait": a body whose card travels by its own distance and time).
+    const classes = land.bodies.find((b) => b.name === elite)?.fields['Stats']?.classes;
+    const word = (classes?.['speed'] ?? classes?.['gait'])?.class;
     if (word !== undefined) return word;
   }
   return null;

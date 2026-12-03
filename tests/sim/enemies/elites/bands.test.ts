@@ -2,10 +2,10 @@
 // l.465), which the hand moves the body for (ruled with the enemies' owner, Dec 3, 2026, 3:07 AM MT). MEASURED
 // before it was built, in the real module: each of the five was walked onto a rider who stands, inside the
 // least range of its cards, and laid no card from there. Every distance below is the data's, by its name.
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it } from 'vitest';
 import { rosters } from '../../../../src/data/index';
 import type { SettingName } from '../../../../src/data/index';
-import { eliteBand, eliteCards, eliteGait } from '../../../../src/sim/enemies/elites/index';
+import { eliteBand, eliteCards, eliteGait, eliteHas, eliteNumber, switches } from '../../../../src/sim/enemies/elites/index';
 import { hazardsOf, makeBed } from '../driver';
 import { half, idByName, makeEliteBed, NEVER } from './bed';
 import type { EliteBed } from './bed';
@@ -78,7 +78,7 @@ describe('the band between cards', () => {
     expect(within.gaits.length).toBe(0);
   });
 
-  it.each(BANDED)('%s: a rider nearer than where he backs off: he steps directly away at his own gait until he is there', (name) => {
+  it.each(BANDED)('%s: a rider nearer than where he backs off: he steps directly away at his own gait until he is in the band again', (name) => {
     const b = band(name);
     const bed = idle(name, half(b.retreat));
     const gait = eliteGait(name)!;
@@ -89,11 +89,12 @@ describe('the band between cards', () => {
     expect(bed.e.pos.y).toBeCloseTo(0);
     expect(bed.e.vel.x).toBeCloseTo(pace * bed.data.stepHz);
     expect(bed.keys().fx).toBeCloseTo(-1);
-    // The ticks the rest of the way takes, and some: the bound is the test's.
-    const ticks = Math.ceil(b.retreat / pace);
+    // The ticks the rest of the way takes, and some: the bound is the test's. The way back ends at the band's
+    // near edge, which for the Blizzard Caller is farther than where it begins (l.331 against l.338).
+    const ticks = Math.ceil(b.from / pace);
     bed.step(ticks);
-    expect(far(bed)).toBeGreaterThanOrEqual(b.retreat);
-    expect(far(bed)).toBeLessThan(b.retreat + pace);
+    expect(far(bed)).toBeGreaterThanOrEqual(b.from);
+    expect(far(bed)).toBeLessThan(b.from + pace);
     expect(bed.says).toBe('busy');
     expect(new Set(bed.gaits)).toEqual(new Set([gait]));
     // There he stands.
@@ -107,7 +108,7 @@ describe('the band between cards', () => {
     const bed = idle(name, half(b.retreat));
     const pace = stride(bed, eliteGait(name)!);
     bed.wall = pace + half(pace);
-    bed.step(Math.ceil(b.retreat / pace));
+    bed.step(Math.ceil(b.from / pace));
     expect(bed.e.pos.x).toBeCloseTo(bed.wall);
     expect(bed.e.vel).toEqual({ x: 0, y: 0 });
 
@@ -118,12 +119,28 @@ describe('the band between cards', () => {
     expect(held.gaits.length).toBe(0);
   });
 
-  it(`${NAMES_RETREAT}: between the distance the plan names and the band's near edge she stands (l.331)`, () => {
+  it(`${NAMES_RETREAT}: the retreat begins inside the distance the plan names and ends at the band's near edge (l.331, l.338)`, () => {
     const b = band(NAMES_RETREAT);
+    // A rider who comes between the two finds her standing.
     const bed = idle(NAMES_RETREAT, half(b.retreat + b.from));
     bed.step(bed.ctx.ticks(1));
     expect(bed.says).toBe('busy');
     expect(bed.e.pos).toEqual({ x: 0, y: 0 });
+    expect(bed.bag().back).toBe(false);
+    // Once he is inside it she goes, and between the two she is still going.
+    const pace = stride(bed, eliteGait(NAMES_RETREAT)!);
+    const gone = idle(NAMES_RETREAT, half(b.retreat));
+    gone.step(Math.ceil((half(b.retreat + b.from) - half(b.retreat)) / pace));
+    expect(far(gone)).toBeGreaterThan(b.retreat);
+    expect(far(gone)).toBeLessThan(b.from);
+    expect(gone.bag().back).toBe(true);
+    const before = far(gone);
+    gone.step();
+    expect(far(gone)).toBeGreaterThan(before);
+    // From the band's near edge her Crystal Hail Fan is in its range.
+    const fan = all.find((c) => c.elite === NAMES_RETREAT && eliteHas(c.heading, 'rangeFrom_L'))!;
+    expect(b.retreat).toBeLessThan(eliteNumber(fan.heading, 'rangeFrom_L'));
+    expect(b.from).toBeGreaterThanOrEqual(eliteNumber(fan.heading, 'rangeFrom_L'));
   });
 
   it(`${ON_COOLDOWN}: the band is his cooldown's (l.67): with a move ready that cannot start, the module moves him in it, and he backs off nearer than it`, () => {
@@ -153,6 +170,11 @@ describe('the band between cards', () => {
     expect(near.bag().card).toBe(-1);
     expect(near.says).toBe('busy');
     expect(near.e.pos.x).toBeGreaterThan(0);
+    // On the band's near edge itself he stands: stepped in and out of it tick by tick, a held move would shake him.
+    const edge = ready(b.retreat + half(stride(near, eliteGait(ON_COOLDOWN)!)));
+    edge.step();
+    expect(edge.says).toBe('busy');
+    expect(edge.e.pos).toEqual({ x: 0, y: 0 });
   });
 
   it.each(BANDED)('%s in the real module: set down on a rider who stands, he backs off and lays a card', (name) => {
@@ -174,3 +196,91 @@ describe('the band between cards', () => {
     expect(least).toBeGreaterThan(half(b.retreat));
   });
 });
+
+// THE SWITCH `switches.backOffToLeastRange` (src/sim/enemies/elites/play.ts): a rule the plan does not write,
+// the manager's to keep or to strike. An elite whose section names no band backs off to the least range of a
+// first card of his that is ready and names one. A test for each side.
+describe('no band: the least range of a card that is ready (the switch)', () => {
+  /** The least range of the elite's first card, in the plan's order, that names one; null when none does. */
+  const least = (name: string): number | null => {
+    const first = all.find((c) => c.elite === name && eliteHas(c.heading, 'rangeFrom_L'));
+    return first ? eliteNumber(first.heading, 'rangeFrom_L') : null;
+  };
+  const CLEAR = names.filter((n) => !BANDED.includes(n) && least(n) !== null);
+  /** A bed whose cards are all ready and whose host lets none start, the rider `d` to the elite's left. */
+  const held = (name: string, d: number): EliteBed => {
+    const bed = makeEliteBed(name);
+    bed.rider(-d, 0);
+    bed.may = false;
+    return bed;
+  };
+  afterEach(() => {
+    switches.backOffToLeastRange = true;
+  });
+
+  it('is on, and every elite with no band but the Captain has a card that names a least range', () => {
+    expect(switches.backOffToLeastRange).toBe(true);
+    expect(names.filter((n) => !BANDED.includes(n) && least(n) === null)).toEqual(['Ironclad Captain']);
+  });
+
+  it.each(CLEAR)('on, %s: nearer than the least range of his first ready card he steps directly away at his own gait to it, and stands on its edge', (name) => {
+    const from = least(name)!;
+    const bed = held(name, half(from));
+    const gait = eliteGait(name)!;
+    const pace = stride(bed, gait);
+    bed.step();
+    expect(bed.bag().card).toBe(-1);
+    expect(bed.says).toBe('busy');
+    expect(bed.e.pos.x).toBeCloseTo(pace);
+    expect(bed.e.pos.y).toBeCloseTo(0);
+    expect(bed.keys().fx).toBeCloseTo(-1);
+    bed.step(Math.ceil(from / pace));
+    expect(far(bed)).toBeGreaterThanOrEqual(from);
+    expect(far(bed)).toBeLessThan(from + pace);
+    expect(bed.says).toBe('busy');
+    expect(bed.e.vel).toEqual({ x: 0, y: 0 });
+    expect(new Set(bed.gaits)).toEqual(new Set([gait]));
+    // A stride past the edge and beyond he is the module's.
+    const past = held(name, from + pace + pace);
+    past.step();
+    expect(past.says).toBe('free');
+    expect(past.e.pos).toEqual({ x: 0, y: 0 });
+    // With every card on its cooldown he is the module's wherever he stands: body contact is his.
+    const cool = idle(name, half(from));
+    cool.step();
+    expect(cool.says).toBe('free');
+    expect(cool.e.pos).toEqual({ x: 0, y: 0 });
+  });
+
+  it.each(CLEAR)('off, %s: he is the module\'s between his cards and the hand moves nothing', (name) => {
+    switches.backOffToLeastRange = false;
+    const bed = held(name, half(least(name)!));
+    bed.step(bed.ctx.ticks(1));
+    expect(bed.says).toBe('free');
+    expect(bed.e.pos).toEqual({ x: 0, y: 0 });
+    expect(bed.gaits.length).toBe(0);
+  });
+
+  it.each(BANDED)('off, %s: the band of the plan stands all the same', (name) => {
+    switches.backOffToLeastRange = false;
+    const b = band(name);
+    const bed = idle(name, half(b.retreat));
+    bed.step();
+    expect(bed.says).toBe('busy');
+    expect(bed.e.pos.x).toBeGreaterThan(0);
+  });
+
+  it.each(CLEAR)('on, %s in the real module: set down inside that range of a rider who stands, he lays a card', (name) => {
+    const cards = all.filter((c) => c.elite === name);
+    const bed = makeBed();
+    const rider = bed.state.rider.pos;
+    const e = bed.put(idByName(name).id, 'namedElite', { x: rider.x + half(least(name)!), y: rider.y });
+    const laid = new Set<string>();
+    bed.step(cards.reduce((sum, c) => sum + c.cooldown, 0), () => {
+      for (const h of hazardsOf(bed, e)) if (h.own['elite'] === true) laid.add(h.attack);
+    });
+    expect(laid.size, 'a card is laid').toBeGreaterThan(0);
+    for (const a of laid) expect(cards.map((c) => c.name)).toContain(a);
+  });
+});
+
