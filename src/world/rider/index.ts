@@ -39,6 +39,10 @@ const PER_CENT = 100;
 const TURN = Math.PI * 2;
 /** The middle of a tick, as a share of it: where the turn's width is read, so that no picture lays a width of nothing. */
 const MID_TICK = 0.5;
+/** How many times a layer's shape is laid round its place for a line of the hurt's outline: a count of lays, not a number of the game. */
+const RING_LAYS = 12;
+/** The middle between two widths, as a share. */
+const HALF = 0.5;
 
 /** What the rider's painter reads of the plan, each by its name. */
 export interface RiderPlan {
@@ -56,6 +60,23 @@ export interface RiderPlan {
   shadowAlpha: number;
   /** The share a rider at no health is drawn at. */
   downAlpha: number;
+  /** The hurt's outline (kit/addenda/012-sizes-and-lengths.md, rule 7); see `riderPlan`. */
+  hurt: HurtPlan;
+}
+
+/** The hurt's outline, each number by its name: widths in L, colours 0xRRGGBB, the stopgap's length in ticks. */
+export interface HurtPlan {
+  /** How far outside the paint the rig's own dark edge ends: where the outline's pale line begins. */
+  fromL: number;
+  /** The pale line's width at its least and at the tick of the hit. */
+  leastL: number;
+  peakL: number;
+  /** The dark line outside the pale one. */
+  rimL: number;
+  pale: number;
+  dark: number;
+  /** `safety_after_hit_s` in ticks: the outline's length where the item carries no `endAt` (the stopgap). */
+  safetyTicks: number;
 }
 
 let plan: RiderPlan | null = null;
@@ -79,6 +100,23 @@ export function riderPlan(): RiderPlan {
     // PICK (game-plan/BALANCE-feel.md l.214 names one share of alpha, the contour's; the plan gives the fallen
     // rider none): the rider at no health is drawn at that share, as the bodies draw one that cannot be hit.
     downAlpha: lineNumber('edge_contour_alpha_pct') / PER_CENT,
+    hurt: {
+      // Rule 7 gives the least width (`edge_dark_L`) and leaves colour and strength to the painter.
+      // PICK (game-plan/BALANCE-feel.md l.214 and l.215, the rig's own two lines; l.217, `not a larger
+      // dangerous-looking outline`; kit/06-ASSETS.md l.318, the danger colour on no body): the outline is the
+      // rig's own pair laid once more round him, outside his dark edge: a pale line in `edge_ivory_rgb` and,
+      // outside it, a dark line in `edge_dark_rgb` as wide as the ivory companion (`edge_ivory_L`), so that the
+      // pale line reads on a pale floor as on a dark one. The pale line is `edge_dark_L` wide at its least and
+      // that and the rig's whole edge pair (`edge_dark_L` and `edge_ivory_L`) wider at the tick of the hit.
+      // To change it for Brandon's eye: these lines, each a name of the plan.
+      fromL: lineNumber('edge_dark_L') - lineNumber('edge_dark_inside_L'),
+      leastL: lineNumber('edge_dark_L'),
+      peakL: lineNumber('edge_dark_L') + lineNumber('edge_dark_L') + lineNumber('edge_ivory_L'),
+      rimL: lineNumber('edge_ivory_L'),
+      pale: lineColour('edge_ivory_rgb'),
+      dark: lineColour('edge_dark_rgb'),
+      safetyTicks: settingNumber('safety_after_hit_s') * hz,
+    },
   };
   return plan;
 }
@@ -103,10 +141,33 @@ export interface RiderMoment {
    * which `sinceBefore` alone cannot tell; without it the painter goes by `before`.
    */
   from: number | undefined;
+  /**
+   * The tick the safety his last hit began ends (the rules' `rider.safetyUntil` as that hit set it:
+   * `safety_after_hit_s` or `lord_hit_grace_s`): the item's `endAt`, asked of the scene (kit/REQUESTS.md R63;
+   * the scene's builder's SCENE 29 gives it wherever it gives `hitAt`). Absent where the scene gives none:
+   * the outline then ends `safety_after_hit_s` after `hitAt` (HurtPlan).
+   */
+  end: number | undefined;
+  /**
+   * True while Reduce Motion is on: the outline holds one width and he is not thrown (GAME-PLAN-settings.md
+   * l.96, l.97; addendum 012 rule 7). The scene's word for it (R63, SCENE 29) is the bit `reduceMotion` of the
+   * item's `flags`.
+   */
+  steady: boolean;
 }
 export function momentOf(item: WorldItem): RiderMoment {
   const from = (item as { turnFrom?: unknown }).turnFrom;
-  return { speed: item.speed, hitAt: item.hitAt, since: item.since, before: item.sinceBefore, from: typeof from === 'number' ? from : undefined };
+  // PICK, a stopgap (the lead's word of 9:41 AM MT, Dec 3, 2026; kit/REQUESTS.md R63): on a tree whose scene
+  // gives no `endAt` the outline lasts `safety_after_hit_s` from `hitAt`, and on a tree whose `FLAG`
+  // (src/world/sheets/words.ts, the sheets' owner's) holds no `reduceMotion` no item is steady: he pulses and is
+  // thrown under every setting. The bit is read by its name and never typed here, so both end by themselves
+  // when the scene's rev and the sheets' word are on one tree. To undo then: the cast below, for `world.FLAG`'s own name.
+  const bit = (world.FLAG as { reduceMotion?: number }).reduceMotion;
+  return {
+    speed: item.speed, hitAt: item.hitAt, since: item.since, before: item.sinceBefore,
+    from: typeof from === 'number' ? from : undefined, end: item.endAt,
+    steady: bit !== undefined && (item.flags & bit) !== 0,
+  };
 }
 
 /** There and back over a row of keys: 0, 1, 2, 1, 0, 1, ... */
@@ -133,10 +194,30 @@ export interface RiderPose {
   /** The throw of a hit, in L. */
   dx: number;
   dy: number;
+  /** The width of the pale line of the hurt's outline, in L; 0 where none is laid. */
+  hurt: number;
 }
 
-export function poseAt(item: WorldItem, now: number, p: RiderPlan = riderPlan()): RiderPose {
-  const m = momentOf(item);
+/**
+ * The hurt's outline at a moment (kit/addenda/012-sizes-and-lengths.md, rule 7): laid from the tick of the hit
+ * to the end of the safety that hit began, never thinner than `edge_dark_L`. PICK (game-plan/GAME-PLAN-systems.md
+ * l.106, `a visible outline pulse`; the rule leaves its strength to the painter): one pulse a hit. It stands
+ * widest on the tick of the hit and draws in to its least width as the safety runs out, fast at first and
+ * slowly at the last, so its width tells how much of the safety is left; on the tick the safety ends it is
+ * gone. It changes its width only and never its brightness, so it is no flash (GAME-PLAN-systems.md l.608).
+ * `steady` (Reduce Motion): one width from its first tick to its last (GAME-PLAN-settings.md l.96).
+ * PICK (the rule says `one strength` and not which): the middle between the least and the widest.
+ */
+export function hurtWidth(m: RiderMoment, now: number, h: HurtPlan): number {
+  if (m.hitAt === undefined) return 0;
+  const end = m.end !== undefined ? m.end : m.hitAt + h.safetyTicks;
+  if (!(now >= m.hitAt && now < end)) return 0;
+  if (m.steady) return (h.leastL + h.peakL) * HALF;
+  const left = (end - now) / (end - m.hitAt);
+  return h.leastL + (h.peakL - h.leastL) * left * left;
+}
+
+export function poseAt(item: WorldItem, now: number, p: RiderPlan = riderPlan(), m: RiderMoment = momentOf(item)): RiderPose {
   const down = (item.flags & world.FLAG.down) !== 0;
   const halted = down || m.speed === 0;
   const seconds = now / stepHz();
@@ -192,7 +273,7 @@ export function poseAt(item: WorldItem, now: number, p: RiderPlan = riderPlan())
   }
   // the hit: thrown `rider_hit_recoil_L` away from who dealt it, back in place over `rider_hit_recoil_s`
   let dx = 0, dy = 0;
-  if (m.hitAt !== undefined && p.recoilTicks > 0) {
+  if (m.hitAt !== undefined && p.recoilTicks > 0 && !m.steady) {
     const t = (now - m.hitAt) / p.recoilTicks;
     if (t >= 0 && t < 1) {
       const far = p.recoilL * (1 - t);
@@ -200,7 +281,9 @@ export function poseAt(item: WorldItem, now: number, p: RiderPlan = riderPlan())
       dy = Math.sin(item.angle) * far;
     }
   }
-  return { halted, state, mane, tail, cape, tailRot, capeRot, width, dx, dy };
+  // a rider at no health has no safety to show
+  const hurt = down ? 0 : hurtWidth(m, now, p.hurt);
+  return { halted, state, mane, tail, cape, tailRot, capeRot, width, dx, dy, hurt };
 }
 
 /**
@@ -214,8 +297,11 @@ export type CapeLook = 'edged' | 'bare';
 /** THE ONE LINE: the cape the game lays. Write 'bare' here to turn on the cape without the edge. */
 export const CAPE: CapeLook = 'edged';
 
-/** The painter. `frames` answers a frame's size and anchor (the sheets' `frameInfo`); `cape` is one of the two looks. */
-export function riderPainter(frames: FrameBook, cape: CapeLook = CAPE): WorldPainter {
+/**
+ * The painter. `frames` answers a frame's size and anchor (the sheets' `frameInfo`); `cape` is one of the two
+ * looks; `hurt` false lays no outline of the hurt (the proof's still of the flash as it was, dev/level.ts).
+ */
+export function riderPainter(frames: FrameBook, cape: CapeLook = CAPE, hurt = true): WorldPainter {
   return (item: WorldItem, sink: WorldSink): void => {
     const p = riderPlan();
     const pose = poseAt(item, sink.now ?? 0, p);
@@ -246,6 +332,32 @@ export function riderPainter(frames: FrameBook, cape: CapeLook = CAPE): WorldPai
     const cos = Math.cos(join.lean), sin = Math.sin(join.lean);
     const collar = [seat[0]! + RIG.collar[0]! * cos - RIG.collar[1]! * sin, seat[1]! + RIG.collar[0]! * sin + RIG.collar[1]! * cos];
     const here = [0, 0];
+    if (hurt && pose.hurt > 0) {
+      // the hurt's outline, on his own picture and under it: every layer's own shape (its `flash-` frame, the
+      // key in white) laid RING_LAYS times round its place, first in the dark line's colour as far out as the
+      // dark line ends, then in the pale line's as far as the pale line ends. All the dark ones lie under all
+      // the pale ones, so the two lines run round the whole rig and none crosses him; his layers then cover
+      // all of it but what stands outside his own edge. Laid whole (no share of alpha): the lays lie over each
+      // other, and a share would show where.
+      const h = p.hurt;
+      const ring = (far: number, tint: number): void => {
+        const lay = (name: string, at: readonly number[], rot: number): void => {
+          const f = frames(name);
+          if (!f) return;
+          for (let i = 0; i < RING_LAYS; i++) {
+            const a = (i / RING_LAYS) * TURN;
+            sink.picture(name, x0 + at[0]! * w + Math.cos(a) * far, y0 + at[1]! + Math.sin(a) * far, f.wL * w, f.hL, rot * side, tint, 1, f.ax, f.ay);
+          }
+        };
+        lay(`${MOUNT}/flash-${pose.tail}`, join.dock, pose.tailRot);
+        lay(`${MOUNT}/flash-horse-${pose.state}`, here, 0);
+        lay(`${MOUNT}/flash-${pose.mane}`, join.poll, join.maneRot);
+        lay(`${KNIGHT}/flash-${pose.cape}`, collar, pose.capeRot);
+        lay(`${KNIGHT}/flash-knight`, seat, join.lean);
+      };
+      ring(h.fromL + pose.hurt + h.rimL, h.dark);
+      ring(h.fromL + pose.hurt, h.pale);
+    }
     layer(MOUNT, pose.tail, join.dock, pose.tailRot, true);
     layer(MOUNT, `horse-${pose.state}`, here, 0, true);
     layer(MOUNT, pose.mane, join.poll, join.maneRot, true);
@@ -272,14 +384,23 @@ interface Sheets {
 }
 
 /**
+ * What a proof page asked to see (dev/level.ts): kept, because the app's door names the painter anew with no
+ * argument after the page has (src/world/index.ts, `installRider()`). The game asks nothing, and so lays the
+ * cape of `CAPE` and the hurt's outline.
+ */
+const shown: { cape: CapeLook; hurt: boolean } = { cape: CAPE, hurt: true };
+
+/**
  * Name the rider's painter for the pack `common` (kind `rider`, every look, every form). Safe twice; loads
  * nothing: its line stands in the register only while the pack's textures stand, and until then the scene
- * lays its stand-in. Answers how many lines were named.
+ * lays its stand-in. Answers how many lines were named. `cape` and `hurt` are a proof page's (see `shown`).
  */
-export function installRider(register: Sheets = world as Sheets, cape: CapeLook = CAPE): number {
+export function installRider(register: Sheets = world as Sheets, cape?: CapeLook, hurt?: boolean): number {
+  if (cape !== undefined) shown.cape = cape;
+  if (hurt !== undefined) shown.hurt = hurt;
   const { paint, frameInfo } = register;
   if (!paint || !frameInfo) return 0;
   const any = register.ANY ?? '*';
-  paint(PACK, 'rider', any, any, riderPainter(frameInfo, cape));
+  paint(PACK, 'rider', any, any, riderPainter(frameInfo, shown.cape, shown.hurt));
   return 1;
 }

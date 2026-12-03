@@ -1,5 +1,65 @@
 # knight_painter (Q4, the knight and the Destrier): report, newest on top
 
+## Dec 3, 2026, RIDER 9 (rule 7 of addendum 012: the hurt's outline on the knight's own picture; the lead's mails of 9:30 and 9:41 AM MT; branch agent/world-rider, main 261d92f5 merged)
+
+Start: 2:32 AM MT (the lead's mail). Written at 10:21 AM MT, 469 minutes since the start, of which about 169 I stood still (5:23 to 6:12; 6:22 to 7:30; 8:22 to 9:13, with nothing ordered). No take was made in this rev; takes stand at 8 made, 8 kept (mount 5 of 12, rider 3 of 12). Every picture of both folders was generated, by the model `gpt_image_2_6_flare`; whether generated pictures may ship in the game that is sold is open until Brandon names the account's plan.
+
+### What this rev holds
+
+- `src/world/rider/index.ts`: the hurt's outline. From the tick of the hit to the end of the safety that hit began, every layer of the rig is laid once more round its own place, under him, in two lines: a pale one and, outside it, a dark one. It is his own shape, on his own picture; nothing is laid on the floor. No new picture, no take, no change of a pack source: it uses the `flash-` frames the pack holds since RIDER 1.
+- Its width is the pulse: widest on the tick of the hit, drawn in fast at first and slowly at the last, at its least on the last tick of the safety and gone on the next. Its brightness never changes, so it is no flash.
+- It reads the scene's two words of R63 by name: `endAt` for its end and the bit `reduceMotion` of `flags` for the steady form (one width, and he is not thrown). The scene's builder (F) has both on agent/scene-29 7afb9698, not on main.
+- `installRider(register?, cape?, hurt?)`: the third word is a proof page's only (`dev/level.ts` reads `?hurt=off`; `dev/proof.mjs --hurt off`), for the still of the flash as it was. The game calls `installRider()` and gets the outline.
+- `tests/world/rider/painter.test.ts` (five new tests of the outline; the older test of the recoil now finds his layer by its name, the outline's lays standing before it) and the new `tests/world/rider/hurt.test.ts` (the scene's own item after a `riderHit`; two of its tests skip themselves until the scene gives `endAt` and the sheets' `FLAG` names `reduceMotion`).
+- `assets-src/rider/hurt-proof.py` and the still for Brandon: `assets-src/rider/proof/Dusk Knight - Hurt outline beside the flash as it was, own ride of la1-1-none-seed-0 hit at step 5393 - 1920x1850.png`. It is of my own ride on this tree (no committed replay is of this data set), the wide window: above at 100 percent the ticks 0, 2, 6, 12, 18, 24, 29, 30 after the hit, the upper row as it was, the lower with the outline; below at 400 percent the ticks 1 and 29, as it was and with the outline. The words on it are laid by the script.
+
+### PICKS (each to be changed in one place for Brandon's eye)
+
+- Colour: the rig's own pair, `edge_ivory_rgb` inside and `edge_dark_rgb` outside (`game-plan/BALANCE-feel.md` l.214, l.215; l.217, `not a larger dangerous-looking outline`; `kit/06-ASSETS.md` l.318, the danger colour on no body). `src/world/rider/index.ts` l.103 to l.120.
+- Strength: the pale line is `edge_dark_L` at its least (rule 7's floor) and `edge_dark_L` plus `edge_ivory_L` wider on the tick of the hit; the dark line outside it is `edge_ivory_L`. In the wide window 1.7 px at the least, 4.1 px at the widest; in the iPad's 2.0 and 5.1 (worked from the data's values and the windows' px to an L; not measured on a picture).
+- One pulse a hit, of width only (`game-plan/GAME-PLAN-systems.md` l.106, `a visible outline pulse`; l.608, with flashing off no cue is a bright flash). `hurtWidth`, l.211.
+- Reduce Motion: one width, the middle of the least and the widest, for the whole safety, and no throw (`game-plan/GAME-PLAN-settings.md` l.96, l.97; rule 7 says `one strength` and not which).
+- Stopgap, by the lead's word of 9:41 AM MT: where the item carries no `endAt` the outline lasts `safety_after_hit_s` from `hitAt` (so after a hit of the lord's it ends before the safety does); where the sheets' `FLAG` names no `reduceMotion` he pulses and is thrown under every setting. Both end by themselves when the scene's rev and the sheets' word stand on one tree. The line that undoes it: the cast in `momentOf` (l.165), for `world.FLAG.reduceMotion`.
+
+### MEASURED
+
+- The whole `npm test` in a thrown-away worktree of 1efdac14 (this rev's painter and tests, on main f9595466) after `npm run art` (the pack changed nothing; nothing of `public/assets/` committed): exit 0; 573 files passed, 0 failed; 8,816 tests passed, 0 failed, 49 skipped, 14 todo; `tsc` inside it, exit 0. `npm run build` there: exit 0.
+- After that run this rev changed: main 261d92f5 merged (T30's replays and judged rides: no code of the game); `tests/world/rider/hurt.test.ts` (see the next line); the recipe, the proof's script, the still, this report. No line of `src/` changed after the whole run.
+- On a scratch never pushed (1efdac14 merged with SCENE 29 7afb9698, and `reduceMotion` set into the sheets' `FLAG` by hand, in that worktree): the three tests of `hurt.test.ts` FAILED first: the scene takes `endAt` from the rules' `rider.safetyUntil`, and my test's hit was the event alone, so `endAt` was 0. The fault was the test's: its hit now marks the rider as the rules do (`src/sim/rider/index.ts` l.1127). Then, there: `tests/world/rider` and F's `tests/scenes/level/seam-rider.test.ts`: 7 files, 54 tests passed, none skipped; `tsc` exit 0. With the steady form taken out of `hurtWidth` there the scene's test of Reduce Motion fails; with `endAt` not read all three fail.
+- On 5225b2ab (the final tree but for this report), in a thrown-away worktree after `npm run art`: `npx vitest run tests/world/rider tests/engine-math.test.ts tests/no-clock.test.ts tests/world/sheets tests/packs`: 20 files passed, 0 failed; 147 tests passed, 3 skipped (the two of `hurt.test.ts` that wait for the scene and the flag, the one of `double-turn.test.ts` that waits for `turnFrom`); `npx tsc --noEmit -p .` exit 0.
+- The same list in my clone on the workspace's disk: 19 files passed, 1 failed, twice: `tests/world/sheets/held.test.ts` (Q1's) ran into its 5 s limit (9.4 to 12.9 s there; `checkAll` alone 7.5 s, of which 6.2 s the system's file reads); with `--testTimeout 120000` it passes, 3 of 3. In `/tmp` the same test took 2.3 s. The disk's, not the code's; said to Q1.
+- Seen at full size: the still, once whole and once its upper bar.
+
+### What a fresh eye would fault (by the kinds of `kit/FAULTS.md`; no picture gets a number)
+
+- While the scene's flash stands (12 ticks as built) the pale line lies round a pale shape; only its dark rim parts the two, and it reads as a fatter flash more than as a line (one thing reads as another). From the end of the flash to the end of the safety it reads as a line round the whole rig.
+- It makes him larger to the eye for half a second (l.217 warns of that for the standing edge).
+- On the pale floor of the worn path the pale line is carried by its dark rim alone.
+- The scene lays its own ring on the floor under him at the hit (`src/scenes/level/model.ts` l.493; in both rows of the still, at his hooves). Rule 7 says the hurt's outline is never a ring on the floor.
+
+### NOT DONE
+
+- The steady form is not seen in a picture: no tree holds both the scene's flag and the sheets' word for it. It is tested on items made by hand.
+- The sheets' `FLAG` (`src/world/sheets/words.ts`, Q1's) does not name `reduceMotion`; asked of Q1 in this rev's line to him.
+- The outline after a hit of the lord's (`lord_hit_grace_s`) is not proved on a ride: the sample holds no lord. By `endAt` it lasts that safety; tested on an item made by hand.
+- Still queued behind T31: the cast of `turnFrom` out of `momentOf`, and rows 3 to 6 of the sheet of turns made anew from a ride on main. Brandon's held items stand as they were (cape pair, stop strip, death moment, the hit's white shape, MO1-1, the pale lance).
+
+### QUESTIONS (each with my pick)
+
+- The scene's ring on the floor at the rider's hit (`riderHit`, `src/scenes/level/model.ts` l.493): my pick, it goes; it is F's to take out.
+- The scene's flash lasts `LIFE_S.riderFlash`, 0.2 s (`src/scenes/level/standin-style.ts` l.103); `game-plan/GAME-PLAN-settings.md` l.96 says a 0.05 s pulse. My pick: the plan's length, by a name of the data; F's.
+- Reduce Motion, l.97 (`a steady 0.15 s outline tint`) beside rule 7 (one strength for the whole safety): my pick, the one outline for the whole safety is that tint and no second one is drawn.
+
+## Dec 3, 2026, RULE 8 of addendum 012 (the rear hoof point: the measure; the lead's mail of 9:30 AM MT; branch agent/world-rider on main f9595466)
+
+Written at 9:38 AM MT. No take; no picture of the game changed. Every picture of both folders was generated, by the model `gpt_image_2_6_flare`; whether generated pictures may ship in the game that is sold is open until Brandon names the account's plan.
+
+- MEASURED by `python3 assets-src/mount-destrier/hoof-measure.py` on the mount's play pictures, the pack's frames `mount-destrier/horse-gallop-1` to `-6` and `horse-halt-1`, `-2` (`assets-src/mount-destrier/keys/horse-*.png`, cut by script from `original/t2_horse.png` and `original/t3_halt.png`; 337 px of a key = 1 L; the ground pivot = the key's anchor, which the painter lays on the rider's place). Written to `assets-src/mount-destrier/proof/rear-hoof.json`; the marks on `assets-src/mount-destrier/proof/Dusk Knight - Rear hoof points measured on the mount's keys - 2288x842.png` (white: a rear hoof that touches; grey: one that does not).
+- How: a key's lower contour is the lowest opaque row of each column; a hoof is a run of columns whose contour lies at or below the pivot's line; its touch point is the middle of the columns within 4 px of the hoof's own lowest row; the ground band is the span of the lowest rows of the eight hooves of the two halt keys (0.024 to 0.071 L below the pivot's line), and a gallop hoof touches when its lowest row lies in it. Which hooves are the rear pair I told by eye at 400 percent: every hoof behind the pivot but the far fore hoof of `horse-gallop-5` (0.144 L behind).
+- At a gallop the rear hooves touch in two of the six keys: `horse-gallop-2`, both planted, 0.138 and 0.289 L behind the pivot; `horse-gallop-3`, the push-off, 0.636 L behind. Mean of the three 0.354 L; nearest 0.138, farthest 0.636. In `horse-gallop-1` a rear hoof hangs 0.206 L behind, 0.019 L above the band: not counted. In keys 4 to 6 no rear hoof touches.
+- At a halt: 0.213 and 0.433 L (`horse-halt-1`), 0.214 and 0.347 L (`horse-halt-2`, the near hind leg rested); mean of the four 0.302 L.
+- Against the pick as built (`rider_body_radius_L`, 0.36 L, src/sim/rider/index.ts l.1062): the gallop's mean lies 0.006 L from it. The measure is along the picture, which shows him from the side only; the rules' point lies behind him along his heading at any angle. No number is made here; the setting is the manager's.
+
 ## Dec 3, 2026, RIDER 8 (the cure of the third turn inside the second: the painter's half; the lead's word of 8:01 AM MT; branch agent/world-rider on main 7fcf9876)
 
 Start: 2:32 AM MT (the lead's mail). Written at 8:20 AM MT, 348 minutes since the start, of which about 118 I stood still (5:23 to 6:12; 6:22 to 7:30). Labels as below. No take was made in this rev. Every picture of both folders was generated, by the model `gpt_image_2_6_flare`; whether generated pictures may ship in the game that is sold is open until Brandon names the account's plan.
