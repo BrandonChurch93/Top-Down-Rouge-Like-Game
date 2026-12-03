@@ -1,0 +1,620 @@
+// M11 of kit/07-QUALITY-BAR.md l.43, by name: "a run saved, the page ended and opened again, resumes as
+// the rules say", and "an older or newer version marker is handled as the plan says"; with it the doorway
+// of game-plan/STORES.md section 4 ("a test that swaps a slow fake store behind the doorway and the game
+// still saves and loads") and the page hidden ("a test that hides the page in a run, ends it and opens it
+// again"). The export code's own tests are in export-code.test.ts.
+import { describe, expect, it } from 'vitest';
+import { createSaves, exportCode, memoryDoor, newAccount, readSaveRules, runIdOf, watchPageHidden, webDoor } from '../../../src/app/save/index';
+import type { Account, Json, PageLike, SaveDoor, SaveRules, Saves, Settlement, WebStore } from '../../../src/app/save/index';
+import { catalogue, levels } from '../../../src/data/index';
+import { buildModules, hashState, resumeSim } from '../../../src/sim/index';
+import type { Sim, State } from '../../../src/sim/index';
+import { SEED, STRETCH, data, faultyDoor, lastingStore, newRide, planRules, planSource, planVectors, rideOn, slowDoor } from './kit';
+
+const rules = planRules();
+const LONG = 120_000;
+
+/** A page of the game for the tests: a save on a store, a ride, and the app's part between them. */
+interface Page {
+  saves: Saves;
+  sim: Sim;
+  /** The steps ridden so far and the step of the last checkpoint kept. */
+  steps: number;
+  keptAt: number;
+  ride(steps: number): Promise<void>;
+}
+
+async function startPage(door: SaveDoor, withRules: SaveRules = rules): Promise<Page> {
+  const saves = createSaves({ door, rules: withRules });
+  await saves.open();
+  const sim = newRide(SEED + saves.rides());
+  await saves.beginRun(sim.saved());
+  const page: Page = {
+    saves,
+    sim,
+    steps: 0,
+    keptAt: 0,
+    async ride(steps) {
+      const waits: Promise<unknown>[] = [];
+      rideOn(sim, page.steps, steps, (report, step) => {
+        // The app's one call of a run: whenever the rules made a checkpoint, hand their saved state through the doorway.
+        if (report.checkpoints.length > 0) {
+          waits.push(saves.checkpoint(sim.saved(), report.checkpoints[report.checkpoints.length - 1]!.why));
+          page.keptAt = step + 1;
+        }
+      });
+      page.steps += steps;
+      await Promise.all(waits);
+    },
+  };
+  return page;
+}
+
+/** The page opened again on the same store: the save's answer, and the ride taken up by the rules' resumeSim. */
+async function openAgain(door: SaveDoor, withRules: SaveRules = rules): Promise<{ saves: Saves; opened: Awaited<ReturnType<Saves['open']>>; sim: Sim | null }> {
+  const saves = createSaves({ door, rules: withRules });
+  const opened = await saves.open();
+  const sim = opened.run.kind === 'ready' ? resumeSim(opened.run.state, buildModules(), { data }) : null;
+  return { saves, opened, sim };
+}
+
+const firstLevel = `${levels[0]!.code!}.${levels[0]!.levels[0]!.level}`;
+const firstMount = catalogue['Stable']!.order[0]!;
+const settlement = (gold: number, also?: Settlement['also']): Settlement => ({ level: firstLevel, route: 'cleared', gold, mountUsedId: firstMount, end: { route: 'cleared', bankedGold: gold }, ...(also ? { also } : {}) });
+
+describe('M11: a run saved, the page ended and opened again, resumes as the rules say', () => {
+  it('a ride saved at the rules\' checkpoints, its page ended in live play, is offered again and rides on to the same state as a ride that never stopped', async () => {
+    const store = lastingStore();
+    const page = await startPage(store.door());
+    await page.ride(STRETCH + Math.floor(STRETCH / 2));
+    // The rules made a checkpoint of live play, and the page ended some steps after it: those steps are lost, as H2 says.
+    expect(page.keptAt).toBeGreaterThan(0);
+    expect(page.keptAt).toBeLessThan(page.steps);
+    expect(page.sim.saved().clock.tick).toBeGreaterThan(0);
+    expect(page.sim.state.clock.tick).toBeGreaterThan(page.sim.saved().clock.tick);
+    const keptHash = hashState(page.sim.saved());
+
+    const again = await openAgain(store.door());
+    expect(again.opened).toMatchObject({ status: 'saved', local: 'loaded', run: { kind: 'ready', runId: runIdOf(0, SEED) } });
+    expect(again.sim).not.toBeNull();
+    // What came back is the state of the rules' last checkpoint, to the hash.
+    expect(again.sim!.hash()).toBe(keptHash);
+
+    // Ridden on from the checkpoint's step, it stands where a ride that never stopped stands at the same step.
+    const more = STRETCH;
+    rideOn(again.sim!, page.keptAt, more);
+    const never = newRide(SEED);
+    rideOn(never, 0, page.keptAt + more);
+    expect(again.sim!.hash()).toBe(never.hash());
+    expect(again.sim!.state.clock.tick).toBe(never.state.clock.tick);
+    expect(again.sim!.state.clock.tick).toBeGreaterThan(page.sim.saved().clock.tick);
+  }, LONG);
+
+  it('the ride resumed is saved on, and a second page ended and opened takes up the later checkpoint', async () => {
+    const store = lastingStore();
+    const page = await startPage(store.door());
+    await page.ride(STRETCH + 1);
+    const first = await openAgain(store.door());
+    const before = first.sim!.state.clock.tick;
+    let last = 0;
+    rideOn(first.sim!, page.keptAt, STRETCH + 1, (report) => {
+      if (report.checkpoints.length > 0) {
+        void first.saves.checkpoint(first.sim!.saved(), report.checkpoints[0]!.why);
+        last = first.sim!.saved().clock.tick;
+      }
+    });
+    expect(last).toBeGreaterThan(before);
+    const second = await openAgain(store.door());
+    expect(second.opened.run.kind).toBe('ready');
+    expect(second.sim!.state.clock.tick).toBe(last);
+    // One ride was begun, not two: taking a ride up counts no ride.
+    expect(second.saves.rides()).toBe(1);
+  }, LONG);
+
+  it('a page ended before any ride was begun offers none, and a first launch is told from a later one', async () => {
+    const store = lastingStore();
+    const first = await openAgain(store.door());
+    expect(first.opened).toEqual({ status: 'saved', local: 'new', run: { kind: 'none' } });
+    await first.saves.setSetting('quick_chests', true);
+    const second = await openAgain(store.door());
+    expect(second.opened).toEqual({ status: 'saved', local: 'loaded', run: { kind: 'none' } });
+    expect(second.saves.setting('quick_chests')).toBe(true);
+  });
+
+  it('a ride settled is never offered again and never paid twice, though its record was still in the store when the page ended', async () => {
+    const store = lastingStore();
+    const page = await startPage(store.door());
+    await page.ride(2);
+    // The page ends between the account's commit and the ride's removal: the store keeps the old ride's record.
+    const rideRecord = [...store.kept.entries()].filter(([key]) => key.startsWith('run'));
+    const paid = await page.saves.settle(settlement(5));
+    expect(paid).toMatchObject({ saved: true, paid: true, receipt: { run_id: runIdOf(0, SEED), gold: 5, mount_used_id: firstMount, mount_awarded_id: '' } });
+    for (const [key, text] of rideRecord) store.kept.set(key, text);
+
+    const again = await openAgain(store.door());
+    expect(again.opened.run).toEqual({ kind: 'none' });
+    expect(again.saves.account().gold).toBe(5);
+    expect(Object.keys(again.saves.account().receipts)).toEqual([runIdOf(0, SEED)]);
+    expect([...store.kept.keys()].some((key) => key.startsWith('run'))).toBe(false);
+    // The same end told twice in one page pays once.
+    const twice = await page.saves.settle(settlement(5));
+    expect(twice.paid).toBe(false);
+    expect(page.saves.account().gold).toBe(5);
+  });
+
+  it('a page ended after the last checkpoint and before the settlement settles once from the ride taken up (H5)', async () => {
+    const store = lastingStore();
+    const page = await startPage(store.door());
+    await page.ride(2);
+    const again = await openAgain(store.door());
+    expect(again.opened.run.kind).toBe('ready');
+    const paid = await again.saves.settle(settlement(7, (draft) => { draft.clears[levels[0]!.code!] = [levels[0]!.levels[0]!.level]; }));
+    expect(paid.paid).toBe(true);
+    const third = await openAgain(store.door());
+    expect(third.saves.account()).toMatchObject({ gold: 7, clears: { [levels[0]!.code!]: [levels[0]!.levels[0]!.level] }, rides: 1 });
+    expect(third.opened.run).toEqual({ kind: 'none' });
+  });
+
+  it('the wallet stops at its bound: gold banked past it is not added, and the receipt says what was (H10)', async () => {
+    const saves = createSaves({ door: memoryDoor(), rules });
+    await saves.open();
+    await saves.changeAccount((draft) => { draft.gold = rules.walletMax - 1; });
+    await saves.beginRun(newRide().saved());
+    const paid = await saves.settle(settlement(5));
+    expect(paid.receipt.gold).toBe(1);
+    expect(saves.account().gold).toBe(rules.walletMax);
+    await saves.changeAccount((draft) => { draft.gold += 1; });
+    expect(saves.account().gold).toBe(rules.walletMax);
+  });
+
+  it('the next ride of a profile has another id and another count, across pages', async () => {
+    const store = lastingStore();
+    const page = await startPage(store.door());
+    await page.saves.settle(settlement(0));
+    const next = await startPage(store.door());
+    expect(next.saves.rides()).toBe(2);
+    expect(next.sim.state.meta.seed).toBe(SEED + 1);
+    await next.ride(1);
+    const again = await openAgain(store.door());
+    expect(again.opened.run).toMatchObject({ kind: 'ready', runId: runIdOf(1, SEED + 1) });
+  });
+});
+
+describe('the one doorway waits for an answer (game-plan/STORES.md section 4; exact-rules H1)', () => {
+  it('a slow fake store behind the doorway: the game still saves and loads', async () => {
+    const store = lastingStore();
+    const log: string[] = [];
+    const page = await startPage(slowDoor(store.door(), log));
+    await page.ride(STRETCH + 2);
+    expect(log.some((line) => line.startsWith('write run'))).toBe(true);
+    const keptHash = hashState(page.sim.saved());
+    const again = await openAgain(slowDoor(store.door(), log));
+    expect(again.opened).toMatchObject({ status: 'saved', local: 'loaded', run: { kind: 'ready' } });
+    expect(again.sim!.hash()).toBe(keptHash);
+    rideOn(again.sim!, page.keptAt, STRETCH);
+    const never = newRide(SEED);
+    rideOn(never, 0, page.keptAt + STRETCH);
+    expect(again.sim!.hash()).toBe(never.hash());
+  }, LONG);
+
+  it('a slow store keeps the order of the game: of several changes not waited for, the last stands', async () => {
+    const store = lastingStore();
+    const saves = createSaves({ door: slowDoor(store.door()), rules });
+    await saves.open();
+    const waits = [1, 2, 3].map((n) => saves.changeAccount((draft) => { draft.gold += n; }));
+    // Memory has every change at once; the store has them when it answers.
+    expect(saves.account().gold).toBe(6);
+    expect((await Promise.all(waits)).every((w) => w.saved)).toBe(true);
+    const again = await openAgain(store.door());
+    expect(again.saves.account().gold).toBe(6);
+  });
+
+  it('the browser\'s storage behind the doorway keeps a save begun in a task before that task ends', async () => {
+    const kept = new Map<string, string>();
+    const web: WebStore = { getItem: (k) => kept.get(k) ?? null, setItem: (k, t) => { kept.set(k, t); }, removeItem: (k) => { kept.delete(k); } };
+    const saves = createSaves({ door: webDoor(web, 'test.'), rules });
+    await saves.open();
+    await saves.beginRun(newRide().saved());
+    const sim = newRide();
+    rideOn(sim, 0, 2);
+    let nextTask = false;
+    setTimeout(() => { nextTask = true; }, 0);
+    await saves.checkpoint(sim.state, 'background');
+    // The answer came, and the store held the ride, before the machine's next task began.
+    expect(nextTask).toBe(false);
+    const again = createSaves({ door: webDoor(web, 'test.'), rules });
+    expect((await again.open()).run).toMatchObject({ kind: 'ready', why: 'background' });
+    expect([...kept.keys()].every((key) => key.startsWith('test.'))).toBe(true);
+  });
+
+  it('the save\'s own settings are read by name, and the reader throws when a name is missing', () => {
+    const source = planSource();
+    expect(readSaveRules(source)).toMatchObject({ accountVersion: rules.accountVersion, runVersion: rules.runVersion, walletMax: rules.walletMax });
+    for (const name of ['account_schema_version', 'run_schema_version', 'export_code_format', 'wallet_gold_max']) {
+      const without = { ...source, [name]: undefined };
+      expect(() => readSaveRules(without), name).toThrow(name);
+    }
+  });
+});
+
+describe('a store that fails (exact-rules H2 and H7)', () => {
+  it('a write cut short keeps the last whole save: the account and the ride of before stand', async () => {
+    const store = lastingStore();
+    const door = faultyDoor(store.door());
+    const page = await startPage(door);
+    await page.saves.changeAccount((draft) => { draft.gold = 3; });
+    await page.ride(2);
+    const keptHash = hashState(page.sim.saved());
+    door.cutWrites = true;
+    const lost = await page.saves.changeAccount((draft) => { draft.gold = 4; });
+    expect(lost.saved).toBe(false);
+    expect(page.saves.status()).toBe('cannotSave');
+    const state = page.sim.saved();
+    rideOn(page.sim, 2, 2);
+    expect((await page.saves.checkpoint(page.sim.state, 'pause')).saved).toBe(false);
+    // The game plays on in memory.
+    expect(page.saves.account().gold).toBe(4);
+
+    const again = await openAgain(store.door());
+    expect(again.opened).toMatchObject({ local: 'loaded', run: { kind: 'ready' } });
+    expect(again.saves.account().gold).toBe(3);
+    expect(again.sim!.hash()).toBe(keptHash);
+    expect(hashState(state)).toBe(keptHash);
+  });
+
+  it('Retry save commits everything of memory once the store answers, and the banner\'s state goes', async () => {
+    const store = lastingStore();
+    const door = faultyDoor(store.door());
+    const page = await startPage(door);
+    door.failWrites = true;
+    await page.saves.changeAccount((draft) => { draft.gold = 9; });
+    rideOn(page.sim, 0, 3);
+    await page.saves.checkpoint(page.sim.state, 'pause');
+    const wanted = page.sim.hash();
+    expect(page.saves.status()).toBe('cannotSave');
+    expect((await page.saves.retry()).saved).toBe(false);
+    door.failWrites = false;
+    expect((await page.saves.retry()).saved).toBe(true);
+    expect(page.saves.status()).toBe('saved');
+    const again = await openAgain(store.door());
+    expect(again.saves.account().gold).toBe(9);
+    expect(again.sim!.hash()).toBe(wanted);
+  });
+
+  it('a store that cannot be written at launch: the game opens, plays in memory and says it cannot save', async () => {
+    const door = faultyDoor(memoryDoor());
+    door.failWrites = true;
+    const saves = createSaves({ door, rules });
+    expect(await saves.open()).toEqual({ status: 'cannotSave', local: 'new', run: { kind: 'none' } });
+    const begun = await saves.beginRun(newRide().saved());
+    expect(begun.saved).toBe(false);
+    expect((await saves.settle(settlement(2))).paid).toBe(true);
+    expect((await saves.settle(settlement(2))).paid).toBe(false);
+    expect(saves.account().gold).toBe(2);
+    // The account in memory can still go out as a code (H7).
+    expect(saves.exportCode()).toBe(exportCode(saves.account() as Account, rules));
+  });
+
+  it('a store that cannot be read at launch is not overwritten by the ride in memory', async () => {
+    const store = lastingStore();
+    const first = createSaves({ door: store.door(), rules });
+    await first.open();
+    await first.changeAccount((draft) => { draft.gold = 11; });
+    const door = faultyDoor(store.door());
+    door.failReads = true;
+    const saves = createSaves({ door, rules });
+    expect(await saves.open()).toMatchObject({ status: 'cannotSave', local: 'unreachable' });
+    await saves.changeAccount((draft) => { draft.gold = 1; });
+    door.failReads = false;
+    expect((await saves.retry()).saved).toBe(false);
+    expect((await openAgain(store.door())).saves.account().gold).toBe(11);
+  });
+
+  it('a profile another page wrote since is not overwritten: this page writes nothing more', async () => {
+    const store = lastingStore();
+    const one = createSaves({ door: store.door(), rules });
+    await one.open();
+    await one.changeAccount((draft) => { draft.gold = 1; });
+    const two = createSaves({ door: store.door(), rules });
+    await two.open();
+    await two.changeAccount((draft) => { draft.gold = 20; });
+    expect((await one.changeAccount((draft) => { draft.gold = 2; })).saved).toBe(false);
+    expect(one.status()).toBe('elsewhere');
+    expect((await one.retry()).saved).toBe(false);
+    expect((await openAgain(store.door())).saves.account().gold).toBe(20);
+  });
+});
+
+describe('M11: an older or newer version marker is handled as the plan says (exact-rules H9; GAME-PLAN-settings.md l.338, l.339)', () => {
+  const v = planVectors();
+  /** A later build: both versions one higher, with the migrators from this build's. */
+  const laterRules = (): SaveRules => ({
+    ...rules,
+    accountVersion: rules.accountVersion + 1,
+    runVersion: rules.runVersion + 1,
+    accountMigrators: { [rules.accountVersion]: (old) => ({ ...old, account_schema_version: rules.accountVersion + 1 }) },
+    runMigrators: { [rules.runVersion]: (old) => ({ ...old, run_schema_version: rules.runVersion + 1 }) },
+  });
+
+  async function profile(store: ReturnType<typeof lastingStore>, withRules: SaveRules = rules): Promise<Page> {
+    const page = await startPage(store.door(), withRules);
+    await page.saves.changeAccount((draft) => { draft.gold = 42; });
+    await page.ride(2);
+    return page;
+  }
+
+  it('the plan\'s refused versions are below and above this build\'s', () => {
+    expect(v.accountVersions.lower).toBeLessThan(rules.accountVersion);
+    expect(v.accountVersions.higher).toBeGreaterThan(rules.accountVersion);
+    expect(v.runVersions.lower).toBeLessThan(rules.runVersion);
+    expect(v.runVersions.higher).toBeGreaterThan(rules.runVersion);
+  });
+
+  it('a newer account in the store is not replaced: the game plays in memory, offers what can be read as a code, and writes nothing until an explicit reset', async () => {
+    const store = lastingStore();
+    await profile(store, laterRules());
+    const before = new Map(store.kept);
+    const again = await openAgain(store.door());
+    expect(again.opened).toEqual({ status: 'saved', local: 'newer', run: { kind: 'none' } });
+    expect(again.saves.account().gold).toBe(0);
+    expect((await again.saves.changeAccount((draft) => { draft.gold = 1; })).saved).toBe(false);
+    expect((await again.saves.beginRun(newRide().saved())).saved).toBe(false);
+    expect(store.kept).toEqual(before);
+    // The export of what can be read is the newer account itself, which the newer build takes back.
+    const code = again.saves.readableExport()!;
+    expect(again.saves.previewCode(code)).toMatchObject({ ok: false, reason: 'newer' });
+    const later = createSaves({ door: memoryDoor(), rules: laterRules() });
+    expect(later.previewCode(code)).toMatchObject({ ok: true, preview: { gold: 42 } });
+    // The explicit reset replaces it, and does not wait for an export.
+    expect((await again.saves.reset()).saved).toBe(true);
+    expect((await openAgain(store.door())).opened).toEqual({ status: 'saved', local: 'loaded', run: { kind: 'none' } });
+  });
+
+  it('an older account is migrated in order into a checked copy, its gold, progress and receipts kept, and a new setting takes its default', async () => {
+    const store = lastingStore();
+    const page = await profile(store);
+    await page.saves.settle(settlement(8));
+    // The later build also knows a setting the older account never held: here, one of today's left out of the old save.
+    const later = laterRules();
+    later.accountMigrators[rules.accountVersion] = (old) => {
+      const { quick_chests: _gone, ...settings } = old['settings'] as { [key: string]: Json };
+      return { ...old, account_schema_version: rules.accountVersion + 1, settings };
+    };
+    const again = await openAgain(store.door(), later);
+    expect(again.opened.local).toBe('migrated');
+    expect(again.saves.account()).toMatchObject({ account_schema_version: rules.accountVersion + 1, gold: 50, rides: 1 });
+    expect(Object.keys(again.saves.account().receipts)).toHaveLength(1);
+    expect(again.saves.account().settings['quick_chests']).toBe(newAccount(rules).settings['quick_chests']);
+    // The migrated copy was committed: the next launch reads it as its own.
+    expect((await openAgain(store.door(), later)).opened.local).toBe('loaded');
+    // And the older build, shown that store, refuses it as newer and leaves it alone.
+    expect((await openAgain(store.door())).opened.local).toBe('newer');
+  });
+
+  it('an older account with no migrator to this build is invalid, is kept, and is not replaced', async () => {
+    const store = lastingStore();
+    await profile(store);
+    const before = new Map(store.kept);
+    const later = { ...laterRules(), accountMigrators: {} };
+    const again = await openAgain(store.door(), later);
+    expect(again.opened).toMatchObject({ local: 'invalid', run: { kind: 'none' } });
+    expect(store.kept).toEqual(before);
+  });
+
+  it('a newer ride is refused, kept, and the account is untouched; Resume is off until the player discards it', async () => {
+    const store = lastingStore();
+    await profile(store, { ...laterRules(), accountVersion: rules.accountVersion, accountMigrators: {} });
+    const rideBefore = [...store.kept.entries()].filter(([key]) => key.startsWith('run'));
+    const again = await openAgain(store.door());
+    expect(again.opened).toMatchObject({ status: 'saved', local: 'loaded', run: { kind: 'newer' } });
+    expect(again.sim).toBeNull();
+    expect(again.saves.account().gold).toBe(42);
+    expect([...store.kept.entries()].filter(([key]) => key.startsWith('run'))).toEqual(rideBefore);
+    // Opened a second time, it is still there and still refused: nothing was cleared behind the player's back.
+    expect((await openAgain(store.door())).opened.run.kind).toBe('newer');
+    expect((await again.saves.discardRun()).saved).toBe(true);
+    const after = await openAgain(store.door());
+    expect(after.opened.run).toEqual({ kind: 'none' });
+    expect(after.saves.account().gold).toBe(42);
+    expect([...store.kept.keys()].some((key) => key.startsWith('run'))).toBe(false);
+  });
+
+  it('an older ride with no migrator is refused as corrupt, kept, and discarded only on purpose', async () => {
+    const store = lastingStore();
+    await profile(store);
+    const later = { ...laterRules(), accountVersion: rules.accountVersion, accountMigrators: {}, runMigrators: {} };
+    const again = await openAgain(store.door(), later);
+    expect(again.opened).toMatchObject({ local: 'loaded', run: { kind: 'corrupt' } });
+    expect(again.saves.account().gold).toBe(42);
+    expect((await openAgain(store.door(), later)).opened.run.kind).toBe('corrupt');
+  });
+
+  it('an older ride with a migrator is taken up', async () => {
+    const store = lastingStore();
+    const page = await profile(store);
+    const again = await openAgain(store.door(), { ...laterRules(), accountVersion: rules.accountVersion, accountMigrators: {} });
+    expect(again.opened.run.kind).toBe('ready');
+    expect(again.sim!.hash()).toBe(hashState(page.sim.saved()));
+  });
+
+  it('a ride made on another data set is kept and not taken up', async () => {
+    const store = lastingStore();
+    const saves = createSaves({ door: store.door(), rules });
+    await saves.open();
+    const state = JSON.parse(JSON.stringify(newRide().saved())) as State;
+    state.meta.dataHash = 'another data set';
+    await saves.beginRun(state);
+    const again = await openAgain(store.door());
+    expect(again.opened.run.kind).toBe('otherData');
+    expect(again.sim).toBeNull();
+  });
+
+  it('a ride\'s record that does not read whole is corrupt, and the account stands', async () => {
+    const store = lastingStore();
+    await profile(store);
+    for (const key of [...store.kept.keys()].filter((k) => k.startsWith('run'))) store.kept.set(key, store.kept.get(key)!.slice(0, -2));
+    const again = await openAgain(store.door());
+    expect(again.opened).toMatchObject({ local: 'loaded', run: { kind: 'corrupt' } });
+    expect(again.saves.account().gold).toBe(42);
+  });
+
+  it('an account\'s record that does not read whole is invalid and is not replaced', async () => {
+    const store = lastingStore();
+    await profile(store);
+    for (const key of [...store.kept.keys()].filter((k) => k.startsWith('account'))) store.kept.set(key, store.kept.get(key)!.slice(0, -2));
+    const before = new Map(store.kept);
+    const again = await openAgain(store.door());
+    expect(again.opened).toMatchObject({ local: 'invalid', run: { kind: 'none' } });
+    expect(again.saves.readableExport()).toBeNull();
+    await again.saves.changeAccount((draft) => { draft.gold = 1; });
+    expect(store.kept).toEqual(before);
+  });
+});
+
+describe('import, export from a page, and Delete save (exact-rules H8)', () => {
+  it('the preview shows what the code holds and changes nothing; Confirm replaces the profile and keeps no unfinished ride', async () => {
+    const store = lastingStore();
+    const page = await startPage(store.door());
+    await page.ride(1);
+    await page.saves.setSetting('reduce_motion', 'on');
+    const other = createSaves({ door: memoryDoor(), rules });
+    await other.open();
+    await other.beginRun(newRide().saved());
+    await other.settle(settlement(30, (draft) => {
+      draft.clears[levels[0]!.code!] = [levels[0]!.levels[0]!.level];
+      draft.unlocks.mounts = [firstMount];
+    }));
+    const code = other.exportCode();
+
+    const before = new Map(store.kept);
+    expect(page.saves.previewCode(code)).toEqual({ ok: true, migratedFrom: null, preview: { version: rules.accountVersion, lands: 1, clears: 1, gold: 30, mounts: [firstMount], weapons: [] } });
+    expect(store.kept).toEqual(before);
+    expect(await page.saves.confirmImport(code.slice(0, -1))).toEqual({ saved: false, ok: false });
+    expect(store.kept).toEqual(before);
+
+    expect(await page.saves.confirmImport(code)).toEqual({ saved: true, ok: true });
+    const again = await openAgain(store.door());
+    expect(again.opened).toEqual({ status: 'saved', local: 'loaded', run: { kind: 'none' } });
+    expect(again.saves.account()).toEqual(other.account());
+    // The receipt came with the account and is not paid again; the device's own setting was not touched.
+    expect(again.saves.account().gold).toBe(30);
+    expect(again.saves.setting('reduce_motion')).toBe('on');
+  });
+
+  it('Delete save clears the profile, the ride and the receipts; the next launch is a first launch', async () => {
+    const store = lastingStore();
+    const page = await startPage(store.door());
+    await page.saves.settle(settlement(3));
+    const next = await startPage(store.door());
+    await next.ride(1);
+    await next.saves.setSetting('reduce_motion', 'on');
+    expect((await next.saves.deleteAll()).saved).toBe(true);
+    expect(next.saves.account()).toEqual(newAccount(rules));
+    const again = await openAgain(store.door());
+    expect(again.opened).toEqual({ status: 'saved', local: 'new', run: { kind: 'none' } });
+    expect(again.saves.account()).toEqual(newAccount(rules));
+    expect([...store.kept.keys()]).toEqual(['device']);
+  });
+
+  it('a setting is kept where the plan\'s table places it, and only a value the table allows', async () => {
+    const store = lastingStore();
+    const saves = createSaves({ door: store.door(), rules });
+    await saves.open();
+    await saves.setSetting('show_mount_health_bar', false);
+    await saves.setSetting('graphics_quality', 'low');
+    expect(() => saves.setSetting('graphics_quality', 'ultra')).toThrow();
+    expect(() => saves.setSetting('no_such_setting', 1)).toThrow();
+    expect(saves.account().settings['show_mount_health_bar']).toBe(false);
+    expect('graphics_quality' in saves.account().settings).toBe(false);
+    const again = await openAgain(store.door());
+    expect(again.saves.setting('show_mount_health_bar')).toBe(false);
+    expect(again.saves.setting('graphics_quality')).toBe('low');
+  });
+});
+
+describe('the page hidden pauses and saves (game-plan/STORES.md section 4)', () => {
+  /** A document of the test: it can be hidden, and tells its listeners. */
+  function fakePage(): PageLike & { hide(): void; tell(type: string): void; hidden: boolean; listeners: Map<string, Set<() => void>> } {
+    const listeners = new Map<string, Set<() => void>>();
+    const page = {
+      hidden: false,
+      listeners,
+      addEventListener(type: string, listener: () => void) { (listeners.get(type) ?? listeners.set(type, new Set()).get(type)!).add(listener); },
+      removeEventListener(type: string, listener: () => void) { listeners.get(type)?.delete(listener); },
+      tell(type: string) { for (const l of listeners.get(type) ?? []) l(); },
+      hide() { page.hidden = true; page.tell('visibilitychange'); },
+    };
+    return page;
+  }
+
+  it('a page hidden in a run is paused and saved; ended and opened again, the ride is taken up paused where it was hidden', async () => {
+    const store = lastingStore();
+    const page = await startPage(store.door());
+    await page.ride(Math.floor(STRETCH / 2));
+    const document = fakePage();
+    const saving: Promise<unknown>[] = [];
+    const stop = watchPageHidden({
+      hidden: () => document.hidden,
+      document,
+      // The app's part: press the rules' `background`, step once, give the rules' saved state.
+      pause() {
+        const report = page.sim.step([{ type: 'background' }]);
+        page.steps += 1;
+        const made = report.checkpoints[report.checkpoints.length - 1];
+        return { state: page.sim.saved(), why: made === undefined ? 'background' : made.why };
+      },
+      save(state, why) {
+        const answer = page.saves.checkpoint(state, why);
+        saving.push(answer);
+        return answer;
+      },
+    });
+    // Shown again, nothing is saved; hidden, the ride is paused and its state handed through the doorway.
+    document.tell('visibilitychange');
+    expect(saving).toHaveLength(0);
+    const tickBefore = page.sim.state.clock.tick;
+    document.hide();
+    expect(saving).toHaveLength(1);
+    expect(page.sim.state.run.pause).not.toBeNull();
+    await Promise.all(saving);
+    const hiddenHash = page.sim.hash();
+    // The page ends while hidden: no call at its end is needed, the save is already in the store.
+    stop();
+    expect([...document.listeners.values()].every((set) => set.size === 0)).toBe(true);
+
+    const again = await openAgain(store.door());
+    expect(again.opened.run).toMatchObject({ kind: 'ready', why: 'background' });
+    expect(again.sim!.hash()).toBe(hiddenHash);
+    expect(again.sim!.state.run.pause).not.toBeNull();
+    expect(again.sim!.state.clock.tick).toBeGreaterThanOrEqual(tickBefore);
+    // It waits under Pause: steps without an input move no world tick. Resumed, it rides on.
+    const held = again.sim!.state.clock.tick;
+    again.sim!.step([]);
+    expect(again.sim!.state.clock.tick).toBe(held);
+    again.sim!.step([{ type: 'resume' }]);
+    rideOn(again.sim!, page.steps, STRETCH);
+    expect(again.sim!.state.clock.tick).toBeGreaterThan(held);
+  }, LONG);
+
+  it('a page put away whole (the window\'s own event) is paused and saved as well, and with no ride nothing is saved', async () => {
+    const saves = createSaves({ door: memoryDoor(), rules });
+    await saves.open();
+    const document = fakePage();
+    const window = fakePage();
+    let ride: Sim | null = null;
+    const saved: string[] = [];
+    watchPageHidden({
+      hidden: () => document.hidden,
+      document,
+      window,
+      pause: () => (ride === null ? null : (ride.step([{ type: 'background' }]), { state: ride.saved(), why: 'background' })),
+      save: (state, why) => { saved.push(why); return saves.checkpoint(state, why); },
+    });
+    window.tell('pagehide');
+    expect(saved).toEqual([]);
+    ride = newRide();
+    await saves.beginRun(ride.saved());
+    window.tell('pagehide');
+    expect(saved).toEqual(['background']);
+  });
+});
