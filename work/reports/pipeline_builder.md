@@ -2,6 +2,48 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## DV22 (addendum 012's settings), written Dec 3, 2026, 9:41 AM MT
+
+The lead's order of 9:30 AM MT: the nine settings of kit/addenda/012-sizes-and-lengths.md in the data, first and as a small rev of their own. Branch agent/data-views: DV21 abb56015, a merge of origin/main f9595466 (T30's main d2f4fe5b and the commits after it, addendum 012 among them; merged, never rebased) and one commit. src/data/MANIFEST.json MOVES: data set sha256 18904aaa3242a4005e9ad5336a0cd57c6732758f9761c00cf487bdb0e44a7953 (DV21: 9572e632).
+
+### What it holds
+
+- pipeline/lib/addenda.mjs, the one place for every addendum's settings, and pipeline/addenda.where.tsv, one row an addendum (its file, the heading its settings stand under, why). Under that heading every line of a list that opens with a code mark is one setting, in the form the addendum itself names ("written in the form of the plan's own cards"): - `name` = value. The name is the addendum's own; the value is read from the line, never typed.
+- The nine go into src/data/settings.json beside the plan's, in the shape the plan's have (kind number, raw, value, unitInValue where the line gives a unit), and are read as the plan's are: settingNumber(name), ctx.data.number(name); SettingName holds the nine names. provenance/settings.json: the addendum's file and line, source 'addendum', the heading, the row of the where file. MANIFEST.json: the addendum is a source with its hash (so a mend of the addendum fails data:check until the data is made again), counts.settingsFromAddenda 9, counts.addendaRead.
+- The values, each MEASURED against its line of the addendum (l.11 to l.19): warchief.standard_radius_L 0.5, warchief.standard_radius_strong_L 0.6, bellcaptain.clapper.radius_L 0.5, death_moment_s 1.8, take_over_reply_s 2, transformation.moment_1_s 1.2, transformation.moment_2_s 1.2, transformation.moment_3_s 1, runner.escape_gem_count 24.
+- Stops, each by name: the addendum of a row is not in the clone; the heading does not stand once; a line of the list does not read as `name` = value; the value does not read; the list lays no setting; the name is a setting of the plan already (the addendum: "No value of the plan changes"; a change of a plan's value stays with pipeline/OVERRIDES.tsv) or stands twice.
+- The data's own check (pipeline/lib/verify.mjs, which uses none of the readers) holds each of the nine against its line as it holds the plan's: the line must hold the name in code marks and the value's own text.
+- Tests: pipeline/tests/addenda.test.mjs (3: every line against the file read again; the reader makes the same nine and takes no name of the plan; ten stops) and tests/data/addenda-settings.test.ts (2: each name of the addendum's list holds the number of its line, read from the addendum's own file; the addendum is a source). No name and no number is typed in either. pipeline/README.md: one section.
+
+### Decisions (the kit leaves it open: "How the data takes a setting of an addendum is the Builder's to lay")
+
+- In settings.json, not a view: the lead's order has them read by ctx.data.number(name), which reads settings.json. The lead's ruling "a word no line of the plan gives stays out of settings.json" stands: the addendum is that line (its own words), and each setting names it.
+- Only an addendum with a row is read. Scanning every addendum would make every new addendum on main a source of the manifest and fail data:check on main until the data moved; with a row, an addendum that lays no setting never touches the data.
+- An addendum cannot change a value of the plan here: that is a named stop. File pipeline/lib/addenda.mjs.
+- tools/plan-values.mjs is not mine and is not changed. It holds its own 12 named settings against settings.json and the plan commit against the manifest; MEASURED: `node tools/plan-values.mjs --check` passes on this rev. If "knows the new source" asks more of that tool, it is its owner's.
+
+### Additive
+
+MEASURED: settings.json and provenance/settings.json gain nine keys and change no other (diff: lines added only); settings.ts gains nine names of SettingName; MANIFEST.json: hashes, sources (one more), counts (settings 1,230 to 1,239, two new counts). index.ts and every other made file equal DV21. No export renamed.
+
+### MEASURED on this rev (the tree holds origin/main f9595466)
+
+- npm run data: exit 0; 1,239 settings read (765 tables, 349 sentences, 116 the plan's words, 9 the addenda), 0 differ; OVERRIDES rows 4; pipeline tests 144 pass, 0 fail.
+- npm run data:check: equals a fresh build, 99 files. plan-values --check: passes. tsc: 0.
+- npx vitest run tests/data tests/sound tests/sim/boss tests/sim/enemies tests/tools tests/engine-math.test.ts tests/no-clock.test.ts: 232 files, 232 passed; 3,373 tests passed, 11 skipped, 11 todo, 0 failed.
+- npm run build: dist/ 2,708 files; npm run hostcheck: PASS.
+- A whole npm test: NOT run on this rev (UNKNOWN; the trial is the judge).
+
+### PICKS
+
+None new (no comment opens with the word).
+
+### NOT DONE
+
+- The rest of the one move (the elites' three sound keys, the cards' own names, the Briar Snags' measures on their own card): built and measured on a local branch, pushed next on top of this rev. One elites' test goes red on it by its own word (tests/sim/enemies/elites/bed.ts l.322 OWED_CUES); told the elites' builder 9:23 AM MT.
+- The forms table (the lead's order of 9:22 AM MT): the plan names no forms per body; the nearest lines are in the next block's report.
+- Addendum 012 rule 8 (the rear hoof): the addendum makes no number, so the data holds none.
+
 ## DV21, written Dec 3, 2026, 8:18 AM MT
 
 Branch agent/data-views, a fast-forward of DV20 08bb3421 plus two commits and two merges of main: 6774b150 (addendum 010 and progress update 17) and b370ceda (addendum 011), both kit/ only; merged, never rebased. src/data/MANIFEST.json MOVED: data set sha256 `9572e63225dce7b13f6eb1f8c0e15bb1bd8cdd0b67a644f4f0c6162df457d13d` (DV20: `d48a39fe...`). The push time and the head are in the mail to the lead (one move of the data set an hour: no push before 8:33:34 AM MT, DV20's push being 7:33:34).

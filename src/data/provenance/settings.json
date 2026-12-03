@@ -664,6 +664,17 @@
     "ownerBy": "sentences that agree",
     "source": "sentence"
   },
+  "bellcaptain.clapper.radius_L": {
+    "file": "kit/addenda/012-sizes-and-lengths.md",
+    "heading": "## The settings",
+    "line": 13,
+    "ownerBy": "an addendum of the kit; the plan asks for it and gives no value",
+    "source": "addendum",
+    "where": {
+      "file": "pipeline/addenda.where.tsv",
+      "line": 2
+    }
+  },
   "bellcaptain.clapper.range_L": {
     "file": "game-plan/boss-cards/LA3-blighted-mire.md",
     "line": 141,
@@ -2814,6 +2825,17 @@
     ],
     "source": "table",
     "tableLine": 26
+  },
+  "death_moment_s": {
+    "file": "kit/addenda/012-sizes-and-lengths.md",
+    "heading": "## The settings",
+    "line": 14,
+    "ownerBy": "an addendum of the kit; the plan asks for it and gives no value",
+    "source": "addendum",
+    "where": {
+      "file": "pipeline/addenda.where.tsv",
+      "line": 2
+    }
   },
   "deathshead.cloud_life_s": {
     "also": [
@@ -10725,6 +10747,17 @@
     "ownerBy": "sentences that agree",
     "source": "sentence"
   },
+  "runner.escape_gem_count": {
+    "file": "kit/addenda/012-sizes-and-lengths.md",
+    "heading": "## The settings",
+    "line": 19,
+    "ownerBy": "an addendum of the kit; the plan asks for it and gives no value",
+    "source": "addendum",
+    "where": {
+      "file": "pipeline/addenda.where.tsv",
+      "line": 2
+    }
+  },
   "runner.escape_payout_levels": {
     "columns": {
       "What it changes": "Gems when a Runner escapes, in level-ups: half a middle boss's 1.5 (LR32)."
@@ -12317,6 +12350,17 @@
     "ownerBy": "sentences that agree",
     "source": "sentence"
   },
+  "take_over_reply_s": {
+    "file": "kit/addenda/012-sizes-and-lengths.md",
+    "heading": "## The settings",
+    "line": 15,
+    "ownerBy": "an addendum of the kit; the plan asks for it and gives no value",
+    "source": "addendum",
+    "where": {
+      "file": "pipeline/addenda.where.tsv",
+      "line": 2
+    }
+  },
   "teach_ride_caption_s": {
     "also": [
       {
@@ -12795,6 +12839,39 @@
     ],
     "source": "table",
     "tableLine": 441
+  },
+  "transformation.moment_1_s": {
+    "file": "kit/addenda/012-sizes-and-lengths.md",
+    "heading": "## The settings",
+    "line": 16,
+    "ownerBy": "an addendum of the kit; the plan asks for it and gives no value",
+    "source": "addendum",
+    "where": {
+      "file": "pipeline/addenda.where.tsv",
+      "line": 2
+    }
+  },
+  "transformation.moment_2_s": {
+    "file": "kit/addenda/012-sizes-and-lengths.md",
+    "heading": "## The settings",
+    "line": 17,
+    "ownerBy": "an addendum of the kit; the plan asks for it and gives no value",
+    "source": "addendum",
+    "where": {
+      "file": "pipeline/addenda.where.tsv",
+      "line": 2
+    }
+  },
+  "transformation.moment_3_s": {
+    "file": "kit/addenda/012-sizes-and-lengths.md",
+    "heading": "## The settings",
+    "line": 18,
+    "ownerBy": "an addendum of the kit; the plan asks for it and gives no value",
+    "source": "addendum",
+    "where": {
+      "file": "pipeline/addenda.where.tsv",
+      "line": 2
+    }
   },
   "up_area": {
     "columns": {
@@ -18227,6 +18304,28 @@
     "line": 149,
     "ownerBy": "sentences that agree",
     "source": "sentence"
+  },
+  "warchief.standard_radius_L": {
+    "file": "kit/addenda/012-sizes-and-lengths.md",
+    "heading": "## The settings",
+    "line": 11,
+    "ownerBy": "an addendum of the kit; the plan asks for it and gives no value",
+    "source": "addendum",
+    "where": {
+      "file": "pipeline/addenda.where.tsv",
+      "line": 2
+    }
+  },
+  "warchief.standard_radius_strong_L": {
+    "file": "kit/addenda/012-sizes-and-lengths.md",
+    "heading": "## The settings",
+    "line": 12,
+    "ownerBy": "an addendum of the kit; the plan asks for it and gives no value",
+    "source": "addendum",
+    "where": {
+      "file": "pipeline/addenda.where.tsv",
+      "line": 2
+    }
   },
   "warchief.standard_topple_share": {
     "columns": {
