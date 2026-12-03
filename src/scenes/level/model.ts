@@ -11,7 +11,7 @@ import { CLOCKWISE, enemyById, leftOf, parseLevelId, stepHz, stepSeconds, ticksO
 import type { AnyShape, BossFight, Enemy, EnemyForm, Hazard, Shape, SimEvent, Solid, State, WeaponShape } from '../../sim/contract/index';
 import {
   ELITE_FORMS, FLAG, FORMS_WITH_HEALTH, MOUNT_HALF_LENGTH_L, SPARK_GUARD, eliteGoing, arenaBandFadesS, arenaWallRisesS, blankItem, bodyLook, coinLook, cutFadeS, damageNumbersWord, gemLook, hazardLook, hitFlashMostPerS, hitFlashS, isBigHit,
-  pickupLook, pickupSize, propLook, riderHitShakeL, riderRadius, shakeNumbers, slamShakeL, veteranFromLevel, warningLook, windShare, LORD_ROLE, MARK_DRAW_ORDER, SHAPE_KEPT_S, ENTRY_MARK_LOOK, WIND_UP_FORMS, RING_GOING,
+  pickupLook, pickupSize, propLook, riderHitShakeL, riderRadius, shakeNumbers, slamShakeL, veteranFromLevel, warningLook, windShare, LORD_ROLE, MARK_DRAW_ORDER, SHAPE_KEPT_S, ENTRY_MARK_LOOK, WIND_UP_FORMS, RING_GOING, isGroundShape,
 } from './kinds';
 import type { DrawItem, ItemKind, RingLook } from './kinds';
 import { BodyMoments, drawnHeightL, facingAtFirst, facingHoldS, paintedHealthBarLift, paintedHealthBarTop } from './bodies';
@@ -928,6 +928,16 @@ export class SceneModel {
     for (const h of marks) this.hazard(h, now, a, false, state.enemies);
     if (fight) this.wallMarks(state, fight, now, a);
 
+    // The knight's weapons' shapes that lie on the ground (kit/REQUESTS.md R60; the lead's ruling of Dec 3,
+    // 2026, 9:02 AM MT: "those two looks before the bodies"; kinds.ts, GROUND_SHAPE_LOOKS): under every body,
+    // so that a body standing on a trail is not tinted by it.
+    // PICK (the ruling says under the bodies and names no place among the ground's own things;
+    // game-plan/BALANCE-weapons.md l.1211: ground effects "never draw above this opacity anywhere, so a
+    // ground danger mark under them reads"): over the danger marks, as that line has them, and under the
+    // gems, the gold, the pickups and the chests, which nothing of the knight's should veil. To undo: move
+    // this one call.
+    this.shapes(state, now, a, rx, ry, true);
+
     for (const g of state.field.gems) {
       if (!seen(g.pos.x, g.pos.y, this.loose)) continue;
       this.item('gem', g.id, g.pos.x, g.pos.y, this.loose).look = gemLook(g.tier);
@@ -1108,45 +1118,12 @@ export class SceneModel {
     for (const h of state.hazards) if (h.phase !== 'spent' && isShot(h)) this.hazard(h, now, a, true, state.enemies);
 
     // The knight's weapons' shapes (R24), over the shots: those of the rules' list in its order (slot order),
-    // then those that left it, kept on for the scene's short time.
+    // then those that left it, kept on for the scene's short time. The shapes that lie on the ground are not
+    // among them: they were laid under the bodies (above; kinds.ts, GROUND_SHAPE_LOOKS).
     // PICK (no line of the plan orders a weapon's shape among the bodies; game-plan/BALANCE-feel.md l.326:
     // a solid never blocks "player weapons"): over the bodies, the knight and the shots, so that none hides
     // where a weapon hits; under the scene's own marks of a hit.
-    for (const sh of state.shapes ?? NO_SHAPES) {
-      const seen = this.shapesSeen.get(sh.id);
-      const kept = seen !== undefined && seen.tick === now;
-      const it = this.item('shape', sh.id, 0, 0, 0);
-      shapeInto(it, sh);
-      if (kept) {
-        // Between two ticks, as the knight it follows is: back by the share of its last move not yet shown.
-        const back = 1 - a;
-        it.x -= seen.dx * back;
-        it.y -= seen.dy * back;
-        it.x2 -= seen.dx * back;
-        it.y2 -= seen.dy * back;
-        it.facing = seen.sense;
-      } else {
-        it.facing = sweepSense(sh, rider.facing);
-      }
-      // A circle's second place is the knight's shown place in this picture (kit/REQUESTS.md R48): the far
-      // end of a ball's chain, the start of a fall from him. A circle has no second place of its own.
-      if (it.shape === 'circle') { it.x2 = rx; it.y2 = ry; }
-      const span = sh.until - sh.from;
-      it.t = span > 0 ? clamp01((now + a - sh.from) / span) : 1;
-    }
-    for (const [id, seen] of this.shapesSeen) {
-      if (seen.tick >= now) continue;
-      const from = seen.item;
-      const it = this.item('shape', id, from.x, from.y, from.size);
-      it.x2 = from.x2; it.y2 = from.y2; it.size2 = from.size2; it.angle = from.angle; it.arc = from.arc;
-      it.look = from.look; it.form = from.form; it.value = from.value; it.shape = from.shape;
-      it.state = from.state; it.stateSince = from.stateSince; it.until = from.until;
-      it.facing = seen.sense;
-      it.t = 1;
-      it.endAt = seen.tick;
-      // A kept circle too (R48): where the knight is shown now, not where he was when it left the list.
-      if (it.shape === 'circle') { it.x2 = rx; it.y2 = ry; }
-    }
+    this.shapes(state, now, a, rx, ry, false);
 
     // The gold cue of each elite going off that this picture shows (kit/REQUESTS.md R36): an item of its own
     // on the kind `ring`, the look `going`, at his shown place, with his way, his radius and his form; `t`
@@ -1170,6 +1147,49 @@ export class SceneModel {
     for (const fx of this.effects) if (fx.kind === 'number') this.effect(fx, now, a, rx, ry);
 
     return this.out;
+  }
+
+  /**
+   * The knight's weapons' shapes of one layer: those that lie on the ground (`ground`), or the others. Those
+   * of the rules' list in its order (slot order), then those that left it, kept on for the scene's short time.
+   */
+  private shapes(state: State, now: number, a: number, rx: number, ry: number, ground: boolean): void {
+    for (const sh of state.shapes ?? NO_SHAPES) {
+      if (isGroundShape(sh.weapon) !== ground) continue;
+      const seen = this.shapesSeen.get(sh.id);
+      const kept = seen !== undefined && seen.tick === now;
+      const it = this.item('shape', sh.id, 0, 0, 0);
+      shapeInto(it, sh);
+      if (kept) {
+        // Between two ticks, as the knight it follows is: back by the share of its last move not yet shown.
+        const back = 1 - a;
+        it.x -= seen.dx * back;
+        it.y -= seen.dy * back;
+        it.x2 -= seen.dx * back;
+        it.y2 -= seen.dy * back;
+        it.facing = seen.sense;
+      } else {
+        it.facing = sweepSense(sh, state.rider.facing);
+      }
+      // A circle's second place is the knight's shown place in this picture (kit/REQUESTS.md R48): the far
+      // end of a ball's chain, the start of a fall from him. A circle has no second place of its own.
+      if (it.shape === 'circle') { it.x2 = rx; it.y2 = ry; }
+      const span = sh.until - sh.from;
+      it.t = span > 0 ? clamp01((now + a - sh.from) / span) : 1;
+    }
+    for (const [id, seen] of this.shapesSeen) {
+      if (seen.tick >= now || isGroundShape(seen.item.look) !== ground) continue;
+      const from = seen.item;
+      const it = this.item('shape', id, from.x, from.y, from.size);
+      it.x2 = from.x2; it.y2 = from.y2; it.size2 = from.size2; it.angle = from.angle; it.arc = from.arc;
+      it.look = from.look; it.form = from.form; it.value = from.value; it.shape = from.shape;
+      it.state = from.state; it.stateSince = from.stateSince; it.until = from.until;
+      it.facing = seen.sense;
+      it.t = 1;
+      it.endAt = seen.tick;
+      // A kept circle too (R48): where the knight is shown now, not where he was when it left the list.
+      if (it.shape === 'circle') { it.x2 = rx; it.y2 = ry; }
+    }
   }
 
   /**

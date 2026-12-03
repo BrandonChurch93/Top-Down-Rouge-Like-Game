@@ -516,6 +516,20 @@ export type RingLook = (typeof RING_LOOKS)[number];
  */
 export const RING_GOING = 'going';
 
+/**
+ * The looks, on the kind `shape`, of the knight's weapons' shapes that lie on the ground: a trail, a smoke.
+ * The model lists them under the bodies; every other shape over them (kit/REQUESTS.md R60; the lead's
+ * ruling of Dec 3, 2026, 9:02 AM MT: "a shape that lies on the ground (looks mutation_fire and censer) is
+ * listed UNDER the bodies"). Each is the id the rules give the shape (WeaponShape.weapon): a weapon's id of
+ * the data, a mutation line's id (tests/scenes/level/weapon-shapes.test.ts holds both to the rules' own).
+ */
+export const GROUND_SHAPE_LOOKS: readonly string[] = ['mutation_fire', 'censer'];
+
+/** True for a weapon's shape that lies on the ground (GROUND_SHAPE_LOOKS). */
+export function isGroundShape(look: string): boolean {
+  return GROUND_SHAPE_LOOKS.includes(look);
+}
+
 // ---------------------------------------------------------------------------------------------------
 // Sizes read from the data
 
