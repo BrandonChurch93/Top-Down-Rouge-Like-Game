@@ -2,6 +2,96 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## ELITES rev 6 (Dec 3, 2026, 3:36 AM MT), branch agent/elites
+
+On top of rev 5 (below). Holds main fa0ae7a1 (T22 LANDED, with addendum 009) and agent/enemies 5e8c2e2. No
+conflict in any of the three merges (enemies 5e8c2e2, main 83c5599, main fa0ae7a1).
+
+### What changed (each with its test)
+
+- THE BANDS, built (rev 5's first NOT DONE). Five elites keep a band between their cards: Houndmaster (l.67),
+  Elder Briar Witch (l.133), Sun-Priestess (l.265), Blizzard Caller (l.331), Armillary Countess (l.465). The
+  enemies' owner ruled at 3:07 AM MT that the hand moves the body ("your pick, your hand"): in `think`, when
+  no card is under way and none began on the tick, `keepBand` (play.ts): beyond the band's far edge it says
+  'free' and the module's pursuit brings the body in; in the band the body stands, faces the rider and the
+  hand says 'busy'; nearer than where he backs off he steps directly away at his own gait by `host.step` at
+  `host.stride`, and the hand says 'busy'. The module's separation and the solids act on the body after.
+- The reads, all by name, none typed: the band is `from_L` and `to_L` of the elite's own section's "Class
+  words" (`enemyCardNumber(section, 'Class words', ...)`; the section is found by the elite's name), the
+  distance the Blizzard Caller backs off at is `inside_L` of the same field ("inside 2.00 L", l.331), and the
+  gait is the roster's word (`rosters[..].bodies[..].fields.Stats.classes.speed.class`: Run for the
+  Houndmaster, Slow for the other four). `eliteBand(name)`, `eliteGait(name)` in reads.ts.
+  STATED by the data agent, 3:28 AM MT: DV16 (d79eb59 on agent/data-views, not on main) names the same five
+  bands in a new view (`views.eliteBodies`, `eliteBodyNumber(elite, 'bandFrom_L' | 'bandTo_L' |
+  'retreatInside_L')`), the twelve box numbers in `views.eliteAttacks`, Sunburst Split-Orb's `strikeClasses`
+  and `tether_L` on Solar Standard. When it is on main: reads.ts asks the view, `NAMED` and the class
+  stand-in come out (both fall away by themselves: the view is asked first), and the tether is built.
+- NEW FILE `tests/sim/enemies/elites/bands.test.ts` (23 tests): the reads; for each of the five in my bed:
+  beyond the band 'free' and no step; in it 'busy', still, facing the rider; nearer, a stride of the roster's
+  gait directly away each tick until he is where he backs off, then he stands; a wall behind him stops the
+  step and a held tick moves nothing; the Blizzard Caller stands between 2.00 L and her band; the
+  Houndmaster's two cases; and each of the five in the REAL module (the enemies' driver), set down at half
+  the distance he backs off at from a rider who stands: a card of his own is laid, and in the second half of
+  the time he is never as near as he was set down.
+- The bed's host answers `stride` (the gait's share of the knight's riding speed, a tick of it, both
+  settings by name) and records the gaits asked and what the hand said on the last tick; `Seen.stood` is
+  where the body stood on the last tick of a card (the Houndmaster's Lash test asked `bed.e.pos`, which the
+  band now moves once the card is over).
+- Drowned Toll's line of what waits no longer names the link (built in rev 4, proved in rev 5).
+
+### PICKS of this rev (2, both at `keepBand` in play.ts; 22 in all: cards.ts 10, play.ts 12)
+
+- l.133, l.265, l.465 "Holds" a band and name no distance he backs off at: the band's near edge, as the
+  Summoner's (ENEMIES-behaviours.md l.362). l.331 names it. To undo: `retreat` of `eliteBand` in reads.ts.
+- l.67 has the Houndmaster keep his band "when both moves are on cooldown" and says nothing of a move that is
+  ready and cannot start (the Lash of a rider nearer than its least range, 1.20 L): nearer than the band he
+  backs off whether a move is ready or not; in the band with a move ready the module's pursuit takes him
+  ('free'), so that he closes to the Lash's range. To undo: the `idle` line of `keepBand`.
+
+### MEASURED
+
+- At ef46f02 (holds main fa0ae7a1 and agent/enemies 5e8c2e2; the bands), in the foreground in this clone,
+  3:22 to 3:29 AM MT: `npm test` exit 0 (plan-values --check, tsc, vitest): 265 files passed, 0 failed, 1
+  skipped; 3408 tests passed, 0 failed, 42 skipped; `npm run build` exit 0, dist 702 files. My folder: 20
+  files, 102 tests (16 elites' files 35, the machine 18, module 22, reads 4, bands 23).
+- A whole `npm test` before the bands, on the merge of main 83c5599 (f84b750), 3:07 to 3:15 AM MT, ended
+  exit 1: 256 of 257 files passed, 3281 tests passed, and one worker was ended by SIGTERM in
+  tests/sim/integration/run-wide.test.ts (not my file; no test failed). That file alone then passed (15
+  passed, 4 skipped, 137 s), and the whole run at ef46f02 passed it. UNKNOWN why the worker was ended.
+- Rules turned off, bands.test.ts run, the file restored: `keepBand` off, 22 of 23 fail; the `idle` line
+  off, 1 fails (the Houndmaster's).
+- By a throwaway test (not kept) in the real module at ef46f02, a rider who stands, 20 s, the elite set down
+  at 1 L and at 2 L: Houndmaster: Kennel Call 6 marks, Chain-Collar Lash 4, ends at 2.60 L. Elder Briar
+  Witch: Briar Ring Call 6, Crossed Hex-Wands 8, ends at 3.01 L. Sun-Priestess: Sunburst Split-Orb 12, ends
+  at 2.83 L. Armillary Countess: Fairy Ring Snare 8, Armillary Ring-Volley 16, ends at 3.22 L. Blizzard
+  Caller: Drift Summon 6 and NO Crystal Hail Fan, ends at 2.02 L (see FOUND). Before the bands each of the
+  five laid none (rev 5).
+- src/data/MANIFEST.json: moved by the merges of main alone; not by me.
+
+### FOUND
+
+- The Blizzard Caller and a rider who stands at 2.00 to 2.20 L: she backs off "inside 2.00 L" (l.331) and
+  stands from there, and her Crystal Hail Fan asks "2.20 to 5.00 L" (l.338), so from 2.00 L she lays the
+  Drift Summon alone. My pick, NOT built in this rev: "inside 2.00 L" is where the retreat begins and the
+  band's near edge, 3.00 L, is where it ends.
+- Nine of the other eleven still lay no card on a rider who stands with the elite set down at 1 L (MEASURED,
+  the same throwaway): Alpha Dire Wolf, Bile-Belly Troll, Coven Mire-Witch, Obsidian Scarab-Guard, Dread
+  Champion, Brimstone Warlock, Huntsman of the Glade, Judicator of the Gate, Chime Caller. The module's
+  pursuit brings the body to 0.00 L of the rider; the first card of each has a least range (`rangeFrom_L`
+  1.00 to 2.20 L) and the plan names no band and no approach distance for them (their "Class words", l.101,
+  l.167, l.199, l.233, l.365, l.397, l.432, l.500, l.533). My pick, NOT built in this rev: the hand backs
+  such a body off to the least range of a card that is ready, at its own gait.
+
+### NOT DONE
+
+- "while staying near her planted standard" (l.265), the 2.50 L tether of l.275 and l.276: the data on main
+  does not name it (DV16 does).
+- The two picks under FOUND.
+- Unchanged from rev 5: the Level 6 trims (not named in the data); children out of a rally, pools, slow
+  patches and the beats `glyph` and `snag`, the `cadence` beat, the Sand Ridge, the Chime-Staff, the Fae
+  Glamour copy, Ashen Finality (CONTRACT 3); a shot clipped at a boundary wall (LR71: the contract holds no
+  boundary wall); EscapeGap (the way out rule, ENEMIES-behaviours.md l.39, is built in no hand).
+
 ## ELITES rev 5 (Dec 3, 2026, 3:06 AM MT), branch agent/elites
 
 On top of rev 4 (below). Holds main d8ad8b5b (BATCH 1 LANDED, with DV15) and agent/enemies 9deb46a (the hands
