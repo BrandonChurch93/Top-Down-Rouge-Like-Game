@@ -35,6 +35,11 @@
 //       of one.
 //       Beside the packs, a picture under public/ outside public/assets/, or under src/, ships too, and no
 //       pack.json traces it: it fails by name.
+//   A typeface (R13 of kit/REQUESTS.md, the lead's mail of Dec 3, 2026, 3:10 AM MT) is no picture and no tool
+//   made it: a file named as one (.ttf, .otf, .woff, .woff2) under assets-src/ whose first bytes are a
+//   typeface's is asked for no block. It is held to the rest: its row in the table Pictures, the sha256 its
+//   pack.json holds, and a line that says why it has no block. A file named as a typeface whose bytes are a
+//   picture's fails by name, so no picture passes under a typeface's name.
 // It never writes a picture: it opens them to read, and writes one record, out/work/marks/marks.json.
 // What it does not check, and says in every line: whether the certificate a block carries leads to a root
 // anybody trusts (no list of roots is held here), and whether it was revoked. A block that passes is whole,
@@ -44,7 +49,7 @@ import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { BLOCK_PLACE, markOf } from './lib/c2pa.mjs';
+import { BLOCK_PLACE, kindOf as kindOfPicture, markOf } from './lib/c2pa.mjs';
 import { proofOf } from './lib/c2pa-proof.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -66,6 +71,11 @@ export const MARKS = {
   madeByCode: 'code',
   sounds: 'Sounds',
   picture: /\.(png|jpe?g|webp)$/i,
+  // A typeface a part keeps: its name, where it lies, and the first four bytes of the kinds of file
+  // (TrueType, OpenType with CFF, Apple's TrueType, a collection, WOFF, WOFF2).
+  typeface: /\.(ttf|otf|woff2?)$/i,
+  typefaceUnder: /^assets-src\/[^/]+\//,
+  typefaceSigns: ['\u0000\u0001\u0000\u0000', 'OTTO', 'true', 'ttcf', 'wOFF', 'wOF2'],
   recipe: 'RECIPE.md',
   // The line of ASSETS.md that names the refused model, and the words that say why a file has no block.
   refusedLine: /no take is made with `([^`]+)`/,
@@ -178,10 +188,14 @@ export function refusedWord(made, refused) {
 }
 
 const inFolders = (path) => MARKS.folders.some((f) => f.test(path)) && MARKS.picture.test(path);
+/** Is this path named as a typeface a part keeps? */
+const namedFace = (path) => MARKS.typefaceUnder.test(path) && MARKS.typeface.test(path);
+/** Are these the bytes of a typeface, by their first four? */
+export const isTypeface = (bytes) => bytes.length >= 4 && MARKS.typefaceSigns.includes(String.fromCharCode(bytes[0], bytes[1], bytes[2], bytes[3]));
 
 /**
- * The rows of the table Pictures: the pictures each names under the kept folders, its model cell and
- * whether it is a row that drops a picture (ASSETS.md, How this file is kept: "one new row says `dropped`").
+ * The rows of the table Pictures: the pictures each names under the kept folders, the typefaces it names
+ * under assets-src/, its model cell and whether it is a row that drops a picture (ASSETS.md, How this file is kept: "one new row says `dropped`").
  * @param {string} text
  */
 export function rowsOf(text) {
@@ -193,15 +207,17 @@ export function rowsOf(text) {
   return t.rows.map((r) => ({
     line: r.line,
     files: coded(r.cells[f] ?? '').filter(inFolders),
+    // The typefaces the row names: no pictures, so they are not among `files`.
+    faces: coded(r.cells[f] ?? '').filter(namedFace),
     model: r.cells[m] ?? '',
     // A row drops its pictures by the word `dropped` in code marks, or by beginning its first cell with that word.
     dropped: r.cells.some((c) => coded(c).includes('dropped')) || /^dropped\b/i.test(r.cells[f] ?? ''),
   }));
 }
 
-/** The recipe of a picture among these paths: the part's for an original, the one whose name begins the picture's for a reference. */
+/** The recipe of a picture among these paths: the part's for an original or a typeface, the one whose name begins the picture's for a reference. */
 export function recipeFor(path, paths) {
-  const part = /^(assets-src\/[^/]+)\/original\//.exec(path);
+  const part = /^(assets-src\/[^/]+)\/original\//.exec(path) ?? (namedFace(path) ? /^(assets-src\/[^/]+)\//.exec(path) : null);
   if (part) { const r = `${part[1]}/${MARKS.recipe}`; return paths.includes(r) ? r : null; }
   const dir = path.slice(0, path.lastIndexOf('/') + 1);
   const name = path.slice(dir.length);
@@ -301,6 +317,21 @@ export function judge(m) {
     else faults.push(`${m.path}: the file says ${made.model}, its row (ASSETS.md l.${m.row?.line}) names no model: write \`${made.model}\` in its cell Tool and model`);
   }
   return { text: said.join('; '), faults };
+}
+
+/**
+ * A file named as a typeface, judged: it is one by its first bytes, and a line says why it has no block
+ * (its row's cell Tool and model, or a line of its part's recipe that names it). Nothing is asked of a block.
+ * @param {string} path @param {Uint8Array} bytes @param {{ model: string } | null} row @param {string | null} recipePath @param {(path: string) => string} text
+ */
+function faceOf(path, bytes, row, recipePath, text) {
+  const faults = [];
+  const typeface = isTypeface(bytes);
+  const kind = typeface ? null : kindOfPicture(bytes);
+  if (!typeface) faults.push(`${path}: it is named as a typeface and its first bytes are ${kind ? `a picture's (${kind}): a picture is kept under a picture's name, where its block is read` : 'no typeface\'s'}`);
+  const why = saysWhy(path, row, recipePath ? { path: recipePath, text: text(recipePath) } : null);
+  if (typeface && why === null) faults.push(`${path}: a typeface with no line that says why it has no block (write \`${MARKS.noBlockSay}\` and the reason in the row's cell Tool and model, or on a line of its part's ${MARKS.recipe} that names the file)`);
+  return { typeface, why, faults, text: typeface ? `a typeface, no picture: no block is asked of it; ${why ?? 'NO line says why'}` : `named as a typeface, NOT one by its bytes${kind ? ` (a ${kind} picture)` : ''}` };
 }
 
 const sha256 = (bytes) => createHash('sha256').update(bytes).digest('hex');
@@ -427,10 +458,10 @@ export function check(source, rules = null) {
   const text = (path) => new TextDecoder('utf-8').decode(source.read(path));
   const faults = [];
   const lines = [];
-  if (!source.paths.includes(MARKS.ledger)) return { lines, faults: [`there is no ${MARKS.ledger}`], pictures: [], refused: null, lent: false, shipped: [] };
+  if (!source.paths.includes(MARKS.ledger)) return { lines, faults: [`there is no ${MARKS.ledger}`], pictures: [], faces: [], refused: null, lent: false, shipped: [] };
   const ledger = text(MARKS.ledger);
   const rows = rowsOf(ledger);
-  if (rows === null) return { lines, faults: [`${MARKS.ledger} holds no table ${MARKS.pictures} with the columns File and Tool and model`], pictures: [], refused: null, lent: false, shipped: [] };
+  if (rows === null) return { lines, faults: [`${MARKS.ledger} holds no table ${MARKS.pictures} with the columns File and Tool and model`], pictures: [], faces: [], refused: null, lent: false, shipped: [] };
   const lent = refusedOf(ledger) === null && rules !== null && refusedOf(rules) !== null;
   const ruled = lent ? /** @type {string} */ (rules) : ledger;
   const refused = refusedOf(ruled);
@@ -456,6 +487,25 @@ export function check(source, rules = null) {
     faults.push(...read.faults);
     pictures.push({ path, there: true, row: row?.line ?? null, block: mark.block, place: mark.place, bytes: mark.bytes, fault: mark.fault, made: mark.made, proof: proof ? { assertions: proof.assertions, bound: proof.bound, signed: proof.signed, chain: proof.chain, alg: proof.alg, signer: proof.signer, issuer: proof.issuer, certificates: proof.certificates } : null, recipe: recipePath, faults: read.faults });
   }
+  // The typefaces a row names: no block is asked of one; it is there, it is a typeface, and a line says why.
+  // PICK (R13 of kit/REQUESTS.md by the lead's mail of Dec 3, 2026, 3:10 AM MT: "holds ... a typeface file to
+  // its row's sha256 and its why-line"; no file says how a typeface is told): by its name and its first four
+  // bytes, both; a file named as a typeface whose bytes are a picture's fails. Easy to undo: `MARKS.typeface`.
+  const faceRow = new Map();
+  for (const r of rows) for (const f of r.faces) faceRow.set(f, r);
+  const faces = [];
+  for (const [path, row] of [...faceRow].sort((a, b) => (a[0] < b[0] ? -1 : 1))) {
+    if (!source.paths.includes(path)) {
+      if (row.dropped) lines.push(`${path}: not in the tree; row at ASSETS.md l.${row.line} (dropped)`);
+      else { lines.push(`${path}: NOT THERE; row at ASSETS.md l.${row.line}`); faults.push(`${path}: the row at ASSETS.md l.${row.line} names it and it is not in the tree`); }
+      faces.push({ path, there: false, row: row.line });
+      continue;
+    }
+    const face = faceOf(path, source.read(path), row, recipeFor(path, source.paths), text);
+    lines.push(`${path}: ${face.text}; row at ASSETS.md l.${row.line}${row.dropped ? ' (dropped)' : ''}${face.faults.length ? '; FAULT' : ''}`);
+    faults.push(...face.faults);
+    faces.push({ path, there: true, row: row.line, typeface: face.typeface, why: face.why, faults: face.faults });
+  }
   // (3) What ships, traced to its marked originals.
   const traced = tracesOf(source);
   const state = new Map();
@@ -467,9 +517,21 @@ export function check(source, rules = null) {
     else {
       const bytes = source.read(path);
       const now = sha256(bytes);
+      const recipePath = recipeFor(path, source.paths);
+      if (namedFace(path)) {
+        // A typeface among the originals: its sha256 as its pack's row holds it, its own row, its why-line.
+        const row = faceRow.get(path) ?? null;
+        const face = faceOf(path, bytes, row, recipePath, text);
+        if (held.sha256 !== null && now !== held.sha256) own.push(`${path}: ${of} is not the file the row was written from (sha256 now ${now.slice(0, 12)}, the row's ${held.sha256.slice(0, 12)}): an original is never changed`);
+        // Its own faults are said once, where its row is read; with no row of its own they are said here.
+        if (row === null || row.dropped) own.push(...face.faults.map((f) => f.replace(`${path}: `, `${path}: ${of}: `)), `${path}: ${of} has no row in the table ${MARKS.pictures} of ${MARKS.ledger}`);
+        words = `sha256 ${held.sha256 === null ? 'not in the row' : now === held.sha256 ? 'as the row holds' : 'NOT the row\'s'}, ${face.typeface ? `a typeface, ${face.why ? `no block (${face.why})` : 'NO line that says why it has no block'}` : 'NOT a typeface by its bytes'}, ${row === null || row.dropped ? 'NO row' : `row l.${row.line}`}`;
+        state.set(path, words);
+        faults.push(...own);
+        continue;
+      }
       const { mark, proof } = askOf(bytes);
       const row = rowOf.get(path) ?? null;
-      const recipePath = recipeFor(path, source.paths);
       const why = mark.block === true ? null : saysWhy(path, row, recipePath ? { path: recipePath, text: text(recipePath) } : null);
       if (held.sha256 !== null && now !== held.sha256) own.push(`${path}: ${of} is not the file the row was written from (sha256 now ${now.slice(0, 12)}, the row's ${held.sha256.slice(0, 12)}): an original is never changed`);
       if (mark.block !== true && why === null) own.push(`${path}: ${of} carries no block${mark.fault ? ` (${mark.fault})` : ''} and no line says why`);
@@ -492,7 +554,7 @@ export function check(source, rules = null) {
     lines.push(`${f.file}: ships; ${parts.join('; ')}${f.faults.length ? '; FAULT' : ''}`);
   }
   faults.push(...traced.faults);
-  return { lines, faults, pictures, refused, lent, shipped: traced.files };
+  return { lines, faults, pictures, faces, refused, lent, shipped: traced.files };
 }
 
 // ---------------------------------------------------------------------------------------------------
@@ -536,11 +598,11 @@ function main() {
   const there = r.pictures.filter((p) => p.there);
   const count = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
   const summary = `${count(there.length, 'picture')} read of ${from} (${there.filter((p) => p.row !== null).length} named by a row of ${MARKS.ledger}, ${there.filter((p) => p.row === null).length} with no row); ` +
-    `${there.filter((p) => p.block === true).length} with a block, ${there.filter((p) => p.block === false).length} with none, ${there.filter((p) => p.block === null).length} not read; ` +
+    `${r.faces.length ? `${count(r.faces.filter((f) => f.there).length, 'typeface')} named by a row; ` : ''}${there.filter((p) => p.block === true).length} with a block, ${there.filter((p) => p.block === false).length} with none, ${there.filter((p) => p.block === null).length} not read; ` +
     `the refused model: ${r.refused ? `\`${r.refused.model}\` (${r.refused.maker ?? 'maker not in the terms table'})${r.lent ? `, read from this tree's ${MARKS.ledger} since the commit's does not name one yet` : ''}` : 'not named'}; ` +
     `${count(r.shipped.filter((f) => f.file.startsWith(`${MARKS.shipped}/`)).length, 'file')} under ${MARKS.shipped}/, ${count(r.shipped.filter((f) => !f.file.startsWith(`${MARKS.shipped}/`)).length, 'picture')} that ship from elsewhere, ${r.shipped.filter((f) => f.faults.length === 0).length} traced to ${r.shipped.some((f) => f.code.length) ? 'marked originals or to code' : 'marked originals'}; ${count(r.faults.length, 'fault')}`;
   mkdirSync(dirname(join(ROOT, MARKS.record)), { recursive: true });
-  writeFileSync(join(ROOT, MARKS.record), `${JSON.stringify({ from, rev, refused: r.refused, rulesFromThisTree: r.lent, pictures: r.pictures, shipped: r.shipped, faults: r.faults }, null, 1)}\n`);
+  writeFileSync(join(ROOT, MARKS.record), `${JSON.stringify({ from, rev, refused: r.refused, rulesFromThisTree: r.lent, pictures: r.pictures, faces: r.faces, shipped: r.shipped, faults: r.faults }, null, 1)}\n`);
   for (const f of r.faults) console.log(`marks: FAULT ${f}`);
   console.log(`marks: ${r.faults.length ? 'FAIL' : 'PASS'}  ${summary}; record: ${MARKS.record}`);
   process.exit(r.faults.length ? 1 : 0);

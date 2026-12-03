@@ -67,6 +67,7 @@ another seam says so by mail; the reader is a few lines.
 - `npm run marks` (`tools/marks.mjs`) reads the content credentials of the kept originals (PNG, JPEG, WebP),
   asks each block whether it is whole, is its file's and is signed under the certificate it carries
   (`tools/lib/c2pa-proof.mjs`; no root is held, so who holds the certificate is not checked), and traces every
-  file under `public/assets/` to its marked original; a picture that ships from `public/` outside
+  file under `public/assets/` to its marked original (a typeface a part keeps is asked for no block, and is
+  held to its row, its pack's sha256 and its why-line); a picture that ships from `public/` outside
   `public/assets/` or from `src/` fails by name. It is the gate's line MARKS since the first pack landed on
   main (d8ad8b5b; the lead, Dec 3, 2026, 2:13 AM MT).

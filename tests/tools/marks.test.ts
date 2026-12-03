@@ -11,7 +11,7 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { BLOCK_CHUNK, BLOCK_PLACE, blocksOf, cborItem, jpegBlocks, jumbfBoxes, kindOf, markOf, pngChunks, readBlock, webpChunks } from '../../tools/lib/c2pa.mjs';
 import { hashLeavingOut, proofOf, SIGNATURES, toBeSigned } from '../../tools/lib/c2pa-proof.mjs';
-import { askOf, cells, check, coded, judge, MARKS, norm, recipeFor, refusedOf, refusedWord, rightsOf, rowsOf, saysWhy, secondOf, tableOf, termsOf, tracesOf } from '../../tools/marks.mjs';
+import { askOf, cells, check, coded, isTypeface, judge, MARKS, norm, recipeFor, refusedOf, refusedWord, rightsOf, rowsOf, saysWhy, secondOf, tableOf, termsOf, tracesOf } from '../../tools/marks.mjs';
 
 const ROOT = join(import.meta.dirname, '..', '..');
 const enc = new TextEncoder();
@@ -726,5 +726,90 @@ describe('a picture that ships from outside the packs', () => {
     const tree = { 'ASSETS.md': ledgerOf([row(`${ORIGINAL}/a.png`, named)]), [`${ORIGINAL}/a.png`]: signed('model-a-1'), 'src/app/splash.png': 'x' };
     expect(tracesOf(sourceOf(tree)).files.map((f) => f.file)).toEqual(['src/app/splash.png']);
     expect(rightsOf({ pictures: ['src/app/splash.png'] }, sourceOf(tree)).pictures[0].originals).toBeNull();
+  });
+});
+
+// ---- R13 of kit/REQUESTS.md (the lead's mail of Dec 3, 2026, 3:10 AM MT): a kept original that is a WebP, and
+// a typeface, are held to the row's sha256 and the why-line, and are not faulted as "not a PNG file" or "no row".
+describe('a kept original that is a WebP, and a typeface', () => {
+  const named = '`generate_image`, `model_a_1`';
+  const sha = (bytes: Uint8Array) => createHash('sha256').update(bytes).digest('hex');
+  const FACE = 'assets-src/part-one/fonts/Face-wght.ttf';
+  const PIECE = `${ORIGINAL}/panel.frame.webp`;
+  // A typeface's first four bytes (TrueType) and some more; a WebP with no chunk C2PA.
+  const face = Uint8Array.from([0, 1, 0, 0, 0, 12, 0, 128]);
+  const piece = LAY.webp(new Uint8Array(0), 7).file.subarray(0, 12 + 8 + 6);
+  const said = `none: not generated. ${MARKS.noBlockSay}: a typeface`;
+  const copied = `none: a byte copy of the planning record's cut, ${MARKS.noBlockSay}`;
+  const PACK = `${MARKS.shipped}/ui`;
+  const tree = (over: Record<string, Uint8Array | string> = {}, rows = [row(PIECE, copied), row(FACE, said)], originals: Record<string, string> = { [PIECE]: sha(piece), [FACE]: sha(face) }) => sourceOf({
+    'ASSETS.md': ledgerOf(rows),
+    [PIECE]: piece,
+    [FACE]: face,
+    [`${PACK}/kit/panel.frame.webp`]: piece,
+    [`${PACK}/fonts/Face-wght.ttf`]: face,
+    [`${PACK}/${MARKS.pack}`]: JSON.stringify({
+      packer: 'ui_kit', sheets: [{ file: 'fonts/Face-wght.ttf' }, { file: 'kit/panel.frame.webp' }],
+      frames: { 'Face-wght.ttf/whole': { sheet: 0, from: [FACE] }, 'panel.frame/whole': { sheet: 1, from: [PIECE] } },
+      sources: {}, originals,
+    }),
+    ...over,
+  });
+
+  it('tells a typeface by its first four bytes, and reads the typefaces a row names apart from its pictures', () => {
+    expect(isTypeface(face)).toBe(true);
+    expect(['OTTO', 'true', 'ttcf', 'wOFF', 'wOF2'].every((w) => isTypeface(enc.encode(`${w}....`)))).toBe(true);
+    expect([isTypeface(signed('model-a-1')), isTypeface(enc.encode('abc')), isTypeface(enc.encode('GIF89a'))]).toEqual([false, false, false]);
+    const rows = rowsOf(ledgerOf([row(PIECE, copied), row(FACE, said), row('src/ui/Face.ttf', said)])) ?? [];
+    expect(rows.map((r) => [r.files, r.faces])).toEqual([[[PIECE], []], [[], [FACE]], [[], []]]);
+    expect(recipeFor(FACE, ['assets-src/part-one/RECIPE.md'])).toBe('assets-src/part-one/RECIPE.md');
+  });
+
+  it('passes both where the row says why there is no block and the pack holds the sha256, and says so in their lines', () => {
+    const r = check(tree());
+    expect(r.faults).toEqual([]);
+    expect(r.lines.find((l) => l.startsWith(`${PIECE}:`))).toContain(`none (no chunk ${BLOCK_PLACE.webp})`);
+    expect(r.lines.find((l) => l.startsWith(`${FACE}:`))).toContain('a typeface, no picture: no block is asked of it; the row says so');
+    expect(r.lines.find((l) => l.startsWith(`${PACK}/fonts/Face-wght.ttf:`))).toContain('sha256 as the row holds, a typeface, no block (the row says so), row l.');
+    expect(r.faces).toEqual([{ path: FACE, there: true, row: expect.any(Number), typeface: true, why: 'the row says so', faults: [] }]);
+    expect(r.pictures.map((p) => p.path)).toEqual([PIECE]);
+    // The why-line may stand in the part's recipe, on a line that names the file.
+    expect(check(tree({ 'assets-src/part-one/RECIPE.md': `Face-wght.ttf: a typeface, ${MARKS.noBlockSay}` }, [row(PIECE, copied), row(FACE, 'none')])).faults).toEqual([]);
+  });
+
+  it('holds each to its why-line: a WebP original and a typeface with none fail by name', () => {
+    const r = check(tree({}, [row(PIECE, 'none: a byte copy'), row(FACE, 'none: not generated')]));
+    expect(r.faults.length).toBe(3);
+    expect(r.faults.some((f) => f.startsWith(`${PIECE}: a kept original with no block and no line that says why`))).toBe(true);
+    expect(r.faults.some((f) => f.startsWith(`${PIECE}: an original of ${PACK}/kit/panel.frame.webp carries no block and no line says why`))).toBe(true);
+    expect(r.faults.some((f) => f.startsWith(`${FACE}: a typeface with no line that says why it has no block`))).toBe(true);
+  });
+
+  it('holds each to the sha256 of its pack\'s row and to a row of its own', () => {
+    const other = Uint8Array.from([...face, 9]);
+    const changed = check(tree({ [FACE]: other, [PIECE]: LAY.webp(new Uint8Array(0), 8).file.subarray(0, 12 + 8 + 6) }));
+    expect(changed.faults.length).toBe(2);
+    expect(changed.faults.every((f) => f.includes('is not the file the row was written from') && f.endsWith('an original is never changed'))).toBe(true);
+    const rowless = check(tree({}, [row(PIECE, copied)]));
+    expect(rowless.faults).toEqual([
+      `${FACE}: an original of ${PACK}/fonts/Face-wght.ttf: a typeface with no line that says why it has no block (write \`${MARKS.noBlockSay}\` and the reason in the row's cell Tool and model, or on a line of its part's ${MARKS.recipe} that names the file)`,
+      `${FACE}: an original of ${PACK}/fonts/Face-wght.ttf has no row in the table ${MARKS.pictures} of ASSETS.md`,
+    ]);
+    const gone = check(sourceOf({ 'ASSETS.md': ledgerOf([row(FACE, said)]) }));
+    expect(gone.faults).toEqual([expect.stringContaining(`${FACE}: the row at ASSETS.md l.`)]);
+    expect(gone.faces).toEqual([{ path: FACE, there: false, row: expect.any(Number) }]);
+  });
+
+  it('loosens nothing for a picture: one under a typeface\'s name fails, a refused model\'s too, and a WebP with a block is judged by its block', () => {
+    const bad = signed('badmodel-5');
+    const hidden = check(tree({ [FACE]: bad, [`${PACK}/fonts/Face-wght.ttf`]: bad }, undefined, { [PIECE]: sha(piece), [FACE]: sha(bad) }));
+    expect(hidden.faults).toEqual([expect.stringContaining(`${FACE}: it is named as a typeface and its first bytes are a picture's (png)`)]);
+    expect(hidden.lines.find((l) => l.startsWith(`${PACK}/fonts/Face-wght.ttf:`))).toContain('NOT a typeface by its bytes');
+    expect(check(tree({ [FACE]: enc.encode('no face at all') }, undefined, { [PIECE]: sha(piece), [FACE]: sha(enc.encode('no face at all')) })).faults).toEqual([expect.stringContaining('its first bytes are no typeface\'s')]);
+    const refused = signed('badmodel-5', { kind: 'webp' });
+    const r = check(tree({ [PIECE]: refused }, [row(PIECE, named), row(FACE, said)], { [PIECE]: sha(refused), [FACE]: sha(face) }));
+    expect(r.faults.length).toBeGreaterThan(0);
+    expect(r.faults.every((f) => f.startsWith(`${PIECE}:`))).toBe(true);
+    expect(r.faults.some((f) => f.includes('badmodel'))).toBe(true);
   });
 });
