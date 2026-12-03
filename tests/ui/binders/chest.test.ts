@@ -7,6 +7,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { relics, settingNumber } from '../../../src/data/index';
 import { RELIC_IDS } from '../../../src/sim/cards/pool';
+import { levelId, parseLevelId } from '../../../src/sim/contract/index';
 import { buildModules, createSim, firstRideStart } from '../../../src/sim/index';
 import type { Ctx, DataId, Modules, Recipe, RunStart, Sim, State } from '../../../src/sim/index';
 import { count, each } from '../../../src/ui/bind';
@@ -19,8 +20,12 @@ import { nameOf, words } from '../../../src/ui/words';
 const FIRST = 1;
 const SEED = 1;
 const CAP = settingNumber('rank_cap');
-/** A Gold gain above one, so that a sum shown raw would not match what Collect credits: the hand's size, a number of the data. */
-const GOLD_MULT = settingNumber('hand_size');
+/**
+ * So that a sum shown raw would not match what Collect credits, the ride is one of the land after the first
+ * (the land's factor is above one) with ranks of the permanent Gold gain in its start, as many as a hand has
+ * cards: the weapons of the game make the build's Gold gain of them. Neither is written into the state here.
+ */
+const GOLD_RANKS = settingNumber('hand_size');
 const folder = (id: string): URL => new URL(`../../../src/ui/layouts/${id}/`, import.meta.url);
 /** Every file of a screen's moment: each shape at each text size. */
 function filesOf(id: string, moment: string): LayoutFile[] {
@@ -44,9 +49,17 @@ function modulesOf(ride: Ride): Modules {
     weapons: { ...base.weapons, readyRecipes: () => ride.recipes ?? [] },
     enemies: {
       ...base.enemies,
-      init(state, ctx) { state.build.derived.goldMult = GOLD_MULT; ride.build(state, ctx); },
-      // An elite falls where the rider stands: its chest is touched at once and opens at the end of the tick.
-      move(state, ctx) { if (state.clock.tick === FIRST) ctx.modules.chests.drop(state, ctx, { ...state.rider.pos }, 'elite'); },
+      // The enemies of the test are no bodies: only this hand that makes the build and drops the chest.
+      init() {},
+      // At the first tick the build is made through the cards: every weapon the ride started with is taken to
+      // rank_cap, so that the items the test names are the only ones a chest can rank. Then an elite falls
+      // where the rider stands: its chest is touched at once and opens at the end of the tick.
+      move(state, ctx) {
+        if (state.clock.tick !== FIRST) return;
+        for (const slot of [...state.build.weapons]) for (let r = slot.rank; r < CAP; r++) ctx.modules.cards.grant(state, ctx, slot.item);
+        ride.build(state, ctx);
+        ctx.modules.chests.drop(state, ctx, { ...state.rider.pos }, 'elite');
+      },
     },
   };
 }
@@ -56,6 +69,9 @@ function wait(sim: Sim): void {
 }
 function open(ride: Ride): Sim {
   const start: RunStart = firstRideStart();
+  const first = parseLevelId(start.level);
+  start.level = levelId({ ...first, land: first.land + FIRST });
+  start.permanentRanks = { ...start.permanentRanks, up_gold: GOLD_RANKS };
   if (ride.redraw) start.purchases = { ...start.purchases, chestRedraw: true };
   const sim = createSim(start, SEED, 'computer', modulesOf(ride));
   while (sim.state.run.overlay === null) sim.step([]);
