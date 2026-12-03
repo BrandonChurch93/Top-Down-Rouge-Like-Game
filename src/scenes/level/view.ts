@@ -58,22 +58,22 @@ export class LevelView implements LevelScene {
     this.root.addChild(this.frame);
   }
 
-  resize(widthPx: number, heightPx: number): void {
+  /**
+   * The canvas, in device pixels, and the device pixels of one point of the screen (absent: 1), in which the
+   * floors of a mark's line and of a digit are held (game-plan/BALANCE-feel.md l.153).
+   */
+  resize(widthPx: number, heightPx: number, pxPerPt = 1): void {
     if (!(widthPx > 0) || !(heightPx > 0)) throw new Error(`The scene's canvas has a size above 0, got ${widthPx} by ${heightPx}`);
+    if (!(pxPerPt > 0)) throw new Error(`A point of the screen is more than 0 pixels, got ${pxPerPt}`);
+    this.pxPerPt = pxPerPt;
     this.width = widthPx;
     this.height = heightPx;
     this.drawFrame();
   }
 
-  /**
-   * The pixels of the canvas in one point of the screen (1 on a computer, 2 on the iPad, 3 on the phone:
-   * game-plan/BALANCE-feel.md l.57 to l.60). PICK (src/contracts/level-scene.ts, resize: the contract gives
-   * the scene the canvas in device pixels and no word for a point): until the contract carries it, a point
-   * is one pixel, the weakest floor, and a caller that knows better says so here. A need of the contract.
-   */
-  setPointScale(pxPerPt: number): void {
-    if (!(pxPerPt > 0)) throw new Error(`A point of the screen is more than 0 pixels, got ${pxPerPt}`);
-    this.pxPerPt = pxPerPt;
+  /** Reduce motion on or off: the zoom's ease to a ring and back is a cut (model.ts, setReduceMotion). */
+  setReduceMotion(on: boolean): void {
+    this.model.setReduceMotion(on);
   }
 
   /** One point of the screen in L at the last picture (0 before the first). */

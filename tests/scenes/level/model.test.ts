@@ -1,13 +1,14 @@
 import { describe, expect, it } from 'vitest';
-import { settingNumber, settingNumbers } from '../../../src/data/index';
+import { planTable, proseNumber, settingNumber, settingNumbers } from '../../../src/data/index';
 import { addHazard, ticksOf, viewOf } from '../../../src/sim/contract/index';
 import type { SimEvent } from '../../../src/sim/contract/index';
 import { PHASE_1_BODIES, capScene, demoScene, placeBody } from '../../../src/scenes/level/dev/demo-state';
-import { FLAG, ITEM_KINDS, damageNumbersWord, gemTiers, pickupSize, riderRadius } from '../../../src/scenes/level/kinds';
+import { FLAG, ITEM_KINDS, damageNumbersWord, gemTiers, hitFlashMostPerS, hitFlashS, pickupSize, riderRadius } from '../../../src/scenes/level/kinds';
 import type { DrawItem, ItemKind } from '../../../src/scenes/level/kinds';
 import { SceneModel } from '../../../src/scenes/level/model';
-import { LIFE_S } from '../../../src/scenes/level/standin-style';
-import { PHASE_1_WINDOWS, aspectOf, copy, madeRun } from './run';
+import { LIFE_S, healthBarTop } from '../../../src/scenes/level/standin-style';
+import { rowOf } from '../../../src/scenes/level/table';
+import { PHASE_1_WINDOWS, aspectOf, copy, madeRun, recorder } from './run';
 
 const ALPHAS = [0, 0.25, 0.5, 1];
 
@@ -76,7 +77,8 @@ describe('the model of a level\'s scene', () => {
     expect(r.prev).not.toEqual(r.pos);
     expect(zero.get('rider:0')).toMatchObject({ x: r.prev.x, y: r.prev.y, size: riderRadius() });
     expect(one.get('rider:0')).toMatchObject({ x: r.pos.x, y: r.pos.y });
-    // The camera is the rules' centre at alpha 1 and lies behind it by the rider's step at alpha 0.
+    // The made run's view rides with the rider: the camera is the rules' view at alpha 1 and the view of the
+    // tick before (behind it by the rider's step) at alpha 0.
     expect(oneCam).toEqual({ x: state.view.x, y: state.view.y, w: state.view.w, h: state.view.h });
     expect(zeroCam.x).toBeCloseTo(state.view.x - (r.pos.x - r.prev.x), 12);
     expect(zeroCam.y).toBeCloseTo(state.view.y - (r.pos.y - r.prev.y), 12);
@@ -311,6 +313,239 @@ describe('the model of a level\'s scene', () => {
     fight.own = { attack: 'warcry', hazard: call.id, marks };
     call.phase = 'spent';
     expect(wall()).toEqual([]);
+  });
+
+  it('gives one body one figure: a later hit is added to the figure that still shows, which starts over', () => {
+    if (damageNumbersWord() === 'off') return;
+    const dev = demoScene(aspectOf('wide'));
+    const weapon = dev.state.meta.start.loadout.starter;
+    const boss = dev.state.enemies.find((e) => e.form === 'boss')!;
+    const other = dev.state.enemies.find((e) => e.form === 'giant' || e.form === 'elite')!;
+    const amount = settingNumber('hp_fodder');
+    const life = ticksOf(LIFE_S.number);
+    const model = new SceneModel();
+    const hit = (id: number, crit: boolean): void => {
+      const body = dev.state.enemies.find((e) => e.id === id)!;
+      model.tick(dev.state, [{ type: 'enemyHit', tick: dev.state.clock.tick, id, weapon, amount, crit, pos: { ...body.pos } }]);
+    };
+    const numbers = (): DrawItem[] => copy(model.list(dev.state, 0)).filter((it) => it.kind === 'number');
+    hit(boss.id, false);
+    expect(numbers().map((n) => n.value)).toEqual([Math.round(amount)]);
+    // A second hit before the figure is gone: still one figure, the sum, started over; a crit keeps it a crit's.
+    dev.state.clock.tick += life - 1;
+    expect(numbers()[0]!.t).toBeGreaterThan(0);
+    hit(boss.id, true);
+    expect(numbers().map((n) => n.value)).toEqual([Math.round(amount) * 2]);
+    expect(numbers()[0]!.t).toBe(0);
+    expect(numbers()[0]!.flags & FLAG.crit).toBe(FLAG.crit);
+    // It starts clear of the health bar's top; another body has its own figure.
+    expect(numbers()[0]!.size2).toBe(healthBarTop(false, boss.radius));
+    hit(other.id, true);
+    expect(numbers().length).toBe(2);
+    // A hit after the figure is gone starts a new figure.
+    dev.state.clock.tick += life;
+    model.tick(dev.state, []);
+    expect(numbers().length).toBe(0);
+    hit(boss.id, true);
+    expect(numbers().map((n) => n.value)).toEqual([Math.round(amount)]);
+    // The figure of a body with a bar stands over the bar: no part of it reaches down to the bar's top.
+    const rec = recorder();
+    const n = numbers()[0]!;
+    rowOf('number').parts(n, rec.sink);
+    for (const p of rec.parts) expect(p.y + p.sy / 2).toBeLessThanOrEqual(n.y - n.size2);
+  });
+
+  it('raises the wall of a boss\'s ring from the tick the warning ended, and fades the band when the boss dies', () => {
+    const dev = demoScene(aspectOf('wide'));
+    const fight = dev.state.boss!;
+    const ring = fight.ring!;
+    const rises = ticksOf(proseNumber('boss_arena_wall_rises_s'));
+    const fades = ticksOf(proseNumber('boss_arena_band_fades_s'));
+    expect(rises).toBeGreaterThan(1);
+    expect(fades).toBeGreaterThan(1);
+    const model = new SceneModel();
+    const arena = (): DrawItem | undefined => copy(model.list(dev.state, 0)).find((it) => it.kind === 'arena');
+    // The warning: no wall, the ring where the rules hold it.
+    fight.stage = 'warning';
+    ring.locked = false;
+    fight.warningUntil = dev.state.clock.tick + 1;
+    model.tick(dev.state, []);
+    expect(arena()).toMatchObject({ form: 'warning', flags: 0, t: 0 });
+    // Locked: the wall's rise runs from the warning's last tick over the plan's time.
+    dev.state.clock.tick = fight.warningUntil;
+    fight.stage = 'fight';
+    ring.locked = true;
+    model.tick(dev.state, []);
+    expect(arena()).toMatchObject({ form: 'fight', t: 0 });
+    expect(arena()!.flags & FLAG.set).toBe(FLAG.set);
+    dev.state.clock.tick += rises / 2;
+    model.tick(dev.state, []);
+    expect(arena()!.t).toBeCloseTo(0.5, 12);
+    dev.state.clock.tick += rises;
+    model.tick(dev.state, []);
+    expect(arena()!.t).toBe(1);
+    // The boss dies and the rules let the fight go: the band stays where the ring was, fading over the plan's time.
+    const at = { x: ring.x, y: ring.y, r: ring.r };
+    dev.state.clock.tick++;
+    dev.state.boss = null;
+    model.tick(dev.state, [{ type: 'bossKilled', tick: dev.state.clock.tick, fight: fight.fight, card: fight.card, last: false }]);
+    expect(arena()).toMatchObject({ form: 'dead', x: at.x, y: at.y, size: at.r, t: 0 });
+    dev.state.clock.tick += fades / 2;
+    model.tick(dev.state, []);
+    expect(arena()!.t).toBeCloseTo(0.5, 12);
+    dev.state.clock.tick += fades;
+    model.tick(dev.state, []);
+    expect(arena()).toBeUndefined();
+    // reset() forgets a ring that is fading.
+    dev.state.boss = fight;
+    model.tick(dev.state, []);
+    dev.state.boss = null;
+    model.tick(dev.state, [{ type: 'bossKilled', tick: dev.state.clock.tick, fight: fight.fight, card: fight.card, last: false }]);
+    expect(arena()).toBeDefined();
+    model.reset();
+    expect(arena()).toBeUndefined();
+  });
+
+  it('ends a body\'s flash by the plan\'s own length, and a later hit never holds it', () => {
+    // The plan's own cells (game-plan/GAME-PLAN-settings.md l.96 and l.97), read here apart from the scene.
+    const cells = planTable('GAME-PLAN-settings').tables.flatMap((t) => t.rows.flat());
+    const lengthS = Number(/(\d+(?:\.\d+)?) s `HitFlash`/.exec(cells.find((c) => c.includes('s `HitFlash` and recoil'))!)![1]);
+    const mostPerS = Number(/\(up to (\d+(?:\.\d+)?)\/s\)/.exec(cells.find((c) => c.includes('hit pulse'))!)![1]);
+    expect(hitFlashS()).toBe(lengthS);
+    expect(hitFlashMostPerS()).toBe(mostPerS);
+    const flash = ticksOf(lengthS);
+    const every = ticksOf(1 / mostPerS);
+    expect(flash).toBeGreaterThan(0);
+    expect(every).toBeGreaterThan(flash);
+
+    const dev = demoScene(aspectOf('wide'));
+    const state = dev.state;
+    const weapon = state.meta.start.loadout.starter;
+    const body = state.enemies.find((e) => e.form === 'boss')!;
+    const model = new SceneModel();
+    const flashed = (): boolean => (copy(model.list(state, 0)).find((it) => it.kind === 'enemy' && it.id === body.id)!.flags & FLAG.flash) !== 0;
+    // A hit on every tick, for two rests and a flash more: the body is white for the flash's length at the
+    // start of each rest and wears its own colours for the rest of it.
+    const seen: boolean[] = [];
+    for (let i = 0; i < 2 * every + flash; i++) {
+      state.clock.tick++;
+      model.tick(state, [{ type: 'enemyHit', tick: state.clock.tick, id: body.id, weapon, amount: 1, crit: false, pos: { ...body.pos } }]);
+      seen.push(flashed());
+    }
+    expect(seen).toEqual(seen.map((_, i) => i % every < flash));
+    expect(seen.filter(Boolean).length).toBe(3 * flash);
+    // One hit and no more: the flash ends at its length.
+    const lone = new SceneModel();
+    const other = state.enemies.find((e) => e.form === 'regular')!;
+    const loneFlashed = (): boolean => (copy(lone.list(state, 0)).find((it) => it.kind === 'enemy' && it.id === other.id)!.flags & FLAG.flash) !== 0;
+    state.clock.tick++;
+    lone.tick(state, [{ type: 'enemyHit', tick: state.clock.tick, id: other.id, weapon, amount: 1, crit: false, pos: { ...other.pos } }]);
+    for (let i = 0; i < flash; i++) {
+      expect(loneFlashed(), `tick ${i} of the flash`).toBe(true);
+      state.clock.tick++;
+      lone.tick(state, []);
+    }
+    expect(loneFlashed()).toBe(false);
+  });
+
+  it('shows the rules\' view and adds no offset of its own: between two ticks it lies between their views', () => {
+    const dev = demoScene(aspectOf('wide'));
+    const state = dev.state;
+    const stride = settingNumber('knight_ride_speed_L_s') / settingNumber('sim_step_hz');
+    const model = new SceneModel();
+    // Shown one tick alone: the state's view as it stands, at every alpha, though the rider moved.
+    state.rider.prev = { x: state.rider.pos.x - stride, y: state.rider.pos.y };
+    model.tick(state, []);
+    for (const a of ALPHAS) {
+      model.list(state, a);
+      expect(model.camera).toEqual({ x: state.view.x, y: state.view.y, w: state.view.w, h: state.view.h });
+    }
+    // The view stands (a locked ring) while the rider rides on: the camera stands.
+    const stood = { x: state.view.x, y: state.view.y, w: state.view.w, h: state.view.h };
+    state.clock.tick++;
+    state.rider.prev = { ...state.rider.pos };
+    state.rider.pos = { x: state.rider.pos.x + stride, y: state.rider.pos.y };
+    model.tick(state, []);
+    for (const a of ALPHAS) {
+      model.list(state, a);
+      expect(model.camera).toEqual(stood);
+    }
+    // The view moves and grows by the rules: the camera lies between the two views by alpha.
+    state.clock.tick++;
+    const zoom = settingNumber('boss_camera_max_zoom_out');
+    state.view.x += stride;
+    state.view.y -= stride;
+    state.view.zoom = zoom;
+    state.view.w = state.view.base.w * zoom;
+    state.view.h = state.view.base.h * zoom;
+    model.tick(state, []);
+    for (const a of ALPHAS) {
+      model.list(state, a);
+      expect(model.camera.x).toBeCloseTo(stood.x + stride * a, 12);
+      expect(model.camera.y).toBeCloseTo(stood.y - stride * a, 12);
+      expect(model.camera.w).toBeCloseTo(stood.w + (state.view.w - stood.w) * a, 12);
+      expect(model.camera.h).toBeCloseTo(stood.h + (state.view.h - stood.h) * a, 12);
+    }
+  });
+
+  it('cuts under Reduce motion: out when the rules\' ease to the ring ends, back when the ease back starts', () => {
+    const dev = demoScene(aspectOf('wide'));
+    const state = dev.state;
+    const fight = state.boss!;
+    const base = state.view.base;
+    const end = settingNumber('boss_camera_max_zoom_out');
+    expect(end).toBeGreaterThan(1);
+    const steps = ticksOf(settingNumber('boss_camera_ease_s'));
+    const stride = settingNumber('knight_ride_speed_L_s') / settingNumber('sim_step_hz');
+    const model = new SceneModel();
+    model.setReduceMotion(true);
+    const plain = new SceneModel();
+    const tick = (zoom: number): void => {
+      state.clock.tick++;
+      state.view.zoom = zoom;
+      state.view.w = base.w * zoom;
+      state.view.h = base.h * zoom;
+      model.tick(state, []);
+      plain.tick(state, []);
+    };
+    const size = (m: SceneModel): { w: number; h: number } => { m.list(state, 1); return { w: m.camera.w, h: m.camera.h }; };
+    fight.stage = 'warning';
+    tick(1);
+    expect(size(model)).toEqual({ w: base.w, h: base.h });
+    // The ease out: the rules' zoom grows; the cut holds the window at 1.00x, the plain picture follows the rules.
+    for (let i = 1; i <= steps; i++) {
+      tick(1 + ((end - 1) * i) / steps);
+      expect(size(model), `tick ${i} of the ease out`).toEqual({ w: base.w, h: base.h });
+      expect(size(plain)).toEqual({ w: state.view.w, h: state.view.h });
+    }
+    // The ease has ended (the zoom stands): the cut shows the rules' rectangle, and holds it through the fight.
+    fight.stage = 'fight';
+    tick(end);
+    expect(size(model)).toEqual({ w: base.w * end, h: base.h * end });
+    model.list(state, 1);
+    expect(model.camera).toMatchObject({ x: state.view.x, y: state.view.y });
+    tick(end);
+    expect(size(model)).toEqual({ w: base.w * end, h: base.h * end });
+    // The boss dies and the rules ease back: the cut is back at 1.00x on the first tick, on the knight.
+    fight.stage = 'dead';
+    state.view.x = state.rider.pos.x + stride * steps;
+    for (let i = 1; i < steps; i++) {
+      tick(end - ((end - 1) * i) / steps);
+      expect(size(model), `tick ${i} of the ease back`).toEqual({ w: base.w, h: base.h });
+      expect(model.camera).toMatchObject({ x: state.rider.pos.x, y: state.rider.pos.y });
+      expect(size(plain)).toEqual({ w: state.view.w, h: state.view.h });
+    }
+    // The ease back has ended: the rules' view again.
+    state.view.x = state.rider.pos.x;
+    state.view.y = state.rider.pos.y;
+    tick(1);
+    tick(1);
+    model.list(state, 1);
+    expect(model.camera).toEqual({ x: state.view.x, y: state.view.y, w: base.w, h: base.h });
+    // Off again: the rules' view at every tick.
+    model.setReduceMotion(false);
+    tick(end);
+    expect(size(model)).toEqual({ w: state.view.w, h: state.view.h });
   });
 
   it('reads its sizes from the data and the state', () => {

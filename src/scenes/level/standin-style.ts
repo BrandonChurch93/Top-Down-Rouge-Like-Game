@@ -78,7 +78,7 @@ export const ALPHA = {
   tellGrow: 0.35,
   strike: 0.75,
   arena: 0.85,
-  /** The ring's band at its whole strength; in the boss's warning it is drawn at a third of it (ENEMIES-bosses.md l.78). */
+  /** The ring's band at its whole strength; in the boss's warning it is drawn at the plan's share of it (kinds.ts, arenaWarningShare). */
   arenaBand: 0.6,
   halo: 0.5,
   trace: 0.6,
@@ -91,7 +91,6 @@ export const ALPHA = {
 
 /** How long a mark of the scene's own stays, in seconds of the rules' clock. */
 export const LIFE_S = {
-  flash: 0.07,
   riderFlash: 0.2,
   trace: 0.1,
   spark: 0.15,
@@ -135,16 +134,8 @@ export const RATIO = {
   numberRise: 2,
   /** The dark rim round a body's mass, as a share of the body's radius. */
   rim: 0.2,
-  /**
-   * The ring's band, outside its wall, in widths of the wall's line; and the strength of the band in the
-   * boss's warning, as a share of its whole. PICK, both (game-plan/BALANCE-feel.md l.132, "a 0.40 L outer
-   * stake/wall band"; game-plan/ENEMIES-bosses.md l.78, "the band at a third of its strength"): the data
-   * holds neither number on main yet, so the band is a stand-in's width (0.36 L at the boss's ring) and the
-   * third is the plan's word written as a fraction. They become the data's boss_arena_band_L and
-   * boss_arena_warning_band_strength_share (agent/data-views bc27e6cd) once those names are on main.
-   */
-  arenaBand: 4,
-  arenaBandWarning: 1 / 3,
+  /** A number over a body with a health bar clears the bar's top by this share of a digit's height. */
+  numberClear: 0.75,
   /** The width of a digit's stroke, as a share of the digit's height. */
   digitStroke: 0.16,
   /** The steps a floored line's width is rounded up to, so that few shapes are made. */
@@ -165,3 +156,13 @@ export const GROUND_TILE_L = 4;
  * them to hold a line at the floor of the screen (kinds.ts, lineFloorPt).
  */
 export const LINE_SHARE = { edge: 0.14, edgeThin: 0.05, arena: 0.015 } as const;
+
+/** How far over a body's middle its health bar lies, for a body of the radius `r` (in L); a named elite's lies higher, over its banner. */
+export function healthBarLift(named: boolean, r: number): number {
+  return r * RATIO.hpLift + (named ? r : 0);
+}
+
+/** How far over a body's middle the top of its health bar is, dark edge and all (in L). */
+export function healthBarTop(named: boolean, r: number): number {
+  return healthBarLift(named, r) + r * RATIO.hpTall;
+}

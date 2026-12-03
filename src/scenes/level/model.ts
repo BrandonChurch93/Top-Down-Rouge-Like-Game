@@ -6,14 +6,14 @@
 // The scene's own memory is small and moves only in tick(): marks whose life began at an event (a damage
 // number, a flash, a ring), and the tick a hazard was first seen. Their age is arithmetic on the rules'
 // tick count, so the same run gives the same lists whatever draw() calls came between.
-import { enemyById, ticksOf } from '../../sim/contract/index';
+import { ZOOM_NONE, enemyById, ticksOf } from '../../sim/contract/index';
 import type { BossFight, Enemy, Hazard, SimEvent, State } from '../../sim/contract/index';
 import {
-  FLAG, FORMS_WITH_HEALTH, MOUNT_HALF_LENGTH_L, blankItem, bodyLook, coinLook, damageNumbersWord, gemLook, hazardLook,
+  FLAG, FORMS_WITH_HEALTH, MOUNT_HALF_LENGTH_L, arenaBandFadesS, arenaWallRisesS, blankItem, bodyLook, coinLook, damageNumbersWord, gemLook, hazardLook, hitFlashMostPerS, hitFlashS,
   pickupLook, pickupSize, propLook, riderRadius, warningLook,
 } from './kinds';
 import type { DrawItem, ItemKind, RingLook } from './kinds';
-import { EFFECT_CAP, LIFE_S, RATIO } from './standin-style';
+import { EFFECT_CAP, LIFE_S, RATIO, healthBarTop } from './standin-style';
 
 type EffectKind = 'trace' | 'spark' | 'burst' | 'ring' | 'number';
 
@@ -49,6 +49,9 @@ interface Effect {
   flags: number;
   /** True when it rides with the rider (a ring round him) and not at a place on the ground. */
   follow: boolean;
+  /** A number's body: the enemy's id (-1 for a mark of no body), and how far over it the number starts, in L. */
+  owner: number;
+  lift: number;
 }
 
 /** The centre of the picture, in L. */
@@ -59,6 +62,9 @@ export interface Camera {
   h: number;
 }
 
+/** The rules' view at a tick, as the model keeps it. */
+interface ViewAt { tick: number; x: number; y: number; w: number; h: number; zoom: number }
+
 const lerp = (a: number, b: number, t: number): number => a + (b - a) * t;
 const clamp01 = (t: number): number => (t < 0 ? 0 : t > 1 ? 1 : t);
 
@@ -68,11 +74,26 @@ export class SceneModel {
 
   private effects: Effect[] = [];
   private nextEffectId = 1;
-  /** An enemy's id to the tick its hit flash ends. */
-  private readonly flashUntil = new Map<number, number>();
+  /** An enemy's id to the tick its last hit flash began. */
+  private readonly flashAt = new Map<number, number>();
+  /** The ticks from one flash of a body to its next, at the least (kinds.ts, hitFlashMostPerS). */
+  private readonly flashEvery = ticksOf(1 / hitFlashMostPerS());
   private riderFlashUntil = 0;
   /** A hazard's id to the tick the scene first saw it: where its tell began. */
   private readonly hazardSeen = new Map<number, number>();
+
+  /** The last locked ring of a boss seen, and the tick its boss died (-1 while it lives): the band's fade. */
+  private ringSeen: { id: number; x: number; y: number; r: number } | null = null;
+  private ringDiedAt = -1;
+  /** The rules' view at the last tick shown to the model and at the one before it: a picture lies between the two. */
+  private viewNow: ViewAt | null = null;
+  private viewBefore: ViewAt | null = null;
+  /** Reduce motion (BALANCE-feel.md l.178): the zoom's ease is a cut. The zoom the cut shows, and the ease in flight. */
+  private reduceMotion = false;
+  private zoomShown = ZOOM_NONE;
+  private easing: 'none' | 'out' | 'back' = 'none';
+  private readonly wallRises = ticksOf(arenaWallRisesS());
+  private readonly bandFades = ticksOf(arenaBandFadesS());
 
   private readonly pool: DrawItem[] = [];
   private used = 0;
@@ -80,7 +101,7 @@ export class SceneModel {
   private readonly bodies: Enemy[] = [];
 
   private readonly life = {
-    flash: ticksOf(LIFE_S.flash),
+    flash: ticksOf(hitFlashS()),
     riderFlash: ticksOf(LIFE_S.riderFlash),
     trace: ticksOf(LIFE_S.trace),
     spark: ticksOf(LIFE_S.spark),
@@ -96,24 +117,70 @@ export class SceneModel {
   reset(): void {
     this.effects = [];
     this.nextEffectId = 1;
-    this.flashUntil.clear();
+    this.flashAt.clear();
     this.riderFlashUntil = 0;
+    this.viewNow = null;
+    this.viewBefore = null;
+    this.zoomShown = ZOOM_NONE;
+    this.easing = 'none';
     this.hazardSeen.clear();
+    this.ringSeen = null;
+    this.ringDiedAt = -1;
   }
 
   // -------------------------------------------------------------------------------------------------
   // The memory: moved here and nowhere else
 
+  /**
+   * Reduce motion on or off. PICK (work/CAMERA.md rule 8 leaves the cut to the drawing; the contract carries
+   * no setting of the player yet): the scene's own option, off until it is set, until the rules' state holds
+   * the setting.
+   */
+  setReduceMotion(on: boolean): void {
+    this.reduceMotion = on;
+  }
+
   /** After each tick of the rules, with the events of that tick. */
   tick(state: State, events: readonly SimEvent[]): void {
     const now = state.clock.tick;
+    // The rules' view of this tick and of the one before: a picture between two ticks lies between the two.
+    const v = state.view;
+    const before = this.viewNow;
+    this.viewBefore = before && before.tick === now - 1 ? before : null;
+    this.viewNow = { tick: now, x: v.x, y: v.y, w: v.w, h: v.h, zoom: v.zoom };
+    // The zoom's ease, read from the rules' zoom of two ticks: it stands (no ease, or the ease's end), it grows
+    // (the ease out to a ring), or it falls with the boss dead or gone (the ease back). Reduce motion's cut
+    // shows the rules' zoom when it stands, holds the zoom it showed through the ease out and so cuts at its
+    // end, and cuts back to 1.00x at the first tick of the ease back. PICK (work/CAMERA.md rule 7, a window
+    // that changes in a fight: the plan gives the cut no rule there): a zoom that falls in a live fight is
+    // held and cut at its end, as one that grows.
+    const zoomBefore = before ? before.zoom : v.zoom;
+    if (v.zoom === zoomBefore) {
+      this.easing = 'none';
+      this.zoomShown = v.zoom;
+    } else if (v.zoom < zoomBefore && (!state.boss || state.boss.stage === 'dead')) {
+      this.easing = 'back';
+      this.zoomShown = ZOOM_NONE;
+    } else {
+      this.easing = 'out';
+    }
+    // The ring of the fight under way, where it locked: remembered for the band's fade after the boss's death.
+    const fight = state.boss;
+    if (fight && fight.ring && fight.ring.locked && fight.stage === 'fight') {
+      this.ringSeen = { id: fight.fight, x: fight.ring.x, y: fight.ring.y, r: fight.ring.r };
+      this.ringDiedAt = -1;
+    }
     for (const e of events) this.onEvent(state, e);
+    if (this.ringSeen && this.ringDiedAt >= 0 && now - this.ringDiedAt >= this.bandFades) {
+      this.ringSeen = null;
+      this.ringDiedAt = -1;
+    }
 
     // Marks whose life is spent, flashes that ended.
     let kept = 0;
     for (const fx of this.effects) if (now - fx.born < fx.life) this.effects[kept++] = fx;
     this.effects.length = kept;
-    for (const [id, until] of this.flashUntil) if (until <= now) this.flashUntil.delete(id);
+    for (const [id, at] of this.flashAt) if (now - at >= this.flashEvery) this.flashAt.delete(id);
 
     // Where each hazard's tell began: the tick it was first seen. One that left is forgotten.
     const hazards = state.hazards;
@@ -125,15 +192,18 @@ export class SceneModel {
     const r = state.rider.pos;
     switch (e.type) {
       case 'enemyHit': {
-        this.flashUntil.set(e.id, e.tick + this.life.flash);
+        // The flash lasts its own length from the hit that began it; a later hit never holds it, and begins
+        // the body's next flash only when the rest of kinds.ts (hitFlashMostPerS) has passed.
+        if (!this.flashAt.has(e.id) || e.tick - this.flashAt.get(e.id)! >= this.flashEvery) this.flashAt.set(e.id, e.tick);
         const slot = state.build.weapons.findIndex((w) => w.item === e.weapon);
         this.add('trace', String(slot < 0 ? 0 : slot), e.tick, this.life.trace, r.x, r.y, e.pos.x, e.pos.y, 0, 0, 0, false);
         this.add('spark', '', e.tick, this.life.spark, e.pos.x, e.pos.y, 0, 0, this.loose, 0, 0, false);
-        if (this.numbered(state, e.id, slot, e.crit)) {
-          this.add('number', '', e.tick, this.life.number, e.pos.x, e.pos.y, 0, 0, this.loose, Math.max(1, Math.round(e.amount)), e.crit ? FLAG.crit : 0, false);
-        }
+        if (this.numbered(state, e.id, slot, e.crit)) this.number(state, e.id, e.tick, e.pos.x, e.pos.y, Math.max(1, Math.round(e.amount)), e.crit);
         break;
       }
+      case 'bossKilled':
+        if (this.ringSeen && this.ringSeen.id === e.fight) this.ringDiedAt = e.tick;
+        break;
       case 'enemyKilled': {
         const body = enemyById(state, e.id);
         this.add('burst', e.form, e.tick, this.life.burst, e.pos.x, e.pos.y, 0, 0, body ? body.radius : this.loose, 0, 0, false);
@@ -178,6 +248,32 @@ export class SceneModel {
     return body !== undefined && (body.form === 'boss' || body.form === 'giant');
   }
 
+  /**
+   * A hit's number. One body wears one figure at a time. PICK (game-plan/BALANCE-feel.md l.153 to l.161 gives
+   * the floors of the screen and says nothing of several numbers on one body; game-plan/GAME-PLAN-settings.md
+   * l.38 says which hits get a number and not where they stand): a hit on a body whose figure still shows is
+   * added to that figure, which starts its rise over again at the new hit's place; a crit among them keeps
+   * the figure a crit's. So the figure over a body is the damage of the blows since it last stood bare. Over a
+   * body with a health bar the figure starts clear of the bar's top.
+   */
+  private number(state: State, enemyId: number, tick: number, x: number, y: number, amount: number, crit: boolean): void {
+    const body = enemyById(state, enemyId);
+    const lift = body && FORMS_WITH_HEALTH.includes(body.form) ? healthBarTop(body.form === 'namedElite', body.radius) : 0;
+    for (const fx of this.effects) {
+      if (fx.kind !== 'number' || fx.owner !== enemyId || tick - fx.born >= fx.life) continue;
+      fx.value += amount;
+      fx.born = tick;
+      fx.x = x;
+      fx.y = y;
+      fx.lift = lift;
+      if (crit) fx.flags |= FLAG.crit;
+      return;
+    }
+    const fx = this.add('number', '', tick, this.life.number, x, y, 0, 0, this.loose, amount, crit ? FLAG.crit : 0, false);
+    fx.owner = enemyId;
+    fx.lift = lift;
+  }
+
   private ring(look: RingLook, tick: number, x: number, y: number, size: number, follow: boolean): void {
     this.add('ring', look, tick, this.life.ring, x, y, 0, 0, size, 0, 0, follow);
   }
@@ -185,10 +281,12 @@ export class SceneModel {
   private add(
     kind: EffectKind, look: string, born: number, life: number, x: number, y: number, x2: number, y2: number,
     size: number, value: number, flags: number, follow: boolean,
-  ): void {
-    // At the cap the oldest gives way: the list is in the order the marks began.
+  ): Effect {
+    // At the cap the oldest gives way: the list is in the order the marks were made.
     if (this.effects.length >= EFFECT_CAP) this.effects.shift();
-    this.effects.push({ kind, id: this.nextEffectId++, look, born, life, x, y, x2, y2, size, value, flags, follow });
+    const fx: Effect = { kind, id: this.nextEffectId++, look, born, life, x, y, x2, y2, size, value, flags, follow, owner: -1, lift: 0 };
+    this.effects.push(fx);
+    return fx;
   }
 
   // -------------------------------------------------------------------------------------------------
@@ -217,15 +315,34 @@ export class SceneModel {
     this.used = 0;
     this.out.length = 0;
 
-    // The camera: the rules' centre, moved with the rider's place between two ticks.
+    // The camera is the rules' view (State.view) and adds no offset of its own: between two ticks it lies
+    // between the view of the tick before and the view of this one, as every body lies between its `prev`
+    // and its `pos`. Where the model was not shown both ticks (a first picture, a state shown by hand) it is
+    // the state's view as it stands.
     const rider = state.rider;
     const rx = lerp(rider.prev.x, rider.pos.x, a);
     const ry = lerp(rider.prev.y, rider.pos.y, a);
     const cam = this.camera;
-    cam.x = state.view.x - (rider.pos.x - rx);
-    cam.y = state.view.y - (rider.pos.y - ry);
-    cam.w = state.view.w;
-    cam.h = state.view.h;
+    const view = state.view;
+    const to = this.viewNow;
+    const from = this.viewBefore;
+    const between = to !== null && from !== null && to.tick === now && to.x === view.x && to.y === view.y && to.w === view.w && to.h === view.h;
+    cam.x = between ? lerp(from.x, view.x, a) : view.x;
+    cam.y = between ? lerp(from.y, view.y, a) : view.y;
+    cam.w = between ? lerp(from.w, view.w, a) : view.w;
+    cam.h = between ? lerp(from.h, view.h, a) : view.h;
+    if (this.reduceMotion && to !== null && to.tick === now) {
+      // Reduce motion: the zoom never eases in the picture. The window at 1.00x times the zoom the cut shows.
+      cam.w = view.base.w * this.zoomShown;
+      cam.h = view.base.h * this.zoomShown;
+      // PICK (work/CAMERA.md rule 6: on the way back the rules' centre goes from the ring to the knight over
+      // the ease): the cut back shows the knight at once, the end of that way, and the rules' centre again
+      // when the ease has ended.
+      if (this.easing === 'back') {
+        cam.x = rx;
+        cam.y = ry;
+      }
+    }
     const halfW = cam.w / 2;
     const halfH = cam.h / 2;
     const seen = (x: number, y: number, size: number): boolean =>
@@ -240,11 +357,22 @@ export class SceneModel {
       this.item('prop', p.id, p.pos.x, p.pos.y, p.radius).look = propLook(p.kind);
     }
 
+    // A boss's ring. In the warning: faint, with the knight. Locked: the wall rises from the tick the warning
+    // ended (PICK, game-plan/ENEMIES-bosses.md l.83, "rises in 0.5 s at the end of the warning": the rise
+    // begins at the lock, when the ring has its place, and not before it). The boss dead: the band alone,
+    // fading, at the place the scene last saw the ring locked.
     const fight = state.boss;
-    if (fight && fight.ring) {
+    if (this.ringSeen && this.ringDiedAt >= 0) {
+      const it = this.item('arena', this.ringSeen.id, this.ringSeen.x, this.ringSeen.y, this.ringSeen.r);
+      it.form = 'dead';
+      it.t = this.bandFades > 0 ? clamp01((now + a - this.ringDiedAt) / this.bandFades) : 1;
+    } else if (fight && fight.ring && fight.stage !== 'dead') {
       const it = this.item('arena', fight.fight, fight.ring.x, fight.ring.y, fight.ring.r);
       it.form = fight.stage;
-      if (fight.ring.locked) it.flags |= FLAG.set;
+      if (fight.ring.locked) {
+        it.flags |= FLAG.set;
+        it.t = this.wallRises > 0 ? clamp01((now + a - fight.warningUntil) / this.wallRises) : 1;
+      }
     }
 
     // Hazards under the bodies: every tell, and every strike that is no shot.
@@ -287,7 +415,8 @@ export class SceneModel {
       const toward = e.vel.x !== 0 ? e.vel.x : rx - x;
       it.facing = toward < 0 ? -1 : 1;
       if (FORMS_WITH_HEALTH.includes(e.form)) it.value = e.maxHp > 0 ? clamp01(e.hp / e.maxHp) : 0;
-      if ((this.flashUntil.get(e.id) ?? 0) > now) it.flags |= FLAG.flash;
+      const flashed = this.flashAt.get(e.id);
+      if (flashed !== undefined && now - flashed < this.life.flash) it.flags |= FLAG.flash;
       if (e.stunUntil > now) it.flags |= FLAG.stunned;
       if (e.slowMult < 1) it.flags |= FLAG.slowed;
       if (!e.targetable) it.flags |= FLAG.untargetable;
@@ -409,6 +538,7 @@ export class SceneModel {
     it.t = t;
     it.value = fx.value;
     it.flags = fx.flags;
+    it.size2 = fx.lift;
   }
 }
 

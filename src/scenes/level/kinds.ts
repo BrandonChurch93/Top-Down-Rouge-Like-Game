@@ -1,6 +1,6 @@
 // The kinds of things the scene draws, and the looks inside a kind. No PixiJS here: the model and the
 // tests read this file. A kind or a look the tables lack throws by name: nothing is ever drawn as nothing.
-import { catalogue, settingNumber, settingNumbers, settingWord } from '../../data/index';
+import { catalogue, planTable, proseNumber, settingNumber, settingNumbers, settingWord } from '../../data/index';
 import { CAP_ROW_NAMES } from '../../sim/contract/index';
 import type { DamageClass, EnemyForm } from '../../sim/contract/index';
 
@@ -303,4 +303,67 @@ export function lineFloorPt(): number {
  */
 export function numberFloorPt(): number {
   return settingNumber('status_icon_min_pt');
+}
+
+// ---------------------------------------------------------------------------------------------------
+// A hit's flash
+
+/** The one number a pattern finds in the cells of the plan's table of what Reduce Motion changes (game-plan/GAME-PLAN-settings.md l.93 on). */
+function flashCell(pattern: RegExp, what: string): number {
+  for (const table of planTable('GAME-PLAN-settings').tables) {
+    for (const row of table.rows) {
+      for (const cell of row) {
+        const found = pattern.exec(cell);
+        if (found) {
+          const n = Number(found[1]);
+          if (!(n > 0)) throw new Error(`The plan's ${what} is no number above 0: "${found[0]}" (game-plan/GAME-PLAN-settings.md)`);
+          return n;
+        }
+      }
+    }
+  }
+  throw new Error(`The plan's tables of game-plan/GAME-PLAN-settings.md hold no ${what}`);
+}
+
+/**
+ * The seconds a hit body's flash lasts: "enemies play 0.05 s `HitFlash`" (game-plan/GAME-PLAN-settings.md
+ * l.97; the same in game-plan/ENEMIES-animation.md l.112). No setting and no data view holds it yet: it is
+ * read from the plan's own cell.
+ */
+export function hitFlashS(): number {
+  return flashCell(/(\d+(?:\.\d+)?) s `HitFlash`/, "length of an enemy's `HitFlash`");
+}
+
+/**
+ * The most flashes one body shows in a second. PICK (game-plan/GAME-PLAN-settings.md l.96 and l.97 give the
+ * flash its length and no rest between two flashes of one body; game-plan/ENEMIES-behaviours.md l.588 says a
+ * bright pulse is "never a strobe"): the cap the same row of the plan gives its other pulse, the boss
+ * warning's, "(up to 1/s)". A body hit over and over wears its own colours between two flashes; every hit
+ * still leaves its trace, its spark and its number.
+ */
+export function hitFlashMostPerS(): number {
+  return flashCell(/pulse \(up to (\d+(?:\.\d+)?)\/s\)/, "most pulses a second");
+}
+
+// ---------------------------------------------------------------------------------------------------
+// A boss's ring
+
+/** The width of the ring's band, outside its wall, in L (game-plan/BALANCE-feel.md l.132). */
+export function arenaBandL(): number {
+  return proseNumber('boss_arena_band_L');
+}
+
+/** The strength of the band in the boss's warning, as a share of its whole (game-plan/ENEMIES-bosses.md l.78). */
+export function arenaWarningShare(): number {
+  return proseNumber('boss_arena_warning_band_strength_share');
+}
+
+/** The seconds the wall takes to rise at the end of the warning (game-plan/ENEMIES-bosses.md l.83). */
+export function arenaWallRisesS(): number {
+  return proseNumber('boss_arena_wall_rises_s');
+}
+
+/** The seconds the band takes to fade when the boss dies (game-plan/ENEMIES-bosses.md l.86). */
+export function arenaBandFadesS(): number {
+  return proseNumber('boss_arena_band_fades_s');
 }
