@@ -1,0 +1,161 @@
+// The unit shapes of the stand-in art, drawn once by code as PixiJS graphics contexts and laid many times
+// by the view. Every shape is white: its colour is the tint of the part that wears it, so the `standins`
+// view can lay one flag colour over all. No typeface, no picture file: a digit is seven strokes.
+//
+// STAND-IN: these shapes end with the stand-in art (STAND-INS.md).
+import { GraphicsContext } from 'pixi.js';
+import { STATIC_SHAPES } from './table';
+import type { DynamicShape, StaticShape } from './table';
+
+const WHITE = 0xffffff;
+const TAU = Math.PI * 2;
+
+/** The corners of a round of radius 1: enough of them to read as a circle at the size of a boss ring. */
+function round(corners: number, radius = 1): number[] {
+  const pts: number[] = [];
+  for (let i = 0; i < corners; i++) {
+    const a = (i / corners) * TAU;
+    pts.push(Math.cos(a) * radius, Math.sin(a) * radius);
+  }
+  return pts;
+}
+
+/** A band between two radii from one angle to another, as one outline. */
+function band(inner: number, outer: number, from: number, to: number, steps: number): number[] {
+  const pts: number[] = [];
+  for (let i = 0; i <= steps; i++) {
+    const a = from + ((to - from) * i) / steps;
+    pts.push(Math.cos(a) * outer, Math.sin(a) * outer);
+  }
+  if (inner <= 0) {
+    pts.push(0, 0);
+    return pts;
+  }
+  for (let i = steps; i >= 0; i--) {
+    const a = from + ((to - from) * i) / steps;
+    pts.push(Math.cos(a) * inner, Math.sin(a) * inner);
+  }
+  return pts;
+}
+
+/** A whole ring between two radii: bands laid end to end, so no outline has a hole. */
+function ringOf(ctx: GraphicsContext, inner: number, outer: number, bands: number, stepsEach: number): void {
+  for (let i = 0; i < bands; i++) ctx.poly(band(inner, outer, (i / bands) * TAU, ((i + 1) / bands) * TAU, stepsEach)).fill(WHITE);
+}
+
+/** Dashes of a ring: every other band. */
+function dashesOf(ctx: GraphicsContext, inner: number, outer: number, dashes: number, stepsEach: number): void {
+  for (let i = 0; i < dashes; i++) ctx.poly(band(inner, outer, ((i + 0.2) / dashes) * TAU, ((i + 0.8) / dashes) * TAU, stepsEach)).fill(WHITE);
+}
+
+// A digit in a box 1 tall and 0.5 wide, of seven strokes: a top, b upper right, c lower right, d bottom,
+// e lower left, f upper left, g middle.
+const STROKE = 0.13;
+const SEGMENTS: Record<string, [number, number, number, number]> = {
+  a: [-0.25, -0.5, 0.5, STROKE],
+  b: [0.25 - STROKE, -0.5, STROKE, 0.5],
+  c: [0.25 - STROKE, 0, STROKE, 0.5],
+  d: [-0.25, 0.5 - STROKE, 0.5, STROKE],
+  e: [-0.25, 0, STROKE, 0.5],
+  f: [-0.25, -0.5, STROKE, 0.5],
+  g: [-0.25, -STROKE / 2, 0.5, STROKE],
+};
+const DIGIT_STROKES = ['abcdef', 'bc', 'abged', 'abgcd', 'fgbc', 'afgcd', 'afgedc', 'abc', 'abcdefg', 'abcdfg'];
+
+function digit(ctx: GraphicsContext, n: number): void {
+  for (const seg of DIGIT_STROKES[n]!) {
+    const [x, y, w, h] = SEGMENTS[seg]!;
+    ctx.rect(x, y, w, h).fill(WHITE);
+  }
+}
+
+// A tile of the ground's pattern in a cell of side 1: tufts of three blades, a few pebbles. Where they lie
+// is the stand-in's look and nothing of the game.
+const TUFTS: readonly (readonly [number, number][])[] = [
+  [[-0.32, -0.3], [0.18, -0.36], [0.36, 0.08], [-0.12, 0.2], [-0.38, 0.38], [0.1, 0.42]],
+  [[-0.4, -0.1], [-0.05, -0.38], [0.3, -0.2], [0.22, 0.3], [-0.22, 0.34]],
+  [[-0.28, -0.4], [0.4, -0.38], [0.02, -0.05], [-0.4, 0.16], [0.34, 0.36], [-0.06, 0.4], [0.2, 0.1]],
+];
+const PEBBLES: readonly (readonly [number, number][])[] = [
+  [[0.3, -0.12]],
+  [[-0.3, 0.1], [0.4, 0.06]],
+  [[-0.14, -0.2]],
+];
+
+function tile(ctx: GraphicsContext, n: number): void {
+  const blade = 0.035;
+  for (const [x, y] of TUFTS[n]!) {
+    ctx.poly([x - blade, y, x - blade * 2.2, y - blade * 2.4, x - blade * 0.3, y]).fill(WHITE);
+    ctx.poly([x - blade * 0.5, y, x, y - blade * 3.2, x + blade * 0.5, y]).fill(WHITE);
+    ctx.poly([x + blade * 0.3, y, x + blade * 2.2, y - blade * 2.4, x + blade, y]).fill(WHITE);
+  }
+  for (const [x, y] of PEBBLES[n]!) ctx.poly(round(8, 0.022).map((v, i) => v + (i % 2 === 0 ? x : y))).fill(WHITE);
+}
+
+const BUILD: Record<StaticShape, (ctx: GraphicsContext) => void> = {
+  // A disc for the many small things (a body, a coin): few corners, since each is laid hundreds of times a picture.
+  disc: (ctx) => { ctx.poly(round(24)).fill(WHITE); },
+  // A disc for the few large things (a hit shape's circle): corners enough to read as round at any reach.
+  discBig: (ctx) => { ctx.poly(round(72)).fill(WHITE); },
+  // Half a disc, its flat side on the y axis and its round side toward +x: the end of a capsule.
+  half: (ctx) => { ctx.poly(band(0, 1, -Math.PI / 2, Math.PI / 2, 20).slice(0, -2)).fill(WHITE); },
+  edge: (ctx) => ringOf(ctx, 0.86, 1, 4, 12),
+  edgeThin: (ctx) => ringOf(ctx, 0.95, 1, 4, 14),
+  dash: (ctx) => dashesOf(ctx, 0.88, 1, 10, 3),
+  arena: (ctx) => ringOf(ctx, 0.985, 1, 8, 16),
+  arenaDash: (ctx) => dashesOf(ctx, 0.985, 1, 40, 3),
+  box: (ctx) => { ctx.rect(-0.5, -0.5, 1, 1).fill(WHITE); },
+  tri: (ctx) => { ctx.poly([0.5, 0, -0.5, -0.5, -0.5, 0.5]).fill(WHITE); },
+  diamond: (ctx) => { ctx.poly([0, -0.5, 0.36, 0, 0, 0.5, -0.36, 0]).fill(WHITE); },
+  tile0: (ctx) => tile(ctx, 0),
+  tile1: (ctx) => tile(ctx, 1),
+  tile2: (ctx) => tile(ctx, 2),
+  d0: (ctx) => digit(ctx, 0),
+  d1: (ctx) => digit(ctx, 1),
+  d2: (ctx) => digit(ctx, 2),
+  d3: (ctx) => digit(ctx, 3),
+  d4: (ctx) => digit(ctx, 4),
+  d5: (ctx) => digit(ctx, 5),
+  d6: (ctx) => digit(ctx, 6),
+  d7: (ctx) => digit(ctx, 7),
+  d8: (ctx) => digit(ctx, 8),
+  d9: (ctx) => digit(ctx, 9),
+};
+
+/** The contexts of the static shapes, made once for a view. */
+export function makeStaticShapes(): Record<StaticShape, GraphicsContext> {
+  const out = {} as Record<StaticShape, GraphicsContext>;
+  for (const name of STATIC_SHAPES) {
+    const ctx = new GraphicsContext();
+    BUILD[name](ctx);
+    // Many small parts go to the card in one batch.
+    ctx.batchMode = 'batch';
+    out[name] = ctx;
+  }
+  return out;
+}
+
+/**
+ * A shape made for its numbers, of outer radius 1 at angle 0: an annulus by its inner share (p0); a sector
+ * by its half angle in radians (p0) and its inner share (p1).
+ */
+export function makeDynamicShape(shape: DynamicShape, p0: number, p1: number): GraphicsContext {
+  const ctx = new GraphicsContext();
+  if (shape === 'annulus') {
+    const inner = Math.min(Math.max(p0, 0), 1);
+    if (inner <= 0) ctx.poly(round(64)).fill(WHITE);
+    else ringOf(ctx, inner, 1, 8, 12);
+  } else {
+    const half = Math.min(Math.max(p0, 0), Math.PI);
+    const steps = Math.max(2, Math.ceil((half * 2) / (Math.PI / 24)));
+    // Bands of a right angle at most, so no outline bends back on itself.
+    const bands = Math.max(1, Math.ceil((half * 2) / (Math.PI / 2)));
+    const each = Math.max(1, Math.ceil(steps / bands));
+    const inner = Math.min(Math.max(p1, 0), 1);
+    for (let i = 0; i < bands; i++) {
+      ctx.poly(band(inner, 1, -half + (half * 2 * i) / bands, -half + (half * 2 * (i + 1)) / bands, each)).fill(WHITE);
+    }
+  }
+  ctx.batchMode = 'batch';
+  return ctx;
+}

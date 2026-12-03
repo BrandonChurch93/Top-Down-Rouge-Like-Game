@@ -4,12 +4,12 @@
 // ctx.modules.enemies.spawn and reads bodies by their data ids.
 import { enemyById } from '../contract/index';
 import type { Ctx, DataId, DirectorModule, Enemy, EnemyForm, JsonObject, LevelData, State, Vec } from '../contract/index';
-import { baseHp, bodyRadius, budgetAt, eliteSlots, hpGrowth, inClearWindow, lessonBeatS, minutePlan, owedCounts, owedSlot, taughtBodies } from './plan-of-level';
+import { baseHp, bodyRadius, budgetAt, eliteSlots, hpGrowth, inClearWindow, minutePlan, owedCounts, owedSlot, taughtBodies } from './plan-of-level';
 import type { MinutePlan } from './plan-of-level';
-import { stampedeLaneWidthL } from './plan';
+import { lessonBeatS, stampedeLaneWidthL } from './plan';
 
 export * from './plan-of-level';
-export { eliteSlotBodies, stampedeLaneWidthL } from './plan';
+export { eliteSlotBodies, lessonBeatS, stampedeLaneWidthL } from './plan';
 
 /** The events that run (ruling O4): the stampede, the ring and the ambush; no gold runner before level 6. */
 export const EVENT_KINDS = ['stampede', 'ring', 'ambush'] as const;
@@ -312,7 +312,7 @@ export const director: DirectorModule = {
       const first = own.minute < state.clock.minute;
       own.minute = state.clock.minute;
       own.arrivals = plan.slots.map(() => 0);
-      if (plan.lessonBeat && first) own.lessonUntil = tick + ctx.ticks(lessonBeatS(data));
+      if (plan.lessonBeat && first) own.lessonUntil = tick + ctx.ticks(lessonBeatS());
     }
 
     // The elites: a held one returns, one every elite_return_gap_s; a due one arrives outside the clear windows.
