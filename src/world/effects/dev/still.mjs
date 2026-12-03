@@ -401,6 +401,15 @@ try {
       for (const b of best) { if (said.every((o) => Math.abs(o.tick - b.tick) > lifeTicks)) said.push(b); if (said.length === 6) break; }
       console.log(`effects still: ${name}: ridden to tick ${last.tick} (${last.end}), ${kills.length} deaths about the view; the ticks with the most young deaths: ${said.map((b) => `${b.tick} (${b.n})`).join(', ')}`);
       for (const [look, ticks] of Object.entries(lights)) console.log(`effects still: ${name}: ${look}: ${ticks.length} in the view; the first: ${ticks.slice(0, 12).join(', ')}${look === 'gem' ? `; the last: ${ticks.slice(-6).join(', ')}` : ''}`);
+      // the Smite's hits: every tick with its count, into a file (the rays' sheet picks its ticks there)
+      for (const kind of ['smite', 'bigHit']) {
+        if (!lights[kind]) continue;
+        const by = {};
+        for (const t of lights[kind]) by[t] = (by[t] ?? 0) + 1;
+        writeFileSync(`${OUT}/${kind}-${name}.json`, JSON.stringify({ from, to: last.tick, seed, hits: lights[kind].length, byTick: by }));
+        const most = Object.entries(by).sort((x, y) => y[1] - x[1] || Number(x[0]) - Number(y[0])).slice(0, 8);
+        console.log(`effects still: ${name}: ${kind}: the ticks with the most: ${most.map(([t, n]) => `${t} (${n})`).join(', ')}`);
+      }
       await w.context.close();
     }
   }
@@ -411,6 +420,9 @@ try {
       await w.page.evaluate(([b, p, q]) => window.effectsDev.set(b, p, q), [blood, brightness, quality]);
       // --ringas level:revive: the scene's ring of the first look is painted by the painter of the second (dev.ts, ringAs): said in the still's facts
       const ringAs = typeof a.ringas === 'string' ? a.ringas.split(':') : null;
+      // --smites event|all: the Smite's rays where main's scene lists a plain spark (dev.ts, smites): said in the still's facts
+      const smites = typeof a.smites === 'string' ? a.smites : null;
+      if (smites) await w.page.evaluate(([m]) => window.effectsDev.smites(m), [smites]);
       if (ringAs) await w.page.evaluate(([l, o]) => window.effectsDev.ringAs(l, o), ringAs);
       const got = await w.page.evaluate(([t]) => window.effectsDev.rideToTick(t), [tick]);
       if (got.end !== 'reached') { failed = true; console.error(`effects still: ${name}: tick ${tick} was not reached (${got.end})`); }
@@ -422,7 +434,7 @@ try {
       for (const mode of ['painted', 'standin']) {
         const shot = await w.page.evaluate(([on]) => { window.effectsDev.paint(on); const counts = window.effectsDev.show(0); return { url: window.effectsDev.png(0), counts }; }, [mode === 'painted']);
         const file = `${OUT}/level-${name}-t${tick}-${mode}${blood ? '' : '-blood-off'}${brightness === 100 ? '' : `-b${brightness}`}${quality === 'high' ? '' : `-${quality}`}.png`;
-        facts.push({ file, window: name, width: w.width, height: w.height, seed, tick: got.tick, bodies: got.enemies, pxPerL: got.pxPerL, mode, blood, brightnessPct: brightness, quality, counts: shot.counts, want, ...(ringAs ? { ringAs: { look: ringAs[0], paintedAs: ringAs[1], by: 'the dev page: not the look of that event' } } : {}), ...(stunned ? { stun: stunned } : {}), recent, inView: bodies, sha256: save(file, shot.url) });
+        facts.push({ file, window: name, width: w.width, height: w.height, seed, tick: got.tick, bodies: got.enemies, pxPerL: got.pxPerL, mode, blood, brightnessPct: brightness, quality, counts: shot.counts, want, ...(smites ? { smites: { mode: smites, by: 'the dev page: main\'s scene lists no look smite yet' } } : {}), ...(ringAs ? { ringAs: { look: ringAs[0], paintedAs: ringAs[1], by: 'the dev page: not the look of that event' } } : {}), ...(stunned ? { stun: stunned } : {}), recent, inView: bodies, sha256: save(file, shot.url) });
         console.log(`effects still: ${file}  ${w.width}x${w.height}  tick ${got.tick}, bodies ${got.enemies}, ${got.pxPerL.toFixed(2)} px a L; in the last half second: deaths ${recent.filter((d) => d.type === 'kill').length}, hits ${recent.filter((d) => d.type === 'hit').length}; stand-ins ${shot.counts.standIns}, pictures ${shot.counts.pictures}`);
       }
       await w.page.evaluate(() => { window.effectsDev.paint(true); window.effectsDev.stunHere(0); });
@@ -446,7 +458,7 @@ try {
         const on = await w.page.evaluate(([x]) => window.effectsDev.rideToTick(x), [t]);
         const shot = await w.page.evaluate(() => { const counts = window.effectsDev.show(0); return { url: window.effectsDev.png(0), counts, inView: window.effectsDev.bodies() }; });
         const file = `${OUT}/level-${name}-t${t}-painted.png`;
-        facts.push({ file, window: name, width: w.width, height: w.height, seed, tick: on.tick, bodies: on.enemies, pxPerL: on.pxPerL, mode: 'painted', blood, brightnessPct: brightness, counts: shot.counts, want, ...(ringAs ? { ringAs: { look: ringAs[0], paintedAs: ringAs[1], by: 'the dev page: not the look of that event' } } : {}), ...(pulsed ? { pulse: pulsed } : {}), inView: shot.inView, sha256: save(file, shot.url) });
+        facts.push({ file, window: name, width: w.width, height: w.height, seed, tick: on.tick, bodies: on.enemies, pxPerL: on.pxPerL, mode: 'painted', blood, brightnessPct: brightness, counts: shot.counts, want, ...(smites ? { smites: { mode: smites, by: 'the dev page: main\'s scene lists no look smite yet' } } : {}), ...(ringAs ? { ringAs: { look: ringAs[0], paintedAs: ringAs[1], by: 'the dev page: not the look of that event' } } : {}), ...(pulsed ? { pulse: pulsed } : {}), inView: shot.inView, sha256: save(file, shot.url) });
         console.log(`effects still: ${file}  ${w.width}x${w.height}  tick ${on.tick}`);
       }
       if (clipS > 0 && name === 'wide') {

@@ -18,6 +18,7 @@ import { BELL_PART_SETTING, BULWARK_PART_SETTING, CENSER, CENSER_PART_SETTING, C
 import type { DeathFacts, EffectSettings, FrameBook } from './steel';
 import { RINGS_PART_SETTING, RING_LOOKS, ringLight } from './rings';
 import type { RingLook } from './rings';
+import { smiteSpark } from './smite';
 import { ARROW_PART_SETTING, FLAIL_PART_SETTING, LANCE_PART_SETTING, SUNDER_PART_SETTING, arrowFlight, flailBall, lanceThrust, sunderBurst } from './starters';
 import { bigDeathSpray as steelBigSpray, guardSpark, hitSpark, PART, steelDeath } from './steel';
 import { WINGS, mutationShapeLines, sporePuff, stormSparks, trailFire } from './mutations';
@@ -138,6 +139,11 @@ export function curseLifeTicks(): number {
 }
 export function cursePainter(book: FrameBook): WorldPainter {
   return curseVine(book, effects, settingNumber(CURSE_PART_SETTING));
+}
+
+/** The painter of the spark of a hit that took the Smite bonus (the scene's look `smite`), over a frame book. */
+export function smiteSparkPainter(book: FrameBook): WorldPainter {
+  return smiteSpark(book, effects, paintedForL());
 }
 
 /** The painter of one of the field's small lights (a gem or a pickup taken, a chest dropped, a heal, a level, a revive) over a frame book. */

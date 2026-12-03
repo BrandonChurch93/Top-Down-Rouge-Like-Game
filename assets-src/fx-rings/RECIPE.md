@@ -64,6 +64,28 @@ The lead's ruling of Dec 3, 2026, 12:32 PM MT: "heal, level and revive are plain
   - Flicker or pop: not judged; these are stills, no clip was made.
   - The other three windows: not made for this sheet.
 
+## The Smite's rays (R76): the starburst laid at a hit (Dec 3, 2026, 1:50 PM MT; a sheet before the rev)
+
+The lead's order of Dec 3, 2026, 12:32 PM MT: "you lay the short burst of rays (GAME-PLAN-systems.md l.177) in the rev after R72, a sheet first." The plan's line, read: `game-plan/GAME-PLAN-systems.md` l.177, the row Smite (Holy): "To be drawn: a short burst of rays at the hit".
+
+- NO NEW TAKE AND NO NEW FRAME: the rays are the frame `burst` of this part as it is packed today (the gold starburst of `original/t1_rings.png`, generated, `gpt_image_2_6_flare`, sha256 `ccc63d92286e5a51a092d1785d5a29d597fee60b2bbfa6b080359dfbad950e50`).
+- THE PAINTER: `smiteSpark` of `src/world/effects/smite.ts` (l.45), for the scene's spark of the look `smite` (the scene's rev 8, 05e31912 of agent/scene-29, not on main). Tests: `tests/world/effects/smite.test.ts` (9). NOT named in `installEffects()` yet: after the lead's word.
+- PICKS (`smite.ts`, `SMITE_LOOK`; shares, a count; no length, speed or time of the game):
+  - PICK (l.30, `across: 4.6`): from tip to tip 4.6 of the radius the hit's pieces are painted for (`enemy_fodder_body_radius_L`); a plain spark is about 3 of them. Larger than a plain hit, smaller than an elite's body.
+  - PICK (l.32, l.33, `from`, `out`): the rays shoot out from 0.45 of their width to the whole in the first half of the spark's life.
+  - PICK (l.35, `ends: 0.85`): gone before the spark's life ends: short. The life is the scene's (`LIFE_S.spark`, `src/scenes/level/standin-style.ts`): 9 ticks.
+  - PICK (l.37, `turns: 12`): the rays stand at one of twelve turns by the item's id.
+  - PICK (in place of the plain spark, not over it): one light at a hit; the rays have a white heart of their own.
+  - PICK (l.57, the place): where a plain spark stands, `LOOK.hitLift` of `steel.ts` (l.60) above the hit's place. The spark's item carries no size of the body.
+- THE STILLS AND THE SHEET (`smite_proof.py`, the commands whole in its head): `proof/Dusk Knight - The Smite Rays At The Hit On An Elite At Play Size Tick By Tick Beside The Plain Spark And A Crowd Not The Rules Smite Not In Main Yet - 2400x4026.jpg`; `proof/Dusk Knight - The Smite Rays On The Hits On An Elite In The Crowd Tick 11313 With 139 Bodies Wide Not The Rules Smite Not In Main Yet - 1920x1080.png`. The real rules ridden by the dev page's own rider, seed 20261202, the wide window; NOT a committed replay.
+- NOT THE RULES' SMITE: MEASURED on that ride, ticks 300 to 11700: no event says smite (the ride with `--want censer` ends at tick 11701 with the Censer and the Lance at rank 2; Smite comes at rank 3). The dev page (`dev.ts`, `smites`, l.413; `--smites big`) lays the rays on the spark of every hit that no guard halved on an elite, a giant, a boss or a part, the bodies a Smite acts on (`src/sim/weapons/frame.ts` l.494, `isBig`): 31 such hits in the view on that ride.
+- WHAT A FRESH EYE WOULD FAULT (kinds of `kit/FAULTS.md`; no number):
+  - One thing reads as another: the same gold starburst is a chest dropped, a level earned and a revive; a Smite's is told by its place (on an enemy), its size and its nine ticks, not by its shape.
+  - Covers what must be read / parts pass through each other: on an elite the hit's place is at his feet, so the rays stand low on him, as the plain spark does; in the first two ticks his white hit flash lies under them and they are a gold star on white.
+  - Does not match the approved picture: FX5-3's Holy attack is a ring of rays with motes; this is the tool's smooth starburst.
+  - Flicker or pop: not judged, no clip. A Censer of rank 3 pulses on every big body in its round: how often is not seen on a ride.
+  - The other three windows: not made.
+
 ## What a fresh eye would fault (no number until the comparison sets exist)
 
 By the kinds of `kit/FAULTS.md`, on the two sheets of `proof/`:

@@ -31,7 +31,7 @@ import { ANY, enter, entered, frame, frameInfo, install, lookFor, register, unre
 import type { WorldDoor } from '../../index';
 import { PAINTED } from '../../bodies/index';
 import { regularBody, regularPainter } from '../../bodies/regular';
-import { HOOK_CARD, hookSwingPainter, GUARD, PACK, mutationLines, trailBandL, trailStampTicks, weaponLines, deathFacts, arrowPainter, bellPainter, bigDeathSpray, bulwarkPainter, censerPainter, cursePainter, effects, fireballBlastPainter, fireballFlightPainter, flailPainter, greatswordPainter, hornPainter, installEffects, ringPainter, lancePainter, sunderLifeTicks, sunderPainter, paintedForL, setEffects } from '../index';
+import { HOOK_CARD, hookSwingPainter, smiteSparkPainter, GUARD, PACK, mutationLines, trailBandL, trailStampTicks, weaponLines, deathFacts, arrowPainter, bellPainter, bigDeathSpray, bulwarkPainter, censerPainter, cursePainter, effects, fireballBlastPainter, fireballFlightPainter, flailPainter, greatswordPainter, hornPainter, installEffects, ringPainter, lancePainter, sunderLifeTicks, sunderPainter, paintedForL, setEffects } from '../index';
 import { guardSpark, hitSpark, steelDeath } from '../steel';
 import { MUTATION_FIRE, trailFire } from '../mutations';
 import { RING_LOOKS } from '../rings';
@@ -153,6 +153,15 @@ function need(): Sim {
 
 /** The deaths and the hits of the steps ridden since the last call of `deaths()`: tick, place, guarded. */
 let seen: { type: string; tick: number; x: number; y: number; guarded: boolean }[] = [];
+/** The places of the hits whose event said smite, by the tick of the hit: what `smites` reads (the scene of main lists no look `smite` yet). */
+const smiteAt = new Map<string, number>();
+const placeKey = (x: number, y: number): string => `${x.toFixed(4)},${y.toFixed(4)}`;
+/** `smites`: 'off', 'event' (the sparks of the hits whose event said smite) or 'all' (every plain spark: not the rules). */
+let smiteMode: 'off' | 'event' | 'big' | 'all' = 'off';
+/** The forms a Smite acts on (src/sim/weapons/frame.ts, isBig: an elite, a named elite, a giant, a boss, a boss's part). */
+const SMITE_FORMS: readonly string[] = ['elite', 'namedElite', 'giant', 'boss', 'part'];
+/** The places of the hits no guard halved on a body of those forms, by the tick of the hit: what `smites('big')` reads. Not the rules' Smite. */
+const bigHitAt = new Map<string, number>();
 
 // ---- the strip ----
 let app: Application | null = null;
@@ -178,7 +187,13 @@ type SwingMoment = { cut: 1 | 2 | 3; rank: number; t: number; shape?: boolean; b
 
 /** The rings a sheet asked to see painted as another look (`ringAs`): laid again after every `installEffects()`. */
 const ringsAs = new Map<RingLook, RingLook>();
-function reRing(): void { for (const [look, as] of ringsAs) register('ring', look, ANY, ringPainter(as, frameInfo)); }
+function reRing(): void {
+  for (const [look, as] of ringsAs) register('ring', look, ANY, ringPainter(as, frameInfo));
+  if (smiteMode === 'off') return;
+  const plain = hitSpark(frameInfo, effects, paintedForL());
+  const rays = smiteSparkPainter(frameInfo);
+  register('spark', '', ANY, (item, sink) => { (smiteMode === 'all' || (smiteMode === 'big' ? bigHitAt : smiteAt).has(placeKey(item.x, item.y)) ? rays : plain)(item, sink); });
+}
 
 const effectsDev = {
   width, height,
@@ -252,11 +267,19 @@ const effectsDev = {
     for (let steps = 0; steps < 2 * tick + hz; steps++) {
       if (sim.state.clock.tick >= tick) { end = 'reached'; break; }
       if (sim.state.run.end !== null) { end = 'runOver'; break; }
+      // the forms of the bodies before the step: a body a hit kills is gone after it
+      const formOf = new Map<number, string>();
+      for (const e of sim.state.enemies) formOf.set(e.id, e.form);
       const report = sim.step(replayInputs ? replayInputs.get(played) ?? [] : inputs(sim.state, hz));
       played += 1;
       for (const e of report.events) {
         if (e.type === 'enemyKilled') seen.push({ type: 'kill', tick: e.tick, x: e.pos.x, y: e.pos.y, guarded: false });
-        else if (e.type === 'enemyHit') seen.push({ type: 'hit', tick: e.tick, x: e.pos.x, y: e.pos.y, guarded: e.guarded === true });
+        else if (e.type === 'enemyHit') {
+          seen.push({ type: 'hit', tick: e.tick, x: e.pos.x, y: e.pos.y, guarded: e.guarded === true });
+          // a Smite's hit, as the scene's rev 8 reads it (kinds.ts, SPARK_SMITE: the guard's look where a guard halved it)
+          if (e.guarded !== true && SMITE_FORMS.includes(formOf.get(e.id) ?? '')) { bigHitAt.set(placeKey(e.pos.x, e.pos.y), e.tick); seen.push({ type: 'bigHit', tick: e.tick, x: e.pos.x, y: e.pos.y, guarded: false }); }
+          if (e.smite === true && e.guarded !== true) { smiteAt.set(placeKey(e.pos.x, e.pos.y), e.tick); seen.push({ type: 'smite', tick: e.tick, x: e.pos.x, y: e.pos.y, guarded: false }); }
+        }
         // the field's small lights: where the scene lays each ring (src/scenes/level/model.ts, onEvent)
         else if (e.type === 'pickupCollected') seen.push({ type: e.kind === 'gem' ? 'gem' : 'pickup', tick: e.tick, x: e.pos.x, y: e.pos.y, guarded: false });
         else if (e.type === 'chestDropped') seen.push({ type: 'chest', tick: e.tick, x: e.pos.x, y: e.pos.y, guarded: false });
@@ -380,6 +403,14 @@ const effectsDev = {
    * moment of a revive). The same look twice names its own painter again. Said in the still's facts.
    */
   ringAs(look: RingLook, as: RingLook): boolean { ringsAs.set(look, as); reRing(); return true; },
+  /**
+   * For a sheet alone: the Smite's rays where the scene of main lists a plain spark. 'event': the sparks of
+   * the hits whose event said smite and that no guard halved (what the scene's rev 8, not on main, lists with
+   * the look `smite`); 'big': the sparks of the hits no guard halved on an elite, a giant, a boss or a part,
+   * the bodies a Smite acts on (not the rules: for a ride whose knight holds no weapon of the Smite's rank);
+   * 'all': every plain spark (not the rules: to see many at once); 'off': main as it is.
+   */
+  smites(mode: 'off' | 'event' | 'big' | 'all'): string { smiteMode = mode; if (mode === 'off') installEffects(); reRing(); return smiteMode; },
   /**
    * MEASURED off the rules' state at this tick: the living bodies whose own act is in `strike`, all of them
    * and those of form regular that play the Hook, and of these the ones in the window, each with its id, the

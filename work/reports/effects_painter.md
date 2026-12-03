@@ -1,5 +1,17 @@
 # effects_painter: report (newest on top)
 
+## The Smite's rays (R76): a sheet, before the rev
+
+Written 1:50 PM MT, Thursday December 3 2026 (started 2:32 AM MT). Ordered by the lead at 12:32 PM MT: "you lay the short burst of rays (GAME-PLAN-systems.md l.177) in the rev after R72, a sheet first." Branch `agent/world-effects`, on top of 3acce49e.
+
+- WHAT IS BUILT: `src/world/effects/smite.ts` (`smiteSpark`) for the scene's spark of the look `smite` (the scene's rev 8, 05e31912 of agent/scene-29, not on main): the gold starburst of `fx-rings` (frame `burst`, as packed today; generated, `gpt_image_2_6_flare`) laid as light where a plain spark stands, in place of it; it shoots out in the first half of the spark's life and is gone by 0.85 of it. `tests/world/effects/smite.test.ts` (9). `smiteSparkPainter` in `index.ts`. NOT named in `installEffects()`: after the lead's word. No new take, no new frame, nothing for Q1.
+- THE SHEET AND THE CROWD STILL: `assets-src/fx-rings/proof/` (two files named in the recipe's section "The Smite's rays"; `smite_proof.py`). Rows: main's plain spark and the rays on the same eight ticks of the same hit on the Ironclad Captain at 100 percent, three ticks of each at 300, a whole window with 139 bodies.
+- NOT THE RULES' SMITE: MEASURED on the dev page's own ride (seed 20261202, ticks 300 to 11700, NOT a committed replay): no event says smite; with `--want censer` the ride ends at tick 11701 with the Censer and the Lance at rank 2. The dev page lays the rays on the spark of every hit no guard halved on an elite, a giant, a boss or a part (`--smites big`; 31 such hits in the view). Said on the sheet and in the stills' facts.
+- MEASURED: quick list (tests/world/effects, tests/engine-math.test.ts, tests/no-clock.test.ts) 14 files, 230 passed, 1 expected fail, 0 failed; `npx tsc --noEmit` clean. The whole test and the build were NOT run: a sheet.
+- THE FRESH EYE (whole in the recipe): the same starburst is a chest, a level and a revive (told by place, size and nine ticks); on an elite the rays stand low, at the hit's place by his feet, on his white hit flash for two ticks; not FX5-3's brush; no clip; one window.
+- PICKS: 6 (the width, the shooting out, the end, the twelve turns, in place of the plain spark, the place), each with file and line in the recipe.
+- OPEN: a ride whose knight holds a weapon of the Smite's rank (the same want as the ride to Steel 3); how often a rank 3 Censer's pulses lay rays on one boss.
+
 ## A heal, a level earned and a revive redrawn inside LR290 and LR328: a sheet, before the rev
 
 Written 1:34 PM MT, Thursday December 3 2026 (started 2:32 AM MT). Ordered by the lead's ruling of 12:32 PM MT: "redraw those three FIRST, as separated segments or rising motes on the knight, a sheet at play size and a crowd still to me before the rev." Branch `agent/world-effects`, on top of 8070c30d (main 470a8a74, T32, merged).
