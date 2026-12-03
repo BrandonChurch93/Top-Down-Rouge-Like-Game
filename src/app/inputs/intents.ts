@@ -19,14 +19,19 @@ export interface ControlLike { id: string; enabled: boolean }
 export class Focus {
   private id: string | null = null;
   private screen = '';
+  /**
+   * What on() would answer now, and nothing stored: the control a Confirm would land on. For a reader that must
+   * not move the focus (Game.focus(), the proof's reading): on() is called at a picture and at a press only.
+   */
+  peek(screen: ScreenNow, controls: readonly ControlLike[]): string | null {
+    const live = controls.filter((c) => c.enabled && c.id !== 'pause');
+    const kept = `${screen.id}/${screen.moment}` === this.screen && this.id !== null && live.some((c) => c.id === this.id);
+    return kept ? this.id : live[0]?.id ?? null;
+  }
   /** The control in focus: kept while the screen stands; on a new screen, the first control that takes a press. */
   on(screen: ScreenNow, controls: readonly ControlLike[]): string | null {
-    const key = `${screen.id}/${screen.moment}`;
-    const live = controls.filter((c) => c.enabled && c.id !== 'pause');
-    if (key !== this.screen || this.id === null || !live.some((c) => c.id === this.id)) {
-      this.screen = key;
-      this.id = live[0]?.id ?? null;
-    }
+    this.id = this.peek(screen, controls);
+    this.screen = `${screen.id}/${screen.moment}`;
     return this.id;
   }
   move(screen: ScreenNow, controls: readonly ControlLike[], step: 1 | -1): boolean {

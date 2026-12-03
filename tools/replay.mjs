@@ -72,6 +72,8 @@ export function proveFile(rules, replay, options = {}) {
 async function main() {
   const { rates, from } = ratesAsked();
   const files = a._.length ? a._ : committedReplays();
+  // PICK (kit/05-ARCHITECTURE.md l.63 gives the command and not what it says with nothing to play): it fails,
+  // since nothing was proven; tools/determinism.mjs, which proves more than replays, does not.
   if (files.length === 0) {
     console.error('replay: FAIL  no replay file was named and replays/ holds none: nothing was played, so nothing is proven.');
     return 1;

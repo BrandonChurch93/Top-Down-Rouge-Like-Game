@@ -15,6 +15,8 @@
 //   window.showcase.setTextSize(pct)             the setting text_size_pct
 //   window.showcase.openScreen(id, moment?)      a screen by its id in the composed lists, at a moment of it
 //   window.showcase.screen(), controls(), layout()
+//   window.showcase.focus()                      the id of the control the keys' and the controller's focus stands on;
+//                                                there only where the Game gives it (read, never moved)
 //   window.showcase.stateHash()                  the hash of the rules' state; null outside a run
 //   window.showcase.gameState()                  the rules' state itself (Game.state()), for a rider that reads it; null outside a run
 //   window.showcase.run()                        where the run stands (step, ticks, phase, overlay, end, hash)
@@ -25,7 +27,9 @@
 //   window.showcase.info()                       Phase 0's, with `game`: the screen, the layout, the run, the
 //                                                replay and the stand-ins of the scene and the screens
 //
-// The names of the calls are the Builder's (kit/05: "The names of the calls are the Builder's, logged").
+// PICK (kit/05-ARCHITECTURE.md l.112, The frame interface: "The names of the calls are the Builder's, logged"):
+// the names above. PICK (the same line asks for a call to "go to a tick of it" and names no clock): toTick counts on the steps
+// taken (the tick of an input) unless the caller names the world tick or the wave clock.
 import { DATA_SET_HASH } from '../data/index';
 import type { Game, GameWindowAsk, ControlBox, LayoutNow, ScreenNow } from '../contracts/game';
 import type { SceneStandIn } from '../contracts/level-scene';
@@ -136,6 +140,8 @@ export interface GameCalls {
   openScreen(id: string, moment?: string): ScreenNow;
   screen(): ScreenNow;
   controls(): readonly ControlBox[];
+  /** The control in focus, as the Game gives it: read, never moved. The call is absent where the Game has none. */
+  focus?(): string | null;
   layout(): LayoutNow;
   stateHash(): string | null;
   /** The state of the rules, as the Game gives it: read, never written. Null outside a run. */
@@ -385,6 +391,7 @@ export function gameCalls(game: Game, deps: GameCallDeps = {}): GameCalls {
 
     screen: () => game.screen(),
     controls: () => game.controls(),
+    ...(readsFocus(game) ? { focus: () => game.focus() } : {}),
     layout: () => game.layout(),
     stateHash: () => game.stateHash(),
     gameState: () => game.state(),
@@ -431,6 +438,16 @@ export function gameCalls(game: Game, deps: GameCallDeps = {}): GameCalls {
 }
 
 /** Phase 0's interface, as far as these calls touch it. */
+/**
+ * A Game that gives its focus. PICK (the lead's ruling of Dec 2, 11:06 PM MT, point 2: the focus is read, and
+ * its form is the app's to give; src/contracts/game.ts holds no such call yet): the call is taken as
+ * `focus(): string | null` where a Game has one and left out where it has none, so the proof reckons the
+ * focus until the contract carries it.
+ */
+function readsFocus(game: Game): game is Game & { focus(): string | null } {
+  return typeof (game as Game & { focus?: unknown }).focus === 'function';
+}
+
 interface BaseInterface {
   ready: Promise<void>;
   info(): Record<string, unknown>;
