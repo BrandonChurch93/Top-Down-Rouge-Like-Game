@@ -1,36 +1,35 @@
 #!/usr/bin/env python3
-"""Makes the proof pictures of the Boar Raider in the level (proof/), from the stills and strips that
-src/world/bodies/dev/still.mjs wrote under out/work/bodies/ and the two approved pictures.
+"""Makes the proof pictures of the Giant Boar Raider in the level (proof/), from the stills, the strips and the
+clip that src/world/bodies/big/dev/still.mjs wrote under out/, and the two approved pictures.
 
-Run: node src/world/bodies/dev/still.mjs --seed <seed> --at <second> --clip 5
-     python3 assets-src/body-la1-boar-raider/level-proof.py <approved EN1 sheet> <approved FX7-1>
+Run: node src/world/bodies/big/dev/still.mjs --replay <replay> --fight 0 --moment tell:hook:0.5 --clip 5 --lead 1 --out <out>
+     python3 assets-src/body-la1-giant-boar-raider/level-proof.py <out> <approved FX7-1>
 
-  a sheet a window (JPEG, quality 92): the still, FX7-1 beside it at the still's own height (under it at the
-     still's own width where the window stands upright), and EN1 scaled so that EN1-1 is as tall as the
-     painted boar is drawn in that window (the body's drawn length times the window's pixels a L), on the
-     still's own ground;
-  the close look of two windows (JPEG): the crowd where it is densest at 100 percent and at 400 percent
-     (nearest pixel), beside EN1-1 at the game's size at 100 and 400 percent; under it the same crowd with the
-     page's Hook on; under that the strips of the body alone (Hook key by key; the snap tick by tick; the walk;
-     idle, arrival, hit with its flash, death);
-The still of each window, the pair of stand-in and painted, and the clip hold every painted body at once: they
-are made once, by the Gargoyle Hound's level-proof.py, in assets-src/body-la1-gargoyle-hound/proof/.
+  a sheet a window (JPEG, quality 92): the still with the painted giant told by the rules, FX7-1 beside it and the
+     approved giant of EN3 (passed-in/EN3-giant-boar-raider-crop.png), each at the still's own height (under one
+     another at the still's own width where the window stands upright);
+  the close look (wide and upright phone): the giant in the still at 100 percent and at 400 percent (nearest
+     pixel), beside the approved giant cut from EN3 at the size the game draws it, at 100 and 400 percent, on
+     the still's own ground;
+  the three sayings: the scene's stand-in, the painted giant as the scene's item says it today, the painted
+     giant as the rules say it, the same tick, at 400 percent;
+  the strips of the body alone: every key, at the wide window's size and at 400 percent;
+  the clip's frames, every one of the attack, the giant alone at 200 percent, and the clip itself (MP4).
 
-No size is typed: the stills' pixels a L are read from out/work/bodies/FACTS.json and the drawn length from
-the plan's table by proof.py. The pictures hold no word: the file names say what each holds.
+No size is typed: the stills' pixels a L, the body's place and the view are read from FACTS-fight0.json and the
+drawn length from the part (part.json, which tests/world/bodies/big/keys.test.ts holds to the plan's table).
+The pictures hold no word: the file names say what each holds.
 """
-import json, os, sys
+import json, os, subprocess, sys
 import numpy as np
-from PIL import Image, ImageChops
+from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
-sys.path.insert(0, HERE)
-from proof import en1_1, plan_sizes  # noqa: E402
-
-OUT = os.path.join(ROOT, 'out/work/bodies')
 PROOF = os.path.join(HERE, 'proof')
 PAD = 16
+BODY = 'Giant Boar Raider'
+LABEL = {'wide': 'wide', 'ipad': 'iPad', 'phoneUpright': 'upright phone', 'phoneSideways': 'sideways phone'}
 
 
 def save(im, what, kind='jpg'):
@@ -47,107 +46,128 @@ def save(im, what, kind='jpg'):
     return path
 
 
-def still(window, mode):
-    return Image.open(os.path.join(OUT, f'level-{window}-{mode}.png')).convert('RGB')
-
-
 def ground_of(im):
-    px = np.array(im).reshape(-1, 3)
+    px = np.array(im.convert('RGB')).reshape(-1, 3)
     vals, counts = np.unique(px, axis=0, return_counts=True)
     return tuple(int(v) for v in vals[counts.argmax()])
 
 
-def densest(on, off, bw, bh):
-    d = (np.array(ImageChops.difference(on, off)).sum(2) > 30).astype(np.int32)
-    ii = np.pad(d.cumsum(0).cumsum(1), ((1, 0), (1, 0)))
-    s = ii[bh:, bw:] - ii[:-bh, bw:] - ii[bh:, :-bw] + ii[:-bh, :-bw]
-    y, x = np.unravel_index(s.argmax(), s.shape)
-    return int(x), int(y)
+def place(f):
+    """The body's foot point in the still, in pixels (the view is told by its centre)."""
+    v, b, px = f['view'], f['body'], f['pxPerL']
+    return f['width'] / 2 + (b['x'] - v['x']) * px, f['height'] / 2 + (b['y'] - v['y']) * px
+
+
+def box_about(f, part, w, h):
+    """A box of w by h around the drawn body: its feet a quarter of the box above the box's foot."""
+    x, y = place(f)
+    tall = part['size']['L'] * f['pxPerL']
+    left = round(x - w / 2)
+    top = round(y - tall / 2 - h / 2)
+    left = min(max(left, 0), f['width'] - w)
+    top = min(max(top, 0), f['height'] - h)
+    return left, top, left + w, top + h
 
 
 def main():
-    en1_path, fx7_path = sys.argv[1], sys.argv[2]
-    facts = json.load(open(os.path.join(OUT, 'FACTS.json')))
-    drawn_l, _ = plan_sizes()
-    en1 = Image.open(en1_path).convert('RGBA')
+    out, fx7_path = sys.argv[1], sys.argv[2]
+    out = out if os.path.isabs(out) else os.path.join(ROOT, out)
+    facts = json.load(open(os.path.join(out, 'FACTS-fight0.json')))
+    part = json.load(open(os.path.join(HERE, 'part.json')))
     fx7 = Image.open(fx7_path).convert('RGB')
-    ref = en1_1(en1_path)
-    names = {}
+    approved = Image.open(os.path.join(HERE, 'passed-in/EN3-giant-boar-raider-crop.png')).convert('RGB')
+    cut = Image.open(os.path.join(HERE, 'passed-in/EN3-giant-boar-raider-cut.png')).convert('RGBA')
+    cut = cut.crop(cut.getbbox())
+    stills = {}
     for f in facts['stills']:
-        if f.get('painter') == 'on':
-            names[f['window']] = f
-    for window, f in names.items():
-        on = still(window, 'on')
+        if 'painter' in f and 'file' in f:
+            stills.setdefault(f['window'], {})[f['painter']] = f
+    opened = lambda f: Image.open(os.path.join(ROOT, f['file'])).convert('RGB')
+
+    # ---- a sheet a window ----
+    for window, by in stills.items():
+        f = by['rules']
+        on = opened(f)
         g = ground_of(on)
-        px = f['pxPerL']
-        label = {'wide': 'wide', 'ipad': 'iPad', 'phoneUpright': 'upright phone', 'phoneSideways': 'sideways phone'}[window]
-        # (the still itself, the stand-in pair and the clip show every painted body alike: they are written once,
-        # by assets-src/body-la1-gargoyle-hound/level-proof.py, into that part's proof/)
-        # EN1 at the game's size: EN1-1 as tall as the painted boar is drawn in this window
-        k = drawn_l * px / ref.height
-        e = en1.resize((round(en1.width * k), round(en1.height * k)), Image.LANCZOS)
-        upright = on.height > on.width
-        if upright:
+        if on.height > on.width:
             fx = fx7.resize((on.width, round(fx7.height * on.width / fx7.width)), Image.LANCZOS)
-            W = PAD * 3 + on.width + max(fx.width, e.width)
-            H = PAD * 2 + on.height
-            sheet = Image.new('RGBA', (W, H), g + (255,))
+            ap = approved.resize((on.width, round(approved.height * on.width / approved.width)), Image.LANCZOS)
+            sheet = Image.new('RGB', (PAD * 3 + on.width * 2, PAD * 2 + max(on.height, fx.height + PAD + ap.height)), g)
             sheet.paste(on, (PAD, PAD))
             sheet.paste(fx, (PAD * 2 + on.width, PAD))
-            sheet.alpha_composite(e, (PAD * 2 + on.width, PAD * 2 + fx.height))
+            sheet.paste(ap, (PAD * 2 + on.width, PAD * 2 + fx.height))
         else:
             fx = fx7.resize((round(fx7.width * on.height / fx7.height), on.height), Image.LANCZOS)
-            W = PAD * 3 + on.width + fx.width
-            H = PAD * 3 + on.height + e.height
-            sheet = Image.new('RGBA', (W, H), g + (255,))
+            ap = approved.resize((round(approved.width * on.height / approved.height), on.height), Image.LANCZOS)
+            sheet = Image.new('RGB', (PAD * 4 + on.width + ap.width + fx.width, PAD * 2 + on.height), g)
             sheet.paste(on, (PAD, PAD))
-            sheet.paste(fx, (PAD * 2 + on.width, PAD))
-            sheet.alpha_composite(e, (PAD, PAD * 2 + on.height))
-        save(sheet, f'Boar Raider in the level {label} beside FX7-1 and EN1 at the game size')
+            sheet.paste(ap, (PAD * 2 + on.width, PAD))
+            sheet.paste(fx, (PAD * 3 + on.width + ap.width, PAD))
+        save(sheet, f'{BODY} in its ring {LABEL[window]} beside the approved EN3 giant and FX7-1')
 
+    # ---- the close look, and the three sayings ----
     for window in ('wide', 'phoneUpright'):
-        if window not in names:
+        if window not in stills:
             continue
-        f = names[window]
-        label = {'wide': 'wide', 'phoneUpright': 'upright phone'}[window]
-        px = f['pxPerL']
-        on, off, hook = still(window, 'on'), still(window, 'off'), still(window, 'hook')
+        by = stills[window]
+        f = by['rules']
+        on = opened(f)
         g = ground_of(on)
-        bw, bh = 320, 240
-        # the 400 percent crop is where the painted bodies stand densest; the 100 percent crop lies around it
-        qx, qy = densest(on, off, bw // 2, bh // 2)
-        x = min(max(qx - bw // 4, 0), on.width - bw)
-        y = min(max(qy - bh // 4, 0), on.height - bh)
-        k = drawn_l * px / ref.height
-        small = ref.resize((round(ref.width * k), round(ref.height * k)), Image.LANCZOS)
-        cell = Image.new('RGBA', (small.width + PAD * 2, bh), g + (255,))
-        cell.alpha_composite(small, (PAD, (bh - small.height) // 2))
-        rows = []
-        for im in (on, hook):
-            c1 = im.crop((x, y, x + bw, y + bh))
-            c4 = im.crop((qx, qy, qx + bw // 2, qy + bh // 2)).resize((bw * 2, bh * 2), Image.NEAREST)
-            e4 = cell.crop((0, bh // 4, cell.width, bh // 4 + bh // 2)).resize((cell.width * 4, bh * 2), Image.NEAREST)
-            row = Image.new('RGBA', (PAD * 5 + bw + cell.width + bw * 2 + e4.width, PAD + bh * 2), g + (255,))
-            row.paste(c1, (PAD, PAD))
-            row.alpha_composite(cell, (PAD * 2 + bw, PAD))
-            row.paste(c4, (PAD * 3 + bw + cell.width, PAD))
-            row.alpha_composite(e4, (PAD * 4 + bw + cell.width + bw * 2, PAD))
-            rows.append(row)
-        strips = []
-        for s in ('hook', 'snap', 'walk', 'rest'):
-            a = Image.open(os.path.join(OUT, f'strip-{window}-boar-raider-{s}-1x.png')).convert('RGBA')
-            b = Image.open(os.path.join(OUT, f'strip-{window}-boar-raider-{s}-4x.png')).convert('RGBA')
-            strips += [a, b]
-        W = max([r.width for r in rows] + [s.width + PAD * 2 for s in strips])
-        H = sum(r.height for r in rows) + sum(s.height + PAD for s in strips) + PAD
-        sheet = Image.new('RGBA', (W, H), g + (255,))
-        yy = 0
-        for r in rows:
-            sheet.alpha_composite(r, (0, yy)); yy += r.height
-        for s in strips:
-            yy += PAD
-            sheet.alpha_composite(s, (PAD, yy)); yy += s.height
-        save(sheet, f'Boar Raider in the level {label} at 100 and 400 percent beside EN1-1, with the Hook and the strips')
+        tall = part['size']['L'] * f['pxPerL']
+        bw = bh = int(round(tall * 1.6 / 4) * 4)
+        b = box_about(f, part, bw, bh)
+        c1 = on.crop(b)
+        c4 = c1.resize((bw * 4, bh * 4), Image.NEAREST)
+        k = tall / cut.height
+        small = cut.resize((max(1, round(cut.width * k)), max(1, round(cut.height * k))), Image.LANCZOS)
+        cell = Image.new('RGBA', (bw, bh), g + (255,))
+        cell.alpha_composite(small, ((bw - small.width) // 2, (bh - small.height) // 2))
+        e4 = cell.resize((bw * 4, bh * 4), Image.NEAREST)
+        sheet = Image.new('RGB', (PAD * 5 + bw * 2 + bw * 8, PAD * 2 + bh * 4), g)
+        sheet.paste(c1, (PAD, PAD))
+        sheet.paste(cell.convert('RGB'), (PAD, PAD * 2 + bh))
+        sheet.paste(c4, (PAD * 2 + bw, PAD))
+        sheet.paste(e4.convert('RGB'), (PAD * 3 + bw * 5, PAD))
+        save(sheet, f'{BODY} {LABEL[window]} at 100 and 400 percent beside the approved giant at the game size')
+        if window == 'wide':
+            row = Image.new('RGB', (PAD * 4 + bw * 4 * 3, PAD * 2 + bh * 4), g)
+            for i, mode in enumerate(('off', 'item', 'rules')):
+                row.paste(opened(by[mode]).crop(b).resize((bw * 4, bh * 4), Image.NEAREST), (PAD + i * (PAD + bw * 4), PAD))
+            save(row, f'{BODY} wide at 400 percent stand-in then as the item says today then as the rules say')
+
+    # ---- the strips ----
+    for f in facts['stills']:
+        if f.get('window') == 'wide' and 'zoom' in f:
+            im = Image.open(os.path.join(ROOT, f['file'])).convert('RGB')
+            save(im, f'{BODY} every key alone at {f["zoom"] * 100} percent of the wide window')
+
+    # ---- the clip ----
+    for f in facts['stills']:
+        if 'clip' not in f:
+            continue
+        frames = sorted(n for n in os.listdir(os.path.join(ROOT, f['clip'])) if n.endswith('.png'))
+        wide = stills['wide']['rules']
+        tall = part['size']['L'] * wide['pxPerL']
+        phases = f['phases']
+        first = next((p['frame'] for p in phases if p['now'].startswith('tell')), 0)
+        after = next((p['frame'] for p in phases if p['frame'] > first and not p['now'].split(' ')[0] in ('tell', 'strike', 'recovery')), len(frames))
+        w = h = int(round(tall * 1.5 / 2) * 2)
+        every = 3
+        picks = list(range(max(first - every * 2, 0), min(after + every * 2, len(frames)), every))
+        per = 12
+        rows = -(-len(picks) // per)
+        g = ground_of(Image.open(os.path.join(ROOT, f['clip'], frames[0])))
+        sheet = Image.new('RGB', (PAD + per * (w * 2 + PAD), PAD + rows * (h * 2 + PAD)), g)
+        # the body walks little in one attack: one box for the whole strip, about its place at the still
+        b = box_about(wide, part, w, h)
+        for i, n in enumerate(picks):
+            im = Image.open(os.path.join(ROOT, f['clip'], frames[n])).convert('RGB').crop(b).resize((w * 2, h * 2), Image.NEAREST)
+            sheet.paste(im, (PAD + (i % per) * (w * 2 + PAD), PAD + (i // per) * (h * 2 + PAD)))
+        save(sheet, f'{BODY} Giant Hook from tell to recovery every third tick at 200 percent')
+        mp4 = os.path.join(PROOF, f'Dusk Knight - {BODY} Giant Hook from tell to recovery, 5 seconds - {wide["width"]}x{wide["height"]}.mp4')
+        subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-framerate', str(f['perSecond']), '-i', os.path.join(ROOT, f['clip'], '%04d.png'),
+                        '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '18', '-movflags', '+faststart', mp4], check=True)
+        print(f'{os.path.basename(mp4)}  {os.path.getsize(mp4)} bytes; attack frames {first} to {after}; phases {phases}')
 
 
 if __name__ == '__main__':
