@@ -2,6 +2,54 @@
 
 Q8, the interface kit (P13 of work/SAMPLE-MAP.md 3.2; its section 1.8). Branch `agent/world-kit`. Start: Dec 3, 2026, 2:32 AM MT.
 
+## KIT (the three screens painted with PAINT, at the four windows)
+
+Takes made: 0. Takes kept: 0. Nothing was generated.
+
+### What the proof is
+
+MEASURED Dec 3, 2026, 3:16 to 3:24 AM MT. A local tree that is pushed nowhere: `agent/world-kit` 3e7cced0 merged with `origin/agent/screens-3` 68e76919 (PAINT 1 c823ed9 and G's compose line that tells a part's piece, c37771d), with no other line. `node pipeline/art/ui_kit.mjs` wrote `public/assets/ui/`; `node tests/world/kit/stills.mjs` built the site and drew 80 stills (every moment of `hud`, `level_up`, `chest` in the four windows of `config/showcase.json`, at the Text size the page opens at) with no page fault; in each window the page was answered for all 50 files of the kit (49 pictures and the face) before a still was kept. `python3 assets-src/ui-kit/proof_screens.py` laid 12 sheets under `assets-src/ui-kit/proof/`, `Dusk Knight - kit painted, <screen> at <window> - WxH.png`: the still at 100% beside its approved picture at the still's size.
+
+| Screen, moment | wide 1920x1080 | iPad 2048x1536 | upright phone 1179x2556 | sideways phone 2556x1179 |
+| --- | --- | --- | --- | --- |
+| HUD, `hud_wave` | `UI2-1` at the still's size | `UI18-1` at the still's size | `UI18-2` fitted to the still's width (another shape: 941x1672) | NO APPROVED PICTURE |
+| Level up, `hand_standard` | `UI3-1` at the still's size | no approved picture of this window | none | none |
+| Chest, `chest_lands`, `chest_peak_five`, `chest_summary_no_redraw` | `UI13-1_m1`, `_m4`, `_m5` at the still's size | none | none | none |
+
+`UI13-1_m2` and `_m3` (the lid, the burst) have no moment of their own among the composed layouts of `src/ui/layouts/chest/`: they are the chest's effect, not a part of the kit. The field behind the screens is the level on its stand-ins: the still's path (`?mode=capture&scene=game`, `window.showcase.openScreen`) does not enter the painted world on this tree.
+
+### What a fresh eye would fault (no number: there are no comparison sets), by the kinds of kit/FAULTS.md
+
+Seen by me on the stills at 100% and at half size; the owner is named where it is not the kit.
+
+| # | Where | Kind | What | Whose |
+| --- | --- | --- | --- | --- |
+| 1 | HUD, all windows: the timer, the health words, the counts | does not match the approved picture; one thing reads as another | the figures are old-style (a small 0 that reads as the letter o, a 1 like a small capital I); the approved pictures and the compose tool draw lining figures (`src/data/ui/styles.json` `features`, `'lnum','tnum'`) | PAINT. Mended in a trial by one word (`featureSettings` on the FontFace): seen lining in a still. The register holds `fonts.display.features` from 3e7cced0. Mailed to /root/screens_helper_3, 3:13 AM MT. |
+| 2 | HUD: the experience bar | flat or plastic material; does not match the approved picture | the fill is a flat block drawn over the whole bar, wider than the track's groove, and it hides the rim; the approved fill lies in the groove with a sheen | PAINT (`bar.fill.*` are made by code: the register's `well` is the groove). The fill's colour is the layout's. |
+| 3 | HUD: the health plate | flat or plastic material; parts pass through each other | the red fill is a flat block taller than the groove; it covers the plate's rim and its right cap | PAINT, as 2 |
+| 4 | Level up, all windows: the three cards; the HUD's and the hand's slots | empty or unfinished area | a frame stands on the field with no floor (the register's `floor`, `floor_inset_pt`, `floor_fill` are not drawn yet): the cards are hollow, their dark words are lost on the field, the wells hold no art | PAINT 2 (floors: its word of 2:40 AM MT); the art and the icons G's (items are stand-ins) |
+| 5 | Level up, wide: the cards | does not match the approved picture | `UI3-1` draws iron, gold and red frames with ornate corners over parchment and no tool hints; the composed layout names `card.frame.default` for all three and a row of four tools with keys | the layouts' (settled in the compose round: LR492 and its neighbours), not the kit's slicing |
+| 6 | Chest summary: the cards' art wells, the coin chip's icon (a ring), the second count chip of the HUD | empty or unfinished area | icons and item art are stand-ins | G (icons are not passed as pieces yet); `icon.boss_skull`, `icon.guide_arrow`, `icon.close` are lacking in the kit |
+| 7 | Chest: no chest, no light | does not match the approved picture | the chest and its burst are the scene's and the effects', not the kit's | Q2 (`level.chest`), Q7 |
+| 8 | Every screen: the field | empty or unfinished area | the level stands on stand-ins behind the screens | WORLD's door in the app (R8) |
+| 9 | Plates whose run is longer or shorter than the picture's (the Level plate, the tool buttons, the tags) | stretched or smeared surface | the middle run of a plate is stretched to the asked width (the register's `run` and `way`); seen at 100% I find no smear on these three screens, the gold buttons' grain is the widest stretch | to judge again when floors are in |
+
+Not a fault of the picture, and mended: a still drawn right after `openScreen` showed some parts as stand-ins (the painter loads each picture on its own after its first use and says nothing when all are there). `tests/world/kit/stills.mjs` now waits until the page has been answered for every file the register names and two draws are equal.
+
+### What I ran
+
+MEASURED on 3e7cced0 (holds main fa0ae7a1, T22), Dec 3, 2026, 3:16 to 3:23 AM MT, in this sparse clone:
+
+- `npm test`, the tree as committed (`public/assets/ui/` not written): exit 0; 234 files passed, 1 skipped, 0 failed; 3,194 tests passed, 0 failed, 42 skipped; 411 s. `tsc --noEmit` is its second step: no error.
+- `npm run build` with `public/assets/ui/` written first: exit 0; dist/ 755 files, 25.13 MiB; 0 outside addresses.
+- `npx vitest run tests/world/kit`: 1 file, 11 passed.
+- On the proof tree (3e7cced0 + screens-3 68e76919): the build inside `stills.mjs` exit 0, 0 outside addresses; 80 stills, no page fault. `npm test` was NOT run on the proof tree.
+
+### NOT DONE
+
+- The sheets must be drawn again when PAINT 2 (the floors) and the figures' features are in: faults 1 to 4 should then be gone.
+- The enemy's health bar and the numbers; the three lacking icons (on the lead's word, after this mail).
+
 ## KIT 1 (the lead's package Q8, 2:32 AM MT): the script, the index, the list of parts lacking
 
 Takes made: 0. Takes kept: 0. Nothing was generated.
