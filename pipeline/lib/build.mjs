@@ -13,7 +13,7 @@ import { readFirstRun } from './firstrun.mjs';
 import { readLevels } from './levels.mjs';
 import { readCatalogue } from './catalogue.mjs';
 import { readEnemyCards, behavioursOf } from './cards.mjs';
-import { readViews } from './views.mjs';
+import { readViews, readBossHelperCaps } from './views.mjs';
 import { readEnemyAttacks } from './attacks.mjs';
 import { readKitCards, nameEnemyCards } from './kitcards.mjs';
 import { readRelics } from './relics.mjs';
@@ -150,6 +150,10 @@ export function buildData(root, opt = {}) {
     const attacks = readEnemyAttacks(enemyCards.values, enemyCards.provenance, planDir, settings, settingsProv, { path: attacksWhere, text: fs.readFileSync(path.join(root, attacksWhere), 'utf8') });
     views.values.enemyAttacks = attacks.value;
     views.provenance.enemyAttacks = attacks.provenance;
+    views.counts.views++;
+    const helperCaps = readBossHelperCaps(firstRun.byPath, settings, levels.cards.values);
+    views.values.bossHelperCaps = helperCaps.value;
+    views.provenance.bossHelperCaps = helperCaps.provenance;
     views.counts.views++;
     views.names = Object.keys(views.values).sort(cmp);
   }

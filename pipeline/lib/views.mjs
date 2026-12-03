@@ -270,7 +270,8 @@ export function readViews(byPath, planDir, settings, settingsProv, where) {
 
   // 5 and after: values that stand only in the prose. A row of the where file names the value, its plan file and
   // the plan's own words around it, with <n> where a number stands, <w> where a number is written as a word and
-  // <list> where numbers stand apart by commas (<_> stands for one word that is not read). The words must stand once in the file. The unit is the one
+  // <list> where numbers stand apart by commas (<_> stands for one word that is not read, <cells> for any words of
+  // the same line between, so that a value of a table is bound to its row). The words must stand once in the file. The unit is the one
   // the words give right after the first number (s or L), or none.
   const rows = parseTsv(where.text);
   if (rows.header.join('\t') !== 'view\tplan_file\tpattern\tagrees_with') throw new ViewError(`${where.path}: the header must be view, plan_file, pattern, agrees_with`);
@@ -280,7 +281,7 @@ export function readViews(byPath, planDir, settings, settingsProv, where) {
     const [view, planFile, pattern, agreesWith] = r.cells;
     const at = `${where.path} line ${r.line}`;
     if (!view || !planFile || !pattern) throw new ViewError(`${at}: three columns are needed`);
-    if (/\d/.test(pattern.replace(PLACE, '').replace(/<_>/g, '').replace(/`[^`]*`/g, '').replace(/\bLA(?=<n>)/g, ''))) throw new ViewError(`${at}: the words hold a number; a number of the plan is never typed here`);
+    if (/\d/.test(pattern.replace(PLACE, '').replace(/<_>|<cells>/g, '').replace(/`[^`]*`/g, '').replace(/\bLA(?=<n>)/g, ''))) throw new ViewError(`${at}: the words hold a number; a number of the plan is never typed here`);
     const file = `${planDir}/${planFile}`, md = byPath.get(file);
     if (!md) throw new ViewError(`${at}: the plan file ${file} is not read`);
     if (view.startsWith('table:')) {
@@ -295,13 +296,13 @@ export function readViews(byPath, planDir, settings, settingsProv, where) {
     const source = pattern.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
       .replace(/<n>/g, `(${NUM})`).replace(/<w>/g, `(${Object.keys(NUMBER_WORDS).join('|')})`).replace(/<list>/g, `(${NUM}(?:, ${NUM})+)`)
       .replace(/<items%>/g, `(${ITEM}(?:, ${ITEM})+)`)
-      .replace(/<_>/g, '[a-z]+');
+      .replace(/<_>/g, '[a-z]+').replace(/<cells>/g, '.*?');
     const re = new RegExp(source, 'g');
     const hits = [];
     md.lines.forEach((l, i) => { for (const m of l.matchAll(re)) hits.push({ line: i + 1, m }); });
     if (hits.length !== 1) throw new ViewError(`${at}: the words "${pattern}" stand ${hits.length} times in ${file}; once is needed`);
     if (Object.hasOwn(prose, view)) throw new ViewError(`${at}: the view ${view} stands twice`);
-    const unit = /<(?:n|list)> ?(L\/s|ms|mm|pt|px|s|L|%)(?![A-Za-z])/.exec(pattern)?.[1] ?? '';
+    const unit = /<(?:n|list)> ?(L\/s|degree|ms|mm|pt|px|s|L|%)(?![A-Za-z])/.exec(pattern)?.[1] ?? '';
     const rec = { unit, raw: hits[0].m[0], readFromProse: true };
     if (kinds.includes('<items%>')) {
       if (kinds.length !== 1) throw new ViewError(`${at}: <items%> stands alone in its words`);
@@ -319,6 +320,14 @@ export function readViews(byPath, planDir, settings, settingsProv, where) {
   }
   // A value the plan writes in two places: the row names the other; the two must be the same or the build fails.
   for (const a of agrees) {
+    if (a.agreesWith.startsWith('setting:')) {
+      // the other place is a setting of the data: its number must be the number of the words
+      const name = a.agreesWith.slice('setting:'.length), st = settings[name], x = prose[a.view];
+      if (!st || st.kind !== 'number') throw new ViewError(`${a.at}: ${name} is no setting of the data that holds one number`);
+      if (x.value !== st.value) throw new ViewError(`${a.at}: ${a.view} (${proseProv[a.view].file}:${proseProv[a.view].line}, ${x.value}) and the setting ${name} (${settingsProv[name].file}:${settingsProv[name].line}, ${st.value}) differ in the plan`);
+      proseProv[a.view].agreesWith = a.agreesWith;
+      continue;
+    }
     const x = prose[a.view], y = prose[a.agreesWith];
     if (!y) throw new ViewError(`${a.at}: ${a.agreesWith} is no value of this file`);
     if (JSON.stringify([x.value, x.values, x.unit]) !== JSON.stringify([y.value, y.values, y.unit])) throw new ViewError(`${a.at}: ${a.view} (${proseProv[a.view].file}:${proseProv[a.view].line}) and ${a.agreesWith} (${proseProv[a.agreesWith].file}:${proseProv[a.agreesWith].line}) differ in the plan`);
@@ -440,4 +449,44 @@ export function readViews(byPath, planDir, settings, settingsProv, where) {
 
   const counts = { views: Object.keys(values).length, proseValues: Object.keys(values.prose).length };
   return { values, provenance: prov, counts, names: Object.keys(values).sort(cmp) };
+}
+
+/**
+ * The helpers a boss may have alive at once, by the boss's role. The one line of the plan that names the setting
+ * in brackets and code marks and then lists "<Role> <n>; ..." gives them; the row of the decision record the
+ * section names says the same numbers in the same order, or the build stops. The roles are the roles of the
+ * boss cards, every one of them. The giant's cap is not here: it stands on the giant's own kit card.
+ */
+export function readBossHelperCaps(byPath, settings, bossCards) {
+  const name = 'boss_helper_cap';
+  if (!Object.hasOwn(settings, name)) throw new ViewError(`view: the data holds no setting ${name}`);
+  const list = new RegExp('\\(`' + name + '`\\): ((?:[A-Z][A-Za-z]* \\d+; )+[A-Z][A-Za-z]* \\d+)\\.');
+  const hits = [];
+  for (const [file, md] of byPath) md.lines.forEach((l, i) => { const m = list.exec(l); if (m) hits.push({ file, md, line: i + 1, text: l, list: m[1] }); });
+  if (hits.length !== 1) throw new ViewError(`view: ${hits.length} lines of the plan name ${name} in brackets and list "<Role> <n>; ..."; one is needed`);
+  const h = hits[0], at = `${h.file}:${h.line}`, order = [], caps = {};
+  for (const item of h.list.split('; ')) {
+    const [role, n] = item.split(' ');
+    if (Object.hasOwn(caps, role)) throw new ViewError(`${at}: the role ${role} stands twice in the list of ${name}`);
+    order.push(role); caps[role] = Number(n);
+  }
+  const keeps = 'A stronger form keeps the same cap.';
+  if (!h.text.includes(keeps)) throw new ViewError(`${at}: the line of ${name} no longer says "${keeps}"`);
+  // the roles of the boss cards and the roles of the list are the same roles
+  const roles = [...new Set(Object.values(bossCards).flatMap((cards) => Object.values(cards)).map((c) => c.role).filter((r) => typeof r === 'string'))];
+  const noCap = roles.filter((r) => !Object.hasOwn(caps, r)), noCard = order.filter((r) => !roles.includes(r));
+  if (noCap.length || noCard.length) throw new ViewError(`${at}: the roles of ${name} are not the roles of the boss cards (no cap: ${noCap.join(', ') || 'none'}; no boss card: ${noCard.join(', ') || 'none'})`);
+  // the second place: the row of a decision record of the same file, a record the line's own section names
+  const rows = [];
+  h.md.lines.forEach((l, i) => { const m = /^\| (D\d+) \| Helpers by role with caps \(((?:\d+, )+\d+)\)/.exec(l); if (m) rows.push({ line: i + 1, record: m[1], caps: m[2].split(', ').map(Number) }); });
+  if (rows.length !== 1) throw new ViewError(`${h.file}: ${rows.length} rows of a decision record say "Helpers by role with caps (<list>)"; one is needed`);
+  const row = rows[0];
+  let named = null;
+  for (let i = h.line - 2; i >= 0 && !/^#+ /.test(h.md.lines[i]); i--) { const m = /^Decision records?: (.+?)\.?$/.exec(h.md.lines[i]); if (m) { named = m[1].split(/, | and /); break; } }
+  if (!named || !named.includes(row.record)) throw new ViewError(`${at}: the section of ${name} does not name the decision record ${row.record} (${h.file}:${row.line})`);
+  if (!same(row.caps, order.map((r) => caps[r]))) throw new ViewError(`${at} says ${order.map((r) => `${r} ${caps[r]}`).join(', ')} and ${row.record} of ${h.file}:${row.line} says ${row.caps.join(', ')}: the two lines of ${name} differ`);
+  return {
+    value: { ofSetting: name, order, caps, strongerFormKeepsCap: true, record: row.record },
+    provenance: { file: h.file, line: h.line, how: 'the list "<Role> <n>; ..." of the one line of the plan that names the setting in brackets and code marks; the row of the decision record its section names says the same numbers in the same order; the roles are those of the boss cards', agreesWith: { file: h.file, line: row.line, record: row.record } },
+  };
 }
