@@ -46,9 +46,9 @@ import type { BossFight, Ctx, DamageClass, Enemy, Shape, SimData, State, Tick, V
 import { beats, beatsOwn } from './beat';
 import type { BeatSeams, BeatsOwn, Ground } from './beat';
 import { rad } from './kit';
-import { angleTo, dist, held, holdInRing, layOwn, namedOrNull, ownOf, setOpen, stepBody, stepToward, strongerForm, tellSeconds, unitOf, stamped } from './role';
+import { angleTo, dist, footingOf, held, holdInRing, layOwn, namedOrNull, noRound, ownOf, rideToward, roundSolids, setOpen, stepBody, strongerForm, tellSeconds, unitOf, stamped } from './role';
 import { addPart, fadePart, seamsOf } from './role';
-import type { Frame, LoopOwn, Role, RoleKit, Signature } from './role';
+import type { Frame, LoopOwn, Role, RoleKit, Round, Signature } from './role';
 
 /** The word of the standard's body, as a part of the Warlord (role.ts, partName). */
 export const STANDARD = 'standard';
@@ -357,6 +357,8 @@ export type WarlordOwn = LoopOwn & BeatsOwn & {
   gap: number;
   /** Where it walks in this phase. */
   goal: { x: number; y: number };
+  /** The turn it keeps round a solid prop in its way (role.ts, roundSolids). */
+  round: Round;
 };
 
 export function warlordOwn(fight: BossFight): WarlordOwn {
@@ -522,6 +524,7 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
     frame,
     bag: warlordOwn,
     seams: seamsFor,
+    round: (fight) => warlordOwn(fight).round,
     go(state, ctx, fight, body, next, instead) {
       const own = warlordOwn(fight);
       if (own.staggered) {
@@ -1134,11 +1137,13 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
         }
         break;
       }
+      // The solid props stop its body (GAME-PLAN-systems.md l.449): it walks round them to its place, and
+      // stands at the nearest free place to it where a prop holds the place itself (role.ts, footing).
       case 'back':
-        if (stepToward(body, own.goal, stride)) after(state, ctx, fight, body);
+        if (rideToward(footingOf(state), fight.ring!, body, own.goal, stride, own.round)) after(state, ctx, fight, body);
         break;
       case 'toBanner':
-        if (stepToward(body, own.goal, (kit.runLs * body.slowMult) / ctx.data.stepHz)) {
+        if (rideToward(footingOf(state), fight.ring!, body, own.goal, (kit.runLs * body.slowMult) / ctx.data.stepHz, own.round)) {
           // At the standard: it heaves the pole upright with its back to the rider, open.
           own.aim = angleTo(state.rider.pos, body.pos, own.aim);
           phase(state, ctx, own, 'raise', own.raiseS);
@@ -1152,8 +1157,13 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
           const away = dist(body.pos, rider);
           if (away < kit.keepL && away > 0) {
             const step = Math.min(stride, kit.keepL - away);
+            const stood = { x: body.pos.x, y: body.pos.y };
             body.pos.x += ((body.pos.x - rider.x) / away) * step;
             body.pos.y += ((body.pos.y - rider.y) / away) * step;
+            const footing = footingOf(state);
+            const at = roundSolids(footing, fight.ring!, body.radius, stood, body.pos, footing.aheadL, own.round);
+            body.pos.x = at.x;
+            body.pos.y = at.y;
           }
         }
         break;
@@ -1209,6 +1219,7 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
         clapperHp: 0,
         gap: 0,
         goal: { x: body.pos.x, y: body.pos.y },
+        round: noRound(),
         staggered: false,
         ...beatsOwn(),
       });

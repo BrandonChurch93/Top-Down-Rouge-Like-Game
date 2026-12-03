@@ -355,6 +355,8 @@ describe('the Runner\'s ring at its lock, measured (addendum 007, rule 8; ENEMIE
           ride.in = lock.gateIn[ride.gate < 0 ? 0 : 1];
         }
         expect(ride.end, `${level.id}, seed ${seed}`).not.toBe('none');
+        // The props stop its body (GAME-PLAN-systems.md l.449): it lies over none on any tick of its fight.
+        expect(ride.overProp, `${level.id}, seed ${seed}: ticks over a solid prop, ${ride.deepest} L deep at the most`).toBe(0);
         byShape.set(ride.shape, [...(byShape.get(ride.shape) ?? []), ride]);
       }
     }

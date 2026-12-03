@@ -35,8 +35,8 @@ import { addHazard, leftOf, rightOf } from '../contract/index';
 import type { BossFight, Ctx, DamageClass, Enemy, Shape, SimData, State, Tick, Vec } from '../contract/index';
 import { beats, beatsOwn } from './beat';
 import type { BeatMark, BeatSeams, BeatsOwn, Ground } from './beat';
-import { angleTo, cardCount, cardWords, dist, fleeStep, held, holdInRing, layOwn, leadingBand, namedOrNull, ownOf, seamsOf, setOpen, stepBody, stepToward, strongerForm, tellSeconds, toRingWall, unitOf, stamped } from './role';
-import type { Frame, LoopOwn, Role, RoleKit, Signature } from './role';
+import { angleTo, cardCount, cardWords, dist, fleeStep, footingOf, held, holdInRing, layOwn, leadingBand, namedOrNull, noRound, ownOf, rideToward, seamsOf, setOpen, stepBody, strongerForm, tellSeconds, toRingWall, unitOf, stamped } from './role';
+import type { Frame, LoopOwn, Role, RoleKit, Round, Signature } from './role';
 
 /** The key of fight.own this role keeps its state under. */
 export const BOMBARDIER_KEY = 'bombardier';
@@ -278,6 +278,8 @@ export type BombardierOwn = LoopOwn & BeatsOwn & {
   head: number;
   turn: number;
   wall: boolean;
+  /** The turn it keeps round a solid prop in its way (role.ts, roundSolids). */
+  round: Round;
 };
 
 export function bombardierOwn(fight: BossFight): BombardierOwn {
@@ -700,6 +702,7 @@ export function bombardier(frame: Frame, signs: readonly Signature<BombardierSea
     frame,
     bag: bombardierOwn,
     seams: seamsFor,
+    round: (fight) => bombardierOwn(fight).round,
     go(state, ctx, fight, body, next, instead) {
       const own = bombardierOwn(fight);
       switch (next) {
@@ -899,13 +902,16 @@ export function bombardier(frame: Frame, signs: readonly Signature<BombardierSea
     const own = bombardierOwn(fight);
     const tick = state.clock.tick;
     const ring = fight.ring!;
+    // The solid props stop its body (GAME-PLAN-systems.md l.449): it rides round them (role.ts, footing).
+    const footing = footingOf(state);
     const flee = (from: Vec, stride: number): void => {
-      const to = fleeStep(ring, body.radius, from, { x: body.pos.x, y: body.pos.y, head: own.head, turn: own.turn, wall: own.wall }, stride);
+      const to = fleeStep(ring, body.radius, from, { x: body.pos.x, y: body.pos.y, head: own.head, turn: own.turn, wall: own.wall, round: own.round }, stride, footing);
       body.pos.x = to.x;
       body.pos.y = to.y;
       own.head = to.head;
       own.turn = to.turn;
       own.wall = to.wall;
+      if (to.round) own.round = to.round;
     };
     const run = ((own.pace ?? kit.runLs) * body.slowMult) / ctx.data.stepHz;
     const walk = ((own.pace ?? kit.walkLs) * body.slowMult) / ctx.data.stepHz;
@@ -918,7 +924,7 @@ export function bombardier(frame: Frame, signs: readonly Signature<BombardierSea
       own.aim = angleTo(body.pos, rider, own.aim) + 0;
       if (kit.fleeL !== null && away < kit.fleeL) flee(rider, run);
       else if (kit.keepFromL !== null && away < kit.keepFromL) flee(rider, Math.min(walk, kit.keepFromL - away));
-      else if (kit.keepToL !== null && away > kit.keepToL) stepToward(body, rider, Math.min(walk, away - kit.keepToL));
+      else if (kit.keepToL !== null && away > kit.keepToL) rideToward(footing, ring, body, rider, Math.min(walk, away - kit.keepToL), own.round);
     }
     holdInRing(ring, body);
   }
@@ -956,6 +962,7 @@ export function bombardier(frame: Frame, signs: readonly Signature<BombardierSea
         head: 0,
         turn: 1,
         wall: false,
+        round: noRound(),
         ...beatsOwn(),
       });
       seamsFor(state)?.begin?.(state, ctx, fight, body);

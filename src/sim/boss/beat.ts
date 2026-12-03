@@ -16,8 +16,8 @@
 // No number of the game is typed here.
 import { addHazard, enemyById } from '../contract/index';
 import type { BossFight, Ctx, DamageClass, Enemy, Shape, State, Tick, Vec } from '../contract/index';
-import { holdInRing, setOpen, stepToward, tellSeconds } from './role';
-import type { Frame, LoopOwn } from './role';
+import { footingOf, freeSpot, holdInRing, rideToward, setOpen, stepToward, tellSeconds } from './role';
+import type { Frame, LoopOwn, Round } from './role';
 
 /** One mark of a beat. A mark of no class is neutral: no hazard, it never hurts; it is kept for the picture. */
 export interface BeatMark {
@@ -235,6 +235,12 @@ export interface BeatHost {
   busy(state: State, fight: BossFight): boolean;
   /** How far it comes in a tick on its way to a stand's place, in L. */
   stride(state: State, ctx: Ctx, fight: BossFight, body: Enemy): number;
+  /**
+   * A ground body's turn round a solid prop, of its role's bag (role.ts, roundSolids): with it the body
+   * comes to a stand's place round the props and comes up clear of them (GAME-PLAN-systems.md l.449). A
+   * flier's role leaves it out: it passes over them.
+   */
+  round?(fight: BossFight): Round;
   /** It has come to a stand's place (the Skylord is on the ground). */
   arrived?(state: State, ctx: Ctx, fight: BossFight, body: Enemy): void;
   /** A beat that held it on the ground is over (the Skylord takes off). */
@@ -525,7 +531,9 @@ export function beats(host: BeatHost) {
       if (!it) return;
       const tick = state.clock.tick;
       if (it.part === 'come') {
-        if (it.to && !stepToward(body, it.to, host.stride(state, ctx, fight, body))) return;
+        const round = host.round?.(fight);
+        const stride = host.stride(state, ctx, fight, body);
+        if (it.to && !(round ? rideToward(footingOf(state), fight.ring, body, it.to, stride, round) : stepToward(body, it.to, stride))) return;
         settle(state, ctx, fight, body, it);
         return;
       }
@@ -549,6 +557,12 @@ export function beats(host: BeatHost) {
             body.pos.x = it.under.x;
             body.pos.y = it.under.y;
             if (fight.ring) holdInRing(fight.ring, body);
+            if (host.round) {
+              // A ground body comes up clear of a solid prop: at the nearest free place to the beat's.
+              const up = freeSpot(footingOf(state), fight.ring, body.radius, body.pos);
+              body.pos.x = up.x;
+              body.pos.y = up.y;
+            }
             body.prev.x = body.pos.x;
             body.prev.y = body.pos.y;
             surface(state, fight, it);

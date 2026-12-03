@@ -21,8 +21,10 @@
 //   bow ...)"): the data names none. Until it does the bolts leave the edge of its body on its line of aim.
 // - Lingering ground's one shared clock (l.157 "one Graze at most once a second"): the caltrops are hazards
 //   that stay (`once` false); the rider's own safety after a hit is all that spaces their touches yet.
-// - A solid on a bolt's line or on the leap's way (l.154 "a mark that would pass ... a solid block is drawn
-//   only up to it"): the role clips at the ring wall only; the frame's solids are not in its reach yet.
+// - A solid on a bolt's line (l.154 "a mark that would pass ... a solid block is drawn only up to it"; l.156
+//   "a shot ... stops at the first solid thing"; LR71: the props "stop no shot, mark or weapon"): the bolts
+//   are clipped at the ring wall only, and pass over the props as LR71 has it. The body is stopped by the
+//   props (GAME-PLAN-systems.md l.449): its rests ride round them and its leap ends at one (role.ts, footing).
 // - A line of a shape that is no straight one (LA7's arc): a line of this role is one or several capsules.
 import { asin } from '../../core/math';
 import { bossHelperCap, kitCard, kitCardDurationS, kitCardNumber, proseNumber } from '../../data/index';
@@ -31,8 +33,8 @@ import type { BossFight, Ctx, DamageClass, Enemy, Shape, SimData, State, Tick, V
 import { beats, beatsOwn } from './beat';
 import type { BeatMark, BeatSeams, BeatsOwn, Ground } from './beat';
 import { rad } from './kit';
-import { angleTo, cardCount, cardMeasure, cardWords, dist, fleeStep, held, holdInRing, layOwn, namedOrNull, ownOf, seamsOf, setOpen, stepBody, strongerForm, tellSeconds, toRingWall, unitOf, stamped } from './role';
-import type { Frame, LoopOwn, Role, RoleKit, Signature } from './role';
+import { angleTo, cardCount, cardMeasure, cardWords, dist, fleeStep, footingOf, held, holdInRing, layOwn, namedOrNull, noRound, ownOf, roundSolids, seamsOf, setOpen, stepBody, strongerForm, tellSeconds, toRingWall, toSolid, unitOf, stamped } from './role';
+import type { Frame, LoopOwn, Role, RoleKit, Round, Signature } from './role';
 
 /** The key of fight.own this role keeps its state under. */
 export const MARKSMAN_KEY = 'marksman';
@@ -244,10 +246,16 @@ export type MarksmanOwn = LoopOwn & BeatsOwn & {
   burst: { began: Tick; shown: number; cancelled: boolean; ends: Tick };
   /** The gap of the Bolt Wall as it locked: its side (-1 the bow's left, 1 its right), how many lines over from the rider, and how far the lines beyond it swung out, in radians. */
   gap: { side: number; over: number; swing: number };
-  /** A Fall Back: whether this loop had its one, whether a failed check keeps it out of this rest, where the leap goes from and to. */
+  /**
+   * A Fall Back: whether this loop had its one, whether a failed check keeps it out of this rest, where the
+   * leap goes from and to, and the share of the leap's length a solid block left it (1: all of it).
+   */
   fellBack: boolean;
   noFall: boolean;
   leap: { x0: number; y0: number; x1: number; y1: number };
+  leapShare: number;
+  /** The turn it keeps round a solid prop in its way (role.ts, roundSolids). */
+  round: Round;
   /** Its ride while it rests: where it heads, the side it circles to, whether its last stride was along the wall. */
   head: number;
   turn: number;
@@ -599,6 +607,23 @@ export function marksman(frame: Frame, signs: readonly Signature<MarksmanSeams>[
         to = { x: ring.x + ((to.x - ring.x) / far) * most, y: ring.y + ((to.y - ring.y) / far) * most };
       }
     }
+    /**
+     * PICK (l.338 "a travel move ..., not a gait" names no word on a prop in the leap's way; l.154: "A
+     * travelling body stops with its front edge at the first solid thing on its lane. Its travel time is
+     * the clipped length divided by the card's pace"): the leap is a travelling body's: it ends where its
+     * body meets a solid prop, in its share of the leap's time. It is no flight over the prop.
+     */
+    const whole = dist(body.pos, to);
+    own.leapShare = 1;
+    if (whole > 0) {
+      const lx = (to.x - body.pos.x) / whole;
+      const ly = (to.y - body.pos.y) / whole;
+      const cut = toSolid(footingOf(state).solids, body.pos, lx, ly, body.radius, body.radius, whole);
+      if (cut < whole) {
+        to = { x: body.pos.x + lx * cut, y: body.pos.y + ly * cut };
+        own.leapShare = cut / whole;
+      }
+    }
     own.aim = toward + 0;
     own.leap = { x0: body.pos.x + 0, y0: body.pos.y + 0, x1: to.x + 0, y1: to.y + 0 };
     own.fellBack = true;
@@ -636,6 +661,7 @@ export function marksman(frame: Frame, signs: readonly Signature<MarksmanSeams>[
     frame,
     bag: marksmanOwn,
     seams: seamsFor,
+    round: (fight) => marksmanOwn(fight).round,
     go(state, ctx, fight, body, next, instead) {
       const own = marksmanOwn(fight);
       switch (next) {
@@ -803,7 +829,7 @@ export function marksman(frame: Frame, signs: readonly Signature<MarksmanSeams>[
           }
           default:
             // Card M3, Strike (l.338): "it leaps back 3 L in 0.4 s".
-            own.until = tick + Math.max(1, ctx.ticks(kit.fallback.leapS));
+            own.until = tick + Math.max(1, ctx.ticks(kit.fallback.leapS * own.leapShare));
             return;
         }
       case 'strike':
@@ -859,12 +885,13 @@ export function marksman(frame: Frame, signs: readonly Signature<MarksmanSeams>[
       own.aim = angleTo(body.pos, rider, own.aim) + 0;
       if (away < kit.keepL) {
         const stride = Math.min(((own.pace ?? kit.runLs) * body.slowMult) / ctx.data.stepHz, kit.keepL - away);
-        const to = fleeStep(ring, body.radius, rider, { x: body.pos.x, y: body.pos.y, head: own.head, turn: own.turn, wall: own.wall }, stride);
+        const to = fleeStep(ring, body.radius, rider, { x: body.pos.x, y: body.pos.y, head: own.head, turn: own.turn, wall: own.wall, round: own.round }, stride, footingOf(state));
         body.pos.x = to.x;
         body.pos.y = to.y;
         own.head = to.head;
         own.turn = to.turn;
         own.wall = to.wall;
+        if (to.round) own.round = to.round;
       } else if (away > 0) {
         const stride = ((own.pace ?? kit.walkLs) * body.slowMult) / ctx.data.stepHz;
         const most = ring.r - body.radius;
@@ -881,6 +908,9 @@ export function marksman(frame: Frame, signs: readonly Signature<MarksmanSeams>[
           own.turn = -own.turn;
           to = stepTo(own.turn);
         }
+        // Round a solid prop in the way of its circling (role.ts, roundSolids).
+        const footing = footingOf(state);
+        to = roundSolids(footing, ring, body.radius, { x: body.pos.x, y: body.pos.y }, to, footing.aheadL, own.round);
         body.pos.x = to.x + 0;
         body.pos.y = to.y + 0;
         own.wall = false;
@@ -920,6 +950,8 @@ export function marksman(frame: Frame, signs: readonly Signature<MarksmanSeams>[
         fellBack: false,
         noFall: false,
         leap: { x0: body.pos.x, y0: body.pos.y, x1: body.pos.x, y1: body.pos.y },
+        leapShare: 1,
+        round: noRound(),
         head: 0,
         turn: 1,
         wall: false,
