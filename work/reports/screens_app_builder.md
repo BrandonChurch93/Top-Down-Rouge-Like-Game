@@ -2,6 +2,43 @@
 
 Claims are MEASURED (the command and the number), STATED (read, not run) or UNKNOWN. Times are Mountain Time, read from the clock.
 
+## ROAD 2: the page waits for the widths' table (G3's seam); the six moments are handed to G2. Dec 3, 2026, 5:46 AM MT
+
+Rev: the commit that adds this section, on `agent/screens`. It stands on ROAD 1 (71362b54) and must stand after it, after G2's SCREEN ROAD 2 (aa3522af, which holds 431fda14) and after G3's e10079eb; it holds both branches whole (merges cf0cfe17 of `agent/screens-2` at aa3522af, a0e8fb75 of `agent/screens-3` at c4a5bf63). main is 5228ca74 and is in it. No file of src/data/ moves.
+
+### What the rev holds
+
+- `src/app/game.ts` (619e5ba3, five lines): after the binder has laid the screen, `widthsOwed()` of G3's `src/ui/own-words.ts` is asked; a promise there is held in `pending` as a sibling's file is, the page is marked stale, and the screen is laid again when the table has come. The words are G3's of its mail of 5:27 AM MT, the name of the constant mine.
+- G3's optional call (`void widths()` where a Codex screen's layout is first asked for) is not taken: the binder asks at its first measure, and one asker is easier to undo than two.
+- Nothing else of mine. The merges bring G2's and G3's files as they are.
+
+### The six moments (the lead's mail of 5:33 AM MT, point 1): not in this rev, and why
+
+MEASURED: with the six moments carried (`node src/ui/carry-layouts.mjs`: CARRY.json, MANIFEST.json and 72 layout files; 756 layouts, `--check` 0 differ) the six quick folders are red: 3 files failed, 115 passed, 12 tests failed, all G2's (tests/ui/main_menu.test.ts 5, tests/ui/title.test.ts 6, tests/ui/land_view-road.test.ts 1); M7 2,524 layouts, 0 misfits; M8 12,961, miss 0. A carried moment turns its binder's tests red until the binder binds it, and the binders are G2's. So the lines stand alone in one commit on top of G2's aa3522af, pushed as `agent/screens-carry6` c0f50cb1; G2 was mailed to merge it, bind, and mail the rev that holds both (which is G2's own pick of its 5:38 mail turned round: the lines are written, G2 takes them with its binding). CARRY.json is lent to G2 for those six lines. That branch is red by itself and is no rev of mine to merge.
+
+### MEASURED
+
+- No whole `npm test`, by the lead's ruling of 5:40 AM MT (no whole run beside a trial).
+- Over the trial's tree (scratch, never pushed: `origin/trial/t28` 001e0d06, then merged in order 0946ed4d, aa3522af, e10079eb, 126293f0, 71362b54, 619e5ba3; no conflict): `npx tsc --noEmit` exit 0; `npx vitest run tests/packs tests/doorways tests/ui tests/app tests/capture tests/world`: 129 files passed, 0 failed; 1,673 tests passed, 2 skipped; exit 0.
+- On my own tree (619e5ba3): `npx tsc --noEmit` clean; the same six folders: 118 files passed, 0 failed; 1,434 tests passed; exit 0.
+- `npm run build` on the tree of 619e5ba3 (run before the commit, the same bytes of src/): exit 0; dist/ 2,482 files, 48,737,860 bytes; paths not relative 0; outside addresses 0; `dist/assets/face-table-*.js` is one chunk of its own.
+- `node tests/app/page-check.mjs bound only=codex_armoury`, `only=codex_bestiary`, `only=codex_achievements` on that build: each 32 PASS, 0 FAIL, exit 0.
+
+### PICKS
+
+None new.
+
+### NOT DONE
+
+- The seam is not proven in a page to lay the screen again grown: the bound page-check opens each Codex screen live and draws it with no fault, and says nothing of whether the second laying came. No test of mine waits for `widths()`.
+- The six moments are composed and carried on `agent/screens-carry6` only; not bound, not on this branch.
+- V1's SAVES 5 9876a09c (H6, the other tab) is read, not wired: the save is not wired at all (ROAD 1's list).
+- All of ROAD 1's NOT DONE stands.
+
+### FAULT
+
+My answer to the mapper's O189 bore "5:30 AM MT" in its first line, a time not read from the clock; a second mail corrected it to the time read, 5:28 AM MT.
+
 ## ROAD 1: the app walks the screens' road; Level Select opens the World Map; CONTRACT 3's lines of the app. Dec 3, 2026, 5:36 AM MT
 
 Rev: the commit that adds this section, on `agent/screens`; the whole run was MEASURED on 2394b3b6, which holds main 4d7e88cd (T26 LANDED) and WORLD BOOT 3 (0946ed4d). On top of it stand two commits that change no file of src/, tests/ or tools/: 0791dcb7, the merge of origin/main 5228ca74 (the eleventh status: `kit/CLOCK.json`, `kit/PROGRESS.md`, `kit/REQUESTS.md`, `work/PICKS.md`, four files, MEASURED by `git diff --stat 2394b3b6 0791dcb7`), and this section. STATED, not a whole run on the top commit: the lead's whole run of trial t28 stood beside (the mail of 5:33 AM MT); what was run on the top tree is under MEASURED below.
