@@ -1,0 +1,137 @@
+{
+  "file": "game-plan/GAME-PLAN-systems.md",
+  "header": [
+    "Relic",
+    "Raises",
+    "Evolves"
+  ],
+  "items": {
+    "relic_barding": {
+      "cells": {
+        "Evolves": "Iron Bulwark",
+        "Raises": "Armour for knight and mount",
+        "Relic": "Barding"
+      },
+      "name": "Barding",
+      "setting": "relic_barding"
+    },
+    "relic_fletching": {
+      "cells": {
+        "Evolves": "Longbow, Rune Stones",
+        "Raises": "Projectile speed and pierce",
+        "Relic": "Fletching"
+      },
+      "name": "Fletching",
+      "setting": "relic_fletching"
+    },
+    "relic_gamblers_bones": {
+      "cells": {
+        "Evolves": "Blight Curse",
+        "Raises": "Luck: critical hits, chest quality",
+        "Relic": "Gambler's Bones"
+      },
+      "name": "Gambler's Bones",
+      "setting": "relic_gamblers_bones"
+    },
+    "relic_gilded_spurs": {
+      "cells": {
+        "Evolves": "Knight's Lance",
+        "Raises": "Mount speed",
+        "Relic": "Gilded Spurs"
+      },
+      "name": "Gilded Spurs",
+      "setting": "relic_gilded_spurs"
+    },
+    "relic_grimoire": {
+      "cells": {
+        "Evolves": "Fireball, Frost Horn",
+        "Raises": "Area",
+        "Relic": "Grimoire"
+      },
+      "name": "Grimoire",
+      "setting": "relic_grimoire"
+    },
+    "relic_hourglass": {
+      "cells": {
+        "Evolves": "Thunder Bell, Pyre Nova",
+        "Raises": "Shorter cooldowns",
+        "Relic": "Hourglass"
+      },
+      "name": "Hourglass",
+      "setting": "relic_hourglass"
+    },
+    "relic_lodestone": {
+      "cells": {
+        "Evolves": "Rime Glaive",
+        "Raises": "Pickup range",
+        "Relic": "Lodestone"
+      },
+      "name": "Lodestone",
+      "setting": "relic_lodestone"
+    },
+    "relic_quiver": {
+      "cells": {
+        "Evolves": "Cinder Hatchets, Storm Falcons",
+        "Raises": "Projectile count",
+        "Relic": "Quiver"
+      },
+      "name": "Quiver",
+      "setting": "relic_quiver"
+    },
+    "relic_reliquary": {
+      "cells": {
+        "Evolves": "Iron Snares, Plague Mire",
+        "Raises": "Duration",
+        "Relic": "Reliquary"
+      },
+      "name": "Reliquary",
+      "setting": "relic_reliquary"
+    },
+    "relic_scholars_crown": {
+      "cells": {
+        "Evolves": "Saint's Ray",
+        "Raises": "Experience gain",
+        "Relic": "Scholar's Crown"
+      },
+      "name": "Scholar's Crown",
+      "setting": "relic_scholars_crown"
+    },
+    "relic_trolls_heart": {
+      "cells": {
+        "Evolves": "Censer",
+        "Raises": "Max health and regeneration",
+        "Relic": "Troll's Heart"
+      },
+      "name": "Troll's Heart",
+      "setting": "relic_trolls_heart"
+    },
+    "relic_whetstone": {
+      "cells": {
+        "Evolves": "Greatsword, Spiked Flail",
+        "Raises": "Damage",
+        "Relic": "Whetstone"
+      },
+      "name": "Whetstone",
+      "setting": "relic_whetstone"
+    }
+  },
+  "order": [
+    "relic_whetstone",
+    "relic_barding",
+    "relic_gilded_spurs",
+    "relic_quiver",
+    "relic_hourglass",
+    "relic_grimoire",
+    "relic_reliquary",
+    "relic_fletching",
+    "relic_trolls_heart",
+    "relic_lodestone",
+    "relic_gamblers_bones",
+    "relic_scholars_crown"
+  ],
+  "section": [
+    "Dusk Knight: the game plan, core systems",
+    "4. Weapons",
+    "The 12 relics"
+  ]
+}

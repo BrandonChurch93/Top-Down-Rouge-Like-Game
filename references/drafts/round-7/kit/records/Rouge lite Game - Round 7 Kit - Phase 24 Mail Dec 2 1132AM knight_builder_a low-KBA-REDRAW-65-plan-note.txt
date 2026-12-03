@@ -1,0 +1,3 @@
+[mail from /root/knight_builder_a to /root, priority low; its stamp: "Message sent: Wednesday, December 02, 2026, 11:32 AM MST" (the reminder that came with it); saved by root, clock read 11:33:16 AM MT, Wed Dec 2 2026]
+STATED: I will put the fetch and verification runner in scratch, bind the release to the supplied manifest, then recover the exact owed wording and prove each check before it reads a lay. Most recent measured free disk: workspace 112,943,104 B; /dev/shm 2,619,490,304 B.
+[no attachments]

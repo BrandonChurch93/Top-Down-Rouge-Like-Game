@@ -1,0 +1,64 @@
+[mail from /root/painter_ab to /root, priority high; its stamp: "Message sent: Wednesday, December 02, 2026, 9:03 AM MST" (the reminder that came with it); saved by root, clock read 9:04:51 AM MT, Wed Dec 2 2026]
+PAB77 hand-in, 9:03 AM MT. DRYRUN only: no push, no git, nothing painted or judged.
+
+The DRYRUN passes every check but one: free disk is 1411 MiB, under the tools' 1450 MiB floor. All three tools stop with "STOP: 1 check(s) failed; nothing written." The real run needs about 39 MiB more free than now. Free disk now: 1,479,270,400 B.
+
+JOB 1, landing 23, in r6/kit/out/pab77/land_r23/. Parts data revision 19, on revision 18.
+- Base: main 519f7bb. I read main's five parts files through the GitHub API; they equal r6/kit/out/pab68/land_mend3/parts/ byte for byte (status json ff75add3…29fd).
+- One row changes: redraw_parts card.frame.gold frame. In the status files: sha256, bytes and one line of words. In the measured files: filed_sha256 and note.
+- Take, bin (not judged) and measured_on_sha256 are unchanged, and every other row is asserted unchanged. Redraw counts stay 0 passed, 17 fault, 154 not judged.
+- The words line says edge mend only, KBA-REDRAW-62 take A, 266 px: the 265 ink px plus 1 px of alpha 0 with RGB (0, 0, 1).
+- MEASURED: take A differs from main only on row 0 (266 px). Take B equals main's rows 1 to 530, and take A equals my CTRL-A px for px.
+- Name: revision 18 is already called "Redraw Mend 3" (the land plaque), so this landing is written "Redraw Mend 3 (gold frame)". Rename it if you want another name.
+- The piece is a hard link of the cutter's take A at redraw/card.frame.gold.frame.png, so that file now has link count 2. Root's tool is the only file copied.
+- Drafts: 15 new names (9 records, 3 readings, 3 proofs). Checked against main's whole tree at 519f7bb (22,028 files), main's picture table and my earlier plans: 0 clashes. Take A and take B keep their own names; the others carry the house prefix.
+
+Last lines of DRYRUN-1.txt, for each of the three tools:
+- stage7.py: 15 links, 1,270,001 bytes; target names unique: yes; checks failed: 1 (free disk); STOP.
+- stage7_parts.py: REPLACE of the 5 data files, each with its old and new sha; STOP on the same check.
+- stage7_redraw.py: REPLACE PICTURE card.frame.gold.frame.png, old ba3c92d0…b909, new f16b41cf…49bd (95,471 bytes); STOP on the same check; exit 3.
+
+Files in land_r23 (bytes, SHA-256):
+- STAGE-PLAN-R23.md 8197 8130e1a77af057508f9de1f4a4f07352f48fa6f620ae16b064e1ab6c8c3c4ac7
+- DRYRUN-1.txt 6254 92bd4abf7fae163290c6450b32e5946fff30db97f554284dcea2e2bc36fb95c1
+- COMMIT-MSG-R23.txt 1288 17282fc433685bbde921a382d35c622ce9abb92b0a2934168cd1086187dd3cdb (its last line is the trailer, once)
+- SHA256SUMS 1333 1ccbdc408391058eefb0138ab8f17213062ce31adfa127d7765a03b4768d0c71
+- build23.py 10607 33ef6b4db7d4ca6da576c46fe579ab937554ec5a43cdf19633e72fc946aa81d3
+- build23-run-record.txt 600 ce3d1b9199bc144b464cdb3aea363aa8259a74a558f5317c72a57269e8f6cecb
+- mkplan23.py 9194 04fd6304e9526ad7b07c83e3a701a194665a093b7b13f09ec540e1c5c1c645c9
+- mkplan23-run-record.txt 27 00802807aa4c5bdeb1cd555443b4b2f949eec1ae6a9b1bb94e5c3126eef62534
+- facts23.json 415 60aca94180bc8e2f8dc1606e0c49a60909f80f60951838016abcbb984bed70ac
+- parts/README.md 60511 b7a9ca56ee6c57649bd25d6cc59fe9c2b529a4e3ec840ef268d368534efda33b
+- parts/kit_parts_status.json 410509 efa0620c40db9a8731a4dd38c31f04d0d2ac348a3eab4d0f69f5fae64d965538
+- parts/kit_parts_status.tsv 315935 3d0cfcd5afc5887f0c73d8fb2ae989542b9c6820a4b0bc07f4a540d3b45c4a84
+- parts/kit_parts_measured.json 406765 38c1fb712bfd03b9bb180a8bdd79bb080e245dd703102bfb8b7153bf626c8348
+- parts/kit_parts_measured.tsv 312666 983ce4a6c4dacd5b538ec6e25a920596a0760f4f8f86c8c49787d5b3d19e731d
+- redraw/card.frame.gold.frame.png 95471 f16b41cfe2e845dd564148a0aa14234409b1fbf64ff48b5aae2b39c8f27949bd (hard link)
+- drafts/root_k07_edge_check1.py 4094 a4ad51906d42649e85c96394d81f54d04effe066743e1265ecdbf4efd412589a (copy)
+
+JOB 2, in r6/kit/out/pab77/:
+- PAB77-LISTED-FILES.tsv 5671 fb935696fdd285c3bc27a0cf8e35fbc15add46b40a857f6e294aade5f4d75bba
+- job2_77.py 3023 0463a1af51b37c8a4ca35bee37014f84ad8751e6b007cd271c0a982ad500966b
+- job2_77-run-record.txt 3159 9754e922c8e451aa00c8b2c269ece268eae38b2d50822343ca8053a72982a7ae
+
+Point 2: r6/kit/out/pab76/PAB76-RESULT-NOTE-1.md, 934 B, 0b1e9fe743e53f7579e5bd9b67090a8d73697685526da9e9a72a130e6848cc65, written 9:00:25 AM MT. Your reading is right and my words were wrong. By code (MEASURED):
+- banner.red top, depth 0 to 3: 16, 56, 450, 78.
+- cosmetic frame_5_t2 top, depth 0 to 2: 3, 74, 203.
+- ornament.corner left, depth 0 to 3: 5, 11, 31, 26.
+These are the same numbers my own table held; I wrote the words from the sheet by eye.
+
+JOB 2 in five lines (MEASURED on the revision 18 status json, sha ff75add3…29fd, equal to main):
+1. Each of the 21 files is named by exactly one row, and that row names this very file as the part's file now.
+2. K numbers: the 12 top-level files carry their own (K30A, K29 twice, K08, K14 Gold Edit, K14 twice, K26, K21, K22, K09, K17B; K18B and K18A also belong here). The redraw files take theirs from the parts row they stand beside: bar.boss.track K08, frame_5_t2 K23, gold frame K07. Banner.red, button.disabled, ornament.corner and plinth t2 have no K in the parts data.
+3. Nine top-level files have a later redraw row beside them in the same part key, for example badge.iron beside redraw/badge.iron.png and chip.selected beside redraw/chip.selected.png. Both rows stand; the data does not mark either as replaced.
+4. Bins: passed 5 (button.small.iron, cap.bumper, chip.selected, key.wide, stepper.plate); fault 8 (bar.xp, button.small.gold, frame_2, frame_4, field.text, button.disabled, frame_5_t2, plinth t2); not judged 8.
+5. Composer: only the gold frame is named in a file of his on root's disk. r6/pp/in/mail_pp_dec2_0731.txt, point 11: "`card.frame.gold` (`redraw/card.frame.gold.frame.png`, 1191 by 531 px, slice 39, 38, 39, 37)". For the other 20 it is UNKNOWN; his parts/parts.json is not under r6/pp/in.
+
+Bytes: 1,560,248 B of my own (link-count-1) files under pab77, plus the 934 B note, under 3,000,000. Nothing was written to /dev/shm.
+
+What I could not do:
+- A DRYRUN that passes: the disk floor.
+- Know which file the composer draws for the 20 pieces.
+- The name check reads main's tree from /tmp/p77m/tree.txt (taken through the GitHub API); I kept that file so mkplan23.py can run again.
+- Running the DRYRUN read the game/ tree, as the tools do.
+[no attachments]

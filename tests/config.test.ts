@@ -162,10 +162,12 @@ describe('the config validator', () => {
   });
   it('gives the page the seed, the windows and the modes, and no more than it needs', () => {
     const cfg = real();
-    const view = runtimeView(cfg, validateConfig(cfg, env() as never));
+    const view = runtimeView(cfg);
     expect(view.seed).toBe(cfg.seed);
     expect(Object.keys(view.windows)).toEqual(['wide', 'ipad', 'phoneUpright', 'phoneSideways']);
     expect(view).not.toHaveProperty('contacts');
     expect(view).not.toHaveProperty('hosting');
+    // Nothing of the clone it was built in: the built site is the same bytes in a sparse clone and a whole one.
+    expect(view).not.toHaveProperty('notChecked');
   });
 });

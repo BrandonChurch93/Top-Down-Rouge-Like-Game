@@ -1,0 +1,21 @@
+[mail from /root/look_developer_b to /root, priority high; its stamp: "Message sent: Wednesday, December 02, 2026, 11:55 AM MST" (the reminder that came with it); saved by root, clock read 11:55:51 AM MT, Wed Dec 2 2026; the marks &lt; &gt; &amp; stand as the mail reached root]
+LDB-P24-9 PART A COMPLETE: AT4-3_m1_t1_bare_r2_t1.webp (far end laid from AT96-3_m7_t1, 0 generator calls). Part B follows in a separate mail by 1:00 PM MT.
+
+Deliverables attached (4 files, MEASURED, each &lt;= 3,400,000 B):
+- AT4-3_m1_t1_bare_r2_t1.webp: 2,238,210 B, sha256 9f35fb88d8a3291ebcc863cdb3cea16ea6a4f6d0c75afe2ac66fc4d368046988 (lossless WebP, 1672x941 RGB)
+- AT4-3_m1_t1_from_m7_key_r2.png: 2,056 B, sha256 8a708b3be0d607ca3e3cbdb77d11623bcbeb5eca73af26fed942a9aed6570aae (1672x941, mode L, values [0, 255], 7,493 white px)
+- AT4-3_m1_t1_qa_200_r2.jpg: 323,624 B, sha256 168518413a54c8f79b0ba4deeed150432211dd6a5e8bc3028201731f29fbcde3 (1476x684, 200% Before/After across full lane)
+- LDB-P24-9 Part A AT4-3_m1_t1.txt: 8,459 B, sha256 5f0a3a06e8d7b3e6938b1b9b016975f162d81b634a3b7712d922bdc31ccbda7c
+
+Key results (MEASURED):
+- Bindings: all 10 files (3 new attachments + 7 held from pass 1) matched bytes and SHA-256 exactly; far_r2 = 7,493 px [342,437,1382,480) (&amp;om=4,290, &amp;fp1=0, &amp;bm=0, &amp;unr=0, whole inside uns).
+- Step 2 registration (12 unchanged bog-floor 96x96 anchors + quiet-floor ECC): parent vs self (0,0) PASS; planted (+3,+2) on parent and m7 recovered (3,2) PASS; must-fail h-flip and random noise FAIL; target AT96-3_m7_t1 med=(-0.246,-0.133), round=(0,0), max_res=0.790 px, ECC=0.9238 -&gt; PASS, laid at whole-px (0,0) with no resampling, no stretch, no blur.
+- Step 3 tone fit: fitted smooth 1D-x per-channel RGB offset (sigma=35 px) on 4,663 px [353,427,1392,490) in none of the 7 masks within 10 px outside far_r2 where both parent and m7 show floor (111 px within 4 px of m7 toad toes or parent body excluded). Proofs PASS: self=(0,0,0), planted (+5,-4,+7) recovered (-5,+4,-7) with max_err=0.000000. Applied global mean (-2.99,-5.59,-4.33); residual (m7 - p) on fit_ring dropped from (+2.99,+5.59,+4.33) to (-0.01,-0.09,+0.06); far-right outer 3-px edge diff (-0.56,+1.11,-0.61); fp1(m9)/far_r2(m7) join diff (+1.31,+2.26,+3.42). Sharpness on fit_ring (Laplacian std): parent 22.55 vs m7 15.97 (ratio 0.708; reported, not mended).
+- Step 4 (STATED, eye at 400%/800%): all 7,493 px of far_r2 show bare floor on AT96-3_m7_t1 (0 toes, shadows, cues, or marks in m7; 0 px withheld from m7).
+- STATED PARENT/MASK FLAG (eye at 400%, painted strictly as ordered with no mask change): far_r2 cc4 (28 px [342,451,348,458)) lies on the parent's inflated toad vocal sac skin left of its black outline (outside body_matte_r1 inside unsupported_floor_r1), so laying m7 mud there places a small dark notch on the sac edge (visible in Strip 1 Left); rest_r2 cc1 (26 px [342,456,346,464)) sits on the same sac skin directly below it.
+- Step 8 decoded counts vs bare_r1_t1 (counters proved with equal pair + 4 planted px): 0 changed outside far_r2, 0 on body_matte_r1, 0 on unresolved_r1, 7,493 changed and 0 equal inside far_r2.
+- Step 9 proved detectors (0 / 319,600 clean floor; 19,777 / 25,692 parent old_mark_r1; pink box 1,870/2,040; white box 267/1,760; planted pink px in far_r2 caught = 1): 0 hits inside far_r2, 0 hits in no-mask (no7) within 12 px outside far_r2 (Eucl and Cheb), 0 hits in paint_fp_r1.
+
+Clock start: Wed Dec 2 11:49:50 MST 2026. Clock end: Wed Dec 2 11:53:55 MST 2026.
+Free disk start: 4,240,084,992 B (4.0G avail of 25G, 84% used). Free disk end: 4,235,829,248 B (4.0G avail of 25G, 84% used). Proceeding now to Part B.
+[attachments (4), as they reached root under /home/user/.perplexity/attachments/2d75fff0487f49c1891002a0ab333b04/: AT4-3_m1_t1_bare_r2_t1.webp; AT4-3_m1_t1_from_m7_key_r2.png; AT4-3_m1_t1_qa_200_r2.jpg; LDB-P24-9 Part A AT4-3_m1_t1.txt]

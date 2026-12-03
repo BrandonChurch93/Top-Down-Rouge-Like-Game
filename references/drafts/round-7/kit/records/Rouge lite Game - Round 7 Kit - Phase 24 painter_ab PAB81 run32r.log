@@ -1,0 +1,134 @@
+inputs	AT4-3_m1_t1_bare_r1_t1.webp	2238200 B sha256 208dbeedede8088ac000a6341e93ca00465d49b1e52e1086c81bff5038445819	MEASURED
+inputs	AT4-3_m1_t1.webp (parent)	648052 B sha256 814a57c75a75fc1ab61e3b5ea362e25c760f049e4582b94471283ff3eaeef2a9	MEASURED
+inputs	AT4-3_m1_t1_body_matte_r1.png	3055 B sha256 db1c2763943d82f4153749b0880897129a92975362c999481465b85942a8eecf	MEASURED
+inputs	AT4-3_m1_t1_old_mark_r1.png	2185 B sha256 00235712811051f30f07834a3c04085ad73ddec0266c9c44e5115ddd463172ce	MEASURED
+inputs	AT4-3_m1_t1_paint_fp_r1.png	2157 B sha256 97c7fb3f4971d085614eeb537bb763a0c9a6fd09b3709e3443f1aaf453e48188	MEASURED
+inputs	AT4-3_m1_t1_unresolved_r1.png	1795 B sha256 0f7b9ebc4e0dcedc59d2e835f452512e0c85747713340b69dd666e4893b5b0b8	MEASURED
+inputs	AT4-3_m1_t1_unsupported_floor_r1.png	1957 B sha256 faa2c5142ac2e1f8dc21ea99439312b97c2cd626e620414689c825ace2a2e3f8	MEASURED
+inputs	AT4-3_m1_t1_unwitnessed_key_r1.png	270 B sha256 fc9a2776d3e3e49f699bf0a839dd41f616a165ab9f92c3bb98aa44b3495864d2	MEASURED
+inputs	AT4-3_m12_t1.webp (moment)	569250 B sha256 34756df04e5626479361030cd009de0d82938e9a5c3fc1456b6b0da0cb469552	MEASURED
+inputs	AT4-3_m9_t1.webp (moment)	556722 B sha256 10a6974c7d1471b00f810bb7199dfca08298c7c163a2a45e22b53c086b8c4c87	MEASURED
+inputs	grid	still, parent, five masks and key all 1672x941; masks and key binary 0/255; still VP8L; sha and size as ordered (asserted); mask modes {'body_matte': 'L', 'old_mark': 'L', 'paint_fp': 'L', 'unresolved': 'L', 'unsupported_floor': 'L', 'key': '1'}	MEASURED
+masks	body_matte	36882 px, box [80,344,362,557)	MEASURED
+masks	old_mark	25692 px, box [340,439,1374,478)	MEASURED
+masks	paint_fp	34492 px, box [355,431,1202,486)	MEASURED
+masks	unresolved	182 px, box [322,439,361,506)	MEASURED
+masks	unsupported_floor	7881 px, box [340,437,1382,480)	MEASURED
+masks	key	0 px, box -	MEASURED
+masks	shared px: fp&body, fp&unresolved, fp&UF, body&unresolved, body&UF, unresolved&UF, key outside fp	0, 0, 0, 0, 0, 20, 0	MEASURED
+masks	old_mark: in fp / in UF / in neither (box)	21181 / 4492 / 19 [340,449,351,470)	MEASURED
+inputs	m12 width	1671 of 1672 columns; column(s) 1671..1671 have no support, not stretched	MEASURED
+register m12	anchors (96 px patch at x,y: best dx, dy, mean |gray diff|, next best) on floor 40+ px from both poses, masks and marks	[((770, 170), 0, 0, 11.37, 11.77), ((320, 620), 0, 0, 11.47, 11.92), ((770, 620), 0, 0, 10.79, 10.8), ((770, 770), 0, 0, 11.1, 11.56)]	MEASURED
+register m12	translation used / anchors / largest anchor residual from it (px) / quiet-floor mean |RGB diff| after sigma-25 blur, per channel (0-255), on 1012407 px	0,0 / 4 / 0 / [3.2, 3.92, 3.24] -> registered (definition 03)	MEASURED
+register m12	pose / glob / splash locator of the moment (sigma-3 dE76 to parent > 15) px	100403, box [13,0,1672,941)	MEASURED
+register m9	anchors (96 px patch at x,y: best dx, dy, mean |gray diff|, next best) on floor 40+ px from both poses, masks and marks	[((320, 20), 0, 0, 11.66, 12.37), ((470, 20), 0, 0, 9.24, 9.4), ((620, 20), -1, 0, 10.59, 10.6), ((770, 20), 0, 0, 9.38, 9.63), ((920, 20), 0, 0, 11.11, 12.41), ((1370, 20), 0, 0, 10.95, 14.4), ((1520, 20), 0, 0, 11.26, 13.17), ((170, 170), 0, 0, 10.45, 10.77), ((320, 170), 0, 0, 10.64, 11.3), ((470, 170), 0, 0, 9.31, 9.37), ((770, 170), 0, 0, 9.83, 10.21), ((1220, 170), 0, 0, 8.45, 8.79), ((1370, 170), 0, 0, 9.1, 10.75), ((1520, 170), 0, 0, 8.64, 10.19), ((1520, 320), 0, 0, 10.49, 11.96), ((1520, 470), 0, 0, 10.23, 12.38), ((170, 620), 0, 0, 9.75, 10.3), ((320, 620), 0, 0, 10.1, 10.53), ((470, 620), 0, 0, 11.3, 11.42), ((770, 620), 0, 0, 9.97, 10.05), ((920, 620), 0, 0, 9.77, 9.83), ((1070, 620), 0, 0, 9.78, 10.3), ((1220, 620), 0, 0, 11.13, 12.0), ((1370, 620), 0, 0, 8.36, 9.13), ((1520, 620), 0, 0, 11.51, 14.99), ((20, 770), 0, 0, 10.51, 11.81), ((470, 770), 0, 0, 10.34, 10.61), ((620, 770), -1, 0, 10.01, 10.11), ((770, 770), 0, 0, 10.08, 10.42), ((920, 770), 0, 0, 10.76, 10.86), ((1070, 770), 0, 0, 10.19, 10.52), ((1220, 770), 0, 0, 9.6, 10.84), ((1520, 770), 0, 0, 11.08, 13.32)]	MEASURED
+register m9	translation used / anchors / largest anchor residual from it (px) / quiet-floor mean |RGB diff| after sigma-25 blur, per channel (0-255), on 1361605 px	0,0 / 33 / 1 / [4.96, 5.81, 5.53] -> registered (definition 03)	MEASURED
+register m9	pose / glob / splash locator of the moment (sigma-3 dE76 to parent > 15) px	62884, box [67,14,1385,941)	MEASURED
+a proof	one px planted on a parent copy in each of {'floor in no mask': (1394, 297), 'body only': (338, 424), 'unresolved only': (341, 457), 'UF only': (1331, 452), 'inside fp': (827, 451)}; must read outside fp 4, body 1, unresolved 1, UF 1, inside fp 1, fp px equal to the parent 34491	{'outside_fp': 4, 'body': 1, 'unresolved': 1, 'uf': 1, 'inside_fp': 1, 'equal_in_fp': 34491} proved	MEASURED
+a	changed px outside paint_fp (rule 0)	0	MEASURED
+a	changed px in body_matte (rule 0)	0	MEASURED
+a	changed px in unresolved (rule 0)	0	MEASURED
+a	changed px in unsupported_floor (rule 0)	0	MEASURED
+a	changed px inside paint_fp	34491 of 34492	MEASURED
+a	fp px equal to the parent (all three channels)	1 px in 1 places; [1154,475,1155,476) 1	MEASURED
+a	fp px equal to the parent: on the key / off the key; key px changed	0 / 1; 0 of 0	MEASURED
+a bin	definition 02 / 04	passed	MEASURED
+join	fp px the still shows as m12 only / m9 only / both (the moments agree) / neither, by still - moment within 1 of that moment's per-column median of still - moment over fp px, every channel	28888 [358,431,1069,486) / 5070 [355,436,1201,480) / 511 / 23	MEASURED
+join	neither px: on key / off key (places)	0 / 23 px in 4 places; [1064,439,1065,452) 13; [1067,470,1068,478) 8; [1062,439,1063,440) 1; [363,441,364,442) 1	MEASURED
+join	join line: m12 px within 4 px of m9 px / m9 px within 4 px of m12 px (both-px go to the nearer side)	282 [358,438,1069,478) / 201 [356,438,1073,478)	MEASURED
+c	join step L* (m9 band minus m12 band, sigma-1) / mean RGB m12 band / mean RGB m9 band	-0.37 / [85.2, 71.3, 52.3] / [82.6, 69.6, 52.9]	MEASURED
+c offset	still - m12 on the px it shows (29399): mean R,G,B / min / max / largest |.|	[-3.8, -5.04, -5.08] / [-52, -21, -28] / [3, 4, 2] / [52, 21, 28]	MEASURED
+c offset	still - m9 on the px it shows (5581): mean R,G,B / min / max / largest |.|	[-3.56, -5.17, -5.03] / [-22, -18, -15] / [6, 3, 4] / [22, 18, 15]	MEASURED
+c offset	per-column offset still - m12 over fp columns 355..1201: R, G, B at every 100th column	[(355, [14.5, 11.0, 4.5]), (455, [-3.0, -4.0, -6.0]), (555, [-7.0, -7.0, -7.0]), (655, [-7.0, -7.0, -7.0]), (755, [-3.0, -4.0, -4.0]), (855, [-1.0, -3.0, -2.0]), (955, [-4.0, -5.0, -4.0]), (1055, [-4.0, -6.0, -6.0]), (1155, [-25.0, -7.0, -11.0])]	MEASURED
+c offset	per-column offset still - m9 over fp columns 355..1201: R, G, B at every 100th column	[(355, [-4.0, -5.0, -7.0]), (455, [-4.0, -7.0, -8.0]), (555, [-7.0, -7.0, -7.0]), (655, [1.0, -5.0, -4.0]), (755, [-2.0, -6.0, -1.0]), (855, [-1.0, -2.0, -1.0]), (955, [1.0, 0.0, -0.5]), (1055, [-5.0, -3.0, -4.0]), (1155, [-3.0, -4.0, -4.0])]	MEASURED
+b proof	lane colour (a* >= 22, b* < a* - 2, in 8-connected runs of 4+ px): must-fail inside old_mark on this parent; must-pass on clean floor near the window (108024 px: 30+ px from fp and UF, 6+ px from body and unresolved, within 60 px of the window)	old_mark 16839 of 25692 hit; clean floor 0 hit: proved	MEASURED
+b proof	lane colour (a* >= 22, b* < a* - 2, in 8-connected runs of 4+ px): the same on all clean floor of the frame (1423719 px), for spread: its limit	0 hit	MEASURED
+b proof	lane colour: hits on moment m12 inside fp (the source floor; a mark carried over would show here): all; in the part the still shows from it	359 px in 13 places; [1082,440,1093,479) 239; [1153,439,1164,449) 27; [1096,442,1102,447) 22; [1180,448,1186,452) 14; [1104,439,1109,442) 11; [1125,464,1130,467) 9; [1110,456,1115,460) 8; [1131,460,1134,464) 7; 2	MEASURED
+b proof	lane colour: hits on moment m9 inside fp (the source floor; a mark carried over would show here): all; in the part the still shows from it	0 px in 0 places; -; 0	MEASURED
+b proof	white stroke (L* >= 70, a* >= 6, |b*| <= 8, runs of 4+ px): must-fail inside old_mark on this parent; must-pass on clean floor near the window (108024 px: 30+ px from fp and UF, 6+ px from body and unresolved, within 60 px of the window)	old_mark 1166 of 25692 hit; clean floor 0 hit: proved	MEASURED
+b proof	white stroke (L* >= 70, a* >= 6, |b*| <= 8, runs of 4+ px): the same on all clean floor of the frame (1423719 px), for spread: its limit	149 hit	MEASURED
+b proof	white stroke: hits on moment m12 inside fp (the source floor; a mark carried over would show here): all; in the part the still shows from it	0 px in 0 places; -; 0	MEASURED
+b proof	white stroke: hits on moment m9 inside fp (the source floor; a mark carried over would show here): all; in the part the still shows from it	0 px in 0 places; -; 0	MEASURED
+b proof	white tint (62 <= L* < 70, a* >= 6, |b*| <= 8, runs of 4+ px): must-fail inside old_mark on this parent; must-pass on clean floor near the window (108024 px: 30+ px from fp and UF, 6+ px from body and unresolved, within 60 px of the window)	old_mark 1140 of 25692 hit; clean floor 0 hit: proved	MEASURED
+b proof	white tint (62 <= L* < 70, a* >= 6, |b*| <= 8, runs of 4+ px): the same on all clean floor of the frame (1423719 px), for spread: its limit	79 hit	MEASURED
+b proof	white tint: hits on moment m12 inside fp (the source floor; a mark carried over would show here): all; in the part the still shows from it	0 px in 0 places; -; 0	MEASURED
+b proof	white tint: hits on moment m9 inside fp (the source floor; a mark carried over would show here): all; in the part the still shows from it	0 px in 0 places; -; 0	MEASURED
+b	lane colour, inside fp: still hits / parent hits / still hits on unchanged px; of px	0 / 14429 / 0; of 34492	MEASURED
+b	lane colour, inside fp, off key: still hits / parent hits / still hits on unchanged px; of px	0 / 14429 / 0; of 34492	MEASURED
+b	lane colour, inside fp, on key (apart): still hits / parent hits / still hits on unchanged px; of px	0 / 0 / 0; of 0	MEASURED
+b	lane colour, inside fp, m12 part: still hits / parent hits / still hits on unchanged px; of px	0 / 12667 / 0; of 29369	MEASURED
+b	lane colour, inside fp, m9 part: still hits / parent hits / still hits on unchanged px; of px	0 / 1760 / 0; of 5100	MEASURED
+b	lane colour, inside fp, neither part: still hits / parent hits / still hits on unchanged px; of px	0 / 2 / 0; of 23	MEASURED
+b	lane colour, 12 px ring, no mask: still hits / parent hits / still hits on unchanged px; of px	0 / 0 / 0; of 20317	MEASURED
+b	lane colour, 12 px ring, body px: still hits / parent hits / still hits on unchanged px; of px	0 / 0 / 0; of 33	MEASURED
+b	lane colour, 12 px ring, unresolved px: still hits / parent hits / still hits on unchanged px; of px	2 / 2 / 2; of 68	MEASURED
+b	lane colour, 12 px ring, UF px (apart: far end held on purpose): still hits / parent hits / still hits on unchanged px; of px	338 / 339 / 338; of 1057	MEASURED
+b	lane colour, UF, all (apart): still hits / parent hits / still hits on unchanged px; of px	2409 / 2410 / 2409; of 7881	MEASURED
+b	lane colour, body px in window: still hits / parent hits / still hits on unchanged px; of px	10 / 10 / 10; of 1135	MEASURED
+b	lane colour, unresolved px in window: still hits / parent hits / still hits on unchanged px; of px	2 / 2 / 2; of 147	MEASURED
+b places	lane colour, UF, all (apart), still hits	2409 px in 7 places; [1185,450,1371,468) 1863; [346,448,360,470) 203; [1223,449,1291,453) 161; [1192,450,1222,459) 125; [1293,449,1317,452) 41; [1305,465,1317,466) 12; [1330,461,1334,462) 4	MEASURED
+b	white stroke, inside fp: still hits / parent hits / still hits on unchanged px; of px	0 / 1137 / 0; of 34492	MEASURED
+b	white stroke, inside fp, off key: still hits / parent hits / still hits on unchanged px; of px	0 / 1137 / 0; of 34492	MEASURED
+b	white stroke, inside fp, on key (apart): still hits / parent hits / still hits on unchanged px; of px	0 / 0 / 0; of 0	MEASURED
+b	white stroke, inside fp, m12 part: still hits / parent hits / still hits on unchanged px; of px	0 / 1087 / 0; of 29369	MEASURED
+b	white stroke, inside fp, m9 part: still hits / parent hits / still hits on unchanged px; of px	0 / 50 / 0; of 5100	MEASURED
+b	white stroke, inside fp, neither part: still hits / parent hits / still hits on unchanged px; of px	0 / 0 / 0; of 23	MEASURED
+b	white stroke, 12 px ring, no mask: still hits / parent hits / still hits on unchanged px; of px	0 / 0 / 0; of 20317	MEASURED
+b	white stroke, 12 px ring, body px: still hits / parent hits / still hits on unchanged px; of px	0 / 0 / 0; of 33	MEASURED
+b	white stroke, 12 px ring, unresolved px: still hits / parent hits / still hits on unchanged px; of px	0 / 0 / 0; of 68	MEASURED
+b	white stroke, 12 px ring, UF px (apart: far end held on purpose): still hits / parent hits / still hits on unchanged px; of px	18 / 18 / 18; of 1057	MEASURED
+b	white stroke, UF, all (apart): still hits / parent hits / still hits on unchanged px; of px	29 / 29 / 29; of 7881	MEASURED
+b	white stroke, body px in window: still hits / parent hits / still hits on unchanged px; of px	0 / 0 / 0; of 1135	MEASURED
+b	white stroke, unresolved px in window: still hits / parent hits / still hits on unchanged px; of px	0 / 0 / 0; of 147	MEASURED
+b places	white stroke, UF, all (apart), still hits	29 px in 4 places; [347,464,357,465) 10; [349,458,356,460) 8; [1357,463,1363,464) 6; [1290,463,1295,464) 5	MEASURED
+b	white tint, inside fp: still hits / parent hits / still hits on unchanged px; of px	0 / 875 / 0; of 34492	MEASURED
+b	white tint, inside fp, off key: still hits / parent hits / still hits on unchanged px; of px	0 / 875 / 0; of 34492	MEASURED
+b	white tint, inside fp, on key (apart): still hits / parent hits / still hits on unchanged px; of px	0 / 0 / 0; of 0	MEASURED
+b	white tint, inside fp, m12 part: still hits / parent hits / still hits on unchanged px; of px	0 / 787 / 0; of 29369	MEASURED
+b	white tint, inside fp, m9 part: still hits / parent hits / still hits on unchanged px; of px	0 / 88 / 0; of 5100	MEASURED
+b	white tint, inside fp, neither part: still hits / parent hits / still hits on unchanged px; of px	0 / 0 / 0; of 23	MEASURED
+b	white tint, 12 px ring, no mask: still hits / parent hits / still hits on unchanged px; of px	0 / 0 / 0; of 20317	MEASURED
+b	white tint, 12 px ring, body px: still hits / parent hits / still hits on unchanged px; of px	0 / 0 / 0; of 33	MEASURED
+b	white tint, 12 px ring, unresolved px: still hits / parent hits / still hits on unchanged px; of px	0 / 0 / 0; of 68	MEASURED
+b	white tint, 12 px ring, UF px (apart: far end held on purpose): still hits / parent hits / still hits on unchanged px; of px	38 / 38 / 38; of 1057	MEASURED
+b	white tint, UF, all (apart): still hits / parent hits / still hits on unchanged px; of px	265 / 265 / 265; of 7881	MEASURED
+b	white tint, body px in window: still hits / parent hits / still hits on unchanged px; of px	0 / 0 / 0; of 1135	MEASURED
+b	white tint, unresolved px in window: still hits / parent hits / still hits on unchanged px; of px	0 / 0 / 0; of 147	MEASURED
+b places	white tint, UF, all (apart), still hits	265 px in 20 places; [1256,463,1288,464) 32; [1204,463,1230,464) 26; [1301,463,1324,464) 23; [1271,453,1294,454) 23; [1228,453,1244,454) 16; [1342,463,1357,464) 15; [1211,453,1226,454) 15; [1334,453,1348,454) 14	MEASURED
+b bin	lane colour (definition 02; key px and UF counted apart; hits on px the paint did not change are the parent's own and move no bin)	passed	MEASURED
+b bin	white stroke (definition 02; key px and UF counted apart; hits on px the paint did not change are the parent's own and move no bin)	passed	MEASURED
+b bin	white tint (definition 02; key px and UF counted apart; hits on px the paint did not change are the parent's own and move no bin)	passed	MEASURED
+c	yardstick places (fp, key and join shapes moved by dx,dy onto parent floor clean of body, unresolved, fp, UF and old mark, 16 px ring too)	32266 clean offsets found; used [(1, -87), (1, 89)]	MEASURED
+c	L* edge step (4 px in minus 4 px out, floor only, UF left out, sigma-1 blur) by side, still: (step, in px, out px)	{'top': (-0.78, 3188, 3188), 'bottom': (1.66, 3190, 3154), 'left_end': (2.74, 266, 101), 'right_end': (-1.78, 291, 179)}	MEASURED
+c	the same, parent (old mark inside), for reference	{'top': (0.1, 3188, 3188), 'bottom': (1.24, 3190, 3154), 'left_end': (4.99, 266, 101), 'right_end': (0.02, 291, 179)}	MEASURED
+c	yardstick 1 at dx +1 dy -87, untouched parent floor: edge step by side	{'top': (0.9, 3188, 3188), 'bottom': (0.71, 3190, 3190), 'left_end': (0.16, 266, 312), 'right_end': (-1.43, 291, 337)}	MEASURED
+c	yardstick 1: join bands moved, step / mean RGB / mean RGB	1.85 / [90.9, 74.8, 53.3] / [96.4, 79.8, 55.8]	MEASURED
+c	yardstick 2 at dx +1 dy +89, untouched parent floor: edge step by side	{'top': (-0.66, 3188, 3188), 'bottom': (0.78, 3190, 3190), 'left_end': (0.99, 266, 312), 'right_end': (-1.48, 291, 337)}	MEASURED
+c	yardstick 2: join bands moved, step / mean RGB / mean RGB	0.60 / [92.9, 78.4, 51.4] / [97.4, 80.5, 52.7]	MEASURED
+c	texture, high-pass L* std inside fp (2+ px in) / 12 px ring / ratio / inside px, still, m12 part	(4.501, 5.307, 0.848, 26539)	MEASURED
+c	yardstick 1 texture, m12 part (shape moved): inside / ring / ratio / px	(6.137, 6.277, 0.978, 26539)	MEASURED
+c	yardstick 2 texture, m12 part (shape moved): inside / ring / ratio / px	(6.793, 6.877, 0.988, 26539)	MEASURED
+c	texture, high-pass L* std inside fp (2+ px in) / 12 px ring / ratio / inside px, still, m9 part	(4.682, 5.307, 0.882, 4464)	MEASURED
+c	yardstick 1 texture, m9 part (shape moved): inside / ring / ratio / px	(8.269, 6.277, 1.317, 4464)	MEASURED
+c	yardstick 2 texture, m9 part (shape moved): inside / ring / ratio / px	(5.42, 6.877, 0.788, 4464)	MEASURED
+c	texture, high-pass L* std inside fp (2+ px in) / 12 px ring / ratio / inside px, still, whole fp	(4.527, 5.307, 0.853, 31021)	MEASURED
+c	yardstick 1 texture, whole fp (shape moved): inside / ring / ratio / px	(6.488, 6.277, 1.034, 31021)	MEASURED
+c	yardstick 2 texture, whole fp (shape moved): inside / ring / ratio / px	(6.612, 6.877, 0.961, 31021)	MEASURED
+c	texture, parent whole fp (mark inside), for reference	(11.001, 5.304, 2.074, 31021)	MEASURED
+c bin	measured and not judged; whether the floor reads as a patch is a look question for blind seats	not judged	MEASURED
+d proof	plants in fp (on a copy of the still): (novel-colour px, dark-patch px, moment-difference px, planted px)	{'yellow': (36, 0, 36, 36), 'blue': (25, 0, 25, 25), 'body patch': (40, 0, 64, 64), 'cast shadow': (0, 221, 279, 280), 'm12 pose piece from (241,512)': (43, 0, 100, 100)}	MEASURED
+d proof	must-pass on the two yardstick places (each against its own ring): (novel px, dark px, of px)	[(0, 0, 34492), (0, 0, 34492)]	MEASURED
+d proof	moment-difference must-pass on the two yardstick places: (m12 vs m9 places of 9+ px at dE > 10 there; the same count; of px)	[(620, 620, 34492), (892, 892, 34492)]	MEASURED
+d proof	novel-colour reader (dE76 > 15 from every parent ring-floor colour, runs of 4+ px)	proved	MEASURED
+d proof	dark-patch reader (sigma-4 L* below the 0.5 percentile, minus 3, of ring floor 12+ px from body and unresolved, here 20.24, 3+ px inside fp, runs of 25+ px)	proved	MEASURED
+d proof	moment-difference reader (sigma-1 dE76 > 10 from either moment, runs of 9+ px)	NOT proved: a locator only; its counts move no bin	MEASURED
+d	still px in fp with a colour the parent ring floor does not show	0 px in 0 places; -	MEASURED
+d	of them on the key / off the key	0 / 0	MEASURED
+d	still dark patches in fp (cast-shadow reader)	28 px in 1 places; [707,471,715,476) 28	MEASURED
+d	still px in fp off the key differing from one of the moments (moment-difference reader): all / in the m12 part / in the m9 part / neither part	3474 px in 30 places; [1080,437,1177,479) 2038; [1140,439,1202,480) 949; [1018,467,1027,476) 40; [997,441,1014,448) 37; [700,474,714,479) 35; [636,454,644,462) 33; [975,440,987,444) 27; [673,474,679,480) 27 / 469 / 3005 / 0	MEASURED
+d	dark place [707,471,715,476) 28 px: share where the parent is also dark (sigma-4 L* < old-mark p10 31.3); share next to body (within 12 px)	1.00; 0.00	MEASURED
+d bin	definition 02 (novel colour and dark patch; a locator is not ownership; places of 9+ px, and any dark patch, need a 200% attribution)	not judged (places to attribute at 200%: [(28, [707, 471, 715, 476])])	MEASURED
+d bin	moment-difference places (a locator of where the two moments disagree; not a bin by itself)	not proved	MEASURED
+crops	files (left parent, right still, 2 px white bar)	['PAB81-ROW32-AT4-3_m1_t1_bare_r1_t1-join-parent-still-200pct-native-1000-411-1120-506.png', 'PAB81-ROW32-AT4-3_m1_t1_bare_r1_t1-left-end-parent-still-200pct-native-335-411-485-506.png', 'PAB81-ROW32-AT4-3_m1_t1_bare_r1_t1-right-end-UF-parent-still-200pct-native-1102-411-1393-506.png', 'PAB81-ROW32-AT4-3_m1_t1_bare_r1_t1-d-place1-parent-still-200pct-native-699-463-723-484.png']	MEASURED
+disk	free bytes on / (statvfs, at end of run)	1502011392	MEASURED
+clock	start / end	Wed Dec  2 11:46:26 MST 2026 / Wed Dec  2 11:46:52 MST 2026	MEASURED

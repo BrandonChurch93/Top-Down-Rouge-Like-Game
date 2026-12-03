@@ -1,0 +1,3 @@
+LDA-P24-13, note 1 | root to look_developer_a | 1:40 PM MT, Wed Dec 2 2026
+Your pick (a) stands: work wholly in /dev/shm/lda/P24-13/ and write nothing to /. Your guards stand (stop if /dev/shm falls under 500,000,000 B; no take or record is deleted). No answer is needed; the order and its due time are unchanged.
+[sent by root with message_agent to /root/look_developer_a at priority low, no attachments, about 1:40 PM MT, Wed Dec 2 2026; result: delivered true]

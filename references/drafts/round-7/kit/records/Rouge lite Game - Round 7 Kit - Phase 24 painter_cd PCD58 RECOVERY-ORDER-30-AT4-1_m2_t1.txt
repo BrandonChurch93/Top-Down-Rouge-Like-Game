@@ -1,0 +1,17 @@
+PCD58 DRAFT ONLY | Dusk Knight | Phase 24 row 30 | AT4-1_m2_t1
+TO: [ROOT TO APPOINT OR KEEP]; DUE: [ROOT]; NO DISPATCH BY PAINTER_CD.
+
+ONE JOB. Reconcile PATH-9’s route with the six-entry public S13 predecessor selector that lists no AT4-1 m2. Return an explicit verified “no target” disposition or exact packet-bound target evidence if the protected binding differs; keep the two records separate. W1 correction remains separate; no m1/m3 verdict transfers to m2.
+
+Allowed hands: Root only; no new reader and no packet replay.
+
+Root working directions do not approve a look. A test is proved before it judges. Return only the named disposition, precise binding, evidence file/line, time and UNKNOWN if applicability fails. Never send anyone a score, missed control, control identities, archived answers or keys. For a root-only lookup, no helper packet. For a later independent reading, the source context below stays private; root must first bind and prove a new neutral presentation. No paint, generator, admission or page change.
+
+Source/lookup payload (not attachments for a blind reader):
+- MEASURED `r5/clean/AT4-1_m2_t1.webp` (532372 B; SHA-256 `140bed9e5380fdd953b840f7d7f60c9b2f7e4febed4054231f0af4c9d8d72a3c`); agrees with prior inventory.
+- MEASURED `r6/marks/out/pb3_matte_read/painter_ef/decided/AT4-1_m2_t1_body_matte_d1.png` (4200 B; SHA-256 `69173055860667d0a5eb56b5c44428ccb388dbafd11224a54f21c3d38b60f1f9`); agrees with prior inventory.
+- MEASURED `r6/marks/out/pb3_matte_read/painter_ef/decided/AT4-1_m2_t1_paint_fp_d1.png` (1993 B; SHA-256 `4136af737c0601082d382a505da67c3a74a3824b552cc346f45f33e118b32efb`); agrees with prior inventory.
+- STATED inventory only; not accessed: `r6/marks/out/pb3_matte_read/painter_ef/decided/AT4-1_m2_t1_unwitnessed_key_d1.png` (2122 B; SHA-256 fd8e9cf85d7ea516f0e26152ae00ce83664360c685b55602a7faf37826fd7d02).
+- MEASURED `r5/clean/AT4-1_m7_t1.webp` (576366 B; SHA-256 `65faeb8a3eaf9f6d8c6a31a355526ef7f7c26093f26bfc63460955cf5c4a9ffb`); agrees with prior inventory.
+- MEASURED `r5/clean/AT4-1_m9_t1.webp` (559960 B; SHA-256 `8b6ae79d4f7651bd050581ad4c6d4f29b088c73eb6b3963e5cedc38dcaf9ebab`); agrees with prior inventory.
+- STATED inventory only; not accessed: `/dev/shm/pcd33t2/packet.tar` (409600 B; SHA-256 32f2047b8ee225348df22e5317d69ca995e8f99ee8e868d03f08a70173f2575b).

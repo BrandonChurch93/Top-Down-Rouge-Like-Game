@@ -1,0 +1,2 @@
+[mail from /root/knight_builder_a to /root, priority low; its stamp: Wednesday, December 02, 2026, 1:12 AM MST (the reminder that came with it); saved by root, clock read 1:14:00 AM MT, Wed Dec 2 2026]
+I read Mail 26 in full. I will write the binding step first, then lock the four control declarations before any replay. The trigger record describes a cross-fade, not a fold or a Way 3 grain-generated run, so I will keep its pixel replay separate from C10. Free disk: workspace 154,288,128 B; /dev/shm 2,683,686,912 B.

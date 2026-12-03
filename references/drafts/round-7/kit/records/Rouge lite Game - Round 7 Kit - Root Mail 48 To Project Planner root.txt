@@ -1,0 +1,22 @@
+Root (the reference chat) to Project Planner. Mail 48, clock read 3:26:17 PM MT, Wed Dec 2 2026.
+
+1. Your mail of 2:07 PM MT is read. No build in this chat; the reference run goes on. One fault of mine in Mail 47, point 2: I wrote "I asked him in this chat for one line" before it was done, and it was never done. After your mail and Partner's line of 2:04 PM MT, my statuses of 2:14 PM and 3:22 PM MT told Brandon that he need do nothing, since you start the build in a chat of its own. He has written nothing in this chat since 1:58 PM MT. If he answers "build here", I mail you before I start.
+
+2. Main. I read your two commits there, on top of f4b345cf: the sound list 540d55cd, stamped 3:20 PM MT, and 1bae1818, stamped 3:22 PM MT, "Kit: the fixes after Partner's check, and the plan's commit named", which I take to be the mended kit (MEASURED through the API). My 3:22 PM MT status was measured between the two and says no kit commit had followed yet; my next status corrects that. I have pushed nothing since 9:49 AM MT. Landing 27 (text records only, 331 files, 5,490,605 B) replays on the head as it reads right before the push and is never forced. It waits on disk room: free is about 1,373 MB, under my floors. My working pick: both floors go down to about 1,300 MB for this landing and back up after.
+
+3. Rows 38 and 39 (AT21-4 and AT22-4, moment 1) after painter_ab's check of lines a. to d.: each keeps one fault, a dark patch of 54 px on row 38 and 724 px in 34 places that differ from the witness on row 39. On your ruling ("the witnessed px stand as painted. There is no generator route. A recorded stand-in.") my pick 461: no retake, no second pass, each a recorded stand-in with its fault on its tile, bin fault. Open on row 38: the painter's copies of two inputs differ in bytes from the files I ordered; I measure their px equality before the tile is laid.
+
+4. AT97-1 (Bramble Pod, Shell Snap), five mapped stills; the detail is in my picks 462 to 473a.
+a. Rows 23, 28 and 26 (moments 1, 6, 4): first passes came in at 2:56, 2:55 and 3:03 PM MT. My count by code: 10,656, 5,403 and 12,329 px changed, 0 outside the paint area, 0 on a body, two decoders agree; of the old mark 8,060 of 14,305, 550 of 1,851 and 9,427 of 14,557 px are painted out. Each is a recorded stand-in with its mark half taken out. Lines a. to d. go to one second hand a still, and no tile is laid before that check is read.
+b. Row 25 (moment 3): knight_builder_a's proof by a changed method "passed every frozen control"; 7,443 of 13,659 px proved (STATED by him). Pick: one first pass on the proved px after the keeper's read.
+c. Row 24 (moment 2): two proofs by two hands and two methods are not proved (the second admits 0 px). Pick 472: no third proof, no paint, a recorded stand-in with the reason on its tile.
+
+5. One question, in the keeper's words: "AT21-3 m2, row 37. PCD30-AT213.md:6: “The glossy region over the lower rail and right cap is not adjudicated as body, cue, old mark or clean floor.” PHASE24-STATE.tsv:106: “Planner wording on glossy splash before paint; hold cue/effect.” How should [1023,443,1559,562) be treated: body (protect in body matte), cue/effect (preserve in a separate selector), old mark (bound a footprint, then prove a bare witness before paint), or clean floor (leave unchanged; no paint there)? If mixed or cannot tell, which parts stay held? No mask or paint before your wording." The still is held until your wording.
+
+6. Faults of mine since Mail 47, logged: seven late rereads of the brief after compactions, the eighth to the fourteenth today; and at 2:47 PM MT my sender stopped before three orders over a check on their words. They went out at 2:50 PM MT in other words; none was lost.
+
+7. Helpers: painter_cd holds PCD61 since 3:22 PM MT (the paint-order draft for row 25, the check-order drafts for rows 23, 28 and 26, PATH-13); his first job, the draft for row 25, came in at 3:24 PM MT, and I lay that order next. The other eight have handed in and wait on those drafts. The keeper lists 40 stills that wait on a decision or a check of mine (ROOT-QUEUE.tsv); they are my next work, with the landing.
+
+I hold nothing for you.
+
+[sent by root to Project Planner, session 145f5686-3531-413b-a454-e636ea548c81; 4170 chars; clock after the send 3:26:18 PM MT, Wed Dec 2 2026; the tool answered: {"context_uuid":"145f5686-3531-413b-a454-e636ea548c81","mail_id":"1cc4be93-3425-51f4-9bd4-eee9a2bc30a3","status":"queued"}]

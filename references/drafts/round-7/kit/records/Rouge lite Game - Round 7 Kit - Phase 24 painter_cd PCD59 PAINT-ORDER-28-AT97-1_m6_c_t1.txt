@@ -1,0 +1,38 @@
+[ROOT: ORDER HEADER, HAND, WRITTEN CLOCK AND RECEIPT LINE]
+PCD59 | Dusk Knight | Row 28 | AT97-1_m6_c_t1 | DRAFT, NOT SENT
+HAND: [ROOT APPOINTS; look_developer_a is the resolver and cannot paint or independently read a.–d. on this still.]
+DUE: [ROOT]
+ATTACH: [ROOT FILLS PACK NAME(S), BYTES AND SHA-256]
+
+WORKING ROUTE: witnessed floor only, every other footprint px exact parent and keyed. Recorded stand-in only after the distinct check and root record. No generator. This is root’s working pick for these rows, not a new Planner ruling or a look approval. The displayed JPEG is not the native parent.
+
+ONE JOB: witness-only first paint on E (5408 px ceiling). Use only if root chooses ir1 as is. Use the exact native transform of LDA-P24-13 runner.zip!reg.json and the associated declared c13_reg.py sampling (uniform, Gaussian prefilter, cubic). First eligible m7_t1, m8_t1, m8_t2, strictly within paint_fp_ir1; record donor map. m9 v1 failed; v2 failed on every witness. C is paint_fp_ir1 OR will_be_keyed_ir1; K is will_be_keyed_ir1. Do not revive the eye-only or v2 portions.
+Proof of donor support is separate from placement: r6/marks/inbox/x_lda_P24_13_row28/LDA-P24-13 AT97-1_m6_c_t1.md: 22–49. Reconfirm exact inputs, valid support, and controls before painting. Zero on all body, cue, unresolved, unsupported and off E. For any planned candidate whose support cannot be reproduced, keep exact parent, white in <stem>_bare_r1_t1_key.png, and report it distinctly. Key exactly K plus any in-E hold, no outside-C key. Use lossless native RGB output; no change outside E, no vignette or feather, no extra pass. Keep the parent and masks untouched. Report actual written/equal px, source split and any added holds. Recompute the actual contact after any changed hold.
+
+FIXED SEAM: 320 laid px in 26 native pieces touching retained mark (8-neighbour). This is a geometric count, not a cue/glint pass. Exact boxes: 86 px [538,341,590,352); 36 px [651,394,663,410); 32 px [629,342,647,355); 27 px [515,341,536,345); 15 px [551,349,563,352); 14 px [653,379,656,389); 13 px [648,360,652,372); 12 px [495,404,500,410); 10 px [611,342,621,343); 9 px [517,405,522,410); 7 px [615,350,621,352); 7 px [507,406,511,410); 7 px [566,406,570,410); 6 px [531,350,536,352); 6 px [634,351,638,354); 6 px [643,369,645,374); 6 px [480,404,481,410); 4 px [509,342,513,343); 4 px [537,409,541,410); 3 px [590,351,593,352); 3 px [651,401,652,404); 2 px [547,351,549,352); 2 px [648,389,649,391); 1 px [632,351,633,352); 1 px [654,376,655,377); 1 px [647,387,648,388).
+HELD: 3997 in-C px stay parent; 1301 old-mark px remain, including any outside C. Exact masks and piece lists: r6/marks/out/pcd59/MAP-READ-28-AT97-1_m6_c_t1.md.
+a. Zero beyond allowed/keyed regions plus scope guards; contact alone cannot fault a bit-equality check.
+b. Retained pigment and blur can touch the seam without painter error; measure separated held source and laid-only residual on proved controls. a2 remains not judged.
+c. Contrast at hold/laid and donor joins may be present without painter error; measure, not judged.
+d. Retained contour/shade near the seam can light a locator without painter error; only proved newly attributable carryover or a separately proved body/edge test can judge. Do not upgrade any unresolved or unproved region on account of proximity.
+
+MEASURED input bindings (attach only the named archive members or exact listed loose files):
+r6/marks/inbox/x_hbb_MW2_shell_inputs/hbb_mw2_shell_inputs_02.tar::AT97-1_m6_before_overlay.png | 1477584 B | SHA-256 7477c5577914dac2449fc147ac62f1aa92f399ce61eb0ee48e8b23cba2aa72dc
+r5/clean/AT5-1_m7_t1.webp | 575662 B | SHA-256 4082dde6f21af6a289a442d61f0297ad39f5607865f79e312bc1063132ba87bb
+r5/clean/AT5-1_m8_t1.webp | 619440 B | SHA-256 4514b02b6d5f9d5efd08ad8abcdb13ade7cfcc6518664d1c7cd221ccc37314e6
+r5/clean/AT5-1_m8_t2.webp | 586950 B | SHA-256 532f605486beb4421a4a5380dd52f2184ae7407e463b60089b029777572df573
+r5/clean/AT5-1_m9_t1.webp | 605868 B | SHA-256 a9be500e69550e9cdaf41fc0bda0b7f6a67d38fefd126544c6049fee0c04c263
+r6/marks/inbox/x_lda_P24_13_row28/LDA-P24-13 AT97-1_m6_c_t1 masks_ir1.zip | 20151 B | SHA-256 82a67b696d33bdd5d321dddf53269090699f1b61e072a22c728d94e38566fcb2
+r6/marks/inbox/x_lda_P24_13_row28/LDA-P24-13 runner.zip | 118295 B | SHA-256 1d8dc506833104b745bd756af63cdbbd0465bb022b86fca61c1c4bd48485c528
+r6/marks/inbox/x_lda_P24_13_row28/LDA-P24-13 AT97-1_m6_c_t1 masks_ir1.zip!AT97-1_m6_c_t1_body_matte_ir1.png | 3587 B | SHA-256 4e9be47709cc9cd577789dad2b6bb6595aa29b64316eafb80bc8835b0718a278
+r6/marks/inbox/x_lda_P24_13_row28/LDA-P24-13 AT97-1_m6_c_t1 masks_ir1.zip!AT97-1_m6_c_t1_eligible_m7_t1_ir1.png | 1818 B | SHA-256 bf71cbdbe718528e31e60976577c96d5226c7cf7e894c5eee97131a66577aa3c
+r6/marks/inbox/x_lda_P24_13_row28/LDA-P24-13 AT97-1_m6_c_t1 masks_ir1.zip!AT97-1_m6_c_t1_eligible_m8_t1_ir1.png | 1306 B | SHA-256 fdc14ddb2e312293089a2a8480cc44bc80e595892f496ad1970daed113f477d6
+r6/marks/inbox/x_lda_P24_13_row28/LDA-P24-13 AT97-1_m6_c_t1 masks_ir1.zip!AT97-1_m6_c_t1_eligible_m8_t2_ir1.png | 1810 B | SHA-256 de69eb5526060e3bc43e0bd1a4f481b0cd027b9495f0fb83058f5204dcda6b15
+r6/marks/inbox/x_lda_P24_13_row28/LDA-P24-13 AT97-1_m6_c_t1 masks_ir1.zip!AT97-1_m6_c_t1_eligible_m9_t1_ir1.png | 740 B | SHA-256 0babcc1875546ce44cf314c51a64bd0db4e1db8677446f63905daa0aa7ae3b27
+r6/marks/inbox/x_lda_P24_13_row28/LDA-P24-13 AT97-1_m6_c_t1 masks_ir1.zip!AT97-1_m6_c_t1_old_mark_ir1.png | 1378 B | SHA-256 b1dfaed00729897755674f1be7d3dd0b5dec1d9c7fab7d315931096db40ae684
+r6/marks/inbox/x_lda_P24_13_row28/LDA-P24-13 AT97-1_m6_c_t1 masks_ir1.zip!AT97-1_m6_c_t1_paint_fp_ir1.png | 1710 B | SHA-256 c71ce82c7b8ca5a13bcf5b95a1b467a46573ae4206bb02bf56ac656314aa966b
+r6/marks/inbox/x_lda_P24_13_row28/LDA-P24-13 AT97-1_m6_c_t1 masks_ir1.zip!AT97-1_m6_c_t1_staying_cue_ir1.png | 740 B | SHA-256 0babcc1875546ce44cf314c51a64bd0db4e1db8677446f63905daa0aa7ae3b27
+r6/marks/inbox/x_lda_P24_13_row28/LDA-P24-13 AT97-1_m6_c_t1 masks_ir1.zip!AT97-1_m6_c_t1_unresolved_ir1.png | 1712 B | SHA-256 5f4f0dcebec707e1a3f7135cd80c2ddc0f5fd77e26855c2b3b90c9fd8de543f6
+r6/marks/inbox/x_lda_P24_13_row28/LDA-P24-13 AT97-1_m6_c_t1 masks_ir1.zip!AT97-1_m6_c_t1_unsupported_floor_ir1.png | 1501 B | SHA-256 45540fdcea6d517c0b35d5acf7f14c0a63bbeb63f2d105f2cca346809093afa9
+r6/marks/inbox/x_lda_P24_13_row28/LDA-P24-13 AT97-1_m6_c_t1 masks_ir1.zip!AT97-1_m6_c_t1_will_be_keyed_ir1.png | 1647 B | SHA-256 f7aa4c318eba87c27cdb8cc5c4fed2e9961db6eff3ae866a625ffa2f416f5c34
+Evidence: r6/marks/inbox/x_lda_P24_13_row28/LDA-P24-13 AT97-1_m6_c_t1.md; r6/kit/redraw/inbox/x_mail_dec2/MAIL-0150PM-look_developer_a-LDA-P24-13-handin.txt; r6/marks/briefs/dec01_p24/LDA-P24-13_sent.txt.

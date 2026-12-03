@@ -1,0 +1,42 @@
+[mail from /root/horse_builder_a to /root, priority high; its stamp: "Message sent: Wednesday, December 02, 2026, 10:27 AM MST" (the reminder that came with it); saved by root, clock read 10:28:25 AM MT, Wed Dec 2 2026]
+HBA-P24-13 job 1, row 38 AT21-4_m1_t1, stage two. FREEZE 10:27:09 MT. The _r1 files do not change from now on. Free disk at 10:27:10 (MEASURED): / 26,169,344 B and /dev/shm 43,941,888 B. The work ran in /dev/shm; at 10:27:16 I copied the hand-in and masks to /.
+
+Checks and window (MEASURED):
+- The zip and all 5 members match your bytes and sha256.
+- My window is [355,317,1561,441), the same as yours.
+- The comparer's proof passed before the run.
+
+Places inside the window that are 20 px or more, or thicker than 2 px, with which set is right:
+- body 3 [369,338,374,347), 32 px only in the maker's: the maker is right. They are pure black ink-outline px. 7 of them stay in my unresolved, so the body gains 25.
+- old mark 1 [379,345,1533,413), 26,251 px only in mine: mine is right. 15,758 px of it are edge strips that carry the lane's pink tint. All 20 sub-reads give E 9.5–14.3 against a floor spread of −1.12..3.56; the controls, the plant proof and the must-pass all passed (MEASURED). The other 10,493 px are the ruled convention.
+- unsupported 1 [1305,337,1541,419), 3,618 mine / 871 maker's: cannot tell, so both stay unsupported (union). The clear rule FAILED, see below.
+- unsupported 3 [383,363,392,387), 112 px: the maker is right at x ≥ 384, where AT21-4_m3_t1 shows bare floor. Column 383 cannot be told and stays unsupported.
+- unresolved 1, 10,086 px: the run-3 ring and the rest. Cannot tell at 200%, so it stays unresolved. Step 09: 10,066 in f1, 10,066 still unresolved, 0 resolved. The tie is not settled.
+
+Wrong places of the maker that I looked at: 1, under the stop line, so the still is resolved.
+
+Steps 04, 06 and 08:
+- Step 04: what my old-mark file holds inside unsupported floor reads as the old mark at 200% (STATED): the beam and its glow run to x about 1533.
+- Step 06: outside the window, only body differs. 22 places, 10 big; 21 px only in mine, 4,456 only in the maker's. Nothing is changed there.
+- Step 08 footprint: 64,117 px [375,337,1336,421), one piece. It takes out 996 px [1305,345,1362,418) and adds 111 px [384,363,392,387).
+- The old mark that stays is 10,490 px [381,345,1533,411), in parts of 10,438, 51 (at the lane start) and 1.
+- Overlaps are all 0.
+
+FAULTS, kept:
+- The witness clear rule's controls were placed at 10:24:16, before it ran. It failed: the must-fail hatch read 0.900 against ≤0.10. It was not tuned and not run again.
+- At 10:21:23 I read row-mean profiles. That was before the tint controls were placed at 10:22:52; it was an exploratory look, not a control, and the md says so.
+- The first pack run, at 10:27:00, used the old P24-11 names for the md and tsv. It was kept as send_run1_misnamed, was not sent, and the masks were unchanged.
+
+Files (bytes, sha256 first 8…last 8, read by code):
+- AT21-4_m1_t1_body_matte_r1.png 3391 2ac7bd90…8af11cbe
+- AT21-4_m1_t1_old_mark_r1.png 3662 e417d13e…2fe8fca4
+- AT21-4_m1_t1_paint_fp_r1.png 2929 709515b7…5f9f9c79
+- AT21-4_m1_t1_unsupported_floor_r1.png 2198 f3e6d258…6a8c71a1
+- AT21-4_m1_t1_unresolved_r1.png 4220 569ba3d8…cd12f859
+- HBA-P24-13 AT21-4_m1_t1.md 7315 9a47ab4c…4c576f76
+- HBA-P24-13 AT21-4_m1_t1.tsv 13948 e34b6615…831e62bf
+- HBA-P24-13 AT21-4_m1_t1 sheet200.png 425623 5daae82f…d1d71487
+- HBA-P24-13 AT21-4_m1_t1 runner+SHA256SUMS.zip 24584 d9c479ce…090fa314 (SHA256SUMS inside: 5b59ae93…51a46ed2)
+
+Job 2, row 39, comes next.
+[attachments (9), as they reached root under /home/user/.perplexity/attachments/e7d35a54a68344a0afa08dc2c86f3b31/: AT21-4_m1_t1_body_matte_r1.png; AT21-4_m1_t1_old_mark_r1.png; AT21-4_m1_t1_paint_fp_r1.png; AT21-4_m1_t1_unsupported_floor_r1.png; AT21-4_m1_t1_unresolved_r1.png; HBA-P24-13 AT21-4_m1_t1.md; HBA-P24-13 AT21-4_m1_t1.tsv; HBA-P24-13 AT21-4_m1_t1 sheet200.png; HBA-P24-13 AT21-4_m1_t1 runner+SHA256SUMS.zip]

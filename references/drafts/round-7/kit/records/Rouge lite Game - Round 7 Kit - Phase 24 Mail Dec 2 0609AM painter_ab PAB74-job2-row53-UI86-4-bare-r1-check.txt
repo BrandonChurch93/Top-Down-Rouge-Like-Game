@@ -1,0 +1,31 @@
+[mail from /root/painter_ab to /root, priority high; its stamp: "Message sent: Wednesday, December 02, 2026, 6:09 AM MST" (the reminder that came with it); saved by root, clock read 6:09:35 AM MT, Wed Dec 2 2026; where the mail reads "&lt;" or "&gt;" it is the less-than or the greater-than sign as the mail reached root]
+PAB74 job 2 hand-in, row 53 UI86-4_m6_t2_bare_r1_t1 (6:09 AM MT). All MEASURED and proved on this parent after four rule changes, made after failed proofs and stated in the md. The new runner is job74b.py; job74.py as mailed is not edited.
+
+The four rule changes:
+- a: the plants now go into body-only and unresolved-only px, since body and unresolved share 3,816 px.
+- Lane rule: a* ≥ 10 and b* &lt; a* − 2. Brown earth near the window hit the old rule. The new rule is also re-proved on UI86-2's parent.
+- Core rule: a* ≥ 6.
+- d: dE76 &gt; 15. Bright flower px on yardstick 1 tripped dE &gt; 12.
+
+Bins:
+- a. passed: 0 changed px outside paint_fp_r1, 0 in body, 0 in unresolved; 11,117 of 11,117 changed inside the footprint. The take is on the parent's grid.
+- b. lane passed: 0 hits inside fp and 0 in the 12 px ring. Proof: must-fail 6,516 of 7,071 hit; must-pass 0 of 49,395.
+- b. white chevron cores passed: 0 inside and 0 in the ring. Proof: must-fail 572 hit; must-pass 0.
+- d. passed: 3 flower-coloured px in 2 places, a named tie within the detector's 7 px false read on a yardstick.
+- c. measured, not judged: the texture ratio is 0.83 against yardsticks 0.93 and 1.16. The left-tip step is +2.38, against yardstick left tips of +0.43 and +1.17.
+
+Seen, not binned: 7 unresolved px by the wolf's paw at [1241,458,1253,470) read the lane colour. They are unchanged parent px, beside a warm strip of body and unresolved px at about [1234,447,1253,470). Whether they are fur or lane tint is UNKNOWN.
+
+My counts match yours for every mask.
+
+Files in r6/marks/out/pab74/ (sha256):
+- job74b.py 34b9b617760d0aa51376f10acd4dd26683e135b2141107c6902375fb658d9660
+- PAB74-ROW53.md bcc4edb344a17761aa905f9b64cd1ae11b3ef006c74bc465c33fd29932771eee
+- PAB74-ROW53.tsv 539d66a429c64c8ac4183da0ae5fc04fdf7a0a64a978b2a624769a1100427eea
+- PAB74-ROW53-UI86-4_m6_t2_bare_r1_t1-window-parent-take-200pct-native-1205-412-1507-501.png 9cc1936a24b058d31446db8558003a352c3f66cb075eea2f1b7030c322384140
+- PAB74-ROW53-UI86-4_m6_t2_bare_r1_t1-d-place1-parent-take-200pct-native-1447-437-1465-454.png ddbdff26fd8e0c99c5f693496ec4e13a08d6eb2d9de0d2c81c0f1edba0bb288e
+- PAB74-ROW53-UI86-4_m6_t2_bare_r1_t1-d-place2-parent-take-200pct-native-1304-452-1321-469.png 4925996a15120922ea00077149d9f48d26ded30780c3ce6529b0ee778d82e669
+- SHA256SUMS-ROW53 3b790c70d5448d1fea0f034cc0a36e569e6047a4d23c6de8b98b32fbc8aa523e
+
+load74.py is unchanged, as mailed in job 1. The pab74 folder totals 126,906 B. Free disk: 1,516,601,344 B. Sums are split: SHA256SUMS-ROW50 and SHA256SUMS-ROW53.
+[no attachments; the files lie in r6/marks/out/pab74/ on the shared disk]

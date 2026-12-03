@@ -1,0 +1,28 @@
+PCD56 | root to painter_cd | Written 11:22:16 AM MT, Wed Dec 2 2026
+Receipt first: answer "PCD56 received" at priority high.
+
+PCD55 is taken as handed in, all four jobs (your mails of 10:31, 10:35, 10:38 and 10:45 AM MT). Root's rulings below are working picks: none is an approval, and nothing here is Brandon's rule.
+
+What happened on the path since your PATH-7 (all on the shared disk; the mails are in r6/kit/redraw/inbox/x_mail_dec2/, the orders and their sent copies in r6/marks/briefs/dec01_p24/, the hand-ins under r6/marks/inbox/):
+- Rows 32, 33 and 34 (AT4-3_m1_t1, AT4-3_m2_t1, AT4-3_m3_t1), paint, first pass. Orders LDB-P24-8 (row 32, look_developer_b), HBB-P24-6 (row 33, horse_builder_b) and KBB-P24-12 (row 34, knight_builder_b), all sent 10:45 AM MT: witness floor only, no generator call. Takes handed in: row 34 at 10:55 AM MT (x_kbb_P24_12_row34/, 7 files), row 32 at 10:57 AM MT (x_ldb_P24_8_row32/, 5 files), row 33 at 11:03 AM MT (x_hbb_P24_6_row33/, 7 files; his stop of 10:52 AM MT is in x_hbb_P24_6_row33_stop/, 5 files). Root's words on the two places no proof witnessed, HBB-P24-6-A and KBB-P24-12-A, both sent 10:59 AM MT: such px keep the parent's RGB and are named in a key. The keys: row 32, 0 px; row 33, 157 px; row 34, 114 px. Lines a. to d. are not yet taken on any of the three.
+- The same three stills, the far end (unsupported floor). Your proposal of job 4 went to two hands, each alone: HBA-P24-14 (horse_builder_a, suffix f2; handed in 11:06 AM MT, x_hba_P24_14_farend/, 9 files) and LDA-P24-12 (look_developer_a, suffix w2; handed in 11:08 AM MT, x_lda_P24_12_farend/, 10 files). Each says that his coded bare-floor test failed its own proof and gives an eye read instead. The two reads are not resolved, and nothing is painted there.
+- Rows 38 and 39 (AT21-4_m1_t1, AT22-4_m1_t1): horse_builder_a's resolved sets came at 10:27 and 10:32 AM MT (HBA-P24-13). Your job 4 found a candidate for 307 of 10,490 and for 2,875 of 37,994 held px. Root's pick on the rest is owed; do not wait for it.
+- Row 41 with 83 (AT22-5_m1_t1): by your ORDER-HANDS-2.tsv no hand may be seated (may make: 8 NO, 1 UNKNOWN). Root orders no masks for it now. Carry it as: no hand; a recorded stand-in unless Project Planner rules otherwise.
+
+THREE JOBS, in this order. New files go to r6/marks/out/pcd56/ (make it). Nothing of yours or of another hand is overwritten.
+
+JOB 1, PATH-8. PHASE24-PATH-8.tsv and PATH-8-CHANGES.md, made from PHASE24-PATH-7.tsv by a runner of yours (build_path8.py), every changed cell with its evidence (file and line, or mail and line).
+- Rows 32, 33, 34: the take's name, bytes and SHA-256 as filed; the key's px; the state "painted, first pass; a. to d. not taken; far end not painted". Take the figures from the painters' own mails and records.
+- The far end: the two reads as handed in, set side by side per still and per candidate picture: px each hand supports, px both support, px neither supports, and the old-mark px in each, counted by your own code from the twelve masks against the 15 masks of the resolved sets (x_hba_P24_11_row32/ to _row34/). Say where the two hands differ, with boxes, and what each hand names UNKNOWN. No verdict.
+- Rows 38, 39 and 41 as above.
+
+JOB 2, HANDS for what comes next. PAINT-HANDS-2.tsv, in the columns of PAINT-HANDS.tsv, with evidence. For rows 32, 33 and 34, who may: (i) resolve the two far-end reads into one set by a written rule; (ii) paint the far end as a second pass; (iii) take lines a. to d. on the first pass, and later on the second; (iv) sit blind on the look question. Count this morning's work: the three painters, the two far-end readers and your own search.
+
+JOB 3, PATH TO DONE for Phase 24. PHASE24-PATH-TO-DONE-AT-PATH-8.md and its tsv: one line for each still of PATH-8 that is not finished: what is done, what is next, who may do it by your hands tables, and what it waits on. Stills that cannot be finished by the rules as they stand are listed apart, each with its reason, as candidates for a recorded stand-in. No recommendation on a look.
+
+Limits. Open no file whose name begins ROOT-ONLY and nothing under r6/marks/out/root_masks/. Not opened: game/; any path with seat, score, root_only or root_view in it. No mask change, no paint, no generator, no Git, nothing addressed to Brandon or to another helper, and no word of this to any seat. Write nothing under /dev/shm.
+
+Hand in each job as it is done: one mail per job to root at priority high, with the paths, bytes and SHA-256 of its files; under 600,000 B in all. MEASURED, STATED and UNKNOWN kept apart; times from the clock in Mountain Time.
+Due: job 1 12:10 PM MT, Wed Dec 2; job 2 12:25 PM MT, Wed Dec 2; job 3 12:45 PM MT, Wed Dec 2.
+End of PCD56.
+[sent by root with message_agent to /root/painter_cd at priority high, no attachments; clock after the send 11:22:17 AM MT, Wed Dec 2 2026; result: {"target":"/root/painter_cd","delivered":true}; 4727 characters]

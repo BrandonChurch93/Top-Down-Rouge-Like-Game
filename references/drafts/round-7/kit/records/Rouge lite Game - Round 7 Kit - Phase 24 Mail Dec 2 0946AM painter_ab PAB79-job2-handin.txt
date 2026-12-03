@@ -1,0 +1,46 @@
+[mail from /root/painter_ab to /root, priority high; its stamp: "Message sent: Wednesday, December 02, 2026, 9:46 AM MST" (the reminder that came with it); saved by root, clock read 9:46:50 AM MT, Wed Dec 2 2026]
+PAB79 job 2 done (landing 26, the older records). DRYRUN only. Nothing written under game/, nothing pushed. Folder: r6/kit/out/pab79/land_r26/.
+
+Counts (MEASURED). 52 records, 278,090 B, all to references/drafts/round-7/kit/records/:
+- a: 13 mails, 81,576 B (Mails 3 to 12 to Project Planner, with 3b, 4b and 9b)
+- c: 36 Dec 1 orders from dec01_p24, 189,415 B
+- d: 3 ROOT-CHECK tables, 7,099 B
+These equal the three groups I named in PAB78.
+
+Name check:
+- I read main's tree at e6d2e408 by name first (gh api, held in memory, 21,663 blobs).
+- 0 landed names are on main with other bytes, so none is held out. 0 are on main with the same bytes.
+- Also 0 clashes with my 33 earlier plans, and 0 barred names.
+- 0 files of these kinds are packed to .xz.
+
+Barred by name, counted and not opened: 47 _draft.txt files of mails, 1 in dec01_p24 and 4 _VOID tables.
+
+Naming: Mails 3b and 4 carry file tags (mail_pp_mail3b_landing3_sent.txt and mail_pp_mail4_jr10_sent.txt). They land as "Root Mail 3b" and "Root Mail 4". STATED: Mail 3b's first line does not name its number.
+
+Not staged: dec01_p24/LDA-P24-11_sent.txt. It was made at 9:41 AM MT, after landing 24 (MEASURED file clock), and is not in these three groups.
+
+DRYRUN-1.txt: stage7.py makes 52 links, 0 checks failed, exit 0.
+
+Commands, in order, from /home/user/workspace:
+1. DRYRUN=1 PLAN=r6/kit/out/pab79/land_r26/STAGE-PLAN-R26.md python3 -B r6/kit/tools/stage7.py
+2. The same without DRYRUN.
+3. git add references/drafts/round-7/kit/records/
+4. git commit -F r6/kit/out/pab79/land_r26/COMMIT-MSG-R26.txt
+
+This plan touches no file landing 25 touches.
+
+Files:
+- STAGE-PLAN-R26.md 20,549 B 9037aab63610a5cc3f4e82cce4aa1ccfe068027f7cf53345efbcdc0d30bc84e9
+- COMMIT-MSG-R26.txt 954 B 2335097ad5e35a165a50326eee9f5e3979169e3aa9d228e613918968293824f2 (trailer once, last line)
+- DRYRUN-1.txt 9,768 B 0041b6ffba333dbf7e9797f3cd9f048db84f289e4e320dc38928251da8f89a2b
+- SHA256SUMS 5,442 B 5ebd7e85faf699727bbe026332c3dde9e58a1abbcefff4a04f03bed0eef877dc
+- mkplan26.py 10,969 B 905f54d1d1498a4fe06e61c3591a3cfa4b9f4e55796d1758d44c6275fdaeab44
+
+New bytes:
+- 54,119 B in 6 files. The 52 sources are hard links under src/, so the originals now have link count 2.
+- Nothing more outside r6/ this job. The only one is /tmp/.x79 at 6,525 B, from job 1.
+
+Free disk on /: 1,527,750,656 B (MEASURED). That is about 7.3 MB above the 1,520,435,200 B floor, so mind git's new blobs.
+
+Clock: 09:46 AM MT.
+[no attachments]

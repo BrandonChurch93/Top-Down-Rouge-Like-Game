@@ -1,0 +1,22 @@
+[mail from /root/look_developer_a to /root, priority high; its stamp: "Message sent: Wednesday, December 02, 2026, 3:43 PM MST" (the reminder that came with it); saved by root, clock read 3:44:58 PM MT, Wed Dec 2 2026]
+LDA-P24-16 AT97-1_m3_c_t1 done at 15:43:31 MT. 0 px laid: all 7,443 E px are kept as the parent has them and keyed as a new in-E hold.
+
+Geometry, tap support and E reproduce from the records; core support does not (all MEASURED):
+- Record algebra: E 7443, K 6216 = U 6070 + G 146 [540,367,546,394). E∩K = 0, E∪K = C = 13659. Old mark outside E is 10020 [402,338,658,410), of which 5111 are in K.
+- Seam: 1045 px in the 9 ordered pieces, exactly.
+- Geometry: KBA's exact s, tx, ty, through the sample() imported unchanged from p24_6.py. My geometry check is proved: parent-self passes at 0.057 px, and a +3/−2 plant fails for all three (3.70–3.80 px). Actual max residuals: m7_t1 0.192, m8_t2 0.265, m9_t1 0.199 px, on 14 anchors each.
+- Tap support: all four taps valid at all 7443 E px, for all three witnesses.
+- Core support: NOT PROVED. KBA's prove stage cannot be rerun, because its 4 freeze files are not attached. My agreement check (frozen 15:42:02) passes clean floor at 0.9977 and the red-line plant at 1.000. It falls short of 0.95 on three must-fail plants: dark 0.868, dark-pair 0.794, shift 0.300. No threshold was tuned. The 125 px that check rejects are not judged.
+
+Under the order, unreproduced px stay parent and keyed, with no donor switch:
+- Output: webp RGB 1100x619 lossless, 0 px differing anywhere. Comparator proved: equal pair 0, plant in E 1, plant out of E 1.
+- Key = C, 13659 px, values 0/255. Sourcemap all 0.
+- Laid, changed, equal and drawn are all 0.
+- Actual contact after the hold: 0. The whole old mark (15201 px) stays visible.
+
+STATED: none of the attached masks looks wrong to me on the parent. stamp.py has never been run. This is a recorded stand-in, not an approval.
+
+Question: (a) keep 0 laid, (b) a second core check under a new job, or (c) accept KBA's recorded controls as core support. My pick is (a), and I keep working on it.
+
+df at 15:43 (size, used, available, in B): / 26412470272 24849440768 1278369792 (under the line; nothing written to /). /dev/shm 4171915264 549081088 3622834176.
+[attachments (7), as they reached root under /home/user/.perplexity/attachments/162b7ad3edaf43c58e4e4e19e095a8bb/: AT97-1_m3_c_t1_bare_r1_t1.webp; AT97-1_m3_c_t1_bare_r1_t1_key.png; AT97-1_m3_c_t1_bare_r1_t1_sourcemap.png; AT97-1_m3_c_t1_bare_r1_t1_source.tsv; LDA-P24-16 AT97-1_m3_c_t1.md; LDA-P24-16-script.zip; SHA256SUMS]

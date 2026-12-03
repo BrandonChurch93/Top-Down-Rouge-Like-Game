@@ -1,0 +1,492 @@
+{
+  "C11": {
+    "must_pass": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "must_fail": [
+      8.014068337102003,
+      8.014068337102003,
+      8.014068337102003
+    ],
+    "blocked": [
+      null,
+      null,
+      null
+    ]
+  },
+  "branch_map": {
+    "plate": [
+      {
+        "what": "left cap to run",
+        "between_px": [
+          3,
+          4
+        ]
+      },
+      {
+        "what": "run to right cap",
+        "between_px": [
+          10,
+          11
+        ]
+      }
+    ],
+    "whole": [
+      {
+        "what": "fade (a cross-fade, no flip)",
+        "span": [
+          3,
+          11
+        ],
+        "between_px": null
+      }
+    ],
+    "fold": [
+      {
+        "what": "mirror join",
+        "at": 7.5,
+        "between_px": null
+      }
+    ]
+  },
+  "Mail 30 grain identity matched control": {
+    "must_pass": {
+      "compared": 15,
+      "equal": 15,
+      "off_one": 0,
+      "off_two_plus": 0,
+      "max_channel_difference": 0,
+      "first_peak": "none; all compared channels equal",
+      "px_at_peak": 0,
+      "result": "passes (g), exactly"
+    },
+    "must_fail": {
+      "compared": 15,
+      "equal": 13,
+      "off_one": 1,
+      "off_two_plus": 1,
+      "max_channel_difference": 2,
+      "first_peak": {
+        "laid_xy": [
+          3,
+          1
+        ],
+        "channels": [
+          "B"
+        ],
+        "actual_RGBA": [
+          45,
+          90,
+          137,
+          255
+        ],
+        "rebuild_RGBA": [
+          45,
+          90,
+          135,
+          255
+        ]
+      },
+      "px_at_peak": 1,
+      "result": "not judged under (h)"
+    }
+  },
+  "seam comparison": {
+    "normal": {
+      "pair": [
+        15,
+        16
+      ],
+      "pair_support": 8,
+      "c": {
+        "numerator_dE": 0.4158050453846381,
+        "denominator_dE": 10.38493699405898,
+        "ratio": 0.040039245844487266,
+        "denominator_word": "positive"
+      },
+      "d": {
+        "numerator_dE": 0.4158050453846416,
+        "denominator_dE": 0.4158050453846416,
+        "ratio": 1.0,
+        "denominator_word": "positive"
+      },
+      "screen": "both in grain screen"
+    },
+    "hard": {
+      "pair": [
+        15,
+        16
+      ],
+      "pair_support": 8,
+      "c": {
+        "numerator_dE": 19.67646148234479,
+        "denominator_dE": 10.38493699405898,
+        "ratio": 1.8947116861278321,
+        "denominator_word": "positive"
+      },
+      "d": {
+        "numerator_dE": 19.676461482344795,
+        "denominator_dE": 0.4158050453846416,
+        "ratio": 47.32136298188261,
+        "denominator_word": "positive"
+      },
+      "screen": "look path: over 1.000"
+    },
+    "coherent": {
+      "pair": [
+        15,
+        16
+      ],
+      "pair_support": 8,
+      "c": {
+        "numerator_dE": 2.5069813726397836,
+        "denominator_dE": 10.38493699405898,
+        "ratio": 0.2414055447879923,
+        "denominator_word": "positive"
+      },
+      "d": {
+        "numerator_dE": 2.506981372639791,
+        "denominator_dE": 0.4158050453846416,
+        "ratio": 6.029223070924263,
+        "denominator_word": "positive"
+      },
+      "screen": "look path: over 1.000"
+    },
+    "natural_streaks": {
+      "pair": [
+        15,
+        16
+      ],
+      "pair_support": 8,
+      "c": {
+        "numerator_dE": 2.443563539857866,
+        "denominator_dE": 15.608391224366578,
+        "ratio": 0.15655447795562488,
+        "denominator_word": "positive"
+      },
+      "d": {
+        "numerator_dE": 2.4435635398578586,
+        "denominator_dE": 5.75264146215065,
+        "ratio": 0.42477243818082866,
+        "denominator_word": "positive"
+      },
+      "screen": "both in grain screen"
+    },
+    "separate_matched_grid": {
+      "pair": [
+        15,
+        16
+      ],
+      "pair_support": 8,
+      "c": {
+        "numerator_dE": 2.5069813726397836,
+        "denominator_dE": 15.608391224366578,
+        "ratio": 0.16061753813077698,
+        "denominator_word": "positive"
+      },
+      "d": {
+        "numerator_dE": 2.506981372639791,
+        "denominator_dE": 5.75264146215065,
+        "ratio": 0.4357965621765945,
+        "denominator_word": "positive"
+      },
+      "screen": "both in grain screen"
+    },
+    "transposed": {
+      "pair": [
+        15,
+        16
+      ],
+      "pair_support": 8,
+      "c": {
+        "numerator_dE": 2.5069813726397836,
+        "denominator_dE": 10.38493699405898,
+        "ratio": 0.2414055447879923,
+        "denominator_word": "positive"
+      },
+      "d": {
+        "numerator_dE": 2.506981372639791,
+        "denominator_dE": 0.4158050453846416,
+        "ratio": 6.029223070924263,
+        "denominator_word": "positive"
+      },
+      "screen": "look path: over 1.000"
+    },
+    "blocked": {
+      "pair": [
+        15,
+        16
+      ],
+      "pair_support": 0,
+      "c": {
+        "numerator_dE": null,
+        "denominator_dE": null,
+        "ratio": null,
+        "denominator_word": "absent"
+      },
+      "d": {
+        "numerator_dE": null,
+        "denominator_dE": null,
+        "ratio": null,
+        "denominator_word": "absent"
+      },
+      "screen": "look path: absent or zero denominator"
+    },
+    "flat_zero": {
+      "pair": [
+        15,
+        16
+      ],
+      "pair_support": 8,
+      "c": {
+        "numerator_dE": 0.0,
+        "denominator_dE": 0.0,
+        "ratio": null,
+        "denominator_word": "zero"
+      },
+      "d": {
+        "numerator_dE": 0.0,
+        "denominator_dE": 0.0,
+        "ratio": null,
+        "denominator_word": "zero"
+      },
+      "screen": "look path: absent or zero denominator"
+    },
+    "integer_fold": {
+      "pair": [
+        15,
+        16
+      ],
+      "pair_support": 8,
+      "c": {
+        "numerator_dE": 0.4158050453846381,
+        "denominator_dE": 10.38493699405898,
+        "ratio": 0.040039245844487266,
+        "denominator_word": "positive"
+      },
+      "d": {
+        "numerator_dE": 0.4158050453846416,
+        "denominator_dE": 0.4158050453846416,
+        "ratio": 1.0,
+        "denominator_word": "positive"
+      },
+      "screen": "fold: look owed"
+    },
+    "fractional_fold": {
+      "pair": null,
+      "pair_support": null,
+      "c": {
+        "numerator_dE": null,
+        "denominator_dE": null,
+        "ratio": null,
+        "denominator_word": "absent"
+      },
+      "d": {
+        "numerator_dE": null,
+        "denominator_dE": null,
+        "ratio": null,
+        "denominator_word": "absent"
+      },
+      "screen": "fractional fold, no number; eye owed"
+    }
+  },
+  "Way 3 exact source/gain": {
+    "exact": {
+      "compared": 12,
+      "equal": 12,
+      "off_one": 0,
+      "off_two_plus": 0,
+      "max_channel_difference": 0,
+      "first_peak": "none; all compared channels equal",
+      "px_at_peak": 0,
+      "result": "passes (g), exactly"
+    },
+    "one-code": {
+      "compared": 12,
+      "equal": 11,
+      "off_one": 1,
+      "off_two_plus": 0,
+      "max_channel_difference": 1,
+      "first_peak": {
+        "laid_xy": [
+          1,
+          1
+        ],
+        "channels": [
+          "G",
+          "B"
+        ],
+        "actual_RGBA": [
+          15,
+          21,
+          121,
+          255
+        ],
+        "rebuild_RGBA": [
+          15,
+          20,
+          120,
+          255
+        ]
+      },
+      "px_at_peak": 1,
+      "result": "passes (g), one-code tolerance"
+    },
+    "two-code": {
+      "compared": 12,
+      "equal": 10,
+      "off_one": 1,
+      "off_two_plus": 1,
+      "max_channel_difference": 2,
+      "first_peak": {
+        "laid_xy": [
+          12,
+          6
+        ],
+        "channels": [
+          "A"
+        ],
+        "actual_RGBA": [
+          30,
+          41,
+          240,
+          253
+        ],
+        "rebuild_RGBA": [
+          30,
+          41,
+          240,
+          255
+        ]
+      },
+      "px_at_peak": 1,
+      "result": "not judged under (h)"
+    }
+  },
+  "panel nine-cell coverage": {
+    "complete": {
+      "cells": 9,
+      "zero_px": 0,
+      "once_px": 36,
+      "multiply_covered_px": 0
+    },
+    "flat_equal": 36,
+    "missing_cell": {
+      "cells": 8,
+      "zero_px": 4,
+      "once_px": 32,
+      "multiply_covered_px": 0
+    },
+    "doubled_cell": {
+      "cells": 10,
+      "zero_px": 0,
+      "once_px": 32,
+      "multiply_covered_px": 4
+    },
+    "planted_one_cell": {
+      "two_or_more_px": 4,
+      "max_code_delta": 16
+    }
+  },
+  "trigger fade": {
+    "expected_row_rgb": [
+      7,
+      11,
+      20,
+      36,
+      60,
+      92,
+      116,
+      132,
+      201,
+      211
+    ],
+    "normal_exact_px": 40,
+    "reversed_two_or_more_px": 16,
+    "reversed_max_code_difference": 48
+  },
+  "slot edge/halo": {
+    "hidden_colour_equal_px": 1024,
+    "fit": {
+      "fit_pt": [
+        16.0,
+        16.0
+      ],
+      "expected_integer_raster": [
+        32,
+        32
+      ],
+      "nominal_device_size_before_round": [
+        32.0,
+        32.0
+      ],
+      "nominal_center_offset_pt_not_page_origin": [
+        0.0,
+        0.0
+      ]
+    },
+    "wrong_fit_rejected": true,
+    "clean_exterior": {
+      "outside_px": 796,
+      "changed_outside_px": 0,
+      "above_48_px": 0,
+      "components_ge25": 0,
+      "largest_component_px": 0,
+      "max_RGB_code_outside": 0
+    },
+    "planted_halo": {
+      "outside_px": 796,
+      "changed_outside_px": 25,
+      "above_48_px": 25,
+      "components_ge25": 1,
+      "largest_component_px": 25,
+      "max_RGB_code_outside": 204
+    },
+    "edge_sharp": {
+      "crossings_px_from_outer_pixel_centre": {
+        "10": 1.1,
+        "20": 1.2,
+        "50": 1.5,
+        "80": 1.8,
+        "90": 1.9
+      },
+      "10_90_px": 0.7999999999999998,
+      "20_80_px": 0.6000000000000001
+    },
+    "edge_soft": {
+      "crossings_px_from_outer_pixel_centre": {
+        "10": 1.5,
+        "20": 2.0,
+        "50": 3.5,
+        "80": 5.0,
+        "90": 5.5
+      },
+      "10_90_px": 4.0,
+      "20_80_px": 3.0
+    },
+    "edge_flat": {
+      "crossings_px_from_outer_pixel_centre": {
+        "10": null,
+        "20": null,
+        "50": null,
+        "80": null,
+        "90": null
+      },
+      "10_90_px": null,
+      "20_80_px": null
+    }
+  },
+  "floor underlap": {
+    "ramp_strictly_increasing_px": 18,
+    "planted_wrap_step_code": 148,
+    "wrap_difference_px": 108,
+    "full_underlap_lost_px": 0,
+    "short_underlap_lost_px": 4,
+    "full_two_ground_delta_px": 0,
+    "short_two_ground_delta_px": 4,
+    "well_plus_collar_px": 64,
+    "opaque_frame_delta_px": 0
+  }
+}

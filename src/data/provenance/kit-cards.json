@@ -1,0 +1,377 @@
+{
+  "B1": {
+    "fields": {
+      "Recovery": 263,
+      "Strike": 262,
+      "Tell": 260,
+      "What changes": 265,
+      "What the rider does": 264,
+      "When": 259,
+      "Wind-up": 261
+    },
+    "file": "game-plan/ENEMIES-bosses.md",
+    "line": 257
+  },
+  "B2": {
+    "fields": {
+      "Recovery": 273,
+      "Strike": 272,
+      "Tell": 270,
+      "What changes": 275,
+      "What the rider does": 274,
+      "When": 269,
+      "Wind-up": 271
+    },
+    "file": "game-plan/ENEMIES-bosses.md",
+    "line": 267
+  },
+  "B3": {
+    "fields": {
+      "Recovery": 283,
+      "Strike": 282,
+      "Tell": 280,
+      "What changes": 285,
+      "What the rider does": 284,
+      "When": 279,
+      "Wind-up": 281
+    },
+    "file": "game-plan/ENEMIES-bosses.md",
+    "line": 277
+  },
+  "B4": {
+    "fields": {
+      "Recovery": 296,
+      "Strike": 294,
+      "Tell": 292,
+      "Timeline": 295,
+      "What changes": 298,
+      "What the rider does": 297,
+      "When": 291,
+      "Wind-up": 293
+    },
+    "file": "game-plan/ENEMIES-bosses.md",
+    "line": 289
+  },
+  "Bo1": {
+    "fields": {
+      "Also to be drawn": 379,
+      "Recovery": 378,
+      "Strike": 377,
+      "Tell": 375,
+      "What changes": 381,
+      "What the rider does": 380,
+      "When": 374,
+      "Wind-up": 376
+    },
+    "file": "game-plan/ENEMIES-bosses.md",
+    "line": 372
+  },
+  "Bo2": {
+    "fields": {
+      "Also to be drawn": 390,
+      "Recovery": 389,
+      "Strike": 388,
+      "Tell": 386,
+      "What changes": 392,
+      "What the rider does": 391,
+      "When": 385,
+      "Wind-up": 387
+    },
+    "file": "game-plan/ENEMIES-bosses.md",
+    "line": 383
+  },
+  "Bo3": {
+    "fields": {
+      "Recovery": 400,
+      "Strike": 399,
+      "Tell": 397,
+      "What changes": 402,
+      "What the rider does": 401,
+      "When": 396,
+      "Wind-up": 398
+    },
+    "file": "game-plan/ENEMIES-bosses.md",
+    "line": 394
+  },
+  "Bo4": {
+    "fields": {
+      "Also to be drawn": 413,
+      "Recovery": 412,
+      "Strike": 411,
+      "Tell": 409,
+      "What changes": 415,
+      "What the rider does": 414,
+      "When": 408,
+      "Wind-up": 410
+    },
+    "file": "game-plan/ENEMIES-bosses.md",
+    "line": 406
+  },
+  "G1": {
+    "fields": {
+      "Recovery": 631,
+      "Strike": 630,
+      "Tell": 628,
+      "What changes": 633,
+      "What the rider does": 632,
+      "When": 627,
+      "Wind-up": 629
+    },
+    "file": "game-plan/ENEMIES-bosses.md",
+    "line": 625
+  },
+  "G2": {
+    "fields": {
+      "Recovery": 642,
+      "Strike": 640,
+      "Tell": 638,
+      "Timeline": 641,
+      "What changes": 644,
+      "What the rider does": 643,
+      "When": 637,
+      "Wind-up": 639
+    },
+    "file": "game-plan/ENEMIES-bosses.md",
+    "line": 635
+  },
+  "G3": {
+    "fields": {
+      "Recovery": 652,
+      "Strike": 651,
+      "Tell": 649,
+      "What changes": 654,
+      "What the rider does": 653,
+      "When": 648,
+      "Wind-up": 650
+    },
+    "file": "game-plan/ENEMIES-bosses.md",
+    "line": 646
+  },
+  "G4": {
+    "fields": {
+      "Recovery": 662,
+      "Strike": 661,
+      "Tell": 659,
+      "What changes": 664,
+      "What the rider does": 663,
+      "When": 658,
+      "Wind-up": 660
+    },
+    "file": "game-plan/ENEMIES-bosses.md",
+    "line": 656
+  },
+  "M1": {
+    "fields": {
+      "Also to be drawn": 319,
+      "Recovery": 318,
+      "Strike": 317,
+      "Tell": 315,
+      "What changes": 321,
+      "What the rider does": 320,
+      "When": 314,
+      "Wind-up": 316
+    },
+    "file": "game-plan/ENEMIES-bosses.md",
+    "line": 312
+  },
+  "M2": {
+    "fields": {
+      "Recovery": 329,
+      "Strike": 328,
+      "Tell": 326,
+      "What changes": 331,
+      "What the rider does": 330,
+      "When": 325,
+      "Wind-up": 327
+    },
+    "file": "game-plan/ENEMIES-bosses.md",
+    "line": 323
+  },
+  "M3": {
+    "fields": {
+      "Also to be drawn": 340,
+      "Recovery": 339,
+      "Strike": 338,
+      "Tell": 336,
+      "What changes": 342,
+      "What the rider does": 341,
+      "When": 335,
+      "Wind-up": 337
+    },
+    "file": "game-plan/ENEMIES-bosses.md",
+    "line": 333
+  },
+  "M4": {
+    "fields": {
+      "Recovery": 352,
+      "Strike": 351,
+      "Tell": 349,
+      "What changes": 354,
+      "What the rider does": 353,
+      "When": 348,
+      "Wind-up": 350
+    },
+    "file": "game-plan/ENEMIES-bosses.md",
+    "line": 346
+  },
+  "R1": {
+    "fields": {
+      "Also to be drawn": 561,
+      "Recovery": 560,
+      "Strike": 559,
+      "Tell": 557,
+      "What changes": 563,
+      "What the rider does": 562,
+      "When": 556,
+      "Wind-up": 558
+    },
+    "file": "game-plan/ENEMIES-bosses.md",
+    "line": 554
+  },
+  "R2": {
+    "fields": {
+      "Recovery": 571,
+      "Strike": 570,
+      "Tell": 568,
+      "What changes": 573,
+      "What the rider does": 572,
+      "When": 567,
+      "Wind-up": 569
+    },
+    "file": "game-plan/ENEMIES-bosses.md",
+    "line": 565
+  },
+  "R3": {
+    "fields": {
+      "Recovery": 581,
+      "Strike": 580,
+      "Tell": 578,
+      "What changes": 583,
+      "What the rider does": 582,
+      "When": 577,
+      "Wind-up": 579
+    },
+    "file": "game-plan/ENEMIES-bosses.md",
+    "line": 575
+  },
+  "R4": {
+    "fields": {
+      "Recovery": 593,
+      "Strike": 592,
+      "Tell": 590,
+      "What changes": 595,
+      "What the rider does": 594,
+      "When": 589,
+      "Wind-up": 591
+    },
+    "file": "game-plan/ENEMIES-bosses.md",
+    "line": 587
+  },
+  "S1": {
+    "fields": {
+      "Recovery": 435,
+      "Strike": 434,
+      "Tell": 432,
+      "What changes": 437,
+      "What the rider does": 436,
+      "When": 431,
+      "Wind-up": 433
+    },
+    "file": "game-plan/ENEMIES-bosses.md",
+    "line": 429
+  },
+  "S2": {
+    "fields": {
+      "Also to be drawn": 446,
+      "Recovery": 445,
+      "Strike": 444,
+      "Tell": 442,
+      "What changes": 448,
+      "What the rider does": 447,
+      "When": 441,
+      "Wind-up": 443
+    },
+    "file": "game-plan/ENEMIES-bosses.md",
+    "line": 439
+  },
+  "S3": {
+    "fields": {
+      "Recovery": 456,
+      "Strike": 455,
+      "Tell": 453,
+      "What changes": 458,
+      "What the rider does": 457,
+      "When": 452,
+      "Wind-up": 454
+    },
+    "file": "game-plan/ENEMIES-bosses.md",
+    "line": 450
+  },
+  "S4": {
+    "fields": {
+      "Recovery": 469,
+      "Strike": 467,
+      "Tell": 465,
+      "Timeline": 468,
+      "What changes": 471,
+      "What the rider does": 470,
+      "When": 464,
+      "Wind-up": 466
+    },
+    "file": "game-plan/ENEMIES-bosses.md",
+    "line": 462
+  },
+  "W1": {
+    "fields": {
+      "Recovery": 493,
+      "Strike": 492,
+      "Tell": 490,
+      "What changes": 495,
+      "What the rider does": 494,
+      "When": 489,
+      "Wind-up": 491
+    },
+    "file": "game-plan/ENEMIES-bosses.md",
+    "line": 487
+  },
+  "W2": {
+    "fields": {
+      "Recovery": 503,
+      "Strike": 502,
+      "Tell": 500,
+      "What changes": 505,
+      "What the rider does": 504,
+      "When": 499,
+      "Wind-up": 501
+    },
+    "file": "game-plan/ENEMIES-bosses.md",
+    "line": 497
+  },
+  "W3": {
+    "fields": {
+      "Recovery": 513,
+      "Strike": 512,
+      "Tell": 510,
+      "What changes": 515,
+      "What the rider does": 514,
+      "When": 509,
+      "Wind-up": 511
+    },
+    "file": "game-plan/ENEMIES-bosses.md",
+    "line": 507
+  },
+  "W4": {
+    "fields": {
+      "Also to be drawn": 526,
+      "Recovery": 525,
+      "Strike": 524,
+      "Tell": 522,
+      "What changes": 528,
+      "What the rider does": 527,
+      "When": 521,
+      "Wind-up": 523
+    },
+    "file": "game-plan/ENEMIES-bosses.md",
+    "line": 519
+  }
+}

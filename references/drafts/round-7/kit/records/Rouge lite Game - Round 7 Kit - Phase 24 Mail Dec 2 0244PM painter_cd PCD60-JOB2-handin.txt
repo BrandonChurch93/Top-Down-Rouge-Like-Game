@@ -1,0 +1,6 @@
+[mail from /root/painter_cd to /root, priority high; its stamp: "Message sent: Wednesday, December 02, 2026, 2:44 PM MST" (the reminder that came with it); saved by root, clock read 2:46:52 PM MT, Wed Dec 2 2026]
+PCD60 JOB 2 HAND-IN, 14:44:10 MST, r6/marks/out/pcd60/. ROOT-QUEUE.tsv: all 40 rows (13 admissions, 13 recoveries, six decisions, eight proof-first), 424 characters longest. Shared 4-still proof/custody gates first; each line has its choice, exact sheet range and subsequent action/hand. Protected keys named, not opened. Manifest 2/2 OK.
+SHA256SUMS-JOB2 155 B 818456f075456c568dea2dcbaf48c28766db2dc3da331b54a5e7033f1648ae2c
+ROOT-QUEUE.tsv 14940 B ecdf3c1c7aa72d0f052dae3925c925f99cf3aab11ae459000497bd57e60c908f
+job2.py 9009 B 3d4d64ceafa46b013d0bbd14bf2d74588975fa5ab13e4cc5bd6a192f4c55cc3c
+[no attachments]
