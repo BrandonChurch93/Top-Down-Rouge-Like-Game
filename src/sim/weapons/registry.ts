@@ -2,6 +2,7 @@
 // fusions reachable on this level. One file a weapon.
 import type { DataId } from '../contract/index';
 import { blightCurse } from './blight_curse';
+import { cathedralOfDawn } from './cathedral_of_dawn';
 import { censer } from './censer';
 import { cinderHatchets } from './cinder_hatchets';
 import { cometFlail } from './comet_flail';
@@ -41,6 +42,7 @@ const LIST: WeaponDef[] = [
   // The two fusions whose parents are both in the pool (BALANCE-weapons.md l.1097, l.1134).
   unbrokenCharge, cometFlail,
   // Phase 2 (work/PHASE-2-MAP.md, 3.1, C3): one line a fusion.
+  cathedralOfDawn,
   frostfireMaelstrom,
   theWildHunt,
   stormwardSnares,

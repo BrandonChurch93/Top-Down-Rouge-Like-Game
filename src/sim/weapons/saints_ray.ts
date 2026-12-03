@@ -23,7 +23,7 @@ interface Sweep extends JsonObject {
 }
 
 /** True when a body's hurt circle touches the beam: a strip from the root along an angle, `length` long and `half` to each side. */
-function inBeam(e: Body, root: Vec, angle: number, length: number, half: number): boolean {
+export function inBeam(e: Body, root: Vec, angle: number, length: number, half: number): boolean {
   const dx = e.pos.x - root.x;
   const dy = e.pos.y - root.y;
   const along = dx * cos(angle) + dy * sin(angle);
