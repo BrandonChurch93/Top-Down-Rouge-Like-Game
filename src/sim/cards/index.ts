@@ -95,6 +95,14 @@ function gainXp(state: State, ctx: Ctx, amount: number, source: string): void {
   }
 }
 
+/**
+ * Contract 3 (C1; exact-rules F4): the field's beginClear calls this once, right after the phase is
+ * 'settling' and before a gem is settled. The hands still owed are dropped, and nothing else is done.
+ */
+function atClear(state: State): void {
+  state.xp.handQueue.length = 0;
+}
+
 function grant(state: State, ctx: Ctx, item: DataId): void {
   const slot = slotOf(state, item);
   if (slot) {
@@ -258,4 +266,5 @@ export const cards: CardsModule = {
     return [...state.build.weapons, ...state.build.relics].filter((slot) => isRankTarget(state, slot)).map((slot) => slot.item);
   },
   grant,
+  atClear,
 };

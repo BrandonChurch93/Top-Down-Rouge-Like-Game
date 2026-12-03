@@ -1,0 +1,9 @@
+A sprite sheet of three game objects, cut-outs on a fully transparent background: the three treasure chests of the top row of picture 1 painted once more, the same shapes, the same colours, the same view from the front corner and steeply from above, in one row with wide clear empty space between them, none touching another.
+
+Left to right: the small plain iron-bound wooden chest with its small square brass lock plate; the larger wooden chest with bright gold corner caps and one large round gold lock plate; the long low war chest of dark blackened oak with heavy iron bands, an iron ring handle at each end, an iron chain round it and its flat lid a hand's width open over a heap of gold coins. All three closed but for that gap, upright, not tilted.
+
+Each chest has a crisp dark outline all round it, as in picture 1. No shadow at all: nothing under or beside any chest, no ground, no floor, no grass; the game lays the shadows itself.
+
+Style and finish: the hand-painted game art of picture 2 (the finished game view; see its chest on the grass at the lower left): rich painterly colour, a little worn and hand-brushed rather than glossy, few and large parts, so that each still reads when it is drawn only 45 pixels wide. Light from the upper left.
+
+No letters, no numbers, no symbols, no emblems, no red, no crimson, no magenta, no pink, no flame, no spark, no sparkle stars, no glow, no light rays, no shadow, no people, no frame, no border, no background colour, no text.

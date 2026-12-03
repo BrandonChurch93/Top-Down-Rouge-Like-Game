@@ -2,7 +2,7 @@
   "browser": "159.0.8154.6",
   "drawing": "software (SwiftShader)",
   "seed": 20261202,
-  "second": 120,
+  "second": 206,
   "packPxPerL": 98.534446,
   "stills": [
     {
@@ -11,32 +11,55 @@
       "width": 1920,
       "height": 1080,
       "seed": 20261202,
-      "clockS": 120,
-      "tick": 7200,
-      "bodies": 91,
-      "boars": 65,
-      "boarsInView": 64,
+      "clockS": 206,
+      "tick": 12360,
+      "bodies": 150,
+      "boars": 115,
+      "boarsInView": 102,
       "painted": {
-        "enemy_la1_boar_raider": {
-          "all": 65,
-          "inView": 64
+        "body-la1-boar-raider": {
+          "all": 115,
+          "inView": 102
         },
-        "enemy_la1_gargoyle_hound": {
-          "all": 25,
-          "inView": 23
+        "body-la1-gargoyle-hound": {
+          "all": 33,
+          "inView": 26
+        },
+        "body-la1-boar-raider-elite": {
+          "all": 1,
+          "inView": 1
+        },
+        "body-la1-gargoyle-hound-elite": {
+          "all": 0,
+          "inView": 0
         }
       },
-      "standIns": 25,
+      "standIns": 24,
       "pxPerL": 80,
       "painter": "off",
-      "parts": 822,
-      "pictures": 0,
+      "parts": 1270,
+      "pictures": 3,
       "boarsPainted": 0,
       "paintedAsked": {
-        "enemy_la1_boar_raider": 0,
-        "enemy_la1_gargoyle_hound": 0
+        "body-la1-boar-raider": 0,
+        "body-la1-gargoyle-hound": 0,
+        "body-la1-boar-raider-elite": 0,
+        "body-la1-gargoyle-hound-elite": 0
       },
-      "sha256": "8501ac87514027505beb2040a2dd2f403281c63b73d45f1194bc32abf9ba213a"
+      "heading": {
+        "right": 45,
+        "left": 72
+      },
+      "elitesInView": [
+        {
+          "id": 224,
+          "body": "enemy_la1_boar_raider",
+          "x": -0.49174874778929256,
+          "y": 2.82538994172481
+        }
+      ],
+      "laid": null,
+      "sha256": "a1f9c8efca8dfcbbe97af8e9d30509b86b2890a1c4cb5ce685ddcca652f9d22a"
     },
     {
       "file": "out/work/bodies/level-wide-on.png",
@@ -44,32 +67,65 @@
       "width": 1920,
       "height": 1080,
       "seed": 20261202,
-      "clockS": 120,
-      "tick": 7200,
-      "bodies": 91,
-      "boars": 65,
-      "boarsInView": 64,
+      "clockS": 206,
+      "tick": 12360,
+      "bodies": 150,
+      "boars": 115,
+      "boarsInView": 102,
       "painted": {
-        "enemy_la1_boar_raider": {
-          "all": 65,
-          "inView": 64
+        "body-la1-boar-raider": {
+          "all": 115,
+          "inView": 102
         },
-        "enemy_la1_gargoyle_hound": {
-          "all": 25,
-          "inView": 23
+        "body-la1-gargoyle-hound": {
+          "all": 33,
+          "inView": 26
+        },
+        "body-la1-boar-raider-elite": {
+          "all": 1,
+          "inView": 1
+        },
+        "body-la1-gargoyle-hound-elite": {
+          "all": 0,
+          "inView": 0
         }
       },
-      "standIns": 25,
+      "standIns": 24,
       "pxPerL": 80,
       "painter": "on",
-      "parts": 410,
-      "pictures": 261,
-      "boarsPainted": 64,
+      "parts": 596,
+      "pictures": 462,
+      "boarsPainted": 113,
       "paintedAsked": {
-        "enemy_la1_boar_raider": 64,
-        "enemy_la1_gargoyle_hound": 23
+        "body-la1-boar-raider": 113,
+        "body-la1-gargoyle-hound": 31,
+        "body-la1-boar-raider-elite": 1,
+        "body-la1-gargoyle-hound-elite": 0
       },
-      "sha256": "ab19572d870dfdd033a8a6e8a4d8f68167569f887332a64640ef8603ff673ec8"
+      "heading": {
+        "right": 45,
+        "left": 72
+      },
+      "elitesInView": [
+        {
+          "id": 224,
+          "body": "enemy_la1_boar_raider",
+          "x": -0.49174874778929256,
+          "y": 2.82538994172481
+        }
+      ],
+      "laid": {
+        "bodies": 145,
+        "dead": 0,
+        "right": 26,
+        "left": 119,
+        "withHeading": 110,
+        "against": 21,
+        "still": 14,
+        "orderBreaks": 0,
+        "elites": 1
+      },
+      "sha256": "fa4a69cb52a8697bd763a260e743c8138a77d1638c243f8a92be00ac3e7eb35c"
     },
     {
       "file": "out/work/bodies/level-wide-hook.png",
@@ -77,37 +133,138 @@
       "width": 1920,
       "height": 1080,
       "seed": 20261202,
-      "clockS": 120,
-      "tick": 7200,
-      "bodies": 91,
-      "boars": 65,
-      "boarsInView": 64,
+      "clockS": 206,
+      "tick": 12360,
+      "bodies": 150,
+      "boars": 115,
+      "boarsInView": 102,
       "painted": {
-        "enemy_la1_boar_raider": {
-          "all": 65,
-          "inView": 64
+        "body-la1-boar-raider": {
+          "all": 115,
+          "inView": 102
         },
-        "enemy_la1_gargoyle_hound": {
-          "all": 25,
-          "inView": 23
+        "body-la1-gargoyle-hound": {
+          "all": 33,
+          "inView": 26
+        },
+        "body-la1-boar-raider-elite": {
+          "all": 1,
+          "inView": 1
+        },
+        "body-la1-gargoyle-hound-elite": {
+          "all": 0,
+          "inView": 0
         }
       },
-      "standIns": 25,
+      "standIns": 24,
       "pxPerL": 80,
       "painter": "hook",
-      "parts": 410,
-      "pictures": 261,
-      "boarsPainted": 64,
+      "parts": 596,
+      "pictures": 462,
+      "boarsPainted": 113,
       "paintedAsked": {
-        "enemy_la1_boar_raider": 64,
-        "enemy_la1_gargoyle_hound": 23
+        "body-la1-boar-raider": 113,
+        "body-la1-gargoyle-hound": 31,
+        "body-la1-boar-raider-elite": 1,
+        "body-la1-gargoyle-hound-elite": 0
       },
-      "sha256": "22661a78739ce531973eb164ad588c58ec21288e16f0c7e4256893ce54c25df2"
+      "heading": {
+        "right": 45,
+        "left": 72
+      },
+      "elitesInView": [
+        {
+          "id": 224,
+          "body": "enemy_la1_boar_raider",
+          "x": -0.49174874778929256,
+          "y": 2.82538994172481
+        }
+      ],
+      "laid": {
+        "bodies": 145,
+        "dead": 0,
+        "right": 26,
+        "left": 119,
+        "withHeading": 110,
+        "against": 21,
+        "still": 14,
+        "orderBreaks": 0,
+        "elites": 1
+      },
+      "sha256": "85552cbd53f73d791c19fe3158929d8990257d917b465a9ebe61de2fc451e1e1"
+    },
+    {
+      "file": "out/work/bodies/level-wide-bare.png",
+      "window": "wide",
+      "width": 1920,
+      "height": 1080,
+      "seed": 20261202,
+      "clockS": 206,
+      "tick": 12360,
+      "bodies": 150,
+      "boars": 115,
+      "boarsInView": 102,
+      "painted": {
+        "body-la1-boar-raider": {
+          "all": 115,
+          "inView": 102
+        },
+        "body-la1-gargoyle-hound": {
+          "all": 33,
+          "inView": 26
+        },
+        "body-la1-boar-raider-elite": {
+          "all": 1,
+          "inView": 1
+        },
+        "body-la1-gargoyle-hound-elite": {
+          "all": 0,
+          "inView": 0
+        }
+      },
+      "standIns": 24,
+      "pxPerL": 80,
+      "painter": "bare",
+      "parts": 451,
+      "pictures": 317,
+      "boarsPainted": 113,
+      "paintedAsked": {
+        "body-la1-boar-raider": 113,
+        "body-la1-gargoyle-hound": 31,
+        "body-la1-boar-raider-elite": 1,
+        "body-la1-gargoyle-hound-elite": 0
+      },
+      "heading": {
+        "right": 45,
+        "left": 72
+      },
+      "elitesInView": [
+        {
+          "id": 224,
+          "body": "enemy_la1_boar_raider",
+          "x": -0.49174874778929256,
+          "y": 2.82538994172481
+        }
+      ],
+      "laid": {
+        "bodies": 145,
+        "dead": 0,
+        "right": 26,
+        "left": 119,
+        "withHeading": 110,
+        "against": 21,
+        "still": 14,
+        "orderBreaks": 0,
+        "elites": 1
+      },
+      "sha256": "8de68a1cb27889d0cc6486171460e25346e4580264f76581746bc3347320faed"
     },
     {
       "file": "out/work/bodies/strip-wide-boar-raider-hook-1x.png",
       "window": "wide",
       "body": "enemy_la1_boar_raider",
+      "part": "body-la1-boar-raider",
+      "elite": false,
       "width": 792,
       "height": 80,
       "pxPerL": 80,
@@ -153,12 +310,14 @@
         "body-la1-boar-raider/recovery-2",
         "body-la1-boar-raider/recovery-3"
       ],
-      "sha256": "a5b0a017c9eac9ce5fc7b4d61e430107b5fbf53be9ba2d5eb98af45d989f2971"
+      "sha256": "78468aae675af582f730bbbc2aca45a6511cc77748f416749a05e3e4b8984f7e"
     },
     {
       "file": "out/work/bodies/strip-wide-boar-raider-hook-4x.png",
       "window": "wide",
       "body": "enemy_la1_boar_raider",
+      "part": "body-la1-boar-raider",
+      "elite": false,
       "width": 3168,
       "height": 320,
       "pxPerL": 80,
@@ -204,12 +363,14 @@
         "body-la1-boar-raider/recovery-2",
         "body-la1-boar-raider/recovery-3"
       ],
-      "sha256": "6df4c6ac369cc60ee434cd154881b3ac39ec3d80c30d64e945ef3a1f8ed74be2"
+      "sha256": "968c86b09f64b195f422cfc59281b27670699a7371a97cc6273f05e0735a8f82"
     },
     {
       "file": "out/work/bodies/strip-wide-boar-raider-snap-1x.png",
       "window": "wide",
       "body": "enemy_la1_boar_raider",
+      "part": "body-la1-boar-raider",
+      "elite": false,
       "width": 352,
       "height": 80,
       "pxPerL": 80,
@@ -235,12 +396,14 @@
         "body-la1-boar-raider/strike-1",
         "body-la1-boar-raider/strike-1"
       ],
-      "sha256": "a17e3646c142b3935de9f7a4c98f55e60689c1f8dabfc4454ac35a860badd9ed"
+      "sha256": "66d74cb07aef9fc2df0563ecf6b6844b5b623ed9af1b57f1df4dbd9e40f9b59f"
     },
     {
       "file": "out/work/bodies/strip-wide-boar-raider-snap-4x.png",
       "window": "wide",
       "body": "enemy_la1_boar_raider",
+      "part": "body-la1-boar-raider",
+      "elite": false,
       "width": 1408,
       "height": 320,
       "pxPerL": 80,
@@ -266,12 +429,14 @@
         "body-la1-boar-raider/strike-1",
         "body-la1-boar-raider/strike-1"
       ],
-      "sha256": "45982b805c5c7f2673bb7f3bc76327b85a8adeeb6107b3932be56c68649c10a0"
+      "sha256": "abc74a0f8c2f1f7f1fdbfcf874ccb65d70c873271174953f7b222bed7af85706"
     },
     {
       "file": "out/work/bodies/strip-wide-boar-raider-walk-1x.png",
       "window": "wide",
       "body": "enemy_la1_boar_raider",
+      "part": "body-la1-boar-raider",
+      "elite": false,
       "width": 352,
       "height": 80,
       "pxPerL": 80,
@@ -297,12 +462,14 @@
         "body-la1-boar-raider/move-3",
         "body-la1-boar-raider/move-4"
       ],
-      "sha256": "9e48803a070fd6b31985d1fa14a1515b809a30d40922b76921a9345a4ae16de7"
+      "sha256": "aad9e846d1be53a78fcce44a36f8f827cbb0266bc6bf6634a14f6f527479932c"
     },
     {
       "file": "out/work/bodies/strip-wide-boar-raider-walk-4x.png",
       "window": "wide",
       "body": "enemy_la1_boar_raider",
+      "part": "body-la1-boar-raider",
+      "elite": false,
       "width": 1408,
       "height": 320,
       "pxPerL": 80,
@@ -328,12 +495,14 @@
         "body-la1-boar-raider/move-3",
         "body-la1-boar-raider/move-4"
       ],
-      "sha256": "fedc5613f2529ae5c1f4ec480e632ce1fb3066b21f0f634c8f16980b970c0c42"
+      "sha256": "4ff61179391d3950e70857ba3db495b02548ade33c3a6ebf2e74a6958e9b5bad"
     },
     {
       "file": "out/work/bodies/strip-wide-boar-raider-rest-1x.png",
       "window": "wide",
       "body": "enemy_la1_boar_raider",
+      "part": "body-la1-boar-raider",
+      "elite": false,
       "width": 880,
       "height": 80,
       "pxPerL": 80,
@@ -383,12 +552,14 @@
         "body-la1-boar-raider/death-2",
         "body-la1-boar-raider/death-3"
       ],
-      "sha256": "6d1d564e064dc6258e717f41e494b7c79ff01043a0201ef2a417cc8becbf9910"
+      "sha256": "c27bfdd1267a57c43fd6071f6edec6e9af55a940e22192d0fb5005e6e4be848c"
     },
     {
       "file": "out/work/bodies/strip-wide-boar-raider-rest-4x.png",
       "window": "wide",
       "body": "enemy_la1_boar_raider",
+      "part": "body-la1-boar-raider",
+      "elite": false,
       "width": 3520,
       "height": 320,
       "pxPerL": 80,
@@ -438,12 +609,14 @@
         "body-la1-boar-raider/death-2",
         "body-la1-boar-raider/death-3"
       ],
-      "sha256": "1398f50398ff70a726ab1dafb671066b33f8528008d6185755a88725069181b4"
+      "sha256": "67870dfdb3fb33c73d6dbf7b09732e561160d4afc9f0ed79ba32b9f2d676c686"
     },
     {
       "file": "out/work/bodies/strip-wide-gargoyle-hound-hook-1x.png",
       "window": "wide",
       "body": "enemy_la1_gargoyle_hound",
+      "part": "body-la1-gargoyle-hound",
+      "elite": false,
       "width": 792,
       "height": 80,
       "pxPerL": 80,
@@ -489,12 +662,14 @@
         "body-la1-gargoyle-hound/recovery-2",
         "body-la1-gargoyle-hound/recovery-3"
       ],
-      "sha256": "b8e29ab1616d0c36a6de2c6b9d8806e1abc4594528a782f5aa01507d859b407e"
+      "sha256": "b9f554d70deca05722f0e89fa6c65888350e6b909f1db74de955a190dc4e6f9c"
     },
     {
       "file": "out/work/bodies/strip-wide-gargoyle-hound-hook-4x.png",
       "window": "wide",
       "body": "enemy_la1_gargoyle_hound",
+      "part": "body-la1-gargoyle-hound",
+      "elite": false,
       "width": 3168,
       "height": 320,
       "pxPerL": 80,
@@ -540,12 +715,14 @@
         "body-la1-gargoyle-hound/recovery-2",
         "body-la1-gargoyle-hound/recovery-3"
       ],
-      "sha256": "63e4a84ddc973328384f8c30224d946bc447f89f99c1410d4d3f30ff32cc47e2"
+      "sha256": "6c0888a0de11909776a00d94a3820d5b343097052e5ee34e79c01c259085ee1b"
     },
     {
       "file": "out/work/bodies/strip-wide-gargoyle-hound-snap-1x.png",
       "window": "wide",
       "body": "enemy_la1_gargoyle_hound",
+      "part": "body-la1-gargoyle-hound",
+      "elite": false,
       "width": 352,
       "height": 80,
       "pxPerL": 80,
@@ -571,12 +748,14 @@
         "body-la1-gargoyle-hound/strike-1",
         "body-la1-gargoyle-hound/strike-1"
       ],
-      "sha256": "2109af80d93a99325f2c54a912e6d7e721da34c692ee1f24a9b36c770905bf96"
+      "sha256": "8fdeb59894a28936ece6ad7240050d7836f9682ef2a0f488a2cceaa68392e87e"
     },
     {
       "file": "out/work/bodies/strip-wide-gargoyle-hound-snap-4x.png",
       "window": "wide",
       "body": "enemy_la1_gargoyle_hound",
+      "part": "body-la1-gargoyle-hound",
+      "elite": false,
       "width": 1408,
       "height": 320,
       "pxPerL": 80,
@@ -602,12 +781,14 @@
         "body-la1-gargoyle-hound/strike-1",
         "body-la1-gargoyle-hound/strike-1"
       ],
-      "sha256": "e68ac64ad33c7cf6216eea2f3483ac029b05794a70b593326633cb6e2ce455b8"
+      "sha256": "c48c26367f81d606fcbada82350188f9aa69ff0b2c1ba4ae92224825b1221290"
     },
     {
       "file": "out/work/bodies/strip-wide-gargoyle-hound-walk-1x.png",
       "window": "wide",
       "body": "enemy_la1_gargoyle_hound",
+      "part": "body-la1-gargoyle-hound",
+      "elite": false,
       "width": 352,
       "height": 80,
       "pxPerL": 80,
@@ -633,12 +814,14 @@
         "body-la1-gargoyle-hound/move-3",
         "body-la1-gargoyle-hound/move-4"
       ],
-      "sha256": "17db83d5037499733bc5fc5b4808ba7b30ea92335f9a3c401549fbb95808966b"
+      "sha256": "c5b52831a606af15df962d53d37cd6e3273de91e179b190b385edffb94c94574"
     },
     {
       "file": "out/work/bodies/strip-wide-gargoyle-hound-walk-4x.png",
       "window": "wide",
       "body": "enemy_la1_gargoyle_hound",
+      "part": "body-la1-gargoyle-hound",
+      "elite": false,
       "width": 1408,
       "height": 320,
       "pxPerL": 80,
@@ -664,12 +847,14 @@
         "body-la1-gargoyle-hound/move-3",
         "body-la1-gargoyle-hound/move-4"
       ],
-      "sha256": "70332cffe8ab2e393ff24f2162a57d2d7f7aa0e13b0cb66886fe9a73f5901ae9"
+      "sha256": "028beeab122118fd48ed9468d378771c9b478160e2b5652fea162caa1f10ffd1"
     },
     {
       "file": "out/work/bodies/strip-wide-gargoyle-hound-rest-1x.png",
       "window": "wide",
       "body": "enemy_la1_gargoyle_hound",
+      "part": "body-la1-gargoyle-hound",
+      "elite": false,
       "width": 880,
       "height": 80,
       "pxPerL": 80,
@@ -719,12 +904,14 @@
         "body-la1-gargoyle-hound/death-2",
         "body-la1-gargoyle-hound/death-3"
       ],
-      "sha256": "d5f9f09484554620df297e666c4ad159f2414d7eb2f0917eabbfeaa4b4af4728"
+      "sha256": "e9616b18090dcf017bb2d63ad4b9ac37f96a09824fe5de68d813918075afc15f"
     },
     {
       "file": "out/work/bodies/strip-wide-gargoyle-hound-rest-4x.png",
       "window": "wide",
       "body": "enemy_la1_gargoyle_hound",
+      "part": "body-la1-gargoyle-hound",
+      "elite": false,
       "width": 3520,
       "height": 320,
       "pxPerL": 80,
@@ -774,7 +961,711 @@
         "body-la1-gargoyle-hound/death-2",
         "body-la1-gargoyle-hound/death-3"
       ],
-      "sha256": "f9fdd3c602f6ea6451fa862e3b7aa56b1a425dcbd4d6333e0d1d307cc5444c8f"
+      "sha256": "ac3294f4b96f852bb69f42ba28fabaa098dcd2ab7a23c63a9af3ab2b64807234"
+    },
+    {
+      "file": "out/work/bodies/strip-wide-boar-raider-elite-hook-1x.png",
+      "window": "wide",
+      "body": "enemy_la1_boar_raider",
+      "part": "body-la1-boar-raider-elite",
+      "elite": true,
+      "width": 1944,
+      "height": 197,
+      "pxPerL": 80,
+      "zoom": 1,
+      "strip": "hook",
+      "moments": [
+        {
+          "hook": 8.4
+        },
+        {
+          "hook": 25.200000000000003
+        },
+        {
+          "hook": 37.8
+        },
+        {
+          "hook": 43
+        },
+        {
+          "hook": 45
+        },
+        {
+          "hook": 47
+        },
+        {
+          "hook": 51.333333333333336
+        },
+        {
+          "hook": 58
+        },
+        {
+          "hook": 64.66666666666667
+        }
+      ],
+      "frames": [
+        "body-la1-boar-raider-elite/windup-1",
+        "body-la1-boar-raider-elite/windup-2",
+        "body-la1-boar-raider-elite/windup-3",
+        "body-la1-boar-raider-elite/strike-1",
+        "body-la1-boar-raider-elite/strike-2",
+        "body-la1-boar-raider-elite/strike-3",
+        "body-la1-boar-raider-elite/recovery-1",
+        "body-la1-boar-raider-elite/recovery-2",
+        "body-la1-boar-raider-elite/recovery-3"
+      ],
+      "sha256": "994bc100d8d7acf1645b3bffcae74694412138d4f28ce3035424c7f448aff349"
+    },
+    {
+      "file": "out/work/bodies/strip-wide-boar-raider-elite-hook-3x.png",
+      "window": "wide",
+      "body": "enemy_la1_boar_raider",
+      "part": "body-la1-boar-raider-elite",
+      "elite": true,
+      "width": 5832,
+      "height": 591,
+      "pxPerL": 80,
+      "zoom": 3,
+      "strip": "hook",
+      "moments": [
+        {
+          "hook": 8.4
+        },
+        {
+          "hook": 25.200000000000003
+        },
+        {
+          "hook": 37.8
+        },
+        {
+          "hook": 43
+        },
+        {
+          "hook": 45
+        },
+        {
+          "hook": 47
+        },
+        {
+          "hook": 51.333333333333336
+        },
+        {
+          "hook": 58
+        },
+        {
+          "hook": 64.66666666666667
+        }
+      ],
+      "frames": [
+        "body-la1-boar-raider-elite/windup-1",
+        "body-la1-boar-raider-elite/windup-2",
+        "body-la1-boar-raider-elite/windup-3",
+        "body-la1-boar-raider-elite/strike-1",
+        "body-la1-boar-raider-elite/strike-2",
+        "body-la1-boar-raider-elite/strike-3",
+        "body-la1-boar-raider-elite/recovery-1",
+        "body-la1-boar-raider-elite/recovery-2",
+        "body-la1-boar-raider-elite/recovery-3"
+      ],
+      "sha256": "906522382a90628ca8bbb6a32d12d3933baf8d7a6a58001188762210475c2227"
+    },
+    {
+      "file": "out/work/bodies/strip-wide-boar-raider-elite-snap-1x.png",
+      "window": "wide",
+      "body": "enemy_la1_boar_raider",
+      "part": "body-la1-boar-raider-elite",
+      "elite": true,
+      "width": 864,
+      "height": 197,
+      "pxPerL": 80,
+      "zoom": 1,
+      "strip": "snap",
+      "moments": [
+        {
+          "hook": 40
+        },
+        {
+          "hook": 41
+        },
+        {
+          "hook": 42
+        },
+        {
+          "hook": 43
+        }
+      ],
+      "frames": [
+        "body-la1-boar-raider-elite/windup-3",
+        "body-la1-boar-raider-elite/windup-3",
+        "body-la1-boar-raider-elite/strike-1",
+        "body-la1-boar-raider-elite/strike-1"
+      ],
+      "sha256": "05c96b857d5e3e5896dbf62a831ae6a3aa46c2ecb3e57d7eb683fc39ce888b68"
+    },
+    {
+      "file": "out/work/bodies/strip-wide-boar-raider-elite-snap-3x.png",
+      "window": "wide",
+      "body": "enemy_la1_boar_raider",
+      "part": "body-la1-boar-raider-elite",
+      "elite": true,
+      "width": 2592,
+      "height": 591,
+      "pxPerL": 80,
+      "zoom": 3,
+      "strip": "snap",
+      "moments": [
+        {
+          "hook": 40
+        },
+        {
+          "hook": 41
+        },
+        {
+          "hook": 42
+        },
+        {
+          "hook": 43
+        }
+      ],
+      "frames": [
+        "body-la1-boar-raider-elite/windup-3",
+        "body-la1-boar-raider-elite/windup-3",
+        "body-la1-boar-raider-elite/strike-1",
+        "body-la1-boar-raider-elite/strike-1"
+      ],
+      "sha256": "7a5a13e5bd12b2ab46fdca0eb6533aac00c016370ab03a1a3d5f8feed3057921"
+    },
+    {
+      "file": "out/work/bodies/strip-wide-boar-raider-elite-walk-1x.png",
+      "window": "wide",
+      "body": "enemy_la1_boar_raider",
+      "part": "body-la1-boar-raider-elite",
+      "elite": true,
+      "width": 864,
+      "height": 197,
+      "pxPerL": 80,
+      "zoom": 1,
+      "strip": "walk",
+      "moments": [
+        {
+          "walk": 3.75
+        },
+        {
+          "walk": 11.25
+        },
+        {
+          "walk": 18.75
+        },
+        {
+          "walk": 26.25
+        }
+      ],
+      "frames": [
+        "body-la1-boar-raider-elite/move-1",
+        "body-la1-boar-raider-elite/move-2",
+        "body-la1-boar-raider-elite/move-3",
+        "body-la1-boar-raider-elite/move-4"
+      ],
+      "sha256": "207ce7b1456e0f9acc8ad757a6450a7e9d9753c2b905ca20ecfffb8a03e2a578"
+    },
+    {
+      "file": "out/work/bodies/strip-wide-boar-raider-elite-walk-3x.png",
+      "window": "wide",
+      "body": "enemy_la1_boar_raider",
+      "part": "body-la1-boar-raider-elite",
+      "elite": true,
+      "width": 2592,
+      "height": 591,
+      "pxPerL": 80,
+      "zoom": 3,
+      "strip": "walk",
+      "moments": [
+        {
+          "walk": 3.75
+        },
+        {
+          "walk": 11.25
+        },
+        {
+          "walk": 18.75
+        },
+        {
+          "walk": 26.25
+        }
+      ],
+      "frames": [
+        "body-la1-boar-raider-elite/move-1",
+        "body-la1-boar-raider-elite/move-2",
+        "body-la1-boar-raider-elite/move-3",
+        "body-la1-boar-raider-elite/move-4"
+      ],
+      "sha256": "3247ee4355d28cc183f208f5069da1367989e75532843e07b8c2f84c644e5c2a"
+    },
+    {
+      "file": "out/work/bodies/strip-wide-boar-raider-elite-rest-1x.png",
+      "window": "wide",
+      "body": "enemy_la1_boar_raider",
+      "part": "body-la1-boar-raider-elite",
+      "elite": true,
+      "width": 2160,
+      "height": 197,
+      "pxPerL": 80,
+      "zoom": 1,
+      "strip": "rest",
+      "moments": [
+        {
+          "idle": 10
+        },
+        {
+          "idle": 30
+        },
+        {
+          "arrival": 4
+        },
+        {
+          "arrival": 12
+        },
+        {
+          "arrival": 20
+        },
+        {
+          "hit": 0
+        },
+        {
+          "hit": 6
+        },
+        {
+          "death": 3
+        },
+        {
+          "death": 9
+        },
+        {
+          "death": 12.6
+        }
+      ],
+      "frames": [
+        "body-la1-boar-raider-elite/idle-1",
+        "body-la1-boar-raider-elite/idle-2",
+        "body-la1-boar-raider-elite/arrival-1",
+        "body-la1-boar-raider-elite/arrival-2",
+        "body-la1-boar-raider-elite/arrival-3",
+        "body-la1-boar-raider-elite/hit-1",
+        "body-la1-boar-raider-elite/hit-2",
+        "body-la1-boar-raider-elite/death-1",
+        "body-la1-boar-raider-elite/death-2",
+        "body-la1-boar-raider-elite/death-3"
+      ],
+      "sha256": "dcb42435db09a1ec2e27ba5f39d9e422c3789804258e8063b2a8bef12b8117cf"
+    },
+    {
+      "file": "out/work/bodies/strip-wide-boar-raider-elite-rest-3x.png",
+      "window": "wide",
+      "body": "enemy_la1_boar_raider",
+      "part": "body-la1-boar-raider-elite",
+      "elite": true,
+      "width": 6480,
+      "height": 591,
+      "pxPerL": 80,
+      "zoom": 3,
+      "strip": "rest",
+      "moments": [
+        {
+          "idle": 10
+        },
+        {
+          "idle": 30
+        },
+        {
+          "arrival": 4
+        },
+        {
+          "arrival": 12
+        },
+        {
+          "arrival": 20
+        },
+        {
+          "hit": 0
+        },
+        {
+          "hit": 6
+        },
+        {
+          "death": 3
+        },
+        {
+          "death": 9
+        },
+        {
+          "death": 12.6
+        }
+      ],
+      "frames": [
+        "body-la1-boar-raider-elite/idle-1",
+        "body-la1-boar-raider-elite/idle-2",
+        "body-la1-boar-raider-elite/arrival-1",
+        "body-la1-boar-raider-elite/arrival-2",
+        "body-la1-boar-raider-elite/arrival-3",
+        "body-la1-boar-raider-elite/hit-1",
+        "body-la1-boar-raider-elite/hit-2",
+        "body-la1-boar-raider-elite/death-1",
+        "body-la1-boar-raider-elite/death-2",
+        "body-la1-boar-raider-elite/death-3"
+      ],
+      "sha256": "b4440a1203b42476b8cf2f87e26a98c85415772c65cd2dddcb66d568a13cdc53"
+    },
+    {
+      "file": "out/work/bodies/strip-wide-gargoyle-hound-elite-hook-1x.png",
+      "window": "wide",
+      "body": "enemy_la1_gargoyle_hound",
+      "part": "body-la1-gargoyle-hound-elite",
+      "elite": true,
+      "width": 1528,
+      "height": 155,
+      "pxPerL": 80,
+      "zoom": 1,
+      "strip": "hook",
+      "moments": [
+        {
+          "hook": 8.8
+        },
+        {
+          "hook": 26.400000000000002
+        },
+        {
+          "hook": 39.6
+        },
+        {
+          "hook": 46.666666666666664
+        },
+        {
+          "hook": 52
+        },
+        {
+          "hook": 57.33333333333333
+        },
+        {
+          "hook": 64.5
+        },
+        {
+          "hook": 73.5
+        },
+        {
+          "hook": 82.5
+        }
+      ],
+      "frames": [
+        "body-la1-gargoyle-hound-elite/windup-1",
+        "body-la1-gargoyle-hound-elite/windup-2",
+        "body-la1-gargoyle-hound-elite/windup-3",
+        "body-la1-gargoyle-hound-elite/strike-1",
+        "body-la1-gargoyle-hound-elite/strike-2",
+        "body-la1-gargoyle-hound-elite/strike-3",
+        "body-la1-gargoyle-hound-elite/recovery-1",
+        "body-la1-gargoyle-hound-elite/recovery-2",
+        "body-la1-gargoyle-hound-elite/recovery-3"
+      ],
+      "sha256": "7422b67c8771d401b80c4feb77d651249ca98fe75869677b9cd5b0437582cfed"
+    },
+    {
+      "file": "out/work/bodies/strip-wide-gargoyle-hound-elite-hook-3x.png",
+      "window": "wide",
+      "body": "enemy_la1_gargoyle_hound",
+      "part": "body-la1-gargoyle-hound-elite",
+      "elite": true,
+      "width": 4584,
+      "height": 465,
+      "pxPerL": 80,
+      "zoom": 3,
+      "strip": "hook",
+      "moments": [
+        {
+          "hook": 8.8
+        },
+        {
+          "hook": 26.400000000000002
+        },
+        {
+          "hook": 39.6
+        },
+        {
+          "hook": 46.666666666666664
+        },
+        {
+          "hook": 52
+        },
+        {
+          "hook": 57.33333333333333
+        },
+        {
+          "hook": 64.5
+        },
+        {
+          "hook": 73.5
+        },
+        {
+          "hook": 82.5
+        }
+      ],
+      "frames": [
+        "body-la1-gargoyle-hound-elite/windup-1",
+        "body-la1-gargoyle-hound-elite/windup-2",
+        "body-la1-gargoyle-hound-elite/windup-3",
+        "body-la1-gargoyle-hound-elite/strike-1",
+        "body-la1-gargoyle-hound-elite/strike-2",
+        "body-la1-gargoyle-hound-elite/strike-3",
+        "body-la1-gargoyle-hound-elite/recovery-1",
+        "body-la1-gargoyle-hound-elite/recovery-2",
+        "body-la1-gargoyle-hound-elite/recovery-3"
+      ],
+      "sha256": "6a2371c896aaebfae69de91af178a408d1e545f37cf5b9fa37c7e0904def8c72"
+    },
+    {
+      "file": "out/work/bodies/strip-wide-gargoyle-hound-elite-snap-1x.png",
+      "window": "wide",
+      "body": "enemy_la1_gargoyle_hound",
+      "part": "body-la1-gargoyle-hound-elite",
+      "elite": true,
+      "width": 679,
+      "height": 155,
+      "pxPerL": 80,
+      "zoom": 1,
+      "strip": "snap",
+      "moments": [
+        {
+          "hook": 42
+        },
+        {
+          "hook": 43
+        },
+        {
+          "hook": 44
+        },
+        {
+          "hook": 45
+        }
+      ],
+      "frames": [
+        "body-la1-gargoyle-hound-elite/windup-3",
+        "body-la1-gargoyle-hound-elite/windup-3",
+        "body-la1-gargoyle-hound-elite/strike-1",
+        "body-la1-gargoyle-hound-elite/strike-1"
+      ],
+      "sha256": "0a81447e3bfd809f3e69d2663b9bba542c3d94f821dc187b2f5898fd68750b73"
+    },
+    {
+      "file": "out/work/bodies/strip-wide-gargoyle-hound-elite-snap-3x.png",
+      "window": "wide",
+      "body": "enemy_la1_gargoyle_hound",
+      "part": "body-la1-gargoyle-hound-elite",
+      "elite": true,
+      "width": 2037,
+      "height": 465,
+      "pxPerL": 80,
+      "zoom": 3,
+      "strip": "snap",
+      "moments": [
+        {
+          "hook": 42
+        },
+        {
+          "hook": 43
+        },
+        {
+          "hook": 44
+        },
+        {
+          "hook": 45
+        }
+      ],
+      "frames": [
+        "body-la1-gargoyle-hound-elite/windup-3",
+        "body-la1-gargoyle-hound-elite/windup-3",
+        "body-la1-gargoyle-hound-elite/strike-1",
+        "body-la1-gargoyle-hound-elite/strike-1"
+      ],
+      "sha256": "298121ec66a2d837d2ff30a5c5f54d2450be78cd7a1bddec011f822425468806"
+    },
+    {
+      "file": "out/work/bodies/strip-wide-gargoyle-hound-elite-walk-1x.png",
+      "window": "wide",
+      "body": "enemy_la1_gargoyle_hound",
+      "part": "body-la1-gargoyle-hound-elite",
+      "elite": true,
+      "width": 679,
+      "height": 155,
+      "pxPerL": 80,
+      "zoom": 1,
+      "strip": "walk",
+      "moments": [
+        {
+          "walk": 2.727272727272727
+        },
+        {
+          "walk": 8.181818181818182
+        },
+        {
+          "walk": 13.636363636363635
+        },
+        {
+          "walk": 19.09090909090909
+        }
+      ],
+      "frames": [
+        "body-la1-gargoyle-hound-elite/move-1",
+        "body-la1-gargoyle-hound-elite/move-2",
+        "body-la1-gargoyle-hound-elite/move-3",
+        "body-la1-gargoyle-hound-elite/move-4"
+      ],
+      "sha256": "a28155c6849607900b8dd125d40e9b04026705ef5c67cd95867353d6ae439a77"
+    },
+    {
+      "file": "out/work/bodies/strip-wide-gargoyle-hound-elite-walk-3x.png",
+      "window": "wide",
+      "body": "enemy_la1_gargoyle_hound",
+      "part": "body-la1-gargoyle-hound-elite",
+      "elite": true,
+      "width": 2037,
+      "height": 465,
+      "pxPerL": 80,
+      "zoom": 3,
+      "strip": "walk",
+      "moments": [
+        {
+          "walk": 2.727272727272727
+        },
+        {
+          "walk": 8.181818181818182
+        },
+        {
+          "walk": 13.636363636363635
+        },
+        {
+          "walk": 19.09090909090909
+        }
+      ],
+      "frames": [
+        "body-la1-gargoyle-hound-elite/move-1",
+        "body-la1-gargoyle-hound-elite/move-2",
+        "body-la1-gargoyle-hound-elite/move-3",
+        "body-la1-gargoyle-hound-elite/move-4"
+      ],
+      "sha256": "2f850ad2b36afc4f6ae598888a510583d7f4c952e12b7208b5c395a830e8e15c"
+    },
+    {
+      "file": "out/work/bodies/strip-wide-gargoyle-hound-elite-rest-1x.png",
+      "window": "wide",
+      "body": "enemy_la1_gargoyle_hound",
+      "part": "body-la1-gargoyle-hound-elite",
+      "elite": true,
+      "width": 1698,
+      "height": 155,
+      "pxPerL": 80,
+      "zoom": 1,
+      "strip": "rest",
+      "moments": [
+        {
+          "idle": 10
+        },
+        {
+          "idle": 30
+        },
+        {
+          "arrival": 4
+        },
+        {
+          "arrival": 12
+        },
+        {
+          "arrival": 20
+        },
+        {
+          "hit": 0
+        },
+        {
+          "hit": 6
+        },
+        {
+          "death": 3
+        },
+        {
+          "death": 9
+        },
+        {
+          "death": 12.6
+        }
+      ],
+      "frames": [
+        "body-la1-gargoyle-hound-elite/idle-1",
+        "body-la1-gargoyle-hound-elite/idle-2",
+        "body-la1-gargoyle-hound-elite/arrival-1",
+        "body-la1-gargoyle-hound-elite/arrival-2",
+        "body-la1-gargoyle-hound-elite/arrival-3",
+        "body-la1-gargoyle-hound-elite/hit-1",
+        "body-la1-gargoyle-hound-elite/hit-2",
+        "body-la1-gargoyle-hound-elite/death-1",
+        "body-la1-gargoyle-hound-elite/death-2",
+        "body-la1-gargoyle-hound-elite/death-3"
+      ],
+      "sha256": "885cb526958bda6225129a28497a1ae8049cb528e45dc7ee810541306f101aa6"
+    },
+    {
+      "file": "out/work/bodies/strip-wide-gargoyle-hound-elite-rest-3x.png",
+      "window": "wide",
+      "body": "enemy_la1_gargoyle_hound",
+      "part": "body-la1-gargoyle-hound-elite",
+      "elite": true,
+      "width": 5094,
+      "height": 465,
+      "pxPerL": 80,
+      "zoom": 3,
+      "strip": "rest",
+      "moments": [
+        {
+          "idle": 10
+        },
+        {
+          "idle": 30
+        },
+        {
+          "arrival": 4
+        },
+        {
+          "arrival": 12
+        },
+        {
+          "arrival": 20
+        },
+        {
+          "hit": 0
+        },
+        {
+          "hit": 6
+        },
+        {
+          "death": 3
+        },
+        {
+          "death": 9
+        },
+        {
+          "death": 12.6
+        }
+      ],
+      "frames": [
+        "body-la1-gargoyle-hound-elite/idle-1",
+        "body-la1-gargoyle-hound-elite/idle-2",
+        "body-la1-gargoyle-hound-elite/arrival-1",
+        "body-la1-gargoyle-hound-elite/arrival-2",
+        "body-la1-gargoyle-hound-elite/arrival-3",
+        "body-la1-gargoyle-hound-elite/hit-1",
+        "body-la1-gargoyle-hound-elite/hit-2",
+        "body-la1-gargoyle-hound-elite/death-1",
+        "body-la1-gargoyle-hound-elite/death-2",
+        "body-la1-gargoyle-hound-elite/death-3"
+      ],
+      "sha256": "be4abec313718a6e8713dbcb755662cee639c5543b4b18c06b06bb27afe18281"
     },
     {
       "clip": "out/work/bodies/clip",
@@ -783,7 +1674,7 @@
       "height": 1080,
       "frames": 300,
       "perSecond": 60,
-      "fromClockS": 120,
+      "fromClockS": 206,
       "painter": "hook"
     },
     {
@@ -792,32 +1683,48 @@
       "width": 2048,
       "height": 1536,
       "seed": 20261202,
-      "clockS": 120,
-      "tick": 7200,
-      "bodies": 90,
-      "boars": 65,
-      "boarsInView": 63,
+      "clockS": 206,
+      "tick": 12360,
+      "bodies": 133,
+      "boars": 103,
+      "boarsInView": 103,
       "painted": {
-        "enemy_la1_boar_raider": {
-          "all": 65,
-          "inView": 63
+        "body-la1-boar-raider": {
+          "all": 103,
+          "inView": 103
         },
-        "enemy_la1_gargoyle_hound": {
-          "all": 24,
-          "inView": 24
+        "body-la1-gargoyle-hound": {
+          "all": 28,
+          "inView": 28
+        },
+        "body-la1-boar-raider-elite": {
+          "all": 1,
+          "inView": 0
+        },
+        "body-la1-gargoyle-hound-elite": {
+          "all": 0,
+          "inView": 0
         }
       },
-      "standIns": 25,
+      "standIns": 24,
       "pxPerL": 98.53444594169613,
       "painter": "off",
-      "parts": 806,
-      "pictures": 0,
+      "parts": 1175,
+      "pictures": 3,
       "boarsPainted": 0,
       "paintedAsked": {
-        "enemy_la1_boar_raider": 0,
-        "enemy_la1_gargoyle_hound": 0
+        "body-la1-boar-raider": 0,
+        "body-la1-gargoyle-hound": 0,
+        "body-la1-boar-raider-elite": 0,
+        "body-la1-gargoyle-hound-elite": 0
       },
-      "sha256": "48cc992ff3e274573e7887ccc5de8a8958c22af1440642c086e51a09eb9171b7"
+      "heading": {
+        "right": 42,
+        "left": 81
+      },
+      "elitesInView": [],
+      "laid": null,
+      "sha256": "3632ee0029b1a876437daf35ce96fc7c24459ff8d0935c4c36f45b491797496b"
     },
     {
       "file": "out/work/bodies/level-ipad-on.png",
@@ -825,32 +1732,58 @@
       "width": 2048,
       "height": 1536,
       "seed": 20261202,
-      "clockS": 120,
-      "tick": 7200,
-      "bodies": 90,
-      "boars": 65,
-      "boarsInView": 63,
+      "clockS": 206,
+      "tick": 12360,
+      "bodies": 133,
+      "boars": 103,
+      "boarsInView": 103,
       "painted": {
-        "enemy_la1_boar_raider": {
-          "all": 65,
-          "inView": 63
+        "body-la1-boar-raider": {
+          "all": 103,
+          "inView": 103
         },
-        "enemy_la1_gargoyle_hound": {
-          "all": 24,
-          "inView": 24
+        "body-la1-gargoyle-hound": {
+          "all": 28,
+          "inView": 28
+        },
+        "body-la1-boar-raider-elite": {
+          "all": 1,
+          "inView": 0
+        },
+        "body-la1-gargoyle-hound-elite": {
+          "all": 0,
+          "inView": 0
         }
       },
-      "standIns": 25,
+      "standIns": 24,
       "pxPerL": 98.53444594169613,
       "painter": "on",
-      "parts": 395,
-      "pictures": 261,
-      "boarsPainted": 63,
+      "parts": 563,
+      "pictures": 423,
+      "boarsPainted": 103,
       "paintedAsked": {
-        "enemy_la1_boar_raider": 63,
-        "enemy_la1_gargoyle_hound": 24
+        "body-la1-boar-raider": 103,
+        "body-la1-gargoyle-hound": 28,
+        "body-la1-boar-raider-elite": 1,
+        "body-la1-gargoyle-hound-elite": 0
       },
-      "sha256": "340642765e8b986e1f121202b6a68e1f47286cf677a41651881729a34ad60704"
+      "heading": {
+        "right": 42,
+        "left": 81
+      },
+      "elitesInView": [],
+      "laid": {
+        "bodies": 132,
+        "dead": 0,
+        "right": 22,
+        "left": 110,
+        "withHeading": 102,
+        "against": 22,
+        "still": 8,
+        "orderBreaks": 0,
+        "elites": 1
+      },
+      "sha256": "014d0ad7a48e0a9a3b1fb07166ddc24ad907a1b95cd4d97cfab51b1fcb746e32"
     },
     {
       "file": "out/work/bodies/level-ipad-hook.png",
@@ -858,37 +1791,124 @@
       "width": 2048,
       "height": 1536,
       "seed": 20261202,
-      "clockS": 120,
-      "tick": 7200,
-      "bodies": 90,
-      "boars": 65,
-      "boarsInView": 63,
+      "clockS": 206,
+      "tick": 12360,
+      "bodies": 133,
+      "boars": 103,
+      "boarsInView": 103,
       "painted": {
-        "enemy_la1_boar_raider": {
-          "all": 65,
-          "inView": 63
+        "body-la1-boar-raider": {
+          "all": 103,
+          "inView": 103
         },
-        "enemy_la1_gargoyle_hound": {
-          "all": 24,
-          "inView": 24
+        "body-la1-gargoyle-hound": {
+          "all": 28,
+          "inView": 28
+        },
+        "body-la1-boar-raider-elite": {
+          "all": 1,
+          "inView": 0
+        },
+        "body-la1-gargoyle-hound-elite": {
+          "all": 0,
+          "inView": 0
         }
       },
-      "standIns": 25,
+      "standIns": 24,
       "pxPerL": 98.53444594169613,
       "painter": "hook",
-      "parts": 395,
-      "pictures": 261,
-      "boarsPainted": 63,
+      "parts": 563,
+      "pictures": 423,
+      "boarsPainted": 103,
       "paintedAsked": {
-        "enemy_la1_boar_raider": 63,
-        "enemy_la1_gargoyle_hound": 24
+        "body-la1-boar-raider": 103,
+        "body-la1-gargoyle-hound": 28,
+        "body-la1-boar-raider-elite": 1,
+        "body-la1-gargoyle-hound-elite": 0
       },
-      "sha256": "f8fed1df92677e27ba4273c734b4b709af4783d5b99c729d9081978e582f93c3"
+      "heading": {
+        "right": 42,
+        "left": 81
+      },
+      "elitesInView": [],
+      "laid": {
+        "bodies": 132,
+        "dead": 0,
+        "right": 22,
+        "left": 110,
+        "withHeading": 102,
+        "against": 22,
+        "still": 8,
+        "orderBreaks": 0,
+        "elites": 1
+      },
+      "sha256": "db26380e8f10175eb197260d186a474fb2443018d3710d001bb06dff5cc2586d"
+    },
+    {
+      "file": "out/work/bodies/level-ipad-bare.png",
+      "window": "ipad",
+      "width": 2048,
+      "height": 1536,
+      "seed": 20261202,
+      "clockS": 206,
+      "tick": 12360,
+      "bodies": 133,
+      "boars": 103,
+      "boarsInView": 103,
+      "painted": {
+        "body-la1-boar-raider": {
+          "all": 103,
+          "inView": 103
+        },
+        "body-la1-gargoyle-hound": {
+          "all": 28,
+          "inView": 28
+        },
+        "body-la1-boar-raider-elite": {
+          "all": 1,
+          "inView": 0
+        },
+        "body-la1-gargoyle-hound-elite": {
+          "all": 0,
+          "inView": 0
+        }
+      },
+      "standIns": 24,
+      "pxPerL": 98.53444594169613,
+      "painter": "bare",
+      "parts": 431,
+      "pictures": 291,
+      "boarsPainted": 103,
+      "paintedAsked": {
+        "body-la1-boar-raider": 103,
+        "body-la1-gargoyle-hound": 28,
+        "body-la1-boar-raider-elite": 1,
+        "body-la1-gargoyle-hound-elite": 0
+      },
+      "heading": {
+        "right": 42,
+        "left": 81
+      },
+      "elitesInView": [],
+      "laid": {
+        "bodies": 132,
+        "dead": 0,
+        "right": 22,
+        "left": 110,
+        "withHeading": 102,
+        "against": 22,
+        "still": 8,
+        "orderBreaks": 0,
+        "elites": 1
+      },
+      "sha256": "5004788d1f7b18117055c2b26473a2ef341fbab95ea0e0221bb8345b032d9833"
     },
     {
       "file": "out/work/bodies/strip-ipad-boar-raider-hook-1x.png",
       "window": "ipad",
       "body": "enemy_la1_boar_raider",
+      "part": "body-la1-boar-raider",
+      "elite": false,
       "width": 976,
       "height": 99,
       "pxPerL": 98.53444594169613,
@@ -934,12 +1954,14 @@
         "body-la1-boar-raider/recovery-2",
         "body-la1-boar-raider/recovery-3"
       ],
-      "sha256": "1002f9865111a68a9d9a8ce088f4888314639e5ab6fcf480c2c1ab0eca6deb93"
+      "sha256": "f808360b8d8f5dd0720eaaa319ee93044f92ef412b55f4e6add8c0b24051786f"
     },
     {
       "file": "out/work/bodies/strip-ipad-boar-raider-hook-4x.png",
       "window": "ipad",
       "body": "enemy_la1_boar_raider",
+      "part": "body-la1-boar-raider",
+      "elite": false,
       "width": 3904,
       "height": 396,
       "pxPerL": 98.53444594169613,
@@ -985,12 +2007,14 @@
         "body-la1-boar-raider/recovery-2",
         "body-la1-boar-raider/recovery-3"
       ],
-      "sha256": "bc5ab42a9329c346f6e89c2ac9431577a54d6d78584e37ddb17f0b718e4790f0"
+      "sha256": "fca236bd7f78085a04ea6df3df95229e3f31c647a16b79ee4d22448895bca778"
     },
     {
       "file": "out/work/bodies/strip-ipad-boar-raider-snap-1x.png",
       "window": "ipad",
       "body": "enemy_la1_boar_raider",
+      "part": "body-la1-boar-raider",
+      "elite": false,
       "width": 434,
       "height": 99,
       "pxPerL": 98.53444594169613,
@@ -1016,12 +2040,14 @@
         "body-la1-boar-raider/strike-1",
         "body-la1-boar-raider/strike-1"
       ],
-      "sha256": "05e79f55b7a55a6e8eac47334cc8e30c825658e5e9e89103b78ba39af20531a2"
+      "sha256": "7556752d29b869697f291d07743a08450661115907904e94289e8216fcde5fe5"
     },
     {
       "file": "out/work/bodies/strip-ipad-boar-raider-snap-4x.png",
       "window": "ipad",
       "body": "enemy_la1_boar_raider",
+      "part": "body-la1-boar-raider",
+      "elite": false,
       "width": 1736,
       "height": 396,
       "pxPerL": 98.53444594169613,
@@ -1047,12 +2073,14 @@
         "body-la1-boar-raider/strike-1",
         "body-la1-boar-raider/strike-1"
       ],
-      "sha256": "050c06b98968fd58572a71ba188ee2b5c51a40ffd5037bf21ec1344cca06a04e"
+      "sha256": "3c04c4b8f71f209b67e515efa442458b0c02078b18d46ac3d446bf5cc57bd3be"
     },
     {
       "file": "out/work/bodies/strip-ipad-boar-raider-walk-1x.png",
       "window": "ipad",
       "body": "enemy_la1_boar_raider",
+      "part": "body-la1-boar-raider",
+      "elite": false,
       "width": 434,
       "height": 99,
       "pxPerL": 98.53444594169613,
@@ -1078,12 +2106,14 @@
         "body-la1-boar-raider/move-3",
         "body-la1-boar-raider/move-4"
       ],
-      "sha256": "0e0ce225c16952a76d161b61b642b856e71899ecc09bfaa08f2add46004b62e0"
+      "sha256": "7e8b4ec383acd811ab47545707cfe58caed4b195a430ab20f7e591251bb14727"
     },
     {
       "file": "out/work/bodies/strip-ipad-boar-raider-walk-4x.png",
       "window": "ipad",
       "body": "enemy_la1_boar_raider",
+      "part": "body-la1-boar-raider",
+      "elite": false,
       "width": 1736,
       "height": 396,
       "pxPerL": 98.53444594169613,
@@ -1109,12 +2139,14 @@
         "body-la1-boar-raider/move-3",
         "body-la1-boar-raider/move-4"
       ],
-      "sha256": "b187fa3b19ff02858e6ffc1947020b5b4bda864cf7728ab4fb7d3587c8744988"
+      "sha256": "6a6fb1df1a3bb5d12795bdfd26f0833c49b76c2453e13cfd4b54c1ac979afc03"
     },
     {
       "file": "out/work/bodies/strip-ipad-boar-raider-rest-1x.png",
       "window": "ipad",
       "body": "enemy_la1_boar_raider",
+      "part": "body-la1-boar-raider",
+      "elite": false,
       "width": 1084,
       "height": 99,
       "pxPerL": 98.53444594169613,
@@ -1164,12 +2196,14 @@
         "body-la1-boar-raider/death-2",
         "body-la1-boar-raider/death-3"
       ],
-      "sha256": "92164dd653c82a3bcbb88126f701cd9b50277b8dad392666b1e1769576db41a7"
+      "sha256": "0ebf7e8a24e6862a48b96ae24d8bf5ba24a826c384acdf6bea405f4a7302d498"
     },
     {
       "file": "out/work/bodies/strip-ipad-boar-raider-rest-4x.png",
       "window": "ipad",
       "body": "enemy_la1_boar_raider",
+      "part": "body-la1-boar-raider",
+      "elite": false,
       "width": 4336,
       "height": 396,
       "pxPerL": 98.53444594169613,
@@ -1219,12 +2253,14 @@
         "body-la1-boar-raider/death-2",
         "body-la1-boar-raider/death-3"
       ],
-      "sha256": "d75284973d524523083df3692da87d35f7501a970d5dbd42ff1e16d771070921"
+      "sha256": "42357f42fe147b97108f0e15d53832dd6923ddc59a2bd174990e85b7178237eb"
     },
     {
       "file": "out/work/bodies/strip-ipad-gargoyle-hound-hook-1x.png",
       "window": "ipad",
       "body": "enemy_la1_gargoyle_hound",
+      "part": "body-la1-gargoyle-hound",
+      "elite": false,
       "width": 976,
       "height": 99,
       "pxPerL": 98.53444594169613,
@@ -1270,12 +2306,14 @@
         "body-la1-gargoyle-hound/recovery-2",
         "body-la1-gargoyle-hound/recovery-3"
       ],
-      "sha256": "80008451676f38d347c2c8f7146d3e8a95ae253b74ed525bf1519ddb9edc2ac2"
+      "sha256": "33bfa5f4be839813c87931a057d6078cbcbcffd53032cf8c67caae9bd86c9a70"
     },
     {
       "file": "out/work/bodies/strip-ipad-gargoyle-hound-hook-4x.png",
       "window": "ipad",
       "body": "enemy_la1_gargoyle_hound",
+      "part": "body-la1-gargoyle-hound",
+      "elite": false,
       "width": 3904,
       "height": 396,
       "pxPerL": 98.53444594169613,
@@ -1321,12 +2359,14 @@
         "body-la1-gargoyle-hound/recovery-2",
         "body-la1-gargoyle-hound/recovery-3"
       ],
-      "sha256": "2f5047dabea8a7c4cde624f9b67bfabc952050e2f788d8841ce55881f34d749e"
+      "sha256": "d0c4bea69d6a33efbff13c3338aaf86516d61877c4c0d622394cd7ed67636e4c"
     },
     {
       "file": "out/work/bodies/strip-ipad-gargoyle-hound-snap-1x.png",
       "window": "ipad",
       "body": "enemy_la1_gargoyle_hound",
+      "part": "body-la1-gargoyle-hound",
+      "elite": false,
       "width": 434,
       "height": 99,
       "pxPerL": 98.53444594169613,
@@ -1352,12 +2392,14 @@
         "body-la1-gargoyle-hound/strike-1",
         "body-la1-gargoyle-hound/strike-1"
       ],
-      "sha256": "b7fcb4874148202a18d6440b1cf88b19d19c5044890e414e9a8d7be787b4d93c"
+      "sha256": "a6a5f8588b278dfc7bf350b0e5fd4318aac11eddaf0b43abd581996e6c3ffd47"
     },
     {
       "file": "out/work/bodies/strip-ipad-gargoyle-hound-snap-4x.png",
       "window": "ipad",
       "body": "enemy_la1_gargoyle_hound",
+      "part": "body-la1-gargoyle-hound",
+      "elite": false,
       "width": 1736,
       "height": 396,
       "pxPerL": 98.53444594169613,
@@ -1383,12 +2425,14 @@
         "body-la1-gargoyle-hound/strike-1",
         "body-la1-gargoyle-hound/strike-1"
       ],
-      "sha256": "95da6759ebf6ef7bbc0ba37c1fc9f2d10fb087a3b866aacde642fe975c03d3f7"
+      "sha256": "5a22dca04585d3c1156979aef23500c3a0619042c5a6586b6cd1d6e712db6212"
     },
     {
       "file": "out/work/bodies/strip-ipad-gargoyle-hound-walk-1x.png",
       "window": "ipad",
       "body": "enemy_la1_gargoyle_hound",
+      "part": "body-la1-gargoyle-hound",
+      "elite": false,
       "width": 434,
       "height": 99,
       "pxPerL": 98.53444594169613,
@@ -1414,12 +2458,14 @@
         "body-la1-gargoyle-hound/move-3",
         "body-la1-gargoyle-hound/move-4"
       ],
-      "sha256": "c0853c5c58285e30a9b01e21ea3ec5577df83e749a1124b77ff03e665ab15e28"
+      "sha256": "ea284f84add29e5df0eeda0e47458428aaf4c2fb9cd8144c7007ce3ace8da740"
     },
     {
       "file": "out/work/bodies/strip-ipad-gargoyle-hound-walk-4x.png",
       "window": "ipad",
       "body": "enemy_la1_gargoyle_hound",
+      "part": "body-la1-gargoyle-hound",
+      "elite": false,
       "width": 1736,
       "height": 396,
       "pxPerL": 98.53444594169613,
@@ -1445,12 +2491,14 @@
         "body-la1-gargoyle-hound/move-3",
         "body-la1-gargoyle-hound/move-4"
       ],
-      "sha256": "e0094da1f3e54709bb21a8cd48521e6c15227a67f5164ddc7f1c0d282d12bfa9"
+      "sha256": "bf62a2a412113e3f35dfa1d64f2fb14a0a02d63f5305f94b12b7a5d4e6753756"
     },
     {
       "file": "out/work/bodies/strip-ipad-gargoyle-hound-rest-1x.png",
       "window": "ipad",
       "body": "enemy_la1_gargoyle_hound",
+      "part": "body-la1-gargoyle-hound",
+      "elite": false,
       "width": 1084,
       "height": 99,
       "pxPerL": 98.53444594169613,
@@ -1500,12 +2548,14 @@
         "body-la1-gargoyle-hound/death-2",
         "body-la1-gargoyle-hound/death-3"
       ],
-      "sha256": "8a54fc9b61fca93cfac50a006205f12631805b219baf3494de010d3b47cde21f"
+      "sha256": "3d449f18ab900ba3bff059ed44e14dedeb71b59fbaf10a9bed1660246749f8e5"
     },
     {
       "file": "out/work/bodies/strip-ipad-gargoyle-hound-rest-4x.png",
       "window": "ipad",
       "body": "enemy_la1_gargoyle_hound",
+      "part": "body-la1-gargoyle-hound",
+      "elite": false,
       "width": 4336,
       "height": 396,
       "pxPerL": 98.53444594169613,
@@ -1555,7 +2605,711 @@
         "body-la1-gargoyle-hound/death-2",
         "body-la1-gargoyle-hound/death-3"
       ],
-      "sha256": "61313433e637d1b8fabba6259f31a28edacf1c356f1da3a461cc01ede76f9b93"
+      "sha256": "c23c4d6bf2d4ded34c1f451674cdc02d4aa233149a613f9906f0fbad79c74a7b"
+    },
+    {
+      "file": "out/work/bodies/strip-ipad-boar-raider-elite-hook-1x.png",
+      "window": "ipad",
+      "body": "enemy_la1_boar_raider",
+      "part": "body-la1-boar-raider-elite",
+      "elite": true,
+      "width": 2395,
+      "height": 242,
+      "pxPerL": 98.53444594169613,
+      "zoom": 1,
+      "strip": "hook",
+      "moments": [
+        {
+          "hook": 8.4
+        },
+        {
+          "hook": 25.200000000000003
+        },
+        {
+          "hook": 37.8
+        },
+        {
+          "hook": 43
+        },
+        {
+          "hook": 45
+        },
+        {
+          "hook": 47
+        },
+        {
+          "hook": 51.333333333333336
+        },
+        {
+          "hook": 58
+        },
+        {
+          "hook": 64.66666666666667
+        }
+      ],
+      "frames": [
+        "body-la1-boar-raider-elite/windup-1",
+        "body-la1-boar-raider-elite/windup-2",
+        "body-la1-boar-raider-elite/windup-3",
+        "body-la1-boar-raider-elite/strike-1",
+        "body-la1-boar-raider-elite/strike-2",
+        "body-la1-boar-raider-elite/strike-3",
+        "body-la1-boar-raider-elite/recovery-1",
+        "body-la1-boar-raider-elite/recovery-2",
+        "body-la1-boar-raider-elite/recovery-3"
+      ],
+      "sha256": "4ee77e95656e900cf00fafb0ed312deaada574de9d31bc47b8a0ec3ea17e6a44"
+    },
+    {
+      "file": "out/work/bodies/strip-ipad-boar-raider-elite-hook-3x.png",
+      "window": "ipad",
+      "body": "enemy_la1_boar_raider",
+      "part": "body-la1-boar-raider-elite",
+      "elite": true,
+      "width": 7185,
+      "height": 726,
+      "pxPerL": 98.53444594169613,
+      "zoom": 3,
+      "strip": "hook",
+      "moments": [
+        {
+          "hook": 8.4
+        },
+        {
+          "hook": 25.200000000000003
+        },
+        {
+          "hook": 37.8
+        },
+        {
+          "hook": 43
+        },
+        {
+          "hook": 45
+        },
+        {
+          "hook": 47
+        },
+        {
+          "hook": 51.333333333333336
+        },
+        {
+          "hook": 58
+        },
+        {
+          "hook": 64.66666666666667
+        }
+      ],
+      "frames": [
+        "body-la1-boar-raider-elite/windup-1",
+        "body-la1-boar-raider-elite/windup-2",
+        "body-la1-boar-raider-elite/windup-3",
+        "body-la1-boar-raider-elite/strike-1",
+        "body-la1-boar-raider-elite/strike-2",
+        "body-la1-boar-raider-elite/strike-3",
+        "body-la1-boar-raider-elite/recovery-1",
+        "body-la1-boar-raider-elite/recovery-2",
+        "body-la1-boar-raider-elite/recovery-3"
+      ],
+      "sha256": "2db4081032ed4be45ca0dd1e4e2e53866e01f6b28f877e4a505dc697dc3f7c7c"
+    },
+    {
+      "file": "out/work/bodies/strip-ipad-boar-raider-elite-snap-1x.png",
+      "window": "ipad",
+      "body": "enemy_la1_boar_raider",
+      "part": "body-la1-boar-raider-elite",
+      "elite": true,
+      "width": 1065,
+      "height": 242,
+      "pxPerL": 98.53444594169613,
+      "zoom": 1,
+      "strip": "snap",
+      "moments": [
+        {
+          "hook": 40
+        },
+        {
+          "hook": 41
+        },
+        {
+          "hook": 42
+        },
+        {
+          "hook": 43
+        }
+      ],
+      "frames": [
+        "body-la1-boar-raider-elite/windup-3",
+        "body-la1-boar-raider-elite/windup-3",
+        "body-la1-boar-raider-elite/strike-1",
+        "body-la1-boar-raider-elite/strike-1"
+      ],
+      "sha256": "5a8cce1ad90ff4cf4ade5f8b463500b38fb6bc0d45b29f5a3946cc59b893bed3"
+    },
+    {
+      "file": "out/work/bodies/strip-ipad-boar-raider-elite-snap-3x.png",
+      "window": "ipad",
+      "body": "enemy_la1_boar_raider",
+      "part": "body-la1-boar-raider-elite",
+      "elite": true,
+      "width": 3195,
+      "height": 726,
+      "pxPerL": 98.53444594169613,
+      "zoom": 3,
+      "strip": "snap",
+      "moments": [
+        {
+          "hook": 40
+        },
+        {
+          "hook": 41
+        },
+        {
+          "hook": 42
+        },
+        {
+          "hook": 43
+        }
+      ],
+      "frames": [
+        "body-la1-boar-raider-elite/windup-3",
+        "body-la1-boar-raider-elite/windup-3",
+        "body-la1-boar-raider-elite/strike-1",
+        "body-la1-boar-raider-elite/strike-1"
+      ],
+      "sha256": "cf0fa2e79af2720647e03dfecc23251069490caf716a6edb764de17618f625ad"
+    },
+    {
+      "file": "out/work/bodies/strip-ipad-boar-raider-elite-walk-1x.png",
+      "window": "ipad",
+      "body": "enemy_la1_boar_raider",
+      "part": "body-la1-boar-raider-elite",
+      "elite": true,
+      "width": 1065,
+      "height": 242,
+      "pxPerL": 98.53444594169613,
+      "zoom": 1,
+      "strip": "walk",
+      "moments": [
+        {
+          "walk": 3.75
+        },
+        {
+          "walk": 11.25
+        },
+        {
+          "walk": 18.75
+        },
+        {
+          "walk": 26.25
+        }
+      ],
+      "frames": [
+        "body-la1-boar-raider-elite/move-1",
+        "body-la1-boar-raider-elite/move-2",
+        "body-la1-boar-raider-elite/move-3",
+        "body-la1-boar-raider-elite/move-4"
+      ],
+      "sha256": "6a5791d709b434069f072361859b4c965066a3f955642e414a5081363cf5a8c6"
+    },
+    {
+      "file": "out/work/bodies/strip-ipad-boar-raider-elite-walk-3x.png",
+      "window": "ipad",
+      "body": "enemy_la1_boar_raider",
+      "part": "body-la1-boar-raider-elite",
+      "elite": true,
+      "width": 3195,
+      "height": 726,
+      "pxPerL": 98.53444594169613,
+      "zoom": 3,
+      "strip": "walk",
+      "moments": [
+        {
+          "walk": 3.75
+        },
+        {
+          "walk": 11.25
+        },
+        {
+          "walk": 18.75
+        },
+        {
+          "walk": 26.25
+        }
+      ],
+      "frames": [
+        "body-la1-boar-raider-elite/move-1",
+        "body-la1-boar-raider-elite/move-2",
+        "body-la1-boar-raider-elite/move-3",
+        "body-la1-boar-raider-elite/move-4"
+      ],
+      "sha256": "4d1db53beff6cabaaa824ffc174a0a85b7e9cb70f899986db3fcf29cb6d89620"
+    },
+    {
+      "file": "out/work/bodies/strip-ipad-boar-raider-elite-rest-1x.png",
+      "window": "ipad",
+      "body": "enemy_la1_boar_raider",
+      "part": "body-la1-boar-raider-elite",
+      "elite": true,
+      "width": 2661,
+      "height": 242,
+      "pxPerL": 98.53444594169613,
+      "zoom": 1,
+      "strip": "rest",
+      "moments": [
+        {
+          "idle": 10
+        },
+        {
+          "idle": 30
+        },
+        {
+          "arrival": 4
+        },
+        {
+          "arrival": 12
+        },
+        {
+          "arrival": 20
+        },
+        {
+          "hit": 0
+        },
+        {
+          "hit": 6
+        },
+        {
+          "death": 3
+        },
+        {
+          "death": 9
+        },
+        {
+          "death": 12.6
+        }
+      ],
+      "frames": [
+        "body-la1-boar-raider-elite/idle-1",
+        "body-la1-boar-raider-elite/idle-2",
+        "body-la1-boar-raider-elite/arrival-1",
+        "body-la1-boar-raider-elite/arrival-2",
+        "body-la1-boar-raider-elite/arrival-3",
+        "body-la1-boar-raider-elite/hit-1",
+        "body-la1-boar-raider-elite/hit-2",
+        "body-la1-boar-raider-elite/death-1",
+        "body-la1-boar-raider-elite/death-2",
+        "body-la1-boar-raider-elite/death-3"
+      ],
+      "sha256": "595298a775e6ca4dad2cc74a5d7daae04b2da7a9d21faa121c6e81b257feff98"
+    },
+    {
+      "file": "out/work/bodies/strip-ipad-boar-raider-elite-rest-3x.png",
+      "window": "ipad",
+      "body": "enemy_la1_boar_raider",
+      "part": "body-la1-boar-raider-elite",
+      "elite": true,
+      "width": 7983,
+      "height": 726,
+      "pxPerL": 98.53444594169613,
+      "zoom": 3,
+      "strip": "rest",
+      "moments": [
+        {
+          "idle": 10
+        },
+        {
+          "idle": 30
+        },
+        {
+          "arrival": 4
+        },
+        {
+          "arrival": 12
+        },
+        {
+          "arrival": 20
+        },
+        {
+          "hit": 0
+        },
+        {
+          "hit": 6
+        },
+        {
+          "death": 3
+        },
+        {
+          "death": 9
+        },
+        {
+          "death": 12.6
+        }
+      ],
+      "frames": [
+        "body-la1-boar-raider-elite/idle-1",
+        "body-la1-boar-raider-elite/idle-2",
+        "body-la1-boar-raider-elite/arrival-1",
+        "body-la1-boar-raider-elite/arrival-2",
+        "body-la1-boar-raider-elite/arrival-3",
+        "body-la1-boar-raider-elite/hit-1",
+        "body-la1-boar-raider-elite/hit-2",
+        "body-la1-boar-raider-elite/death-1",
+        "body-la1-boar-raider-elite/death-2",
+        "body-la1-boar-raider-elite/death-3"
+      ],
+      "sha256": "da7095d4677783237a171c9e2c4c5464f7fa24966a0b5834258429bf7089d934"
+    },
+    {
+      "file": "out/work/bodies/strip-ipad-gargoyle-hound-elite-hook-1x.png",
+      "window": "ipad",
+      "body": "enemy_la1_gargoyle_hound",
+      "part": "body-la1-gargoyle-hound-elite",
+      "elite": true,
+      "width": 1882,
+      "height": 191,
+      "pxPerL": 98.53444594169613,
+      "zoom": 1,
+      "strip": "hook",
+      "moments": [
+        {
+          "hook": 8.8
+        },
+        {
+          "hook": 26.400000000000002
+        },
+        {
+          "hook": 39.6
+        },
+        {
+          "hook": 46.666666666666664
+        },
+        {
+          "hook": 52
+        },
+        {
+          "hook": 57.33333333333333
+        },
+        {
+          "hook": 64.5
+        },
+        {
+          "hook": 73.5
+        },
+        {
+          "hook": 82.5
+        }
+      ],
+      "frames": [
+        "body-la1-gargoyle-hound-elite/windup-1",
+        "body-la1-gargoyle-hound-elite/windup-2",
+        "body-la1-gargoyle-hound-elite/windup-3",
+        "body-la1-gargoyle-hound-elite/strike-1",
+        "body-la1-gargoyle-hound-elite/strike-2",
+        "body-la1-gargoyle-hound-elite/strike-3",
+        "body-la1-gargoyle-hound-elite/recovery-1",
+        "body-la1-gargoyle-hound-elite/recovery-2",
+        "body-la1-gargoyle-hound-elite/recovery-3"
+      ],
+      "sha256": "720a4094d458b40985a80f03352c57dc60199131848d6d64b23bab624ec86899"
+    },
+    {
+      "file": "out/work/bodies/strip-ipad-gargoyle-hound-elite-hook-3x.png",
+      "window": "ipad",
+      "body": "enemy_la1_gargoyle_hound",
+      "part": "body-la1-gargoyle-hound-elite",
+      "elite": true,
+      "width": 5646,
+      "height": 573,
+      "pxPerL": 98.53444594169613,
+      "zoom": 3,
+      "strip": "hook",
+      "moments": [
+        {
+          "hook": 8.8
+        },
+        {
+          "hook": 26.400000000000002
+        },
+        {
+          "hook": 39.6
+        },
+        {
+          "hook": 46.666666666666664
+        },
+        {
+          "hook": 52
+        },
+        {
+          "hook": 57.33333333333333
+        },
+        {
+          "hook": 64.5
+        },
+        {
+          "hook": 73.5
+        },
+        {
+          "hook": 82.5
+        }
+      ],
+      "frames": [
+        "body-la1-gargoyle-hound-elite/windup-1",
+        "body-la1-gargoyle-hound-elite/windup-2",
+        "body-la1-gargoyle-hound-elite/windup-3",
+        "body-la1-gargoyle-hound-elite/strike-1",
+        "body-la1-gargoyle-hound-elite/strike-2",
+        "body-la1-gargoyle-hound-elite/strike-3",
+        "body-la1-gargoyle-hound-elite/recovery-1",
+        "body-la1-gargoyle-hound-elite/recovery-2",
+        "body-la1-gargoyle-hound-elite/recovery-3"
+      ],
+      "sha256": "2d841c6c34b10195bf55c8010e64599c43143e9d9fd48ec194788c9953597731"
+    },
+    {
+      "file": "out/work/bodies/strip-ipad-gargoyle-hound-elite-snap-1x.png",
+      "window": "ipad",
+      "body": "enemy_la1_gargoyle_hound",
+      "part": "body-la1-gargoyle-hound-elite",
+      "elite": true,
+      "width": 837,
+      "height": 191,
+      "pxPerL": 98.53444594169613,
+      "zoom": 1,
+      "strip": "snap",
+      "moments": [
+        {
+          "hook": 42
+        },
+        {
+          "hook": 43
+        },
+        {
+          "hook": 44
+        },
+        {
+          "hook": 45
+        }
+      ],
+      "frames": [
+        "body-la1-gargoyle-hound-elite/windup-3",
+        "body-la1-gargoyle-hound-elite/windup-3",
+        "body-la1-gargoyle-hound-elite/strike-1",
+        "body-la1-gargoyle-hound-elite/strike-1"
+      ],
+      "sha256": "f81d0853867c92547a6eb58a5a284c676c53bf8c2bc27db33c8d7f6cdb4a99e8"
+    },
+    {
+      "file": "out/work/bodies/strip-ipad-gargoyle-hound-elite-snap-3x.png",
+      "window": "ipad",
+      "body": "enemy_la1_gargoyle_hound",
+      "part": "body-la1-gargoyle-hound-elite",
+      "elite": true,
+      "width": 2511,
+      "height": 573,
+      "pxPerL": 98.53444594169613,
+      "zoom": 3,
+      "strip": "snap",
+      "moments": [
+        {
+          "hook": 42
+        },
+        {
+          "hook": 43
+        },
+        {
+          "hook": 44
+        },
+        {
+          "hook": 45
+        }
+      ],
+      "frames": [
+        "body-la1-gargoyle-hound-elite/windup-3",
+        "body-la1-gargoyle-hound-elite/windup-3",
+        "body-la1-gargoyle-hound-elite/strike-1",
+        "body-la1-gargoyle-hound-elite/strike-1"
+      ],
+      "sha256": "a99f1ddd2bf9a547a6b8e991b440efb0a7a2646126e7a44ae4bf53751f63b4ca"
+    },
+    {
+      "file": "out/work/bodies/strip-ipad-gargoyle-hound-elite-walk-1x.png",
+      "window": "ipad",
+      "body": "enemy_la1_gargoyle_hound",
+      "part": "body-la1-gargoyle-hound-elite",
+      "elite": true,
+      "width": 837,
+      "height": 191,
+      "pxPerL": 98.53444594169613,
+      "zoom": 1,
+      "strip": "walk",
+      "moments": [
+        {
+          "walk": 2.727272727272727
+        },
+        {
+          "walk": 8.181818181818182
+        },
+        {
+          "walk": 13.636363636363635
+        },
+        {
+          "walk": 19.09090909090909
+        }
+      ],
+      "frames": [
+        "body-la1-gargoyle-hound-elite/move-1",
+        "body-la1-gargoyle-hound-elite/move-2",
+        "body-la1-gargoyle-hound-elite/move-3",
+        "body-la1-gargoyle-hound-elite/move-4"
+      ],
+      "sha256": "61d5bb2c47093abf1be598e82afd1f6673ee1c5700a2bb1561ffc82e255f03b8"
+    },
+    {
+      "file": "out/work/bodies/strip-ipad-gargoyle-hound-elite-walk-3x.png",
+      "window": "ipad",
+      "body": "enemy_la1_gargoyle_hound",
+      "part": "body-la1-gargoyle-hound-elite",
+      "elite": true,
+      "width": 2511,
+      "height": 573,
+      "pxPerL": 98.53444594169613,
+      "zoom": 3,
+      "strip": "walk",
+      "moments": [
+        {
+          "walk": 2.727272727272727
+        },
+        {
+          "walk": 8.181818181818182
+        },
+        {
+          "walk": 13.636363636363635
+        },
+        {
+          "walk": 19.09090909090909
+        }
+      ],
+      "frames": [
+        "body-la1-gargoyle-hound-elite/move-1",
+        "body-la1-gargoyle-hound-elite/move-2",
+        "body-la1-gargoyle-hound-elite/move-3",
+        "body-la1-gargoyle-hound-elite/move-4"
+      ],
+      "sha256": "583a5b64ce427e4aba77c18bca45a0045653d014e2aeff2eccd061f47ac6f290"
+    },
+    {
+      "file": "out/work/bodies/strip-ipad-gargoyle-hound-elite-rest-1x.png",
+      "window": "ipad",
+      "body": "enemy_la1_gargoyle_hound",
+      "part": "body-la1-gargoyle-hound-elite",
+      "elite": true,
+      "width": 2091,
+      "height": 191,
+      "pxPerL": 98.53444594169613,
+      "zoom": 1,
+      "strip": "rest",
+      "moments": [
+        {
+          "idle": 10
+        },
+        {
+          "idle": 30
+        },
+        {
+          "arrival": 4
+        },
+        {
+          "arrival": 12
+        },
+        {
+          "arrival": 20
+        },
+        {
+          "hit": 0
+        },
+        {
+          "hit": 6
+        },
+        {
+          "death": 3
+        },
+        {
+          "death": 9
+        },
+        {
+          "death": 12.6
+        }
+      ],
+      "frames": [
+        "body-la1-gargoyle-hound-elite/idle-1",
+        "body-la1-gargoyle-hound-elite/idle-2",
+        "body-la1-gargoyle-hound-elite/arrival-1",
+        "body-la1-gargoyle-hound-elite/arrival-2",
+        "body-la1-gargoyle-hound-elite/arrival-3",
+        "body-la1-gargoyle-hound-elite/hit-1",
+        "body-la1-gargoyle-hound-elite/hit-2",
+        "body-la1-gargoyle-hound-elite/death-1",
+        "body-la1-gargoyle-hound-elite/death-2",
+        "body-la1-gargoyle-hound-elite/death-3"
+      ],
+      "sha256": "b6ee855a18d18efaddee771bdbb38ce032cc0b0726e1bb4d4d1b7ffb37b74bf8"
+    },
+    {
+      "file": "out/work/bodies/strip-ipad-gargoyle-hound-elite-rest-3x.png",
+      "window": "ipad",
+      "body": "enemy_la1_gargoyle_hound",
+      "part": "body-la1-gargoyle-hound-elite",
+      "elite": true,
+      "width": 6273,
+      "height": 573,
+      "pxPerL": 98.53444594169613,
+      "zoom": 3,
+      "strip": "rest",
+      "moments": [
+        {
+          "idle": 10
+        },
+        {
+          "idle": 30
+        },
+        {
+          "arrival": 4
+        },
+        {
+          "arrival": 12
+        },
+        {
+          "arrival": 20
+        },
+        {
+          "hit": 0
+        },
+        {
+          "hit": 6
+        },
+        {
+          "death": 3
+        },
+        {
+          "death": 9
+        },
+        {
+          "death": 12.6
+        }
+      ],
+      "frames": [
+        "body-la1-gargoyle-hound-elite/idle-1",
+        "body-la1-gargoyle-hound-elite/idle-2",
+        "body-la1-gargoyle-hound-elite/arrival-1",
+        "body-la1-gargoyle-hound-elite/arrival-2",
+        "body-la1-gargoyle-hound-elite/arrival-3",
+        "body-la1-gargoyle-hound-elite/hit-1",
+        "body-la1-gargoyle-hound-elite/hit-2",
+        "body-la1-gargoyle-hound-elite/death-1",
+        "body-la1-gargoyle-hound-elite/death-2",
+        "body-la1-gargoyle-hound-elite/death-3"
+      ],
+      "sha256": "e78721e3b5f91bac43c50c2c903570737a0d1a81d29b90c53ce08c406742cf8d"
     },
     {
       "file": "out/work/bodies/level-phoneUpright-off.png",
@@ -1563,32 +3317,55 @@
       "width": 1179,
       "height": 2556,
       "seed": 20261202,
-      "clockS": 120,
-      "tick": 7200,
-      "bodies": 88,
-      "boars": 59,
-      "boarsInView": 58,
+      "clockS": 206,
+      "tick": 12360,
+      "bodies": 138,
+      "boars": 97,
+      "boarsInView": 97,
       "painted": {
-        "enemy_la1_boar_raider": {
-          "all": 59,
-          "inView": 58
+        "body-la1-boar-raider": {
+          "all": 97,
+          "inView": 97
         },
-        "enemy_la1_gargoyle_hound": {
-          "all": 28,
-          "inView": 28
+        "body-la1-gargoyle-hound": {
+          "all": 39,
+          "inView": 37
+        },
+        "body-la1-boar-raider-elite": {
+          "all": 1,
+          "inView": 1
+        },
+        "body-la1-gargoyle-hound-elite": {
+          "all": 0,
+          "inView": 0
         }
       },
-      "standIns": 25,
+      "standIns": 24,
       "pxPerL": 96.44169222903548,
       "painter": "off",
-      "parts": 812,
-      "pictures": 0,
+      "parts": 1225,
+      "pictures": 2,
       "boarsPainted": 0,
       "paintedAsked": {
-        "enemy_la1_boar_raider": 0,
-        "enemy_la1_gargoyle_hound": 0
+        "body-la1-boar-raider": 0,
+        "body-la1-gargoyle-hound": 0,
+        "body-la1-boar-raider-elite": 0,
+        "body-la1-gargoyle-hound-elite": 0
       },
-      "sha256": "4c2d2c16a1d18c190e523b432c51a7a87bbef0bb6a1b185336ba8f61556cc111"
+      "heading": {
+        "right": 53,
+        "left": 74
+      },
+      "elitesInView": [
+        {
+          "id": 220,
+          "body": "enemy_la1_boar_raider",
+          "x": -0.39881531750250865,
+          "y": 5.963171520150238
+        }
+      ],
+      "laid": null,
+      "sha256": "68ade33c8b8ff7cedb8c3639961424e109d8d86f6ba61de598eb724107965755"
     },
     {
       "file": "out/work/bodies/level-phoneUpright-on.png",
@@ -1596,32 +3373,65 @@
       "width": 1179,
       "height": 2556,
       "seed": 20261202,
-      "clockS": 120,
-      "tick": 7200,
-      "bodies": 88,
-      "boars": 59,
-      "boarsInView": 58,
+      "clockS": 206,
+      "tick": 12360,
+      "bodies": 138,
+      "boars": 97,
+      "boarsInView": 97,
       "painted": {
-        "enemy_la1_boar_raider": {
-          "all": 59,
-          "inView": 58
+        "body-la1-boar-raider": {
+          "all": 97,
+          "inView": 97
         },
-        "enemy_la1_gargoyle_hound": {
-          "all": 28,
-          "inView": 28
+        "body-la1-gargoyle-hound": {
+          "all": 39,
+          "inView": 37
+        },
+        "body-la1-boar-raider-elite": {
+          "all": 1,
+          "inView": 1
+        },
+        "body-la1-gargoyle-hound-elite": {
+          "all": 0,
+          "inView": 0
         }
       },
-      "standIns": 25,
+      "standIns": 24,
       "pxPerL": 96.44169222903548,
       "painter": "on",
-      "parts": 410,
-      "pictures": 258,
-      "boarsPainted": 58,
+      "parts": 603,
+      "pictures": 434,
+      "boarsPainted": 97,
       "paintedAsked": {
-        "enemy_la1_boar_raider": 58,
-        "enemy_la1_gargoyle_hound": 28
+        "body-la1-boar-raider": 97,
+        "body-la1-gargoyle-hound": 38,
+        "body-la1-boar-raider-elite": 1,
+        "body-la1-gargoyle-hound-elite": 0
       },
-      "sha256": "d656fbdb3f254b214a43e840a99f7cbdf043ffcd8b465811a4489ca1d4919cbc"
+      "heading": {
+        "right": 53,
+        "left": 74
+      },
+      "elitesInView": [
+        {
+          "id": 220,
+          "body": "enemy_la1_boar_raider",
+          "x": -0.39881531750250865,
+          "y": 5.963171520150238
+        }
+      ],
+      "laid": {
+        "bodies": 136,
+        "dead": 0,
+        "right": 33,
+        "left": 103,
+        "withHeading": 108,
+        "against": 20,
+        "still": 8,
+        "orderBreaks": 0,
+        "elites": 1
+      },
+      "sha256": "485e64b707175ac822018e8f742113a558652ccfe995a7c64d479670d0ce961a"
     },
     {
       "file": "out/work/bodies/level-phoneUpright-hook.png",
@@ -1629,37 +3439,138 @@
       "width": 1179,
       "height": 2556,
       "seed": 20261202,
-      "clockS": 120,
-      "tick": 7200,
-      "bodies": 88,
-      "boars": 59,
-      "boarsInView": 58,
+      "clockS": 206,
+      "tick": 12360,
+      "bodies": 138,
+      "boars": 97,
+      "boarsInView": 97,
       "painted": {
-        "enemy_la1_boar_raider": {
-          "all": 59,
-          "inView": 58
+        "body-la1-boar-raider": {
+          "all": 97,
+          "inView": 97
         },
-        "enemy_la1_gargoyle_hound": {
-          "all": 28,
-          "inView": 28
+        "body-la1-gargoyle-hound": {
+          "all": 39,
+          "inView": 37
+        },
+        "body-la1-boar-raider-elite": {
+          "all": 1,
+          "inView": 1
+        },
+        "body-la1-gargoyle-hound-elite": {
+          "all": 0,
+          "inView": 0
         }
       },
-      "standIns": 25,
+      "standIns": 24,
       "pxPerL": 96.44169222903548,
       "painter": "hook",
-      "parts": 410,
-      "pictures": 258,
-      "boarsPainted": 58,
+      "parts": 603,
+      "pictures": 434,
+      "boarsPainted": 97,
       "paintedAsked": {
-        "enemy_la1_boar_raider": 58,
-        "enemy_la1_gargoyle_hound": 28
+        "body-la1-boar-raider": 97,
+        "body-la1-gargoyle-hound": 38,
+        "body-la1-boar-raider-elite": 1,
+        "body-la1-gargoyle-hound-elite": 0
       },
-      "sha256": "c665b0e028e2f32bb558d3385295eeff8bbbf00cc0ecb6b77616bbf0c7e821bf"
+      "heading": {
+        "right": 53,
+        "left": 74
+      },
+      "elitesInView": [
+        {
+          "id": 220,
+          "body": "enemy_la1_boar_raider",
+          "x": -0.39881531750250865,
+          "y": 5.963171520150238
+        }
+      ],
+      "laid": {
+        "bodies": 136,
+        "dead": 0,
+        "right": 33,
+        "left": 103,
+        "withHeading": 108,
+        "against": 20,
+        "still": 8,
+        "orderBreaks": 0,
+        "elites": 1
+      },
+      "sha256": "300717c3d4f970dfbae2195a473e31f643faa60891cd7270fe3fa5d8bcb15053"
+    },
+    {
+      "file": "out/work/bodies/level-phoneUpright-bare.png",
+      "window": "phoneUpright",
+      "width": 1179,
+      "height": 2556,
+      "seed": 20261202,
+      "clockS": 206,
+      "tick": 12360,
+      "bodies": 138,
+      "boars": 97,
+      "boarsInView": 97,
+      "painted": {
+        "body-la1-boar-raider": {
+          "all": 97,
+          "inView": 97
+        },
+        "body-la1-gargoyle-hound": {
+          "all": 39,
+          "inView": 37
+        },
+        "body-la1-boar-raider-elite": {
+          "all": 1,
+          "inView": 1
+        },
+        "body-la1-gargoyle-hound-elite": {
+          "all": 0,
+          "inView": 0
+        }
+      },
+      "standIns": 24,
+      "pxPerL": 96.44169222903548,
+      "painter": "bare",
+      "parts": 467,
+      "pictures": 298,
+      "boarsPainted": 97,
+      "paintedAsked": {
+        "body-la1-boar-raider": 97,
+        "body-la1-gargoyle-hound": 38,
+        "body-la1-boar-raider-elite": 1,
+        "body-la1-gargoyle-hound-elite": 0
+      },
+      "heading": {
+        "right": 53,
+        "left": 74
+      },
+      "elitesInView": [
+        {
+          "id": 220,
+          "body": "enemy_la1_boar_raider",
+          "x": -0.39881531750250865,
+          "y": 5.963171520150238
+        }
+      ],
+      "laid": {
+        "bodies": 136,
+        "dead": 0,
+        "right": 33,
+        "left": 103,
+        "withHeading": 108,
+        "against": 20,
+        "still": 8,
+        "orderBreaks": 0,
+        "elites": 1
+      },
+      "sha256": "97ce412826ef93d84cfab422a4cc0fb133c74bde3fc32481b65afee002a11207"
     },
     {
       "file": "out/work/bodies/strip-phoneUpright-boar-raider-hook-1x.png",
       "window": "phoneUpright",
       "body": "enemy_la1_boar_raider",
+      "part": "body-la1-boar-raider",
+      "elite": false,
       "width": 955,
       "height": 97,
       "pxPerL": 96.44169222903548,
@@ -1705,12 +3616,14 @@
         "body-la1-boar-raider/recovery-2",
         "body-la1-boar-raider/recovery-3"
       ],
-      "sha256": "14b6f89d8846ddfc1f2f10766dec8ec27d42f53612e43e3a493c7437c961494f"
+      "sha256": "27aee33a58f3e43d2c0c579b22f96750022242774864bba9035667a3a38c73d2"
     },
     {
       "file": "out/work/bodies/strip-phoneUpright-boar-raider-hook-4x.png",
       "window": "phoneUpright",
       "body": "enemy_la1_boar_raider",
+      "part": "body-la1-boar-raider",
+      "elite": false,
       "width": 3820,
       "height": 388,
       "pxPerL": 96.44169222903548,
@@ -1756,12 +3669,14 @@
         "body-la1-boar-raider/recovery-2",
         "body-la1-boar-raider/recovery-3"
       ],
-      "sha256": "4e7e61f083e7bde1bbbba420a68a3e8b6f935a79c8b9c1bf45989ea074b13815"
+      "sha256": "b704e345e2716f6195fc654384738fb27a78647e47511e78401bdbabd874731c"
     },
     {
       "file": "out/work/bodies/strip-phoneUpright-boar-raider-snap-1x.png",
       "window": "phoneUpright",
       "body": "enemy_la1_boar_raider",
+      "part": "body-la1-boar-raider",
+      "elite": false,
       "width": 425,
       "height": 97,
       "pxPerL": 96.44169222903548,
@@ -1787,12 +3702,14 @@
         "body-la1-boar-raider/strike-1",
         "body-la1-boar-raider/strike-1"
       ],
-      "sha256": "e2b67d49f690570454ab0c099046bd2b6d86b2c48fb70b4747a821bde2d650de"
+      "sha256": "50f556f15db51a6f468093b47c7a5b228176e9ad89a9d33e44aabe12cfd886ef"
     },
     {
       "file": "out/work/bodies/strip-phoneUpright-boar-raider-snap-4x.png",
       "window": "phoneUpright",
       "body": "enemy_la1_boar_raider",
+      "part": "body-la1-boar-raider",
+      "elite": false,
       "width": 1700,
       "height": 388,
       "pxPerL": 96.44169222903548,
@@ -1818,12 +3735,14 @@
         "body-la1-boar-raider/strike-1",
         "body-la1-boar-raider/strike-1"
       ],
-      "sha256": "c8b944fc52aeefe2429a30e89d2cb9f84d0c65f8a92374c2be9880998a8b27d5"
+      "sha256": "96a66c8d8312c95f4236c0935bfb8c7f456ee7942d408ae3f00e57f268d74ab7"
     },
     {
       "file": "out/work/bodies/strip-phoneUpright-boar-raider-walk-1x.png",
       "window": "phoneUpright",
       "body": "enemy_la1_boar_raider",
+      "part": "body-la1-boar-raider",
+      "elite": false,
       "width": 425,
       "height": 97,
       "pxPerL": 96.44169222903548,
@@ -1849,12 +3768,14 @@
         "body-la1-boar-raider/move-3",
         "body-la1-boar-raider/move-4"
       ],
-      "sha256": "f6545ba78c438887fe0b2a94eecf5328e21eec33a4086983bb25d040b4029e38"
+      "sha256": "01c2bf40d8ec473b194be251e59ed75b822d52970e8fc95bf042ff52958c1867"
     },
     {
       "file": "out/work/bodies/strip-phoneUpright-boar-raider-walk-4x.png",
       "window": "phoneUpright",
       "body": "enemy_la1_boar_raider",
+      "part": "body-la1-boar-raider",
+      "elite": false,
       "width": 1700,
       "height": 388,
       "pxPerL": 96.44169222903548,
@@ -1880,12 +3801,14 @@
         "body-la1-boar-raider/move-3",
         "body-la1-boar-raider/move-4"
       ],
-      "sha256": "7f058e177b253f9a04b8b1954122f91d8bfb277e68459f30e197eda05eca8afc"
+      "sha256": "30494fffb6d96e151204fb9a6ac32a0e707b01db3483bc0299c4a37dfb57a41d"
     },
     {
       "file": "out/work/bodies/strip-phoneUpright-boar-raider-rest-1x.png",
       "window": "phoneUpright",
       "body": "enemy_la1_boar_raider",
+      "part": "body-la1-boar-raider",
+      "elite": false,
       "width": 1061,
       "height": 97,
       "pxPerL": 96.44169222903548,
@@ -1935,12 +3858,14 @@
         "body-la1-boar-raider/death-2",
         "body-la1-boar-raider/death-3"
       ],
-      "sha256": "9fccb77e78108d3006331563968b894119e0ba8db60b254d8139696cb2ed3646"
+      "sha256": "44c1416e90a4add8f1790cfec5bcdb1d7007d2d95b8476496404c11b0d9b6bc6"
     },
     {
       "file": "out/work/bodies/strip-phoneUpright-boar-raider-rest-4x.png",
       "window": "phoneUpright",
       "body": "enemy_la1_boar_raider",
+      "part": "body-la1-boar-raider",
+      "elite": false,
       "width": 4244,
       "height": 388,
       "pxPerL": 96.44169222903548,
@@ -1990,12 +3915,14 @@
         "body-la1-boar-raider/death-2",
         "body-la1-boar-raider/death-3"
       ],
-      "sha256": "7954c3755eefca81c5cee7aa73454e693c370294fb0b706a1adb07da3aaebf09"
+      "sha256": "dee3c9cdc1dea90938f59e6bfc9a5598efa67d0cc4464667689e94072fadf2ee"
     },
     {
       "file": "out/work/bodies/strip-phoneUpright-gargoyle-hound-hook-1x.png",
       "window": "phoneUpright",
       "body": "enemy_la1_gargoyle_hound",
+      "part": "body-la1-gargoyle-hound",
+      "elite": false,
       "width": 955,
       "height": 97,
       "pxPerL": 96.44169222903548,
@@ -2041,12 +3968,14 @@
         "body-la1-gargoyle-hound/recovery-2",
         "body-la1-gargoyle-hound/recovery-3"
       ],
-      "sha256": "8ef9549e3de3e84ff8439da0ce5efeed260165b1561b16455b64ac9e829bec8c"
+      "sha256": "4a48a1107d23662d5fbe822387eab308ff4f11a1145026bf1a536e912c3a5046"
     },
     {
       "file": "out/work/bodies/strip-phoneUpright-gargoyle-hound-hook-4x.png",
       "window": "phoneUpright",
       "body": "enemy_la1_gargoyle_hound",
+      "part": "body-la1-gargoyle-hound",
+      "elite": false,
       "width": 3820,
       "height": 388,
       "pxPerL": 96.44169222903548,
@@ -2092,12 +4021,14 @@
         "body-la1-gargoyle-hound/recovery-2",
         "body-la1-gargoyle-hound/recovery-3"
       ],
-      "sha256": "23fd36d7853793fa43e2ed07032ce8a55d0db95f2d1bed0f8bc19743bcd2df0d"
+      "sha256": "8bbf64458d8e45904819341bec36e3ba2d579a92a4e71bd8767b9e76a0a4c2a9"
     },
     {
       "file": "out/work/bodies/strip-phoneUpright-gargoyle-hound-snap-1x.png",
       "window": "phoneUpright",
       "body": "enemy_la1_gargoyle_hound",
+      "part": "body-la1-gargoyle-hound",
+      "elite": false,
       "width": 425,
       "height": 97,
       "pxPerL": 96.44169222903548,
@@ -2123,12 +4054,14 @@
         "body-la1-gargoyle-hound/strike-1",
         "body-la1-gargoyle-hound/strike-1"
       ],
-      "sha256": "4b529405c94ae18e199a2e5994c5d5c237d1abd21aed28235a96dd2f9c4e8ad6"
+      "sha256": "fb7678e5c4eaf14dc87aa0cee72f47fc84baf4d8b65ebd23daa106c78c24e354"
     },
     {
       "file": "out/work/bodies/strip-phoneUpright-gargoyle-hound-snap-4x.png",
       "window": "phoneUpright",
       "body": "enemy_la1_gargoyle_hound",
+      "part": "body-la1-gargoyle-hound",
+      "elite": false,
       "width": 1700,
       "height": 388,
       "pxPerL": 96.44169222903548,
@@ -2154,12 +4087,14 @@
         "body-la1-gargoyle-hound/strike-1",
         "body-la1-gargoyle-hound/strike-1"
       ],
-      "sha256": "d143e8791eb5b1eb508514c559e5650e9721aa8bd836f319e00a8716e1bafc6a"
+      "sha256": "32937be6ac7e7a71e8a355ba64a9f1e67540a0b35346999d4b350b03239cb514"
     },
     {
       "file": "out/work/bodies/strip-phoneUpright-gargoyle-hound-walk-1x.png",
       "window": "phoneUpright",
       "body": "enemy_la1_gargoyle_hound",
+      "part": "body-la1-gargoyle-hound",
+      "elite": false,
       "width": 425,
       "height": 97,
       "pxPerL": 96.44169222903548,
@@ -2185,12 +4120,14 @@
         "body-la1-gargoyle-hound/move-3",
         "body-la1-gargoyle-hound/move-4"
       ],
-      "sha256": "4ac549a30661d8a189d2dfd9a0f38ada46ca73248477374fbb6248febce8d0e1"
+      "sha256": "62fbc29906d47eede8ec81c6f21dd07ff05247d18a1fdf18a65735b37f66ed8f"
     },
     {
       "file": "out/work/bodies/strip-phoneUpright-gargoyle-hound-walk-4x.png",
       "window": "phoneUpright",
       "body": "enemy_la1_gargoyle_hound",
+      "part": "body-la1-gargoyle-hound",
+      "elite": false,
       "width": 1700,
       "height": 388,
       "pxPerL": 96.44169222903548,
@@ -2216,12 +4153,14 @@
         "body-la1-gargoyle-hound/move-3",
         "body-la1-gargoyle-hound/move-4"
       ],
-      "sha256": "30c222b58f22afbb5f380f5151880493d258d04a4d059b2acb77b81b12a264e3"
+      "sha256": "c747147fa566456fbb00f778a9a772b41981d1b2cf0eb200cf19f75df8270361"
     },
     {
       "file": "out/work/bodies/strip-phoneUpright-gargoyle-hound-rest-1x.png",
       "window": "phoneUpright",
       "body": "enemy_la1_gargoyle_hound",
+      "part": "body-la1-gargoyle-hound",
+      "elite": false,
       "width": 1061,
       "height": 97,
       "pxPerL": 96.44169222903548,
@@ -2271,12 +4210,14 @@
         "body-la1-gargoyle-hound/death-2",
         "body-la1-gargoyle-hound/death-3"
       ],
-      "sha256": "929ce65ab6ba678a6f40ceeacd352c4f233b48d5af9a454d6147af9fe50ba40f"
+      "sha256": "049583ed79dd6455555d40065fc5e44a730a1df99d3a28fa15a334c7ce6263e2"
     },
     {
       "file": "out/work/bodies/strip-phoneUpright-gargoyle-hound-rest-4x.png",
       "window": "phoneUpright",
       "body": "enemy_la1_gargoyle_hound",
+      "part": "body-la1-gargoyle-hound",
+      "elite": false,
       "width": 4244,
       "height": 388,
       "pxPerL": 96.44169222903548,
@@ -2326,7 +4267,711 @@
         "body-la1-gargoyle-hound/death-2",
         "body-la1-gargoyle-hound/death-3"
       ],
-      "sha256": "dfa9887d2e7bf07cfd0ec63fa5ad2ac9eff156408abe8465fb376f86c3544082"
+      "sha256": "ca43c70c1b9577ff62c7ae9abf67bee48c0630906a7ade03ab3c4779d28ccbc4"
+    },
+    {
+      "file": "out/work/bodies/strip-phoneUpright-boar-raider-elite-hook-1x.png",
+      "window": "phoneUpright",
+      "body": "enemy_la1_boar_raider",
+      "part": "body-la1-boar-raider-elite",
+      "elite": true,
+      "width": 2344,
+      "height": 237,
+      "pxPerL": 96.44169222903548,
+      "zoom": 1,
+      "strip": "hook",
+      "moments": [
+        {
+          "hook": 8.4
+        },
+        {
+          "hook": 25.200000000000003
+        },
+        {
+          "hook": 37.8
+        },
+        {
+          "hook": 43
+        },
+        {
+          "hook": 45
+        },
+        {
+          "hook": 47
+        },
+        {
+          "hook": 51.333333333333336
+        },
+        {
+          "hook": 58
+        },
+        {
+          "hook": 64.66666666666667
+        }
+      ],
+      "frames": [
+        "body-la1-boar-raider-elite/windup-1",
+        "body-la1-boar-raider-elite/windup-2",
+        "body-la1-boar-raider-elite/windup-3",
+        "body-la1-boar-raider-elite/strike-1",
+        "body-la1-boar-raider-elite/strike-2",
+        "body-la1-boar-raider-elite/strike-3",
+        "body-la1-boar-raider-elite/recovery-1",
+        "body-la1-boar-raider-elite/recovery-2",
+        "body-la1-boar-raider-elite/recovery-3"
+      ],
+      "sha256": "d79d68657d36c1557ac749ba0a6c73093a741734344b35c1698ad3bdfb171187"
+    },
+    {
+      "file": "out/work/bodies/strip-phoneUpright-boar-raider-elite-hook-3x.png",
+      "window": "phoneUpright",
+      "body": "enemy_la1_boar_raider",
+      "part": "body-la1-boar-raider-elite",
+      "elite": true,
+      "width": 7032,
+      "height": 711,
+      "pxPerL": 96.44169222903548,
+      "zoom": 3,
+      "strip": "hook",
+      "moments": [
+        {
+          "hook": 8.4
+        },
+        {
+          "hook": 25.200000000000003
+        },
+        {
+          "hook": 37.8
+        },
+        {
+          "hook": 43
+        },
+        {
+          "hook": 45
+        },
+        {
+          "hook": 47
+        },
+        {
+          "hook": 51.333333333333336
+        },
+        {
+          "hook": 58
+        },
+        {
+          "hook": 64.66666666666667
+        }
+      ],
+      "frames": [
+        "body-la1-boar-raider-elite/windup-1",
+        "body-la1-boar-raider-elite/windup-2",
+        "body-la1-boar-raider-elite/windup-3",
+        "body-la1-boar-raider-elite/strike-1",
+        "body-la1-boar-raider-elite/strike-2",
+        "body-la1-boar-raider-elite/strike-3",
+        "body-la1-boar-raider-elite/recovery-1",
+        "body-la1-boar-raider-elite/recovery-2",
+        "body-la1-boar-raider-elite/recovery-3"
+      ],
+      "sha256": "b37c3d1bc94e403d2c2126d96642c44c3b64fb96196d2ce06b7ee1fbe63eb16e"
+    },
+    {
+      "file": "out/work/bodies/strip-phoneUpright-boar-raider-elite-snap-1x.png",
+      "window": "phoneUpright",
+      "body": "enemy_la1_boar_raider",
+      "part": "body-la1-boar-raider-elite",
+      "elite": true,
+      "width": 1042,
+      "height": 237,
+      "pxPerL": 96.44169222903548,
+      "zoom": 1,
+      "strip": "snap",
+      "moments": [
+        {
+          "hook": 40
+        },
+        {
+          "hook": 41
+        },
+        {
+          "hook": 42
+        },
+        {
+          "hook": 43
+        }
+      ],
+      "frames": [
+        "body-la1-boar-raider-elite/windup-3",
+        "body-la1-boar-raider-elite/windup-3",
+        "body-la1-boar-raider-elite/strike-1",
+        "body-la1-boar-raider-elite/strike-1"
+      ],
+      "sha256": "130b988e298629a46668fe76870660c522fae295ea6d8f9ee5a448278d05c97c"
+    },
+    {
+      "file": "out/work/bodies/strip-phoneUpright-boar-raider-elite-snap-3x.png",
+      "window": "phoneUpright",
+      "body": "enemy_la1_boar_raider",
+      "part": "body-la1-boar-raider-elite",
+      "elite": true,
+      "width": 3126,
+      "height": 711,
+      "pxPerL": 96.44169222903548,
+      "zoom": 3,
+      "strip": "snap",
+      "moments": [
+        {
+          "hook": 40
+        },
+        {
+          "hook": 41
+        },
+        {
+          "hook": 42
+        },
+        {
+          "hook": 43
+        }
+      ],
+      "frames": [
+        "body-la1-boar-raider-elite/windup-3",
+        "body-la1-boar-raider-elite/windup-3",
+        "body-la1-boar-raider-elite/strike-1",
+        "body-la1-boar-raider-elite/strike-1"
+      ],
+      "sha256": "6b8bc3b4c09aac20b9a2f9414338e028487a31f2d353632eccad2bbc5b386043"
+    },
+    {
+      "file": "out/work/bodies/strip-phoneUpright-boar-raider-elite-walk-1x.png",
+      "window": "phoneUpright",
+      "body": "enemy_la1_boar_raider",
+      "part": "body-la1-boar-raider-elite",
+      "elite": true,
+      "width": 1042,
+      "height": 237,
+      "pxPerL": 96.44169222903548,
+      "zoom": 1,
+      "strip": "walk",
+      "moments": [
+        {
+          "walk": 3.75
+        },
+        {
+          "walk": 11.25
+        },
+        {
+          "walk": 18.75
+        },
+        {
+          "walk": 26.25
+        }
+      ],
+      "frames": [
+        "body-la1-boar-raider-elite/move-1",
+        "body-la1-boar-raider-elite/move-2",
+        "body-la1-boar-raider-elite/move-3",
+        "body-la1-boar-raider-elite/move-4"
+      ],
+      "sha256": "38eb529668f9dd323a93a8024fc7b672b79709f5d31f75c1aedcf9541b899782"
+    },
+    {
+      "file": "out/work/bodies/strip-phoneUpright-boar-raider-elite-walk-3x.png",
+      "window": "phoneUpright",
+      "body": "enemy_la1_boar_raider",
+      "part": "body-la1-boar-raider-elite",
+      "elite": true,
+      "width": 3126,
+      "height": 711,
+      "pxPerL": 96.44169222903548,
+      "zoom": 3,
+      "strip": "walk",
+      "moments": [
+        {
+          "walk": 3.75
+        },
+        {
+          "walk": 11.25
+        },
+        {
+          "walk": 18.75
+        },
+        {
+          "walk": 26.25
+        }
+      ],
+      "frames": [
+        "body-la1-boar-raider-elite/move-1",
+        "body-la1-boar-raider-elite/move-2",
+        "body-la1-boar-raider-elite/move-3",
+        "body-la1-boar-raider-elite/move-4"
+      ],
+      "sha256": "6b0460e6f57fae585865412b1706506f14c34d2dc136d6d58bd05add41c335aa"
+    },
+    {
+      "file": "out/work/bodies/strip-phoneUpright-boar-raider-elite-rest-1x.png",
+      "window": "phoneUpright",
+      "body": "enemy_la1_boar_raider",
+      "part": "body-la1-boar-raider-elite",
+      "elite": true,
+      "width": 2604,
+      "height": 237,
+      "pxPerL": 96.44169222903548,
+      "zoom": 1,
+      "strip": "rest",
+      "moments": [
+        {
+          "idle": 10
+        },
+        {
+          "idle": 30
+        },
+        {
+          "arrival": 4
+        },
+        {
+          "arrival": 12
+        },
+        {
+          "arrival": 20
+        },
+        {
+          "hit": 0
+        },
+        {
+          "hit": 6
+        },
+        {
+          "death": 3
+        },
+        {
+          "death": 9
+        },
+        {
+          "death": 12.6
+        }
+      ],
+      "frames": [
+        "body-la1-boar-raider-elite/idle-1",
+        "body-la1-boar-raider-elite/idle-2",
+        "body-la1-boar-raider-elite/arrival-1",
+        "body-la1-boar-raider-elite/arrival-2",
+        "body-la1-boar-raider-elite/arrival-3",
+        "body-la1-boar-raider-elite/hit-1",
+        "body-la1-boar-raider-elite/hit-2",
+        "body-la1-boar-raider-elite/death-1",
+        "body-la1-boar-raider-elite/death-2",
+        "body-la1-boar-raider-elite/death-3"
+      ],
+      "sha256": "2ec78d96e103bac1197aafeff33ecfcf5a92ac3fb8b44a37916abfabf5f6196e"
+    },
+    {
+      "file": "out/work/bodies/strip-phoneUpright-boar-raider-elite-rest-3x.png",
+      "window": "phoneUpright",
+      "body": "enemy_la1_boar_raider",
+      "part": "body-la1-boar-raider-elite",
+      "elite": true,
+      "width": 7812,
+      "height": 711,
+      "pxPerL": 96.44169222903548,
+      "zoom": 3,
+      "strip": "rest",
+      "moments": [
+        {
+          "idle": 10
+        },
+        {
+          "idle": 30
+        },
+        {
+          "arrival": 4
+        },
+        {
+          "arrival": 12
+        },
+        {
+          "arrival": 20
+        },
+        {
+          "hit": 0
+        },
+        {
+          "hit": 6
+        },
+        {
+          "death": 3
+        },
+        {
+          "death": 9
+        },
+        {
+          "death": 12.6
+        }
+      ],
+      "frames": [
+        "body-la1-boar-raider-elite/idle-1",
+        "body-la1-boar-raider-elite/idle-2",
+        "body-la1-boar-raider-elite/arrival-1",
+        "body-la1-boar-raider-elite/arrival-2",
+        "body-la1-boar-raider-elite/arrival-3",
+        "body-la1-boar-raider-elite/hit-1",
+        "body-la1-boar-raider-elite/hit-2",
+        "body-la1-boar-raider-elite/death-1",
+        "body-la1-boar-raider-elite/death-2",
+        "body-la1-boar-raider-elite/death-3"
+      ],
+      "sha256": "454867f0aa8c95ce69843e93de300f0d71b4f912e64f4eec53e83f208a4a0346"
+    },
+    {
+      "file": "out/work/bodies/strip-phoneUpright-gargoyle-hound-elite-hook-1x.png",
+      "window": "phoneUpright",
+      "body": "enemy_la1_gargoyle_hound",
+      "part": "body-la1-gargoyle-hound-elite",
+      "elite": true,
+      "width": 1842,
+      "height": 186,
+      "pxPerL": 96.44169222903548,
+      "zoom": 1,
+      "strip": "hook",
+      "moments": [
+        {
+          "hook": 8.8
+        },
+        {
+          "hook": 26.400000000000002
+        },
+        {
+          "hook": 39.6
+        },
+        {
+          "hook": 46.666666666666664
+        },
+        {
+          "hook": 52
+        },
+        {
+          "hook": 57.33333333333333
+        },
+        {
+          "hook": 64.5
+        },
+        {
+          "hook": 73.5
+        },
+        {
+          "hook": 82.5
+        }
+      ],
+      "frames": [
+        "body-la1-gargoyle-hound-elite/windup-1",
+        "body-la1-gargoyle-hound-elite/windup-2",
+        "body-la1-gargoyle-hound-elite/windup-3",
+        "body-la1-gargoyle-hound-elite/strike-1",
+        "body-la1-gargoyle-hound-elite/strike-2",
+        "body-la1-gargoyle-hound-elite/strike-3",
+        "body-la1-gargoyle-hound-elite/recovery-1",
+        "body-la1-gargoyle-hound-elite/recovery-2",
+        "body-la1-gargoyle-hound-elite/recovery-3"
+      ],
+      "sha256": "768fcb4db7fe871dbbddaefaf6a486a03fe9305cd308e0cf19dd063e7f4ef04d"
+    },
+    {
+      "file": "out/work/bodies/strip-phoneUpright-gargoyle-hound-elite-hook-3x.png",
+      "window": "phoneUpright",
+      "body": "enemy_la1_gargoyle_hound",
+      "part": "body-la1-gargoyle-hound-elite",
+      "elite": true,
+      "width": 5526,
+      "height": 558,
+      "pxPerL": 96.44169222903548,
+      "zoom": 3,
+      "strip": "hook",
+      "moments": [
+        {
+          "hook": 8.8
+        },
+        {
+          "hook": 26.400000000000002
+        },
+        {
+          "hook": 39.6
+        },
+        {
+          "hook": 46.666666666666664
+        },
+        {
+          "hook": 52
+        },
+        {
+          "hook": 57.33333333333333
+        },
+        {
+          "hook": 64.5
+        },
+        {
+          "hook": 73.5
+        },
+        {
+          "hook": 82.5
+        }
+      ],
+      "frames": [
+        "body-la1-gargoyle-hound-elite/windup-1",
+        "body-la1-gargoyle-hound-elite/windup-2",
+        "body-la1-gargoyle-hound-elite/windup-3",
+        "body-la1-gargoyle-hound-elite/strike-1",
+        "body-la1-gargoyle-hound-elite/strike-2",
+        "body-la1-gargoyle-hound-elite/strike-3",
+        "body-la1-gargoyle-hound-elite/recovery-1",
+        "body-la1-gargoyle-hound-elite/recovery-2",
+        "body-la1-gargoyle-hound-elite/recovery-3"
+      ],
+      "sha256": "56724fd6a88c0e876e6d0c7569653d21764153226fc58323d7c511f37ddbf5f6"
+    },
+    {
+      "file": "out/work/bodies/strip-phoneUpright-gargoyle-hound-elite-snap-1x.png",
+      "window": "phoneUpright",
+      "body": "enemy_la1_gargoyle_hound",
+      "part": "body-la1-gargoyle-hound-elite",
+      "elite": true,
+      "width": 819,
+      "height": 186,
+      "pxPerL": 96.44169222903548,
+      "zoom": 1,
+      "strip": "snap",
+      "moments": [
+        {
+          "hook": 42
+        },
+        {
+          "hook": 43
+        },
+        {
+          "hook": 44
+        },
+        {
+          "hook": 45
+        }
+      ],
+      "frames": [
+        "body-la1-gargoyle-hound-elite/windup-3",
+        "body-la1-gargoyle-hound-elite/windup-3",
+        "body-la1-gargoyle-hound-elite/strike-1",
+        "body-la1-gargoyle-hound-elite/strike-1"
+      ],
+      "sha256": "170814d1045bb343a1d7b6bf25b6cea55a9460174e6755a6eb5bb307a3b1722f"
+    },
+    {
+      "file": "out/work/bodies/strip-phoneUpright-gargoyle-hound-elite-snap-3x.png",
+      "window": "phoneUpright",
+      "body": "enemy_la1_gargoyle_hound",
+      "part": "body-la1-gargoyle-hound-elite",
+      "elite": true,
+      "width": 2457,
+      "height": 558,
+      "pxPerL": 96.44169222903548,
+      "zoom": 3,
+      "strip": "snap",
+      "moments": [
+        {
+          "hook": 42
+        },
+        {
+          "hook": 43
+        },
+        {
+          "hook": 44
+        },
+        {
+          "hook": 45
+        }
+      ],
+      "frames": [
+        "body-la1-gargoyle-hound-elite/windup-3",
+        "body-la1-gargoyle-hound-elite/windup-3",
+        "body-la1-gargoyle-hound-elite/strike-1",
+        "body-la1-gargoyle-hound-elite/strike-1"
+      ],
+      "sha256": "89f0beda96f9680771f2d22c2f38874d2e74d5a246a9a941743e8db90dfb3c84"
+    },
+    {
+      "file": "out/work/bodies/strip-phoneUpright-gargoyle-hound-elite-walk-1x.png",
+      "window": "phoneUpright",
+      "body": "enemy_la1_gargoyle_hound",
+      "part": "body-la1-gargoyle-hound-elite",
+      "elite": true,
+      "width": 819,
+      "height": 186,
+      "pxPerL": 96.44169222903548,
+      "zoom": 1,
+      "strip": "walk",
+      "moments": [
+        {
+          "walk": 2.727272727272727
+        },
+        {
+          "walk": 8.181818181818182
+        },
+        {
+          "walk": 13.636363636363635
+        },
+        {
+          "walk": 19.09090909090909
+        }
+      ],
+      "frames": [
+        "body-la1-gargoyle-hound-elite/move-1",
+        "body-la1-gargoyle-hound-elite/move-2",
+        "body-la1-gargoyle-hound-elite/move-3",
+        "body-la1-gargoyle-hound-elite/move-4"
+      ],
+      "sha256": "420b13858d5da1f22830291b6d3602d7a2de5fe18103cec9f539dc2c92963a96"
+    },
+    {
+      "file": "out/work/bodies/strip-phoneUpright-gargoyle-hound-elite-walk-3x.png",
+      "window": "phoneUpright",
+      "body": "enemy_la1_gargoyle_hound",
+      "part": "body-la1-gargoyle-hound-elite",
+      "elite": true,
+      "width": 2457,
+      "height": 558,
+      "pxPerL": 96.44169222903548,
+      "zoom": 3,
+      "strip": "walk",
+      "moments": [
+        {
+          "walk": 2.727272727272727
+        },
+        {
+          "walk": 8.181818181818182
+        },
+        {
+          "walk": 13.636363636363635
+        },
+        {
+          "walk": 19.09090909090909
+        }
+      ],
+      "frames": [
+        "body-la1-gargoyle-hound-elite/move-1",
+        "body-la1-gargoyle-hound-elite/move-2",
+        "body-la1-gargoyle-hound-elite/move-3",
+        "body-la1-gargoyle-hound-elite/move-4"
+      ],
+      "sha256": "de5a7895b13f29c27f819b82db8d7ffb4099adac551006ab184a371d0fc0c433"
+    },
+    {
+      "file": "out/work/bodies/strip-phoneUpright-gargoyle-hound-elite-rest-1x.png",
+      "window": "phoneUpright",
+      "body": "enemy_la1_gargoyle_hound",
+      "part": "body-la1-gargoyle-hound-elite",
+      "elite": true,
+      "width": 2046,
+      "height": 186,
+      "pxPerL": 96.44169222903548,
+      "zoom": 1,
+      "strip": "rest",
+      "moments": [
+        {
+          "idle": 10
+        },
+        {
+          "idle": 30
+        },
+        {
+          "arrival": 4
+        },
+        {
+          "arrival": 12
+        },
+        {
+          "arrival": 20
+        },
+        {
+          "hit": 0
+        },
+        {
+          "hit": 6
+        },
+        {
+          "death": 3
+        },
+        {
+          "death": 9
+        },
+        {
+          "death": 12.6
+        }
+      ],
+      "frames": [
+        "body-la1-gargoyle-hound-elite/idle-1",
+        "body-la1-gargoyle-hound-elite/idle-2",
+        "body-la1-gargoyle-hound-elite/arrival-1",
+        "body-la1-gargoyle-hound-elite/arrival-2",
+        "body-la1-gargoyle-hound-elite/arrival-3",
+        "body-la1-gargoyle-hound-elite/hit-1",
+        "body-la1-gargoyle-hound-elite/hit-2",
+        "body-la1-gargoyle-hound-elite/death-1",
+        "body-la1-gargoyle-hound-elite/death-2",
+        "body-la1-gargoyle-hound-elite/death-3"
+      ],
+      "sha256": "0d39e01f0256c6a1b719d5c68bac1b6b021f9e31f17f33b75dfdd4ede12969b7"
+    },
+    {
+      "file": "out/work/bodies/strip-phoneUpright-gargoyle-hound-elite-rest-3x.png",
+      "window": "phoneUpright",
+      "body": "enemy_la1_gargoyle_hound",
+      "part": "body-la1-gargoyle-hound-elite",
+      "elite": true,
+      "width": 6138,
+      "height": 558,
+      "pxPerL": 96.44169222903548,
+      "zoom": 3,
+      "strip": "rest",
+      "moments": [
+        {
+          "idle": 10
+        },
+        {
+          "idle": 30
+        },
+        {
+          "arrival": 4
+        },
+        {
+          "arrival": 12
+        },
+        {
+          "arrival": 20
+        },
+        {
+          "hit": 0
+        },
+        {
+          "hit": 6
+        },
+        {
+          "death": 3
+        },
+        {
+          "death": 9
+        },
+        {
+          "death": 12.6
+        }
+      ],
+      "frames": [
+        "body-la1-gargoyle-hound-elite/idle-1",
+        "body-la1-gargoyle-hound-elite/idle-2",
+        "body-la1-gargoyle-hound-elite/arrival-1",
+        "body-la1-gargoyle-hound-elite/arrival-2",
+        "body-la1-gargoyle-hound-elite/arrival-3",
+        "body-la1-gargoyle-hound-elite/hit-1",
+        "body-la1-gargoyle-hound-elite/hit-2",
+        "body-la1-gargoyle-hound-elite/death-1",
+        "body-la1-gargoyle-hound-elite/death-2",
+        "body-la1-gargoyle-hound-elite/death-3"
+      ],
+      "sha256": "743e281cde80c5d92f54e55b32f095e3a6dc2d777611ec1d070e5326d1fda394"
     },
     {
       "file": "out/work/bodies/level-phoneSideways-off.png",
@@ -2334,32 +4979,48 @@
       "width": 2556,
       "height": 1179,
       "seed": 20261202,
-      "clockS": 120,
-      "tick": 7200,
-      "bodies": 92,
-      "boars": 64,
-      "boarsInView": 62,
+      "clockS": 206,
+      "tick": 12360,
+      "bodies": 134,
+      "boars": 100,
+      "boarsInView": 77,
       "painted": {
-        "enemy_la1_boar_raider": {
-          "all": 64,
-          "inView": 62
+        "body-la1-boar-raider": {
+          "all": 100,
+          "inView": 77
         },
-        "enemy_la1_gargoyle_hound": {
-          "all": 27,
-          "inView": 25
+        "body-la1-gargoyle-hound": {
+          "all": 32,
+          "inView": 26
+        },
+        "body-la1-boar-raider-elite": {
+          "all": 1,
+          "inView": 0
+        },
+        "body-la1-gargoyle-hound-elite": {
+          "all": 0,
+          "inView": 0
         }
       },
-      "standIns": 25,
+      "standIns": 24,
       "pxPerL": 96.44169222903547,
       "painter": "off",
-      "parts": 826,
-      "pictures": 0,
+      "parts": 1113,
+      "pictures": 1,
       "boarsPainted": 0,
       "paintedAsked": {
-        "enemy_la1_boar_raider": 0,
-        "enemy_la1_gargoyle_hound": 0
+        "body-la1-boar-raider": 0,
+        "body-la1-gargoyle-hound": 0,
+        "body-la1-boar-raider-elite": 0,
+        "body-la1-gargoyle-hound-elite": 0
       },
-      "sha256": "22629f3a532c61b2a3ff2ce2e4831241944850851854feeddcd8748113a0d9ea"
+      "heading": {
+        "right": 39,
+        "left": 58
+      },
+      "elitesInView": [],
+      "laid": null,
+      "sha256": "3c8feabdff01c04fbcc349dfe2c024a1bf6ce6f899b674a91d7cec7ccabe70d3"
     },
     {
       "file": "out/work/bodies/level-phoneSideways-on.png",
@@ -2367,32 +5028,58 @@
       "width": 2556,
       "height": 1179,
       "seed": 20261202,
-      "clockS": 120,
-      "tick": 7200,
-      "bodies": 92,
-      "boars": 64,
-      "boarsInView": 62,
+      "clockS": 206,
+      "tick": 12360,
+      "bodies": 134,
+      "boars": 100,
+      "boarsInView": 77,
       "painted": {
-        "enemy_la1_boar_raider": {
-          "all": 64,
-          "inView": 62
+        "body-la1-boar-raider": {
+          "all": 100,
+          "inView": 77
         },
-        "enemy_la1_gargoyle_hound": {
-          "all": 27,
-          "inView": 25
+        "body-la1-gargoyle-hound": {
+          "all": 32,
+          "inView": 26
+        },
+        "body-la1-boar-raider-elite": {
+          "all": 1,
+          "inView": 0
+        },
+        "body-la1-gargoyle-hound-elite": {
+          "all": 0,
+          "inView": 0
         }
       },
-      "standIns": 25,
+      "standIns": 24,
       "pxPerL": 96.44169222903547,
       "painter": "on",
-      "parts": 412,
-      "pictures": 264,
-      "boarsPainted": 62,
+      "parts": 550,
+      "pictures": 391,
+      "boarsPainted": 94,
       "paintedAsked": {
-        "enemy_la1_boar_raider": 62,
-        "enemy_la1_gargoyle_hound": 26
+        "body-la1-boar-raider": 94,
+        "body-la1-gargoyle-hound": 27,
+        "body-la1-boar-raider-elite": 1,
+        "body-la1-gargoyle-hound-elite": 0
       },
-      "sha256": "a2786199dce9e4d9b82884140e92c4dea0dc8b7e1a10f54a05615a38ddcede3d"
+      "heading": {
+        "right": 39,
+        "left": 58
+      },
+      "elitesInView": [],
+      "laid": {
+        "bodies": 122,
+        "dead": 0,
+        "right": 27,
+        "left": 95,
+        "withHeading": 93,
+        "against": 17,
+        "still": 12,
+        "orderBreaks": 0,
+        "elites": 1
+      },
+      "sha256": "a98cf7a979406533af30c2f00147b929bee3b6c69e92ee74665cc1f457155444"
     },
     {
       "file": "out/work/bodies/level-phoneSideways-hook.png",
@@ -2400,37 +5087,124 @@
       "width": 2556,
       "height": 1179,
       "seed": 20261202,
-      "clockS": 120,
-      "tick": 7200,
-      "bodies": 92,
-      "boars": 64,
-      "boarsInView": 62,
+      "clockS": 206,
+      "tick": 12360,
+      "bodies": 134,
+      "boars": 100,
+      "boarsInView": 77,
       "painted": {
-        "enemy_la1_boar_raider": {
-          "all": 64,
-          "inView": 62
+        "body-la1-boar-raider": {
+          "all": 100,
+          "inView": 77
         },
-        "enemy_la1_gargoyle_hound": {
-          "all": 27,
-          "inView": 25
+        "body-la1-gargoyle-hound": {
+          "all": 32,
+          "inView": 26
+        },
+        "body-la1-boar-raider-elite": {
+          "all": 1,
+          "inView": 0
+        },
+        "body-la1-gargoyle-hound-elite": {
+          "all": 0,
+          "inView": 0
         }
       },
-      "standIns": 25,
+      "standIns": 24,
       "pxPerL": 96.44169222903547,
       "painter": "hook",
-      "parts": 412,
-      "pictures": 264,
-      "boarsPainted": 62,
+      "parts": 550,
+      "pictures": 391,
+      "boarsPainted": 94,
       "paintedAsked": {
-        "enemy_la1_boar_raider": 62,
-        "enemy_la1_gargoyle_hound": 26
+        "body-la1-boar-raider": 94,
+        "body-la1-gargoyle-hound": 27,
+        "body-la1-boar-raider-elite": 1,
+        "body-la1-gargoyle-hound-elite": 0
       },
-      "sha256": "b58b3e79bf3ed3c65f5ce19d2aa9c9605aea0d2e3cbd865d88fc02fa4825969f"
+      "heading": {
+        "right": 39,
+        "left": 58
+      },
+      "elitesInView": [],
+      "laid": {
+        "bodies": 122,
+        "dead": 0,
+        "right": 27,
+        "left": 95,
+        "withHeading": 93,
+        "against": 17,
+        "still": 12,
+        "orderBreaks": 0,
+        "elites": 1
+      },
+      "sha256": "860346ad0edeb8db58d67aab7b2c68be23c516151ed0917724581dc2ce217c36"
+    },
+    {
+      "file": "out/work/bodies/level-phoneSideways-bare.png",
+      "window": "phoneSideways",
+      "width": 2556,
+      "height": 1179,
+      "seed": 20261202,
+      "clockS": 206,
+      "tick": 12360,
+      "bodies": 134,
+      "boars": 100,
+      "boarsInView": 77,
+      "painted": {
+        "body-la1-boar-raider": {
+          "all": 100,
+          "inView": 77
+        },
+        "body-la1-gargoyle-hound": {
+          "all": 32,
+          "inView": 26
+        },
+        "body-la1-boar-raider-elite": {
+          "all": 1,
+          "inView": 0
+        },
+        "body-la1-gargoyle-hound-elite": {
+          "all": 0,
+          "inView": 0
+        }
+      },
+      "standIns": 24,
+      "pxPerL": 96.44169222903547,
+      "painter": "bare",
+      "parts": 428,
+      "pictures": 269,
+      "boarsPainted": 94,
+      "paintedAsked": {
+        "body-la1-boar-raider": 94,
+        "body-la1-gargoyle-hound": 27,
+        "body-la1-boar-raider-elite": 1,
+        "body-la1-gargoyle-hound-elite": 0
+      },
+      "heading": {
+        "right": 39,
+        "left": 58
+      },
+      "elitesInView": [],
+      "laid": {
+        "bodies": 122,
+        "dead": 0,
+        "right": 27,
+        "left": 95,
+        "withHeading": 93,
+        "against": 17,
+        "still": 12,
+        "orderBreaks": 0,
+        "elites": 1
+      },
+      "sha256": "a3701cfa5a5b52ca08d880a7772da8117a77c7b304c75aeda32be5c684050fc4"
     },
     {
       "file": "out/work/bodies/strip-phoneSideways-boar-raider-hook-1x.png",
       "window": "phoneSideways",
       "body": "enemy_la1_boar_raider",
+      "part": "body-la1-boar-raider",
+      "elite": false,
       "width": 955,
       "height": 97,
       "pxPerL": 96.44169222903547,
@@ -2476,12 +5250,14 @@
         "body-la1-boar-raider/recovery-2",
         "body-la1-boar-raider/recovery-3"
       ],
-      "sha256": "14b6f89d8846ddfc1f2f10766dec8ec27d42f53612e43e3a493c7437c961494f"
+      "sha256": "27aee33a58f3e43d2c0c579b22f96750022242774864bba9035667a3a38c73d2"
     },
     {
       "file": "out/work/bodies/strip-phoneSideways-boar-raider-hook-4x.png",
       "window": "phoneSideways",
       "body": "enemy_la1_boar_raider",
+      "part": "body-la1-boar-raider",
+      "elite": false,
       "width": 3820,
       "height": 388,
       "pxPerL": 96.44169222903547,
@@ -2527,12 +5303,14 @@
         "body-la1-boar-raider/recovery-2",
         "body-la1-boar-raider/recovery-3"
       ],
-      "sha256": "4e7e61f083e7bde1bbbba420a68a3e8b6f935a79c8b9c1bf45989ea074b13815"
+      "sha256": "b704e345e2716f6195fc654384738fb27a78647e47511e78401bdbabd874731c"
     },
     {
       "file": "out/work/bodies/strip-phoneSideways-boar-raider-snap-1x.png",
       "window": "phoneSideways",
       "body": "enemy_la1_boar_raider",
+      "part": "body-la1-boar-raider",
+      "elite": false,
       "width": 425,
       "height": 97,
       "pxPerL": 96.44169222903547,
@@ -2558,12 +5336,14 @@
         "body-la1-boar-raider/strike-1",
         "body-la1-boar-raider/strike-1"
       ],
-      "sha256": "e2b67d49f690570454ab0c099046bd2b6d86b2c48fb70b4747a821bde2d650de"
+      "sha256": "50f556f15db51a6f468093b47c7a5b228176e9ad89a9d33e44aabe12cfd886ef"
     },
     {
       "file": "out/work/bodies/strip-phoneSideways-boar-raider-snap-4x.png",
       "window": "phoneSideways",
       "body": "enemy_la1_boar_raider",
+      "part": "body-la1-boar-raider",
+      "elite": false,
       "width": 1700,
       "height": 388,
       "pxPerL": 96.44169222903547,
@@ -2589,12 +5369,14 @@
         "body-la1-boar-raider/strike-1",
         "body-la1-boar-raider/strike-1"
       ],
-      "sha256": "c8b944fc52aeefe2429a30e89d2cb9f84d0c65f8a92374c2be9880998a8b27d5"
+      "sha256": "96a66c8d8312c95f4236c0935bfb8c7f456ee7942d408ae3f00e57f268d74ab7"
     },
     {
       "file": "out/work/bodies/strip-phoneSideways-boar-raider-walk-1x.png",
       "window": "phoneSideways",
       "body": "enemy_la1_boar_raider",
+      "part": "body-la1-boar-raider",
+      "elite": false,
       "width": 425,
       "height": 97,
       "pxPerL": 96.44169222903547,
@@ -2620,12 +5402,14 @@
         "body-la1-boar-raider/move-3",
         "body-la1-boar-raider/move-4"
       ],
-      "sha256": "f6545ba78c438887fe0b2a94eecf5328e21eec33a4086983bb25d040b4029e38"
+      "sha256": "01c2bf40d8ec473b194be251e59ed75b822d52970e8fc95bf042ff52958c1867"
     },
     {
       "file": "out/work/bodies/strip-phoneSideways-boar-raider-walk-4x.png",
       "window": "phoneSideways",
       "body": "enemy_la1_boar_raider",
+      "part": "body-la1-boar-raider",
+      "elite": false,
       "width": 1700,
       "height": 388,
       "pxPerL": 96.44169222903547,
@@ -2651,12 +5435,14 @@
         "body-la1-boar-raider/move-3",
         "body-la1-boar-raider/move-4"
       ],
-      "sha256": "7f058e177b253f9a04b8b1954122f91d8bfb277e68459f30e197eda05eca8afc"
+      "sha256": "30494fffb6d96e151204fb9a6ac32a0e707b01db3483bc0299c4a37dfb57a41d"
     },
     {
       "file": "out/work/bodies/strip-phoneSideways-boar-raider-rest-1x.png",
       "window": "phoneSideways",
       "body": "enemy_la1_boar_raider",
+      "part": "body-la1-boar-raider",
+      "elite": false,
       "width": 1061,
       "height": 97,
       "pxPerL": 96.44169222903547,
@@ -2706,12 +5492,14 @@
         "body-la1-boar-raider/death-2",
         "body-la1-boar-raider/death-3"
       ],
-      "sha256": "9fccb77e78108d3006331563968b894119e0ba8db60b254d8139696cb2ed3646"
+      "sha256": "44c1416e90a4add8f1790cfec5bcdb1d7007d2d95b8476496404c11b0d9b6bc6"
     },
     {
       "file": "out/work/bodies/strip-phoneSideways-boar-raider-rest-4x.png",
       "window": "phoneSideways",
       "body": "enemy_la1_boar_raider",
+      "part": "body-la1-boar-raider",
+      "elite": false,
       "width": 4244,
       "height": 388,
       "pxPerL": 96.44169222903547,
@@ -2761,12 +5549,14 @@
         "body-la1-boar-raider/death-2",
         "body-la1-boar-raider/death-3"
       ],
-      "sha256": "7954c3755eefca81c5cee7aa73454e693c370294fb0b706a1adb07da3aaebf09"
+      "sha256": "dee3c9cdc1dea90938f59e6bfc9a5598efa67d0cc4464667689e94072fadf2ee"
     },
     {
       "file": "out/work/bodies/strip-phoneSideways-gargoyle-hound-hook-1x.png",
       "window": "phoneSideways",
       "body": "enemy_la1_gargoyle_hound",
+      "part": "body-la1-gargoyle-hound",
+      "elite": false,
       "width": 955,
       "height": 97,
       "pxPerL": 96.44169222903547,
@@ -2812,12 +5602,14 @@
         "body-la1-gargoyle-hound/recovery-2",
         "body-la1-gargoyle-hound/recovery-3"
       ],
-      "sha256": "8ef9549e3de3e84ff8439da0ce5efeed260165b1561b16455b64ac9e829bec8c"
+      "sha256": "4a48a1107d23662d5fbe822387eab308ff4f11a1145026bf1a536e912c3a5046"
     },
     {
       "file": "out/work/bodies/strip-phoneSideways-gargoyle-hound-hook-4x.png",
       "window": "phoneSideways",
       "body": "enemy_la1_gargoyle_hound",
+      "part": "body-la1-gargoyle-hound",
+      "elite": false,
       "width": 3820,
       "height": 388,
       "pxPerL": 96.44169222903547,
@@ -2863,12 +5655,14 @@
         "body-la1-gargoyle-hound/recovery-2",
         "body-la1-gargoyle-hound/recovery-3"
       ],
-      "sha256": "23fd36d7853793fa43e2ed07032ce8a55d0db95f2d1bed0f8bc19743bcd2df0d"
+      "sha256": "8bbf64458d8e45904819341bec36e3ba2d579a92a4e71bd8767b9e76a0a4c2a9"
     },
     {
       "file": "out/work/bodies/strip-phoneSideways-gargoyle-hound-snap-1x.png",
       "window": "phoneSideways",
       "body": "enemy_la1_gargoyle_hound",
+      "part": "body-la1-gargoyle-hound",
+      "elite": false,
       "width": 425,
       "height": 97,
       "pxPerL": 96.44169222903547,
@@ -2894,12 +5688,14 @@
         "body-la1-gargoyle-hound/strike-1",
         "body-la1-gargoyle-hound/strike-1"
       ],
-      "sha256": "4b529405c94ae18e199a2e5994c5d5c237d1abd21aed28235a96dd2f9c4e8ad6"
+      "sha256": "fb7678e5c4eaf14dc87aa0cee72f47fc84baf4d8b65ebd23daa106c78c24e354"
     },
     {
       "file": "out/work/bodies/strip-phoneSideways-gargoyle-hound-snap-4x.png",
       "window": "phoneSideways",
       "body": "enemy_la1_gargoyle_hound",
+      "part": "body-la1-gargoyle-hound",
+      "elite": false,
       "width": 1700,
       "height": 388,
       "pxPerL": 96.44169222903547,
@@ -2925,12 +5721,14 @@
         "body-la1-gargoyle-hound/strike-1",
         "body-la1-gargoyle-hound/strike-1"
       ],
-      "sha256": "d143e8791eb5b1eb508514c559e5650e9721aa8bd836f319e00a8716e1bafc6a"
+      "sha256": "32937be6ac7e7a71e8a355ba64a9f1e67540a0b35346999d4b350b03239cb514"
     },
     {
       "file": "out/work/bodies/strip-phoneSideways-gargoyle-hound-walk-1x.png",
       "window": "phoneSideways",
       "body": "enemy_la1_gargoyle_hound",
+      "part": "body-la1-gargoyle-hound",
+      "elite": false,
       "width": 425,
       "height": 97,
       "pxPerL": 96.44169222903547,
@@ -2956,12 +5754,14 @@
         "body-la1-gargoyle-hound/move-3",
         "body-la1-gargoyle-hound/move-4"
       ],
-      "sha256": "4ac549a30661d8a189d2dfd9a0f38ada46ca73248477374fbb6248febce8d0e1"
+      "sha256": "62fbc29906d47eede8ec81c6f21dd07ff05247d18a1fdf18a65735b37f66ed8f"
     },
     {
       "file": "out/work/bodies/strip-phoneSideways-gargoyle-hound-walk-4x.png",
       "window": "phoneSideways",
       "body": "enemy_la1_gargoyle_hound",
+      "part": "body-la1-gargoyle-hound",
+      "elite": false,
       "width": 1700,
       "height": 388,
       "pxPerL": 96.44169222903547,
@@ -2987,12 +5787,14 @@
         "body-la1-gargoyle-hound/move-3",
         "body-la1-gargoyle-hound/move-4"
       ],
-      "sha256": "30c222b58f22afbb5f380f5151880493d258d04a4d059b2acb77b81b12a264e3"
+      "sha256": "c747147fa566456fbb00f778a9a772b41981d1b2cf0eb200cf19f75df8270361"
     },
     {
       "file": "out/work/bodies/strip-phoneSideways-gargoyle-hound-rest-1x.png",
       "window": "phoneSideways",
       "body": "enemy_la1_gargoyle_hound",
+      "part": "body-la1-gargoyle-hound",
+      "elite": false,
       "width": 1061,
       "height": 97,
       "pxPerL": 96.44169222903547,
@@ -3042,12 +5844,14 @@
         "body-la1-gargoyle-hound/death-2",
         "body-la1-gargoyle-hound/death-3"
       ],
-      "sha256": "929ce65ab6ba678a6f40ceeacd352c4f233b48d5af9a454d6147af9fe50ba40f"
+      "sha256": "049583ed79dd6455555d40065fc5e44a730a1df99d3a28fa15a334c7ce6263e2"
     },
     {
       "file": "out/work/bodies/strip-phoneSideways-gargoyle-hound-rest-4x.png",
       "window": "phoneSideways",
       "body": "enemy_la1_gargoyle_hound",
+      "part": "body-la1-gargoyle-hound",
+      "elite": false,
       "width": 4244,
       "height": 388,
       "pxPerL": 96.44169222903547,
@@ -3097,7 +5901,711 @@
         "body-la1-gargoyle-hound/death-2",
         "body-la1-gargoyle-hound/death-3"
       ],
-      "sha256": "dfa9887d2e7bf07cfd0ec63fa5ad2ac9eff156408abe8465fb376f86c3544082"
+      "sha256": "ca43c70c1b9577ff62c7ae9abf67bee48c0630906a7ade03ab3c4779d28ccbc4"
+    },
+    {
+      "file": "out/work/bodies/strip-phoneSideways-boar-raider-elite-hook-1x.png",
+      "window": "phoneSideways",
+      "body": "enemy_la1_boar_raider",
+      "part": "body-la1-boar-raider-elite",
+      "elite": true,
+      "width": 2344,
+      "height": 237,
+      "pxPerL": 96.44169222903547,
+      "zoom": 1,
+      "strip": "hook",
+      "moments": [
+        {
+          "hook": 8.4
+        },
+        {
+          "hook": 25.200000000000003
+        },
+        {
+          "hook": 37.8
+        },
+        {
+          "hook": 43
+        },
+        {
+          "hook": 45
+        },
+        {
+          "hook": 47
+        },
+        {
+          "hook": 51.333333333333336
+        },
+        {
+          "hook": 58
+        },
+        {
+          "hook": 64.66666666666667
+        }
+      ],
+      "frames": [
+        "body-la1-boar-raider-elite/windup-1",
+        "body-la1-boar-raider-elite/windup-2",
+        "body-la1-boar-raider-elite/windup-3",
+        "body-la1-boar-raider-elite/strike-1",
+        "body-la1-boar-raider-elite/strike-2",
+        "body-la1-boar-raider-elite/strike-3",
+        "body-la1-boar-raider-elite/recovery-1",
+        "body-la1-boar-raider-elite/recovery-2",
+        "body-la1-boar-raider-elite/recovery-3"
+      ],
+      "sha256": "d79d68657d36c1557ac749ba0a6c73093a741734344b35c1698ad3bdfb171187"
+    },
+    {
+      "file": "out/work/bodies/strip-phoneSideways-boar-raider-elite-hook-3x.png",
+      "window": "phoneSideways",
+      "body": "enemy_la1_boar_raider",
+      "part": "body-la1-boar-raider-elite",
+      "elite": true,
+      "width": 7032,
+      "height": 711,
+      "pxPerL": 96.44169222903547,
+      "zoom": 3,
+      "strip": "hook",
+      "moments": [
+        {
+          "hook": 8.4
+        },
+        {
+          "hook": 25.200000000000003
+        },
+        {
+          "hook": 37.8
+        },
+        {
+          "hook": 43
+        },
+        {
+          "hook": 45
+        },
+        {
+          "hook": 47
+        },
+        {
+          "hook": 51.333333333333336
+        },
+        {
+          "hook": 58
+        },
+        {
+          "hook": 64.66666666666667
+        }
+      ],
+      "frames": [
+        "body-la1-boar-raider-elite/windup-1",
+        "body-la1-boar-raider-elite/windup-2",
+        "body-la1-boar-raider-elite/windup-3",
+        "body-la1-boar-raider-elite/strike-1",
+        "body-la1-boar-raider-elite/strike-2",
+        "body-la1-boar-raider-elite/strike-3",
+        "body-la1-boar-raider-elite/recovery-1",
+        "body-la1-boar-raider-elite/recovery-2",
+        "body-la1-boar-raider-elite/recovery-3"
+      ],
+      "sha256": "b37c3d1bc94e403d2c2126d96642c44c3b64fb96196d2ce06b7ee1fbe63eb16e"
+    },
+    {
+      "file": "out/work/bodies/strip-phoneSideways-boar-raider-elite-snap-1x.png",
+      "window": "phoneSideways",
+      "body": "enemy_la1_boar_raider",
+      "part": "body-la1-boar-raider-elite",
+      "elite": true,
+      "width": 1042,
+      "height": 237,
+      "pxPerL": 96.44169222903547,
+      "zoom": 1,
+      "strip": "snap",
+      "moments": [
+        {
+          "hook": 40
+        },
+        {
+          "hook": 41
+        },
+        {
+          "hook": 42
+        },
+        {
+          "hook": 43
+        }
+      ],
+      "frames": [
+        "body-la1-boar-raider-elite/windup-3",
+        "body-la1-boar-raider-elite/windup-3",
+        "body-la1-boar-raider-elite/strike-1",
+        "body-la1-boar-raider-elite/strike-1"
+      ],
+      "sha256": "130b988e298629a46668fe76870660c522fae295ea6d8f9ee5a448278d05c97c"
+    },
+    {
+      "file": "out/work/bodies/strip-phoneSideways-boar-raider-elite-snap-3x.png",
+      "window": "phoneSideways",
+      "body": "enemy_la1_boar_raider",
+      "part": "body-la1-boar-raider-elite",
+      "elite": true,
+      "width": 3126,
+      "height": 711,
+      "pxPerL": 96.44169222903547,
+      "zoom": 3,
+      "strip": "snap",
+      "moments": [
+        {
+          "hook": 40
+        },
+        {
+          "hook": 41
+        },
+        {
+          "hook": 42
+        },
+        {
+          "hook": 43
+        }
+      ],
+      "frames": [
+        "body-la1-boar-raider-elite/windup-3",
+        "body-la1-boar-raider-elite/windup-3",
+        "body-la1-boar-raider-elite/strike-1",
+        "body-la1-boar-raider-elite/strike-1"
+      ],
+      "sha256": "6b8bc3b4c09aac20b9a2f9414338e028487a31f2d353632eccad2bbc5b386043"
+    },
+    {
+      "file": "out/work/bodies/strip-phoneSideways-boar-raider-elite-walk-1x.png",
+      "window": "phoneSideways",
+      "body": "enemy_la1_boar_raider",
+      "part": "body-la1-boar-raider-elite",
+      "elite": true,
+      "width": 1042,
+      "height": 237,
+      "pxPerL": 96.44169222903547,
+      "zoom": 1,
+      "strip": "walk",
+      "moments": [
+        {
+          "walk": 3.75
+        },
+        {
+          "walk": 11.25
+        },
+        {
+          "walk": 18.75
+        },
+        {
+          "walk": 26.25
+        }
+      ],
+      "frames": [
+        "body-la1-boar-raider-elite/move-1",
+        "body-la1-boar-raider-elite/move-2",
+        "body-la1-boar-raider-elite/move-3",
+        "body-la1-boar-raider-elite/move-4"
+      ],
+      "sha256": "38eb529668f9dd323a93a8024fc7b672b79709f5d31f75c1aedcf9541b899782"
+    },
+    {
+      "file": "out/work/bodies/strip-phoneSideways-boar-raider-elite-walk-3x.png",
+      "window": "phoneSideways",
+      "body": "enemy_la1_boar_raider",
+      "part": "body-la1-boar-raider-elite",
+      "elite": true,
+      "width": 3126,
+      "height": 711,
+      "pxPerL": 96.44169222903547,
+      "zoom": 3,
+      "strip": "walk",
+      "moments": [
+        {
+          "walk": 3.75
+        },
+        {
+          "walk": 11.25
+        },
+        {
+          "walk": 18.75
+        },
+        {
+          "walk": 26.25
+        }
+      ],
+      "frames": [
+        "body-la1-boar-raider-elite/move-1",
+        "body-la1-boar-raider-elite/move-2",
+        "body-la1-boar-raider-elite/move-3",
+        "body-la1-boar-raider-elite/move-4"
+      ],
+      "sha256": "6b0460e6f57fae585865412b1706506f14c34d2dc136d6d58bd05add41c335aa"
+    },
+    {
+      "file": "out/work/bodies/strip-phoneSideways-boar-raider-elite-rest-1x.png",
+      "window": "phoneSideways",
+      "body": "enemy_la1_boar_raider",
+      "part": "body-la1-boar-raider-elite",
+      "elite": true,
+      "width": 2604,
+      "height": 237,
+      "pxPerL": 96.44169222903547,
+      "zoom": 1,
+      "strip": "rest",
+      "moments": [
+        {
+          "idle": 10
+        },
+        {
+          "idle": 30
+        },
+        {
+          "arrival": 4
+        },
+        {
+          "arrival": 12
+        },
+        {
+          "arrival": 20
+        },
+        {
+          "hit": 0
+        },
+        {
+          "hit": 6
+        },
+        {
+          "death": 3
+        },
+        {
+          "death": 9
+        },
+        {
+          "death": 12.6
+        }
+      ],
+      "frames": [
+        "body-la1-boar-raider-elite/idle-1",
+        "body-la1-boar-raider-elite/idle-2",
+        "body-la1-boar-raider-elite/arrival-1",
+        "body-la1-boar-raider-elite/arrival-2",
+        "body-la1-boar-raider-elite/arrival-3",
+        "body-la1-boar-raider-elite/hit-1",
+        "body-la1-boar-raider-elite/hit-2",
+        "body-la1-boar-raider-elite/death-1",
+        "body-la1-boar-raider-elite/death-2",
+        "body-la1-boar-raider-elite/death-3"
+      ],
+      "sha256": "2ec78d96e103bac1197aafeff33ecfcf5a92ac3fb8b44a37916abfabf5f6196e"
+    },
+    {
+      "file": "out/work/bodies/strip-phoneSideways-boar-raider-elite-rest-3x.png",
+      "window": "phoneSideways",
+      "body": "enemy_la1_boar_raider",
+      "part": "body-la1-boar-raider-elite",
+      "elite": true,
+      "width": 7812,
+      "height": 711,
+      "pxPerL": 96.44169222903547,
+      "zoom": 3,
+      "strip": "rest",
+      "moments": [
+        {
+          "idle": 10
+        },
+        {
+          "idle": 30
+        },
+        {
+          "arrival": 4
+        },
+        {
+          "arrival": 12
+        },
+        {
+          "arrival": 20
+        },
+        {
+          "hit": 0
+        },
+        {
+          "hit": 6
+        },
+        {
+          "death": 3
+        },
+        {
+          "death": 9
+        },
+        {
+          "death": 12.6
+        }
+      ],
+      "frames": [
+        "body-la1-boar-raider-elite/idle-1",
+        "body-la1-boar-raider-elite/idle-2",
+        "body-la1-boar-raider-elite/arrival-1",
+        "body-la1-boar-raider-elite/arrival-2",
+        "body-la1-boar-raider-elite/arrival-3",
+        "body-la1-boar-raider-elite/hit-1",
+        "body-la1-boar-raider-elite/hit-2",
+        "body-la1-boar-raider-elite/death-1",
+        "body-la1-boar-raider-elite/death-2",
+        "body-la1-boar-raider-elite/death-3"
+      ],
+      "sha256": "454867f0aa8c95ce69843e93de300f0d71b4f912e64f4eec53e83f208a4a0346"
+    },
+    {
+      "file": "out/work/bodies/strip-phoneSideways-gargoyle-hound-elite-hook-1x.png",
+      "window": "phoneSideways",
+      "body": "enemy_la1_gargoyle_hound",
+      "part": "body-la1-gargoyle-hound-elite",
+      "elite": true,
+      "width": 1842,
+      "height": 186,
+      "pxPerL": 96.44169222903547,
+      "zoom": 1,
+      "strip": "hook",
+      "moments": [
+        {
+          "hook": 8.8
+        },
+        {
+          "hook": 26.400000000000002
+        },
+        {
+          "hook": 39.6
+        },
+        {
+          "hook": 46.666666666666664
+        },
+        {
+          "hook": 52
+        },
+        {
+          "hook": 57.33333333333333
+        },
+        {
+          "hook": 64.5
+        },
+        {
+          "hook": 73.5
+        },
+        {
+          "hook": 82.5
+        }
+      ],
+      "frames": [
+        "body-la1-gargoyle-hound-elite/windup-1",
+        "body-la1-gargoyle-hound-elite/windup-2",
+        "body-la1-gargoyle-hound-elite/windup-3",
+        "body-la1-gargoyle-hound-elite/strike-1",
+        "body-la1-gargoyle-hound-elite/strike-2",
+        "body-la1-gargoyle-hound-elite/strike-3",
+        "body-la1-gargoyle-hound-elite/recovery-1",
+        "body-la1-gargoyle-hound-elite/recovery-2",
+        "body-la1-gargoyle-hound-elite/recovery-3"
+      ],
+      "sha256": "768fcb4db7fe871dbbddaefaf6a486a03fe9305cd308e0cf19dd063e7f4ef04d"
+    },
+    {
+      "file": "out/work/bodies/strip-phoneSideways-gargoyle-hound-elite-hook-3x.png",
+      "window": "phoneSideways",
+      "body": "enemy_la1_gargoyle_hound",
+      "part": "body-la1-gargoyle-hound-elite",
+      "elite": true,
+      "width": 5526,
+      "height": 558,
+      "pxPerL": 96.44169222903547,
+      "zoom": 3,
+      "strip": "hook",
+      "moments": [
+        {
+          "hook": 8.8
+        },
+        {
+          "hook": 26.400000000000002
+        },
+        {
+          "hook": 39.6
+        },
+        {
+          "hook": 46.666666666666664
+        },
+        {
+          "hook": 52
+        },
+        {
+          "hook": 57.33333333333333
+        },
+        {
+          "hook": 64.5
+        },
+        {
+          "hook": 73.5
+        },
+        {
+          "hook": 82.5
+        }
+      ],
+      "frames": [
+        "body-la1-gargoyle-hound-elite/windup-1",
+        "body-la1-gargoyle-hound-elite/windup-2",
+        "body-la1-gargoyle-hound-elite/windup-3",
+        "body-la1-gargoyle-hound-elite/strike-1",
+        "body-la1-gargoyle-hound-elite/strike-2",
+        "body-la1-gargoyle-hound-elite/strike-3",
+        "body-la1-gargoyle-hound-elite/recovery-1",
+        "body-la1-gargoyle-hound-elite/recovery-2",
+        "body-la1-gargoyle-hound-elite/recovery-3"
+      ],
+      "sha256": "56724fd6a88c0e876e6d0c7569653d21764153226fc58323d7c511f37ddbf5f6"
+    },
+    {
+      "file": "out/work/bodies/strip-phoneSideways-gargoyle-hound-elite-snap-1x.png",
+      "window": "phoneSideways",
+      "body": "enemy_la1_gargoyle_hound",
+      "part": "body-la1-gargoyle-hound-elite",
+      "elite": true,
+      "width": 819,
+      "height": 186,
+      "pxPerL": 96.44169222903547,
+      "zoom": 1,
+      "strip": "snap",
+      "moments": [
+        {
+          "hook": 42
+        },
+        {
+          "hook": 43
+        },
+        {
+          "hook": 44
+        },
+        {
+          "hook": 45
+        }
+      ],
+      "frames": [
+        "body-la1-gargoyle-hound-elite/windup-3",
+        "body-la1-gargoyle-hound-elite/windup-3",
+        "body-la1-gargoyle-hound-elite/strike-1",
+        "body-la1-gargoyle-hound-elite/strike-1"
+      ],
+      "sha256": "170814d1045bb343a1d7b6bf25b6cea55a9460174e6755a6eb5bb307a3b1722f"
+    },
+    {
+      "file": "out/work/bodies/strip-phoneSideways-gargoyle-hound-elite-snap-3x.png",
+      "window": "phoneSideways",
+      "body": "enemy_la1_gargoyle_hound",
+      "part": "body-la1-gargoyle-hound-elite",
+      "elite": true,
+      "width": 2457,
+      "height": 558,
+      "pxPerL": 96.44169222903547,
+      "zoom": 3,
+      "strip": "snap",
+      "moments": [
+        {
+          "hook": 42
+        },
+        {
+          "hook": 43
+        },
+        {
+          "hook": 44
+        },
+        {
+          "hook": 45
+        }
+      ],
+      "frames": [
+        "body-la1-gargoyle-hound-elite/windup-3",
+        "body-la1-gargoyle-hound-elite/windup-3",
+        "body-la1-gargoyle-hound-elite/strike-1",
+        "body-la1-gargoyle-hound-elite/strike-1"
+      ],
+      "sha256": "89f0beda96f9680771f2d22c2f38874d2e74d5a246a9a941743e8db90dfb3c84"
+    },
+    {
+      "file": "out/work/bodies/strip-phoneSideways-gargoyle-hound-elite-walk-1x.png",
+      "window": "phoneSideways",
+      "body": "enemy_la1_gargoyle_hound",
+      "part": "body-la1-gargoyle-hound-elite",
+      "elite": true,
+      "width": 819,
+      "height": 186,
+      "pxPerL": 96.44169222903547,
+      "zoom": 1,
+      "strip": "walk",
+      "moments": [
+        {
+          "walk": 2.727272727272727
+        },
+        {
+          "walk": 8.181818181818182
+        },
+        {
+          "walk": 13.636363636363635
+        },
+        {
+          "walk": 19.09090909090909
+        }
+      ],
+      "frames": [
+        "body-la1-gargoyle-hound-elite/move-1",
+        "body-la1-gargoyle-hound-elite/move-2",
+        "body-la1-gargoyle-hound-elite/move-3",
+        "body-la1-gargoyle-hound-elite/move-4"
+      ],
+      "sha256": "420b13858d5da1f22830291b6d3602d7a2de5fe18103cec9f539dc2c92963a96"
+    },
+    {
+      "file": "out/work/bodies/strip-phoneSideways-gargoyle-hound-elite-walk-3x.png",
+      "window": "phoneSideways",
+      "body": "enemy_la1_gargoyle_hound",
+      "part": "body-la1-gargoyle-hound-elite",
+      "elite": true,
+      "width": 2457,
+      "height": 558,
+      "pxPerL": 96.44169222903547,
+      "zoom": 3,
+      "strip": "walk",
+      "moments": [
+        {
+          "walk": 2.727272727272727
+        },
+        {
+          "walk": 8.181818181818182
+        },
+        {
+          "walk": 13.636363636363635
+        },
+        {
+          "walk": 19.09090909090909
+        }
+      ],
+      "frames": [
+        "body-la1-gargoyle-hound-elite/move-1",
+        "body-la1-gargoyle-hound-elite/move-2",
+        "body-la1-gargoyle-hound-elite/move-3",
+        "body-la1-gargoyle-hound-elite/move-4"
+      ],
+      "sha256": "de5a7895b13f29c27f819b82db8d7ffb4099adac551006ab184a371d0fc0c433"
+    },
+    {
+      "file": "out/work/bodies/strip-phoneSideways-gargoyle-hound-elite-rest-1x.png",
+      "window": "phoneSideways",
+      "body": "enemy_la1_gargoyle_hound",
+      "part": "body-la1-gargoyle-hound-elite",
+      "elite": true,
+      "width": 2046,
+      "height": 186,
+      "pxPerL": 96.44169222903547,
+      "zoom": 1,
+      "strip": "rest",
+      "moments": [
+        {
+          "idle": 10
+        },
+        {
+          "idle": 30
+        },
+        {
+          "arrival": 4
+        },
+        {
+          "arrival": 12
+        },
+        {
+          "arrival": 20
+        },
+        {
+          "hit": 0
+        },
+        {
+          "hit": 6
+        },
+        {
+          "death": 3
+        },
+        {
+          "death": 9
+        },
+        {
+          "death": 12.6
+        }
+      ],
+      "frames": [
+        "body-la1-gargoyle-hound-elite/idle-1",
+        "body-la1-gargoyle-hound-elite/idle-2",
+        "body-la1-gargoyle-hound-elite/arrival-1",
+        "body-la1-gargoyle-hound-elite/arrival-2",
+        "body-la1-gargoyle-hound-elite/arrival-3",
+        "body-la1-gargoyle-hound-elite/hit-1",
+        "body-la1-gargoyle-hound-elite/hit-2",
+        "body-la1-gargoyle-hound-elite/death-1",
+        "body-la1-gargoyle-hound-elite/death-2",
+        "body-la1-gargoyle-hound-elite/death-3"
+      ],
+      "sha256": "0d39e01f0256c6a1b719d5c68bac1b6b021f9e31f17f33b75dfdd4ede12969b7"
+    },
+    {
+      "file": "out/work/bodies/strip-phoneSideways-gargoyle-hound-elite-rest-3x.png",
+      "window": "phoneSideways",
+      "body": "enemy_la1_gargoyle_hound",
+      "part": "body-la1-gargoyle-hound-elite",
+      "elite": true,
+      "width": 6138,
+      "height": 558,
+      "pxPerL": 96.44169222903547,
+      "zoom": 3,
+      "strip": "rest",
+      "moments": [
+        {
+          "idle": 10
+        },
+        {
+          "idle": 30
+        },
+        {
+          "arrival": 4
+        },
+        {
+          "arrival": 12
+        },
+        {
+          "arrival": 20
+        },
+        {
+          "hit": 0
+        },
+        {
+          "hit": 6
+        },
+        {
+          "death": 3
+        },
+        {
+          "death": 9
+        },
+        {
+          "death": 12.6
+        }
+      ],
+      "frames": [
+        "body-la1-gargoyle-hound-elite/idle-1",
+        "body-la1-gargoyle-hound-elite/idle-2",
+        "body-la1-gargoyle-hound-elite/arrival-1",
+        "body-la1-gargoyle-hound-elite/arrival-2",
+        "body-la1-gargoyle-hound-elite/arrival-3",
+        "body-la1-gargoyle-hound-elite/hit-1",
+        "body-la1-gargoyle-hound-elite/hit-2",
+        "body-la1-gargoyle-hound-elite/death-1",
+        "body-la1-gargoyle-hound-elite/death-2",
+        "body-la1-gargoyle-hound-elite/death-3"
+      ],
+      "sha256": "743e281cde80c5d92f54e55b32f095e3a6dc2d777611ec1d070e5326d1fda394"
     }
   ]
 }
