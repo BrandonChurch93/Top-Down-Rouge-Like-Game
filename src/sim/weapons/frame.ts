@@ -196,9 +196,13 @@ export function nearest(list: Enemy[], from: Vec, reach: number, skip: readonly 
   return nearestFirst(list.filter((e) => !skip.includes(e.id)), from, reach)[0];
 }
 
-/** How many foe centres a body counts as for the densest-group search (boss_crowd_count for a boss). */
+/**
+ * How many foe centres a body counts as for the densest-group search: boss_crowd_count for a boss
+ * (ENEMIES-bosses.md l.176), and for a giant as a boss (l.601, "They run every boss rule of section 1"; the
+ * lead's ruling of Dec 2, 2026, 8:19 PM MT).
+ */
 function crowdCount(e: Enemy): number {
-  return e.form === 'boss' ? num('boss_crowd_count') : 1;
+  return hardBody(e) ? num('boss_crowd_count') : 1;
 }
 
 /**
