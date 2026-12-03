@@ -5,7 +5,9 @@ import { describe, expect, it } from 'vitest';
 import { hypot } from '../../../src/core/math';
 import { addHazard } from '../../../src/sim/contract/index';
 import type { Enemy, EnemyForm, Hazard } from '../../../src/sim/contract/index';
+import { eliteAttackNumber } from '../../../src/data/index';
 import { keysOf } from '../../../src/sim/enemies/hand';
+import { ruleCap, siteFree } from '../../../src/sim/enemies/landrule';
 import { cardOf, classOf, classesOf, num } from '../../../src/sim/enemies/reads';
 import { skirmisher } from '../../../src/sim/enemies/skirmisher';
 import { makeHandBed } from './handbed';
@@ -16,8 +18,14 @@ const FAN = 'Fan Shot, elite Skirmisher';
 const ACID = 'Acid Glob and Puddle, LA3 Venom Toad';
 const BILE = 'Lingering Bile, LA3 Flanker, Skirmisher and Sapper';
 const GLOB = ACID.split(',')[0]!;
-/** The land rule's name on a deposit (Hazard.own.deposit), whichever carrier laid it. */
+/** The land rule's name on a deposit (Hazard.own.rule), whichever carrier laid it. */
 const DEPOSIT = BILE.split(',')[0]!;
+
+/** The level the rule's own cap holds from (l.524: before it the cap is one across the land), read where landrule.ts reads it. */
+const laterLevel = (): number => eliteAttackNumber('Triple Briar Lunge, Alpha Dire Wolf', 'snagCapLaterFromLevel');
+const atLevel = (bed: HandBed, level: number): void => {
+  bed.state.meta.level = { ...bed.state.meta.level, level };
+};
 
 const mid = (): number => (num(BOLT, 'rangeFrom_L') + num(BOLT, 'range_L')) / 2;
 
@@ -29,7 +37,7 @@ function bedWith(form: EnemyForm, name = 'Venom Toad', land = 'LA3'): { bed: Han
 }
 
 /** The pools of the list that a rider could see: a ring of some size. */
-const pools = (bed: HandBed): Hazard[] => bed.state.hazards.filter((h) => h.own['deposit'] === DEPOSIT && h.shape.kind === 'circle' && h.shape.r > 0);
+const pools = (bed: HandBed): Hazard[] => bed.state.hazards.filter((h) => h.own['rule'] === DEPOSIT && h.shape.kind === 'circle' && h.shape.r > 0);
 const globs = (bed: HandBed): Hazard[] => bed.state.hazards.filter((h) => h.attack === GLOB && h.shape.kind === 'capsule' && h.phase === 'live');
 /** Step the rider off the Toad's line once its aim is locked, so that the glob flies its whole reach. */
 const rideOff = (bed: HandBed): void => bed.rider({ x: 0, y: num(BOLT, 'shotReach_L') });
@@ -116,50 +124,94 @@ describe('Acid Glob and Puddle, LA3 Venom Toad', () => {
     expect(bed.touches).toEqual([]);
   });
 
-  it('fires a plain glob and lays no pool when the land rule\'s cap is full', () => {
+  it('rests the pool\'s site from its live window\'s end, as every land rule\'s (l.524)', () => {
+    const { bed, e } = bedWith('regular');
+    const { state, ctx } = bed;
+    bed.step();
+    rideOff(bed);
+    expect(bed.until(() => pools(bed).length > 0)).toBe(true);
+    const [pool] = pools(bed);
+    const rests = state.hazards.filter((h) => h.own['rest'] === true);
+    expect(rests.length).toBe(1);
+    expect(rests[0]).toMatchObject({ ownerId: e.id, effect: 'none', raw: 0, endAt: pool!.endAt + ctx.ticks(eliteAttackNumber('Triple Briar Lunge, Alpha Dire Wolf', 'snagSiteRest_s')) });
+    expect(rests[0]!.own).toMatchObject({ rule: DEPOSIT, of: pool!.id });
+    expect(rests[0]!.own['site']).toEqual(pool!.shape);
+    // The site is taken while the pool stands and while it rests.
+    expect(siteFree(state, pool!.shape)).toBe(false);
+    expect(bed.until(() => pools(bed).length === 0)).toBe(true);
+    expect(siteFree(state, pool!.shape)).toBe(false);
+  });
+
+  it('lays no pool over another land rule\'s footprint: the reservation goes and the glob was plain', () => {
     const { bed, e } = bedWith('regular');
     const { state } = bed;
-    const cap = bed.data.number('LandRule.LingeringBileCap');
-    const far = num(BOLT, 'shotReach_L') * 2;
-    // The deposits of the land rule's other carriers (l.550), far from everything.
-    for (let i = 0; i < cap; i++) {
-      addHazard(state, {
-        ownerId: -1, owner: 'enemies', attack: DEPOSIT, class: classesOf(ACID)[1]!, phase: 'live', shape: { kind: 'circle', x: far, y: far + i, r: num(ACID, 'poolDiameter_L') / 2 },
-        liveAt: 0, endAt: Number.MAX_SAFE_INTEGER, once: true, raw: 0, own: { hand: 'another.carrier', deposit: DEPOSIT },
-      });
-    }
-    const k = keysOf(e);
+    atLevel(bed, laterLevel());
     bed.step();
-    expect(k.st).toBe('tell');
     rideOff(bed);
-    expect(bed.until(() => k.st === 'strike')).toBe(true);
-    expect(globs(bed).length).toBe(1);
+    // Another rule's effect lies where the glob will stop: at the shot's reach along the locked aim.
+    addHazard(state, {
+      ownerId: -1, owner: 'enemies', attack: 'Another rule', class: classesOf(ACID)[1]!, phase: 'live', shape: { kind: 'circle', x: e.pos.x - num(BOLT, 'shotReach_L'), y: e.pos.y, r: num(ACID, 'poolDiameter_L') / 2 },
+      liveAt: 0, endAt: Number.MAX_SAFE_INTEGER, once: true, raw: 0, own: { hand: 'another.rule', rule: 'Another rule' },
+    });
+    expect(bed.until(() => globs(bed).length === 1)).toBe(true);
+    expect(state.hazards.filter((h) => h.own['claim'] === true && h.phase !== 'spent').length).toBe(1);
     expect(bed.until(() => globs(bed).length === 0)).toBe(true);
     bed.step(2);
-    expect(pools(bed).length).toBe(cap);
-    expect(state.hazards.length).toBe(cap);
-
-    // One under the cap: the Toad's own pool is the last place.
-    const again = bedWith('regular');
-    const before = again.bed.state.hazards.length;
-    expect(before).toBe(0);
-    for (let i = 0; i < cap - 1; i++) {
-      addHazard(again.bed.state, {
-        ownerId: -1, owner: 'enemies', attack: DEPOSIT, class: classesOf(ACID)[1]!, phase: 'live', shape: { kind: 'circle', x: far, y: far + i, r: num(ACID, 'poolDiameter_L') / 2 },
-        liveAt: 0, endAt: Number.MAX_SAFE_INTEGER, once: true, raw: 0, own: { hand: 'another.carrier', deposit: DEPOSIT },
-      });
-    }
-    // Two Toads wind up on the same tick: the first to think takes the last place while it is still pending
-    // (l.265, "covers pending and live deposits"), and the second fires a plain glob.
-    const twin = again.bed.put('LA3', 'Venom Toad', 'regular', { x: 0 - mid(), y: 0 });
-    again.bed.step();
-    expect([keysOf(again.e).st, keysOf(twin).st]).toEqual(['tell', 'tell']);
-    rideOff(again.bed);
-    expect(again.bed.until(() => pools(again.bed).length === cap)).toBe(true);
-    const mine = pools(again.bed).filter((h) => h.ownerId >= 0);
-    expect(mine.map((h) => h.ownerId)).toEqual([again.e.id]);
-    again.bed.step(again.bed.ctx.ticks(num(ACID, 'poolTell_s')), () => expect(pools(again.bed).length).toBe(cap));
+    expect(pools(bed)).toEqual([]);
+    expect(state.hazards.filter((h) => h.own['rule'] === DEPOSIT)).toEqual([]);
   });
+
+  // The cap of the level (l.524: one across the land through the early levels, the rule's own setting from
+  // the level the data names), read as the module reads it.
+  for (const later of [false, true]) {
+    it(`fires a plain glob and lays no pool when the land rule's cap is full (${later ? 'the rule\'s own cap' : 'an early level\'s cap of one'})`, () => {
+      const { bed, e } = bedWith('regular');
+      const { state } = bed;
+      if (later) atLevel(bed, laterLevel());
+      const cap = ruleCap(state, bed.ctx, 'LandRule.LingeringBileCap');
+      expect(cap).toBe(later ? bed.data.number('LandRule.LingeringBileCap') : eliteAttackNumber('Triple Briar Lunge, Alpha Dire Wolf', 'snagCap'));
+      const far = num(BOLT, 'shotReach_L') * 2;
+      // The deposits of the land rule's other carriers (l.550), far from everything.
+      for (let i = 0; i < cap; i++) {
+        addHazard(state, {
+          ownerId: -1, owner: 'enemies', attack: DEPOSIT, class: classesOf(ACID)[1]!, phase: 'live', shape: { kind: 'circle', x: far, y: far + i, r: num(ACID, 'poolDiameter_L') / 2 },
+          liveAt: 0, endAt: Number.MAX_SAFE_INTEGER, once: true, raw: 0, own: { hand: 'another.carrier', rule: DEPOSIT },
+        });
+      }
+      const k = keysOf(e);
+      bed.step();
+      expect(k.st).toBe('tell');
+      rideOff(bed);
+      expect(bed.until(() => k.st === 'strike')).toBe(true);
+      expect(globs(bed).length).toBe(1);
+      expect(bed.until(() => globs(bed).length === 0)).toBe(true);
+      bed.step(2);
+      expect(pools(bed).length).toBe(cap);
+      expect(state.hazards.length).toBe(cap);
+
+      // One under the cap: the Toad's own pool is the last place.
+      const again = bedWith('regular');
+      if (later) atLevel(again.bed, laterLevel());
+      const before = again.bed.state.hazards.length;
+      expect(before).toBe(0);
+      for (let i = 0; i < cap - 1; i++) {
+        addHazard(again.bed.state, {
+          ownerId: -1, owner: 'enemies', attack: DEPOSIT, class: classesOf(ACID)[1]!, phase: 'live', shape: { kind: 'circle', x: far, y: far + i, r: num(ACID, 'poolDiameter_L') / 2 },
+          liveAt: 0, endAt: Number.MAX_SAFE_INTEGER, once: true, raw: 0, own: { hand: 'another.carrier', rule: DEPOSIT },
+        });
+      }
+      // Two Toads wind up on the same tick: the first to think takes the last place while it is still pending
+      // (l.265, "covers pending and live deposits"), and the second fires a plain glob.
+      const twin = again.bed.put('LA3', 'Venom Toad', 'regular', { x: 0 - mid(), y: 0 });
+      again.bed.step();
+      expect([keysOf(again.e).st, keysOf(twin).st]).toEqual(['tell', 'tell']);
+      rideOff(again.bed);
+      expect(again.bed.until(() => pools(again.bed).length === cap)).toBe(true);
+      const mine = pools(again.bed).filter((h) => h.ownerId >= 0);
+      expect(mine.map((h) => h.ownerId)).toEqual([again.e.id]);
+      again.bed.step(again.bed.ctx.ticks(num(ACID, 'poolTell_s')), () => expect(pools(again.bed).length).toBe(cap));
+    });
+  }
 
   it('keeps a loosed glob and its pool when the Toad falls, and drops a reservation whose glob was never loosed', () => {
     // Fallen in its tell: nothing is left, and no pool comes.
@@ -272,6 +324,9 @@ describe('Acid Glob and Puddle, LA3 Venom Toad', () => {
     const bed = makeHandBed([skirmisher]);
     const { state, ctx } = bed;
     bed.rider({ x: 0, y: 0 });
+    // Where the rule's own cap holds (l.524): at an early level the land has one pool.
+    atLevel(bed, laterLevel());
+    expect(ruleCap(state, ctx, 'LandRule.LingeringBileCap')).toBeGreaterThan(1);
     const first = bed.put('LA3', 'Venom Toad', 'regular', { x: mid(), y: 0 });
     const second = bed.put('LA3', 'Venom Toad', 'regular', { x: 0 - mid(), y: 0 });
     bed.step();

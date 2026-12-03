@@ -1,11 +1,12 @@
 // The Sapper (game-plan/ENEMIES-behaviours.md l.274 to l.309): a body that runs at the rider, roots itself
 // when close and goes off. Its cards: Lit Fuse (the regular), Deep Fuse (the elite) and Dead Fuse (either,
-// killed before its live blast). NOT BUILT: "Solid walls stop the hit" (l.285): no solid of the field stops a
+// killed before its live blast). The LA3 Bloat Corpse's Lingering Bile (l.548) is landrule.ts's. NOT BUILT: "Solid walls stop the hit" (l.285): no solid of the field stops a
 // danger mark (BALANCE-feel.md l.326, the contract's Solid).
 import { addHazard } from '../contract/index';
 import type { Ctx, DamageClass, Enemy, JsonObject, State, Vec } from '../contract/index';
 import type { Hand, Host, Laid } from './frame';
 import { bagOf, bodiesIn, dist, enter, faceRider, keysOf, over, spendOwn, takePlace, tierOf } from './hand';
+import { claimBile, leaveBile } from './landrule';
 import { classesOf, num, tierNum } from './reads';
 
 const ROLE = 'Sapper';
@@ -94,6 +95,9 @@ function arm(state: State, ctx: Ctx, e: Enemy, host: Host, heading: string): voi
     h.own['group'] = h.id;
     k.hz = h.id;
   }
+  // Lingering Bile (l.550, "others claim on starting their authored parent attack"): a Bloat Corpse claims
+  // its deposit as its fuse is lit; a claim goes with a body killed before its live blast (leave).
+  claimBile(state, ctx, e);
 }
 
 export const sapper: Hand = {
@@ -139,6 +143,9 @@ export const sapper: Hand = {
       // The land rules of the list: a live blast's centre and the bearing the fuse was lit on (never a Dead
       // Fuse: that is `died` below), before the body leaves, so that the place it holds may pass on.
       host.ended?.(e, { at: { x: e.pos.x, y: e.pos.y }, dir: { x: k.fx, y: k.fy }, card: heading, blocked: false });
+      // Lingering Bile (l.550, "Bloat Corpse at the centre of an actual Lit Fuse"; l.551, "after parent
+      // damage ends"): the claimed deposit, its tell from the blast's last tick; the body's place passes on.
+      leaveBile(state, ctx, host, e, e.pos, ctx.ticks(num(heading, 'strike_s')), false);
       host.perish(e);
       return 'busy';
     }
