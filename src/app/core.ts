@@ -16,6 +16,8 @@ import { windowRestS, windowSideChangeShare } from './open';
 import { buildModules, createSim, frame, frameRules, VIEW_UNITS_PER_L } from './rules';
 import type { FrameRules, Sim } from './rules';
 import { SoundCounts } from '../sound/cues';
+import { createEliteCues } from './elite-cue';
+import type { Leaving } from '../ui/edge-marker';
 import { withStandInXp, xpIsStandIn } from './standins/modules';
 import { createStore } from './store';
 import type { MotionWord, Store } from './store';
@@ -75,6 +77,8 @@ export interface Core {
   frame(frameS: number): number;
   ui(): RunUi;
   state(): State | null;
+  /** The elites that withdrew at the boss's warning that stands, for their edge cue (src/app/elite-cue.ts); none outside a run. */
+  leaving(): readonly Leaving[];
   stateHash(): string | null;
   replay(): ReplayFile | null;
   soundCounts(): Record<string, number>;
@@ -92,6 +96,7 @@ export function createCore(options: CoreOptions): Core {
   const data = buildData();
   const store = createStore();
   const sounds = new SoundCounts();
+  const cues = createEliteCues();
   // STAND-IN (src/app/standins/modules.ts): while the registry's cards are the stub, a hand opens by the app's own few lines.
   const modules = options.modules ?? ((): Modules => withStandInXp(buildModules()));
   const rules: FrameRules = frameRules(data, frameStallPauseS());
@@ -149,6 +154,7 @@ export function createCore(options: CoreOptions): Core {
     carry = 0;
     relay = null;
     skipOwed = false;
+    cues.reset();
     store.countRun();
     sounds.app('runBegins');
     core.onRun?.();
@@ -348,6 +354,7 @@ export function createCore(options: CoreOptions): Core {
       if (event.type === 'runEnded') afterEnd(event.route);
     }
     if (sim !== null && state.run.overlay !== hadOverlay) ui.handMode = 'pick';
+    cues.note(state, report.events);
     core.onStep?.(state, report.events);
     return true;
   }
@@ -432,6 +439,7 @@ export function createCore(options: CoreOptions): Core {
     },
     ui: () => ui,
     state: () => (sim === null ? null : sim.state),
+    leaving: () => (sim === null ? [] : cues.standing(sim.state)),
     stateHash: () => (sim === null ? null : sim.hash()),
     replay: () => (sim === null ? null : sim.replay()),
     soundCounts: () => sounds.all(),
