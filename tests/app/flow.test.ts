@@ -478,6 +478,11 @@ describe('the results', () => {
     state.boss = { stage: 'fight', ring: { x: 0, y: 0, r: 1, locked: true }, last: false } as unknown as State['boss'];
     state.run.end = { route: 'death', tick: state.clock.tick, bankedGold: 0, runLevel: state.xp.level, kills: state.stats.kills };
     expect(runScreen(state, freshRunUi())).toEqual({ id: 'defeat', moment: 'defeat_boss_ring' });
+    // A lord's break is the fight still (contract 3, B2): a fall in it is a fall inside his ring.
+    state.boss!.stage = 'break';
+    expect(runScreen(state, freshRunUi())).toEqual({ id: 'defeat', moment: 'defeat_boss_ring' });
+    state.boss!.stage = 'warning';
+    expect(runScreen(state, freshRunUi())).toEqual({ id: 'defeat', moment: 'defeat_standard' });
     state.boss = null;
     expect(runScreen(state, freshRunUi())).toEqual({ id: 'defeat', moment: 'defeat_standard' });
   });

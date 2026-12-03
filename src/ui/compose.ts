@@ -213,7 +213,7 @@ export const STEPPER_ENDS = ['less', 'more'] as const;
  * STAND-IN, PICK (the lead's ruling of Dec 3, 2026, 1:52 AM MT; the composed files
  * src/ui/layouts/remap_keys/controller_caps_playstation_<family>[_t125|_t150].json, the elements `cap ✕` and
  * `cap ○` of `key legend`): the two marks of a PlayStation controller's caps are in no face of the plan
- * (tests/ui/fit/face-widths.json, `missing`), so a word that is one of them is a picture drawn by code in the
+ * (src/ui/face-widths.json, `missing`), so a word that is one of them is a picture drawn by code in the
  * middle of the element's box, as high as its word would stand: the ring as the icons' ring, the cross as two
  * rows of squares corner to corner (no item of the composer is a slanted line). It ends when the kit's cut
  * caps bear the marks.

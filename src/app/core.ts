@@ -79,7 +79,8 @@ export interface Core {
   setReduceMotion(word: MotionWord): void;
   setQuickChests(on: boolean): void;
   setDeviceReduceMotion(on: boolean): void;
-  startRun(start: RunStart, seed: number, capRow: CapRowName): void;
+  /** `buildCommit` (contract 3, P2): the commit this run's state carries; where not given, the app's own. */
+  startRun(start: RunStart, seed: number, capRow: CapRowName, buildCommit?: string): void;
   seedNextRun(seed: number): void;
   queueInputs(inputs: readonly InputEvent[]): void;
   /** A replay is playing: the queued inputs are the only ones the rules get; the devices, the window and a stalled frame give none. */
@@ -204,8 +205,8 @@ export function createCore(options: CoreOptions): Core {
   }
   function titleMoment(): string { return store.hasSave() ? 'returning_main' : 'first_ride'; }
 
-  function begin(start: RunStart, seed: number, capRow: CapRowName): void {
-    sim = createSim(start, seed, capRow, modules(), { data, buildCommit: options.buildCommit ?? '' });
+  function begin(start: RunStart, seed: number, capRow: CapRowName, buildCommit?: string): void {
+    sim = createSim(start, seed, capRow, modules(), { data, buildCommit: buildCommit ?? options.buildCommit ?? '' });
     last = { start: structuredClone(start), capRow };
     ui = freshRunUi();
     fixed = null;
@@ -667,7 +668,7 @@ export function createCore(options: CoreOptions): Core {
     setReduceMotion(word) { store.setReduceMotionWord(word); calmFlashing(); },
     setQuickChests(on) { store.setQuickChests(on); },
     setDeviceReduceMotion(on) { deviceCalm = on; calmFlashing(); },
-    startRun(start, seed, capRow) { begin(start, seed, capRow); },
+    startRun(start, seed, capRow, buildCommit) { begin(start, seed, capRow, buildCommit); },
     seedNextRun(seed) { oneSeed = seed; },
     queueInputs(inputs) { queued.push(...inputs.map((i) => ({ ...i }))); },
     setPlayback(on) { playback = on; },

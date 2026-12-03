@@ -471,7 +471,9 @@ export const createGame: CreateGame = (options): AppGame => {
       const lay = core.layout();
       return { family: lay.family, scale: lay.scale, capRow: core.capRow(), widthPx: lay.widthPx, heightPx: lay.heightPx };
     },
-    startRun(start, seed, capRow) { core.startRun(start, seed, capRow); },
+    startRun(start, seed, capRow, buildCommit) { core.startRun(start, seed, capRow, buildCommit); },
+    // Contract 3 (P1): the name goes to the level scene as it is; that the views exist outside live only is the caller's to keep (src/capture/frame-interface.ts).
+    setDiagnostic(name) { scene.setDiagnostic(name); },
     queueInputs(inputs) { core.queueInputs(inputs); },
     advance(steps) {
       if (!driven) throw new Error('advance() is for the driven drive; this Game runs by the clock.');
