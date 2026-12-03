@@ -1,5 +1,36 @@
 # Reports of /root/scaffold_builder (newest on top)
 
+## THE SQUARE in a ridden fight of land 8, on trial/t34 5e001e6f, Dec 3, 2026
+
+Written Dec 3, 2026, 3:43 PM MT, on the lead's order of 1:58 PM MT ("When it is pushed, ride LA8 with it in a
+scratch and mail me one line: squares formed, guards with a post"). roles.ts of trial/t34 5e001e6f hands
+`breakTheSquare` to the Warlord (l.50, l.56; J SET+ 9b08f66f). Main f7c9f80a does not hold it yet.
+
+- THE RIDE (a throw-away test in a never-pushed scratch at 5e001e6f, not committed; the hand of J2's
+  tests/sim/boss/warlord-ride.ts): the real loop with every real module (`buildModules`), no role and no
+  signature handed in by the test; the level is the data's first whose fight is the Warlord's in land 8
+  (`fightOf`: LA8.1 fight 1 plain, LA8.7 fight 0 stronger); the knight as a first ride starts; the wave's
+  clock put one tick before the Hierarch's fight, the fights before it marked done; 120 s of fight at
+  the most. Riders: the integration bed's (EveryTickRider seeds 20261202 and 20261203, AwayRider far and
+  straight), each with the knight's health as it falls and again with it filled before every tick (KEPT).
+- MEASURED, the bed's riders, 16 rides (2 forms x 4 riders x kept or not):
+  - in EVERY ride: `warlord.la8` is in the fight's own state; a place for the standard was found (never
+    null); 1 SQUARE FORMED (about 5.2 s into the fight) and it stood to the ride's end (never broken: no
+    bed rider rides in through the open side); 6 posts; 6 GUARDS CARRIED A POST (`Enemy.post`), 6 at once;
+    all 6 STOOD ON THEIR POST (the guard's middle on the post's place).
+  - turns of the square by the rider's place: 0 to 6 in 120 s (0 for the rider pressed on the wall).
+  - plain form: no knight fell in 120 s. Stronger form, health not kept: the knight fell after 63.9 to
+    76.5 s; the square had formed and held its six guards before.
+- MEASURED, a rider of the measure's own who rides round the square to its open side and in at the
+  Hierarch (health KEPT, 120 s, both seeds, both forms; 4 rides): SQUARES FORMED 6, 7, 6, 4, each BROKEN
+  (6, 7, 6, 4), and formed again at the next call; GUARDS THAT CARRIED A POST 13, 14, 13, 10 (6 at once
+  at the most); of them 11, 10, 13, 9 stood on their post before the square was broken.
+- So, in the real loop: the square forms at the call, the enemies' module walks the guards to the posts
+  and stands them there (ENEMIES 21 0a752a7f with R73's `Enemy.post`), the square turns on the rings'
+  clock, and riding in through the open side breaks it, once a loop.
+- NOT MEASURED: a person's ride; the picture of the square (the scene's); the square on any other map
+  than the two the two seeds draw.
+
 ## The whole run with SAVES 12 on the trial's tree, Dec 3, 2026
 
 Written Dec 3, 2026, 3:10 PM MT, on the lead's mail of 2:52 PM MT ("a whole npm test, niced and alone, on a
