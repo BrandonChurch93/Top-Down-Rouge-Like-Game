@@ -10,6 +10,9 @@ Run: python3 assets-src/body-la1-boar-raider/derive.py
 
 No number is typed here: the widths, the colours and the contour's alpha are read from
 src/world/bodies/plan-lines.json (made from game-plan/ by plan-lines.mjs) and the size from part.json.
+It ends by writing the mark's trail (the lead's mail of Dec 3, 1:30 AM MT): on each frame of part.json the word
+`from`, the tool's untouched file its key was cut from (keys/index.json, `sheet`), which the pack hashes into
+pack.json; and marks.json, each made file with that original's path and sha256.
 Not done: the plan's line on narrow gaps (no dark in ground bracketed by paint within two pixels).
 """
 import json, os
@@ -70,7 +73,32 @@ def main():
         fl[..., 3] = im[..., 3]
         fl[fl[..., 3] == 0] = 0
         Image.fromarray(fl, 'RGBA').save(os.path.join(HERE, 'flash', name + '.png'), optimize=True)
+    trail(names)
     print(f'{len(names)} keys: edge/ and flash/ written ({outside:.2f} px outside, {inside:.2f} inside, {ivory:.2f} ivory at {PX_PER_L:.1f} px a L)')
+
+
+def trail(names):
+    """Each made file's original: `from` on the frames of part.json, and marks.json (path and sha256)."""
+    import hashlib
+    index = json.load(open(os.path.join(HERE, 'keys', 'index.json')))['keys']
+    part_dir = os.path.relpath(HERE, ROOT).replace(os.sep, '/')
+    marks = {}
+    for name in names:
+        sheet = index[name]['sheet']
+        sha = hashlib.sha256(open(os.path.join(HERE, sheet), 'rb').read()).hexdigest()
+        if sha != index[name]['sheetSha256']:
+            raise SystemExit(f'{name}: {sheet} is not the file keys/index.json names (sha256 differs)')
+        for sub in ('keys', 'edge', 'flash'):
+            marks[f'{part_dir}/{sub}/{name}.png'] = {'original': f'{part_dir}/{sheet}', 'sha256': sha}
+    for frame in PART['frames']:
+        key = os.path.basename(frame['file'])[:-4]
+        frame['from'] = index[key]['sheet']
+    with open(os.path.join(HERE, 'part.json'), 'w') as f:
+        json.dump(PART, f, indent=2)
+        f.write('\n')
+    with open(os.path.join(HERE, 'marks.json'), 'w') as f:
+        json.dump({'made_by': ['cut-keys.py', 'derive.py'], 'files': marks}, f, indent=1)
+        f.write('\n')
 
 
 if __name__ == '__main__':
