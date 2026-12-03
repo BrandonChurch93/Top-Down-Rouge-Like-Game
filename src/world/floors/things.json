@@ -15,23 +15,31 @@
       "look": "standard",
       "form": "*",
       "frame": "props-la1/crate",
-      "wL": 1.1086,
-      "hovers": false
+      "wL": 1.1092,
+      "hovers": false,
+      "breaks": [
+        "props-la1/crate_break_0",
+        "props-la1/crate_break_1"
+      ]
     },
     {
       "kind": "prop",
       "look": "food",
       "form": "*",
       "frame": "props-la1/food_barrel",
-      "wL": 1.1086,
-      "hovers": false
+      "wL": 1.1092,
+      "hovers": false,
+      "breaks": [
+        "props-la1/food_barrel_break_0",
+        "props-la1/food_barrel_break_1"
+      ]
     },
     {
       "kind": "gem",
       "look": "tier0",
       "form": "*",
       "frame": "props-la1/gem_tier0",
-      "wL": 0.2105,
+      "wL": 0.2078,
       "hovers": true
     },
     {
@@ -39,7 +47,7 @@
       "look": "tier1",
       "form": "*",
       "frame": "props-la1/gem_tier1",
-      "wL": 0.4383,
+      "wL": 0.4369,
       "hovers": true
     },
     {
@@ -47,7 +55,7 @@
       "look": "tier2",
       "form": "*",
       "frame": "props-la1/gem_tier2",
-      "wL": 0.4941,
+      "wL": 0.4981,
       "hovers": true
     },
     {
@@ -55,7 +63,7 @@
       "look": "coin",
       "form": "*",
       "frame": "props-la1/coin",
-      "wL": 0.2986,
+      "wL": 0.2964,
       "hovers": false
     },
     {
@@ -63,7 +71,7 @@
       "look": "pouch",
       "form": "*",
       "frame": "props-la1/pouch",
-      "wL": 0.3459,
+      "wL": 0.3483,
       "hovers": false
     },
     {
@@ -71,7 +79,7 @@
       "look": "purse",
       "form": "*",
       "frame": "props-la1/purse",
-      "wL": 0.5328,
+      "wL": 0.5347,
       "hovers": false
     },
     {
@@ -79,7 +87,7 @@
       "look": "",
       "form": "elite",
       "frame": "props-la1/chest_elite",
-      "wL": 0.5371,
+      "wL": 0.5378,
       "hovers": false
     },
     {
@@ -87,7 +95,7 @@
       "look": "",
       "form": "boss",
       "frame": "props-la1/chest_boss",
-      "wL": 0.6381,
+      "wL": 0.6386,
       "hovers": false
     },
     {
@@ -95,7 +103,7 @@
       "look": "",
       "form": "war",
       "frame": "props-la1/chest_war",
-      "wL": 0.8787,
+      "wL": 0.8769,
       "hovers": false
     },
     {
@@ -103,7 +111,7 @@
       "look": "food",
       "form": "*",
       "frame": "props-la1/pickup_food",
-      "wL": 0.5393,
+      "wL": 0.5378,
       "hovers": false
     },
     {
@@ -111,7 +119,7 @@
       "look": "horn",
       "form": "*",
       "frame": "props-la1/pickup_horn",
-      "wL": 0.5801,
+      "wL": 0.5806,
       "hovers": false
     },
     {
@@ -119,7 +127,7 @@
       "look": "keg",
       "form": "*",
       "frame": "props-la1/pickup_keg",
-      "wL": 0.3652,
+      "wL": 0.3606,
       "hovers": false
     },
     {
@@ -127,7 +135,7 @@
       "look": "phial",
       "form": "*",
       "frame": "props-la1/pickup_phial",
-      "wL": 0.3566,
+      "wL": 0.3544,
       "hovers": false
     }
   ]

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """assets-src/props-la1/make.py: the things on the ground of land 1, made from the tool's own files in
 original/: the breakable props (the crate, the food barrel), the three experience gems, the three kinds
-of gold, the three chests and the four pickups.
+of gold, the three chests and the four pickups, and the two frames each breakable is seen in as it breaks.
 
   python3 assets-src/props-la1/make.py            writes the frames, part.json and src/world/floors/things.json
   python3 assets-src/props-la1/make.py --check    writes nothing; exit 0 only when every file is as this
@@ -36,7 +36,7 @@ SETTING = 'prop_small_radius_L'
 TIMES = 2
 # A count of pixels of the made files, no number of the game: both bodies are scaled down to this width, well
 # above what the sharpest window draws (pipeline/art/pack.mjs scales it down once more, to that window).
-BODY_PX = 512
+BODY_PX = 360
 PX_PER_L = BODY_PX / (TIMES * SETTINGS[SETTING]['value'])
 # The body is the solid paint: alpha at or above this of 255. A painted shadow is see-through and lies under it.
 SOLID = 250
@@ -100,6 +100,20 @@ SHEETS = [
     ('loot_sheet_t1.png', 2, LOOT),
     ('chest_sheet_t1.png', 1, CHESTS),
     ('pickup_sheet_t1.png', 1, PICKUPS),
+]
+
+# The break frames (kit/REQUESTS.md R17: a prop that broke stays in the scene's list a short time): one sheet,
+# two rows, the crate above and the barrel below, each bursting where it stood and then as a low wreck. A
+# splinter in the air belongs to the thing it is within GROW_PX of. The readings are of the sheet's own
+# pixels, by ruler on the kept take, no sizes of the game: the left and right edge and the lowest row of the
+# standing box (the crate's corner straps, the barrel's hoops), which is as wide as the whole prop was, so
+# that a frame of the break is drawn at the size of the prop it replaces.
+BREAK_SHEET = 'prop_break_sheet_t1.png'
+GROW_PX = 30
+BREAKS = [
+    # the prop's look, its two frames, the standing box in the sheet: left, right, lowest row
+    ('standard', ['crate_break_0', 'crate_break_1'], (215, 650, 447)),
+    ('food', ['food_barrel_break_0', 'food_barrel_break_1'], (245, 620, 1000)),
 ]
 
 def sha(b): return hashlib.sha256(b).hexdigest()
@@ -253,6 +267,42 @@ def build():
                            'longest_side_L': longest_l, 'danger_window_pct_before': round(before, 3), 'danger_window_pct_after': round(after, 3)}
             if kind == 'gem': facts[name]['edge_px_of_this_file'] = round(edge_px, 3)
             things.append({'kind': kind, 'look': look, 'form': form, 'frame': 'props-la1/' + name, 'wL': round((bx1 - bx0) / PX_PER_L, 4), 'hovers': hovers})
+
+    # the break frames of the two props
+    path = os.path.join(HERE, 'original', BREAK_SHEET)
+    sheet = Image.open(path).convert('RGBA')
+    paint = np.asarray(sheet)[..., 3] > JOINED
+    lab, n = ndimage.label(ndimage.binary_dilation(paint, iterations=GROW_PX), structure=np.ones((3, 3)))
+    shapes = [box((lab == i) & paint) for i in range(1, n + 1)]
+    assert len(shapes) == 2 * len(BREAKS), f'{BREAK_SHEET} holds {len(shapes)} joined things, {2 * len(BREAKS)} are named'
+    shapes.sort(key=lambda b: (int((b[1] + b[3]) / 2 * len(BREAKS) / sheet.height), (b[0] + b[2]) / 2))
+    for i, (look, names, (left, right, low)) in enumerate(BREAKS):
+        factor = BODY_PX / (right - left)
+        for j, name in enumerate(names):
+            x0, y0, x1, y1 = shapes[2 * i + j]
+            pad = 4
+            cx0, cy0 = max(0, x0 - pad), max(0, y0 - pad)
+            c = sheet.crop((cx0, cy0, min(sheet.width, x1 + pad), min(sheet.height, y1 + pad)))
+            out = scaled(c, factor)
+            before = danger_pct(np.asarray(out), d)
+            out = Image.fromarray(out_of_danger(np.asarray(out), d), 'RGBA')
+            after = danger_pct(np.asarray(out), d)
+            assert after <= d['most_pct'], f'{name}: {after:.3f}% of its pixels are still in the danger window'
+            if j == 0:
+                # bursting where it stood: the standing box's foot, as the whole prop's (FOOT_UP)
+                ax, ay = ((left + right) / 2 - cx0) * factor, (low - cy0) * factor - FOOT_UP * BODY_PX
+            else:
+                # the wreck lies flat: its own middle
+                ax, ay = ((x0 + x1) / 2 - cx0) * factor, ((y0 + y1) / 2 - cy0) * factor
+            files[name + '.png'] = png_bytes(out)
+            frames.append({'name': name, 'file': name + '.png', 'anchor': [round(ax, 2), round(ay, 2)], 'from': 'original/' + BREAK_SHEET})
+            facts[name] = {'original': 'original/' + BREAK_SHEET, 'original_sha256': sha(open(path, 'rb').read()),
+                           'box_in_the_original': [x0, y0, x1, y1], 'scaled_by': round(factor, 6), 'px': [out.width, out.height],
+                           'danger_window_pct_before': round(before, 3), 'danger_window_pct_after': round(after, 3)}
+        for l in looks:
+            if l['kind'] == 'prop' and l['look'] == look: l['sets']['break'] = list(names)
+        for t in things:
+            if t['kind'] == 'prop' and t['look'] == look: t['breaks'] = ['props-la1/' + n for n in names]
 
     part = {
         'part': 'props-la1',

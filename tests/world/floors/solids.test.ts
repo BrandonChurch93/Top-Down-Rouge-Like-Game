@@ -1,0 +1,189 @@
+// The three solid props of land 1 (game-plan/BALANCE-feel.md l.316 to l.318; work/SAMPLE-MAP.md 3.2, P10):
+// what assets-src/floor-la1/solids.py writes is held here to the data, to the scene's classes and to the
+// tool's own files, and the painter of src/world/floors/solids.ts to what it may do: one picture over the
+// plan's shadow on the place the rules hold, a wall laid the way its spine runs, a cleared solid leaving by
+// the tick of the rules (kit/addenda/009-a-lords-ring.md, rule 3). No Python is needed.
+import { createHash } from 'node:crypto';
+import { existsSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { describe, expect, it } from 'vitest';
+import { alphaBox } from '../../../pipeline/art/lib/image.mjs';
+import { decodePng } from '../../../pipeline/art/lib/png.mjs';
+import type { WorldItem, WorldSink } from '../../../src/contracts/world';
+import { proseNumber } from '../../../src/data/views';
+import { settingNumber } from '../../../src/data/settings';
+import { SOLID_CLASSES, blankItem } from '../../../src/scenes/level/kinds';
+import { lookFor } from '../../../src/world/index';
+import meta from '../../../src/world/floors/frames.json';
+import { PACK } from '../../../src/world/floors/layout';
+import { CLEARED, SHADOW_STEPS, SOLID_SHADOW } from '../../../src/world/floors/look';
+import { SOLIDS, SOLIDS_PACK, leftOf, registerSolids, turnBetween, unregisterSolids, wayFor } from '../../../src/world/floors/solids';
+import solids from '../../../src/world/floors/solids.json';
+import things from '../../../src/world/floors/things.json';
+import { drop, hold } from '../../../src/world/sheets/pack';
+
+const ROOT = join(import.meta.dirname, '..', '..', '..');
+const SRC = join(ROOT, 'assets-src', 'floor-la1');
+const sha = (file: string): string => createHash('sha256').update(readFileSync(file)).digest('hex');
+const part = JSON.parse(readFileSync(join(SRC, 'part.json'), 'utf8')) as { part: string; frames: { name: string; file: string; anchor?: [number, number]; from: string }[] };
+const HALF_TURN = Math.PI;
+const DEG = Math.PI / 180;
+/** The size of the rules a class's body is painted to: the round's width, the wall's length. */
+const BODY_L: Record<string, number> = {
+  small: 2 * settingNumber('prop_small_radius_L'),
+  medium: 2 * settingNumber('prop_medium_radius_L'),
+  long: proseNumber('prop_long_length_L'),
+};
+
+describe('the solid props of land 1 (assets-src/floor-la1/solids.py)', () => {
+  it('give every class of the rules a picture, in the land\'s pack, and no other class', () => {
+    expect(SOLIDS_PACK).toBe(PACK);
+    expect([...new Set(SOLIDS.map((s) => s.class))].sort()).toEqual([...SOLID_CLASSES].sort());
+    // a wall is painted in more than one direction; a round thing has none
+    for (const s of SOLIDS) expect(s.angleDeg !== undefined, s.frame).toBe(s.class === 'long');
+    expect(SOLIDS.filter((s) => s.class === 'long').length).toBeGreaterThan(2);
+  });
+
+  it('trace every frame to the tool\'s own file, untouched, and hold it at the floor\'s own pixels a L', () => {
+    expect(solids.pxPerL).toBe(meta.pxPerL);
+    for (const s of solids.solids) {
+      const name = s.frame.split('/')[1]!;
+      expect(s.frame.split('/')[0]).toBe(part.part);
+      const f = part.frames.find((x) => x.name === name)!;
+      expect(f, name).toBeDefined();
+      expect(f.from.startsWith('original/'), name).toBe(true);
+      expect(existsSync(join(SRC, f.from)), f.from).toBe(true);
+      expect(s.original).toBe(`assets-src/${part.part}/${f.from}`);
+      expect(sha(join(SRC, f.from)), f.from).toBe(s.original_sha256);
+      // never scaled up: the tool painted it with more pixels a L than any window shows
+      expect(s.source_px_per_L, name).toBeGreaterThanOrEqual(meta.pxPerL);
+      const img = decodePng(readFileSync(join(SRC, f.file)));
+      expect([img.width, img.height], name).toEqual(s.px);
+    }
+  });
+
+  it('paint each body to the size of the rules, read by name, with the ground pivot inside the paint', () => {
+    for (const s of solids.solids) {
+      expect(s.bodyL, s.frame).toBeCloseTo(BODY_L[s.class]!, 9);
+      const f = part.frames.find((x) => x.name === s.frame.split('/')[1])!;
+      const img = decodePng(readFileSync(join(SRC, f.file)));
+      const all = alphaBox(img, 127)!;
+      const [ax, ay] = f.anchor!;
+      // the pivot: inside the paint, near its middle across, and no higher than its middle (a thing stands up from its foot)
+      expect(ax, s.frame).toBeGreaterThan(all[0]! + (all[2]! - all[0]!) * 0.3);
+      expect(ax, s.frame).toBeLessThan(all[0]! + (all[2]! - all[0]!) * 0.7);
+      expect(ay, s.frame).toBeGreaterThanOrEqual((all[1]! + all[3]!) / 2 - 1);
+      expect(ay, s.frame).toBeLessThan(all[3]!);
+      // the paint holds the body and its fringe of grass: no narrower than the body, no wider than the body and a half
+      const side = s.class === 'long' ? Math.hypot(all[2]! - all[0]!, all[3]! - all[1]!) : all[2]! - all[0]!;
+      expect(side / meta.pxPerL, s.frame).toBeGreaterThanOrEqual(s.bodyL);
+      expect((all[2]! - all[0]!) / meta.pxPerL, s.frame).toBeLessThan(s.bodyL * 1.5);
+    }
+  });
+});
+
+describe('the painter of the solids (src/world/floors/solids.ts)', () => {
+  type Laid = { what: string; x: number; y: number; sx: number; sy: number; rot: number; alpha: number; ax?: number; ay?: number };
+  const laid: Laid[] = [];
+  const sink = (now: number): WorldSink => ({
+    add: (shape, x, y, sx, sy, rot, _colour, alpha) => { laid.push({ what: shape, x, y, sx, sy, rot, alpha }); },
+    picture: (frame, x, y, sx, sy, rot, _tint, alpha, ax, ay) => { laid.push({ what: frame, x, y, sx, sy, rot, alpha, ax, ay }); },
+    now,
+  }) as WorldSink;
+  // the pack's facts of the frames, with no picture at all
+  const json = { packer: 1, pack: PACK, frames: Object.fromEntries(solids.solids.map((s) => [s.frame, { sheet: 0, x: 0, y: 0, w: s.px[0], h: s.px[1], wL: s.px[0]! / meta.pxPerL, hL: s.px[1]! / meta.pxPerL, ax: 0.5, ay: 0.7, from: [] }])) };
+  const solid = (cls: string, id: number, more: Record<string, number> = {}): WorldItem =>
+    Object.freeze({ ...blankItem(), kind: 'solid', id, look: cls, form: '', x: 3, y: -2, size: 0.5, ...more }) as unknown as WorldItem;
+  const paintOne = (item: WorldItem, now = 0): Laid[] => { laid.length = 0; lookFor('solid', item.look, '')!(item, sink(now)); return [...laid]; };
+  const walls = SOLIDS.filter((s) => s.class === 'long');
+  const ways = walls.flatMap((row) => [{ row, mirror: false, angle: row.angleDeg! * DEG }, { row, mirror: true, angle: HALF_TURN - row.angleDeg! * DEG }]);
+
+  it('is found by the scene for every class once registered, and not before', () => {
+    for (const c of SOLID_CLASSES) expect(lookFor('solid', c, '')).toBeNull();
+    registerSolids();
+    try { for (const c of SOLID_CLASSES) expect(lookFor('solid', c, '')).not.toBeNull(); } finally { unregisterSolids(); }
+    for (const c of SOLID_CLASSES) expect(lookFor('solid', c, '')).toBeNull();
+  });
+
+  it('lays the plan\'s shadow, then one picture at the pack\'s size with its pivot on the solid\'s place; the same solid, the same picture', () => {
+    hold(json as never); registerSolids();
+    try {
+      for (const c of ['small', 'medium']) {
+        const seen = new Set<string>();
+        for (let id = 0; id < 12; id++) {
+          const got = paintOne(solid(c, id));
+          expect(got).toHaveLength(SHADOW_STEPS + 1);
+          for (const s of got.slice(0, SHADOW_STEPS)) {
+            expect(s.what).toBe('disc');
+            expect([s.x, s.y]).toEqual([3, -2]);
+            expect(s.sx).toBeLessThanOrEqual(BODY_L[c]! / 2 * SOLID_SHADOW.wide + 1e-9);
+          }
+          expect(1 - got.slice(0, SHADOW_STEPS).reduce((clear, s) => clear * (1 - s.alpha), 1)).toBeCloseTo(things.shadow.alphaPct / 100, 9);
+          const pic = got[SHADOW_STEPS]!;
+          const row = SOLIDS.find((s) => s.frame === pic.what)!;
+          expect(row.class).toBe(c);
+          expect([pic.x, pic.y, pic.rot, pic.alpha]).toEqual([3, -2, 0, 1]);
+          expect([pic.sx, pic.sy]).toEqual([json.frames[pic.what]!.wL, json.frames[pic.what]!.hL]);
+          expect([pic.ax, pic.ay]).toEqual([0.5, 0.7]);
+          // the same solid at another moment wears the same picture
+          expect(paintOne(solid(c, id), 977)[SHADOW_STEPS]!.what).toBe(pic.what);
+          seen.add(pic.what);
+        }
+        // every picture of the class is worn by some solid
+        expect(seen.size).toBe(SOLIDS.filter((s) => s.class === c).length);
+      }
+    } finally { unregisterSolids(); drop(json as never); }
+  });
+
+  it('lays a wall the way its spine runs, whatever the way: the painted way and the turn left give the spine\'s own angle', () => {
+    hold(json as never); registerSolids();
+    try {
+      let most = 0;
+      const steps = 720;
+      for (let i = 0; i < steps; i++) {
+        const spine = (i / steps) * 2 * Math.PI;
+        const half = proseNumber('prop_long_length_L') / 2;
+        const got = paintOne(solid('long', 5, { x2: Math.cos(spine) * half, y2: Math.sin(spine) * half }));
+        const pic = got[SHADOW_STEPS]!;
+        const row = walls.find((s) => s.frame === pic.what)!;
+        const painted = pic.sx < 0 ? HALF_TURN - row.angleDeg! * DEG : row.angleDeg! * DEG;
+        // the picture's own way and the turn the painter gives it are the spine's way, round the half turn
+        expect(Math.abs(turnBetween(painted + pic.rot, spine))).toBeLessThan(1e-9);
+        // and no other painted way lay nearer
+        for (const w of ways) expect(Math.abs(pic.rot)).toBeLessThanOrEqual(Math.abs(turnBetween(w.angle, spine)) + 1e-9);
+        expect(wayFor(ways, spine).turn).toBeCloseTo(pic.rot, 12);
+        // the shadow runs along the spine
+        expect(Math.abs(turnBetween(got[0]!.rot, spine))).toBeLessThan(1e-9);
+        most = Math.max(most, Math.abs(pic.rot));
+      }
+      // PICK held: no wall is turned from its painting by more than a fifth of a quarter turn
+      expect(most / DEG).toBeLessThan(18);
+    } finally { unregisterSolids(); drop(json as never); }
+  });
+
+  it('a solid that a lord\'s lock cleared sinks to its foot and fades by the tick of the rules, and is then not drawn (addendum 009)', () => {
+    hold(json as never); registerSolids();
+    try {
+      for (const c of SOLID_CLASSES) {
+        const whole = paintOne(solid(c, 4), 500)[SHADOW_STEPS]!;
+        const cleared = solid(c, 4, { clearedAt: 500 });
+        expect(leftOf(solid(c, 4), 10_000)).toBe(1);
+        // at the lock's tick it is whole
+        expect(paintOne(cleared, 500)[SHADOW_STEPS]).toEqual(whole);
+        let before = 1;
+        for (let t = 1; t < CLEARED.ticks; t++) {
+          const got = paintOne(cleared, 500 + t);
+          const pic = got[SHADOW_STEPS]!;
+          // the same picture, in the same place, as wide, lower and fainter each tick; nothing else is laid
+          expect(got).toHaveLength(SHADOW_STEPS + 1);
+          expect([pic.what, pic.x, pic.y, pic.sx, pic.rot, pic.ax, pic.ay]).toEqual([whole.what, whole.x, whole.y, whole.sx, whole.rot, whole.ax, whole.ay]);
+          expect(pic.alpha).toBeLessThan(before);
+          expect(pic.sy / whole.sy).toBeCloseTo(pic.alpha, 12);
+          before = pic.alpha;
+        }
+        expect(paintOne(cleared, 500 + CLEARED.ticks)).toEqual([]);
+        expect(paintOne(cleared, 500 + CLEARED.ticks + 900)).toEqual([]);
+      }
+    } finally { unregisterSolids(); drop(json as never); }
+  });
+});
