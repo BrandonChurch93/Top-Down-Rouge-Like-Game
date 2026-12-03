@@ -2,6 +2,124 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
+## R68'S STILL, THE SHAPED WELL, THE RIDE WALK, PATIENCE BY NAME (Dec 3, 2026, 2:46 PM MT)
+
+Heads: `agent/screens-3` code on ff9a0da25 (this file's commit after it changes nothing else). Holds origin/agent/screens 87234d420 and origin/main
+3717e06c0 (main has not moved since; trial/t33d 50d5c2e4 is not on main, so it is NOT merged here). Everything
+said of KIT 7's register below was measured on a scratch that is never pushed: `/tmp/t25`, trial/t33d 50d5c2e4 +
+my 5c4fa4adc, with this rev's `src/ui/paint.ts` copied over it (the two files compared equal before the edit).
+
+### 1. R68: THE EXPERIENCE BAR'S FILL INSIDE ITS WELL (the lead, 11:02 AM and 2:35 PM MT)
+
+- THE FAULT SEEN FIRST (scratch, the code of 5c4fa4adc, `STILL_MOMENT=wave node tests/ui/stills/screens3.mjs hud`):
+  with KIT 7's register (`bar.xp.track` well [28, 9, 29, 11], `well_mask` kit/bar.xp.track.well.png) the fill no
+  longer lies over the gold stud (MEASURED on the wide still: cyan from x 35 to 996 on every row 17 to 32), but its
+  left end was a square edge across the well's pointed end. The shape was asked and loaded and did nothing.
+- CAUSE, MEASURED by reading node_modules/pixi.js 8.23.0: `Container.mask` gives an alpha mask only where the mask
+  is a Sprite (`AlphaMask.test`: `mask instanceof Sprite`); anything else gets a stencil of its drawn boxes. The
+  well's shape is laid as its track is, in slices (a NineSliceSprite), so the fill was shown in the shape's whole box.
+- THE CURE (ff9a0da25, `src/ui/paint.ts` `Shaped`): the holder adds `new AlphaMask({ mask: shape })` by name
+  (`addEffect`) in place of `mask = shape`; Pixi then draws the shape to a picture and shows the fill by its alpha.
+  `tests/ui/paint-well.test.ts` says it: `by` is an AlphaMask on the shape, `renderMaskToTexture` true, the one
+  effect of the holder, `mask` empty.
+- SEEN AND MEASURED after it (scratch, the same command; 12 stills of hud wave): the fill is cyan-blue in its two
+  colours (#06A5EF and #AAFFFF on the wide still), inside the well, its left end following the point. The fill's
+  first cyan pixel by row, in still pixels: wide 40 at its top row, 35 at the middle, 41 at its foot (16 rows; the
+  fill ends at x 996 of 1,920); iPad 47 / 39 / 54 (21 rows; ends 987 of 2,048); upright phone 72 / 65 / 78 (19 rows;
+  ends 528 of 1,179); sideways phone 201 / 194 / 207 (19 rows; ends 1,233 of 2,556).
+- THE STILL: `out/work/stills/screens-3/r68/xp_fill_in_well_four_windows.png` (not committed; sent with the mail):
+  the bar's left end, the fill's end and the right end in each of the four windows, enlarged.
+- THE OTHER THREE TRACKS that hold a fill (MEASURED by walking every layout for a child with `well: true`:
+  bar.xp.track 650 files, bar.health.track 710, bar.boss.track 60, bar.groove.track 390; no layout puts a fill in
+  scroll.track, so the turned shape is asked by no page): SEEN shaped on wide stills, health and boss on
+  `hud_chest_arrow`, groove on codex_achievements `one_done` (a full bar: both pointed ends followed).
+- SEEN, the kit's and not cured here (told to the kit's painter): a nick of one or two pixels at the fill's top
+  left on the experience bar. MEASURED in kit/bar.xp.track.well.png: row 9 is open at x 41 to 45 and 52 to 2,014
+  (a gap at 46 to 51); row 40 runs only 51 to 1,997 where row 39 runs 40 to 2,016.
+- UNKNOWN: what the mask costs a frame. Each fill on a page is one more small off-screen pass a frame (the shape
+  drawn to a picture of the track's size); no frame time was measured.
+- NOT MEASURED on this branch's own tree in a browser: the committed register here has no `well_mask`, so a build of
+  ff9a0da25 never takes this road until main holds KIT 7. The unit test takes it with a made register.
+
+### 2. A SCREEN OPENED INSIDE A RIDE, MEASURED FOR STAND-INS (5c4adec35; the lead, 1:58 PM MT)
+
+`tests/ui/paint-hold-ride.test.ts` (6 tests: the register's line; a test a window; a RED CONTROL). It drives the
+app's own Core through six rides (begun and paused; the first hand; fallen with Revive bought; a chest with a fusion
+ready; at its fall; at its Clear with a full purse), presses every live control while a ride stands, and draws each
+screen with a painter on a kit that notes every address asked. A `LIVE_SCREENS` name no ride reached is shown from
+each carried moment. `DK_KIT_REGISTER=<file>` measures another register.
+
+- MEASURED with trial/t33d's register (182 rows: 125 run, 57 menus; 54 pictures let go in a ride): 0 pictures asked
+  that a ride lets go, in all four windows. Wide: 53 places of 25 screens (20 walked, 5 shown with no ride:
+  boss_bar, boss_warning, found_banner, land_rules, teach_captions), 824 draws, 815 presses, 13 left the ride, 0
+  unpressed. Pictures asked: 96 wide, 82 iPad, 79 upright phone, 81 sideways phone (19 walked screens in the three:
+  no remap_keys).
+- MEASURED with the committed register (74 rows, no word): 59 pictures asked in wide, 0 misses (nothing is let go).
+- NOT REACHED, owed (the lead, 2:35 PM MT): controller_lost, mount_won, the save notices.
+- STATED by the first screens agent (bbef0f35): `WorldBoot.holds(kit, word)` in src/app/world.ts, called in game.ts
+  at core.onRun and where the ride's world.end is; not measured in a browser by it.
+- STATED by the kit's painter (1:56 PM MT): by its walk of every layout, no run screen asks a part held for menus
+  only; its limit is a part a binder sets that no layout of a run screen shows.
+
+### 3. THE WHOLE npm test ON trial/t33d's TIP (the lead, 1:58 and 2:01 PM MT)
+
+MEASURED on the scratch 9a2a0fd9c (trial/t33d 50d5c2e4 + 5c4fa4adc), niced, 2:03 to 2:24 PM MT: plan-values passed;
+tsc 0; vitest 664 files: 663 passed, 1 failed; 10,252 tests: 10,190 passed, 1 failed, 1 expected fail, 46 skipped,
+14 todo; exit 1. THE ONE RED: `tests/world/kit/ui_kit.test.ts` > "holds what lies in public/assets/ui/, where it
+lies there, to the sources as they are now". CAUSE MEASURED (build() of pipeline/art/ui_kit.mjs against the
+committed files): `parts["icon.skip"].asked_by` gains "evolution" (the new screen src/ui/layouts/evolution/);
+pack.json differs only by that file's bytes and sha; no `hold` changes. The cure is the kit's repack on the
+screens' tip (the lead's and the kit's painter's word; the latter adds `seal` gains main_menu on 87234d420).
+
+### 4. PATIENCE BY NAME (2d517482a; the lead's ruling of 1:58 PM MT, the first screens agent's table of 87234d42)
+
+Every walk of mine has a row in `tests/ui/fit/patience.ts` `WALK_TOOK_MS` (rows only added; the file is lent for
+them) and `patience(name)`, 8 times the row, as its limit. `WALK_MS` (60,000 on six walks, 240,000 on the ride
+walk) and the three older named patiences are gone (`EVERY_ENTRY_MS` and `EVERY_BODY_MS` 30,000, `SHOW_MS` 120,000
+in two files): every limit is LOWER than it was. Each row is the greatest vitest printed for the walk in my quick
+lists of 1:46 and 2:27 PM MT on a sandbox of two cores, the whole quick list running beside it (paint-beside's is
+the first screens agent's of 1:26 PM MT):
+
+| walk | row, ms | limit, ms |
+| --- | --- | --- |
+| paintClipMask | 3,232 | 25,856 |
+| paintBesideGroup | 2,406 | 19,248 |
+| paintFillRows | 1,733 | 13,864 |
+| paintStatesOwed | 794 | 6,352 |
+| paintIconsNamed | 757 | 6,056 |
+| paintInkAsked | 782 | 6,256 |
+| holdRideWalk (a window) | 10,736 | 85,888 |
+| holdRideRedControl | 762 | 6,096 |
+| ownWordsBestiary (a page kind and window) | 1,885 | 15,080 |
+| ownWordsArmoury (a window) | 738 | 5,904 |
+| ownWordsArmouryView (a window) | 1,109 | 8,872 |
+| bestiaryEveryBody (a page kind and window) | 2,254 | 18,032 |
+| bestiaryUnmetEveryFile | 15,475 | 123,800 |
+| bestiaryPairsEveryLand | 3,938 | 31,504 |
+
+"The Bestiary's binder lays the road's view" (408 ms) keeps vitest's own limit: it is no walk of every file.
+CORRECTION of my line to the first screens agent ("about 15 s on a quiet machine" for the ride walk's file): that
+was not measured. MEASURED: 38.8 s for the file inside the loaded quick list of 2:27 PM MT and 36.0 s run with nine
+other files of mine; its time on a quiet machine is NOT MEASURED.
+
+### MEASURED
+
+- 2d517482a (patience), quick list 2:33 to 2:35 PM MT: 140 files, 1,542 tests: 1,540 passed, 0 failed, 2 skipped;
+  tsc no output on the same tree before the commit; build 0 (3,234 files, 82,589,333 bytes); hostcheck PASS.
+- ff9a0da25 (the shaped well): quick list 2:41 to 2:44 PM MT: 140 files, 1,542 tests: 1,540 passed, 0 failed, 2 skipped;
+  tsc no output on the same tree before the commit; build 0 (3,234 files, 82,589,387 bytes); hostcheck PASS.
+- No whole npm test on either; the last whole one is section 3's, on the scratch.
+
+### NOT DONE
+
+controller_lost, mount_won and the save notices inside a ride; the mask's cost a frame; the shaped fill seen on
+this branch's own build (waits for KIT 7 on main); and what the section below carries. New at 2:42 PM MT from the
+first screens agent, not begun: HIS RULING (the manager, BUILD-32 point 1 (g)) on QUARRELMASTER in the iPad's entry
+head (297.9 wide in 286): the word box may reach into the panel's padding where the padding left stays inside
+LR321's bound and no rivet or stud lies under the word, else the panel grows, and the three places drawn smaller
+are drawn at size; and a stepper's two arrows (`icon.step_left`, `icon.step_right`: filled triangles in
+src/data/ui/icons.json that `runsOf` refuses) to be drawn from the data.
+
 ## ROWOF'S STAND-IN FACE, HOLD(WORD), AND THE GLYPH ROWS (Dec 3, 2026, 1:50 PM MT)
 
 Three things, in the order they were asked. Heads: `agent/screens-3` 34a2dcbae (a merge of origin/agent/screens
