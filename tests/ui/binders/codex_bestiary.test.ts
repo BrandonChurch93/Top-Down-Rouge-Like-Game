@@ -153,6 +153,14 @@ describe('every body of the Bestiary on the composed page of its kind (the lead\
   const whole = (opened: string): BestiaryView => ({ ...a, met: bodyIds(), opened });
   const pageOf = (elements: LayoutElement[]): LayoutElement[] => [...each(pageRoots(elements))].filter((el) => el.hidden !== true);
   const filesOf = (moment: string): LayoutFile[] => files.filter((f) => f.moment === moment).map((f) => f.file);
+  // A body is laid on a file once: the test of the page and the list of what is owed read the same lay.
+  const lays = new Map<string, LayoutElement[]>();
+  const layOf = (id: string, file: LayoutFile): LayoutElement[] => {
+    const key = [id, bestiaryMoment(id), file.shape, file.text_scale].join(' | ');
+    if (!lays.has(key)) lays.set(key, laid(file.elements, whole(id)));
+    return lays.get(key)!;
+  };
+  const kinds = Object.values(PAGES).flatMap((moment) => [...new Set(filesOf(moment).map((file) => file.shape))].map((shape) => [moment, shape] as const));
 
   it('sorts the bodies by kind: a lord, a named elite, a regular that teaches its land\'s rule, every other body', () => {
     const by = (moment: string): string[] => bodyIds().filter((id) => bestiaryMoment(id) === moment);
@@ -168,12 +176,12 @@ describe('every body of the Bestiary on the composed page of its kind (the lead\
     expect(by(PAGES.lord).length + by(PAGES.elite).length + by(PAGES.rule).length + by(PAGES.body).length).toBe(bodyIds().length);
   });
 
-  it('shows each body on every file of its moment: its name, its land, its pictures, its words of the data', () => {
-    for (const id of bodyIds()) {
-      const moment = bestiaryMoment(id)!;
+  // A test a page kind: every body on every file is a long walk, and one test of the whole of it runs near the runner's limit.
+  it.each(kinds)('shows each body on every file of its moment %s in the window %s: its name, its land, its pictures, its words of the data', (moment, shape) => {
+    for (const id of bodyIds().filter((body) => bestiaryMoment(body) === moment)) {
       const sample = entryIn(fileOf(SCREEN, moment).elements)!;
-      for (const file of filesOf(moment)) {
-        const elements = laid(file.elements, whole(id));
+      for (const file of filesOf(moment).filter((f) => f.shape === shape)) {
+        const elements = layOf(id, file);
         const at = `${id} on ${moment} ${file.shape} ${file.text_scale}`;
         expect(wordFaults(elements), at).toEqual([]);
         const page = pageOf(elements);
@@ -218,7 +226,7 @@ describe('every body of the Bestiary on the composed page of its kind (the lead\
     const misses = new Set<string>();
     for (const id of bodyIds()) {
       for (const file of filesOf(bestiaryMoment(id)!)) {
-        const elements = laid(file.elements, whole(id));
+        const elements = layOf(id, file);
         for (const el of pageOf(elements)) {
           if (el.text_key === undefined && el.text === undefined) continue;
           if (!judge(el, file, said(el)).fits) misses.add(`${id} | ${el.name.startsWith('attack ') ? 'attack words' : el.name} | ${file.shape} | ${file.text_scale}`);

@@ -16,7 +16,11 @@ export type KitKind = 'frame' | 'plate' | 'piece';
  *  frame  nine slices: the four corners keep their shape at `slice_pt` (how thick the top slice is drawn, in pt,
  *         the compose tool's own word for it), the runs are laid along.
  *  plate  three slices: the picture's height fills the box's height, the two caps keep their shape.
- *  piece  the whole picture laid to the box.
+ *  piece  the whole picture, as large as the box holds at its own shape, centred (never stretched).
+ * A frame's centre is clear. Behind it lies its `floor` (the name of a floor's row, whose `px_per_pt` is how many
+ * of its pixels one pt is), `floor_inset_pt` in from the frame's outer edge, with a soft dark edge
+ * `inner_shadow_pt` wide; or a flat `floor_fill`; a frame whose `middle` is "own" paints its own. A `fixed` part
+ * is laid whole and has no floor. These are the slicing record's own keys (research/round7/compose/SCHEMA.md).
  * `bleed` is what of the picture lies outside the layout's box (a shadow, a glow): the box is the picture less it.
  * `states` names the part that draws a state of this one (a layout's `state`); a state with no name draws this part.
  */
@@ -29,12 +33,20 @@ export interface KitPart {
   caps?: [number, number];
   bleed?: Sides;
   states?: Record<string, string>;
+  floor?: string;
+  floor_inset_pt?: number;
+  inner_shadow_pt?: number;
+  floor_fill?: string;
+  px_per_pt?: number;
+  middle?: string;
+  fixed?: boolean;
   /** THE MARK of the pack (the sheets' pack writes the same): the original the picture was made from, or 'code'. */
   from?: string;
   made?: string;
 }
 
-export interface KitFace { family: string; file: string; weights: string }
+/** `features` is the face's OpenType features as the styles word them (src/data/ui/styles.json `features`): the lining, tabular figures the screens were composed with. */
+export interface KitFace { family: string; file: string; weights: string; features?: string }
 
 /** `originals` is the pack's mark: each original's path and its sha256 (read by `npm run marks`, not by the painter). */
 export interface KitRegister { version: number; originals?: Record<string, string>; fonts: { display?: KitFace }; parts: Record<string, KitPart> }
@@ -90,7 +102,7 @@ export function readRegister(raw: unknown): { register: KitRegister; faults: str
   const face = isObject(raw.fonts) ? raw.fonts.display : undefined;
   const fonts: KitRegister['fonts'] = {};
   if (isObject(face) && typeof face.family === 'string' && face.family.length > 0 && isFile(face.file) && typeof face.weights === 'string') {
-    fonts.display = { family: face.family, file: face.file, weights: face.weights };
+    fonts.display = { family: face.family, file: face.file, weights: face.weights, ...(typeof face.features === 'string' && face.features.length > 0 ? { features: face.features } : {}) };
   } else if (face !== undefined) faults.push('the display face gives no family, file and weights');
   return { register: { version: isSize(raw.version) ? raw.version : NO_KIT.version, fonts, parts }, faults };
 }
@@ -102,17 +114,25 @@ const read = readRegister(found[REGISTER_FILE]);
 export const COMMITTED: KitRegister = read.register;
 export const COMMITTED_FAULTS: readonly string[] = read.faults;
 
-/** What compose.ts tells of a part: its name, its state, and how many screen pixels one pt is at its element. */
-export interface Piece { part: string; state?: string; pt: number }
+/**
+ * What compose.ts tells of a part: its name, its state, and how many screen pixels one pt is at its element.
+ * `unit` is how many screen pixels one unit of the layout is, and `slice_pt` the element's own band where the
+ * layout gives one: the compose tool draws a frame's band `slice_pt` units of the layout thick (compose.py
+ * `frame()`), which on the computer is not the pt. With no `unit` the band is laid by `pt`, as before.
+ * `floor` is the element's own word for what lies behind its frame: a floor's name, or false for a hollow frame.
+ */
+export interface Piece { part: string; state?: string; pt: number; unit?: number; slice_pt?: number; floor?: string | false }
 
 /**
  * How a part is put on the canvas. `slices`: the picture cut at `cut`, drawn `width` by `height` of its own
- * pixels at `scale` from (x, y), so each corner keeps its shape. `whole`: the picture laid to the box.
+ * pixels at `scale` from (x, y), so each corner keeps its shape. `whole`: the picture at its own shape.
+ * `tiles`: a floor used as a part of its own, cropped to the box.
  */
 export type Laid =
   | { kind: 'stand_in' }
   | { kind: 'slices'; part: string; address: string; cut: Sides; x: number; y: number; width: number; height: number; scale: number }
-  | { kind: 'whole'; part: string; address: string; x: number; y: number; width: number; height: number };
+  | { kind: 'whole'; part: string; address: string; x: number; y: number; width: number; height: number }
+  | { kind: 'tiles'; part: string; address: string; tiles: FloorTile[] };
 
 const STAND_IN: Laid = { kind: 'stand_in' };
 const NO_BLEED: Sides = { left: 0, top: 0, right: 0, bottom: 0 };
@@ -138,15 +158,17 @@ export function lay(register: KitRegister, piece: Piece | undefined, rect: Rect)
   const innerW = w - bleed.left - bleed.right;
   const innerH = h - bleed.top - bleed.bottom;
   if (row.kind === 'piece') {
-    const sx = rect.width / innerW;
-    const sy = rect.height / innerH;
-    return { kind: 'whole', part: name, address, x: rect.x - bleed.left * sx, y: rect.y - bleed.top * sy, width: w * sx, height: h * sy };
+    // A floor used as a part of its own is cropped to the box at its own scale.
+    if (isPlain(row.px_per_pt) && row.px_per_pt > 0) return { kind: 'tiles', part: name, address, tiles: floorTiles(row.size, piece.pt / row.px_per_pt, rect) };
+    // Any other piece is laid whole at its own shape, as large as the box holds, centred (the compose tool's `object-fit: contain`).
+    const s = Math.min(rect.width / innerW, rect.height / innerH);
+    return { kind: 'whole', part: name, address, x: rect.x + (rect.width - innerW * s) / 2 - bleed.left * s, y: rect.y + (rect.height - innerH * s) / 2 - bleed.top * s, width: w * s, height: h * s };
   }
   const frame = row.kind === 'frame' && row.slice !== undefined && row.slice_pt !== undefined;
   const cut: Sides = frame ? row.slice! : { left: row.caps?.[0] ?? 0, top: 0, right: row.caps?.[1] ?? 0, bottom: 0 };
-  // The scale of the corners: a frame's by its slice_pt, a plate's by the box's height. A box smaller than its
+  // The scale of the corners: a frame's by its band (the element's own slice_pt, else the part's), a plate's by the box's height. A box smaller than its
   // corners draws them smaller, so no corner lies over another.
-  let scale = frame ? (row.slice_pt! * piece.pt) / row.slice!.top : rect.height / innerH;
+  let scale = frame ? ((piece.slice_pt ?? row.slice_pt!) * (piece.unit ?? piece.pt)) / row.slice!.top : rect.height / innerH;
   const acrossX = cut.left + cut.right;
   const acrossY = cut.top + cut.bottom;
   if (acrossX > 0) scale = Math.min(scale, rect.width / acrossX);
@@ -163,4 +185,105 @@ export function lay(register: KitRegister, piece: Piece | undefined, rect: Rect)
 /** Every address the register's pictures are loaded from, each once. */
 export function addressesOf(register: KitRegister): string[] {
   return [...new Set(Object.values(register.parts).map((row) => addressOf(row.file)))].sort();
+}
+
+/** A crop of a floor's picture and where it lies: `source` in the picture's pixels, `rect` on the canvas; `flipX`/`flipY` where the tile is the mirror picture. */
+export interface FloorTile { source: Rect; rect: Rect; flipX: boolean; flipY: boolean }
+
+/**
+ * What lies behind a frame (research/round7/compose: `floor`, `floor_inset_pt`, `inner_shadow_pt`, `floor_fill`,
+ * `px_per_pt`; kit/REQUESTS.md R5): the floor's picture cropped to `rect`, never stretched, or a flat `fill`;
+ * and a soft dark edge `shadow` wide inside `rect`. `tiles` are the crops that cover `rect`.
+ */
+export interface Floor { part: string | null; address: string | null; fill: string | null; rect: Rect; shadow: number; tiles: FloorTile[] }
+
+const isPlain = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v) && v >= 0;
+
+/**
+ * A floor's picture over a box: one picture px is `tile` canvas px. The picture is cropped where the box is
+ * smaller (the crop moves with the box's place, as the compose tool's does), and mirrored and repeated where
+ * the box is larger, so no seam shows and nothing is stretched.
+ */
+export function floorTiles(size: readonly [number, number], tile: number, rect: Rect): FloorTile[] {
+  const [sw, sh] = size;
+  if (!(tile > 0) || !(sw > 0) || !(sh > 0) || rect.width <= 0 || rect.height <= 0) return [];
+  const fw = sw * tile;
+  const fh = sh * tile;
+  const ox = rect.width <= fw ? rect.x % Math.max(1, fw - rect.width) : 0;
+  const oy = rect.height <= fh ? rect.y % Math.max(1, fh - rect.height) : 0;
+  // One axis: the spans of the box, each with its crop of the picture.
+  const spans = (at: number, length: number, full: number, offset: number): { at: number; length: number; from: number; flip: boolean }[] => {
+    const out: { at: number; length: number; from: number; flip: boolean }[] = [];
+    let done = 0;
+    while (done < length - 1e-6) {
+      const pos = offset + done;
+      const cell = Math.floor(pos / full + 1e-9);
+      const inCell = pos - cell * full;
+      const take = Math.min(full - inCell, length - done);
+      const flip = cell % 2 === 1;
+      out.push({ at: at + done, length: take, from: flip ? full - inCell - take : inCell, flip });
+      done += take;
+    }
+    return out;
+  };
+  const tiles: FloorTile[] = [];
+  for (const row of spans(rect.y, rect.height, fh, oy)) {
+    for (const col of spans(rect.x, rect.width, fw, ox)) {
+      tiles.push({
+        source: { x: col.from / tile, y: row.from / tile, width: col.length / tile, height: row.length / tile },
+        rect: { x: col.at, y: row.at, width: col.length, height: row.length },
+        flipX: col.flip, flipY: row.flip,
+      });
+    }
+  }
+  return tiles;
+}
+
+/** The floor behind a frame's element, or null: no frame, a hollow frame, a frame that paints its own middle, a box with no room. */
+export function floorOf(register: KitRegister, piece: Piece | undefined, rect: Rect): Floor | null {
+  if (piece === undefined || piece.floor === false || rect.width <= 0 || rect.height <= 0) return null;
+  const hit = rowOf(register, piece);
+  if (hit === null || hit.row.kind !== 'frame' || hit.row.fixed === true) return null;
+  const row = hit.row;
+  const named = typeof piece.floor === 'string' ? piece.floor : row.floor;
+  const fill = piece.floor === undefined && row.middle !== 'own' && named === undefined ? row.floor_fill ?? null : null;
+  if (named === undefined && fill === null) return null;
+  if (!isPlain(row.floor_inset_pt)) return null;
+  const laid = lay(register, piece, rect);
+  if (laid.kind !== 'slices' || row.slice === undefined || row.slice_pt === undefined) return null;
+  // The frame's own numbers are in pt at its own band; a frame drawn at another band has them at that factor.
+  const perPt = (laid.scale * row.slice.top) / row.slice_pt;
+  const inset = row.floor_inset_pt * perPt;
+  const inner: Rect = { x: rect.x + inset, y: rect.y + inset, width: rect.width - inset * 2, height: rect.height - inset * 2 };
+  if (inner.width <= 0 || inner.height <= 0) return null;
+  const shadow = isPlain(row.inner_shadow_pt) ? row.inner_shadow_pt * perPt : 0;
+  if (named === undefined) return { part: null, address: null, fill, rect: inner, shadow, tiles: [] };
+  const floor = register.parts[named];
+  if (floor === undefined || !isPlain(floor.px_per_pt) || floor.px_per_pt <= 0) return null;
+  return { part: named, address: addressOf(floor.file), fill: null, rect: inner, shadow, tiles: floorTiles(floor.size, piece.pt / floor.px_per_pt, inner) };
+}
+
+/**
+ * The soft dark edge inside a box, as steps: each a band `from` to `to` in from the edge with the share of the
+ * shadow's colour it takes (a CSS `box-shadow: inset 0 0 <blur>`: a Gaussian of half the blur across the edge).
+ */
+export function shadowSteps(blur: number, steps: number): { from: number; to: number; share: number }[] {
+  if (!(blur > 0) || !(steps > 0)) return [];
+  const sigma = blur / 2;
+  const reach = blur;
+  const out: { from: number; to: number; share: number }[] = [];
+  for (let i = 0; i < steps; i += 1) {
+    const from = (reach * i) / steps;
+    const to = (reach * (i + 1)) / steps;
+    out.push({ from, to, share: 1 - phi((from + to) / 2 / sigma) });
+  }
+  return out;
+}
+
+/** The normal curve's share below z (Abramowitz and Stegun 26.2.17). */
+function phi(z: number): number {
+  const t = 1 / (1 + 0.2316419 * Math.abs(z));
+  const d = 0.3989422804014327 * Math.exp((-z * z) / 2);
+  const p = d * t * (0.31938153 + t * (-0.356563782 + t * (1.781477937 + t * (-1.821255978 + t * 1.330274429))));
+  return z >= 0 ? 1 - p : p;
 }

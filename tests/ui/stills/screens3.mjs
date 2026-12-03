@@ -27,6 +27,7 @@ try {
     await p.page.goto(`${site.url}?mode=capture&window=${encodeURIComponent(name)}&scene=game`, { waitUntil: 'load' });
     await p.page.evaluate(() => window.showcase.ready);
     const family = (await p.page.evaluate(() => window.showcase.layout())).family;
+    let settled = false;
     // The Text sizes: the size the page opens at (no suffix), then each size the folders hold files for
     // (`_t125`: the setting text_size_pct of 125), read from the files' own names.
     const sizes = ['', ...new Set(screens.flatMap((screen) => readdirSync(at(`src/ui/layouts/${screen}`)).map((f) => /_(t[0-9]+)\.json$/.exec(f)?.[1]).filter((t) => t !== undefined)))].sort();
@@ -39,6 +40,8 @@ try {
         if (moments.length === 0 && size === '') missed.push(`${screen}: no file of the family ${family} (${name})`);
         for (const moment of moments) {
           await p.page.evaluate(([s, m]) => window.showcase.openScreen(s, m), [screen, moment]);
+          // The kit's pictures and the face are asked for when the first screen is painted: wait until the page asks no more.
+          if (!settled) { await p.page.waitForLoadState('networkidle'); settled = true; }
           await p.page.evaluate(() => window.showcase.renderGame());
           const bytes = pngBytes(await p.page.evaluate(() => window.showcase.gamePng()));
           mkdirSync(at(`${OUT}/${screen}`), { recursive: true });
