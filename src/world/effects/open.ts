@@ -226,12 +226,14 @@ export function bellBolt(book: FrameBook, settings: SettingsOf, radiusL: number)
 // PICKS of the Censer's look: shares and a count.
 export const CENSER = {
   /**
-   * The smoke between two ticks of its damage, as a share of what it is just after one: it breathes with the
-   * rules. On the tick its paint and its light together are the plan's most for a ground effect
-   * (`weapon_ground_alpha_max`, game-plan/BALANCE-weapons.md l.1211: "ground effects (Censer smoke, ...)
-   * never draw above this opacity anywhere, so a ground danger mark under them reads"), given by index.ts.
+   * The smoke between two ticks of its damage, as a share of what it is just after one. One: it stands at the
+   * plan's most for a ground effect always and does not breathe (`weapon_ground_alpha_max`,
+   * game-plan/BALANCE-weapons.md l.1211: "ground effects (Censer smoke, ...) never draw above this opacity
+   * anywhere, so a ground danger mark under them reads"), given by index.ts. It was 0.55 until FX 13: in the
+   * real level the circle's item stands at the end of the gap for as long as the weapon is carried, and at
+   * that share the smoke was nearly not seen on the painted grass.
    */
-  rest: 0.55,
+  rest: 1,
   /** The smoke turns once in this many of the Censer's ticks of damage (index.ts gives the painter the ticks of the rules that is); its light turns the other way, mirrored, in `lightTurns` of that. */
   ticksATurn: 16,
   lightTurns: 1.6,

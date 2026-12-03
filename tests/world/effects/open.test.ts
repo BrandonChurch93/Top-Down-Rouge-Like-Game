@@ -235,11 +235,12 @@ describe("the Censer's circle of smoke", () => {
     expect(l[1]!.sx).toBeCloseTo(-l[0]!.sx, 12);
     for (const p of l) expect([p.x, p.y]).toEqual([3, 3]);
   });
-  it('breathes with the ticks of its damage: strongest on the tick, at rest before the next', () => {
+  it('stands at the plan\'s most for a ground effect on the tick of its damage and at its rest share before the next, never fainter between', () => {
     const sum = (l: Laid[]): number => l.reduce((a, p) => a + p.alpha, 0);
     expect(sum(smoke(0, 0))).toBeCloseTo(MOST, 12);
     expect(sum(smoke(1, 0))).toBeCloseTo(MOST * CENSER.rest, 12);
-    expect(smoke(0.5, 0)[0]!.alpha).toBeLessThan(smoke(0, 0)[0]!.alpha);
+    expect(sum(smoke(0.5, 0))).toBeGreaterThanOrEqual(sum(smoke(1, 0)) - 1e-12);
+    expect(sum(smoke(0.5, 0))).toBeLessThanOrEqual(sum(smoke(0, 0)) + 1e-12);
   });
   it('never passes the plan\'s most opacity of a ground effect, paint and light together (BALANCE-weapons.md l.1211)', () => {
     for (const t of [0, 0.1, 0.25, 0.5, 0.75, 1]) {
