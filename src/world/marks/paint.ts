@@ -10,7 +10,7 @@
 // chance, no state of its own.
 import type { WorldItem, WorldSink } from '../../contracts/world';
 import { attackCards, type AttackMarkShape } from '../../data/index';
-import { ACCENT_TICKS, ARENA_TICKS, BRACKET, COMING, CUE, GLOW_STEPS, GOING, NEUTRAL, coneShare, diskShare, flashes, paintNumbers, ringShare, shockShare, eliteRadiusL, spawnMarginL, type PaintNumbers } from './numbers';
+import { ACCENT_TICKS, ARENA_TICKS, BRACKET, COMING, CUE, GLOW_STEPS, GOING, NEUTRAL, SOLID, coneShare, diskShare, flashes, paintNumbers, ringShare, shockShare, eliteRadiusL, spawnMarginL, type PaintNumbers } from './numbers';
 import { ELITE_CLASS, drawnLengthL, eliteRim } from '../bodies/plan';
 import type { MarkKind } from './seam';
 import { arcLine, fill, share, stroke, wedgeBuild, type Card, type Lay } from './shapes';
@@ -115,22 +115,35 @@ export const ENTRY_LOOK = 'entry';
  */
 export const SOLID_LOOK = 'solid';
 /**
- * Every look of the row `warning` this file has a case for: the shapes of an event's mark, the entry mark and
- * a solid's mark. tests/world/marks/looks.test.ts holds it against the scene's own list (kinds.ts,
- * WARNING_LOOKS) and is red where the two part.
+ * The look of the mark of a hazard with an effect that is not solid, on the row `warning` (the scene's
+ * kinds.ts, WARNING_NEUTRAL; the lead's ruling of Dec 3, 2026, 11:34 AM MT: "no hazard with an effect is
+ * painted as a danger mark ... you paint `neutral` with nothing of the danger family (no crimson, no fill,
+ * no pulse of a danger)"; the fields agreed with the scene's builder by mail, 11:38 and 11:42 AM MT). Its
+ * geometry is said in the item's `shape` as a solid's is, with the fields a hazard's item has for it.
  */
-export const WARNING_CASES: readonly string[] = [...Object.keys(CARD_OF), ENTRY_LOOK, SOLID_LOOK];
+export const NEUTRAL_LOOK = 'neutral';
+/** The looks whose item says its geometry in `shape` and not in the look's own word. */
+const SHAPE_SAID: readonly string[] = [SOLID_LOOK, NEUTRAL_LOOK];
+/**
+ * Every look of the row `warning` this file has a case for: the shapes of an event's mark, the entry mark, a
+ * solid's mark and the mark of a hazard with another effect. tests/world/marks/looks.test.ts holds it
+ * against the scene's own list (kinds.ts, WARNING_LOOKS) and is red where the two part.
+ */
+export const WARNING_CASES: readonly string[] = [...Object.keys(CARD_OF), ENTRY_LOOK, ...SHAPE_SAID];
 
-/** The card of a look this file has a case for, or null. A solid's is the card of the shape it names. */
+/** The card of a look this file has a case for, or null. A solid's and a neutral's is the card of the shape it names. */
 function known(it: WorldItem): Card | null {
   let shape: string | undefined;
-  if (it.look === SOLID_LOOK) {
+  if (SHAPE_SAID.includes(it.look)) {
     shape = it.shape;
   } else {
     const dot = it.look.indexOf('.');
     shape = dot < 0 ? it.look : it.look.slice(0, dot);
   }
   const card = shape !== undefined && Object.hasOwn(CARD_OF, shape) ? CARD_OF[shape] : undefined;
+  // A mark that hurts nobody has no gap of an event's ring (the scene's word, 11:38 AM MT: "No gap: angle
+  // and arc as a ring's gap ride only on an event's ring"): its ring is the whole ring whatever `arc` holds.
+  if (card && shape === 'ring' && SHAPE_SAID.includes(it.look)) return { kind: 'round', x: it.x, y: it.y, r: it.size, hole: it.size2 };
   return card ? card(it) : null;
 }
 
@@ -160,10 +173,11 @@ export function unknownLooks(): readonly string[] {
 function cardFor(it: WorldItem): Card {
   const card = known(it);
   if (card) return card;
-  const key = it.look === SOLID_LOOK ? `${it.kind} ${it.look} ${it.shape ?? ''}`.trimEnd() : `${it.kind} ${it.look}`;
+  const said = SHAPE_SAID.includes(it.look);
+  const key = said ? `${it.kind} ${it.look} ${it.shape ?? ''}`.trimEnd() : `${it.kind} ${it.look}`;
   if (!unknown.has(key)) {
     unknown.add(key);
-    console.warn(`The marks have no shape for the look "${it.look}"${it.look === SOLID_LOOK ? ` of the shape "${it.shape ?? ''}"` : ''} of the row ${it.kind}: a plain circle of the mark's size is drawn in its place.`);
+    console.warn(`The marks have no shape for the look "${it.look}"${said ? ` of the shape "${it.shape ?? ''}"` : ''} of the row ${it.kind}: a plain circle of the mark's size is drawn in its place.`);
   }
   return { kind: 'round', x: it.x, y: it.y, r: it.size, hole: 0 };
 }
@@ -391,11 +405,13 @@ export function hazard(it: WorldItem, sink: WorldSink): void {
 }
 
 /**
- * The row `warning`. Three things reach it (src/scenes/level/model.ts, `hazard` and `wallMarks`): the mark of
+ * The row `warning`. Four things reach it (src/scenes/level/model.ts, `hazard` and `wallMarks`): the mark of
  * an event of the level (the Stampede lane, the Ring, a Landing ring), which is a tell of the families the
  * plan approved as danger marks (FX6-4 to FX6-7) and is painted as one; the entry marks of a boss's call,
- * which hurt nobody, wear the look `entry` and are a neutral cue; and the tell of a thing that will stand
- * solid, which hurts nobody, wears the look `solid` and is a neutral broken bracket.
+ * which hurt nobody, wear the look `entry` and are a neutral cue; the tell of a thing that will stand
+ * solid, which hurts nobody, wears the look `solid` and is a broken tan bracket; and the mark of a hazard
+ * with another effect (none: a Dead Fuse, a rally; slow until its maker writes its look), which hurts no
+ * rider, wears the look `neutral` and is its footprint's rim in separated neutral pieces.
  */
 export function warning(it: WorldItem, sink: WorldSink): void {
   if (it.look === ENTRY_LOOK) {
@@ -403,13 +419,17 @@ export function warning(it: WorldItem, sink: WorldSink): void {
     return;
   }
   if (it.look === SOLID_LOOK) {
-    solidMark(cardFor(it), sink);
+    brokenMark(cardFor(it), sink, SOLID.tan, true);
+    return;
+  }
+  if (it.look === NEUTRAL_LOOK) {
+    brokenMark(cardFor(it), sink, NEUTRAL.inner, false);
     return;
   }
   paintDanger(cardFor(it), it.t, it.form === 'live', sink, strikesNow(it, sink));
 }
 
-/** A line of a neutral cue: its graphite outer, and its off-white inner one dark edge short of every side. */
+/** A line of a neutral cue: its graphite outer, and its inner (off-white, or a solid's tan) one dark edge short of every side. */
 interface CueLine { readonly wide: number; readonly dark: number; readonly outer: Lay; readonly inner: Lay }
 
 /** A straight piece of a cue's line from `a` to `b` along the way `ux, uy`, its middle `off` to the left of that way. */
@@ -435,27 +455,32 @@ function cueArc(c: CueLine, x: number, y: number, r: number, from: number, to: n
 }
 
 /**
- * The tell of a thing that will stand solid (game-plan/ENEMIES-behaviours.md l.562, the Sand Ridges: "neutral
- * broken tan bracket bounds a 1.50 L ridge ... No arrows, red fill or glow spilling outside the footprint";
- * "Keep the bracket static", l.563): open brackets at the corners of the footprint and nothing between them,
- * each a line with the cue's graphite outer and off-white inner (GAME-PLAN-settings.md l.120); no wash, no
- * fill, no front, no glow, no arrow, no closed outline and no point at an origin (l.119; LEAD-RULINGS.md
- * l.377, LR290 (1) and (2)); not grown, and every line lies inside the footprint (settings l.138: "Harmless
- * cues are not grown"). It is steady: nothing of it changes with the item's `t`, its form or the moment.
- *   - a lane (the ridge: a box, given as the capsule that lies in it): the four open corner brackets of the
- *     fixture FX9-3 (numbers.ts, BRACKET) on the rectangle that holds the capsule;
+ * A mark that hurts no rider, as the broken rim of its footprint: the tell of a thing that will stand solid
+ * (`bracket`: game-plan/ENEMIES-behaviours.md l.562, the Sand Ridges: "neutral broken tan bracket bounds a
+ * 1.50 L ridge ... No arrows, red fill or glow spilling outside the footprint"; "Keep the bracket static",
+ * l.563) and the mark of a hazard with another effect (the look `neutral`). Every piece is a line with the
+ * cue's graphite edge on both sides (GAME-PLAN-settings.md l.120) and `inner` between them: a solid's tan
+ * (numbers.ts, SOLID; the lead's ruling of Dec 3, 2026, 11:34 AM MT: "the pieces tan, the edge as your
+ * other marks carry it"), a neutral's off-white. No wash, no fill, no front, no glow, no arrow, no closed
+ * outline and no point at an origin (l.119; LEAD-RULINGS.md l.377, LR290 (1) and (2)); not grown, and every
+ * line lies inside the footprint (settings l.138: "Harmless cues are not grown"). It is steady: nothing of
+ * it changes with the item's `t`, its form or the moment.
+ *   - a lane of a solid (the ridge: a box, given as the capsule that lies in it): a square bracket at each
+ *     end of the rectangle that holds the capsule, its back the whole end and an arm along each long side
+ *     (numbers.ts, BRACKET), the two open toward each other with the long middle bare between them;
+ *   - a lane of a neutral: a dash in the middle of each half of each straight side, its ends bare;
  *   - a circle, and a ring on its outer rim and, where its band has room, on its hole's: separated arcs, the
  *     cue's own (CUE; LR290 (2): "A ring-shaped cue is broken into separated segments");
  *   - a wedge: separated pieces that never meet, an arc in the middle of each half of its rim (and of its
  *     hole's rim, where the band has room) and a dash in the middle of each side; its corners and its apex
  *     are bare, so that no two pieces stand as an arrow head.
  */
-function solidMark(card: Card, sink: WorldSink): void {
+function brokenMark(card: Card, sink: WorldSink, inner: number, bracket: boolean): void {
   const n = numbersFor(sink);
   const w = widths(n, sink.pointL, false, sink.pixelL);
   const line = (room: number): CueLine | null => {
     const wide = Math.min(w.dark * CUE.widthInDarks, room * BRACKET.mostOfRoom);
-    return wide > 0 ? { wide, dark: w.dark, outer: layer(sink, NEUTRAL.outer, 1), inner: layer(sink, NEUTRAL.inner, 1) } : null;
+    return wide > 0 ? { wide, dark: Math.min(w.dark, wide / CUE.widthInDarks), outer: layer(sink, NEUTRAL.outer, 1), inner: layer(sink, inner, 1) } : null;
   };
   if (card.kind === 'lane') {
     const dx = card.x2 - card.x;
@@ -468,14 +493,27 @@ function solidMark(card: Card, sink: WorldSink): void {
     const h = len / 2 + card.r;
     const c = line(Math.min(card.r, h));
     if (!c) return;
+    if (!bracket) {
+      // The straight sides alone, which lie in a round-ended lane too: a dash in the middle of each half.
+      const run = (len / 2) * BRACKET.along;
+      if (!(run > 0)) return;
+      for (const sx of [-1, 1]) {
+        for (const sy of [-1, 1]) cuePiece(c, mx, my, ux, uy, sx * (len / 4 - run / 2), sx * (len / 4 + run / 2), sy * (card.r - c.wide / 2));
+      }
+      return;
+    }
     const along = h * BRACKET.along;
-    const across = card.r * BRACKET.across;
-    for (const sx of [-1, 1]) {
-      for (const sy of [-1, 1]) {
-        // the arm along the long side, from the corner toward the middle
-        cuePiece(c, mx, my, ux, uy, sx * h, sx * (h - along), sy * (card.r - c.wide / 2));
-        // the arm across the end, from the corner toward the middle of the end
-        cuePiece(c, mx, my, -uy, ux, sy * card.r, sy * (card.r - across), -sx * (h - c.wide / 2));
+    // A bracket is one piece: every dark first, then the tan, so that no edge crosses it at its corners.
+    for (const [lay, short, wide] of [[c.outer, 0, c.wide], [c.inner, c.dark, c.wide - c.dark * 2]] as const) {
+      if (!(wide > 0)) continue;
+      const box = (cx: number, cy: number, lx: number, ly: number): void => {
+        if (lx > 0 && ly > 0) lay('box', mx + ux * cx - uy * cy, my + uy * cx + ux * cy, lx, ly, Math.atan2(uy, ux));
+      };
+      for (const sx of [-1, 1]) {
+        // the back: the whole end, across
+        box(sx * (h - c.wide / 2), 0, wide, card.r * 2 - short * 2);
+        // the arms: along each long side from the corner toward the middle
+        for (const sy of [-1, 1]) box(sx * (h - (along + short) / 2), sy * (card.r - c.wide / 2), along - short, wide);
       }
     }
     return;

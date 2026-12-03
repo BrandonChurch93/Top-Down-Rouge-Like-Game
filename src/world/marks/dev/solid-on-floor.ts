@@ -1,8 +1,9 @@
-// The mark of a thing that will stand solid (the look `solid` of the row `warning`: paint.ts, solidMark),
+// The mark of a thing that will stand solid (the look `solid` of the row `warning`: paint.ts, brokenMark),
+// or with MARKS_LOOK=neutral the mark of a hazard with another effect (the look `neutral`),
 // laid by the painter itself and read as what it adds to any floor, as on-floor.ts reads a danger lane. No
 // built page lays one yet (no maker of the rules writes the effect solid), so this is how it is looked at.
 //
-//   MARKS_BOX=<long>x<thick> MARKS_PX=<px a L> MARKS_OUT=/tmp/solid \
+//   MARKS_BOX=<long>x<thick> MARKS_PX=<px a L> MARKS_OUT=/tmp/solid [MARKS_LOOK=solid|neutral] \
 //   npx vitest run -c src/world/marks/dev/solid-on-floor.config.ts
 //   python3 src/world/marks/dev/on-floor.py /tmp/solid <floor picture> <marked.png> <bare.png>
 //
@@ -18,12 +19,13 @@ import { writeFileSync } from 'node:fs';
 import { it } from 'vitest';
 import type { WorldItem } from '../../../contracts/world';
 import { inPart, item, recorder, type Part } from '../../../../tests/world/marks/raster';
-import { SOLID_LOOK, warning } from '../paint';
+import { NEUTRAL_LOOK, SOLID_LOOK, warning } from '../paint';
 
 const SAMPLES = 3;
 
 it('lays the solid\'s bracket on every shape and writes what it adds to a floor', () => {
   const env = process.env;
+  const look = env.MARKS_LOOK === NEUTRAL_LOOK ? NEUTRAL_LOOK : SOLID_LOOK;
   const box = /^([0-9.]+)x([0-9.]+)$/.exec(env.MARKS_BOX ?? '');
   if (!box) throw new Error('MARKS_BOX=<long>x<thick>, in L, as the card words the footprint');
   const long = Number(box[1]);
@@ -37,7 +39,7 @@ it('lays the solid\'s bracket on every shape and writes what it adds to a floor'
   const w = Math.ceil(cell * 5.5 * px);
   const h = Math.ceil(cell * 1.5 * px);
   const { sink, parts } = recorder(1 / px);
-  const lay = (more: Partial<WorldItem>): void => warning(item('warning', { look: SOLID_LOOK, form: 'tell', ...more }), sink);
+  const lay = (more: Partial<WorldItem>): void => warning(item('warning', { look, form: 'tell', ...more }), sink);
   const row = (i: number, up: number): [number, number] => [cell * (0.6 + i), cell * up];
   let [x, y] = row(0, 0.4);
   lay({ shape: 'capsule', x: x - reach, y, x2: x + reach, y2: y, size: r });
@@ -103,5 +105,5 @@ it('lays the solid\'s bracket on every shape and writes what it adds to a floor'
     }
   }
   writeFileSync(`${out}.bin`, Buffer.from(data.buffer));
-  writeFileSync(`${out}.json`, JSON.stringify({ w, h, px, attack: `the solid's bracket, box ${env.MARKS_BOX}`, t: 0, look: 'steady', lengthL: long, radiusL: r, parts: parts.length }));
+  writeFileSync(`${out}.json`, JSON.stringify({ w, h, px, attack: `the look ${look}, box ${env.MARKS_BOX}`, t: 0, look: 'steady', lengthL: long, radiusL: r, parts: parts.length }));
 });

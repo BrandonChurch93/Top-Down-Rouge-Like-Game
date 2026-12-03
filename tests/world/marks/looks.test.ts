@@ -1,6 +1,8 @@
 // The looks of the marks beside the scene's own lists (the lead's order of Dec 3, 2026, 11:02 AM MT: "a test
-// that goes red when the scene's list of warning looks and yours part, with its red control"), and the mark
-// of a thing that will stand solid (the look `solid`: game-plan/ENEMIES-behaviours.md l.562).
+// that goes red when the scene's list of warning looks and yours part, with its red control"), the mark
+// of a thing that will stand solid (the look `solid`: game-plan/ENEMIES-behaviours.md l.562) and the mark of
+// a hazard with another effect (the look `neutral`: the lead's ruling of Dec 3, 2026, 11:34 AM MT, "your
+// looks test holds the case with a red control").
 // The scene's lists are read from the scene (src/scenes/level/kinds.ts); the marks' from the painter's own
 // cases (src/world/marks/paint.ts, WARNING_CASES, built from the table of its cases). No look is typed here
 // but the words of a red control, which are no look of anybody.
@@ -10,8 +12,8 @@ import { HAZARD_SHAPES, RING_GOING, RING_LOOKS, WARNING_LOOKS, type ItemKind } f
 import { casesOf } from '../../../src/scenes/level/table';
 import { ANY } from '../../../src/world/index';
 import { MARK_ROWS, cardOf, dangerPalette, painterFaults, paintNumbers, unknownLooks } from '../../../src/world/marks/index';
-import { BRACKET, CUE, NEUTRAL } from '../../../src/world/marks/numbers';
-import { COMING_LOOK, ENTRY_LOOK, GOING_LOOK, SOLID_LOOK, WARNING_CASES, hazard, warning, widths } from '../../../src/world/marks/paint';
+import { BRACKET, CUE, NEUTRAL, SOLID } from '../../../src/world/marks/numbers';
+import { COMING_LOOK, ENTRY_LOOK, GOING_LOOK, NEUTRAL_LOOK, SOLID_LOOK, WARNING_CASES, hazard, warning, widths } from '../../../src/world/marks/paint';
 import type { WorldItem } from '../../../src/contracts/world';
 import { count, item, recorder, type Part } from './raster';
 
@@ -24,20 +26,37 @@ function agree(scene: readonly string[], marks: readonly string[]): void {
   expect(parted(scene, marks), 'the looks of the row warning: the scene\'s list and the marks\' cases').toEqual({ sceneAlone: [], marksAlone: [] });
 }
 
-// A base of before SCENE 29 has no word WARNING_SOLID and its list no `solid`: the painter's case is then one
-// look ahead of the scene's list, and only that one. Where the scene has the word the two lists are held equal.
-const sceneNamesSolid = 'WARNING_SOLID' in kinds;
-const sceneWarnings: readonly string[] = sceneNamesSolid ? WARNING_LOOKS : [...WARNING_LOOKS, SOLID_LOOK];
+// A base of before SCENE 29 has no word WARNING_SOLID and its list no `solid`, and one of before the scene's
+// rev 5 no word WARNING_NEUTRAL and no `neutral`: the painter's cases are then those looks ahead of the
+// scene's list, and only those. Where the scene has the word, or lists the look, the two lists are held equal.
+const AHEAD: readonly (readonly [string, string])[] = [['WARNING_SOLID', SOLID_LOOK], ['WARNING_NEUTRAL', NEUTRAL_LOOK]];
+const sceneNames = (word: string): boolean => word in kinds;
+const notYet = AHEAD.filter(([word, look]) => !sceneNames(word) && !WARNING_LOOKS.includes(look));
+const sceneWarnings: readonly string[] = [...WARNING_LOOKS, ...notYet.map(([, look]) => look)];
 
 describe('the looks of the row warning: the scene\'s list and the marks\' cases are one list', () => {
-  it(`the two lists hold the same looks (the scene ${sceneNamesSolid ? 'names' : 'does not name yet'} the solid's)`, () => {
+  it(`the two lists hold the same looks (the scene does not name yet: ${notYet.map(([, look]) => look).join(', ') || 'none, it names every one'})`, () => {
     agree(sceneWarnings, WARNING_CASES);
     // Whatever the base, no look of the scene's list is without a case, and the scene's word for a solid's
-    // mark, where it has one, is the painter's.
+    // mark and for a neutral's, where it has one, is the painter's.
     expect(parted(WARNING_LOOKS, WARNING_CASES).sceneAlone).toEqual([]);
-    if (sceneNamesSolid) expect((kinds as unknown as Record<string, unknown>)['WARNING_SOLID']).toBe(SOLID_LOOK);
+    for (const [word, look] of AHEAD) {
+      if (!sceneNames(word)) continue;
+      expect((kinds as unknown as Record<string, unknown>)[word]).toBe(look);
+      expect(WARNING_LOOKS).toContain(look);
+    }
     expect(WARNING_LOOKS).toContain(ENTRY_LOOK);
     for (const shape of HAZARD_SHAPES) expect(WARNING_CASES).toContain(shape);
+    expect(WARNING_CASES).toContain(NEUTRAL_LOOK);
+  });
+
+  it('RED CONTROL: the scene lists the look neutral and the marks have no case for it: the same check is red', () => {
+    const withNeutral = sceneWarnings.includes(NEUTRAL_LOOK) ? sceneWarnings : [...sceneWarnings, NEUTRAL_LOOK];
+    const without = WARNING_CASES.filter((l) => l !== NEUTRAL_LOOK);
+    expect(() => agree(withNeutral, without)).toThrow(/the scene's list and the marks' cases/);
+    expect(parted(withNeutral, without)).toEqual({ sceneAlone: [NEUTRAL_LOOK], marksAlone: [] });
+    // and with the case it is green
+    expect(() => agree(withNeutral, WARNING_CASES)).not.toThrow();
   });
 
   it('RED CONTROL: a look the scene adds that the marks have no case for turns the same check red', () => {
@@ -57,7 +76,7 @@ describe('the looks of the row warning: the scene\'s list and the marks\' cases 
     const [, , painter] = MARK_ROWS.find(([kind, look]) => kind === 'warning' && look === ANY)!;
     const caught = painterFaults().length;
     for (const look of WARNING_CASES) {
-      const shapes: readonly (string | undefined)[] = look === SOLID_LOOK ? HAZARD_SHAPES : [undefined];
+      const shapes: readonly (string | undefined)[] = look === SOLID_LOOK || look === NEUTRAL_LOOK ? HAZARD_SHAPES : [undefined];
       for (const shape of shapes) {
         const it0 = item('warning', { x: 3, y: 4, x2: 6, y2: 5, size: 2, size2: 1, angle: 0.3, arc: 0.6, t: 0.5, look, form: 'tell', ...(shape ? { shape } : {}) });
         const rec = recorder(1 / 32);
@@ -96,9 +115,16 @@ describe('the looks of the row ring the marks register are looks the scene lists
 // locked bearing, 0.45 L thick along it ... No arrows, red fill or glow spilling outside the footprint";
 // l.563 "Keep the bracket static"; LEAD-RULINGS.md l.377, LR290: no flat fill, no closed loop, no point at
 // the origin, no glow; GAME-PLAN-settings.md l.120: graphite outer, off-white inner; l.138: not grown.
-describe('the mark of a thing that will stand solid: a neutral broken bracket', () => {
+// The lead's ruling of Dec 3, 2026, 11:34 AM MT: a solid's pieces are tan with the cue's edge; a hazard with
+// another effect wears the look `neutral`, "with nothing of the danger family (no crimson, no fill, no pulse
+// of a danger)". Both are the broken rim of the footprint and are asked the same things here.
+const BROKEN: readonly (readonly [string, number, string])[] = [
+  [SOLID_LOOK, SOLID.tan, 'the mark of a thing that will stand solid: a broken tan bracket'],
+  [NEUTRAL_LOOK, NEUTRAL.inner, 'the mark of a hazard with another effect (none: a Dead Fuse, a rally): the look neutral, nothing of the danger family'],
+];
+for (const [LOOK, INNER, title] of BROKEN) describe(title, () => {
   const n = paintNumbers();
-  const neutral = new Set<number>([NEUTRAL.outer, NEUTRAL.inner]);
+  const neutral = new Set<number>([NEUTRAL.outer, INNER]);
   const dangers = new Set<number>([n.edge, ...Object.values(n.palette), ...Object.values(dangerPalette('default'))]);
   // The test's own footprints, one of each shape and a ring with its hole; they reach no picture of the game.
   const SOLIDS: Record<string, Partial<WorldItem>> = {
@@ -108,7 +134,7 @@ describe('the mark of a thing that will stand solid: a neutral broken bracket', 
     band: { shape: 'sector', x: 0, y: 0, size: 3, size2: 1.5, angle: -2, arc: 1.1 },
     ring: { shape: 'ring', x: 2, y: 2, size: 3, size2: 2 },
   };
-  const solid = (name: string, over: Partial<WorldItem> = {}): WorldItem => item('warning', { look: SOLID_LOOK, form: 'tell', t: 0.4, ...SOLIDS[name], ...over });
+  const solid = (name: string, over: Partial<WorldItem> = {}): WorldItem => item('warning', { look: LOOK, form: 'tell', t: 0.4, ...SOLIDS[name], ...over });
   const paint = (it0: WorldItem, now = 0): Part[] => {
     const rec = recorder(1 / 32, now);
     const sink = { ...rec.sink, wash() { throw new Error('a mark that hurts nobody has no wash'); } };
@@ -159,7 +185,9 @@ describe('the mark of a thing that will stand solid: a neutral broken bracket', 
         expect(p.alpha).toBe(1);
       }
       expect(parts.some((p) => p.colour === NEUTRAL.outer)).toBe(true);
-      expect(parts.some((p) => p.colour === NEUTRAL.inner)).toBe(true);
+      expect(parts.some((p) => p.colour === INNER)).toBe(true);
+      // tan is no colour of danger, and no colour of the reserved ones
+      expect(dangers.has(INNER)).toBe(false);
     });
 
     it(`${name}: not grown: every piece lies inside the footprint, and the pale lies inside the dark`, () => {
@@ -171,7 +199,7 @@ describe('the mark of a thing that will stand solid: a neutral broken bracket', 
       for (const p of parts) {
         expect(inFootprint(it0, p.x, p.y), `${name} piece at ${p.x.toFixed(3)}, ${p.y.toFixed(3)}`).toBe(true);
         if (room === 0) for (const [x, y] of corners(p)) expect(inFootprint(it0, x, y)).toBe(true);
-        if (p.colour === NEUTRAL.inner) expect(count(dark, p.x, p.y)).toBeGreaterThan(0);
+        if (p.colour === INNER) expect(count(dark, p.x, p.y)).toBeGreaterThan(0);
       }
       // nothing is filled: the middle of the footprint is bare floor
       const mid: Record<string, [number, number]> = {
@@ -233,22 +261,47 @@ describe('the mark of a thing that will stand solid: a neutral broken bracket', 
     });
   }
 
-  it('the ridge wears the four open corner brackets of the fixture: four dark pieces apart, the long middle and each end\'s middle bare', () => {
+  if (LOOK === SOLID_LOOK) it('the ridge wears two square brackets open toward each other: each end whole, an arm along each long side, the long middle bare', () => {
     const it0 = solid('capsule', { x: -1, y: 0, x2: 1, y2: 0, size: 0.5 });
     const parts = paint(it0);
     const h = 1 + 0.5;
-    // on the long sides near each corner and on each end near each corner: painted
     const wide = Math.min(widths(n, 1 / 32, false).dark * CUE.widthInDarks, 0.5 * BRACKET.mostOfRoom);
     for (const sx of [-1, 1]) {
+      // the back: the whole end is painted, its middle and near both corners, dark at its two sides and tan between
+      for (const v of [0, 0.25, -0.25, 0.5 - wide / 2, -(0.5 - wide / 2)]) expect(count(parts, sx * (h - wide / 2), v)).toBeGreaterThan(0);
+      expect(count(parts.filter((p) => p.colour === SOLID.tan), sx * (h - wide / 2), 0)).toBe(1);
       for (const sy of [-1, 1]) {
+        // the arms: painted from the corner as far as the fixture's share, bare beyond it
         expect(count(parts, sx * (h - (h * BRACKET.along) / 2), sy * (0.5 - wide / 2))).toBeGreaterThan(0);
-        expect(count(parts, sx * (h - wide / 2), sy * (0.5 - (0.5 * BRACKET.across) / 2))).toBeGreaterThan(0);
+        expect(count(parts, sx * (h - h * BRACKET.along - 0.05), sy * (0.5 - wide / 2))).toBe(0);
+        // the tan runs unbroken round the corner: at the corner's own middle it is laid, and not twice over dark
+        expect(count(parts.filter((p) => p.colour === SOLID.tan), sx * (h - wide / 2), sy * (0.5 - wide / 2))).toBeGreaterThan(0);
       }
-      // the middle of each end is open, and the long sides' middles
-      expect(count(parts, sx * (h - wide / 2), 0)).toBe(0);
+      // the bracket is open: inside it, between its arms, bare floor
+      expect(count(parts, sx * (h - wide - 0.05), 0)).toBe(0);
+    }
+    // the long sides' middles and the footprint's middle are bare: two brackets, never a closed box
+    for (const sy of [-1, 1]) expect(count(parts, 0, sy * (0.5 - wide / 2))).toBe(0);
+    expect(count(parts, 0, 0)).toBe(0);
+    // no dark lies over the tan: the tan is laid after every dark piece
+    const firstTan = parts.findIndex((p) => p.colour === SOLID.tan);
+    expect(parts.slice(firstTan).every((p) => p.colour === SOLID.tan)).toBe(true);
+  });
+
+  if (LOOK === NEUTRAL_LOOK) it('a lane wears four dashes on its straight sides, apart: its ends, its corners and its middle bare; a ring is whole whatever its arc holds', () => {
+    const it0 = solid('capsule', { x: -1, y: 0, x2: 1, y2: 0, size: 0.5 });
+    const parts = paint(it0);
+    const wide = Math.min(widths(n, 1 / 32, false).dark * CUE.widthInDarks, 0.5 * BRACKET.mostOfRoom);
+    expect(parts.filter((p) => p.colour === NEUTRAL.outer).length).toBe(4);
+    for (const sx of [-1, 1]) {
+      for (const sy of [-1, 1]) expect(count(parts, sx * 0.5, sy * (0.5 - wide / 2))).toBeGreaterThan(0);
+      // nothing across an end, at any height of it
+      for (const v of [0, 0.3, -0.3, 0.5 - wide / 2, -(0.5 - wide / 2)]) expect(count(parts, sx * (1.5 - wide / 2), v)).toBe(0);
       expect(count(parts, 0, sx * (0.5 - wide / 2))).toBe(0);
     }
     expect(count(parts, 0, 0)).toBe(0);
+    // A neutral's ring has no gap of an event's ring: `angle` and `arc` left on the item change nothing.
+    expect(paint(solid('ring', { angle: 1, arc: 0.5 }))).toEqual(paint(solid('ring')));
   });
 
   it('a wedge without a hole has nothing at its apex; a ring is separated arcs on both rims where its band has room', () => {
@@ -281,6 +334,8 @@ describe('the mark of a thing that will stand solid: a neutral broken bracket', 
     const it0 = solid('circle');
     const bracket = paint(it0);
     const rec = recorder(1 / 32);
+    // RED CONTROL: the same footprint under its shape's own look, as main listed a Dead Fuse and a rally
+    // before the ruling, is painted as a danger mark: a wash and danger's colours.
     warning(item('warning', { ...SOLIDS['circle'], look: 'circle', form: 'tell', t: 0.4 }), rec.sink);
     expect(rec.parts.some((p) => dangers.has(p.colour))).toBe(true);
     expect(count(rec.parts, it0.x, it0.y)).toBeGreaterThan(0);
@@ -296,13 +351,13 @@ describe('the mark of a thing that will stand solid: a neutral broken bracket', 
       const first = paint(strange);
       expect(first).toEqual(paint(solid('circle')));
       paint(strange);
-      const bare = item('warning', { look: SOLID_LOOK, form: 'tell', x: 1, y: -1, size: 1.2 });
+      const bare = item('warning', { look: LOOK, form: 'tell', x: 1, y: -1, size: 1.2 });
       expect(() => cardOf(bare)).toThrow(/no shape/);
       expect(paint(bare)).toEqual(first);
       for (const p of first) expect(dangers.has(p.colour)).toBe(false);
       expect(said).toHaveBeenCalledTimes(2);
-      expect(unknownLooks()).toContain('warning solid a shape nobody knows');
-      expect(unknownLooks()).toContain('warning solid');
+      expect(unknownLooks()).toContain(`warning ${LOOK} a shape nobody knows`);
+      expect(unknownLooks()).toContain(`warning ${LOOK}`);
       // no size: nothing, and no throw
       expect(paint(solid('circle', { size: 0 }))).toEqual([]);
       expect(paint(solid('capsule', { size: 0 }))).toEqual([]);
@@ -311,7 +366,7 @@ describe('the mark of a thing that will stand solid: a neutral broken bracket', 
     }
   });
 
-  it('a hazard never wears the bracket: the look solid is the row warning\'s alone', () => {
+  it('a hazard never wears it: the look is the row warning\'s alone', () => {
     const said = vi.spyOn(console, 'warn').mockImplementation(() => {});
     try {
       const rec = recorder(1 / 32);
