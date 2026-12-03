@@ -94,10 +94,10 @@
     }
   },
   "after": {
-    "parts": 438,
+    "parts": 431,
     "pool": 823,
     "dynamicShapes": 0,
-    "pictures": 370,
+    "pictures": 374,
     "standIns": 10,
     "standInIds": [
       "level.enemy",
@@ -122,7 +122,7 @@
       },
       "enemy_la1_ironclad_captain": {
         "count": 1,
-        "painted": false
+        "painted": true
       }
     }
   },
@@ -134,8 +134,8 @@
     },
     "painted": {
       "file": "pipeline/art/proof/Dusk Knight - the level through the door painted, seed 20261202 tick 7200 - 1920x1080.png",
-      "bytes": 5063338,
-      "sha256": "ca588c29a2234aaaf87effea72ff33382b1eb64077920703c851a5ab93636283"
+      "bytes": 5076100,
+      "sha256": "0d4fefca4ff6921a3cfd501b03d26dedbbea114020dbb60ceb3fb2e4f9d84608"
     }
   },
   "outside": 0,
