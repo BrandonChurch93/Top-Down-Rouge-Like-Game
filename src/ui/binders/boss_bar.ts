@@ -9,15 +9,15 @@ import { bossName, fightOf, hudKeys } from './boss_warning';
 export const screens = ['boss_bar'] as const;
 
 export const bind: Binder = (elements, { state }) => {
+  // The name stands in the middle of its box, which is the middle of its plate: where the composed box holds
+  // two lines (the iPad, the upright phone) and begins above the plate, a name of one line set at the box's
+  // top would sit on the plate's top edge. The fixed moment's sample is set the same.
+  for (const el of byKey(elements, 'run.boss.bar_name')) el.valign = 'middle';
   if (state === null) return;
   hudKeys(elements);
   bindHud(elements, state);
   const fight = fightOf(state);
   if (fight !== null) setVars(elements, 'run.boss.bar_name', { boss: bossName(state, fight) });
-  // The name stands in the middle of its box, which is the middle of its plate: where the composed box holds
-  // two lines (the iPad, the upright phone) and begins above the plate, a name of one line set at the box's
-  // top would sit on the plate's top edge.
-  for (const el of byKey(elements, 'run.boss.bar_name')) el.valign = 'middle';
   // The fill is the boss's body's health of its maximum; with no body standing (it fell, or the level is
   // cleared) the bar is empty, as the layout of bar_level_clear holds it.
   const body = state.boss !== null && state.boss.stage === 'fight' ? enemyById(state, state.boss.enemyId) : undefined;
