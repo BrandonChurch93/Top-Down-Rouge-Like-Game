@@ -2,7 +2,7 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
-## A real ride a fusion — rev c2a144d + this file (Dec 3, 2026, 2:50 AM MT)
+## A real ride a fusion — rev c2a144d + this file (Dec 3, 2026, 2:49 AM MT)
 
 c2a144d = 656230e + merge of origin/agent/weapons 3c180de (the weapons agent's real_ride.ts that takes a
 fusion; it holds main d396035) + two new files of mine, nothing else:
