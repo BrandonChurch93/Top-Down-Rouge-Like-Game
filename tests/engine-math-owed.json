@@ -1,0 +1,9 @@
+{
+  "note": "The faults of the engine-math ban (tests/engine-math.test.ts) that each file held when this list was made. The list only shrinks: a line is lowered or removed in the commit that mends the file. Made with ENGINE_MATH_OWED_WRITE=1.",
+  "files": {
+    "src/sim/contract/hash.ts": 2,
+    "src/sim/field/index.ts": 3,
+    "src/sim/rider/geometry.ts": 5,
+    "src/sim/rider/index.ts": 6
+  }
+}

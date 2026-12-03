@@ -41,7 +41,15 @@
 //   PICK 4  pow(x, 0.5) is Math.sqrt(x) for a finite x > 0 (correctly rounded).
 //
 // MEASURED (Dec 2, 2026, Node 20.20.2, tests/core/math.test.ts and tools/mathcheck.mjs):
-//   @@MEASURED@@
+//   Accuracy: the largest distance from Node's Math on 200,000 seeded arguments a function (Math itself may be
+//   an ulp from the truth): sin 1, cos 1, tan 2, atan 0, atan2 1, asin 0, acos 0, exp 1, log 1, pow 2, cbrt 1 ulp;
+//   hypot 0 from Math.sqrt(x * x + y * y) (2 from Math.hypot). Far angles, 2^21 <= |x| < 2^52: sin 1, cos 1, tan 2.
+//   Good range of the angles: the three-part reduction to |x| < 1,647,099 (the rules reach 1e5), the far
+//   reduction from there to 2^52; both under 2 ulp. Monotone on every grid of the test, steps of one ulp among them.
+//   Speed, ns a call in Node, this module / Math: sin 46 / 30, cos 58 / 31, tan 54 / 35, atan 43 / 20,
+//   atan2 54 / 28, asin 20 / 12, acos 22 / 11, exp 52 / 24, log 55 / 19, pow 90 / 55, hypot 20 / 10, cbrt 138 / 21.
+//   Engines (npm run mathcheck): 0 of 200,000 results a function differ between Node 20.20.2 and Chromium
+//   159.0.8154.6, plain and minified; Math's own differ there in 5,056 (sin) to 20,582 (atan2) of 200,000.
 
 export const PI = 3.141592653589793;
 export const TAU = 6.283185307179586;
