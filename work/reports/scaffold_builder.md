@@ -1,5 +1,105 @@
 # Reports of /root/scaffold_builder (newest on top)
 
+## SIGNS B: the sounds of the nine signatures, PREPARED on a local scratch, not handed in (2026-12-03 4:28 PM MT)
+
+NOT A REV YET. `src/sim/boss/beats.ts` (sayMoment, sayBeat) is on trial/t34 5e001e6f and not on main
+f7c9f80a; my branch merges main only, so the rev is made on `agent/signs-b` when t34 lands. What follows is
+measured on two local scratches, never pushed:
+
+- scratch 1 = a3c27e1a, one commit over trial/t34 5e001e6f: 22 cues. Its files: the nine
+  `src/sim/boss/{skylord,warlord,runner}-la{6,7,8}.ts`, their nine tests, `tests/sim/boss/signs-b-helpers.ts`,
+  and `tests/sound/owed.json` lowered by the sound's own tool (below).
+- scratch 2 = 8e2f0ecc = scratch 1 + the boss agent's ec9a82a9 (picked as a2af1b1d) + one commit: the
+  Moth's cloud pair (B314, `cloudGone`): `skylord-la7.ts`, its test, owed.json by the tool. It NEEDS
+  ec9a82a9 (`origin/agent/boss-ends`): without it `cloudGone` is no moment the sender knows and
+  tests/sim/boss/beats.test.ts is red. Nothing of it goes on my pushed branch before ec9a82a9 is on main.
+
+### What is said, and where (lines of scratch 2)
+
+| cue | file and line | said on |
+|---|---|---|
+| B260 | skylord-la6.ts l.91 (`tick`) | the tick shard lines of this body go live; once, however many |
+| B590 | skylord-la6.ts l.151 | the tick the slab breaks under the third hit |
+| B261 | skylord-la6.ts l.158 | the same tick, when the smoke reaches the Wyrm |
+| B263 | warlord-la6.ts l.109 (`tick`) | the tick the rifts of a call go live; once a call |
+| B264 | warlord-la6.ts l.131 (`staggers`) | the tick the banner goes out |
+| B267 | runner-la6.ts l.180 (`cooled`) | a trail's first puddle that hardens into coins; none for slag |
+| B268 | runner-la6.ts l.200 (`shies`) | the tick the Rider skids |
+| B316 | skylord-la7.ts l.168 | the tick the Moth has lost the knight |
+| B317 | skylord-la7.ts l.105 (`tick`) | the tick the cloud is fanned away: the tick after the stand's last |
+| B314 | skylord-la7.ts l.128 (`landed`) | scratch 2: the tick the clouds that hang go from none to one |
+| cloudGone | skylord-la7.ts l.113 (`tick`) | scratch 2: the tick they go back to none, by a life run out or by the fan |
+| B325 | warlord-la7.ts l.168 | the tick the stilts tangle |
+| B326 | warlord-la7.ts l.134 (`tick`) | the tick after the topple's stand's last |
+| B333 | runner-la7.ts l.164 | a tell under 'Pin the Shadow', hazard -1, class none, at the horse |
+| B334 | runner-la7.ts l.171 | the tick of the pin |
+| B386 | skylord-la8.ts l.147 (`tick`) | the first tick the watch hand lies along a diameter it did not lie along |
+| B388 | skylord-la8.ts l.214 (`before`) | the tick it comes for its head after a Head Drop (it hovers open, or lifts it) |
+| B389 | skylord-la8.ts l.155 (`tick`) | after a reach in vain: the tick after the role takes the head off at its life's end |
+| B393 | warlord-la8.ts l.500, called l.525 (`begin`) and l.619 (`tick`) | as the fight begins, and each tick the rings stand in line |
+| B394 | warlord-la8.ts l.614 | the first tick of each swing |
+| B395 | warlord-la8.ts l.631 | the tick the square turns at a chime |
+| B397 | warlord-la8.ts l.663 | the tick the square breaks |
+| B404 | runner-la8.ts l.381 (`stride`) | a tell under 'Rails', hazard -1, class none, at the junction, the tick the glint is lit |
+| B406 | runner-la8.ts l.394 (`tips`) | the first tick of a visit the role is told it tips |
+
+### PICKs (each written at its line with "To undo")
+
+- PICK B260 (skylord-la6.ts l.82 to l.90; cues.tsv B260 "the four shard lines fire together"): one sound a
+  volley, not one a line. Lines the role did not lay (LR29) and lines taken away in their tell say nothing.
+- PICK B263 (warlord-la6.ts l.103 to l.108; the cue names the flare, the ring and the burn, and one sound
+  as long as `marshal.rift_life_s`): said as the rifts go live, so the roar ends as they do.
+- PICK B267 (runner-la6.ts l.172 to l.179; one chime, and a trail's puddles harden on one tick): one chime a
+  trail; slag chimes nothing.
+- PICK B316 (skylord-la7.ts l.163 to l.167; the cue names no key pose): the tick it has lost him, when it
+  turns from the Swoop to come down; the stand opens when it has come there.
+- PICK B317, B326, B389 (skylord-la7.ts l.101, warlord-la7.ts l.128, skylord-la8.ts l.150): a signature's
+  `tick` is asked before the role's own step, so an end the role makes inside its tick is seen, and said,
+  on the next tick. A stand broken off by a Rise again ends the same way.
+- PICK B386 (skylord-la8.ts l.141 to l.144): a hand that comes back to the lane it lay along (a dive told
+  and never flown) has stepped nowhere and ticks nothing.
+- PICK B393 (warlord-la8.ts l.513 to l.521; the cue names a stretch of time, "PROPOSAL: a loop", and the
+  data holds a one-shot): said once at the start of each stretch between two alignments. Off with the
+  astrolabe (a data set with no `hierarch.align_s` or `hierarch.reform_s`). STATED, not a new build: the
+  rings swing in a fight with no place for the standard as well (addendum 014, rule 4; `own.align` ran
+  there before this rev), so B393 and B394 are said there; B395 and B397 cannot be.
+- PICK B395 (warlord-la8.ts l.624 to l.630; "each alignment" against l.173 and a fight with no square):
+  said where the square turns, at no alignment that turns nothing.
+- PICK B397 (warlord-la8.ts l.657 to l.662; l.171 a Mace Reave under way plays out first): said on the tick
+  the square breaks, not at the stand.
+- PICK B404, B333: the glint and the shadow are no hazards, so the tell is a bare one (sayBeat), as the
+  data keys it (`...|Rails|tell`, `...|Pin the Shadow|tell`).
+- PICK B406 (runner-la8.ts l.388 to l.393): the role asks `tips` only while it flees with no attack, so a
+  chariot that came onto the inner rail in a tell screeches when the wheel lifts, after it.
+- RULED B314 / cloudGone (the lead's THE MOTH'S CLOUD on the sound's word): one hush for all the clouds.
+
+### MEASURED
+
+- scratch 1 (a3c27e1a, parent 5e001e6f): `tsc --noEmit` exit 0. Focused, niced: `tests/sim/boss
+  tests/engine-math.test.ts tests/no-clock.test.ts tests/sound`: 142 files passed, 2,569 tests passed,
+  10 skipped, 9 todo, 0 failed.
+- scratch 2 (8e2f0ecc, parents as above): `tsc --noEmit` exit 0. The same focused list: 142 files passed,
+  2,575 passed, 10 skipped, 9 todo, 0 failed.
+- Red controls, each the one file's test with one line changed and put back: every one of the 24 call
+  lines taken out (1 to 3 tests red each), and 17 guards changed (the condition dropped or halved: B260,
+  B261, B263, B267, B393 at begin, B406, B386, B389 twice, B326 twice, B314, cloudGone four ways): each
+  red, 1 to 4 tests. None passed changed.
+- tests/sound/owed.json is the sound's file. It was lowered by the sound's own tool
+  (`SOUND_OWED_WRITE=1 npx vitest run tests/sound/owed.test.ts`), not by hand: 16 lines fewer on scratch 1
+  (B263 B264 B267 B268 B260 B316 B317 B333 B325 B326 B393 B394 B386 B388 B389 B404), one more on scratch 2
+  (B314). The list then holds 124 lines (scratch 1).
+- NOT RUN: the whole `npm test`, the build, the page-checks. The whole run is owed on the trial tip + the
+  rev once t34 has landed (the lead's 3:40 PM order).
+
+### WAITS and not mine
+
+- B261, B590, B334, B395, B397, B406 are said by my files and tested there, and still stand in owed.json:
+  the sound's rides do not reach them (no weapon reaches the slab; no ride pins the shadow, turns or breaks
+  the square, or herds the chariot inward). STATED from the tool's output; the rides are the sound's.
+- The role's own lines still owed are not mine: B319, B320, B321, B324, B391, B428, B429, B437 (J2,
+  /root/boss_roles_builder). B319 ("Lost in the Dust key 3") was NOT BUILT by me.
+- 014 finding LA8.9, the box with no length, the residual of SAVES 5(a): as logged below, unchanged.
+
 ## BUILD-32B 3 (c): the readers of a box with no length (SIGNS B's one sentence), Dec 3, 2026
 
 Written Dec 3, 2026, 4:09 PM MT, on the lead's mail of 4:05 PM MT. Read on trial/t34 5e001e6f; of these files only
