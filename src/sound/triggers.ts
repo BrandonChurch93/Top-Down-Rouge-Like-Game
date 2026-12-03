@@ -1,0 +1,155 @@
+// The names of what fires a sound cue (S1 of work/PHASE-2-MAP.md). A cue of the plan's list
+// (game-plan/SOUND.md section 6, read into src/data/sound.json) names when it plays in words; the code needs
+// a name. Each trigger below is one such name, with where it comes from:
+//
+//   rules      an event of the contract as it stands today (src/sim/contract/events.ts, the 34 of EVENT_TYPES),
+//              or a thing told from those events and the run's start alone;
+//   contract3  an event the 34 do not carry: asked of CONTRACT 3 (work/PHASE-2-MAP.md 3.3, ask 5). The names
+//              here are stand-ins until the contract is cut;
+//   app        a move of the screens (the pause, a press, a screen that stands), which the rules do not report;
+//   scene      a thing only the picture knows (a drawn prop in view).
+//
+// A signal is a trigger with a key: the id the event carries (a body, a weapon, a land, a card), parts joined
+// by `|`. In the pairing a part may be `*`: any.
+import type { SimEvent } from '../sim/contract/index';
+
+type EventType = SimEvent['type'];
+
+export type TriggerSource = 'rules' | 'contract3' | 'app' | 'scene';
+
+export interface TriggerFacts {
+  source: TriggerSource;
+  /** The event of today's contract it is told from, for a trigger of the rules; none for the run's start. */
+  event?: EventType;
+  /** What the key holds, part by part. */
+  key: string;
+}
+
+const rules = (event: EventType, key = ''): TriggerFacts => ({ source: 'rules', event, key });
+const starts = (key = ''): TriggerFacts => ({ source: 'rules', key });
+const waits = (key = ''): TriggerFacts => ({ source: 'contract3', key });
+const app = (key = ''): TriggerFacts => ({ source: 'app', key });
+
+export const TRIGGERS = {
+  // --- the rules, today ---------------------------------------------------------------------------
+  'enemySpawned.body': rules('enemySpawned', 'body'),
+  'enemySpawned.form': rules('enemySpawned', 'form'),
+  'enemyHit.body': rules('enemyHit', 'body'),
+  'enemyHit.form': rules('enemyHit', 'form'),
+  'enemyHit.weapon': rules('enemyHit', 'weapon'),
+  'enemyHit.crit': rules('enemyHit'),
+  'enemyHit.smite': rules('enemyHit'),
+  'enemyHit.guarded': rules('enemyHit', 'body'),
+  'enemyKilled.body': rules('enemyKilled', 'body'),
+  'enemyKilled.form': rules('enemyKilled', 'form'),
+  'enemyKilled.weapon': rules('enemyKilled', 'weapon'),
+  riderHit: rules('riderHit', 'class'),
+  riderHealed: rules('riderHealed', 'source'),
+  pickupCollected: rules('pickupCollected', 'kind'),
+  weaponCarried: starts('weapon'),
+  handOpened: rules('handOpened'),
+  'handOpened.chain': rules('handOpened'),
+  handPicked: rules('handPicked'),
+  toolUsed: rules('toolUsed', 'tool'),
+  handSkipped: rules('handSkipped'),
+  chestDropped: rules('chestDropped', 'source'),
+  chestOpened: rules('chestOpened'),
+  chestRedrawn: rules('chestRedrawn'),
+  chestCollected: rules('chestCollected'),
+  evolved: rules('evolved', 'into'),
+  fused: rules('fused', 'into'),
+  mutationStage: rules('mutationStage', 'element'),
+  eliteArrived: rules('eliteArrived', 'body'),
+  eliteWithdrawn: rules('eliteWithdrawn'),
+  eliteReturned: rules('eliteReturned', 'body'),
+  bossWarning: rules('bossWarning', 'card'),
+  'bossWarning.land': rules('bossWarning', 'land'),
+  fieldCleared: rules('fieldCleared'),
+  ringLocked: rules('ringLocked', 'card'),
+  'ringLocked.land': rules('ringLocked', 'land'),
+  bossOpen: rules('bossOpen', 'card'),
+  bossKilled: rules('bossKilled', 'card'),
+  'bossKilled.land': rules('bossKilled', 'land'),
+  revivePrompt: rules('revivePrompt'),
+  revived: rules('revived'),
+  runEnded: rules('runEnded', 'route'),
+  'runEnded.mount': rules('runEnded', 'route|mount'),
+  // --- the run's start (RunStart: no event of the rules says a run began) --------------------------
+  runBegins: starts(),
+  'runBegins.land': starts('land'),
+  // --- asked of CONTRACT 3 (stand-in names) -------------------------------------------------------
+  weaponFired: waits('weapon|beat'),
+  statusLaid: waits('status'),
+  attackBeat: waits('body|attack|beat'),
+  riderMoved: waits('moving or stopped'),
+  'riderMoved.mount': waits('mount'),
+  riderTurned: waits(),
+  riderBumped: waits('small, heavy or boss'),
+  'riderBumped.land': waits('land'),
+  enemyBeat: waits('body|beat'),
+  hazardEnded: waits(),
+  propBroken: waits(),
+  itemDropped: waits('kind'),
+  freezeEnded: waits(),
+  auraEnded: waits(),
+  'pickupCollected.size': waits('size'),
+  'eliteArrived.veteran': waits(),
+  'bossWarning.dread': waits(),
+  bossBeat: waits('body|moment'),
+  runnerBeat: waits('beat'),
+  runnerEscaped: waits('card'),
+  lordWarning: waits('card'),
+  lordRingLocked: waits('card'),
+  lordPhase: waits('card|phase'),
+  lordKilled: waits('card'),
+  // --- the app's ----------------------------------------------------------------------------------
+  'app.pause': app(),
+  'app.resume': app(),
+  'app.panelOpens': app(),
+  'app.destructiveConfirm': app(),
+  'app.focusMove': app(),
+  'app.resultsLine': app('stat, won or goldLost'),
+  'app.press': app('the control'),
+  'app.notice': app(),
+  'app.saveFailed': app(),
+  'app.taskDone': app(),
+  'app.purchase': app('buy, upgrade, refund or pack'),
+  'app.equip': app('look, starter or mount'),
+  'app.newMark': app(),
+  'app.select': app('land or level'),
+  'app.codex': app('open or entry'),
+  'app.screen': app('screen'),
+  'app.mountWon': app('mount'),
+  'app.stablePick': app('mount'),
+  'app.landOpens': app(),
+  'app.chestShow': app('the moment'),
+  'app.evolveShow': app('the moment'),
+  'app.goldCount': app('run or end'),
+  'app.bestiaryReveal': app(),
+  'app.weaponRevealed': app(),
+  'app.readyMark': app(),
+  // --- the scene's --------------------------------------------------------------------------------
+  'scene.propInView': { source: 'scene', key: 'the prop: its cue id until the scene names its props' },
+} as const satisfies Record<string, TriggerFacts>;
+
+export type TriggerName = keyof typeof TRIGGERS;
+
+export const TRIGGER_NAMES = Object.keys(TRIGGERS) as TriggerName[];
+
+/** A thing that happened, as the sound hears it. */
+export interface Signal {
+  trigger: TriggerName;
+  /** The key's parts joined by `|`; empty when the trigger has no key. */
+  key: string;
+}
+
+/** One line of the pairing: this cue is fired by this trigger with this key (`*` in a part: any). */
+export interface Pair {
+  trigger: TriggerName;
+  key: string;
+}
+
+export const ANY = '*';
+export const KEY_JOIN = '|';
+
+export const sourceOf = (trigger: TriggerName): TriggerSource => (TRIGGERS[trigger] as TriggerFacts).source;
