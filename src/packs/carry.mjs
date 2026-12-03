@@ -1,8 +1,8 @@
 // node src/packs/carry.mjs [--check]
 // Carries the composed layouts of the pack pages into src/packs/layouts/<screen>/, byte for byte, and writes
 // src/packs/layouts/MANIFEST.json with the sha256 of each: the list (`packs`), a pack's page (`pack_page`)
-// and Main with its fourth door (the `packs_` moments of `main_menu`), game-plan/PACKS.md section 2 (the
-// layouts, row LR517, LR500). They stand here and not under src/ui/layouts/, whose files every build takes:
+// Main with its fourth door (the `packs_` moments of `main_menu`) and Settings with its row RESTORE PURCHASES
+// (the `packs_` moments of `settings`), game-plan/PACKS.md section 2 (the layouts, rows LR517, LR500, LR508). They stand here and not under src/ui/layouts/, whose files every build takes:
 // a build with `packs` off holds none of them (PACKS.md section 2).
 // The source is research/round7/compose/layouts/. Where that folder is not checked out (a sparse clone),
 // each file is read from the commit by `git show <rev>:<path>`; the rev is origin/main unless --rev names one.
@@ -18,7 +18,7 @@ const root = join(here, '..', '..');
 const SOURCE = 'research/round7/compose/layouts';
 /** The folders of the source carried whole, and the one carried by the head of its files' names. */
 const WHOLE = ['packs', 'pack_page'];
-const BY_HEAD = { main_menu: 'packs_' };
+const BY_HEAD = { main_menu: 'packs_', settings: 'packs_' };
 const check = process.argv.includes('--check');
 const revAt = process.argv.indexOf('--rev');
 const rev = revAt > 0 ? process.argv[revAt + 1] : 'origin/main';

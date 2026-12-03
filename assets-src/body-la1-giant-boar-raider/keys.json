@@ -1,0 +1,130 @@
+{
+  "note": "Which key stands where on each sheet the picture tool returned (left to right). 'cal' is the pose asked as an unchanged copy of the Giant Boar Raider of EN3; it sets the sheet's scale and is not a key. 'unused' is a pose of a kept sheet that is no key. 'stance' names, for a key whose blade or shield stands on the ground beside the boots, the boots' own first and last column on the sheet; 'ground' the ground line's row on the sheet. 'leaveOut' names, for a sheet, the boxes of faint stray marks of the tool that are no part of a figure and go into no key (the sheet keeps its bytes).",
+  "reference": {
+    "key": "EN3 Giant Boar Raider",
+    "heightPx": 484
+  },
+  "canvas": {
+    "width": 1024,
+    "height": 800,
+    "footX": 512,
+    "footY": 740
+  },
+  "sheets": {
+    "t3_move.png": [
+      "cal",
+      "move-1",
+      "move-2",
+      "move-3",
+      "move-4"
+    ],
+    "t2_entry.png": [
+      "cal",
+      "entry-1",
+      "entry-2",
+      "entry-3"
+    ],
+    "t2_rest.png": [
+      "cal",
+      "rest-1",
+      "unused",
+      "unused"
+    ],
+    "t4_rest.png": [
+      "cal",
+      "rest-2",
+      "rest-3"
+    ],
+    "t2_openflinch.png": [
+      "cal",
+      "open-1",
+      "flinch-1",
+      "flinch-2",
+      "flinch-3"
+    ],
+    "t2_hooktell.png": [
+      "cal",
+      "hook-tell-1",
+      "hook-tell-2",
+      "hook-tell-3"
+    ],
+    "t2_hookstrike.png": [
+      "cal",
+      "hook-strike-1",
+      "hook-strike-2",
+      "hook-strike-3"
+    ],
+    "t1_hookrecovery.png": [
+      "cal",
+      "hook-recovery-1",
+      "hook-recovery-2",
+      "hook-recovery-3"
+    ],
+    "t2_crytell.png": [
+      "cal",
+      "cry-tell-1",
+      "cry-tell-2",
+      "cry-tell-3"
+    ],
+    "t1_cryrelease.png": [
+      "cal",
+      "cry-strike-1",
+      "cry-recovery-1",
+      "cry-recovery-2",
+      "cry-recovery-3"
+    ],
+    "t2_death.png": [
+      "cal",
+      "death-1",
+      "death-2",
+      "death-3"
+    ]
+  },
+  "stance": {
+    "open-1": [
+      350,
+      578
+    ],
+    "hook-strike-2": [
+      806,
+      1107
+    ],
+    "hook-strike-3": [
+      1191,
+      1490
+    ],
+    "entry-1": [
+      432,
+      645
+    ]
+  },
+  "ground": {
+    "hook-strike-3": 687,
+    "entry-1": 693,
+    "open-1": 663
+  },
+  "notInUse": {
+    "note": "Sheets of the first round that stay in original/ with their bytes untouched and are cut into no key since the second round (RECIPE.md says what each lacked).",
+    "sheets": [
+      "t1_move.png",
+      "t2_move.png",
+      "t1_entry.png",
+      "t3_rest.png",
+      "t1_hookstrike.png",
+      "t1_crytell.png",
+      "t1_openflinch.png",
+      "t1_hooktell.png",
+      "t1_death.png"
+    ]
+  },
+  "leaveOut": {
+    "t2_hooktell.png": [
+      [
+        1240,
+        926,
+        1380,
+        1019
+      ]
+    ]
+  }
+}

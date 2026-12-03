@@ -7,14 +7,19 @@ import { bossHelperCap, kitCard, kitCardDurationS, kitCardNumber } from '../../.
 import type { KitCardCode } from '../../../src/data/index';
 import type { Shape, Vec } from '../../../src/sim/contract/index';
 import { runner, runnerOwn } from '../../../src/sim/boss/runner';
-import type { RunnerKit } from '../../../src/sim/boss/runner';
-import { HEALTH, NEAR, at, hazardById, inside, phaseLog, rawOfClass, rideTo, roleFixture, standing, tick, ticks, until, untilPhase } from './role-helpers';
+import type { GoreLane, LandingMark, RunnerKit, RunnerSeams } from '../../../src/sim/boss/runner';
+import { HEALTH, NEAR, at, fightOf, hazardById, inside, phaseLog, rawOfClass, rideTo, roleFixture, standing, tick, ticks, until, untilPhase } from './role-helpers';
 import type { RoleFixture } from './role-helpers';
 import { radians } from './helpers';
 
 type F = RoleFixture<RunnerKit>;
 
 const fixture = (strong = false): F => roleFixture(runner, 'Runner', strong);
+/** A Runner with a signature of this test's own for its land. */
+const signed = (seams: RunnerSeams): F =>
+  roleFixture((frame) => runner(frame, [{ land: fightOf('Runner', false).land, role: 'Runner', name: 'a test', key: 'test', seams }]), 'Runner');
+/** A time of this test's own for what a signature answers, in seconds: no number of the game. */
+const LIFE = 1 / 4;
 const own = (f: F) => runnerOwn(f.fight);
 const n = (f: F, name: Parameters<F['data']['number']>[0]) => f.data.number(name);
 /** The extra of a first loop's tell (l.146). */
@@ -189,23 +194,49 @@ describe('card R1, Caltrop Spill (l.553 to l.562)', () => {
     expect(own(f).attack).toBe('caltrop');
   });
 
-  it('lays no ring whose middle lies beyond the ring wall (l.154)', () => {
+  it('lays a ring that lies across the ring wall and none that lies wholly beyond it (l.154; the manager\'s mail BUILD-22)', () => {
     const f = fixture();
     reach(f, 'caltrop');
     const ring = f.fight.ring!;
-    // It stands at the wall and heads along it, as it does when it flees a rider in the middle: the line
-    // behind it leaves the ring.
-    const head = own(f).head;
-    stage(f, { ...f.body.pos }, at(f.body.pos, head + Math.PI, kitCardNumber('R1', 'When', 'within_L') / 2));
+    const radius = kitCardNumber('R1', 'Tell', 'radius_L');
+    // It heads for the ring's middle, the back edge of its body half a ring's radius inside the wall: the
+    // row behind it runs straight out through the wall. The first ring's middle lies beyond the wall and
+    // its rim reaches in; the rings after it lie wholly beyond.
+    const body = { x: ring.x + ring.r - radius / 2 - f.body.hurtRadius, y: ring.y };
+    own(f).head = Math.PI;
+    stage(f, body, { x: body.x + NEAR, y: body.y + kitCardNumber('R1', 'When', 'within_L') / 2 });
     tick(f);
     expect(own(f).attack).toBe('caltrop');
-    const count = countOf('R1', 'Landing rings');
-    expect(own(f).hazards.length).toBeGreaterThan(0);
-    expect(own(f).hazards.length).toBeLessThan(count);
-    for (const id of own(f).hazards) {
-      const shape = hazardById(f, id).shape as Shape & { kind: 'circle' };
-      expect(fromMiddle(f, shape)).toBeLessThanOrEqual(ring.r);
-    }
+    expect(countOf('R1', 'Landing rings')).toBeGreaterThan(1);
+    expect(own(f).hazards).toHaveLength(1);
+    const shape = hazardById(f, own(f).hazards[0]!).shape as Shape & { kind: 'circle' };
+    expect(shape.r).toBe(radius);
+    expect(fromMiddle(f, shape)).toBeGreaterThan(ring.r);
+    expect(fromMiddle(f, shape)).toBeLessThan(ring.r + radius);
+    // The check for a way out was asked with that one ring.
+    expect(f.calls.wayOut[f.calls.wayOut.length - 1]!.marks).toHaveLength(1);
+  });
+
+  it('hands its signature a ring that lies across the ring wall too: it stands among the solids (the manager\'s mail BUILD-22)', () => {
+    const given: { x: number; y: number; r: number }[][] = [];
+    const f = signed({
+      spill: (_s, _c, _f, _b, rings) => {
+        given.push(rings.map((r) => ({ ...r })));
+        return { neutral: true, solidS: LIFE };
+      },
+    });
+    reach(f, 'caltrop');
+    const ring = f.fight.ring!;
+    const radius = kitCardNumber('R1', 'Tell', 'radius_L');
+    const body = { x: ring.x + ring.r - radius / 2 - f.body.hurtRadius, y: ring.y };
+    own(f).head = Math.PI;
+    stage(f, body, { x: body.x + NEAR, y: body.y + kitCardNumber('R1', 'When', 'within_L') / 2 });
+    tick(f);
+    expect(given).toHaveLength(1);
+    expect(given[0]!).toHaveLength(1);
+    expect(fromMiddle(f, given[0]![0]!)).toBeGreaterThan(ring.r);
+    expect(fromMiddle(f, given[0]![0]!)).toBeLessThan(ring.r + radius);
+    expect(own(f).solids.map((r) => ({ x: r.x, y: r.y, r: r.r }))).toEqual(given[0]!);
   });
 });
 
@@ -923,4 +954,173 @@ describe('the Runner\'s loop (l.550, l.552)', () => {
   });
 
   it.todo('touching any number of caltrop patches is one Graze at most once a second, on one shared clock (l.157): waits for the contract to carry lingering ground\'s clock');
+});
+
+// ---------------------------------------------------------------------------------------------------
+// A ring at the end of the Wheel and Gore's lane (RunnerSeams.landing; LA3-blighted-mire.md l.168 to l.171)
+
+describe('a signature\'s ring at the end of the Wheel and Gore\'s lane (RunnerSeams.landing, laid)', () => {
+  type Asked = { lanes: GoreLane[]; laid: boolean[] };
+  /** A signature that answers a ring of the lane's width about the lane's end, and a neutral mark beside it. */
+  function withRing(asked: Asked, answers = true): F {
+    return signed({
+      landing: (_s, _c, _f, _b, lane): LandingMark | null => {
+        asked.lanes.push({ ...lane });
+        if (!answers) return null;
+        const r = kitCardNumber('R3', 'Tell', 'wide_L');
+        return {
+          name: 'A Landing', class: 'Hit', ring: { kind: 'circle', x: lane.x1, y: lane.y1, r }, lifeS: LIFE,
+          neutral: [{ kind: 'circle', x: lane.x1, y: lane.y1 + r, r: r / 2 }],
+        };
+      },
+      laid: (_s, _c, _f, _b, ring) => {
+        asked.laid.push(ring);
+      },
+    });
+  }
+  function toGore(f: F, angle = 2) {
+    reach(f, 'gore');
+    const body = middle(f);
+    stage(f, body, at(body, angle, kitCardNumber('R3', 'When', 'within_L') / 2));
+    tick(f);
+    expect(own(f).phase).toBe('tell');
+    expect(own(f).attack).toBe('gore');
+    return hazardById(f, own(f).hazards[0]!);
+  }
+
+  it('at the lock the ring is laid beside the lane, one way-out check for both; told through the tell and the travel, live from the charge\'s arrival for the seconds given, on its own clock', () => {
+    const asked: Asked = { lanes: [], laid: [] };
+    const f = withRing(asked);
+    const lane = toGore(f);
+    expect(asked.lanes).toHaveLength(1);
+    expect(asked.lanes[0]).toEqual({ x0: own(f).lane.x0, y0: own(f).lane.y0, x1: own(f).lane.x1, y1: own(f).lane.y1 });
+    expect(asked.laid).toEqual([true]);
+    // The lane's own check, then lane and ring as one mark.
+    const checks = f.calls.wayOut.slice(-2);
+    expect(checks.map((c) => c.marks.length)).toEqual([1, 2]);
+    expect(checks[1]!.marks[0]).toEqual(lane.shape);
+    const landing = own(f).landing!;
+    expect(landing).not.toBeNull();
+    const ring = hazardById(f, landing.id);
+    expect(checks[1]!.marks[1]).toEqual(ring.shape);
+    expect(own(f).hazards).toEqual([lane.id]);
+    expect(ring.attack).toBe('A Landing');
+    expect(ring.class).toBe('Hit');
+    expect(ring.raw).toBe(rawOfClass(f, 'Hit'));
+    expect(ring.phase).toBe('tell');
+    expect(ring.once).toBe(true);
+    expect(ring.shape).toEqual({ kind: 'circle', x: own(f).lane.x1, y: own(f).lane.y1, r: kitCardNumber('R3', 'Tell', 'wide_L') });
+    // Told from the lock; live from the tick the charge arrives (the lane's end).
+    expect(ring.liveAt).toBe(lane.endAt);
+    expect(ring.endAt).toBe(lane.endAt + f.ctx.ticks(LIFE));
+    expect(landing).toEqual({ id: ring.id, liveAt: ring.liveAt, endAt: ring.endAt, neutral: [{ kind: 'circle', x: own(f).lane.x1, y: own(f).lane.y1 + kitCardNumber('R3', 'Tell', 'wide_L'), r: kitCardNumber('R3', 'Tell', 'wide_L') / 2 }] });
+    expect(JSON.parse(JSON.stringify(own(f)))).toEqual(own(f));
+    // Through the tell and the travel it is told.
+    untilPhase(f, 'strike', 'gore');
+    expect(lane.phase).toBe('live');
+    expect(ring.phase).toBe('tell');
+    until(f, () => f.state.clock.tick === lane.endAt - 1, 'the charge\'s last tick');
+    expect(ring.phase).toBe('tell');
+    // The charge arrives: the lane is spent, the opening begins, the ring is live.
+    tick(f);
+    expect(own(f).phase).toBe('opening');
+    expect(lane.phase).toBe('spent');
+    expect(ring.phase).toBe('live');
+    ticks(f, f.ctx.ticks(LIFE) - 1);
+    expect(ring.phase).toBe('live');
+    tick(f);
+    expect(ring.phase).toBe('spent');
+    // The neutral marks stand in the bag through the opening and go with it.
+    expect(own(f).phase).toBe('opening');
+    expect(own(f).landing).not.toBeNull();
+    until(f, () => own(f).phase !== 'opening', 'the opening\'s end');
+    expect(own(f).landing).toBeNull();
+  });
+
+  it('with no way out of lane and ring together the lane is laid alone, as the plain charge\'s, and the signature is told so', () => {
+    const asked: Asked = { lanes: [], laid: [] };
+    const f = withRing(asked);
+    f.answer = (marks) => (marks.length === 2 ? false : undefined);
+    const lane = toGore(f);
+    expect(asked.lanes).toHaveLength(1);
+    expect(asked.laid).toEqual([false]);
+    expect(own(f).landing).toBeNull();
+    expect(lane.once).toBe(false);
+    expect(f.state.hazards.filter((h) => h.attack === 'A Landing')).toEqual([]);
+  });
+
+  it('is not asked where the lane itself has no way out: the Knife Flick is played in its place', () => {
+    const asked: Asked = { lanes: [], laid: [] };
+    const f = withRing(asked);
+    reach(f, 'gore');
+    f.answer = (marks) => (marks.length === 1 ? false : undefined);
+    stage(f, middle(f), at(middle(f), 2, kitCardNumber('R3', 'When', 'within_L') / 2));
+    tick(f);
+    expect(own(f).attack).toBe('flick');
+    expect(asked).toEqual({ lanes: [], laid: [] });
+    expect(own(f).landing).toBeNull();
+  });
+
+  it('with no answer the charge is the plain one, and nothing is told', () => {
+    const asked: Asked = { lanes: [], laid: [] };
+    const f = withRing(asked, false);
+    const lane = toGore(f);
+    expect(asked.lanes).toHaveLength(1);
+    expect(asked.laid).toEqual([]);
+    expect(own(f).landing).toBeNull();
+    expect(lane.once).toBe(false);
+    expect(f.calls.wayOut.slice(-1)[0]!.marks).toHaveLength(1);
+  });
+
+  it('a rider the lane hit in this charge is not hit by the ring: the lane is spent by its first landed hit, and the ring is spent with no live tick (LA3 l.169)', () => {
+    const asked: Asked = { lanes: [], laid: [] };
+    const f = withRing(asked);
+    const lane = toGore(f);
+    const ring = hazardById(f, own(f).landing!.id);
+    expect(lane.once).toBe(true);
+    untilPhase(f, 'strike', 'gore');
+    tick(f);
+    // The rider's step spends a hazard that hits once when its hit lands (src/sim/rider, takeHits).
+    lane.phase = 'spent';
+    const seen: string[] = [];
+    until(f, () => {
+      seen.push(ring.phase);
+      return f.state.clock.tick >= ring.endAt;
+    }, 'the ring\'s end');
+    expect(seen).not.toContain('live');
+    expect(ring.phase).toBe('spent');
+    expect(own(f).phase).toBe('opening');
+  });
+
+  it('a ring whose charge arrives with the escape begun is spent with no live tick, and it rides for the gate (LA3 l.171)', () => {
+    const asked: Asked = { lanes: [], laid: [] };
+    const f = withRing(asked);
+    const lane = toGore(f);
+    const ring = hazardById(f, own(f).landing!.id);
+    untilPhase(f, 'strike', 'gore');
+    own(f).lived = f.ctx.ticks(n(f, 'runner.escape_s'));
+    const seen: string[] = [];
+    until(f, () => {
+      seen.push(ring.phase);
+      return f.state.clock.tick >= ring.endAt;
+    }, 'the ring\'s end');
+    expect(own(f).leaving).toBe(true);
+    expect(own(f).phase).toBe('gate');
+    expect(lane.phase).toBe('spent');
+    expect(seen).not.toContain('live');
+    expect(ring.phase).toBe('spent');
+  });
+
+  it('a Rise again spends the ring with the lane and forgets it', () => {
+    const asked: Asked = { lanes: [], laid: [] };
+    const f = withRing(asked);
+    const lane = toGore(f);
+    const ring = hazardById(f, own(f).landing!.id);
+    f.role.rest(f.state, f.ctx, f.fight, f.body, LIFE);
+    expect(lane.phase).toBe('spent');
+    expect(ring.phase).toBe('spent');
+    expect(own(f).landing).toBeNull();
+    ticks(f, f.ctx.ticks(LIFE) + f.ctx.ticks(n(f, 'runner.gore.travel_s')));
+    expect(ring.phase).toBe('spent');
+  });
 });

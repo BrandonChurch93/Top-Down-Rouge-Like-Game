@@ -9,7 +9,7 @@ import { TAU, cos, hypot, sin } from '../../../src/core/math';
 import { Stream } from '../../../src/core/rng';
 import { kitCard } from '../../../src/data';
 import {
-  EVENT_TYPES, MODULE_NAMES, STEER_GRID, STEPS, buildData, buildModules, createSim, firstHit, firstRideStart, hashState, killKind, moveRound,
+  CONTRACT_3_EVENTS, EVENT_TYPES, MODULE_NAMES, STEER_GRID, STEPS, buildData, buildModules, createSim, firstHit, firstRideStart, hashState, killKind, moveRound,
   resumeSim, solidGap, solidsOf, stubModules, ticksOf,
 } from '../../../src/sim/index';
 import type { InputBody, Modules, ReplayFile, RunStart, Sim, SimEvent, Solid, State, StepReport, Vec } from '../../../src/sim/index';
@@ -323,9 +323,14 @@ function stateFaults(state: State, worldTick: boolean, watch: Watch, zeros: stri
   return faults;
 }
 
-const KINDS: readonly string[] = EVENT_TYPES;
+// PICK (src/sim/contract/events.ts l.222 and the contract's README, pick 14, keep contract 3's new names
+// in CONTRACT_3_EVENTS until the sound makes one of each; the lead's order of Dec 3, 2026, 5:07 AM MT): a
+// name of either list is a kind of the contract here, and the names do not move for the bed. To undo: the
+// second list goes from this line on the day its names stand in EVENT_TYPES (CONTRACT 3B).
+const KINDS: readonly string[] = [...EVENT_TYPES, ...CONTRACT_3_EVENTS];
 
-function eventFaults(events: readonly SimEvent[], state: State): string[] {
+/** The bed's check of a tick's events: each is a kind of the contract, carries a tick that has run, and is plain data. */
+export function eventFaults(events: readonly SimEvent[], state: State): string[] {
   const faults: string[] = [];
   for (const event of events) {
     if (!KINDS.includes(event.type)) faults.push(`an event of no kind of the contract: ${String(event.type)}`);
