@@ -9,7 +9,7 @@ import {
 import type {
   CardsModule, ChestPlace, ChestsModule, Ctx, FieldModule, HandCard, InputBody, Modules, RiderModule, RunStart, State,
 } from '../../../src/sim/contract/index';
-import { createSim } from '../../../src/sim/loop/index';
+import { VIEW_UNITS_PER_L, createSim } from '../../../src/sim/loop/index';
 import type { Sim, StepReport } from '../../../src/sim/loop/index';
 
 export const data = buildData();
@@ -207,7 +207,7 @@ export class TestRider {
     const run = state.run;
     const gate = run.gateTick;
     if (run.frozen) {
-      if (++this.wait >= this.second) out.push({ type: 'thaw' }, { type: 'view', w: Math.round(state.view.h * STEER_GRID), h: Math.round(state.view.w * STEER_GRID) });
+      if (++this.wait >= this.second) out.push({ type: 'thaw' }, { type: 'view', w: Math.round(state.view.h * VIEW_UNITS_PER_L), h: Math.round(state.view.w * VIEW_UNITS_PER_L) });
       return out;
     }
     if (run.pause !== null) {

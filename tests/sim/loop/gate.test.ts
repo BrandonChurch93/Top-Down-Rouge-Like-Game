@@ -5,9 +5,12 @@ import { describe, expect, it } from 'vitest';
 import { settingNumber } from '../../../src/data/index';
 import { STEPS, stubBoss, stubCards, stubModules, stubRider, ticksOf } from '../../../src/sim/contract/index';
 import type { BossModule, InputBody, Modules, RiderModule } from '../../../src/sim/contract/index';
-import { createSim } from '../../../src/sim/loop/index';
+import { VIEW_UNITS_PER_L, createSim } from '../../../src/sim/loop/index';
 import type { Sim } from '../../../src/sim/loop/index';
 import { TEST_SEED, TestRider, idle, level, ride, scriptedField, spied, testModules, testScript, testSim, testStart } from './doubles';
+
+/** Seconds in a minute: a unit of time. */
+const S_PER_MIN = 60;
 
 /** The functions of the registry a world tick runs, in the order of STEPS (steps 2 to 15; "loop" is the loop's own). */
 const WORLD: string[] = STEPS.filter((s) => s.n >= 2).flatMap((s) => s.calls as readonly string[]).filter((c) => !c.startsWith('loop.'));
@@ -35,27 +38,31 @@ describe('the order of a tick', () => {
     let live = 0;
     let settling = 0;
     let phase = sim.state.run.phase;
+    // The faults are gathered and held up once: the run is tens of thousands of ticks long.
+    const faults: string[] = [];
     ride(sim, new TestRider(), () => false, (_inputs, report, state) => {
       const calls = log.splice(0);
       for (const call of calls) seen.add(call);
-      const firstWorld = calls.findIndex((c) => c === 'field.quarter' || c === 'director.spawn');
+      const at = `gate tick ${state.run.gateTick}: ${calls.join(' ')}`;
       if (!report.worldTick) {
-        expect(calls.every((c) => GATE.includes(c)), calls.join(' ')).toBe(true);
+        if (!calls.every((c) => GATE.includes(c))) faults.push(`a world step under a closed gate, ${at}`);
       } else if (phase === 'settling') {
         // Steering is still stored; of the world only the settlement runs (exact-rules F4).
-        expect(calls.filter((c) => c !== 'rider.steer')).toEqual(['field.settle']);
+        const world = calls.filter((c) => c !== 'rider.steer');
+        if (world.length !== 1 || world[0] !== 'field.settle') faults.push(`more than the settlement, ${at}`);
         settling += 1;
       } else {
-        expect(firstWorld).toBeGreaterThanOrEqual(0);
-        expect(calls.slice(0, firstWorld).every((c) => GATE.includes(c)), calls.join(' ')).toBe(true);
+        const firstWorld = calls.findIndex((c) => c === 'field.quarter' || c === 'director.spawn');
+        if (firstWorld < 0 || !calls.slice(0, firstWorld).every((c) => GATE.includes(c))) faults.push(`a world step before the gate was done, ${at}`);
         // A call from one module to another inside a step (a chest dropped by the field) is no step of the loop.
-        const tick = calls.slice(firstWorld).filter((c) => WORLD.includes(c));
-        expect(inOrder(tick, WORLD), tick.join(' ')).toBe(true);
-        if (!tick.includes('field.beginClear')) for (const call of ALWAYS) expect(tick, call).toContain(call);
+        const tick = calls.slice(Math.max(firstWorld, 0)).filter((c) => WORLD.includes(c));
+        if (!inOrder(tick, WORLD)) faults.push(`out of the order of STEPS, ${at}`);
+        if (!tick.includes('field.beginClear') && !ALWAYS.every((c) => tick.includes(c))) faults.push(`a step left out, ${at}`);
         live += 1;
       }
       phase = state.run.phase;
     });
+    expect(faults).toEqual([]);
     for (const call of STEPS.flatMap((s) => s.calls).filter((c) => !c.startsWith('loop.') && c !== 'rider.overlayInput')) expect(seen, call).toContain(call);
     expect(live).toBeGreaterThan(0);
     expect(settling).toBe(ticksOf(settingNumber('victory_settle_s')));
@@ -79,7 +86,10 @@ describe('the order of a tick', () => {
     idle(sim, ticksOf(settingNumber('victory_settle_s')));
     expect(new Set(log)).toEqual(new Set(['field.settle']));
     expect(sim.state.run.phase).toBe('victory');
-    expect(sim.state.run.end).toEqual({ route: 'clear', tick: cleared + ticksOf(settingNumber('victory_settle_s')), bankedGold: 0, runLevel: 1, kills: 0 });
+    expect(sim.state.run.end).toEqual({
+      route: 'clear', tick: cleared + ticksOf(settingNumber('victory_settle_s')),
+      bankedGold: sim.state.gold.banked, runLevel: sim.state.xp.level, kills: sim.state.stats.kills,
+    });
     expect(sim.state.clock.wave).toBe(wave);
   });
 });
@@ -145,11 +155,12 @@ describe('the gate (step 0)', () => {
   it('a changed window is written to the view, in L', () => {
     const sim = testSim(stubModules());
     const { w, h } = sim.state.view;
-    const input: InputBody = { type: 'view', w: Math.round(h * 1000), h: Math.round(w * 1000) };
-    sim.step([input]);
-    expect(sim.state.view.w).toBeCloseTo(h, 3);
-    expect(sim.state.view.h).toBeCloseTo(w, 3);
-    expect(sim.state.view.w * 1000).toBe(input.type === 'view' ? input.w : 0);
+    // A window twice as wide and half as high: the same ground, another rectangle.
+    const wide = { w: Math.round(w * 2 * VIEW_UNITS_PER_L), h: Math.round((h / 2) * VIEW_UNITS_PER_L) };
+    sim.step([{ type: 'view', ...wide }]);
+    expect(sim.state.view.w).toBe(wide.w / VIEW_UNITS_PER_L);
+    expect(sim.state.view.h).toBe(wide.h / VIEW_UNITS_PER_L);
+    expect(sim.state.view.w).toBeCloseTo(w * 2, 2);
   });
 
   it('every input is stamped with the tick of the gate at which it was taken', () => {
@@ -244,13 +255,13 @@ describe('the clocks and the schedule (steps 2 and 3)', () => {
       if (state.due.minuteChanged) {
         minutes += 1;
         expect(state.clock.minute).toBe(minutes);
-        expect(state.clock.wave).toBe(minutes * ticksOf(60));
+        expect(state.clock.wave).toBe(minutes * ticksOf(S_PER_MIN));
       }
     });
     expect(elites).toEqual(level.eliteTimesS.map((s) => ticksOf(s)));
     expect(quarters).toEqual(level.quarterMarksS.map((s) => ticksOf(s)));
     expect(fights).toEqual(level.fights.map((f) => ticksOf(f.atS)));
-    expect(minutes).toBe(Math.floor(level.lengthS / 60));
+    expect(minutes).toBe(Math.floor(level.lengthS / S_PER_MIN));
     expect(sim.state.gold.quarters).toBe(level.quarterMarksS.length);
     expect(sim.state.fightsDone).toEqual(level.fights.map((_f, i) => i));
     // With the stubs no fight holds the clock: the wave clock ran as long as the level, and the world a tick

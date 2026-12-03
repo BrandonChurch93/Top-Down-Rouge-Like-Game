@@ -17,7 +17,7 @@ import type {
 const S_PER_MIN = 60;
 
 /** The input `view` holds the rectangle in whole thousandths of L: a unit of the file format, not a number of the game. */
-const VIEW_UNITS_PER_L = 1000;
+export const VIEW_UNITS_PER_L = 1000;
 
 export interface SimOptions {
   /** The data; by default the data of src/data/. */
@@ -50,6 +50,11 @@ export interface Sim {
   hash(): string;
   /** The replay file of the run so far. */
   replay(): ReplayFile;
+  /**
+   * The state as it stood at the last checkpoint: a copy, kept in memory (ruling O16; exact-rules H2: "keeps
+   * the last valid commit"). resumeSim takes a run up from it.
+   */
+  saved(): State;
 }
 
 /** The ticks of the wave clock at which the level's things fall due, and the lengths the loop counts. */
@@ -86,6 +91,7 @@ class Loop implements Sim {
   private readonly inputs: InputEvent[] = [];
   private steps = 0;
   private endMarked: boolean;
+  private kept: State;
 
   constructor(
     readonly state: State,
@@ -97,6 +103,7 @@ class Loop implements Sim {
   ) {
     this.plan = planOf(state, ctx);
     this.endMarked = state.log.checkpoints.some((c) => c.why === 'end');
+    this.kept = structuredClone(state);
   }
 
   step(inputs: readonly InputBody[] = []): StepReport {
@@ -146,6 +153,10 @@ class Loop implements Sim {
       checkpoints: structuredClone(log.checkpoints),
       end: run.end === null ? null : { ...run.end },
     };
+  }
+
+  saved(): State {
+    return structuredClone(this.kept);
   }
 
   /** The checkpoint of the Ride's start (exact-rules H2), made once the modules have laid their start. */
@@ -369,6 +380,7 @@ class Loop implements Sim {
       ctx.emit({ type: 'checkpoint', why, hash });
       made.push({ ...checkpoint });
     }
+    this.kept = structuredClone(state);
     return made;
   }
 }

@@ -6,6 +6,7 @@ import { beforeAll, describe, expect, it } from 'vitest';
 import { settingNumber } from '../../../src/data/index';
 import { hashState, stubModules, stubRider, ticksOf } from '../../../src/sim/contract/index';
 import type { Checkpoint, CheckpointWhy, InputBody, Modules, RiderModule, SimEvent } from '../../../src/sim/contract/index';
+import { resumeSim } from '../../../src/sim/loop/index';
 import { TestRider, idle, level, ride, testModules, testScript, testSim } from './doubles';
 
 const ROOT = join(import.meta.dirname, '..', '..', '..');
@@ -38,7 +39,9 @@ beforeAll(() => {
   ride(sim, new TestRider(), () => false, (inputs, report, state) => {
     const overlay = state.run.overlay;
     calls.push({
-      inputs, events: report.events, checkpoints: report.checkpoints, worldTick: report.worldTick, hash: hashState(state),
+      inputs, events: report.events, checkpoints: report.checkpoints, worldTick: report.worldTick,
+      // The hash is taken anew only where a checkpoint was made: the run is tens of thousands of calls long.
+      hash: report.checkpoints.length > 0 ? hashState(state) : '',
       tick: state.clock.tick, wave: state.clock.wave, gateTick: state.run.gateTick, pausedBefore: paused,
       overlay: overlay === null ? null : overlay.kind, handOp: overlay !== null && overlay.kind === 'hand' ? overlay.op : null,
     });
@@ -146,6 +149,33 @@ describe('the checkpoints of a run (exact-rules H2)', () => {
   it('the last is the end of the run, once', () => {
     expect(log[log.length - 1]!.why).toBe('end');
     expect(log.filter((c) => c.why === 'end').length).toBe(1);
+  });
+});
+
+describe('the state kept at a checkpoint (ruling O16: in memory in Phase 1)', () => {
+  it.each(['beforeChest', 'beforeHand', 'bossWarning', 'livePlay'] as const)('kept at a "%s", taken up and given the inputs that followed, goes on to the same checkpoints and the same end', (why) => {
+    const whole = testSim();
+    ride(whole);
+    const file = whole.replay();
+    const at = file.checkpoints.filter((c) => c.why === why).pop()!.gateTick;
+    const byTick = new Map<number, InputBody[]>();
+    for (const input of file.inputs) byTick.set(input.tick, [...(byTick.get(input.tick) ?? []), input]);
+    const inputsOf = (tick: number): InputBody[] => byTick.get(tick) ?? [];
+
+    const first = testSim();
+    for (let tick = 0; tick < at; tick++) first.step(inputsOf(tick));
+    // Play on past the checkpoint: what is kept is the state of the checkpoint, not the state of now.
+    const kept = first.saved();
+    expect(kept.run.gateTick).toBe(at);
+    expect(hashState(kept)).toBe(file.checkpoints.filter((c) => c.why === why).pop()!.hash);
+    first.step(inputsOf(at));
+    if (first.state.log.checkpoints.length === kept.log.checkpoints.length) expect(first.saved()).toEqual(kept);
+
+    const taken = resumeSim(kept, testModules());
+    for (let tick = at; tick < file.steps; tick++) taken.step(inputsOf(tick));
+    expect(taken.state.log.checkpoints).toEqual(file.checkpoints);
+    expect(taken.state.run.end).toEqual(file.end);
+    expect(taken.hash()).toBe(whole.hash());
   });
 });
 
