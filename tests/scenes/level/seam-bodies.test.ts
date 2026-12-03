@@ -8,7 +8,7 @@ import type { WorldPainter } from '../../../src/contracts/world';
 import { planTable, settingNumber } from '../../../src/data/index';
 import { ticksOf } from '../../../src/sim/contract/index';
 import type { Enemy, SimEvent, State } from '../../../src/sim/contract/index';
-import { deadBodyListedS, facingDeadShare, facingHoldS } from '../../../src/scenes/level/bodies';
+import { BodyMoments, FIGHT_FORMS, deadBodyListedS, deadBodyListedTicks, deadFightBodyListedS, facingDeadShare, facingHoldS } from '../../../src/scenes/level/bodies';
 import { demoScene } from '../../../src/scenes/level/dev/demo-state';
 import { bodyLook } from '../../../src/scenes/level/kinds';
 import type { DrawItem } from '../../../src/scenes/level/kinds';
@@ -46,6 +46,63 @@ describe('the moment of a body on the scene\'s item', () => {
     expect(lengths).toContain(deadBodyListedS());
     expect(facingDeadShare()).toBe(settingNumber('facing_flip_deadzone'));
     expect(facingHoldS()).toBe(settingNumber('facing_flip_s'));
+  });
+
+  it('lists a dead body of a fight, a giant or a boss, for the lord\'s death and never shorter than a regular\'s (R20)', () => {
+    expect(deadFightBodyListedS()).toBe(Math.max(settingNumber('lord_death_s'), deadBodyListedS()));
+    expect(deadFightBodyListedS()).toBeGreaterThan(deadBodyListedS());
+    const state = demoScene(aspectOf(PHASE_1_WINDOWS[0])).state;
+    const forms = [...new Set(state.enemies.map((e) => e.form))];
+    for (const form of FIGHT_FORMS) expect(forms, form).toContain(form);
+    expect(forms.some((form) => !FIGHT_FORMS.includes(form))).toBe(true);
+    const moments = new BodyMoments();
+    const tick = state.clock.tick;
+    for (const form of forms) {
+      const body = state.enemies.find((e) => e.form === form)!;
+      const dead = moments.killed(body.id, tick, body.pos.x, body.pos.y, body, state.rider.pos.x)!;
+      const ticks = ticksOf(FIGHT_FORMS.includes(form) ? deadFightBodyListedS() : deadBodyListedS());
+      expect(deadBodyListedTicks(form), form).toBe(ticks);
+      expect([dead.form, dead.at, dead.until], form).toEqual([form, tick, tick + ticks]);
+    }
+  });
+
+  it('keeps a dead boss on the list for a painter through the whole of its time, and the regular beside it for its own', () => {
+    const asked = new Map<number, number>();
+    paintBodies((item) => {
+      const it = item as DrawItem;
+      if (it.deadAt !== undefined) asked.set(it.id, (asked.get(it.id) ?? 0) + 1);
+    });
+    const state = demoScene(aspectOf(PHASE_1_WINDOWS[0])).state;
+    const model = new SceneModel();
+    model.tick(state, []);
+    const boss = state.enemies.find((e) => e.form === 'boss')!;
+    const plain = state.enemies.find((e) => !FIGHT_FORMS.includes(e.form) && e.form === 'regular')!;
+    const weapon = state.meta.start.loadout.starter;
+    state.clock.tick++;
+    const at = state.clock.tick;
+    const kills: SimEvent[] = [boss, plain].map((e) => ({ type: 'enemyKilled', tick: at, id: e.id, body: e.body, form: e.form, weapon, credit: true, pos: { ...e.pos } }));
+    boss.gone = true;
+    plain.gone = true;
+    model.tick(state, kills);
+    state.enemies = state.enemies.filter((e) => !e.gone);
+    const long = deadBodyListedTicks('boss');
+    const short = deadBodyListedTicks('regular');
+    expect(long).toBeGreaterThan(short);
+    for (let n = 0; n <= long; n++) {
+      const list = copy(model.list(state, 0));
+      const here = (id: number): DrawItem | undefined => list.find((item) => item.kind === 'enemy' && item.id === id);
+      expect(here(boss.id) !== undefined, `the boss, ${n} ticks dead`).toBe(n < long);
+      expect(here(plain.id) !== undefined, `the regular, ${n} ticks dead`).toBe(n < short);
+      if (n < long) {
+        const item = here(boss.id)!;
+        expect([item.deadAt, item.form, item.x, item.y]).toEqual([at, 'boss', boss.pos.x, boss.pos.y]);
+        const rec = recorder();
+        expect(layItem(item, rec.sink)).toBe(true);
+      }
+      state.clock.tick++;
+      model.tick(state, []);
+    }
+    expect(asked.get(boss.id)).toBe(long);
   });
 
   it('says of a living body its speed, the tick it came on screen and the tick of its last unguarded hit', () => {
@@ -109,6 +166,7 @@ describe('the moment of a body on the scene\'s item', () => {
     const model = new SceneModel();
     const state = run.dev.state;
     const listed = ticksOf(deadBodyListedS());
+    const listedOf = (form: string): number => deadBodyListedTicks(form as Enemy['form']);
     const kills: { id: number; tick: number; x: number; y: number; form: string; radius: number; seenFor: number }[] = [];
     for (let n = 0; n < STEPS; n++) {
       // The body the run kills next is its last: what the scene must remember of it is read before it goes.
@@ -123,7 +181,7 @@ describe('the moment of a body on the scene\'s item', () => {
         const kill = kills.find((k) => k.id === item.id)!;
         expect(kill).toBeDefined();
         expect(item.deadAt).toBe(kill.tick);
-        expect(now).toBeLessThan(kill.tick + listed);
+        expect(now).toBeLessThan(kill.tick + listedOf(kill.form));
         expect([item.x, item.y, item.size, item.form, item.speed]).toEqual([kill.x, kill.y, kill.radius, kill.form, 0]);
         kill.seenFor++;
         // The scene lays the painter's parts and nothing of its own over a dead body, whatever its form.
@@ -142,10 +200,10 @@ describe('the moment of a body on the scene\'s item', () => {
     }
     expect(kills.length).toBeGreaterThan(1);
     // A death that began and ended inside the ride and stayed in the view was listed on every tick of its time.
-    const whole = kills.filter((k) => k.seenFor > 0 && k.tick + listed <= state.clock.tick);
+    const whole = kills.filter((k) => k.seenFor > 0 && k.tick + listedOf(k.form) <= state.clock.tick);
     expect(whole.length).toBeGreaterThan(0);
-    expect(Math.max(...whole.map((k) => k.seenFor))).toBe(listed);
-    for (const k of whole) expect(k.seenFor).toBeLessThanOrEqual(listed);
+    expect(Math.max(...whole.filter((k) => listedOf(k.form) === listed).map((k) => k.seenFor))).toBe(listed);
+    for (const k of whole) expect(k.seenFor).toBeLessThanOrEqual(listedOf(k.form));
     // The painter was handed the dead body itself: its death's tick, and no speed.
     expect(asked.length).toBeGreaterThan(0);
     for (const item of asked) expect([item.deadAt !== undefined, item.speed]).toEqual([true, 0]);

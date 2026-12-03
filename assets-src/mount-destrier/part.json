@@ -1,0 +1,389 @@
+{
+  "part": "mount-destrier",
+  "pack": "common",
+  "size": {
+    "px": 337,
+    "L": 1,
+    "pick": "game-plan/BALANCE-feel.md l.19: the horse body, rump to muzzle, is 1 L, and no setting holds it; 337 px is the standing horse (key halt-1) from rump to muzzle on the tool's sheet, measured by assets-src/rider/build-rig.py; mane and tail are scaled to it there."
+  },
+  "frames": [
+    {
+      "name": "horse-gallop-1",
+      "file": "keys/horse-gallop-1.png",
+      "anchor": [
+        178.54,
+        266.39
+      ],
+      "from": "original/t2_horse.png"
+    },
+    {
+      "name": "edge-horse-gallop-1",
+      "file": "edge/horse-gallop-1.png",
+      "anchor": [
+        178.54,
+        266.39
+      ],
+      "from": "original/t2_horse.png"
+    },
+    {
+      "name": "flash-horse-gallop-1",
+      "file": "flash/horse-gallop-1.png",
+      "anchor": [
+        178.54,
+        266.39
+      ],
+      "from": "original/t2_horse.png"
+    },
+    {
+      "name": "horse-gallop-2",
+      "file": "keys/horse-gallop-2.png",
+      "anchor": [
+        176.4,
+        269.0
+      ],
+      "from": "original/t2_horse.png"
+    },
+    {
+      "name": "edge-horse-gallop-2",
+      "file": "edge/horse-gallop-2.png",
+      "anchor": [
+        176.4,
+        269.0
+      ],
+      "from": "original/t2_horse.png"
+    },
+    {
+      "name": "flash-horse-gallop-2",
+      "file": "flash/horse-gallop-2.png",
+      "anchor": [
+        176.4,
+        269.0
+      ],
+      "from": "original/t2_horse.png"
+    },
+    {
+      "name": "horse-gallop-3",
+      "file": "keys/horse-gallop-3.png",
+      "anchor": [
+        258.99,
+        233.0
+      ],
+      "from": "original/t2_horse.png"
+    },
+    {
+      "name": "edge-horse-gallop-3",
+      "file": "edge/horse-gallop-3.png",
+      "anchor": [
+        258.99,
+        233.0
+      ],
+      "from": "original/t2_horse.png"
+    },
+    {
+      "name": "flash-horse-gallop-3",
+      "file": "flash/horse-gallop-3.png",
+      "anchor": [
+        258.99,
+        233.0
+      ],
+      "from": "original/t2_horse.png"
+    },
+    {
+      "name": "horse-gallop-4",
+      "file": "keys/horse-gallop-4.png",
+      "anchor": [
+        235.56,
+        261.0
+      ],
+      "from": "original/t2_horse.png"
+    },
+    {
+      "name": "edge-horse-gallop-4",
+      "file": "edge/horse-gallop-4.png",
+      "anchor": [
+        235.56,
+        261.0
+      ],
+      "from": "original/t2_horse.png"
+    },
+    {
+      "name": "flash-horse-gallop-4",
+      "file": "flash/horse-gallop-4.png",
+      "anchor": [
+        235.56,
+        261.0
+      ],
+      "from": "original/t2_horse.png"
+    },
+    {
+      "name": "horse-gallop-5",
+      "file": "keys/horse-gallop-5.png",
+      "anchor": [
+        201.52,
+        278.0
+      ],
+      "from": "original/t2_horse.png"
+    },
+    {
+      "name": "edge-horse-gallop-5",
+      "file": "edge/horse-gallop-5.png",
+      "anchor": [
+        201.52,
+        278.0
+      ],
+      "from": "original/t2_horse.png"
+    },
+    {
+      "name": "flash-horse-gallop-5",
+      "file": "flash/horse-gallop-5.png",
+      "anchor": [
+        201.52,
+        278.0
+      ],
+      "from": "original/t2_horse.png"
+    },
+    {
+      "name": "horse-gallop-6",
+      "file": "keys/horse-gallop-6.png",
+      "anchor": [
+        178.66,
+        283.25
+      ],
+      "from": "original/t2_horse.png"
+    },
+    {
+      "name": "edge-horse-gallop-6",
+      "file": "edge/horse-gallop-6.png",
+      "anchor": [
+        178.66,
+        283.25
+      ],
+      "from": "original/t2_horse.png"
+    },
+    {
+      "name": "flash-horse-gallop-6",
+      "file": "flash/horse-gallop-6.png",
+      "anchor": [
+        178.66,
+        283.25
+      ],
+      "from": "original/t2_horse.png"
+    },
+    {
+      "name": "horse-halt-1",
+      "file": "keys/horse-halt-1.png",
+      "anchor": [
+        179.0,
+        323.0
+      ],
+      "from": "original/t2_horse.png"
+    },
+    {
+      "name": "edge-horse-halt-1",
+      "file": "edge/horse-halt-1.png",
+      "anchor": [
+        179.0,
+        323.0
+      ],
+      "from": "original/t2_horse.png"
+    },
+    {
+      "name": "flash-horse-halt-1",
+      "file": "flash/horse-halt-1.png",
+      "anchor": [
+        179.0,
+        323.0
+      ],
+      "from": "original/t2_horse.png"
+    },
+    {
+      "name": "horse-halt-2",
+      "file": "keys/horse-halt-2.png",
+      "anchor": [
+        174.65,
+        279.0
+      ],
+      "from": "original/t2_horse.png"
+    },
+    {
+      "name": "edge-horse-halt-2",
+      "file": "edge/horse-halt-2.png",
+      "anchor": [
+        174.65,
+        279.0
+      ],
+      "from": "original/t2_horse.png"
+    },
+    {
+      "name": "flash-horse-halt-2",
+      "file": "flash/horse-halt-2.png",
+      "anchor": [
+        174.65,
+        279.0
+      ],
+      "from": "original/t2_horse.png"
+    },
+    {
+      "name": "mane-1",
+      "file": "keys/mane-1.png",
+      "anchor": [
+        157.8,
+        25.74
+      ],
+      "from": "original/t2_mane.png"
+    },
+    {
+      "name": "edge-mane-1",
+      "file": "edge/mane-1.png",
+      "anchor": [
+        157.8,
+        25.74
+      ],
+      "from": "original/t2_mane.png"
+    },
+    {
+      "name": "flash-mane-1",
+      "file": "flash/mane-1.png",
+      "anchor": [
+        157.8,
+        25.74
+      ],
+      "from": "original/t2_mane.png"
+    },
+    {
+      "name": "mane-2",
+      "file": "keys/mane-2.png",
+      "anchor": [
+        150.52,
+        30.61
+      ],
+      "from": "original/t2_mane.png"
+    },
+    {
+      "name": "edge-mane-2",
+      "file": "edge/mane-2.png",
+      "anchor": [
+        150.52,
+        30.61
+      ],
+      "from": "original/t2_mane.png"
+    },
+    {
+      "name": "flash-mane-2",
+      "file": "flash/mane-2.png",
+      "anchor": [
+        150.52,
+        30.61
+      ],
+      "from": "original/t2_mane.png"
+    },
+    {
+      "name": "mane-3",
+      "file": "keys/mane-3.png",
+      "anchor": [
+        163.92,
+        27.53
+      ],
+      "from": "original/t2_mane.png"
+    },
+    {
+      "name": "edge-mane-3",
+      "file": "edge/mane-3.png",
+      "anchor": [
+        163.92,
+        27.53
+      ],
+      "from": "original/t2_mane.png"
+    },
+    {
+      "name": "flash-mane-3",
+      "file": "flash/mane-3.png",
+      "anchor": [
+        163.92,
+        27.53
+      ],
+      "from": "original/t2_mane.png"
+    },
+    {
+      "name": "tail-1",
+      "file": "keys/tail-1.png",
+      "anchor": [
+        140.05,
+        49.93
+      ],
+      "from": "original/t1_manetail.png"
+    },
+    {
+      "name": "edge-tail-1",
+      "file": "edge/tail-1.png",
+      "anchor": [
+        140.05,
+        49.93
+      ],
+      "from": "original/t1_manetail.png"
+    },
+    {
+      "name": "flash-tail-1",
+      "file": "flash/tail-1.png",
+      "anchor": [
+        140.05,
+        49.93
+      ],
+      "from": "original/t1_manetail.png"
+    },
+    {
+      "name": "tail-2",
+      "file": "keys/tail-2.png",
+      "anchor": [
+        145.15,
+        32.26
+      ],
+      "from": "original/t1_manetail.png"
+    },
+    {
+      "name": "edge-tail-2",
+      "file": "edge/tail-2.png",
+      "anchor": [
+        145.15,
+        32.26
+      ],
+      "from": "original/t1_manetail.png"
+    },
+    {
+      "name": "flash-tail-2",
+      "file": "flash/tail-2.png",
+      "anchor": [
+        145.15,
+        32.26
+      ],
+      "from": "original/t1_manetail.png"
+    },
+    {
+      "name": "tail-3",
+      "file": "keys/tail-3.png",
+      "anchor": [
+        143.45,
+        30.67
+      ],
+      "from": "original/t1_manetail.png"
+    },
+    {
+      "name": "edge-tail-3",
+      "file": "edge/tail-3.png",
+      "anchor": [
+        143.45,
+        30.67
+      ],
+      "from": "original/t1_manetail.png"
+    },
+    {
+      "name": "flash-tail-3",
+      "file": "flash/tail-3.png",
+      "anchor": [
+        143.45,
+        30.67
+      ],
+      "from": "original/t1_manetail.png"
+    }
+  ]
+}

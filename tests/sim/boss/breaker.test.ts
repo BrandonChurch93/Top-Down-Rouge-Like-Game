@@ -5,6 +5,11 @@
 // Every expected number is read from the settings or from the plan's own line (plan-kit.ts).
 import { describe, expect, it } from 'vitest';
 import { NEAR, at, bossBody, bossFixture, enter, events, hazard, hit, inside, own, phaseLog, planNumber, radians, rideRound, rideTo, tick, untilPhase } from './helpers';
+import { breakerSeams, breakerSign } from '../../../src/sim/boss/breaker';
+import { WRONG_FOOT_KEY, wrongFoot, wrongFootOwn } from '../../../src/sim/boss/breaker-la1';
+import { breakerSigns } from '../../../src/sim/boss/roles';
+import { levels } from '../../../src/data/index';
+import type { LevelId } from '../../../src/sim/contract/index';
 import type { BossFixture } from './helpers';
 
 /** A hit a test builds: any amount under the boss's health; no number of the game. */
@@ -361,15 +366,17 @@ describe('Wrong Foot (boss-cards/LA1-borderland-keep.md, the Ogre\'s signature)'
     const step = perTick(f, 7 / 3);
     let turned = 0;
     let moves = 0;
-    while (own(f).phase !== 'wrongFoot' && moves < window) {
+    while (own(f).phase !== 'earned' && moves < window) {
       rideRound(f, away(f), bearing(f) + step);
       tick(f);
       moves += 1;
       // The Ogre faced the rider on the tick its recovery began, so every step since is a turn.
       turned += step;
-      if (own(f).phase !== 'wrongFoot') expect(turned).toBeLessThanOrEqual(limit + NEAR);
+      if (own(f).phase !== 'earned') expect(turned).toBeLessThanOrEqual(limit + NEAR);
     }
-    expect(own(f).phase).toBe('wrongFoot');
+    expect(own(f).phase).toBe('earned');
+    // The frame names the signature whose opening it stands in.
+    expect(own(f).sign).toBe(wrongFoot().name);
     expect(turned).toBeGreaterThan(limit);
     expect(turned - step).toBeLessThanOrEqual(limit + NEAR);
     expect(moves).toBeLessThan(window);
@@ -380,12 +387,13 @@ describe('Wrong Foot (boss-cards/LA1-borderland-keep.md, the Ogre\'s signature)'
     // It takes the opening bonus while it kneels.
     expect(hit(f, HIT).dealt).toBeCloseTo(HIT * (1 + f.data.number('open_bonus_boss')));
     // The rest is used up: the next attack's tell starts as the opening ends.
-    const log = phaseLog(f, () => own(f).phase !== 'wrongFoot');
+    const log = phaseLog(f, () => own(f).phase !== 'earned');
     expect(log.length).toBe(1);
     expect(log[0]!.ticks).toBe(open);
     expect(own(f).phase).toBe('tell');
     expect(own(f).step).toBe(1);
     expect(f.state.boss!.open).toBe(false);
+    expect(own(f).sign).toBe('');
     // No harmful area is made by the stumble.
     expect(f.state.hazards.filter((h) => h.phase !== 'spent').length).toBe(1);
   });
@@ -397,7 +405,7 @@ describe('Wrong Foot (boss-cards/LA1-borderland-keep.md, the Ogre\'s signature)'
     const step = perTick(f, 1 / 2);
     circle(f, step, f.ctx.ticks(f.data.number('level_length_s')), () => own(f).phase === 'tell');
     expect(own(f).phase).toBe('tell');
-    expect(own(f).tripped).toBe(false);
+    expect(wrongFootOwn(f.state.boss!).tripped).toBe(false);
     expect(events(f, 'bossOpen')).toEqual([]);
   });
 
@@ -411,7 +419,7 @@ describe('Wrong Foot (boss-cards/LA1-borderland-keep.md, the Ogre\'s signature)'
       side = -side;
       tick(f);
     }
-    expect(own(f).tripped).toBe(false);
+    expect(wrongFootOwn(f.state.boss!).tripped).toBe(false);
     expect(own(f).phase).toBe('tell');
   });
 
@@ -421,20 +429,20 @@ describe('Wrong Foot (boss-cards/LA1-borderland-keep.md, the Ogre\'s signature)'
     const window = f.ctx.ticks(f.data.number('ogre.wrongfoot_window_s'));
     untilPhase(f, 'tell', 'charge');
     circle(f, step, window, () => own(f).phase !== 'tell');
-    expect(own(f).tripped).toBe(false);
+    expect(wrongFootOwn(f.state.boss!).tripped).toBe(false);
     // Back to the ring's middle, in the lane, so that the loop goes on to the Smash.
     rideTo(f, { x: f.state.boss!.ring!.x, y: f.state.boss!.ring!.y });
     untilPhase(f, 'tell', 'smash');
     circle(f, step, window, () => own(f).phase !== 'tell');
     untilPhase(f, 'recovery', 'smash');
     circle(f, step, window, () => own(f).phase !== 'recovery');
-    expect(own(f).tripped).toBe(false);
+    expect(wrongFootOwn(f.state.boss!).tripped).toBe(false);
     untilPhase(f, 'strike', 'quake');
     circle(f, step, window, () => own(f).phase !== 'strike');
-    expect(own(f).tripped).toBe(false);
+    expect(wrongFootOwn(f.state.boss!).tripped).toBe(false);
     untilPhase(f, 'opening');
     circle(f, step, f.ctx.ticks(f.data.number('boss_opening_s')), () => own(f).phase !== 'opening');
-    expect(own(f).tripped).toBe(false);
+    expect(wrongFootOwn(f.state.boss!).tripped).toBe(false);
     expect(own(f).loop).toBe(1);
   });
 
@@ -443,21 +451,21 @@ describe('Wrong Foot (boss-cards/LA1-borderland-keep.md, the Ogre\'s signature)'
     const step = perTick(f, 2);
     const loopLength = f.ctx.ticks(f.data.number('level_length_s'));
     untilPhase(f, 'recovery', 'charge');
-    circle(f, step, loopLength, () => own(f).phase === 'wrongFoot');
-    expect(own(f).phase).toBe('wrongFoot');
+    circle(f, step, loopLength, () => own(f).phase === 'earned');
+    expect(own(f).phase).toBe('earned');
     // The rider keeps circling for the rest of the loop: no second trip.
     let trips = 1;
     let was = own(f).phase;
     while (own(f).loop === 0) {
       rideRound(f, away(f), bearing(f) + step);
       tick(f);
-      if (own(f).phase === 'wrongFoot' && was !== 'wrongFoot') trips += 1;
+      if (own(f).phase === 'earned' && was !== 'earned') trips += 1;
       was = own(f).phase;
     }
     expect(trips).toBe(1);
     // The next loop: it can trip again, in a rest or a recovery that is not open.
-    circle(f, step, loopLength, () => own(f).phase === 'wrongFoot');
-    expect(own(f).phase).toBe('wrongFoot');
+    circle(f, step, loopLength, () => own(f).phase === 'earned');
+    expect(own(f).phase).toBe('earned');
     expect(own(f).loop).toBe(1);
   });
 
@@ -470,8 +478,72 @@ describe('Wrong Foot (boss-cards/LA1-borderland-keep.md, the Ogre\'s signature)'
       // Close enough for the giant to play its loop.
       rideRound(f, bossBody(f).radius + f.data.number('rider_body_radius_L'), bearing(f) + step);
       tick(f);
-      if ((own(f).phase as string) === 'wrongFoot') tripped = true;
+      if ((own(f).phase as string) === 'earned') tripped = true;
     }
     expect(tripped).toBe(false);
+  });
+
+  it('Wrong Foot is the Breaker of land 1\'s alone: the Breaker of every other land plays the kit, turned as fast, and never trips', () => {
+    let fights = 0;
+    for (const land of levels) {
+      if (land.number === wrongFoot().land) continue;
+      for (const strong of [false, true]) {
+        // The first fight of the land's Breaker, in its plain and in its stronger form.
+        let where: { level: LevelId; fight: number } | null = null;
+        for (const lv of land.levels) {
+          const at = lv.fights.findIndex((x) => x.role === 'Breaker' && x.strongerForm === strong);
+          if (at >= 0) {
+            where = { level: `LA${land.number}.${lv.level}`, fight: at };
+            break;
+          }
+        }
+        if (where === null) continue;
+        fights += 1;
+        const f = bossFixture({ level: where.level });
+        enter(f, where.fight);
+        expect(f.state.boss!.own[WRONG_FOOT_KEY], where.level).toBeUndefined();
+        const step = perTick(f, 7 / 3);
+        const opens: number[] = [];
+        while (own(f).loop === 0) {
+          rideRound(f, away(f), bearing(f) + step);
+          tick(f);
+          expect(own(f).phase, where.level).not.toBe('earned');
+          if (f.state.boss!.open) opens.push(f.state.clock.tick);
+        }
+        expect(own(f).sign).toBe('');
+        // It was open in its loop's own opening and at no other time (the Smash's open recovery is the kit's,
+        // played only where the rider is in its range).
+        expect(opens.length, where.level).toBeGreaterThan(0);
+      }
+    }
+    // The data holds a Breaker in other lands, or the test said nothing.
+    expect(fights).toBeGreaterThan(0);
+    console.log(`Wrong Foot: ${fights} first fights of the Breaker of other lands (plain and stronger) played a whole loop without a trip`);
+  });
+});
+
+describe('the signatures of the Breaker (breaker.ts; BOSS-CARD-FORMAT.md l.46)', () => {
+  it('there is at most one a land, each under a key of its own, and the frame finds it by its land', () => {
+    const signs = breakerSigns();
+    expect(new Set(signs.map((s) => s.land)).size).toBe(signs.length);
+    expect(new Set(signs.map((s) => s.key)).size).toBe(signs.length);
+    for (const sign of signs) {
+      expect(sign.role).toBe('Breaker');
+      expect(breakerSign(signs, sign.land)).toBe(sign);
+      expect(breakerSeams(signs, sign.land)).toBe(sign.seams);
+      // The land has a Breaker in the data.
+      const land = levels.find((l) => l.number === sign.land)!;
+      expect(land.levels.some((lv) => lv.fights.some((x) => x.role === 'Breaker'))).toBe(true);
+    }
+    // A land with no signature among those handed in: the plain kit.
+    expect(breakerSign([], wrongFoot().land)).toBeNull();
+    expect(breakerSeams([], wrongFoot().land)).toBeNull();
+  });
+
+  it('the state of Wrong Foot is laid on the tick the Ogre stands in the ring, and is plain data', () => {
+    const f = ogre();
+    const laid = wrongFootOwn(f.state.boss!);
+    expect(laid).toEqual({ face: 0, faceSet: false, turns: [], tripped: false });
+    expect(JSON.parse(JSON.stringify(f.state.boss!.own))).toEqual(f.state.boss!.own);
   });
 });

@@ -5,8 +5,18 @@ import type { WorldItem, WorldPainter, WorldSink } from '../../contracts/world';
 import { settingWord } from '../../data/settings';
 import { ANY, paint, register, unregister } from '../index';
 import { PACK, TILE_L, UNDER, floor } from './layout';
+import { paintSolids } from './solids';
+import { paintThings } from './things';
 
 const WHITE = 0xffffff;
+
+/**
+ * The grounds this floor answers for, by the look of the ground's item: the code of the land the level lies
+ * in (src/contracts/world.ts; the scene's SCENE 17), and '' where no level stands behind the ground (and on a
+ * scene that gives no code yet). Never every land: another land's ground keeps the scene's own stand-in until
+ * its own floor is painted and named here by its own code.
+ */
+export const LANDS: readonly string[] = ['LA1', ''];
 
 /** The field: one box in the base's mean colour, the base mirrored and repeated in its two layers, then the land's decals. */
 export const paintGround: WorldPainter = (item: WorldItem, sink: WorldSink): void => {
@@ -21,19 +31,24 @@ export const paintGround: WorldPainter = (item: WorldItem, sink: WorldSink): voi
 };
 
 /**
- * Name the floor's painter for every ground, for as long as the pack that holds its frames stands (`paint` of
- * src/world/index.ts: the line enters the register when the pack is entered and leaves it with the pack).
+ * Name the floor's painter for the ground of its own land (LANDS) and the painters of the things on it, for as long as the pack
+ * that holds their frames stands (`paint` of src/world/index.ts: a line enters the register when the pack is
+ * entered and leaves it with the pack). The one call the app's install function owes to the floors.
  */
 export function paintFloors(): void {
-  paint(PACK, 'ground', ANY, ANY, paintGround);
+  for (const land of LANDS) paint(PACK, 'ground', land, ANY, paintGround);
+  // the things that lie on it (things.ts): the props, the gems, the gold
+  paintThings();
+  // the solid props that stand on it (solids.ts): the pillar, the tower, the wall
+  paintSolids();
 }
 
 /** Name it outright, with no pack (a test, a dev page that brings its own textures). */
 export function registerFloors(): void {
-  register('ground', ANY, ANY, paintGround);
+  for (const land of LANDS) register('ground', land, ANY, paintGround);
 }
 
 /** Take it back (a test, a dev page). */
 export function unregisterFloors(): void {
-  unregister('ground', ANY, ANY);
+  for (const land of LANDS) unregister('ground', land, ANY);
 }
