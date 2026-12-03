@@ -143,26 +143,30 @@ export interface RiderMoment {
   from: number | undefined;
   /**
    * The tick the safety his last hit began ends (the rules' `rider.safetyUntil` as that hit set it:
-   * `safety_after_hit_s` or `lord_hit_grace_s`): the item's `endAt`, asked of the scene (kit/REQUESTS.md R63).
-   * Absent until the scene gives it; the outline then ends `safety_after_hit_s` after `hitAt` (HurtPlan).
+   * `safety_after_hit_s` or `lord_hit_grace_s`): the item's `endAt`, asked of the scene (kit/REQUESTS.md R63;
+   * the scene's builder's SCENE 29 gives it wherever it gives `hitAt`). Absent where the scene gives none:
+   * the outline then ends `safety_after_hit_s` after `hitAt` (HurtPlan).
    */
   end: number | undefined;
   /**
    * True while Reduce Motion is on: the outline holds one width and he is not thrown (GAME-PLAN-settings.md
-   * l.96, l.97; addendum 012 rule 7). Asked of the scene in the same line (R63); the word is the scene's
-   * builder's to name, and until it has a name `momentOf` answers false.
+   * l.96, l.97; addendum 012 rule 7). The scene's word for it (R63, SCENE 29) is the bit `reduceMotion` of the
+   * item's `flags`.
    */
   steady: boolean;
 }
 export function momentOf(item: WorldItem): RiderMoment {
   const from = (item as { turnFrom?: unknown }).turnFrom;
-  // PICK, a stopgap (the lead's word of 9:41 AM MT, Dec 3, 2026; kit/REQUESTS.md R63): the scene's rider gives
-  // no `endAt` and no word of Reduce Motion yet, so `end` is absent and `steady` false on every item of the
-  // scene today. `endAt` is read as soon as it is given. To undo the rest: read the scene's word here in the
-  // place of `false`, once R63 has named it.
+  // PICK, a stopgap (the lead's word of 9:41 AM MT, Dec 3, 2026; kit/REQUESTS.md R63): on a tree whose scene
+  // gives no `endAt` the outline lasts `safety_after_hit_s` from `hitAt`, and on a tree whose `FLAG`
+  // (src/world/sheets/words.ts, the sheets' owner's) holds no `reduceMotion` no item is steady: he pulses and is
+  // thrown under every setting. The bit is read by its name and never typed here, so both end by themselves
+  // when the scene's rev and the sheets' word are on one tree. To undo then: the cast below, for `world.FLAG`'s own name.
+  const bit = (world.FLAG as { reduceMotion?: number }).reduceMotion;
   return {
     speed: item.speed, hitAt: item.hitAt, since: item.since, before: item.sinceBefore,
-    from: typeof from === 'number' ? from : undefined, end: item.endAt, steady: false,
+    from: typeof from === 'number' ? from : undefined, end: item.endAt,
+    steady: bit !== undefined && (item.flags & bit) !== 0,
   };
 }
 

@@ -350,7 +350,7 @@ describe('the painter of the knight on the Destrier', () => {
     expect(hurtWidth(lord, 300 + grace / 2, h)).toBeCloseTo(hurtWidth(bare, 300 + safety / 2, h), 12);
   });
 
-  it('holds one width from start to end and throws him nowhere where the moment is steady (Reduce Motion); the scene has no word of it yet, so no item of today is steady', () => {
+  it('holds one width from start to end and throws him nowhere where the moment is steady (Reduce Motion): the bit reduceMotion of the item\'s flags, read by its name where FLAG holds it, and no item is steady where FLAG holds none', () => {
     const m = { ...momentOf(item({ hitAt: 300, angle: 2 })), steady: true };
     const widths = new Set<number>();
     for (let now = 300; now < 300 + safety; now += QUARTER) widths.add(hurtWidth(m, now, h));
@@ -362,6 +362,15 @@ describe('the painter of the knight on the Destrier', () => {
     expect([still.dx, still.dy]).toEqual([0, 0]);
     expect(still.hurt).toBe([...widths][0]);
     expect(momentOf(item({ hitAt: 300 })).steady).toBe(false);
+    const bit = (FLAG as { reduceMotion?: number }).reduceMotion;
+    const all = Object.values(FLAG as unknown as Record<string, number>).reduce((x, y) => x | y, 0);
+    if (bit === undefined) {
+      expect(momentOf(item({ hitAt: 300, flags: all })).steady).toBe(false);
+    } else {
+      expect(momentOf(item({ hitAt: 300, flags: bit })).steady).toBe(true);
+      expect(momentOf(item({ hitAt: 300, flags: all & ~bit })).steady).toBe(false);
+      expect([poseAt(item({ hitAt: 300, angle: 2, flags: bit }), 300).dx, poseAt(item({ hitAt: 300, angle: 2, flags: bit }), 300).dy]).toEqual([0, 0]);
+    }
   });
 
   it('draws the outline on his own picture, under his layers and never on the floor: every layer\'s white shape laid round its place, the dark line under the pale one, both whole', () => {

@@ -8,6 +8,7 @@ import type { SimEvent, State } from '../../../src/sim/contract/index';
 import { stepHz } from '../../../src/sim/contract/ticks';
 import { demoScene } from '../../../src/scenes/level/dev/demo-state';
 import { SceneModel } from '../../../src/scenes/level/model';
+import { FLAG } from '../../../src/world/index';
 import { lineNumber } from '../../../src/world/bodies/plan';
 import { poseAt, riderPainter } from '../../../src/world/rider/index';
 import type { FrameBook } from '../../../src/world/rider/index';
@@ -51,6 +52,26 @@ describe('the hurt\'s outline: the rider\'s painter on the scene\'s own item', (
     }
     expect(state.clock.tick).toBe(end);
     expect(outline(item, end)).toBe(0);
+    expect(poseAt(item, end).hurt).toBe(0);
+  });
+
+  it('holds one width and is not thrown while the scene says Reduce Motion is on (the bit reduceMotion, R63): skipped until the scene sets it and FLAG names it', (ctx) => {
+    const bit = (FLAG as { reduceMotion?: number }).reduceMotion;
+    const { model, state } = begin();
+    model.setReduceMotion(true);
+    step(model, state);
+    let item = step(model, state, true);
+    if (bit === undefined || (item.flags & bit) === 0) ctx.skip();
+    const at = state.clock.tick, end = item.endAt ?? at + safety;
+    const widths = new Set<number>();
+    for (let now = at; now < end; now++) {
+      const pose = poseAt(item, now);
+      widths.add(pose.hurt);
+      expect([pose.dx, pose.dy]).toEqual([0, 0]);
+      item = step(model, state);
+    }
+    expect(widths.size).toBe(1);
+    expect([...widths][0]).toBeGreaterThanOrEqual(lineNumber('edge_dark_L'));
     expect(poseAt(item, end).hurt).toBe(0);
   });
 
