@@ -265,6 +265,75 @@ describe('the decals: fixed to the ground, never on the tile\'s grid, thinned fi
       }
     }
   });
+
+  it('lays no two of a kind with `apartL` nearer than that, box to box (floor pass 5: the paving lies loosely, never one group on another)', () => {
+    const sizes = meta.frames as Record<string, { wL: number; hL: number }>;
+    const apart = DECALS.filter((k) => k.apartL !== undefined);
+    expect(apart.map((k) => k.name)).toContain('paving');
+    for (const kind of apart) {
+      // Its widest and its highest picture fit in one cell with `apartL`: then only a cell's eight neighbours can lie too near.
+      expect(kind.turns, kind.name).toBe('none');
+      for (const f of kind.frames) {
+        expect(sizes[f]!.wL + kind.apartL!, f).toBeLessThanOrEqual(kind.cellL);
+        expect(sizes[f]!.hL + kind.apartL!, f).toBeLessThanOrEqual(kind.cellL);
+      }
+      const mine = all.filter((d) => kind.frames.includes(d.frame.slice(PART.length + 1)));
+      expect(mine.length).toBeGreaterThan(1000);
+      // By the cell of its middle: every pair within two cells (a middle on a cell's very side may be counted to
+      // either cell by the division's rounding).
+      const cells = new Map<string, FloorPart[]>();
+      for (const d of mine) {
+        const k = `${Math.floor(d.x / kind.cellL)},${Math.floor(d.y / kind.cellL)}`;
+        cells.set(k, [...(cells.get(k) ?? []), d]);
+      }
+      let pairs = 0;
+      let nearest = Infinity;
+      for (const d of mine) {
+        const ix = Math.floor(d.x / kind.cellL), iy = Math.floor(d.y / kind.cellL);
+        for (let dy = -2; dy <= 2; dy++) {
+          for (let dx = -2; dx <= 2; dx++) {
+            for (const o of cells.get(`${ix + dx},${iy + dy}`) ?? []) {
+              if (o === d) continue;
+              pairs++;
+              // The clear ground between the two boxes: along x or along y, the larger of the two.
+              const gx = Math.abs(o.x - d.x) - (Math.abs(o.sx) + Math.abs(d.sx)) / 2;
+              const gy = Math.abs(o.y - d.y) - (o.sy + d.sy) / 2;
+              nearest = Math.min(nearest, Math.max(gx, gy));
+            }
+          }
+        }
+      }
+      expect(pairs).toBeGreaterThan(1000);
+      expect(nearest, kind.name).toBeGreaterThanOrEqual(kind.apartL!);
+    }
+  });
+
+  it('stands a kind that roams on no grid: its middles lie all over their cells (floor pass 5; before, each worn path lay mid cell)', () => {
+    const roam = DECALS.filter((k) => k.roam);
+    expect(roam.map((k) => k.name).sort()).toEqual(['paving', 'wear']);
+    for (const kind of roam) {
+      // What lies under another kind's decals lies at that decal's place, not in a cell of this kind.
+      const over = new Set<string>();
+      for (const top of DECALS) {
+        if (!top.under?.some((f) => kind.frames.includes(f))) continue;
+        for (const d of all) if (top.frames.includes(d.frame.slice(PART.length + 1))) over.add(`${d.x},${d.y}`);
+      }
+      const mine = all.filter((d) => kind.frames.includes(d.frame.slice(PART.length + 1)) && !over.has(`${d.x},${d.y}`));
+      expect(mine.length).toBeGreaterThan(1000);
+      for (const axis of ['x', 'y'] as const) {
+        const tenths = new Array<number>(10).fill(0);
+        for (const d of mine) {
+          const at = d[axis] / kind.cellL;
+          tenths[Math.min(9, Math.floor((at - Math.floor(at)) * 10))]!++;
+        }
+        // Each tenth of the cell's side holds its tenth of the middles, give or take half of it.
+        for (const n of tenths) {
+          expect(n / mine.length, `${kind.name} ${axis}`).toBeGreaterThan(0.05);
+          expect(n / mine.length, `${kind.name} ${axis}`).toBeLessThan(0.15);
+        }
+      }
+    }
+  });
 });
 
 describe('the painter of the ground', () => {
