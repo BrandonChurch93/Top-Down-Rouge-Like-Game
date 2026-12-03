@@ -3173,6 +3173,811 @@
     "line": 240,
     "where": "pipeline/behaviour-numbers.where.tsv"
   },
+  "bestiaryWords": {
+    "entries": {
+      "enemy_la1_battering_rammer": {
+        "file": "game-plan/ENEMIES-rosters.md",
+        "line": 96
+      },
+      "enemy_la1_battlement_gargoyle": {
+        "file": "game-plan/GAME-PLAN-text.md",
+        "key": "bestiary.enemy_la1_battlement_gargoyle.lore",
+        "line": 1059
+      },
+      "enemy_la1_boar_raider": {
+        "file": "game-plan/ENEMIES-rosters.md",
+        "line": 48
+      },
+      "enemy_la1_brigand_crossbowman": {
+        "file": "game-plan/ENEMIES-rosters.md",
+        "line": 72
+      },
+      "enemy_la1_brigand_quarrelmaster": {
+        "file": "game-plan/GAME-PLAN-text.md",
+        "key": "bestiary.enemy_la1_brigand_quarrelmaster.lore",
+        "line": 1057
+      },
+      "enemy_la1_camp_looter": {
+        "file": "game-plan/ENEMIES-rosters.md",
+        "line": 120
+      },
+      "enemy_la1_carrion_crow_swarm": {
+        "file": "game-plan/ENEMIES-rosters.md",
+        "line": 112
+      },
+      "enemy_la1_castellan_vane": {
+        "file": "game-plan/ENEMIES-lords.md",
+        "line": 50
+      },
+      "enemy_la1_fox_plunder_rider": {
+        "file": "game-plan/GAME-PLAN-text.md",
+        "key": "bestiary.enemy_la1_fox_plunder_rider.lore",
+        "line": 1061
+      },
+      "enemy_la1_gargoyle_hound": {
+        "file": "game-plan/ENEMIES-rosters.md",
+        "line": 56
+      },
+      "enemy_la1_giant_battering_rammer": {
+        "file": "game-plan/GAME-PLAN-text.md",
+        "key": "bestiary.enemy_la1_giant_battering_rammer.lore",
+        "line": 1055
+      },
+      "enemy_la1_giant_boar_raider": {
+        "file": "game-plan/GAME-PLAN-text.md",
+        "key": "bestiary.enemy_la1_giant_boar_raider.lore",
+        "line": 1053
+      },
+      "enemy_la1_giant_gargoyle_hound": {
+        "file": "game-plan/GAME-PLAN-text.md",
+        "key": "bestiary.enemy_la1_giant_gargoyle_hound.lore",
+        "line": 1054
+      },
+      "enemy_la1_houndmaster": {
+        "file": "game-plan/ENEMIES-rosters.md",
+        "line": 140
+      },
+      "enemy_la1_ironclad_captain": {
+        "file": "game-plan/ENEMIES-rosters.md",
+        "line": 132
+      },
+      "enemy_la1_ogre_knight": {
+        "file": "game-plan/ENEMIES-rosters.md",
+        "line": 64
+      },
+      "enemy_la1_powder_badger": {
+        "file": "game-plan/GAME-PLAN-text.md",
+        "key": "bestiary.enemy_la1_powder_badger.lore",
+        "line": 1058
+      },
+      "enemy_la1_rookery_gargoyle": {
+        "file": "game-plan/ENEMIES-rosters.md",
+        "line": 104
+      },
+      "enemy_la1_siege_breaker_ogre": {
+        "file": "game-plan/GAME-PLAN-text.md",
+        "key": "bestiary.enemy_la1_siege_breaker_ogre.lore",
+        "line": 1056
+      },
+      "enemy_la1_siege_sapper": {
+        "file": "game-plan/ENEMIES-rosters.md",
+        "line": 80
+      },
+      "enemy_la1_skull_banner_warchief": {
+        "file": "game-plan/GAME-PLAN-text.md",
+        "key": "bestiary.enemy_la1_skull_banner_warchief.lore",
+        "line": 1060
+      },
+      "enemy_la1_warhorn_herald": {
+        "file": "game-plan/ENEMIES-rosters.md",
+        "line": 88
+      },
+      "enemy_la2_alpha_dire_wolf": {
+        "file": "game-plan/ENEMIES-rosters.md",
+        "line": 244
+      },
+      "enemy_la2_barkskin_treant": {
+        "file": "game-plan/ENEMIES-rosters.md",
+        "line": 176
+      },
+      "enemy_la2_bramble_pod": {
+        "file": "game-plan/ENEMIES-rosters.md",
+        "line": 200
+      },
+      "enemy_la2_briar_huntmistress": {
+        "file": "game-plan/GAME-PLAN-text.md",
+        "key": "bestiary.enemy_la2_briar_huntmistress.lore",
+        "line": 1066
+      },
+      "enemy_la2_briar_thrall": {
+        "file": "game-plan/ENEMIES-rosters.md",
+        "line": 160
+      },
+      "enemy_la2_coven_hexer": {
+        "file": "game-plan/ENEMIES-rosters.md",
+        "line": 208
+      },
+      "enemy_la2_dire_wolf": {
+        "file": "game-plan/ENEMIES-rosters.md",
+        "line": 168
+      },
+      "enemy_la2_elder_briar_witch": {
+        "file": "game-plan/ENEMIES-rosters.md",
+        "line": 252
+      },
+      "enemy_la2_giant_barkskin_treant": {
+        "file": "game-plan/GAME-PLAN-text.md",
+        "key": "bestiary.enemy_la2_giant_barkskin_treant.lore",
+        "line": 1064
+      },
+      "enemy_la2_giant_briar_thrall": {
+        "file": "game-plan/GAME-PLAN-text.md",
+        "key": "bestiary.enemy_la2_giant_briar_thrall.lore",
+        "line": 1062
+      },
+      "enemy_la2_giant_dire_wolf": {
+        "file": "game-plan/GAME-PLAN-text.md",
+        "key": "bestiary.enemy_la2_giant_dire_wolf.lore",
+        "line": 1063
+      },
+      "enemy_la2_hollow_sentinel": {
+        "file": "game-plan/GAME-PLAN-text.md",
+        "key": "bestiary.enemy_la2_hollow_sentinel.lore",
+        "line": 1065
+      },
+      "enemy_la2_hollowmoon_owl": {
+        "file": "game-plan/GAME-PLAN-text.md",
+        "key": "bestiary.enemy_la2_hollowmoon_owl.lore",
+        "line": 1068
+      },
+      "enemy_la2_night_owlkin": {
+        "file": "game-plan/ENEMIES-rosters.md",
+        "line": 216
+      },
+      "enemy_la2_relic_stag": {
+        "file": "game-plan/ENEMIES-rosters.md",
+        "line": 232
+      },
+      "enemy_la2_reliquary_hart": {
+        "file": "game-plan/GAME-PLAN-text.md",
+        "key": "bestiary.enemy_la2_reliquary_hart.lore",
+        "line": 1070
+      },
+      "enemy_la2_root_creeper": {
+        "file": "game-plan/ENEMIES-rosters.md",
+        "line": 224
+      },
+      "enemy_la2_rotcap_sporemother": {
+        "file": "game-plan/GAME-PLAN-text.md",
+        "key": "bestiary.enemy_la2_rotcap_sporemother.lore",
+        "line": 1067
+      },
+      "enemy_la2_spore_puff": {
+        "file": "game-plan/ENEMIES-rosters.md",
+        "line": 192
+      },
+      "enemy_la2_the_horned_warden": {
+        "file": "game-plan/ENEMIES-lords.md",
+        "line": 129
+      },
+      "enemy_la2_thorn_archer": {
+        "file": "game-plan/ENEMIES-rosters.md",
+        "line": 184
+      },
+      "enemy_la2_wolfmother_thane": {
+        "file": "game-plan/GAME-PLAN-text.md",
+        "key": "bestiary.enemy_la2_wolfmother_thane.lore",
+        "line": 1069
+      },
+      "enemy_la3_bile_belly_troll": {
+        "file": "game-plan/ENEMIES-rosters.md",
+        "line": 356
+      },
+      "enemy_la3_bloat_corpse": {
+        "file": "game-plan/ENEMIES-rosters.md",
+        "line": 304
+      },
+      "enemy_la3_bloodfen_mosquito_queen": {
+        "file": "game-plan/GAME-PLAN-text.md",
+        "key": "bestiary.enemy_la3_bloodfen_mosquito_queen.lore",
+        "line": 1077
+      },
+      "enemy_la3_bog_drowned": {
+        "file": "game-plan/ENEMIES-rosters.md",
+        "line": 272
+      },
+      "enemy_la3_coven_mire_witch": {
+        "file": "game-plan/ENEMIES-rosters.md",
+        "line": 364
+      },
+      "enemy_la3_drowned_bell_captain": {
+        "file": "game-plan/GAME-PLAN-text.md",
+        "key": "bestiary.enemy_la3_drowned_bell_captain.lore",
+        "line": 1078
+      },
+      "enemy_la3_drowned_colossus": {
+        "file": "game-plan/GAME-PLAN-text.md",
+        "key": "bestiary.enemy_la3_drowned_colossus.lore",
+        "line": 1074
+      },
+      "enemy_la3_fen_hydra_spawn": {
+        "file": "game-plan/GAME-PLAN-text.md",
+        "key": "bestiary.enemy_la3_fen_hydra_spawn.lore",
+        "line": 1075
+      },
+      "enemy_la3_giant_bog_drowned": {
+        "file": "game-plan/GAME-PLAN-text.md",
+        "key": "bestiary.enemy_la3_giant_bog_drowned.lore",
+        "line": 1071
+      },
+      "enemy_la3_giant_marsh_leech": {
+        "file": "game-plan/GAME-PLAN-text.md",
+        "key": "bestiary.enemy_la3_giant_marsh_leech.lore",
+        "line": 1072
+      },
+      "enemy_la3_giant_mire_troll": {
+        "file": "game-plan/GAME-PLAN-text.md",
+        "key": "bestiary.enemy_la3_giant_mire_troll.lore",
+        "line": 1073
+      },
+      "enemy_la3_leech_broodmother": {
+        "file": "game-plan/ENEMIES-rosters.md",
+        "line": 312
+      },
+      "enemy_la3_marsh_gas_ferryman": {
+        "file": "game-plan/GAME-PLAN-text.md",
+        "key": "bestiary.enemy_la3_marsh_gas_ferryman.lore",
+        "line": 1076
+      },
+      "enemy_la3_marsh_leech": {
+        "file": "game-plan/ENEMIES-rosters.md",
+        "line": 280
+      },
+      "enemy_la3_mire_troll": {
+        "file": "game-plan/ENEMIES-rosters.md",
+        "line": 288
+      },
+      "enemy_la3_mud_lurker": {
+        "file": "game-plan/ENEMIES-rosters.md",
+        "line": 336
+      },
+      "enemy_la3_plague_mosquito": {
+        "file": "game-plan/ENEMIES-rosters.md",
+        "line": 328
+      },
+      "enemy_la3_sunken_peddler": {
+        "file": "game-plan/ENEMIES-rosters.md",
+        "line": 344
+      },
+      "enemy_la3_swamp_hag": {
+        "file": "game-plan/ENEMIES-rosters.md",
+        "line": 320
+      },
+      "enemy_la3_the_drowned_baron": {
+        "file": "game-plan/ENEMIES-lords.md",
+        "line": 207
+      },
+      "enemy_la3_toadback_smuggler": {
+        "file": "game-plan/GAME-PLAN-text.md",
+        "key": "bestiary.enemy_la3_toadback_smuggler.lore",
+        "line": 1079
+      },
+      "enemy_la3_venom_toad": {
+        "file": "game-plan/ENEMIES-rosters.md",
+        "line": 296
+      },
+      "enemy_la4_cinder_dung_roller": {
+        "file": "game-plan/GAME-PLAN-text.md",
+        "key": "bestiary.enemy_la4_cinder_dung_roller.lore",
+        "line": 1085
+      },
+      "enemy_la4_cinder_scarab": {
+        "file": "game-plan/ENEMIES-rosters.md",
+        "line": 416
+      },
+      "enemy_la4_desert_roc_chick": {
+        "file": "game-plan/ENEMIES-rosters.md",
+        "line": 448
+      },
+      "enemy_la4_dune_scorpion": {
+        "file": "game-plan/ENEMIES-rosters.md",
+        "line": 424
+      },
+      "enemy_la4_dune_wyrmling": {
+        "file": "game-plan/ENEMIES-rosters.md",
+        "line": 456
+      },
+      "enemy_la4_giant_dune_scorpion": {
+        "file": "game-plan/GAME-PLAN-text.md",
+        "key": "bestiary.enemy_la4_giant_dune_scorpion.lore",
+        "line": 1083
+      },
+      "enemy_la4_giant_jackal_raider": {
+        "file": "game-plan/GAME-PLAN-text.md",
+        "key": "bestiary.enemy_la4_giant_jackal_raider.lore",
+        "line": 1081
+      },
+      "enemy_la4_giant_sand_skitterer": {
+        "file": "game-plan/GAME-PLAN-text.md",
+        "key": "bestiary.enemy_la4_giant_sand_skitterer.lore",
+        "line": 1080
+      },
+      "enemy_la4_giant_sandstone_golem": {
+        "file": "game-plan/GAME-PLAN-text.md",
+        "key": "bestiary.enemy_la4_giant_sandstone_golem.lore",
+        "line": 1082
+      },
+      "enemy_la4_gold_thief_on_a_sand_strider": {
+        "file": "game-plan/GAME-PLAN-text.md",
+        "key": "bestiary.enemy_la4_gold_thief_on_a_sand_strider.lore",
+        "line": 1088
+      },
+      "enemy_la4_great_roc": {
+        "file": "game-plan/GAME-PLAN-text.md",
+        "key": "bestiary.enemy_la4_great_roc.lore",
+        "line": 1086
+      },
+      "enemy_la4_jackal_raider": {
+        "file": "game-plan/ENEMIES-rosters.md",
+        "line": 392
+      },
+      "enemy_la4_jackal_sun_archer": {
+        "file": "game-plan/GAME-PLAN-text.md",
+        "key": "bestiary.enemy_la4_jackal_sun_archer.lore",
+        "line": 1084
+      },
+      "enemy_la4_mirage_priest": {
+        "file": "game-plan/ENEMIES-rosters.md",
+        "line": 440
+      },
+      "enemy_la4_obsidian_scarab_guard": {
+        "file": "game-plan/ENEMIES-rosters.md",
+        "line": 468
+      },
+      "enemy_la4_pharaoh_of_dust": {
+        "file": "game-plan/ENEMIES-lords.md",
+        "line": 285
+      },
+      "enemy_la4_sand_khan_of_the_jackals": {
+        "file": "game-plan/GAME-PLAN-text.md",
+        "key": "bestiary.enemy_la4_sand_khan_of_the_jackals.lore",
+        "line": 1087
+      },
+      "enemy_la4_sand_skitterer": {
+        "file": "game-plan/ENEMIES-rosters.md",
+        "line": 384
+      },
+      "enemy_la4_sand_wraith": {
+        "file": "game-plan/ENEMIES-rosters.md",
+        "line": 432
+      },
+      "enemy_la4_sandstone_golem": {
+        "file": "game-plan/ENEMIES-rosters.md",
+        "line": 400
+      },
+      "enemy_la4_sun_cult_archer": {
+        "file": "game-plan/ENEMIES-rosters.md",
+        "line": 408
+      },
+      "enemy_la4_sun_priestess": {
+        "file": "game-plan/ENEMIES-rosters.md",
+        "line": 476
+      },
+      "enemy_la5_avalanche_ettin": {
+        "file": "game-plan/GAME-PLAN-text.md",
+        "key": "bestiary.enemy_la5_avalanche_ettin.lore",
+        "line": 1092
+      },
+      "enemy_la5_blizzard_caller": {
+        "file": "game-plan/ENEMIES-rosters.md",
+        "line": 588
+      },
+      "enemy_la5_crag_wyvern": {
+        "file": "game-plan/ENEMIES-rosters.md",
+        "line": 560
+      },
+      "enemy_la5_crag_wyvern_matriarch": {
+        "file": "game-plan/GAME-PLAN-text.md",
+        "key": "bestiary.enemy_la5_crag_wyvern_matriarch.lore",
+        "line": 1095
+      },
+      "enemy_la5_draugr_sled_robber": {
+        "file": "game-plan/GAME-PLAN-text.md",
+        "key": "bestiary.enemy_la5_draugr_sled_robber.lore",
+        "line": 1097
+      },
+      "enemy_la5_frost_draugr": {
+        "file": "game-plan/ENEMIES-rosters.md",
+        "line": 496
+      },
+      "enemy_la5_frost_giant_jarl": {
+        "file": "game-plan/ENEMIES-rosters.md",
+        "line": 580
+      },
+      "enemy_la5_frost_revenant": {
+        "file": "game-plan/ENEMIES-rosters.md",
+        "line": 544
+      },
+      "enemy_la5_frostbow_draugr": {
+        "file": "game-plan/GAME-PLAN-text.md",
+        "key": "bestiary.enemy_la5_frostbow_draugr.lore",
+        "line": 1093
+      },
+      "enemy_la5_giant_frost_draugr": {
+        "file": "game-plan/GAME-PLAN-text.md",
+        "key": "bestiary.enemy_la5_giant_frost_draugr.lore",
+        "line": 1089
+      },
+      "enemy_la5_giant_glacial_ram": {
+        "file": "game-plan/GAME-PLAN-text.md",
+        "key": "bestiary.enemy_la5_giant_glacial_ram.lore",
+        "line": 1091
+      },
+      "enemy_la5_giant_snow_stalker": {
+        "file": "game-plan/GAME-PLAN-text.md",
+        "key": "bestiary.enemy_la5_giant_snow_stalker.lore",
+        "line": 1090
+      },
+      "enemy_la5_glacial_ram": {
+        "file": "game-plan/ENEMIES-rosters.md",
+        "line": 536
+      },
+      "enemy_la5_ice_burrower": {
+        "file": "game-plan/ENEMIES-rosters.md",
+        "line": 568
+      },
+      "enemy_la5_icebound_huskarl": {
+        "file": "game-plan/ENEMIES-rosters.md",
+        "line": 512
+      },
+      "enemy_la5_icebound_mortarman": {
+        "file": "game-plan/GAME-PLAN-text.md",
+        "key": "bestiary.enemy_la5_icebound_mortarman.lore",
+        "line": 1094
+      },
+      "enemy_la5_mammoth_bull": {
+        "file": "game-plan/GAME-PLAN-text.md",
+        "key": "bestiary.enemy_la5_mammoth_bull.lore",
+        "line": 1096
+      },
+      "enemy_la5_rime_javelineer": {
+        "file": "game-plan/ENEMIES-rosters.md",
+        "line": 520
+      },
+      "enemy_la5_runecarver": {
+        "file": "game-plan/ENEMIES-rosters.md",
+        "line": 552
+      },
+      "enemy_la5_shatter_wisp": {
+        "file": "game-plan/ENEMIES-rosters.md",
+        "line": 528
+      },
+      "enemy_la5_snow_stalker": {
+        "file": "game-plan/ENEMIES-rosters.md",
+        "line": 504
+      },
+      "enemy_la5_the_winter_sovereign": {
+        "file": "game-plan/ENEMIES-lords.md",
+        "line": 374
+      },
+      "enemy_la6_ash_drake": {
+        "file": "game-plan/ENEMIES-rosters.md",
+        "line": 680
+      },
+      "enemy_la6_ash_thrall": {
+        "file": "game-plan/ENEMIES-rosters.md",
+        "line": 608
+      },
+      "enemy_la6_ashen_tithe_rider": {
+        "file": "game-plan/GAME-PLAN-text.md",
+        "key": "bestiary.enemy_la6_ashen_tithe_rider.lore",
+        "line": 1106
+      },
+      "enemy_la6_banner_of_ruin": {
+        "file": "game-plan/ENEMIES-rosters.md",
+        "line": 672
+      },
+      "enemy_la6_basalt_behemoth": {
+        "file": "game-plan/GAME-PLAN-text.md",
+        "key": "bestiary.enemy_la6_basalt_behemoth.lore",
+        "line": 1101
+      },
+      "enemy_la6_brimstone_warlock": {
+        "file": "game-plan/ENEMIES-rosters.md",
+        "line": 700
+      },
+      "enemy_la6_cinder_acolyte": {
+        "file": "game-plan/ENEMIES-rosters.md",
+        "line": 632
+      },
+      "enemy_la6_dread_champion": {
+        "file": "game-plan/ENEMIES-rosters.md",
+        "line": 692
+      },
+      "enemy_la6_dread_herald": {
+        "file": "game-plan/ENEMIES-rosters.md",
+        "line": 664
+      },
+      "enemy_la6_ember_husk": {
+        "file": "game-plan/ENEMIES-rosters.md",
+        "line": 656
+      },
+      "enemy_la6_ember_wyrm": {
+        "file": "game-plan/GAME-PLAN-text.md",
+        "key": "bestiary.enemy_la6_ember_wyrm.lore",
+        "line": 1104
+      },
+      "enemy_la6_giant_ash_thrall": {
+        "file": "game-plan/GAME-PLAN-text.md",
+        "key": "bestiary.enemy_la6_giant_ash_thrall.lore",
+        "line": 1098
+      },
+      "enemy_la6_giant_hellhound": {
+        "file": "game-plan/GAME-PLAN-text.md",
+        "key": "bestiary.enemy_la6_giant_hellhound.lore",
+        "line": 1099
+      },
+      "enemy_la6_giant_iron_juggernaut": {
+        "file": "game-plan/GAME-PLAN-text.md",
+        "key": "bestiary.enemy_la6_giant_iron_juggernaut.lore",
+        "line": 1100
+      },
+      "enemy_la6_hellhound": {
+        "file": "game-plan/ENEMIES-rosters.md",
+        "line": 616
+      },
+      "enemy_la6_iron_juggernaut": {
+        "file": "game-plan/ENEMIES-rosters.md",
+        "line": 648
+      },
+      "enemy_la6_magma_imp": {
+        "file": "game-plan/ENEMIES-rosters.md",
+        "line": 640
+      },
+      "enemy_la6_marshal_of_ruin": {
+        "file": "game-plan/GAME-PLAN-text.md",
+        "key": "bestiary.enemy_la6_marshal_of_ruin.lore",
+        "line": 1105
+      },
+      "enemy_la6_obsidian_knight": {
+        "file": "game-plan/ENEMIES-rosters.md",
+        "line": 624
+      },
+      "enemy_la6_ruin_arbalester": {
+        "file": "game-plan/GAME-PLAN-text.md",
+        "key": "bestiary.enemy_la6_ruin_arbalester.lore",
+        "line": 1102
+      },
+      "enemy_la6_the_ashen_monarch": {
+        "file": "game-plan/ENEMIES-lords.md",
+        "line": 463
+      },
+      "enemy_la6_twin_forge_wardens": {
+        "file": "game-plan/GAME-PLAN-text.md",
+        "key": "bestiary.enemy_la6_twin_forge_wardens.lore",
+        "line": 1103
+      },
+      "enemy_la7_armillary_countess": {
+        "file": "game-plan/ENEMIES-rosters.md",
+        "line": 814
+      },
+      "enemy_la7_blackthorn_knight": {
+        "file": "game-plan/ENEMIES-rosters.md",
+        "line": 738
+      },
+      "enemy_la7_briar_boggart": {
+        "file": "game-plan/GAME-PLAN-text.md",
+        "key": "bestiary.enemy_la7_briar_boggart.lore",
+        "line": 1110
+      },
+      "enemy_la7_cap_blight_toadstool": {
+        "file": "game-plan/ENEMIES-rosters.md",
+        "line": 754
+      },
+      "enemy_la7_deaths_head_moth": {
+        "file": "game-plan/GAME-PLAN-text.md",
+        "key": "bestiary.enemy_la7_deaths_head_moth.lore",
+        "line": 1113
+      },
+      "enemy_la7_giant_blackthorn_knight": {
+        "file": "game-plan/GAME-PLAN-text.md",
+        "key": "bestiary.enemy_la7_giant_blackthorn_knight.lore",
+        "line": 1109
+      },
+      "enemy_la7_giant_gloam_hound": {
+        "file": "game-plan/GAME-PLAN-text.md",
+        "key": "bestiary.enemy_la7_giant_gloam_hound.lore",
+        "line": 1108
+      },
+      "enemy_la7_giant_redcap_cutthroat": {
+        "file": "game-plan/GAME-PLAN-text.md",
+        "key": "bestiary.enemy_la7_giant_redcap_cutthroat.lore",
+        "line": 1107
+      },
+      "enemy_la7_gilded_hob": {
+        "file": "game-plan/ENEMIES-rosters.md",
+        "line": 794
+      },
+      "enemy_la7_glamour_changeling": {
+        "file": "game-plan/ENEMIES-rosters.md",
+        "line": 762
+      },
+      "enemy_la7_gloam_hound": {
+        "file": "game-plan/ENEMIES-rosters.md",
+        "line": 730
+      },
+      "enemy_la7_gloom_piper": {
+        "file": "game-plan/ENEMIES-rosters.md",
+        "line": 778
+      },
+      "enemy_la7_gorget_moth": {
+        "file": "game-plan/ENEMIES-rosters.md",
+        "line": 786
+      },
+      "enemy_la7_hob_horse_thief": {
+        "file": "game-plan/GAME-PLAN-text.md",
+        "key": "bestiary.enemy_la7_hob_horse_thief.lore",
+        "line": 1115
+      },
+      "enemy_la7_hollow_herald": {
+        "file": "game-plan/GAME-PLAN-text.md",
+        "key": "bestiary.enemy_la7_hollow_herald.lore",
+        "line": 1114
+      },
+      "enemy_la7_huntsman_of_the_glade": {
+        "file": "game-plan/ENEMIES-rosters.md",
+        "line": 806
+      },
+      "enemy_la7_lantern_courtier": {
+        "file": "game-plan/GAME-PLAN-text.md",
+        "key": "bestiary.enemy_la7_lantern_courtier.lore",
+        "line": 1111
+      },
+      "enemy_la7_redcap_cutthroat": {
+        "file": "game-plan/ENEMIES-rosters.md",
+        "line": 722
+      },
+      "enemy_la7_ring_weaver": {
+        "file": "game-plan/ENEMIES-rosters.md",
+        "line": 770
+      },
+      "enemy_la7_spore_duchess": {
+        "file": "game-plan/GAME-PLAN-text.md",
+        "key": "bestiary.enemy_la7_spore_duchess.lore",
+        "line": 1112
+      },
+      "enemy_la7_the_gloaming_queen": {
+        "file": "game-plan/ENEMIES-lords.md",
+        "line": 552
+      },
+      "enemy_la7_will_o_wisp": {
+        "file": "game-plan/ENEMIES-rosters.md",
+        "line": 746
+      },
+      "enemy_la8_arbiter_of_rays": {
+        "file": "game-plan/GAME-PLAN-text.md",
+        "key": "bestiary.enemy_la8_arbiter_of_rays.lore",
+        "line": 1120
+      },
+      "enemy_la8_brazen_eye_wheel": {
+        "file": "game-plan/ENEMIES-rosters.md",
+        "line": 844
+      },
+      "enemy_la8_chime_caller": {
+        "file": "game-plan/ENEMIES-rosters.md",
+        "line": 928
+      },
+      "enemy_la8_choir_cantor": {
+        "file": "game-plan/ENEMIES-rosters.md",
+        "line": 860
+      },
+      "enemy_la8_dawn_lancer": {
+        "file": "game-plan/ENEMIES-rosters.md",
+        "line": 876
+      },
+      "enemy_la8_gate_prelate": {
+        "file": "game-plan/ENEMIES-rosters.md",
+        "line": 892
+      },
+      "enemy_la8_giant_brazen_eye_wheel": {
+        "file": "game-plan/GAME-PLAN-text.md",
+        "key": "bestiary.enemy_la8_giant_brazen_eye_wheel.lore",
+        "line": 1117
+      },
+      "enemy_la8_giant_dawn_lancer": {
+        "file": "game-plan/GAME-PLAN-text.md",
+        "key": "bestiary.enemy_la8_giant_dawn_lancer.lore",
+        "line": 1118
+      },
+      "enemy_la8_giant_marble_acolyte": {
+        "file": "game-plan/GAME-PLAN-text.md",
+        "key": "bestiary.enemy_la8_giant_marble_acolyte.lore",
+        "line": 1116
+      },
+      "enemy_la8_gold_seam_titan": {
+        "file": "game-plan/GAME-PLAN-text.md",
+        "key": "bestiary.enemy_la8_gold_seam_titan.lore",
+        "line": 1119
+      },
+      "enemy_la8_hierarch_of_the_host": {
+        "file": "game-plan/GAME-PLAN-text.md",
+        "key": "bestiary.enemy_la8_hierarch_of_the_host.lore",
+        "line": 1123
+      },
+      "enemy_la8_judicator_of_the_gate": {
+        "file": "game-plan/ENEMIES-rosters.md",
+        "line": 920
+      },
+      "enemy_la8_marble_acolyte": {
+        "file": "game-plan/ENEMIES-rosters.md",
+        "line": 836
+      },
+      "enemy_la8_marble_praetor": {
+        "file": "game-plan/ENEMIES-rosters.md",
+        "line": 852
+      },
+      "enemy_la8_seraph_of_the_long_watch": {
+        "file": "game-plan/GAME-PLAN-text.md",
+        "key": "bestiary.enemy_la8_seraph_of_the_long_watch.lore",
+        "line": 1122
+      },
+      "enemy_la8_shattered_idol": {
+        "file": "game-plan/ENEMIES-rosters.md",
+        "line": 884
+      },
+      "enemy_la8_smoke_chain_bearer": {
+        "file": "game-plan/GAME-PLAN-text.md",
+        "key": "bestiary.enemy_la8_smoke_chain_bearer.lore",
+        "line": 1121
+      },
+      "enemy_la8_standard_of_dawn": {
+        "file": "game-plan/ENEMIES-rosters.md",
+        "line": 900
+      },
+      "enemy_la8_the_dawn_archon": {
+        "file": "game-plan/ENEMIES-lords.md",
+        "line": 652
+      },
+      "enemy_la8_treasury_chariot": {
+        "file": "game-plan/GAME-PLAN-text.md",
+        "key": "bestiary.enemy_la8_treasury_chariot.lore",
+        "line": 1124
+      },
+      "enemy_la8_votive_censer": {
+        "file": "game-plan/ENEMIES-rosters.md",
+        "line": 868
+      },
+      "enemy_la8_winged_sentinel": {
+        "file": "game-plan/ENEMIES-rosters.md",
+        "line": 908
+      }
+    },
+    "file": "game-plan/GAME-PLAN-text.md",
+    "healthCaps": {
+      "Boss": {
+        "file": "game-plan/BALANCE.md",
+        "how": "the name of the row of the class table that bears the kind, in capitals",
+        "line": 177
+      },
+      "Giant": {
+        "file": "game-plan/BALANCE.md",
+        "how": "the class the variants' row \"Giant\" stands on (\"<class> class x<n>\"), in capitals: the manager's ruling (mail BUILD-22, Dec 3, 2026, 3:39 AM MT), a giant's health word is its class there",
+        "line": 232
+      },
+      "Lord": {
+        "file": "game-plan/BALANCE.md",
+        "how": "the name of the row of the class table that bears the kind, in capitals; held equal to the word the row `{class_caps}` gives",
+        "line": 178
+      }
+    },
+    "how": "each body of the catalogue's Bestiary groups by the one place that holds its two sentences: the line \"Bestiary entry\" of its body in the rosters, the first lines under its heading in the lords' file (two sentences), or the row bestiary.<id>.lore of the text file",
+    "line": 1040,
+    "lordClassCaps": {
+      "file": "game-plan/GAME-PLAN-text.md",
+      "how": "the row `{class_caps}`: its three capitals lines in the order it names them, and the three words it gives for the lords in the same order",
+      "line": 85
+    }
+  },
   "bossChestOddsFromLevel": {
     "agreesWith": {
       "file": "game-plan/BALANCE.md",
@@ -3287,6 +4092,105 @@
             "where": {
               "file": "pipeline/elite-numbers.where.tsv",
               "line": 70
+            }
+          },
+          "poolCap": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /`TrollBilePoolCap` at (\\w+) live on L/",
+            "line": 177,
+            "read": "Strike/`TrollBilePoolCap` at (\\w+) live on L/",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 321
+            }
+          },
+          "poolCapLater": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /and at most (\\w+) live on L/",
+            "line": 177,
+            "read": "Strike/and at most (\\w+) live on L/",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 322
+            }
+          },
+          "poolCapLaterFromLevel": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /and at most \\w+ live on L(\\w+) to L/",
+            "line": 177,
+            "read": "Strike/and at most \\w+ live on L(\\w+) to L/",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 323
+            }
+          },
+          "poolDiameter_L": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /locks a fixed ([\\d.]+) L diameter/",
+            "line": 177,
+            "read": "Strike/locks a fixed ([\\d.]+) L diameter/",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 318
+            }
+          },
+          "poolEscapeGap_L": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /`EscapeGap` ([\\d.]+) L/",
+            "line": 177,
+            "read": "Strike/`EscapeGap` ([\\d.]+) L/",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 325
+            }
+          },
+          "poolLive_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /\\(live ([\\d.]+) s,/",
+            "line": 177,
+            "read": "Strike/\\(live ([\\d.]+) s,/",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 320
+            }
+          },
+          "poolSiteRest_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /`LandRule.SiteRest` ([\\d.]+) s/",
+            "line": 177,
+            "read": "Strike/`LandRule.SiteRest` ([\\d.]+) s/",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 324
+            }
+          },
+          "poolTell_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /Landing ring with a ([\\d.]+) s tell/",
+            "line": 177,
+            "read": "Strike/Landing ring with a ([\\d.]+) s tell/",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 319
+            }
+          },
+          "poolTrailSpot_L": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /trail spots at ([\\d.]+) L/",
+            "line": 177,
+            "read": "Strike/trail spots at ([\\d.]+) L/",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 317
             }
           },
           "rangeFrom_L": {
@@ -4160,6 +5064,116 @@
             "where": {
               "file": "pipeline/elite-numbers.where.tsv",
               "line": 45
+            }
+          },
+          "glyphAcross_L": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /([\\d.]+) L across/",
+            "line": 143,
+            "read": "Strike/([\\d.]+) L across/",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 332
+            }
+          },
+          "glyphCap": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /`HexCrossRootCap` of (\\w+) on Levels/",
+            "line": 143,
+            "read": "Strike/`HexCrossRootCap` of (\\w+) on Levels/",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 336
+            }
+          },
+          "glyphCapLater": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /and (\\w+) on Levels \\w+ to \\w+ so/",
+            "line": 143,
+            "read": "Strike/and (\\w+) on Levels \\w+ to \\w+ so/",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 337
+            }
+          },
+          "glyphCapLaterFromLevel": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /and \\w+ on Levels (\\w+) to \\w+ so/",
+            "line": 143,
+            "read": "Strike/and \\w+ on Levels (\\w+) to \\w+ so/",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 338
+            }
+          },
+          "glyphFade_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /([\\d.]+) s harmless fade/",
+            "line": 143,
+            "read": "Strike/([\\d.]+) s harmless fade/",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 335
+            }
+          },
+          "glyphLive_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /([\\d.]+) s live slowing/",
+            "line": 143,
+            "read": "Strike/([\\d.]+) s live slowing/",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 334
+            }
+          },
+          "glyphSiteRest_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /`LandRule.SiteRest` ([\\d.]+) s/",
+            "line": 143,
+            "read": "Strike/`LandRule.SiteRest` ([\\d.]+) s/",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 339
+            }
+          },
+          "glyphTell_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /L across, ([\\d.]+) s tell/",
+            "line": 143,
+            "read": "Strike/L across, ([\\d.]+) s tell/",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 333
+            }
+          },
+          "glyphToDamage_L": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /([\\d.]+) L to a damage shape/",
+            "line": 143,
+            "read": "Strike/([\\d.]+) L to a damage shape/",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 340
+            }
+          },
+          "glyphToSolid_L": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /([\\d.]+) L to a solid or another patch/",
+            "line": 143,
+            "read": "Strike/([\\d.]+) L to a solid or another patch/",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 341
             }
           },
           "rangeFrom_L": {
@@ -5141,6 +6155,83 @@
               "line": 231
             }
           },
+          "glamourAppear_s": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /`GlamourAppear` ([\\d.]+) s/",
+            "line": 439,
+            "read": "When/`GlamourAppear` ([\\d.]+) s/",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 368
+            }
+          },
+          "glamourAt_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /\\)` = ([\\d.]+) L/",
+            "line": 439,
+            "read": "When/\\)` = ([\\d.]+) L/",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 367
+            }
+          },
+          "glamourClearance_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /GlamourClearance ([\\d.]+) L/",
+            "line": 439,
+            "read": "When/GlamourClearance ([\\d.]+) L/",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 366
+            }
+          },
+          "glamourDissolve_s": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /`GlamourDissolve` ([\\d.]+) s/",
+            "line": 440,
+            "read": "Tell/`GlamourDissolve` ([\\d.]+) s/",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 371
+            }
+          },
+          "glamourOffset_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /GlamourOffset ([\\d.]+) L/",
+            "line": 439,
+            "read": "When/GlamourOffset ([\\d.]+) L/",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 365
+            }
+          },
+          "glamourPopRadius_L": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /([\\d.]+) L radius pop circle/",
+            "line": 440,
+            "read": "Tell/([\\d.]+) L radius pop circle/",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 370
+            }
+          },
+          "glamourStep_s": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /`GlamourStep` ([\\d.]+) s body shift/",
+            "line": 440,
+            "read": "Tell/`GlamourStep` ([\\d.]+) s body shift/",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 369
+            }
+          },
           "laneWidth_L": {
             "field": "Tell",
             "file": "game-plan/ENEMIES-elites.md",
@@ -5393,6 +6484,94 @@
             "where": {
               "file": "pipeline/elite-numbers.where.tsv",
               "line": 119
+            }
+          },
+          "ridgeAhead_L": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /placed ([\\d.]+) L forward of the far/",
+            "line": 254,
+            "read": "Strike/placed ([\\d.]+) L forward of the far/",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 351
+            }
+          },
+          "ridgeDeep_L": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /\\([\\d.]+ by ([\\d.]+) L,/",
+            "line": 254,
+            "read": "Strike/\\([\\d.]+ by ([\\d.]+) L,/",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 353
+            }
+          },
+          "ridgeLong_L": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /\\(([\\d.]+) by [\\d.]+ L,/",
+            "line": 254,
+            "read": "Strike/\\(([\\d.]+) by [\\d.]+ L,/",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 352
+            }
+          },
+          "ridgeSiteRest_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /`LandRule.SiteRest` ([\\d.]+) s/",
+            "line": 254,
+            "read": "Strike/`LandRule.SiteRest` ([\\d.]+) s/",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 356
+            }
+          },
+          "ridgeSolid_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /([\\d.]+) s solid/",
+            "line": 254,
+            "read": "Strike/([\\d.]+) s solid/",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 355
+            }
+          },
+          "ridgeTell_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /([\\d.]+) s broken tan bracket/",
+            "line": 254,
+            "read": "Strike/([\\d.]+) s broken tan bracket/",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 354
+            }
+          },
+          "ridgeToDamage_L": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /([\\d.]+) L to a damage shape/",
+            "line": 254,
+            "read": "Strike/([\\d.]+) L to a damage shape/",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 358
+            }
+          },
+          "ridgeToSolid_L": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /([\\d.]+) L to another solid/",
+            "line": 254,
+            "read": "Strike/([\\d.]+) L to another solid/",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 357
             }
           },
           "strike_s": {
@@ -5846,6 +7025,105 @@
             "where": {
               "file": "pipeline/elite-numbers.where.tsv",
               "line": 111
+            }
+          },
+          "ridgeAheadOfBody_L": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /`enemy_elite_body_radius_L \\+ ([\\d.]+) L`/",
+            "line": 243,
+            "read": "Strike/`enemy_elite_body_radius_L \\+ ([\\d.]+) L`/",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 343
+            }
+          },
+          "ridgeAhead_L": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /= ([\\d.]+) L forward of stopped feet/",
+            "line": 243,
+            "read": "Strike/= ([\\d.]+) L forward of stopped feet/",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 342
+            }
+          },
+          "ridgeDeep_L": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /\\([\\d.]+ by ([\\d.]+) L temporary/",
+            "line": 243,
+            "read": "Strike/\\([\\d.]+ by ([\\d.]+) L temporary/",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 345
+            }
+          },
+          "ridgeLong_L": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /\\(([\\d.]+) by [\\d.]+ L temporary/",
+            "line": 243,
+            "read": "Strike/\\(([\\d.]+) by [\\d.]+ L temporary/",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 344
+            }
+          },
+          "ridgeSiteRest_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /`LandRule.SiteRest` ([\\d.]+) s/",
+            "line": 243,
+            "read": "Strike/`LandRule.SiteRest` ([\\d.]+) s/",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 348
+            }
+          },
+          "ridgeSolid_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /solid ([\\d.]+) s,/",
+            "line": 243,
+            "read": "Strike/solid ([\\d.]+) s,/",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 347
+            }
+          },
+          "ridgeTell_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /([\\d.]+) s neutral broken tan bracket tell/",
+            "line": 243,
+            "read": "Strike/([\\d.]+) s neutral broken tan bracket tell/",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 346
+            }
+          },
+          "ridgeToDamage_L": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /([\\d.]+) L to a damage shape/",
+            "line": 243,
+            "read": "Strike/([\\d.]+) L to a damage shape/",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 350
+            }
+          },
+          "ridgeToSolid_L": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /([\\d.]+) L to another solid/",
+            "line": 243,
+            "read": "Strike/([\\d.]+) L to another solid/",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 349
             }
           },
           "strike_s": {
@@ -6599,6 +7877,72 @@
               "line": 34
             }
           },
+          "snagDiameter_L": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /root patch \\(([\\d.]+) L diameter/",
+            "line": 111,
+            "read": "Strike/root patch \\(([\\d.]+) L diameter/",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 326
+            }
+          },
+          "snagLive_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /root tell, ([\\d.]+) s live/",
+            "line": 111,
+            "read": "Strike/root tell, ([\\d.]+) s live/",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 328
+            }
+          },
+          "snagSiteRest_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /`LandRule.SiteRest` ([\\d.]+) s/",
+            "line": 111,
+            "read": "Strike/`LandRule.SiteRest` ([\\d.]+) s/",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 329
+            }
+          },
+          "snagTell_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /([\\d.]+) s root tell/",
+            "line": 111,
+            "read": "Strike/([\\d.]+) s root tell/",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 327
+            }
+          },
+          "snagToDamage_L": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /([\\d.]+) L to a damage shape/",
+            "line": 111,
+            "read": "Strike/([\\d.]+) L to a damage shape/",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 330
+            }
+          },
+          "snagToSolid_L": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /([\\d.]+) L to a solid or another patch/",
+            "line": 111,
+            "read": "Strike/([\\d.]+) L to a solid or another patch/",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 331
+            }
+          },
           "strike_s": {
             "field": "Strike",
             "file": "game-plan/ENEMIES-elites.md",
@@ -6820,6 +8164,72 @@
               "line": 203
             }
           },
+          "finalityEscapeGap_L": {
+            "field": "Changes",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /`EscapeGap` ([\\d.]+) L/",
+            "line": 390,
+            "read": "Changes/`EscapeGap` ([\\d.]+) L/",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 361
+            }
+          },
+          "finalityFadeKeys": {
+            "field": "Changes",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /and (\\w+) ash-fade keys/",
+            "line": 390,
+            "read": "Changes/and (\\w+) ash-fade keys/",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 363
+            }
+          },
+          "finalityFade_s": {
+            "field": "Changes",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /ash-fade keys over ([\\d.]+) s/",
+            "line": 390,
+            "read": "Changes/ash-fade keys over ([\\d.]+) s/",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 364
+            }
+          },
+          "finalityRadius_L": {
+            "field": "Changes",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /warns a ([\\d.]+) L radius/",
+            "line": 390,
+            "read": "Changes/warns a ([\\d.]+) L radius/",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 359
+            }
+          },
+          "finalityStrike_s": {
+            "field": "Changes",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /Hit once over ([\\d.]+) s/",
+            "line": 390,
+            "read": "Changes/Hit once over ([\\d.]+) s/",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 362
+            }
+          },
+          "finalityTell_s": {
+            "field": "Changes",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /\\(([\\d.]+) s tell/",
+            "line": 390,
+            "read": "Changes/\\(([\\d.]+) s tell/",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 360
+            }
+          },
           "near_deg": {
             "field": "Tell",
             "file": "game-plan/ENEMIES-elites.md",
@@ -6890,11 +8300,13 @@
       }
     },
     "counts": {
+      "byCard": 0,
       "byName": 207,
+      "byPattern": 55,
       "byPlace": 82,
       "byWords": 26,
       "cards": 30,
-      "numbers": 315
+      "numbers": 370
     },
     "file": "game-plan/ENEMIES-elites.md",
     "how": "the cards of the where file: each key by its read (a named measure, a place among the field's measures, or the plan's words before the number)",
@@ -7087,6 +8499,114 @@
         "line": 317
       }
     ]
+  },
+  "eliteTrims": {
+    "elites": {
+      "Alpha Dire Wolf": {
+        "field": "Changes",
+        "file": "game-plan/ENEMIES-elites.md",
+        "how": "the Changes of the one card of the elite that reads \"Level 6 veteran trim adds ...\"; the name is the run of capitalised words after \"adds\"",
+        "line": 115
+      },
+      "Armillary Countess": {
+        "field": "Changes",
+        "file": "game-plan/ENEMIES-elites.md",
+        "how": "the Changes of the one card of the elite that reads \"Level 6 veteran trim adds ...\"; the name is the run of capitalised words after \"adds\"",
+        "line": 479
+      },
+      "Bile-Belly Troll": {
+        "field": "Changes",
+        "file": "game-plan/ENEMIES-elites.md",
+        "how": "the Changes of the one card of the elite that reads \"Level 6 veteran trim adds ...\"; the name is the run of capitalised words after \"adds\"",
+        "line": 192
+      },
+      "Blizzard Caller": {
+        "field": "Changes",
+        "file": "game-plan/ENEMIES-elites.md",
+        "how": "the Changes of the one card of the elite that reads \"Level 6 veteran trim upgrades ...\"; the name is the run of capitalised words after \"into a\" or \"to\"",
+        "line": 345
+      },
+      "Brimstone Warlock": {
+        "field": "Changes",
+        "file": "game-plan/ENEMIES-elites.md",
+        "how": "the Changes of the one card of the elite that reads \"Level 6 veteran trim adds ...\"; the name is the run of capitalised words after \"adds\"",
+        "line": 411
+      },
+      "Chime Caller": {
+        "field": "Changes",
+        "file": "game-plan/ENEMIES-elites.md",
+        "how": "the Changes of the one card of the elite that reads \"Level 6 veteran trim adds ...\"; the name is the run of capitalised words after \"adds\"",
+        "line": 547
+      },
+      "Coven Mire-Witch": {
+        "field": "Changes",
+        "file": "game-plan/ENEMIES-elites.md",
+        "how": "the Changes of the one card of the elite that reads \"Level 6 veteran trim adds ...\"; the name is the run of capitalised words after \"adds\"",
+        "line": 224
+      },
+      "Dread Champion": {
+        "field": "Changes",
+        "file": "game-plan/ENEMIES-elites.md",
+        "how": "the Changes of the one card of the elite that reads \"Level 6 veteran trim adds ...\"; the name is the run of capitalised words after \"adds\"",
+        "line": 390
+      },
+      "Elder Briar Witch": {
+        "field": "Changes",
+        "file": "game-plan/ENEMIES-elites.md",
+        "how": "the Changes of the one card of the elite that reads \"Level 6 veteran trim adds ...\"; the name is the run of capitalised words after \"adds\"",
+        "line": 147
+      },
+      "Frost Giant Jarl": {
+        "field": "Changes",
+        "file": "game-plan/ENEMIES-elites.md",
+        "how": "the Changes of the one card of the elite that reads \"Level 6 veteran trim widens ...\"; the name is the run of capitalised words between \"widens\" and \"to\"",
+        "line": 313
+      },
+      "Houndmaster": {
+        "field": "Changes",
+        "file": "game-plan/ENEMIES-elites.md",
+        "how": "the Changes of the one card of the elite that reads \"Level 6 veteran trim adds ...\"; the name is the run of capitalised words after \"adds\"",
+        "line": 92
+      },
+      "Huntsman of the Glade": {
+        "field": "Changes",
+        "file": "game-plan/ENEMIES-elites.md",
+        "how": "the Changes of the one card of the elite that reads \"Level 6 veteran trim adds ...\"; the name is the run of capitalised words after \"adds\"",
+        "line": 457
+      },
+      "Ironclad Captain": {
+        "field": "Changes",
+        "file": "game-plan/ENEMIES-elites.md",
+        "how": "the Changes of the one card of the elite that reads \"Level 6 veteran trim adds ...\"; the name is the run of capitalised words after \"adds\"",
+        "line": 60
+      },
+      "Judicator of the Gate": {
+        "field": "Changes",
+        "file": "game-plan/ENEMIES-elites.md",
+        "how": "the Changes of the one card of the elite that reads \"Level 6 veteran trim adds ...\"; the name is the run of capitalised words after \"adds\"",
+        "line": 525
+      },
+      "Obsidian Scarab-Guard": {
+        "field": "Changes",
+        "file": "game-plan/ENEMIES-elites.md",
+        "how": "the Changes of the one card of the elite that reads \"Level 6 veteran trim adds ...\"; the name is the run of capitalised words after \"adds\"",
+        "line": 247
+      },
+      "Sun-Priestess": {
+        "field": "Changes",
+        "file": "game-plan/ENEMIES-elites.md",
+        "how": "the Changes of the one card of the elite that reads \"Level 6 veteran trim upgrades ...\"; the name is the run of capitalised words after \"into a\" or \"to\"",
+        "line": 290
+      }
+    },
+    "file": "game-plan/ENEMIES-elites.md",
+    "fromLevel": {
+      "file": "game-plan/ENEMIES-elites.md",
+      "line": 24,
+      "words": "Starting on Level 6 of each land, named elites appear in veteran trim"
+    },
+    "how": "the level: the shared rule \"Level 6 veteran trim (PROPOSAL, E2, LR54)\", the words \"Starting on Level <n> of each land\"; an elite's trim: the Changes of its attack cards (one bears it, the others say \"No second veteran behaviour on this card\")",
+    "line": 24
   },
   "enemyAttacks": {
     "cards": {
@@ -7529,6 +9049,252 @@
   },
   "kitNumbers": {
     "cards": {
+      "B4": {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "line": 289,
+        "names": {
+          "Recovery.skid_s": {
+            "field": "Recovery",
+            "file": "game-plan/ENEMIES-bosses.md",
+            "how": "the plan's words at the group of the pattern /Otherwise a ([\\d.]+) s skid after the second run/",
+            "line": 296,
+            "read": "Recovery/Otherwise a ([\\d.]+) s skid after the second run/",
+            "where": {
+              "file": "pipeline/kit-numbers.where.tsv",
+              "line": 34
+            }
+          }
+        }
+      },
+      "Bo1": {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "line": 372,
+        "names": {
+          "Tell.count": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-bosses.md",
+            "how": "the plan's words at the group of the pattern /^(\\w+) Landing rings/ (the count word \"three\")",
+            "line": 375,
+            "read": "Tell/^(\\w+) Landing rings/",
+            "where": {
+              "file": "pipeline/kit-numbers.where.tsv",
+              "line": 28
+            }
+          },
+          "Tell.gap_s": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-bosses.md",
+            "how": "the first number after the plan's words \"throws are\"",
+            "line": 375,
+            "read": "Tell~throws are",
+            "where": {
+              "file": "pipeline/kit-numbers.where.tsv",
+              "line": 29
+            }
+          },
+          "Wind-up.before_s": {
+            "field": "Wind-up note",
+            "file": "game-plan/ENEMIES-bosses.md",
+            "how": "the plan's words at the group of the pattern /^([\\d.]+) s before the first throw/",
+            "line": 376,
+            "read": "Wind-up note/^([\\d.]+) s before the first throw/",
+            "where": {
+              "file": "pipeline/kit-numbers.where.tsv",
+              "line": 33
+            }
+          }
+        }
+      },
+      "Bo3": {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "line": 394,
+        "names": {
+          "Tell.away_L": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-bosses.md",
+            "how": "the first number after the plan's words \"centred\"",
+            "line": 397,
+            "read": "Tell~centred",
+            "where": {
+              "file": "pipeline/kit-numbers.where.tsv",
+              "line": 31
+            }
+          },
+          "Tell.count": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-bosses.md",
+            "how": "the plan's words at the group of the pattern /^(\\w+) Landing rings/ (the count word \"four\")",
+            "line": 397,
+            "read": "Tell/^(\\w+) Landing rings/",
+            "where": {
+              "file": "pipeline/kit-numbers.where.tsv",
+              "line": 30
+            }
+          }
+        }
+      },
+      "Bo4": {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "line": 406,
+        "names": {
+          "Tell.count": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-bosses.md",
+            "how": "the plan's words at the group of the pattern /(\\w+) fuse marks/ (the count word \"three\")",
+            "line": 409,
+            "read": "Tell/(\\w+) fuse marks/",
+            "where": {
+              "file": "pipeline/kit-numbers.where.tsv",
+              "line": 32
+            }
+          }
+        }
+      },
+      "M1": {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "line": 312,
+        "names": {
+          "Tell.count": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-bosses.md",
+            "how": "the plan's words at the group of the pattern /^(\\w+) Bolt lines/ (the count word \"five\")",
+            "line": 315,
+            "read": "Tell/^(\\w+) Bolt lines/",
+            "where": {
+              "file": "pipeline/kit-numbers.where.tsv",
+              "line": 18
+            }
+          },
+          "Tell.fan_deg": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-bosses.md",
+            "how": "the plan's words at the group of the pattern /in a fan of ([\\d.]+) degrees/",
+            "line": 315,
+            "read": "Tell/in a fan of ([\\d.]+) degrees/",
+            "where": {
+              "file": "pipeline/kit-numbers.where.tsv",
+              "line": 19
+            }
+          },
+          "When.from_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-bosses.md",
+            "how": "the first number after the plan's words \"the rider is\"",
+            "line": 314,
+            "read": "When~the rider is",
+            "where": {
+              "file": "pipeline/kit-numbers.where.tsv",
+              "line": 17
+            }
+          }
+        }
+      },
+      "M2": {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "line": 323,
+        "names": {
+          "Tell.count": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-bosses.md",
+            "how": "the plan's words at the group of the pattern /^(\\w+) single Bolt lines/ (the count word \"three\")",
+            "line": 326,
+            "read": "Tell/^(\\w+) single Bolt lines/",
+            "where": {
+              "file": "pipeline/kit-numbers.where.tsv",
+              "line": 20
+            }
+          }
+        }
+      },
+      "M3": {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "line": 333,
+        "names": {
+          "Strike.leap_L": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-bosses.md",
+            "how": "the first number after the plan's words \"it leaps back\"",
+            "line": 338,
+            "read": "Strike~it leaps back",
+            "where": {
+              "file": "pipeline/kit-numbers.where.tsv",
+              "line": 24
+            }
+          },
+          "Tell.apart_L": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-bosses.md",
+            "how": "the first number after the plan's words \"the next three\"",
+            "line": 336,
+            "read": "Tell~the next three",
+            "where": {
+              "file": "pipeline/kit-numbers.where.tsv",
+              "line": 22
+            }
+          },
+          "Tell.count": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-bosses.md",
+            "how": "the plan's words at the group of the pattern /^(\\w+) Landing rings/ (the count word \"four\")",
+            "line": 336,
+            "read": "Tell/^(\\w+) Landing rings/",
+            "where": {
+              "file": "pipeline/kit-numbers.where.tsv",
+              "line": 21
+            }
+          },
+          "Tell.inside_L": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-bosses.md",
+            "how": "the first number after the plan's words \"to stay\"",
+            "line": 336,
+            "read": "Tell~to stay",
+            "where": {
+              "file": "pipeline/kit-numbers.where.tsv",
+              "line": 23
+            }
+          }
+        }
+      },
+      "M4": {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "line": 346,
+        "names": {
+          "Tell.count": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-bosses.md",
+            "how": "the plan's words at the group of the pattern /^(\\w+) Bolt lines/ (the count word \"ten\")",
+            "line": 349,
+            "read": "Tell/^(\\w+) Bolt lines/",
+            "where": {
+              "file": "pipeline/kit-numbers.where.tsv",
+              "line": 25
+            }
+          },
+          "Tell.gap_slots": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-bosses.md",
+            "how": "the plan's words at the group of the pattern /(\\w+) neighbouring slots are left empty/ (the count word \"Two\")",
+            "line": 349,
+            "read": "Tell/(\\w+) neighbouring slots are left empty/",
+            "where": {
+              "file": "pipeline/kit-numbers.where.tsv",
+              "line": 27
+            }
+          },
+          "Tell.rider_slot": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-bosses.md",
+            "how": "the plan's words at the group of the pattern /the line in slot (\\d+) is aimed at the rider/",
+            "line": 349,
+            "read": "Tell/the line in slot (\\d+) is aimed at the rider/",
+            "where": {
+              "file": "pipeline/kit-numbers.where.tsv",
+              "line": 26
+            }
+          }
+        }
+      },
       "R1": {
         "file": "game-plan/ENEMIES-bosses.md",
         "line": 554,
@@ -7752,16 +9518,59 @@
     "counts": {
       "byCard": 0,
       "byName": 0,
-      "byPattern": 8,
+      "byPattern": 20,
       "byPlace": 0,
-      "byWords": 7,
-      "cards": 9,
-      "numbers": 15
+      "byWords": 13,
+      "cards": 17,
+      "numbers": 33
     },
     "file": "game-plan/ENEMIES-bosses.md",
     "how": "the kit cards of the where file: each key (the field's label, a point, the name) by its read (a place among the field's measures, the plan's words before the number, or the plan's words as a pattern: figures or a count in a word)",
     "line": 429,
     "where": "pipeline/kit-numbers.where.tsv"
+  },
+  "landMults": {
+    "counts": {
+      "excepted": 1,
+      "lands": 8,
+      "mults": 6
+    },
+    "file": "game-plan/BALANCE.md",
+    "how": "the sentence \"Lands <a> to <b> are <n> in every row\" and the rows of the table that follows it: a land with a column has the column's number; an earlier land has the sentence's, or the number the row's last cell excepts it with (\"(land <n>: <value>, LR<n>)\")",
+    "line": 254,
+    "mults": {
+      "boss_hit_land_mult": {
+        "file": "game-plan/BALANCE.md",
+        "how": "lands 1 to 3 by the sentence of line 254; the other lands by the row's columns",
+        "line": 260
+      },
+      "crowd_land_mult": {
+        "file": "game-plan/BALANCE.md",
+        "how": "lands 1 to 3 by the sentence of line 254; the other lands by the row's columns",
+        "line": 259
+      },
+      "lord_crowd_land_mult": {
+        "file": "game-plan/BALANCE.md",
+        "how": "lands 1 to 3 by the sentence of line 254; the other lands by the row's columns",
+        "line": 262
+      },
+      "lord_hit_land_mult": {
+        "file": "game-plan/BALANCE.md",
+        "how": "lands 1 to 3 by the sentence of line 254, but land 1 by the row's own words \"(land 1: <value>, LR58)\"; the other lands by the row's columns",
+        "line": 263
+      },
+      "lord_wave_dmg_land_mult": {
+        "file": "game-plan/BALANCE.md",
+        "how": "lands 1 to 3 by the sentence of line 254; the other lands by the row's columns",
+        "line": 261
+      },
+      "wave_dmg_land_mult": {
+        "file": "game-plan/BALANCE.md",
+        "how": "lands 1 to 3 by the sentence of line 254; the other lands by the row's columns",
+        "line": 258
+      }
+    },
+    "tableLine": 256
   },
   "landRuleDamageShare": {
     "file": "game-plan/BALANCE.md",
@@ -7840,6 +9649,32 @@
         "line": 372
       }
     }
+  },
+  "lordRules": {
+    "baseRest": {
+      "file": "game-plan/ENEMIES-lords.md",
+      "how": "the sentence's two times and its count of steps: land n rests start_s less drop_s times (n - 1) over the steps, exactly; shown_s is the table's column \"Base rest, s\", which each exact rest rounds to",
+      "line": 767,
+      "tableLine": 769
+    },
+    "deathKeys_s": {
+      "file": "game-plan/ENEMIES-lords.md",
+      "how": "\"play its <count> death keys at <times> s in `lord_death_s`\": the times in the plan's order, as many as the count word says, all inside lord_death_s",
+      "line": 43
+    },
+    "file": "game-plan/ENEMIES-lords.md",
+    "gateKeys_s": {
+      "file": "game-plan/ENEMIES-lords.md",
+      "how": "\"Use the <count> per-gate keys below at <times> s\": the times in the plan's order, as many as the count word says, all inside lord_phase_break_s",
+      "line": 38
+    },
+    "gateShares": {
+      "file": "game-plan/ENEMIES-lords.md",
+      "how": "the plan's two names in code marks, each \"= <count word> third(s)\": numerator and denominator are the words', value is the one over the other",
+      "line": 38
+    },
+    "how": "four sentences of the lords' file, each found by its own words: the two gates' shares, the keys of a gate, the keys of the death, the base rest by land",
+    "line": 38
   },
   "pricePerRank": {
     "file": "game-plan/BALANCE.md",
@@ -8403,6 +10238,54 @@
         "how": "the plan's words \"Swarmer Hooks in progress; at most <w> from LA<n> onward\" (pipeline/views.where.tsv line 12)",
         "line": 80,
         "words": "Swarmer Hooks in progress; at most three from LA6 onward"
+      },
+      "tell_key_curve_x1": {
+        "file": "game-plan/ENEMIES-animation.md",
+        "how": "number 1 of 4 of the plan's words \"Between keys each moving layer travels with `ease-in-out`, cubic-bezier(<n>, <n>, <n>, <n>)\" (pipeline/views.where.tsv line 100)",
+        "line": 49,
+        "words": "Between keys each moving layer travels with `ease-in-out`, cubic-bezier(0.42, 0, 0.58, 1)"
+      },
+      "tell_key_curve_x2": {
+        "file": "game-plan/ENEMIES-animation.md",
+        "how": "number 3 of 4 of the plan's words \"Between keys each moving layer travels with `ease-in-out`, cubic-bezier(<n>, <n>, <n>, <n>)\" (pipeline/views.where.tsv line 100)",
+        "line": 49,
+        "words": "Between keys each moving layer travels with `ease-in-out`, cubic-bezier(0.42, 0, 0.58, 1)"
+      },
+      "tell_key_curve_y1": {
+        "file": "game-plan/ENEMIES-animation.md",
+        "how": "number 2 of 4 of the plan's words \"Between keys each moving layer travels with `ease-in-out`, cubic-bezier(<n>, <n>, <n>, <n>)\" (pipeline/views.where.tsv line 100)",
+        "line": 49,
+        "words": "Between keys each moving layer travels with `ease-in-out`, cubic-bezier(0.42, 0, 0.58, 1)"
+      },
+      "tell_key_curve_y2": {
+        "file": "game-plan/ENEMIES-animation.md",
+        "how": "number 4 of 4 of the plan's words \"Between keys each moving layer travels with `ease-in-out`, cubic-bezier(<n>, <n>, <n>, <n>)\" (pipeline/views.where.tsv line 100)",
+        "line": 49,
+        "words": "Between keys each moving layer travels with `ease-in-out`, cubic-bezier(0.42, 0, 0.58, 1)"
+      },
+      "tell_last_key_curve_x1": {
+        "file": "game-plan/ENEMIES-animation.md",
+        "how": "number 1 of 4 of the plan's words \"the travel into the last key uses `ease-out`, cubic-bezier(<n>, <n>, <n>, <n>)\" (pipeline/views.where.tsv line 101)",
+        "line": 49,
+        "words": "the travel into the last key uses `ease-out`, cubic-bezier(0, 0, 0.58, 1)"
+      },
+      "tell_last_key_curve_x2": {
+        "file": "game-plan/ENEMIES-animation.md",
+        "how": "number 3 of 4 of the plan's words \"the travel into the last key uses `ease-out`, cubic-bezier(<n>, <n>, <n>, <n>)\" (pipeline/views.where.tsv line 101)",
+        "line": 49,
+        "words": "the travel into the last key uses `ease-out`, cubic-bezier(0, 0, 0.58, 1)"
+      },
+      "tell_last_key_curve_y1": {
+        "file": "game-plan/ENEMIES-animation.md",
+        "how": "number 2 of 4 of the plan's words \"the travel into the last key uses `ease-out`, cubic-bezier(<n>, <n>, <n>, <n>)\" (pipeline/views.where.tsv line 101)",
+        "line": 49,
+        "words": "the travel into the last key uses `ease-out`, cubic-bezier(0, 0, 0.58, 1)"
+      },
+      "tell_last_key_curve_y2": {
+        "file": "game-plan/ENEMIES-animation.md",
+        "how": "number 4 of 4 of the plan's words \"the travel into the last key uses `ease-out`, cubic-bezier(<n>, <n>, <n>, <n>)\" (pipeline/views.where.tsv line 101)",
+        "line": 49,
+        "words": "the travel into the last key uses `ease-out`, cubic-bezier(0, 0, 0.58, 1)"
       },
       "travelling_band_thick_L": {
         "file": "game-plan/ENEMIES-bosses.md",
