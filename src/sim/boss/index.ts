@@ -10,6 +10,8 @@ import { asin, atan2, cos, hypot, sin } from '../../core/math';
 import { addEnemy, addHazard, enemyById, firstHit, hitOrigin, moveRound, noteDeparture, placeFree, shapeBox, solidCircle, solidGap, solidNormal, solidsOf } from '../contract/index';
 import type { SettingName } from '../../data/index';
 import type { Barrier, BossFight, BossModule, Ctx, DamageClass, DataId, Departure, Enemy, EnemyHit, EnemyHitResult, Hazard, Shape, Solid, SolidHit, SolidShape, State, Tick, Vec } from '../contract/index';
+import { beatsBegin, kitNameOf, sayAct, sayMarks } from './beats';
+import type { BeatsOwn, Playing } from './beats';
 import { bodyIdOf, bossHealth, giantOf, kindOf, kitOf } from './kit';
 import type { AttackTimes, BossKind, GiantOf, Kit, LungeLane } from './kit';
 import { isPart } from './role';
@@ -127,6 +129,8 @@ export type BossOwn = {
    * with none.
    */
   under: { phase: BossPhase; until: Tick } | null;
+  /** What the fight has said of its marks and of the attack under way (beats.ts, the one sender of the beats). */
+  beats: BeatsOwn;
   /**
    * The one spot the scene's ring and the camera's aim stand on (addendum 007, rule 6): through the warning
    * it glides to where the ring would lock, after the lock to the locked centre (glideRing). The rules' ring
@@ -2976,9 +2980,41 @@ function play(state: State, ctx: Ctx): void {
 }
 
 // ---------------------------------------------------------------------------------------------------
+// The beats (beats.ts: the one sender of attackBeat, hazardEnded and bossBeat for a middle boss)
+
+/** What the fight's body plays on this tick, read off the act the frame wrote (showFight), with the kit's own name of the card. */
+function playingOf(state: State, ctx: Ctx, fight: BossFight, body: Enemy): Playing {
+  const act = body.act;
+  const own = bossOwn(fight);
+  if (!act || act.state === 'move' || act.card === '') return { state: 'move', card: '', attack: '', until: state.clock.tick };
+  // A role's card is a kit card by its code; a giant's and the Breaker's attack is named by the frame's kit
+  // (a giant's inherited move is no kit card: its name is the enemy card's own).
+  const attack = own.phase === 'role' ? kitNameOf(act.card) : own.attack !== '' ? attackOf(kitFor(state, ctx), own.attack).name : '';
+  return { state: act.state, card: attack === '' ? '' : act.card, attack, until: act.until };
+}
+
+/**
+ * One look of the sender, round a step of the module: the marks, and after the frame's own step what the
+ * body plays. `hit` is what an end found at this look is said as (beats.ts): true before a step, where
+ * another module's step ended the mark; false after it.
+ */
+function sayFight(state: State, ctx: Ctx, fight: BossFight, hit: boolean, acts: boolean): void {
+  const own = bossOwn(fight);
+  const mem = own.beats;
+  // A bag that is not this frame's (a lord's fight is the lords' own, lords/frame.ts) holds no memory: nothing is said.
+  if (mem === undefined) return;
+  const body = fight.enemyId >= 0 ? enemyById(state, fight.enemyId) : undefined;
+  if (mem.who === null && body) mem.who = { id: body.id, body: body.body };
+  // The further pieces of a Quake's band are one mark with its first (layPieces): they say nothing of their own.
+  sayMarks(state, ctx, mem, own.pieces, hit);
+  if (acts && body && fight.stage === 'fight') sayAct(ctx, body, mem, playingOf(state, ctx, fight, body));
+}
+
+// ---------------------------------------------------------------------------------------------------
 // The module
 
-export const boss: BossModule = {
+/** The module's steps before their beats are said (`boss`, below, says them round each). */
+const unsaid: BossModule = {
   init(state) {
     state.boss = null;
   },
@@ -3042,6 +3078,7 @@ export const boss: BossModule = {
       shown: '',
       longer: 0,
       under: null,
+      beats: beatsBegin(),
       // It appears where the ring would lock now: there is nothing yet to glide from.
       ringShown: { x: spot.x, y: spot.y },
       ringShownOff: { x: spot.x - state.rider.pos.x, y: spot.y - state.rider.pos.y },
@@ -3171,5 +3208,39 @@ export const boss: BossModule = {
     body.vel.y = 0;
     own.shown = '';
     showFight(state, ctx, fight);
+  },
+};
+
+/**
+ * The boss module: the frame's steps, with the sender's looks round the three that move a fight (beats.ts).
+ * Before a step the look finds what another module's step ended since the last (the rider's step 10 spends a
+ * mark that landed); after it, what the boss laid, turned live and ended, and what its body plays.
+ */
+export const boss: BossModule = {
+  ...unsaid,
+
+  move(state, ctx) {
+    const fight = state.boss;
+    if (fight) sayFight(state, ctx, fight, true, false);
+    unsaid.move(state, ctx);
+    // A fight the step itself ended (a Runner that got away) says the ends of its marks still.
+    if (fight && state.boss !== fight) sayFight(state, ctx, fight, false, false);
+    if (state.boss) sayFight(state, ctx, state.boss, false, true);
+  },
+
+  damage(state, ctx, enemy, hit): EnemyHitResult {
+    const fight = state.boss;
+    // A hit on the fight's body or on a part of it may end its marks (its death, a role's own reading of the hit).
+    const mine = fight !== null && fight.stage === 'fight' && (enemy.id === fight.enemyId || isPart(fight, enemy));
+    if (mine) sayFight(state, ctx, fight, true, false);
+    const out = unsaid.damage(state, ctx, enemy, hit);
+    if (mine) sayFight(state, ctx, fight, false, false);
+    return out;
+  },
+
+  rest(state, ctx, seconds) {
+    unsaid.rest?.(state, ctx, seconds);
+    // A Rise again: the marks the knight's fall spent and the ones the rest spends end as not hit (beats.ts, PICK).
+    if (state.boss) sayFight(state, ctx, state.boss, false, false);
   },
 };

@@ -10,7 +10,7 @@ import { STANDING_STONE_KEY, standingStone, standingStoneOwn } from '../../../sr
 import { breakerSigns } from '../../../src/sim/boss/roles';
 import { RIDER_PASSING, solidCircle, solidGap } from '../../../src/sim/contract/index';
 import type { Barrier, Hazard, LevelId, Vec } from '../../../src/sim/contract/index';
-import { NEAR, at, bossBody, bossFixture, enter, hazard, held, hit, own, planNumber, radians, rideTo, tick, until, untilPhase, untold } from './helpers';
+import { NEAR, at, bossBody, bossFixture, enter, events, hazard, held, hit, own, planNumber, radians, rideTo, tick, until, untilPhase, untold } from './helpers';
 import type { BossFixture } from './helpers';
 
 const SIGN = standingStone();
@@ -501,6 +501,9 @@ describe('Standing Stone: the strip behind the stone (l.53, l.56)', () => {
     lay(f);
     const lee = { ...s(f).lee! };
     const tells = marks(f, 'tell').map((h) => ({ ...h, shape: { ...h.shape } }));
+    // The band's own hazard, and how many ends were said before this Quake's.
+    const first = hazard(f);
+    const endsBefore = events(f, 'hazardEnded').length;
     // The narrowest floor the tell shows clear behind the stone, across the strip: at the inner edge of each
     // ring of the mark, where its wedge, as wide as the strip at the ring's outer edge, is narrowest.
     let narrowest = lee.halfL * 2;
@@ -587,6 +590,15 @@ describe('Standing Stone: the strip behind the stone (l.53, l.56)', () => {
     expect(marks(f, 'live')).toHaveLength(0);
     expect(marks(f, 'tell')).toHaveLength(0);
     expect(own(f).pieces).toEqual([]);
+    // The band is one mark, however many pieces it was laid as and however many of them were new on a tick of
+    // its strike (beats.ts): one tell and one strike, under its own hazard, and one end; no piece says a beat.
+    const beats = events(f, 'attackBeat').flatMap((e) => (e.type === 'attackBeat' ? [e] : []));
+    expect(beats.filter((e) => e.hazard === first.id).map((e) => e.beat)).toEqual(['tell', 'strike']);
+    const pieces = f.state.hazards.filter((h) => h.group === first.id && h.id !== first.id);
+    expect(pieces.length).toBeGreaterThan(tells.length - 1);
+    for (const piece of pieces) expect(beats.filter((e) => e.hazard === piece.id)).toEqual([]);
+    const ends = events(f, 'hazardEnded').slice(endsBefore).flatMap((e) => (e.type === 'hazardEnded' ? [e] : []));
+    expect(ends.map((e) => e.attack)).toEqual([first.attack]);
     // And the strip is shown no longer.
     expect(s(f).lee).toBeNull();
     expect(own(f).lee).toBeNull();

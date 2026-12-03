@@ -121,7 +121,10 @@ describe('the ring of a Runner that got away breaks into gems on its circle (add
       for (let k = 0; k < count; k++) for (let j = k + 1; j < count; j++) expect(dist(gems[k]!.pos, gems[j]!.pos)).toBeGreaterThan(NEAR);
       if (count % 2 === 0) expect(dist(gems[count / 2]!.pos, { x: ring.x, y: ring.y + r })).toBeLessThan(NEAR);
       // Each lies where the knight can take it from inside the circle: within his reach of the ground the ring held.
-      expect(f.data.number('pickup_reach_L')).toBeGreaterThan(0);
+      // The gem lies on the circle to the hair the test measures by, and that hair is inside his reach.
+      const reach = f.data.number('pickup_reach_L');
+      expect(NEAR).toBeLessThan(reach);
+      for (const gem of gems.slice(0, count)) expect(dist(gem.pos, ring) - r).toBeLessThan(reach);
     });
   }
 });
