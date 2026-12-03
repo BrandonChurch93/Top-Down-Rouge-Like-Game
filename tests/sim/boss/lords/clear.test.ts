@@ -35,6 +35,14 @@ function fieldClears(f: LordFixture): Call[] {
   return calls;
 }
 
+/**
+ * A field that has no clearing at all (main before contract 3; from contract 3 the contract's stub field
+ * clears, so the test takes the call away from this fixture's own copy of the field).
+ */
+function fieldClearsNothing(f: LordFixture): void {
+  (f.ctx.modules.field as { clearSolids?: unknown }).clearSolids = undefined;
+}
+
 /** The ring's outer edge: its radius and the stake and wall band (BALANCE-feel.md l.132), each by its name. */
 function outerOf(f: LordFixture): number {
   return kit(f).ringR + proseNumber('boss_arena_band_L');
@@ -108,6 +116,7 @@ describe('LORD 009: the field is cleared when a lord\'s ring locks (addendum 009
     const run = (clears: boolean): { fallback: boolean; marks: number; card: string } => {
       const { f, mid } = warned(1);
       if (clears) fieldClears(f);
+      else fieldClearsNothing(f);
       // A prop of the test's own size: so wide that between it and the wall no clear disk fits.
       const wide = kit(f).ringR - kit(f).wayOutClearL;
       f.state.field.solids = [{ id: 1, class: 'medium', shape: solidCircle(mid.x, mid.y, wide) }];
@@ -161,8 +170,9 @@ describe('LORD 009: the field is cleared when a lord\'s ring locks (addendum 009
     expect(solidsOf(f.state).map((s) => s.id)).toEqual([2]);
   });
 
-  it('a field that has no clearing (main today, before B 009): the frame asks nothing, the props stand, the ring locks as before', () => {
+  it('a field that has no clearing (main before contract 3): the frame asks nothing, the props stand, the ring locks as before', () => {
     const { f, mid, gate } = warned(1);
+    fieldClearsNothing(f);
     f.state.field.solids = [propAt(f, 1, mid, kit(f).ringR / 2, gate + Math.PI / 2), propAt(f, 2, mid, kit(f).ringR - lordBody(f).radius * 3, gate)];
     toLock(f);
     expect(events(f, 'ringLocked').length).toBe(1);
