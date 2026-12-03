@@ -3,6 +3,121 @@
 Every claim is MEASURED (run by F: the command and the number), STATED (read, not run) or UNKNOWN.
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
+## SCENE 29 rev 3: keptLane takes AnyShape, a box read truly (for CONTRACT 3B); and BUILD-24 AGAIN on main 261d92f5 (written Dec 3, 10:20 AM MT)
+
+Branch `agent/scene-29`, for t33. Code head 52457424 (on rev 2's 7afb9698); this report is the commit after it.
+`src/data/MANIFEST.json` not moved. Nothing of `src/contracts/` moved by this rev. Two files:
+`src/scenes/level/footprint.ts`, `tests/scenes/level/hazard-mark.test.ts`.
+
+The order (the lead, 10:12 AM MT; the contract's owner, 10:12 AM MT): with Hazard.shape an AnyShape, tsc has
+one line, `keptLane(lane, h.shape)` in model.ts, whose taker took `hurt: Shape`. "keptLane takes AnyShape
+and draws or narrows every kind truly (a box is not skipped in silence: a test with a box)".
+
+What it holds
+- `keptLane(lane, hurt: AnyShape, body)`. A box that hurts is read by the rule the capsule and the circle
+  have (the PICK that was there: behind is behind the hindmost point of the shape that hurts now, along the
+  lane): its hindmost corner, which is its middle less the reach of its half vector along the lane and less
+  its half width times the share of it that lies along the lane. A box with no length has no way it lies:
+  its half width is taken whole, as a circle of that radius. A sector and a ring lie along no lane and clear
+  nothing, as before; the comment says so by name. No new PICK: the box is under the same one (66 in my
+  folders, MEASURED as in rev 2).
+- The other readers of Hazard.shape in my folder, STATED from `rg "h\.shape"`: model.ts l.1274 takes an
+  AnyShape already and lays a box as a lane (laneOf); footprint.ts l.42 asks whether the shape is a capsule
+  (a shot is a capsule that travels; a box is none) and narrows by the kind's own word.
+- NOT MEASURED by me: tsc with the contract's flip put on (src/sim/contract/ is not mine to edit, not even
+  for a trial); the contract's owner has a probe and is asked to run it on this sha.
+
+Tests (hazard-mark.test.ts, in the test of the kept lane; the count of tests is the same, 230)
+- a box along the lane, across it, askew by half a right angle, turned end for end, with no length, past
+  the far end, behind the start, with the body's circle behind it; a live lane whose hurt shape is a box,
+  in the picture's item; a ring and a sector leave the lane whole.
+
+Controls (MEASURED: footprint.ts copied to /tmp, broken, `npx vitest run
+tests/scenes/level/hazard-mark.test.ts`, put back, `cmp` equal)
+- D, the box's half width not read: 1 failed, 6 passed.
+- E, a box skipped (the lane whole): 1 failed, 6 passed.
+
+MEASURED on 52457424
+- `npx tsc --noEmit`: no output, exit 0.
+- `nice -n 15 npx vitest run tests/scenes/level tests/no-clock.test.ts tests/engine-math.test.ts`: 34 files,
+  230 passed, 0 failed, 0 skipped.
+- `node pipeline/parts.mjs --check`: PASS.
+- `nice -n 15 npm run build`: exit 0; dist/ holds 2708 files, 69388074 bytes; paths not relative 0; outside
+  addresses that could be loaded 0.
+- No whole `npm test` (not owed).
+
+### BUILD-24 AGAIN (the lead's order of 9:41 AM MT), MEASURED, done 10:18 AM MT
+
+On main 261d92f5 in a worktree (/tmp/main-wt, sparse as my clone; `npm run build` exit 0 there), its built
+page `?mode=probe&scene=game&window=wide`, LA1.1, seed 20261202, my own ride (rider `all`, kept alive,
+recorded by tools/lib/judged-ride.mjs recordRide; no committed replay): 39583 steps, ticks 1 to 38714, the
+level cleared (end: route clear, tick 38714, banked gold 1290, run level 32, kills 5429). Three passes, the
+scripts and their facts kept under out/work/scene/b24/ (git ignores it):
+- `node out/work/scene/built-b24.mjs wide 6`: a picture (renderGame) every 6 ticks over the whole level,
+  6,460 pictures, 0 thrown; page errors (pageerror and console error) 0.
+- `node out/work/scene/built-b24-cry.mjs wide`: a picture at every tick of the giant's card G1 (tell,
+  strike, recovery), 252 pictures, 0 thrown, 0 page errors.
+- `node out/work/scene/built-b24-kinds.mjs wide`: one still for each kind of strike at four fifths of its
+  tell, 10 stills, 0 thrown, 0 page errors.
+
+The War Cry is the card G1, its hazard "Warcry Rally" (a ring to 2.5 L). Twice in the ride: tell 18613 to
+18679 (66 ticks), strike 18679 to 18709, recovery to 18745; tell 19150 to 19204 (54 ticks), strike 19204 to
+19234, recovery to 19270. UNKNOWN why the first tell is 12 ticks longer than the second (the card says 0.9 s);
+the Giant Hook's tells are 54 to 66 too. At 7:48 AM MT on 7fcf9876 the picture threw at 18600 and 18626
+("The marks have no shape "entry""); on this main `ENTRY_MARK_LOOK` is 'circle' (kinds.ts l.393, STATED).
+
+Strikes (Enemy.act going to `strike`), each with the tell the state held before it:
+
+| body, form, card | strikes | after a tell | no tell | tell, ticks | a hazard in its tell |
+|---|---|---|---|---|---|
+| Boar Raider, regular, Hook | 8 | 8 | 0 | 42 | 0 |
+| Gargoyle Hound, regular, Cut-in | 49 | 49 | 0 | 44 | 0 |
+| Ironclad Captain, named elite, Shield-Wall Rally | 20 | 20 | 0 | 54 | 20 |
+| Ironclad Captain, named elite, Heavy Cleave | 13 | 13 | 0 | 57 | 13 |
+| Giant Boar Raider, giant, Giant Hook | 4 | 4 | 0 | 54 to 66 | 4 |
+| Giant Boar Raider, giant, G1 (War Cry) | 2 | 2 | 0 | 54 to 66 | 2 |
+| Gargoyle Hound, elite, Crossing Pair | 1 | 1 | 0 | 51 | 1 |
+| Siege-Breaker Ogre, boss, B1 | 2 | 2 | 0 | 66 to 78 | 2 |
+| Siege-Breaker Ogre, boss, B2 | 1 | 1 | 0 | 72 | 1 |
+| Siege-Breaker Ogre, boss, B3 | 1 | 1 | 0 | 72 | 1 |
+| all | 101 | 101 | 0 | 42 to 78 | 44 |
+
+The two regulars' hazards (Hook 8, Cut-in 49) are laid at the strike with no tell phase of their own: by
+game-plan/ENEMIES-behaviours.md l.81 a regular has no ground mark, the wind-up is the warning. What is drawn
+for them before the strike is the painted wind-up pose alone.
+
+What I saw
+- The tell (tick 18660, attached as a crop of the fight's ring, 23d9755a8f3f): the painted Keep floor, the
+  fight's grey ring, six entry marks at its wall drawn as small broken circles (my stop-gap look, not the
+  plan's dashed grey; the ring's band covers a part of each), the Giant Boar Raider painted, cleaver raised
+  and shield forward, at the middle of a red ring mark with a dark rim, a pale inner line and its filling
+  band at about seven tenths, his health bar and a gold number over him, a hit spark and a weapon's line on
+  him, the knight outside the mark at the lower right. The mark's painted rim is at 2.5 L grown by the
+  plan's 0.47 L (200 px at 68.2 px a L, measured on the still). Fault: the knight's pale weapon wash lies
+  over the mark's rim beside him.
+- The strike (tick 18694, attached, 6d7b4d1afe28): the band a red disc with a dark rim and a small hole at
+  the middle round the giant, who is mid-swing; six Boar Raiders stand on the six entry marks; the knight
+  outside, below. The same fault: the wash over the rim.
+- The ten stills of kinds (out/work/scene/b24/kinds-sheet-0.png, -1.png): a ring for the Shield-Wall Rally,
+  a fan for the Heavy Cleave, a cone for the Giant Hook, a lane for the Crossing Pair and for the Ogre's
+  B1, a circle for B2, a wide fan for B3; the two regulars with no mark, painted, small, beside the knight.
+  Faults: at 24408 the elite Hound is hidden under its own hit flash, sparks and two damage numbers; the
+  slowed ring on the elite and on the Ogre is the thin blue stand-in circle; the Ogre's fan tints a pillar
+  that stands in it (the scene's order, the PICK at model.ts l.836 on main: a mark is laid over a solid).
+
+UNKNOWN / NOT DONE
+- 5 ticks of 6 outside the War Cries were not drawn. The other windows, other seeds, other riders.
+- The elite Boar Raider (on the field from 10800), the event bodies and the six helpers struck 0 times in
+  this ride: nothing of theirs is measured.
+- A fault of my own tool, found and said: the json beside the first pass's stills holds the places of the
+  chunk's last tick, not of the still's (the page's state is a live object). The cry pass's json has it for
+  its `pos` and `rider` too. No number of this report is read from those fields; the third pass copies them.
+
+The lead's question (10:02 AM MT), a danger mark over or under a solid standing in it: no line of the plan
+settles it. It is the scene's PICK, marked at src/scenes/level/model.ts l.836 on main (l.876 here), on
+game-plan/BALANCE-feel.md l.326 (a solid never blocks a danger mark) and kit/02-SUBJECT.md l.105 (a mark
+over the floor, under the crowd); the lead's finding 151.4 of kit/PROGRESS.md has it: "Pick: leave it".
+
 ## SCENE 29 rev 2: R63, the rider's item says the end of his hit's safety and Reduce Motion (written Dec 3, 9:55 AM MT)
 
 Branch `agent/scene-29`, for t33. Code head 87a644d1 (on rev 1's 23005148); this report is the commit after
