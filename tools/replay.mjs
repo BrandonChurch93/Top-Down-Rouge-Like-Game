@@ -1,7 +1,8 @@
 // npm run replay (machine check M4): plays a replay file again headless, under Node, and passes only when
 // every checkpoint of the file is met again with the same hash and the run ends the same.
 //   node tools/replay.mjs <file or name under replays/> ...     the files to play (none given: every replays/*.json)
-//   --fps N          also play it as a page drawing N pictures a second would (through the accumulator)
+//   --fps N[,N...]   also play it as a page drawing N pictures a second would (through the accumulator);
+//                    a list plays it at each rate, and every rate must end as the plain play does
 //   --all-rates      the same at every picture rate game-plan/STORES.md, section 4, names
 //   --twice          play each file twice and compare the two plays (what `determinism` does)
 //   --json <file>    another place for the record (default out/work/replay/replay.json)
@@ -27,9 +28,19 @@ function ratesAsked() {
     return { rates: found.rates, from: `${found.file}:${found.line} ("${found.words}")` };
   }
   if (a.fps === undefined) return { rates: [], from: null };
-  const fps = Number(a.fps);
-  if (!(fps > 0)) throw new Error('--fps is a number above 0.');
-  return { rates: [fps], from: '--fps' };
+  return { rates: ratesOf(a.fps), from: '--fps' };
+}
+
+/**
+ * The picture rates `--fps` names: one number above 0, or several with commas between (`--fps 30,60,120`),
+ * each once. Throws by name on anything else.
+ * @param {unknown} given
+ */
+export function ratesOf(given) {
+  const parts = typeof given === 'string' || typeof given === 'number' ? String(given).split(',').map((p) => p.trim()) : [];
+  const rates = parts.map((p) => (p === '' ? NaN : Number(p)));
+  if (rates.length === 0 || rates.some((fps) => !(fps > 0) || !Number.isFinite(fps))) throw new Error('--fps is a number above 0, or several with commas between (--fps 30,60,120).');
+  return [...new Set(rates)];
 }
 
 /**

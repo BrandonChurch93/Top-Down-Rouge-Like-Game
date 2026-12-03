@@ -4,6 +4,7 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { at, config, readJson } from './lib.mjs';
 import { assertConfig, requireApproved, validateConfig } from '../src/core/config.mjs';
+import { levelsOfData } from './lib/gate2.mjs';
 
 function git(...a) {
   try {
@@ -68,6 +69,13 @@ export function makeEnv(cfg = config()) {
     const all = Object.keys(readJson(`${cfg.paths.data}settings.json`));
     if (all.length) { planSettingNames = [...new Set([...planSettingNames, ...all])]; settingsListed = true; }
   } catch { /* src/data/ is not made yet */ }
+  // The ids of the levels the data holds ("LA1.1": a land's code, a full stop, the level's number in the land),
+  // which a view's `level` is held against; null while src/data/ holds no levels.
+  let levelIds = null;
+  try {
+    const ids = levelsOfData(readJson(`${cfg.paths.data}levels.json`)).levels;
+    if (ids.length) levelIds = ids;
+  } catch { /* src/data/ is not made yet */ }
   let dataCommit = null;
   // The pipeline writes the plan commit it read into src/data/MANIFEST.json (planCommit).
   for (const candidate of [`${cfg.paths.data}MANIFEST.json`, 'src/data/SOURCE.json', 'src/data/source.json', 'src/data/meta.json', 'src/data/index.json']) {
@@ -94,6 +102,7 @@ export function makeEnv(cfg = config()) {
     data: { exists: existsSync(at(cfg.paths.data)), commit: dataCommit },
     planSettingNames,
     settingsListed,
+    levelIds,
   };
 }
 

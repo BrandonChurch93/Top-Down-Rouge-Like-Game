@@ -1,0 +1,186 @@
+// What the painted bodies read of the plan, every number by its name in src/data/ (or, for the few that
+// src/data/ does not name yet, in plan-lines.json, made from game-plan/ by plan-lines.mjs). Nothing is typed.
+import {
+  catalogue, enemyAttackNumber, planTable, proseNumber, rosters, settingNumber, views,
+} from '../../data/index';
+import type { EnemyAttackCard, PlanFileTable } from '../../data/index';
+import { ticksOf } from '../../sim/contract/ticks';
+import planLinesJson from './plan-lines.json';
+
+type LineName = keyof typeof planLinesJson.values;
+/** A number the plan gives on a line of prose (plan-lines.json: its file and line stand beside it). */
+export function lineNumber(name: LineName): number {
+  const v = planLinesJson.values[name].value;
+  if (typeof v !== 'number') throw new Error(`plan-lines.json: ${name} is no number`);
+  return v;
+}
+/** A colour the plan gives on a line of prose, as 0xRRGGBB. */
+export function lineColour(name: LineName): number {
+  const v = planLinesJson.values[name].value;
+  if (typeof v !== 'string' || !/^#[0-9a-f]{6}$/i.test(v)) throw new Error(`plan-lines.json: ${name} is no colour`);
+  return parseInt(v.slice(1), 16);
+}
+
+/** Whole hundredths in one: a unit of share, not a number of the game. */
+const PER_CENT = 100;
+/** Degrees in half a turn: a unit of angle, not a number of the game. */
+const HALF_TURN_DEG = 180;
+
+function table(file: 'ENEMIES-behaviours' | 'ENEMIES-animation' | 'BALANCE-feel', has: readonly string[]): PlanFileTable {
+  const found = planTable(file).tables.filter((t) => has.every((h) => t.header.includes(h)));
+  if (found.length !== 1) throw new Error(`The plan's file ${file} holds ${found.length} tables with the columns ${has.join(', ')}; one is read`);
+  return found[0]!;
+}
+function cell(t: PlanFileTable, row: string, column: string): string {
+  const at = t.header.indexOf(column);
+  const rows = t.rows.filter((r) => r[0]?.startsWith(row));
+  const text = rows[0]?.[at];
+  if (at < 0 || rows.length !== 1 || text === undefined) throw new Error(`The plan's table ${t.id} holds no one cell "${row}" by "${column}"`);
+  return text;
+}
+function numbers(text: string, re: RegExp, what: string): number[] {
+  const m = re.exec(text);
+  if (!m) throw new Error(`The plan's words "${text}" do not give ${what}`);
+  return m.slice(1).map(Number);
+}
+
+/** The gaits from the slowest, in the order the Move row writes their pose rates (BALANCE.md, the speed classes). */
+export const GAITS = ['Slow', 'Walk', 'Run', 'Sprint'] as const;
+export type Gait = (typeof GAITS)[number];
+
+/** The clip table of a regular (ENEMIES-behaviours.md, The animation set): counts of keys, rates and lengths. */
+export interface RegularClips {
+  moveKeys: number;
+  /** Poses a second of the walk by the body's gait: regular_move_pose_rate_per_s. */
+  movePoseRate: Record<Gait, number>;
+  idleKeys: number;
+  idlePoseRate: number;
+  arrivalKeys: number;
+  /** arrival_grace_s. */
+  arrivalS: number;
+  tellKeys: number;
+  strikeKeys: number;
+  recoveryKeys: number;
+  hitKeys: number;
+  hitS: number;
+  deathKeys: number;
+  deathS: number;
+}
+
+let regularClips: RegularClips | null = null;
+export function regularClipTable(): RegularClips {
+  if (regularClips) return regularClips;
+  const t = table('ENEMIES-behaviours', ['Clip', 'Regular', 'Elite', 'Flier']);
+  const of = (row: string) => cell(t, row, 'Regular');
+  const [moveKeys] = numbers(of('Move'), /^(\d+) frames:/, 'the count of walk keys');
+  const rates = numbers(of('Move'), /`regular_move_pose_rate_per_s` (\d+) frames\/s Slow, (\d+) Walk, (\d+) Run, (\d+) Sprint/, 'the pose rates of the gaits');
+  const [idleKeys, idlePoseRate] = numbers(of('Idle'), /^(\d+) poses at (\d+) frames\/s/, 'the idle poses and their rate');
+  const [arrivalKeys] = numbers(of('Arrival'), /^(\d+) frames over `arrival_grace_s`/, 'the count of arrival keys');
+  const [tellKeys, strikeKeys, recoveryKeys] = numbers(of('Wind-up'), /^(\d+) \/ (\d+) \/ (\d+),/, 'the keys of wind-up, strike and recovery');
+  const [hitKeys, hitS] = numbers(of('Hit'), /^(\d+) frames over ([\d.]+) s/, 'the hit keys and their time');
+  const [deathKeys, deathS] = numbers(of('Death'), /^(\d+) over ([\d.]+) s/, 'the death keys and their time');
+  regularClips = {
+    moveKeys: moveKeys!,
+    movePoseRate: { Slow: rates[0]!, Walk: rates[1]!, Run: rates[2]!, Sprint: rates[3]! },
+    idleKeys: idleKeys!, idlePoseRate: idlePoseRate!,
+    arrivalKeys: arrivalKeys!, arrivalS: settingNumber('arrival_grace_s'),
+    tellKeys: tellKeys!, strikeKeys: strikeKeys!, recoveryKeys: recoveryKeys!,
+    hitKeys: hitKeys!, hitS: hitS!, deathKeys: deathKeys!, deathS: deathS!,
+  };
+  return regularClips;
+}
+
+/** What code drives on a regular (ENEMIES-animation.md, section 3, the row Regular; sections 4 and 5; BALANCE-feel.md). */
+export interface CodeMotion {
+  /** enemy_squash_height_share, as a share of the height. */
+  squashShare: number;
+  /** enemy_facing_tilt_deg, in radians. */
+  tiltRad: number;
+  /** HitFlash, in ticks. */
+  flashTicks: number;
+  /** A tell's last key is reached at this share of the tell and held to its end. */
+  tellLastKeyShare: number;
+  tellKeysMin: number;
+  tellKeyEveryS: number;
+  /** No painted picture stands still longer than this, in ticks; the least shift, in device pixels. */
+  holdTicks: number;
+  holdShiftPx: number;
+}
+let codeMotion: CodeMotion | null = null;
+export function codeMotionOfRegular(): CodeMotion {
+  if (codeMotion) return codeMotion;
+  const t = table('ENEMIES-animation', ['Class', 'Painted on its own layer', 'Driven by code']);
+  const words = cell(t, 'Regular', 'Driven by code');
+  const [squashPct] = numbers(words, /`enemy_squash_height_share` (\d+)%/, 'enemy_squash_height_share');
+  const [tiltDeg] = numbers(words, /`enemy_facing_tilt_deg` (\d+) degrees/, 'enemy_facing_tilt_deg');
+  codeMotion = {
+    squashShare: squashPct! / PER_CENT,
+    tiltRad: (tiltDeg! * Math.PI) / HALF_TURN_DEG,
+    flashTicks: ticksOf(proseNumber('HitFlash_s')),
+    tellLastKeyShare: lineNumber('tell_last_key_share'),
+    tellKeysMin: lineNumber('tell_keys_min'),
+    tellKeyEveryS: lineNumber('tell_key_every_s'),
+    holdTicks: ticksOf(lineNumber('hold_still_max_s')),
+    holdShiftPx: lineNumber('hold_shift_min_px'),
+  };
+  return codeMotion;
+}
+
+/** The outline pair and the contact shadow every body wears (BALANCE-feel.md l.214 to l.216, l.222; LR323). */
+export interface EdgeAndShadow {
+  darkRgb: number; darkInsideL: number; darkOutsideL: number;
+  ivoryRgb: number; ivoryL: number;
+  contourAlpha: number;
+  shadowRgb: number; shadowWL: number; shadowHL: number; shadowAlpha: number; shadowFeatherL: number;
+}
+export function edgeAndShadow(): EdgeAndShadow {
+  return {
+    darkRgb: lineColour('edge_dark_rgb'),
+    darkInsideL: lineNumber('edge_dark_inside_L'),
+    darkOutsideL: lineNumber('edge_dark_L') - lineNumber('edge_dark_inside_L'),
+    ivoryRgb: lineColour('edge_ivory_rgb'), ivoryL: lineNumber('edge_ivory_L'),
+    contourAlpha: lineNumber('edge_contour_alpha_pct') / PER_CENT,
+    shadowRgb: lineColour('contact_shadow_rgb'),
+    shadowWL: lineNumber('enemy_contact_shadow_w_L'), shadowHL: lineNumber('contact_shadow_h_L'),
+    shadowAlpha: lineNumber('contact_shadow_alpha_pct') / PER_CENT, shadowFeatherL: lineNumber('contact_shadow_feather_L'),
+  };
+}
+
+/** The drawn length in L of a class (BALANCE-feel.md, Enemy body and hurt circles per class). */
+export function drawnLengthL(className: string): number {
+  const t = table('BALANCE-feel', ['Enemy class', 'Drawn length (L)']);
+  const v = Number(cell(t, className, 'Drawn length (L)'));
+  if (!(v > 0)) throw new Error(`The plan gives no drawn length for the class ${className}`);
+  return v;
+}
+
+/** A body of the data as its painter needs it: its class, its gait and the cards of its role. */
+export interface BodyOfPlan { id: string; name: string; role: string; className: string; gait: Gait; cards: EnemyAttackCard[] }
+export function bodyOfPlan(id: string): BodyOfPlan {
+  for (const group of Object.values(catalogue)) {
+    const item = group.items[id];
+    if (!item) continue;
+    const name = item['Shown name']?.raw;
+    const body = rosters.find((l) => l.code === item['Land']?.raw)?.bodies.find((b) => b.name === name);
+    const role = body?.fields['Behaviour']?.raw;
+    const classes = body?.fields['Stats']?.classes;
+    const className = classes?.['health']?.class;
+    const gait = GAITS.find((g) => g === classes?.['speed']?.class);
+    if (!body || !role || !className || !gait) break;
+    const cards = views.enemyAttacks.order.filter((h) => h.endsWith(`, ${role}`) && !h.endsWith(`, elite ${role}`));
+    return { id, name: body.name, role, className, gait, cards };
+  }
+  throw new Error(`The data holds no roster body with a role, a class and a gait for the id "${id}"`);
+}
+
+/** The three times of a card in whole ticks, as the rules count them (LR86: ticksOf). */
+export interface CardTicks { card: EnemyAttackCard; tellS: number; strikeS: number; recoveryS: number; tell: number; strike: number; recovery: number }
+export function cardTicks(card: EnemyAttackCard): CardTicks {
+  const tellS = enemyAttackNumber(card, 'tell_s'), strikeS = enemyAttackNumber(card, 'strike_s'), recoveryS = enemyAttackNumber(card, 'recovery_s');
+  return { card, tellS, strikeS, recoveryS, tell: ticksOf(tellS), strike: ticksOf(strikeS), recovery: ticksOf(recoveryS) };
+}
+
+/** The step rate of the rules, ticks a second. */
+export function stepHz(): number {
+  return settingNumber('sim_step_hz');
+}

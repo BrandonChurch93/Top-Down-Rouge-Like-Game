@@ -1,0 +1,65 @@
+{
+  "made": "node src/world/sheets/dev/mip.mjs",
+  "browser": "159.0.8154.6",
+  "drawing": "software (SwiftShader)",
+  "width": 1920,
+  "height": 1080,
+  "seed": 20261202,
+  "tick": 1800,
+  "steps": 16,
+  "sets": [
+    {
+      "zoom": 1,
+      "mipmaps": false,
+      "box": [
+        742,
+        147,
+        982,
+        282
+      ],
+      "edge": 1252075.7,
+      "flickerPercent": 0.168,
+      "mipLevels": 1
+    },
+    {
+      "zoom": 1,
+      "mipmaps": true,
+      "box": [
+        742,
+        147,
+        982,
+        282
+      ],
+      "edge": 1017952.4,
+      "flickerPercent": 0.126,
+      "mipLevels": 10
+    },
+    {
+      "zoom": 1.25,
+      "mipmaps": false,
+      "box": [
+        740,
+        212,
+        980,
+        347
+      ],
+      "edge": 1045979.1,
+      "flickerPercent": 0.364,
+      "mipLevels": 1
+    },
+    {
+      "zoom": 1.25,
+      "mipmaps": true,
+      "box": [
+        740,
+        212,
+        980,
+        347
+      ],
+      "edge": 691062.1,
+      "flickerPercent": 0.363,
+      "mipLevels": 10
+    }
+  ],
+  "sheet": "pipeline/art/proof/Dusk Knight - mipmaps off and on at 400 percent, zoom 1 above and the widest zoom below - 1928x1088.jpg"
+}
