@@ -1,0 +1,332 @@
+// The Game of src/contracts/game.ts: the core (src/app/core.ts) with a canvas, the level's scene under the
+// screens, and the three devices. `clock`: the page's own loop steps the rules by the accumulator and draws.
+// `driven`: nothing moves and nothing is drawn until the caller asks.
+import config from 'virtual:showcase-config';
+import { Container } from 'pixi.js';
+import type { ControlBox, CreateGame, Game, GameWindowAsk } from '../contracts/game';
+import type { SceneStandIn } from '../contracts/level-scene';
+import { createStage, finish } from '../core/renderer';
+import type { Stage } from '../core/renderer';
+import { noInsets } from '../core/window';
+import type { Insets, WindowSpec } from '../core/window';
+import { bound } from '../ui/bind';
+import { compose } from '../ui/compose';
+import type { Composed } from '../ui/compose';
+import { hasLayout, loadLayout, loadedLayout } from '../ui/layouts';
+import { ScreenPainter, STAND_IN_FACE } from '../ui/paint';
+import { nameOf, words } from '../ui/words';
+import { referenceWindow, touchMin } from '../ui/window-rule';
+import styles from '../data/ui/styles.json';
+import { parsePaint } from '../ui/compose';
+import { createCore } from './core';
+import type { Core } from './core';
+import { PadReader } from './inputs/gamepad';
+import type { PadLike } from './inputs/gamepad';
+import { Focus, takeIntent } from './inputs/intents';
+import type { Intent } from './inputs/intents';
+import { KeySteer, keyIntent } from './inputs/keyboard';
+import type { KeyGround } from './inputs/keyboard';
+import { TouchStick, stickZoneTop } from './inputs/touch';
+import { touchStickRadiusPt } from './open';
+import { createLevelScene } from './scene';
+
+/** What the app adds to the contract's Game for its own page and its own checks. */
+export interface AppGame extends Game {
+  readonly core: Core;
+  standIns(): { scene: readonly SceneStandIn[]; screens: readonly SceneStandIn[] };
+  seedNextRun(seed: number): void;
+  /** Press a control of the screen showing by its id, as a tap inside its box does. */
+  pressControl(id: string): boolean;
+}
+
+const MS_PER_S = 1000;
+const LIVE = ['hud', 'boss_bar', 'boss_warning', 'teach_captions'];
+const HAND = ['level_up', 'banish_confirm', 'chest', 'evolve_fuse_choice'];
+
+/** The system's insets in CSS px (pt), read from the page: env(safe-area-inset-*) through a probe. */
+function readInsets(): Insets {
+  const probe = document.createElement('div');
+  probe.style.cssText = 'position:fixed;visibility:hidden;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)';
+  document.body.appendChild(probe);
+  const cs = getComputedStyle(probe);
+  const insets = { top: parseFloat(cs.paddingTop) || 0, right: parseFloat(cs.paddingRight) || 0, bottom: parseFloat(cs.paddingBottom) || 0, left: parseFloat(cs.paddingLeft) || 0 };
+  probe.remove();
+  return insets;
+}
+
+function realWindow(): WindowSpec {
+  const deviceScale = window.devicePixelRatio || 1;
+  // LR515 (d): no touch means the primary pointer is fine.
+  const touch = !window.matchMedia('(pointer: fine)').matches;
+  return { name: null, width: Math.max(1, Math.round(window.innerWidth * deviceScale)), height: Math.max(1, Math.round(window.innerHeight * deviceScale)), deviceScale, touch, insets: readInsets() };
+}
+
+function askedWindow(ask: GameWindowAsk | undefined): WindowSpec {
+  if (ask === undefined) return realWindow();
+  if (typeof ask === 'string') {
+    const size = config.windows[ask];
+    if (!size) throw new Error(`There is no window "${ask}". The windows are: ${Object.keys(config.windows).join(', ')}.`);
+    return referenceWindow(ask, size);
+  }
+  return { name: null, width: ask.width, height: ask.height, deviceScale: ask.deviceScale ?? 1, touch: ask.touch ?? false, insets: { ...noInsets(), ...ask.insets } };
+}
+
+export const createGame: CreateGame = (options): AppGame => {
+  const canvas = options.canvas;
+  const driven = options.drive === 'driven';
+  let followsPage = options.window === undefined;
+  const core = createCore({ window: askedWindow(options.window), seed: config.seed, buildCommit: config.hashes.config });
+  const scene = createLevelScene();
+  const painter = new ScreenPainter();
+  const root = new Container();
+  root.addChild(scene.root, painter.root);
+  const focus = new Focus();
+  const keys = new KeySteer();
+  const pad = new PadReader();
+  const stick = new TouchStick(1);
+  const ring = { color: parsePaint(styles.focus_ring.gold)!.color, width: styles.focus_ring.gold_w };
+  let stage: Stage | null = null;
+  let composed: Composed | null = null;
+  let composedKey = '';
+  let lastDevice: 'pointer' | 'keys' | 'pad' = 'pointer';
+  let padSteered = false;
+  let dead = false;
+  let lastT: number | null = null;
+  let raf = 0;
+  const pending = new Set<Promise<unknown>>();
+
+  core.onStep = (state, events) => scene.tick(state, events);
+  core.onRun = () => scene.reset();
+
+  function fit(): void {
+    const win = core.window();
+    if (stage) stage.renderer.resize(win.width, win.height);
+    // A named window is shown whole in the page; the page's own window is shown point for point.
+    const k = followsPage ? 1 / win.deviceScale : Math.min(window.innerWidth / win.width, window.innerHeight / win.height, 1);
+    canvas.style.width = `${win.width * k}px`;
+    canvas.style.height = `${win.height * k}px`;
+    scene.resize(win.width, win.height);
+    const lay = core.layout();
+    const radius = touchStickRadiusPt(core.data) ?? touchMin(lay.family).width * lay.scale;
+    stick.setReach(radius * win.deviceScale);
+  }
+
+  /** Compose the screen that stands, when its layout is loaded; ask for the layout when it is not. */
+  function refresh(): void {
+    const screen = core.screen();
+    const lay = core.layout();
+    const pct = core.store.textSizePct();
+    const moment = screen.moment ?? screen.id;
+    if (!hasLayout(screen.id, moment, lay.family, pct)) throw new Error(`The screen "${screen.id}/${moment}" has no layout for ${lay.family} at ${pct}%.`);
+    const file = loadedLayout(screen.id, moment, lay.family, pct);
+    if (file === null) {
+      const load = loadLayout(screen.id, moment, lay.family, pct);
+      pending.add(load);
+      void load.finally(() => pending.delete(load));
+      return;
+    }
+    const state = core.fixed() ? null : core.state();
+    const laid = bound(file, state, core.ui());
+    const key = JSON.stringify([screen, lay, pct, state === null ? 0 : laid.elements]);
+    if (key === composedKey) return;
+    composedKey = key;
+    composed = compose(laid, lay, { overScene: core.state() !== null, words, nameOf, deviceScale: core.window().deviceScale });
+  }
+
+  function paint(alpha: number): void {
+    if (!stage) return;
+    refresh();
+    const state = core.state();
+    scene.root.visible = state !== null;
+    if (state !== null) scene.draw(state, alpha);
+    const id = lastDevice === 'pointer' || composed === null ? null : focus.on(core.screen(), composed.controls);
+    const box = id === null ? null : composed!.controls.find((c) => c.id === id && c.enabled)?.drawn ?? null;
+    painter.show(composed, box, ring);
+    stage.renderer.render(root);
+  }
+
+  function ground(): KeyGround {
+    const id = core.screen().id;
+    if (core.state() !== null && LIVE.includes(id)) return 'ride';
+    return HAND.includes(id) ? 'hand' : 'page';
+  }
+  function intent(i: Intent): void {
+    refresh();
+    takeIntent(core, focus, composed?.controls ?? [], i);
+  }
+
+  /** The controller, read once per step in both drives. */
+  function pollPad(): void {
+    const pads = typeof navigator.getGamepads === 'function' ? navigator.getGamepads() : [];
+    const found = [...pads].find((p): p is Gamepad => p !== null && p.connected) as PadLike | undefined;
+    if (!found) {
+      if (padSteered) { padSteered = false; pad.forget(); core.setControllerLost(true); if (lastDevice === 'pad') core.steer(0, 0); }
+      return;
+    }
+    const riding = ground() === 'ride';
+    const read = pad.read(found, riding, core.screen().id === 'pause');
+    if (read.active) { lastDevice = 'pad'; padSteered = true; }
+    if (lastDevice === 'pad') core.steer(riding ? read.steer.x : 0, riding ? read.steer.y : 0);
+    for (const i of read.intents) intent(i);
+  }
+
+  function steerFromKeys(): void {
+    if (lastDevice !== 'keys') return;
+    const s = ground() === 'ride' ? keys.steer() : { x: 0, y: 0 };
+    core.steer(s.x, s.y);
+  }
+
+  function stepOnce(): void {
+    pollPad();
+    steerFromKeys();
+    core.step();
+  }
+
+  const onKeyDown = (e: KeyboardEvent): void => {
+    if (e.repeat) { e.preventDefault(); return; }
+    lastDevice = 'keys';
+    const g = ground();
+    const steers = g === 'ride' && keys.press(e.code);
+    const i = keyIntent(e.code, g, e.shiftKey);
+    if (i !== null) intent(i);
+    if (steers || i !== null) e.preventDefault();
+    steerFromKeys();
+  };
+  const onKeyUp = (e: KeyboardEvent): void => { keys.release(e.code); steerFromKeys(); };
+  const toCanvas = (e: PointerEvent): { x: number; y: number } => {
+    const r = canvas.getBoundingClientRect();
+    return { x: ((e.clientX - r.left) / r.width) * canvas.width, y: ((e.clientY - r.top) / r.height) * canvas.height };
+  };
+  function controlAt(p: { x: number; y: number }): string | null {
+    refresh();
+    const list = composed?.controls ?? [];
+    // The inner control wins where two lie over each other: the later in the layout.
+    for (let i = list.length - 1; i >= 0; i--) {
+      const c = list[i]!;
+      if (c.enabled && p.x >= c.hit.x && p.y >= c.hit.y && p.x < c.hit.x + c.hit.width && p.y < c.hit.y + c.hit.height) return c.id;
+    }
+    return null;
+  }
+  const onPointerDown = (e: PointerEvent): void => {
+    lastDevice = 'pointer';
+    const p = toCanvas(e);
+    const id = controlAt(p);
+    if (id !== null) { core.act(id); e.preventDefault(); return; }
+    const win = core.window();
+    if (e.pointerType !== 'mouse' && ground() === 'ride' && stick.pointer === null && p.y >= stickZoneTop(win.height)) {
+      stick.begin(e.pointerId, p.x, p.y, { x: win.width / 2, y: (stickZoneTop(win.height) + win.height) / 2 });
+      core.steer(0, 0);
+    }
+  };
+  const onPointerMove = (e: PointerEvent): void => {
+    if (stick.pointer !== e.pointerId) return;
+    const p = toCanvas(e);
+    stick.move(p.x, p.y);
+    const s = stick.steer();
+    core.steer(s.x, s.y);
+  };
+  const onPointerUp = (e: PointerEvent): void => {
+    if (stick.pointer !== e.pointerId) return;
+    stick.end();
+    core.steer(0, 0);
+  };
+  const onHide = (): void => { if (document.hidden && core.data.on('pause_on_focus_loss')) core.press({ type: 'background' }); };
+  const onResize = (): void => { if (followsPage) { core.setWindow(realWindow()); fit(); } };
+  const onPadGone = (): void => { /* seen at the next step by pollPad */ };
+
+  function loop(t: number): void {
+    if (dead) return;
+    const frameS = lastT === null ? 0 : (t - lastT) / MS_PER_S;
+    lastT = t;
+    let alpha = 0;
+    if (core.state() !== null) {
+      // The controller is read once per step; the accumulator says how many steps this picture runs.
+      pollPad();
+      steerFromKeys();
+      alpha = core.frame(frameS);
+    } else pollPad();
+    paint(alpha);
+    raf = requestAnimationFrame(loop);
+  }
+
+  const ready = (async (): Promise<void> => {
+    const win = core.window();
+    stage = await createStage(canvas, win.width, win.height);
+    fit();
+    refresh();
+    await Promise.all([...pending]);
+    window.addEventListener('keydown', onKeyDown);
+    window.addEventListener('keyup', onKeyUp);
+    canvas.addEventListener('pointerdown', onPointerDown);
+    window.addEventListener('pointermove', onPointerMove);
+    window.addEventListener('pointerup', onPointerUp);
+    window.addEventListener('pointercancel', onPointerUp);
+    document.addEventListener('visibilitychange', onHide);
+    window.addEventListener('resize', onResize);
+    window.addEventListener('gamepaddisconnected', onPadGone);
+    paint(0);
+    if (!driven) raf = requestAnimationFrame(loop);
+  })();
+
+  const game: AppGame = {
+    core,
+    ready,
+    screen: () => core.screen(),
+    openScreen(id, moment) { core.openScreen(id, moment); },
+    controls(): readonly ControlBox[] {
+      refresh();
+      return (composed?.controls ?? []).map((c) => ({ id: c.id, x: c.hit.x, y: c.hit.y, width: c.hit.width, height: c.hit.height, enabled: c.enabled }));
+    },
+    layout() {
+      const lay = core.layout();
+      return { family: lay.family, scale: lay.scale, capRow: core.capRow(), widthPx: lay.widthPx, heightPx: lay.heightPx };
+    },
+    startRun(start, seed, capRow) { core.startRun(start, seed, capRow); },
+    queueInputs(inputs) { core.queueInputs(inputs); },
+    advance(steps) {
+      if (!driven) throw new Error('advance() is for the driven drive; this Game runs by the clock.');
+      for (let i = 0; i < steps; i++) stepOnce();
+    },
+    async draw(drawOptions = {}) {
+      await ready;
+      // A layout asked for is waited for, so the picture drawn is the screen that stands.
+      for (let i = 0; i <= pending.size + 1; i++) { refresh(); if (pending.size === 0) break; await Promise.all([...pending]); }
+      painter.root.visible = drawOptions.interface !== false;
+      paint(drawOptions.alpha ?? 0);
+      painter.root.visible = true;
+      if (stage) finish(stage);
+    },
+    setWindow(ask) { followsPage = false; core.setWindow(askedWindow(ask)); fit(); },
+    setTextSize(pct) { core.setTextSize(pct); },
+    state: () => core.state(),
+    stateHash: () => core.stateHash(),
+    replay: () => core.replay(),
+    soundCounts: () => core.soundCounts(),
+    standIns: () => ({
+      scene: scene.standIns(),
+      screens: [
+        { id: 'ui.face', what: `Every word is set in the browser's own "${STAND_IN_FACE}" face.`, endsWhen: 'The pipeline ships the font files of styles.json.' },
+        { id: 'ui.kit', what: 'Every part of the kit is a face drawn by code in a colour of the data; every picture is a plain plate; every icon but Pause is a ring.', endsWhen: 'The kit\'s cut pieces and the pictures are in the build.' },
+      ],
+    }),
+    seedNextRun(seed) { core.seedNextRun(seed); },
+    pressControl(id) { refresh(); return core.act(id) !== 'none'; },
+    destroy() {
+      dead = true;
+      cancelAnimationFrame(raf);
+      window.removeEventListener('keydown', onKeyDown);
+      window.removeEventListener('keyup', onKeyUp);
+      canvas.removeEventListener('pointerdown', onPointerDown);
+      window.removeEventListener('pointermove', onPointerMove);
+      window.removeEventListener('pointerup', onPointerUp);
+      window.removeEventListener('pointercancel', onPointerUp);
+      document.removeEventListener('visibilitychange', onHide);
+      window.removeEventListener('resize', onResize);
+      window.removeEventListener('gamepaddisconnected', onPadGone);
+      scene.destroy();
+      painter.destroy();
+      stage?.renderer.destroy();
+    },
+  };
+  return game;
+};

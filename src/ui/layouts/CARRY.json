@@ -1,0 +1,107 @@
+{
+  "_note": "The layouts Phase 1 shows, by screen id and moment (work/PHASE-1-MAP.md, 6.1). src/ui/carry-layouts.mjs copies each from research/round7/compose/layouts/ for the four families and the three text sizes and writes MANIFEST.json with the sha256 of every copy. The pipeline takes this over.",
+  "families": [
+    "computer",
+    "ipad",
+    "upright_phone",
+    "sideways_phone"
+  ],
+  "textSizes": [
+    100,
+    125,
+    150
+  ],
+  "screens": {
+    "title": [
+      "first_ride",
+      "returning_main",
+      "focus_ride",
+      "first_ride_starting"
+    ],
+    "main_menu": [
+      "saved",
+      "early_locked"
+    ],
+    "land_view": [
+      "level_open",
+      "level_cleared"
+    ],
+    "loadout": [
+      "save_a",
+      "focus_ride_out"
+    ],
+    "hud": [
+      "hud_wave",
+      "hud_levelups_waiting",
+      "hud_chest_arrow"
+    ],
+    "teach_captions": [
+      "teach_ride",
+      "teach_first_hand",
+      "teach_first_chest_summary",
+      "teach_first_boss"
+    ],
+    "level_up": [
+      "hand_standard",
+      "hand_pick_banish",
+      "hand_pick_hold",
+      "hand_held_card",
+      "hand_tools_used_up",
+      "hand_fallback_only",
+      "hand_short_two_items_heal",
+      "hand_short_one_item_heal_gold"
+    ],
+    "banish_confirm": [
+      "banish_carried",
+      "banish_new"
+    ],
+    "boss_warning": [
+      "warning_giant",
+      "warning_boss"
+    ],
+    "boss_bar": [
+      "bar_giant",
+      "bar_level_clear"
+    ],
+    "chest": [
+      "chest_lands",
+      "chest_summary_no_redraw",
+      "chest_summary_redraw_1",
+      "chest_summary_redraw_0",
+      "chest_summary_one"
+    ],
+    "evolve_fuse_choice": [
+      "choice_one_evolution",
+      "choice_two_changes",
+      "choice_one_fusion"
+    ],
+    "evolution": [
+      "evolution_m4"
+    ],
+    "pause": [
+      "pause_build",
+      "pause_stats"
+    ],
+    "leave_prompt": [
+      "leave_prompt"
+    ],
+    "end_run_confirm": [
+      "end_run_confirm"
+    ],
+    "restart_confirm": [
+      "restart_confirm"
+    ],
+    "controller_lost": [
+      "ctrl_lost_live",
+      "ctrl_lost_over_overlay"
+    ],
+    "victory": [
+      "victory_first_clear",
+      "victory_unopened_chests"
+    ],
+    "defeat": [
+      "defeat_standard",
+      "defeat_boss_ring"
+    ]
+  }
+}

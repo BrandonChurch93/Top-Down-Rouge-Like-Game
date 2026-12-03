@@ -1,0 +1,66 @@
+// Which screen stands, by its id and moment in the composed lists (work/PHASE-1-MAP.md, 6.1), as a pure
+// function of the state of the rules and of the few things only the app knows.
+import type { State } from '../sim/contract/index';
+
+export interface ScreenNow { id: string; moment: string | null }
+
+/** What the app holds beside the rules' state while a run is on. */
+export interface RunUi {
+  /** The tool armed on the open hand: the next card pressed is held or banished, not picked. */
+  handMode: 'pick' | 'hold' | 'banish';
+  pauseTab: 'build' | 'stats';
+  /** The controller that steered is gone (SETTINGS l.311): the app's own layer over whatever is open. */
+  controllerLost: boolean;
+}
+
+export const freshRunUi = (): RunUi => ({ handMode: 'pick', pauseTab: 'build', controllerLost: false });
+
+const at = (id: string, moment: string | null = id): ScreenNow => ({ id, moment });
+
+/** The screen of a run on hand. Every id and moment is a file of src/ui/layouts/. */
+export function runScreen(state: State, ui: RunUi): ScreenNow {
+  const run = state.run;
+  if (run.end !== null) {
+    if (run.end.route === 'clear') return at('victory', 'victory_first_clear');
+    const ring = state.boss !== null && state.boss.stage === 'fight' && state.boss.ring !== null;
+    return at('defeat', ring ? 'defeat_boss_ring' : 'defeat_standard');
+  }
+  if (ui.controllerLost) return at('controller_lost', run.overlay !== null || run.pause !== null ? 'ctrl_lost_over_overlay' : 'ctrl_lost_live');
+  if (run.pause !== null) {
+    switch (run.pause.stage) {
+      case 'leave': return at('leave_prompt');
+      case 'endRun': return at('end_run_confirm');
+      case 'restart': return at('restart_confirm');
+      default: return at('pause', ui.pauseTab === 'stats' ? 'pause_stats' : 'pause_build');
+    }
+  }
+  const overlay = run.overlay;
+  if (overlay !== null && overlay.kind === 'hand') {
+    if (overlay.banishAsk !== null) {
+      const card = overlay.cards[overlay.banishAsk];
+      return at('banish_confirm', card !== undefined && card.isNew ? 'banish_new' : 'banish_carried');
+    }
+    if (ui.handMode === 'hold') return at('level_up', 'hand_pick_hold');
+    if (ui.handMode === 'banish') return at('level_up', 'hand_pick_banish');
+    const items = overlay.cards.filter((c) => c.kind === 'weapon' || c.kind === 'relic').length;
+    if (items === 0) return at('level_up', 'hand_fallback_only');
+    if (overlay.cards.some((c) => c.held)) return at('level_up', 'hand_held_card');
+    const c = state.charges;
+    if (c.reroll <= 0 && c.banish <= 0 && c.hold <= 0) return at('level_up', 'hand_tools_used_up');
+    return at('level_up', 'hand_standard');
+  }
+  if (overlay !== null && overlay.kind === 'chest') {
+    if (overlay.stage === 'choice') {
+      if (overlay.choices.length > 1) return at('evolve_fuse_choice', 'choice_two_changes');
+      return at('evolve_fuse_choice', 'choice_one_evolution');
+    }
+    if (overlay.places.length <= 1) return at('chest', 'chest_summary_one');
+    if (!state.meta.start.purchases.chestRedraw) return at('chest', 'chest_summary_no_redraw');
+    return at('chest', state.charges.redraw > 0 ? 'chest_summary_redraw_1' : 'chest_summary_redraw_0');
+  }
+  if (state.boss !== null && state.boss.stage === 'warning') return at('boss_warning', state.boss.last ? 'warning_boss' : 'warning_giant');
+  if (state.boss !== null && state.boss.stage === 'fight') return at('boss_bar', 'bar_giant');
+  if (run.phase === 'settling' || run.phase === 'victory') return at('boss_bar', 'bar_level_clear');
+  if (state.xp.handQueue.length > 0) return at('hud', 'hud_levelups_waiting');
+  return at('hud', 'hud_wave');
+}

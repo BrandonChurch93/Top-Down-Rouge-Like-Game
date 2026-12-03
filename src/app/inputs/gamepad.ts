@@ -1,0 +1,54 @@
+// The controller: the standard mapping of the Gamepad API read once per step, into steering and intents
+// (game-plan/GAME-PLAN-settings.md l.276 to l.295, Xbox labels). A button is an intent on its fresh press only.
+import { settingNumber } from '../../data/index';
+import { STEER_GRID } from '../../sim/contract/index';
+import type { Intent } from './intents';
+
+/** The places of the standard mapping (W3C Gamepad, "Standard Gamepad"): names of buttons, not numbers of the game. */
+export const PAD = { a: 0, b: 1, x: 2, y: 3, lb: 4, rb: 5, menu: 9, up: 12, down: 13, left: 14, right: 15 } as const;
+export const PAD_AXES = { leftX: 0, leftY: 1 } as const;
+
+export interface PadLike { connected: boolean; axes: readonly number[]; buttons: readonly { pressed: boolean }[] }
+
+export interface PadRead { steer: { x: number; y: number }; intents: Intent[]; active: boolean }
+
+/** `ride`: the D-pad steers and LB and RB are no tabs. Elsewhere the D-pad and the stick (neutral-reset) move the focus. */
+export class PadReader {
+  private was: boolean[] = [];
+  private stickWas = 0;
+  read(pad: PadLike, ride: boolean, onPause: boolean): PadRead {
+    const dead = settingNumber('gamepad_deadzone');
+    const down = (i: number): boolean => pad.buttons[i]?.pressed === true;
+    const fresh = (i: number): boolean => down(i) && this.was[i] !== true;
+    const intents: Intent[] = [];
+    let x = pad.axes[PAD_AXES.leftX] ?? 0;
+    let y = pad.axes[PAD_AXES.leftY] ?? 0;
+    let len = Math.hypot(x, y);
+    if (len < dead) { x = 0; y = 0; len = 0; } else if (len > 1) { x /= len; y /= len; len = 1; }
+    if (len === 0) {
+      x = (down(PAD.right) ? 1 : 0) - (down(PAD.left) ? 1 : 0);
+      y = (down(PAD.down) ? 1 : 0) - (down(PAD.up) ? 1 : 0);
+      const d = Math.hypot(x, y);
+      if (d > 0) { x /= d; y /= d; }
+    }
+    const active = len > 0 || pad.buttons.some((b) => b.pressed);
+    if (fresh(PAD.menu)) intents.push({ kind: 'pause' });
+    if (fresh(PAD.b)) intents.push({ kind: ride ? 'pause' : 'back' });
+    if (!ride) {
+      if (fresh(PAD.a)) intents.push({ kind: 'confirm' });
+      if (fresh(PAD.x)) intents.push({ kind: 'reroll' });
+      if (fresh(PAD.y)) intents.push({ kind: 'banish' });
+      if (fresh(PAD.lb)) intents.push(onPause ? { kind: 'tab', step: -1 } : { kind: 'hold' });
+      if (fresh(PAD.rb)) intents.push(onPause ? { kind: 'tab', step: 1 } : { kind: 'skip' });
+      // The focus: the D-pad's fresh press, or the stick past the dead zone after it was at rest.
+      const lean = Math.abs(x) >= Math.abs(y) ? Math.sign(x) : Math.sign(y);
+      const pressed = fresh(PAD.right) || fresh(PAD.down) ? 1 : fresh(PAD.left) || fresh(PAD.up) ? -1 : 0;
+      if (pressed !== 0) intents.push({ kind: 'focus', step: pressed });
+      else if (len > 0 && this.stickWas === 0 && lean !== 0) intents.push({ kind: 'focus', step: lean > 0 ? 1 : -1 });
+      this.stickWas = len > 0 ? 1 : 0;
+    }
+    this.was = pad.buttons.map((b) => b.pressed);
+    return { steer: { x: Math.round(x * STEER_GRID), y: Math.round(y * STEER_GRID) }, intents, active };
+  }
+  forget(): void { this.was = []; this.stickWas = 0; }
+}

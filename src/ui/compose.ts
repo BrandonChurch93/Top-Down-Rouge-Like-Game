@@ -1,0 +1,199 @@
+// A screen's layout made into what is drawn and what is pressed, in device pixels, by the window rule
+// (LR515): a page is one block, a piece over the field is pinned, a ground fills the window. Pure: no
+// canvas. STAND-IN ART: no painted piece of the kit is drawn. A part is a face drawn by code in a colour of
+// src/data/ui/ (styles.json, rules.json); a picture is a plain plate; a gradient is its first solid colour.
+import rules from '../data/ui/rules.json';
+import styles from '../data/ui/styles.json';
+import type { LayoutElement, LayoutFile } from './layouts';
+import { blockRect, designBox, hitRects, pinnedRect, referenceSize } from './window-rule';
+import type { Pin, Rect, WindowLayout } from './window-rule';
+
+export interface Paint { color: number; alpha: number }
+
+export type Item =
+  | { kind: 'rect' | 'ellipse' | 'ring'; rect: Rect; fill: Paint | null; stroke: Paint | null; strokeW: number; radius: number; alpha: number }
+  | { kind: 'text'; rect: Rect; text: string; color: Paint; sizePx: number; weight: number; align: 'left' | 'center' | 'right'; valign: 'top' | 'middle' | 'bottom'; lines: number; lineHeight: number; alpha: number };
+
+export interface Control { id: string; name: string; drawn: Rect; hit: Rect; enabled: boolean }
+
+export interface Composed { items: Item[]; controls: Control[] }
+
+export interface ComposeOptions {
+  /** A run is on: the layout's own picture of the field (a stand-in of the composing) is left out; the scene is under it. */
+  overScene: boolean;
+  /** The words of a text key, with its blanks filled. */
+  words(key: string, vars?: Record<string, string | number>): string;
+  /** The shown name of an item of the catalogue by the layout's `name_id`. */
+  nameOf(id: string): string;
+  deviceScale: number;
+}
+
+const HEX = 16;
+const BYTE = 255;
+
+/** A colour as CSS words it ("#rgb", "#rrggbb", "#rrggbbaa", "rgb()", "rgba()"); a gradient gives its first solid colour. */
+export function parsePaint(css: string): Paint | null {
+  const all = css.match(/#[0-9a-fA-F]{3,8}\b|rgba?\([^)]*\)/g);
+  if (!all) return null;
+  let first: Paint | null = null;
+  for (const word of all) {
+    let paint: Paint;
+    if (word.startsWith('#')) {
+      const h = word.slice(1);
+      const wide = h.length <= 4 ? [...h].map((c) => c + c).join('') : h;
+      const rgb = parseInt(wide.slice(0, 6), HEX);
+      const alpha = wide.length > 6 ? parseInt(wide.slice(6, 8), HEX) / BYTE : 1;
+      paint = { color: rgb, alpha };
+    } else {
+      const n = word.slice(word.indexOf('(') + 1, -1).split(',').map((p) => Number(p.trim()));
+      const [r, g, b, a] = n as [number, number, number, number | undefined];
+      paint = { color: ((r << HEX) | (g << (HEX / 2)) | b) >>> 0, alpha: a ?? 1 };
+    }
+    first ??= paint;
+    if (paint.alpha > 0) return paint;
+  }
+  return first;
+}
+
+const must = (css: string): Paint => parsePaint(css)!;
+const st = styles as unknown as {
+  styles: Record<string, { treatment: string; weight?: number }>;
+  treatments: Record<string, { color?: string; fill?: string }>;
+  hl_color: string;
+  icon_colors: { dark: string; light: string };
+  focus_ring: { dark: string; gold: string };
+  [dim: string]: unknown;
+};
+const faces = (rules as unknown as { face_colour: Record<string, { hex?: string }> }).face_colour;
+
+/** The stand-in faces of the kit's parts, each a colour the data already holds. */
+const FACE = {
+  gold: must(st.hl_color),
+  dark: must(st.icon_colors.dark),
+  light: must(st.icon_colors.light),
+  danger: must(faces['button.danger']!.hex!),
+  warn: must(faces['button.warn']!.hex!),
+  rim: must(st.focus_ring.dark),
+  focus: must(st.focus_ring.gold),
+};
+
+/** Which stand-in face a part of the kit wears, by the kit's own name of it. */
+function faceOf(part: string, role: string | undefined, state: string | undefined): Paint {
+  if (part.startsWith('pips')) return state !== undefined && state.includes('filled') ? FACE.gold : FACE.dark;
+  if (part.includes('danger') || part.startsWith('bar.fill.red')) return FACE.danger;
+  if (part.includes('warn')) return FACE.warn;
+  if (part.startsWith('bar.') && part.includes('fill')) return FACE.gold;
+  if (part.includes('gold') || (role === 'primary' && !part.includes('iron'))) return FACE.gold;
+  if (part.startsWith('card.') || part.startsWith('panel') || part.startsWith('plate') || part.startsWith('scroll') || part.startsWith('parchment')) return FACE.light;
+  if (part.startsWith('tab') && state === 'selected') return FACE.gold;
+  return FACE.dark;
+}
+
+function textPaint(style: string | undefined): { color: Paint; weight: number } {
+  const row = style !== undefined ? st.styles[style] : undefined;
+  const t = row ? st.treatments[row.treatment] : undefined;
+  const css = t?.color ?? t?.fill ?? st.icon_colors.light;
+  return { color: must(css), weight: row?.weight ?? st.styles['text']!.weight ?? 0 };
+}
+
+const OFF_STATES = ['disabled', 'dimmed', 'locked'];
+const CONTROL_ROLES = ['primary', 'secondary', 'row', 'pause', 'tab', 'seal'];
+
+/** The id a control is pressed by: its text key; a card by its place; a tool by its tool; else its name in small letters. */
+export function controlId(el: LayoutElement, cards: number): string {
+  if (el.control !== undefined) return el.control;
+  if (el.role === 'pause') return 'pause';
+  if (el.name.startsWith('card ')) return `card:${cards}`;
+  if (el.name.startsWith('tool ')) return `run.card.tool_${el.name.slice('tool '.length)}`;
+  if (el.text_key !== undefined) return el.text_key;
+  return el.name.toLowerCase().replace(/[^a-z0-9]+/g, '_');
+}
+
+export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOptions): Composed {
+  const items: Item[] = [];
+  const found: { el: LayoutElement; id: string; drawn: Rect; covered: boolean }[] = [];
+  const ref = referenceSize(lay.family);
+  const whole: Rect = { x: 0, y: 0, width: lay.widthPx, height: lay.heightPx };
+  const cover = Math.max(lay.widthPx / ref.width, lay.heightPx / ref.height);
+  let cards = 0;
+
+  function walk(el: LayoutElement, origin: { x: number; y: number }, k: number, alpha: number, top: boolean): void {
+    if (el.hidden === true) return;
+    const [bx, by, bw, bh] = (el.box ?? [0, 0, 0, 0]) as [number, number, number, number];
+    const box = { x: bx, y: by, width: bw, height: bh };
+    let rect: Rect;
+    let scale = k;
+    if (top) {
+      if (el.bleed === true) {
+        // A ground fills the whole window: scaled to cover, centred (LR515 (e)); no black bar shows.
+        scale = cover;
+        rect = { x: (lay.widthPx - ref.width * cover) / 2 + bx * cover, y: (lay.heightPx - ref.height * cover) / 2 + by * cover, width: bw * cover, height: bh * cover };
+        if (options.overScene && el.dim === undefined && (el.children !== undefined || el.picture !== undefined)) return;
+      } else if (el.pin !== undefined) rect = pinnedRect(lay, box, el.pin as Pin);
+      else rect = blockRect(lay, box);
+    } else rect = { x: origin.x + bx * k, y: origin.y + by * k, width: bw * k, height: bh * k };
+    const a = alpha * (el.opacity ?? 1);
+
+    if (el.dim !== undefined && el.dim !== false) {
+      const key = el.dim === true ? 'dim_layer' : `dim_layer_${el.dim}`;
+      const row = st[key] as { color: string } | undefined;
+      if (!row) throw new Error(`The layout asks for the dim layer "${key}", which styles.json does not hold.`);
+      items.push({ kind: 'rect', rect: whole, fill: must(row.color), stroke: null, strokeW: 0, radius: 0, alpha: a });
+      for (const f of found) f.covered = true;
+    } else {
+      const shape = el.shape === 'ellipse' ? 'ellipse' : el.shape === 'ring' ? 'ring' : 'rect';
+      const off = el.state !== undefined && OFF_STATES.includes(el.state);
+      let fill: Paint | null = el.fill !== undefined ? parsePaint(el.fill) : null;
+      let stroke: Paint | null = el.stroke !== undefined ? parsePaint(el.stroke) : null;
+      let radius = (el.radius ?? 0) * scale;
+      if (el.part !== undefined) {
+        fill = faceOf(el.part, el.role, el.state);
+        stroke ??= FACE.rim;
+        radius = Math.min(rect.width, rect.height) / (el.role !== undefined ? 6 : 8);
+      } else if (el.picture !== undefined && !top) {
+        // STAND-IN: a picture is a plain plate; the painted piece is owed.
+        fill = { ...FACE.dark, alpha: 0.5 };
+        radius = Math.min(rect.width, rect.height) / 8;
+      }
+      if (fill !== null || stroke !== null) {
+        items.push({ kind: shape, rect, fill: shape === 'ring' ? null : fill, stroke: shape === 'ring' ? stroke ?? fill : stroke, strokeW: (el.stroke_w ?? 1) * scale, radius, alpha: off ? a / 2 : a });
+      }
+      if (el.icon !== undefined) {
+        const h = (el.icon_h ?? bh / 2) * scale;
+        const on = el.part !== undefined && fill === FACE.gold ? FACE.dark : FACE.light;
+        const mid = { x: rect.x + rect.width / 2, y: rect.y + rect.height / 2 };
+        if (el.icon === 'icon.pause') {
+          for (const side of [-1, 1]) items.push({ kind: 'rect', rect: { x: mid.x + side * h / 4 - h / 8, y: mid.y - h / 2, width: h / 4, height: h }, fill: on, stroke: null, strokeW: 0, radius: 0, alpha: off ? a / 2 : a });
+        } else if (el.text_key === undefined && el.text === undefined) {
+          // STAND-IN: every other icon is a ring until the kit's icons are cut.
+          items.push({ kind: 'ring', rect: { x: mid.x - h / 2, y: mid.y - h / 2, width: h, height: h }, fill: null, stroke: on, strokeW: Math.max(1, h / 8), radius: 0, alpha: off ? a / 2 : a });
+        }
+      }
+      const words = el.text !== undefined ? el.text : el.text_key !== undefined ? options.words(el.text_key, el.vars) : el.name_id !== undefined ? options.nameOf(el.name_id) : null;
+      if (words !== null && el.size !== undefined) {
+        const paint = textPaint(el.style);
+        const isControl = el.role !== undefined && el.role !== 'read';
+        items.push({
+          kind: 'text', rect, text: words, color: paint.color, sizePx: el.size * scale, weight: paint.weight,
+          align: el.align === 'left' || el.align === 'right' ? el.align : 'center',
+          valign: el.valign === 'top' || el.valign === 'bottom' ? el.valign : el.lines !== undefined && el.lines > 1 && !isControl ? 'top' : 'middle',
+          lines: el.lines ?? 1, lineHeight: el.line_height ?? 1, alpha: off ? a / 2 : a,
+        });
+      }
+      if (el.role !== undefined && CONTROL_ROLES.includes(el.role)) {
+        const id = controlId(el, cards);
+        if (el.name.startsWith('card ')) cards += 1;
+        found.push({ el, id, drawn: rect, covered: false });
+      }
+    }
+    for (const child of el.children ?? []) walk(child, { x: rect.x, y: rect.y }, scale, a, false);
+  }
+
+  void designBox;
+  for (const el of file.elements) walk(el, { x: 0, y: 0 }, lay.pxPerUnit, 1, true);
+  const live = found.map((f) => !f.covered && f.el.off !== true && !(f.el.state !== undefined && OFF_STATES.includes(f.el.state)));
+  const hits = hitRects(lay, found.filter((_, i) => live[i]).map((f) => f.drawn), options.deviceScale);
+  let h = 0;
+  const controls = found.map((f, i) => ({ id: f.id, name: f.el.name, drawn: f.drawn, hit: live[i] ? hits[h++]! : f.drawn, enabled: live[i]! }));
+  return { items, controls };
+}
