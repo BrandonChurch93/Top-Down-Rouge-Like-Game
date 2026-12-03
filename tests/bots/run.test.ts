@@ -334,7 +334,13 @@ describe('the command', () => {
     // The wide window of config/showcase.json: wider than high, with the area every window shows.
     expect(starts[0]!.view.w).toBeGreaterThan(starts[0]!.view.h);
     expect(starts[0]!.view.w * starts[0]!.view.h).toBeCloseTo(data.number('view_area_L2'));
-    expect(result.text).toContain('STAND-IN RULES');
+    // The registry of main holds the real module in every place: the table says so, and says the other when a stub stands in.
+    expect(result.text).toContain('every module of src/sim/ is the real one');
+    expect(result.text).not.toContain('STAND-IN RULES');
+    const stubbed = { ...api((start, seed, capRow, d) => new DoubleSim(start, seed, capRow, script('clear'), d)), buildModules: simIndex.stubModules };
+    expect(runCommand(parseArgs(['--level', LEVEL_ID, '--seeds', '1', '--rider', 'none']), stubbed, io().made, 'abc').text).toContain('STAND-IN RULES');
+    // What took health is listed by the minute it landed in.
+    expect(result.text).toContain('### What the riders lose health to, minute by minute');
   });
 
   it('plays the model\'s seed count when none is asked, and the model\'s way only when asked, named in the replay', () => {

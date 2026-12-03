@@ -47,12 +47,20 @@ export interface Reading {
   played: number;
   /** What the runs it is of are, in words. */
   ofWhat: string;
+  /** The least and the most of the runs it is of; absent for a rate. */
+  least?: number;
+  most?: number;
 }
 
 const present = (values: (number | null)[]): number[] => values.filter((v): v is number => v !== null);
 
 function medianReading(values: number[], played: number, ofWhat: string): Reading {
-  return { value: median(values), interval: medianInterval(values), of: values.length, played, ofWhat };
+  const reading: Reading = { value: median(values), interval: medianInterval(values), of: values.length, played, ofWhat };
+  if (values.length > 0) {
+    reading.least = Math.min(...values);
+    reading.most = Math.max(...values);
+  }
+  return reading;
 }
 
 /** The riders' reading of a measure over the runs of one rider, counted as the model counts it (balance_model.py, `cell`). */
@@ -94,7 +102,8 @@ function showReading(r: Reading, measure: Measure, band: Band): string {
   if (measure === 'fullBuild') return `${r.value} of ${r.played} runs`;
   const seeds = r.of === r.played ? `${r.played} seeds` : `${r.of} ${r.ofWhat} of ${r.played} seeds`;
   const interval = r.interval ? `, 95% ${show(r.interval.lo)} to ${show(r.interval.hi)}` : ', no interval at this count';
-  return `${show(r.value, unit)} (${seeds}${interval})`;
+  const ends = r.least === undefined || r.most === undefined ? '' : `; least ${show(r.least)}, most ${show(r.most)}`;
+  return `${show(r.value, unit)} (${seeds}${interval}${ends})`;
 }
 
 /** The words of LR93 for a reading against a band; other words where the plan gives no band with edges. */
@@ -284,6 +293,44 @@ function eventLines(group: RiderRuns[], eventTypes: readonly string[]): string[]
   return out;
 }
 
+/** The slots of a level in the order they are played: a fight's slot comes before the minute its clock holds at. */
+function slotOrder(a: string, b: string): number {
+  const at = (slot: string) => Number(slot.split(' ')[0]!.split(':')[0]) * 2 + (slot.includes('fight') ? 0 : 1);
+  return at(a) - at(b);
+}
+
+function harmLines(group: RiderRuns[]): string[] {
+  const out: string[] = [];
+  for (const g of group) {
+    const slots = [...new Set(g.records.flatMap((r) => [...r.harm.map((h) => h.slot), r.endSlot]))].sort(slotOrder);
+    out.push(`Rider ${g.rider}, ${g.records.length} runs:`, '');
+    out.push(bar(['Minute of the wave clock', 'Runs that had hits in it', 'Defeats in it', 'Hits in all', 'Health taken in all', 'By what (hits, health taken), the most first']));
+    out.push(bar(['---', '---', '---', '---', '---', '---']));
+    for (const slot of slots) {
+      const by = new Map<string, { hits: number; taken: number }>();
+      let runs = 0;
+      for (const r of g.records) {
+        const here = r.harm.filter((h) => h.slot === slot);
+        if (here.length > 0) runs++;
+        for (const h of here) {
+          const sum = by.get(h.what) ?? { hits: 0, taken: 0 };
+          sum.hits += h.hits;
+          sum.taken += h.taken;
+          by.set(h.what, sum);
+        }
+      }
+      const list = [...by.entries()].sort((a, b) => b[1].taken - a[1].taken || (a[0] < b[0] ? -1 : 1));
+      const defeats = g.records.filter((r) => !r.cleared && r.endSlot === slot).length;
+      out.push(bar([
+        slot, runs, defeats, list.reduce((a, [, v]) => a + v.hits, 0), show(list.reduce((a, [, v]) => a + v.taken, 0)),
+        list.map(([what, v]) => `${what} (${v.hits}, ${show(v.taken)})`).join('; ') || '-',
+      ]));
+    }
+    out.push('');
+  }
+  return out;
+}
+
 function endLines(group: RiderRuns[]): string[] {
   const out = [bar(['Rider', 'Runs', 'Ends by route', 'Median calls of step() a run']), bar(['---', '---', '---', '---'])];
   for (const g of group) {
@@ -318,6 +365,7 @@ export function printTable(input: TableInput, eventTypes: readonly string[] = []
     out.push('', '### Bodies alive in the opening minute', '', ...openingLines(input, group));
     out.push('', '### The highest count of bodies alive beside the cap (M6)', '', ...capLines(input, group));
     out.push('', '### Events fired (the sound cues are mapped from these outside the rules)', '', ...eventLines(group, eventTypes));
+    out.push('', '### What the riders lose health to, minute by minute', '', 'Every hit that took health, by the minute of the wave clock it landed in; the clock holds in a boss warning and a boss fight, which have a line of their own. A defeat is counted in the line it came in.', '', ...harmLines(group));
     out.push('', '### How the runs ended', '', ...endLines(group));
   }
   return `${out.join('\n')}\n`;

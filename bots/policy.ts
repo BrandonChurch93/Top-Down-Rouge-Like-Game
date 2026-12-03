@@ -34,7 +34,7 @@ export const OWN = {
   /** The look ahead as a multiple of safety_after_hit_s: he judges the place he would be in after it. */
   lookAheadOfSafety: 1,
   /** How strongly a goal pulls, against one body one length away. */
-  goalPull: 1.5,
+  goalPull: 3,
   /** The cost of a place inside a seen mark, against which no goal and no crowd weighs. */
   markCost: 1000,
   /** How many places along the way to the look-ahead place a mark is judged at. */
@@ -44,9 +44,9 @@ export const OWN = {
   /** A small liking for the heading he already holds, so that he does not shake between two equal ones. */
   keepHeading: 0.02,
   /** How much he likes one body inside his first weapon's reach on the side he faces, against one body one length away. */
-  fightPull: 1,
+  fightPull: 2,
   /** How much he likes one gem, coin or pickup that the place would draw in, on the same scale. */
-  gatherPull: 3,
+  gatherPull: 6,
   /** How many times a second he chooses a heading anew; between them he holds the one he chose. */
   thinksPerS: 20,
 } as const;
@@ -350,12 +350,18 @@ export function goalOf(state: State, mind: Mind): Vec | null {
   if (chest) return chest.pos;
   const sight = Math.max(state.view.w, state.view.h) / 2;
   const reach = state.build.derived.pickupRadius;
-  const loose = [...state.field.pickups, ...state.field.gems, ...state.field.coins].filter((t) => {
-    const d = dist(p.x, p.y, t.pos.x, t.pos.y);
-    return d > reach && d < sight && reachable(t.pos);
-  });
-  const thing = nearest(loose);
-  if (thing) return thing.pos;
+  const loose = [...state.field.pickups, ...state.field.gems, ...state.field.coins]
+    .map((t) => ({ pos: t.pos, d: dist(p.x, p.y, t.pos.x, t.pos.y) }))
+    .filter((t) => t.d > reach && t.d < sight && reachable(t.pos))
+    .sort((a, b) => a.d - b.d);
+  if (loose.length > 0) {
+    // He rides for the nearest thing that no body stands over (within one look ahead of it); a thing under a
+    // crowd waits till the crowd has moved or fallen. When every thing in sight lies under bodies, the nearest.
+    const clear = state.build.derived.mountSpeed * mind.senses.lookS;
+    const near = state.enemies.filter((e) => !e.gone && e.contact && dist(p.x, p.y, e.pos.x, e.pos.y) < sight + clear);
+    const free = loose.find((t) => near.every((e) => dist(t.pos.x, t.pos.y, e.pos.x, e.pos.y) - e.radius > clear));
+    return (free ?? loose[0]!).pos;
+  }
   const boss = state.boss && state.boss.enemyId >= 0 ? state.enemies.find((e) => e.id === state.boss!.enemyId && !e.gone) : undefined;
   if (boss) {
     // Round the boss: a point a quarter turn on, on the circle one look ahead outside its body.

@@ -62,6 +62,10 @@ export interface RunRecord {
   maxOnScreen: number;
   events: Record<string, number>;
   attacks: Record<AttackKind, AttackCount>;
+  /** Every hit that took health: the slot it landed in (a minute of the wave clock, or a fight), what gave it, how many and the health taken. */
+  harm: { slot: string; what: string; hits: number; taken: number }[];
+  /** The slot the run ended in. */
+  endSlot: string;
   replay: ReplayFile;
 }
 
@@ -83,6 +87,13 @@ export function playRun(sim: SimLike, mind: Mind, options: PlayOptions): RunReco
   const events: Record<string, number> = {};
   const landed: Record<AttackKind, number> = { contact: 0, tell: 0, boss: 0 };
   const bossIds = new Set<number>();
+  const bodyOf = new Map<number, string>();
+  const harm = new Map<string, { slot: string; what: string; hits: number; taken: number }>();
+  /** The slot of this moment: the minute of the wave clock, or the fight the clock holds for. */
+  const slotNow = (): string => {
+    const m = Math.floor(state.clock.wave / (S_PER_MIN * hz));
+    return state.clock.held === 'none' ? `${m}:00 to ${m + 1}:00` : `${m}:00, the boss warning and fight`;
+  };
   const bossAttacks = new Set<string>();
   let maxAlive = 0;
   let maxOnScreen = 0;
@@ -105,6 +116,13 @@ export function playRun(sim: SimLike, mind: Mind, options: PlayOptions): RunReco
       if (event.type === 'riderHit' && event.taken > 0) {
         const kind: AttackKind = event.attack === 'contact' ? 'contact' : bossIds.has(event.from) || bossAttacks.has(event.attack) ? 'boss' : 'tell';
         landed[kind]++;
+        const body = bodyOf.get(event.from) ?? state.enemies.find((e) => e.id === event.from)?.body ?? 'a body not seen';
+        const what = event.attack === 'contact' ? `the touch of ${body}` : `${event.attack} of ${body}`;
+        const slot = slotNow();
+        const sum = harm.get(`${slot}|${what}`) ?? { slot, what, hits: 0, taken: 0 };
+        sum.hits++;
+        sum.taken += event.taken;
+        harm.set(`${slot}|${what}`, sum);
       }
     }
     const st = state.stats;
@@ -126,6 +144,7 @@ export function playRun(sim: SimLike, mind: Mind, options: PlayOptions): RunReco
       alive++;
       if (Math.abs(e.pos.x - state.view.x) <= halfW + e.radius && Math.abs(e.pos.y - state.view.y) <= halfH + e.radius) onScreen++;
       if (e.owner === 'boss') bossIds.add(e.id);
+      if (!bodyOf.has(e.id)) bodyOf.set(e.id, e.body);
     }
     for (const h of state.hazards) if (h.owner === 'boss') bossAttacks.add(h.attack);
     if (alive > maxAlive) maxAlive = alive;
@@ -178,6 +197,8 @@ export function playRun(sim: SimLike, mind: Mind, options: PlayOptions): RunReco
     maxOnScreen,
     events,
     attacks,
+    harm: [...harm.values()],
+    endSlot: slotNow(),
     replay: sim.replay(),
   };
 }
