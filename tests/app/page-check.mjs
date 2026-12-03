@@ -1,4 +1,4 @@
-// node tests/app/page-check.mjs [stills] [bound] [only=<screen or screen/moment>]
+// node tests/app/page-check.mjs [stills] [bound] [only=<screen or screen/moment> | only=live | only=devices | only=locks]
 // The app's own headless check: the built page, with the game in the driven drive, opens at the three windows
 // (and the sideways phone), shows every screen moment it has a layout for, and reaches a hand from the Title by
 // the screens. With `stills` it keeps a still of every screen at every window under out/work/screens/.
@@ -31,7 +31,7 @@ async function still(page, name) {
 }
 
 try {
-  for (const [name, size] of only === 'devices' ? [] : windows) {
+  for (const [name, size] of only === 'devices' || only === 'locks' ? [] : windows) {
     const context = await browser.newContext({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1 });
     const page = await context.newPage();
     const faults = [];
@@ -141,6 +141,58 @@ try {
     }
     say(faults.length === 0, `${name}: page faults: ${faults.length}${faults.length ? ` ${faults.join(' | ').slice(0, 300)}` : ''}`);
     await context.close();
+  }
+  // A locked control takes the pointer (game-plan/SCREENS-menus.md l.576: a locked door of Main shows its lock
+  // tip; l.581: a locked level of the Land view shows its lock line in place of START). On a fresh profile, by a
+  // real pointer on the canvas at the middle of what the page reports of the control: no call of the game's own.
+  if (only === null || only === 'locks') {
+    for (const [name] of windows) {
+      const context = await browser.newContext({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1 });
+      const page = await context.newPage();
+      const faults = [];
+      page.on('pageerror', (e) => faults.push(String(e.message)));
+      await page.goto(`${site.url}?mode=capture&window=${name}&scene=game`);
+      const run = (fn, arg) => page.evaluate(fn, arg).catch((e) => ({ fault: String(e.message ?? e).slice(0, 300) }));
+      // A screen as the road shows it, opened on a composed moment of this window that is not `not` (the lock's own moment is to be reached by the press, not opened).
+      const open = (id, not) => run(async ([i, n]) => {
+        await window.showcase.ready;
+        const moment = window.game.moments().map((m) => m.split('/')).find(([s, mo]) => s === i && !mo.startsWith(n))?.[1];
+        if (moment === undefined) return { fault: `no moment of ${i} for this window` };
+        window.game.openLive(i, moment);
+        await window.game.draw();
+        return window.game.screen();
+      }, [id, not]);
+      // The pointer goes down on the canvas where the control's box lies, as shares of the canvas.
+      const point = async (id) => {
+        const at = await run((i) => {
+          const c = document.getElementById('stage');
+          const k = window.game.controls().find((b) => b.id === i);
+          if (!k) return { fault: `no control ${i} among ${window.game.controls().map((b) => b.id).join(' ')}` };
+          const r = c.getBoundingClientRect();
+          return { enabled: k.enabled, x: r.left + r.width * (k.x + k.width / 2) / c.width, y: r.top + r.height * (k.y + k.height / 2) / c.height };
+        }, id);
+        if (at.fault || !at.enabled) return { fault: at.fault ?? `the control ${id} takes no press` };
+        await page.mouse.click(at.x, at.y);
+        return run(async () => { await window.game.draw(); return window.game.screen(); });
+      };
+      const main = await open('main_menu', 'locked_row_tooltip');
+      const doors = (await run(() => window.game.controls().map((b) => b.id))).filter?.((id) => id.startsWith('menu.main.') && ['stable', 'codex'].some((d) => id.endsWith(`.${d}`))) ?? [];
+      const tips = [];
+      for (const door of doors) tips.push({ door, after: await point(door) });
+      say(!main.fault && main.id === 'main_menu' && doors.length > 1 && tips.every((t) => !t.after.fault && t.after.id === 'main_menu' && t.after.moment.startsWith('locked_row_tooltip')) && new Set(tips.map((t) => t.after.moment)).size === tips.length,
+        `${name}: a locked door of Main takes the pointer and shows its own lock tip: ${JSON.stringify({ main, tips }).slice(0, 400)}`);
+      await still(page, `${name}--locks--main_menu`);
+      const land = await open('land_view', 'level_locked');
+      // The seals the page reports, and the ones a press of START is refused on are the locked: the last seal of a fresh profile's land is one.
+      const seals = (await run(() => window.game.controls().map((b) => b.id))).filter?.((id) => id.startsWith('seal_')) ?? [];
+      const last = seals.map((id) => Number(id.slice('seal_'.length))).sort((a, b) => a - b).at(-1);
+      const picked = seals.length > 1 ? await point(`seal_${last}`) : { fault: 'no seals' };
+      say(!land.fault && land.id === 'land_view' && !picked.fault && picked.id === 'land_view' && picked.moment === 'level_locked',
+        `${name}: a locked seal of the Land view takes the pointer and shows the locked level's panel: ${JSON.stringify({ land, seals: seals.length, last, picked }).slice(0, 300)}`);
+      await still(page, `${name}--locks--land_view`);
+      say(faults.length === 0, `${name}: locks: page faults: ${faults.length}${faults.length ? ` ${faults.join(' | ').slice(0, 300)}` : ''}`);
+      await context.close();
+    }
   }
   // The devices' wiring in the built page (APP 10): a key, a finger and a controller held across the change of
   // screen. The record of the run (window.game.replay()) says what reached the rules.
