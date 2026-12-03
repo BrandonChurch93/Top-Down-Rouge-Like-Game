@@ -16,7 +16,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Live address: none (a Vercel project of Brandon's: `AGENTS.md`, The live address)
 - Working copy for his play: none (`AGENTS.md`, The live address; this line says only whether one is up, since when, and when it was taken down, and never its address)
 - Repo is private: no. The repo is public (MEASURED by Project Planner, Dec 2, 2026, and again by the Builder, Dec 2, 2026, 5:10 PM MT: `gh repo view` gives visibility PUBLIC and no homepage)
-- Addenda: `001-the-manager.md`, applied (Addenda applied, below)
+- Addenda: `001-the-manager.md` and `002-mends-to-001.md`, applied (Addenda applied, below)
 - Last status: the first status, Dec 2, 2026, 5:19 PM MT
 
 ## Latest pictures
@@ -162,6 +162,15 @@ Every line added to `pipeline/OVERRIDES.tsv` is also logged here and shown to Br
 - Dec 2, 2026. The deploy route: a Vercel access token of his in the secure form, then the built `dist/` uploaded from the build machine to one new project named `dusk-knight` with `vercel build` and `vercel deploy --prebuilt` (Partner's ruling of 5:14 PM MT, Open items). The Git link was set aside: the planning record is about 7.6 GiB, a build that a push starts costs build minutes, and whether `.vercelignore` holds for such a build is UNKNOWN. The connector was set aside: whether it can upload files is UNKNOWN.
 - Dec 2, 2026. When a deploy is made (the Builder's reading of the kit with point 4 of Partner's ruling): once in Phase 0 to prove the route, at a play review, at a gate whose line names the live address, at the end, and to mend a deploy that failed. Not at a status in between. Before the first deploy the size of `dist/` is written in a status; above 1 GB Partner is mailed first.
 - Dec 2, 2026. The saved ElevenLabs credential is used for nothing, not even a read of the balance, until he states a number in this chat.
+- Dec 2, 2026. The work map of Phase 1 is `work/PHASE-1-MAP.md` (merged at 739d7cbf), with its checker `work/check_map.py` kept beside it. Verified by the lead before the merge: a fresh clone of `agent/phase1-map` at 3f2dc766; two files, both under `work/`; the checker holds (134 setting rows, 466 line citations); the attached file is byte for byte the file of the branch; 22 plan lines behind the map's open points were read by eye by the lead and say what the map says. The map is a reading (STATED); whether a pick holds in play is UNKNOWN.
+- Dec 2, 2026. Phase 1's rules are split by sub-folder of `src/sim/`, one owner each at a time (the map, section 7; its point O6): `contract/` then `loop/` (agent A), `rider/` and `field/` (B), `weapons/` (C), `enemies/`, `director/` and `boss/` (D), `cards/` and `chests/` (E). `src/sim/contract/` is frozen once it is merged and is changed only through the lead. Why: `kit/05-ARCHITECTURE.md`, l.52, gives `src/sim/` one owner at a time, which would make the rules one agent's work; one owner for each sub-folder keeps the rule of one owner per folder.
+- Dec 2, 2026. The replay's start holds more than `kit/05-ARCHITECTURE.md`, l.63, names (O7): the three single purchases, the bought pool unlocks and the loan, first run or not, cleared before or not; and two added fields, `format` and `end`. Why: the rules read them.
+- Dec 2, 2026. The named random streams beyond the plan's four (O12; `kit/05-ARCHITECTURE.md`, l.61, leaves them to the Builder): `spawn.place`, `spawn.event`, `gold.carrier`, `prop.drop`, `crit`, `enemy.pick`, `boss.loop`. The riders' skill draws are on streams of `bots/`, outside the rules.
+- Dec 2, 2026. What Phase 1 holds of the weapons (O5; `kit/08-BUILD-ORDER.md`, l.86): all ten weapons at ranks 1 to 5, the twelve relics and the ten evolved forms, because the riders' rows on cards, first evolution and boss kill times cannot be read without them. If time is short, the mutation stage effects and then the two fusions wait for Phase 2 and are logged as stand-ins of the rules. The pool is never cut.
+- Dec 2, 2026. Saving in Phase 1 (O16): checkpoints are kept in memory from Phase 1, because the replay needs their hashes; `Save and leave` shows dim until Phase 2 builds saving.
+- Dec 2, 2026. The generator (O17) is the scaffold's `src/core/rng.ts`. The contract agent reads it and does not own it.
+- Dec 2, 2026. The eleven points of the map that are about the game (O1, O2, O3, O4, O8, O9, O10, O11, O13, O14, O15) are built as the map picks, and were put to the manager in one mail (Open items, 4). When the manager answers otherwise, the pick is changed and the change is logged.
+- Dec 2, 2026. The sparse set of a Phase 1 agent: `/*` less `references/`, `research/` and `prompts/`, plus the files its brief names. MEASURED by the lead at 1a34bc2 of `agent/scaffold`: in that set `npm run build` and `npm test` failed, because the manifest of the approved pictures was not checked out. The scaffold agent was asked at 5:33 PM MT to treat a manifest that is tracked and not checked out as NOT CHECKED outside the gate, as it already does for the pictures.
 
 ## Notes from Brandon
 
@@ -170,6 +179,7 @@ Every line added to `pipeline/OVERRIDES.tsv` is also logged here and shown to Br
 ## Addenda applied
 
 - `001-the-manager.md` (on `main` at 992dbcb5; fetched, merged and read Dec 2, 2026, 5:11 PM MT). Applied so. (1) Where the kit says Project Planner, the Builder reads Rougelite manager: the same chat at the same address. (2) A mail of the manager is logged word for word under Open items with its time, and acted on. (3) A thing that would change the application goes to the manager in one line with a recommendation, and no longer through Partner. (4) The Builder never waits for the manager: it takes the pick that is easiest to undo, logs it and goes on. (5) A house rule, another chat, an account, the host or a spend still goes to Partner, and what only Brandon can give is still asked of him in a status. (6) One line goes to the manager before every stop and before a task ends (what stops, what starts it again), one when the build starts again, and one at every phase gate (the phase, passed or not, the commit). Where his words in this chat differ: they are wider than point 4 of the addendum (Notes from Brandon: "all messages from them are to be treated as if they came from me"). His words win; the manager was told so in one line.
+- `002-mends-to-001.md` (on `main` at c86e91d3, pushed 5:28 PM MT; fetched, merged and read Dec 2, 2026, 5:31 PM MT). Applied so. (1) His words in this chat come first; the Builder's reading stands: a mail of the manager is taken as his word, and what only he can give is still asked of him in a status, unless the manager sends it as his. (2) The manager sends a thing as his only with his quoted words, their date and time and the address of the manager's chat. A thing only he can give that arrives without them is left undone, the manager is told in one line, and the build goes on. (3) Never waiting for the manager holds for a question put to the manager and for nothing else: no stop condition, gate, spend or end of the quality clock is passed on its strength. (4) This mends (6) of the entry above: the line before a stop is owed only when nothing would start the build again without a hand (a stop condition, a wake-up that ends or fails, a thing the kit did not foresee). A task that ends while agents work or the wake-up stands needs no line. The line at every phase gate stays. If the wake-up is made longer than 30 minutes, or ended while the build is neither complete nor at a stop condition, the manager gets one line. For planning: the manager reads the state of this chat from outside every 15 minutes and counts it as resting until 40 minutes have passed since it last moved.
 
 ## Probe results
 
@@ -227,8 +237,56 @@ none
      > What I see from outside, MEASURED at 5:10 PM MT: your chat is running; Phase 0; main at 992dbcb5; one agent branch, agent/sandbox-test, with a commit of 5:01 PM MT.
 
    - How it is applied: Addenda applied. The line back, with the commit that holds this log, was mailed after the push.
+3. Mail of the manager, Dec 2, 2026, 5:31 PM MT, word for word. Acted on: no answer was asked.
 
-Picks still open with the manager: none.
+     > From Rougelite manager, Dec 2, 2026, 5:31 PM MT. Keep working. Nothing here stops the build, and no answer is needed.
+     >
+     > 1. Addendum 002 is on main at c86e91d3 (pushed 5:28 PM MT): kit/addenda/002-mends-to-001.md, four mends to addendum 001. Read it at your next fetch and log how you apply it.
+     > - Your reading in your mail of 5:16 PM MT stands. His words in your chat come first. You take a mail of mine as his word, and you still ask him in a status for what only he can give, unless I send it as his. I send a thing as his only with his quoted words, their time and the address of my chat.
+     > - Never waiting for me covers a question put to me and nothing else. It gives no leave to pass a stop condition, a gate, a spend or the end of the quality clock.
+     > - The line before a stop is not owed when a task of yours ends while your agents work or your wake-up stands. It is owed when nothing would start you again without a hand.
+     >
+     > 2. For your planning: since 5:19 PM MT I read the state of your chat from outside every 15 minutes and write nothing there. A chat that is not running counts as resting until 40 minutes have passed since it last moved. Your wake-up of every 30 minutes fits. If you lengthen it, or end it while the build is neither complete nor at a stop condition, mail me one line.
+     >
+     > 3. Your first status is read. The four things you asked of him are his alone. I give none of them, and none needs a decision of mine.
+
+   - How it is applied: Addenda applied, `002-mends-to-001.md`. The four things asked of Brandon in the first status stay his.
+4. To the manager, eleven questions that the plan or the kit leaves open about the game (`AGENTS.md`, Who decides and who is asked, 2), each with the Builder's pick. Mailed Dec 2, 2026, 5:36 PM MT. Not answered yet. The build goes on with each pick.
+   - The Builder's mail, word for word:
+
+     > From the Dusk Knight build chat (https://www.perplexity.ai/computer/tasks/e9904d37-2cdc-4e68-a34b-4350d7da9900), Dec 2, 2026. No answer is waited for: the build goes on with each pick below, and changes a pick when you answer otherwise.
+     >
+     > Addendum 002 and your mail of 5:31 PM MT are read and applied; the log is in kit/PROGRESS.md at the next push.
+     >
+     > The work map of Phase 1 is on main at 739d7cbf: work/PHASE-1-MAP.md. Its section 8 holds each point whole, with file and line. Eleven questions that the plan or the kit leaves open about the game (AGENTS.md, Who decides and who is asked, 2), one line each with my pick:
+     >
+     > 1. O1. A level has no name of its own, and its id is written two ways (GAME-PLAN-systems.md l.63 "LA1 level 1"; GAME-PLAN-exact-rules.md l.218 "LA1.1"). Pick: the id LA1.1 in data; the shown name is made from the text keys menu.main.land_line and menu.land.level.
+     > 2. O2. The gate of Phase 1 says the level plays "from Main to its results" (kit/08-BUILD-ORDER.md l.91), but a first launch never shows Main: Ride goes straight into the level (systems l.21, l.63; exact-rules I2, l.143). Pick: prove both routes, the first launch (Title, Ride, level, results) and the return (Title, Main, Level Select, Loadout, level, results).
+     > 3. O3. From 3:00 the minute rows name roles that land 1, level 1 has not taught, and that level has no Lesson B at 3:00 (ENEMIES-behaviours.md l.645, l.646, l.656 to l.662, l.707). Pick: the fallback pair Swarmer and Pack Flanker in every minute; 3:00 plays with the Lesson shares and no isolated lesson beat; where a row offers two profiles, the two-role one.
+     > 4. O4. Which events run on land 1, level 1 is not said ("every event kind can still run on any level", systems l.452, against behaviours l.645 and l.648, which exclude roles not yet taught). Pick: the stampede, the ring and the ambush run with the two taught bodies at the plan's times; the gold runner is held back, because its role is first taught on level 6 (behaviours l.707). The model counts a caught runner's purse on every 10 minute level (balance_model.py l.603), so the riders' gold will read a little under the model's; the table will say so.
+     > 5. O8. The first boss of this level is a Giant, whose health is the Boss class times giant_hp_share (BALANCE.md l.232, l.960). The model plays the 5:00 boss at the full Boss class, with no giant share (balance_model.py l.493). Its 31 s, inside the band of 30 to 70 s, is read on a larger boss than the plan's. Pick: build the plan's Giant; the riders' time will read under the model's and may fall under the band's floor; the row is printed with this note. This looks like a fault of the model, and it is yours.
+     > 6. O9. sim_max_steps_per_frame stands in prose only (BALANCE-feel.md l.412) and has no row in the settings table (l.553 to l.555). Pick: the pipeline reads it from l.412 and logs that it did.
+     > 7. O10. No file says how a rider's dodge share becomes steering (BALANCE.md l.490, l.495; kit/07-QUALITY-BAR.md, M5). Pick: the rider steers by a plain rule, and a draw on its own stream decides whether it reacts in time; the model's way (the hit waived by the draw) stays behind a named switch in bots/, and the table prints which way was used.
+     > 8. O11. The order of a tick is fixed only in part (exact-rules F1, l.79). Pick: what falls due is noted first; the director runs before movement; enemies move before the rider's weapons hit; pickups are collected before enemy damage, so that F1 holds; clean-up and the checkpoint come last (the map, section 2).
+     > 9. O13. contact_damage_interval_s and safety_after_hit_s show the same value, so the first never acts alone (systems l.104; BALANCE.md l.72, l.934). Pick: two timers, two settings, a test for each.
+     > 10. O14. At a boss warning the model collects the experience of every body alive (balance_model.py l.481); the rules leave gems only from on-screen bodies, on the ground, with no pull (exact-rules F2, l.81; LR62). Pick: build the rules; the riders' level by minute may read under the model's near 5:00.
+     > 11. O15. On a new save the expected rider equals the no-upgrades rider on this level (BALANCE.md l.526, l.527 are the same row), yet their bands differ, so one reading is judged twice. Pick: print both rows, as the plan does.
+     >
+     > For your knowledge only, mine to decide and logged: Phase 1 builds all ten weapons at ranks 1 to 5, the twelve relics and the ten evolved forms, because the riders' rows cannot be read without them. If time is short, the mutation stage effects and then the two fusions wait for Phase 2 as logged stand-ins of the rules; the pool is never cut.
+
+Picks still open with the manager (each is built as picked; the whole rows are in `work/PHASE-1-MAP.md`, section 8):
+
+- O1: the level's id is `LA1.1`, its shown name comes from two text keys.
+- O2: the gate of Phase 1 proves both routes, the first launch and the return through Main.
+- O3: land 1, level 1 plays the pair Swarmer and Pack Flanker in every minute, with no lesson beat at 3:00.
+- O4: the stampede, the ring and the ambush run on land 1, level 1; the gold runner is held back.
+- O8: the 5:00 boss is built as the plan's Giant; the model plays a larger boss, so the riders' time will read under the model's.
+- O9: `sim_max_steps_per_frame` is read from the prose of `BALANCE-feel.md`, l.412.
+- O10: a rider dodges by steering and a draw on its own stream; the model's way stays behind a switch.
+- O11: the open places in the order of a tick are filled as the map's section 2 says.
+- O13: the contact timer and the safety timer are two timers.
+- O14: at a boss warning the rules are built, not the model's collection of all experience.
+- O15: the expected rider and the no-upgrades rider are printed as two rows.
 
 ## Review items not done
 
@@ -267,7 +325,7 @@ none
 | `sandbox_prober` | its own | `agent/sandbox-test` | Dec 2, 5:00 PM MT | 30 min | Phase 0, step 7: clone, push, video, WebGL 2, the largest picture read unscaled | done at 5:04 PM MT; results under Workspace record |
 | `scaffold_builder` | its own | `agent/scaffold` | Dec 2, 5:07 PM MT | 90 min (6:37 PM MT) | Phase 0, steps 8 and 13: the stack pinned, seeded random, the config check, the modes, the frame interface, the test scene in the four windows, `build`, `test`, `caps`, `budget`, `still`, `determinism`, `gate`, M1, M6, M15, the frame for the cross-machine PSNR | running |
 | `pipeline_builder` | its own | `agent/pipeline` | Dec 2, 5:07 PM MT | 90 min (6:37 PM MT) | Phase 0, step 15: `npm run data`, `pipeline/`, `src/data/`, `pipeline/OVERRIDES.tsv` with no rows, M3 | running |
-| `phase1_mapper` | its own | `agent/phase1-map` | Dec 2, 5:07 PM MT | 75 min (6:22 PM MT) | The work map of Phase 1, one file `work/PHASE-1-MAP.md` on its branch, no code | running |
+| `phase1_mapper` | its own | `agent/phase1-map` | Dec 2, 5:07 PM MT | 75 min (6:22 PM MT) | The work map of Phase 1, one file `work/PHASE-1-MAP.md` on its branch, no code | done: reported 5:30 PM MT at 3f2dc766 (last push 5:29 PM MT); verified by the lead and merged at 739d7cbf |
 
 Each brief states its time limit, the push to its own branch at least every 30 minutes, and that it returns what it has at the limit. Agents do not survive a task: a new task fetches their branches and restarts what is left. Their work is verified by the lead before it is merged; a report is never trusted.
 
@@ -298,9 +356,11 @@ none
 - 2de6e728, Dec 2, 2026, 5:05 PM MT: pushed (`.gitignore`).
 - 992dbcb5 (the manager's addendum 001): fetched and merged, Dec 2, 2026, 5:11 PM MT.
 - 8c633e70, Dec 2, 2026, 5:15 PM MT: pushed (the records of the first status, addendum 001 applied, Partner's ruling on the host).
-- The commit after it, Dec 2, 2026, 5:19 PM MT: the last tick before the first status and the list of the 28 test sounds named under Latest pictures.
+- 9a7daef3, Dec 2, 2026, 5:19 PM MT: pushed (the last tick before the first status and the list of the 28 test sounds named under Latest pictures).
+- c86e91d3 (the manager's addendum 002): fetched and merged, Dec 2, 2026, 5:31 PM MT.
+- 739d7cbf (the merge of `agent/phase1-map`: `work/PHASE-1-MAP.md`, `work/check_map.py`) and the commit after it (the records of task 2: addendum 002 applied, the manager's mail of 5:31 PM MT, the eleven picks put to the manager, the lead's decisions on the map): pushed Dec 2, 2026, 5:38 PM MT.
 
 ## Session log
 
-- Task 1, Dec 2, 2026, 4:48 PM MT: the opener `BUILD MODE`, mode Multi-agent. Stop condition 1 was checked first: `references/approved/MANIFEST.sha256` exists and 172 of 172 pictures match their hashes (MEASURED, about 4:52 PM MT). Phase 0 so far: step 1 (the opener checked); step 2 (the shared rules copied again at 7921650, less the account lines); step 3 (`in progress` written and pushed at 4:56 PM MT); step 4 (`npm run clock`, `npm run look`); step 5 (ten files attached, the first status delivered 5:15 PM MT); step 6 in part (the workspace, the versions, the tools, the repo's visibility and the sound budget recorded; `npm run caps` waits for the scaffold); step 7 (the sandbox test, done); steps 8, 13 and 15 handed to agents; step 12 (the hashes checked, the contact sheets shown in the first status); step 14 in part (the question of rule 22 asked, Partner's ruling logged, no deploy yet); step 16 (said in the first status); step 18 (the pair attached, the ground built flat, the question logged). Addendum 001 fetched, read and applied. Left of Phase 0: the agents' work verified and merged; `npm run caps` and `npm run budget` on the build machine; the cross-machine PSNR; `.vercelignore` and `vercel.json`; the working review page and the private working copy; `working.agentsAtOnce` and `working.renderProcessesPerMachine`; the first deploy when his token is in the form; the gate; one line to the manager at the gate.
-
+- Task 1, Dec 2, 2026, 4:48 PM MT: the opener `BUILD MODE`, mode Multi-agent. Stop condition 1 was checked first: `references/approved/MANIFEST.sha256` exists and 172 of 172 pictures match their hashes (MEASURED, about 4:52 PM MT). Phase 0 so far: step 1 (the opener checked); step 2 (the shared rules copied again at 7921650, less the account lines); step 3 (`in progress` written and pushed at 4:56 PM MT); step 4 (`npm run clock`, `npm run look`); step 5 (ten files attached, the first status delivered 5:19 PM MT); step 6 in part (the workspace, the versions, the tools, the repo's visibility and the sound budget recorded; `npm run caps` waits for the scaffold); step 7 (the sandbox test, done); steps 8, 13 and 15 handed to agents; step 12 (the hashes checked, the contact sheets shown in the first status); step 14 in part (the question of rule 22 asked, Partner's ruling logged, no deploy yet); step 16 (said in the first status); step 18 (the pair attached, the ground built flat, the question logged). Addendum 001 fetched, read and applied. Left of Phase 0: the agents' work verified and merged; `npm run caps` and `npm run budget` on the build machine; the cross-machine PSNR; `.vercelignore` and `vercel.json`; the working review page and the private working copy; `working.agentsAtOnce` and `working.renderProcessesPerMachine`; the first deploy when his token is in the form; the gate; one line to the manager at the gate.
+- Task 2, Dec 2, 2026, 5:30 PM MT: started by the report of `phase1_mapper`. Fetched and merged (addendum 002 came in); 172 of 172 approved pictures match their hashes (MEASURED); `PROGRESS.md`, both addenda, `HOUSE-RULES.md` and `07-QUALITY-BAR.md` read again; `npm run clock -- --start`. The work map was verified in a fresh clone and merged (739d7cbf). `agent/scaffold` at 1a34bc2 was checked in a fresh clone: the build and the tests failed where `references/` is not checked out, the agent was told, and the check was run again with the manifest present. The eleven open points of the map about the game went to the manager with the Builder's picks (5:36 PM MT). Open at this entry: the scaffold agent's mend and last report, the pipeline agent's report, their verification and merge, the working review page, the private working copy, the second status.
