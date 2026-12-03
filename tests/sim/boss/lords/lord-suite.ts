@@ -24,6 +24,12 @@ export interface LordCase {
    * Without one he rides behind the lord's locked aim.
    */
   answer?: (f: LordFixture, o: LordOwn, body: Enemy) => Vec | null;
+  /**
+   * Where the rider is put on every tick of the loop tests, in place of `inRange` (asked by the second lords'
+   * agent, Dec 3, 2026, 2:47 AM MT, for a lord whose table row assumes a reference line: l.764 "except G2 uses
+   * an 8 L reference line"). Without one: `inRange`.
+   */
+  stand?: (f: LordFixture) => void;
 }
 
 /** The ticks a step lasts: run until the step or the card changes. */
@@ -85,10 +91,10 @@ export function inRange(f: LordFixture): void {
 }
 
 /** One whole loop of the phase the fight is in, from the first tell of a loop to the first tell of the next. */
-export function oneLoop(f: LordFixture): StepLine[] {
+export function oneLoop(f: LordFixture, place: (f: LordFixture) => void = inRange): StepLine[] {
   const loop = own(f).loop + 1;
-  until(f, () => { inRange(f); return own(f).loop === loop && own(f).slot === 0 && own(f).step === 'tell'; }, 'a loop begins');
-  return stepLog(f, () => { inRange(f); return own(f).loop === loop + 1; });
+  until(f, () => { place(f); return own(f).loop === loop && own(f).slot === 0 && own(f).step === 'tell'; }, 'a loop begins');
+  return stepLog(f, () => { place(f); return own(f).loop === loop + 1; });
 }
 
 export function lordSuite(k: LordCase): void {
@@ -106,7 +112,7 @@ export function lordSuite(k: LordCase): void {
         const f = lordFixture({ land: k.land });
         enter(f);
         toPhase(f, phase);
-        const log = oneLoop(f);
+        const log = oneLoop(f, k.stand ?? inRange);
         expect(log.filter((l) => l.step === 'tell').map((l) => l.card)).toEqual(order[phase - 1]);
         expect(log.every((l) => l.phase === phase)).toBe(true);
         // No walk was needed and no fallback stood in.
