@@ -16,6 +16,11 @@ const screens = asked.length > 0 ? asked : SCREENS;
 const windows = windowsOf(config());
 const OUT = 'out/work/stills/screens-3';
 
+// Resolves when the page has had no file in flight for a few looks in a row (a look is one frame of the page).
+async function quiet(page, flying, looks = 30) {
+  for (let still = 0; still < looks; still = flying.size === 0 ? still + 1 : 0) await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => done())));
+}
+
 ensureBuilt();
 const site = await serveDist();
 const { browser } = await launch();
@@ -28,6 +33,9 @@ try {
     await p.page.evaluate(() => window.showcase.ready);
     const family = (await p.page.evaluate(() => window.showcase.layout())).family;
     let settled = false;
+    const flying = new Set();
+    p.page.on('request', (r) => flying.add(r));
+    for (const done of ['requestfinished', 'requestfailed']) p.page.on(done, (r) => flying.delete(r));
     // The Text sizes: the size the page opens at (no suffix), then each size the folders hold files for
     // (`_t125`: the setting text_size_pct of 125), read from the files' own names.
     const sizes = ['', ...new Set(screens.flatMap((screen) => readdirSync(at(`src/ui/layouts/${screen}`)).map((f) => /_(t[0-9]+)\.json$/.exec(f)?.[1]).filter((t) => t !== undefined)))].sort();
@@ -40,8 +48,8 @@ try {
         if (moments.length === 0 && size === '') missed.push(`${screen}: no file of the family ${family} (${name})`);
         for (const moment of moments) {
           await p.page.evaluate(([s, m]) => window.showcase.openScreen(s, m), [screen, moment]);
-          // The kit's pictures and the face are asked for when the first screen is painted: wait until the page asks no more.
-          if (!settled) { await p.page.waitForLoadState('networkidle'); settled = true; }
+          // The kit's pictures and the face are asked for when the first screen is painted: draw it once, then wait until the page has no file in flight.
+          if (!settled) { await p.page.evaluate(() => window.showcase.renderGame()); await quiet(p.page, flying); settled = true; }
           await p.page.evaluate(() => window.showcase.renderGame());
           const bytes = pngBytes(await p.page.evaluate(() => window.showcase.gamePng()));
           mkdirSync(at(`${OUT}/${screen}`), { recursive: true });

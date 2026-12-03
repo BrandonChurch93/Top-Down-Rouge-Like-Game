@@ -40,6 +40,8 @@ export interface KitPart {
   px_per_pt?: number;
   middle?: string;
   fixed?: boolean;
+  /** A bar track's groove, or an art well's floor: px in from the left, the top, the right and the bottom of the picture (research/round7/compose/SCHEMA.md l.545). */
+  well?: [number, number, number, number];
   /** THE MARK of the pack (the sheets' pack writes the same): the original the picture was made from, or 'code'. */
   from?: string;
   made?: string;
@@ -180,6 +182,30 @@ export function lay(register: KitRegister, piece: Piece | undefined, rect: Rect)
     x: rect.x - bleed.left * scale, y: rect.y - bleed.top * scale,
     width: rect.width / scale + bleed.left + bleed.right, height: rect.height / scale + bleed.top + bleed.bottom,
   };
+}
+
+const isWell = (v: unknown): v is [number, number, number, number] => Array.isArray(v) && v.length === WELL_SIDES && v.every(isSize);
+const WELL_SIDES = 4; // left, top, right, bottom: the sides of a box, no number of the game
+
+/**
+ * The room inside a part's rims, on the canvas: where a bar's fill lies in its track (the groove), where a
+ * picture lies in an art well. The register's `well` is px in from each side of the picture (SCHEMA.md l.545:
+ * "with s = h over the picture's height: the well runs from left * s to w - right * s"); the px are laid at the
+ * scale the painter draws the part at, so a fill stands inside the rims as drawn. Where the part has no `well`,
+ * is not in the register (the tree with no pack) or is not drawn by a picture, the answer is the rect as given
+ * (G's pick of Dec 3, 3:54 AM MT): the stand-in's fill covers its track as before.
+ */
+export function wellOf(register: KitRegister, piece: Piece | undefined, rect: Rect): Rect {
+  if (piece === undefined) return rect;
+  const well = rowOf(register, piece)?.row.well;
+  const laid = lay(register, piece, rect);
+  if (!isWell(well) || (laid.kind !== 'slices' && laid.kind !== 'whole')) return rect;
+  const [left, top, right, bottom] = well;
+  const size = rowOf(register, piece)!.row.size;
+  const scale = laid.kind === 'slices' ? laid.scale : laid.width / size[0];
+  const [width, height] = laid.kind === 'slices' ? [laid.width * scale, laid.height * scale] : [laid.width, laid.height];
+  const inner = { x: laid.x + left * scale, y: laid.y + top * scale, width: width - (left + right) * scale, height: height - (top + bottom) * scale };
+  return inner.width > 0 && inner.height > 0 ? inner : rect;
 }
 
 /** Every address the register's pictures are loaded from, each once. */

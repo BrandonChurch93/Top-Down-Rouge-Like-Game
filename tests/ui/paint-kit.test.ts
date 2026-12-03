@@ -7,7 +7,7 @@ import { beforeAll, describe, expect, it } from 'vitest';
 import rules from '../../src/data/ui/rules.json';
 import type { Item } from '../../src/ui/compose';
 import styles from '../../src/data/ui/styles.json';
-import { addressOf, addressesOf, COMMITTED, COMMITTED_FAULTS, floorOf, floorTiles, lay, NO_KIT, PACK, readRegister, REGISTER_FILE, rowOf, shadowSteps, type KitRegister, type Piece } from '../../src/ui/kit-register';
+import { addressOf, addressesOf, COMMITTED, COMMITTED_FAULTS, floorOf, floorTiles, lay, NO_KIT, PACK, readRegister, REGISTER_FILE, rowOf, shadowSteps, wellOf, type KitRegister, type Piece } from '../../src/ui/kit-register';
 import type { Kit } from '../../src/ui/paint';
 import type { Rect } from '../../src/ui/window-rule';
 
@@ -22,6 +22,8 @@ const FLOORED = 'made_up.floored';
 const FLAT = 'made_up.flat';
 const OWN = 'made_up.own';
 const FIXED = 'made_up.fixed';
+const TRACK = 'made_up.track';
+const WELL = 'made_up.well';
 const ON = 'on';
 const RAW = {
   version: 1,
@@ -37,6 +39,8 @@ const RAW = {
     [FLAT]: { file: 'kit/made_up.flat.webp', size: [300, 200], kind: 'frame', slice: { left: 40, top: 50, right: 44, bottom: 52 }, slice_pt: 25, floor_fill: '#102030', floor_inset_pt: 10, inner_shadow_pt: 30 },
     [OWN]: { file: 'kit/made_up.own.webp', size: [300, 200], kind: 'frame', slice: { left: 40, top: 50, right: 44, bottom: 52 }, slice_pt: 25, floor_fill: '#102030', floor_inset_pt: 10, middle: 'own' },
     [FIXED]: { file: 'kit/made_up.fixed.webp', size: [200, 200], kind: 'piece', fixed: true },
+    [TRACK]: { file: 'kit/made_up.track.webp', size: [400, 100], kind: 'plate', caps: [60, 70], well: [20, 10, 30, 15] },
+    [WELL]: { file: 'kit/made_up.well.webp', size: [200, 100], kind: 'piece', fixed: true, well: [8, 6, 10, 12] },
     [GLOW]: { file: 'kit/made_up.glow.webp', size: [440, 140], kind: 'plate', caps: [60, 70], bleed: { left: 20, top: 20, right: 20, bottom: 20 } },
   },
 };
@@ -308,6 +312,49 @@ describe('what lies behind a frame (R5: tile or crop, never stretch), in the fou
   it('reads the face\'s features as the styles word them', () => {
     expect(MADE_UP.fonts.display?.features).toBe(styles.features);
     expect(readRegister({ ...RAW, fonts: { display: { family: 'Made Up', file: 'fonts/made-up.ttf', weights: '400 900' } } }).register.fonts.display?.features).toBeUndefined();
+  });
+});
+
+describe('the room inside a part\'s rims (the register\'s well; SCHEMA.md l.545), in the four windows', () => {
+  const TRACK_SIZE = RAW.parts[TRACK].size as [number, number];
+  const TRACK_WELL = RAW.parts[TRACK].well as [number, number, number, number];
+  const WELL_SIZE = RAW.parts[WELL].size as [number, number];
+  const WELL_WELL = RAW.parts[WELL].well as [number, number, number, number];
+
+  it('a bar\'s fill lies in its track\'s groove: the picture\'s px in from each side, at the scale the track is drawn at', () => {
+    for (const { pt } of FAMILIES) {
+      const box: Rect = { x: BOX.x, y: BOX.y, width: BOX.width, height: TRACK_SIZE[1] * pt };
+      const s = box.height / TRACK_SIZE[1];
+      const [left, top, right, bottom] = TRACK_WELL;
+      const inner = wellOf(MADE_UP, piece(TRACK, pt), box);
+      near(inner.x, box.x + left * s);
+      near(inner.y, box.y + top * s);
+      near(inner.x + inner.width, box.x + box.width - right * s);
+      near(inner.y + inner.height, box.y + box.height - bottom * s);
+    }
+  });
+
+  it('a piece laid whole gives the room inside its rims where it stands in its box', () => {
+    for (const { pt } of FAMILIES) {
+      const laid = lay(MADE_UP, piece(WELL, pt), BOX);
+      if (laid.kind !== 'whole') throw new Error('the made-up well is laid whole');
+      const s = laid.width / WELL_SIZE[0];
+      const [left, top, right, bottom] = WELL_WELL;
+      const inner = wellOf(MADE_UP, piece(WELL, pt), BOX);
+      near(inner.x, laid.x + left * s);
+      near(inner.y, laid.y + top * s);
+      near(inner.width, laid.width - (left + right) * s);
+      near(inner.height, laid.height - (top + bottom) * s);
+    }
+  });
+
+  it('gives the rect as given where the part has no well, is no part of the register, or the tree has no pack', () => {
+    for (const { pt } of FAMILIES) {
+      expect(wellOf(MADE_UP, piece(PLATE, pt), BOX)).toEqual(BOX);
+      expect(wellOf(MADE_UP, piece(NONE, pt), BOX)).toEqual(BOX);
+      expect(wellOf(NO_KIT, piece(TRACK, pt), BOX)).toEqual(BOX);
+      expect(wellOf(MADE_UP, undefined, BOX)).toEqual(BOX);
+    }
   });
 });
 
