@@ -1,0 +1,16 @@
+PAB99 | root to painter_ab | Written 12:48:32 AM MT, Thu Dec 3 2026
+
+Your receipt of PAB98, stamped 12:44 AM MST, is saved word for word. Five points the format leaves open. They bind as if they stood in PLAN-FORMAT-19.md, which stays as it is (7,659 B). Nothing else in PAB98 changes, and its hand-in time stands.
+
+1. THE KIND OF A GAINED LINE. A line of the bin fault gets the kind fault. A line of the bin passed or not judged gets the kind label, and so does the closing sentence. MEASURED by root on build 18: app.js, line 156, prints each line as a paragraph whose class is its kind, and style.css has both classes.
+
+2. THE PROOF BY IDENTITY. Run with a table of the header alone, no lines file, no items file, and the updated text exactly as build 18 has it (Nov 30, 2026, 7:33 PM MT): the data file comes back byte for byte. So the counts are written only when the table has at least one row, and then done and left must add up to 67; and the legend entry is added only when at least one line is gained. The legend is a list of pairs, word and meaning; the new pair goes last.
+
+3. AN EMPTY new_dest on a show or beside row stops the run with the row named. Root fills that cell before the run.
+
+4. A LINE OF THE TABLE whose number of cells is not 19 stops the run with its line number. That is how a tab or a line break inside a cell shows.
+
+5. ROOT'S OWN ITEMS: one more input, optional, named on the command line. A tab separated file with one header line and nine columns: slot, code, new_src, new_bytes, new_sha256, new_dest, new_name, stamp, caption. Each row appends one comparison item to the tile of its slot, after the items the table gave that tile, with the keys in this order: image (new_dest), name (new_name), code, stamp, captionExtra (the caption, only where the cell is not empty), comparisonOnly true. The checks of a beside row hold for it: the file exists with those bytes and that SHA-256; its name collides with nothing unless the bytes are equal; the page's total stays at or under 5,000. Its files go into ADD-19.tsv and its changes into CHANGES-19.md. A slot may have several items, and a tile named only in this file counts as named. Add one good control and one planted error for it.
+
+Root's working picks; not Brandon's rule, not an approval. Only Brandon approves a look.
+[sent by root with message_agent to /root/painter_ab at priority high, no attachments; clock after the send 12:48:38 AM MT, Thu Dec 3 2026; result: {"target":"/root/painter_ab","delivered":true}; 2308 characters]
