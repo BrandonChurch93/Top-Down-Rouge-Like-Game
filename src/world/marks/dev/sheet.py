@@ -3,6 +3,7 @@
     python3 src/world/marks/dev/sheet.py windows --out <out.png> <wide.png> <ipad.png> <upright.png> <sideways.png>
     python3 src/world/marks/dev/sheet.py beside --out <out.png> <marked.png> <bare.png> [<marked.png> <bare.png> ...]
     python3 src/world/marks/dev/sheet.py accent --out <out.png> --colour <RRGGBB> <first.png> <after.png>
+    python3 src/world/marks/dev/sheet.py field --out <out.png> --box <x>,<y>,<w>,<h> <stand-in.png> <painted.png>
 
 `windows`: the four windows of one step at half size on one sheet: the wide window over the iPad's at the
 left, the upright phone at the right, the sideways phone under them. `beside`: each `marked` still cut
@@ -10,7 +11,8 @@ about what the marks changed in it (against `bare`, the same step and window wit
 laid side by side, all cut to the size of the largest change and some room. `accent`: the strike's first
 step beside the step after it, both cut about the places of `first` that are of the colour handed whole (the
 palette's pale colour, which the rim accent lays on the outer edge) and laid side by side at 300%, each
-pixel three across. No letter and no number is drawn on a picture. Reads PIL and numpy.
+pixel three across. `field`: the same box of two stills of one step (the stand-in page at the left, the
+game's own at the right) at the same size above and at 300% under. No letter and no number is drawn on a picture. Reads PIL and numpy.
 """
 import sys
 
@@ -86,9 +88,21 @@ def accent(out, colour, paths):
     print(f"sheet: {out}: {sheet.width} x {sheet.height}, two cuts of {x1 - x0} x {y1 - y0} at {TIMES * 100}%; places of {colour}: {xs.size} in the first, {in_after} in the same cut of the one after")
 
 
+def field(out, box, paths):
+    x, y, w, h = (int(v) for v in box.split(","))
+    cuts = [Image.open(p).convert("RGB").crop((x, y, x + w, y + h)) for p in paths]
+    sheet = Image.new("RGB", (w * TIMES * 2, h + h * TIMES), (0, 0, 0))
+    for i, cut in enumerate(cuts):
+        sheet.paste(cut, (i * w * TIMES + (w * TIMES - w) // 2, 0))
+        sheet.paste(cut.resize((w * TIMES, h * TIMES), Image.Resampling.NEAREST), (i * w * TIMES, h))
+    sheet.save(out)
+    differ = int(np.count_nonzero(np.any(np.array(cuts[0]) != np.array(cuts[1]), axis=-1)))
+    print(f"sheet: {out}: {sheet.width} x {sheet.height}, the box {w} x {h} at {x}, {y} of two stills at the same size above and at {TIMES * 100}% under; {differ} of its {w * h} places differ")
+
+
 def main():
     argv = sys.argv[1:]
-    if len(argv) < 4 or argv[0] not in ("windows", "beside", "accent") or "--out" not in argv:
+    if len(argv) < 4 or argv[0] not in ("windows", "beside", "accent", "field") or "--out" not in argv:
         raise SystemExit(__doc__)
     way = argv.pop(0)
     i = argv.index("--out")
@@ -103,6 +117,16 @@ def main():
         if len(argv) != 2:
             raise SystemExit(__doc__)
         accent(out, colour, argv)
+        return
+    if way == "field":
+        if "--box" not in argv:
+            raise SystemExit(__doc__)
+        i = argv.index("--box")
+        box = argv[i + 1]
+        del argv[i:i + 2]
+        if len(argv) != 2:
+            raise SystemExit(__doc__)
+        field(out, box, argv)
         return
     if way == "windows":
         if len(argv) != 4:
