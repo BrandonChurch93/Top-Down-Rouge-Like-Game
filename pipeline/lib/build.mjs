@@ -10,6 +10,7 @@ import { readWords, readOtherWords } from './words.mjs';
 import { readSoundTsv } from './sound.mjs';
 import { readPlanTables } from './tables.mjs';
 import { readFirstRun } from './firstrun.mjs';
+import { readLevels } from './levels.mjs';
 import { makeIndexTs } from './indexts.mjs';
 import { sha256, gitBlobId, stableJson, cmp } from './util.mjs';
 
@@ -101,6 +102,8 @@ export function buildData(root, opt = {}) {
   const wherePath = 'pipeline/first-run.where.tsv';
   const firstRun = readFirstRun(mds, planDir, settings, { path: wherePath, text: fs.readFileSync(path.join(root, wherePath), 'utf8') });
   for (const n of firstRun.notParsed) notParsed.push(n);
+  const levels = readLevels(firstRun.byPath, planDir, firstRun.rosterLands, settings);
+  for (const n of levels.notParsed) notParsed.push(n);
 
   // 7. The composed screen lists and the interface kit's list: JSON of the planning, carried as it stands.
   const ui = {};
@@ -148,6 +151,10 @@ export function buildData(root, opt = {}) {
   put('provenance/plan-tables.json', planTables.provenance);
   put('first-run.json', firstRun.values);
   put('provenance/first-run.json', firstRun.provenance);
+  put('levels.json', levels.values);
+  put('provenance/levels.json', levels.provenance);
+  put('boss-cards.json', levels.cards.values);
+  put('provenance/boss-cards.json', levels.cards.provenance);
   put('rosters.json', firstRun.rosters.values);
   put('provenance/rosters.json', firstRun.rosters.provenance);
   for (const [name, v] of Object.entries(ui)) put(`ui/${name}.json`, v);
@@ -181,6 +188,7 @@ export function buildData(root, opt = {}) {
     planTables: planTables.count,
     planTableRows: planTables.rows,
     firstRun: firstRun.counts,
+    levels: levels.counts,
     uiFiles: Object.keys(ui).length,
   };
 

@@ -6,6 +6,8 @@ import textJson from './text.json';
 import soundJson from './sound.json';
 import firstRunJson from './first-run.json';
 import rostersJson from './rosters.json';
+import levelsJson from './levels.json';
+import bossCardsJson from './boss-cards.json';
 import manifestJson from './MANIFEST.json';
 
 export type SettingKind =
@@ -3458,6 +3460,15 @@ export interface RosterLand { number: number; name: string; code: string; bodies
 export const firstRun = firstRunJson as unknown as Record<string, FirstRunNeed>;
 /** The regular enemies and named elites of every land. */
 export const rosters = (rostersJson as unknown as { lands: RosterLand[] }).lands;
+
+export interface Fight { raw: string; at_s: number | null; who: string; strongerForm: boolean; slot?: string; body?: string; role?: string; giantOf?: string[]; lord?: boolean; card?: number; cardName?: string }
+export interface LandLevel { level: number; fights: Fight[]; columns?: Record<string, PlanCell> }
+export interface BossCard { name: string; role?: string; giantOf?: string; settings: SettingName[]; tables: PlanTable[] }
+export interface LandLevels { number: number; name: string; code?: string; bosses: Record<string, { raw: string }>[]; levels: LandLevel[] }
+/** Which boss stands on which level of every land, and when. A fight's card is an index into bossCards[land.code]. */
+export const levels = (levelsJson as unknown as { lands: LandLevels[] }).lands;
+/** The boss and giant cards of every land, by the land's code. */
+export const bossCards = bossCardsJson as unknown as Record<string, BossCard[]>;
 
 /** The hash of the whole data set. A replay file names it. */
 export const DATA_SET_HASH: string = manifestJson.dataSetHash;

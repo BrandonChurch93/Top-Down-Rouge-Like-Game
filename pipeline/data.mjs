@@ -63,6 +63,8 @@ console.log(`settings that differ between two places of the plan: ${c.differInsi
 console.log(`strings: ${c.strings} (${c.stringsInTextFile} in the text file, ${c.stringsInOtherFiles} in other plan files); rank cards: ${c.rankCards}; placeholders: ${c.placeholders}`);
 console.log(`sound events: ${c.soundCues}; music: ${c.music}`);
 console.log(`plan tables carried: ${c.planTables} (${c.planTableRows} rows); interface lists: ${c.uiFiles}`);
+console.log(`first run: ${c.firstRun.needs} needs under ${c.firstRun.sections} plan headings, ${c.firstRun.tables} tables, ${c.firstRun.settingsNamed} setting names; the level: ${c.firstRun.levelBodies} bodies, ${c.firstRun.levelFights} fights`);
+console.log(`rosters: ${c.firstRun.rosterLands} lands, ${c.firstRun.rosterBodies} bodies; levels: ${c.levels.lands} lands, ${c.levels.levels} levels, ${c.levels.fights} fights (${c.levels.fightsWithACard} with a card, ${c.levels.lordFights} of a lord); boss cards: ${c.levels.cards}`);
 console.log(`data set sha256: ${built.manifest.dataSetHash}`);
 for (const d of v.differ) console.error(`DIFFERS: ${d.name}: ${d.why}`);
 

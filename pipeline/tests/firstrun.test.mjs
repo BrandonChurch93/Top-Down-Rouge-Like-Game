@@ -110,3 +110,38 @@ test('first run: the build fails when a heading the where file names is gone fro
   assert.throws(() => readFirstRun(mds, 'game-plan', settings, { path: 'temporary where file', text: `${header}\nknight\tBALANCE.md\tA heading the plan does not have\n` }), (e) => e instanceof FirstRunError && /no heading/.test(e.message));
   assert.throws(() => readFirstRun(mds, 'game-plan', settings, { path: 'temporary where file', text: 'need\tfile\n' }), FirstRunError);
 });
+
+test('levels: every fight of every land stands on its plan line, and every fight but the lord\'s has one card of its land', (t) => {
+  const levels = loadData('levels.json'), lp = loadData('provenance/levels.json');
+  const cards = loadData('boss-cards.json'), cp = loadData('provenance/boss-cards.json');
+  let fights = 0, withCard = 0, lord = 0, cells = 0;
+  levels.lands.forEach((land, i) => {
+    const p = lp.lands[i];
+    assert.ok(planLine(p.file, p.order).includes(land.name) && planLine(p.file, p.order).includes(`(land ${land.number})`));
+    assert.equal(land.bosses.length, p.roles.rowLines.length);
+    land.bosses.forEach((b, r) => { for (const c of Object.values(b)) assert.ok(planLine(p.file, p.roles.rowLines[r]).includes(c.raw)); });
+    for (const lv of land.levels) {
+      const lines = p.levels.find((x) => x.level === lv.level).lines.map((n) => planLine(p.file, n));
+      for (const f of lv.fights) {
+        fights++;
+        const parts = f.raw.split(' | ');
+        assert.ok(lines.some((l) => parts.every((x) => l.includes(x))), `land ${land.number} level ${lv.level}: ${f.raw}`);
+        if (Number.isInteger(f.card)) {
+          withCard++;
+          const card = cards[land.code][f.card];
+          assert.equal(card.name, f.cardName);
+          assert.ok(f.role ? card.role === f.role : Boolean(card.giantOf), `${f.raw} -> ${card.name}`);
+        } else { assert.equal(f.lord, true, `land ${land.number} level ${lv.level}: ${f.raw} has no card`); lord++; }
+      }
+    }
+  });
+  for (const [code, list] of Object.entries(cards)) {
+    list.forEach((c, i) => {
+      const p = cp[code][i];
+      assert.ok(planLine(p.file, p.line).includes(c.name));
+      for (const s of c.settings) assert.ok(Object.hasOwn(settings, s));
+      cells += checkTables(c.tables, p.tables);
+    });
+  }
+  t.diagnostic(`levels: ${levels.lands.length} lands, ${levels.lands.reduce((n, l) => n + l.levels.length, 0)} levels, ${fights} fights (${withCard} with a card of the land, ${lord} of a lord); boss cards: ${Object.values(cards).reduce((n, l) => n + l.length, 0)}, ${cells} table cells on their plan lines`);
+});

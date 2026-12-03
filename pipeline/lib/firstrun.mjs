@@ -10,9 +10,9 @@ export class FirstRunError extends Error {}
 
 const VALUE_KINDS = new Set(['number', 'list', 'range', 'boolean', 'colour', 'map']);
 const CLOCK = /^(\d+):([0-5]\d)$/;
-const clock = (s) => { const m = CLOCK.exec(s); return m ? Number(m[1]) * 60 + Number(m[2]) : null; };
+export const clock = (s) => { const m = CLOCK.exec(s); return m ? Number(m[1]) * 60 + Number(m[2]) : null; };
 
-function cell(raw) {
+export function cell(raw) {
   const out = { raw };
   if (raw === '') return out;
   const times = raw.split(', ').map(clock);
@@ -25,7 +25,7 @@ function cell(raw) {
   return out;
 }
 
-function sectionsOf(md, test) {
+export function sectionsOf(md, test) {
   const out = [];
   md.headings.forEach((h, i) => {
     if (!test(h)) return;
@@ -36,7 +36,7 @@ function sectionsOf(md, test) {
   return out;
 }
 
-function readSections(file, md, sections, settings, counts) {
+export function readSections(file, md, sections, settings, counts) {
   const names = new Set();
   const tables = [], tableProv = [];
   for (const s of sections) {
@@ -119,6 +119,28 @@ function readRoster(file, md, notParsed) {
   return { lands, prov };
 }
 
+/** The boss and giant cards of one land: every heading "<name> (<role>)" or "<name> (giant of <behaviour>)" of its card file. */
+export function readCards(byPath, planDir, code, roles, settings, counts) {
+  const cardPath = [...byPath.keys()].filter((p) => p.startsWith(`${planDir}/boss-cards/${code}-`));
+  if (cardPath.length !== 1) throw new FirstRunError(`${cardPath.length} boss card files for ${code}`);
+  const cardMd = byPath.get(cardPath[0]);
+  const out = [];
+  for (const s of sectionsOf(cardMd, (h) => (h.level === 2 || h.level === 3) && / \([^)]+\)$/.test(h.text))) {
+    const m = /^(.+) \(([^)]+)\)$/.exec(s.heading);
+    const giant = /^giant of (?:the )?(.+?)(?:, LR\d+)?$/.exec(m[2]);
+    if (!giant && !roles.includes(m[2])) continue;
+    const r = readSections(cardPath[0], cardMd, [s], settings, counts);
+    out.push({ value: { name: m[1], ...(giant ? { giantOf: giant[1] } : { role: m[2] }), settings: [...r.names].sort(cmp), tables: r.tables }, prov: { file: cardPath[0], heading: s.heading, line: s.line, endLine: s.endLine, tables: r.tableProv } });
+  }
+  return out;
+}
+
+/** The card of the land for a giant named by a behaviour word ("Swarmer", "Heavy", "Charger"): the one card whose behaviour is it or holds it as a word. */
+export function giantCard(cards, word) {
+  const hit = cards.filter((c) => c.value.giantOf && (c.value.giantOf === word || c.value.giantOf.split(' ').includes(word)));
+  return hit.length === 1 ? hit[0] : null;
+}
+
 export function readFirstRun(mds, planDir, settings, where, opt = { land: 1, level: 1 }) {
   const notParsed = [];
   const counts = { needs: 0, sections: 0, tables: 0, rows: 0, cells: 0, cellsWithAValue: 0, settingsNamed: 0 };
@@ -171,16 +193,9 @@ export function readFirstRun(mds, planDir, settings, where, opt = { land: 1, lev
   const inLand = new RegExp(`\\(land ${opt.land}\\)$`);
   const orderSecs = add('levelBosses', 'ENEMIES-bosses.md', (h) => /^Order for /.test(h.text) && inLand.test(h.text), `"Order for ... (land ${opt.land})"`);
   add('levelBosses', 'ENEMIES-bosses.md', (h) => /^4\.\d+ /.test(h.text) && inLand.test(h.text), `"4.n ... (land ${opt.land})"`);
-  const cardPath = [...byPath.keys()].filter((p) => p.startsWith(`${planDir}/boss-cards/${land.code}-`));
-  if (cardPath.length !== 1) throw new FirstRunError(`first run: ${cardPath.length} boss card files for ${land.code}`);
-  const cardRel = cardPath[0].slice(planDir.length + 1), cardMd = get(cardRel);
-  const cards = sectionsOf(cardMd, (h) => h.level === 2 && / \([^)]+\)$/.test(h.text)).map((s) => {
-    const m = /^(.+) \(([^)]+)\)$/.exec(s.heading);
-    const giant = /^giant of the (.+)$/.exec(m[2]);
-    const c = { ...counts };
-    const r = readSections(cardPath[0], cardMd, [s], settings, counts);
-    return { value: { name: m[1], ...(giant ? { giantOf: giant[1] } : { role: m[2] }), settings: [...r.names].sort(cmp), tables: r.tables }, prov: { file: cardPath[0], heading: s.heading, line: s.line, endLine: s.endLine, tables: r.tableProv } };
-  });
+  const roleTable = bossMd.tables.find((t) => t.header[0] === 'Role' && t.section.some((x) => /^4\.\d+ /.test(x) && inLand.test(x)));
+  if (!roleTable) throw new FirstRunError(`first run: no table of roles for land ${opt.land} in ${bossFile}`);
+  const cards = readCards(byPath, planDir, land.code, roleTable.rows.map((r) => r.cells[0]), settings, counts);
   // "Giant S, Giant F and Giant C are the land's Giant Swarmer, ..." : the plan's own sentence says which giant a short name is.
   const giants = {};
   let giantLine = 0;
@@ -201,8 +216,8 @@ export function readFirstRun(mds, planDir, settings, where, opt = { land: 1, lev
     let card = cards.find((c) => c.value.role === m[2]);
     if (!card && giants[m[2]]) {
       for (const cand of giants[m[2]]) {
-        const hit = cards.filter((c) => c.value.giantOf && (c.value.giantOf === cand || c.value.giantOf.endsWith(` ${cand}`)));
-        if (hit.length === 1) { card = hit[0]; fight.whoInFull = `Giant ${cand}`; break; }
+        const hit = giantCard(cards, cand);
+        if (hit) { card = hit; fight.whoInFull = `Giant ${cand}`; break; }
       }
     }
     if (card) { fight.body = card.value.name; fight.card = cards.indexOf(card); }
@@ -221,5 +236,5 @@ export function readFirstRun(mds, planDir, settings, where, opt = { land: 1, lev
   counts.needs = Object.keys(values).length;
   counts.levelBodies = met.length; counts.levelFights = fights.length; counts.bossCards = cards.length;
   counts.rosterLands = roster.lands.length; counts.rosterBodies = roster.lands.reduce((n, l) => n + l.bodies.length, 0);
-  return { values, provenance: prov, counts, notParsed, rosters: { values: { lands: roster.lands }, provenance: { lands: roster.prov } } };
+  return { values, provenance: prov, counts, notParsed, byPath, rosterLands: roster.lands, rosters: { values: { lands: roster.lands }, provenance: { lands: roster.prov } } };
 }
