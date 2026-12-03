@@ -135,10 +135,10 @@ export interface RiderMoment {
    */
   before: number | undefined;
   /**
-   * The tick a whole flip to his facing would have begun for him to stand where he stands: asked of the scene
-   * (the item's `turnFrom`; the lead's word of 8:01 AM MT, Dec 3, 2026, a line of kit/REQUESTS.md for the scene's
-   * builder) and absent until it is given. With it a third turn inside a second starts where the second stood,
-   * which `sinceBefore` alone cannot tell; without it the painter goes by `before`.
+   * The tick a whole flip to his facing would have begun for him to stand where he stands: the item's
+   * `turnFrom` (src/contracts/world.ts; the scene gives it from his first turn on). With it a third turn inside
+   * a second starts where the second stood, which `sinceBefore` alone cannot tell; where an item carries none
+   * the painter goes by `before`.
    */
   from: number | undefined;
   /**
@@ -156,7 +156,6 @@ export interface RiderMoment {
   steady: boolean;
 }
 export function momentOf(item: WorldItem): RiderMoment {
-  const from = (item as { turnFrom?: unknown }).turnFrom;
   // PICK, a stopgap (the lead's word of 9:41 AM MT, Dec 3, 2026; kit/REQUESTS.md R63): on a tree whose scene
   // gives no `endAt` the outline lasts `safety_after_hit_s` from `hitAt`, and on a tree whose `FLAG`
   // (src/world/sheets/words.ts, the sheets' owner's) holds no `reduceMotion` no item is steady: he pulses and is
@@ -165,7 +164,7 @@ export function momentOf(item: WorldItem): RiderMoment {
   const bit = (world.FLAG as { reduceMotion?: number }).reduceMotion;
   return {
     speed: item.speed, hitAt: item.hitAt, since: item.since, before: item.sinceBefore,
-    from: typeof from === 'number' ? from : undefined, end: item.endAt,
+    from: item.turnFrom, end: item.endAt,
     steady: bit !== undefined && (item.flags & bit) !== 0,
   };
 }
