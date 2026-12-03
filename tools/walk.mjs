@@ -11,7 +11,8 @@
 // What it walks is read from the folders of src/ui/layouts/ when it runs (tools/lib/walk-list.mjs): a new
 // screen joins by its folder alone. Each still is the game's own picture of the screen opened from outside
 // with the fixed state of its moment (window.showcase.openScreen and gamePng, src/capture/game-interface.ts),
-// written to <out>/<window>/<screen>--<moment>.png; the record is <out>/walk.json and a page of every
+// written to <out>/<window>/<screen>--<moment>.png; the record is <out>/walk.json (with the sum of the
+// built site as `dist` and every still as a line of `stills`, as the Phase 2 gate reads it) and a page of every
 // still, <out>/index.html (walk-part.json and index-part.html for a walk of some windows or some screens).
 //
 // A step fails when the screen does not open, when another screen or moment stands after it, when the
@@ -21,6 +22,7 @@ import { rmSync, writeFileSync } from 'node:fs';
 import { args, at, mt, writeJson } from './lib.mjs';
 import { ensureBuilt, launch, record, serveDist } from './browser.mjs';
 import { call, keepStill, openGamePage, windowsAsked } from './lib/game-page.mjs';
+import { distSum } from './lib/dist-sum.mjs';
 import { againstPlan, composedCounts, composedScreens, layoutNames, planScreens, stillName, walkSteps, LAYOUTS } from './lib/walk-list.mjs';
 
 export const OUT = 'out/work/walk';
@@ -36,6 +38,15 @@ export function textAsked(word, names) {
   const unknown = asked.filter((p) => !names.textPcts.includes(p));
   if (unknown.length) throw new Error(`--text takes all, or text sizes of the data (${names.textPcts.join(', ')}), not ${unknown.join(', ')}.`);
   return asked;
+}
+
+/**
+ * Every still of a walk as one flat list, a line a still: the shape the Phase 2 gate reads (tools/GATE-2.md,
+ * WALK: `stills: [{ screen, window, still }]`), with the moment, the text size and the picture's hash beside.
+ * @param {{ window: string, stills: { screen: string, moment: string, textPct: number, file: string, sha256: string }[] }[]} results
+ */
+export function flatStills(results) {
+  return results.flatMap((r) => r.stills.map((s) => ({ screen: s.screen, window: r.window, still: s.file, moment: s.moment, textPct: s.textPct, sha256: s.sha256 })));
 }
 
 /** The page of every still, by window and screen: plain HTML beside the stills, every picture by a relative path. */
@@ -121,6 +132,9 @@ export async function main(a = args()) {
   }
 
   ensureBuilt();
+  // The sum of the built site the stills are of (tools/lib/dist-sum.mjs): the gate holds it against its own build's.
+  const { files, bytes, sha256 } = distSum();
+  const dist = { files, bytes, sha256 };
   // Old stills of a whole walk are taken away, so the folder holds this walk alone. A part of a walk (some
   // windows, some screens) leaves the rest and writes its record and its page beside the whole walk's.
   const whole = only === null && a.window === undefined;
@@ -151,7 +165,7 @@ export async function main(a = args()) {
   const failed = results.reduce((n, r) => n + r.failed.length, 0);
   const outside = results.reduce((n, r) => n + r.outside.length, 0);
   const pass = failed === 0 && outside === 0 && results.every((r) => r.stills.length > 0);
-  const walk = record({ made: mt(), whole, browser: launched.version, drawing: launched.drawing, layouts: LAYOUTS, counts, plan, textPcts, only, pass, stills, failed, windows: results });
+  const walk = record({ made: mt(), whole, dist, browser: launched.version, drawing: launched.drawing, layouts: LAYOUTS, counts, plan, textPcts, only, pass, stillsKept: stills, failed, stills: flatStills(results), windows: results });
   writeJson(recordFile, walk);
   writeFileSync(at(pageFile), contactSheet(walk));
   console.log(`walk: ${pass ? 'PASS' : 'FAIL'}  ${stills} stills of ${new Set(results.flatMap((r) => r.stills.map((s) => s.screen))).size} of the ${counts.screens} composed screens in ${results.length} windows, ${failed} failed; record: ${recordFile}; every still on one page: ${pageFile}`);
