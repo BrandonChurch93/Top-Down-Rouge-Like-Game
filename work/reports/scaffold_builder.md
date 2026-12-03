@@ -1,5 +1,98 @@
 # Reports of /root/scaffold_builder (newest on top)
 
+## SAVES 9: addendum 012, rules 5 and 6 (a Take over from an old tab that never replies), Dec 3, 2026
+
+Written Dec 3, 2026, 10:11 AM MT, on the lead's mails of 9:30 and 9:45 AM MT. The code is commit 69938576,
+on this machine only (branch local/addendum-012 over 5e6cf4c5, which holds main f9595466), until main holds
+DV22; see the section below for that pick. Files: src/app/save/claim.ts, numbers.ts, saves.ts;
+tests/app/save/tabs.test.ts, account.test.ts, kit.ts, page-check.mjs. No file of another agent is touched.
+
+What is built (kit/addenda/012-sizes-and-lengths.md, rule 5 at l.40, the setting at l.15):
+
+- src/app/save/claim.ts: `WriterClaim.wait(replyS)` starts the page's own timer (`pageTimer`, l.86,
+  `setTimeout`; no clock is read, tests/no-clock.test.ts stays green). When the time is up and the claim has
+  not come, the page leaves the queue and asks the browser's locks with `steal` (l.155). A hold that the
+  browser ends is told to the page it was taken from (`onTaken`, l.174). `heard()` (l.177) is one answer of
+  the browser to the page (`navigator.locks.query()`), see the finding below.
+- src/app/save/numbers.ts: `take_over_reply_s` is read by name (l.96) into `SaveRules.takeOverReplyS`.
+- src/app/save/saves.ts: `takeOver` hands the time to the claim (l.712), then, as before, writes the new
+  token, reads the store again and stands on the last successful save. A page whose claim was taken
+  (l.491) writes nothing from that turn on, waits for one answer of the browser, reads the store again and
+  tells `lost` once; src/app/core.ts l.769 (not mine) pauses the ride on it, and src/app/trouble.ts lays
+  `menu.save.other_tab` with `menu.save.take_over` for the standing `elsewhere` (checked in the owed test
+  against the addendum's own line).
+
+A finding, MEASURED Dec 3, 2026, Chromium 159.0.8154.6, headless, and mended in this rev:
+
+- A page that ran no task while its claim was taken reads the storage as it stood before, in the tasks
+  that waited for it. In tests/app/save/page-check.mjs, section 6, as first written: the old tab ran again,
+  heard the asking of two seconds before, read its own old token in the storage (3; the storage held 4),
+  and its checkpoint was written over the new writer's profile. The token of H6 did not stop it. A second
+  measure: in the task that told it of the taking it read the old account (wallet 205, the storage held
+  206). A bare page of two tabs gave the same order three rounds of three: the word on the line with the
+  old value, then the lock's end, then the answer to `locks.query()` with the new.
+- The mend: the page answers an asking only after one answer of the browser (saves.ts l.459), and reads the
+  store again after a taking only after one (l.495). By then, in every run measured, it was told of the
+  taking and read the new storage. STATED, not promised by any rule of the browser: that order.
+- The owed test's fake browser holds this now: a frozen page reads the old store through the tasks that
+  waited for it (tabs.test.ts, `sees`, `wake`). Without the two waits the owed test fails (mutation s5, s7,
+  s8 below).
+
+PICKs:
+
+- Where the data holds no `take_over_reply_s` a Take over waits for the claim itself and takes nothing, as
+  before the addendum (numbers.ts l.65 to l.77, claim.ts l.21). Why: main's data lacks the name until DV22
+  lands, and a missing time must not become a number typed by hand. A name that is held and is no time of
+  zero or more is a fault. To undo once main holds it: `need` in place of numbers.ts l.72.
+- Once the time is up, leaving the wait does nothing: the queue is left already and the taking is under way
+  (claim.ts l.35, l.147). Rule 5 names no leaving after the time.
+- `MS_PER_S = 1000` (claim.ts l.83) is the unit between the setting's seconds and the browser's timer, no
+  number of the game.
+- The 30-minute push rule against "pushed after DV22 is on main": see the section below.
+
+Tests. One test retitled and made stronger, by the addendum's change of rule, nothing loosened:
+tabs.test.ts l.383 was "an old tab that holds the claim and does not answer keeps it" and is now "until
+take_over_reply_s is up an old tab that does not answer keeps the claim: ... and a wait that was left takes
+nothing later". New in tabs.test.ts: the owed one, l.414, "addendum 012, rule 6, beside J20: an old tab
+that holds the claim and never replies" (the time asked of the timer is the addendum's; nothing taken at
+half the time; then the claim taken, a new token, the last successful save to the hash; the old tab told
+`lost` once, paused, the notice's two keys, the store's wallet shown, its checkpoint, settlement and wallet
+change write nothing, letter for letter); l.490 an old tab awake and deaf; l.513 its write before the
+browser's word; l.539 it answers in time; l.557 it takes over in its turn; l.583 no time in the rules; and
+seven of the claim alone, l.850 to l.1034. account.test.ts l.29: the reader. page-check.mjs section 6:
+three lines in a real browser (the old tab's thread held busy for twice the time; MEASURED: the protocol's
+own freeze, Page.setWebLifecycleState, gives the page its `freeze` event and the page still answers, under
+playwright and started by hand alike).
+
+MEASURED, tree 69938576 (main f9595466, the data without the name), runs niced, one at a time:
+
+- `npx tsc --noEmit` 0. `npx vitest run tests/sim/boss/ tests/core/ tests/capture/ tests/app/ tests/tools/
+  tests/no-clock.test.ts tests/engine-math.test.ts`: 170 files, 2977 passed, 11 skipped, 11 todo, 0 failed.
+  tests/app/save/ alone: 4 files, 118 passed. `npm run build` 0.
+- `node tests/app/save/page-check.mjs` 23 lines ALL PASS (the Take over waited 2.01 s, token 3 to 4; the
+  old tab told ["lost"], wallet 206 shown, nothing written); `hidden-page-check.mjs` 11 lines ALL PASS;
+  `node tests/core/context-page-check.mjs` 15 lines ALL PASS.
+- Mutation, by hand, each put back: claim.ts 16 of 17 caught, saves.ts 9 of 9, numbers.ts 6 of 6. The one
+  not caught: `held = null` after a taking removed (claim.ts l.126); a later `release` then settles a
+  promise the browser has ended already, which does nothing.
+- The real wiring's `query` (claim.ts l.206, `pageTabs`) is held by the page check alone: without it section 6
+  failed.
+
+MEASURED over DV22 (0012a75e merged into a scratch tree that is never pushed): `readSaveRules()` gives
+`takeOverReplyS` 2 from src/data/settings.json; tsc 0; `npx vitest run tests/app/ tests/no-clock.test.ts
+tests/engine-math.test.ts` 24 files, 360 passed; build 0; page-check 23 lines ALL PASS.
+tests/app/trouble.test.ts (not mine; its own locks know no `steal`) is green and no slower there (175 ms).
+
+NOT COVERED:
+
+- A tab the browser has truly frozen: no way was found to freeze one in a headless Chromium. The busy
+  thread stands in for it.
+- Browsers other than Chromium 159: the order of the storage's news, the lock's end and the answer.
+- A page whose first task after a silence is a write of its own, before any word of the browser: it would
+  read its old token. In the app the ride of a hidden tab is paused and saved before; not shown by a test.
+- Stores that do not answer at once: the token's check and the write are two calls, as before.
+- The whole `npm test`, mathcheck, hostcheck and seams on this tree: not run.
+
 ## ADDENDUM 012, rules 5 and 6: under way, held on this machine, Dec 3, 2026
 
 Written Dec 3, 2026, 10:01 AM MT. `agent/signs-b` holds main f9595466 (addendum 012; merge c3aaff7f, no
