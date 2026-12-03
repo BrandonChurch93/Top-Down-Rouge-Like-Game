@@ -1,8 +1,21 @@
 // The register of the painted world: who paints which thing of a level's scene (src/contracts/world.ts).
 // Empty until a group of src/world/ registers a painter: `lookFor` answers null and the scene lays its
 // stand-in. The scene reads this file and nothing else of src/world/.
+//
+// The sheets (src/world/sheets/, PACK.md of pipeline/art/): `enter(pack)` loads a pack that `npm run art`
+// made and `leave(pack)` releases it (kit/05-ARCHITECTURE.md: a land's sheets are loaded when the land is
+// entered and released when it is left). Whoever shows the scene calls them (the app, the capture, a dev page);
+// the scene's draw never waits, and the tests and the bots never call them: under Node no picture is loaded.
+// A painter that draws frames is named with `paint(pack, ...)`: its line stands in the register only while its
+// pack's textures stand, so a thing is never left undrawn for a sheet that is not there; until then, and after
+// `leave`, `lookFor` answers null and the scene lays its stand-in.
 import type { Texture } from 'pixi.js';
 import type { LookFor, WorldFlags, WorldKind, WorldPainter } from '../contracts/world';
+import { ASSETS, canLoad, loadPack, type LoadedPack } from './sheets/load';
+import { drop, hold, lookPainter } from './sheets/pack';
+
+export { frameInfo, lay, scaleFor } from './sheets/pack';
+export type { FrameInfo, PackJson, PackLook } from './sheets/pack';
 
 /** In `register`, in the place of a look or of a form: every one of them. An exact line wins over it. */
 export const ANY = '*';
@@ -38,7 +51,86 @@ export const lookFor: LookFor = (kind, look, form) => {
   return own?.get(form) ?? own?.get(ANY) ?? any?.get(form) ?? any?.get(ANY) ?? null;
 };
 
-/** The texture of a frame by its name. Null until the sheets' loader of src/world/sheets/ fills it. */
-export function frame(_name: string): Texture | null {
-  return null;
+interface Line { kind: WorldKind; look: string; form: string; painter: WorldPainter }
+/** The painters named for a pack by code, whether the pack stands or not. */
+const waiting = new Map<string, Line[]>();
+/** The packs whose textures stand, and the lines each one put into the register. */
+const standing = new Map<string, { loaded: LoadedPack; lines: Line[] }>();
+/** The packs on their way: `enter` twice is one load. */
+const coming = new Map<string, Promise<boolean>>();
+const textures = new Map<string, Texture>();
+
+function stand(pack: string, loaded: LoadedPack): void {
+  hold(loaded.json);
+  for (const [name, t] of loaded.textures) textures.set(name, t);
+  const lines: Line[] = [...(waiting.get(pack) ?? [])];
+  const named = new Set(lines.map((l) => `${l.kind} ${l.look} ${l.form}`));
+  // a manifest's look with no painter named by code gets the plain one
+  for (const look of loaded.json.looks) {
+    if (named.has(`${look.kind} ${look.look} ${look.form}`)) continue;
+    lines.push({ kind: look.kind, look: look.look, form: look.form, painter: lookPainter(look, loaded.json.parts[look.part]) });
+  }
+  for (const l of lines) register(l.kind, l.look, l.form, l.painter);
+  standing.set(pack, { loaded, lines });
+}
+
+/**
+ * Name the painter of a kind, a look and a form whose frames lie in `pack`. The line enters the register when
+ * the pack's textures stand and leaves it with them. Named again, the newer painter stands.
+ */
+export function paint(pack: string, kind: WorldKind, look: string, form: string, painter: WorldPainter): void {
+  const list = waiting.get(pack) ?? [];
+  const line = { kind, look, form, painter };
+  const at = list.findIndex((l) => l.kind === kind && l.look === look && l.form === form);
+  if (at >= 0) list[at] = line; else list.push(line);
+  waiting.set(pack, list);
+  const here = standing.get(pack);
+  if (here) {
+    const i = here.lines.findIndex((l) => l.kind === kind && l.look === look && l.form === form);
+    if (i >= 0) here.lines[i] = line; else here.lines.push(line);
+    register(kind, look, form, painter);
+  }
+}
+
+/**
+ * Load a pack (`<base><pack>/pack.json` and its sheets) and put its painters into the register. Answers true
+ * once they stand; false under Node, where nothing is loaded, and where `leave` came before the load ended.
+ * A pack that does not load throws: the stand-ins go on showing.
+ */
+export function enter(pack: string, base: string = ASSETS, mipmaps = false): Promise<boolean> {
+  if (standing.has(pack)) return Promise.resolve(true);
+  if (!canLoad()) return Promise.resolve(false);
+  let run = coming.get(pack);
+  if (!run) {
+    run = loadPack(pack, base, mipmaps).then((loaded) => {
+      if (coming.get(pack) !== run) { loaded.release(); return false; }
+      coming.delete(pack);
+      stand(pack, loaded);
+      return true;
+    }, (e: unknown) => { if (coming.get(pack) === run) coming.delete(pack); throw e; });
+    coming.set(pack, run);
+  }
+  return run;
+}
+
+/** Release a pack: its painters leave the register (the stand-ins show again), its textures are freed. */
+export function leave(pack: string): void {
+  coming.delete(pack);
+  const here = standing.get(pack);
+  if (!here) return;
+  standing.delete(pack);
+  for (const l of here.lines) unregister(l.kind, l.look, l.form);
+  for (const name of here.loaded.textures.keys()) textures.delete(name);
+  drop(here.loaded.json);
+  here.loaded.release();
+}
+
+/** Whether a pack's textures stand. */
+export function entered(pack: string): boolean {
+  return standing.has(pack);
+}
+
+/** The texture of a frame by its name (`<part>/<frame>`). Null where no pack entered holds it. */
+export function frame(name: string): Texture | null {
+  return textures.get(name) ?? null;
 }

@@ -1,0 +1,306 @@
+# Reports of tools (/root/tools_builder), newest on top
+
+## CONFIG LEVEL (Dec 3, 2026, 2:22 AM MT), on 16a06c64, holds origin/main d3960359
+
+The lead's order of 2:08 AM MT, 2 and 3. Code commit 86f77cef.
+
+What it holds:
+
+- `src/core/config.mjs`: a view's `replay` is still held as a path of the repo; a view's `level` is held against
+  `env.levelIds`, the level ids of the data. A level the data does not hold fails by its name:
+  `units.<unit>.views.<view>.level names "<x>", which is no level of src/data/ (it holds 80, LA1.1 to LA8.10)`.
+  While the env gives no list (src/data/ holds no levels), the level is a NOT CHECKED line, never a silent pass.
+- `tools/config-env.mjs`: `makeEnv` gives `levelIds`, read from `levels.json` under `paths.data` by `levelsOfData`
+  of tools/lib/gate2.mjs (one reader). STATED: this file is not on my list; I edited it because the order named
+  it as the giver ("given by tools/config-env.mjs from src/data"). Nine lines.
+- `tests/tools/config-level.test.ts`, new, 2 tests: both ways on a made config (a level of the data passes, a
+  level it does not hold and a path fail by name, a replay stays a path, no list reads NOT CHECKED), and the real
+  env gives the ids of src/data. tests/config.test.ts is untouched.
+- judged/ (order 3): no check of mine lists the top folders (MEASURED: `rg -n -i "top.?folder|topLevel" tools
+  tests/tools pipeline` finds only my new comment). The JUDGED line of the gate reads the one list
+  `committedReplays()` of tools/lib/replay-run.mjs (the capture's file), so its wording now names judged/ and it
+  covers judged/*.json the moment that list holds them.
+
+MEASURED (Dec 3, 2026, 2:13 to 2:22 AM MT, this clone, Node v20.20.2):
+
+- `npm test -- --reporter=default --reporter=json` on 86f77cef: exit 0; 193 files, 2,728 passed, 0 failed,
+  34 skipped (2,762).
+- `npx tsc --noEmit`: exit 0. `npm run build`: exit 0; dist/ 698 files, 13,693,715 bytes.
+- The new test on the old code (`git show 16a06c64:src/core/config.mjs` laid in a second worktree,
+  `npx vitest run tests/tools/config-level.test.ts`): 2 failed. On the new code: 2 passed.
+- The real env (`node /tmp/g/lvl.mjs`: makeEnv, then validateConfig with units.sample.views.still1 set):
+  80 level ids, LA1.1 to LA8.10; level `LA1.1`: 0 errors; `LA9.1`: 1 error, by name; `levels/LA1.1.json`:
+  1 error, by name.
+- `git fetch`; origin/main is d3960359 and is an ancestor of this rev.
+
+The two counts of M7's check of record (the lead's mail of 2:13 AM MT):
+
+- MEASURED: the kept report `research/round7/compose/list/check_text_real_output.txt` reads 50 placeholders and
+  782 keys (710 with text, 72 rank card keys). It was last committed at c34ab152 ("Round 7: compose tool
+  release 6a ...").
+- MEASURED: `python3 -m dk.tests.check_text_real` on a copy laid by `git archive` with the plan as of c34ab152:
+  exit 0, 50 and 782. On the plan of HEAD: exit 0, 58 and 864 (792 with text, 72 rank card keys).
+- What moved them, MEASURED by `git log c34ab152..origin/main -- game-plan/GAME-PLAN-text.md`: three plan
+  commits after the kept report: ec5d0c94 (the rulings LR333 to LR477 written into the plan files), 02130a15
+  (rows LR333 to LR477, the cures and section 12) and 5cf695e2 (the final assembly, rows LR478 to LR517, stores
+  and pack pages). STATED from my reading of that diff earlier this session (not run again): 219 key rows added,
+  131 removed; the largest families added are menu.remap, menu.packs, run.card, menu.codex, menu.settings and
+  run.pause. The check's code did not move; the kept report is older than the plan it reads.
+- The check needs python `uharfbuzz` (0.57.0 here, by pip).
+
+PICKS: none new in this rev.
+
+NOT DONE: the gate amendments of BUILD-19 (B the levels and M10, C M7 on a copy, D M2, E M9, the seams' ledger)
+are written and green on the gate's two test files in a second worktree, not committed: the next rev. A whole
+gate run. Marks as a line of the gate (from the first pack's landing).
+
+QUESTION, with my pick: the capture adds judged/*.json to `committedReplays()` of tools/lib/replay-run.mjs, so
+replay, determinism, M4 and JUDGED cover them from one list. I do not edit that file.
+
+## MARKS, second rev: what ships is traced to its marked original (Dec 3, 2026, 1:58 AM MT)
+
+The lead's order of 1:15 AM MT with H of the 1:28 AM mail (Partner, 1:16 AM: "the script that makes a game file writes the original's path and sha256 into that piece's row, so that each shipped file can be traced to its marked original"). The first rev's section stands below; this one says what was added and what was measured anew. Files: tools/marks.mjs, tests/tools/marks.test.ts (26 tests; the first 20 stand), tools/lib/c2pa.mjs unchanged.
+
+Rule 3, added. The row of a shipped file is the packer's `public/assets/<pack>/pack.json` (`npm run art`, pipeline/art/PACK.md on agent/world-sheets, by /root/sheets_builder's mail of 1:35 AM): `sheets[]`, `frames{}` with `sheet` and `from`, `sources{}`, `originals{}` (path to sha256). `npm run marks` now also fails, by name:
+
+- a file under public/assets/ with no pack.json in its folder, or one its pack.json does not name; a pack.json that cannot be read;
+- a sheet no frame lies on; a frame that names no original where the manifest of its part (assets-src/<part>/part.json among the pack's `sources`) does not say `"made": "code"`;
+- an original the row names with no sha256; an original that is not in the repo; one whose sha256 is not the row's ("an original is never changed"); one with no block and no line that says why (the same words as rule 2: `no content credentials` in its row or its recipe); one with no row of its own in the table Pictures.
+- No block is asked of a shipped file: no tool carries it there (H).
+
+The one reader of the ledger for what ships: `rightsOf({ pictures, sounds })`, exported by tools/marks.mjs, the call /root/sandbox_prober's tests/doorways/rights.test.ts (M12.13) makes (the lead's word of 1:46 AM to him: one reader, not two; he picked me, I agreed). It returns for each picture its originals with the line of each one's row (null where none), `originals: null` where no pack.json names the file, and `code` (the parts on the sheet made by code); for each sound the line of its row in a table under `## Sounds` (that section holds no table today, so every sound reads null).
+
+A fault of the first rev, found on the painters' newer files and mended: the reader took a row for a drop only by the word `dropped` in code marks; the bodies' painter wrote a row that begins `dropped:` with no code marks (origin/agent/world-bodies, ASSETS.md l.72), and the first reader failed its six pictures as "named and not in the tree". A row now drops its pictures by the word in code marks or by beginning its first cell with it. A test holds it.
+
+MEASURED (each command run in this clone, the branch read from git by `--rev`, nothing checked out):
+
+- `node tools/marks.mjs --rev origin/agent/world-bodies` (6432500b): exit 0, PASS; 15 pictures read (8 named by a row, 7 with no row: the takes in original/not-kept/), 15 with a block, model `gpt-image-2.6-flare` on each, 0 faults. (At 875c1de6, the first rev's run: 7 faults, each a row that named no model. The painter has since written the model into each row.)
+- `node tools/marks.mjs --rev origin/agent/world-floors` (a64f0f93): exit 1; 6 pictures (1 with a row, 5 with none), 6 with a block; 1 fault: the floor's row (ASSETS.md l.58) names no model, the file says `gpt-image`.
+- `node tools/marks.mjs` on this tree: exit 0, 0 pictures, 0 files under public/assets/.
+- Rule 3 on real files, in a throwaway worktree of origin/agent/world-sheets-painted 19dd0583 (removed after; nothing of it is committed): the painter's manifest names no `from` yet (the packer refuses it: 70 faults, nothing written), so for the trial I wrote `from` (the eight kept originals) into the boar raider's part.json and `"made": "code"` into body-common's, ran the sheets' own `node pipeline/art/pack.mjs --format png` (2 packs: la1-0.png 512 x 500 with 69 frames; common-0.png 128 x 32 with 1 frame), then `node tools/marks.mjs`: exit 0, "2 files under public/assets/, 2 traced to marked originals or to code"; la1-0.png from eight originals, each "sha256 as the row holds, block, row l.65 to l.73"; common-0.png "made by code: body-common".
+- The same tree with two faults laid: one original saved again by a program (read and written by tools/lib/png.mjs) and a stray file in the pack's folder: exit 1, 4 faults by name: the original "is not the file the row was written from (sha256 now 3f09173074ba, the row's 91cc6d366d68): an original is never changed", "carries no block and no line says why" (twice: once by rule 2 as a kept original, once by rule 3), and "public/assets/la1/stray.png: public/assets/la1/pack.json does not name it". So a second save is seen both ways: the hash and the lost block.
+- `rightsOf` on that tree: la1-0.png gave 8 originals with rows 65 to 73; common-0.png `originals: []`, `code: ["body-common"]`; a file outside any pack `originals: null`; a sound `row: null`.
+
+PICKS (3 marks in tools/marks.mjs: l.127 and l.222 of the first rev, l.278 new): the row of a shipped file is its line in `sheets[]` of the pack.json in its own folder; pack.json itself is the row and is asked for none; a frame with no `from` passes only where its part's manifest says made by code; a sheet no frame lies on is a fault. Not marked PICK, said here: an original behind a shipped file must have its own row in Pictures (a take not kept cannot stand behind a shipped file), since the row is where its model is named and held.
+
+Where it sits among the checks, unchanged from the first rev (my judgment): its own command, for the keeper before the commit that keeps a picture and for the lead with `--rev` before a painter's merge; not in `npm test` (no picture is on main yet) and not a gate line. Once packs are on main, M12.13's test calls `rightsOf` in plain `npm test`, and `npm run art -- --check` holds the packed files against pack.json (the sheets' own check); `npm run marks` is the one that opens the originals for their blocks.
+
+NOT DONE, each named:
+
+- No signature is checked: a block is read for what it says.
+- A shipped file outside public/assets/ (a picture under src/ that a module imports; a font; a sound) is not held by rule 3: H names public/assets/. `rightsOf` answers for any path it is given, so M12.13's test covers those.
+- Sounds: no file's own mark is read (the ledger's Sounds section holds no table yet); only the row's line is given to M12.13.
+- A WebP sheet is not opened (nothing is asked of a shipped file but its name in the row); whether its bytes are the row's is `npm run art -- --check`.
+- A fault of mine: my mail to /root/sandbox_prober about `rightsOf` bore the time 1:59 AM MT, typed and not read from the clock, which then read 1:57 AM. Second time; the first is in the GATE2 section. The clock is read before each mail from here on.
+
+## HELPERS: crops, sheet, seq and pack (Dec 3, 2026, 1:50 AM MT)
+
+The lead's order of 1:28 AM MT (BUILD-19, answer A). New files: tools/crops.mjs, tools/sheet.mjs, tools/seq.mjs, tools/pack.mjs, tools/lib/png.mjs (a PNG read to its pixels and written from them, no library), tools/lib/png-text.mjs (the tools' own capitals, five by seven pixels, for the names under a sheet's cells), tools/lib/picture-files.mjs (reading files, writing a picture and its record), tests/tools/picture-helpers.test.ts (29 tests; every picture in them is made in the test). Changed by name: package.json, script lines only (lent at 1:28 AM).
+
+What each does (STATED from the code; the runs below are MEASURED):
+
+- `npm run crops -- <picture> --box x,y,w,h [--box ...] | --grid <across>x<down> | --tile <w>x<h> [--name <word>] [--out <folder>]`: the named parts of a picture, each a PNG of the picture's own pixels, one for one, in out/work/crops/<picture>/, with one record crops.json (the picture's path and sha256, each crop's box, file and sha256). A box that lies outside the picture is exit 1 and no file is written.
+- `npm run sheet -- <pictures...> [--cols n] [--cell <w>x<h>] [--names file|number|none] [--out <file.png>]`: a contact sheet in out/work/sheets/, each picture made smaller to fit its cell (shape kept, never larger), its number and name under it; the record <file>.json names each cell's file, sha256, true size, place and scale.
+- `npm run seq -- --window <name> --from <f> --to <f> --step <n>` (the test scene, drawn as `npm run still` draws it) or `npm run seq -- <frames as files...>`; `[--cols n] [--cell <w>x<h> | --full] [--diagnostic id] [--gpu] [--out <file.png>]`: the frames in a row on one picture in out/work/seq/, the frame's number under each; for a run of the scene every frame is also kept as its own full-size PNG, byte for byte as the page gave it. Record <strip>.json: frames, hashes, window, format, tier, browser, requests to another site.
+- `npm run pack -- --name <pack> <pictures...> [--crop <picture>:x,y,w,h ...] [--fit <w>x<h>] [--salt <word>] [--out <folder> --key <file>]`: the reviewers' pack (kit/07 l.119). The pack is a folder out/work/pack/<name>/ of 01.png, 02.png and so on, and nothing else. Each file is written from the pixels alone (head, pixels, end: no text, no time, no maker's block, no name of its source). The key (number to picture, path, box, sha256s, the code and machine) is written apart in out/work/pack-keys/<name>.json; a key that would lie in the pack folder is refused, and so is a pack folder that holds a file a pack did not write. The command says what a reviewer could still tell the files apart by (different sizes; two files of the same pixels): said, never a failure.
+- Every output carries the record of kit/05 l.139 through tools/browser.mjs's record(): commit, dirty, machine, node, the time, and for a run of the scene the format, tier and code hashes the page gives. A JPEG or WebP input (the approved contact sheets are JPEGs) is read by the headless browser with no network; a PNG needs no browser.
+
+MEASURED (commands run in this clone; rev 6c1d127, then the merge named in the mail):
+
+- `npx vitest run tests/tools/picture-helpers.test.ts`: 1 file, 29 passed, 0 failed.
+- `node tools/crops.mjs /tmp/marks/floor.png --box 100,100,256,256 --grid 2x2 --name F7`: exit 0, 5 crops of a 1254 x 1254 picture (the floor of origin/agent/world-floors acfa0275, read from git).
+- `node tools/sheet.mjs /tmp/marks/*.png`: exit 0, 9 pictures (the nine files of the MARKS order), 3 across, sheet 1024 x 1090; looked at: the nine stand in order with number and name under each, the names read.
+- `node tools/sheet.mjs references/approved/contact-sheet-1.jpg references/approved/contact-sheet-2.jpg --cols 2 --out /tmp/h/jpg-sheet.png`: exit 0, 688 x 374 (two JPEGs read by the browser).
+- `node tools/seq.mjs --window wide --from 0 --to 120 --step 40`: exit 0 in 8.9 s, 4 frames (0, 40, 80, 120) of the test scene at 1920 x 1080, strip 2000 x 534, requests to another site 0.
+- `node tools/pack.mjs --name trial <3 pictures> --crop <picture>:0,0,300,300 --fit 800x800`: exit 0, out/work/pack/trial/ held 01.png to 04.png and nothing else, the key in out/work/pack-keys/trial.json (both removed after the look).
+- `npm run -s crops` with no words: the command's own line of use, so the package.json line reaches the file.
+
+package.json, one line a command (the lead's 1:28 AM mail): `art` (node pipeline/art/pack.mjs: the painters' packer, the bytes /root/sheets_builder mailed at 1:35 AM, in the place its branch has it), `crops`, `sheet`, `seq`, `compare`, `measure`, `pack`, `levels` (node bots/levels.mjs: the riders' ride, built on agent/riders 8c7da2501 by their mail of 1:46 AM; the file is not on this branch yet), `probe` (node tools/probe.mjs, the measurement page), `packs`, `marks`. STATED: the gate still looks for bots/probe.mjs for the ride (tools/gate.mjs, PHASE2.probe) and takes the script `probe` for the ride only where that script names bots/probe.mjs, so the new `probe` line does not mislead it; the gate's move to `levels` is the third job of the 1:28 AM mail and is not in this rev.
+
+PICK (1, tools/pack.mjs l.39; kit/07-QUALITY-BAR.md l.119 says neutral names and not in what order the files stand): the order of a pack is by the sha256 of each picture's pixels with an optional salt, so it follows neither the order the builder named the pictures in nor their paths, and the same pictures give the same pack again.
+
+NOT DONE, each named:
+
+- seq draws the test scene only (what `npm run still` draws). A run of frames of a level, a replay or a screen waits for the capture agent's view (tools/view.mjs on agent/capture); until then such frames are made by that tool and laid by `npm run seq -- <files>`.
+- pack takes pictures only. A clip is not put into a pack (its container can carry names and times this tool cannot take out); motion goes to reviewers as a strip of frames (quality-bar point 32), and the status says motion was not watched.
+- pack does not pick the anchors or mix them in by itself (quality-bar points 28 and 31): the builder of the pack names the Delivered and Sent back pictures on the command line with the still; the key says which is which by path.
+- The PNG reader does not read interlaced PNGs (refused by name) and keeps the high byte of 16-bit ones.
+- No colour management: pixels are copied as numbers; an embedded colour profile of a source is not carried into the output.
+
+## MARKS: what a generated picture's own file says of its making (Dec 3, 2026, 1:27 AM MT)
+
+The lead's order of 1:15 AM MT. New files only: tools/marks.mjs (the command), tools/lib/c2pa.mjs (the reader: PNG chunks, JUMBF boxes, CBOR), tests/tools/marks.test.ts (20 tests; every file in them is built in the test, no picture of the repo is opened).
+
+What it does. `node tools/marks.mjs` reads this tree; `node tools/marks.mjs --rev <commit>` reads a commit's pictures and its ASSETS.md from git, nothing checked out (a painter's branch before its merge). It reads every picture under `assets-src/<part>/original/` and `references/working/`: the ones a row of the table Pictures names, and the ones no row names (a take not kept), which are printed and held to the first rule alone. One line a picture: block or none, the model, the maker's service, the second of making (as the block says it and by the Mountain clock), the source type, its row. It fails by name: (1) a block whose model is the refused maker's, or is not the one its row names; (2) a kept original with no block and no line that says why; and a file or block it cannot read, and a file a row names that is not there. It writes one file, its record out/work/marks/marks.json, and never a picture (a test holds that). It checks no signature.
+
+Where the rules come from, so that no name is typed in the tool: the refused model is read from the line of ASSETS.md "no take is made with `...`"; its maker and the known models from the table Terms of the tools. With `--rev`, a commit whose ASSETS.md is older than the ruling takes the rules from this tree's ASSETS.md, and the last line says so.
+
+MEASURED on the nine files (each read from its commit by git, none from a copy):
+
+- `node tools/marks.mjs --rev origin/agent/world-bodies` (875c1de6): exit 1; 8 pictures read, 7 named by a row and 1 with no row (not-kept/t1_move.png); 8 with a block (caBX, 21,815 or 23,588 bytes); every model `gpt-image-2.6-flare`, service `OpenAI Media Service API`, source trainedAlgorithmicMedia; made between 12:56:16 AM and 1:02:06 AM MT; none the refused maker's; 7 faults, one a kept file: its row names no model (the cell says "the default model"), with the word to write.
+- `node tools/marks.mjs --rev origin/agent/world-floors` (acfa0275): exit 1; 1 picture, block of 23,578 bytes, model `gpt-image`, made 12:58:00 AM MT; 1 fault: its row names no model.
+- `node tools/marks.mjs` on this tree: exit 0, 0 pictures (main holds none yet), the refused model read as `seedream_5` (ByteDance).
+- The eight rows are red by the ruling itself (a row says by which model), not by a fault of the files: each turns green when its keeper writes the file's word (`gpt-image-2.6-flare`; `gpt-image` for the floor) in the cell Tool and model. STATED, not run on a real row: the green path is run in the tests alone.
+
+```
+marks: assets-src/body-la1-boar-raider/original/not-kept/t1_move.png: block (caBX, 21815 bytes); model gpt-image-2.6-flare; service OpenAI Media Service API; made 2026-12-03T07:56:16Z (Dec 3, 2026, 12:56:16 AM MT); source trainedAlgorithmicMedia; no row of ASSETS.md (a take not kept)
+marks: assets-src/body-la1-boar-raider/original/t1_arrival.png: block (caBX, 21815 bytes); model gpt-image-2.6-flare; service OpenAI Media Service API; made 2026-12-03T07:56:18Z (Dec 3, 2026, 12:56:18 AM MT); source trainedAlgorithmicMedia; row at ASSETS.md l.49; FAULT
+marks: assets-src/body-la1-boar-raider/original/t1_death.png: block (caBX, 21815 bytes); model gpt-image-2.6-flare; service OpenAI Media Service API; made 2026-12-03T07:56:16Z (Dec 3, 2026, 12:56:16 AM MT); source trainedAlgorithmicMedia; row at ASSETS.md l.53; FAULT
+marks: assets-src/body-la1-boar-raider/original/t1_idlehit.png: block (caBX, 23588 bytes); model gpt-image-2.6-flare; service OpenAI Media Service API; made 2026-12-03T07:56:17Z (Dec 3, 2026, 12:56:17 AM MT); source trainedAlgorithmicMedia; row at ASSETS.md l.48; FAULT
+marks: assets-src/body-la1-boar-raider/original/t1_recovery.png: block (caBX, 21815 bytes); model gpt-image-2.6-flare; service OpenAI Media Service API; made 2026-12-03T07:56:17Z (Dec 3, 2026, 12:56:17 AM MT); source trainedAlgorithmicMedia; row at ASSETS.md l.52; FAULT
+marks: assets-src/body-la1-boar-raider/original/t1_strike.png: block (caBX, 23588 bytes); model gpt-image-2.6-flare; service OpenAI Media Service API; made 2026-12-03T07:56:18Z (Dec 3, 2026, 12:56:18 AM MT); source trainedAlgorithmicMedia; row at ASSETS.md l.51; FAULT
+marks: assets-src/body-la1-boar-raider/original/t1_windup.png: block (caBX, 23588 bytes); model gpt-image-2.6-flare; service OpenAI Media Service API; made 2026-12-03T07:56:18Z (Dec 3, 2026, 12:56:18 AM MT); source trainedAlgorithmicMedia; row at ASSETS.md l.50; FAULT
+marks: assets-src/body-la1-boar-raider/original/t2_move.png: block (caBX, 23588 bytes); model gpt-image-2.6-flare; service OpenAI Media Service API; made 2026-12-03T08:02:06Z (Dec 3, 2026, 1:02:06 AM MT); source trainedAlgorithmicMedia; row at ASSETS.md l.47; FAULT
+marks: FAULT assets-src/body-la1-boar-raider/original/t1_arrival.png: the file says gpt-image-2.6-flare, its row (ASSETS.md l.49) names no model: write `gpt-image-2.6-flare` in its cell Tool and model
+marks: FAULT assets-src/body-la1-boar-raider/original/t1_death.png: the file says gpt-image-2.6-flare, its row (ASSETS.md l.53) names no model: write `gpt-image-2.6-flare` in its cell Tool and model
+marks: FAULT assets-src/body-la1-boar-raider/original/t1_idlehit.png: the file says gpt-image-2.6-flare, its row (ASSETS.md l.48) names no model: write `gpt-image-2.6-flare` in its cell Tool and model
+marks: FAULT assets-src/body-la1-boar-raider/original/t1_recovery.png: the file says gpt-image-2.6-flare, its row (ASSETS.md l.52) names no model: write `gpt-image-2.6-flare` in its cell Tool and model
+marks: FAULT assets-src/body-la1-boar-raider/original/t1_strike.png: the file says gpt-image-2.6-flare, its row (ASSETS.md l.51) names no model: write `gpt-image-2.6-flare` in its cell Tool and model
+marks: FAULT assets-src/body-la1-boar-raider/original/t1_windup.png: the file says gpt-image-2.6-flare, its row (ASSETS.md l.50) names no model: write `gpt-image-2.6-flare` in its cell Tool and model
+marks: FAULT assets-src/body-la1-boar-raider/original/t2_move.png: the file says gpt-image-2.6-flare, its row (ASSETS.md l.47) names no model: write `gpt-image-2.6-flare` in its cell Tool and model
+marks: FAIL  8 pictures read of commit 875c1de6 (origin/agent/world-bodies) (7 named by a row of ASSETS.md, 1 with no row); 8 with a block, 0 with none, 0 not read; the refused model: `seedream_5` (ByteDance (BytePlus Pte. Ltd.)), read from this tree's ASSETS.md since the commit's does not name one yet; 7 faults; record: out/work/marks/marks.json
+```
+
+```
+marks: references/working/Dusk Knight - Working - Floor LA1 Borderland Keep flat calm - take 2 - 1254x1254.png: block (caBX, 23578 bytes); model gpt-image; service OpenAI Media Service API; made 2026-12-03T07:58:00Z (Dec 3, 2026, 12:58:00 AM MT); source trainedAlgorithmicMedia; row at ASSETS.md l.35; FAULT
+marks: FAULT references/working/Dusk Knight - Working - Floor LA1 Borderland Keep flat calm - take 2 - 1254x1254.png: the file says gpt-image, its row (ASSETS.md l.35) names no model: write `gpt-image` in its cell Tool and model
+marks: FAIL  1 picture read of commit acfa0275 (origin/agent/world-floors) (1 named by a row of ASSETS.md, 0 with no row); 1 with a block, 0 with none, 0 not read; the refused model: `seedream_5` (ByteDance (BytePlus Pte. Ltd.)), read from this tree's ASSETS.md since the commit's does not name one yet; 1 fault; record: out/work/marks/marks.json
+```
+
+The picks, 2 (tools/marks.mjs l.111 and l.194):
+
+- How a block of the refused maker is told (no file of that maker has been measured: UNKNOWN what its block says): its model is the refused model or a model of the same maker's row (signs evened out, one allowed to be the start of the other), or the model, agent or service it names holds one of the maker's names (each word of the maker's cell with a capital and five letters or more) or the letters the refused model's name begins with.
+- How a row names a model: a word in code marks of its cell Tool and model that is the file's model (signs evened out: `gpt_image_2_6_flare` is `gpt-image-2.6-flare`); a row more exact than the file (`gpt_image_2_6_flare` where the file says `gpt-image`) agrees as far as the file says and is printed so; a row that names none fails; a file with no block is explained by the words `no content credentials` in the row's cell or on a line of its recipe that also holds the file's name; a row holding `dropped` forgives a file that is gone.
+
+Where it sits among the checks, my judgment: its own command, run by the keeper before the commit that keeps a picture and by the lead with `--rev` before a painter's merge. Not in `npm test` and not a line of the Phase 2 gate: a row a painter owes would redden every agent's tree, and the gate's lines are ruled. In `npm test` stand the reader's 20 tests, one of which holds that the repo's ASSETS.md still has what the tool reads (the table Pictures with its two columns, the terms' models, the line of the refused model and its maker), so the tool cannot lose its rules unseen.
+
+NOT DONE: the package.json line `"marks": "node tools/marks.mjs"` (not my file). A block in a JPEG or WebP file is not read (the tool gives PNG; such a file fails as not read). A Google model's file: UNKNOWN whether it carries a block, none measured.
+
+Also in this rev, from the capture's mail of 1:26 AM MT (agent/capture 4894ed4, `node tools/walk.mjs`): the gate's WALK takes more than one still a screen and window, a still's path under the record's folder, and the record's own `pass` and `whole`.
+
+## GATE2: the Phase 2 gate, wired (Dec 3, 2026, 1:17 AM MT)
+
+Branch `agent/gate`. The rev is this file's commit; its parent is e823141, which holds origin/main 43c6bc8 by merge (never rebased, never forced). Labels: MEASURED (I ran it, the command and the number are given), STATED (read, not run), UNKNOWN.
+
+### What the rev holds
+
+- `npm run gate -- --phase 2` (tools/gate.mjs, readers in tools/lib/gate2.mjs): 35 lines, each PASS, FAIL, NOT GREEN, NOT CHECKED, NOT BUILT (red, with the words `not built` and the owner) or NOT DUE (not red: one line, M12.15, which the lead ruled Phase 6). No line is skipped. The last line names every red line by state.
+- tools/GATE-2.md: what each line reads and what each owner brings for it to turn green (a table, 63 lines).
+- tools/store-seams.tsv: the ledger of the 17 seams of game-plan/STORES.md section 4, each with its proof's path or `none` and its owner. A seam whose proof is a test needs no row: a test titled `M12.<n>: ...` is found in npm test.
+- tools/packs.mjs (the command `packs`): spawns the packs owner's builder (`node src/packs/build/build.mjs --packs on --out out/work/packs/dist`), runs tests/packs/*.test.ts on the proof build with DK_PACKS_DIST set, writes out/work/packs/packs.json. NOT BUILT, exit 1, while that builder or those tests are not in the tree (today).
+- tools/known-items.mjs and pipeline/KNOWN-ITEMS.tsv: the ledger laid from KNOWN.tsv, 138 rows, every row `logged` and `open`. MEASURED: `node tools/known-items.mjs --check` PASS, 138 beside 138.
+- The helper commands: tools/compare.mjs (a frame beside its approved picture, one image and one record), tools/measure.mjs (light, colour and drift of a picture; `--labels` says not built), tools/probe.mjs (opens `?mode=probe` in the four windows and reads the results screen; today NOT BUILT in 4 of 4 windows, the page says `resultsScreen: 'not built in Phase 0'`), tools/lib/pictures.mjs.
+- Tests: tests/tools/gate2.test.ts (45), tests/tools/helpers.test.ts (13), tests/tools/gate.test.ts (31, one test changed).
+
+### MEASURED on e823141 (the parent of this file's commit; the mail carries the same three on the rev itself)
+
+- `npm test`: exit 0, 191.8 s; 162 test files, 2252 tests passed, 0 failed, 31 skipped (2283 in all).
+- `npx tsc --noEmit`: exit 0.
+- `npm run build`: exit 0; dist/ holds 698 files, 13,669,782 bytes.
+- `node tools/known-items.mjs --check`: PASS, 138 rows beside 138 lines, 0 faults.
+- `npx vitest run tests/tools/gate.test.ts tests/tools/gate2.test.ts tests/tools/helpers.test.ts`: 3 files, 89 passed, 0 failed.
+
+### The gate's output (MEASURED: `node tools/gate.mjs --phase 2`, 12:47 AM to 1:10 AM MT, 23 min, exit 1)
+
+The run began on 0e6ec16 and I committed 3b2e5ca and 09c263a under it (tests, GATE-2.md, the ledger, the helpers, packs.mjs, two rows of the seams' ledger); main's data set and replays were the same throughout. After it I changed three things of the gate in b40f927, none of which a line of today's tree reaches but the third: the probe's command is the riders' `bots/probe.mjs`; a count of null reads not measured; a refused replay is said as refused, where the output below says `the two plays differ (undefined against undefined)`. A whole run on the rev itself is NOT DONE in this mail (see NOT DONE).
+
+Red lines, by cause:
+
+- fail: M4, M5, M12.6. One cause, not the gate's: main's data set is c6ca5081b437 and the three committed replays and bots/out/LA1.1.md were made on a357511949200. MEASURED (git show): origin/agent/riders-main 5c67167 holds three replays of c6ca5081b437. M12.6 takes M4's state.
+- not built, 26 lines: M2 (parts: on agent/parts), M6 (the riders' counts by row), M7, M8, M9, M10, M11, M12.3 to M12.5, M12.7 to M12.14, M12.16, M12.17, M13, PROBE, WALK, PLAY, LANDS, JUDGED.
+- pass: M1, M3, M12.1, M12.2, M15. Not due: M12.15.
+
+```
+gate: M1     PASS           npm run build exit code 0 (5.1 s); npm test exit code 0 (193.8 s, 2194 tests passed); at commit 0e6ec16, working tree clean; the approved pictures: all 172 hashes equal references/approved/MANIFEST.sha256; log out/work/gate/phase-2.log
+gate: M2     NOT BUILT      not built: there is no parts/PARTS.json and no command that makes and checks it (npm run parts). Owner: the parts register (R1)
+gate: M3     PASS           npm run data exit code 0 (27.7 s); settings read 1103; settings that differ from the plan plus the overrides 0; rows of pipeline/OVERRIDES.tsv 2; the first tests (the plan's five check scripts and the data against them) 72 passed, 0 failed; src/data/ as committed equals what the run made
+gate: M4     FAIL           3 committed replays; npm run replay exit code 1; node tools/determinism.mjs --replays-only exit code 1; the same end at 30, 60, 120 pictures a second; the end hashes of two plays of each, on rules loaded afresh: none equal; 8 faults: npm run replay exit code 1, node tools/determinism.mjs --replays-only exit code 1, replays/la1-1-all-seed-0.json did not pass the replay command (refused: ReplayDataSetError), replays/la1-1-all-seed-0.json: the two plays differ (undefined against undefined) (refused: ReplayDataSetError), replays/la1-1-none-seed-0.json did not pass the replay command (refused: ReplayDataSetError), replays/la1-1-none-seed-0.json: the two plays differ (undefined against undefined) (refused: ReplayDataSetError) and 2 more
+gate: M5     FAIL           npm run bots -- --check exit code 1; level LA1.1: 60 rides at commit 09c263a25986746b1c19502343910b9aead5d971, data c6ca5081b437, table bots/out/LA1.1.md; rides 60; reached an end with no error 60 (48 clear, 12 death); replays of the run that play again exactly 60 of 60 (40 distinct files played once; 20 are copies, byte for byte, of a file played and take its result); rows that read not met (no failed check: each is logged with its lever and shown at the play review): 7: Clear rate, first attempt, level 1 of a land (l.45), rider expected; Health lost per minute (median, before healing, share of maximum) (l.51), rider none; Health lost per minute (median, before healing, share of maximum) (l.51), rider all; Minute of first evolution, 10 minute level (l.53), rider all; Boss kill time, middle boss (l.56), rider all; Boss kill time, last boss of a level (l.57), rider all; The middle boss (ruling O8), rider all; 1 fault: npm run bots -- --check exit code 1 (its last line: bots: FAIL  60 of 60 rides reached an end without error; the table differs from bots/out/LA1.1.md at line 3, commits apart: made "20 seeds a rider (seeds 0 to 19), data c6ca5081b43739614d89011daf667217bf81792c9690eccb1d619acd19847fca, build <commit>, cap row computer." against committed "20 seeds a rider (seeds 0 to 19), data a357511949200c4dd902a84ccb05e51436df8c1b0145b6befb20600c2d0475e5, build <commit>, cap row computer."; record: out/work/bots/LA1.1/run.json)
+gate: M6     NOT BUILT      not built: no record of the riders carries the counts by row (the field `caps`); the test scene, frames 0 to 119, highest count of enemies alive beside the cap: wide 1920x1080 450 of 450 (row computer, event cap; ordinary 300); ipad 2048x1536 300 of 300 (row ipad, event cap; ordinary 220); phoneUpright 1179x2556 220 of 220 (row phone, event cap; ordinary 150); phoneSideways 2556x1179 220 of 220 (row phone, event cap; ordinary 150); the riders, highest count of enemies alive beside the cap of the row: none measured; not measured: computer ordinary, computer event, ipad ordinary, ipad event, phone ordinary, phone event. Owner: the riders (H2)
+gate: M7     NOT BUILT      not built: no test of npm test is this measure's (a title that begins "M7:"). Every string of every composed screen fits its room in the four windows at every value of text_size_pct, every word comes from the text file by its key: the tests print the count of keys drawn, the count not in the text file and the count that do not fit (kit/07-QUALITY-BAR.md l.39). Owner: the screens (G1)
+gate: M8     NOT BUILT      not built: no test of npm test is this measure's (a title that begins "M8:"). Every touch thing of every composed screen has its hit rectangle and lies in the safe box on the three touch shapes with the insets forced: the tests print the count of touch things tested in each shape and the count that miss (kit/07-QUALITY-BAR.md l.40). Owner: the screens (G1)
+gate: M9     NOT BUILT      not built: no test of npm test is this measure's (a title that begins "M9:"). Every attack card of the data played headless: a card whose plan line names a ground mark lays it before the hit, and no other card lays one: the tests print the count of cards with a mark and without, each beside the plan's (kit/07-QUALITY-BAR.md l.41). Owner: the enemies (D1), with the bosses (J)
+gate: M10    NOT BUILT      not built: out/work/bots/probe.json gives no count of the cues fired (the field `cues`). Owners: the sound events (S1) for the map from the rules' and the screens' events to the cues, the riders (H2) for the count across the probe
+gate: M11    NOT BUILT      not built: no test of npm test is this measure's (a title that begins "M11:"). A run saved, the page ended and opened, resumes; the export code goes out and comes back equal; an older and a newer version marker are handled as H8 and H9 say; the fixtures of game-plan/model/check_settings.py (kit/07-QUALITY-BAR.md l.43). Owner: the saves and the export code (V1)
+gate: M12.1  PASS           seam 1 (game-plan/STORES.md l.168: "Every file ships with the game and is loaded by a relative path"): proof npm run hostcheck -- --no-build exit code 0 (the search of the built site for an outside address and the check that every path it loads is relative and in the site; the play itself is M6 and PLAY of this gate, in a browser that refuses every outside request (tools/browser.mjs, tools/playproof.mjs)); the plan asks: the game plays from a folder with the network off, and a search of the code finds no outside address.
+gate: M12.2  PASS           seam 2 (game-plan/STORES.md l.169: "The total size is tracked and stays under 200 MB"): proof npm run hostcheck -- --no-build exit code 0 (the size lines of the plan, each beside the measured size of dist/; where the data holds no number the command says so and does not fail); the plan asks: a size line in every build's report.
+gate: M12.3  NOT BUILT      not built: seam 3 (game-plan/STORES.md l.170: "One doorway for saving, and it waits for an answer"): proof none. Owner: the saves and the export code (V1); the plan asks: a test that swaps a slow fake store behind the doorway and the game still saves and loads.
+gate: M12.4  NOT BUILT      not built: seam 4 (game-plan/STORES.md l.171: "One doorway for the phone"): proof none. Owner: the store seams and the packs (K1); the plan asks: a list of the doorway's calls, and a test in which each answers no and the game goes on.
+gate: M12.5  NOT BUILT      not built: seam 5 (game-plan/STORES.md l.172: "The build setting `packs` is off in the showcase build"): proof none. Owner: the store seams and the packs (K1); the plan asks: the test `packs_off_build_holds_no_purchase_code` (`PACKS.md` section 2), run on the showcase build.
+gate: M12.6  FAIL           seam 6 (game-plan/STORES.md l.173: "The simulation is apart from the drawing and plays right at 30, 60 and 120 pictures a second"): proof the line M4 of this gate, which reads FAIL (every committed replay played at the three rates by npm run replay); the plan asks: the same recorded run, played at the three speeds, ends with the same result.
+gate: M12.7  NOT BUILT      not built: seam 7 (game-plan/STORES.md l.174: "WebGL 2 is the base"): proof none. Owner: the saves agent in src/core/ with the store seams (V1, K1); the plan asks: a test that forces the loss in the middle of a run.
+gate: M12.8  NOT BUILT      not built: seam 8 (game-plan/STORES.md l.175: "Sprite sheets are 4096 px a side at most, loaded per land and released"): proof none. Owner: the store seams and the packs (K1), with the measurement page (tools, npm run probe); the plan asks: the ledger file, and the peak shown on the measurement's results screen.
+gate: M12.9  NOT BUILT      not built: seam 9 (game-plan/STORES.md l.176: "Sound"): proof none. Owner: the sound events (S1); the plan asks: a test that covers the screen and uncovers it, with the sound back.
+gate: M12.10 NOT BUILT      not built: seam 10 (game-plan/STORES.md l.177: "Layout"): proof none. Owner: the screens (G1); the plan asks: the four shapes with safe areas forced to test values.
+gate: M12.11 NOT BUILT      not built: seam 11 (game-plan/STORES.md l.178: "Input"): proof none. Owner: the screens (G1), with the rider (B); the plan asks: the input test on touch and on a controller.
+gate: M12.12 NOT BUILT      not built: seam 12 (game-plan/STORES.md l.179: "When the page is hidden the game pauses and saves"): proof none. Owner: the saves and the export code (V1); the plan asks: a test that hides the page in a run, ends it and opens it again.
+gate: M12.13 NOT BUILT      not built: seam 13 (game-plan/STORES.md l.180: "Rights"): proof none. Owner: the lead (the ledger of pictures and sounds is laid with the art, Phase 4); the plan asks: the ledger file has a row for every file that ships.
+gate: M12.14 NOT BUILT      not built: seam 14 (game-plan/STORES.md l.181: "The icon exists at 1024 px square with no transparency"): proof none. Owner: the lead (a picture: Phase 4); the plan asks: the file.
+gate: M12.15 NOT DUE        seam 15 (game-plan/STORES.md l.182: "When the film is recorded, captures of real play are also taken at the stores' sizes"): proof none yet; it is Phase 6's; the plan asks: the files at the sizes of section 9.
+gate: M12.16 NOT BUILT      not built: seam 16 (game-plan/STORES.md l.183: "Words"): proof none. Owner: the screens (G1), with the data (the text file); the plan asks: the text file holds both wordings.
+gate: M12.17 NOT BUILT      not built: seam 17 (game-plan/STORES.md l.184: "The run save carries `extra_try_used` from day one, false when the Ride starts"): proof none. Owner: the rider (B1) for the field and the one routine that raises the knight; the saves (V1) for the save's half; the plan asks: a test that calls the routine with each source and gets the same rise.
+gate: M13    NOT BUILT      not built: none of the 29 tests game-plan/PACKS.md, section 12, names stands in npm test, and there is no proof build (npm run packs: no pack code under src/ and no test of the packs yet). Owner: the store seams and the packs (K1), with tools for the command
+gate: M15    PASS           largest tracked file research/round6/run-tools/packets/pb1/reader/LDB-PB1_step1_blind_reader_ONLY.tar at 17.236 MiB against repo.maxFileMb 50; 1787 of 55315 tracked files are checked out and were sized (53528 are not checked out in this sparse clone: the sizes of 55315 files of commit 09c263a were read from the host's tree listing, 0 of the tracked files are not in it); search for keys and passwords in 1349 text files (438 pictures, sounds and other binary files not searched; the 53528 files not checked out are NOT SEARCHED here): 0 found
+gate: PROBE  NOT BUILT      not built: the riders' command has no probe over every level yet (node bots/run.mjs --probe, which writes out/work/bots/probe.json). Owner: the riders (H2)
+gate: WALK   NOT BUILT      not built: there is no walk of every composed screen yet (node tools/walk.mjs, which writes out/work/walk/walk.json). Owner: the capture (I1)
+gate: PLAY   NOT BUILT      not built: the play proof makes no record of phase 2 yet (node tools/playproof.mjs --gate 2, which writes out/work/playproof/phase-2.json; its phases today: 1). Owner: the capture (I)
+gate: LANDS  NOT BUILT      not built: there is no ride a land from the save that opens everything yet (node tools/playproof.mjs --lands, which writes out/work/playproof/lands.json). Owner: not named by a file; the capture's play proof with the saves (V1) is the gate's reading
+gate: JUDGED NOT BUILT      not built: kit/PROGRESS.md, Judged list: none; config/showcase.json: 70 views of the 14 units other than the film, 0 set with seed, level, second and window, 0 with a committed replay that passes M4; 2 faults: kit/PROGRESS.md, Judged list, reads none, 70 views not set: sample.still1 (seed, level, second), sample.still2 (seed, level, second), sample.still3 (seed, level, second), sample.still4 (seed, level, second) and 66 more. Owner: the lead (the list), the builders of each unit (the views), the riders (the replays)
+gate: phase 2, the machine checks (M1 to M13, M15), the blockout proof (PROBE, WALK, PLAY, LANDS) and the judged list (JUDGED): FAIL (29 red of 35 lines); fail: M4, M5, M12.6; not built: M2, M6, M7, M8, M9, M10, M11, M12.3, M12.4, M12.5, M12.7, M12.8, M12.9, M12.10, M12.11, M12.12, M12.13, M12.14, M12.16, M12.17, M13, PROBE, WALK, PLAY, LANDS, JUDGED; not green: none; pass: M1, M3, M12.1, M12.2, M15; not due: M12.15; the other lines of the Phase 2 gate (the blockout at the deployed address, or the logged question to Brandon) are read in kit/PROGRESS.md, not here
+```
+
+### The picks of this rev: 19 (18 the picks tool lists, in 6 files; 1 in a .tsv it does not read)
+
+Each is given here by its first 420 letters; the whole stands at the path and line.
+
+- `tools/lib/gate2.mjs:38` PICK (kit/07-QUALITY-BAR.md l.39 to l.45, rows M7 to M13, whose command is `npm test` and whose evidence is "the tests by name"; the kit names no way to tell a measure's tests from the rest): a test is a measure's when one of its titles, its own or a describe above it, begins with the measure's id and a colon ("M7: ...").
+- `tools/lib/gate2.mjs:66` PICKS (kit/07-QUALITY-BAR.md l.39, l.40, l.41, l.43): no test of the measure reads NOT BUILT; a test of the measure that failed, or that did not run (skipped, todo), reads FAIL, since a proof that does not run proves nothing; where the kit's evidence is a count (M7, M8, M9) the tests print it on a line that begins with the id and a colon, and green tests with no such line read FAIL: the gate types and derives no coun
+- `tools/lib/gate2.mjs:104` PICKS (kit/07-QUALITY-BAR.md l.34, row M2: "the register's count beside the data's count, equal"; kit/05-ARCHITECTURE.md l.106; kit/08-BUILD-ORDER.md l.109, "At this gate every part is `stand-in`"): the data's count by kind is taken from the record the parts' own check writes (what counts as a part is the register's maker's to say, from src/data/ and research/round7/compose/STAND-INS.md), and the register's count is 
+- `tools/lib/gate2.mjs:202` PICKS (kit/07-QUALITY-BAR.md l.38, row M6, "the highest count seen in each window beside its cap"; the lead's ruling of Dec 3, 2026, 12:27 AM MT, M6: "for the rows computer, ipad and phone, ordinary and event"): the counts are read from the field `caps` of the riders' records of this run (the run of M5 and the probe); the cap a record names must be the data's setting of that name; a row and kind no record measured re
+- `tools/lib/gate2.mjs:249` PICKS (kit/07-QUALITY-BAR.md l.42, row M10; kit/08-BUILD-ORDER.md l.117, "Sound never holds a gate", read by the lead on Dec 3, 2026, 12:27 AM MT as: by a missing FILE): the list is the cue ids of src/data/sound.json; the counts are the field `cues` of the probe's record, an id to its count; a record without the field reads NOT BUILT; a run in which no cue of the list fired reads FAIL (then the code does not fire); a
+- `tools/lib/gate2.mjs:316` PICKS (kit/07-QUALITY-BAR.md l.44, row M12: "one line for each line of the list, with its proof's path"; game-plan/STORES.md l.164: "The build chat ticks a line only when its proof exists"; the kit names no place where a seam's proof is written down): a seam's proof is, first, the tests of npm test whose title begins with its id ("M12.3: ..."), all passed; else the row of its number in the ledger tools/store-seams.ts
+- `tools/lib/gate2.mjs:392` PICKS (kit/07-QUALITY-BAR.md l.45, row M13: "the tests by name, green, on the showcase build and on the proof build"; game-plan/PACKS.md l.324: "a builder may rename a test and must keep what it proves"): a test is a name's when a title of it holds the plan's name as a whole word, so a renamed test keeps the plan's name beside its own; the test the plan gives to the showcase build is looked for in npm test, every oth
+- `tools/lib/gate2.mjs:461` PICKS (kit/08-BUILD-ORDER.md l.120, "the blockout plays"; the lead's ruling of Dec 3, 2026, 12:27 AM MT, (2)(a), his pick until the manager answers): the probe is the riders' command `node bots/run.mjs --probe`, which writes out/work/bots/probe.json with `levels`, one { level, end, error } a level; no such option in the riders' command reads NOT BUILT; a level of the data that the record lacks, that has no end or tha
+- `tools/lib/gate2.mjs:524` PICKS (the lead's ruling of Dec 3, 2026, 12:27 AM MT, (2)(b); work/PHASE-2-MAP.md, 4.3, CAPTURE: "written so that a new screen joins by its folder alone"): the composed screens are the folders of src/ui/layouts/; the walk is the capture's `node tools/walk.mjs`, which writes out/work/walk/walk.json with `dist` (the sum of the site it walked) and `stills`, one { screen, window, still } a screen and window; no such tool
+- `tools/lib/gate2.mjs:564` PICKS (the lead's ruling of Dec 3, 2026, 12:27 AM MT, (2)(b): "one whole ride a land from the save that opens everything"; no file names its tool or its record): it is the play proof's `node tools/playproof.mjs --lands`, which writes out/work/playproof/lands.json with `dist` and `lands`, one { land, level, end, passed } a land; no such option reads NOT BUILT; no record or a record of another build reads NOT GREEN wit
+- `tools/lib/gate2.mjs:612` PICKS (kit/08-BUILD-ORDER.md l.120, "judged list written"; the lead's ruling of Dec 3, 2026, 12:27 AM MT, (3); config/showcase.json, unitsNote): the film's unit is the one with the id `film`; a view's replay is its own field `replay` where it has one (a clip), else the committed replay of its seed and its level; a view is set when its seed is a whole number, its level a level of the data, its second a number of zero 
+- `tools/gate.mjs:843` PICK (the lead's ruling of Dec 3, 2026, 12:27 AM MT, (2)(b), "the nine pairs on LA1.1 as at Phase 1"; the capture's ruling 3 on the calls never answered): the pairs of phase 2 are the play proof's `--gate 2`, with a call never answered failing the line; while the play proof knows no gate of phase 2 the line reads NOT BUILT.
+- `tools/packs.mjs:15` PICK (game-plan/PACKS.md, section 2, "The build setting `packs`"; config/showcase.json, build.packsNote: "The proof build with the pack pages on is made by the command packs and is not the showcase build"; the config check of src/core/config.mjs refuses build.packs other than false, so the committed config cannot be the switch): the proof build is made by the packs owner's own builder, `node src/packs/build/build.mjs
+- `tools/packs.mjs:23` PICK (kit/07-QUALITY-BAR.md l.45, "`npm test`, `npm run packs`": the kit does not say where the tests of the proof build live): they are the test files under tests/packs/, run here by vitest with DK_PACKS=on and DK_PACKS_DIST naming the proof build; in npm test, where the switch is not set, a test that needs the proof build skips itself, and the one test of the showcase build (packs_off_build_holds_no_purchase_code) 
+- `tools/known-items.mjs:14` PICK (kit/07-QUALITY-BAR.md l.46: "holds one line for each row: `cured` with the commit and the still that shows it, or `logged` with the reason"; the kit names no columns, and four rows of the list share part, row, module and picture with another): a line is keyed by its row's line number in KNOWN.tsv and carries the row's part, row, module and picture as the list writes them, then state, reason, commit and still. A
+- `tools/probe.mjs:18` PICK (kit/05-ARCHITECTURE.md l.118, "`probe` (frame rate on a real graphics card, ending in copyable text for Brandon...)"; no file names how a tool sees that the results screen was reached): the page says it through `window.showcase.probe()`, whose field `resultsScreen` is an object with `reached: true` and the copyable `text` once the screen stands; a word in its place (today: "not built in Phase 0"; kit/PROGRESS.m
+- `tools/probe.mjs:23` PICK (the same line; no file says how long the measurement runs): the page is left to itself for --seconds of the wall clock, 5 by default, a working value of this tool and no number of the game; a page whose measurement is longer says so by `resultsScreen.reached: false` and the command is run with more.
+- `tools/measure.mjs:18` PICK (kit/07-QUALITY-BAR.md l.62, which names LR307 and LR515 and no way to read a label from the build): the list is the screens' to give, as `window.showcase.labels()` in `capture` mode ([{ key, box, sizePx, colour, under }]); until it is there this option measures nothing and says so.
+- `tools/store-seams.tsv:8` (kit/07-QUALITY-BAR.md l.44; game-plan/STORES.md l.164): the plan names no place for this list; rows 1, 2 and 6 are my reading of which built thing proves the line (hostcheck for 1 and 2, the gate's M4 for 6), and every other row is `none` until its owner brings a test or a file.
+
+### What the owners answered (STATED: their mails; none of their branches is in this tree)
+
+- Parts (/root/phase1_mapper, agent/parts 20bbc10): `npm run parts -- --check` writes out/work/parts/check.json; 2056 parts, 19 kinds, all `stand-in`. M2 reads that record.
+- Riders (/root/riders_builder, agent/riders 180d2d6, 1:11 AM MT): the probe is `node bots/probe.mjs` = `npm run probe`; record out/work/bots/probe.json with `levels`, `cues`, `caps` (six, `highest` null when not seen), `rides`. 80 levels by 4 windows, about 26 min on one core today. The gate now finds it by the file.
+- Sound (/root/core_math_builder, agent/sound e03f3c0): seam 9 is the test `M12.9: ...` of tests/sound/engine.test.ts; riders count cues by `cueCounts`.
+- Packs (/root/sandbox_prober, agent/packs): the builder above; the 29 tests of PACKS.md section 12 carry the plan's names as whole words; `M12.4:` and `M12.5:` tests.
+- Saves (/root/scaffold_builder): `M11:` describes in tests/app/save/; `M12.3:` and `M12.12:`; seam 17's field and routine are the rider's (B1), the save's half later; M12.7 after T21 LANDED.
+- No answer yet: the capture (walk, `--gate 2`, `--lands`), the screens (M7, M8, M12.10, M12.11, M12.16), the enemies and the bosses (M9).
+
+### NOT DONE
+
+- A whole gate run on the rev itself (23 min). The output above is of the run named there.
+- The test that every committed replay's data set is the one of src/data/MANIFEST.json: written, and RED today by fact (3 of 3 replays are of a357511949200). It is on its own branch `agent/replays-dataset`, one commit on this rev, so that this rev stays green on npm test. It goes green on a tree that holds the riders' three new replays (agent/riders-main 5c67167): merge it after them.
+- `measure --labels` (the label sizes and contrast of kit/07 l.62): needs `window.showcase.labels()` from the screens.
+- The measurement page's results screen (tools/probe.mjs reads it; the page is not built).
+- `audiomap`, `cut`, `mix`: the film's, they wait for its phase (the lead's ruling).
+- package.json lines (not my file): `"packs": "node tools/packs.mjs"`, `"compare": "node tools/compare.mjs"`, `"measure": "node tools/measure.mjs"`, and a name for `node tools/probe.mjs` (see the question). Until then the gate runs the words directly and says so.
+
+### QUESTIONS, each with my pick
+
+1. The word `probe` has two owners: kit/05-ARCHITECTURE.md l.118 gives it to the measurement page (tools/probe.mjs), and package.json's line was lent to the riders for bots/probe.mjs. My pick: the riders keep `npm run probe`; the page's command is the script `"probe:page": "node tools/probe.mjs"`.
+2. LANDS has no owner in a file. My pick: the capture's play proof, `node tools/playproof.mjs --lands`, with the saves' save that opens everything.
+3. A view's replay. My pick: the view's own field `replay` where it has one, else the committed replay of the same seed and level.
+4. Seams 1 and 2 are proven by the command hostcheck, not by a test. My pick as written.
+
+### Faults of mine in this round
+
+- e43eb96 stood on origin for under a minute with a recursion: tests/tools/gate.test.ts spawned `gate --phase 2`, by then a built phase, and the gate runs npm test. Found when one test file spawned gates; killed; mended in d6a0bf0 (the test asks for the phase after the last one built).
+- tests/tools/gate.test.ts is an older file of mine and I edited it under "new files only": the named work on tools/gate.mjs forced it.
+- I ran `node tools/picks.mjs --help`, which rewrote work/PICKS.md; restored at once with `git checkout -- work/PICKS.md`; nothing of it is in a commit.
+- My 12:35 AM mail to the mapper carried a time I typed and did not read from the clock.

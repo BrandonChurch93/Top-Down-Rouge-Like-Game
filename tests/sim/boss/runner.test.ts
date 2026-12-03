@@ -3,7 +3,7 @@
 // expected number is read from the data (the settings `runner.*` and `fox.*`, the kit cards' named measures
 // and words), never from the role's own kit.
 import { describe, expect, it } from 'vitest';
-import { kitCard, kitCardDurationS, kitCardNumber } from '../../../src/data/index';
+import { bossHelperCap, kitCard, kitCardDurationS, kitCardNumber } from '../../../src/data/index';
 import type { KitCardCode } from '../../../src/data/index';
 import type { Shape, Vec } from '../../../src/sim/contract/index';
 import { runner, runnerOwn } from '../../../src/sim/boss/runner';
@@ -35,6 +35,7 @@ const countOf = (code: KitCardCode, after: string): number => {
   return count;
 };
 const run = (f: F) => n(f, 'speed_run') * n(f, 'knight_ride_speed_L_s');
+const sprint = (f: F) => n(f, 'speed_sprint') * n(f, 'knight_ride_speed_L_s');
 const restTicks = (f: F) => f.ctx.ticks(f.data.numbers('boss_rest_by_land_s')[f.state.meta.level.land - 1]!);
 const middle = (f: F): Vec => ({ x: f.fight.ring!.x, y: f.fight.ring!.y });
 const fromMiddle = (f: F, p: Vec) => Math.hypot(p.x - f.fight.ring!.x, p.y - f.fight.ring!.y);
@@ -578,8 +579,73 @@ describe('the Runner\'s run (l.540, l.541)', () => {
     }
   });
 
-  it.todo('every runner.burst_every_s it bursts to Sprint (l.541): waits for the data to name the burst\'s time (runner.burst_s)');
-  it.todo('up to two of the land\'s Pack Flankers are let loose at the rider\'s flanks (l.546): waits for the data to name their time (runner.helpers_at_s)');
+  it('every runner.burst_every_s it bursts to Sprint for runner.burst_s, and rides at Run between (l.541)', () => {
+    const f = fixture();
+    const every = f.ctx.ticks(n(f, 'runner.burst_every_s'));
+    const lasts = f.ctx.ticks(n(f, 'runner.burst_s'));
+    const atRun = run(f) / f.data.stepHz;
+    const atSprint = sprint(f) / f.data.stepHz;
+    expect(atSprint).toBeGreaterThan(atRun);
+    // The rider keeps as far off as the ring lets him: no card is played, it flees on.
+    park(f);
+    tick(f);
+    const began: number[] = [];
+    let fast = 0;
+    // Long enough for two whole bursts.
+    for (let i = 0; i < 2 * every + lasts; i++) {
+      park(f);
+      const before = { ...f.body.pos };
+      const was = own(f).burstLeft;
+      tick(f);
+      expect(own(f).phase).toBe('run');
+      const moved = Math.hypot(f.body.pos.x - before.x, f.body.pos.y - before.y);
+      if (own(f).burstLeft > 0) {
+        fast += 1;
+        if (was === 0) began.push(i);
+        // At Sprint, but for what the wall's curve takes of a straight stride.
+        expect(moved).toBeGreaterThan(atRun);
+        expect(moved).toBeLessThanOrEqual(atSprint + NEAR * atSprint);
+      } else {
+        expect(moved).toBeLessThanOrEqual(atRun + NEAR * atRun);
+      }
+    }
+    expect(began).toHaveLength(2);
+    expect(began[1]! - began[0]!).toBe(every);
+    expect(fast).toBe(2 * lasts);
+  });
+
+  it('at runner.helpers_at_s of live fight the land\'s Pack Flankers are let loose, up to the cap, through the ring wall on the rider\'s two flanks, once (l.546)', () => {
+    const f = fixture();
+    const ring = f.fight.ring!;
+    const cap = bossHelperCap('Runner');
+    const last = f.ctx.ticks(n(f, 'runner.helpers_at_s')) - 1;
+    until(f, () => {
+      park(f);
+      return own(f).lived === last;
+    }, 'the tick before the helpers');
+    expect(f.calls.helpers).toHaveLength(0);
+    const rider = { ...f.state.rider.pos };
+    const from = { ...f.body.pos };
+    tick(f);
+    expect(f.calls.helpers).toHaveLength(cap);
+    const along = { x: rider.x - from.x, y: rider.y - from.y };
+    const sides = f.calls.helpers.map((h) => {
+      expect(h.behaviour).toBe('Pack Flanker');
+      // On the ring wall, on the line through the rider at right angles to the line from the Runner to him.
+      expect(fromMiddle(f, h.mark)).toBeCloseTo(ring.r, 6);
+      expect((h.mark.x - rider.x) * along.x + (h.mark.y - rider.y) * along.y).toBeCloseTo(0, 6);
+      return Math.sign((h.mark.x - rider.x) * -along.y + (h.mark.y - rider.y) * along.x);
+    });
+    // One on each of his flanks.
+    expect([...sides].sort()).toEqual([-1, 1]);
+    expect(f.state.enemies.filter((e) => e.form === 'helper')).toHaveLength(cap);
+    // Once: no more come while the fight goes on.
+    for (let i = 0; i < f.ctx.ticks(n(f, 'runner.burst_every_s')); i++) {
+      park(f);
+      tick(f);
+    }
+    expect(f.calls.helpers).toHaveLength(cap);
+  });
 });
 
 describe('the Runner\'s escape (l.542, l.543)', () => {
@@ -611,13 +677,13 @@ describe('the Runner\'s escape (l.542, l.543)', () => {
     const gate = own(f).gate!;
     expect(gate.x).toBeCloseTo(ring.x, 9);
     expect(gate.y).toBeCloseTo(ring.y + ring.r, 9);
-    const stride = run(f) / f.data.stepHz;
     const under = { x: ring.x, y: ring.y + ring.r - f.body.radius };
     let away = Math.hypot(f.body.pos.x - under.x, f.body.pos.y - under.y);
     while (own(f).phase === 'gate') {
       tick(f);
       const now = Math.hypot(f.body.pos.x - under.x, f.body.pos.y - under.y);
-      // Straight for the gate at Run.
+      // Straight for the gate at Run, "with its usual Sprint bursts" (l.542).
+      const stride = (own(f).burstLeft > 0 ? sprint(f) : run(f)) / f.data.stepHz;
       expect(away - now).toBeCloseTo(Math.min(stride, away), 6);
       away = now;
       expect(standing(f)).toHaveLength(0);

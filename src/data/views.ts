@@ -120,6 +120,15 @@ export type ProseValueName =
   | "w_lance_far_past_L_evolved"
   | "w_lance_jab_hit_from_s"
   | "w_lance_jab_hit_to_s"
+  | "w_mire_place_gap_radii"
+  | "w_pyre_ring_from_L"
+  | "w_pyre_second_ring_after_s"
+  | "w_snares_armed_after_s"
+  | "w_snares_line_first_L"
+  | "w_snares_line_gap_L"
+  | "w_snares_pull_s_evolved"
+  | "w_snares_ring_L_evolved"
+  | "w_snares_ring_deg_evolved"
   | "window_rest_ms"
   | "window_side_change_pct";
 export type TouchStickSizeWord =
@@ -187,6 +196,99 @@ export type EnemyAttackMeasure =
   | "strike_s"
   | "tell_s";
 export interface EnemyAttack { heading: EnemyAttackCard; file: string; numbers: Partial<Record<EnemyAttackMeasure, number>>; strikeClass: string | null }
+/** A named elite's card whose numbers the view reads by the keys of pipeline/elite-numbers.where.tsv. */
+export type EliteAttackCard =
+  | "Acid Stampede, Bile-Belly Troll"
+  | "Armillary Ring-Volley, Armillary Countess"
+  | "Belly Belch, Bile-Belly Troll"
+  | "Briar Ring Call, Elder Briar Witch"
+  | "Cardinal Bastion March, Judicator of the Gate"
+  | "Chain-Collar Lash, Houndmaster"
+  | "Chain-Snare Orbit, Huntsman of the Glade"
+  | "Cinder Muster, Brimstone Warlock"
+  | "Crossed Hex-Wands, Elder Briar Witch"
+  | "Crystal Hail Fan, Blizzard Caller"
+  | "Drift Summon, Blizzard Caller"
+  | "Drowned Toll, Coven Mire-Witch"
+  | "Fairy Ring Snare, Armillary Countess"
+  | "Frost-Wake Drag, Frost Giant Jarl"
+  | "Glacial Cleave, Frost Giant Jarl"
+  | "Glamour Spear-Vault, Huntsman of the Glade"
+  | "Harmonic Cadence, Chime Caller"
+  | "Horn-Toss Fissure, Obsidian Scarab-Guard"
+  | "Judgement Halberd-Cross, Judicator of the Gate"
+  | "Kennel Call, Houndmaster"
+  | "Mire Grasp, Coven Mire-Witch"
+  | "Obsidian Lance-Charge, Obsidian Scarab-Guard"
+  | "Pack Snarl, Alpha Dire Wolf"
+  | "Resonant Chime-Staff, Chime Caller"
+  | "Solar Standard, Sun-Priestess"
+  | "Sunburst Split-Orb, Sun-Priestess"
+  | "Tri-Orb Barrage, Brimstone Warlock"
+  | "Triple Briar Lunge, Alpha Dire Wolf"
+  | "Twin-Blade Rush, Dread Champion"
+  | "X-Cleave Finish, Dread Champion";
+/** The keys of the named elites' numbers: _L in L, _s in seconds, _deg in degrees; a key without a unit is a count. */
+export type EliteAttackMeasure =
+  | "again_L"
+  | "ahead2_L"
+  | "ahead_L"
+  | "arc_deg"
+  | "axis_L"
+  | "batch"
+  | "brokenRecovery_s"
+  | "childGrace_s"
+  | "clear_L"
+  | "cone_deg"
+  | "cooldown_s"
+  | "core_L"
+  | "duration_s"
+  | "far_deg"
+  | "gap_s"
+  | "grow_s"
+  | "headDeep_L"
+  | "inner_L"
+  | "inner_deg"
+  | "laneWidth_L"
+  | "link_L"
+  | "liveAdds"
+  | "mark_L"
+  | "near_L"
+  | "near_deg"
+  | "notch_deg"
+  | "outer_deg"
+  | "pause_s"
+  | "pivot_s"
+  | "plant_L"
+  | "rangeFrom_L"
+  | "range_L"
+  | "reach_L"
+  | "recovery_s"
+  | "refresh_s"
+  | "shot_L"
+  | "side_L"
+  | "span_deg"
+  | "splinterShot_L"
+  | "splinterTell_s"
+  | "splinter_L"
+  | "splinter_deg"
+  | "splinter_s"
+  | "splitShot_L"
+  | "split_L"
+  | "split_s"
+  | "spot_L"
+  | "spot_deg"
+  | "step_deg"
+  | "strike_s"
+  | "targets"
+  | "tell2_s"
+  | "tell3_s"
+  | "tell_s"
+  | "thick_L"
+  | "travel_L"
+  | "travel_s"
+  | "wave_s";
+export interface EliteAttack { heading: EliteAttackCard; file: string; numbers: Partial<Record<EliteAttackMeasure, number>>; strikeClass: string | null }
 /** A size of a number in the field, under the field's own name (pipeline/field-numbers.where.tsv names the type role it is read from). */
 export type FieldNumberFace =
   | "big"
@@ -222,6 +324,7 @@ export interface Views {
   armourSetPrices: { setting: SettingName; raw: string; from: number; to: number; by: number; lastCount: number; lastPrice: number; prices: number[]; order: string[]; sets: Record<string, number> };
   bossHelperCaps: { ofSetting: SettingName; order: BossHelperRole[]; caps: Record<BossHelperRole, number>; strongerFormKeepsCap: boolean; record: string };
   enemyAttacks: { order: EnemyAttackCard[]; names: EnemyAttackMeasure[]; classes: string[]; cards: Record<EnemyAttackCard, EnemyAttack> };
+  eliteAttacks: { order: EliteAttackCard[]; names: EliteAttackMeasure[]; cards: Record<EliteAttackCard, EliteAttack> };
   relicCardLines: { textFile: string; order: RelicId[]; relics: Record<RelicId, RelicCardLines> };
   fieldNumberSizes: { file: string; order: FieldNumberFace[]; families: FieldNumberFamily[]; unit: Record<FieldNumberFamily, string>; columns: Record<FieldNumberFamily, string>; faces: Record<FieldNumberFace, FieldNumberSize> };
   prose: Record<ProseValueName, ProseValue>;
@@ -311,6 +414,16 @@ export function enemyAttackHas(card: EnemyAttackCard, name: EnemyAttackMeasure):
 /** One measure of an enemy attack by its name. Throws when the card's words name none. */
 export function enemyAttackNumber(card: EnemyAttackCard, name: EnemyAttackMeasure): number {
   const v = views.enemyAttacks.cards[card].numbers[name];
+  if (v === undefined) throw new Error('the card ' + card + ' names no ' + name);
+  return v;
+}
+/** A named elite's card: its numbers by key and the damage class of its strike (null: no direct damage; the first where the card names two). */
+export function eliteAttack(card: EliteAttackCard): EliteAttack { return views.eliteAttacks.cards[card]; }
+/** True when the named elite's card holds this key. */
+export function eliteAttackHas(card: EliteAttackCard, name: EliteAttackMeasure): boolean { return views.eliteAttacks.cards[card].numbers[name] !== undefined; }
+/** One number of a named elite's card by its key. Throws when the card holds none. */
+export function eliteAttackNumber(card: EliteAttackCard, name: EliteAttackMeasure): number {
+  const v = views.eliteAttacks.cards[card].numbers[name];
   if (v === undefined) throw new Error('the card ' + card + ' names no ' + name);
   return v;
 }
