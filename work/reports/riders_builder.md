@@ -3,6 +3,49 @@
 Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time,
 read from `TZ=America/Boise date`.
 
+## LEVELS T28 (Dec 3, 2026, 7:30 AM MT), branch agent/riders
+
+The ride of the 80 levels on T28's rules. MEASURED in the scratch worktree of trial/t28 (detached 7b30eec72,
+never pushed: trial/t28 001e0d06 merged with agent/riders 9a2789c00), whose src/ is the tree 6453bc8b, the
+same as main b636686e's and this branch's (`git rev-parse HEAD:src` on both), data 63ca7460. The table
+bots/out/levels.md is that ride's, copied here whole and not touched by hand: its heading therefore names the
+build 7b30eec72, "the tree holds main 4d7e88cd" (the scratch's merge base of that hour) and the boss module's
+trial commit 1057bd6a4, where main's is abe0379e6. STATED: a ride on this branch's own commit would print
+the same lines but for those three names, since the rules, the data and bots/ are equal; it was not ridden.
+
+- `node bots/run.mjs --out bots/out/LA1.1.md` in the scratch chained `node bots/levels.mjs`: exit 0, 320 rides
+  in 4,807.8 s of wall time, 4 side by side (about 11 minutes of it held still by me for the whole test, and
+  the rest shared with the gate's ride and the whole tests).
+- 56 of 80 levels reach their own end (clear) in every ride; 24 do not. Of 320 rides, 224 reach the level's
+  own end, 0 end another way, 96 throw. On trial/t24 it was 29 of 80, 116 of 320, 204 throws.
+- Every throw is one line, src/sim/boss/index.ts l.2129 (the boss module, J): "The fight ... is no fight the
+  boss module holds: it holds the Giant Swarmer, the Breaker, the Skylord, the Warlord, the Runner and the
+  Marksman". 96 rides, 24 levels: LA1.2 LA1.4 LA1.10 LA2.1 LA2.4 LA2.10 LA3.2 LA3.4 LA3.10 LA4.1 LA4.4 LA4.10
+  LA5.2 LA5.4 LA5.10 LA6.1 LA6.4 LA6.10 LA7.2 LA7.4 LA7.10 LA8.1 LA8.2 LA8.10: the giants not yet built and
+  the eight lords' levels (a lord's level throws where its lord's ring would lock, at 15:00 on LA1.10).
+- The caps (M6): every one of the six holds. phone ordinary 150 of 150 (LA3.10, phoneSideways), phone event
+  191 of 220 (LA6.7, phoneUpright), ipad ordinary 176 of 220, ipad event 220 of 300 (LA7.7), computer
+  ordinary 177 of 300, computer event 229 of 450 (LA8.7). A level that throws before its densest minute has
+  not shown its highest count.
+- M10, `bots:` last line: 273 cues fired in 320 rides of the levels, 1,002 not reached, 0 outside the list;
+  the table: of 1,275 the rules of today can fire, of 1,356 in the sound list (trial/t24: 250 fired of 353
+  the rules could fire then, 103 not reached). The 1,002 are named in the table, line 404.
+- The events of the rules: 28 of 35 fired; never fired in any ride: riderHealed, toolUsed, handSkipped,
+  chestRedrawn, fused, revivePrompt, revived (the test rider is kept alive and takes a card at every hand).
+- STATED, read from the table's column "Fights won" in the first window: 18 levels clear with a fight
+  not won by the level's end (LA1.6, LA1.7 and 16 more, each 2 of 3 or fewer); the ride does not
+  say why and I did not look into the boss module for it.
+
+Also in this rev: the merge f43929014 of origin/main 5e88c7a78 (a planning record of 36 files under
+research/round7/compose/art/, none of them in my sparse tree; no file of src/, tests/, bots/ or tools/
+moves by it, MEASURED by `git diff HEAD~1 HEAD --stat` on those folders: empty).
+
+CONTRACT 3B, my line (the lead's mail of 7:25 AM; Hazard.shape becomes AnyShape; bots/policy.ts l.266 and
+tests/bots/policy.test.ts l.323, l.324 on A's tree, which holds main's bots/, older than this branch): DONE on
+this branch since bf6aa2932. MEASURED here: Hazard.shape widened to AnyShape in my working tree
+(src/sim/contract/types.ts l.728, then put back by `git checkout`), `npx tsc --noEmit`: 0 errors under bots/
+and tests/bots/ (376 errors in other owners' files).
+
 ## RIDE T28 (Dec 3, 2026, 6:48 AM MT), branch agent/riders
 
 The lead's mail of 6:11 AM: T28 landed, main b636686e (data set 63ca7460, DV17); ride main's tree now. The
