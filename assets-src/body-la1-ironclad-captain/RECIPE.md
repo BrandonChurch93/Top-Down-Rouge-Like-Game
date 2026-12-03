@@ -64,13 +64,38 @@ Every take was looked at whole at its full size before it was cut. None holds a 
 
 ## In the level (proof/, made by `level-proof.py` from the stills of `src/world/bodies/big/dev/still.mjs`)
 
-NOT DONE in this commit: the proof pictures of the level come with the rev that is mailed.
+- The replay: a ride of this tree, `node bots/run.mjs --level LA1.1 --seeds 1 --rider none` (rider none, seed 0; it reached the level's end, and played again from its file it was equal at 120 of 120 checkpoints), copied to `out/work/giants/ride-none-seed-0.json`. It is my own ride, not the committed replay: `replays/la1-1-none-seed-0.json` was recorded on another data set and is refused on main 4d7e88cd; the proof from a committed replay waits for the riders' ride (the lead's words of Dec 3, 2026, 3:10 and 4:49 AM MT).
+- The first Captain stands in the level at step 5520 (tick 5400, the wave clock's 1:30), off the screen. His arrival is shown at step 5543: the third arrival key, the rim rising.
+- The moment of the four stills: the second Heavy Cleave of the ride (its tell begins at step 6965), far enough through the tell that the last tell key is held (step 7016, tick 6876, 6 ticks before the strike); the same tick in the four windows. The first Heavy Cleave was not used: at its moment he stands outside the upright phone's window, and a panel of the game (a level gained) opens over its recovery.
+- Run: `node src/world/bodies/big/dev/still.mjs --replay out/work/giants/ride-none-seed-0.json --elite enemy_la1_ironclad_captain --moment "tell:Heavy Cleave:0.9" --nth 1 --clip 5 --lead 1 --out out/work/giants/c4`, the arrival `--moment move::0.7 --windows wide --out out/work/giants/c2`, then `python3 assets-src/body-la1-ironclad-captain/level-proof.py out/work/giants/c4 <FX7-1> out/work/giants/c2`.
+- The clip: 300 steps from step 6905, one frame a step, the rules standing still in none: his walk, the Heavy Cleave's tell from frame 59, its strike from 116, its recovery from 126 to 172, then the Shield-Wall Rally whole (tell from 173, strike from 227, recovery from 239 to 265) and the walk again. The strip of the clip cuts each frame about his own place in that frame (the window follows the knight).
+- The painted Captain is told by the rules: the dev page hands the painter his state, the tick it ends and his card, read from the rules' own bag of an elite (`ai.elite` of `src/sim/enemies/elites/play.ts`). The scene's item does not carry these yet (R19 of kit/REQUESTS.md); `... stand-in then as the item says today then as the rules say` shows the three at one tick. As the item says today he walks or stands through his cards.
+- The ground under him is the scene's stand-in: the dev page enters the bodies' packs only. The health mark lies over his raised falchion (R12). The cone on the ground, the grey discs and the yellow flag of the stand-in are the scene's, not this part's.
+- No picture of proof/ was generated; each is laid by script from the game's own stills and the two approved pictures.
 
-
+- `proof/Dusk Knight - Ironclad Captain Heavy Cleave from tell to recovery every third tick at 200 percent - 5376x4304.jpg`
+- `proof/Dusk Knight - Ironclad Captain Heavy Cleave from tell to recovery, 5 seconds - 1920x1080.mp4`
+- `proof/Dusk Knight - Ironclad Captain arriving wide at 100 and 400 percent - 1348x1072.jpg`
+- `proof/Dusk Knight - Ironclad Captain every key alone at 100 percent of the wide window - 1218x1134.jpg`
+- `proof/Dusk Knight - Ironclad Captain every key alone at 400 percent of the wide window - 4872x4536.jpg`
+- `proof/Dusk Knight - Ironclad Captain in the level iPad beside the approved EN3-1 Captain and FX7-1 - 6165x1568.jpg`
+- `proof/Dusk Knight - Ironclad Captain in the level sideways phone beside the approved EN3-1 Captain and FX7-1 - 5731x1211.jpg`
+- `proof/Dusk Knight - Ironclad Captain in the level upright phone beside the approved EN3-1 Captain and FX7-1 - 2406x2588.jpg`
+- `proof/Dusk Knight - Ironclad Captain in the level wide beside the approved EN3-1 Captain and FX7-1 - 4834x1112.jpg`
+- `proof/Dusk Knight - Ironclad Captain kept keys beside the approved EN3-1 Captain - 5310x3736.jpg`
+- `proof/Dusk Knight - Ironclad Captain upright phone at 100 and 400 percent beside the approved Captain at the game size - 6200x2480.jpg`
+- `proof/Dusk Knight - Ironclad Captain wide at 100 and 400 percent beside the approved Captain at the game size - 2680x1072.jpg`
+- `proof/Dusk Knight - Ironclad Captain wide at 400 percent stand-in then as the item says today then as the rules say - 3184x1072.jpg`
 
 ## What a fresh eye would fault (no number: the comparison sets do not exist yet; kinds of `kit/FAULTS.md`)
 
-- NOT DONE in this commit: written with the proof of the level.
+- one key against the next: the falchion changes from key to key. It is longer where it is raised to command (`rally-strike-2`, `rally-strike-3`) and where the Cleave is wound (`cleave-tell-3`, `cleave-tell-4`) than at his side. The head and the shield are a little larger in the walk (`move-1` to `move-6`, enlarged from their sheet) than in the idle and the Rally beside them. The cloak is long and wide in the Rally's strike and the Cleave's tell and short in the walk and the idle.
+- does not match the approved picture: the keys were not laid against EN3-1 at 400 percent one by one. On the keys proof the helm, the plume, the red cloth at the neck, the heater shield and its edge read as EN3-1's in every key; the armour is browner than EN3-1's dark steel in every key, and the plume stands up as a tuft in the walk, the idle and the Rally where EN3-1's streams back.
+- muddy or soft: the sheets were brought to one scale by factors of 0.64 to 1.05; the walk is enlarged (1.05) and softer at 400 percent than the keys brought down.
+- outline and edge: with the ivory companion inside it, the gold rim makes three lines round him (dark, ivory, gold), heavier than the regulars' pair: he reads as cut out and laid on the ground. The rim follows every rag of the cloak, so it is jagged where the cloak is. The rim is baked into frames at the upright phone's widths; in the windows that draw a L smaller it is thinner than LR202's floor of device pixels would hold (not measured window by window).
+- motion that stutters or floats: every card is whole keys with squash and tilt by code; the arm does not swing between two keys, the plume and the cloak do not trail (see Layers). The idle is three keys that differ little. Between the Cleave's last tell key and its first strike key the blade crosses the body in one tick, with no smear.
+- a thing the picture leaves out: the Cleave's trail, the Rally's pulse and the links to the bodies it steadies, the pennants of the card, the dust of the fall are in no key (effects). The rim's two first arrival frames (`rim-arrival-1`, `rim-arrival-2`) are in the pack and never asked.
+- reads at game size: at the wide window he stands near twice as tall as a regular and a little shorter than the mounted knight; the raised falchion is the first thing read in the Cleave's tell, and the health mark lies across it (R12). In the crowd of regulars his feet are covered by them where they stand lower on the screen.
 
 ## The prompts, whole
 

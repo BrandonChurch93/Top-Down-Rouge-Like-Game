@@ -2,7 +2,7 @@
 // or, for the few that src/data/ does not name yet, in plan-lines.json (made from game-plan/ by
 // plan-lines.mjs). The fight's own times are the rules' own reading (src/sim/boss/kit.ts), so the picture and
 // the rules cannot part. Nothing is typed.
-import { catalogue, planTable, settingNumber } from '../../../data/index';
+import { catalogue, planTable, settingNumber, settings } from '../../../data/index';
 import { buildData } from '../../../sim/contract/data';
 import { ticksOf } from '../../../sim/contract/ticks';
 import { kitOf } from '../../../sim/boss/kit';
@@ -18,6 +18,20 @@ export function bigLineNumber(name: LineName): number {
   const v: unknown = planLinesJson.values[name].value;
   if (typeof v !== 'number') throw new Error(`plan-lines.json: ${name} is no number`);
   return v;
+}
+
+/**
+ * A number the data names from DV17 on (kit/REQUESTS.md R21: the three times of a boss's death) and the plan's
+ * own line names until then: the data's where src/data/settings.json holds the name, else the line's. One
+ * reading for both trees, so the landing of DV17 changes no line here.
+ */
+export function dataOrLineNumber(name: LineName): number {
+  const s = (settings as Record<string, { kind?: unknown; value?: unknown } | undefined>)[name];
+  if (s !== undefined) {
+    if (s.kind !== 'number' || typeof s.value !== 'number') throw new Error(`setting ${name} is not a number in src/data/settings.json`);
+    return s.value;
+  }
+  return bigLineNumber(name);
 }
 
 export type PartName = keyof typeof keysJson.parts;
@@ -106,9 +120,9 @@ export function bigTimes(land: number): BigTimes {
     tellKeyEveryS: settingNumber('boss_tell_pose_every_s'),
     tellKeysMin: settingNumber('boss_tell_pose_min'),
     tellLastKeyShare: lineNumber('tell_last_key_share'),
-    deathHitstop: ticksOf(bigLineNumber('boss_death_hitstop_s')),
-    deathKey: ticksOf(bigLineNumber('boss_death_key_s')),
-    deathFall: ticksOf(bigLineNumber('boss_death_fall_s')),
+    deathHitstop: ticksOf(dataOrLineNumber('boss_death_hitstop_s')),
+    deathKey: ticksOf(dataOrLineNumber('boss_death_key_s')),
+    deathFall: ticksOf(dataOrLineNumber('boss_death_fall_s')),
   };
 }
 

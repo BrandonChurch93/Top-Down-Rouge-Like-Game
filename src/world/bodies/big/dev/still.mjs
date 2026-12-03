@@ -127,7 +127,7 @@ try {
         for (let i = 0; i < n; i++) {
           const f = window.bigDev[says]();
           const now = f === null ? 'no fight' : `${f.stage} ${f.phase} ${f.attack} loop ${f.loop} step ${f.step}${f.open ? ' open' : ''}`;
-          if (now !== last) { out.push(`step ${window.showcase.run().step} tick ${f ? f.tick : '-'}: ${now}${f && f.body ? ` (until ${f.until}; body ${f.body.id} ${f.body.form} at ${f.body.x.toFixed(2)}, ${f.body.y.toFixed(2)}, radius ${f.body.radius}, health ${f.body.health})` : ''}`); last = now; }
+          if (now !== last) { out.push(`step ${window.showcase.run().step} tick ${f ? f.tick : '-'}: ${now}${f && f.body ? ` (until ${f.until}; body ${f.body.id} ${f.body.form} at ${f.body.x.toFixed(2)}, ${f.body.y.toFixed(2)}, radius ${f.body.radius}, health ${f.body.health}; the window's middle at ${f.view.x.toFixed(2)}, ${f.view.y.toFixed(2)}, ${f.view.w.toFixed(2)} by ${f.view.h.toFixed(2)})` : ''}`); last = now; }
           window.showcase.advance(1);
         }
         return out;
@@ -151,6 +151,8 @@ try {
     // on by the share asked, counted in ticks of the rules: a step in which the rules stand still (a panel is open) is no tick
     // (an elite that walks has no tick its state ends: the share is then of the arrival's grace, from the tick it came on screen)
     const span = ELITE && M_PHASE === 'move' ? giant.clips.arrival.ticks : begun.until - begun.tick;
+    // (it is first in the level off screen: the arrival is counted from the tick the rules say it came on screen)
+    if (ELITE && M_PHASE === 'move' && begun.onScreenTick < 0) begun = (await until(page, info.steps, (f) => f === null || f.onScreenTick >= 0)) ?? begun;
     const from0 = ELITE && M_PHASE === 'move' && begun.onScreenTick >= 0 ? Math.max(begun.tick, begun.onScreenTick) : begun.tick;
     const on = from0 + Math.floor(span * Number(M_SHARE ?? 0.5));
     await until(page, info.steps, new Function('f', `return f === null || f.tick >= ${on}`));
@@ -181,14 +183,17 @@ try {
       const said = [];
       // steps in which the rules stood still (a panel open): a clip of an attack should hold none
       let stood = 0, lastTick = -2;
+      const track = [];
       for (let i = 0; i < clipS * 60; i++) {
-        const shot = await page.evaluate(async ([says]) => { window.showcase.advance(1); const f = window.bigDev[says](); return { url: await window.showcase.gamePng({ alpha: 1 }), now: f ? `${f.phase} ${f.attack}` : 'no fight', tick: f ? f.tick : -1 }; }, [SAYS]);
+        const shot = await page.evaluate(async ([says]) => { window.showcase.advance(1); const f = window.bigDev[says](); return { url: await window.showcase.gamePng({ alpha: 1 }), now: f ? `${f.phase} ${f.attack}` : 'no fight', tick: f ? f.tick : -1, at: f && f.body ? { body: { x: f.body.x, y: f.body.y }, view: { x: f.view.x, y: f.view.y } } : null }; }, [SAYS]);
+        // where the body stands in each frame (the window follows the knight): the proof's strip is cut about it
+        track.push(shot.at);
         writeFileSync(at(`${dir}/${String(i).padStart(4, '0')}.png`), pngBytes(shot.url));
         if (said[said.length - 1]?.now !== shot.now) said.push({ frame: i, now: shot.now });
         if (shot.tick === lastTick) stood++;
         lastTick = shot.tick;
       }
-      facts.push({ clip: dir, window: name, width, height, frames: clipS * 60, perSecond: 60, fromStep: from, painter: 'rules', phases: said, stepsTheRulesStood: stood });
+      facts.push({ clip: dir, window: name, width, height, frames: clipS * 60, perSecond: 60, fromStep: from, painter: 'rules', phases: said, stepsTheRulesStood: stood, track });
       console.log(`big still: ${dir}: ${clipS * 60} frames, one a step, from step ${from}, the rules stood still in ${stood} of them: ${said.map((s) => `${s.frame} ${s.now}`).join('; ')}`);
     }
     if (errors.length) { failed = true; console.error(`big still: errors of the page at ${name}: ${errors.join(' | ')}`); }

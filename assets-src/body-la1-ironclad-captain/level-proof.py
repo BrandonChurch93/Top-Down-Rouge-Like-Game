@@ -3,7 +3,7 @@
 clip that src/world/bodies/big/dev/still.mjs wrote under out/, and the two approved pictures.
 
 Run: node src/world/bodies/big/dev/still.mjs --replay <replay> --elite enemy_la1_ironclad_captain --moment "tell:Heavy Cleave:0.9" --clip 5 --lead 1 --out <out>
-     python3 assets-src/body-la1-ironclad-captain/level-proof.py <out> <approved FX7-1> [<out of a run with --moment move::<share>, his arrival>]
+     python3 assets-src/body-la1-ironclad-captain/level-proof.py <out> <approved FX7-1> [<out of a run with --moment move::<share>, his arrival> [<out of a run with --nth, whose clip is taken>]]
 
   a sheet a window (JPEG, quality 92): the still with the painted Captain told by the rules, FX7-1 beside it and
      the approved Captain of EN3 (passed-in/EN3-1-ironclad-captain-crop.png), each at the still's own height
@@ -146,12 +146,17 @@ def main():
             im = Image.open(os.path.join(ROOT, f['file'])).convert('RGB')
             save(im, f'{BODY} every key alone at {f["zoom"] * 100} percent of the wide window')
 
-    # ---- the clip ----
-    for f in facts['stills']:
+    # ---- the clip: this folder's, or that of a fourth folder (another time he plays the card, where a panel
+    # of the game opened over the first) ----
+    clip_facts = facts
+    if len(sys.argv) > 4:
+        out3 = sys.argv[4] if os.path.isabs(sys.argv[4]) else os.path.join(ROOT, sys.argv[4])
+        clip_facts = json.load(open(os.path.join(out3, 'FACTS-elite-tell.json')))
+    for f in clip_facts['stills']:
         if 'clip' not in f:
             continue
         frames = sorted(n for n in os.listdir(os.path.join(ROOT, f['clip'])) if n.endswith('.png'))
-        wide = stills['wide']['rules']
+        wide = next(x for x in clip_facts['stills'] if x.get('window') == 'wide' and x.get('painter') == 'rules')
         tall = part['size']['L'] * wide['pxPerL']
         phases = f['phases']
         first = next((p['frame'] for p in phases if p['now'].startswith('tell')), 0)
@@ -163,9 +168,12 @@ def main():
         rows = -(-len(picks) // per)
         g = ground_of(Image.open(os.path.join(ROOT, f['clip'], frames[0])))
         sheet = Image.new('RGB', (PAD + per * (w * 2 + PAD), PAD + rows * (h * 2 + PAD)), g)
-        # the body walks little in one attack: one box for the whole strip, about its place at the still
-        b = box_about(wide, part, w, h)
+        # the window follows the knight: each frame's box is about the body's own place in that frame (the
+        # clip's track), or about its place at the still where the clip gives no track
+        track = f.get('track') or []
         for i, n in enumerate(picks):
+            at = track[n] if n < len(track) else None
+            b = box_about({**wide, **at} if at else wide, part, w, h)
             im = Image.open(os.path.join(ROOT, f['clip'], frames[n])).convert('RGB').crop(b).resize((w * 2, h * 2), Image.NEAREST)
             sheet.paste(im, (PAD + (i % per) * (w * 2 + PAD), PAD + (i // per) * (h * 2 + PAD)))
         save(sheet, f'{BODY} {ATTACK} from tell to recovery every third tick at 200 percent')
