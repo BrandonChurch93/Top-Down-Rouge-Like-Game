@@ -7,7 +7,7 @@
 // against solid terrain" and the glob's stop at a wall (l.266, l.267); "A boss boundary cancels both"
 // (l.268); "A regular reveal teaches one pool before mixing it" (l.272); the other two carriers of the
 // Lingering Bile (l.550: the Marsh Leech, the Bloat Corpse), whose deposits would count under the same cap.
-import { atan2, cos, sin } from '../../core/math';
+import { atan2, cos, hypot, sin } from '../../core/math';
 import { addHazard } from '../contract/index';
 import type { AnyShape, Ctx, Enemy, Hazard, JsonObject, State, Vec } from '../contract/index';
 import type { Hand, Host, Laid } from './frame';
@@ -235,6 +235,26 @@ function poolsFollow(state: State, ctx: Ctx, host: Host): void {
       liveAt, endAt, once: true, raw: held.raw ?? 0,
       own: { hand: POOL, deposit: DEPOSIT, stays: true },
     });
+  }
+}
+
+/**
+ * The shots that ended on this tick (on the rider, at their reach, or with their group), before the spent
+ * leave the list: each is told to the land rules of the list (Host.ended) with its tip and its bearing; of
+ * a fan the centre ray alone (the first laid, whose number is its group's). A shot that went with its
+ * shooter was cancelled, not ended, and is told to none.
+ */
+export function shotsEnded(state: State, ctx: Ctx, host: Host): void {
+  for (const h of [...state.hazards]) {
+    if (h.own['hand'] !== SHOT || h.phase !== 'spent' || h.own['group'] !== h.id || h.shape.kind !== 'capsule') continue;
+    const by = state.enemies.find((o) => o.id === h.ownerId && !o.gone);
+    if (!by) continue;
+    // The bearing is the shot's own, as it was locked: a step of its flight, made a unit.
+    const vx = h.own['vx'] as number;
+    const vy = h.own['vy'] as number;
+    const step = hypot(vx, vy);
+    if (step <= 0) continue;
+    host.ended?.(by, { at: { x: h.shape.x1, y: h.shape.y1 }, dir: { x: vx / step, y: vy / step }, card: isToad(ctx, by) ? ACID : headingOf(by), blocked: false });
   }
 }
 

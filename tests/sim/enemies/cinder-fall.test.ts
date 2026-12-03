@@ -180,7 +180,7 @@ describe('Cinder Fall: the pulse a carrier\'s death leaves', () => {
     const own = bed.state.hazards.filter((h) => h.ownerId === e.id && h.phase === 'tell');
     expect(own.length).toBeGreaterThan(0);
     // Its own mark lies on its feet: the pulse would meet it were it still on the ground.
-    expect(siteFree(bed.state, e.pos, m.radius)).toBe(false);
+    expect(siteFree(bed.state, { kind: 'circle', ...e.pos, r: m.radius })).toBe(false);
     expect(e.ai['place']).not.toBeUndefined();
     way.asks.length = 0;
     kill(bed, e);
