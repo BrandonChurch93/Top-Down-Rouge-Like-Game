@@ -90,6 +90,22 @@ export function regularClipTable(): RegularClips {
   return regularClips;
 }
 
+/**
+ * The clip table of an elite: its own death (game-plan/ENEMIES-behaviours.md l.629, the column Elite: `4 over
+ * 0.44 s: impact, crest/shape breaks stance, weight goes down, slow rim goes dark`), read from the table.
+ * PICK (game-plan/ENEMIES-animation.md l.32, an elite is painted `As its regular`; ENEMIES-behaviours.md l.622
+ * to l.628, the column Elite gives it more keys in its other clips too): only the death is painted for the
+ * elite so far, so every other clip is its regular's, keys and times.
+ */
+let eliteClips: RegularClips | null = null;
+export function eliteClipTable(): RegularClips {
+  if (eliteClips) return eliteClips;
+  const t = table('ENEMIES-behaviours', ['Clip', 'Regular', 'Elite', 'Flier']);
+  const [deathKeys, deathS] = numbers(cell(t, 'Death', ELITE_CLASS), /^(\d+) over ([\d.]+) s/, 'the death keys of an elite and their time');
+  eliteClips = { ...regularClipTable(), deathKeys: deathKeys!, deathS: deathS! };
+  return eliteClips;
+}
+
 /** What code drives on a regular (ENEMIES-animation.md, section 3, the row Regular; sections 4 and 5; BALANCE-feel.md). */
 export interface CodeMotion {
   /** enemy_squash_height_share, as a share of the height. */
@@ -155,16 +171,40 @@ export const ELITE_CLASS = 'Elite';
  * PICK (game-plan/LEAD-RULINGS.md l.232, LR175: the two lines are given in px on two proofs, `108 desktop and
  * 130 upright phone px` of a body of the Elite's length; l.259, LR202: `never under 2 px light and 1 px
  * dark`): a line's px stand for the length they are on the proof with the fewer px a L (the desktop's), so
- * that the rim is its stated px there and no thinner on a screen with more px a L. LR202 counts whole device
- * px by the screen's width; the sink gives a painter no device px (asked for kit/REQUESTS.md), so the width
- * is held in L until it does.
+ * that the rim is its stated px there and no thinner on a screen with more px a L. That is the width where
+ * the sink gives no length of a device pixel. Where it does (`sink.pixelL`, R11), each line is its stated
+ * count of whole device px (`goldPx`, `darkPx`): LR175 gives the same two counts on both its proofs.
  */
-export interface EliteRim { goldRgb: number; goldL: number; darkRgb: number; darkL: number }
+export interface EliteRim { goldRgb: number; goldL: number; goldPx: number; darkRgb: number; darkL: number; darkPx: number }
 export function eliteRim(): EliteRim {
   const pxPerL = Math.min(lineNumber('elite_rim_proof_desktop_px'), lineNumber('elite_rim_proof_phone_px')) / drawnLengthL(ELITE_CLASS);
   return {
-    goldRgb: lineColour('elite_rim_gold_rgb'), goldL: lineNumber('elite_rim_gold_px') / pxPerL,
-    darkRgb: lineColour('elite_rim_dark_rgb'), darkL: lineNumber('elite_rim_dark_px') / pxPerL,
+    goldRgb: lineColour('elite_rim_gold_rgb'), goldL: lineNumber('elite_rim_gold_px') / pxPerL, goldPx: lineNumber('elite_rim_gold_px'),
+    darkRgb: lineColour('elite_rim_dark_rgb'), darkL: lineNumber('elite_rim_dark_px') / pxPerL, darkPx: lineNumber('elite_rim_dark_px'),
+  };
+}
+
+/**
+ * The veteran ring (LR202, game-plan/LEAD-RULINGS.md l.259): outside the elite rim, a light line and a dark
+ * line outside it, each as a length in L; `fromLevel`: the level of a land from which an elite is a veteran
+ * (game-plan/ENEMIES-animation.md l.32).
+ * PICK (LR202 gives the two lines `in device px on the upright phone`, on other screens times the screen's
+ * width over that phone's, rounded up to whole device px; LR175, l.232, measures a body of the Elite's length
+ * at 130 px on that phone): where the sink gives no length of a device pixel, a line's px stand for the
+ * length they are on that phone, as the elite rim's do on its proof. Where it does (`sink.pixelL`, R11), each
+ * line is its stated count of whole device px (`lightPx`, `darkPx`), which is the plan's count on the upright
+ * phone and its least on every screen (`never under 2 px light and 1 px dark`); the plan's more px on a wider
+ * screen (times the screen's width over `phoneWidthPx`, rounded up) wait on the screen's width in device px,
+ * which the sink does not give (asked for kit/REQUESTS.md).
+ */
+export interface VeteranRing { lightRgb: number; lightL: number; lightPx: number; darkRgb: number; darkL: number; darkPx: number; phoneWidthPx: number; fromLevel: number }
+export function veteranRing(): VeteranRing {
+  const pxPerL = lineNumber('elite_rim_proof_phone_px') / drawnLengthL(ELITE_CLASS);
+  return {
+    lightRgb: lineColour('veteran_ring_light_rgb'), lightL: lineNumber('veteran_ring_light_px') / pxPerL, lightPx: lineNumber('veteran_ring_light_px'),
+    darkRgb: lineColour('veteran_ring_dark_rgb'), darkL: lineNumber('veteran_ring_dark_px') / pxPerL, darkPx: lineNumber('veteran_ring_dark_px'),
+    phoneWidthPx: lineNumber('veteran_ring_phone_width_px'),
+    fromLevel: lineNumber('veteran_from_level'),
   };
 }
 

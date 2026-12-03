@@ -38,6 +38,8 @@ export interface BodyClips {
   /** By the card's heading in the plan (`Hook, Swarmer`), in the plan's order. */
   readonly attacks: ReadonlyMap<string, AttackClips>;
   readonly motion: CodeMotion;
+  /** An elite's death: its rim goes dark over the last key before the body goes (ENEMIES-behaviours.md l.629). */
+  readonly rimGoesDark: boolean;
 }
 
 /** The keys a painter has for a body: how many pictures stand for each clip. */
@@ -58,7 +60,7 @@ export function tellKeys(tellS: number, tellTicks: number, cardKeys: number, m: 
 }
 
 /** The clips of a regular body, timed by the plan's clip table and by the cards of its role. */
-export function clipsOf(body: BodyOfPlan, table: RegularClips = regularClipTable(), m: CodeMotion = codeMotionOfRegular()): BodyClips {
+export function clipsOf(body: BodyOfPlan, table: RegularClips = regularClipTable(), m: CodeMotion = codeMotionOfRegular(), rimGoesDark = false): BodyClips {
   const hz = stepHz();
   const attacks = new Map<string, AttackClips>();
   for (const card of body.cards) {
@@ -80,6 +82,7 @@ export function clipsOf(body: BodyOfPlan, table: RegularClips = regularClipTable
     death: even('death', table.deathKeys, ticksOf(table.deathS)),
     attacks,
     motion: m,
+    rimGoesDark,
   };
 }
 
@@ -125,6 +128,8 @@ export interface Pose {
   /** The lean in radians, toward the facing above 0 and away from it under 0. Within the plan's limit. */
   readonly tilt: number;
   readonly alpha: number;
+  /** How far an elite's rim has gone dark: 0 or absent its own colours, 1 the dark line's. */
+  readonly rimDark?: number;
 }
 
 // ---- easings of the plan (ENEMIES-animation.md l.49): CSS cubic-bezier through (x1, y1), (x2, y2) ----
@@ -214,6 +219,9 @@ function attackPose(a: AttackClips, state: 'tell' | 'strike' | 'recover', left: 
  */
 const APART_SHARE = (Math.sqrt(5) - 1) / 2;
 
+/** The parts of an elite's last death key: its rim goes dark, then the body goes. A count of parts, not a number of the game. */
+const LAST_KEY_PARTS = 2;
+
 /** Where in a loop of `ticks` the body `id` stands at `now`: the rules' tick, moved on by the body's own share of the loop. */
 function phased(now: number, id: number, ticks: number): number {
   const own = ((id * APART_SHARE) % 1) * ticks;
@@ -226,9 +234,17 @@ export function poseAt(clips: BodyClips, at: Moment, now: number): Pose {
   if (at.deadAt !== undefined) {
     const c = clips.death, t = Math.min(Math.max(now - at.deadAt, 0), c.ticks);
     const key = keyAt(c, t), last = c.starts[c.starts.length - 1]!;
+    const into = t <= last ? 0 : (t - last) / (c.ticks - last);
+    if (clips.rimGoesDark) {
+      // PICK (game-plan/ENEMIES-behaviours.md l.629, the Elite's fourth key is `slow rim goes dark`, and gives
+      // the key no time of its own; a rim laid under a body shows through one that fades, regular.ts): the
+      // last key is two halves: the rim goes dark over the first while the body lies whole, the body goes
+      // over the second without it.
+      const dark = Math.min(into * LAST_KEY_PARTS, 1), gone = Math.max(into * LAST_KEY_PARTS - 1, 0);
+      return { clip: 'death', key, t, squash: 0, tilt: 0, alpha: 1 - easeInOut(gone), rimDark: easeInOut(dark) };
+    }
     // it lies and goes: the last key fades to nothing by the clip's end
-    const alpha = t <= last ? 1 : 1 - easeInOut((t - last) / (c.ticks - last));
-    return { clip: 'death', key, t, squash: 0, tilt: 0, alpha };
+    return { clip: 'death', key, t, squash: 0, tilt: 0, alpha: 1 - easeInOut(into) };
   }
   if ((at.state === 'tell' || at.state === 'strike' || at.state === 'recover') && at.until !== undefined) {
     const a = (at.card !== undefined ? clips.attacks.get(at.card) : undefined) ?? clips.attacks.values().next().value;

@@ -11,7 +11,7 @@ import { planTable } from '../../../src/data/plan-tables';
 const BODIES = [
   { name: 'Boar Raider', part: 'body-la1-boar-raider', look: 'enemy_la1_boar_raider', className: 'Fodder', side: 'heightPx', form: 'regular', of: '' },
   { name: 'Gargoyle Hound', part: 'body-la1-gargoyle-hound', look: 'enemy_la1_gargoyle_hound', className: 'Light', side: 'lengthPx', form: 'regular', of: '' },
-  // the elite of each: the regular's keys at the Elite's length (assets-src/<part>/make.py)
+  // the elite of each: the regular's keys at the Elite's length and the elite's own death (assets-src/<part>/make.py, own.json)
   { name: 'elite Boar Raider', part: 'body-la1-boar-raider-elite', look: 'enemy_la1_boar_raider', className: 'Elite', side: 'heightPx', form: 'elite', of: 'body-la1-boar-raider' },
   { name: 'elite Gargoyle Hound', part: 'body-la1-gargoyle-hound-elite', look: 'enemy_la1_gargoyle_hound', className: 'Elite', side: 'lengthPx', form: 'elite', of: 'body-la1-gargoyle-hound' },
 ] as const;
@@ -37,9 +37,9 @@ function leading(cell: string): number {
   return Number(m[1]);
 }
 
-function clipRow(clip: string): string {
+function clipRow(clip: string, column = 'Regular'): string {
   for (const table of planTable('ENEMIES-behaviours').tables) {
-    const at = table.header.indexOf('Regular');
+    const at = table.header.indexOf(column);
     if (at < 0 || table.header[0] !== 'Clip') continue;
     for (const row of table.rows) if (row[0] === clip) return row[at]!;
   }
@@ -52,6 +52,10 @@ const read = <T>(file: string): T => JSON.parse(readFileSync(join(PART, file), '
 const part = read<Part>('part.json');
 const index = read<Index>('keys/index.json');
 const spec = read<Spec>('keys.json');
+/** The elite's own sheets and the clips they hold (own.json); none for a regular. */
+const own = B.of === '' ? { sheets: {} as Record<string, string[]> } : read<{ sheets: Record<string, string[]> }>('own.json');
+const clipOf = (key: string): string => key.slice(0, key.lastIndexOf('-'));
+const ownClips = new Set(Object.values(own.sheets).flat().filter((k) => k !== 'cal' && k !== 'unused').map(clipOf));
 
 describe(`the ${B.name}'s keys`, () => {
   it('names a file that exists for every frame, and every key of the index is a frame', () => {
@@ -81,13 +85,14 @@ describe(`the ${B.name}'s keys`, () => {
     expect([...seen.keys()].sort()).toEqual(Object.keys(spec.sheets).map((s) => `original/${s}`).sort());
   });
 
-  it('has the count of keys the plan gives a regular for each clip', () => {
+  it('has the count of keys the plan gives a regular for each clip, and an elite for a clip of its own', () => {
     const set = part.looks[0]!.sets;
     expect(set.move).toHaveLength(leading(clipRow('Move')));
     expect(set.idle).toHaveLength(leading(clipRow('Idle or waiting')));
     expect(set.arrival).toHaveLength(leading(clipRow('Arrival')));
     expect(set.hit).toHaveLength(leading(clipRow('Hit')));
-    expect(set.death).toHaveLength(leading(clipRow('Death')));
+    expect(set.death).toHaveLength(leading(clipRow('Death', ownClips.has('death') ? 'Elite' : 'Regular')));
+    if (B.of !== '') expect([...ownClips]).toEqual(['death']);
     const attack = clipRow('Wind-up / Strike / Recovery').split(',')[0]!.split('/').map((n) => Number(n.trim()));
     expect([set.windup!.length, set.strike!.length, set.recovery!.length]).toEqual(attack);
     for (const names of Object.values(set)) for (const n of names) expect(index.keys[n], n).toBeDefined();
@@ -125,10 +130,21 @@ describe(`the ${B.name}'s keys`, () => {
     expect(part.looks[0]).toMatchObject({ kind: 'enemy', look: B.look, form: B.form });
   });
 
-  it.skipIf(B.of === '')('holds, as an elite, its regular\'s keys and the tool\'s files byte for byte', () => {
+  it.skipIf(B.of === '')('holds, as an elite, its regular\'s keys and the tool\'s files byte for byte, but for the clips of its own', () => {
     const sha = (file: string): string => createHash('sha256').update(readFileSync(file)).digest('hex');
-    const files = [...Object.keys(index.keys).map((k) => `keys/${k}.png`), ...new Set(Object.values(index.keys).map((k) => k.sheet)), 'keys/index.json', 'keys.json'];
+    const shared = Object.keys(index.keys).filter((k) => !ownClips.has(clipOf(k)));
+    const regular = JSON.parse(readFileSync(join('assets-src', B.of, 'keys/index.json'), 'utf8')) as Index;
+    // every key of the regular that is of no clip of the elite's own, and no other
+    expect(shared.slice().sort()).toEqual(Object.keys(regular.keys).filter((k) => !ownClips.has(clipOf(k))).sort());
+    const files = [...shared.map((k) => `keys/${k}.png`), ...new Set(shared.map((k) => index.keys[k]!.sheet))];
     for (const f of files) expect(sha(join(PART, f)), f).toBe(sha(join('assets-src', B.of, f)));
+    for (const k of shared) expect(index.keys[k], k).toEqual(regular.keys[k]);
+    // its own keys come from its own sheets, which the regular does not hold
+    for (const [k, key] of Object.entries(index.keys)) {
+      if (!ownClips.has(clipOf(k))) continue;
+      expect(Object.keys(own.sheets).map((s) => `original/${s}`), k).toContain(key.sheet);
+      expect(existsSync(join('assets-src', B.of, key.sheet)), key.sheet).toBe(false);
+    }
   });
 });
 }

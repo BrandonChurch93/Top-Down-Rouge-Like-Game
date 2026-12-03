@@ -1,16 +1,23 @@
 #!/usr/bin/env python3
-"""Makes the elite's part from its regular's: the same painted keys, drawn at the Elite's length.
+"""Makes the elite's part from its regular's: the same painted keys, drawn at the Elite's length, and the
+elite's own keys where the plan gives an elite its own (own.json).
 
 Run: python3 assets-src/<the regular's part>-elite/make.py     (after the regular's cut-keys.py and derive.py)
 
 The elite of a body is that body at the Elite class's drawn length (game-plan/BALANCE-feel.md, the table
 `Enemy class`, the row Elite) with the elite rim round it (LR70, LR175, LR202), which the painter lays by code
-(src/world/bodies/regular.ts) and no file here holds. No picture is made for it: this script
-  1. copies, byte for byte, the regular's keys/ (with index.json), its keys.json and every untouched file of the
-     tool those keys were cut from (original/), and checks each copy's sha256 against its source;
-  2. writes part.json: the regular's, with this part's name, the form `elite` and the Elite's length, read from
-     the plan's table and never typed;
-  3. runs the regular's own derive.py on this folder, so that edge/ holds the outline pair at the plan's widths
+(src/world/bodies/regular.ts) and no file here holds. This script
+  1. reads own.json: the sheets of the tool painted for this elite alone (original/<name>, bytes untouched,
+     never copied over and never removed by this script) and which key stands where on each; a clip that an
+     own sheet holds a key of is the elite's own, and the regular's keys of that clip are left out whole;
+  2. copies, byte for byte, every other untouched file of the tool the regular's keys were cut from
+     (original/), and checks each copy's sha256 against its source;
+  3. writes keys.json (the regular's, with its sheets of a clip the elite owns replaced by the elite's own)
+     and cuts every key anew with the regular's own cut-keys.py, then checks that each key the elite shares
+     with its regular is the regular's file byte for byte;
+  4. writes part.json: the regular's, with this part's name, the form `elite`, the Elite's length, read from
+     the plan's table and never typed, and the frames and sets of the keys it holds;
+  5. runs the regular's own derive.py on this folder, so that edge/ holds the outline pair at the plan's widths
      in L at THIS size (LR323: world sizes, so a thinner share of a larger body) and flash/ the white shape.
 A copy and not a path into the regular's folder: the sheets' packer (pipeline/art/pack.mjs) takes a frame's file
 and its `from` only from inside the part's own folder. Git keeps one blob for both.
@@ -50,17 +57,59 @@ def elite_length():
     return hits[0]
 
 
+def module(name):
+    spec = importlib.util.spec_from_file_location(name.replace('-', '_'), os.path.join(REG, name + '.py'))
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def clip_of(key):
+    return key.rsplit('-', 1)[0]
+
+
 def main():
-    for sub in ('keys', 'edge', 'flash', 'original'):
+    own_path = os.path.join(HERE, 'own.json')
+    own = json.load(open(own_path)) if os.path.exists(own_path) else {'sheets': {}, 'keep': []}
+    kept = {'original/' + s for s in own['sheets']} | set(own.get('keep', []))
+    for rel in sorted(kept):
+        if not os.path.exists(os.path.join(HERE, rel)):
+            raise SystemExit(f'own.json names {rel}, which is not here')
+    for sub in ('keys', 'edge', 'flash'):
         shutil.rmtree(os.path.join(HERE, sub), ignore_errors=True)
-    index = json.load(open(os.path.join(REG, 'keys', 'index.json')))
+    for n in sorted(os.listdir(os.path.join(HERE, 'original'))) if os.path.isdir(os.path.join(HERE, 'original')) else []:
+        if 'original/' + n not in kept:
+            os.remove(os.path.join(HERE, 'original', n))
+    own_clips = {clip_of(k) for names in own['sheets'].values() for k in names if k not in ('cal', 'unused')}
+    spec = json.load(open(os.path.join(REG, 'keys.json')))
+    sheets = {}
+    for sheet, names in spec['sheets'].items():
+        left = [n if n in ('cal', 'unused') or clip_of(n) not in own_clips else 'unused' for n in names]
+        if any(n not in ('cal', 'unused') for n in left):
+            sheets[sheet] = left
+            copy('original/' + sheet)
+    shared = sorted(k for names in sheets.values() for k in names if k not in ('cal', 'unused'))
+    sheets.update(own['sheets'])
+    spec['sheets'] = sheets
+    if own['sheets']:
+        spec['note'] += (f" This elite's own sheets ({', '.join(sorted(own['sheets']))}; own.json) hold its own keys of "
+                         f"{', '.join(sorted(own_clips))}; every other key is its regular's.")
+    with open(os.path.join(HERE, 'keys.json'), 'w') as f:
+        json.dump(spec, f, indent=1)
+        f.write('\n')
+    cut = module('cut-keys')
+    cut.HERE = HERE
+    try:
+        cut.main()
+    except SystemExit as e:
+        if e.code:
+            raise
+    for k in shared:
+        rel = f'keys/{k}.png'
+        if sha(os.path.join(REG, rel)) != sha(os.path.join(HERE, rel)):
+            raise SystemExit(f'{rel}: cut anew here, it is not the regular\'s file')
+    index = json.load(open(os.path.join(HERE, 'keys', 'index.json')))
     names = sorted(index['keys'])
-    copy('keys.json')
-    copy('keys/index.json')
-    for name in names:
-        copy(f'keys/{name}.png')
-    for sheet in sorted({k['sheet'] for k in index['keys'].values()}):
-        copy(sheet)
     part = json.load(open(os.path.join(REG, 'part.json')))
     length, line = elite_length()
     regular = part['part']
@@ -75,12 +124,17 @@ def main():
     }
     for look in part['looks']:
         look['form'] = 'elite'
+        for clip in own_clips:
+            look['sets'][clip] = sorted((k for k in names if clip_of(k) == clip), key=lambda k: int(k.rsplit('-', 1)[1]))
+    # the frames in the order of the regular's clips, each key with its outline pair and its flash
+    in_order = [k for keys in part['looks'][0]['sets'].values() for k in keys]
+    if sorted(in_order) != names:
+        raise SystemExit(f'the sets of part.json name {sorted(set(in_order) ^ set(names))} apart from the keys cut')
+    part['frames'] = [{'name': pre + k, 'file': f'{sub}/{k}.png'} for sub, pre in (('keys', ''), ('edge', 'edge-'), ('flash', 'flash-')) for k in in_order]
     with open(os.path.join(HERE, 'part.json'), 'w') as f:
         json.dump(part, f, indent=2)
         f.write('\n')
-    spec = importlib.util.spec_from_file_location('derive', os.path.join(REG, 'derive.py'))
-    derive = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(derive)
+    derive = module('derive')
     derive.HERE, derive.PART, derive.PX_PER_L = HERE, part, part['size']['px'] / part['size']['L']
     derive.main()
     marks_path = os.path.join(HERE, 'marks.json')
@@ -89,7 +143,7 @@ def main():
     with open(marks_path, 'w') as f:
         json.dump(marks, f, indent=1)
         f.write('\n')
-    print(f'{NAME}: {len(names)} keys of assets-src/{regular} at {length} L ({FEEL} l.{line})')
+    print(f'{NAME}: {len(names)} keys at {length} L ({FEEL} l.{line}): {len(shared)} of assets-src/{regular}, {len(names) - len(shared)} its own ({", ".join(sorted(own["sheets"])) or "none"})')
 
 
 if __name__ == '__main__':
