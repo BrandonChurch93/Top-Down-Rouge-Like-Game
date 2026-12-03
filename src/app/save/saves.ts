@@ -57,7 +57,7 @@
 //   Both are shown by test, each in a test named NOT STOPPED (tests/app/save/hiding.test.ts), the account's
 //   with its measure: what a launch shows after none, one, or more account writes of the newer page.
 import type { State } from '../../sim/contract/index';
-import { accountFault, landCode, newAccount, previewOf, readAccount } from './account';
+import { accountFault, landCode, newAccount, pendingMoved, previewOf, readAccount, ridesBegun } from './account';
 import type { TabLine, WriterClaim } from './claim';
 import type { Account, Preview, Receipt } from './account';
 import type { SaveDoor } from './doorway';
@@ -147,7 +147,10 @@ export interface Saves {
    * build may not read is kept whole until the player discards it, H9). The account holds no ride (H1).
    */
   hasRun(): boolean;
-  /** How many rides this profile has begun: the app draws the next ride's seed from it. */
+  /**
+   * How many rides this profile has begun: the app draws the next ride's seed from it, and the next ride's
+   * id takes it. Never under one past the highest count the account holds a receipt of (account.ts, `ridesBegun`).
+   */
   rides(): number;
   /** A ride begins: count it, name it, and keep its first state before play unfreezes (I1). */
   beginRun(state: State): Promise<Saved & { runId: string }>;
@@ -690,8 +693,13 @@ export function createSaves(options: SavesOptions): Saves {
     });
   });
 
+  /**
+   * A change of this page to the account it holds (a settle, changeAccount): the draft is an account, and
+   * the Victories owed stay in the order they were earned (account.ts, `pendingMoved`). An import and a
+   * delete put a whole account in place and are not held to the list they replace.
+   */
   function mustBeAccount(draft: Account): void {
-    const fault = accountFault(draft, rules);
+    const fault = accountFault(draft, rules) ?? pendingMoved(account.pending, draft.pending);
     if (fault !== null) throw new Error(`The account may not be changed so: ${fault}.`);
   }
 
@@ -752,14 +760,17 @@ export function createSaves(options: SavesOptions): Saves {
 
     run: () => run,
     hasRun: () => activeRun !== null,
-    rides: () => account.rides,
+    rides: () => ridesBegun(account),
 
     beginRun(state) {
-      const runId = runIdOf(account.rides, state.meta.seed);
+      // The count is past every count the account holds a receipt of (account.ts, `ridesBegun`): a code
+      // with a low `rides` gives no new ride the id of a ride already paid.
+      const begun = ridesBegun(account);
+      const runId = runIdOf(begun, state.meta.seed);
       // A page that reads only begins no ride of the profile (H6: "starting ... is disabled there").
       if (readsOnly()) return Promise.resolve({ saved: false, runId });
       // The land last ridden (account.ts, `last_land`): written with the ride's count, in the same commit.
-      account = { ...account, rides: account.rides + 1, last_land: landCode(state.meta.level.land) ?? account.last_land };
+      account = { ...account, rides: begun + 1, last_land: landCode(state.meta.level.land) ?? account.last_land };
       activeRun = runId;
       accountDirty = true;
       runPending = runBody(runId, 'rideStart', state, rules);
