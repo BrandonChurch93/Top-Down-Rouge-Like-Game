@@ -9,6 +9,7 @@
 //
 // The engine names no window: the app hands it the maker of the audio context, a test hands it a fake.
 import { musicList, settingNumber } from '../data/index';
+import { Loops, isLoop } from './loops';
 
 /** The faces of Web Audio the engine uses. An AudioContext, a GainNode and an AudioBufferSourceNode fit them. */
 export interface GainLike {
@@ -17,8 +18,10 @@ export interface GainLike {
 }
 export interface SourceLike {
   buffer: unknown;
+  loop: boolean;
   connect(to: unknown): unknown;
   start(): void;
+  stop(): void;
 }
 export interface ContextLike {
   readonly state: string;
@@ -64,6 +67,7 @@ export class SoundEngine {
   private buses: Buses | null = null;
   private readonly buffers = new Map<string, unknown>();
   private readonly covers = new Set<string>();
+  private readonly loops = new Loops<SourceLike>();
   private levels: SoundLevels;
 
   constructor(private readonly makeContext: () => ContextLike, levels: SoundLevels = planLevels()) {
@@ -100,6 +104,8 @@ export class SoundEngine {
       master.connect(context.destination);
       this.buses = { context, master, sfx, music };
       this.set();
+      // A loop asked for before the tap gets its voice now.
+      this.fill();
     }
     this.wake();
   }
@@ -139,6 +145,8 @@ export class SoundEngine {
   /** A decoded buffer for a cue. No file of the game holds one today. */
   hold(cue: string, buffer: unknown): void {
     this.buffers.set(cue, buffer);
+    // A loop asked for before it had a buffer gets its voice now.
+    this.fill();
   }
 
   /** True when the cue has a buffer to play. */
@@ -146,17 +154,46 @@ export class SoundEngine {
     return this.buffers.has(cue);
   }
 
-  /**
-   * A cue fires. With no buffer for it (every cue, today), before the tap, or under a cover, nothing sounds.
-   * True when a buffer was started.
-   */
-  fire(cue: string): boolean {
+  /** A voice for a cue, joined to its volume and started; null before the tap or with no buffer for it. */
+  private voice(cue: string, loop: boolean): SourceLike | null {
     const buses = this.buses;
-    if (!buses || this.covered || !this.buffers.has(cue)) return false;
+    if (!buses || !this.buffers.has(cue)) return null;
     const source = buses.context.createBufferSource();
     source.buffer = this.buffers.get(cue);
+    source.loop = loop;
     source.connect(cue in musicList ? buses.music : buses.sfx);
     source.start();
-    return true;
+    return source;
+  }
+
+  private fill(): string[] {
+    return this.loops.fill((cue) => this.voice(cue, true));
+  }
+
+  /**
+   * A cue fires. With no buffer for it (every cue, today) or before the tap, nothing sounds. True when a
+   * voice was started.
+   *
+   * A cue played once is dropped under a cover: its moment is past when the cover is off. A loop (src/sound/
+   * loops.ts) is held: it has one voice, a firing while it sounds starts no second one, and under a cover it
+   * runs on unheard below the silent master, so that the sound is back whole when the cover is off.
+   */
+  fire(cue: string): boolean {
+    if (isLoop(cue)) {
+      this.loops.ask(cue);
+      return this.fill().includes(cue);
+    }
+    if (this.covered) return false;
+    return this.voice(cue, false) !== null;
+  }
+
+  /** A loop ends (the horde is gone, the weapon is laid down, the screen is left): its voice stops. */
+  stop(cue: string): void {
+    this.loops.end(cue);
+  }
+
+  /** True while a loop has its voice. */
+  sounding(cue: string): boolean {
+    return this.loops.sounding(cue);
   }
 }

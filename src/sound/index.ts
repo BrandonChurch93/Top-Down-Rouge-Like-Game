@@ -5,4 +5,5 @@ export * from './triggers';
 export * from './pairing';
 export * from './signals';
 export * from './count';
+export * from './loops';
 export * from './engine';

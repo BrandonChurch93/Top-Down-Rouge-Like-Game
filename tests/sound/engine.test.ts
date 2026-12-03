@@ -5,12 +5,14 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { musicList, settingNumber, soundCues } from '../../src/data/index';
-import { COVER, CUE_IDS, SoundEngine, planLevels } from '../../src/sound/index';
+import { COVER, CUE_IDS, LOOP_CUES, SoundCounter, SoundEngine, isLoop, pairing, planLevels } from '../../src/sound/index';
 import type { ContextLike, GainLike, SourceLike } from '../../src/sound/index';
+import { madeFor } from './events';
 import { ROOT } from './gen/pairing-gen';
+import { start } from './ride';
 
 interface FakeGain extends GainLike { to: unknown[] }
-interface FakeSource extends SourceLike { to: unknown[]; started: number }
+interface FakeSource extends SourceLike { to: unknown[]; started: number; stopped: number }
 
 /** A stand-in for the browser's audio context: it keeps what was made and what was joined to what. */
 class FakeContext implements ContextLike {
@@ -30,7 +32,10 @@ class FakeContext implements ContextLike {
     return gain;
   }
   createBufferSource(): FakeSource {
-    const source: FakeSource = { buffer: null, to: [], started: 0, connect(to) { this.to.push(to); return to; }, start() { this.started++; } };
+    const source: FakeSource = {
+      buffer: null, loop: false, to: [], started: 0, stopped: 0,
+      connect(to) { this.to.push(to); return to; }, start() { this.started++; }, stop() { this.stopped++; },
+    };
     this.sources.push(source);
     return source;
   }
@@ -48,8 +53,12 @@ function engine() {
 
 const PERCENT = 100;
 const master = settingNumber('audio_master_pct') / PERCENT;
-const aCue = CUE_IDS.find((cue) => !(cue in musicList))!;
-const aTrack = Object.keys(musicList)[0]!;
+const aCue = CUE_IDS.find((cue) => !(cue in musicList) && !isLoop(cue))!;
+/** A loop the rules ask for at every body that walks in: the horde. */
+const aLoop = LOOP_CUES.find((cue) => pairing[cue]!.some((pair) => pair.trigger === 'enemySpawned.form'))!;
+/** How often a test asks for a loop that sounds: any number over one. */
+const MANY = 1000;
+const aTrack = Object.keys(musicList).find((cue) => !isLoop(cue))!;
 const BUFFER = { name: 'a decoded buffer of a test' };
 
 describe('the sound engine', () => {
@@ -156,6 +165,108 @@ describe('the sound engine', () => {
     expect(() => sound.tap()).not.toThrow();
     await Promise.resolve();
     expect(sound.started).toBe(true);
+  });
+});
+
+describe('a loop that already sounds', () => {
+  it('the data says which cues loop, the horde among them, and a cue played once is none', () => {
+    expect(LOOP_CUES.length).toBeGreaterThan(0);
+    for (const cue of LOOP_CUES) expect(soundCues[cue as keyof typeof soundCues]['loop']).toBe('loop');
+    expect(isLoop(aLoop)).toBe(true);
+    expect(isLoop(aCue)).toBe(false);
+    expect(Object.keys(soundCues).filter((cue) => !isLoop(cue)).length + LOOP_CUES.length).toBe(Object.keys(soundCues).length);
+  });
+
+  it('is held, not started again: a thousand firings make one voice in the graph, and it loops', () => {
+    const { sound, made } = engine();
+    sound.tap();
+    sound.hold(aLoop, BUFFER);
+    expect(sound.fire(aLoop)).toBe(true);
+    for (let n = 0; n < MANY; n++) expect(sound.fire(aLoop)).toBe(false);
+    const sources = made[0]!.sources;
+    expect(sources.length).toBe(1);
+    expect(sources[0]!.loop).toBe(true);
+    expect(sources[0]!.started).toBe(1);
+    expect(sources[0]!.stopped).toBe(0);
+    expect(sources[0]!.to).toEqual([made[0]!.gains[1]]);
+    expect(sound.sounding(aLoop)).toBe(true);
+  });
+
+  it('the rules ask for the horde at every regular that walks in: the count is every asking, the graph holds one voice', () => {
+    const { sound, made } = engine();
+    sound.tap();
+    sound.hold(aLoop, BUFFER);
+    const counter = new SoundCounter(start);
+    const walksIn = madeFor('enemySpawned.form', pairing[aLoop]![0]!.key, start)!.events;
+    for (let n = 0; n < MANY; n++) for (const event of walksIn) for (const cue of counter.event(event)) sound.fire(cue);
+    expect(counter.counts()[aLoop]).toBe(MANY * walksIn.length);
+    expect(made[0]!.sources.filter((source) => source.loop).length).toBe(1);
+  });
+
+  it('a cue played once has a voice for each firing', () => {
+    const { sound, made } = engine();
+    sound.tap();
+    sound.hold(aCue, BUFFER);
+    sound.fire(aCue);
+    sound.fire(aCue);
+    expect(made[0]!.sources.length).toBe(2);
+    expect(made[0]!.sources.every((source) => !source.loop)).toBe(true);
+  });
+
+  it('stops when it ends, and a firing after that starts it once more', () => {
+    const { sound, made } = engine();
+    sound.tap();
+    sound.hold(aLoop, BUFFER);
+    sound.fire(aLoop);
+    sound.stop(aLoop);
+    expect(made[0]!.sources[0]!.stopped).toBe(1);
+    expect(sound.sounding(aLoop)).toBe(false);
+    sound.stop(aLoop);
+    expect(made[0]!.sources[0]!.stopped).toBe(1);
+    expect(sound.fire(aLoop)).toBe(true);
+    sound.fire(aLoop);
+    expect(made[0]!.sources.length).toBe(2);
+  });
+
+  it('asked for before the tap, or before it has a buffer, gets its one voice when it can sound', () => {
+    const { sound, made } = engine();
+    sound.hold(aLoop, BUFFER);
+    for (let n = 0; n < MANY; n++) expect(sound.fire(aLoop)).toBe(false);
+    expect(made.length).toBe(0);
+    sound.tap();
+    expect(made[0]!.sources.length).toBe(1);
+    const later = LOOP_CUES.find((cue) => cue !== aLoop)!;
+    sound.fire(later);
+    expect(made[0]!.sources.length).toBe(1);
+    sound.hold(later, BUFFER);
+    sound.fire(later);
+    expect(made[0]!.sources.length).toBe(2);
+    expect(sound.sounding(later)).toBe(true);
+  });
+
+  it('ended before it could sound, it never starts', () => {
+    const { sound, made } = engine();
+    sound.fire(aLoop);
+    sound.stop(aLoop);
+    sound.hold(aLoop, BUFFER);
+    sound.tap();
+    expect(made[0]!.sources.length).toBe(0);
+  });
+
+  it('runs on unheard under a cover and is back with the sound, with no second voice', () => {
+    const { sound, made } = engine();
+    sound.tap();
+    sound.hold(aLoop, BUFFER);
+    sound.cover();
+    sound.fire(aLoop);
+    expect(sound.level).toBe(0);
+    expect(made[0]!.sources.length).toBe(1);
+    sound.fire(aLoop);
+    sound.uncover();
+    sound.fire(aLoop);
+    expect(sound.level).toBe(master);
+    expect(made[0]!.sources.length).toBe(1);
+    expect(made[0]!.sources[0]!.stopped).toBe(0);
   });
 });
 

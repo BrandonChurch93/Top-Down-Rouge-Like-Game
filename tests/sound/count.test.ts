@@ -2,13 +2,13 @@
 // without one, and that no cue fires that the list does not name: over made events of every event name of
 // the contract, and over whole runs of the first level on the modules of today.
 import { describe, expect, it } from 'vitest';
-import { soundCues } from '../../src/data/index';
+import { musicList, soundCues } from '../../src/data/index';
 import { EVENT_TYPES } from '../../src/sim/index';
 import type { SimEvent } from '../../src/sim/index';
 import { appCue, cueOf } from '../../src/sound/cues';
 import type { AppSound } from '../../src/sound/cues';
 import {
-  CUES_OF_TODAY, CUE_IDS, SoundCounter, TRIGGERS, TRIGGER_NAMES, cueCounts, cuesFrom, cuesOf, cuesOfSignals, cuesWaiting, newMemory, pairing, signalsOf,
+  CUES_OF_TODAY, CUE_IDS, SoundCounter, TRIGGERS, TRIGGER_NAMES, cueCounts, cuesFrom, cuesOf, cuesOfSignals, cuesWaiting, newMemory, pairing, reachOf, signalsOf,
   signalsOfStart, sourceOf, sourcesOf,
 } from '../../src/sound/index';
 import type { TriggerFacts, TriggerName } from '../../src/sound/index';
@@ -34,6 +34,25 @@ describe('the cues and their triggers', () => {
       expect(w.waits.length).toBeGreaterThan(0);
       expect(w.waits).not.toContain('rules');
     }
+  });
+
+  it('the heard things are the cues of the sound list, each once, and every music line is one of them, counted once', () => {
+    // BUILD-19 (1): "all 24 ids are rows of cues.tsv ... So the heard things are 1,356" (game-plan/SOUND.md l.133).
+    expect(new Set(CUE_IDS).size).toBe(CUE_IDS.length);
+    const music = Object.keys(musicList);
+    expect(music.length).toBeGreaterThan(0);
+    for (const id of music) expect(CUE_IDS.filter((cue) => cue === id).length, id).toBe(1);
+    expect(new Set([...CUE_IDS, ...music]).size).toBe(ALL.length);
+  });
+
+  it('a count is read against the lists: what fired, what was not reached, what is outside', () => {
+    const made = madeFor('revived', '', start)!;
+    const reach = reachOf(cueCounts(made.events, made.start));
+    expect(reach.outside).toEqual([]);
+    expect(reach.fired.length).toBeGreaterThan(0);
+    expect([...reach.fired, ...reach.notReached].sort()).toEqual([...CUES_OF_TODAY].sort());
+    const waiting = cuesWaiting()[0]!.cue;
+    expect(reachOf({ [waiting]: made.events.length, 'no cue of the list': made.events.length }).outside).toEqual([waiting, 'no cue of the list']);
   });
 
   it('every trigger is used by a cue, and every trigger of the rules names an event of the contract or the start', () => {
@@ -128,6 +147,7 @@ describe('whole runs of the first level', () => {
       const fired = Object.keys(counts);
       expect(fired.length).toBeGreaterThan(0);
       expect(fired.filter((cue) => !today.has(cue))).toEqual([]);
+      expect(reachOf(counts).outside).toEqual([]);
       expect(cueCounts(events, start)).toEqual(counts);
       // Every body the rules hit or killed was known to the sound by its spawn: no hit went unheard for want of a body.
       const memory = newMemory(start);

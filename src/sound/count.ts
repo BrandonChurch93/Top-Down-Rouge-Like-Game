@@ -2,7 +2,7 @@
 // code and is counted, silent until a file exists"). It imports nothing of the app or the browser: the riders
 // count a run headless under Node with it, and the app counts with the same table.
 import type { RunStart, SimEvent } from '../sim/contract/index';
-import { cuesOf } from './pairing';
+import { CUES_OF_TODAY, CUE_IDS, cuesOf } from './pairing';
 import { newMemory, signalsOf, signalsOfStart } from './signals';
 import type { SoundMemory } from './signals';
 import type { Signal } from './triggers';
@@ -58,4 +58,24 @@ export function cueCounts(events: readonly SimEvent[], start: RunStart): Record<
   counter.begin();
   for (const event of events) counter.event(event);
   return counter.counts();
+}
+
+/** A count read against the lists (M10): what fired, what the rides did not reach, what fired that the list lacks. */
+export interface Reach {
+  /** The cues that fired, in the data's order. */
+  fired: string[];
+  /** The cues the rules of today can fire that did not: named, they fail nothing. */
+  notReached: string[];
+  /** A cue counted that is no cue of the sound list, or that no event of today may fire: there must be none. */
+  outside: string[];
+}
+
+export function reachOf(counts: Readonly<Record<string, number>>): Reach {
+  const fired = new Set(Object.keys(counts).filter((cue) => (counts[cue] ?? 0) > 0));
+  const today = new Set(CUES_OF_TODAY);
+  return {
+    fired: CUE_IDS.filter((cue) => fired.has(cue)),
+    notReached: CUES_OF_TODAY.filter((cue) => !fired.has(cue)),
+    outside: [...fired].filter((cue) => !today.has(cue)),
+  };
 }
