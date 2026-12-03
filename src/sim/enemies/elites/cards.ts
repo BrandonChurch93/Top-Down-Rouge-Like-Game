@@ -27,7 +27,7 @@ export interface Lock {
 export type Motion =
   | { k: 'stand' }
   /** The body's own sweep of the tick: a rush. */
-  | { k: 'body'; r: number }
+  | { k: 'body'; r: number; lead: number; ox: number; oy: number; ux: number; uy: number; len: number }
   /** A head that runs `len` L from (x, y) along (ux, uy) while the mark is live; `back` L of it trails. A shot, a lash. */
   | { k: 'sweep'; x: number; y: number; ux: number; uy: number; len: number; r: number; back: number }
   /** A band `thick` L deep whose outer edge grows from r0 to r1 while the mark is live. */
@@ -262,14 +262,18 @@ function build(ticks: Ticks): Card[] {
     });
   };
 
-  /** A rush: the body travels the lane in the strike and its own sweep of the tick is the hurt. */
+  /**
+   * A rush: the body travels the lane in the strike; the hurt is the box it leads with (l.111 "leading 0.65 L
+   * wide by 0.70 L deep hurtbox clipped inside lane", and so l.177, l.243, l.375, l.442, l.510), swept from
+   * where the body was a tick ago.
+   */
   const rushAct = (h: string, tellKey: string): Act => {
     const n = (k: string): number => eliteNumber(h, k);
     return {
       tell: ticks(n(tellKey)), strike: ticks(n('strike_s')), rush: n('reach_L'),
       marks: [mark({
         form: 'rush', cls: cls(h), tell: ticks(n(tellKey)), live: ticks(n('strike_s')),
-        make: (l) => ({ shape: lane(l.ox, l.oy, l.ux, l.uy, n('reach_L'), n('laneWidth_L')), motion: { k: 'body', r: n('laneWidth_L') / 2 } }),
+        make: (l) => ({ shape: lane(l.ox, l.oy, l.ux, l.uy, n('reach_L'), n('laneWidth_L')), motion: { k: 'body', r: n('boxWide_L') / 2, lead: n('boxDeep_L'), ox: l.ox, oy: l.oy, ux: l.ux, uy: l.uy, len: n('reach_L') } }),
       })],
     };
   };

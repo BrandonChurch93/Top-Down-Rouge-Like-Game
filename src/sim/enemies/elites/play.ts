@@ -195,8 +195,17 @@ function lay(state: State, e: Enemy, host: Host, bag: EliteBag, card: Card, m: M
 }
 
 /** The live shape of a mark that moves, on the `at`-th of its `n` live ticks. */
-function moved(m: Motion, at: number, n: number, e: Enemy | null): Shape | null {
-  if (m.k === 'body') return e === null ? null : { kind: 'capsule', x0: e.prev.x, y0: e.prev.y, x1: e.pos.x, y1: e.pos.y, r: m.r };
+function moved(m: Motion, at: number, n: number, e: Enemy | null, host: Host | null): Shape | null {
+  if (m.k === 'body') {
+    if (e === null || host === null) return null;
+    // The leading box of a rush. PICK (l.111 names the box "leading" and its two sizes, not where it begins):
+    // it begins at the body's centre and reaches its depth ahead, a capsule as every lane of this folder (the
+    // PICK of ./cards.ts). "Clipped inside lane" (l.111, l.442): no further than the lane's end; and no further
+    // than the way is clear, so a solid ahead ("halt that lunge without extra wall damage") shields what is past it.
+    const gone = (e.pos.x - m.ox) * m.ux + (e.pos.y - m.oy) * m.uy;
+    const lead = Math.max(0, Math.min(m.lead * host.way(e, m.ux * m.lead, m.uy * m.lead), m.len - gone));
+    return { kind: 'capsule', x0: e.prev.x, y0: e.prev.y, x1: e.pos.x + m.ux * lead, y1: e.pos.y + m.uy * lead, r: m.r };
+  }
   if (m.k === 'sweep') {
     const s0 = Math.max(0, (m.len * at) / n - m.back);
     const s1 = (m.len * (at + 1)) / n;
@@ -249,7 +258,7 @@ function tend(state: State, e: Enemy, host: Host, bag: EliteBag, cards: Card[]):
         h.phase = 'spent';
         continue;
       }
-      const shape = moved(m, tick - h.liveAt, h.endAt - h.liveAt, e);
+      const shape = moved(m, tick - h.liveAt, h.endAt - h.liveAt, e, host);
       if (shape) h.shape = shape;
     }
     bag.hz.push(rec);
@@ -512,7 +521,7 @@ export const elites: Hand = {
       const by = enemyById(state, h.ownerId);
       if (by && keys(by).hz === h.id) keys(by).hz = -1;
       if (tick >= h.endAt) continue;
-      const shape = moved(h.own['m'] as unknown as Motion, tick - h.liveAt, h.endAt - h.liveAt, by ?? null);
+      const shape = moved(h.own['m'] as unknown as Motion, tick - h.liveAt, h.endAt - h.liveAt, by ?? null, null);
       if (shape) h.shape = shape;
     }
   },
