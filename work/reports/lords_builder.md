@@ -3,6 +3,79 @@
 Newest on top. Times in Mountain Time. MEASURED means I ran it and read the output; STATED means a line of
 the plan or of a mail; UNKNOWN means neither.
 
+## Rev 21, LORD SEAM (O126) and the gates' sound lines held (O445), branch agent/lords 3c249c8e (the code; this section is the commit above it), Dec 3, 2026, 4:00 PM MT
+
+THE ORDERS: the lead's 1:58 PM MT and 2:35 PM MT mails (my list of 2:08 PM, items 3 and 4); his 3:30 PM MT
+mail (T33D LANDED: merge origin/main) and 3:40 PM MT mail (a whole run is on trial/t34 5e001e6f + the rev,
+a scratch, never pushed).
+
+WHAT IT HOLDS (four commits above LORD 20 1ae42f10):
+- 31cfee59, O126, src/sim/boss/lords/pharaoh.ts: D3 Beneath the Crown stands its travel seam, the "thin
+  neutral trail [that] runs from the old position" (ENEMIES-lords.md l.320): one prop of the fight's view
+  (seam.ts LordProp, lordView's props; kind `SEAM`, exported), pushed in `told` (so only when the tell
+  stands: the fallback D4 lays none), taken off in `after` (the strike ended) by `sinkProps`; a gate, the
+  death and a Rise again take it with every other prop (frame.ts, unchanged). No hazard, not solid, no
+  barrier: it hurts nobody ("The travel seam never hurts"), blocks nobody and is asked no way out. D7's
+  pivot, the other half of O126, was on main since LORD 009 1 (the mapper's row says so).
+- tests/sim/boss/lords/pharaoh-seam.test.ts (new), 10 tests: the plan's words; the prop on the tick the tell
+  stands (its ends, no width, not solid, its `until` the strike's end); no hazard beside the Landing ring,
+  no barrier, no solid through tell and strike; his body on the seam on every tick of the tell, further
+  along each tick; gone on the recovery's first tick; a rider under the real rider's rules standing on the
+  trail behind him takes no hit; the fallback D4 lays none; a gate in the tell and a Rise again in the
+  strike take it; two loops of Phase II: a seam on the ticks of D3's own tell and strike and on no other.
+- 26cb946f: the merge of origin/main f7c9f80a (T33D LANDED). d233b92b: the merge of my own
+  agent/landrule-ridges 80320141 (= f3f47636 + the same main), which brings this file's sections of Rev 19
+  and Rev 20 here: Sand Ridges 3 64aea08d is on main, so the file is whole on one branch again and this
+  branch is where it is written from now on. MEASURED: agent/lords and agent/landrule-ridges 80320141
+  differ in the lords' revs alone (git diff --stat).
+- 3c249c8e, O445, tests/sim/boss/lords/sound-rows.test.ts (the test alone; no rule changed): the data keys
+  the gates of lands 1 to 4 by the number of the phase they open (D011, D012 `Castellan Vane|2`, `|3`, and
+  so the other three; DV19 on main), so the fight says them. MEASURED before the change, logged by the
+  test: lines asked and not said 27/0, 27/0, 28/0, 31/0; 0 lines no event can say; 0 waiting. Now held, not
+  logged only: a line no event can say and a line that waits are red; and one new test a lord (4): the lines
+  of trigger lordPhase keyed by his name are one a gate, each in a row of its own, each keyed by a number,
+  and their keys are exactly the keys his fight said. D006 is still not asked of the Baron and the Pharaoh,
+  who call no helper (logged; the row is the sound side's).
+
+PICKS (3, all in pharaoh.ts at `told`, all on ENEMIES-lords.md l.320 "a thin neutral trail runs from the
+old position", which names no rule for it):
+1. The seam is a thing for the picture, no mark of danger: a prop of the fight's view, not solid, no hazard,
+   from the tick the tell stands to the strike's end (the Strike's line still names it). The precedent is
+   the Sovereign's `rim` prop (L2).
+2. Its shape is the whole straight seam he travels, from where he stood at the lock to the Landing ring's
+   middle, fixed at the lock; the part behind his body is the trail, and a reader has his body's place.
+3. "thin" names no width: a capsule of no width (r 0), the line itself; its stroke is the picture's.
+
+RED CONTROLS, by hand, /tmp/faults_seam.py, each run alone on pharaoh-seam.test.ts and put back (MEASURED,
+13 of 13 red): no seam laid (8 red); the seam solid (1); a width (1); its ends swapped (4); `until` the
+tell's end (3); `from` the tell's end (2); never taken off (2); taken off as the strike begins (4); laid as
+a hazard as well (3); another kind (8); another card (3); its start following his body (2); its end at the
+rider and not at the clamped ring (2).
+/tmp/faults_gates.py on sound-rows.test.ts, the data changed by hand and put back (MEASURED, 3 of 3 red):
+Vane's first gate keyed by a word (2 red); the Pharaoh's second gate keyed by the wrong phase (1); a third
+gate's line for the Baron (2).
+
+MEASURED on d233b92b + the sound-rows change (= 3c249c8e's tree): tsc --noEmit 0 lines.
+MEASURED on 31cfee59 before the merge of main (the tree of LORD 20 + the seam): tsc 0; the lords' list
+(tests/sim/boss/lords, tests/sim/contract, tests/sim/integration, engine-math, no-clock) 74 files, 1,119
+passed, 29 skipped, 0 failed; the second list (tests/bots, tests/capture, tests/sim/loop,
+tests/scenes/level, tests/data/modules.test.ts, tests/sound) 68 files, 712 passed, 0 failed; npm run build
+exit 0. sound-rows.test.ts alone on 3c249c8e: 10 of 10.
+THE WHOLE RUN, a scratch never pushed, parents origin trial/t34 5e001e6f and 3c249c8e, niced, alone:
+npm test exit 0: 708 files passed, 10,846 passed, 0 failed, 1 expected fail, 46 skipped, 13 todo (tsc and
+plan-values --check in it). npm run build on 3c249c8e alone (a scratch worktree): exit 0.
+git merge-tree --write-tree of 3c249c8e: clean with origin/main f7c9f80a and origin trial/t34 5e001e6f.
+
+NOT DONE:
+- The scene draws no prop and no mark of lordView yet (MEASURED by git grep on origin trial/t34 5e001e6f:
+  no file of src outside src/sim/boss/lords names `lordView`): the seam, like the Sovereign's rim, is in the
+  state and the view and not on the screen. The scene's; said to the scene's agent in one line.
+- The move of the lords' neutral marks onto Hazard.effect 'none' (seam.ts, its head note) is as it was.
+- D006 for a lord who calls no helper (the Baron, the Pharaoh): the sound side's row, not asked.
+- OWED still: R74's count on my rev on the landed tree, when R74 cd5e18b9 is on main (MEASURED now: it is
+  no ancestor of main f7c9f80a).
+NEXT, in order: Sand Ridges 4 (l.517, a ridge at an arena boundary and at a stage's end), then O397.
+
 ## Rev 20, LORD LAND FACTOR (O128) and the ring's props by PROP_CLASSES (BUILD-32 1 (d)), branch agent/lords 1ae42f10, Dec 3, 2026, 3:08 PM MT
 
 THE ORDERS: the lead's 1:58 PM MT mail (my line of 2:08 PM, second item: O128) and his 2:39 PM MT mail
