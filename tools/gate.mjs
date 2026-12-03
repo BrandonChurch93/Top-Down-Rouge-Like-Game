@@ -38,7 +38,7 @@ import { distSum, sameDist } from './lib/dist-sum.mjs';
 import { GATE_PHASES as PLAY_PHASES, INPUTS, OUT as PLAYPROOF_OUT, WINDOWS } from './playproof.mjs';
 import {
   CAP_KINDS, CAP_ROWS, TEXT_CHECK, capsOfData, capsSeen, groundMarks, levelsOfData, packTests, printedBy, readGroundMarks, readJudged, readLands,
-  readLevels, readM10, readM12, readM13, readM2, readM6, readTests, readTextCheck, readWalk, seamsLedger, showcasePackTest, storeSeams, summary2,
+  readLevels, readM10, readM12, readM13, readM2, readM6, readMarkFloor, readMarks, readTests, readTextCheck, readWalk, seamsLedger, showcasePackTest, storeSeams, summary2,
   testsOf, testsOfMeasure, withMore,
 } from './lib/gate2.mjs';
 
@@ -73,6 +73,9 @@ export const PHASE2 = {
   levels: 'src/data/levels.json',
   settings: 'src/data/settings.json',
   film: 'film',
+  marks: { script: 'marks', command: 'npm run marks', record: 'out/work/marks/marks.json' },
+  // The danger marks against their floors: the plan's contrast screen on the stills of the marks' painter's list (R37).
+  markFloor: { words: ['npm', 'run', 'mark-floor', '--', '--check'], command: 'npm run mark-floor -- --check', record: 'out/work/mark-floor/check.json', list: 'src/world/marks/dev/screens.json' },
   /** The measures proved by tests of npm test alone: what each proves, who owns it, whether its evidence is a count. */
   tests: [
     { id: 'M7', needsCounts: true, owner: 'the screens (G1)', what: 'Every string of every composed screen fits its room in the four windows at every value of text_size_pct, every word comes from the text file by its key: the tests print the count of keys drawn, the count not in the text file and the count that do not fit (kit/07-QUALITY-BAR.md l.39)' },
@@ -122,16 +125,17 @@ export function levelsCommand(m) {
 /**
  * The plan's check of record, run on a copy (M7): what the check needs is laid from the commit under
  * out/work/ (so a clone that did not check research/ out lays it too: git fetches what it lacks), the check
- * is run there with the copy as its repo, and its fresh report is read beside the kept one of the commit.
- * Nothing is written in research/ or in game-plan/.
+ * is run there with the copy as its repo, and its fresh report is read beside the build's kept one
+ * (work/gate/) and the plan's kept one of the commit (research/). Nothing is written in research/, in
+ * game-plan/ or in work/.
  * @param {string} [root] the repo
- * @returns {{ shown: string, fault: string | null, code: number | null, seconds: number, stdout: string, stderr: string, fresh: string | null, kept: string | null }}
+ * @returns {{ shown: string, fault: string | null, code: number | null, seconds: number, stdout: string, stderr: string, fresh: string | null, kept: string | null, plan: string | null }}
  */
 export function textCheckRun(root = at('.')) {
   const C = TEXT_CHECK;
   const copy = `${root}/${C.copy}`;
   const shown = `${C.words.join(' ')} in ${C.copy}/${C.folder}/`;
-  const out = { shown, fault: null, code: null, seconds: 0, stdout: '', stderr: '', fresh: null, kept: null };
+  const out = { shown, fault: null, code: null, seconds: 0, stdout: '', stderr: '', fresh: null, kept: null, plan: null };
   rmSync(copy, { recursive: true, force: true });
   mkdirSync(copy, { recursive: true });
   const archive = spawnSync('git', ['archive', '--format=tar', 'HEAD', ...C.needs], { cwd: root, maxBuffer: 1024 * 1024 * 1024 });
@@ -149,8 +153,9 @@ export function textCheckRun(root = at('.')) {
   out.stderr = run.error ? `${run.error.message}\n${run.stderr ?? ''}` : run.stderr ?? '';
   const fresh = `${copy}/${C.report}`;
   if (existsSync(fresh)) out.fresh = readFileSync(fresh, 'utf8');
-  const kept = spawnSync('git', ['show', `HEAD:${C.report}`], { cwd: root, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
-  if (kept.status === 0) out.kept = kept.stdout;
+  if (existsSync(`${root}/${C.kept}`)) out.kept = readFileSync(`${root}/${C.kept}`, 'utf8');
+  const plan = spawnSync('git', ['show', `HEAD:${C.report}`], { cwd: root, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
+  if (plan.status === 0) out.plan = plan.stdout;
   return out;
 }
 
@@ -498,7 +503,7 @@ export function readPlay(m) {
 
 /** What each phase's gate checks here and what it leaves to kit/PROGRESS.md. */
 export const PHASE_WORDS = {
-  2: { checks: 'the machine checks (M1 to M13, M15), the blockout proof (LEVELS, WALK, PLAY, LANDS) and the judged list (JUDGED)', rest: 'the other lines of the Phase 2 gate (the blockout at the deployed address, or the logged question to Brandon) are read in kit/PROGRESS.md, not here' },
+  2: { checks: 'the machine checks (M1 to M13, M15), the blockout proof (LEVELS, WALK, PLAY, LANDS), the judged list (JUDGED), the marks of the pictures (MARKS) and the danger marks against their floors (FLOOR)', rest: 'the other lines of the Phase 2 gate (the blockout at the deployed address, or the logged question to Brandon) are read in kit/PROGRESS.md, not here' },
   0: { checks: 'the machine checks (M1, M3, M6, M15)', rest: 'the other lines of the Phase 0 gate (the push, the records, the delivery test, the PSNR, the address) are read in kit/PROGRESS.md, not here' },
   1: { checks: 'the machine checks (M1, M3, M4, M5, M6, M15) and the play proof (PLAY)', rest: 'the other lines of the Phase 1 gate (the first playable run at the live address or the logged question, Play review 1 delivered) are read in kit/PROGRESS.md, not here' },
 };
@@ -757,7 +762,7 @@ if (two) {
     const tests = readTests({ ...m, tests: testsOfMeasure(p2.tests, 'M7'), printed: printedBy(p2.testOut, 'M7') });
     const run = textCheckRun();
     log.push(`===== ${run.shown} exit code ${run.code ?? 'none'} (${run.seconds.toFixed(1)} s), ${mt()}`, run.stdout, run.stderr);
-    const more = readTextCheck({ ...run, lastLine: lastLineOf(run.stdout, run.stderr), copy: TEXT_CHECK.copy, keptPath: TEXT_CHECK.report });
+    const more = readTextCheck({ ...run, lastLine: lastLineOf(run.stdout, run.stderr), copy: TEXT_CHECK.copy, freshPath: `${TEXT_CHECK.copy}/${TEXT_CHECK.report}`, keptPath: TEXT_CHECK.kept, planPath: TEXT_CHECK.report });
     const read = withMore(tests, more);
     say('M7', read.state, read.text);
   }
@@ -964,6 +969,22 @@ if (two) {
     const windows = Object.keys(cfg.windows).filter((k) => cfg.windows[k] !== null && typeof cfg.windows[k] === 'object');
     const read = readJudged({ progress: readFileSync(at(cfg.paths.progress), 'utf8'), units: cfg.units, film: P.film, windows, levels: data.levels, replays, passes: p2.passes });
     say('JUDGED', read.state, read.text);
+  }
+  // The pictures' marks: what each picture's own file says of its making, and what ships traced to it.
+  {
+    rmSync(at(P.marks.record), { force: true });
+    const ran = run(P.marks.script);
+    const read = readMarks({ code: ran.code, lastLine: ran.stdout.trim().split('\n').pop() ?? '', path: P.marks.record, record: readRecord(P.marks.record), command: P.marks.command });
+    say('MARKS', read.state, read.text);
+  }
+  // The danger marks against their floors: the plan's contrast screen, a land a pair of stills.
+  {
+    const F = P.markFloor;
+    rmSync(at(F.record), { force: true });
+    const built = existsSync(at(F.list));
+    const ran = built ? runWords(F.command, F.words) : null;
+    const read = readMarkFloor({ built, list: F.list, code: ran?.code ?? null, path: F.record, record: built ? readRecord(F.record) : null, command: F.command });
+    say('FLOOR', read.state, read.text);
   }
 }
 

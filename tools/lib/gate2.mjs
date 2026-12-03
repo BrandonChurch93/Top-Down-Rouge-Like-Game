@@ -95,10 +95,14 @@ export const TEXT_CHECK = {
   words: ['python3', '-m', 'dk.tests.check_text_real'],
   // What a copy must hold (the head of research/round7/compose/dk/tests/check_text_real.py, "What it needs").
   needs: ['research/round7/compose/dk', 'research/round7/compose/styles.json', 'research/round7/compose/fonts/Vollkorn-wght.ttf', 'research/round7/compose/fonts/NotoSans-var.ttf', 'game-plan'],
-  // The two files of the planning record it writes when it runs (its l.255 and l.289).
+  // The two files of the planning record it writes when it runs (its l.255 and l.289). Neither is the build's to
+  // edit: no file under research/ is (AGENTS.md; the lead's mail of Dec 3, 2026, 2:35 AM MT).
   report: 'research/round7/compose/list/check_text_real_output.txt',
   diff: 'research/round7/compose/list/check_text_diff.md',
   copy: 'out/work/gate/m7',
+  // The build's own kept report: the fresh report of the gate's M7 step, committed (the same mail, 2). The
+  // check's second file carries a clock and the path of the machine that ran it, and is kept by nobody (3).
+  kept: 'work/gate/m7-check_text_real_output.txt',
 };
 
 /** The lines of two texts that are not the same, by their number from 1: the first few and the count. */
@@ -113,26 +117,37 @@ export function linesThatDiffer(a, b) {
  * M7's second half: the plan's check of record, `python3 -m dk.tests.check_text_real`, exits 0.
  * PICKS (kit/07-QUALITY-BAR.md l.39, row M7: "The plan's check of record stays green ... exits 0"; the
  * manager's answer of Dec 3, 2026, 1:16 AM MT, BUILD-19, C, and the lead's pick beside it: "a copy under
- * out/work/, never a write in research/"): the check is run on a copy of what it needs, laid under out/work/
- * from the commit, since it writes two files of the planning record where it runs; an exit code other than
- * 0 reads FAIL and so does a copy that could not be laid; whether the fresh report equals the kept one is
- * said, a difference is named by its lines and is no failure by itself.
- * @param {{ shown: string, code: number | null, lastLine: string, copy: string, fault: string | null, fresh: string | null, kept: string | null, keptPath: string }} m
+ * out/work/, never a write in research/"; the lead's mail of 2:35 AM MT, 2: "The gate's line then reads two
+ * things: fresh against the build's kept one (a difference is said), and how the plan's kept one in research/
+ * differs from fresh (said, fails nothing)"): the check is run on a copy of what it needs, laid under
+ * out/work/ from the commit, since it writes two files of the planning record where it runs; an exit code
+ * other than 0 reads FAIL and so does a copy that could not be laid. The fresh report is read beside two kept
+ * ones, and neither difference is a failure by itself: the build's (work/gate/, committed) and the plan's
+ * (research/, which the build never edits). The gate writes no tracked folder (kit/05-ARCHITECTURE.md l.139),
+ * so it does not lay the build's kept report itself: the line names the copy that renews it.
+ * @param {{ shown: string, code: number | null, lastLine: string, copy: string, fault: string | null, fresh: string | null, freshPath?: string, kept: string | null, keptPath: string, plan?: string | null, planPath?: string }} m
  * @returns {{ faults: string[], text: string }}
  */
 export function readTextCheck(m) {
   if (m.fault) return { faults: [`the plan's check of record was not run: ${m.fault}`], text: `the plan's check of record (${m.shown}) was not run: ${m.fault}` };
   const faults = [];
   if (m.code !== 0) faults.push(`${m.shown} exit code ${m.code ?? 'none'}${m.lastLine ? ` (${m.lastLine})` : ''}`);
-  let beside;
-  if (m.fresh === null) beside = 'it wrote no report';
-  else if (m.kept === null) beside = `the kept report ${m.keptPath} is not in the commit, so the fresh one stands beside nothing`;
-  else if (m.fresh === m.kept) beside = `the fresh report equals the kept one (${m.keptPath})`;
+  const renew = m.freshPath ? `; to renew it: cp ${m.freshPath} ${m.keptPath}` : '';
+  // How a kept report stands beside the fresh one: the lines that differ by their number, and the first two both ways.
+  const beside = (kept, path, whose) => {
+    if (kept === m.fresh) return `the fresh report equals ${whose} (${path})`;
+    const lines = linesThatDiffer(kept, m.fresh);
+    const [was, now] = [String(kept).split('\n'), String(m.fresh).split('\n')];
+    const shown = lines.slice(0, 2).map((n) => `l.${n} fresh "${(now[n - 1] ?? '').slice(0, 90)}", kept "${(was[n - 1] ?? '').slice(0, 90)}"`).join('; ');
+    return `the fresh report differs from ${whose} (${path}) in ${plural(lines.length, 'line')}: ${shown}${lines.length > 2 ? ` and ${lines.length - 2} more` : ''} (said, no failure by itself)`;
+  };
+  const parts = [];
+  if (m.fresh === null) parts.push('it wrote no report');
   else {
-    const lines = linesThatDiffer(m.kept, m.fresh);
-    beside = `the fresh report differs from the kept one (${m.keptPath}) in ${plural(lines.length, 'line')}: l.${list(lines.map(String), 6)} (named, no failure by itself; the first: "${String(m.fresh).split('\n')[lines[0] - 1] ?? ''}" where the kept one reads "${String(m.kept).split('\n')[lines[0] - 1] ?? ''}")`;
+    parts.push(m.kept === null ? `the build's kept report ${m.keptPath} is not there, so the fresh one stands beside nothing of the build's${renew}` : `${beside(m.kept, m.keptPath, "the build's kept one")}${m.kept === m.fresh ? '' : renew}`);
+    if (m.planPath) parts.push(m.plan === null || m.plan === undefined ? `the plan's kept report ${m.planPath} is not in the commit` : `${beside(m.plan, m.planPath, "the plan's kept one, which the build does not edit")}`);
   }
-  return { faults, text: `the plan's check of record, on a copy under ${m.copy} (nothing is written in research/): ${m.shown} exit code ${m.code ?? 'none'}; ${beside}` };
+  return { faults, text: `the plan's check of record, on a copy under ${m.copy} (nothing is written in research/): ${m.shown} exit code ${m.code ?? 'none'}; ${parts.join('; ')}` };
 }
 
 /**
@@ -213,6 +228,12 @@ export function partsOf(register) {
  * are counted and shown and fail nothing, but for a state the check's record lists as none of the kit's
  * (`badState`); a list `allowed`, where one is given, is held as before; no register and no check command
  * reads NOT BUILT.
+ * The register's own rules are read as it keeps them (pipeline/parts.mjs, the three rules at its head, STATED):
+ * a part is its kind and its id, so an id that stands in two kinds stands once in each; and a line marked
+ * `gone: true` is the line of a part the sources no longer name, kept because nothing is removed from the
+ * register (kit/05-ARCHITECTURE.md l.106): it is counted apart, is no part of the count beside the data's, and
+ * fails nothing. The first whole gate on main (Dec 3, 2026, 2:57 AM MT) read both wrongly, and its M2 was red
+ * on the gate's reading alone.
  * @param {{ built: boolean, command: { shown: string, code: number | null } | null, path: string, register: any, recordPath: string, record: any, allowed?: string[] | null }} m
  */
 export function readM2(m) {
@@ -226,8 +247,9 @@ export function readM2(m) {
   const allowed = Array.isArray(m.allowed) ? m.allowed : null;
   const byKind = new Map();
   const byState = new Map();
-  const ids = new Set();
+  const keys = new Set();
   let twice = 0;
+  let gone = 0;
   const lacking = [];
   const otherState = [];
   for (const p of parts) {
@@ -236,15 +258,20 @@ export function readM2(m) {
     const names = typeof p?.file === 'string' && p.file !== '';
     if (!p || !('hash' in p) || (names ? typeof p.hash !== 'string' || p.hash === '' : p.hash !== null && typeof p.hash !== 'string')) lacks.push('hash');
     if (lacks.length) { lacking.push(`${p?.id ?? 'a part with no id'} (${lacks.join(', ')})`); continue; }
-    if (ids.has(p.id)) twice++;
-    ids.add(p.id);
+    // A part is its kind and its id: the weapon `greatsword` and the weapon effect `greatsword` are two parts.
+    const key = `${p.kind}:${p.id}`;
+    if (keys.has(key)) twice++;
+    keys.add(key);
+    // A line marked gone is kept by the register's rule and is no part of today: counted apart.
+    if (p.gone === true) { gone++; continue; }
     byKind.set(p.kind, (byKind.get(p.kind) ?? 0) + 1);
     byState.set(p.state, (byState.get(p.state) ?? 0) + 1);
     if (allowed && !allowed.includes(p.state)) otherState.push(`${p.id} (${p.state})`);
   }
   if (parts.length === 0) faults.push('the register holds no part');
   if (lacking.length) faults.push(`${plural(lacking.length, 'part')} without one of id, kind, unit, state, hash: ${list(lacking, 4)}`);
-  if (twice) faults.push(`${plural(twice, 'id')} stand twice`);
+  const live = parts.length - gone - lacking.length;
+  if (twice) faults.push(`${plural(twice, 'part')} stand twice (a part is its kind and its id)`);
   if (allowed && otherState.length) faults.push(`${plural(otherState.length, 'part')} not ${allowed.join(' or ')}: ${list(otherState, 4)}`);
   const data = m.record?.data;
   let beside = 'the data\'s count is not said';
@@ -255,15 +282,18 @@ export function readM2(m) {
     const kinds = [...new Set([...byKind.keys(), ...Object.keys(data.byKind)])].sort();
     const differ = kinds.filter((k) => (byKind.get(k) ?? 0) !== (data.byKind[k] ?? 0));
     beside = `the data's ${data.total} (by kind, register beside data: ${kinds.map((k) => `${k} ${byKind.get(k) ?? 0}/${data.byKind[k] ?? 0}`).join(', ')})`;
-    if (data.total !== parts.length) faults.push(`the register's count ${parts.length} is not the data's ${data.total}`);
+    if (data.total !== live) faults.push(`the register's count ${live} is not the data's ${data.total}`);
     if (differ.length) faults.push(`the counts differ in ${plural(differ.length, 'kind')}: ${list(differ)}`);
-    const lists = { missing: 'named by the data and missing in the register', extra: 'in the register and not named by the data', gone: 'removed from the register (nothing is removed from it: kit/05-ARCHITECTURE.md l.106)', badState: 'with a state that is none of the three' };
+    const lists = { missing: 'named by the data and missing in the register', extra: 'in the register and not named by the data', badState: 'with a state that is none of the three' };
     for (const key of Object.keys(lists)) {
       const v = m.record[key];
       if (Array.isArray(v) && v.length) faults.push(`${v.length} ${lists[key]}: ${list(v.map(String), 4)}`);
     }
+    // The check's record lists the lines marked gone: the two counts are one count.
+    if (Array.isArray(m.record.gone) && m.record.gone.length !== gone) faults.push(`the record lists ${plural(m.record.gone.length, 'line')} marked gone and the register marks ${gone}`);
   }
-  const text = `${m.command ? `${m.command.shown} exit code ${m.command.code ?? 'none'}; ` : ''}${m.path}: ${plural(parts.length, 'part')} beside ${beside}` +
+  const kept = gone ? `, and ${plural(gone, 'line')} kept of parts the data no longer names (marked gone, counted apart)` : '';
+  const text = `${m.command ? `${m.command.shown} exit code ${m.command.code ?? 'none'}; ` : ''}${m.path}: ${plural(live, 'part')}${kept} beside ${beside}` +
     `; states: ${[...byState].sort().map(([k, n]) => `${k} ${n}`).join(', ') || 'none'}${allowed ? (otherState.length ? ` (${otherState.length} not ${allowed.join(' or ')})` : ` (every part ${allowed.join(' or ')})`) : ''}` +
     `${faults.length ? `; ${plural(faults.length, 'fault')}: ${list(faults, 8)}` : '; equal'}`;
   return { state: faults.length ? 'FAIL' : 'PASS', text };
@@ -768,6 +798,81 @@ export function readWalk(m) {
   const text = `${kept} of ${m.screens.length * m.windows.length} screens and windows with every still kept: the ${plural(m.screens.length, 'composed screen')} of src/ui/layouts/ in the ${m.windows.length} windows (${m.windows.join(', ')}), on this build; record ${m.path}` +
     `${faults.length ? `; ${plural(faults.length, 'fault')}: ${faults.join('; ')}` : ''}`;
   return { state: faults.length ? 'FAIL' : 'PASS', text };
+}
+
+/**
+ * The pictures' marks: `npm run marks` (tools/marks.mjs) run by the gate, read by its exit code, its last
+ * line and its record.
+ * PICKS (the lead's mail of Dec 3, 2026, 2:13 AM MT: marks "stays its own command until the first pack is on
+ * main; then a gate line"; the first pack landed with main d8ad8b5b; kit/07 names no such line): its name
+ * is MARKS; the gate runs the command itself, since it takes seconds and writes its one record under
+ * out/work/; a tree on which no file ships passes with that said (there is nothing to trace yet); any fault
+ * of the command, an exit code other than 0, a last line that is not its PASS, or no record fails the line.
+ * A fault's owner is the painter of the part the file lies in; a shipped file's is the packs' keeper.
+ * @param {{ code: number | null, lastLine: string, path: string, record: any, command: string }} m
+ */
+export function readMarks(m) {
+  const run = `Run: ${m.command}`;
+  if (m.record === null || m.record === undefined) return { state: 'FAIL', text: `${m.command} exit code ${m.code ?? 'none'} and wrote no record ${m.path}${m.lastLine ? ` (its last line: ${m.lastLine})` : ''}. ${run}` };
+  if (m.record.fault) return { state: 'FAIL', text: `${m.path} cannot be read (${m.record.fault}). ${run}` };
+  const pictures = (Array.isArray(m.record.pictures) ? m.record.pictures : []).filter((p) => p && p.there === true);
+  const shipped = Array.isArray(m.record.shipped) ? m.record.shipped : [];
+  const faults = (Array.isArray(m.record.faults) ? m.record.faults : []).map(String);
+  const own = [];
+  if (m.code !== 0) own.push(`${m.command} exit code ${m.code ?? 'none'}`);
+  if (!/^marks: PASS\b/.test(m.lastLine) && faults.length === 0) own.push(`the last line of ${m.command} does not begin "marks: PASS": ${m.lastLine || 'no line'}`);
+  const blocks = pictures.filter((p) => p.block === true);
+  const hold = blocks.filter((p) => p.proof && p.proof.assertions === true && p.proof.bound === true && p.proof.signed === true && p.proof.chain === true);
+  const traced = shipped.filter((f) => Array.isArray(f.faults) && f.faults.length === 0);
+  const text = `${plural(pictures.length, 'picture')} read (${pictures.filter((p) => p.row !== null && p.row !== undefined).length} named by a row of ASSETS.md); ${blocks.length} with a block, ${hold.length} of them whole, of their file and signed under the certificate they carry (no root is held: who holds the certificate is not checked)` +
+    `; ${shipped.length === 0 ? 'no file ships yet, so none is traced' : `${traced.length} of ${plural(shipped.length, 'shipped file')} traced to marked originals or to code`}; the refused model: ${m.record.refused?.model ?? 'not named'}; record ${m.path}` +
+    `${faults.length + own.length ? `; ${plural(faults.length + own.length, 'fault')}: ${list([...own, ...faults].map((f) => (f.length > 220 ? `${f.slice(0, 220)}...` : f)), 4)}. Owner of a fault: the painter of the part the file lies in, the packs' keeper (Q1) for a file that ships` : ''}`;
+  return { state: faults.length + own.length ? 'FAIL' : 'PASS', text };
+}
+
+/**
+ * The danger marks against their floors: the plan's contrast screen (game-plan/GAME-PLAN-settings.md, `Paint
+ * dimensions and checks`), measured by tools/mark-floor.mjs on the pairs of stills of the marks' painter's list.
+ * PICKS (R37 of kit/REQUESTS.md, the lead's order of Dec 3, 2026, 4:31 AM MT: "the same measure in Node as a
+ * check of npm run marks or of the gate ... on a still of each land's floor as the lands come"; no file names
+ * the list or the line): it is a line of the gate of its own, FLOOR, because `npm run marks` reads where a
+ * picture comes from and this reads what a mark looks like on the ground; no list reads NOT BUILT; a pair whose
+ * stills are not there (git ignores them: they are made in a browser) reads NOT GREEN with the words that make
+ * them; a pair measured under the plan's numbers, a land twice or a pair that cannot be read reads FAIL; the
+ * lands the plan asks the screen on that the list does not hold yet fail nothing, as the lands come, and the
+ * line then reads NOT BUILT for those lands by name, never PASS (the lead's answer of Dec 3, 2026, 4:49 AM
+ * MT: "named only, until that land's painted floor is on main; the line then says NOT BUILT for the land by
+ * name, never PASS").
+ * @param {{ built: boolean, list: string, code: number | null, path: string, record: any, command: string }} m
+ */
+export function readMarkFloor(m) {
+  if (!m.built) return { state: 'NOT BUILT', text: `not built: there is no list ${m.list} of the stills to measure (a land a pair: the still with the marks painted and the same still with no mark). Owner: the marks' painter (Q6)` };
+  const run = `Run: ${m.command}`;
+  if (m.record === null || m.record === undefined) return { state: 'FAIL', text: `${m.command} exit code ${m.code ?? 'none'} and wrote no record ${m.path}. ${run}` };
+  if (m.record.fault) return { state: 'FAIL', text: `${m.path} cannot be read (${m.record.fault}). ${run}` };
+  const screens = Array.isArray(m.record.screens) ? m.record.screens : [];
+  const faults = (Array.isArray(m.record.faults) ? m.record.faults : []).map(String);
+  const measured = screens.filter((s) => s && s.there === true);
+  const passed = measured.filter((s) => s.passed === true);
+  // A pair is not there when it names its two stills and one of them is not in the tree.
+  const absent = screens.filter((s) => s && s.there !== true && typeof s.marked === 'string' && typeof s.bare === 'string' && /\bthere\b/.test(String(s.fault ?? '')));
+  const num = (v) => (typeof v === 'number' && Number.isFinite(v) ? v.toFixed(2) : 'none');
+  const law = m.record.law ?? {};
+  const said = measured.map((s) => `${s.land} ${num(s.colour)}:1 in colour, ${num(s.grey)}:1 in grey, ${typeof s.paired === 'number' ? (s.paired * 100).toFixed(1) : 'none'}% paired (edge #${s.edge})`);
+  const owed = Array.isArray(m.record.owed) && m.record.owed.length ? `; of the plan's lands not in the list yet: ${list(m.record.owed.map(String))}` : '';
+  const text = `${plural(screens.length, 'pair')} of ${m.list}, ${measured.length} measured, ${passed.length} passed (the plan's screen, ${m.record.plan ?? 'its line not said'}: the ${law.percentile ?? '?'}th percentile at least ${law.least ?? '?'}:1 in colour and in grey, at least ${typeof law.paired === 'number' ? law.paired * 100 : '?'}% paired within ${law.near ?? '?'} px)` +
+    `${said.length ? `: ${list(said, 8)}` : ''}${owed}; record ${m.path}`;
+  const own = [];
+  if (faults.length === 0 && m.code !== 0) own.push(`${m.command} exit code ${m.code ?? 'none'} with no fault in its record`);
+  if (faults.length === 0 && screens.length === 0) own.push('the record holds no pair');
+  const all = [...own, ...faults];
+  const lands = Array.isArray(m.record.owed) ? m.record.owed.map(String) : [];
+  // Every pair of the list passes and a land of the plan's has none: not built for that land by name, never PASS.
+  if (all.length === 0) return lands.length ? { state: 'NOT BUILT', text: `not built for ${list(lands)}: the plan asks the screen on ${lands.length === 1 ? 'it' : 'them'} and the list holds no pair of ${lands.length === 1 ? 'its' : 'theirs'} (a land comes into the list when its painted floor is on main); ${text}. Owner: the marks' painter (Q6)` } : { state: 'PASS', text };
+  const tail = `; ${plural(all.length, 'fault')}: ${list(all.map((f) => (f.length > 260 ? `${f.slice(0, 260)}...` : f)), 4)}`;
+  // Only stills that are not there, and nothing measured failed: the proof was not made on this tree.
+  if (own.length === 0 && absent.length === faults.length) return { state: 'NOT GREEN', text: `${text}${tail}. Owner of the stills: the marks' painter (Q6). ${run}` };
+  return { state: 'FAIL', text: `${text}${tail}. Owner: the marks' painter (Q6). ${run}` };
 }
 
 /**
