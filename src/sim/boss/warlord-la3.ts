@@ -26,10 +26,10 @@
 //                    once it ends. Guard attacks ... and boss tells do not overlap the transfer."
 //
 // What it gives the role: after W2, the first toll's beat (the neutral line to the chosen bank, the neutral
-// approach circle of the empty bank's clapper; its tell, then the window of the first transfer); when the
-// window runs out, the second toll's beat; the clapper as a target and the word that it was struck from
-// inside its circle (`clapper`, `rung`: seams the role does not ask at yet, asked of the roles' owner with the
-// card's lines); and, on the tick after it was struck, the beat's end with the Captain open (`beatTick`).
+// approach circle of the empty bank's clapper; its tell, then the window of the first transfer; the guards
+// sent to the chosen bank, `guardsTo`); when the window runs out, the second toll's beat; the clapper as a
+// target and the word that it was struck from inside its circle (`clapper`, `rung`); and, on the tick after
+// it was struck, the beat's end with the Captain open (`beatTick`).
 // Its state: the loop of this sequence, how many tolls were told, the tick the clapper's window ends,
 // whether the clapper was struck.
 //
@@ -42,12 +42,12 @@
 // - The clapper's size as a target: the card gives none (l.140 to l.142; asked of the lead for the manager).
 //   Until it is named its body is handed in (`given.clapperL`); with none handed in `clapper` answers null.
 // - The guards' walk to the indicated bank, harmless, their attacks held until the signature ends (l.141,
-//   l.145), and the clapper as a target part with its hit brought to `rung` (l.142): the role's, asked of
-//   its owner. Until then the tolls, the window and the opening play; the guards keep their own cards.
+//   l.145): the beat names the bank (`guardsTo`) and the role keeps it and the hold's clock in its bag;
+//   nothing is written on a guard yet (the role's own WAITS, warlord.ts: CONTRACT 3 and after).
 // - "if the clapper cannot be reached during the window from a clear route" (l.142): the contract measures
 //   no route. Held here by the straight line only (see `beat`); a route round live marks waits for a rule.
 import { hypot } from '../../core/math';
-import type { BossFight, Ctx, Enemy, Json, Shape, State, Vec } from '../contract/index';
+import type { BossFight, Json, Shape, Vec } from '../contract/index';
 import { angleTo, laySignOwn, signOwn, tellSeconds } from './role';
 import type { BeatEnd, Signature } from './role';
 import { warlordOwn } from './warlord';
@@ -82,14 +82,6 @@ export type ClapperGiven = {
   clapperL?: number;
 };
 
-/** The seams this signature asks the Warlord's role for (not asked at yet). */
-export interface ClapperSeams {
-  /** Asked on every tick: the clapper as a target of the rider's weapons, a circle of `radiusL` at `at`. */
-  clapper?(state: State, ctx: Ctx, fight: BossFight, body: Enemy): { at: Vec; radiusL: number; takes: boolean } | null;
-  /** A weapon of the rider's struck the clapper. True when the hit counts. */
-  rung?(state: State, ctx: Ctx, fight: BossFight, body: Enemy): boolean;
-}
-
 /**
  * The two stands' places.
  * PICK (l.140 "opposite sides of the ring" names no sides): the two ends of the ring's level line, the first
@@ -105,7 +97,7 @@ export function bankPlaces(fight: BossFight, insetL: number): [Vec, Vec] {
 }
 
 /** Empty-Bank Clapper, for the Warlord's role: `warlord(frame, [emptyBankClapper(given)])`. */
-export function emptyBankClapper(given: ClapperGiven = {}): Signature<WarlordSeams & ClapperSeams> {
+export function emptyBankClapper(given: ClapperGiven = {}): Signature<WarlordSeams> {
   const inset = given.insetL ?? null;
   const size = given.clapperL ?? null;
   return {
@@ -131,6 +123,7 @@ export function emptyBankClapper(given: ClapperGiven = {}): Signature<WarlordSea
        * approach circle is shown from the toll's first tick.
        * PICK (l.141 "one opposite transfer" names no time; l.145 "boss tells do not overlap the transfer"):
        * the opposite transfer is held as long as the first, `bellcaptain.clapper.window_s`.
+       * "Already risen guards walk to the indicated bank" (l.141): each toll sends them to its chosen stand.
        * "If both banks would be empty" (l.142): with no living guard there is no toll.
        * PICK (l.142 "if the clapper cannot be reached during the window from a clear route" names no
        * measure): no first toll when the rider at his riding speed, on the straight line, could not come to
@@ -175,6 +168,7 @@ export function emptyBankClapper(given: ClapperGiven = {}): Signature<WarlordSea
           by: body.id,
           face: angleTo(body.pos, chosen, 0),
           helpers: null,
+          guardsTo: { x: chosen.x, y: chosen.y },
         };
       },
 

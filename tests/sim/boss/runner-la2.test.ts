@@ -277,8 +277,6 @@ describe('Bramble Cutoff, Happens (LA2 l.168)', () => {
   });
 
   it.todo('the reach and the clear by their own names, hart.bramble.reach_L and hart.bramble.clear_L: no such name in the data on this tree (LA2 l.168, l.170; DV16)');
-
-  it.todo('a ring that lies across the ring\'s wall with its middle beyond it is laid up to the wall and is solid (the manager\'s mail BUILD-22, Dec 3, 2026, 3:39 AM MT): the role lays no such ring (runner.ts, startCaltrop; asked of J2)');
 });
 
 describe('Bramble Cutoff, Can do (LA2 l.169)', () => {
@@ -456,6 +454,23 @@ describe('Bramble Cutoff, through the role', () => {
     }, 'a link');
     return f;
   }
+
+  it('a ring that lies across the ring\'s wall with its middle beyond it is laid and is solid, not dropped (the manager\'s mail BUILD-22, Dec 3, 2026, 3:39 AM MT)', () => {
+    for (const strong of [false, true]) {
+      const f = atLink(strong);
+      const ring = f.fight.ring!;
+      const wall = bag(f).solids;
+      const across = wall.filter((d) => far(d, ring) > ring.r);
+      // On its chase line along the wall the row behind it leaves the ring: its last disc is such a ring.
+      expect(across.length).toBeGreaterThan(0);
+      for (const d of across) {
+        expect(far(d, ring) - d.r).toBeLessThan(ring.r);
+        expect(d).toMatchObject({ r: f.kit.caltrop.radiusL, from: cutoffOwn(f.fight).from, until: cutoffOwn(f.fight).until });
+      }
+      // And with it the wall is whole: every ring of the card.
+      expect(wall).toHaveLength(f.kit.caltrop.count);
+    }
+  });
 
   it('an eligible R1 lays no danger mark: its rings are the wall, live for hart.bramble.life_s from the tell\'s end', () => {
     const f = atLink();

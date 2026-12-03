@@ -92,6 +92,7 @@ describe('Empty-Bank Clapper: its place', () => {
     expect(c.rung()).toBe(false);
   });
 
+  it.todo('the clapper\'s size as a target by its own name: the card gives none (LA3 l.140 to l.142; asked of the lead for the manager): handed in until it is named');
   it.todo('the stands sit bellcaptain.bank.inset_L inside the wall: the name is on the card (LA3 l.140) and in BALANCE.md, not in src/data yet (asked of the data agent)');
 });
 
@@ -265,8 +266,12 @@ describe('Empty-Bank Clapper: Never (l.143)', () => {
     expect(c.beatTick(now(c, 'recovery'))).toBeNull();
   });
 
-  it.todo('the risen guards walk to the indicated bank, harmless, their attacks held until the signature ends, and no guard attack overlaps a transfer (LA3 l.141, l.145): the role\'s, asked of its owner');
-  it.todo('the clapper struck by a weapon of the rider\'s through the role (LA3 l.142): the role keeps no such target yet, asked of its owner; its size is the manager\'s to name');
+  it('"Already risen guards walk to the indicated bank" (l.141): each toll sends the guards to its own chosen stand', () => {
+    const c = captain();
+    expect(c.beat(c.afterRoar())?.guardsTo).toEqual(c.chosen);
+    c.beatTick(now(c, 'recovery'));
+    expect(c.beat(c.afterToll())?.guardsTo).toEqual(c.empty);
+  });
 });
 
 describe('Empty-Bank Clapper, through the role', () => {
@@ -321,6 +326,60 @@ describe('Empty-Bank Clapper, through the role', () => {
     const rest = phaseLog(c.f, () => c.bag.loop > loop);
     expect(rest.some((p) => p.attack === EMPTY_BANK_CLAPPER)).toBe(false);
     expect(clapperOwn(c.f.fight).tolls).toBe(1);
+  });
+
+  it('through both tolls the role holds the guards and keeps the bank they walk to; after the sequence it lets them go', () => {
+    const c = captain();
+    toToll(c);
+    const seen: (typeof c.chosen)[] = [];
+    sequence(c, undefined, () => {
+      const to = c.bag.guardsTo!;
+      expect(to).not.toBeNull();
+      expect(c.bag.guardsHeldUntil).toBeGreaterThan(c.f.state.clock.tick);
+      if (!seen.some((b) => far(b!, to) === 0)) seen.push({ ...to });
+    });
+    expect(seen).toEqual([c.chosen, c.empty]);
+    tick(c.f);
+    expect(c.bag.guardsTo).toBeNull();
+    expect(c.bag.guardsHeldUntil).toBeLessThanOrEqual(c.f.state.clock.tick);
+  });
+
+  it('the clapper hangs at the empty bank, the handed size, a target only in its window; a weapon\'s hit there with the rider in the circle rings it: he opens bellcaptain.clapper.open_s', () => {
+    const c = captain();
+    const part = () => c.f.state.enemies.find((e) => e.id === c.bag.clapper)!;
+    toToll(c);
+    tick(c.f);
+    expect(part().pos).toEqual(c.empty);
+    expect(part().radius).toBe(GIVEN.clapperL);
+    expect(part().targetable).toBe(false);
+    until(c.f, () => clapperOwn(c.f.fight).window > c.f.state.clock.tick, 'the window');
+    expect(part().targetable).toBe(true);
+    // A hit from afar: it does not count, and the clapper is whole again.
+    const whole = part().hp;
+    part().hp -= 1;
+    tick(c.f);
+    expect(clapperOwn(c.f.fight).rung).toBe(false);
+    expect(part().hp).toBe(whole);
+    expect(part().targetable).toBe(true);
+    expect(c.f.fight.open).toBe(false);
+    // From inside the circle: it rings.
+    ridesInto(c, 0);
+    part().hp -= 1;
+    tick(c.f);
+    expect(clapperOwn(c.f.fight).rung).toBe(true);
+    expect(part().targetable).toBe(false);
+    until(c.f, () => c.f.fight.open, 'he opens');
+    const from = c.f.state.clock.tick;
+    until(c.f, () => !c.f.fight.open, 'the opening ends');
+    expect(c.f.state.clock.tick - from).toBe(c.f.ctx.ticks(n('bellcaptain.clapper.open_s')));
+    expect(clapperOwn(c.f.fight).tolls).toBe(1);
+  });
+
+  it('with no size handed in the role keeps no clapper', () => {
+    const c = captain({ insetL: GIVEN.insetL });
+    toToll(c);
+    until(c.f, () => clapperOwn(c.f.fight).window > c.f.state.clock.tick, 'the window');
+    expect(c.bag.clapper).toBeLessThan(0);
   });
 
   it('once a loop, and again after the next loop\'s W2', () => {

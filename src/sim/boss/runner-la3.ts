@@ -19,23 +19,18 @@
 //                    never hold him past escape to force a catch."
 //   The stronger form (l.172): "R4 above after R2. The lamp gives no hit or distraction cue."
 //
-// What it gives the role: at R3's lock, the end ring and its neutral tick (`landing`, a seam the role does not
-// ask at yet: asked of the roles' owner with the card's lines); every tick, whether the rider came to the
-// catch zone in time (`tick`); and, when the standard opening has run out, the word that it stands open for
-// the rest of `smuggler.hop.open_s` from the impact (`shies`, with no coin).
+// What it gives the role: at R3's lock, the end ring and its neutral tick (`landing`: the role lays the ring
+// with the lane, told from the lock, live at the charge's arrival for the answer's `lifeS`, checked for a
+// way out with the lane, with no second hit after a lane hit); the word that the ring was left out (`laid`:
+// then no special opening is held, l.171); every tick, whether the rider came to the catch zone in time
+// (`tick`); and, when the standard opening has run out, the word that it stands open for the rest of
+// `smuggler.hop.open_s` from the impact (`shies`, with no coin).
 // Its state: whether this R3's ring is marked, the inside tick's place, the tick of the impact, whether the
 // rider was caught reaching for the chest.
 //
 // Every number is read by its name from src/data/. No number of the game is typed here.
-//
-// WAITS:
-// - The end ring as a mark and a hazard (l.168, l.169): the role lays it when it asks `landing` at R3's lock
-//   (the ring told from the lock through the lane's tell and travel, live at arrival for the answer's
-//   `lifeS`, checked for a way out with the lane, and no second hit after a lane hit). Until the role asks,
-//   no ring is marked, and by l.171 ("Omit the end ring and special opening") no special opening is held:
-//   the Smuggler plays its plain kit.
 import { hypot } from '../../core/math';
-import type { BossFight, Ctx, DamageClass, Enemy, Json, Shape, State } from '../contract/index';
+import type { BossFight, Json } from '../contract/index';
 import { angleTo, laySignOwn, signOwn, unitOf } from './role';
 import type { Signature } from './role';
 import { runnerOwn } from './runner';
@@ -63,27 +58,6 @@ export function landingOwn(fight: BossFight): LandingOwn {
   return signOwn<LandingOwn>(fight, COMMITTED_LANDING_KEY);
 }
 
-/** R3's lane as the role locks it: from the front edge of its body to the lane's end. */
-export type LeapLane = { x0: number; y0: number; x1: number; y1: number };
-
-/** What the signature answers at R3's lock: the end ring the role lays, and the neutral tick it shows. */
-export type LandingMark = {
-  /** The hazard's `attack`. */
-  name: string;
-  class: DamageClass;
-  /** The end ring, at the lane's end. */
-  ring: Shape;
-  /** How long the ring hurts from the charge's arrival, in seconds. */
-  lifeS: number;
-  /** The neutral tick of the inside approach: no hazard. */
-  neutral: Shape[];
-};
-
-/** The seam this signature asks the Runner's role for (not asked at yet): R3's lock, with its lane. */
-export interface LandingSeams {
-  landing?(state: State, ctx: Ctx, fight: BossFight, body: Enemy, lane: LeapLane): LandingMark | null;
-}
-
 function clear(own: LandingOwn): void {
   own.marked = false;
   own.impact = -1;
@@ -91,7 +65,7 @@ function clear(own: LandingOwn): void {
 }
 
 /** Committed Landing, for the Runner's role: `runner(frame, [committedLanding()])`. */
-export function committedLanding(): Signature<RunnerSeams & LandingSeams> {
+export function committedLanding(): Signature<RunnerSeams> {
   return {
     land: 3,
     role: 'Runner',
@@ -132,6 +106,14 @@ export function committedLanding(): Signature<RunnerSeams & LandingSeams> {
           lifeS: ctx.data.number('smuggler.hop.impact_s'),
           neutral: [{ kind: 'circle', x: own.x, y: own.y, r: ctx.data.number('smuggler.hop.catch_range_L') }],
         };
+      },
+
+      /**
+       * Never (l.171) "Omit the end ring and special opening if the path around it fails LR29": told by the
+       * role on the tick it asked `landing`; with the ring left out nothing is marked and nothing is held.
+       */
+      laid(_state, _ctx, fight, _body, ring) {
+        if (!ring) clear(landingOwn(fight));
       },
 
       /**

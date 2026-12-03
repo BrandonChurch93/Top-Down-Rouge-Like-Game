@@ -51,9 +51,6 @@
 // - A ring as a solid to both riders (l.168): the role keeps the wall in its bag (`solids`); the contract's
 //   solids are the field's alone (CONTRACT 2), so the wall stops nobody until CONTRACT 3 (runner.ts).
 // - The place of a hit (the role's `hit` is told the damage, not where the blow fell): see the PICK at `hit`.
-// - A ring that lies across the ring's wall with its middle beyond it (the manager's mail BUILD-22: "laid up
-//   to the wall and is solid, not dropped whole"): the role lays no ring whose middle lies beyond the wall
-//   (runner.ts, startCaltrop; asked of J2). A ring whose middle is inside is laid whole and is solid.
 import { firstHit, placeFree, solidsOf } from '../contract/index';
 import type { BossFight, Ctx, Json, Shape, State, Tick, Vec } from '../contract/index';
 import { dist, laySignOwn, signOwn, unitOf } from './role';
@@ -157,10 +154,10 @@ export function brambleCutoff(given: CutoffGiven = {}): Signature<RunnerSeams> {
 
       /**
        * Sees (l.167), Happens (l.168), Never (l.170): the link, when it is legal.
-       * PICK (l.168 "R1's five rings ... a wall 6.0 L long"; ENEMIES-bosses.md l.154 lays no ring whose middle
-       * lies beyond the ring wall): the wall is the rings R1 lays. On its chase line along the ring wall a
-       * straight line of five behind it leaves the ring, so a wall of fewer discs ends at the ring wall; a
-       * link that asked for all five would never be made there.
+       * The wall is the rings R1 lays (l.168 "R1's five rings ... a wall 6.0 L long"). HIS RULING (the
+       * manager's mail BUILD-22, Dec 3, 2026, 3:39 AM MT, on ENEMIES-bosses.md l.154): a ring that lies
+       * across the ring's wall is laid and is solid, not dropped whole; the role lays every ring any part
+       * of which lies inside the wall (runner.ts, startCaltrop), and a link is made of what it lays.
        * HIS RULING (THE GAP, above): the Hart's side is the side of the row's line the ring's centre lies on.
        * A wall whose line runs through the ring's middle has no such side: no link (PICK, the ruling names
        * no case for it).

@@ -2,16 +2,14 @@
 // l.172): one describe a line of its card, Sees, Happens, Can do, Never, and the stronger form's line. Every
 // expected number is read from the data by its name, never from the signature's file.
 //
-// Two ways: the signature's seams asked as the role asks them (and `landing` as the role will ask it: the
-// Runner's role does not ask at R3's lock yet, the seam is asked of its owner), to prove each answer; and the
-// Smuggler's loop run through the role (the last describe), with `landing` asked by the test at R3's lock,
-// to prove the catch is played.
+// Two ways: the signature's seams asked as the role asks them, to prove each answer; and the Smuggler's loop
+// run through the role (the last describe), which asks `landing` at R3's lock and lays the ring, to prove
+// the ring and the catch are played.
 import { describe, expect, it } from 'vitest';
 import type { Vec } from '../../../src/sim/contract/index';
 import { runner, runnerOwn } from '../../../src/sim/boss/runner';
-import type { RunnerKit } from '../../../src/sim/boss/runner';
+import type { GoreLane, LandingMark, RunnerKit } from '../../../src/sim/boss/runner';
 import { COMMITTED_LANDING, COMMITTED_LANDING_KEY, committedLanding, landingOwn } from '../../../src/sim/boss/runner-la3';
-import type { LandingMark, LeapLane } from '../../../src/sim/boss/runner-la3';
 import { NEAR, at, rideTo, roleFixture, standing, tick, until } from './role-helpers';
 import type { RoleFixture } from './role-helpers';
 
@@ -31,7 +29,8 @@ function smuggler(strong = false, land = LAND) {
   return {
     f,
     sign,
-    landing: (lane: LeapLane) => seams.landing!(f.state, f.ctx, f.fight, f.body, lane),
+    landing: (lane: GoreLane) => seams.landing!(f.state, f.ctx, f.fight, f.body, lane),
+    laid: (ring: boolean) => seams.laid!(f.state, f.ctx, f.fight, f.body, ring),
     tick: () => seams.tick!(f.state, f.ctx, f.fight, f.body),
     shies: () => seams.shies!(f.state, f.ctx, f.fight, f.body),
   };
@@ -39,12 +38,12 @@ function smuggler(strong = false, land = LAND) {
 type Smuggler = ReturnType<typeof smuggler>;
 
 /** A lane of the kit's length from a place, at an angle. */
-function laneFrom(s: Smuggler, from: Vec, angle: number): LeapLane {
+function laneFrom(s: Smuggler, from: Vec, angle: number): GoreLane {
   const end = at(from, angle, s.f.kit.gore.longL);
   return { x0: from.x, y0: from.y, x1: end.x, y1: end.y };
 }
 /** A lane that ends half the ring's radius out from the ring's middle, running along the wall there. */
-function laneAside(s: Smuggler): LeapLane {
+function laneAside(s: Smuggler): GoreLane {
   const ring = s.f.fight.ring!;
   const end = at(ring, 0, ring.r / 2);
   const from = at(end, Math.PI / 2, s.f.kit.gore.longL);
@@ -230,21 +229,40 @@ describe('Committed Landing: Never (l.171)', () => {
     expect(landingOwn(s.f.fight).impact).toBeLessThan(0);
   });
 
-  it.todo('the role lays the end ring: told from R3\'s lock through the lane\'s tell and travel, live at arrival for smuggler.hop.impact_s, checked for a way out with the lane, no second hit after a lane hit: the Runner\'s role does not ask `landing` yet (asked of its owner, LA3 l.168 to l.171)');
+  it('"Omit the end ring and special opening if the path around it fails LR29": told that the ring was left out, nothing is marked and nothing is held; told it was laid, the mark stands', () => {
+    const s = smuggler();
+    const zone = zoneOf(marked(s));
+    s.laid(true);
+    expect(landingOwn(s.f.fight).marked).toBe(true);
+    s.laid(false);
+    expect(landingOwn(s.f.fight)).toMatchObject({ marked: false, caught: false });
+    land(s);
+    rideTo(s.f, { x: zone.x, y: zone.y });
+    step(s, openingTicks(s));
+    expect(landingOwn(s.f.fight).caught).toBe(false);
+    runnerOwn(s.f.fight).phase = 'run';
+    expect(s.shies()).toBeNull();
+  });
 });
 
 describe('Committed Landing, through the role', () => {
   const bag = (s: Smuggler) => runnerOwn(s.f.fight);
   /** The rider kept on its heels, inside R3's range, so that the loop's attacks play. */
   const chase = (s: Smuggler) => rideTo(s.f, at(s.f.body.pos, bag(s).head + Math.PI, s.f.kit.gore.withinL / 2));
-  /** The loop run to R3's lock, the rider chasing; `landing` asked there as the role will ask it. */
-  function atLock(strong = false, ask = true): { s: Smuggler; mark: LandingMark | null } {
+  const rings = (s: Smuggler) => s.f.state.hazards.filter((h) => h.attack === COMMITTED_LANDING);
+  /**
+   * The loop run to R3's lock, the rider chasing: the role asks `landing` there. `wayOut` answers the role's
+   * way-out checks: left out, every one passes.
+   */
+  function atLock(strong = false, wayOut: F['answer'] = () => true): { s: Smuggler; zone: Circle | null } {
     const s = smuggler(strong);
+    s.f.answer = wayOut;
     until(s.f, () => {
       chase(s);
       return bag(s).phase === 'tell' && bag(s).attack === 'gore';
     }, 'R3\'s tell');
-    return { s, mark: ask ? s.landing(bag(s).lane) : null };
+    const laid = bag(s).landing;
+    return { s, zone: laid ? (laid.neutral[0] as Circle) : null };
   }
   /** Run to the first tick of the opening after the charge; gives that tick. */
   function toImpact(s: Smuggler): number {
@@ -258,13 +276,57 @@ describe('Committed Landing, through the role', () => {
     return s.f.state.clock.tick - impact;
   }
 
+  it('the role lays the end ring at R3\'s lock: told through the lane\'s tell and travel, a Hit live from the charge\'s arrival for smuggler.hop.impact_s, then spent', () => {
+    for (const strong of [false, true]) {
+      const { s, zone } = atLock(strong);
+      expect(zone).not.toBeNull();
+      expect(landingOwn(s.f.fight).marked).toBe(true);
+      expect(rings(s)).toHaveLength(1);
+      const ring = rings(s)[0]!;
+      const lane = bag(s).lane;
+      expect(ring.shape).toEqual({ kind: 'circle', x: lane.x1, y: lane.y1, r: n(s.f, 'smuggler.hop.radius_L') });
+      expect(ring).toMatchObject({ class: 'Hit', once: true, ownerId: s.f.body.id, phase: 'tell' });
+      expect(zone).toMatchObject({ x: landingOwn(s.f.fight).x, y: landingOwn(s.f.fight).y, r: n(s.f, 'smuggler.hop.catch_range_L') });
+      // The rider rides off the lane: the charge runs its whole length.
+      rideTo(s.f, at(s.f.fight.ring!, bag(s).aim + Math.PI / 2, s.f.fight.ring!.r / 2));
+      until(s.f, () => {
+        if (bag(s).phase === 'opening') return true;
+        expect(ring.phase).toBe('tell');
+        return false;
+      }, 'the opening after R3');
+      const impact = bag(s).from;
+      expect(impact).toBe(s.f.state.clock.tick);
+      expect(ring.phase).toBe('live');
+      let live = 0;
+      until(s.f, () => {
+        if (ring.phase !== 'live') return true;
+        live += 1;
+        return false;
+      }, 'the ring stops hurting');
+      expect(live).toBe(impactTicks(s));
+      expect(ring.phase).toBe('spent');
+      expect(landingOwn(s.f.fight).impact).toBe(impact);
+    }
+  });
+
+  it('"cannot catch the rider a second time after a lane hit" (l.169): the lane spent by its hit before the arrival, the ring never hurts', () => {
+    const { s } = atLock();
+    const ring = rings(s)[0]!;
+    until(s.f, () => bag(s).phase === 'strike', 'the charge');
+    for (const h of standing(s.f)) if (h.id === bag(s).hazards[0]) h.phase = 'spent';
+    until(s.f, () => {
+      expect(ring.phase).not.toBe('live');
+      return bag(s).phase === 'opening';
+    }, 'the opening after R3');
+    expect(ring.phase).toBe('spent');
+  });
+
   it('the rider comes to the inside tick after the ring stops hurting: it stands open, unbroken, for smuggler.hop.open_s in all from the impact, and spills nothing more', () => {
-    const { s, mark } = atLock();
-    const zone = zoneOf(mark!);
+    const { s, zone } = atLock();
     const impact = toImpact(s);
     const spilt = bag(s).spilt;
     for (let i = 0; i < impactTicks(s); i++) tick(s.f);
-    rideTo(s.f, { x: zone.x, y: zone.y });
+    rideTo(s.f, { x: zone!.x, y: zone!.y });
     expect(openTicks(s, impact)).toBe(s.f.ctx.ticks(n(s.f, 'smuggler.hop.open_s')));
     expect(bag(s).spilt).toBe(spilt);
     expect(landingOwn(s.f.fight).marked).toBe(false);
@@ -276,28 +338,53 @@ describe('Committed Landing, through the role', () => {
   });
 
   it('the rider stays away from the tick: the opening is the kit\'s own and no longer', () => {
-    const { s, mark } = atLock();
-    const zone = zoneOf(mark!);
+    const { s, zone } = atLock();
     const impact = toImpact(s);
-    rideTo(s.f, at(zone, 0, zone.r * (1 + NEAR) + far(zone, s.f.body.pos)));
-    expect(far(s.f.state.rider.pos, zone)).toBeGreaterThan(zone.r);
+    rideTo(s.f, at(zone!, 0, zone!.r * (1 + NEAR) + far(zone!, s.f.body.pos)));
+    expect(far(s.f.state.rider.pos, zone!)).toBeGreaterThan(zone!.r);
     expect(openTicks(s, impact)).toBe(openingTicks(s));
   });
 
-  it('until the role asks at R3\'s lock nothing is marked: the rider at the very place gets the kit\'s opening', () => {
-    const { s } = atLock(false, false);
+  it('no way out of lane and ring together (LR29, l.171): the lane is laid alone, no ring, and the rider at the very place gets the kit\'s opening', () => {
+    const { s, zone } = atLock(false, (marks) => marks.length < 2);
+    expect(zone).toBeNull();
+    expect(bag(s).attack).toBe('gore');
+    expect(rings(s)).toHaveLength(0);
+    expect(landingOwn(s.f.fight).marked).toBe(false);
     const impact = toImpact(s);
     rideTo(s.f, { ...s.f.body.pos });
     expect(openTicks(s, impact)).toBe(openingTicks(s));
-    expect(standing(s.f).filter((h) => h.attack === COMMITTED_LANDING)).toHaveLength(0);
+    expect(rings(s)).toHaveLength(0);
+  });
+
+  it('escape begun before the charge arrives (l.171): the ring is spent with no hurt and no special opening is held', () => {
+    const { s } = atLock();
+    const ring = rings(s)[0]!;
+    bag(s).leaving = true;
+    const limit = s.f.ctx.ticks(s.f.kit.gore.tellS + s.f.kit.gore.travelS + s.f.kit.openingS) * 2;
+    for (let k = 0; k < limit && bag(s).phase !== 'gone'; k++) {
+      tick(s.f);
+      expect(ring.phase).not.toBe('live');
+    }
+    expect(ring.phase).toBe('spent');
+    expect(landingOwn(s.f.fight)).toMatchObject({ marked: false, caught: false });
+  });
+
+  it('in another land the same Runner lays no ring at R3\'s lock', () => {
+    const s = smuggler(false, LAND - 1);
+    until(s.f, () => {
+      chase(s);
+      return bag(s).phase === 'tell' && bag(s).attack === 'gore';
+    }, 'R3\'s tell');
+    expect(bag(s).landing).toBeNull();
+    expect(rings(s)).toHaveLength(0);
   });
 
   it('the stronger form holds the same catch after its R3 (l.172)', () => {
-    const { s, mark } = atLock(true);
-    const zone = zoneOf(mark!);
+    const { s, zone } = atLock(true);
     const impact = toImpact(s);
     for (let i = 0; i < impactTicks(s); i++) tick(s.f);
-    rideTo(s.f, { x: zone.x, y: zone.y });
+    rideTo(s.f, { x: zone!.x, y: zone!.y });
     expect(openTicks(s, impact)).toBe(s.f.ctx.ticks(n(s.f, 'smuggler.hop.open_s')));
   });
 });
