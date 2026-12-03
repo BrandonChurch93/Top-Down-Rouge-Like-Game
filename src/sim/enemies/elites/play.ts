@@ -14,7 +14,7 @@ import type { Barrier, Ctx, DataId, Enemy, Hazard, JsonObject, Shape, Solid, Sol
 import type { CardKeys, Gait, GuardPose, Hand, HandSays, Host } from '../frame';
 import { bearing, dist, faceRider, linked, shapeTouches } from '../hand';
 import { births, cardsOfElite, flight, lane } from './cards';
-import type { Act, Card, Lock, Look, Mark, Motion, Pool, Ridge, Spill, Whom } from './cards';
+import type { Act, Card, Lock, Look, Mark, Motion, Patch, Pool, Ridge, Spill, Whom } from './cards';
 import { eliteBand, eliteGait, eliteHas, eliteNumber, rosterGait } from './reads';
 import type { EliteBand } from './reads';
 
@@ -822,6 +822,107 @@ function seedRidge(state: State, ctx: Ctx, e: Enemy, bag: EliteBag, card: Card, 
 }
 
 /**
+ * The slow patches in play that count under a patch's cap, warned or live, whoever laid them: for a thing of
+ * an elite's own, those of its name; for the land's rule, every slow patch of the enemies that is no such thing.
+ */
+function patchesInPlay(state: State, patch: Patch): number {
+  let n = 0;
+  for (const h of state.hazards) {
+    if (h.effect !== 'slow' || h.owner !== 'enemies' || h.phase === 'spent') continue;
+    const named = h.own['patch'];
+    if (patch.rule ? named === undefined || named === patch.of : named === patch.of) n += 1;
+  }
+  return n;
+}
+
+/**
+ * The slow patch a card attempts (./cards.ts `Patch`): the Briar Snag "strictly once at the final completed
+ * lunge stop" (l.111), the Hex-Cross Root Glyph "at the exact crossing point where both bolts intersect"
+ * (l.143). A hazard of its own that never hurts (`effect: 'slow'`, CONTRACT 3, H5), warned for its tell, live
+ * for its time, and it stays after its body (`own.stays`): its card gives its time and nothing that ends it.
+ * "If unavailable, the lunge brakes cleanly with no snag"; "if cap is full or placement fails, both rays
+ * still fire cleanly with no glyph".
+ *  - The cap: the card's own two numbers and the level the greater begins at; the snag's is the land's
+ *    ("across regulars and elites"), the glyph's its own ("so it never consumes regular
+ *    `LandRule.BriarSnagsCap`").
+ *  - "Obeying `LandRule.SiteRest`, no overlap with walls or other snags": `siteFree`, and no other slow patch.
+ *  - "A way round it at `EscapeGap`, the patch counted as a solid (1.63 L to a damage shape, 1.16 L to a solid
+ *    or another patch)": on one side at least, across the locked bearing, the gap to every solid and every
+ *    other patch is the one and to every mark that hurts the other.
+ * PICK (`LandRule.BriarSnagsCap`, "across regulars and elites": the state names no snag): every slow patch
+ * of the enemies is a snag but one that says it is an elite's own thing (`own.patch`, the glyph's name). To
+ * undo: `patchesInPlay`.
+ * PICK (l.111 "at the final completed lunge stop", beside "solid tree trunks or walls halt that lunge"): a
+ * lunge a solid halted is not completed and leaves none, as a rush that was cut leaves no ridge. To undo: the
+ * first line below.
+ * PICK (l.143 words the place and no tick; "both rays still fire cleanly with no glyph" sets the attempt no
+ * later than the release, and the glyph's tell is all but the bolts' time of flight): the glyph is attempted
+ * on the first tick of the first cast's strike, as the bolts leave. To undo: the call in `playOn`.
+ * PICK (l.143 "where both bolts intersect"; "clipped individually at solid boundary walls"): the place is
+ * where the lines of the cast's two bolts cross; a bolt whose line ends short of it, by its length or at a
+ * wall, crosses nothing and leaves no glyph. The cast's own bolts are not counted against the way round:
+ * they cross on it by the card's own words. To undo: `crossing` below.
+ * PICK (the same as the ridge's, `RIDGES` above): the hazard keeps its card's name and the snag's warning
+ * goes under the rule's (SOUND.md A055, "each time an enemy of the land starts the land rule"); the glyph is
+ * "separately named" and the sound keys no warning of it, so it sends no beat of an attack (under the card's
+ * name it would sound the card's tell a second time, as a pool). Each sends the body's own moment
+ * (`enemyBeat`, V2: "sent on the tick their slow patch is laid"). To undo: the two emits below.
+ * The land's rule is said on its hazard as the regulars' hand says it (`own.rule`, the rule's name; the
+ * owner's note of Dec 3, 2026, 9:09 AM MT), so that the regulars' count of the one cap holds the Wolf's snag.
+ */
+function seedPatch(state: State, ctx: Ctx, e: Enemy, bag: EliteBag, card: Card, patch: Patch, lock: Lock): void {
+  if (patch.at === 'stop' && bag.halt !== 0) return;
+  const tick = state.clock.tick;
+  const cap = state.meta.level.level >= patch.laterFrom ? patch.capLater : patch.cap;
+  if (patchesInPlay(state, patch) >= cap) return;
+  const own = (h: Hazard): boolean => h.ownerId === e.id && h.own['elite'] === true && h.own['cast'] === bag.cast;
+  const p = patch.at === 'stop' ? { x: e.pos.x, y: e.pos.y } : crossing(state.hazards.filter((h) => own(h) && h.phase !== 'spent' && h.own['form'] === 'shot'));
+  if (p === null) return;
+  bag.sites = (bag.sites ?? []).filter((s) => tick < s.until);
+  if (!siteFree(state, ctx, bag, p, patch.r)) return;
+  const others = state.hazards.filter((h) => h.phase !== 'spent' && !own(h));
+  if (others.some((h) => h.effect === 'slow' && shapeTouches(h.shape, p, patch.r))) return;
+  const wayRound = (sign: number): boolean => {
+    const sx = sign * -lock.uy;
+    const sy = sign * lock.ux;
+    const gap = { x: p.x + sx * (patch.r + patch.toSolid / 2), y: p.y + sy * (patch.r + patch.toSolid / 2) };
+    const free = ctx.modules.field.freePlace?.(state, ctx, gap, patch.toSolid / 2);
+    if (free !== undefined && (free.x !== gap.x || free.y !== gap.y)) return false;
+    if (others.some((h) => h.effect === 'slow' && shapeTouches(h.shape, gap, patch.toSolid / 2))) return false;
+    const rim = { x: p.x + sx * patch.r, y: p.y + sy * patch.r };
+    return !others.some((h) => h.effect === undefined && h.own['harm'] !== false && shapeTouches(h.shape, rim, patch.toDamage));
+  };
+  if (!wayRound(-1) && !wayRound(1)) return;
+  const liveAt = tick + patch.tell;
+  const endAt = liveAt + patch.live;
+  const h = addHazard(state, {
+    ownerId: e.id, owner: 'enemies', attack: card.name, card: card.heading, class: 'Graze', phase: 'tell', shape: { kind: 'circle', x: p.x, y: p.y, r: patch.r },
+    liveAt, endAt, once: false, raw: 0, effect: 'slow', share: ctx.data.number(patch.share), tellAt: tick,
+    own: { elite: true, form: 'patch', harm: false, g: 0, cast: bag.cast, flock: 0, m: { k: 'stand' }, patch: patch.of, stays: true, body: e.body, ...(patch.rule ? { rule: patch.of } : {}) },
+  });
+  bag.sites.push({ x: p.x, y: p.y, r: patch.r, until: endAt + patch.rest });
+  if (patch.rule) ctx.emit({ type: 'attackBeat', id: e.id, hazard: h.id, body: e.body, attack: patch.of, class: 'none', beat: 'tell', pos: { x: p.x, y: p.y }, liveAt });
+  ctx.emit({ type: 'enemyBeat', id: e.id, body: e.body, beat: patch.beat });
+}
+
+/** Where the lines of two shots cross, within what is open of each; null when they are not two or do not cross. */
+function crossing(shots: readonly Hazard[]): Vec | null {
+  if (shots.length !== 2) return null;
+  const a = shots[0]!.own['m'] as unknown as Motion;
+  const b = shots[1]!.own['m'] as unknown as Motion;
+  if (a.k !== 'sweep' || b.k !== 'sweep') return null;
+  // a.x + a.u s = b.x + b.u t, by the two lines' cross product; none when they run side by side.
+  const det = a.ux * b.uy - a.uy * b.ux;
+  if (det === 0) return null;
+  const dx = b.x - a.x;
+  const dy = b.y - a.y;
+  const s = (dx * b.uy - dy * b.ux) / det;
+  const t = (dx * a.uy - dy * a.ux) / det;
+  if (s < 0 || t < 0 || s > (a.open ?? a.len) || t > (b.open ?? b.len)) return null;
+  return { x: a.x + a.ux * s, y: a.y + a.uy * s };
+}
+
+/**
  * The brackets whose tell is over, once a tick: "At tell end recheck no rider or ground body overlaps ... If
  * either fails, go straight to harmless crumble; do not delay or displace anything. Otherwise ... its exact
  * footprint is solid" (ENEMIES-behaviours.md l.564). The solid is the field's (CONTRACT 3, S1, `raise`): it
@@ -1098,6 +1199,7 @@ function playOn(state: State, ctx: Ctx, e: Enemy, host: Host): HandSays {
       k.until = bag.until;
       strikeBegins(state, ctx, e, host, bag, card);
       if (card.spill && bag.lock) spillPools(state, ctx, e, host, bag, card, card.spill, bag.lock);
+      if (card.patch && card.patch.at === 'cross' && bag.act === 0 && bag.lock) seedPatch(state, ctx, e, bag, card, card.patch, bag.lock);
       // An act none of whose marks hurts strikes with no hazard (a call's births, a rally's links).
       if (!act.marks.some((m) => m.cls !== null)) bare(ctx, e, card.name, 'strike');
     }
@@ -1110,6 +1212,7 @@ function playOn(state: State, ctx: Ctx, e: Enemy, host: Host): HandSays {
       // What the card leaves along its wake, once its last strike is done.
       if (!more && card.pool && bag.lock) seedPools(state, ctx, e, host, bag, card, card.pool, bag.lock);
       if (!more && card.ridge && bag.lock) seedRidge(state, ctx, e, bag, card, card.ridge, bag.lock);
+      if (!more && card.patch && card.patch.at === 'stop' && bag.lock) seedPatch(state, ctx, e, bag, card, card.patch, bag.lock);
       if (more) {
         // A pivot before the next act of the card (l.112: "brief pivot settle between lunges").
         bag.st = 'pivot';
@@ -1134,6 +1237,7 @@ function playOn(state: State, ctx: Ctx, e: Enemy, host: Host): HandSays {
         // ("If Turnback Lance does not trigger, the single Sand Ridge attempts at the first rush's stop as usual", l.247).
         if (card.pool && bag.lock) seedPools(state, ctx, e, host, bag, card, card.pool, bag.lock);
         if (card.ridge && bag.lock) seedRidge(state, ctx, e, bag, card, card.ridge, bag.lock);
+        if (card.patch && card.patch.at === 'stop' && bag.lock) seedPatch(state, ctx, e, bag, card, card.patch, bag.lock);
         recover(ctx, e, host, bag, card, tick);
       }
     } else if (bag.st === 'chain' && tick >= bag.until) {
