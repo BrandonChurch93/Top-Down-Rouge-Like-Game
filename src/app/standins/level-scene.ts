@@ -28,8 +28,6 @@ export const createLevelScene: CreateLevelScene = (): LevelScene => {
       g.clear();
       g.rect(0, 0, width, height).fill({ color: ground });
       // The ground's grid, one line per L, so that riding shows.
-      const lines = new Graphics();
-      void lines;
       for (let x = Math.ceil(cx - state.view.w / 2); x <= cx + state.view.w / 2; x++) { const p = at({ x, y: cy }); g.rect(p.x, 0, 1, height).fill({ color: rider, alpha: 0.08 }); }
       for (let y = Math.ceil(cy - state.view.h / 2); y <= cy + state.view.h / 2; y++) { const p = at({ x: cx, y }); g.rect(0, p.y, width, 1).fill({ color: rider, alpha: 0.08 }); }
       for (const e of state.enemies) { const p = at(e.pos); g.circle(p.x, p.y, pxPerL / 4).fill({ color: foe }); }

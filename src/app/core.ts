@@ -1,10 +1,10 @@
 // The game without a canvas: the run on hand, the screen that stands, the window's layout, the inputs held
 // for the next step, the sound counts. src/app/game.ts puts the picture and the devices on it; the tests
 // and the headless checks drive it as it is.
-import { catalogue, frameStallPauseS, levels, soundCues } from '../data/index';
+import { frameStallPauseS } from '../data/index';
 import { mix32 } from '../core/rng';
 import type { WindowSpec } from '../core/window';
-import { buildData, hashState, newSaveStart, viewOf } from '../sim/contract/index';
+import { buildData, firstRideStart, newSaveStart, viewOf } from '../sim/contract/index';
 import type { CapRowName, InputBody, InputEvent, ReplayFile, RunStart, SimData, SimEvent, State } from '../sim/contract/index';
 import { freshRunUi, runScreen } from '../ui/flow';
 import type { RunUi, ScreenNow } from '../ui/flow';
@@ -14,6 +14,7 @@ import { windowRestS, windowSideChangeShare } from './open';
 import { buildModules, createSim, frame, frameRules, VIEW_UNITS_PER_L } from './rules';
 import type { FrameRules, Sim } from './rules';
 import { SoundCounts } from './sounds';
+import { cardsAreStub, withStandInCards } from './standins/modules';
 import { createStore } from './store';
 import type { Store } from './store';
 import type { Modules } from '../sim/contract/index';
@@ -62,6 +63,8 @@ export interface Core {
   stateHash(): string | null;
   replay(): ReplayFile | null;
   soundCounts(): Record<string, number>;
+  /** True while a hand opens by the app's stand-in and not by the rules' cards. */
+  standInCards(): boolean;
   /** Called after every step with the state and the step's events: the scene ticks with it. */
   onStep: ((state: State, events: readonly SimEvent[]) => void) | null;
   /** Called when a run starts: the scene is reset. */
@@ -74,9 +77,8 @@ export function createCore(options: CoreOptions): Core {
   const data = buildData();
   const store = createStore();
   const sounds = new SoundCounts();
-  const modules = options.modules ?? buildModules;
-  // A sound event the app counts must be one of the plan's list: a wrong id is a fault of the table, not a silent zero.
-  void soundCues;
+  // STAND-IN (src/app/standins/modules.ts): while the registry's cards are the stub, a hand opens by the app's own few lines.
+  const modules = options.modules ?? ((): Modules => withStandInCards(buildModules()));
   const rules: FrameRules = frameRules(data, frameStallPauseS());
   let win = options.window;
   let lay = layoutWindow(win);
@@ -122,11 +124,9 @@ export function createCore(options: CoreOptions): Core {
   function ride(first: boolean): void {
     const seed = oneSeed ?? (store.runsStarted() === 0 ? options.seed : mix32(options.seed + store.runsStarted()));
     oneSeed = null;
-    const land = levels[0]!;
-    // Ruling O1: the level's id is text; Phase 1 has the one level, the first of the first land.
-    const level = `LA${land.number}.${land.levels[0]!.level}` as RunStart['level'];
-    const loadout = { starter: catalogue['Armoury and build IDs']!.order[0]!, mount: catalogue['Stable']!.order[0]! };
-    const start = newSaveStart(level, loadout, viewNow());
+    // Ruling O1: the level's id is text; Phase 1 has the one level, the first of the first land, with the first loadout.
+    const base = firstRideStart(data);
+    const start = newSaveStart(base.level, base.loadout, viewNow());
     // Ruling O10: a run started from a screen never has the model's way on; newSaveStart leaves it off.
     start.firstRun = first;
     begin(start, seed, capRowOfWindow());
@@ -145,7 +145,7 @@ export function createCore(options: CoreOptions): Core {
     const run = state.run;
     const overlay = run.overlay;
     if (run.end !== null) {
-      if (control === 'run.result.retry') { if (last) { const again = last; store.setHasSave(true); ride(false); void again; } return 'screen'; }
+      if (control === 'run.result.retry') { store.setHasSave(true); ride(false); return 'screen'; }
       if (control === 'run.result.main_menu') { leaveRun(at('main_menu', 'saved')); return 'screen'; }
       return 'none';
     }
@@ -359,7 +359,7 @@ export function createCore(options: CoreOptions): Core {
     stateHash: () => (sim === null ? null : sim.hash()),
     replay: () => (sim === null ? null : sim.replay()),
     soundCounts: () => sounds.all(),
+    standInCards: () => options.modules === undefined && cardsAreStub(buildModules()),
   };
-  void hashState;
   return core;
 }

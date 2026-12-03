@@ -12,7 +12,7 @@ import type { Insets, WindowSpec } from '../core/window';
 import { bound } from '../ui/bind';
 import { compose } from '../ui/compose';
 import type { Composed } from '../ui/compose';
-import { hasLayout, loadLayout, loadedLayout } from '../ui/layouts';
+import { hasLayout, layoutMoments, loadLayout, loadedLayout } from '../ui/layouts';
 import { ScreenPainter, STAND_IN_FACE } from '../ui/paint';
 import { nameOf, words } from '../ui/words';
 import { referenceWindow, touchMin } from '../ui/window-rule';
@@ -35,11 +35,16 @@ export interface AppGame extends Game {
   readonly core: Core;
   standIns(): { scene: readonly SceneStandIn[]; screens: readonly SceneStandIn[] };
   seedNextRun(seed: number): void;
+  /** Every screen moment that has a layout, as "id/moment". */
+  moments(): string[];
+  /** The most steps after which a hand must have opened on what the registry holds: a minute of the wave clock and the delay of a hand, twice. */
+  handLimitSteps(): number;
   /** Press a control of the screen showing by its id, as a tap inside its box does. */
   pressControl(id: string): boolean;
 }
 
 const MS_PER_S = 1000;
+const S_PER_MIN = 60;
 const LIVE = ['hud', 'boss_bar', 'boss_warning', 'teach_captions'];
 const HAND = ['level_up', 'banish_confirm', 'chest', 'evolve_fuse_choice'];
 
@@ -306,10 +311,13 @@ export const createGame: CreateGame = (options): AppGame => {
       scene: scene.standIns(),
       screens: [
         { id: 'ui.face', what: `Every word is set in the browser's own "${STAND_IN_FACE}" face.`, endsWhen: 'The pipeline ships the font files of styles.json.' },
+        ...(core.standInCards() ? [{ id: 'app.cards', what: 'A hand opens once a minute of the wave clock with the first weapons of the catalogue, by src/app/standins/modules.ts over the stub of the cards.', endsWhen: 'buildModules() of src/sim/index.ts gives the real cards module.' }] : []),
         { id: 'ui.kit', what: 'Every part of the kit is a face drawn by code in a colour of the data; every picture is a plain plate; every icon but Pause is a ring.', endsWhen: 'The kit\'s cut pieces and the pictures are in the build.' },
       ],
     }),
     seedNextRun(seed) { core.seedNextRun(seed); },
+    moments: () => layoutMoments(),
+    handLimitSteps: () => 2 * Math.ceil((S_PER_MIN + core.data.number('card_input_delay_s')) * core.data.stepHz),
     pressControl(id) { refresh(); return core.act(id) !== 'none'; },
     destroy() {
       dead = true;

@@ -5,7 +5,7 @@
 import rules from '../data/ui/rules.json';
 import styles from '../data/ui/styles.json';
 import type { LayoutElement, LayoutFile } from './layouts';
-import { blockRect, designBox, hitRects, pinnedRect, referenceSize } from './window-rule';
+import { blockRect, hitRects, pinnedRect, referenceSize } from './window-rule';
 import type { Pin, Rect, WindowLayout } from './window-rule';
 
 export interface Paint { color: number; alpha: number }
@@ -189,7 +189,6 @@ export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOpt
     for (const child of el.children ?? []) walk(child, { x: rect.x, y: rect.y }, scale, a, false);
   }
 
-  void designBox;
   for (const el of file.elements) walk(el, { x: 0, y: 0 }, lay.pxPerUnit, 1, true);
   const live = found.map((f) => !f.covered && f.el.off !== true && !(f.el.state !== undefined && OFF_STATES.includes(f.el.state)));
   const hits = hitRects(lay, found.filter((_, i) => live[i]).map((f) => f.drawn), options.deviceScale);
