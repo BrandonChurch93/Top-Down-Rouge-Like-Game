@@ -102,13 +102,197 @@
     {
       "name": "death-3",
       "file": "keys/death-3.png"
+    },
+    {
+      "name": "edge-move-1",
+      "file": "edge/move-1.png"
+    },
+    {
+      "name": "edge-move-2",
+      "file": "edge/move-2.png"
+    },
+    {
+      "name": "edge-move-3",
+      "file": "edge/move-3.png"
+    },
+    {
+      "name": "edge-move-4",
+      "file": "edge/move-4.png"
+    },
+    {
+      "name": "edge-idle-1",
+      "file": "edge/idle-1.png"
+    },
+    {
+      "name": "edge-idle-2",
+      "file": "edge/idle-2.png"
+    },
+    {
+      "name": "edge-hit-1",
+      "file": "edge/hit-1.png"
+    },
+    {
+      "name": "edge-hit-2",
+      "file": "edge/hit-2.png"
+    },
+    {
+      "name": "edge-arrival-1",
+      "file": "edge/arrival-1.png"
+    },
+    {
+      "name": "edge-arrival-2",
+      "file": "edge/arrival-2.png"
+    },
+    {
+      "name": "edge-arrival-3",
+      "file": "edge/arrival-3.png"
+    },
+    {
+      "name": "edge-windup-1",
+      "file": "edge/windup-1.png"
+    },
+    {
+      "name": "edge-windup-2",
+      "file": "edge/windup-2.png"
+    },
+    {
+      "name": "edge-windup-3",
+      "file": "edge/windup-3.png"
+    },
+    {
+      "name": "edge-strike-1",
+      "file": "edge/strike-1.png"
+    },
+    {
+      "name": "edge-strike-2",
+      "file": "edge/strike-2.png"
+    },
+    {
+      "name": "edge-strike-3",
+      "file": "edge/strike-3.png"
+    },
+    {
+      "name": "edge-recovery-1",
+      "file": "edge/recovery-1.png"
+    },
+    {
+      "name": "edge-recovery-2",
+      "file": "edge/recovery-2.png"
+    },
+    {
+      "name": "edge-recovery-3",
+      "file": "edge/recovery-3.png"
+    },
+    {
+      "name": "edge-death-1",
+      "file": "edge/death-1.png"
+    },
+    {
+      "name": "edge-death-2",
+      "file": "edge/death-2.png"
+    },
+    {
+      "name": "edge-death-3",
+      "file": "edge/death-3.png"
+    },
+    {
+      "name": "flash-move-1",
+      "file": "flash/move-1.png"
+    },
+    {
+      "name": "flash-move-2",
+      "file": "flash/move-2.png"
+    },
+    {
+      "name": "flash-move-3",
+      "file": "flash/move-3.png"
+    },
+    {
+      "name": "flash-move-4",
+      "file": "flash/move-4.png"
+    },
+    {
+      "name": "flash-idle-1",
+      "file": "flash/idle-1.png"
+    },
+    {
+      "name": "flash-idle-2",
+      "file": "flash/idle-2.png"
+    },
+    {
+      "name": "flash-hit-1",
+      "file": "flash/hit-1.png"
+    },
+    {
+      "name": "flash-hit-2",
+      "file": "flash/hit-2.png"
+    },
+    {
+      "name": "flash-arrival-1",
+      "file": "flash/arrival-1.png"
+    },
+    {
+      "name": "flash-arrival-2",
+      "file": "flash/arrival-2.png"
+    },
+    {
+      "name": "flash-arrival-3",
+      "file": "flash/arrival-3.png"
+    },
+    {
+      "name": "flash-windup-1",
+      "file": "flash/windup-1.png"
+    },
+    {
+      "name": "flash-windup-2",
+      "file": "flash/windup-2.png"
+    },
+    {
+      "name": "flash-windup-3",
+      "file": "flash/windup-3.png"
+    },
+    {
+      "name": "flash-strike-1",
+      "file": "flash/strike-1.png"
+    },
+    {
+      "name": "flash-strike-2",
+      "file": "flash/strike-2.png"
+    },
+    {
+      "name": "flash-strike-3",
+      "file": "flash/strike-3.png"
+    },
+    {
+      "name": "flash-recovery-1",
+      "file": "flash/recovery-1.png"
+    },
+    {
+      "name": "flash-recovery-2",
+      "file": "flash/recovery-2.png"
+    },
+    {
+      "name": "flash-recovery-3",
+      "file": "flash/recovery-3.png"
+    },
+    {
+      "name": "flash-death-1",
+      "file": "flash/death-1.png"
+    },
+    {
+      "name": "flash-death-2",
+      "file": "flash/death-2.png"
+    },
+    {
+      "name": "flash-death-3",
+      "file": "flash/death-3.png"
     }
   ],
   "looks": [
     {
       "kind": "enemy",
       "look": "enemy_la1_boar_raider",
-      "form": "*",
+      "form": "regular",
       "sets": {
         "move": [
           "move-1",

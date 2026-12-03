@@ -4,7 +4,8 @@
 Run from the repository's root or from this folder: python3 assets-src/body-la1-boar-raider/cut-keys.py
 
 What it does, and nothing else:
-  1. reads keys.json: which key stands where on each sheet, left to right;
+  1. reads keys.json: which key stands where on each sheet, left to right ('cal' is the scale figure,
+     'unused' a pose of a kept sheet that is no key);
   2. splits a sheet into its poses at the columns that hold no paint (alpha), so nothing is cut by eye;
   3. scales the whole sheet by one factor, so that its first pose (asked as an unchanged copy of EN1-1)
      is as tall as EN1-1 on the approved sheet (keys.json, reference.heightPx): one scale a sheet, the
@@ -90,7 +91,7 @@ def main():
         cal = boxes[names.index('cal')]
         factor = ref_h / (cal[3] - cal[1])
         for name, ((x0, y0, x1, y1), part) in zip(names, parts):
-            if name == 'cal':
+            if name == 'cal' or name == 'unused':
                 continue
             w, h = max(1, round(part.width * factor)), max(1, round(part.height * factor))
             part = part.resize((w, h), Image.LANCZOS)

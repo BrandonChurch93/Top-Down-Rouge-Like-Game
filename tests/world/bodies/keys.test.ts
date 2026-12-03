@@ -47,7 +47,14 @@ describe('the Boar Raider\'s keys', () => {
     const names = part.frames.map((f) => f.name);
     expect(new Set(names).size).toBe(names.length);
     for (const f of part.frames) expect(existsSync(join(PART, f.file)), f.file).toBe(true);
-    expect(names.slice().sort()).toEqual(Object.keys(index.keys).sort());
+    // the keys, and for each of them the outline pair and the flash that derive.py makes of it
+    const keys = names.filter((n) => !n.startsWith('edge-') && !n.startsWith('flash-'));
+    expect(keys.slice().sort()).toEqual(Object.keys(index.keys).sort());
+    for (const k of keys) {
+      expect(names, k).toContain(`edge-${k}`);
+      expect(names, k).toContain(`flash-${k}`);
+    }
+    expect(names).toHaveLength(keys.length * 3);
   });
 
   it('cuts every key from a sheet of the tool that stands untouched beside it', () => {
@@ -103,6 +110,6 @@ describe('the Boar Raider\'s keys', () => {
   });
 
   it('is the boar of the data', () => {
-    expect(part.looks[0]).toMatchObject({ kind: 'enemy', look: 'enemy_la1_boar_raider' });
+    expect(part.looks[0]).toMatchObject({ kind: 'enemy', look: 'enemy_la1_boar_raider', form: 'regular' });
   });
 });

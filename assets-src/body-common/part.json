@@ -1,0 +1,17 @@
+{
+  "part": "body-common",
+  "pack": "common",
+  "size": {
+    "px": 240,
+    "L": 0.75,
+    "pick": "game-plan/BALANCE-feel.md l.222: the contact shadow of an enemy is 0.75 L wide; no setting holds it (read by src/world/bodies/plan-lines.mjs). The picture is made at 320 px a L, four times the wide window, the pack's working size."
+  },
+  "anchor": "centre",
+  "alpha": "asis",
+  "frames": [
+    {
+      "name": "shadow",
+      "file": "shadow.png"
+    }
+  ]
+}
