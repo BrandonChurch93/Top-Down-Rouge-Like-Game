@@ -5,9 +5,9 @@
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { FOLDER, PLAN, README, readme, readmeEntries, replaysNamed, viewsSet, windowsOfUnit } from '../../tools/judged.mjs';
+import { FOLDER, MOVING, PLAN, README, movedWords, readme, readmeEntries, replaysNamed, viewMoves, viewsSet, windowsOfUnit } from '../../tools/judged.mjs';
 import { FINDERS } from '../../tools/lib/judged-find.mjs';
-import { SCREEN_LISTS, endScreen, factsOf, fileWord, replayName, windowStart } from '../../tools/lib/judged-ride.mjs';
+import { SCREEN_LISTS, WAY_OUT_FILE, WAY_OUT_KEYS, endScreen, factsOf, fileWord, readWayOutWords, replayName, rideReadings, wayOutOf, wayOutReading, wayOutWords, windowStart } from '../../tools/lib/judged-ride.mjs';
 import { CLIP, configWindows, kindOf, replayFitsWindow, viewLacks } from '../../tools/lib/views-read.mjs';
 import { JUDGED_DIR, REPLAY_DIR, REPLAY_DIRS, committedReplays } from '../../tools/lib/replay-run.mjs';
 import * as sim from '../../src/sim/index';
@@ -113,11 +113,47 @@ describe('a unit\'s views once set', () => {
   });
 
   it('names the replays of the folder that the config\'s views name, each once', () => {
+    // The config with no view set (the real one may hold views set by the command): it names no replay.
     const next: Config = structuredClone(cfg);
+    for (const u of Object.values(next.units)) u.views = Object.fromEntries(Object.keys(u.views).map((name) => [name, null]));
     expect(replaysNamed(next, FOLDER)).toEqual([]);
     next.units[unit]!.views = set;
     expect(replaysNamed(next, FOLDER)).toEqual([ride.name]);
     expect(replaysNamed(next, 'another-folder')).toEqual([]);
+  });
+
+  describe('what moved when a unit is set again', () => {
+  const seconds = Object.keys(set).filter((n) => typeof set[n]!.second === 'number');
+  const [first] = seconds as [string];
+  const now = { dataHash: data.hash, buildCommit: 'abc1234' };
+  const short = data.hash.slice(0, 12);
+
+  it('says no move of a first value, nor of a view found where it stood', () => {
+    expect(viewMoves(Object.fromEntries(Object.keys(set).map((name) => [name, null])), set)).toEqual([]);
+    expect(viewMoves(set, structuredClone(set))).toEqual([]);
+  });
+
+  it('names each view that moved, a field a move, in the order of the fields', () => {
+    const later = structuredClone(set);
+    const was = later[first]!.second as number;
+    later[first]!.second = was + 1;
+    later[first]!.end = 'Defeat';
+    expect(MOVING.indexOf('second')).toBeLessThan(MOVING.indexOf('end'));
+    expect(viewMoves(set, later)).toEqual([`${first}: second ${was} to ${was + 1}, end none to Defeat`]);
+  });
+
+  it('says whether the data set and the build are those of the replays before, and what moved of the views', () => {
+    const same = movedWords(set, structuredClone(set), [now], now) as string;
+    expect(same).toBe(`the data set is the one of the replays before (${short}), the build too (abc1234); every view was found again by its rule where it stood`);
+    const other = 'f'.repeat(data.hash.length);
+    const later = structuredClone(set);
+    later[first]!.window = 'elsewhere';
+    const moved = movedWords(set, later, [{ dataHash: other, buildCommit: 'old0001' }, { dataHash: other }], now) as string;
+    expect(moved).toContain(`the data set moved from ${other.slice(0, 12)} to ${short}`);
+    expect(moved).toContain('the build moved from old0001, not said to abc1234');
+    expect(moved).toContain(`views moved: ${first}: window ${String(set[first]!.window)} to elsewhere`);
+    expect(movedWords(set, later, [], now)).toMatch(/^the replays before it are gone; views moved/);
+  });
   });
 });
 
@@ -266,5 +302,66 @@ describe('the screen a ride ends on', () => {
 
   it('refuses a ride that is not over', async () => {
     await expect(endScreen(rules, io, { run: { end: null } })).rejects.toThrow(/is not over/);
+  });
+});
+
+// Keep a way out as a ride tells it (the lead's order of Dec 3, 2026, 7:12 AM MT). The counts here are made
+// up from the keys' places in their list: no number of the game, and no ride.
+describe('the way-out reading of a ride', () => {
+  const keys = WAY_OUT_KEYS as string[];
+  const counts = Object.fromEntries(keys.map((key, i) => [key, i + 1])) as Record<string, number>;
+  const reading = wayOutReading(counts) as { asked: number; begun: number; cancelled: number; begunWithNone: number; delayed: number };
+
+  it('counts a start by its end: the starts that asked are those begun, cancelled and begun with no way out, and the delayed are of them', () => {
+    expect(keys).toEqual(['begun', 'delayed', 'cancelled', 'begunWithNone']);
+    expect(reading).toEqual({ ...counts, asked: counts.begun! + counts.cancelled! + counts.begunWithNone! });
+    expect(() => wayOutReading({ ...counts, delayed: -1 })).toThrow(/delayed/);
+    expect(() => wayOutReading({ ...counts, begun: 0.5 })).toThrow(/begun/);
+    expect(() => wayOutReading({})).toThrow(/whole number/);
+  });
+
+  it('reads what the rider\'s file tells of a state, once, and says null on a tree with no such file or function', async () => {
+    const asked: string[] = [];
+    let calls = 0;
+    const rules = { load: async (file: string) => { asked.push(file); return { wayOutCounts: (state: { told: Record<string, number> }) => { calls += 1; return state.told; } }; } };
+    expect(await wayOutOf(rules, { has: () => true }, { told: counts })).toEqual(reading);
+    expect(asked).toEqual([WAY_OUT_FILE]);
+    expect(calls).toBe(1);
+    expect(await wayOutOf(rules, { has: () => false }, { told: counts })).toBeNull();
+    expect(asked).toHaveLength(1);
+    expect(await wayOutOf({ load: async () => ({}) }, { has: () => true }, { told: counts })).toBeNull();
+  });
+
+  it('writes the reading as a line under the ride\'s replay and reads the same numbers back from it', () => {
+    const line = wayOutWords(reading) as string;
+    expect(line.startsWith('  - ')).toBe(true);
+    expect(line).toContain(WAY_OUT_FILE);
+    expect(readWayOutWords(line)).toEqual(reading);
+    expect(readWayOutWords(wayOutWords(null))).toBeNull();
+    expect(readWayOutWords('  - Seeds passed over, in every window at once: none.')).toBeUndefined();
+  });
+
+  it('stands in the folder\'s README under each replay ridden with it, and is read back with the ride\'s level, rider, seed and window', () => {
+    const hz = data.stepHz;
+    const [aWindow, otherWindow, third] = windowNames as [string, string, string];
+    const rideOf = (window: string, more: Record<string, unknown>) => ({
+      name: replayName(level, 'none', 1, window), level, rider: 'none', seed: 1, window, capRow: 'computer', passedOver: [],
+      replay: { dataHash: data.hash, steps: hz, checkpoints: [{}], end: { route: 'clear', tick: hz } }, ...more,
+    });
+    const read = rideOf(aWindow, { wayOut: reading, passedOver: ['seed 0: w: x still1 (r): never'] });
+    const notRead = rideOf(otherWindow, { wayOut: null });
+    const before = rideOf(third, {});
+    const text = readme([read, notRead, before], {}, hz, 'abc1234', data.hash) as string;
+    const entries = readmeEntries(text) as Map<string, string[]>;
+    expect(entries.get(read.name)).toHaveLength(3);
+    expect(entries.get(read.name)![1]).toBe(wayOutWords(reading));
+    expect(entries.get(notRead.name)).toEqual([expect.any(String), wayOutWords(null)]);
+    expect(entries.get(before.name)).toHaveLength(1);
+    const rides = rideReadings(text) as { name: string; level: string; rider: string; seed: number; window: string; wayOut?: unknown }[];
+    expect(rides).toHaveLength(3);
+    expect(rides.find((r) => r.name === read.name)).toEqual({ name: read.name, level, rider: 'none', seed: 1, window: aWindow, wayOut: reading });
+    expect(rides.find((r) => r.name === notRead.name)!.wayOut).toBeNull();
+    expect(rides.find((r) => r.name === before.name)!.wayOut).toBeUndefined();
+    expect(rideReadings('# nothing')).toEqual([]);
   });
 });
