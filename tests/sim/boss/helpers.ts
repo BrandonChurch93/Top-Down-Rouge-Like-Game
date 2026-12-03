@@ -17,6 +17,8 @@ export interface Calls {
   killed: { id: number; weapon: DataId | null }[];
   spawned: SpawnRequest[];
   withdrawals: number;
+  /** The tick of each call of the director's withdrawal. */
+  withdrawnAt: number[];
   resumes: number;
   xp: { amount: number; source: string }[];
   placed: GroundThing[];
@@ -44,7 +46,7 @@ const STUB_XP_NEED = 12;
 export const TEST_WEAPON: DataId = 'test-weapon';
 
 export function bossFixture(with_: { rider?: boolean } = {}): BossFixture {
-  const calls: Calls = { removed: [], killed: [], spawned: [], withdrawals: 0, resumes: 0, xp: [], placed: [], gold: [], handsOpened: 0, chestsDropped: 0, chests: [], fieldDrops: 0 };
+  const calls: Calls = { removed: [], killed: [], spawned: [], withdrawals: 0, withdrawnAt: [], resumes: 0, xp: [], placed: [], gold: [], handsOpened: 0, chestsDropped: 0, chests: [], fieldDrops: 0 };
   const stubs = stubModules();
   const modules: Partial<Modules> = {
     boss,
@@ -65,8 +67,9 @@ export function bossFixture(with_: { rider?: boolean } = {}): BossFixture {
     },
     director: {
       ...stubs.director,
-      withdrawElites() {
+      withdrawElites(state) {
         calls.withdrawals += 1;
+        calls.withdrawnAt.push(state.clock.tick);
       },
       resume() {
         calls.resumes += 1;
