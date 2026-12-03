@@ -164,7 +164,7 @@ function floors(pxPerPt: number, radii: number[]): Record<string, number>[] {
   for (const r of radii) {
     const hit = lay({ ...blankItem(), kind: 'hazard', look: hazardLook('circle', 'Hit'), form: 'tell', t: 0.5, size: r }).find((p) => p.sx === r && p.shape !== 'disc' && p.shape !== 'discBig')!;
     const warn = lay({ ...blankItem(), kind: 'warning', look: 'circle', form: 'tell', t: 0.5, size: r }).find((p) => p.sx === r && p.shape !== 'disc' && p.shape !== 'discBig')!;
-    const wall = lay({ ...blankItem(), kind: 'arena', form: 'fight', flags: FLAG.set, size: r }).find((p) => p.sx === r)!;
+    const wall = lay({ ...blankItem(), kind: 'arena', form: 'fight', flags: FLAG.set, t: 1, size: r }).find((p) => p.sx === r)!;
     const band = lay({ ...blankItem(), kind: 'arena', form: 'warning', size: r })[0]!;
     out.push({
       radiusL: r, pxPerL,
@@ -185,9 +185,9 @@ const sceneDev = {
   width, height,
   zoom,
   floors,
-  /** The pixels of one point of the screen, told to the scene (the contract has no word for it yet). */
+  /** The pixels of one point of the screen, told to the scene as the app tells it: by resize. */
   pointScale(pxPerPt: number): void {
-    (scene as LevelView).setPointScale(pxPerPt);
+    scene.resize(width, height, pxPerPt);
   },
   load,
   startRun,
