@@ -1,0 +1,60 @@
+{
+  "part": "fx-greatsword",
+  "pack": "common",
+  "size": {
+    "px": 300,
+    "setting": "w_greatsword_radius_L_evolved"
+  },
+  "anchor": [
+    512,
+    512
+  ],
+  "alpha": "asis",
+  "frames": [
+    {
+      "name": "cut-110-1",
+      "file": "pieces/cut-110-1.png",
+      "from": "original/t1_swing.png"
+    },
+    {
+      "name": "cut-110-2",
+      "file": "pieces/cut-110-2.png",
+      "from": "original/t1_swing.png"
+    },
+    {
+      "name": "cut-110-3",
+      "file": "pieces/cut-110-3.png",
+      "from": "original/t1_swing.png"
+    },
+    {
+      "name": "cut-120-1",
+      "file": "pieces/cut-120-1.png",
+      "from": "original/t1_swing.png"
+    },
+    {
+      "name": "cut-120-2",
+      "file": "pieces/cut-120-2.png",
+      "from": "original/t1_swing.png"
+    },
+    {
+      "name": "cut-120-3",
+      "file": "pieces/cut-120-3.png",
+      "from": "original/t1_swing.png"
+    },
+    {
+      "name": "cut-125-1",
+      "file": "pieces/cut-125-1.png",
+      "from": "original/t1_swing.png"
+    },
+    {
+      "name": "cut-125-2",
+      "file": "pieces/cut-125-2.png",
+      "from": "original/t1_swing.png"
+    },
+    {
+      "name": "cut-125-3",
+      "file": "pieces/cut-125-3.png",
+      "from": "original/t1_swing.png"
+    }
+  ]
+}
