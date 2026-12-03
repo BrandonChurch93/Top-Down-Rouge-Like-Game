@@ -81,9 +81,10 @@ interface ElitePlace { tick: number; x: number; y: number; radius: number; body:
 /**
  * An elite going off at a boss's warning: from where he stood, straight the way of the edge that was nearest.
  * `x`, `y` is his place at the tick `at`, `px`, `py` his place at the tick before it: a picture between two
- * ticks lies between the two, as every body lies between its `prev` and its `pos`.
+ * ticks lies between the two, as every body lies between its `prev` and its `pos`. `end` is the tick he is
+ * forgotten at: the warning's end as the rules hold it, so the tick before it is the last he is drawn at.
  */
-interface Going { id: number; born: number; x: number; y: number; dx: number; dy: number; px: number; py: number; at: number; radius: number; body: string; form: Enemy['form']; facing: -1 | 1 }
+interface Going { id: number; born: number; end: number; x: number; y: number; dx: number; dy: number; px: number; py: number; at: number; radius: number; body: string; form: Enemy['form']; facing: -1 | 1 }
 
 /** The rules' view at a tick, as the model keeps it. */
 interface ViewAt { tick: number; x: number; y: number; w: number; h: number; zoom: number }
@@ -240,7 +241,7 @@ export class SceneModel {
     // step of this tick toward the edge of the view as it stands now. Then each living elite's place
     // at this tick, kept for the tick he is taken off at (the event says his id and not where he stood).
     let going = 0;
-    for (const g of this.goings) if (now - g.born < this.goingLasts) this.goings[going++] = g;
+    for (const g of this.goings) if (now < g.end) this.goings[going++] = g;
     this.goings.length = going;
     for (const g of this.goings) this.stepGoing(g, state, now);
     for (const e of state.enemies) {
@@ -371,8 +372,13 @@ export class SceneModel {
     if (right < least) { least = right; dx = 1; dy = 0; }
     if (up < least) { least = up; dx = 0; dy = -1; }
     if (down < least) { dx = 0; dy = 1; }
+    // The tick his going is done at: the end of the warning as the rules hold it (BossFight.warningUntil),
+    // whichever tick of the warning he is taken off at; where the state shows no warning under way, the
+    // warning's length after he was taken (kinds.ts, eliteGoing, lastS).
+    const fight = state.boss;
+    const end = fight !== null && fight.stage === 'warning' && fight.warningUntil > tick ? fight.warningUntil : tick + this.goingLasts;
     this.goings.push({
-      id, born: tick, x: place.x, y: place.y, px: place.x, py: place.y, at: tick, dx, dy, radius: place.radius, body: place.body, form: place.form,
+      id, born: tick, end, x: place.x, y: place.y, px: place.x, py: place.y, at: tick, dx, dy, radius: place.radius, body: place.body, form: place.form,
       facing: dx < 0 ? -1 : dx > 0 ? 1 : place.facing,
     });
   }
@@ -382,7 +388,7 @@ export class SceneModel {
    * counted to the edge of the rules' view as it stands at this tick, not as it stood when he was taken off:
    * through the warning the camera eases out for the ring and goes with the rider, so an edge kept from the
    * first tick can lie inside the picture at the end (the manager's bound of Dec 2, 2026, 11:38 PM MT: no
-   * going ends in sight). At the last tick he is drawn, the tick before the warning's length is out, he does
+   * going ends in sight). At the last tick he is drawn, the tick before the warning ends, he does
    * all that is left of his way, whatever the camera did.
    * PICK (game-plan/ENEMIES-elites.md l.19, "off the nearest edge", says not how far off): his middle ends a
    * body's width past the edge, so the whole of him is out with half a body to spare.
@@ -398,7 +404,7 @@ export class SceneModel {
     const dt = stepSeconds();
     // The seconds he has gone by a tick: none in the halt.
     const gone = (tick: number): number => Math.max(0, (tick - g.born) * dt - by.haltS);
-    const last = g.born + this.goingLasts - 1;
+    const last = g.end - 1;
     const fromX = g.x;
     const fromY = g.y;
     const goes = gone(now) - gone(g.at);

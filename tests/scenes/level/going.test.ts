@@ -5,7 +5,7 @@
 // Every expected number is read from the data or worked out here from the state, apart from the model's own sums.
 import { describe, expect, it } from 'vitest';
 import config from 'virtual:showcase-config';
-import { settingNumber } from '../../../src/data/index';
+import { proseNumber, settingNumber } from '../../../src/data/index';
 import { stepSeconds, ticksOf } from '../../../src/sim/contract/index';
 import type { Enemy, SimEvent, State } from '../../../src/sim/contract/index';
 import { demoScene } from '../../../src/scenes/level/dev/demo-state';
@@ -197,101 +197,139 @@ describe('the going of an elite at a boss\'s warning', () => {
     expect(Math.sin(it.angle)).toBeCloseTo(WAY.up.dy, 12);
   });
 
-  it('ends no going in sight: at the warning\'s end no going elite is inside the view, however the camera eased out and went with the rider, in the four windows', () => {
+  it('ends no going in sight: at the warning\'s end no going elite is inside the view, taken at the warning\'s first tick or at its field clear, however the camera eased out and went with the rider, in the four windows', () => {
     const dt = stepSeconds();
     const ease = ticksOf(settingNumber('boss_camera_ease_s'));
     const stride = settingNumber('knight_ride_speed_L_s') * dt;
     const windows = Object.keys(config.windows).filter((k) => typeof config.windows[k] === 'object');
     expect(windows.length).toBe(Object.keys(WINDOW_SHAPES).length);
+    // The tick of the warning he is taken off at: its first (the manager's ruling of Dec 2, 2026, 11:57 PM MT,
+    // for trial t21), and the tick the field clears, where the rules take him today (src/sim/boss, clearAt).
+    const TAKEN = [0, ticksOf(proseNumber('boss_warning_field_clears_at_s'))];
+    expect(TAKEN[1]).toBeGreaterThan(0);
+    expect(TAKEN[1]! + halt).toBeLessThan(lasts);
     // The rider's way through the warning: none, after the elite, away from him, across his way.
     const RIDES = ['still', 'after', 'away', 'across'] as const;
     let ran = 0;
     let kept = 0;
     let offs = 0;
+    const seen = TAKEN.map(() => 0);
     for (const n of windows) {
       expect(WINDOW_SHAPES[n], `the window ${n} is one of the four`).toBeDefined();
       for (const edge of EDGES) {
         for (const form of ELITE_FORMS) {
           for (const ride of RIDES) {
             for (const reduce of [false, true]) {
-              const dev = demoScene(aspectOf(n));
-              const state = dev.state;
-              const e = state.enemies.find((o) => o.form === form)!;
-              putNear(state, e, edge);
-              const model = new SceneModel();
-              model.setReduceMotion(reduce);
-              model.tick(state, []);
-              const base = { w: state.view.w, h: state.view.h };
-              // The most this window zooms out for a ring (work/CAMERA.md rule 2: the cap by its shape).
-              const cap = settingNumber(base.h > base.w ? 'boss_camera_phone_portrait_max_zoom_out' : 'boss_camera_max_zoom_out');
-              const first = { x: state.view.x, y: state.view.y };
-              const way = WAY[edge];
-              const go = ride === 'still' ? { dx: 0, dy: 0 } : ride === 'after' ? way : ride === 'away' ? { dx: -way.dx, dy: -way.dy } : { dx: way.dy, dy: way.dx };
-              // Where the going of the first tick's edge would end: a body's width past the edge as it stood then.
-              const least = inside(state, e.pos.x, e.pos.y);
-              const oldEnd = { x: e.pos.x + way.dx * (least[edge] + 2 * e.radius), y: e.pos.y + way.dy * (least[edge] + 2 * e.radius) };
-              const radius = e.radius;
-              const id = e.id;
-              const born = ++state.clock.tick;
-              let events: SimEvent[] = [withdraw(state, e)];
-              let seenGoing = 0;
-              let listedBefore = true;
-              for (let k = 0; k < lasts; k++) {
-                state.clock.tick = born + k;
-                // The view of this tick: the zoom eases out to the cap over boss_camera_ease_s, or steps to it
-                // at the warning's first tick under Reduce motion; the centre goes with the rider.
-                const zoom = reduce ? cap : 1 + (cap - 1) * Math.min(1, k / ease);
-                state.view.zoom = zoom;
-                state.view.w = base.w * zoom;
-                state.view.h = base.h * zoom;
-                state.view.x = first.x + go.dx * stride * k;
-                state.view.y = first.y + go.dy * stride * k;
-                model.tick(state, events);
-                events = [];
-                const listed = shown(model, state, id, 1) !== undefined;
-                if (listed) seenGoing++;
-                else if (listedBefore) {
-                  // He went off in this tick. In the last picture of it that lists him (found by halving,
-                  // from the tick's start, where he is listed as at the end of the tick before) the whole of
-                  // his body is outside the picture: he is not taken away in sight.
-                  let lo = 0;
-                  let hi = 1;
-                  expect(shown(model, state, id, lo), `${n}, ${edge}, ${form}, ${ride}, reduce ${reduce}: listed at the start of tick ${k}`).toBeDefined();
-                  for (let i = 0; i < HALVINGS; i++) {
-                    const mid = (lo + hi) / 2;
-                    if (shown(model, state, id, mid)) lo = mid;
-                    else hi = mid;
+              for (const [t, taken] of TAKEN.entries()) {
+                const what = `${n}, ${edge}, ${form}, ${ride}, reduce ${reduce}, taken at tick ${taken} of the warning`;
+                const dev = demoScene(aspectOf(n));
+                const state = dev.state;
+                const e = state.enemies.find((o) => o.form === form)!;
+                putNear(state, e, edge);
+                const model = new SceneModel();
+                model.setReduceMotion(reduce);
+                model.tick(state, []);
+                const base = { w: state.view.w, h: state.view.h };
+                // The most this window zooms out for a ring (work/CAMERA.md rule 2: the cap by its shape).
+                const cap = settingNumber(base.h > base.w ? 'boss_camera_phone_portrait_max_zoom_out' : 'boss_camera_max_zoom_out');
+                const first = { x: state.view.x, y: state.view.y };
+                const near = WAY[edge];
+                const go = ride === 'still' ? { dx: 0, dy: 0 } : ride === 'after' ? near : ride === 'away' ? { dx: -near.dx, dy: -near.dy } : { dx: near.dy, dy: near.dx };
+                const radius = e.radius;
+                const id = e.id;
+                // The warning: from the next tick, for its length, as the rules hold it.
+                const starts = state.clock.tick + 1;
+                state.boss = { ...state.boss!, stage: 'warning', warningUntil: starts + lasts };
+                let way: { dx: number; dy: number } = near;
+                let oldEnd = { x: 0, y: 0 };
+                let seenGoing = 0;
+                let listedBefore = false;
+                for (let k = 0; k < lasts; k++) {
+                  state.clock.tick = starts + k;
+                  // The view of this tick: the zoom eases out to the cap over boss_camera_ease_s, or steps to it
+                  // at the warning's first tick under Reduce motion; the centre goes with the rider.
+                  const zoom = reduce ? cap : 1 + (cap - 1) * Math.min(1, k / ease);
+                  state.view.zoom = zoom;
+                  state.view.w = base.w * zoom;
+                  state.view.h = base.h * zoom;
+                  state.view.x = first.x + go.dx * stride * k;
+                  state.view.y = first.y + go.dy * stride * k;
+                  if (k < taken) { model.tick(state, []); continue; }
+                  if (k === taken) {
+                    // The edge nearest as the view stands at this tick, of two equal the first in the order of
+                    // EDGES; and where a going to that edge as it stands now would end, a body's width past it.
+                    const least = inside(state, e.pos.x, e.pos.y);
+                    let nearest: Edge = EDGES[0];
+                    for (const other of EDGES) if (least[other] < least[nearest]) nearest = other;
+                    way = WAY[nearest];
+                    oldEnd = { x: e.pos.x + way.dx * (least[nearest] + 2 * radius), y: e.pos.y + way.dy * (least[nearest] + 2 * radius) };
+                    model.tick(state, [withdraw(state, e)]);
+                    const it = shown(model, state, id, 1);
+                    if (it) {
+                      expect(Math.cos(it.angle), what).toBeCloseTo(way.dx, 12);
+                      expect(Math.sin(it.angle), what).toBeCloseTo(way.dy, 12);
+                    }
+                    // Taken at the warning's first tick he stood a body's half inside the view: he is listed.
+                    if (taken === 0) expect(it, what).toBeDefined();
+                    listedBefore = it !== undefined;
+                    if (listedBefore) seenGoing++;
+                    continue;
                   }
-                  const it = shown(model, state, id, lo)!;
-                  const cam = model.camera;
-                  const past = way.dx !== 0 ? way.dx * (it.x - cam.x) - cam.w / 2 : way.dy * (it.y - cam.y) - cam.h / 2;
-                  expect(past, `${n}, ${edge}, ${form}, ${ride}, reduce ${reduce}: his body is past the edge when he is taken away, tick ${k}`).toBeGreaterThan(radius);
-                  offs++;
+                  model.tick(state, []);
+                  const listed = shown(model, state, id, 1) !== undefined;
+                  if (listed) seenGoing++;
+                  else if (listedBefore) {
+                    // He went off in this tick. In the last picture of it that lists him (found by halving,
+                    // from the tick's start, where he is listed as at the end of the tick before) the whole of
+                    // his body is outside the picture: he is not taken away in sight.
+                    let lo = 0;
+                    let hi = 1;
+                    expect(shown(model, state, id, lo), `${what}: listed at the start of tick ${k}`).toBeDefined();
+                    for (let i = 0; i < HALVINGS; i++) {
+                      const mid = (lo + hi) / 2;
+                      if (shown(model, state, id, mid)) lo = mid;
+                      else hi = mid;
+                    }
+                    const it = shown(model, state, id, lo)!;
+                    const cam = model.camera;
+                    // Past his own edge, or past another the view left him behind at: how far his middle lies
+                    // outside the picture, side to side or top to bottom.
+                    const past = Math.max(Math.abs(it.x - cam.x) - cam.w / 2, Math.abs(it.y - cam.y) - cam.h / 2);
+                    expect(past, `${what}: his body is past the edge when he is taken away, tick ${k}`).toBeGreaterThan(radius);
+                    offs++;
+                  }
+                  listedBefore = listed;
                 }
-                listedBefore = listed;
+                // The warning's end: the end of the tick before the one the rules hold for it. None is listed,
+                // and so none is drawn.
+                expect(state.clock.tick).toBe(state.boss.warningUntil - 1);
+                expect(listedBefore, `${what}: off at the warning's end`).toBe(false);
+                expect(copy(model.list(state, 1)).filter((it) => (it.flags & FLAG.leaving) !== 0), what).toEqual([]);
+                if (seenGoing > 0) seen[t]!++;
+                // Whether a going to the edge as it stood when he was taken would have left him in the picture at the end.
+                const end = inside(state, oldEnd.x, oldEnd.y);
+                if (Math.min(end.left, end.right, end.up, end.down) > -radius) kept++;
+                // The tick the warning ends at: forgotten.
+                state.clock.tick = state.boss.warningUntil;
+                model.tick(state, []);
+                expect(shown(model, state, id, 0)).toBeUndefined();
+                ran++;
               }
-              expect(listedBefore, `${n}, ${edge}, ${form}, ${ride}, reduce ${reduce}: off at the warning's end`).toBe(false);
-              // The warning's end: the end of his last tick. None is listed, and so none is drawn.
-              expect(copy(model.list(state, 1)).filter((it) => (it.flags & FLAG.leaving) !== 0), `${n}, ${edge}, ${form}, ${ride}, reduce ${reduce}`).toEqual([]);
-              expect(seenGoing, 'he is seen going before he is off').toBeGreaterThan(0);
-              // Whether the edge kept from the first tick would have left him in the picture at the end.
-              const end = inside(state, oldEnd.x, oldEnd.y);
-              if (Math.min(end.left, end.right, end.up, end.down) > -radius) kept++;
-              // The tick after: forgotten.
-              state.clock.tick = born + lasts;
-              model.tick(state, []);
-              expect(shown(model, state, id, 0)).toBeUndefined();
-              ran++;
             }
           }
         }
       }
     }
-    expect(ran).toBe(windows.length * EDGES.length * ELITE_FORMS.length * RIDES.length * [false, true].length);
-    // The test bites: in some of these an edge kept from the first tick would have ended him in sight.
+    const each = windows.length * EDGES.length * ELITE_FORMS.length * RIDES.length * [false, true].length;
+    expect(ran).toBe(each * TAKEN.length);
+    // Taken at the warning's first tick every one is seen going before he is off; taken later, those the
+    // view had not left behind already.
+    expect(seen[0]).toBe(each);
+    expect(seen[1]).toBeGreaterThan(0);
+    // The test bites: in some of these a going to the edge as it stood when he was taken would have ended in sight.
     expect(kept).toBeGreaterThan(0);
-    // Each of them went off at least once (one the view grew over again goes off again).
-    expect(offs).toBeGreaterThanOrEqual(ran);
+    // Every one that was seen going went off in sight of the test at least once.
+    expect(offs).toBeGreaterThanOrEqual(seen[0]!);
   });
 
   it('draws him with no health mark and with the gold cue of his going, two points ahead of him', () => {
