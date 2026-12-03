@@ -727,6 +727,7 @@ function shatter(state: State, ctx: Ctx, e: Enemy, host: Host, bag: EliteBag, ca
   bag.hz = bag.hz.filter((rec) => rec.cast !== bag.cast);
   // No card that plants a thing lays a mark of its cast late: `bag.later` holds none of it to drop.
   k.hz = -1;
+  snap(state, ctx, e, bag);
   host.unlink(e);
   forget(bag);
   unplant(state, host, bag);
@@ -783,9 +784,8 @@ function strikeBegins(state: State, ctx: Ctx, e: Enemy, host: Host, bag: EliteBa
  * while fewer than the count are linked is linked to the zone's end.
  * PICK (l.20 pauses "the elite, all its clocks, and its marks" on a freeze and names no planted zone): the zone
  * is the staff's, not a clock of the body; it runs on while she is held, as the links the module keeps do.
- * WAITS: "links break if a regular leaves 3.20 L" (l.275): the Host ends every link of a body or none.
  */
-function tendZone(state: State, e: Enemy, host: Host, bag: EliteBag): void {
+function tendZone(state: State, ctx: Ctx, e: Enemy, host: Host, bag: EliteBag): void {
   const z = bag.zone;
   if (!z) return;
   if (state.clock.tick >= z.until) {
@@ -796,7 +796,10 @@ function tendZone(state: State, e: Enemy, host: Host, bag: EliteBag): void {
   // "Links break if a regular leaves 3.20 L" (l.275): the host lets go of the bodies that stand out of the zone,
   // those alone (Host.unlink with targets, ../frame.ts); a body that comes back in is a body that comes in.
   const out = held.filter((o) => hypot(o.pos.x - z.x, o.pos.y - z.y) > z.r);
-  if (out.length > 0) host.unlink(e, out);
+  if (out.length > 0) {
+    snap(state, ctx, e, bag, out);
+    host.unlink(e, out);
+  }
   bag.rallied = held.filter((o) => !out.includes(o)).map((o) => o.id);
   const room = z.targets - bag.rallied.length;
   if (room <= 0) return;
@@ -821,6 +824,23 @@ function refresh(state: State, ctx: Ctx, e: Enemy, host: Host, bag: EliteBag): v
   // CONTRACT 3, V2: 'cadence', "once a cast, on the tick of its refresh pulse (l.554)" (events.ts, ENEMY_BEATS;
   // SOUND.md l.577: "every 1.50 s while the rally holds"): sent when the pulse finds a link to refresh.
   ctx.emit({ type: 'enemyBeat', id: e.id, body: e.body, beat: 'cadence' });
+}
+
+/**
+ * A link is cut before its time while its caster lives: the contract's moment 'linksSnap' (contract 3, V2,
+ * events.ts ENEMY_BEATS; the mapper's row O451: a beat of the second hand's cards is the hand's to send), said
+ * before the host lets go. The plan cuts a link so on three lines: l.57 ("active Shield-Wall Rally links snap
+ * immediately"), l.542 ("any active `Harmonic Cadence` rally links on LA8 statues snap instantly") and l.275
+ * ("links break if a regular leaves 3.20 L"). "Active": the bodies this hand linked that live and are linked
+ * still on this tick (`linked`, ../hand.ts); with none there is no link to snap and nothing is said, and a
+ * link that ran out is none. The snap of a caster that is killed is the module's own (../index.ts; agreed
+ * with its agent by mail, Dec 3, 2026, 2:07 PM MT): no death comes this way.
+ * PICK (l.275 names no count for several regulars that leave on one tick; SOUND.md l.474 hears "several taut
+ * cords part at once" as one cue): said once a tick, the caster's own, however many links end on it.
+ */
+function snap(state: State, ctx: Ctx, e: Enemy, bag: EliteBag, cut?: readonly Enemy[]): void {
+  const live = cut ?? bag.rallied.map((id) => enemyById(state, id)).filter((o): o is Enemy => o !== undefined && !o.gone && linked(state, o));
+  if (live.length > 0) ctx.emit({ type: 'enemyBeat', id: e.id, body: e.body, beat: 'linksSnap' });
 }
 
 /** The links this body laid are ended: none is left to refresh. */
@@ -1178,10 +1198,11 @@ function packRidges(state: State, ctx: Ctx): void {
   }
 }
 
-function recover(ctx: Ctx, e: Enemy, host: Host, bag: EliteBag, card: Card, from: number): void {
+function recover(state: State, ctx: Ctx, e: Enemy, host: Host, bag: EliteBag, card: Card, from: number): void {
   const k = keys(e);
   // "Active Shield-Wall Rally links snap immediately" (l.57, Heavy Cleave's Recovery).
   if (card.snaps) {
+    snap(state, ctx, e, bag);
     host.unlink(e);
     forget(bag);
   }
@@ -1469,7 +1490,7 @@ function playOn(state: State, ctx: Ctx, e: Enemy, host: Host): HandSays {
         bag.until = from + card.chain.rest;
         k.st = 'recover';
         k.until = bag.until;
-      } else recover(ctx, e, host, bag, card, from);
+      } else recover(state, ctx, e, host, bag, card, from);
     }
     if (bag.st === 'pivot' && tick >= bag.until) {
       // "Before lunge 2 and lunge 3, re-check range ..., clear lane ...; abort chain early if any check fails" (l.108).
@@ -1486,7 +1507,7 @@ function playOn(state: State, ctx: Ctx, e: Enemy, host: Host): HandSays {
         if (card.pool && bag.lock) seedPools(state, ctx, e, host, bag, card, card.pool, bag.lock);
         if (card.ridge && bag.lock) seedRidge(state, ctx, e, bag, card, card.ridge, bag.lock);
         if (card.patch && card.patch.at === 'stop' && bag.lock) seedPatch(state, ctx, e, host, bag, card, card.patch, bag.lock);
-        recover(ctx, e, host, bag, card, tick);
+        recover(state, ctx, e, host, bag, card, tick);
       }
     } else if (bag.st === 'chain' && tick >= bag.until) {
       bag.first = bag.card;
@@ -1516,7 +1537,7 @@ function playOn(state: State, ctx: Ctx, e: Enemy, host: Host): HandSays {
           if (h && h.own['form'] === 'rush') h.phase = 'spent';
         }
         k.hz = -1;
-        recover(ctx, e, host, bag, cards[bag.card]!, tick);
+        recover(state, ctx, e, host, bag, cards[bag.card]!, tick);
       } else if (now.rush > 0 && bag.halt === 0 && bag.lock) {
         // A rush carries the body the lane's length in the strike's ticks (l.177 "fixed strike travel, not a gait").
         const step = now.rush / now.strike;
@@ -1640,7 +1661,7 @@ export const elites: Hand = {
     // The planted zones, whether their bodies think on this tick or are held.
     for (const e of state.enemies) {
       const bag = e.ai['elite'] as unknown as EliteBag | undefined;
-      if (bag && bag.zone && !e.gone) tendZone(state, e, host, bag);
+      if (bag && bag.zone && !e.gone) tendZone(state, ctx, e, host, bag);
       // A held body does not think: its place is given back here when its last shot in flight is gone.
       if (bag && bag.place && !e.gone && state.clock.tick < e.stunUntil) givePlace(state, e, host, bag, cardsFor(state, ctx, e));
     }
