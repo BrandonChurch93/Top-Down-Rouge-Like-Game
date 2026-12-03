@@ -2,7 +2,7 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
-## PAINT: THE FOUR OWED, AND R58 AND THE FLIP (Dec 3, 2026, 10:35 AM MT)
+## PAINT: THE FOUR OWED, AND R58 AND THE FLIP (Dec 3, 2026, 10:31 AM MT)
 
 The lead's order of 9:54 AM MT (by_code, the two icons, the states, turned), then G's fields of 10:15 AM MT
 (R58 an icon beside words, the icon's `ink`, `flip`). Holds origin/main 261d92f5 and origin/agent/screens
@@ -13,7 +13,7 @@ MEASURED is on the head named in the mail (the quick list: tests/ui, tests/app, 
 no-clock, and tests/scenes/level/seam-18, which also uses the painter; then build and hostcheck). No whole
 `npm test` was run on it.
 
-- MEASURED on 50ca35f28 (10:29 to 10:32 AM MT): 122 files passed; 1,416 tests: 1,414 passed, 0 failed, 2 skipped;
+- MEASURED on 50ca35f28 (10:29 to 10:31 AM MT): 122 files passed; 1,416 tests: 1,414 passed, 0 failed, 2 skipped;
   tsc clean; build 0, dist 3,169 files, 75,680,869 bytes; hostcheck PASS. The commit after it holds this report only.
 - The stills named SEEN below were taken on 680e4408f (before the merge of G's CARRY 6, which holds no file of
   the painter) and looked at.
