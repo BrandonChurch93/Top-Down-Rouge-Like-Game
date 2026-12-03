@@ -3,7 +3,110 @@
 Every claim is MEASURED (run by F: the command and the number), STATED (read, not run) or UNKNOWN.
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
-## SEAM, step 2 of R1 (written Dec 3, 1:16 AM MT)
+## SEAM 2: the bodies' asks 2 to 6, the picture's words, the ground's reach (written Dec 3, 2:05 AM MT)
+
+Branch `agent/seam-pictures`, commit 862a1e2 on SEAM 9a597e20 (main f878077c), then main d396035 (t21) merged in.
+The whole `npm test` and `npm run build` are in the mail `SEAM 2 <rev>`: run on the tree that holds this file.
+Outside my folders: `src/contracts/world.ts` (named by the lead's mail of 1:30 AM). `src/scenes/level/model.ts`
+is mine but was not named by that mail: the bodies' 2 to 6 cannot be given without it. `src/world/`,
+`src/scenes/test/`, `src/sim/contract/`, `src/data/MANIFEST.json`: not touched.
+
+### What it holds
+
+- `src/contracts/world.ts`. (a) `picture(..., ax?, ay?, add?: boolean)`: the eleventh word, the picture laid
+  additive. (b) `readonly quality?: string` on WorldSink. (c) the doc words: a whole frame is the texture as
+  given; a negative sx or sy mirrors about the anchor; an absent anchor is the texture's `defaultAnchor` (the
+  middle where the texture names none); anchors are not clamped. And four fields on WorldItem, each
+  `number | undefined`, by the names the bodies' painter already reads (origin/agent/world-bodies,
+  `src/world/bodies/clip.ts`): `speed` (L a second, the length of the rules' `vel`), `since` (the tick the
+  body first stood on screen: `Enemy.onScreenTick` where it is 0 or more), `hitAt` (the tick of its last hit
+  that was not guarded), `deadAt` (the tick it died: only a dead body has it).
+- `src/scenes/level/bodies.ts` (new): `BodyMoments`, the scene's memory of a body, moved once a tick.
+  Facing: a body turns only where its sideways speed is more than `facing_flip_deadzone` of its whole speed,
+  and no sooner than `facing_flip_s` after its last turn; a body that stands keeps the side it had. This holds
+  for stand-ins too. `deadBodyListedS()`: the longest "over X s" of the row `Death` of the plan's table `Clip`
+  (0.44 s on today's plan; read, not typed).
+- `src/scenes/level/model.ts`: every living enemy's item carries `speed`, `since`, `hitAt` and the steady
+  `facing`. An enemy that dies is kept on the list for `deadBodyListedS()` at the place it died, with
+  `deadAt`, speed 0 and the facing, since and hitAt it had, laid under every living body: only where
+  `lookFor('enemy', look, form)` answers. With no painter nothing is kept and the list is what it was.
+- `src/scenes/level/table.ts`: the enemy's row and its `over` lay nothing for a dead item (no stand-in, no
+  health mark, no status mark): the painter alone draws it. `PictureSink.picture` is the contract's.
+- No new FLAG for "dead": a new bit would move `src/world/index.ts`, the sheets builder's; `deadAt` says it.
+- `tests/scenes/level/seam-bodies.test.ts` (new, 6 tests). Each bites: I broke the hold, the dead zone, the
+  listed time, the guarded hit and the speed in turn, and each break turned a test red (MEASURED before the
+  commit, on the tree before the merge; not run again after it).
+- `src/scenes/level/dev/seam.ts`, `seam-still.mjs`: the test painter draws a dead body flat (half its height,
+  half its strength); a fourth still a window (`-dead`); `--reach` and its control `--less`.
+
+### The ground's reach, MEASURED (the floors' ask)
+
+The ground item's `x2`, `y2` are the view's width and height plus twice the shake's reach
+(`model.ts` l.603 to l.609: the shake's move, and its roll times the half width plus the half height).
+`node src/scenes/level/dev/seam-still.mjs --reach` (exit 0): a real run of seed 1 ridden to 330 s, the ground
+laid as one box of exactly x2 by y2 in a colour nothing else wears, a picture read every 0.5 s at three
+shares of the tick, and every pixel of the canvas's outermost line asked whether it stayed the clear colour.
+
+| window | size | pictures | rim px a picture | pictures with a bare pixel | shaken pictures | largest shake | largest roll | zoom | ring locked |
+|---|---|---|---|---|---|---|---|---|---|
+| wide | 1920x1080 | 1,980 | 6,000 | 0 | 39 | 0.1041 L | 0.00413 rad | 1.000 | 165 |
+| ipad | 2048x1536 | 1,980 | 7,168 | 0 | 38 | 0.1041 L | 0.00721 rad | 1.000 | 165 |
+| phoneUpright | 1179x2556 | 1,980 | 7,470 | 0 | 6 | 0.1041 L | 0.00743 rad | 1.000 | 165 |
+| phoneSideways | 2556x1179 | 1,980 | 7,470 | 0 | 53 | 0.1041 L | 0.00416 rad | 1.000 to 1.047 (180 pictures) | 165 |
+
+The control, `--reach --less 0.1 --until 20` (exit 0: it fails where no pixel is bare): the box 0.1 L smaller
+leaves the whole rim bare in 120 of 120 pictures in each window. So the reading sees a gap where there is one.
+What this does not measure: a zoom other than 1 in three of the four windows (the rules never zoomed there
+in this run); a shake larger than 0.1041 L (STATED: the plan's ceiling `camera_shake_max_L` is 0.28 L, BALANCE-feel.md l.177); any seed but 1; a picture between
+the 0.5 s looks. The numbers are in `out/work/scene/seam/REACH.json` and `REACH-control.json` (git ignores them).
+
+### Stills, MEASURED and seen
+
+- `node src/scenes/level/dev/seam-still.mjs` (exit 0, 16 stills, 0 requests to another site). The four
+  `painted` stills are equal by sha256 to SEAM's (cbe00b876ad8e438, 85fc04ef8157b2cd, c9b041f25f6df541,
+  0533ac7ba1c73878) and `nothing` at wide is again 7eea8ffb89baa2c4.
+- `node src/scenes/level/dev/still.mjs --run --windows wide`, nothing registered: the seven stills are equal
+  by sha256 to those before SEAM (`diff out/work/scene/seam/before/SHA256 out/work/scene/seam/after2/SHA256`
+  prints nothing). So the steady facing changed no body in these seven pictures; that it changes a body at
+  all is shown by the test alone, not by a still.
+- The dead stills (first 16 of each sha256): wide at 71.72 s 1d76f3f210dde99e; ipad at 49.72 s
+  ac691d05cac755cb; phoneUpright at 35.42 s 990d62b2e56e77ff; phoneSideways at 36.72 s f814d8d6d168f81b.
+  What I see: in each, one Boar Raider has just died by the knight's lance; where it stood lies a flat,
+  half-strength cyan slab, under the stand-in's burst (a pale ring with a white cross). Faults: the burst
+  covers most of the slab, in phoneSideways nearly all of it, so the still shows that a dead body is drawn and
+  not much of how; in ipad the dropped gem sits over it too. The living squares, the knight and the grass are
+  as in the painted stills.
+
+### going.test.ts (the lead's fault of 1:53 AM)
+
+The long test (every edge, form, ride, Reduce motion and taking, for every tick of a warning, in four
+windows) is now one test a window: four tests of about a quarter of the work each, asserting what the one
+did, and the sums that were asked of the four windows together (every taking seen going, some taken later
+seen, the test bites, each went off in sight) are now asked of each window, which is more. The file's two
+long tests carry a named timeout, `LONG_TEST_MS`, with its reason in a comment. Nothing is skipped.
+MEASURED alone: `npx vitest run tests/scenes/level/going.test.ts`, 11 tests passed, the file 3,295 to 3,680 ms,
+the longest single test 758 ms
+(`--reporter=verbose`). Its time in the whole run is in the mail.
+
+### PICKS: 4
+
+- `src/scenes/level/bodies.ts` l.13: an enemy turns by the mount's two settings (BALANCE-feel.md l.519, l.520).
+- `src/scenes/level/bodies.ts` l.34: every dead body is listed for the longest death of the plan's table
+  (ENEMIES-behaviours.md l.629); a painter stops drawing when its own is spent.
+- `src/scenes/level/model.ts` l.331: the scene's burst is laid over a painted death too, as its own kind.
+- `src/scenes/level/model.ts` l.694: the dead are laid under every living body.
+
+### NOT DONE
+
+- The bodies' ask 1 (the state of a body: its act and the tick it began): R7, CONTRACT 3 (`Enemy.act`).
+- `setQuality` is called by nobody yet (G's, through CONTRACT 3); `enter(pack)` is G's.
+- A going elite and an elite's place keep the old facing rule (the way they go).
+- t22 (the shown ring by `own.ringShown`, J's last form of 1:58 AM), the form row `part` (B15), the SCENE 14
+  wiring edits after T21 LANDED: on the lead's orders.
+- The sound owner's line of 2:03 AM (`scene.propInView` / `scene.propOutOfView` for A009 to A028): the scene
+  draws no prop of those today and `src/sound/lines.ts` is not on main; not built, no order of the lead's yet.
+
+## SEAM, step 2 of R1 (written Dec 3, about 1:13 AM MT)
 
 Branch `agent/seam-pictures`, on top of SEAM SHAPE dca88c53 with `agent/scene` 5aedd74f merged in. The whole
 `npm test` and `npm run build` of this rev are in the mail `SEAM <rev>`: they are run on the tree that holds
