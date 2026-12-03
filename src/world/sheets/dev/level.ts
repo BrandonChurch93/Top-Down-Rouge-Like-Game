@@ -14,7 +14,10 @@ import { CAP_ROW_NAMES, STEER_GRID, buildModules, createSim, firstRideStart, vie
 import type { CapRowName, InputBody, Sim, State } from '../../../sim/index';
 import { createLevelScene } from '../../../scenes/level/index';
 import type { LevelView } from '../../../scenes/level/view';
-import { ANY, enter, entered, frameInfo, lay, leave, paint } from '../../index';
+import { levelId } from '../../../sim/contract/data';
+import { ANY, enter, entered, frame, frameInfo, install, lay, leave, lookFor, packOf, paint } from '../../index';
+import type { WorldDoor } from '../../index';
+import { PAINTED, installBodies } from '../../bodies/index';
 
 const PACK = 'test';
 /** Ticks of the rules a frame of the turning body is held: the test part's own (its manifest says the same). */
@@ -78,11 +81,43 @@ function need(): Sim {
   return run;
 }
 
+/** The app's door (R8), once this page has asked for it: `install` of src/world/index.ts, as the app calls it at boot. */
+let door: WorldDoor | null = null;
+
 const sheetsLevel = {
   width, height,
-  enter: (base: string) => enter(PACK, base),
-  leave: () => leave(PACK),
-  entered: () => entered(PACK),
+  /** Enter a pack: the test pack if none is named. */
+  enter: (base: string, pack: string = PACK, mipmaps = false) => enter(pack, base, mipmaps),
+  /** The painted bodies alone, with no door: their painters named (src/world/bodies/index.ts); the packs are then entered by name. */
+  bodiesOnly: (): number => installBodies(),
+  /**
+   * The app's way in, whole: `install(base)` once, then the door's `enter` of the run's own level. Answers what
+   * the door answered, the level and its pack, the loads that failed, and whether a painter answers for the ground.
+   */
+  async world(base: string): Promise<{ level: string; pack: string; ready: boolean; stood: boolean; faults: string[]; ground: boolean }> {
+    const level = levelId(need().state.meta.level);
+    door = install(base);
+    const ready = await door.ready;
+    const stood = await door.enter(level);
+    return { level, pack: packOf(level), ready, stood, faults: [...door.faults()], ground: lookFor('ground', '', '') !== null };
+  },
+  /** The door's `leave` of the run's level, as the app calls it at a level's end. */
+  worldLeave(): boolean {
+    const level = levelId(need().state.meta.level);
+    door?.leave(level);
+    return entered(packOf(level));
+  },
+  leave: (pack: string = PACK) => leave(pack),
+  entered: (pack: string = PACK) => entered(pack),
+  /** The painted bodies named, and how many bodies of the run each look has now, with whether a painter answers for it. */
+  bodies(): { named: number; packs: string[]; looks: Record<string, { count: number; painted: boolean }> } {
+    const looks: Record<string, { count: number; painted: boolean }> = {};
+    for (const e of need().state.enemies) {
+      const l = (looks[e.body] ??= { count: 0, painted: lookFor('enemy', e.body, e.form) !== null });
+      l.count++;
+    }
+    return { named: PAINTED.length, packs: [...new Set(PAINTED.map((b) => b.pack))], looks };
+  },
   /** How many times a painter of this page was asked since the last call. */
   asked(): number { const n = asked; asked = 0; return n; },
   /** Start a run of the real rules in this window's view. */
@@ -113,6 +148,30 @@ const sheetsLevel = {
     stage.renderer.render(top);
     finish(stage);
     return { ...(scene as LevelView).counts(), standIns: scene.standIns().length };
+  },
+  /**
+   * For the measure of mipmaps alone: the view of the run's state set to a zoom of the rules' camera (the
+   * view's sides grow by it, as at a boss's ring). It changes the state, so nothing is ridden after it.
+   */
+  zoomTo(zoom: number): number {
+    const v = need().state.view;
+    v.w = (v.w / v.zoom) * zoom;
+    v.h = (v.h / v.zoom) * zoom;
+    v.zoom = zoom;
+    return settingNumber('boss_camera_max_zoom_out');
+  },
+  /** How a frame's sheet stands on the card: its mipmap levels and its filtering, as PixiJS holds them. */
+  sheetOf(name: string): { width: number; height: number; mipLevels: number; mipmaps: boolean; scaleMode: string; mipmapFilter: string } | null {
+    const t = frame(name);
+    if (!t) return null;
+    const src = t.source;
+    return { width: src.pixelWidth, height: src.pixelHeight, mipLevels: src.mipLevelCount, mipmaps: src.autoGenerateMipmaps, scaleMode: String(src.style.scaleMode), mipmapFilter: String(src.style.mipmapFilter) };
+  },
+  /** `n` pictures of one tick, the draw's alpha stepping from 0 toward 1: bodies moving by parts of a pixel. */
+  steps(n: number): string[] {
+    const out: string[] = [];
+    for (let i = 0; i < n; i++) out.push(sheetsLevel.png(i / n));
+    return out;
   },
   /** One picture, as a PNG data address: drawn and read in one call, before the browser lets the canvas go. */
   png(alpha: number): string {

@@ -1,0 +1,2623 @@
+{
+ "pack": "la1",
+ "packer": 1,
+ "format": "webp",
+ "pxPerL": 98.534446,
+ "sheets": [
+  {
+   "file": "la1-0.webp",
+   "width": 2048,
+   "height": 732,
+   "bytes": 1302832,
+   "sha256": "f627aa44d2b1fda16777fe98186e3fd7f632e8e3f3e6fbc3023aa7b7f10dab71"
+  },
+  {
+   "file": "la1-1.webp",
+   "width": 1254,
+   "height": 1254,
+   "bytes": 1624788,
+   "sha256": "675418bc4b241c97da536c58ea6ef90e5134f12583a1228ed8c0cdd755b36a9f"
+  }
+ ],
+ "parts": {
+  "body-la1-boar-raider": {
+   "sizeL": 0.55,
+   "pxPerL": 98.534446
+  },
+  "body-la1-gargoyle-hound": {
+   "sizeL": 0.7,
+   "pxPerL": 98.534446
+  },
+  "floor-la1": {
+   "sizeL": 12.726514,
+   "pxPerL": 98.534445
+  },
+  "props-la1": {
+   "sizeL": 1.1,
+   "unitL": 0.55,
+   "setting": "prop_small_radius_L",
+   "pxPerL": 98.534446
+  }
+ },
+ "frames": {
+  "body-la1-boar-raider/arrival-1": {
+   "sheet": 0,
+   "x": 1714,
+   "y": 462,
+   "w": 46,
+   "h": 54,
+   "wL": 0.468662,
+   "hL": 0.548709,
+   "ax": 0.614325,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la1-boar-raider/original/t2_arrival.png"
+   ]
+  },
+  "body-la1-boar-raider/arrival-2": {
+   "sheet": 0,
+   "x": 954,
+   "y": 534,
+   "w": 48,
+   "h": 51,
+   "wL": 0.488028,
+   "hL": 0.520305,
+   "ax": 0.513228,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la1-boar-raider/original/t2_arrival.png"
+   ]
+  },
+  "body-la1-boar-raider/arrival-3": {
+   "sheet": 0,
+   "x": 200,
+   "y": 534,
+   "w": 51,
+   "h": 53,
+   "wL": 0.521596,
+   "hL": 0.542254,
+   "ax": 0.524752,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la1-boar-raider/original/t2_arrival.png"
+   ]
+  },
+  "body-la1-boar-raider/death-1": {
+   "sheet": 0,
+   "x": 723,
+   "y": 534,
+   "w": 52,
+   "h": 52,
+   "wL": 0.528052,
+   "hL": 0.524178,
+   "ax": 0.635697,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la1-boar-raider/original/t1_death.png"
+   ]
+  },
+  "body-la1-boar-raider/death-2": {
+   "sheet": 0,
+   "x": 220,
+   "y": 596,
+   "w": 45,
+   "h": 44,
+   "wL": 0.458333,
+   "hL": 0.444131,
+   "ax": 0.48169,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la1-boar-raider/original/t1_death.png"
+   ]
+  },
+  "body-la1-boar-raider/death-3": {
+   "sheet": 0,
+   "x": 861,
+   "y": 694,
+   "w": 60,
+   "h": 22,
+   "wL": 0.613263,
+   "hL": 0.222066,
+   "ax": 0.581053,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la1-boar-raider/original/t1_death.png"
+   ]
+  },
+  "body-la1-boar-raider/edge-arrival-1": {
+   "sheet": 0,
+   "x": 562,
+   "y": 462,
+   "w": 48,
+   "h": 56,
+   "wL": 0.488028,
+   "hL": 0.566784,
+   "ax": 0.608466,
+   "ay": 0.984055,
+   "from": [
+    "assets-src/body-la1-boar-raider/original/t2_arrival.png"
+   ]
+  },
+  "body-la1-boar-raider/edge-arrival-2": {
+   "sheet": 0,
+   "x": 318,
+   "y": 534,
+   "w": 50,
+   "h": 53,
+   "wL": 0.507394,
+   "hL": 0.53838,
+   "ax": 0.513995,
+   "ay": 0.983213,
+   "from": [
+    "assets-src/body-la1-boar-raider/original/t2_arrival.png"
+   ]
+  },
+  "body-la1-boar-raider/edge-arrival-3": {
+   "sheet": 0,
+   "x": 830,
+   "y": 462,
+   "w": 53,
+   "h": 55,
+   "wL": 0.539671,
+   "hL": 0.562911,
+   "ax": 0.523923,
+   "ay": 0.981651,
+   "from": [
+    "assets-src/body-la1-boar-raider/original/t2_arrival.png"
+   ]
+  },
+  "body-la1-boar-raider/edge-death-1": {
+   "sheet": 0,
+   "x": 1652,
+   "y": 462,
+   "w": 54,
+   "h": 54,
+   "wL": 0.546127,
+   "hL": 0.543545,
+   "ax": 0.631206,
+   "ay": 0.983373,
+   "from": [
+    "assets-src/body-la1-boar-raider/original/t1_death.png"
+   ]
+  },
+  "body-la1-boar-raider/edge-death-2": {
+   "sheet": 0,
+   "x": 1648,
+   "y": 534,
+   "w": 47,
+   "h": 46,
+   "wL": 0.476408,
+   "hL": 0.463498,
+   "ax": 0.482385,
+   "ay": 0.977716,
+   "from": [
+    "assets-src/body-la1-boar-raider/original/t1_death.png"
+   ]
+  },
+  "body-la1-boar-raider/edge-death-3": {
+   "sheet": 0,
+   "x": 791,
+   "y": 694,
+   "w": 62,
+   "h": 24,
+   "wL": 0.631338,
+   "hL": 0.241432,
+   "ax": 0.578732,
+   "ay": 0.962567,
+   "from": [
+    "assets-src/body-la1-boar-raider/original/t1_death.png"
+   ]
+  },
+  "body-la1-boar-raider/edge-hit-1": {
+   "sheet": 0,
+   "x": 780,
+   "y": 462,
+   "w": 42,
+   "h": 56,
+   "wL": 0.428638,
+   "hL": 0.568075,
+   "ax": 0.563253,
+   "ay": 0.984091,
+   "from": [
+    "assets-src/body-la1-boar-raider/original/t2_idlehit.png"
+   ]
+  },
+  "body-la1-boar-raider/edge-hit-2": {
+   "sheet": 0,
+   "x": 1053,
+   "y": 462,
+   "w": 44,
+   "h": 55,
+   "wL": 0.441549,
+   "hL": 0.562911,
+   "ax": 0.464912,
+   "ay": 0.981651,
+   "from": [
+    "assets-src/body-la1-boar-raider/original/t2_idlehit.png"
+   ]
+  },
+  "body-la1-boar-raider/edge-idle-1": {
+   "sheet": 0,
+   "x": 1413,
+   "y": 462,
+   "w": 42,
+   "h": 55,
+   "wL": 0.424765,
+   "hL": 0.559038,
+   "ax": 0.49848,
+   "ay": 0.981524,
+   "from": [
+    "assets-src/body-la1-boar-raider/original/t2_idlehit.png"
+   ]
+  },
+  "body-la1-boar-raider/edge-idle-2": {
+   "sheet": 0,
+   "x": 1463,
+   "y": 462,
+   "w": 41,
+   "h": 55,
+   "wL": 0.420892,
+   "hL": 0.557746,
+   "ax": 0.52454,
+   "ay": 0.983796,
+   "from": [
+    "assets-src/body-la1-boar-raider/original/t2_idlehit.png"
+   ]
+  },
+  "body-la1-boar-raider/edge-move-1": {
+   "sheet": 0,
+   "x": 673,
+   "y": 462,
+   "w": 46,
+   "h": 56,
+   "wL": 0.471244,
+   "hL": 0.571948,
+   "ax": 0.536986,
+   "ay": 0.981941,
+   "from": [
+    "assets-src/body-la1-boar-raider/original/t3_move.png"
+   ]
+  },
+  "body-la1-boar-raider/edge-move-2": {
+   "sheet": 0,
+   "x": 282,
+   "y": 462,
+   "w": 45,
+   "h": 57,
+   "wL": 0.451878,
+   "hL": 0.574531,
+   "ax": 0.448571,
+   "ay": 0.982022,
+   "from": [
+    "assets-src/body-la1-boar-raider/original/t3_move.png"
+   ]
+  },
+  "body-la1-boar-raider/edge-move-3": {
+   "sheet": 0,
+   "x": 228,
+   "y": 462,
+   "w": 46,
+   "h": 57,
+   "wL": 0.46608,
+   "hL": 0.575822,
+   "ax": 0.512465,
+   "ay": 0.984305,
+   "from": [
+    "assets-src/body-la1-boar-raider/original/t3_move.png"
+   ]
+  },
+  "body-la1-boar-raider/edge-move-4": {
+   "sheet": 0,
+   "x": 335,
+   "y": 462,
+   "w": 45,
+   "h": 57,
+   "wL": 0.45446,
+   "hL": 0.579695,
+   "ax": 0.508523,
+   "ay": 0.98441,
+   "from": [
+    "assets-src/body-la1-boar-raider/original/t3_move.png"
+   ]
+  },
+  "body-la1-boar-raider/edge-recovery-1": {
+   "sheet": 0,
+   "x": 1254,
+   "y": 534,
+   "w": 39,
+   "h": 49,
+   "wL": 0.400235,
+   "hL": 0.50223,
+   "ax": 0.525806,
+   "ay": 0.982005,
+   "from": [
+    "assets-src/body-la1-boar-raider/original/t2_recovery.png"
+   ]
+  },
+  "body-la1-boar-raider/edge-recovery-2": {
+   "sheet": 0,
+   "x": 843,
+   "y": 534,
+   "w": 41,
+   "h": 52,
+   "wL": 0.414437,
+   "hL": 0.531925,
+   "ax": 0.433022,
+   "ay": 0.98301,
+   "from": [
+    "assets-src/body-la1-boar-raider/original/t2_recovery.png"
+   ]
+  },
+  "body-la1-boar-raider/edge-recovery-3": {
+   "sheet": 0,
+   "x": 727,
+   "y": 462,
+   "w": 45,
+   "h": 56,
+   "wL": 0.459624,
+   "hL": 0.565493,
+   "ax": 0.550562,
+   "ay": 0.984018,
+   "from": [
+    "assets-src/body-la1-boar-raider/original/t2_recovery.png"
+   ]
+  },
+  "body-la1-boar-raider/edge-strike-1": {
+   "sheet": 0,
+   "x": 618,
+   "y": 462,
+   "w": 47,
+   "h": 56,
+   "wL": 0.481573,
+   "hL": 0.573239,
+   "ax": 0.431635,
+   "ay": 0.984234,
+   "from": [
+    "assets-src/body-la1-boar-raider/original/t3_strike.png"
+   ]
+  },
+  "body-la1-boar-raider/edge-strike-2": {
+   "sheet": 0,
+   "x": 482,
+   "y": 534,
+   "w": 41,
+   "h": 53,
+   "wL": 0.420892,
+   "hL": 0.539671,
+   "ax": 0.527607,
+   "ay": 0.983254,
+   "from": [
+    "assets-src/body-la1-boar-raider/original/t3_strike.png"
+   ]
+  },
+  "body-la1-boar-raider/edge-strike-3": {
+   "sheet": 0,
+   "x": 891,
+   "y": 462,
+   "w": 46,
+   "h": 55,
+   "wL": 0.469953,
+   "hL": 0.557746,
+   "ax": 0.502747,
+   "ay": 0.983796,
+   "from": [
+    "assets-src/body-la1-boar-raider/original/t2_strike.png"
+   ]
+  },
+  "body-la1-boar-raider/edge-windup-1": {
+   "sheet": 0,
+   "x": 1301,
+   "y": 534,
+   "w": 43,
+   "h": 48,
+   "wL": 0.437676,
+   "hL": 0.49061,
+   "ax": 0.477876,
+   "ay": 0.981579,
+   "from": [
+    "assets-src/body-la1-boar-raider/original/t2_windup.png"
+   ]
+  },
+  "body-la1-boar-raider/edge-windup-2": {
+   "sheet": 0,
+   "x": 106,
+   "y": 462,
+   "w": 45,
+   "h": 59,
+   "wL": 0.451878,
+   "hL": 0.596479,
+   "ax": 0.451429,
+   "ay": 0.984848,
+   "from": [
+    "assets-src/body-la1-boar-raider/original/t2_windup.png"
+   ]
+  },
+  "body-la1-boar-raider/edge-windup-3": {
+   "sheet": 0,
+   "x": 1997,
+   "y": 259,
+   "w": 45,
+   "h": 66,
+   "wL": 0.455751,
+   "hL": 0.672653,
+   "ax": 0.498584,
+   "ay": 0.986564,
+   "from": [
+    "assets-src/body-la1-boar-raider/original/t2_windup.png"
+   ]
+  },
+  "body-la1-boar-raider/flash-arrival-1": {
+   "sheet": 0,
+   "x": 1768,
+   "y": 462,
+   "w": 46,
+   "h": 54,
+   "wL": 0.468662,
+   "hL": 0.548709,
+   "ax": 0.614325,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la1-boar-raider/original/t2_arrival.png"
+   ]
+  },
+  "body-la1-boar-raider/flash-arrival-2": {
+   "sheet": 0,
+   "x": 1010,
+   "y": 534,
+   "w": 48,
+   "h": 51,
+   "wL": 0.488028,
+   "hL": 0.520305,
+   "ax": 0.513228,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la1-boar-raider/original/t2_arrival.png"
+   ]
+  },
+  "body-la1-boar-raider/flash-arrival-3": {
+   "sheet": 0,
+   "x": 259,
+   "y": 534,
+   "w": 51,
+   "h": 53,
+   "wL": 0.521596,
+   "hL": 0.542254,
+   "ax": 0.524752,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la1-boar-raider/original/t2_arrival.png"
+   ]
+  },
+  "body-la1-boar-raider/flash-death-1": {
+   "sheet": 0,
+   "x": 783,
+   "y": 534,
+   "w": 52,
+   "h": 52,
+   "wL": 0.528052,
+   "hL": 0.524178,
+   "ax": 0.635697,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la1-boar-raider/original/t1_death.png"
+   ]
+  },
+  "body-la1-boar-raider/flash-death-2": {
+   "sheet": 0,
+   "x": 273,
+   "y": 596,
+   "w": 45,
+   "h": 44,
+   "wL": 0.458333,
+   "hL": 0.444131,
+   "ax": 0.48169,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la1-boar-raider/original/t1_death.png"
+   ]
+  },
+  "body-la1-boar-raider/flash-death-3": {
+   "sheet": 0,
+   "x": 929,
+   "y": 694,
+   "w": 60,
+   "h": 22,
+   "wL": 0.613263,
+   "hL": 0.222066,
+   "ax": 0.581053,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la1-boar-raider/original/t1_death.png"
+   ]
+  },
+  "body-la1-boar-raider/flash-hit-1": {
+   "sheet": 0,
+   "x": 104,
+   "y": 534,
+   "w": 40,
+   "h": 54,
+   "wL": 0.409272,
+   "hL": 0.55,
+   "ax": 0.567823,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la1-boar-raider/original/t2_idlehit.png"
+   ]
+  },
+  "body-la1-boar-raider/flash-hit-2": {
+   "sheet": 0,
+   "x": 4,
+   "y": 534,
+   "w": 42,
+   "h": 54,
+   "wL": 0.423474,
+   "hL": 0.543545,
+   "ax": 0.463415,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la1-boar-raider/original/t2_idlehit.png"
+   ]
+  },
+  "body-la1-boar-raider/flash-idle-1": {
+   "sheet": 0,
+   "x": 531,
+   "y": 534,
+   "w": 40,
+   "h": 53,
+   "wL": 0.405399,
+   "hL": 0.53838,
+   "ax": 0.496815,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la1-boar-raider/original/t2_idlehit.png"
+   ]
+  },
+  "body-la1-boar-raider/flash-idle-2": {
+   "sheet": 0,
+   "x": 579,
+   "y": 534,
+   "w": 40,
+   "h": 53,
+   "wL": 0.402817,
+   "hL": 0.53838,
+   "ax": 0.525641,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la1-boar-raider/original/t2_idlehit.png"
+   ]
+  },
+  "body-la1-boar-raider/flash-move-1": {
+   "sheet": 0,
+   "x": 1822,
+   "y": 462,
+   "w": 45,
+   "h": 54,
+   "wL": 0.451878,
+   "hL": 0.552582,
+   "ax": 0.54,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la1-boar-raider/original/t3_move.png"
+   ]
+  },
+  "body-la1-boar-raider/flash-move-2": {
+   "sheet": 0,
+   "x": 1209,
+   "y": 462,
+   "w": 43,
+   "h": 55,
+   "wL": 0.433803,
+   "hL": 0.555164,
+   "ax": 0.446429,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la1-boar-raider/original/t3_move.png"
+   ]
+  },
+  "body-la1-boar-raider/flash-move-3": {
+   "sheet": 0,
+   "x": 1105,
+   "y": 462,
+   "w": 44,
+   "h": 55,
+   "wL": 0.446714,
+   "hL": 0.556455,
+   "ax": 0.514451,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la1-boar-raider/original/t3_move.png"
+   ]
+  },
+  "body-la1-boar-raider/flash-move-4": {
+   "sheet": 0,
+   "x": 1260,
+   "y": 462,
+   "w": 43,
+   "h": 55,
+   "wL": 0.435094,
+   "hL": 0.56162,
+   "ax": 0.510386,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la1-boar-raider/original/t3_move.png"
+   ]
+  },
+  "body-la1-boar-raider/flash-recovery-1": {
+   "sheet": 0,
+   "x": 1352,
+   "y": 534,
+   "w": 38,
+   "h": 48,
+   "wL": 0.38216,
+   "hL": 0.484155,
+   "ax": 0.527027,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la1-boar-raider/original/t2_recovery.png"
+   ]
+  },
+  "body-la1-boar-raider/flash-recovery-2": {
+   "sheet": 0,
+   "x": 1066,
+   "y": 534,
+   "w": 39,
+   "h": 51,
+   "wL": 0.396362,
+   "hL": 0.51385,
+   "ax": 0.429967,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la1-boar-raider/original/t2_recovery.png"
+   ]
+  },
+  "body-la1-boar-raider/flash-recovery-3": {
+   "sheet": 0,
+   "x": 1928,
+   "y": 462,
+   "w": 43,
+   "h": 54,
+   "wL": 0.440258,
+   "hL": 0.546127,
+   "ax": 0.55132,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la1-boar-raider/original/t2_recovery.png"
+   ]
+  },
+  "body-la1-boar-raider/flash-strike-1": {
+   "sheet": 0,
+   "x": 945,
+   "y": 462,
+   "w": 46,
+   "h": 55,
+   "wL": 0.462207,
+   "hL": 0.555164,
+   "ax": 0.430168,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la1-boar-raider/original/t3_strike.png"
+   ]
+  },
+  "body-la1-boar-raider/flash-strike-2": {
+   "sheet": 0,
+   "x": 1113,
+   "y": 534,
+   "w": 39,
+   "h": 51,
+   "wL": 0.400235,
+   "hL": 0.520305,
+   "ax": 0.529032,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la1-boar-raider/original/t3_strike.png"
+   ]
+  },
+  "body-la1-boar-raider/flash-strike-3": {
+   "sheet": 0,
+   "x": 376,
+   "y": 534,
+   "w": 45,
+   "h": 53,
+   "wL": 0.451878,
+   "hL": 0.539671,
+   "ax": 0.502857,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la1-boar-raider/original/t2_strike.png"
+   ]
+  },
+  "body-la1-boar-raider/flash-windup-1": {
+   "sheet": 0,
+   "x": 1703,
+   "y": 534,
+   "w": 41,
+   "h": 46,
+   "wL": 0.417019,
+   "hL": 0.471244,
+   "ax": 0.47678,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la1-boar-raider/original/t2_windup.png"
+   ]
+  },
+  "body-la1-boar-raider/flash-windup-2": {
+   "sheet": 0,
+   "x": 388,
+   "y": 462,
+   "w": 43,
+   "h": 57,
+   "wL": 0.433803,
+   "hL": 0.578404,
+   "ax": 0.449405,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la1-boar-raider/original/t2_windup.png"
+   ]
+  },
+  "body-la1-boar-raider/flash-windup-3": {
+   "sheet": 0,
+   "x": 4,
+   "y": 462,
+   "w": 43,
+   "h": 64,
+   "wL": 0.437676,
+   "hL": 0.654577,
+   "ax": 0.498525,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la1-boar-raider/original/t2_windup.png"
+   ]
+  },
+  "body-la1-boar-raider/hit-1": {
+   "sheet": 0,
+   "x": 152,
+   "y": 534,
+   "w": 40,
+   "h": 54,
+   "wL": 0.409272,
+   "hL": 0.55,
+   "ax": 0.567823,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la1-boar-raider/original/t2_idlehit.png"
+   ]
+  },
+  "body-la1-boar-raider/hit-2": {
+   "sheet": 0,
+   "x": 54,
+   "y": 534,
+   "w": 42,
+   "h": 54,
+   "wL": 0.423474,
+   "hL": 0.543545,
+   "ax": 0.463415,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la1-boar-raider/original/t2_idlehit.png"
+   ]
+  },
+  "body-la1-boar-raider/idle-1": {
+   "sheet": 0,
+   "x": 627,
+   "y": 534,
+   "w": 40,
+   "h": 53,
+   "wL": 0.405399,
+   "hL": 0.53838,
+   "ax": 0.496815,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la1-boar-raider/original/t2_idlehit.png"
+   ]
+  },
+  "body-la1-boar-raider/idle-2": {
+   "sheet": 0,
+   "x": 675,
+   "y": 534,
+   "w": 40,
+   "h": 53,
+   "wL": 0.402817,
+   "hL": 0.53838,
+   "ax": 0.525641,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la1-boar-raider/original/t2_idlehit.png"
+   ]
+  },
+  "body-la1-boar-raider/move-1": {
+   "sheet": 0,
+   "x": 1875,
+   "y": 462,
+   "w": 45,
+   "h": 54,
+   "wL": 0.451878,
+   "hL": 0.552582,
+   "ax": 0.54,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la1-boar-raider/original/t3_move.png"
+   ]
+  },
+  "body-la1-boar-raider/move-2": {
+   "sheet": 0,
+   "x": 1311,
+   "y": 462,
+   "w": 43,
+   "h": 55,
+   "wL": 0.433803,
+   "hL": 0.555164,
+   "ax": 0.446429,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la1-boar-raider/original/t3_move.png"
+   ]
+  },
+  "body-la1-boar-raider/move-3": {
+   "sheet": 0,
+   "x": 1157,
+   "y": 462,
+   "w": 44,
+   "h": 55,
+   "wL": 0.446714,
+   "hL": 0.556455,
+   "ax": 0.514451,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la1-boar-raider/original/t3_move.png"
+   ]
+  },
+  "body-la1-boar-raider/move-4": {
+   "sheet": 0,
+   "x": 1362,
+   "y": 462,
+   "w": 43,
+   "h": 55,
+   "wL": 0.435094,
+   "hL": 0.56162,
+   "ax": 0.510386,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la1-boar-raider/original/t3_move.png"
+   ]
+  },
+  "body-la1-boar-raider/recovery-1": {
+   "sheet": 0,
+   "x": 1398,
+   "y": 534,
+   "w": 38,
+   "h": 48,
+   "wL": 0.38216,
+   "hL": 0.484155,
+   "ax": 0.527027,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la1-boar-raider/original/t2_recovery.png"
+   ]
+  },
+  "body-la1-boar-raider/recovery-2": {
+   "sheet": 0,
+   "x": 1160,
+   "y": 534,
+   "w": 39,
+   "h": 51,
+   "wL": 0.396362,
+   "hL": 0.51385,
+   "ax": 0.429967,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la1-boar-raider/original/t2_recovery.png"
+   ]
+  },
+  "body-la1-boar-raider/recovery-3": {
+   "sheet": 0,
+   "x": 1979,
+   "y": 462,
+   "w": 43,
+   "h": 54,
+   "wL": 0.440258,
+   "hL": 0.546127,
+   "ax": 0.55132,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la1-boar-raider/original/t2_recovery.png"
+   ]
+  },
+  "body-la1-boar-raider/strike-1": {
+   "sheet": 0,
+   "x": 999,
+   "y": 462,
+   "w": 46,
+   "h": 55,
+   "wL": 0.462207,
+   "hL": 0.555164,
+   "ax": 0.430168,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la1-boar-raider/original/t3_strike.png"
+   ]
+  },
+  "body-la1-boar-raider/strike-2": {
+   "sheet": 0,
+   "x": 1207,
+   "y": 534,
+   "w": 39,
+   "h": 51,
+   "wL": 0.400235,
+   "hL": 0.520305,
+   "ax": 0.529032,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la1-boar-raider/original/t3_strike.png"
+   ]
+  },
+  "body-la1-boar-raider/strike-3": {
+   "sheet": 0,
+   "x": 429,
+   "y": 534,
+   "w": 45,
+   "h": 53,
+   "wL": 0.451878,
+   "hL": 0.539671,
+   "ax": 0.502857,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la1-boar-raider/original/t2_strike.png"
+   ]
+  },
+  "body-la1-boar-raider/windup-1": {
+   "sheet": 0,
+   "x": 1752,
+   "y": 534,
+   "w": 41,
+   "h": 46,
+   "wL": 0.417019,
+   "hL": 0.471244,
+   "ax": 0.47678,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la1-boar-raider/original/t2_windup.png"
+   ]
+  },
+  "body-la1-boar-raider/windup-2": {
+   "sheet": 0,
+   "x": 439,
+   "y": 462,
+   "w": 43,
+   "h": 57,
+   "wL": 0.433803,
+   "hL": 0.578404,
+   "ax": 0.449405,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la1-boar-raider/original/t2_windup.png"
+   ]
+  },
+  "body-la1-boar-raider/windup-3": {
+   "sheet": 0,
+   "x": 55,
+   "y": 462,
+   "w": 43,
+   "h": 64,
+   "wL": 0.437676,
+   "hL": 0.654577,
+   "ax": 0.498525,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la1-boar-raider/original/t2_windup.png"
+   ]
+  },
+  "body-la1-gargoyle-hound/arrival-1": {
+   "sheet": 0,
+   "x": 1512,
+   "y": 462,
+   "w": 62,
+   "h": 54,
+   "wL": 0.627322,
+   "hL": 0.54827,
+   "ax": 0.546748,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la1-gargoyle-hound/original/t1_arrival.png"
+   ]
+  },
+  "body-la1-gargoyle-hound/arrival-2": {
+   "sheet": 0,
+   "x": 1900,
+   "y": 648,
+   "w": 67,
+   "h": 32,
+   "wL": 0.679599,
+   "hL": 0.327687,
+   "ax": 0.536585,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la1-gargoyle-hound/original/t1_arrival.png"
+   ]
+  },
+  "body-la1-gargoyle-hound/arrival-3": {
+   "sheet": 0,
+   "x": 397,
+   "y": 596,
+   "w": 64,
+   "h": 42,
+   "wL": 0.647723,
+   "hL": 0.42969,
+   "ax": 0.551181,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la1-gargoyle-hound/original/t1_arrival.png"
+   ]
+  },
+  "body-la1-gargoyle-hound/death-1": {
+   "sheet": 0,
+   "x": 1135,
+   "y": 596,
+   "w": 62,
+   "h": 40,
+   "wL": 0.631148,
+   "hL": 0.40674,
+   "ax": 0.59596,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la1-gargoyle-hound/original/t1_death.png"
+   ]
+  },
+  "body-la1-gargoyle-hound/death-2": {
+   "sheet": 0,
+   "x": 1566,
+   "y": 596,
+   "w": 71,
+   "h": 38,
+   "wL": 0.725501,
+   "hL": 0.382514,
+   "ax": 0.507909,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la1-gargoyle-hound/original/t1_death.png"
+   ]
+  },
+  "body-la1-gargoyle-hound/death-3": {
+   "sheet": 0,
+   "x": 637,
+   "y": 694,
+   "w": 69,
+   "h": 25,
+   "wL": 0.69745,
+   "hL": 0.251184,
+   "ax": 0.531993,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la1-gargoyle-hound/original/t1_death.png"
+   ]
+  },
+  "body-la1-gargoyle-hound/edge-arrival-1": {
+   "sheet": 0,
+   "x": 490,
+   "y": 462,
+   "w": 64,
+   "h": 56,
+   "wL": 0.648998,
+   "hL": 0.569945,
+   "ax": 0.546169,
+   "ay": 0.979866,
+   "from": [
+    "assets-src/body-la1-gargoyle-hound/original/t1_arrival.png"
+   ]
+  },
+  "body-la1-gargoyle-hound/edge-arrival-2": {
+   "sheet": 0,
+   "x": 1129,
+   "y": 648,
+   "w": 69,
+   "h": 34,
+   "wL": 0.7,
+   "hL": 0.349362,
+   "ax": 0.535519,
+   "ay": 0.967153,
+   "from": [
+    "assets-src/body-la1-gargoyle-hound/original/t1_arrival.png"
+   ]
+  },
+  "body-la1-gargoyle-hound/edge-arrival-3": {
+   "sheet": 0,
+   "x": 4,
+   "y": 596,
+   "w": 66,
+   "h": 44,
+   "wL": 0.669399,
+   "hL": 0.451366,
+   "ax": 0.548571,
+   "ay": 0.974576,
+   "from": [
+    "assets-src/body-la1-gargoyle-hound/original/t1_arrival.png"
+   ]
+  },
+  "body-la1-gargoyle-hound/edge-death-1": {
+   "sheet": 0,
+   "x": 469,
+   "y": 596,
+   "w": 64,
+   "h": 42,
+   "wL": 0.654098,
+   "hL": 0.42714,
+   "ax": 0.592593,
+   "ay": 0.976119,
+   "from": [
+    "assets-src/body-la1-gargoyle-hound/original/t1_death.png"
+   ]
+  },
+  "body-la1-gargoyle-hound/edge-death-2": {
+   "sheet": 0,
+   "x": 826,
+   "y": 596,
+   "w": 74,
+   "h": 40,
+   "wL": 0.747177,
+   "hL": 0.404189,
+   "ax": 0.506826,
+   "ay": 0.974763,
+   "from": [
+    "assets-src/body-la1-gargoyle-hound/original/t1_death.png"
+   ]
+  },
+  "body-la1-gargoyle-hound/edge-death-3": {
+   "sheet": 0,
+   "x": 398,
+   "y": 694,
+   "w": 71,
+   "h": 27,
+   "wL": 0.719126,
+   "hL": 0.27286,
+   "ax": 0.531915,
+   "ay": 0.957944,
+   "from": [
+    "assets-src/body-la1-gargoyle-hound/original/t1_death.png"
+   ]
+  },
+  "body-la1-gargoyle-hound/edge-hit-1": {
+   "sheet": 0,
+   "x": 1512,
+   "y": 534,
+   "w": 55,
+   "h": 47,
+   "wL": 0.559745,
+   "hL": 0.480692,
+   "ax": 0.52164,
+   "ay": 0.976127,
+   "from": [
+    "assets-src/body-la1-gargoyle-hound/original/t1_idlehit.png"
+   ]
+  },
+  "body-la1-gargoyle-hound/edge-hit-2": {
+   "sheet": 0,
+   "x": 1494,
+   "y": 596,
+   "w": 64,
+   "h": 39,
+   "wL": 0.647723,
+   "hL": 0.396539,
+   "ax": 0.529528,
+   "ay": 0.971061,
+   "from": [
+    "assets-src/body-la1-gargoyle-hound/original/t1_idlehit.png"
+   ]
+  },
+  "body-la1-gargoyle-hound/edge-idle-1": {
+   "sheet": 0,
+   "x": 908,
+   "y": 596,
+   "w": 68,
+   "h": 40,
+   "wL": 0.685974,
+   "hL": 0.40929,
+   "ax": 0.54461,
+   "ay": 0.975078,
+   "from": [
+    "assets-src/body-la1-gargoyle-hound/original/t1_idlehit.png"
+   ]
+  },
+  "body-la1-gargoyle-hound/edge-idle-2": {
+   "sheet": 0,
+   "x": 326,
+   "y": 596,
+   "w": 63,
+   "h": 43,
+   "wL": 0.640073,
+   "hL": 0.441166,
+   "ax": 0.543825,
+   "ay": 0.973988,
+   "from": [
+    "assets-src/body-la1-gargoyle-hound/original/t1_idlehit.png"
+   ]
+  },
+  "body-la1-gargoyle-hound/edge-move-1": {
+   "sheet": 0,
+   "x": 813,
+   "y": 648,
+   "w": 67,
+   "h": 35,
+   "wL": 0.684699,
+   "hL": 0.350638,
+   "ax": 0.575419,
+   "ay": 0.970909,
+   "from": [
+    "assets-src/body-la1-gargoyle-hound/original/t1_move.png"
+   ]
+  },
+  "body-la1-gargoyle-hound/edge-move-2": {
+   "sheet": 0,
+   "x": 1815,
+   "y": 648,
+   "w": 77,
+   "h": 32,
+   "wL": 0.781603,
+   "hL": 0.327687,
+   "ax": 0.556281,
+   "ay": 0.968872,
+   "from": [
+    "assets-src/body-la1-gargoyle-hound/original/t1_move.png"
+   ]
+  },
+  "body-la1-gargoyle-hound/edge-move-3": {
+   "sheet": 0,
+   "x": 1060,
+   "y": 596,
+   "w": 67,
+   "h": 40,
+   "wL": 0.679599,
+   "hL": 0.408015,
+   "ax": 0.589118,
+   "ay": 0.975,
+   "from": [
+    "assets-src/body-la1-gargoyle-hound/original/t1_move.png"
+   ]
+  },
+  "body-la1-gargoyle-hound/edge-move-4": {
+   "sheet": 0,
+   "x": 735,
+   "y": 648,
+   "w": 70,
+   "h": 35,
+   "wL": 0.706375,
+   "hL": 0.353188,
+   "ax": 0.577617,
+   "ay": 0.967509,
+   "from": [
+    "assets-src/body-la1-gargoyle-hound/original/t1_move.png"
+   ]
+  },
+  "body-la1-gargoyle-hound/edge-recovery-1": {
+   "sheet": 0,
+   "x": 1575,
+   "y": 534,
+   "w": 65,
+   "h": 46,
+   "wL": 0.657923,
+   "hL": 0.470492,
+   "ax": 0.540698,
+   "ay": 0.97561,
+   "from": [
+    "assets-src/body-la1-gargoyle-hound/original/t2_recovery.png"
+   ]
+  },
+  "body-la1-gargoyle-hound/edge-recovery-2": {
+   "sheet": 0,
+   "x": 1275,
+   "y": 596,
+   "w": 65,
+   "h": 39,
+   "wL": 0.656648,
+   "hL": 0.395264,
+   "ax": 0.530097,
+   "ay": 0.970968,
+   "from": [
+    "assets-src/body-la1-gargoyle-hound/original/t2_recovery.png"
+   ]
+  },
+  "body-la1-gargoyle-hound/edge-recovery-3": {
+   "sheet": 0,
+   "x": 613,
+   "y": 596,
+   "w": 67,
+   "h": 41,
+   "wL": 0.680874,
+   "hL": 0.41694,
+   "ax": 0.550562,
+   "ay": 0.975535,
+   "from": [
+    "assets-src/body-la1-gargoyle-hound/original/t2_recovery.png"
+   ]
+  },
+  "body-la1-gargoyle-hound/edge-strike-1": {
+   "sheet": 0,
+   "x": 1724,
+   "y": 596,
+   "w": 70,
+   "h": 38,
+   "wL": 0.711475,
+   "hL": 0.383789,
+   "ax": 0.550179,
+   "ay": 0.973422,
+   "from": [
+    "assets-src/body-la1-gargoyle-hound/original/t1_strike.png"
+   ]
+  },
+  "body-la1-gargoyle-hound/edge-strike-2": {
+   "sheet": 0,
+   "x": 1038,
+   "y": 648,
+   "w": 83,
+   "h": 34,
+   "wL": 0.837705,
+   "hL": 0.346812,
+   "ax": 0.535769,
+   "ay": 0.970588,
+   "from": [
+    "assets-src/body-la1-gargoyle-hound/original/t1_strike.png"
+   ]
+  },
+  "body-la1-gargoyle-hound/edge-strike-3": {
+   "sheet": 0,
+   "x": 224,
+   "y": 648,
+   "w": 69,
+   "h": 37,
+   "wL": 0.701275,
+   "hL": 0.376138,
+   "ax": 0.558182,
+   "ay": 0.976271,
+   "from": [
+    "assets-src/body-la1-gargoyle-hound/original/t1_strike.png"
+   ]
+  },
+  "body-la1-gargoyle-hound/edge-windup-1": {
+   "sheet": 0,
+   "x": 984,
+   "y": 596,
+   "w": 68,
+   "h": 40,
+   "wL": 0.68725,
+   "hL": 0.402914,
+   "ax": 0.560297,
+   "ay": 0.974684,
+   "from": [
+    "assets-src/body-la1-gargoyle-hound/original/t1_windup.png"
+   ]
+  },
+  "body-la1-gargoyle-hound/edge-windup-2": {
+   "sheet": 0,
+   "x": 1206,
+   "y": 648,
+   "w": 67,
+   "h": 34,
+   "wL": 0.680874,
+   "hL": 0.344262,
+   "ax": 0.567416,
+   "ay": 0.966667,
+   "from": [
+    "assets-src/body-la1-gargoyle-hound/original/t1_windup.png"
+   ]
+  },
+  "body-la1-gargoyle-hound/edge-windup-3": {
+   "sheet": 0,
+   "x": 316,
+   "y": 694,
+   "w": 74,
+   "h": 27,
+   "wL": 0.754827,
+   "hL": 0.274135,
+   "ax": 0.579392,
+   "ay": 0.962791,
+   "from": [
+    "assets-src/body-la1-gargoyle-hound/original/t1_windup.png"
+   ]
+  },
+  "body-la1-gargoyle-hound/flash-arrival-1": {
+   "sheet": 0,
+   "x": 1582,
+   "y": 462,
+   "w": 62,
+   "h": 54,
+   "wL": 0.627322,
+   "hL": 0.54827,
+   "ax": 0.546748,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la1-gargoyle-hound/original/t1_arrival.png"
+   ]
+  },
+  "body-la1-gargoyle-hound/flash-arrival-2": {
+   "sheet": 0,
+   "x": 1975,
+   "y": 648,
+   "w": 67,
+   "h": 32,
+   "wL": 0.679599,
+   "hL": 0.327687,
+   "ax": 0.536585,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la1-gargoyle-hound/original/t1_arrival.png"
+   ]
+  },
+  "body-la1-gargoyle-hound/flash-arrival-3": {
+   "sheet": 0,
+   "x": 541,
+   "y": 596,
+   "w": 64,
+   "h": 42,
+   "wL": 0.647723,
+   "hL": 0.42969,
+   "ax": 0.551181,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la1-gargoyle-hound/original/t1_arrival.png"
+   ]
+  },
+  "body-la1-gargoyle-hound/flash-death-1": {
+   "sheet": 0,
+   "x": 1205,
+   "y": 596,
+   "w": 62,
+   "h": 40,
+   "wL": 0.631148,
+   "hL": 0.40674,
+   "ax": 0.59596,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la1-gargoyle-hound/original/t1_death.png"
+   ]
+  },
+  "body-la1-gargoyle-hound/flash-death-2": {
+   "sheet": 0,
+   "x": 1645,
+   "y": 596,
+   "w": 71,
+   "h": 38,
+   "wL": 0.725501,
+   "hL": 0.382514,
+   "ax": 0.507909,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la1-gargoyle-hound/original/t1_death.png"
+   ]
+  },
+  "body-la1-gargoyle-hound/flash-death-3": {
+   "sheet": 0,
+   "x": 714,
+   "y": 694,
+   "w": 69,
+   "h": 25,
+   "wL": 0.69745,
+   "hL": 0.251184,
+   "ax": 0.531993,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la1-gargoyle-hound/original/t1_death.png"
+   ]
+  },
+  "body-la1-gargoyle-hound/flash-hit-1": {
+   "sheet": 0,
+   "x": 1866,
+   "y": 534,
+   "w": 53,
+   "h": 45,
+   "wL": 0.539344,
+   "hL": 0.459016,
+   "ax": 0.522459,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la1-gargoyle-hound/original/t1_idlehit.png"
+   ]
+  },
+  "body-la1-gargoyle-hound/flash-hit-2": {
+   "sheet": 0,
+   "x": 443,
+   "y": 648,
+   "w": 62,
+   "h": 37,
+   "wL": 0.626047,
+   "hL": 0.374863,
+   "ax": 0.529532,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la1-gargoyle-hound/original/t1_idlehit.png"
+   ]
+  },
+  "body-la1-gargoyle-hound/flash-idle-1": {
+   "sheet": 0,
+   "x": 1802,
+   "y": 596,
+   "w": 66,
+   "h": 38,
+   "wL": 0.665574,
+   "hL": 0.390164,
+   "ax": 0.545977,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la1-gargoyle-hound/original/t1_idlehit.png"
+   ]
+  },
+  "body-la1-gargoyle-hound/flash-idle-2": {
+   "sheet": 0,
+   "x": 688,
+   "y": 596,
+   "w": 61,
+   "h": 41,
+   "wL": 0.618397,
+   "hL": 0.41949,
+   "ax": 0.54433,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la1-gargoyle-hound/original/t1_idlehit.png"
+   ]
+  },
+  "body-la1-gargoyle-hound/flash-move-1": {
+   "sheet": 0,
+   "x": 1431,
+   "y": 648,
+   "w": 66,
+   "h": 33,
+   "wL": 0.665574,
+   "hL": 0.330237,
+   "ax": 0.578544,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la1-gargoyle-hound/original/t1_move.png"
+   ]
+  },
+  "body-la1-gargoyle-hound/flash-move-2": {
+   "sheet": 0,
+   "x": 150,
+   "y": 694,
+   "w": 75,
+   "h": 30,
+   "wL": 0.762477,
+   "hL": 0.307286,
+   "ax": 0.556856,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la1-gargoyle-hound/original/t1_move.png"
+   ]
+  },
+  "body-la1-gargoyle-hound/flash-move-3": {
+   "sheet": 0,
+   "x": 78,
+   "y": 648,
+   "w": 65,
+   "h": 38,
+   "wL": 0.659199,
+   "hL": 0.387614,
+   "ax": 0.591876,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la1-gargoyle-hound/original/t1_move.png"
+   ]
+  },
+  "body-la1-gargoyle-hound/flash-move-4": {
+   "sheet": 0,
+   "x": 1281,
+   "y": 648,
+   "w": 67,
+   "h": 33,
+   "wL": 0.684699,
+   "hL": 0.331512,
+   "ax": 0.579143,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la1-gargoyle-hound/original/t1_move.png"
+   ]
+  },
+  "body-la1-gargoyle-hound/flash-recovery-1": {
+   "sheet": 0,
+   "x": 78,
+   "y": 596,
+   "w": 63,
+   "h": 44,
+   "wL": 0.636248,
+   "hL": 0.448816,
+   "ax": 0.543086,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la1-gargoyle-hound/original/t2_recovery.png"
+   ]
+  },
+  "body-la1-gargoyle-hound/flash-recovery-2": {
+   "sheet": 0,
+   "x": 301,
+   "y": 648,
+   "w": 63,
+   "h": 37,
+   "wL": 0.636248,
+   "hL": 0.373588,
+   "ax": 0.531062,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la1-gargoyle-hound/original/t2_recovery.png"
+   ]
+  },
+  "body-la1-gargoyle-hound/flash-recovery-3": {
+   "sheet": 0,
+   "x": 1348,
+   "y": 596,
+   "w": 65,
+   "h": 39,
+   "wL": 0.660474,
+   "hL": 0.396539,
+   "ax": 0.552124,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la1-gargoyle-hound/original/t2_recovery.png"
+   ]
+  },
+  "body-la1-gargoyle-hound/flash-strike-1": {
+   "sheet": 0,
+   "x": 583,
+   "y": 648,
+   "w": 68,
+   "h": 36,
+   "wL": 0.6898,
+   "hL": 0.363388,
+   "ax": 0.55268,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la1-gargoyle-hound/original/t1_strike.png"
+   ]
+  },
+  "body-la1-gargoyle-hound/flash-strike-2": {
+   "sheet": 0,
+   "x": 1637,
+   "y": 648,
+   "w": 81,
+   "h": 32,
+   "wL": 0.817304,
+   "hL": 0.326412,
+   "ax": 0.536661,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la1-gargoyle-hound/original/t1_strike.png"
+   ]
+  },
+  "body-la1-gargoyle-hound/flash-strike-3": {
+   "sheet": 0,
+   "x": 888,
+   "y": 648,
+   "w": 67,
+   "h": 35,
+   "wL": 0.680874,
+   "hL": 0.357013,
+   "ax": 0.559925,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la1-gargoyle-hound/original/t1_strike.png"
+   ]
+  },
+  "body-la1-gargoyle-hound/flash-windup-1": {
+   "sheet": 0,
+   "x": 1876,
+   "y": 596,
+   "w": 66,
+   "h": 38,
+   "wL": 0.665574,
+   "hL": 0.382514,
+   "ax": 0.561303,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la1-gargoyle-hound/original/t1_windup.png"
+   ]
+  },
+  "body-la1-gargoyle-hound/flash-windup-2": {
+   "sheet": 0,
+   "x": 4,
+   "y": 694,
+   "w": 65,
+   "h": 32,
+   "wL": 0.659199,
+   "hL": 0.322587,
+   "ax": 0.5706,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la1-gargoyle-hound/original/t1_windup.png"
+   ]
+  },
+  "body-la1-gargoyle-hound/flash-windup-3": {
+   "sheet": 0,
+   "x": 477,
+   "y": 694,
+   "w": 72,
+   "h": 25,
+   "wL": 0.734426,
+   "hL": 0.252459,
+   "ax": 0.581597,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la1-gargoyle-hound/original/t1_windup.png"
+   ]
+  },
+  "body-la1-gargoyle-hound/hit-1": {
+   "sheet": 0,
+   "x": 1927,
+   "y": 534,
+   "w": 53,
+   "h": 45,
+   "wL": 0.539344,
+   "hL": 0.459016,
+   "ax": 0.522459,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la1-gargoyle-hound/original/t1_idlehit.png"
+   ]
+  },
+  "body-la1-gargoyle-hound/hit-2": {
+   "sheet": 0,
+   "x": 513,
+   "y": 648,
+   "w": 62,
+   "h": 37,
+   "wL": 0.626047,
+   "hL": 0.374863,
+   "ax": 0.529532,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la1-gargoyle-hound/original/t1_idlehit.png"
+   ]
+  },
+  "body-la1-gargoyle-hound/idle-1": {
+   "sheet": 0,
+   "x": 1950,
+   "y": 596,
+   "w": 66,
+   "h": 38,
+   "wL": 0.665574,
+   "hL": 0.390164,
+   "ax": 0.545977,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la1-gargoyle-hound/original/t1_idlehit.png"
+   ]
+  },
+  "body-la1-gargoyle-hound/idle-2": {
+   "sheet": 0,
+   "x": 757,
+   "y": 596,
+   "w": 61,
+   "h": 41,
+   "wL": 0.618397,
+   "hL": 0.41949,
+   "ax": 0.54433,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la1-gargoyle-hound/original/t1_idlehit.png"
+   ]
+  },
+  "body-la1-gargoyle-hound/move-1": {
+   "sheet": 0,
+   "x": 1505,
+   "y": 648,
+   "w": 66,
+   "h": 33,
+   "wL": 0.665574,
+   "hL": 0.330237,
+   "ax": 0.578544,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la1-gargoyle-hound/original/t1_move.png"
+   ]
+  },
+  "body-la1-gargoyle-hound/move-2": {
+   "sheet": 0,
+   "x": 233,
+   "y": 694,
+   "w": 75,
+   "h": 30,
+   "wL": 0.762477,
+   "hL": 0.307286,
+   "ax": 0.556856,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la1-gargoyle-hound/original/t1_move.png"
+   ]
+  },
+  "body-la1-gargoyle-hound/move-3": {
+   "sheet": 0,
+   "x": 151,
+   "y": 648,
+   "w": 65,
+   "h": 38,
+   "wL": 0.659199,
+   "hL": 0.387614,
+   "ax": 0.591876,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la1-gargoyle-hound/original/t1_move.png"
+   ]
+  },
+  "body-la1-gargoyle-hound/move-4": {
+   "sheet": 0,
+   "x": 1356,
+   "y": 648,
+   "w": 67,
+   "h": 33,
+   "wL": 0.684699,
+   "hL": 0.331512,
+   "ax": 0.579143,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la1-gargoyle-hound/original/t1_move.png"
+   ]
+  },
+  "body-la1-gargoyle-hound/recovery-1": {
+   "sheet": 0,
+   "x": 149,
+   "y": 596,
+   "w": 63,
+   "h": 44,
+   "wL": 0.636248,
+   "hL": 0.448816,
+   "ax": 0.543086,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la1-gargoyle-hound/original/t2_recovery.png"
+   ]
+  },
+  "body-la1-gargoyle-hound/recovery-2": {
+   "sheet": 0,
+   "x": 372,
+   "y": 648,
+   "w": 63,
+   "h": 37,
+   "wL": 0.636248,
+   "hL": 0.373588,
+   "ax": 0.531062,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la1-gargoyle-hound/original/t2_recovery.png"
+   ]
+  },
+  "body-la1-gargoyle-hound/recovery-3": {
+   "sheet": 0,
+   "x": 1421,
+   "y": 596,
+   "w": 65,
+   "h": 39,
+   "wL": 0.660474,
+   "hL": 0.396539,
+   "ax": 0.552124,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la1-gargoyle-hound/original/t2_recovery.png"
+   ]
+  },
+  "body-la1-gargoyle-hound/strike-1": {
+   "sheet": 0,
+   "x": 659,
+   "y": 648,
+   "w": 68,
+   "h": 36,
+   "wL": 0.6898,
+   "hL": 0.363388,
+   "ax": 0.55268,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la1-gargoyle-hound/original/t1_strike.png"
+   ]
+  },
+  "body-la1-gargoyle-hound/strike-2": {
+   "sheet": 0,
+   "x": 1726,
+   "y": 648,
+   "w": 81,
+   "h": 32,
+   "wL": 0.817304,
+   "hL": 0.326412,
+   "ax": 0.536661,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la1-gargoyle-hound/original/t1_strike.png"
+   ]
+  },
+  "body-la1-gargoyle-hound/strike-3": {
+   "sheet": 0,
+   "x": 963,
+   "y": 648,
+   "w": 67,
+   "h": 35,
+   "wL": 0.680874,
+   "hL": 0.357013,
+   "ax": 0.559925,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la1-gargoyle-hound/original/t1_strike.png"
+   ]
+  },
+  "body-la1-gargoyle-hound/windup-1": {
+   "sheet": 0,
+   "x": 4,
+   "y": 648,
+   "w": 66,
+   "h": 38,
+   "wL": 0.665574,
+   "hL": 0.382514,
+   "ax": 0.561303,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la1-gargoyle-hound/original/t1_windup.png"
+   ]
+  },
+  "body-la1-gargoyle-hound/windup-2": {
+   "sheet": 0,
+   "x": 77,
+   "y": 694,
+   "w": 65,
+   "h": 32,
+   "wL": 0.659199,
+   "hL": 0.322587,
+   "ax": 0.5706,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la1-gargoyle-hound/original/t1_windup.png"
+   ]
+  },
+  "body-la1-gargoyle-hound/windup-3": {
+   "sheet": 0,
+   "x": 557,
+   "y": 694,
+   "w": 72,
+   "h": 25,
+   "wL": 0.734426,
+   "hL": 0.252459,
+   "ax": 0.581597,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la1-gargoyle-hound/original/t1_windup.png"
+   ]
+  },
+  "floor-la1/base": {
+   "sheet": 1,
+   "x": 0,
+   "y": 0,
+   "w": 1254,
+   "h": 1254,
+   "wL": 12.726514,
+   "hL": 12.726514,
+   "ax": 0.5,
+   "ay": 0.5,
+   "from": [
+    "assets-src/floor-la1/original/floor_base_t5.png"
+   ]
+  },
+  "floor-la1/drift_a": {
+   "sheet": 0,
+   "x": 4,
+   "y": 4,
+   "w": 439,
+   "h": 247,
+   "wL": 4.455295,
+   "hL": 2.506738,
+   "ax": 0.5,
+   "ay": 0.5,
+   "from": [
+    "assets-src/floor-la1/original/floor_drift_t2.png"
+   ]
+  },
+  "floor-la1/drift_b": {
+   "sheet": 0,
+   "x": 838,
+   "y": 4,
+   "w": 286,
+   "h": 221,
+   "wL": 2.902538,
+   "hL": 2.24287,
+   "ax": 0.5,
+   "ay": 0.5,
+   "from": [
+    "assets-src/floor-la1/original/floor_drift_t2.png"
+   ]
+  },
+  "floor-la1/drift_c": {
+   "sheet": 0,
+   "x": 1132,
+   "y": 4,
+   "w": 491,
+   "h": 198,
+   "wL": 4.983029,
+   "hL": 2.00945,
+   "ax": 0.5,
+   "ay": 0.5,
+   "from": [
+    "assets-src/floor-la1/original/floor_drift_t2.png"
+   ]
+  },
+  "floor-la1/drift_d": {
+   "sheet": 0,
+   "x": 4,
+   "y": 259,
+   "w": 224,
+   "h": 195,
+   "wL": 2.273317,
+   "hL": 1.979003,
+   "ax": 0.5,
+   "ay": 0.5,
+   "from": [
+    "assets-src/floor-la1/original/floor_drift_t2.png"
+   ]
+  },
+  "floor-la1/earth_a": {
+   "sheet": 0,
+   "x": 451,
+   "y": 4,
+   "w": 379,
+   "h": 232,
+   "wL": 3.846371,
+   "hL": 2.354507,
+   "ax": 0.5,
+   "ay": 0.5,
+   "from": [
+    "assets-src/floor-la1/original/floor_earth_t2.png"
+   ]
+  },
+  "floor-la1/earth_b": {
+   "sheet": 0,
+   "x": 1631,
+   "y": 4,
+   "w": 237,
+   "h": 196,
+   "wL": 2.40525,
+   "hL": 1.989152,
+   "ax": 0.5,
+   "ay": 0.5,
+   "from": [
+    "assets-src/floor-la1/original/floor_earth_t2.png"
+   ]
+  },
+  "floor-la1/earth_c": {
+   "sheet": 0,
+   "x": 595,
+   "y": 259,
+   "w": 399,
+   "h": 151,
+   "wL": 4.049345,
+   "hL": 1.532459,
+   "ax": 0.5,
+   "ay": 0.5,
+   "from": [
+    "assets-src/floor-la1/original/floor_earth_t2.png"
+   ]
+  },
+  "floor-la1/earth_d": {
+   "sheet": 0,
+   "x": 405,
+   "y": 259,
+   "w": 182,
+   "h": 154,
+   "wL": 1.84707,
+   "hL": 1.562905,
+   "ax": 0.5,
+   "ay": 0.5,
+   "from": [
+    "assets-src/floor-la1/original/floor_earth_t2.png"
+   ]
+  },
+  "floor-la1/flowers_violet": {
+   "sheet": 0,
+   "x": 1444,
+   "y": 534,
+   "w": 60,
+   "h": 47,
+   "wL": 0.608924,
+   "hL": 0.476991,
+   "ax": 0.5,
+   "ay": 0.5,
+   "from": [
+    "assets-src/floor-la1/original/floor_decals_t1.png"
+   ]
+  },
+  "floor-la1/flowers_yellow": {
+   "sheet": 0,
+   "x": 1801,
+   "y": 534,
+   "w": 57,
+   "h": 45,
+   "wL": 0.578478,
+   "hL": 0.456693,
+   "ax": 0.5,
+   "ay": 0.5,
+   "from": [
+    "assets-src/floor-la1/original/floor_decals_t1.png"
+   ]
+  },
+  "floor-la1/paving_a": {
+   "sheet": 0,
+   "x": 236,
+   "y": 259,
+   "w": 161,
+   "h": 179,
+   "wL": 1.633946,
+   "hL": 1.816624,
+   "ax": 0.5,
+   "ay": 0.5,
+   "from": [
+    "assets-src/floor-la1/original/floor_decals_t1.png"
+   ]
+  },
+  "floor-la1/paving_b": {
+   "sheet": 0,
+   "x": 1449,
+   "y": 259,
+   "w": 137,
+   "h": 117,
+   "wL": 1.390377,
+   "hL": 1.187402,
+   "ax": 0.5,
+   "ay": 0.5,
+   "from": [
+    "assets-src/floor-la1/original/floor_decals_t1.png"
+   ]
+  },
+  "floor-la1/paving_c": {
+   "sheet": 0,
+   "x": 1132,
+   "y": 259,
+   "w": 115,
+   "h": 124,
+   "wL": 1.167105,
+   "hL": 1.258443,
+   "ax": 0.5,
+   "ay": 0.5,
+   "from": [
+    "assets-src/floor-la1/original/floor_decals_t1.png"
+   ]
+  },
+  "floor-la1/paving_d": {
+   "sheet": 0,
+   "x": 1368,
+   "y": 259,
+   "w": 73,
+   "h": 118,
+   "wL": 0.740858,
+   "hL": 1.197551,
+   "ax": 0.5,
+   "ay": 0.5,
+   "from": [
+    "assets-src/floor-la1/original/floor_decals_t2.png"
+   ]
+  },
+  "floor-la1/paving_e": {
+   "sheet": 0,
+   "x": 1594,
+   "y": 259,
+   "w": 90,
+   "h": 116,
+   "wL": 0.913386,
+   "hL": 1.177253,
+   "ax": 0.5,
+   "ay": 0.5,
+   "from": [
+    "assets-src/floor-la1/original/floor_decals_t2.png"
+   ]
+  },
+  "floor-la1/paving_f": {
+   "sheet": 0,
+   "x": 1826,
+   "y": 259,
+   "w": 94,
+   "h": 93,
+   "wL": 0.953981,
+   "hL": 0.943832,
+   "ax": 0.5,
+   "ay": 0.5,
+   "from": [
+    "assets-src/floor-la1/original/floor_decals_t2.png"
+   ]
+  },
+  "floor-la1/paving_g": {
+   "sheet": 0,
+   "x": 1255,
+   "y": 259,
+   "w": 105,
+   "h": 119,
+   "wL": 1.065617,
+   "hL": 1.207699,
+   "ax": 0.5,
+   "ay": 0.5,
+   "from": [
+    "assets-src/floor-la1/original/floor_decals_t2.png"
+   ]
+  },
+  "floor-la1/stones_a": {
+   "sheet": 0,
+   "x": 1579,
+   "y": 648,
+   "w": 50,
+   "h": 33,
+   "wL": 0.507437,
+   "hL": 0.334908,
+   "ax": 0.5,
+   "ay": 0.5,
+   "from": [
+    "assets-src/floor-la1/original/floor_decals_t2.png"
+   ]
+  },
+  "floor-la1/stones_b": {
+   "sheet": 0,
+   "x": 892,
+   "y": 534,
+   "w": 54,
+   "h": 51,
+   "wL": 0.548032,
+   "hL": 0.517585,
+   "ax": 0.5,
+   "ay": 0.5,
+   "from": [
+    "assets-src/floor-la1/original/floor_decals_t2.png"
+   ]
+  },
+  "floor-la1/stones_c": {
+   "sheet": 0,
+   "x": 159,
+   "y": 462,
+   "w": 61,
+   "h": 58,
+   "wL": 0.619073,
+   "hL": 0.588627,
+   "ax": 0.5,
+   "ay": 0.5,
+   "from": [
+    "assets-src/floor-la1/original/floor_decals_t2.png"
+   ]
+  },
+  "floor-la1/stones_d": {
+   "sheet": 0,
+   "x": 1928,
+   "y": 259,
+   "w": 61,
+   "h": 68,
+   "wL": 0.619073,
+   "hL": 0.690114,
+   "ax": 0.5,
+   "ay": 0.5,
+   "from": [
+    "assets-src/floor-la1/original/floor_decals_t2.png"
+   ]
+  },
+  "props-la1/crate": {
+   "sheet": 0,
+   "x": 1692,
+   "y": 259,
+   "w": 126,
+   "h": 106,
+   "wL": 1.27832,
+   "hL": 1.076367,
+   "ax": 0.43242,
+   "ay": 0.828004,
+   "from": [
+    "assets-src/props-la1/original/prop_crate_t1.png"
+   ]
+  },
+  "props-la1/food_barrel": {
+   "sheet": 0,
+   "x": 1002,
+   "y": 259,
+   "w": 122,
+   "h": 149,
+   "wL": 1.2375,
+   "hL": 1.508203,
+   "ax": 0.447066,
+   "ay": 0.866638,
+   "from": [
+    "assets-src/props-la1/original/prop_food_barrel_t1.png"
+   ]
+  }
+ },
+ "looks": [
+  {
+   "kind": "enemy",
+   "look": "enemy_la1_boar_raider",
+   "form": "regular",
+   "part": "body-la1-boar-raider",
+   "sets": {
+    "move": [
+     "body-la1-boar-raider/move-1",
+     "body-la1-boar-raider/move-2",
+     "body-la1-boar-raider/move-3",
+     "body-la1-boar-raider/move-4"
+    ],
+    "idle": [
+     "body-la1-boar-raider/idle-1",
+     "body-la1-boar-raider/idle-2"
+    ],
+    "hit": [
+     "body-la1-boar-raider/hit-1",
+     "body-la1-boar-raider/hit-2"
+    ],
+    "arrival": [
+     "body-la1-boar-raider/arrival-1",
+     "body-la1-boar-raider/arrival-2",
+     "body-la1-boar-raider/arrival-3"
+    ],
+    "windup": [
+     "body-la1-boar-raider/windup-1",
+     "body-la1-boar-raider/windup-2",
+     "body-la1-boar-raider/windup-3"
+    ],
+    "strike": [
+     "body-la1-boar-raider/strike-1",
+     "body-la1-boar-raider/strike-2",
+     "body-la1-boar-raider/strike-3"
+    ],
+    "recovery": [
+     "body-la1-boar-raider/recovery-1",
+     "body-la1-boar-raider/recovery-2",
+     "body-la1-boar-raider/recovery-3"
+    ],
+    "death": [
+     "body-la1-boar-raider/death-1",
+     "body-la1-boar-raider/death-2",
+     "body-la1-boar-raider/death-3"
+    ]
+   }
+  },
+  {
+   "kind": "enemy",
+   "look": "enemy_la1_gargoyle_hound",
+   "form": "regular",
+   "part": "body-la1-gargoyle-hound",
+   "sets": {
+    "move": [
+     "body-la1-gargoyle-hound/move-1",
+     "body-la1-gargoyle-hound/move-2",
+     "body-la1-gargoyle-hound/move-3",
+     "body-la1-gargoyle-hound/move-4"
+    ],
+    "idle": [
+     "body-la1-gargoyle-hound/idle-1",
+     "body-la1-gargoyle-hound/idle-2"
+    ],
+    "hit": [
+     "body-la1-gargoyle-hound/hit-1",
+     "body-la1-gargoyle-hound/hit-2"
+    ],
+    "arrival": [
+     "body-la1-gargoyle-hound/arrival-1",
+     "body-la1-gargoyle-hound/arrival-2",
+     "body-la1-gargoyle-hound/arrival-3"
+    ],
+    "windup": [
+     "body-la1-gargoyle-hound/windup-1",
+     "body-la1-gargoyle-hound/windup-2",
+     "body-la1-gargoyle-hound/windup-3"
+    ],
+    "strike": [
+     "body-la1-gargoyle-hound/strike-1",
+     "body-la1-gargoyle-hound/strike-2",
+     "body-la1-gargoyle-hound/strike-3"
+    ],
+    "recovery": [
+     "body-la1-gargoyle-hound/recovery-1",
+     "body-la1-gargoyle-hound/recovery-2",
+     "body-la1-gargoyle-hound/recovery-3"
+    ],
+    "death": [
+     "body-la1-gargoyle-hound/death-1",
+     "body-la1-gargoyle-hound/death-2",
+     "body-la1-gargoyle-hound/death-3"
+    ]
+   }
+  },
+  {
+   "kind": "prop",
+   "look": "standard",
+   "form": "*",
+   "part": "props-la1",
+   "sets": {
+    "still": [
+     "props-la1/crate"
+    ]
+   }
+  },
+  {
+   "kind": "prop",
+   "look": "food",
+   "form": "*",
+   "part": "props-la1",
+   "sets": {
+    "still": [
+     "props-la1/food_barrel"
+    ]
+   }
+  }
+ ],
+ "sources": {
+  "assets-src/body-la1-boar-raider/edge/arrival-1.png": "35df14e4492b7d6cbca06a5f3563a6195b351eaa87904134a6c04c195b1f4793",
+  "assets-src/body-la1-boar-raider/edge/arrival-2.png": "4e28aa4f2a9616ab6104012fcea63e83bc1f67b2f636c2aef21d2a7a91ca9f70",
+  "assets-src/body-la1-boar-raider/edge/arrival-3.png": "3c75c1c880829212c16bff3163315bfce99f9a792103d0effad1362cd42de23b",
+  "assets-src/body-la1-boar-raider/edge/death-1.png": "23d33b8f9f1be24681471d95eaa97a29da1ca157fc51313894658f057bdc714b",
+  "assets-src/body-la1-boar-raider/edge/death-2.png": "7a2d293496d2ca8d10da26cdf50d984c42230aa2977e9cb6c2db38f2bf717b25",
+  "assets-src/body-la1-boar-raider/edge/death-3.png": "2be2f6669d7a70a5c78be592e9cc4829527257954f8d080a08533a7c9a993998",
+  "assets-src/body-la1-boar-raider/edge/hit-1.png": "ce8425141f3a17b6c66e689eff88f1a49d7a3e751094ba2bbcab468697c6c1e1",
+  "assets-src/body-la1-boar-raider/edge/hit-2.png": "a3bf783ba516d5cce5bcd1d123bf640c3b43fadd10c1016b28fd30c7fcf4fed7",
+  "assets-src/body-la1-boar-raider/edge/idle-1.png": "abb19b0b7f99a96980072b640cd5fec2931de0d50c2d21b0476e309ab8f29b3b",
+  "assets-src/body-la1-boar-raider/edge/idle-2.png": "7eb512d9581bbc0eb107caef784488b1d54b26867d44836be87d7f2cb3f44630",
+  "assets-src/body-la1-boar-raider/edge/move-1.png": "2fcebb5b0d0d9f35c5a8dbe765202c6949547d2e736007d59ffdbeb78a324b19",
+  "assets-src/body-la1-boar-raider/edge/move-2.png": "3db679550ee54e4279f4d440032526dab9668d673c05cc756729782c855e4932",
+  "assets-src/body-la1-boar-raider/edge/move-3.png": "3630d5e269ba61d90a181d9106b219b94e714ed3b67d7e459e31a9533034f424",
+  "assets-src/body-la1-boar-raider/edge/move-4.png": "66a080669227d712bd161dc8d10f525174e6fac341090849e81e98a1265c1028",
+  "assets-src/body-la1-boar-raider/edge/recovery-1.png": "6325de548da5d2bb68df690d6e50fdf6824ac1cde6317daead200a1976d1a3c0",
+  "assets-src/body-la1-boar-raider/edge/recovery-2.png": "2ed8683834b73d17857be8ed7fa1007798bfbc5151ef3cc22996b644c723be95",
+  "assets-src/body-la1-boar-raider/edge/recovery-3.png": "b8ac5b8f830f0baeb678dbf7534bfbddf918dc51aef616074f94bc8ffdf22713",
+  "assets-src/body-la1-boar-raider/edge/strike-1.png": "3f4bec02126fac2de8576e3c053f84f41bb03877ab2ece983a3dfac222f4b143",
+  "assets-src/body-la1-boar-raider/edge/strike-2.png": "f5cf0402689c8345ea88b21b28375fe8e78b286cfb7e9dc9c203b4a8b40bcabd",
+  "assets-src/body-la1-boar-raider/edge/strike-3.png": "3dd14125c47e1f0173965bff06a89456af2a551f913ddb07bbc327b04b11d74a",
+  "assets-src/body-la1-boar-raider/edge/windup-1.png": "38bb8d36658c578fa7b16a5a2b73ae0cf6a15df04b6ea4b92bc81b2c06f4c036",
+  "assets-src/body-la1-boar-raider/edge/windup-2.png": "8018117cb82fca2459265b40ed3f107f5fb6c9f3d2737c72f9c53eac72e55c3d",
+  "assets-src/body-la1-boar-raider/edge/windup-3.png": "868a617af140ecffa2ad3b354a6d52cba39824774b67e0a95ca3f9288047cd4b",
+  "assets-src/body-la1-boar-raider/flash/arrival-1.png": "ab21f48b768ceec7171f40628ccd15cd949179c41f691e3989dd4b41f35c3437",
+  "assets-src/body-la1-boar-raider/flash/arrival-2.png": "d612f2664dda06339819dfcbdef901318c1027a397d9e867c4cfd93d4217dafb",
+  "assets-src/body-la1-boar-raider/flash/arrival-3.png": "28486c46834c8add632511f223726ad026c1da4137782e7b49a20393fa532fbc",
+  "assets-src/body-la1-boar-raider/flash/death-1.png": "de341541b4db48ff667c4751f0220f2aada64d23f72bedca763a9a6c6ccee3b4",
+  "assets-src/body-la1-boar-raider/flash/death-2.png": "3987d3cb295def690cd08abdc0d6fbf6981455d052c4cff8123916a0c355294e",
+  "assets-src/body-la1-boar-raider/flash/death-3.png": "c126f25e667cec62a74f1f46a38a81bbcc2bd4e46f0dc4931e3a7f91ca1a85af",
+  "assets-src/body-la1-boar-raider/flash/hit-1.png": "59427b79af63fe477b7fb6358a6aeac5085018d9bf4f1d7ec6036a3ae3469d11",
+  "assets-src/body-la1-boar-raider/flash/hit-2.png": "372561cc1567bfac5b54d7007daa44160b01ef12aabc61b3401a3514a2d2551d",
+  "assets-src/body-la1-boar-raider/flash/idle-1.png": "aa13f8f0791d3cd6691025bf45c1302409c638188bc87b292793abe73ee0f339",
+  "assets-src/body-la1-boar-raider/flash/idle-2.png": "6129145230e37a15b96a4d3b74978019c6f013db14dcebccf323fa6263902b4e",
+  "assets-src/body-la1-boar-raider/flash/move-1.png": "f81a252432bb3d067952cca45d6ff4fced6e8052af844f0d846ccbabec51b2dd",
+  "assets-src/body-la1-boar-raider/flash/move-2.png": "af9f61191bdaeea524f04ae51df6d1a9cd939f1a97309beba0f72610fea44a25",
+  "assets-src/body-la1-boar-raider/flash/move-3.png": "7e9e4b697a040051077311e70207045cadb6af872936f30163f9b915d3cdaa0c",
+  "assets-src/body-la1-boar-raider/flash/move-4.png": "72f9d4fa81de56b7d1cb8200a2b84fd9e279ca321521814d1e991b4339f2b1a6",
+  "assets-src/body-la1-boar-raider/flash/recovery-1.png": "10b43fedcd4d823d66c669e1e1dbc6794be7d7b29d3436835b6c2e07e63a9c7c",
+  "assets-src/body-la1-boar-raider/flash/recovery-2.png": "cb169424b193ddd2ffaa90b7109f5917cc896f5737787eb468ac2826df22a8cb",
+  "assets-src/body-la1-boar-raider/flash/recovery-3.png": "ea78d0b0977a5c26a82bf84e91172771cd8e8c10a4f076f9414f1e9d8d3564f6",
+  "assets-src/body-la1-boar-raider/flash/strike-1.png": "2c603c995fbbb7b68b95e5637b785c68a43377652a114afb6846754699ab57c2",
+  "assets-src/body-la1-boar-raider/flash/strike-2.png": "44eae0cbdb6dc58bf18bc83f526eed818ab5e1db604b09336f5be11f5d61473e",
+  "assets-src/body-la1-boar-raider/flash/strike-3.png": "2f2ed7b79a7cd1d76adc5651aecee9870269f70649055a45cce9945370065cdc",
+  "assets-src/body-la1-boar-raider/flash/windup-1.png": "66bf58b70d7bb5a5436f2ff3749f016fc67bc9b04d3bc910ac765e810f45518f",
+  "assets-src/body-la1-boar-raider/flash/windup-2.png": "70ca7f68ff4fd128b4f4d521f209affd347f450cf00aff89d352177f2d5bf8d8",
+  "assets-src/body-la1-boar-raider/flash/windup-3.png": "451be2d819ef7c43dbcc9154844592e01504e4df7d344975aac2f7f8d8daaf56",
+  "assets-src/body-la1-boar-raider/keys/arrival-1.png": "426eedc1ff9a759ae6cef2e74b1f44c05b288817b729bd106842bf8b0db44e8b",
+  "assets-src/body-la1-boar-raider/keys/arrival-2.png": "bfa1cceb1aa4e334e46362b35926157427557fd31a70c24468377a55b2d62eed",
+  "assets-src/body-la1-boar-raider/keys/arrival-3.png": "789a1c33be2741fd6754d1e23dc9181695f5cf21aa7aee4e24b3458714c8ff0b",
+  "assets-src/body-la1-boar-raider/keys/death-1.png": "07d15712d9b3fb3435bd61c3021ca011f2842a7c44f3badc2f93efb98f941866",
+  "assets-src/body-la1-boar-raider/keys/death-2.png": "8841e74a090234d98ab2bb5c643cd7505e6509a3a4d21c4612f32230852a5048",
+  "assets-src/body-la1-boar-raider/keys/death-3.png": "d95f49c9f730ba7ce9e669682f6cabfe33fdb7283ba6bd7f39380525caa0ac88",
+  "assets-src/body-la1-boar-raider/keys/hit-1.png": "1f58366bd40cbf1e5e8bfc94a54e1e7ac676bc19b1a12c2e1e55630d84e960db",
+  "assets-src/body-la1-boar-raider/keys/hit-2.png": "f52530a6263bad55c9f882c9ceddf6eff01d7d4a7f16f73cccdb09e7806819a8",
+  "assets-src/body-la1-boar-raider/keys/idle-1.png": "ed14ee31fdb34e41fe73c4e81ef8d71add2385433b6ee0834f8e6b4daea17394",
+  "assets-src/body-la1-boar-raider/keys/idle-2.png": "25a3f1f4b3a14269ca45cf245ca04939f44b5206323232c8f2fc6a99ad0d2722",
+  "assets-src/body-la1-boar-raider/keys/move-1.png": "fa0999de1266ca644df748390b4514593e7e7d68cbad36c18152d1fbcee34a0e",
+  "assets-src/body-la1-boar-raider/keys/move-2.png": "7e922c84142aaba3d7fb5ddf6fc1f6d9a45e45e212357d7255125922f66fd620",
+  "assets-src/body-la1-boar-raider/keys/move-3.png": "4d7e6ddffcc20932175235398e671a3fc516657143610b72454edbb8c18172e4",
+  "assets-src/body-la1-boar-raider/keys/move-4.png": "930f59e19963a4a941aab1407235fb93eb9e30c8ea57d719d6592b5dcb949e4a",
+  "assets-src/body-la1-boar-raider/keys/recovery-1.png": "aa100067a461179592b9bdb6eb6248096f0452856c558b412184d02b86387a9b",
+  "assets-src/body-la1-boar-raider/keys/recovery-2.png": "f1633daabdc465efa87d8c9de5e8f64efbe0fae4797cc5b6e0b61ec2a67466d0",
+  "assets-src/body-la1-boar-raider/keys/recovery-3.png": "153278ec308bff0208f3ffed4960787723c09a73a5c4b568aa5452d48f397231",
+  "assets-src/body-la1-boar-raider/keys/strike-1.png": "6c1a52080a048b631268df0b2eea4024b852b6db8d908b74390315353fb7c21e",
+  "assets-src/body-la1-boar-raider/keys/strike-2.png": "e0818685463582c18ddc1ea266478808a11bb8dbe6835e40195cc8260b18b3c7",
+  "assets-src/body-la1-boar-raider/keys/strike-3.png": "852731ecb95eda83ba54a58565a34431c5b3e1342a88ef66c65b2985794a6190",
+  "assets-src/body-la1-boar-raider/keys/windup-1.png": "6ba7a1d5381f6d46fd208fe74a74495bfc8f46508c78b5a71f9bea3d98e9fa5a",
+  "assets-src/body-la1-boar-raider/keys/windup-2.png": "fc6ed1682ff185ae8f9974fedab515e38db21b879d077bd6f2a5110e65e30a95",
+  "assets-src/body-la1-boar-raider/keys/windup-3.png": "1a3b56d980b5afaf7636a30388ea4d275e31313805aee924cf1af8945ddb855d",
+  "assets-src/body-la1-boar-raider/part.json": "3b903ab7093f573470dbb12907697a71ddfd8c651388c12c07d60409b7b84273",
+  "assets-src/body-la1-gargoyle-hound/edge/arrival-1.png": "1c0a54485461467473b47e7a68fa9bc8ea6808bc617dc48ba0b54bf89e158ea1",
+  "assets-src/body-la1-gargoyle-hound/edge/arrival-2.png": "8a8455fe4dde8bc057f67b3c0b5bb9fae163646c58ef7900060498a9611fc7c6",
+  "assets-src/body-la1-gargoyle-hound/edge/arrival-3.png": "b2573c7dd1456e8491dcb6b4cc82d708038b2de883d4037a9d154eafd6edb5db",
+  "assets-src/body-la1-gargoyle-hound/edge/death-1.png": "0808c170d235020aa5635ee8be11178d2a2097614c2588f7c6a5db0672c40bd7",
+  "assets-src/body-la1-gargoyle-hound/edge/death-2.png": "200b7a867ca48d9ef5c244b474ece2786a5dd45f3ea26ddc717236e54c5ac1c6",
+  "assets-src/body-la1-gargoyle-hound/edge/death-3.png": "67d634de5e7ae6392e569f8b90ea75d1469d6e998b222a049a6112ad250d6eb9",
+  "assets-src/body-la1-gargoyle-hound/edge/hit-1.png": "95aa0f98d16fa40551265a53900526cb9d0511c347def6ea5f1bd80f80f10e8f",
+  "assets-src/body-la1-gargoyle-hound/edge/hit-2.png": "b8840db5a648244daca69bfb7040f6a820a19def9a83a69c9fd021246211fa83",
+  "assets-src/body-la1-gargoyle-hound/edge/idle-1.png": "221805822095179b920b8e4745a00bb610f798403af13123a8aee8abddf17bab",
+  "assets-src/body-la1-gargoyle-hound/edge/idle-2.png": "a5b50bea465b33e4cf2eae88db2de4034ea159f7c29241acf3c789d869932f71",
+  "assets-src/body-la1-gargoyle-hound/edge/move-1.png": "12d5f10b378ea614e0c9c2aead50f52c7248193e695b1f2c06c22ea015ebb4f6",
+  "assets-src/body-la1-gargoyle-hound/edge/move-2.png": "11dfcde887ef3253cb33aa47aebe59ba26e00df8e038433cba3d9469202b1614",
+  "assets-src/body-la1-gargoyle-hound/edge/move-3.png": "fffcf6ba0791c2a332349e1e8ca3e4440e545128fc8a251946349c6fcf328638",
+  "assets-src/body-la1-gargoyle-hound/edge/move-4.png": "e1e9511e715744587e293cd80c3ff13d202fd4e1488653e2b2d60bf9d7ef8dbf",
+  "assets-src/body-la1-gargoyle-hound/edge/recovery-1.png": "7cff3755826eb220ea883c8e959bf7c2d0ead2704c00cfca64e27cfb1e808451",
+  "assets-src/body-la1-gargoyle-hound/edge/recovery-2.png": "663f74f51d6852abf97ad41c4576a522bdc3366012b2f2238aaabc21b063aad9",
+  "assets-src/body-la1-gargoyle-hound/edge/recovery-3.png": "72592bfa80934ed7f41bfa8f4170cd0a210f0444a4e65240b7693f923c45544b",
+  "assets-src/body-la1-gargoyle-hound/edge/strike-1.png": "16bc0b031715f3f657f256652ef97845a36a0c5929dc219ca0870738c16908e6",
+  "assets-src/body-la1-gargoyle-hound/edge/strike-2.png": "5ffd39f0e289dd6fdbfee6f001584a0c8a0cb1c6ffefc5fc56536d4a3ce33c89",
+  "assets-src/body-la1-gargoyle-hound/edge/strike-3.png": "62b159e6e6a1e2310f183db720969dfe5061e0ebb970841166f2df9229eeab21",
+  "assets-src/body-la1-gargoyle-hound/edge/windup-1.png": "b348ed5c7a108ac96d089f9c4d8895614944b041a3ecafa5646ffe8f50762ecd",
+  "assets-src/body-la1-gargoyle-hound/edge/windup-2.png": "e2f40b1c15ba42edae01a703b7097c194a17eac11ea45ce5e98cb84e2378433b",
+  "assets-src/body-la1-gargoyle-hound/edge/windup-3.png": "11751b4ef1ee6c25719b4cb4ba1e587ad0ddcfdb1ce1598df5f7747edb6dbc3b",
+  "assets-src/body-la1-gargoyle-hound/flash/arrival-1.png": "29d08fc3e583acd03f7cab7dea986e5bc612b447eb1c5eeddf5831f8f58cb7f7",
+  "assets-src/body-la1-gargoyle-hound/flash/arrival-2.png": "91e285a2313de68c8e603dc1dde0454c50b9393e0e2a436cdd6b97e9f50e9df5",
+  "assets-src/body-la1-gargoyle-hound/flash/arrival-3.png": "ac1c82a3c4a679e101df00ebccd940b85e0a8e2e2e1d0203dc37f1e6ac9ea20f",
+  "assets-src/body-la1-gargoyle-hound/flash/death-1.png": "42b632d5dbc6bb310a84179176079a7917883a56df452959e5235d94ba16889d",
+  "assets-src/body-la1-gargoyle-hound/flash/death-2.png": "8ad5009ff30b79f6cabe17b4f011eac4cf169e48d5c9585de12c25001ebb8807",
+  "assets-src/body-la1-gargoyle-hound/flash/death-3.png": "f11f4a415e881692993ce3487bd9fc2ec8f54a8c32227dc13777dbeb786333fd",
+  "assets-src/body-la1-gargoyle-hound/flash/hit-1.png": "7b7c6586b43ecebfb8d5fc521aa2c5095b3cd1578ec22d5e463e26adc41964e9",
+  "assets-src/body-la1-gargoyle-hound/flash/hit-2.png": "bbdc7e67d5b53d12387de7e4ea28cf10f28431e86689c607c41f72102581b336",
+  "assets-src/body-la1-gargoyle-hound/flash/idle-1.png": "a48fcfed509fdc14481bb94c06cd34f0dd013d401a10a1a435f54d24b5bf3835",
+  "assets-src/body-la1-gargoyle-hound/flash/idle-2.png": "5eeb7120383e9c40eea19c17ce29a51bbed3d82342cee001917f640f888db78d",
+  "assets-src/body-la1-gargoyle-hound/flash/move-1.png": "2e1c98283a486b242713f12a3b4f23f6ac8be7e6f8a1250370ac98719ea7146b",
+  "assets-src/body-la1-gargoyle-hound/flash/move-2.png": "0297ae827354496931e34d67b9f04d7fd50f78f3234b0673686f0dc5bcfca4db",
+  "assets-src/body-la1-gargoyle-hound/flash/move-3.png": "a898168a3a01584b001479934dd1c7feea96798341385ebf7fd0fbe43611a50e",
+  "assets-src/body-la1-gargoyle-hound/flash/move-4.png": "5aa028de46cfd6b993315c4f27c0a6510ddf6a277a50e94d07bfa0ff9777d7b2",
+  "assets-src/body-la1-gargoyle-hound/flash/recovery-1.png": "5ad2853c09953617fa2c6b5cfc50f18603ea7bb01d64624539b751ee3a4d08fc",
+  "assets-src/body-la1-gargoyle-hound/flash/recovery-2.png": "188c5739347aacf614197090c835bf7516a3861a917b281a54e7e2184f8ef461",
+  "assets-src/body-la1-gargoyle-hound/flash/recovery-3.png": "d2677562e45fa90c228efb1317a35a0ad24e2d113cb09b4629e3155516457603",
+  "assets-src/body-la1-gargoyle-hound/flash/strike-1.png": "286d003f9cf9218119ad8d910542b2adcc4bcf05c5d7015decd5bdca6ff6e8c0",
+  "assets-src/body-la1-gargoyle-hound/flash/strike-2.png": "58b384ebf3a3dbfe012e0cd96d6fe902786a3da95318f1c1be91c6b42da26e92",
+  "assets-src/body-la1-gargoyle-hound/flash/strike-3.png": "1bc64d1863ff1f9a85c49ab3e74957fdc32e3fa39f969800a79524fb222771d3",
+  "assets-src/body-la1-gargoyle-hound/flash/windup-1.png": "cc8048518261dc8a98c70459287d59856de02605bcc9d33670a77298581b53ed",
+  "assets-src/body-la1-gargoyle-hound/flash/windup-2.png": "1e2a35b071115e28f3fbcc8fac900830f9105d53f3efc1f599a1927e1c7ee2dc",
+  "assets-src/body-la1-gargoyle-hound/flash/windup-3.png": "1ba4008db9e67e78c8f5c41cf74a662feb401b303d9b227b07a57a98637f1f07",
+  "assets-src/body-la1-gargoyle-hound/keys/arrival-1.png": "4b373d9ffddd3fb1cad55eb5b7d1c520038531bed38571df40ec6becb035ef3d",
+  "assets-src/body-la1-gargoyle-hound/keys/arrival-2.png": "212419ddf9c7c48313afae77edb682be89593dc3dd64b20a4ddaf5aa6144543c",
+  "assets-src/body-la1-gargoyle-hound/keys/arrival-3.png": "f53792ba88e6243e0cc97c9ce49435dbca533533b6c904d6e2e71ca99acd512d",
+  "assets-src/body-la1-gargoyle-hound/keys/death-1.png": "61e6ee0c78c513f131126656d76ced7bea946952eab111a5bdbdd5e31532142b",
+  "assets-src/body-la1-gargoyle-hound/keys/death-2.png": "8f1bf1242101ce18eee55e2818786b0e0521671e4c39638de0bfa4c021f70a3b",
+  "assets-src/body-la1-gargoyle-hound/keys/death-3.png": "44650989f2cfbf144492100d09e9875f03386d7bb1e7c9b1008d3318e6abf207",
+  "assets-src/body-la1-gargoyle-hound/keys/hit-1.png": "0ff1d93d9a9ab52e77afce9ade731d6acdfc52345f08b73d2d79652e9fd7b8d8",
+  "assets-src/body-la1-gargoyle-hound/keys/hit-2.png": "5ab4cb3439201e29bbd83f31ccb2aea37e472a7747eff210ea82cb514ba5aa9c",
+  "assets-src/body-la1-gargoyle-hound/keys/idle-1.png": "8b829789854400d37bf02ecb6f77f600ca68b5c05aefd7ce617126f4f8f7a344",
+  "assets-src/body-la1-gargoyle-hound/keys/idle-2.png": "d50643750d5821a1b9f31f46d3e929c306e71d1ab68c40de58e1f8b68df4db20",
+  "assets-src/body-la1-gargoyle-hound/keys/move-1.png": "ce251f0e6e6402540167aea6fd254c741637c1af2fa8c543b65d3435f44712d7",
+  "assets-src/body-la1-gargoyle-hound/keys/move-2.png": "67eca31daa846ce2ac31fb492cd72bd817b69af5b0edd645ab8b6cd4b04214c8",
+  "assets-src/body-la1-gargoyle-hound/keys/move-3.png": "7c2291276780863997c7131fed7e41624067941c7e8f559c9c348c2b57389893",
+  "assets-src/body-la1-gargoyle-hound/keys/move-4.png": "90b77f8e35501cbb8c149f2c3771fc80de7c163a4f664ab603ac14faeb26ba6c",
+  "assets-src/body-la1-gargoyle-hound/keys/recovery-1.png": "3f6b051e2baeb54e0ebad554dffa50c2364e3da84ac6398f52065654b6b79ab9",
+  "assets-src/body-la1-gargoyle-hound/keys/recovery-2.png": "0757e99206d86edc32a01eb8dc2f4324031884a7036e3e9ee09b147ca64332e6",
+  "assets-src/body-la1-gargoyle-hound/keys/recovery-3.png": "2301afa0345de4f292aafa262f2026bf13031c2a1a8eb2a71804cd53f0d09dcb",
+  "assets-src/body-la1-gargoyle-hound/keys/strike-1.png": "b7d5a0f9207fd438aa4c521f074114024b4a41af8a58e45ac9b66d81bdfd8e06",
+  "assets-src/body-la1-gargoyle-hound/keys/strike-2.png": "2fe615a913223c3b233ca8332946dc69279620d64d1709b3f5c1fd9261bd0d08",
+  "assets-src/body-la1-gargoyle-hound/keys/strike-3.png": "c240be3a8704bb5c346b67c0914b554a6430da0d9d5951290db861278d3e435c",
+  "assets-src/body-la1-gargoyle-hound/keys/windup-1.png": "c651bf5a10448062b9bdf0f7428fa76a45e745b951858c187a873da9f8fe0142",
+  "assets-src/body-la1-gargoyle-hound/keys/windup-2.png": "ec20b412760fbdf2b2e59e99c5a5547e09dc6e2225dec4847afe8ac307c1a074",
+  "assets-src/body-la1-gargoyle-hound/keys/windup-3.png": "6f05de1ff710cf0a63c898d296be8e5b52699a4d18337604b9f8bef2914982d6",
+  "assets-src/body-la1-gargoyle-hound/part.json": "cb3f29ac22d600c0612e4fb59bd27a92bf0cc02a8de2beffe8451b65bddb2cc3",
+  "assets-src/floor-la1/base.png": "049f624a07657f2690ada68a092830e3c6b4d998f8ec0c7ebd779792d0807fac",
+  "assets-src/floor-la1/drift_a.png": "69d4778f5b9b12629b966b84c25c879b7a31005c8fa2a11fb11f797362e0b9bc",
+  "assets-src/floor-la1/drift_b.png": "2b04231cf8f058465519a276ba1b965daad493eea9033f64855c017176a5161a",
+  "assets-src/floor-la1/drift_c.png": "dc1618b315ea94f7735c6d8b27080f0a561e16438e6898a70b6d7717316e80d5",
+  "assets-src/floor-la1/drift_d.png": "a442ab1d34164ca7f4bab36863ab14aae078278d311cde0cf7ed299d9acd789a",
+  "assets-src/floor-la1/earth_a.png": "d43db498bca721a0da7b1af154cd058965664bec05d6c8cbc3dd20a820a97e56",
+  "assets-src/floor-la1/earth_b.png": "09fc9e4f91ab3b05fc2eb5c3738e705122827ece1ccebe34d7ae7ea032408034",
+  "assets-src/floor-la1/earth_c.png": "8e8f97b874d168814e98c7d1696583798bb8278505a6503dcf6b317cfc34b764",
+  "assets-src/floor-la1/earth_d.png": "d4040fac30d5d28ce201aacae7976f1801913525077d2a801972cfbd98f96f83",
+  "assets-src/floor-la1/flowers_violet.png": "db35a4a9599e36d3213d825f14cf183bb067cb6e60bdc00cebf0cd5199ef5e1e",
+  "assets-src/floor-la1/flowers_yellow.png": "2ae41d5fbbd9e4ad328a5f289db1b82b204a562128f97fc930650d47ee6a2ee5",
+  "assets-src/floor-la1/part.json": "7eb13e05c268ce3d47cc3186dd301a7dd54176f71dba636705b9b52124d917fd",
+  "assets-src/floor-la1/paving_a.png": "f430d4040dc8b4ab3504768002480eca1f2f64880268e6f9b28ca0862c48c98c",
+  "assets-src/floor-la1/paving_b.png": "7b0ec0ee82b162b9578d0b3daa2a53933bd7242b2ecd69fd4a4768ac90133c75",
+  "assets-src/floor-la1/paving_c.png": "e0a7462e0f6f70ebe0d3706bea2f046ba37c529a57f37d813fe209ac02d1945f",
+  "assets-src/floor-la1/paving_d.png": "72a055829a0e702ca54cfc3656b48dc3674fb999cd24359a88def879b0b21388",
+  "assets-src/floor-la1/paving_e.png": "e9e74a4c3580089f6622165a74140536e249ace9c3dd551e979df45dd01881f2",
+  "assets-src/floor-la1/paving_f.png": "61a2f8da207883e878c603fb7bc008192c303e5f1bb7ba2bc72c3557b3b98742",
+  "assets-src/floor-la1/paving_g.png": "13b8552c7bc36f1f9d93aa7c398a099d848bb2e5d1d96cb1962628a06e9220f0",
+  "assets-src/floor-la1/stones_a.png": "11756ee5347439265632c1b128482f7eefe4ea947a39404e1211ce9c2a5fe2f7",
+  "assets-src/floor-la1/stones_b.png": "22bee1839af59b287850343c149caa0f5d2dd23347ccd61af50fd72b6c9e99ef",
+  "assets-src/floor-la1/stones_c.png": "b9f5d5aa07033f409136975fcbbc26df37e08458ebf41ddee18be40b8cc35819",
+  "assets-src/floor-la1/stones_d.png": "bf10ed9f7f7e086e4b2865507102dfadc8ee770dbe7f0c84e134aabd64c2924f",
+  "assets-src/props-la1/crate.png": "5df1101a8554516a637129a432bbba315e5351a1dd28b7245b60021b73931969",
+  "assets-src/props-la1/food_barrel.png": "8e07a9340d7ae474cdae7ff545ac35ed33f039b9da84987f8074705fc8c50578",
+  "assets-src/props-la1/part.json": "ab9fc6369d617095d155d9717db5849042c40ff27fe59be00768d5c43fe62454"
+ },
+ "originals": {
+  "assets-src/body-la1-boar-raider/original/t1_death.png": "14395015dcfe1257d2d0f9734e6462fefde4eda17de811cbda4a68064cc427f5",
+  "assets-src/body-la1-boar-raider/original/t2_arrival.png": "6fd27208171215ce59483fa622340fcaa0fcf401516b50ad4183df905da036c3",
+  "assets-src/body-la1-boar-raider/original/t2_idlehit.png": "17780fad2e9f63e1d41b29d3df05827a6435bd887f8dc62320549c4a0b8a55b0",
+  "assets-src/body-la1-boar-raider/original/t2_recovery.png": "e741e042d17696f6c8b9529173d0880de67ef04473257eda94420b29847f4d1f",
+  "assets-src/body-la1-boar-raider/original/t2_strike.png": "8aebcac74e6be76e13758b73dd48a7e1e0424f1b5cf16df2f56693414234df76",
+  "assets-src/body-la1-boar-raider/original/t2_windup.png": "08a84c3e3b4af8d7b6da6e59a1e2cc744cd39a42ef0d82cbb58c5ec0abcd4c73",
+  "assets-src/body-la1-boar-raider/original/t3_move.png": "91cc6d366d6866fa1a07a0eac40d8010ef13c3dffa79eb5c3b061f65b37b1b99",
+  "assets-src/body-la1-boar-raider/original/t3_strike.png": "9cbcd7e0c1a87af2de43b409e32e11cbb326f2477f452d28947032e499e30ca5",
+  "assets-src/body-la1-gargoyle-hound/original/t1_arrival.png": "ed3ec895a12f10c71134c1ef5717ba812114484541efb6aed78a2de280fc923f",
+  "assets-src/body-la1-gargoyle-hound/original/t1_death.png": "fbfd4c6d75e11a4d0ab0639aa66a25d5259f018bcf639a902fc940b028e62985",
+  "assets-src/body-la1-gargoyle-hound/original/t1_idlehit.png": "5569bfe9eb97166c624a7734fb39c0341b2976e69e39b78bf9c641688e1dc6c7",
+  "assets-src/body-la1-gargoyle-hound/original/t1_move.png": "d91f5770ec4c10f9c072e28330c2935084fac8e5fcfaa42f5d119dd37bd3d7c1",
+  "assets-src/body-la1-gargoyle-hound/original/t1_strike.png": "73ee0b4359fa52df8f2e54fc289dcb5011d7dbb8517e4991f0d8fbc29c5af3e6",
+  "assets-src/body-la1-gargoyle-hound/original/t1_windup.png": "6ebfe35b0ebc59251e90ec84de23a0f9a5752152f0564061922e493b01e3c282",
+  "assets-src/body-la1-gargoyle-hound/original/t2_recovery.png": "a95891fd0add5350bccb32cf9854cb0e373dc2d3007563fd0903eb77a13add88",
+  "assets-src/floor-la1/original/floor_base_t5.png": "049f624a07657f2690ada68a092830e3c6b4d998f8ec0c7ebd779792d0807fac",
+  "assets-src/floor-la1/original/floor_decals_t1.png": "d376616225f5aef991056e3d1e95d4ae621b67bbd8c35651ad89a56d8b5c0b84",
+  "assets-src/floor-la1/original/floor_decals_t2.png": "b15d277dbb7f6871a9187eac028f1cbafe13069103906c37d6722d3472e3d070",
+  "assets-src/floor-la1/original/floor_drift_t2.png": "c8e26359a0a31ff13b410c3416a3597444f89ff1bfa0f6ee678244eae6f78824",
+  "assets-src/floor-la1/original/floor_earth_t2.png": "0dffd3ba39e785a1121fc5c7b046b6be06327083cde52a6f40a5916ea93beaaf",
+  "assets-src/props-la1/original/prop_crate_t1.png": "6fd0700f289b92f37ae530c5d20133db50e3807ddd1356dd363a38752ea6c068",
+  "assets-src/props-la1/original/prop_food_barrel_t1.png": "00e06af032fedd005314bd83230de52f0cf6a50b8c64629115641c5a5f83566b"
+ },
+ "memoryBytes": 12286608
+}
