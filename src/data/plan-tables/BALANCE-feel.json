@@ -1883,30 +1883,30 @@
       "rows": [
         [
           "Screen zoom rule",
-          "Targets `16:10` aspect ratio on PC with pillarboxing ([PCGamingWiki](https://www.pcgamingwiki.com/wiki/Vampire_Survivors)); mobile scales portrait/landscape (`UNKNOWN` exact L count; [Patch 1.10](https://vampire.survivors.wiki/w/Updates/Patch_1.10:_Laborratory))",
-          "Portrait only; close camera for readable crowds (`UNKNOWN` exact L count; [Tyrbo](https://www.tyrbo.ai/make-a-game-like-survivor-io))",
+          "Targets `16:10` aspect ratio on PC with pillarboxing (PCGamingWiki); mobile scales portrait/landscape (`UNKNOWN` exact L count; Patch 1.10)",
+          "Portrait only; close camera for readable crowds (`UNKNOWN` exact L count; Tyrbo)",
           "Equal visible area `view_area_L2 = 324 L^2` (clamped aspect `0.42` to `2.35`)",
           "Keeps enemy density identical on all four shapes while giving upright phone `12.23 L` width and big `165x91 px` knight sprites"
         ],
         [
           "Boss ring framing",
-          "No fixed boss-ring camera zoom (bosses fight in open/stage camera; `STATED` at [Game Design Lab VS World](https://teemo.dev/game-design/vampire-survivors/systems/level-world-encounter-design/))",
+          "No fixed boss-ring camera zoom (bosses fight in open/stage camera; `STATED` at Game Design Lab VS World)",
           "Bounded boss box fits inside portrait width (`UNKNOWN` exact zoom rule)",
           "`boss_camera_fit = on` up to `1.25x` on landscape/iPad; `1.00x` with edge markers on upright phone",
           "Fits `6 L` boss ring completely on computer/iPad/sideways phone while keeping D4 large figures on upright phone"
         ],
         [
           "Camera centering and lead",
-          "Fixed player-centred camera ([Game Design Lab VS Controls](https://teemo.dev/game-design/vampire-survivors/systems/player-controls-and-interaction-model/))",
-          "Camera centred near hero in portrait ([Tyrbo](https://www.tyrbo.ai/make-a-game-like-survivor-io))",
+          "Fixed player-centred camera (Game Design Lab VS Controls)",
+          "Camera centred near hero in portrait (Tyrbo)",
           "Slight vertical offset (`0.54` landscape, `0.47` upright phone) plus `0.25 s` velocity lead capped at `1.20 L` (disabled in boss fit / Reduce motion)",
           "Clears the top HUD and upright phone thumb zone and grants `+1.0 L` forward sightline without starving rear warning"
         ],
         [
           "Body and hurt circles",
-          "Fixed circle player collision ([Game Design Lab VS Controls](https://teemo.dev/game-design/vampire-survivors/systems/player-controls-and-interaction-model/)); exact enemy radii `UNKNOWN`",
+          "Fixed circle player collision (Game Design Lab VS Controls); exact enemy radii `UNKNOWN`",
           "`UNKNOWN`",
-          "Tiered body (`0.20` to `0.72 L`) and larger weapon hurt (`0.24` to `0.90 L`) circles; knight `0.32 L` hurt / `0.36 L` body (peer precedent: Brotato tiered circles at [Game Design Lab Brotato](https://teemo.dev/game-design/brotato/systems/world-arena-and-units-reference/))",
+          "Tiered body (`0.20` to `0.72 L`) and larger weapon hurt (`0.24` to `0.90 L`) circles; knight `0.32 L` hurt / `0.36 L` body (peer precedent: Brotato tiered circles at Game Design Lab Brotato)",
           "Keeps feet/corridor collision tight against `1.16 L` clear routes (LR458) while letting player weapons land generously on painted torsos"
         ],
         [
@@ -1918,23 +1918,23 @@
         ],
         [
           "Steering speed and turn",
-          "Instant fixed speed with no accel curve on PC; virtual stick (`Legacy`/`Default`) on mobile ([Game Design Lab VS Controls](https://teemo.dev/game-design/vampire-survivors/systems/player-controls-and-interaction-model/); [VS Wiki Options](https://vampire.survivors.wiki/w/Options))",
-          "One-thumb floating virtual joystick with adjustable sensitivity ([BulletHaven](https://bullethaven.com/mobile-reviews/survivor-io); [Tyrbo](https://www.tyrbo.ai/make-a-game-like-survivor-io)); analog speed scaling `UNKNOWN`",
+          "Instant fixed speed with no accel curve on PC; virtual stick (`Legacy`/`Default`) on mobile (Game Design Lab VS Controls; VS Wiki Options)",
+          "One-thumb floating virtual joystick with adjustable sensitivity (BulletHaven; Tyrbo); analog speed scaling `UNKNOWN`",
           "Analog speed scaling on touch/gamepad (`0.25` to `1.00` by `85%` tilt), normalized 8-way on keyboard, instant turning, `0.08 s` accel / `0.06 s` stop",
           "Combines micro-dodge precision inside boss rings with zero drift and instant directional responsiveness"
         ],
         [
           "Map shapes",
-          "Mix of open wrapping maps, horizontal/vertical corridors, and small bounded boss arena ([Game Design Lab VS World](https://teemo.dev/game-design/vampire-survivors/systems/level-world-encounter-design/))",
-          "Open city stages ([Tyrbo](https://www.tyrbo.ai/make-a-game-like-survivor-io)); exact corridor/square sizes `UNKNOWN`",
+          "Mix of open wrapping maps, horizontal/vertical corridors, and small bounded boss arena (Game Design Lab VS World)",
+          "Open city stages (Tyrbo); exact corridor/square sizes `UNKNOWN`",
           "Three shapes per `GAME-PLAN-systems.md` section 9: Open Field (endless), Walled Courtyard (`36.0 L` square), Bridge (`22.0 L` wide endless corridor)",
           "Gives visual and tactical variety across every 10-level land while guaranteeing every boss and `9 L` Runner ring fits cleanly"
         ],
         [
           "Simulation clock",
-          "`60 FPS` and `120+ FPS` listed ([PCGamingWiki](https://www.pcgamingwiki.com/wiki/Vampire_Survivors)); exact fixed tick `UNKNOWN`",
+          "`60 FPS` and `120+ FPS` listed (PCGamingWiki); exact fixed tick `UNKNOWN`",
           "`UNKNOWN`",
-          "Fixed `60 Hz` (`1/60 s`) accumulator clamped at `0.10 s` with `LR86` integer-ms tick rule `ceil(T_ms * 60 / 1000)` and render interpolation ([Andre Leite Fixed Timestep](https://andreleite.com/posts/2025/game-loop/fixed-timestep-game-loop/))",
+          "Fixed `60 Hz` (`1/60 s`) accumulator clamped at `0.10 s` with `LR86` integer-ms tick rule `ceil(T_ms * 60 / 1000)` and render interpolation (Andre Leite Fixed Timestep)",
           "Never shortens any authored timing, keeps `0.05 s` steps exact (`3` ticks), and sets frame-rate independence plus swept collision as testable build goals"
         ]
       ],
