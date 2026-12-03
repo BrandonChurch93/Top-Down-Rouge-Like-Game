@@ -6,6 +6,24 @@ tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a
 
 ## Revs (newest on top)
 
+### UPGRADES MEND 37de6ebd (Dec 3, 2026, 8:54 AM MT): the forge's `refund_none` back, the build's three moments named where held
+
+Holds G's carry 0c33ad59 by merge (the 24 mended of Main, mount_won's 48, upgrades' 36, G3's 862ef708).
+
+- `src/ui/binders/upgrades.ts`: `momentOf(view, moments = [])`. Nothing bought and a rank the wallet pays:
+  `refund_none`. A single owned and picked, nothing bought beside a single, nothing bought beside a rank the
+  wallet cannot pay: the build's moment (`OWN`, each `*_not_approved`) only where `moments` holds it, else the
+  planning's moment of the form. `src/app/roads.ts` (G's) passes no `moments` for Upgrades yet: asked.
+- `tests/ui/binders/upgrades.test.ts`: the old tests read the planning's files only; a new test reads the
+  build's three moments from where they are laid, in every window.
+- MEASURED on 37de6ebd: vitest tests/ui tests/app tests/tools tests/packs and two files: 123 files, 1627 passed,
+  4 failed, 2 skipped; tsc clean; `npm run build` exit 0; hostcheck's last line `hostcheck: PASS: no outside
+  address, every loaded path relative and in the site, no size line failed.` The 4 failed are
+  `tests/app/road-walk.test.ts` (G's), gold account, the four windows, one fault each:
+  `upgrades/forge_save_a: Back gives main_menu/early_locked, not its opener buy_confirm`. G (8:49): his walk
+  takes a prompt as no opener in his own sha. Not green alone; not mailed to the lead as a rev.
+- NOT RUN: the whole `npm test` (main not merged: T30 not landed).
+
 ### BINDER STATES 1 and HOST ROOT 1 (Dec 3, 2026, 8:37 AM MT): the states no composed file shows, and a root in 24 files
 
 **HOST ROOT 1 (d1588b387, fc1d15885), my fault.** The 24 files
@@ -29,7 +47,7 @@ and listed what each state says. MEASURED, by screen:
 | Outfitter | The look worn, picked on armour, dyes, banners or card frames | (was) an empty foot | CURED in the binder (0a49b054): `tab_horse_cloth`, the one moment composed with the Equipped pill |
 | Outfitter | A lord-locked look on the computer, iPad, sideways phone | the lord's line only, not the place line | NOT DONE: `locked_look_lord` is composed for the upright phone only (3 files) |
 | Mount won | war_wolf, aurochs, sabre_cat, war_bear: no reveal | the screen kept the moment it stood on | COMPOSED, not approved (40d38c9c, 48 files), binder ready; waits G's carry |
-| Upgrades | Nothing bought: the dead REFUND gives no reason | BUY alive, REFUND dead, no line | NOT DONE, taken back: the binder's cure of 234433c2 (`refund_none` when nothing is bought and the wallet pays the rank) made `tests/app/road-walk.test.ts` red in the four windows (MEASURED: `upgrades/forge_save_a: Back gives main_menu/early_locked, not its opener buy_confirm`): after the first buy the forge stands on a moment the walk has not seen, and the walk counts the prompt as its opener. The walk is G's; asked |
+| Upgrades | Nothing bought: the dead REFUND gives no reason | BUY alive, REFUND dead, no line | CURED again in 37de6ebd (see above). Before that, taken back in 1cbc62c8: the binder's cure of 234433c2 (`refund_none` when nothing is bought and the wallet pays the rank) made `tests/app/road-walk.test.ts` red in the four windows (MEASURED: `upgrades/forge_save_a: Back gives main_menu/early_locked, not its opener buy_confirm`): after the first buy the forge stands on a moment the walk has not seen, and the walk counts the prompt as its opener. The walk is G's; asked |
 | Upgrades | A single purchase owned and picked | BUY dead with no reason | COMPOSED, not approved (234433c2): `single_owned_not_approved`, the module's own form (no plate, Owned in BUY's place, N11); not carried, not bound |
 | Upgrades | Nothing bought, and a single picked or a rank the wallet cannot pay | no refund reason | COMPOSED, not approved (234433c2): `single_none_bought_not_approved`, `short_none_bought_not_approved`; the reason stands in 16 of their 24 files (the module lays it where the window has room: not the computer at 100%, not the sideways phone, as in the planning's `refund_none`) |
 | Store | On banners, card frames, dyes, horse cloth, weapons: a thing short of gold, owned, or (dyes) locked by a deed | BUY dead with no line; no Owned line; no reason | NOT DONE: 11 pairs of tab and form, 132 files. The forms are composed on the armour tab only, and the item files are laid apart from the tab files, so no line is grafted |
