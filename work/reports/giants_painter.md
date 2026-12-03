@@ -2,7 +2,7 @@
 
 ## Dec 3, 2026, GIANTS ON T34 (the whole test of the trial's tree with the giants' rev; no file of the game changed; branch agent/world-giants)
 
-Start: 2:32 AM MT. Written at 4:01 PM MT. MEASURED is what I ran on the files; STATED is what another hand said.
+Start: 2:32 AM MT. Written at 4:00 PM MT. MEASURED is what I ran on the files; STATED is what another hand said.
 
 - 631f61b7: main f7c9f80a (STATED by the lead at 3:30 PM MT: T33D landed) merged into the branch; no rebase. MEASURED on it: `nice -n 15 npx tsc --noEmit` exit 0; `node src/world/bodies/big/tops.mjs --check` exit 0; `npx vitest run tests/world/bodies tests/engine-math.test.ts tests/no-clock.test.ts`: 13 files, 229 passed, 4 skipped. The whole `npm test` was not run on 631f61b7 itself.
 - By the lead's order of 3:40 PM MT: a scratch, f753544d, made by merging 631f61b7 into trial/t34 5e001e6f (parents: 5e001e6f, then 631f61b7; no conflict; it differs from trial/t34 by seven files, all mine: `src/world/bodies/big/index.ts`, `top.ts`, `tops.json`, `tops.mjs`, `tests/world/bodies/big/keys.test.ts`, `top.test.ts`, this report). Never pushed; the local branch is deleted; trial/t34 is not merged into this branch.
