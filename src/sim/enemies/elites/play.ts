@@ -938,23 +938,16 @@ function keepClear(state: State, e: Enemy, bag: EliteBag, cards: Card[]): number
  * The land's shared count of attacks under way (the manager's BUILD-25; ENEMIES-behaviours.md l.38: "Reserve
  * one global place ... from first tell through last possible damage or active spawn cue, including linked
  * attacks", "An elite within range claims the next free place, never steals an active one"; ENEMIES-elites.md
- * l.17: an elite "obeys the shared `WarningBudget`"). The count is the module's; the hand asks it for a place
- * on the tick a card would begin and says when the place is free again, and counts nothing of its own.
- * The two calls are the module's to add to the frame (../frame.ts, Host); until its rev holds them the hand
- * asks them only where the host has them, and begins a card by `host.mayStart` alone as before.
+ * l.17: an elite "obeys the shared `WarningBudget`"). The count is the module's (../frame.ts, Host.place and
+ * Host.free; ../index.ts): the hand asks it for a place on the tick a card would begin and says when the
+ * place is free again, and counts nothing of its own. The hand is one that says `free` itself (`places` on
+ * the Hand below), so the module gives a body's place back only when the body is gone. The two calls are
+ * optional in the frame's type alone ("the module's host always has it"); a host without them is no host.
  */
-interface Places {
-  /** True: one place of the count is the body's from this tick. False: none is free. */
-  place?(e: Enemy): boolean;
-  /** The body's place is free again. */
-  free?(e: Enemy): void;
-}
 
 /** Ask a place for the card the body would begin on this tick. One place a body: a linked or chained attack asks none anew. */
 function takePlace(e: Enemy, host: Host, bag: EliteBag): boolean {
-  const seam = host as Host & Places;
-  if (!seam.place || bag.place) return true;
-  bag.place = seam.place(e);
+  if (!bag.place) bag.place = host.place!(e);
   return bag.place;
 }
 
@@ -983,7 +976,7 @@ function canHurt(state: State, e: Enemy, bag: EliteBag, cards: Card[]): boolean 
 function givePlace(state: State, e: Enemy, host: Host, bag: EliteBag, cards: Card[]): void {
   if (!bag.place || canHurt(state, e, bag, cards)) return;
   bag.place = false;
-  (host as Host & Places).free?.(e);
+  host.free!(e);
 }
 
 function playOn(state: State, ctx: Ctx, e: Enemy, host: Host): HandSays {
@@ -1129,6 +1122,8 @@ function show(state: State, ctx: Ctx, e: Enemy): void {
 }
 
 export const elites: Hand = {
+  // The hand says `host.free` itself for the places its bodies took (../frame.ts, Hand.places).
+  places: true,
   plays(e: Enemy): boolean {
     if (e.owner !== 'enemies' || e.form !== 'namedElite') return false;
     let yes = held.get(e.body);
