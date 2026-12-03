@@ -17,9 +17,7 @@ import { linesTold } from '../../src/ui/line-break';
 import { widths } from '../../src/ui/own-words';
 import { nameOf, words } from '../../src/ui/words';
 import { everyElement, layoutsOf, screenFolders, tally } from './fit/walk';
-
-/** The time a walk of every carried file may take, in ms: a test's patience under a full run, not a number of the game. */
-const WALK_MS = 60_000;
+import { patience } from './fit/patience';
 
 const st = styles as unknown as {
   styles: Record<string, { treatment: string; tracking_em?: number }>;
@@ -99,7 +97,7 @@ describe('a word carries the record\'s line ends', () => {
     expect('told' in flat!).toBe(false);
     expect(flat!.text).toBe(word!.text);
     console.log(`compose-treatment: ${files} files, ${told} words told their lines by the record's breaker, ${wrapped} left to the painter; shown on "${el.name}": ${JSON.stringify(lines)}`);
-  }, WALK_MS);
+  }, patience('treatmentLinesTold'));
 });
 
 describe('a word names its treatment', () => {
@@ -132,7 +130,7 @@ describe('a word names its treatment', () => {
     expect(drawn).toBeGreaterThan(0);
     // The outline the page did not draw (the HUD's numerals): its words are among the drawn ones and name it.
     expect(halo).toBeGreaterThan(0);
-  }, WALK_MS);
+  }, patience('treatmentEveryWord'));
 
   it('every style of styles.json, on a word of a carried file: the word names the style\'s treatment', () => {
     const { file, el } = sample();
@@ -251,5 +249,5 @@ describe('a word names its treatment', () => {
     };
     const [one, two] = [at(1), at(1 + 1)];
     expect(near(two.unit!, one.unit! + one.unit!), `${one.unit} and ${two.unit}`).toBe(true);
-  }, WALK_MS);
+  }, patience('treatmentUnit'));
 });

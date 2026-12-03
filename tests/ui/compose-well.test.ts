@@ -12,6 +12,7 @@ import { layoutWindow, referenceInsets, referenceSize } from '../../src/ui/windo
 import type { Family, Rect } from '../../src/ui/window-rule';
 import { nameOf, words } from '../../src/ui/words';
 import { everyElement, layoutsOf, screenFolders } from './fit/walk';
+import { patience } from './fit/patience';
 
 /** A file composed with its lists moved as `scroll` says: the items, and the lists that scroll. */
 function moved(file: LayoutFile, scroll: Record<string, number>): { items: Item[]; scrolls: { name: string; over: number }[] } {
@@ -33,9 +34,6 @@ const partOf = (item: Item | undefined): string | null => (item !== undefined &&
 const pieceOf = (item: Item): Piece => (item as { piece: Piece }).piece;
 const same = (a: Rect, b: Rect): boolean => a.x === b.x && a.y === b.y && a.width === b.width && a.height === b.height;
 const near = (a: number, b: number): boolean => Math.abs(a - b) < 1e-6 * Math.max(1, Math.abs(a), Math.abs(b));
-
-/** The time a walk of every carried file may take, in ms: a test's patience under a full run, not a number of the game. */
-const WALK_MS = 60_000;
 
 describe('a bar\'s fill in its track\'s well', () => {
   it('in every carried file: where the kit has the track\'s picture with a well the fill lies in it, its share of the well\'s width from the left tip; elsewhere it lies as before', () => {
@@ -95,7 +93,7 @@ describe('a bar\'s fill in its track\'s well', () => {
     console.log(`fills in a well: ${fills} drawn fills in the carried files; ${inWell} lie in the well of the kit's picture of their track (${[...tracksWithWell].sort().join(', ') || 'none'}); ${asBefore} lie as before, their track has no picture with a well (${[...tracksWithout].sort().join(', ') || 'none'})`);
     expect(fills).toBeGreaterThan(0);
     expect(inWell + asBefore).toBe(fills);
-  }, WALK_MS);
+  }, patience('wellEveryFill'));
 
   it('a track with its fill laid in a list that scrolls: with the list moved the fill tells the rect its track is drawn in, moved as far', () => {
     // No carried file lays a bar in a list that scrolls, so one is made of a carried file: its own track, with its
@@ -142,5 +140,5 @@ describe('a bar\'s fill in its track\'s well', () => {
     console.log(`a bar laid in a list that scrolls: ${made} of ${lists} carried files that hold a bar with a fill and a list that scrolls; ${bars} bars moved with their list, each fill telling its track's rect before and after`);
     expect(made).toBeGreaterThan(0);
     expect(made).toBe(lists);
-  }, WALK_MS);
+  }, patience('wellInList'));
 });

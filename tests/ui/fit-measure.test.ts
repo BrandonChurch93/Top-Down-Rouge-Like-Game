@@ -9,6 +9,7 @@ import { nameOf, words } from '../../src/ui/words';
 import widths from '../../src/ui/face-widths.json';
 import { clean, judge, lineWidth, wrap } from './fit/measure';
 import { everyElement, layoutsOf, screenFolders } from './fit/walk';
+import { patience } from './fit/patience';
 
 const rows = (styles as unknown as { styles: Record<string, { font: string; weight: number; tracking_em?: number }> }).styles;
 const table = widths as unknown as { missing: string[]; proof: Record<string, { strings: number; worst_em: number; lines: Record<string, number> }> };
@@ -76,5 +77,5 @@ describe('the measure of the fit test', () => {
     expect(tried).toBeGreaterThan(0);
     expect(missed).toBe(tried);
     console.log(`fit-measure: ${tried} one-line words narrowed past their room, ${missed} told as misses; the least room a one-line word has to spare as composed: ${tightest.toFixed(2)} of its layout's units`);
-  });
+  }, patience('fitMeasureMiss'));
 });
