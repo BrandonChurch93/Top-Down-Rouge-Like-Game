@@ -190,7 +190,7 @@ UNKNOWN: the load time on a phone and on a graphics card (measured here in softw
 
 ## PAINTED 1 and WORLD: the floor, the props and the bodies through the whole path
 
-MEASURED on the joined rev of WORLD 2 (main, SEAM 2 1af14e7a, the floors' 73d7ef7d with FLOOR 2 and the props, the bodies' ebae86da merged). `npm run art` packs five parts of `assets-src/`:
+MEASURED on the joined rev of WORLD 2 (main d8ad8b5b with the first batch, which holds SEAM 2 1af14e7a and PACK 4244efc0; the floors' 73d7ef7d with FLOOR 2 and the props, the bodies' ebae86da merged). `npm run marks` (the tools builder's, on main since the batch): PASS, 3 files under `public/assets/`, 3 traced to marked originals or to code, 0 faults. `npm run art` packs five parts of `assets-src/`:
 
 | Pack | Parts | Frames | Sheets | Bytes | Picture memory once loaded |
 | --- | --- | --- | --- | --- | --- |

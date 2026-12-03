@@ -14,8 +14,8 @@
       "pictures": 0,
       "faults": [
         "common: The pack /no-such-assets/common/pack.json did not load (no pack lies there). Run: npm run art",
-        "common: The pack /no-such-assets/common/pack.json did not load (no pack lies there). Run: npm run art",
-        "la1: The pack /no-such-assets/la1/pack.json did not load (no pack lies there). Run: npm run art"
+        "la1: The pack /no-such-assets/la1/pack.json did not load (no pack lies there). Run: npm run art",
+        "common: The pack /no-such-assets/common/pack.json did not load (no pack lies there). Run: npm run art"
       ]
     },
     "level": "LA1.1",
