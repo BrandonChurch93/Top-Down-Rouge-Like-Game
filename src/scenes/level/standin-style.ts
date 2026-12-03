@@ -135,7 +135,14 @@ export const RATIO = {
   numberRise: 2,
   /** The dark rim round a body's mass, as a share of the body's radius. */
   rim: 0.2,
-  /** The ring's band, outside its wall, in widths of the wall's line; and the strength of the band in the boss's warning, as a share of its whole (ENEMIES-bosses.md l.78: "a third of its strength"). */
+  /**
+   * The ring's band, outside its wall, in widths of the wall's line; and the strength of the band in the
+   * boss's warning, as a share of its whole. PICK, both (game-plan/BALANCE-feel.md l.132, "a 0.40 L outer
+   * stake/wall band"; game-plan/ENEMIES-bosses.md l.78, "the band at a third of its strength"): the data
+   * holds neither number on main yet, so the band is a stand-in's width (0.36 L at the boss's ring) and the
+   * third is the plan's word written as a fraction. They become the data's boss_arena_band_L and
+   * boss_arena_warning_band_strength_share (agent/data-views bc27e6cd) once those names are on main.
+   */
   arenaBand: 4,
   arenaBandWarning: 1 / 3,
   /** The width of a digit's stroke, as a share of the digit's height. */
