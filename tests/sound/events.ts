@@ -167,5 +167,7 @@ export function theRest(): SimEvent[] {
     { type: 'bossOpen', fight: FIGHT_NO, open: false, tick: TICK },
     { type: 'ringChanged', fight: FIGHT_NO, r: AMOUNT, tick: TICK },
     { type: 'landRuleMet', land: AMOUNT, tick: TICK },
+    // A ring's fall starts no cue: it is the end of the loops a ring holds (src/sound/ends.json).
+    { type: 'ringFell', fight: FIGHT_NO, tick: TICK },
   ];
 }

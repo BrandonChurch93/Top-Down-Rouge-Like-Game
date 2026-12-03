@@ -2,8 +2,8 @@
 // (game-plan/SOUND.md section 6, read into src/data/sound.json) names when it plays in words; the code needs
 // a name. Each trigger below is one such name, with where it comes from:
 //
-//   rules      an event of the contract (src/sim/contract/events.ts: the 34 of EVENT_TYPES and the events
-//              CONTRACT 3 added, CONTRACT_3_EVENTS), or a thing told from those events and the run's start alone;
+//   rules      an event of the contract (src/sim/contract/events.ts: every name of SimEvent, the events
+//              CONTRACT 3 added among them), or a thing told from those events and the run's start alone;
 //   contract3  an event the contract does not carry yet: none since CONTRACT 3 was cut; the word stays for
 //              the next ask;
 //   app        a move of the screens (the pause, a press, a screen that stands), which the rules do not report;
@@ -82,8 +82,8 @@ export const TRIGGERS = {
   // --- the run's start (RunStart: no event of the rules says a run began) --------------------------
   runBegins: starts(),
   'runBegins.land': starts('land'),
-  // --- the events CONTRACT 3 added (src/sim/contract/events.ts, CONTRACT_3_EVENTS; a name with a dot is told
-  // from the event before the dot). None sounds until its owner sends it. --------------------------------
+  // --- the events CONTRACT 3 added (src/sim/contract/events.ts; a name with a dot is told from the event
+  // before the dot). None sounds until its owner sends it. ----------------------------------------------
   weaponFired: rules('weaponFired', 'weapon|beat (a mutation line: the id of its stage)'),
   statusLaid: rules('statusLaid', 'status'),
   attackBeat: rules('attackBeat', 'body|attack|beat'),
