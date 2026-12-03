@@ -986,6 +986,11 @@ describe('addendum 014, rule 2: the test of a place for the standard', () => {
       expect(fits(f, o, [solidCapsule(o.x, o.y, long, deep, angle)])).toBe(false);
       expect(fits(f, o, [solidCapsule(o.x + h - NEAR, o.y - h + NEAR, long, deep, angle)])).toBe(false);
     }
+    // A thin one through the middle along an axis: every corner of the square is clear of it by more than the
+    // width and both its ends are far outside, so it fails for lying in the square alone.
+    const thin = (h - clearL(f)) / 2;
+    expect(h - thin).toBeGreaterThan(clearL(f));
+    for (const angle of [0, Math.PI / 2]) expect(fits(f, o, [solidCapsule(o.x, o.y, long, thin + thin, angle)])).toBe(false);
     // Alongside the east side: its whole length runs by the side.
     expect(fits(f, o, [solidCapsule(o.x + h + gap(-NEAR), o.y, long, deep, Math.PI / 2)])).toBe(false);
     expect(fits(f, o, [solidCapsule(o.x + h + gap(NEAR), o.y, long, deep, Math.PI / 2)])).toBe(true);
@@ -1117,6 +1122,27 @@ describe('addendum 014, rule 1: the standard\'s one place, found when the ring l
     expect(west.x).toBeCloseTo(o.x - steps * step, 12);
   });
 
+  it('the walls of the map are the field\'s own at the lock: a ring locked on a field with a wall too near the middle\'s square takes the place the walls leave, not the middle and not the bare field\'s', () => {
+    const f = hierarch();
+    const o = ringOf(f);
+    const step = standardStep(f.ctx);
+    // A wall of the map to the east, a hair too near the middle's own square: the middle fails by the wall alone.
+    const wall: Bounds = { x0: null, y0: null, x1: o.x + half(f) + clearL(f) - NEAR, y1: null };
+    expect(fits(f, o, [], wall)).toBe(false);
+    expect(placeOn(f, [])).toEqual({ x: o.x, y: o.y });
+    lockedOn(f, [], wall);
+    const place = sq(f).place!;
+    expect(place).toEqual(placeOn(f, [], wall));
+    expect(place.y).toBe(o.y);
+    expect(place.x).toBeCloseTo(o.x - step, 12);
+    // And walls north and south with a prop on the middle: the bag holds the western place, as the search says.
+    const prop = [solidCircle(o.x, o.y, propR(f))];
+    const walls: Bounds = { x0: null, x1: null, y0: o.y - half(f) - clearL(f) - NEAR, y1: o.y + half(f) + clearL(f) + NEAR };
+    lockedOn(f, prop, walls);
+    expect(sq(f).place).toEqual(placeOn(f, prop, walls));
+    expect(sq(f).place).not.toEqual(placeOn(f, prop));
+  });
+
   it('the same ring on the same field gives the same place every time: asked twice, on a second fight, and with the knight and the Hierarch stood elsewhere', () => {
     const o = ringOf(hierarch());
     const field = (f: F) => [solidCircle(o.x + propR(f), o.y - propR(f) / 2, propR(f)), solidCapsule(o.x, o.y + o.r - clearL(f), n(f, 'hierarch.square_L'), propR(f), Math.PI / 8)];
@@ -1130,6 +1156,30 @@ describe('addendum 014, rule 1: the standard\'s one place, found when the ring l
     expect(sq(g).place).toEqual(sq(f).place);
     expect(placeOn(f, field(f))).toEqual(sq(f).place);
     expect(placeOn(f, field(f))).toEqual(placeOn(f, field(f)));
+  });
+
+  it('the solids are the field\'s own, asked through its reader of a place where it has one: about the ring\'s middle, as far as the ring\'s wall, once; its answer decides, not the state\'s list', () => {
+    const f = hierarch();
+    const o = ringOf(f);
+    const asked: { pos: P; reach: number }[] = [];
+    const field = f.ctx.modules.field;
+    const prop = solidsOfTest([solidCircle(o.x, o.y, propR(f))]);
+    field.solidsNear = (_state, _ctx, pos, reach) => {
+      asked.push({ pos: { ...pos }, reach });
+      return prop;
+    };
+    lockedOn(f, []);
+    expect(asked).toEqual([{ pos: { x: o.x, y: o.y }, reach: o.r }]);
+    expect(sq(f).place).toEqual(placeOn(f, [prop[0]!.shape]));
+    expect(sq(f).place).not.toEqual({ x: o.x, y: o.y });
+    // And the other way: the state's list holds the prop, the field's reader says the ground is bare.
+    field.solidsNear = () => [];
+    lockedOn(f, [prop[0]!.shape]);
+    expect(sq(f).place).toEqual({ x: o.x, y: o.y });
+    // With no such reader, the state's list.
+    delete field.solidsNear;
+    lockedOn(f, [prop[0]!.shape]);
+    expect(sq(f).place).toEqual(placeOn(f, [prop[0]!.shape]));
   });
 
   it('found once and held to the fight\'s end: a field that changes after the lock moves it nowhere, through two loops and a square formed about it', () => {
@@ -1272,6 +1322,39 @@ describe('addendum 014, rule 8: the square is laid about the standard\'s place, 
     tick(f);
     expect(sq(f).formed).toBe(false);
     expect(sq(f).broke).toBe(own(f).loop);
+  });
+
+  it('the side a call takes lies in no live mark, read about the place: a mark on the west side of the square about the place sends the door to the next side; the same mark on the west side of a square about the body changes nothing', () => {
+    const marked = (about: 'place' | 'body'): number => {
+      const f = hierarch();
+      formed(f, W);
+      const place = { ...sq(f).place! };
+      const off = n(f, 'hierarch.square_L') + half(f);
+      const c = about === 'place' ? place : { x: place.x + off, y: place.y };
+      liveMark(f, { x: c.x - half(f), y: c.y });
+      return (calledOff(f), sq(f).open);
+    };
+    expect(marked('body')).toBe(W);
+    expect(marked('place')).not.toBe(W);
+  });
+
+  it('the side a chime turns to lies in no live mark, read about the place: a mark on the south side of the square about the place and the square does not turn; the same mark south of the body and it turns', () => {
+    const turned = (about: 'place' | 'body'): number => {
+      const f = hierarch();
+      const { place } = calledOff(f);
+      const north = { x: place.x, y: place.y - n(f, 'hierarch.square_L') - half(f) };
+      const c = about === 'place' ? place : north;
+      liveMark(f, { x: c.x, y: c.y + half(f) });
+      stand(f, { x: place.x, y: place.y - n(f, 'hierarch.square_L') });
+      until(f, () => sq(f).align !== null, 'the rings begin to swing');
+      for (const go = turns(f); go() && sq(f).align !== null; ) {
+        f.body.pos = { ...north };
+        tick(f);
+      }
+      return sq(f).turns;
+    };
+    expect(turned('body')).toBe(1);
+    expect(turned('place')).toBe(0);
   });
 
   it('the chime turns it about the place: the knight ridden round to the north of the place, south of the Hierarch\'s own line, the open side is the south one', () => {
