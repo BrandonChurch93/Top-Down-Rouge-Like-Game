@@ -9,14 +9,22 @@ import { TAU, cos, hypot, sin } from '../../../src/core/math';
 import { Stream } from '../../../src/core/rng';
 import { kitCard } from '../../../src/data';
 import {
-  CONTRACT_3_EVENTS, EVENT_TYPES, MODULE_NAMES, STEER_GRID, STEPS, buildData, buildModules, createSim, firstHit, firstRideStart, hashState, killKind, moveRound,
+  EVENT_TYPES, MODULE_NAMES, STEER_GRID, STEPS, buildData, buildModules, createSim, firstHit, firstRideStart, hashState, killKind, moveRound,
   resumeSim, solidGap, solidsOf, stubModules, ticksOf,
 } from '../../../src/sim/index';
 import type { InputBody, Modules, ReplayFile, RunStart, Sim, SimEvent, Solid, State, StepReport, Vec } from '../../../src/sim/index';
 import { fillFaults, fillLine, newFillFacts, newFillWatch } from './fills';
 import type { FillFacts } from './fills';
+import { markFaults, markLine, newMarkFacts, newMarkWatch } from './marks';
+import type { MarkFacts } from './marks';
 import { newRingFacts, newRingWatch, notePushes, ringLine, watchRing } from './ring';
 import type { RingFacts } from './ring';
+import { newPostFacts, newPostWatch, postFaults, postLine, postsAfter, postsBefore } from './posts';
+import type { PostFacts } from './posts';
+import { newSolidFacts, newSolidWatch, solidFaults, solidLine } from './solid-to-be';
+import type { SolidFacts } from './solid-to-be';
+import { newWayFacts, noteWay, wayLine } from './way';
+import type { WayFacts } from './way';
 
 export const data = buildData();
 export const start: RunStart = firstRideStart(data);
@@ -61,6 +69,8 @@ export interface Spy {
   landed: number;
   /** Called when a function of a module has given back, with its name and what it was called with. */
   after: ((label: string, args: unknown[]) => void) | null;
+  /** Called when a function of a module begins, with its name and how many functions of modules run above it (R73: who wrote a post). */
+  before: ((label: string, above: number) => void) | null;
 }
 
 export function spyOn(modules: Modules): Spy {
@@ -81,6 +91,7 @@ export function spyOn(modules: Modules): Spy {
       wrapped[key] = (...args: unknown[]) => {
         if (depth === 0) calls.push(label);
         else nested[label] = (nested[label] ?? 0) + 1;
+        spy.before?.(label, depth);
         depth += 1;
         try {
           const result = (fn as (...a: unknown[]) => unknown).apply(module, args);
@@ -104,6 +115,7 @@ export function spyOn(modules: Modules): Spy {
     nested,
     landed: 0,
     after: null,
+    before: null,
   };
   return spy;
 }
@@ -325,11 +337,8 @@ function stateFaults(state: State, worldTick: boolean, watch: Watch, zeros: stri
   return faults;
 }
 
-// PICK (src/sim/contract/events.ts l.222 and the contract's README, pick 14, keep contract 3's new names
-// in CONTRACT_3_EVENTS until the sound makes one of each; the lead's order of Dec 3, 2026, 5:07 AM MT): a
-// name of either list is a kind of the contract here, and the names do not move for the bed. To undo: the
-// second list goes from this line on the day its names stand in EVENT_TYPES (CONTRACT 3B).
-const KINDS: readonly string[] = [...EVENT_TYPES, ...CONTRACT_3_EVENTS];
+// Contract 3B: EVENT_TYPES is every event name (contract 3's names stand in it), so it alone is the list.
+const KINDS: readonly string[] = EVENT_TYPES;
 
 /** The bed's check of a tick's events: each is a kind of the contract, carries a tick that has run, and is plain data. */
 export function eventFaults(events: readonly SimEvent[], state: State): string[] {
@@ -403,6 +412,13 @@ export interface Facts {
   ring: RingFacts;
   /** Contract 3's fills as the run showed them (fills.ts). */
   fills: FillFacts;
+  /** The starts that asked a way out, as the rider and the enemies count them (way.ts). */
+  way: WayFacts;
+  /** The printed footprints of the hazards, by their words, and the neutral ones that strayed (marks.ts). */
+  marks: MarkFacts;
+  /** The hazards that will be a solid, and those that stood live with no barrier under them (solid-to-be.ts). */
+  solids: SolidFacts;
+  posts: PostFacts;
 }
 
 function newFacts(): Facts {
@@ -421,6 +437,10 @@ function newFacts(): Facts {
     landed: 0,
     ring: newRingFacts(),
     fills: newFillFacts(),
+    way: newWayFacts(),
+    marks: newMarkFacts(),
+    solids: newSolidFacts(),
+    posts: newPostFacts(),
   };
 }
 
@@ -475,6 +495,7 @@ function countEvents(facts: Facts, events: readonly SimEvent[]): void {
 }
 
 function closeFacts(facts: Facts, state: State, steps: number, spy: Spy, firstHazard: number): void {
+  noteWay(facts.way, state);
   facts.loop.steps = steps;
   facts.loop.worldTicks = state.clock.tick;
   facts.loop.end = state.run.end === null ? 'cap' : state.run.end.route;
@@ -568,6 +589,10 @@ export function factLines(name: string, real: readonly string[], f: Facts): stri
     `  calls between modules: ${list(f.nested)}`,
     ringLine(f.ring),
     fillLine(f.fills),
+    wayLine(f.way),
+    markLine(f.marks),
+    solidLine(f.solids),
+    postLine(f.posts),
   ];
 }
 
@@ -862,8 +887,13 @@ export function bedRun(name: string, seed: number, rider: BedRider, options: Bed
   const watch = newWatch(sim.state);
   const ringWatch = newRingWatch();
   const fillWatch = newFillWatch(sim.state);
+  const markWatch = newMarkWatch();
+  const solidWatch = newSolidWatch();
+  const postWatch = newPostWatch();
+  spy.before = (label, above) => note(postsBefore(sim.state, postWatch, facts.posts, label, above));
   spy.after = (label) => {
     if (label === 'enemies.push') notePushes(facts.ring, ringWatch, sim.state);
+    note(postsAfter(sim.state, postWatch, facts.posts, label));
   };
   const state = sim.state;
   facts.rider.lowestHp = state.rider.hp;
@@ -906,9 +936,13 @@ export function bedRun(name: string, seed: number, rider: BedRider, options: Bed
     note(creditFaults(report.events, state, watch));
     note(stateFaults(state, report.worldTick, watch, zeros));
     note(fillFaults(report.events, state, report.worldTick, fillWatch, facts.fills, pickupBefore));
+    note(markFaults(state, markWatch, facts.marks));
+    note(solidFaults(state, solidWatch, facts.solids));
+    note(postFaults(state, postWatch, facts.posts));
     countEvents(facts, report.events);
     fightFacts(facts, report.events, state);
     watchRing(facts.ring, ringWatch, state, report.worldTick);
+    noteWay(facts.way, state);
     for (const e of report.events) if (e.type === 'runEnded') ended += 1;
     facts.rider.ridden += hypot(state.rider.pos.x - before.x, state.rider.pos.y - before.y);
     if (state.rider.hp < facts.rider.lowestHp) facts.rider.lowestHp = state.rider.hp;
