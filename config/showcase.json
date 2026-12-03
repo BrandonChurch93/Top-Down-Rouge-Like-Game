@@ -2021,7 +2021,19 @@
       "a video model for any shipped frame",
       "anything under a GPL or AGPL licence in what ships"
     ],
-    "note": "The working path that the planning measured. working value, PROPOSAL of Project Planner, the Builder may change it and logs why. Phase 0 pins every version and measures."
+    "note": "The working path that the planning measured. working value, PROPOSAL of Project Planner, the Builder may change it and logs why. Phase 0 pins every version and measures.",
+    "pinned": {
+      "pixi.js": "8.23.0",
+      "typescript": "7.0.2",
+      "vite": "8.4.1",
+      "vitest": "5.1.2",
+      "playwright-core": "1.65.1",
+      "@types/node": "22.19.1",
+      "node": "20.20.2",
+      "npm": "10.8.2",
+      "browser": "headless Chromium 159.0.8154.6, the workspace's own, never downloaded"
+    },
+    "pinnedNote": "Pinned by the Builder in Phase 0, Dec 2, 2026, in package.json and package-lock.json (exact versions, no range). MEASURED on the build machine with the test scene at the event cap of each window: kit/PROGRESS.md, Render budget. The stack holds; nothing was changed."
   },
   "working": {
     "label": "working value, PROPOSAL of Project Planner, the Builder may change it and logs why. None is a limit of Brandon's. No gate passes and no unit counts as done because tries ran out. When a guard of working trips, the thing is logged as failed or open and shows in the next status.",
@@ -2036,10 +2048,10 @@
     "agentPushMinutes": 30,
     "statusMaxGapMinutes": 90,
     "statusMinGapMinutes": 20,
-    "agentsAtOnce": null,
-    "agentsAtOnceNote": "No cap: Brandon stated none. The Builder records in Phase 0 how many the workspace runs well.",
-    "renderProcessesPerMachine": null,
-    "renderProcessesNote": "Measured in Phase 0.",
+    "agentsAtOnce": 3,
+    "agentsAtOnceNote": "No cap: Brandon stated none. The Builder records in Phase 0 how many the workspace runs well. MEASURED, Dec 2, 2026: three sandbox agents, each on a machine of its own, ran at once from 5:07 PM MT and all three delivered. The number is a record, not a cap: it is raised when more have run at once and delivered (kit/PROGRESS.md, Workspace record).",
+    "renderProcessesPerMachine": 1,
+    "renderProcessesNote": "MEASURED in Phase 0, Dec 2, 2026, 6:05 PM MT, on the build machine (2 CPUs, software drawing), test scene, wide window, 40 pictures: one process draws a picture in 339.50 ms (mean). Of two started at once, one drew at 347.19 ms and the other ended after 6.2 s with no result; why is UNKNOWN (not looked into). So one render process a machine.",
     "takes": null,
     "tuningLooks": null,
     "studySources": null,

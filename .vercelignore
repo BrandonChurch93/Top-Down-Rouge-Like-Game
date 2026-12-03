@@ -1,0 +1,21 @@
+# What a deploy never carries (kit/05-ARCHITECTURE.md, Hosting and the live address).
+# The deploy is made from the built dist/ with `vercel build` and `vercel deploy --prebuilt`,
+# so only .vercel/output/ is uploaded. These lines also keep the planning record out of any
+# deploy that is ever made from the folder itself. A rule for a folder starts with a slash.
+/PLAN.md
+/AGENTS.md
+/game-plan/
+/references/
+/research/
+/prompts/
+/kit/
+/work/
+/assets-src/
+/out/
+/deliver/
+/review/
+/bots/
+/pipeline/
+/tests/
+/tools/
+/node_modules/

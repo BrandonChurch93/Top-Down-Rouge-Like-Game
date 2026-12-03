@@ -1,0 +1,135 @@
+// The state at tick 0, and the small helpers every module uses to add a thing to it.
+import { buildData, parseLevelId } from './data';
+import type { SimData } from './data';
+import { RULE_STREAMS } from './streams';
+import type { CapRow, CapRowName, Enemy, Hazard, LevelId, NextIds, RunStart, State } from './types';
+
+/** What makeState may be told beside the start, the seed and the cap row. */
+export interface MakeStateOptions {
+  /** The data; by default the data of src/data/. */
+  data?: SimData;
+  /** The build's commit; '' when not known. */
+  buildCommit?: string;
+}
+
+/** The cap row of a name, read from the data. */
+export function capRowOf(name: CapRowName, data: SimData = buildData()): CapRow {
+  return data.capRow(name);
+}
+
+/**
+ * The state at tick 0. Whole and valid without any module: the modules' `init` then lay their own start over
+ * it (the rider's ranks, the starter weapon, the director's clocks).
+ */
+export function makeState(start: RunStart, seed: number, capRow: CapRow, options: MakeStateOptions = {}): State {
+  if (!Number.isInteger(seed)) throw new Error(`The seed must be a whole number, got ${seed}`);
+  const data = options.data ?? buildData();
+  const level = parseLevelId(start.level);
+  data.level(start.level); // throws on a level the data does not hold
+  const health = data.number('knight_health');
+  const rng: Record<string, number> = {};
+  for (const name of RULE_STREAMS) rng[name] = 0;
+  return {
+    meta: { dataHash: data.hash, buildCommit: options.buildCommit ?? '', seed, capRow: { ...capRow }, start: structuredClone(start), level },
+    clock: { tick: 0, wave: 0, held: 'none', minute: 0, sinceCheckpoint: 0 },
+    due: { bossWarning: null, elites: [], quarters: [], minuteChanged: false },
+    run: { phase: 'live', overlay: null, pause: null, frozen: false, gateTick: 0, settleUntil: 0, end: null },
+    view: { x: 0, y: 0, w: start.view.w, h: start.view.h },
+    rider: {
+      pos: { x: 0, y: 0 }, prev: { x: 0, y: 0 }, vel: { x: 0, y: 0 }, facing: 1, steer: { x: 0, y: 0 },
+      hp: health, maxHp: health, safetyUntil: 0, contactUntil: 0,
+      reviveLeft: start.purchases.revive ? data.number('revive_charges') : 0,
+      own: {},
+    },
+    build: {
+      weapons: [], relics: [], banished: [], closed: [], mutation: {},
+      derived: {
+        damageMult: 1, attackRateMult: 1, areaMult: 1, flightSpeedMult: 1, durationMult: 1, extraCount: 0, extraPierce: 0,
+        mountSpeed: data.number('knight_ride_speed_L_s'), maxHp: health, regenPerS: data.number('knight_regen_per_s'), armour: 0,
+        pickupRadius: data.number('pickup_reach_L'), xpMult: 1, goldMult: 1, critChancePct: data.number('crit_base_chance'), more: {},
+      },
+    },
+    charges: {
+      reroll: data.number('starting_rerolls') + (start.purchases.extraReroll ? data.number('extra_reroll_charges') : 0),
+      banish: data.number('starting_banishes'),
+      hold: data.number('starting_holds'),
+      redraw: start.purchases.chestRedraw ? data.number('chest_redraw_charges') : 0,
+    },
+    xp: { current: 0, level: 1, handQueue: [], handsShown: 0, held: null },
+    enemies: [],
+    hazards: [],
+    field: { gems: [], coins: [], pickups: [], chests: [], props: [], touchedChests: [], own: {} },
+    director: { owed: [], alive: 0, onScreen: 0, heldElites: [], eliteSlot: 0, unspawned: 0, own: {} },
+    boss: null,
+    fightsDone: [],
+    gold: { collected: 0, quarters: 0, chestGoldAtEnd: 0, lines: {}, banked: 0 },
+    stats: {
+      kills: 0, hitsTaken: 0, damageByWeapon: {}, lostByMinute: [], killsByMinute: [], levelByMinute: [],
+      firstCardTick: -1, firstChestTick: -1, firstEvolutionTick: -1, bossStartTicks: [], bossKillTicks: [], cards: 0, chests: 0,
+    },
+    draws: { levelUp: [], chestDrop: [], rankAssign: [], redraw: [] },
+    rng,
+    nextId: { enemy: 1, hazard: 1, gem: 1, coin: 1, pickup: 1, chest: 1, prop: 1 },
+    log: { checkpoints: [] },
+  };
+}
+
+/**
+ * The start of a first Ride on a new save (work/PHASE-1-MAP.md, 1.4): no permanent rank, none of the three
+ * single purchases, the first run, the level not cleared before. The level, the loadout and the view are the
+ * caller's: they are data and no file of the contract types them.
+ */
+export function newSaveStart(level: LevelId, loadout: RunStart['loadout'], view: RunStart['view']): RunStart {
+  return {
+    level,
+    loadout: { ...loadout },
+    permanentRanks: {},
+    purchases: { extraReroll: false, chestRedraw: false, revive: false },
+    poolUnlocks: [],
+    loan: null,
+    firstRun: true,
+    clearedBefore: false,
+    view: { ...view },
+    modelWay: false,
+  };
+}
+
+/** Take the next id of a kind. Ids rise and are never used twice in a run. */
+export function takeId(state: State, kind: keyof NextIds): number {
+  return state.nextId[kind]++;
+}
+
+/** Put a body in state.enemies with the next id. The list stays in id order. */
+export function addEnemy(state: State, init: Omit<Enemy, 'id'>): Enemy {
+  const enemy: Enemy = { ...init, id: takeId(state, 'enemy') };
+  state.enemies.push(enemy);
+  return enemy;
+}
+
+/** Put a hit shape or a shot in state.hazards with the next id. The list stays in id order. */
+export function addHazard(state: State, init: Omit<Hazard, 'id'>): Hazard {
+  const hazard: Hazard = { ...init, id: takeId(state, 'hazard') };
+  state.hazards.push(hazard);
+  return hazard;
+}
+
+/** The enemy of an id, or undefined. The list is in id order, so this is a halving search. */
+export function enemyById(state: State, id: number): Enemy | undefined {
+  const list = state.enemies;
+  let lo = 0;
+  let hi = list.length - 1;
+  while (lo <= hi) {
+    const mid = (lo + hi) >> 1;
+    const e = list[mid]!;
+    if (e.id === id) return e;
+    if (e.id < id) lo = mid + 1;
+    else hi = mid - 1;
+  }
+  return undefined;
+}
+
+/** True while no world tick runs: a hand, a chest, a prompt, Pause or a freeze is open, or the run is over. */
+export function gateClosed(state: State): boolean {
+  const run = state.run;
+  return run.overlay !== null || run.pause !== null || run.frozen || run.phase === 'victory' || run.phase === 'defeat' || run.phase === 'ended';
+}
