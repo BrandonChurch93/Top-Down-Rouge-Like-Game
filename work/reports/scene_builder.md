@@ -3,6 +3,82 @@
 Every claim is MEASURED (run by F: the command and the number), STATED (read, not run) or UNKNOWN.
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
+## SCENE 29 rev 2: R63, the rider's item says the end of his hit's safety and Reduce Motion (written Dec 3, 9:55 AM MT)
+
+Branch `agent/scene-29`, for t33. Code head 87a644d1 (on rev 1's 23005148); this report is the commit after
+it. `src/data/MANIFEST.json` not moved. `src/contracts/world.ts` MOVED by one more thing than rev 1's word
+`status`: the optional flag `reduceMotion?: 4096` in `WorldFlags`. The lead's mail of 9:41 AM MT asks for "a
+flag on his item; the name is yours"; a flag of an item is a bit of `WorldFlags`, so I took the file as lent
+for that one line, as it was for `veteran` (R46). If that was not meant: the line and its comment leave
+world.ts, and `FLAG.reduceMotion` of src/scenes/level/kinds.ts stays the scene's own (kinds.ts then drops
+`satisfies WorldFlags` for that one name, as it would have for `veteran`). Nothing else of `src/contracts/`.
+
+The two names, for the knight's painter (Q4)
+- `endAt` on the rider's item (`WorldItem.endAt`, a field the contract has already): the tick at which the
+  safety his last hit began ends. It comes and goes with `hitAt` and `angle`: absent until his first hit of
+  the model's life, then held until the next hit or a reset. So the outline's span is `hitAt` to `endAt`.
+- `reduceMotion`, bit 4096 of `flags` (`WorldFlags.reduceMotion`): set on the rider's item in every picture
+  while the player's Reduce Motion is on, hit or not; on no other item. `hitAt`, `angle` and `endAt` are
+  given the same under both settings (MEASURED, the test below).
+
+What it holds
+- model.ts: at the event `riderHit` the scene reads `state.rider.safetyUntil` once and keeps it. The rules
+  write that timer at the landing, in the event's own tick (STATED, src/sim/rider/index.ts l.1127:
+  `rider.safetyUntil = tick + ticks(lord ? lord_hit_grace_s : safety_after_hit_s)`), so the kept tick is
+  the end of the safety that hit began. Two other rules raise the timer later with no hit (l.1659 a revive,
+  l.1698 an overlay's safety): the kept tick does not follow them, since the order asks for the timer "as
+  that hit set it".
+- kinds.ts: `FLAG.reduceMotion`; the comment of `DrawItem.endAt` says the rider's reading.
+- The scene draws nothing new: no outline, no jolt of the knight. Both are the painter's.
+
+PICK (1 new; 66 in my folders, was 65. MEASURED: `node tools/picks.mjs`, then
+`rg -c "^- \`(src|tests)/scenes/level" work/PICKS.md` = 66; work/PICKS.md put back, not committed)
+- src/scenes/level/model.ts, at the event `riderHit`: the event carries no end of the safety
+  (src/sim/contract/events.ts), so the scene reads the state's timer at the tick it is told of the hit and
+  does not work the two settings out again (which of the two a hit took, lord or not, is not on the event
+  either). To undo: one line. A NEED of the contract only if this is ever wrong: the tick on the event.
+
+Tests (tests/scenes/level/seam-rider.test.ts, 3 new; seam.test.ts, 1 moved)
+- on a made state: no `endAt` before a hit; the test lays the timer as the rules do (the event's tick plus
+  `ticksOf(settingNumber('safety_after_hit_s'))`), the hit's picture says that tick; the timer is then moved
+  by `revive_safety_s` with no hit and the item still says the hit's end, at three places between two ticks;
+  a second hit by `lord_hit_grace_s` says the new end; a reset forgets hit and end; no body carries `endAt`.
+- on the real rules (createSim, the first ride, the wide window, the rider standing, kept alive, for 64
+  lengths of the safety): at each `riderHit` the item says the event's tick and that tick plus
+  `ticksOf(settingNumber('safety_after_hit_s'))`, and that equals `state.rider.safetyUntil` in that tick;
+  between hits it stays the last hit's; more than one hit landed (the test fails if not).
+- Reduce Motion: the bit is absent while off; on, it is on the rider before any hit, at the hit, and at
+  three places between two ticks, and on no other item of the list; `hitAt`, `angle` (checked against the
+  striker's place) and `endAt` are the same on and off; off again, the bit goes.
+- seam.test.ts: the names the scene's FLAG has and the world's FLAG has not yet were `veteran` alone and are
+  now `veteran` and `reduceMotion`. No test of another part moved. STATED: src/world/sheets/words.ts types
+  its own bits as `WorldFlags` and compiles with the optional name unset (tsc clean, MEASURED below).
+
+Controls (MEASURED: model.ts copied to /tmp, broken, `npx vitest run tests/scenes/level/seam-rider.test.ts`,
+put back, `cmp` equal)
+- A, the timer read at every picture and not kept: 1 failed, 10 passed (the test of the end).
+- B, the bit set only after a hit: 1 failed, 10 passed (the test of Reduce Motion).
+- C, the kept end not cleared at a reset: 11 passed, NOT RED. The end is only given while `hitAt` is, and
+  a reset clears `hitAt`, so the line cannot be seen from outside; it is there for tidiness only. Said, not
+  hidden.
+
+MEASURED on 87a644d1
+- `npx tsc --noEmit`: no output, exit 0.
+- `nice -n 19 npx vitest run tests/scenes/level tests/no-clock.test.ts tests/engine-math.test.ts`: 34 files,
+  230 passed, 0 failed, 0 skipped (was 227).
+- `node pipeline/parts.mjs --check`: PASS.
+- `nice -n 15 npm run build`: exit 0; dist/ holds 2708 files, 69387938 bytes; paths not relative 0;
+  outside addresses that could be loaded 0.
+- No whole `npm test` (none is owed of me, the lead's 6:55).
+
+NOT DONE
+- The outline and the jolt themselves: the painter's (Q4), not the scene's.
+- `FLAG` of src/world/index.ts does not carry the bit yet (not my file): a painter reads 4096 by
+  `WorldFlags.reduceMotion` until it does.
+- kit/addenda/012-sizes-and-lengths.md is named in two comments and is on main 261d92f5, not on this branch
+  until main is merged (the lead says when).
+- No still: nothing of the picture changes by this rev with no painter reading the two names.
+
 ## SCENE 29: the kind `status` (R62): a body's slowed ring, stun mark and gold dot as items of their own (written Dec 3, 9:41 AM MT)
 
 Branch `agent/scene-29`. For t33. Code head cffb1f59; this report is the commit after it. It stands on SCENE
