@@ -2,7 +2,7 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
-## DV20, written Dec 3, 2026, 7:18 AM MT, counts made anew at 7:36 AM MT on T29
+## DV20, written Dec 3, 2026, 7:18 AM MT, counts made anew at 7:33 AM MT on T29
 
 Branch agent/data-views, a fast-forward of DV19 d0974678 plus two merges of main: 5e88c7a7 (the planning record's art folder) and 7fcf9876 (T29, which holds DV18 and SOUND 7); merged, never rebased. src/data/MANIFEST.json MOVED: data set sha256 `d48a39fef7d144442b1c078f7293ecc79c9a22228c1e8b4499e883f93bf43ded` (DV19: `e42ef9b6...`). Additive: no entry of DV19 is gone or changed in kind or shape; no export of src/data/index.ts is renamed or removed.
 
