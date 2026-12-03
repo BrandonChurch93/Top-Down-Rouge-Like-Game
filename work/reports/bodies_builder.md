@@ -10,7 +10,7 @@
 
 ## Dec 3, 2026, BODY RIM (the elite rim on both regulars, P8; the five mends of the lead's mail of 2:35 AM MT; the LR323 proof; branch agent/world-bodies)
 
-Start: 12:53 AM MT. Written at 3:00 AM MT. MEASURED is what I ran or measured on the files; STATED is what a file or a mail says; UNKNOWN is said so. Whether generated pictures may ship in the game that is sold is open until Brandon names the account's plan.
+Start: 12:53 AM MT. Written at 2:56 AM MT; the rows of ASSETS.md for the gate `npm run marks` added at 3:08 AM MT. MEASURED is what I ran or measured on the files; STATED is what a file or a mail says; UNKNOWN is said so. Whether generated pictures may ship in the game that is sold is open until Brandon names the account's plan.
 
 ### What the rev holds, over BODY HOUND ebae86da
 
