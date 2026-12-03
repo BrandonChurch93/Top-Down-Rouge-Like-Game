@@ -694,6 +694,11 @@ export class SceneModel {
   // -------------------------------------------------------------------------------------------------
   // The list: changes nothing a later picture depends on
 
+  /** The code of the land of the level last listed ("LA1"); empty before the first list. */
+  landInHand(): string {
+    return this.landCode;
+  }
+
   /** The code of the land the run's level lies in ("LA2" for the level "LA2.7"): read once a level, by its id. */
   private landOf(state: State): string {
     const id = state.meta.start.level;
