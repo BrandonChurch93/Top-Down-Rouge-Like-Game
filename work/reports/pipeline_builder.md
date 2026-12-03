@@ -2,6 +2,47 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## DV25 (a word's default line height; the child of a roster body; W076 on the volley), written Dec 3, 2026, 1:22 PM MT
+
+Three asks in one move of the data set. Branch agent/data-views: DV24 f1ed3a93 (its final head holds main d6a3d888; the block below says ba580d08, written before two kit-only merges), commit fb7d5dcb, a merge of origin/main 470a8a74 (T32 landed; merged, never rebased) and commit 43769785, then this report. src/data/MANIFEST.json MOVES: data set sha256 `040f25b820e066256872aed506f3ed199db74207dc086d6632a2e13f2a326d42` (DV24: c7e1bc39).
+
+It rides after SOUND 12 339def73 (in t33): the view's W076 is the sound's key, and tests/sound/pairing.test.ts on main as it stands (the sound's maker of before SOUND 12) holds W076 on `fire`.
+
+### What it holds
+
+- `views.composeDefaults` (asked by the screens and app agent, 12:37 PM MT, on the lead's ruling of 12:29 PM MT): what a key of a composed element stands at when the element does not give it. One key today, `line_height`, value 1.2, read by `composeDefault('line_height')`. Read from research/round7/compose/SCHEMA.md l.134 (the row of `` `line_height` `` in the table of keys, the cell under "meaning": "default 1.2") and held against l.270 ("`line-height` 1.2 unless given"); both lines are kept whole in the view (`raw`, `alsoRaw`), the provenance names the file and both lines, and the file is a source of MANIFEST.json (read from the plan commit where a clone does not hold it). pipeline/compose-defaults.where.tsv names the key, the file, the column and the words of the two lines with <n> where the number stands; it holds no number, and a number in it stops the build. New reader pipeline/lib/composedefaults.mjs.
+- `views.rosterChildren` (asked by the elites' agent, 12:55 PM MT, on BUILD-31 item 7a): the child a roster body leaves when it dies, read by `rosterChild(body)`: `{ land, body, child, count, words, twistWords }`, null where the body's lines name none. Seven bodies (game-plan/ENEMIES-rosters.md): Bramble Pod, Briarling, 3 (l.197, held against l.198); Leech Broodmother, Marsh Leech, 3 (l.309, held against l.310); Sand Wraith, Dust Shade, 2 (l.429); Frost Revenant, Rime Shard, 2 (l.541); Ember Husk, Ash Thrall, 2 (l.653); Glamour Changeling, Changeling Shard, 2 (l.759); Shattered Idol, Idol Shard, 2 (l.881). New reader pipeline/lib/rosterchildren.mjs; no where file (every body of the rosters is read).
+- W076 keyed `the_wild_hunt|volley` (weaponFired) in src/data/sound-triggers.json: one cell of pipeline/sound-triggers.where.tsv (l.318), as SOUND 12 has it in its maker (the manager's BUILD-30 point 1; CONTRACT 3B, 'volley' in WEAPON_BEATS). The lead, 11:45 AM MT: "stands, with the next move of the view".
+- What moves: views.json, provenance/views.json, views.ts (two views, two accessors, four types added), sound-triggers.json (one key), MANIFEST.json (counts.views 44, one more source). No name is renamed, no entry already there changes shape or kind; settings.json, rosters.json, ui/rules.json and index.ts are as they were.
+- Tests new: pipeline/tests/composedefaults.test.mjs (2), pipeline/tests/rosterchildren.test.mjs (2), tests/data/compose-defaults.test.ts (3), tests/data/roster-children.test.ts (3). Each fault is made from the plan's own text; no value is typed. pipeline/tests/views.test.mjs: the two views named among those readViews does not make.
+- pipeline/README.md: two sections and one line of the hand-typed files.
+
+### Decisions (what, why, file and line)
+
+- The line height is a view of its own, not a row of src/data/ui/rules.json. Why: rules.json is research/round7/compose/rules.json carried whole (pipeline/lib/build.mjs, the list `uiFiles`), and the default stands in the schema, not in the rules; a key added to the carried file would be the data's word in the plan's file. The name kept is the schema's own, `line_height` (SCHEMA.md l.134, in code marks).
+- The child is a view of its own, not a field on the roster body's entry as the elites' agent picked. Why: the hard rule (no entry already in a made file changes shape; agents' tests hold entries equal). `rosterChild(body)` gives what the field would.
+- The child's name is the words of "<n> <words> children" that are written with capitals. Why: the seven lines write the phrase seven ways ("3 small Briarling children", "2 smaller Dust Shade children", "2 Ash Thrall brood children", "2 small winged bronze Idol Shard children"), and in each the small words are a look and the capitals a name; the words read are kept whole beside the name (`words`), and a phrase with no capitals stops the build. pipeline/lib/rosterchildren.mjs, the pattern PHRASE.
+- kit/addenda/015-the-save-at-the-hiding.md (on main with T32) lists no setting (no line "- `name` = value"): no row of pipeline/addenda.where.tsv is made for it. MEASURED by reading the file's headings and list lines.
+
+### MEASURED on 43769785 (the tree holds origin/main 470a8a74)
+
+- npm run data: exit 0; 1,240 settings read, 0 differ; pipeline tests 150 pass, 0 fail.
+- npm run data:check: equals a fresh build, 99 files. plan-values --check: exit 0. tsc --noEmit: exit 0.
+- npx vitest run tests/data tests/sound tests/sim/boss tests/sim/enemies tests/sim/weapons tests/tools tests/ui tests/engine-math.test.ts tests/no-clock.test.ts: 391 files, 390 passed, 1 failed; 6,036 tests passed, 2 failed, 14 skipped, 10 todo; 640 s. The one red file is tests/sound/pairing.test.ts (2 tests): the sound's maker on main gives W076 `fire`, the view `volley`; cured by SOUND 12.
+- npm run build: exit 0, dist/ 2,911 files; npm run hostcheck: PASS.
+- With SOUND 12 339def73 and WEAPONS 10 81dcd209 on a never-pushed local merge (tmp/dv25-sound12, 6966e9a2): data:check exit 0; npx vitest run tests/sound tests/data, the three Wild Hunt and contract tests of tests/sim/weapons, tests/engine-math.test.ts, tests/no-clock.test.ts: 48 files, 48 passed; 517 tests passed, 0 failed. The sound's line: "1356 cues by the data's view; 0 ahead of it (31 more of the file the view holds by now)".
+- With SOUND 12 alone (no WEAPONS 10), on the commit before the roster view: tests/sound/hunt.test.ts is red (2 tests: the Hunt does not tell 'volley' without the weapons' rev) and tsc gives 3 errors in src/scenes/level/model.ts and tests/sim/boss/warlord-ride.ts. UNKNOWN whether those three are of CONTRACT 3B without its pairs (not looked into; the files are not the data's and DV25 alone is tsc 0).
+
+### PICKS
+
+None new (no comment of this rev opens a sentence with the word).
+
+### NOT DONE
+
+- A whole npm test on this rev: not run (UNKNOWN; the trial is the judge).
+- Other defaults of the schema's keys (`lines`, `pad`, `gap`): not asked, not laid; each is one row of pipeline/compose-defaults.where.tsv where the schema says it in two places.
+- Still open from before: `ettin.chunk.count`; mark_paint.py-only numbers; lesson-showing rules; 8 word-valued appendix rows; an Overrides view; the forms table (not in the plan; the scene's PICK, with the manager).
+
 ## DV24 (addendum 013's setting), written Dec 3, 2026, 11:38 AM MT
 
 The lead's order of 11:34 AM MT: the one setting of kit/addenda/013-the-rear-hoof-point.md, laid as addendum 012's nine were. Branch agent/data-views: DV23 7b122c42, the report commit 06afc04e, a merge of origin/main ba580d08 (T31's main 2b954df4 and the commits after it, addendum 013 among them; merged, never rebased) and one commit. src/data/MANIFEST.json MOVES: data set sha256 c7e1bc39ca014f476dac871fbabab4697d83b793d1dd14bedde271f1a4c7c0f6 (DV23: 4e0298f7).
