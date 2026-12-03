@@ -3,6 +3,101 @@
 Every claim is MEASURED (run by F: the command and the number), STATED (read, not run) or UNKNOWN.
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
+## SEAM, step 2 of R1 (written Dec 3, 1:16 AM MT)
+
+Branch `agent/seam-pictures`, on top of SEAM SHAPE dca88c53 with `agent/scene` 5aedd74f merged in. The whole
+`npm test` and `npm run build` of this rev are in the mail `SEAM <rev>`: they are run on the tree that holds
+this file. Nothing of `src/world/` or `src/contracts/` is touched after step 1. `src/data/MANIFEST.json` not moved.
+
+### What it holds
+
+- `src/scenes/level/table.ts`: `layItem(it, sink, painting?)` asks `lookFor(kind, look, form)` before a row
+  lays its stand-in. No painter: `row.parts` exactly as before. A painter: the painter, then `Row.over.parts`
+  (what the scene keeps over a painted thing). Only the enemy's row has an `over`: the slow ring, the status
+  marks, the health mark, the going's cue. The form's mark, the shadow, the body and the flash are the painter's
+  (the lead's word of 1:04 AM; my ruling 7 to the quality agents said the scene keeps the form's mark: corrected
+  in the mail of this rev). The old sink keeps its name `PartSink` (lands.ts is untouched); `PictureSink` adds `picture(...)`, `now?`, `quality?`.
+  `casesOf(kind)`, `wholeKindPainted(kind)`, `standInIdsLeft()` answer what is still laid as a stand-in.
+- `src/scenes/level/kinds.ts`: `asWorldItem`, `bodyIds()`, `COIN_LOOKS`; two compile-time checks that the
+  scene's kinds and flags are the contract's (`KINDS_ARE_THE_SEAMS`, `FLAG ... satisfies WorldFlags`).
+- `src/scenes/level/view.ts`: a pool of sprites beside the pool of shapes, slot by slot, so a picture part is
+  drawn in the order the parts were laid; no sprite is ever made while nothing is registered. A frame the
+  register does not hold is not drawn (a painter registers only once its frames stand: ruling 6). `sink.now` is
+  tick + alpha; `sink.quality` is absent until someone calls `setQuality(word)`. In the `standins` view a
+  painter's parts are not flag-tinted; the scene's own parts over it are. `standIns()` is the list filtered by
+  `standInIdsLeft()`. `setFrameSource(find)` is for a dev page and a test only. `counts()` gains `pictures`.
+- `tests/scenes/level/seam.test.ts`, 7 tests; `tests/scenes/level/run.ts`: the recorder also records pictures.
+- `src/scenes/level/dev/seam.html`, `seam.ts`, `seam-still.mjs`: the proof page. A texture drawn by code on a
+  canvas (no picture file), registered for `('enemy', 'enemy_la1_boar_raider', ANY)`. Not in the built site.
+
+### MEASURED
+
+- Nothing registered, before and after, wide 1920x1080, the real run of seed 1 at seven stops
+  (`node src/scenes/level/dev/still.mjs --run --windows wide`, before on agent/scene 5aedd74f, after on this
+  tree): all seven stills equal by sha256 (`diff` of `out/work/scene/seam/before/SHA256` and `after/SHA256`
+  prints nothing). First 16 of each: 0m30 7eea8ffb89baa2c4, 2m00 17f507b91815c61e, ambush b24b86ace029f036,
+  event-ring fc714f779e5bc265, helpers 53552bd3c7157b93, rally 6b481b7e6c53d243, ring cebf8625bac64af3.
+- `node src/scenes/level/dev/seam-still.mjs` (seed 1, 30 s of the clock, twelve stills, exit 0, 0 requests to
+  another site, Chromium 159.0.8154.6, software drawing). Its `nothing` still at wide is again 7eea8ffb89baa2c4.
+
+  | window | size | bodies in the run | parts, nothing | parts, painted | pictures | sha256 of the painted still (first 16) |
+  |---|---|---|---|---|---|---|
+  | wide | 1920x1080 | 27 | 276 | 120 | 26 | cbe00b876ad8e438 |
+  | ipad | 2048x1536 | 30 | 124 | 82 | 7 | 85fc04ef8157b2cd |
+  | phoneUpright | 1179x2556 | 29 | 289 | 121 | 28 | c9b041f25f6df541 |
+  | phoneSideways | 2556x1179 | 27 | 281 | 119 | 27 | 0533ac7ba1c73878 |
+
+  Each painted body is 2 parts (a coded shadow, one picture) where its stand-in was 8: 276 - 120 = 26 x 6.
+
+### What I see in the stills (looked at each, `out/work/scene/seam/`)
+
+- wide, painted: every Boar Raider is a cyan square with a dark cross and edge and a yellow corner, standing
+  where its red blob stood in the `nothing` still, a soft dark shadow under its foot. The pack at the left
+  shows the corner top right (facing right); the lone body right of the knight shows it top left: the mirror by
+  a negative sx works. The squares overlap in the pack in the same order as the blobs did. Knight, grass and
+  cursor are unchanged. Fault: the square is 2 radii wide and so is narrower than the blob (the stand-in's
+  silhouette overhangs its radius); that is the test painter's size, not the seam's.
+- wide, painted, standins view: the ground and the knight are flag-tinted; the squares keep their own colours:
+  a picture is no stand-in and does not wear the flag.
+- ipad, painted: 7 squares in picture round the knight, the same look. The ride differs by window (the view
+  is part of the run), so the pack is elsewhere than at wide.
+- phoneSideways, phoneUpright, painted: the pack as squares up and left of the knight, small at these zooms but
+  each square whole, corner and cross readable at full size.
+- Not shown by these stills: a health mark, a status mark or the going's cue over a painted body (no elite
+  and no hurt body stands at 0:30); the tests show them (seam.test.ts, third test), a still does not.
+
+### Rulings and what the contract's file still owes (asked of the lead, src/contracts/world.ts is his)
+
+1. `picture(..., ax?, ay?, add?: boolean)`: the eleventh word, blend 'add', for the flash (sheets 4). The view
+   takes it today; a painter typed by the contract reaches it by a cast to the scene's `PictureSink`.
+2. `readonly quality?: string` on `WorldSink` (floors 2), and `setQuality(word)` on the scene's contract or the
+   app's hand-over: the view has `setQuality`, nobody calls it, so the word is absent in the game today.
+3. Words for the doc: a negative sx or sy mirrors; an absent anchor is the texture's own `defaultAnchor`;
+   anchors are not clamped; "the whole frame" is the texture as the register gives it (trimmed or not).
+4. `enter(pack, base?)` and `leave(pack)` are the sheets' (WorldRegister). The scene does not call them: my
+   pick is that whoever shows the scene calls `enter` at level entry.
+5. `level.enemy.flash`, `level.enemy.health`, `level.elite.going` stay on `standIns()` when every body is
+   painted: the scene still lays them (status marks, health mark, the going's cue). `level.enemy` is dropped
+   only when every body id of the data with every form has a painter: LA1 alone does not drop it.
+
+### NOT DONE
+
+- The bodies' asks 2 to 6 (speed, since, hitAt, dead bodies listed with FLAG dead, the facing's dead zone and
+  hold): a second rev, not in this one. Ask 1 (the attack's state, until, card) waits for CONTRACT 3: the
+  enemy's `ai` is a bag the scene does not read by guessing.
+- The floors' no-crack points: (a) the ground item's x2, y2 already cover the shake's and the zoom's reach
+  (STATED, not measured in this rev); (b) the view rounds no sprite; (c) clamped sampling is the loader's.
+- No still with a health mark or a going's cue over a painted body.
+- The wiring edits of SCENE 14 (after T21 LANDED), the glided ring of addendum 007 (t22).
+
+### R6: can dev/still.mjs draw the real level from a committed replay at a given tick in a named window?
+
+No (STATED, read of the script). It has `--run [--seed N] [--windows a,b]`: the real rules ridden by the dev
+rider (dev/ride.ts), stilled at seven stops of its own in the named windows of config/showcase.json (about 9 s
+for wide). What is reusable for the capture agent: the page served from source by the pinned Vite, the window
+by name, the scene drawn at an alpha and read as a PNG (`sceneDev.show`, `sceneDev.png`), the refusal of any
+outside request. What is not there: reading `replays/*.json`, feeding its inputs, stopping at a named tick.
+
 ## SCENE 14 (written Dec 3, 12:50 AM MT)
 
 Branch `agent/scene`. The whole `npm test` and `npm run build` of this rev are in the mail `SCENE 14 <rev>`,
