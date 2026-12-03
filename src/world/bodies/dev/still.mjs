@@ -170,15 +170,15 @@ try {
         }
       }
     }
-    // the veteran ring (LR202) round each elite: the walk again, as a veteran
+    // the veteran ring (LR202) round each elite: the walk again, as a veteran, the ring's lines at this window's width
     for (const { id, part, elite, clips } of bodies) {
       if (!elite) continue;
       const short = part.replace(/^body-[a-z0-9]+-/, '');
       const moments = mids(clips.moveStarts, clips.move).slice(0, 2).map((t) => ({ walk: t }));
       for (const zoom of [1, 3]) {
-        const s = await page.evaluate(([m, px, z, g, b]) => window.bodiesDev.strip(m, px, z, g, 1, b, true), [moments, got.pxPerL, zoom, GROUND, part]);
+        const s = await page.evaluate(([m, px, z, g, b, w]) => window.bodiesDev.strip(m, px, z, g, 1, b, true, w), [moments, got.pxPerL, zoom, GROUND, part, width]);
         const file = `${OUT}/strip-${name}-${short}-veteran-${zoom}x.${STILL_KIND}`;
-        facts.push({ file, window: name, body: id, part, elite, veteran: true, width: s.width, height: s.height, pxPerL: got.pxPerL, zoom, strip: 'veteran', moments, frames: s.frames, sha256: save(file, s.url) });
+        facts.push({ file, window: name, body: id, part, elite, veteran: true, windowWidthPx: width, width: s.width, height: s.height, pxPerL: got.pxPerL, zoom, strip: 'veteran', moments, frames: s.frames, sha256: save(file, s.url) });
       }
     }
     console.log(`bodies still: ${name}: strips hook, snap, walk, death, rest at 1x and 4x (an elite's 3x) of ${bodies.map((b) => b.part).join(', ')}`);

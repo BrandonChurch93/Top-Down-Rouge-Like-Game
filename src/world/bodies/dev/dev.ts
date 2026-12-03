@@ -277,9 +277,10 @@ function momentOf(b: (typeof BODIES)[number], m: StripMoment): { at: Partial<Mom
 
 /**
  * Draw the moments in a row at `px` pixels a L, enlarged `zoom` times (nearest pixel, so the game's own pixels
- * show), on a ground of one colour. Gives the PNG's data address and its size.
+ * show), on a ground of one colour. Gives the PNG's data address and its size. `widthPx`: the window's width
+ * in device px, by which the veteran ring's lines are sized (LR202).
  */
-async function strip(moments: StripMoment[], px: number, zoom: number, ground: number, facing: 1 | -1 = 1, id: string = BOAR.id, veteran = false): Promise<{ url: string; width: number; height: number; frames: string[] }> {
+async function strip(moments: StripMoment[], px: number, zoom: number, ground: number, facing: 1 | -1 = 1, id: string = BOAR.id, veteran = false, widthPx = 0): Promise<{ url: string; width: number; height: number; frames: string[] }> {
   const b = bodyOf(id);
   if (veteran && !b.veteran) throw new Error(`"${id}" is no elite: only an elite is a veteran`);
   /** The page's own: the room a figure gets, in L (the keys' canvas is about one L wide); an elite's by how much longer it is drawn. */
@@ -294,8 +295,10 @@ async function strip(moments: StripMoment[], px: number, zoom: number, ground: n
   const frames: string[] = [];
   moments.forEach((m, i) => {
     const { at, now, flash } = momentOf(b, m);
-    const sink: WorldSink & { pixelL: number } = {
+    const sink: WorldSink & { pixelL: number; widthPx: number } = {
       now,
+      // the width in device px of the window this strip stands for (R47's `widthPx`, as the scene gives it): 0 where the caller names none
+      widthPx,
       // the strip is drawn at `px` pixels a L, so one of its pixels is this long (R11's `pixelL`, as the scene will give it)
       pixelL: 1 / px,
       add: () => { /* a painted body lays no shape */ },
