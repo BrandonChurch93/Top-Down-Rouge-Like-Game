@@ -6,6 +6,117 @@ stand the entries of the lords of lands 5 to 8 (branch agent/lords-2, to its rev
 whole from that branch on Dec 3, 2026 (this branch's own copy of the file was older than rev 7). The
 frame of the land rules is the enemies' agent's (work/reports/enemies_builder.md).
 
+## LAND RULES 7-8 rev 2, Dec 3, 2026, 10:29 AM MT: Fae Glamour (LA7), the copy, the step to it and the parent's tell from there
+
+Branch agent/land-rules-78, on rev 1 (9ef5e25d). `src/data/MANIFEST.json` not moved by me. No line of
+mine in the frame's files (index.ts, skirmisher.ts, splitter.ts, charger.ts, landrule.ts, rules.ts,
+frame.ts) and none in the frame's tests: the rule answers the three calls the frame's owner placed
+(ENEMIES 13, 3e8108ab: `tick`, `start`, `step`).
+
+### What it holds
+
+- `src/sim/enemies/glamour.ts` (the frame's stub of that name, now the rule): `glamour: LandRule` with
+  `tick`, `start` and `step`. Once in its life a Gloam Hound, a Will-o'-Wisp or a Glamour Changeling,
+  regular or elite, shows a copy beside it after its arrival grace and before its first tell (l.594): a
+  hazard that hurts nothing (`effect: 'none'`, the neutral class, never live), a circle of the body's
+  radius (l.597), across the body's movement on the side the module gave it at birth, at the card's
+  offset, moved with the body. The rule's cap (`LandRule.FaeGlamourCap` by the frame's ruleCap; the card's
+  own count in a lesson) is held from the copy's first tick to its end, the carriers asked in the order
+  they came on screen (l.594). The copy POPS on the rider's body sweep through it and on a hit that took
+  health off its carrier; it ENDS harmlessly on a solid along its way, off the floor, at the view's edge,
+  on another copy, on a danger mark, and when the body's first tell begins with no step (l.594, l.597).
+  When the body's card is ready (`start`, asked by the frame before the feet's own tests) the rule asks the
+  card's own When from the copy's point; where it holds, the copy is whole, on the floor, in view and the
+  body's way to it is clear, the rule takes the land's place with the shapes the card would lay from there
+  (the way out asked with them) and the body steps to the copy in the card's step time, straight, under
+  the solids' rule, with no touch (l.595, l.596, l.597); on arrival the copy is used and the body's own
+  hand tells from the new feet on that tick, the whole tell (l.596). A pop, a root, a solid in the way
+  ends the step where the body stands and the hand tries its plain card from there; a stun or a freeze
+  holds it and it goes on after (l.597). The place through the step and back with no tell is the frame's.
+- `tests/sim/enemies/glamour.test.ts`: 38 tests in the real module (makeBed), every number read from the
+  data: the measures by the card's sentences, the carriers, the offset; the copy (after the grace, the
+  circle that hurts nothing, the threading in, its side and offset, the last facing, moving with the
+  body, clean ground, not on the rider, no solid between); the cap (first levels, the rule's own, a lesson, given back at a pop, never twice
+  for one body); pops and ends (the rider's touch and ride through, a hit on the carrier, a solid, another
+  copy, the view, a warning, the floor's end, the carrier's death); the card's attempt (neither in range,
+  the feet in range alone, a copy not whole from the feet and from its point, a solid in the body's way
+  to it, a tell begun with no step, a first tell with no copy); the step (each of the three bodies, an elite,
+  the tell's whole time after it, no second copy, no place and then one, a pop in the step, pop and
+  arrival on one tick, a root, a freeze, a solid in the way).
+- `tests/sim/enemies/glamour.m9.ts`: the rule's M9 row (the frame's stub of that name; m9.test.ts is
+  unchanged): a Gloam Hound comes on in the real module and shows its copy; the row throws if no whole
+  copy stood. The card's line lays no ground mark (l.595, "Copy has no danger mark or ground shadow"): the
+  copy is counted with the neutral cues.
+
+### PICKS (6, all in src/sim/enemies/glamour.ts, each with its plan line and its undo)
+
+1. The four measures the data does not name (`GlamourOffset`, `GlamourClearance`, `GlamourAppear`,
+   `GlamourStep`) are read by their place among the card's When lengths and Tell times (l.594, l.595);
+   the test reads each by its sentence. The Recovery's `time_s` (`GlamourDissolve`) is named.
+2. "an existing danger edge", "an active warning edge" (l.594): a copy that meets a warning's shape
+   anywhere, on its line or within it, is on its edge (the frame's test of a shape and a disk reads the
+   shape whole).
+3. "on the side assigned at spawn" (l.594): the side the module wrote at the body's birth is a quarter
+   turn the way the state's angle grows from the movement, the other a quarter turn back.
+4. "A landed rider-weapon hit on the real carrier also pops its copy" (l.597): a rule is told of no hit,
+   so a carrier whose health is lower than when the rule last looked took a landed hit; a hit that takes
+   no health pops nothing.
+5. "Check the swept copy on each update" (l.594): the rider's body and a solid are asked along the copy's
+   way of the tick; another copy, the view's edge and a warning are read where the copy stands at the
+   tick's end (the frame has no swept test of a disk and a shape).
+6. "When the current card is ready to make an attempt" (l.595) does not say what a card is whose range
+   holds neither the copy's point nor the feet: no attempt is ready there and the copy stays; the copy
+   ends for a point that fails only where the card may begin from the feet.
+
+### NOT BUILT (by name)
+
+- A WEAPON'S TOUCH on the copy (l.597, "a swept rider weapon hitbox touching that circle ... pops it
+  immediately, even if the hit would not damage the real carrier"): the weapons aim at bodies and the copy
+  is none. With the contract's owner through the lead (the lead's mail of 9:30 AM MT). A hit that takes
+  health off the carrier does pop it.
+- The named elites' use of the rule (l.601: the Huntsman, the Giant Gloam Hound, the Horse-Thief's named
+  hounds) and "an explicit LR55 carrier in a fight" (l.594): their own cards', and the elites' hand asks
+  no `start` yet (the frame's owner's NOT DONE, ENEMIES 13).
+- The behaviour's own cap does not count a stepping body (l.595, "The reservation prevents a new same-kind
+  tell until this attempt cancels or the true tell starts"): the land's place alone holds it (the frame's
+  owner's NOT DONE, ENEMIES 13).
+- "Suppress the wisps if they cross a true warning edge", the `GlamourDissolve` fade, the outline's
+  threads and ribbons, the step's body keys, the sounds (l.595, l.596, l.598): the picture's and the
+  sound's; the state holds the copy's end (`own.out`: pop, end or used) and the measure is read.
+- "No second copy ... after a straggler re-entry or boss withdrawal" (l.598): the note lives in the body's
+  bag, so a body that keeps its bag keeps its one chance; no re-entry is played in a test of mine.
+- A refused place does not say whether a slot, StartGap or the way out refused it: the copy is kept and
+  the hand goes on to its plain start (l.595, "keep approaching with the copy and try again normally");
+  where the way out from the copy's point alone was missing and the feet's is kept, the plain tell begins
+  and the copy ends on the next tick.
+
+### MEASURED (by this sandbox's clock)
+
+- 10:26 AM MT: `node tools/plan-values.mjs --check` exit 0; `npx tsc --noEmit` 0 errors.
+- 10:26 to 10:29 AM MT, niced, one run: `npx vitest run tests/sim/enemies tests/sim/director
+  tests/engine-math.test.ts tests/no-clock.test.ts tests/data/modules.test.ts tests/tools`: 98 files
+  passed, 0 failed; 1,531 tests passed, 0 failed, 0 skipped. m9.test.ts's printed line: 34 cards played,
+  with a ground mark 25 (the list's 25), without 9 (the list's 9).
+- `npm run build` niced, after it on the same tree: exit 0 (10:29 AM MT; dist/ holds 2,708 files).
+- THE RULE-OFFS, red (10:26 to 10:28 AM MT, in a copy of this tree with the same glamour.ts and
+  glamour.test.ts, each change of glamour.ts run alone): 45 of 45 red. 44 against glamour.test.ts: the
+  rule off; the cap ignored; the lesson's cap ignored, and always; a second copy for one body; the grace
+  ignored; clean ground ignored; the rider's place ignored; a solid between ignored; the arrival order
+  turned; the offset's lesser; each pair of measures swapped by place; the side flipped, and ignored; the
+  copy still, and moving in the step; a hit on the carrier, the rider's touch, his sweep, each popping
+  nothing; a pop told as an end; a solid, the floor, the view, the crowd, each ending nothing; a first
+  tell closing no chance; a copy outliving a plain tell; an unformed copy stepping; the approach not
+  asked; the When asked from the feet; a failed point always ending the copy, and never; no place asked;
+  a refused place ending the copy; a root and a solid stopping no step; the step in one tick; the step
+  not turning the body; the step not counting down; a use told as an end; a non-carrier carrying; a copy
+  that can hurt; the threading in ignored. And the rule off against m9.test.ts: red (the row throws, and
+  the count's line with it).
+- A FIRST LIST of 41 left 5 green, and 3 more I added then: each is now a test or a line removed. Removed
+  as the frame's own or as asked twice on one tick: the touch taken away in `start` and `step` (the frame
+  takes it on every true answer), the body turned again on every tick of the step, the floor and the view
+  asked again at the attempt (`look` asked them on that tick before any body thought).
+- No whole `npm test` of mine: the lead's word (focused folders, the trial is the judge).
+
 ## LAND RULES 7-8 rev 1, Dec 3, 2026, 10:16 AM MT: Geometric Formation (LA8), the Choir Cantor's bolt and the Dawn Lancer's ram on the floor's axes
 
 Branch agent/land-rules-78, from the lords' rev 5c2f68ea, with the enemies' ENEMIES 12 (a98e4608, merge
