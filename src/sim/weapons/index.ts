@@ -2,7 +2,7 @@
 // step 7, the stat order, the recipes. One file a weapon (registry.ts); the shared frame is frame.ts.
 import type { Ctx, Recipe, Slot, State, WeaponsModule } from '../contract/index';
 import { takeKills, tickStatuses } from './frame';
-import { tickMutations } from './mutation';
+import { dotGate, tickMutations } from './mutation';
 import type { Fire } from './frame';
 import { applyRecipe, readyRecipes, updateMutation } from './recipes';
 import { weaponOf } from './registry';
@@ -48,7 +48,7 @@ export const weapons: WeaponsModule = {
   /** Step 7: the statuses' ticks, then every carried weapon in slot order, then the mount's mutations. */
   fire(state, ctx) {
     takeKills();
-    tickStatuses(state, ctx);
+    tickStatuses(state, ctx, dotGate(state, ctx));
     for (const slot of state.build.weapons) weaponOf(slot.item).tick(fireOf(state, ctx, slot));
     tickMutations(state, ctx, takeKills());
   },
