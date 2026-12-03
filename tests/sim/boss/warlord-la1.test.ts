@@ -10,6 +10,7 @@ import { kitCardNumber } from '../../../src/data/index';
 import type { Enemy, Vec } from '../../../src/sim/contract/index';
 import { PART_FORM, isPart, partName } from '../../../src/sim/boss/role';
 import { STANDARD, warlord, warlordOwn } from '../../../src/sim/boss/warlord';
+import { isBig, stepped } from '../../../src/sim/weapons/frame';
 import type { WarlordKit } from '../../../src/sim/boss/warlord';
 import { standardOwn, strikeTheStandard, STRIKE_THE_STANDARD_KEY } from '../../../src/sim/boss/warlord-la1';
 import { at, events, phaseLog, rideTo, roleFixture, standing, tick, until, untilPhase } from './role-helpers';
@@ -112,6 +113,31 @@ describe('Strike the Standard, Sees (LA1 l.148)', () => {
     }
   });
 
+  it('the standard carries the contract\'s form of a part (CONTRACT 3, B15), and the weapons\' readers that sort by form read it as they read its boss', () => {
+    for (const strong of [false, true]) {
+      const f = chief(strong);
+      untilPhase(f, 'tell', 'call');
+      const part = standard(f);
+      // The contract's word (src/sim/contract/types.ts, EnemyForm): no word of the role's own stands in for it.
+      expect(PART_FORM).toBe('part');
+      expect(part.form).toBe('part');
+      expect(events(f, 'enemySpawned')).toMatchObject([{ type: 'enemySpawned', id: part.id, form: 'part' }]);
+      // "A reader that sorts by form treats a part as the boss's: aimed at and hit like the boss". The
+      // weapons' two readers a test can call say of it what they say of the Warchief (src/sim/weapons/frame.ts):
+      // big (Smite, the aim of the weapons that take the big first) and stepped (the kill effects by the
+      // steps of its health). A body of the boss's with the form of an event is neither.
+      expect(isBig(f.body)).toBe(true);
+      expect(stepped(f.body)).toBe(true);
+      expect(isBig(part)).toBe(true);
+      expect(stepped(part)).toBe(true);
+      expect(isBig({ ...part, form: 'event' })).toBe(false);
+      expect(stepped({ ...part, form: 'event' })).toBe(false);
+      // It is still no body the mount stands against and no helper of a cap.
+      expect(part.hpClass).toBe('');
+      expect(part.form).not.toBe('helper');
+    }
+  });
+
   it('a hit on the Warlord itself is no hit on the standard', () => {
     const f = chief();
     untilPhase(f, 'tell', 'call');
@@ -142,22 +168,37 @@ describe('Strike the Standard, Sees (LA1 l.148)', () => {
     expect(own(g).toppled).toBe(false);
   });
 
-  it('today\'s frame removes a body of the boss\'s at the end of its health: the standard has toppled all the same, and a new body stands when it is raised', () => {
-    const f = chief();
-    untilPhase(f, 'tell', 'call');
-    const first = standard(f);
-    // As src/sim/boss/index.ts deals it today: the health to nothing, then enemies.kill.
-    first.hp = 0;
-    first.gone = true;
-    first.targetable = false;
-    tick(f);
-    expect(own(f).toppled).toBe(true);
-    until(f, () => own(f).phase !== 'toBanner' && own(f).phase !== 'raise', 'the raising ends');
-    const again = standard(f);
-    expect(again.id).not.toBe(first.id);
-    expect(again.gone).toBe(false);
-    expect(again.hp).toBe(full(f));
-    expect(again.pos).toEqual(own(f).banner);
+  it('a standard another module removed (a kill that goes round the frame\'s hand for a part) is neither toppled nor filled: a new body stands on the role\'s next tick with the bar as it stood', () => {
+    // MEASURED Dec 3, 2026 in the real loop: the field's Powder Keg kills a part on screen (enemies.kill),
+    // and the body is out of the state before the role's next tick. Both ways a body can be gone are played.
+    for (const how of ['flagged gone', 'out of the state'] as const) {
+      const f = chief();
+      untilPhase(f, 'tell', 'call');
+      const first = standard(f);
+      strike(f, full(f) / 4);
+      tick(f);
+      expect(taken(f)).toBe(full(f) / 4);
+      // As enemies.kill leaves it: the health at nothing, the body gone.
+      first.hp = 0;
+      first.gone = true;
+      first.targetable = false;
+      if (how === 'out of the state') f.state.enemies.splice(f.state.enemies.indexOf(first), 1);
+      tick(f);
+      expect(own(f).toppled, how).toBe(false);
+      const again = standard(f);
+      expect(again.id, how).not.toBe(first.id);
+      expect(again.gone, how).toBe(false);
+      expect(again.targetable, how).toBe(true);
+      expect(again.pos, how).toEqual(own(f).banner);
+      expect(again.maxHp, how).toBe(full(f));
+      // The bar as it stood: the quarter it had lost, no more and no less.
+      expect(taken(f), how).toBe(full(f) / 4);
+      expect(isPart(f.fight, again), how).toBe(true);
+      // And it is struck on: the rest of the bar topples it.
+      strike(f, (3 * full(f)) / 4);
+      tick(f);
+      expect(own(f).toppled, how).toBe(true);
+    }
   });
 
   it('is a target only while it is planted: not before the first Call to Arms, and not while the Warlord holds it up in the Roar', () => {

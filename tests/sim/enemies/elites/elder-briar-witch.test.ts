@@ -13,8 +13,9 @@ describe('Elder Briar Witch (ENEMIES-elites.md l.130)', () => {
       hits: (n) => [{ x: half(n('rangeFrom_L') + n('range_L')), y: 0 }],
       misses: (n) => [{ x: -n('range_L'), y: 0 }, { x: 0, y: 0 }],
       after: (bed, seen, n) => {
-        expect(seen.laid.map((l) => l.form)).toEqual(['shot', 'shot']);
-        expect(seen.laid.every((l) => l.group === 1 && l.cls === 'Hit')).toBe(true);
+        // Two bolts and, where they cross, her Hex-Cross Root Glyph (l.143; ./patches.test.ts).
+        expect(seen.laid.map((l) => l.form)).toEqual(['shot', 'shot', 'patch']);
+        expect(seen.laid.filter((l) => l.form === 'shot').every((l) => l.group === 1 && l.cls === 'Hit')).toBe(true);
         // Each flies for the card's travel time from the release.
         expect(seen.laid[0]!.endAt - seen.laid[0]!.liveAt).toBe(bed.ctx.ticks(n('travel_s')));
       },

@@ -305,6 +305,13 @@
     "unitInValue": "s",
     "value": 2
   },
+  "bellcaptain.clapper.radius_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.50 L",
+    "unitInValue": "L",
+    "value": 0.5
+  },
   "bellcaptain.clapper.range_L": {
     "kind": "number",
     "parsed": true,
@@ -1335,6 +1342,13 @@
     "raw": "default",
     "unit": "enum",
     "value": "default"
+  },
+  "death_moment_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1.8 s",
+    "unitInValue": "s",
+    "value": 1.8
   },
   "deathshead.cloud_life_s": {
     "kind": "number",
@@ -5308,6 +5322,12 @@
     "raw": "5",
     "value": 5
   },
+  "runner.escape_gem_count": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "24",
+    "value": 24
+  },
   "runner.escape_payout_levels": {
     "kind": "number",
     "parsed": true,
@@ -6147,6 +6167,13 @@
     "raw": "1/400",
     "value": 0.0025
   },
+  "take_over_reply_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "2.0 s",
+    "unitInValue": "s",
+    "value": 2
+  },
   "teach_ride_caption_s": {
     "kind": "number",
     "parsed": true,
@@ -6357,6 +6384,27 @@
     "raw": "40",
     "unit": "%",
     "value": 40
+  },
+  "transformation.moment_1_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1.2 s",
+    "unitInValue": "s",
+    "value": 1.2
+  },
+  "transformation.moment_2_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1.2 s",
+    "unitInValue": "s",
+    "value": 1.2
+  },
+  "transformation.moment_3_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1.0 s",
+    "unitInValue": "s",
+    "value": 1
   },
   "up_area": {
     "cell": "0.08, 0.10, 0.6, 0.1, 0.03, 0.05, 0.03, 0.10, 0.04, 0.06",
@@ -9449,6 +9497,20 @@
     "raw": "2.0 s",
     "unitInValue": "s",
     "value": 2
+  },
+  "warchief.standard_radius_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.50 L",
+    "unitInValue": "L",
+    "value": 0.5
+  },
+  "warchief.standard_radius_strong_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.60 L",
+    "unitInValue": "L",
+    "value": 0.6
   },
   "warchief.standard_topple_share": {
     "kind": "number",

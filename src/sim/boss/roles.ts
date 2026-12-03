@@ -13,6 +13,7 @@ import { bellsideSinkhole } from './breaker-la3';
 import { venomSpray } from './breaker-la4';
 import { twoHeadQuarrel } from './breaker-la5';
 import { crackedStepPlates } from './breaker-la6';
+import { standingStone } from './breaker-la7';
 import { looseDrum } from './breaker-la8';
 import { marksman } from './marksman';
 import type { Frame, Role, RoleName } from './role';
@@ -39,5 +40,5 @@ export function rolesOn(frame: Frame): Partial<Record<RoleName, Role>> {
  * itself and asks these at its seams. A land not listed plays the plain kit.
  */
 export function breakerSigns(): BreakerSignature[] {
-  return [wrongFoot(), crossedGraft(), bellsideSinkhole(), venomSpray(), twoHeadQuarrel(), crackedStepPlates(), looseDrum()];
+  return [wrongFoot(), crossedGraft(), bellsideSinkhole(), venomSpray(), twoHeadQuarrel(), crackedStepPlates(), standingStone(), looseDrum()];
 }
