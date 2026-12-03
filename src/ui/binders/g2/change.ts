@@ -27,8 +27,10 @@ function bought(account: Kept, deed: Deed): Kept | null {
 /**
  * The account after a deed, or null where the deed is not one of these or is refused. A refund gives back the
  * gold the deed names and gives up every rank and every single purchase (GAME-PLAN-exact-rules.md l.199, I8;
- * l.232, J26); a look is worn by its kind; a mount is ridden, and an account with no loadout yet takes the
- * starter of the first ride with it (GAME-PLAN-exact-rules.md l.143, I2).
+ * l.232, J26); a look is worn by its kind; a mount is ridden.
+ * PICK (GAME-PLAN-exact-rules.md l.143, I2: the first ride is ridden "with Greatsword and the horse"; the
+ * plan names no starter of an account that equips a mount before it holds a loadout): such an account takes
+ * the starter of the first ride with the mount.
  */
 export function change(account: Kept, deed: Deed): Kept | null {
   if (deed.type === DEED.buy) return bought(account, deed);

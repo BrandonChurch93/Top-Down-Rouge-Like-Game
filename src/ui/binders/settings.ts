@@ -21,7 +21,7 @@ type RowPart = LayoutElement & { on?: boolean; value?: number; at_start?: boolea
 
 /**
  * What the screen shows. `values` holds every setting of the plan's table. `calm` is what the device asks of
- * motion, which the app gives; the player's own on or off wins over it (GAME-PLAN-settings.md l.83).
+ * motion, which the app gives; the player's own on or off wins over it (GAME-PLAN-settings.md l.89).
  */
 export interface SettingsView { values: Record<string, string | number>; calm: boolean }
 /** The deed a press asks: the one value set. */
@@ -48,7 +48,7 @@ export function viewOf(values: Record<string, string | number>, was?: SettingsVi
 }
 const valueOf = (view: SettingsView, row: SettingRow): string | number => view.values[row.setting] ?? row.default;
 
-/** Whether Reduce Motion is active: the player's on or off, else what the device asks (GAME-PLAN-settings.md l.83). */
+/** Whether Reduce Motion is active: the player's on or off, else what the device asks (GAME-PLAN-settings.md l.89). */
 export function isCalm(view: SettingsView): boolean {
   const [on, off] = flagWords(), asked = String(view.values[SHAKE.by] ?? '');
   return asked === on ? true : asked === off ? false : view.calm;
@@ -120,7 +120,8 @@ function lay(row: LayoutElement, plan: SettingRow, view: SettingsView): void {
     // The forced row says its own words and stands at none: it is the file's, whole. So is a forced row no sibling could change for the plain one.
     if (forcedForm) return;
     if (off) {
-      // No composed forced row for this list (see shakeList): the plain row, dim, at none, with the forced row's words, in its own boxes.
+      // PICK (the lead's ruling of Dec 3, 2026, 1:37 AM MT on a thing with no composed form; GAME-PLAN-settings.md l.93):
+      // no composed forced row for this list (see shakeList): the plain row, dim, at none, with the forced row's words, in its own boxes.
       dim(row, true); dim(slider, true);
       slider.value = shareOf(plan, plan.least);
       if (word !== null) { delete word.text; delete word.vars; delete word.free; word.text_key = SHAKE.words; }
@@ -182,7 +183,9 @@ export const bind: Binder = (elements, ctx) => {
     if (plan === null || plan.kind === 'other') continue;
     lay(row, plan, view);
   }
-  // The reason line of the dim row shows while the row is dim; its place stays (LR399: nothing in the list moves).
+  // PICK (game-plan/GAME-PLAN-settings.md l.50, LR399: the row is "dimmed with" its reason line and "nothing in the
+  // list moves when the mode changes"; what the line does while the row is live is not said): the reason line
+  // shows while the row is dim and is left out while it is live; its place stays empty.
   for (const el of each(elements)) if (el.text_key === NEEDS.reason) { if (isDim(view, NEEDS.setting)) delete el.hidden; else el.hidden = true; }
 };
 
