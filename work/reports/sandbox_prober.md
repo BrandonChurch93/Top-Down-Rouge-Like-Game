@@ -1,0 +1,363 @@
+# Report of /root/sandbox_prober: package K1, the packs and the store seams
+
+Newest on top. Branch `agent/packs`. Times are Mountain Time, read by `TZ=America/Boise date`.
+
+## Dec 3, 2026, 3:22 AM MT: PACKS on t22, holds fa0ae7a1
+
+Main fa0ae7a merged at cf374df with no conflict; no file of mine moved. MEASURED on cf374df: `npm test` exit 0;
+240 files, 239 passed, 1 skipped; 3226 tests, 3184 passed, 0 failed, 42 skipped; tsc exit 0 inside it;
+`npm run build` exit 0; `npm run packs` PASS, 43 of 43; the picture ledger and `app-wordings.json` current.
+The three browser checks were NOT run again on this tree (last PASS on 15be0c8).
+The lead (3:13 AM MT): the three picks of the last mail stand; `run.ctrl.lost_body`'s wording is Brandon's to give.
+Next: the wiring in files that exist, with G and with the save's agent, a mail each.
+
+## Dec 3, 2026, 3:12 AM MT: PACKS green, holds d8ad8b5b (batch 1, DV15)
+
+Branch `agent/packs`, main d8ad8b5 merged at 7eb455a with no conflict. `src/data/MANIFEST.json` was not moved by me.
+
+### MEASURED on the head of this entry's commit's parent, 15be0c8 (the commit of this entry moves comments, seams.json and this file only)
+
+- `npm test`: exit 0; 232 files, 232 passed; 3128 tests, 3095 passed, 0 failed, 33 skipped; tsc exit 0 inside it.
+  `npm run build`: exit 0.
+- `npm run packs` (main's own `tools/packs.mjs`): PASS; 43 tests in 5 files, 43 passed, 0 failed, 0 did not run.
+- M13: each of the 29 names of PACKS.md section 12 stands as a whole word in the title of a test that passed,
+  on the showcase build (`npx vitest run tests/packs tests/doorways`, 60 passed) and on the proof build
+  (`out/work/packs/vitest.json`).
+- M12.5 green: DV15 took the plan table of PACKS.md and the pack placeholder out of the bundle's files.
+- Two tests were red right after the merge and are mended in 15be0c8, each for a true change of main:
+  1. M12.8: the ledger was not current, for two sheets ship now (`public/assets/common/common-0.webp`, 128 by
+     32 px; `public/assets/la1/la1-0.webp`, 512 by 500 px). Made again: the base and LA1 peak at 1.0 MB.
+  2. `packs_owned_is_not_in_the_save`: its search of `src/app/save/` (on main now) took the save's own verb
+     `pack` (it packs a record into text, `record.ts` l.20) for a pack. The search now asks for the packs by
+     their names: the word `packs`, the folder, the seam's file, `PurchaseService`, the key of the record of
+     what is owned, and every pack id of the two lists. 0 hits in the save's files. Not asked: the word
+     `purchases`, which in the account save is what gold bought in the game's own Store (GAME-PLAN-settings.md l.340).
+- M12.13 on real files: 2 pictures ship; LA1's sheet has 8 originals, each with its row in ASSETS.md (rows
+  l.65 to l.73 by the reader `rightsOf` of `tools/marks.mjs`); the base's sheet is the part `body-common`,
+  made by code, and owes no original. 0 owed.
+- The three browser checks on this tree: `lost-context: PASS`, `picture-memory: PASS` (the build's 2 picture
+  files stand in the ledger; the page still makes 10 textures and releases 0: the measured scene does not
+  load the two sheets yet), `preview: PASS`.
+
+### The 17 lines of STORES.md section 4 (M12): `src/app/doorways/seams.json`, a row a line with the path of its proof
+
+Mine and green: 4, 5, 7, 13, 16. Mine and part: 8 (the ledger and the count; not the per-land release, not the
+results screen). G's, stated by G: 10, 11. The ledger's (tools): 1, 2, 6. No proof named to me: 3, 9, 12, 14,
+15, 17 (the save, the sound, the hidden page, the icon, the stores' captures, the extra try: other owners).
+
+### NOT DONE
+
+- The wiring in files that exist: the door on Main and the notices on a screen outside the pack pages (G),
+  the restore row (the save, G), the run's hooks of the phone's doorway.
+- Seam 8's two halves above. The keys' legend and a preview under a notice. The plinth's turning drawn.
+
+## Dec 3, 2026, 2:16 AM MT: on t21; M12.16 written (not a finished rev: M12.5 is red until DV15 is on main)
+
+Branch `agent/packs`, on main d396035 (t21, merged at 903c861, no conflict). `src/data/MANIFEST.json` was not moved by me.
+
+### MEASURED
+
+- On 903c861 (f3a5c4f merged with main d396035): `npm test` 196 files, 195 passed, 1 failed; 2702 tests, 2667
+  passed, 1 failed (M12.5), 34 skipped; tsc exit 0 inside it; `npm run build` exit 0.
+- M12.16 (game-plan/STORES.md l.183), `tests/doorways/app-wordings.test.ts`, 4 tests pass.
+  `node src/app/doorways/touch-wordings.mjs --write` makes `src/app/doorways/app-wordings.json` from the text
+  file and the plan's table of STORES.md section 16; `--check` says whether it is current. The 7 strings:
+  `menu.settings.save_browser` has the plan's words `Saved on this device`; `run.ctrl.lost_body` has the
+  plan's PROPOSAL (picture first: Brandon's to see before it is built); `menu.save.other_tab` is not shown in
+  an app; the three of `menu.remap.` are shown only with a keyboard (SCREENS-menus.md, `REMAP KEYS`);
+  `menu.settings.mouse_steer_hold_required.label` only while a pointer is attached (GAME-PLAN-settings.md,
+  `Mouse control`). No word of the showcase moves: nothing under `src/` reads the made file but its maker.
+
+### PICKS
+
+10. `tests/doorways/app-wordings.test.ts`: the store build's wordings are kept in a made file beside the
+    doorways, not in `src/data/text.json` (STORES.md l.183 says "the text file holds both wordings"; section 16
+    says the store-only changes "are not edited into the other plan files now", and `text.json` is made from
+    the plan's text file). QUESTION for the lead: should the data agent carry them into `src/data` instead?
+11. `src/app/doorways/touch-wordings.mjs`: the two sentences of the plan on what is shown only with a keyboard
+    and only with a pointer are read as the answer of section 16's row "strings that name keys or a mouse".
+
+### NOT DONE
+
+- M12.5 green (DV15 on main). The store build's reading of the made file (no store build exists; with G).
+- The iPhone's extra line of the Save status row (`Sound follows the silent switch.`, a PROPOSAL with no key
+  in the plan): no key is made for it here.
+
+## Dec 3, 2026, 1:57 AM MT: seam 8, the rights test, the other packs' boxes, the previews (not a finished rev: M12.5 is red until DV15 is on main)
+
+Branch `agent/packs`, head a82af0a plus this report, on main c3d63e1 (main is at 3da2954, a PROGRESS commit, not
+merged yet). New files only, in `src/app/doorways/`, `src/packs/`, `tests/`, and the made ledger
+`pipeline/PICTURE-MEMORY.tsv`; `src/data/MANIFEST.json` was not moved.
+
+### MEASURED
+
+- DV15, tried before it lands: head a82af0a merged with agent/data-views c334e97 in a local branch that was
+  never pushed and is deleted. `npx tsc --noEmit` exit 0; `tests/packs` and `tests/doorways`: 8 files, 56
+  tests, 56 passed, among them `M12.5: packs_off_build_holds_no_purchase_code`. On agent/packs itself the same
+  run is 55 passed, 1 failed (M12.5). The whole `npm test` was NOT run again since the entry below; it is run
+  on the real merge.
+- Seam 8 (game-plan/STORES.md l.175): `node src/app/doorways/picture-memory.mjs` writes the ledger
+  `pipeline/PICTURE-MEMORY.tsv` and `--check` proves it current; today 0 picture files ship.
+  `tests/doorways/picture-memory.test.ts`, 6 tests pass, the first titled `M12.8: ...`.
+  `node tests/doorways/picture-memory-check.mjs` on the built page, the four judged windows: PASS; the count
+  of the textures the page made peaks at 0.9 MB (wide), 3.0 MB (iPad), 2.1 MB (upright phone), 2.0 MB
+  (sideways phone) of the plan's 300 MB; the widest texture 2048 px of the plan's 4096; 10 textures made, 0
+  released. Limits: the stand-ins only; headless Chromium with software WebGL 2; the count is of what the page
+  asked of WebGL, not the device's own figure (UNKNOWN on a phone). NOT proved: a land's sheets loaded and
+  released (no sheet ships), the peak on the tools' results screen (offered to the tools agent as
+  `window.__pictureMemory.peakBytes`).
+- M12.13 (STORES.md l.180), `tests/doorways/rights.test.ts`, 5 tests pass. Green today because nothing ships:
+  0 picture, sound or font files under `public/` or `src/`. The join of a packed sheet to its originals' rows
+  is one reader, `rightsOf` of `tools/marks.mjs` (the tools agent owns it; not on main yet); my test calls it
+  when it is there, and adds the sounds (a row a file) and the fonts (a licence file beside each).
+- The other packs, box for box (`tests/packs/bind.test.ts`, 6 tests pass): the owned sample B is the composed
+  `s09_already_owned` and a pack of the eleven things the long page was composed with is the composed
+  `long_pack`, each on the four shapes at the three Text sizes (12 files each).
+- The previews and the keys (`tests/packs/preview.test.ts`, 8 tests pass): Sample Pack A with its armour
+  tapped is the composed `thing_tapped`; with the armour in the keys' focus, `thing_in_focus`; opened with the
+  keys' first focus, `opened_with_controller`; each element for element on the four shapes at the three Text
+  sizes (12 files each). On the two phones a tap on the frame gives `s06_cancelled` back. A pack owned and a
+  pack with no price read keep their action's parts under a preview, moved as the price moved.
+- `packs_owned_is_not_in_the_save` now also searches `src/app/save/` when it is on the branch (the scaffold
+  agent's mail of 1:52 AM MT: 0 hits of "pack" there on agent/saves b8e2ce3, STATED by it; on agent/packs the
+  folder is not there yet, so that half of the test is idle until the saves land).
+
+- (Added 2:05 AM MT, MEASURED on 6b11724.) `npm run packs` (agent/gate 99779c6's `tools/packs.mjs` and
+  `tools/lib/gate2.mjs` copied beside for the run and removed, not committed): 43 tests in 5 files, 42 passed,
+  1 failed (M12.5), 0 did not run. Each of the 29 names of PACKS.md section 12 stands as a whole word in a
+  title of that run; 28 of them passed, the one red is M12.5.
+- (The same.) `node tests/packs/preview-check.mjs` on the proof build, the four judged windows opened as the
+  devices they are (points, pixels a point, touch, from `shapes` of rules.json): PASS, 21 lines. The window
+  rule gives each window its own shape; the page laid after a tap on the armour, after the keys' focus on it
+  and after the focus on Back holds the elements of the composed page of that moment by name; no fault of the
+  page. Stills in `out/work/packs/shots/preview_*.png` (not committed; the previewed thing's art is a
+  stand-in that draws nothing yet, so the plinth's box is empty to the eye). Headless Chromium, no phone.
+
+### Q1, the second half
+
+The long sample of twelve is NOT laid on a composed page of twelve, for none was composed: it stands on the
+long page's own grid, a row longer where the twelfth asks one (`tests/packs/bind.test.ts`, the sixth test).
+UNKNOWN whether the manager wants the composed eleven or the plan's twelve as the picture of record.
+
+### The stores' forms: what they need of the rights ledger (mailed to the lead 1:42 AM MT; taken 1:46 AM MT)
+
+1. STORES.md l.180: a row in the ledger for every picture, sound and font file that ships, and beside each
+   font file its licence file (the plan names Vollkorn and Noto Sans, both under the OFL 1.1). M12.13 catches
+   a file without its row or a font without its licence. None is laid today.
+2. STORES.md l.312: for each sound made on a paid plan, the tool, the account, the plan and the date. By the
+   lead's word (1:46 AM MT, Partner's ruling of 12:54 AM MT) the account and the plan stand in no file of the
+   repo; the forms read them in a private place at stage 2. Nothing is built for it.
+3. STORES.md l.593: Apple's guideline 5.2.1, the employer's answer in writing. Brandon's, through Partner.
+4. STORES.md l.455 and l.328: the copyright line. Brandon's, through Partner.
+
+### PICKS (each marked in its file)
+
+1. `src/app/doorways/picture-memory.mjs`: the plan's two numbers of l.175 are read from the plan's own
+   sentence, for the data holds no setting of them (kit/PROGRESS.md l.609).
+2. The same file: the ledger lies at `pipeline/PICTURE-MEMORY.tsv` (kit/05-ARCHITECTURE.md l.14).
+3. The same file: a picture belongs to a land when a part of its path under `public/` is the land's code,
+   else to the base; the peak is the base plus the heaviest land; a megabyte is the decimal one (l.175).
+4. `src/app/doorways/rights.mjs`: a file ships when it lies under `public/` or `src/` (l.180).
+5. `src/packs/bind.ts`: a pack is laid on the composed page that shows its own things, else on the long page
+   when it gives more things than Pack A's page (PACKS.md l.251).
+6. `src/packs/bind.ts`: a weapon stands in the medallion, every other kind on the plinth (PACKS.md l.129,
+   "where its kind has one"; the Store's own screen is not on main to read the kinds from). Mailed to G.
+7. `src/packs/bind.ts`: while a notice stands, the page is laid as its action's own page, without the preview
+   and without the keys' legend, for no composed page shows the two together (PACKS.md section 5).
+8. `src/packs/bind.ts`: every pack is laid on the boxes of the three composed pages of a preview and of the
+   keys, which show Sample Pack A alone; its tiles go on their grid.
+9. `src/packs/pages.ts`: on a phone the preview leaves when the focus leaves the tiles, and with touch when
+   the frame is tapped (the composed `thing_tapped`); the plinth's turns are counted from the thing's choice.
+
+### The seam, one call more (mailed to G, low)
+
+`PackPages.focus(control | null)` in `src/app/doorways/pack-pages.ts`; two more controls, `packs.turn_left`
+and `packs.turn_right`; `packs.frame` takes a tap on a phone while a preview stands.
+
+### NOT DONE
+
+- M12.5 green: waits for DV15 on main (the trial above says it will be).
+- The keys' legend and a preview under a notice (PICK 7); a long pack or the owned sample under a preview
+  with their own page's boxes (PICK 8); the plinth's turning itself (the count is kept, nothing draws it).
+- Seam 8's two unproved halves; M12.16 (waits for the text file after T21 LANDED, with G); the wiring in
+  files that exist (the door on Main, the Settings row, the run's hooks) after T21 LANDED.
+- (Done after this entry was written, 2:01 AM MT, MEASURED on 6b11724 = 6279b1f merged with main 3da2954:
+  `npm test` 173 files, 172 passed, 1 failed; 2302 tests, 2269 passed, 1 failed (M12.5), 32 skipped; tsc exit
+  0 inside it; `npm run build` exit 0. M12.13 since takes the reader's field `code`: a sheet of parts that
+  code made owes no original, as agreed with the tools agent at 1:59 AM MT.)
+
+## Dec 3, 2026, 1:41 AM MT: after the lead's mail of 1:30 AM MT (not a finished rev: M12.5 is red until DV15 is on main)
+
+Branch `agent/packs`, on main c3d63e1 (merged, never rebased). New files only; `src/data/MANIFEST.json` was not moved.
+
+### MEASURED
+
+- The sparse list of the lead's mail is set. `npm test`: 170 files, 169 passed, 1 failed; 2280 tests, 2247
+  passed, 1 failed, 32 skipped. The one is `M12.5: packs_off_build_holds_no_purchase_code` (the plan table of
+  PACKS.md and one placeholder of the text file in the build; DV15 moves them). The five files of
+  `tests/bots/` that failed in the first rev pass now. `npx tsc --noEmit`: exit 0. `npm run build`: exit 0.
+- `npm run packs`: `tools/packs.mjs` of agent/gate fb7040c, copied beside for the run and removed (not
+  committed), ran on head 3082286: the proof build is made, 32 tests in 4 files, 31 passed, 1 failed (M12.5),
+  0 did not run. `tests/doorways/phone.test.ts` (M12.4) stands outside `tests/packs/` and runs in plain `npm test`.
+- Seam 7 (game-plan/STORES.md l.174), `node tests/doorways/lost-context-check.mjs`: PASS, 18 lines. Driven:
+  two pages of the built site ride the same run; on one the context is taken by `WEBGL_lose_context` in the
+  middle of the run, the run is stepped while it is gone and the context is given back; the state hashes are
+  the twin's at each of the three stops and the picture after the return is the twin's byte for byte. Played
+  (the clock's drive, the address a player opens): the run and the pictures go on through the loss and after
+  it. Limits, each one a fact of the run: headless Chromium with software WebGL 2, no phone (UNKNOWN there);
+  the pictures are the stand-ins, drawn by the page, for no sheet file ships yet; the page's answer to the
+  loss is pixi.js's own, `src/app/game.ts` holds no listener of its own (MEASURED by a search of `src/`: only
+  `src/capture/frame-interface.ts` listens, and it sets a flag that is never put back, so Phase 0's played
+  test scene would stop drawing after a loss; STATED from the source, not run).
+
+### Q1, the fact the lead asked for
+
+MEASURED on the twelve composed `long_pack` files: each holds 11 tiles in all inside `contents`, which is the
+whole scrolling content (`content_h` is taller than the box and the box clips). One weapon (Longbow) and two
+of each of the other five kinds. So the composed eleven is NOT the scrolled view of twelve: the composed file
+lacks the second weapon. My twelfth, `pyre_nova`, stands second, which moves the composed places of tiles 2 to 12.
+
+### The strings that name a key, a mouse, a tab or a browser (game-plan/STORES.md l.183, l.932 to l.935)
+
+By script, `node src/app/doorways/touch-wordings.mjs` (`--json` for the list as data): 7 of 799 strings; 0 have
+a touch or app wording kept beside them.
+
+- `menu.remap.capture`: names a key; found by the search; "Press any key, or Esc to cancel"
+- `menu.remap.next_tab`: names a tab; found by the search; "Next Tab"
+- `menu.remap.previous_tab`: names a tab; found by the search; "Previous Tab"
+- `menu.save.other_tab`: names a tab; named by the plan; "Dusk Knight is open in another tab"
+- `menu.settings.mouse_steer_hold_required.label`: names a mouse; found by the search; "Hold click to steer"
+- `menu.settings.save_browser`: names a browser; named by the plan; "Saved in this browser"
+- `run.ctrl.lost_body`: names a key, a mouse; named by the plan; "Connect it again, or carry on with keys, mouse or touch. The run waits until you press a button."
+
+Not in this list: key glyphs drawn inside layouts (for one, "Esc BACK"), which are no string of the text file.
+The wordings are written with G after T21 LANDED.
+
+### Seams file
+
+`src/app/doorways/seams.json`: row 7 green by the command above; row 16 red with its owner and the script;
+row 5 red until DV15. Rows 10 and 11 (l.177, l.178) name the screens as owner and hold no proof: G2 mailed at
+1:38 AM MT that no G2 test proves them and that they need an owner; that is the lead's to say.
+
+## Dec 3, 2026, 1:16 AM MT: PACKS, the first finished rev
+
+Branch `agent/packs`, on main 5ab2c5e (merged, never rebased). New files only, in `src/app/doorways/`,
+`src/packs/`, `tests/packs/`, `tests/doorways/` and this file. No file of main was edited;
+`src/data/MANIFEST.json` was not moved.
+
+### What it holds
+
+- `src/app/doorways/`: `purchases.ts` (`PurchaseService`, six calls, the adapter `none`), `phone.ts` (the
+  phone's doorway and `PHONE_CALLS`, the list of its calls), `pack-pages.ts` (the seam: what the app may ask
+  of the pack pages; `packsBuild` is null in every build with packs off), `index.ts` (`createDoorways()`),
+  `seams.json` (the 17 lines of game-plan/STORES.md section 4, l.168 to l.184, each with its proof's path or null).
+- `src/packs/`: the pack list and its check (`list.ts`, `list-check.mjs`, `pack-list.json` with no pack,
+  `sample-list.json`), the test adapter (`test-adapter.ts`), the kept owned set (`keep.ts`, `owned.ts`), the
+  pages' model and binder (`view.ts`, `pages.ts`, `bind.ts`, `layouts.ts`, the 333 carried layouts), the
+  rules on a pack's things (`things.ts`), the proof build's entry (`proof-entry.ts`), the build with the
+  setting named (`build/build.mjs`: `--packs on|off --out <dir>`, writes `<dir>/modules.json`), the proof
+  page (`proof/packs.html`, `proof/main.ts`).
+- Tests: `tests/packs/bind.test.ts`, `states.test.ts`, `rules.test.ts`, `off-build.test.ts`,
+  `tests/doorways/phone.test.ts`. The 29 names of game-plan/PACKS.md section 12 (l.328 to l.356) each stand
+  as a whole word in exactly one test title (MEASURED by a search of the titles).
+
+### MEASURED
+
+- `npm test` in this sparse clone: 165 files, 159 passed, 6 failed; 2170 tests, 2137 passed, 1 failed, 32
+  skipped. Five of the six failed files are `tests/bots/*`, which open `research/` (ENOENT: this clone holds
+  no `research/`, a fact of the clone). The sixth is mine and is red on purpose, see below.
+- `npx tsc --noEmit`: exit 0. `npm run build`: exit 0.
+- The 29 tests by name, on the showcase build (plain `npx vitest run tests/packs tests/doorways`) and on the
+  proof build (`DK_PACKS=on DK_PACKS_DIST=out/work/packs/dist`, after `node src/packs/build/build.mjs --packs
+  on --out out/work/packs/dist`): both runs 5 files, 34 tests, 33 passed, 1 failed. 28 of the 29 are green on
+  both; `packs_off_build_holds_no_purchase_code` is red on both.
+- The proof build: 1030 files, 1581 modules read, 1574 in the output. Its proof page was opened in the
+  machine's headless Chromium (tools/browser.mjs) at four windows (the list and Sample Pack A's page at
+  1920 x 1080, the long sample's page and the list with the network off at 390 x 844): no fault, no console
+  error, no request to another address; the price string, the tiles, the thing's preview and "Cannot reach
+  the store" with TRY AGAIN were seen on the pictures. The pictures are in `out/work/packs/shots/`, which is
+  not committed (`out/` is ignored).
+- `npm run packs` itself is the tools agent's (`tools/packs.mjs` on agent/gate) and is not on this branch:
+  not run here. UNKNOWN until the two branches meet.
+
+### The one red test, and why it stays red
+
+`M12.5: packs_off_build_holds_no_purchase_code` makes a build with packs off and finds six hits, all from
+two data files that are not mine (MEASURED):
+
+- `@capgo/native-purchases` 11 times, `@revenuecat/purchases-capacitor` 5 times and the three sample packs'
+  names once each in the build's `assets/rules-*.js`: the plan table of PACKS.md, `src/data/plan-tables/PACKS.json`,
+  taken into the game by `src/data/plan-tables.ts`.
+- `Sample pack of 25 letters` once in `assets/contract-*.js`: `src/data/text.json`, `placeholders.pack.longest`.
+
+The plan says the test "fails on one hit" (PACKS.md l.68). Every other part of the test holds: the module
+list names no module of `src/packs/` and no plugin, the lock file and package.json name no plugin, the
+setting is read nowhere but the build's own settings, Main's layouts hold three doors, no layout holds the
+door's or the row's key, the doorway answers that no store is there, and the output names no outside address.
+I mailed /root/pipeline_builder earlier in this wave (the time was not read from the clock); no answer has
+reached me.
+
+### PICKS (each with its plan line)
+
+1. The seam is one module the build swaps (`pack-pages.ts` for `proof-entry.ts`); no game code reads the
+   setting (PACKS.md l.48 to l.62).
+2. `config/showcase.json` `build.packs` stays false; the proof build is made by `src/packs/build/build.mjs`
+   and not by a setting of the config (PACKS.md l.54; the config check refuses anything but false).
+3. Until the door on Main is wired, the proof build reaches the pages by its own page,
+   `src/packs/proof/packs.html` (PACKS.md l.320 to l.324). It is in no build with packs off.
+4. `finish` rides on the owned pack's entry of the doorway (PACKS.md section 10, l.207 on).
+5. The list shows at most the three composed cards; a fourth pack is a thrown fault (PACKS.md l.102, LR517).
+6. The list's base moment, in this order: store not reached, a restore's answer, prices not read, plain
+   (PACKS.md section 4 and section 7).
+7. A pending pack's card keeps its price (PACKS.md section 6, state 8).
+8. Every pack's page is laid over Sample Pack A's composed boxes; tiles past the composed ones take the
+   composed tile of the same place, and the content grows by the composed row step (PACKS.md l.125).
+9. The page's base moment follows its action; a notice stands until the next press or leaving (PACKS.md section 6).
+10. A pack's page shows the owned set's notices itself; the list leaves them for the next menu screen (PACKS.md section 6, states 5 and 10).
+11. Prices are asked when the list opens and on TRY AGAIN (PACKS.md l.108, state 2).
+12. First focus follows the composed mark `opened_with_controller`: the frame on the two phones, the first
+    tile on the computer and the iPad; never the price (PACKS.md l.131, l.333). QUESTION 2.
+13. The door's icon is `icon.packs` (kit/addenda/006-the-packs-icon.md, rule 1).
+14. The list's restore button takes no second press while a restore runs (PACKS.md section 7).
+15. Sample Pack B has a price string in the test store so that its refund can be tried; the plan shows none
+    for it (PACKS.md l.250).
+16. What is owned is kept under its own key, apart from the save (PACKS.md section 9, l.201).
+17. The long sample holds twelve things, the twelfth `pyre_nova` (PACKS.md l.251). QUESTION 1.
+18. A boxed `dim` of the composed pack pages (the band under SAMPLE) is given the dim's own colour as a fill
+    by my binder, because the composer lays every `dim` over the whole window (PACKS.md l.102, LR517).
+19. `seams.json` names owners as the tools agent's ledger does (kit/07-QUALITY-BAR.md l.44; STORES.md l.164).
+
+### NOT DONE
+
+- The door on Main, the Settings row, the notices on the menus and the run's hooks are not wired: they are
+  in files of main (the screens' and the save's), closed until T21 LANDED. The seam calls were mailed to
+  /root/screens_app_builder and /root/scaffold_builder.
+- `long_pack` and `s09_already_owned` have composed boxes of their own that the binder does not lay; packs
+  B and long are compared with the composed files by words and things, not by boxes.
+- The phones' `thing_tapped` and `thing_in_focus` previews and the Store's own preview are not bound.
+- The pack pages' Back (`iconbox`) and the list's TRY AGAIN (`small`) are not composed controls
+  (`src/ui/compose.ts`, `CONTROL_ROLES`): the proof page takes Back by Escape only.
+- Seams 7 (the lost graphics context) and 8 (the sheets' ledger) have no proof; 13, 14, 16 and 17 are named
+  to other owners by the tools ledger, though the map's row for K1 names the icon, the rights ledger and the
+  touch wordings. QUESTION 4.
+- The picture of Pack A's page on the computer shows the heading dimmer than on the list. I did not find
+  why. UNKNOWN.
+
+### QUESTIONS, each with my pick
+
+1. The long sample: the composed files show 11 tiles, the plan says twelve, two of each kind (PACKS.md l.251).
+   Pick: twelve.
+2. First focus: the plan says the pack's frame (PACKS.md l.131); the composed computer and iPad mark the
+   first tile. Pick: the composed mark per shape, never the price.
+3. The red test: plan words inside the build. Pick: the data's owner keeps the PACKS.md plan table and the
+   pack placeholder out of what the game bundles; the test stays as the plan words it.
+4. Which of the icon, the rights ledger and the touch wordings are mine in Wave 0. Pick: none now (the
+   lead's mail names none of them); I take them when told.
+
+## Dec 3, 2026, 12:45 AM MT: the first push
+
+- MEASURED: the branch stands on main 7d93ec3d; this push holds the carried layouts of the packs
+  (`src/packs/layouts/`, 333 files, `node src/packs/carry.mjs --check` = 0 differ), the purchases' doorway
+  and the phone's doorway (`src/app/doorways/`), and the list check (`src/packs/list-check.mjs`).
+- CORRECTION: two times I typed into mails before this report existed ("12:40 AM", "12:50 AM") were typed,
+  not read from the clock. The clock then read about 12:31 AM and 12:43 AM MT.
