@@ -128,6 +128,8 @@ export interface LordCard {
   strike(c: CardCtx, t: number, of: number): void;
   /** Every tick of the tell and of the strike, after the strike's own: what the card does beside its marks (W5's wolves). */
   tend?(c: CardCtx): void;
+  /** Where the card itself says a place is no way out though no mark lies on it (B5's notch near the seal). */
+  refuge?(c: CardCtx, p: Vec): boolean;
   /** The strike ended (its hazards are spent by the frame). */
   after?(c: CardCtx): void;
   /** The recovery ended. */
@@ -454,8 +456,8 @@ function slotsOf(c: CardCtx): string[] {
   return slots;
 }
 
-/** Every mark of the card under way is ended. */
-function endHazards(c: CardCtx): void {
+/** Every mark of the card under way is ended (a card that tries a placement and takes another calls it too). */
+export function endHazards(c: CardCtx): void {
   for (const id of c.own.hazards) {
     const h = c.state.hazards.find((x) => x.id === id);
     if (h) h.phase = 'spent';
@@ -513,7 +515,7 @@ const HELD_SHARE = 1 / 16;
  * the lord's is live while a tell is laid, but for the named Hit follow-up, whose card hands the old mark in
  * with its own.
  */
-export function wayOut(c: CardCtx, shapes: Shape[], tellS: number): boolean {
+export function wayOut(c: CardCtx, shapes: Shape[], tellS: number, refuge?: (p: Vec) => boolean): boolean {
   const { state, ctx, body } = c;
   const ring = c.fight.ring!;
   const fromSolid = c.kit.wayOutClearL / 2;
@@ -528,7 +530,8 @@ export function wayOut(c: CardCtx, shapes: Shape[], tellS: number): boolean {
   const reach = rideS * c.kit.rideLs + fromSolid;
   const stride = c.kit.rideLs / ctx.data.stepHz;
   const counts = (p: Vec): boolean =>
-    dist(p, ring) <= ring.r - fromSolid && shapes.every((s) => !inShape(s, p, fromDamage)) && placeFree(solids, p.x, p.y, 0, fromSolid - EDGE);
+    dist(p, ring) <= ring.r - fromSolid && shapes.every((s) => !inShape(s, p, fromDamage)) && placeFree(solids, p.x, p.y, 0, fromSolid - EDGE)
+    && (refuge === undefined || refuge(p));
   const reached = (p: Vec): boolean =>
     firstHit(solids, rider.x, rider.y, p.x, p.y, riderR - EDGE) === null
     || ridesTo(solids, ring, rider, p, riderR, fromSolid, stride, ctx.ticks(rideS), 1)
@@ -582,9 +585,24 @@ function ridesTo(solids: readonly Solid[], ring: { x: number; y: number; r: numb
   }
 }
 
+/**
+ * The seconds of a card's tell now: "Add 0.20 s to every tell in the first pass through the Phase I loop,
+ * including fallbacks ... Do not repeat the bonus after a gate or revive" (l.33).
+ */
+export function tellSOf(c: CardCtx, card: LordCard): number {
+  const first = c.own.phase === 1 && c.own.loop === 0 && !c.own.plainTells;
+  return card.tellS + (first ? c.kit.firstLoopExtraS : 0);
+}
+
+/** True when the marks a card has laid leave the rider a way out in its tell (l.30): a card's own try of a placement. */
+export function answerable(c: CardCtx, card: LordCard): boolean {
+  const shapes = laid(c).map((h) => h.shape);
+  return shapes.length === 0 || wayOut(c, shapes, tellSOf(c, card), card.refuge ? (p) => card.refuge!(c, p) : undefined);
+}
+
 /** A tell starts: the aim locks on the rider and the card lays its marks (l.28, l.33). */
 function startTell(c: CardCtx, card: LordCard, fallback: boolean): void {
-  const { state, ctx, own, body, kit } = c;
+  const { state, ctx, own, body } = c;
   const tick = state.clock.tick;
   const rider = state.rider.pos;
   if (dist(rider, body.pos) > 0) own.aim = atan2(rider.y - body.pos.y, rider.x - body.pos.x);
@@ -593,18 +611,14 @@ function startTell(c: CardCtx, card: LordCard, fallback: boolean): void {
   own.card = card.code;
   own.fallback = fallback;
   own.mem = {};
-  // "Add 0.20 s to every tell in the first pass through the Phase I loop, including fallbacks ... Do not
-  // repeat the bonus after a gate or revive" (l.33).
-  const first = own.phase === 1 && own.loop === 0 && !own.plainTells;
-  const tellS = card.tellS + (first ? kit.firstLoopExtraS : 0);
+  const tellS = tellSOf(c, card);
   const tellTicks = ctx.ticks(tellS);
   own.strikeTicks = Math.max(1, card.tell(c, tick + tellTicks));
   // Room to answer (l.30): "If no path fits, use that phase's named plain fallback ... If even the plain
   // fallback cannot be read safely, take a harmless plain recovery".
   // PICK (l.30 "Try the card's legal placement, then mirror and nearest legal rotation"): a card whose aim is
   // the locked rider has one placement; the mirror and the rotation are a card's own to try in its tell.
-  const shapes = laid(c).map((h) => h.shape);
-  if (shapes.length > 0 && !wayOut(c, shapes, tellS)) {
+  if (!answerable(c, card)) {
     endHazards(c);
     own.marks = [];
     const plain = c.lord.cards[c.lord.section.fallback]!;
@@ -970,6 +984,9 @@ export function lordMove(state: State, ctx: Ctx): void {
     case 'break': {
       // PICK (Vane's Fight order, l.54 "Reset in the gate-side half"; l.38 gives the break no motion): through
       // the break he goes at an even pace from where the gate caught him to his stand toward the gate.
+      // A lord whose Fight order names no reset stands through the break where the gate caught him (the
+      // Baron "sinks him to his hips; he rises", l.211).
+      if (!c.lord.section.resets) break;
       const share = Math.min(1, (tick - own.from + 1) / Math.max(1, own.until - own.from));
       const stand = standOf(fight, kit);
       body.pos.x = own.breakFrom.x + (stand.x - own.breakFrom.x) * share;

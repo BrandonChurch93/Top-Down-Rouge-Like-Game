@@ -193,7 +193,8 @@ describe(`${ID}, ridden from the lord's warning to the run's end on the real loo
     expect(ride(SEED).hash).toBe(run().hash);
   });
 
-  it.skipIf(!realHelpers || helperId === null)(`the helpers of the ride are the real ${helpers?.name ?? 'helpers'} (waits for the body's behaviour, package D1)`, () => {
+  // A lord who calls none has no such test.
+  if (helperId !== null) it.skipIf(!realHelpers)(`the helpers of the ride are the real ${helpers?.name ?? 'helpers'} (waits for the body's behaviour, package D1)`, () => {
     const r = run();
     const helpers = r.events.filter((e) => e.type === 'enemySpawned' && (e as { body?: string }).body === helperId);
     expect(helpers.length).toBeGreaterThan(0);

@@ -75,7 +75,8 @@ const SECOND = 1;
 const THIRD = 2;
 const FOURTH = 3;
 const FIFTH = 4;
-export const PLACE = { FIRST, SECOND, THIRD, FOURTH, FIFTH } as const;
+const SIXTH = 5;
+export const PLACE = { FIRST, SECOND, THIRD, FOURTH, FIFTH, SIXTH } as const;
 
 /** What every lord shares (ENEMIES-lords.md l.24 to l.46), for a land. */
 export interface LordKit {
@@ -230,6 +231,8 @@ export interface LordSection {
   order: string[][];
   fallback: string;
   signature: string;
+  /** True when his Fight order has him "Reset in the gate-side half" at a gate (Vane's, l.54). */
+  resets: boolean;
   /** The heading of each attack card in the data, by its code. */
   cardHeading: Record<string, string>;
   /** The mount his first defeat opens (the catalogue's id) and the land (its number); null where the plan names none. */
@@ -269,6 +272,7 @@ export function lordSection(data: SimData, land: number): LordSection {
     order: phases,
     fallback: order[4]!,
     signature: order[5]!,
+    resets: /\bReset in the gate-side half\b/.test(words(heading, 'Fight order')),
     cardHeading,
     mount: reward ? mountOf(data, reward[1]!, reward[2]!) : null,
     opensLand: next ? next.number : null,
