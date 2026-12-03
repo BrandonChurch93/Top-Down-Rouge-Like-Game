@@ -25,7 +25,7 @@ import { atan2, cos, hypot, sin } from '../../core/math';
 import { kitCard, proseNumber } from '../../data/index';
 import type { KitCardCode, SettingName } from '../../data/index';
 import { addEnemy, firstHit, moveRound, placeFree, solidNormal, solidsOf } from '../contract/index';
-import type { BossFight, Bounds, Ctx, DamageClass, Enemy, EnemyForm, Json, Shape, SimData, Solid, State, Tick, Vec } from '../contract/index';
+import type { BossFight, Bounds, Ctx, DamageClass, Enemy, EnemyForm, Hazard, Json, Shape, SimData, Solid, State, Tick, Vec } from '../contract/index';
 
 /** The roles of this hand, by the word the level's row gives them (LevelFight.row.role). */
 export type RoleName = 'Skylord' | 'Warlord' | 'Runner' | 'Marksman' | 'Bombardier' | 'Breaker';
@@ -356,6 +356,23 @@ export function toRingWall(ring: Ring, from: Vec, aim: number): number {
   const c = ox * ox + oy * oy - ring.r * ring.r;
   const disc = b * b - c;
   return disc <= 0 ? 0 : Math.max(0, -b + Math.sqrt(disc));
+}
+
+/**
+ * Lingering ground (ENEMIES-bosses.md l.158: "Lingering ground (caltrops, pools, clouds): touching any number
+ * of patches of the same attack is one Graze at most once a second, on one shared clock"): the patches of
+ * one cast are one group (contract 3, H2: the number is the first patch's id) and land again at most once
+ * in `lingering_ground_every_s`, by the group's clock (H3). The rider keeps the clock. Asked of the patches
+ * that stay (`once` false), when they are laid.
+ */
+export function lingering(ctx: Ctx, patches: readonly Hazard[]): void {
+  const first = patches[0];
+  if (!first) return;
+  const every = Math.max(1, ctx.ticks(ctx.data.number('lingering_ground_every_s')));
+  for (const h of patches) {
+    h.group = first.id;
+    h.again = { every };
+  }
 }
 
 /**

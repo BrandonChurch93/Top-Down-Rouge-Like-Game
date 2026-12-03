@@ -34,6 +34,9 @@
 // - The walls of a map (l.154 "a map wall"; contract 3, S3: state.field.bounds, the field's to write on a
 //   walled map): the body is held inside them, flees along one as along the ring's wall, and its charge
 //   stops at one (role.ts's footing carries them). Where the field has written none the role knows none.
+// - Lingering ground's one shared clock (l.158 "touching any number of patches of the same attack is one
+//   Graze at most once a second, on one shared clock"): the caltrops of one spill are hazards that stay
+//   (`once` false), one group, landing again at most once in lingering_ground_every_s (role.ts, lingering).
 // WAITS:
 // - A gate of the ring that lies beyond a map's wall. A ring that lies whole on its map has no such gate
 //   (BALANCE-feel.md l.306: the Bridge is wider than the Runner's ring); one lies beyond a wall only where
@@ -41,8 +44,6 @@
 //   5). There the Runner rides to the nearest place inside the wall to its gate and is through there, as at
 //   a gate a prop stands on (role.ts, freeSpot). Whether a Bridge's gates, which face its walls at every
 //   lock, go left and right is asked of the manager.
-// - Lingering ground's one shared clock (l.157 "one Graze at most once a second"): the caltrops are hazards
-//   that stay (`once` false); the rider's own safety after a hit is all that spaces their touches yet.
 import { TAU } from '../../core/math';
 import { bossCards, bossHelperCap, kitCard, kitCardDurationS, kitCardNumber, kitNumber, proseNumber } from '../../data/index';
 import type { SettingName } from '../../data/index';
@@ -51,7 +52,7 @@ import type { BossFight, Ctx, DamageClass, Enemy, Shape, SimData, State, Tick, V
 import { beats, beatsOwn } from './beat';
 import type { BeatSeams, BeatsOwn } from './beat';
 import { rad } from './kit';
-import { angleTo, dist, fleeStep, footingOf, freeSpot, held, holdOnGround, layOwn, leadingBand, noRound, ownOf, rideToward, seamsOf, setOpen, stepBody, strongerForm, tellSeconds, toFirstWall, toRingWall, toSolid, unitOf, stamped } from './role';
+import { angleTo, dist, fleeStep, footingOf, freeSpot, held, holdOnGround, layOwn, leadingBand, lingering, noRound, ownOf, rideToward, seamsOf, setOpen, stepBody, strongerForm, tellSeconds, toFirstWall, toRingWall, toSolid, unitOf, stamped } from './role';
 import type { Flight, Frame, LoopOwn, Role, RoleKit, Round, Signature } from './role';
 
 /** The key of fight.own this role keeps its state under. */
@@ -545,9 +546,12 @@ export function runner(frame: Frame, signs: readonly Signature<RunnerSeams>[] = 
     const liveAt = tell(state, ctx, own, 'caltrop', tellS);
     const endAt = liveAt + Math.max(1, ctx.ticks(seams?.patchLifeS?.(state, ctx, fight) ?? c.lifeS));
     const raw = frame.raw(state, ctx, c.class);
-    own.hazards = marks.map((shape) =>
-      addHazard(state, { ownerId: body.id, owner: 'boss', attack: c.name, class: c.class, phase: 'tell', shape, liveAt, endAt, once: false, raw, own: {} }).id,
+    const patches = marks.map((shape) =>
+      addHazard(state, { ownerId: body.id, owner: 'boss', attack: c.name, class: c.class, phase: 'tell', shape, liveAt, endAt, once: false, raw, own: {} }),
     );
+    // The patches of one spill are lingering ground on one shared clock (l.158).
+    lingering(ctx, patches);
+    own.hazards = patches.map((h) => h.id);
   }
 
   /**

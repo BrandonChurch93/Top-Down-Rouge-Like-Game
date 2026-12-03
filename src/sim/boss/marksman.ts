@@ -15,12 +15,14 @@
 // tell ends (its hazard is then the piece of the line the bolt flies through on the tick, l.156), it is
 // spent when its strike ends, whatever the Marksman does meanwhile ("A mark and its strike
 // never come apart", l.161). The caltrops of a Fall Back lie on their own clock too (`patches`).
+// They are lingering ground (l.158 "touching any number of patches of the same attack is one Graze at most
+// once a second, on one shared clock"; l.338 "Each ring touched is a Graze, at most once a second"): hazards
+// that stay (`once` false), one group, landing again at most once in lingering_ground_every_s (role.ts,
+// lingering).
 //
 // WAITS:
 // - The weapon point of the body card (l.153 "a shot leaves from the weapon point the body card names (the
 //   bow ...)"): the data names none. Until it does the bolts leave the edge of its body on its line of aim.
-// - Lingering ground's one shared clock (l.157 "one Graze at most once a second"): the caltrops are hazards
-//   that stay (`once` false); the rider's own safety after a hit is all that spaces their touches yet.
 // - A solid on a bolt's line (l.154 "a mark that would pass ... a solid block is drawn only up to it"; l.156
 //   "a shot ... stops at the first solid thing"; LR71: the props "stop no shot, mark or weapon"): a bolt's
 //   line ends at the first wall, the ring's or the map's where the field wrote one (ENEMIES-behaviours.md
@@ -34,7 +36,7 @@ import type { BossFight, Ctx, DamageClass, Enemy, Shape, SimData, State, Tick, V
 import { beats, beatsOwn } from './beat';
 import type { BeatMark, BeatSeams, BeatsOwn, Ground } from './beat';
 import { rad } from './kit';
-import { angleTo, dist, fleeStep, footingOf, held, holdOnGround, layOwn, noRound, ownOf, roundSolids, seamsOf, setOpen, stepBody, strongerForm, tellSeconds, toFirstWall, toSolid, unitOf, stamped } from './role';
+import { angleTo, dist, fleeStep, footingOf, held, holdOnGround, layOwn, lingering, noRound, ownOf, roundSolids, seamsOf, setOpen, stepBody, strongerForm, tellSeconds, toFirstWall, toSolid, unitOf, stamped } from './role';
 import type { Frame, LoopOwn, Role, RoleKit, Round, Signature } from './role';
 
 /** The key of fight.own this role keeps its state under. */
@@ -631,10 +633,10 @@ export function marksman(frame: Frame, signs: readonly Signature<MarksmanSeams>[
     const liveAt = tell(state, ctx, fight, own, 'fallback', tellS);
     const endAt = liveAt + Math.max(1, ctx.ticks(c.lifeS));
     const raw = frame.raw(state, ctx, c.class);
-    for (const shape of marks) {
-      const hazard = addHazard(state, { ownerId: body.id, owner: 'boss', attack: c.name, class: c.class, phase: 'tell', shape, liveAt, endAt, once: false, raw, own: {} });
-      own.patches.push({ id: hazard.id, liveAt, endAt });
-    }
+    const patches = marks.map((shape) => addHazard(state, { ownerId: body.id, owner: 'boss', attack: c.name, class: c.class, phase: 'tell', shape, liveAt, endAt, once: false, raw, own: {} }));
+    // The caltrops of one Fall Back are lingering ground on one shared clock (l.158, l.338).
+    lingering(ctx, patches);
+    for (const hazard of patches) own.patches.push({ id: hazard.id, liveAt, endAt });
     seams?.leaps?.(state, ctx, fight, body, {
       from: { x: own.leap.x0, y: own.leap.y0 }, to: { x: own.leap.x1, y: own.leap.y1 },
       rings: marks.map((m) => (m.kind === 'circle' ? { x: m.x, y: m.y, r: m.r } : { x: 0, y: 0, r: 0 })), tellS,

@@ -16,7 +16,7 @@
 // No number of the game is typed here.
 import { addHazard, enemyById } from '../contract/index';
 import type { BossFight, Ctx, DamageClass, Enemy, Shape, State, Tick, Vec } from '../contract/index';
-import { footingOf, freeSpot, holdInRing, rideToward, setOpen, stepToward, tellSeconds } from './role';
+import { footingOf, freeSpot, holdInRing, lingering, rideToward, setOpen, stepToward, tellSeconds } from './role';
 import type { Frame, LoopOwn, Round } from './role';
 
 /** One mark of a beat. A mark of no class is neutral: no hazard, it never hurts; it is kept for the picture. */
@@ -141,7 +141,11 @@ export interface Ground {
   /** The role adds boss_first_loop_extra_tell_s in a first loop. */
   tellS: number;
   lifeS: number;
-  /** True when a mark is spent by its first landed hit (a bolt); false when it stays (a pool). */
+  /**
+   * True when a mark is spent by its first landed hit (a bolt); false when it stays (a pool): lingering
+   * ground, whose patches of one laying share one clock, a hit at most once in lingering_ground_every_s
+   * (ENEMIES-bosses.md l.158; role.ts, lingering).
+   */
   once: boolean;
   /** Checked as one mark; with no way out none is laid. */
   marks: Shape[];
@@ -633,13 +637,13 @@ export function beats(host: BeatHost) {
       if (ground.marks.length === 0 || !host.frame.wayOut(state, ctx, fight, state.rider.pos, tellS, ground.marks)) return false;
       const liveAt = tick + ctx.ticks(tellS);
       const endAt = liveAt + Math.max(1, ctx.ticks(ground.lifeS));
-      for (const shape of ground.marks) {
-        const h = addHazard(state, {
-          ownerId: body.id, owner: 'boss', attack: ground.name, class: ground.class, phase: 'tell', shape,
-          liveAt, endAt, once: ground.once, raw: host.frame.raw(state, ctx, ground.class), own: {},
-        });
-        own.ground.push({ id: h.id, liveAt, endAt });
-      }
+      const laid = ground.marks.map((shape) => addHazard(state, {
+        ownerId: body.id, owner: 'boss', attack: ground.name, class: ground.class, phase: 'tell', shape,
+        liveAt, endAt, once: ground.once, raw: host.frame.raw(state, ctx, ground.class), own: {},
+      }));
+      // Ground that stays is lingering ground: its patches share one clock (ENEMIES-bosses.md l.158).
+      if (!ground.once) lingering(ctx, laid);
+      for (const h of laid) own.ground.push({ id: h.id, liveAt, endAt });
       return true;
     },
 
