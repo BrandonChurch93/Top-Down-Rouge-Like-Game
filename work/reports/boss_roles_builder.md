@@ -14,12 +14,115 @@ A seam is asked of me (J2) in one mail with the card's line; SIGNS A and SIGNS B
 | `WarlordSeams` | `src/sim/boss/warlord.ts` | `standard`, `struck`, `raised`, `staggers`, `called` |
 | `RunnerSeams` | `src/sim/boss/runner.ts` | `stride`, `shies`, `halt`, `spill`, `patchLifeS`, `cooled`, `holds`, `pace`, `tips` |
 | `MarksmanSeams` | `src/sim/boss/marksman.ts` | `before`, `lines`, `locked`, `flown`, `staggers`, `recovers`, `retreatL`, `leaps` |
+| `BombardierSeams` | `src/sim/boss/bombardier.ts` | `before`, `rings`, `locked`, `catches`, `blasted`, `burst`, `staggers`, `recovers` |
 
 Types of the answers (`Beat`, `BeatMark`, `Joint`, `BeatNow`, `BeatEnd`, `Ground`) are in `beat.ts` and
 re-exported from `role.ts`. The joint's words (`joint.next`): Skylord `drop|swoop|call|cross`, `perch`,
 `flight`, `rest`, `opening`; Warlord `call|roar|reave|muster`, `rest`, `opening`; Runner
-`caltrop|flick|cart|gore`, `rest`, `opening`; Marksman `fan|burst|wall`, `fallback`, `rest`, `opening`. The test fixture: `roleFixture(make, name, strong, inLand?)`
+`caltrop|flick|cart|gore`, `rest`, `opening`; Marksman `fan|burst|wall`, `fallback`, `rest`, `opening`;
+Bombardier `lob|roll|ring|barrel`, `rest`, `opening`. The test fixture: `roleFixture(make, name, strong, inLand?)`
 and `fightOf(role, strong, inLand?)` in `tests/sim/boss/role-helpers.ts`.
+
+## BOMBARDIER r1: the Bombardier, Bo1 to Bo4 (Dec 3, 2026, 3:55 AM MT)
+
+Files: `src/sim/boss/bombardier.ts`, `tests/sim/boss/bombardier.test.ts` (32 tests: 29 pass, 3 todo).
+Code rev 3d4c6ce (holds main 1f6cef35, T23). Nothing else of the tree is touched. The MEASURED counts of
+the whole run are in the section's last block, written when the run ended.
+
+### What it holds
+
+- The loop (ENEMIES-bosses.md l.366): helpers called, Keg Lob, rest, Fuse Roll, rest, Powder Ring, opening
+  (it sits on a keg, open for `boss_opening_s`). The stronger form: Powder Ring, rest, Great Barrel, opening
+  (l.404). The first loop's tells are longer by `boss_first_loop_extra_tell_s`; the Keg Lob's wind-up is not.
+- Helpers (l.362, l.105): the land's Swarmers, at the start of each loop, as many as `bossHelperCap('Bombardier')`
+  leaves room for, at as many places evenly round the ring wall, none on the bearing from the rider to the
+  Bombardier (none through its own back). The frame's `helper` moves a place the rider stands too near.
+- Bo1 Keg Lob, the plain attack (l.145): the card's wind-up with no mark; then the card's count of Landing
+  rings (three) of the card's radius, each where the rider is at its throw, the card's seconds apart, each
+  with its own tell (`bombardier.lob.tell_s`) and its own way-out check together with the rings that wait;
+  each bursts Heavy for the card's time, spent by its first landed hit; the card's recovery. A later ring
+  with no way out cancels itself and those after it (l.158); with no way out of the first: the rest.
+- Bo2 Fuse Roll: a lane of the card's width and length from the front edge of its body at the rider, no
+  farther than the ring wall (l.153, l.154), ending in a Landing ring of the card's radius whose middle is
+  the lane's end; lane and ring one way-out check; tell `bombardier.roll.tell_s`; the keg rolls the lane at
+  Run (travel = the clipped length at Run) and hurts in its leading band only (`boss_leading_edge_L`, Hit);
+  at the lane's end the end ring bursts, Heavy, one tick; the card's recovery. No way out: the Keg Lob.
+- Bo3 Powder Ring: the card's count of rings (four) of the card's radius, the card's length ahead of it,
+  behind it, left and right (the contract's `leftOf`, `rightOf`), locked together, one check; tell
+  `bombardier.ring.tell_s`; all burst together for the card's strike, Heavy; the middle is clear of all
+  four (the test measures it against its hurt circle); then straight into the opening (l.400).
+- Bo4 Great Barrel (stronger form): one ring of the card's radius around the spot it stands on; it stands
+  for the card's wind-up, then runs at Run away from where the rider stood when the barrel was set (role.ts
+  `fleeStep`: along the wall where the wall is in its way); tell `bombardier.barrel.tell_s`; the burst for
+  the card's strike, Heavy; "Any of its other kegs ... inside the ring go off with it" (a keg that waits and
+  whose middle is inside bursts on the barrel's tick); straight into the opening where it has run to.
+- "Its blasts hurt its own side" (l.362): on the tick a ring bursts, a helper whose hurt circle the ring
+  reaches dies (`enemies.kill`, no weapon), and where the ring reaches the Bombardier's hurt circle it takes
+  `bombardier.self_blast_share` of its whole health. A blast of its own never takes its last health.
+- Freeze (LR67): holds its rest, its recovery and its opening; no wind-up, no tell, no strike. Rise again
+  (LR34): its rings are spent, an opening closes, it rests the seconds given, the loop starts again, its
+  helpers called, with plain tells.
+- Every ring is a hazard on its own clock (`blasts` of the bag): what the Bombardier does meanwhile does
+  not move it (l.161).
+- Addenda 007 and 008: the role lays no rest and no attack that pins the knight; it shoves nothing. Every
+  mark goes through the frame's shared `wayOut`. No test asserts a rest for a knight who lies under the
+  body: the two tests of a rest in an attack's place answer the check themselves (`f.answer`).
+
+### The seams (BombardierSeams), for the eight land signatures
+
+- `before(attack)`: a stand (place, open seconds) before an attack, or `skip`.
+- `rings(attack, nth, rings)`: other rings in the kit's place (place, size, more, fewer), `also` marks that
+  lock, tell and strike with them (class null: a neutral mark for the picture), `delayS` a ring.
+- `locked(attack, nth, rings)`: told what locked.
+- `catches(helper, blast)`: true takes a helper a blast caught for the signature's own (it does not die).
+- `blasted(blast)`: the stun's seconds, open, in the place of the kit's, when its own blast caught it.
+- `burst(blast)`: told when a ring's strike is over (`hit`, `self`, `fell`); the answer is ground beside the loop.
+- `staggers()`: breaks off what it does (rings not burst and a keg not rolling are cleared, what strikes
+  finishes), open for the seconds; with `blast` it takes the share of a blast of its own first.
+- `recovers(attack)`: a stand, open, in a recovery's place (asked for the Powder Ring and the Great Barrel too).
+
+### WAITS (each behind an `it.todo` or written in the file's head)
+
+- How it moves (l.362 "keeps 3 to 4 L away at Walk; ... within 2 L it waddles away at Run"): the data names
+  none of the three lengths yet (`bombardier.keep_from_L`, `bombardier.keep_to_L`, `bombardier.flee_within_L`:
+  the data agent's names, DV17). The ride is written and reads them by name (`namedOrNull`); until they are
+  there it stands in its rests. Two `it.todo`.
+- The kit's stun (l.362 "stunned for 1.5 s, open"): `bombardier.self_blast_stun_s`, DV17. Until then a blast
+  of its own takes the share and stuns for no time, but where a signature's `blasted` gives the seconds
+  (tested through the seam). One `it.todo`.
+- Counts and lengths the cards hold in words only (Bo1 "three", "0.4 s apart", "0.6 s before the first
+  throw"; Bo3 "four", "2.5 L"): read off the words, WAIT for kitNumber keys (DV17).
+- A solid on a Fuse Roll's lane (l.154): the lane is clipped at the ring wall only.
+- The frame's hand for a blast of its own that would end its health (asked of J).
+
+### PICKS (15 in bombardier.ts; each with its plan line in the file)
+
+1. The stronger form: the land's rest between the Powder Ring and the Great Barrel (l.404 against l.400, l.134).
+2. Helpers' places: evenly round the wall, none on the bearing rider to Bombardier (l.362, l.107).
+3. A later ring is checked together with the rings that have locked and not burst (l.158).
+4. The share is of its whole health (l.362; BALANCE.md l.1031).
+5. A blast of its own never takes its last health (no line names that death; boss.damage asks a weapon).
+6. The stun stands in the place of what is left of the attack and of the rest after it; none while it
+   stands open already (l.362; l.253, l.263 the Breaker's Wall Stun; LA5's card).
+7. Caught: the ring reaches the hurt circle on the tick it bursts (l.362, l.157).
+8. A helper caught dies by `enemies.kill` with no weapon (l.362 "die" against l.110 "fade").
+9. "Inside the ring" for the barrel's other kegs: the middle of a keg's ring; a keg set off sets off no other (l.407).
+10. The Keg Lob's wind-up is no tell: a first loop does not lengthen it (l.376 against l.146).
+11. The end ring's middle is the lane's end (l.385).
+12. The rolling keg's touch is no blast: it hurts the knight only (l.388 against l.362).
+13. It moves in its rests and in the Great Barrel's run only (l.362; l.135, l.152).
+14. The band: nearer than its near end it backs off at Walk, farther than its far end it walks in, within
+    the nearer length it flees at Run (l.362).
+15. The Great Barrel's run: away from where the rider stood when the barrel was set (l.406).
+
+### MEASURED (3:47 to 3:54 AM MT, on 3d4c6ce, which holds main 1f6cef35)
+
+- `npm test` (plan-values --check, tsc --noEmit, vitest), whole, exit 0: 247 files, 246 passed, 0 failed, 1 skipped; 3,502 tests, 3,441 passed, 0 failed, 50 skipped, 11 todo.
+- `npm run build`, exit 0: dist/ holds 703 files, 18,233,357 bytes; 0 paths that are not relative; 0 outside addresses.
+- `npx vitest run tests/sim/boss` (3:47 AM MT, the same tree): 29 files, 417 passed, 0 failed, 10 skipped, 11 todo.
+- `tests/sim/boss/bombardier.test.ts`: 32 tests, 29 passed, 3 todo (two of how it moves, one of the kit's stun: the data's names of DV17).
+- `npx tsc --noEmit` exit 0; `npm run mathcheck`: the same bits.
+- NOT MEASURED: a ridden fight of the Bombardier under J's frame (roles.ts does not list it yet); the trial tree trial/t24.
 
 ## MARKSMAN r1: the Marksman, M1 to M4 (Dec 3, 2026, 3:27 AM MT)
 
