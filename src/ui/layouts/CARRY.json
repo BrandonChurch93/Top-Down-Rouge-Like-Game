@@ -120,11 +120,13 @@
   "build": {
     "title": [
       "returning_cannot_save_not_approved",
-      "returning_other_tab_not_approved"
+      "returning_other_tab_not_approved",
+      "first_ride_other_tab_not_approved"
     ],
     "main_menu": [
       "cannot_save_not_approved",
-      "cannot_save_saved_not_approved"
+      "cannot_save_saved_not_approved",
+      "other_tab_not_approved"
     ]
   }
 }
