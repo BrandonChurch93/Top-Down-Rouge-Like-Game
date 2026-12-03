@@ -8,6 +8,17 @@
 4. GROUND: `background: "transparent"` from `gpt_image_2_6_flare` gave true alpha on all 23 takes; no key colour, no halo to clean. TRAPS: ask the approved figure FIRST on every sheet as an unchanged copy and scale each sheet by it (factors ran 1.04 to 1.29); the model drifts the head and the gear between keys (say in the prompt what must not change); look at every key at full size for a letter; one clip a sheet, 3 to 5 figures, wide gaps so the alpha cut finds each.
 5. THE GIANT: Q3 holds nothing for it. The boar's keys are 426 px tall at source for 0.55 L, enough for 1.85 L at 98.53 px a L (182 px): move, idle, hit, arrival, death may be reused by a `part.json` of the giant's own; its card's wind-up, strike and recovery are the giants' painter's to paint.
 
+## Dec 3, 2026, T30's main merged (94347485): what holds and what the proofs on file are of
+
+Written at 9:19 AM MT (start 12:53 AM MT; 433 working minutes: 427 at 8:13 AM, none from then to the lead's mail of 9:13 AM). No take; no picture; no code changed.
+Whether generated pictures may ship in the game that is sold is open until Brandon names the account's plan.
+
+- MERGED origin/main d2f4fe5b (T30) into agent/world-bodies: 94347485, no conflict, the trailer once. WORLD 5 (86378726, Q1's) holds BODY CUTS e9c06ec8 and closes M12.8 on it (STATED by Q1, 8:22 AM MT: la1-0.webp 4096x4056, peak 126.8 MB of 300, its whole test 525 files passed); BODY CROSSING d63a51c8 rides in WORLD 6 (STATED by the lead, 9:13 AM MT: 4ae95788, in T31's list). Neither is on main d2f4fe5b yet.
+- MEASURED on 94347485 in the clone: tsc clean; `tests/world/bodies` with `tests/engine-math.test.ts` and `tests/no-clock.test.ts`: 11 files, 181 passed, 0 failed, 4 skipped; `npm run build` exit 0. No whole test (a merge of main alone; the machine has two cores and the lead's runs are on it). `Hazard.shape` is read nowhere in `src/world/bodies/`.
+- FOUND, MEASURED on 94347485 (`still.mjs --seed 20261202 --at 206 --windows wide`, exit 1 by the tool's own word `second 206 was not reached (runOver)`): under T30's rules the dev page's round rider dies at 195.02 s; on 7fcf9876 he died at tick 16406 (273.4 s). The painter is whole there: at 195.02 s bodies 138, in the view Boar Raider 107, Gargoyle Hound 28, elite Boar Raider 1; painters asked 107, 30, 1; of the living 129 look the way they move, 0 against; 0 requests to another site.
+- SO: every sheet in `proof/` is of 7fcf9876's rules, as its name and its section say (the seed, the tick). The ticks named there (Hook from 5427, Cut-in from 3776, Raking Pair from 10904, Crossing Pair from 65340) are not the ticks of d2f4fe5b. The keys, the painter and the page are the same code.
+- OWED, once, when T31 has landed (its ENEMIES 9 and ELITES 10 move the rules again, so a remake now would be old within the hour): the four windows' stills at a second the round rider reaches, the three attack rides and the Crossing Pair's, and the sheets made again with their new ticks in their names.
+
 ## Dec 3, 2026, BODY CROSSING: the elite Gargoyle Hound's Crossing Pair in the level, both cuts (the lead, 7:55 AM MT, point 4)
 
 Written at 8:13 AM MT (start 12:53 AM MT; 427 working minutes). No take; no picture generated. On BODY CUTS e9c06ec8 (main 7fcf9876 merged; not merged again, t30 is running).
