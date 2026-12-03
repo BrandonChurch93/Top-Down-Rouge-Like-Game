@@ -1,5 +1,44 @@
 # Report of core_math_builder (newest on top)
 
+## SOUND 18 (code c0c9eda3 and this report's commit on agent/sound), Dec 3, 2026, Mountain Time
+
+Takes SOUND 17's place in the trial after t34 (the lead's mail of 4:12 PM MT). It is SOUND 17 and one change.
+
+### What it holds
+
+- L078 widened. HIS RULING (the lead's mail of 4:05 PM MT, (2)): "game-plan/SOUND.md l.1934 names L078 for the Gloam
+  Hound, the Will-o'-Wisp and the Glamour Changeling ... Widen the key in your next rev". Four lines now:
+  `enemyBeat <body>|copyStep` for enemy_la7_huntsman_of_the_glade, enemy_la7_gloam_hound, enemy_la7_will_o_wisp and
+  enemy_la7_glamour_changeling. Maker: tests/sound/gen/pairing-gen.ts (an elite's own moment is its body's and the
+  bodies' of the plan's table of members). No other elite cue moved: the diff of the ahead file is the L078 row.
+  It rides in src/sound/pairing-ahead.json (E087, L078, W076) until the data's view has it. The mapper's row O758.
+- Answered by mail at 4:09 PM MT, no code: E096's loop ends at `attackBeat enemy_la8_marble_acolyte|Geometric
+  Formation|end` (src/sound/ends.json l.50), also at lastGone.body of the Acolyte and at runEnded; A062 stays
+  `attackBeat *|Fae Glamour|strike`.
+- HIS RULING on SOUND 17's question (4:05 PM MT): "E087: your pick stands, all 14."
+
+### PICKS: 31 marked, none new
+
+### MEASURED
+
+- Scratch: trial/t34 5e001e6f merged with agent/sound c4c0f0ca (60fe4a7a, never pushed), with this rev's two files
+  on top, byte-equal to the commit's (`cmp`); 4:07 PM to 4:27 PM MT:
+  - `npx tsc --noEmit`: exit 0 (run with the ahead file as made on t34; the committed file differs by the W076 row).
+  - `npx vitest run tests/sound tests/engine-math.test.ts tests/no-clock.test.ts`: 11 files, 96 passed, 0 failed,
+    0 skipped.
+  - `nice -n 15 npm test`, alone: exit 0; 708 files passed, 0 failed; 10,834 passed, 0 failed, 1 expected fail,
+    47 skipped, 13 todo; 1,088.86 s.
+  - `npm run build`: exit 0; 3,338 files, 93,538,263 bytes in dist.
+- This branch alone: `SOUND_PAIRING_WRITE=1 npx vitest run tests/sound/pairing.test.ts` 9 passed, 3 cues ahead. The
+  rest not run again on the branch alone: STATED as in SOUND 17 (93 passed, 3 failed; green only on t34).
+- No red control of its own: the proof is the maker's test ("is the file the maker makes") and the diff.
+
+### NOT DONE
+
+- As in SOUND 17: the landed list's count, the `cloudGone` main sha, W076's row in the ahead file.
+- No sender of `copyStep` is on t34 (the mapper's rev sends it: STATED by the lead's mail), so no ride of mine
+  hears L078 yet.
+
 ## SOUND 17 (code c4c0f0ca and this report's commit on agent/sound), Dec 3, 2026, Mountain Time
 
 For the trial after t34 (the lead's mails of 3:22 PM, 3:30 PM and 3:40 PM MT). agent/sound holds main f7c9f80a (T33d
