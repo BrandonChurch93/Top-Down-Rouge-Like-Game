@@ -43,6 +43,17 @@ export interface RingFacts {
   firstWallCut: string;
   /** Of those: the ticks in which the drawn ring rested on the wall (so the cut is no glide's). */
   wallCutAtRest: number;
+  /**
+   * Of those: the ticks in which the wall was cut by more than the gap left on that tick between the drawn
+   * ring and the wall, and the most it was cut past that gap. The lead's bound of Dec 3, 2026, 2:28 AM MT:
+   * "The wall may be cut only in the ticks while the shown spot is off the locked centre, and by no more
+   * than the gap left at that tick".
+   */
+  wallCutPastGap: number;
+  wallCutPastGapMost: number;
+  /** After the lock, the ease's ticks among them: the ticks in which that gap was larger than on the tick before (a lag that grows). */
+  gapGrewTicks: number;
+  firstGapGrew: string;
   /** Every push that waited on a body at a call's end, in a fight or out of one. */
   asked: number;
   /** Of them: those asked while a locked ring stood, wherever the body stood. */
@@ -75,6 +86,7 @@ export function newRingFacts(): RingFacts {
   return {
     watched: 0, ringR: 0, zoomLeast: Infinity, zoomMost: -Infinity, slackLeast: Infinity, slackTick: -1, cutTicks: 0, firstCut: '',
     shownTicks: 0, locks: 0, gapAtLock: 0, glideTicks: 0, glideLongest: 0, wallCutTicks: 0, wallCutMost: 0, firstWallCut: '', wallCutAtRest: 0,
+    wallCutPastGap: 0, wallCutPastGapMost: 0, gapGrewTicks: 0, firstGapGrew: '',
     asked: 0, inFight: 0, pushes: 0, atWall: 0, solidFirst: 0, notJudged: 0, pastWall: 0, farthestPast: 0, firstPast: '', farthestFromMeet: 0, farthestBeyondStep: 0, atWallBy: {},
   };
 }
@@ -89,19 +101,23 @@ export interface RingWatch {
   /** Whether the fight's ring was locked at the last world tick seen, and the run of ticks the drawn ring has stood off the wall. */
   locked: boolean;
   glideRun: number;
+  /** The gap between the drawn ring and the locked wall on the last tick; NO_GAP before a lock's first tick. */
+  gap: number;
   waiting: Waiting[];
   /** The pushes counted since the last world tick (a push asked while the gate is closed waits through more than one call). */
   counted: string[];
 }
 
 export function newRingWatch(): RingWatch {
-  return { fight: null, seen: 0, locked: false, glideRun: 0, waiting: [], counted: [] };
+  return { fight: null, seen: 0, locked: false, glideRun: 0, gap: NO_GAP, waiting: [], counted: [] };
 }
 
 const EASE = ticksOf(settingNumber('boss_camera_ease_s'));
 /** The band beyond the ring's radius that the outer ring holds (BALANCE-feel.md l.132), the data's view of it. */
 export const RING_BAND_L = proseNumber('boss_arena_band_L');
 const TERMS = 8;
+/** No gap is kept: the ring is not locked, or this is the lock's own tick. */
+const NO_GAP = -1;
 
 /**
  * The one spot the ring is drawn on and the camera aims at, where the fight carries it (addendum 007, rule 6:
@@ -205,6 +221,7 @@ export function watchRing(facts: RingFacts, watch: RingWatch, state: State, worl
     watch.seen = 0;
     watch.locked = false;
     watch.glideRun = 0;
+    watch.gap = NO_GAP;
     return;
   }
   if (watch.fight !== fight.fight) {
@@ -212,6 +229,7 @@ export function watchRing(facts: RingFacts, watch: RingWatch, state: State, worl
     watch.seen = 0;
     watch.locked = false;
     watch.glideRun = 0;
+    watch.gap = NO_GAP;
   }
   watch.seen += 1;
   // The ring as drawn: the fight's shown spot where it carries one; else the wall after the lock and the
@@ -220,12 +238,18 @@ export function watchRing(facts: RingFacts, watch: RingWatch, state: State, worl
   const cx = shown !== null ? shown.x : ring.locked ? ring.x : state.rider.pos.x;
   const cy = shown !== null ? shown.y : ring.locked ? ring.y : state.rider.pos.y;
   const offWall = ring.locked && (cx !== ring.x || cy !== ring.y);
+  const gap = ring.locked ? hypot(cx - ring.x, cy - ring.y) : 0;
   if (ring.locked && !watch.locked) {
     // The lock's own tick, before the ease or after it: the gap between the ring as drawn and the locked wall.
     facts.locks += 1;
-    const gap = hypot(cx - ring.x, cy - ring.y);
     if (gap > facts.gapAtLock) facts.gapAtLock = gap;
   }
+  if (ring.locked && watch.gap !== NO_GAP && gap > watch.gap + Number.EPSILON * (Math.abs(cx) + Math.abs(cy) + Math.abs(ring.x) + Math.abs(ring.y)) * TERMS) {
+    // The drawn ring closes on the locked centre (addendum 007, rule 6): the gap never grows after the lock.
+    facts.gapGrewTicks += 1;
+    if (facts.firstGapGrew === '') facts.firstGapGrew = `tick ${state.clock.tick} (fight ${fight.fight}, ${fight.stage}, its tick ${watch.seen}): the drawn ring stands ${gap} L off the wall, ${watch.gap} L the tick before`;
+  }
+  watch.gap = ring.locked ? gap : NO_GAP;
   watch.locked = ring.locked;
   if (watch.seen <= EASE) return;
   const v = state.view;
@@ -261,6 +285,10 @@ export function watchRing(facts: RingFacts, watch: RingWatch, state: State, worl
     facts.wallCutTicks += 1;
     if (!offWall) facts.wallCutAtRest += 1;
     if (-wallSlack > facts.wallCutMost) facts.wallCutMost = -wallSlack;
+    if (-wallSlack - gap > rounding) {
+      facts.wallCutPastGap += 1;
+      if (-wallSlack - gap > facts.wallCutPastGapMost) facts.wallCutPastGapMost = -wallSlack - gap;
+    }
     if (facts.firstWallCut === '') facts.firstWallCut = `tick ${state.clock.tick} (fight ${fight.fight}, ${fight.stage}, its tick ${watch.seen}): the wall's outer ring is cut by ${-wallSlack} L while the drawn ring ${offWall ? `stands ${hypot(cx - ring.x, cy - ring.y)} L off it` : 'rests on it'}`;
   }
 }
@@ -271,7 +299,7 @@ export function ringLine(f: RingFacts): string {
     ? 'no tick of a ring fight after the ease'
     : `${f.watched} ticks after the ease, the zoom from ${f.zoomLeast} to ${f.zoomMost}, the outer ring inside the HUD-clear rectangle by ${f.slackLeast} L at the least (tick ${f.slackTick}), cut in ${f.cutTicks} ticks${f.firstCut === '' ? '' : ` (first: ${f.firstCut})`}`
       + `; the ring as drawn: ${f.shownTicks === 0 ? 'no shown spot carried, the wall and the knight read' : `the fight's shown spot in ${f.shownTicks} ticks`}, ${f.locks} locks, the largest gap at a lock ${f.gapAtLock} L, `
-      + `off the locked wall in ${f.glideTicks} ticks (the longest run ${f.glideLongest}); the wall's own outer ring cut in ${f.wallCutTicks} ticks (${f.wallCutMost} L at the most, ${f.wallCutAtRest} of them with the drawn ring at rest on it)${f.firstWallCut === '' ? '' : ` (first: ${f.firstWallCut})`}`;
+      + `off the locked wall in ${f.glideTicks} ticks (the longest run ${f.glideLongest}); the wall's own outer ring cut in ${f.wallCutTicks} ticks (${f.wallCutMost} L at the most, ${f.wallCutAtRest} of them with the drawn ring at rest on it, ${f.wallCutPastGap} of them by more than the gap left on that tick)${f.firstWallCut === '' ? '' : ` (first: ${f.firstWallCut})`}; that gap grew after a lock in ${f.gapGrewTicks} ticks${f.firstGapGrew === '' ? '' : ` (first: ${f.firstGapGrew})`}`;
   return `  the ring: the camera: ${camera}; pushes that waited ${f.asked}, while a locked ring stood ${f.inFight}, on bodies inside its wall ${f.pushes}, that would end past it ${f.atWall} (${by}; ${f.solidFirst} of them with a solid on the way), not judged ${f.notJudged}, `
     + `past the wall a tick later ${f.pastWall}${f.firstPast === '' ? '' : ` (first: ${f.firstPast})`}, the farthest from where its line meets the wall ${f.farthestFromMeet} L (${f.farthestBeyondStep} L more than its own step of that tick)`;
 }

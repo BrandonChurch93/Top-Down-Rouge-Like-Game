@@ -80,11 +80,17 @@ describe('the bed\'s ring watch and the ring as drawn', () => {
     expect([glide.glideTicks, glide.glideLongest, glide.wallCutTicks, glide.wallCutAtRest]).toEqual([3, 3, 3, 0]);
     expect(glide.wallCutMost).toBeCloseTo(APART);
     expect(glide.firstWallCut).not.toBe('');
+    expect([glide.wallCutPastGap, glide.wallCutPastGapMost, glide.gapGrewTicks]).toEqual([0, 0, 0]);
 
     // The view left on the wall while the drawn ring stands off it: the drawn ring is cut, and that is the count the bed's tests hold at nothing.
     const left = watched(laid({ locked: true, ring: HERE, own: east(2 * APART), view: HERE }));
     expect([left.cutTicks, left.wallCutTicks, left.glideTicks]).toEqual([1, 0, 1]);
     expect(left.firstCut).not.toBe('');
+
+    // The view farther off than the drawn ring stands from the wall: the wall is cut by more than the gap left.
+    const past = watched(laid({ locked: true, ring: HERE, own: east(APART), view: east(3 * APART) }));
+    expect([past.cutTicks, past.wallCutTicks, past.wallCutAtRest, past.wallCutPastGap]).toEqual([1, 1, 0, 1]);
+    expect(past.wallCutPastGapMost).toBeCloseTo(APART);
 
     // At rest on the wall the two are one ring.
     const rest = watched(laid({ locked: true, ring: HERE, own: HERE, view: east(2 * APART) }));
@@ -104,6 +110,18 @@ describe('the bed\'s ring watch and the ring as drawn', () => {
     expect(facts.locks).toBe(1);
     expect(facts.gapAtLock).toBeCloseTo(APART);
     expect(facts.glideLongest).toBe(2);
+
+    expect([facts.wallCutPastGap, facts.gapGrewTicks]).toEqual([0, 0]);
+
+    // The drawn ring a step farther from the wall than on the tick before: the gap grew, once.
+    const farther = laid({ locked: true, ring: HERE, own: east(2 * APART), view: east(2 * APART) });
+    const grew = watched(farther, 2, after);
+    expect(grew.gapGrewTicks).toBe(1);
+    expect(grew.firstGapGrew).not.toBe('');
+    // A step nearer: it did not.
+    expect(watched(after, 2, farther).gapGrewTicks).toBe(0);
+    // A new lock starts its own count: the gap of the warning's last tick is not held against it.
+    expect(watched(farther, 1, before).gapGrewTicks).toBe(0);
 
     // A lock inside the ease is counted too, though no tick of it is watched yet.
     const early = newRingFacts();
