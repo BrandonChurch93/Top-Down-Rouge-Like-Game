@@ -64,7 +64,7 @@ WEAR = [('wear_a', 10.0, 3.4, 0.25, 1.0, (0.0, 0.0)), ('wear_b', 7.0, 3.0, 0.30,
 # PICK, by eye on the paths laid on the base at the wide window beside LA1: how the alpha breaks. `noises`:
 # how strong and how large (in L) each noise is that bends the path's side; `soft`: the share of the half
 # width over which the wear comes in; `rim_l`: the clear rim of the file, so that no straight edge shows.
-WEAR_LOOK = {'noises': [(0.45, 0.30), (0.22, 0.09), (0.22, 0.03)], 'soft': 1.5, 'lift': 0.25, 'rim_l': 0.12}
+WEAR_LOOK = {'noises': [(0.45, 0.30), (0.22, 0.09), (0.22, 0.03)], 'soft': 1.3, 'lift': 0.3, 'rim_l': 0.12}
 
 def sharpest():
     """The most pixels 1 L takes in any of the four windows: the sum of pipeline/art/pack.mjs (sharpest)

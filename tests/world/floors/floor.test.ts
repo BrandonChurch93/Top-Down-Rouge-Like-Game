@@ -237,6 +237,24 @@ describe('the decals: fixed to the ground, never on the tile\'s grid, thinned fi
       expect(mine / cells, kind.name).toBeGreaterThan(share - 0.05);
       expect(mine / cells, kind.name).toBeLessThan(share + 0.05);
       expect(k).toBeLessThan(DECALS.length);
+      // In stretches: where its larger squares are thick it lies at `share`, in the others at `share` times `thin`,
+      // so its cells' numbers of neighbours differ: the thickest square holds more than the mean, some hold none.
+      if (kind.stretchL !== undefined) {
+        const per = new Map<string, number>();
+        const squares = Math.floor(BIG / 2 / kind.stretchL);
+        for (const d of inside) {
+          if (!kind.frames.includes(d.frame.slice(PART.length + 1))) continue;
+          const bx = Math.floor(d.x / kind.stretchL), by = Math.floor(d.y / kind.stretchL);
+          if (Math.abs(bx) >= squares || Math.abs(by) >= squares) continue;
+          per.set(`${bx},${by}`, (per.get(`${bx},${by}`) ?? 0) + 1);
+        }
+        const all2 = (2 * squares) ** 2;
+        const full = (kind.stretchL / kind.cellL) ** 2 * kind.share;
+        const thick = [...per.values()].filter((c) => c > full * 0.75).length;
+        // about `stretchShare` of the squares are thick (a decal may sit a little over its square's side)
+        expect(thick / all2, kind.name).toBeGreaterThan((kind.stretchShare ?? 1) - 0.12);
+        expect(thick / all2, kind.name).toBeLessThan((kind.stretchShare ?? 1) + 0.12);
+      }
       // A decal's under-picture lies at its own place.
       if (kind.under) {
         const tops = all.filter((d) => kind.frames.includes(d.frame.slice(PART.length + 1)));

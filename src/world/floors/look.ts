@@ -59,7 +59,7 @@ const WEAR_ALPHA = 0.72;
  */
 export const DECALS: readonly DecalKind[] = [
   { name: 'wear', frames: ['wear_a', 'wear_b', 'wear_c', 'wear_d', 'wear_e', 'wear_b'], cellL: 4.5, share: 0.8, turns: 'any', alpha: WEAR_ALPHA },
-  { name: 'paving', frames: ['paving_a', 'paving_b', 'paving_c', 'paving_d', 'paving_e', 'paving_f'], cellL: 2.3, share: 0.95, turns: 'none', alpha: 1, under: ['wear_d', 'wear_e', 'wear_e'], underShare: 0.8, underAlpha: WEAR_ALPHA, stretchL: 6.9, stretchShare: 0.5, thin: 0.3 },
+  { name: 'paving', frames: ['paving_a', 'paving_b', 'paving_c', 'paving_d', 'paving_e', 'paving_f'], cellL: 2.3, share: 0.95, turns: 'none', alpha: 1, under: ['wear_e'], underShare: 0.7, underAlpha: WEAR_ALPHA, stretchL: 6.9, stretchShare: 0.5, thin: 0.3 },
   { name: 'stones', frames: ['stones_a', 'stones_b', 'stones_c', 'stones_d'], cellL: 3.1, share: 0.3, turns: 'none', alpha: 1 },
   { name: 'flowers', frames: ['flowers_yellow', 'flowers_violet', 'flowers_yellow'], cellL: 2.9, share: 0.34, turns: 'none', alpha: 1 },
 ];
@@ -85,8 +85,10 @@ export const KEEP: Readonly<Record<string, number>> = { high: 1, medium: 0.5, lo
 export const SHADOW_WIDE: Readonly<Record<string, number>> = { prop: 1.3, coin: 1.25, gem: 0.7, chest: 1.2, pickup: 1.2 };
 
 /**
- * The shadow's soft edge is laid as this many discs, each smaller (the sink has no soft shape). PICK: two, the
+ * Where the shared pack with the bodies' soft shadow frame does not stand (no pack on disk, a test), the
+ * shadow's soft edge is laid as this many discs, each smaller (the sink has no soft shape). PICK: two, the
  * least that is not a hard edge; a field can hold `gem_merge_over` gems and each step is one more shape.
+ * Where it stands, the shadow is that one frame (things.ts, shadowOf).
  */
 export const SHADOW_STEPS = 2;
 

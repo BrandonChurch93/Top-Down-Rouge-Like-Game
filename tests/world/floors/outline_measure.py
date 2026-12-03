@@ -9,12 +9,13 @@ research/round6/tools/mount_proof.py, `edge_score`): for every pixel of a body's
 scene really drew within 2 px of it against the nearest floor pixel that shows, after the contact shadow, as
 a ratio of linear sRGB luminance; a body's number is the 10th percentile over its contour; the line is 3.0 to 1.
 
-What it runs on today: the land's STAND-IN bodies (the scene's coded shapes with the coded outline pair), in
-the still of the real level with the painted floor at the upright phone (96.4 px a L, the measure's own
-scale) and at the three other windows. A body is found without any guess of its colours: the same moment is
-drawn once with the painted floor and once with the scene's stand-in ground, and a body is where the two
-stills are the same. Not run: the painted bodies of LA1 (none is built), and the nine fixed patches of the
-proof (the bodies stand where the run put them: every body in view is measured instead).
+What it runs on (since floor pass 4): whatever the scene draws on the ground at second 30 of the dev rider's
+own run with the land's pack standing: the painted bodies the pack holds (the Boar Raiders, the hounds), the
+stand-ins of the others, and the painted things and solids, in the four windows. A body is found without any
+guess of its colours: the same moment is drawn once with the painted floor and once with the ground alone as
+the scene's stand-in (dev/floor.ts, `ground(false)`), and a body is where the two stills are the same. A solid
+or a thing is found the same way and is no body: the rows are told apart by eye on the plate. Not run: the
+nine fixed patches of the proof (the bodies stand where the run put them: every body in view is measured).
 """
 import json, os, sys
 import numpy as np, cv2
@@ -42,7 +43,10 @@ def nearest_floor(y, visible):
 
 def measure(window, moment='crowd'):
     on = np.asarray(Image.open(os.path.join(STILLS, f'floor-{window}-{moment}-floor.png')).convert('RGB'))
-    off = np.asarray(Image.open(os.path.join(STILLS, f'floor-{window}-{moment}-standin-ground.png')).convert('RGB'))
+    # the same moment with the ground alone as the stand-in (the bodies and the things as in `on`); before floor
+    # pass 4 the still with the whole pack off, in which the bodies were the scene's stand-ins
+    alone = os.path.join(STILLS, f'floor-{window}-{moment}-painted-on-standin-ground.png')
+    off = np.asarray(Image.open(alone if os.path.exists(alone) else os.path.join(STILLS, f'floor-{window}-{moment}-standin-ground.png')).convert('RGB'))
     same = (np.abs(on.astype(int) - off.astype(int)).max(-1) == 0)
     n, lab, st, _ = cv2.connectedComponentsWithStats(same.astype(np.uint8), connectivity=8)
     m = np.zeros(same.shape, bool)
@@ -66,7 +70,7 @@ def measure(window, moment='crowd'):
     return on, bodies
 
 def main():
-    out = {'made_by': 'tests/world/floors/outline_measure.py', 'line': LINE, 'bodies': 'the stand-in bodies of the scene, as it drew them', 'windows': {}}
+    out = {'made_by': 'tests/world/floors/outline_measure.py', 'line': LINE, 'bodies': 'all the scene drew on the ground with the pack standing: painted bodies, stand-ins, things and solids', 'windows': {}}
     facts = json.load(open(os.path.join(STILLS, 'FACTS.json')))
     out['seed'], out['second'] = facts['seed'], facts['second']
     plate = sys.argv[sys.argv.index('--plate') + 1] if '--plate' in sys.argv else None
