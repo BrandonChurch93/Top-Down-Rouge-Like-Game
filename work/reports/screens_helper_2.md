@@ -1,0 +1,802 @@
+# screens_helper_2 (G2: eight menu screens), newest on top
+
+Branch `agent/screens-2`. Folders written: `src/ui/layouts/<screen>/`, `src/ui/carry/<screen>.json`,
+`src/ui/binders/<screen>.ts`, `tests/ui/binders/<screen>.test.ts`, `tests/ui/binders/g2-kit.ts` (what the G2
+tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a file says it) or UNKNOWN.
+
+## Revs (newest on top)
+
+### SCREEN ROAD 2 on 431fda14 (Dec 3, 2026, 5:36 AM MT): WORLD BOOT 3 merged, one whole trial
+
+- Holds: main 4d7e88cd (T26 LANDED; merge 78f31232) and G's WORLD BOOT 3, origin/agent/screens 0946ed4d
+  (merge 431fda14). Merged, never rebased. No code of mine moved in the two merges.
+- MEASURED in a fresh worktree of 431fda14 (trial 17, niced): `npm test` exit 0: 395 files, 395 passed, 0
+  failed, 0 skipped; 5,285 tests passed, 0 failed, 91 skipped, 11 todo; `tsc --noEmit` clean inside it;
+  `npm run build` exit 0 (0 outside addresses that could be loaded). page-check on the build, 32 PASS and 0
+  FAIL each: main_menu, title, land_view, loadout, store.
+- What moved since SCREEN ROAD 0b93eedc: tests/ui/binders/settings.test.ts no longer asks that the 51
+  `settings/packs_*` files lie under src/ui/layouts (WORLD BOOT 3 takes them to K1's src/packs/layouts/settings):
+  it binds whatever file holds no row of a setting and finds it equal to the file as it came.
+- CONTRACT 3 (src/sim/contract/README.md l.447 to l.459): no row names G2; nothing of mine is open on it.
+- K1's seam `settingsLayout(where, family, textPct)`: YES (said to K1 and to G); my binder lays no restore row.
+- CORRECTION of the two MISSING MOMENT lines below (MEASURED against research/round7/compose/layouts on
+  main): Main's lock tip IS composed (`main_menu/locked_row_tooltip_*`, `locked_row_tooltip_codex_*`), as are
+  `main_menu/view_victory`, `land_view/level_locked`, `title/first_ride_cannot_save` (the storage banner on
+  Title) and `main_menu/second_tab` (the other-tab banner on Main): composed and only not carried by
+  src/ui/layouts/CARRY.json. The Loadout's turn is truly not composed, nor the Outfitter's or the Stable's.
+
+### The composer (the lead's order of 5:22 AM MT): what I hold, and what the tool does here
+
+- The tool runs in a scratch copy (/tmp/compose; nothing written under research/). MEASURED: `make.py
+  upgrades --shape computer --no-render --no-board` gives 9 files, each byte-equal to main's;
+  `make.py refund_confirm` gives 8 files at 100%, each byte-equal to main's, and the two sideways files at
+  150% byte-equal to main's `_t150`. For that the kit must lie where the tool looks: `kit/` is
+  references/kit, and parts/parts.json names its pieces by the path of the sandbox that made it
+  (/home/user/workspace/tdr_r6/references/kit/parts/..., and four draft takes under
+  references/drafts/round-7/kit/proofs/); with those paths empty the tool still runs but an ornament's inset
+  comes out 1.5 pt off (MEASURED on refund_ipad), so a rebuilt file is proven by `cmp` against main first.
+- BLOCKER for every screen that places painted art: `research/round7/compose/art/` (`artlib.py`,
+  `art_index.json`; owner then: the art indexer) is in no tree of main (STATED by `dk/art.py` l.1 to l.20;
+  MEASURED: `ModuleNotFoundError: No module named 'artlib'` on title, main_menu, loadout, outfitter, stable,
+  store, codex_armoury, codex_bestiary, and on the Settings' two pack and save moments). Without it no moment
+  of those screens can be laid or mended. What builds today: upgrades, refund_confirm, save_notices (7
+  files of the computer), settings (20 of 22 on the computer).
+- O70, both rows are rulings, not faults (no mend, no file): (1) the refund with a saved run on the
+  sideways phone at 150% holds no wallet above the dim by research/round7/lead/g2/RULINGS-G2.md l.2324, (y)
+  step (3), which names this very file (the file's own note says `WALLET STEP 3`); (2) `nothing to refund`
+  is not drawn on the computer at 100% by PART2-CORRECTIONS-2.md l.722, P2C-121 (f): where the ten ranks are
+  in view no room is kept over REFUND. My binders take both as the files give them (MEASURED by their tests).
+
+### After the lead's mail of 4:25 AM MT on SCREEN ROAD 0b93eedc (no code moved)
+
+- MISSING MOMENT, Main's lock tip: Main is composed in two moments, `early_locked` and `saved`; none shows a
+  locked door pressed. Asked by game-plan/SCREENS-menus.md l.576 ("Selecting a locked entry opens the
+  `tooltip` part with its lock line (`menu.main.codex_lock`, `menu.main.stable_lock`; LR243)", and on the
+  upright phone "a notice plate with no pointer"). Missing: a moment of `main_menu` with the tip open over
+  the Codex and one over the Stable (say `lock_tip_codex`, `lock_tip_stable`), in the four windows. The
+  reducer holds the tip (`MainView.tip`); nothing is drawn by guess.
+- MISSING MOMENT, the Loadout's turn: the Loadout is composed in two moments, `save_a` and `focus_ride_out`,
+  both with the figure as it first stands. Asked by game-plan/GAME-PLAN-settings.md l.295, the table of
+  bindings by screen, the row "Store, Outfitter, Loadout, Stable | Turn the plinth" (45 deg a tap). Missing:
+  a moment of `loadout` with the figure turned (say `turned`), as the Store, the Outfitter and the Stable
+  have none either: on all four the turn is a field of the view and no picture of a turned figure is carried.
+- QUESTION 1 ruled: both doors locked until the app gives `account.doors`; the save's seat names what tells
+  the first boss kill and the first mutation. QUESTION 2 ruled: Level Select opens `world_map`; G moves the app.
+- K1's seam for the Settings with packs on (`settingsLayout(where, family, textPct)`: one of the 51 carried
+  `packs_` files, the restore row's state bound): YES. My binder lays no restore row and needs no change:
+  it finds a row by its setting's label on whatever file it is handed and the Save group holds none, so a
+  `packs_` file leaves the binder as K1 laid it (MEASURED: a test added to tests/ui/binders/settings.test.ts
+  binds every file that holds no row of a setting, the `packs_` files among them, under four views, with
+  its siblings and alone, and each is equal to the file as it came; 14 of 14 in that file pass). The press on `menu.settings.restore` is not the Settings reducer's (in its DEAD list): G hands it on.
+  I had begun the row in the binder (G's cut of 3:39, part 3) and took it out again unpushed; nothing of it
+  is on the branch.
+- MEASURED 4:26 AM MT, for K1 and G (tests/ui/binders/g2-kit.ts `pressable`, the file as composed in its
+  own window): the row `menu.settings.restore` is not a live control on three of the carried files:
+  `packs_restore_answer_sideways_phone_t125`, `packs_restore_answer_sideways_phone_t150`,
+  `packs_save_sideways_phone_t150`; on the other 21 files of `packs_save` and `packs_restore_answer` it is.
+  UNKNOWN why (I did not look further: the list's place of scroll is my guess).
+
+### 34638bf6 (4:10 to 4:20 AM MT, trial 16): ROAD WHOLE (reducers of Main, the Title, the Land view, the Loadout), the Store's preview places
+
+G's cut of 3:39 AM MT, parts 1 and 2. Holds origin/main 1f6cef35 (T23) and origin/agent/screens 63c54853
+(WORLD BOOT 2), both merged with no conflict. Nothing had landed after T23 when the trial ran (the lead's mail of 4:17 AM MT: main 4db6db71 moves no code,
+test or data; not merged here, so the rev measured is the rev mailed, with this report alone on top).
+
+- MEASURED, trial 16, a worktree of 34638bf60324d26ebb8a5f65462a78b8086f2f68 (`/tmp/trial`), 4:10 to 4:20 AM MT: `npm test` exit 0: plan-values --check passed, tsc --noEmit clean, vitest 286 files, 285 passed, 0 failed, 1 skipped; 3,834 tests passed, 0 failed, 42 skipped.
+  `npm run build` exit 0 (0 outside addresses in dist/). `node tests/app/page-check.mjs stills bound only=<screen>`: main_menu, title, land_view, loadout, store each 32 PASS, 0 FAIL, exit 0; I looked at the wide stills of the Loadout (save_a) and Main (early_locked).
+- MEASURED, trial 15 (on 84501dba, before the merge of WORLD BOOT 2; 3:59 to 4:09 AM MT): `npm test` exit 1,
+  284 files, 282 passed, 1 failed, 1 skipped; 3,819 passed, 1 failed, 42 skipped. The one red was MY TRIAL'S
+  FAULT, not the rev's: I had cleared the worktree with `rm -rf out`, which deletes three tracked files
+  (`out/psnr/test-scene-wide-frame-120.png` among them), and `tests/tools/hostcheck.test.ts` reads that
+  picture. With `git checkout -- out` the file's 17 tests passed. Trial 16 clears `out/work` and `dist` only.
+  Build exit 0; page-check main_menu, title, land_view, loadout, store: 32 PASS, 0 FAIL each.
+- MEASURED, mutations (each one line of the binder changed, its test file run, then put back): 13 tried, 13
+  red. Main: a locked door opens its screen (1 red); a door never shown locked (2); Level Select opens the
+  Land view (2). Title: RIDE on a returning profile (1). Ride: a saved ride replaced with no prompt (2).
+  Land view: a locked seal picks (1); START rides the level to win next and not the pick (survived the
+  first time, a case added, then 1 red); the lane's frontier is the pick (6). Loadout: `Owned` not laid (1);
+  a won mount keeps its padlock (1); RIDE OUT with another mount (1); a locked mount takes no focus (5).
+  Store: the two preview places swapped (1).
+
+WHAT IT HOLDS.
+- `src/ui/binders/title.ts` (new): `screens`, a `bind` that lays nothing (the Title shows no wallet and no
+  record; every file stands as composed, with a view and with none), `TitleView { fresh, run }`,
+  `viewOf`, `momentOf` (`first_ride`, `returning_main`), `press`: RIDE on a fresh profile is the deed
+  `ride` of the first ride, then the ride's screen; MAIN MENU on a returning profile opens `main_menu`; Back
+  is a stay (SCREENS-menus.md l.575: "In-game Back stays here"). The Title's weight: the binder and what it
+  reads (`g2/ride.ts`, `g2/deeds.ts`, `g2/account.ts`) import nothing of `src/sim` or `src/app` by value;
+  the test reads their import lines. The first ride is read from src/data (the first level of the first
+  land, the first starter, the first mount) and the test holds it equal to the rules' `firstRideStart`.
+- `src/ui/binders/main_menu.ts` (new): `MainView { gold, open, run, doors, tip }`; `show` lays the wallet,
+  the land line and each earned door locked or open (the composed locked door's state); with no view of the
+  road the file stands as composed. `press`: Level Select opens `world_map` (l.576; the app today opens
+  `land_view`, src/app/core.ts l.384), Upgrades, Store, Stable, the Codex on the first of
+  `codex_armoury.ts`'s `TABS`, the Resume card `resume_panel` where a ride is saved; a locked door opens its
+  lock tip and no screen; Back closes an open tip (a stay) and else leaves (null).
+- `src/ui/binders/land_view.ts` (the frame's file; added, nothing taken out): `LandView { gold, land, level,
+  cleared }`, `frontierOf`, `isOpenLevel`, `momentOf`, `show`, `viewOf` (the opener's `with: { land }` from
+  the World Map's ENTER), `press`: a seal of an open level picks it; START opens `loadout` `with: { level }`
+  as the rules name a level. `bind` with no view is as before (its body is now `lay`, shared with `show`).
+- `src/ui/binders/loadout.ts` (the frame's file; added): `LoadoutView`, `STARTERS`, `tileControl`, `show`
+  (a mount won and not ridden open, the focus line with Equipped, Owned or the lord to beat, a starter owned
+  and not equipped as `Owned`), `viewOf` (the opener's `with: { level }`), `press`: RIDE OUT the deed `ride`
+  `{ level, starter, mount }` then the ride's screen; a starter owned the deed `equip_starter`, one not owned
+  opens `buy_confirm` over the Loadout; a mount won the deed `equip_mount`, a locked one takes the focus;
+  the two arrows turn; OUTFITTER opens `outfitter`. `bind` with no view is as before.
+- `src/ui/binders/g2/ride.ts` (new): `firstRide`, `rideDeed`, `rideStep`: where a ride is saved, a Ride
+  opens `abandon_confirm` `with: { road: 'ride', ride }` instead of the deed (SCREENS-menus.md l.578:
+  "confirm from Ride starts the requested ride"). `g2/deeds.ts`: `DEED.ride`, `DEED.equipStarter`, seven more
+  `OPENS`. `g2/change.ts`: what `equip_starter` changes. `g2/account.ts`: `rides` read off the save's
+  Account, `doors` (a HOLE, below), `openLevel`, `clearsOf`, `levelName`.
+- `src/ui/binders/store.ts`: `previewPlaces()` and `previewOn(elements)` (the prober's ask; mailed to
+  /root/sandbox_prober 3:58 AM MT, taken 4:00): the weapons' tab in the medallion, each look tab on the
+  plinth; the test holds the first against the second on every composed file of the Store.
+- Tests: `tests/ui/binders/title.test.ts` (10), `main_menu.test.ts` (12), `land_view-road.test.ts` (10),
+  `loadout-road.test.ts` (12), one more in `store.test.ts`; `g2-kit.ts` gains `look`, `contextOf`,
+  `boundOf`, `importsOf`. DEAD lists: `settings` (the gear is the app's), `pause` on the Title's
+  `first_ride_starting` (the run's), `back` where it leaves the screen.
+
+PICKS 26 to 32 (7; each marked in its file).
+- PICK 26 (`src/ui/binders/title.ts` l.32; exact-rules l.141, I1, names "a fresh profile" and "a returning
+  profile" and not what tells them apart): fresh until the save's count of rides begun is over none.
+- PICK 27 (`main_menu.ts` l.81; SCREENS-menus.md l.586 names no tab the Codex opens on): the first tab of
+  the Codex's own list (`codex_armoury`).
+- PICK 28 (`main_menu.ts` l.87; l.587 "closes on the next tap" does not say whether that tap is also taken):
+  a press on another control puts the tip away and is taken; on the same locked door it only closes.
+- PICK 29 (`land_view.ts` l.240; l.582 names no level the panel opens on): the level to win next of the
+  land; its last where all are won.
+- PICK 30 (`land_view.ts` l.254; l.582 "A locked level shows `Win the level before` ... in place of
+  `START`", but no file is composed with a locked level picked and a locked seal is no live control): a
+  locked seal takes no press.
+- PICK 31 (`loadout.ts` l.164; the lead's ruling of 1:37 AM MT): `Owned` on a starter's tile stands on the
+  line of `Equipped` (GAME-PLAN-text.md l.550, l.551: the same room, the shorter word).
+- PICK 32 (`loadout.ts` l.237; l.583 "Choose starter, mount"; LR441 "applies from the next ride started"):
+  a choice on the Loadout is the deed that equips, and the screen stays.
+
+HOLES AND NOT DONE.
+- HOLE: the account keeps no flag of the first boss kill or the first mutation (exact-rules l.145, I3).
+  `Kept.doors` (`g2/account.ts` l.42) is given by the app until the save keeps it; not named: both locked.
+- Main's lock tip is held in the view and not drawn: no file of Main is composed with the `tooltip` part or
+  the notice plate of l.576. The Resume card's lines are the Resume panel's to lay; `menu.main.view_victory`
+  is composed nowhere.
+- Land view: the lock line `menu.land.level_lock` in place of START (PICK 30). The backdrop is the composed
+  land's for every land.
+- Loadout: the turn is held and not drawn (no turned figure composed); the found weapons row stays as
+  composed (`found none`); the rider's look is not read.
+- The app is not wired to these four reducers by me (src/app is G's): its hard-wired presses of
+  src/app/core.ts l.384 to l.386 stand until G's road takes the reducers. When it does, Level Select goes
+  to the World Map and tests/app/flow.test.ts l.492 (level_select -> land_view) is G's to move.
+- Cut 3 (the Save group's restore row): waits for agent/packs on main; the prober named the seam
+  (`packPages.restoreRow(where)`, `pressRestoreRow()` of src/app/doorways/pack-pages.ts).
+
+### f375f460 (3:25 to 3:36 AM MT, trial 14): SCREEN remap_keys, TURN (Store, Outfitter, Stable), SETTINGS 125/150
+
+Holds origin/main fa0ae7a1 (T22), origin/agent/screens 41445866 and the walk's four files of agent/capture
+47ac0ba7, all merged or taken with no conflict.
+
+- MEASURED, trial 14, a worktree of f375f460 (`/tmp/trial`), 3:25 to 3:36 AM MT: `npm test` exit 0 (plan-values
+  --check, tsc --noEmit, vitest): 267 files passed, 1 skipped; 3,667 tests passed, 0 failed, 42 skipped.
+  `npm run build` exit 0. `node tests/app/page-check.mjs stills bound only=<screen>`: store 32 PASS, 0 FAIL,
+  exit 0; settings 32 PASS, 0 FAIL, exit 0; remap_keys 30 PASS, 2 FAIL, exit 1.
+- The 2 FAIL of remap_keys are the two phone windows: "0 screen moments shown by id and moment". The composed
+  source of remap_keys has files for the computer and the iPad only (18 files a Text size, none for a phone),
+  and the check asks for one moment at least in every window. Wide: 9 moments shown, each bound with no
+  fault; iPad the same. The check is G's (`tests/app/page-check.mjs` l.72): told G, my pick is a NOTE where a
+  screen has no file for a window. Not part of `npm test`.
+- MEASURED, trial 13 (on 1b68a5a1, before the walk's files; it held 83c5599a): `npm test` exit 1, 259 files,
+  258 passed, 1 failed (the walk's test below); 3,553 passed, 1 failed, 33 skipped; build exit 0; page-check
+  outfitter 32 PASS, stable 32 PASS, store 32 PASS, settings 32 PASS, each 0 FAIL; remap_keys as above.
+- LOOKED AT (3:25 AM MT), one sheet of four wide bound stills of trial 13: `remap_keys/capture` (the prompt
+  over the dimmed list), `controller_caps_playstation` (the two marks drawn in the legend's caps),
+  `remap_keys/swap` (the two swapped rows on their plates), `store/preview_turned`.
+- SEEN once, not mine: `tests/ui/binders/codex_bestiary.test.ts` (screens_helper_3's) timed out at its 5 s
+  limit in a run of `tests/ui/binders/` beside trial 13; green in trial 14 alone.
+
+THE WALK'S RED, AND HOW IT ENDED. Mailed as a blocker at 3:06 AM MT; the lead ruled at 3:12 (a composed
+moment neither list names is a marked row of the walk; nothing weakened); the capture owner mended it in
+agent/capture 47ac0ba7 and said at 3:24 to take four files byte for byte. f375f460 is that and no more:
+`tools/lib/walk-list.mjs`, `tools/walk.mjs`, `tests/capture/walk.test.ts`, `tests/capture/walk-record.test.ts`,
+MEASURED equal to origin/agent/capture (`git diff --stat`, no line). They are not mine; G's WORLD BOOT 2
+takes the same four. What the red was:
+`tests/capture/walk.test.ts`, "sets the
+composed screens against the plan's two lists" (l.131 to l.135), asks that every moment a carried folder
+holds is a moment `src/data/ui/screens_menus.json` names for the screen. The composed source of remap_keys
+holds nine moments; the plan's list holds six. Not named by the plan: `capture_pad`,
+`controller_caps_playstation`, `controller_caps_nintendo`. G's carry (`src/ui/carry-screen.mjs`) takes a
+folder whole and CARRY.json is not mine, so I cannot leave the three out; the walk test is the capture
+owner's. My pick: the walk test lists such moments (as it lists `unplanned` screens) and does not fail.
+
+#### CUT 1 of G's mail of 2:53 AM MT: remap_keys carried (43324976), its binder and reducer (b1847301)
+
+- `node src/ui/carry-screen.mjs remap_keys`: `src/ui/layouts/remap_keys/` (9 moments, 54 layouts with the
+  two larger Text sizes), `src/ui/carry/remap_keys.json`. MEASURED (the five files fit, fit-measure, carry,
+  carry-screen, touch): 99 passed, 1 skipped; remap_keys 2,712 words measured, 0 misfits; 12 pictures
+  measured by box, 0 faults.
+- LENT changes in G's files, all in 43324976, as G's mail allows ("say which lines ... or lend: your pick"):
+  `tests/ui/fit.test.ts` (an element whose whole word is marks the face lacks is a picture drawn by code:
+  measured by its box, counted apart), `tests/ui/fit-measure.test.ts`, `tests/ui/fit/face-widths.json`
+  made again by `face-widths.py` (eight marks more; the face holds the four arrows, the square and the
+  triangle; it lacks the cross and the circle; no width of before changed).
+- The two picture caps, for G's PICK comment: elements `cap ✕` and `cap ○`, children of `key legend`, in
+  `controller_caps_playstation_<computer|ipad>[_t125|_t150].json` (12 caps in 6 files).
+- `src/ui/binders/remap_keys.ts`, `screens = ['remap_keys']`:
+  - `RemapView { device, keys, prompts, listening, swapped }`. **The field that says "listening for
+    <action>" is `view.listening`: `{ action, slot } | null`.** The inputs call `heard(view, key)`.
+  - `viewOf(bindings, was?)`: the open list and the listening slot stay; a swap is read off the bindings
+    (exactly two actions of the open list changed since the view before); with nothing changed the marks
+    stay; a press takes them off.
+  - `press`: a slot (`slot:<action>:<n>`) starts listening (stay); while a slot listens only CANCEL and
+    Back are taken (stay, closed); Back at rest is null (the screen is left); RESET TO DEFAULTS is the deed
+    `{ type: 'reset', device }` then stay; a tab is a stay on the other device, null on the open one.
+  - `heard(view, key)`: the deed `{ type: 'bind', device, action, slot, key }` then stay; the key the slot
+    holds already closes the prompt with no deed; null at rest.
+  - `bind`: with no view the file stays as composed, with its slot controls set. With a view: the sibling's
+    whole list where the device or the family of caps differs; the prompt of `capture` / `capture_pad` with
+    the action's key as its head; each key on the composed cap of the same word; a swapped pair on the
+    composed selected plates.
+- Rows come from `planTable('GAME-PLAN-settings')` (the key table) and `settings.json`; no key is typed.
+- PICKS (2, marked in the code): 23. `viewOf`: with no view before, the list is the keyboard's
+  (GAME-PLAN-settings.md l.309). 24. `capFor`: a key no composed cap bears is shown on the square cap where
+  it is one mark, else on the widest composed cap of the device (the lead's ruling of 1:37 AM MT; l.303
+  names no list of the keys a slot may hold). Its fit is OWED to a test over the keys the inputs can hand.
+- MEASURED teeth (`tests/ui/binders/remap_keys.test.ts`, 13 tests): the head's box not widened, 1 red; the
+  caps not laid, 3 red; the list pressed under the prompt, 1 red.
+- NOT DONE / OWED:
+  - "clear": no composed control and no plan line gives a slot a way to be emptied; not bound.
+  - The swap on a clash is the save's to make: which actions share a screen is in no data view, and the
+    defaults themselves repeat keys (`S` is move_down and skip; `LB` is hold and previous_tab). The binder
+    shows a swap once the bindings show it.
+  - No composed keyboard list with tabs and no controller list without; the key legend's show and hide by
+    the attached device is not bound.
+  - The iPad `key_caps` file is laid with the legend (its rows stand lower): a sibling of it is not a
+    like-for-like list.
+
+#### CUT 2 of G's mail: Turn left / right on the Store, the Outfitter and the Stable (de4a56f2)
+
+- `src/ui/binders/g2/turn.ts`: `TURN { left: 'turn_left', right: 'turn_right' }`, `turnStepDeg()`,
+  `turnOf(view)`, `turned(turn, control)`, `turnView(view, control)`, `TURNED`, `turnedOn`, `showTurn`.
+- What turns and by how much, STATED by the plan: GAME-PLAN-settings.md, the table of bindings by screen,
+  the row "Store, Outfitter, Loadout, Stable | Turn the plinth": "tap the two curved gold arrows (45 deg per
+  tap)", "`[` and `]` (or `J` and `L`) step 45 deg left/right", "`LT` and `RT` step 45 deg left/right". The
+  step is read by name (`proseNumber('reduce_motion_plinth_snap_deg')`); the test reads the row itself and
+  holds the data's number against every step the row names.
+- `turn?: number` on `StoreView`, `OutfitView`, `StableView`: degrees to the right of the front; absent is
+  the front. `press` gives a stay with the turn stepped; `viewOf` keeps `was.turn`.
+- PICK 25 (`turned`; the row names the step, not what a turn is counted from nor whether a pick or a tab
+  sets it back): counted to the right of the front, round and round; kept through a pick and a tab, so the
+  same press the other way undoes it. The easiest to undo: one optional field, no deed.
+- What the composed files can show: the Store alone has a composed moment of a turn (`preview_turned`: the
+  element `PLACEHOLDER TURNED` in the picture's place; the art of a turned figure is owed). The Store's
+  binder lays that stand-in while the turn is not the front, and the picked thing's picture at the front.
+  With no sibling at hand the file stays.
+- NOT DONE / OWED: the Outfitter and the Stable have no composed moment of a turn: the field is held and
+  nothing is shown. The arrows are not drawn on the Store's weapons tab (`tab_weapons`, `new_badge`,
+  `weapons_found_none`), nor on `focus_tab_stock_buy` and `preview_turned` of the sideways phone (STATED by
+  the files; `preview_turned_sideways_phone` still holds the stand-in).
+- MEASURED (`tests/ui/binders/g2-turn.test.ts`, 7 tests, and the three screens' tests: 77 passed). Teeth,
+  one change at a time: the step read from the wrong name, 1 red; the stand-in never laid, 1 red; left
+  turning right, 4 red.
+- `turn_left` / `turn_right` are off the DEAD lists of the three screens' tests.
+
+#### Settings at 125% and 150% (64fced3d), the lead's mail of 2:42 AM MT
+
+- The mend the lead asked for (the forced Screen shake row takes the sibling moment's whole list: box,
+  height, every row) was already in 43281f22. New in 64fced3d is its test at each larger Text size, a
+  window family at a time: Reduce Motion going active lays the forced moment's whole list, read against the
+  composed file; no row stands on the row under it; every word of every row fits its room; and the one row
+  alone WOULD stand on the row under it (the test holds that too, so it cannot pass by doing less).
+- Teeth, MEASURED when the test was written (my notes of that run; not run again for this report): four
+  changes of the binder, one at a time, each red.
+- PICK 21 revised (l.93; the lead's ruling of 1:37 AM MT): where a list has no composed forced row, the
+  plain row is dim, at none, its value in its own form. The words `menu.settings.shake_reduced` are not
+  laid there: MEASURED then by the fit test's judge (my notes of that run), they misfit the value box in all 18 such files (iPad at
+  100%: 185.8 wide in a box of 58). OWED: a composed forced row for those lists.
+- The lead's Q2: the pick stands (the app sets Flashing to Reduced when Reduce Motion goes active; the
+  binder shows what it is given; the settings table, L93).
+- Trial 11 on 64fced3d, MEASURED: `npm test` exit 0, 221 files passed, 3,072 passed, 0 failed, 34 skipped;
+  build exit 0; `page-check stills bound only=settings` 28 PASS, 0 FAIL. It does not hold d8ad8b5b.
+
+#### Kept from the save's Account (402378a2), and the road of c37771d1 (1b68a5a1)
+
+- `src/ui/binders/g2/account.ts`: the fields of `Kept` are typed from `Account` and `Receipt` of
+  `src/app/save/account` by `import type` (the one import of src/app under src/ui/binders; no value import).
+  `run`, `revealed`, `fresh` stay holes until agent/saves 0d51742 is on main.
+- `g2/view.ts` reads `ctx.view` with no cast. `back` now goes to the reducer first: none of my eight
+  screens holds a panel or a pick that closes, so each answers null (the screen is left); remap_keys
+  answers a stay while a slot listens. The DEAD lists' reason for `back` says so.
+
+### 43281f22 (2:30 AM MT): G's cut of 2:16 AM MT: CUT A the Settings' rows, CUT B the view of the road
+
+- Holds origin/agent/screens 9192ba96 and origin/main d3960359, both merged (no conflict).
+- MEASURED in a fresh worktree of 43281f22 (`/tmp/trial`), 2:30 to 2:39 AM MT: `npm test` exit 0 (plan-values
+  --check, tsc --noEmit, vitest): 219 files passed, 3047 tests passed, 0 failed, 34 skipped. `npm run build`
+  exit 0. `node tests/app/page-check.mjs stills bound only=settings`: "all passed", exit 0; 98 stills named
+  `--settings--<moment>--bound.png`. `npx vitest run tests/ui/binders/`: 36 files, 342 passed.
+- MEASURED, the teeth of the Settings test: eight changes of the binder, one at a time, each turned the test
+  red (the toggle's word not laid; the slider's share not laid; the slider's words not laid; the toggle's side
+  turned; the stepper's `at_end` not laid; the stepper going round its ends; the forced list not taken; the
+  reason line not left out).
+- LOOKED AT (2:39 AM MT), one sheet of four bound stills: wide `slider_forced_zero` as composed and bound (the
+  new values hold no Reduce Motion, so the bound still shows the plain list: Screen shake 100%, Flashing On,
+  Reduce motion Auto), iPad the same, upright phone `stepper_choice` bound. The painter draws no toggle, no
+  slider and no stepper's arrows yet (G wires it): the stills show the words only.
+
+CUT A, new files: `src/ui/settings-rows.ts`, `src/ui/binders/settings.ts`, `tests/ui/binders/settings.test.ts`.
+
+- `settings-rows.ts`: `settingRows()`, the 32 rows of the table L26 of `planTable('GAME-PLAN-settings')`, in the
+  plan's order, each `{ setting, group, unit, default, kind }`. `range` (8 rows: least, most, step, decimals of
+  the step), `choice` (22 rows: the choices in the plan's order; `flag` on the 10 whose Unit is `flag`), `other`
+  (2 rows: `key_bindings`, `language`). The default is `settings[<name>].value`. Helpers: `settingRow`,
+  `choiceAt`, `choiceValue` (a number where the plan writes one), `isChoice`, `flagWords` (on, off), `onStep`,
+  `shareOf`, `atShare`. No number typed: the range is read by the plan's own form `<least> to <most>, step <step>`.
+- `binders/settings.ts`, `screens = ['settings']`:
+  - `SettingsView { values, calm }`; `viewOf(values, was?)` gives every setting of the table, a missing one at
+    its default, `calm` kept from `was` (false with none). `isCalm(view)`: the setting's own on or off wins,
+    else `view.calm` (GAME-PLAN-settings.md l.89). `isDim(view, setting)`.
+  - `bind` finds a row by its label's key and lays: a toggle's `on` and its word; a stepper's `text_key` (and
+    `vars`), `at_start`, `at_end`; a slider's `value` (its share) and its words. `control`: the toggle's row,
+    the stepper, the slider, each `setting:<name>`.
+  - `choiceWords(row, choice)`: `menu.settings.choice.<word>`; else the one key ending `_<word>` (the word as
+    written, then as its number: `delay_0`); else the one key whose words hold `{<unit>}`, filled with the
+    choice as the plan writes it (`{ s: "0.35" }`).
+  - A slider's words: the file's own sample with its number the value's, to the step's decimals; a value the
+    sample already says leaves the element as the file has it (the key `menu.settings.choice.text_100` stays).
+  - `press(view, control, along?)`: a deed `{ type: 'set', setting, value }`, then stay; null where the row is
+    dim or the value would not change. `setting:<name>` turns a toggle, or sets a slider at `along`;
+    `setting:<name>:less|:more` step a stepper and a slider.
+  - Reduce Motion: where `isCalm` and the file's Screen shake row differ, the list (`display rows`) takes the
+    children, the box and the `content_h` of the sibling moment (`slider_forced_zero`, or `group_display` the
+    other way), keeps its own `scroll`, and each row keeps its own `focus` and `part`. FOUND: the one row is
+    not enough. At 125% and 150% the forced row is taller (its words wrap) and every row under it stands lower,
+    and the list's box and height change (computer t125: the row 69 against 95 high).
+  - Hold click to steer (LR399): dim, with the reason line, unless Mouse control is at Steer; then the row and
+    its toggle are live and the reason line is hidden, its place left empty.
+- The proof (`settings.test.ts`, 12 tests over all 302 files of the folder):
+  - every file is the binder's showing of the values read off the file itself (deep equal to the file);
+  - bound with the defaults, every file is the file but for the rows whose sample is not the default, which
+    then say the default. Those rows, by moment: `stepper_choice` damage_numbers, frame_cap;
+    `slider_forced_zero` screen_shake_pct, flashing, reduce_motion; `text_size_125` and `text_size_150`
+    text_size_pct. Every other row of every file shows its default as composed;
+  - each toggle turned and turned back; each stepper walked to its last choice and back, null at both ends;
+    each slider set at none, stepped to all (the count of steps is the plan's), null at both ends; after each
+    press the row reads the new value and every other row what it read (Reduce Motion alone changes another
+    row: Screen shake);
+  - every live control of every composed moment (100%) is a row's and taken, or a stepper's arrow at the end
+    its value stands at, or named DEAD.
+- DEAD (the frame's): `back`, `pause`, the six tabs, the Save group's (`menu.settings.export`, `import`,
+  `delete`, `credits`, `restore`, `menu.save.export_btn`, `retry`, `take_over`), and
+  `menu.settings.key_bindings.label` (REMAP KEYS: no composed screen of the key view).
+- OWED: `focus_group_tab` and `focus_rail_and_row` on iPad and the two phones (the list beside a touch
+  device's key legend) are of another shape than `group_display` and have no composed forced row. There,
+  under Reduce Motion, the plain row is dimmed where it stands, at none, with `menu.settings.shake_reduced` in
+  the plain row's value box. NOT MEASURED: whether those words fit that box.
+- A STEPPER'S ARROW AT ITS END is drawn live by compose (it does not read `at_start` / `at_end`); the reducer
+  gives null there. For G: dim the arrow by those two fields.
+
+CUT B, the eight binders: `bind` shows `ctx.view` where the road gives one (`src/ui/binders/g2/view.ts`,
+`viewIn<V>(ctx)`, a cast until BindContext names the field), else the new save's as before.
+`tests/ui/binders/g2-view.test.ts` (9 tests): on every file of each of the eight screens, `bind` with a view
+of the fixture's account (`keptOf(saveA())`, the screen's own `viewOf`) equals the screen's `show` of that
+view, and differs from the bind with no view.
+
+Also in this rev, new files of mine, asked by no one: `src/ui/binders/g2/change.ts`, `change(account, deed)`,
+the account after each deed of the eight screens as code (pure; null where refused), and
+`tests/ui/binders/g2-road.test.ts` (5 tests), which walks press, deed, change and viewOf across the screens:
+Store to prompt to purchase to Owned; the forge bought to its cap, refunded to the coin; a look bought and worn;
+a mount ridden and the cloths walked round. MEASURED teeth: two changes of `change`, each red.
+
+PICKS of this rev (4), each marked in the code with its plan line:
+19. `settings.ts` press: a stepper and a slider stop at their ends (GAME-PLAN-settings.md l.26 to l.58 names no
+    way round; the files mark `at_start`, `at_end`).
+20. `settings.ts` bind: the reason line of Hold click to steer is left out while the row is live, its place
+    kept (l.50, LR399).
+21. `settings.ts` lay: the forced Screen shake row on a list with no composed forced row (l.93; the lead's
+    ruling of 1:37 AM MT).
+22. `g2/change.ts`: an account with no loadout that equips a mount takes the first ride's starter
+    (GAME-PLAN-exact-rules.md l.143, I2).
+
+NOT DONE:
+- The save's `Account` type in `g2/account.ts`: `src/app/save/` is not on main d3960359 nor on agent/screens
+  9192ba96 (it is on agent/saves). MEASURED on a scratch file (2:14 AM MT, not committed): the Account of
+  agent/saves b8e2ce34 is assignable to `Kept`. The save agent's mail of 2:32 AM MT names the filled holes
+  (agent/saves 0d51742: `revealed`, `fresh`, `last_land`, `pending`, `saves.hasRun()`); I swap when it lands.
+- Flashing under Reduce Motion (l.93, the table L93: "Defaults `flashing` to `reduced`"): the binder shows the
+  value it is given; no press changes two values. See QUESTIONS.
+- The turn arrows (store, outfitter, stable): DEAD still.
+
+QUESTIONS, each with my pick:
+- Q2. Who sets Flashing to Reduced when Reduce Motion goes active: a second value of the save, or the effect
+  alone with the row left at On? The composed `slider_forced_zero` shows Reduced. PICK: the app sets the value
+  when Reduce Motion goes active and the player's is On; the binder stays a showing of the values.
+
+### aec25dbc (2:06 AM MT): a10c6589 with main d3960359 merged (T21 LANDED), no conflict
+
+- MEASURED in a fresh worktree of aec25dbc (`/tmp/trial`), 2:06 to 2:14 AM MT: `npm test` exit 0 (plan-values
+  --check, tsc --noEmit, vitest): 215 files passed, 2967 tests passed, 0 failed, 34 skipped. `npm run build`
+  exit 0. Nothing of mine changed by the merge; the stills were not drawn again on this rev.
+
+### a10c6589 (committed 1:55 AM MT): the reducers of the eight (press, viewOf), G's cut of 1:39 AM MT
+
+- Holds origin/agent/screens e7b19fda (road.ts, openLive, `stills bound`) and origin/main 3da29541, both merged.
+- MEASURED in a fresh worktree of a10c6589 (`/tmp/trial`): `npm test` exit 0 (plan-values --check,
+  tsc --noEmit, vitest): 195 files passed, 2613 tests passed, 0 failed, 32 skipped. `npm run build` exit 0.
+  `node tests/app/page-check.mjs stills bound only=<screen>`, each of the eight: "all passed", exit 0; 243 stills
+  named `--bound.png` (world_map 26, mount_won 16, upgrades 36, refund_confirm 8, store 60, buy_confirm 28,
+  outfitter 33, stable 36). `npx vitest run tests/ui/binders/`: 33 files, 316 passed.
+- LOOKED AT (2:08 AM MT), the bound stills (the moment's file with the new save laid over it), one moment a
+  screen in the four windows, 8 sheets: world_map `fully_open` (every count 0/10, wallet the mark of no value,
+  ENTER live on the first land), mount_won `longest_name`, upgrades `maxed_and_owned` (rank 0 of 5, BUY and
+  REFUND dead, "Need – more gold."), refund_confirm `refund_with_saved_run` (0 gold back; the saved run's line
+  is hidden and its cream plate stays empty: that file is not the new save's moment, `momentOf` names
+  `refund`), store `focus_tab_stock_buy` (the first armour OWNED, no BUY), buy_confirm `found_weapon_over_store`
+  (the first weapon for sale, its price, no found-weapon line), outfitter `owned_equip` (the start's armour
+  EQUIPPED, EQUIP hidden, its cream foot bar empty as found before), stable `mutation_preview` (the start's
+  mount Equipped, no pip filled). Every picture is a stand-in box or ring. The other bound stills are drawn and
+  NOT looked at. A still of a view after a press (openLive with a view of mine) is NOT DONE: the road is G's.
+- New files: `src/ui/binders/g2/account.ts` (`Kept`: the part of the save's account the eight read, by the
+  save's own names, so the real account is handed in as it is; a binder imports nothing of src/app),
+  `src/ui/binders/g2/deeds.ts` (`DEED`, `INTO`, `OPENS`). Neither is a binder (bound.ts globs `./binders/*.ts`).
+- Every binder of the eight now also exports `viewOf(account: Kept, was?: View): View` and
+  `press(view, control): Step<View> | null` (src/ui/road.ts). Pure: no account is written.
+- `with` of an `open` step is the opened screen's own view (its `was`): the road calls the opened screen's
+  `viewOf(account, step.with)`. For the Land view (G3's) it is `{ land: <land code> }`.
+
+| Screen | Control | Step |
+|---|---|---|
+| world_map | `menu.map.land.<code>` | stay: the land picked (open or locked), the fog's lifting over |
+| world_map | `menu.map.enter` | open `land_view` with `{ land }`; null on a land not open |
+| mount_won | `menu.mount_won.continue` | back |
+| upgrades | `menu.upgrades.<kind or single>` | stay: the row picked |
+| upgrades | `menu.upgrades.buy` | open `buy_confirm` with `{ over: 'upgrades', forge }`; null short of gold, maxed, owned |
+| upgrades | `menu.upgrades.refund` | open `refund_confirm` with `{ forge, savedRun: false }`; null with nothing bought |
+| refund_confirm | `menu.upgrades.refund.confirm` | deed `refund`, then back |
+| refund_confirm | `menu.common.cancel` | back |
+| store | `menu.store.tab_<tab>` | stay: the tab open on its first thing (the tab already open: unchanged) |
+| store | `menu.store.item.<id>` | stay: the thing picked; null for a thing not of the stock shown |
+| store | `menu.store.buy` | open `buy_confirm` with `{ over: 'store', store }`; null unless for sale and paid by the wallet |
+| buy_confirm | `menu.store.buy.confirm` | deed `buy`, then back; null where the wallet does not pay or there is no price |
+| buy_confirm | `menu.common.cancel` | back |
+| outfitter | `menu.store.tab_<tab>` (the five of looks) | stay: the tab open on its first look |
+| outfitter | `menu.outfitter.look.<id>` | stay: the look picked |
+| outfitter | `menu.outfitter.equip` | deed `equip_look`, then stay; null unless the look is owned and not worn |
+| stable | `menu.stable.mount.<id>` | stay: the mount in the stall |
+| stable | `menu.stable.line.<line>` | stay: the next stage previewed (none, 1, 2, 3, none), the legend on that line |
+| stable | `menu.stable.equip` | deed `equip_mount`, then stay; null unless the mount is won and not ridden |
+| stable | `menu.stable.cloth:less`, `:more` | deed `equip_look` (the cloth before or after, round the ends), then stay; one cloth alone: stay |
+
+DEEDS (for the save: `saves.changeAccount`), each with its fields:
+
+- `buy`: `thing` (id), `price` (gold), `into` (`unlocks.weapons` | `unlocks.cosmetics` | `ranks` | `purchases`:
+  where the account keeps it), and for a rank `rank` (the rank it is then at). The change: gold less the price;
+  the thing pushed onto the list `into` names, or `ranks[thing] = rank`.
+- `refund`: `gold` (all that was spent at the forge). The change: gold more by it; `ranks` and the three single
+  purchases of `purchases` emptied (exact-rules l.199 I8, l.232 J26).
+- `equip_look`: `kind` (the account's key of `look`: the catalogue heading's last words), `look` (id). The
+  change: `look[kind] = look`. Asked by the Outfitter's EQUIP and by the Stable's cloth arrows.
+- `equip_mount`: `mount` (id). The change: `loadout.mount = mount` (a new account's `loadout` is null: the app
+  makes it with the first ride's starter).
+
+DEAD (live on a composed moment, not taken, named in the test with its reason):
+
+- `back` (world_map, upgrades, store, outfitter, stable): the road's own.
+- `turn_left`, `turn_right` (store, outfitter, stable): the arrows that turn the figure; the art carried is one
+  still (SCREENS-menus.md l.369 "does not show how the arrows move through angles"), so no turn can be shown.
+  NOT DONE.
+
+HOLES of the save's account (agent/saves b8e2ce34, `Account`), each read where the app gives it, else kept from
+the view before:
+
+- No saved ride (the run save is its own record): refund_confirm reads `account.run` (the app adds it), else
+  `was.savedRun`, else none.
+- No reveal flag of a found weapon (exact-rules l.71 E3: revealed is not bought; `unlocks.weapons` is what
+  is bought): the Store reads `account.revealed`, else `was.revealed`, else none. Without it a found weapon
+  never comes to the Store's stock.
+- No list of the things not yet seen (the NEW badge): `account.fresh`, else `was.fresh`, else none.
+- No land last ridden (the knight of the World Map): PICK 15.
+- `pending` is `Json[]` with no shape: the land whose fog lifts and the mount won are the opener's to name
+  (`was.lifting`, `was.mount`).
+
+`keptOf(fixture)` turns G3's fixed account (`src/ui/binders/fixtures/account.ts`) into the save's shape
+(wallet, every level before the open one cleared, the saved run), so both stand-ins read as one.
+
+Changed of the earlier binders: `StableView` gained three optional keys (`owned`: the mounts the account holds,
+a mount held is won; `looks`, `deeds`: by them the cloths the stepper walks); `store.ts` exports `kindOf(tab)`.
+No `show` changed what it says: the earlier tests pass unchanged.
+
+Tests (one describe a screen, "the road of ..."): every control a composed moment leaves live, on every carried
+file of the three Text sizes shown with the view read off the file, is taken by `press` or is in DEAD
+(`pressable`, `unanswered` of `tests/ui/binders/g2-kit.ts`: the file composed in its family's window, the
+controls `enabled`); each step by its case; `viewOf` of an empty account is the new save with a wallet, and of
+an account with things; the view made again after a deed no longer offers the deed.
+
+### b4cc9af8 (committed 1:30 AM MT, measured by 1:36 AM MT): store, buy_confirm, outfitter, stable (all eight bound)
+
+- Holds origin/agent/screens 8f9e07fb and origin/main f878077c (both merged, no conflict). The commit after it
+  holds this file alone.
+- MEASURED in a fresh worktree of b4cc9af8 (`/tmp/trial`, node_modules linked): `npm test` exit 0 (plan-values
+  --check, tsc --noEmit, vitest): 184 files passed, 2478 tests passed, 0 failed, 32 skipped. `npm run build`
+  exit 0. `node tests/app/page-check.mjs stills only=<screen>`: "all passed", exit 0, for stable (36 stills),
+  outfitter (33), store (60), buy_confirm (28).
+- The four reds of 0c94beca (M8 on store, upgrades, world_map; the carry test on the Store's two one-size
+  moments) are gone with G's mend in 8f9e07fb; nothing of mine was changed for them.
+- SEEN in the stills (the files as composed: a still opens a screen with `live` false, so it shows no binder's
+  work): stable, outfitter, store and buy_confirm draw whole in the four windows; words, plates, tabs, pips,
+  EQUIP, BUY, the lock's two lines and the achievement's task are in place; every picture of `art/cache/` is a
+  stand-in box or ring (the files are not in the repo). On the upright phone the Store's second row of tiles
+  shows no name (it is cut by the list's window, as composed).
+- Text size 125% and 150%: bound and tested on every file of the three sizes (the same expectations); drawn
+  and looked at after this rev, see the next section.
+- The gate's seam titles (`M12.10: `, `M12.11: `, `M12.16: `, tools/GATE-2.md on agent/gate): none is proved by
+  a binder test of mine, so no test of mine is titled so (the lead's ruling of 1:37 AM MT: the pick stands).
+  The three lines of game-plan/STORES.md section 4: M12.10 = l.177 "Layout: `viewport-fit=cover`, safe areas
+  that can be set from outside, and any resize or turn during a run handled by the window rule (LR515)";
+  M12.11 = l.178 "Input: pointer events and the standard Gamepad mapping"; M12.16 = l.183 "Words: the strings
+  that name keys, a mouse, a tab or a browser have wordings for touch and for an app". Mailed at 1:40 AM MT to
+  /root/tools_builder and /root/sandbox_prober. STATED by /root/sandbox_prober (1:42 AM MT): M12.16 is its own
+  with G after T21 LANDED; M12.10 and M12.11 are not its own and it told the lead they lack an owner.
+
+### The look at 125% and 150% (owed to the lead; MEASURED 1:41 to 1:47 AM MT on the build of b4cc9af8)
+
+- How: a scratch script (not committed) on the built page in the headless browser, the four windows; for each
+  of 125 and 150, `window.game.setTextSize(pct)`, `window.game.openScreen(screen, moment)`, a still of the
+  stage. 243 stills a size (every moment of my eight in every window that holds it), 0 page faults, no moment
+  refused. The files drawn are the `_t125` and `_t150` ones as composed (a still shows no binder's work).
+- LOOKED AT by me, both sizes side by side, in the wide window, the iPad, the upright phone and the sideways
+  phone, one moment a screen (24 sheets): world_map `realm_save_a`, mount_won `longest_name`, upgrades
+  `forge_save_a`, refund_confirm `refund_with_saved_run`, store `focus_tab_stock_buy`, buy_confirm
+  `found_weapon_over_store`, outfitter `owned_equip`, stable `mutation_preview`. The other moments are drawn
+  and NOT looked at.
+- SEEN, all eight: the words are larger at 125% and larger again at 150% (G's mend holds); titles, wallets,
+  tabs, rows, prompts and buttons keep their words inside their plates; a list shows fewer rows and its last
+  row cut by the list's window (it scrolls), a long word goes to two lines (HORSE CLOTH and its value on the
+  Stable at 150%, a tile's name on the Outfitter, the prompt's lines); the Store's tiles turn from a grid of
+  pictures into rows at 150% on the computer.
+- SEEN and listed as faults or doubts, each as composed (none is a binder's):
+  1. upgrades, iPad at 150% (and under refund_confirm): ATTACK SPEED goes to two lines and its second line
+     stands on the row's lower edge.
+  2. A title's rule with its diamond is drawn through the foot of the title's letters: upgrades on the computer
+     (UPGRADES), refund_confirm in every window (REFUND UPGRADES?), outfitter and mount_won on the sideways
+     phone. The same is seen at 100% (the stills of b4cc9af8), so it is not the Text size's.
+  3. world_map, iPad at 150%: the fourth column's plaques (SCORCHED WASTES, FROSTPEAK PASS) are cut by the
+     window's right edge and a pan bar stands under the map (the map pans there); on the sideways phone the
+     second plaque is cut by the tip's panel at both sizes (the map pans there too).
+  4. stable, sideways phone, both sizes: a cream bar with no word stands over the Equipped plate (the top of
+     the mutation panel, cut by the list's window).
+  5. upgrades on the computer, both sizes: a row's five pips are seen as one small gold dot (the empty pips
+     are not seen against the row).
+  6. Pictures: every well, medallion and painting is a stand-in box or ring (art/cache is not in the repo).
+
+### 1f39813f (committed 1:03 AM MT): world_map, mount_won, upgrades, refund_confirm
+
+- MEASURED: `npm test` 168 files, 2263 passed, 0 failed, 31 skipped; tsc clean; build exit 0.
+
+## State of the eight (updated at each rev)
+
+| Screen | Layouts carried | Binder | Test |
+|---|---|---|---|
+| world_map | 78 (7 moments; `scrolled` on the two phones only) | yes | `tests/ui/binders/world_map.test.ts` |
+| mount_won | 48 (4 moments) | yes | `mount_won.test.ts` |
+| upgrades | 108 (9 moments) | yes | `upgrades.test.ts` |
+| refund_confirm | 24 (2 moments) | yes | `refund_confirm.test.ts` |
+| store | 182 files (the two `text_size_*` moments at their one size) | yes | `store.test.ts` |
+| buy_confirm | 84 files | yes | `buy_confirm.test.ts` |
+| outfitter | 99 files | yes | `outfitter.test.ts` |
+| stable | 108 (11 moments; `tiles_scrolled` on the two phones, `preview_scrolled` on the iPad, `widest_mount` on the computer) | yes | `stable.test.ts` |
+
+All eight are bound. Every test is one file a screen, over every carried file (the four families, the three Text
+sizes), and reads each expectation from the data or from the file as carried.
+
+## How a G2 binder is built (for G, who wires them)
+
+Each binder exports a plain view type, a pure `show(elements, view)`, `momentOf(view)` (the composed moment whose
+pieces the view needs: a binder says words and states, it adds no piece and moves no box but those named below),
+and `bind`, which shows the view of a NEW save (PICK, below). After T21 the app builds the view from the save,
+opens `momentOf(view)` and calls `show`.
+
+### world_map (`src/ui/binders/world_map.ts`)
+
+- View `MapView { gold, cleared: levels cleared by land number, knight: the land the knight stands on, picked,
+  lifting: the land whose fog lifts now or null }`.
+- `momentOf(view)`: `fully_open` (every land open), `fog_lifting` (a land lifting), `locked_land_tooltip` (the
+  picked land is locked), else `realm_save_a`. `show(elements, view, file.shape)`.
+- Says: the wallet; each land's count of cleared levels (gold on the knight's land); the padlock or the open
+  plaque by the rule "the first land, or the land before it wholly cleared" (exact-rules l.141 I1, l.143 I2);
+  the fog over a locked land (hidden when open) and its soft edge toward the open land; the picked plaque's
+  state and halo; the knight's marker; the tip (name, count, ENTER, or the lock's deed and place).
+- Boxes the binder moves, each by a measure read off the same file: the halo and the knight's marker (by their
+  offset from the old land's plate and flag), the fog's soft edges (a strip in the open land, as thick as the
+  file's sample), the plaque's lock/open form (by the file's own samples of the two forms).
+- Controls: `menu.map.enter` (ENTER: open the picked land's Land view; off when the land is locked);
+  `menu.map.land.<LA code>` on each plaque and each flag (pick that land).
+- Dead today (compose.ts makes no control of the role): **Back** (`iconbox`, should go to Main,
+  game-plan/SCREENS-menus.md l.580); the pan bar and the map's scroll on the phones.
+
+### mount_won (`src/ui/binders/mount_won.ts`)
+
+- View `MountWonView { mount }` (an id of the Stable's table). `momentOf(view, moments)`: the moment named by the
+  mount's shown name (`giant_boar`, `white_hart`, `gryphon`), or `longest_name` for the longest-named mount
+  (Wingless Drake today, read from the data); **null for the four mounts no moment is composed for** (War Wolf,
+  Aurochs, Sabre Cat, War Bear): the painting, the land behind it and the rules beside the name are the
+  moment's own pieces, so those four cannot be shown rightly yet. `show` says the name in capitals on any file.
+- `bind` shows the mount the file is composed for (PICK below).
+- Controls: `menu.mount_won.continue` (CONTINUE: on, to where the Clear's results lead). No dead control.
+
+### upgrades (`src/ui/binders/upgrades.ts`)
+
+- View `ForgeView { gold, ranks by kind id, singles owned, selected }`. Data: the ten kinds and their base prices
+  from the plan's table (PICK below), the rank price = base x `pricePerRankWeights()`, the singles' prices and
+  every worth from the settings of the same names.
+- `momentOf(view)`: `forge_save_a` (a rank the wallet pays), `short_gold` (one it cannot), `maxed_and_owned`
+  (a maxed kind), `single_selected` (a single). The detail card is composed in these four forms and their pieces
+  differ; on a file of another form `show` still says rows, wallet, selection, BUY and REFUND rightly and hides
+  the card's lines that have no meaning for the view, but cannot add the lines the file lacks.
+- Says: wallet; each kind's pips and next price, or `n/5` when maxed; each single's price or Owned; the picked
+  row; the card's name, effect, rank, now and next values (by the kind's own words: percent, armour, healing);
+  BUY's price, BUY dead with its reason (short of gold by how much; all ranks bought); REFUND dead with
+  "No upgrades to refund." when nothing is bought.
+- Controls: `menu.upgrades.<kind or single id>` on each row (pick it); `menu.upgrades.buy` (BUY: open Buy
+  confirm for the picked row); `menu.upgrades.refund` (REFUND: open Refund confirm).
+- Dead today: **Back** (`iconbox`, to Main). The list's scroll on touch families is the app's.
+- NOT DONE: boxes that follow a word's width stay the file's (the card's name pill on the computer, the centred
+  row of facts on touch families, the BUY word and price pair, the reason line, the wallet plate). With another
+  row picked than the file's the words are right and their boxes are the sample's. Ask to G below.
+- A single picked that is already owned has no composed form. PICK below.
+- SEEN in the files: `nothing to refund` stands on the computer at 125% and 150% but not at 100%
+  (`refund_none_computer.json`, `first_defeat_buy_computer.json`): REFUND is dead there with no reason line.
+
+### refund_confirm (`src/ui/binders/refund_confirm.ts`)
+
+- View `RefundView { forge: ForgeView, savedRun }`. `momentOf`: `refund_with_saved_run` or `refund`.
+- Under the dim the forge is shown by the forge's own `show`; over it the amount (all the gold spent, exact-rules
+  l.199 I8), the saved run's line only with a saved run, the wallet drawn again.
+- Controls: `menu.upgrades.refund.confirm` (the prompt's REFUND: do the refund, back to Upgrades; named apart
+  because its text key is the forge's REFUND's), `menu.common.cancel` (CANCEL: close, nothing changed).
+- SEEN in the files: `refund_with_saved_run_sideways_phone_t150.json` holds no `wallet above the dim` (the
+  other 23 files do).
+- MEASURED by the test: on every composed file the amount equals the spending of the forge drawn under it.
+
+### store (`src/ui/binders/store.ts`)
+
+- View `StoreView { gold, tab, picked, owned, cleared (levels cleared by land number), revealed (found weapons
+  seen), deeds (count done by achievement id), fresh (ids marked New) }`. The stock is the catalogue's Store and
+  Outfitter groups (`ITEMS`: id, tab, price, lock none | start | reveal | lord{land} | deed{deed}).
+- `momentOf(view)`: the composed moment of the view's tab and of the picked thing's form (`formOf`).
+- Says: wallet; the tabs and the tab on; each tile's state (price, Owned, padlock, New, the gold rim of the
+  picked one); the detail's name, price, BUY (dead with its reason when it cannot be bought) and the lock's line
+  (the lord and his land, or the deed and how far it is done).
+- Controls: `menu.store.tab_<tab>` on each tab (show that tab), `menu.store.item.<id>` on each tile (pick it),
+  `menu.store.buy` (BUY: open Buy confirm over the Store for the picked thing).
+- Stand-ins until DATA1 is on main (PICK below): the lock is read from the catalogue's "Opened by" cell; a
+  deed's target from the Achievements group.
+
+### buy_confirm (`src/ui/binders/buy_confirm.ts`)
+
+- View `BuyView` = `{ over: 'store', store }` | `{ over: 'loadout', gold, mount, starter, thing }` |
+  `{ over: 'upgrades', forge }`: the prompt lies over the screen that opened it, which is shown by that screen's
+  own `show` (the elements before the piece with `dim: true`); `showPrompt(over, view)` binds the prompt alone.
+- `momentOf(view)`: `look` (a look bought at the Store), `found_weapon_over_store`, `starter_weapon` and
+  `found_weapon_over_loadout` (over the Loadout), `upgrade_rank`, `single_purchase` (over the forge).
+- Says: the thing's name in capitals, its price, the wallet before and after, the found weapon's note.
+- Controls: `menu.store.buy.confirm` (the prompt's BUY: take the price, own the thing, close to the screen
+  under it), `menu.common.cancel` (CANCEL: close, nothing changed).
+- Gaps of the composed files (not worked around): `look` is composed over the Armour tab only; a starter bought
+  at the Store is shown on `found_weapon_over_store` without the found note; `focus_trap` tells no purchase of
+  its own (it is the app's ring).
+
+### outfitter (`src/ui/binders/outfitter.ts`)
+
+- View `OutfitView { gold, tab, picked, owned, cleared, deeds, worn (the look worn, by tab) }`.
+  A look's state: worn | owned | store (for sale at the Store) | lord | deed.
+- `momentsOf(view)` best first, `momentOf(view)` the first of them: owned and not worn `owned_equip`; under a
+  deed `grid_scrolled`; under a lord `locked_look_lord` then `locked_look`; for sale `tab_<tab>` (or
+  `locked_look` for armour and horse cloth); worn the tab's own file.
+- `show` lays the view's tab on the file's own grid when the file is of another tab, dresses each tile from the
+  file's own samples, and says the foot: EQUIP, or nothing, or "get it in the Store", or the lord and the land,
+  or the deed's name and its task.
+- Controls: `menu.outfitter.equip` (EQUIP: wear the picked look), `menu.outfitter.look.<id>` on each tile (pick
+  it), each tab by its text key (show that tab).
+- Gaps of the composed files: EQUIP is composed on the armour tab only; the achievement's task on the dyes only;
+  `locked_look_lord` on the upright phone only (9 files of the other families are not in the source: there the
+  lord's line stands on one line without the land's); `tab_horse_cloth` has no foot line. A grid laid again
+  shows pictures `<id>.webp` by the files' own pattern (`armour_default` and `dye_default` are `knight.webp` as
+  composed). On the sideways phone a tile is its picture alone (no EQUIPPED or ACHIEVEMENT words).
+
+### stable (`src/ui/binders/stable.ts`)
+
+- View `StableView { gold, cleared (levels cleared by land number), mount (ridden), picked (in the stall),
+  cloth (horse cloth worn), preview (stage previewed by line), legend (the line whose first stage the legend
+  tells: the row last pressed) }`. The nine mounts are the catalogue's Stable group; a mount is won when the
+  lord of its land falls (`isWon`), the mount of no land is owned from the start. The six lines and their three
+  stages are read from the plan's table (PICK below).
+- `momentOf(view)`: `locked_mount` (the stall's mount is not won), `earned_mount` (won, not ridden),
+  `mutation_preview` (the ridden mount, a line previewed), else `stall_save_a`. The other moments are the app's
+  (the ring: `focus_tile_row`, `focus_tile_row_b`; a scroll: `tiles_scrolled`, `preview_scrolled`; the cloth
+  chooser: `horse_cloth`, `horse_cloth_stepper`; the longest name: `widest_mount`) and `show` binds them alike.
+- Says: wallet; each tile's well (picked with the file's glow, locked with the padlock, open) from the file's
+  own samples; the tick over the mount ridden (moved by the offset between the two tiles); the stall's name in
+  capitals and picture (the mount's, or with a line previewed that stage's); each line's pips, its row picked
+  when a stage is previewed, the stage's name; the legend of the first stage by line; the horse cloth worn;
+  under the stall Equipped, EQUIP, or the lord and his land.
+- Controls: `menu.stable.mount.<id>` on each tile (put that mount in the stall), `menu.stable.line.<line>` on
+  each row (step that line's preview: none, 1, 2, 3, none; set `legend` to the line), `menu.stable.equip`
+  (EQUIP: ride the stall's mount), `menu.stable.cloth:less` and `:more` (the stepper's arrows on
+  `horse_cloth_stepper`: wear the cloth before or after among those owned).
+- Gaps of the composed files: each file holds one form under the stall (Equipped, or EQUIP, or the lock's two
+  lines); on a file of another form `show` hides the file's and cannot add the other (the app opens
+  `momentOf(view)`, which holds the right one). With lines of two elements previewed the picture is the first
+  such row's stage (as `mutation_preview` is composed: fire and storm previewed, the picture fire's). No file
+  with the ridden mount in the stall shows an open well: its part is then read as what the picked and the locked
+  wells' names share. The stall's picture and the tiles' are `art/cache/*.webp`, not in the repo (stand-in boxes
+  in the stills). Turn left and Turn right have nothing to turn: the stall's art is one still.
+
+## PICKS (each marked PICK in the code with its plan line)
+
+1. `src/ui/binders/world_map.ts` newSaveView: the view of a new save (exact-rules l.141 I1, l.143 I2; wallet
+   the layouts' mark of no value, as the Loadout).
+2. `src/ui/binders/world_map.ts` the fog's soft edge turned toward the locked land from the file's one sample
+   (exact-rules l.89 F6).
+3. `src/ui/binders/mount_won.ts` shownView: until a save keeps the Clear receipt's `mount_awarded_id`
+   (exact-rules l.127 H5) the mount shown is the one the file is composed for.
+4. `src/ui/binders/upgrades.ts` KINDS: a kind's base price is read from the plan's own table cell
+   (BALANCE.md l.99) until DATA1's `dataTable('upgrades')` is on main (DV14 is on agent/data-views).
+5. `src/ui/binders/upgrades.ts` newSaveView: no rank, no single, the first kind picked, no wallet
+   (exact-rules l.119 H1).
+6. `src/ui/binders/upgrades.ts` a single picked and owned: BUY dead, no reason line (the row says Owned;
+   exact-rules l.199 I8).
+7. `src/ui/binders/refund_confirm.ts` newSaveView: the forge of a new save, no saved run (exact-rules l.119 H1).
+8. `src/ui/binders/store.ts` the lock of a row read from the catalogue's "Opened by" cell, a stand-in until
+   DATA1's parsed lock (DV15) is on main (exact-rules l.145 I3).
+9. `src/ui/binders/store.ts` newSaveView: nothing bought, no land cleared, no found weapon seen, no wallet
+   (exact-rules l.119 H1, l.199 I8).
+10. `src/ui/binders/buy_confirm.ts` newSaveView: over the Store the first thing for sale of the file's tab; over
+    the Loadout the first weapon for sale; over the forge the first rank of the first kind (exact-rules l.119 H1,
+    l.199 I8).
+11. `src/ui/binders/outfitter.ts` newSaveView: the looks owned from the start worn, nothing else owned
+    (exact-rules l.119 H1).
+12. `src/ui/binders/stable.ts` MOUNTS: a mount's land read from the catalogue's "Opened by" cell, a stand-in
+    until DATA1's mount land (DV15) is on main (exact-rules l.145 I3).
+13. `src/ui/binders/stable.ts` LINES: the lines and stages read from the plan's table (BALANCE-build.md l.146
+    to l.163), a stand-in until DATA1's `dataTable('mutations')` (DV14) is on main.
+14. `src/ui/binders/stable.ts` newSaveView: the start's mount ridden and in the stall, every other under its
+    lord, the start's horse cloth, no line previewed, no wallet (exact-rules l.119 H1).
+15. `src/ui/binders/g2/account.ts` lastLand: the knight stands on the land of the newest receipt's level, the
+    receipts in the order kept (SCREENS-menus.md l.499; the account names no land last ridden).
+16. `src/ui/binders/world_map.ts` press: the fog's lifting is over at the first land picked (exact-rules l.89
+    F6 names no end of it).
+17. `src/ui/binders/mount_won.ts` viewOf: where the opener names no mount, the mount of the newest receipt's
+    `mount_awarded_id` (exact-rules l.127 H5).
+18. `src/ui/binders/stable.ts` press: a line's row steps none, 1, 2, 3, none; a cloth arrow walks the cloths
+    the view may wear, round their ends (SCREENS-menus.md l.584, LR441, names no order).
+
+## Asks to G (compose.ts, paint.ts, the app), none worked around
+
+1. `iconbox` is no control: Back is dead on world_map, upgrades (and will be on store, outfitter, stable).
+   MENDED by G in 8f9e07fb (STATED, G's mail of 1:14 AM MT: iconbox, icon, chip, small, field, slider, stepper are
+   controls; Back's id is `back`). The "Dead today" lines above were written before that mend.
+2. `shape: 'line'` pieces are not drawn: the roads of the map.
+3. A `free: true` box is not sized to its words (wallet plate, count pills); nor is a `section.pill` or a centred
+   group whose box follows its word. The binders keep the file's box.
+4. The map's scroll should bring the picked land into view on the phones; the forge's list its picked row.
+5. `openScreen(screen, moment)` shows the file with `live` false, so a still never shows a binder's work. Ask: a
+   way to open a menu screen live (the app's own road will do after T21).
+6. Text size 125% and 150%: judged at 100% as told (the fault of `size` not scaled is G's). MENDED by G in
+   8f9e07fb (STATED, the same mail: words drawn at the Text size's own size).
+7. The Stable's and the Outfitter's Turn left and Turn right, and a stepper's two arrows, are controls now; the
+   binders give them nothing to do but the Stable's cloth stepper (`menu.stable.cloth:less`, `:more`).
+
+## What I saw in the stills (MEASURED: files under out/work/screens/, not committed)
+
+- world_map, four windows, as composed: plaques, counts, tip, ENTER, wallet and legend draw; the pictures draw as
+  stand-in shapes (the padlock a ring, the flags grey squares, the land paintings flat); the roads and the
+  knight's marker are not seen.
+
+## Mails sent
+
+- 12:35 AM MT to /root/phase1_mapper: CONTRACT 3 lines.
+- 12:47 AM MT to /root/pipeline_builder: the tables G2 needs; answered 12:52 AM MT (DV14 on agent/data-views).
+- 1:03 AM MT to G and the lead: the first rev 1f39813f. 1:36 AM MT to G and the lead: b4cc9af8 (all eight bound).
+- 1:40 AM MT to /root/tools_builder and /root/sandbox_prober: the three STORES.md lines behind M12.10, M12.11, M12.16.
+- 1:40 AM MT to G: the ask for a live open and the offer of the reducers; answered 1:39 and 1:48 AM MT (the cut;
+  road.ts and openLive on agent/screens e7b19fda).
+- 2:07 AM MT to G and the lead: the reducers' rev a10c6589.
+- 2:15 AM MT to the lead: ON T21 agent/screens-2 aec25dbc; to G: the rev that holds main d3960359.

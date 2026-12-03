@@ -35,7 +35,7 @@ import { addHazard, leftOf, rightOf } from '../contract/index';
 import type { BossFight, Ctx, DamageClass, Enemy, Shape, SimData, State, Tick, Vec } from '../contract/index';
 import { beats, beatsOwn } from './beat';
 import type { BeatMark, BeatSeams, BeatsOwn, Ground } from './beat';
-import { angleTo, cardCount, cardWords, dist, fleeStep, held, holdInRing, layOwn, leadingBand, namedOrNull, ownOf, seamsOf, setOpen, stepBody, stepToward, strongerForm, tellSeconds, toRingWall, unitOf } from './role';
+import { angleTo, cardCount, cardWords, dist, fleeStep, held, holdInRing, layOwn, leadingBand, namedOrNull, ownOf, seamsOf, setOpen, stepBody, stepToward, strongerForm, tellSeconds, toRingWall, unitOf, stamped } from './role';
 import type { Frame, LoopOwn, Role, RoleKit, Signature } from './role';
 
 /** The key of fight.own this role keeps its state under. */
@@ -923,7 +923,7 @@ export function bombardier(frame: Frame, signs: readonly Signature<BombardierSea
     holdInRing(ring, body);
   }
 
-  return {
+  return stamped({
     role: 'Bombardier',
     key: BOMBARDIER_KEY,
     kitOf: bombardierKit,
@@ -1017,5 +1017,5 @@ export function bombardier(frame: Frame, signs: readonly Signature<BombardierSea
       if (own.phase === 'start') return;
       if (body.id === fight.enemyId) bt.hit(state, ctx, fight, body, dealt);
     },
-  };
+  }, { lob: 'Bo1', roll: 'Bo2', ring: 'Bo3', barrel: 'Bo4' });
 }

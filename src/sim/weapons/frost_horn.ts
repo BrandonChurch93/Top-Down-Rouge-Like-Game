@@ -4,7 +4,10 @@
 // the Long Winter) Freezes outright by the class rules of the frame. Area scales the cone's length, not its
 // angle; a crit rolls for each foe.
 import type { Json } from '../contract/index';
-import { addChill, animScale, cycle, DEG, facingAngle, foes, freeze, hit, inSector, inWindow, num, ownList, ownNumber, periodS, row, rowFlag, strikeProps } from './frame';
+import {
+  addChill, animScale, cycle, DEG, facingAngle, foes, freeze, hit, inSector, inWindow, num, ownList, ownNumber,
+  periodS, row, rowFlag, show, strikeProps,
+} from './frame';
 import type { Fire, WeaponDef } from './frame';
 import { radial } from './shapes';
 
@@ -26,6 +29,10 @@ function tick(f: Fire): void {
   const outright = rowFlag(f, 'freeze');
   const taken = ownList<number>(f.own, 'gust');
   strikeProps(f, (b) => inSector(b, at.x, at.y, length, facing - half, facing + half));
+  // For the scene (contract 3, W1): the cone for its window.
+  show(f, `gust@${startAt}`, { kind: 'sector', x: at.x, y: at.y, rInner: 0, rOuter: length, dir: facing, halfAngle: half }, {
+    from: startAt + f.ctx.ticks(from), until: startAt + f.ctx.ticks(from + num('w_horn_hit_s') * scale) - 1,
+  });
   for (const e of foes(f.state)) {
     if (taken.includes(e.id) || !inSector(e, at.x, at.y, length, facing - half, facing + half)) continue;
     taken.push(e.id);

@@ -1,0 +1,156 @@
+{
+ "note": "The head of each key: an oval [centre x, centre y, half width, half height] in pixels of the key's canvas (keys/index.json, canvas). PICK, marked by eye on each key at its source size on Dec 3, 2026 (the ovals drawn over the keys and looked at): the oval holds the skull, the eye, the muzzle and the jaw; the horns stay with the neck (an oval that took them in would take the wing's root with them). `still`: the keys the head never travels from (src/world/bodies/clip.ts: the last key of a clip that ends by a cut or by the body's going).",
+ "still": [
+  "hit-2",
+  "arrival-3",
+  "windup-3",
+  "strike-3",
+  "death-4"
+ ],
+ "heads": {
+  "move-1": [
+   742,
+   470,
+   66,
+   54
+  ],
+  "move-2": [
+   749,
+   452,
+   66,
+   54
+  ],
+  "move-3": [
+   741,
+   452,
+   66,
+   54
+  ],
+  "move-4": [
+   741,
+   482,
+   66,
+   54
+  ],
+  "idle-1": [
+   748,
+   449,
+   66,
+   54
+  ],
+  "idle-2": [
+   736,
+   397,
+   66,
+   54
+  ],
+  "hit-1": [
+   642,
+   306,
+   66,
+   54
+  ],
+  "hit-2": [
+   739,
+   465,
+   66,
+   54
+  ],
+  "arrival-1": [
+   744,
+   465,
+   66,
+   54
+  ],
+  "arrival-2": [
+   753,
+   511,
+   66,
+   54
+  ],
+  "arrival-3": [
+   750,
+   427,
+   66,
+   54
+  ],
+  "windup-1": [
+   743,
+   466,
+   66,
+   54
+  ],
+  "windup-2": [
+   745,
+   502,
+   66,
+   54
+  ],
+  "windup-3": [
+   733,
+   522,
+   66,
+   54
+  ],
+  "strike-1": [
+   754,
+   459,
+   66,
+   54
+  ],
+  "strike-2": [
+   741,
+   463,
+   66,
+   54
+  ],
+  "strike-3": [
+   725,
+   484,
+   66,
+   54
+  ],
+  "recovery-1": [
+   728,
+   502,
+   66,
+   54
+  ],
+  "recovery-2": [
+   736,
+   451,
+   66,
+   54
+  ],
+  "recovery-3": [
+   749,
+   398,
+   66,
+   54
+  ],
+  "death-1": [
+   694,
+   315,
+   66,
+   54
+  ],
+  "death-2": [
+   753,
+   492,
+   66,
+   54
+  ],
+  "death-3": [
+   780,
+   548,
+   66,
+   50
+  ],
+  "death-4": [
+   735,
+   530,
+   66,
+   50
+  ]
+ }
+}

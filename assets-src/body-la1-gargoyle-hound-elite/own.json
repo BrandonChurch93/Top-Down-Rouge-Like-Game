@@ -1,0 +1,15 @@
+{
+ "note": "The sheets of the tool painted for this elite alone (original/, bytes untouched), and which key stands where on each, left to right, as in the regular's keys.json. make.py leaves out the regular's keys of a clip named here. The plan: game-plan/ENEMIES-behaviours.md l.629, the row Death, the column Elite (4 keys; a regular has 3).",
+ "sheets": {
+  "e1_death.png": [
+   "cal",
+   "death-1",
+   "death-2",
+   "death-3",
+   "death-4"
+  ]
+ },
+ "keep": [
+  "original/prompts.json"
+ ]
+}

@@ -1,0 +1,1010 @@
+{
+ "screen": "Import save, focus_cancel",
+ "screen_id": "import_save",
+ "shape": "sideways_phone",
+ "proposals": [
+  "The preview opens with CANCEL in focus. Why: IMPORT replaces the profile and any saved run and cannot be undone (as M15, M30, R21)."
+ ],
+ "text_scale": 1.5,
+ "elements": [
+  {
+   "name": "PLACEHOLDER ART OWED: the kept menu landscape, 2556 x 1179 px",
+   "box": [
+    0.0,
+    0.0,
+    852.0,
+    393.0
+   ],
+   "fill": "rgba(120,40,160,.35)",
+   "stroke": "rgba(200,120,255,.9)",
+   "stroke_w": 1,
+   "bleed": true
+  },
+  {
+   "name": "dim layer",
+   "box": [
+    0.0,
+    0.0,
+    852.0,
+    393.0
+   ],
+   "dim": true,
+   "bleed": true
+  },
+  {
+   "name": "Settings panel",
+   "box": [
+    59.0,
+    29.0,
+    734.0,
+    340.0
+   ],
+   "part": "panel.frame",
+   "effect": "panel_shadow",
+   "children": [
+    {
+     "name": "Back",
+     "box": [
+      19.0,
+      23.5,
+      48.0,
+      48.0
+     ],
+     "role": "iconbox",
+     "part": "button.iconbox",
+     "icon": "icon.back",
+     "icon_h": 24.0
+    },
+    {
+     "name": "Settings panel head crest",
+     "box": [
+      287.0,
+      -17.0,
+      159.5,
+      42.0
+     ],
+     "bleed": true,
+     "children": [
+      {
+       "name": "Settings panel head crest sprig left",
+       "box": [
+        0.0,
+        23.5,
+        66.0,
+        18.5
+       ],
+       "part": "panel.crest",
+       "bleed": true
+      },
+      {
+       "name": "Settings panel head crest sprig right",
+       "box": [
+        93.5,
+        23.5,
+        66.0,
+        18.5
+       ],
+       "part": "panel.crest",
+       "flip": "h",
+       "bleed": true
+      },
+      {
+       "name": "Settings panel head crest seal",
+       "box": [
+        59.0,
+        0.0,
+        42.0,
+        42.0
+       ],
+       "part": "seal",
+       "bleed": true,
+       "children": [
+        {
+         "name": "Settings panel head crest seal star",
+         "box": [
+          11.0,
+          10.5,
+          20.0,
+          21.0
+         ],
+         "part": "seal.star.wax",
+         "bleed": true
+        }
+       ]
+      }
+     ],
+     "note": "bleed: the head's crest laps the panel's top edge (13a point 18) and goes with its block, the panel (P2C-170 (b) (2)); it lies inside the design box, and Settings is one block with no pin"
+    },
+    {
+     "name": "Settings panel head word",
+     "box": [
+      287.5,
+      31.5,
+      159.0,
+      32.0
+     ],
+     "style": "title",
+     "size": 32.0,
+     "scales": false,
+     "line_height": 1.0,
+     "text_key": "menu.settings.title"
+    }
+   ]
+  },
+  {
+   "name": "key legend",
+   "box": [
+    78.0,
+    324.0,
+    367.0,
+    26.0
+   ],
+   "role": "read",
+   "children": [
+    {
+     "name": "cap Q",
+     "box": [
+      0.0,
+      0.0,
+      26.0,
+      26.0
+     ],
+     "part": "key.square",
+     "style": "small_bold",
+     "text": "Q",
+     "free": true,
+     "size": 12,
+     "scales": true
+    },
+    {
+     "name": "legend Previous Tab",
+     "box": [
+      30.0,
+      0.0,
+      112.0,
+      26.0
+     ],
+     "style": "small",
+     "size": 12,
+     "scales": true,
+     "align": "left",
+     "text_key": "menu.remap.previous_tab"
+    },
+    {
+     "name": "cap E",
+     "box": [
+      152.0,
+      0.0,
+      26.0,
+      26.0
+     ],
+     "part": "key.square",
+     "style": "small_bold",
+     "text": "E",
+     "free": true,
+     "size": 12,
+     "scales": true
+    },
+    {
+     "name": "legend Next Tab",
+     "box": [
+      182.0,
+      0.0,
+      76.0,
+      26.0
+     ],
+     "style": "small",
+     "size": 12,
+     "scales": true,
+     "align": "left",
+     "text_key": "menu.remap.next_tab"
+    },
+    {
+     "name": "cap Esc",
+     "box": [
+      268.0,
+      0.0,
+      44.0,
+      26.0
+     ],
+     "part": "key.wide",
+     "style": "small_bold",
+     "text": "Esc",
+     "free": true,
+     "size": 12,
+     "scales": true
+    },
+    {
+     "name": "legend BACK",
+     "box": [
+      316.0,
+      0.0,
+      51.0,
+      26.0
+     ],
+     "style": "small",
+     "size": 12,
+     "scales": true,
+     "align": "left",
+     "text_key": "menu.common.back"
+    }
+   ]
+  },
+  {
+   "name": "tabs",
+   "box": [
+    78.0,
+    108.5,
+    696.0,
+    52.0
+   ],
+   "children": [
+    {
+     "name": "tab Sound",
+     "box": [
+      0.0,
+      0.0,
+      91.0,
+      52.0
+     ],
+     "role": "tab",
+     "part": "tab",
+     "state": "unselected",
+     "style": "tab_unselected",
+     "pad": 18.0,
+     "size": 15,
+     "scales": false,
+     "text_key": "menu.settings.group_sound",
+     "note": "tabs laid by RULINGS-G2 G2R-13 point 13, correction 13 and its point 18: step (c): one row of 6, each tab as wide as its word asks (the same room beside each label); every label 15 pt on one line; 22.3 pt or more beside every label; rows allowed: 1 (the writer named none)"
+    },
+    {
+     "name": "tab Display",
+     "box": [
+      99.0,
+      0.0,
+      100.5,
+      52.0
+     ],
+     "role": "tab",
+     "part": "tab",
+     "state": "unselected",
+     "style": "tab_unselected",
+     "pad": 18.0,
+     "size": 15,
+     "scales": false,
+     "text_key": "menu.settings.group_display"
+    },
+    {
+     "name": "tab Danger Marks",
+     "box": [
+      207.5,
+      0.0,
+      149.5,
+      52.0
+     ],
+     "role": "tab",
+     "part": "tab",
+     "state": "unselected",
+     "style": "tab_unselected",
+     "pad": 18.0,
+     "size": 15,
+     "scales": false,
+     "text_key": "menu.settings.group_danger"
+    },
+    {
+     "name": "tab Controls",
+     "box": [
+      365.0,
+      0.0,
+      108.5,
+      52.0
+     ],
+     "role": "tab",
+     "part": "tab",
+     "state": "unselected",
+     "style": "tab_unselected",
+     "pad": 18.0,
+     "size": 15,
+     "scales": false,
+     "text_key": "menu.settings.group_controls"
+    },
+    {
+     "name": "tab Gameplay",
+     "box": [
+      481.5,
+      0.0,
+      118.5,
+      52.0
+     ],
+     "role": "tab",
+     "part": "tab",
+     "state": "unselected",
+     "style": "tab_unselected",
+     "pad": 18.0,
+     "size": 15,
+     "scales": false,
+     "text_key": "menu.settings.group_gameplay"
+    },
+    {
+     "name": "tab Save",
+     "box": [
+      608.0,
+      0.0,
+      88.0,
+      52.0
+     ],
+     "role": "tab",
+     "part": "tab",
+     "state": "selected",
+     "style": "tab_selected",
+     "pad": 18.0,
+     "size": 15,
+     "scales": false,
+     "text_key": "menu.settings.group_save"
+    }
+   ]
+  },
+  {
+   "name": "save well",
+   "box": [
+    78.0,
+    168.5,
+    696.0,
+    147.5
+   ],
+   "fill": "rgba(12,9,6,.55)",
+   "stroke": "rgba(181,138,46,.45)",
+   "stroke_w": 1,
+   "radius": 4.0
+  },
+  {
+   "name": "save rows",
+   "clip": "y",
+   "box": [
+    82.0,
+    172.5,
+    688.0,
+    139.5
+   ],
+   "content_h": 246.0,
+   "children": [
+    {
+     "name": "Save status block",
+     "box": [
+      7.0,
+      7.0,
+      664.0,
+      100.0
+     ],
+     "children": [
+      {
+       "name": "Save status",
+       "box": [
+        0.0,
+        0.0,
+        664.0,
+        45.0
+       ],
+       "children": [
+        {
+         "name": "Save status 1",
+         "box": [
+          0.0,
+          0.0,
+          664.0,
+          45.0
+         ],
+         "role": "read",
+         "part": "plate.row",
+         "children": [
+          {
+           "name": "Save status 1 label",
+           "box": [
+            10.0,
+            8.0,
+            126.0,
+            29.0
+           ],
+           "style": "small",
+           "size": 16,
+           "scales": true,
+           "align": "left",
+           "lines": 2,
+           "text_key": "menu.settings.save_status"
+          },
+          {
+           "name": "Save status 1 line",
+           "box": [
+            144.0,
+            8.0,
+            1.0,
+            29.0
+           ],
+           "fill": "linear-gradient(#0000,#b58a2e,#0000)"
+          },
+          {
+           "name": "Save status 1 value",
+           "box": [
+            153.0,
+            8.0,
+            501.0,
+            29.0
+           ],
+           "style": "number",
+           "size": 16,
+           "scales": true,
+           "lines": 2,
+           "text_key": "menu.settings.save_ok"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Save status line 1",
+       "box": [
+        0.0,
+        49.0,
+        664.0,
+        25.5
+       ],
+       "style": "small_bold",
+       "size": 14,
+       "scales": true,
+       "align": "left",
+       "text_key": "menu.settings.save_version",
+       "vars": {
+        "version": 1
+       }
+      },
+      {
+       "name": "Save status line 2",
+       "box": [
+        0.0,
+        74.5,
+        664.0,
+        25.5
+       ],
+       "style": "small_bold",
+       "size": 14,
+       "scales": true,
+       "align": "left",
+       "lines": 2,
+       "text_key": "menu.settings.save_scope"
+      }
+     ]
+    },
+    {
+     "name": "EXPORT SAVE CODE",
+     "box": [
+      17.0,
+      111.0,
+      318.0,
+      52.0
+     ],
+     "role": "secondary",
+     "part": "button.iron",
+     "style": "button_on_iron",
+     "size": 23.5,
+     "scales": false,
+     "text_key": "menu.settings.export"
+    },
+    {
+     "name": "IMPORT SAVE CODE",
+     "box": [
+      343.0,
+      111.0,
+      318.0,
+      52.0
+     ],
+     "role": "secondary",
+     "part": "button.iron",
+     "style": "button_on_iron",
+     "size": 23.5,
+     "scales": false,
+     "text_key": "menu.settings.import"
+    },
+    {
+     "name": "DELETE SAVE",
+     "box": [
+      17.0,
+      171.0,
+      318.0,
+      52.0
+     ],
+     "role": "secondary",
+     "part": "button.iron",
+     "style": "button_on_iron",
+     "size": 23.5,
+     "scales": false,
+     "text_key": "menu.settings.delete"
+    },
+    {
+     "name": "CREDITS",
+     "box": [
+      343.0,
+      171.0,
+      318.0,
+      52.0
+     ],
+     "role": "secondary",
+     "part": "button.iron",
+     "style": "button_on_iron",
+     "size": 23.5,
+     "scales": false,
+     "text_key": "menu.settings.credits"
+    }
+   ],
+   "scroll": 35.5,
+   "note": "REVEALED 35.5: the list is brought from 0 to 35.5 so that 'IMPORT SAVE CODE' is in view under the prompt (chrome.parent(reveal=))"
+  },
+  {
+   "name": "dim layer",
+   "box": [
+    0.0,
+    0.0,
+    852.0,
+    393.0
+   ],
+   "dim": true,
+   "bleed": true
+  },
+  {
+   "name": "import preview",
+   "box": [
+    106.0,
+    29.0,
+    640.0,
+    340.0
+   ],
+   "part": "panel.frame",
+   "effect": "panel_shadow",
+   "children": [
+    {
+     "name": "import preview head crest",
+     "box": [
+      240.0,
+      -17.0,
+      159.5,
+      42.0
+     ],
+     "bleed": true,
+     "children": [
+      {
+       "name": "import preview head crest sprig left",
+       "box": [
+        0.0,
+        23.5,
+        66.0,
+        18.5
+       ],
+       "part": "panel.crest",
+       "bleed": true
+      },
+      {
+       "name": "import preview head crest sprig right",
+       "box": [
+        93.5,
+        23.5,
+        66.0,
+        18.5
+       ],
+       "part": "panel.crest",
+       "flip": "h",
+       "bleed": true
+      },
+      {
+       "name": "import preview head crest seal",
+       "box": [
+        59.0,
+        0.0,
+        42.0,
+        42.0
+       ],
+       "part": "seal",
+       "bleed": true,
+       "children": [
+        {
+         "name": "import preview head crest seal star",
+         "box": [
+          11.0,
+          10.5,
+          20.0,
+          21.0
+         ],
+         "part": "seal.star.wax",
+         "bleed": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "import preview head word",
+     "box": [
+      210.5,
+      31.5,
+      219.0,
+      32.0
+     ],
+     "style": "title",
+     "size": 32.0,
+     "scales": false,
+     "line_height": 1.0,
+     "text_key": "menu.save.import_title"
+    },
+    {
+     "name": "import preview head rule",
+     "box": [
+      240.0,
+      58.0,
+      160.0,
+      8.0
+     ],
+     "children": [
+      {
+       "name": "import preview head rule left",
+       "box": [
+        0.0,
+        3.5,
+        72.0,
+        1.0
+       ],
+       "fill": "linear-gradient(90deg,#0000,#b58a2e 40%,#b58a2e)"
+      },
+      {
+       "name": "import preview head rule right",
+       "box": [
+        88.0,
+        3.5,
+        72.0,
+        1.0
+       ],
+       "fill": "linear-gradient(90deg,#b58a2e,#b58a2e 60%,#0000)"
+      },
+      {
+       "name": "import preview head rule diamond",
+       "box": [
+        76.0,
+        0.0,
+        8.0,
+        8.0
+       ],
+       "part": "pips",
+       "state": "diamond filled"
+      }
+     ]
+    }
+   ],
+   "note": "OVER PARENT: seal on seal: the panel takes the top of the panel under it | PROMPT CUTS 0; plates only 3"
+  },
+  {
+   "name": "facts well",
+   "clip": "y",
+   "box": [
+    125.0,
+    103.5,
+    602.0,
+    104.5
+   ],
+   "content_h": 177.0,
+   "children": [
+    {
+     "name": "save version",
+     "box": [
+      0.0,
+      1.5,
+      590.0,
+      29.0
+     ],
+     "style": "small_bold",
+     "size": 16,
+     "scales": true,
+     "text_key": "menu.save.import_version",
+     "vars": {
+      "version": 1
+     }
+    },
+    {
+     "name": "fact",
+     "box": [
+      0.0,
+      40.5,
+      582.0,
+      128.0
+     ],
+     "children": [
+      {
+       "name": "fact 1",
+       "box": [
+        0.0,
+        0.0,
+        582.0,
+        32.0
+       ],
+       "children": [
+        {
+         "name": "fact 1 label",
+         "box": [
+          0.0,
+          0.0,
+          309.0,
+          32.0
+         ],
+         "style": "small",
+         "size": 16,
+         "scales": true,
+         "align": "left",
+         "lines": 2,
+         "line_height": 1.315,
+         "text_key": "menu.save.import_cleared"
+        },
+        {
+         "name": "fact 1 value",
+         "box": [
+          319.0,
+          0.0,
+          263.0,
+          32.0
+         ],
+         "children": [
+          {
+           "name": "fact 1 value name",
+           "box": [
+            0.0,
+            0.0,
+            194.0,
+            32.0
+           ],
+           "style": "number",
+           "size": 16,
+           "scales": true,
+           "align": "left",
+           "lines": 2,
+           "name_id": "LA1"
+          },
+          {
+           "name": "fact 1 value count",
+           "box": [
+            198.0,
+            0.0,
+            65.0,
+            32.0
+           ],
+           "style": "number",
+           "size": 16,
+           "scales": true,
+           "align": "right",
+           "text_key": "menu.map.land_count",
+           "vars": {
+            "n": 9
+           }
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "fact 2",
+       "box": [
+        0.0,
+        32.0,
+        582.0,
+        32.0
+       ],
+       "children": [
+        {
+         "name": "fact 2 label",
+         "box": [
+          0.0,
+          0.0,
+          309.0,
+          32.0
+         ],
+         "style": "small",
+         "size": 16,
+         "scales": true,
+         "align": "left",
+         "lines": 2,
+         "line_height": 1.315,
+         "text_key": "menu.save.import_gold"
+        },
+        {
+         "name": "fact 2 value",
+         "box": [
+          319.0,
+          0.0,
+          263.0,
+          32.0
+         ],
+         "style": "number",
+         "size": 16,
+         "scales": true,
+         "align": "right",
+         "lines": 2,
+         "line_height": 1.315,
+         "text": "4,825",
+         "free": true
+        }
+       ]
+      },
+      {
+       "name": "fact 3",
+       "box": [
+        0.0,
+        64.0,
+        582.0,
+        32.0
+       ],
+       "children": [
+        {
+         "name": "fact 3 label",
+         "box": [
+          0.0,
+          0.0,
+          309.0,
+          32.0
+         ],
+         "style": "small",
+         "size": 16,
+         "scales": true,
+         "align": "left",
+         "lines": 2,
+         "line_height": 1.315,
+         "text_key": "menu.save.import_mounts"
+        },
+        {
+         "name": "fact 3 value",
+         "box": [
+          319.0,
+          0.0,
+          263.0,
+          32.0
+         ],
+         "style": "number",
+         "size": 16,
+         "scales": true,
+         "align": "right",
+         "lines": 2,
+         "line_height": 1.315,
+         "name_id": "mount_destrier"
+        }
+       ]
+      },
+      {
+       "name": "fact 4",
+       "box": [
+        0.0,
+        96.0,
+        582.0,
+        32.0
+       ],
+       "children": [
+        {
+         "name": "fact 4 label",
+         "box": [
+          0.0,
+          0.0,
+          309.0,
+          32.0
+         ],
+         "style": "small",
+         "size": 16,
+         "scales": true,
+         "align": "left",
+         "lines": 2,
+         "line_height": 1.315,
+         "text_key": "menu.save.import_weapons"
+        },
+        {
+         "name": "fact 4 value",
+         "box": [
+          319.0,
+          0.0,
+          263.0,
+          32.0
+         ],
+         "style": "number",
+         "size": 16,
+         "scales": true,
+         "align": "right",
+         "lines": 2,
+         "line_height": 1.315,
+         "name_id": "greatsword"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "replace warning",
+   "box": [
+    125.0,
+    216.0,
+    602.0,
+    74.0
+   ],
+   "role": "read",
+   "part": "plate.note",
+   "children": [
+    {
+     "name": "replace warning icon",
+     "box": [
+      8.0,
+      23.0,
+      32.5,
+      28.0
+     ],
+     "icon": "icon.warning",
+     "icon_h": 28.0,
+     "icon_color": "#e8a23a"
+    },
+    {
+     "name": "replace warning line",
+     "box": [
+      48.5,
+      4.0,
+      1.0,
+      66.0
+     ],
+     "fill": "linear-gradient(#0000,#b58a2e,#0000)"
+    },
+    {
+     "name": "replace warning words",
+     "box": [
+      57.5,
+      0.0,
+      536.5,
+      74.0
+     ],
+     "style": "small_bold",
+     "size": 16,
+     "scales": true,
+     "align": "left",
+     "lines": 4,
+     "break": "sentence",
+     "text_key": "menu.save.import_warning"
+    }
+   ]
+  },
+  {
+   "name": "CANCEL",
+   "box": [
+    125.0,
+    298.0,
+    297.0,
+    52.0
+   ],
+   "role": "secondary",
+   "part": "button.iron",
+   "focus": true,
+   "style": "button_on_iron",
+   "size": 28.0,
+   "scales": false,
+   "text_key": "menu.common.cancel"
+  },
+  {
+   "name": "IMPORT",
+   "box": [
+    430.0,
+    298.0,
+    297.0,
+    52.0
+   ],
+   "role": "primary",
+   "part": "button.gold",
+   "style": "button_on_gold",
+   "size": 30.0,
+   "scales": false,
+   "text_key": "menu.save.import_btn"
+  }
+ ],
+ "notes": [
+  "P2C-186 (b), P2C-161 (d) (2): on the sideways_phone at Text size 150% the line the well's foot cut showed 9.5 of 29 pt, so the lines grow: the facts from 29 to 32 pt (pitch 1.315), the version line by 3 pt, the gap between them from 8 to 8.5 pt; 3 whole lines fill the well and the scroll bar alone says there is more.",
+  "P2C-186 (b): on the sideways_phone at Text size 150% at the well's end stop its top would hide 23.5 of a line's 32 pt: the content ends with a tail of 8.5 pt, so the top falls between two lines there.",
+  "P2C-27, P2C-64 (b): on the sideways_phone at Text size 150% the version line and the facts stand in a well 104.5 pt high that scrolls (177 pt of content); the head, the warning and the buttons do not move. Without the well the panel asks 395 pt of 357.",
+  "P2C-64 (a), (c), P2C-73 (a): on the sideways_phone at Text size 150% the panel is 640 pt wide (its S7 width is 530; the design box is 734); the four facts stand one under the other as bare rows as high as their words, no hair line between them (the lines gave way first); the panel asks 357 pt of 357."
+ ]
+}

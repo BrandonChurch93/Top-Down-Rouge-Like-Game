@@ -278,10 +278,18 @@ describe('2. which way round', () => {
     return y / STEER_GRID - (inward * off) / far;
   };
 
-  it('where his steer has a part along the wall the shove goes his way: both ways, in line and off it, and the long way under the body too', () => {
+  /**
+   * True where his thumb's side along the wall lies back under the body: the body's middle is that way
+   * from him by a hand. The manager's mail BUILD-23, Dec 3, 2026, 4:34 AM MT, point 2: "a thumb that
+   * points back under the body does not turn the shove"; with the switch off every thumb turns it.
+   */
+  const backUnder = (off: number, way: number): boolean => SOLID_INSIDE && Math.abs(off) >= HAND && Math.sign(off) === way;
+
+  it('where his steer has a part along the wall the shove goes his way: both ways, in line and off it; a thumb that points back under the body turns no shove, and he goes the shorter way (with the switch off, the long way under the body too)', () => {
     if (!SHOVE_GOES_ROUND) return;
     let his = 0;
     let under = 0;
+    let back = 0;
     let atMiddle = 0;
     for (const wall of WALLS) {
       for (const { deep, off } of CASES) {
@@ -290,7 +298,13 @@ describe('2. which way round', () => {
             const kept = keptAlong(deep, off, s.x, s.y * way);
             const name = `${wall}, depth ${deep}, off ${off}, steering ${s.name}, way ${way}`;
             const turn = went(wall, deep, off, s.x, s.y * way).turn;
-            if (Math.abs(kept) > PART) {
+            if (Math.abs(kept) > PART && backUnder(off, way)) {
+              // His thumb points back under the body: the shove is not turned by it, and takes him the
+              // shorter way, the side the body is not on, against his thumb.
+              expect(Math.sign(kept), name).toBe(way);
+              expect(turn, name).toBe(-Math.sign(off));
+              back += 1;
+            } else if (Math.abs(kept) > PART) {
               // His way, and it is the way his whole steer leans: the part at the middle turns no thumb round.
               expect(Math.sign(kept), name).toBe(way);
               expect(turn, name).toBe(way);
@@ -310,10 +324,17 @@ describe('2. which way round', () => {
       }
     }
     expect(his).toBeGreaterThan(0);
-    expect(under).toBeGreaterThan(0);
-    // With the switch off every steer of ALONG is his way; with it on some point at the body's middle.
-    if (SOLID_INSIDE) expect(atMiddle).toBeGreaterThan(0);
-    else expect(atMiddle).toBe(0);
+    // With the switch off every steer of ALONG is his way, the long way under the body too; with it on
+    // some point at the body's middle, and none goes the long way under the body.
+    if (SOLID_INSIDE) {
+      expect(atMiddle).toBeGreaterThan(0);
+      expect(back).toBeGreaterThan(0);
+      expect(under).toBe(0);
+    } else {
+      expect(atMiddle).toBe(0);
+      expect(back).toBe(0);
+      expect(under).toBeGreaterThan(0);
+    }
     expect(his).toBeGreaterThan(atMiddle);
   });
 
@@ -329,15 +350,17 @@ describe('2. which way round', () => {
     }
   });
 
-  it('a part along the wall is a part of his whole tilt beyond facing_flip_deadzone: a step of the grid under it he goes the shorter way, a step of the grid beyond it his own', () => {
+  it('a part along the wall is a part of his whole tilt beyond facing_flip_deadzone: a step of the grid under it he goes the shorter way; a step of the grid beyond it the shorter way too where it points back under the body (with the switch off: his own)', () => {
     if (!SHOVE_GOES_ROUND) return;
     const at = Math.floor(STEER_GRID * PART);
     const tilt = (y: number): { x: number; y: number } => ({ x: -Math.round(Math.sqrt(STEER_GRID * STEER_GRID - y * y)), y });
     for (const deep of DEPTHS) {
       if (!(HAND < REACH - deep)) continue;
-      // The body is down the wall from him: the shorter way is up it; his steer leans down it.
+      // The body is down the wall from him: the shorter way is up it; his steer leans down it, back under
+      // the body. With the switch off the thumb beyond the deadzone turns the shove; with it on (the
+      // manager's mail BUILD-23, Dec 3, 2026, 4:34 AM MT, point 2) no such thumb does.
       expect(went(WALLS[1], deep, HAND, tilt(at - 1).x, tilt(at - 1).y).turn).toBe(-1);
-      expect(went(WALLS[1], deep, HAND, tilt(at + 1).x, tilt(at + 1).y).turn).toBe(1);
+      expect(went(WALLS[1], deep, HAND, tilt(at + 1).x, tilt(at + 1).y).turn).toBe(backUnder(HAND, 1) ? -1 : 1);
     }
   });
 
@@ -399,12 +422,33 @@ describe('3. soft: a pace, never a step in one frame', () => {
 });
 
 describe('4. it adds to his riding and takes nothing from it', () => {
-  it('riding along a flat wall under the body, or half into it, his way along the wall is on every tick his own riding\'s at the least, the long way under the body too', () => {
+  it('riding along a flat wall under the body, or half into it, his way along the wall is on every tick his own riding\'s at the least; a thumb back under the body is not his riding: he comes no nearer the body\'s middle on any tick and is clear of it (with the switch off, the long way under the body too)', () => {
+    let rode = 0;
+    let back = 0;
     for (const s of [ALONG[0]!, ALONG[ALONG.length - 1]!]) {
       for (const way of [1, -1]) {
         for (const { deep, off } of CASES) {
           const sc = scene(WALLS[1], deep, off);
           steer(sc.f, s.x, s.y * way);
+          // The body is his thumb's way along the wall by a hand (the manager's mail BUILD-23, Dec 3,
+          // 2026, 4:34 AM MT, point 2: "his own step as the hold leaves it may not bring him nearer the
+          // middle", and such a thumb "does not turn the shove").
+          const under = SOLID_INSIDE && SHOVE_GOES_ROUND && Math.abs(off) >= HAND && Math.sign(off) === way;
+          if (under) {
+            for (let i = 0; i < CHORD; i++) {
+              const was = apart(sc.f, sc.e);
+              tick(sc.f);
+              const v = sc.f.state.rider.vel;
+              expect(Math.sqrt(v.x * v.x + v.y * v.y)).toBeLessThanOrEqual(FULL + SMALL);
+              expect(apart(sc.f, sc.e), `steering ${s.name}, way ${way}, depth ${deep}, off ${off}, tick ${i}`).toBeGreaterThanOrEqual(Math.min(was, REACH) - SMALL);
+            }
+            // Out the shorter way, and held at the rim for as long as he steers so.
+            expect(clear(sc.f, sc.e)).toBe(true);
+            expect(Math.sign(sc.f.state.rider.pos.y - sc.e.pos.y)).toBe(-way);
+            back += 1;
+            continue;
+          }
+          rode += 1;
           for (let i = 0; i < CHORD; i++) {
             const was = sc.f.state.rider.pos.y;
             const under = !clear(sc.f, sc.e);
@@ -419,6 +463,10 @@ describe('4. it adds to his riding and takes nothing from it', () => {
         }
       }
     }
+    expect(rode).toBeGreaterThan(0);
+    if (SOLID_INSIDE && SHOVE_GOES_ROUND) expect(back).toBeGreaterThan(0);
+    else expect(back).toBe(0);
+    expect(rode).toBeGreaterThan(back);
   });
 
   it('where the wall stops nothing of the shove nothing is added: at the wall with the body on the wall\'s side of him, his way is the plain shove\'s on open ground', () => {
