@@ -145,3 +145,35 @@ test('levels: every fight of every land stands on its plan line, and every fight
   }
   t.diagnostic(`levels: ${levels.lands.length} lands, ${levels.lands.reduce((n, l) => n + l.levels.length, 0)} levels, ${fights} fights (${withCard} with a card of the land, ${lord} of a lord); boss cards: ${Object.values(cards).reduce((n, l) => n + l.length, 0)}, ${cells} table cells on their plan lines`);
 });
+
+test('catalogue and weapons: every item stands on its plan line; every weapon and fusion of the armoury has its section of the weapons file', (t) => {
+  const cat = loadData('catalogue.json'), cp = loadData('provenance/catalogue.json');
+  const w = loadData('weapons.json'), wp = loadData('provenance/weapons.json');
+  let items = 0, cells = 0;
+  for (const [key, g] of Object.entries(cat.groups)) {
+    const p = cp[key];
+    assert.ok(planLine(p.file, p.headerLine).includes(g.idColumn));
+    assert.deepEqual(Object.keys(g.items).sort(), [...g.order].sort());
+    for (const id of g.order) {
+      const line = planLine(p.file, p.lines[id]);
+      assert.ok(line.startsWith(`| ${id} |`), `${key}: ${id}`);
+      for (const c of Object.values(g.items[id])) assert.ok(line.includes(c.raw), `${key}: ${id}: ${c.raw}`);
+      items++;
+    }
+  }
+  for (const kind of ['weapons', 'fusions']) {
+    for (const [id, v] of Object.entries(w[kind])) {
+      const p = wp[kind][id];
+      const line = planLine(p.armoury.file, p.armoury.line);
+      assert.ok(line.startsWith(`| ${id} |`));
+      for (const x of Object.values(v.armoury)) assert.ok(line.includes(x));
+      assert.ok(v.headings?.length > 0, `${kind} ${id} has its section`);
+      p.sections.forEach((s, i) => assert.ok(planLine(p.file, s.line).includes(v.headings[i])));
+      assert.ok(v.settings.length > 0, `${kind} ${id} names settings`);
+      for (const s of v.settings) assert.ok(Object.hasOwn(settings, s));
+      cells += checkTables(v.tables, p.tables);
+      if (kind === 'fusions') for (const parent of v.parents) assert.ok(Object.hasOwn(w.weapons, parent), `${id}: parent ${parent}`);
+    }
+  }
+  t.diagnostic(`catalogue: ${Object.keys(cat.groups).length} tables by ID, ${items} items; weapons: ${Object.keys(w.weapons).length}; fusions: ${Object.keys(w.fusions).length}; ${cells} cells of their tables on their plan lines`);
+});

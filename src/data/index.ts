@@ -7,6 +7,8 @@ import soundJson from './sound.json';
 import firstRunJson from './first-run.json';
 import rostersJson from './rosters.json';
 import levelsJson from './levels.json';
+import catalogueJson from './catalogue.json';
+import weaponsJson from './weapons.json';
 import bossCardsJson from './boss-cards.json';
 import manifestJson from './MANIFEST.json';
 
@@ -3469,6 +3471,15 @@ export interface LandLevels { number: number; name: string; code?: string; bosse
 export const levels = (levelsJson as unknown as { lands: LandLevels[] }).lands;
 /** The boss and giant cards of every land, by the land's code. */
 export const bossCards = bossCardsJson as unknown as Record<string, BossCard[]>;
+
+export interface CatalogueGroup { idColumn: string; header: string[]; order: string[]; items: Record<string, Record<string, PlanCell>> }
+/** The catalogue by ID: every table of the catalogue file whose first column is an ID, by its heading. */
+export const catalogue = (catalogueJson as unknown as { groups: Record<string, CatalogueGroup> }).groups;
+export interface WeaponData { armoury: Record<string, string>; number?: number; store?: Record<string, PlanCell>; headings?: string[]; settings?: SettingName[]; tables?: PlanTable[] }
+export interface FusionData { armoury: Record<string, string>; parents: string[]; headings?: string[]; settings?: SettingName[]; tables?: PlanTable[] }
+/** The 18 weapons and the fusions, each with its own section of the weapons file. */
+export const weapons = (weaponsJson as unknown as { weapons: Record<string, WeaponData> }).weapons;
+export const fusions = (weaponsJson as unknown as { fusions: Record<string, FusionData> }).fusions;
 
 /** The hash of the whole data set. A replay file names it. */
 export const DATA_SET_HASH: string = manifestJson.dataSetHash;

@@ -1,0 +1,952 @@
+{
+  "fusions": {
+    "cathedral_of_dawn": {
+      "armoury": {
+        "file": "game-plan/GAME-PLAN-catalogue.md",
+        "line": 203
+      },
+      "file": "game-plan/BALANCE-weapons.md",
+      "sections": [
+        {
+          "endLine": 1071,
+          "heading": "Cathedral of Dawn row",
+          "line": 1056
+        },
+        {
+          "endLine": 1133,
+          "heading": "Cathedral of Dawn (Censer + Saint's Ray)",
+          "line": 1126
+        }
+      ],
+      "tables": [
+        {
+          "file": "game-plan/BALANCE-weapons.md",
+          "headerLine": 1060,
+          "rowLines": [
+            1062,
+            1063,
+            1064,
+            1065,
+            1066,
+            1067,
+            1068,
+            1069,
+            1070
+          ]
+        }
+      ]
+    },
+    "comet_flail": {
+      "armoury": {
+        "file": "game-plan/GAME-PLAN-catalogue.md",
+        "line": 204
+      },
+      "file": "game-plan/BALANCE-weapons.md",
+      "sections": [
+        {
+          "endLine": 1096,
+          "heading": "Comet Flail row",
+          "line": 1072
+        },
+        {
+          "endLine": 1142,
+          "heading": "Comet Flail (Spiked Flail + Fireball)",
+          "line": 1134
+        }
+      ],
+      "tables": [
+        {
+          "file": "game-plan/BALANCE-weapons.md",
+          "headerLine": 1076,
+          "rowLines": [
+            1078,
+            1079,
+            1080,
+            1081,
+            1082,
+            1083,
+            1084
+          ]
+        },
+        {
+          "file": "game-plan/BALANCE-weapons.md",
+          "headerLine": 1088,
+          "rowLines": [
+            1090,
+            1091,
+            1092,
+            1093,
+            1094,
+            1095
+          ]
+        }
+      ]
+    },
+    "frostfire_maelstrom": {
+      "armoury": {
+        "file": "game-plan/GAME-PLAN-catalogue.md",
+        "line": 201
+      },
+      "file": "game-plan/BALANCE-weapons.md",
+      "sections": [
+        {
+          "endLine": 1037,
+          "heading": "Frostfire Maelstrom row",
+          "line": 1025
+        },
+        {
+          "endLine": 1118,
+          "heading": "Frostfire Maelstrom (Pyre Nova + Frost Horn)",
+          "line": 1112
+        }
+      ],
+      "tables": [
+        {
+          "file": "game-plan/BALANCE-weapons.md",
+          "headerLine": 1029,
+          "rowLines": [
+            1031,
+            1032,
+            1033,
+            1034,
+            1035,
+            1036
+          ]
+        }
+      ]
+    },
+    "stormward_snares": {
+      "armoury": {
+        "file": "game-plan/GAME-PLAN-catalogue.md",
+        "line": 200
+      },
+      "file": "game-plan/BALANCE-weapons.md",
+      "sections": [
+        {
+          "endLine": 1024,
+          "heading": "Stormward Snares row",
+          "line": 1009
+        },
+        {
+          "endLine": 1111,
+          "heading": "Stormward Snares (Thunder Bell + Iron Snares)",
+          "line": 1104
+        }
+      ],
+      "tables": [
+        {
+          "file": "game-plan/BALANCE-weapons.md",
+          "headerLine": 1013,
+          "rowLines": [
+            1015,
+            1016,
+            1017,
+            1018,
+            1019,
+            1020,
+            1021,
+            1022,
+            1023
+          ]
+        }
+      ]
+    },
+    "the_wild_hunt": {
+      "armoury": {
+        "file": "game-plan/GAME-PLAN-catalogue.md",
+        "line": 202
+      },
+      "file": "game-plan/BALANCE-weapons.md",
+      "sections": [
+        {
+          "endLine": 1055,
+          "heading": "The Wild Hunt row",
+          "line": 1038
+        },
+        {
+          "endLine": 1125,
+          "heading": "The Wild Hunt (Storm Falcons + Longbow)",
+          "line": 1119
+        }
+      ],
+      "tables": [
+        {
+          "file": "game-plan/BALANCE-weapons.md",
+          "headerLine": 1042,
+          "rowLines": [
+            1044,
+            1045,
+            1046,
+            1047,
+            1048,
+            1049,
+            1050,
+            1051,
+            1052,
+            1053,
+            1054
+          ]
+        }
+      ]
+    },
+    "unbroken_charge": {
+      "armoury": {
+        "file": "game-plan/GAME-PLAN-catalogue.md",
+        "line": 199
+      },
+      "file": "game-plan/BALANCE-weapons.md",
+      "sections": [
+        {
+          "endLine": 1008,
+          "heading": "Unbroken Charge row",
+          "line": 992
+        },
+        {
+          "endLine": 1103,
+          "heading": "Unbroken Charge (Knight's Lance + Iron Bulwark)",
+          "line": 1097
+        }
+      ],
+      "tables": [
+        {
+          "file": "game-plan/BALANCE-weapons.md",
+          "headerLine": 996,
+          "rowLines": [
+            998,
+            999,
+            1000,
+            1001,
+            1002,
+            1003,
+            1004,
+            1005,
+            1006,
+            1007
+          ]
+        }
+      ]
+    }
+  },
+  "weapons": {
+    "blight_curse": {
+      "armoury": {
+        "file": "game-plan/GAME-PLAN-catalogue.md",
+        "line": 194
+      },
+      "file": "game-plan/BALANCE-weapons.md",
+      "sections": [
+        {
+          "endLine": 936,
+          "heading": "Weapon 17. Blight Curse",
+          "line": 888
+        }
+      ],
+      "tables": [
+        {
+          "file": "game-plan/BALANCE-weapons.md",
+          "headerLine": 894,
+          "rowLines": [
+            896,
+            897,
+            898,
+            899,
+            900,
+            901
+          ]
+        },
+        {
+          "file": "game-plan/BALANCE-weapons.md",
+          "headerLine": 926,
+          "rowLines": [
+            928,
+            929,
+            930,
+            931,
+            932,
+            933
+          ]
+        }
+      ]
+    },
+    "censer": {
+      "armoury": {
+        "file": "game-plan/GAME-PLAN-catalogue.md",
+        "line": 192
+      },
+      "file": "game-plan/BALANCE-weapons.md",
+      "sections": [
+        {
+          "endLine": 842,
+          "heading": "Weapon 15. Censer",
+          "line": 799
+        }
+      ],
+      "tables": [
+        {
+          "file": "game-plan/BALANCE-weapons.md",
+          "headerLine": 805,
+          "rowLines": [
+            807,
+            808,
+            809,
+            810,
+            811,
+            812
+          ]
+        },
+        {
+          "file": "game-plan/BALANCE-weapons.md",
+          "headerLine": 832,
+          "rowLines": [
+            834,
+            835,
+            836,
+            837,
+            838,
+            839
+          ]
+        }
+      ]
+    },
+    "cinder_hatchets": {
+      "armoury": {
+        "file": "game-plan/GAME-PLAN-catalogue.md",
+        "line": 183
+      },
+      "file": "game-plan/BALANCE-weapons.md",
+      "sections": [
+        {
+          "endLine": 421,
+          "heading": "Weapon 6. Cinder Hatchets",
+          "line": 375
+        }
+      ],
+      "tables": [
+        {
+          "file": "game-plan/BALANCE-weapons.md",
+          "headerLine": 381,
+          "rowLines": [
+            383,
+            384,
+            385,
+            386,
+            387,
+            388
+          ]
+        },
+        {
+          "file": "game-plan/BALANCE-weapons.md",
+          "headerLine": 411,
+          "rowLines": [
+            413,
+            414,
+            415,
+            416,
+            417,
+            418
+          ]
+        }
+      ]
+    },
+    "fireball": {
+      "armoury": {
+        "file": "game-plan/GAME-PLAN-catalogue.md",
+        "line": 182
+      },
+      "file": "game-plan/BALANCE-weapons.md",
+      "sections": [
+        {
+          "endLine": 374,
+          "heading": "Weapon 5. Fireball",
+          "line": 329
+        }
+      ],
+      "tables": [
+        {
+          "file": "game-plan/BALANCE-weapons.md",
+          "headerLine": 335,
+          "rowLines": [
+            337,
+            338,
+            339,
+            340,
+            341,
+            342
+          ]
+        },
+        {
+          "file": "game-plan/BALANCE-weapons.md",
+          "headerLine": 364,
+          "rowLines": [
+            366,
+            367,
+            368,
+            369,
+            370,
+            371
+          ]
+        }
+      ]
+    },
+    "frost_horn": {
+      "armoury": {
+        "file": "game-plan/GAME-PLAN-catalogue.md",
+        "line": 185
+      },
+      "file": "game-plan/BALANCE-weapons.md",
+      "sections": [
+        {
+          "endLine": 510,
+          "heading": "Weapon 8. Frost Horn",
+          "line": 467
+        }
+      ],
+      "tables": [
+        {
+          "file": "game-plan/BALANCE-weapons.md",
+          "headerLine": 473,
+          "rowLines": [
+            475,
+            476,
+            477,
+            478,
+            479,
+            480
+          ]
+        },
+        {
+          "file": "game-plan/BALANCE-weapons.md",
+          "headerLine": 500,
+          "rowLines": [
+            502,
+            503,
+            504,
+            505,
+            506,
+            507
+          ]
+        }
+      ]
+    },
+    "greatsword": {
+      "armoury": {
+        "file": "game-plan/GAME-PLAN-catalogue.md",
+        "line": 178
+      },
+      "file": "game-plan/BALANCE-weapons.md",
+      "sections": [
+        {
+          "endLine": 188,
+          "heading": "Weapon 1. Greatsword",
+          "line": 144
+        }
+      ],
+      "tables": [
+        {
+          "file": "game-plan/BALANCE-weapons.md",
+          "headerLine": 150,
+          "rowLines": [
+            152,
+            153,
+            154,
+            155,
+            156,
+            157
+          ]
+        },
+        {
+          "file": "game-plan/BALANCE-weapons.md",
+          "headerLine": 178,
+          "rowLines": [
+            180,
+            181,
+            182,
+            183,
+            184,
+            185
+          ]
+        }
+      ]
+    },
+    "iron_bulwark": {
+      "armoury": {
+        "file": "game-plan/GAME-PLAN-catalogue.md",
+        "line": 187
+      },
+      "file": "game-plan/BALANCE-weapons.md",
+      "sections": [
+        {
+          "endLine": 602,
+          "heading": "Weapon 10. Iron Bulwark",
+          "line": 557
+        }
+      ],
+      "tables": [
+        {
+          "file": "game-plan/BALANCE-weapons.md",
+          "headerLine": 563,
+          "rowLines": [
+            565,
+            566,
+            567,
+            568,
+            569,
+            570
+          ]
+        },
+        {
+          "file": "game-plan/BALANCE-weapons.md",
+          "headerLine": 592,
+          "rowLines": [
+            594,
+            595,
+            596,
+            597,
+            598,
+            599
+          ]
+        }
+      ]
+    },
+    "iron_snares": {
+      "armoury": {
+        "file": "game-plan/GAME-PLAN-catalogue.md",
+        "line": 188
+      },
+      "file": "game-plan/BALANCE-weapons.md",
+      "sections": [
+        {
+          "endLine": 653,
+          "heading": "Weapon 11. Iron Snares",
+          "line": 603
+        }
+      ],
+      "tables": [
+        {
+          "file": "game-plan/BALANCE-weapons.md",
+          "headerLine": 609,
+          "rowLines": [
+            611,
+            612,
+            613,
+            614,
+            615,
+            616
+          ]
+        },
+        {
+          "file": "game-plan/BALANCE-weapons.md",
+          "headerLine": 643,
+          "rowLines": [
+            645,
+            646,
+            647,
+            648,
+            649,
+            650
+          ]
+        }
+      ]
+    },
+    "knight_lance": {
+      "armoury": {
+        "file": "game-plan/GAME-PLAN-catalogue.md",
+        "line": 179
+      },
+      "file": "game-plan/BALANCE-weapons.md",
+      "sections": [
+        {
+          "endLine": 237,
+          "heading": "Weapon 2. Knight's Lance",
+          "line": 189
+        }
+      ],
+      "tables": [
+        {
+          "file": "game-plan/BALANCE-weapons.md",
+          "headerLine": 195,
+          "rowLines": [
+            197,
+            198,
+            199,
+            200,
+            201,
+            202
+          ]
+        },
+        {
+          "file": "game-plan/BALANCE-weapons.md",
+          "headerLine": 227,
+          "rowLines": [
+            229,
+            230,
+            231,
+            232,
+            233,
+            234
+          ]
+        }
+      ]
+    },
+    "longbow": {
+      "armoury": {
+        "file": "game-plan/GAME-PLAN-catalogue.md",
+        "line": 181
+      },
+      "file": "game-plan/BALANCE-weapons.md",
+      "sections": [
+        {
+          "endLine": 328,
+          "heading": "Weapon 4. Longbow",
+          "line": 283
+        }
+      ],
+      "tables": [
+        {
+          "file": "game-plan/BALANCE-weapons.md",
+          "headerLine": 289,
+          "rowLines": [
+            291,
+            292,
+            293,
+            294,
+            295,
+            296
+          ]
+        },
+        {
+          "file": "game-plan/BALANCE-weapons.md",
+          "headerLine": 318,
+          "rowLines": [
+            320,
+            321,
+            322,
+            323,
+            324,
+            325
+          ]
+        }
+      ]
+    },
+    "plague_mire": {
+      "armoury": {
+        "file": "game-plan/GAME-PLAN-catalogue.md",
+        "line": 195
+      },
+      "file": "game-plan/BALANCE-weapons.md",
+      "sections": [
+        {
+          "endLine": 985,
+          "heading": "Weapon 18. Plague Mire",
+          "line": 937
+        }
+      ],
+      "tables": [
+        {
+          "file": "game-plan/BALANCE-weapons.md",
+          "headerLine": 943,
+          "rowLines": [
+            945,
+            946,
+            947,
+            948,
+            949,
+            950
+          ]
+        },
+        {
+          "file": "game-plan/BALANCE-weapons.md",
+          "headerLine": 974,
+          "rowLines": [
+            976,
+            977,
+            978,
+            979,
+            980,
+            981
+          ]
+        }
+      ]
+    },
+    "pyre_nova": {
+      "armoury": {
+        "file": "game-plan/GAME-PLAN-catalogue.md",
+        "line": 184
+      },
+      "file": "game-plan/BALANCE-weapons.md",
+      "sections": [
+        {
+          "endLine": 466,
+          "heading": "Weapon 7. Pyre Nova",
+          "line": 422
+        }
+      ],
+      "tables": [
+        {
+          "file": "game-plan/BALANCE-weapons.md",
+          "headerLine": 428,
+          "rowLines": [
+            430,
+            431,
+            432,
+            433,
+            434,
+            435
+          ]
+        },
+        {
+          "file": "game-plan/BALANCE-weapons.md",
+          "headerLine": 456,
+          "rowLines": [
+            458,
+            459,
+            460,
+            461,
+            462,
+            463
+          ]
+        }
+      ]
+    },
+    "rime_glaive": {
+      "armoury": {
+        "file": "game-plan/GAME-PLAN-catalogue.md",
+        "line": 186
+      },
+      "file": "game-plan/BALANCE-weapons.md",
+      "sections": [
+        {
+          "endLine": 556,
+          "heading": "Weapon 9. Rime Glaive",
+          "line": 511
+        }
+      ],
+      "tables": [
+        {
+          "file": "game-plan/BALANCE-weapons.md",
+          "headerLine": 517,
+          "rowLines": [
+            519,
+            520,
+            521,
+            522,
+            523,
+            524
+          ]
+        },
+        {
+          "file": "game-plan/BALANCE-weapons.md",
+          "headerLine": 545,
+          "rowLines": [
+            547,
+            548,
+            549,
+            550,
+            551,
+            552
+          ]
+        }
+      ]
+    },
+    "rune_stones": {
+      "armoury": {
+        "file": "game-plan/GAME-PLAN-catalogue.md",
+        "line": 190
+      },
+      "file": "game-plan/BALANCE-weapons.md",
+      "sections": [
+        {
+          "endLine": 750,
+          "heading": "Weapon 13. Rune Stones",
+          "line": 699
+        }
+      ],
+      "tables": [
+        {
+          "file": "game-plan/BALANCE-weapons.md",
+          "headerLine": 705,
+          "rowLines": [
+            707,
+            708,
+            709,
+            710,
+            711,
+            712
+          ]
+        },
+        {
+          "file": "game-plan/BALANCE-weapons.md",
+          "headerLine": 740,
+          "rowLines": [
+            742,
+            743,
+            744,
+            745,
+            746,
+            747
+          ]
+        }
+      ]
+    },
+    "saints_ray": {
+      "armoury": {
+        "file": "game-plan/GAME-PLAN-catalogue.md",
+        "line": 193
+      },
+      "file": "game-plan/BALANCE-weapons.md",
+      "sections": [
+        {
+          "endLine": 887,
+          "heading": "Weapon 16. Saint's Ray",
+          "line": 843
+        }
+      ],
+      "tables": [
+        {
+          "file": "game-plan/BALANCE-weapons.md",
+          "headerLine": 849,
+          "rowLines": [
+            851,
+            852,
+            853,
+            854,
+            855,
+            856
+          ]
+        },
+        {
+          "file": "game-plan/BALANCE-weapons.md",
+          "headerLine": 877,
+          "rowLines": [
+            879,
+            880,
+            881,
+            882,
+            883,
+            884
+          ]
+        }
+      ]
+    },
+    "spiked_flail": {
+      "armoury": {
+        "file": "game-plan/GAME-PLAN-catalogue.md",
+        "line": 180
+      },
+      "file": "game-plan/BALANCE-weapons.md",
+      "sections": [
+        {
+          "endLine": 282,
+          "heading": "Weapon 3. Spiked Flail",
+          "line": 238
+        }
+      ],
+      "tables": [
+        {
+          "file": "game-plan/BALANCE-weapons.md",
+          "headerLine": 244,
+          "rowLines": [
+            246,
+            247,
+            248,
+            249,
+            250,
+            251
+          ]
+        },
+        {
+          "file": "game-plan/BALANCE-weapons.md",
+          "headerLine": 272,
+          "rowLines": [
+            274,
+            275,
+            276,
+            277,
+            278,
+            279
+          ]
+        }
+      ]
+    },
+    "storm_falcons": {
+      "armoury": {
+        "file": "game-plan/GAME-PLAN-catalogue.md",
+        "line": 191
+      },
+      "file": "game-plan/BALANCE-weapons.md",
+      "sections": [
+        {
+          "endLine": 798,
+          "heading": "Weapon 14. Storm Falcons",
+          "line": 751
+        }
+      ],
+      "tables": [
+        {
+          "file": "game-plan/BALANCE-weapons.md",
+          "headerLine": 757,
+          "rowLines": [
+            759,
+            760,
+            761,
+            762,
+            763,
+            764
+          ]
+        },
+        {
+          "file": "game-plan/BALANCE-weapons.md",
+          "headerLine": 788,
+          "rowLines": [
+            790,
+            791,
+            792,
+            793,
+            794,
+            795
+          ]
+        }
+      ]
+    },
+    "thunder_bell": {
+      "armoury": {
+        "file": "game-plan/GAME-PLAN-catalogue.md",
+        "line": 189
+      },
+      "file": "game-plan/BALANCE-weapons.md",
+      "sections": [
+        {
+          "endLine": 698,
+          "heading": "Weapon 12. Thunder Bell",
+          "line": 654
+        }
+      ],
+      "tables": [
+        {
+          "file": "game-plan/BALANCE-weapons.md",
+          "headerLine": 660,
+          "rowLines": [
+            662,
+            663,
+            664,
+            665,
+            666,
+            667
+          ]
+        },
+        {
+          "file": "game-plan/BALANCE-weapons.md",
+          "headerLine": 688,
+          "rowLines": [
+            690,
+            691,
+            692,
+            693,
+            694,
+            695
+          ]
+        }
+      ]
+    }
+  }
+}
