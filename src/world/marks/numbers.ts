@@ -387,7 +387,18 @@ export const GOING = { heads: 2, stepR: 0.7, armR: 0.7, armDeg: 45, lineInDarks:
 export function spawnMarginL(): number {
   return settingNumber('spawn_ring_margin_L');
 }
-export const COMING = { edgeReach: 2 } as const;
+// PICK (game-plan/ENEMIES-elites.md l.19 "with a gold edge cue" and ENEMIES-bosses.md l.71 size no gap between
+// the cue and his health mark; the scene's rev of 1:09 PM MT, Dec 3, 2026: the item's `size2` is how far
+// over his place the top of his health mark is, 0 on a form with none): no head of a cue lies on his health
+// mark. The first head's hindmost paint lies beyond the mark's top edge along his way by `clearInLines` of
+// the cue's own dark line, so the two golds never touch; the mark is taken as wide as it is painted
+// (field.ts, healthHalfWideL) and, where the pack held has no such picture, as wide as his painted body is
+// long (the stand-in's bar and the painted track are both narrower than that for an elite). Where `size2`
+// is 0, or the mark's top is no higher than the middle of his painted body, nothing changes; coming down
+// nothing changes; level to a side the cue moves by less than its own line. The going's heads are laid by
+// the same lines and read the same word (the scene hands none on the going's item today: 0).
+// To undo: `clearInLines` and the lines of `heads` of paint.ts that read `size2`.
+export const COMING = { edgeReach: 2, clearInLines: 1 } as const;
 
 // PICK (mark_paint.py, fixture FX9-1: inward ticks "range(0, 360, 12 if stage > 0 else 20)" from 0.10 L to
 // 0.32 L outside the wall, 4 px wide: two thirds of the dark edge): the ticks of the ring's band.
