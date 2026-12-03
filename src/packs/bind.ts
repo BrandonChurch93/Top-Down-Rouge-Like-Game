@@ -276,14 +276,55 @@ async function bindNotice(top: El[], notice: PackNotice | null, family: Family, 
   for (const el of each([plate])) if (el.text_key === notice.key && Object.keys(notice.vars).length > 0) el.vars = { ...notice.vars };
 }
 
+/** The composed pages that show another pack than Sample Pack A: the owned sample of two things, and the long one. */
+const OTHER_PACKS = ['s09_already_owned', 'long_pack'] as const;
+/** The parts of a page that are the pack's own, by the first words of their names: their boxes follow the pack's things. */
+const PACK_PARTS = ['contents', 'preview ring', 'preview art ', 'the thing selected 1', 'the thing selected 2', 'pack picture', 'sample band', 'sample word', 'pack name', 'pack line', 'card the pack', 'head IN THIS PACK'] as const;
+const thingsOn = (top: El[]): (string | undefined)[] => (named(top, 'contents')?.children ?? []).map(thingOf);
+const sameThings = (a: readonly (string | undefined)[], b: readonly string[]): boolean => a.length === b.length && a.every((t, i) => t === b[i]);
+
 /**
- * A pack's page, laid. PICK (PACKS.md section 5; the composed `long_pack` and `s09_already_owned`): every
- * pack is laid over the boxes of the composed page of Sample Pack A, its tiles on that page's own grid.
+ * The composed page whose boxes a pack's own parts are laid over, where it is not the page the action stands
+ * on. PICK (PACKS.md section 5; game-plan/SCREENS-menus.md, LR517: the composer gives the tiles the height
+ * their names ask, the list the rows in view and the preview the rest, so the boxes differ from pack to
+ * pack): a pack is laid over the composed page that shows its own things in its own order; a pack no composed
+ * page shows is laid over the long sample's page when it gives more things than Sample Pack A's page holds,
+ * and over Sample Pack A's otherwise. The binder measures no words: a pack whose names ask another tile than
+ * its page's keeps that page's tile until the composer lays it.
+ */
+async function packPartsFor(pack: Pack, top: El[], family: Family, textPct: number): Promise<El[] | null> {
+  const here = thingsOn(top);
+  if (sameThings(here, pack.gives)) return null;
+  let longer: El[] | null = null;
+  for (const moment of OTHER_PACKS) {
+    const other = (await loadPackLayout(PAGE, moment, family, textPct)).elements as El[];
+    const things = thingsOn(other);
+    if (sameThings(things, pack.gives)) return clone(other);
+    if (longer === null && pack.gives.length > here.length && things.length > here.length) longer = other;
+  }
+  return longer === null ? null : clone(longer);
+}
+
+/** The pack's own parts of one composed page, put in the place of the same parts of another. */
+function graftPackParts(top: El[], from: El[]): void {
+  for (const part of PACK_PARTS) {
+    const mine = top.filter((el) => el.name.startsWith(part));
+    const theirs = from.filter((el) => el.name.startsWith(part));
+    if (mine.length === 0 || mine.length !== theirs.length) continue;
+    mine.forEach((el, i) => { top[top.indexOf(el)] = theirs[i]!; });
+  }
+}
+
+/**
+ * A pack's page, laid: the composed page of the action that stands, with the pack's own parts on the boxes
+ * of the composed page that shows this pack (`packPartsFor`), its tiles on that page's grid.
  */
 export async function bindPage(view: PageView, family: Family, textPct: number, sheetStandIn: boolean): Promise<LayoutFile> {
   const file = clone(await loadPackLayout(PAGE, pageBase(view), family, textPct));
   const top = file.elements as El[];
   const { pack, action } = view;
+  const parts = await packPartsFor(pack, top, family, textPct);
+  if (parts !== null) graftPackParts(top, parts);
 
   const frame = named(top, 'card the pack');
   if (frame) frame.control = CONTROL.frame;
