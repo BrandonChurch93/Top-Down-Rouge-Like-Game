@@ -946,7 +946,7 @@ describe('R6 First Light', () => {
     }
   });
 
-  it('hurts the rider once, as a Crushing hit of a lord: after the first pair has landed the later pair is never laid', () => {
+  it('hurts the rider once, as a Crushing hit of a lord: after the first pair has landed the later pair, a preview still, ends with it and never fills', () => {
     const f = archon(true);
     const body = enter(f);
     const axis = gate(f) + QUARTER;
