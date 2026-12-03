@@ -3,6 +3,36 @@
 Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time,
 read from `TZ=America/Boise date`.
 
+## WHERE THE HITS FALL (Dec 3, 2026, 2:02 PM MT): the 1 to 3 deaths are inside the spread of 20 seeds
+
+The further measure owed (my mail of 1:33 PM; the lead's line of 1:58 PM). MEASURED in the scratch tree at
+219e26602, niced, alone, a probe outside the tracked tree (out/work/probe-pick.mjs: the rides of
+`--level LA1.1 --seeds 20 --rider none` through bots/index.ts runCommand, with a createSim that counts): the
+before policy and then the pickup's touch alone, 1:31 to 2:00 PM, each exit 0, 20 rides, 0 failures.
+Each gave again its ride of the section below to the number (deaths: seed 3 at 10,244 calls | seeds 2, 4, 18;
+riderHit 367 | 406; enemyKilled 99,146 | 90,970).
+
+before | the pickup's touch alone:
+- pickups taken by kind: food 61 | 64, horn 47 | 45, keg 39 | 41, phial 46 | 45. The touch does not make him
+  take more of them in LA1.1: before it he came by them all the same. A pickup lies somewhere on the field in
+  84.8% | 72.0% of the live ticks: with the touch he takes each sooner.
+- hits by how near a pickup lay (the nearest, in L): under 1: 1 | 11; 1 to 2.25: 20 | 14; 2.25 to 5: 56 | 34;
+  5 and more: 243 | 243; none lying: 47 | 104. Of the 39 more hits, 10 are within 1 L of a pickup he is
+  riding to; the rest fall where none lies near.
+- hits a live minute, by ride: mean 1.88 | 2.26, median 1.58 | 1.75, standard deviation 1.20 | 1.49. Seed by
+  seed the touch gives more hits a minute in 11 of 20 and fewer in 9; the paired difference is 0.38 with a
+  standard deviation of 1.64 (t = 1.03 on 19 degrees of freedom; Welch's t of the two sets 0.88).
+- hits in the first 4 minutes: 193 | 217.
+
+THE LINE OWED: yes, inside the spread. By 20 seeds: 3 deaths against 1 is 0.605 two-sided by Fisher's exact
+test, and the hits a minute differ by 1.03 standard errors seed by seed. By 40 seeds a side (the four columns
+of the section below): 6 deaths against 1, 0.108 two-sided. By every ride of 20 seeds without the touch that I
+hold (T30's three columns of 11:11 AM, other data: 2, 3, 2 deaths; before 1; the hazard alone 0: 8 in 100)
+against the two with it (6 in 40): 0.224 two-sided. So 3 deaths in 20 were ridden without the touch too, and
+no count here tells the touch's cost from the seeds. UNKNOWN, and not to be had under some hundreds of seeds:
+whether it costs him anything. What is MEASURED of a way it could: 10 hits of 406 within 1 L of a pickup.
+No rev follows: there is no cause to mend.
+
 ## THE TWO MENDS RIDDEN APART (Dec 3, 2026, 1:32 PM MT): the pickup's touch carries the other side
 
 The lead's word of 1:00 PM. MEASURED in the scratch tree at 219e26602 (main 34a176cf, data 9572e632), niced,
