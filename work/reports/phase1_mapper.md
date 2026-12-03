@@ -1,5 +1,22 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## OWED rev 11: the reports of the fetches of 1:30 to 1:46 PM MT; trial/t33c read by ancestry (Dec 3, 2026, 1:54 PM MT, read from the clock)
+
+OWED rev 11 is `6a0e2a24` on `agent/phase2-map` (`work/OWED.md`, pushed 1:54 PM MT). Main is 3717e06c as at rev 10 (MEASURED by the fetches of 1:39, 1:46 and 1:53 PM MT); nothing merged, ASKS stays rev 24. `agent/parts` holds nothing new but this report.
+
+- Counts (MEASURED by the script that writes the file): 495 open rows of 706 ids; 0 closed in this rev, 5 new (O702 to O706), 4 moved to the lead's wait (O686, O689, O688 from nothing; O649 from another owner). By wait: the lead 173, nothing 171, another owner 99, not owed 25, Brandon 16, CONTRACT 4 8, the data 3, UNKNOWN 0, CONTRACT 3 0.
+- What was read: the added lines of nine reports of other agents and of `work/INTEGRATION.md` (`agent/integration`) that moved between the fetch of 1:20 PM MT and the fetch of 1:46 PM MT; 20 rows changed. Every quoted piece of the new words was checked by script against its source (a report's added lines, a commit's subject, INTEGRATION.md, the BUILD-31 text).
+- Built and handed in by a report since rev 10, each on origin, none on main, none in `trial/t33b` or `trial/t33c` (MEASURED by ancestry at the fetch of 1:46 PM MT): BODY ICE 02b9b4e0 (O686, O689), FLOOR 6 5692024e (O484), DV25 43769785 (O637, O639, O680; the data: "src/data/MANIFEST.json MOVES", "It rides after SOUND 12 339def73 (in t33)"), J BEATS e7e7c8ff (O694), ENEMIES 20 867c082c (O649; D: "all or none with the contract's R73 (0f1fc065 on agent/integration) and the boss's side (agent/signs-b)"), SOLIDS f3288dcb (O706).
+- Named by a commit's subject alone, no report's line at 1:46 PM MT, code not read by me: KIT 7 gloss c6f21ca8, the glyph reader 6d75453a, KIT 9 34a9b7be, rowOf 344399ae, PAINT 0e6a0eec, the kit made anew d867e296, BUILD-31 A 0324843b, SAVES 11's control e7b2518e, RIDER 12's proofs 165c22c4, SOUND 14 ddb22d60, ENEMIES 21 a499c0b8.
+- `trial/t33c` c50ac05f (on origin at my fetch of 1:39 PM MT): the 20 revs of the lead's list, b3fcda16, WORLD 10 85bc7e17 and the app's builder's 1bfba5dd (MEASURED by ancestry, one by one); `trial/t33b` is no ancestor of it. I merge nothing of it.
+- O702 to O705 (new): the moments and signature tells of the middle bosses by owner, as the first boss agent lists them in J BEATS ("OWED, by owner"). O702 is J's own and waits on nothing. O703 (J2), O704 (E) and O705 (V1) wait on J's `src/sim/boss/beats.ts` on main (it is on neither main nor the trial: MEASURED by `git cat-file -e`); they are STATED by J, not by those owners.
+- O696 (the long ride of `first-minute.test.ts`, mailed to D at 1:39 PM MT): by the subject of 3ef3d81a (1:46 PM MT) D split the long rides of first-minute, events and sweep; no report's line yet.
+- O647: the riders' agent rode the two mends apart; by its words the fall of the tells met is the hazard's mend alone, the other side "STATED, not settled".
+
+NOT DONE: the fetch of 1:53 PM MT is not read (the third screens helper's report, SOUND 14's report, the effects painter's sheet of Smite's rays R76; rev 12). No whole run (main did not move; the machine is the trial's). `work/manager/BUILD-31.md` is not on main at 1:53 PM MT.
+
+FAULTS of mine since rev 10: my mail of 1:38 PM MT asked the lead who cures the reds of the kit's register; by the subjects of c6f21ca8 and 6d75453a the lead had ordered it at 1:31 PM MT (the revs reached origin after my fetch of 1:35 PM MT). Rev 10 wrote O694 under the owner "S core_math_builder" (set right: S1). The finder of the newest report took a trial's branch for the second lords' agent's at 1:39 PM MT (it skips the trials' branches now; no pushed table held it).
+
 ## OWED rev 10: the reports of the fetches of 1:05, 1:13 and 1:20 PM MT; trial/t33b read; main 3717e06c merged (Dec 3, 2026, 1:38 PM MT, read from the clock)
 
 OWED rev 10 is `0f9d625e` on `agent/phase2-map` (`work/OWED.md`, pushed 1:37 PM MT). It holds main 3717e06c, which is T32's landing 470a8a74 and one commit of 1:33 PM MT (one file, `research/round7/compose/screens/land_view.py`, 6 lines in and 6 out, one parent: MEASURED), merged into both branches with the trailer (`agent/parts` dafa1384, `agent/phase2-map` cee9ddb9). ASKS stays rev 24.
