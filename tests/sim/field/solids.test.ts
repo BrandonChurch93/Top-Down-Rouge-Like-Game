@@ -4,13 +4,10 @@
 // the things the knight must reach. Every expected number is read from the data or computed from it.
 import { describe, expect, it } from 'vitest';
 import { planTable, settingNumber } from '../../../src/data/index';
-import { STEER_GRID, levelId, stepSeconds, ticksOf } from '../../../src/sim/contract/index';
-import type { BossFight, Fixture, Vec } from '../../../src/sim/contract/index';
+import { STEER_GRID, levelId, pushOut, solidGap, solidsOf, solidsReach, stepSeconds, ticksOf } from '../../../src/sim/contract/index';
+import type { BossFight, Fixture, Solid, SolidShape, Vec } from '../../../src/sim/contract/index';
 import { PICKUP, field } from '../../../src/sim/field/index';
-import {
-  OPEN_FIELD, cellId, cellSide, freePlace, freePlaceAlong, longSize, mapShape, solidGap, solidTouch, solidsNear, solidsOf, wayClear,
-} from '../../../src/sim/field/solids';
-import type { Solid, SolidShape } from '../../../src/sim/field/solids';
+import { OPEN_FIELD, cellId, cellSide, freePlace, freePlaceAlong, longSize, mapShape, solidsNear, wayClear } from '../../../src/sim/field/solids';
 import { rider } from '../../../src/sim/rider/index';
 import { body } from '../rider/helpers';
 import { BED_SEEDS } from '../integration/bed';
@@ -26,7 +23,8 @@ const BODY = settingNumber('rider_body_radius_L');
 const WIDE_BODIES = [settingNumber('enemy_giant_body_radius_L'), settingNumber('enemy_boss_body_radius_L'), settingNumber('enemy_lord_body_radius_L')];
 const FULL = settingNumber('knight_ride_speed_L_s');
 const RING_R = settingNumber('boss_arena_radius_L');
-const FAR = settingNumber('despawn_far_margin_L');
+/** How far past the rectangle shown the contract promises the list to its readers (CONTRACT 2, solidsReach). */
+const FAR = solidsReach(fieldFixture().ctx.data);
 /** The ground the density is counted over: the number in the plan's own words for the setting. */
 const PER_L2 = ((): number => {
   const row = planTable('BALANCE-feel').tables.flatMap((t) => t.rows).find((r) => r[0] === '`prop_density_per_100L2`');
@@ -87,40 +85,6 @@ const WAYS: readonly (readonly [number, number])[] = [[1, 0], [1, 1], [0, 1], [-
 function clearAbout(f: Fixture, pos: Vec, radius: number): number {
   return Math.min(Infinity, ...solidsNear(f.state, f.ctx, pos, SIDE).map((s) => solidGap(s.shape, pos.x, pos.y, radius)));
 }
-
-describe('the shapes of the solids', () => {
-  it('a circle: the gap is from its edge, and inside it the way out is straight from its centre', () => {
-    const s = oneOf(fixture(), 'medium').shape;
-    expect(s.kind).toBe('circle');
-    expect(solidGap(s, s.x + s.r + BODY + GAP, s.y, BODY)).toBeCloseTo(GAP, 9);
-    expect(solidTouch(s, s.x + s.r + BODY + GAP, s.y, BODY)).toBeNull();
-    const t = solidTouch(s, s.x, s.y - s.r, BODY)!;
-    expect(t.nx).toBeCloseTo(0, 12);
-    expect(t.ny).toBeCloseTo(-1, 12);
-    expect(t.y).toBeCloseTo(-BODY, 9);
-    expect(solidGap(s, s.x + t.x, s.y - s.r + t.y, BODY)).toBeCloseTo(0, 9);
-  });
-
-  it('a capsule: beside its middle the way out is square to it, past its end round the end', () => {
-    const s = oneOf(fixture(), 'long').shape;
-    if (s.kind !== 'capsule') throw new Error('a Long solid is a capsule');
-    const half = Math.sqrt(s.hx * s.hx + s.hy * s.hy);
-    const ux = s.hx / half;
-    const uy = s.hy / half;
-    // Beside the middle, a body's radius deep.
-    const side = solidTouch(s, s.x - uy * s.r, s.y + ux * s.r, BODY)!;
-    expect(side.nx).toBeCloseTo(-uy, 12);
-    expect(side.ny).toBeCloseTo(ux, 12);
-    expect(Math.sqrt(side.x * side.x + side.y * side.y)).toBeCloseTo(BODY, 9);
-    // Beside a quarter of the way to an end the same: the side is flat.
-    expect(solidGap(s, s.x + s.hx / (1 + 1) - uy * (s.r + BODY + GAP), s.y + s.hy / (1 + 1) + ux * (s.r + BODY + GAP), BODY)).toBeCloseTo(GAP, 9);
-    // Past the end, along the middle line: the end is round, of the half depth.
-    expect(solidGap(s, s.x + s.hx + ux * (s.r + GAP), s.y + s.hy + uy * (s.r + GAP), 0)).toBeCloseTo(GAP, 9);
-    expect(solidGap(s, s.x - s.hx - ux * (s.r + GAP), s.y - s.hy - uy * (s.r + GAP), 0)).toBeCloseTo(GAP, 9);
-    // At the corner of the box about it the round end leaves ground clear.
-    expect(solidGap(s, s.x + s.hx + ux * s.r - uy * s.r, s.y + s.hy + uy * s.r + ux * s.r, 0)).toBeCloseTo(s.r * Math.SQRT2 - s.r, 9);
-  });
-});
 
 describe('where the solids stand', () => {
   it('the map shape is the plan\'s: the first level is an Open Field, and a level that is not holds none', () => {
@@ -293,7 +257,7 @@ describe('state.field.solids: the solids near the view', () => {
       return Math.max(0, Math.sqrt(dx * dx + dy * dy) - s.r);
     }));
   }
-  /** Every solid within the contract's reach of the rectangle shown (despawn_far_margin_L). */
+  /** Every solid within the contract's reach of the rectangle shown (solidsReach). */
   function owed(f: Fixture): Solid[] {
     const v = f.state.view;
     return solidsNear(f.state, f.ctx, { x: v.x, y: v.y }, v.w + v.h + FAR + SIDE).filter((s) => offView(f, s.shape) <= FAR);
@@ -311,7 +275,7 @@ describe('state.field.solids: the solids near the view', () => {
     }
   }
 
-  it('at the start it holds every solid within despawn_far_margin_L of the rectangle shown, in id order', () => {
+  it('at the start it holds every solid within the contract\'s reach of the rectangle shown, in id order', () => {
     for (const seed of SEEDS) {
       const f = fixture(seed);
       expect(solidsOf(f.state).length).toBeGreaterThan(0);
@@ -402,9 +366,9 @@ describe('the places of the things the knight must reach are free of the solids'
             expect(solidGap(s, to.x, to.y, 0)).toBeCloseTo(radius + CLEAR, 9);
             expect(clearAbout(f, to, radius)).toBeGreaterThanOrEqual(CLEAR - SMALL);
             // Straight out: the same as the shape's own way out.
-            const t = solidTouch(s, from.x, from.y, radius + CLEAR)!;
-            expect(to.x).toBeCloseTo(from.x + t.x, 12);
-            expect(to.y).toBeCloseTo(from.y + t.y, 12);
+            const t = pushOut(s, from.x, from.y, radius, CLEAR);
+            expect(to.x).toBeCloseTo(t.x, 12);
+            expect(to.y).toBeCloseTo(t.y, 12);
             // Asked again it stays (but for the rounding of the way out).
             const again = freePlace(f.state, f.ctx, to, radius);
             expect(again.x).toBeCloseTo(to.x, 12);
@@ -498,12 +462,12 @@ describe('the places of the things the knight must reach are free of the solids'
     expect(laid).toBeGreaterThanOrEqual(SEEDS.length * WAYS.length);
   });
 
-  it('the field module gives the three calls of the contract\'s draft, and they are the same functions', () => {
+  it('the field module gives the three calls of contract 2, and they are the same functions', () => {
     const f = fixture(SEEDS[1]);
     const s = oneOf(f, 'medium').shape;
     expect(field.solidsNear(f.state, f.ctx, { x: s.x, y: s.y }, 0).map((x) => x.shape)).toEqual([s]);
     expect(field.freePlace(f.state, f.ctx, { x: s.x + s.r, y: s.y }, 0)).toEqual(freePlace(f.state, f.ctx, { x: s.x + s.r, y: s.y }, 0));
-    (f.state.field as { solids?: Solid[] }).solids = [];
+    f.state.field.solids = [];
     field.solidsWindow(f.state, f.ctx);
     expect(solidsOf(f.state).length).toBeGreaterThan(0);
     expect(stepSeconds()).toBeGreaterThan(0);

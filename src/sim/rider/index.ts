@@ -4,14 +4,12 @@
 //
 // Plain rules: no drawing, no browser call, no clock of the machine. Every number is a setting read from the
 // data; nothing of the game is typed here. Another module is reached only through ctx.modules.
-import { STEER_GRID, MODEL_WAY_STREAM, ZOOM_NONE, enemyById, optionOn, stepSeconds } from '../contract/index';
-import type { Ctx, DamageClass, InputEvent, RiderHit, RiderHitResult, RiderModule, State } from '../contract/index';
+import { STEER_GRID, MODEL_WAY_STREAM, ZOOM_NONE, enemyById, optionOn, solidGap, solidTouch, solidsOf, stepSeconds } from '../contract/index';
+import type { Ctx, DamageClass, InputEvent, RiderHit, RiderHitResult, RiderModule, Solid, State } from '../contract/index';
 import { proseNumber } from '../../data/index';
 import type { SettingName } from '../../data/index';
 import { exp, hypot, pow, powInt } from '../../core/math';
 import { shapeTouchesRider } from './geometry';
-import { solidGap, solidTouch } from '../field/solids';
-import type { FieldWithSolids, Solid } from '../field/solids';
 
 /** The kinds of attack the riders' table tells apart (ruling O10). */
 export type HitKind = 'contact' | 'tell' | 'boss' | 'lord';
@@ -598,13 +596,13 @@ function holdInRing(state: State, ctx: Ctx): boolean {
 }
 
 /**
- * The solids of the field near him: through the field module, the only way from one module to another.
- * STAND-IN until CONTRACT 2 is on main: the call is not in FieldModule yet, so a field without it (a stub)
- * has no solid.
+ * The solids near a place of his, in id order (CONTRACT 2). Where the field has the call, by its solidsNear:
+ * a pure function of the level's seed and the place, so he meets every solid wherever the view stands.
+ * Where it has none (a stub), by the state's list as it stands (solidsOf), which is empty until a field
+ * fills it.
  */
-function solidsAbout(state: State, ctx: Ctx): Solid[] {
-  const r = state.rider;
-  return (ctx.modules.field as FieldWithSolids).solidsNear?.(state, ctx, r.pos, ctx.data.number('rider_body_radius_L')) ?? [];
+function solidsAbout(state: State, ctx: Ctx, x: number, y: number): readonly Solid[] {
+  return ctx.modules.field.solidsNear?.(state, ctx, { x, y }, ctx.data.number('rider_body_radius_L')) ?? solidsOf(state);
 }
 
 /**
@@ -620,11 +618,13 @@ function slideOffSolids(state: State, ctx: Ctx): boolean {
   const r = state.rider;
   const body = ctx.data.number('rider_body_radius_L');
   let touched = false;
-  for (const s of solidsAbout(state, ctx)) {
+  for (const s of solidsAbout(state, ctx, r.pos.x, r.pos.y)) {
+    // Only a step that ends inside it: a body that stands on its edge is left as it is.
+    if (!(solidGap(s.shape, r.pos.x, r.pos.y, body) < 0)) continue;
     const t = solidTouch(s.shape, r.pos.x, r.pos.y, body);
     if (t === null) continue;
-    r.pos.x += t.x;
-    r.pos.y += t.y;
+    r.pos.x = t.x;
+    r.pos.y = t.y;
     const into = r.vel.x * t.nx + r.vel.y * t.ny;
     if (into < 0) {
       r.vel.x -= into * t.nx;
@@ -642,10 +642,9 @@ function slideOffSolids(state: State, ctx: Ctx): boolean {
  */
 function freeAt(state: State, ctx: Ctx, x: number, y: number): boolean {
   const body = ctx.data.number('rider_body_radius_L');
-  const field = ctx.modules.field as FieldWithSolids;
   const rounding = (size: number): number => Number.EPSILON * (1 + size) * (1 + size);
   const far = Math.abs(x) + Math.abs(y);
-  for (const s of field.solidsNear?.(state, ctx, { x, y }, body) ?? []) {
+  for (const s of solidsAbout(state, ctx, x, y)) {
     if (solidGap(s.shape, x, y, body) < -rounding(far + s.shape.r + body)) return false;
   }
   const fight = state.boss;
