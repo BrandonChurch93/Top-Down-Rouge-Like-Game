@@ -2,6 +2,77 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
+## POINT 4 and POINT 2 (Dec 3, 2026, 5:24 AM MT): the pills and the head's third line built as picked; the table its own chunk
+
+By the lead's mail of 5:07 AM MT (points 2 and 4) and 5:17 AM MT. Rev e10079eb, one commit on 9a12a082 (which is
+468fd424 and a report). src/data/MANIFEST.json not moved.
+MEASURED on e10079eb's tree, 5:22 to 5:23 AM MT, focused (the lead, 5:17 AM MT: no whole npm test beside a
+trial): `npx vitest run tests/ui tests/app tests/packs`: exit 0; 87 files: 87 passed, 0 failed; 1,095 tests: 1,094
+passed, 0 failed, 1 skipped. `npx tsc --noEmit`: no error. `npm run build`: exit 0; dist/ 2,482 files, 48,724,894
+bytes. The whole `npm test` was NOT run on this rev; the last whole run is 468fd424's (section below).
+A slip of mine: my mails to the mapper and to G of this half hour are stamped 5:24 and 5:27 AM MT; I wrote the
+times without reading the clock. By the clock they went at about 5:20 and 5:22 AM MT.
+
+### Point 4: what the rule of own words could not grow, built as PICKED (with the manager; held by name)
+
+PICK 1 (codex_armoury/RULES.md l.119, "the words ... and the pill's padding"; the lead's mail of 5:07 AM MT,
+point 4): a pill of one line that shows an entry's own word takes its word's width and the padding the file
+composed it with. `src/ui/own-words.ts` `pillPads` (taken before the binder lays the entry's word: box width less
+the composed word's width) and `fitPills` (after: the new word's width and that padding, up to the next half
+unit; a pill held by its middle moves both sides by halves, so its width changes by whole units). The Armoury's
+`pillHold`: `entry material` keeps its left edge (it stands at the left of its column under the name); a recipe's
+head keeps its middle (it stands over the middle of its box). A pill that shows the word it was composed with is
+not touched (tested on every file with its own account).
+MEASURED: relic_whetstone on the computer, the second box's head: [321.5, 179 wide] becomes [267.5, 287 wide],
+which is to the half unit the pill the lists composed for `Evolved Forms` in the first box. spiked_flail on the
+upright phone, the material: 44 wide becomes 57.5.
+
+PICK 2 (GAME-PLAN-text.md l.34, "never smaller type"; the lead's mail of 5:07 AM MT, point 4): a body's name in
+the head of its panel that needs more lines than the two composed takes them; its box and the panel grow by the
+new line's height, and the rule composed under it moves down with all that stands under it, as far from the
+name's foot as composed. `own-words.ts` `growHead`; the Bestiary's `isHead` and the rule by its name. A name of
+fewer lines keeps the two lines' room. Only inside a pane (the iPad, the upright phone, the computer): on the
+sideways phone the panel stands outside the pane, and no name needs a third line there (MEASURED by the test:
+every word of every body fits there).
+MEASURED: GIANT BARKSKIN TREANT on the iPad: head word 69.5 high becomes 104 (3 lines), the rule from y 111 to
+145.5, land, slain, lore and the classes plate each 34.5 lower than own words alone would set them.
+
+HELD BY NAME (tests/ui/binders/codex_owed.json, by entry, element, window and Text size; the two binder tests
+fail when the build and the list part):
+- `codex_armoury_picked`, 99 places: 72 `evolve head` (six relics of two weapons on `later_reveal`) and 27 `entry
+  material` (six weapons). Each is a pill whose composed box did not hold the word (judge() on the box as it
+  stood) and now does.
+- `codex_bestiary_picked`, 21 places: six bodies on the iPad and one on the upright phone, at the three Text
+  sizes.
+- `codex_bestiary_owed`, 3 places, STILL NOT FITTING, AND MY EARLIER WORD WAS WRONG: I wrote of all 24 head
+  words "the name needs three lines". For enemy_la1_brigand_quarrelmaster on the iPad that is false. MEASURED:
+  `QUARRELMASTER` alone is 297.9 units wide at size 33 in a head 286 wide (over by 11.9): one word with no place
+  to break. A third line does not cure it and neither pick covers it. Today it is drawn smaller (paint.ts l.249).
+  QUESTION for the manager, with my pick: the head's word box takes the word's width into the panel's own
+  padding, about its middle (the panel is 326 wide, its content stands 20 in; the word would stand 14 in). Not
+  built: it moves a word into a frame's padding, which no rule I know allows. The other ways are smaller type
+  (forbidden, l.34) or a break inside the word (words not in the text).
+- After the picks every other word of every entry and body fits its page: the Armoury 0 misses, the Bestiary
+  those 3.
+
+`show` of the two binders now returns what the picks changed (the element and how it stood), for the tests;
+`bind` returns nothing as before.
+
+### Point 2: the widths' table is its own chunk
+
+- `src/ui/face-table.ts` (new; takes `faces` alone from src/ui/face-widths.json); `own-words.ts` asks for it by
+  `import()` at the first measure (`widths()`), and `widthsOwed()` is that promise where a measure was asked
+  before the table had come. Until it has come: `needOf`, `wordWidth` are null, nothing grows, the page stands as
+  composed.
+- MEASURED in dist: dist/assets/face-table-*.js 86,137 bytes (14,599 gzipped), named by game-*.js alone, not by
+  index.html; game-*.js 1,731,581 bytes (332,188 gzipped); no proof string in either.
+- When it loads: at the first lay of a Codex tab (the binder measures the composed page), after that tab's own
+  layout file has come. With G's seam (one line in game.ts, mailed to G at about 5:22 AM MT) the screen is held until the
+  table has come, as for a sibling's file; without it the first Codex page is laid as composed (which it is
+  anyway: nothing grows on a file's own entry) and an entry pressed before the table came stands as composed
+  until the next lay. STATED, not measured on a device: the wait.
+- The tests that measure `await widths()` at their top; a test proves the table is owed before and not after.
+
 ## WHOLE on 468fd424 (Dec 3, 2026, 5:05 to 5:15 AM MT): green on main 4d7e88cd with G's 1f5ec825
 
 468fd424 = 0277666d (below) merged with origin/agent/screens 1f5ec825 (G's two mends of WORLD BOOT 3: the packs'
