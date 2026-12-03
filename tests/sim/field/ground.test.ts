@@ -1,0 +1,353 @@
+// S9 of work/PHASE-1-MAP.md, 3.8: gem_merge_over + 1 gems on the ground leave gem_merge_over objects and no
+// experience is lost. With it: collection in reach and the pull, experience through cards.gainXp, gold
+// credit by the land and the Gold gain, what a body leaves (and ruling O14: a field clearing), the quarter
+// marks, a touched chest, food and the breakable props. No expected number is typed.
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { describe, expect, it } from 'vitest';
+import { settingNumber } from '../../../src/data/index';
+import { stepSeconds, ticksOf } from '../../../src/sim/contract/index';
+import { LINE, PICKUP, PROP, field, gemTier, landGoldFactor } from '../../../src/sim/field/index';
+import { rider } from '../../../src/sim/rider/index';
+import { ROOT, body } from '../rider/helpers';
+import { fieldFixture, tick } from './helpers';
+import type { FieldFixture } from './helpers';
+
+const CAP = settingNumber('gem_merge_over');
+const TOUCH = settingNumber('pickup_collect_radius_L');
+const sumXp = (f: FieldFixture) => f.state.field.gems.reduce((n, g) => n + g.xp, 0);
+/** A place out of the rider's reach and out of the view, the i-th of a row. */
+const farPlace = (f: FieldFixture, i: number) => ({ x: f.state.view.w + i, y: f.state.view.h });
+
+describe('the gem merge (BALANCE-build.md l.134)', () => {
+  it('gem_merge_over + 1 gems leave gem_merge_over objects, and no experience is lost', () => {
+    const f = fieldFixture();
+    const xp = settingNumber('xp_fodder');
+    for (let i = 0; i < CAP + 1; i++) field.place(f.state, f.ctx, { kind: 'gem', pos: farPlace(f, i), xp });
+    expect(f.state.field.gems.length).toBe(CAP);
+    expect(sumXp(f)).toBe((CAP + 1) * xp);
+    tick(f);
+    expect(f.state.field.gems.length).toBe(CAP);
+    expect(sumXp(f)).toBe((CAP + 1) * xp);
+    expect(f.xp).toEqual([]);
+  });
+
+  it('with no large gem the nearest gem is promoted and takes the new experience; nothing moves', () => {
+    const f = fieldFixture();
+    const xp = settingNumber('xp_fodder');
+    for (let i = 0; i < CAP; i++) field.place(f.state, f.ctx, { kind: 'gem', pos: farPlace(f, i), xp });
+    const large = f.ctx.data.numbers('gem_tier_breaks').length;
+    expect(f.state.field.gems.every((g) => g.tier < large)).toBe(true);
+    const at = Math.floor(CAP / 2);
+    const target = f.state.field.gems[at]!;
+    const where = { ...target.pos };
+    field.place(f.state, f.ctx, { kind: 'gem', pos: { x: where.x, y: where.y + TOUCH }, xp });
+    expect(target.xp).toBe(xp + xp);
+    expect(target.tier).toBe(large);
+    expect(target.pos).toEqual(where);
+    // The next one joins the large gem, though another gem lies nearer its source.
+    const last = f.state.field.gems[CAP - 1]!;
+    field.place(f.state, f.ctx, { kind: 'gem', pos: { ...last.pos }, xp });
+    expect(last.xp).toBe(xp);
+    expect(target.xp).toBe(xp + xp + xp);
+    expect(f.state.field.gems.length).toBe(CAP);
+  });
+
+  it('step 15 holds the cap for a list another hand has filled', () => {
+    const f = fieldFixture();
+    const xp = settingNumber('xp_light');
+    for (let i = 0; i < CAP + CAP; i++) f.state.field.gems.push({ id: i, pos: farPlace(f, i), xp, tier: gemTier(f.ctx, xp) });
+    tick(f);
+    expect(f.state.field.gems.length).toBe(CAP);
+    expect(sumXp(f)).toBe((CAP + CAP) * xp);
+  });
+
+  it('a gem\'s tier follows gem_tier_breaks', () => {
+    const f = fieldFixture();
+    const breaks = f.ctx.data.numbers('gem_tier_breaks');
+    expect(gemTier(f.ctx, settingNumber('xp_fodder'))).toBe(0);
+    breaks.forEach((b, i) => {
+      expect(gemTier(f.ctx, b)).toBe(i);
+      expect(gemTier(f.ctx, b + settingNumber('xp_fodder'))).toBe(i + 1);
+    });
+    expect(gemTier(f.ctx, settingNumber('xp_elite'))).toBe(breaks.length);
+  });
+
+  it('loose gold: gold_pickup_field_cap + 1 objects leave the cap, and no gold is lost', () => {
+    const f = fieldFixture();
+    const cap = settingNumber('gold_pickup_field_cap');
+    for (let i = 0; i < cap + 1; i++) field.place(f.state, f.ctx, { kind: 'coin', pos: farPlace(f, i), gold: settingNumber('coin'), line: LINE.coin });
+    expect(f.state.field.coins.length).toBe(cap);
+    expect(f.state.field.coins.reduce((n, c) => n + c.gold, 0)).toBe((cap + 1) * settingNumber('coin'));
+  });
+});
+
+describe('collection (BALANCE-build.md l.118)', () => {
+  const reach = settingNumber('pickup_reach_L');
+  const step = settingNumber('pickup_pull_speed_L_s') * stepSeconds();
+  /** The ticks a thing at a distance flies before it is taken. */
+  function flight(d: number): number {
+    let n = 1;
+    for (let left = d; left > TOUCH + step; left -= step) n += 1;
+    return n;
+  }
+
+  it('a gem in reach flies to the rider at pickup_pull_speed_L_s and gives its experience to cards.gainXp on arrival', () => {
+    const f = fieldFixture();
+    expect(f.state.build.derived.pickupRadius).toBe(reach);
+    const xp = settingNumber('xp_medium');
+    field.place(f.state, f.ctx, { kind: 'gem', pos: { x: reach, y: 0 }, xp });
+    const n = flight(reach);
+    expect(n).toBeGreaterThan(1);
+    tick(f);
+    expect(f.state.field.gems[0]!.pos.x).toBeCloseTo(reach - step, 12);
+    expect(f.xp).toEqual([]);
+    tick(f, n - 2);
+    expect(f.xp).toEqual([]);
+    tick(f);
+    expect(f.xp).toEqual([{ amount: xp, source: 'gem' }]);
+    expect(f.state.field.gems).toEqual([]);
+    expect(f.ctx.takeEvents().filter((e) => e.type === 'pickupCollected')).toMatchObject([{ kind: 'gem', amount: xp }]);
+  });
+
+  it('a gem out of reach lies still; the reach is the build\'s pickup radius', () => {
+    const f = fieldFixture();
+    const xp = settingNumber('xp_fodder');
+    const out = reach + step;
+    field.place(f.state, f.ctx, { kind: 'gem', pos: { x: out, y: 0 }, xp });
+    tick(f, flight(out) + 1);
+    expect(f.state.field.gems[0]!.pos).toEqual({ x: out, y: 0 });
+    expect(f.xp).toEqual([]);
+    f.state.build.derived.pickupRadius = reach * settingNumber('pickup_range_mult_cap');
+    tick(f, flight(out));
+    expect(f.xp).toEqual([{ amount: xp, source: 'gem' }]);
+  });
+
+  it('a gem once pulled flies on though the rider rides off', () => {
+    const f = fieldFixture();
+    field.place(f.state, f.ctx, { kind: 'gem', pos: { x: reach, y: 0 }, xp: settingNumber('xp_fodder') });
+    tick(f);
+    f.state.rider.pos.x = -reach; // out of reach again
+    const before = f.state.field.gems[0]!.pos.x;
+    tick(f);
+    expect(f.state.field.gems[0]!.pos.x).toBeCloseTo(before - step, 12);
+  });
+
+  it('a coin in reach is credited to its gold line on arrival', () => {
+    const f = fieldFixture();
+    field.place(f.state, f.ctx, { kind: 'coin', pos: { x: reach, y: 0 }, gold: settingNumber('pouch'), line: LINE.pouch });
+    tick(f, flight(reach) - 1);
+    expect(f.state.gold.collected).toBe(0);
+    tick(f);
+    expect(f.state.gold.collected).toBe(settingNumber('pouch'));
+    expect(f.state.gold.lines).toEqual({ [LINE.pouch]: settingNumber('pouch') });
+    expect(f.state.field.coins).toEqual([]);
+  });
+
+  it('a fallen rider collects nothing', () => {
+    const f = fieldFixture();
+    field.place(f.state, f.ctx, { kind: 'gem', pos: { x: 0, y: 0 }, xp: settingNumber('xp_fodder') });
+    f.state.rider.hp = 0;
+    tick(f);
+    expect(f.xp).toEqual([]);
+    expect(f.state.field.gems.length).toBe(1);
+  });
+});
+
+describe('gold credit (BALANCE-build.md l.43; exact-rules G3)', () => {
+  it('the plan\'s gold fixture: the land\'s factor times the Gold gain, applied at earning by the field', () => {
+    const line = readFileSync(join(ROOT, 'game-plan', 'model', 'check_build_output.txt'), 'utf8').split('\n').find((l) => l.includes('Gold fixture'))!;
+    const m = /land (\d+) with rank (\d+) gold upgrade gives ([\d.]+)x credit/.exec(line)!;
+    const [land, rank, times] = [Number(m[1]), Number(m[2]), Number(m[3])];
+    const f = fieldFixture();
+    f.state.meta.level = { land, level: f.state.meta.level.level };
+    f.state.build.derived.goldMult = 1 + rank * settingNumber('up_gold');
+    expect(landGoldFactor(f.state, f.ctx)).toBe(1 + settingNumber('land_gold_step') * (land - 1));
+    field.addGold(f.state, f.ctx, settingNumber('purse'), LINE.purse);
+    expect(f.state.gold.collected).toBeCloseTo(settingNumber('purse') * times, 9);
+    expect(f.state.gold.lines[LINE.purse]).toBe(f.state.gold.collected);
+    // A coin on the ground holds raw gold and is multiplied when it is credited.
+    field.place(f.state, f.ctx, { kind: 'coin', pos: { x: 0, y: 0 }, gold: settingNumber('coin'), line: LINE.coin });
+    expect(f.state.field.coins[0]!.gold).toBe(settingNumber('coin'));
+    tick(f);
+    expect(f.state.gold.lines[LINE.coin]).toBeCloseTo(settingNumber('coin') * times, 9);
+  });
+
+  it('each line is kept apart, and nothing is banked before the end', () => {
+    const f = fieldFixture();
+    field.addGold(f.state, f.ctx, settingNumber('coin'), LINE.coin);
+    field.addGold(f.state, f.ctx, settingNumber('coin'), LINE.coin);
+    field.addGold(f.state, f.ctx, settingNumber('pouch'), LINE.pouch);
+    field.addGold(f.state, f.ctx, 0, LINE.purse);
+    expect(f.state.gold.lines).toEqual({ [LINE.coin]: settingNumber('coin') + settingNumber('coin'), [LINE.pouch]: settingNumber('pouch') });
+    expect(f.state.gold.collected).toBe(settingNumber('coin') + settingNumber('coin') + settingNumber('pouch'));
+    expect(f.state.gold.banked).toBe(0);
+  });
+});
+
+describe('what a body leaves (BALANCE-build.md l.126 to l.128; exact-rules F2)', () => {
+  it('an ordinary body: one gem of its health class, where it fell; its coin only if it carries one', () => {
+    for (const cls of ['Fodder', 'Light', 'Medium', 'Heavy'] as const) {
+      const f = fieldFixture();
+      const at = farPlace(f, 0);
+      field.drop(f.state, f.ctx, body(f, at.x, at.y, { hpClass: cls }), true);
+      const xp = settingNumber(`xp_${cls.toLowerCase()}` as 'xp_fodder');
+      expect(f.state.field.gems).toMatchObject([{ pos: at, xp, tier: gemTier(f.ctx, xp) }]);
+      expect(f.state.field.coins).toEqual([]);
+      field.drop(f.state, f.ctx, body(f, at.x, at.y, { hpClass: cls, carriesGold: true }), true);
+      expect(f.state.field.coins).toMatchObject([{ pos: at, gold: settingNumber('coin'), line: LINE.coin }]);
+      expect(f.state.gold.collected).toBe(0); // on the ground, not yet credited
+    }
+  });
+
+  it('an elite: a gem of xp_elite and a pouch; a helper, a giant and a boss: nothing from the field', () => {
+    const f = fieldFixture();
+    const at = farPlace(f, 0);
+    for (const form of ['helper', 'giant', 'boss'] as const) field.drop(f.state, f.ctx, body(f, at.x, at.y, { form, carriesGold: true }), true);
+    expect(f.state.field.gems).toEqual([]);
+    expect(f.state.field.coins).toEqual([]);
+    field.drop(f.state, f.ctx, body(f, at.x, at.y, { form: 'elite', hpClass: 'Elite' }), true);
+    expect(f.state.field.gems).toMatchObject([{ xp: settingNumber('xp_elite') }]);
+    expect(f.state.field.coins).toMatchObject([{ gold: settingNumber('pouch'), line: LINE.pouch }]);
+  });
+
+  it('ruling O14, a field clearing (credit false): an on-screen body leaves its gem and coin on the ground, with no pull', () => {
+    const f = fieldFixture();
+    const at = { x: f.state.view.w / 2 - TOUCH, y: 0 }; // on screen, out of the rider's reach
+    expect(at.x).toBeGreaterThan(f.state.build.derived.pickupRadius);
+    field.drop(f.state, f.ctx, body(f, at.x, at.y, { carriesGold: true }), false);
+    expect(f.state.field.gems).toMatchObject([{ pos: at, xp: settingNumber('xp_fodder') }]);
+    expect(f.state.field.coins).toMatchObject([{ pos: at, gold: settingNumber('coin') }]);
+    tick(f, ticksOf(settingNumber('victory_settle_s')));
+    expect(f.state.field.gems[0]!.pos).toEqual(at);
+    expect(f.state.field.coins[0]!.pos).toEqual(at);
+    expect(f.xp).toEqual([]);
+    expect(f.state.gold.collected).toBe(0);
+  });
+
+  it('ruling O14: an off-screen body is removed without loot', () => {
+    const f = fieldFixture();
+    const at = farPlace(f, 0);
+    field.drop(f.state, f.ctx, body(f, at.x, at.y, { carriesGold: true }), false);
+    field.drop(f.state, f.ctx, body(f, at.x, at.y, { form: 'elite', hpClass: 'Elite' }), false);
+    expect(f.state.field.gems).toEqual([]);
+    expect(f.state.field.coins).toEqual([]);
+  });
+});
+
+describe('the quarter marks and a touched chest', () => {
+  it('each mark reached is counted and said; it is paid only at the settlement', () => {
+    const f = fieldFixture();
+    const marks = f.ctx.data.level(f.state.meta.start.level).quarterMarksS;
+    marks.forEach((_, i) => field.quarter(f.state, f.ctx, i + 1));
+    expect(f.state.gold.quarters).toBe(marks.length);
+    expect(f.state.gold.collected).toBe(0);
+    expect(f.ctx.takeEvents().filter((e) => e.type === 'quarterReached').map((e) => e.type === 'quarterReached' && e.quarter)).toEqual(marks.map((_, i) => i + 1));
+  });
+
+  it('a chest touched is noted once, oldest first; an opened one and one out of touch are not', () => {
+    const f = fieldFixture();
+    const base = f.ctx.data.numbers('chest_gold')[0]!;
+    const chest = (id: number, x: number, opened = false) => f.state.field.chests.push({ id, pos: { x, y: 0 }, source: 'elite', baseGold: base, opened, touched: false });
+    chest(0, TOUCH + TOUCH);
+    chest(1, TOUCH);
+    chest(2, 0, true);
+    chest(3, 0);
+    tick(f, 2);
+    expect(f.state.field.touchedChests).toEqual([1, 3]);
+    expect(f.state.field.chests.map((c) => c.touched)).toEqual([false, true, false, true]);
+    f.state.rider.pos.x = TOUCH + TOUCH;
+    tick(f);
+    expect(f.state.field.touchedChests).toEqual([1, 3, 0]);
+  });
+});
+
+describe('food and the breakable props (BALANCE-build.md l.122, l.130, l.132)', () => {
+  const FOOD = ticksOf(settingNumber('food_every_s'));
+  const BREAK = ticksOf(settingNumber('breakable_every_s'));
+  const hurt = (f: FieldFixture, raw: number) => rider.hurt(f.state, f.ctx, { class: 'Heavy', raw, attack: 'test-attack', from: -1, contact: false });
+
+  it('food heals food_heal of missing health at the touch, and is taken off the ground', () => {
+    const f = fieldFixture();
+    const heal = settingNumber('food_heal');
+    f.state.clock.tick = 1;
+    hurt(f, heal + heal);
+    const hp = f.state.rider.hp;
+    field.place(f.state, f.ctx, { kind: 'pickup', pos: { x: TOUCH, y: 0 }, pickup: PICKUP.food, amount: heal });
+    field.place(f.state, f.ctx, { kind: 'pickup', pos: { x: TOUCH + TOUCH, y: 0 }, pickup: PICKUP.food, amount: heal });
+    tick(f);
+    expect(f.state.rider.hp).toBe(hp + heal);
+    expect(f.state.field.pickups.length).toBe(1);
+    expect(f.ctx.takeEvents().filter((e) => e.type === 'pickupCollected')).toMatchObject([{ kind: PICKUP.food, amount: heal }]);
+  });
+
+  it('a pickup at its kind\'s cap is not placed', () => {
+    const f = fieldFixture();
+    for (const [kind, cap] of [[PICKUP.food, 'food_field_cap'], [PICKUP.horn, 'horn_field_cap'], [PICKUP.keg, 'keg_field_cap']] as const) {
+      for (let i = 0; i < settingNumber(cap) + 1; i++) field.place(f.state, f.ctx, { kind: 'pickup', pos: farPlace(f, i), pickup: kind, amount: 0 });
+      expect(f.state.field.pickups.filter((p) => p.kind === kind).length).toBe(settingNumber(cap));
+    }
+  });
+
+  it('the wave clock places one standard prop every breakable_every_s, and none while the clock is held', () => {
+    const f = fieldFixture();
+    tick(f, BREAK - 1);
+    expect(f.state.field.props).toEqual([]);
+    tick(f);
+    expect(f.state.field.props).toMatchObject([{ kind: PROP.standard, radius: settingNumber('prop_small_radius_L') }]);
+    const p = f.state.field.props[0]!;
+    expect(Math.hypot(p.pos.x, p.pos.y)).toBeCloseTo(settingNumber('prop_start_clear_L'), 9);
+    // A fight: the wave clock stands, and time in it makes no prop.
+    f.state.clock.held = 'fight';
+    for (let i = 0; i < BREAK; i++) {
+      f.state.clock.tick += 1;
+      field.cleanUp(f.state, f.ctx);
+    }
+    expect(f.state.field.props.length).toBe(1);
+  });
+
+  it('the first food opportunity, at food_every_s, is a food prop; the second marks a regular, who drops food at his death', () => {
+    const f = fieldFixture();
+    f.state.clock.wave = FOOD - 1;
+    tick(f);
+    expect(f.state.field.props.filter((p) => p.kind === PROP.food).length).toBe(1);
+    const at = farPlace(f, 0);
+    const carrier = body(f, at.x, at.y);
+    f.state.clock.wave = FOOD + FOOD - 1;
+    tick(f);
+    expect(f.state.field.props.filter((p) => p.kind === PROP.food).length).toBe(1);
+    field.drop(f.state, f.ctx, carrier, true);
+    expect(f.state.field.pickups).toMatchObject([{ kind: PICKUP.food, amount: settingNumber('food_heal'), pos: at }]);
+    // Only the marked one carries it.
+    field.drop(f.state, f.ctx, body(f, at.x, at.y), true);
+    expect(f.state.field.pickups.length).toBe(1);
+  });
+
+  it('with no regular to mark, the mark falls back to a food prop after food_carrier_fallback_s', () => {
+    const f = fieldFixture();
+    const wait = ticksOf(settingNumber('food_carrier_fallback_s'));
+    f.state.clock.wave = FOOD + FOOD - 1;
+    tick(f);
+    const food = () => f.state.field.props.filter((p) => p.kind === PROP.food).length;
+    const first = food(); // the first opportunity, passed over in the same tick
+    tick(f, wait - 1);
+    expect(food()).toBe(first);
+    tick(f);
+    expect(food()).toBe(first + 1);
+  });
+
+  it('a prop breaks at the rider\'s touch: a food prop leaves food, a standard prop leaves gold of the line `breakable`', () => {
+    const f = fieldFixture();
+    f.state.clock.wave = BREAK - 1;
+    tick(f);
+    const prop = f.state.field.props[0]!;
+    f.state.rider.pos = { x: prop.pos.x, y: prop.pos.y };
+    tick(f);
+    expect(f.state.field.props).toEqual([]);
+    expect(f.state.field.coins.length + Object.keys(f.state.gold.lines).length).toBe(1);
+    const gold = f.state.field.coins[0]?.gold ?? f.state.gold.lines[LINE.breakable]!;
+    expect([settingNumber('coin'), settingNumber('pouch')]).toContain(gold);
+    tick(f, ticksOf(settingNumber('victory_settle_s')));
+    expect(f.state.gold.lines).toEqual({ [LINE.breakable]: gold });
+  });
+});
