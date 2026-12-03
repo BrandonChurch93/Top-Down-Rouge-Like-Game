@@ -133,6 +133,7 @@ try {
     }
     // The strips of each body alone, at this window's pixels a L: 100 percent and 400 percent.
     const bodies = await page.evaluate(() => window.bodiesDev.bodies);
+    const mids = (starts, total) => starts.map((s, k) => (s + (k + 1 < starts.length ? starts[k + 1] : total)) / 2);
     const mid = (starts, total, from) => starts.map((s, k) => ({ hook: from + (s + (k + 1 < starts.length ? starts[k + 1] : total)) / 2 }));
     for (const { id, part, elite, hook, clips } of bodies) {
       const short = part.replace(/^body-[a-z0-9]+-/, '');
@@ -140,19 +141,21 @@ try {
         // each key of the attack at the middle of its time; then the last tick of the tell and the first of the strike (the snap)
         hook: [...mid(hook.keys.windup, hook.tell, 0), ...mid(hook.keys.strike, hook.strike, hook.tell), ...mid(hook.keys.recovery, hook.recovery, hook.tell + hook.strike)],
         snap: [{ hook: hook.tell - 2 }, { hook: hook.tell - 1 }, { hook: hook.tell }, { hook: hook.tell + 1 }],
-        walk: [0, 1, 2, 3].map((k) => ({ walk: (clips.move * (k + 0.5)) / 4 })),
+        // every key of the walk at its middle: 4 of a regular, 6 of an elite
+        walk: mids(clips.moveStarts, clips.move).map((t) => ({ walk: t })),
         // the death: each key at its middle; then, of an elite's last key, the rim half gone dark and the body half gone
         // each key at its middle; an elite's last key at five moments in the order of time (its rim goes dark
         // over the key's first half, the body goes over the second)
         death: [...clips.deathStarts.map((s, k) => ({ death: (s + (k + 1 < clips.deathStarts.length ? clips.deathStarts[k + 1] : clips.death)) / 2 })).slice(0, elite ? -1 : undefined), ...(elite ? [0, 1 / 6, 1 / 3, 1 / 2, 3 / 4].map((q) => ({ death: clips.deathStarts.at(-1) + (clips.death - clips.deathStarts.at(-1)) * q })) : [])],
-        rest: [{ idle: clips.idle / 4 }, { idle: (clips.idle * 3) / 4 }, { arrival: clips.arrival / 6 }, { arrival: clips.arrival / 2 }, { arrival: (clips.arrival * 5) / 6 }, { hit: 0 }, { hit: clips.hit * 0.75 }, { death: clips.death / 6 }, { death: clips.death / 2 }, { death: clips.death * 0.7 }],
+        // every key of the idle, the arrival and the hit at its middle (the hit's first at its first tick, where the flash is), and three moments of the death
+        rest: [...mids(clips.idleStarts, clips.idle).map((t) => ({ idle: t })), ...mids(clips.arrivalStarts, clips.arrival).map((t) => ({ arrival: t })), ...mids(clips.hitStarts, clips.hit).map((t, k) => ({ hit: k === 0 ? 0 : t })), { death: clips.death / 6 }, { death: clips.death / 2 }, { death: clips.death * 0.7 }],
       };
       // an elite's head on its own layer (the crest): the first key of the walk from its first tick to its
       // last and the second key's first tick; then the same of the tell's first key and of the strike's
       const through = (make, from, to) => [0, 1 / 4, 1 / 2, 3 / 4, 31 / 32].map((q) => make(from + (to - from) * q)).concat([make(to)]);
       if (elite) {
         strips.crest = [
-          ...through((t) => ({ walk: t }), 0, clips.move / 4),
+          ...through((t) => ({ walk: t }), clips.moveStarts[0], clips.moveStarts[1]),
           ...through((t) => ({ hook: t }), hook.keys.windup[0], hook.keys.windup[1]),
           ...through((t) => ({ hook: hook.tell + t }), hook.keys.strike[0], hook.keys.strike[1]),
         ];
@@ -171,7 +174,7 @@ try {
     for (const { id, part, elite, clips } of bodies) {
       if (!elite) continue;
       const short = part.replace(/^body-[a-z0-9]+-/, '');
-      const moments = [0, 1].map((k) => ({ walk: (clips.move * (k + 0.5)) / 4 }));
+      const moments = mids(clips.moveStarts, clips.move).slice(0, 2).map((t) => ({ walk: t }));
       for (const zoom of [1, 3]) {
         const s = await page.evaluate(([m, px, z, g, b]) => window.bodiesDev.strip(m, px, z, g, 1, b, true), [moments, got.pxPerL, zoom, GROUND, part]);
         const file = `${OUT}/strip-${name}-${short}-veteran-${zoom}x.${STILL_KIND}`;

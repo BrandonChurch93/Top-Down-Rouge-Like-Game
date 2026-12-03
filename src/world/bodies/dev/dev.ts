@@ -28,10 +28,9 @@ import type { FrameBook } from '../regular';
 import { enemyAttackNumber } from '../../../data/index';
 import { ticksOf } from '../../../sim/contract/ticks';
 import { enter, entered, frame, frameInfo, register, unregister } from '../../index';
-import { attackAt, clipsOf } from '../clip';
+import { attackAt } from '../clip';
 import type { Moment } from '../clip';
 import { PAINTED, installBodies } from '../index';
-import { bodyOfPlan } from '../plan';
 import { regularBody, regularPainter } from '../regular';
 
 /** Where still.mjs tells the packer to write; the packs the body reads: its keys and the shadow all bodies share. */
@@ -59,7 +58,8 @@ function pageBody(b: (typeof PAINTED)[number]) {
   const bare = regularPainter(body, bareFrames);
   /** The same body as a veteran (LR202), for the strip of the veteran ring: no line of the register is one yet. */
   const veteran = b.elite === true ? regularPainter(regularBody(b.id, b.part, true, true), frameInfo) : null;
-  const hook = clipsOf(bodyOfPlan(b.id)).attacks.values().next().value!;
+  // the body's own first card: a regular's Hook or Cut-in, an elite's own (its role's elite card stands first)
+  const hook = body.clips.attacks.values().next().value!;
   /** The attack from its tell to the end of its cooldown, in ticks: the card's own times (src/data). */
   const cycle = hook.times.tell + hook.times.strike + hook.times.recovery + ticksOf(enemyAttackNumber(hook.times.card, 'cooldown_s'));
   /** The moment the page says a body is in, where the rules do not say yet: an attack every cycle, each body apart by its id. */
@@ -331,7 +331,7 @@ const bodiesDev = {
   bodies: BODIES.map(({ id, part, elite, hook, cycle, body }) => ({
     id, part, elite, drawnL: body.drawnL,
     hook: { card: hook.card, tell: hook.times.tell, strike: hook.times.strike, recovery: hook.times.recovery, cycle, keys: { windup: [...hook.windup.starts], strike: [...hook.strike.starts], recovery: [...hook.recovery.starts] } },
-    clips: { move: body.clips.move.ticks, idle: body.clips.idle.ticks, arrival: body.clips.arrival.ticks, hit: body.clips.hit.ticks, death: body.clips.death.ticks, deathStarts: [...body.clips.death.starts] },
+    clips: { move: body.clips.move.ticks, idle: body.clips.idle.ticks, arrival: body.clips.arrival.ticks, hit: body.clips.hit.ticks, death: body.clips.death.ticks, deathStarts: [...body.clips.death.starts], moveStarts: [...body.clips.move.starts], idleStarts: [...body.clips.idle.starts], arrivalStarts: [...body.clips.arrival.starts], hitStarts: [...body.clips.hit.starts] },
   })),
   /** How many times each body's painter was asked since the last call of this. */
   asked(): Record<string, number> { const n = Object.fromEntries(BODIES.map((b) => [b.part, asked.get(b.part) ?? 0])); asked.clear(); return n; },
