@@ -5,8 +5,8 @@
 // - a relic: its description, then its stat tags, each the step of its setting from the rank before;
 // - the partner line: "Evolves with {relic}" on a weapon, "Evolves {weapon}" or "Evolves {a} or {b}" on a relic;
 // - a fallback: its one line, with the share or the gold of the settings.
-import { rankCards, relics, settingNumber, settings, strings, weapons } from '../data/index';
-import type { SettingName } from '../data/index';
+import { rankCards, relicCardDescKey, relicCardLineKeys, relics, settingNumber, settings, strings, weapons } from '../data/index';
+import type { RelicId, SettingName } from '../data/index';
 
 export interface Line { key: string; vars: Record<string, string | number> }
 
@@ -17,6 +17,9 @@ const weaponRows = weapons as Record<string, { armoury: Record<string, string> }
 
 /** The tags the plan makes from another setting than the relic's own (GAME-PLAN-text.md l.957). */
 const RATIO_TAGS: Record<string, 'quiver_extra_hit_share' | undefined> = { 'card.relic.quiver.extra_damage': 'quiver_extra_hit_share' };
+
+/** The item is a relic of the relics' table, by its setting name. */
+const isRelic = (item: string): item is RelicId => (relics.order as readonly string[]).includes(item);
 
 /** The blanks of a text ("{pct}", "{n}"), in its order. */
 const blanks = (text: string): string[] => [...text.matchAll(/\{(\w+)\}/g)].map((m) => m[1]!);
@@ -34,7 +37,7 @@ const decimals = (raw: string): number => { const dot = raw.indexOf('.'); return
  * is not shown; a tag with no blank shows as it is. Quiver's "Extra shot damage" is the plan's own rule (l.957).
  */
 export function relicTags(item: string, rank: number): Line[] {
-  const short = item.replace(/^relic_/, '');
+  if (!isRelic(item)) return [];
   const setting = settings[item as SettingName];
   if (setting === undefined || setting.kind !== 'columns') return [];
   const raw = setting.raw as Record<string, string>;
@@ -46,7 +49,9 @@ export function relicTags(item: string, rank: number): Line[] {
   const units = (setting.unit ?? '').split(' / ');
   const free = parts(raw[now]!).map((_, i) => i);
   const lines: Line[] = [];
-  for (const key of Object.keys(all).filter((k) => k.startsWith(`card.relic.${short}.`) && !k.endsWith('.desc'))) {
+  // The tags stand in the order of the plan's rows (GAME-PLAN-text.md l.951-977), which the data gives
+  // (views.relicCardLines): text.json's own keys come out by the alphabet.
+  for (const key of relicCardLineKeys(item)) {
     const [blank] = blanks(all[key]!);
     if (blank === undefined) { lines.push({ key, vars: {} }); continue; }
     const ratio = RATIO_TAGS[key];
@@ -77,8 +82,8 @@ export function bodyLines(kind: 'weapon' | 'relic' | 'heal' | 'gold', item: stri
   if (kind === 'gold') return [{ key: 'run.card.fallback_gold_text', vars: { amount: settingNumber('full_build_gold') * (1 + settingNumber('land_gold_step') * (land - 1)) } }];
   if (item === null) return [];
   if (kind === 'relic') {
-    const desc = `card.relic.${item.replace(/^relic_/, '')}.desc`;
-    return [...(desc in all ? [{ key: desc, vars: {} }] : []), ...relicTags(item, rank)];
+    if (!isRelic(item)) return [];
+    return [{ key: relicCardDescKey(item), vars: {} }, ...relicTags(item, rank)];
   }
   const card = (rankCards as Record<string, { lines: { key: string; fills: Record<string, string | number> }[] } | undefined>)[`card.weapon.${item}.rank${rank}`];
   if (card !== undefined) return card.lines.map((l) => ({ key: l.key, vars: { ...l.fills } }));

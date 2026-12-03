@@ -4,8 +4,8 @@
 //
 // Plain rules: no drawing, no browser call, no clock of the machine. Every number is a setting read from the
 // data; nothing of the game is typed here. Another module is reached only through ctx.modules.
-import { STEER_GRID, MODEL_WAY_STREAM, ZOOM_NONE, enemyById, optionOn, stepSeconds } from '../contract/index';
-import type { Ctx, DamageClass, InputEvent, RiderHit, RiderHitResult, RiderModule, State } from '../contract/index';
+import { STEER_GRID, MODEL_WAY_STREAM, ZOOM_NONE, enemyById, optionOn, solidGap, solidTouch, solidsOf, stepSeconds } from '../contract/index';
+import type { Ctx, DamageClass, InputEvent, RiderHit, RiderHitResult, RiderModule, Solid, State } from '../contract/index';
 import { proseNumber } from '../../data/index';
 import type { SettingName } from '../../data/index';
 import { exp, hypot, pow, powInt } from '../../core/math';
@@ -173,6 +173,11 @@ export function ringFit(data: Ctx['data'], base: CameraWindow, ringR: number): R
  *    through the ease; and a ring that slid at its lock is stood on at once, with no slide after it.
  *    PICK (not ruled): an option turned on in the middle of an ease back holds what stands to the ease's
  *    end; turned off in the middle of that hold, the ease is joined where it would stand, by one step.
+ *    PICK (the manager's words are "at the first tick of the warning"; src/sim/contract/steps.ts l.23 and
+ *    l.32): the camera runs at the end of step 5 (rider.move) and the boss module sets the stage and the
+ *    ring in step 14 (boss.warning) of the same tick, so the step, and with motion the ease's start,
+ *    falls on the tick after the state first reads 'warning': one tick of sim_step_hz, the same with the
+ *    option on or off (the lead's word of Dec 2, 2026, 10:16 PM MT: leave it).
  * PICK (the contract does not say which way y grows): y grows down the screen, as PixiJS has it, so "up by
  * half the strip" is toward the smaller y, and a rest place of 0.54 is under the rectangle's middle.
  */
@@ -404,7 +409,8 @@ function standOf(form: string, hpClass: string): Stand {
  * PICK (BALANCE-feel.md l.250 gives the speeds, not the geometry): a body is met when the rider's body circle
  * (rider_body_radius_L) reaches its circle and he rides toward it; the slide is along the tangent of the two
  * circles on the side he steers to (dead on: a quarter turn from the line to its centre, always the same way). The bodies in id order; the yield of
- * the small ones sideways is the enemies module's. No body is moved here and no place is corrected.
+ * the small ones sideways is the enemies module's. No body is moved here and no place is corrected: the
+ * place is shoveOff's, for the solid bodies alone.
  */
 function throughBodies(state: State, ctx: Ctx): void {
   const r = state.rider;
@@ -459,6 +465,45 @@ function throughBodies(state: State, ctx: Ctx): void {
   if (heavy) mult = Math.min(mult, ctx.data.number('rider_heavy_block_mult'));
   r.vel.x = vx * mult;
   r.vel.y = vy * mult;
+}
+
+/**
+ * The soft shove off a Giant's, a Boss's or a Lord's body (ENEMIES-bosses.md l.128: "Walking into a resting
+ * boss gives a soft shove, no damage"; BALANCE.md l.178 and l.232; BALANCE-feel.md l.250: "solid-slide ...
+ * zero hard pin"). The slide of throughBodies keeps the part of his speed along the flank and corrects no
+ * place, so an overlap that began in the hit grace, or that the body walked into, would stay. Here, after
+ * his own step of the tick and outside the hit grace, while his body circle overlaps such a body he is
+ * moved out along the line from the body's centre to his own.
+ * PICK (the lead's, of Dec 2, 2026, 9:45 PM MT; the plan gives the shove no pace): each tick by the smaller
+ * of the overlap and the tick's share of a pace; the pace is the larger of enemy_sep_push_L_s (the plan's
+ * one soft pace, BALANCE-feel.md l.248) and the body's own speed toward him on that tick, so a body that
+ * walks onto him carries him at its front and never stands over him. No damage, no timer, no event; his
+ * velocity is not touched, so his steering is whole. Where the centres are one, the way out is his facing.
+ * The bodies in id order. The ring's wall holds him after it (holdInRing): the part of a shove that would
+ * pass the wall is taken back along the line from the ring's centre, and what is left runs along the wall.
+ * OWED (ENEMIES-bosses.md l.128, "One case gives no shove: the Herald of LA7 while its stilts are planted
+ * wide"): with that boss; the state holds no word for it yet.
+ */
+function shoveOff(state: State, ctx: Ctx): void {
+  const r = state.rider;
+  const body = ctx.data.number('rider_body_radius_L');
+  const soft = ctx.data.number('enemy_sep_push_L_s');
+  const dt = stepSeconds();
+  for (const e of state.enemies) {
+    if (e.gone || standOf(e.form, e.hpClass) !== 'solid') continue;
+    const dx = r.pos.x - e.pos.x;
+    const dy = r.pos.y - e.pos.y;
+    const reach = body + e.radius;
+    const dSq = dx * dx + dy * dy;
+    if (dSq >= reach * reach) continue;
+    const d = Math.sqrt(dSq);
+    const ux = d > 0 ? dx / d : r.facing;
+    const uy = d > 0 ? dy / d : 0;
+    const pace = Math.max(soft, e.vel.x * ux + e.vel.y * uy);
+    const by = Math.min(reach - d, pace * dt);
+    r.pos.x += ux * by;
+    r.pos.y += uy * by;
+  }
 }
 
 /** Land one hit through the safety windows, the model's way, the armour, its floor and the Crushing cap. */
@@ -528,16 +573,16 @@ function promptGuard(ctx: Ctx): number {
  * PICK (ENEMIES-bosses.md l.84 does not say when the wall goes): it holds while the fight's stage is not
  * 'dead'; the boss module marks the kill so, and the wall is gone with it.
  */
-function holdInRing(state: State, ctx: Ctx): void {
+function holdInRing(state: State, ctx: Ctx): boolean {
   const fight = state.boss;
-  if (fight === null || fight.ring === null || !fight.ring.locked || fight.stage === 'dead') return;
+  if (fight === null || fight.ring === null || !fight.ring.locked || fight.stage === 'dead') return false;
   const r = state.rider;
   const ring = fight.ring;
   const most = Math.max(0, ring.r - ctx.data.number('rider_body_radius_L'));
   const dx = r.pos.x - ring.x;
   const dy = r.pos.y - ring.y;
   const out = Math.sqrt(dx * dx + dy * dy);
-  if (out <= most || out === 0) return;
+  if (out <= most || out === 0) return false;
   const nx = dx / out;
   const ny = dy / out;
   r.pos.x = ring.x + nx * most;
@@ -547,6 +592,92 @@ function holdInRing(state: State, ctx: Ctx): void {
     r.vel.x -= outward * nx;
     r.vel.y -= outward * ny;
   }
+  return true;
+}
+
+/**
+ * The solids near a place of his, in id order (CONTRACT 2). Where the field has the call, by its solidsNear:
+ * a pure function of the level's seed and the place, so he meets every solid wherever the view stands.
+ * Where it has none (a stub), by the state's list as it stands (solidsOf), which is empty until a field
+ * fills it.
+ */
+function solidsAbout(state: State, ctx: Ctx, x: number, y: number): readonly Solid[] {
+  return ctx.modules.field.solidsNear?.(state, ctx, { x, y }, ctx.data.number('rider_body_radius_L')) ?? solidsOf(state);
+}
+
+/**
+ * The tangent slide off a solid of the field (BALANCE-feel.md l.330: "smooth circle-vs-shape tangent sliding
+ * (rider_body_radius_L = 0.36 L). Riding diagonally into a pillar or wall preserves the full tangential
+ * velocity component so the mount glides past without snagging"). A step that ends inside a solid is put
+ * straight out of it, and the part of his velocity into the solid is taken out: the part along its edge
+ * stays whole. Straight into it nothing is left and he stands against it. The solids in id order.
+ * It runs on every tick, the hit grace too: the grace "skips enemy bodies only, never terrain walls, solid
+ * props, or Sand Ridges" (l.251). True when a solid moved him.
+ */
+function slideOffSolids(state: State, ctx: Ctx): boolean {
+  const r = state.rider;
+  const body = ctx.data.number('rider_body_radius_L');
+  let touched = false;
+  for (const s of solidsAbout(state, ctx, r.pos.x, r.pos.y)) {
+    // Only a step that ends inside it: a body that stands on its edge is left as it is.
+    if (!(solidGap(s.shape, r.pos.x, r.pos.y, body) < 0)) continue;
+    const t = solidTouch(s.shape, r.pos.x, r.pos.y, body);
+    if (t === null) continue;
+    r.pos.x = t.x;
+    r.pos.y = t.y;
+    const into = r.vel.x * t.nx + r.vel.y * t.ny;
+    if (into < 0) {
+      r.vel.x -= into * t.nx;
+      r.vel.y -= into * t.ny;
+    }
+    touched = true;
+  }
+  return touched;
+}
+
+/**
+ * True when his body's circle at a place is clear of every solid near it and of the ring's wall. A place he
+ * was put on a solid's edge or on the wall stands on it but for the rounding of the sums that put him there:
+ * that much is let through (the machine's own step of a number, on the size of the places summed).
+ */
+function freeAt(state: State, ctx: Ctx, x: number, y: number): boolean {
+  const body = ctx.data.number('rider_body_radius_L');
+  const rounding = (size: number): number => Number.EPSILON * (1 + size) * (1 + size);
+  const far = Math.abs(x) + Math.abs(y);
+  for (const s of solidsAbout(state, ctx, x, y)) {
+    if (solidGap(s.shape, x, y, body) < -rounding(far + s.shape.r + body)) return false;
+  }
+  const fight = state.boss;
+  if (fight === null || fight.ring === null || !fight.ring.locked || fight.stage === 'dead') return true;
+  const dx = x - fight.ring.x;
+  const dy = y - fight.ring.y;
+  return Math.sqrt(dx * dx + dy * dy) <= Math.max(0, fight.ring.r - body) + rounding(far + fight.ring.r);
+}
+
+/**
+ * The end of his step against what is solid to him: the solids of the field, then the ring's wall. The
+ * solids stay when a ring forms (BALANCE-feel.md l.326), so the two can hold him at once, in the corner
+ * between a solid and the wall. Where the wall's hold puts him into a solid, and the solid's way out
+ * puts him back through the wall, he is in that corner: he stands where he stood at the tick's start, with
+ * no speed, which is free of both. He is not pinned: a step away from both is held by neither.
+ * PICK 46 (the plan does not say which of two solid things gives way: BALANCE-feel.md l.326, l.330;
+ * ENEMIES-bosses.md l.84): where he stood at the tick's start is itself not free (a ring that locked or
+ * slid over him), the wall's hold stands, as it does over a body's shove (pick 41).
+ */
+function holdBySolids(state: State, ctx: Ctx): void {
+  const r = state.rider;
+  slideOffSolids(state, ctx);
+  // The wall did not move him: he is clear of the solids and inside it.
+  if (!holdInRing(state, ctx)) return;
+  // The wall's hold left him clear of the solids.
+  if (!slideOffSolids(state, ctx)) return;
+  // The solid's way out left him inside the wall.
+  if (!holdInRing(state, ctx)) return;
+  if (!freeAt(state, ctx, r.prev.x, r.prev.y)) return;
+  r.pos.x = r.prev.x;
+  r.pos.y = r.prev.y;
+  r.vel.x = 0;
+  r.vel.y = 0;
 }
 
 export const rider: RiderModule = {
@@ -620,7 +751,10 @@ export const rider: RiderModule = {
     const dt = stepSeconds();
     r.pos.x += r.vel.x * dt;
     r.pos.y += r.vel.y * dt;
-    holdInRing(state, ctx);
+    // The soft shove off a solid body; in the post-hit grace no enemy body moves him (BALANCE-feel.md l.251).
+    if (state.enemies.length > 0 && !phasing(state)) shoveOff(state, ctx);
+    // What is solid to him holds him last, so no shove ends inside a solid or through the wall.
+    holdBySolids(state, ctx);
     // The picture flips left or right only when the sideways input passes facing_flip_deadzone; else he
     // keeps the last facing ridden, also standing still (FEEL l.263; SYS l.92).
     const flip = ctx.data.number('facing_flip_deadzone');

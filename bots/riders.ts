@@ -5,7 +5,7 @@ import { firstRideStart } from '../src/sim/contract/index';
 import type { LevelId, RunStart, SimData, ViewSize } from '../src/sim/contract/index';
 import type { RiderName } from './plan';
 
-/** The ten kinds of permanent upgrade: the settings up_<kind> of BALANCE.md, section 11 (their worth a rank). */
+/** PICK (the contract's permanentRanks names no keys): the ranks are keyed by the settings' names. The ten kinds of permanent upgrade: the settings up_<kind> of BALANCE.md, section 11 (their worth a rank). */
 export function upgradeKinds(): string[] {
   return Object.keys(settings).filter((name) => name.startsWith('up_') && !name.startsWith('up_price_')).sort();
 }
