@@ -7,10 +7,13 @@ import type { Binder } from '../bind';
 import type { LayoutElement } from '../layouts';
 import { nameOf, words } from '../words';
 import { shownStart, showMount, showStarter } from './loadout';
-import { ITEMS, itemOf, newSaveView as newStore, pickedOf, show as showStore, stateOf, tabOn } from './store';
+import { FOUND_TAB, ITEMS, itemOf, newSaveView as newStore, pickedOf, show as showStore, stateOf, tabOn, viewOf as storeOf } from './store';
 import type { StoreView } from './store';
-import { isSingle, newSaveView as newForge, priceOf as forgePrice, rankOf, rowsOf, show as showForge, valueOf, varsOf } from './upgrades';
+import { isSingle, newSaveView as newForge, priceOf as forgePrice, rankOf, rowsOf, show as showForge, valueOf, varsOf, viewOf as forgeOf } from './upgrades';
 import type { ForgeView } from './upgrades';
+import type { Deed, Step } from '../road';
+import type { Kept } from './g2/account';
+import { DEED, INTO } from './g2/deeds';
 
 export const screens = ['buy_confirm'] as const;
 
@@ -140,3 +143,38 @@ export const bind: Binder = (elements) => {
   const over = overOn(elements);
   show(elements, newSaveView(over, over === 'store' ? tabOn(split(elements).under) : undefined));
 };
+
+// ---- the road: the view of an account, and what a press asks (src/ui/road.ts) --------------------------------
+
+/**
+ * The view of an account: the screen under the prompt made again of the account, the thing kept. The opener
+ * gives the prompt's view as its `with` (over the Loadout: `{ over, gold, mount, starter, thing }`); with
+ * none the prompt stands over the Store.
+ */
+export function viewOf(account: Kept, was?: BuyView): BuyView {
+  if (was === undefined || was.over === 'store') return { over: 'store', store: storeOf(account, was?.store) };
+  if (was.over === 'upgrades') return { over: 'upgrades', forge: forgeOf(account, was.forge) };
+  return { ...was, gold: account.gold };
+}
+
+/** Where the account keeps the thing once bought. */
+function into(view: BuyView, id: string): string {
+  if (view.over === 'upgrades') return isSingle(id) ? INTO.single : INTO.rank;
+  const item = itemOf(id);
+  return item === undefined || item.tab === FOUND_TAB ? INTO.weapon : INTO.look;
+}
+
+/**
+ * A press: CANCEL returns to the screen under the prompt; BUY asks the account for the purchase, then
+ * returns. BUY takes no press where the thing has no price or the wallet does not pay it (the wallet check of
+ * GAME-PLAN-exact-rules.md l.199, I8, is the same over the Store and over the Loadout).
+ */
+export function press(view: BuyView, control: string): Step<BuyView> | null {
+  if (control === CANCEL) return { kind: 'back', view };
+  if (control !== CONFIRM) return null;
+  const id = thingOf(view), price = priceOf(view), purse = gold(view);
+  if (id === undefined || price === null || purse === null || purse < price) return null;
+  const deed: Deed = { type: DEED.buy, thing: id, price, into: into(view, id) };
+  if (view.over === 'upgrades' && !isSingle(id)) deed['rank'] = rankOf(view.forge, id) + 1;
+  return { kind: 'deed', view, deed, then: 'back' };
+}

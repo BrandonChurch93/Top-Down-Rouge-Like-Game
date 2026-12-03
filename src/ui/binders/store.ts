@@ -10,6 +10,10 @@ import type { Binder } from '../bind';
 import type { LayoutElement } from '../layouts';
 import { nameOf, words } from '../words';
 import { setLive } from './upgrades';
+import type { Step } from '../road';
+import { clearedOf } from './g2/account';
+import type { Kept } from './g2/account';
+import { OPENS } from './g2/deeds';
 
 export const screens = ['store'] as const;
 
@@ -344,3 +348,40 @@ export function tabOn(elements: LayoutElement[]): string | undefined {
 
 // A file shows one tab's stock, so the new save is shown on the tab the file is composed on.
 export const bind: Binder = (elements) => { const tab = tabOn(elements); if (tab !== undefined) show(elements, newSaveView(tab)); };
+
+// ---- the road: the view of an account, and what a press asks (src/ui/road.ts) --------------------------------
+
+/** The kind of a tab as the account names it: the catalogue heading's last words (src/app/save/account.ts, `look`). */
+export const kindOf = (tab: string): string | undefined => Object.keys(catalogue).find((group) => group.startsWith(GROUP) && tabId(group) === tab)?.slice(GROUP.length);
+
+/**
+ * The view of an account: its wallet, what it bought, its clears and its achievements. The tab and the thing
+ * picked are the screen's own, kept from the view before; the first tab is the weapons'
+ * (GAME-PLAN-exact-rules.md l.199, I8). The found weapons revealed and the things not yet seen are holes of
+ * the account (./g2/account, Kept): the app's where it gives them, else the view's before, else none.
+ */
+export function viewOf(account: Kept, was?: StoreView): StoreView {
+  return {
+    gold: account.gold,
+    tab: was?.tab ?? FOUND_TAB ?? TABS[0] ?? '',
+    picked: was?.picked ?? null,
+    owned: [...account.unlocks.weapons, ...account.unlocks.cosmetics],
+    cleared: clearedOf(account),
+    revealed: account.revealed ?? was?.revealed ?? [],
+    deeds: { ...account.records.achievements },
+    fresh: account.fresh ?? was?.fresh ?? [],
+  };
+}
+
+/**
+ * A press. A tab opens its stock on its first thing; a tile picks its thing; BUY opens the purchase prompt
+ * over the Store (`with` the prompt's view) and takes no press unless the thing picked is for sale and the
+ * wallet pays it.
+ */
+export function press(view: StoreView, control: string): Step<StoreView> | null {
+  if (control === BUY) return formOf(view) === 'buy' ? { kind: 'open', view, screen: OPENS.buy, with: { over: 'store', store: view } } : null;
+  const tab = TABS.find((t) => tabControl(t) === control);
+  if (tab !== undefined) return { kind: 'stay', view: tab === view.tab ? view : { ...view, tab, picked: null } };
+  const item = stockOf(view).find((i) => tileControl(i.id) === control);
+  return item === undefined ? null : { kind: 'stay', view: { ...view, picked: item.id } };
+}

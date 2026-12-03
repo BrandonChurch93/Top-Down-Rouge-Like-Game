@@ -9,7 +9,12 @@ import { NO_VALUE, count, each, find, kids, named, setText } from '../bind';
 import type { Binder } from '../bind';
 import type { LayoutElement } from '../layouts';
 import { nameOf, words } from '../words';
-import { ITEMS } from './store';
+import { ITEMS, kindOf, stateOf as stockState } from './store';
+import { STEPPER_ENDS } from '../compose';
+import type { Step } from '../road';
+import { clearedOf } from './g2/account';
+import type { Kept } from './g2/account';
+import { DEED } from './g2/deeds';
 
 export const screens = ['stable'] as const;
 
@@ -29,6 +34,11 @@ export interface StableView {
   preview: Readonly<Record<string, number>>;
   /** The line whose first stage the legend tells (the row last pressed); null tells the first row's. */
   legend: string | null;
+  /** The mounts the account holds, by id (its unlocks); a mount is won when it is held or its land's lord has fallen. Not named: none held. */
+  owned?: readonly string[];
+  /** The looks bought, by id, and the count done of each achievement: by them the horse cloths the stepper walks. Not named: none. */
+  looks?: readonly string[];
+  deeds?: Readonly<Record<string, number>>;
 }
 
 const KEY = 'menu.stable.';
@@ -75,8 +85,8 @@ export const stageOf = (view: StableView, line: string): number => Math.max(0, M
 export const namedStage = (view: StableView, line: string): string | undefined => LINES[line]?.[Math.max(stageOf(view, line), 1) - 1];
 
 const fell = (view: StableView, land: LandLevels): boolean => (view.cleared[land.number] ?? 0) >= land.levels.length;
-/** A mount is won when the lord of its land falls; the mount of no land is owned from the start. */
-export const isWon = (view: StableView, mount: Mount): boolean => mount.land === null || fell(view, mount.land);
+/** A mount is won when the lord of its land falls or the account holds it; the mount of no land is owned from the start. */
+export const isWon = (view: StableView, mount: Mount): boolean => mount.land === null || view.owned?.includes(mount.id) === true || fell(view, mount.land);
 /** The mount ridden: the view's where it is won, else the mount owned from the start. */
 export function riddenOf(view: StableView): Mount | undefined {
   const named = mountOf(view.mount);
@@ -231,3 +241,63 @@ export function newSaveView(): StableView {
 }
 
 export const bind: Binder = (elements) => show(elements, newSaveView());
+
+// ---- the road: the view of an account, and what a press asks (src/ui/road.ts) --------------------------------
+
+const CLOTH_TAB = ITEMS.find((i) => i.id.startsWith('horse_cloth'))?.tab;
+/** The horse cloths a view may wear, in the catalogue's order: the one worn, and those owned from the start, bought, or earned by an achievement done. */
+export function clothsOf(view: StableView): string[] {
+  const as = { gold: view.gold, tab: CLOTH_TAB ?? '', picked: null, owned: view.looks ?? [], cleared: view.cleared, revealed: [], deeds: view.deeds ?? {}, fresh: [] };
+  const worn = clothOf(view);
+  return ITEMS.filter((i) => i.tab === CLOTH_TAB && (i.id === worn || stockState(as, i) === 'owned')).map((i) => i.id);
+}
+
+/**
+ * The view of an account: its wallet, its clears, the mounts it holds, the mount of its loadout, the horse
+ * cloth it wears and the looks and achievements that say which cloths it may wear. The mount in the stall,
+ * the stages previewed and the legend's line are the screen's own, kept from the view before.
+ */
+export function viewOf(account: Kept, was?: StableView): StableView {
+  return {
+    gold: account.gold,
+    cleared: clearedOf(account),
+    owned: [...account.unlocks.mounts],
+    mount: account.loadout?.mount ?? null,
+    picked: was?.picked ?? null,
+    cloth: account.look[kindOf(CLOTH_TAB ?? '') ?? ''] ?? null,
+    looks: [...account.unlocks.cosmetics],
+    deeds: { ...account.records.achievements },
+    preview: was?.preview ?? {},
+    legend: was?.legend ?? null,
+  };
+}
+
+/**
+ * A press. A tile puts its mount in the stall, won or not (a mount not won tells what opens it). EQUIP asks
+ * the account to ride the mount in the stall and stays; it takes no press unless that mount is won and not
+ * ridden. PICKS (game-plan/SCREENS-menus.md l.584, "Stable opens previews and equips", LR441, which names no
+ * order of the previews and no walk of the cloths): a line's row previews its next stage, from none through
+ * its last and to none again, and the legend tells that line; an arrow of the horse cloth asks the account to
+ * wear the cloth before or after the one worn, among those the view may wear and round their ends, and where
+ * there is no other the cloth worn stays.
+ */
+export function press(view: StableView, control: string): Step<StableView> | null {
+  if (control === EQUIP) {
+    const mount = pickedOf(view);
+    return mount !== undefined && formOf(view) === 'won' ? { kind: 'deed', view, deed: { type: DEED.equipMount, mount: mount.id }, then: 'stay' } : null;
+  }
+  const end = STEPPER_ENDS.findIndex((e) => control === `${CLOTH}:${e}`);
+  if (end >= 0) {
+    const cloths = clothsOf(view), kind = kindOf(CLOTH_TAB ?? ''), at = cloths.indexOf(clothOf(view) ?? '');
+    // One cloth alone: the arrows are drawn live, and the cloth worn stays.
+    if (kind === undefined || at < 0 || cloths.length <= 1) return { kind: 'stay', view };
+    const look = cloths[(at + (end === 0 ? cloths.length - 1 : 1)) % cloths.length]!;
+    return { kind: 'deed', view, deed: { type: DEED.equipLook, kind, look }, then: 'stay' };
+  }
+  const mount = MOUNTS.find((m) => mountControl(m.id) === control);
+  if (mount !== undefined) return { kind: 'stay', view: { ...view, picked: mount.id } };
+  const line = Object.keys(LINES).find((l) => lineControl(l) === control);
+  if (line === undefined) return null;
+  const stages = LINES[line]?.length ?? 0;
+  return { kind: 'stay', view: { ...view, preview: { ...view.preview, [line]: (stageOf(view, line) + 1) % (stages + 1) }, legend: line } };
+}

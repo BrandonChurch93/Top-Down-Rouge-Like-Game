@@ -10,6 +10,11 @@ import { freshRunUi } from '../../../src/ui/flow';
 import type { LayoutElement } from '../../../src/ui/layouts';
 import { words } from '../../../src/ui/words';
 import { carried, forgeOn, said, uncontrolled } from './g2-kit';
+import * as road from '../../../src/ui/binders/refund_confirm';
+import { emptyKept, keptOf } from '../../../src/ui/binders/g2/account';
+import { DEED } from '../../../src/ui/binders/g2/deeds';
+import { saveA } from '../../../src/ui/binders/fixtures/account';
+import { pressable, unanswered } from './g2-kit';
 
 const FILES = carried('refund_confirm');
 const KEY = 'menu.upgrades.';
@@ -97,5 +102,37 @@ describe('the binder of Refund confirm', () => {
     expect(bound('refund_confirm', file, null, freshRunUi(), true)).not.toBe(file);
     expect(JSON.stringify(file)).toBe(before);
     expect(bound('refund_confirm', file, null, freshRunUi(), false)).toBe(file);
+  });
+});
+
+/** The controls a composed moment leaves live that the reducer does not take, each with its reason: none (the forge under the dim takes no press). */
+const DEAD: Readonly<Record<string, string>> = {};
+
+describe('the road of Refund confirm', () => {
+  it('every control a composed moment leaves live is taken by press, or is named dead with its reason', () => {
+    for (const { name, file } of FILES) {
+      const view = viewOn(file.elements);
+      const controls = pressable(file, shown(file.elements, view));
+      expect([...controls].sort(), name).toEqual([CANCEL, CONFIRM].sort());
+      expect(unanswered(controls, (id) => road.press(view, id), DEAD), name).toEqual([]);
+    }
+  });
+  it('CANCEL returns to the forge; REFUND asks for all the gold spent and returns; another control is not taken', () => {
+    const view: RefundView = { forge: { ...newForge(), ranks: { [KINDS[0]!.id]: rankCap() }, singles: [SINGLES[0]!] }, savedRun: true };
+    expect(road.press(view, CANCEL)).toEqual({ kind: 'back', view });
+    expect(road.press(view, CONFIRM)).toEqual({ kind: 'deed', view, deed: { type: DEED.refund, gold: spent(view.forge) }, then: 'back' });
+    expect(spent(view.forge)).toBeGreaterThan([].length);
+    expect(road.press(view, 'menu.upgrades.refund')).toBeNull();
+  });
+  it('the view of an account: the forge of the account; a ride saved as the app says it, else as the view before held it', () => {
+    const empty = emptyKept();
+    expect(road.viewOf(empty)).toEqual({ forge: { ...newForge(), gold: empty.gold }, savedRun: false });
+    const account = { ...empty, ranks: { [KINDS[0]!.id]: rankCap() } };
+    const was: RefundView = { forge: { ...newForge(), selected: SINGLES[0]! }, savedRun: true };
+    expect(road.viewOf(account, was)).toEqual({ forge: { gold: account.gold, ranks: account.ranks, singles: [], selected: SINGLES[0]! }, savedRun: true });
+    expect(road.viewOf({ ...account, run: null }, was).savedRun).toBe(false);
+    expect(road.viewOf({ ...account, run: {} }).savedRun).toBe(true);
+    // The fixed account of the fixtures (Save A) holds a saved run.
+    expect(road.viewOf(keptOf(saveA())).savedRun).toBe(saveA().run !== null);
   });
 });

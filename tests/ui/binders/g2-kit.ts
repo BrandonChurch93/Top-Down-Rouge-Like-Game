@@ -6,7 +6,9 @@ import type { StoreView } from '../../../src/ui/binders/store';
 import { endCell, isKind, isSingle, rowsOf } from '../../../src/ui/binders/upgrades';
 import type { ForgeView } from '../../../src/ui/binders/upgrades';
 import type { LayoutElement, LayoutFile } from '../../../src/ui/layouts';
-import { words } from '../../../src/ui/words';
+import { compose } from '../../../src/ui/compose';
+import { layoutWindow, referenceInsets, referenceSize } from '../../../src/ui/window-rule';
+import { nameOf, words } from '../../../src/ui/words';
 
 export const FAMILIES = ['computer', 'ipad', 'upright_phone', 'sideways_phone'] as const;
 export const TEXT_SIZES = ['', '_t125', '_t150'] as const;
@@ -62,4 +64,16 @@ export function storeOn(elements: LayoutElement[]): StoreView {
     deeds,
     fresh: tiles.filter((t) => kids(t).some((k) => k.text_key === 'menu.main.new')).map((t) => idOn(t)!),
   };
+}
+
+/** The ids of the controls that take a press when a file's elements are composed in the window of its family. */
+export function pressable(file: LayoutFile, elements: LayoutElement[] = file.elements): string[] {
+  const ref = referenceSize(file.shape);
+  const win = { name: null, width: ref.width * ref.pxPerPt, height: ref.height * ref.pxPerPt, deviceScale: ref.pxPerPt, touch: file.shape !== FAMILIES[0], insets: referenceInsets(file.shape) };
+  const made = compose({ ...file, elements }, layoutWindow(win), { overScene: false, words, nameOf, deviceScale: win.deviceScale });
+  return [...new Set(made.controls.filter((c) => c.enabled).map((c) => c.id))];
+}
+/** The live controls of a shown file that a reducer does not take and a DEAD list does not name. */
+export function unanswered(controls: readonly string[], press: (control: string) => unknown, dead: Readonly<Record<string, string>>): string[] {
+  return controls.filter((id) => press(id) === null && dead[id] === undefined);
 }

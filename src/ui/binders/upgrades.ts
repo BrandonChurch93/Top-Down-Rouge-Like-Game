@@ -9,6 +9,9 @@ import { NO_VALUE, count, each, find, kids, named, setText } from '../bind';
 import type { Binder } from '../bind';
 import type { LayoutElement } from '../layouts';
 import { hasWords } from '../words';
+import type { Step } from '../road';
+import type { Kept } from './g2/account';
+import { OPENS } from './g2/deeds';
 
 export const screens = ['upgrades'] as const;
 
@@ -230,3 +233,23 @@ export function newSaveView(): ForgeView {
 }
 
 export const bind: Binder = (elements) => show(elements, newSaveView());
+
+// ---- the road: the view of an account, and what a press asks (src/ui/road.ts) --------------------------------
+
+/** The view of an account: its wallet, its ranks and its single purchases; the row picked is the screen's own, kept from the view before. */
+export function viewOf(account: Kept, was?: ForgeView): ForgeView {
+  return { gold: account.gold, ranks: { ...account.ranks }, singles: account.purchases.filter(isSingle), selected: was?.selected ?? newSaveView().selected };
+}
+
+/**
+ * A press. A row picks its kind or its single purchase. BUY opens the purchase prompt over the forge (`with`
+ * the prompt's view) and takes no press where the wallet does not pay or nothing is left to buy. REFUND opens
+ * the refund prompt (`with` its view; whether a ride is saved the prompt reads from the account) and takes no
+ * press while nothing is bought.
+ */
+export function press(view: ForgeView, control: string): Step<ForgeView> | null {
+  if (control === BUY) return pays(view, priceOf(view, view.selected)) ? { kind: 'open', view, screen: OPENS.buy, with: { over: 'upgrades', forge: view } } : null;
+  if (control === REFUND) return spent(view) > 0 ? { kind: 'open', view, screen: OPENS.refund, with: { forge: view, savedRun: false } } : null;
+  const row = [...KINDS.map((k) => k.id), ...SINGLES].find((id) => rowControl(id) === control);
+  return row === undefined ? null : { kind: 'stay', view: { ...view, selected: row } };
+}

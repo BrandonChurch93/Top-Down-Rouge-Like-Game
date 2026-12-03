@@ -7,6 +7,9 @@ import { find, setVars } from '../bind';
 import type { Binder } from '../bind';
 import type { LayoutElement } from '../layouts';
 import { nameOf } from '../words';
+import type { Step } from '../road';
+import { lastAwarded } from './g2/account';
+import type { Kept } from './g2/account';
 
 export const screens = ['mount_won'] as const;
 
@@ -65,3 +68,22 @@ export const bind: Binder = (elements) => {
   const view = shownView(elements);
   if (view !== null) show(elements, view);
 };
+
+// ---- the road: the view of an account, and what a press asks (src/ui/road.ts) --------------------------------
+
+/** The control of CONTINUE: its own text key (src/ui/compose.ts, controlId). */
+export const CONTINUE = 'menu.mount_won.continue';
+
+/**
+ * The view of an account: the mount the opener named. PICK (GAME-PLAN-exact-rules.md l.127, H5: a receipt
+ * keeps its `mount_awarded_id`): where the opener names none, the mount the newest settled run awarded, the
+ * receipts taken in the order they are kept, else the first a lord gives.
+ */
+export function viewOf(account: Kept, was?: MountWonView): MountWonView {
+  return { mount: was?.mount ?? lastAwarded(account) ?? WON[0] ?? '' };
+}
+
+/** A press: CONTINUE returns to the opener (the road goes on from there: GAME-PLAN-exact-rules.md l.89, F6). */
+export function press(view: MountWonView, control: string): Step<MountWonView> | null {
+  return control === CONTINUE ? { kind: 'back', view } : null;
+}

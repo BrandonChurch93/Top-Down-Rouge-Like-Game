@@ -5,8 +5,12 @@
 import { NO_VALUE, count, each, find, setText } from '../bind';
 import type { Binder } from '../bind';
 import type { LayoutElement } from '../layouts';
-import { newSaveView as newForge, show as showForge, spent } from './upgrades';
+import { newSaveView as newForge, show as showForge, spent, viewOf as forgeOf } from './upgrades';
 import type { ForgeView } from './upgrades';
+import type { Step } from '../road';
+import { hasRun } from './g2/account';
+import type { Kept } from './g2/account';
+import { DEED } from './g2/deeds';
 
 export const screens = ['refund_confirm'] as const;
 
@@ -44,3 +48,21 @@ export function show(elements: LayoutElement[], view: RefundView): void {
 export function newSaveView(): RefundView { return { forge: newForge(), savedRun: false }; }
 
 export const bind: Binder = (elements) => show(elements, newSaveView());
+
+// ---- the road: the view of an account, and what a press asks (src/ui/road.ts) --------------------------------
+
+/**
+ * The view of an account: the forge under the prompt, and whether a ride is saved. The account save holds no
+ * ride (the run save is its own record): the app says it by the account's `run`; where it does not, the view
+ * before is kept.
+ */
+export function viewOf(account: Kept, was?: RefundView): RefundView {
+  return { forge: forgeOf(account, was?.forge), savedRun: hasRun(account) ?? was?.savedRun ?? false };
+}
+
+/** A press: CANCEL returns to the forge; REFUND asks the account for the refund of all that was spent, then returns. */
+export function press(view: RefundView, control: string): Step<RefundView> | null {
+  if (control === CANCEL) return { kind: 'back', view };
+  if (control === CONFIRM) return { kind: 'deed', view, deed: { type: DEED.refund, gold: spent(view.forge) }, then: 'back' };
+  return null;
+}
