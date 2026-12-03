@@ -2,6 +2,50 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
+## BESTIARY: THE WIDE TILE, THE BUILD'S OWN LAYOUT, NOT APPROVED (Dec 3, 2026, 9:52 AM MT)
+
+The lead's ruling of 9:31 AM MT on Question 1 (YES, my pick). Holds origin/main f9595466 and origin/agent/screens
+007473e94 (G's t32 line, with G2's cure of the Upgrades red), both merged, never rebased.
+
+- WHAT: a land's page that no count of columns holds (down to the lists' two) is laid in one column of the
+  lists' wide tile: the picture at the left, the name at the picture's right, the padlock of a body not met at
+  the picture's foot. NOT APPROVED: the lists composed no land page in wide tiles; the tile itself is theirs.
+- FROM WHERE (nothing typed): the tile is read off the wide tile of `land_filter_selected_upright_phone_t125`
+  and `_t150` (the same family and Text size), which the binder is handed through `BindContext.sibling`
+  (`wideIn`); the grid's left, top and width are the page's own (`gridOf`); the tile's least height is
+  `rules.shapes[shape].sizes[row].h` of src/data/ui/rules.json; it grows until the tallest name of the page
+  holds, the same height for every tile of the page (`layWide`). Until the sibling has come the page stands in
+  its columns and the app lays it again when it has.
+- THE 10 OWED NAMES (tests/ui/binders/codex_owed.json `codex_bestiary_lands_owed`, 10 names of 8 bodies: t125 2,
+  t150 8) each fit their room on a wide tile: MEASURED by the test "THE WIDE TILE" (judge() of
+  tests/ui/fit/measure.ts on each name's box), tests/ui/binders/codex_bestiary_lands.test.ts.
+- PICK (pipeline dk/tiles.py l.67 to l.70, ruling 25 (c2) and (f); the lists' `page_plan`): the wide tile is laid
+  on EVERY land page no count of columns holds, not only on the pages of the 10 names. With every body met that
+  is 11 pages: upright_phone_t125 LA2, LA3, LA4, LA7; upright_phone_t150 LA2 to LA8. The 10 names lie on 6 of
+  them; on the other 5 a name took more lines than two before (the pick of the 5:07 AM mail, point 4), which
+  no longer applies there. The narrower reading (wide tiles only where a word is too wide) is the alternative.
+- THE APP CANNOT REACH IT TODAY (MEASURED): with Save A (5 bodies met) no page goes wide; the save's tallies
+  are G's. So two sample files, shown from outside by openScreen, the app opening no moment of their name:
+  `land_page_wide_not_approved_upright_phone_t125` and `_t150` in the lent folder
+  pipeline/compose/layouts/codex_bestiary/ (files added only, each marked not approved), carried to
+  src/ui/layouts/codex_bestiary/ (carry: 15 moments, 140 layouts, 32 the build's own). Land LA2, every second
+  body met and the bodies of the owed names met.
+- STILLS LOOKED AT (out/work/stills/screens-3/codex_bestiary/, not committed):
+  `land_page_wide_not_approved_phoneUpright_t125_wheel.png` and `_t150_wheel.png` (the pane moved down by the
+  wheel, `STILL_MOMENT=land_page_wide STILL_WHEEL=0.6:1500 node tests/ui/stills/screens3.mjs codex_bestiary`;
+  the two options are new in the stills' script). SEEN: one column of wide tiles in the frame; names centred at
+  the picture's right, one line (Briar Huntmistress, Hollowmoon Owl, Wolfmother Thane, Reliquary Hart) or two
+  (Rotcap Sporemother) with nothing cut inside a tile; the picture is the plain plate (no picture of a body is
+  cut); a body not met shows the ring where the padlock should be (icon.padlock is asked of the kit); the first
+  and last tile in sight are cut by the pane's edge, which is the pane scrolling; at the page's top only one
+  tile is in sight under the land's head. Nothing tells the eye the pane scrolls (fault 6, the manager's).
+- NOT BUILT: the two-column wide tile (a name the columns do not hold has a word wider than the tile; two
+  columns of wide tiles are narrower still).
+- MEASURED on daa0385b4 (quick list, niced, 9:49 to 9:53 AM MT): 114 files passed, 0 failed; 1,349 tests:
+  1,347 passed, 0 failed, 2 skipped; tsc --noEmit clean (run again on the merged tree after the report was
+  written); build 0, dist 2,896 files, 71,075,180 bytes; hostcheck PASS. After that only tests/ui/stills/screens3.mjs
+  (not a test) and this file changed.
+
 ## BESTIARY: THE LISTS' PAGE PLAN PORTED, AND THE PAGE OF A BODY NOT MET (Dec 3, 2026, 9:31 AM MT)
 
 The lead's mails of 8:54, 8:56, 9:06 and 9:21 AM MT. Holds origin/main d2f4fe5b (T30 landed) and
