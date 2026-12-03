@@ -8,6 +8,7 @@ import type { LayoutElement } from '../layouts';
 import { fusions, levels, planTable, relics, weapons } from '../../data/index';
 import { hasWords, nameOf } from '../words';
 import { saveA } from './fixtures/account';
+import type { Step } from '../road';
 
 export const screens = ['codex_armoury'] as const;
 
@@ -15,7 +16,7 @@ export const screens = ['codex_armoury'] as const;
  * What the tab shows: the wallet, the found weapons revealed, the evolved forms and fusions made, the found
  * weapons bought, and the entry whose detail is open (left out: the entry the file was composed with).
  */
-export interface ArmouryView { wallet: number; revealed: readonly string[]; made: readonly string[]; bought: readonly string[]; chosen?: string }
+export interface ArmouryView { wallet: number; revealed: readonly string[]; made: readonly string[]; bought: readonly string[]; chosen?: string; section?: Section }
 
 /**
  * The view shown until the save exists. PICK (game-plan/SCREENS-menus.md l.476, "No singles or found weapons
@@ -342,3 +343,52 @@ export const bind: Binder = (elements) => {
   const chosen = chosenIn(elements);
   if (chosen === null || isMet(view, chosen)) show(elements, view);
 };
+
+/** The id compose gives a control that has no key of its own: its element's name in small letters (src/ui/compose.ts, controlId). */
+export const controlOf = (name: string): string => name.toLowerCase().replace(/[^a-z0-9]+/g, '_');
+/** The three tabs of the Codex, each with its screen (game-plan/SCREENS-menus.md l.586: "its tabs are siblings"). */
+export const TABS: Readonly<Record<string, string>> = { 'menu.codex.tab_armoury': 'codex_armoury', 'menu.codex.tab_bestiary': 'codex_bestiary', 'menu.codex.tab_achievements': 'codex_achievements' };
+/**
+ * A tab of the Codex pressed on the screen `here`: its own tab stays; another opens its sibling.
+ * STAND-IN (src/ui/road.ts has no step for a sibling; SCREENS-menus.md l.586, "Tabs are not a chain of screens
+ * to back through. Back from the Codex shell returns Main"): `open` with `with: { sibling: true }`, by which
+ * the road is to keep the Codex's own opener and not this tab as the way back.
+ */
+export function tabStep<V>(view: V, control: string, here: string): Step<V> | null {
+  const to = TABS[control];
+  if (to === undefined) return null;
+  return to === here ? { kind: 'stay', view } : { kind: 'open', view, screen: to, with: { sibling: true } };
+}
+/** The chips that jump to a section of the list. */
+export const SECTION_CHIPS: Readonly<Record<string, Section>> = {
+  'menu.codex.section_weapons': 'weapon', 'menu.codex.section_evolved': 'evolved', 'menu.codex.section_relics': 'relic', 'menu.codex.section_fusions': 'fusion',
+};
+/** The view with no entry chosen: what the road's Back from a phone's detail lays (SCREENS-menus.md l.586, "Back from a detail restores the same tab and scroll"). */
+export function closed(view: ArmouryView): ArmouryView {
+  const { chosen: _chosen, ...rest } = view;
+  return rest;
+}
+/**
+ * A press on the Armoury (src/ui/road.ts). A tab; a section's chip (the list goes to that section); the tile
+ * of an entry met, or a link to one in a recipe's box (its detail, on the moment `armouryMoment` names). Null for a tile not met (a silhouette
+ * with a padlock has no detail, SCREENS-menus.md l.246) and for what is no control of the tab.
+ */
+export function press(view: ArmouryView, control: string): Step<ArmouryView> | null {
+  const tab = tabStep(view, control, screens[0]);
+  if (tab !== null) return tab;
+  const section = SECTION_CHIPS[control];
+  if (section !== undefined) return { kind: 'stay', view: { ...view, section } };
+  const entry = entries().find((id) => controlOf(`${TILE}${nameOf(id)}`) === control) ?? linkOf(control);
+  return entry !== undefined && entry !== null && isMet(view, entry) ? { kind: 'stay', view: { ...view, chosen: entry } } : null;
+}
+/** The three links of a recipe's box, in the order the lists composed them. */
+const LINKS = [0, 1, 2] as const;
+/**
+ * The entry a link of a recipe's box leads to (game-plan/SCREENS-menus.md l.503, "Base entries link to their
+ * matching relic and evolved form"; l.523, "link targets"), or null for what is no link.
+ */
+export function linkOf(control: string): string | null {
+  const recipes: Recipe[] = [...baseWeapons().map((id): Recipe => ({ kind: 'evolve', id })), ...Object.keys(fusions).map((id): Recipe => ({ kind: 'fuse', id }))];
+  for (const recipe of recipes) for (const at of LINKS) if (controlOf(`${TILE}${recipe.kind} ${recipe.id} link ${at + 1}`) === control) return linksOf(recipe)[at];
+  return null;
+}

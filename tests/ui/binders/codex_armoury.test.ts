@@ -14,6 +14,9 @@ import { hasWords, nameOf, words } from '../../../src/ui/words';
 import { judge } from '../fit/measure';
 import owed from './codex_owed.json';
 import { WINDOWS, boundBy, everyFile, fileOf, inWindow, momentsOf, said, wordFaults } from './screens3_helpers';
+import { SECTION_CHIPS, TABS as TAB_SCREENS, closed, controlOf, linkOf, press } from '../../../src/ui/binders/codex_armoury';
+import { liveControls, pressFaults } from './screens3_helpers';
+import type { Dead } from './screens3_helpers';
 
 const SCREEN = 'codex_armoury';
 /** The entries the lists composed a detail for, each with its moment: read from the files. */
@@ -259,5 +262,52 @@ describe('every entry of the Armoury on the composed detail of its shape (the le
     }
     console.log(['armoury OWED: entries shown on a composed detail of their shape whose words do not fit its boxes: ' + misses.size, ...[...misses].sort()].join('\n'));
     expect([...misses].sort()).toEqual([...(owed.codex_armoury as string[])].sort());
+  });
+});
+
+describe('the Armoury\'s reducer', () => {
+  const dead = (view: ArmouryView): Dead[] => [
+    { is: (id) => id.startsWith(controlOf('tile not met ')), why: 'an entry not met is a silhouette with a padlock and has no detail (SCREENS-menus.md l.246)' },
+    { is: (id) => linkOf(id) !== null && !isMet(view, linkOf(id)!), why: 'a link of a recipe to an entry not met: it leads to a silhouette, which has no detail (SCREENS-menus.md l.246)' },
+    { is: (id) => id === controlOf('row next to find'), why: 'a line to read (the next weapon to find and its level), composed with the role row; the plan gives it no press' },
+  ];
+
+  it('takes every control a composed moment leaves live, or names it dead', () => {
+    for (const moment of momentsOf(SCREEN)) {
+      const view = viewIn(fileOf(SCREEN, moment).elements);
+      const ids = liveControls((elements) => show(elements, view), SCREEN, moment);
+      expect(ids.length, moment).toBeGreaterThan(0);
+      expect(pressFaults((id) => press(view, id) !== null, ids, dead(view)), moment).toEqual([]);
+    }
+  });
+
+  it('a tab stays or opens its sibling, a chip goes to its section, a tile met opens its detail, a tile not met does nothing', () => {
+    for (const [tab, screen] of Object.entries(TAB_SCREENS)) {
+      const step = press(a, tab)!;
+      if (screen === SCREEN) expect(step).toEqual({ kind: 'stay', view: a });
+      else expect(step).toEqual({ kind: 'open', view: a, screen, with: { sibling: true } });
+      expect(BINDERS[screen]).toBeDefined();
+    }
+    for (const [chip, section] of Object.entries(SECTION_CHIPS)) expect(press(a, chip)).toEqual({ kind: 'stay', view: { ...a, section } });
+    for (const id of entries()) {
+      const step = press(a, controlOf(`tile ${nameOf(id)}`));
+      if (!isMet(a, id)) { expect(step, id).toBeNull(); continue; }
+      expect(step, id).toEqual({ kind: 'stay', view: { ...a, chosen: id } });
+      expect(closed(step!.view), id).toEqual(a);
+      expect(armouryMoment(id), id).not.toBeNull();
+    }
+    expect(press(a, SCREEN)).toBeNull();
+    expect(press(a, controlOf(`tile not met ${entries().find((id) => !isMet(a, id))!}`))).toBeNull();
+    // A link of a recipe's box leads to the entry it pictures, where that entry is met.
+    for (const id of entries()) {
+      for (const recipe of recipesOf(id)) {
+        const ends = recipe.kind === 'evolve' ? [recipe.id, relicOf(recipe.id), evolvedOf(recipe.id)] : [...fusions[recipe.id]!.parents, recipe.id];
+        ends.forEach((end, at) => {
+          const control = controlOf(`tile ${recipe.kind} ${recipe.id} link ${at + 1}`);
+          expect(linkOf(control), control).toBe(end);
+          expect(press({ ...b, chosen: id }, control), control).toEqual(isMet(b, end) ? { kind: 'stay', view: { ...b, chosen: end } } : null);
+        });
+      }
+    }
   });
 });

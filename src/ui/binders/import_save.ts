@@ -7,6 +7,7 @@ import type { LayoutElement } from '../layouts';
 import { saveBCode } from './fixtures/account';
 import type { CodeFacts } from './fixtures/account';
 import { levels } from '../../data/index';
+import type { Step } from '../road';
 
 export const screens = ['import_save'] as const;
 
@@ -92,3 +93,25 @@ export function show(elements: LayoutElement[], view: ImportView): void {
  * pasted code is Save B"; game-plan/SCREENS-menus.md l.547).
  */
 export const bind: Binder = (elements) => show(elements, viewOf(elements, saveBCode()));
+
+export const CANCEL = 'menu.common.cancel';
+export const CONTINUE = 'menu.common.continue';
+export const IMPORT = 'menu.save.import_btn';
+/** The box's id as compose gives it (its name in small letters). */
+export const BOX_CONTROL = 'paste_box';
+export const TITLE = 'title';
+/** The view after the box's words change: what was read of an older code is gone with it. The typing itself is the app's. */
+export const typed = (view: ImportView, pasted: string): ImportView => ({ ...view, pasted, refusal: null, facts: null });
+/**
+ * A press on Import Save (src/ui/road.ts; game-plan/SCREENS-menus.md l.547, two steps LR405). The box takes
+ * the focus. CANCEL returns to the opener (from the preview too: nothing was changed). CONTINUE, lit with a
+ * code in the box, asks the save to read the code; the view is then made again from its answer (the facts,
+ * or the refusal). IMPORT on the preview asks the save to replace the profile and goes to the Title.
+ */
+export function press(view: ImportView, control: string): Step<ImportView> | null {
+  if (control === CANCEL) return { kind: 'back', view };
+  if (view.facts !== null) return control === IMPORT ? { kind: 'deed', view, deed: { type: 'confirm_import', code: view.pasted }, then: { screen: TITLE } } : null;
+  if (control === BOX_CONTROL) return { kind: 'stay', view };
+  if (control === CONTINUE && view.pasted !== '') return { kind: 'deed', view, deed: { type: 'preview_code', code: view.pasted }, then: 'stay' };
+  return null;
+}

@@ -13,6 +13,9 @@ import { freshRunUi } from '../../../src/ui/flow';
 import { levels } from '../../../src/data/index';
 import { nameOf, words } from '../../../src/ui/words';
 import { WINDOWS, boundBy, everyFile, fileOf, inWindow, momentsOf, said, wordFaults } from './screens3_helpers';
+import * as reducer from '../../../src/ui/binders/import_save';
+import { liveControls, pressFaults } from './screens3_helpers';
+import type { Dead } from './screens3_helpers';
 
 const SCREEN = 'import_save';
 const files = everyFile(SCREEN);
@@ -127,5 +130,43 @@ describe('the binder of Import Save', () => {
     expect(bound(SCREEN, file, null, freshRunUi(), true)).not.toBe(file);
     expect(JSON.stringify(file)).toBe(before);
     expect(bound(SCREEN, file, null, freshRunUi(), false)).toBe(file);
+  });
+});
+
+describe('Import Save\'s reducer', () => {
+  const DEAD: Dead[] = [];
+  const code = saveBCode();
+  /** A pasted code as the lists composed one: the words of the box on a moment that holds some. */
+  const pasted = momentsOf(SCREEN).map((m) => reducer.viewOf(fileOf(SCREEN, m).elements, code).pasted).find((t) => t !== '')!;
+
+  it('takes every control a composed moment leaves live', () => {
+    for (const moment of momentsOf(SCREEN)) {
+      const view = reducer.viewOf(fileOf(SCREEN, moment).elements, code);
+      const ids = liveControls(bind, SCREEN, moment);
+      expect(ids.length, moment).toBeGreaterThan(0);
+      expect(pressFaults((id) => reducer.press(view, id) !== null, ids, DEAD), moment).toEqual([]);
+    }
+  });
+
+  it('the box takes the focus, CONTINUE asks the save to read the code, IMPORT asks it to replace the profile and goes to the Title, CANCEL returns', () => {
+    const empty: ImportView = { pasted: '', refusal: null, facts: null };
+    expect(reducer.press(empty, reducer.BOX_CONTROL)).toEqual({ kind: 'stay', view: empty });
+    expect(reducer.press(empty, CONTINUE)).toBeNull();
+    expect(reducer.press(empty, CANCEL)).toEqual({ kind: 'back', view: empty });
+    const filled = reducer.typed(empty, pasted);
+    expect(filled.pasted).toBe(pasted);
+    expect(pasted).not.toBe('');
+    expect(reducer.press(filled, CONTINUE)).toEqual({ kind: 'deed', view: filled, deed: { type: 'preview_code', code: pasted }, then: 'stay' });
+    expect(reducer.press(filled, IMPORT)).toBeNull();
+    for (const refusal of reasons) {
+      const refused: ImportView = { ...filled, refusal };
+      expect(reducer.press(refused, CONTINUE)!.kind).toBe('deed');
+      expect(reducer.typed(refused, '')).toEqual(empty);
+    }
+    const read: ImportView = { ...filled, facts: code };
+    expect(reducer.press(read, IMPORT)).toEqual({ kind: 'deed', view: read, deed: { type: 'confirm_import', code: pasted }, then: { screen: reducer.TITLE } });
+    expect(reducer.press(read, CONTINUE)).toBeNull();
+    expect(reducer.press(read, reducer.BOX_CONTROL)).toBeNull();
+    expect(reducer.press(read, CANCEL)).toEqual({ kind: 'back', view: read });
   });
 });

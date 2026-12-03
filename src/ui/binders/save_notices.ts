@@ -7,6 +7,7 @@ import type { LayoutElement } from '../layouts';
 import { saveA } from './fixtures/account';
 import { UNREADABLE, show as showResume } from './resume_panel';
 import type { ResumeView } from './resume_panel';
+import type { Step } from '../road';
 
 export const screens = ['save_notices'] as const;
 
@@ -63,3 +64,26 @@ export function shownView(): ResumeView {
 }
 
 export const bind: Binder = (elements) => show(elements, shownView());
+
+/** What a notice is: the trouble, and the view it lies on. */
+export interface NoticeView { trouble: Trouble; ground: Ground }
+export const DELETE_SAVE = 'delete_save';
+export const TITLE = 'title';
+/** What each offer of a notice asks: a deed of the save and what follows, or the screen it opens. */
+const ASKS: Readonly<Record<string, { deed: string; then: 'stay' | { screen: string } } | { open: string; with: unknown }>> = {
+  'menu.save.retry': { deed: 'retry_save', then: 'stay' },
+  'menu.save.export_btn': { deed: 'export', then: 'stay' },
+  'menu.save.export_code': { deed: 'export', then: 'stay' },
+  'menu.save.take_over': { deed: 'take_over', then: 'stay' },
+  'menu.save.play_unsaved': { deed: 'play_unsaved', then: { screen: TITLE } },
+  'menu.save.delete_btn': { open: DELETE_SAVE, with: { step: 'first' } },
+};
+/**
+ * A press on a notice (src/ui/road.ts; exact rules H6, H7, H9 with LR409): one of the offers of its trouble.
+ * Null for a control of the view under the notice: that view's own reducer takes it.
+ */
+export function press(view: NoticeView, control: string): Step<NoticeView> | null {
+  const ask = OFFERS[view.trouble].includes(control) ? ASKS[control] : undefined;
+  if (ask === undefined) return null;
+  return 'open' in ask ? { kind: 'open', view, screen: ask.open, with: ask.with } : { kind: 'deed', view, deed: { type: ask.deed }, then: ask.then };
+}

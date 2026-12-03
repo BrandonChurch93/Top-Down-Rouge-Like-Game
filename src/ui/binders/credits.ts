@@ -5,6 +5,7 @@
 import { bindHud, named } from '../bind';
 import type { Binder } from '../bind';
 import type { LayoutElement } from '../layouts';
+import type { Step } from '../road';
 
 export const screens = ['credits'] as const;
 
@@ -41,3 +42,15 @@ export const bind: Binder = (elements, ctx) => {
   if (ctx.state !== null) bindHud(elements, ctx.state);
   show(elements, shownView());
 };
+
+/** The button of the first viewing, and where it leads. */
+export const TO_MAP = 'menu.credits.to_map';
+export const WORLD_MAP = 'world_map';
+/**
+ * A press on the Credits (src/ui/road.ts). WORLD MAP, shown in the finale only (LR103 with LR455): the account
+ * is told the ending was seen (the deed `ending_seen`, by which a later viewing is `from_settings_seen`), then
+ * the World Map with no way back here. Back is the road's.
+ */
+export function press(view: CreditsView, control: string): Step<CreditsView> | null {
+  return control === TO_MAP ? { kind: 'deed', view, deed: { type: 'ending_seen' }, then: { screen: WORLD_MAP } } : null;
+}
