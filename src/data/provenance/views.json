@@ -4094,6 +4094,105 @@
               "line": 70
             }
           },
+          "poolCap": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /`TrollBilePoolCap` at (\\w+) live on L/",
+            "line": 177,
+            "read": "Strike/`TrollBilePoolCap` at (\\w+) live on L/",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 321
+            }
+          },
+          "poolCapLater": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /and at most (\\w+) live on L/",
+            "line": 177,
+            "read": "Strike/and at most (\\w+) live on L/",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 322
+            }
+          },
+          "poolCapLaterFromLevel": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /and at most \\w+ live on L(\\w+) to L/",
+            "line": 177,
+            "read": "Strike/and at most \\w+ live on L(\\w+) to L/",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 323
+            }
+          },
+          "poolDiameter_L": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /locks a fixed ([\\d.]+) L diameter/",
+            "line": 177,
+            "read": "Strike/locks a fixed ([\\d.]+) L diameter/",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 318
+            }
+          },
+          "poolEscapeGap_L": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /`EscapeGap` ([\\d.]+) L/",
+            "line": 177,
+            "read": "Strike/`EscapeGap` ([\\d.]+) L/",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 325
+            }
+          },
+          "poolLive_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /\\(live ([\\d.]+) s,/",
+            "line": 177,
+            "read": "Strike/\\(live ([\\d.]+) s,/",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 320
+            }
+          },
+          "poolSiteRest_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /`LandRule.SiteRest` ([\\d.]+) s/",
+            "line": 177,
+            "read": "Strike/`LandRule.SiteRest` ([\\d.]+) s/",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 324
+            }
+          },
+          "poolTell_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /Landing ring with a ([\\d.]+) s tell/",
+            "line": 177,
+            "read": "Strike/Landing ring with a ([\\d.]+) s tell/",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 319
+            }
+          },
+          "poolTrailSpot_L": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /trail spots at ([\\d.]+) L/",
+            "line": 177,
+            "read": "Strike/trail spots at ([\\d.]+) L/",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 317
+            }
+          },
           "rangeFrom_L": {
             "field": "When",
             "file": "game-plan/ENEMIES-elites.md",
@@ -4965,6 +5064,116 @@
             "where": {
               "file": "pipeline/elite-numbers.where.tsv",
               "line": 45
+            }
+          },
+          "glyphAcross_L": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /([\\d.]+) L across/",
+            "line": 143,
+            "read": "Strike/([\\d.]+) L across/",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 332
+            }
+          },
+          "glyphCap": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /`HexCrossRootCap` of (\\w+) on Levels/",
+            "line": 143,
+            "read": "Strike/`HexCrossRootCap` of (\\w+) on Levels/",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 336
+            }
+          },
+          "glyphCapLater": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /and (\\w+) on Levels \\w+ to \\w+ so/",
+            "line": 143,
+            "read": "Strike/and (\\w+) on Levels \\w+ to \\w+ so/",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 337
+            }
+          },
+          "glyphCapLaterFromLevel": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /and \\w+ on Levels (\\w+) to \\w+ so/",
+            "line": 143,
+            "read": "Strike/and \\w+ on Levels (\\w+) to \\w+ so/",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 338
+            }
+          },
+          "glyphFade_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /([\\d.]+) s harmless fade/",
+            "line": 143,
+            "read": "Strike/([\\d.]+) s harmless fade/",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 335
+            }
+          },
+          "glyphLive_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /([\\d.]+) s live slowing/",
+            "line": 143,
+            "read": "Strike/([\\d.]+) s live slowing/",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 334
+            }
+          },
+          "glyphSiteRest_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /`LandRule.SiteRest` ([\\d.]+) s/",
+            "line": 143,
+            "read": "Strike/`LandRule.SiteRest` ([\\d.]+) s/",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 339
+            }
+          },
+          "glyphTell_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /L across, ([\\d.]+) s tell/",
+            "line": 143,
+            "read": "Strike/L across, ([\\d.]+) s tell/",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 333
+            }
+          },
+          "glyphToDamage_L": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /([\\d.]+) L to a damage shape/",
+            "line": 143,
+            "read": "Strike/([\\d.]+) L to a damage shape/",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 340
+            }
+          },
+          "glyphToSolid_L": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /([\\d.]+) L to a solid or another patch/",
+            "line": 143,
+            "read": "Strike/([\\d.]+) L to a solid or another patch/",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 341
             }
           },
           "rangeFrom_L": {
@@ -5946,6 +6155,83 @@
               "line": 231
             }
           },
+          "glamourAppear_s": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /`GlamourAppear` ([\\d.]+) s/",
+            "line": 439,
+            "read": "When/`GlamourAppear` ([\\d.]+) s/",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 368
+            }
+          },
+          "glamourAt_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /\\)` = ([\\d.]+) L/",
+            "line": 439,
+            "read": "When/\\)` = ([\\d.]+) L/",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 367
+            }
+          },
+          "glamourClearance_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /GlamourClearance ([\\d.]+) L/",
+            "line": 439,
+            "read": "When/GlamourClearance ([\\d.]+) L/",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 366
+            }
+          },
+          "glamourDissolve_s": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /`GlamourDissolve` ([\\d.]+) s/",
+            "line": 440,
+            "read": "Tell/`GlamourDissolve` ([\\d.]+) s/",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 371
+            }
+          },
+          "glamourOffset_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /GlamourOffset ([\\d.]+) L/",
+            "line": 439,
+            "read": "When/GlamourOffset ([\\d.]+) L/",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 365
+            }
+          },
+          "glamourPopRadius_L": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /([\\d.]+) L radius pop circle/",
+            "line": 440,
+            "read": "Tell/([\\d.]+) L radius pop circle/",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 370
+            }
+          },
+          "glamourStep_s": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /`GlamourStep` ([\\d.]+) s body shift/",
+            "line": 440,
+            "read": "Tell/`GlamourStep` ([\\d.]+) s body shift/",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 369
+            }
+          },
           "laneWidth_L": {
             "field": "Tell",
             "file": "game-plan/ENEMIES-elites.md",
@@ -6198,6 +6484,94 @@
             "where": {
               "file": "pipeline/elite-numbers.where.tsv",
               "line": 119
+            }
+          },
+          "ridgeAhead_L": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /placed ([\\d.]+) L forward of the far/",
+            "line": 254,
+            "read": "Strike/placed ([\\d.]+) L forward of the far/",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 351
+            }
+          },
+          "ridgeDeep_L": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /\\([\\d.]+ by ([\\d.]+) L,/",
+            "line": 254,
+            "read": "Strike/\\([\\d.]+ by ([\\d.]+) L,/",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 353
+            }
+          },
+          "ridgeLong_L": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /\\(([\\d.]+) by [\\d.]+ L,/",
+            "line": 254,
+            "read": "Strike/\\(([\\d.]+) by [\\d.]+ L,/",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 352
+            }
+          },
+          "ridgeSiteRest_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /`LandRule.SiteRest` ([\\d.]+) s/",
+            "line": 254,
+            "read": "Strike/`LandRule.SiteRest` ([\\d.]+) s/",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 356
+            }
+          },
+          "ridgeSolid_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /([\\d.]+) s solid/",
+            "line": 254,
+            "read": "Strike/([\\d.]+) s solid/",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 355
+            }
+          },
+          "ridgeTell_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /([\\d.]+) s broken tan bracket/",
+            "line": 254,
+            "read": "Strike/([\\d.]+) s broken tan bracket/",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 354
+            }
+          },
+          "ridgeToDamage_L": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /([\\d.]+) L to a damage shape/",
+            "line": 254,
+            "read": "Strike/([\\d.]+) L to a damage shape/",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 358
+            }
+          },
+          "ridgeToSolid_L": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /([\\d.]+) L to another solid/",
+            "line": 254,
+            "read": "Strike/([\\d.]+) L to another solid/",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 357
             }
           },
           "strike_s": {
@@ -6651,6 +7025,105 @@
             "where": {
               "file": "pipeline/elite-numbers.where.tsv",
               "line": 111
+            }
+          },
+          "ridgeAheadOfBody_L": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /`enemy_elite_body_radius_L \\+ ([\\d.]+) L`/",
+            "line": 243,
+            "read": "Strike/`enemy_elite_body_radius_L \\+ ([\\d.]+) L`/",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 343
+            }
+          },
+          "ridgeAhead_L": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /= ([\\d.]+) L forward of stopped feet/",
+            "line": 243,
+            "read": "Strike/= ([\\d.]+) L forward of stopped feet/",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 342
+            }
+          },
+          "ridgeDeep_L": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /\\([\\d.]+ by ([\\d.]+) L temporary/",
+            "line": 243,
+            "read": "Strike/\\([\\d.]+ by ([\\d.]+) L temporary/",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 345
+            }
+          },
+          "ridgeLong_L": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /\\(([\\d.]+) by [\\d.]+ L temporary/",
+            "line": 243,
+            "read": "Strike/\\(([\\d.]+) by [\\d.]+ L temporary/",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 344
+            }
+          },
+          "ridgeSiteRest_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /`LandRule.SiteRest` ([\\d.]+) s/",
+            "line": 243,
+            "read": "Strike/`LandRule.SiteRest` ([\\d.]+) s/",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 348
+            }
+          },
+          "ridgeSolid_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /solid ([\\d.]+) s,/",
+            "line": 243,
+            "read": "Strike/solid ([\\d.]+) s,/",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 347
+            }
+          },
+          "ridgeTell_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /([\\d.]+) s neutral broken tan bracket tell/",
+            "line": 243,
+            "read": "Strike/([\\d.]+) s neutral broken tan bracket tell/",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 346
+            }
+          },
+          "ridgeToDamage_L": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /([\\d.]+) L to a damage shape/",
+            "line": 243,
+            "read": "Strike/([\\d.]+) L to a damage shape/",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 350
+            }
+          },
+          "ridgeToSolid_L": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /([\\d.]+) L to another solid/",
+            "line": 243,
+            "read": "Strike/([\\d.]+) L to another solid/",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 349
             }
           },
           "strike_s": {
@@ -7404,6 +7877,72 @@
               "line": 34
             }
           },
+          "snagDiameter_L": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /root patch \\(([\\d.]+) L diameter/",
+            "line": 111,
+            "read": "Strike/root patch \\(([\\d.]+) L diameter/",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 326
+            }
+          },
+          "snagLive_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /root tell, ([\\d.]+) s live/",
+            "line": 111,
+            "read": "Strike/root tell, ([\\d.]+) s live/",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 328
+            }
+          },
+          "snagSiteRest_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /`LandRule.SiteRest` ([\\d.]+) s/",
+            "line": 111,
+            "read": "Strike/`LandRule.SiteRest` ([\\d.]+) s/",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 329
+            }
+          },
+          "snagTell_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /([\\d.]+) s root tell/",
+            "line": 111,
+            "read": "Strike/([\\d.]+) s root tell/",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 327
+            }
+          },
+          "snagToDamage_L": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /([\\d.]+) L to a damage shape/",
+            "line": 111,
+            "read": "Strike/([\\d.]+) L to a damage shape/",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 330
+            }
+          },
+          "snagToSolid_L": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /([\\d.]+) L to a solid or another patch/",
+            "line": 111,
+            "read": "Strike/([\\d.]+) L to a solid or another patch/",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 331
+            }
+          },
           "strike_s": {
             "field": "Strike",
             "file": "game-plan/ENEMIES-elites.md",
@@ -7625,6 +8164,72 @@
               "line": 203
             }
           },
+          "finalityEscapeGap_L": {
+            "field": "Changes",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /`EscapeGap` ([\\d.]+) L/",
+            "line": 390,
+            "read": "Changes/`EscapeGap` ([\\d.]+) L/",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 361
+            }
+          },
+          "finalityFadeKeys": {
+            "field": "Changes",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /and (\\w+) ash-fade keys/",
+            "line": 390,
+            "read": "Changes/and (\\w+) ash-fade keys/",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 363
+            }
+          },
+          "finalityFade_s": {
+            "field": "Changes",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /ash-fade keys over ([\\d.]+) s/",
+            "line": 390,
+            "read": "Changes/ash-fade keys over ([\\d.]+) s/",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 364
+            }
+          },
+          "finalityRadius_L": {
+            "field": "Changes",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /warns a ([\\d.]+) L radius/",
+            "line": 390,
+            "read": "Changes/warns a ([\\d.]+) L radius/",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 359
+            }
+          },
+          "finalityStrike_s": {
+            "field": "Changes",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /Hit once over ([\\d.]+) s/",
+            "line": 390,
+            "read": "Changes/Hit once over ([\\d.]+) s/",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 362
+            }
+          },
+          "finalityTell_s": {
+            "field": "Changes",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /\\(([\\d.]+) s tell/",
+            "line": 390,
+            "read": "Changes/\\(([\\d.]+) s tell/",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 360
+            }
+          },
           "near_deg": {
             "field": "Tell",
             "file": "game-plan/ENEMIES-elites.md",
@@ -7695,11 +8300,13 @@
       }
     },
     "counts": {
+      "byCard": 0,
       "byName": 207,
+      "byPattern": 55,
       "byPlace": 82,
       "byWords": 26,
       "cards": 30,
-      "numbers": 315
+      "numbers": 370
     },
     "file": "game-plan/ENEMIES-elites.md",
     "how": "the cards of the where file: each key by its read (a named measure, a place among the field's measures, or the plan's words before the number)",
