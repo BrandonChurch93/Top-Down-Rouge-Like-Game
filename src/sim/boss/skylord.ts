@@ -1,0 +1,693 @@
+// The Skylord (game-plan/ENEMIES-bosses.md, section 2.4, l.417 to l.471): a boss that flies. Its kit cards:
+// S1 Swoop, S2 Block Drop, S3 Rookery Call and, on the stronger form, S4 Cross Swoop.
+//
+// The loop (l.425): Block Drop, the flight to the ring wall for a new block (in place of the rest), Swoop,
+// perch, Rookery Call, rest, Swoop, perch, opening. The stronger form adds Cross Swoop and its perch after
+// the second Swoop's perch.
+//
+// Every number is read by its name from src/data/ (the settings `skylord.*`, the kit cards S1 to S4, the
+// plan's words by the data's view of them). Three lengths and one count the data holds in a card's words and
+// does not name yet are read off that card (cardMeasure, cardCount): WAITS for a name of the data agent.
+//
+// WAITS FOR CONTRACT 3 (asked of the mapper Dec 3, 2026):
+// - A boss in the air. Today the body carries `targetable` alone: it is false while the Skylord is out of the
+//   view (the Swoop's wind-up, l.433) and true otherwise (l.421 "It can be hit whenever it is on screen").
+//   Where it is (on the ground, in the air, out of the view) stands in this role's bag as `air`, for the
+//   scene's shadow, until the contract carries a height.
+// - The fallen block as a solid (l.444). Only the field writes solids, and it has no call for a block of a
+//   boss. The blocks stand in this role's bag (`blocks`: where, how wide, until when); they stop nobody yet
+//   and the frame's way-out check does not count them yet.
+// - The second lane of the Cross Swoop as a preview (l.465, `mark_state` = `preview`). Its hazard stands in
+//   the phase `tell` from the first moment and says `mark_state` in its own bag until its fill starts.
+import { TAU } from '../../core/math';
+import { bossHelperCap, kitCard, kitCardDurationS, kitCardNumber, proseNumber } from '../../data/index';
+import { addHazard } from '../contract/index';
+import type { BossFight, Ctx, DamageClass, Enemy, Shape, SimData, State, Tick, Vec } from '../contract/index';
+import { rad } from './kit';
+import { angleTo, cardCount, cardMeasure, chord, dist, held, holdInRing, layOwn, leadingBand, ownOf, setOpen, spend, stepBody, stepToward, strongerForm, tellSeconds, unitOf } from './role';
+import type { Frame, LoopOwn, Role, RoleKit } from './role';
+
+/** The key of fight.own this role keeps its state under. */
+export const SKYLORD_KEY = 'skylord';
+
+/** The land's regular the Skylord calls (l.421 "the land's Fliers"), by the roster's word for its behaviour. */
+const HELPER_BEHAVIOUR = 'Flier';
+
+export type SkylordAttack = 'drop' | 'swoop' | 'call' | 'cross';
+
+export type SkylordPhase =
+  /** The tick before its first attack: the entry has ended. */
+  | 'start'
+  | 'tell'
+  | 'strike'
+  /** After a dive: on the ground at the lane's far end, open (l.427). */
+  | 'perch'
+  /** The Rookery Call's recovery. */
+  | 'recovery'
+  /** After a Block Drop: the flight to the ring wall for a new block, in place of the rest (l.425). */
+  | 'flight'
+  | 'rest'
+  /** After the loop's last attack: the flight to the middle of the ring, where it lands (l.427). */
+  | 'toMiddle'
+  | 'opening';
+
+interface Card {
+  /** The attack's name on its card. */
+  name: string;
+  class: DamageClass;
+  tellS: number;
+}
+
+export interface SkylordKit extends RoleKit {
+  ringR: number;
+  /** The land's rest between two attacks and the opening at the loop's end. */
+  restS: number;
+  openingS: number;
+  /** Its flight, in L a second (Run, l.421). */
+  flyLs: number;
+  /** The perch after a dive: how long, and how far inside the ring wall (card S1, Recovery). */
+  perchS: number;
+  insideL: number;
+  helperCap: number;
+  swoop: Card & { wideL: number; paceLs: number; leadingL: number };
+  drop: Card & { radiusL: number; strikeS: number; flightS: number; blockLifeS: number; blockR: number };
+  call: Card & { strikeS: number; recoveryS: number; radiusL: number; bandL: number; fliers: number };
+  cross: Card & { wideL: number; turn: number };
+}
+
+const cache = new WeakMap<SimData, Map<number, SkylordKit>>();
+
+/** The Skylord's kit in a land (the rest between attacks is the land's: boss_rest_by_land_s). */
+export function skylordKit(data: SimData, land: number): SkylordKit {
+  let byLand = cache.get(data);
+  if (!byLand) {
+    byLand = new Map();
+    cache.set(data, byLand);
+  }
+  const kept = byLand.get(land);
+  if (kept) return kept;
+  const rest = data.numbers('boss_rest_by_land_s')[land - 1];
+  if (rest === undefined) throw new Error(`boss_rest_by_land_s holds no rest for land ${land}`);
+  const wideL = kitCardNumber('S1', 'Tell', 'wide_L');
+  const kit: SkylordKit = {
+    entryS: proseNumber('boss_entry_s'),
+    bodyR: data.number('enemy_boss_body_radius_L'),
+    hurtR: data.number('enemy_boss_hurt_radius_L'),
+    openBonus: data.number('open_bonus_boss'),
+    ringR: data.number('boss_arena_radius_L'),
+    restS: rest,
+    openingS: data.number('boss_opening_s'),
+    flyLs: data.number('speed_run') * data.number('knight_ride_speed_L_s'),
+    perchS: kitCardNumber('S1', 'Recovery', 'time_s'),
+    // WAITS for a name: "standing 1 L inside the wall at the lane's far end" (l.435), the one length of the field.
+    insideL: cardMeasure('S1', 'Recovery', 'L'),
+    helperCap: bossHelperCap('Skylord'),
+    swoop: {
+      name: kitCard('S1').name,
+      // Card S1, Strike (l.434): "The body hurts (the lane's leading 1.8 L). Heavy."
+      class: 'Heavy',
+      tellS: data.number('skylord.swoop.tell_s'),
+      wideL,
+      paceLs: data.number('skylord.swoop.pace_L_per_s'),
+      // PICK (l.434 "the lane's leading 1.8 L" beside l.432 "Stampede lane ... 1.8 L wide"): the card writes
+      // the depth of what hurts with the lane's own width, so the depth is read as that width. WAITS for a
+      // name of its own in the data.
+      leadingL: wideL,
+    },
+    drop: {
+      name: kitCard('S2').name,
+      // Card S2, Strike (l.444): "the block lands. Heavy."
+      class: 'Heavy',
+      tellS: data.number('skylord.drop.tell_s'),
+      radiusL: kitCardNumber('S2', 'Tell', 'radius_L'),
+      strikeS: kitCardDurationS('S2', 'Strike'),
+      flightS: kitCardNumber('S2', 'Recovery', 'time_s'),
+      blockLifeS: data.number('skylord.block_life_s'),
+      // WAITS for a name: "a solid obstacle 1 L across" (l.444), the one length of the field; half of it.
+      blockR: cardMeasure('S2', 'Strike', 'L') / 2,
+    },
+    call: {
+      name: kitCard('S3').name,
+      // Card S3, Strike (l.456): "inside it the knight takes a Graze and is not moved".
+      class: 'Graze',
+      tellS: data.number('skylord.call.tell_s'),
+      strikeS: kitCardDurationS('S3', 'Strike'),
+      recoveryS: kitCardDurationS('S3', 'Recovery'),
+      radiusL: kitCardNumber('S3', 'Strike', 'to_L'),
+      // The shared rule of l.157: "Travelling bands are 0.6 L thick unless the card says otherwise".
+      bandL: proseNumber('travelling_band_thick_L'),
+      // WAITS for a name: "Up to three Fliers enter at the edges" (l.456), a count the card writes as a word.
+      fliers: cardCount('S3', 'Strike', /[Uu]p to (\w+) Fliers/),
+    },
+    cross: {
+      name: kitCard('S4').name,
+      // Card S4, Strike (l.467): "Heavy each."
+      class: 'Heavy',
+      tellS: data.number('skylord.cross.tell_s'),
+      wideL: kitCardNumber('S4', 'Tell', 'wide_L'),
+      turn: rad(data.number('skylord.cross.angle_deg')),
+    },
+  };
+  byLand.set(land, kit);
+  return kit;
+}
+
+/** A lane from ring wall to ring wall: its two ends on the wall and its length. */
+type Lane = { x0: number; y0: number; x1: number; y1: number; length: number };
+
+const NO_LANE: Lane = { x0: 0, y0: 0, x1: 0, y1: 0, length: 0 };
+
+export type SkylordOwn = LoopOwn & {
+  phase: SkylordPhase;
+  attack: SkylordAttack | '';
+  /** True in a fight of the stronger form: the loop has the Cross Swoop. */
+  strong: boolean;
+  /** Where it is: on the ground, in the air over the ring, or out of the view (no weapon reaches it). */
+  air: 'ground' | 'air' | 'out';
+  /** The id of the hazard of the attack under way; -1 when none. */
+  hazard: number;
+  /** A Cross Swoop: the id of the second lane's hazard while it is a preview; -1 when none. */
+  preview: number;
+  /** A Cross Swoop: which of its dives is under way, from 1; 0 in every other attack. */
+  dive: number;
+  /** The lane of the dive under way, and the second lane of a Cross Swoop. */
+  lane: Lane;
+  second: Lane;
+  /** Where it flies in this phase. */
+  goal: { x: number; y: number };
+  /** Rookery Call: the entry marks on the ring wall, locked with the tell. */
+  marks: { x: number; y: number }[];
+  /** The fallen blocks: where each lies, its radius and the tick it crumbles away. */
+  blocks: { x: number; y: number; r: number; until: Tick }[];
+};
+
+export function skylordOwn(fight: BossFight): SkylordOwn {
+  return ownOf<SkylordOwn>(fight, SKYLORD_KEY);
+}
+
+/** The attacks of a loop, in order (l.425). */
+function orderOf(own: SkylordOwn): SkylordAttack[] {
+  return own.strong ? ['drop', 'swoop', 'call', 'swoop', 'cross'] : ['drop', 'swoop', 'call', 'swoop'];
+}
+
+/** The lane as the mark of its tell: as wide as the card says, from wall to wall. */
+function laneShape(lane: Lane, wide: number): Shape {
+  return { kind: 'capsule', x0: lane.x0, y0: lane.y0, x1: lane.x1, y1: lane.y1, r: wide / 2 };
+}
+
+/**
+ * Where the body's ground point stands on a lane for a front that far along it. It keeps `inside` from each
+ * wall: it starts the dive there and stands there at the perch (l.433, l.435).
+ * PICK (l.435 "standing 1 L inside the wall at the lane's far end"; l.433 "slides to the start of the lane"
+ * names no distance): the body's centre is that far from the wall along the lane, at the start as at the
+ * end; on a lane too short for both it stands at the lane's middle.
+ */
+function onLane(lane: Lane, inside: number, along: number): Vec {
+  const least = Math.min(inside, lane.length / 2);
+  const most = Math.max(lane.length - inside, lane.length / 2);
+  const s = Math.min(most, Math.max(least, along));
+  const ux = lane.length > 0 ? (lane.x1 - lane.x0) / lane.length : 1;
+  const uy = lane.length > 0 ? (lane.y1 - lane.y0) / lane.length : 0;
+  return { x: lane.x0 + ux * s, y: lane.y0 + uy * s };
+}
+
+/** The Skylord, on the frame's hand. */
+export function skylord(frame: Frame): Role<SkylordKit> {
+  function kitFor(state: State, ctx: Ctx): SkylordKit {
+    return skylordKit(ctx.data, state.meta.level.land);
+  }
+
+  /** The ticks a dive takes: its lane at the card's fixed pace (l.434), one tick at least. */
+  function diveTicks(ctx: Ctx, kit: SkylordKit, lane: Lane): number {
+    return Math.max(1, ctx.ticks(lane.length / kit.swoop.paceLs));
+  }
+
+  /** The plain attack failed its own check (l.145): the Skylord takes its rest instead; the loop goes on. */
+  function restInstead(state: State, ctx: Ctx, fight: BossFight): void {
+    const own = skylordOwn(fight);
+    own.attack = '';
+    own.phase = 'rest';
+    own.from = state.clock.tick;
+    own.until = state.clock.tick + ctx.ticks(kitFor(state, ctx).restS);
+  }
+
+  // -------------------------------------------------------------------------------------------------
+  // The tells
+
+  /** Card S2, Block Drop (l.439 to l.447): the Landing ring at the rider's place; the Skylord's plain attack. */
+  function startDrop(state: State, ctx: Ctx, fight: BossFight, body: Enemy): void {
+    const kit = kitFor(state, ctx);
+    const own = skylordOwn(fight);
+    const tick = state.clock.tick;
+    const rider = state.rider.pos;
+    const d = kit.drop;
+    const tellS = tellSeconds(ctx.data, own, d.tellS);
+    const mark: Shape = { kind: 'circle', x: rider.x, y: rider.y, r: d.radiusL };
+    // The way-out check on the plain attack itself (l.145): no place clear of the ring in reach, and it rests.
+    if (!frame.wayOut(state, ctx, fight, rider, tellS, mark)) return restInstead(state, ctx, fight);
+    own.aim = angleTo(body.pos, rider, own.aim);
+    own.attack = 'drop';
+    own.dive = 0;
+    // "it flies to above the rider, hovers" (l.443): above the place the mark locked on.
+    own.goal = { x: rider.x, y: rider.y };
+    own.air = 'air';
+    body.targetable = true;
+    const liveAt = tick + ctx.ticks(tellS);
+    const hazard = addHazard(state, {
+      ownerId: body.id, owner: 'boss', attack: d.name, class: d.class, phase: 'tell', shape: mark,
+      liveAt, endAt: liveAt + Math.max(1, ctx.ticks(d.strikeS)), once: false, raw: frame.raw(state, ctx, d.class), own: {},
+    });
+    own.hazard = hazard.id;
+    own.phase = 'tell';
+    own.from = tick;
+    own.until = liveAt;
+  }
+
+  /**
+   * Card S1, Swoop (l.429 to l.437): a lane from ring wall to ring wall through the rider's place, along the
+   * line from the Skylord through him; it starts at the wall behind the Skylord. In the wind-up it climbs out
+   * of the view and its shadow slides to the start of the lane.
+   */
+  function startSwoop(state: State, ctx: Ctx, fight: BossFight, body: Enemy): void {
+    const kit = kitFor(state, ctx);
+    const own = skylordOwn(fight);
+    const tick = state.clock.tick;
+    const rider = state.rider.pos;
+    const s = kit.swoop;
+    const aim = angleTo(body.pos, rider, own.aim);
+    const lane = chord(fight.ring!, rider, aim);
+    const tellS = tellSeconds(ctx.data, own, s.tellS);
+    const mark = laneShape(lane, s.wideL);
+    // The way-out check (LR29; l.144): no place clear of the lane in reach, and the plain attack is played.
+    if (!frame.wayOut(state, ctx, fight, rider, tellS, mark)) return startDrop(state, ctx, fight, body);
+    own.aim = aim;
+    own.attack = 'swoop';
+    own.dive = 0;
+    own.lane = lane;
+    climb(own, body, onLane(lane, kit.insideL, 0));
+    const liveAt = tick + ctx.ticks(tellS);
+    const hazard = addHazard(state, {
+      ownerId: body.id, owner: 'boss', attack: s.name, class: s.class, phase: 'tell', shape: mark,
+      liveAt, endAt: liveAt + diveTicks(ctx, kit, lane), once: false, raw: frame.raw(state, ctx, s.class), own: {},
+    });
+    own.hazard = hazard.id;
+    own.phase = 'tell';
+    own.from = tick;
+    own.until = liveAt;
+  }
+
+  /**
+   * Card S4, Cross Swoop (l.462 to l.470): two lanes in an X through the rider's place, the first along the
+   * line from the Skylord through him, the second turned skylord.cross.angle_deg from it. Both lock at the
+   * first moment; the second is a preview until its own fill starts, after the first dive ends.
+   * PICK (l.465 "the second turned 90 degrees from it" names no way round): the aim plus the angle, so that
+   * the second dive starts at the wall on that line's back end, as the first does on its own.
+   */
+  function startCross(state: State, ctx: Ctx, fight: BossFight, body: Enemy): void {
+    const kit = kitFor(state, ctx);
+    const own = skylordOwn(fight);
+    const tick = state.clock.tick;
+    const rider = state.rider.pos;
+    const c = kit.cross;
+    const aim = angleTo(body.pos, rider, own.aim);
+    const first = chord(fight.ring!, rider, aim);
+    const second = chord(fight.ring!, rider, aim + c.turn);
+    const tellS = tellSeconds(ctx.data, own, c.tellS);
+    const mark = laneShape(first, c.wideL);
+    // The way-out check of the first lane (LR29; l.144): none in reach, and the plain attack is played.
+    if (!frame.wayOut(state, ctx, fight, rider, tellS, mark)) return startDrop(state, ctx, fight, body);
+    own.aim = aim;
+    own.attack = 'cross';
+    own.dive = 1;
+    own.lane = first;
+    own.second = second;
+    climb(own, body, onLane(first, kit.insideL, 0));
+    const raw = frame.raw(state, ctx, c.class);
+    const liveAt = tick + ctx.ticks(tellS);
+    const endAt = liveAt + diveTicks(ctx, kit, first);
+    const hazard = addHazard(state, {
+      ownerId: body.id, owner: 'boss', attack: c.name, class: c.class, phase: 'tell', shape: mark, liveAt, endAt, once: false, raw, own: {},
+    });
+    // The timeline of l.468: "second tell from the end of the first dive for 1.2 s; second dive at most 1.2 s".
+    const secondLiveAt = endAt + ctx.ticks(tellS);
+    const preview = addHazard(state, {
+      ownerId: body.id, owner: 'boss', attack: c.name, class: c.class, phase: 'tell', shape: laneShape(second, c.wideL),
+      liveAt: secondLiveAt, endAt: secondLiveAt + diveTicks(ctx, kit, second), once: false, raw, own: { mark_state: 'preview' },
+    });
+    own.hazard = hazard.id;
+    own.preview = preview.id;
+    own.phase = 'tell';
+    own.from = tick;
+    own.until = liveAt;
+  }
+
+  /**
+   * Card S3, Rookery Call (l.450 to l.458): on the ground, a Shockwave ring from the Skylord out to the
+   * card's radius; the Fliers' entry marks stand on the ring wall.
+   */
+  function startCall(state: State, ctx: Ctx, fight: BossFight, body: Enemy): void {
+    const kit = kitFor(state, ctx);
+    const own = skylordOwn(fight);
+    const tick = state.clock.tick;
+    const rider = state.rider.pos;
+    const c = kit.call;
+    const tellS = tellSeconds(ctx.data, own, c.tellS);
+    // The way-out check (LR29; l.144): no place clear of the shriek in reach, and the plain attack is played.
+    if (!frame.wayOut(state, ctx, fight, rider, tellS, { kind: 'circle', x: body.pos.x, y: body.pos.y, r: c.radiusL })) return startDrop(state, ctx, fight, body);
+    own.aim = angleTo(body.pos, rider, own.aim);
+    own.attack = 'call';
+    own.dive = 0;
+    own.air = 'ground';
+    body.targetable = true;
+    own.goal = { x: body.pos.x, y: body.pos.y };
+    // PICK (l.453 "Edge markers show where the helpers will enter" names no places; the frame's pick for card
+    // G1 on l.628): as many marks as Fliers a call brings, evenly round the ring wall, the first half a step
+    // round from the line to the rider.
+    const ring = fight.ring!;
+    own.marks = [];
+    for (let k = 0; k < c.fliers; k++) {
+      const u = unitOf(own.aim + ((k + 1 / 2) * TAU) / c.fliers);
+      own.marks.push({ x: ring.x + u.x * ring.r, y: ring.y + u.y * ring.r });
+    }
+    const liveAt = tick + ctx.ticks(tellS);
+    const hazard = addHazard(state, {
+      ownerId: body.id, owner: 'boss', attack: c.name, class: c.class, phase: 'tell', shape: shriek(body, kit, 1, true),
+      liveAt, endAt: liveAt + Math.max(1, ctx.ticks(c.strikeS)), once: false, raw: frame.raw(state, ctx, c.class), own: {},
+    });
+    own.hazard = hazard.id;
+    own.phase = 'tell';
+    own.from = tick;
+    own.until = liveAt;
+  }
+
+  /** The Swoop's wind-up: out of the view, no weapon reaches it; its shadow slides to the lane's start (l.433). */
+  function climb(own: SkylordOwn, body: Enemy, start: Vec): void {
+    own.goal = { x: start.x, y: start.y };
+    own.air = 'out';
+    body.targetable = false;
+  }
+
+  /**
+   * The shriek's band at a share of its strike; the whole disc as the mark of its tell (card S3).
+   * PICK (l.456 "the shriek's band grows to 3 L; inside it the knight takes a Graze" beside l.157 "hurt only
+   * where they are at that moment"): the band's outer edge runs from the Skylord to the card's radius over
+   * the strike and the band is the shared thickness deep behind it, as the frame's Warcry Rally.
+   */
+  function shriek(body: Enemy, kit: SkylordKit, share: number, whole: boolean): Shape {
+    const outer = kit.call.radiusL * share;
+    return { kind: 'ring', x: body.pos.x, y: body.pos.y, rInner: whole ? 0 : Math.max(0, outer - kit.call.bandL), rOuter: outer };
+  }
+
+  /** Up to the card's count of Fliers enter at the marks, no more than the cap leaves room for (l.456, l.107). */
+  function callFliers(state: State, ctx: Ctx, fight: BossFight): void {
+    const kit = kitFor(state, ctx);
+    const own = skylordOwn(fight);
+    let live = 0;
+    for (const e of state.enemies) if (e.form === 'helper' && !e.gone) live += 1;
+    let room = Math.min(kit.call.fliers, kit.helperCap - live);
+    for (const mark of own.marks) {
+      if (room <= 0) break;
+      if (frame.helper(state, ctx, fight, HELPER_BEHAVIOUR, mark)) room -= 1;
+    }
+  }
+
+  // -------------------------------------------------------------------------------------------------
+  // The loop
+
+  function beginStep(state: State, ctx: Ctx, fight: BossFight, body: Enemy, step: number): void {
+    const own = skylordOwn(fight);
+    const order = orderOf(own);
+    own.step = step;
+    if (step >= order.length) {
+      // The loop's end: it flies to the middle of the ring and lands there for the opening (l.427).
+      // PICK (l.427 "it lands in the middle of the ring ... 2.0 s" names no time for the way there): it flies
+      // there at Run, as it flies everywhere (l.421), and the opening's whole time starts when it has landed.
+      own.attack = '';
+      own.phase = 'toMiddle';
+      own.from = state.clock.tick;
+      own.until = state.clock.tick;
+      own.goal = { x: fight.ring!.x, y: fight.ring!.y };
+      own.air = 'air';
+      return;
+    }
+    switch (order[step]!) {
+      case 'drop': return startDrop(state, ctx, fight, body);
+      case 'swoop': return startSwoop(state, ctx, fight, body);
+      case 'call': return startCall(state, ctx, fight, body);
+      case 'cross': return startCross(state, ctx, fight, body);
+    }
+  }
+
+  /** After a dive: the perch at the lane's far end, open (l.427, l.435). */
+  function perch(state: State, ctx: Ctx, fight: BossFight, body: Enemy): void {
+    const kit = kitFor(state, ctx);
+    const own = skylordOwn(fight);
+    const at = onLane(own.lane, kit.insideL, own.lane.length);
+    body.pos.x = at.x;
+    body.pos.y = at.y;
+    own.air = 'ground';
+    own.dive = 0;
+    own.phase = 'perch';
+    own.from = state.clock.tick;
+    own.until = state.clock.tick + ctx.ticks(kit.perchS);
+    setOpen(state, ctx, fight, true, own.until);
+  }
+
+  /** The phase ends: what follows it. */
+  function next(state: State, ctx: Ctx, fight: BossFight, body: Enemy): void {
+    const kit = kitFor(state, ctx);
+    const own = skylordOwn(fight);
+    const tick = state.clock.tick;
+    switch (own.phase) {
+      case 'start':
+        return beginStep(state, ctx, fight, body, 0);
+      case 'tell': {
+        const hazard = state.hazards.find((h) => h.id === own.hazard);
+        if (hazard) hazard.phase = 'live';
+        own.phase = 'strike';
+        own.from = tick;
+        own.until = hazard ? hazard.endAt : tick;
+        if (own.attack === 'swoop' || own.attack === 'cross') {
+          // The dive: it is in the view again, and can be hit (l.421).
+          own.air = 'air';
+          body.targetable = true;
+        }
+        if (own.attack === 'call') callFliers(state, ctx, fight);
+        return;
+      }
+      case 'strike': {
+        spend(state, own.hazard);
+        own.hazard = -1;
+        if (own.attack === 'drop') {
+          // The block stays where it fell (l.444). The rest that follows is the flight to the ring wall for a
+          // new block, counted once (l.425, l.445).
+          const mark = own.goal;
+          own.blocks.push({ x: mark.x, y: mark.y, r: kit.drop.blockR, until: tick + ctx.ticks(kit.drop.blockLifeS) });
+          own.phase = 'flight';
+          own.from = tick;
+          own.until = tick + ctx.ticks(kit.drop.flightS);
+          own.goal = wallNear(fight, body, own.aim);
+          return;
+        }
+        if (own.attack === 'call') {
+          own.phase = 'recovery';
+          own.from = tick;
+          own.until = tick + ctx.ticks(kit.call.recoveryS);
+          return;
+        }
+        if (own.attack === 'cross' && own.dive === 1) {
+          // The second lane's own way-out check when its fill starts (l.158, l.465): if it fails the lane is
+          // cancelled and the perch follows the first dive.
+          const second = state.hazards.find((h) => h.id === own.preview);
+          const tellS = tellSeconds(ctx.data, own, kit.cross.tellS);
+          own.preview = -1;
+          if (second && frame.wayOut(state, ctx, fight, state.rider.pos, tellS, second.shape)) {
+            second.own['mark_state'] = 'tell';
+            own.hazard = second.id;
+            own.dive = 2;
+            // It banks out of the view at the end of the first lane; its shadow slides to the second's start.
+            const at = onLane(own.lane, kit.insideL, own.lane.length);
+            body.pos.x = at.x;
+            body.pos.y = at.y;
+            own.lane = own.second;
+            climb(own, body, onLane(own.second, kit.insideL, 0));
+            own.phase = 'tell';
+            own.from = tick;
+            own.until = second.liveAt;
+            return;
+          }
+          if (second) second.phase = 'spent';
+        }
+        return perch(state, ctx, fight, body);
+      }
+      case 'perch':
+        setOpen(state, ctx, fight, false, tick);
+        return beginStep(state, ctx, fight, body, own.step + 1);
+      case 'recovery':
+        // "it takes off again" (l.457); the land's rest follows (l.425).
+        own.air = 'air';
+        own.attack = '';
+        own.phase = 'rest';
+        own.from = tick;
+        own.until = tick + ctx.ticks(kit.restS);
+        return;
+      case 'flight':
+      case 'rest':
+        return beginStep(state, ctx, fight, body, own.step + 1);
+      case 'toMiddle':
+        return;
+      case 'opening':
+        setOpen(state, ctx, fight, false, tick);
+        own.loop += 1;
+        own.air = 'air';
+        return beginStep(state, ctx, fight, body, 0);
+    }
+  }
+
+  /**
+   * The place of the ring wall the Skylord flies to for a new block (l.425).
+   * PICK (l.425 "it flies to the ring wall" names no place of it): the place of the wall nearest it, its body
+   * just inside; from the ring's very middle, the place on its last aim.
+   */
+  function wallNear(fight: BossFight, body: Enemy, aim: number): { x: number; y: number } {
+    const ring = fight.ring!;
+    const out = dist(body.pos, ring);
+    const u = out > 0 ? { x: (body.pos.x - ring.x) / out, y: (body.pos.y - ring.y) / out } : unitOf(aim);
+    const r = Math.max(0, ring.r - body.radius);
+    return { x: ring.x + u.x * r, y: ring.y + u.y * r };
+  }
+
+  /** What the body does in its phase on this tick. */
+  function act(state: State, ctx: Ctx, fight: BossFight, body: Enemy): void {
+    const kit = kitFor(state, ctx);
+    const own = skylordOwn(fight);
+    const tick = state.clock.tick;
+    const ring = fight.ring!;
+    // Its flight at Run (l.421); a slow of the weapons slows it (LR67).
+    const stride = (kit.flyLs * body.slowMult) / ctx.data.stepHz;
+    switch (own.phase) {
+      case 'tell':
+        if (own.attack === 'drop') {
+          stepToward(body, own.goal, stride);
+        } else if (own.attack === 'swoop' || own.attack === 'cross') {
+          // The shadow reaches the lane's start as the tell ends, whatever the way.
+          stepToward(body, own.goal, dist(body.pos, own.goal) / Math.max(1, own.until - tick));
+        }
+        break;
+      case 'strike': {
+        const hazard = state.hazards.find((h) => h.id === own.hazard);
+        const share = (tick - own.from + 1) / Math.max(1, own.until - own.from);
+        if (own.attack === 'swoop' || own.attack === 'cross') {
+          // The dive: the front of what hurts runs the lane from wall to wall at the fixed pace; the body is
+          // the middle of it, and never nearer a wall than its perch.
+          const front = own.lane.length * share;
+          const wide = own.attack === 'swoop' ? kit.swoop.wideL : kit.cross.wideL;
+          if (hazard) hazard.shape = leadingBand(own.lane, wide, kit.swoop.leadingL, front);
+          const at = onLane(own.lane, kit.insideL, front - kit.swoop.leadingL / 2);
+          body.pos.x = at.x;
+          body.pos.y = at.y;
+        } else if (own.attack === 'call') {
+          if (hazard) hazard.shape = shriek(body, kit, share, false);
+        }
+        break;
+      }
+      case 'flight':
+        stepToward(body, own.goal, stride);
+        break;
+      case 'rest': {
+        // PICK (l.421 "flies at Run over the arena" names no place it keeps to between attacks): it flies at
+        // the rider, as the Breaker walks at him (l.249), and stops where its body meets his.
+        const rider = state.rider.pos;
+        const room = dist(rider, body.pos) - (body.radius + ctx.data.number('rider_body_radius_L'));
+        if (room > 0) stepToward(body, rider, Math.min(room, stride));
+        break;
+      }
+      case 'toMiddle':
+        if (stepToward(body, own.goal, stride)) {
+          own.air = 'ground';
+          own.phase = 'opening';
+          own.from = tick;
+          own.until = tick + ctx.ticks(kit.openingS);
+          setOpen(state, ctx, fight, true, own.until);
+        }
+        break;
+      default:
+        break;
+    }
+    holdInRing(ring, body);
+  }
+
+  return {
+    role: 'Skylord',
+    key: SKYLORD_KEY,
+    kitOf: skylordKit,
+    ringR: (data) => data.number('boss_arena_radius_L'),
+    bodySize: (data, land) => {
+      const kit = skylordKit(data, land);
+      return { bodyR: kit.bodyR, hurtR: kit.hurtR };
+    },
+
+    begin(state, ctx, fight, body) {
+      layOwn<SkylordOwn>(fight, SKYLORD_KEY, {
+        phase: 'start',
+        attack: '',
+        step: 0,
+        loop: 0,
+        from: state.clock.tick,
+        until: 0,
+        aim: 0,
+        rose: false,
+        unheld: 0,
+        strong: strongerForm(state, ctx, fight),
+        air: 'air',
+        hazard: -1,
+        preview: -1,
+        dive: 0,
+        lane: { ...NO_LANE },
+        second: { ...NO_LANE },
+        goal: { x: body.pos.x, y: body.pos.y },
+        marks: [],
+        blocks: [],
+      });
+    },
+
+    move(state, ctx, fight, body) {
+      const own = skylordOwn(fight);
+      const tick = state.clock.tick;
+      stepBody(ctx, body, () => {
+        // A block crumbles away when its time is over (skylord.block_life_s).
+        if (own.blocks.some((b) => tick >= b.until)) own.blocks = own.blocks.filter((b) => tick < b.until);
+        // A Freeze holds its flight, its rest, its perch and its opening, and no tell and no dive (LR67).
+        if (own.phase !== 'start' && held(state, fight, body, own, own.phase === 'tell' || own.phase === 'strike')) return;
+        if (own.phase !== 'toMiddle' && tick >= own.until) next(state, ctx, fight, body);
+        act(state, ctx, fight, body);
+      });
+    },
+
+    /**
+     * A Rise again (LR34; l.196): its marks are spent, an opening closes, it rests for the seconds given and
+     * starts its loop again from the first attack, with plain tells. Its fallen blocks stay.
+     */
+    rest(state, ctx, fight, body, seconds) {
+      const own = skylordOwn(fight);
+      const tick = state.clock.tick;
+      if (own.phase === 'start') return;
+      for (const h of state.hazards) if (h.owner === 'boss' && h.ownerId === body.id) h.phase = 'spent';
+      own.hazard = -1;
+      own.preview = -1;
+      own.dive = 0;
+      if (fight.open) setOpen(state, ctx, fight, false, tick);
+      own.phase = 'rest';
+      own.attack = '';
+      own.from = tick;
+      own.until = tick + ctx.ticks(seconds);
+      // The place before the loop's first: the rest's end begins the place after it.
+      own.step = -1;
+      own.rose = true;
+      own.air = 'air';
+      body.targetable = true;
+      body.vel.x = 0;
+      body.vel.y = 0;
+    },
+  };
+}

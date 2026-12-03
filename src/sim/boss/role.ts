@@ -1,0 +1,297 @@
+// The seam of the bosses' second hand: what a role of the kit (the Skylord, the Warlord, the Runner; the
+// Marksman, the Bombardier and the giants on the boss agent's side) gives the frame of src/sim/boss/index.ts,
+// and what the frame hands a role. Agreed with the boss agent (its mail of Dec 3, 2026, 12:33 AM MT).
+//
+// THE SEAM. A role is one object (Role). The frame keeps the warning, the field clearing, the ring's lock, the
+// body (addEnemy, by the role's bodySize), the damage with the opening bonus (the role's kit names it), the
+// death and its pay. It calls
+//   begin  once, on the tick the body stands in the ring;
+//   move   every tick from the tick the entry ends, in the place of its own loop;
+//   rest   at a Rise again (LR34);
+//   hit    after a hit lowered the body's health and left it alive;
+//   died   on the tick the body dies, before the frame clears what the boss made.
+// A role keeps its state under ONE key of fight.own, plain data that can be saved and hashed (no class, no
+// Map, no undefined in a list, no minus zero). The keys taken: `skylord`, `warlord`, `runner` (a key a role, so
+// that two roles could stand in one fight). Besides its bag a role writes only: its hazards (owner 'boss'),
+// the body's pos, prev, vel and targetable, and fight.open / fight.openUntil with the event bossOpen.
+//
+// THE FRAME'S HAND. What depends on the frame's own judgement comes through the interface Frame: the way-out
+// check, the damage of a class on this level, a helper put on its entry mark. The geometry below is plain
+// arithmetic with no number of the game in it.
+//
+// No number of the game is typed here.
+import { atan2, cos, hypot, sin } from '../../core/math';
+import { kitCard } from '../../data/index';
+import type { KitCardCode } from '../../data/index';
+import type { BossFight, Ctx, DamageClass, Enemy, Json, Shape, SimData, State, Tick, Vec } from '../contract/index';
+
+/** The roles of this hand, by the word the level's row gives them (LevelFight.row.role). */
+export type RoleName = 'Skylord' | 'Warlord' | 'Runner';
+
+/** What the frame hands a role. */
+export interface Frame {
+  /**
+   * The way-out check of one mark (lead ruling LR29; ENEMIES-bosses.md l.144), run at the moment the mark
+   * locks: true when the rider can reach, in the tell less boss_reach_margin_s, a place where a clear disk
+   * fits off the mark and off every solid the frame counts. The mark is a circle, a capsule (a lane) or a
+   * sector (a cone).
+   */
+  wayOut(state: State, ctx: Ctx, fight: BossFight, rider: Vec, tellS: number, mark: Shape): boolean;
+  /** The damage of a class on this level before armour (Hazard.raw). */
+  raw(state: State, ctx: Ctx, cls: DamageClass): number;
+  /**
+   * A helper of the land's regular body of a behaviour ("Flier", "Swarmer"), put on its entry mark, or, when
+   * the rider stands nearer the mark than boss_helper_clearance_L, at the frame's place for it (l.108). Null
+   * when the land has no such body or no place is free. The role keeps the cap.
+   */
+  helper(state: State, ctx: Ctx, fight: BossFight, behaviour: string, mark: Vec): Enemy | null;
+}
+
+/** What the frame reads of every role's kit. */
+export interface RoleKit {
+  /** The walk in from the ring wall before the first attack (LR108), in seconds. */
+  entryS: number;
+  bodyR: number;
+  hurtR: number;
+  /** The share of extra damage while the boss is open (open_bonus_boss). */
+  openBonus: number;
+}
+
+export interface Role<K extends RoleKit = RoleKit> {
+  role: RoleName;
+  /** The key of fight.own under which the role keeps its state. */
+  key: string;
+  kitOf(data: SimData, land: number): K;
+  /** The radius of the fight's ring, in L. */
+  ringR(data: SimData): number;
+  bodySize(data: SimData, land: number): { bodyR: number; hurtR: number };
+  begin(state: State, ctx: Ctx, fight: BossFight, body: Enemy): void;
+  move(state: State, ctx: Ctx, fight: BossFight, body: Enemy): void;
+  rest(state: State, ctx: Ctx, fight: BossFight, body: Enemy, seconds: number): void;
+  hit?(state: State, ctx: Ctx, fight: BossFight, body: Enemy, dealt: number): void;
+  died?(state: State, ctx: Ctx, fight: BossFight, body: Enemy): void;
+}
+
+// ---------------------------------------------------------------------------------------------------
+// The state every role keeps of its loop
+
+/** The part of a role's bag every role has. Each role adds its own fields. */
+export type LoopOwn = {
+  phase: string;
+  /** The attack under way; '' when none. */
+  attack: string;
+  /** The place of the attack in the loop, from 0, and the loops played through, from 0. */
+  step: number;
+  loop: number;
+  /** The tick the phase began and the tick it ends. */
+  from: Tick;
+  until: Tick;
+  /** The locked aim of the attack, in radians (atan2(y, x)). */
+  aim: number;
+  /** True once the rider rose again in this fight: the loop it starts again tells plain (LR34; l.146). */
+  rose: boolean;
+  /** The latest freeze that fell in a tell or a strike: it holds nothing (LR67). */
+  unheld: Tick;
+};
+
+/** The bag of a role, by its key of fight.own. */
+export function ownOf<T extends LoopOwn>(fight: BossFight, key: string): T {
+  return fight.own[key] as unknown as T;
+}
+
+/** Lay a role's bag under its key. */
+export function layOwn<T extends LoopOwn>(fight: BossFight, key: string, own: T): T {
+  fight.own[key] = own as unknown as Json;
+  return ownOf<T>(fight, key);
+}
+
+/** The opening opens or closes; the event goes out once a change (as the frame's own). */
+export function setOpen(state: State, ctx: Ctx, fight: BossFight, open: boolean, until: Tick): void {
+  if (fight.open !== open) ctx.emit({ type: 'bossOpen', fight: fight.fight, open });
+  fight.open = open;
+  fight.openUntil = open ? until : state.clock.tick;
+}
+
+/**
+ * A Freeze on a boss (lead ruling LR67; ENEMIES-bosses.md l.161): it holds the body only while it walks,
+ * rests or recovers; the clock of that phase stands for the tick, so an opening is longer by the hold. A
+ * freeze that falls in a tell or a strike holds nothing, then or after it. Gives true when this tick is held.
+ * The same rule as the frame's own (index.ts, `frozen`), on a role's bag.
+ */
+export function held(state: State, fight: BossFight, body: Enemy, own: LoopOwn, attacking: boolean): boolean {
+  const tick = state.clock.tick;
+  if (attacking) {
+    own.unheld = Math.max(own.unheld, body.stunUntil);
+    return false;
+  }
+  if (tick >= body.stunUntil || body.stunUntil <= own.unheld) return false;
+  own.until += 1;
+  own.from += 1;
+  if (fight.open) fight.openUntil += 1;
+  return true;
+}
+
+/**
+ * The seconds of a tell: the first loop of a boss's first fight plays every tell longer by
+ * boss_first_loop_extra_tell_s, each tell of a two-part attack included (l.146, l.159); a loop begun again
+ * after a Rise again tells plain (LR34).
+ */
+export function tellSeconds(data: SimData, own: LoopOwn, tellS: number): number {
+  return tellS + (own.loop === 0 && !own.rose ? data.number('boss_first_loop_extra_tell_s') : 0);
+}
+
+/** A hazard of the boss's is spent: it hurts no more and the clean-up takes it. */
+export function spend(state: State, id: number): void {
+  if (id < 0) return;
+  const h = state.hazards.find((x) => x.id === id);
+  if (h) h.phase = 'spent';
+}
+
+/** True for a fight of the stronger form (the level's row says it). */
+export function strongerForm(state: State, ctx: Ctx, fight: BossFight): boolean {
+  return ctx.data.level(state.meta.start.level).fights[fight.fight]?.row.strongerForm === true;
+}
+
+// ---------------------------------------------------------------------------------------------------
+// The card's words
+
+/**
+ * The one measure of a unit in a field of a kit card, for a length the plan's words give and the data does
+ * not name yet (asked of the data agent Dec 3, 2026; WAITS for a name). Throws when the field holds none of
+ * that unit, or several: a reading must be one number.
+ */
+export function cardMeasure(code: KitCardCode, field: string, unit: string): number {
+  const found = (kitCard(code).fields[field]?.measures ?? []).filter((m) => m.unit === unit);
+  if (found.length !== 1) throw new Error(`the card ${code} holds ${found.length} measures in ${unit} in ${field}`);
+  return found[0]!.value;
+}
+
+/** The count words of the plan's cards, in order from one: a list of words, no number of the game. */
+const COUNT_WORDS = ['one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
+
+/**
+ * A count the plan writes as a word in a field of a kit card ("Up to three Fliers"), read off the card's own
+ * words in the data: the word that stands where the pattern's one group is. WAITS for a name of the data.
+ */
+export function cardCount(code: KitCardCode, field: string, pattern: RegExp): number {
+  const raw = kitCard(code).fields[field]?.raw ?? '';
+  const word = raw.match(pattern)?.[1]?.toLowerCase();
+  const at = word === undefined ? -1 : COUNT_WORDS.indexOf(word);
+  if (at < 0) throw new Error(`the card ${code} names no count in ${field} by ${pattern}`);
+  return at + 1;
+}
+
+// ---------------------------------------------------------------------------------------------------
+// Geometry (angles in radians, atan2(y, x); y grows down the screen)
+
+export function dist(a: Vec, b: Vec): number {
+  return hypot(a.x - b.x, a.y - b.y);
+}
+
+/** The step of length one along an angle. */
+export function unitOf(angle: number): Vec {
+  return { x: cos(angle), y: sin(angle) };
+}
+
+/** The angle from a place to another; the fallback when the two are one place. */
+export function angleTo(from: Vec, to: Vec, fallback: number): number {
+  return dist(from, to) > 0 ? atan2(to.y - from.y, to.x - from.x) : fallback;
+}
+
+export interface Ring {
+  x: number;
+  y: number;
+  r: number;
+}
+
+/** How far a point may go along an aim before it meets the ring wall (as the frame's own). */
+export function toRingWall(ring: Ring, from: Vec, aim: number): number {
+  const ox = from.x - ring.x;
+  const oy = from.y - ring.y;
+  const b = ox * cos(aim) + oy * sin(aim);
+  const c = ox * ox + oy * oy - ring.r * ring.r;
+  const disc = b * b - c;
+  return disc <= 0 ? 0 : Math.max(0, -b + Math.sqrt(disc));
+}
+
+/** A lane from ring wall to ring wall through a place, along an aim: its two ends on the wall and its length. */
+export function chord(ring: Ring, through: Vec, aim: number): { x0: number; y0: number; x1: number; y1: number; length: number } {
+  const u = unitOf(aim);
+  const ahead = toRingWall(ring, through, aim);
+  // The way back is the same line the other way: the step of the aim, turned about.
+  const ox = through.x - ring.x;
+  const oy = through.y - ring.y;
+  const b = -(ox * u.x + oy * u.y);
+  const disc = b * b - (ox * ox + oy * oy - ring.r * ring.r);
+  const behind = disc <= 0 ? 0 : Math.max(0, -b + Math.sqrt(disc));
+  return {
+    x0: through.x - u.x * behind,
+    y0: through.y - u.y * behind,
+    x1: through.x + u.x * ahead,
+    y1: through.y + u.y * ahead,
+    length: behind + ahead,
+  };
+}
+
+/** The body is held inside the ring wall (l.84, l.421 "it stays inside"). */
+export function holdInRing(ring: Ring, body: Enemy): void {
+  const out = hypot(body.pos.x - ring.x, body.pos.y - ring.y);
+  const most = ring.r - body.radius;
+  if (out > most && out > 0) {
+    body.pos.x = ring.x + ((body.pos.x - ring.x) / out) * most;
+    body.pos.y = ring.y + ((body.pos.y - ring.y) / out) * most;
+  }
+}
+
+/** One stride toward a place, no farther than the place. Gives true when the body stands on it. */
+export function stepToward(body: Enemy, to: Vec, stride: number): boolean {
+  const away = dist(body.pos, to);
+  if (away <= stride || away <= 0) {
+    body.pos.x = to.x;
+    body.pos.y = to.y;
+    return true;
+  }
+  body.pos.x += ((to.x - body.pos.x) / away) * stride;
+  body.pos.y += ((to.y - body.pos.y) / away) * stride;
+  return false;
+}
+
+/**
+ * One tick of a body of the boss's: where it stood is kept, the role moves it, and its speed is what it
+ * moved (as the frame's own loop does round its phases).
+ */
+export function stepBody(ctx: Ctx, body: Enemy, move: () => void): void {
+  body.prev.x = body.pos.x;
+  body.prev.y = body.pos.y;
+  move();
+  // Adding zero turns a minus zero into zero: the state is saved and hashed, and a minus zero does not
+  // survive the save.
+  body.pos.x += 0;
+  body.pos.y += 0;
+  body.vel.x = (body.pos.x - body.prev.x) * ctx.data.stepHz + 0;
+  body.vel.y = (body.pos.y - body.prev.y) * ctx.data.stepHz + 0;
+}
+
+/**
+ * The leading part of a travelling body on its lane: a band as wide as the lane and `deep` long whose front
+ * stands `front` along the lane from its start (l.155; the card S1 gives its own depth).
+ * PICK (l.155 "a band as wide as the lane" names no shape): a capsule. Where the band is deeper than half the
+ * lane's width it lies along the lane with the lane's half width as its radius; a shallower band lies across
+ * the lane with half its depth as its radius (the frame's own leading edge).
+ */
+export function leadingBand(lane: { x0: number; y0: number; x1: number; y1: number; length: number }, wide: number, deep: number, front: number): Shape {
+  const ux = lane.length > 0 ? (lane.x1 - lane.x0) / lane.length : 1;
+  const uy = lane.length > 0 ? (lane.y1 - lane.y0) / lane.length : 0;
+  const fx = lane.x0 + ux * front;
+  const fy = lane.y0 + uy * front;
+  const half = wide / 2;
+  if (deep >= wide) {
+    // Along the lane: the caps' rims are the band's front and back.
+    return { kind: 'capsule', x0: fx - ux * (deep - half), y0: fy - uy * (deep - half), x1: fx - ux * half, y1: fy - uy * half, r: half };
+  }
+  const r = deep / 2;
+  const cx = fx - ux * r;
+  const cy = fy - uy * r;
+  const side = Math.max(0, half - r);
+  return { kind: 'capsule', x0: cx + uy * side, y0: cy - ux * side, x1: cx - uy * side, y1: cy + ux * side, r };
+}
