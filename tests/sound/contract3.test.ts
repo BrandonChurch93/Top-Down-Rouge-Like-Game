@@ -2,6 +2,8 @@
 // them that is more than the event's own name: a gem's size, a shot that missed, a hit no weapon dealt, a line
 // of the mount's mutations by its stage, the ring's wall by its land, a lord's phase by its number. The cue ids
 // are rows of the plan's sound list (game-plan/SOUND.md section 6); no number of the game is typed here.
+import { readFileSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { dataTable, settingNumbers } from '../../src/data/index';
 import { firstRideStart } from '../../src/sim/index';
@@ -10,6 +12,8 @@ import { mutationId } from '../../src/sim/weapons/frame';
 import { OWN_TRACKS, SoundCounter, TRACKS_SUPPLIED, cueCounts, cuesOf, isLoop, landOf, newMemory, oneTrack, pairing, signalsOf } from '../../src/sound/index';
 import type { Signal } from '../../src/sound/index';
 import { madeFor } from './events';
+import { ROOT } from './gen/pairing-gen';
+import { STAGES_FILE, makeStages, stagesText } from './gen/stages-gen';
 
 const start = firstRideStart();
 const TICK = 0;
@@ -84,6 +88,13 @@ describe('the sound on the events CONTRACT 3 added', () => {
     }
     // X007 to X024 but X022 (game-plan/SOUND.md l.365 to l.382): one cue for each stage that fires.
     expect(seen.size).toBe(table.order.flatMap((line) => table.rows[line]!.stages ?? []).length - ONE);
+  });
+
+  it('the file of the stages\' ids is the maker\'s, made from the data\'s table of the mutations', () => {
+    const file = join(ROOT, STAGES_FILE);
+    const text = stagesText(makeStages());
+    if (process.env['SOUND_STAGES_WRITE']) writeFileSync(file, text);
+    expect(readFileSync(file, 'utf8')).toBe(text);
   });
 
   it('the ring\'s wall sounds by the land of the run, and a body the rider rides into by what it is', () => {
