@@ -1,5 +1,73 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J LA8: Loose Drum, the Gold-Seam Titan's signature (Dec 3, 2026, 8:21 AM MT)
+
+Branch agent/boss, fcf2b4e1, on J ADDENDUM 010 e8176c1c. Holds main 717d0290. A rule mover:
+src/sim/boss/breaker-la8.ts (new), breaker.ts (two seams), index.ts (the frame asks them), roles.ts
+(`breakerSigns()` holds it). Test: tests/sim/boss/breaker-la8.test.ts (new). src/data/MANIFEST.json is not
+moved. Card: game-plan/boss-cards/LA8-dawnreach-terrace.md l.55 to l.60.
+
+### What it holds
+
+- The drum (l.56). At the lock of an Overhead Smash the signature keeps the Landing ring and the Titan's line;
+  as the Smash ends it has the field lay a barrier (the contract's field.raise, `passUntilClear`): a capsule
+  `titan.drum_long_L` long and `titan.drum_across_L` across, its middle on the ring's edge farthest from the
+  Titan, its long axis on the compass axis nearest to across the line, for `titan.drum_life_s`. It is no
+  hazard. It leaves the field with the Titan (ENEMIES-bosses.md l.111).
+- Low (l.56). New seam `low` (breaker.ts): the ids of the signature's low barriers. `runLane` does not end a
+  Charge's lane at one. The Smash's ring and the Quake's band were never clipped by a solid (STATED).
+- The roll line (l.56, l.59). `Drum.shown` from the first tick the knight's middle is within
+  `titan.drum_line_within_L` of its side; it stays. The picture reads it from fight.own['breaker.la8'].
+- The push and the roll (l.57). The knight who steers into its side pushes it: the field takes the barrier
+  off (field.lower) and the drum rolls its axis, away from him, `titan.drum_roll_speed_L_s` a second, until it
+  meets the Titan, another body, a solid or the ring of light, where it is gone (`brokeAt`, `brokeX`,
+  `brokeY`, `brokeOn` for the gold dust). It hurts and stops nobody.
+- The stagger (l.57; ENEMIES-bosses.md l.161). New seam `stunned` (breaker.ts), asked on every tick of a tell:
+  every mark of the Titan still in its tell is spent, the attack is not played, and the Titan stands open
+  `titan.drum_stagger_open_s` with the opening bonus (phase 'earned', pose 'drumStagger'); the loop goes on
+  from the attack's place with the rest used up. In a rest or a closed recovery the seam `earned` gives the
+  same. A drum that strikes it in a strike waits for the strike's end ("marks already striking finish").
+
+### PICKS: 9 new (src/sim/boss/breaker-la8.ts 8, src/sim/boss/index.ts 1)
+
+1. The drum lies from the tick the Smash ends, its middle on the ring's far edge; where that puts a part of it
+   past the ring of light its middle is drawn toward the ring's middle until its length is inside.
+2. It rolls square to its long axis (l.57 "rolls along its compass axis" could name the long axis; l.58 has it
+   roll along the Titan's line); a line evenly between the two compass axes rolls east and west.
+3. "Its side": the knight's middle between the drum's two ends along its long axis; the 1 L runs from his
+   middle to the drum's edge; the line is the roll axis, both ways, and stays once shown.
+4. "Riding into": his steering, held one more tick at `knight_ride_speed_L_s`, would carry his body into the
+   drum from its side. Leaning, riding along it or meeting an end pushes nothing.
+5. A pushed drum is no solid: the barrier is taken off, the knight (4.0 against 3.2 L/s) rides through it, and
+   it does not break on him.
+6. A solid prop or another lying drum breaks a rolling drum as a body does.
+7. A drum that strikes the Titan in a strike, a Wall Stun or while it is open staggers it on the first tick of
+   a tell, a rest or a closed recovery after; in a tell the attack's place is used up.
+8. A Rise again leaves the drums and drops a stagger not yet taken.
+9. index.ts `runLane`: a Charge runs its whole lane over a lying drum, which lies on.
+
+### MEASURED
+
+- `npx vitest run tests/sim/boss/breaker-la8.test.ts`: 1 file, 24 passed. Four mutants of the rule each failed
+  a test (no pass-until-clear; no `low`; marks not spent in `stunned`; no side test) and were put back.
+- The card's "push it in the middle of a Charge tell" (l.58) can be done with the numbers as they are: the
+  drum lies 480 ticks; the plain Titan's next Charge is told 405 ticks after the Smash ends and goes live 471
+  ticks after it; the stronger form's Twin Charge is told 318 and live 396 ticks after it (the test's READING
+  lines).
+- `npx vitest run tests/sim/boss`: 106 files, 1,871 passed, 10 skipped, 18 todo. `npx tsc --noEmit -p .` exit 0.
+- On a scratch tree at fcf2b4e1: `npx vitest run tests/sim/boss tests/sim/integration tests/sim/director tests/sound
+  tests/bots tests/capture tests/scenes tests/engine-math.test.ts tests/no-clock.test.ts`: Test Files 182 passed (182); Tests 2788 passed | 39 skipped | 18 todo (2845);
+  exit 0. `npx tsc --noEmit -p .` exit 0. `node tools/plan-values.mjs --check` exit 0. `npm run build` exit 0
+  (2,536 files, 67,992,631 bytes).
+
+### NOT DONE
+
+- The whole `npm test` (the trial's). No run with the real field and the real rider: the fixture's field is the
+  contract's stub with the fixture's own stand-in for a barrier's life.
+- The picture and the sound of the drum (the roll to its stop, the gold line, the dust, the four key poses,
+  the fresh drum knitted on in the opening): the state is there to read, no contract word carries it.
+- LA7 Standing Stone; DV20 and DV21's names (not on main).
+
 ## J ADDENDUM 010: a giant and the rider against its body (Dec 3, 2026, 7:57 AM MT)
 
 Branch agent/boss, on J GIANTS 2 49f641a5. Holds main 717d0290 (merge 5c7cf95f, the addendum's two files under
