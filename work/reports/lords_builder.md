@@ -34,11 +34,11 @@ What is built:
 
 MEASURED after (a second probe, not kept): 3,679 places with the lord AND a solid of 0.3 to 1.5 L radius both
 put within about a length of the rider (far harder than a fight): a point was found at 3,666, every one legal
-by a check of the probe's own and answerable; at 13 none was found (the plain fallback), and at 12 of those a
-search of the probe's own over a 0.01 L grid did find a place within 1.5 L. Of 365 points compared with that
-grid search, 364 were the nearest place to within the grid's step and 1 was a farther corner of the same two
-solids. In the ride of LA4.10 the point lay 0.29 L from the rider at every D7 (he rides the wall beside the
-lord there).
+by a check of the probe's own, 3,664 of them answerable (2 lay beyond his reach: the plain fallback); at 13
+none was found (the plain fallback), and at 12 of those a search of the probe's own over a 0.01 L grid did
+find a place within 1.5 L. Of 365 points compared with that grid search, 364 were the nearest place to within
+0.05 L and 1 was a farther corner of the same two bounds. In the ride of LA4.10 the point lay at most 0.29 L
+from the rider at each of its D7s (he rides the wall beside the lord there).
 
 Tests (pharaoh-cards.test.ts, D7: 5 new; way-out.test.ts: 2 new; numbers.test.ts: 1 new), and the faults put
 in by hand, each taken out again:
