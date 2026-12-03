@@ -461,7 +461,7 @@ describe('revision 1 of the contract', () => {
     function overOneCard(bed: Bed, e: Enemy, held: boolean): Map<string, number[]> {
       const seen = new Map<string, number[]>();
       const note = (pose: string): void => {
-        seen.set(pose, [...(seen.get(pose) ?? []), enemies.pushShare(bed.state, bed.ctx, e)]);
+        seen.set(pose, [...(seen.get(pose) ?? []), enemies.pushShare!(bed.state, bed.ctx, e)]);
       };
       expect(attacking(e)).toBe(false);
       note('moving');
@@ -488,13 +488,13 @@ describe('revision 1 of the contract', () => {
       for (const form of ['regular', 'helper', 'event'] as const) {
         const e = bed.put(regular.body, form, at);
         // The whole of it: the push asked of it is the request, uncut (the cap aside).
-        const before = enemies.pushShare(bed.state, bed.ctx, e);
+        const before = enemies.pushShare!(bed.state, bed.ctx, e);
         enemies.push!(bed.state, bed.ctx, rider, radius, cap / 2);
         expect(len(sharedStatus(e).push), form).toBeCloseTo((cap / 2) * before);
         expect(len(sharedStatus(e).push), form).toBeCloseTo(cap / 2);
         // No body of the first land is Heavy: the class word is set on it.
         e.hpClass = 'Heavy';
-        expect(enemies.pushShare(bed.state, bed.ctx, e), form).toBe(proseNumber('heavy_regular_push_share'));
+        expect(enemies.pushShare!(bed.state, bed.ctx, e), form).toBe(proseNumber('heavy_regular_push_share'));
       }
     });
 
@@ -503,9 +503,9 @@ describe('revision 1 of the contract', () => {
       const rider = bed.state.rider.pos;
       for (const form of ['giant', 'boss'] as const) {
         const e = bed.put(regular.body, form, { x: rider.x + radius / 2, y: rider.y });
-        const none = enemies.pushShare(bed.state, bed.ctx, e);
+        const none = enemies.pushShare!(bed.state, bed.ctx, e);
         e.hpClass = 'Heavy';
-        expect([none, enemies.pushShare(bed.state, bed.ctx, e)], form).toEqual([none, none]);
+        expect([none, enemies.pushShare!(bed.state, bed.ctx, e)], form).toEqual([none, none]);
         enemies.push!(bed.state, bed.ctx, rider, radius, distance);
         expect(sharedStatus(e).push, form).toBeUndefined();
         expect(none * distance, form).toBe(len(sharedStatus(e).push));
@@ -541,8 +541,8 @@ describe('revision 1 of the contract', () => {
       const other = bed.put(elite.body, 'elite', { x: rider.x - radius / 2, y: rider.y });
       mine.owner = 'boss';
       other.owner = 'boss';
-      expect(enemies.pushShare(bed.state, bed.ctx, mine)).toBe(proseNumber('named_elite_push_share_moving'));
-      expect(enemies.pushShare(bed.state, bed.ctx, other)).toBe(proseNumber('other_elite_push_share_most'));
+      expect(enemies.pushShare!(bed.state, bed.ctx, mine)).toBe(proseNumber('named_elite_push_share_moving'));
+      expect(enemies.pushShare!(bed.state, bed.ctx, other)).toBe(proseNumber('other_elite_push_share_most'));
     });
 
     it('the share is the one enemies.push asks by: the push left is the request times it, capped', () => {
@@ -554,7 +554,7 @@ describe('revision 1 of the contract', () => {
         bed.put(named.body, 'namedElite', { x: rider.x, y: rider.y + radius / 2 }),
       ];
       enemies.push!(bed.state, bed.ctx, rider, radius, distance);
-      for (const e of put) expect(len(sharedStatus(e).push), e.form).toBeCloseTo(Math.min(distance * enemies.pushShare(bed.state, bed.ctx, e), cap));
+      for (const e of put) expect(len(sharedStatus(e).push), e.form).toBeCloseTo(Math.min(distance * enemies.pushShare!(bed.state, bed.ctx, e), cap));
     });
   });
 

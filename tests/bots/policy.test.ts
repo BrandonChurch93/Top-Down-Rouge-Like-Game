@@ -1,0 +1,470 @@
+// The rider's policy against states made with the fixture and bodies and marks added with the contract's
+// own addEnemy and addHazard. Places and sizes laid here are the test's own scene, in multiples of lengths
+// the data holds; they are not numbers of the game.
+import { describe, expect, it } from 'vitest';
+import { RULE_STREAMS, STEER_GRID, addEnemy, addHazard, hashState, makeFixture } from '../../src/sim/contract/index';
+import type { Enemy, Hazard, HandCard, HandOverlay, Shape, State } from '../../src/sim/contract/index';
+import { ATTACK_KINDS, ELITE_CLASS, OWN, SKILL_STREAM, bestCard, decide, goalOf, graceLeftS, makeMind, scoreCard, see, shapeDistance, steerOf, threatShape } from '../../bots/policy';
+import type { Mind } from '../../bots/policy';
+import { readCardScore, readRecipes } from '../../bots/plan';
+import { weaponIdsByName } from '../../bots/command';
+import { rateInterval } from '../../bots/stats';
+import { buildText, data, modelText, systemsText } from './files';
+
+const score = readCardScore(modelText).value;
+const recipes = readRecipes(systemsText, buildText, weaponIdsByName(data)).value;
+const starter = data.tables.catalogue['Armoury and build IDs']!.order[0]!;
+const otherWeapon = data.tables.catalogue['Armoury and build IDs']!.order[1]!;
+
+/** A rider who reacts to all he sees (the rows of the model's way), or one who draws. */
+const mindOf = (seed = 1, modelWay = true, lord = false): Mind => makeMind({ data, seed, score, recipes, modelWay, lord });
+const fresh = (): State => makeFixture({}).state;
+
+function body(state: State, x: number, y: number, more: Partial<Enemy> = {}): Enemy {
+  return addEnemy(state, {
+    body: 'test_body', role: 'test', hpClass: 'test', form: 'regular', owner: 'enemies', pos: { x, y }, prev: { x, y }, vel: { x: 0, y: 0 },
+    radius: data.number('rider_body_radius_L'), hurtRadius: data.number('rider_body_radius_L'), hp: 1, maxHp: 1, spawnTick: 0, onScreenTick: 0,
+    targetable: true, contact: true, contactClass: 'Hit', slowMult: 1, stunUntil: 0, carriesGold: false, gone: false, status: {}, ai: {}, ...more,
+  } as Omit<Enemy, 'id'>);
+}
+
+function mark(state: State, shape: Shape, more: Partial<Hazard> = {}): Hazard {
+  return addHazard(state, { ownerId: 0, owner: 'enemies', attack: 'test_mark', class: 'Hit', phase: 'tell', shape, liveAt: state.clock.tick + data.stepHz, endAt: state.clock.tick + 2 * data.stepHz, once: false, own: {}, ...more } as Omit<Hazard, 'id'>);
+}
+
+const reachOf = (state: State, mind: Mind) => state.build.derived.mountSpeed * mind.senses.lookS;
+const after = (state: State, mind: Mind, steer: { x: number; y: number }) => ({ x: state.rider.pos.x + (steer.x / STEER_GRID) * reachOf(state, mind), y: state.rider.pos.y + (steer.y / STEER_GRID) * reachOf(state, mind) });
+
+describe('steering by a plain rule', () => {
+  it('stands still when nothing threatens and nothing calls', () => {
+    const state = fresh();
+    expect(steerOf(state, mindOf())).toEqual({ x: 0, y: 0 });
+    expect(decide(state, mindOf())).toEqual([]);
+  });
+
+  it('leaves a mark he stands in, by the nearest way out', () => {
+    const state = fresh();
+    const mind = mindOf();
+    const reach = reachOf(state, mind);
+    // The mark's middle lies to his right, and its edge is within one look ahead to his left.
+    const shape: Shape = { kind: 'circle', x: reach / 2, y: 0, r: reach * 0.75 };
+    mark(state, shape);
+    const steer = steerOf(state, mind);
+    expect(steer.x).toBeLessThan(0);
+    const place = after(state, mind, steer);
+    expect(shapeDistance(shape, place.x, place.y)).toBeGreaterThan(0);
+    expect(mind.tally.tell).toEqual({ met: 1, reacted: 1 });
+  });
+
+  it('logs a steering only when it changes', () => {
+    const state = fresh();
+    const mind = mindOf();
+    mark(state, { kind: 'circle', x: reachOf(state, mind) / 2, y: 0, r: reachOf(state, mind) * 0.75 });
+    const first = decide(state, mind);
+    expect(first.length).toBe(1);
+    expect(first[0]!.type).toBe('steer');
+    expect(decide(state, mind)).toEqual([]);
+  });
+
+  it('rides away from a body that would touch him', () => {
+    const state = fresh();
+    const mind = mindOf();
+    const e = body(state, reachOf(state, mind) / 2, 0);
+    e.prev = { x: e.pos.x + 1 / data.stepHz, y: 0 };
+    const steer = steerOf(state, mind);
+    expect(steer.x).toBeLessThan(0);
+    expect(mind.tally.contact).toEqual({ met: 1, reacted: 1 });
+  });
+
+  it('does not count a body that cannot touch, or one that is gone', () => {
+    const state = fresh();
+    const mind = mindOf();
+    body(state, reachOf(state, mind) / 2, 0, { contact: false });
+    body(state, -reachOf(state, mind) / 2, 0, { gone: true });
+    expect(steerOf(state, mind)).toEqual({ x: 0, y: 0 });
+    expect(mind.tally.contact.met).toBe(0);
+  });
+
+  it('rides to a chest, then to a gem in sight, and not to what he already reaches', () => {
+    const state = fresh();
+    const mind = mindOf();
+    const far = state.view.w / 4;
+    state.field.gems.push({ ...({} as State['field']['gems'][number]), id: 1, pos: { x: 0, y: -far } });
+    expect(goalOf(state, mind)).toEqual({ x: 0, y: -far });
+    expect(steerOf(state, mind).y).toBeLessThan(0);
+    state.field.chests.push({ id: 1, pos: { x: far, y: 0 }, source: 'elite', baseGold: 0, opened: false, touched: false });
+    expect(goalOf(state, mind)).toEqual({ x: far, y: 0 });
+    expect(steerOf(state, mind).x).toBeGreaterThan(0);
+    state.field.chests[0]!.opened = true;
+    state.field.gems[0]!.pos = { x: 0, y: -state.build.derived.pickupRadius / 2 };
+    expect(goalOf(state, mind)).toBeNull();
+  });
+
+  it('puts safety before the goal: he does not ride through a live mark to the chest behind it, and takes the chest when the mark has gone', () => {
+    const state = fresh();
+    const mind = mindOf();
+    const reach = reachOf(state, mind);
+    const shape: Shape = { kind: 'circle', x: reach, y: 0, r: reach / 2 };
+    const lasting = mark(state, shape, { phase: 'live', endAt: state.clock.tick + 3 * data.stepHz });
+    const chest = { x: reach * 3, y: 0 };
+    state.field.chests.push({ id: 1, pos: chest, source: 'elite', baseGold: 0, opened: false, touched: false });
+    // He meets the mark when his way reaches it; from then on it is in his steering. He is moved as his steering says.
+    let least = Infinity;
+    let arrived = false;
+    for (let i = 0; i < 20 * data.stepHz && !arrived; i++) {
+      const steer = steerOf(state, mind);
+      mind.steer = steer;
+      state.rider.pos.x += ((steer.x / STEER_GRID) * state.build.derived.mountSpeed) / data.stepHz;
+      state.rider.pos.y += ((steer.y / STEER_GRID) * state.build.derived.mountSpeed) / data.stepHz;
+      state.clock.tick++;
+      // The mark ends as the rules would end it.
+      if (state.clock.tick >= lasting.endAt) state.hazards.length = 0;
+      else least = Math.min(least, shapeDistance(shape, state.rider.pos.x, state.rider.pos.y));
+      arrived = Math.hypot(state.rider.pos.x - chest.x, state.rider.pos.y - chest.y) < state.build.derived.pickupRadius;
+    }
+    expect(least).toBeGreaterThan(mind.senses.hurtR);
+    expect(arrived).toBe(true);
+    expect(mind.tally.tell.met).toBe(1);
+  });
+
+  it('rides back to what he left when nothing loose lies in sight, however far it lies', () => {
+    const state = fresh();
+    const mind = mindOf();
+    // Out of sight: farther than the half of the wider side of the view.
+    const far = Math.max(state.view.w, state.view.h);
+    state.field.gems.push({ ...({} as State['field']['gems'][number]), id: 1, pos: { x: -far, y: 0 } });
+    state.field.gems.push({ ...({} as State['field']['gems'][number]), id: 2, pos: { x: far * 2, y: 0 } });
+    expect(goalOf(state, mind)).toEqual({ x: -far, y: 0 });
+    expect(steerOf(state, mind).x).toBeLessThan(0);
+  });
+
+  it('is pulled by a pile more than by one gem, both out of his reach', () => {
+    const state = fresh();
+    const mind = mindOf();
+    const off = state.build.derived.pickupRadius * (OWN.pileReach / 2);
+    const gem = (id: number, x: number, y: number) => state.field.gems.push({ ...({} as State['field']['gems'][number]), id, pos: { x, y } });
+    // One gem a little nearer on the right; a pile on the left, as many as outweigh the goal's pull.
+    gem(1, off * 0.9, 0);
+    const pile = Math.ceil((OWN.goalPull * state.build.derived.pickupRadius * OWN.pileReach) / OWN.pilePull) * 2;
+    for (let i = 0; i < pile; i++) gem(2 + i, -off, 0);
+    expect(goalOf(state, mind)).toEqual({ x: off * 0.9, y: 0 });
+    expect(steerOf(state, mind).x).toBeLessThan(0);
+  });
+
+  it('gathers what is free first, and fights an elite in sight when nothing free is there: off its body, inside his weapon\'s reach', () => {
+    const state = fresh();
+    state.build.weapons.push({ item: starter, rank: 1, form: 'base', since: 0, own: {} });
+    const mind = mindOf();
+    const first = state.build.weapons[0]!;
+    const strike = mind.strikeOf(first.item)[first.rank - 1]! * state.build.derived.areaMult;
+    const far = state.view.h / 3;
+    const elite = body(state, far, 0, { hpClass: ELITE_CLASS, contact: false });
+    const to = goalOf(state, mind, strike)!;
+    // The standing place lies between him and the elite, within the weapon's reach of its body.
+    expect(to.y).toBe(0);
+    expect(to.x).toBeLessThan(elite.pos.x);
+    expect(elite.pos.x - to.x).toBeLessThan(strike + elite.radius);
+    expect(elite.pos.x - to.x).toBeGreaterThan(elite.radius);
+    expect(steerOf(state, mind).x).toBeGreaterThan(0);
+    // A free gem on the other side comes first.
+    state.field.gems.push({ ...({} as State['field']['gems'][number]), id: 1, pos: { x: -far, y: 0 } });
+    expect(goalOf(state, mind, strike)).toEqual({ x: -far, y: 0 });
+  });
+
+  it('rides round the crowd that stands over every gem in sight, always the same way', () => {
+    const state = fresh();
+    const mind = mindOf();
+    const far = state.view.h / 3;
+    state.field.gems.push({ ...({} as State['field']['gems'][number]), id: 1, pos: { x: far, y: 0 } });
+    body(state, far, 0);
+    const to = goalOf(state, mind)!;
+    // Not at the gem under the body: a part of a turn on round it, at the distance he is at.
+    expect(to).not.toEqual({ x: far, y: 0 });
+    const d = Math.sqrt((to.x - far) * (to.x - far) + to.y * to.y);
+    expect(d).toBeCloseTo(far);
+    // He is to the left of the crowd; a part of a turn on from there, counted as the angle grows, lies under the line.
+    expect(to.y).toBeLessThan(0);
+    expect(to.x).toBeLessThan(far);
+  });
+
+  it('rides to the fight when nothing lies loose: at the nearest body in sight', () => {
+    const state = fresh();
+    const mind = mindOf();
+    const far = state.view.h / 4;
+    const foe = body(state, -far, 0, { contact: false });
+    body(state, far * 1.5, 0, { contact: false });
+    expect(goalOf(state, mind)).toEqual(foe.pos);
+    expect(steerOf(state, mind).x).toBeLessThan(0);
+  });
+
+  it('turns to face a body inside his first weapon\'s reach, and holds off a body that would touch him', () => {
+    const armed = (): State => {
+      const st = fresh();
+      st.build.weapons.push({ item: starter, rank: 1, form: 'base', since: 0, own: {} });
+      return st;
+    };
+    const state = armed();
+    const mind = mindOf();
+    const first = state.build.weapons[0]!;
+    const strike = mind.strikeOf(first.item)[first.rank - 1]!;
+    expect(strike).toBe(data.numbers(`w_${first.item}_radius_L` as Parameters<typeof data.numbers>[0])[first.rank - 1]);
+    // He faces right (the fixture's start); a body that cannot touch stands behind him, out of the reach.
+    expect(state.rider.facing).toBe(1);
+    const foe = body(state, -(strike + reachOf(state, mind) / 2), 0, { contact: false });
+    const steer = steerOf(state, mind);
+    // He turns to it (the sideways share of his steering passes the deadzone to that side) and brings it inside the reach, before him.
+    expect(steer.x).toBeLessThan(-mind.senses.flip * STEER_GRID);
+    const to = after(state, mind, steer);
+    expect(foe.pos.x).toBeLessThan(to.x);
+    expect(Math.hypot(to.x - foe.pos.x, to.y - foe.pos.y)).toBeLessThan(strike + foe.radius);
+    // A body that touches is kept off: the place he chooses is clear of it by more than the two bodies.
+    const other = armed();
+    const b = body(other, strike / 2, 0);
+    const place = after(other, mindOf(), steerOf(other, mindOf()));
+    expect(Math.hypot(place.x - b.pos.x, place.y - b.pos.y)).toBeGreaterThan(b.radius + mind.senses.bodyR);
+  });
+
+  it('rides out through the bodies that ring him while the grace of a hit runs, and not without it', () => {
+    const ringed = (grace: boolean): { state: State; mind: Mind; ring: Enemy[]; at: number } => {
+      const state = fresh();
+      const mind = mindOf();
+      // Bodies stand still all round him, shoulder to shoulder, inside the place one look ahead takes him to.
+      const r = data.number('rider_body_radius_L');
+      const at = reachOf(state, mind) / 2;
+      const count = Math.ceil((2 * Math.PI * at) / (2 * r));
+      const ring = Array.from({ length: count }, (_, i) => body(state, at * Math.cos((2 * Math.PI * i) / count), at * Math.sin((2 * Math.PI * i) / count)));
+      // The rider module's own tick of the grace's end (agent B's mail): the safety of the hit that just landed.
+      if (grace) state.rider.own['graceUntil'] = state.clock.tick + Math.round(data.number('safety_after_hit_s') * data.stepHz);
+      return { state, mind, ring, at };
+    };
+    const held = ringed(false);
+    expect(graceLeftS(held.state, held.mind.senses)).toBe(0);
+    const stay = after(held.state, held.mind, steerOf(held.state, held.mind));
+    expect(Math.hypot(stay.x, stay.y)).toBeLessThan(held.at);
+    const free = ringed(true);
+    expect(graceLeftS(free.state, free.mind.senses)).toBeCloseTo(data.number('safety_after_hit_s'));
+    const out = after(free.state, free.mind, steerOf(free.state, free.mind));
+    expect(Math.hypot(out.x, out.y)).toBeGreaterThan(free.at);
+    // The place he comes out at is clear of every body of the ring.
+    for (const b of free.ring) expect(Math.hypot(out.x - b.pos.x, out.y - b.pos.y)).toBeGreaterThan(b.radius + free.mind.senses.bodyR);
+    // A grace that is over is no grace.
+    free.state.rider.own['graceUntil'] = free.state.clock.tick;
+    expect(graceLeftS(free.state, free.mind.senses)).toBe(0);
+  });
+
+  it('likes a place that draws in what lies loose', () => {
+    const state = fresh();
+    const mind = mindOf();
+    const reach = reachOf(state, mind);
+    const draw = state.build.derived.pickupRadius;
+    // Two gems out of his reach now, both inside it from the place one look ahead up; one gem as far the other way.
+    const gem = (id: number, x: number, y: number) => state.field.gems.push({ ...({} as State['field']['gems'][number]), id, pos: { x, y } });
+    gem(1, draw / 4, -reach - draw / 2);
+    gem(2, -draw / 4, -reach - draw / 2);
+    gem(3, 0, reach + draw / 2 + draw / 8);
+    expect(steerOf(state, mind)).toEqual({ x: 0, y: -STEER_GRID });
+  });
+
+  it('chooses a heading some times a second and holds it between', () => {
+    const state = fresh();
+    const mind = mindOf();
+    const every = Math.round(data.stepHz / OWN.thinksPerS);
+    expect(every).toBeGreaterThan(1);
+    state.field.chests.push({ id: 1, pos: { x: state.view.w / 4, y: 0 }, source: 'elite', baseGold: 0, opened: false, touched: false });
+    state.clock.tick = 1;
+    expect(decide(state, mind)).toEqual([]);
+    state.clock.tick = every;
+    expect(decide(state, mind)).toEqual([{ type: 'steer', x: STEER_GRID, y: 0 }]);
+  });
+
+  it('meets as an attack only a body on a course to touch him within the look ahead', () => {
+    const state = fresh();
+    const mind = mindOf(1, false);
+    const hz = data.stepHz;
+    const gap = reachOf(state, mind) / 2;
+    // A body that stands still beside him touches nothing: no attack is met.
+    body(state, gap, 0);
+    see(state, mind);
+    expect(mind.tally.contact.met).toBe(0);
+    // A body riding at him at his own speed from the same gap would touch within the look ahead: one attack met.
+    const step = state.build.derived.mountSpeed / hz;
+    body(state, 0, gap, { prev: { x: 0, y: gap + step } });
+    see(state, mind);
+    expect(mind.tally.contact.met).toBe(1);
+    // A body riding away from him from the same gap is none.
+    body(state, 0, -gap, { prev: { x: 0, y: -gap + step } });
+    see(state, mind);
+    expect(mind.tally.contact.met).toBe(1);
+  });
+
+  it('stays inside a locked ring and goes round the boss', () => {
+    const state = fresh();
+    const mind = mindOf();
+    const reach = reachOf(state, mind);
+    const boss = body(state, reach * 3, 0, { owner: 'boss', radius: reach / 2 });
+    state.boss = { fight: 0, last: false, card: 'test', enemyId: boss.id, stage: 'fight', warningUntil: 0, ring: { x: reach * 3, y: 0, r: reach * 3 + reach / 4, locked: true }, open: false, openUntil: 0, own: {} };
+    // A chest outside the ring is no goal.
+    state.field.chests.push({ id: 1, pos: { x: -reach * 5, y: 0 }, source: 'elite', baseGold: 0, opened: false, touched: false });
+    const goal = goalOf(state, mind)!;
+    expect(Math.hypot(goal.x - boss.pos.x, goal.y - boss.pos.y)).toBeGreaterThan(boss.radius);
+    const place = after(state, mind, steerOf(state, mind));
+    expect(Math.hypot(place.x - reach * 3, place.y)).toBeLessThanOrEqual(reach * 3 + reach / 4);
+  });
+
+  it('judges a shot in flight along its line, and a mark where it lies', () => {
+    const mind = mindOf();
+    const state = fresh();
+    const shot = mark(state, { kind: 'capsule', x0: 0, y0: 0, x1: 1 / data.stepHz, y1: 0, r: 0 }, { phase: 'live', once: true });
+    const ahead = threatShape(shot, mind.senses);
+    expect(ahead.kind).toBe('capsule');
+    expect((ahead as Extract<Shape, { kind: 'capsule' }>).x1).toBeCloseTo((1 / data.stepHz) * (1 + data.stepHz * mind.senses.lookS));
+    const lying = mark(state, { kind: 'ring', x: 0, y: 0, rInner: 1, rOuter: 2 });
+    expect(threatShape(lying, mind.senses)).toBe(lying.shape);
+    expect(shapeDistance(lying.shape, 0, 0)).toBeCloseTo(1);
+    expect(shapeDistance(lying.shape, 1.5, 0)).toBeLessThanOrEqual(0);
+    const sector: Shape = { kind: 'sector', x: 0, y: 0, rInner: 0, rOuter: 2, dir: 0, halfAngle: Math.PI / 4 };
+    expect(shapeDistance(sector, 1, 0)).toBeLessThanOrEqual(0);
+    expect(shapeDistance(sector, -1, 0)).toBeGreaterThan(0);
+  });
+});
+
+describe('the hand, the chest and the prompts', () => {
+  const card = (kind: HandCard['kind'], item: string | null, rank: number, isNew: boolean): HandCard => ({ kind, item, rank, isNew, held: false, guaranteed: false });
+  const hand = (cards: HandCard[], inputFrom = 0): HandOverlay => ({ kind: 'hand', handNo: 1, level: 2, cost: 0, cards, inputFrom, banishAsk: null, op: 0 });
+  const withStarter = (): State => {
+    const state = fresh();
+    state.build.weapons.push({ item: starter, rank: 1 } as State['build']['weapons'][number]);
+    return state;
+  };
+
+  it('scores as the model does: a new weapon first while few are carried, then ranks, a recipe relic before another', () => {
+    const state = withStarter();
+    const mind = mindOf();
+    const recipe = recipes[starter]!;
+    const other = Object.values(recipes).find((r) => r !== recipe)!;
+    expect(scoreCard(card('weapon', otherWeapon, 1, true), state, mind)).toBe(score.newWeaponEarly);
+    expect(scoreCard(card('weapon', starter, 2, false), state, mind)).toBe(score.weaponRankBase + 1);
+    expect(scoreCard(card('relic', recipe, 1, true), state, mind)).toBe(score.newRelicRecipe);
+    expect(scoreCard(card('relic', other, 1, true), state, mind)).toBe(score.newRelicOther);
+    expect(scoreCard(card('heal', null, 0, false), state, mind)).toBe(0);
+    state.build.relics.push({ item: recipe, rank: 1 } as State['build']['relics'][number]);
+    expect(scoreCard(card('weapon', starter, 2, false), state, mind)).toBe(score.weaponRankBase + 1 + score.weaponRankRecipeBonus);
+    expect(scoreCard(card('relic', recipe, 2, false), state, mind)).toBe(score.relicRank);
+    while (state.build.weapons.length < score.newWeaponUntil) state.build.weapons.push({ item: `w${state.build.weapons.length}`, rank: 1 } as State['build']['weapons'][number]);
+    expect(scoreCard(card('weapon', otherWeapon, 1, true), state, mind)).toBe(score.newWeaponLate);
+  });
+
+  it('picks the first card of the highest score, once the hand takes input', () => {
+    const state = withStarter();
+    const mind = mindOf();
+    const cards = [card('relic', Object.values(recipes).find((r) => r !== recipes[starter])!, 1, true), card('weapon', otherWeapon, 1, true), card('weapon', starter, 2, false)];
+    state.run.overlay = hand(cards, state.run.gateTick + 3);
+    expect(bestCard(state.run.overlay as HandOverlay, state, mind)).toBe(1);
+    expect(decide(state, mind)).toEqual([]);
+    state.run.gateTick += 3;
+    expect(decide(state, mind)).toEqual([{ type: 'pick', position: 1 }]);
+  });
+
+  it('takes a ready recipe from a chest, then Collect; rises at the revive prompt; leaves a Pause he finds', () => {
+    const state = fresh();
+    const mind = mindOf();
+    state.run.overlay = { kind: 'chest', chestId: 1, stage: 'choice', count: 1, choices: ['evolved_a', 'evolved_b'], places: [], redraws: 0, inputFrom: 0 };
+    expect(decide(state, mind)).toEqual([{ type: 'prompt', prompt: 'chestChoice', choice: 'evolved_a' }]);
+    state.run.overlay = { ...state.run.overlay, stage: 'summary', choices: [] };
+    expect(decide(state, mind)).toEqual([{ type: 'prompt', prompt: 'chestCollect' }]);
+  });
+
+  it('never asks for Pause, whatever he sees', () => {
+    const state = fresh();
+    const mind = mindOf(3, false);
+    for (let i = 0; i < 200; i++) {
+      const a = (i * 2 * Math.PI) / 7;
+      mark(state, { kind: 'circle', x: Math.cos(a), y: Math.sin(a), r: 1 });
+      state.clock.tick++;
+      state.run.gateTick++;
+      for (const input of decide(state, mind)) expect(input.type).not.toBe('pause');
+    }
+  });
+});
+
+describe('the skill (ruling O10)', () => {
+  it('draws once for each attack met, on his own stream, at the share of the kind', () => {
+    const state = fresh();
+    const mind = mindOf(7, false);
+    const before = hashState(state);
+    const n = 2000;
+    for (let i = 0; i < n; i++) {
+      state.hazards.length = 0;
+      mark(state, { kind: 'circle', x: 0, y: 0, r: 1 });
+      see(state, mind);
+      see(state, mind);
+    }
+    expect(mind.tally.tell.met).toBe(n);
+    // The share he reacted to lies where the setting can lie at this count (a 95% interval about the reading).
+    const interval = rateInterval(mind.tally.tell.reacted, n)!;
+    const share = data.number('dodge_tell');
+    expect(interval.lo - (interval.hi - interval.lo)).toBeLessThan(share);
+    expect(interval.hi + (interval.hi - interval.lo)).toBeGreaterThan(share);
+    // No stream of the rules moved: only the list of hazards differs.
+    state.hazards.length = 0;
+    state.nextId = JSON.parse(JSON.stringify(makeFixture({}).state.nextId));
+    expect(hashState(state)).toBe(before);
+    expect(RULE_STREAMS as readonly string[]).not.toContain(SKILL_STREAM);
+  });
+
+  it('does not steer by an attack he did not react to, while it lasts', () => {
+    const state = fresh();
+    let unseen: Mind | null = null;
+    for (let seed = 0; seed < 200 && unseen === null; seed++) {
+      const mind = mindOf(seed, false);
+      state.hazards.length = 0;
+      mark(state, { kind: 'circle', x: 0, y: 0, r: 1 });
+      if (see(state, mind).shapes.length === 0) unseen = mind;
+    }
+    expect(unseen).not.toBeNull();
+    expect(see(state, unseen!).shapes.length).toBe(0);
+    expect(steerOf(state, unseen!)).toEqual({ x: 0, y: 0 });
+    expect(unseen!.tally.tell).toEqual({ met: 1, reacted: 0 });
+  });
+
+  it('counts a mark of a boss as a boss attack, and draws at the lord share in a lord fight', () => {
+    const state = fresh();
+    const mind = mindOf(1, true);
+    mark(state, { kind: 'circle', x: 0, y: 0, r: 1 }, { owner: 'boss' });
+    see(state, mind);
+    expect(mind.tally.boss.met).toBe(1);
+    expect(mind.tally.tell.met).toBe(0);
+    expect(Object.keys(mind.tally)).toEqual([...ATTACK_KINDS]);
+    expect(mind.senses.shares).toEqual({ contact: data.number('dodge_contact'), tell: data.number('dodge_tell'), boss: data.number('dodge_boss'), lord: data.number('dodge_lord') });
+  });
+
+  it('gives the same inputs for the same seed and state', () => {
+    const run = (seed: number) => {
+      const state = fresh();
+      const mind = mindOf(seed, false);
+      const out: unknown[] = [];
+      for (let i = 0; i < 300; i++) {
+        const a = (i * 2 * Math.PI) / 11;
+        if (i % 5 === 0) mark(state, { kind: 'circle', x: Math.cos(a), y: Math.sin(a), r: 1 });
+        state.clock.tick++;
+        state.run.gateTick++;
+        out.push(decide(state, mind));
+      }
+      return JSON.stringify(out);
+    };
+    expect(run(5)).toBe(run(5));
+    expect(run(5)).not.toBe(run(6));
+  });
+
+  it('draws nothing of his own in the rows of the model\'s way', () => {
+    const state = fresh();
+    const mind = mindOf(9, true);
+    for (let i = 0; i < 50; i++) {
+      state.hazards.length = 0;
+      mark(state, { kind: 'circle', x: 0, y: 0, r: 1 });
+      see(state, mind);
+    }
+    expect(mind.tally.tell).toEqual({ met: 50, reacted: 50 });
+    expect(mind.ownDraws).toBe(false);
+  });
+});
