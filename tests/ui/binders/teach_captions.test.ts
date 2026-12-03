@@ -1,0 +1,247 @@
+// The four lessons: a test a lesson of when it is due (the rule lessonNow on a state of the rules), and the
+// binder of teach_captions over every file as carried. No number of the game and no word is typed: the ride's
+// time is read from the plan's table, the keys are the binder's own names of the plan's text keys.
+import { describe, expect, it } from 'vitest';
+import { planTable } from '../../../src/data/index';
+import type { State } from '../../../src/sim/contract/types';
+import { ticksOf } from '../../../src/sim/contract/ticks';
+import { healthVars, named } from '../../../src/ui/bind';
+import { BINDERS } from '../../../src/ui/bound';
+import {
+  BOSS_MOMENTS, CARD_TOOLS, CHEST_COLLECT, CHEST_MOMENTS, FIRST, FIRST_BOSS, FIRST_BOSS_ALT, FIRST_CARD, FIRST_CHEST, HAND_MOMENTS, RIDE,
+  RIDE_CAPTION, RIDE_MOMENTS, RIDE_POINT, bind, hasSteered, holdsLesson, lessonNow, lessonsOf, lessonsOver, platesOf, rideCaptionSeconds, screens, show, shownFacts,
+} from '../../../src/ui/binders/teach_captions';
+import type { LessonFacts, RideDevice } from '../../../src/ui/binders/teach_captions';
+import { newAccountLessons } from '../../../src/ui/binders/fixtures/account';
+import { hasWords, words } from '../../../src/ui/words';
+import { runState, warn } from './boss_helpers';
+import { WINDOWS, boundBy, everyFile, inWindow, momentsOf, wordFaults } from './screens3_helpers';
+
+const SCREEN = screens[0];
+const LESSONS = [RIDE, RIDE_POINT, FIRST_CARD, CARD_TOOLS, FIRST_CHEST, CHEST_COLLECT, FIRST_BOSS, FIRST_BOSS_ALT];
+const facts = (over: Partial<LessonFacts> = {}): LessonFacts => ({ seen: newAccountLessons(), device: 'touch', paletteDefault: true, firstHandHoldsTools: true, ...over });
+/** A run just begun, the rider not yet steered. */
+function fresh(): State {
+  const state = runState();
+  state.rider.steer = { x: 0, y: 0 };
+  state.rider.vel = { x: 0, y: 0 };
+  state.rider.prev = { ...state.rider.pos };
+  state.run.overlay = null;
+  state.boss = null;
+  return state;
+}
+/** The state with a hand open: the rule reads its kind and its number alone. */
+function hand(handNo: number): State {
+  const state = fresh();
+  state.run.overlay = { kind: 'hand', handNo } as State['run']['overlay'];
+  return state;
+}
+function chest(stage: 'reveal' | 'choice' | 'summary', opened = FIRST): State {
+  const state = fresh();
+  state.run.overlay = { kind: 'chest', stage } as State['run']['overlay'];
+  state.stats.chests = opened;
+  return state;
+}
+function warning(): State {
+  const state = fresh();
+  warn(state, 0);
+  return state;
+}
+
+describe('the lessons\' words and their time', () => {
+  it('every lesson is a text key of the plan', () => {
+    for (const key of LESSONS) expect(hasWords(key), key).toBe(true);
+  });
+  it('the ride\'s time is the plan\'s, read by its name from the plan\'s own table', () => {
+    const seconds = rideCaptionSeconds();
+    expect(Number.isFinite(seconds) && seconds > 0).toBe(true);
+    const cells = planTable('SCREENS-run').tables.flatMap((t) => t.rows.flat());
+    expect(cells.some((cell) => cell.includes(RIDE_CAPTION) && Number(new RegExp(`${RIDE_CAPTION} = ([0-9.]+) s`).exec(cell)?.[1]) === seconds)).toBe(true);
+  });
+});
+
+describe('the ride\'s lesson', () => {
+  it('stands from the Ride, in the moment of the device that steers', () => {
+    for (const device of Object.keys(RIDE_MOMENTS) as RideDevice[]) {
+      const due = lessonNow(fresh(), facts({ device }));
+      expect(due).toEqual({ moment: RIDE_MOMENTS[device], keys: [device === 'mouse_point' ? RIDE_POINT : RIDE] });
+    }
+  });
+  it('goes as soon as the rider steers', () => {
+    const state = fresh();
+    expect(hasSteered(state)).toBe(false);
+    state.rider.steer = { x: FIRST, y: 0 };
+    expect(hasSteered(state)).toBe(true);
+    expect(lessonNow(state, facts())).toBeNull();
+    expect(lessonNow(fresh(), facts({ steered: true }))).toBeNull();
+    // What the app says outright stands over what the state shows.
+    expect(lessonNow(state, facts({ steered: false }))).not.toBeNull();
+  });
+  it('goes when its time has run, and not a tick before', () => {
+    const state = fresh();
+    const end = ticksOf(rideCaptionSeconds());
+    state.clock.tick = end - FIRST;
+    expect(lessonNow(state, facts())).not.toBeNull();
+    state.clock.tick = end;
+    expect(lessonNow(state, facts())).toBeNull();
+  });
+  it('is shown once: an account that has seen it, in either wording, is not shown it', () => {
+    for (const key of [RIDE, RIDE_POINT]) expect(lessonNow(fresh(), facts({ seen: [key] }))).toBeNull();
+  });
+  it('stands under no pause and on no ended run', () => {
+    const paused = fresh();
+    paused.run.pause = {} as State['run']['pause'];
+    expect(lessonNow(paused, facts())).toBeNull();
+    const ended = fresh();
+    ended.run.end = {} as State['run']['end'];
+    expect(lessonNow(ended, facts())).toBeNull();
+  });
+});
+
+describe('the first hand\'s lesson', () => {
+  it('stands on the run\'s first hand, the tools\' beside it where the layout holds both', () => {
+    expect(lessonNow(hand(FIRST), facts())).toEqual({ moment: HAND_MOMENTS.first, keys: [FIRST_CARD, CARD_TOOLS] });
+    expect(lessonNow(hand(FIRST), facts({ firstHandHoldsTools: false }))).toEqual({ moment: HAND_MOMENTS.first, keys: [FIRST_CARD] });
+  });
+  it('gives the tools\' lesson alone on the next hand where the first hand had no room for it', () => {
+    const next = FIRST + FIRST;
+    expect(lessonNow(hand(next), facts({ seen: [FIRST_CARD], firstHandHoldsTools: false }))).toEqual({ moment: HAND_MOMENTS.second, keys: [CARD_TOOLS] });
+    // A hand whose layout held no plate for it did not show it: it stands on the hand after, until it is seen.
+    expect(lessonNow(hand(next + FIRST), facts({ seen: [FIRST_CARD], firstHandHoldsTools: false }))).toEqual({ moment: HAND_MOMENTS.second, keys: [CARD_TOOLS] });
+    expect(lessonNow(hand(next), facts({ seen: [FIRST_CARD, CARD_TOOLS] }))).toBeNull();
+  });
+  it('is shown once: what was seen is not shown again, and the tools\' alone stands on a later run\'s first hand', () => {
+    expect(lessonNow(hand(FIRST), facts({ seen: [FIRST_CARD, CARD_TOOLS] }))).toBeNull();
+    expect(lessonNow(hand(FIRST), facts({ seen: [CARD_TOOLS] }))).toEqual({ moment: HAND_MOMENTS.first, keys: [FIRST_CARD] });
+    for (const firstHandHoldsTools of [true, false]) expect(lessonNow(hand(FIRST), facts({ seen: [FIRST_CARD], firstHandHoldsTools }))).toEqual({ moment: HAND_MOMENTS.second, keys: [CARD_TOOLS] });
+  });
+  it('is marked as seen when the hand closes, and only what a plate showed', () => {
+    const both = lessonNow(hand(FIRST), facts())!;
+    const all = (): boolean => true;
+    expect(lessonsOver(both, both, all)).toEqual([]);
+    expect(lessonsOver(both, lessonNow(fresh(), facts({ steered: true })), all)).toEqual([FIRST_CARD, CARD_TOOLS]);
+    expect(lessonsOver(both, null, (key) => key === FIRST_CARD)).toEqual([FIRST_CARD]);
+    expect(lessonsOver(null, both, all)).toEqual([]);
+  });
+  it('stays while the hand is open, whatever the clock and the rider', () => {
+    const state = hand(FIRST);
+    state.clock.tick = ticksOf(rideCaptionSeconds());
+    state.rider.steer = { x: FIRST, y: 0 };
+    expect(lessonNow(state, facts())?.moment).toBe(HAND_MOMENTS.first);
+  });
+});
+
+describe('the first chest\'s lesson', () => {
+  it('is the reveal\'s while the show plays and the summary\'s before Collect; a choice has none', () => {
+    expect(lessonNow(chest('reveal'), facts())).toEqual({ moment: CHEST_MOMENTS.reveal, keys: [FIRST_CHEST] });
+    expect(lessonNow(chest('summary'), facts())).toEqual({ moment: CHEST_MOMENTS.summary, keys: [CHEST_COLLECT] });
+    expect(lessonNow(chest('choice'), facts())).toBeNull();
+  });
+  it('stands on the run\'s first chest alone', () => {
+    for (const stage of ['reveal', 'summary'] as const) expect(lessonNow(chest(stage, FIRST + FIRST), facts())).toBeNull();
+  });
+  it('is shown once, each of its two', () => {
+    expect(lessonNow(chest('reveal'), facts({ seen: [FIRST_CHEST] }))).toBeNull();
+    expect(lessonNow(chest('summary'), facts({ seen: [FIRST_CHEST] }))?.keys).toEqual([CHEST_COLLECT]);
+    expect(lessonNow(chest('summary'), facts({ seen: [CHEST_COLLECT] }))).toBeNull();
+    expect(lessonNow(chest('reveal'), facts({ seen: [CHEST_COLLECT] }))?.keys).toEqual([FIRST_CHEST]);
+  });
+});
+
+describe('the first boss\'s lesson', () => {
+  it('stands through the warning of the run\'s first boss, in the words of the marks\' palette', () => {
+    expect(lessonNow(warning(), facts())).toEqual({ moment: BOSS_MOMENTS.marks, keys: [FIRST_BOSS] });
+    expect(lessonNow(warning(), facts({ paletteDefault: false }))).toEqual({ moment: BOSS_MOMENTS.alt, keys: [FIRST_BOSS_ALT] });
+  });
+  it('is over when the fight begins, and no later boss has it', () => {
+    const fight = warning();
+    fight.boss!.stage = 'fight';
+    fight.clock.tick = ticksOf(rideCaptionSeconds());
+    expect(lessonNow(fight, facts())).toBeNull();
+    const later = warning();
+    later.stats.bossStartTicks.push(later.clock.tick);
+    expect(lessonNow(later, facts())).toBeNull();
+  });
+  it('is shown once: either wording seen is the lesson seen', () => {
+    for (const key of [FIRST_BOSS, FIRST_BOSS_ALT]) for (const paletteDefault of [true, false]) expect(lessonNow(warning(), facts({ seen: [key], paletteDefault }))).toBeNull();
+  });
+  it('takes the place of the ride\'s lesson while the warning stands', () => {
+    expect(lessonNow(warning(), facts())?.keys).toEqual([FIRST_BOSS]);
+  });
+});
+
+describe('the binder of the lessons', () => {
+  const files = everyFile(SCREEN);
+  /** The state on which a carried moment's lesson is due. */
+  const stateOf: Record<string, () => State> = {
+    [RIDE_MOMENTS.touch]: fresh,
+    [HAND_MOMENTS.first]: () => hand(FIRST),
+    [HAND_MOMENTS.second]: () => hand(FIRST + FIRST),
+    [CHEST_MOMENTS.reveal]: () => chest('reveal'),
+    [CHEST_MOMENTS.summary]: () => chest('summary'),
+    [BOSS_MOMENTS.marks]: warning,
+  };
+  const shownKeys = (elements: Parameters<typeof platesOf>[0]): string[] =>
+    platesOf(elements).filter((p) => p.plate.hidden !== true).flatMap((p) => p.lines.filter((l) => l.hidden !== true).map((l) => l.text_key!));
+
+  it('is found by its file, and every carried file holds a lesson of the plan', () => {
+    expect(BINDERS[SCREEN]).toBe(bind);
+    expect(files.length).toBeGreaterThan(0);
+    for (const { file } of files) {
+      const held = lessonsOf(file.elements);
+      expect(held.length).toBeGreaterThan(0);
+      for (const key of held) expect(LESSONS).toContain(key);
+    }
+  });
+  it('on the state of its moment shows the lessons due, each on a plate of the file, and no other', () => {
+    for (const { moment, file } of files) {
+      const make = stateOf[moment];
+      if (make === undefined) continue;
+      const state = make();
+      const before = JSON.stringify(file);
+      const elements = boundBy(bind, SCREEN, file, state);
+      const due = lessonNow(state, shownFacts(file.elements));
+      if (due === null || due.moment !== moment) { expect(shownKeys(elements)).toEqual(due === null ? [] : due.keys.filter((k) => holdsLesson(file.elements, k))); continue; }
+      // Every lesson the rule calls for on this moment has its plate in this window and Text size.
+      for (const key of due.keys) expect(holdsLesson(file.elements, key), `${moment} ${file.shape} ${file.text_scale} ${key}`).toBe(true);
+      expect(shownKeys(elements).sort()).toEqual([...due.keys].sort());
+      expect(wordFaults(elements)).toEqual([]);
+      expect(JSON.stringify(file)).toBe(before);
+    }
+  });
+  it('the moments the rule names and the binder was given: every carried moment has a state', () => {
+    for (const moment of momentsOf(SCREEN)) expect(stateOf[moment], moment).toBeDefined();
+  });
+  it('hides every lesson once its moment is past or it was seen', () => {
+    for (const { file } of files) {
+      const state = fresh();
+      state.rider.steer = { x: FIRST, y: 0 };
+      expect(shownKeys(boundBy(bind, SCREEN, file, state))).toEqual([]);
+      const elements = structuredClone(file.elements);
+      show(elements, null);
+      expect(shownKeys(elements)).toEqual([]);
+      show(elements, { moment: file.screen, keys: lessonsOf(file.elements) });
+      expect(shownKeys(elements).sort()).toEqual(lessonsOf(file.elements).sort());
+    }
+  });
+  it('shows the run\'s own readings round the lesson', () => {
+    for (const { moment, file } of files) {
+      const make = stateOf[moment];
+      if (make === undefined) continue;
+      const state = make();
+      const health = named(boundBy(bind, SCREEN, file, state), 'health');
+      if (health === null || health.text_key === undefined) continue;
+      expect(words(health.text_key, health.vars)).toBe(words('run.hud.health', healthVars(state.rider)));
+    }
+  });
+  it('leaves a moment opened with no run as its file has it', () => {
+    for (const { file } of files) expect(boundBy(bind, SCREEN, file, null)).toEqual(file.elements);
+  });
+  it('is laid in the four windows with its lesson among the items', () => {
+    for (const window of WINDOWS) for (const moment of momentsOf(SCREEN)) {
+      const laid = inWindow(bind, SCREEN, moment, window, stateOf[moment]!());
+      expect(laid, `${moment} ${window}`).not.toBeNull();
+      expect(laid!.items.length).toBeGreaterThan(0);
+    }
+  });
+});

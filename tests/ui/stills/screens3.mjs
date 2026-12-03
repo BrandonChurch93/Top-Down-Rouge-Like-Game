@@ -1,6 +1,7 @@
 // Stills of the screens of package G3 in the four judged windows (config/showcase.json; the window rule LR515):
 //   node tests/ui/stills/screens3.mjs credits resume_panel        (no name: every screen of the list below)
-// Each moment of a screen's folder that the window's family has is opened from outside (window.game.openScreen:
+// At each Text size (100%, then the sizes the folders hold: `_t125`, `_t150` end the still's name), each
+// moment of a screen's folder that the window's family has is opened from outside (window.game.openScreen:
 // the file as carried, the lists' own sample) and drawn to out/work/stills/screens-3/<screen>/<moment>_<window>.png.
 // The build is made first if it is not there. Nothing is typed of the game: the windows are the config's, the
 // moments are the files of src/ui/layouts/<screen>/.
@@ -26,16 +27,24 @@ try {
     await p.page.goto(`${site.url}?mode=capture&window=${encodeURIComponent(name)}&scene=game`, { waitUntil: 'load' });
     await p.page.evaluate(() => window.showcase.ready);
     const family = (await p.page.evaluate(() => window.showcase.layout())).family;
-    for (const screen of screens) {
-      const moments = [...new Set(readdirSync(at(`src/ui/layouts/${screen}`)).filter((f) => f.endsWith(`_${family}.json`)).map((f) => f.slice(0, -`_${family}.json`.length)))];
-      if (moments.length === 0) missed.push(`${screen}: no file of the family ${family} (${name})`);
-      for (const moment of moments) {
-        await p.page.evaluate(([s, m]) => window.showcase.openScreen(s, m), [screen, moment]);
-        await p.page.evaluate(() => window.showcase.renderGame());
-        const bytes = pngBytes(await p.page.evaluate(() => window.showcase.gamePng()));
-        mkdirSync(at(`${OUT}/${screen}`), { recursive: true });
-        writeFileSync(at(`${OUT}/${screen}/${moment}_${name}.png`), bytes);
-        made += 1;
+    // The Text sizes: the size the page opens at (no suffix), then each size the folders hold files for
+    // (`_t125`: the setting text_size_pct of 125), read from the files' own names.
+    const sizes = ['', ...new Set(screens.flatMap((screen) => readdirSync(at(`src/ui/layouts/${screen}`)).map((f) => /_(t[0-9]+)\.json$/.exec(f)?.[1]).filter((t) => t !== undefined)))].sort();
+    for (const size of sizes) {
+      if (size !== '') await p.page.evaluate((pct) => window.showcase.setTextSize(pct), Number(size.slice(1)));
+      const tail = size === '' ? '' : `_${size}`;
+      for (const screen of screens) {
+        const end = `_${family}${tail}.json`;
+        const moments = [...new Set(readdirSync(at(`src/ui/layouts/${screen}`)).filter((f) => f.endsWith(end)).map((f) => f.slice(0, -end.length)))];
+        if (moments.length === 0 && size === '') missed.push(`${screen}: no file of the family ${family} (${name})`);
+        for (const moment of moments) {
+          await p.page.evaluate(([s, m]) => window.showcase.openScreen(s, m), [screen, moment]);
+          await p.page.evaluate(() => window.showcase.renderGame());
+          const bytes = pngBytes(await p.page.evaluate(() => window.showcase.gamePng()));
+          mkdirSync(at(`${OUT}/${screen}`), { recursive: true });
+          writeFileSync(at(`${OUT}/${screen}/${moment}_${name}${tail}.png`), bytes);
+          made += 1;
+        }
       }
     }
     if (p.faults.length > 0) missed.push(`${name}: ${p.faults.join(' | ')}`);

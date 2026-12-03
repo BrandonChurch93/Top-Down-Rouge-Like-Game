@@ -5,14 +5,17 @@
 import { count, each, kids, named, setText } from '../bind';
 import type { Binder } from '../bind';
 import type { LayoutElement } from '../layouts';
-import { fusions, levels, relics, weapons } from '../../data/index';
-import { nameOf } from '../words';
+import { fusions, levels, planTable, relics, weapons } from '../../data/index';
+import { hasWords, nameOf } from '../words';
 import { saveA } from './fixtures/account';
 
 export const screens = ['codex_armoury'] as const;
 
-/** What the tab shows: the wallet, the found weapons revealed, the evolved forms and fusions made, the found weapons bought. */
-export interface ArmouryView { wallet: number; revealed: readonly string[]; made: readonly string[]; bought: readonly string[] }
+/**
+ * What the tab shows: the wallet, the found weapons revealed, the evolved forms and fusions made, the found
+ * weapons bought, and the entry whose detail is open (left out: the entry the file was composed with).
+ */
+export interface ArmouryView { wallet: number; revealed: readonly string[]; made: readonly string[]; bought: readonly string[]; chosen?: string }
 
 /**
  * The view shown until the save exists. PICK (game-plan/SCREENS-menus.md l.476, "No singles or found weapons
@@ -22,15 +25,6 @@ export function shownView(): ArmouryView {
   const a = saveA();
   return { wallet: a.wallet, revealed: a.revealed, made: a.made, bought: a.bought };
 }
-
-/**
- * The entries whose detail the lists composed, each with its moment: a file holds the detail of one entry,
- * and the parts of a detail differ from entry to entry (a material, one recipe or several, a notice).
- * NOT WHOLE (see work/reports/screens_helper_3.md): an entry pressed that is not one of these has no layout.
- */
-export const DETAILS: Readonly<Record<string, string>> = { greatsword: 'early', pyre_nova: 'later_reveal', unbroken_charge: 'sections_scrolled' };
-/** The moment that shows an entry's detail, or null where the lists composed none. */
-export const armouryMoment = (chosen: string): string | null => DETAILS[chosen] ?? null;
 
 const OPENED = 'Opened by';
 const REVEAL = /^Reveal in (\w+) level (\d+)/;
@@ -61,6 +55,79 @@ export function relicOf(weapon: string): string {
   return hit;
 }
 const isEvolved = (id: string): boolean => Object.keys(weapons).some((w) => evolvedOf(w) === id);
+/** The weapon of an evolved form. */
+export const weaponOf = (evolved: string): string | null => Object.keys(weapons).find((w) => evolvedOf(w) === evolved) ?? null;
+/** The weapons, in the plan's order of them. */
+export const baseWeapons = (): string[] => Object.keys(weapons).sort((a, b) => (weapons[a]?.number ?? 0) - (weapons[b]?.number ?? 0));
+/** The weapons a relic evolves, in the plan's order of the weapons. */
+export const evolvesOf = (relic: string): string[] => baseWeapons().filter((w) => relicOf(w) === relic);
+
+/** The four sections, in the order the tab shows them, and every entry of each. */
+export type Section = 'weapon' | 'evolved' | 'relic' | 'fusion';
+export function sectionOf(id: string): Section | null {
+  if (id in weapons) return 'weapon';
+  if (isEvolved(id)) return 'evolved';
+  if ((relics.order as readonly string[]).includes(id)) return 'relic';
+  if (id in fusions) return 'fusion';
+  return null;
+}
+export function entries(): string[] {
+  const base = baseWeapons();
+  return [...base, ...base.map(evolvedOf), ...relics.order, ...Object.keys(fusions)];
+}
+/** A recipe a detail shows in a box: a weapon's evolution, or a fusion. */
+export type Recipe = { kind: 'evolve'; id: string } | { kind: 'fuse'; id: string };
+/**
+ * The recipes of an entry's detail (game-plan/SCREENS-menus.md l.503, "Base entries link to their matching
+ * relic and evolved form"; the fusion in the fusion section): a weapon's evolution and the fusion it is a
+ * parent of; an evolved form's own recipe; the evolution of each weapon a relic evolves; a fusion's own.
+ */
+export function recipesOf(id: string): Recipe[] {
+  const section = sectionOf(id);
+  if (section === 'weapon') return [{ kind: 'evolve', id }, ...Object.keys(fusions).filter((f) => fusions[f]!.parents.includes(id)).map((f): Recipe => ({ kind: 'fuse', id: f }))];
+  if (section === 'evolved') return [{ kind: 'evolve', id: weaponOf(id)! }];
+  if (section === 'relic') return evolvesOf(id).map((w): Recipe => ({ kind: 'evolve', id: w }));
+  if (section === 'fusion') return [{ kind: 'fuse', id }];
+  return [];
+}
+
+/**
+ * The three details the lists composed, by their boxes: one evolution (Greatsword's, `early`), an evolution
+ * and a second recipe (Pyre Nova's, `later_reveal`), one fusion (Unbroken Charge's, `sections_scrolled`).
+ * RULING (the lead, Dec 3, 1:37 AM MT): an entry with no composed detail is shown on the boxes of the composed
+ * detail of its own kind. An entry goes to the detail that holds a box for each of its recipes; a relic that
+ * evolves two weapons takes the second box of Pyre Nova's detail for its second evolution.
+ */
+export const SHAPES = { evolve: 'early', two: 'later_reveal', fuse: 'sections_scrolled' } as const;
+/** The moment that shows an entry's detail, or null for what is no entry of the Armoury. */
+export function armouryMoment(chosen: string): string | null {
+  const recipes = recipesOf(chosen);
+  if (recipes.length === 0) return null;
+  if (recipes.length > 1) return SHAPES.two;
+  return recipes[0]!.kind === 'fuse' ? SHAPES.fuse : SHAPES.evolve;
+}
+
+const ELEMENT = 'Element';
+const WEAPON = 'Weapon';
+/** The key of a weapon's material (the plan's table of the weapons, GAME-PLAN-systems.md l.142), or null for what has none written. */
+export function materialKey(id: string): string | null {
+  if (!(id in weapons)) return null;
+  for (const table of planTable('GAME-PLAN-systems').tables) {
+    const [w, e] = [table.header.indexOf(WEAPON), table.header.indexOf(ELEMENT)];
+    if (w < 0 || e < 0) continue;
+    const row = table.rows.find((r) => r[w] === nameOf(id));
+    if (row !== undefined) return `card.element.${row[e]!.toLowerCase()}`;
+  }
+  return null;
+}
+const RELIC = /^relic_/;
+/** The key of an entry's words in the detail: the card's own description of it. */
+export function wordsKey(id: string): string {
+  const section = sectionOf(id);
+  const key = section === 'relic' ? `card.relic.${id.replace(RELIC, '')}.desc` : `card.${section}.${id}.desc`;
+  if (!hasWords(key)) throw new Error(`The text holds no words of the Armoury's entry "${id}" (${key}).`);
+  return key;
+}
 /** Whether the account has met an entry: a found weapon once revealed, an evolved form or a fusion once made, every other weapon and every relic from the start. */
 export function isMet(view: ArmouryView, id: string): boolean {
   if (foundAt(id) !== null) return view.revealed.includes(id);
@@ -114,23 +181,106 @@ export function wear(tile: LayoutElement, head: string, sample: LayoutElement): 
 export function show(elements: LayoutElement[], view: ArmouryView): void {
   setText(named(elements, 'wallet'), count(view.wallet));
   const tiles = tilesOf(elements);
-  const chosen = chosenIn(elements);
+  const sample = chosenIn(elements);
+  const chosen = view.chosen ?? sample;
   if (chosen !== null && !isMet(view, chosen)) throw new Error(`The Armoury's layouts hold no detail of an entry not met ("${chosen}").`);
+  if (chosen !== sample && (sample === null || armouryMoment(chosen!) !== armouryMoment(sample))) {
+    throw new Error(`The Armoury's detail of "${chosen}" is the moment ${chosen === null ? null : armouryMoment(chosen)}, not this file's (the detail of "${sample}").`);
+  }
   const dark = structuredClone(tiles.find((t) => isDark(t.tile))?.tile ?? null);
-  const open = structuredClone(tiles.find((t) => !isDark(t.tile) && t.id !== chosen)?.tile ?? null);
+  const open = structuredClone(tiles.find((t) => !isDark(t.tile) && t.id !== sample)?.tile ?? null);
+  // The look of the chosen tile goes from the file's entry to the view's.
+  const from = tiles.find((t) => t.id === sample)?.tile as Loose | undefined;
+  const look = from === undefined ? null : { part: from.part, effect: from['effect'] };
+  if (chosen !== sample && from !== undefined) {
+    if (open === null) throw new Error("The Armoury's layout holds no sample tile of an entry met to take the chosen look off by.");
+    from.part = open.part;
+    delete from['effect'];
+  }
   for (const { tile, id } of tiles) {
     const met = isMet(view, id);
     if (met !== isDark(tile)) continue;
-    const sample = met ? open : dark;
-    if (sample === null) throw new Error(`The Armoury's layout holds no sample tile ${met ? 'of an entry met' : 'of an entry not met'} to show "${id}" by.`);
+    const worn = met ? open : dark;
+    if (worn === null) throw new Error(`The Armoury's layout holds no sample tile ${met ? 'of an entry met' : 'of an entry not met'} to show "${id}" by.`);
     const head = met ? nameOf(id) : `${UNMET}${id}`;
     tile.name = `${TILE}${head}`;
-    wear(tile, head, sample);
+    wear(tile, head, worn);
   }
+  if (chosen !== sample && look !== null) {
+    const to = tiles.find((t) => t.id === chosen)?.tile as Loose | undefined;
+    if (to !== undefined) { to.part = look.part; if (look.effect !== undefined) to['effect'] = look.effect; }
+  }
+  if (chosen !== null && sample !== null && chosen !== sample) retarget(elements, sample, chosen);
   showDetail(elements, view, chosen);
 }
 
+const HEAD_KEY = { evolve: 'menu.codex.section_evolved', fuse: 'menu.codex.section_fusions' } as const;
+const RECIPE_EVOLVE = 'menu.codex.recipe_evolve';
+const BOX = /^(?:tile )?(evolve|fuse) (\w+) /;
+const art = (el: LayoutElement | undefined, id: string): void => {
+  if (el?.picture !== undefined) el.picture = el.picture.replace(ART, (whole, was: string) => whole.replace(was, id));
+};
+/** The pictures of a recipe's three links: what goes in, what goes in with it, what comes out. */
+const linksOf = (recipe: Recipe): [string, string, string] =>
+  recipe.kind === 'evolve' ? [recipe.id, relicOf(recipe.id), evolvedOf(recipe.id)] : [fusions[recipe.id]!.parents[0]!, fusions[recipe.id]!.parents[1]!, recipe.id];
+/**
+ * Give the detail of a file composed for one entry to another entry of its shape: its picture, its name, its
+ * material (left out where the plan writes none: an evolved form, a relic, a fusion), its words, and each box
+ * renamed to the recipe it now shows. showDetail then fills the boxes' words from the data by those names.
+ */
+function retarget(elements: LayoutElement[], sample: string, chosen: string): void {
+  const detail = named(elements, 'detail');
+  if (detail === null) return;
+  const portrait = kids(detail).find((k) => k.name === `${TILE}${nameOf(sample)}${PICTURE}`);
+  if (portrait !== undefined) {
+    portrait.name = `${TILE}${nameOf(chosen)}${PICTURE}`;
+    for (const k of kids(portrait)) { k.name = k.name.replace(nameOf(sample), nameOf(chosen)); art(k, chosen); }
+  }
+  const title = named([detail], 'entry name');
+  if (title !== null) title.vars = { ...title.vars, item_caps: nameOf(chosen).toUpperCase() };
+  const material = named([detail], 'entry material');
+  if (material !== null) {
+    const key = materialKey(chosen);
+    if (key === null) material.hidden = true; else { delete material.hidden; material.text_key = key; }
+  }
+  const body = named([detail], 'entry words');
+  if (body !== null) body.text_key = wordsKey(chosen);
+  // The boxes of the file, in its order, each with the recipe it was composed for.
+  const boxes: Recipe[] = [];
+  for (const el of each([detail])) {
+    const hit = BOX.exec(el.name);
+    if (hit !== null && !boxes.some((b) => b.kind === hit[1] && b.id === hit[2])) boxes.push({ kind: hit[1] as Recipe['kind'], id: hit[2]! });
+  }
+  const recipes = recipesOf(chosen);
+  if (recipes.length > boxes.length) throw new Error(`The Armoury's detail holds ${boxes.length} boxes; "${chosen}" has ${recipes.length} recipes.`);
+  boxes.forEach((was, at) => {
+    const now = recipes[at];
+    const [old, tiled] = [`${was.kind} ${was.id} `, `${TILE}${was.kind} ${was.id} `];
+    for (const el of each([detail])) {
+      if (!el.name.startsWith(old) && !el.name.startsWith(tiled)) continue;
+      if (now === undefined) { el.hidden = true; continue; }
+      const rest = el.name.slice(el.name.startsWith(old) ? old.length : tiled.length);
+      el.name = `${el.name.startsWith(old) ? '' : TILE}${now.kind} ${now.id} ${rest}`;
+      for (const k of kids(el)) if (k.name.startsWith(old)) k.name = `${now.kind} ${now.id} ${k.name.slice(old.length)}`;
+      if (rest === 'head') el.text_key = HEAD_KEY[now.kind];
+      const link = /^link (\d)$/.exec(rest);
+      if (link !== null) art(kids(el).find((k) => k.picture !== undefined), linksOf(now)[Number(link[1]) - 1]!);
+      // A box composed for a fusion that now shows an evolution: its two lines take the evolution's own words.
+      if (now.kind === 'evolve' && was.kind === 'fuse') {
+        if (rest === 'line 1') { delete el.text_key; delete el.vars; el.name_id = evolvedOf(now.id); }
+        if (rest === 'line 2') { el.text_key = RECIPE_EVOLVE; el.vars = {}; }
+        if (link !== null && isDark(el)) {
+          const lit = kids(detail).find((k) => BOX.test(k.name) && k.name.startsWith(TILE) && !isDark(k));
+          if (lit !== undefined) wear(el, el.name.slice(TILE.length), lit);
+        }
+      }
+    }
+  });
+}
+
 const RECIPE_FUSE = 'menu.codex.recipe_fuse';
+const UNMET_KEY = 'menu.codex.unmet';
+const HINT_FUSE = 'menu.codex.hint_fuse';
 /** The detail of the chosen entry: its recipes' names, the notice of a weapon revealed and not bought, the next weapon to find. */
 function showDetail(elements: LayoutElement[], view: ArmouryView, chosen: string | null): void {
   const detail = named(elements, 'detail');
@@ -158,6 +308,11 @@ function showDetail(elements: LayoutElement[], view: ArmouryView, chosen: string
       if (made && el.name_id === undefined && el.vars === undefined && a !== undefined && b !== undefined) {
         if (line === '1') { delete el.text_key; el.name_id = fusion; }
         else { el.text_key = RECIPE_FUSE; el.vars = { weapon_a: nameOf(a), weapon_b: nameOf(b) }; }
+      }
+      // A fusion not made that the file composed as made: the dark words stand where its name and recipe stood.
+      if (!made) {
+        if (line === '1') { delete el.name_id; el.text_key = UNMET_KEY; }
+        else { el.text_key = HINT_FUSE; delete el.vars; }
       }
     }
     const link = /^tile fuse (\w+) link (\d)$/.exec(el.name);

@@ -118,5 +118,9 @@
     "met": [],
     "slain": {},
     "bestiary_source": "UNKNOWN: no list or plan line states what Save B has met; no Bestiary moment is composed for it."
+  },
+  "new_account": {
+    "source": "game-plan/SCREENS-run.md l.885 (Screen 15): each caption is shown once, the first time its moment is reached; game-plan/GAME-PLAN-exact-rules.md I2. A new account has seen none.",
+    "lessons_seen": []
   }
 }
