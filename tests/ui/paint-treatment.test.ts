@@ -335,3 +335,22 @@ describe('a word of a treatment in one colour wears its row\'s shadow', () => {
     expect(paint.softOf(null, unit)).toBeNull();
   });
 });
+
+describe('a word whose lines are told, and its letter spacing', () => {
+  let paint: typeof import('../../src/ui/paint');
+  beforeAll(async () => {
+    if (typeof navigator === 'undefined') Object.defineProperty(globalThis, 'navigator', { value: { userAgent: '' }, configurable: true });
+    paint = await import('../../src/ui/paint');
+  });
+  const item = { lines: 2, sizePx: 20 };
+  it('the page wraps a word of more lines than one by its room, a told one never', () => {
+    expect(paint.layingOf(item)).toEqual({ wrap: true, many: true, spacing: 0 });
+    expect(paint.layingOf({ ...item, told: true })).toEqual({ wrap: false, many: true, spacing: 0 });
+    expect(paint.layingOf({ ...item, lines: 1 })).toEqual({ wrap: false, many: false, spacing: 0 });
+  });
+  it('the letter spacing is the word\'s tracking, in em of its size', () => {
+    const tracking = 1 / 32;
+    expect(paint.layingOf({ ...item, tracking }).spacing).toBe(tracking * item.sizePx);
+    expect(paint.layingOf({ ...item, sizePx: item.sizePx * 2, tracking }).spacing).toBe(tracking * item.sizePx * 2);
+  });
+});

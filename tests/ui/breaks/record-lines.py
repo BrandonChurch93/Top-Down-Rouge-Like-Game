@@ -115,8 +115,8 @@ def write_fixture(rows, counts):
     head = dict(_note=made + ' The lines research/round7/compose/dk/measure.py gives every string of the carried layouts that it or the page sets on two lines or more, '
                 'by the path of research/round7/compose/compose.py (text_html, glue_last). A row: the element\'s keys the path reads, its box\'s width and height, '
                 'the shape and Text size of its file, the words, the record\'s lines; `differs` where the page broke them otherwise before the port; `n` how many '
-                'elements of the carried files the row stands for; `screen` the first of them. `how`: sentence, hl, dot (dk/measure.py broken), or icon: the words '
-                'beside an icon, which the tool hands a browser as they are, laid here by the record\'s breaker in the room the icon leaves (a square of the icon\'s height and the gap).',
+                'elements of the carried files the row stands for; `screen` the first of them. `how`: sentence, hl or dot (dk/measure.py broken). Words beside an icon '
+                'have no row: the tool does not know their room and hands a browser the words as they are (compose.py l.1392).',
                 command='node tests/ui/breaks/page-lines.mjs && DK_COMPOSE=/tmp/rec DK_REPO=$PWD python3 tests/ui/breaks/record-lines.py --fixture',
                 record=dict(file='research/round7/compose/dk/measure.py', last_commit=sha),
                 names=dict(all=len(names - {''}), of_two_words=sum(1 for n in names if ' ' in n), hyphened=sum(1 for n in names if re.search(r'[A-Za-z]-[A-Za-z]', n))),
@@ -128,7 +128,9 @@ def write_fixture(rows, counts):
 
 
 def wordsOf(lines): return [[q for q in l.replace(WJ, '').replace(NBSP, ' ').split() if q not in SEP] for l in lines]
-def key(text, w, s, n): return (text, round(w, 2), round(s, 3), n)
+def key(text, w, s, n):
+    # by its letters: a word whose lines are told carries line ends for blanks and no separator dot at a line's end
+    return (''.join(q for q in text.replace(WJ, '').replace(NBSP, ' ').split() if q not in SEP), round(w, 2), round(s, 3), n)
 
 
 def main():
@@ -156,9 +158,10 @@ def main():
             if rec is None: n['room not known here'] += 1; why[how] += 1; continue
             if len(rec) > 1 or len(g['page']) > 1:
                 n['on two lines or more by either'] += 1
-                r = row_of(el, e['text'], f['shape'], ts, rec, how, f['screen']); rk = json.dumps([r['el'], r['shape'], r['text_scale'], r['text']], sort_keys=True)
-                r = rows.setdefault(rk, r); r['n'] = r.get('n', 0) + 1
-                if wordsOf(rec) != wordsOf(g['page']): r['differs'] = True
+                if how != 'icon':          # no row for words beside an icon: the tool does not know that room (compose.py l.1392, room_w None)
+                    r = row_of(el, e['text'], f['shape'], ts, rec, how, f['screen']); rk = json.dumps([r['el'], r['shape'], r['text_scale'], r['text']], sort_keys=True)
+                    r = rows.setdefault(rk, r); r['n'] = r.get('n', 0) + 1
+                    if wordsOf(rec) != wordsOf(g['page']): r['differs'] = True
             if wordsOf(rec) == wordsOf(g['page']): continue
             kind = ('more lines by the record' if len(rec) > len(g['page']) else 'more lines by the page' if len(rec) < len(g['page']) else 'the same count, other breaks')
             other.add(k); n['BREAK OTHERWISE'] += 1; screens[f['screen']][kind] += 1; why[f'{how}: {kind}'] += 1; shapes[f"{f['shape']} x{ts:g}"] += 1
@@ -166,6 +169,9 @@ def main():
         n['words drawn that no element of the file answers to'] += sum(len(v) for k, v in page.items() if k not in asked)
         n['of the words drawn, break otherwise'] += sum(len(page[k]) for k in other)
         n['words drawn on two lines or more'] += sum(1 for it in f['items'] if len(it['page']) > 1)
+        n['words drawn with their lines told'] += sum(1 for it in f['items'] if it.get('told'))
+        # a told line the canvas finds wider than its room (the painter then draws the word smaller): the canvas's width and the trailing letter spacing against the room, px
+        n['told and wider than the room on the canvas'] += sum(1 for it in f['items'] if it.get('told') and it['wide'] + it.get('spacing', 0) > it['widthPx'] + 1e-6)
     os.makedirs('out/work/breaks', exist_ok=True)
     json.dump(out, open('out/work/breaks/differ.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
     if fixture:

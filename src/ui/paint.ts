@@ -119,6 +119,18 @@ export function wordPlace(rect: Rect, align: 'left' | 'center' | 'right', valign
   return { x: Math.round(x), y: Math.round(top - box.top * fit) };
 }
 
+/** How a word's lines are made and its letters spaced. */
+export interface Laying { /** The page breaks the lines itself, at the room's width. */ wrap: boolean; /** The word may stand on more lines than one. */ many: boolean; /** Between the letters, in px of the word's size (0: none). */ spacing: number }
+/**
+ * A word whose lines are told (`told`: the line ends in its text are the record's, src/ui/line-break.ts) is not
+ * wrapped by the page: the canvas would break it by its own measure, at other places. Its letter spacing is its
+ * `tracking`, in em of its size (styles.json `tracking_em`, compose.py l.944 `letter-spacing`).
+ */
+export function layingOf(item: { lines: number; sizePx: number; told?: true; tracking?: number }): Laying {
+  const many = item.lines > 1;
+  return { wrap: many && item.told !== true, many, spacing: (item.tracking ?? 0) * item.sizePx };
+}
+
 /** A shadow of the styles as the canvas casts one: its lengths times `unit` (the word's size for em, the layout's unit for its px), its reach and the way it falls. */
 export interface Soft { color: number; alpha: number; blur: number; distance: number; angle: number }
 export function softOf(shadow: Shadow | null, unit: number): Soft | null {
@@ -521,9 +533,9 @@ export class ScreenPainter {
 
   /** A copy of a word's letters in one colour, with a stroke of that colour and a soft shadow where given: a layer of its treatment. From the pool like any word. */
   private copy(item: Item & { kind: 'text' }, layer: string, paint: Paint, stroke: number, shadow: Shadow | null): Text {
-    const wrap = item.lines > 1;
+    const { wrap, spacing } = layingOf(item);
     const face = this.kit.face();
-    const label = JSON.stringify([item.text, Math.round(item.sizePx), item.weight, layer, paint.color, stroke, shadow, wrap ? Math.round(item.rect.width) : 0, item.align, item.lineHeight, face]);
+    const label = JSON.stringify([item.text, Math.round(item.sizePx), item.weight, layer, paint.color, stroke, shadow, wrap ? Math.round(item.rect.width) : 0, item.align, item.lineHeight, face, spacing]);
     let text = this.pool.get(label)?.pop();
     if (!text) {
       const soft = softOf(shadow, item.sizePx);
@@ -531,7 +543,7 @@ export class ScreenPainter {
         text: item.text,
         style: {
           fontFamily: face, fontSize: Math.max(1, item.sizePx), fontWeight: String(item.weight) as '700', fill: paint.color,
-          align: item.align, wordWrap: wrap, wordWrapWidth: Math.max(1, item.rect.width), lineHeight: Math.max(1, item.sizePx * Math.max(item.lineHeight, 1)),
+          align: item.align, wordWrap: wrap, wordWrapWidth: Math.max(1, item.rect.width), lineHeight: Math.max(1, item.sizePx * Math.max(item.lineHeight, 1)), letterSpacing: spacing,
           ...(stroke > 0 ? { stroke: { color: paint.color, width: stroke } } : {}),
           // The canvas is made wider by the shadow's reach, so its soft edge is not cut.
           ...(soft !== null ? { dropShadow: soft, padding: Math.ceil(soft.blur + soft.distance) } : {}),
@@ -549,19 +561,19 @@ export class ScreenPainter {
 
   /** A word of the screen, from the pool where one like it lies there. Open to a test, which has no canvas to measure a word on. */
   protected word(item: Item & { kind: 'text' }): Text {
-    const wrap = item.lines > 1;
+    const { wrap, many, spacing } = layingOf(item);
     const face = this.kit.face();
     // A word of a treatment with a fill is filled with its ramp; any other with its one colour.
     const name = treatmentOf(item);
     const dress: Dress | null = treatmentDress(name);
     // A word of a treatment in one colour wears that row's shadow, its lengths the layout's (compose.py l.1513, `text-shadow`).
     const cast = dress === null && item.unit !== undefined ? softOf(treatmentShadow(name), item.unit) : null;
-    const label = JSON.stringify([item.text, Math.round(item.sizePx), item.weight, dress !== null ? name : item.color.color, wrap ? Math.round(item.rect.width) : 0, item.align, item.lineHeight, face, cast]);
+    const label = JSON.stringify([item.text, Math.round(item.sizePx), item.weight, dress !== null ? name : item.color.color, wrap ? Math.round(item.rect.width) : 0, item.align, item.lineHeight, face, cast, spacing]);
     let text = this.pool.get(label)?.pop();
     if (!text) {
       const style = new TextStyle({
         fontFamily: face, fontSize: Math.max(1, item.sizePx), fontWeight: String(item.weight) as '700', fill: item.color.color,
-        align: item.align, wordWrap: wrap, wordWrapWidth: Math.max(1, item.rect.width), lineHeight: Math.max(1, item.sizePx * Math.max(item.lineHeight, 1)),
+        align: item.align, wordWrap: wrap, wordWrapWidth: Math.max(1, item.rect.width), lineHeight: Math.max(1, item.sizePx * Math.max(item.lineHeight, 1)), letterSpacing: spacing,
       });
       // Measured before the shadow is told: the canvas counts a shadow's reach to the word's width and height.
       const laid = CanvasTextMetrics.measureText(item.text, style);
@@ -575,8 +587,9 @@ export class ScreenPainter {
     }
     text.scale.set(1);
     const box = this.boxOf(text);
-    const letters = text.width - (box.spare ?? 0);
-    const fit = Math.min(1, item.rect.width > 0 ? item.rect.width / Math.max(1, letters) : 1, wrap && item.rect.height > 0 ? Math.max(item.rect.height, item.sizePx * item.lines) / Math.max(1, box.height) : 1);
+    // A browser counts the letter spacing after a line's last letter to the line (dk/measure.py `width`); the canvas does not.
+    const letters = text.width - (box.spare ?? 0) + spacing;
+    const fit = Math.min(1, item.rect.width > 0 ? item.rect.width / Math.max(1, letters) : 1, many && item.rect.height > 0 ? Math.max(item.rect.height, item.sizePx * item.lines) / Math.max(1, box.height) : 1);
     text.scale.set(fit);
     const at = wordPlace(item.rect, item.align, item.valign, letters * fit, box, fit);
     text.position.set(at.x, at.y);

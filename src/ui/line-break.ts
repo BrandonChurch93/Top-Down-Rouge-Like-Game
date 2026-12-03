@@ -595,10 +595,20 @@ const KEPT = 4096;
  * and a Text size: the breaker's, the sentence's end, the even break, the line rule, the names kept whole, the
  * last two words paired, the separator dot not drawn at a line's end. Null where the element's words stand on
  * one line by the file (the composer does not wrap them), where its style, box or room is not known, or while
- * the widths' table has not come (own-words.ts `widthsOwed`); the page then wraps as it did.
+ * the widths' table has not come (own-words.ts `widthsOwed`), or where an icon stands beside the words (the
+ * record's tool does not know that room; the painter does); the page then wraps as it did.
  * A line holds the string's own letters: a no-break space the string carries stays, a word joiner is left out.
  */
 export function linesTold(el: LayoutElement, file: Pick<LayoutFile, 'shape' | 'text_scale'>, said: string): string[] | null {
+  return told(el, file, said, false);
+}
+
+/** The breaker alone, with none of the record's rules on top (dk/measure.py `wrap`): what a browser makes of the words in the same room. For a proof's control. */
+export function linesFallen(el: LayoutElement, file: Pick<LayoutFile, 'shape' | 'text_scale'>, said: string): string[] | null {
+  return told(el, file, said, true);
+}
+
+function told(el: LayoutElement, file: Pick<LayoutFile, 'shape' | 'text_scale'>, said: string, alone: boolean): string[] | null {
   const e: Told = el;
   const lines = e.lines ?? 1;
   if (!(lines > 1 || (file.text_scale > 1 && grows(e)))) return null;          // compose.py l.936: these words do not wrap
@@ -615,24 +625,24 @@ export function linesTold(el: LayoutElement, file: Pick<LayoutFile, 'shape' | 't
     : e.role === 'stepper' ? Math.min(height, shape.sizes.stepper.h) : 0);
   const left = typeof pad === 'number' ? pad : pad[0] ?? 0;
   const right = typeof pad === 'number' ? pad : pad[1] ?? left;
+  // compose.py l.1391: with an icon beside the words (or a padlock, in a state that shows one) the tool does not know the
+  // room; it hands a browser the words as they are and they break as they fall in what the icon leaves. So does the page:
+  // the painter knows its icon's picture and wraps the words in the room that leaves (src/ui/beside.ts `wordsRoom`).
   const state = e.state === undefined ? undefined : S.states?.[e.state];
-  const icon = e.icon !== undefined || (typeof state === 'object' && state.padlock === true && e.padlock !== false);
-  // compose.py l.1391: an icon beside the words takes its height (and as much across: a square) and its gap from the room;
-  // the tool then hands a browser the words as they are (room_w None), so they break as they fall in what is left.
-  const taken = !icon || e.icon_side === 'top' ? 0 : (e.icon_h ?? Math.round(height * 50) / 100) + (e.gap ?? R.label_inset_pt);
-  const room = width - left - right - taken;
+  if (e.icon !== undefined || (typeof state === 'object' && state.padlock === true && e.padlock !== false)) return null;
+  const room = width - left - right;
   const pairs = R.pair_last_word;
   const pair = pairs === 'all' || (pairs === true && (e.align ?? 'center') === 'center');
-  const how = icon || !(room > 0) ? null : e.break ?? (R.sentence_first === true ? 'sentence' : null);
-  const dot = !icon && R.separator_dot_rule === true && room > 0 && (said.includes(DOTS[0]!) || said.includes(DOTS[1]!));
+  const how = !alone && room > 0 ? e.break ?? (R.sentence_first === true ? 'sentence' : null) : null;
+  const dot = !alone && R.separator_dot_rule === true && room > 0 && (said.includes(DOTS[0]!) || said.includes(DOTS[1]!));
   const cap = how !== null || dot ? lineCap(e.lines, e.break, height, size * (e.line_height ?? LINE_HEIGHT)) : null;
-  const key = [e.style, e.weight, e.tracking_em, size, room, how, (e.hl ?? []).join('\u0001'), pair, dot, cap, icon, said].join('\u0002');
+  const key = [e.style, e.weight, e.tracking_em, size, room, how, (e.hl ?? []).join('\u0001'), pair, dot, cap, alone, said].join('\u0002');
   const had = known.get(key);
   if (had !== undefined) return had;
   const w: Measure = (line, hangs) => measure(line, size, hangs);
   const fallen = (): string[] => lay(clean(said), w, room)[1].map(([l]) => bare(l));
   let out: string[];
-  if (icon || (how === null && !dot && (!pair || !(room > 0)))) out = fallen();
+  if (alone || (how === null && !dot && (!pair || !(room > 0)))) out = fallen();
   else {
     let laid: Laid | null = null;
     try {

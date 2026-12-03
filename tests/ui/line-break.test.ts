@@ -7,7 +7,7 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it, vi } from 'vitest';
 import made from '../../src/ui/line-break-rules.json';
 import type { LayoutElement, LayoutFile } from '../../src/ui/layouts';
-import { catalogueNames, linesTold } from '../../src/ui/line-break';
+import { catalogueNames, linesFallen, linesTold } from '../../src/ui/line-break';
 import { widths } from '../../src/ui/own-words';
 
 interface Row { screen: string; shape: LayoutFile['shape']; text_scale: number; how: string; el: LayoutElement; text: string; lines: string[]; differs?: boolean; n: number }
@@ -71,9 +71,8 @@ describe('the lines of a word by the record\'s rules (src/ui/line-break.ts)', ()
     const moved = [first.slice(0, cut), first.slice(cut + 1) + ' ' + row.lines[1]!, ...row.lines.slice(2)];
     expect(moved.join(' ')).toBe(row.lines.join(' '));
     expect(told(row)).not.toEqual(moved);
-    // (b) without the record's rules (the element's `break` gone, its words beside an icon: laid as they fall) rows of the fixture come out otherwise
-    const bare = (r: Row): string[] | null => linesTold({ ...r.el, icon: r.el.icon ?? r.screen, icon_side: 'top' } as LayoutElement, { shape: r.shape, text_scale: r.text_scale }, r.text);
-    const red = fixture.rows.filter((r) => r.differs === true && r.el.icon === undefined).filter((r) => JSON.stringify(bare(r)) !== JSON.stringify(r.lines));
+    // (b) the breaker alone, with none of the record's rules, does not give the record's lines on rows the page broke otherwise
+    const red = fixture.rows.filter((r) => r.differs === true).filter((r) => JSON.stringify(linesFallen(r.el, { shape: r.shape, text_scale: r.text_scale }, r.text)) !== JSON.stringify(r.lines));
     expect(red.length).toBeGreaterThan(0);
   });
 
@@ -82,6 +81,13 @@ describe('the lines of a word by the record\'s rules (src/ui/line-break.ts)', ()
     const row = fixture.rows.find((r) => r.text_scale === Math.min(...fixture.rows.map((q) => q.text_scale)))!;
     const { lines: _lines, ...one } = row.el;
     expect(linesTold(one as LayoutElement, { shape: row.shape, text_scale: row.text_scale }, row.text)).toBeNull();
+  });
+
+  it('words with an icon beside them are not told: the record\'s tool does not know that room, the painter does', async () => {
+    await widths();
+    const row = fixture.rows.find((r) => r.lines.length > 1)!;
+    expect(told(row)).not.toBeNull();
+    expect(linesTold({ ...row.el, icon: row.el.part ?? row.screen }, { shape: row.shape, text_scale: row.text_scale }, row.text)).toBeNull();
   });
 
   it('the two lists of the record\'s own code are made from it, not typed', () => {
