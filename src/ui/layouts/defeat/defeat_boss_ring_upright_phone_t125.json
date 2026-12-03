@@ -1,0 +1,1179 @@
+{
+ "screen": "Defeat, defeat_boss_ring",
+ "screen_id": "UI63",
+ "shape": "upright_phone",
+ "proposals": [
+  "Wide shapes: the panel stands at the right, as wide as its buttons and its two boxes ask and no wider (the boxes' ask read on the widest name of the names table, P2C-100 (e); the computer the least width that holds the widest run's six names on one line with all six rows in view, the gold box at its least, P2C-105 (a), and the whole room where no width does, P2C-112 (a)), and it leaves the fallen knight 3 L or more at the left. Why: the picture Brandon picked is the mood of the screen (Round 5 UI28, UI63-1); a panel wider than its words is empty iron over it.",
+  "Upright phone: the fallen knight keeps the top 22% of the screen and gives room only when the rows would not stand whole over the actions, never under 3 L. Why: the total is what the player came for and must not be under the fold (R44).",
+  "The panel has one size and place on a shape and Text size whatever the run was: the room's height on the wide shapes, and on the upright phone the height sample D with its ring block asks. Why: a frame that jumps between a loss in a ring and one outside reads as two screens, and no loss may move a button (the first corrections, section C, 5). The first-buy hint alone moves RETRY and UPGRADES, by its own ruling (S10).",
+  "The ring block is one plain line in `name` over the HUD's own boss bar at the HUD's named height and length (P2-32), as painted on UI63-1 moment 3; no name plate and no tag under it. Why: the player sees the bar that was on the screen when the knight fell, and the phase is in the line.",
+  "The boss-ring fixture's bar is half full. Why: R42 keeps Round 5, which drew a fill; an empty bar would read as a win. The tile carries the LR102 label."
+ ],
+ "text_scale": 1.25,
+ "elements": [
+  {
+   "name": "backdrop",
+   "box": [
+    0.0,
+    0.0,
+    393.0,
+    852.0
+   ],
+   "part": "floor.iron",
+   "bleed": true
+  },
+  {
+   "name": "PLACEHOLDER backdrop owed: Defeat background (LR75): the Round 4 UI11-4 field as a clean plate for this shape",
+   "box": [
+    0.0,
+    0.0,
+    393.0,
+    852.0
+   ],
+   "fill": "rgba(120,40,160,.35)",
+   "bleed": true
+  },
+  {
+   "name": "PLACEHOLDER Defeat background: the knight here",
+   "box": [
+    16.0,
+    60.0,
+    361.0,
+    88.5
+   ],
+   "fill": "rgba(120,40,160,.35)",
+   "stroke": "rgba(200,120,255,.9)",
+   "stroke_w": 1,
+   "bleed": true,
+   "children": [
+    {
+     "name": "placeholder words Defeat background: the knight here",
+     "box": [
+      8.0,
+      0.0,
+      345.0,
+      88.5
+     ],
+     "text": "Defeat background: the knight here",
+     "free": true,
+     "style": "small",
+     "size": 12,
+     "scales": false
+    }
+   ]
+  },
+  {
+   "name": "Defeat panel",
+   "box": [
+    16.0,
+    179.5,
+    361.0,
+    638.5
+   ],
+   "part": "panel.frame",
+   "effect": "panel_shadow",
+   "children": [
+    {
+     "name": "Defeat panel head crest",
+     "box": [
+      72.0,
+      -23.0,
+      216.5,
+      57.0
+     ],
+     "bleed": true,
+     "children": [
+      {
+       "name": "Defeat panel head crest sprig left",
+       "box": [
+        0.0,
+        32.0,
+        89.5,
+        25.0
+       ],
+       "part": "panel.crest",
+       "bleed": true
+      },
+      {
+       "name": "Defeat panel head crest sprig right",
+       "box": [
+        127.0,
+        32.0,
+        89.5,
+        25.0
+       ],
+       "part": "panel.crest",
+       "flip": "h",
+       "bleed": true
+      },
+      {
+       "name": "Defeat panel head crest seal",
+       "box": [
+        80.0,
+        0.0,
+        57.0,
+        57.0
+       ],
+       "part": "seal",
+       "bleed": true,
+       "children": [
+        {
+         "name": "Defeat panel head crest seal star",
+         "box": [
+          15.0,
+          14.5,
+          27.5,
+          28.5
+         ],
+         "part": "seal.star.wax",
+         "bleed": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Defeat panel head word",
+     "box": [
+      89.0,
+      38.0,
+      183.0,
+      46.0
+     ],
+     "style": "title",
+     "size": 46.0,
+     "scales": false,
+     "line_height": 1.0,
+     "text_key": "run.defeat.title"
+    },
+    {
+     "name": "Defeat panel head rule",
+     "box": [
+      80.5,
+      78.0,
+      200.0,
+      8.0
+     ],
+     "children": [
+      {
+       "name": "Defeat panel head rule left",
+       "box": [
+        0.0,
+        3.5,
+        92.0,
+        1.0
+       ],
+       "fill": "linear-gradient(90deg,#0000,#b58a2e 40%,#b58a2e)"
+      },
+      {
+       "name": "Defeat panel head rule right",
+       "box": [
+        108.0,
+        3.5,
+        92.0,
+        1.0
+       ],
+       "fill": "linear-gradient(90deg,#b58a2e,#b58a2e 60%,#0000)"
+      },
+      {
+       "name": "Defeat panel head rule diamond",
+       "box": [
+        96.0,
+        0.0,
+        8.0,
+        8.0
+       ],
+       "part": "pips",
+       "state": "diamond filled"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "RETRY",
+   "box": [
+    35.0,
+    623.0,
+    323.0,
+    56.0
+   ],
+   "role": "primary",
+   "part": "button.gold",
+   "style": "button_on_gold",
+   "size": 32.0,
+   "scales": false,
+   "text_key": "run.result.retry"
+  },
+  {
+   "name": "UPGRADES",
+   "box": [
+    35.0,
+    687.0,
+    323.0,
+    52.0
+   ],
+   "role": "secondary",
+   "part": "button.iron",
+   "style": "button_on_iron",
+   "size": 28.0,
+   "scales": false,
+   "text_key": "run.result.upgrades"
+  },
+  {
+   "name": "MAIN MENU",
+   "box": [
+    35.0,
+    747.0,
+    323.0,
+    52.0
+   ],
+   "role": "secondary",
+   "part": "button.iron",
+   "style": "button_on_iron",
+   "size": 28.0,
+   "scales": false,
+   "text_key": "run.result.main_menu"
+  },
+  {
+   "name": "ring heading",
+   "box": [
+    35.0,
+    273.5,
+    323.0,
+    48.0
+   ],
+   "style": "heading",
+   "size": 16,
+   "scales": true,
+   "valign": "bottom",
+   "lines": 2,
+   "text_key": "run.defeat.ring_heading",
+   "vars": {
+    "boss": "Giant Boar Raider"
+   }
+  },
+  {
+   "name": "boss health bar",
+   "box": [
+    35.0,
+    328.5,
+    323.0,
+    16.0
+   ],
+   "role": "read",
+   "part": "bar.boss.track",
+   "children": [
+    {
+     "name": "boss health bar fill",
+     "box": [
+      0.0,
+      0.0,
+      323.0,
+      16.0
+     ],
+     "part": "bar.fill.red",
+     "well": true,
+     "amount": 0.5
+    }
+   ]
+  },
+  {
+   "name": "stat plate TIME",
+   "box": [
+    35.0,
+    355.5,
+    323.0,
+    49.0
+   ],
+   "role": "read",
+   "part": "plate.stat",
+   "children": [
+    {
+     "name": "stat TIME icon",
+     "box": [
+      13.5,
+      8.5,
+      32.0,
+      32.0
+     ],
+     "icon": "icon.stat.hourglass",
+     "icon_h": 32.0
+    },
+    {
+     "name": "stat TIME rule",
+     "box": [
+      49.0,
+      11.0,
+      1.0,
+      27.5
+     ],
+     "fill": "linear-gradient(#0000,#b58a2e,#0000)"
+    },
+    {
+     "name": "stat TIME label",
+     "box": [
+      146.0,
+      14.0,
+      48.0,
+      21.0
+     ],
+     "style": "small_bold",
+     "size": 14,
+     "scales": true,
+     "align": "left",
+     "text_key": "run.result.time"
+    },
+    {
+     "name": "stat TIME value",
+     "box": [
+      202.0,
+      11.5,
+      15.0,
+      26.5
+     ],
+     "style": "number",
+     "size": 18,
+     "scales": true,
+     "align": "right",
+     "text": "–",
+     "free": true
+    }
+   ]
+  },
+  {
+   "name": "stat plate KILLS",
+   "box": [
+    35.0,
+    408.5,
+    323.0,
+    49.0
+   ],
+   "role": "read",
+   "part": "plate.stat",
+   "children": [
+    {
+     "name": "stat KILLS icon",
+     "box": [
+      13.5,
+      8.5,
+      32.0,
+      32.0
+     ],
+     "icon": "icon.skull.large",
+     "icon_h": 32.0
+    },
+    {
+     "name": "stat KILLS rule",
+     "box": [
+      49.0,
+      11.0,
+      1.0,
+      27.5
+     ],
+     "fill": "linear-gradient(#0000,#b58a2e,#0000)"
+    },
+    {
+     "name": "stat KILLS label",
+     "box": [
+      143.5,
+      14.0,
+      53.0,
+      21.0
+     ],
+     "style": "small_bold",
+     "size": 14,
+     "scales": true,
+     "align": "left",
+     "text_key": "run.result.kills"
+    },
+    {
+     "name": "stat KILLS value",
+     "box": [
+      204.5,
+      11.5,
+      15.0,
+      26.5
+     ],
+     "style": "number",
+     "size": 18,
+     "scales": true,
+     "align": "right",
+     "text": "–",
+     "free": true
+    }
+   ]
+  },
+  {
+   "name": "stat plate LEVEL",
+   "box": [
+    35.0,
+    461.5,
+    323.0,
+    49.0
+   ],
+   "role": "read",
+   "part": "plate.stat",
+   "children": [
+    {
+     "name": "stat LEVEL icon",
+     "box": [
+      13.5,
+      8.5,
+      32.0,
+      32.0
+     ],
+     "icon": "icon.stat.level",
+     "icon_h": 32.0
+    },
+    {
+     "name": "stat LEVEL rule",
+     "box": [
+      49.0,
+      11.0,
+      1.0,
+      27.5
+     ],
+     "fill": "linear-gradient(#0000,#b58a2e,#0000)"
+    },
+    {
+     "name": "stat LEVEL label",
+     "box": [
+      141.5,
+      14.0,
+      57.0,
+      21.0
+     ],
+     "style": "small_bold",
+     "size": 14,
+     "scales": true,
+     "align": "left",
+     "text_key": "run.result.level"
+    },
+    {
+     "name": "stat LEVEL value",
+     "box": [
+      206.5,
+      11.5,
+      15.0,
+      26.5
+     ],
+     "style": "number",
+     "size": 18,
+     "scales": true,
+     "align": "right",
+     "text": "–",
+     "free": true
+    }
+   ]
+  },
+  {
+   "name": "results list",
+   "clip": "y",
+   "box": [
+    35.0,
+    518.5,
+    323.0,
+    96.5
+   ],
+   "content_h": 489.5,
+   "children": [
+    {
+     "name": "strip GOLD",
+     "box": [
+      0.0,
+      1.0,
+      311.0,
+      36.0
+     ],
+     "part": "section.strip",
+     "state": "gold",
+     "style": "button_on_gold",
+     "align": "left",
+     "pad": [
+      42.0,
+      42.0
+     ],
+     "size": 24,
+     "scales": false,
+     "text_key": "run.result.gold"
+    },
+    {
+     "name": "gold lines",
+     "box": [
+      8.0,
+      42.0,
+      295.0,
+      124.5
+     ],
+     "role": "read",
+     "children": [
+      {
+       "name": "line Gold kept",
+       "box": [
+        0.0,
+        0.5,
+        269.0,
+        22.0
+       ],
+       "style": "small",
+       "size": 16,
+       "scales": true,
+       "align": "left",
+       "lines": 2,
+       "icon": "icon.coin",
+       "icon_h": 19.0,
+       "gap": 4.0,
+       "line_height": 1.1,
+       "text_key": "run.result.gold_kept"
+      },
+      {
+       "name": "line Gold kept amount",
+       "box": [
+        281.0,
+        0.5,
+        14.0,
+        22.0
+       ],
+       "style": "number",
+       "size": 16,
+       "scales": true,
+       "align": "right",
+       "line_height": 1.1,
+       "text": "–",
+       "free": true
+      },
+      {
+       "name": "line Gold lost",
+       "box": [
+        0.0,
+        28.0,
+        269.0,
+        22.0
+       ],
+       "style": "small_dim",
+       "size": 16,
+       "scales": true,
+       "align": "left",
+       "lines": 2,
+       "icon": "icon.coin",
+       "icon_h": 19.0,
+       "gap": 4.0,
+       "line_height": 1.1,
+       "icon_filter": "dim",
+       "text_key": "run.result.gold_lost"
+      },
+      {
+       "name": "line Gold lost amount",
+       "box": [
+        281.0,
+        28.0,
+        14.0,
+        22.0
+       ],
+       "style": "number",
+       "size": 16,
+       "scales": true,
+       "align": "right",
+       "line_height": 1.1,
+       "text": "–",
+       "free": true
+      },
+      {
+       "name": "line Survival bonus, –⁠ quarters",
+       "box": [
+        0.0,
+        54.5,
+        269.0,
+        44.0
+       ],
+       "style": "small",
+       "size": 16,
+       "scales": true,
+       "align": "left",
+       "lines": 2,
+       "icon": "icon.coin",
+       "icon_h": 19.0,
+       "gap": 4.0,
+       "line_height": 1.1,
+       "text_key": "run.result.survival_bonus",
+       "vars": {
+        "n": "–"
+       }
+      },
+      {
+       "name": "line Survival bonus, –⁠ quarters amount",
+       "box": [
+        281.0,
+        54.5,
+        14.0,
+        44.0
+       ],
+       "style": "number",
+       "size": 16,
+       "scales": true,
+       "align": "right",
+       "line_height": 1.1,
+       "text": "–",
+       "free": true
+      },
+      {
+       "name": "line Base pay",
+       "box": [
+        0.0,
+        102.5,
+        269.0,
+        22.0
+       ],
+       "style": "small",
+       "size": 16,
+       "scales": true,
+       "align": "left",
+       "lines": 2,
+       "icon": "icon.coin",
+       "icon_h": 19.0,
+       "gap": 4.0,
+       "line_height": 1.1,
+       "text_key": "run.result.base_pay"
+      },
+      {
+       "name": "line Base pay amount",
+       "box": [
+        281.0,
+        102.5,
+        14.0,
+        22.0
+       ],
+       "style": "number",
+       "size": 16,
+       "scales": true,
+       "align": "right",
+       "line_height": 1.1,
+       "text": "–",
+       "free": true
+      }
+     ]
+    },
+    {
+     "name": "total gold: the gold block and its note",
+     "box": [
+      8.0,
+      166.5,
+      295.0,
+      77.0
+     ],
+     "role": "read",
+     "children": [
+      {
+       "name": "rule above the gold block",
+       "box": [
+        0.0,
+        3.5,
+        295.0,
+        1.0
+       ],
+       "fill": "linear-gradient(90deg,#0000,#8b6a25 15%,#8b6a25 85%,#0000)"
+      },
+      {
+       "name": "total gold",
+       "box": [
+        42.0,
+        8.0,
+        211.5,
+        48.0
+       ],
+       "children": [
+        {
+         "name": "total gold plate",
+         "box": [
+          0.0,
+          0.0,
+          211.5,
+          48.0
+         ],
+         "role": "read",
+         "part": "pill.dark.riveted",
+         "children": [
+          {
+           "name": "total gold coin",
+           "box": [
+            29.0,
+            12.0,
+            33.5,
+            24.0
+           ],
+           "icon": "icon.coin",
+           "icon_h": 24.0
+          },
+          {
+           "name": "total gold line",
+           "box": [
+            70.5,
+            12.0,
+            1.0,
+            24.0
+           ],
+           "fill": "linear-gradient(#0000,#b58a2e,#0000)"
+          },
+          {
+           "name": "total gold amount",
+           "box": [
+            79.5,
+            0.0,
+            103.0,
+            48.0
+           ],
+           "style": "number_gold",
+           "size": 28,
+           "scales": false,
+           "text": "–",
+           "free": true
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "total gold note",
+       "box": [
+        0.0,
+        56.0,
+        295.0,
+        21.0
+       ],
+       "style": "small_dim",
+       "size": 14,
+       "scales": true,
+       "lines": 2,
+       "text_key": "run.result.banked"
+      }
+     ]
+    },
+    {
+     "name": "head Damage by weapon rule",
+     "box": [
+      0.0,
+      267.0,
+      311.0,
+      1.0
+     ],
+     "fill": "linear-gradient(90deg,#0000,#8b6a25 15%,#8b6a25 85%,#0000)"
+    },
+    {
+     "name": "head Damage by weapon",
+     "box": [
+      43.5,
+      253.5,
+      224.0,
+      28.0
+     ],
+     "part": "section.pill",
+     "style": "heading",
+     "size": 16,
+     "scales": true,
+     "text_key": "run.result.damage_heading",
+     "at_edge": "whole"
+    },
+    {
+     "name": "damage rows (STAND-IN: laid by the module until the library holds the damage rows of P2-55; a tool change, no kit piece)",
+     "box": [
+      0.0,
+      287.5,
+      311.0,
+      202.0
+     ],
+     "role": "read",
+     "children": [
+      {
+       "name": "damage row –",
+       "box": [
+        0.0,
+        0.0,
+        311.0,
+        32.0
+       ],
+       "children": [
+        {
+         "name": "damage row plate –",
+         "box": [
+          0.0,
+          0.0,
+          311.0,
+          32.0
+         ],
+         "part": "plate.stat"
+        },
+        {
+         "name": "damage row –, lit line (by code over plate.stat: no piece is ordered, third list)",
+         "box": [
+          0.0,
+          0.0,
+          311.0,
+          32.0
+         ],
+         "radius": 3.0,
+         "stroke": "#e2b24a",
+         "stroke_w": 1.5
+        },
+        {
+         "name": "damage rule –",
+         "box": [
+          39.5,
+          6.5,
+          1.0,
+          19.0
+         ],
+         "fill": "linear-gradient(#0000,#b58a2e,#0000)"
+        },
+        {
+         "name": "damage name –",
+         "box": [
+          44.0,
+          0.0,
+          237.0,
+          32.0
+         ],
+         "style": "heading",
+         "size": 16,
+         "scales": true,
+         "align": "left",
+         "lines": 2,
+         "text": "–",
+         "free": true
+        },
+        {
+         "name": "damage –",
+         "box": [
+          289.0,
+          0.0,
+          14.0,
+          32.0
+         ],
+         "style": "number_gold",
+         "size": 16,
+         "scales": true,
+         "align": "right",
+         "text": "–",
+         "free": true
+        }
+       ]
+      },
+      {
+       "name": "damage row –",
+       "box": [
+        0.0,
+        34.0,
+        311.0,
+        32.0
+       ],
+       "children": [
+        {
+         "name": "damage row plate –",
+         "box": [
+          0.0,
+          0.0,
+          311.0,
+          32.0
+         ],
+         "part": "plate.stat"
+        },
+        {
+         "name": "damage rule –",
+         "box": [
+          39.5,
+          6.5,
+          1.0,
+          19.0
+         ],
+         "fill": "linear-gradient(#0000,#b58a2e,#0000)"
+        },
+        {
+         "name": "damage name –",
+         "box": [
+          44.0,
+          0.0,
+          237.0,
+          32.0
+         ],
+         "style": "heading",
+         "size": 16,
+         "scales": true,
+         "align": "left",
+         "lines": 2,
+         "text": "–",
+         "free": true
+        },
+        {
+         "name": "damage –",
+         "box": [
+          289.0,
+          0.0,
+          14.0,
+          32.0
+         ],
+         "style": "number",
+         "size": 16,
+         "scales": true,
+         "align": "right",
+         "text": "–",
+         "free": true
+        }
+       ]
+      },
+      {
+       "name": "damage row –",
+       "box": [
+        0.0,
+        68.0,
+        311.0,
+        32.0
+       ],
+       "children": [
+        {
+         "name": "damage row plate –",
+         "box": [
+          0.0,
+          0.0,
+          311.0,
+          32.0
+         ],
+         "part": "plate.stat"
+        },
+        {
+         "name": "damage rule –",
+         "box": [
+          39.5,
+          6.5,
+          1.0,
+          19.0
+         ],
+         "fill": "linear-gradient(#0000,#b58a2e,#0000)"
+        },
+        {
+         "name": "damage name –",
+         "box": [
+          44.0,
+          0.0,
+          237.0,
+          32.0
+         ],
+         "style": "heading",
+         "size": 16,
+         "scales": true,
+         "align": "left",
+         "lines": 2,
+         "text": "–",
+         "free": true
+        },
+        {
+         "name": "damage –",
+         "box": [
+          289.0,
+          0.0,
+          14.0,
+          32.0
+         ],
+         "style": "number",
+         "size": 16,
+         "scales": true,
+         "align": "right",
+         "text": "–",
+         "free": true
+        }
+       ]
+      },
+      {
+       "name": "damage row –",
+       "box": [
+        0.0,
+        102.0,
+        311.0,
+        32.0
+       ],
+       "children": [
+        {
+         "name": "damage row plate –",
+         "box": [
+          0.0,
+          0.0,
+          311.0,
+          32.0
+         ],
+         "part": "plate.stat"
+        },
+        {
+         "name": "damage rule –",
+         "box": [
+          39.5,
+          6.5,
+          1.0,
+          19.0
+         ],
+         "fill": "linear-gradient(#0000,#b58a2e,#0000)"
+        },
+        {
+         "name": "damage name –",
+         "box": [
+          44.0,
+          0.0,
+          237.0,
+          32.0
+         ],
+         "style": "heading",
+         "size": 16,
+         "scales": true,
+         "align": "left",
+         "lines": 2,
+         "text": "–",
+         "free": true
+        },
+        {
+         "name": "damage –",
+         "box": [
+          289.0,
+          0.0,
+          14.0,
+          32.0
+         ],
+         "style": "number",
+         "size": 16,
+         "scales": true,
+         "align": "right",
+         "text": "–",
+         "free": true
+        }
+       ]
+      },
+      {
+       "name": "damage row –",
+       "box": [
+        0.0,
+        136.0,
+        311.0,
+        32.0
+       ],
+       "children": [
+        {
+         "name": "damage row plate –",
+         "box": [
+          0.0,
+          0.0,
+          311.0,
+          32.0
+         ],
+         "part": "plate.stat"
+        },
+        {
+         "name": "damage rule –",
+         "box": [
+          39.5,
+          6.5,
+          1.0,
+          19.0
+         ],
+         "fill": "linear-gradient(#0000,#b58a2e,#0000)"
+        },
+        {
+         "name": "damage name –",
+         "box": [
+          44.0,
+          0.0,
+          237.0,
+          32.0
+         ],
+         "style": "heading",
+         "size": 16,
+         "scales": true,
+         "align": "left",
+         "lines": 2,
+         "text": "–",
+         "free": true
+        },
+        {
+         "name": "damage –",
+         "box": [
+          289.0,
+          0.0,
+          14.0,
+          32.0
+         ],
+         "style": "number",
+         "size": 16,
+         "scales": true,
+         "align": "right",
+         "text": "–",
+         "free": true
+        }
+       ]
+      },
+      {
+       "name": "damage row –",
+       "box": [
+        0.0,
+        170.0,
+        311.0,
+        32.0
+       ],
+       "children": [
+        {
+         "name": "damage row plate –",
+         "box": [
+          0.0,
+          0.0,
+          311.0,
+          32.0
+         ],
+         "part": "plate.stat"
+        },
+        {
+         "name": "damage rule –",
+         "box": [
+          39.5,
+          6.5,
+          1.0,
+          19.0
+         ],
+         "fill": "linear-gradient(#0000,#b58a2e,#0000)"
+        },
+        {
+         "name": "damage name –",
+         "box": [
+          44.0,
+          0.0,
+          237.0,
+          32.0
+         ],
+         "style": "heading",
+         "size": 16,
+         "scales": true,
+         "align": "left",
+         "lines": 2,
+         "text": "–",
+         "free": true
+        },
+        {
+         "name": "damage –",
+         "box": [
+          289.0,
+          0.0,
+          14.0,
+          32.0
+         ],
+         "style": "number",
+         "size": 16,
+         "scales": true,
+         "align": "right",
+         "text": "–",
+         "free": true
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "notes": [
+  "Layout fixture: values not modelled (LR102, R42): the Giant Boar Raider loss; a dash for every value no sample holds, a bar that states nothing, no percent, no hint"
+ ]
+}

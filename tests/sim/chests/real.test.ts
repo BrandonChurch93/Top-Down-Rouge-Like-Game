@@ -98,16 +98,12 @@ describe('the chests beside the real field and rider', () => {
     const [opened, unopened] = sim.state.field.chests as [typeof sim.state.field.chests[0], typeof sim.state.field.chests[0]];
     expect(sim.state.field.chests.length).toBe(of(events, 'chestDropped').length);
     expect(of(events, 'chestOpened').map((e) => e.id)).toEqual([opened.id]);
-    // The contract's revision 1 (16): payUnopened gives the RAW sum and credits nothing; the field credits it at
-    // the clear through the land's factor and the Gold gain, once. The field's side of this is B's (his
-    // 6c6737f) and was not on main when this was written: until it is, the field credits the raw sum. Both are
-    // "once"; twice multiplied, or paid twice, is neither. This line turns strict (the multiplied sum alone)
-    // when the lead mails that the field's side is on main.
+    // The contract's revision 1 (16; the manager's ruling, D9 with G3): payUnopened gives the RAW sum and credits
+    // nothing; the field credits it at the clear through the land's factor and the Gold gain, once.
     const raw = unopened.baseGold;
-    const once = raw * landGoldFactor(sim.state, sim.ctx) * goldMult(sim.state);
-    expect(once).toBeGreaterThan(raw);
-    const atEnd = sim.state.gold.chestGoldAtEnd;
-    expect([raw, once]).toContain(atEnd);
+    const atEnd = raw * landGoldFactor(sim.state, sim.ctx) * goldMult(sim.state);
+    expect(atEnd).toBeGreaterThan(raw);
+    expect(sim.state.gold.chestGoldAtEnd).toBe(atEnd);
     expect(sim.state.gold.lines['chest_gold_at_end']).toBe(atEnd);
     expect(sim.state.gold.lines['chest_gold']).toBe(collected);
     expect(collected).toBe(opened.baseGold * landGoldFactor(sim.state, sim.ctx) * goldMult(sim.state));

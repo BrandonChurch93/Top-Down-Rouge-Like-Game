@@ -19,6 +19,8 @@ export interface BedSuite {
   start?: RunStart;
   /** Also: the other order of construction, and the resume from a save. */
   more?: boolean;
+  /** More tests of this run, made inside its describe; they read the run when they are run. */
+  also?: (run: () => BedRun) => void;
 }
 
 export function bedSuite(suite: BedSuite): void {
@@ -35,6 +37,8 @@ export function bedSuite(suite: BedSuite): void {
   }, LONG);
 
   describe(`the integration bed: ${suite.name}`, () => {
+    suite.also?.(() => run);
+
     it('ends by a named end or reaches the stated cap of calls', () => {
       if (run.capped) expect(run.steps, run.faults.join('\n')).toBe(CAP_STEPS);
       else expect(ROUTES).toContain(run.file.end!.route);
