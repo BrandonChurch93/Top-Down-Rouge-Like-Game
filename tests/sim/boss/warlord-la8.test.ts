@@ -1123,6 +1123,54 @@ describe('addendum 014, rule 1: the standard\'s one place, found when the ring l
     expect(west.x).toBeCloseTo(o.x - steps * step, 12);
   });
 
+  it('nearest first, whatever the order the net is laid in: on fields of walls and of props the place is the one a look at every place of the net gives (the nearest that passes; of two as far the more northern, of those the more western)', () => {
+    const f = hierarch();
+    const o = ringOf(f);
+    const step = standardStep(f.ctx);
+    const most = Math.floor(o.r / step);
+    /** The whole net looked at, row by row: the place the PICK names, by whole steps. */
+    const look = (shapes: SolidShape[], walls: Bounds | null): { i: number; j: number } | null => {
+      let best: { i: number; j: number; far: number } | null = null;
+      for (let j = -most; j <= most; j++) {
+        for (let i = -most; i <= most; i++) {
+          const far2 = i * i + j * j;
+          // Rows run north to south and a row west to east: of two as far the first met is the PICK's.
+          if (best !== null && far2 >= best.far) continue;
+          if (fits(f, { x: o.x + i * step, y: o.y + j * step }, shapes, walls)) best = { i, j, far: far2 };
+        }
+      }
+      return best;
+    };
+    const none: Bounds = { x0: null, y0: null, x1: null, y1: null };
+    const side = half(f) + clearL(f);
+    // How many steps a wall shuts: counts of the test, chosen so that a farther place lies north of the nearest in the same ring of the net.
+    const [east, north] = [4, 1];
+    const fields: { shapes: SolidShape[]; walls: Bounds | null }[] = [
+      // A wall to the west and one to the south: the place must lie `east` steps east or more and `north` steps north or more.
+      { shapes: [], walls: { ...none, x0: o.x + (east - 1 / 2) * step - side, y1: o.y - (north - 1 / 2) * step + side } },
+      // The same turned: a wall to the east and one to the north.
+      { shapes: [], walls: { ...none, x1: o.x - (east - 1 / 2) * step + side, y0: o.y + (north - 1 / 2) * step - side } },
+      // A wall to the north and one to the west, the long way south.
+      { shapes: [], walls: { ...none, y0: o.y + (east - 1 / 2) * step - side, x0: o.x + (north - 1 / 2) * step - side } },
+      // Props off the middle, none on it: the ground that passes is no simple shape.
+      { shapes: [solidCircle(o.x + step, o.y - half(f), propR(f)), solidCircle(o.x - half(f), o.y + half(f) + step, propR(f) + propR(f))], walls: null },
+      { shapes: [solidCircle(o.x - step - step, o.y + step, propR(f)), { kind: 'capsule', x: o.x + half(f), y: o.y - half(f), hx: half(f), hy: step, r: propR(f) }], walls: null },
+    ];
+    for (const { shapes, walls } of fields) {
+      expect(fits(f, o, shapes, walls)).toBe(false);
+      const seen = look(shapes, walls)!;
+      expect(seen).not.toBeNull();
+      const place = placeOn(f, shapes, walls)!;
+      expect(place.x).toBeCloseTo(o.x + seen.i * step, 9);
+      expect(place.y).toBeCloseTo(o.y + seen.j * step, 9);
+    }
+    // The first field is the one that tells the order within a ring of the net: its nearest place, and a farther one north of it no farther than the next whole step.
+    const first = look([], fields[0]!.walls)!;
+    expect(first).toMatchObject({ i: east, j: -north });
+    expect(fits(f, { x: o.x + east * step, y: o.y - (north + 1) * step }, [], fields[0]!.walls)).toBe(true);
+    expect(east * east + (north + 1) * (north + 1)).toBeLessThanOrEqual(Math.ceil(Math.hypot(east, north)) ** 2);
+  });
+
   it('the search reaches as far as a square can stand: a wall of the map that leaves only the last place of the net along an axis, and that place is found; a step less ground, and none is', () => {
     const f = hierarch();
     const o = ringOf(f);
