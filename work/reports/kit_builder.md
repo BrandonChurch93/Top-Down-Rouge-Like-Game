@@ -2,6 +2,51 @@
 
 Q8, the interface kit (P13 of work/SAMPLE-MAP.md 3.2; its section 1.8). Branch `agent/world-kit`. Start: Dec 3, 2026, 2:32 AM MT.
 
+## KIT WELLS (the chosen and the locked tile, taken ahead of their screens; rides WORLD 7)
+
+By the lead's order of Dec 3, 2026, 8:56 AM MT, on G3's finding of 8:55 AM MT. Ahead of KIT 6; Pause is NOT in this rev.
+
+- THE CAUSE, the kit's: the register held `well.art` alone; `well.art.chosen` and `well.art.locked` are asked only by screens outside the kit's list, so the painter drew its plain dark plate for both. CHECKED before the build, MEASURED over `src/ui/layouts/` at this branch: `well.art` 3,853 elements, chosen 286, locked 14,425 (G3's counts on main's tree: 4,031, 331, 15,088, STATED by G3).
+- THE CURE: `AHEAD` in `pipeline/art/ui_kit.mjs`, names taken ahead of their screens; the screens that ask each are read from the layouts into the register's `asked_by`. Both rows and both files are the record's own (`references/kit/parts/redraw/well.art.chosen.png`, `well.art.locked.png`; README.md l.206, l.207, not judged), byte copies. No take, nothing generated.
+- MEASURED: 70 parts on 63 pictures, 3 by code, 0 lacking, 67 files, 11,378,307 bytes (was 68, 61, 65, 10,912,141).
+- THE SHEET (`proof/Dusk Knight - kit tiles, a chosen, a plain and a locked tile on the Codex armoury at the game's size - 3624x1158.png`): the Codex armoury's `early` moment in the wide window, drawn through the door on this tree with the kit written (`node tests/world/kit/stills.mjs codex_armoury`, 22 stills made, the kit's 64 files answered in each window), and the three tiles cut from that still three times as large. SEEN by me: the chosen tile has a bright gold rim, the plain tile a thin pale rim and a lit middle, the locked tile is darker with the thin rim. The cream square with a ring on the locked tiles and in the header is the painter's sign of a piece the register lacks (`icon.padlock`, `icon.back`: no screen of the kit's asks them yet).
+- NOT DONE: the 97 names more that the layouts of the other screens ask and the register does not hold (MEASURED at this rev: 167 names asked by all the layouts, 70 held); G3 mails its list, the same rule cures what the references hold.
+
+## PAUSE TAKES (three icons offered for KIT 6; no rev to merge)
+
+By the lead's order of Dec 3, 2026, 8:46 AM MT. Not KIT 6: Pause is not in the kit's screens yet (that waits for WORLD 7's cut), the pack is not moved (MEASURED: `node pipeline/art/ui_kit.mjs --check`, 68 parts, 65 files, 10,912,141 bytes, whole).
+
+- THE SEARCH (MEASURED on origin/main): `research/round7/compose/icons.json` names the three meanings in `aliases` (play, door, retry, reset) and holds no glyph of any; `references/kit/` holds no file of that meaning; KIT-PARTS.md l.284 lists the names as a PROPOSAL. So one take each.
+- THE TAKES: `icon.resume`, `icon.restart`, `icon.quit`, take 1 each, `gpt_image_2_6_flare`, transparent, square; UI17-1 and the kit's own icons passed in; the words written into RECIPE.md and pushed (b34e3117) before the calls. Takes: 8 made, 2 kept.
+- CORRECTION of my KIT 5 mail: Pause asks SIX parts the record holds, not three (`icon.gear`, `icon.hits_taken`, `key.wide`, `tab`, `tab.selected`, `tab.unselected`; on 5 files more), and three it lacks. MEASURED in a tree apart: 74 parts on 66 pictures, 3 lacking, 70 files, 11,446,250 bytes.
+- THE BINDER'S (MEASURED by reading, `src/ui/compose.ts` l.385 to 386): the composer draws no icon beside a word yet. With every piece cut, Pause's four buttons show no icon until that rule is built.
+- The sheet: `assets-src/ui-kit/proof/Dusk Knight - kit icons, Pause's three takes beside the kit's nearest icons at the game's size - 4267x1156.png` (`proof_pause.py`). Faults a fresh eye sees: RECIPE.md, Pause (KIT 6), at its end.
+
+## KIT 5, after the mail (the off state reckoned; the lead's answers of 8:46 AM MT)
+
+The lead's answers (Dec 3, 2026, 8:46 AM MT; STATED): KIT 5 rides Q1's WORLD 7, where the ledger of picture memory is made anew. (a) YES: an off control asks the kit's state `disabled` (its plate and its label) in place of half alpha; the row for G in kit/REQUESTS.md is the lead's to write. NEXT LEVEL shown off on Victory is a fault of the binder's of its own (G's RESULTS 1). (b) Pause is ordered for KIT 6, after WORLD 7 is cut: the 3 parts the record holds; for `icon.quit`, `icon.restart`, `icon.resume` first a drawn icon of that meaning in `research/round7/compose/icons.json` and `references/kit/`; where there is none, one take each, named not approved, shown beside the kit's nearest icon at game size. The gradient's darkest stops go on Brandon's list as a measure, not a pass.
+
+The whole test of KIT 5 (5ec532ee), MEASURED in a thrown-away worktree after `npm run art` and `npm run kit`: 521 files, 520 passed, 1 failed; 7,979 tests passed, 1 failed, 45 skipped, 21 todo; tsc exit 0; `npm run build` exit 0, 2,547 files, 70,170,548 bytes. The one: `tests/doorways/picture-memory.test.ts` M12.8, `pipeline/PICTURE-MEMORY.tsv` not current once the kit is written (the peak then 123.0 MB of 300 MB; the ledger says 113.2). The ledger is Q1's, made with the pack. Without `npm run kit` (11 files run again, not the whole): the ledger passes, and `tests/world/kit/ui_kit.test.ts` "holds what lies in public/assets/ui/" fails in its place. Either way the rev is green only once Q1 has packed it.
+
+The off state, now in the script (`node pipeline/art/ui_kit.contrast.mjs victory defeat --off`) and its test (6 now), no longer a script apart. What it is: a RECKONING from the layout and the kit's faces, not a measure on a still. The share of alpha is read from the composer's own line (`src/ui/compose.ts` l.344), typed nowhere; the plate is laid at that share over the face under it and the word at that share over the plate so laid. Every word on its own part is reckoned, since which control a binder turns off is the binder's (`src/ui/binders/results.ts` l.89: Next level and Upgrades). MEASURED, the script's lines: `ui kit contrast, the kit's own off form: disabled #b9b1a1 on button.disabled #1b1b1a: 8.10 to 1 PASS (disabled 3)`; `ui kit contrast, off: the composer leaves an off control 0.5 of its alpha (src/ui/compose.ts); 12 pairs of a word on its own part, 12 reckoned, 6 under the floor of 3 were they turned off (no fault of this script's: which control a binder turns off is the binder's)`.
+
+| Screen | The word and its plate, over what | As drawn off (ink on plate) | Ratio off | Live | Floor | Words |
+|---|---|---|---|---|---|---|
+| defeat | `cut_in` on `button.gold` over `panel.frame` | #5d380c on #8c5411 | 1.67 to 1, MISS | 6.58 to 1 | disabled 3 | 36 |
+| defeat | `cut_in` on `section.strip.gold` over `panel.frame` | #5f3d0b on #905f0f | 1.77 to 1, MISS | 7.91 to 1 | disabled 3 | 8 |
+| defeat | `cut_in` on `section.strip.gold` over `box.block` | #5f3d0c on #906010 | 1.78 to 1, MISS | 7.91 to 1 | disabled 3 | 26 |
+| defeat | `cream` on `button.iron` over `panel.frame` | #918b7f on #26231f | 4.64 to 1, PASS | 13.73 to 1 | disabled 3 | 72 |
+| defeat | `cream` on `section.pill` over `box.block` | #8e8a7e on #211f1e | 4.74 to 1, PASS | 15.14 to 1 | disabled 3 | 11 |
+| defeat | `cream` on `section.pill` over `panel.frame` | #8e897d on #221f1d | 4.74 to 1, PASS | 15.14 to 1 | disabled 3 | 16 |
+| victory | `cut_in` on `button.gold` over `panel.frame` | #5d380c on #8c5411 | 1.67 to 1, MISS | 6.58 to 1 | disabled 3 | 36 |
+| victory | `cut_in` on `section.strip.gold` over `panel.frame` | #5f3d0b on #905f0f | 1.77 to 1, MISS | 7.91 to 1 | disabled 3 | 9 |
+| victory | `cut_in` on `section.strip.gold` over `box.block` | #5f3d0c on #906010 | 1.78 to 1, MISS | 7.91 to 1 | disabled 3 | 27 |
+| victory | `cream` on `button.iron` over `panel.frame` | #918b7f on #26231f | 4.64 to 1, PASS | 13.73 to 1 | disabled 3 | 108 |
+| victory | `cream` on `section.pill` over `box.block` | #8e8a7e on #211f1e | 4.74 to 1, PASS | 15.14 to 1 | disabled 3 | 10 |
+| victory | `cream` on `section.pill` over `panel.frame` | #8e897d on #221f1d | 4.74 to 1, PASS | 15.14 to 1 | disabled 3 | 20 |
+
+Against the still of the ride (tree 616775ec, step 41303): NEXT LEVEL #5b350c on #8d5a11, 1.84 to 1 MEASURED there; 1.67 to 1 reckoned here. The two differ by the plate's own shading where the word stands; both are under the floor of 3. The rows of `section.strip.gold` and `section.pill` are heads, not controls: no binder turns them off today (UNKNOWN whether one ever will); they are listed because the script cannot know.
+
 ## KIT 5 (Victory and Defeat in the kit; the words measured against the rule)
 
 Holds main 7fcf9876 (T29), merged, not rebased. By the lead's mails of Dec 3, 2026, 8:09 AM and 8:18 AM MT. No take was made: 5 made, 2 kept, as before.

@@ -13,6 +13,7 @@
 // WHAT IT TAKES. The names: every `part` (with its `state`) and every `icon` of the layouts of the kit's
 // screens under src/ui/layouts/ (SCREENS: hud, level_up, chest, the first run's HUD, Level up and chest opening;
 // victory and defeat, the run's two ends, since KIT 5).
+// And the names taken ahead of their screens (AHEAD): parts the layouts of screens outside that list name.
 // The slices: the row of that name in the compose tool's record, research/round7/compose/parts/parts.json,
 // "the slices the game is built from" (game-plan/LEAD-RULINGS.md l.638, LR479 (c)). No slice, cap, size or
 // colour is worked out or typed here: each is the record's own number, and the size is checked against the
@@ -43,6 +44,15 @@ export const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..')
  * the iron strip. Defeat asks the same parts and the same state).
  */
 export const SCREENS = ['hud', 'level_up', 'chest', 'victory', 'defeat'];
+
+/**
+ * Names taken ahead of their screens: parts the carried layouts of screens outside SCREENS name, laid in the
+ * register by the lead's order because every screen's painter reads the one register and draws a plain dark
+ * plate for a name it does not hold. `well.art.chosen` and `well.art.locked`: the chosen and the locked tile
+ * of every grid (the lead's order of Dec 3, 2026, 8:56 AM MT, on the screens' painter's finding: a chosen
+ * tile read like a locked one). The screens that ask each are read from the layouts, not typed.
+ */
+export const AHEAD = ['well.art.chosen', 'well.art.locked'];
 export const LAYOUTS = 'src/ui/layouts';
 /** The slicing record (LR479 (c)) and the kit's files, in the planning record. */
 export const RECORD = 'research/round7/compose/parts/parts.json';
@@ -140,6 +150,21 @@ export function asksOf(root = ROOT) {
       for (const e of readJson(join(dir, f)).elements ?? []) walk(e);
     }
   }
+  // The names taken ahead (AHEAD): asked by the screens outside the order, each read the same way.
+  const ahead = new Set(AHEAD);
+  const others = readdirSync(join(root, LAYOUTS), { withFileTypes: true }).filter((d) => d.isDirectory() && !SCREENS.includes(d.name)).map((d) => d.name).sort();
+  for (const screen of ahead.size ? others : []) {
+    const dir = join(root, LAYOUTS, screen);
+    for (const f of readdirSync(dir).filter((n) => n.endsWith('.json')).sort()) {
+      const walk = (e) => {
+        if (typeof e.part === 'string' && ahead.has(e.part)) add(e.part, 'part', typeof e.state === 'string' ? e.state : undefined, screen);
+        if (typeof e.icon === 'string' && ahead.has(e.icon)) add(e.icon, 'icon', undefined, screen);
+        for (const c of e.children ?? []) walk(c);
+      };
+      for (const e of readJson(join(dir, f)).elements ?? []) walk(e);
+    }
+  }
+  for (const name of AHEAD) if (!asks.has(name)) throw new Error(`AHEAD names ${name}, which no carried layout asks`);
   for (const a of asks.values()) a.states.sort();
   return new Map([...asks].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)));
 }
