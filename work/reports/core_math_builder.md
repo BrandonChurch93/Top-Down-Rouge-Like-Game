@@ -1,5 +1,71 @@
 # Report of core_math_builder (newest on top)
 
+## SOUND 17 (code c4c0f0ca and this report's commit on agent/sound), Dec 3, 2026, Mountain Time
+
+For the trial after t34 (the lead's mails of 3:22 PM, 3:30 PM and 3:40 PM MT). agent/sound holds main f7c9f80a (T33d
+landed, merge 3572572f) and agent/boss d1bb9a35 (merge b4ec024f). src/data/MANIFEST.json is not moved by me.
+
+### What it holds
+
+- The key move of SOUND 16 is gone (HIS RULING, 3:22 PM MT: "the boss side says 'Rookery Call', NO key move"):
+  `IN_PLACE_OF` and `signatureOf` are out of tests/sound/gen/pairing-gen.ts; B571 and B686 keep the plan's keys.
+- tests/sound/matriarch.test.ts, 3 tests (owed by the same mail: "the eight rides of the Matriarch again ..., the
+  UNKNOWN of B571 closed by a ride that cuts her breath"):
+  1. the pairing keeps the plan's keys: B686 and B571 on `Rookery Call`, B230 on `Interruptible Frost Breath`;
+  2. on each of her eight rides B686 and B230 are asked for on the same ticks (HIS RULING: "yes, both"), and B571
+     only at a strike of the Call, one a breath, after that breath's own strike;
+  3. a breath cut from behind in her inhale asks for no B571; a breath cut on the tick its strike is said asks for
+     none; a breath left alone asks for one.
+- E087 also at an elite's `linksSnap` (asked by the data's owner, his mail of 3:20 PM MT): the cue keeps its ten
+  `enemyKilled.body` lines and gains four, `enemyBeat <body>|linksSnap`, for the Ironclad Captain, the Coven
+  Mire-Witch, the Sun-Priestess and the Chime Caller, in the plan's order. It rides in src/sound/pairing-ahead.json
+  until the data's view has it. Its sender (the elites' rev 15) is not on t34: STATED from the data owner's mail.
+- tests/sound/owed.json on this branch is as at SOUND 15 (654 lines): the trial writes the list on its merged tree.
+
+### The Matriarch's rides (MEASURED on the scratch below, printed by the test)
+
+| Ride | Breath tell | Breath strike | Call tell (B686, with B230) | Call strike (B571) |
+|---|---|---|---|---|
+| LA5.4 standing, chasing, sweeping, long | 11, at 639, 1645, 2627, 3609 | 11, at 711, 1705, 2687, 3669 | 11, same ticks as the breath's tell | 11, at 735, 1729, 2711, 3693 |
+| LA5.4 chasing, kill | 1, at 639 | 0 | 1, at 639 | 0 |
+| LA5.8 standing, long | 8, at 639, 2047, 3407, 4767 | 8, at 711, 2107, 3467, 4827 | 8, same ticks | 8, at 735, 2131, 3491, 4851 |
+| LA5.8 chasing, long | 8, at 639, 2023, 3359, 4695 | 8, at 711, 2083, 3419, 4755 | 8, same ticks | 8, at 735, 2107, 3443, 4779 |
+| LA5.8 sweeping, long | 8, at 639, 2047, 3393, 4754 | 8, at 711, 2107, 3453, 4814 | 8, same ticks | 8, at 735, 2131, 3477, 4838 |
+| LA5.8 chasing, kill | 1, at 639 | 0 | 1, at 639 | 0 |
+
+The table's ticks were printed on the scratch of t33d 50d5c2e4 + 4eaa7c81 + 9b08f66f at 3:27 PM MT; on the t34
+scratch the same test passed and I did not read its print again: the ticks on t34 are STATED, the pass MEASURED.
+
+### PICKS: 31 marked, 1 new
+
+- tests/sound/gen/pairing-gen.ts, E087 (game-plan/SOUND.md l.474 and l.1906; game-plan/sound/coverage.tsv l.1530
+  to l.1534, row ELB:9; game-plan/ENEMIES-elites.md l.37 and l.57). To undo: drop the second half of the line.
+
+### MEASURED
+
+- Scratch 60fe4a7a, never pushed; parents trial/t34 5e001e6f and agent/sound c4c0f0ca; 3:41 PM to 4:01 PM MT:
+  - `npx tsc --noEmit`: exit 0.
+  - `npx vitest run tests/sound tests/engine-math.test.ts tests/no-clock.test.ts`: 11 files, 96 passed, 0 failed,
+    0 skipped. The owed list as the trial wrote it: 140 lines in 127 cues (bossBeat 127, attackBeat 13); my own
+    measure of 3:10 PM and 3:25 PM MT was 140 lines too.
+  - `nice -n 15 npm test`, alone: exit 0; 708 files passed, 0 failed; 10,834 passed, 0 failed, 1 expected fail,
+    47 skipped, 13 todo; 1,092.75 s.
+  - `npm run build`: exit 0; 3,338 files, 93,538,003 bytes in dist.
+- RED CONTROLS, on the scratch of t33d 50d5c2e4 + 4eaa7c81 + 9b08f66f, 3:27 PM MT: with SOUND 16's key move put
+  back into src/sound/pairing-ahead.json, tests/sound/matriarch.test.ts 2 failed, 1 passed (the keys; the breath cut
+  while live). And on this branch alone, which lacks the first boss agent's 9b08f66f: 2 failed, 1 passed.
+- This branch alone (c4c0f0ca: main f7c9f80a + d1bb9a35, no 9b08f66f, the list not lowered), 3:30 PM MT: tsc
+  exit 0; the focused run 11 files, 93 passed, 3 failed: matriarch.test.ts 2 (they wait on 9b08f66f) and
+  owed.test.ts 1 ("no listed line sounds": 654 lines listed, the trial lowers them). It is green only on t34.
+
+### NOT DONE
+
+- The read of the landed owed.json and the main sha of the `cloudGone` row for the first boss agent: t34 has not
+  landed (main is f7c9f80a at 4:01 PM MT).
+- W076 is still in src/sound/pairing-ahead.json: on t34 the data's view holds it (the pairing test says "1 more of
+  the file the view holds by now"); the maker drops it once that view is on main.
+- The 13 ends still unmet (SOUND 15 below) are their owners'.
+
 ## SOUND 16 withdrawn, Dec 3, 2026, 3:23 PM MT (this commit on agent/sound)
 
 HIS RULING (the lead's mail of 3:22 PM MT, on my QUESTION 1): "the boss side says 'Rookery Call', NO key move: the
