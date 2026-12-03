@@ -11,7 +11,7 @@ const RANK_COL = /^(Rank|Land) \d+$/;
 const UNIT_COL = /^(Unit|Unit and effect)$/;
 // A row that says its value is another file's: a mirror, not the owner.
 const MIRROR = /Mirror: |mirrored here|(^|\| )Owner |no value here|; no value here/;
-const INLINE = /`([A-Za-z][A-Za-z0-9_]*(?:\.[A-Za-z0-9_]+)*)` = (\(([^()`]+)\)|[+-]?\d+(?:,\d{3})*(?:\.\d+)?(?:%| ?(?:L\/s|L|s|HP|deg|x|ms|px|pt)(?![A-Za-z0-9_]))?)/g;
+const INLINE = /`([A-Za-z][A-Za-z0-9_]*(?:\.[A-Za-z0-9_]+)*)` = (\(([^()`]+)\)|[+-]?\d+(?:,\d{3})*(?:\.\d+)?(?:\/\d+)?(?:%| ?(?:L\/s|L|s|HP|deg|x|ms|px|pt)(?![A-Za-z0-9_]))?)/g;
 
 function settingTableShape(header) {
   if (!/^Setting( \/ relic)?$|^Spill setting$/.test(header[0]) && !header.some((h) => /^Setting name$/.test(h))) return null;
@@ -125,9 +125,8 @@ export function readSettingOccurrences(files) {
       }
       tablesRead.push({ file: path, line: table.line, section: table.section, header: table.header, mode: shape.mode, settings: count });
     }
-    // Settings stated in a sentence: `name` = value.
+    // Settings stated in a sentence or inside a table cell: `name` = value.
     md.lines.forEach((text, i) => {
-      if (text.startsWith('|')) return;
       for (const m of text.matchAll(INLINE)) {
         const entry = parseValue(m[2]);
         occurrences.push({ file: path, line: i + 1, source: 'sentence', mirror: false, owns: false, name: m[1], entry });

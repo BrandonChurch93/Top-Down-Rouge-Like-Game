@@ -2,7 +2,7 @@
 // below is kept as the plan's own text, kind "text", and goes on the "not parsed" list.
 //
 // Shapes read:
-//   number            12   0.35   -3   250,000 (commas between groups of three digits, no space)
+//   number            12   0.35   -3   250,000 (commas between groups of three digits, no space)   17/3 (a fraction)
 //   number with unit  0.50 s   15%   1.50 x   20 percentage points   (one number, then words with no digit)
 //   list              1, 2, 3     (1, 2, 3)     (no, no, yes)     a / b / c
 //   boolean           yes  no
@@ -41,6 +41,8 @@ export function splitTop(s, sep) {
 function scalar(s) {
   const n = readNumber(s);
   if (n !== null) return { kind: 'number', value: n };
+  const frac = /^(\d+)\/(\d+)$/.exec(s);
+  if (frac && Number(frac[2]) !== 0) return { kind: 'number', value: Number(frac[1]) / Number(frac[2]), fraction: [Number(frac[1]), Number(frac[2])] };
   const withUnit = /^([+-]?\d+(?:\.\d+)?|[+-]?\d{1,3}(?:,\d{3})+)\s*([^\d,;()`]+)$/.exec(s);
   if (withUnit) return { kind: 'number', value: readNumber(withUnit[1]), unitInValue: withUnit[2].trim() };
   if (s === 'yes') return { kind: 'boolean', value: true };

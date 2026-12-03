@@ -1,17 +1,66 @@
 {
   "EscapeGap": {
-    "columns": {
-      "What it changes": "The regulars' file's name for the same width, between two damage shapes (LR458, LR471 (10)). Not modelled. Mirror: the owner is `ENEMIES-behaviours.md`, and the value matches it."
-    },
-    "file": "game-plan/BALANCE.md",
-    "line": 1083,
-    "ownerBy": "a mirror row",
-    "section": [
-      "Dusk Knight: balance, difficulty, scaling, spawning, experience and gold",
-      "11. Every setting"
+    "also": [
+      {
+        "file": "game-plan/BALANCE.md",
+        "line": 1083,
+        "mirror": true,
+        "raw": "2.1",
+        "source": "table"
+      }
     ],
-    "source": "table",
-    "tableLine": 922
+    "file": "game-plan/LEAD-RULINGS.md",
+    "line": 594,
+    "ownerBy": "sentences that agree",
+    "source": "sentence"
+  },
+  "LandRule.BriarSnagsCap": {
+    "file": "game-plan/ENEMIES-behaviours.md",
+    "line": 527,
+    "ownerBy": "sentences that agree",
+    "source": "sentence"
+  },
+  "LandRule.CinderFallCap": {
+    "file": "game-plan/ENEMIES-behaviours.md",
+    "line": 531,
+    "ownerBy": "sentences that agree",
+    "source": "sentence"
+  },
+  "LandRule.FaeGlamourCap": {
+    "file": "game-plan/ENEMIES-behaviours.md",
+    "line": 532,
+    "ownerBy": "sentences that agree",
+    "source": "sentence"
+  },
+  "LandRule.GeometricFormationCap": {
+    "file": "game-plan/ENEMIES-behaviours.md",
+    "line": 533,
+    "ownerBy": "sentences that agree",
+    "source": "sentence"
+  },
+  "LandRule.LingeringBileCap": {
+    "file": "game-plan/ENEMIES-behaviours.md",
+    "line": 528,
+    "ownerBy": "sentences that agree",
+    "source": "sentence"
+  },
+  "LandRule.SandRidgesCap": {
+    "file": "game-plan/ENEMIES-behaviours.md",
+    "line": 529,
+    "ownerBy": "sentences that agree",
+    "source": "sentence"
+  },
+  "LandRule.ShatterShardsCap": {
+    "file": "game-plan/ENEMIES-behaviours.md",
+    "line": 530,
+    "ownerBy": "sentences that agree",
+    "source": "sentence"
+  },
+  "RUN_REACH": {
+    "file": "game-plan/LEAD-RULINGS.md",
+    "line": 638,
+    "ownerBy": "sentences that agree",
+    "source": "sentence"
   },
   "achievement_all_lines_count": {
     "also": [
@@ -20,6 +69,12 @@
         "line": 212,
         "raw": "6 distinct lines in one run",
         "source": "table"
+      },
+      {
+        "file": "game-plan/SCREENS-menus.md",
+        "line": 284,
+        "raw": "6",
+        "source": "sentence"
       }
     ],
     "columns": {
@@ -42,6 +97,12 @@
         "line": 213,
         "raw": "250,000 true kills over all runs",
         "source": "table"
+      },
+      {
+        "file": "game-plan/SCREENS-menus.md",
+        "line": 287,
+        "raw": "250,000",
+        "source": "sentence"
       }
     ],
     "columns": {
@@ -249,32 +310,90 @@
     "tableLine": 281
   },
   "arbalester.overheat_arc_deg": {
+    "also": [
+      {
+        "file": "game-plan/boss-cards/LA6-ashen-citadel.md",
+        "line": 239,
+        "raw": "20",
+        "source": "sentence"
+      }
+    ],
     "file": "game-plan/boss-cards/LA6-ashen-citadel.md",
     "line": 54,
     "ownerBy": "sentences that agree",
     "source": "sentence"
   },
   "arbalester.slag_jam_open_s": {
+    "also": [
+      {
+        "file": "game-plan/boss-cards/LA6-ashen-citadel.md",
+        "line": 239,
+        "raw": "1.8",
+        "source": "sentence"
+      }
+    ],
     "file": "game-plan/boss-cards/LA6-ashen-citadel.md",
     "line": 55,
     "ownerBy": "sentences that agree",
     "source": "sentence"
   },
   "arbiter.bearing_tolerance_L": {
+    "also": [
+      {
+        "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
+        "line": 273,
+        "raw": "0.45",
+        "source": "sentence"
+      }
+    ],
     "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
     "line": 84,
     "ownerBy": "sentences that agree",
     "source": "sentence"
   },
   "arbiter.jam_open_s": {
+    "also": [
+      {
+        "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
+        "line": 273,
+        "raw": "2.0",
+        "source": "sentence"
+      }
+    ],
     "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
     "line": 85,
     "ownerBy": "sentences that agree",
     "source": "sentence"
   },
   "arbiter.realign_s": {
+    "also": [
+      {
+        "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
+        "line": 273,
+        "raw": "0.9",
+        "source": "sentence"
+      }
+    ],
     "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
     "line": 85,
+    "ownerBy": "sentences that agree",
+    "source": "sentence"
+  },
+  "area_local_short_side_share": {
+    "file": "game-plan/BALANCE-build.md",
+    "line": 36,
+    "ownerBy": "sentences that agree",
+    "source": "sentence"
+  },
+  "area_mult_cap": {
+    "file": "game-plan/BALANCE-build.md",
+    "line": 36,
+    "ownerBy": "sentences that agree",
+    "source": "sentence"
+  },
+  "armour_cap": {
+    "file": "game-plan/BALANCE-build.md",
+    "line": 41,
     "ownerBy": "sentences that agree",
     "source": "sentence"
   },
@@ -430,18 +549,42 @@
     "tableLine": 26
   },
   "badger.singed_paw_open_s": {
+    "also": [
+      {
+        "file": "game-plan/boss-cards/LA1-borderland-keep.md",
+        "line": 245,
+        "raw": "1.5",
+        "source": "sentence"
+      }
+    ],
     "file": "game-plan/boss-cards/LA1-borderland-keep.md",
     "line": 94,
     "ownerBy": "sentences that agree",
     "source": "sentence"
   },
   "badger.still_s": {
+    "also": [
+      {
+        "file": "game-plan/boss-cards/LA1-borderland-keep.md",
+        "line": 245,
+        "raw": "0.6",
+        "source": "sentence"
+      }
+    ],
     "file": "game-plan/boss-cards/LA1-borderland-keep.md",
     "line": 94,
     "ownerBy": "sentences that agree",
     "source": "sentence"
   },
   "behemoth.armour_break_open_s": {
+    "also": [
+      {
+        "file": "game-plan/boss-cards/LA6-ashen-citadel.md",
+        "line": 238,
+        "raw": "2.0",
+        "source": "sentence"
+      }
+    ],
     "file": "game-plan/boss-cards/LA6-ashen-citadel.md",
     "line": 29,
     "ownerBy": "sentences that agree",
@@ -504,14 +647,36 @@
     "tableLine": 26
   },
   "boggart.lee_width_L": {
+    "also": [
+      {
+        "file": "game-plan/boss-cards/LA7-gloaming-glade.md",
+        "line": 265,
+        "raw": "2.1",
+        "source": "sentence"
+      }
+    ],
     "file": "game-plan/boss-cards/LA7-gloaming-glade.md",
     "line": 53,
     "ownerBy": "sentences that agree",
     "source": "sentence"
   },
   "boggart.tantrum_open_s": {
+    "also": [
+      {
+        "file": "game-plan/boss-cards/LA7-gloaming-glade.md",
+        "line": 265,
+        "raw": "1.5",
+        "source": "sentence"
+      }
+    ],
     "file": "game-plan/boss-cards/LA7-gloaming-glade.md",
     "line": 54,
+    "ownerBy": "sentences that agree",
+    "source": "sentence"
+  },
+  "bolt_lit_surround_L": {
+    "file": "game-plan/LEAD-RULINGS.md",
+    "line": 600,
     "ownerBy": "sentences that agree",
     "source": "sentence"
   },
@@ -554,6 +719,14 @@
     "tableLine": 922
   },
   "boss_arena_radius_L": {
+    "also": [
+      {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "line": 1250,
+        "raw": "6",
+        "source": "sentence"
+      }
+    ],
     "file": "game-plan/ENEMIES-bosses.md",
     "line": 80,
     "ownerBy": "sentences that agree",
@@ -581,6 +754,12 @@
         "mirror": true,
         "raw": "2",
         "source": "table"
+      },
+      {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "line": 1277,
+        "raw": "2",
+        "source": "sentence"
       }
     ],
     "file": "game-plan/ENEMIES-bosses.md",
@@ -603,6 +782,14 @@
     "tableLine": 922
   },
   "boss_camera_ease_s": {
+    "also": [
+      {
+        "file": "game-plan/GAME-PLAN-settings.md",
+        "line": 101,
+        "raw": "1.5 s",
+        "source": "sentence"
+      }
+    ],
     "columns": {
       "Differs by shape?": "No",
       "Unit": "s",
@@ -732,6 +919,12 @@
         "mirror": true,
         "raw": "0.25",
         "source": "table"
+      },
+      {
+        "file": "game-plan/LEAD-RULINGS.md",
+        "line": 165,
+        "raw": "0.25 s",
+        "source": "sentence"
       }
     ],
     "file": "game-plan/ENEMIES-bosses.md",
@@ -747,6 +940,12 @@
         "mirror": true,
         "raw": "4",
         "source": "table"
+      },
+      {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "line": 1277,
+        "raw": "4",
+        "source": "sentence"
       }
     ],
     "file": "game-plan/ENEMIES-bosses.md",
@@ -755,6 +954,14 @@
     "source": "sentence"
   },
   "boss_first_loop_extra_tell_s": {
+    "also": [
+      {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "line": 1259,
+        "raw": "0.2",
+        "source": "sentence"
+      }
+    ],
     "file": "game-plan/ENEMIES-bosses.md",
     "line": 146,
     "ownerBy": "sentences that agree",
@@ -768,6 +975,12 @@
         "mirror": true,
         "raw": "0.18",
         "source": "table"
+      },
+      {
+        "file": "game-plan/LEAD-RULINGS.md",
+        "line": 165,
+        "raw": "0.18 s",
+        "source": "sentence"
       }
     ],
     "file": "game-plan/ENEMIES-bosses.md",
@@ -776,18 +989,19 @@
     "source": "sentence"
   },
   "boss_freeze_resistance": {
-    "columns": {
-      "What it changes": "Owner `BALANCE-build.md` (LR67): the one push, root and Freeze table by class and pose. Giants, bosses and lords are Frozen only while they walk, rest or recover, for half the time; elites take Chill and Freeze for half the time. Mirror: the owner is `BALANCE-build.md`, and the value matches it."
-    },
-    "file": "game-plan/BALANCE.md",
-    "line": 1000,
-    "ownerBy": "a mirror row",
-    "section": [
-      "Dusk Knight: balance, difficulty, scaling, spawning, experience and gold",
-      "11. Every setting"
+    "also": [
+      {
+        "file": "game-plan/BALANCE.md",
+        "line": 1000,
+        "mirror": true,
+        "raw": "0.5",
+        "source": "table"
+      }
     ],
-    "source": "table",
-    "tableLine": 922
+    "file": "game-plan/BALANCE-build.md",
+    "line": 102,
+    "ownerBy": "sentences that agree",
+    "source": "sentence"
   },
   "boss_gold_pile": {
     "also": [
@@ -914,6 +1128,14 @@
     "source": "sentence"
   },
   "boss_opening_s": {
+    "also": [
+      {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "line": 1258,
+        "raw": "2.0",
+        "source": "sentence"
+      }
+    ],
     "file": "game-plan/ENEMIES-bosses.md",
     "line": 142,
     "ownerBy": "sentences that agree",
@@ -941,6 +1163,12 @@
         "mirror": true,
         "raw": "0.3",
         "source": "table"
+      },
+      {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "line": 1277,
+        "raw": "0.3",
+        "source": "sentence"
       }
     ],
     "file": "game-plan/ENEMIES-bosses.md",
@@ -965,11 +1193,34 @@
   "boss_safe_gap_L": {
     "also": [
       {
-        "file": "game-plan/BALANCE.md",
-        "line": 1082,
-        "mirror": true,
-        "raw": "2.1",
-        "source": "table"
+        "file": "game-plan/ENEMIES-bosses.md",
+        "line": 144,
+        "raw": "2.1 L",
+        "source": "sentence"
+      },
+      {
+        "file": "game-plan/LEAD-RULINGS.md",
+        "line": 581,
+        "raw": "1.5 L",
+        "source": "sentence"
+      },
+      {
+        "file": "game-plan/LEAD-RULINGS.md",
+        "line": 594,
+        "raw": "1.5 L",
+        "source": "sentence"
+      },
+      {
+        "file": "game-plan/LEAD-RULINGS.md",
+        "line": 594,
+        "raw": "2.1 L",
+        "source": "sentence"
+      },
+      {
+        "file": "game-plan/LEAD-RULINGS.md",
+        "line": 594,
+        "raw": "2.1 L",
+        "source": "sentence"
       },
       {
         "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
@@ -978,10 +1229,18 @@
         "source": "sentence"
       }
     ],
-    "file": "game-plan/ENEMIES-bosses.md",
-    "line": 144,
-    "ownerBy": "sentences that agree",
-    "source": "sentence"
+    "columns": {
+      "What it changes": "Bosses file: the least width of a way out between two danger marks, measured between the cards' shapes (LR458, LR471 (10)). Not modelled. Mirror: the owner is `ENEMIES-bosses.md`, and the value matches it."
+    },
+    "file": "game-plan/BALANCE.md",
+    "line": 1082,
+    "ownerBy": "a mirror row",
+    "section": [
+      "Dusk Knight: balance, difficulty, scaling, spawning, experience and gold",
+      "11. Every setting"
+    ],
+    "source": "table",
+    "tableLine": 922
   },
   "boss_scaling_share": {
     "columns": {
@@ -1072,6 +1331,12 @@
   },
   "breakable_avg_gold": {
     "also": [
+      {
+        "file": "game-plan/BALANCE-build.md",
+        "line": 127,
+        "raw": "3",
+        "source": "sentence"
+      },
       {
         "file": "game-plan/BALANCE-build.md",
         "line": 130,
@@ -1278,6 +1543,20 @@
     "tableLine": 441
   },
   "camera_lead_s": {
+    "also": [
+      {
+        "file": "game-plan/GAME-PLAN-settings.md",
+        "line": 101,
+        "raw": "0.25 s",
+        "source": "sentence"
+      },
+      {
+        "file": "game-plan/GAME-PLAN-settings.md",
+        "line": 101,
+        "raw": "0.0 s",
+        "source": "sentence"
+      }
+    ],
     "columns": {
       "Differs by shape?": "No",
       "Unit": "s",
@@ -1374,6 +1653,14 @@
     "tableLine": 441
   },
   "camera_shake_max_L": {
+    "also": [
+      {
+        "file": "game-plan/GAME-PLAN-settings.md",
+        "line": 95,
+        "raw": "0.28 L",
+        "source": "sentence"
+      }
+    ],
     "columns": {
       "Differs by shape?": "No",
       "Unit": "L",
@@ -1390,6 +1677,14 @@
     "tableLine": 441
   },
   "camera_shake_max_deg": {
+    "also": [
+      {
+        "file": "game-plan/GAME-PLAN-settings.md",
+        "line": 95,
+        "raw": "1.2 deg",
+        "source": "sentence"
+      }
+    ],
     "columns": {
       "Differs by shape?": "No",
       "Unit": "deg",
@@ -1565,12 +1860,34 @@
     "tableLine": 922
   },
   "chainbearer.haul_tell_s": {
+    "also": [
+      {
+        "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
+        "line": 112,
+        "raw": "0.9 s",
+        "source": "sentence"
+      },
+      {
+        "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
+        "line": 274,
+        "raw": "0.9",
+        "source": "sentence"
+      }
+    ],
     "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
-    "line": 112,
+    "line": 107,
     "ownerBy": "sentences that agree",
     "source": "sentence"
   },
   "chainbearer.snag_open_s": {
+    "also": [
+      {
+        "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
+        "line": 274,
+        "raw": "2.0",
+        "source": "sentence"
+      }
+    ],
     "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
     "line": 113,
     "ownerBy": "sentences that agree",
@@ -1595,6 +1912,14 @@
     "source": "sentence"
   },
   "chariot.tilt_open_s": {
+    "also": [
+      {
+        "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
+        "line": 277,
+        "raw": "2.0",
+        "source": "sentence"
+      }
+    ],
     "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
     "line": 199,
     "ownerBy": "sentences that agree",
@@ -1661,6 +1986,12 @@
         "line": 601,
         "raw": "250",
         "source": "sentence"
+      },
+      {
+        "file": "game-plan/SCREENS-run.md",
+        "line": 1452,
+        "raw": "60/150",
+        "source": "sentence"
       }
     ],
     "columns": {
@@ -1715,6 +2046,18 @@
   "chest_redraw_charges": {
     "also": [
       {
+        "file": "game-plan/BALANCE.md",
+        "line": 119,
+        "raw": "1",
+        "source": "sentence"
+      },
+      {
+        "file": "game-plan/GAME-PLAN-text.md",
+        "line": 210,
+        "raw": "1",
+        "source": "sentence"
+      },
+      {
         "file": "game-plan/SCREENS-run.md",
         "line": 82,
         "raw": "1",
@@ -1759,6 +2102,12 @@
         "line": 79,
         "raw": "150",
         "source": "sentence"
+      },
+      {
+        "file": "game-plan/SCREENS-run.md",
+        "line": 1452,
+        "raw": "150",
+        "source": "sentence"
       }
     ],
     "columns": {
@@ -1777,6 +2126,12 @@
   "coin": {
     "also": [
       {
+        "file": "game-plan/BALANCE-build.md",
+        "line": 127,
+        "raw": "1",
+        "source": "sentence"
+      },
+      {
         "file": "game-plan/BALANCE.md",
         "line": 1066,
         "raw": "1",
@@ -1785,6 +2140,12 @@
       {
         "file": "game-plan/SCREENS-run.md",
         "line": 79,
+        "raw": "1",
+        "source": "sentence"
+      },
+      {
+        "file": "game-plan/SCREENS-run.md",
+        "line": 1452,
         "raw": "1",
         "source": "sentence"
       }
@@ -1817,6 +2178,26 @@
   "colossus.sinkhole.open_s": {
     "file": "game-plan/boss-cards/LA3-blighted-mire.md",
     "line": 34,
+    "ownerBy": "sentences that agree",
+    "source": "sentence"
+  },
+  "cone_arc_surround_L": {
+    "also": [
+      {
+        "file": "game-plan/LEAD-RULINGS.md",
+        "line": 600,
+        "raw": "0.031 L",
+        "source": "sentence"
+      }
+    ],
+    "file": "game-plan/LEAD-RULINGS.md",
+    "line": 587,
+    "ownerBy": "sentences that agree",
+    "source": "sentence"
+  },
+  "cone_front_inset_L": {
+    "file": "game-plan/LEAD-RULINGS.md",
+    "line": 588,
     "ownerBy": "sentences that agree",
     "source": "sentence"
   },
@@ -1854,6 +2235,12 @@
     "ownerBy": "sentences that agree",
     "source": "sentence"
   },
+  "cooldown_min_s": {
+    "file": "game-plan/BALANCE-build.md",
+    "line": 35,
+    "ownerBy": "sentences that agree",
+    "source": "sentence"
+  },
   "courtier.arch_arrival_grace_s": {
     "file": "game-plan/boss-cards/LA7-gloaming-glade.md",
     "line": 82,
@@ -1861,14 +2248,44 @@
     "source": "sentence"
   },
   "courtier.arch_open_s": {
+    "also": [
+      {
+        "file": "game-plan/boss-cards/LA7-gloaming-glade.md",
+        "line": 266,
+        "raw": "1.5",
+        "source": "sentence"
+      }
+    ],
     "file": "game-plan/boss-cards/LA7-gloaming-glade.md",
     "line": 81,
     "ownerBy": "sentences that agree",
     "source": "sentence"
   },
   "courtier.caught_open_s": {
+    "also": [
+      {
+        "file": "game-plan/boss-cards/LA7-gloaming-glade.md",
+        "line": 266,
+        "raw": "2.0",
+        "source": "sentence"
+      }
+    ],
     "file": "game-plan/boss-cards/LA7-gloaming-glade.md",
     "line": 82,
+    "ownerBy": "sentences that agree",
+    "source": "sentence"
+  },
+  "courtier.lure_bulge_L": {
+    "also": [
+      {
+        "file": "game-plan/boss-cards/LA7-gloaming-glade.md",
+        "line": 266,
+        "raw": "1.0",
+        "source": "sentence"
+      }
+    ],
+    "file": "game-plan/boss-cards/LA7-gloaming-glade.md",
+    "line": 76,
     "ownerBy": "sentences that agree",
     "source": "sentence"
   },
@@ -2057,6 +2474,12 @@
     "source": "table",
     "tableLine": 67
   },
+  "damage_mult_cap": {
+    "file": "game-plan/BALANCE-build.md",
+    "line": 34,
+    "ownerBy": "sentences that agree",
+    "source": "sentence"
+  },
   "damage_numbers": {
     "columns": {
       "Group": "Display",
@@ -2114,12 +2537,34 @@
     "tableLine": 26
   },
   "deathshead.cloud_life_s": {
+    "also": [
+      {
+        "file": "game-plan/boss-cards/LA7-gloaming-glade.md",
+        "line": 137,
+        "raw": "3.0 s",
+        "source": "sentence"
+      },
+      {
+        "file": "game-plan/boss-cards/LA7-gloaming-glade.md",
+        "line": 268,
+        "raw": "3.0",
+        "source": "sentence"
+      }
+    ],
     "file": "game-plan/boss-cards/LA7-gloaming-glade.md",
-    "line": 137,
+    "line": 132,
     "ownerBy": "sentences that agree",
     "source": "sentence"
   },
   "deathshead.lost_open_s": {
+    "also": [
+      {
+        "file": "game-plan/boss-cards/LA7-gloaming-glade.md",
+        "line": 268,
+        "raw": "2.0",
+        "source": "sentence"
+      }
+    ],
     "file": "game-plan/boss-cards/LA7-gloaming-glade.md",
     "line": 138,
     "ownerBy": "sentences that agree",
@@ -2262,18 +2707,42 @@
     "tableLine": 922
   },
   "duchess.bud_grow_s": {
+    "also": [
+      {
+        "file": "game-plan/boss-cards/LA7-gloaming-glade.md",
+        "line": 267,
+        "raw": "2.0",
+        "source": "sentence"
+      }
+    ],
     "file": "game-plan/boss-cards/LA7-gloaming-glade.md",
     "line": 109,
     "ownerBy": "sentences that agree",
     "source": "sentence"
   },
   "duchess.trample_L": {
+    "also": [
+      {
+        "file": "game-plan/boss-cards/LA7-gloaming-glade.md",
+        "line": 267,
+        "raw": "0.6",
+        "source": "sentence"
+      }
+    ],
     "file": "game-plan/boss-cards/LA7-gloaming-glade.md",
     "line": 109,
     "ownerBy": "sentences that agree",
     "source": "sentence"
   },
   "duchess.wilt_open_s": {
+    "also": [
+      {
+        "file": "game-plan/boss-cards/LA7-gloaming-glade.md",
+        "line": 267,
+        "raw": "2.0",
+        "source": "sentence"
+      }
+    ],
     "file": "game-plan/boss-cards/LA7-gloaming-glade.md",
     "line": 110,
     "ownerBy": "sentences that agree",
@@ -2286,6 +2755,14 @@
     "source": "sentence"
   },
   "dungroller.overturn_open_s": {
+    "also": [
+      {
+        "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+        "line": 296,
+        "raw": "2.0 s",
+        "source": "sentence"
+      }
+    ],
     "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
     "line": 100,
     "ownerBy": "sentences that agree",
@@ -2392,6 +2869,14 @@
     "source": "sentence"
   },
   "elite_return_gap_s": {
+    "also": [
+      {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "line": 1276,
+        "raw": "0.5",
+        "source": "sentence"
+      }
+    ],
     "file": "game-plan/ENEMIES-bosses.md",
     "line": 71,
     "ownerBy": "sentences that agree",
@@ -2426,6 +2911,14 @@
     "tableLine": 922
   },
   "ember_wyrm.slab_vent_open_s": {
+    "also": [
+      {
+        "file": "game-plan/boss-cards/LA6-ashen-citadel.md",
+        "line": 241,
+        "raw": "2.0",
+        "source": "sentence"
+      }
+    ],
     "file": "game-plan/boss-cards/LA6-ashen-citadel.md",
     "line": 107,
     "ownerBy": "sentences that agree",
@@ -2736,18 +3229,48 @@
     "tableLine": 441
   },
   "ettin.blind_hold_s": {
+    "also": [
+      {
+        "file": "game-plan/boss-cards/LA5-frostpeak-pass.md",
+        "line": 239,
+        "raw": "1.5",
+        "source": "sentence"
+      }
+    ],
     "file": "game-plan/boss-cards/LA5-frostpeak-pass.md",
     "line": 28,
     "ownerBy": "sentences that agree",
     "source": "sentence"
   },
   "ettin.chunk.dist_L": {
-    "file": "game-plan/boss-cards/LA5-frostpeak-pass.md",
-    "line": 28,
+    "also": [
+      {
+        "file": "game-plan/LEAD-RULINGS.md",
+        "line": 594,
+        "raw": "3.5",
+        "source": "sentence"
+      },
+      {
+        "file": "game-plan/boss-cards/LA5-frostpeak-pass.md",
+        "line": 28,
+        "raw": "3.5 L",
+        "source": "sentence"
+      }
+    ],
+    "file": "game-plan/LEAD-RULINGS.md",
+    "line": 594,
     "ownerBy": "sentences that agree",
     "source": "sentence"
   },
   "ettin.quarrel_open_s": {
+    "also": [
+      {
+        "file": "game-plan/boss-cards/LA5-frostpeak-pass.md",
+        "line": 239,
+        "raw": "1.8",
+        "source": "sentence"
+      }
+    ],
     "file": "game-plan/boss-cards/LA5-frostpeak-pass.md",
     "line": 29,
     "ownerBy": "sentences that agree",
@@ -2990,6 +3513,18 @@
     ],
     "source": "table",
     "tableLine": 922
+  },
+  "extra_pierce_cap": {
+    "file": "game-plan/BALANCE-build.md",
+    "line": 38,
+    "ownerBy": "sentences that agree",
+    "source": "sentence"
+  },
+  "extra_projectile_cap": {
+    "file": "game-plan/BALANCE-build.md",
+    "line": 38,
+    "ownerBy": "sentences that agree",
+    "source": "sentence"
   },
   "extra_reroll_charges": {
     "columns": {
@@ -4333,8 +4868,16 @@
     "source": "sentence"
   },
   "ferryman.pocket_ring_L": {
-    "file": "game-plan/boss-cards/LA3-blighted-mire.md",
-    "line": 85,
+    "also": [
+      {
+        "file": "game-plan/boss-cards/LA3-blighted-mire.md",
+        "line": 85,
+        "raw": "2.9 L",
+        "source": "sentence"
+      }
+    ],
+    "file": "game-plan/LEAD-RULINGS.md",
+    "line": 594,
     "ownerBy": "sentences that agree",
     "source": "sentence"
   },
@@ -4450,8 +4993,20 @@
     "source": "table",
     "tableLine": 281
   },
+  "food_carrier_fallback_s": {
+    "file": "game-plan/BALANCE-build.md",
+    "line": 122,
+    "ownerBy": "sentences that agree",
+    "source": "sentence"
+  },
   "food_every_s": {
     "also": [
+      {
+        "file": "game-plan/BALANCE-build.md",
+        "line": 122,
+        "raw": "70",
+        "source": "sentence"
+      },
       {
         "file": "game-plan/BALANCE.md",
         "line": 983,
@@ -4473,8 +5028,20 @@
     "source": "table",
     "tableLine": 67
   },
+  "food_field_cap": {
+    "file": "game-plan/BALANCE-build.md",
+    "line": 122,
+    "ownerBy": "sentences that agree",
+    "source": "sentence"
+  },
   "food_heal": {
     "also": [
+      {
+        "file": "game-plan/BALANCE-build.md",
+        "line": 122,
+        "raw": "30 HP",
+        "source": "sentence"
+      },
       {
         "file": "game-plan/BALANCE.md",
         "line": 983,
@@ -4509,12 +5076,28 @@
     "source": "sentence"
   },
   "fox.headoff_range_L": {
+    "also": [
+      {
+        "file": "game-plan/boss-cards/LA1-borderland-keep.md",
+        "line": 243,
+        "raw": "1.5",
+        "source": "sentence"
+      }
+    ],
     "file": "game-plan/boss-cards/LA1-borderland-keep.md",
     "line": 176,
     "ownerBy": "sentences that agree",
     "source": "sentence"
   },
   "fox.path_preview_s": {
+    "also": [
+      {
+        "file": "game-plan/boss-cards/LA1-borderland-keep.md",
+        "line": 243,
+        "raw": "1.5",
+        "source": "sentence"
+      }
+    ],
     "file": "game-plan/boss-cards/LA1-borderland-keep.md",
     "line": 175,
     "ownerBy": "sentences that agree",
@@ -4563,18 +5146,48 @@
     "tableLine": 441
   },
   "front_surround_L": {
-    "file": "game-plan/rulings/LR490.md",
-    "line": 25,
+    "also": [
+      {
+        "file": "game-plan/LEAD-RULINGS.md",
+        "line": 649,
+        "raw": "0.031 L",
+        "source": "sentence"
+      },
+      {
+        "file": "game-plan/rulings/LR490.md",
+        "line": 25,
+        "raw": "0.031 L",
+        "source": "sentence"
+      }
+    ],
+    "file": "game-plan/LEAD-RULINGS.md",
+    "line": 600,
     "ownerBy": "sentences that agree",
     "source": "sentence"
   },
   "frostbow.rebound_stun_s": {
+    "also": [
+      {
+        "file": "game-plan/boss-cards/LA5-frostpeak-pass.md",
+        "line": 240,
+        "raw": "1.6",
+        "source": "sentence"
+      }
+    ],
     "file": "game-plan/boss-cards/LA5-frostpeak-pass.md",
     "line": 55,
     "ownerBy": "sentences that agree",
     "source": "sentence"
   },
   "frostbow.shard_tell_s": {
+    "also": [
+      {
+        "file": "game-plan/boss-cards/LA5-frostpeak-pass.md",
+        "line": 240,
+        "raw": "0.90",
+        "source": "sentence"
+      }
+    ],
     "file": "game-plan/boss-cards/LA5-frostpeak-pass.md",
     "line": 54,
     "ownerBy": "sentences that agree",
@@ -4759,6 +5372,14 @@
     "tableLine": 441
   },
   "gargoyle.block_crash_open_s": {
+    "also": [
+      {
+        "file": "game-plan/boss-cards/LA1-borderland-keep.md",
+        "line": 241,
+        "raw": "2.0",
+        "source": "sentence"
+      }
+    ],
     "file": "game-plan/boss-cards/LA1-borderland-keep.md",
     "line": 122,
     "ownerBy": "sentences that agree",
@@ -4793,6 +5414,14 @@
     "tableLine": 922
   },
   "gem_merge_over": {
+    "also": [
+      {
+        "file": "game-plan/BALANCE-build.md",
+        "line": 126,
+        "raw": "400",
+        "source": "sentence"
+      }
+    ],
     "columns": {
       "What it changes": "The gem merge count: gems on the ground before new ones merge into one red gem (not modelled)."
     },
@@ -4841,6 +5470,14 @@
     "tableLine": 922
   },
   "gold_carrier_share": {
+    "also": [
+      {
+        "file": "game-plan/BALANCE-build.md",
+        "line": 127,
+        "raw": "2%",
+        "source": "sentence"
+      }
+    ],
     "columns": {
       "What it changes": "Share of regulars that carry a coin."
     },
@@ -4853,6 +5490,12 @@
     ],
     "source": "table",
     "tableLine": 922
+  },
+  "gold_gain_mult_cap": {
+    "file": "game-plan/BALANCE-build.md",
+    "line": 43,
+    "ownerBy": "sentences that agree",
+    "source": "sentence"
   },
   "gold_kept_on_death": {
     "also": [
@@ -4888,7 +5531,27 @@
     "source": "table",
     "tableLine": 922
   },
+  "gold_pickup_field_cap": {
+    "file": "game-plan/BALANCE-build.md",
+    "line": 127,
+    "ownerBy": "sentences that agree",
+    "source": "sentence"
+  },
   "gold_runner_escape_s": {
+    "also": [
+      {
+        "file": "game-plan/BALANCE.md",
+        "line": 197,
+        "raw": "20",
+        "source": "sentence"
+      },
+      {
+        "file": "game-plan/BALANCE.md",
+        "line": 328,
+        "raw": "20",
+        "source": "sentence"
+      }
+    ],
     "columns": {
       "What it changes": "Time to catch a gold runner."
     },
@@ -4955,6 +5618,12 @@
       {
         "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
         "line": 187,
+        "raw": "1.8 s",
+        "source": "sentence"
+      },
+      {
+        "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+        "line": 299,
         "raw": "1.8 s",
         "source": "sentence"
       }
@@ -5035,14 +5704,36 @@
     "tableLine": 922
   },
   "greatroc.gust_close_L": {
+    "also": [
+      {
+        "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+        "line": 129,
+        "raw": "1.8 L",
+        "source": "sentence"
+      },
+      {
+        "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+        "line": 297,
+        "raw": "1.8 L",
+        "source": "sentence"
+      }
+    ],
     "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
-    "line": 129,
+    "line": 124,
     "ownerBy": "sentences that agree",
     "source": "sentence"
   },
   "greatroc.gust_len_L": {
+    "also": [
+      {
+        "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+        "line": 128,
+        "raw": "4.0 L",
+        "source": "sentence"
+      }
+    ],
     "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
-    "line": 128,
+    "line": 124,
     "ownerBy": "sentences that agree",
     "source": "sentence"
   },
@@ -5050,19 +5741,75 @@
     "also": [
       {
         "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+        "line": 124,
+        "raw": "1.2 s",
+        "source": "sentence"
+      },
+      {
+        "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+        "line": 124,
+        "raw": "1.2",
+        "source": "sentence"
+      },
+      {
+        "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+        "line": 128,
+        "raw": "1.2 s",
+        "source": "sentence"
+      },
+      {
+        "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
         "line": 129,
+        "raw": "1.2 s",
+        "source": "sentence"
+      },
+      {
+        "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+        "line": 297,
         "raw": "1.2 s",
         "source": "sentence"
       }
     ],
+    "file": "game-plan/SOUND.md",
+    "line": 766,
+    "ownerBy": "sentences that agree",
+    "source": "sentence"
+  },
+  "greatroc.roll_len_L": {
     "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
-    "line": 128,
+    "line": 123,
+    "ownerBy": "sentences that agree",
+    "source": "sentence"
+  },
+  "greatroc.roll_s": {
+    "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+    "line": 123,
+    "ownerBy": "sentences that agree",
+    "source": "sentence"
+  },
+  "greatroc.roll_width_L": {
+    "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+    "line": 123,
     "ownerBy": "sentences that agree",
     "source": "sentence"
   },
   "greatroc.stall_open_s": {
+    "also": [
+      {
+        "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+        "line": 129,
+        "raw": "2.0 s",
+        "source": "sentence"
+      },
+      {
+        "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+        "line": 297,
+        "raw": "2.0 s",
+        "source": "sentence"
+      }
+    ],
     "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
-    "line": 129,
+    "line": 124,
     "ownerBy": "sentences that agree",
     "source": "sentence"
   },
@@ -5159,42 +5906,104 @@
     "tableLine": 922
   },
   "herald.stilt_gap_L": {
-    "file": "game-plan/boss-cards/LA7-gloaming-glade.md",
-    "line": 165,
+    "also": [
+      {
+        "file": "game-plan/boss-cards/LA7-gloaming-glade.md",
+        "line": 165,
+        "raw": "1.2 L",
+        "source": "sentence"
+      },
+      {
+        "file": "game-plan/boss-cards/LA7-gloaming-glade.md",
+        "line": 269,
+        "raw": "1.2",
+        "source": "sentence"
+      }
+    ],
+    "file": "game-plan/LEAD-RULINGS.md",
+    "line": 594,
     "ownerBy": "sentences that agree",
     "source": "sentence"
   },
   "herald.topple_open_s": {
+    "also": [
+      {
+        "file": "game-plan/boss-cards/LA7-gloaming-glade.md",
+        "line": 269,
+        "raw": "2.0",
+        "source": "sentence"
+      }
+    ],
     "file": "game-plan/boss-cards/LA7-gloaming-glade.md",
     "line": 166,
     "ownerBy": "sentences that agree",
     "source": "sentence"
   },
   "hierarch.align_every_s": {
+    "also": [
+      {
+        "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
+        "line": 276,
+        "raw": "5.0",
+        "source": "sentence"
+      }
+    ],
     "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
     "line": 170,
     "ownerBy": "sentences that agree",
     "source": "sentence"
   },
   "hierarch.broken_open_s": {
+    "also": [
+      {
+        "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
+        "line": 276,
+        "raw": "2.0",
+        "source": "sentence"
+      }
+    ],
     "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
     "line": 171,
     "ownerBy": "sentences that agree",
     "source": "sentence"
   },
   "hierarch.inside_L": {
+    "also": [
+      {
+        "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
+        "line": 276,
+        "raw": "1.5",
+        "source": "sentence"
+      }
+    ],
     "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
     "line": 171,
     "ownerBy": "sentences that agree",
     "source": "sentence"
   },
   "hierarch.post_offset_L": {
-    "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
-    "line": 170,
+    "also": [
+      {
+        "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
+        "line": 170,
+        "raw": "0.75 L",
+        "source": "sentence"
+      }
+    ],
+    "file": "game-plan/LEAD-RULINGS.md",
+    "line": 594,
     "ownerBy": "sentences that agree",
     "source": "sentence"
   },
   "hierarch.square_L": {
+    "also": [
+      {
+        "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
+        "line": 276,
+        "raw": "3.0",
+        "source": "sentence"
+      }
+    ],
     "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
     "line": 170,
     "ownerBy": "sentences that agree",
@@ -5234,6 +6043,12 @@
     "source": "table",
     "tableLine": 922
   },
+  "horn_field_cap": {
+    "file": "game-plan/BALANCE-build.md",
+    "line": 123,
+    "ownerBy": "sentences that agree",
+    "source": "sentence"
+  },
   "horsethief.coffer_thump.coins": {
     "file": "game-plan/boss-cards/LA7-gloaming-glade.md",
     "line": 198,
@@ -5241,18 +6056,42 @@
     "source": "sentence"
   },
   "horsethief.pinned_open_s": {
+    "also": [
+      {
+        "file": "game-plan/boss-cards/LA7-gloaming-glade.md",
+        "line": 270,
+        "raw": "2.0",
+        "source": "sentence"
+      }
+    ],
     "file": "game-plan/boss-cards/LA7-gloaming-glade.md",
     "line": 194,
     "ownerBy": "sentences that agree",
     "source": "sentence"
   },
   "horsethief.shadow_length_L": {
+    "also": [
+      {
+        "file": "game-plan/boss-cards/LA7-gloaming-glade.md",
+        "line": 270,
+        "raw": "3.0",
+        "source": "sentence"
+      }
+    ],
     "file": "game-plan/boss-cards/LA7-gloaming-glade.md",
     "line": 193,
     "ownerBy": "sentences that agree",
     "source": "sentence"
   },
   "horsethief.shadow_s": {
+    "also": [
+      {
+        "file": "game-plan/boss-cards/LA7-gloaming-glade.md",
+        "line": 270,
+        "raw": "3.0",
+        "source": "sentence"
+      }
+    ],
     "file": "game-plan/boss-cards/LA7-gloaming-glade.md",
     "line": 193,
     "ownerBy": "sentences that agree",
@@ -5271,6 +6110,14 @@
     "source": "sentence"
   },
   "horsethief.unreachable_max_s": {
+    "also": [
+      {
+        "file": "game-plan/boss-cards/LA7-gloaming-glade.md",
+        "line": 270,
+        "raw": "0",
+        "source": "sentence"
+      }
+    ],
     "file": "game-plan/boss-cards/LA7-gloaming-glade.md",
     "line": 198,
     "ownerBy": "sentences that agree",
@@ -5455,8 +6302,46 @@
     "source": "sentence"
   },
   "hydra.fallback.retreat_L": {
+    "also": [
+      {
+        "file": "game-plan/boss-cards/LA3-blighted-mire.md",
+        "line": 54,
+        "raw": "4.0",
+        "source": "sentence"
+      }
+    ],
     "file": "game-plan/ENEMIES-bosses.md",
     "line": 733,
+    "ownerBy": "sentences that agree",
+    "source": "sentence"
+  },
+  "hydra.wall.first_globs": {
+    "file": "game-plan/boss-cards/LA3-blighted-mire.md",
+    "line": 55,
+    "ownerBy": "sentences that agree",
+    "source": "sentence"
+  },
+  "hydra.wall.second_globs": {
+    "file": "game-plan/boss-cards/LA3-blighted-mire.md",
+    "line": 55,
+    "ownerBy": "sentences that agree",
+    "source": "sentence"
+  },
+  "hydra.wall.second_volley_s": {
+    "file": "game-plan/boss-cards/LA3-blighted-mire.md",
+    "line": 55,
+    "ownerBy": "sentences that agree",
+    "source": "sentence"
+  },
+  "keg_field_cap": {
+    "file": "game-plan/BALANCE-build.md",
+    "line": 124,
+    "ownerBy": "sentences that agree",
+    "source": "sentence"
+  },
+  "keg_large_hit_by_class": {
+    "file": "game-plan/BALANCE-build.md",
+    "line": 124,
     "ownerBy": "sentences that agree",
     "source": "sentence"
   },
@@ -5547,6 +6432,12 @@
         "line": 929,
         "raw": "100",
         "source": "table"
+      },
+      {
+        "file": "game-plan/GAME-PLAN-text.md",
+        "line": 108,
+        "raw": "100",
+        "source": "sentence"
       },
       {
         "file": "game-plan/SCREENS-run.md",
@@ -5929,6 +6820,12 @@
         "line": 79,
         "raw": "300",
         "source": "sentence"
+      },
+      {
+        "file": "game-plan/SCREENS-run.md",
+        "line": 1452,
+        "raw": "300",
+        "source": "sentence"
       }
     ],
     "columns": {
@@ -6143,6 +7040,12 @@
         "line": 28,
         "raw": "0.7 L",
         "source": "sentence"
+      },
+      {
+        "file": "game-plan/LEAD-RULINGS.md",
+        "line": 363,
+        "raw": "0.7 L",
+        "source": "sentence"
       }
     ],
     "columns": {
@@ -6275,12 +7178,28 @@
     "source": "sentence"
   },
   "mammoth.platform_stagger_s": {
+    "also": [
+      {
+        "file": "game-plan/boss-cards/LA5-frostpeak-pass.md",
+        "line": 243,
+        "raw": "1.5",
+        "source": "sentence"
+      }
+    ],
     "file": "game-plan/boss-cards/LA5-frostpeak-pass.md",
     "line": 133,
     "ownerBy": "sentences that agree",
     "source": "sentence"
   },
   "mark_paint_outset_L": {
+    "also": [
+      {
+        "file": "game-plan/LEAD-RULINGS.md",
+        "line": 588,
+        "raw": "0.47 L",
+        "source": "sentence"
+      }
+    ],
     "columns": {
       "Differs by shape?": "No",
       "Unit": "L",
@@ -6295,6 +7214,24 @@
     ],
     "source": "table",
     "tableLine": 441
+  },
+  "mark_preview_close_s": {
+    "file": "game-plan/LEAD-RULINGS.md",
+    "line": 594,
+    "ownerBy": "sentences that agree",
+    "source": "sentence"
+  },
+  "mark_preview_dash_L": {
+    "file": "game-plan/LEAD-RULINGS.md",
+    "line": 594,
+    "ownerBy": "sentences that agree",
+    "source": "sentence"
+  },
+  "mark_preview_gap_L": {
+    "file": "game-plan/LEAD-RULINGS.md",
+    "line": 594,
+    "ownerBy": "sentences that agree",
+    "source": "sentence"
   },
   "mark_state": {
     "columns": {
@@ -6325,12 +7262,6 @@
   "marksman.fallback.tell_s": {
     "file": "game-plan/ENEMIES-bosses.md",
     "line": 336,
-    "ownerBy": "sentences that agree",
-    "source": "sentence"
-  },
-  "marksman.fan.angle_deg": {
-    "file": "game-plan/ENEMIES-bosses.md",
-    "line": 315,
     "ownerBy": "sentences that agree",
     "source": "sentence"
   },
@@ -6368,6 +7299,12 @@
         "mirror": true,
         "raw": "120",
         "source": "table"
+      },
+      {
+        "file": "game-plan/LEAD-RULINGS.md",
+        "line": 594,
+        "raw": "120",
+        "source": "sentence"
       }
     ],
     "file": "game-plan/ENEMIES-bosses.md",
@@ -6398,6 +7335,12 @@
         "mirror": true,
         "raw": "2.5",
         "source": "table"
+      },
+      {
+        "file": "game-plan/LEAD-RULINGS.md",
+        "line": 594,
+        "raw": "2.5",
+        "source": "sentence"
       }
     ],
     "file": "game-plan/ENEMIES-bosses.md",
@@ -6413,6 +7356,18 @@
         "mirror": true,
         "raw": "2",
         "source": "table"
+      },
+      {
+        "file": "game-plan/LEAD-RULINGS.md",
+        "line": 594,
+        "raw": "2",
+        "source": "sentence"
+      },
+      {
+        "file": "game-plan/LEAD-RULINGS.md",
+        "line": 594,
+        "raw": "2",
+        "source": "sentence"
       }
     ],
     "file": "game-plan/ENEMIES-bosses.md",
@@ -6428,6 +7383,12 @@
         "mirror": true,
         "raw": "12",
         "source": "table"
+      },
+      {
+        "file": "game-plan/LEAD-RULINGS.md",
+        "line": 594,
+        "raw": "12",
+        "source": "sentence"
       }
     ],
     "file": "game-plan/ENEMIES-bosses.md",
@@ -6436,24 +7397,56 @@
     "source": "sentence"
   },
   "marksman.wall.tell_s": {
+    "also": [
+      {
+        "file": "game-plan/LEAD-RULINGS.md",
+        "line": 594,
+        "raw": "1.2",
+        "source": "sentence"
+      }
+    ],
     "file": "game-plan/ENEMIES-bosses.md",
     "line": 349,
     "ownerBy": "sentences that agree",
     "source": "sentence"
   },
   "marshal.aura_radius_L": {
+    "also": [
+      {
+        "file": "game-plan/boss-cards/LA6-ashen-citadel.md",
+        "line": 242,
+        "raw": "3.0",
+        "source": "sentence"
+      }
+    ],
     "file": "game-plan/boss-cards/LA6-ashen-citadel.md",
     "line": 132,
     "ownerBy": "sentences that agree",
     "source": "sentence"
   },
   "marshal.isolate_open_s": {
+    "also": [
+      {
+        "file": "game-plan/boss-cards/LA6-ashen-citadel.md",
+        "line": 242,
+        "raw": "1.8",
+        "source": "sentence"
+      }
+    ],
     "file": "game-plan/boss-cards/LA6-ashen-citadel.md",
     "line": 133,
     "ownerBy": "sentences that agree",
     "source": "sentence"
   },
   "marshal.isolate_s": {
+    "also": [
+      {
+        "file": "game-plan/boss-cards/LA6-ashen-citadel.md",
+        "line": 242,
+        "raw": "1.0",
+        "source": "sentence"
+      }
+    ],
     "file": "game-plan/boss-cards/LA6-ashen-citadel.md",
     "line": 133,
     "ownerBy": "sentences that agree",
@@ -6478,26 +7471,84 @@
     "source": "sentence"
   },
   "matriarch.s3_tell_s": {
+    "also": [
+      {
+        "file": "game-plan/boss-cards/LA5-frostpeak-pass.md",
+        "line": 102,
+        "raw": "1.0",
+        "source": "sentence"
+      },
+      {
+        "file": "game-plan/boss-cards/LA5-frostpeak-pass.md",
+        "line": 241,
+        "raw": "1.0",
+        "source": "sentence"
+      }
+    ],
     "file": "game-plan/ENEMIES-bosses.md",
     "line": 767,
     "ownerBy": "sentences that agree",
     "source": "sentence"
   },
+  "max_health_mult_cap": {
+    "also": [
+      {
+        "file": "game-plan/GAME-PLAN-text.md",
+        "line": 108,
+        "raw": "2.00",
+        "source": "sentence"
+      }
+    ],
+    "file": "game-plan/BALANCE-build.md",
+    "line": 40,
+    "ownerBy": "sentences that agree",
+    "source": "sentence"
+  },
   "mortarman.box_radius_L": {
+    "also": [
+      {
+        "file": "game-plan/boss-cards/LA5-frostpeak-pass.md",
+        "line": 242,
+        "raw": "3.0",
+        "source": "sentence"
+      }
+    ],
     "file": "game-plan/boss-cards/LA5-frostpeak-pass.md",
     "line": 80,
     "ownerBy": "sentences that agree",
     "source": "sentence"
   },
   "mortarman.boxed_open_s": {
+    "also": [
+      {
+        "file": "game-plan/boss-cards/LA5-frostpeak-pass.md",
+        "line": 242,
+        "raw": "1.8",
+        "source": "sentence"
+      }
+    ],
     "file": "game-plan/boss-cards/LA5-frostpeak-pass.md",
     "line": 81,
     "ownerBy": "sentences that agree",
     "source": "sentence"
   },
   "mortarman.spike_life_s": {
+    "also": [
+      {
+        "file": "game-plan/boss-cards/LA5-frostpeak-pass.md",
+        "line": 242,
+        "raw": "4.0",
+        "source": "sentence"
+      }
+    ],
     "file": "game-plan/boss-cards/LA5-frostpeak-pass.md",
     "line": 80,
+    "ownerBy": "sentences that agree",
+    "source": "sentence"
+  },
+  "mount_speed_cap_L_s": {
+    "file": "game-plan/BALANCE-build.md",
+    "line": 39,
     "ownerBy": "sentences that agree",
     "source": "sentence"
   },
@@ -6581,6 +7632,24 @@
     "source": "table",
     "tableLine": 441
   },
+  "mutation_blight_blight_veins": {
+    "file": "game-plan/BALANCE-build.md",
+    "line": 161,
+    "ownerBy": "sentences that agree",
+    "source": "sentence"
+  },
+  "mutation_blight_blightborn": {
+    "file": "game-plan/BALANCE-build.md",
+    "line": 163,
+    "ownerBy": "sentences that agree",
+    "source": "sentence"
+  },
+  "mutation_blight_plague_hide": {
+    "file": "game-plan/BALANCE-build.md",
+    "line": 162,
+    "ownerBy": "sentences that agree",
+    "source": "sentence"
+  },
   "mutation_cc_cap": {
     "also": [
       {
@@ -6633,15 +7702,57 @@
     "source": "table",
     "tableLine": 189
   },
+  "mutation_damage_window_s": {
+    "file": "game-plan/BALANCE-build.md",
+    "line": 191,
+    "ownerBy": "sentences that agree",
+    "source": "sentence"
+  },
   "mutation_dps_reference": {
     "file": "game-plan/BALANCE-build.md",
     "line": 171,
     "ownerBy": "sentences that agree",
     "source": "sentence"
   },
+  "mutation_fire_blazing_hooves": {
+    "file": "game-plan/BALANCE-build.md",
+    "line": 150,
+    "ownerBy": "sentences that agree",
+    "source": "sentence"
+  },
+  "mutation_fire_ember_hooves": {
+    "file": "game-plan/BALANCE-build.md",
+    "line": 149,
+    "ownerBy": "sentences that agree",
+    "source": "sentence"
+  },
+  "mutation_fire_scorched_earth": {
+    "file": "game-plan/BALANCE-build.md",
+    "line": 151,
+    "ownerBy": "sentences that agree",
+    "source": "sentence"
+  },
   "mutation_fire_trail_cadence": {
     "file": "game-plan/BALANCE-build.md",
     "line": 165,
+    "ownerBy": "sentences that agree",
+    "source": "sentence"
+  },
+  "mutation_frost_frost_breath": {
+    "file": "game-plan/BALANCE-build.md",
+    "line": 155,
+    "ownerBy": "sentences that agree",
+    "source": "sentence"
+  },
+  "mutation_frost_rime_horns": {
+    "file": "game-plan/BALANCE-build.md",
+    "line": 156,
+    "ownerBy": "sentences that agree",
+    "source": "sentence"
+  },
+  "mutation_frost_winter_crown": {
+    "file": "game-plan/BALANCE-build.md",
+    "line": 157,
     "ownerBy": "sentences that agree",
     "source": "sentence"
   },
@@ -6673,6 +7784,24 @@
     "source": "table",
     "tableLine": 922
   },
+  "mutation_holy_halo": {
+    "file": "game-plan/BALANCE-build.md",
+    "line": 158,
+    "ownerBy": "sentences that agree",
+    "source": "sentence"
+  },
+  "mutation_holy_radiant_glory": {
+    "file": "game-plan/BALANCE-build.md",
+    "line": 160,
+    "ownerBy": "sentences that agree",
+    "source": "sentence"
+  },
+  "mutation_holy_wings_of_light": {
+    "file": "game-plan/BALANCE-build.md",
+    "line": 159,
+    "ownerBy": "sentences that agree",
+    "source": "sentence"
+  },
   "mutation_reach_mult_bounds": {
     "file": "game-plan/BALANCE-build.md",
     "line": 172,
@@ -6691,6 +7820,42 @@
     ],
     "file": "game-plan/BALANCE-build.md",
     "line": 170,
+    "ownerBy": "sentences that agree",
+    "source": "sentence"
+  },
+  "mutation_steel_forged_plate": {
+    "file": "game-plan/BALANCE-build.md",
+    "line": 146,
+    "ownerBy": "sentences that agree",
+    "source": "sentence"
+  },
+  "mutation_steel_ironclad": {
+    "file": "game-plan/BALANCE-build.md",
+    "line": 148,
+    "ownerBy": "sentences that agree",
+    "source": "sentence"
+  },
+  "mutation_steel_war_barding": {
+    "file": "game-plan/BALANCE-build.md",
+    "line": 147,
+    "ownerBy": "sentences that agree",
+    "source": "sentence"
+  },
+  "mutation_storm_living_lightning": {
+    "file": "game-plan/BALANCE-build.md",
+    "line": 154,
+    "ownerBy": "sentences that agree",
+    "source": "sentence"
+  },
+  "mutation_storm_static_charge": {
+    "file": "game-plan/BALANCE-build.md",
+    "line": 152,
+    "ownerBy": "sentences that agree",
+    "source": "sentence"
+  },
+  "mutation_storm_stormcrest": {
+    "file": "game-plan/BALANCE-build.md",
+    "line": 153,
     "ownerBy": "sentences that agree",
     "source": "sentence"
   },
@@ -6719,24 +7884,62 @@
     "tableLine": 441
   },
   "ogre.turn_step_deg": {
-    "file": "game-plan/boss-cards/LA1-borderland-keep.md",
-    "line": 37,
+    "also": [
+      {
+        "file": "game-plan/boss-cards/LA1-borderland-keep.md",
+        "line": 37,
+        "raw": "30",
+        "source": "sentence"
+      },
+      {
+        "file": "game-plan/boss-cards/LA1-borderland-keep.md",
+        "line": 244,
+        "raw": "30",
+        "source": "sentence"
+      }
+    ],
+    "file": "game-plan/SOUND.md",
+    "line": 599,
     "ownerBy": "sentences that agree",
     "source": "sentence"
   },
   "ogre.wrongfoot_open_s": {
+    "also": [
+      {
+        "file": "game-plan/boss-cards/LA1-borderland-keep.md",
+        "line": 244,
+        "raw": "1.8",
+        "source": "sentence"
+      }
+    ],
     "file": "game-plan/boss-cards/LA1-borderland-keep.md",
     "line": 38,
     "ownerBy": "sentences that agree",
     "source": "sentence"
   },
   "ogre.wrongfoot_turn_deg": {
+    "also": [
+      {
+        "file": "game-plan/boss-cards/LA1-borderland-keep.md",
+        "line": 244,
+        "raw": "90",
+        "source": "sentence"
+      }
+    ],
     "file": "game-plan/boss-cards/LA1-borderland-keep.md",
     "line": 38,
     "ownerBy": "sentences that agree",
     "source": "sentence"
   },
   "ogre.wrongfoot_window_s": {
+    "also": [
+      {
+        "file": "game-plan/boss-cards/LA1-borderland-keep.md",
+        "line": 244,
+        "raw": "1.0",
+        "source": "sentence"
+      }
+    ],
     "file": "game-plan/boss-cards/LA1-borderland-keep.md",
     "line": 38,
     "ownerBy": "sentences that agree",
@@ -6771,6 +7974,14 @@
     "tableLine": 922
   },
   "open_bonus_lord": {
+    "also": [
+      {
+        "file": "game-plan/BALANCE.md",
+        "line": 1334,
+        "raw": "0.50",
+        "source": "sentence"
+      }
+    ],
     "columns": {
       "What it changes": "Extra damage an open boss, giant or lord takes, as a share (0.50 = x1.5) (LR44). Set to 0 for no bonus. Replaces `boss_open_damage_rule` and `lord_open_damage_rule`."
     },
@@ -6827,14 +8038,30 @@
     "tableLine": 922
   },
   "owl.drop.obstacle_length_L": {
+    "also": [
+      {
+        "file": "game-plan/boss-cards/LA2-blackwood-weald.md",
+        "line": 108,
+        "raw": "2.0",
+        "source": "sentence"
+      }
+    ],
     "file": "game-plan/ENEMIES-bosses.md",
     "line": 716,
     "ownerBy": "sentences that agree",
     "source": "sentence"
   },
   "owl.feather.bank_step_deg": {
-    "file": "game-plan/boss-cards/LA2-blackwood-weald.md",
-    "line": 113,
+    "also": [
+      {
+        "file": "game-plan/boss-cards/LA2-blackwood-weald.md",
+        "line": 113,
+        "raw": "23",
+        "source": "sentence"
+      }
+    ],
+    "file": "game-plan/LEAD-RULINGS.md",
+    "line": 594,
     "ownerBy": "sentences that agree",
     "source": "sentence"
   },
@@ -6898,6 +8125,30 @@
     "source": "table",
     "tableLine": 441
   },
+  "phial_field_cap": {
+    "file": "game-plan/BALANCE-build.md",
+    "line": 125,
+    "ownerBy": "sentences that agree",
+    "source": "sentence"
+  },
+  "phial_freeze_s": {
+    "file": "game-plan/BALANCE-build.md",
+    "line": 125,
+    "ownerBy": "sentences that agree",
+    "source": "sentence"
+  },
+  "phial_hard_body_slow": {
+    "file": "game-plan/BALANCE-build.md",
+    "line": 125,
+    "ownerBy": "sentences that agree",
+    "source": "sentence"
+  },
+  "phial_hard_body_slow_s": {
+    "file": "game-plan/BALANCE-build.md",
+    "line": 125,
+    "ownerBy": "sentences that agree",
+    "source": "sentence"
+  },
   "pickup_collect_radius_L": {
     "columns": {
       "Differs by shape?": "No",
@@ -6929,6 +8180,12 @@
     ],
     "source": "table",
     "tableLine": 441
+  },
+  "pickup_range_mult_cap": {
+    "file": "game-plan/BALANCE-build.md",
+    "line": 42,
+    "ownerBy": "sentences that agree",
+    "source": "sentence"
   },
   "pickup_reach_L": {
     "also": [
@@ -7008,6 +8265,12 @@
   "pouch": {
     "also": [
       {
+        "file": "game-plan/BALANCE-build.md",
+        "line": 127,
+        "raw": "10",
+        "source": "sentence"
+      },
+      {
         "file": "game-plan/BALANCE.md",
         "line": 1066,
         "raw": "10",
@@ -7016,6 +8279,12 @@
       {
         "file": "game-plan/SCREENS-run.md",
         "line": 79,
+        "raw": "10",
+        "source": "sentence"
+      },
+      {
+        "file": "game-plan/SCREENS-run.md",
+        "line": 1452,
         "raw": "10",
         "source": "sentence"
       }
@@ -7226,6 +8495,12 @@
     "source": "table",
     "tableLine": 922
   },
+  "projectile_speed_mult_cap": {
+    "file": "game-plan/BALANCE-build.md",
+    "line": 37,
+    "ownerBy": "sentences that agree",
+    "source": "sentence"
+  },
   "prop_density_per_100L2": {
     "columns": {
       "Differs by shape?": "No",
@@ -7259,6 +8534,20 @@
     "tableLine": 441
   },
   "prop_min_gap_L": {
+    "also": [
+      {
+        "file": "game-plan/LEAD-RULINGS.md",
+        "line": 594,
+        "raw": "3.5 L",
+        "source": "sentence"
+      },
+      {
+        "file": "game-plan/LEAD-RULINGS.md",
+        "line": 594,
+        "raw": "3.5 L",
+        "source": "sentence"
+      }
+    ],
     "columns": {
       "Differs by shape?": "No",
       "Unit": "L",
@@ -7309,6 +8598,12 @@
   "purse": {
     "also": [
       {
+        "file": "game-plan/BALANCE-build.md",
+        "line": 127,
+        "raw": "50",
+        "source": "sentence"
+      },
+      {
         "file": "game-plan/BALANCE.md",
         "line": 1066,
         "raw": "50",
@@ -7317,6 +8612,12 @@
       {
         "file": "game-plan/SCREENS-run.md",
         "line": 79,
+        "raw": "50",
+        "source": "sentence"
+      },
+      {
+        "file": "game-plan/SCREENS-run.md",
+        "line": 1452,
         "raw": "50",
         "source": "sentence"
       }
@@ -7335,12 +8636,46 @@
     "tableLine": 922
   },
   "quarrel.crank_wind_s": {
-    "file": "game-plan/boss-cards/LA1-borderland-keep.md",
-    "line": 65,
+    "also": [
+      {
+        "file": "game-plan/LEAD-RULINGS.md",
+        "line": 594,
+        "raw": "1.0",
+        "source": "sentence"
+      },
+      {
+        "file": "game-plan/SOUND.md",
+        "line": 606,
+        "raw": "1.0 s",
+        "source": "sentence"
+      },
+      {
+        "file": "game-plan/boss-cards/LA1-borderland-keep.md",
+        "line": 65,
+        "raw": "1.0 s",
+        "source": "sentence"
+      },
+      {
+        "file": "game-plan/boss-cards/LA1-borderland-keep.md",
+        "line": 240,
+        "raw": "1.0",
+        "source": "sentence"
+      }
+    ],
+    "file": "game-plan/LEAD-RULINGS.md",
+    "line": 594,
     "ownerBy": "sentences that agree",
     "source": "sentence"
   },
   "quarrel.jam_open_s": {
+    "also": [
+      {
+        "file": "game-plan/boss-cards/LA1-borderland-keep.md",
+        "line": 240,
+        "raw": "1.5",
+        "source": "sentence"
+      }
+    ],
     "file": "game-plan/boss-cards/LA1-borderland-keep.md",
     "line": 66,
     "ownerBy": "sentences that agree",
@@ -7541,6 +8876,12 @@
     ],
     "source": "table",
     "tableLine": 441
+  },
+  "regen_cap_per_s": {
+    "file": "game-plan/BALANCE-build.md",
+    "line": 40,
+    "ownerBy": "sentences that agree",
+    "source": "sentence"
   },
   "relic_barding": {
     "also": [
@@ -7852,6 +9193,12 @@
         "source": "table"
       },
       {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "line": 1263,
+        "raw": "2.0",
+        "source": "sentence"
+      },
+      {
         "file": "game-plan/boss-cards/LA7-gloaming-glade.md",
         "line": 20,
         "raw": "2.0 s",
@@ -8004,6 +9351,14 @@
     "tableLine": 441
   },
   "rider_hit_recoil_L": {
+    "also": [
+      {
+        "file": "game-plan/GAME-PLAN-settings.md",
+        "line": 97,
+        "raw": "0.18 L",
+        "source": "sentence"
+      }
+    ],
     "columns": {
       "Differs by shape?": "No",
       "Unit": "L",
@@ -8167,6 +9522,12 @@
         "mirror": true,
         "raw": "1.2",
         "source": "table"
+      },
+      {
+        "file": "game-plan/LEAD-RULINGS.md",
+        "line": 594,
+        "raw": "1.2",
+        "source": "sentence"
       }
     ],
     "file": "game-plan/ENEMIES-bosses.md",
@@ -8182,10 +9543,16 @@
         "mirror": true,
         "raw": "5",
         "source": "table"
+      },
+      {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "line": 585,
+        "raw": "5",
+        "source": "sentence"
       }
     ],
-    "file": "game-plan/ENEMIES-bosses.md",
-    "line": 585,
+    "file": "game-plan/BALANCE.md",
+    "line": 406,
     "ownerBy": "sentences that agree",
     "source": "sentence"
   },
@@ -8211,6 +9578,12 @@
         "mirror": true,
         "raw": "30",
         "source": "table"
+      },
+      {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "line": 1266,
+        "raw": "30",
+        "source": "sentence"
       }
     ],
     "file": "game-plan/ENEMIES-bosses.md",
@@ -8285,6 +9658,12 @@
         "line": 544,
         "raw": "3",
         "source": "sentence"
+      },
+      {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "line": 1266,
+        "raw": "3",
+        "source": "sentence"
       }
     ],
     "file": "game-plan/ENEMIES-bosses.md",
@@ -8316,32 +9695,84 @@
     "tableLine": 67
   },
   "sandkhan.fork_open_s": {
+    "also": [
+      {
+        "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+        "line": 158,
+        "raw": "2.0 s",
+        "source": "sentence"
+      },
+      {
+        "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+        "line": 298,
+        "raw": "2.0 s",
+        "source": "sentence"
+      }
+    ],
     "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
-    "line": 158,
+    "line": 151,
     "ownerBy": "sentences that agree",
     "source": "sentence"
   },
   "sandkhan.fork_trail_s": {
+    "also": [
+      {
+        "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+        "line": 157,
+        "raw": "1.6 s",
+        "source": "sentence"
+      }
+    ],
     "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
-    "line": 157,
+    "line": 151,
     "ownerBy": "sentences that agree",
     "source": "sentence"
   },
   "sandkhan.fork_window_s": {
+    "also": [
+      {
+        "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+        "line": 158,
+        "raw": "4.0 s",
+        "source": "sentence"
+      }
+    ],
     "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
-    "line": 158,
+    "line": 151,
     "ownerBy": "sentences that agree",
     "source": "sentence"
   },
   "scorpion.spray_open_s": {
+    "also": [
+      {
+        "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+        "line": 43,
+        "raw": "2.0 s",
+        "source": "sentence"
+      },
+      {
+        "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+        "line": 294,
+        "raw": "2.0 s",
+        "source": "sentence"
+      }
+    ],
     "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
-    "line": 43,
+    "line": 36,
     "ownerBy": "sentences that agree",
     "source": "sentence"
   },
   "scorpion.spray_tell_s": {
+    "also": [
+      {
+        "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+        "line": 41,
+        "raw": "0.9 s",
+        "source": "sentence"
+      }
+    ],
     "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
-    "line": 41,
+    "line": 36,
     "ownerBy": "sentences that agree",
     "source": "sentence"
   },
@@ -8393,13 +9824,43 @@
     "ownerBy": "sentences that agree",
     "source": "sentence"
   },
+  "seraph.dive_step_deg": {
+    "also": [
+      {
+        "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
+        "line": 275,
+        "raw": "45",
+        "source": "sentence"
+      }
+    ],
+    "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
+    "line": 135,
+    "ownerBy": "sentences that agree",
+    "source": "sentence"
+  },
   "seraph.guard_range_L": {
+    "also": [
+      {
+        "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
+        "line": 275,
+        "raw": "1.2",
+        "source": "sentence"
+      }
+    ],
     "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
     "line": 142,
     "ownerBy": "sentences that agree",
     "source": "sentence"
   },
   "seraph.reach_open_s": {
+    "also": [
+      {
+        "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
+        "line": 275,
+        "raw": "2.0",
+        "source": "sentence"
+      }
+    ],
     "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
     "line": 142,
     "ownerBy": "sentences that agree",
@@ -8454,6 +9915,14 @@
     "tableLine": 441
   },
   "shot_flight_height_L": {
+    "also": [
+      {
+        "file": "game-plan/LEAD-RULINGS.md",
+        "line": 588,
+        "raw": "0.38 L",
+        "source": "sentence"
+      }
+    ],
     "columns": {
       "Differs by shape?": "No",
       "Unit": "L",
@@ -8659,6 +10128,14 @@
     "tableLine": 441
   },
   "sim_step_hz": {
+    "also": [
+      {
+        "file": "game-plan/GAME-PLAN-settings.md",
+        "line": 42,
+        "raw": "60",
+        "source": "sentence"
+      }
+    ],
     "columns": {
       "Differs by shape?": "No",
       "Unit": "Hz",
@@ -8747,6 +10224,12 @@
   "skip_xp_share": {
     "also": [
       {
+        "file": "game-plan/BALANCE.md",
+        "line": 1338,
+        "raw": "0.10",
+        "source": "sentence"
+      },
+      {
         "file": "game-plan/SCREENS-run.md",
         "line": 410,
         "raw": "10%",
@@ -8781,23 +10264,36 @@
   "skylord.block_life_s": {
     "also": [
       {
-        "file": "game-plan/BALANCE.md",
-        "line": 1091,
-        "mirror": true,
+        "file": "game-plan/ENEMIES-bosses.md",
+        "line": 444,
         "raw": "6.0",
-        "source": "table"
+        "source": "sentence"
       },
       {
         "file": "game-plan/boss-cards/LA6-ashen-citadel.md",
         "line": 106,
         "raw": "6.0",
         "source": "sentence"
+      },
+      {
+        "file": "game-plan/boss-cards/LA7-gloaming-glade.md",
+        "line": 132,
+        "raw": "0",
+        "source": "sentence"
       }
     ],
-    "file": "game-plan/ENEMIES-bosses.md",
-    "line": 444,
-    "ownerBy": "sentences that agree",
-    "source": "sentence"
+    "columns": {
+      "What it changes": "Boss kit and card settings (not modelled). Mirror: the owners are `ENEMIES-bosses.md` and `boss-cards/LA2-blackwood-weald.md` (the hunt tell), and the values match them."
+    },
+    "file": "game-plan/BALANCE.md",
+    "line": 1091,
+    "ownerBy": "a mirror row",
+    "section": [
+      "Dusk Knight: balance, difficulty, scaling, spawning, experience and gold",
+      "11. Every setting"
+    ],
+    "source": "table",
+    "tableLine": 922
   },
   "skylord.call.tell_s": {
     "file": "game-plan/ENEMIES-bosses.md",
@@ -8845,6 +10341,14 @@
     "source": "sentence"
   },
   "sled.cut_loose_open_s": {
+    "also": [
+      {
+        "file": "game-plan/boss-cards/LA5-frostpeak-pass.md",
+        "line": 244,
+        "raw": "1.8",
+        "source": "sentence"
+      }
+    ],
     "file": "game-plan/boss-cards/LA5-frostpeak-pass.md",
     "line": 160,
     "ownerBy": "sentences that agree",
@@ -9162,9 +10666,69 @@
     "source": "table",
     "tableLine": 922
   },
+  "status_bleed_dps_share": {
+    "file": "game-plan/BALANCE-build.md",
+    "line": 85,
+    "ownerBy": "sentences that agree",
+    "source": "sentence"
+  },
+  "status_bleed_max_stacks": {
+    "file": "game-plan/BALANCE-build.md",
+    "line": 85,
+    "ownerBy": "sentences that agree",
+    "source": "sentence"
+  },
+  "status_bleed_s": {
+    "file": "game-plan/BALANCE-build.md",
+    "line": 85,
+    "ownerBy": "sentences that agree",
+    "source": "sentence"
+  },
+  "status_burn_dps_share": {
+    "file": "game-plan/BALANCE-build.md",
+    "line": 86,
+    "ownerBy": "sentences that agree",
+    "source": "sentence"
+  },
+  "status_burn_s": {
+    "file": "game-plan/BALANCE-build.md",
+    "line": 86,
+    "ownerBy": "sentences that agree",
+    "source": "sentence"
+  },
+  "status_chill_s": {
+    "file": "game-plan/BALANCE-build.md",
+    "line": 87,
+    "ownerBy": "sentences that agree",
+    "source": "sentence"
+  },
+  "status_chill_slow_per_stack": {
+    "file": "game-plan/BALANCE-build.md",
+    "line": 87,
+    "ownerBy": "sentences that agree",
+    "source": "sentence"
+  },
+  "status_chill_stacks_to_freeze": {
+    "file": "game-plan/BALANCE-build.md",
+    "line": 87,
+    "ownerBy": "sentences that agree",
+    "source": "sentence"
+  },
   "status_dot_tick_s": {
     "file": "game-plan/BALANCE-build.md",
     "line": 92,
+    "ownerBy": "sentences that agree",
+    "source": "sentence"
+  },
+  "status_freeze_immunity_s": {
+    "file": "game-plan/BALANCE-build.md",
+    "line": 87,
+    "ownerBy": "sentences that agree",
+    "source": "sentence"
+  },
+  "status_freeze_s": {
+    "file": "game-plan/BALANCE-build.md",
+    "line": 87,
     "ownerBy": "sentences that agree",
     "source": "sentence"
   },
@@ -9183,6 +10747,36 @@
     ],
     "source": "table",
     "tableLine": 441
+  },
+  "status_rot_damage_taken": {
+    "file": "game-plan/BALANCE-build.md",
+    "line": 90,
+    "ownerBy": "sentences that agree",
+    "source": "sentence"
+  },
+  "status_rot_s": {
+    "file": "game-plan/BALANCE-build.md",
+    "line": 90,
+    "ownerBy": "sentences that agree",
+    "source": "sentence"
+  },
+  "status_shock_bonus": {
+    "file": "game-plan/BALANCE-build.md",
+    "line": 88,
+    "ownerBy": "sentences that agree",
+    "source": "sentence"
+  },
+  "status_shock_s": {
+    "file": "game-plan/BALANCE-build.md",
+    "line": 88,
+    "ownerBy": "sentences that agree",
+    "source": "sentence"
+  },
+  "status_smite_bonus": {
+    "file": "game-plan/BALANCE-build.md",
+    "line": 89,
+    "ownerBy": "sentences that agree",
+    "source": "sentence"
   },
   "steer_analog_curve": {
     "columns": {
@@ -9289,14 +10883,36 @@
     "tableLine": 922
   },
   "sunarcher.flank_range_L": {
+    "also": [
+      {
+        "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+        "line": 72,
+        "raw": "2.5 L",
+        "source": "sentence"
+      }
+    ],
     "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
-    "line": 72,
+    "line": 65,
     "ownerBy": "sentences that agree",
     "source": "sentence"
   },
   "sunarcher.mirror_open_s": {
+    "also": [
+      {
+        "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+        "line": 71,
+        "raw": "2.0 s",
+        "source": "sentence"
+      },
+      {
+        "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+        "line": 295,
+        "raw": "2.0 s",
+        "source": "sentence"
+      }
+    ],
     "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
-    "line": 71,
+    "line": 65,
     "ownerBy": "sentences that agree",
     "source": "sentence"
   },
@@ -9397,24 +11013,56 @@
     "tableLine": 922
   },
   "titan.drum_life_s": {
+    "also": [
+      {
+        "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
+        "line": 272,
+        "raw": "8.0",
+        "source": "sentence"
+      }
+    ],
     "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
     "line": 56,
     "ownerBy": "sentences that agree",
     "source": "sentence"
   },
   "titan.drum_roll_speed_L_s": {
+    "also": [
+      {
+        "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
+        "line": 272,
+        "raw": "3.2",
+        "source": "sentence"
+      }
+    ],
     "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
     "line": 57,
     "ownerBy": "sentences that agree",
     "source": "sentence"
   },
   "titan.drum_stagger_open_s": {
+    "also": [
+      {
+        "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
+        "line": 272,
+        "raw": "1.8",
+        "source": "sentence"
+      }
+    ],
     "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
     "line": 57,
     "ownerBy": "sentences that agree",
     "source": "sentence"
   },
   "tithe_rider.greed_stagger_s": {
+    "also": [
+      {
+        "file": "game-plan/boss-cards/LA6-ashen-citadel.md",
+        "line": 243,
+        "raw": "1.5",
+        "source": "sentence"
+      }
+    ],
     "file": "game-plan/boss-cards/LA6-ashen-citadel.md",
     "line": 159,
     "ownerBy": "sentences that agree",
@@ -9424,7 +11072,19 @@
     "also": [
       {
         "file": "game-plan/boss-cards/LA6-ashen-citadel.md",
+        "line": 152,
+        "raw": "3.0",
+        "source": "sentence"
+      },
+      {
+        "file": "game-plan/boss-cards/LA6-ashen-citadel.md",
         "line": 158,
+        "raw": "3.0",
+        "source": "sentence"
+      },
+      {
+        "file": "game-plan/boss-cards/LA6-ashen-citadel.md",
+        "line": 243,
         "raw": "3.0",
         "source": "sentence"
       }
@@ -15013,6 +16673,14 @@
     "tableLine": 922
   },
   "warchief.raise_open_s": {
+    "also": [
+      {
+        "file": "game-plan/boss-cards/LA1-borderland-keep.md",
+        "line": 242,
+        "raw": "2.0",
+        "source": "sentence"
+      }
+    ],
     "file": "game-plan/boss-cards/LA1-borderland-keep.md",
     "line": 149,
     "ownerBy": "sentences that agree",
@@ -15033,6 +16701,14 @@
     "tableLine": 922
   },
   "warden.crossfire_open_s": {
+    "also": [
+      {
+        "file": "game-plan/boss-cards/LA6-ashen-citadel.md",
+        "line": 240,
+        "raw": "1.5",
+        "source": "sentence"
+      }
+    ],
     "file": "game-plan/boss-cards/LA6-ashen-citadel.md",
     "line": 81,
     "ownerBy": "sentences that agree",
@@ -15061,17 +16737,48 @@
   "warlord.muster.gap_offset_L": {
     "also": [
       {
-        "file": "game-plan/BALANCE.md",
-        "line": 1033,
-        "mirror": true,
+        "file": "game-plan/ENEMIES-bosses.md",
+        "line": 522,
         "raw": "2.5",
-        "source": "table"
+        "source": "sentence"
+      },
+      {
+        "file": "game-plan/LEAD-RULINGS.md",
+        "line": 594,
+        "raw": "2.5",
+        "source": "sentence"
+      },
+      {
+        "file": "game-plan/LEAD-RULINGS.md",
+        "line": 594,
+        "raw": "2.5",
+        "source": "sentence"
+      },
+      {
+        "file": "game-plan/LEAD-RULINGS.md",
+        "line": 594,
+        "raw": "0",
+        "source": "sentence"
+      },
+      {
+        "file": "game-plan/LEAD-RULINGS.md",
+        "line": 594,
+        "raw": "2.5",
+        "source": "sentence"
       }
     ],
-    "file": "game-plan/ENEMIES-bosses.md",
-    "line": 522,
-    "ownerBy": "sentences that agree",
-    "source": "sentence"
+    "columns": {
+      "What it changes": "Bosses file: how far along the Muster Line's row the centre of its gap lies from the rider's ground point at lock; 0 gives the card as it stood (LR471 (5)). Not modelled. Mirror: the owner is `ENEMIES-bosses.md`, and the value matches it."
+    },
+    "file": "game-plan/BALANCE.md",
+    "line": 1033,
+    "ownerBy": "a mirror row",
+    "section": [
+      "Dusk Knight: balance, difficulty, scaling, spawning, experience and gold",
+      "11. Every setting"
+    ],
+    "source": "table",
+    "tableLine": 922
   },
   "warlord.muster.tell_s": {
     "file": "game-plan/ENEMIES-bosses.md",
@@ -15129,6 +16836,18 @@
         "source": "sentence"
       },
       {
+        "file": "game-plan/LEAD-RULINGS.md",
+        "line": 581,
+        "raw": "1.16 L",
+        "source": "sentence"
+      },
+      {
+        "file": "game-plan/LEAD-RULINGS.md",
+        "line": 594,
+        "raw": "1.16 L",
+        "source": "sentence"
+      },
+      {
         "file": "game-plan/boss-cards/LA2-blackwood-weald.md",
         "line": 168,
         "raw": "1.16 L",
@@ -15148,6 +16867,12 @@
         "mirror": true,
         "raw": "1.63",
         "source": "table"
+      },
+      {
+        "file": "game-plan/LEAD-RULINGS.md",
+        "line": 594,
+        "raw": "1.63 L",
+        "source": "sentence"
       },
       {
         "file": "game-plan/boss-cards/LA2-blackwood-weald.md",
@@ -15175,6 +16900,12 @@
     ],
     "source": "table",
     "tableLine": 1254
+  },
+  "weapon_duration_mult_cap": {
+    "file": "game-plan/BALANCE-build.md",
+    "line": 37,
+    "ownerBy": "sentences that agree",
+    "source": "sentence"
   },
   "weapon_evolved_mult": {
     "columns": {
@@ -15502,6 +17233,12 @@
     ],
     "source": "table",
     "tableLine": 922
+  },
+  "xp_mult_cap": {
+    "file": "game-plan/BALANCE-build.md",
+    "line": 43,
+    "ownerBy": "sentences that agree",
+    "source": "sentence"
   },
   "xp_step": {
     "columns": {
