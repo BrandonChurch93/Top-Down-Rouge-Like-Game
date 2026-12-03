@@ -16,6 +16,7 @@ import type { ChestOverlay, Enemy, HandCard, HandOverlay, Hazard, InputBody, Sha
 import type { SettingName } from '../src/data/index';
 import type { CardScore } from './plan';
 import { atan2, cos, hypot, sin } from '../src/core/math';
+import { slideTo, solidsSeen, solidsWithin, wayRound } from './solids';
 
 /** The name of the rider's own stream. It is no stream of the rules (RULE_STREAMS) and no draw of the plan. */
 export const SKILL_STREAM = 'bots.skill';
@@ -72,6 +73,10 @@ export const OWN = {
   bodyWeight: 1,
   /** Whether he uses the grace after a hit (1) or rides as if he had none (0): the switch of the trial that measured what the use gains. */
   graceUse: 1,
+  /** 1: he reckons with the solids of the field (he slides along them, and rides round one that lies before his goal); 0: he does not see them. */
+  roundSolids: 1,
+  /** How far off a solid's edge the place lies that he rides round it over, beyond his own body, as a multiple of his body's radius. */
+  solidClear: 0.5,
   /** How many times a second he chooses a heading anew; between them he holds the one he chose. */
   thinksPerS: 20,
 } as const;
@@ -499,7 +504,23 @@ export function steerOf(state: State, mind: Mind): Vec {
   // PICK (the plan gives the rider no fight rule): the reach of the weapon he started with, at its rank (w_<weapon>_radius_L): he fights where bodies are inside it on the side he faces.
   const first = state.build.weapons[0];
   const strike = first ? (mind.strikeOf(first.item)[first.rank - 1] ?? 0) * state.build.derived.areaMult : 0;
-  const goal = goalOf(state, mind, strike);
+  // PICK (game-plan/BALANCE-feel.md l.316 to l.332 says what a solid stops and gives a rider no way round one).
+  // The solids of the field (bots/solids.ts): a goal behind one is ridden for by a place beside it, and a
+  // heading into one takes him where the slide along it leaves him. With no solid in the state's list both
+  // are what they were: the goal itself and the straight place.
+  const solids = OWN.roundSolids > 0 ? solidsSeen(state) : [];
+  const about = solids.length > 0 ? solidsWithin(solids, p.x, p.y, reach + senses.bodyR) : [];
+  const wanted = goalOf(state, mind, strike);
+  let goal = wanted;
+  if (wanted && solids.length > 0) {
+    const beside = wayRound(solids, p, wanted, senses.bodyR, senses.bodyR * OWN.solidClear);
+    if (beside !== wanted) {
+      // A place beside a solid is ridden over and not stood on: nearer than one look ahead, he aims one look
+      // ahead off on the same line (a goal nearer than half a look ahead holds him where he is).
+      const d = dist(p.x, p.y, beside.x, beside.y);
+      goal = d >= reach || d === 0 ? beside : { x: p.x + ((beside.x - p.x) / d) * reach, y: p.y + ((beside.y - p.y) / d) * reach };
+    }
+  }
   const goalD = goal ? dist(p.x, p.y, goal.x, goal.y) : 0;
   // What lies loose near enough to matter to a place he can reach in the look ahead.
   const draw = state.build.derived.pickupRadius;
@@ -518,8 +539,13 @@ export function steerOf(state: State, mind: Mind): Vec {
   let best: Vec = { x: 0, y: 0 };
   let bestCost = Infinity;
   const judge = (sx: number, sy: number) => {
-    const x = p.x + (sx / STEER_GRID) * reach;
-    const y = p.y + (sy / STEER_GRID) * reach;
+    let x = p.x + (sx / STEER_GRID) * reach;
+    let y = p.y + (sy / STEER_GRID) * reach;
+    if (about.length > 0) {
+      const at = slideTo(about, p.x, p.y, senses.bodyR, x - p.x, y - p.y);
+      x = at.x;
+      y = at.y;
+    }
     let cost = placeCost(x, y, seen, state, senses);
     for (const t of loose) if (dist(x, y, t.x, t.y) < draw) cost -= OWN.gatherPull;
     for (const t of far) {
