@@ -11,7 +11,7 @@ A seam is asked of me (J2) in one mail with the card's line; SIGNS A and SIGNS B
 | --- | --- | --- |
 | `BeatSeams` (every role's seams extend it) | `src/sim/boss/beat.ts` | `begin`, `tick`, `beat`, `beatTick`, `hit` |
 | `SkylordSeams` | `src/sim/boss/skylord.ts` | `lane`, `crashed`, `staggers`, `landed`, `struck`, `before`, `laneOf` |
-| `WarlordSeams` | `src/sim/boss/warlord.ts` | `standard`, `struck`, `raised`, `staggers` (answers `Stagger`), `called`, `clapper`, `rung`, `marksOf`, `riders` |
+| `WarlordSeams` | `src/sim/boss/warlord.ts` | `standard`, `struck`, `raised`, `staggers` (answers `Stagger`), `called`, `clapper`, `rung`, `marksOf`, `riders`, `place` (addendum 014: the one place of its standard, asked once in `begin`) |
 | `RunnerSeams` | `src/sim/boss/runner.ts` | `stride`, `shies`, `halt`, `spill`, `patchLifeS`, `cooled`, `holds`, `pace`, `tips`, `landing`, `laid` |
 | `MarksmanSeams` | `src/sim/boss/marksman.ts` | `before`, `lines`, `locked`, `flown`, `staggers`, `recovers`, `retreatL`, `leaps` |
 | `BombardierSeams` | `src/sim/boss/bombardier.ts` | `before`, `rings`, `locked`, `catches`, `blasted`, `burst`, `staggers`, `recovers` |
@@ -37,6 +37,114 @@ re-exported from `role.ts`. The joint's words (`joint.next`): Skylord `drop|swoo
 `caltrop|flick|cart|gore`, `rest`, `opening`; Marksman `fan|burst|wall`, `fallback`, `rest`, `opening`;
 Bombardier `lob|roll|ring|barrel`, `rest`, `opening`. The test fixture: `roleFixture(make, name, strong, inLand?)`
 and `fightOf(role, strong, inLand?)` in `tests/sim/boss/role-helpers.ts`.
+
+## STANDARD PLACE: the Warlord's seam `place`, the role's part of addendum 014 (Dec 3, 2026, 12:24 PM MT)
+
+The lead's mail of 11:39 AM MT: rules 5, 7 and 9 of `kit/addenda/014-the-hierarchs-standard.md` in
+`src/sim/boss/warlord.ts`, as a named seam of the role, no land typed in the role's file. One half of a
+pair: the stores' agent (SIGNS B) builds rules 1 to 4, 8 and 10 in `warlord-la8.ts` and gives the seam its
+place. The form was agreed by mail before either built (SIGNS B's yes, 11:43 AM MT).
+
+### The seam
+
+`WarlordSeams.place?(state, ctx, fight, body): Vec | null`. Asked once, in the role's `begin`, right after
+the signature's own `begin` (the body stands in the locked ring). The role copies the answer into its bag
+(`WarlordOwn.place`, JSON-safe) and never asks again. Null, or no seam: the kit's Warlord, as it was.
+
+### What the role does with a place
+
+| Rule | The addendum's words | The role |
+| --- | --- | --- |
+| 5 | "the Hierarch walks to the standard's place at Slow ... round a solid that stands in its way ... No attack starts on the walk. Its loop starts on the tick it stands on the place" | a new phase `toPlace` after `start`: a stride at Slow a tick by `rideToward` (the walk of the phase `back`); no card, no mark, no guard, no opening; `beginStep(0)` on the tick it stands on the place |
+| 5 | "It can be hit on the walk as in a rest, and its body does not hurt the knight on it" | nothing built: the body is a target and `contact` is false in every phase of a role (index.ts l.437); a Freeze holds the walk and a slow slows it (LR67), as a rest |
+| 7 | "`warlord.keep_L` moves it in no rest and in no other state ... it walks back at Slow in its rests, and no tell, strike, recovery or opening waits for that" | in `rest`: with a place, no `keep_L`; off the place, a stride at Slow toward it; no other phase moves it, no phase's clock reads where it stands |
+| 9 | "its place is the standard's place: at each Call to Arms, after the Rallying Roar and after the Muster Line" | `plantAt`: the bag's `banner` is the place at every planting; what the kit measures from the banner (the glow, the standard's part, the entry marks' ring) is measured from there |
+
+### PICKS (4, all in `src/sim/boss/warlord.ts`; the file has 16, had 12)
+
+1. Rule 5, "where the Hierarch cannot come to the place, the Builder's pick says when its loop starts,
+   logged": the loop starts where it stands once the strides it took toward the place add up to the ring's
+   diameter, the longest straight way a ring holds. A Freeze counts no stride. Rule 7 then brings it to the
+   place in its rests. No number is typed: the diameter is `ring.r + ring.r`.
+2. Rule 5 names no Rise again on the walk: the walk goes on, as the walk in does; no loop has begun that a
+   rest could begin again.
+3. Rule 5 names no beat and no stand of a land's signature on the walk: none breaks it; no stagger is asked;
+   a hit the signature answers waits, as in a tell, and is played on the tick it stands on the place.
+4. Rule 9 names three plantings; the role plants a held-up banner at two more (a stagger that cuts a Roar or
+   a Muster Line; a Rise again): the place there too, by the rule's first words.
+
+### Tests: `tests/sim/boss/warlord-place.test.ts`, 15, each rule with its red control in the test
+
+- The seam: asked once, kept, copied; null and no signature leave no place.
+- Rule 5: plain and stronger form, every tick a stride at Slow on the straight line, nothing of an attack,
+  the Call to Arms told on the tick it stands on the place (control: no place, the Call at the wall on the
+  first tick); a body that enters on the place; round a prop of `prop_medium_radius_L` (control: the straight
+  walk is shorter); a Freeze, a slow, a hit; a Rise again; a stagger and a stand of the signature (control:
+  the same in the loop); the pick of the walk that cannot arrive (control: one that can).
+- Rule 7: the rider inside `warlord.keep_L` through a whole loop (control: the kit's Warlord steps away);
+  moved off the place by the test's hand, it walks back in rests only, and the loop's phases are tick for
+  tick those of a twin never moved (control: the kit's Warlord stays where it was put).
+- Rule 9: with the body held off the place, every planting on the place, plain and stronger (control: the
+  kit's plants where it stands); the guards' glow measured from the place (control: the other way round).
+- Every other Warlord: the Warlord of `rolesOn` (the game's wiring) has no place, tells at the wall, keeps
+  `warlord.keep_L` (control: a place holds it).
+
+The walk's length, MEASURED in the test: 180 or 181 ticks from the wall to the ring's middle (the way,
+`boss_arena_radius_L` less `enemy_boss_body_radius_L`, over Slow); the tick more is where the strides' sum
+falls a rounding short of the way, as in every walk of `stepToward`.
+
+### Red controls by the code's own hand, MEASURED (each a one-line change of warlord.ts, then
+`npx vitest run tests/sim/boss/warlord-place.test.ts tests/sim/boss/warlord.test.ts`, then put back)
+
+| Change | Red |
+| --- | --- |
+| no walk: `start` goes to the loop | 7 |
+| the walk at Run | 4 |
+| the walk straight through a solid | 14 |
+| the loop a tick after it stands | 3 |
+| the walk moves every other tick | 6 |
+| a walk that cannot arrive never ends | 1 |
+| the ring's radius, not its diameter | 2 |
+| every stride counted twice | 2 |
+| a stagger asked on the walk | 1 |
+| a stand cuts the walk | 1 |
+| a Rise again rests the walk | 1 |
+| `keep_L` moves it in a rest | 2 |
+| no walk back | 1 |
+| the walk back at Run | 1 |
+| every planting where the body stands | 2 |
+| the Call alone plants where it stands | 2 |
+| the Roar alone | 2 |
+| the Muster Line alone | 1 |
+| the seam asked on every tick | 1 |
+| the answer held by reference | 1 |
+| a place for every Warlord | 8 (two of them in warlord.test.ts) |
+
+One change stayed green and is no fault: the word `toPlace` in the line that keeps `next` off the clock is
+said twice (the line, and `case 'toPlace': return`); either alone holds.
+
+### NOT DONE, and what is not mine
+
+- The place itself, the square, the way through, the knight in the way: SIGNS B's (rules 1 to 4, 8, 10)
+  and B's and J's (the shove). Rule 11's measures: the riders'. Nothing of them is built here.
+- MEASURED on main d6a3d888 by `git grep`: `src/sim/boss/roles.ts` (J's) builds the Warlord as
+  `warlord(frame, [strikeTheStandard()])` alone. `breakTheSquare` and the Warlord signatures of lands 2 to 7
+  are named nowhere in `src/` outside their own files. Until roles.ts hands the land's signature to
+  `warlord(...)`, the pair of addendum 014 plays nowhere in the game. Said to J at 11:46 AM MT.
+- The scene: a new pose word, `toPlace` (`BossFight.pose` is the bag's phase; `Enemy.act.state` is `move`).
+  No file of `src/` outside `src/sim/boss` reads a Warlord pose word today (MEASURED by `git grep` on main).
+- UNKNOWN: a fight in the whole sim with a place (no signature gives one before SIGNS B's part).
+
+### MEASURED on 9650960d (this section's commit over it changes this file alone)
+
+- `npx tsc --noEmit`: exit 0.
+- The quick list (`npx vitest run tests/sim/boss tests/engine-math.test.ts tests/no-clock.test.ts`), 11:54 AM
+  MT: 122 files passed, 0 failed; 2,137 passed, 10 skipped, 10 todo.
+- The whole `nice -n 15 npm test` in a clean worktree, 11:56 AM to 12:13 PM MT: 596 files passed, 0 failed;
+  9,151 passed, 46 skipped, 14 todo; 976 s. `npm run build`: exit 0.
+- 9650960d holds main 34a176cf, not main d6a3d888 and not DV22: it is pushed for SIGNS B to build over, and
+  is no hand-in. The hand-in follows the merge of the main that holds t32.
+- `src/data/MANIFEST.json`: not moved.
 
 ## THE RIDES ON THE MERGE; the form's reader named; the keg and the part on one tree (Dec 3, 2026, 10:27 AM MT)
 
