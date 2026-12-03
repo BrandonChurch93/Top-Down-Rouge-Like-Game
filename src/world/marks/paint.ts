@@ -10,7 +10,8 @@
 // chance, no state of its own.
 import type { WorldItem, WorldSink } from '../../contracts/world';
 import { settingNumber } from '../../data/index';
-import { ARENA_TICKS, CUE, GLOW_STEPS, NEUTRAL, coneShare, diskShare, paintNumbers, ringShare, shockShare, type PaintNumbers } from './numbers';
+import { ACCENT_TICKS, ARENA_TICKS, CUE, GLOW_STEPS, NEUTRAL, coneShare, diskShare, paintNumbers, ringShare, shockShare, type PaintNumbers } from './numbers';
+import { WARNING_ENTRY, sinkOf, ticksOf } from './seam';
 import { arcLine, fill, share, stroke, wedgeBuild, type Card, type Lay } from './shapes';
 
 const TURN = Math.PI * 2;
@@ -22,14 +23,36 @@ function layer(sink: WorldSink, colour: number, alpha: number): Lay {
   return (shape, x, y, sx, sy, rot, p0, p1) => sink.add(shape, x, y, sx, sy, rot, colour, alpha, p0, p1);
 }
 
+/**
+ * The wash of a danger mark (GAME-PLAN-settings.md, "Marks that overlap": `mark_overlap_wash_cap`): laid
+ * through the sink's `wash` where it has one, so that the one who shows the scene counts it and lays it on
+ * no pixel where the cap's washes of marks laid earlier lie (kit/REQUESTS.md R28); through `add` where it has
+ * none. A painter sees one mark and holds no cap itself.
+ */
+function washLayer(sink: WorldSink, colour: number, alpha: number): Lay {
+  const s = sinkOf(sink);
+  if (!s.wash) return layer(sink, colour, alpha);
+  return (shape, x, y, sx, sy, rot, p0, p1) => s.wash!(shape, x, y, sx, sy, rot, colour, alpha, p0, p1);
+}
+
+/** The numbers of the paint for this picture: by the two settings the sink hands (seam.ts, R30), or their starts. */
+function numbersFor(sink: WorldSink): PaintNumbers {
+  const s = sinkOf(sink);
+  return paintNumbers(s.highlightAttacks, s.markPalette);
+}
+
 /** The widths of the paint in L at this picture: each holds its floor in points of the screen. */
 export interface Widths { readonly dark: number; readonly pale: number; readonly surround: number; readonly point: number }
 
-export function widths(n: PaintNumbers, pointL: number | undefined): Widths {
+/**
+ * `danger`: a mark that hurts (GAME-PLAN-settings.md l.44: `Highlight enemy attacks` "widens every danger
+ * mark dark outer rim"); false for a neutral cue and the boss's ring, which the switch does not widen.
+ */
+export function widths(n: PaintNumbers, pointL: number | undefined, danger = true): Widths {
   const point = pointL && pointL > 0 ? pointL : 0;
   const plain = Math.max(n.darkL, n.darkPt * point);
   return {
-    dark: plain + (n.highlight ? n.highlightDarkPt * point : 0),
+    dark: plain + (danger && n.highlight ? n.highlightDarkPt * point : 0),
     pale: Math.max(plain * n.paleShare, n.palePt * point),
     surround: Math.max(n.surroundL, n.surroundPt * point),
     point,
@@ -54,16 +77,19 @@ export function cardOf(it: WorldItem): Card {
   }
 }
 
-/** A danger mark: the grown footprint, its wash, its front at the share `t` of the tell, its two edges. */
-export function paintDanger(card: Card, t: number, live: boolean, sink: WorldSink): void {
-  const n = paintNumbers();
+/**
+ * A danger mark: the grown footprint, its wash, its front at the share `t` of the tell, its two edges.
+ * `accent`: the strike's first frame (numbers.ts, the rim accent): the dark outer edge is laid pale.
+ */
+export function paintDanger(card: Card, t: number, live: boolean, sink: WorldSink, accent = false): void {
+  const n = numbersFor(sink);
   const w = widths(n, sink.pointL);
   const p = live ? 1 : t < 0 ? 0 : t > 1 ? 1 : t;
   // What is translucent ends under the middle of the pale edge, which is laid over it at full strength.
   const under = n.outsetL - w.dark - w.pale / 2;
-  fill(layer(sink, n.palette.fill, n.washFrom + n.washClimb * p), card, under);
+  fill(washLayer(sink, n.palette.fill, n.washFrom + n.washClimb * p), card, under);
   front(card, p, live, sink, n, w, under);
-  stroke(layer(sink, n.edge, 1), card, n.outsetL, w.dark);
+  stroke(layer(sink, accent && n.accent ? n.palette.bright : n.edge, 1), card, n.outsetL, w.dark);
   stroke(layer(sink, n.palette.bright, 1), card, n.outsetL - w.dark, w.pale);
 }
 
@@ -252,9 +278,21 @@ function laneGlow(card: Extract<Card, { kind: 'lane' }>, p: number, sink: WorldS
   }
 }
 
+/**
+ * Whether this picture is the strike's first frame of a mark: it is live and the picture's moment lies in
+ * the first `ACCENT_TICKS` of its live time, by the rules' own tick (seam.ts, R29). False where the item
+ * carries no such tick or the sink no moment.
+ */
+export function strikesNow(it: WorldItem, sink: WorldSink): boolean {
+  const liveAt = ticksOf(it).liveAt;
+  if (it.form !== 'live' || liveAt === undefined || sink.now === undefined) return false;
+  const age = sink.now - liveAt;
+  return age >= 0 && age < ACCENT_TICKS;
+}
+
 /** The row `hazard`: a danger mark in its tell or its strike. */
 export function hazard(it: WorldItem, sink: WorldSink): void {
-  paintDanger(cardOf(it), it.t, it.form === 'live', sink);
+  paintDanger(cardOf(it), it.t, it.form === 'live', sink, strikesNow(it, sink));
 }
 
 let riderBody = -1;
@@ -263,17 +301,18 @@ let riderBody = -1;
  * The row `warning`. Two things reach it (src/scenes/level/model.ts, `hazard` and `wallMarks`): the mark of
  * an event of the level (the Stampede lane, the Ring, a Landing ring), which is a tell of the families the
  * plan approved as danger marks (FX6-4 to FX6-7) and is painted as one; and the entry marks of a boss's
- * call, which hurt nobody and are a neutral cue. PICK (src/contracts/world.ts, WorldItem.look: the seam has
- * no word that tells the two apart): a circle of the rider's body radius is an entry mark, as the scene lays
- * it (model.ts, `wallMarks`); every other warning is an event's mark. A word of the look is asked for.
+ * call, which hurt nobody and are a neutral cue. An entry mark wears the look `entry` (seam.ts, R27).
+ * PICK (src/contracts/world.ts, WorldItem.look, on a main before R27): there the seam has no word that tells
+ * the two apart, and a circle of the rider's body radius is an entry mark, as that scene lays it (model.ts,
+ * `wallMarks`). This second reading goes when the contract of main names the look.
  */
 export function warning(it: WorldItem, sink: WorldSink): void {
   if (riderBody < 0) riderBody = settingNumber('rider_body_radius_L');
-  if (it.look === 'circle' && it.size === riderBody) {
+  if (it.look === WARNING_ENTRY || (it.look === 'circle' && it.size === riderBody)) {
     entryMark(it, sink);
     return;
   }
-  paintDanger(cardOf(it), it.t, it.form === 'live', sink);
+  paintDanger(cardOf(it), it.t, it.form === 'live', sink, strikesNow(it, sink));
 }
 
 /**
@@ -281,8 +320,8 @@ export function warning(it: WorldItem, sink: WorldSink): void {
  * graphite outer and an off-white inner; no wash, no front, no countdown. It is not grown (l.138).
  */
 function entryMark(it: WorldItem, sink: WorldSink): void {
-  const n = paintNumbers();
-  const w = widths(n, sink.pointL);
+  const n = numbersFor(sink);
+  const w = widths(n, sink.pointL, false);
   const wide = w.dark * CUE.widthInDarks;
   const r = it.size + wide / 2;
   const outer = layer(sink, NEUTRAL.outer, 1);
@@ -307,8 +346,8 @@ function entryMark(it: WorldItem, sink: WorldSink): void {
 export function arena(it: WorldItem, sink: WorldSink): void {
   const r = it.size;
   if (!(r > 0)) return;
-  const n = paintNumbers();
-  const w = widths(n, sink.pointL);
+  const n = numbersFor(sink);
+  const w = widths(n, sink.pointL, false);
   const t = it.t < 0 ? 0 : it.t > 1 ? 1 : it.t;
   const dead = it.form === 'dead';
   const locked = (it.flags & FLAG_SET) !== 0 && !dead;
@@ -347,8 +386,8 @@ const RING_GROWS = { from: 0.6, to: 2.2 } as const;
  * never wears a danger colour and is never filled.
  */
 export function ring(it: WorldItem, sink: WorldSink): void {
-  const n = paintNumbers();
-  const w = widths(n, sink.pointL);
+  const n = numbersFor(sink);
+  const w = widths(n, sink.pointL, false);
   const t = it.t < 0 ? 0 : it.t > 1 ? 1 : it.t;
   const strength = 1 - t;
   if (!(strength > 0)) return;

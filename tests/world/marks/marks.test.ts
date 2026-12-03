@@ -4,8 +4,10 @@ import { describe, expect, it } from 'vitest';
 import { settingNumber, settingWord } from '../../../src/data/index';
 import { ANY, lookFor, unregister } from '../../../src/world/index';
 import { MARK_ROWS, cardOf, dangerPalette, fill, installMarks, paintDanger, paintNumbers, stroke, wedgeBuild, widths, type Card, type Lay } from '../../../src/world/marks/index';
-import { GLOW_STEPS, NEUTRAL, edgeLook, paintLook } from '../../../src/world/marks/numbers';
-import { arena, hazard, ring, warning } from '../../../src/world/marks/paint';
+import { ACCENT_TICKS, GLOW_STEPS, NEUTRAL, edgeLook, paintLook } from '../../../src/world/marks/numbers';
+import { arena, hazard, ring, strikesNow, warning } from '../../../src/world/marks/paint';
+import { WARNING_ENTRY, type MarkSink } from '../../../src/world/marks/seam';
+import type { WorldItem, WorldSink } from '../../../src/contracts/world';
 import { count, grid, item, outside, recorder, type Part } from './raster';
 
 const n = paintNumbers();
@@ -377,6 +379,146 @@ describe('the rows', () => {
       for (const [kind, look] of MARK_ROWS) unregister(kind, look, ANY);
     }
     expect(lookFor('hazard', 'circle.Heavy', 'tell')).toBeNull();
+  });
+});
+
+// What the scene's seam carries after kit/REQUESTS.md R27 to R30 (src/world/marks/seam.ts): read where it is
+// there, and nothing changes where it is not.
+describe('the seam to come', () => {
+  const pal = n.palette;
+  const lane = { look: 'capsule.Heavy', size: 0.8, x2: 5, y2: 1 } as const;
+  const withTicks = (more: Partial<WorldItem>, liveAt: number, endAt: number): WorldItem => ({ ...item('hazard', more), liveAt, endAt }) as WorldItem;
+
+  it('R28: the wash goes through the sink\'s `wash` where there is one, and the fronts and the lines never', () => {
+    for (const [name, card] of Object.entries(CARDS)) {
+      for (const [t, live] of [[0.37, false], [1, true]] as const) {
+        const plain = recorder(1 / 32);
+        paintDanger(card, t, live, plain.sink);
+        const counted = recorder(1 / 32);
+        const washes: Part[] = [];
+        const wash: MarkSink['wash'] = (shape, x, y, sx, sy, rot, colour, alpha, p0 = 0, p1 = 0) => { washes.push({ shape, x, y, sx, sy, rot, colour, alpha, p0, p1 }); };
+        const sink = { ...counted.sink, wash } as WorldSink;
+        paintDanger(card, t, live, sink);
+        const washOf = plain.parts.filter((p) => p.colour === pal.fill);
+        expect(washes, name).toEqual(washOf);
+        expect(washes.length, name).toBeGreaterThan(0);
+        // The wash is the first thing laid, so the two lists in order are the one list of a sink that counts nothing.
+        expect([...washes, ...counted.parts], name).toEqual(plain.parts);
+        expect(counted.parts.some((p) => p.colour === pal.fill), name).toBe(false);
+      }
+    }
+  });
+
+  it('R28: a neutral cue, the boss\'s ring and the scene\'s ring lay no wash', () => {
+    const rec = recorder(1 / 32);
+    const sink = { ...rec.sink, wash() { throw new Error('a mark that hurts nobody has no wash'); } } as WorldSink;
+    warning(item('warning', { look: WARNING_ENTRY, form: 'tell', t: 0.3, size: 0.5 }), sink);
+    arena(item('arena', { size: 6, form: 'fight', flags: 128, t: 1 }), sink);
+    ring(item('ring', { look: 'riderHit', size: 1, t: 0.2 }), sink);
+    expect(rec.parts.length).toBeGreaterThan(3);
+  });
+
+  it('R27: a warning of the look `entry` is a neutral cue at any size; the same circle of another look is a danger tell', () => {
+    const danger = new Set([n.edge, pal.core, pal.fill, pal.bright]);
+    for (const size of [0.3, 1.7]) {
+      const entry = recorder(1 / 32);
+      warning(item('warning', { look: WARNING_ENTRY, form: 'tell', t: 0.3, size }), entry.sink);
+      expect(entry.parts.length).toBeGreaterThan(0);
+      for (const p of entry.parts) expect(danger.has(p.colour)).toBe(false);
+      expect(count(entry.parts, 0, 0)).toBe(0);
+    }
+    const tell = recorder(1 / 32);
+    warning(item('warning', { look: 'circle', form: 'tell', t: 0.3, size: 1.7 }), tell.sink);
+    expect(tell.parts.some((p) => p.colour === pal.fill)).toBe(true);
+  });
+
+  it('R29: the strike\'s first tick lays the dark outer edge pale, once, and changes nothing else', () => {
+    expect(settingWord('flashing')).toBe('on');
+    expect(n.accent).toBe(true);
+    const live = withTicks({ ...lane, form: 'live', t: 1 }, 500, 540);
+    const steady = recorder(1 / 32, 500 + ACCENT_TICKS);
+    hazard(live, steady.sink);
+    expect(strikesNow(live, steady.sink)).toBe(false);
+    for (const now of [500, 500 + ACCENT_TICKS / 2, 500 + ACCENT_TICKS - 1 / 64]) {
+      const first = recorder(1 / 32, now);
+      hazard(live, first.sink);
+      expect(strikesNow(live, first.sink)).toBe(true);
+      expect(first.parts.length).toBe(steady.parts.length);
+      let changed = 0;
+      first.parts.forEach((p, i) => {
+        const q = steady.parts[i]!;
+        expect({ ...p, colour: 0 }).toEqual({ ...q, colour: 0 });
+        if (p.colour !== q.colour) {
+          changed++;
+          expect([q.colour, q.alpha, p.colour]).toEqual([n.edge, 1, pal.bright]);
+        }
+      });
+      expect(changed).toBe(steady.parts.filter((p) => p.colour === n.edge).length);
+      expect(changed).toBeGreaterThan(0);
+    }
+    // Not before it is live, not in the tell however near its end, not in a later tick, not with no tick on the item.
+    const before = recorder(1 / 32, 499.5);
+    expect(strikesNow(live, before.sink)).toBe(false);
+    const tell = withTicks({ ...lane, form: 'tell', t: 0.999 }, 500, 540);
+    expect(strikesNow(tell, recorder(1 / 32, 500).sink)).toBe(false);
+    expect(strikesNow(live, recorder(1 / 32, 539).sink)).toBe(false);
+    expect(strikesNow(item('hazard', { ...lane, form: 'live', t: 1 }), recorder(1 / 32, 500).sink)).toBe(false);
+    const noMoment = recorder(1 / 32);
+    delete (noMoment.sink as { now?: number }).now;
+    expect(strikesNow(live, noMoment.sink)).toBe(false);
+    // An event's warning that has gone live strikes the same way.
+    const event = { ...item('warning', { look: 'capsule', form: 'live', t: 1, size: 1, x2: 20, y2: 5 }), liveAt: 500 } as WorldItem;
+    const a = recorder(1 / 32, 500.25);
+    warning(event, a.sink);
+    expect(a.parts.some((p) => p.colour === n.edge)).toBe(false);
+    const b = recorder(1 / 32, 520);
+    warning(event, b.sink);
+    expect(b.parts.some((p) => p.colour === n.edge)).toBe(true);
+  });
+
+  it('R30: the sink\'s two settings paint the picture; absent, the settings\' own starts do', () => {
+    // (An earlier test turned the look and back, which makes the numbers again: the same numbers, a new object.)
+    expect(paintNumbers()).toEqual(n);
+    expect(paintNumbers()).toBe(paintNumbers());
+    expect(paintNumbers(n.highlight, settingWord('danger_mark_palette'))).toBe(paintNumbers());
+    const high = paintNumbers(true);
+    expect(high).toBe(paintNumbers(true));
+    expect(high.highlight).toBe(true);
+    expect(high.palette).toEqual(n.palette);
+    const point = 1 / 32;
+    expect(widths(high, point).dark).toBeCloseTo(widths(n, point).dark + high.highlightDarkPt * point, 10);
+    // The switch widens a danger mark's rim: a neutral cue's and the boss's ring's stay as they were.
+    expect(widths(high, point, false)).toEqual(widths(n, point, false));
+    expect(widths(n, point, false)).toEqual(widths(n, point));
+
+    const card = CARDS.lane!;
+    const plain = recorder(point);
+    paintDanger(card, 0.37, false, plain.sink);
+    const lit = recorder(point);
+    paintDanger(card, 0.37, false, { ...lit.sink, highlightAttacks: true } as WorldSink);
+    const washOf = (parts: Part[]): number => parts.find((p) => p.colour === pal.fill)!.alpha;
+    expect(washOf(lit.parts)).toBeCloseTo(washOf(plain.parts) + (high.washFrom - n.washFrom), 10);
+    expect(high.washFrom).toBeGreaterThan(n.washFrom);
+    const off = recorder(point);
+    paintDanger(card, 0.37, false, { ...off.sink, highlightAttacks: false } as WorldSink);
+    expect(off.parts).toEqual(plain.parts);
+
+    const words = ['default', 'red_green', 'blue_yellow'];
+    expect(words).toContain(settingWord('danger_mark_palette'));
+    expect(new Set(words.map((word) => dangerPalette(word).core)).size).toBe(words.length);
+    for (const word of words) {
+      const rec = recorder(point);
+      paintDanger(card, 0.37, false, { ...rec.sink, markPalette: word } as WorldSink);
+      const want = dangerPalette(word);
+      expect(rec.parts[0]!.colour, word).toBe(want.fill);
+      expect(rec.parts.some((p) => p.colour === want.core), word).toBe(true);
+      expect(rec.parts[rec.parts.length - 1]!.colour, word).toBe(want.bright);
+    }
+    const cue = recorder(point);
+    arena(item('arena', { size: 6, form: 'fight', flags: 128, t: 1 }), cue.sink);
+    const cueLit = recorder(point);
+    arena(item('arena', { size: 6, form: 'fight', flags: 128, t: 1 }), { ...cueLit.sink, highlightAttacks: true } as WorldSink);
+    expect(cueLit.parts).toEqual(cue.parts);
   });
 });
 

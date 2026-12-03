@@ -7,10 +7,11 @@
 //   void ready.then(() => installField());   // once the shared pack stands: the field's numbers (field.ts)
 import type { WorldKind, WorldPainter } from '../../contracts/world';
 import { ANY, register as world } from '../index';
-import { fieldPictures, number } from './field';
+import { fieldPictures, health, number } from './field';
 import { arena, hazard, ring, warning } from './paint';
+import { HEALTH } from './seam';
 
-export { paintDanger, cardOf, widths } from './paint';
+export { paintDanger, cardOf, strikesNow, widths } from './paint';
 export { fill, stroke, arcLine, wedgeBuild, type Card, type Lay } from './shapes';
 export { paintNumbers, dangerPalette } from './numbers';
 export { fieldPictures, health, healthTopL, number, paintHealth } from './field';
@@ -37,15 +38,16 @@ export function installMarks(register: Register = world): number {
 }
 
 /**
- * Registers the painter of the row `number` (field.ts), for every look and every form, where the pack held
- * has the field's pictures (the frames `ui-kit/digit_0` to `digit_9` of the pack `common`), and gives
- * whether it did. To be called once the shared pack stands. Where the pictures are not there nothing is
- * registered and the scene's stand-in digits show: a painter cannot give a thing back to its stand-in, so a
- * pack of before the part `ui-kit` must never meet this row registered. The health mark has no row of the
- * contract yet (field.ts, `health`): the scene lays its stand-in bar until it has.
+ * Registers the painters of the rows `number` and `health` (field.ts), each for every look and every form,
+ * where the pack held has the field's pictures (the frames `ui-kit/digit_0` to `digit_9` and the health
+ * mark's three of the pack `common`), and gives whether it did. To be called once the shared pack stands.
+ * Where the pictures are not there nothing is registered and the scene's stand-in digits and bar show: a
+ * painter cannot give a thing back to its stand-in, so a pack of before the part `ui-kit` must never meet
+ * these rows registered. On a main whose scene lists no `health` item (before R38) its line is never asked.
  */
 export function installField(register: Register = world): boolean {
   if (!fieldPictures()) return false;
   register('number', ANY, ANY, number);
+  register(HEALTH, ANY, ANY, health);
   return true;
 }
