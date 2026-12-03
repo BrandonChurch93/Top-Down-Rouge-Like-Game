@@ -556,7 +556,7 @@ const STEER_NEAR = 10;
 /** PICK: how many times running the rider may give one answer on one screen before the proof says the page does not take it. */
 const LIVE_STALL = 600;
 
-async function playRoute(opened, device, tape, routeName, dir, live = null) {
+export async function playRoute(opened, device, tape, routeName, dir, live = null) {
   const { page } = opened;
   const route = SEAM.routes[routeName];
   const stills = [];
