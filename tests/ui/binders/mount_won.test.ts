@@ -9,6 +9,9 @@ import { BINDERS, bound } from '../../../src/ui/bound';
 import { freshRunUi } from '../../../src/ui/flow';
 import type { LayoutElement, LayoutFile } from '../../../src/ui/layouts';
 import { nameOf, words } from '../../../src/ui/words';
+import * as road from '../../../src/ui/binders/mount_won';
+import { emptyKept } from '../../../src/ui/binders/g2/account';
+import { pressable, unanswered } from './g2-kit';
 
 const FAMILIES = ['computer', 'ipad', 'upright_phone', 'sideways_phone'] as const;
 const TEXT_SIZES = ['', '_t125', '_t150'] as const;
@@ -74,5 +77,31 @@ describe('the binder of Mount won', () => {
     expect(bound('mount_won', file, null, freshRunUi(), true)).not.toBe(file);
     expect(JSON.stringify(file)).toBe(before);
     expect(bound('mount_won', file, null, freshRunUi(), false)).toBe(file);
+  });
+});
+
+/** The controls a composed moment leaves live that the reducer does not take, each with its reason: none. */
+const DEAD: Readonly<Record<string, string>> = {};
+
+describe('the road of Mount won', () => {
+  it('every control a composed moment leaves live is taken by press, or is named dead with its reason', () => {
+    for (const { moment, file } of every()) {
+      const view = shownView(file.elements)!;
+      const controls = pressable(file, boundOf(file));
+      expect(controls, `${moment} ${file.shape}`).toEqual([road.CONTINUE]);
+      expect(unanswered(controls, (id) => road.press(view, id), DEAD), `${moment} ${file.shape}`).toEqual([]);
+    }
+  });
+  it('CONTINUE returns to the opener; another control is not taken', () => {
+    const view = { mount: WON[0]! };
+    expect(road.press(view, road.CONTINUE)).toEqual({ kind: 'back', view });
+    expect(road.press(view, 'menu.common.cancel')).toBeNull();
+  });
+  it('the view of an account: the mount the opener named, else the mount the newest settled run awarded, else the first a lord gives', () => {
+    const empty = emptyKept(), [one, two] = WON as [string, string];
+    expect(road.viewOf(empty)).toEqual({ mount: one });
+    const account = { ...empty, receipts: { a: { level: '', mount_awarded_id: one }, b: { level: '', mount_awarded_id: two }, c: { level: '', mount_awarded_id: '' } } };
+    expect(road.viewOf(account)).toEqual({ mount: two });
+    expect(road.viewOf(account, { mount: one })).toEqual({ mount: one });
   });
 });

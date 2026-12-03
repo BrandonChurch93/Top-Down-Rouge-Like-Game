@@ -9,6 +9,10 @@ import { NO_VALUE, count, find, kids, named, setText } from '../bind';
 import type { Binder } from '../bind';
 import type { LayoutElement } from '../layouts';
 import type { Family } from '../window-rule';
+import type { Step } from '../road';
+import { clearedOf, lastLand } from './g2/account';
+import type { Kept } from './g2/account';
+import { OPENS } from './g2/deeds';
 
 export const screens = ['world_map'] as const;
 
@@ -332,3 +336,34 @@ export function show(elements: LayoutElement[], view: MapView, shape: Family): v
 }
 
 export const bind: Binder = (elements, ctx) => show(elements, newSaveView(), ctx.file.shape);
+
+// ---- the road: the view of an account, and what a press asks (src/ui/road.ts) --------------------------------
+
+/** The control of ENTER: its own text key (src/ui/compose.ts, controlId). */
+export const ENTER = 'menu.map.enter';
+
+/**
+ * The view of an account. The knight stands on the land last ridden where a run is settled, else where it
+ * stood, else on the land of the first ride; the land picked and the fog lifting are the screen's own and
+ * are kept from the view before (the app names the land whose fog lifts when it opens the map after a lord's fall).
+ */
+export function viewOf(account: Kept, was?: MapView): MapView {
+  const fresh = newSaveView();
+  const knight = lastLand(account) ?? was?.knight ?? fresh.knight;
+  return { gold: account.gold, cleared: clearedOf(account), knight, picked: was?.picked ?? knight, lifting: was?.lifting ?? null };
+}
+
+/**
+ * A press. A land's plaque or flag picks the land, open or not (a locked land tells what opens it,
+ * GAME-PLAN-exact-rules.md l.145, I3); ENTER opens the Land view of the land picked, `with` its code, and
+ * takes no press on a land not open. PICK (GAME-PLAN-exact-rules.md l.89, F6: the map opens "with the fog
+ * lifting", and names no end of it): the lifting is over at the first land picked.
+ */
+export function press(view: MapView, control: string): Step<MapView> | null {
+  if (control === ENTER) {
+    const land = landOf(view.picked);
+    return land !== undefined && isOpen(view, land.number) ? { kind: 'open', view, screen: OPENS.land, with: { land: land.code } } : null;
+  }
+  const land = LANDS.find((l) => landControl(l.code) === control);
+  return land === undefined ? null : { kind: 'stay', view: { ...view, picked: land.number, lifting: null } };
+}

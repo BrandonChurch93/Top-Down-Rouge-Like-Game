@@ -11,6 +11,11 @@ import { freshRunUi } from '../../../src/ui/flow';
 import type { LayoutElement, LayoutFile } from '../../../src/ui/layouts';
 import { hasWords, nameOf, words } from '../../../src/ui/words';
 import { FAMILIES, TEXT_SIZES, carried, plain, said, sayings, uncontrolled } from './g2-kit';
+import * as road from '../../../src/ui/binders/outfitter';
+import { TABS, kindOf } from '../../../src/ui/binders/store';
+import { emptyKept } from '../../../src/ui/binders/g2/account';
+import { DEED } from '../../../src/ui/binders/g2/deeds';
+import { pressable, unanswered } from './g2-kit';
 
 const FILES = carried('outfitter');
 const MOMENTS = [...new Set(FILES.map((f) => f.moment))];
@@ -204,5 +209,62 @@ describe('the binder of the Outfitter', () => {
       expect(find(out.elements, (el) => el.role === 'tab' && el.state === 'selected')!.text_key, name).toBe(tabControl(tab));
       expect(bound('outfitter', file, null, freshRunUi(), false), name).toBe(file);
     }
+  });
+});
+
+/** The controls a composed moment leaves live that the reducer does not take, each with its reason. */
+const DEAD: Readonly<Record<string, string>> = {
+  back: 'the Back arrow is the road\'s own and never reaches a reducer (src/ui/road.ts)',
+  turn_left: 'the arrows that turn the figure: the art carried is one still, so no turn can be shown (NOT DONE of the report)',
+  turn_right: 'as turn_left',
+};
+
+describe('the road of the Outfitter', () => {
+  const bought = (tab: string) => ITEMS.find((i) => i.tab === tab && i.lock.kind === 'none')!;
+  it.each(FAMILIES)('every control a composed moment leaves live is taken by press, or is named dead with its reason (%s)', (family) => {
+    for (const { name, file } of FILES.filter((f) => f.family === family)) {
+      const view = viewOn(file.elements);
+      const controls = pressable(file, shown(file, view));
+      expect(controls.length, name).toBeGreaterThan([].length);
+      expect(unanswered(controls, (id) => road.press(view, id), DEAD), name).toEqual([]);
+    }
+  });
+  it('a tab opens its looks on its first, and the tab open stays as it is; a tile picks its look of the tab', () => {
+    const tab = LOOK_TABS[0]!;
+    const view: OutfitView = { ...newSaveView(tab), picked: looksOf(tab).at(-1)!.id };
+    for (const t of LOOK_TABS) expect(road.press(view, tabControl(t))).toEqual({ kind: 'stay', view: t === tab ? view : { ...view, tab: t, picked: null } });
+    for (const item of looksOf(tab)) expect(road.press(view, lookControl(item.id))).toEqual({ kind: 'stay', view: { ...view, picked: item.id } });
+    // The weapons' tab is the Store's alone; a look of another tab and a control of another screen are not taken.
+    expect(TABS).toContain(FOUND_TAB);
+    expect(road.press(view, tabControl(FOUND_TAB!))).toBeNull();
+    expect(road.press(view, lookControl(looksOf(LOOK_TABS.at(-1)!)[0]!.id))).toBeNull();
+    expect(road.press(view, 'menu.common.cancel')).toBeNull();
+    for (const id of Object.keys(DEAD)) expect(road.press(view, id)).toBeNull();
+  });
+  it('EQUIP asks the account to wear the look picked, by its kind, and stays; only for a look owned and not worn', () => {
+    for (const tab of LOOK_TABS) {
+      const item = bought(tab);
+      const owned = viewOf(item.id, 'owned');
+      expect(formOf(owned)).toBe('owned');
+      expect(road.press(owned, EQUIP)).toEqual({ kind: 'deed', view: owned, deed: { type: DEED.equipLook, kind: kindOf(tab)!, look: item.id }, then: 'stay' });
+      for (const state of ['worn', 'store'] as const) expect(road.press(viewOf(item.id, state), EQUIP), state).toBeNull();
+    }
+    const lord = ITEMS.find((i) => i.lock.kind === 'lord')!, deed = ITEMS.find((i) => i.lock.kind === 'deed' && i.tab !== FOUND_TAB)!;
+    expect(road.press(viewOf(lord.id, 'lord'), EQUIP)).toBeNull();
+    expect(road.press(viewOf(deed.id, 'deed'), EQUIP)).toBeNull();
+  });
+  it('the view of an account: its wallet, its looks, its clears and achievements, the look worn of each kind; the tab and the pick kept', () => {
+    const empty = emptyKept();
+    expect(road.viewOf(empty)).toEqual({ ...newSaveView(LOOK_TABS[0]!), gold: empty.gold });
+    const tab = LOOK_TABS.at(-1)!, item = bought(tab), land = lands[0]!;
+    const account = { ...empty, gold: item.price ?? empty.gold, clears: { [land.code!]: land.levels.map((l) => l.level) }, unlocks: { weapons: [], mounts: [], cosmetics: [item.id] }, look: { [kindOf(tab)!]: item.id } };
+    const view = road.viewOf(account, { ...newSaveView(tab), picked: item.id });
+    expect(view).toEqual({ gold: account.gold, tab, picked: item.id, owned: [item.id], cleared: { [land.number]: land.levels.length }, deeds: {}, worn: { [tab]: item.id } });
+    expect(wornOf(view, tab)!.id).toBe(item.id);
+    expect(stateOf(view, item)).toBe('worn');
+    // The deed done, the view made again of the account wears the look: EQUIP is gone.
+    const before = road.viewOf({ ...account, look: {} }, view);
+    expect(road.press(before, EQUIP)?.kind).toBe('deed');
+    expect(road.press(view, EQUIP)).toBeNull();
   });
 });
