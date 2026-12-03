@@ -218,8 +218,8 @@
         "clockS": 30,
         "end": "reached",
         "bodies": 27,
-        "bytes": 419375,
-        "sha256": "94a4c9fa96abada62e6db7d532cb9d94c0521f4af0084afd222d021b18bca5b2",
+        "bytes": 419273,
+        "sha256": "068061e7349f5bb0f62c095d161b97c53b00f03c0a55565936664e2c8f09626d",
         "before": {
           "parts": 288,
           "pool": 288,
