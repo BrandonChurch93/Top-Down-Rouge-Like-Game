@@ -939,7 +939,23 @@ function holdBySolids(state: State, ctx: Ctx): void {
   r.vel.y = 0;
 }
 
-export const rider: RiderModule & { shoveWay(state: State, ctx: Ctx, body: Enemy, from?: Vec): ShoveWay | null } = {
+/** The sources of a rise: the bought Revive's charge, and the extra try of version 1.1 (STORES.md l.620). */
+export type RiseSource = 'revive' | 'extraTry';
+
+/**
+ * The names of the rise that the contract does not carry yet (asked as CONTRACT 3, item 7, Dec 3, 2026,
+ * 12:32 AM MT): state.run.extraTryUsed (the plan's extra_try_used, STORES.md l.184) and state.stats.rises
+ * (every rise of the run, by either source: the Unbroken Oath, STORES.md l.631). A stand-in on the
+ * rider's side until the contract has them: read and written here alone, set at the rider's init.
+ */
+function awaited(state: State): { run: { extraTryUsed: boolean }; stats: { rises: number } } {
+  return state as unknown as { run: { extraTryUsed: boolean }; stats: { rises: number } };
+}
+
+export const rider: RiderModule & {
+  shoveWay(state: State, ctx: Ctx, body: Enemy, from?: Vec): ShoveWay | null;
+  rise(state: State, ctx: Ctx, source: RiseSource): void;
+} = {
   /**
    * The shove's way for a knight who does not steer (addendum 008, rule 3: the boss's way-out check reads it
    * as ctx.modules.rider.shoveWay?.(...) and copies nothing). From a place where his circle lies over the
@@ -968,6 +984,10 @@ export const rider: RiderModule & { shoveWay(state: State, ctx: Ctx, body: Enemy
     r.steer = { x: 0, y: 0 };
     r.safetyUntil = 0;
     r.contactUntil = 0;
+    // STORES.md l.184: "The run save carries extra_try_used from day one, false when the Ride starts."
+    const waits = awaited(state);
+    waits.run.extraTryUsed = false;
+    waits.stats.rises = 0;
     // The start's ranks reach the rider through build.derived, which the weapons module makes from the
     // start's permanent ranks in its own init, after this one (MODULE_NAMES). PICK (src/sim/contract/README.md,
     // "rider.maxHp follows maxHp"): the rider does not work the stat order a second time; he starts on the
@@ -1119,16 +1139,36 @@ export const rider: RiderModule & { shoveWay(state: State, ctx: Ctx, body: Enemy
     if (!overlay || overlay.kind !== 'revive') return;
     if (input.type !== 'prompt' || input.prompt !== 'revive') return;
     if (input.tick < overlay.inputFrom) return;
-    const r = state.rider;
     state.run.overlay = null;
     if (!input.rise) {
       ctx.checkpoint('reviveChoice');
       ctx.modules.field.endRun(state, ctx, 'death');
       return;
     }
-    // Exact-rules G2: the rise. One routine; in the showcase its only source is the Revive charge.
+    // Exact-rules G2: the rise. One routine that takes its source (STORES.md l.184); the prompt's is the
+    // Revive's charge, the showcase's only one.
+    rider.rise(state, ctx, 'revive');
+    ctx.checkpoint('reviveChoice');
+  },
+
+  /**
+   * The rise (game-plan/GAME-PLAN-exact-rules.md G2), the one routine that raises the knight, by its source
+   * (game-plan/STORES.md l.184: "The code that raises the knight is one routine that takes its source";
+   * l.621: the extra try's rise is "exactly the Revive's own"). The Revive's rise spends one bought charge;
+   * the extra try's spends none and sets the run's extra_try_used (l.620, l.631: "Revives left counts
+   * bought charges only"). Either is counted as a rise of the run (l.624, l.631: a rise by the try "counts
+   * as a use" for the Unbroken Oath). Everything else is the same for both.
+   * Called on a knight at zero health with no prompt open: the prompt's answer closes the prompt and calls
+   * it; the extra try's offer (version 1.1) will call it the same way. The routine refuses nothing: "once
+   * a run" (l.620) is the offer's check (l.623), as the lead ruled on Dec 3, 2026, 12:43 AM MT.
+   */
+  rise(state, ctx, source) {
+    const r = state.rider;
     followMaxHp(state);
-    r.reviveLeft -= 1;
+    const waits = awaited(state);
+    if (source === 'revive') r.reviveLeft -= 1;
+    else waits.run.extraTryUsed = true;
+    waits.stats.rises += 1;
     r.hp = r.maxHp * ctx.data.number('revive_health');
     // Every enemy shot in flight and every tell or mark is cleared; a pool keeps its life and cannot hurt
     // him during the safety.
@@ -1145,8 +1185,9 @@ export const rider: RiderModule & { shoveWay(state: State, ctx: Ctx, body: Enemy
     // rewardsClosed. It is also set here, so that it stands whichever way the gate closes.
     ownOf(state).riseTick = state.clock.tick;
     r.safetyUntil = Math.max(r.safetyUntil, state.clock.tick + ctx.ticks(ctx.data.number('revive_safety_s')));
-    ctx.emit({ type: 'revived' });
-    ctx.checkpoint('reviveChoice');
+    // The event carries its source (asked of CONTRACT 3, item 7; until the contract's event has the field
+    // it is added here).
+    ctx.emit({ type: 'revived', source } as { type: 'revived' });
   },
 
   /** For the enemies and the boss: a hit that is no hazard and no contact of step 10. */
