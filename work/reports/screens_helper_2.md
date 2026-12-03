@@ -6,7 +6,7 @@ tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a
 
 ## Revs (newest on top)
 
-### b4cc9af8, 1:37 AM MT: store, buy_confirm, outfitter, stable (all eight bound)
+### b4cc9af8 (committed 1:30 AM MT, measured by 1:36 AM MT): store, buy_confirm, outfitter, stable (all eight bound)
 
 - Holds origin/agent/screens 8f9e07fb and origin/main f878077c (both merged, no conflict). The commit after it
   holds this file alone.
@@ -27,7 +27,7 @@ tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a
   game-plan/STORES.md section 4 are the layout under forced safe areas, the input, and the words for touch and
   for an app. None is proved by a binder test of mine, so no test of mine is titled so (PICK: no title).
 
-### 1f39813f, 1:05 AM MT: world_map, mount_won, upgrades, refund_confirm
+### 1f39813f (committed 1:03 AM MT): world_map, mount_won, upgrades, refund_confirm
 
 - MEASURED: `npm test` 168 files, 2263 passed, 0 failed, 31 skipped; tsc clean; build exit 0.
 
