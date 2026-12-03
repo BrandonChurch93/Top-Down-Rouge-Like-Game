@@ -34,6 +34,7 @@ import { readRelics } from './relics.mjs';
 import { readRelicCardLines, readFieldNumberSizes } from './extras.mjs';
 import { readOwnTables } from './owntables.mjs';
 import { readProseSettings } from './prosesettings.mjs';
+import { readAddendaSettings } from './addenda.mjs';
 import { readAttackCards } from './attackcards.mjs';
 import { readSoundTriggers } from './soundtriggers.mjs';
 import { readSoundEnds } from './soundends.mjs';
@@ -108,6 +109,14 @@ export function buildData(root, opt = {}) {
   const proseSettings = readProseSettings(new Map(mds.map((m) => [m.path, m.md])), planDir, settings, { path: proseWhere, text: fs.readFileSync(path.join(root, proseWhere), 'utf8') });
   Object.assign(settings, proseSettings.values);
   Object.assign(settingsProv, proseSettings.provenance);
+
+  // The settings an addendum of the kit lays (the plan asks for them and gives no number): one place for all of them,
+  // pipeline/addenda.where.tsv. An addendum that is read is a source of the manifest beside the plan's files.
+  const addendaWhere = 'pipeline/addenda.where.tsv';
+  const addendaSettings = readAddendaSettings((p) => (fs.existsSync(path.join(root, p)) ? readSource(p) : null), config.paths.addenda.replace(/\/$/, ''), settings,
+    { path: addendaWhere, text: fs.readFileSync(path.join(root, addendaWhere), 'utf8') });
+  Object.assign(settings, addendaSettings.values);
+  Object.assign(settingsProv, addendaSettings.provenance);
   for (const name of Object.keys(settings).sort(cmp)) { const s = settings[name], p = settingsProv[name]; delete settings[name]; delete settingsProv[name]; settings[name] = s; settingsProv[name] = p; }
 
   const notParsed = [];
@@ -621,6 +630,8 @@ export function buildData(root, opt = {}) {
     settingsFromTables: Object.values(settingsProv).filter((p) => p.source === 'table').length,
     settingsFromSentences: Object.values(settingsProv).filter((p) => p.source === 'sentence').length,
     settingsFromProse: proseSettings.count,
+    settingsFromAddenda: addendaSettings.count,
+    addendaRead: addendaSettings.files,
     ownTables: ownTables.counts,
     attackCards: attackCards.counts,
     soundTriggers: soundTriggers.counts,
