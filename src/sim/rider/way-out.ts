@@ -90,6 +90,28 @@ interface Patch extends Laid {
   share: number;
 }
 
+/** A solid to be, with a circle about its whole shape: what lies farther from it than that circle is not asked of the shape. */
+interface Ridge extends Laid {
+  ax: number;
+  ay: number;
+  ar: number;
+}
+
+/** A circle about the whole of a shape: its middle and its radius. No less than the shape; it may be more. */
+function circleAbout(shape: AnyShape): { x: number; y: number; r: number } {
+  switch (shape.kind) {
+    case 'circle':
+      return { x: shape.x, y: shape.y, r: shape.r };
+    case 'capsule':
+      return { x: (shape.x0 + shape.x1) / (1 + 1), y: (shape.y0 + shape.y1) / (1 + 1), r: hypot(shape.x1 - shape.x0, shape.y1 - shape.y0) / (1 + 1) + shape.r };
+    case 'box':
+      return { x: shape.x, y: shape.y, r: hypot(shape.hx, shape.hy) + shape.w };
+    case 'sector':
+    case 'ring':
+      return { x: shape.x, y: shape.y, r: shape.rOuter };
+  }
+}
+
 interface Body {
   x: number;
   y: number;
@@ -102,7 +124,7 @@ interface Ground {
   damage: Laid[];
   patches: Patch[];
   /** The solids to be: each shape with the tick it stands from and the tick it stands until. */
-  ridges: Laid[];
+  ridges: Ridge[];
   solids: readonly Solid[];
   /** How far from his place the solids are known, in L (the field's solidsNear is asked again past it). */
   known: number;
@@ -203,7 +225,7 @@ function gather(state: State, ctx: Ctx, laid: readonly Laid[]): Ground {
   const now = state.clock.tick;
   const damage: Laid[] = [];
   const patches: Patch[] = [];
-  const ridges: Laid[] = [];
+  const ridges: Ridge[] = [];
   for (const l of laid) if (l.to > now && l.to > l.from) damage.push(l);
   for (const h of state.hazards) {
     if (h.phase === 'spent' || !(h.endAt > now)) continue;
@@ -213,7 +235,10 @@ function gather(state: State, ctx: Ctx, laid: readonly Laid[]): Ground {
     // A solid to be (the Sand Ridges, ENEMIES-behaviours.md l.561, l.562: "No solid collision in the tell",
     // then "its exact footprint is solid"): in its tell it is read from the tick it will stand to the tick
     // it stands until. Once it stands, the field's barrier is read and the hazard is not (solidsAbout).
-    else if (solidToBe(h) && h.phase === 'tell' && h.endAt > h.liveAt) ridges.push({ shape: h.shape, from: h.liveAt, to: h.endAt });
+    else if (solidToBe(h) && h.phase === 'tell' && h.endAt > h.liveAt) {
+      const about = circleAbout(h.shape);
+      ridges.push({ shape: h.shape, from: h.liveAt, to: h.endAt, ax: about.x, ay: about.y, ar: about.r });
+    }
   }
   const bodies: Body[] = [];
   for (const e of state.enemies) {
@@ -347,15 +372,24 @@ function rides(g: Ground, px: number, py: number, qx: number, qy: number, a: Tic
       if (shapeTouchesRider(s.shape, spot, spot, reach - HAIR)) return false;
     }
   }
-  if (g.ridges.length === 0) return true;
   // The solids to be that stand within the step: his body with its pad is read at points of the way so near
   // to each other that his bare body meets no shape between two of them (the chord of the padded circle
   // that lies a body's radius from its middle).
   const keep = g.body + g.pad;
-  const chord = (1 + 1) * Math.sqrt(keep * keep - g.body * g.body);
-  const steps = chord > 0 ? Math.max(1, Math.ceil(hypot(qx - px, qy - py) / chord)) : 1;
+  let long = -1;
+  let steps = 1;
   for (const s of g.ridges) {
     if (!hurtsIn(s, a, b)) continue;
+    if (long < 0) {
+      long = hypot(qx - px, qy - py);
+      const chord = (1 + 1) * Math.sqrt(keep * keep - g.body * g.body);
+      steps = Math.max(1, Math.ceil(long / (chord > 0 ? chord : keep)));
+    }
+    // Too far from the whole travel to be met by it: not asked; it changes no answer.
+    const span = long / (1 + 1) + keep + s.ar;
+    const dx = s.ax - (px + qx) / (1 + 1);
+    const dy = s.ay - (py + qy) / (1 + 1);
+    if (dx * dx + dy * dy > span * span) continue;
     for (let j = first ? 1 : 0; j <= steps; j++) {
       if (shapeGap(s.shape, px + ((qx - px) * j) / steps, py + ((qy - py) * j) / steps) < keep - HAIR) return false;
     }
@@ -421,7 +455,12 @@ function diskAt(g: Ground, px: number, py: number, tick: Tick): Vec | null {
   }
   for (const s of g.patches) if (s.to > tick && shapeGap(s.shape, px, py) < g.fromSolid + span) nearPatches[patchesNear++] = s;
   // A solid to be counts for the widths as a patch does: from the asking until it ends.
-  for (const s of g.ridges) if (s.to > tick && shapeGap(s.shape, px, py) < g.fromSolid + span) nearPatches[patchesNear++] = s;
+  for (const s of g.ridges) {
+    if (!(s.to > tick)) continue;
+    const most = g.fromSolid + span + s.ar;
+    if ((s.ax - px) * (s.ax - px) + (s.ay - py) * (s.ay - py) > most * most) continue;
+    if (shapeGap(s.shape, px, py) < g.fromSolid + span) nearPatches[patchesNear++] = s;
+  }
   for (const s of g.solids) if (solidGap(s.shape, px, py) < g.fromSolid + span) nearSolids[solidsNear++] = s;
   let cx = px;
   let cy = py;
@@ -597,7 +636,9 @@ export function wayOut(state: State, ctx: Ctx, laid: readonly Laid[]): WayOut | 
     let fell = false;
     let hurting = false;
     for (const s of g.damage) if (hurtsIn(s, a, b)) hurting = true;
-    for (const s of g.ridges) if (hurtsIn(s, a, b)) hurting = true;
+    // A solid to be fells the points under it in the step it comes to stand in, and none after: no travel
+    // ends within his body and its pad of one that stands (rides), and none leaves a place within them.
+    for (const s of g.ridges) if (hurtsIn(s, a, b) && !hurtsIn(s, a - stepTicks, a)) hurting = true;
     for (let i = 0; hurting && i < born; i++) {
       if (!stands[i] || stays(g, xs[i]!, ys[i]!, a, b, spot)) continue;
       stands[i] = false;

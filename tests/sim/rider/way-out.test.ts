@@ -510,6 +510,32 @@ describe('a solid to be: a hazard of effect `solid` in its tell (the Sand Ridges
     }
   });
 
+  it('`ClearancePad` on his body against a solid to be, where a travel ends: a gate in a band of it that his body stands in with half its pad is no way; one it stands in with its pad and half again is', () => {
+    // The band stands all about the hollow but for a gate toward the first bearing; one stride ends in the
+    // gate, between its two posts, `gate` from each.
+    const gated = (gate: number): { f: Fixture; o: Vec; inner: number; post: Vec; band: Hazard; out: ReturnType<typeof wayOut> } => {
+      const f = bed();
+      const { o, inner, pool } = hollow(f);
+      const way = WAYS[0]!;
+      const stride = Math.sqrt(inner * inner - gate * gate);
+      f.state.build.derived.mountSpeed = stride / (stepSeconds() * STEP);
+      const band = ridge(f, { kind: 'sector', x: o.x, y: o.y, rInner: inner, rOuter: inner + PAD, dir: Math.atan2(0 - way.y, 0 - way.x), halfAngle: Math.PI - Math.asin(gate / inner) }, 1, N * N);
+      return { f, o, inner, post: { x: o.x + way.x * stride, y: o.y + way.y * stride }, band, out: wayOut(f.state, f.ctx, pool) };
+    };
+    const tight = gated(BODY + PAD / TWO);
+    // His bare body stands in the gate; with the pad it does not.
+    expect(shapeGap(tight.band.shape, tight.post.x, tight.post.y)).toBeCloseTo(BODY + PAD / TWO);
+    expect(tight.out).toBeNull();
+
+    const wide = gated(BODY + PAD + PAD / TWO);
+    expect(shapeGap(wide.band.shape, wide.post.x, wide.post.y)).toBeCloseTo(BODY + PAD + PAD / TWO);
+    expect(wide.out).not.toBeNull();
+    expect(wide.out!.still).toBe(false);
+    // Out through the gate, past the hollow.
+    expect(far(wide.out!.place, wide.o)).toBeGreaterThanOrEqual(wide.inner + FROM_DAMAGE - HAIR);
+    expect((wide.out!.place.x - wide.o.x) * WAYS[0]!.x + (wide.out!.place.y - wide.o.y) * WAYS[0]!.y).toBeGreaterThan(wide.inner);
+  });
+
   it('with nothing laid and nothing that hurts a solid to be is nothing to get out of: he is where he is', () => {
     const { f } = scene(1, N * N, TWO);
     expect(wayOut(f.state, f.ctx, [])).toEqual({ place: at(f), at: now(f), still: true });
