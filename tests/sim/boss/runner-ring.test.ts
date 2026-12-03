@@ -227,6 +227,9 @@ interface Ride {
   in: number;
   /** The most its body's edge was beyond a map wall. */
   beyondWall: number;
+  /** The ticks its edge was beyond one, and where the fight stood on the first of them. */
+  beyondTicks: number;
+  beyondAt: string;
 }
 
 const quantile = (sorted: number[], q: number): number => (sorted.length === 0 ? 0 : sorted[Math.min(sorted.length - 1, Math.floor(q * sorted.length))]!);
@@ -313,6 +316,8 @@ describe('the Runner\'s ring at its lock, measured (addendum 007, rule 8; ENEMIE
   it(`${RIDES} fights a level ridden to their end by a rider who never catches the Runner: the fight ends, by its gate or by its death`, () => {
     const byShape = new Map<string, Ride[]>();
     const bodyR = runnerR();
+    /** The fights whose walls the measure wrote into the state itself. */
+    let ownBounds = 0;
     for (const level of RUNNER_LEVELS) {
       for (let seed = 1; seed <= RIDES; seed += 1) {
         const made = simAt(level, seed);
@@ -324,7 +329,15 @@ describe('the Runner\'s ring at its lock, measured (addendum 007, rule 8; ENEMIE
         expect(toLock(made, kiter), `${level.id}, seed ${seed}`).toBe(true);
         const ring = { x: state.boss!.ring!.x, y: state.boss!.ring!.y };
         const lock = read(state, sim.ctx, modules.field, ring, state.rider.pos, walls, bodyR);
-        const ride: Ride = { shape: lock.shape, end: 'none', gate: 0, gateTicks: 0, overProp: 0, deepest: 0, out: Infinity, in: Infinity, beyondWall: 0 };
+        // The walls of the map as the contract carries them (contract 3, S3: state.field.bounds, the field's
+        // to write at init). Where the field of this tree has not written them the measure does, from the
+        // same walls, so that the ride is read as it will be when the field does; with the field's own
+        // bounds in the state this line does nothing.
+        if (walls !== null && state.field.bounds === undefined) {
+          state.field.bounds = { x0: walls.halfX === null ? null : -walls.halfX, x1: walls.halfX, y0: walls.halfY === null ? null : -walls.halfY, y1: walls.halfY };
+          ownBounds += 1;
+        }
+        const ride: Ride = { shape: lock.shape, end: 'none', gate: 0, gateTicks: 0, overProp: 0, deepest: 0, out: Infinity, in: Infinity, beyondWall: 0, beyondTicks: 0, beyondAt: '' };
         // Twice the escape time and the level's length are the ride's cap: a fight that outlives it has not ended.
         const cap = 2 * sim.ctx.ticks(data.number('runner.escape_s')) + sim.ctx.ticks(data.level(level.id).lengthS);
         for (let i = 0; i < cap && state.boss !== null && state.run.end === null; i += 1) {
@@ -344,8 +357,11 @@ describe('the Runner\'s ring at its lock, measured (addendum 007, rule 8; ENEMIE
           if (gap < -EDGE) ride.overProp += 1;
           ride.deepest = Math.max(ride.deepest, -gap);
           if (walls !== null) {
+            const before = ride.beyondWall;
             if (walls.halfX !== null) ride.beyondWall = Math.max(ride.beyondWall, Math.abs(body.pos.x) + body.radius - walls.halfX);
             if (walls.halfY !== null) ride.beyondWall = Math.max(ride.beyondWall, Math.abs(body.pos.y) + body.radius - walls.halfY);
+            if (ride.beyondWall > EDGE && !(before > EDGE)) ride.beyondAt = `${fight.stage}, ${own.phase} ${own.attack}, tick ${i}`;
+            if (Math.max(walls.halfX === null ? 0 : Math.abs(body.pos.x) + body.radius - walls.halfX, walls.halfY === null ? 0 : Math.abs(body.pos.y) + body.radius - walls.halfY) > EDGE) ride.beyondTicks += 1;
           }
         }
         const died = state.stats.bossKillTicks[state.stats.bossKillTicks.length - 1];
@@ -357,6 +373,8 @@ describe('the Runner\'s ring at its lock, measured (addendum 007, rule 8; ENEMIE
         expect(ride.end, `${level.id}, seed ${seed}`).not.toBe('none');
         // The props stop its body (GAME-PLAN-systems.md l.449): it lies over none on any tick of its fight.
         expect(ride.overProp, `${level.id}, seed ${seed}: ticks over a solid prop, ${ride.deepest} L deep at the most`).toBe(0);
+        // The walls of a map hold it (contract 3, S3): its edge is through none on any tick of its fight.
+        expect(ride.beyondWall, `${level.id}, seed ${seed}: beyond a map's wall, first at ${ride.beyondAt}`).toBeLessThanOrEqual(EDGE);
         byShape.set(ride.shape, [...(byShape.get(ride.shape) ?? []), ride]);
       }
     }
@@ -371,8 +389,9 @@ describe('the Runner\'s ring at its lock, measured (addendum 007, rule 8; ENEMIE
         + `; it took the top gate at ${count((r) => r.gate < 0)} and the bottom gate at ${count((r) => r.gate > 0)}; its ride to the gate took ${quantile(gateTicks, 1 / 2)} ticks at the median and ${gateTicks[gateTicks.length - 1] ?? 0} at the most`
         + `; the gate it took had a prop behind it at ${count((r) => r.out < bodyR)} and a prop on the straight way from the ring's middle at ${count((r) => r.in < bodyR)}: those ${faced.length} rides to the gate took ${quantile(facedTicks, 1 / 2)} ticks at the median and ${facedTicks[facedTicks.length - 1] ?? 0} at the most`
         + `; its body lay over a solid prop in ${over.length} fights (${pct(over.length, n)}), for ${quantile(over, 1 / 2)} ticks at the median and ${over[over.length - 1] ?? 0} at the most, ${f2(Math.max(0, ...rides.map((r) => r.deepest)))} L deep at the most`
-        + (rides.some((r) => r.beyondWall > EDGE) ? `; its body's edge was beyond a map wall in ${count((r) => r.beyondWall > EDGE)} fights (${pct(count((r) => r.beyondWall > EDGE), n)}), ${f2(Math.max(...rides.map((r) => r.beyondWall)))} L at the most` : ''));
+        + (rides.some((r) => r.beyondWall > EDGE) ? `; its body's edge was beyond a map wall in ${count((r) => r.beyondWall > EDGE)} fights (${pct(count((r) => r.beyondWall > EDGE), n)}), ${f2(Math.max(...rides.map((r) => r.beyondWall)))} L at the most, for ${Math.max(...rides.map((r) => r.beyondTicks))} ticks at the most; the first such tick of the first three: ${rides.filter((r) => r.beyondAt !== '').slice(0, 3).map((r) => r.beyondAt).join(' | ')}` : shape === 'Open Field' ? '' : '; its body\'s edge was beyond a map wall on no tick of any fight'));
     }
+    console.log(`RUNNER RING THE RIDES, the walls: the measure wrote the map's walls into state.field.bounds itself in ${ownBounds} fights (the field of this tree had written none there)`);
   }, 900_000);
 
   it('the sweep: the spot ringSpot gives a Runner\'s ring at every place of a lattice over each of those levels\' fields keeps the knight that far inside wherever it slides', () => {

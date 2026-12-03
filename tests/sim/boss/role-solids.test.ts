@@ -7,18 +7,22 @@
 // BALANCE-feel.md l.331, the feelers; ENEMIES-bosses.md l.154, "A travelling body stops with its front edge
 // at the first solid thing on its lane".
 //
+// The walls of a map: contract 3 (S3), state.field.bounds, "the legal ground, written by the field at init on
+// a walled map" (BALANCE-feel.md l.304 to l.306: the Courtyard's four walls, the Bridge's two). A test here
+// writes the bounds it asks about itself, by the ring's own measures: no map's size is typed.
+//
 // Every length of the game is read by its name from the data. A test sets its own conditions: it lays the
 // props it asks about, of the data's medium size and no nearer each other than the data's least gap.
 import { describe, expect, it } from 'vitest';
 import { moveRound, solidCircle, solidGap } from '../../../src/sim/contract/index';
-import type { Solid, Vec } from '../../../src/sim/contract/index';
+import type { Bounds, Solid, Vec } from '../../../src/sim/contract/index';
 import { bombardier } from '../../../src/sim/boss/bombardier';
 import { marksman } from '../../../src/sim/boss/marksman';
-import { fleeStep, footingOf, freeSpot, noRound, rideToward, roundSolids, toSolid } from '../../../src/sim/boss/role';
+import { fleeStep, footingOf, freeSpot, inBounds, noRound, rideToward, roundSolids, toSolid } from '../../../src/sim/boss/role';
 import type { Flight, Role, RoleKit, Frame } from '../../../src/sim/boss/role';
 import { runner, runnerOwn } from '../../../src/sim/boss/runner';
-import { warlord } from '../../../src/sim/boss/warlord';
-import { at, loopOf, rideTo, roleFixture, tick } from './role-helpers';
+import { warlord, warlordOwn } from '../../../src/sim/boss/warlord';
+import { at, loopOf, rideTo, roleFixture, tick, untilPhase } from './role-helpers';
 import type { RoleFixture } from './role-helpers';
 
 /** No measure of the game: the rounding two bodies that touch may differ by. */
@@ -46,7 +50,7 @@ function gapOf(f: RoleFixture, solids: Solid[], body: { pos: Vec; radius: number
 
 /**
  * A ring's props as a field may hold them: each with its edge way_out_clear_L from the ring's wall (the least
- * a ring's lock leaves, kit/addenda/007, rule 2), round the ring, and one in the ring's middle; each is laid
+ * a ring's lock leaves, kit/addenda/007, rule 2), round the ring, one in the ring's middle and four at a third of its radius; each is laid
  * only where it keeps prop_min_gap_L from those laid before it and lies over neither body at the start.
  */
 function props(f: RoleFixture): Solid[] {
@@ -56,16 +60,52 @@ function props(f: RoleFixture): Solid[] {
   const wished: Vec[] = [];
   for (let k = 0; k < 12; k += 1) wished.push(at(ring, Math.PI / 4 + (k * Math.PI) / 6, ring.r - n(f, 'way_out_clear_L') - r));
   wished.push({ x: ring.x, y: ring.y });
+  for (let k = 0; k < 4; k += 1) wished.push(at(ring, Math.PI / 4 + (k * Math.PI) / 2, ring.r / 3));
   const laid: Vec[] = [];
+  const b = f.state.field.bounds ?? null;
   for (const p of wished) {
+    // On a walled map a prop stands whole inside the walls.
+    if (b !== null && wallGapOf(b, { pos: p, radius: r }) < 0) continue;
     const clearOfBodies = far(p, f.body.pos) > r + f.body.radius && far(p, f.state.rider.pos) > r + n(f, 'rider_body_radius_L');
     if (clearOfBodies && laid.every((q) => far(p, q) - r - r >= least)) laid.push(p);
   }
-  expect(laid.length).toBeGreaterThan(2);
+  expect(laid.length).toBeGreaterThan(b === null ? 2 : 0);
   return lay(f, laid);
 }
 
-/** The rider chases the body at a Run, round the props and inside the wall: a rider of the test's own. */
+/** How far the body's edge is inside the nearest wall of the map: under zero it is through one. */
+function wallGapOf(b: Bounds, body: { pos: Vec; radius: number }): number {
+  return Math.min(
+    b.x0 === null ? Infinity : body.pos.x - body.radius - b.x0,
+    b.x1 === null ? Infinity : b.x1 - body.radius - body.pos.x,
+    b.y0 === null ? Infinity : body.pos.y - body.radius - b.y0,
+    b.y1 === null ? Infinity : b.y1 - body.radius - body.pos.y,
+  );
+}
+
+/** The grounds a fight of these tests is ridden on. */
+type Ground = 'the open field' | 'a way walled on two sides' | 'a walled square';
+const GROUNDS: Ground[] = ['the open field', 'a way walled on two sides', 'a walled square'];
+
+/**
+ * The walls of a test's map, written as the field writes them: a way as wide as the ring's radius through
+ * the ring's middle (both gates of the ring lie beyond its walls, as a Bridge's do), or a square of that
+ * side round the ring's middle (wholly inside the ring: its four corners are the ground's). The body is
+ * staged inside them, where the ring's lock would find it.
+ */
+function walls(f: RoleFixture, ground: Ground): Bounds | null {
+  if (ground === 'the open field') return null;
+  const ring = f.fight.ring!;
+  const half = ring.r / 2;
+  const b: Bounds = { x0: ground === 'a walled square' ? ring.x - half : null, x1: ground === 'a walled square' ? ring.x + half : null, y0: ring.y - half, y1: ring.y + half };
+  f.state.field.bounds = b;
+  const stood = inBounds(b, f.body.radius, f.body.pos);
+  f.body.pos = { x: stood.x, y: stood.y };
+  f.body.prev = { x: stood.x, y: stood.y };
+  return b;
+}
+
+/** The rider chases the body at a Run, round the props and inside the walls: a rider of the test's own. */
 function chase(f: RoleFixture, solids: Solid[]): void {
   const ring = f.fight.ring!;
   const riderR = n(f, 'rider_body_radius_L');
@@ -76,21 +116,7 @@ function chase(f: RoleFixture, solids: Solid[]): void {
   let to = moveRound(solids, from.x, from.y, riderR, ((f.body.pos.x - from.x) / away) * step, ((f.body.pos.y - from.y) / away) * step);
   const out = far(to, ring);
   if (out > ring.r - riderR) to = { x: ring.x + ((to.x - ring.x) / out) * (ring.r - riderR), y: ring.y + ((to.y - ring.y) / out) * (ring.r - riderR) };
-  rideTo(f, to);
-}
-
-/**
- * The rider circles the ring's middle at a third of its radius, at a Run: a body that keeps away from the
- * rider is driven round the wall, through every prop that stands by it. A rider of the test's own.
- */
-function circle(f: RoleFixture, solids: Solid[], tickNo: number): void {
-  const ring = f.fight.ring!;
-  const out = ring.r / 3;
-  const goal = at(ring, (tickNo * run(f)) / out, out);
-  const from = f.state.rider.pos;
-  const away = far(from, goal);
-  const step = Math.min(run(f), away);
-  rideTo(f, away > 0 ? moveRound(solids, from.x, from.y, n(f, 'rider_body_radius_L'), ((goal.x - from.x) / away) * step, ((goal.y - from.y) / away) * step) : from);
+  rideTo(f, inBounds(f.state.field.bounds ?? null, riderR, to));
 }
 
 const fox = () => roleFixture(runner, 'Runner');
@@ -219,8 +245,8 @@ describe('a travelling body and a solid block on its lane (role.ts, toSolid; ENE
     const mid = middle(f);
     const front = f.body.hurtRadius;
     const gap = f.body.radius;
-    const solids = lay(f, [{ x: mid.x + front + gap + propR(f), y: mid.y }]);
-    expect(toSolid(solids, mid, 1, 0, front, f.body.radius, f.fight.ring!.r)).toBeCloseTo(gap, 9);
+    lay(f, [{ x: mid.x + front + gap + propR(f), y: mid.y }]);
+    expect(toSolid(footingOf(f.state), mid, 1, 0, front, f.body.radius, f.fight.ring!.r)).toBeCloseTo(gap, 9);
   });
 
   it('stops where its body\'s side meets a prop that stands beside the middle line', () => {
@@ -231,7 +257,7 @@ describe('a travelling body and a solid block on its lane (role.ts, toSolid; ENE
     const off = propR(f) + f.body.radius / 2;
     const ahead = f.fight.ring!.r / 2;
     const solids = lay(f, [{ x: mid.x + ahead, y: mid.y + off }]);
-    const length = toSolid(solids, mid, 1, 0, f.body.hurtRadius, f.body.radius, f.fight.ring!.r);
+    const length = toSolid(footingOf(f.state), mid, 1, 0, f.body.hurtRadius, f.body.radius, f.fight.ring!.r);
     expect(length).toBeCloseTo(ahead - Math.sqrt(reach * reach - off * off), 6);
     expect(solidGap(solids[0]!.shape, mid.x + length, mid.y, f.body.radius)).toBeGreaterThanOrEqual(-TOUCH);
   });
@@ -240,58 +266,190 @@ describe('a travelling body and a solid block on its lane (role.ts, toSolid; ENE
     const f = fox();
     const mid = middle(f);
     const whole = f.fight.ring!.r;
-    const solids = lay(f, [{ x: mid.x + whole / 2, y: mid.y + propR(f) + f.body.radius + f.body.radius }]);
-    expect(toSolid(solids, mid, 1, 0, f.body.hurtRadius, f.body.radius, whole)).toBe(whole);
-    expect(toSolid([], mid, 1, 0, f.body.hurtRadius, f.body.radius, whole)).toBe(whole);
+    lay(f, [{ x: mid.x + whole / 2, y: mid.y + propR(f) + f.body.radius + f.body.radius }]);
+    expect(toSolid(footingOf(f.state), mid, 1, 0, f.body.hurtRadius, f.body.radius, whole)).toBe(whole);
+    f.state.field.solids = [];
+    expect(toSolid(footingOf(f.state), mid, 1, 0, f.body.hurtRadius, f.body.radius, whole)).toBe(whole);
   });
 });
 
-describe('the ground roles among the props of a ring: the body lies over a prop on no tick of a fight (GAME-PLAN-systems.md l.449)', () => {
-  /** A fight ridden tick by tick until a thing holds: the body is free and inside the wall on every tick. */
-  function ridden<K extends RoleKit>(f: RoleFixture<K>, solids: Solid[], done: () => boolean, rider: 'chases' | 'circles' = 'chases'): number {
+describe('a body and the walls of a map (contract 3, S3: state.field.bounds)', () => {
+  it('the footing carries the walls the field wrote, and none on an open field', () => {
+    const f = fox();
+    expect(footingOf(f.state).bounds).toBe(null);
+    const b = walls(f, 'a way walled on two sides')!;
+    expect(footingOf(f.state).bounds).toEqual(b);
+  });
+
+  it('a travelling body stops with its front edge at a wall that stands across its lane, and with its side at a wall its lane leans into', () => {
+    const f = fox();
+    const mid = middle(f);
+    const b = walls(f, 'a way walled on two sides')!;
+    const whole = f.fight.ring!.r;
+    const front = f.body.hurtRadius;
+    // Straight at the wall: the front edge is at it.
+    expect(toSolid(footingOf(f.state), mid, 0, 1, front, f.body.radius, whole)).toBeCloseTo(b.y1! - mid.y - Math.max(front, f.body.radius), 9);
+    // Along the wall: nothing is taken off.
+    expect(toSolid(footingOf(f.state), mid, 1, 0, front, f.body.radius, whole)).toBe(whole);
+    // Leaning into it: no farther than where its front edge or its side is at the wall.
+    const lean = at({ x: 0, y: 0 }, Math.PI / 6, 1);
+    const length = toSolid(footingOf(f.state), mid, lean.x, lean.y, front, f.body.radius, whole + whole);
+    expect(length).toBeLessThan(whole + whole);
+    const reach = Math.min((b.y1! - mid.y) / lean.y - front, (b.y1! - f.body.radius - mid.y) / lean.y);
+    expect(length).toBeCloseTo(reach, 9);
+    expect(mid.y + lean.y * length + f.body.radius).toBeLessThanOrEqual(b.y1! + TOUCH);
+  });
+
+  it('a body that rides to a place beyond a wall stands at the nearest place inside it, and is through the wall on no tick', () => {
+    const f = fox();
     const ring = f.fight.ring!;
+    const mid = middle(f);
+    const b = walls(f, 'a way walled on two sides')!;
+    f.body.pos = { x: mid.x, y: mid.y };
+    // The ring's top gate: beyond the wall.
+    const goal = { x: mid.x + ring.r / 4, y: mid.y + ring.r - f.body.radius };
+    const round = noRound();
+    let ticks = 0;
+    while (!rideToward(footingOf(f.state), ring, f.body, goal, run(f), round)) {
+      ticks += 1;
+      expect(ticks).toBeLessThan(f.ctx.ticks(n(f, 'runner.escape_s')));
+      expect(wallGapOf(b, f.body)).toBeGreaterThanOrEqual(-TOUCH);
+    }
+    expect(f.body.pos.x).toBeCloseTo(goal.x, 9);
+    expect(f.body.pos.y).toBeCloseTo(b.y1! - f.body.radius, 9);
+  });
+
+  for (const ground of GROUNDS.slice(1)) {
+    it(`a body that flees a rider who comes straight at it on ${ground}: it is through a wall on no tick, it never stands, and it is not held in a corner`, () => {
+      const f = fox();
+      const ring = f.fight.ring!;
+      const mid = middle(f);
+      const b = walls(f, ground)!;
+      const riderR = n(f, 'rider_body_radius_L');
+      let flight: Flight = { x: f.body.pos.x, y: f.body.pos.y, head: 0, turn: 1, wall: false, round: noRound() };
+      let rider = { x: mid.x, y: mid.y };
+      let nearest = Infinity;
+      for (let i = 0; i < f.ctx.ticks(n(f, 'runner.escape_s')); i += 1) {
+        // The rider rides straight at it, at the body's own stride, held inside the same walls.
+        const away = far(rider, flight);
+        const step = Math.min(run(f), Math.max(0, away - f.body.radius - riderR));
+        rider = inBounds(b, riderR, { x: rider.x + ((flight.x - rider.x) / away) * step, y: rider.y + ((flight.y - rider.y) / away) * step });
+        const next = fleeStep(ring, f.body.radius, rider, flight, run(f), footingOf(f.state));
+        const body = { pos: next, radius: f.body.radius };
+        expect(wallGapOf(b, body), `tick ${i}`).toBeGreaterThanOrEqual(-TOUCH);
+        expect(far(next, mid)).toBeLessThanOrEqual(ring.r - f.body.radius + TOUCH);
+        expect(far(next, flight), `tick ${i}`).toBeGreaterThan(run(f) / 2);
+        flight = next;
+        nearest = Math.min(nearest, far(rider, flight));
+      }
+      // The same stride as the rider's, and he never closed on it to a touch: it was not cornered.
+      expect(nearest).toBeGreaterThan(f.body.radius + riderR);
+    });
+  }
+});
+
+describe('the ground roles in a ring with props, on an open field and inside the walls of a map: the body lies over a prop and through a wall on no tick of a fight (GAME-PLAN-systems.md l.449)', () => {
+  /** A fight ridden tick by tick, by a rider who chases, until a thing holds: the body is free, inside the ring's wall and inside the map's on every tick. */
+  function ridden<K extends RoleKit>(f: RoleFixture<K>, solids: Solid[], done: () => boolean): number {
+    const ring = f.fight.ring!;
+    const b = f.state.field.bounds ?? null;
     const cap = f.ctx.ticks(n(f, 'level_length_s'));
     let ticks = 0;
     while (!done()) {
       ticks += 1;
       expect(ticks).toBeLessThan(cap);
-      if (rider === 'chases') chase(f, solids);
-      else circle(f, solids, ticks);
+      chase(f, solids);
       tick(f);
-      expect(gapOf(f, solids), `tick ${ticks}, phase ${loopOf(f).phase} ${loopOf(f).attack}`).toBeGreaterThanOrEqual(-TOUCH);
-      expect(far(f.body.pos, ring)).toBeLessThanOrEqual(ring.r - f.body.radius + TOUCH);
+      const where = `tick ${ticks}, phase ${loopOf(f).phase} ${loopOf(f).attack}`;
+      expect(gapOf(f, solids), where).toBeGreaterThanOrEqual(-TOUCH);
+      expect(far(f.body.pos, ring), where).toBeLessThanOrEqual(ring.r - f.body.radius + TOUCH);
+      if (b !== null) expect(wallGapOf(b, f.body), where).toBeGreaterThanOrEqual(-TOUCH);
     }
     expect(JSON.parse(JSON.stringify(f.fight.own))).toEqual(f.fight.own);
     return ticks;
   }
   const role = <K extends RoleKit>(make: (frame: Frame) => Role<K>, name: 'Runner' | 'Marksman' | 'Bombardier' | 'Warlord', strong: boolean) => roleFixture(make, name, strong);
 
+  for (const ground of GROUNDS) {
+    for (const strong of [false, true]) {
+      const form = `${strong ? 'the stronger form' : 'the plain form'}, ${ground}`;
+
+      it(`the Runner, ${form}: chased through its loop to its gate, it gets away${ground === 'the open field' ? '' : ' (where its gate lies beyond a wall: at the nearest place inside)'}`, () => {
+        const f = role(runner, 'Runner', strong);
+        walls(f, ground);
+        ridden(f, props(f), () => runnerOwn(f.fight).escaped);
+        expect(runnerOwn(f.fight).phase).toBe('gone');
+      });
+
+      it(`the Marksman, ${form}: chased through two loops`, () => {
+        const f = role(marksman, 'Marksman', strong);
+        walls(f, ground);
+        ridden(f, props(f), () => loopOf(f).loop >= 2);
+      });
+
+      it(`the Bombardier, ${form}: chased through two loops, its ride on`, () => {
+        const f = role(bombardier, 'Bombardier', strong);
+        Object.assign(f.kit, { keepFromL: f.kit.keepFromL ?? RIDE.keepFromL, keepToL: f.kit.keepToL ?? RIDE.keepToL, fleeL: f.kit.fleeL ?? RIDE.fleeL });
+        walls(f, ground);
+        ridden(f, props(f), () => loopOf(f).loop >= 2);
+      });
+    }
+  }
+});
+
+describe('the Warlord and a prop behind it (ENEMIES-bosses.md l.477, l.513)', () => {
+  const lord = (strong: boolean) => roleFixture(warlord, 'Warlord', strong);
+
   for (const strong of [false, true]) {
     const form = strong ? 'the stronger form' : 'the plain form';
 
-    it(`the Runner, ${form}: chased through its loop to its gate, it gets away`, () => {
-      const f = role(runner, 'Runner', strong);
-      const solids = props(f);
-      ridden(f, solids, () => runnerOwn(f.fight).escaped);
-      expect(runnerOwn(f.fight).phase).toBe('gone');
-    });
-
-    it(`the Marksman, ${form}: chased through two loops`, () => {
-      const f = role(marksman, 'Marksman', strong);
-      ridden(f, props(f), () => loopOf(f).loop >= 2);
-    });
-
-    it(`the Bombardier, ${form}: chased through two loops, its ride on`, () => {
-      const f = role(bombardier, 'Bombardier', strong);
-      Object.assign(f.kit, { keepFromL: f.kit.keepFromL ?? RIDE.keepFromL, keepToL: f.kit.keepToL ?? RIDE.keepToL, fleeL: f.kit.fleeL ?? RIDE.fleeL });
-      ridden(f, props(f), () => loopOf(f).loop >= 2);
-    });
-
-    it(`the Warlord, ${form}: driven round the wall through two loops by a rider who circles the middle`, () => {
-      const f = role(warlord, 'Warlord', strong);
-      // The condition this test asks about: the Warlord keeps away from a rider, so a rider can drive it.
+    it(`${form}: hanging back from a rider with a prop at its back, it goes round the prop: over it on no tick, and it does not stand`, () => {
+      const f = lord(strong);
+      // The condition this test asks about: the Warlord keeps a length from the rider.
       expect(f.kit.keepL).not.toBe(null);
-      ridden(f, props(f), () => loopOf(f).loop >= 2, 'circles');
+      untilPhase(f, 'rest');
+      const mid = middle(f);
+      const reach = propR(f) + f.body.radius;
+      // A stage of the test: the Warlord in the ring's middle, the rider at half its keeping length before
+      // it, and a prop a hand behind it, its middle a little to one side of the line from the rider.
+      f.body.pos = { x: mid.x, y: mid.y };
+      rideTo(f, { x: mid.x - f.kit.keepL! / 2, y: mid.y });
+      const solids = lay(f, [{ x: mid.x + reach + f.body.radius / 4, y: mid.y + f.body.radius / 4 }]);
+      let ticks = 0;
+      while (loopOf(f).phase === 'rest') {
+        tick(f);
+        ticks += 1;
+        expect(gapOf(f, solids), `tick ${ticks}`).toBeGreaterThanOrEqual(-TOUCH);
+      }
+      expect(ticks).toBeGreaterThan(1);
+      // It went on from the rider, to the side the prop left it: farther from him, and off the straight line.
+      expect(far(f.body.pos, f.state.rider.pos)).toBeGreaterThan(f.kit.keepL! / 2 + f.body.radius / 2);
+      expect(Math.abs(f.body.pos.y - mid.y)).toBeGreaterThan(f.body.radius / 4);
+    });
+
+    it(`${form}: its step back toward the banner after a Reave ends at a prop that stands on the step: over it on no tick, and what follows comes`, () => {
+      const f = lord(strong);
+      rideTo(f, at(f.body.pos, Math.PI, f.kit.reave.withinL / 2));
+      untilPhase(f, 'recovery', 'reave');
+      const own = warlordOwn(f.fight);
+      // A stage of the test: the banner stands away from the Warlord, farther than the step, and a prop
+      // stands on the step, its edge a quarter of the step from the body.
+      const back = f.kit.reave.backL;
+      const way = 2;
+      own.banner = at(f.body.pos, way, back + back + propR(f) + propR(f));
+      const from = { ...f.body.pos };
+      const solids = lay(f, [at(from, way, f.body.radius + back / 4 + propR(f))]);
+      let ticks = 0;
+      const cap = f.ctx.ticks(n(f, 'level_length_s'));
+      while (own.phase === 'recovery' || own.phase === 'back') {
+        tick(f);
+        ticks += 1;
+        expect(ticks).toBeLessThan(cap);
+        expect(gapOf(f, solids), `tick ${ticks}, phase ${own.phase}`).toBeGreaterThanOrEqual(-TOUCH);
+      }
+      // It stepped back as far as the prop let it: less than the card's step, and more than nothing.
+      expect(far(f.body.pos, from)).toBeGreaterThan(back / 8);
+      expect(far(f.body.pos, from)).toBeLessThan(back);
     });
   }
 });

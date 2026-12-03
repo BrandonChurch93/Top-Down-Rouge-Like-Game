@@ -33,7 +33,7 @@ import type { BossFight, Ctx, DamageClass, Enemy, Shape, SimData, State, Tick, V
 import { beats, beatsOwn } from './beat';
 import type { BeatMark, BeatSeams, BeatsOwn, Ground } from './beat';
 import { rad } from './kit';
-import { angleTo, cardCount, cardMeasure, cardWords, dist, fleeStep, footingOf, held, holdInRing, layOwn, namedOrNull, noRound, ownOf, roundSolids, seamsOf, setOpen, stepBody, strongerForm, tellSeconds, toRingWall, toSolid, unitOf, stamped } from './role';
+import { angleTo, cardCount, cardMeasure, cardWords, dist, fleeStep, footingOf, held, holdOnGround, layOwn, namedOrNull, noRound, ownOf, roundSolids, seamsOf, setOpen, stepBody, strongerForm, tellSeconds, toRingWall, toSolid, unitOf, stamped } from './role';
 import type { Frame, LoopOwn, Role, RoleKit, Round, Signature } from './role';
 
 /** The key of fight.own this role keeps its state under. */
@@ -618,7 +618,7 @@ export function marksman(frame: Frame, signs: readonly Signature<MarksmanSeams>[
     if (whole > 0) {
       const lx = (to.x - body.pos.x) / whole;
       const ly = (to.y - body.pos.y) / whole;
-      const cut = toSolid(footingOf(state).solids, body.pos, lx, ly, body.radius, body.radius, whole);
+      const cut = toSolid(footingOf(state), body.pos, lx, ly, body.radius, body.radius, whole);
       if (cut < whole) {
         to = { x: body.pos.x + lx * cut, y: body.pos.y + ly * cut };
         own.leapShare = cut / whole;
@@ -910,13 +910,16 @@ export function marksman(frame: Frame, signs: readonly Signature<MarksmanSeams>[
         }
         // Round a solid prop in the way of its circling (role.ts, roundSolids).
         const footing = footingOf(state);
+        const wished = to;
         to = roundSolids(footing, ring, body.radius, { x: body.pos.x, y: body.pos.y }, to, footing.aheadL, own.round);
+        // Held on that side by a wall of the map or in a prop's corner: it circles the other way next.
+        if (to !== wished && dist(to, body.pos) < stride / 2) own.turn = -own.turn;
         body.pos.x = to.x + 0;
         body.pos.y = to.y + 0;
         own.wall = false;
       }
     }
-    holdInRing(ring, body);
+    holdOnGround(footingOf(state), ring, body);
   }
 
   return stamped({

@@ -35,7 +35,7 @@ import { addHazard, leftOf, rightOf } from '../contract/index';
 import type { BossFight, Ctx, DamageClass, Enemy, Shape, SimData, State, Tick, Vec } from '../contract/index';
 import { beats, beatsOwn } from './beat';
 import type { BeatMark, BeatSeams, BeatsOwn, Ground } from './beat';
-import { angleTo, cardCount, cardWords, dist, fleeStep, footingOf, held, holdInRing, layOwn, leadingBand, namedOrNull, noRound, ownOf, rideToward, seamsOf, setOpen, stepBody, strongerForm, tellSeconds, toRingWall, unitOf, stamped } from './role';
+import { angleTo, cardCount, cardWords, dist, fleeStep, footingOf, held, holdOnGround, layOwn, leadingBand, namedOrNull, noRound, ownOf, rideToward, seamsOf, setOpen, stepBody, strongerForm, tellSeconds, toRingWall, unitOf, stamped } from './role';
 import type { Frame, LoopOwn, Role, RoleKit, Round, Signature } from './role';
 
 /** The key of fight.own this role keeps its state under. */
@@ -926,7 +926,7 @@ export function bombardier(frame: Frame, signs: readonly Signature<BombardierSea
       else if (kit.keepFromL !== null && away < kit.keepFromL) flee(rider, Math.min(walk, kit.keepFromL - away));
       else if (kit.keepToL !== null && away > kit.keepToL) rideToward(footing, ring, body, rider, Math.min(walk, away - kit.keepToL), own.round);
     }
-    holdInRing(ring, body);
+    holdOnGround(footingOf(state), ring, body);
   }
 
   return stamped({

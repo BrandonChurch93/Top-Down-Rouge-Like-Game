@@ -46,7 +46,7 @@ import type { BossFight, Ctx, DamageClass, Enemy, Shape, SimData, State, Tick, V
 import { beats, beatsOwn } from './beat';
 import type { BeatSeams, BeatsOwn, Ground } from './beat';
 import { rad } from './kit';
-import { angleTo, dist, footingOf, held, holdInRing, layOwn, namedOrNull, noRound, ownOf, rideToward, roundSolids, setOpen, stepBody, strongerForm, tellSeconds, unitOf, stamped } from './role';
+import { angleTo, dist, footingOf, held, holdOnGround, layOwn, namedOrNull, noRound, ownOf, rideToward, roundSolids, setOpen, stepBody, strongerForm, tellSeconds, unitOf, stamped } from './role';
 import { addPart, fadePart, seamsOf } from './role';
 import type { Frame, LoopOwn, Role, RoleKit, Round, Signature } from './role';
 
@@ -1170,7 +1170,7 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
       default:
         break;
     }
-    holdInRing(fight.ring!, body);
+    holdOnGround(footingOf(state), fight.ring!, body);
   }
 
   return stamped({

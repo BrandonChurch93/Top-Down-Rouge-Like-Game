@@ -25,7 +25,7 @@ import { atan2, cos, hypot, sin } from '../../core/math';
 import { kitCard, proseNumber } from '../../data/index';
 import type { KitCardCode, SettingName } from '../../data/index';
 import { addEnemy, firstHit, moveRound, placeFree, solidNormal, solidsOf } from '../contract/index';
-import type { BossFight, Ctx, DamageClass, Enemy, EnemyForm, Json, Shape, SimData, Solid, State, Tick, Vec } from '../contract/index';
+import type { BossFight, Bounds, Ctx, DamageClass, Enemy, EnemyForm, Json, Shape, SimData, Solid, State, Tick, Vec } from '../contract/index';
 
 /** The roles of this hand, by the word the level's row gives them (LevelFight.row.role). */
 export type RoleName = 'Skylord' | 'Warlord' | 'Runner' | 'Marksman' | 'Bombardier' | 'Breaker';
@@ -408,27 +408,77 @@ export interface Flight {
  * it than beside it: when its way from him leans against its ride by more than it leans out to the wall.
  * So a rider who comes straight at it does not pin it where the wall is farthest from him: it breaks along
  * the wall, and it neither stands nor dithers there.
+ * With a footing the solid props are rounded (roundSolids), and on a walled map a wall of the map is a wall
+ * to it as the ring's is: it rides along the one its way presses on harder, and from the one on along the
+ * next in their corner. With none (a reckoning of the bare ring) the answer is as it ever was.
  */
 export function fleeStep(ring: Ring, bodyR: number, rider: Vec, from: Flight, stride: number, footing: Footing | null = null): Flight {
   const away = angleTo(rider, from, from.head);
   let u = unitOf(away);
   let turn = from.turn;
   const out = dist(from, ring);
+  const bounds = footing === null ? null : footing.bounds;
   let wall = false;
+  // The wall this stride would carry it into, by its unit way outward (nx, ny), and how hard its way
+  // from the rider presses on it. The ring's wall; on a walled map a wall of the map too, where it presses
+  // on that one harder.
+  let nx = 0;
+  let ny = 0;
+  let outward = 0;
   if (out > 0) {
-    const nx = (from.x - ring.x) / out;
-    const ny = (from.y - ring.y) / out;
-    const outward = u.x * nx + u.y * ny;
-    if (out + outward * stride > ring.r - bodyR) {
-      // Along the wall: the step at right angles to the line from the ring's middle.
+    const rx = (from.x - ring.x) / out;
+    const ry = (from.y - ring.y) / out;
+    const press = u.x * rx + u.y * ry;
+    if (out + press * stride > ring.r - bodyR) {
       wall = true;
-      const lean = u.y * nx - u.x * ny;
-      if (from.wall) {
-        if (-lean * turn > outward) turn = -turn;
-      } else if (lean !== 0) {
-        turn = lean > 0 ? 1 : -1;
+      nx = rx;
+      ny = ry;
+      outward = press;
+    }
+  }
+  if (bounds !== null) {
+    const pressed = (wx: number, wy: number, gap: number): void => {
+      const press = u.x * wx + u.y * wy;
+      if (press * stride > gap && (!wall || press > outward)) {
+        wall = true;
+        nx = wx;
+        ny = wy;
+        outward = press;
       }
-      u = { x: -ny * turn, y: nx * turn };
+    };
+    if (bounds.x1 !== null) pressed(1, 0, bounds.x1 - bodyR - from.x);
+    if (bounds.x0 !== null) pressed(-1, 0, from.x - bounds.x0 - bodyR);
+    if (bounds.y1 !== null) pressed(0, 1, bounds.y1 - bodyR - from.y);
+    if (bounds.y0 !== null) pressed(0, -1, from.y - bounds.y0 - bodyR);
+  }
+  if (wall) {
+    // Along the wall: the step at right angles to the wall's way outward.
+    const lean = u.y * nx - u.x * ny;
+    if (from.wall) {
+      if (-lean * turn > outward) turn = -turn;
+    } else if (lean !== 0) {
+      turn = lean > 0 ? 1 : -1;
+    }
+    u = { x: -ny * turn, y: nx * turn };
+    if (bounds !== null) {
+      // The corner of two walls (a map's wall and the ring's, or two of the map's): where the stride along
+      // the one runs into the next it rides on along that one, the same way round.
+      const next = (wx: number, wy: number, gap: number): boolean => {
+        if ((wx === nx && wy === ny) || (u.x * wx + u.y * wy) * stride <= gap) return false;
+        u = { x: -wy * turn, y: wx * turn };
+        return true;
+      };
+      const along = { x: u.x, y: u.y };
+      const turnedOn =
+        (bounds.x1 !== null && next(1, 0, bounds.x1 - bodyR - from.x)) ||
+        (bounds.x0 !== null && next(-1, 0, from.x - bounds.x0 - bodyR)) ||
+        (bounds.y1 !== null && next(0, 1, bounds.y1 - bodyR - from.y)) ||
+        (bounds.y0 !== null && next(0, -1, from.y - bounds.y0 - bodyR));
+      if (!turnedOn && out > 0) {
+        const rx = (from.x - ring.x) / out;
+        const ry = (from.y - ring.y) / out;
+        if ((rx !== nx || ry !== ny) && out + (along.x * rx + along.y * ry) * stride > ring.r - bodyR) u = { x: -ry * turn, y: rx * turn };
+      }
     }
   }
   let x = from.x + u.x * stride;
@@ -439,6 +489,11 @@ export function fleeStep(ring: Ring, bodyR: number, rider: Vec, from: Flight, st
   if (far > most && far > 0) {
     x = ring.x + ((x - ring.x) / far) * most;
     y = ring.y + ((y - ring.y) / far) * most;
+  }
+  if (bounds !== null) {
+    const held = inBounds(bounds, bodyR, { x, y });
+    x = held.x;
+    y = held.y;
   }
   const plain: Flight = { x: x + 0, y: y + 0, head: angleTo({ x: 0, y: 0 }, u, from.head) + 0, turn, wall };
   if (footing === null) return plain;
@@ -484,9 +539,17 @@ const EDGE = 1 / (1 << 30);
 /** No measure of the game: how many times a place is put clear of a solid and back inside the wall (freeSpot). */
 const FREE_TRIES = 8;
 
-/** What a role's ground body steers by: the solids that stand now, and the feelers of the plan (l.331). */
+/**
+ * What a role's ground body steers by: the solids that stand now, the legal ground of a walled map, and the
+ * feelers of the plan (l.331).
+ */
 export interface Footing {
   solids: readonly Solid[];
+  /**
+   * The edges of the legal ground on a walled map (contract 3, S3: state.field.bounds, the field's to
+   * write; BALANCE-feel.md l.304 to l.306, the Courtyard's walls and the Bridge's two); null on an open field.
+   */
+  bounds: Bounds | null;
   /** `ground_enemy_feeler_ahead_L`. */
   aheadL: number;
   /** `ground_enemy_feeler_rays`. */
@@ -503,16 +566,62 @@ export function noRound(): Round {
   return { of: -1, turn: 0, turned: false };
 }
 
-/** The footing of this tick: the solids that stand (solidsOf: a cleared prop is left out) and the plan's feelers. */
+/**
+ * The footing of this tick: the solids that stand (solidsOf: a cleared prop is left out), the map's walls
+ * where the field wrote them, and the plan's feelers.
+ */
 export function footingOf(state: State): Footing {
-  return { solids: solidsOf(state), aheadL: proseNumber('ground_enemy_feeler_ahead_L'), rays: proseNumber('ground_enemy_feeler_rays') };
+  return {
+    solids: solidsOf(state),
+    bounds: state.field.bounds ?? null,
+    aheadL: proseNumber('ground_enemy_feeler_ahead_L'),
+    rays: proseNumber('ground_enemy_feeler_rays'),
+  };
 }
 
-function heldIn(ring: Ring | null, r: number, at: Vec): Vec {
-  if (ring === null) return at;
-  const out = hypot(at.x - ring.x, at.y - ring.y);
-  const most = ring.r - r;
-  return out > most && out > 0 ? { x: ring.x + ((at.x - ring.x) / out) * most, y: ring.y + ((at.y - ring.y) / out) * most } : at;
+/** A footing with nothing on it: no solid and no wall of a map. A body on it moves as on bare ground. */
+function bare(g: Footing): boolean {
+  return g.solids.length === 0 && g.bounds === null;
+}
+
+/**
+ * A body of radius `r` held inside a map's walls: the place itself where its edge is through none, else
+ * the nearest place where it touches the wall. Each wall is straight, so the way along it is kept.
+ */
+export function inBounds(bounds: Bounds | null, r: number, at: Vec): Vec {
+  if (bounds === null) return at;
+  let x = at.x;
+  let y = at.y;
+  if (bounds.x0 !== null && x < bounds.x0 + r) x = bounds.x0 + r;
+  if (bounds.x1 !== null && x > bounds.x1 - r) x = bounds.x1 - r;
+  if (bounds.y0 !== null && y < bounds.y0 + r) y = bounds.y0 + r;
+  if (bounds.y1 !== null && y > bounds.y1 - r) y = bounds.y1 - r;
+  return x === at.x && y === at.y ? at : { x, y };
+}
+
+/** Held inside the ring's wall, and then inside the map's walls (the ring's middle stands between them). */
+function heldIn(g: Footing, ring: Ring | null, r: number, at: Vec): Vec {
+  let p = at;
+  if (ring !== null) {
+    const out = hypot(at.x - ring.x, at.y - ring.y);
+    const most = ring.r - r;
+    if (out > most && out > 0) p = { x: ring.x + ((at.x - ring.x) / out) * most, y: ring.y + ((at.y - ring.y) / out) * most };
+  }
+  return inBounds(g.bounds, r, p);
+}
+
+/**
+ * The body is held on the ground it may stand on: inside the ring's wall (holdInRing) and inside the map's
+ * walls. A net under a move of a role's own (a travelling body's place on its lane, a leap's): the strides
+ * of this file hold it themselves.
+ */
+export function holdOnGround(g: Footing, ring: Ring, body: Enemy): void {
+  holdInRing(ring, body);
+  const at = inBounds(g.bounds, body.radius, body.pos);
+  if (at !== body.pos) {
+    body.pos.x = at.x;
+    body.pos.y = at.y;
+  }
 }
 
 /**
@@ -564,15 +673,15 @@ function steer(g: Footing, r: number, from: Vec, ux: number, uy: number, feelL: 
  * wishes it at `to`; the answer is where it stands. With no solid felt on its way and `to` free the answer
  * is `to` itself, bit for bit, so a body that meets nothing moves as it did. Else it takes the stride's
  * length along the way of `steer`, slid past the solid it would enter (the contract's moveRound) and held
- * inside the ring's wall. `openL` is how far the straight way is swept for the goal's opening: the way left
+ * inside the ring's wall and the map's walls. `openL` is how far the straight way is swept for the goal's opening: the way left
  * to a goal, the feelers' length for a body with none.
- * In the corner of a solid and the ring's wall the wall may put it back into the solid: it then stands
- * where it stood. Where the wall holds it on a stride round a solid that side is shut: it turns to the
+ * In the corner of a solid and a wall (the ring's or the map's) the wall may put it back into the solid: it
+ * then stands where it stood. Where a wall holds it on a stride round a solid that side is shut: it turns to the
  * solid's other side, once for that solid (the frame's own rule for a boss that walks, index.ts, walk).
  */
 export function roundSolids(g: Footing, ring: Ring | null, r: number, from: Vec, to: Vec, openL: number, round: Round): Vec {
   const solids = g.solids;
-  if (solids.length === 0) return to;
+  if (bare(g)) return to;
   const dx = to.x - from.x;
   const dy = to.y - from.y;
   const stride = hypot(dx, dy);
@@ -581,9 +690,14 @@ export function roundSolids(g: Footing, ring: Ring | null, r: number, from: Vec,
   const uy = dy / stride;
   const way = steer(g, r, from, ux, uy, Math.min(g.aheadL, openL), openL, round);
   const straight = way.x === ux && way.y === uy;
-  if (straight && placeFree(solids, to.x, to.y, r)) return to;
+  if (straight && placeFree(solids, to.x, to.y, r)) {
+    // Nothing felt: the role's own stride, held inside a map's wall where it would pass one (the way along
+    // the wall is kept: the tangent slide of l.331).
+    const held = inBounds(g.bounds, r, to);
+    if (held === to || placeFree(solids, held.x, held.y, r, -EDGE)) return held;
+  }
   const slid = straight ? moveRound(solids, from.x, from.y, r, dx, dy) : moveRound(solids, from.x, from.y, r, way.x * stride, way.y * stride);
-  let at = heldIn(ring, r, slid);
+  let at = heldIn(g, ring, r, slid);
   const walled = at !== slid;
   if (!placeFree(solids, at.x, at.y, r, -EDGE)) at = { x: from.x, y: from.y };
   if (walled && round.turn !== 0 && !round.turned) {
@@ -595,33 +709,33 @@ export function roundSolids(g: Footing, ring: Ring | null, r: number, from: Vec,
 
 /**
  * A place a ground body can stand on, as near the place asked as the solids let it: the place itself where
- * it is free, else put clear of the solid it lies in and back inside the ring's wall.
+ * it is free, else put inside the map's walls, clear of the solid it lies in and back inside the ring's wall.
  * PICK (the plan names no rule for a goal that lies in a solid; l.449 lets no body stand there): the goal is
  * the nearest free place to it, found by the contract's push-out, so a body is at its goal when it stands
- * as near to it as a prop lets it.
+ * as near to it as a prop lets it. A goal beyond a map's wall is taken the same way: the nearest place inside.
  */
 export function freeSpot(g: Footing, ring: Ring | null, r: number, at: Vec): Vec {
-  let p = at;
+  let p = inBounds(g.bounds, r, at);
   for (let i = 0; i < FREE_TRIES; i++) {
     if (placeFree(g.solids, p.x, p.y, r, i === 0 ? 0 : -EDGE)) return p;
-    p = heldIn(ring, r, moveRound(g.solids, p.x, p.y, r, 0, 0));
+    p = heldIn(g, ring, r, moveRound(g.solids, p.x, p.y, r, 0, 0));
   }
   return p;
 }
 
 /**
  * One stride of a ground body toward a place, round the solid props in its way; no farther than the place.
- * Gives true when the body stands on it: on the nearest free place to it (freeSpot). With no solid in
- * reach it is stepToward, bit for bit.
+ * Gives true when the body stands on it: on the nearest free place to it (freeSpot). On bare ground (no
+ * solid, no wall of a map) it is stepToward, bit for bit.
  */
 export function rideToward(g: Footing, ring: Ring | null, body: Enemy, to: Vec, stride: number, round: Round): boolean {
-  if (g.solids.length === 0) return stepToward(body, to, stride);
+  if (bare(g)) return stepToward(body, to, stride);
   const goal = freeSpot(g, ring, body.radius, to);
   const from = { x: body.pos.x, y: body.pos.y };
   const away = dist(from, goal);
   if (away <= stride || away <= 0) {
     // The last stride: it stands on the goal, put clear of a solid that touches the goal's own place.
-    let at = placeFree(g.solids, goal.x, goal.y, body.radius) ? goal : heldIn(ring, body.radius, moveRound(g.solids, goal.x, goal.y, body.radius, 0, 0));
+    let at = placeFree(g.solids, goal.x, goal.y, body.radius) ? goal : heldIn(g, ring, body.radius, moveRound(g.solids, goal.x, goal.y, body.radius, 0, 0));
     if (!placeFree(g.solids, at.x, at.y, body.radius, -EDGE)) at = from;
     body.pos.x = at.x;
     body.pos.y = at.y;
@@ -642,11 +756,26 @@ export function rideToward(g: Footing, ring: Ring | null, body: Enemy, to: Vec, 
  * PICK (l.154 names the front edge and no width of the body behind it): the lesser of two lengths: the
  * front edge's middle point up to the solid, and the body's own circle up to the solid, so that a prop
  * beside the lane's middle line that the body's side would enter stops it too. A prop in the lane's width
- * that the body passes clear of does not stop it.
+ * that the body passes clear of does not stop it. A map's wall stops it by the same two lengths.
  */
-export function toSolid(solids: readonly Solid[], at: Vec, ux: number, uy: number, frontL: number, r: number, length: number): number {
-  if (solids.length === 0 || !(length > 0)) return length;
+export function toSolid(g: Footing, at: Vec, ux: number, uy: number, frontL: number, r: number, length: number): number {
+  if (bare(g) || !(length > 0)) return length;
+  const solids = g.solids;
   let most = length;
+  if (g.bounds !== null) {
+    // A map's wall is a solid thing on the lane as a prop is (l.154; ENEMIES-behaviours.md l.246, a wall
+    // ends a shot): the front edge stops at it, and so does the body's side where the lane runs along it.
+    const b = g.bounds;
+    const wall = (edge: number | null, from: number, u: number, inward: number): void => {
+      if (edge === null || u * inward >= 0) return;
+      most = Math.min(most, (edge - from) / u - frontL, (edge + inward * r - from) / u);
+    };
+    wall(b.x1, at.x, ux, -1);
+    wall(b.x0, at.x, ux, 1);
+    wall(b.y1, at.y, uy, -1);
+    wall(b.y0, at.y, uy, 1);
+    most = Math.max(0, most);
+  }
   const fx = at.x + ux * frontL;
   const fy = at.y + uy * frontL;
   const edge = firstHit(solids, fx, fy, fx + ux * length, fy + uy * length);

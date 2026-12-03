@@ -31,9 +31,14 @@
 //   rides round them by role.ts's footing, in its flight (fleeStep), on its way to the gate (l.542 "If its
 //   way to the gate is blocked by a solid block, it steers round it along the wall") and in its charge
 //   (l.154 "A travelling body stops with its front edge at the first solid thing on its lane").
+// - The walls of a map (l.154 "a map wall"; contract 3, S3: state.field.bounds, the field's to write on a
+//   walled map): the body is held inside them, flees along one as along the ring's wall, and its charge
+//   stops at one (role.ts's footing carries them). Where the field has written none the role knows none.
 // WAITS:
-// - A map wall on its lane or in its way (l.154 "a map wall"): the contract gives a role no map wall to ask;
-//   the ring's own place off the map's walls is the frame's (kit/addenda/007, rule 5).
+// - A gate of the ring that lies beyond a map's wall (a Bridge's ring is wider than its way; the ring's
+//   place off the walls is the frame's, kit/addenda/007, rule 5; whether a Bridge's gates go left and right
+//   is asked of the manager): the Runner rides to the nearest place inside the wall to its gate and is
+//   through there, as at a gate a prop stands on (role.ts, freeSpot).
 // - Lingering ground's one shared clock (l.157 "one Graze at most once a second"): the caltrops are hazards
 //   that stay (`once` false); the rider's own safety after a hit is all that spaces their touches yet.
 import { TAU } from '../../core/math';
@@ -44,7 +49,7 @@ import type { BossFight, Ctx, DamageClass, Enemy, Shape, SimData, State, Tick, V
 import { beats, beatsOwn } from './beat';
 import type { BeatSeams, BeatsOwn } from './beat';
 import { rad } from './kit';
-import { angleTo, dist, fleeStep, footingOf, freeSpot, held, holdInRing, layOwn, leadingBand, noRound, ownOf, rideToward, seamsOf, setOpen, stepBody, strongerForm, tellSeconds, toRingWall, toSolid, unitOf, stamped } from './role';
+import { angleTo, dist, fleeStep, footingOf, freeSpot, held, holdOnGround, layOwn, leadingBand, noRound, ownOf, rideToward, seamsOf, setOpen, stepBody, strongerForm, tellSeconds, toRingWall, toSolid, unitOf, stamped } from './role';
 import type { Flight, Frame, LoopOwn, Role, RoleKit, Round, Signature } from './role';
 
 /** The key of fight.own this role keeps its state under. */
@@ -691,7 +696,7 @@ export function runner(frame: Frame, signs: readonly Signature<RunnerSeams>[] = 
     const u = unitOf(aim);
     const from = { x: body.pos.x + u.x * body.hurtRadius, y: body.pos.y + u.y * body.hurtRadius };
     // The lane is drawn up to the ring wall or a solid block, and the boar stops there (l.154).
-    const length = toSolid(footingOf(state).solids, body.pos, u.x, u.y, body.hurtRadius, body.radius, Math.min(g.longL, toRingWall(ring, from, aim)));
+    const length = toSolid(footingOf(state), body.pos, u.x, u.y, body.hurtRadius, body.radius, Math.min(g.longL, toRingWall(ring, from, aim)));
     const lane: Line = { x0: from.x + 0, y0: from.y + 0, x1: from.x + u.x * length + 0, y1: from.y + u.y * length + 0, length };
     const half = Math.min(g.wideL, length) / 2;
     const mark: Shape = {
@@ -998,7 +1003,7 @@ export function runner(frame: Frame, signs: readonly Signature<RunnerSeams>[] = 
       const front = lane.length * Math.min(1, share);
       body.pos.x = own.stood.x + u.x * front;
       body.pos.y = own.stood.y + u.y * front;
-      holdInRing(ring, body);
+      holdOnGround(footingOf(state), ring, body);
       const hazard = state.hazards.find((h) => h.id === own.hazards[0]);
       if (hazard) hazard.shape = leadingBand(lane, kit.gore.wideL, Math.min(kit.gore.leadingL, lane.length), front);
       return;
@@ -1055,7 +1060,7 @@ export function runner(frame: Frame, signs: readonly Signature<RunnerSeams>[] = 
       return;
     }
     flee(state, ctx, fight, body, own, stride);
-    holdInRing(ring, body);
+    holdOnGround(footingOf(state), ring, body);
   }
 
   /** The helpers are let loose (l.546): up to the cap of the land's Pack Flankers, "to run at the rider's flank". */
