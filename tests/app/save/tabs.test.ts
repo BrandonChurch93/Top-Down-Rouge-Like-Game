@@ -6,15 +6,19 @@
 // claim." The pages of a test share one store and one stand-in of the browser's locks and of its channel
 // (the parts src/app/save/claim.ts names as WebLocks and WebChannel); tests/app/save/page-check.mjs drives
 // the same on two real tabs.
-import { describe, expect, it } from 'vitest';
-import { createSaves, exportCode, newAccount, settingRules, webClaim, webLine } from '../../../src/app/save/index';
-import type { ClaimEvent, SaveDoor, Saves, Settlement, TabLine, WebChannel, WebLocks, WriterClaim } from '../../../src/app/save/index';
+import { describe, expect, it, vi } from 'vitest';
+import { createSaves, exportCode, newAccount, pageTimer, settingRules, webClaim, webLine } from '../../../src/app/save/index';
+import type { ClaimEvent, PageTimer, SaveDoor, SaveRules, Saves, Settlement, TabLine, WebChannel, WebLocks, WriterClaim } from '../../../src/app/save/index';
+import { bannerOf } from '../../../src/app/trouble';
+import { OFFERS, SAYS } from '../../../src/ui/binders/save_notices';
 import { catalogue, levels } from '../../../src/data/index';
 import { hashState } from '../../../src/sim/index';
 import type { Sim } from '../../../src/sim/index';
-import { SEED, STRETCH, faultyDoor, lastingStore, newRide, planRules, rideOn } from './kit';
+import { SEED, STRETCH, addendumNotice, addendumReplyS, faultyDoor, lastingStore, newRide, planRules, rideOn } from './kit';
 
 const rules = planRules();
+/** The old tab's time to reply (kit/addenda/012-sizes-and-lengths.md, rule 5), as the save's own reader gives it. */
+const REPLY_S = rules.takeOverReplyS!;
 const LONG = 30_000;
 const CLAIM = 'dusk-knight-test';
 
@@ -34,23 +38,70 @@ interface Tab {
   end(): void;
   /** The page is suspended: it holds what it held and hears nothing while it sleeps. */
   sleep(): void;
+  /** The page is frozen (addendum 012, The fact: "it cannot run any tasks"): what the line and the browser have to tell it waits. */
+  freeze(): void;
+  /**
+   * The frozen page runs again: it hears, in their order, what was said on the line and what the browser had
+   * to tell it. Through these tasks it still reads the store as it stood when it was frozen (MEASURED,
+   * src/app/save/claim.ts, `heard`: the word on the line and, in the page check, the word of the taking); in
+   * what the browser tells it after, an answer among it, as it is.
+   */
+  wake(): Promise<void>;
+  /** This page's view of a store: the store itself, but for a frozen page (see `wake`). What the page writes reaches the store at once. */
+  sees(kept: Map<string, string>): SaveDoor;
 }
 
-/** The locks and the channel of one browser, as its pages see them. */
-function browser(): { tab(): Tab; holder(): number | null; asked(): number } {
-  let held: { page: number } | null = null;
+interface Web {
+  tab(): Tab;
+  holder(): number | null;
+  /** How often a page asked for the lock at all. */
+  asked(): number;
+  /** How often a page took the lock from its holder. */
+  taken(): number;
+  /** The times in seconds every page asked its timer for, in order. */
+  timed(): number[];
+  /** The pages' timers run on by so many seconds. */
+  pass(seconds: number): void;
+}
+
+/** The locks, the channel and the timers of one browser, as its pages see them. */
+function browser(): Web {
+  let held: { page: number; lost: () => void } | null = null;
   let waiting: Array<{ page: number; grant: () => void }> = [];
   const ears: Array<{ page: number; listener: (event: { data: unknown }) => void }> = [];
   const deaf = new Set<number>();
+  const frozen = new Map<number, Array<() => void>>();
+  /** The stores a page looks at, and what a frozen page still reads of them. */
+  const stores = new Map<number, Array<Map<string, string>>>();
+  const stale = new Map<number, Map<Map<string, string>, Map<string, string>>>();
+  const timers: Array<{ at: number; then: () => void; live: boolean }> = [];
+  const timed: number[] = [];
+  let now = 0;
   let pages = 0;
   let asked = 0;
+  let taken = 0;
   const next = (): void => {
     if (held === null) waiting.shift()?.grant();
   };
+  /** What the browser tells a page reaches it when it runs. */
+  const tell = (page: number, word: () => void): void => {
+    const later = frozen.get(page);
+    if (later === undefined) word();
+    else later.push(word);
+  };
   return {
     holder: () => (held === null ? null : held.page),
-    /** How often a page asked for the lock at all. */
     asked: () => asked,
+    taken: () => taken,
+    timed: () => [...timed],
+    pass(seconds) {
+      now += seconds;
+      for (const timer of timers) {
+        if (!timer.live || timer.at > now) continue;
+        timer.live = false;
+        timer.then();
+      }
+    },
     tab() {
       const page = pages++;
       const locks: WebLocks = {
@@ -58,7 +109,7 @@ function browser(): { tab(): Tab; holder(): number | null; asked(): number } {
           asked += 1;
           return new Promise((resolve, reject) => {
             const grant = (): void => {
-              const mine = { page };
+              const mine = { page, lost: () => reject(new Error('the lock was taken by another page')) };
               held = mine;
               callback(mine).then(() => {
                 if (held === mine) {
@@ -68,6 +119,18 @@ function browser(): { tab(): Tab; holder(): number | null; asked(): number } {
                 resolve(undefined);
               }, reject);
             };
+            // (query, below, is the browser's answer to a page: a turn later, after what it had to tell before.)
+            if (options.steal === true) {
+              // The browser's way for a holder that no longer responds: the lock is the asker's at once, and
+              // the page that held it is told when it runs.
+              // The asker's callback runs a turn later, as the browser's does, after the queue's own answers.
+              taken += 1;
+              const old = held;
+              held = { page, lost: () => undefined };
+              if (old !== null) tell(old.page, old.lost);
+              setTimeout(grant, 0);
+              return;
+            }
             if (held === null) return grant();
             if (options.ifAvailable === true) return void callback(null).then(resolve, reject);
             const ask = { page, grant };
@@ -79,17 +142,30 @@ function browser(): { tab(): Tab; holder(): number | null; asked(): number } {
             });
           });
         },
+        query: () => new Promise((answer) => { setTimeout(() => tell(page, () => answer({})), 0); }),
       };
       const channel: WebChannel = {
         postMessage(message) {
-          for (const ear of ears) if (ear.page !== page && !deaf.has(ear.page)) setTimeout(() => ear.listener({ data: message }), 0);
+          for (const ear of ears) {
+            if (ear.page === page || deaf.has(ear.page)) continue;
+            // A frozen page hears the word when it runs again; every other a turn later.
+            const later = frozen.get(ear.page);
+            if (later === undefined) setTimeout(() => ear.listener({ data: message }), 0);
+            else later.push(() => ear.listener({ data: message }));
+          }
         },
         addEventListener(_type, listener) {
           ears.push({ page, listener });
         },
       };
+      const timer: PageTimer = (seconds, then) => {
+        timed.push(seconds);
+        const mine = { at: now + seconds, then, live: true };
+        timers.push(mine);
+        return () => { mine.live = false; };
+      };
       return {
-        tabs: { claim: webClaim(locks, CLAIM), line: webLine(channel) },
+        tabs: { claim: webClaim(locks, CLAIM, timer), line: webLine(channel) },
         end() {
           deaf.add(page);
           waiting = waiting.filter((w) => w.page !== page);
@@ -100,6 +176,34 @@ function browser(): { tab(): Tab; holder(): number | null; asked(): number } {
         },
         sleep() {
           deaf.add(page);
+        },
+        freeze() {
+          if (frozen.has(page)) return;
+          frozen.set(page, []);
+          stale.set(page, new Map((stores.get(page) ?? []).map((kept) => [kept, new Map(kept)])));
+        },
+        async wake() {
+          const later = frozen.get(page) ?? [];
+          // The row that waited is told task by task, each to its end, and the page reads the old store
+          // through all of it: the store's own news stands behind it. What is told meanwhile joins the row.
+          const waited = later.length;
+          for (let i = 0; i < later.length; i++) {
+            later[i]!();
+            if (i >= waited) continue;
+            await turn();
+            if (i === waited - 1) stale.delete(page);
+          }
+          frozen.delete(page);
+          stale.delete(page);
+        },
+        sees(kept) {
+          stores.set(page, [...(stores.get(page) ?? []), kept]);
+          const old = (): Map<string, string> | undefined => stale.get(page)?.get(kept);
+          return {
+            read: async (key) => (old() ?? kept).get(key) ?? null,
+            write: async (key, text) => { old()?.set(key, text); kept.set(key, text); },
+            remove: async (key) => { old()?.delete(key); kept.delete(key); },
+          };
         },
       };
     },
@@ -117,8 +221,8 @@ interface Page {
   ride(steps: number): Promise<void>;
 }
 
-async function openPage(door: SaveDoor, tab: Tab): Promise<Page> {
-  const saves = createSaves({ door, rules, tabs: tab.tabs });
+async function openPage(door: SaveDoor, tab: Tab, under: SaveRules = rules): Promise<Page> {
+  const saves = createSaves({ door, rules: under, tabs: tab.tabs });
   const page: Page = {
     saves,
     tab,
@@ -276,7 +380,7 @@ describe('M11: one tab writes the profile and the others read it (exact-rules H6
     expect(web.holder()).toBe(1);
   }, LONG);
 
-  it('an old tab that holds the claim and does not answer keeps it: the Take over waits and may be left', async () => {
+  it('until take_over_reply_s is up an old tab that does not answer keeps the claim: the Take over waits and may be left, and a wait that was left takes nothing later', async () => {
     const store = lastingStore();
     const web = browser();
     const a = await openPage(store.door(), web.tab());
@@ -289,12 +393,212 @@ describe('M11: one tab writes the profile and the others read it (exact-rules H6
     await turn();
     expect(answered).toBe(false);
     expect(web.holder()).toBe(0);
+    // Short of the time nothing is taken.
+    web.pass(REPLY_S / 2);
+    await turn();
+    expect(answered).toBe(false);
+    expect(web.holder()).toBe(0);
     b.saves.stopTakeOver();
     expect(await taking).toMatchObject({ status: 'elsewhere' });
     expect((await b.saves.changeAccount((draft) => { draft.gold = 5; })).saved).toBe(false);
+    // The wait was left: its timer is stopped, and the time going by takes nothing.
+    web.pass(REPLY_S);
+    await turn();
+    expect(web.taken()).toBe(0);
+    expect(web.holder()).toBe(0);
     // The page that kept the claim writes as before.
     expect((await a.saves.changeAccount((draft) => { draft.gold = 6; })).saved).toBe(true);
     expect(a.events).toEqual([]);
+  });
+
+  it('addendum 012, rule 6, beside J20: an old tab that holds the claim and never replies: when take_over_reply_s is up B takes the claim from it, writes the new token, reads the store again and stands on the last successful save; the old tab, when it wakes, writes nothing, its ride is paused and it shows the notice of another tab with Take over', async () => {
+    const store = lastingStore();
+    const web = browser();
+    // The old tab looks at the store as a page of the browser does: frozen, and in its first task after, it
+    // reads what the store held before.
+    const old = web.tab();
+    const a = await openPage(old.sees(store.kept), old);
+    await a.saves.changeAccount((draft) => { draft.gold = 2; });
+    await a.begin();
+    await a.ride(STRETCH + Math.floor(STRETCH / 2));
+    // The last successful save is the ride's last checkpoint; the old tab's ride is ahead of it in memory.
+    const kept = hashState(a.sim!.saved());
+    expect(a.sim!.hash()).not.toBe(kept);
+    const b = await openPage(store.door(), web.tab());
+    expect(b.saves.status()).toBe('elsewhere');
+    const tokenOf = (): string[] => whole(store.kept).filter((line) => line.startsWith('claim'));
+    const before = tokenOf();
+    a.tab.freeze();
+
+    let answered = false;
+    const taking = b.saves.takeOver().then((opened) => { answered = true; return opened; });
+    await turn();
+    await turn();
+    // The time waited is the setting's, asked of the page's own timer, once.
+    expect(REPLY_S).toBe(addendumReplyS());
+    expect(web.timed()).toEqual([REPLY_S]);
+    web.pass(REPLY_S / 2);
+    await turn();
+    expect(answered).toBe(false);
+    expect(web.holder()).toBe(0);
+    expect(web.taken()).toBe(0);
+    expect(tokenOf()).toEqual(before);
+
+    web.pass(REPLY_S / 2);
+    const taken = await within(taking);
+    expect(web.taken()).toBe(1);
+    expect(web.holder()).toBe(1);
+    expect(tokenOf()).not.toEqual(before);
+    expect(taken).toMatchObject({ status: 'saved', local: 'loaded', run: { kind: 'ready' } });
+    expect(taken.run.kind === 'ready' && hashState(taken.run.state)).toBe(kept);
+    expect(b.saves.account().gold).toBe(2);
+    expect((await b.saves.changeAccount((draft) => { draft.gold = 30; })).saved).toBe(true);
+    const after = whole(store.kept);
+
+    // The old tab sleeps on: it has heard nothing and done nothing.
+    expect(a.events).toEqual([]);
+    expect(a.sim!.state.run.pause).toBeNull();
+
+    // It wakes. First it hears the asking that waited on the line, and in that task it still reads its own
+    // token in the store: a checkpoint given then would be written over B's profile. It gives none before the
+    // browser has answered it; by then it was told that its claim was taken. It is told once that the profile
+    // is gone, and is not asked for a checkpoint it may not write.
+    await a.tab.wake();
+    await turn();
+    await turn();
+    expect(a.events).toEqual(['lost']);
+    expect(a.sim!.state.run.pause).not.toBeNull();
+    expect(a.saves.status()).toBe('elsewhere');
+    expect(whole(store.kept)).toEqual(after);
+    // The notice the app lays for that standing is the addendum's, with its offer.
+    const notice = addendumNotice();
+    const banner = bannerOf(a.saves.status())!;
+    expect(SAYS[banner]).toBe(notice.says);
+    expect(OFFERS[banner]).toEqual([notice.offers]);
+    // It shows what the store holds, and its clicks write, pay and change nothing.
+    expect(a.saves.account().gold).toBe(30);
+    expect((await a.saves.checkpoint(a.sim!.saved(), 'pick')).saved).toBe(false);
+    expect(await a.saves.settle(settlement(9))).toMatchObject({ saved: false, paid: false });
+    expect((await a.saves.changeAccount((draft) => { draft.gold = 1; })).saved).toBe(false);
+    expect(whole(store.kept)).toEqual(after);
+    expect(a.events).toEqual(['lost']);
+    // The page that took over writes on.
+    expect((await b.saves.changeAccount((draft) => { draft.gold += 1; })).saved).toBe(true);
+    expect(b.events).toEqual([]);
+  }, LONG);
+
+  it('an old tab that runs and does not hear the line learns at once that its claim was taken: paused, the store\'s account shown, nothing written', async () => {
+    const store = lastingStore();
+    const web = browser();
+    const a = await openPage(store.door(), web.tab());
+    await a.begin();
+    await a.ride(Math.floor(STRETCH / 2));
+    const b = await openPage(store.door(), web.tab());
+    a.tab.sleep();
+
+    const taking = b.saves.takeOver();
+    await turn();
+    web.pass(REPLY_S);
+    expect(await within(taking)).toMatchObject({ status: 'saved' });
+    const after = whole(store.kept);
+    await turn();
+    expect(a.events).toEqual(['lost']);
+    expect(a.saves.status()).toBe('elsewhere');
+    expect(a.sim!.state.run.pause).not.toBeNull();
+    expect(whole(store.kept)).toEqual(after);
+    expect((await a.saves.checkpoint(a.sim!.saved(), 'pick')).saved).toBe(false);
+    expect(whole(store.kept)).toEqual(after);
+  }, LONG);
+
+  it('an old tab whose write comes before the browser\'s word: refused by the token, and it is told once that the profile is gone', async () => {
+    const store = lastingStore();
+    const web = browser();
+    const a = await openPage(store.door(), web.tab());
+    await a.begin();
+    await a.ride(Math.floor(STRETCH / 2));
+    const b = await openPage(store.door(), web.tab());
+    a.tab.freeze();
+    const taking = b.saves.takeOver();
+    await turn();
+    web.pass(REPLY_S);
+    await within(taking);
+    const after = whole(store.kept);
+
+    expect(a.saves.status()).toBe('saved');
+    expect((await a.saves.checkpoint(a.sim!.saved(), 'pick')).saved).toBe(false);
+    await turn();
+    expect(a.events).toEqual(['lost']);
+    await a.tab.wake();
+    await turn();
+    await turn();
+    expect(a.events).toEqual(['lost']);
+    expect(a.saves.status()).toBe('elsewhere');
+    expect(whole(store.kept)).toEqual(after);
+  }, LONG);
+
+  it('an old tab that answers in its time lets go itself: the timer is stopped and nothing is taken when the time is up', async () => {
+    const store = lastingStore();
+    const web = browser();
+    const a = await openPage(store.door(), web.tab());
+    const b = await openPage(store.door(), web.tab());
+    expect(await within(b.saves.takeOver())).toMatchObject({ status: 'saved' });
+    await turn();
+    expect(web.timed()).toEqual([REPLY_S]);
+    expect(a.events).toEqual(['asked']);
+    web.pass(REPLY_S);
+    await turn();
+    expect(web.taken()).toBe(0);
+    expect(web.holder()).toBe(1);
+    expect(a.events).toEqual(['asked']);
+    expect(b.events).toEqual([]);
+    expect((await b.saves.changeAccount((draft) => { draft.gold = 4; })).saved).toBe(true);
+  });
+
+  it('the old tab, awake again, may take over in its turn: it asks the page that writes, which checkpoints and lets go, and it reads the store first', async () => {
+    const store = lastingStore();
+    const web = browser();
+    const a = await openPage(store.door(), web.tab());
+    const b = await openPage(store.door(), web.tab());
+    a.tab.freeze();
+    const taking = b.saves.takeOver();
+    await turn();
+    web.pass(REPLY_S);
+    await within(taking);
+    await b.saves.changeAccount((draft) => { draft.gold = 12; });
+    await a.tab.wake();
+    await turn();
+    expect(a.saves.status()).toBe('elsewhere');
+
+    expect(await within(a.saves.takeOver())).toMatchObject({ status: 'saved' });
+    await turn();
+    expect(b.events).toEqual(['asked']);
+    expect(web.taken()).toBe(1);
+    expect(web.holder()).toBe(0);
+    expect(a.saves.account().gold).toBe(12);
+    expect((await a.saves.changeAccount((draft) => { draft.gold += 1; })).saved).toBe(true);
+    expect((await b.saves.changeAccount((draft) => { draft.gold = 99; })).saved).toBe(false);
+    expect(a.saves.account().gold).toBe(13);
+  }, LONG);
+
+  it('on a data set that holds no take_over_reply_s no timer is asked: the Take over waits for the claim itself, and takes nothing', async () => {
+    const store = lastingStore();
+    const web = browser();
+    const none: SaveRules = { ...rules, takeOverReplyS: null };
+    const a = await openPage(store.door(), web.tab(), none);
+    const b = await openPage(store.door(), web.tab(), none);
+    a.tab.sleep();
+
+    let answered = false;
+    const taking = b.saves.takeOver().then((opened) => { answered = true; return opened; });
+    await turn();
+    web.pass(REPLY_S + REPLY_S);
+    await turn();
+    expect(web.timed()).toEqual([]);
+    expect(answered).toBe(false);
+    expect(web.taken()).toBe(0);
+    expect(web.holder()).toBe(0);
+    b.saves.stopTakeOver();
+    expect(await taking).toMatchObject({ status: 'elsewhere' });
   });
 
   it('a suspended old tab that lost its claim writes nothing when it wakes: the token is checked on every write', async () => {
@@ -541,5 +845,208 @@ describe('the claim on the browser\'s locks and the line on its channel (src/app
     listener!({ data: { word: 'x' } });
     listener!({ data: 'word' });
     expect(got).toEqual(['word']);
+  });
+
+  it('a wait with a time to reply takes the claim from its holder when the time is up; the holder hears it once, and what it lets go afterwards frees nothing', async () => {
+    const web = browser();
+    const [a, b] = [web.tab().tabs.claim, web.tab().tabs.claim];
+    const heard = { a: 0, b: 0 };
+    a.onTaken(() => { heard.a += 1; });
+    b.onTaken(() => { heard.b += 1; });
+    expect(await a.take()).toBe(true);
+    let got: boolean | null = null;
+    const waited = b.wait(REPLY_S).then((answer) => { got = answer; return answer; });
+    // A second call while it waits is the same wait: one timer, one place in the queue.
+    void b.wait(REPLY_S);
+    await turn();
+    expect(web.timed()).toEqual([REPLY_S]);
+    expect(got).toBeNull();
+    expect(heard).toEqual({ a: 0, b: 0 });
+
+    web.pass(REPLY_S);
+    expect(await waited).toBe(true);
+    await turn();
+    expect(web.holder()).toBe(1);
+    expect(web.taken()).toBe(1);
+    expect(heard).toEqual({ a: 1, b: 0 });
+    // The old holder's letting go is nothing now, and it cannot take the claim while the new one holds it.
+    a.release();
+    await turn();
+    expect(web.holder()).toBe(1);
+    expect(await a.take()).toBe(false);
+    b.release();
+    await turn();
+    expect(web.holder()).toBeNull();
+    expect(await a.take()).toBe(true);
+    expect(heard).toEqual({ a: 1, b: 0 });
+
+    // A page that took the claim so can have it taken in its turn, and hears it as any holder.
+    a.release();
+    await turn();
+    expect(await b.take()).toBe(true);
+    const third = a.wait(REPLY_S);
+    await turn();
+    web.pass(REPLY_S);
+    expect(await third).toBe(true);
+    await turn();
+    expect(web.holder()).toBe(0);
+    expect(heard).toEqual({ a: 1, b: 1 });
+  });
+
+  it('the holder lets go before the time is up: the wait has the claim by the queue, and its timer is stopped', async () => {
+    const web = browser();
+    const [a, b] = [web.tab().tabs.claim, web.tab().tabs.claim];
+    let taken = 0;
+    a.onTaken(() => { taken += 1; });
+    expect(await a.take()).toBe(true);
+    const waited = b.wait(REPLY_S);
+    await turn();
+    a.release();
+    expect(await waited).toBe(true);
+    web.pass(REPLY_S);
+    await turn();
+    expect(web.taken()).toBe(0);
+    expect(taken).toBe(0);
+    expect(web.holder()).toBe(1);
+  });
+
+  it('a wait left before its time answers false, its timer is stopped and nothing is taken; a wait with no time asks no timer', async () => {
+    const web = browser();
+    const [a, b] = [web.tab().tabs.claim, web.tab().tabs.claim];
+    expect(await a.take()).toBe(true);
+    const waited = b.wait(REPLY_S);
+    await turn();
+    b.stopWaiting();
+    expect(await waited).toBe(false);
+    web.pass(REPLY_S);
+    await turn();
+    expect(web.taken()).toBe(0);
+    expect(web.holder()).toBe(0);
+    const plain = b.wait();
+    await turn();
+    web.pass(REPLY_S);
+    await turn();
+    expect(web.timed()).toEqual([REPLY_S]);
+    expect(web.taken()).toBe(0);
+    b.stopWaiting();
+    expect(await plain).toBe(false);
+  });
+
+  it('a browser that refuses the taking: the wait answers false and the page holds nothing', async () => {
+    let fire: (() => void) | null = null;
+    const asks: string[] = [];
+    const locks: WebLocks = {
+      request(_name, options) {
+        if (options.steal === true) {
+          asks.push('steal');
+          return Promise.reject(new Error('refused'));
+        }
+        asks.push('queue');
+        return new Promise((_resolve, reject) => {
+          options.signal?.addEventListener('abort', () => { asks.push('left'); reject(new Error('the wait was left')); });
+        });
+      },
+    };
+    const claim = webClaim(locks, CLAIM, (_seconds, then) => { fire = then; return () => { fire = null; }; });
+    let taken = 0;
+    claim.onTaken(() => { taken += 1; });
+    const waited = claim.wait(REPLY_S);
+    await turn();
+    expect(fire).not.toBeNull();
+    fire!();
+    expect(await waited).toBe(false);
+    // It left the queue before it asked for the holder's lock.
+    expect(asks).toEqual(['queue', 'left', 'steal']);
+    expect(taken).toBe(0);
+    claim.release();
+  });
+
+  it('the queue gives the claim in the very turn the time is up: the page\'s own first hold, ended by its own taking, is not heard as a taking by another page, and the page holds the claim', async () => {
+    let fire: (() => void) | null = null;
+    let queued: { give: () => Promise<void>; end: (fault: Error) => void } | null = null;
+    let open = 0;
+    const locks: WebLocks = {
+      request(_name, options, callback) {
+        if (options.steal === true) {
+          // The queue's request was granted before the leaving reached the browser; the taking then ends that hold.
+          const first = queued!;
+          void first.give();
+          open += 1;
+          const second = callback({}).then(() => { open -= 1; });
+          setTimeout(() => first.end(new Error('the lock was taken')), 0);
+          return second;
+        }
+        return new Promise((_resolve, reject) => {
+          queued = { give: () => callback({}), end: reject };
+        });
+      },
+    };
+    const claim = webClaim(locks, CLAIM, (_seconds, then) => { fire = then; return () => { fire = null; }; });
+    let taken = 0;
+    claim.onTaken(() => { taken += 1; });
+    const waited = claim.wait(REPLY_S);
+    await turn();
+    fire!();
+    expect(await waited).toBe(true);
+    await turn();
+    await turn();
+    expect(taken).toBe(0);
+    // The hold the page keeps is the second: letting go ends it.
+    expect(open).toBe(1);
+    claim.release();
+    await turn();
+    expect(open).toBe(0);
+  });
+
+  it('the browser\'s answer to a page comes in the browser\'s turn: after what it had to tell the page before; a browser that refuses to answer, or has no such question, holds nothing up', async () => {
+    const web = browser();
+    const a = web.tab();
+    const b = web.tab();
+    expect(await a.tabs.claim.take()).toBe(true);
+    const said: string[] = [];
+    a.tabs.claim.onTaken(() => said.push('taken'));
+    a.freeze();
+    const taking = b.tabs.claim.wait(REPLY_S);
+    web.pass(REPLY_S);
+    expect(await taking).toBe(true);
+    // The frozen page asks in its first task; the taking, told before, reaches it first.
+    const waking = a.wake();
+    void a.tabs.claim.heard().then(() => said.push('answered'));
+    await waking;
+    await turn();
+    expect(said).toEqual(['taken', 'answered']);
+    // An awake page is answered a turn later, not in the task that asks.
+    let answered = false;
+    void b.tabs.claim.heard().then(() => { answered = true; });
+    await Promise.resolve();
+    expect(answered).toBe(false);
+    await turn();
+    expect(answered).toBe(true);
+
+    let asked = 0;
+    const refuses: WebLocks = { request: () => Promise.resolve(), query: () => { asked += 1; return Promise.reject(new Error('no answer')); } };
+    await webClaim(refuses, CLAIM).heard();
+    expect(asked).toBe(1);
+    const bare: WebLocks = { request: () => Promise.resolve() };
+    await webClaim(bare, CLAIM).heard();
+  });
+
+  it('the page\'s own timer calls once when the seconds asked are up, and never when it was stopped', () => {
+    vi.useFakeTimers();
+    try {
+      const MS_PER_S = 1000;
+      let calls = 0;
+      pageTimer(REPLY_S, () => { calls += 1; });
+      const stop = pageTimer(REPLY_S, () => { calls += 100; });
+      vi.advanceTimersByTime(REPLY_S * MS_PER_S - 1);
+      expect(calls).toBe(0);
+      stop();
+      vi.advanceTimersByTime(1);
+      expect(calls).toBe(1);
+      vi.advanceTimersByTime(REPLY_S * MS_PER_S);
+      expect(calls).toBe(1);
+    } finally {
+      vi.useRealTimers();
+    }
   });
 });

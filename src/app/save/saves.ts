@@ -18,6 +18,12 @@
 // nothing more, pays nothing and changes nothing, and shows what the store last held. A page that never
 // had the claim reads the store and changes nothing. With no store to reach there is no claim: each page
 // rides in memory on its own (H6's last sentence), under the banner of H7.
+// A Take over (H6; kit/addenda/012-sizes-and-lengths.md, rules 5 and 6): this page asks the page that
+// writes to checkpoint and let go and waits `take_over_reply_s` for the claim (./claim, by the page's own
+// timer); when it has not come, the claim is taken from the page that holds it. Either way this page then
+// writes the new token, reads the store again and stands on the last successful save. The page the claim
+// was taken from hears of it when it next runs: it writes nothing more, shows what the store holds, and
+// whoever hears `lost` pauses its ride.
 // PICK (H6: "atomic ownership token checked on every write"): the token is the count of the claim's
 // holders, written by each new holder while it holds the browser's claim; the check and the write are two
 // calls of the doorway with no turn of the page between them where the store answers at once (the
@@ -140,10 +146,12 @@ export interface Saves {
   /**
    * The deliberate Take over of a page that reads only (H6): ask the page that writes to checkpoint and
    * let go, wait for the claim, then read the store again; no ride of this page is kept beside the store's.
-   * Answers when the claim is this page's, or when the wait was left (the status is then still `elsewhere`).
+   * When the claim has not come in the rules' `takeOverReplyS` it is taken from the page that holds it
+   * (addendum 012, rule 5). Answers when the claim is this page's, or when the wait was left (the status is
+   * then still `elsewhere`).
    */
   takeOver(): Promise<Opened>;
-  /** Leave a Take over that waits (the old page holds the claim and does not answer). */
+  /** Leave a Take over that still waits for the old page's answer. */
   stopTakeOver(): void;
   /** Hear when the profile goes to another page. */
   onClaim(listener: (event: ClaimEvent) => void | Promise<void>): void;
@@ -444,6 +452,12 @@ export function createSaves(options: SavesOptions): Saves {
 
   /** Another page asks for the profile (H6: "asks the old tab to checkpoint and release"). */
   async function handOver(): Promise<void> {
+    // An asking may have waited on the line while this page ran no task and its claim was taken (addendum
+    // 012, rule 5: "when it wakes it writes nothing"). In the task that hears it the page still reads the old
+    // token in the store (MEASURED, ./claim, `heard`): a checkpoint given now would be written over the new
+    // writer's profile. So the browser answers first; a claim taken before has then been told.
+    await tabs!.claim.heard();
+    if (token === null) return;
     for (const listener of listeners) {
       try {
         await listener('asked');
@@ -467,6 +481,20 @@ export function createSaves(options: SavesOptions): Saves {
 
   tabs?.line.hear((word) => {
     if (word === ASK && token !== null) void handOver();
+  });
+
+  // The claim was taken from this page (addendum 012, rule 5: "The old tab has then lost its claim: when it
+  // wakes it writes nothing, its run is paused, and it shows the notice"): nothing waits for a write of this
+  // page to find the token gone. From this turn on it writes nothing. The store is read again once the
+  // browser has answered the page (MEASURED, ./claim, `heard`: in the task that tells of the taking a page
+  // that ran no task still reads the old store), and whoever hears `lost` pauses the ride.
+  tabs?.claim.onTaken(() => {
+    void queued(async () => {
+      if (token === null) return;
+      lose();
+      await tabs.claim.heard();
+      await commitAll();
+    });
   });
 
   function mustBeAccount(draft: Account): void {
@@ -681,7 +709,7 @@ export function createSaves(options: SavesOptions): Saves {
       const asIs = (): Promise<Opened> => queued(async () => ({ status, local, run }));
       if (tabs === undefined || !readsOnly()) return asIs();
       tabs.line.say(ASK);
-      return tabs.claim.wait().then((got) => (got ? queued(() => load(true)) : asIs()));
+      return tabs.claim.wait(rules.takeOverReplyS).then((got) => (got ? queued(() => load(true)) : asIs()));
     },
 
     stopTakeOver() {
