@@ -7,8 +7,8 @@
 // describes), to prove the answers are played.
 import { describe, expect, it } from 'vitest';
 import { TAU } from '../../../src/core/math';
-import { addHazard, solidCircle } from '../../../src/sim/contract/index';
-import type { Vec } from '../../../src/sim/contract/index';
+import { addHazard, shapeBox, solidCircle } from '../../../src/sim/contract/index';
+import type { Hazard, Vec } from '../../../src/sim/contract/index';
 import { runner, runnerOwn } from '../../../src/sim/boss/runner';
 import type { RunnerKit } from '../../../src/sim/boss/runner';
 import { BRAMBLE_CUTOFF_KEY, brambleCutoff, cutoffOwn } from '../../../src/sim/boss/runner-la2';
@@ -245,6 +245,28 @@ describe('Bramble Cutoff, Happens (LA2 l.168)', () => {
         rideTo(h.f, h.outerOf(gap, REACH / 2));
         expect(h.spill() !== null, `a ${kind} whose reach is ${off} from the keep`).toBe(links);
       }
+    }
+  });
+
+  it('a box is taken as the circle from its middle to a corner (contract 3, H1: BoxShape), so the gap stands when Hazard.shape takes the box (3B)', () => {
+    const half = DATA.number('way_out_clear_L') / 2;
+    const keep = DATA.number('way_out_solid_L') - half;
+    for (const [off, links] of [[-NEAR, false], [NEAR, true]] as const) {
+      const h = hart();
+      const gap = h.gapByHart();
+      const turn = runnerOwn(h.f.fight).head + h.inward();
+      const mid = at(gap, turn, keep + half + off);
+      // A square box whose corner is `half` from its middle: its half length and its half width are the same.
+      const side = half * Math.SQRT1_2;
+      const a = at(mid, turn + QUARTER, side);
+      const b = at(mid, turn - QUARTER, side);
+      const box = shapeBox(a.x, a.y, b.x, b.y, side);
+      expect(far(mid, { x: box.x + box.hx + (box.hy / side) * box.w, y: box.y + box.hy - (box.hx / side) * box.w })).toBeCloseTo(half);
+      // Until 3B widens Hazard.shape to AnyShape the box is laid past the type; after it the cast says nothing.
+      const shape = box as unknown as Hazard['shape'];
+      addHazard(h.f.state, { ownerId: h.f.body.id, owner: 'boss', attack: 'caltrop', class: 'Graze', phase: 'live', shape, liveAt: 0, endAt: 1, once: false, own: {} });
+      rideTo(h.f, h.outerOf(gap, REACH / 2));
+      expect(h.spill() !== null, `a box whose corner is ${off} from the keep`).toBe(links);
     }
   });
 

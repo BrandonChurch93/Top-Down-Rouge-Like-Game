@@ -38,6 +38,343 @@ re-exported from `role.ts`. The joint's words (`joint.next`): Skylord `drop|swoo
 Bombardier `lob|roll|ring|barrel`, `rest`, `opening`. The test fixture: `roleFixture(make, name, strong, inLand?)`
 and `fightOf(role, strong, inLand?)` in `tests/sim/boss/role-helpers.ts`.
 
+## WARCHIEF'S TWO SIZES in a played fight of its own level; PART FORM; STANDARD KEPT; the Chill line; O119 (Dec 3, 2026, 9:06 AM MT)
+
+Code rev 416773f0 on `agent/boss-2`: the merge of main d2f4fe5b (T30 landed, the lead's mail of 9:13 AM MT)
+over d04ce60f, which holds d04ec512 (listed for t31). This file is the one thing the next commit adds. By the lead's mail of 8:36 AM MT:
+"the Warchief's two sizes when a fight of its level is there; until then the roles' rows of the mapper's
+owed list, top down", and "measure it when a weapon with Chill can be put in a role ride, one line".
+
+### What it holds, a commit a thing
+
+- 824e409d PART FORM (the mapper's row O111): `role.ts` `PART_FORM` is the contract's `'part'` (it was
+  `'event'` until the word existed); the PICK comment there is gone with its reason (one PICK fewer in
+  `role.ts`); the stale WAITS words in `warlord.ts` and `warlord-la1.ts` mended. Test in
+  `tests/sim/boss/warlord-la1.test.ts`: the standard's form is the literal `'part'`, and the weapons' own
+  readers (`isBig`, `stepped` of `src/sim/weapons/frame.ts`) answer for it as for the Warchief.
+- 733d09e8 + c96595ff WARCHIEF RIDE (O251): `tests/sim/boss/warlord-ride.ts` rewritten with no host of its
+  own: the real loop, every real module, the real frame of the boss module, the Warchief's own level
+  (`fightOf('Warlord', strong)`: LA1.6 fight 3 plain, LA1.9 fight 3 stronger, each the level's last fight at
+  600 s). `warlord-ride.test.ts`: two short rides in every `npm test`, eight measures with
+  `WARCHIEF_RIDES=1`, the same with no hand on his health with `WARCHIEF_UNKEPT=1`.
+- 6deb56ef + d04ce60f STANDARD KEPT: `warlord.ts` `tend`: a standard's body that another module removed is
+  no longer read as all its health lost; it is made again on the role's next tick with the bar as it stood.
+  One PICK, marked (BALANCE-build.md l.124; LA1 l.149). Test in `warlord-la1.test.ts`, both ways (the body
+  flagged gone; the body out of the state), in place of the old test "today's frame removes a body".
+- b043f600 the Chill line: `tests/sim/boss/bombardier-run.test.ts`, measure 4 (below).
+- 73b98264 RUNNER GATE (O119): the todo "it steers round a solid block in its way to the gate" is a test in
+  `tests/sim/boss/runner.test.ts`; the block is the test's own, laid on its straight way.
+
+### The Warchief's two sizes, MEASURED (8:50 to 8:59 AM MT, code c96595ff; the lines are below)
+
+A fight of the Warchief's own level plays today (MEASURED 8:39 AM MT: LA1.6 fight 3 and LA1.8 fight 1 plain,
+LA1.9 fight 3 and LA1.10 fight 1 stronger; 90 s from each level's start ride with no throw, and at the
+fight the real frame plays the role with `warlord` and `warlord.la1` in `fight.own`).
+
+What the measure's hand does, and nothing else: the level is ridden from its first tick, the fights before
+the Warchief's held as the game holds them; the knight's health is filled on every tick until the
+Warchief's warning begins and is his own from then on; the ride stops at 180 s of fight (`WARCHIEF_RIDE_S`).
+The knight starts as a first ride starts (no permanent rank) and carries what the bed's rider took from the
+level's cards. The circles are the data's: 0.5 L the standard (0.6 L the stronger form's), 0.8 L the Warchief.
+
+- With no hand on his health no rider reached the fight (MEASURED, `WARCHIEF_UNKEPT=1`, 8 rides): the knight
+  fell at 107.47 s of LA1.6's clock and at 49.57 s of LA1.9's. So every line below is of a knight a first
+  ride's start does not bring to this fight.
+- Time from the planting to the topple, and the hits that reached the standard. Plain (LA1.6): the kiter
+  toppled it twice, after 61.80 s (67 hits) and 34.03 s (67 hits), the third bar at 29.5 percent at the cap,
+  the Warchief at 60.4 percent; the kiter who rides at the standard while it is a target toppled it seven
+  times, 2.55 s to 7.53 s a bar (40 to 76 hits), and the Warchief died after 85.15 s; the two away riders
+  dealt it no hit in 180 s (the Warchief at 98.8 and 99.0 percent). Stronger (LA1.9): the kiter toppled it
+  five times, 12.98 s to 15.58 s a bar (48 to 61 hits), and the Warchief died after 94.43 s; the kiter at
+  the standard toppled it three times, 5.45 s to 5.72 s a bar (50 to 64 hits), and fell after 46.67 s with
+  the Warchief at 29.9 percent; away, far: fell after 10.28 s (18 hits, 24.2 percent of the bar); away,
+  straight: no hit on it, fell after 154.87 s.
+- Whether a weapon reaches the standard apart from the Warchief while the Warchief stands on the standard's
+  own point: yes. For the kiter and the away riders the Warchief's circle covered the pole's foot on every
+  tick the standard was a target (plain kiter 132.27 s of 132.27 s; stronger 36.38 s of 36.38 s). Of the
+  plain kiter's 163 hits on the standard in that state 67 came with no hit of the same weapon on the
+  Warchief that tick (longbow 13 of 13, blight_curse 27 of 27, fireball 27 of 123); of the stronger kiter's
+  274, 186 (longbow 28 of 38, blight_curse 87 of 91, fireball 71 of 145). The rider at the standard's
+  greatsword mostly took both (plain 50 of 147 alone; stronger 11 of 58).
+- The short rides of every `npm test` (the clock put at the fight, the knight with what he starts with): plain,
+  the knight fell after 12.42 s, 91 hits on the standard, 22.0 percent of the bar; stronger, fell after
+  20.52 s, 64 hits, 17.1 percent.
+- Against STANDARD r1's lines (the old host on LA1.1, 3:05 AM MT, below): the knight of the real level
+  carries six weapons where that one carried three, and topples the standard in every ride that reaches it
+  with a weapon; there no plain rider toppled it. STATED: the difference is the build the level's own cards
+  give, not a change of the role.
+
+```
+RIDE (short) plain, LA1.6 fight 3, at the standard, seed 20261202: the knight fell (death) after 12.42 s of fight; the Warchief at 98.1% (123 hits on it, 0 rises); carried greatsword 1; circles 0.5 L the standard, 0.8 L the Warchief; bars [not toppled in 11.42 s, 91 hits, 22.0% of the bar]; hits on the standard 91 {greatsword 52, 8 of them with no hit of it on the Warchief that tick; mutation_steel 39, 39 of them with no hit of it on the Warchief that tick}; the standard a target for 9.32 s, the Warchief on its point for 6.25 s of them; hits on the standard while the Warchief stood on its point 54, 29 of them with no hit of that weapon on the Warchief that tick; the standard's body killed round the frame 0 times
+RIDE (short) strong, LA1.9 fight 3, at the standard, seed 20261202: the knight fell (death) after 20.52 s of fight; the Warchief at 98.4% (157 hits on it, 0 rises); carried greatsword 1; circles 0.6 L the standard, 0.8 L the Warchief; bars [not toppled in 19.52 s, 64 hits, 17.1% of the bar]; hits on the standard 64 {greatsword 46, 3 of them with no hit of it on the Warchief that tick; mutation_steel 18, 11 of them with no hit of it on the Warchief that tick}; the standard a target for 10.37 s, the Warchief on its point for 9.38 s of them; hits on the standard while the Warchief stood on its point 52, 10 of them with no hit of that weapon on the Warchief that tick; the standard's body killed round the frame 0 times
+RIDE plain, LA1.6 fight 3, the kiter (EveryTickRider), seed 20261202: the cap of the ride after 180.00 s of fight; the Warchief at 60.4% (374 hits on it, 0 rises); carried greatsword 3 + blight_curse 4 + longbow 3 + fireball 5 + frost_horn 3 + iron_bulwark 1; circles 0.5 L the standard, 0.8 L the Warchief; bars [toppled after 61.80 s, 67 hits; toppled after 34.03 s, 67 hits; not toppled in 72.73 s, 29 hits, 29.5% of the bar]; hits on the standard 163 {longbow 13, 13 of them with no hit of it on the Warchief that tick; blight_curse 27, 27 of them with no hit of it on the Warchief that tick; fireball 123, 27 of them with no hit of it on the Warchief that tick}; the standard a target for 132.27 s, the Warchief on its point for 132.27 s of them; hits on the standard while the Warchief stood on its point 163, 67 of them with no hit of that weapon on the Warchief that tick; the standard's body killed round the frame 0 times
+RIDE plain, LA1.6 fight 3, away, far (AwayRider), seed 20261202: the cap of the ride after 180.00 s of fight; the Warchief at 98.8% (14 hits on it, 0 rises); carried greatsword 3 + blight_curse 4 + longbow 3 + fireball 4 + frost_horn 3 + iron_bulwark 1; circles 0.5 L the standard, 0.8 L the Warchief; bars [not toppled in 179.00 s, 0 hits, 0.0% of the bar]; hits on the standard 0 {}; the standard a target for 142.70 s, the Warchief on its point for 142.70 s of them; hits on the standard while the Warchief stood on its point 0, 0 of them with no hit of that weapon on the Warchief that tick; the standard's body killed round the frame 0 times
+RIDE plain, LA1.6 fight 3, away, straight (AwayRider), seed 20261202: the cap of the ride after 180.00 s of fight; the Warchief at 99.0% (19 hits on it, 0 rises); carried greatsword 3 + blight_curse 4 + longbow 3 + fireball 4 + frost_horn 2 + iron_bulwark 1; circles 0.5 L the standard, 0.8 L the Warchief; bars [not toppled in 179.00 s, 0 hits, 0.0% of the bar]; hits on the standard 0 {}; the standard a target for 142.70 s, the Warchief on its point for 142.70 s of them; hits on the standard while the Warchief stood on its point 0, 0 of them with no hit of that weapon on the Warchief that tick; the standard's body killed round the frame 0 times
+RIDE plain, LA1.6 fight 3, the kiter, at the standard while it is a target, seed 20261202: the Warchief died after 85.15 s of fight; the Warchief at 0.0% (1113 hits on it, 0 rises); carried greatsword 3 + blight_curse 4 + longbow 3 + fireball 5 + frost_horn 3 + iron_bulwark 1; circles 0.5 L the standard, 0.8 L the Warchief; bars [toppled after 2.55 s, 40 hits; toppled after 7.53 s, 53 hits; toppled after 5.90 s, 76 hits; toppled after 6.05 s, 44 hits; toppled after 5.12 s, 47 hits; toppled after 6.25 s, 45 hits; toppled after 5.23 s, 50 hits; not toppled in 4.62 s, 17 hits, 44.0% of the bar]; hits on the standard 372 {longbow 30, 16 of them with no hit of it on the Warchief that tick; blight_curse 36, 36 of them with no hit of it on the Warchief that tick; iron_bulwark 11, 4 of them with no hit of it on the Warchief that tick; fireball 70, 44 of them with no hit of it on the Warchief that tick; greatsword 147, 50 of them with no hit of it on the Warchief that tick; frost_horn 7, 1 of them with no hit of it on the Warchief that tick; mutation_steel 30, 30 of them with no hit of it on the Warchief that tick; mutation_fire 41, 30 of them with no hit of it on the Warchief that tick}; the standard a target for 29.93 s, the Warchief on its point for 27.67 s of them; hits on the standard while the Warchief stood on its point 316, 182 of them with no hit of that weapon on the Warchief that tick; the standard's body killed round the frame 0 times
+RIDE strong, LA1.9 fight 3, the kiter (EveryTickRider), seed 20261202: the Warchief died after 94.43 s of fight; the Warchief at 0.0% (860 hits on it, 0 rises); carried greatsword 3 + blight_curse 5 evolved + longbow 3 + fireball 5 + frost_horn 3 + iron_bulwark 3; circles 0.6 L the standard, 0.8 L the Warchief; bars [toppled after 13.37 s, 48 hits; toppled after 13.32 s, 49 hits; toppled after 13.00 s, 52 hits; toppled after 15.58 s, 61 hits; toppled after 12.98 s, 53 hits; not toppled in 4.70 s, 11 hits, 15.9% of the bar]; hits on the standard 274 {longbow 38, 28 of them with no hit of it on the Warchief that tick; blight_curse 91, 87 of them with no hit of it on the Warchief that tick; fireball 145, 71 of them with no hit of it on the Warchief that tick}; the standard a target for 36.38 s, the Warchief on its point for 36.38 s of them; hits on the standard while the Warchief stood on its point 274, 186 of them with no hit of that weapon on the Warchief that tick; the standard's body killed round the frame 0 times
+RIDE strong, LA1.9 fight 3, away, far (AwayRider), seed 20261202: the knight fell (death) after 10.28 s of fight; the Warchief at 95.6% (69 hits on it, 0 rises); carried greatsword 3 + blight_curse 4 + longbow 2 + fireball 5 + frost_horn 2 + iron_bulwark 1; circles 0.6 L the standard, 0.8 L the Warchief; bars [not toppled in 9.28 s, 18 hits, 24.2% of the bar]; hits on the standard 18 {longbow 2, 0 of them with no hit of it on the Warchief that tick; blight_curse 4, 4 of them with no hit of it on the Warchief that tick; fireball 12, 9 of them with no hit of it on the Warchief that tick}; the standard a target for 4.00 s, the Warchief on its point for 4.00 s of them; hits on the standard while the Warchief stood on its point 18, 13 of them with no hit of that weapon on the Warchief that tick; the standard's body killed round the frame 0 times
+RIDE strong, LA1.9 fight 3, away, straight (AwayRider), seed 20261202: the knight fell (death) after 154.87 s of fight; the Warchief at 98.8% (23 hits on it, 0 rises); carried greatsword 3 + blight_curse 5 evolved + longbow 3 + fireball 5 evolved + frost_horn 2 + iron_bulwark 1; circles 0.6 L the standard, 0.8 L the Warchief; bars [not toppled in 153.87 s, 0 hits, 0.0% of the bar]; hits on the standard 0 {}; the standard a target for 85.20 s, the Warchief on its point for 85.20 s of them; hits on the standard while the Warchief stood on its point 0, 0 of them with no hit of that weapon on the Warchief that tick; the standard's body killed round the frame 0 times
+RIDE strong, LA1.9 fight 3, the kiter, at the standard while it is a target, seed 20261202: the knight fell (death) after 46.67 s of fight; the Warchief at 29.9% (683 hits on it, 0 rises); carried greatsword 3 + blight_curse 5 evolved + longbow 3 + fireball 5 + frost_horn 3 + iron_bulwark 3; circles 0.6 L the standard, 0.8 L the Warchief; bars [toppled after 5.70 s, 54 hits; toppled after 5.72 s, 50 hits; toppled after 5.45 s, 64 hits]; hits on the standard 168 {longbow 16, 7 of them with no hit of it on the Warchief that tick; blight_curse 32, 30 of them with no hit of it on the Warchief that tick; fireball 45, 34 of them with no hit of it on the Warchief that tick; iron_bulwark 4, 3 of them with no hit of it on the Warchief that tick; greatsword 58, 11 of them with no hit of it on the Warchief that tick; mutation_steel 7, 6 of them with no hit of it on the Warchief that tick; mutation_fire 5, 5 of them with no hit of it on the Warchief that tick; frost_horn 1, 0 of them with no hit of it on the Warchief that tick}; the standard a target for 10.97 s, the Warchief on its point for 10.65 s of them; hits on the standard while the Warchief stood on its point 164, 95 of them with no hit of that weapon on the Warchief that tick; the standard's body killed round the frame 0 times
+
+```
+
+### PART FORM: what the form changes, MEASURED
+
+- Readers of the form found by `rg`: the weapons' `isBig` (frame.ts l.505), `stepped` (l.562), `hardBody`
+  (l.740); the scene's `table.ts` l.262 knows `'part'`; the rider's `standOf` gives `'none'` (hpClass '');
+  the frame's `damage` (`src/sim/boss/index.ts`, `isPart`) lowers a part's health and never removes it.
+- The same eight measures on d04ec512 with the new ride files (form `'event'`): six of the eight lines and both
+  short lines are the same to the letter; the two stronger rides that carry an evolved blight_curse differ
+  (the kiter: `'event'` fell after 62.18 s with the Warchief at 37.6 percent, three topples; `'part'` the
+  Warchief died after 94.43 s, five topples. The kiter at the standard: `'event'` the Warchief died after
+  83.92 s, five topples; `'part'` he fell after 46.67 s, three topples). The head's code with `PART_FORM`
+  alone put back to `'event'` gives the `'event'` lines again (MEASURED 9:02 AM MT), so the form alone moves
+  them. Which of the three readers does it: UNKNOWN, not isolated.
+- Mutation: `PART_FORM` back to `'event'`, 1 test red.
+
+### STANDARD KEPT and the keg, MEASURED in the real loop (8:45 AM MT; again at 9:06 AM MT on d04ce60f by a scratch test, not kept)
+
+A Powder Keg laid on the rider by `field.place` while the standard is a target: `src/sim/field/index.ts`,
+`usePickup`, kills every visible body whose form is not elite, giant, boss or lord by `enemies.kill`, and a
+part is none of them: `enemyKilled { form: 'part', body: 'enemy_la1_skull_banner_warchief', weapon: null,
+credit: true }`, `stats.kills` one more, the body out of the state; the Warchief itself takes the keg's hit
+of a boss (293.37 on LA1.6, 300 on LA1.9). Before 6deb56ef my role made a new body with a full bar (the keg
+mended the standard); now the new body stands on the next tick with the bar as it stood (343.044 of 352.044
+on LA1.6; 487.188 of 496.188 on LA1.9, a keg laid at the first tick the bar had lost anything), and the
+standard is not toppled. The kill itself (the event, the
+kill counted, the credit) is the field's: mailed to B at 8:49 AM MT with my pick (the keg gives a part the
+boss's one hit through `enemies.damage`, or leaves it out); no answer owed to me. READ by me at 9:20 AM MT:
+B's KEG PART d24adc35 (in 0d9bdcfc, listed for t31) gives a body of form `'part'` the boss's pair of
+`keg_large_hit_by_class` and no kill. It sorts by the form, so it reaches the standard only with PART FORM
+(824e409d, this rev): with d04ec512 alone the standard's form is still `'event'` and a keg still kills it,
+and STANDARD KEPT holds the bar. With both, a keg's hit is a hit on the standard like any other (my role
+reads it off the body's health); that pair on one tree is not measured here. In the eight measures a
+standard was killed round the frame 0 times (no keg came up in those rides).
+Mutations: the new body always full, 1 red; a gone body read as all health lost, 1 red.
+
+### The Chill line (the lead's UNKNOWN of 8:36 AM MT), MEASURED 8:53 AM MT
+
+`npx vitest run tests/sim/boss/bombardier-run.test.ts`, the real loop, the first stronger Bombardier of each
+land (LA1.7, LA2.8, LA3.6, LA4.8, LA5.8, LA6.7, LA7.8, LA8.8), 12 Great Barrels a fight, 96 runs a row; the
+Frost Horn laid into `state.build.weapons` and the build made again by `weapons.rebuild`; the rider rides
+to its side at its height and turns the horn at it (the cone lies on his facing, left or right):
+
+| The rider's build | A slow lay on it | Least of its speed | Caught by its own blast |
+| --- | --- | --- | --- |
+| no horn (the same rider) | 0 of 96 runs | none | 0 of 96 |
+| the Frost Horn at rank 1 | 96 of 96 | 76.0 percent | 25 of 96 |
+| the Frost Horn at the rank cap (5) | 96 of 96 | 76.0 percent | 80 of 96 |
+
+So the build's Chill does reach a running Bombardier and does catch it: 76.0 percent is two stacks
+(`status_chill_slow_per_stack`): between the 84.0 percent at and under which the role alone was caught by one
+barrel at least of 12 and the 74.6 percent at and under which every one caught it (BARREL RUN, below). Both the Bombardier's health and the rider's are filled every
+tick, as in that file's other measures; the rider is the measure's hand, no player's. Its way turned in no run.
+
+### RUNNER GATE (O119)
+
+The todo waited "for a barrier another module lays there"; by the lead's word of 5:03 AM MT ("a test that
+asks what a card says sets its own conditions") the test lays its own: a round prop of the data's medium
+size with its middle on the Runner's straight way to the gate, half the way along, the same fight ridden
+with and without it. Without it the Runner rides straight through that place; with it, it is over the
+block on no tick, stands aside of its straight way by the block's reach at the least, is at the gate later,
+and is away. Mutation (the gate ride handed a footing with no solids): 1 red. No code of the role moved:
+`rideToward` rounded a block already (ROLES SOLIDS).
+
+### The roles' rows of the mapper's owed list (OWED rev 7, "J2 boss_roles_builder (14)"), top down
+
+| Row | State |
+| --- | --- |
+| O107 | closed by RUNNER RING (on main with T29) |
+| O111 | done here: 824e409d |
+| O112, O113, O114 | the enemies' read (`takenMult`, `rallyUntil`, `holdAttackUntil`); the role writes all three; the two todos of `warlord.test.ts` stay until the enemies read them |
+| O118 | no todo left: the test stands in `runner.test.ts` (MEASURED: one `it.todo` was left in that file, O119's) |
+| O119 | done here: 73b98264 |
+| O120 | done in bda85a14 (CALTROP CLOCK, listed for t30) |
+| O121 | the scene's |
+| O122 | SIGNS A's and SIGNS B's |
+| O251 | done here: the ride is of the Warchief's own level on the real frame |
+| O295 | by design: the eight measures run with `WARCHIEF_RIDES=1` |
+| O297 | waits for CONTRACT 4 (`Enemy.goTo?`, `harmlessUntil?`, `pausedUntil?`) |
+| O298 | done: the M9 line prints 58 with a mark, 2 with none |
+
+### MEASURED
+
+- Whole `npm test` on 416773f0 in a clean worktree, niced, 9:19 to 9:42 AM MT: plan-values and tsc passed
+  (vitest ran); 572 files, 571 passed, 1 failed; 8,817 tests passed, 1 failed, 46 skipped, 13 todo;
+  1,342.81 s; exit 1. The one red: `tests/ui/carry.test.ts`, "the carry writes nothing under
+  pipeline/compose/, research/, references/, game-plan/ or prompts/", stopped at its 120 s: the test the
+  lead's T30 LANDED names red in a partial clone (my clone is partial too). The same file alone in the same
+  worktree straight after: 1 file passed, 7 tests passed, 2 skipped, 8.6 s. Nothing of this rev is under
+  `tests/ui` or read by it (the rev's files: `src/sim/boss/role.ts`, `warlord.ts`, `warlord-la1.ts`, five
+  files of `tests/sim/boss`, this report).
+- `npm run build` on 416773f0: exit 0.
+- The quick list on 416773f0 (`npx vitest run tests/sim/boss tests/engine-math.test.ts
+  tests/no-clock.test.ts`): 119 files passed; 2,075 tests passed, 10 skipped, 10 todo; the M9 line 58 and 2.
+- `WARCHIEF_RIDES=1 npx vitest run tests/sim/boss/warlord-ride.test.ts` on c96595ff: 10 passed, exit 0 (the
+  lines above); the same on d04ec512 with the new ride files: 10 passed; `WARCHIEF_UNKEPT=1` beside it on
+  6deb56ef: 10 passed. Not run again on the merge: the eight measures (the two short rides are in the whole
+  run).
+- Mutations, each 1 test red: `PART_FORM` back to `'event'`; a new standard's body always full; a gone body
+  read as all health lost; the Runner's gate ride handed a footing with no solids.
+
+### PICKS
+
+One fewer in `role.ts` (the form's stand-in), one new in `warlord.ts` (STANDARD KEPT: BALANCE-build.md l.124
+and LA1 l.149). Counted by `node tools/picks.mjs` on d04ce60f (its output not committed): `role.ts` 5,
+`warlord.ts` 12, `warlord-la1.ts` 3, `runner.ts` 19, `marksman.ts` 11, `bombardier.ts` 17, `skylord.ts` 13,
+`beat.ts` 3.
+
+### NOT DONE
+
+- Which reader of the form moves the two stronger rides: UNKNOWN.
+- The keg's kill of a part: B's KEG PART d24adc35 (t31) ends it for a body of form `'part'`; B's rev and
+  this one on one tree: not measured.
+- A measure of the Chill by a player's rider: the measure's rider stands where the horn reaches.
+
+## STAMPEDE MARK: every dive's lane of the Skylord carries the printed footprint, whole through its strike (Dec 3, 2026, 8:20 AM MT)
+
+Asked by the lead at 8:14 AM MT for the scene (SCENE 27, R53's half), answered to the lead and F at 8:16,
+ruled by the lead at 8:16 ("Your pick, yes: no new word"), F's reading received at 8:18.
+
+THE PLAN. ENEMIES-animation.md l.113 (section 11, point 6): "A travelling body keeps its speed within 5% from
+strike frame 1 to the end of travel; the lane behind it is cleared." ENEMIES-bosses.md l.155: "a travelling
+body hurts only with its leading edge ... Its body is harmless behind that"; card S1 l.434: "The body hurts
+(the lane's leading 1.8 L)"; card S4 l.465 (the second lane a preview), l.467 ("two dives at S1's pace").
+
+WHAT WAS SO (MEASURED by printing the state a tick in the role's fixture, before this rev). Through the tell
+Hazard.shape is the whole lane. On every tick of the strike, the first too, the role rewrites it to the
+leading part that hurts (`act`, role.ts `leadingBand`): with the data's numbers (leading 1.8 = wide 1.8) a
+capsule of no length, a disc of r 0.9 whose middle is 0.9 L behind the front. The way of the flight is not
+in that shape. Only the Cross Swoop's second lane carried `Hazard.mark`; the Swoop's lane and the cross's
+first lane were, once the strike began, only in my bag.
+
+WHAT IS BUILT (`src/sim/boss/skylord.ts`). `laneMark(lane, from)`: the footprint of a dive's lane, kind
+`stampede`, its own copy of the whole lane (start x0,y0 to far end x1,y1, r half the width; cut where a
+land's block stops the dive), from the tick the tell began. Written on the Swoop's hazard and on the Cross
+Swoop's first lane; the second lane's is made by the same function with `preview` true, as before. It is
+never rewritten: through the strike it stands whole while Hazard.shape travels. No word of the contract is
+new (H7). No reader in src/sim reads Hazard.mark of a boss (grep of `.mark` outside the roles): nothing of
+the game's rules moves; the state of a fight with a Skylord holds two marks more.
+
+THE ONE LINE THE SCENE READS: the lane and its way = hazard.mark.shape; what hurts = hazard.shape; the
+herd's back = that shape's middle along the way less its r. F (8:18 AM MT): while the hazard is `live` and
+mark.preview is not true the scene keeps the ground from the back to the mark's far end; a capsule of no
+length is read as it is. tellAt: the Swoop's and the first lane's tells begin on the tick they are made
+(the test `first.tellAt` holds it), so nothing more is written.
+
+THE TESTS (`tests/sim/boss/skylord.test.ts`, 25, was 24). New: the Swoop's footprint is the whole lane from
+the tick its tell began, its own object, whole on every tick of the dive; the back read as the scene reads
+it is the front less the card's leading part, moves on with every tick, nothing hurts behind it, and it
+ends the leading part short of the far end. Moved: the cross's first lane carries the mark (the test said
+it carried none) and keeps it whole through the first dive; the second lane's stands whole through its own
+dive. MUTATIONS, each run and undone (MEASURED): no mark on the Swoop, 1 red; none on the cross's first
+lane, 3 red; the mark shares the lane's object, 2 red; the mark follows what hurts in the strike, 2 red.
+NOT TESTED by me: the scene's drawing (F's tests/scenes/level/stampede.test.ts on agent/scene-27, STATED by
+F: 2 tests pass on the second lane, and the first lanes are taken by the same rule once they carry a mark).
+
+## BARREL RUN: the Great Barrel's run by the manager's ruling (BUILD-28, 3a), and 3b's measures (Dec 3, 2026, 8:35 AM MT)
+
+Over main 7fcf9876 (T29 LANDED). Main 717d0290 (addendum 010, kit only) is NOT merged: the lead's word of
+8:01 AM MT, "merge main only after I broadcast T30 LANDED".
+
+THE RULING (the manager, BUILD-28, 7:47 AM MT, 3a): "It runs straight from the spot where the barrel is set,
+at Run, by the way that stays open longest." The card: ENEMIES-bosses.md l.410 "sets it down and slaps the
+lid; then it runs away at Run"; l.412 "If it is still inside the ring when it bursts, it takes its own
+blast"; l.414 "leave the ring, and if possible keep the Bombardier inside it".
+
+WHAT IS BUILT (`src/sim/boss/bombardier.ts` alone).
+
+- `barrelWay(footing, ring, body, spot, away)`: the way, chosen once, on the first tick of the run (after the
+  wind-up), kept in the bag (`way`, null until then, JSON-safe) to the run's end.
+- `straightRun(footing, ring, body, from, way)`: how far its body goes straight along a way before the
+  ring's wall, a map's wall or a solid prop stops it (role.ts `toRingWall`, `toSolid`).
+- `act`: on each tick of the run a stride of Run (its slow counted, as before) straight along the way, no
+  farther than `straightRun` lets it; there it stands. It rounds nothing and turns for nothing.
+- Nothing is built for a rider in its way (addendum 008; the lead's word of 1:36 AM MT): the role reads
+  nothing of the rider after the barrel is set.
+- The run built before (away from where the rider stood, by the fleeing stride, along the wall) is gone
+  from the barrel; the fleeing stride still serves its rests (l.362). Pick 15 of the list in BOMBARDIER 2
+  below is replaced by the three picks here.
+
+PICKS (3 new, each at `barrelWay` with the ruling and its lines):
+1. The measure of "open": as far as its body goes straight from the spot before the ring's wall, a map's
+   wall or a solid prop stops it. The rider is no part of the measure.
+2. The moment the way is chosen: the first tick of its run, by the props that stand then.
+3. Ways equally long: on bare ground the way across the ring's middle (the longest there is); from the
+   middle itself, away from where the rider stood when the barrel was set (l.410 "runs away"); where a prop
+   or a map's wall cuts the way across, 64 ways round the spot (the code's own fineness, no number of the
+   game) are tried from the way away from the rider outward, and a way wins only when it is longer.
+
+A FAULT OF MINE MENDED IN THE SAME REV: every cite of card Bo4 in bombardier.ts and bombardier.test.ts was 4
+lines low (I had the card at l.404; it is l.406 to l.415: Wind-up l.410, Strike l.411, Recovery l.412, the
+rider's line l.414). 22 cites moved, no code. The cites of Bo1 to Bo3 and of l.362 were read again and stand.
+
+THE TESTS. `tests/sim/boss/bombardier.test.ts`: 40 (was 35). The card's test of the run now expects the way
+across the ring's middle, the rider ridden into its way, the strides the same. Five new: from the ring's
+middle (away from the rider, to the wall, clear); from a spot by the wall on four sides of the rider (across
+the middle, clear); a prop on the way across (a longer way, over the prop on no tick); a prop where its
+straight way ends (it stops there and is caught: blasted 1); a walled map (inside the walls on every tick).
+MUTATIONS, each run on the file and undone (MEASURED): the old run back, 6 red; the way across taken
+whatever cuts it, 2 red; always away from the rider, 3 red; no stop at a solid, 1 red.
+
+3b, THE MEASURES (`tests/sim/boss/bombardier-run.test.ts`, new; a printed line a rider; MEASURED on this rev).
+
+The role alone, the stronger Bombardier with the data's kit, 12 Great Barrels a rider, the riders of the
+table in BOMBARDIER 2 (put where the measure says on each tick):
+
+| Rider | Caught on the run before | Caught on the new run |
+| --- | --- | --- |
+| (a) stands still, in the ring's middle | 12 of 12 | 0 of 12 |
+| (b) circles the Bombardier in the middle of its band, at the ride speed | 1 of 12 | 0 of 12 |
+| (b') circles the ring's middle at that length, at the ride speed | 8 of 12 | 0 of 12 |
+| (c) at the ring's wall, across from where it starts | 0 of 12 | 0 of 12 |
+| (c') at the ring's wall, a quarter round from where it starts | 0 of 12 | 0 of 12 |
+
+In every one its hurt circle stood 0.82 L clear of the barrel's ring at the nearest burst. That is its run
+(the tell less the wind-up, at Run) less the ring's radius and its hurt radius: on bare ground the wall
+never cuts the way it takes, so the clock alone ends its run.
+
+The real loop, every real module, the 16 fights of a stronger Bombardier in the data, 3 seeds a fight, 12
+Great Barrels a fight, so 576 a rider (`BOMBARDIER_RUN=all`; without the switch the first such fight of
+each land, 1 seed: 96 a rider, the same answers). The rider's and the Bombardier's health are filled on
+every tick by the measure.
+
+| Rider | Caught | His body met its body | Its way turned | A stride of its run cut | It stood past him at the burst | The Great Barrel hit him |
+| --- | --- | --- | --- | --- | --- | --- |
+| stands in the ring's middle (its way across the middle is over his place) | 0 of 576 | 576 runs | 0 | 0 | 0 | 0 |
+| rides into its way and stands against its front | 0 of 576 | 576 runs | 0 | 0 | 0 | 0 |
+| rides into its way and stands there, half his body off its line | 0 of 576 | 576 runs | 0 | 0 | 576 | 576 |
+
+THE ANSWER TO "does it pass him, turn or stop": it does not turn and it does not stop, in 1,728 runs of
+1,728. What happens to him is the rider's module's shove (addendum 008, B's), no rule of the role: a rider
+square in its front who gives no steering is carried ahead of its body for the whole run (5.75 L at the
+most, out of the barrel's ring: the barrel hit him in 0 of 576); a rider half his body off its line is
+pushed aside and it passes him (576 of 576; he stood in the ring and the barrel hit him each time, his own
+doing). So the rider's job of l.414 cannot be done by riding in what is built.
+
+What does catch it in what is built (MEASURED in the role alone):
+- a slow (Enemy.slowMult, the weapons'), held for the whole fight by the measure's hand: caught by one
+  barrel at least of 12 at 84.0% of its speed and under (11 of 12 there), by every one at 74.6% and under
+  (the first loop's tell is longer by `boss_first_loop_extra_tell_s`, so its first run is). Whether any
+  weapon of the game slows a boss so far, for so long, during a tell is UNKNOWN to me (ENEMIES-bosses.md
+  l.164 gives a boss's Freeze, push and root to BALANCE-build.md; not read for this);
+- a solid prop or a map's wall where its straight way ends (the role's test, blasted 1). In a fight no prop
+  stands in the ring (addendum 007: every ring locks clear of solid props), so this is no rider's doing.
+
+MEASURED (Dec 3, 2026, on my machine; the trial in a fresh clone stays the judge):
+- On 9213fbaa (the barrel alone): tsc --noEmit exit 0; tests/sim/boss/bombardier.test.ts 40 passed; with
+  bombardier-run.test.ts 2 files, 43 passed. The four mutations above, each run and undone.
+- A whole `npm test` begun on 9f227ad0 at 8:07 AM MT was STOPPED by me at 8:19 unfinished (279 file lines
+  in, none red) to make room for the one below; it proves nothing and is named only so that no one counts it.
+- On c6620c8d (the barrel, its cites and the STAMPEDE MARK above; the head of the code), in a clean worktree,
+  8:19 to 8:34 AM MT: the whole `npm test` (plan-values --check, tsc --noEmit, vitest) EXIT 0: 524 files
+  passed, 0 failed; 8,075 tests passed, 0 failed, 45 skipped, 19 todo; 877.90 s. My M9 line reads 58 with a
+  mark, 2 without, 60 cards played. `npm run build` exit 0 on the same sha (dist/ 2,536 files).
+- The commit after it holds this file alone.
+
+NOT DONE: the Warchief's two sizes (owed when a fight of its own level plays; the data names neither size).
+Nothing is built for l.414's job: by 3b that is Brandon's.
+
 ## CALTROP CLOCK and the 3B line: lingering ground's one shared clock; my files ready for a Hazard.shape that is an AnyShape (Dec 3, 2026, 7:52 AM MT)
 
 Over main 7fcf9876 (T29 LANDED, merged into the branch: it holds DV18's `lingering_ground_every_s`).

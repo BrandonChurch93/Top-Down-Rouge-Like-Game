@@ -1,5 +1,448 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J LA7 EDGE: a strike's piece ends a rounding short of the kit's gap (Dec 3, 2026, 10:10 AM MT)
+
+Branch agent/boss, 154a53aa and this report's commit on it. Holds main 261d92f5. A rule mover:
+src/sim/boss/index.ts (quakePieces), with tests/sim/boss/breaker-la7.test.ts. src/data/MANIFEST.json is not
+moved. The order: the lead's mail of 9:51 AM MT (the edges of the tell's and the strike's pieces bit-equal,
+from one made value, and the leaving-out gone from the test).
+
+### What the order met, and what is built
+
+- The order as worded cannot hold in every Quake, on the contract's shapes. A sector holds its edges as
+  `dir` and `halfAngle`, and the rider's own test of it is `|angle - dir| <= halfAngle`: a piece's edge at
+  the kit's gap is bit-equal in two pieces only where the two have the same `dir` and the same `halfAngle`,
+  that is, where they are the same arc. A piece could be cut in two at one made angle so the part beside the
+  gap is the same arc in the tell and in the strike, but only where the gap's edge lies outside the widest
+  wedge the strip cuts (at the stone's far side). Where the edge lies inside that wedge the strike's piece
+  beside the gap runs from the gap's edge to the wedge of its tick, is new on every tick, and can be as thin
+  as nothing: no arc of one made value fits beside it. That case is in the game: the test below finds it with
+  the Boggart 1.2 L from its stone and the rider against the Boggart (the gap's edge 0.204 rad off the
+  strip's line, the widest wedge 0.568 rad).
+- Built instead, in every case: over the strike a piece that the wedge cut ends a rounding (EDGE, 2^-30 of a
+  radian, the frame's own rounding) short of the kit's gap. Its edge lies inside the tell's whatever the
+  last bit of either, so no floor the tell shows clear at the gap's edge is hurt. A band that no wedge cuts
+  (no stone, no strip, the band nearer than the strip's start, a wedge that lies wholly in the gap) is one
+  piece of the same numbers in the tell and in the strike, and keeps the kit's edge to the bit: no Quake of
+  another land moves. What it costs: floor 2^-30 rad wide at the gap's edge (5.6e-9 L at the band's outer
+  edge of 6 L) that the tell shows marked and the strike does not hurt. PICK, in index.ts above quakePieces.
+- breaker-la7.test.ts: the leaving-out is gone (`shownClear` is every place of the grid the tell does not
+  hold); the two stones' readings count the places on the gap's very edge. A new test, a strip whose widest
+  wedge holds an edge of the gap: places within 16 last bits of the angle of each edge of the gap, at every
+  radius of the grid; those the tell shows clear are never held by a live piece on any tick, with the grid's
+  and with `untold`.
+
+### MEASURED
+
+- `nice -n 15 npx vitest run tests/sim/boss tests/sim/integration tests/sim/director tests/sound tests/bots
+  tests/capture tests/scenes tests/engine-math.test.ts tests/no-clock.test.ts` at 154a53aa in a second
+  worktree: 202 files passed; 3,106 passed, 0 failed, 39 skipped, 11 todo. `npx tsc --noEmit -p .` 0.
+  `node tools/plan-values.mjs --check` 0. `npm run build` 0 (dist 2,708 files). The whole `npm test` is NOT
+  run by me (the trial's).
+- breaker-la7.test.ts, 28 tests. The readings: Smash stone 67 places of the grid on the gap's very edge that
+  the tell shows clear, none hurt; nearest stone 39, none hurt; the strip on the gap's edge: 8 tell pieces,
+  3,564 places within 16 last bits of the two edges' angles, 2,414 shown clear, none hurt over 60 ticks, 41
+  different pieces ended at an edge of the gap. The other readings are as at fc760147 (overruns 0.186 and
+  0.318 L under 0.188 and 0.323; narrowest clear 1.782 and 1.608 L over 1.781 and 1.606).
+- Mutants (`python3 /tmp/mutants_edge.py`, breaker-la7.test.ts and m9.test.ts): 4 of 4 red: no rounding
+  short (2 tests red: the nearest stone and the new test); a rounding beyond the gap (3); short on one side
+  alone, each side (1 and 2).
+
+### PICKS
+
+1 new (index.ts, quakePieces: the rounding short of the gap). None gone.
+
+### NOT DONE, NOT TESTED
+
+- The cut at one made angle, for the Quakes whose gap's edge lies outside the widest wedge: not built; the
+  rounding covers them. It would add two pieces to those tells and strikes.
+- A real rider's hit at the gap's edge (the tests hold places by the contract's shapes, with the stub rider).
+- Rule 10 (addendum 012) is built and measured on a local branch over DV22 (0012a75e), not pushed: it waits
+  for DV22 on main (the lead's word of 9:45 AM MT). DV21's names in kit.ts wait for T31.
+
+## J M9: a mark in pieces is held by the floor (Dec 3, 2026, 9:46 AM MT)
+
+Branch agent/boss, ae1932e4 and this report's commit on it. Holds main 261d92f5 (merge ae1932e4, with the trailer). Tests only:
+tests/sim/boss/m9.test.ts, tests/sim/boss/helpers.ts, tests/sim/boss/breaker-la7.test.ts. No rule moved since
+f569efc2. src/data/MANIFEST.json is not moved. The order: the lead's mail of 9:30 AM MT.
+
+### What it holds
+
+- helpers.ts: `held(list, p)` (moved from breaker-la7.test.ts), `groundOf(shape, grain)` (the places of a
+  square grid that lie in a shape, any shape of the contract), `untold(shown, piece, grain)` (the sampled
+  ground of a piece that none of the shapes its tell showed holds).
+- m9.test.ts keeps the key `h.group ?? h.id`. For a mark that is a group it records what every piece of the
+  group showed on every tick of its tell (the printed footprint where a hazard carries one, else its shape),
+  and for every piece of the group on every tick it hurts it samples the piece's ground on a grid of 1/16 L
+  (a limit of the test) and counts the places no tell piece of the group showed. Every boss's test asserts
+  that count is 0. A piece that hurts with no tell of its own passes only where other pieces of its cast told
+  all its ground.
+- The count test asserts the proof was not empty (a boss laid a mark in pieces, places were held) and prints
+  it.
+- The control, a test of its own on LA7's Boggart: as laid, 0 untold; with one piece on one tick turned half
+  round across the kit's gap, untold above 0; with one piece on one tick laid in the strip itself, untold above
+  0; a piece whose cast told nothing is untold whole.
+- breaker-la7.test.ts: the strike's test runs behind two stones, where the Smash laid it and the nearest a
+  strip is shown for, asserts the overrun's ceiling and the tell's narrowest clear width by formula, holds
+  every live piece by `untold` too, and prints both readings (the lead's order under Q1).
+
+### MEASURED
+
+- Focused run in a second worktree at ae1932e4, niced: `npx vitest run tests/sim/boss tests/sim/integration
+  tests/sim/director tests/sound tests/bots tests/capture tests/scenes tests/engine-math.test.ts
+  tests/no-clock.test.ts`: 202 files, 3,105 passed, 0 failed, 39 skipped, 11 todo. `npx tsc --noEmit -p .` 0. `node tools/plan-values.mjs --check`
+  0. `npm run build` 0 (dist/ holds 2,708 files). The whole `npm test` is NOT run by me.
+- `npx vitest run tests/sim/boss/m9.test.ts`: 34 passed. Printed: marks laid in pieces by LA4's and LA7's
+  Breakers: 2 casts, 220 pieces that hurt (a piece on a tick), 178,661 places of the floor held against their
+  cast's tell, 0 untold, 0 pieces too thin for the grid. Control: as laid 100 pieces, 138,971 places, 0 untold;
+  one piece turned across the gap 30 untold; one piece laid in the strip 22 untold.
+- Mutants of src/sim/boss/index.ts, `python3 /tmp/mutants_m9.py`, each alone against m9.test.ts: 5 of 5 red.
+  Live cut at the band's outer edge (163 untold); tell cut at a ring's inner edge (222); one side of the strip
+  hurts with no tell of its own, the other side told (68,281: the case the lead named); the strike lays the
+  whole band, strip or none (8,967); no group on the further pieces (22,977).
+- `npx vitest run tests/sim/boss/breaker-la7.test.ts`: 27 passed. Printed:
+  the stone where the Smash laid it: far side 3.350 L, 11 tell pieces, 3 live at the most, widest overrun
+  0.186 L a side (ceiling 0.188 L), narrowest floor the tell shows clear 1.782 L of 2.100 L (floor by formula
+  1.781 L); the nearest stone a strip is shown for: far side 1.951 L, 15 tell pieces, 3 live, widest overrun
+  0.318 L (ceiling 0.323 L), narrowest shown clear 1.608 L (floor 1.606 L).
+
+### A correction of my mail of 9:24 AM MT
+
+I wrote that the tell shows 1.706 to 1.828 L clear. Those came from a scratch test that sampled the floor
+coarsely and missed the narrowest place, the inner edge of the first ring behind the stone. The narrowest is
+the strip's width times fromL over (fromL + the band's thickness): 1.782 L behind the Smash stone and 1.608 L
+behind the nearest stone, now measured to 1/1000 L and asserted. The overruns stand (0.186 and 0.318 L printed
+by the test; 0.185 and 0.317 L in my mail, the same to a rounding).
+
+### A thing seen, not mended
+
+Behind the nearest stone one place of the test's grid lay on the very edge of the kit's gap and read as shown
+clear by the tell and hurt by the strike. A piece's edge is its `dir` and its `halfAngle` summed, made anew
+for every piece, so the tell's edge and the strike's differ in the last bit of a float. The test leaves out the
+grid's places within 1/1000 rad of the gap's edge (the same slack the tell's test used already). STATED: no
+rider's place can be held to one bit of an angle; the square grid of `untold` holds no place on that edge and
+reads 0. Said here because it is a line I moved in a test.
+
+### NOT DONE
+
+- Addendum 012: rule 10 (the Runner's gems, src/sim/boss/index.ts) is mine and waits for the data's rev. Rules
+  1 and 2 are in warlord-la1.ts and warlord-la3.ts, which are J2's files.
+- The 23 mutants of breaker-la7.test.ts were run at a74205ab and not again; no rule moved since.
+
+## J LA7: Standing Stone, and the giants' DV20 names (Dec 3, 2026, 9:23 AM MT)
+
+Branch agent/boss, f569efc2 and this report's commit on it, on J ADDENDUM 011 32d73689. Holds main d2f4fe5b (T30 landed; merge 3f4085b7, with
+the trailer). Rule movers: src/sim/boss/index.ts, src/sim/boss/breaker.ts, src/sim/boss/breaker-la7.ts,
+src/sim/boss/kit.ts. Tests: tests/sim/boss/breaker-la7.test.ts (new), tests/sim/boss/m9.test.ts,
+tests/sim/boss/helpers.ts, tests/sim/boss/giant-charger.test.ts, tests/sim/boss/giant-flanker.test.ts.
+src/data/MANIFEST.json is not moved. The card: game-plan/boss-cards/LA7-gloaming-glade.md l.52 to l.58.
+
+### What it holds
+
+- The stone (stage 1, 44f53dfe). A Smash plants a round solid stone, `boggart.stone_across_L` across, where it
+  struck, pulled whole inside the ring; a lane of the Twin Charge that ends in the wall plants one at the wall
+  on its first Charge. It is a passUntilClear barrier the field raises (`field.raise`): the Boggart walks out
+  of its own stone a step a tick; what the barrier stops is the field's to say. It stands to the end of the
+  opening; a Rise again takes it up. A Wall Stun plants none.
+- The strip (stage 2, 701af6c7, a74205ab). At the lock of a Quake's tell the signature is asked for a strip
+  (`shelter`). It gives one where the stone stands more than `boggart.stone_min_from_L` from the Boggart, middle
+  to middle, nearer than the band's far end, with both near corners inside the ring, with no solid in the
+  strip's whole width from the stone's far side to the wall, and where the rider reaches the strip's middle
+  line in the tell (the frame's `ridesTo`, the same reach the Quake's gap is held to). Else it gives none and
+  the Quake is the kit's.
+- The Quake with a strip. The band is laid in pieces: nearer than the stone's far side one sector with the
+  kit's gap; beyond it sectors on both sides of a wedge round the strip's line. The live band is cut once a
+  tick by the strip's angle at the band's inner edge, so the clear floor is never narrower than the strip
+  (the lead's ruling of 8:30 AM MT). The tell is laid in rings a band's thickness deep, each cut at its outer
+  edge, so no floor the tell shows clear is ever hurt. The pieces of one cast carry `group`, the id of the
+  attack's own hazard.
+- The tantrum. On the first strike tick the band has passed the stone's far side, the knight's middle is in
+  the strip or not: once, for the cast. Where he is, the recovery is followed by a beat of no hazard with the
+  pose word `tantrum` for `boggart.tantrum_open_s`, open, and then the kit's opening follows as it would. In
+  the stronger form, whose Twin Charge is slotted after the Quake (l.58), the Twin Charge's tell starts as the
+  tantrum ends, the rest between them used up, and the opening follows the Twin Charge.
+- The giants (f569efc2). The Pounce Chain's count of lanes, the Wall Breaker's far range and ring time, and the
+  Ram's length and leading depth are read by the data's names of DV20 (`kitNumber('G2','Tell','count')`,
+  `kitNumber('G3','When','from_L')`, `kitNumber('G3','Strike','ring_s')`,
+  `inheritedAttackNumber(GIANT_RAM,'laneLength_L' | 'frontDepth_L')`). The three stand-in readers and their
+  two PICKs are gone from kit.ts. The tests assert each name against the card's own words.
+
+### The frame's changes (for A and F)
+
+- breaker.ts: `BreakerLee = { dir, halfL, fromL }`; seam `shelter(state, ctx, fight, boss, now, reaches)`;
+  seams `live` and `soft`; `BreakerNow.place`; `after` may give a beat of no seconds, over on the tick it is
+  asked at.
+- index.ts: BossOwn `lee: BreakerLee | null` and `pieces: number[]`; `quakePieces`, `layPieces`, `spendPieces`;
+  `solidsFor`. `quakeShape` is gone; `bandShape` still serves the Bulwark Slam.
+- A hazard of a Quake carries `group` where it is laid in pieces: up to 15 tell pieces and 3 live pieces
+  MEASURED. A reader that counts one hazard a Quake counts the group.
+- The scene reads the strip from `fight.own['breaker.la7'].lee`: `{ x, y, dir, halfL, fromL, toL }`, the
+  stone's place, the strip's heading, half width and its ends from the Boggart's middle.
+
+### MEASURED
+
+- Focused run in a second worktree at f569efc2, niced: `npx vitest run tests/sim/boss tests/sim/integration
+  tests/sim/director tests/sound tests/bots tests/capture tests/scenes tests/engine-math.test.ts
+  tests/no-clock.test.ts`: 202 files, 3,103 passed, 0 failed, 39 skipped, 11 todo. `npx tsc --noEmit -p .` 0. `node tools/plan-values.mjs --check`
+  0. `npm run build` 0 (dist/ holds 2,708 files).
+- The whole `npm test` is NOT run by me (the trial is its judge).
+- `npx vitest run tests/sim/boss/breaker-la7.test.ts`: 26 passed (12 of the stone, 8 of the strip, 6 of the
+  tantrum).
+- Mutants, `python3 /tmp/mutants.py`, each alone against breaker-la7.test.ts, at a74205ab: 23 of 23 red. Live
+  cut at the outer edge; tell cut at the inner edge; near part not split; pieces not spent; no group; the zero
+  beat waits a tick; least distance dropped; least distance strict; wall cut dropped; solid sweep dropped;
+  sweep half as wide; reach dropped; reach to the strip's edge; band reach dropped; tantrum whatever; tantrum
+  judged every tick; near end dropped; tantrum open for the opening's time; strip kept after the strike; no
+  soft; Wall Stun plants; Smash plants at the lock; boss stopped by its own stone (red only after the test was
+  made stronger: the first run of it was green).
+- The widest overrun of the live band into floor beyond the straight strip's edge, by a scratch test (deleted):
+  0.185 L at a Smash stone with the Boggart where it struck (stone's far side 3.350 L); 0.317 L at the nearest
+  stone a strip is shown for (far side 1.951 L). The formula is halfL x band thickness / fromL (0.188 and
+  0.323). My 0.2 L of 8:30 AM was the standard case alone. The test asserts the ceiling by that formula, no
+  typed number.
+- The narrowest clear width the tell shows: 1.782 L (Smash stone), 1.608 L (nearest stone), against the
+  strip's 2.1 L (CORRECTED at 9:46 AM: the 1.828 and 1.706 L first written here were a coarse scratch
+  sampling, see the section above). The live clear floor is never narrower than 2.1 L (asserted on every
+  strike tick).
+- The tantrum's times seen: recovery ends, 90 ticks of the tantrum (1.5 s), 120 ticks of the opening (2 s).
+- Giants: `npx vitest run tests/sim/boss/giant-charger.test.ts tests/sim/boss/giant-flanker.test.ts
+  tests/sim/boss/giant.test.ts tests/sim/boss/giant-heavy.test.ts tests/sim/boss/breaker-la7.test.ts
+  tests/sim/boss/m9.test.ts`: 6 files, 132 passed.
+
+### A test I changed, said plainly
+
+tests/sim/boss/m9.test.ts keyed a mark by the hazard's id and asked that every told id goes live. With the
+Quake in pieces the tell's pieces are not one for one the strike's, so two of its tests went red at 701af6c7.
+It now keys a mark by `h.group ?? h.id`: one cast is one mark. This loosens M9 for a cast in pieces; what it no
+longer proves there is proved by floor in breaker-la7.test.ts (no floor the tell shows clear is hurt on any
+strike tick; every floor that hurts was told). tests/sim/boss/helpers.ts: the stub field notes a body under a
+passUntilClear solid and clears it once clear, as the contract's field does (STATED from the contract's words).
+
+### PICKS (14 new, 2 gone)
+
+breaker-la7.ts (12): the stone is round, `boggart.stone_across_L` across; it is pulled whole inside the ring;
+none where a solid leaves no room; it stands to the opening's end; a second Charge into the wall plants none; a
+Rise again takes it up; the 1.2 L is middle to middle; a strip is cut by the wall where a near corner is
+outside the ring; the strip's whole width is tested by a swept circle; the rider's reach is the nearest place
+of the middle line, within halfL less his hurt radius; the pass is judged on the first tick the band is beyond
+the stone's far side, by the knight's middle; the tantrum begins as the recovery ends. index.ts (2): the live
+band's wedge is cut at the band's inner edge; the tell's rings are cut at their outer edge. Gone from kit.ts
+(2): the Ram's length and depth; the two unnamed measures of card G3.
+
+### NOT DONE, NOT TESTED
+
+- A Rise again during a Quake with a strip, or with a tantrum owed: the code clears both (STATED), no test.
+- The strip against the real rider's hit: the tests judge places of the floor, no ride of the real rider.
+- DV21's four names (`proseNumber('giant_cut_in_from_L')` and the rest) and `bossSignature(id)`: not on main
+  d2f4fe5b; read after T31 lands.
+- The strip's near end as laid is an arc round the Boggart through the stone's far side: a lens beside the
+  stone, as deep as fromL less sqrt(fromL^2 - halfL^2), is clear too.
+
+### QUESTIONS, each with my pick
+
+1. The overrun above 0.2 L for a near stone (0.317 L at the nearest). My pick: one cut a tick stands, the
+   ceiling is the formula's. To undo: cut the live band in two rings (halves every figure).
+2. The tell's clear width under 2.1 L (1.706 L at the least). My pick: the hazards stay as built, so nothing
+   shown clear hurts, and the scene draws the straight strip and its ivory edge lines from `lee`.
+
+## J ADDENDUM 011: the far side of the added attack's place (Dec 3, 2026, 8:41 AM MT)
+
+Branch agent/boss, f86b0e45, on the count order 6ab03d67, on J LA8 9ae970d6, on J ADDENDUM 010 e8176c1c. Holds
+main b370ceda (addendum 011). A rule mover: src/sim/boss/index.ts. Tests: tests/sim/boss/giant-heavy.test.ts,
+tests/sim/boss/giant-flanker.test.ts. src/data/MANIFEST.json is not moved. The order: kit/addenda/011-a-mend-to-010.md,
+rules 1 to 4 and 6; the lead's mails of 8:30 and 8:33 AM MT.
+
+### What it holds
+
+- Rule 3. `tooFar` (index.ts): the rider is beyond the far end of the added attack's When, middle to middle:
+  the Bulwark Slam's `within_L`, the Pounce Chain's `to_L`, both the kit's values of the data. The Wall Breaker's
+  When has no far end and is as it was. In `beginStep`, at the loop's last place, a rider who is too far opens
+  the slot that an inherited move has (addendum 005): the giant walks at him and tries the added attack on
+  every tick, and on the first tick the When holds the attack starts with its check at the lock as written.
+- The slot's length. `slotTicks` reads the added attack's own tell, strike and recovery at their plain values:
+  for the chain the first lane's tell, every lunge, every crouch and the recovery; the loop's longer first tell
+  is not in it.
+- Rule 4. A slot that closes with nothing started is passed: the opening follows, no rest is laid and no
+  inherited move is told.
+- Rule 2. The near side is not touched: where the When fails and the rider is not too far, the inherited move is
+  told in the place or the land's rest stands there, as e8176c1c built it. The PICK of e8176c1c on the Giant
+  Heavy (rule 4 read for the Slam's place) is gone: addendum 011 rules it.
+- The count (the lead's order of 8:30 AM MT, in 6ab03d67 and here). In the 300 s readings of the three giants a
+  map by loop records what stood in the added attack's place: the added attack, the inherited move, the rest,
+  or a far slot that closed. The sum equals the loops, none is counted twice, and for the rider who rides
+  away no tick of a far slot on which the When held went by with the slot still open (`idle` 0).
+
+### MEASURED
+
+- `npx vitest run tests/sim/boss/giant-flanker.test.ts tests/sim/boss/giant-heavy.test.ts tests/sim/boss/giant-charger.test.ts`:
+  3 files, 59 passed, 0 failed.
+- Rule 6, first measure. The Giant Heavy's rider who only rides away for 300 s, with the mend: 29 loops, 30
+  Shoves, 29 Slams, 0 places passed, 0 rests in the Slam's place, 0 hits. Before e8176c1c: 29 loops, 30 Shoves,
+  29 Slams. He reads as he did.
+- Rule 6, second measure. Before e8176c1c the place stood open for the same length as rule 3's: the tell, the
+  strike and the recovery of the added attack at their plain values (the `slotTicks` that 3794c5b7 took out is
+  put back word for word; STATED from that commit's diff). MEASURED now: the Slam's slot 168 ticks, 2.8 s
+  (tell 1 s, strike 0.8 s, recovery 1 s, read by name: the manager's sum of 1.0 + 0.8 + 1.0 s holds); the
+  chain's slot 186 ticks, 3.1 s (tell 0.9 s, three lunges of 0.3 s, two crouches of 0.15 s, recovery 1 s).
+- The Giant Pack Flanker's rider who only rides away for 300 s: 28 loops, 29 chains, 87 lanes, 2 Cut-ins, 0
+  places passed, 0 hits. The Giant Charger's: 18 loops, 18 Wall Breakers, 37 Rams, 0 passed. The riders who
+  stay at the body read as in e8176c1c (Heavy 33 loops, 1 Slam, 32 Shoves in its place; Flanker 33 loops, 33
+  Cut-ins in the chain's place).
+- Four mutants, each red and put back: `tooFar` never true (6 tests red); the slot without its recovery (2
+  red); no try in the far slot (4 red); a rest laid where the far slot closes (2 red).
+- `npx vitest run tests/sim/boss` at f86b0e45: 106 files, 1,873 passed, 0 failed, 10 skipped, 18 todo. The focused run in a scratch tree at f86b0e45 (nine paths, tsc, plan-values, build): its counts are in the mail.
+
+### PICKS
+
+None new. One fewer than e8176c1c (the Giant Heavy's place).
+
+### NOT DONE
+
+- The whole `npm test` was not run by me: the focused run only.
+- A far slot that closes was not met by any rider of the 300 s readings (0 passed for all three giants); it is
+  shown by the two tests that hold the stub rider a hair beyond the far end on every tick.
+- LA7 Standing Stone is laid aside half-written (not committed).
+
+## J LA8: Loose Drum, the Gold-Seam Titan's signature (Dec 3, 2026, 8:21 AM MT)
+
+Branch agent/boss, fcf2b4e1, on J ADDENDUM 010 e8176c1c. Holds main 717d0290. A rule mover:
+src/sim/boss/breaker-la8.ts (new), breaker.ts (two seams), index.ts (the frame asks them), roles.ts
+(`breakerSigns()` holds it). Test: tests/sim/boss/breaker-la8.test.ts (new). src/data/MANIFEST.json is not
+moved. Card: game-plan/boss-cards/LA8-dawnreach-terrace.md l.55 to l.60.
+
+### What it holds
+
+- The drum (l.56). At the lock of an Overhead Smash the signature keeps the Landing ring and the Titan's line;
+  as the Smash ends it has the field lay a barrier (the contract's field.raise, `passUntilClear`): a capsule
+  `titan.drum_long_L` long and `titan.drum_across_L` across, its middle on the ring's edge farthest from the
+  Titan, its long axis on the compass axis nearest to across the line, for `titan.drum_life_s`. It is no
+  hazard. It leaves the field with the Titan (ENEMIES-bosses.md l.111).
+- Low (l.56). New seam `low` (breaker.ts): the ids of the signature's low barriers. `runLane` does not end a
+  Charge's lane at one. The Smash's ring and the Quake's band were never clipped by a solid (STATED).
+- The roll line (l.56, l.59). `Drum.shown` from the first tick the knight's middle is within
+  `titan.drum_line_within_L` of its side; it stays. The picture reads it from fight.own['breaker.la8'].
+- The push and the roll (l.57). The knight who steers into its side pushes it: the field takes the barrier
+  off (field.lower) and the drum rolls its axis, away from him, `titan.drum_roll_speed_L_s` a second, until it
+  meets the Titan, another body, a solid or the ring of light, where it is gone (`brokeAt`, `brokeX`,
+  `brokeY`, `brokeOn` for the gold dust). It hurts and stops nobody.
+- The stagger (l.57; ENEMIES-bosses.md l.161). New seam `stunned` (breaker.ts), asked on every tick of a tell:
+  every mark of the Titan still in its tell is spent, the attack is not played, and the Titan stands open
+  `titan.drum_stagger_open_s` with the opening bonus (phase 'earned', pose 'drumStagger'); the loop goes on
+  from the attack's place with the rest used up. In a rest or a closed recovery the seam `earned` gives the
+  same. A drum that strikes it in a strike waits for the strike's end ("marks already striking finish").
+
+### PICKS: 9 new (src/sim/boss/breaker-la8.ts 8, src/sim/boss/index.ts 1)
+
+1. The drum lies from the tick the Smash ends, its middle on the ring's far edge; where that puts a part of it
+   past the ring of light its middle is drawn toward the ring's middle until its length is inside.
+2. It rolls square to its long axis (l.57 "rolls along its compass axis" could name the long axis; l.58 has it
+   roll along the Titan's line); a line evenly between the two compass axes rolls east and west.
+3. "Its side": the knight's middle between the drum's two ends along its long axis; the 1 L runs from his
+   middle to the drum's edge; the line is the roll axis, both ways, and stays once shown.
+4. "Riding into": his steering, held one more tick at `knight_ride_speed_L_s`, would carry his body into the
+   drum from its side. Leaning, riding along it or meeting an end pushes nothing.
+5. A pushed drum is no solid: the barrier is taken off, the knight (4.0 against 3.2 L/s) rides through it, and
+   it does not break on him.
+6. A solid prop or another lying drum breaks a rolling drum as a body does.
+7. A drum that strikes the Titan in a strike, a Wall Stun or while it is open staggers it on the first tick of
+   a tell, a rest or a closed recovery after; in a tell the attack's place is used up.
+8. A Rise again leaves the drums and drops a stagger not yet taken.
+9. index.ts `runLane`: a Charge runs its whole lane over a lying drum, which lies on.
+
+### MEASURED
+
+- `npx vitest run tests/sim/boss/breaker-la8.test.ts`: 1 file, 24 passed. Four mutants of the rule each failed
+  a test (no pass-until-clear; no `low`; marks not spent in `stunned`; no side test) and were put back.
+- The card's "push it in the middle of a Charge tell" (l.58) can be done with the numbers as they are: the
+  drum lies 480 ticks; the plain Titan's next Charge is told 405 ticks after the Smash ends and goes live 471
+  ticks after it; the stronger form's Twin Charge is told 318 and live 396 ticks after it (the test's READING
+  lines).
+- `npx vitest run tests/sim/boss`: 106 files, 1,871 passed, 10 skipped, 18 todo. `npx tsc --noEmit -p .` exit 0.
+- On a scratch tree at fcf2b4e1: `npx vitest run tests/sim/boss tests/sim/integration tests/sim/director tests/sound
+  tests/bots tests/capture tests/scenes tests/engine-math.test.ts tests/no-clock.test.ts`: Test Files 182 passed (182); Tests 2788 passed | 39 skipped | 18 todo (2845);
+  exit 0. `npx tsc --noEmit -p .` exit 0. `node tools/plan-values.mjs --check` exit 0. `npm run build` exit 0
+  (2,536 files, 67,992,631 bytes).
+
+### NOT DONE
+
+- The whole `npm test` (the trial's). No run with the real field and the real rider: the fixture's field is the
+  contract's stub with the fixture's own stand-in for a barrier's life.
+- The picture and the sound of the drum (the roll to its stop, the gold line, the dust, the four key poses,
+  the fresh drum knitted on in the opening): the state is there to read, no contract word carries it.
+- LA7 Standing Stone; DV20 and DV21's names (not on main).
+
+## J ADDENDUM 010: a giant and the rider against its body (Dec 3, 2026, 7:57 AM MT)
+
+Branch agent/boss, on J GIANTS 2 49f641a5. Holds main 717d0290 (merge 5c7cf95f, the addendum's two files under
+kit/addenda/ and nothing else). A rule mover: src/sim/boss/index.ts; kit.ts moves a comment. Tests:
+giant-flanker, giant-charger, giant-heavy, helpers.ts (`tickWithHits`). src/data/MANIFEST.json is not moved.
+
+### What it holds (kit/addenda/010-a-giant-against-its-body.md)
+
+- Rule 1. The When of the Giant Cut-in and of the Giant Ram has no near end: `lungeHolds` reads the row's far
+  end alone, so both hold "from the row's far end down to the touch and nearer". The far end, the run, the
+  lane, the tell and the way-out check at the lock are as they were. The regulars' rows are not mine.
+- Rule 3. The data holds the two near ends only as the cards' words (Pipeline's mail of 7:53 AM MT, MEASURED on
+  DV20 08bb3421). Pipeline lays them in DV21 (t31) as `proseNumber('giant_cut_in_from_L')` and
+  `proseNumber('giant_ram_from_L')`, each with a row of pipeline/OVERRIDES.tsv (1.05 and 1.65 to 0). Until it
+  is on main the boss reads no near end at all; with DV21 the kit reads the two names and the test compares.
+- Rule 4. `beginStep`: on the first tick of the added attack's place the attack starts if its When holds
+  (`tries`); if not, the inherited move is tried there as in its own slot (its range, its run, the way-out
+  check for the mark that would lock) and told with its own full tell; if that cannot start either,
+  `restInstead`: the land's rest stands in the place, then the opening. The place is no slot: no tick of it is
+  a walk, and it is never passed. The inherited slots of addendum 005 stand as built.
+- Rule 6. The four picks on a When's measure (centre to centre) and the pick on the chain's count are the
+  addendum's words now; the pick of `restInstead` on a giant's added attack is rule 4's.
+- PICKS: 7 gone (index.ts 6, kit.ts 1), 1 new, src/sim/boss/index.ts in `beginStep`: rule 4 is read for the
+  Bulwark Slam's place as for the other two, so a rider beyond 4 L, for whom the Shove (2.5 L) cannot start
+  either, meets the land's rest in that place, where the giant walked up and tried before. To undo: one
+  condition.
+
+### MEASURED: rule 8, 300 s each (the tests of "addendum 010, rule 8" in the three giant tests print them)
+
+`npx vitest run tests/sim/boss/giant-flanker.test.ts tests/sim/boss/giant-charger.test.ts
+tests/sim/boss/giant-heavy.test.ts`: 3 files, 57 passed. The rider is the real rider (rider.move, and step 10,
+rider.takeHits, by which the hits are counted as `riderHit`); the test keeps him alive by filling his health
+after each tick. "Stays" rides at the giant and stands where the bodies touch, and never leaves a mark.
+"Stays and steps" does the same and rides each told mark's way out, the place the way-out check counted
+(BossOwn.way), at full speed. "Rides away" is the rider of addendum 005's measure.
+
+| Giant | Rider | Loops | Openings | Inherited told | Added told | Hits on him |
+| --- | --- | --- | --- | --- | --- | --- |
+| Pack Flanker (Gargoyle Hound) | stays | 33 | 33 | 100 Cut-ins | 0 chains | 100 |
+| Pack Flanker | stays and steps | 33 | 33 | 101 Cut-ins | 0 chains | 0 |
+| Pack Flanker | rides away | 28 | 28 | 2 Cut-ins | 29 chains, 87 lanes | 0 |
+| Charger | stays | 26 | 26 | 79 Rams | 0 Wall Breakers | 79 |
+| Charger | stays and steps | 26 | 26 | 79 Rams | 0 Wall Breakers | 0 |
+| Charger | rides away | 18 | 18 | 37 Rams | 18 Wall Breakers | 0 |
+| Heavy | stays | 33 | 33 | 68 Shoves, and 33 in the Slam's place | 1 Slam | 102 |
+| Heavy | stays and steps | 33 | 33 | 68 Shoves, and 33 in the Slam's place | 1 Slam | 0 |
+| Heavy | rides away | 32 | 32 | 17 Shoves | 16 Slams, 16 rests in the place | 0 |
+
+- No place of an added attack was passed in any of the nine rides.
+- The rider who only rides away reads as before on the Pack Flanker (28 loops, 28 openings, 29 chains, 87
+  lanes) and on the Charger (18 loops, 37 Rams, 18 Wall Breakers). On the Heavy he does NOT: before, 29 loops,
+  30 Shoves, 29 Slams; now 32 loops, 17 Shoves, 16 Slams and 16 rests in the Slam's place. Reason, STATED:
+  before, the Slam's place was a slot in which the Ogre walked into its 4 L and then told the Slam; by rule 4
+  the place is decided on its first tick, and at that tick he is beyond 4 L in half the loops. That is the new
+  PICK above.
+- Every rush told at the rider who stays and never moves lands (100 of 100, 79 of 79, 102 of 102). Every one
+  is left in time by the way the check counted (0 hits in the three rides).
+- The addendum's UNKNOWN, "the rider whose circle lies over the body, behind the lane's start": not measured
+  apart; the rider's solid body (SOLID_INSIDE) keeps "stays" at the touch, where the lane's start is.
+
+### MEASURED: the rev
+
+- On a scratch at 5c7cf95f (the tip less one comment of index.ts, the new PICK, and this report), `npx vitest
+  run tests/sim/boss tests/sim/integration tests/sim/director tests/sound tests/bots tests/capture tests/scenes
+  tests/engine-math.test.ts tests/no-clock.test.ts`: 181 files passed, 0 failed; 2,764 passed, 0 failed, 39
+  skipped, 18 todo; `npx tsc --noEmit -p .` exit 0; `node tools/plan-values.mjs --check` exit 0;
+  `npm run build` exit 0. The same on the tip: in the rev's mail.
+
+### NOT DONE
+
+- The whole `npm test`. The two near ends as names of the data (DV21). DV20's stand-ins. LA7, LA8.
+
 ## J GIANTS 2: on T29's main, the onShield cure, the 3B line, the signatures of lands 5 and 4 (Dec 3, 2026, 7:42 AM MT)
 
 Branch agent/boss. It takes J GIANTS 57fb7bc4's place and holds all of it. On 57fb7bc4: e53319c8 (onShield),

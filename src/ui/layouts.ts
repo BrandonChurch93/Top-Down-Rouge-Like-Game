@@ -31,6 +31,8 @@ export interface LayoutElement {
   style?: string;
   size?: number;
   align?: string;
+  /** The room kept free left and right of the words, in the layout's units: one number for both, or [left, right] (SCHEMA.md l.135). */
+  pad?: number | number[];
   valign?: string;
   lines?: number;
   /** Whether the word grows with the Text size setting; false for a label in capitals, a title, a numeral. */
@@ -59,6 +61,8 @@ export interface LayoutElement {
   /** Set by a screen's binder, never by a file: leave the element and its children out. */
   hidden?: boolean;
   /** Set by a screen's binder: the control takes no press. */
+  /** On a child: its words are part of its parent's label, drawn as the label is under a dead state (SCHEMA.md l.59). */
+  as_label?: boolean;
   off?: boolean;
   /** Set by a screen's binder: the control's id, where the binder knows better than the file's name. */
   control?: string;

@@ -1,7 +1,335 @@
 # Report of marks_painter (Q6, the marks on the ground)
 
 Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/world/marks/`. Times in Mountain Time.
-Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114).
+Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed about 9:40 AM MT (428 working minutes).
+
+## MARKS 9 (Dec 3, 2026, 9:13 to 9:40 AM MT): on main d2f4fe5b (T30); the contract's own wash and flashing; the gold cue of an elite going off, painted
+
+Branch `agent/world-marks`, over the merge of origin/main d2f4fe5b (23b59d23, the lead's mail of 9:13 AM MT).
+
+- THE SEAM (seam.ts): `MarkSink`, `sinkOf` and the cast of `wash` are gone: the contract names `wash` (R28)
+  and `flashing` on main since T30, and paint.ts reads `sink.wash` itself. `markOf` and its cast stay until
+  SCENE 27 (t31) brings `WorldItem.mark`.
+- FLASHING (numbers.ts `flashes(word)`, paint.ts at the stroke): the strike's rim accent is laid by the word
+  of `flashing` the sink hands (game-plan/GAME-PLAN-settings.md l.36), and by the setting's own start where
+  no sink hands one, as before. Test: with `reduced` and with `off` on the sink the first live tick is the
+  steady outline part for part; with `on` it wears the bright rim. `PaintNumbers.accent` is gone.
+- A READER OF Hazard.shape TAKES AnyShape (the lead's mail of 9:13 AM MT): the painters read no shape of the
+  rules (they read the scene's items). The two dev readers do: dev/proof.mjs measures a box's long side as
+  well as a capsule's; dev/on-floor.ts lays a box's lane too (typed AnyShape). ticks.mjs keyed every kind
+  already. STATED for the box (no card of this ride lays one); the capsule's way MEASURED (the stills below).
+- THE GOLD CUE OF AN ELITE GOING OFF (paint.ts `going`, `GOING_LOOK`; numbers.ts `GOING`, `eliteRadiusL`;
+  index.ts, a fifth row `ring`/`going` for every form). It was this part's request 10 (kit/REQUESTS.md R36),
+  on main since T30 as an item of its own. The plan words it and no approved picture shows it:
+  game-plan/ENEMIES-elites.md l.19 "withdraws cleanly off the nearest edge with a gold departure cue (LR70)",
+  l.18 "a gold edge arrow ... (LR70; never danger crimson, never the boss horn)", ENEMIES-bosses.md l.71.
+  PICK 15: two open arrow heads ahead of him, pointing the way he goes; each a gold line with a dark line
+  outside it, in the two colours of the elite rim read by name from src/world/bodies/plan.ts (`eliteRim`);
+  never closed, no wash, no countdown, steady (nothing flashes; the same at every `t`). They are laid from
+  the middle of his painted body (he stands on his point and is as long as the class Elite is drawn,
+  `drawnLengthL`, for the plan's elite radius `enemy_elite_body_radius_L`), the first wholly beyond its half
+  length whatever the way: over his head when he goes up, beside him when he goes to a side. A first take
+  measured from his point lay on the head of an elite going up (seen on the still of step 18280) and had a
+  dark line three times its gold: both cured before this rev. The shares of his radius (step, arm) and of
+  the line (2.5 and 0.5 dark edges) are paint alone, named in `GOING`. To undo: the row of index.ts; the
+  scene's stand-in comes back by itself (table.ts l.1035).
+  Tests (5): the painter of both elite forms and of no other look of the row; only the rim's gold and dark,
+  whole strength, no colour of the three danger palettes, every dark laid before the first gold; every
+  corner of every line beyond his body's half length and ahead of it along his way, for six ways; the tip on
+  his way; the same at every `t` and moment, nothing for no radius; it grows with his radius and keeps its width.
+- PROOF, new (assets-src/marks/proof/, own ride on main d2f4fe5: `node bots/run.mjs --level LA1.1 --seeds 1
+  --rider none`, equal at 120 of 120 checkpoints; the ride of 7fcf987 is refused on this data set, as it must
+  be): the still of step 18280 (two elites going off at the Giant Boar Raider's warning, their cues painted);
+  the pair of that step, the scene's stand-in left and the painted cue right at 300%; the stills of step
+  39880 (Breaker Charge tell) and 39916 (its first live tick, the bright rim). The 20 pictures and the clip
+  of MARKS 7 (own ride on main 7fcf987) stand beside them and were NOT made again: nothing of the danger
+  marks' paint changed, and DV21 (t31) moves the data set once more.
+  What a fresh eye would fault in the cue (kit/FAULTS.md kinds; no number, rule 6): flat paint with a hard
+  edge beside painted bodies (it is a line by code, as the elite rim is); on the pale dirt of LA1 the gold is
+  held by its dark line alone; over a crowd it lies on other bodies (the contract lays it over the bodies).
+
+MEASURED on this rev (the quick list, NOT the whole `npm test`): `npx tsc --noEmit` exit 0; the five paths
+(tests/world/marks, engine-math, no-clock, doorways/rights, world/index): 7 files, 162 passed, 0 failed,
+0 skipped (the marks' own 4 files: 141 passed); because a new row is registered at boot, also
+`npx vitest run tests/scenes tests/world tests/capture`: 70 files, 819 passed, 0 failed, 4 skipped;
+`npm run build` exit 0, 2,708 files, 69,386,323 bytes; `npm run mark-floor -- --check` PASS LA1 3.84:1 in
+colour, 3.84:1 in grey, 98.6%; PASS LA8 6.27:1, 6.25:1, 100.0%; LA2 not in the list; `npm run marks` PASS
+195 pictures.
+
+NOT DONE: the whole proof on this main (after T31 LANDED, with the data set of DV21 and `item.mark`: then the
+round `boltLine` line and the square Clamp box and Fissure strip on real cards); `markOf`'s cast; the LA2
+contrast screen; the cue of an elite that comes back ("a gold edge cue", ENEMIES-bosses.md l.71) has no item
+of the scene yet, and the cue is not held against a floor by `npm run marks`' kind of measure.
+
+## MARKS 8 (Dec 3, 2026, 8:22 to 8:29 AM MT): only a Bolt line is round; a Clamp box and a Fissure strip are rectangles, read from the data
+
+Branch `agent/world-marks`. One rule of paint.ts and one new test file over MARKS 7. WORLD 6 was cut with
+MARKS 7 (Q1's mail of 8:26 AM MT), so MARKS 8 rides in WORLD 7; the pick is ruled (the lead's mail of 8:25 AM MT).
+
+- A FAULT OF MY OWN PICK IN MARKS 7, found by the test the lead asked (mail of 8:22 AM MT). MARKS 7 painted
+  "round for every other kind". The data names each footprint's term and shape in the plan's word
+  (src/data/attack-cards.json, `terms` and each card's marks): `box` is the Clamp box (2 cards: Shell Snap,
+  Splitter; Elite Shell Snap, elite Splitter), `strip` the Fissure strip (5 cards: Erupt, Burrower; Double
+  Break, elite Burrower; Horn-Toss Fissure, Obsidian Scarab-Guard; Judgement Halberd-Cross, Judicator of the
+  Gate; W6 Crown in the Oak, The Horned Warden), `line` the Bolt line (27 marks of cards). The plan says the
+  first two are rectangles: game-plan/ENEMIES-behaviours.md l.319 "the fixed rectangle", l.467 "a fixed
+  rectangular footprint". MARKS 7 would have painted them as capsules once a rev writes the kinds `clamp` or
+  `fissure` on a hazard. On main none does (the list of MARKS 7 stands); UNKNOWN for the revs of t31.
+- THE RULE NOW (paint.ts, `shapesOf`, `squareEnded`, `ROUND_SHAPE`): the painter reads the data's terms. A
+  kind in the plan's words (`boltLine` reads "bolt line") is looked up in the terms; a lane is round where
+  the term's shape is `line`, square for every other kind, for no word, for `none`, and for a word the data
+  has no term of. PICK 14, reworded (the lines above; the lead's 7:55, 7:59 and 8:09 mails; my mail of 8:27).
+- THE TEST (tests/world/marks/footprints.test.ts, 3 tests): the data words exactly the six shapes the test
+  knows; every kind of Hazard.mark but `none` has one shape in the data (a new kind is red at tsc, by a
+  `satisfies Record<MarkKind, true>`); every card's footprint with ends (lane, box, strip, line) is painted
+  with the ends its shape has, the card, its set and its file named in the message. A new shape, a term no
+  kind names, or a rectangle painted round is red there.
+- NO PICTURE CHANGES: the proof of MARKS 7 stands (the swept pair is the word `boltLine`, still round; no
+  item of main carries a word). Not made again.
+
+MEASURED on this rev (the quick list, NOT the whole `npm test`): `npx tsc --noEmit` exit 0; the same five
+paths as MARKS 7: 7 files, 156 passed, 0 failed, 0 skipped (the marks' own 4 files: 135 passed); `npm run build` exit 0, 2,536 files, 67,977,097 bytes.
+
+NOT DONE: as MARKS 7. F's box footprint comes as the look `capsule` with the capsule that lies in it end to
+end (F's mail of 8:12 AM MT), and a square lane is `len + 2r` long, so a `clamp` or a `fissure` painted
+square gives back F's box: STATED by reading shapes.ts l.72 to l.76, not seen on a page (no card lays one).
+
+AFTER THE MAIL (8:40 AM MT, to F by the lead's word of 8:30): the exact case of "one step is not one
+picture", MEASURED. `still.mjs --steps 40009,40047 --painted --interface off`: the still of step 40047 is
+sha256 225e56c1b73b (the number 77 old, high and faded); `--steps 40047` alone: sha256 821d88c877b6 (young,
+about 56 px lower), the same bytes in two runs. 1,304 px differ, all in x 1307 to 1344, y 375 to 457. The
+ogre (enemy 3980) was last hit in step 40014 (headless, StepReport.events), 33 steps before the still, and
+a number lives 45 steps: the still taken after step 40009 is what the rules say; the one that came from the
+replay's start is off. The commit that holds this note changes no code: MARKS 8 is 90df7886.
+
+## MARKS 7 (Dec 3, 2026, 8:00 to 8:22 AM MT): a swept shot's line is round at both ends; nothing of my folder throws the picture away
+
+Branch `agent/world-marks`, rev 04d84865 (the code) and the commit after it (the proof made again and this
+report). Main is NOT merged past 7fcf9876 (the lead's mail of 8:01 AM MT: merge only after T30 LANDED).
+
+- THE ROUND ENDS (the lead's mails of Dec 3, 2026, 7:55 and 7:59 AM MT, BUILD-28 2d; ruled 7:59 point 3 and
+  8:09). `seam.ts`: `markOf(item)` reads the footprint's word of an item (`WorldItem.mark?: string`, which the
+  scene writes from the rules' `Hazard.mark.kind` in SCENE 27 for t31; F's mail of 8:12 AM MT) and
+  `MarkKind` is the contract's own type. `paint.ts`: a capsule is square for no word, `none`, `lane` and
+  `stampede` (the approved FX6-3 and FX6-5) and the capsule itself, round at both ends, for every other
+  kind: "as wide as the disk, round at both ends, half a disk past the length and half a disk behind the
+  origin" is what a capsule of the shot's radius is. PICK 14 (paint.ts, SQUARE_MARKS; the lead's 7:55 mail,
+  FX6-3, FX6-5; src/sim/contract/types.ts l.653 for `none`): ruled.
+- THE LIST THE LEAD ASKED (7:59 point 3; MEASURED by git grep on origin/main 717d0290): no card of main says
+  a round kind in the state. One hazard writes `Hazard.mark` at all, the Skylord's second Stampede lane
+  (src/sim/boss/skylord.ts l.789, kind `stampede`): square, unchanged. The scene of main writes no word on
+  an item. So this rev changes no painted look on main; the first change is t31 (D2's `boltLine`, F's word).
+  In the data only: `boltLine` on the kit cards M1 Fan Volley, M2 Tracking Burst, M4 Bolt Wall, R2 Knife
+  Flick; `fissure` on W6 Crown in the Oak (pipeline/GROUND-MARKS.tsv l.86, l.134 to l.151); `clamp` nowhere.
+  MEASURED on the page: the still of step 40047 of this rev against MARKS 6's differs in 1,304 pixels, all in
+  one box of 38 x 83 px around a damage number (see the last point); no pixel of a mark differs.
+- NOTHING OF MY FOLDER THROWS THE PICTURE AWAY (the two places MARKS 6 stated as not cured):
+  `paintNumbers` (numbers.ts): a palette word of the sink that the plan's table does not hold paints the
+  setting's own palette and is said once by `console.warn`; the setting's own word with no row still throws
+  (the data is broken, and the test of the data is red first). `field.ts`: a number style with no plain
+  colour keeps the digit's white face, said once; `faceOf` and `NUMBER_STYLES` are what the test asks.
+- THE PROOF FOR A SHAPE NO CARD OF MAIN LAYS: `dev/install-swept.ts` names the row `hazard` again after the
+  app's boot with a painter that hands every lane on with the word `boltLine`; `still.mjs --swept`;
+  `proof.mjs --swept <x>,<y>,<w>,<h>` lays the pair, each still the only one of its page. The picture says
+  what it is: a lane of the ride painted as the footprint `boltLine`, not a card that says it.
+- THE PROOF MADE AGAIN, all of it (--fresh), with this rev's code on the same own ride on main 7fcf987: 20
+  files in assets-src/marks/proof (MADE.txt), and the four record pairs of ride 1f6cef35 as before. The lane
+  is now the longest laying of the Breaker Charge (4.96 L; steps 40747 40779 40805; live 40813), so the lane
+  pair, the four windows, the stand-in pair, the accent pair, the clip (from step 40746) and the contrast
+  screen of LA1 show a whole lane; MARKS 6's showed the one cut short at the ring (0.81 L).
+- NOT MINE, MEASURED, for F: a still of one step is not one picture. The number 77 over the ogre stands at
+  another height and fade in two stills of step 40047 of the same ride, by which stills the page took
+  before it (after step 40009 in one page, first of its page in the other); the state is equal (114
+  checkpoints met in both). The marks read `it.t` as handed; the scene's list of effects is what differs.
+
+MEASURED on 04d84865 with the new proof's screens in the tree (the quick list, NOT the whole `npm test`):
+`npx tsc --noEmit` exit 0; `npx vitest run tests/world/marks tests/engine-math.test.ts
+tests/no-clock.test.ts tests/doorways/rights.test.ts tests/world/index.test.ts`: 6 files, 153 passed, 0
+failed, 0 skipped (the marks' own 3 files: 132 passed); `npm run build` exit 0, 2,536 files, 67,976,907
+bytes. `npm run mark-floor -- --check`: PASS LA1 3.84:1 in colour, 3.84:1 in grey, 98.6% (the new screen,
+step 40779); PASS LA8 6.27:1, 6.25:1, 100.0%; LA2 not in the list. `npm run marks`: PASS 195 pictures (185
+named by a row, 10 with no row; 144 with a block, 51 with none).
+
+What a fresh eye would fault (kit/FAULTS.md's kinds; no number given):
+- the lane's wash lies over the arena's ring and over the pillar at its near end (asked of the scene);
+- in the swept pair the round line's far end covers less ground than the square's corners: that is the
+  ruled shape, and the first moment of the tell shows the ogre as a white flash (the scene's, not a mark);
+- the live lane of the accent pair is short: the charge's lane at its first live step is what is left of it.
+
+NOT DONE: the whole `npm test` on this rev (the trial judges); the round line on a card that says
+`boltLine` (none on main: after t31, from a ride); SCENE 22's `sink.wash`; LA2's contrast screen.
+QUESTION (my pick: leave it): F's 8:12 mail says a footprint that is a box comes as the look `capsule`
+"as the capsule that lies in it end to end". A box of a kind other than `lane` and `stampede` (a
+`fissure` strip, a `clamp`) would then be painted round by the ruling. No card of main says one; I keep the
+ruling and name it here so the first such card is looked at.
+
+## MARKS 6 (Dec 3, 2026, 7:05 to 8:00 AM MT): main 7fcf9876 merged; the fault of the look `entry` cured; PICKS 1 to 7 by the data's names; the dev page after the app's boot
+
+Branch `agent/world-marks`, rev 9a07a7f0; the commit after it holds only this report.
+
+- THE FAULT OF MAIN 7fcf9876 (the lead's mail of Dec 3, 2026, 7:50 AM MT; F's measure: the picture throws
+  "The marks have no shape "entry" (warning 0, look "entry")" in the Giant Boar Raider's War Cry). Main holds
+  MARKS 4's paint.ts, which has no case for the look `entry` that SCENE 21 lays (my own R27). The cure:
+  1. THE CASE: in MARKS 5 02395e5a already (the row `warning` lays the look `entry` as the neutral entry cue
+     before any shape is asked), and here.
+  2. THE TEST (tests/world/marks/marks.test.ts, "every look the scene can lay on a mark has a case and
+     draws"): for each row of MARK_ROWS, every look and form of the scene's own list
+     (src/scenes/level/table.ts, `casesOf(kind)`; none typed by me) is painted on a recording sink: it
+     must not throw, must lay something, must not be in `unknownLooks()`, and `cardOf` must not throw for
+     it. The kind `ring` has no list of the scene's (casesOf answers its "no such look"): it is asked for
+     the one look my row registers. NOT RUN against main's paint.ts (it has no `unknownLooks`); by reading,
+     main's `warning` throws on the test's entry mark of size 2.
+  3. NEVER THROWN AWAY: `hazard` and `warning` paint through `cardFor`: a look with no case is drawn as the
+     mark's plain shape (a circle of the item's size at its place, as a danger mark) and said once a look by
+     `console.warn`; `unknownLooks()` lists them. `cardOf` still throws: it is what the test asks. Test: "a
+     look nobody knows never throws the picture away".
+  NOT CURED HERE, STATED: two more places of my folder can throw at paint time: `dangerPalette(name)` for a
+  palette word of the sink that the plan's table does not hold (numbers.ts), and `face(style)` of field.ts
+  for a style with no plain colour. Both read the data, not the scene; they come in the next rev.
+- MAIN MERGED: 7fcf9876 (T29; bb841bf9). Never rebased, never forced.
+- PICKS 1 TO 7 ARE NAMES OF THE DATA NOW (8adad810; DV18 c56a8316, kit/REQUESTS.md R31): numbers.ts reads
+  `mark_fill_from_pct`, `mark_fill_release_pct`, `highlight_dark_rim_add_pt`, `highlight_mark_fill_add_pct`,
+  `core_stroke_strength`, `danger_border_L`, `pale_edge_dark_share`, `pale_edge_min_pt`,
+  `front_surround_min_px`, `cone_arc_side_deg`, `cone_front_from/run/of`, `disk_front_from/run/of` by
+  `proseNumber`, and the two neutral colours by `settingWord`. They are picks no more: 13 PICKS stand. The
+  surround's floor is `front_surround_min_px` x `sink.pixelL` (device pixels, as the plan words it); the
+  setting's own width is above it at the wide window, so no picture of that window changes by it.
+- THE SCENE'S WORDS OFF THE CONTRACT (9e4cdbd1; SCENE 21 on main): `liveAt`, `endAt`, `highlightAttacks`,
+  `markPalette`, the kind `health` and the look `entry` are read as the contract names them; seam.ts keeps
+  `wash` alone (SCENE 22, not on main). The old reading of an entry mark (a circle of the rider's body
+  radius) is taken away.
+- THE DEV PAGE AFTER THE APP'S BOOT. Since T29 the app itself calls the world's door at boot (R8) and the door
+  names the marks each time. MEASURED on main 7fcf9876 with MARKS 5's dev page: the "bare" floor of the
+  contrast screen held every mark (0 pixels differ from the marked still). Cure: `dev/after-boot.ts` (a hook
+  on the setting of `window.game`, no clock); `--bare` names its empty painters after the boot; the stand-in
+  ground is made by holding the packs back (their pack.json is answered with no JSON; nothing is logged);
+  `--stand-ins` takes the marks' rows back after the boot; `--painted` is the game's own page. proof.mjs
+  now stops if a bare still equals its marked one byte for byte. install.ts, install-painted.ts and
+  install-field.ts are removed (the app does what they did).
+- A CORRECTION OF MARKS 5: its pair "on the stand-in ground" showed the SCENE'S stand-in marks, not mine
+  (proof.mjs asked still.mjs for `--stand-ins`). The pair of this rev shows my marks on the stand-in ground.
+- THE PROOF, of my own ride on main 7fcf987 (`node bots/run.mjs --level LA1.1 --seeds 1 --rider none`; 19
+  files by MADE.txt): the accent pair is made by proof.mjs on main (first live step 40087 beside 40088;
+  MEASURED places of the pale #FF9EB5 in the cut: 2,918 and 926); the field pair is the game's own page
+  (painted number and health mark at step 40047, box picked by eye, beside the stand-in page). The three
+  field files of the trial pack are removed; the four pairs of the ruled edge and fill (ride 1f6cef35) stay
+  as a record.
+- IN THIS RIDE the first Breaker Charge is laid beside the boss's ring: its lane is short (MEASURED: the
+  rules' capsule is 0.81 L between its ends, radius 0.8 L; the later two are 4.96 L and 4.17 L). The lane's
+  pair, the four windows and the clip show that short lane. proof.mjs now picks the longest lane ticks.mjs
+  lists; the proof is NOT made again with it yet.
+- MEASURED on 9a07a7f0, the quick list (the whole `npm test` was NOT run on this rev: the lead's mail of
+  7:30 AM MT leaves it to the owner, and the rev was asked by 8:05): `npx tsc --noEmit` clean;
+  `npx vitest run tests/world/marks tests/engine-math.test.ts tests/no-clock.test.ts
+  tests/doorways/rights.test.ts tests/world/index.test.ts`: 6 files passed, 149 tests passed, 0 failed, 0
+  skipped (the marks' own: 3 files, 128 passed); `npm run build` exit 0: dist/ holds 2,536 files,
+  67,976,422 bytes. `npm run mark-floor -- --check`: `PASS LA1: dark edge 3397 px, pale edge 1616 px; 10th
+  percentile 3.94:1 in colour, 3.95:1 in grey (at least 3); 98.9% of the dark edge has its pale edge within
+  12 px (at least 95%)`; `PASS LA8: 6.27:1, 6.25:1; 100.0%`; `PASS 2 pairs, 2 measured, 2 passed; not in the
+  list: LA2; 0 faults`. `npm run marks`: `PASS 195 pictures read of this tree (185 named by a row of
+  ASSETS.md, 10 with no row); 144 with a block, 51 with none, 0 not read`.
+- A FRESH EYE WOULD FAULT (kinds of kit/FAULTS.md; no number): the short lane reads as a box about the ogre
+  and not as a path; the lane's wash lies over the ruined pillar inside it; the lane's corner lies over the
+  boss's ring; the painted number over the ogre is faint against the grass in its last steps; the health
+  mark's gold ends and the gold number are one family of colour over one body.
+- THE ROUND ENDS OF A SWEPT SHOT'S LINE (the lead's mail of 7:55 AM MT): the painter can lay a lane round
+  at both ends (the card's `square: false`: a capsule as wide as the disk, a radius past each end); no rev
+  does it for a swept shot, because the item says nothing of the printed shape: a charge's lane and a swept
+  shot's line both come as `hazard`, look `capsule.<class>`. Next rev: see NOT DONE.
+- NOT DONE: the whole `npm test`; the round ends by a word of the item; the proof with the longest lane; the
+  two other throws named above; SCENE 22's wash acts when it is on main.
+
+## MARKS 5 (Dec 3, 2026, 5:40 to 7:05 AM MT): main b636686e merged, the proof on my own ride, the seam to come
+
+Branch `agent/world-marks`, rev d74dd61e; the commit after it holds only this report's figures.
+
+- MEASURED on d74dd61e, the one whole run: `npm test` exit 0: plan-values --check passed, tsc --noEmit
+  clean, vitest 399 files, 399 passed, 0 failed, 0 skipped; 5,963 tests, 5,845 passed, 96 skipped, 22
+  todo, 0 failed. `npm run build` exit 0: dist/ holds 703 files, 23,543,125 bytes.
+
+- MAIN MERGED: b636686e (T28; 448f05d5) and 5e88c7a7 (a planning record under research/; 63040bea). Never
+  rebased, never forced.
+- THE PROOF IS OF MY OWN RIDE (the lead's mail of Dec 3, 2026, 6:11 AM MT: a committed replay is refused
+  until RIDE T28): `node bots/run.mjs --level LA1.1 --seeds 1 --rider none` on main b636686, kept as
+  `out/work/marks-paint/la1-1-none-seed-0-on-b636686.json` (git ignores out/). Every file of it carries
+  "own ride on main b636686" in its name. 17 files, listed by `assets-src/marks/proof/MADE.txt`.
+- ONE COMMAND MAKES IT AGAIN: `node src/world/marks/dev/proof.mjs --replay <ride> --ride "<whose ride, on
+  which main>"`: ticks.mjs finds the steps, still.mjs takes the stills, pairs.py and sheet.py lay the pairs
+  and the sheets, the files of the last making are taken away by MADE.txt, and the LA1 pair of the contrast
+  screen is made again with it. MEASURED about 12 minutes on this machine.
+- MEASURED on this tree: `npm run mark-floor -- --check`: `PASS LA1: palette default, outer edge #240812;
+  dark edge 7077 px, pale edge 3479 px; 10th percentile 4.09:1 in colour, 4.07:1 in grey (at least 3);
+  100.0% of the dark edge has its pale edge within 12 px (at least 95%)`; `PASS LA8: 6.27:1 in colour,
+  6.25:1 in grey; 100.0%`; `PASS 2 pairs, 2 measured, 2 passed; of the plan's lands not in the list: LA2;
+  0 faults`. `npm run marks`: `PASS 102 pictures read of this tree (92 named by a row of ASSETS.md, 10
+  with no row); 102 with a block, 0 with none, 0 not read`.
+- THE SEAM TO COME (`src/world/marks/seam.ts`): the words of the scene's SCENE 18 to 22 that the contract of
+  main does not carry yet, read in one place, so the part compiles and paints the same on a main without
+  them and reads them on a main with them. STATED by the scene's mails of 4:53 and 6:27 AM MT; read on
+  origin/agent/scene-22 3d797b09. The file and its casts go when main names them all.
+  - R28, the wash: `paintDanger` lays a danger mark's wash through `(sink.wash ?? sink.add)`; fronts,
+    brightening and both edges stay on `add`. A neutral cue, the boss's ring and the scene's ring lay no
+    wash. It acts only in a trial that holds SCENE 22 3d797b09.
+  - R27, the entry mark: a `warning` of the look `entry` is the neutral cue at any size. The old reading (a
+    circle of `rider_body_radius_L`) stays beside it only until SCENE 21 is on main.
+  - R29, the rim accent (PICK 19; ENEMIES-animation.md l.86 "Strike frame 1 gives one small rim accent or
+    release flash, not a second warning", l.112 "Strike frame 1 shows the rim accent once"; the plan sizes
+    no accent): for the first tick a mark is live (`sink.now - liveAt` from 0 to `ACCENT_TICKS`, both ends)
+    its dark outer edge is laid in the palette's `Bright interior motion`; no shape grows, nothing is
+    added. Both ends count because the capture's still draws a state at the whole share (alpha 1,
+    src/capture/game-interface.ts l.405): MEASURED on the scratch below, with the far end left out the
+    still of the first live step wore no accent. Laid only where `flashing` is `on`
+    (GAME-PLAN-settings.md l.36: `reduced` "drops bright strike flares", `off` "removes all flashes"). The
+    live word of `flashing` reaches no sink: the setting's start is read (REQUEST below).
+  - R30, the two settings: `paintNumbers(sink.highlightAttacks, sink.markPalette)`, each absent word being
+    the setting's own start; the numbers are made once for each pair. The switch widens the dark rim of a
+    danger mark alone (STATED GAME-PLAN-settings.md l.44, "every danger mark dark outer rim"): a neutral
+    cue's and the boss's ring's edges keep their width.
+  - R38, the row `health`: `installField()` registers `health` beside `number`, for any look and form,
+    where the pack held has the field's pictures. A body that cannot be aimed at wears it faint (PICK 20,
+    src/scenes/level/standin-style.ts l.83, `ALPHA.untargetable`: the stand-in's own strength; the plan
+    sizes none). It lays nothing turned.
+- MEASURED on a scratch never pushed (this branch + origin/agent/scene-22 3d797b09, `tsc --noEmit` clean),
+  the same ride: the still of step 39453 (the Breaker Charge's first live state) wears the pale outer
+  edge and the still of step 39454 the dark one: 2,395 places of `#FF9EB5` in the cut of the first, 786
+  in the same cut of the one after. The picture: `Dusk Knight - Marks rim accent Breaker Charge first
+  live step 39453 left and the step after right at 300 per cent LA1.1 own ride on main b636686 on a
+  scratch of MARKS 5 with SCENE 22 3d797b09 - 1812x981.png`. proof.mjs makes this pair itself on a tree
+  whose contract names `liveAt`, and says so where it does not.
+- THE OVERLAP: MEASURED in my ride (the rules played headless, every step, a grid of 0.2 L about each mark):
+  16 steps hold 2 danger marks over one place (the Ring and the Shield-Wall Rally, about step 27635), 0
+  steps hold 3. `mark_overlap_wash_cap` therefore never acts in this ride of LA1.1 and no still of it can
+  show the cap; the order (soonest on top) and the cap are the scene's (R28) and its tests'. Mine holds
+  only that the wash goes through `wash` (tests/world/marks/marks.test.ts, "the seam to come").
+- NOT MINE, STATED from the live stills (steps 39453, 39481): "the lane behind it is cleared"
+  (ENEMIES-animation.md l.113). The rules' live hazard of the Breaker Charge is already only the short
+  capsule about the travelling body (MEASURED: 0.5 L radius from the first live step, against the tell's
+  lane of 0.8 L radius and about 7.7 L long); the part of the lane ahead of the body is on no item, so the lane is cleared
+  whole at the strike, not behind the body. To keep the part ahead the scene would hand the tell's
+  printed footprint with the live item (REQUEST below).
+- MEASURED: `npx vitest run tests/world/marks`: 3 files, 116 passed, 3 skipped (the 3 read Q8's ui-kit
+  files, not on main: R40), 0 failed. New: 5 tests of the seam to come, 1 of the row `health`.
+- STILL OF MY RIDE ON 1f6cef35 (7 files, not made again: they need what is not on main): the two
+  crimson-edge pairs and the two measured-against-plan fill pairs (the edge and the look are ruled; they
+  are a record), the field number and health pair of step 19300 and the four windows and still of step
+  38985 with the gold number (they need the ui-kit part in the pack `common`: R40, WORLD 4).
+- A FRESH EYE WOULD FAULT (kinds of kit/FAULTS.md; no number until the comparison sets exist): the lane's
+  wash lies over the ruined wall, a solid thing (the order of the layers is the scene's); the circle is
+  round where the approved moment is an oval seen from above; the fill is browner and fainter on the
+  grass than the approved rose; the dark rim reads black where the approved edge reads crimson (ruled:
+  the lead's mail of Dec 3, 2026, 4:01 AM MT); in the accent's frame the pale outer edge and the pale
+  inner edge read as one thick pale line.
+- REQUESTS (one line each, for kit/REQUESTS.md): (1) `sink.flashing?: string`, the live word of the setting
+  `flashing`, as R30 gave the two of the marks: the rim accent is dropped at `reduced` and `off`. (2) The
+  live hazard of a travelling body carries the tell's printed footprint (the rules' lane) beside its own
+  short shape, so the part ahead of the body can stay drawn until the body passes it.
+- QUESTION: GAME-PLAN-settings.md l.43 says `danger_mark_palette` switches "all enemy danger marks, boss
+  rings, danger edge chevrons"; my boss's ring (the row `arena`) is the neutral material of
+  mark_paint.py's fixture FX9-1 and takes no palette. My pick: it stays neutral (it hurts nobody; "boss
+  rings" read as the ring attacks of a boss, which do switch), until the lead rules otherwise.
+- NOT DONE: PICKS 1 to 7 by their names of the data (DV18 c56a8316 is not on main); the field's stills on
+  my own ride (R40); the accent's pair by proof.mjs on main (SCENE 21 not on main); the old reading of an
+  entry mark and seam.ts taken away (the same).
 
 ## MARKS 4 (Dec 3, 2026, 5:10 to 5:26 AM MT): the proof out of src/, main 4d7e88cd merged, the screen's list
 
@@ -28,7 +356,7 @@ Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minute
   `{ "screens": [ { "land", "marked", "bare", "made" } ] }`, two rows: LA1 (the Breaker Charge's lane at
   half its tell, step 38916, the wide window, the interface off) and LA8 (the painter's own parts of the
   same lane on the clean floor picture of land 8). The four stills lie under `tests/world/marks/screens/`
-  (PICK: a file a check reads on a fresh clone is a test's file, and out/ is git-ignored; not under src/,
+  (PICK 18, by tests/doorways/rights.test.ts and the lead's ruling of 5:10 AM MT: a file a check reads on a fresh clone is a test's file, and out/ is git-ignored; not under src/,
   where a picture must be named by a pack). `tests/world/marks/screens.test.ts` holds the list to files
   of the repo, a land once, the two of a pair of one size, none under src/ or public/.
   MEASURED by the tools agent's `tools/mark-floor.mjs --check` of origin/agent/gate 29a78c95 (its two

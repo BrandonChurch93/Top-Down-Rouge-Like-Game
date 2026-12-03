@@ -5,8 +5,8 @@
 // that follows is here.
 import { addHazard } from '../contract/index';
 import type { Ctx, Enemy, Hazard, JsonObject, State, Vec } from '../contract/index';
-import type { Hand, Host } from './frame';
-import { bagOf, keysOf, lock } from './hand';
+import type { Hand, Host, Laid } from './frame';
+import { bagOf, keysOf, lock, mayBegin } from './hand';
 import { classOf, num } from './reads';
 
 const ROLE = 'Swarmer (event)';
@@ -60,7 +60,10 @@ function flockOf(state: State, sweep: number): Enemy[] {
  * PICK (the contract's Shape holds no rectangle before CONTRACT 3's `box`): the lane is the capsule that
  * lies in it, as wide as the lane; the band the capsule that lies across it, as deep as the band.
  */
-function lockSweep(state: State, ctx: Ctx, host: Host, flock: Enemy[], sweep: number, d: Vec): void {
+interface Lane { from: Vec; len: number; enter: number; r: number; liveAt: number; endAt: number; shape: Hazard['shape'] }
+
+/** The lane a flock would lock on this tick: where it lies and the ticks its band is live in. */
+function laneOf(state: State, ctx: Ctx, flock: Enemy[], d: Vec): Lane {
   // The head row: the bodies farthest along the heading; the lane's middle line passes through their middle.
   const along = (o: Enemy): number => o.pos.x * d.x + o.pos.y * d.y;
   const across = (o: Enemy): number => o.pos.y * d.x - o.pos.x * d.y;
@@ -74,15 +77,31 @@ function lockSweep(state: State, ctx: Ctx, host: Host, flock: Enemy[], sweep: nu
   const len = cut ? cut.leave - enter : 0;
   const from = { x: p.x + d.x * enter, y: p.y + d.y * enter };
   const r = num(SWEEP, 'laneWidth_L') / 2;
-  const cls = classOf(SWEEP);
   const liveAt = state.clock.tick + ctx.ticks(ctx.data.number('ev_stampede_warn_s'));
+  const perTick = sweepSpeed() / ctx.data.stepHz;
+  return {
+    from, len, enter, r, liveAt, endAt: liveAt + Math.ceil(len / perTick),
+    shape: { kind: 'capsule', x0: from.x + d.x * r, y0: from.y + d.y * r, x1: from.x + d.x * (len - r), y1: from.y + d.y * (len - r), r },
+  };
+}
+
+/**
+ * What a lane would lay, for Keep a way out (l.39): the whole lane for the band's crossing; nothing for a
+ * flock whose line misses the view.
+ */
+function laneLaid(lane: Lane): Laid[] {
+  return lane.len > 0 ? [{ shape: lane.shape, from: lane.liveAt, to: lane.endAt }] : [];
+}
+
+function lockSweep(state: State, ctx: Ctx, host: Host, lane: Lane, sweep: number, d: Vec): void {
+  const cls = classOf(SWEEP);
   const perTick = sweepSpeed() / ctx.data.stepHz;
   addHazard(state, {
     ownerId: -1, owner: 'enemies', attack: SWEEP.split(',')[0]!.trim(), class: cls, phase: 'tell',
-    shape: { kind: 'capsule', x0: from.x + d.x * r, y0: from.y + d.y * r, x1: from.x + d.x * (len - r), y1: from.y + d.y * (len - r), r },
-    liveAt, endAt: liveAt + Math.ceil(len / perTick), once: true, raw: host.raw(cls),
+    shape: lane.shape,
+    liveAt: lane.liveAt, endAt: lane.endAt, once: true, raw: host.raw(cls),
     // The head row is launched early by the time it needs to reach the entry edge as the band does.
-    own: { hand: BAND, sweep, stays: true, x: from.x, y: from.y, dx: d.x, dy: d.y, len, launch: liveAt - Math.floor(enter / perTick) },
+    own: { hand: BAND, sweep, stays: true, x: lane.from.x, y: lane.from.y, dx: d.x, dy: d.y, len: lane.len, launch: lane.liveAt - Math.floor(lane.enter / perTick) },
   });
 }
 
@@ -136,12 +155,23 @@ export const crowSweep: Hand = {
     let band = bandOf(state, play.sweep);
     if (!band && k.st === 'tell') {
       const flock = state.enemies.filter((o) => o.owner === 'enemies' && !o.gone && o.role === ROLE && o.spawnTick === e.spawnTick);
-      lockSweep(state, ctx, host, flock, play.sweep, { x: k.dx, y: k.dy });
+      // Keep a way out (l.39), before the lane is marked: the flock's first body asks for the lane it
+      // would lock on this tick; with none the flock waits where it formed, outside the edge (l.648, "If
+      // the start is obstructed, wait for the next safe tick").
+      if (flock[0] === e) {
+        const d = { x: k.dx, y: k.dy };
+        const lane = laneOf(state, ctx, flock, d);
+        if (mayBegin(host, e, laneLaid(lane))) lockSweep(state, ctx, host, lane, play.sweep, d);
+      }
       band = bandOf(state, play.sweep);
     }
     if (k.st === 'tell') {
       k.until = band ? band.liveAt : tick;
-      if (!band || tick < (band.own['launch'] as number)) return 'busy';
+      if (!band) {
+        e.vel = { x: 0, y: 0 };
+        return 'busy';
+      }
+      if (tick < (band.own['launch'] as number)) return 'busy';
       k.st = 'strike';
       k.until = band.endAt;
     }

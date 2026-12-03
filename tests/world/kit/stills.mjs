@@ -1,6 +1,6 @@
-// Stills of the three screens the interface kit paints first (the HUD, the Level up screen, the chest
-// opening) in the four judged windows (config/showcase.json), at the Text size the page opens at:
-//   node tests/world/kit/stills.mjs            (or: hud level_up chest)
+// Stills of the kit's screens (the HUD, the Level up screen, the chest opening; Victory and Defeat since
+// KIT 5) in the four judged windows (config/showcase.json), at the Text size the page opens at:
+//   node tests/world/kit/stills.mjs            (or some of: hud level_up chest victory defeat)
 // Copied from tests/ui/stills/screens3.mjs (the screens' painter's, as it told Q8 to), with the three screens
 // in its list and one Text size. Each moment of a screen's folder that the window's family has is opened from
 // outside (window.showcase.openScreen) and drawn to out/work/stills/kit/<screen>/<moment>_<window>.png. The
@@ -11,8 +11,8 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 
 import { at, config } from '../../../tools/lib.mjs';
 import { ensureBuilt, launch, openPage, pngBytes, serveDist } from '../../../tools/browser.mjs';
 import { windowsOf } from '../../../src/core/config.mjs';
+import { SCREENS } from '../../../pipeline/art/ui_kit.mjs';
 
-const SCREENS = ['hud', 'level_up', 'chest'];
 const asked = process.argv.slice(2);
 const screens = asked.length > 0 ? asked : SCREENS;
 const windows = windowsOf(config());

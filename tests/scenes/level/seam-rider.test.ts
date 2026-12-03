@@ -3,6 +3,7 @@
 // tick of his last hit with `angle` the way it threw him, `since` the tick his facing last changed.
 // Every expected number is read from the state or worked out from it here.
 import { describe, expect, it } from 'vitest';
+import { settingNumber } from '../../../src/data/index';
 import type { SimEvent, State } from '../../../src/sim/contract/index';
 import { demoScene } from '../../../src/scenes/level/dev/demo-state';
 import type { DrawItem } from '../../../src/scenes/level/kinds';
@@ -178,5 +179,59 @@ describe('the rider\'s moments on his item', () => {
     const others = copy(model.list(state, 0.5)).filter((it) => it.kind !== 'rider' && it.kind !== 'enemy');
     expect(others.length).toBeGreaterThan(0);
     for (const it of others) expect([it.speed, it.since, it.hitAt, it.deadAt]).toEqual([undefined, undefined, undefined, undefined]);
+  });
+  it('says where a whole flip to his facing would have begun (turnFrom): the turn itself for a lone turn, earlier for a turn inside a flip, through any row of turns', () => {
+    // The flip in ticks, read from the data (game-plan/BALANCE-feel.md l.520).
+    const flip = settingNumber('facing_flip_s') * settingNumber('sim_step_hz');
+    expect(flip).toBeGreaterThan(1);
+    /** The turnFrom of each turn of a row whose turns come `gaps` ticks after the one before. */
+    const row = (gaps: number[]): { at: number; from: number }[] => {
+      const { model, state } = begin();
+      const r = state.rider;
+      expect(step(model, state).turnFrom).toBeUndefined();
+      const out: { at: number; from: number }[] = [];
+      for (const gap of gaps) {
+        for (let k = 1; k < gap; k++) step(model, state);
+        r.facing = r.facing === 1 ? -1 : 1;
+        const item = step(model, state);
+        expect(item.since).toBe(state.clock.tick);
+        out.push({ at: state.clock.tick, from: item.turnFrom! });
+      }
+      return out;
+    };
+    // A lone turn, and turns a whole flip or more apart: each begins at its own tick.
+    for (const t of row([1, Math.ceil(flip), Math.ceil(flip) * 2])) expect(t.from).toBe(t.at);
+    // A turn one tick into a flip stands where that flip stood: it has all but one tick of a flip behind it.
+    // The third, a tick later, finds the second flip whole (its turnFrom lay a flip and more back).
+    const quick = row([1, 1, 1]);
+    expect(quick.map((t) => t.at - t.from)).toEqual([0, flip - 1, 0]);
+    // The rule itself, over a row of many gaps: each turn takes up what the one before had run.
+    const gaps = Array.from({ length: Math.ceil(flip) * 4 }, (_, k) => 1 + (k % Math.ceil(flip)));
+    const many = row(gaps);
+    let from = many[0]!.at;
+    for (let k = 1; k < many.length; k++) {
+      const ran = Math.min(flip, many[k]!.at - from);
+      from = many[k]!.at - (flip - ran);
+      expect(many[k]!.from, `turn ${k}`).toBe(from);
+      // Never after its own turn, never more than a flip before it.
+      expect(many[k]!.from).toBeLessThanOrEqual(many[k]!.at);
+      expect(many[k]!.at - many[k]!.from).toBeLessThan(flip);
+    }
+    // Given wherever `since` is, absent wherever it is not (Reduce motion, a reset), and on no other item.
+    const { model, state } = begin();
+    step(model, state);
+    state.rider.facing = state.rider.facing === 1 ? -1 : 1;
+    step(model, state);
+    state.rider.facing = state.rider.facing === 1 ? -1 : 1;
+    let item = step(model, state);
+    expect(item.turnFrom).toBe(item.since! - (flip - 1));
+    for (const other of copy(model.list(state, 0.5))) if (other.kind !== 'rider') expect(other.turnFrom, other.kind).toBeUndefined();
+    model.setReduceMotion(true);
+    item = step(model, state);
+    expect([item.since, item.turnFrom]).toEqual([undefined, undefined]);
+    model.setReduceMotion(false);
+    model.reset();
+    item = step(model, state);
+    expect([item.since, item.turnFrom]).toEqual([undefined, undefined]);
   });
 });

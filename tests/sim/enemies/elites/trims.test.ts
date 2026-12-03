@@ -21,8 +21,8 @@ interface TrimCase {
   rider(n: N, t: N): Vec;
   /** Where the rider is once the card's own strike is live, when the trim is to follow; absent: where he stood. */
   stay?(n: N, t: N): Vec;
-  /** Where the rider is once the card's own strike is live, when the trim is not to follow. */
-  away(n: N, t: N): Vec;
+  /** Where the rider is once the card's own strike is live, when the trim is not to follow. Absent: the line names no place of his that turns the trim away. */
+  away?(n: N, t: N): Vec;
   /** The trim's times, in seconds, by the keys the data names them with. */
   tell(n: N, t: N): number;
   strike(n: N, t: N): number;
@@ -119,6 +119,25 @@ const CASES: TrimCase[] = [
     // The four cardinal ways, where the card's own bars lay; and past an arm's length on a diagonal.
     misses: (_n, t) => [{ x: half(t('trimReach_L')), y: 0 }, { x: 0, y: half(t('trimReach_L')) }, { x: -half(t('trimReach_L')), y: 0 }, { x: 0, y: -half(t('trimReach_L')) }, polar(t('trimReach_L') + t('trimLaneWidth_L'), t('trimTurn_deg'))],
   },
+  {
+    // "if the planted Chime-Staff survives unbroken through S1, instead of recalling at once it remains planted
+    // for a second separately warned 0.90 s tell covering the previously open 120-degree entrance wedge (2.60 L
+    // radius Cone, 120 degrees, ... 1 Strike impact key pulsing Hit once over 0.16 s ...), then recalls to
+    // Chime Caller" (l.547). The line names no place of the rider that turns it away: the staff that may be
+    // broken is not built yet (the card's `waits`).
+    heading: 'Resonant Chime-Staff, Chime Caller', line: 547,
+    rider: (n) => ({ x: half(n('rangeFrom_L') + n('range_L')), y: 0 }),
+    tell: (_n, t) => t('trimTell_s'), strike: (_n, t) => t('trimStrike_s'), recovery: (n) => n('recovery_s'), rest: () => 0,
+    form: 'cone', marks: 1,
+    // The wedge opens from the staff towards the rider as he was locked: the end of its middle line, at its whole
+    // radius, and half way out along its edge, at its half angle.
+    hits: (n, t) => [{ x: n('plant_L') + t('trimRadius_L'), y: 0 }, { x: n('plant_L') + polar(half(t('trimRadius_L')), half(t('trimCone_deg'))).x, y: polar(half(t('trimRadius_L')), half(t('trimCone_deg'))).y }],
+    // Past its radius; behind the staff, where the card's own arc lay; and beside the wedge, past its half angle.
+    misses: (n, t) => [
+      { x: n('plant_L') + t('trimRadius_L') + half(t('trimRadius_L')), y: 0 }, { x: n('plant_L') - half(t('trimRadius_L')), y: 0 },
+      { x: n('plant_L') + polar(half(t('trimRadius_L')), t('trimCone_deg')).x, y: polar(half(t('trimRadius_L')), t('trimCone_deg')).y },
+    ],
+  },
 ];
 
 interface Ride { bed: EliteBed; seen: Seen; hit: boolean[]; missed: boolean[]; base: number; early: boolean }
@@ -140,7 +159,7 @@ function ride(c: TrimCase, veteran: boolean, then: 'stay' | 'away' | 'leaves'): 
   bed.rider(r.x, r.y);
   const at = start(bed, c.heading);
   const held = c.stay ? c.stay(n, t) : r;
-  const to = then === 'away' ? c.away(n, t) : held;
+  const to = then === 'away' ? c.away!(n, t) : held;
   let left = false;
   let stood: Vec | null = null;
   let hits: Vec[] = [];
@@ -158,7 +177,7 @@ function ride(c: TrimCase, veteran: boolean, then: 'stay' | 'away' | 'leaves'): 
     }
     if (then === 'leaves' && moved && !left && bed.bag().st === 'pivot' && done0(bed, base)) {
       left = true;
-      const out = c.away(n, t);
+      const out = c.away!(n, t);
       bed.rider(out.x, out.y);
     }
     const trim = laid.filter((h) => h.id > lastBase(bed, base));
@@ -241,8 +260,8 @@ for (const c of CASES) {
     it('a veteran plays it: its own tell after the card\'s strike, it hurts where the line says, it ends in the trim\'s recovery', () => {
       const { bed, seen, hit, missed, base, early } = ride(c, true, 'stay');
       const ticks = (s: number): number => bed.ctx.ticks(s);
-      // What the card leaves to the land once it is done (a Sand Ridge) is no mark of its strikes: its own test is below.
-      const marks = seen.laid.filter((l) => l.form !== 'ridge');
+      // What the card leaves to the land once it is done (a Sand Ridge, a Briar Snag) is no mark of its strikes: its own test is below.
+      const marks = seen.laid.filter((l) => l.form !== 'ridge' && l.form !== 'patch');
       expect(marks.length, 'the card\'s own marks and the trim\'s').toBe(base + c.marks);
       const own = marks.slice(0, base);
       const trim = marks.slice(base);
@@ -271,9 +290,9 @@ for (const c of CASES) {
       expect(bed.keys().st).toBe('move');
     });
 
-    it('a veteran does not play it where the rider is gone from the line\'s reach: the card\'s own recovery', () => {
+    if (c.away) it('a veteran does not play it where the rider is gone from the line\'s reach: the card\'s own recovery', () => {
       const { bed, seen, base } = ride(c, true, 'away');
-      expect(seen.laid.filter((l) => l.form !== 'ridge').length).toBe(base);
+      expect(seen.laid.filter((l) => l.form !== 'ridge' && l.form !== 'patch').length).toBe(base);
       const lastOwn = Math.max(...seen.laid.slice(0, base).map((l) => l.endAt));
       const recovery = bed.cards.find((k) => k.heading === c.heading)!.recovery;
       expect(recovery).toBe(bed.ctx.ticks(n('recovery_s')));
@@ -286,11 +305,11 @@ for (const c of CASES) {
     });
 
     // Only where the line names a pause before its trim: with none, the trim's tell begins on the tick it is asked.
-    if (c.rest(n, t) > 0) it('the rider goes out of the line in the pause before the trim: no trim, the pause is spent, then the card\'s own recovery', () => {
+    if (c.away && c.rest(n, t) > 0) it('the rider goes out of the line in the pause before the trim: no trim, the pause is spent, then the card\'s own recovery', () => {
       const { bed, seen, base } = ride(c, true, 'leaves');
       const plain = ride(c, false, 'stay').seen;
       const pause = bed.ctx.ticks(c.rest(n, t));
-      expect(seen.laid.filter((l) => l.form !== 'ridge').length).toBe(base);
+      expect(seen.laid.filter((l) => l.form !== 'ridge' && l.form !== 'patch').length).toBe(base);
       const lastOwn = Math.max(...seen.laid.slice(0, base).map((l) => l.endAt));
       expect(seen.end - lastOwn).toBe(pause + bed.ctx.ticks(n('recovery_s')));
       // The frame's word for the pause between a card's acts is its 'recover' (the hand's own is 'pivot').
@@ -302,7 +321,7 @@ for (const c of CASES) {
     it('below the level the data names, the same ride lays the card\'s own marks and no trim', () => {
       const { bed, seen, base } = ride(c, false, 'stay');
       expect(bed.state.meta.level.level).toBeLessThan(bed.data.number('elite_veteran_from_level'));
-      expect(seen.laid.filter((l) => l.form !== 'ridge').length).toBe(base);
+      expect(seen.laid.filter((l) => l.form !== 'ridge' && l.form !== 'patch').length).toBe(base);
       const lastOwn = Math.max(...seen.laid.slice(0, base).map((l) => l.endAt));
       expect(seen.end - lastOwn).toBe(bed.ctx.ticks(n('recovery_s')));
     });

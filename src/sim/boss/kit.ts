@@ -14,7 +14,7 @@
 // - the helper cap of card G1 (ENEMIES-bosses.md l.627), by the data's view of the kit cards
 //   (kitCardNumber('G1', 'When', 'cap')).
 // The stand-in kit-from-plan.json, which held what the data did not name, is gone: every number is the data's.
-import { enemyCardNumber, kitCard, kitCardDurationS, kitCardNumber, kitNumber, proseNumber } from '../../data/index';
+import { enemyCardNumber, inheritedAttackNumber, kitCardDurationS, kitCardNumber, kitNumber, proseNumber } from '../../data/index';
 import type { SettingName } from '../../data/index';
 import type { DamageClass, DataId, SimData } from '../contract/index';
 
@@ -168,20 +168,6 @@ function giantCutIn(): Kit['giant']['cutin'] {
   };
 }
 
-/**
- * How many lanes a Pounce Chain tells (ENEMIES-bosses.md l.638 "three Charge lanes"; l.641 "lane 1 shows ...
- * lane 2 shows ... lane 3 shows").
- * PICK (the card writes the count as a word, and the data's card G2 names no measure of it): the lanes are
- * counted where the card's Timeline says each one shows, and it throws where the Timeline names none or does
- * not count them from 1 on. A STAND-IN: asked of the pipeline as a name of the data on Dec 3, 2026; this read
- * goes when the name lands.
- */
-function pounceLanes(): number {
-  const shown = [...kitCard('G2').fields['Timeline']!.raw.matchAll(/lane (\d+) shows/g)].map((m) => Number(m[1]));
-  if (shown.length === 0 || shown.some((n, k) => n !== k + 1)) throw new Error('the card G2 does not count its lanes in its Timeline');
-  return shown.length;
-}
-
 function giantPounce(cutin: Kit['giant']['cutin']): Kit['giant']['pounce'] {
   return {
     name: 'Pounce Chain',
@@ -201,7 +187,8 @@ function giantPounce(cutin: Kit['giant']['cutin']): Kit['giant']['pounce'] {
     deepL: cutin.deepL,
     fromL: kitCardNumber('G2', 'When', 'from_L'),
     toL: kitCardNumber('G2', 'When', 'to_L'),
-    lanes: pounceLanes(),
+    // "three Charge lanes" (ENEMIES-bosses.md l.638): the data's name of the card's count (DV20).
+    lanes: kitNumber('G2', 'Tell', 'count'),
     crouchS: kitCardNumber('G2', 'Timeline', 'for_s'),
   };
 }
@@ -210,12 +197,9 @@ function giantPounce(cutin: Kit['giant']['cutin']): Kit['giant']['pounce'] {
 const GIANT_RAM = 'Giant Ram, inherited giant Telegraphed Charger move';
 
 /**
- * The Giant Ram (ENEMIES-behaviours.md l.225 to l.234).
- * PICK (l.229 "4.80 L in 0.70 s, 1.90 L wide and leading depth 1.90 L"; the data's card names the time and
- * the width of these and no length and no depth): the length is the lane's of card G3, which the plan writes
- * as this one (ENEMIES-bosses.md l.650 "the inherited Giant Ram's length and time"), and the depth is the
- * width, the number the line writes for both. A STAND-IN: the two names are asked of the pipeline (Dec 3,
- * 2026, for DV20); these reads go when they land.
+ * The Giant Ram (ENEMIES-behaviours.md l.225 to l.234; l.229 "4.80 L in 0.70 s, 1.90 L wide and leading depth
+ * 1.90 L"): the lane's length and the depth of the leading body are the data's names of the inherited move
+ * (DV20: laneLength_L, frontDepth_L); the rest the card names itself.
  */
 function giantRam(): Kit['giant']['ram'] {
   const of = (field: string, name: string) => enemyCardNumber(GIANT_RAM, field, name);
@@ -228,9 +212,9 @@ function giantRam(): Kit['giant']['ram'] {
     // ENEMIES-behaviours.md l.229: "Heavy once on overlap during travel"; l.230 "No bonus damage during normal recovery".
     class: 'Heavy',
     openRecovery: false,
-    longL: kitCardNumber('G3', 'Tell', 'long_L'),
+    longL: inheritedAttackNumber(GIANT_RAM, 'laneLength_L'),
     wideL: of('Strike', 'wide_L'),
-    deepL: of('Strike', 'wide_L'),
+    deepL: inheritedAttackNumber(GIANT_RAM, 'frontDepth_L'),
     fromL: of('When', 'from_L'),
     toL: of('When', 'to_L'),
   };
@@ -279,22 +263,6 @@ function giantBulwark(): Kit['giant']['bulwark'] {
   };
 }
 
-/**
- * The one measure of a unit a field of card G3 holds beside those it names.
- * PICK (ENEMIES-bosses.md l.647 "the rider is 3 L or more away"; l.650 "the end ring hurts, Heavy, 0.15 s":
- * the data's card names neither): each is read as the one measure of its unit in its field that no name of
- * the field holds, and it throws where the field holds none or two that differ. A STAND-IN: the two names are
- * asked of the pipeline (Dec 3, 2026, for DV20); this read goes when they land.
- */
-function unnamedOfG3(field: string, unit: string): number {
-  const f = kitCard('G3').fields[field]!;
-  const named = Object.values(f.named);
-  const left = f.measures.filter((m) => m.unit === unit && !named.includes(m.value)).map((m) => m.value);
-  const one = left[0];
-  if (one === undefined || left.some((v) => v !== one)) throw new Error(`the card G3 holds ${left.length === 0 ? 'no' : 'two'} unnamed measures in ${unit} in ${field}`);
-  return one;
-}
-
 function giantWallBreaker(ram: Kit['giant']['ram']): Kit['giant']['wallbreaker'] {
   return {
     name: 'Wall Breaker',
@@ -312,9 +280,11 @@ function giantWallBreaker(ram: Kit['giant']['ram']): Kit['giant']['wallbreaker']
     // PICK (card G3 gives its lane a width and a length and no depth of the body that hurts; l.650 "a travel
     // attack, the inherited Giant Ram's length and time"): the leading body is as deep as the Giant Ram's.
     deepL: ram.deepL,
-    fromL: unnamedOfG3('When', 'L'),
+    // "the rider is 3 L or more away" (ENEMIES-bosses.md l.647): the data's name (DV20).
+    fromL: kitNumber('G3', 'When', 'from_L'),
     ringR: kitCardNumber('G3', 'Tell', 'radius_L'),
-    ringS: unnamedOfG3('Strike', 's'),
+    // "the end ring hurts, Heavy, 0.15 s" (l.650): the data's name (DV20).
+    ringS: kitNumber('G3', 'Strike', 'ring_s'),
   };
 }
 

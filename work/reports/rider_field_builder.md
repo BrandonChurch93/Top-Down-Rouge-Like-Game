@@ -2,6 +2,105 @@
 
 Branch `agent/rider-field`. Labels: MEASURED (run here: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## Dec 3, 2026, 9:37 AM MT: B WAY OUT 3 3645f790, B DEATH MOMENT 2a0e3dd5 (main d2f4fe5b merged; DV20; 3A5; the keg on the standard; addendum 012)
+
+Main held: d2f4fe5b (T30 LANDED), by the merge df35e222 (no rebase, no force; the merge commit ends with the trailer). Main has since moved to f9595466 (addendum 012, kit/addenda alone): read whole, not merged (the lead has not said that main moved).
+
+### B WAY OUT 3 (3645f790): the two lines owed after t30
+
+- DV20: `src/sim/rider/way-out.ts` reads the probe's two numbers by name: `settingNumber('route_probe_step_s')` and `settingNumber('route_probe_directions')`. The read of the card's raw words (namedInLine, enemyCards) and its PICK are gone: one PICK fewer in the file (6 now).
+- 3A5: the four words are the contract's, read from '../contract/index' and re-exported: `WAY_OUT_OUTCOMES`, and the types `Laid` (the contract's LaidShape), `WayOut`, `WayOutOutcome`. `RiderWayOut` is gone from `src/sim/rider/index.ts`; the rider's object is `RiderModule & Required<Pick<RiderModule, 'shoveWay' | 'rise' | 'wayOut' | 'tellWayOut'>>`. No name a caller uses changes; no rule of the probe changes.
+- `tests/sim/rider/way-out.test.ts`: the probe's two numbers are asked by the data's names (and still by the line's words); the rider carries the two as a RiderModule; WAY_OUT_OUTCOMES is the contract's own list.
+
+### B DEATH MOMENT (2a0e3dd5): addendum 012, rule 4 (the lead's word of 9:30 AM MT)
+
+- Where it is counted today: nowhere; it has no length. The rider's step 12 (`death`, src/sim/rider/index.ts) on the tick of the lethal hit with no revive left, and the rider's `overlayInput` on the press of Fall, call `field.endRun('death')` at once: the run is settled in that step (receipt, run.phase 'defeat', run.end, runEnded route 'death', checkpoint 'end').
+- PICK (one new, in the head of tests/sim/rider/death-moment.test.ts; addendum 012 rule 4 names the length and the first tick and no clock): the rider and the field settle at that tick as before; the moment is counted in gate ticks from the step of runEnded by whoever opens Defeat (G). No rule, no hash and no replay moves. To undo: a phase of the run in which the world ticks on through the moment, a word of the contract (the lead rules).
+- `tests/sim/rider/death-moment.test.ts` (new; real loop, buildModules, both bed seeds). MEASURED: the lethal step and the step of the press of Fall each give one runEnded of route 'death', phase 'defeat', run.end.tick the tick of the lethal hit, and one checkpoint 'end' whose gateTick is that step's gate tick and one; in the steps after it no world tick runs, the world's clock stands, run.end stands, and state.run.gateTick rises by one a step. death_moment_s is not read: the data's sha with the nine settings has not come.
+- Rule 8 (the rear hoof point): nothing changed; the pick of src/sim/rider/index.ts stands as built.
+- Mailed to G (screens_app_builder) at 9:33 AM MT: the same, in one mail.
+
+### The keg on the standard (owed by the lead's mail of 9:02 AM MT)
+
+MEASURED on a scratch tree in /tmp/rf-trial, never pushed: my 3645f790 merged with J2's origin/agent/boss-2 416773f0 (which holds J2's part, 824e409d, and main d2f4fe5b); `npx vitest run` of one scratch file, 4 rides, 4 passed. The real loop, buildModules, the Warchief's own levels, the wave's clock put one tick before its fight (J2's tests/sim/boss/warlord-ride.ts: fightOf, AtTheStandard over the bed's EveryTickRider), both bed seeds. The measure's hand lays one keg under the rider on the first step at which the standard is a target.
+
+| Ride | Keg laid before tick | Hit at tick | The standard's body (id 2) | Event amount | The role's standardHp | Killed | Its id at the ride's end |
+|---|---|---|---|---|---|---|---|
+| plain, LA1.6, seed 20261202 | 242 | 242 | 352.044 to 334.4418, not gone | 17.6022 = maxHp x the boss's share | 352.044 to 334.4418 | 0 | 2 |
+| plain, LA1.6, seed 20261203 | 242 | 242 | the same | the same | the same | 0 | 2 |
+| strong, LA1.9, seed 20261202 | 242 | 242 | 496.188 to 471.3786, not gone | 24.8094 | 496.188 to 471.3786 | 0 | 2 |
+| strong, LA1.9, seed 20261203 | 242 | 242 | the same | the same | the same | 0 | 2 |
+
+The Warchief took the keg's hit on the same tick (293.37 plain, the share; 300 strong, the cap). The standard did not topple by it. The rides ended with the knight's fall (ticks 805, 886, 1355, 1290); no enemyKilled of the standard's body in any. The scratch test is not in the repo: it reads J2's files, which main does not hold yet.
+
+### MEASURED
+
+- On 3645f790 (9:15 to 9:35 AM MT): `nice -n 15 npm test`: plan-values check and tsc passed; vitest 572 files: 571 passed, 1 failed; tests 8809 passed, 1 failed, 47 skipped, 14 todo; 1164 s. The one red: tests/ui/carry.test.ts, "the carry writes nothing under pipeline/compose/ ...", a timeout at 120 s (G's file, the same file as the red of the lead's trial of t30; the machine was shared with the scratch rides). Not mine; STATED to be the clone's, not looked into.
+- On 2a0e3dd5 (one new test file over 3645f790, no line of src): `npx tsc --noEmit` clean; `npx vitest run tests/sim/rider tests/sim/field tests/engine-math.test.ts tests/no-clock.test.ts`: 40 files, 759 passed, 0 failed; `npm run build` passed. No whole run on 2a0e3dd5.
+
+### PICKS
+
+way-out.ts 6 (one fewer: the read of the raw words), death-moment.test.ts 1 (new). The others as they stood.
+
+### NOT DONE
+
+- Nothing of rule 4 beyond the test: who counts the moment is G's by my pick, or the contract's if the lead rules the other reading.
+- A test of the keg on the standard in the repo: when J2's part is on main.
+- Main f9595466 is not merged.
+
+## Dec 3, 2026, 9:01 AM MT: B KEG PART d24adc35 (a keg never kills a boss's part)
+
+Not ordered by the lead: a finding of J2 (boss_roles_builder) in my file, mailed to me at 8:49 AM MT, MEASURED by J2 in the real loop (LA1.6 and LA1.9, the Warchief's fight): a Powder Keg killed the Warchief's planted standard (form 'part' from J2's rev 824e409d; 'event' on main 7fcf9876), one enemyKilled with credit, stats.kills +1.
+
+- `src/sim/field/index.ts`, usePickup, the keg: a body of the form 'part' is sorted as the boss's: one hit through enemies.damage, never enemies.kill. The contract's word: src/sim/contract/types.ts l.449 to l.453 (B15), "hit like the boss", "never removes the body by its health".
+- PICK (one new, src/sim/field/index.ts, the keg): BALANCE-build.md l.124 names the elite, the giant, the boss and the lord, and no part; a part takes the boss's pair of keg_large_hit_by_class (a part whose hpClass is 'Lord' the lord's, by the line that sorts a lord). To undo: the word 'boss'.
+- `tests/sim/field/ground.test.ts`: a part and a lord's part on screen beside an ordinary body: the ordinary one is killed, the two parts take one hit each of the boss's and the lord's pair, none is killed.
+- Not changed: a body of the form 'event' or 'child' is killed as before (ordinary to l.124's words; nobody asked).
+
+MEASURED: `npx tsc --noEmit` clean; `npx vitest run tests/sim/rider tests/sim/field tests/engine-math.test.ts tests/no-clock.test.ts`: 39 files, 754 passed, 0 failed, 0 skipped; `npm run build` passed. The line put back: 1 test fails. No whole npm test on this rev (the last whole, on 2579b5e0, is one line of src and one test behind it).
+NOT DONE: no ride in the real loop of mine with a keg on the standard (J2's roles are not on my tree); UNKNOWN until J2's rev and this one stand on one tree.
+
+## Dec 3, 2026, 8:45 AM MT: B PILLAR 2579b5e0 (a Courtyard's pillars carry the class 'pillar')
+
+Main held: 7fcf9876 (no new merge; T30 has not landed by the lead's word).
+
+### The order
+
+The lead's mail of 8:26 AM MT: undo the word of src/sim/field/solids.ts l.166-171; a Courtyard's pillars carry the class 'pillar' (src/sim/contract/types.ts l.869).
+
+### What it holds
+
+- `src/sim/field/solids.ts`, `courtyardSolids`: the class is 'pillar'; the size is as before (prop_small_radius_L). The PICK is gone (the order settles it): one PICK fewer in that file.
+- `src/sim/field/solids.ts`, `clearSolids`: props only (PROP_CLASSES). Before, it cleared every solid in the circle; the pillars were 'small' and so props by their word. With the new word they must stay: src/sim/contract/modules.ts l.352, "a barrier, a wall, a pillar and a gate are no props of this rule"; BALANCE-feel.md l.326; LR71. No PICK: the contract says it. On an Open Field and a Bridge nothing changes (all their solids are props).
+- `tests/sim/field/pillars.test.ts`: every Courtyard level, both bed seeds: exactly courtyard_pillar_count solids, class 'pillar', radius prop_small_radius_L, the plan's places and order (the test that asked 'small' asks 'pillar': the order's change, nothing weakened); new: a clearing over the whole yard clears none and the eight block as before, with the Open Field twin.
+- `tests/sim/field/court-ride.test.ts` (new): the first Courtyard level, LA1.3 (MEASURED: the first row of the plan's level table whose map shape is the Walled Courtyard is level 3), both bed seeds, 60 s (3600 steps), src/sim/index.ts buildModules with the bed's every-tick rider. MEASURED: no throw; 3600 of 3600 steps both seeds, no end; all eight modules real (rider, field, weapons, enemies, director, boss, cards, chests); at every tick every solid of the state that is no barrier is a pillar at the plan's place.
+
+### Every reader of a solid's class under src/ (MEASURED: `rg -n "\.class\b|SolidClass|SOLID_ROW|PROP_CLASSES|SOLID_CLASSES" src`, the damage classes and the plan's class words left out)
+
+- src/sim/rider/stand.ts l.67 (mine): asks 'barrier' only; a pillar is as a small was.
+- src/sim/field/solids.ts clearSolids (mine): props only, see above.
+- src/sim/enemies/elites/play.ts l.219 (D2): asks 'wall' and 'barrier' only (shots end at walls, "never at field pillars"): a pillar is as a small was.
+- src/sim/contract/stubs.ts l.106 (A): the stub's clearSolids clears PROP_CLASSES only: takes it.
+- src/scenes/level/model.ts l.845 -> table.ts l.740-761 SOLID_ROW (F): has the row `pillar` (drawn as a small); kinds.ts l.294 SOLID_CLASSES holds it; dev/demo-state.ts l.172 lays one.
+- src/world/floors/solids.ts l.18, l.27, l.102: the class as a string, painters named by the classes that have frames; a class with none shows the scene's stand-in (STATED by the lead; no throw read).
+- No switch that throws or falls through on 'pillar' was found. tests/sim/integration/fills.ts l.128 (the bed) faults a cleared solid that is no prop: with clearSolids as it now is, none can be.
+
+### MEASURED
+
+- `npm test`, whole, 8:29 to 8:44 AM MT, on the tree before the mend below: plan-values passed, tsc clean, vitest 523 files: 522 passed, 1 failed; 8133 tests: 8065 passed, 1 failed, 46 skipped, 21 todo; 916 s. The one failure: tests/sim/field/solids.test.ts, "a Walled Courtyard holds its pinned pillars and no solid of a cell", a test of mine that asked the old word 'small' of a pillar. Mended in that test alone (it asks 'pillar' now, the order's change; `src` untouched after the whole run).
+- After the mend: `npx vitest run tests/sim/rider tests/sim/field tests/engine-math.test.ts tests/no-clock.test.ts`: 39 files, 753 passed, 0 failed, 0 skipped. `npx tsc --noEmit` clean. `npm run build` passed.
+- A second whole `npm test` on 2579b5e0, 8:45 to 9:00 AM MT: plan-values passed, tsc clean, vitest 523 files passed, 0 failed; 8133 tests: 8066 passed, 0 failed, 46 skipped, 21 todo; 873 s.
+- Bites (`python3 /tmp/bites3.py`, tests/sim/field): the word put back to 'small': 5 tests fail in 3 files; the clearing without its props-only line: 1 test fails.
+- The ride: see above (LA1.3, both bed seeds, 3600 of 3600 steps, no throw, no end; kills 151 and 130 at the end of the minute, 18 bodies alive: read once by a console line, not kept in the test).
+
+### PICKS
+
+One fewer: the PICK of courtyardSolids (src/sim/field/solids.ts) is undone by the order. None new.
+
+### NOT DONE
+
+- DV20's two names and 3A5's four types: after T30 lands.
+
 ## Dec 3, 2026, 7:55 AM MT: B WAY OUT 2 fee5eb1a (the cost, and one fault of rev 1 mended)
 
 The order: the lead's mail of 7:41 AM MT, "bring it under 1 ms if it costs no rule". It cost no rule. Main is 7fcf9876 as before (no new merge; origin/main reads 717d0290 by `git fetch`, not merged: no word of the lead yet).

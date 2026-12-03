@@ -28,7 +28,7 @@ const readPlan = (dir, byPath) => { for (const f of fs.readdirSync(path.join(ROO
 const flat = (rows) => rows.flatMap((r) => r.times_s);
 // The views readViews makes: every view but the ones made over the enemy cards (lib/attacks.mjs), the boss cards,
 // the text file's rows and the type roles (lib/extras.mjs; their tests are in extras.test.mjs).
-const { enemyAttacks: attacks, eliteAttacks: _eliteAttacks, behaviourAttacks: _behaviourAttacks, inheritedAttacks: _inheritedAttacks, kitNumbers: _kitNumbers, courtyardPillars: _courtyardPillars, lordFights: _lordFights, eliteBodies: _eliteBodies, landMults: _landMults, lordRules: _lordRules, eliteTrims: _eliteTrims, eliteTrimNumbers: _eliteTrimNumbers, bestiaryWords: _bestiaryWords, bestiaryClasses: _bestiaryClasses, runnerLands: _runnerLands, unlocks: _unlocks, picks: _picks, bossHelperCaps: helperCaps, relicCardLines: _cardLines, fieldNumberSizes: _numberSizes, ...viewsOfThePlan } = views;
+const { enemyAttacks: attacks, eliteAttacks: _eliteAttacks, behaviourAttacks: _behaviourAttacks, inheritedAttacks: _inheritedAttacks, landRuleAttacks: _landRuleAttacks, bossSignatures: _bossSignatures, kitNumbers: _kitNumbers, courtyardPillars: _courtyardPillars, lordFights: _lordFights, eliteBodies: _eliteBodies, landMults: _landMults, lordRules: _lordRules, eliteTrims: _eliteTrims, eliteTrimNumbers: _eliteTrimNumbers, bestiaryWords: _bestiaryWords, bestiaryClasses: _bestiaryClasses, runnerLands: _runnerLands, unlocks: _unlocks, picks: _picks, bossHelperCaps: helperCaps, relicCardLines: _cardLines, fieldNumberSizes: _numberSizes, ...viewsOfThePlan } = views;
 
 test('views: every view has its plan file and line; a view of a setting stands on the setting\'s own line', () => {
   assert.deepEqual(Object.keys(views).sort(), Object.keys(prov).sort());
@@ -500,7 +500,16 @@ test('views: a row of several names gives each number of its words its own name,
     const p0 = prov.prose.values[names[0]];
     assert.equal(p0.file, `${planDir}/${file}`);
     // the numbers of the plan's own words, in their order, are the values of the names in their order
-    const inWords = numbersIn(p0.words);
+    // (a row whose pattern holds <w> has a count the plan writes as a word: there the numbers are taken at the
+    // places of the pattern, a figure as it stands and a word by the list of the count words)
+    const atPlaces = () => {
+      const places = [...pattern.matchAll(/<n>|<w>/g)].map((m) => m[0]);
+      const re = new RegExp(pattern.split(/<n>|<w>/).map((part) => part.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).reduce((all, part, i) => all + (places[i - 1] === '<n>' ? '(\\d+(?:\\.\\d+)?)' : '([A-Za-z]+)') + part));
+      const m = re.exec(p0.words);
+      assert.ok(m, cell);
+      return places.map((place, i) => (place === '<n>' ? Number(m[i + 1]) : NUMBER_WORDS[m[i + 1].toLowerCase()]));
+    };
+    const inWords = pattern.includes('<w>') ? atPlaces() : numbersIn(p0.words);
     assert.deepEqual(names.map((n) => views.prose[n].value), inWords, cell);
     assert.equal(pattern.split(/<n>|<w>/).length - 1, names.length, cell);
     names.forEach((n, i) => {

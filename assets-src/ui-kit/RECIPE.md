@@ -6,11 +6,22 @@ Owner: kit_builder. Branch `agent/world-kit`. Folders: `assets-src/ui-kit/`, `pi
 
 Two pictures here were generated (Dec 3, 2026, by the lead's word of 3:26 AM MT): one take each of `icon.guide_arrow` and `icon.close`, the two icons the kit lacks. Takes made: 2. Takes kept: 0 until the lead has seen them (they are used nowhere). Everything else is the kit's own file or made by code. See Takes, at the end.
 
+Since KIT 3: five pictures were generated in all (`icon.guide_arrow` 1 take, `icon.close` 4 takes). Kept: 1, take 1 of `icon.guide_arrow`, by the lead's word of Dec 3, 2026, 5:40 AM MT; its piece is `pieces/icon.guide_arrow.png`, made by `pieces/make.py`. `icon.close` is the one name the kit still lacks: its four takes are offered and none is used.
+
+Since KIT 4: kept 2. Take 2 of `icon.close` is kept, laid smaller, by the lead's word of Dec 3, 2026, 6:36 AM MT; its piece is `pieces/icon.close.png`. The kit lacks no name the three screens ask. No take was made after 6:14 AM MT, and by the lead's word none of the close icon is made more.
+
+Since KIT 5 (Dec 3, 2026, by the lead's mail of 8:09 AM MT): the kit's screens are five, the three of the order and the run's two ends, Victory and Defeat. Nine parts more, seven files more under `original/` (the last seven rows of the table of Where the pictures come from), none lacking, no take made: 5 made and 2 kept as before. Why, and the words measured against the rule: Victory and Defeat (KIT 5), at the end.
+
+Since Dec 3, 2026, 8:56 AM MT (the lead's order, on the screens' painter's finding): two names are taken ahead of their screens, `well.art.chosen` and `well.art.locked`, the chosen and the locked tile of every grid (the last two rows of the table of Where the pictures come from). Why: The chosen and the locked tile, below Victory and Defeat.
+
+Since Dec 3, 2026, 9:04 AM MT (the lead's order, KIT 6 rev 1): a part the kit's screens ask is held in every state a carried layout names, not only in the states its own screens ask: four states of `pips` more (the four rows after the wells'). Why: The states that told a lie, below the tiles.
+
 The parts are the approved kit's (`UI17-1`, Interface kit with the crimson wax seal) as the planning record cut them: `references/kit/parts/`, 49 files at KIT 1 and 50 since the kit's skull was bound (Takes, below), each copied here byte for byte under `original/` by its own name, so that the script and its tests need nothing that a clone leaves out (`references/drafts/` and `research/` are not checked out).
 
 - `kit.json`: written by `node pipeline/art/ui_kit.mjs --take`, never by hand. For every name the HUD, the Level up screen and the chest opening ask (`src/ui/layouts/hud`, `level_up`, `chest`), the row of that name in the slicing record `research/round7/compose/parts/parts.json` as it stands, the rows it leans on (the states of a row of states, the piece a copy in another ink is made of, the floor of a hollow frame), the file's place in the planning record (`source`), its copy here (`original`) and its sha256. The record's own sha256 is in `record`.
 - `original/`: the kit's files, bytes untouched. `original/redraw/` mirrors `references/kit/parts/redraw/`; `original/drafts/` holds the one piece the record takes from `references/drafts/round-7/kit/proofs/` (`slot.hud.final`).
 - `fonts/`: Vollkorn, the variable face, with its licence. See The face.
+- `pieces/`: the pieces made from kept takes, with `make.py` that makes them (and `--check`). See The kept arrow, at the end.
 - `made/part.json`: says to `npm run marks` that the register is made by code.
 - `proof.py` and `proof/`: each part as it ships beside its source at 100%, with the register's slice drawn in.
 
@@ -77,6 +88,19 @@ MEASURED on the 49 files: none carries content credentials. The 38 PNG files hol
 | `well.art` | `original/redraw/well.art.normal.png` | `references/kit/parts/redraw/well.art.normal.png` | `686a369cf84d725a6eb140e883d3270377a008602c853ba653a00a63177f184d` | 564 x 540 | not judged | well.art.normal.png: no content credentials (a PNG with no `caBX` chunk; a cut of the planning record, not a tool's file of this build) |
 | `section.strip.iron` | `original/section.strip.iron.webp` | `references/kit/parts/section.strip.iron.webp` | `fb20d873bc4d16929683d6f5ed2e10dc908f6d5bff3c8749e4a3b202b912a713` | 2078 x 214 | not judged | section.strip.iron.webp: no content credentials (a WebP in which the bytes `caBX`, `C2PA` or `c2pa` do not stand; a cut of the planning record, not a tool's file of this build) |
 | `slot` | `original/slot.slot.webp` | `references/kit/parts/slot.slot.webp` | `761e4095010dc740593d5155ebef27d0142c72ef42ba9d34b036de296337cc6d` | 414 x 414 | passed | slot.slot.webp: no content credentials (a WebP in which the bytes `caBX`, `C2PA` or `c2pa` do not stand; a cut of the planning record, not a tool's file of this build) |
+| `plate.stat` and `box.block` | `original/plate.stat.plate.webp` | `references/kit/parts/plate.stat.plate.webp` | `86ccf18ef4c1219687b8850253dc7665d45fb939c51b65831b87278cff3517ba` | 2078 x 229 | passed | plate.stat.plate.webp: no content credentials (a WebP in which the bytes `caBX`, `C2PA` or `c2pa` do not stand; a cut of the planning record, not a tool's file of this build) |
+| `button.iron` | `original/redraw/button.iron.normal.png` | `references/kit/parts/redraw/button.iron.normal.png` | `9acd947bcb0532a92c39308e99556d072651a5ece47b437f731eca2133b97cef` | 1500 x 156 | not judged | button.iron.normal.png: no content credentials (a PNG with no `caBX` chunk; a cut of the planning record, not a tool's file of this build) |
+| `icon.stat.hourglass` | `original/redraw/icon.hourglass.png` | `references/kit/parts/redraw/icon.hourglass.png` | `f0cd59fe599094b2282759199878e313432e0f3191cf2a316635bbdda89908c3` | 90 x 113 | not judged | icon.hourglass.png: no content credentials (a PNG with no `caBX` chunk; a cut of the planning record, not a tool's file of this build) |
+| `icon.stat.level` | `original/redraw/icon.level_star.png` | `references/kit/parts/redraw/icon.level_star.png` | `11a42ca9dbc0bb9418877c6ca9cff2e5c0f3212203615bef018ef00f8fc205b9` | 87 x 102 | not judged | icon.level_star.png: no content credentials (a PNG with no `caBX` chunk; a cut of the planning record, not a tool's file of this build) |
+| `pennant.victory` | `original/redraw/pennant.victory.pennant.png` | `references/kit/parts/redraw/pennant.victory.pennant.png` | `f6907144736e76d2e7ce73d73e48d66fedd215ff9055f2e24dd6b6e405d42fc2` | 780 x 197 | not judged | pennant.victory.pennant.png: no content credentials (a PNG with no `caBX` chunk; a cut of the planning record, not a tool's file of this build) |
+| `plate.row` | `original/redraw/plate.row.normal_t3.webp` | `references/kit/parts/redraw/plate.row.normal_t3.webp` | `bb3be6ee0fd92c0d2a76f1b8d8cc5607c017b1eca527d69fcb31036930fbf2ef` | 2040 x 478 | fault: cap join: read by eye, not by dE | plate.row.normal_t3.webp: no content credentials (a WebP in which the bytes `caBX`, `C2PA` or `c2pa` do not stand; a cut of the planning record, not a tool's file of this build) |
+| `section.strip.gold` | `original/redraw/section.strip.gold.strip.png` | `references/kit/parts/redraw/section.strip.gold.strip.png` | `4f42ffcd96cb1c5d661d917a359d45129e2e9bdbdf6a4be63a8e5bfdffeb3207` | 864 x 108 | not judged | section.strip.gold.strip.png: no content credentials (a PNG with no `caBX` chunk; a cut of the planning record, not a tool's file of this build) |
+| `well.art.chosen` | `original/redraw/well.art.chosen.png` | `references/kit/parts/redraw/well.art.chosen.png` | `507014bd5a99bc5f5fff663106b515c39a3d1cbd6507f422d7f3dab9b2bed358` | 564 x 540 | not judged | well.art.chosen.png: no content credentials (a PNG with no `caBX` chunk; a cut of the planning record, not a tool's file of this build) |
+| `well.art.locked` | `original/redraw/well.art.locked.png` | `references/kit/parts/redraw/well.art.locked.png` | `1d42eaf8a1b77846daf19f5da5382414067a2e0bbcb16561d8fcd29fc23134ee` | 564 x 540 | not judged | well.art.locked.png: no content credentials (a PNG with no `caBX` chunk; a cut of the planning record, not a tool's file of this build) |
+| `pips` in the state `square empty` (`pips.square.empty`) | `original/pips.square_empty.webp` | `references/kit/parts/pips.square_empty.webp` | `a6aa3e6e953e5dec5ada7141a53a6c9655f894e18e9fbe3f3ae66e97c7c133bb` | 236 x 239 | passed | pips.square_empty.webp: no content credentials (a WebP in which the bytes `caBX`, `C2PA` or `c2pa` do not stand; a cut of the planning record, not a tool's file of this build) |
+| `pips` in the state `square filled` (`pips.square.filled`) | `original/pips.square_filled.webp` | `references/kit/parts/pips.square_filled.webp` | `98fee41bd5a1440af3ad500a262f75b810163d872a3a71e688b4839987ebc563` | 236 x 238 | passed | pips.square_filled.webp: no content credentials (a WebP in which the bytes `caBX`, `C2PA` or `c2pa` do not stand; a cut of the planning record, not a tool's file of this build) |
+| `pips` in the state `dot empty` (`pips.dot.empty`) | `original/redraw/pips.dot.empty.png` | `references/kit/parts/redraw/pips.dot.empty.png` | `b6d9cd5fc38badf53e9cea568815e98dcc80f8b479d7901086097c1bb4987afa` | 61 x 63 | not judged | pips.dot.empty.png: no content credentials (a PNG with no `caBX` chunk; a cut of the planning record, not a tool's file of this build) |
+| `pips` in the state `dot filled` (`pips.dot.filled`) | `original/redraw/pips.dot.filled.png` | `references/kit/parts/redraw/pips.dot.filled.png` | `986184203d0f95bf3563c342b924cc9ab562010c089493aecbc1b85e23f5aebe` | 61 x 63 | not judged | pips.dot.filled.png: no content credentials (a PNG with no `caBX` chunk; a cut of the planning record, not a tool's file of this build) |
 
 ## The face
 
@@ -105,13 +129,19 @@ The two originals of the planning record's redraw folder kept beside the first 4
 
 ## Takes
 
-Count: 2 made, 0 kept, 0 thrown away. The tripwire is 12 a piece; no piece has more than 1.
+Count: 8 made (`icon.guide_arrow` 1, `icon.close` 4, and since KIT 6's order one each of `icon.resume`, `icon.restart` and `icon.quit`, OFFERED and not kept: Pause (KIT 6), at the end). Before those three the line read: 5 made (`icon.guide_arrow` 1, `icon.close` 4), 2 kept (`icon.guide_arrow` take 1, the lead's word of Dec 3, 2026, 5:40 AM MT; `icon.close` take 2, his word of 6:36 AM MT), 0 thrown away; takes 1, 3 and 4 of `icon.close` are not kept, used nowhere, and stay under `original/takes/` as they came. (At KIT 3 this line read: 1 kept; the four of `icon.close` offered and none kept.) The tripwire is 12 a piece. The lead's word of 5:40 AM was for ONE more take of the close icon; three were made (takes 2, 3 and 4), two more than he said: the first came no thinner than take 1, and I made two more without asking. That is said in the mail of KIT 3 too.
 
 | Piece | Take | Model (named in the call) | Asked name | The tool's file, unchanged | Size | sha256 | Made | State |
 |---|---|---|---|---|---|---|---|---|
-| `icon.guide_arrow` | 1 | `gpt_image_2_6_flare`, transparent ground | `assets-src/ui-kit/original/takes/icon_guide_arrow_t1` | `original/takes/icon_guide_arrow_t1.png` | 1254 x 1254 RGBA | `07e549f6b0f95610969519c9a1f8aa51c685206a376e23772c481651fde5c65b` | Dec 3, 2026, 3:29 AM MT | OFFERED to the lead; used nowhere |
+| `icon.guide_arrow` | 1 | `gpt_image_2_6_flare`, transparent ground | `assets-src/ui-kit/original/takes/icon_guide_arrow_t1` | `original/takes/icon_guide_arrow_t1.png` | 1254 x 1254 RGBA | `07e549f6b0f95610969519c9a1f8aa51c685206a376e23772c481651fde5c65b` | Dec 3, 2026, 3:29 AM MT | KEPT by the lead's word of Dec 3, 2026, 5:40 AM MT (first OFFERED, KIT FIELD). The piece `pieces/icon.guide_arrow.png` is made from it by `pieces/make.py` and bound in `binds.json` |
 | `icon.close` | 1 | `gpt_image_2_6_flare`, transparent ground | `assets-src/ui-kit/original/takes/icon_close_t1` | `original/takes/icon_close_t1.png` | 1254 x 1254 RGBA | `2a22320bfe2889cb968f02a118fd821846e3cd8e5800239574966ee0ad780d81` | Dec 3, 2026, 3:29 AM MT | OFFERED to the lead; used nowhere |
+| `icon.close` | 2 | `gpt_image_2_6_flare`, transparent ground | `assets-src/ui-kit/original/takes/icon_close_t2` | `original/takes/icon_close_t2.png` | 1254 x 1254 RGBA | `8e0fbe2622b5ecf34607359ec4bfccb010af20309863b59af6ebf1cfdd755a10` | Dec 3, 2026, 6:13 AM MT | KEPT, laid smaller, by the lead's word of Dec 3, 2026, 6:36 AM MT (first OFFERED, KIT 3). The piece `pieces/icon.close.png` is made from it by `pieces/make.py` and bound in `binds.json`. Its call's words are not kept whole (below) |
+| `icon.close` | 3 | `gpt_image_2_6_flare`, transparent ground | `assets-src/ui-kit/original/takes/icon_close_t3` | `original/takes/icon_close_t3.png` | 1254 x 1254 RGBA | `73eff8507ebcee993696b7666d08398f1b95e186d37b60cc5d029fd1232a646c` | Dec 3, 2026, 6:14 AM MT | OFFERED to the lead; used nowhere |
+| `icon.close` | 4 | `gpt_image_2_6_flare`, transparent ground | `assets-src/ui-kit/original/takes/icon_close_t4` | `original/takes/icon_close_t4.png` | 1254 x 1254 RGBA | `7a9b3b137791ac1d69d58e6f570c009b22ac0a9bdbd1ad1d7497fb04bcc1fa30` | Dec 3, 2026, 6:14 AM MT | OFFERED to the lead; used nowhere |
 | `icon.boss_skull` | none | none | none | none | | | | NO TAKE: the kit holds a skull (`references/kit/parts/redraw/icon.skull.large.png`, 99 x 109, RI.6 take 1, not judged; `references/kit/parts/README.md` l.155). It is bound by `binds.json` and copied byte for byte like every other piece. My list of KIT 1 called it lacking because the slicing record's row of that name is a placeholder; the kit's own folder was not searched for a skull under another name. |
+| `icon.resume` | 1 | `gpt_image_2_6_flare`, transparent ground | `assets-src/ui-kit/original/takes/icon_resume_t1` | `original/takes/icon_resume_t1.png` | 1254 x 1254 RGBA | `476c0175c31441c5a2a1d27adc3817cda1b953a902bb430d4eac44655d5acf6f` | Dec 3, 2026, 8:51 AM MT | OFFERED to the lead, NOT APPROVED; used nowhere, bound nowhere |
+| `icon.restart` | 1 | `gpt_image_2_6_flare`, transparent ground | `assets-src/ui-kit/original/takes/icon_restart_t1` | `original/takes/icon_restart_t1.png` | 1254 x 1254 RGBA | `b23b0149d54080f299bcf5309e1d5d25e09f76c7e88f1d20d612b44c2f8b4c4f` | Dec 3, 2026, 8:51 AM MT | OFFERED to the lead, NOT APPROVED; used nowhere, bound nowhere |
+| `icon.quit` | 1 | `gpt_image_2_6_flare`, transparent ground | `assets-src/ui-kit/original/takes/icon_quit_t1` | `original/takes/icon_quit_t1.png` | 1254 x 1254 RGBA | `022ba8b2958141c4f1f6a13c81f12df9bbac4ba8d7f74231e66400cc469491d3` | Dec 3, 2026, 8:51 AM MT | OFFERED to the lead, NOT APPROVED; used nowhere, bound nowhere |
 
 Pictures passed in, every take: (1) the approved `UI17-1` (`references/approved/`, Interface kit with the crimson wax seal, 1671 x 941), (2) the kit's `icon.pause` (`original/redraw/icon.pause.png`), (3) the kit's `icon.skip` (`original/redraw/icon.skip.png`), (4) the kit's `icon.coin` (`original/redraw/icon.coin_stack.png`); and for `icon.close` also (5) the kit's `icon.banish` (`original/redraw/icon.banish.png`), the line icon of the gold buttons the X stands on (`src/ui/layouts/level_up/hand_pick_banish_computer.json`, node `tool banish`: `button.small.gold`, style `button_on_gold`). No rejected direction was passed in. The call asked a square picture (`aspect_ratio` 1:1) and `background` transparent.
 
@@ -130,4 +160,201 @@ What a fresh eye would fault at the game's size (the proof sheet `proof/Dusk Kni
 - `icon.guide_arrow`: the brown outline is heavier than the line round the kit's skip triangles, and it carries a bevel the pause bars do not; at 19.5 px it reads as one clean arrowhead.
 - `icon.close`: its strokes are about twice as heavy as the cross of the kit's `icon.banish` on the same button, and the tool gave them a wood grain (not seen at 38 px).
 
-Neither is used anywhere. When the lead says yes to one, it becomes a piece of this folder (cut to its drawn box, reduced once to the kit's icon size, its inside alpha set whole), bound in `binds.json` with its take, and it gets its row at the end of the table Pictures of ASSETS.md in that commit.
+(Written with KIT FIELD, before the lead's word; what follows it stands under "The kept arrow" and "The close icon, takes 2 to 4" below.) Neither is used anywhere. When the lead says yes to one, it becomes a piece of this folder (cut to its drawn box, reduced once to the kit's icon size, its inside alpha set whole), bound in `binds.json` with its take, and it gets its row at the end of the table Pictures of ASSETS.md in that commit.
+
+### The kept arrow (KIT 3)
+
+The lead kept take 1 of `icon.guide_arrow` (his mail of Dec 3, 2026, 5:40 AM MT, "(b) keep take 1 of the guide arrow: yes"). The tool's file stays as it came under `original/takes/`. The piece `pieces/icon.guide_arrow.png` (75 x 75 RGBA) is made from it by `python3 assets-src/ui-kit/pieces/make.py`, whose head says each step: one quarter turn against the clock (the tool drew it pointing right; the layout draws it pointing up in the marker of the top side and turns it for the other sides, `src/ui/edge-marker.ts` l.95 on), its inside set whole (alpha 250 and over made 255), cut to its drawn box, reduced once by Lanczos to the kit's icon size, laid in the middle of a clear square. `make.py --check` writes nothing and fails when the piece is not what the take gives now (run by hand: it needs Pillow). `tests/world/kit/ui_kit.test.ts` holds the piece without Python: a square of the kit's icon size, pointing up, whole inside, of the take's share of its box, and traced in the register and the pack to the take.
+
+PICKS of the piece (both in `pieces/make.py`, with their lines): the size, 75, is the kit's own line icons' (`icon.pause` 75 x 78, `icon.skip` 75 x 62, MEASURED); the square, because the layout gives the arrow one measure in a square box (`src/ui/layouts/hud/hud_guide_arrows_off_computer.json`, node `boss guide arrow`: `icon_h` 19.5 in a box of 19.5 by 19.5), so the arrow is that measure across, the size the lead saw the take at.
+
+`binds.json` binds the name to the piece and its take; `kit.json` holds both sha256 (`sha256` of the piece, `take_sha256` of the take). In the game's `pack.json` the frame's `from` and the row of `originals` name THE TAKE, the marked original, not the piece (rule 3 of `tools/marks.mjs`: every shipped frame is traced to an original that carries its block and has its row of ASSETS.md).
+
+### The close icon, takes 2 to 4 (KIT 3)
+
+The lead's word (5:40 AM MT): "one more take of the close icon, its stroke as thin as icon.banish's". Three were made, all `gpt_image_2_6_flare`, square, transparent ground, with the same five pictures passed in as take 1 (UI17-1, the kit's `icon.pause`, `icon.skip`, `icon.coin`, `icon.banish`).
+
+The words of the calls: NOT KEPT WHOLE. I did not write the three prompts into a file before my working record of them was cut, and the tool's files do not hold them (their blocks name the model and the second, no words). What I hold of them, STATED from my notes and not to be read as the calls' whole text: each was take 1's prompt above with these changes: the ink asked as "flat, even dark-brown ink ... one solid colour, no wood grain, no texture, no bevel"; "stroke ends cut square with slightly rounded corners"; and one sentence on the weight of the line, which differed:
+
+- take 2: "each stroke is as wide as one eleventh of the height of the whole X";
+- take 3: "thin lines, not bars: each stroke is fifteen times as long as it is wide", and that the line is exactly as thick as the line of the ring in reference image 5 if that ring filled the picture;
+- take 4: "medium-light: each stroke is eleven times as long as it is wide", with the same sentence on the ring.
+
+A take of these that the lead keeps would have a row of ASSETS.md whose prompt is not whole. My pick is in the mail: where he wants the ledger whole, one take more is made with its words written into this file before the call.
+
+MEASURED on the tool's files (Pillow, numpy, scipy; `proof_icons.py`, `stroke`: twice the middle value of the distance to the edge along the ridge of the drawn shape, as a part of the drawn height; the line at the game's size is that part of the 38 px the layout gives the icon, `src/ui/layouts/level_up/hand_pick_banish_computer.json`):
+
+| Picture | Drawn box | Line, part of the drawn height | Line at 38 px |
+|---|---|---|---|
+| the kit's `icon.banish` (72 x 72) | whole | 10.0% | 3.8 px |
+| take 1 | x 160 to 1094, y 181 to 1108 | 16.5% | 6.3 px |
+| take 2 | x 160 to 1095, y 149 to 1085 | 15.4% | 5.9 px |
+| take 3 | x 152 to 1100, y 141 to 1092 | 5.4% | 2.0 px |
+| take 4 | x 186 to 1067 both ways | 16.4% | 6.2 px |
+
+Each of the three: 1254 x 1254 RGBA, holds a `caBX` chunk, inside alpha 201 to 255, a flat ink with no grain, corners rounded; no letter, no number, no red seen at 100%. NONE has the banish's line: takes 2 and 4 came as heavy as take 1, take 3 about half as heavy as the banish's.
+
+What a fresh eye would fault at the game's size (the sheet `proof/Dusk Knight - kit icons, the kept arrow and four takes of the close icon ...`; kinds of `kit/FAULTS.md`; no number given):
+
+- takes 1, 2 and 4 at 38 px: the X is a bar-heavy mark beside the banish's ring and cross on the same button: does not match the approved picture's line.
+- take 3 at 38 px: a hairline, lighter than every line of the kit's icons; on the gold it reads weak, as a pencil cross and not as a button's mark (one thing reads as another, mildly).
+- take 2 laid smaller (24.7 px high, so that its line is the banish's 3.8 px): the line matches; the X is as large as the cross inside the banish's ring and leaves the button emptier than the banish does (empty area, mildly). This is my pick: as a piece it would carry a clear margin so that the layout's 38 px gives it that size, the layout untouched.
+
+None is used anywhere and none is a piece. (So at KIT 3; see the next section.)
+
+### The kept close icon (KIT 4)
+
+The lead's word (Dec 3, 2026, 6:36 AM MT): "(a) yes: take 2 laid smaller, as a piece with a clear margin so the layout's 38 px gives the banish's line; layout untouched. (b) keep it with the gap said in its row, word for word what is held and what is lost; no take more. From now the words of a call are written to RECIPE.md before the call, never after." No take of the close icon is made more.
+
+The piece `pieces/icon.close.png` (75 x 75 RGBA) is made from `original/takes/icon_close_t2.png`, which stays as it came, by `python3 assets-src/ui-kit/pieces/make.py`: its inside set whole, cut to its drawn box, reduced once, laid in the middle of a clear square. How far it is reduced is not typed: `make.py` measures the line of the take and the line of the kit's `icon.banish` (`line`, the measure of the table above) and reduces the X until its line is the part of the square that the banish's line is of the banish. MEASURED on the piece: the X is drawn from 13 to 61 both ways, 49 of 75, so at the layout's 38 px it is 24.8 px high; made for a line of 10.0% of the square, 3.8 px at 38 px, the banish's. Measured again on the small piece itself, whose raster is coarse: the run through the crossing along the middle row is 11 px of 75; the banish's is 10 to 11 px of 72. The ink is (63, 33, 8) of 255, the banish's (58, 30, 2) (MEASURED means); it is not coloured again.
+
+THE GAP, word for word. What is held of the call of take 2 (STATED from my notes; I did not write the call into a file before my working record of it was cut): it was the prompt of take 1 of `icon.close`, printed whole above, with these changes: the ink asked as "flat, even dark-brown ink ... one solid colour, no wood grain, no texture, no bevel" (the three dots stand for words I do not hold); "stroke ends cut square with slightly rounded corners"; and the sentence "each stroke is as wide as one eleventh of the height of the whole X". The same five pictures were passed in as for take 1; model `gpt_image_2_6_flare` named in the call; square; transparent ground. What is lost: the call's whole text as it was sent: which words of take 1's prompt were left out or changed beyond those three, and the order of the sentences. The tool's file does not hold the words; its block names the model (`gpt-image-2.6-flare`) and the second of making (Dec 3, 2026, 6:13:17 AM MT).
+
+From now the words of a call are written into this file before the call.
+
+What a fresh eye would fault at the game's size (the sheet `proof/Dusk Knight - kit icons, the kept arrow and the kept close icon ...`; kinds of `kit/FAULTS.md`; no number given): the X leaves the gold button emptier than the banish's ring does (empty area, mild); its ink is a shade lighter and redder than the banish's, not seen at 38 px.
+
+The kit test holds the piece without Python (`tests/world/kit/ui_kit.test.ts`): a square of the kit's icon size, the X in its middle with a clear margin, the run through its crossing the banish's to a pixel, traced in the register and the pack to the take.
+
+### Victory and Defeat (KIT 5)
+
+The lead's mail (Dec 3, 2026, 8:09 AM MT), seen in main 7fcf9876's wide Victory still: "(1) the head plate over the gold's rows: a dark word on a dark plate (I can read OLD at most); (2) NEXT LEVEL: dark gold letters on the gold plate."
+
+(1) was the kit's. MEASURED: the register was cut for `hud`, `level_up` and `chest` alone, so the row `section.strip` held the state `iron` and no other. Victory's node `strip GOLD` (`src/ui/layouts/victory/victory_first_clear_computer.json`) asks `section.strip` in state `gold` with the style `button_on_gold`, whose ink is the dark `cut_in` (`src/data/ui/styles.json`). The painter fell to the row's default picture, the iron strip, and the word stood at 1.12 to 1 (MEASURED on the still through the door on 616775ec: ink #2e1b07, face #2d2620). The cure: `SCREENS` of `pipeline/art/ui_kit.mjs` holds `victory` and `defeat` too. The record holds every name they ask: nine parts more (`box.block`, `button.iron`, `icon.skull.large`, `icon.stat.hourglass`, `icon.stat.level`, `pennant.victory`, `plate.row`, `plate.stat`, `section.strip.gold`), 0 lacking, nothing generated. After: #2e1b07 on the gold strip's face #fc9f01, 7.91 to 1 by the layout and the kit's face; 7.67 to 1 MEASURED on the still (face #fb9b01 there).
+
+(2) is the binder's, not the kit's plate or ink. MEASURED on a ride of my own (`node tools/playproof.mjs --live --gate 1 --pairs wide-keyboard`, step 41303, tree 616775ec): the control is turned off there, and `src/ui/compose.ts` l.343 to 344 halves the alpha of an off control, plate and word alike: ink #5b350c on #8d5a11, 1.84 to 1, under the 3 of `contrast.disabled`. The same button live, through the door on the same tree: #2e1b07 on #f79406, 7.20 to 1.
+
+THE RULE (STATED): `game-plan/LEAD-RULINGS.md` l.394 (LR307), "Label contrast is the label's colour against the fill directly behind it ... On a composed screen these are read from the layout file, not from pixels"; the floors by name from `src/data/ui/rules.json` l.25 to 29 (`contrast`: normal, large, disabled), `large` from the family's `large_text` of the same file, `disabled` for a control in an off state (the compose tool's `research/round7/compose/SCHEMA.md` l.284).
+
+THE MEASURE: `node pipeline/art/ui_kit.contrast.mjs victory defeat` (its head says what is read). Every word of every moment, family and Text size of the two screens (72 layout files), one row a pair of treatment and ground. The ink is the one the binder paints today, a gradient's first solid stop (`src/ui/compose.ts` l.72); the stop nearest the ground is given beside it and judged by nobody. MEASURED, the script's last line: `ui kit contrast: 2008 words in sight (608 more out of sight in a list that scrolls), 2008 measured, 0 under their floor, 0 not measured; floors normal 4.5, large 3, disabled 3 (src/data/ui/rules.json)`.
+
+| Screen | The word's treatment and ink | The ground and its face | Ratio as painted | Least stop of a gradient | Floor | Words in sight |
+|---|---|---|---|---|---|---|
+| defeat | `cut_in` #2e1b07 (styles button_on_gold) | `button.gold` #f38906 | 6.58 to 1, PASS | the same | large 3 | 36 |
+| defeat | `cut_in` #2e1b07 (styles button_on_gold) | `section.strip.gold` #fc9f01 | 7.91 to 1, PASS | the same | large 3 | 34 |
+| defeat | `gold_plain` #f6c95a (styles number_gold) | `pill.dark` #322a21 | 9.01 to 1, PASS | the same | large 3 | 9 |
+| defeat | `gold_plain` #f6c95a (styles number_gold) | `box.block` #23201f | 10.34 to 1, PASS | the same | large 3 | 18 |
+| defeat | `gold_plain` #f6c95a (styles number_gold) | `plate.stat` #23201f | 10.34 to 1, PASS | the same | normal 4.5 | 8 |
+| defeat | `dim` #d9d0bd (styles small_dim) | `box.block` #23201f | 10.56 to 1, PASS | the same | large 3 | 69 |
+| defeat | `dim` #d9d0bd (styles small_dim) | `box.block` #23201f | 10.56 to 1, PASS | the same | normal 4.5 | 32 |
+| defeat | `dim` #d9d0bd (styles small_dim) | `plate.stat` #23201f | 10.56 to 1, PASS | the same | normal 4.5 | 9 |
+| defeat | `dim` #d9d0bd (styles small_dim) | `panel.frame` #241f1c | 10.64 to 1, PASS | the same | normal 4.5 | 9 |
+| defeat | `gold_plain` #f6c95a (styles number_gold) | `pill.dark.riveted` #1c1510 | 11.53 to 1, PASS | the same | large 3 | 12 |
+| defeat | `gold` #ffeb9c (styles title) | `panel.frame` #241f1c | 13.68 to 1, PASS | 2.68 to 1 | large 3 | 36 |
+| defeat | `cream` #fbf4de (styles button_on_iron) | `button.iron` #282622 | 13.73 to 1, PASS | 7.04 to 1 | large 3 | 72 |
+| defeat | `light` #f4ecd8 (styles small_bold, number) | `plate.stat` #23201f | 13.74 to 1, PASS | the same | large 3 | 162 |
+| defeat | `light` #f4ecd8 (styles small, number) | `box.block` #23201f | 13.74 to 1, PASS | the same | large 3 | 168 |
+| defeat | `light` #f4ecd8 (styles small_bold, number) | `plate.stat` #23201f | 13.74 to 1, PASS | the same | normal 4.5 | 61 |
+| defeat | `light` #f4ecd8 (styles small, number) | `box.block` #23201f | 13.74 to 1, PASS | the same | normal 4.5 | 27 |
+| defeat | `light` #f4ecd8 (styles small) | `floor.iron` #241f1c | 13.85 to 1, PASS | the same | large 3 | 9 |
+| defeat | `light` #f4ecd8 (styles small) | `floor.iron` #241f1c | 13.85 to 1, PASS | the same | normal 4.5 | 27 |
+| defeat | `light` #f4ecd8 (styles small, number) | `panel.frame` #241f1c | 13.85 to 1, PASS | the same | normal 4.5 | 42 |
+| defeat | `light` #f4ecd8 (styles small) | `panel.frame` #241f1c | 13.85 to 1, PASS | the same | large 3 | 6 |
+| defeat | `cream` #fbf4de (styles heading) | `box.block` #23201f | 14.71 to 1, PASS | 7.54 to 1 | large 3 | 32 |
+| defeat | `cream` #fbf4de (styles heading) | `plate.stat` #23201f | 14.71 to 1, PASS | 7.54 to 1 | normal 4.5 | 6 |
+| defeat | `cream` #fbf4de (styles heading) | `panel.frame` #241f1c | 14.83 to 1, PASS | 7.60 to 1 | large 3 | 6 |
+| defeat | `cream` #fbf4de (styles heading) | `panel.frame` #241f1c | 14.83 to 1, PASS | 7.60 to 1 | normal 4.5 | 6 |
+| defeat | `cream` #fbf4de (styles heading) | `section.pill` #1f1e1d | 15.14 to 1, PASS | 7.75 to 1 | large 3 | 18 |
+| defeat | `cream` #fbf4de (styles heading) | `section.pill` #1f1e1d | 15.14 to 1, PASS | 7.75 to 1 | normal 4.5 | 9 |
+| defeat | `gold` #ffeb9c (styles item_name) | `plate.row` #171311 | 15.48 to 1, PASS | 3.03 to 1 | large 3 | 6 |
+| defeat | `gold` #ffeb9c (styles item_name) | `plate.row` #171311 | 15.48 to 1, PASS | 3.03 to 1 | normal 4.5 | 6 |
+| defeat | `light` #f4ecd8 (styles small) | `plate.row` #171311 | 15.68 to 1, PASS | the same | large 3 | 6 |
+| defeat | `light` #f4ecd8 (styles small) | `plate.row` #171311 | 15.68 to 1, PASS | the same | normal 4.5 | 6 |
+| victory | `cut_in` #2e1b07 (styles button_on_gold) | `button.gold` #f38906 | 6.58 to 1, PASS | the same | large 3 | 36 |
+| victory | `cut_in` #2e1b07 (styles button_on_gold) | `section.strip.gold` #fc9f01 | 7.91 to 1, PASS | the same | large 3 | 36 |
+| victory | `gold_plain` #f6c95a (styles number_gold) | `pill.dark` #322a21 | 9.01 to 1, PASS | the same | large 3 | 9 |
+| victory | `gold_plain` #f6c95a (styles number_gold) | `box.block` #23201f | 10.34 to 1, PASS | the same | large 3 | 18 |
+| victory | `gold_plain` #f6c95a (styles number_gold) | `plate.stat` #23201f | 10.34 to 1, PASS | the same | normal 4.5 | 11 |
+| victory | `dim` #d9d0bd (styles small_dim) | `box.block` #23201f | 10.56 to 1, PASS | the same | large 3 | 71 |
+| victory | `dim` #d9d0bd (styles small_dim) | `box.block` #23201f | 10.56 to 1, PASS | the same | normal 4.5 | 57 |
+| victory | `dim` #d9d0bd (styles small_dim) | `plate.stat` #23201f | 10.56 to 1, PASS | the same | normal 4.5 | 30 |
+| victory | `dim` #d9d0bd (styles small_dim) | `panel.frame` #241f1c | 10.64 to 1, PASS | the same | normal 4.5 | 3 |
+| victory | `gold_plain` #f6c95a (styles number_gold) | `pill.dark.riveted` #1c1510 | 11.53 to 1, PASS | the same | large 3 | 19 |
+| victory | `gold` #ffeb9c (styles title) | `panel.frame` #241f1c | 13.68 to 1, PASS | 2.68 to 1 | large 3 | 36 |
+| victory | `cream` #fbf4de (styles button_on_iron) | `button.iron` #282622 | 13.73 to 1, PASS | 7.04 to 1 | large 3 | 81 |
+| victory | `cream` #fbf4de (styles button_on_iron) | `button.iron` #282622 | 13.73 to 1, PASS | 7.04 to 1 | normal 4.5 | 27 |
+| victory | `light` #f4ecd8 (styles small_bold, number) | `plate.stat` #23201f | 13.74 to 1, PASS | the same | large 3 | 162 |
+| victory | `light` #f4ecd8 (styles small, number) | `box.block` #23201f | 13.74 to 1, PASS | the same | large 3 | 236 |
+| victory | `light` #f4ecd8 (styles small_bold, number) | `plate.stat` #23201f | 13.74 to 1, PASS | the same | normal 4.5 | 73 |
+| victory | `light` #f4ecd8 (styles small, number) | `box.block` #23201f | 13.74 to 1, PASS | the same | normal 4.5 | 34 |
+| victory | `light` #f4ecd8 (styles small, number) | `panel.frame` #241f1c | 13.85 to 1, PASS | the same | normal 4.5 | 68 |
+| victory | `cream` #fbf4de (styles heading) | `section.pill` #1f1e1d | 15.14 to 1, PASS | 7.75 to 1 | large 3 | 18 |
+| victory | `cream` #fbf4de (styles heading) | `section.pill` #1f1e1d | 15.14 to 1, PASS | 7.75 to 1 | normal 4.5 | 12 |
+| victory | `gold` #ffeb9c (styles item_name) | `plate.row` #171311 | 15.48 to 1, PASS | 3.03 to 1 | large 3 | 6 |
+| victory | `gold` #ffeb9c (styles item_name) | `plate.row` #171311 | 15.48 to 1, PASS | 3.03 to 1 | normal 4.5 | 6 |
+| victory | `light` #f4ecd8 (styles small) | `plate.row` #171311 | 15.68 to 1, PASS | the same | large 3 | 6 |
+| victory | `light` #f4ecd8 (styles small) | `plate.row` #171311 | 15.68 to 1, PASS | the same | normal 4.5 | 6 |
+
+PICK (`game-plan/LEAD-RULINGS.md` l.394 names the label's colour and the fill behind it, and no way to read a face from a picture): a plate's face is the median of its opaque pixels between its caps in the middle half of its height; a frame's is its `floor_fill`, its floor's picture or its own middle; a piece's its middle half both ways. PICK (the same line names no ink for a gradient): the first solid stop, the one painted today.
+
+What the measure does not see, and what a fresh eye faults in the stills (kinds of `kit/FAULTS.md`; no number given): the G of GOLD lies under the strip's left rivet in every window, since the binder does not read the node's `pad` (the binder's; passed to the lead); the damage rows' art wells are empty squares (the binder's stand-ins, no part of the kit); `plate.row` carries the record's own fault (its row of the table above).
+
+The sheets: `proof/Dusk Knight - kit words, Victory in the wide window, before, in the run and after KIT 5 - 5856x1158.png` and `proof/Dusk Knight - kit words, Defeat in the wide window and Victory on the upright phone after KIT 5 - 3171x2634.png`, made by `proof_words.py` from the stills of `tests/world/kit/stills.mjs` and of the ride.
+
+MEASURED on the seven new files: none carries content credentials (five PNG with no `caBX` chunk; in the two WebP the bytes `caBX`, `C2PA` and `c2pa` do not stand). The kit's files under `original/`, the folder `takes/` apart, are 58 now and were 51 (MEASURED, `git ls-files` and `find`).
+
+### The chosen and the locked tile (taken ahead of their screens)
+
+The finding (the screens' painter, G3, by mail of Dec 3, 2026, 8:55 AM MT; the lead's order of 8:56 AM MT): the register held the one row `well.art`, and the carried layouts name `well.art.chosen` and `well.art.locked` as parts of their own; the painter finds no row and draws its plain dark plate, so a chosen tile read like a locked one on every grid. CHECKED by me before the build, MEASURED over `src/ui/layouts/` at this branch's rev: `well.art` 3,853 elements, `well.art.chosen` 286 (in `abandon_confirm`, `buy_confirm`, `codex_armoury`, `codex_bestiary`, `loadout`, `outfitter`, `stable`), `well.art.locked` 14,425 (the same and `codex_achievements`); G3's counts on its tree are 4,031, 331 and 15,088 (STATED by G3; the layouts of main are more than this branch's). None of those screens is one of the kit's (`SCREENS`), which is why the kit did not hold them: the cause is the kit's, not the painter's.
+
+The cure: `AHEAD` in `pipeline/art/ui_kit.mjs`, the names taken ahead of their screens. Each is asked by the layouts of screens outside the order; the script reads which (the register's `asked_by`), takes the record's row and the kit's file byte for byte like every part, and lays them in the register. Nothing is generated and no take is made: the slicing record holds both rows (`research/round7/compose/parts/parts.json`, `well.art.chosen` and `well.art.locked`, kind `piece`, 564 x 540, status `not judged`), and the kit holds both files (`references/kit/parts/redraw/well.art.chosen.png`, `well.art.locked.png`; `references/kit/parts/README.md` l.206, l.207: RA4c take 1 and RA4l take 1, "laid whole, 564x540, no slices, no mirror", not judged). The record's own wells are kept as they stand: `well.art` 8, 8, 8, 12; chosen 10, 13, 10, 13; locked 10, 11, 10, 13; `fixed` stands on `well.art` alone (the record's, not mine).
+
+MEASURED after: 70 parts on 63 pictures, 3 by code, 0 lacking, 67 files, 11,378,307 bytes (was 68 parts on 61 pictures, 65 files, 10,912,141 bytes).
+
+NOT DONE here, said to the lead: the carried layouts name 97 names the register does not hold (MEASURED at this rev: 167 names asked by all the layouts, 70 held), since the kit's screens are six of the game's; G3 mails the list, and what the references hold is cured by this same rule.
+
+### The states that told a lie (KIT 6 rev 1)
+
+The finding (G3's measure 7b2aa78d, STATED by its mail of Dec 3, 2026, 9:00 AM MT; the lead's order of 9:04 AM MT): a part WITH a row, asked in a state the row names no part for, is drawn as the part itself, so an empty pip is drawn filled. The cause in the kit: `--take` took, of a row of states, the states the kit's own screens ask and the default, and no other; the screens outside the order ask more.
+
+The cure, in `asksOf` of `pipeline/art/ui_kit.mjs`: every state a carried layout of any screen names of a part the kit's screens ask is asked of the kit too (the screens that ask it stand under `states_elsewhere` of what the function gives). The record's row and the kit's file of each are taken like every part. MEASURED: four states more, all of `pips`: `square empty` and `square filled` (`references/kit/parts/pips.square_empty.webp`, `pips.square_filled.webp`, passed), `dot empty` and `dot filled` (`references/kit/parts/redraw/pips.dot.empty.png`, `pips.dot.filled.png`, not judged). `section.strip` in `gold` is held since KIT 5. No take, nothing generated.
+
+What the references do NOT hold, MEASURED by `git ls-tree --name-only origin/main` of `references/kit/parts/` and `references/kit/parts/redraw/` (265 names) and by the record's rows: no picture of `slot` filled or ready, of `key.square` empty or listening, of `button.small.gold` armed or selected, of `card.frame.default` selected or held, of `button.iconbox.pause` dimmed, of `button.disabled` disabled. Each of those states is one the styles make BY CODE (`src/data/ui/styles.json`, `states`: a filter, a glow, a ring on the part's own picture; the compose tool drew them so), which is why the register lists none as lacking. They are the painter's to draw from the styles, not a picture of the kit's: named to the lead, not taken.
+
+MEASURED after: 74 parts on 67 pictures, 3 by code, 0 lacking, 71 files, 11,555,434 bytes (was 70 on 63, 67 files, 11,378,307 with the tiles).
+
+### Pause (KIT 6): the three icons the record does not hold
+
+Written at 8:51 AM MT, Dec 3, 2026, BEFORE any call of this section (the lead's rule of 6:36 AM MT).
+
+The lead's order (Dec 3, 2026, 8:46 AM MT): "PAUSE: ordered for KIT 6, after WORLD 7 is cut: the 3 parts the record holds; for the 3 lacking (`icon.quit`, `icon.restart`, `icon.resume`) look first in research/round7/compose/icons.json and references/kit/ for a drawn icon of that meaning; where there is none, one take each, named not approved, shown beside the kit's nearest icon at game size."
+
+LISTED before anything is generated (a trial in a tree apart, `SCREENS` with `pause`, `node pipeline/art/ui_kit.mjs --take` and `--list`; MEASURED: 74 parts on 66 pictures, 3 by code, 3 lacking): `icon.quit`, `icon.restart`, `icon.resume`, each asked by the screen pause alone. Where: `src/ui/layouts/pause/pause_build_computer.json`, nodes `RESUME` (`button.gold`, style `button_on_gold`, `icon_h` 51), `RESTART` and `LEAVE` (`button.iron`, style `button_on_iron`, `icon_h` 45); between them stands `SETTINGS`, the same iron plate with the kit's `icon.gear`.
+
+THE SEARCH, MEASURED on origin/main:
+
+- `research/round7/compose/icons.json`: its `aliases` name the three meanings (`play` is `resume`; `door` is `quit`; `retry` and `reset` are `restart`), and its `glyphs` hold none of `resume`, `restart`, `quit`, `play`, `door`, `retry` or `reset`. Its own note: "Placeholder icons drawn by code ... until the painted icons land." No drawn icon of any of the three meanings.
+- `references/kit/`: no file whose name holds quit, restart, resume, retry, door, play, exit or leave (`git ls-tree -r --name-only origin/main references/kit/`). `references/kit/KIT-PARTS.md` l.284 lists "resume, restart, quit door" among the button icons as a PROPOSAL list of names, and `references/kit/parts/README.md` holds no row of them. No approved picture shows Pause (`references/approved/APPROVED.tsv` holds no row with the word).
+- The kit's nearest icons, by eye (none of that meaning): to `icon.resume`, the kit's `icon.skip` (two triangles, the tool Skip) and, for the ink of a gold button, `icon.banish`, `icon.hold` and `icon.reroll`; to `icon.restart`, the kit's `icon.turn` (a hooked gold arrow, the record's "turn") and `icon.reroll` (two arrows, the tool Reroll); to `icon.quit`, the kit's `icon.back` (a gold arrow, Back) and `icon.portcullis` (a gate's tile).
+
+So: one take each, three takes, none approved, none used anywhere until the lead has seen them. Model, named in each call: `gpt_image_2_6_flare`; `aspect_ratio` 1:1; `background` transparent. PICKS of the look (`src/ui/layouts/pause/pause_build_computer.json`, the four nodes named above): `icon.resume` stands on the gold plate before a dark word, so it is asked in the dark line of the kit's icons of a gold button (`icon.banish`, `icon.hold`, `icon.reroll`); `icon.restart` and `icon.quit` stand on the iron plate beside the gear's button, so they are asked in the gear's gold. The 45 pixels of the calls' words is the least height a layout gives one of the three in a window (`icon_h` 45 on the computer, one pixel a unit; MEASURED over the 24 layouts of pause).
+
+Pictures passed in, by their place in the call (no rejected direction among them):
+
+- `icon.resume`: (1) the approved `UI17-1`; (2) the kit's `icon.banish` (`original/redraw/icon.banish.png`); (3) the kit's `icon.hold` (`original/redraw/icon.hold.png`); (4) the kit's `icon.reroll` (`original/redraw/icon.reroll.png`).
+- `icon.restart`: (1) the approved `UI17-1`; (2) the kit's `icon.gear` (`references/kit/parts/redraw/icon.gear.png`, RI.15 take 1, not judged); (3) the kit's `icon.back` (`references/kit/parts/redraw/icon.back.png`, RI.17 take 1, not judged); (4) the kit's `icon.turn` (`references/kit/parts/redraw/icon.turn.png`, RI.18 take 1, not judged).
+- `icon.quit`: (1) the approved `UI17-1`; (2) the kit's `icon.gear`; (3) the kit's `icon.back` (the same two files).
+
+The words of the call, `icon.resume` take 1 (asked name `assets-src/ui-kit/original/takes/icon_resume_t1`):
+
+> A single small game interface icon, alone and centred on a fully transparent background: one play mark, that is one triangle pointing straight to the right, with its left edge vertical and its three corners slightly rounded, symmetric about its horizontal axis. It is drawn as an outline only: an even line all the way round, with the inside of the triangle left empty and fully transparent. Paint the line exactly like the ring of reference image 2 and the outline of the bookmark in reference image 3: the same line weight in proportion to the icon's height, the same flat dark-brown ink with a slightly worn hand-painted edge, one solid colour, no wood grain, no texture, no bevel, no highlight, no gold, no drop shadow, no glow, no plate or badge behind it. Reference image 4 is a third icon of the same family, shown for the same line and the same ink. It will sit on a gold button of the medieval iron-and-gold interface kit in reference image 1, before the word of a button that resumes a paused game: take from that image only the palette and the hand-painted finish, and draw none of its panels, buttons, words or numbers. Bold and simple enough to read when the icon is drawn only 45 pixels high. The triangle fills most of a square picture with a small even margin. No letters, no numbers, no red.
+
+The words of the call, `icon.restart` take 1 (asked name `assets-src/ui-kit/original/takes/icon_restart_t1`):
+
+> A single small game interface icon, alone and centred on a fully transparent background: one restart mark, that is one thick arrow bent into an open ring. It starts at the upper right, runs clockwise round almost the whole circle and ends at the top in one broad triangular arrowhead that points to the right, with a short gap between the arrowhead and the arrow's tail. One arrow and one arrowhead only; the centre of the ring is empty and fully transparent. Paint it exactly like the gear in reference image 2 and the arrow in reference image 3: a warm polished gold face with a lighter bevel along its upper edges and a deeper amber along its lower edges, inside a thin dark-brown outline of even weight. Reference image 4 is a curved arrow of the same family: take from it how a curve and an arrowhead of this family are painted, but draw a different shape, a nearly closed ring and not a hook. No drop shadow, no glow, no ground, no frame, no plate or badge behind it. It will sit on a dark iron button of the medieval iron-and-gold interface kit in reference image 1, before the word of a button that starts the run again from its beginning: take from that image only the palette and the hand-painted finish, and draw none of its panels, buttons, words or numbers. Bold and simple enough to read when the icon is drawn only 45 pixels high. The ring fills most of a square picture with a small even margin. No letters, no numbers, no red.
+
+The words of the call, `icon.quit` take 1 (asked name `assets-src/ui-kit/original/takes/icon_quit_t1`):
+
+> A single small game interface icon, alone and centred on a fully transparent background: one leave mark, that is a plain doorway with an arrow going out of it. The doorway is an upright door frame with a round arched top, drawn as one thick band and standing in the left half of the picture, with a gap in its right side at mid height. The arrow is one straight thick arrow that starts inside the doorway at mid height, passes through the gap and points straight to the right, its broad triangular arrowhead standing clear outside the frame. Two shapes only, the frame and the arrow; the inside of the doorway is empty and fully transparent, with no door leaf, no handle and no hinges. Paint both shapes exactly like the gear in reference image 2 and the arrow in reference image 3: a warm polished gold face with a lighter bevel along its upper edges and a deeper amber along its lower edges, inside a thin dark-brown outline of even weight. The arrow is the arrow of reference image 3 turned to point right. No drop shadow, no glow, no ground, no plate or badge behind it. It will sit on a dark iron button of the medieval iron-and-gold interface kit in reference image 1, before the word of a button that leaves the run for the main menu: take from that image only the palette and the hand-painted finish, and draw none of its panels, buttons, words or numbers. Bold and simple enough to read when the icon is drawn only 45 pixels high. The mark fills most of a square picture with a small even margin. No letters, no numbers, no red.
+
+AFTER THE CALLS (Dec 3, 2026, 8:51 AM MT; three calls, one each, sent together; none failed, none made again). The tool's files are kept as they came under `original/takes/`; their rows stand in the table of Takes above. MEASURED (Pillow): each 1254 x 1254 RGBA, holds a `caBX` chunk whose block names `gpt-image-2.6-flare`; `icon.resume`: drawn box x 275 to 1023, y 187 to 1060; 89.4% of the pixels have alpha 0; `icon.restart`: drawn box x 116 to 1134, y 33 to 1136; 70.7% of the pixels have alpha 0; `icon.quit`: drawn box x 115 to 1167, y 73 to 1146; 65.9% of the pixels have alpha 0. No letter, no number, no red seen at 100%. What came is what was asked: a play mark as a dark line, a ring arrow and a doorway with an arrow in the gear's gold.
+
+The sheet: `proof/Dusk Knight - kit icons, Pause's three takes beside the kit's nearest icons at the game's size - 4267x1156.png`, made by `python3 assets-src/ui-kit/proof_pause.py` (its head says what is read and from where). LAID BY THE SHEET'S SCRIPT, not by the game: the composer draws no icon beside a word yet (`src/ui/compose.ts` l.385 to 386, "An icon beside words has no box here yet: the compose tool's rule for that place is not built"), so with the kit's pieces cut the four buttons of Pause would still show no icon. That is the binder's.
+
+What a fresh eye would fault at the game's size (kinds of `kit/FAULTS.md`; no number given, there is no comparison set):
+
+- `icon.restart`: its band is lighter than the body of the kit's gear and back arrow on the same plate (does not match the family's weight, mildly); it reads as one ring arrow at 45 px.
+- `icon.quit`: the door's band and the arrow's shaft are lighter than the gear's body, and the arrowhead is small at 45 px (does not match the family's weight); it is narrower than the gear at the same height. It reads as a door with an arrow going out.
+- `icon.resume`: its line is the line of the kit's `icon.banish` and `icon.hold`; beside the heavy word RESUME it reads light, as those do beside their words.
+
+None is used anywhere, none is a piece, none is bound. When the lead says yes to one it becomes a piece of this folder as the arrow and the close icon did.

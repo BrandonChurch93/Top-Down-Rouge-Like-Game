@@ -17,11 +17,11 @@
   "base": "/assets/",
   "named": 4,
   "before": {
-    "parts": 292,
-    "pool": 292,
-    "dynamicShapes": 0,
+    "parts": 295,
+    "pool": 295,
+    "dynamicShapes": 1,
     "pictures": 0,
-    "standIns": 25,
+    "standIns": 32,
     "standInIds": [
       "level.ground",
       "level.rider",
@@ -47,7 +47,14 @@
       "level.guard.spark",
       "level.burst",
       "level.ring",
-      "level.number"
+      "level.number",
+      "level.ground.LA2",
+      "level.ground.LA3",
+      "level.ground.LA4",
+      "level.ground.LA5",
+      "level.ground.LA6",
+      "level.ground.LA7",
+      "level.ground.LA8"
     ],
     "looks": {
       "enemy_la1_boar_raider": {
@@ -57,11 +64,11 @@
     }
   },
   "after": {
-    "parts": 162,
-    "pool": 292,
-    "dynamicShapes": 0,
+    "parts": 163,
+    "pool": 295,
+    "dynamicShapes": 1,
     "pictures": 78,
-    "standIns": 20,
+    "standIns": 27,
     "standInIds": [
       "level.ground",
       "level.rider",
@@ -82,7 +89,14 @@
       "level.guard.spark",
       "level.burst",
       "level.ring",
-      "level.number"
+      "level.number",
+      "level.ground.LA2",
+      "level.ground.LA3",
+      "level.ground.LA4",
+      "level.ground.LA5",
+      "level.ground.LA6",
+      "level.ground.LA7",
+      "level.ground.LA8"
     ],
     "looks": {
       "enemy_la1_boar_raider": {
@@ -94,13 +108,13 @@
   "files": {
     "stand-in": {
       "file": "pipeline/art/proof/Dusk Knight - Boar Raider stand-in, seed 20261202 tick 1800 - 1920x1080.png",
-      "bytes": 99103,
-      "sha256": "a6eefd35cb5c7dde5bfb2be19a9d664ad8dd40890e039a3f68464bcfea645ac1"
+      "bytes": 100545,
+      "sha256": "a685c4850db66a08b10d70c56c19c9e29c7bb2665e13651947e6d279ef72d006"
     },
     "painted": {
       "file": "pipeline/art/proof/Dusk Knight - Boar Raider painted, seed 20261202 tick 1800 - 1920x1080.png",
-      "bytes": 209193,
-      "sha256": "90f5310198eebc8d69f9a214ab6e544e35fcc73f4a1e2f0a0302911f97de5c1c"
+      "bytes": 209768,
+      "sha256": "88ef601a928c8b8a1a9d96ac83880599593554d9965bff769a6c3034a4ad5593"
     }
   },
   "outside": 0,

@@ -5,7 +5,7 @@
 import { describe, expect, it } from 'vitest';
 import type { Hazard, Shape, Vec } from '../../../../src/sim/contract/index';
 import { lordOf, lordOwn } from '../../../../src/sim/boss/lords/index';
-import { wayOut } from '../../../../src/sim/boss/lords/frame';
+import { answerable, heldMarks, hold, laid, lay, wayOut } from '../../../../src/sim/boss/lords/frame';
 import type { CardCtx, LordCard } from '../../../../src/sim/boss/lords/frame';
 import { lane } from '../../../../src/sim/boss/lords/geometry';
 import { NEAR, at, enter, events, hazards, inside, kit, lordBody, lordFixture, own, radians, rideTo, tick, toGate, toPhase, until, untilStep, view } from './helpers';
@@ -40,7 +40,7 @@ const gate = (f: LordFixture): number => view(f).gate;
 /** A point of the ring by its bearing and its radius from the ring's middle. */
 const on = (f: LordFixture, angle: number, r: number): Vec => at(ringOf(f), angle, r);
 /** True when a point is in any standing mark of his. */
-const marked = (f: LordFixture, p: Vec): boolean => hazards(f).some((h) => inside(h.shape, p));
+const marked = (f: LordFixture, p: Vec): boolean => hazards(f).some((h) => h.mark?.preview !== true && inside(h.shape, p));
 /** True when a point is in a mark of his that hurts now. */
 const hurts = (f: LordFixture, p: Vec): boolean => hazards(f).some((h) => h.phase === 'live' && inside(h.shape, p));
 const away = (a: Vec, b: Vec): number => Math.hypot(a.x - b.x, a.y - b.y);
@@ -54,8 +54,10 @@ const tellTicks = (f: LordFixture, tellS: number): number =>
 const hitsOf = (f: LordFixture, attack: string) => events(f, 'riderHit').filter((e) => e.attack === attack);
 /** The marks of one card that stand. */
 const marksOf = (f: LordFixture, attack: string): Hazard[] => hazards(f).filter((h) => h.attack === attack);
-/** The later pair of R6 while it is shown and no mark. */
-const previews = (f: LordFixture) => view(f).props.filter((p) => p.kind === 'preview');
+/** The later pair of R6 while it is shown and no mark: his hazards with the contract's preview key (contract 3, H7). */
+const previews = (f: LordFixture): Hazard[] => hazards(f).filter((h) => h.mark?.preview === true);
+/** His marks that are no preview. */
+const filled = (f: LordFixture): Hazard[] => hazards(f).filter((h) => h.mark?.preview !== true);
 /** How far it is from a point to the ring's wall along a direction. */
 function toRim(f: LordFixture, p: Vec, dir: number): number {
   const ring = ringOf(f);
@@ -98,13 +100,13 @@ const SPOKES = 36;
 const RINGS = 12;
 const TELLS = 4;
 /**
- * A card asked by hand in a phase of the stub rider's fight: the marks before it taken away, the rider put at
+ * A card asked by hand in a phase of the stub rider's fight (or the real rider's, where a test asks his shove): the marks before it taken away, the rider put at
  * a place, the card's tell laid with `ticks` to its strike. THE TEST'S HAND: a tell shorter than the card's
  * named one is no tell of the game; it is the one way to a place where a card's first placement leaves no
  * room to answer, since at the named tell it leaves room everywhere in his ring (each test below holds that).
  */
-function byHand(phase: number): { f: LordFixture; c: CardCtx; ask: (card: LordCard, p: Vec, ticks: number) => number } {
-  const f = archon();
+function byHand(phase: number, real = false): { f: LordFixture; c: CardCtx; ask: (card: LordCard, p: Vec, ticks: number) => number } {
+  const f = archon(real);
   const body = enter(f);
   toPhase(f, phase);
   const fight = f.state.boss!;
@@ -782,9 +784,10 @@ describe('R6 First Light', () => {
   /** The middle bearings of the preview's two sectors. */
   const shown = (f: LordFixture): number[] => previews(f).map((p) => {
     const s = p.shape as Shape & { kind: 'sector' };
-    expect(p.solid).toBe(false);
     expect(s).toMatchObject({ kind: 'sector', rInner: refugeR, rOuter: ringOf(f).r });
     expect(s.halfAngle).toBeCloseTo(half);
+    // The outline the scene draws is the footprint itself.
+    expect(p.mark!.shape).toEqual(s);
     return s.dir;
   });
   const points = (f: LordFixture, axis: number, r: number): Vec[] => [on(f, axis, r), on(f, axis + HALF, r)];
@@ -799,10 +802,31 @@ describe('R6 First Light', () => {
     expect(own(f)).toMatchObject({ phase: 3, slot: 3, fallback: false });
     const ring = ringOf(f);
     const stood = { ...body.pos };
-    const marks = hazards(f);
+    const marks = filled(f);
     expect(marks).toHaveLength(2);
     for (const h of marks) expect(h).toMatchObject({ phase: 'tell', class: 'Crushing', attack: 'First Light', ownerId: body.id, once: true });
     expect(marks[0]!.raw).toBeCloseTo(rawOf(f, 'Crushing'));
+    // "The later pair is a preview (`mark_state` = `preview`) until the first pair has struck": the contract's
+    // preview (types.ts, HazardMark.preview) from the tell's first tick, its fill to start when the first
+    // pair has struck and its blow at the handover's end; a mark of the card's list, which the frame's
+    // way-out check leaves out and its beats call 'preview'.
+    const told = own(f).from;
+    const strikeAt = own(f).until;
+    const later = previews(f);
+    expect(later).toHaveLength(2);
+    for (const h of later) {
+      expect(h).toMatchObject({ phase: 'tell', class: 'Crushing', attack: 'First Light', ownerId: body.id, owner: 'boss', once: true });
+      expect(h.mark).toMatchObject({ kind: 'cone', from: told, preview: true });
+      expect(h.tellAt).toBe(strikeAt + f.ctx.ticks(firstOff!));
+      expect(h.liveAt).toBe(strikeAt + f.ctx.ticks(firstOff!) + handover(f));
+      expect(h.raw).toBeCloseTo(rawOf(f, 'Crushing'));
+      expect(own(f).hazards).toContain(h.id);
+    }
+    const laterIds = later.map((h) => h.id);
+    // contract 3, V1: 'preview' "when such an outline is first shown", once a mark, on the tell's first tick.
+    const said = (beat: string) => events(f, 'attackBeat').filter((e) => e.beat === beat && laterIds.includes(e.hazard));
+    expect(said('preview').map((e) => [e.hazard, e.tick])).toEqual(laterIds.map((id) => [id, told]));
+    expect(said('tell')).toHaveLength(0);
     const firstPair = points(f, axis, ring.r / 2);
     const laterPair = points(f, axis + QUARTER, ring.r / 2);
     for (const way of [axis, axis + HALF]) {
@@ -841,15 +865,28 @@ describe('R6 First Light', () => {
           expect(hurts(f, on(f, way, refugeR! + NEAR))).toBe(true);
         }
         for (const p of laterPair) expect(marked(f, p)).toBe(false);
-        expect(previews(f)).toHaveLength(2);
+        for (const p of laterPair) expect(hurts(f, p)).toBe(false);
+        expect(previews(f).map((h) => h.id)).toEqual(laterIds);
+        for (const h of previews(f)) expect(h.phase).toBe('tell');
       } else if (t < one + hand) {
-        // "The 2.00 s handover is fully harmless ... the later quarters are already under warning".
-        expect(hazards(f)).toHaveLength(2);
-        for (const h of hazards(f)) expect(h.phase).toBe('tell');
+        // "The 2.00 s handover is fully harmless ... the later quarters are already under warning": the
+        // same two hazards, their preview key cleared ("its owner clears the key when the fill starts"),
+        // and their 'tell' said on that tick ("'tell' for such a mark when its fill starts").
+        expect(hazards(f).map((h) => h.id)).toEqual(laterIds);
+        for (const h of hazards(f)) {
+          expect(h.phase).toBe('tell');
+          expect(h.mark).toMatchObject({ kind: 'cone', from: told });
+          expect(h.mark).not.toHaveProperty('preview');
+          expect(own(f).hazards).toContain(h.id);
+        }
+        if (t === one) expect(f.state.clock.tick).toBe(later[0]!.tellAt);
+        expect(said('tell').map((e) => [e.hazard, e.tick])).toEqual(laterIds.map((id) => [id, later[0]!.tellAt]));
+        expect(said('preview')).toHaveLength(2);
         for (const p of firstPair) expect(marked(f, p)).toBe(false);
         for (const p of laterPair) expect(marked(f, p)).toBe(true);
         expect(previews(f)).toHaveLength(0);
       } else {
+        if (t === one + hand) expect(f.state.clock.tick).toBe(later[0]!.liveAt);
         const front = refugeR! + ((ring.r - refugeR!) * (t - one - hand + 1)) / two;
         for (const way of [axis + QUARTER, axis - QUARTER]) {
           expect(hurts(f, on(f, way, front - NEAR))).toBe(true);
@@ -909,7 +946,7 @@ describe('R6 First Light', () => {
     }
   });
 
-  it('hurts the rider once, as a Crushing hit of a lord: after the first pair has landed the later pair is never laid', () => {
+  it('hurts the rider once, as a Crushing hit of a lord: after the first pair has landed the later pair, a preview still, ends with it and never fills', () => {
     const f = archon(true);
     const body = enter(f);
     const axis = gate(f) + QUARTER;
@@ -917,15 +954,41 @@ describe('R6 First Light', () => {
     phaseWith(f, 3, spot);
     tellWith(f, 'R6', spot);
     let later = 0;
+    /** The ticks of the first beat on which the preview was looked for after the hit had been read. */
+    let early = 0;
     struckBy(f, 'R6', () => {
+      const hit = hitsOf(f, 'First Light')[0];
+      // The frame reads a landing on the tick after it (the rider's step runs after the lord's).
+      if (hit && f.state.clock.tick > hit.tick + 1) {
+        expect(previews(f)).toHaveLength(0);
+        if (own(f).step === 'strike' && into(f) < f.ctx.ticks(firstOff!)) early += 1;
+      }
       if (own(f).step !== 'strike' || into(f) <= f.ctx.ticks(firstOff!)) return spot();
-      later = Math.max(later, hazards(f).length + previews(f).length);
+      later = Math.max(later, hazards(f).length);
       return on(f, axis + QUARTER, ringOf(f).r / 2);
     });
     const hits = hitsOf(f, 'First Light');
     expect(hits).toHaveLength(1);
     expect(hits[0]).toMatchObject({ class: 'Crushing', from: body.id });
     expect(later).toBe(0);
+    // The preview ended with the first pair's fellows, before the first beat was over.
+    expect(early).toBeGreaterThan(0);
+  });
+
+  it('the preview ends with every mark of his at his death, and says its end', () => {
+    const f = archon();
+    const body = enter(f);
+    const spot = (): Vec => on(f, gate(f) + QUARTER + OFF_AXIS, ringOf(f).r / 2);
+    phaseWith(f, 3, spot);
+    tellWith(f, 'R6', spot);
+    expect(previews(f)).toHaveLength(2);
+    const before = events(f, 'hazardEnded').length;
+    // "clear all enemy hazards" (l.43): his last health goes in the tell.
+    toGate(f);
+    tick(f);
+    expect(hazards(f)).toHaveLength(0);
+    const ended = events(f, 'hazardEnded').slice(before);
+    expect(ended.filter((e) => e.attack === 'First Light' && e.id === body.id && !e.hit)).toHaveLength(4);
   });
 
   it('the rider who steps into a first gap and crosses back over a spent edge in the handover, and the rider in the refuge, are not hurt', () => {
@@ -950,6 +1013,124 @@ describe('R6 First Light', () => {
       // Nothing had landed: the later pair was laid and swept the gap he had left.
       if (how === 'gap') expect(laid).toBe(2);
     }
+  });
+
+  it('where no axis has room to answer the first beat the later pair is not laid and the frame is told so (l.719 "the one nearest the bearing ... that still passes the room-to-answer check"); asked by hand over the ring an axis has room at every place at the named tell, and at a shorter tell everywhere but under his own body', () => {
+    const { f, c, ask } = byHand(ROMAN.indexOf('III'));
+    const card = c.lord.cards['R6']!;
+    const ring = ringOf(f);
+    const offLine = (axis: number, way: number): number => Math.min(turnBetween(axis, way), HALF - turnBetween(axis, way));
+    // MEASURED, and held: the card asked by hand at every place of the ring, from the read time alone to its
+    // named tell. A quarter of the floor on each side of the first pair is no mark on the first beat, and one
+    // of the four axes always leaves the rider a sixteenth of a turn or more inside such a quarter: where he
+    // stands counts, unless a solid is on him. The one solid in the ring is the lord (addendum 007, rule 1).
+    const named = f.ctx.ticks(tellS!);
+    let asked = 0;
+    let none = 0;
+    let noneAtNamed = 0;
+    let under = 0;
+    for (const ticks of tells(f, tellS!)) {
+      for (const p of places(f)) {
+        ask(card, p, ticks);
+        asked += 1;
+        // The knight's circle over the lord's body (the stub rider's module has no shove: the contract's
+        // moveRound stands for it in the frame's check).
+        const over = away(p, c.body.pos) < c.body.radius + kit(f).riderBodyR;
+        if (over && ticks === named) under += 1;
+        // The card's own word to the frame: the way it found on the axis it took, or none.
+        const fits = c.own.way !== null;
+        // Where no axis fits no later pair is laid; where one does, both of the pair are.
+        expect(previews(f), `ticks ${ticks}, place ${p.x}, ${p.y}`).toHaveLength(fits ? 2 : 0);
+        if (fits) continue;
+        none += 1;
+        if (ticks === named) noneAtNamed += 1;
+        // No axis has room only under his body, and only at a tell shorter than the card's (the test's hand).
+        expect(over, `ticks ${ticks}, place ${p.x}, ${p.y}`).toBe(true);
+      }
+    }
+    expect(noneAtNamed).toBe(0);
+    // The hand reached the case, and places under his body were asked at the named tell too.
+    expect(none).toBeGreaterThan(0);
+    expect(under).toBeGreaterThan(0);
+    // THE TEST'S HAND, a second way to the case, at the named tell and clear of his body: a mark kept over the
+    // whole floor. No card of his keeps a mark into R6 (his third phase runs R8, R7, R2, R6 and R8's sector is
+    // drained in R7).
+    const p = on(f, gate(f) + OFF_AXIS, ring.r / 2);
+    ask(card, p, f.ctx.ticks(tellS!));
+    for (const h of hazards(f)) h.phase = 'spent';
+    f.state.hazards.length = 0;
+    c.own.hazards = [];
+    c.own.mem = {};
+    const now = f.state.clock.tick;
+    hold(c, lay(c, card, { kind: 'circle', x: ring.x, y: ring.y, r: ring.r }, now + named + named, 1), now + named + named);
+    expect(heldMarks(c)).toHaveLength(1);
+    card.tell(c, now + named);
+    // No axis fits: the first pair alone is laid, on the axis nearest the rider's bearing, for the frame to
+    // read and end (its own check finds no way either, and it waits for the kept mark and takes the fallback).
+    expect(c.own.way).toBeNull();
+    expect(previews(f)).toHaveLength(0);
+    const first = laid(c);
+    expect(first).toHaveLength(2);
+    for (const h of first) {
+      expect(h.own['part']).toBe('first');
+      expect(h.mark?.preview).not.toBe(true);
+      expect(offLine(h.own['axis'] as number, gate(f))).toBeLessThan(NEAR);
+    }
+    expect(answerable(c, card)).toBe(false);
+    console.log(`R6 asked by hand at ${SPOKES * RINGS} places, ${TELLS + 1} lengths of tell, phase III (${asked} asks): no axis with room at ${none}, all with the knight's circle over the lord's body at a tell shorter than the card's; at the named tell ${noneAtNamed} of ${SPOKES * RINGS}, ${under} of those places under his body`);
+  });
+
+  it('with the real rider, whose shove names the way out from under a body (addendum 008, rule 3): the knight under the lord at the stand, at the ring\'s middle and at its wall, at the named tell, has an axis with room at every place asked, and his shove names a way at each', () => {
+    const { f, c, ask } = byHand(ROMAN.indexOf('III'), true);
+    const card = c.lord.cards['R6']!;
+    const ring = ringOf(f);
+    const named = f.ctx.ticks(tellS!);
+    const body = c.body;
+    const reach = body.radius + kit(f).riderBodyR;
+    const most = ring.r - kit(f).riderBodyR;
+    // The lord put by the test's hand: where he stands, on the ring's middle, at the wall on the gate line, on a
+    // diagonal and between the two, and a knight's width off the wall (a knight between him and the wall).
+    const stands: Vec[] = [
+      { ...body.pos },
+      { x: ring.x, y: ring.y },
+      on(f, gate(f), ring.r - body.radius),
+      on(f, gate(f) + QUARTER / 2, ring.r - body.radius),
+      on(f, gate(f) + QUARTER / 3, ring.r - body.radius),
+      on(f, gate(f) + QUARTER, ring.r - body.radius - kit(f).riderBodyR),
+    ];
+    let asked = 0;
+    let atWall = 0;
+    let none = 0;
+    let noShove = 0;
+    for (const stand of stands) {
+      body.pos.x = stand.x;
+      body.pos.y = stand.y;
+      body.prev.x = stand.x;
+      body.prev.y = stand.y;
+      for (let i = 0; i < SPOKES; i++) {
+        for (let j = 0; j < RINGS; j++) {
+          // A place under his body: off every axis' tie, from his middle to just inside his rim; held in the ring.
+          let p = at(stand, BESIDE + (i * TURN) / SPOKES, (reach * j) / RINGS);
+          const out = away(p, ring);
+          if (out > most) {
+            p = on(f, bearingOf(ring, p), most);
+            atWall += 1;
+          }
+          if (away(p, stand) >= reach - NEAR) continue;
+          ask(card, p, named);
+          asked += 1;
+          if (f.ctx.modules.rider.shoveWay?.(f.state, f.ctx, body, p) === null) noShove += 1;
+          if (c.own.way === null) none += 1;
+          else expect(previews(f)).toHaveLength(2);
+        }
+      }
+    }
+    expect(f.ctx.modules.rider.shoveWay).toBeDefined();
+    expect(asked).toBeGreaterThan(stands.length * SPOKES);
+    expect(atWall).toBeGreaterThan(0);
+    expect(noShove).toBe(0);
+    expect(none).toBe(0);
+    console.log(`R6 asked by hand with the real rider under the lord's body, ${stands.length} places of the lord (3 at the wall), the named tell: ${asked} asks (${atWall} of them held at the ring's wall): the shove names no way at ${noShove}, no axis with room at ${none}`);
   });
 });
 

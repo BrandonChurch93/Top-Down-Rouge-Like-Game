@@ -2,6 +2,65 @@
 
 Newest on top. Branch `agent/packs`. Times are Mountain Time, read by `TZ=America/Boise date`.
 
+## Dec 3, 2026, 9:17 AM MT: on T30 (main d2f4fe5b); seams.json row 7 made current (for T32)
+
+Main d2f4fe5b merged at db252cc4, 9:13 AM MT, no conflict, the trailer on the merge. PACKS b3ed1a1c is in T31's
+closed list as mailed. The lead's mail of 8:09 AM MT: the changed expect of the lost-context check went to the
+manager word for word; row 7 after T30 LANDED.
+MEASURED on db252cc4 and on this rev, 9:14 to 9:17 AM MT (runs niced):
+- `npm run build` exit 0: 2,708 files, 69,383,286 bytes (main's own; seams.json is in no file of the build).
+- `npm run seams` (new on main, tools/seams.mjs) PASS, 4 of 4 commands, 0 failed, 0 not built, 44.5 s:
+  hostcheck (M12.1, M12.2); `node tests/doorways/lost-context-check.mjs` (M12.7) exit 0, 17 PASS lines, and
+  now the wide line "the picture after the return is the twin's, byte for byte" is green (sha256 19ce48aa93de
+  both: CORE 1 is on main), the played line: steps 337 to 639, 3 of 3 checkpoints, on level_up;
+  `node tests/doorways/picture-memory-check.mjs` (M12.8) exit 0, 25 PASS lines (with the land's three lines a
+  window); `node src/app/doorways/touch-wordings.mjs` (M12.16) exit 0.
+- V1's `node tests/core/context-page-check.mjs` exit 0, `context page-check: ALL PASS`.
+- `node tests/packs/preview-check.mjs` (on the proof build) exit 0, 20 PASS lines, `preview: PASS`.
+- tsc exit 0; tests/packs + tests/doorways + tests/engine-math + tests/no-clock + tests/core/context.test.ts:
+  15 files, 95 tests, 95 passed, 0 failed; `npm run packs` PASS, 52 of 52 in 8 files;
+  `picture-memory.mjs --check` PASS (53 pictures, peak 113.2 MB of 300 MB); `touch-wordings.mjs --check` current.
+NOT MEASURED: a whole `npm test` on this rev (the one file changed since b3ed1a1c is seams.json, which no test
+and no build reads; the trial's whole run on T30 held b3ed1a1c's parent 0a0dfd2d).
+seams.json row 7 (WebGL 2, STORES.md l.174), made current: the state says what is measured on d2f4fe5b (the
+painted sheets, the played line's new asking, V1's `Stage.context` and `renderer.resetState()`, the fault
+MEASURED red on 7fcf9876 and green from d2f4fe5b); the proof now names three paths: my command, V1's command
+`node tests/core/context-page-check.mjs`, and V1's tests/core/context.test.ts. V1 said (6:21 AM MT) that my
+check did not meet the fault of the sixteenth texture unit: it meets it since the painted pictures ship (it
+was red on 7fcf9876 for exactly that), so no line was added for it.
+Looked, 9:14 AM MT: `createDoorways` is still called nowhere outside src/app/doorways and src/packs (G's
+DOORWAYS 1 is not on main). The tests of the wired door wait for it.
+
+## Dec 3, 2026, 8:06 AM MT: seam 8, "loaded per land and released", proved on the built page (for t31)
+
+Not mailed yet: it rides in the rev after T30 LANDED (t31). PACKS 0a0dfd2d is in trial t30 as it was mailed.
+The lead's mail of 8:01 AM MT: the trial runs `npm run seams` now (tools/store-seams.tsv: hostcheck,
+lost-context-check, picture-memory-check, touch-wordings). MEASURED on main 7fcf9876's tree, 8:02 AM MT, before
+any edit: `node tests/doorways/picture-memory-check.mjs` exit 0 (13 PASS lines) and
+`node src/app/doorways/touch-wordings.mjs` exit 0 (7 of 799 strings, 0 open).
+What changed on main since my last run of the picture check (6:14 AM MT: 10 textures, peak 2.0 MB, stand-ins):
+the painted pictures ship and the page loads them. MEASURED 8:02 AM MT: 30 to 31 textures made, peak 77.3 to
+79.4 MB over the four windows, widest texture 4096 px; src/app/world.ts (the world's) enters the land at a
+level's start and leaves it when no run stands (src/app/game.ts l.161, l.284).
+So the half of STORES.md l.175 that was NOT DONE can be measured, and tests/doorways/picture-memory-check.mjs
+now holds it, three new lines a window (12 new lines; the 13 old lines and their expects are unchanged):
+- the land's sheets are loaded with the run: the bytes held rise from the Title by the ledger's group of the
+  level's land at least (the group whose code opens the level's id; read from the ledger, no number typed);
+- they are released when the run is left: no run stands, the bytes given back are the group's at least and
+  the textures given back the group's files at least;
+- the next ride loads the land again and holds no second copy: held bytes rise by the group again, are no
+  more than in the first ride, and the peak of the whole stays under the danger line.
+MEASURED, 8:04 and 8:06 AM MT, 2 of 2 runs, exit 0, 25 PASS lines and 0 FAIL, on each of the four windows:
+group LA1 of level LA1.1, 2 files, 65.5 MB; 2 textures given back, 65.5 MB, the group to the byte; held after
+11.7 to 13.9 MB; the next ride holds what the first held (77.3, 79.4, 78.3, 78.4 MB), which is also the peak.
+Limits, said in seams.json row 8 too: one land's sheets ship, so a second land beside the first is UNKNOWN; the
+run is left by `window.game.openScreen('title', 'first_ride')` (MEASURED by a probe: a press on `pause` opens
+no pause screen in the driven page yet, so the pause's own way out is not pressed); UNKNOWN on a phone. Still
+NOT DONE of seam 8: the peak on the measurement's results screen (the tools agent's page).
+seams.json row 8: state and the third proof's words made current. Row 7 is made current after T30 LANDED (it
+says green; on main 7fcf9876 alone the wide byte-for-byte line is red until CORE 1 lands, MEASURED 7:44 AM MT).
+MEASURED after the edits: tests/packs + tests/doorways 12 files, 69 of 69.
+
 ## Dec 3, 2026, 7:47 AM MT: the lead's order of 7:38 AM: lost-context-check line (b) mended; the tests of `unseen` and of the Store's preview places; holds 7fcf9876
 
 Main 7fcf9876 merged at 8cec5818 (7:31 AM MT, no conflict).

@@ -5,7 +5,7 @@
 // motion between attacks, the push, the guard, the freeze, the stun, the leaving. A hand imports this file,
 // the folder's shared parts (hand.ts, reads.ts, radians of bodies.ts), the contract, the data and the core's
 // rng and math, and nothing else of this folder: never index.ts.
-import type { Ctx, DamageClass, DataId, Enemy, State, Tick, Vec } from '../contract/index';
+import type { AnyShape, Ctx, DamageClass, DataId, Enemy, EnemyHit, Hazard, State, Tick, Vec } from '../contract/index';
 
 /** The words of the gaits (BALANCE.md, the speed classes), slowest first. */
 export type Gait = 'Slow' | 'Walk' | 'Run' | 'Sprint';
@@ -43,6 +43,17 @@ export type GuardPose = 'up' | 'down';
 /** A Small Child of a body (ENEMIES-behaviours.md l.343): its health class and the id of the parent it broke from. */
 export interface SmallChild { hpClass: string; of: number }
 
+/**
+ * A damage shape of a card that would begin, as Keep a way out reads it (ENEMIES-behaviours.md l.39; the
+ * rider's wayOut): where it lies, the tick it first hurts, and the tick it ends (it hurts on every tick from
+ * `from` and before `to`). A thing that travels is laid as the whole ground it crosses.
+ */
+export interface Laid {
+  shape: AnyShape;
+  from: Tick;
+  to: Tick;
+}
+
 export interface Host {
   /**
    * The arrival grace is over, the body is on screen and no boss or lord holds it back from a new tell. The
@@ -59,9 +70,71 @@ export interface Host {
    * ordinary body, then the one refused first, ties by arrival), or StartGap stands (another body of the
    * same behaviour took a place within the gap). A refusal for want of a place notes the body's claim, which
    * lives while it asks again each tick. One place a body, whatever the card and its linked attacks.
+   * `laid`: the damage shapes the card would lay, asked for only when a place is the body's to take: Keep a
+   * way out (l.39) is asked of them before the place is taken, and with no way out the answer is false, no
+   * place is taken and no claim noted (the start is held, and asked again no sooner than one step of the
+   * probe later; given up when the body no longer asks).
    * Optional in the type alone, for a bed that builds a host of its own: the module's host always has it.
    */
-  place?(e: Enemy): boolean;
+  place?(e: Enemy, laid?: () => readonly Laid[]): boolean;
+  /**
+   * Keep a way out for a later warning of a card under way (ENEMIES-behaviours.md l.39, "delay the later
+   * attack, or cancel it before showing any mark or wind-up"; l.141, "recheck range, terrain and safe route;
+   * skip the follow-up if any fail"; l.216): the shapes the warning would lay are asked of the rider's way
+   * out, once. True: he keeps one, and the warning begins now. False: none, and the hand gives the warning
+   * up. The module tells the rider how the start went. The body is null for a warning
+   * that outlives its body (a pool where its glob stops). `place` asks the same for a card's first warning, of
+   * the shapes its `laid` gives, and holds the start while there is none.
+   * Optional in the type alone, as `place` is.
+   */
+  room?(e: Enemy | null, laid: readonly Laid[]): boolean;
+  /**
+   * Keep a way out for a start that takes no place of the land (an event's, whose place is its own;
+   * ENEMIES-behaviours.md l.38, l.39): the shapes the warning would lay are asked of the rider's way out.
+   * True: he keeps one, and the warning begins now. False: none; the start is held as `place` holds one
+   * (told as delayed once, asked again no sooner than one step of the probe later, given up on the first
+   * tick the body asks no more).
+   * Optional in the type alone, as `place` is.
+   */
+  hold?(e: Enemy, laid: readonly Laid[]): boolean;
+  /**
+   * A land rule's follow-up of the body's attack that just ended (Shared placement, ENEMIES-behaviours.md
+   * l.519: "A delayed follow-up consumes one `WarningBudget` place from its tell to the last possible
+   * harmful hit, slow or block, transferring the parent place when one is still held rather than counting
+   * twice. An already warned effect keeps its place; never evict it for a new one ... the rider must keep a
+   * reachable `EscapeGap` ... If a follow-up cannot meet the tests, use the plain parent result"). The
+   * effect is laid as given, with `own.place: true`, and is the answer; null, and nothing is laid, when no
+   * place of the land is its to take or the rider would keep no way out with it on the ground. The place
+   * the body holds passes to the effect; a body that holds none takes a free one. The module tells the
+   * rider how the asking went.
+   * Optional in the type alone, as `place` is: a hand of a bed with none lays its effect itself.
+   */
+  follow?(e: Enemy, init: Omit<Hazard, 'id'>): Hazard | null;
+  /**
+   * A follow-up of several hazards that are ONE instance of their rule (l.523: "For casts that create
+   * several marks, the cap counts the cast"; Shatter Shards' three rays, l.572): as `follow`, with one place
+   * of the land, held by the first of them, and the way out asked once with all of them on the ground. The
+   * hazards as laid, in the order given; null, and none laid, when the place or the way out says no.
+   */
+  cast?(e: Enemy, inits: readonly Omit<Hazard, 'id'>[]): Hazard[] | null;
+  /**
+   * A carrier's authored attack ended (LandRule.ended): said by a hand of its own file where its card's
+   * last strike is over, and passed by the module to every land rule of its list.
+   */
+  ended?(e: Enemy, end: RuleEnd): void;
+  /**
+   * The land rules' say of a card's aim (LandRule.aim), asked by a hand where it takes its aim: absent
+   * while no rule of the list has one, and in a bed of one hand.
+   */
+  aim?(e: Enemy, heading: string, plain: Vec): Vec | null;
+  /**
+   * A land rule's start before the hand's own (LandRule.start): absent while no rule of the list has one.
+   * A hand asks it once its card is ready but for the feet's own "When", the place and the way out.
+   * 'none': no rule took the tick, the hand goes on as ever. 'step': a rule took the body's place and began
+   * a step; the hand does nothing more and says `busy`. 'wait': a rule took the tick with no place (it
+   * waits for one); the hand begins no card on this tick and moves as ever.
+   */
+  ruleStart?(e: Enemy, ready: () => readonly Laid[] | null): 'none' | 'wait' | 'step';
   /**
    * The place is given back: said by a hand with `places` on the tick the last possible damage of the card
    * is over; twice does nothing. The module gives it back itself when the body is gone, and for every body
@@ -151,8 +224,90 @@ export interface Hand {
    */
   planted?(e: Enemy): boolean;
   /**
+   * Contract 3A3 (src/sim/contract/types.ts, EnemyForm, 'part'): a hit of the rider's landed on a part this
+   * hand's body holds (`part.parent` is `holder.id`). The hand keeps the part's own health in its card's
+   * state and gives back how much of `amount` landed; the module tells that as the hit and never takes the
+   * part off the field by its `hp`: the hand does (Host.escape) when its card says the part is broken.
+   */
+  partHit?(state: State, ctx: Ctx, holder: Enemy, part: Enemy, amount: number, hit: EnemyHit, host: Host): number;
+  /**
    * This hand says `host.free` itself for the places its bodies took by `host.place`: the module gives such a
    * place back only when the body is gone.
    */
   places?: true;
 }
+
+/** Where and how a body's authored attack ended, as a land rule is told of it (LandRule.ended). */
+export interface RuleEnd {
+  /**
+   * The ground point the attack ended at: the stopped feet of a rush (Cut-in, Ram), the tip of a standing
+   * cone (Hook, Shield Shove), the far face of a Shell Snap, the tip of a shot where it stopped (of a fan
+   * the centre ray's), the centre of a live Lit Fuse blast.
+   */
+  at: Vec;
+  /** The attack's bearing as it was locked, a unit vector. */
+  dir: Vec;
+  /** The heading of the attack's card, as the data's tables are read by it. */
+  card: string;
+  /** True for a rush that a solid or a root stopped short of its lane's end. */
+  blocked: boolean;
+}
+
+/**
+ * A land rule that lives in a file of its own (ENEMIES-behaviours.md l.502 to l.535), as the module's list
+ * of them (rules.ts) calls it. A rule tests its carrier itself (the three bodies of its row, regular or
+ * elite), lays its effects through landrule.ts (layRule: the cap, the site, the place, the way out, the
+ * site's rest) and writes no line of another file.
+ */
+export interface LandRule {
+  /** The rule's name, as its hazards carry it in `attack` and `own.rule`. */
+  rule: string;
+  /**
+   * A body's authored attack ended, once for each completed sequence (of a linked pair the last completed
+   * movement alone; never a cancelled one, never a shot that went with its shooter, never a Dead Fuse).
+   * Every body of the module is passed: the rule answers for its own carriers.
+   */
+  ended?(state: State, ctx: Ctx, host: Host, e: Enemy, end: RuleEnd): void;
+  /**
+   * A body was killed (by the rider, or by another body's strike), after it let its own hazards go: never
+   * on a clear, a despawn or a helper's removal.
+   */
+  died?(state: State, ctx: Ctx, host: Host, e: Enemy): void;
+  /** Once a tick, before any body thinks, beside the hands' own tick; whether bodies stand or none. */
+  tick?(state: State, ctx: Ctx, host: Host): void;
+  /**
+   * The aim of a card, asked where the body takes it and before its lane, its place and its way out are
+   * asked (a Skirmisher's shot, a Charger's first leg; never a return leg): `plain` is the body's own unit
+   * bearing to the rider. A rule answers `plain` for a body it has no say of, a unit bearing of its own, or
+   * null: the card does not begin on this tick. The rules of the list are asked in the list's order, each
+   * with the answer of the one before it.
+   */
+  aim?(state: State, ctx: Ctx, host: Host, e: Enemy, heading: string, plain: Vec): Vec | null;
+  /**
+   * True while a step of the rule carries the body (asked once a tick for a body that is between its cards,
+   * after the push, the freeze and the stun): the rule moved it on this tick, the body's own think is not
+   * run, the body gives no touch and the place it holds stays its own. On the first tick the rule says
+   * false the body thinks as ever, from where it stands, with the place still its own: a card that begins
+   * keeps it, and the module gives it back on that tick's end otherwise. Through a freeze or a stun the rule
+   * is not asked: the place is kept, and the step goes on at the thaw if the rule says true again.
+   */
+  step?(state: State, ctx: Ctx, host: Host, e: Enemy): boolean;
+  /**
+   * A card of the body is ready to make an attempt (its cooldown over, its behaviour's cap free, the grace
+   * over, on screen, not held back), asked before the body's own feet are tested and before its place:
+   * `ready` reads the card's own "When" at `e.pos` as it stands when called and gives the shapes the card
+   * would lay from there, or null when it would not begin. A rule may set `e.pos` for the call and must set
+   * it back. True with the body's place taken by the rule itself (Host.place): a step began; the body does
+   * nothing more on this tick, gives no touch, and `step` is asked from the next tick on. True with no
+   * place taken: the rule waits (for a place); no card begins on this tick and the body moves as ever.
+   * False: the body goes on as ever.
+   */
+  start?(state: State, ctx: Ctx, host: Host, e: Enemy, ready: () => readonly Laid[] | null): boolean;
+  /**
+   * Asked once a tick for a body of the module's own think that is between its cards, before a card may
+   * begin: true, and the rule marched the body on this tick (Host.step), so its cards and its pursuit are
+   * not run; the body's touch stands as the module wrote it.
+   */
+  march?(state: State, ctx: Ctx, host: Host, e: Enemy): boolean;
+}
+

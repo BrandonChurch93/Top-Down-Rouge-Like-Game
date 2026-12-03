@@ -48,7 +48,7 @@ rebuilt here and each file compared with `origin/main:research/round7/compose/la
 | all 14 | 1657 | 1489 | 168 | 0 |
 
 "Equal but for the root of a path": the module names a picture from the planning machine's root
-(`/home/user/workspace/tdr_r6/` or `/home/user/workspace/r6_drafts/`) and main's file names the same picture
+(`/home/user/workspace/tdr_r6/`, `/home/user/workspace/r6_drafts/` or `/home/user/workspace/tdr/`) and main's file names the same picture
 from the repo root; nothing else differs (main_menu: the seal's `icon` of the 12 `view_victory_*`; loadout,
 stable, outfitter, save_notices, import_save, delete_save: the `ref` line). UNKNOWN: by what step the planning's files took the repo-root form.
 
@@ -56,11 +56,73 @@ The cache: the 14 runs wrote 328 pictures to `/tmp/dk-compose-cache/real`; by sh
 `research/round7/compose/art/CACHE-SHA256.txt` (807 listed), 0 differ, 0 are not listed there. The other 479
 listed pictures are of screens not run here.
 
+## The gate over the other 35 modules (MEASURED Dec 3, 2026; counts only, no screen of these is laid here)
+
+The same command, one module at a time, on main 5e88c7a7's composer (`research/round7/compose` is the same
+tree on main 7fcf9876 but for the 36 record paths of `art/`, STATED by the lead's T29 mail). `boss_warning`
+and `land_rules` were run again after two cures of `lay.py` (a third root of the planning machine,
+`/home/user/workspace/tdr/`; a cache picture opened by the name `dk.art.path` returns).
+
+| module | the planning's files | byte-equal | equal but for the root of a path | differ |
+| --- | --- | --- | --- | --- |
+| abandon_confirm | 36 | 36 | 0 | 0 |
+| app_icon | 3 | 3 | 0 | 0 |
+| banish_confirm | 24 | 12 | 12 | 0 |
+| boss_bar | 168 | 48 | 120 | 0 |
+| boss_warning | 72 | 60 | 12 | 0 |
+| buy_confirm | 84 | 84 | 0 | 0 |
+| campaign_ending | 12 | 12 | 0 | 0 |
+| chest | 180 | 168 | 12 | 0 |
+| codex_achievements | 42 | 42 | 0 | 0 |
+| controller_lost | 24 | 24 | 0 | 0 |
+| credits | 48 | 48 | 0 | 0 |
+| defeat | 69 | 69 | 0 | 0 |
+| end_run_confirm | 12 | 12 | 0 | 0 |
+| evolution | 60 | 0 | 60 | 0 |
+| evolve_fuse_choice | 60 | 24 | 36 | 0 |
+| found_banner | 12 | 12 | 0 | 0 |
+| fusion | 48 | 0 | 48 | 0 |
+| hud | 174 | 150 | 24 | 0 |
+| kit_swatch | 3 | 3 | 0 | 0 |
+| land_rules | 84 | 84 | 0 | 0 |
+| land_view | 142 | 82 | 0 | 60 |
+| leave_prompt | 24 | 24 | 0 | 0 |
+| level_up | 228 | 168 | 60 | 0 |
+| mount_won | 48 | 24 | 24 | 0 |
+| pause | 53 | 53 | 0 | 0 |
+| post_revive | 12 | 12 | 0 | 0 |
+| refund_confirm | 24 | 24 | 0 | 0 |
+| remap_keys | 54 | 54 | 0 | 0 |
+| restart_confirm | 24 | 24 | 0 | 0 |
+| resume_panel | 66 | 66 | 0 | 0 |
+| revive_prompt | 12 | 12 | 0 | 0 |
+| teach_captions | 96 | 96 | 0 | 0 |
+| upgrades | 108 | 108 | 0 | 0 |
+| victory | 72 | 72 | 0 | 0 |
+| world_map | 78 | 54 | 24 | 0 |
+| all 35 | 2256 | 1764 | 432 | 60 |
+
+`land_view`, 60 differ: in each, the `ref` line alone (MEASURED line by line). The module names its reference
+`/tmp/land_view_ref/UI71-3_m1_c.webp` (screens/land_view.py l.36) and main's files name
+`references/drafts/round-6/clean/...`: the planning's module and the planning's files disagree on main, and no
+root maps one to the other, so the gate says differ and exits 1 for this module. UNKNOWN: by what step the
+planning's files took that form. Nothing of `research/` is changed for it.
+
+Both gates together: 49 modules, 3913 files rebuilt, 3253 byte-equal, 600 equal but for the
+root of a path, 60 differ (the `ref` line of `land_view`), 0 not on origin/main.
+
+The cache after all 49: 368 pictures in `/tmp/dk-compose-cache/real`; by sha256 368 are equal to
+`research/round7/compose/art/CACHE-SHA256.txt` (807 listed), 0 differ, 0 are not listed there.
+
 ## What the build has laid (every file NOT APPROVED)
 
 | screen | moment | files | for |
 | --- | --- | --- | --- |
 | main_menu | `cannot_save_not_approved`, `cannot_save_saved_not_approved`, `other_tab_not_approved` | 36 | O88: the storage banner; the other tab's banner over the early menu, read-only, LEVEL SELECT in its iron face |
+| main_menu | `cannot_save_tooltip_not_approved`, `cannot_save_tooltip_codex_not_approved`, `other_tab_tooltip_not_approved`, `other_tab_tooltip_codex_not_approved` | 48 | A lock tooltip beside a banner (the lead's mail of Dec 3, 7:50 AM MT). MEASURED on all 48: the tooltip (the notice of P2C-147 (g) on the upright phone) covers no control and not the banner. On the upright phone, in 10 of 12 files, the notice laps the foot of the rider's box by 6.5 to 31 pt of 204.5 (the banner takes the page's top, the rider stands lower); the planning's two tooltips do not on that shape and do on the sideways phone |
+| main_menu | `cannot_save_view_victory_not_approved`, `other_tab_view_victory_not_approved` | 24 | View victory beside a banner. Under the other tab's banner it is laid in rule DR's state by the library's own button (PICK, H6 and F6: seeing the reveal through changes the profile, which a read-only tab cannot write) |
 | title | `returning_other_tab_not_approved`, `returning_cannot_save_not_approved`, `first_ride_other_tab_not_approved` | 36 | O88: the other-tab notice, the storage notice; the other tab's banner on a first launch, RIDE disabled (H6) |
 | stable | `stall_turned_not_approved` | 12 | O76: the placeholder `TURNED` in the mount's own box |
 | outfitter | `look_turned_not_approved` | 12 | O76: the library's `on_plinth(owed='TURNED')`, the form of the Store's `preview_turned` |
+| mount_won | `war_wolf_not_approved`, `aurochs_not_approved`, `sabre_cat_not_approved`, `war_bear_not_approved` | 48 | The four mounts the planning's list composes no reveal for (it lays the Giant Boar, the Gryphon, the White Hart and the Wingless Drake as `longest_name`): the module's own build with each mount's id, nothing wrapped. Both pictures are the module's stand-ins; the reveal paintings are owed |
+| upgrades | `single_owned_not_approved`, `single_none_bought_not_approved`, `short_none_bought_not_approved` | 36 | Three states of an account the planning's list composes no file for, each laid by the module from its own state, nothing wrapped: a single purchase owned and picked (no plate, `Owned` in BUY's place, N11); nothing bought and a single purchase picked; a new profile (wallet 0, nothing bought, the first kind picked). `No upgrades to refund.` stands in 16 of the 24 files of the last two: the module lays it where its window has the room (not on the computer at 100%, not on the sideways phone), as in the planning's own `refund_none` |

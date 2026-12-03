@@ -2,6 +2,393 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## ELITES 12, the cut of the bed's owed cues (Dec 3, 2026, 10:03 AM MT), branch agent/elites, one commit on ELITES 11 fc5407c7
+
+Asked by the data's owner at 9:23 AM MT and ruled by the lead at 9:42 and 9:51 AM MT: this rev is listed only
+together with the data's DV23 7b122c42, and the commit is pushed alone on ELITES 11, never the merge.
+`src/data/MANIFEST.json` is not moved by me.
+
+- tests/sim/enemies/elites/bed.ts: `OWED_CUES` and its branch are gone. `prove` asks of every card a cue of the
+  sound's data for its tell and one for its strike under the card's own name (`toBe(true)`; it was `toBe(!owed)`
+  with the Obsidian Lance-Charge owed). No other file changed; nothing of src/.
+- Why now: the cues L032 and L033 are keyed `enemy_la4_obsidian_scarab_guard|Obsidian Lance-Charge|tell` and
+  `|strike` in DV23 (src/data/sound-triggers.json l.9444, l.9450 there, MEASURED); on main they are keyed
+  `Lance-Charge`.
+
+MEASURED on this machine:
+
+- On this commit alone (main's data, without DV23): tests/sim/enemies/elites/obsidian-scarab-guard.test.ts
+  1 FAILED, 17 passed: `a cue for Obsidian Lance-Charge, tell: expected false to be true`. It is red alone by
+  its own word and green only with DV23; DV23 is red without it by the same test (STATED by the data's owner).
+- On a local merge of this commit's tree with DV23 7b122c42 (f51008b2, never pushed; my two folders there are
+  byte for byte this commit's): that test 18 passed; then the whole run, started 9:47:40 AM MT,
+  `nice -n 15 npm test`: plan-values --check passed, tsc --noEmit clean, vitest 578 files passed, 0 failed;
+  8940 tests: 8880 passed, 46 skipped, 14 todo; 944.83 s; npm test exit 0. `nice -n 15 npm run build`: exit 0.
+- tests/ui/carry.test.ts passed in that run. The lead's fetch of the planning's layouts (mail of 9:54 AM MT)
+  was run at 9:57 AM MT, while the run was under way: 3914 objects named, 1 was missing and was fetched.
+- By the lead's word of 9:51 AM MT this whole run is the rev's STATED measure; the trial in a fresh clone judges.
+
+NOT DONE: as ELITES 11 lists it, unchanged.
+
+## ELITES 11, the two slow patches and the lesson's beat, on T30 (Dec 3, 2026, 9:48 AM MT), branch agent/elites, code rev de71edab
+
+Holds ELITES 10 whole. Main d2f4fe5b (T30 LANDED) is merged (9fa361a7, by the lead's broadcast of 9:13 AM MT).
+`src/data/MANIFEST.json` is not moved by me. Three commits of mine on ELITES 10's tip a6a590e9:
+250e6c41 (the patches), 9fa361a7 (the merge), de71edab (the lesson's beat).
+
+### 1. The Briar Snag and the Hex-Cross Root Glyph (250e6c41)
+
+Two things a card leaves on the ground that slow and never hurt (CONTRACT 3, H5: `effect: 'slow'`, `share`):
+
+| | Briar Snag, Alpha Dire Wolf (l.111) | Hex-Cross Root Glyph, Elder Briar Witch (l.143) |
+|---|---|---|
+| Where | under his feet at the last lunge he completed | where the lines of the cast's two bolts cross |
+| When | the tick that lunge's strike is done | the first tick of the first cast's strike, as the bolts leave |
+| Size, tell, live | snagDiameter_L, snagTell_s, snagLive_s | glyphAcross_L, glyphTell_s, glyphLive_s |
+| Slow | setting BriarSpeedShare | the same |
+| Cap | the land's (snagCap, snagCapLater from snagCapLaterFromLevel), every slow patch of the enemies but an elite's own thing | its own (glyphCap, glyphCapLater from glyphCapLaterFromLevel), glyphs alone |
+| Site | no solid under it, no other slow patch on it, its own site rested (snagSiteRest_s / glyphSiteRest_s) | the same |
+| Way round | on one side at least across the locked bearing: a gap of ToSolid_L free of solids and of patches, and no shape that hurts within ToDamage_L of the rim | the same |
+| Beats | attackBeat under the rule's name 'Briar Snags' (tell, class none, the hazard, liveAt), enemyBeat 'snag' | enemyBeat 'glyph' alone |
+| Refused | "the lunge brakes cleanly with no snag" | "both rays still fire cleanly with no glyph" |
+
+- cards.ts: `Patch`, `Card.patch`, `patchOf` (every number read by its key from the card; the share by its setting's name).
+- play.ts: `patchesInPlay`, `seedPatch`, `crossing`. The hazard stays after its body (`own.stays`), keeps its
+  card's name in `attack` (as the pool and the ridge) and says `own.patch`; the snag also says `own.rule`, the
+  rule's name, as the regulars' snags of the owner's ENEMIES 10 do (D's note of 9:09 AM MT), so that the
+  regulars' count of the one cap holds the Wolf's snag once that rev is on main.
+- Six PICKs, each with its line and its undo (play.ts above `seedPatch`, cards.ts at the Witch's card):
+  the cap's count ("across regulars and elites": the state names no snag); a lunge a solid halted is not
+  completed and leaves none; the glyph is attempted as the bolts leave (l.143 words the place and no tick);
+  the place is where the two lines cross, and a bolt that ends short of it (its length, a wall) crosses
+  nothing; the hazard keeps the card's name, the snag warns under the rule's, the glyph sends no beat of an
+  attack; the glyph slows inside its circle of glyphAcross_L.
+- "No second Hex-Cross Root Glyph" (l.147): the veteran's second cast attempts none.
+- The fades (0.30 s, ENEMIES-behaviours.md l.543; glyphFade_s): the scene's; a hazard holds no phase after live.
+
+Tests: tests/sim/enemies/elites/patches.test.ts, 14 (8 the snag, 6 the glyph): it reads; the ride (place, tick,
+size, tell, live, the share inside by the rider's own `slowShare`, nothing beside, `hurts` false, the beats and
+their cues); it outlives a Wolf who leaves; the cap by level and across things; a halted lunge and a chain that
+ends early; no overlap; the way round on each side by a solid, a patch, a shape that hurts, near and far; the
+glyph's place is the crossing and not the rider; a wall that ends a bolt short; a pillar that does not.
+Seven older test files say the new thing where they listed a card's marks (bed.ts, machine, soak, trims,
+trims-marks, the two elites' own): a list longer by 'patch', a filter by form; no expect looser.
+
+Rule-offs (27 rules taken off one at a time, the folder's tests run, the rule put back): 26 red.
+- cap off 2 failed; the later cap off 3; halt off 1; the crossing's bounds off 1; the crossing blind to walls
+  1; site off 2; overlap off 2; way round off 2; way round needing both sides 2; solid gap off 2; patch gap
+  off 1; damage gap off 1; a neutral mark counted as damage 1; no tell 5; live as long as the tell 3; effect
+  none 9; stays off 2; site not kept 2; site rest off 2; the rule's beat off 1; the rule's beat for the glyph
+  too 1; the moment off 2; the rule's count of every patch 1; the glyph's count of every patch 2; a glyph on
+  every cast 1; the snag at the rider and not at the feet 2.
+- NOT red: "the cast's own bolts are not counted against the way round" (423 passed). With the card's numbers
+  the bolts on the tick they leave lie 1.77 L from the glyph's rim at the nearest range the card begins at,
+  beyond the 1.63 L of glyphToDamage_L (MEASURED by a scratch ride at rangeFrom_L, not committed), so no ride
+  shows the difference. The line stands for the card's words (the bolts cross on the glyph) should a number move.
+
+### 2. The lesson's beat (de71edab; ENEMIES-behaviours.md l.646, the owner's ask)
+
+"A timed elite still arrives but cannot steal that first tell place or debut another unlearned move during the
+beat." The place is the module's (Host.place, tests/sim/enemies/lesson.test.ts). The move is the hand's:
+play.ts `unshown`, by the owner's `inLesson(state)` of hand.ts: while the beat runs a body begins no card it
+has not begun before (`EliteBag.shown`) and plays on with the ones it has.
+- PICK (l.646 names "unlearned"; the state keeps no list of the moves a rider has met): a move is learned of a
+  body once that body has begun its card. A veteran's trim is its card's. A chain into a card (the Rush into
+  X-Cleave Finish) is its first card's link and is not held. To undo: the line of `unshown`.
+- Tests: tests/sim/enemies/elites/lesson.test.ts, 4. Rule-offs: `unshown` off 2 failed; `shown` not kept 2 failed.
+- cards.ts: the Sand Ridge's wait "solid once the field holds raise" is struck: the field holds it on main and
+  the ridge has been raised by it since ELITES 8.
+
+### 3. MEASURED on this machine
+
+Every run below ran the code of de71edab; the tip above it holds this report and nothing else.
+
+- Whole run on de71edab, started 9:17:41 AM MT, `nice -n 15 npm test`: plan-values --check passed, tsc --noEmit
+  clean, vitest 574 files: 573 passed, 1 FAILED; 8922 tests: 8861 passed, 1 failed, 46 skipped, 14 todo;
+  1345.02 s; npm test exit 1.
+- The one red is not a file of mine: tests/ui/carry.test.ts, "the carry writes nothing under pipeline/compose/,
+  research/, references/, game-plan/ or prompts/", `TestTimeoutError: Test timed out in 120000ms` at l.97 (the
+  file took 430002 ms). It is the file trial t30 was red on. My clone is sparse and partial (blob:none). STATED
+  by the lead at 9:13 AM MT: the play proof and a replay run on this machine; its load average was 4 to 7 on
+  the minutes I read it. `free -m` at
+  9:40 AM MT: total 7957, used 777, free 2516, available 7179. No SIGTERM in tests/sim/integration/run-wide.test.ts.
+- That one file alone on the same tree at 9:40 AM MT (`nice -n 15 npx vitest run tests/ui/carry.test.ts`):
+  7 passed, 2 skipped, 8.22 s; the test that timed out took 7095 ms. I did not run the whole again and I do not
+  call the whole run green: it is 1 failed, by a time limit, on a loaded machine.
+- `nice -n 15 npm run build` after it: exit 0.
+- The quick list on de71edab (tests/sim/enemies, tests/engine-math.test.ts, tests/no-clock.test.ts,
+  tests/sim/boss/elites-t0.test.ts): 65 files, 852 passed; tsc clean.
+
+NOT IN THIS REV, the next (ELITES 12): the cut of `OWED_CUES` (tests/sim/enemies/elites/bed.ts l.323), asked by
+the data's owner at 9:23 AM MT. The Obsidian Lance-Charge's cues L032 and L033 are keyed by the card's own name
+in the data's DV23 7b122c42, so my obsidian-scarab-guard test is red over DV23 without the cut and red with the
+cut without DV23, by its own word. The cut is committed on a local tree and a whole run over it merged with
+DV23 (never pushed) was started at 9:47:40 AM MT; it is mailed as a rev of its own when that run has ended.
+
+PICK count: play.ts 34, cards.ts 25, reads.ts 1 (60; 53 at ELITES 10: six of the patches, one of the beat).
+
+### 4. NOT DONE, in the order I take it
+
+1. The way-out asks (l.108, l.177, l.309, l.376, every trim's "safe route", the Finality's ring). They go
+   through the owner's frame of ENEMIES 8 and 9 (`Host.place(e, laid)`, `Host.room(e | null, laid)`), which is
+   in t31 and not on main: main's `Host.place(e)` takes no shapes, and a hand that asked the rider itself would
+   tell every start twice once the module asks. BUILT AND NOT PUSHED: on a tree of de71edab with c7e0aeed
+   merged by hand (never committed), play.ts `askedOf` and the asks at the first warning, each later act, the
+   link, the Jarl's splinters, each pool and the ring; bed.ts reads on every tick of every ride that a shape
+   that hurts was asked before it was laid; way-out.test.ts 10; tsc 0, the folder 31 files 427 passed before
+   the new file (MEASURED there; with the first asking's shapes taken off, 204 failed). The rule-offs of the
+   later asks were begun and stopped to leave the machine to the whole run. It lands the rev after T31 LANDED.
+2. The snag through `Host.follow` and the regulars' site rest (the owner's ENEMIES 10 59df98da, not on main).
+3. The Chime-Staff as a part (ENEMIES 7's frame, in t31). Addendum 012, rule 3 (kit/addenda/012-sizes-and-lengths.md,
+   read whole at 9:31 AM MT): its target circle is the Light row's, `enemy_light_hurt_radius_L`, read by that
+   name, about the staff's foot where it is planted; no setting is made; a test that the number is read by the
+   name comes with it. UNKNOWN: the painted width of the staff at play size (one line to the lead if wider).
+4. The Fae Glamour copy, the Finality's warning place.
+
+## ELITES 10, each live capsule prints its card's own footprint (Dec 3, 2026, 8:52 AM MT), branch agent/elites, code rev 0b198170
+
+Holds ELITES 9 whole. One code commit on top of ELITES 9's tip af064705: 0b198170 (built in a second tree as 1876212e on
+21d340c9 while ELITES 9's whole run went, then picked onto af064705; the whole run below is of 0b198170). Main is not merged anew;
+`src/data/MANIFEST.json` is not moved.
+
+### 1. What the ruling asked and what is built
+
+The lead's ruling of 8:22 AM MT, MEASURED by the lead on F's SCENE 27 (`isShot`): a hazard that is live, once,
+a capsule and carries no printed mark is drawn as a missile and not laid on the ground. "Each carries its
+card's own footprint."
+
+play.ts `printedOf(form, motion)`, read in `lay`: every mark that can hurt and whose shape is a capsule says
+its printed footprint in `Hazard.mark`, by the word its card's Tell gives the footprint:
+
+| Form | `Hazard.mark.kind` | The card's words (ENEMIES-elites.md) |
+|---|---|---|
+| shot (six cards) | boltLine | "Bolt lines" l.141, l.284, l.339, l.405, l.484; l.309 ruled with them (BUILD-28, 2d). Unchanged from ELITES 8. |
+| rush (six cards) | lane | "Charge lane" l.109, l.175, l.241, l.373, l.440, l.508 |
+| lash (Chain-Collar Lash and its Cross-Snap) | lane | "Charge lane FX6-2 ... anchored at his boots" l.86; "a second 3.20 L by 0.55 L lane" l.92 |
+| strip (Horn-Toss Fissure, Judgement Halberd-Cross) | fissure | "Fissure strip" l.252; "four perpendicular crimson Fissure-style arms" l.519 |
+
+- The lash: the card prints a lane and the chain's head is the hurt shape that runs down it ("moving
+  chain-head hurtbox ... sweeping straight out 3.20 L along the locked lane", l.87). So the head is not a thing
+  that flies with no ground: the ground is the lane, the head is the hurt shape cut from it, as a rush's box.
+- The strips were not named in the ruling. They are live, once capsules too, so by the lead's measure they
+  were drawn as missiles; they now say 'fissure'. This was my reading, ruled yes (below).
+- The shape printed is the mark as it was laid (a copy: a lane or a strip as far as its wall, a shot's line
+  as far as its disk flies); `from` is the tick its tell began on. It stands as laid while the hurt shape moves
+  (a shot's line is still made shorter by a wall that rises on it after, as since ELITES 8).
+- A mark that is no capsule (a cone, a disk, a ring, a band) prints none: its shape is its footprint.
+- A neutral mark (no class) prints none; it carries `effect: 'none'` on the hazard (D's note of 8:26 AM MT).
+
+No new PICK: the kinds are the cards' own words. PICK count unchanged: play.ts 28, cards.ts 24, reads.ts 1 (53).
+
+RULED by the lead, 8:41 AM MT (STATED): yes, the two strip cards (l.252, l.519) say the kind fissure (the
+contract has it, src/sim/contract/types.ts l.660).
+
+### 2. The tests
+
+- tests/sim/enemies/elites/lanes.test.ts (24 in the file, one new): for every card that lays a rush, a lash, a
+  strip or a shot, each such mark holds `Hazard.mark` of its form's kind; the printed shape is the shape the
+  tell drew when first seen; `from` is the tick the tell began; the mark stands unchanged to the hazard's end.
+  New: a mark whose shape is no capsule prints none (every other card that can hurt, ridden once).
+- tests/sim/enemies/elites/walls.test.ts: the strip's printed footprint ends where the strip does at a wall,
+  as the shot's line does (it asked none of a strip before).
+
+Rule-offs (the rule taken off, lanes.test.ts and walls.test.ts run, the rule put back), five rules:
+- the rush says none: 6 failed. The lash says none: 1 failed. The strip says 'lane': 2 failed. `from` the
+  tick it goes live: 21 failed.
+- NOT red: the printed shape as the hazard's own object and not a copy (24 passed): the hand writes a new
+  shape to a moving hazard each tick and does not change the old one, so the copy guards against a later
+  writer and no ride of mine shows the difference.
+
+### 3. MEASURED on the tree at 0b198170 (this machine)
+
+- `npm test`: exit 0; 533 files passed, 0 failed; 8,210 tests passed, 0 failed, 45 skipped, 21 todo (889 s).
+- `npx tsc --noEmit`: 0 errors.
+- `npm run build`: exit 0.
+- Quick list (tests/sim/enemies, the two root tests, tests/sim/boss/elites-t0.test.ts): 60 files, 810 passed.
+
+### 4. NOT DONE
+
+- As ELITES 9, section 4, less its first line.
+- D's ENEMIES 8 d33899a8 (`takePlace(host, e, () => Laid[])`, `hasRoom`): not on my tree; the hands pass no
+  shapes yet, so they are not asked. With the way-out work after T30 LANDED.
+
+
+## ELITES 9, the last three veteran trims: all sixteen (Dec 3, 2026, 8:36 AM MT), branch agent/elites, code rev 21d340c9
+
+Holds ELITES 8 whole. Three code commits on top of e2ff9da1: 1629de4d (Cinder Burst), c65ab28a (Flank Bile
+Spill), 21d340c9 (Ashen Finality); the ELITES 8 report commit 4481ff9f sits above them and this report's
+commit follows, and neither changes code. Main is not merged anew;
+`src/data/MANIFEST.json` is not moved. With these every one of the sixteen "Changes" lines that names a
+veteran trim is played (ENEMIES-elites.md l.24).
+
+### 1. The three trims
+
+| Elite, card | Trim (plan line) | Form | Read from the trim's numbers |
+|---|---|---|---|
+| Brimstone Warlock, Tri-Orb Barrage | Cinder Burst (l.411) | a ring where the third orb ends | trimRadius_L, trimTell_s, trimStrike_s, the trim's class |
+| Bile-Belly Troll, Belly Belch | Flank Bile Spill (l.192) | pools on the two flanks | trimPools, trimRing_L, trimFlank_deg, poolDiameter_L, poolTell_s, poolLive_s, poolSiteRest_s, the trim's class |
+| Dread Champion, X-Cleave Finish | Ashen Finality (l.390) | a ring where he is killed | finalityRadius_L, finalityTell_s, finalityStrike_s, the trim's class |
+
+- Cinder Burst. A mark may now follow a shot of its cast to its end (`Mark.ends`, cards.ts): it is laid
+  where that shot's middle ended and when: at the card's length when its time is out, or at the wall that
+  ended it short, on that tick (`Lock.far`, written by the shot's own end in play.ts `tick`). The third orb
+  is group 1 on a veteran's card so the ring can name it; orbs 1 and 2 are unchanged. The Warlock's place is
+  held until the ring has pulsed (the mark waits in `bag.later`, which `canHurt` reads). A Warlock who dies
+  while the third orb flies bursts nothing (his marks to come go with him, as every card's).
+- Flank Bile Spill. `Card.spill` (cards.ts `Spill`): the pools are laid by the same `layPools` of play.ts as
+  the Stampede's wake, under the one cap: `Pool.of` is the name the cap counts under ("across all Troll
+  moves", l.177), the Stampede's for both. The cap's numbers are read from the Stampede's card by name
+  (poolCap, poolCapLater, poolCapLaterFromLevel): the trim names `TrollBilePoolCap` and no number. A site that
+  the field says is not free, that a thing of the land covers, or that still rests holds none; the other
+  flank still holds its pool. The place is held while the pools are warned (l.174).
+- Ashen Finality. `Hand.died` of the frame (a kill, never a removal: a withdrawal leaves none). `Card.death`
+  (cards.ts `Death`). The ring is a hazard that stays after its body (`own.stays`), `once`, of the trim's
+  class; the module turns its phases by the clock.
+
+PICKS new (4, each with its plan line and undo): cards.ts l.411 (an Orb 3 that landed on the rider bursts
+nothing: the line names two ends, the wall and the range); cards.ts l.192 (the left flank is attempted
+first); play.ts l.192 (the pools are attempted on the strike's first tick, on the flanks of the bearing to
+the rider on that tick); play.ts l.390 (the ring sends no beat, as the Troll's pool). PICK count by
+`rg -c PICK`: play.ts 28, cards.ts 24, reads.ts 1 (53; ELITES 8 had 49).
+
+WAITS written on the cards: the Cinder Burst's and the spilt pool's way out (after T30 LANDED, with B's
+`wayOut`); the Finality's own warning place once its body is gone, its way out and its skip on an arena clear
+(the module's count holds a body's place and none of a thing with no body; D is told); the Finality's ring
+clipped at walls.
+
+### 2. The tests (tests/sim/enemies/elites/trims-marks.test.ts, 14 more: 33 in the file)
+
+- Cinder Burst (5): it reads; a veteran's third orb flies its length and a ring is warned where its middle
+  ended, with the trim's tell, time and class, inside hurts and clear of the rim is safe, one place held until
+  the pulse, his Recovery the card's; a wall on the third orb's line: the ring is where the disk met the wall,
+  before the orb's own time is out; an orb that lands on the rider (the rider's own module takes the hit)
+  bursts nothing and the place is given back; below the level, three orbs and no ring.
+- Flank Bile Spill (6): it reads; a pool on each flank of the rider's bearing on the ring's edge on the
+  strike's first tick, warned then live, safe beside, the place given back as the pools go live; the flanks
+  are those of the bearing as the strike begins, not as the tell began; a Troll's pool elsewhere counts under
+  the one cap (one fewer, the left first); a flank that is not free holds none and the other holds its pool;
+  below the level, the ring alone.
+- Ashen Finality (3): it reads; a veteran who is killed leaves the ring where he fell, warned for its tell,
+  one pulse, and it outlives his leaving; a withdrawal leaves none, nor does a plain Dread Champion.
+
+Rule-offs (each rule taken off in turn, the file run, the rule put back; scripts not committed), 32 rules:
+- Cinder Burst, nine, each red: no burst on a landed orb 1 failed; wall end place 1; wall end time 1; radius
+  2; tell 3; live 2; class 2; lay time 2; end at length 1.
+- Flank Bile Spill, fourteen, thirteen red: no spill 4; locked bearing 1; no cap 5; cap of its own name 1;
+  site check 4; ring 1; flank angle 4; right first 3; pool size 2; pool tell 2; pool live 2; class 2; plain
+  spills 2. NOT red: the cast's own count (`most`, trimPools): the line names two flanks and the data's
+  trimPools is 2, so no ride can lay more than the count; the reads test holds the number.
+- Ashen Finality, nine, each red: no ring 1; radius 2; tell 2; live 2; class 2; plain 2; not once 1; goes
+  with the body 1; where he fell 1 (my first rule-off of this one was a bad one: the place I swapped in was
+  equal to the bed's own; run again with his two coordinates swapped, red).
+
+### 3. MEASURED on the tree at 21d340c9 (this machine; the report commits above change no code)
+
+- `npm test`: exit 0; 533 files passed, 0 failed; 8,209 tests passed, 0 failed, 45 skipped, 21 todo (924 s).
+- `npx tsc --noEmit`: 0 errors.
+- `npm run build`: exit 0.
+- Quick list (tests/sim/enemies, the two root tests, tests/sim/boss/elites-t0.test.ts): 60 files, 809 passed.
+
+### 4. NOT DONE
+
+- The lead's ruling of 8:22 AM MT (each live capsule carries its card's own footprint): built and green on
+  the quick list at 1876212e, not in this rev, because it needs a whole run of its own; it is ELITES 10.
+- The way-out asks (l.108, l.177, l.218, l.309 and every trim's "safe route"), D's l.646 (`inLesson`), the
+  sound key of Obsidian Lance-Charge: after T30 LANDED and a merge of main.
+- The Chime-Staff as a part (D's ENEMIES 7 c12899f4): when D's rev is on main.
+- Briar Snag / Root Glyph slow, Sand Ridge as a solid, the Fae Glamour copy: as listed in ELITES 4, section 7.
+
+
+## ELITES 8, BUILD-28 point 2 (the shots), the boltLine mark, seven more veteran trims (Dec 3, 2026, 8:20 AM MT), branch agent/elites, code rev e2ff9da1
+
+Holds ELITES 7 whole. Two code commits on top of it: 4f4d3925 (seven veteran trims) and e2ff9da1 (the
+manager's BUILD-28, 2c to 2e, and the lead's ruling of 7:59 AM MT on the swept shot in the state). Main is not
+merged anew (the lead, 8:01 AM MT: "merge main only after I broadcast T30 LANDED"); `src/data/MANIFEST.json`
+is not moved. The commits above e2ff9da1 on the branch (three more trims) are ELITES 9's and are not measured
+by this section's whole run.
+
+### 1. BUILD-28 point 2, as built
+
+- 2a, 2b: unchanged; they confirm what ELITES 7 held (a lane reaches the card's length and no farther and
+  nothing lies behind the origin; the leading box is clipped inside the lane for all six rushes).
+- 2c: a shot's disk's MIDDLE flies from the shot's origin to the card's length in the card's time, evenly
+  (play.ts `headAt`: `len * at / n` for every sweep). The six cards: Crossed Hex-Wands (l.143), Sunburst
+  Split-Orb (l.286) with its split rays, Glacial Cleave's splinters (l.309), Crystal Hail Fan (l.341), Tri-Orb
+  Barrage (l.407), Armillary Ring-Volley (l.486). MEASURED for all six by tests/sim/enemies/elites/lanes.test.ts: the middle is at the origin on the first live tick's
+  start and at the card's length after ticks(card's time), the same step each tick.
+- 2d: a shot's line is `flight(x, y, ux, uy, from, to, r)` of cards.ts: a plain capsule as wide as the disk,
+  round at both ends, half a disk past the length and half a disk behind the origin. It is not a lane and is
+  not set in. It is what the warning paints and what a way-out check will read (`Hazard.shape` in the tell,
+  and `Hazard.mark.shape`).
+- 2e: the pick "a shot born with a wall nearer than its own width is over on that tick" is gone. A shot ends
+  where its disk first meets a wall: `firstHit(solids, x0, y0, x1, y1, r)` with the disk's radius
+  (play.ts `openTo`, `shotOpen`), at the lay and on every tick of flight; a wall that rises in flight shortens
+  the line on the ground and the mark with it. Note: main's regular shot (src/sim/enemies/skirmisher.ts, its
+  header) says its own stop at a wall is NOT BUILT; mine does not copy code from it.
+- The swept shot in the state (the lead, 7:59 AM MT, no contract change): every shot of the six cards writes
+  `Hazard.mark = { kind: 'boltLine', shape, from }`, `shape` the laid line and `from` the tick it was laid.
+  Nothing else of this hand writes a mark. MEASURED by lanes.test.ts ("only shots hold a mark").
+
+Rule-offs (each rule taken off in turn, the tests of the folder run, the rule put back; script not
+committed): middle to edge 18 failed; laid line set in 21; wall by centre at lay 6; wall by centre in flight
+1; no end at the wall 8; no mark 19; mark kind 12; mark not shortened 1; flight from the origin each tick 6.
+
+### 2. The two picks that stand as stand-ins (2e), for work/PICKS.md
+
+1. "A round head is never less deep than it is wide" (cards.ts, `lane`). The one card it changes: Cardinal
+   Bastion March, Judicator of the Gate (l.505): its box is 1.15 L wide by 0.95 L deep, so its round head is
+   as deep as wide. MEASURED by a listing of the heads: every other head is at least as deep as wide
+   (Chain-Collar Lash 0.55 by 0.65; Triple Briar Lunge 0.65 by 0.70; Acid Stampede 0.95 by 0.95; Obsidian
+   Lance-Charge 0.90 by 0.95; Twin-Blade Rush 0.95 by 0.95; Glamour Spear-Vault 0.60 by 0.70).
+2. "A lane a wall cuts shorter than its width is a round as wide as it is long" (cards.ts, `lane`). It can
+   change only the lanes a wall or a solid may cut: Chain-Collar Lash, Houndmaster (l.83, clipped by l.88) with
+   its Cross-Snap; Horn-Toss Fissure, Obsidian Scarab-Guard (l.249); Judgement Halberd-Cross, Judicator (l.516)
+   with its Star-Turn. No shot: a shot's line is `flight`.
+
+### 3. Seven more veteran trims (4f4d3925; thirteen of sixteen now)
+
+| Elite, card | Trim (plan line) | Form | Read from the trim's numbers |
+|---|---|---|---|
+| Elder Briar Witch, Crossed Hex-Wands | Double-X Volley (l.147) | shots x2, a second act | trimWithin_L (gate, fresh lock), trimOriginSide_L, trimTell_s, trimRecovery_s |
+| Coven Mire-Witch, Mire Grasp | Three-Ring Snare (l.224) | a third disk | trimAlong_L, trimRing_L, trimTell_s, trimStrike_s |
+| Sun-Priestess, Sunburst Split-Orb | Four-Way Solar Cross (l.290) | two more rays | trimRay_L, trimDisk_L, trimTell_s, the trim's class |
+| Frost Giant Jarl, Glacial Cleave | five splinters (l.313) | shots x5 | trimSpread_deg, trimSpreadFar_deg, trimRays (throws if the count differs) |
+| Blizzard Caller, Crystal Hail Fan | Staggered Twin-Wave (l.345) | a second fan on the first lock | trimWave2After_s |
+| Armillary Countess, Fairy Ring Snare | Closing Rim Echo (l.479) | a hollow ring after the pulse | trimInner_L, trimOuter_L, trimAfter_s, trimTell_s, trimStrike_s |
+| Chime Caller, Resonant Chime-Staff | Harmonic Echo-Ring (l.547) | cone at the staff, a second act | trimRadius_L, trimCone_deg |
+
+PICKS new (4, all in cards.ts, each with its plan line and undo): l.147 "after R1" (the trim is asked as the
+release pose ends, no pause of its own); l.224 (the third ring bears the card's own class: the data's trim
+class is null); l.290 (the new rays fly the split's one time, split_s); l.479 ("0.20 s after S1": S1 is the
+strike's first tick). PICK count by `rg -c PICK`: play.ts 26, cards.ts 22, reads.ts 1 (49; ELITES 7 had 45).
+
+Tests: tests/sim/enemies/elites/trims-marks.test.ts (new, 19 tests) and one more row of trims.test.ts.
+Rule-offs: 30 rules of the seven trims each red when taken off, but one: the Sun-Priestess trim's tell
+(the card's pause_s and the trim's trimTell_s are both 0.76 in the data, so no ride can tell the two apart).
+
+### 4. MEASURED on the tree at e2ff9da1 (this machine)
+
+- `npm test`: exit 0; 533 test files passed, 0 failed; 8,195 tests passed, 0 failed, 45 skipped, 21 todo (979 s).
+- `npx tsc --noEmit`: 0 errors (inside `npm test`, and alone).
+- `npm run build`: exit 0.
+- tests/sim/enemies/elites alone: 29 files, 394 passed.
+
+### 5. NOT DONE
+
+- The way-out asks (l.108, l.177, l.218, l.309 and every trim's "safe route"): B's `wayOut` / `tellWayOut`
+  are in trial t30, not on my tree; built after T30 LANDED. Each such card says so in its `waits`.
+- D's l.646 (`inLesson`), the sound key of Obsidian Lance-Charge (`OWED_CUES`): after T30 LANDED.
+- Three trims: Troll Flank Bile Spill (l.192), Dread Champion Ashen Finality (l.390), Warlock Cinder Burst
+  (l.411): ELITES 9, on the branch above this rev.
+- The Chime-Staff as a part (D's ENEMIES 7 c12899f4, `Hand.partHit`, `host.escape`): needs D's rev on my tree.
+- Briar Snag / Root Glyph slow, Sand Ridge as a solid, the Fae Glamour copy: as listed in ELITES 4, section 7.
+
+### 6. QUESTION
+
+- `isShot` of model.ts (main l.1385: a live `once` capsule) lists my live rush lanes and lash heads as
+  missiles too: they are `once` capsules with no mark. My pick: not in this rev; if F says they are painted
+  as missiles, I lay `mark: { kind: 'lane', shape, from }` on the rushes, lashes and strips.
+
 ## ELITES 7, six veteran trims, the 3B line, main at T29 (Dec 3, 2026, 7:50 AM MT), branch agent/elites, code rev f13da2ce
 
 Holds ELITES 6 whole. Four commits on top of it: ea96e3f7 (the trims and my 3B line), 820d0dc9 (merge of

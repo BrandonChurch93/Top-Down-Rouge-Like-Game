@@ -132,7 +132,7 @@ function elite(): Record<string, unknown> | null {
     tick: state.clock.tick, warningUntil: 0, open: false, onScreenTick: (e as { onScreenTick?: number }).onScreenTick ?? -1,
     count: state.enemies.filter((x) => x.body === id && x.hp > 0).length,
     body: { id: e.body, form: e.form, x: e.pos.x, y: e.pos.y, radius: e.radius, health: e.hp },
-    view: { x: v.x, y: v.y, w: v.w, h: v.h }, asked,
+    view: { x: v.x, y: v.y, w: v.w, h: v.h }, rider: { x: state.rider.pos.x, y: state.rider.pos.y }, asked,
   };
 }
 
@@ -153,7 +153,7 @@ function fight(): Record<string, unknown> | null {
   return {
     ...f, tick: state.clock.tick, warningUntil: state.boss!.warningUntil, open: state.boss!.open,
     body: e ? { id: e.body, form: e.form, x: e.pos.x, y: e.pos.y, radius: e.radius, health: e.hp } : null,
-    view: { x: v.x, y: v.y, w: v.w, h: v.h }, asked,
+    view: { x: v.x, y: v.y, w: v.w, h: v.h }, rider: { x: state.rider.pos.x, y: state.rider.pos.y }, asked,
   };
 }
 
@@ -199,7 +199,7 @@ function moments(): StripMoment[] {
   for (const a of c.attacks) {
     const name = a.names[a.names.length - 1]!;
     mids(a.tell.starts, a.tell.ticks).forEach((t, k) => out.push({ at: { state: 'tell', until: base + a.tell.ticks, card: a.names[0] }, now: base + t, label: `${name}, tell ${k + 1}` }));
-    mids(a.strike.starts, a.strike.ticks).forEach((t, k) => out.push({ at: { state: 'strike', until: base + a.strike.ticks, card: a.names[0] }, now: base + t, label: `${name}, strike ${k + 1}` }));
+    mids(a.strike.starts, a.strike.ticks).forEach((t, k) => out.push({ at: { state: 'strike', until: base + a.strike.ticks, card: a.names[0] }, now: base + t, label: `${name}, strike ${(a.strikeKeys?.[k] ?? k) + 1}` }));
     mids(a.recovery.starts, a.recovery.ticks).forEach((t, k) => out.push({ at: { state: 'recovery', until: base + a.recovery.ticks, card: a.names[0] }, now: base + t, label: `${name}, recovery ${k + 1}` }));
   }
   for (const [state, o] of Object.entries(c.own ?? {})) {

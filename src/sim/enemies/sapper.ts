@@ -4,7 +4,7 @@
 // danger mark (BALANCE-feel.md l.326, the contract's Solid).
 import { addHazard } from '../contract/index';
 import type { Ctx, DamageClass, Enemy, JsonObject, State, Vec } from '../contract/index';
-import type { Hand, Host } from './frame';
+import type { Hand, Host, Laid } from './frame';
 import { bagOf, bodiesIn, dist, enter, faceRider, keysOf, over, spendOwn, takePlace, tierOf } from './hand';
 import { classesOf, num, tierNum } from './reads';
 
@@ -136,6 +136,9 @@ export const sapper: Hand = {
       k.st = 'strike';
       k.hz = -1;
       blastBodies(state, host, e.pos, e, e.id, zones);
+      // The land rules of the list: a live blast's centre and the bearing the fuse was lit on (never a Dead
+      // Fuse: that is `died` below), before the body leaves, so that the place it holds may pass on.
+      host.ended?.(e, { at: { x: e.pos.x, y: e.pos.y }, dir: { x: k.fx, y: k.fy }, card: heading, blocked: false });
       host.perish(e);
       return 'busy';
     }
@@ -144,7 +147,12 @@ export const sapper: Hand = {
     if (playOf(e).armed) return 'free';
     if (dist(e.pos, state.rider.pos) > num(heading, 'range_L') || !host.mayStart(e) || !mayArm(state, ctx, e)) return 'free';
     // The land's place, asked last (Host.place; ENEMIES-behaviours.md l.38).
-    if (!takePlace(host, e)) return 'free';
+    // Keep a way out (l.39): the whole blast where the body roots, from the tell's end through the strike.
+    const laid = (): Laid[] => {
+      const from = state.clock.tick + ctx.ticks(num(heading, 'tell_s'));
+      return [{ shape: { kind: 'circle', x: e.pos.x, y: e.pos.y, r: blastRadius(state, ctx, e) }, from, to: from + ctx.ticks(num(heading, 'strike_s')) }];
+    };
+    if (!takePlace(host, e, laid)) return 'free';
     arm(state, ctx, e, host, heading);
     return 'busy';
   },
@@ -178,6 +186,7 @@ export const sapper: Hand = {
     addHazard(state, {
       ownerId: e.id, owner: 'enemies', attack: DEAD.split(',')[0]!.trim(), class: cls, phase: 'tell',
       shape: { kind: 'circle', x: e.pos.x, y: e.pos.y, r }, liveAt: end, endAt: end, once: true, raw: host.raw(cls),
+      effect: 'none',
       own: { hand: DEAD_FUSE, stays: true, effect: 'none', at, waits: link },
     });
     if (!link) blastBodies(state, host, e.pos, null, e.id, [{ r, cls }]);
