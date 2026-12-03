@@ -9,95 +9,12 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import * as M from '../../src/core/math';
 import { Random } from '../../src/core/rng';
-import type { Stream } from '../../src/core/rng';
+import { angle, bitsNow, BITS_COUNT, CASES, COUNT, FAR, ldexp, SEED, ulps } from './math-args';
+import type { Case } from './math-args';
 
 const BITS_FILE = join(import.meta.dirname, 'math-bits.json');
-const SEED = 20261202;
-const COUNT = 200000;
-const BITS_COUNT = 2000;
-
 const f64 = new Float64Array(1);
 const u64 = new BigUint64Array(f64.buffer);
-/** The sixteen hex digits of a double. */
-function hex(x: number): string {
-  f64[0] = x;
-  return u64[0].toString(16).padStart(16, '0');
-}
-/** The place of a double in the line of all doubles: neighbours differ by one. */
-function ordinal(x: number): bigint {
-  f64[0] = x;
-  const b = u64[0];
-  return b >> 63n ? -(b & 0x7fffffffffffffffn) : b;
-}
-/** The distance of two doubles in ulps. NaN against NaN is 0; NaN against a number is Infinity. */
-function ulps(a: number, b: number): number {
-  if (a !== a || b !== b) return a !== a && b !== b ? 0 : Infinity;
-  const d = ordinal(a) - ordinal(b);
-  return Number(d < 0n ? -d : d);
-}
-
-/** m * 2^e by exact steps: no function of the engine's Math makes an argument. */
-function ldexp(m: number, e: number): number {
-  let x = m;
-  for (let i = 0; i < e; i++) x *= 2;
-  for (let i = 0; i > e; i--) x *= 0.5;
-  return x;
-}
-/** A positive number whose exponent is uniform between two whole powers of two. */
-function logUniform(s: Stream, eMin: number, eMax: number): number {
-  return ldexp(1 + s.next(), eMin + s.int(eMax - eMin));
-}
-function signed(s: Stream, x: number): number {
-  return s.next() < 0.5 ? -x : x;
-}
-
-type Gen = (s: Stream, i: number) => [number, number];
-type Case = { name: string; arity: 1 | 2; mine: (a: number, b: number) => number; theirs: (a: number, b: number) => number; gen: Gen };
-
-const MEDIUM = 1048576 * (M.PI / 2);
-const angle: Gen = (s, i) => {
-  const c = i % 5;
-  if (c === 0) return [s.range(-M.PI / 4, M.PI / 4), 0];
-  if (c === 1) return [s.range(-M.TAU, M.TAU), 0];
-  if (c === 2) return [s.range(-1e5, 1e5), 0];
-  if (c === 3) return [signed(s, s.range(1e5, MEDIUM)), 0];
-  return [s.int(200000) * (M.PI / 2) + s.range(-1e-6, 1e-6), 0]; // close to a quarter turn
-};
-const farAngle: Gen = (s) => [signed(s, logUniform(s, 21, 52)), 0];
-const unit: Gen = (s, i) => (i % 3 === 0 ? [signed(s, 1 - logUniform(s, -50, -1)), 0] : [s.range(-1, 1), 0]);
-const powGen: Gen = (s, i) => {
-  const c = i % 6;
-  if (c === 0) return [logUniform(s, -20, 20), s.range(-30, 30)];
-  if (c === 1) return [s.range(0, 2), s.range(-5, 5)];
-  if (c === 2) return [1 + s.range(-1e-3, 1e-3), s.range(-1e4, 1e4)];
-  if (c === 3) {
-    const x = logUniform(s, -1074, 1024); // every positive finite number, the result kept finite
-    const l = Math.abs(M.log(x));
-    return [x, s.range(-1, 1) * (l > 1 ? 700 / l : 700)];
-  }
-  if (c === 4) return [s.range(0.1, 10), s.int(9) - 4]; // small whole exponents, powInt's among them
-  return [s.range(0.5, 2), s.int(201) - 100]; // larger whole exponents
-};
-
-const CASES: Case[] = [
-  { name: 'sin', arity: 1, mine: (a) => M.sin(a), theirs: (a) => Math.sin(a), gen: angle },
-  { name: 'cos', arity: 1, mine: (a) => M.cos(a), theirs: (a) => Math.cos(a), gen: angle },
-  { name: 'tan', arity: 1, mine: (a) => M.tan(a), theirs: (a) => Math.tan(a), gen: angle },
-  { name: 'atan', arity: 1, mine: (a) => M.atan(a), theirs: (a) => Math.atan(a), gen: (s, i) => (i % 2 ? [s.range(-10, 10), 0] : [signed(s, logUniform(s, -40, 70)), 0]) },
-  { name: 'atan2', arity: 2, mine: (a, b) => M.atan2(a, b), theirs: (a, b) => Math.atan2(a, b), gen: (s, i) => (i % 2 ? [s.range(-1, 1), s.range(-1, 1)] : [signed(s, logUniform(s, -300, 300)), signed(s, logUniform(s, -300, 300))]) },
-  { name: 'asin', arity: 1, mine: (a) => M.asin(a), theirs: (a) => Math.asin(a), gen: unit },
-  { name: 'acos', arity: 1, mine: (a) => M.acos(a), theirs: (a) => Math.acos(a), gen: unit },
-  { name: 'exp', arity: 1, mine: (a) => M.exp(a), theirs: (a) => Math.exp(a), gen: (s, i) => (i % 3 === 0 ? [s.range(-1, 1), 0] : i % 3 === 1 ? [s.range(-700, 700), 0] : [signed(s, logUniform(s, -30, 9)), 0]) },
-  { name: 'log', arity: 1, mine: (a) => M.log(a), theirs: (a) => Math.log(a), gen: (s, i) => (i % 3 === 0 ? [logUniform(s, -1074, 1024), 0] : i % 3 === 1 ? [1 + s.range(-0.3, 0.42), 0] : [s.range(0, 100), 0]) },
-  { name: 'pow', arity: 2, mine: (a, b) => M.pow(a, b), theirs: (a, b) => Math.pow(a, b), gen: powGen },
-  { name: 'hypot', arity: 2, mine: (a, b) => M.hypot(a, b), theirs: (a, b) => Math.sqrt(a * a + b * b), gen: (s, i) => (i % 2 ? [s.range(-1e4, 1e4), s.range(-1e4, 1e4)] : [signed(s, logUniform(s, -200, 200)), signed(s, logUniform(s, -200, 200))]) },
-  { name: 'cbrt', arity: 1, mine: (a) => M.cbrt(a), theirs: (a) => Math.cbrt(a), gen: (s, i) => (i % 2 ? [s.range(-1e3, 1e3), 0] : [signed(s, logUniform(s, -1074, 1024)), 0]) },
-];
-const FAR: Case[] = [
-  { name: 'sin, far', arity: 1, mine: (a) => M.sin(a), theirs: (a) => Math.sin(a), gen: farAngle },
-  { name: 'cos, far', arity: 1, mine: (a) => M.cos(a), theirs: (a) => Math.cos(a), gen: farAngle },
-  { name: 'tan, far', arity: 1, mine: (a) => M.tan(a), theirs: (a) => Math.tan(a), gen: farAngle },
-];
 
 function worst(c: Case, stream: string, count: number): { max: number; at: [number, number]; over1: number } {
   const s = new Random(SEED).fresh(stream);
@@ -173,7 +90,14 @@ describe('core/math: the exact special values', () => {
   });
   it('hypot(3, 4) = 5', () => { expect(M.hypot(3, 4)).toBe(5); expect(M.hypot(-3, 4)).toBe(5); expect(M.hypot(0, 0)).toBe(0); });
   it('hypot is Math.sqrt(x * x + y * y) to the bit, and keeps the far ends', () => {
-    expect(M.hypot(1.1, 2.3)).toBe(Math.sqrt(1.1 * 1.1 + 2.3 * 2.3));
+    const s = new Random(SEED).fresh('math-test/hypot-bits');
+    let bad = 0;
+    for (let i = 0; i < COUNT; i++) {
+      const x = s.range(-1e4, 1e4);
+      const y = s.range(-1e4, 1e4);
+      if (M.hypot(x, y) !== Math.sqrt(x * x + y * y)) bad++;
+    }
+    expect(bad).toBe(0);
     expect(ulps(M.hypot(3e200, 4e200), 5e200)).toBeLessThanOrEqual(1);
     expect(ulps(M.hypot(3e-200, 4e-200), 5e-200)).toBeLessThanOrEqual(1);
   });
@@ -350,23 +274,6 @@ describe('core/math: accuracy against the Math of this engine, in ulps', () => {
 });
 
 describe('core/math: the frozen bits', () => {
-  function bitsNow(): Record<string, string> {
-    const out: Record<string, string> = {};
-    for (const c of CASES) {
-      const s = new Random(SEED).fresh(`math-bits/${c.name}`);
-      let all = '';
-      for (let i = 0; i < BITS_COUNT; i++) {
-        const [a, b] = c.gen(s, i);
-        all += hex(c.mine(a, b));
-      }
-      out[c.name] = all;
-    }
-    const s = new Random(SEED).fresh('math-bits/powInt');
-    let all = '';
-    for (let i = 0; i < BITS_COUNT; i++) all += hex(M.powInt(s.range(0.5, 2), s.int(129) - 64));
-    out.powInt = all;
-    return out;
-  }
   if (process.env.MATH_BITS_WRITE) {
     it('writes tests/core/math-bits.json anew', () => {
       const note = `The bits of src/core/math.ts in Node, ${BITS_COUNT} seeded arguments a function (seed ${SEED}, streams math-bits/<name>), sixteen hex digits a result. Made by tests/core/math.test.ts with MATH_BITS_WRITE=1.`;
