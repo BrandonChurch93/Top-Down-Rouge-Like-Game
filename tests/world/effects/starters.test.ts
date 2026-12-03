@@ -1,0 +1,202 @@
+// The other three starters: each piece is laid on the shape its item carries, sized by the item over the
+// setting its part.json names, and is a function of the item alone.
+import { describe, expect, it } from 'vitest';
+import type { WorldItem, WorldSink } from '../../../src/contracts/world';
+import { settingNumber, settingNumbers } from '../../../src/data/index';
+import type { EffectSettings, FrameBook } from '../../../src/world/effects/steel';
+import { ARROW_PART_SETTING, FLAIL, FLAIL_PART, FLAIL_PART_SETTING, LANCE, LANCE_PART, LANCE_PART_SETTING, LONGBOW_PART, arrowFlight, flailBall, lanceThrust } from '../../../src/world/effects/starters';
+import lancePart from '../../../assets-src/fx-lance/part.json';
+import flailPart from '../../../assets-src/fx-flail/part.json';
+import longbowPart from '../../../assets-src/fx-longbow/part.json';
+import flailPieces from '../../../assets-src/fx-flail/pieces/index.json';
+import arrowPieces from '../../../assets-src/fx-longbow/pieces/index.json';
+
+type Laid = { frame: string; x: number; y: number; sx: number; sy: number; rot: number; alpha: number; ax: number; ay: number; add: boolean };
+function run(painter: (item: WorldItem, sink: WorldSink) => void, item: WorldItem): Laid[] {
+  const laid: Laid[] = [];
+  painter(item, {
+    now: 0,
+    add: () => { throw new Error('a weapon piece lays no stand-in shape'); },
+    picture: (frame, x, y, sx, sy, rot, _tint, alpha, ax, ay, add) => { laid.push({ frame, x, y, sx, sy, rot, alpha, ax: ax ?? 0.5, ay: ay ?? 0.5, add: add === true }); },
+  });
+  return laid;
+}
+const bright = (): EffectSettings => ({ blood: true, brightness: 1 });
+const dim = (): EffectSettings => ({ blood: true, brightness: 0.5 });
+const item = (over: Partial<WorldItem>): WorldItem => ({ kind: 'trace', id: 1, x: 0, y: 0, x2: 0, y2: 0, size: 0, size2: 0, angle: 0, arc: 0, facing: 1, look: '', form: '', t: 0, value: 0, flags: 0, ...over } as WorldItem);
+// a book in the pack's manner: sizes in L for the part's setting; the lance's pieces end on their anchor
+const LANE = settingNumber('w_lance_lane_width_L');
+const book: FrameBook = (name) => {
+  if (name === `${LANCE_PART}/thrust-tip`) return { wL: LANE * 1.5, hL: LANE, ax: 1, ay: 0.5 };
+  if (name === `${LANCE_PART}/thrust-body` || name === `${LANCE_PART}/after`) return { wL: LANE * 5, hL: LANE * 0.9, ax: 1, ay: 0.5 };
+  if (name === `${FLAIL_PART}/ball`) return { wL: 0.8, hL: 0.8, ax: 0.5, ay: 0.5 };
+  if (name === `${FLAIL_PART}/chain`) return { wL: 0.9, hL: 0.14, ax: 0.5, ay: 0.5 };
+  if (name === `${LONGBOW_PART}/arrow`) return { wL: 0.96, hL: 0.15, ax: 0.89, ay: 0.5 };
+  return null;
+};
+
+describe('the parts name the settings the code reads', () => {
+  it('each part.json sizes its pieces by the setting its painter is given, in the pack common', () => {
+    expect(lancePart.size.setting).toBe(LANCE_PART_SETTING);
+    expect(flailPart.size.setting).toBe(FLAIL_PART_SETTING);
+    expect(longbowPart.size.setting).toBe(ARROW_PART_SETTING);
+    for (const p of [lancePart, flailPart, longbowPart]) { expect(p.pack).toBe('common'); expect(p.alpha).toBe('asis'); expect(p.anchor).toEqual([512, 512]); }
+    expect([lancePart.part, flailPart.part, longbowPart.part]).toEqual([LANCE_PART, FLAIL_PART, LONGBOW_PART]);
+  });
+  it("the ball's size lies between its iron round and its spikes' points; the arrow's head root is the anchor", () => {
+    expect(flailPart.size.px).toBeGreaterThan(flailPieces.ballRoundPx);
+    expect(flailPart.size.px).toBeLessThan(flailPieces.ballReachPx);
+    expect(arrowPieces.headRootPx).toBeGreaterThan(arrowPieces.arrowPx / 2);
+    expect(arrowPieces.headRootPx + arrowPieces.headPx).toBe(arrowPieces.arrowPx);
+  });
+});
+
+describe("the Knight's Lance's thrust", () => {
+  const half = LANE / 2;
+  const jab = settingNumbers('w_lance_jab_length_L')[0]!;
+  const paint = lanceThrust(book, bright, LANE);
+  const thrust = (over: Partial<WorldItem>, p = paint): Laid[] => run(p, item({ x: 3, y: 4, x2: 3 + jab, y2: 4, size: half, ...over }));
+  const tips = (l: Laid[]): Laid[] => l.filter((p) => p.frame.endsWith('thrust-tip'));
+  const bodies = (l: Laid[]): Laid[] => l.filter((p) => p.frame.endsWith('thrust-body'));
+  const afters = (l: Laid[]): Laid[] => l.filter((p) => p.frame.endsWith('/after'));
+  it('lays nothing without a lane, a width or its frames', () => {
+    expect(thrust({ x2: 3 })).toEqual([]);
+    expect(thrust({ size: 0 })).toEqual([]);
+    expect(run(lanceThrust(() => null, bright, LANE), item({ x: 0, y: 0, x2: jab, y2: 0, size: half }))).toEqual([]);
+  });
+  it("once out, the point's foremost paint lies on the foremost point of the capsule, and the streak begins where the point ends", () => {
+    const l = thrust({ t: LANCE.outBy });
+    const tip = tips(l)[0]!;
+    expect(tip.x).toBeCloseTo(3 + jab + half * LANCE.cap, 12);
+    expect(tip.y).toBeCloseTo(4, 12);
+    expect(tip.rot).toBeCloseTo(0, 12);
+    const body = bodies(l)[0]!;
+    expect(body.x).toBeCloseTo(tip.x - tip.sx, 12);
+    // the streak reaches back to the lane's near end: stretched to what is left of the lane, its height untouched
+    expect(body.x - body.sx).toBeCloseTo(3, 12);
+    expect(body.sy).toBeCloseTo(LANE * 0.9, 12);
+    expect(tip.sy).toBeCloseTo(LANE, 12);
+  });
+  it('never reaches past the capsule, at any moment, and goes out and stays out', () => {
+    let before = 0;
+    for (let i = 0; i <= 20; i++) {
+      const tip = tips(thrust({ t: i / 20 }))[0]!;
+      expect(tip.x).toBeLessThanOrEqual(3 + jab + half + 1e-9);
+      expect(tip.x).toBeGreaterThanOrEqual(before - 1e-9);
+      before = tip.x;
+    }
+    expect(tips(thrust({ t: 0 }))[0]!.x).toBeCloseTo(3 + (jab + half) * LANCE.from, 12);
+  });
+  it('is laid twice in one place, as paint and then as light, and is never dark while it lives', () => {
+    for (const t of [0, 0.3, 0.6, 1]) {
+      const l = tips(thrust({ t }));
+      expect(l.map((p) => p.add)).toEqual([false, true]);
+      expect(l[0]!.alpha * LANCE.glow).toBeCloseTo(l[1]!.alpha * LANCE.body, 12);
+      expect(l[0]!.alpha).toBeGreaterThan(0);
+    }
+    expect(tips(thrust({ t: 1 }))[0]!.alpha).toBeCloseTo(LANCE.fadeTo * LANCE.body, 12);
+  });
+  it('shows its afterimage only late, under the thrust, growing to the end', () => {
+    expect(afters(thrust({ t: LANCE.fadeFrom }))).toEqual([]);
+    const late = thrust({ t: 1 });
+    expect(late[0]!.frame.endsWith('/after')).toBe(true);
+    expect(afters(late)[0]!.alpha).toBeCloseTo(LANCE.after * LANCE.body, 12);
+    expect(afters(thrust({ t: 0.8 }))[0]!.alpha).toBeLessThan(afters(late)[0]!.alpha);
+  });
+  it('turns with the lane: facing left it is the mirror about the knight; any way, it lies along the lane', () => {
+    const right = thrust({ t: 0.4 }), left = thrust({ t: 0.4, x2: 3 - jab });
+    expect(left.length).toBe(right.length);
+    left.forEach((p, i) => { expect(p.x - 3).toBeCloseTo(-(right[i]!.x - 3), 12); expect(Math.abs(p.rot)).toBeCloseTo(Math.PI, 12); });
+    const down = tips(thrust({ t: 0.4, x2: 3, y2: 4 + jab }))[0]!;
+    expect(down.x).toBeCloseTo(3, 12);
+    expect(down.rot).toBeCloseTo(Math.PI / 2, 12);
+  });
+  it('scales across with the lane the item carries, and dims with the brightness', () => {
+    const wide = tips(thrust({ t: 0.4, size: half * 2 }))[0]!;
+    expect(wide.sy).toBeCloseTo(LANE * 2, 12);
+    const a = tips(thrust({ t: 0.4 }))[0]!, b = tips(thrust({ t: 0.4 }, lanceThrust(book, dim, LANE)))[0]!;
+    expect(b.alpha).toBeCloseTo(a.alpha / 2, 12);
+  });
+  it('is a function of its item alone', () => {
+    expect(thrust({ t: 0.37 })).toEqual(thrust({ t: 0.37 }));
+  });
+});
+
+describe("the Spiked Flail's ball", () => {
+  const r = settingNumber('w_flail_ball_radius_L');
+  const chain = settingNumbers('w_flail_chain_L')[0]!;
+  const paint = flailBall(book, bright, r);
+  const at = (turn: number, p = paint, size = r): Laid[] => run(p, item({ x: 2 + Math.cos(turn) * chain, y: 1 + Math.sin(turn) * chain, x2: 2, y2: 1, size }));
+  const balls = (l: Laid[]): Laid[] => l.filter((p) => p.frame.endsWith('/ball'));
+  const links = (l: Laid[]): Laid[] => l.filter((p) => p.frame.endsWith('/chain'));
+  it('lays nothing without a radius or its frames', () => {
+    expect(at(0, paint, 0)).toEqual([]);
+    expect(at(0, flailBall(() => null, bright, r))).toEqual([]);
+  });
+  it('lays the ball last, whole, on its place, turned with its chain', () => {
+    const l = at(0.7);
+    const ball = l[l.length - 1]!;
+    expect(ball.frame).toBe(`${FLAIL_PART}/ball`);
+    expect(ball.x).toBeCloseTo(2 + Math.cos(0.7) * chain, 12);
+    expect(ball.y).toBeCloseTo(1 + Math.sin(0.7) * chain, 12);
+    expect(ball.alpha).toBe(1);
+    expect(ball.rot).toBeCloseTo(0.7, 12);
+    expect(ball.sx).toBeCloseTo(0.8, 12);
+  });
+  it('lays whole lengths of chain end to end from the hand to the disc of the ball, none added as light', () => {
+    const l = links(at(0));
+    expect(l.length).toBeGreaterThan(0);
+    const each = l[0]!.sx;
+    expect(l[0]!.x - each / 2).toBeCloseTo(2 + chain * FLAIL.chainFrom, 12);
+    expect(l[l.length - 1]!.x + each / 2).toBeCloseTo(2 + chain - r, 12);
+    for (let i = 1; i < l.length; i++) expect(l[i]!.x - l[i - 1]!.x).toBeCloseTo(each, 12);
+    // each length is near its painted length: stretched or squeezed by less than half
+    expect(each / 0.9).toBeGreaterThan(0.5);
+    expect(each / 0.9).toBeLessThan(1.5);
+    expect(l.every((p) => !p.add && p.alpha === 1)).toBe(true);
+  });
+  it('trails its afterimages behind it on its circle: the ball turns clockwise, so they lie at smaller angles, fainter the farther', () => {
+    const l = balls(at(1));
+    expect(l.length).toBe(FLAIL.ghosts + 1);
+    const ghosts = l.slice(0, FLAIL.ghosts);
+    const angles = ghosts.map((p) => Math.atan2(p.y - 1, p.x - 2));
+    for (const p of ghosts) expect(Math.hypot(p.x - 2, p.y - 1)).toBeCloseTo(chain, 12);
+    // laid the farthest first
+    expect(angles[0]!).toBeLessThan(angles[1]!);
+    expect(angles[FLAIL.ghosts - 1]!).toBeLessThan(1);
+    expect(angles[FLAIL.ghosts - 1]!).toBeCloseTo(1 - FLAIL.ghostStep * 2 * Math.PI, 12);
+    expect(ghosts[0]!.alpha).toBeLessThan(ghosts[FLAIL.ghosts - 1]!.alpha);
+    expect(ghosts[FLAIL.ghosts - 1]!.alpha).toBeCloseTo(FLAIL.ghost, 12);
+  });
+  it('dims its afterimages with the brightness, never the iron; scales with the radius the item carries', () => {
+    const l = balls(at(1, flailBall(book, dim, r)));
+    expect(l[FLAIL.ghosts - 1]!.alpha).toBeCloseTo(FLAIL.ghost / 2, 12);
+    expect(l[FLAIL.ghosts]!.alpha).toBe(1);
+    const big = at(1, paint, r * 2);
+    expect(big[big.length - 1]!.sx).toBeCloseTo(1.6, 12);
+  });
+  it('with the ball on its root lays the ball alone, by the angle of the item', () => {
+    const l = run(paint, item({ x: 2, y: 1, x2: 2, y2: 1, size: r, angle: 0.4 }));
+    expect(l.length).toBe(1);
+    expect(l[0]!.rot).toBeCloseTo(0.4, 12);
+  });
+});
+
+describe("the Longbow's arrow", () => {
+  const r = settingNumber('w_longbow_arrow_radius_L');
+  const paint = arrowFlight(book, r);
+  it('lays one arrow with its anchor on the disc, pointing the way it flies', () => {
+    const l = run(paint, item({ x: 5, y: 5, x2: 4, y2: 4, size: r }));
+    expect(l.length).toBe(1);
+    expect(l[0]!).toMatchObject({ frame: `${LONGBOW_PART}/arrow`, x: 5, y: 5, alpha: 1, add: false, ax: 0.89, ay: 0.5 });
+    expect(l[0]!.rot).toBeCloseTo(Math.PI / 4, 12);
+    expect(l[0]!.sx).toBeCloseTo(0.96, 12);
+  });
+  it('where it has not moved it points by the angle of the item; it scales with the radius; nothing without one', () => {
+    const still = run(paint, item({ x: 5, y: 5, x2: 5, y2: 5, size: r * 2, angle: 2 }));
+    expect(still[0]!.rot).toBe(2);
+    expect(still[0]!.sx).toBeCloseTo(1.92, 12);
+    expect(run(paint, item({ x: 5, y: 5, x2: 4, y2: 4, size: 0 }))).toEqual([]);
+    expect(run(arrowFlight(() => null, r), item({ x: 5, y: 5, x2: 4, y2: 4, size: r }))).toEqual([]);
+  });
+});

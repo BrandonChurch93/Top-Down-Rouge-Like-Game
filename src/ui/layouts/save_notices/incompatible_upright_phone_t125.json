@@ -1,0 +1,215 @@
+{
+ "screen": "Storage and tab notices, incompatible",
+ "screen_id": "save_notices",
+ "shape": "upright_phone",
+ "proposals": [
+  "The recovery view is one panel on the plain iron floor, with no header, no Back arrow and no X. Why: it stands before the Title, so there is nowhere to go back to; the three buttons are the only ways on (M32).",
+  "The three buttons are stacked on every shape: EXPORT CODE, PLAY WITHOUT SAVING, then DELETE SAVE with more room above it. Why: one order to learn; the safe act is first and in focus, the destructive one last and apart."
+ ],
+ "text_scale": 1.25,
+ "elements": [
+  {
+   "name": "backdrop",
+   "box": [
+    0.0,
+    0.0,
+    393.0,
+    852.0
+   ],
+   "part": "floor.iron",
+   "bleed": true
+  },
+  {
+   "name": "recovery panel",
+   "box": [
+    16.0,
+    268.0,
+    361.0,
+    365.0
+   ],
+   "part": "panel.frame",
+   "effect": "panel_shadow",
+   "children": [
+    {
+     "name": "recovery panel head crest",
+     "box": [
+      72.0,
+      -23.0,
+      216.5,
+      57.0
+     ],
+     "bleed": true,
+     "children": [
+      {
+       "name": "recovery panel head crest sprig left",
+       "box": [
+        0.0,
+        32.0,
+        89.5,
+        25.0
+       ],
+       "part": "panel.crest",
+       "bleed": true
+      },
+      {
+       "name": "recovery panel head crest sprig right",
+       "box": [
+        127.0,
+        32.0,
+        89.5,
+        25.0
+       ],
+       "part": "panel.crest",
+       "flip": "h",
+       "bleed": true
+      },
+      {
+       "name": "recovery panel head crest seal",
+       "box": [
+        80.0,
+        0.0,
+        57.0,
+        57.0
+       ],
+       "part": "seal",
+       "bleed": true,
+       "children": [
+        {
+         "name": "recovery panel head crest seal star",
+         "box": [
+          15.0,
+          14.0,
+          27.5,
+          28.5
+         ],
+         "part": "seal.star.wax",
+         "bleed": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "recovery panel head word",
+     "box": [
+      32.0,
+      39.0,
+      297.0,
+      32.0
+     ],
+     "style": "title",
+     "size": 32.0,
+     "scales": false,
+     "line_height": 1.0,
+     "text_key": "menu.save.incompatible_title"
+    },
+    {
+     "name": "recovery panel head rule",
+     "box": [
+      80.5,
+      65.5,
+      200.0,
+      8.0
+     ],
+     "children": [
+      {
+       "name": "recovery panel head rule left",
+       "box": [
+        0.0,
+        3.5,
+        92.0,
+        1.0
+       ],
+       "fill": "linear-gradient(90deg,#0000,#b58a2e 40%,#b58a2e)"
+      },
+      {
+       "name": "recovery panel head rule right",
+       "box": [
+        108.0,
+        3.5,
+        92.0,
+        1.0
+       ],
+       "fill": "linear-gradient(90deg,#b58a2e,#b58a2e 60%,#0000)"
+      },
+      {
+       "name": "recovery panel head rule diamond",
+       "box": [
+        96.0,
+        0.0,
+        8.0,
+        8.0
+       ],
+       "part": "pips",
+       "state": "diamond filled"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "incompatible notice",
+   "box": [
+    35.0,
+    350.0,
+    323.0,
+    72.0
+   ],
+   "style": "small_bold",
+   "size": 16,
+   "scales": true,
+   "lines": 5,
+   "break": "sentence",
+   "text_key": "menu.save.incompatible"
+  },
+  {
+   "name": "EXPORT CODE",
+   "box": [
+    35.0,
+    434.0,
+    323.0,
+    56.0
+   ],
+   "role": "primary",
+   "part": "button.gold",
+   "style": "button_on_gold",
+   "size": 23.0,
+   "scales": false,
+   "text_key": "menu.save.export_code"
+  },
+  {
+   "name": "PLAY WITHOUT SAVING",
+   "box": [
+    35.0,
+    498.0,
+    323.0,
+    52.0
+   ],
+   "role": "secondary",
+   "part": "button.iron",
+   "style": "button_on_iron",
+   "size": 20.0,
+   "scales": false,
+   "text_key": "menu.save.play_unsaved"
+  },
+  {
+   "name": "DELETE SAVE",
+   "box": [
+    35.0,
+    562.0,
+    323.0,
+    52.0
+   ],
+   "role": "secondary",
+   "part": "button.warn",
+   "style": "button_on_warn",
+   "size": 20.0,
+   "scales": false,
+   "text_key": "menu.save.delete_btn"
+  }
+ ],
+ "notes": [
+  "Layout fixture: values not modelled (rule FX): no checked save is one this build cannot read; the view shows no value of a save.",
+  "P2C-88 (g): on the upright_phone a button's word stands a step down (steps [0, 2, 0]) in a plate 323 wide; the design box gives no wider panel (P2C-110 (b))."
+ ]
+}

@@ -2,7 +2,7 @@
 // the Flail's one ball on a chain, one circle a period, and Rot; the ball is a burning comet that lays Burn
 // and Rot. Each full circle hurls one fireball at the densest group within aim_reach_densest_L: a blast
 // that pushes and lays Burn. Aim: around the knight, then the densest group.
-import { TURN, addBurn, addRot, densestSpot, num, nums, ownList, ownNumber, row } from './frame';
+import { addBurn, addRot, beat, densestSpot, num, nums, ownList, ownNumber, row, TURN } from './frame';
 import type { Fire, WeaponDef } from './frame';
 import { blastsAt, burst } from './fireball';
 import type { Blast } from './fireball';
@@ -28,6 +28,8 @@ function tick(f: Fire): void {
     // the ball flies as the Fireball's does (its wind-up and lob), and the spot is chosen as it is hurled.
     const spot = densestSpot(f, radius);
     if (spot) {
+      // The beat `fire` (game-plan/SOUND.md l.353, "each full circle it hurls one fireball at the densest group").
+      beat(f, 'fire', f.state.rider.pos);
       const landsAt = f.now + f.ctx.ticks(num('w_fireball_windup_s')) + f.ctx.ticks(num('w_fireball_lob_s') / f.d.flightSpeedMult);
       blasts.push(...blastsAt(f, spot, landsAt, 1, 0, 0, 0));
     }

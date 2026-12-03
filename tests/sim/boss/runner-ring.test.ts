@@ -1,0 +1,402 @@
+// The Runner's ring at its lock, measured (kit/addenda/007-a-ring-and-the-solids.md, rule 8: "The Runner's
+// ring follows rules 2 to 6 for its wall; whether one of its two gates may face a prop or a map wall after a
+// slide is not ruled here ... When one is built, measure its locks as here and mail the manager the reading
+// in one line").
+//
+// Three measures, on every level of the data that holds a Runner's fight, by its map shape:
+// - THE LOCKS: the real loop with the real modules, ridden through the warning to the event `ringLocked`.
+//   THE TEST'S HAND: the ride begins one tick before the Runner's mark on the wave clock with the fights
+//   before it written down as done, and the rider is put somewhere on the field by the seed (inside the
+//   walls on a walled map). His places are the measure's own, not a player's.
+// - THE RIDES: such a lock ridden on to the fight's end by a rider who keeps as far from the Runner as the
+//   ring lets him (the bed's AwayRider) and so never catches it: its escape time runs out, a gate unbars and
+//   it rides for it (l.542). What is read: how the fight ends, which gate it takes, how long its ride to the
+//   gate is, how long its body lies over a solid prop, and whether it ends beyond a map wall.
+// - THE SWEEP: no ride. A knight's place at every step of a lattice over the field, and the spot the frame's
+//   own law (ringSpot of src/sim/boss/index.ts, with what lockSpot hands it) gives a Runner's ring there.
+//
+// What is read at a lock: how far the ring slid from the knight; the solid props its wall crosses, those that
+// make a pocket at its wall (rule 2's two cases), those that stand whole inside; a prop at each of the two
+// gates (ENEMIES-bosses.md l.540: "two gates on opposite sides, at the top and the bottom of the ring
+// (LR277)"), behind it on the Runner's way out and before it on the straight way from the ring's middle; and,
+// on a walled map, how far the ring's outer edge passes a map wall and how much ground lies between each
+// gate and the wall it faces. The plan names no width of a gate: the way through one is measured by the
+// Runner's own body, as it stands in its ring.
+//
+// The lines are printed (RUNNER RING ...). The measure rules nothing; what it holds as a test is rule 2's own
+// word of a lock: the ring is locked, at the Runner's radius, with the knight
+// boss_arena_slide_keep_inside_L or more inside its wall.
+//
+// The sizes: the suite rides and sweeps a small share; the whole measure runs with RUNNER_RING=all in the
+// environment (`RUNNER_RING=all npx vitest run tests/sim/boss/runner-ring.test.ts`).
+import { describe, expect, it } from 'vitest';
+import { buildData, buildModules, createSim, firstRideStart } from '../../../src/sim/index';
+import type { Ctx, LevelId, Modules, State, Vec } from '../../../src/sim/index';
+import { PROP_CLASSES, solidGap } from '../../../src/sim/contract/index';
+import type { Solid, SolidShape } from '../../../src/sim/contract/index';
+import { levels, proseNumber } from '../../../src/data/index';
+import { ringSpot } from '../../../src/sim/boss/index';
+import { runnerOwn } from '../../../src/sim/boss/runner';
+import { mapShape, wallsOf } from '../../../src/sim/field/maps';
+import type { Walls } from '../../../src/sim/field/maps';
+import { AwayRider } from '../integration/bed';
+
+const data = buildData();
+
+/** The test's own choices, no numbers of the game. */
+const ALL = process.env['RUNNER_RING'] === 'all';
+/** The locks ridden a level, and how far over an open way of the field the rider is put for them. */
+const LOCKS = ALL ? 50 : 4;
+const SPREAD_L = 40;
+/** The fights ridden to their end a level. */
+const RIDES = ALL ? 10 : 1;
+/** The sweep: half the side of the lattice on an open way, its step there, and its step across a walled way. */
+const SWEEP_HALF_L = 50;
+const SWEEP_STEP_L = ALL ? 2 : 10;
+const SWEEP_WALLED_STEP_L = ALL ? 1 / 2 : 3;
+/** How finely the way through a gate is walked, and what counts as no slide. */
+const LANE_STEP_L = 1 / 20;
+const EDGE = 1e-6;
+
+const R = data.number('boss_arena_radius_runner_L');
+const BAND = proseNumber('boss_arena_band_L');
+const CLEAR = data.number('way_out_clear_L');
+const KEEP = data.number('boss_arena_slide_keep_inside_L');
+const RIDER_R = data.number('rider_body_radius_L');
+
+/** Every level that holds a Runner's fight: its id and the fight's place in the level. */
+const RUNNER_LEVELS: { id: LevelId; fight: number }[] = [];
+for (const land of levels) {
+  for (const lv of land.levels) {
+    const fight = lv.fights.findIndex((x) => x.role === 'Runner');
+    if (fight >= 0) RUNNER_LEVELS.push({ id: `LA${land.number}.${lv.level}` as LevelId, fight });
+  }
+}
+
+/** One lock, read. */
+interface Lock {
+  shape: string;
+  /** How far the ring's centre is from the knight. */
+  slide: number;
+  /** How far the knight is inside the wall. */
+  keepIn: number;
+  /** The solid props the wall crosses, those that make a pocket (rule 2), those whole inside, those with any part inside. */
+  cross: number;
+  pockets: number;
+  inside: number;
+  anyIn: number;
+  /** For the top gate and the bottom gate: the least gap between a solid prop and the middle line of the way out behind it, from the wall to a body beyond the outer edge. */
+  gateOut: [number, number];
+  /** For each gate: the least gap between a solid prop and the straight line from the ring's middle to it. */
+  gateIn: [number, number];
+  /** On a walled map: how far the outer edge passes a map wall (0: it lies inside), and the ground between each gate and the wall it faces (below 0: the gate lies beyond the wall); null where no wall faces it. */
+  overWall: number;
+  gateWall: [number | null, number | null];
+}
+
+function ends(shape: SolidShape): { x: number; y: number; r: number }[] {
+  if (shape.kind === 'circle') return [{ x: shape.x, y: shape.y, r: shape.r }];
+  return [
+    { x: shape.x - shape.hx, y: shape.y - shape.hy, r: shape.r },
+    { x: shape.x + shape.hx, y: shape.y + shape.hy, r: shape.r },
+  ];
+}
+
+/** The farthest point of a solid from a place. */
+function farOf(shape: SolidShape, c: Vec): number {
+  let far = 0;
+  for (const e of ends(shape)) far = Math.max(far, Math.hypot(e.x - c.x, e.y - c.y) + e.r);
+  return far;
+}
+
+function isProp(s: Solid): boolean {
+  return (PROP_CLASSES as readonly string[]).includes(s.class);
+}
+
+/** The solid props about a place, each once. */
+function propsAbout(state: State, ctx: Ctx, field: Modules['field'], at: Vec, reach: number): Solid[] {
+  const seen = new Set<number>();
+  return (field.solidsNear?.(state, ctx, at, reach) ?? []).filter((s) => isProp(s) && !seen.has(s.id) && seen.add(s.id) !== undefined);
+}
+
+/**
+ * The least gap between a solid prop and the line of a gate, walked from `from` to `to` L of the ring's
+ * middle. `sign` is -1 for the top gate (the top of the screen is where y is least) and +1 for the bottom one.
+ */
+function gateGap(props: readonly Solid[], ring: Vec, sign: number, from: number, to: number): number {
+  let least = Infinity;
+  for (let d = from; d <= to; d += LANE_STEP_L) {
+    for (const s of props) least = Math.min(least, solidGap(s.shape, ring.x, ring.y + sign * d));
+  }
+  return least;
+}
+
+function read(state: State, ctx: Ctx, field: Modules['field'], ring: Vec, knight: Vec, walls: Walls | null, bodyR: number): Lock {
+  const props = propsAbout(state, ctx, field, ring, R + R);
+  const lock: Lock = {
+    shape: mapShape(state),
+    slide: Math.hypot(ring.x - knight.x, ring.y - knight.y),
+    keepIn: R - Math.hypot(ring.x - knight.x, ring.y - knight.y),
+    cross: 0, pockets: 0, inside: 0, anyIn: 0,
+    gateOut: [gateGap(props, ring, -1, R, R + BAND + bodyR + bodyR), gateGap(props, ring, 1, R, R + BAND + bodyR + bodyR)],
+    gateIn: [gateGap(props, ring, -1, 0, R), gateGap(props, ring, 1, 0, R)],
+    overWall: 0,
+    gateWall: [null, null],
+  };
+  for (const s of props) {
+    const gap = solidGap(s.shape, ring.x, ring.y);
+    if (gap >= R - EDGE) continue;
+    const far = farOf(s.shape, ring);
+    lock.anyIn += 1;
+    if (far > R + EDGE) lock.cross += 1;
+    else lock.inside += 1;
+    if (far > R - CLEAR + EDGE) lock.pockets += 1;
+  }
+  if (walls !== null) {
+    const outer = R + BAND;
+    if (walls.halfX !== null) lock.overWall = Math.max(lock.overWall, Math.abs(ring.x) + outer - walls.halfX);
+    if (walls.halfY !== null) {
+      lock.overWall = Math.max(lock.overWall, Math.abs(ring.y) + outer - walls.halfY);
+      lock.gateWall = [walls.halfY + (ring.y - R), walls.halfY - (ring.y + R)];
+    }
+  }
+  return lock;
+}
+
+/** A sim of a level one tick before its Runner's warning, the fights before it written down as done. */
+function simAt(level: { id: LevelId; fight: number }, seed: number) {
+  const row = data.level(level.id);
+  const modules = buildModules();
+  const sim = createSim({ ...firstRideStart(data), level: level.id, firstRun: false }, seed, 'computer', modules);
+  sim.state.fightsDone = row.fights.map((_, i) => i).filter((i) => i < level.fight);
+  sim.state.clock.wave = sim.ctx.ticks(row.fights[level.fight]!.atS) - 1;
+  return { sim, modules };
+}
+
+/** A share of the seed, from 0 to 1, by a mixing the test owns. */
+function share(seed: number, salt: number): number {
+  return ((seed * salt) % 1000) / 1000;
+}
+
+type Sim = ReturnType<typeof simAt>;
+
+/** THE TEST'S HAND: the rider somewhere on the field, by the seed, where the field says a rider can stand. */
+function putRider({ sim, modules }: Sim, seed: number, walls: Walls | null): void {
+  const state = sim.state;
+  const u = share(seed, 2654435761);
+  const v = share(seed, 40503);
+  let at: Vec;
+  if (walls === null) {
+    const a = u * Math.PI * 2;
+    at = { x: state.rider.pos.x + Math.cos(a) * v * SPREAD_L, y: state.rider.pos.y + Math.sin(a) * v * SPREAD_L };
+  } else {
+    at = {
+      x: (u * 2 - 1) * (walls.halfX === null ? SPREAD_L : walls.halfX - RIDER_R),
+      y: (v * 2 - 1) * (walls.halfY === null ? SPREAD_L : walls.halfY - RIDER_R),
+    };
+  }
+  const free = modules.field.freePlace?.(state, sim.ctx, at, RIDER_R) ?? at;
+  state.rider.pos = { x: free.x, y: free.y };
+  state.rider.prev = { x: free.x, y: free.y };
+}
+
+/** Ridden through the warning: true when the ring locked. */
+function toLock({ sim }: Sim, kiter: AwayRider): boolean {
+  const state = sim.state;
+  const cap = 2 * sim.ctx.ticks(data.number('boss_warning_s'));
+  for (let i = 0; i < cap; i += 1) {
+    state.rider.hp = state.rider.maxHp;
+    if (sim.step(kiter.inputs(state)).events.some((e) => e.type === 'ringLocked')) return true;
+  }
+  return false;
+}
+
+/** One fight ridden to its end by a rider who never catches the Runner. */
+interface Ride {
+  shape: string;
+  end: 'away' | 'killed' | 'none';
+  /** The gate it took: -1 the top, +1 the bottom, 0 none. */
+  gate: number;
+  /** The ticks from the tick it turned for its gate to the fight's end. */
+  gateTicks: number;
+  /** The ticks its body lay over a solid prop, and the deepest it lay. */
+  overProp: number;
+  deepest: number;
+  /** The gaps of the gate it took, read at the lock: behind it and before it. */
+  out: number;
+  in: number;
+  /** The most its body's edge was beyond a map wall. */
+  beyondWall: number;
+}
+
+const quantile = (sorted: number[], q: number): number => (sorted.length === 0 ? 0 : sorted[Math.min(sorted.length - 1, Math.floor(q * sorted.length))]!);
+const f2 = (n: number): string => n.toFixed(2);
+const pct = (n: number, of: number): string => (of === 0 ? 'none' : `${((100 * n) / of).toFixed(1)}%`);
+
+/** The line of one map shape. */
+function line(what: string, shape: string, locks: Lock[], bodyR: number): string {
+  const n = locks.length;
+  const slides = locks.map((l) => l.slide).filter((s) => s > EDGE).sort((a, b) => a - b);
+  const count = (is: (l: Lock) => boolean): number => locks.filter(is).length;
+  const behind = count((l) => Math.min(...l.gateOut) < bodyR);
+  const behindBoth = count((l) => Math.max(...l.gateOut) < bodyR);
+  const before = count((l) => Math.min(...l.gateIn) < bodyR);
+  const beforeBoth = count((l) => Math.max(...l.gateIn) < bodyR);
+  const either = count((l) => Math.min(...l.gateOut, ...l.gateIn) < bodyR);
+  let s = `RUNNER RING ${what}, ${shape}: ${n} locks; the ring slides at ${slides.length} (${pct(slides.length, n)}), median ${f2(quantile(slides, 1 / 2))} L, nine in ten within ${f2(quantile(slides, 9 / 10))} L, the farthest ${f2(slides[slides.length - 1] ?? 0)} L`
+    + `; a pocket is left at ${count((l) => l.pockets > 0)}; the wall crosses a prop at ${count((l) => l.cross > 0)}; a prop stands whole inside at ${count((l) => l.inside > 0)} (${pct(count((l) => l.inside > 0), n)}), ${Math.max(0, ...locks.map((l) => l.inside))} at the most`
+    + `; a prop stands behind a gate, on the way out from the wall to a body beyond the outer edge (nearer its middle line than the Runner's ${f2(bodyR)} L), at ${behind} (${pct(behind, n)}), behind both gates at ${behindBoth}`
+    + `; a prop stands on the straight way from the ring's middle to a gate at ${before} (${pct(before, n)}), to both at ${beforeBoth}; either of the two at ${either} (${pct(either, n)})`;
+  if (locks.some((l) => l.gateWall[0] !== null || l.overWall > 0)) {
+    const over = locks.map((l) => l.overWall).filter((o) => o > EDGE).sort((a, b) => a - b);
+    const ground = locks.flatMap((l) => l.gateWall.filter((g): g is number => g !== null)).sort((a, b) => a - b);
+    const nearer = locks.map((l) => Math.min(...l.gateWall.filter((g): g is number => g !== null))).filter((g) => Number.isFinite(g));
+    const beyond = nearer.filter((g) => g < 0).length;
+    const tight = nearer.filter((g) => g < BAND + bodyR + bodyR).length;
+    s += `; the outer edge passes a map wall at ${over.length} (${pct(over.length, n)}), by ${f2(quantile(over, 1 / 2))} L at the median and ${f2(over[over.length - 1] ?? 0)} L at the most`;
+    if (ground.length > 0) {
+      s += `; a gate lies beyond the map wall at ${beyond} (${pct(beyond, n)}); a gate has less ground before the map wall than the band and one body (${f2(BAND + bodyR + bodyR)} L) at ${tight} (${pct(tight, n)}); the ground between a gate and the wall it faces is ${f2(ground[0]!)} L at the least, ${f2(quantile(ground, 1 / 2))} L at the median, ${f2(ground[ground.length - 1]!)} L at the most`;
+    }
+  }
+  return s;
+}
+
+describe('the Runner\'s ring at its lock, measured (addendum 007, rule 8; ENEMIES-bosses.md l.540)', () => {
+  /** The radius of a Runner's body, as a ridden lock finds it standing in its ring. */
+  let kept = 0;
+  const runnerR = (): number => {
+    if (kept > 0) return kept;
+    const { sim } = simAt(RUNNER_LEVELS[0]!, 1);
+    const cap = 2 * sim.ctx.ticks(data.number('boss_warning_s'));
+    for (let i = 0; i < cap && kept === 0; i += 1) {
+      sim.state.rider.hp = sim.state.rider.maxHp;
+      sim.step([]);
+      kept = sim.state.enemies.find((e) => e.id === sim.state.boss?.enemyId)?.radius ?? 0;
+    }
+    expect(kept).toBeGreaterThan(0);
+    return kept;
+  };
+
+  it(`${LOCKS} locks a level on the ${RUNNER_LEVELS.length} levels that hold a Runner, the rider put on the field by the seed: the ring is locked at the Runner's radius with the knight boss_arena_slide_keep_inside_L or more inside its wall`, () => {
+    const byShape = new Map<string, Lock[]>();
+    const bodyR = runnerR();
+    let same = 0;
+    let all = 0;
+    for (const level of RUNNER_LEVELS) {
+      for (let seed = 1; seed <= LOCKS; seed += 1) {
+        const made = simAt(level, seed);
+        const { sim, modules } = made;
+        const state = sim.state;
+        const walls = wallsOf(state, sim.ctx);
+        putRider(made, seed, walls);
+        expect(toLock(made, new AwayRider(seed, 'far')), `${level.id}, seed ${seed}`).toBe(true);
+        const ring = state.boss!.ring!;
+        expect(ring.locked, `${level.id}, seed ${seed}`).toBe(true);
+        expect(ring.r, `${level.id}, seed ${seed}`).toBe(R);
+        expect(state.enemies.find((e) => e.id === state.boss!.enemyId)?.radius, `${level.id}, seed ${seed}`).toBe(bodyR);
+        const knight = state.rider.pos;
+        const lock = read(state, sim.ctx, modules.field, ring, knight, walls, bodyR);
+        // Rule 2: "the knight is boss_arena_slide_keep_inside_L or more inside its wall" where the ring slid.
+        if (lock.slide > EDGE) expect(lock.keepIn, `${level.id}, seed ${seed}`).toBeGreaterThanOrEqual(KEEP - EDGE);
+        // The sweep's law is the lock's: the same spot from the knight's place of the lock's tick.
+        const spot = ringSpot(modules.field.solidsNear?.(state, sim.ctx, knight, R + R - KEEP) ?? [], knight, R, CLEAR, KEEP);
+        all += 1;
+        if (Math.hypot(spot.x - ring.x, spot.y - ring.y) <= EDGE) same += 1;
+        byShape.set(lock.shape, [...(byShape.get(lock.shape) ?? []), lock]);
+      }
+    }
+    for (const [shape, locks] of byShape) console.log(line(`THE LOCKS (the real loop, ${LOCKS} seeds a level)`, shape, locks, bodyR));
+    console.log(`RUNNER RING THE LOCKS: ringSpot at the knight's place of the lock's tick gives the locked ring's own spot at ${same} of ${all} locks.`);
+    expect(same).toBe(all);
+  }, 600_000);
+
+  it(`${RIDES} fights a level ridden to their end by a rider who never catches the Runner: the fight ends, by its gate or by its death`, () => {
+    const byShape = new Map<string, Ride[]>();
+    const bodyR = runnerR();
+    for (const level of RUNNER_LEVELS) {
+      for (let seed = 1; seed <= RIDES; seed += 1) {
+        const made = simAt(level, seed);
+        const { sim, modules } = made;
+        const state = sim.state;
+        const walls = wallsOf(state, sim.ctx);
+        putRider(made, seed, walls);
+        const kiter = new AwayRider(seed, 'far');
+        expect(toLock(made, kiter), `${level.id}, seed ${seed}`).toBe(true);
+        const ring = { x: state.boss!.ring!.x, y: state.boss!.ring!.y };
+        const lock = read(state, sim.ctx, modules.field, ring, state.rider.pos, walls, bodyR);
+        const ride: Ride = { shape: lock.shape, end: 'none', gate: 0, gateTicks: 0, overProp: 0, deepest: 0, out: Infinity, in: Infinity, beyondWall: 0 };
+        // Twice the escape time and the level's length are the ride's cap: a fight that outlives it has not ended.
+        const cap = 2 * sim.ctx.ticks(data.number('runner.escape_s')) + sim.ctx.ticks(data.level(level.id).lengthS);
+        for (let i = 0; i < cap && state.boss !== null && state.run.end === null; i += 1) {
+          state.rider.hp = state.rider.maxHp;
+          sim.step(kiter.inputs(state));
+          const fight = state.boss;
+          if (fight === null) break;
+          const body = state.enemies.find((e) => e.id === fight.enemyId && !e.gone);
+          if (fight.stage !== 'fight' || body === undefined) continue;
+          const own = runnerOwn(fight);
+          if (own.gate !== null) {
+            ride.gate = own.gate.y < ring.y ? -1 : 1;
+            ride.gateTicks += 1;
+          }
+          let gap = Infinity;
+          for (const s of propsAbout(state, sim.ctx, modules.field, body.pos, R)) gap = Math.min(gap, solidGap(s.shape, body.pos.x, body.pos.y, body.radius));
+          if (gap < -EDGE) ride.overProp += 1;
+          ride.deepest = Math.max(ride.deepest, -gap);
+          if (walls !== null) {
+            if (walls.halfX !== null) ride.beyondWall = Math.max(ride.beyondWall, Math.abs(body.pos.x) + body.radius - walls.halfX);
+            if (walls.halfY !== null) ride.beyondWall = Math.max(ride.beyondWall, Math.abs(body.pos.y) + body.radius - walls.halfY);
+          }
+        }
+        const died = state.stats.bossKillTicks[state.stats.bossKillTicks.length - 1];
+        if (state.boss === null && state.fightsDone.includes(level.fight)) ride.end = died !== undefined && died >= 0 ? 'killed' : 'away';
+        if (ride.gate !== 0) {
+          ride.out = lock.gateOut[ride.gate < 0 ? 0 : 1];
+          ride.in = lock.gateIn[ride.gate < 0 ? 0 : 1];
+        }
+        expect(ride.end, `${level.id}, seed ${seed}`).not.toBe('none');
+        byShape.set(ride.shape, [...(byShape.get(ride.shape) ?? []), ride]);
+      }
+    }
+    for (const [shape, rides] of byShape) {
+      const n = rides.length;
+      const count = (is: (r: Ride) => boolean): number => rides.filter(is).length;
+      const gateTicks = rides.filter((r) => r.gate !== 0).map((r) => r.gateTicks).sort((a, b) => a - b);
+      const over = rides.map((r) => r.overProp).filter((t) => t > 0).sort((a, b) => a - b);
+      const faced = rides.filter((r) => r.out < bodyR || r.in < bodyR);
+      const facedTicks = faced.map((r) => r.gateTicks).sort((a, b) => a - b);
+      console.log(`RUNNER RING THE RIDES (the real loop, ${RIDES} seeds a level, a rider who never catches it), ${shape}: ${n} fights; the Runner got away at ${count((r) => r.end === 'away')}, was killed at ${count((r) => r.end === 'killed')}, the fight did not end at ${count((r) => r.end === 'none')}`
+        + `; it took the top gate at ${count((r) => r.gate < 0)} and the bottom gate at ${count((r) => r.gate > 0)}; its ride to the gate took ${quantile(gateTicks, 1 / 2)} ticks at the median and ${gateTicks[gateTicks.length - 1] ?? 0} at the most`
+        + `; the gate it took had a prop behind it at ${count((r) => r.out < bodyR)} and a prop on the straight way from the ring's middle at ${count((r) => r.in < bodyR)}: those ${faced.length} rides to the gate took ${quantile(facedTicks, 1 / 2)} ticks at the median and ${facedTicks[facedTicks.length - 1] ?? 0} at the most`
+        + `; its body lay over a solid prop in ${over.length} fights (${pct(over.length, n)}), for ${quantile(over, 1 / 2)} ticks at the median and ${over[over.length - 1] ?? 0} at the most, ${f2(Math.max(0, ...rides.map((r) => r.deepest)))} L deep at the most`
+        + (rides.some((r) => r.beyondWall > EDGE) ? `; its body's edge was beyond a map wall in ${count((r) => r.beyondWall > EDGE)} fights (${pct(count((r) => r.beyondWall > EDGE), n)}), ${f2(Math.max(...rides.map((r) => r.beyondWall)))} L at the most` : ''));
+    }
+  }, 900_000);
+
+  it('the sweep: the spot ringSpot gives a Runner\'s ring at every place of a lattice over each of those levels\' fields keeps the knight that far inside wherever it slides', () => {
+    const byShape = new Map<string, Lock[]>();
+    const bodyR = runnerR();
+    for (const level of RUNNER_LEVELS) {
+      const { sim, modules } = simAt(level, 1);
+      const state = sim.state;
+      const walls = wallsOf(state, sim.ctx);
+      const way = (half: number | null): { half: number; step: number } =>
+        half === null ? { half: SWEEP_HALF_L, step: SWEEP_STEP_L } : { half: half - RIDER_R, step: SWEEP_WALLED_STEP_L };
+      const wx = way(walls?.halfX ?? null);
+      const wy = way(walls?.halfY ?? null);
+      for (let x = -wx.half; x <= wx.half; x += wx.step) {
+        for (let y = -wy.half; y <= wy.half; y += wy.step) {
+          const knight = { x, y };
+          const near = modules.field.solidsNear?.(state, sim.ctx, knight, R + R - KEEP) ?? [];
+          // A place inside a solid is no place of a knight.
+          if (near.some((s) => solidGap(s.shape, x, y) < RIDER_R)) continue;
+          const spot = ringSpot(near, knight, R, CLEAR, KEEP);
+          const lock = read(state, sim.ctx, modules.field, spot, knight, walls, bodyR);
+          if (lock.slide > EDGE) expect(lock.keepIn, `${level.id} at ${x}, ${y}`).toBeGreaterThanOrEqual(KEEP - EDGE);
+          byShape.set(lock.shape, [...(byShape.get(lock.shape) ?? []), lock]);
+        }
+      }
+    }
+    for (const [shape, locks] of byShape) console.log(line('THE SWEEP (ringSpot at a lattice of places, seed 1 a level)', shape, locks, bodyR));
+  }, 600_000);
+});
