@@ -1,5 +1,77 @@
 # Reports of /root/scaffold_builder (newest on top)
 
+## SAVES 8: O161 done: `visibilitychange` in a real browser, the page hidden in a run, ended and opened again, Dec 3, 2026
+
+Written Dec 3, 2026, 6:34 AM MT. Rule: `game-plan/STORES.md` l.177 (M12.12): "When the page is hidden the
+game pauses and saves. ... Proved by: a test that hides the page in a run, ends it and opens it again."
+No file of `src/` is changed: one command more, `tests/app/save/hidden-page-check.mjs`.
+
+### 1. A CORRECTION of what I wrote in SAVES 5 (point 5, below)
+
+I wrote there that this Chromium hides no page on seven roads, and that O161 waited on another browser.
+The measure was right and its reading was too wide. MEASURED now, Chromium 159.0.8154.6:
+
+- The browser started by hand and driven by the bare protocol hides a tab when another tab of its window
+  comes to the front: `document.visibilityState` reads `hidden` and `visibilitychange` comes; back in
+  front it reads `visible` and the event comes again. So in headless, and so headed under Xvfb.
+- With every flag playwright passes (43 of them, read from the running process) it still hides the tab.
+- With the browser's focus emulation switched on for the tab (`Emulation.setFocusEmulationEnabled`) the
+  tab stays `visible` behind the other; switched off again, it is hidden at once.
+- playwright-core switches that emulation on for every page it holds (`node_modules/playwright-core/lib/
+  coreBundle.js` l.39409). Switching it off in a session of my own changed nothing, because playwright's
+  own session still held it: that was the seventh road's failure, and the cause of all seven.
+
+So no page driven by `tools/browser.mjs`'s `launch` (playwright) can be hidden; a page driven without
+playwright can. The owner of tools/browser.mjs is told; I edited nothing of tools/.
+
+### 2. What is built
+
+`node tests/app/save/hidden-page-check.mjs` (a command, not in `npm test`): it builds the save's small page
+(`tests/app/save/page/`, the one page-check.mjs drives) into `out/work/save-page-hidden/`, serves it on
+this machine alone, starts the program `findBrowser()` names (nothing downloaded) with a profile of its
+own in `out/work/` and with every name but this machine's resolving to nothing, and drives it by the
+protocol over the browser's own socket. Node 20 holds `WebSocket` behind a flag: the command starts
+itself again with the flag when the name is not there. Its 11 lines:
+
+1. a first launch; 2. a ride of 900 steps in the tab in front, the page `visible`, the ride live;
+3. another tab of its window in front: the browser tells the page `hidden`, by `visibilitychange`, with no
+   `pagehide`; 4. the hidden page paused its ride (one step, the pause); 5. the hidden page saved it: the
+   browser's storage holds a record saved for `background`;
+6. in front again: the ride waits paused, nothing stepped; 7. hidden a second time: still the one pause,
+   the ride as it stood;
+8. the tab ended while hidden, a new tab of the same profile opened: the ride is taken up paused, saved
+   for `background`, with the hidden page's own hash; 9. resumed and ridden on, it stands where a ride
+   paused and resumed in one page stands; 10. no fault of the page; 11. nothing asked of another site.
+
+### 3. MEASURED
+
+- `node tests/app/save/hidden-page-check.mjs`: 11 lines, ALL PASS; 20 of 20 runs one after the other, and
+  once more with the four processors busy.
+- A FAULT OF THE COMMAND found by repeating it, and mended before this rev: 3 of the first 6 runs ended
+  with an error after all 11 lines had passed, because the profile was removed while the browser was
+  still ending and writing into it. The command now waits for the browser to be gone. 20 of 20 after.
+- A check by changes of `src/app/save/page-hidden.ts`, the command run on each: 5 changes, 4 caught (the
+  document's event not heard; the hidden page pausing without saving; only a page in sight pausing; the
+  event's name wrong). MISSED by the command, and caught by `tests/app/save/saves.test.ts`: a page that
+  comes into sight again pausing too (in the command the ride is already paused then).
+- `npx tsc --noEmit` 0; `npx vitest run tests/app/save/ tests/tools/ tests/no-clock.test.ts`: 19 files, 401
+  passed, 0 failed; `node tests/app/save/page-check.mjs`: 20 lines ALL PASS (its log kept whole).
+- NOT RUN: the whole `npm test` (trial t29 is running), the build and mathcheck (no file of `src/` moved
+  since 393ea730, where they were measured).
+
+### 4. PICKS and what is not covered
+
+- PICK (STORES.md l.177 names no browser and no way of hiding): the hiding is the tab strip's, another
+  tab of the same window brought to the front, which is how a player's tab is hidden on a computer.
+  NOT COVERED: a window minimised, a screen locked, a phone putting the browser away (a phone: UNKNOWN,
+  none here); the tab ended is `Target.closeTarget`, not a process killed by the system.
+- PICK: the check's own waits (10 s at most for an answer, a look every 50 ms) and its seed are the
+  command's, typed there and said so: no number of the game.
+- The gate: M12.12 stays turned by the tests titled `M12.12:` in `npm test`; whether the gate also runs
+  this command is the tools' pick (mailed).
+- UNKNOWN still, and named again as the lead asked: the one `2 FAILED` of page-check.mjs on fb09cdfe has
+  not come again (2 runs more since, both ALL PASS, logs kept).
+
 ## SAVES 7: the save's half of M12.17 (`extra_try_used` in the run save), Dec 3, 2026
 
 Written Dec 3, 2026, 6:25 AM MT. Rule: `game-plan/STORES.md` l.184: "The run save carries `extra_try_used`
