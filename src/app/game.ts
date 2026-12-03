@@ -35,6 +35,8 @@ import type { KeyGround } from './inputs/keyboard';
 import { TouchStick, stickZoneTop } from './inputs/touch';
 import { touchStickRadiusPt } from './open';
 import { createLevelScene } from './scene';
+import { WorldBoot } from './world';
+import type { TakesQuality, WorldReport } from './world';
 
 /** What the app adds to the contract's Game for its own page and its own checks. */
 export interface AppGame extends Game {
@@ -45,6 +47,8 @@ export interface AppGame extends Game {
   playback(on: boolean): void;
   /** Open a screen of the menus bound by its binder, as the road shows it (Core.openLive). */
   openLive(id: string, moment?: string): void;
+  /** What the door to the painted world did (src/app/world.ts): the level entered, whether its pictures stand, the quality told, the faults. */
+  world(): WorldReport;
   /** Every screen moment that has a layout, as "id/moment". */
   moments(): string[];
   /** The most steps after which a hand must have opened on what the registry holds: a minute of the wave clock and the delay of a hand, twice. */
@@ -96,6 +100,11 @@ export const createGame: CreateGame = (options): AppGame => {
   const core = createCore({ window: askedWindow(options.window), seed: config.seed, buildCommit: config.hashes.config, deviceReduceMotion: calm?.matches ?? false });
   calm?.addEventListener('change', () => core.setDeviceReduceMotion(calm.matches));
   const scene = createLevelScene();
+  // The painted world (kit/REQUESTS.md R8): the one install at boot; the land entered at a level's start, before
+  // its scene is shown, and left at its end. The player's graphics quality is told to the scene at boot and at each change.
+  const world = new WorldBoot();
+  const tellQuality = (): void => world.quality(scene as TakesQuality, core.store.graphicsQuality());
+  tellQuality();
   const painter = new ScreenPainter();
   const root = new Container();
   root.addChild(scene.root, painter.root);
@@ -134,7 +143,13 @@ export const createGame: CreateGame = (options): AppGame => {
     calmTold = on;
   };
   core.onStep = (state, events) => { tellCalm(); scene.tick(state, events); };
-  core.onRun = () => { scene.reset(); calmTold = null; tellCalm(); };
+  core.onRun = () => {
+    scene.reset(); calmTold = null; tellCalm();
+    // The land of the level that begins: asked for now, waited for before the scene shows (paint) and, by the clock, before the rules step (loop).
+    const entered = world.begin(core.state()!.meta.start.level);
+    pending.add(entered);
+    void entered.finally(() => pending.delete(entered));
+  };
 
   function fit(): void {
     const win = core.window();
@@ -249,8 +264,12 @@ export const createGame: CreateGame = (options): AppGame => {
     if (!stage) return;
     refresh();
     const state = core.state();
-    scene.root.visible = state !== null;
-    if (state !== null) scene.draw(state, alpha);
+    // The run was left: its land's pictures are freed.
+    if (state === null) world.end();
+    tellQuality();
+    const shown = state !== null && !world.entering();
+    scene.root.visible = shown;
+    if (shown) scene.draw(state, alpha);
     const id = lastDevice === 'pointer' || composed === null ? null : focus.on(core.screen(), controlsNow());
     const on = id === null ? undefined : composed!.controls.find((c) => c.id === id && c.enabled);
     painter.show(composed, on?.drawn ?? null, ring, on?.over);
@@ -382,7 +401,7 @@ export const createGame: CreateGame = (options): AppGame => {
     const frameS = lastT === null ? 0 : (t - lastT) / MS_PER_S;
     lastT = t;
     let alpha = 0;
-    if (core.state() !== null) {
+    if (core.state() !== null && !world.entering()) {
       // The controller is read once per step; the accumulator says how many steps this picture runs.
       pollPad();
       steerFromKeys();
@@ -460,6 +479,7 @@ export const createGame: CreateGame = (options): AppGame => {
     }),
     seedNextRun(seed) { core.seedNextRun(seed); },
     playback(on) { core.setPlayback(on); },
+    world: () => world.report(),
     moments: () => layoutMoments(core.layout().family),
     handLimitSteps: () => 2 * Math.ceil((S_PER_MIN + core.data.number('card_input_delay_s')) * core.data.stepHz),
     pressControl(id) { refresh(); return core.act(id) !== 'none'; },
