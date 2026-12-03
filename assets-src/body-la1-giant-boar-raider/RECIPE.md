@@ -30,12 +30,13 @@ Every picture of `original/` was generated, by the model `gpt_image_2_6_flare` (
 
 ## Layers (the plan's way for a giant: the cleaver arm, the shield arm and the belt trophies painted apart)
 
-Two tries are made and none is kept yet; the third is by code and is told in the report of the rev that holds it. Until a try holds, the keys above are whole painted keys, moved by squash and tilt by code (the named fallback of `kit/03-METHOD.md`), and that is an open item in the mail.
+Three tries are made, never the same way twice (LR229), and none holds: the named fallback of `kit/03-METHOD.md` is taken. The keys above are whole painted keys, moved pose to pose by squash and tilt by code, and that is an open item in the mail.
 
 1. One sheet of parts in one picture (`original/not-kept/t1_layers.png`): the body came headless and the parts at three scales.
 2. The approved figure edited in place, twice (`original/not-kept/t2_layers_body.png`, `t2_layers_arms.png`): the armless body is whole and close to EN3; the arms are not in register.
+3. By code (`layers-try3.py`, no picture generated; its picture is `proof/Dusk Knight - Giant Boar Raider layers try 3 - 2190x484.png`): the armless body of try 2 laid on the approved figure where the two agree best (MEASURED: scale 0.415, placed at 79, 0), the arms taken as what the approved figure holds where the two differ. MEASURED by the script: the two laid together stand 9.9 off the approved figure in the mean, 9.4% of its pixels by more than 34 of 255; the body alone, outside the arms, differs from the approved figure on 23.8% of its pixels by more than 34, so the difference takes the mail of the chest, the scarf and shreds of the belt and the kilt with the arms (one island of 72,287 px, a second of 6,159 px that is a piece of the kilt), and they show as doubled edges when an arm turns 7 degrees. NOT KEPT.
 
-## Takes: 15 made, 11 sheets in use (the tripwire's count, a piece: move 1 of 12, entry 1, rest 3, opening and flinch 1, Hook tell 1, Hook strike 1, Hook recovery 1, Warcry tell 1, Warcry strike and recovery 1, death 1, layers 3 pictures in 2 tries)
+## Takes: 15 made, 11 sheets in use (the tripwire's count, a piece: move 1 of 12, entry 1, rest 3, opening and flinch 1, Hook tell 1, Hook strike 1, Hook recovery 1, Warcry tell 1, Warcry strike and recovery 1, death 1, layers 3 pictures in 2 generated tries, and a third try by code)
 
 | File as asked | Clip | Take | Model | sha256 of the tool's file | Size | Kept, and why |
 |---|---|---|---|---|---|---|
