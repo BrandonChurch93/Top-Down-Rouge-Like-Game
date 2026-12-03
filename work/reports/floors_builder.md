@@ -2,6 +2,52 @@
 
 Start: Dec 3, 2026, 12:53 AM MT. Branch `agent/world-floors`.
 
+## 4:50 AM MT, Dec 3: FLOOR 3 (floor pass 3: the base in one layer, the wear as paths, the slabs); holds main 1f6cef3
+
+Ordered by the lead at 2:37 AM MT and again at 4:34 AM MT. Two takes, both kept (decals take 5, earth take 7); no take of the base (the lead's word of 4:34 AM MT). Whether generated pictures may ship in the game that is sold is open until Brandon names the account's plan.
+
+### What the rev holds
+
+- The base repeats by itself and lies in one layer. `assets-src/floor-la1/ground.py` (`quilt`) joins the tool's tile (take 9, bytes untouched in `original/`) over 160 pixels each way along the line where the two sides differ least; `base.png` is now 1,094 pixels, 11.10 L. `src/world/floors/layout.ts` lays it plainly side by side: no second layer, no mirror. Each pixel of the view is filled by the base once.
+- The wear: five paths, 2.6 to 10 L long, made by script from one even field of worn ground (earth take 7): the alpha is written by `ground.py` (`wear`) with the game's seed, no colour changed. Laid turned any way at 0.72 of full, so that they cross and join. `earth_a.png` to `earth_e.png` are gone.
+- The slabs: six groups of 8 to 20 thick slabs of three sizes with side faces (decals take 5), `paving_a.png` to `paving_f.png`; four in five groups lie on a patch of wear.
+- For Q1: new frames `paving_f`, `wear_a` to `wear_e`; `earth_a` to `earth_e` gone; `base` 1,094 px; `part.json` made by `make.py`, every frame with its `from`. No new call of the seam.
+- Proof: `assets-src/floor-la1/proof/Dusk Knight - Floor LA1 pass 3 the base in one layer against two and the wear and slabs beside LA1 - 2616x1554.jpg` (`proof_pass3.py`); the four sheets of the windows are made anew (`proof.py`). The level in them is my own ride of the scene's demo fixture, seed 20261202, second 30; no committed replay (refused until RIDE T22).
+
+### The measures of the floor's pixels, made anew (`tests/world/floors/floor_pixels.py`)
+
+The readings of FLOOR 2 could not judge a plain repeat, so three were replaced; each finds its dummies.
+
+- SEAM (the line where two tiles meet in the picture): before, the largest step across the line against a fixed bound; it flagged a line that no eye sees, because the card holds the texel at a tile's edge for the half pixel where two tiles meet. Now the step 2 pixels apart after a blur of 1 pixel, and a coarse one as before, each ranked among the same step on every other line of the picture; a line fails at rank 0.99 or over. MEASURED: the tile lines stand at rank 0.55 to 0.98 across (highest 0.9775, on the phones), 0.19 or less down.
+- JOIN (the script's own line inside the tile, read from `frames.json`): the step across it against the same line moved aside. MEASURED: 5.063 (bound 6.124) and 4.708 (bound 6.491): no larger than elsewhere.
+- REPEAT (a thing in the tile that the eye would meet again every 11 L): the largest landmark of the tile, in Lab, shapes of 0.3 to 2 L. MEASURED: 3.266 for the kept tile. LANDMARK 4.5 is a PICK from three pictures and one eye (the kept tile 3.266; the same with a spot 12 of 100 darker 5.328; base take 5, which showed its repeat, 6.377; the working reference 17.373), not a rule of the kit.
+- The dummies, all found: a slope; take 9 laid plainly without its join (3.284 over the bound 2.925); the same with decals; a straight join (7.195 over 6.164); the working reference; the darker spot.
+
+### The frame time again, and what else fills pixels twice (MEASURED here; a phone itself is UNKNOWN)
+
+`node tests/world/floors/dev/floor-time.mjs --n 60 --rounds 3`, 4:46 to 4:48 AM MT: the upright phone's window 1179x2556, seed 20261202, 30.00 s, 29 bodies, 180 pictures a way, Chromium 159.0.8154.6 in software (SwiftShader), two cores. Trial t26 was due to end about 4:48 AM MT and may have run beside it; a small script of mine did. The clean measure is owed when the lead says.
+
+| the ground | middle of the pictures | 95 of 100 under | parts drawn | pictures bound |
+|---|---|---|---|---|
+| the stand-in ground (no painted floor) | 103.6 ms | 114.3 ms | 305 | 0 |
+| the painted floor as it is (one layer, the wear, the decals) | 248.2 ms | 294.5 ms | 161 | 118 |
+| the painted floor, the base alone | 175.4 ms | 229.8 ms | 80 | 37 |
+| (LOOT 2, 28023f5d) the base in two layers, the decals of FLOOR 2 | 295.1 ms | 355.8 ms | 153 | 110 |
+| (LOOT 2, 28023f5d) the base in one layer, the decals of FLOOR 2 | 211.6 ms | 253.0 ms | 147 | 104 |
+
+- The one layer saves what it was measured to save: the floor as it is costs 46.9 ms a picture less than the two layers of FLOOR 2 did.
+- What else fills pixels twice: the wear. `python3 tests/world/floors/dev/twice.py` (from the layouts the painter gives): the wear's boxes fill 0.73 to 0.77 of the window once more (0.773 on the upright phone, 35 boxes); every other decal together 0.05 to 0.06; 0.64 of the window lies under at least one box, 0.13 to 0.15 under two or more. The wear and the decals cost 72.8 ms a picture here (248.2 less 175.4), where the second layer of the base cost 83.5 ms. The broad paths of this pass cost 36.6 ms more than the earth of FLOOR 2 did.
+- Why: a path's paint covers 0.35 to 0.46 of its own box (`wear_a` to `wear_e`, alpha of 12 or more); the rest of the box is clear and is filled all the same.
+- The mend I would make (NOT DONE; my pick): cut each path into cells of about 1 L and lay only the cells that hold paint: the same picture, about 0.3 of the window filled once more in the place of 0.77. It needs no new take and no new call of the seam; it adds frames to the pack.
+
+### What a fresh eye would fault (the whole list is in the recipe)
+
+The base's blades coarser and yellower than LA1's; the wear patches each a shape of its own where LA1's is a wash that covers twice as much (MEASURED by one colour rule on both: 0.34 of LA1's middle field, 0.19 of the floor); the slabs grey, rounded, cobble-like in tidy islands where LA1's are flat tan squares in loose grids.
+
+### The takes, kept and not kept
+
+The floor reference 2 made, 1 kept; the base 10 made, 1 in use (take 9, joined by script); the decals 5 made, 3 in use; the worn earth 7 made, 1 in use; the drifts 2 made, none in use. Props and loot as in LOOT 2.
+
 ## 4:27 AM MT, Dec 3: LOOT 2 (the floor's frame time, one layer against two; the loot's second pass); holds main 1f6cef3
 
 Ordered by the lead at 4:06 AM MT, points 2 and 3.
