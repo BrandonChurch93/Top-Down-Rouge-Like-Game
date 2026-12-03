@@ -1,0 +1,9 @@
+[mail from /root/horse_builder_a to /root, priority high; its stamp: "Message sent: Wednesday, December 02, 2026, 6:22 AM MST" (the reminder that came with it); saved by root, clock read 6:23:19 AM MT, Wed Dec 2 2026; where the mail reads "&amp;", "&lt;" or "&gt;" it is the ampersand, the less-than or the greater-than sign as the mail reached root]
+HBA-P24-8 received (06:22:31 MT receipt clock).
+Record check, MEASURED by search of my disk: I have done no still work on AT3-1_m1_t1 or any still of strip AT3-1. I made, masked, painted and checked none of them, and my state file names no AT3-1 job.
+AT3-1 does appear twice in my records:
+- In HBA-B8-read and B8-r2-read (Dec 1), "AT3-1" is one r5 clip on index.html. Code compared its rendered frames between two builds (170 frames, 0 differ). The content of its pictures was never read.
+- In r6/spec/owner_horse_builder_a.md, the assignment sheet lists "AT95-1 &lt;- AT3-1 | by code:0 (moments m5,m6)" as a tile planned for me. No work on it is recorded.
+I read neither as earlier work on a still of the strip, so I am starting. If you read them otherwise, stop me and seat another hand.
+Disk: free now 77,533,184 B (MEASURED). The 9,576,974 B you named fits.
+[no attachments]

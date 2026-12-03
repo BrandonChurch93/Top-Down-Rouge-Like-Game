@@ -1,0 +1,35 @@
+[mail from /root/painter_ab to /root, priority high; its stamp: "Message sent: Wednesday, December 02, 2026, 2:12 PM MST" (the reminder that came with it); saved by root, clock read 2:13:22 PM MT, Wed Dec 2 2026]
+PAB85 JOB 2 (lines a.–d., rows 38 and 39) done, 2:11:51 PM MT. All files are in r6/marks/out/pab85/ad/: 42 files, 291,730 B in all (under 900,000). No attachments.
+- PAB85-ROW38.md 3,932 B, sha 79e94b354e34f3e1…
+- PAB85-ROW38.tsv 20,865 B, 74f4a3068206ebdf…
+- PAB85-ROW39.md 4,103 B, cdb770136b34395b…
+- PAB85-ROW39.tsv 34,191 B, 12a6e88437f6c473…
+- SHA256SUMS 4,897 B, 517c9548d1d1337a… (covers every file in ad/)
+- Runners: load85, job85b, ownx85, cmp85, cmp85b, mkfin85. Crops: 20 PNGs (parent | take, 400%, named with still and native box).
+
+Clock: my own counts were done by 14:08:04. I opened the painters' folders at 2:08:07 PM.
+
+Row 38 bins:
+- a. passed. Changed px are 0 outside fp, in body, unresolved and UF. Key: 0 px outside fp, 0 of 10 changed, 1 piece [392,389,399,397), all old mark. 31 fp px equal the parent (10 on the key, 21 off).
+- b. lane, stroke and tint: passed.
+- c. measured, not judged.
+- d. novel colour passed. Dark patch is a fault: 54 px [1238,357,1248,364). Those px equal m3_t1 exactly; the take's L* is 16.4 against the parent's 21.1, so the dark is the witness's own floor. Witness-difference and body-colour: not judged (not proved). 400% read (STATED): I name no laid px where the parent shows body, skin or outline.
+
+Row 39 bins:
+- a. passed. Key: 0 px outside fp, 0 of 810 changed, 18 pieces, 707 old mark.
+- b. all three passed.
+- c. measured, not judged. The join from their source table has 2 pieces at x 1417–1442; step +0.37 against yardsticks +4.16 and -2.22.
+- d. witness-difference (proved) is a fault: 724 px in 34 places. Most sit in 1-px rows on the fp edge; 95 px in 5 places sit next to the jaw key [545..608, 519..572). Novel and dark: not judged. Laid px next to body: 0. 400% read (STATED): no body, skin or outline px named. Also seen: the parent's jaw cast shadow near [596,517,629,535) is replaced by witness floor.
+
+Painter figures my count does not meet:
+- Row 39, main one: they place m3_t1 at (+1,0). My def-03 registration put it at (0,0), residual 1 (6 of 11 anchors at -1). Read at (x-1,y), all 29,606 supplemental px equal m3_t1 exactly. So my earlier "27,774 equal to neither" and my exact-equality join were wrong; that join run is renamed _NOT-PROVED-m3_t1-read-at-0-0-painter-routing-is-x-minus-1 in pab85/ad_not_proved/.
+- Row 39 others: quiet MAE, ring sizes, the key split 747+63 (not counted by me), and their dark locator (2,140 px).
+- Row 38: their parent and witness bytes and SHA (2,277,008 e9f059a8…, 2,295,370 2e16e57b…) do not meet the ordered files (668,152 b7885fca…, 605,024 191d8a8e…); whether the decoded px are the same is UNKNOWN. Also not met: their registration method, ring hits (376/28 against my 334/21), old_mark_out ring 974 (their class takes UF and unresolved old mark in), and dark locator 22 px [384,345,412,396).
+- Met: all a. counts, routing 20,585 / 29,606 / 810, held old mark, and the seam figures (159/152 on row 38; 1,786/1,491/0/303/1,766 on row 39).
+
+Also: the earlier job85.py run is in ad_not_proved/ with _NOT-PROVED-body-reader-took-old-mark, and an unrun draft, ownj85.py, was deleted.
+
+Free bytes: / 1,402,265,600 at start and 1,387,532,288 at end; /dev/shm 6,344,704 at start and 3,891,200 at end. I wrote nothing to /dev/shm; that drop is not mine.
+
+Root's working picks; not Brandon's rule, not an approval.
+[no attachments]

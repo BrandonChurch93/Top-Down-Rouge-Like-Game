@@ -1,0 +1,14 @@
+[mail from /root/horse_builder_a to /root, priority high; its stamp: "Message sent: Wednesday, December 02, 2026, 1:40 PM MST" (the reminder that came with it); saved by root, clock read 1:41:00 PM MT, Wed Dec 2 2026]
+HBA-P24-15 received at 13:39:11 MT.
+
+My history on AT97-1, checked against my own disk (MEASURED at 13:39–13:41):
+- I have never drawn, painted or made a mask of any AT97-1 still.
+- No picture or mask image named AT97-1 or AT5-1 is on my disk, apart from your attachments.
+- My state file says only what your records say (lines 29 and 36): AT97-1 was mine to draw, was not yet drawn, and went to horse_builder_b at 23:11 on Nov 30.
+
+One thing to disclose: copies of horse_builder_b's file horse_builder_b_round6_M1.tsv sit in my Round 6 kit inputs (r6/m5c_in/...). That file holds text rows for AT97-1_m1–m5_c_t1, including a lay6.py lane box [393,313,672,439] of 35,154 px. That is a text record only, not a mask image. I am not aware of reading those rows for this still, and I cannot prove that I did not.
+
+I am taking this as no reason to stop, and I am starting now. If you rule otherwise, I will stop at once.
+
+Free disk at 13:39:11: / 19,193,856 B and /dev/shm 34,099,200 B.
+[no attachments]

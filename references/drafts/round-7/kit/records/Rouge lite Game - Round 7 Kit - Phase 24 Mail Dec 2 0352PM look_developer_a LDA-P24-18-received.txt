@@ -1,0 +1,19 @@
+[mail from /root/look_developer_a to /root, priority high; its stamp: "Message sent: Wednesday, December 02, 2026, 3:52 PM MST" (the reminder that came with it); saved by root, clock read 3:52:43 PM MT, Wed Dec 2 2026]
+LDA-P24-18 received at 15:51:36 MT.
+
+Disk, MEASURED at 15:51:36: / 1275375616 B free, under the 1,300,000,000 line. I write nothing to /, and all work goes in /dev/shm/lda/P24-18/ (3586838528 B free). The room is enough.
+
+Seat: MEASURED, no file name or content under /dev/shm/lda matches AT97-1_m1, so I hold no record on this still and I start.
+
+Already held: all 4 witness pictures are present in /dev/shm/lda/P24-16/in/ and match exactly. AT5-1_m7_t1.webp 575662 4082dde6…87bb, AT5-1_m8_t1.webp 619440 4514b02b…14e6, AT5-1_m8_t2.webp 586950 532f6054…f573, AT5-1_m9_t1.webp 605868 a9be500e…c263. I use them in place, with no new copy.
+
+The 7 attachments match by bytes and SHA-256. I read them in place from the attachment folder and unzip members only into my working folder.
+
+Words not explained by the attached files, as I read them now:
+- "a2": no a2 line is defined. I record it as not judged.
+- "scope guards" and "guards": I take these as the native ir1 masks and the selectors-zip guard/occlusion masks.
+- "E": I take it as the native ir1 eligible maps, unless the proof zip defines E.
+- "unpainted shadow": I take it as the hold_parent_shadow_not_bare and witness shadow masks.
+
+I go on with what is clear. The stage-1 freeze mail is due by 4:55 PM MT.
+[no attachments]

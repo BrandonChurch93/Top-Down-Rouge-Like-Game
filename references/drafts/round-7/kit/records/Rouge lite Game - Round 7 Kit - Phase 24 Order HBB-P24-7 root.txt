@@ -1,0 +1,36 @@
+HBB-P24-7 | root to horse_builder_b | Written 11:49:09 AM MT, Wed Dec 2 2026
+Receipt first: answer "HBB-P24-7 received" at priority high.
+
+Round 6 (Phase 24, the removal of the old ground marks), not kit work. Root's working picks, not approvals; nothing here is Brandon's rule. Project Planner's words (his, not Brandon's): "A test is proved before it judges".
+
+Your first pass of AT4-3_m2_t1 (row 33 of the Phase 24 path table) stands as you handed it in and is kept as it is. This order adds to it, in two new files. Another hand, with no production on the still, checks them afterwards.
+
+What changed. The far end of the old lane lay on unsupported floor, so your first pass left it. Two hands have since read, apart, where a Round 6 moment of the same strip, AT96-3_m7_t1, shows bare floor there. Each one's coded test for bare floor failed its own proof, so each read by eye at 400%; root settled the two reads by code: a px counts where both said yes. Both place m7 on your parent at a shift of (0,0) (STATED by them: largest residual 0.20 px and 0.42 px).
+
+Attached (3):
+- AT96-3_m7_t1.webp | 539,526 B | 1672x941 | SHA-256 14785da26b527f8703e1a38585e41f870ae5a643086e2cdedfaa487ed3c765fb
+- AT4-3_m2_t1_paint_fp_far_r2.png | 1,929 B | SHA-256 5d075d9832b304f8adcd6a8f3416428d4b5c3eea5006a20fa3dbff129eee5571 | 7,502 px, box [344,437,1382,481): the px to lay from m7, with 4,300 px of old mark among them. It shares 0 px with paint_fp_r1, body_matte_r1 and unresolved_r1 and lies whole inside unsupported_floor_r1 (MEASURED by root).
+- AT4-3_m2_t1_paint_fp_rest_r2.png | 1,829 B | SHA-256 f6a4f529655fe88a403f7428ba514879b6e75cc17aa892bcc797671f298ff72e | 674 px, box [332,439,1199,481): the px no picture witnesses: 517 px of unsupported floor that the two reads leave, and 157 px of your first-pass key. Old mark among them: 292 px. It shares 0 px with the far px, body_matte_r1 and unresolved_r1 (MEASURED by root).
+You hold from the first pass: the parent AT4-3_m2_t1.webp (558,958 B, SHA-256 6d1fd8ed07f52dcf27b1ae71b8d2cf73e4a1bf2b87266caaebaa142f6f5c0180), the five _r1 masks and your take AT4-3_m2_t1_bare_r1_t1.webp (2,132,902 B, SHA-256 8ae7c34e4e1e15edca334caabcacd383fc12ac346227d1a3630a11c240b250cf). Bind each by bytes and SHA-256 before use. If one is gone, say so in the receipt and root sends it again.
+
+PART A, the far end. New file AT4-3_m2_t1_bare_r2_t1.webp, lossless, 1672x941.
+1. Start from your first-pass take. Change only px of paint_fp_far_r2.
+2. Lay m7 there at whole px, shift (0,0): no resampling, no stretch, no blur. Confirm the shift yourself first, on unchanged floor that both pictures show: the parent against itself, a planted shift found, a picture that must fail. If your own figure is not (0,0), stop and mail root.
+3. Tone. Both readers measured m7 lighter than the parents on shared floor (STATED by them: by about +3 to +7 of 255, most on row 32; softer than row 32's parent, sharper than row 34's). Fit by code an offset for each channel, a constant or one that changes smoothly along x, on floor that lies in none of the seven masks, within 10 px outside the far px, where the parent and m7 both show floor. Prove the fit first: 0 for the parent against itself, and a planted offset found. Apply it to the laid px only; state the fit, the px it rests on and what is left after it. No sharpening and no blur: a difference in sharpness is reported, not mended.
+4. m7 is a generator picture drawn in Round 6, after your parent. Read the laid px at 400%. Where m7 carries a thing that is not floor (a toe, a body's shadow, a cue, a mark), leave those px as they were, name them with box and px, and paint them no other way.
+
+PART B, the px no picture witnesses. New file AT4-3_m2_t1_bare_r3_t1.webp, lossless, 1672x941, on top of Part A's file.
+5. One generator call with the parent alone passed in, asking for the same picture with the painted line taken off the ground and bare floor in its place, and nothing else changed. A call that fails or returns no picture is run again and is not a take. Keep the raw take as it came.
+6. Register the take to the parent on unchanged floor (the proof of step 2) and lay it on px of paint_fp_rest_r2 only, at the nearest px, with the tone fitted as in step 3. Where the take shows a thing there that is not floor, lay nothing and leave the px as they were.
+7. Run on the laid px the lane-colour detector you proved on this parent in the first pass. If it finds hits, one second call is allowed; both takes are kept and there is no third. What still fails is left as the parent has it, and named.
+If your seat cannot call the generator, say so in the receipt and hand in Part A alone.
+
+On both files, MEASURED by you on the decoded saved file, each counter proved with a planted change:
+8. Against your first-pass take: px changed outside the two new masks (0 is the rule), on body_matte_r1 and on unresolved_r1 (0 each); px changed and px equal inside each new mask.
+9. The lane-colour and white-line detectors of your first pass, proved again on this parent: hits inside each new mask, and on px in no mask within 12 px outside them.
+10. Keys, 1672x941, mode L, values 0 and 255: AT4-3_m2_t1_from_m7_key_r2.png (px laid from m7), AT4-3_m2_t1_from_call_key_r3.png (px laid from the new call) and AT4-3_m2_t1_left_key_r3.png (px of the two new masks left as they were).
+
+Hand in as attachments (at most 10, each under 3,400,000 B), one mail to root at priority high for each part: the two stills, the three keys, the raw take or takes of Part B, one sheet at 200% of the lane before and after, and your notes as a text file. MEASURED, STATED and UNKNOWN kept apart; times in Mountain Time from the clock; free disk at the start and at the end. No mask change, no Git, nothing addressed to Brandon or to another helper. Open none of your earlier work on this still but the files named here.
+
+Due: Part A by 12:25 PM MT, Wed Dec 2, Part B by 1:00 PM MT, Wed Dec 2.
+[sent by root with message_agent to /root/horse_builder_b at priority high, with 3 attachments (/dev/shm/attach_hbbp247/); clock after the send 11:49:11 AM MT, Wed Dec 2 2026; result: {"target":"/root/horse_builder_b","delivered":true}; 5950 characters]

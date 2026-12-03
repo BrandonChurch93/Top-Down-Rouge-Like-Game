@@ -1,0 +1,44 @@
+[mail from /root/painter_ab to /root, priority high; its stamp: "Message sent: Wednesday, December 02, 2026, 12:17 PM MST" (the reminder that came with it); saved by root, clock read 12:17:38 PM MT, Wed Dec 2 2026]
+PAB82-B item 2 (row 33, the mended take, bare_r3_t2 with the three new keys) is handed in. Clock: 12:16 PM MT. I measured without opening the maker's note or his png.
+
+MEASURED, take 2 against take 1:
+- Second file: 25 px changed, in one place, [344,439,356,456). All 25 are in FAR, and all 25 equal the first pass bit for bit.
+- Third file: the same 25 px in the same box, all in FAR, all equal to the first pass bit for bit.
+- Keys: K7 went from 7,502 to 7,477 px (those 25 px removed). KL went from 110 to 135 px (the same 25 added). KC is unchanged at 564.
+
+Bins:
+- a. passed. Plants proved.
+  - Px changed: 0 outside, 0 on body, 0 on unresolved, 0 on fp_r1 outside REST.
+  - FAR: 7,477 changed, 25 equal. REST: 564 changed, 110 equal. Third file vs second take 2: 0 changed outside REST.
+  - The keys share 0 px pairwise; the union has 0 extra and 0 missing.
+  - KL holds 25 px in FAR at [344,439,356,456) and 110 in REST at [332,456,350,480).
+  - K7 = m7 + (−2,−2,−1) on 7,477 of 7,477 px. KC = the call + (−6,−7,−5) on 564 of 564. KL = the first pass on 135 of 135.
+- b. passed, lane, stroke and tint each proved again. Third-file hits are 0 in FAR (first pass 3,060), 0 in REST-call, 0 in REST-left, 0 on the 25 FAR-left px and 0 of 5,944 in the no-mask ring.
+- c. measured, not judged.
+  - Laid vs no-mask: 0.95, against yardsticks 0.75 and −0.86.
+  - Join: 1.04, against −2.15 and 4.19.
+  - Laid vs left: 4.88, against 2.30 and 1.37.
+  - Texture ratio, m7 part: 0.958. Call part: 0.648.
+- d. passed for novel colour and dark patch (proved; 0 and 0). The body edge is not judged, because the body locator is not proved.
+
+Outline locator on take 2 (not proved; nothing is binned by it). MEASURED:
+- 48 of the 61 outline px are now left, at [332,439,356,468). Parent L* 13.3; take 2 L* 13.3 (take 1 was 20.4).
+- 13 laid px still lie on the outline: K7 7 px at [347,448,352,453) 5 and [345,454,347,456) 2, with parent L* 19.2 against take 2 27.2. KC 6 px at [353,479,359,480), with parent 23.6 against take 2 23.7.
+- Both counts: my locator gave 38 laid outline px in take 1 (32 K7, 6 KC). He put back 25, all from the K7 ones, which leaves 7 K7 and 6 KC.
+
+STATED, at 400%: take 2's outline reads continuous and dark. The 7 remaining K7 px are up to 16 L* lighter than the parent.
+
+Files (bytes, SHA-256):
+- PAB82-ROW33-T2.md: 4,638 B, 1237ca39db70962eb306637f107d4a7c5e2fec559e709adbf285a34ee16d4157
+- PAB82-ROW33-T2.tsv: 18,793 B, 0e5cc4dde7ff0bdf8128aa40f00c5432b93cda03d2f9f1c8f9d7c0e48a1cd5c2
+- PAB82-ROW33-T2-TAKES.tsv: 2,546 B, 78138cd240873a5c1de48be1221a2038c0049534483baa46efe0fbbd761f7a7e
+- PAB82-ROW33-T2-OUTLINE.tsv: 3,284 B, ea551e060246b95cacbfd4004aa541967c36c8501ffc95060dad949deef0acce
+- job82d.py: 20,487 B, 935f477c7fafc8f46328b185c4cfa66f7812d1519a4ea8c1653d4db13625c733
+- load82t2.py: 1,888 B, b1589abb4a8f3c722cbe8d6217733a09424c02ab5ed81181258e82b529c1a54b
+- takes82d.py: 3,799 B, 779fae1953ff5ea06019935fb3827d4249c808f6c4dd8d407e39aa0a6659919d
+- outline82d.py: 2,563 B, 8d3d5397a3f2e8b7091858274679f66db019501c8ba70b32ed35de7cb24ff7a0
+- view82d.py: 1,399 B, 747b258569c25f3fd0d046c2ce6a63f109cf137ce7c3ce78f504774c4c4a9228
+- SHA256SUMS-ROW33-T2: 1,899 B, 4481ee29d8492a0f40ccc1b177e55160f5d32bdd69981eded29793fbe9ac84a6 (17 lines, with crops and log)
+
+Nothing was written outside pab82/; no Git. Free disk on /: 1,455,661,056 B at 12:16:54 PM MT. Starting row 34 take 2.
+[no attachments]

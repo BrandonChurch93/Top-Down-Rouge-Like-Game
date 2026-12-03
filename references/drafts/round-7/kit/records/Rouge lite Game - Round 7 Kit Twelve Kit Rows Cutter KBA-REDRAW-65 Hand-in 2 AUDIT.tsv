@@ -1,0 +1,53 @@
+check	measured	stated	agreement
+k-measure/(top)	(14, 28975482)	(14, 28975482)	matches
+k-measure/cuts	(106, 17249236)	(106, 17249236)	matches
+k-measure/lays	(397, 16081820)	(397, 16081820)	matches
+k-measure/rasters	(84, 41536802)	(84, 41536802)	matches
+lays4/(top)	(26, 2293947)	(26, 2293947)	matches
+lays4/layouts	(4, 85992)	(4, 85992)	matches
+lays-scratch-r6/(top)	(26, 2174000)	(26, 2174000)	matches
+lays-scratch-r6/layouts	(6, 78892)	(6, 78892)	matches
+k-measure/k_measure.tsv rows	1476	1476	matches
+k-measure/k_ties.tsv rows	56271	56271	matches
+k-measure/k_fold_cuts.tsv rows	13	13	matches
+k-measure/k_lays.tsv rows	966	966	matches
+k-measure/k_lay_seams.tsv rows	11146	11146	matches
+k-measure/k_seams.tsv rows	6985	6985	matches
+k-measure/laid_larger.tsv rows	72	72	matches
+k-measure/sizes_panel.gold.tsv rows	195	195	matches
+k-measure/rasters.tsv rows	84	84	matches
+measure cells	396	396	matches
+measure cells with draws	360	360	matches
+measure cases with draws	1440	1440	matches
+measure cells without a draw	36	36	matches
+lay rows without cases	114	114	matches
+lay rows with cases	852	852	matches
+lay rows otherwise tied	389	389	matches
+cuts of screens verified against parent	93	93	matches
+kept maps	168	168	matches
+kept lays	148	148	matches
+kept no lay maps	20	20	matches
+kept control	27	27	matches
+kept run	27	27	matches
+kept grain	27	27	matches
+lays4/FILES.tsv rows	29	29	matches
+lays-scratch-r6/FILES.tsv rows	20	20	matches
+lays-scratch-r6/FILES.tsv omissions (blob-bound only or other binding)	12	12	matches
+third record cut/map/lay/control/raster files verified twice	587	587	matches
+non-round mark among 1440 indexed bounds	0	0	matches
+marked older piece in indexed bounds	0	0	matches
+draw without named element or origin	0	0	matches
+drawn cells without whole bounds	0	0	matches
+undrawn identifiers	3	3	matches
+no-case kind piece count	114	114	matches
+primary-case lay rows	577	577	matches
+read lay status rows	966	966	matches
+tool records its own readback identity	852	852	matches
+unique retained rasters agreeing with indexed shape dimensions	84	84	matches
+lays4 scratch map layout hashes held and verified	4	4	matches
+lays-scratch-r6 scratch map layout hashes held and verified	6	6	matches
+join or mirror arithmetic lines	6393	6393	matches
+join or mirror lines matched to tool index within 0.006 displayed px	6393	6393	matches
+mid-column mirror convention matches	6	6	matches
+unit_run strip-space convention matches	16	16	matches
+tool seams with a referenced same-axis arithmetic line	11146	11146	matches

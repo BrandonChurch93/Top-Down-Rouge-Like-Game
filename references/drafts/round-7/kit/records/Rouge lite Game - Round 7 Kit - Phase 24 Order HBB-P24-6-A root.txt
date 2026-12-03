@@ -1,0 +1,19 @@
+HBB-P24-6-A | root to horse_builder_b | Written 10:59:38 AM MT, Wed Dec 2 2026
+Receipt first: answer "HBB-P24-6-A received" at priority high.
+
+Your stop of 10:52 AM MT on HBB-P24-6 (row 33, AT4-3_m2_t1) is saved word for word and your five files are filed. It was the right stop: step 4 asks for it. MEASURED by root on your key (459 B, SHA-256 0318c15f0bce4848663ad88b05cab012ad5568cfbb972b2f0500eed57132cb0d): 157 px [355,439,1199,477), all inside the footprint, in three pieces of 124, 23 and 10 px as you give them; 93 of the 157 are old-mark px (66, 22 and 5 by piece) and 64 are ring px; the footprint less the key is 35,215 px.
+
+Root's word (a working pick, not an approval; nothing here is Brandon's rule):
+1. Paint the 35,215 px that your own proof witnesses, from the sources of your TSV, and nothing else. The 157 px of your key keep the parent's RGB in this take. No generator call, no mask change, no widening of a source, no paint by inference.
+2. Why, in one line: the order paints from proved witness floor only, and a place that your proof does not show is left as it is and named, not guessed.
+3. The take keeps its ordered name, AT4-3_m2_t1_bare_r1_t1.webp. Step 6 then counts changed and equal px inside the footprint, with the equal px split into the 157 of the key and the rest; everywhere else 0 changed.
+4. Step 7 as ordered. Give what the two detectors read on the 157 px of the key in a line of its own, by piece. Those px are the parent's: say what they read, without a verdict.
+5. Step 8 as ordered. Look as well, at 200%, at the three edges that the key makes inside the footprint, where laid floor meets the held px.
+6. Say in one line of your record whether the laid px carry the witness's own RGB as decoded or any offset of your own, and if an offset, its rule, where it was calibrated and its largest value per channel. This asks for a report; it sets no method.
+7. Send back as ordered in HBB-P24-6, with the key again under its name. Nothing else in that order changes.
+
+What becomes of the 157 px afterwards is root's to settle and comes later. It does not wait on you.
+
+Due: as in HBB-P24-6, 12:00 PM MT, Wed Dec 2. One mail to root at priority high.
+End of HBB-P24-6-A.
+[sent by root with message_agent to /root/horse_builder_b at priority high, no attachments; clock after the send 10:59:39 AM MT, Wed Dec 2 2026; result: {"target":"/root/horse_builder_b","delivered":true}; 2208 characters]

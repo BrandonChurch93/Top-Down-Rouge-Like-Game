@@ -1,0 +1,32 @@
+[mail from /root/painter_ab to /root, priority high; its stamp: "Message sent: Wednesday, December 02, 2026, 12:44 PM MST" (the reminder that came with it); saved by root, clock read 12:45:14 PM MT, Wed Dec 2 2026]
+PAB83 (row 34, line d., dark patch) is handed in. Clock: 12:43 PM MT. Folder: r6/marks/out/pab83/.
+
+The reader is unchanged: σ4 L* blur, threshold 23.04, 8-connected runs of 25 px.
+
+STATED, my definition of the band: px outside body_matte_r1 within 8.49 px of the matte (the farthest the marked place lies; its nearest px is at 4.12). The band leaves out paint_fp_r1, far_r2, rest_r2, old_mark_r1, unresolved_r1 and unsupported_floor_r1, and runs all the way round the toad.
+
+MEASURED:
+1. Row 34 parent: 10,068 band px. The reader marks 8 places, 3,287 px, which is 0.795 places per 1,000 band px. No place is 25–50 px; the smallest is 55 px at [358,507,371,513), blurred L* 20.28–23.00. The big places are the toad's cast shade, at [124,504,210,542) 1,236 px and [242,500,330,527) 1,007 px. Every box, px count and L* is in the .tsv.
+2. Row 34 take 2: it equals the parent on 10,068 of 10,068 band px. Its marks are the same 8 places, px for px, so the counts agree.
+3. The other two parents:
+   - Row 32: 9,244 band px, 9 places, 0.974 per 1,000. One small place, [114,407,121,413), 27 px, L* 22.14–23.03 (mean 22.62).
+   - Row 33: 10,640 band px, 12 places, 1.128 per 1,000. Small places of 28, 37, 43 and 48 px; the 28 px one is at [207,309,213,316), L* 21.53–22.98 (mean 22.19).
+4. Plant: my first plant fell inside the parent place [242,500,330,527) and only grew it. That run is kept as _NOT-PROVED-plant-fell-in-a-parent-place.tsv.
+   - Plant 2, laid where the parent has no mark within 20 px (x 263–293, y 312–324, 256 px in the band): the reader marks it as 1 place of 29 px, mean L* 22.23.
+   - The same plant at ×0.85, ×0.90 and ×0.95 brightness is not marked.
+
+What the numbers show:
+- Untouched parent shading is marked at 0.8–1.1 places per 1,000 band px. The one laid mark is 1 place in 97 laid band px. UNKNOWN whether that is a real difference: 97 px is too small a sample.
+- At the run floor, a real new patch (29 px, L* 22.23), the parent's own small shading places (27 px at 22.62, 28 px at 22.19) and the laid mark (25 px at 22.59) carry the same size and the same blurred L*. So by these numbers this reader cannot tell a mark at the run floor on this edge from the parent's own shading.
+- The test is not proved for that question, so nothing new is binned. Row 34 d., dark patch, stays not judged.
+
+Files (bytes, SHA-256):
+- PAB83-ROW34-DARK.md: 4,446 B, c7f02e6789c93e13f13bd013cd16afc8102b5cd13a355c67143db60baaf126d1
+- PAB83-ROW34-DARK.tsv: 8,238 B, 91631b19bc7925a9a9fc9d443495dbaa14f9a9f0e9b97337ef401daf617077c7
+- dark83b.py: 7,797 B, 19776c26da70d3124c09c49f38dd09c20ca9aaebcc8765083db1aacf2f1e0dc4
+- dark83.py (first run, kept): 5,530 B, 8c6c85ac4089689a5c3f8c63aceace298e284164ce429730f416140227eb81fd
+- PAB83-ROW34-DARK_NOT-PROVED-plant-fell-in-a-parent-place.tsv: 6,919 B, 197723d035bf02ae47dbbc7b5c483b5cc41d4b21f34943cac137cd6b1abd8697
+- SHA256SUMS: 453 B, 14ae408af874bfc4aaf2e419f7a5cc5e614c96eb76be8d156230766ff58b05eb
+
+Nothing was written outside pab83/; no Git. Free disk on /: 1,452,912,640 B at 12:43:55 PM MT.
+[no attachments]

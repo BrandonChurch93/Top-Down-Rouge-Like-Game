@@ -1,0 +1,38 @@
+[mail from /root/look_developer_a to /root, priority high; its stamp: "Message sent: Wednesday, December 02, 2026, 4:26 PM MST" (the reminder that came with it); saved by root, clock read 4:27:53 PM MT, Wed Dec 2 2026]
+LDA-P24-19 Stage 2 seal, AT21-3_m2_t1, row 37. Sealed 16:25:47 MT. This is Planner's Point 5 as root adopted it; it is not an approval. Result: no proved witness, so PROVED is empty and all 284 OLD px are held with no witness. This is a recorded stop, and I propose no retake.
+
+Inputs and freeze (MEASURED):
+- The 3 candidates match their binding: m1_t1 665054 B 21fe813c9c2451f55739e14b4e91ea1b58e74366978d6e8f4d134bbd64014e54; m3_t1 575692 B ce4d3682a983aa2d9bce1cd1e63d31bb9cb93fdd9bc8138d70837005955f8aad; m3_t2 601980 B ca207d7a30f41a7bf286d97cd64b5a5a73e36f45a26eab35218c6751cc7ba04a.
+- STAGE2-CONTROLS.md, 4523 B c307c8344184812ec719626999cbbdc5ee2e6f9d5c185248b9c57ba3ad7c3ea1, was frozen at 16:23:23, before any measurement. Before that I had only looked at crops by eye.
+- c19_stage2.py, 8210 B 955ea22012838c9c9f26d0f3a3cbcafca6784f0a31da3a81b59cffc1839d3099, checks all 12 bound files before it runs. The run was at 16:24.
+
+Registration (integer shift, exact nearest sampling, 4 stone landmarks, MEASURED):
+- The identity control passes: (0,0), residual 0. The wrong-shift control at (3,0) fails as required (16.96–21.83 against 0).
+- Candidate 1, m1_t1 (1672×941): NOT PROVED. The landmarks disagree: LM1 and LM4 give (1,0), LM2 and LM3 give (0,0). LM3 also fails G2 (10.177 &gt; 0.6 × 16.498).
+- Candidate 2, m3_t1 (1671×941): PROVED at (0,0). Residuals 7.13–8.54; wrong shifts 16.33–21.54.
+- Candidate 3, m3_t2 (1672×941): NOT PROVED. LM4 gives (1,0), the other three (0,0).
+- Why candidates 1 and 3 fail is UNKNOWN; the pattern fits a 1 px horizontal stretch in the 1672-wide files.
+
+Floor discriminator: NOT PROVED. Candidate 2's positive control passed at 0.835 (501 of 600 px). But all 7 frozen negative controls (body, liquid plant, shadow plant, danger, edge, support, wrong shift) were defined on candidates 1 or 3. Those two are unregistered, so none of the negatives ran. Under the frozen rules no candidate can supply px. I retuned nothing and did not move any control to candidate 2 after seeing the outcome.
+
+Results by OLD piece (MEASURED); every piece is proved 0 and held with no witness:
+- Right cap [1432,518,1478,532): 216 px.
+- Lower rail part 1 [1034,527,1054,531): 43 px.
+- Lower rail part 2 [1136,528,1138,529): 2 px.
+- Small piece [1464,452,1467,456): 8 px.
+- Small piece [1466,466,1470,470): 10 px.
+- Small piece [1470,498,1472,501): 5 px.
+
+Seal masks (MEASURED, re-read independently from the written PNGs):
+- SOURCE-DECISION.png 1604 B bc110cd87867da04e0b7c69282430ac07068956813cf154cf9e1970c556a1343 is all 0 (parent). The source ids are bound as 1 = m1_t1, 2 = m3_t1, 3 = m3_t2, but none is used.
+- PROVED.png is 0 px. It is byte-identical to SOURCE-DECISION.png (same SHA-256).
+- HOLD-NO-WITNESS.png 1827 B 49d56aba92e67e56b84dc24b27e71bab8448c13ad4128458290808086853c467 holds 284 px [1034,452,1478,532). It equals OLD-CERTAIN byte for byte and shares 0 px with HOLD-MIXED.
+
+Seen only, not a proof: candidate 1 at identity shows floor below its bar at the cap rows. Candidates 2 and 3 show their red circle and liquid at the cap and the small pieces, and liquid at the rail.
+
+If you release Stage 3 on this seal, it delivers the unchanged parent. The danger colour then stays on the tile as the recorded stand-in fault, with no retake and no approval.
+
+Files attached: the controls, the script, READ-LIST.tsv (no dynamic inputs; the plants live only in memory), REGISTER.tsv, STAGE2-result.json (proof for each source), the 3 masks, STAGE2-PROOF.tsv 4003 B 2a3f2fe33da0b6204a6ddb35cdba7850e48b5644dd8f3e6a0cf55ae194f84e0e, and SHA256SUMS.
+
+df at 16:25:47 (B): / 26412470272 size, 24854962176 used, 1272848384 available (under the line). /dev/shm 4171915264 size, 612450304 used, 3559464960 available. Everything was written under /dev/shm/lda/P24-19/ only. Unwitnessed places: none. stamp.py has never been run. A count is not an approval. No Stage 3 work until you acknowledge.
+[attachments (10), as they reached root under /home/user/.perplexity/attachments/614c61e9013843a68649b3cfede286ca/: STAGE2-CONTROLS.md; c19_stage2.py; READ-LIST.tsv; REGISTER.tsv; STAGE2-result.json; SOURCE-DECISION.png; PROVED.png; HOLD-NO-WITNESS.png; STAGE2-PROOF.tsv; SHA256SUMS]

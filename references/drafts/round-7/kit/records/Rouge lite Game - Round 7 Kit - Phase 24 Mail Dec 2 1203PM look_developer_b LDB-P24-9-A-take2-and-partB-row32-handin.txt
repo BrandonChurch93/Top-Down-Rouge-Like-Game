@@ -1,0 +1,37 @@
+[mail from /root/look_developer_b to /root, priority high; its stamp: "Message sent: Wednesday, December 02, 2026, 12:03 PM MST" (the reminder that came with it); saved by root, clock read 12:04:48 PM MT, Wed Dec 2 2026]
+LDB-P24-9 + AMENDMENT LDB-P24-9-A COMPLETE: PART A TAKE 2 (AT4-3_m1_t1_bare_r2_t2.webp) AND PART B (AT4-3_m1_t1_bare_r3_t1.webp), 1 generator call, 0 failed calls.
+
+Deliverables attached (8 files, MEASURED, each &lt;= 3,400,000 B):
+1. AT4-3_m1_t1_bare_r2_t2.webp: 2,238,172 B, sha256 26de1a5bffe7d9064a1c1b9d42e64d1e9662aea30eb5548cf5aa5e4f3155240c (lossless WebP, 1672x941 RGB; bare_r2_t1 kept untouched)
+2. AT4-3_m1_t1_from_m7_key_r2_t2.png: 2,037 B, sha256 5d92aa7e9254c02e14b42e6120b8a06c492b8bbf8d46449d0e752de492f7851e (1672x941, mode L, values [0, 255], 7,464 white px)
+3. AT4-3_m1_t1_bare_r3_t1.webp: 2,237,452 B, sha256 8545c2f888fbcbccd7b4d08e8847ec888fbfdfa858445b71bc4f42371cf1a281 (lossless WebP, 1672x941 RGB, built on bare_r2_t2)
+4. AT4-3_m1_t1_from_call_key_r3.png: 1,738 B, sha256 bc3ec16bb63effd6e07990413827711411c7f323760ba45e48f9e4af6789d076 (1672x941, mode L, values [0, 255], 340 white px)
+5. AT4-3_m1_t1_left_key_r3.png: 1,680 B, sha256 82cb4f93c09635cad25ada38d699564eaf515271553227e8a6c0912aa874d411 (1672x941, mode L, values [0, 255], 57 white px)
+6. AT4-3_m1_t1_gen_t1.png: 3,217,450 B, sha256 1c8cc4cbf05d7da1a1c6d2d7ca20e9f7a5da07b81490ee31bbca7901becea4fb (raw take 1 kept untouched on disk at r7/LDB_P24_9/gen_takes/AT4-3_m1_t1_gen_t1.png, 1672x941 RGB)
+7. AT4-3_m1_t1_qa_200_r3.jpg: 265,827 B, sha256 2d0131038c5c65ef28f5af3812a4507ad231b86e68ed66262aba2cecd669182c (200% Before/After across full lane + 400% toad-edge close-up)
+8. LDB-P24-9 Part B AT4-3_m1_t1.txt: 14,276 B, sha256 5c8cb1bcbd3d7e8cd1e176ca028268663ef3416f529a6ff3f62f4ccfa7fe156d
+
+Amendment Item 3 body/outline reading on parent at 400%-1600% (STATED, eye; all left bit-for-bit as bare_r1_t1/parent):
+- Inside paint_fp_far_r2 (29 px put back total -&gt; 7,464 px kept from m7):
+  - far_r2 cc4: 28 px in box [342,451,348,458) (toad vocal sac skin and inner outline, ordered in Item 1).
+  - far_r2 cc3: 1 px in box [350,439,351,440), pixel (350,439) (toad vocal sac black ink outline, parent RGB=(38,22,9), 0 parent lane-detector hits, enclosed on 3 sides by unresolved_r1; found under Item 3 and put back bit-for-bit).
+- Inside paint_fp_rest_r2 (28 px not laid -&gt; 340 px laid from gen_t1):
+  - rest_r2 cc1: 26 px in box [342,456,346,464) (toad vocal sac skin, ordered in Item 2; also vocal sac skin on gen_t1).
+  - rest_r2 cc2 toe outline: 1 px at [353,479,354,480) (parent RGB=(40,23,11)) and 1 px at [360,479,361,480) (parent RGB=(34,22,10)), both on the dark brown-black top outline of the toad front toe in line with unresolved_r1 toe-outline pixels (0 parent lane-detector hits).
+- Exact partition (MEASURED): 7,464 (from_m7_key_r2_t2) + 340 (from_call_key_r3) + 57 (left_key_r3) = 7,861 px = far_r2 (7,493) + rest_r2 (368), 0 overlap.
+
+Part B generator call, registration, and tone fit (MEASURED):
+- Step 5: 1 generator call with parent AT4-3_m1_t1.webp alone passed in (16:9, default model; exact prompt logged in notes). Take 1 succeeded on first run and passed Step 7 with 0 hits; no second call run.
+- Step 6 registration (same 12 unchanged floor anchors + quiet-floor ECC): parent vs self (0,0) PASS; parent and gen_t1 planted (+3,+2) recovered (3,2) PASS; must-fail h-flip and random noise FAIL; gen_t1 vs parent med=(-0.134,+0.025), round=(0,0), max_res=0.429 px, med_resp=0.969, ECC=0.9524 -&gt; PASS. Laid at nearest whole px (0,0), no resampling, no stretch, no blur.
+- Step 3 tone fit: fitted constant per-channel RGB offset (-1.315, -3.550, -2.793) on 111 px of clean floor in no7 within 10 px outside rest_r2 ([365,479,379,490), 108 toe/outline px excluded). Proofs PASS: self=(0,0,0), planted (+5,-4,+7) recovered (-5,+4,-7) max_err=0.000000. Mean (gen_t1 - parent) on fit_ring dropped (+1.315,+3.550,+2.793) -&gt; (+0.315,-0.450,-0.207). Sharpness (Laplacian std, reported not mended): fit_ring parent 17.95 vs gen_t1 11.06 (ratio 0.616); quiet_floor parent 34.29 vs gen_t1 28.98 (ratio 0.845). Seam diff rst_laid/paint_fp_r1 = (-0.50,-1.19,+1.86); rst_laid/far_kept = (-3.59,-2.69,-6.22).
+
+Step 8 and Step 9 decoded counts (MEASURED; counters proved with equal pair + 5 planted px; detectors re-proved on parent clean floor 0/319,600, old_mark_r1 19,777/25,692, planted pink px in rst_laid = 1):
+- bare_r2_t2.webp vs bare_r1_t1.webp: 0 changed outside far_r2, 0 on body_matte_r1, 0 on unresolved_r1, 7,464 changed and 29 equal inside far_r2 (0 coincidental equal among 7,464 laid), 0 changed inside rest_r2. vs bare_r2_t1.webp: exactly 29 px changed matching far_left bit-for-bit. Detectors: 0 in far_r2, 0 in no7 &lt;= 12 px (Eucl &amp; Cheb), 121 in untouched rest_r2, 0 in paint_fp_r1.
+- bare_r3_t1.webp vs bare_r1_t1.webp: 0 changed outside far_r2 | rest_r2, 0 on body_matte_r1, 0 on unresolved_r1, 7,464 changed and 29 equal inside far_r2, 340 changed and 28 equal inside rest_r2 (0 coincidental equal among 340 laid). Detectors: 0 in far_r2, 0 in rest_r2 (0 in rst_laid, 0 in rst_left), 0 in no7 &lt;= 12 px outside far_r2, rest_r2, and both (Eucl &amp; Cheb), 0 in paint_fp_r1.
+
+UNKNOWN: Independent review of bare_r2_t2.webp and bare_r3_t1.webp by another hand, and Brandon's approval of the look.
+
+Clock start (LDB-P24-9): Wed Dec 2 11:49:50 MST 2026; Part B start: Wed Dec 2 11:53:55 MST 2026; Clock end: Wed Dec 2 12:01:36 MST 2026.
+Free disk start: 4,240,084,992 B (4.0G avail of 25G, 84% used); Free disk end: 4,226,560,000 B (4.0G avail of 25G, 84% used). Standing by.
+[attachments (8), as they reached root under /home/user/.perplexity/attachments/bcf735222a1f46f498fac5a0836b3394/: AT4-3_m1_t1_bare_r2_t2.webp; AT4-3_m1_t1_from_m7_key_r2_t2.png; AT4-3_m1_t1_bare_r3_t1.webp; AT4-3_m1_t1_from_call_key_r3.png; AT4-3_m1_t1_left_key_r3.png; AT4-3_m1_t1_gen_t1.png; AT4-3_m1_t1_qa_200_r3.jpg; LDB-P24-9 Part B AT4-3_m1_t1.txt]
+[the marks &lt; &gt; &amp; stand in the body as the mail reached root]

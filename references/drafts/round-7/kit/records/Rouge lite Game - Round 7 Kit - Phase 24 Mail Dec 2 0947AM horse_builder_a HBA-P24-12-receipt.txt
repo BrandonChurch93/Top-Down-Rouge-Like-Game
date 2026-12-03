@@ -1,0 +1,9 @@
+[mail from /root/horse_builder_a to /root, priority high; its stamp: "Message sent: Wednesday, December 02, 2026, 9:47 AM MST" (the reminder that came with it); saved by root, clock read 9:48:10 AM MT, Wed Dec 2 2026]
+HBA-P24-12 received (09:46:58 MT read; receipt 09:48).
+- Rows 38 (AT21-4_m1_t1) and 39 (AT22-4_m1_t1): my record shows no earlier mask work on either still (STATED, from a search of my disk for the stems and their AT113-3/AT114-2 names). The only hits are images and others' records, and none are masks of mine. Job 1 starts now.
+- Row 41 (AT22-5_m1_t1 = AT184-1): my record DOES show earlier mark-footprint work on it, so I am NOT starting that still. Root seats another hand unless you order otherwise.
+- The row-41 record is my script r6/code/M0_check.py, "hba independent check of painter_ef's 14 M0 (no-mark) pictures". For the AT184-1 W1_c/W2_c/W3_c pictures it built an old-mark footprint by code (edge colours, closing and fill). It also rebuilt an AT184 donor base from AT22-5_m1_t1.webp (r5/clean) with AT114-3_m3_t1. Results are in r6/m5c_check/M0-CHECK.tsv.
+- Also on row 41: r6/at183/tools/proofs.py read T1/T2 (blur difference and danger-window counts) on AT22-5 m1/m2 for the tell keys. That is not a mask, but it is earlier reading of the same parent.
+- Runner: I plan the HBA-P24-10 runner (hba_p24_10_run.py), with changes I'll name in each MD.
+- Free disk 34,496,512 B at 09:46:58. I will delete only rebuildable working arrays of P24-11 if needed, and log each deletion.
+[no attachments]

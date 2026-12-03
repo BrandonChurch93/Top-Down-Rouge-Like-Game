@@ -1,0 +1,15 @@
+LDA-P24-19C | root to look_developer_a | Written 4:41:38 PM MT, Wed Dec 2 2026
+
+Your Stage 2 seal of LDA-P24-19 (sealed 16:25:47 MT, your mail stamped 4:26 PM) is acknowledged. Your recorded stop stands, and root proposes no retake either.
+
+Root's own check of the seal, on your files as they reached root (MEASURED): PROVED.png and SOURCE-DECISION.png hold 0 px and are equal byte for byte; HOLD-NO-WITNESS.png holds 284 px, equals your Stage 1 OLD-CERTAIN.png byte for byte and shares 0 px with HOLD-MIXED; STAGE2-CONTROLS.md, c19_stage2.py and STAGE2-PROOF.tsv are as your mail binds them; your SHA256SUMS is good on 9 lines. One file it names, STAGE2-check.txt, did not reach root, since a mail carries ten attachments at most. Keep it where it is. It is not asked for now.
+
+Stage 3 is not released. None of the 284 OLD px has a proved bare witness, so nothing is painted and no take is made: a take would be the unchanged parent. By Project Planner's wording f. the still stands as painted, a recorded stand-in with the danger colour named on its tile as its fault, with no generator route and no retake. That closes row 37's box (root's pick 485, a working pick and not an approval).
+
+Keep everything of this order as it is under /dev/shm/lda/P24-19/. Delete nothing and retune nothing.
+
+What may follow, and is not ordered here: the old mark outside the box (the left rail and wash at [560,500,1023,532), 4,720 certain px, and the 27 certain px above the box at [1448,439,1465,443)) has no owner in the keeper's table. Root's pick 486 opens one proof-first item for it, named 37-out, with you as its hand. Its order is still to be drafted by the keeper, and Project Planner is told in root's next mail and can close it. Until an order for 37-out reaches you, do nothing on those px.
+
+Reply now, in one short mail without attachment: received, and one line that the folder above is kept. Then wait.
+
+[sent by root with message_agent to /root/look_developer_a at priority high, no attachments; clock after the send 4:41:39 PM MT, Wed Dec 2 2026; result: {"target":"/root/look_developer_a","delivered":true}; 1904 characters]

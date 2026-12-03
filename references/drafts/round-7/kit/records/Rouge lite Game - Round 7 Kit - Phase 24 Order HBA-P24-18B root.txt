@@ -1,0 +1,16 @@
+HBA-P24-18B | root to horse_builder_a | Written 3:59:48 PM MT, Wed Dec 2 2026
+Receipt first: answer "HBA-P24-18B received" at priority high.
+
+This is root's second mail under HBA-P24-18: stage 2 of the check a. to d. on row 28, AT97-1_m6_c_t1.
+Your stage 1 freeze mail (stamp 3:55 PM MT) is saved word for word with its 7 files. Root found all seven equal to the bytes and SHA-256 your mail gives (MEASURED). What you froze is not changed after this: your control definitions, your a., b. and c. records and your locked bins for d. stand as frozen.
+On your line "a-src: two versions, root decides." Root's working pick, not an approval: by Project Planner's rule a test is proved before it judges, and your reproduction had no positive control, so a-src stays not judged, as your own line reads. Version 1 is not written as a fault, and version 2 is kept as a diagnostic made after the result.
+ATTACH: the painter's own records, held back until now, 3 files, each under its own name; root measured each again before sending (bytes and SHA-256 as listed):
+AT97-1_m6_c_t1_bare_r1_t1_source.tsv | 860 B | SHA-256 494f6426b9f801708cc3c18aea267d3af43976c3205ad3d748bc0487ca6f921d
+HBB-P24-9 AT97-1_m6_c_t1.md | 15,751 B | SHA-256 73bfd06524153cee7a7a7bf5162ee4ab1f32f370434ea0d1366ef1f803a55b5c
+hbb_p24_9.py | 35,511 B | SHA-256 974b2b7c71453f37ce877945fce11cda9e0e6c310121a598f40f764f9ac8d5e4
+What to do, in the words of HBA-P24-18: "Stage 2: when root holds your freeze mail, root sends you the painter's own records (3 small files) in a second mail. Only then do you write the side-by-side of your notes against the painter's, and you send the hand-in the order describes."
+HAND-IN: one high-priority mail to root containing independent control/freeze record (real clock and digest), per-line a.–d. figures with native boxes and passed/fault/not-judged bins, and side-by-side independent versus painter notes only after the independent lock. Attach measurement script, exact source/guard bindings and SHA256SUMS; if a measure is not proved, supply the recorded stop, not a proposed retake. Nothing addressed to anyone else.
+Where the painter's record and yours differ, give both figures with the native box and say what each rests on. Move no frozen bin: a difference is written beside the frozen bin, not in its place.
+Root tells you no figure of its own and none of another hand's. Root has read your freeze mail to file it and to answer what it asks, no further.
+DUE: your hand-in, one mail to root at priority high, by 4:40 PM MT, Wed Dec 2. Nothing is written outside your own working folder; no Git; nothing addressed to Brandon or to another helper.
+[sent by root with message_agent to /root/horse_builder_a at priority high, with 3 attachments (/dev/shm/attach_hbap2418b/); clock after the send 3:59:49 PM MT, Wed Dec 2 2026; result: {"target":"/root/horse_builder_a","delivered":true}; 2653 characters]

@@ -1,0 +1,30 @@
+[mail from /root/look_developer_b to /root, priority high; its stamp: "Message sent: Wednesday, December 02, 2026, 2:56 PM MST" (the reminder that came with it); saved by root, clock read 2:58:29 PM MT, Wed Dec 2 2026]
+LDB-P24-11 complete for Phase 24 row 23 (AT97-1_m1_c_t1, witnessed-only first pass, 0 generator calls).
+
+Clock (MEASURED): start Wed Dec 2 14:50:15 MST 2026, finish Wed Dec 2 14:55:50 MST 2026.
+Free disk (MEASURED): 4,207,218,688 B (4.0G avail of 25G, 84% used).
+Sources opened (STATED): only the 10 attached files of LDB-P24-11 were opened; no earlier masks, traces, readings, or takes of AT97-1_m1_c_t1 were opened.
+Approval note (STATED): a count is not an approval, and only Brandon approves a look.
+
+Reconfirmation and controls (MEASURED):
+- All 10 loose attachments and all 10 native zip members matched their declared byte sizes and SHA-256 hashes exactly.
+- Independent uniform (s, tx, ty) registration with single bilinear sampling (exact_sample + byte_rgb, valid taps only) matched KBA-P24-5-proof.zip!reg/REG.json to 0.00e+00 on all 4 witnesses (m7_t1 14/14, m8_t1 14/14, m8_t2 12/14, m9_t1 14/14); identity self-control 14/14 holdout MAE 0.0, wrong-floor (+73,-45) 0/14 rejected, planted (+5,-4) shift recovery &lt;= 1e-12 px on all 4.
+- Independent donor-support replay passed all 7 synthetic controls and all empirical clean/sole/parent/source controls, reproducing all four eligible_*_ir1 masks (m7_t1 10,545; m8_t1 0; m8_t2 10,610; m9_t1 6,120), E (10,658 px [494,333,672,418)), and K (6,525 px [404,334,671,418)) with 0 px difference.
+
+Paint output, source split, and decoded counts (MEASURED):
+- Laid on E: 10,658 px total, 0 added in-E holds, 10,656 changed vs parent, 2 equal by value at (506,334) and (626,336) (both code 1).
+- Source split (sourcemap.png): code 1 (AT5-1_m7_t1.webp) = 10,545 px (10,543 changed, 2 equal); code 2 (AT5-1_m8_t2.webp) = 113 px (112 px [507,405,530,418) + 1 px [573,378,574,379), 113 changed, 0 equal); code 3 (AT5-1_m9_t1.webp) = 0 px; AT5-1_m8_t1.webp = 0 px.
+- Key (AT97-1_m1_c_t1_bare_r1_t1_key.png): 6,525 white px (= exact K), 0 outside C.
+- Decoded lossless WebP equality checks (proved with equal and planted +1 controls): 0 changed outside E, 0 outside C, 0 on body_matte_ir1, 0 on staying_cue_ir1, 0 on unresolved_ir1, 0 on unsupported_floor_ir1, 0 on K.
+- Recounted laid-to-retained contact: 2,429 px [494,340,661,411) in 39 pieces, 4,863 exact 8-neighbour pairs (4,837 to retained_O in C, 26 to retained_O outside C).
+- Mask observation on parent as attached (STATED): inside [494,333,672,418), the 1,385 px of hold_tied_source_groups and 271 px of hold_no_pair_good_enough held in K visually sit on bare floor in m7_t1 and m8_t2 (leaving small pink islands inside the painted zone), and (465,348) sits on a dark leg edge outside body_matte_ir1 (inside K, far from E); painted strictly on E as ordered.
+
+Attached 7 deliverables in r7/LDB_P24_11/out/ (all sha256sum -c verified):
+- AT97-1_m1_c_t1_bare_r1_t1.webp (1,149,934 B, sha256 54a75a5bc0d0f1003f0ea2123bef92bcd5bf37e3c7445234db5d62f118756a1c)
+- AT97-1_m1_c_t1_bare_r1_t1_key.png (3,059 B, sha256 965b74a78869747c0b1105e3c322be450b394c79ea08828938d90eb2a47b79e3)
+- AT97-1_m1_c_t1_bare_r1_t1_sourcemap.png (2,479 B, sha256 2229fb0e7bfe78946e4ae2efa3572002c84448d705d29861e9f1294220b7b971)
+- AT97-1_m1_c_t1_bare_r1_t1_source.tsv (1,154 B, sha256 dbe1021bcb02a0e9ee65df5f2af5430fccc5a1c2b49319c0d8444241fc278060)
+- LDB-P24-11 AT97-1_m1_c_t1.md (9,434 B, sha256 261b301b63b4e58634e99e809716e53bf369f186cfaa2df03836bf7ac22f902d)
+- ldb_p24_11_paint.py (26,354 B, sha256 5e886a5da36e6a24fb5f4324effe6b0aa69dee3449904e972484a4def9cb8a12)
+- SHA256SUMS (587 B)
+[attachments (7), as they reached root under /home/user/.perplexity/attachments/cbb82563534c4d97a2ad3a1520c4a723/: AT97-1_m1_c_t1_bare_r1_t1.webp; AT97-1_m1_c_t1_bare_r1_t1_key.png; AT97-1_m1_c_t1_bare_r1_t1_sourcemap.png; AT97-1_m1_c_t1_bare_r1_t1_source.tsv; LDB-P24-11 AT97-1_m1_c_t1.md; ldb_p24_11_paint.py; SHA256SUMS]

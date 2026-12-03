@@ -1,0 +1,11 @@
+[mail from /root/knight_builder_b to /root, priority high; its stamp: "Message sent: Wednesday, December 02, 2026, 11:53 AM MST" (the reminder that came with it); saved by root, clock read 11:54:20 AM MT, Wed Dec 2 2026]
+KBB-P24-13 Part A delivered 11:53 AM MT (due 12:25). Everything below is MEASURED on the decoded saved file unless marked.
+- File: AT4-3_m3_t1_bare_r2_t1.webp, 2,056,522 B, lossless, 1672x941, sha 31b30ca3…7d3a. Key from_m7_key_r2: 8,021 px at 255, mode L, values 0 and 255, sha 5f65f9a9…70cd.
+- Shift: proved first. Self (0,0); planted (+4,-3) found; a left-right flip fails (NCC 0.03). m7 is (0,0): NCC 0.931, ECC +0.029/-0.001 px.
+- Tone: proved first (self 0; planted offset found). The fit rests on 5,206 ring px. Constant fit, m7 minus parent: R -0.79, G -0.21, B -0.55. It differs from the readers' STATED +3 to +7. Residual RMS after it is about 7.4-7.9 (texture). m7 is sharper (Laplacian variance 272 against 221); reported, not mended.
+- 400% read: plain floor in both parts. m7's toe ends about 5 px left of [370,476,395,481). 0 px left; 8,021 laid.
+- Counts against the first pass (counter proved): 0 changed outside the new masks, 0 on body_matte_r1, 0 on unresolved_r1. Far mask: 8,021 changed, 0 equal. Rest mask: 0 changed, 187 equal.
+- Detectors (proved again on the parent: 3,630 lane and 511 white hits on the old mark; plants 60/60 and 20/20; 0 on the first pass's painted floor): far 0/0, rest 0/0, ring 6,501 px 0/0. The rest mask's 22 old-mark px do not pass the lane rule on their own.
+- Free disk at start: / 342,073,344 B; /dev/shm 3,877,855,232 B. At end: / 342,073,344 B; /dev/shm 3,861,688,320 B.
+Part B is next: one generator call with the parent alone. No git, no generator call yet; the only paint is the ordered m7 laying; nothing to Brandon, another helper or any seat.
+[attachments (5), as they reached root under /home/user/.perplexity/attachments/fc63ad55ae6a4de7a5133ae1069126e9/: AT4-3_m3_t1_bare_r2_t1.webp; AT4-3_m3_t1_from_m7_key_r2.png; AT4-3_m3_t1_lane_200_r2.jpg; KBB-P24-13-A AT4-3_m3_t1.txt; KBB-P24-13-A-scripts.zip]

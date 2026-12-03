@@ -1,0 +1,569 @@
+safe path	bytes	SHA-256	custody type	physical row if known	disk mtime corroboration (not send clock)
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0100PM-painter_ab-PAB84-received.txt	245	dcaee32e57e8d8c965ff427421cdc8c7a81f1557a1fe80fcb0bd0c5096d825d0	saved mail	context	2026-12-02 13:01:10.915990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0102AM-knight_builder_a-low-P24-4-inputs-bind-note.txt	538	9ee47eca6cec0aa39ecc47ac9600f2a53e9d08309081fa44fb3eb91f5a54f32c	saved mail	context	2026-12-02 01:02:56.483990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0103PM-painter_ab-PAB84-JOB1-handin.txt	2322	facab9522d2a10a6b943790c8f4c8ac902accc279d3462afcfe89f74ab31e308	saved mail	context	2026-12-02 13:03:59.631990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0104AM-knight_builder_a-low-P24-4-dry-proof-note.txt	583	8e908a9c4e83052bd80b6c65f9d7f740806d55d85d4005dd5fc529d9738f4970	saved mail	context	2026-12-02 01:04:41.687990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0105AM-knight_builder_a-low-P24-4-d3-decoded-note.txt	500	0bada3df24d5b96e3af634aa25d3885915673cd883ca5ec3e570353d549bbe51	saved mail	context	2026-12-02 01:05:16.303990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0105PM-painter_cd-PCD57-JOB2-handin.txt	1879	3623eb625449cf3bc0802647e937d7b67ce6a3b6e3a502bf0b35bbc641c8c345	saved mail	context	2026-12-02 13:06:23.659990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0106PM-painter_ab-PAB84-JOB2-handin.txt	3323	5840c39c76b8bf5dfbfc9a9b212e0917bc8b7d0235af6e57fea778c7386134a5	saved mail	context	2026-12-02 13:09:15.323990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0109PM-horse_builder_b-HBB-P24-8-received.txt	254	4ef58c91fa3925bb74ef15be435276d5023f0fe0468bb2875ccdbdc277054a1c	saved mail	context	2026-12-02 13:09:58.739990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0109PM-look_developer_b-LDB-P24-10-received.txt	256	a4de4fd558d583aa9d49ae5e7e242dd1b2ed94f83ec6e13a5f57e827580cbbd7	saved mail	context	2026-12-02 13:09:58.743990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0111AM-knight_builder_a-KBA-REDRAW-58-receipt.txt	289	9533ad10009d574f45b2717d6cc1435fb104e17c1beff52631c163bb79993d05	saved mail	context	2026-12-02 01:12:05.223990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0112AM-knight_builder_a-low-note-Mail26-read-binding-first.txt	521	73bdb085708909319d6d05450311b9cc763ae38631bcef678a75f62ba55c0343	saved mail	context	2026-12-02 01:14:00.979990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0117PM-painter_cd-PCD58-received.txt	245	9aecc03437663ac4f2ce3ebb5eb5039ca0a5f272e7f97b4bab06012e96f0773e	saved mail	context	2026-12-02 13:18:16.943990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0120PM-painter_cd-PCD58-JOB1-handin.txt	2061	a503b361d799a4b221cf92e7bb1e53c77b1f72d06682faf3a5af9604158ffeec	saved mail	context	2026-12-02 13:20:50.155990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0122PM-horse_builder_b-HBB-P24-8-handin.txt	1616	b6fb7fd21a016690e86b1070ea10b85de22a537e5cdecd2582f0441f1b538729	saved mail	context	2026-12-02 13:24:34.487990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0122PM-look_developer_b-LDB-P24-10-handin.txt	5240	249305705793c98502885621f090df5b55fedabd023b2ba5c83230e7978ab262	saved mail	context	2026-12-02 13:23:28.759990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0127PM-painter_cd-PCD58-JOB2-handin.txt	1354	317966f77c27131342b7e409c6948cffb8e26b8c708231f98c84ab1abdac7fe7	saved mail	context	2026-12-02 13:27:57.039990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0129PM-painter_cd-PCD58-JOB3-handin.txt	1023	a0dc6392132d12e31cf57370bf988ddfee6fa33e2b2d7b6adacc68d474ff55b4	saved mail	context	2026-12-02 13:29:48.959990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0132PM-painter_ab-PAB85-received.txt	623	6598cea774ab4d578d96010a5a3035ab90748072eed931a4e89b3d6132547174	saved mail	context	2026-12-02 13:32:31.699990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0135AM-horse_builder_a-HBA-P24-3-received.txt	222	8afa950fdeff794e9f104493d0431c7294ea2eea7804bc2ea129297d1ecfe6c8	saved mail	context	2026-12-02 01:35:23.211990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0135AM-knight_builder_b-KBB-P24-3-received.txt	387	8338870409d869388beddde7e1b62110bf42b2cf4794f198ce7d7db9c37f375e	saved mail	context	2026-12-02 01:35:23.211990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0136PM-painter_cd-PCD58-JOB4-handin.txt	3509	c9a3fce36404fbeabc97287d00b12cf92599a441dcc768c5f644947e73414e64	saved mail	context	2026-12-02 13:37:45.263990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0137AM-horse_builder_b-HBB-P24-3-received.txt	221	f30df58e341ff6e33ae5cc3ac7b8df9b58f11bd7a53735cc4ad2b8dab35cf6c2	saved mail	context	2026-12-02 01:37:23.023990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0139PM-knight_builder_a-KBA-P24-5-received.txt	639	0be5f596082c6dbd5b8de2c2bd733cf98c6c43995c71dba095710b011b00b4eb	saved mail	context	2026-12-02 13:40:01.787990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0139PM-look_developer_a-LDA-P24-13-received.txt	1132	f6af22852c834e130ec415ac4bfa089ba765ebb4124f4e4ad02f966c7e25d352	saved mail	context	2026-12-02 13:40:01.787990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0140AM-look_developer_a-LDA-P24-4-received.txt	331	ad7c64dd7ae92f03c2a2128376b2889ecb3f0b47364ca1b48744bbd7aa1f16e1	saved mail	context	2026-12-02 01:40:21.235990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0140PM-horse_builder_a-HBA-P24-15-received.txt	1221	e108784e8294802e739fd56136ec77f5023275787e6db7cb72a1fc7a4ceadb50	saved mail	context	2026-12-02 13:41:00.383990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0143AM-painter_ab-PAB67-received.txt	212	38333bd14ec8ebfa139155cc141002a774a4a0a59f7594de76e959dbb0cccef4	saved mail	context	2026-12-02 01:43:22.679990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0144AM-knight_builder_b-KBB-P24-3-row71-stage-one-freeze.txt	3203	0a0b618a9aaab54760a6bb471466f53f1c584b0b16b437fcf4ae0450bbea57dd	saved mail	context	2026-12-02 01:45:52.047990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0144PM-painter_ab-PAB85-note-api-limit-and-rg-read-game.txt	905	8c5dd13e325c93579b263e8f0e3c2cdec4b0075452c9641703420540dc2b9633	saved mail	context	2026-12-02 13:46:28.115990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0146AM-look_developer_b-LDB-P24-2-received.txt	222	82481bb4540a63816928786925d1bfcaab033be07388b98c19e036006809d645	saved mail	context	2026-12-02 01:47:06.907990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0147AM-horse_builder_a-HBA-P24-3-row69-stage-one-freeze.txt	2711	6da628141759381719859f3a358e08e626af2513206a94b8d2363e7083a98964	saved mail	context	2026-12-02 01:47:39.167990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0147AM-horse_builder_b-HBB-P24-3-job1-UI86-1-row48-masks.txt	1498	4ae340bdf1bf7a307eb04f050834462943f82aff3f145cc2571d26aa9321c29d	saved mail	context	2026-12-02 01:47:52.863990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0149AM-look_developer_a-LDA-P24-4-row45-mend-read-FAULT.txt	4616	ddb6be69055f474a987b911222c008520e003fc8fd053eabfe8fc8794eea0235	saved mail	context	2026-12-02 01:49:41.867990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0149AM-painter_ab-PAB67-job1-row36-d3-read-NOT-JUDGED.txt	3415	92ba0be0f06ca88f80445937f6ce97950bad9ab9aa24764735d996ebc586c3a1	saved mail	context	2026-12-02 01:49:59.267990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0149PM-knight_builder_a-KBA-P24-5-handin.txt	1883	a82e775fb7d1ff002c0d96c2c3765b3ffd63f9f17c64c2bf1fef09955c155307	saved mail	context	2026-12-02 13:49:49.611990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0150PM-look_developer_a-LDA-P24-13-handin.txt	2659	0e89dbbc7575e548a89066db8535c609773e051a394d1837654be0aa247720d7	saved mail	context	2026-12-02 13:51:15.843990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0151AM-horse_builder_b-HBB-P24-3-job2-UI86-2-row50-masks.txt	1481	01ce4691e2aa4dc88afff70175b15b11da8ba1a3edaa7e6447a49a77d4d7d4ae	saved mail	context	2026-12-02 01:51:47.875990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0151AM-painter_ab-PAB67-job2-row5-line6-PASSED-on-one-hands-matte.txt	2883	1ebd436dd359e623f385fb9ce79e1494e0c7e18773d646d87a939c8f81347d2c	saved mail	context	2026-12-02 01:52:04.063990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0153AM-horse_builder_a-HBA-P24-3-row69-fault-in-own-frozen-f1.txt	1648	952f7f65a9e2a2cd7ca3ed3314e9ac708dbb7751232a4eed9ead7e0007ba9c3a	saved mail	context	2026-12-02 01:53:41.723990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0154AM-horse_builder_b-HBB-P24-3-job3-UI86-4-row53-masks.txt	1468	443fc6ef959fd9e199de13e5bcca33d1a46cb0d70246b9a2dcfdcb3f389f8438	saved mail	context	2026-12-02 01:55:27.943990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0154AM-knight_builder_b-KBB-P24-4-received.txt	369	4d97ac4fb6bc262fc81c35c183d4be52ed0981a994de8a9466047260bd00e88e	saved mail	context	2026-12-02 01:54:52.083990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0154AM-look_developer_b-LDB-PAINT-6-row16-step5-STOP.txt	4134	e74c4d257ada53c5ac7a06769483123bb74b71e3ffa6a7370016cbb2028373df	saved mail	context	2026-12-02 01:54:52.087990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0154PM-horse_builder_a-HBA-P24-15-handin.txt	4338	a016b7c7a4f4381f66c7d16b5bce7a301e92ab61d529164527cb100f3443309e	saved mail	context	2026-12-02 13:55:41.331990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0156AM-look_developer_b-LDB-PAINT-7-row19-step5-STOP.txt	3988	ca2accfe1bcb4b42b0cde4e5aa3b18c1cf13d6ac4ad6604eb684c6cbacfacb84	saved mail	context	2026-12-02 01:58:07.491990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0159AM-knight_builder_b-KBB-P24-4-row71-stage-two-resolved-r1.txt	3438	9ec4f9411c71c4b902580edc99b8353a3aa5c15cd7f1dfc7f7b9d781620f03d9	saved mail	context	2026-12-02 02:00:25.119990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0159AM-look_developer_b-LDB-PAINT-8-row20-COMPLETE.txt	3492	3ac7cbd844c5500d8cefd9b5f2f0e96cde71b99f6c5bc0c87e83cf18e882268f	saved mail	context	2026-12-02 02:00:25.127990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0202PM-painter_ab-PAB85-JOB1-handin.txt	3562	d5623e6d56e9b6b6e8e914cddda795c4637c3a93c221e1e57896cd92fc140f98	saved mail	context	2026-12-02 14:04:13.431990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0203AM-horse_builder_a-HBA-P24-3-row69-f2-freeze.txt	3766	f2747ca4e1d7f5f1bad5c4b1d3cf6fb11974ed6ed5c71ef78b736566e5141155	saved mail	context	2026-12-02 02:04:53.651990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0204AM-horse_builder_a-HBA-P24-3-correction-of-sha-tails.txt	1049	7bdbe261b309efc367c5d515a9f837e52ac470470d91e1762f006ee233eb8f89	saved mail	context	2026-12-02 02:04:53.655990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0205AM-horse_builder_a-HBA-P24-3-row70-stage-one-freeze.txt	3742	a57392a56351b08e2221acb5f4508de137bf7e7816e7fac9fdf11dc65f28ee1c	saved mail	context	2026-12-02 02:06:40.643990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0205AM-knight_builder_a-KBA-REDRAW-59-received.txt	226	5d6bf1cf530df816d56c09884738c1539b85582a6a35582b2140f018d27bb4a8	saved mail	context	2026-12-02 02:05:36.547990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0206AM-knight_builder_a-KBA-REDRAW-59-input-gap-four-panel-layouts.txt	863	15c481a546951fb8add31af00ea749e8e4a338f954028ad2a08d51e6be1f4936	saved mail	context	2026-12-02 02:06:40.647990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0212AM-knight_builder_a-KBA-REDRAW-59-hand-in-1-fault.txt	8107	0c1433c63b13aaa722c6cc7ed79fcfb02f94e973231c22e88b4e4f31cc364e03	saved mail	context	2026-12-02 02:13:25.203990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0212PM-painter_ab-PAB85-JOB2-handin.txt	3577	d182ea1d4276f328f791a8371d7e820070f53603fa5401b12e8151d202405baa	saved mail	context	2026-12-02 14:13:22.723990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0216PM-painter_cd-PCD59-received.txt	245	4844988617dd10b9a554be0f432f16cd0a0397cf73c004da9e3eae7d64c14be5	saved mail	context	2026-12-02 14:17:08.339990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0218PM-painter_cd-PCD59-JOB1-handin.txt	1958	c2901ea23d69c1a8e00155bd7556878742b16996de5ef11b1c84b220f8ae4d80	saved mail	context	2026-12-02 14:19:41.399990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0221AM-knight_builder_a-KBA-REDRAW-60-both-parts-in-low.txt	423	28326958a0e10fdc6ab2793f9f42182ae1dc7179a173fc0e1d2dd0a7c6f3e626	saved mail	context	2026-12-02 02:21:27.387990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0221AM-knight_builder_a-KBA-REDRAW-60-received.txt	226	944b73b2322c01d2bed7a6af64c2614c2c296927ff592212c4fda9de38eb7e3e	saved mail	context	2026-12-02 02:21:27.387990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0221PM-painter_cd-PCD59-JOB2-handin.txt	1640	df62d34a22bbec165d2a426d7a289cc2007cfe47e873de4372e8ceedcc693ccf	saved mail	context	2026-12-02 14:22:07.127990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0222AM-knight_builder_a-KBA-REDRAW-60-A-no-fault-found.txt	2214	12d331626778047825e9e3612c6e67eb0b2d49eb5ce45fa4c9cf342fe859f703	saved mail	context	2026-12-02 02:23:05.123990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0223AM-knight_builder_a-KBA-REDRAW-60-A-at-your-desk-low.txt	423	a6933b41a880bd7f0df3f334ce01849cfdcf0260f0cc42753e64c40218b2cb3e	saved mail	context	2026-12-02 02:23:29.663990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0223PM-painter_cd-PCD59-JOB3-handin.txt	1032	76d1ed97af2802ebd213e7df11adf9845e69bc1e2c9c0a13e72fc7550b9dc1bf	saved mail	context	2026-12-02 14:23:19.711990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0225AM-painter_ab-PAB-REDRAW-40-received.txt	220	be65583e98cc7ea597897a919a594ef637fa46eff10383746440add429dfe232	saved mail	context	2026-12-02 02:25:44.599990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0226PM-painter_cd-PCD59-JOB4-handin.txt	1685	f4bf1b4cf501bda15cdf20d11e255ffd7941cac29f34a970a2db0dd51006e764	saved mail	context	2026-12-02 14:26:43.611990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0227PM-horse_builder_a-HBA-P24-16-received.txt	1192	be6e017b33c64424b4e54b0b606677c5b37a470a0f647cbd96de03de29be931e	saved mail	context	2026-12-02 14:27:42.095990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0227PM-look_developer_a-LDA-P24-14-received.txt	673	9d1899247e585549ebbef63d78525f2433cb59ef4f998d6b6d7475cdd9e8f433	saved mail	context	2026-12-02 14:27:17.803990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0228AM-horse_builder_a-HBA-P24-4-received.txt	221	1df8bf93e7ebc65ec6ca5bca7df555ff9118c62bc1f7fcad75dad175da3d5b9e	saved mail	context	2026-12-02 02:29:08.523990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0229AM-knight_builder_a-KBA-REDRAW-60-B1-3-at-your-desk-low.txt	495	3ec9532166aa9f42e6ce67b4aef2cb214c75ba10c375c6457914b4d460aa1223	saved mail	context	2026-12-02 02:29:59.987990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0229AM-knight_builder_a-KBA-REDRAW-60-B1-3-hand-in-6-faults.txt	7260	12ef8f2ee3401238df18cc0ed91a600118f1346baf27f0498f1bff44ef3bc46e	saved mail	context	2026-12-02 02:29:59.987990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0230AM-painter_ab-PAB-REDRAW-40-job1-mend3-built-DRYRUN-not-clean-free-disk.txt	2467	0b9198cbec6be47dd8879023b9e5aab044f29450ded86166baa490a3e95a8b8e	saved mail	context	2026-12-02 02:30:57.459990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0232AM-painter_ab-PAB-REDRAW-40-job2-edge-test-done-66-lines-on-54.txt	2082	c99c5f3a3e9c7b951c12ece136ff9d39f14ee898647d22a320c6aa5db0938dc6	saved mail	context	2026-12-02 02:33:56.319990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0232PM-horse_builder_a-HBA-P24-16-handin.txt	4329	d9c26dd5fa28d2a0c485835abe69d863d4a609a0ec5ab906f97c4426186b28ca	saved mail	context	2026-12-02 14:33:35.363990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0233PM-look_developer_a-LDA-P24-14-handin.txt	2693	54554f78c70cd0cf1df0d026160e59ef8e5be273dc6b887fe5273abd6fa1cfbd	saved mail	context	2026-12-02 14:33:58.495990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0234AM-knight_builder_a-KBA-REDRAW-60-B4-5-at-your-desk-low.txt	342	58d096d9aac98738f99783ffcdfd0178194e1e63372223e22963f22cddab2f13	saved mail	context	2026-12-02 02:34:59.323990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0234AM-knight_builder_a-KBA-REDRAW-60-B4-5-hand-in-no-fault-found.txt	6255	17f8b5ab9dfb891f0f9c848a3a6f81877a255a624356de59257a4baaf43bfc9a	saved mail	context	2026-12-02 02:34:59.323990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0237AM-horse_builder_a-HBA-P24-4-row69-stage-two-r1-hand-in.txt	5133	f11acaf9e4ff87942ca920859f6a332deacc73c08c720af97f88e6089a07d2c8	saved mail	context	2026-12-02 02:39:04.523990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0238AM-horse_builder_a-HBA-P24-4-row69-correction-41-not-43.txt	505	daa6e0367e298f78f8f27800cf07880ece0358837945e7860a1806c1ceb02515	saved mail	context	2026-12-02 02:39:04.523990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0240PM-painter_cd-PCD60-received.txt	245	d7c8974fe3ed615d0cab44d88b134441157048d16f6e2b98b66629a0e05d51bd	saved mail	context	2026-12-02 14:40:57.407990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0241AM-horse_builder_a-HBA-P24-4-row70-stage-two-r1-hand-in.txt	3772	67131221e6b3b021d32335b0e1aa6bd9d844faa28aa8142de25e02670b6b6478	saved mail	context	2026-12-02 02:42:29.555990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0243PM-painter_cd-PCD60-JOB1-handin.txt	1482	a0df7707efdaa95618d28df332ec9d0c1a8c2125aeada9417c8518f5d400fbfb	saved mail	context	2026-12-02 14:46:52.519990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0244PM-painter_cd-PCD60-JOB2-handin.txt	824	e55c2b9afe2a5bc2c164680a0bb29e549145a89723c473b1c7dc76920c03bc99	saved mail	context	2026-12-02 14:46:52.523990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0245PM-painter_cd-PCD60-JOB3-handin.txt	1244	afa0630db20a3b1791f86a3a8fc46c0923f6028ef8699273e8d39f41cabdc3bc	saved mail	context	2026-12-02 14:46:52.527990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0248PM-painter_cd-PCD60-JOB4-handin.txt	1630	4cb691fbf4e90f183309a54a69ad2a5d1717c95a3661624619eafab97980ba26	saved mail	context	2026-12-02 14:49:18.859990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0250PM-horse_builder_b-HBB-P24-9-received.txt	254	349d8e9723eb3c3c3ba264a986c2394c41f6babd55fc3138b7af473ed4aea6f1	saved mail	28	2026-12-02 14:51:22.595990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0250PM-knight_builder_a-KBA-P24-6-received.txt	255	60322d276a1ee46d89c3ed08567e46dfbe913dfedb81e5819dc4a8e7d1ad86ea	saved mail	25	2026-12-02 14:51:22.595990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0250PM-look_developer_b-LDB-P24-11-received.txt	256	d9c86aee7d0a4446b771de51babea4322a521efe0dc4052be7cfda35964b18c4	saved mail	23	2026-12-02 14:51:22.595990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0251AM-horse_builder_a-HBA-P24-5-received.txt	553	9bfc9e1d9acdc98a74f925373046f9399595a30ac1cf9eb80128f86f984f671f	saved mail	context	2026-12-02 02:52:03.831990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0252AM-knight_builder_b-KBB-P24-5-received.txt	601	0f338107029669475e667744f729e556576aeefe90f916edf7fb07fe904bcdd9	saved mail	context	2026-12-02 02:52:29.147990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0255PM-horse_builder_b-HBB-P24-9-handin.txt	1498	eb1830b14d27000546fef53e1f6aa232a6f2ed2d9f0f6e8df5e94578d9cbf528	saved mail	28	2026-12-02 14:58:29.831990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0256PM-look_developer_b-LDB-P24-11-handin.txt	4012	e6a51bdc0b9694c32c4e4e40c22bb46517b4c9ef473cf3baab65af4cb4f05582	saved mail	23	2026-12-02 14:58:29.843990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0258PM-horse_builder_a-HBA-P24-17-received.txt	784	8a1ef19a80c8e72e63cb301d2c1e51602e06ac803ff13376de3cc1370205790b	saved mail	26	2026-12-02 15:00:11.143990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0258PM-knight_builder_a-KBA-P24-6-handin.txt	1797	2b16f61b3815970f0bb91c129a0cb293d474a5e738ffffa4ee96b28df59a2a45	saved mail	25	2026-12-02 15:00:11.139990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0258PM-look_developer_a-LDA-P24-15-received.txt	678	c147775d497973577e570cffb0309452c0ba1dc964783fef5bfb0e4f0851a436	saved mail	24	2026-12-02 15:00:11.143990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0300AM-knight_builder_b-KBB-P24-5-UI86-1-stage-one-freeze.txt	2974	d2b8e2cce913ad3b2bb4cfa83a63b09d464a82854ac747206f36ac3bcfce6e6a	saved mail	context	2026-12-02 03:02:37.647990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0302AM-knight_builder_b-KBB-P24-5-UI86-2-stage-one-freeze.txt	2853	9ed0c4e2f69e5433945aadf3b6548eb2fddc81369c1f253f74485e2a009ed1d5	saved mail	context	2026-12-02 03:03:15.607990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0303PM-horse_builder_a-HBA-P24-17-handin.txt	4485	d9383bad67e6e15ad961d7aa25ee9d801de39467c6626bc97433a58a300971d8	saved mail	26	2026-12-02 15:04:07.007990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0304AM-horse_builder_a-HBA-P24-5-UI86-4-stage-one-freeze.txt	4380	df14bc3cb3a92dc2a19f6d3234c042dc15a63d69e88812df87d7b8399a49675b	saved mail	context	2026-12-02 03:04:46.443990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0304PM-look_developer_a-LDA-P24-15-handin.txt	2499	4804160229777ef9c3ce04b20bf48974b868c6b95444908c0d2c0f6065fe7640	saved mail	24	2026-12-02 15:05:11.407990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0312AM-horse_builder_a-HBA-P24-6-receipt.txt	356	7c537b19d26d0b7af10b7e437f8ec7fa0bd81c170fe13d6fbb6bb86d902eed91	saved mail	context	2026-12-02 03:13:12.283990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0313AM-knight_builder_b-KBB-P24-6-receipt.txt	386	eede48d1ed698dfc030b1a020392037c0be412286ca78f1494ee3eb9f3293324	saved mail	context	2026-12-02 03:13:19.207990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0317AM-knight_builder_a-KBA-REDRAW-61-low-plan-note.txt	358	11e61f8829b86c316237fc627de5924e61a08cedf9c386ec90232d80ec066a22	saved mail	context	2026-12-02 03:17:51.279990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0317AM-knight_builder_a-KBA-REDRAW-61-received.txt	243	2ef88c27bfba224f14d5494363dde319ac2d06205519a45043654cf96a6ff6f7	saved mail	context	2026-12-02 03:17:51.279990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0318AM-knight_builder_b-KBB-P24-6-UI86-1-stage-two-hand-in.txt	3217	c5723bfa546b66ac7ae3c9dc441398f247cbaf507a1bd21c1292c8c946c986f5	saved mail	context	2026-12-02 03:18:52.843990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0319AM-horse_builder_a-HBA-P24-6-UI86-4-stage-two-hand-in.txt	5587	c031edea2b904b523f65cee10078eeefca160a6c359306d75a4b7b41aad53d9d	saved mail	context	2026-12-02 03:20:07.223990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0322AM-knight_builder_b-KBB-P24-6-UI86-2-stage-two-hand-in.txt	3665	b496e68f461fbc3fd453e6f312110dcf9c1195d5f69faa855d07cf2e8e8b19b7	saved mail	context	2026-12-02 03:23:01.963990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0322PM-painter_cd-PCD61-receipt.txt	245	acab99573dadb65c0fac99837c81fd39fbb27fbfa0b83565af107901d06c7787	saved mail	context	2026-12-02 15:23:35.123990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0324AM-painter_ab-PAB-REDRAW-41-received.txt	237	7d00ef18c4991c111e30e4e18fbce98d5881a913edd66e841515275b6c54ae51	saved mail	context	2026-12-02 03:24:40.231990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0324PM-painter_cd-PCD61-JOB1-handin.txt	1240	b4b9d50347fc4f43b3070a345c31cd942dbfccf36f86442cfcbb2bfa0c349647	saved mail	context	2026-12-02 15:25:04.447990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0326PM-painter_cd-PCD61-JOB2-handin.txt	1418	17484a1eef8e93ccc7ae5604c8dd16ce31f26e192b54e923277391b8b2033cf4	saved mail	context	2026-12-02 15:26:33.683990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0327AM-painter_ab-PAB-REDRAW-41-Job-1-hand-in.txt	3089	6d02eb6cf86d943b8b8f08ff7af00572f23656d6c812d3775034b33b2ac9d263	saved mail	context	2026-12-02 03:27:09.411990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0327PM-painter_cd-PCD61-JOB3-handin.txt	1668	d1efd1bb594cc1c0bda1f3c6b47e9ad5750272a903e843048b86d664197fd648	saved mail	context	2026-12-02 15:28:48.823990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0339PM-look_developer_a-LDA-P24-16-received.txt	611	629c14a89aef4dabe2e01225b8168dc88ef726ad2223a45197d7c9df6b2cb66a	saved mail	25	2026-12-02 15:41:23.647990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0343AM-painter_cd-PCD-REDRAW-41-received.txt	237	8e1dffdf064f6a4041fc2705ed0175b17bcf4e0602de28a364a32e1a3e4c59bb	saved mail	context	2026-12-02 03:43:06.471990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0343PM-look_developer_a-LDA-P24-16-handin.txt	2592	f9832de912ee5b803187e9582cfb50005acd03884c47e5efd567ff24e186a5db	saved mail	25	2026-12-02 15:44:58.147990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0344AM-painter_ab-PAB-REDRAW-42-received.txt	237	4842b9394d8f6dee4d668b5a8076bd2ee54bd8260c4eebcb17e7acd64d95943c	saved mail	context	2026-12-02 03:44:49.415990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0346PM-look_developer_a-LDA-P24-17-received.txt	404	c6970e2f0641b7c510f27d0011c077de4206b483f6394fc0dc19c752a5c57e36	saved mail	25	2026-12-02 15:49:35.943990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0348PM-look_developer_a-LDA-P24-17-handin.txt	2680	044605e63f4b621c9f12a5a8298d641097a81b0081c1a69a39a0105b61dbe019	saved mail	25	2026-12-02 15:49:35.947990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0349AM-painter_cd-PCD-REDRAW-41-pass-16-on-disk.txt	997	e634a10c7d199626a748dd1dfb2892379ed5665e1a6a131335d7794c7a81f58a	saved mail	context	2026-12-02 03:49:50.983990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0349PM-knight_builder_a-KBA-P24-7-received.txt	821	fdf5a689f614df4bc78e5b85296fb88838293ca87109347b3acb52bdbf7e4d32	saved mail	26	2026-12-02 15:50:25.487990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0350PM-horse_builder_a-HBA-P24-18-receipt-correction.txt	710	5bedde1aabea80fd3c38e82189e20753a9f263ef058f4dbda1c3ba514e094da5	saved mail	28	2026-12-02 15:50:44.871990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0350PM-horse_builder_a-HBA-P24-18-received.txt	1382	cff4fbe0017e543e5573365a9df3abb039a403e69b9863eb81f25f26313b1859	saved mail	28	2026-12-02 15:50:44.863990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0352AM-painter_cd-PCD-REDRAW-41-final.txt	1155	3a2f683385c36772bc1c0ccc9d09edf7c240942ef9cf372c68d5f96a83710541	saved mail	context	2026-12-02 03:52:25.399990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0352PM-look_developer_a-LDA-P24-18-received.txt	1509	8cfeb0371f1458508f2fb80e65e098ddc05a0cce25b736030b6a5fb5c44e8236	saved mail	23	2026-12-02 15:52:43.683990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0355AM-painter_ab-PAB-REDRAW-42-Job-2-hand-in.txt	2532	33c1616af986921d9dc65204ae2ba0abcdeb9aa6aa5ebd3fb1408110292ef1a0	saved mail	context	2026-12-02 03:55:13.835990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0355PM-horse_builder_a-HBA-P24-18-stage1-freeze.txt	3885	2e6eb40e79ea7c07088e6220703ac0fa59da2b91cc669bd6d18dee7c0e22827d	saved mail	28	2026-12-02 15:56:48.535990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0356PM-look_developer_a-LDA-P24-18-stage1-freeze.txt	3222	eba853920ef1bba9bb7541283e715f698b17fa298ef020d5909a635c5a9ca77a	saved mail	23	2026-12-02 15:57:31.391990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0357PM-knight_builder_a-KBA-P24-7-stage1-freeze.txt	1635	ed9792f3df443356ac9325f1e411f8caa25286463b28f248581d098dd956cd9e	saved mail	26	2026-12-02 15:57:57.079990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0358PM-painter_cd-PCD62-receipt.txt	245	5c7c0704ce6257f597cec4c01e98c8b148081087d349bfa0cf84317b6f87d25c	saved mail	context	2026-12-02 15:59:43.427990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0359PM-horse_builder_a-HBA-P24-18B-received.txt	496	30a6843093ac24e0c132fb98404d1d1a33912ed72b7cc1b440a62b0224bbf5d9	saved mail	28	2026-12-02 16:00:25.791990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0359PM-knight_builder_a-KBA-P24-7B-received.txt	256	2af9427240fc067ebe0d1c0ce2a2cc2ae98acd8429049bf050db0ef5a5767e52	saved mail	26	2026-12-02 16:00:25.811990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0359PM-look_developer_a-LDA-P24-18B-received.txt	376	172f04419b344cd6f64660c092c61de33203424cd21f574e92792edbed17a8de	saved mail	23	2026-12-02 16:00:25.799990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0400AM-painter_ab-PAB-REDRAW-43-received.txt	237	8944a3476c6f3331fb46bc12ab43d16e1389a74501b4a7fad189c22b43ad4eb3	saved mail	context	2026-12-02 04:00:45.127990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0400PM-painter_cd-PCD62-JOB1-handin.txt	929	d41cc4c8751aed7164b1a86d75f535ce2c58d069cef0c74eb2a8bd7fc709110a	saved mail	context	2026-12-02 16:00:38.159990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0400PM-painter_cd-PCD62-JOB2-handin.txt	1026	670eca1fbf12c7f14b30b47bbe5291e2406b494217dcfcaa4a1737f3c4941803	saved mail	context	2026-12-02 16:01:20.019990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0401PM-horse_builder_a-HBA-P24-18-handin.txt	3565	bfdd5611af619ad9106d4cc08e2bee83e72a6a6f0778472214b85d269665b47e	saved mail	28	2026-12-02 16:03:01.067990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0401PM-look_developer_a-LDA-P24-18-handin.txt	2919	6f0a4eeee1833f98f55b4e465603463db4e347c870ee8970eecce8b04922897c	saved mail	23	2026-12-02 16:03:01.059990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0402AM-painter_ab-PAB-REDRAW-43-hand-in.txt	2537	0f7bb25cd3616ab5872e7d6834a3fae3d98cbbbf90d05af09ad6121f39511dbc	saved mail	context	2026-12-02 04:02:21.715990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0402PM-knight_builder_a-KBA-P24-7-handin.txt	1744	f4ebd0ebe60a48ec3d5452365ed1de12f6fa041740cc7fd041f7837c4b16b70d	saved mail	26	2026-12-02 16:03:01.079990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0404PM-painter_cd-PCD62-JOB3-handin.txt	1184	ead064cc027f64e4cefa5a45b047ec452a943ac7318205a0e2fdbde938493ef5	saved mail	context	2026-12-02 16:04:54.151990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0407PM-look_developer_a-LDA-P24-19-received.txt	925	c2626921aa766de5bf6b80aab6d698e1e1d0481adf6b0f342284e421be0e38a3	saved mail	37	2026-12-02 16:08:18.879990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0418AM-painter_cd-PCD-REDRAW-42-received.txt	253	f4a2d4552fe45df490ad58a493531dfbc5dd2bcf1c307870ea1751194faeb263	saved mail	context	2026-12-02 04:18:39.823990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0424AM-painter_cd-PCD-REDRAW-42-final-NOT-CLEAN.txt	1758	2d825a8d24a1fe6f13f8925990e63b8709006e4b957a5e80a3116275d5c7fbc6	saved mail	context	2026-12-02 04:25:10.451990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0429AM-painter_ab-PAB-REDRAW-44-received.txt	253	af59c3834ba02a68109062e068a6c89d64ededc94ee9038e342fda2671e7c009	saved mail	context	2026-12-02 04:29:56.459990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0431AM-painter_ab-PAB-REDRAW-44-Job-1-hand-in.txt	2877	52746ebd4e770592a05638144a512b446038958197eb8a76b738e140eb6aaac1	saved mail	context	2026-12-02 04:32:30.183990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0432AM-look_developer_b-LDB-P24-3-received.txt	255	a7cafa424290e6ad4b9935c83ea23830c08086354180f6c68c94242152e4a016	saved mail	context	2026-12-02 04:33:12.527990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0434AM-painter_ab-PAB-REDRAW-44-Job-2-hand-in.txt	2158	8680e59bd2a263c5e58a18ac52c1c61e53f7704d938833065f08a113f4881eac	saved mail	context	2026-12-02 04:34:44.959990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0437AM-horse_builder_b-HBB-P24-4-received.txt	254	d624e755d30596722cb4b96e1a018112d6744daa7509f8fdd0f33815afe3c8bd	saved mail	context	2026-12-02 04:37:54.559990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0440AM-look_developer_b-LDB-P24-3-row36-bare-d3-complete.txt	5063	930e54e887aaa983e542ff42b3968ffc287360397892a487cd5d8033c8d35205	saved mail	context	2026-12-02 04:41:19.487990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0441AM-look_developer_a-LDA-P24-5-received.txt	331	46183157a7e912ccc44caae31c36e57463c8dd084e371c7fbb8000a9cefd079f	saved mail	context	2026-12-02 04:42:33.479990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0442AM-horse_builder_b-HBB-P24-4-row16-h3-hand-in.txt	1354	2a4cf9b49b1bfb9803072a9b9c794295f42bc2a5e09205d007edeb250df814cd	saved mail	context	2026-12-02 04:43:23.775990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0443AM-horse_builder_b-HBB-P24-4-row19-h3-hand-in.txt	1486	59c02044b475b3840593263466d799219452b115c3a41a2473621b6cc630d09c	saved mail	context	2026-12-02 04:43:36.539990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0446AM-look_developer_a-LDA-P24-5-UI86-1-row48-bare-r1-done.txt	3941	0a7fa72fec332c4d2d8886fef831a8a5673fb02c99b5a45470ecadb4fc196417	saved mail	context	2026-12-02 04:47:25.907990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0457AM-look_developer_b-LDB-P24-4-received.txt	255	05d1cf8c77cac8dbb71a99d464f8ee30146e7cef3909dd1abb4415b6473ce6ef	saved mail	context	2026-12-02 04:57:35.895990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0457AM-painter_ab-PAB68-received.txt	245	ea33e111863d1378b066841adff3d51b75c78d402b50b04f6c8b741447030f3e	saved mail	context	2026-12-02 04:57:35.891990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0500AM-look_developer_b-LDB-PAINT-10-row16-bare-h3-complete.txt	3537	36611b4d9bd986bf473077c89b19cfcdb75fa7886717bd3c75c9808f2e36a2b9	saved mail	context	2026-12-02 05:01:39.291990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0502AM-horse_builder_a-HBA-P24-7-received.txt	417	91722fd031a658a388fa80212fa481718db9be21a7aa57adf6d36d8ad70a02e1	saved mail	context	2026-12-02 05:02:24.875990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0502AM-knight_builder_b-KBB-P24-7-received.txt	651	98bf848076ffe5aa6b2ced16e56141e41287cc92a83eb2a5f1444ecb96de2ef6	saved mail	context	2026-12-02 05:02:51.651990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0502AM-look_developer_b-LDB-PAINT-11-row19-bare-h3-complete.txt	4070	0cc5840df712f9441ea68f3c253b8c748c9d60d850d1c6f57cf123f02a85da4d	saved mail	context	2026-12-02 05:02:51.655990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0503AM-painter_ab-PAB68-job1-rows16-19-h3-mend-read.txt	2348	27d07c464bdd1dc7c34ee85c50c52a8d78160c951ca6ead44813b516a65f0aa7	saved mail	context	2026-12-02 05:05:00.327990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0506AM-knight_builder_b-KBB-P24-7-m9-stage-one-freeze.txt	2906	adcdb553911d8a05a8ee6685de1eb7cd0218284fa41c022215c2d2f32fc6ef5f	saved mail	context	2026-12-02 05:07:10.015990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0507AM-painter_ab-PAB68-job2-row20-bare-h2-check.txt	3316	fc062ee343f235665b621ad952dc0d87d2036d78c32653f2b78fbba2b6998619	saved mail	context	2026-12-02 05:07:28.003990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0509AM-horse_builder_a-HBA-P24-7-row45-d3-mend-hand-in.txt	2962	5e1821b5cf8aa45b671598364fc89443c41b5e7f498dd4b279919956df344a69	saved mail	context	2026-12-02 05:10:18.943990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0510AM-painter_ab-PAB68-job3-row48-UI86-1-bare-r1-check.txt	3314	b726890dc2fad268511c67373101df2d1ca7a6f24f4ed538be69f57bf3e1e5dd	saved mail	context	2026-12-02 05:11:14.523990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0517AM-knight_builder_b-KBB-P24-8-receipt.txt	391	c2298f2ab17b23f866b733b752ee1671d03dd281a19d95e084bcd1cecb5eaf4d	saved mail	context	2026-12-02 05:18:52.703990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0519AM-knight_builder_b-KBB-P24-8-m9-stage-two-resolved-r1.txt	2613	f3e0b523370b01d728c9cfc9657997c62513dc38d764fe55eac865b999914746	saved mail	context	2026-12-02 05:21:02.059990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0519AM-painter_ab-PAB73-receipt-not-started-his-record-names-the-still.txt	1441	2b8e51e11cffb6b5456aa372a474877486ed065e092401caafd7d23a1a20dc01	saved mail	context	2026-12-02 05:21:02.051990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0523AM-horse_builder_b-HBB-P24-5-receipt.txt	254	d4b2f68a09bb6ab65611e5822afd7698d1b965148ee8e9b0613519d11dc45f3a	saved mail	context	2026-12-02 05:24:03.751990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0526AM-painter_ab-PAB73-hand-in-row45-d3-read-FAULT.txt	2476	41693c30cfb5eec008c727c6239912b650b15168cee7d64a14b050f752ab7fa3	saved mail	context	2026-12-02 05:28:01.303990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0527AM-horse_builder_b-HBB-P24-5-row19-h4-second-mend-hand-in.txt	1541	60c438e6a798ba77f96c2d6e5a31b578a947ac6b8b8d57fee6b776cbbd00e18c	saved mail	context	2026-12-02 05:28:21.427990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0531AM-look_developer_a-LDA-P24-6-receipt.txt	255	a7f6bacd2dae2446dad67b2d9d0513d66accd87a388cde53b1f4d67500736a0f	saved mail	context	2026-12-02 05:31:17.267990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0534AM-look_developer_a-LDA-P24-6-UI86-2-row50-bare-r1-done.txt	3706	1e3fb86b6b9d56fabcc52871e99c414f8fef1d0d38efe17b20e8851d5fb8898e	saved mail	context	2026-12-02 05:35:21.751990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0538AM-look_developer_a-LDA-P24-6-UI86-4-row53-bare-r1-done.txt	4088	a3916bdedc26a8b4a14904a5544fc80131c42040c56014a42c03a4abd5e03fb9	saved mail	context	2026-12-02 05:39:32.535990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0544AM-knight_builder_b-KBB-P24-9-receipt.txt	484	af3265dc62fe9f34e15bdbf4086cfaf62262eafa2863ac7a7b0c21263bb56fe8	saved mail	context	2026-12-02 05:44:41.467990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0553AM-look_developer_b-LDB-P24-5-received.txt	255	747372fedc591c28cf26e071d2646992d91c9580685d646c6a3cb44368d2cc5f	saved mail	context	2026-12-02 05:53:24.003990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0556AM-look_developer_b-LDB-P24-5-jobA-row45-bare-d3-done.txt	4003	13d5be517003c5bd1bfd7a8b2ef3f6619d133f0772243fa35de846b8e062f354	saved mail	context	2026-12-02 05:56:57.179990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0557AM-look_developer_b-LDB-P24-5-jobB-row19-bare-h4-done.txt	3939	b7c6a2024a4e26a847bea413394a2da4467a2f7ff6a2cb44d238182d19fa936e	saved mail	context	2026-12-02 05:58:25.035990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0559AM-knight_builder_b-KBB-P24-9-row36-after-paint-check-not-judged.txt	2629	7792367bc15ee0577789586fc3ae8f52157ad971fa6f98a6959fe886af651a37	saved mail	context	2026-12-02 05:59:25.763990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0605AM-painter_ab-PAB74-received.txt	245	a2b30f8d795b5f314451edb34967ce991998fcb3a917379675df706d3932b537	saved mail	context	2026-12-02 06:05:24.703990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0606AM-painter_ab-PAB74-job1-row50-UI86-2-bare-r1-check.txt	2331	98b12f4812d7db961b69c16a298ab89c45a88fcf721520a96bc7a2ec4d5e7b0d	saved mail	context	2026-12-02 06:07:30.003990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0609AM-painter_ab-PAB74-job2-row53-UI86-4-bare-r1-check.txt	2955	880603d10643c34822f3a0d0e071348e025f5b9bbb5976aef6d0979efee5d6f5	saved mail	context	2026-12-02 06:09:35.847990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0619AM-knight_builder_b-KBB-P24-10-received.txt	625	1a8a2a395716db7602cdd6ef5fd2e7725c635089cfc0686995dce19f46d4d2d1	saved mail	context	2026-12-02 06:19:29.551990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0622AM-horse_builder_a-HBA-P24-8-received.txt	1231	53d7f6793125a6299864d3f6212e1ead7afed277e4789fed4c00e5f0ec179182	saved mail	context	2026-12-02 06:23:19.291990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0627AM-knight_builder_b-KBB-P24-10-row19-check-not-judged.txt	2159	42ff15f0d6871df52a9d7338cc067896106339f3cb2fa55d0347c7799e485880	saved mail	context	2026-12-02 06:27:50.171990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0631AM-look_developer_a-LDA-P24-7-received.txt	551	7d5139ac98d0d6e6520e3a46d81326067358dc85bea586ec475ee89d8c73933d	saved mail	context	2026-12-02 06:31:42.215990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0632AM-horse_builder_a-HBA-P24-8-row16-check-not-judged.txt	2985	8af45538df516a099da21c5e1c6e5e6b0118fc32612fba103daa8a81d9d42f69	saved mail	context	2026-12-02 06:33:23.007990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0639AM-knight_builder_b-KBB-P24-11-received.txt	539	d766480cfe0cfcb51f0ac553ea9d72d1b1307e64c76e7a2c5110fc8bd15c0cfd	saved mail	context	2026-12-02 06:40:21.803990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0639AM-look_developer_a-LDA-P24-7-row19-mend-read-fault.txt	3508	6929bcf31d2d2532fc8b304f17a54653afbab82c12d1d8cb94d20e686857b362	saved mail	context	2026-12-02 06:40:39.207990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0646AM-knight_builder_b-KBB-P24-11-row45-check-not-judged.txt	2432	2b5350e940f659848d249fd1b35abc43fcd835047681e27d803fd2e07290a442	saved mail	context	2026-12-02 06:46:45.523990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0705AM-painter_cd-PCD53-received.txt	245	ef7aaad3689e5e95d9c3affabfef1314f6ebf93c1c672c5ea5549fd2c9348787	saved mail	context	2026-12-02 07:06:20.043990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0712AM-painter_cd-PCD53-job1-hand-in.txt	1795	601300282cf38e2a063c847300c635ff2d405a3614efb3f71c219a02b5d58da5	saved mail	context	2026-12-02 07:12:48.331990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0719AM-painter_cd-PCD53-job2-handin.txt	1788	175177021365df998419b69a22609360d7134e01d72a1d65f44e134f2673291e	saved mail	context	2026-12-02 07:20:29.503990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0724AM-painter_cd-PCD53-job3-handin.txt	1871	5bb624e4eac71411dd41cd12b41e6cc5086ae2889423084d46bfe84df7bb0cc7	saved mail	context	2026-12-02 07:24:24.475990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0725AM-look_developer_a-LDA-P24-8-received.txt	514	ad3da3f68a5759e5293e659626de9bf00321da446624af5b037d6ed5d1638826	saved mail	context	2026-12-02 07:25:54.171990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0725AM-look_developer_b-LDB-P24-6-received.txt	255	a79aa6d8470ffcce27f8b54cb7b7f549bad66ee3da64acdf3efb73e43f913ca9	saved mail	context	2026-12-02 07:26:14.359990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0732AM-horse_builder_a-HBA-P24-9-received.txt	677	294fca1d7e7b56805c0ffe6798d597ee44469008548b667b7425f1d3c5cb56fa	saved mail	context	2026-12-02 07:33:39.127990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0733AM-look_developer_b-LDB-P24-6-row69-step7-stop.txt	5354	95a37f28356c18ba4fbac5d468cc550f07fe45d561459e8dd983991880fc0a5b	saved mail	context	2026-12-02 07:34:06.383990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0734AM-horse_builder_a-HBA-P24-9-handin.txt	2187	43edef224272bd61c309e1e84c8b72de04236f7fe184648d94f92dc95dde3a5f	saved mail	context	2026-12-02 07:35:17.223990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0739AM-look_developer_b-LDB-P24-7-received.txt	255	a19553716ec67ea91a5da1582510ab122a66481a794bde12ff00ffc484278477	saved mail	context	2026-12-02 07:40:12.607990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0743AM-look_developer_a-LDA-P24-8-row70-handin.txt	5006	69e7ea48447130141dca79c0d265d98cb23c0db3ecb31452d03d10f246fdc4cb	saved mail	context	2026-12-02 07:44:25.507990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0743AM-painter_cd-PCD54-received.txt	245	e9528321570e34125c31fa1bd02d7c1896b0fd51682d9396a87dbb2d38b3a23a	saved mail	context	2026-12-02 07:44:25.527990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0746AM-look_developer_b-LDB-P24-7-row69-handin.txt	6537	7f1f9e11f7bf85dd67ec681b2f1c59232528c32e20679f8ba537f7637737335e	saved mail	context	2026-12-02 07:47:04.187990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0747AM-painter_cd-PCD54-job1-handin.txt	1766	20be21b4a2f1c1d0ebd0a4e532e9def61a233d0adf6654b0315bdafa0d3d900b	saved mail	context	2026-12-02 07:47:34.847990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0754AM-painter_cd-PCD54-job2-handin.txt	1573	727dc70ff0089aec0463ed85c8c43ff647840a699da30e05913f7810b65ca6d2	saved mail	context	2026-12-02 07:55:37.811990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0756AM-painter_ab-PAB75-received.txt	949	b2bd1e855803757994031e47982eab1b80d138e7d61213e84d5d485a62ec3117	saved mail	context	2026-12-02 07:56:39.835990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0802AM-painter_ab-PAB75-job1-row69-handin.txt	3289	5c266bbaccfbbea6cbaab55e76140dcc38141be0979ab4513b3100da43f44ab8	saved mail	context	2026-12-02 08:03:11.907990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0804AM-painter_ab-PAB75-job2-row70-handin.txt	3322	9824fc0f251d5d27a5f431aa6a714c5c5dc99e88e579263de6fb242f389b4e56	saved mail	context	2026-12-02 08:05:59.879990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0808AM-painter_cd-PCD54-job3-handin.txt	2142	6682469060fa03c437e790daff888615c15671276f20ee176b6cd2e0b8e76ef4	saved mail	context	2026-12-02 08:08:46.703990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0811AM-look_developer_a-LDA-P24-9-receipt.txt	256	151e51d9e544c46cb9bb77b6e489f2b98914c106e2d9168e273ed8dd520d5c6a	saved mail	context	2026-12-02 08:11:57.575990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0812AM-look_developer_a-LDA-P24-9-handin.txt	1996	b02bc225bae79f6e82097f43cdfbea8402161dd3353702d52c115d1e04352497	saved mail	context	2026-12-02 08:12:37.683990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0818AM-horse_builder_a-HBA-P24-10-received.txt	927	17395fd6f0d4ba1c8def29aed4153deb08f62817b22d1e9489d28bb2984c7cab	saved mail	context	2026-12-02 08:19:05.139990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0818AM-look_developer_a-LDA-P24-10-received.txt	681	3c7438a9c0ab5e3da953b91c63437f38906cc78c878ba70ceff38c044730fb0f	saved mail	context	2026-12-02 08:18:55.211990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0824AM-knight_builder_a-KBA-REDRAW-62-received.txt	259	df93a3933e3110c5d9c4b3c87577da24bc3625a9125ae8354858fcf23cd13700	saved mail	context	2026-12-02 08:24:43.615990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0824AM-knight_builder_a-low-KBA-REDRAW-62-plan-note.txt	435	7b4b92eb5ec1794d69c6fbebcff501d37dd6592ff44560d0bbf918af2b65c2f6	saved mail	context	2026-12-02 08:24:43.619990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0826AM-horse_builder_a-HBA-P24-10-job1-row32-handin.txt	2667	afb2c37a1222a1b6820e99e8caa9fa50a2d7dfd5de8f2ccdcb35dd1852b3f547	saved mail	context	2026-12-02 08:26:55.447990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0827AM-look_developer_a-LDA-P24-10-job1-row32-handin.txt	2889	31be5dd446e7148909e43cf67d1d5a0d46db966580b921822a85b65b81140c39	saved mail	context	2026-12-02 08:28:11.507990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0829AM-horse_builder_a-HBA-P24-10-job2-row33-handin.txt	2547	29c8cb7317d244e4bc43b53a163509ee689a4aa445fcedccf8a2969da08dfeda	saved mail	context	2026-12-02 08:30:26.383990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0829AM-look_developer_a-LDA-P24-10-job2-row33-handin.txt	1963	a5fa2ddb265dc72ea669f7e0ce8e4f92955798699920f8dfa04898ce208063d9	saved mail	context	2026-12-02 08:30:26.375990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0833AM-horse_builder_a-HBA-P24-10-job3-row34-handin.txt	3476	9af2c16fbcdb8e98e613646e3a381a481a495d7531260f2564791dce4cd1bfb0	saved mail	context	2026-12-02 08:34:50.915990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0833AM-look_developer_a-LDA-P24-10-job3-row34-handin.txt	2507	f044dc4e7c875cf51ece193d292775ff00123d9a128e26e7ae101f4895b27423	saved mail	context	2026-12-02 08:34:34.955990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0835AM-painter_ab-PAB76-received.txt	245	fc1ec2c8e2ac7cd1f10b373a949b620af273784f63e17f98d2484dbe1f301600	saved mail	context	2026-12-02 08:35:26.087990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0838AM-painter_ab-PAB76-handin.txt	4499	739ddbf5fa23866b98469a41c5ee72325125f36e26c26e5d6b276491b7d10dc3	saved mail	context	2026-12-02 08:39:25.255990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0846AM-horse_builder_a-HBA-P24-11-received.txt	391	32ca4e123bdb0bc549e1fcf7598c991664f65f37fbff9f037b106434bcaeb782	saved mail	context	2026-12-02 08:47:16.711990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0853AM-horse_builder_a-HBA-P24-11-job1-row32-handin.txt	3641	4b33084c68bbf6cf187c4588a360e2104c64419257f41567da20e81cd45b2dd2	saved mail	context	2026-12-02 08:53:58.791990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0855AM-knight_builder_a-KBA-REDRAW-63-received.txt	259	658a990e62bad3d72d4576646a2adfdd9fb564145ef9804cc8b8fa1b33c4fc75	saved mail	context	2026-12-02 08:55:45.871990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0856AM-knight_builder_a-low-KBA-REDRAW-63-plan-note.txt	553	65979f95b913025dd5052756810de429694014116be14e394fa5d06152907468	saved mail	context	2026-12-02 08:57:46.515990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0857AM-horse_builder_a-HBA-P24-11-job2-row33-handin.txt	2672	3bfecd596f3c331f8b0d3474d913c751d378f9ba757f09100e2b6e948a4a12ed	saved mail	context	2026-12-02 08:58:05.375990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0858AM-painter_ab-PAB77-received.txt	245	6c4e87fb8f248bce5c38d1a9fee4496d69d2da10c54a3dd27fc6767cd2140466	saved mail	context	2026-12-02 08:58:47.643990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0900AM-horse_builder_a-HBA-P24-11-job3-row34-handin.txt	2703	a7198abcc605cbf1eb60e2c1660f8df574ffcb222907074039a41af53af55b74	saved mail	context	2026-12-02 09:01:16.643990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0903AM-painter_ab-PAB77-handin.txt	6515	3f0e20a10ce5ece5cf3dad13118c7323c1a2b856328c455f7329b3594285ba75	saved mail	context	2026-12-02 09:04:51.731990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0913AM-painter_ab-PAB78-job1-question.txt	1041	de19ef23f6d2908d32f591cf11172c698c7d261d317cfc13c5d9033c4bfac6b2	saved mail	context	2026-12-02 09:14:22.943990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0913AM-painter_ab-PAB78-received.txt	245	904950082e64c30fb19c5d811c12166bd3050102ba12ef181eec080d8f0dde70	saved mail	context	2026-12-02 09:13:50.011990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0918AM-painter_ab-PAB78-job1-handin.txt	5274	5a49be3f210d1e080929df62eeb5e764177f3e6aa45b63aede6203b5745267d4	saved mail	context	2026-12-02 09:21:18.191990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0919AM-painter_ab-PAB78-job2-handin.txt	5023	33c41b0f80caed062a29b47acdd464e96a79eaa871afd9507a376ef8e7ff2581	saved mail	context	2026-12-02 09:21:18.159990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0933AM-knight_builder_a-KBA-REDRAW-64-receipt.txt	259	8f1bb4cc0845dc1443a7463e178fbbbff02c4886e545e4fbbf12fb6e26e69125	saved mail	context	2026-12-02 09:34:50.059990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0934AM-knight_builder_a-KBA-REDRAW-64-note.txt	536	0acda959ee7e0ee270cecebc0d88c07524c2f633bccf51d1662f1bf611889d4f	saved mail	context	2026-12-02 09:34:50.063990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0936AM-painter_ab-PAB79-receipt.txt	245	876d92d64e0b27b7528cae115c86b2136afafd222e6f103336aa1d4adab26777	saved mail	context	2026-12-02 09:36:42.411990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0939AM-knight_builder_a-KBA-REDRAW-64-handin.txt	1229	3ebec4b154c6b5b4200a53104577a43397e836b1d6b5aaaa63d6c30a7c161822	saved mail	context	2026-12-02 09:39:51.211990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0942AM-look_developer_a-LDA-P24-11-receipt-stop.txt	1329	491441a26444c56918aab9de6e8d673b69519df3f711f2f1e8314d6ca6d95cee	saved mail	context	2026-12-02 09:45:03.455990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0944AM-painter_ab-PAB79-job1-handin.txt	5154	72f7a5024b3a64a1ec32ea37c0bd8939644118ffe37f0159ff30784c0699c257	saved mail	context	2026-12-02 09:45:30.967990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0946AM-painter_ab-PAB79-job2-handin.txt	2669	0605bf9e89b1f480ebc173a1ac916c33d98c2ba571a6d6281b64e54fcf9a7e89	saved mail	context	2026-12-02 09:46:50.163990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0947AM-horse_builder_a-HBA-P24-12-receipt.txt	1526	4b2536dd755c75c34bc1a16c505f114e8ed044674bc122b2c1a15484bfa2f468	saved mail	context	2026-12-02 09:48:10.275990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0950AM-look_developer_a-LDA-P24-11-job1-row38-handin.txt	2687	9a058b8e6a29d9589b0cf9e8a5823dc2b62bca7eb777685e2970cfa7dc74a6d4	saved mail	context	2026-12-02 09:50:54.123990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0954AM-look_developer_a-LDA-P24-11-job2-row39-handin.txt	3064	4fa97ad9ec1eb26b092bc0e5bed2b3b985f573d4a4c0ff52f06309228c0f55d3	saved mail	context	2026-12-02 09:55:04.451990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-0956AM-horse_builder_a-HBA-P24-12-job1-row38-handin.txt	3128	cf18f46bb8e5c793d29cc8e5f915439e91a2c9769447876f520abc98caaf0480	saved mail	context	2026-12-02 09:56:59.915990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-1012AM-horse_builder_a-HBA-P24-12-A-receipt.txt	259	321d18e92f0614cf5427094f3e25cd8e6077cbc14a0728d0facb5fcfe0e7c8e2	saved mail	context	2026-12-02 10:13:46.903990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-1012AM-horse_builder_a-HBA-P24-12-job2-row39-handin.txt	3397	bb297b281ab58948c3f67d30ec35b86d5c259dbb701ed9123549f3dea3548e3f	saved mail	context	2026-12-02 10:13:46.899990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-1013AM-horse_builder_a-HBA-P24-12-A-one-point.txt	1033	3ce52cb0a9a9ce8863a3a060a9ca4e9214b464c6cf4f97fa9ab1a33d10a3cdec	saved mail	context	2026-12-02 10:14:15.579990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-1020AM-horse_builder_a-HBA-P24-13-receipt.txt	257	b9fafc7e8c562eba0956ec6be0249875a6fd16ae9a88e1063ffd4a2c79526f60	saved mail	context	2026-12-02 10:20:44.687990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-1027AM-horse_builder_a-HBA-P24-13-job1-row38-handin.txt	4023	9ab45e61609de6885d8dd0e06628e4c5cea9cb665d80d73bc2e940c33addfa30	saved mail	context	2026-12-02 10:28:25.615990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-1027AM-painter_cd-PCD55-received.txt	247	8a8b7f15564d20f2638a76c3cbb9a6288e2f39999eab3282101665ec177e8534	saved mail	context	2026-12-02 10:27:37.583990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-1031AM-painter_cd-PCD55-job1-handin.txt	1775	81fb38814348eb34ba2a53d05493bab019c39334291675d3915ea3638eaec3a1	saved mail	context	2026-12-02 10:32:27.771990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-1032AM-horse_builder_a-HBA-P24-13-job2-row39-handin.txt	4261	4251f9af95cf624002c411bd7b383714a5c328dee4416ff22e62ad8dfaca03f5	saved mail	context	2026-12-02 10:33:14.471990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-1035AM-painter_cd-PCD55-job2-handin.txt	1491	00658eb423c0a5668ba1ea798365be38ca93409e4493f57321f44a13d4894f2a	saved mail	context	2026-12-02 10:36:15.215990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-1038AM-painter_cd-PCD55-job3-handin.txt	1303	c267af4728b7f9ffd796cb01decf19c80acb09b747d715016a8e435cefebd508	saved mail	context	2026-12-02 10:39:46.187990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-1045AM-painter_cd-PCD55-job4-handin.txt	1800	e76eedd68239c13acd87461cfacb64b0697becb298588c64705646865d0e1e16	saved mail	context	2026-12-02 10:46:13.379990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-1046AM-horse_builder_b-HBB-P24-6-receipt.txt	256	b74915e12ce9297f591bce49a3cdde82ea24eb72ac1fe4e5240c1cc8c6889d69	saved mail	context	2026-12-02 10:46:19.711990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-1046AM-knight_builder_b-KBB-P24-12-receipt.txt	547	0f2427a79fd516b56191faa63f453806a9ecc175b759f3dd5a2910f62d6f0cf7	saved mail	context	2026-12-02 10:46:34.951990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-1046AM-look_developer_b-LDB-P24-8-receipt.txt	257	a00ad3ae2274d78ead11e021e5c5e96a31bcadfede2103bd9edb4c32e2644fa4	saved mail	context	2026-12-02 10:46:25.739990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-1051AM-horse_builder_a-HBA-P24-14-receipt.txt	468	2bd405c6684f80594f7e1e958d5f0ba64ad45610a2ca97963f71036d34ff3fb9	saved mail	context	2026-12-02 10:52:05.819990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-1052AM-horse_builder_b-HBB-P24-6-step4-stop.txt	1757	4baa409c6c34dcfe553685815a6fde04a1dc0c97bafcf78189d9c54cce85786c	saved mail	context	2026-12-02 10:53:05.171990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-1055AM-knight_builder_b-KBB-P24-12-row34-handin.txt	3418	ce5a84c66a9ea563baa13cfd858d345b41785a198126dbe4423e214761ce4909	saved mail	context	2026-12-02 10:56:15.571990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-1057AM-look_developer_b-LDB-P24-8-row32-handin.txt	5389	16aef703674f676346a67ef9e557c10a7c8a054dc9402c53b66cb22a767a73af	saved mail	context	2026-12-02 10:58:45.823990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-1059AM-horse_builder_b-HBB-P24-6-A-receipt.txt	258	d9300210dcda5c2257d515a9cdd940634fc839f8c675cd08b42ea68ff9fa3832	saved mail	context	2026-12-02 11:00:01.479990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-1059AM-knight_builder_b-KBB-P24-12-A-receipt.txt	551	91b8be6f3198081afef503a0675dd849b989182ee2f375a275156e01347c6ce4	saved mail	context	2026-12-02 11:00:18.251990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-1059AM-look_developer_a-LDA-P24-12-receipt-question.txt	1068	5f69892e1d9f71ecb1d8cfa06e2145bc272aad70b1e95146d3f0bdd4c467d996	saved mail	context	2026-12-02 11:00:18.263990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-1103AM-horse_builder_b-HBB-P24-6-A-row33-handin.txt	2860	c6245d4dd9fc28c2374d9748e60e9b53b0e865de2d83c2bf07038d03e5c8d8c9	saved mail	context	2026-12-02 11:04:22.835990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-1106AM-horse_builder_a-HBA-P24-14-farend-handin.txt	4549	4ff5154fd0976a4524de387142976af19eeb5d8ac825be15f0ecea60c54be829	saved mail	context	2026-12-02 11:07:21.327990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-1108AM-look_developer_a-LDA-P24-12-farend-handin.txt	3834	26ee75a1f954a2ec0a7be103fd5f00f09de004520d4a2c30e3df4b721233fd6c	saved mail	context	2026-12-02 11:09:32.259990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-1122AM-painter_cd-PCD56-received.txt	247	0f16846e11aaa213cfe81d430727169b76e6822657401e032a38ee71c133ad6d	saved mail	context	2026-12-02 11:22:56.891990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-1125AM-painter_cd-PCD56-JOB1-handin.txt	1420	ce616e9aef1048b60a3716708e280757ff6d0f89c74fe98d1963d32702421812	saved mail	context	2026-12-02 11:25:45.315990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-1127AM-painter_cd-PCD56-JOB2-handin.txt	1254	8bf103e8918fe08c261d4c7483eac18094a561c40991c5bde3d5d3f8dcd323f3	saved mail	context	2026-12-02 11:27:36.523990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-1130AM-painter_cd-PCD56-JOB3-handin.txt	1532	dbd99f96c1c510c7aec145ccb842090f99865285e9be1045518455fcc62277a7	saved mail	context	2026-12-02 11:31:42.655990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-1132AM-knight_builder_a-KBA-REDRAW-65-received.txt	386	8ac5b96a779115939079c3b8c553f9bfe6951da543aa3bd7017f5880d6835cf6	saved mail	context	2026-12-02 11:33:04.843990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-1132AM-knight_builder_a-low-KBA-REDRAW-65-plan-note.txt	508	a30e2475fc8eb07edfd39d7ae3e0cb28bf95803aea179d7529933819aad89bf6	saved mail	context	2026-12-02 11:33:16.031990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-1133AM-knight_builder_a-low-KBA-REDRAW-65-asks-passages.txt	587	f99647760fed57872c53c96b35073cb0da79becc5d81272a936d026c6d07e8d0	saved mail	context	2026-12-02 11:34:53.791990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-1135AM-knight_builder_a-low-KBA-REDRAW-65-fetch-matches.txt	839	d7c184ed2c4e2e850319106da5176869f5613571e593ac27316782374ec318d5	saved mail	context	2026-12-02 11:36:00.979990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-1140AM-painter_ab-PAB81-received.txt	727	baa36f35f94e4a651c127d86c71a6686be27117690ccafb8b9c00085d2fbc882	saved mail	context	2026-12-02 11:40:34.155990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-1142AM-knight_builder_a-low-KBA-REDRAW-65-A-files-bind.txt	677	dc1a29b1ead040f1d93ddd931e9e8f8f0d377bc902f4ffffc7e96fcc20acfccb	saved mail	context	2026-12-02 11:42:29.983990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-1146AM-knight_builder_a-KBA-REDRAW-65-first-handin.txt	1059	6354c765c9dfd92987a333e2ffeaf2f98f2f379a95464e822b8b3254c1a9fee1	saved mail	context	2026-12-02 11:48:01.671990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-1148AM-knight_builder_a-low-KBA-REDRAW-65-two-scope-notes.txt	664	42546726eaee2fa5d2b84fdd5371265376350c3d2bd9ef71d0bdfb31a9fdd2c2	saved mail	context	2026-12-02 11:49:02.807990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-1148AM-painter_ab-PAB81-row32-handin.txt	2524	133096355e7148102f6dea12bfed714ec7dc341513538fd11e62af328838a439	saved mail	context	2026-12-02 11:48:28.023990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-1149AM-horse_builder_b-HBB-P24-7-received.txt	256	21f154f61d1bc31ac688b29288a31bc8fcd2a7acc3c5b848a5838886e1cda9e9	saved mail	context	2026-12-02 11:49:57.043990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-1149AM-knight_builder_b-KBB-P24-13-received.txt	849	836d4027c60b55c772bf8e0556edcd7acaa3acdf6129a97eb196583a7e5a0ae3	saved mail	context	2026-12-02 11:49:57.047990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-1149AM-look_developer_b-LDB-P24-9-received.txt	257	7420c030977f9abd95fd40afb5a9ca5486446bf0ee81c82a4da6baeb2e2119c1	saved mail	context	2026-12-02 11:50:04.923990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-1149AM-painter_ab-PAB81-row33-handin.txt	2243	1cff9b17dc87afc00169c53e0e40f549a0d591995e5b639827c6c8f2e1a1dc3b	saved mail	context	2026-12-02 11:49:57.051990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-1150AM-painter_ab-PAB81-row34-handin.txt	2420	94169d01d75a18a64d19f619b9ad7c44f027c1f6f3a3bad37e0dde6fcd8418e2	saved mail	context	2026-12-02 11:51:27.607990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-1152AM-horse_builder_b-HBB-P24-7-partA-row33-handin.txt	1693	7e18b3de2dc9ccaee9bd334edce26280d36ab87e02e6fd897f70203be8cb9dbe	saved mail	context	2026-12-02 11:53:17.579990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-1153AM-knight_builder_b-KBB-P24-13-partA-row34-handin.txt	2091	fc5207100eb4ccf6a8611e95df0de158a0a307ba0cd60a3b721cf4f82798b4e4	saved mail	context	2026-12-02 11:54:20.843990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-1155AM-look_developer_b-LDB-P24-9-partA-row32-handin.txt	3901	bf1bbbeea837efa904dfa64cb6f0cfd1c3e5eb1c49c497fffe50384be8f8b605	saved mail	context	2026-12-02 11:55:51.911990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-1156AM-horse_builder_b-HBB-P24-7-partB-row33-handin.txt	2392	2616f308cfe1ccb3fa76ee8b46e387d4dd3ee2d535c2e1e2d1c96099320edce3	saved mail	context	2026-12-02 11:57:29.375990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-1156AM-knight_builder_b-KBB-P24-13-partB-row34-handin.txt	2604	02b0a267fe1bfb2189c23d4ef737da998a6ec9fcedfbadfc99ccacb48b65465f	saved mail	context	2026-12-02 11:57:29.379990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-1157AM-look_developer_b-LDB-P24-9-A-received.txt	259	0665698e0290f941b168efae15549815a2e7c5f225ec07aa92d4837506860e84	saved mail	context	2026-12-02 11:57:46.479990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-1200PM-knight_builder_a-KBA-REDRAW-65-second-handin.txt	1524	d3e94336b34fec5819baefaa611730f1eeb7f14d093e409189474c21c9b6f81d	saved mail	context	2026-12-02 12:01:22.403990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-1200PM-painter_ab-PAB82-received.txt	247	83a1b3f6258edd7f02b363e7968cf3cc47dce652209e7ef3f6bd5af80c3768b2	saved mail	context	2026-12-02 12:00:54.175990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-1202AM-knight_builder_b-KBB-P24-2_row13.txt	4230	4defec729ce960b0752c78599f8e562b66fee0a70f9ff6512f7730ea898cad3e	saved mail	context	2026-12-02 00:03:07.151990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-1202AM-look_developer_b-LDB-P24-1_stopped_at_step7.txt	5847	c3ed765f64c3cf42ab46de3cd39b684f2e851a051993aa8e84b222805c8b2546	saved mail	context	2026-12-02 00:03:35.747990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-1203AM-horse_builder_b-HBB-P24-2_job3_m9.txt	2514	f7af057ab091cbb691b438c6da453775dd218d09fa42245647dc2db476e2c0db	saved mail	context	2026-12-02 00:03:49.491990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-1203AM-knight_builder_b-KBB-P24-2_row14.txt	4046	5e74c084ffd4ad8335532dcf6bef886ca29f6e8aa8e4855de0305b61161e7774	saved mail	context	2026-12-02 00:04:13.595990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-1203PM-look_developer_b-LDB-P24-9-A-take2-and-partB-row32-handin.txt	6056	d5cf7fd533ab7a282b7c815811cbf0fda8911ec52f0ca54367ba874705be112d	saved mail	context	2026-12-02 12:04:48.687990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-1205PM-painter_ab-PAB82-row33-handin.txt	3417	d6e56139108ce128bad87943e81474741201b19aed9f5905ff32e560c6a7761b	saved mail	context	2026-12-02 12:06:21.759990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-1206PM-painter_ab-PAB82-A-received.txt	249	b32c071ad613e92c96f9bf79301441231833325cb58a4fa70a8f5789cb6ff756	saved mail	context	2026-12-02 12:06:53.475990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-1207PM-horse_builder_b-HBB-P24-7-A-received.txt	258	98afc91d3154a7827a1e4c3b88d67105247058055883588ff8b8a14d872c4ae1	saved mail	context	2026-12-02 12:07:59.799990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-1207PM-painter_ab-PAB82-row34-handin.txt	3590	eaa18eaee41305536631eb39ee1bca289cd73e0dc3e7e7a0fb1549e2ba550b9d	saved mail	context	2026-12-02 12:07:50.519990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-1209PM-knight_builder_b-KBB-P24-13-A-received.txt	433	da71a75b057ec31bbf08a611a4d4f8969d3387ca0d1ac7b3dc2bcfde3a660aaf	saved mail	context	2026-12-02 12:09:53.927990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-1210PM-painter_ab-PAB82-A-row32-handin.txt	4645	f5e17b02d301a049d479d125f9dbca724abb5d4c43632765133c565ccf3e46d0	saved mail	context	2026-12-02 12:10:46.071990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-1211PM-horse_builder_b-HBB-P24-7-A-row33-mend-handin.txt	2439	8a1dbf42c788eef95181856e12852bcc3988a4bd4fada3de9015ce7192c2c2b2	saved mail	context	2026-12-02 12:12:16.819990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-1212PM-knight_builder_b-KBB-P24-13-A-row34-mend-handin.txt	2555	135bc1810987a835d6a510018f596408c26981d3bc72851410f5efbb53e39da8	saved mail	context	2026-12-02 12:13:40.755990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-1214PM-painter_ab-PAB82-B-item1-row32-clause-handin.txt	1887	2322abfd53882768c332530a13cf0a838d7b729b2de0b45af4faedca2f8c4954	saved mail	context	2026-12-02 12:15:26.463990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-1214PM-painter_ab-PAB82-B-received.txt	249	de3c4b1fc8a0087c55bd7a731cd0f70d6e73a8e6e3c17a71e87b26c9706e966d	saved mail	context	2026-12-02 12:14:54.363990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-1217PM-painter_ab-PAB82-B-item2-row33-take2-handin.txt	3651	919cce847269eaef4d2e82f568d217180687212b7646367209a54148dfb3a5f6	saved mail	context	2026-12-02 12:17:38.707990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-1218PM-painter_ab-PAB82-B-item3-row34-take2-handin.txt	3268	c493968f2ead8197f2d07d8de0a67df1eb57162c1a8a88b9e22159ae048567bf	saved mail	context	2026-12-02 12:18:48.723990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-1242PM-painter_ab-PAB83-received.txt	247	869c8d9e620bef38dbdbec80ba650a1f90b9e07ebb0ccca92427f8c955ed73b9	saved mail	context	2026-12-02 12:42:56.251990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-1244PM-painter_ab-PAB83-row34-dark-handin.txt	3305	b70ca4fd3a09af5e43218d4375386863a8fc3d0d4d7b02e92c520bb2bfb72384	saved mail	context	2026-12-02 12:45:14.423990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-1256PM-painter_cd-PCD57-received.txt	247	aa9336dc89b5ef859a1e9a45fdfef9a4e52e9ab3a71b7d47611222848771b613	saved mail	context	2026-12-02 12:57:11.575990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-1258AM-knight_builder_a-KBA-P24-4-received.txt	287	ff220480e1de358505de8fcaabab5f51c71105efe30bbead8c1dba8e7824b288	saved mail	context	2026-12-02 00:58:43.163990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-1258AM-knight_builder_a-KBA-REDRAW-57-received.txt	291	1bf6f4e94be2ae2ccd7d2ef753e690ffa228eb1fde1dd384153fb332d4cb1070	saved mail	context	2026-12-02 00:58:43.163990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-1259AM-knight_builder_a-low-P24-4-plan-note.txt	473	f05ddc2841474f1447995c2b8d1a58d22fcacd4e0ca9e6fb517026327a4df2e9	saved mail	context	2026-12-02 01:00:31.263990 MST
+r6/kit/redraw/inbox/x_mail_dec2/MAIL-1259PM-painter_cd-PCD57-JOB1-handin.txt	1677	99f21fd932138d45921424a826710fb55ad3d7f4a09e9c8074c444f8f24972a0	saved mail	context	2026-12-02 13:00:21.055990 MST
+r6/marks/briefs/dec01_p24/HBA-P24-10_sent.txt	8465	c945b9298f84691f11073f515a2f5c787d4f69bcad5cae8820135d3d13ff32c2	explicit delivered, line 44	context	2026-12-02 08:18:28.419990 MST
+r6/marks/briefs/dec01_p24/HBA-P24-11_sent.txt	11701	9204be5f5fb71cf94c313f70e2b12f70df8192eebc2e352d0297b564162ee75a	explicit delivered, line 52	context	2026-12-02 08:45:56.751990 MST
+r6/marks/briefs/dec01_p24/HBA-P24-12_sent.txt	9469	34fa09ef2c88bc49ffcbe821c2609f9afca00470a5f5f0efb79d6b10092370fc	explicit delivered, line 47	context	2026-12-02 09:46:52.943990 MST
+r6/marks/briefs/dec01_p24/HBA-P24-13_sent.txt	11473	89cd7da7f0f9f85717aed5f57b41211841adc4dd52b6c85322cae67505921b7c	explicit delivered, line 46	context	2026-12-02 10:20:32.867990 MST
+r6/marks/briefs/dec01_p24/HBA-P24-14_sent.txt	8116	25998178160059540d6197584abc575ea4e910fef97a76fbea7fb0acd84a23c3	explicit delivered, line 41	context	2026-12-02 10:51:39.523990 MST
+r6/marks/briefs/dec01_p24/HBA-P24-15_note1_sent.txt	835	f67d98e2abdd4cf7bcc9293f756810ef680358913bdfaf08bdc37d4f212dd6c3	sent-labeled text without verified explicit JSON delivery	context	2026-12-02 13:41:16.283990 MST
+r6/marks/briefs/dec01_p24/HBA-P24-15_sent.txt	21045	614fc92e4dbcd36826301e1495af58ad1c94cb7d5374513969d0407f60935c38	explicit delivered, line 65	context	2026-12-02 13:39:00.059990 MST
+r6/marks/briefs/dec01_p24/HBA-P24-16_note1_sent.txt	1555	a2f31aca903b69b0fb146160922ddfbeed0db0641d7416d78ba46d3b6e1460a4	explicit delivered, line 6	context	2026-12-02 14:29:55.627990 MST
+r6/marks/briefs/dec01_p24/HBA-P24-16_sent.txt	20588	2d926a2f0909a5bcc28a9047a26f0e245742f1ac96f64b89a40966df48986220	explicit delivered, line 65	context	2026-12-02 14:26:52.559990 MST
+r6/marks/briefs/dec01_p24/HBA-P24-17_sent.txt	9342	bf4012ea2a9a6afd9e84f44809b2db38aef66f13e3c608aae1f5155a698223ad	explicit delivered, line 46	26	2026-12-02 14:58:44.223990 MST
+r6/marks/briefs/dec01_p24/HBA-P24-18B_sent.txt	2911	e85b36b5ecbd97f98735e27175eb1e20fea8898c99a127f81926ff8b1c2acd03	explicit delivered, line 16	28	2026-12-02 15:59:49.147990 MST
+r6/marks/briefs/dec01_p24/HBA-P24-18_sent.txt	9320	b775ce4e2fb16ff3913ce843e6a3dfb8c0e2a541c6ca07516ec6006943eb3950	explicit delivered, line 47	28	2026-12-02 15:49:49.319990 MST
+r6/marks/briefs/dec01_p24/HBA-P24-1_sent.txt	5163	a1e215925359fbf7d72d825b9916808bd8fb07e377053c093d7b78041fd3c51f	explicit delivered, line 41	context	2026-12-01 22:43:59.183990 MST
+r6/marks/briefs/dec01_p24/HBA-P24-2_sent.txt	4829	ccf9af04d24e9523ef345da5b8340da2f3813293ab87c83651cff721de805e7e	explicit delivered, line 34	context	2026-12-01 23:44:47.163990 MST
+r6/marks/briefs/dec01_p24/HBA-P24-3_sent.txt	5127	af6bcd2de7258486c367e0e4b1aca9f64f524b997c31e0ab862797e8304c1e36	explicit delivered, line 35	context	2026-12-02 01:34:59.919990 MST
+r6/marks/briefs/dec01_p24/HBA-P24-3b_sent.txt	2362	03cd34732bf1f0147eb9c435fc211cd769d9dbb5485826659169a7d5b6b5d7e0	explicit delivered, line 18	context	2026-12-02 01:55:37.563990 MST
+r6/marks/briefs/dec01_p24/HBA-P24-4_sent.txt	8092	865c4b28470ec795e73ea3cf94f5f2274396754f7146838351a0376465767644	explicit delivered, line 46	context	2026-12-02 02:28:41.039990 MST
+r6/marks/briefs/dec01_p24/HBA-P24-5_sent.txt	5672	84355cff23c92558933c7da7f6c54dd3ec8c06b8584a7060df18c609c6f26429	explicit delivered, line 31	context	2026-12-02 02:51:44.615990 MST
+r6/marks/briefs/dec01_p24/HBA-P24-6_sent.txt	8434	7d4f3a3e6647214cb106156331be66ea6e592f508067fc2c5ad24d5bedff3364	explicit delivered, line 41	context	2026-12-02 03:12:10.335990 MST
+r6/marks/briefs/dec01_p24/HBA-P24-7_sent.txt	6336	75fef540e7f1498da894bd6ab44529876e9c84c7f2b6fab57c04f1dd2e26345e	explicit delivered, line 43	context	2026-12-02 05:01:55.063990 MST
+r6/marks/briefs/dec01_p24/HBA-P24-8_sent.txt	10226	224aca36204fe5a5aa2844f6f70b22c17bad10675608fe76f3f45d44e0a80133	explicit delivered, line 52	context	2026-12-02 06:22:27.655990 MST
+r6/marks/briefs/dec01_p24/HBA-P24-9_sent.txt	4923	07106992ff11da4f19b6ef9e7dc3e58523f7e30142bdb7802638611326d1f7fc	explicit delivered, line 30	context	2026-12-02 07:32:32.179990 MST
+r6/marks/briefs/dec01_p24/HBB-P24-1_sent.txt	5902	67e01eba1b838acf64bb247b6500e8bcb7d82dc9f59fc54db6708cc53e6fae88	explicit delivered, line 37	context	2026-12-01 22:31:26.111990 MST
+r6/marks/briefs/dec01_p24/HBB-P24-2_sent.txt	9074	2c07dbdf1be58f4ef698ec0c4a3fb47f2466ce667816ae6642cda38d313751c0	explicit delivered, line 63	context	2026-12-01 23:44:46.531990 MST
+r6/marks/briefs/dec01_p24/HBB-P24-3_sent.txt	5774	44d354b2fee412b536f3890be7622c92b140a266107f6578ba6dfc206cffa4e9	explicit delivered, line 34	context	2026-12-02 01:37:06.043990 MST
+r6/marks/briefs/dec01_p24/HBB-P24-4_sent.txt	5394	03fa090836e4102acee3887bf0d7c6c828d2c1780fe11d139edd81216a04436b	explicit delivered, line 37	context	2026-12-02 04:37:36.047990 MST
+r6/marks/briefs/dec01_p24/HBB-P24-5_sent.txt	5787	9a9b7853a07b325628e39ff72b2ac6e9ee59bf89f3627dfa0acca02070091b8d	explicit delivered, line 37	context	2026-12-02 05:23:50.695990 MST
+r6/marks/briefs/dec01_p24/HBB-P24-6-A_sent.txt	2432	510ab717c3e36eba3c7b53f27b4712bf0652e23dbc99c55f4148a96775c0e639	explicit delivered, line 19	context	2026-12-02 10:59:39.679990 MST
+r6/marks/briefs/dec01_p24/HBB-P24-6_sent.txt	16901	384d7666e69fc426b35ee8a0b6894e5d4ba7a46afb0786326a9ddcd8abfc026a	explicit delivered, line 93	context	2026-12-02 10:45:56.139990 MST
+r6/marks/briefs/dec01_p24/HBB-P24-7-A_sent.txt	3114	7538accd70c0fab5e23c542650c04f7d83d7a798afe1e4eaa4dd9961e6052e67	explicit delivered, line 18	context	2026-12-02 12:07:29.159990 MST
+r6/marks/briefs/dec01_p24/HBB-P24-7_sent.txt	6205	474ee4395e57cdc0b0f6ba2a0d3aab181abbf380030a4fe2eec461ad777ba057	explicit delivered, line 36	context	2026-12-02 11:49:11.379990 MST
+r6/marks/briefs/dec01_p24/HBB-P24-8_sent.txt	16194	c0a4b21ff459ce81eaf5fd54940c1568c761ae8b5216ba9383d1a58e0714d12e	explicit delivered, line 59	context	2026-12-02 13:09:41.875990 MST
+r6/marks/briefs/dec01_p24/HBB-P24-9_sent.txt	13263	594b176813f58e6400d7fdd01bb3e81ef7fd490a23f5a8dec24c829103122922	explicit delivered, line 66	28	2026-12-02 14:50:09.699990 MST
+r6/marks/briefs/dec01_p24/KBA-P24-1_sent.txt	5152	c73a6c04f2bdbf9c56328a7db4f5b1cefeed6b11a182ec4e6026a5412e1cb713	explicit delivered, line 36	context	2026-12-01 22:32:23.311990 MST
+r6/marks/briefs/dec01_p24/KBA-P24-2_note1_sent.txt	634	44cd3202e6a7d9ecdb35ab6fc4bb917c998006b8a05a3cbbdf8ed333d0911495	explicit delivered, line 4	context	2026-12-01 22:46:04.131990 MST
+r6/marks/briefs/dec01_p24/KBA-P24-2_sent.txt	6396	6ae92b033002d40010f03ac0bc72868cadd6cc9265e1a660794ede61f7c80288	explicit delivered, line 45	context	2026-12-01 22:44:01.911990 MST
+r6/marks/briefs/dec01_p24/KBA-P24-3_sent.txt	12731	3140af48a9e02216d9ca5efb1c9554d3411fefffd77c969bd4cb113a030f73ab	explicit delivered, line 104	context	2026-12-01 23:44:45.567990 MST
+r6/marks/briefs/dec01_p24/KBA-P24-3b_sent.txt	6314	6fa52dac5f77d1871c1a13f578ce3aeca5e2a2c9e16fc2cb089bea265f7b1b35	explicit delivered, line 51	context	2026-12-01 23:51:47.915990 MST
+r6/marks/briefs/dec01_p24/KBA-P24-3c_sent.txt	1414	7bb70f105cb0dd6dc79e5353ce8c5b6a04e1b86a5b5fc7a0cc222536a8030be8	explicit delivered, line 12	context	2026-12-01 23:57:57.047990 MST
+r6/marks/briefs/dec01_p24/KBA-P24-4_sent.txt	7538	d050d779ab4f59838d503324bceb00c42957b26323b7446ef2b605d3c99c4678	explicit delivered, line 43	context	2026-12-02 00:57:59.159990 MST
+r6/marks/briefs/dec01_p24/KBA-P24-5_sent.txt	19933	cace523c083da1e3c0303db43d4d1c83c8af152b3bf91de02373c43582d0f220	explicit delivered, line 65	context	2026-12-02 13:39:02.015990 MST
+r6/marks/briefs/dec01_p24/KBA-P24-6_sent.txt	9627	1b732a15af26ab831d703d77849a60a7be0f7e882f8c55296f6eaac1b9ee91d6	explicit delivered, line 51	25	2026-12-02 14:50:12.271990 MST
+r6/marks/briefs/dec01_p24/KBA-P24-7B_sent.txt	2721	efd562401f28661feb0f155eff1287a29e4a7f4d6a23e1cbbb78e6e2862b5d21	explicit delivered, line 16	26	2026-12-02 15:59:51.547990 MST
+r6/marks/briefs/dec01_p24/KBA-P24-7_sent.txt	9409	15a9aec3d7a7b0c38011bf87a7771d67d5de063d7bb34afc9b7f9168151f4f44	explicit delivered, line 47	26	2026-12-02 15:49:47.391990 MST
+r6/marks/briefs/dec01_p24/KBB-P24-10_sent.txt	10789	ec90efb2240c7bb9aed58f1947f8863176e553a1ebdf55c1fb0890c97fe1b534	explicit delivered, line 51	context	2026-12-02 06:18:56.003990 MST
+r6/marks/briefs/dec01_p24/KBB-P24-11_sent.txt	10618	75642c388c120cf43086b145beb1a397445af8634067eed3f5c1ae22688fdf29	explicit delivered, line 48	context	2026-12-02 06:39:25.155990 MST
+r6/marks/briefs/dec01_p24/KBB-P24-12-A_sent.txt	1883	48954b2bbf99fb33377d19063b7d2178db0793079b3d0cce3edf5dd79e5e118e	explicit delivered, line 14	context	2026-12-02 10:59:40.391990 MST
+r6/marks/briefs/dec01_p24/KBB-P24-12_sent.txt	18036	989bfd04d3394ec201193a84ca1d4314215844b29ac4f78946994dc29306fdee	explicit delivered, line 98	context	2026-12-02 10:45:59.191990 MST
+r6/marks/briefs/dec01_p24/KBB-P24-13-A_sent.txt	3587	a4de41e1674bae727b5d6070fd49a068efefbc2cccc8e7e8401d77cb5b8485d9	explicit delivered, line 19	context	2026-12-02 12:09:31.863990 MST
+r6/marks/briefs/dec01_p24/KBB-P24-13_sent.txt	6209	cf9f4221fd350b1fceb727eca57055ff225b08ee3a81ab6b9b268bcd10efab9c	explicit delivered, line 36	context	2026-12-02 11:49:12.739990 MST
+r6/marks/briefs/dec01_p24/KBB-P24-1_sent.txt	5176	98f912a9f25e51a2b70672a4b61b8369bc9594f562a743df55e9432560da2b8f	explicit delivered, line 38	context	2026-12-01 22:44:01.159990 MST
+r6/marks/briefs/dec01_p24/KBB-P24-2_sent.txt	12047	2ab4d3ff862e91169d0e2484ea4ae1be38c8702b445b63fb64b83f7f0f60e0c3	explicit delivered, line 90	context	2026-12-01 23:44:50.759990 MST
+r6/marks/briefs/dec01_p24/KBB-P24-3_sent.txt	4562	1ff66d7bc037e6ebdf6c7d7c290c537f26647dabdb89c629406725bd3e87a835	explicit delivered, line 31	context	2026-12-02 01:35:00.823990 MST
+r6/marks/briefs/dec01_p24/KBB-P24-4_sent.txt	4604	852a7fd3a123aea565811308d3f1dd801d2cf40b0cdf107c072f67ea2e308a1e	explicit delivered, line 31	context	2026-12-02 01:53:58.139990 MST
+r6/marks/briefs/dec01_p24/KBB-P24-5_sent.txt	5873	79e5384c8e5f80b64c75498c10d89c2b1000c4dba60ff546ede718edd9ddc94f	explicit delivered, line 33	context	2026-12-02 02:51:43.759990 MST
+r6/marks/briefs/dec01_p24/KBB-P24-6_sent.txt	8317	9d1f2acbf77af89c22d07eb9b4ea99883ef19420f8b6501d9b5d1b20de27c0ac	explicit delivered, line 44	context	2026-12-02 03:12:09.247990 MST
+r6/marks/briefs/dec01_p24/KBB-P24-7_sent.txt	4449	1a931b0b7b91b5441b2ba994eb84fdf840722a5a68f6a7db60f7ca240ff29f12	explicit delivered, line 30	context	2026-12-02 05:01:55.971990 MST
+r6/marks/briefs/dec01_p24/KBB-P24-8_sent.txt	6156	31b7459a5a6ea2e015bd435412afa34ccb2dceefe267bd03696790dc3864881c	explicit delivered, line 36	context	2026-12-02 05:17:12.275990 MST
+r6/marks/briefs/dec01_p24/KBB-P24-9_sent.txt	8494	a3c5091851c627c1b58c2e4e7d5c303f6a81151b76860e07da5d06bf4a500e70	explicit delivered, line 44	context	2026-12-02 05:44:02.087990 MST
+r6/marks/briefs/dec01_p24/LDA-P24-10_sent.txt	8277	dbfe017ce1866293749317b6a0852ead3659a3c0bc877037812f3ae6f49d0648	explicit delivered, line 44	context	2026-12-02 08:18:26.555990 MST
+r6/marks/briefs/dec01_p24/LDA-P24-11_sent.txt	9128	0359bf3d15909a3fc43a93438f9246ab9bd325eef28df5eca62f06903a28a10c	explicit delivered, line 47	context	2026-12-02 09:41:27.043990 MST
+r6/marks/briefs/dec01_p24/LDA-P24-12_sent.txt	8025	0601eed69f73671f472298dd88178fe87c3ba2da05420649967f4f1f83bd5af4	explicit delivered, line 41	context	2026-12-02 10:59:42.419990 MST
+r6/marks/briefs/dec01_p24/LDA-P24-13_note1_sent.txt	464	b3a97ce18d72847ca241714120df6cf12fd304350843823d96d767cf2392ad0e	sent-labeled text without verified explicit JSON delivery	context	2026-12-02 13:41:16.283990 MST
+r6/marks/briefs/dec01_p24/LDA-P24-13_sent.txt	15848	63ff5454d634f970d66fd650161f20af46cc33570e4d476cf752c3f7baa902e8	explicit delivered, line 65	context	2026-12-02 13:38:57.983990 MST
+r6/marks/briefs/dec01_p24/LDA-P24-14_sent.txt	21655	24eb97dff8816119eeaa6b830d56fff8b836968a213b2e643a915be59323b8ab	explicit delivered, line 65	context	2026-12-02 14:26:54.571990 MST
+r6/marks/briefs/dec01_p24/LDA-P24-15_sent.txt	7721	c85b146c5f777f6f39589a02f49a821f3891444a02f2977a37e195907cba48a8	explicit delivered, line 42	24	2026-12-02 14:58:46.871990 MST
+r6/marks/briefs/dec01_p24/LDA-P24-16_sent.txt	14063	45b561f334ae0bcef069baf6bcd6977a414945abdf594846bb27b3dfa49c4733	explicit delivered, line 71	25	2026-12-02 15:39:15.503990 MST
+r6/marks/briefs/dec01_p24/LDA-P24-17_sent.txt	3416	e5f0b49b1258873de85bde7bb970586bd00aaaab7bb64f0b666481c322a9e5dc	explicit delivered, line 22	25	2026-12-02 15:46:41.663990 MST
+r6/marks/briefs/dec01_p24/LDA-P24-18B_sent.txt	2648	1c6e8efd9dc8dba00362f4a7311fe065dba34fa2fe4b4fa5e9667f0aff27aec1	explicit delivered, line 15	23	2026-12-02 15:59:50.299990 MST
+r6/marks/briefs/dec01_p24/LDA-P24-18_sent.txt	9470	8f84b002cbbfe02459d71ffa16937896c74c9873f3add363877e8a40bdf3e401	explicit delivered, line 48	23	2026-12-02 15:51:31.423990 MST
+r6/marks/briefs/dec01_p24/LDA-P24-19_sent.txt	10553	9c28947da73511abfc68bd4cd7fb3ae50224d99ee6a2ea440c16635f67d22f9b	explicit delivered, line 44	37	2026-12-02 16:06:46.659990 MST
+r6/marks/briefs/dec01_p24/LDA-P24-1_sent.txt	3295	f23f23e63fec7d718bc7c4e1a6eddc73fb47ad0f85bbd7aa1caf27432ca29877	explicit delivered, line 24	context	2026-12-01 22:08:12.059990 MST
+r6/marks/briefs/dec01_p24/LDA-P24-2_sent.txt	7527	1d9c1b436777a54e0e6c6eb8774046052acd0f1d859ac768e4da84a50be57e15	explicit delivered, line 63	context	2026-12-01 22:44:00.419990 MST
+r6/marks/briefs/dec01_p24/LDA-P24-3_sent.txt	12924	254bb310a7f4f3cd558ca0a6971c288611714dd0bec6cbf8f8e7cf2f9089f4d9	explicit delivered, line 89	context	2026-12-01 23:44:48.495990 MST
+r6/marks/briefs/dec01_p24/LDA-P24-4_sent.txt	6580	c868a112088dce973c70328bd6adb42aafa71d343b77854754f52891d4cae64d	explicit delivered, line 41	context	2026-12-02 01:40:04.839990 MST
+r6/marks/briefs/dec01_p24/LDA-P24-5_sent.txt	5556	bc1b03e4fc1bacf9f53cb27bdcf036c612667e95e5992df63a4435b0b49a236f	explicit delivered, line 41	context	2026-12-02 04:41:44.835990 MST
+r6/marks/briefs/dec01_p24/LDA-P24-6_sent.txt	8470	0ca52377573a67ee368b1d93f2bd7833e3df52e40e6388dd127afe82b8ccd124	explicit delivered, line 50	context	2026-12-02 05:31:01.711990 MST
+r6/marks/briefs/dec01_p24/LDA-P24-7_sent.txt	9934	2ca4f6f38a3a6f7515cbe364d1299682d5c1f18d0357d90d72eee2e7b2b09021	explicit delivered, line 50	context	2026-12-02 06:31:00.563990 MST
+r6/marks/briefs/dec01_p24/LDA-P24-8_sent.txt	9439	a879cc24991ee9660e5a8b791df3d6af24a78fe1b7bfb4138a0f4c6ea9baeae8	explicit delivered, line 45	context	2026-12-02 07:25:34.315990 MST
+r6/marks/briefs/dec01_p24/LDA-P24-9_sent.txt	2890	e0c266a3cb8db8d464b1f3b696eeac49655c011423bc40fdf334877d7b2d9133	explicit delivered, line 20	context	2026-12-02 08:11:21.295990 MST
+r6/marks/briefs/dec01_p24/LDB-P24-10_sent.txt	14790	b2c14bece24453ad355e1bf2641a50de84b35f1f63f7bd45e742bc811364f6ab	explicit delivered, line 57	context	2026-12-02 13:09:38.435990 MST
+r6/marks/briefs/dec01_p24/LDB-P24-11_sent.txt	13206	9b21fd5f44a6ddffe8cc1488deac81c652b613e207ef67df58f93edcaac061f4	explicit delivered, line 65	23	2026-12-02 14:50:07.031990 MST
+r6/marks/briefs/dec01_p24/LDB-P24-1_sent.txt	5059	d5bf18531e359fe89cf502ee070524631b47e995ae055932f70b942e9ca8b1b5	explicit delivered, line 34	context	2026-12-01 23:44:49.211990 MST
+r6/marks/briefs/dec01_p24/LDB-P24-2_sent.txt	7432	def70f5bd0624ffe4d6638b89ea3cf5d3ea1db0404a6e2e2a28bfef1598f8a6e	explicit delivered, line 46	context	2026-12-02 01:46:43.011990 MST
+r6/marks/briefs/dec01_p24/LDB-P24-3_sent.txt	6061	eeea859cc1929f0688fa20c012f7ccaaddd201a739c97bfb0797635a5bcc9b73	explicit delivered, line 42	context	2026-12-02 04:32:44.975990 MST
+r6/marks/briefs/dec01_p24/LDB-P24-4_sent.txt	6191	8cbed43184eef9ae64b36e86d2a8b4c4a7ee2ed8b48b9acb8f6ac5df78cb15ff	explicit delivered, line 48	context	2026-12-02 04:57:14.219990 MST
+r6/marks/briefs/dec01_p24/LDB-P24-5_sent.txt	10223	4e142a6481520efc5e626054d12f672deb669a6f202886b0aec5a9b66e52a8c3	explicit delivered, line 69	context	2026-12-02 05:52:45.007990 MST
+r6/marks/briefs/dec01_p24/LDB-P24-6_sent.txt	9384	6966d9432283873fb7c438724f5b36634eb7a7c2a4004b2db403aaaa3da41685	explicit delivered, line 45	context	2026-12-02 07:25:32.731990 MST
+r6/marks/briefs/dec01_p24/LDB-P24-7_sent.txt	3626	ff19e2b2f476146300a32cbea38e0c99ce9311d9675c1df3fde004b3b82971c7	explicit delivered, line 19	context	2026-12-02 07:39:03.407990 MST
+r6/marks/briefs/dec01_p24/LDB-P24-8_sent.txt	17521	15f64d7737f6d3ff6e1fcbf119dbbf34fabb01c5fe8e3da400818f74e71e3cb1	explicit delivered, line 94	context	2026-12-02 10:45:53.271990 MST
+r6/marks/briefs/dec01_p24/LDB-P24-9-A_sent.txt	2137	15a835685e84ecb83d0e5adf9cccd61d408289c7dac72e429ed636d798860dbd	explicit delivered, line 13	context	2026-12-02 11:57:07.147990 MST
+r6/marks/briefs/dec01_p24/LDB-P24-9_sent.txt	6221	edd6fc67effe1078479221d8236a2661829af09df2d9ef1604add7ee7b036f68	explicit delivered, line 36	context	2026-12-02 11:49:09.667990 MST
+r6/marks/briefs/dec01_p24/PAB57_sent.txt	3481	b11722e8c739567bf06f83d801ec3825e27cca250f28bbeb9e131bc74e51b4e4	explicit delivered, line 24	context	2026-12-01 20:01:50.731990 MST
+r6/marks/briefs/dec01_p24/PAB58_sent.txt	2052	fc7abb394469625964e0e7b7573198563711996b10aedf9db9e168b5b13cca18	explicit delivered, line 14	context	2026-12-01 20:07:14.215990 MST
+r6/marks/briefs/dec01_p24/PAB59_sent.txt	3834	c421f0c3977edadeaaa6edfa9f464e51919b7bc350db4679d449b9e3b1de9c24	explicit delivered, line 21	context	2026-12-01 20:12:28.451990 MST
+r6/marks/briefs/dec01_p24/PAB60_sent.txt	4378	3573e94589a517284a5f28ade93ab2eac5d8de869cfebcdef6b470b631b51514	explicit delivered, line 32	context	2026-12-01 20:45:35.815990 MST
+r6/marks/briefs/dec01_p24/PAB61_sent.txt	3710	b02558ff2cd1f5e3608d1a675d0f926302c568685b243c2744d0cfb433a14f9f	explicit delivered, line 21	context	2026-12-01 21:20:09.827990 MST
+r6/marks/briefs/dec01_p24/PAB62_sent.txt	4787	3565d220404904deeac6967d24521b238327c04b23e4035bebf5c3f9050e089a	explicit delivered, line 25	context	2026-12-01 21:49:47.143990 MST
+r6/marks/briefs/dec01_p24/PAB63_sent.txt	3532	d6c428a9320d56204ffdea28b2b2fe1b4013e07a6123952687a47540ada808ab	explicit delivered, line 21	context	2026-12-01 22:08:11.287990 MST
+r6/marks/briefs/dec01_p24/PAB64_sent.txt	6310	546d09de3e306772d2a396300a39f7f485c1acfc0d37ee48be262d6e53238f60	explicit delivered, line 35	context	2026-12-01 22:28:35.911990 MST
+r6/marks/briefs/dec01_p24/PAB65_sent.txt	8139	aca2e940a37a71f05b67a1951f3dbc0b4a6aac75225221319ac217adf1a42051	explicit delivered, line 62	context	2026-12-01 22:43:58.155990 MST
+r6/marks/briefs/dec01_p24/PAB66_sent.txt	4255	d3fc0fe044ffa6b1484898fc55044cfa921612b7a35563ad9bd643c332bca0ad	explicit delivered, line 22	context	2026-12-01 23:44:51.035990 MST
+r6/marks/briefs/dec01_p24/PAB67_sent.txt	7484	c290512a2758e67b34be9126de16417f1393ee9ddca1c84a7f1e5ebc30fc3d06	explicit delivered, line 34	context	2026-12-02 01:43:09.331990 MST
+r6/marks/briefs/dec01_p24/PAB68_sent.txt	10360	f89d60bf189639bd91778a3192b66b7b9789e32a2451d79d061e2adb229bf713	explicit delivered, line 46	context	2026-12-02 04:57:14.843990 MST
+r6/marks/briefs/dec01_p24/PAB73-GO_sent.txt	1233	93d0393a9fc3297830381c46b356a9a74f1e39cf6748da0fb245454c0b37e1db	explicit delivered, line 8	context	2026-12-02 05:21:53.787990 MST
+r6/marks/briefs/dec01_p24/PAB73_sent.txt	7117	e77da6f4bde7fd39ff5a42edd1191c91a5e353931fdce957a5465240597637d0	explicit delivered, line 32	context	2026-12-02 05:18:59.115990 MST
+r6/marks/briefs/dec01_p24/PAB74_sent.txt	7733	027ba98d4c1f66a9c03ad0233dc356a175f3d528fd5359706b4352c9670bd36d	explicit delivered, line 38	context	2026-12-02 06:05:11.863990 MST
+r6/marks/briefs/dec01_p24/PAB75_sent.txt	9937	6fa83ef1af1fdb6d3f7556915194e753ace6cc1ea2b63da24b166fcdea1adc00	explicit delivered, line 37	context	2026-12-02 07:55:59.659990 MST
+r6/marks/briefs/dec01_p24/PAB81_sent.txt	11422	52c7547943600436683acab9ebde208a67dffebc24d6062a1a153dc4898711d9	explicit delivered, line 43	context	2026-12-02 11:40:13.051990 MST
+r6/marks/briefs/dec01_p24/PAB82-A_sent.txt	3995	1d0d592313a93efc81c72b7b00707b67f875705cc6847302faba472f14f46da3	explicit delivered, line 28	context	2026-12-02 12:06:22.807990 MST
+r6/marks/briefs/dec01_p24/PAB82-B_sent.txt	4846	cc502467563a5e62c34a2a0d273eece0892263e8b8f696234cbbb2fdfb57e0db	explicit delivered, line 25	context	2026-12-02 12:14:11.223990 MST
+r6/marks/briefs/dec01_p24/PAB82_sent.txt	7503	acc2bb9b8976c845d87859eedf6758ee9be8c40770e5411e5b626ab3b01882f8	explicit delivered, line 46	context	2026-12-02 12:00:42.691990 MST
+r6/marks/briefs/dec01_p24/PAB83_sent.txt	3553	d4179e16eb683805567aa5f63be45e2804a35205ed627d97cb11bb5dc0321f51	explicit delivered, line 18	context	2026-12-02 12:41:58.567990 MST
+r6/marks/briefs/dec01_p24/PAB85_sent.txt	11221	c9fc884b1d235123a65ed83f5f725012468775ec91e344fbd8d6ad8f2738ba8a	explicit delivered, line 63	context	2026-12-02 13:32:02.955990 MST
+r6/marks/briefs/dec01_p24/PCD43_sent.txt	3880	24f04e73107d5c06cf4fc7f1e74e166e7178aa2c50c2dfa432838ccdbd2fc9eb	explicit delivered, line 23	context	2026-12-01 19:50:52.535990 MST
+r6/marks/briefs/dec01_p24/PCD44_sent.txt	2794	17a6ae54a0b4cc668e09a24801c6f777768e9c13aa1d621483161e964bc25f88	explicit delivered, line 15	context	2026-12-01 20:01:51.035990 MST
+r6/marks/briefs/dec01_p24/PCD45_sent.txt	2978	7c8f94e9b25f089780c253af8463df6df11ed5d0fa4aa80ef2b886b14f14f023	explicit delivered, line 24	context	2026-12-01 20:07:14.515990 MST
+r6/marks/briefs/dec01_p24/PCD46_sent.txt	3519	bafa0c9d7af61421835bff6d416be84aecd3000d04e111921bffb5b0e0cd2772	explicit delivered, line 18	context	2026-12-01 20:12:28.103990 MST
+r6/marks/briefs/dec01_p24/PCD47_sent.txt	4657	d869d7d40d0246c5af439f1b89ad46878c1086021f2dd3bee9e560966a634377	explicit delivered, line 26	context	2026-12-01 20:45:35.567990 MST
+r6/marks/briefs/dec01_p24/PCD48_sent.txt	3058	c85bc9deca74369ba2e7733a4425944086f6564615031e725a5eeba18c111ac0	explicit delivered, line 21	context	2026-12-01 21:20:10.095990 MST
+r6/marks/briefs/dec01_p24/PCD49_sent.txt	4529	d71566f4c911bdae494d14172e3a2c92c5b052dea550555476574371ec571502	explicit delivered, line 27	context	2026-12-01 21:49:47.143990 MST
+r6/marks/briefs/dec01_p24/PCD50_sent.txt	3873	1b9d3db42997466fb5981e6d35ce9a3347893d430823eea0d78c7946b0efd70b	explicit delivered, line 23	context	2026-12-01 22:08:11.515990 MST
+r6/marks/briefs/dec01_p24/PCD51_sent.txt	5501	9aa14409f33093e66381b735c66b36ad630be01bcdd23da6097b7662f672344c	explicit delivered, line 30	context	2026-12-01 22:33:34.379990 MST
+r6/marks/briefs/dec01_p24/PCD52_sent.txt	6511	6eb1bf2ceebfaab66a0b02982b86f7c1c2b06432cd97531656ac1252d455c9a2	explicit delivered, line 24	context	2026-12-01 23:44:51.295990 MST
+r6/marks/briefs/dec01_p24/PCD53_sent.txt	10306	9932705f00ebb5726278b9a2e0c03f09e6726afc03bfae356007e4471b06c13a	explicit delivered, line 33	context	2026-12-02 07:05:31.415990 MST
+r6/marks/briefs/dec01_p24/PCD54_sent.txt	7128	0607cd5e10f05abe1dcf1f1a42d596088de051dd53347e7aebe364f9bfe68ddd	explicit delivered, line 27	context	2026-12-02 07:43:15.239990 MST
+r6/marks/briefs/dec01_p24/PCD55_sent.txt	7334	e752c26d33861f175f65ddf1925230d4cd64bd9ac73a148326b1979262275f43	explicit delivered, line 27	context	2026-12-02 10:27:25.283990 MST
+r6/marks/briefs/dec01_p24/PCD56_sent.txt	4941	70f59c4df00a118125a9dbf1ec0eed8657b79933ac2c2fc1d603eba79b30ee09	explicit delivered, line 28	context	2026-12-02 11:22:17.171990 MST
+r6/marks/briefs/dec01_p24/PCD57_sent.txt	7244	ae3ed5776623e976a9e4a848053d50ad811d039cdf99509d57d0b00b586c79eb	explicit delivered, line 27	context	2026-12-02 12:56:59.655990 MST
+r6/marks/briefs/dec01_p24/PCD58_sent.txt	7418	c85e5640016b3edefbac7c2e56d522c60160b1294f6596d1eb1d075683edf21e	explicit delivered, line 36	context	2026-12-02 13:17:25.323990 MST
+r6/marks/briefs/dec01_p24/PCD59_sent.txt	7380	805439e77d6077b32b79420718ceda9e05dd0e9c58fc819154535c18e9bd2447	explicit delivered, line 41	context	2026-12-02 14:16:08.799990 MST
+r6/marks/briefs/dec01_p24/PCD60_sent.txt	6226	f8a125fce57fcb5ccdf6ed31a0140a2efeea7dbc50e654f7e479c5b76ba04f96	explicit delivered, line 38	context	2026-12-02 14:40:42.887990 MST
+r6/marks/briefs/dec01_p24/PCD61_sent.txt	7111	4ba2fa77619df228c96c2d699e96a4f3f679e3ab873e9194d4933ed474d0e615	explicit delivered, line 36	context	2026-12-02 15:22:40.143990 MST
+r6/marks/briefs/dec01_p24/PCD62_note1_sent.txt	2086	b02eabac072b9d8e549af022cede2aa8014fa87fecf5ef142dd34ec9babebfe5	explicit delivered, line 8	23,25,26,28,37	2026-12-02 16:04:13.855990 MST
+r6/marks/briefs/dec01_p24/PCD62_sent.txt	9973	0f930b7d75fd98b9dc76f79e3f9db5d5f57fa2f14b2873e72ce5236fcbfd5158	explicit delivered, line 47	23,25,26,28,37	2026-12-02 15:58:21.127990 MST
+r6/pp/in/mail_partner_dec2_0204PM.txt	1118	20af4734a9834d4f31ae8932df1bf5653410ac4db27996503b647962aed9cbac	saved mail	context	2026-12-02 14:06:01.039990 MST
+r6/pp/in/mail_partner_dec2_1254.txt	2839	a0594bef3887e7b510932ecdb865b82332a0bb520c38256dbfbba9e11c1c2058	saved mail	context	2026-12-02 12:54:48.079990 MST
+r6/pp/in/mail_pp_dec1_0208AM_kit_redraw_additions_points7to13.txt	3346	be3a8eac3087e96e378757998b004986d3c9cdfd6325d26037be080da64c3588	saved mail	context	2026-12-01 02:09:16.063990 MST
+r6/pp/in/mail_pp_dec1_0241AM_third_list_points14to18.txt	2317	53ee4e4809047efc08ea99699b4c3e34ede8d4d6fea7880e7636c1c7c5079c3d	saved mail	context	2026-12-01 02:42:11.955990 MST
+r6/pp/in/mail_pp_dec1_0342AM_RT5b_rules_by_code_ipad_and_computer.txt	1374	c306bbe269465cac990bcdbc44f53ae975de09bce660b8535374d872718630b9	saved mail	context	2026-12-01 03:45:48.755990 MST
+r6/pp/in/mail_pp_dec1_0456AM_b_fifth_list_points19to24.txt	4985	a550464c22e02b260a57d6d05ffdda42629b60c5d3880cfcb972ceef60912a6a	saved mail	context	2026-12-01 04:59:58.939990 MST
+r6/pp/in/mail_pp_dec1_0937.txt	7235	2b919f4aafd9319791d1b42e55637e860289d72f80effee399671abcfccdad05	saved mail	context	2026-12-01 09:39:26.431990 MST
+r6/pp/in/mail_pp_dec1_1009_PARTIAL.txt	2072	efb7aec4373ac4554c8787787125a73ac7858c2b6d73c1225c64878dbae41cf1	saved mail	context	2026-12-01 10:27:40.531990 MST
+r6/pp/in/mail_pp_dec1_1041.txt	11972	814b46b4e4c6ad2a45ad0b99fba92297882d3855dbdd63b9b3f49e13cc79f7ce	saved mail	context	2026-12-01 10:43:22.539990 MST
+r6/pp/in/mail_pp_dec1_1104.txt	2729	9a259df9c4d6c541ebebb77cf3a3eaa173dffdb35fb10a247df742f5fe5b6a92	saved mail	context	2026-12-01 11:06:01.875990 MST
+r6/pp/in/mail_pp_dec1_1459.txt	5262	4b3f15cbdf623780c2130fea5cc4a15ef2185b02921c81879ae57a413689167e	saved mail	context	2026-12-01 15:00:40.395990 MST
+r6/pp/in/mail_pp_dec1_1535.txt	2157	5feac3e527846ae15689bcf8774c3affc716788a164298e91ff53cae6df72818	saved mail	context	2026-12-01 15:36:40.439990 MST
+r6/pp/in/mail_pp_dec1_1553.txt	1993	99b0270bd2f75ebb19c00dc7086c7ed6918d820a188e06f6d91516981b4891d8	saved mail	context	2026-12-01 15:54:22.471990 MST
+r6/pp/in/mail_pp_dec1_1633.txt	5233	9c8d955bb52c6ae6bf4e08b1cfb3c7f452632e56672f4c88cc509389ae040bba	saved mail	context	2026-12-01 16:34:42.979990 MST
+r6/pp/in/mail_pp_dec1_1714.txt	3921	c572de3ae09171963cdbd6e541b280ad6171df662c0267446a6ce762f0ee7ccd	saved mail	context	2026-12-01 17:16:22.831990 MST
+r6/pp/in/mail_pp_dec1_1751.txt	3608	538de55468dd8ab761705388c1ebc253df24045576937ab2b601de612eb03947	saved mail	context	2026-12-01 17:51:14.283990 MST
+r6/pp/in/mail_pp_dec1_1829.txt	3906	fd101bfe0d35ef20a68392e290449d671c62b78212ba320720c485d4499fe53b	saved mail	context	2026-12-01 18:30:30.207990 MST
+r6/pp/in/mail_pp_dec1_2000.txt	5957	4c4f29e803f9d976b359c7d9d531073c290d50cfdbad7074ef3f2f2139c18bdb	saved mail	context	2026-12-01 20:01:50.339990 MST
+r6/pp/in/mail_pp_dec1_2024.txt	5971	2907c09180c24fead060791c5a6a2d919659f5d8a77480e3dff39ba27d0849a0	saved mail	context	2026-12-01 20:24:46.379990 MST
+r6/pp/in/mail_pp_dec1_2301.txt	6928	25c827848c43561c2ad8b39bb857ea06ea2ae8f0160c76c86174a81f4c7124e7	saved mail	context	2026-12-01 23:02:00.651990 MST
+r6/pp/in/mail_pp_dec2_0052.txt	4398	e2fea14f6e7064137c8fe7fcccc8f9089da4a881a349b07bd0dd95da1a60c45f	saved mail	context	2026-12-02 00:53:30.951990 MST
+r6/pp/in/mail_pp_dec2_0107.txt	6290	508689b4aff0359f98a7de6d09a944e8fe04b3baad53afd5aa9d98710232da1d	saved mail	context	2026-12-02 01:09:25.895990 MST
+r6/pp/in/mail_pp_dec2_0201.txt	3671	ea16efbd2d7e42caec8ecdd5c2402b9dfb69103f171568116fc455c10bf1d3d5	saved mail	context	2026-12-02 02:02:09.567990 MST
+r6/pp/in/mail_pp_dec2_0205.txt	3683	cf702839de0dfd4b786e5129c2539b31f30d8ed96aa3ce24700d0cf5cd8a6922	saved mail	context	2026-12-02 02:06:40.647990 MST
+r6/pp/in/mail_pp_dec2_0213.txt	2929	973852ee9776c866f06484c70cfa169b0c25db471dba75b1c28fb05202473fb5	saved mail	context	2026-12-02 02:13:45.923990 MST
+r6/pp/in/mail_pp_dec2_0309.txt	4766	36854fb491cf7d187e6059d49091c2a7157f3524730919f78f59bbda29002e3b	saved mail	context	2026-12-02 03:09:50.991990 MST
+r6/pp/in/mail_pp_dec2_0731.txt	6182	5e8eae6eec30db3519d2eb9d5e252438fbed1fae70107dba9b8b3f6205993913	saved mail	context	2026-12-02 07:32:17.995990 MST
+r6/pp/in/mail_pp_dec2_1242.txt	1543	9286e21d4d792c0173dac4a0db2c784c08041536e1d8ea3772e7c70d36ca5f33	saved mail	context	2026-12-02 12:43:58.795990 MST
+r6/pp/in/mail_pp_dec2_1407.txt	2207	52c866da3852a06e2c3379bbffe549d7bf4f6ccc70cf838b8dbdb89a1e8603f0	saved mail	context	2026-12-02 14:09:13.759990 MST
+r6/pp/in/mail_pp_dec2_1530.txt	4174	0862d1baaf17bd8431cf721b3111ce478f0e5abee386b20979a1cf2158ed8508	saved mail	37	2026-12-02 15:30:49.207990 MST
+r6/pp/in/mail_pp_nov30_1157PM_1of2_T5c_ruling_and_ten_notes.txt	8085	5417ee37a0656a39f8afefdfb90d8f2a3fc926e2b9092a30ad32a31ed4c5e7fe	saved mail	context	2026-11-30 23:59:18.583990 MST
+r6/pp/in/mail_pp_nov30_1157PM_2of2_kit_redraw_order.txt	3542	507328074435ad27e5a6c02ba7367111faf1c3e8063232d55afc51d639dff630	saved mail	context	2026-11-30 23:59:18.619990 MST
+r6/state/mail_partner_dec1_pm_sent.txt	691	3588e9c6e2296a879da983783fd32621739cce971b3f146a4edb0ad9b13e6f3b	sent-labeled text without verified explicit JSON delivery	context	2026-12-01 14:41:18.403990 MST
+r6/state/mail_partner_dec1_status_e_sent.txt	897	891afbbffbf956e577e55ee7fb58d2a0d1f76b392631ade19d3413b4e7c343f4	sent-labeled text without verified explicit JSON delivery	context	2026-12-01 18:58:00.251990 MST
+r6/state/mail_partner_dec1_status_f_sent.txt	923	11ab89095e0ad0bd2496f8dd90011168baca4083aac9346ee70d140d427214e9	sent-labeled text without verified explicit JSON delivery	context	2026-12-01 20:07:15.003990 MST
+r6/state/mail_partner_dec1_wakeup_sent.txt	803	591d7aa073d4b78f8d66471d20b35fff39b565da8cf0edb60b9f33564141b0c5	sent-labeled text without verified explicit JSON delivery	context	2026-12-01 10:39:49.263990 MST
+r6/state/mail_partner_dec2_resume_sent.txt	786	c898c5c8f6c3fd1def7f0571430d3dab613118975afae748574837ae30abcfaa	sent-labeled text without verified explicit JSON delivery	context	2026-12-02 01:30:50.179990 MST
+r6/state/mail_partner_dec2_status_a_sent.txt	937	eed936670e63dcbf09434a6479695178ca57e224428065d20c5a76922d5a5bcb	sent-labeled text without verified explicit JSON delivery	context	2026-12-02 03:15:05.943990 MST
+r6/state/mail_partner_dec2_stop_correction_sent.txt	765	5f36c7555c8743946e8b9c8dfb1cce6ed2e68b0339f1411f939efc4622210d0d	sent-labeled text without verified explicit JSON delivery	context	2026-12-02 01:23:06.659990 MST
+r6/state/mail_partner_dec2_stop_sent.txt	941	a3fa157e7219b02d7a2c49f5632a127ac34c162a43eb2284b4c1655aa83af62e	sent-labeled text without verified explicit JSON delivery	context	2026-12-02 01:20:49.271990 MST
+r6/state/mail_pp_fifth_part1_sent.txt	5132	486419a20857b255302548b18b74d284374798bcc4189560d646d8cb0f6161be	sent-labeled text without verified explicit JSON delivery	context	2026-11-30 10:54:35.767045 MST
+r6/state/mail_pp_fifth_part8_sent.txt	13533	e67f815e5f2a92aeb8711a31c497762b2ef38cb6e87e1ab1c47f1e0fa28eb23b	sent-labeled text without verified explicit JSON delivery	context	2026-11-30 15:46:25.899045 MST
+r6/state/mail_pp_fourth_part1_sent.txt	12358	d791f883997fd91975da0a85cab67663e0900b58172ef084563396e58ea5764d	sent-labeled text without verified explicit JSON delivery	context	2026-11-30 10:00:02.531045 MST
+r6/state/mail_pp_fourth_part2_sent.txt	10863	0c54cacc5714ea90f1cdf67589b90a8cc806acb0b28cb5df4d4367f2a0c46b4c	sent-labeled text without verified explicit JSON delivery	context	2026-11-30 10:00:02.563046 MST
+r6/state/mail_pp_mail10_sent.txt	5980	87751651293260523a5ef2d2d72d9b07138795f36064f32c2bb56ae39fa247c1	sent-labeled text without verified explicit JSON delivery	context	2026-12-01 10:11:43.243990 MST
+r6/state/mail_pp_mail11_sent.txt	7236	ccee17148e88cfe9d2b35d5e70739b1f7ec79919e3e8ed1471da08a2186df76f	sent-labeled text without verified explicit JSON delivery	context	2026-12-01 10:34:59.447990 MST
+r6/state/mail_pp_mail12_sent.txt	5640	d2f90d92c3ef7226db9f5c308789c21c59d4e097a3cd25fe7e12a624681d6064	sent-labeled text without verified explicit JSON delivery	context	2026-12-01 11:01:24.171990 MST
+r6/state/mail_pp_mail13_sent.txt	12390	7efd2fdb4deff6b99afb6f65f458b032d4f679d9e7bfce5f1853b5504eafe264	sent-labeled text without verified explicit JSON delivery	context	2026-12-01 14:14:31.483990 MST
+r6/state/mail_pp_mail14_sent.txt	2555	cc4a3aab853851ab60a278b1f6920932e3abbfad362066145bf3b29e51fd4f27	sent-labeled text without verified explicit JSON delivery	context	2026-12-01 14:54:09.855990 MST
+r6/state/mail_pp_mail15_sent.txt	9136	84d4935c1ef4a2956497a243d3fc8e3dac5820b22dd5ce1277b17331894e704f	sent-labeled text without verified explicit JSON delivery	context	2026-12-01 15:50:32.383990 MST
+r6/state/mail_pp_mail16_sent.txt	2473	3d2a2fe73b03df6e0aac6f4668c17b9f780f7f3214f18795514b6dcb6070766c	sent-labeled text without verified explicit JSON delivery	context	2026-12-01 15:57:38.631990 MST
+r6/state/mail_pp_mail17_sent.txt	782	2cee488f38d3fb8ac9dcf53aef749a7aa7e477f034a1a98ba20195f0f09733c6	sent-labeled text without verified explicit JSON delivery	context	2026-12-01 16:14:13.587990 MST
+r6/state/mail_pp_mail18_sent.txt	8267	67bb0d901383666500b31aeb5d3c1b238f515fa76bc1a85cc12b1d3a912e9d31	sent-labeled text without verified explicit JSON delivery	context	2026-12-01 16:18:18.195990 MST
+r6/state/mail_pp_mail19_sent.txt	11935	8108a84249672921238c06aa12e4c3647c6bb67a4c4aae5481397a7fb53b0aaf	sent-labeled text without verified explicit JSON delivery	context	2026-12-01 17:45:05.027990 MST
+r6/state/mail_pp_mail20_sent.txt	3486	b0bcf77dd6096a437e0f885541f94a6fd72f63fdf6b72d85b1e7db8c6ba37ec2	sent-labeled text without verified explicit JSON delivery	context	2026-12-01 17:50:19.567990 MST
+r6/state/mail_pp_mail21_sent.txt	1567	1d641b4b5da674e645f21a1f123a3b363c86c53219e988f8250d6fdffe651c77	sent-labeled text without verified explicit JSON delivery	context	2026-12-01 17:55:25.635990 MST
+r6/state/mail_pp_mail22_sent.txt	4006	f886a2f7e2879db8b2ba98329655c11585b1e5b34549c92b08195f1bd1c82280	sent-labeled text without verified explicit JSON delivery	context	2026-12-01 18:01:07.151990 MST
+r6/state/mail_pp_mail23_sent.txt	3881	eafef038f84cadf96136bba9b4018c359e032b86d05f1e3a5978990f95208350	sent-labeled text without verified explicit JSON delivery	context	2026-12-01 18:17:32.727990 MST
+r6/state/mail_pp_mail24_sent.txt	2017	41f309f62fc58fe3d3a856d83dda0fb7c8c4fd3954c1767a47cd6b9ca3d4aa9b	sent-labeled text without verified explicit JSON delivery	context	2026-12-01 18:32:41.871990 MST
+r6/state/mail_pp_mail25_sent.txt	5797	bc887761088eaad9e27735236899067ef41150811d2f90dc47af37b20a51ef3e	sent-labeled text without verified explicit JSON delivery	context	2026-12-01 18:40:30.455990 MST
+r6/state/mail_pp_mail26_sent.txt	3925	9ac6bab7193f6a1922b8ddd57b1e835bffb158cb9edca4a63ab49a05bf12335b	sent-labeled text without verified explicit JSON delivery	context	2026-12-01 18:48:00.551990 MST
+r6/state/mail_pp_mail27_sent.txt	3542	b3be6f3a1fa9f286cea95aef39f16341dc61b609d96ae3e74e3b6e9f9d030518	sent-labeled text without verified explicit JSON delivery	context	2026-12-01 19:06:45.387990 MST
+r6/state/mail_pp_mail28_again_part1_sent.txt	4326	93214d0e5e46c9716ab8d7eb58c9df627d4de2a3de02202610b24fe34dda7196	sent-labeled text without verified explicit JSON delivery	context	2026-12-01 23:02:41.931990 MST
+r6/state/mail_pp_mail28_again_part2_sent.txt	2919	3d07e290c3b96925b690e11fb84b61288c767d32a7cb4eef7ae3c56435b5674a	sent-labeled text without verified explicit JSON delivery	context	2026-12-01 23:02:42.279990 MST
+r6/state/mail_pp_mail28_sent.txt	6068	c9e936d823e1dfe160771bd2a9499304683700f35b896221d7332b08257fa2a4	sent-labeled text without verified explicit JSON delivery	context	2026-12-01 19:45:47.895990 MST
+r6/state/mail_pp_mail29_sent.txt	5764	c35acb1b6dc1603a8a0b195ddccd96ec354f3291f4ab417d6da889f5a2508ddd	sent-labeled text without verified explicit JSON delivery	context	2026-12-01 20:05:28.247990 MST
+r6/state/mail_pp_mail30_again_part1_sent.txt	4609	9732d7b25bd29b2cb6786850fd23b2780baee2952b0b75cf98e1b0961a1c89a2	sent-labeled text without verified explicit JSON delivery	context	2026-12-01 23:02:42.643990 MST
+r6/state/mail_pp_mail30_again_part2_sent.txt	2290	1a8cc913e63037fd4c010c068439f3f438646a27bee709c08cf03dd8b5c7b857	sent-labeled text without verified explicit JSON delivery	context	2026-12-01 23:02:43.043990 MST
+r6/state/mail_pp_mail30_sent.txt	5783	bbc55f98147dbd6cd5f44575f3326010f4eb753fcb3cf18a09e4223048d834e6	sent-labeled text without verified explicit JSON delivery	context	2026-12-01 20:40:41.203990 MST
+r6/state/mail_pp_mail31_sent.txt	4735	5dfcb71b9dd74ff615bab8b2f647ae49946162ea96896f129c799ead240cfb3e	sent-labeled text without verified explicit JSON delivery	context	2026-12-01 23:49:08.467990 MST
+r6/state/mail_pp_mail32_part1_sent.txt	3135	82957d7650693b8a9a56c7780fbe462324bc12ffe105d4fdda5befeaaa9ab3fc	sent-labeled text without verified explicit JSON delivery	context	2026-12-02 00:59:20.523990 MST
+r6/state/mail_pp_mail32_part2_sent.txt	3330	9e557ac0f6bdcdfd9dc39dccdca83cc37a5dc679e3d7d5cd6df368d721aa1bc5	sent-labeled text without verified explicit JSON delivery	context	2026-12-02 00:59:20.887990 MST
+r6/state/mail_pp_mail33_part1_sent.txt	3162	4e79baef647ec587f8386d649d9093243b294f5a881ec6c65c77960b8a6102b6	sent-labeled text without verified explicit JSON delivery	context	2026-12-02 01:00:53.999990 MST
+r6/state/mail_pp_mail33_part2_sent.txt	3087	ed39f5bbc846c796bd194b35718d1021e07b4c250d6efa6a06f427021fbaae7f	sent-labeled text without verified explicit JSON delivery	context	2026-12-02 01:00:54.359990 MST
+r6/state/mail_pp_mail34_sent.txt	2410	afdc5d3244c4304008fe740ca2dd599d286f080183f1f007b6ed506c07267b51	sent-labeled text without verified explicit JSON delivery	context	2026-12-02 01:20:48.963990 MST
+r6/state/mail_pp_mail35_part1_sent.txt	2419	7cb08ab194c4cb9b33c32417e317525913ea134ba7d8f7c5ceb88fb31b78aca4	sent-labeled text without verified explicit JSON delivery	context	2026-12-02 01:30:48.271990 MST
+r6/state/mail_pp_mail35_part2_sent.txt	3765	16c25070af12893384e548391e5b90f1e9b7e680faf1f126e5ea2da466eb8aad	sent-labeled text without verified explicit JSON delivery	context	2026-12-02 01:30:48.667990 MST
+r6/state/mail_pp_mail35_part3_sent.txt	3288	e592f0e63c38d104a3d5a7c7dc8fc768fee030de8d9cef033e22fb455e3d1a70	sent-labeled text without verified explicit JSON delivery	context	2026-12-02 01:30:49.027990 MST
+r6/state/mail_pp_mail35_part4_sent.txt	2703	7a955419cbdd9de7a6a5ef6d6c326d4ad13fb6847e246adabdc32d5451377f18	sent-labeled text without verified explicit JSON delivery	context	2026-12-02 01:30:49.419990 MST
+r6/state/mail_pp_mail35_part5_sent.txt	3466	39912b21210b1282d53ea783db3d3adcf04f003e4dc70ec6532360131ee18d18	sent-labeled text without verified explicit JSON delivery	context	2026-12-02 01:30:49.767990 MST
+r6/state/mail_pp_mail36_sent.txt	4117	a2cbcf9740bdfca91ec1aab84929247c21e9d5cb409c27aca473187fc9b70657	sent-labeled text without verified explicit JSON delivery	context	2026-12-02 02:11:45.711990 MST
+r6/state/mail_pp_mail37_part1_sent.txt	4402	046438eec00a3514a71d8a71c2ee1f22152f339d3b8d0fa31ae5253df5fc3b53	sent-labeled text without verified explicit JSON delivery	context	2026-12-02 02:23:45.647990 MST
+r6/state/mail_pp_mail37_part2_sent.txt	3263	a4e990f924959c71633212a2881e8080c01988955bfc7477f241e77d8246f483	sent-labeled text without verified explicit JSON delivery	context	2026-12-02 02:23:45.647990 MST
+r6/state/mail_pp_mail38_part1_sent.txt	2978	7b3352767ccc8448c125bcc5d5178e05dc8078752c1f314dd5d4d3b2c4c2ac38	sent-labeled text without verified explicit JSON delivery	context	2026-12-02 02:40:58.883990 MST
+r6/state/mail_pp_mail38_part2_sent.txt	4103	c9f7eea8efaa544c815f273bae5efb0eb9dfff162973e1afc500ec13bf47b59f	sent-labeled text without verified explicit JSON delivery	context	2026-12-02 02:40:58.883990 MST
+r6/state/mail_pp_mail38_part3_sent.txt	3873	0568a9ab8bb667d5a5beae9f23286e18a5fba29d8338848d9be9600db6aada64	sent-labeled text without verified explicit JSON delivery	context	2026-12-02 02:40:58.883990 MST
+r6/state/mail_pp_mail38_part4_sent.txt	3989	e086ed0fc889a2966353febcaaa69ded11fc4adaabb4e209ceeb9822f4df196f	sent-labeled text without verified explicit JSON delivery	context	2026-12-02 02:40:58.883990 MST
+r6/state/mail_pp_mail38_part5_sent.txt	3382	bb9dbd5fdbe405da475732a3db876a378d8c4adadaed7707011c70fa1bc3f5b5	sent-labeled text without verified explicit JSON delivery	context	2026-12-02 02:40:58.887990 MST
+r6/state/mail_pp_mail39_sent.txt	2594	85d0225d2144715b2871f56adb39af33601b7313cd0883f2461c4326dbe3ed76	sent-labeled text without verified explicit JSON delivery	context	2026-12-02 02:45:35.127990 MST
+r6/state/mail_pp_mail3_sent.txt	13965	36f2cf0d379d7e0bc5043b3f91f798cfe2b60596e6ef95f48fcf5205ff17e46f	sent-labeled text without verified explicit JSON delivery	context	2026-12-01 07:19:33.999990 MST
+r6/state/mail_pp_mail3b_landing3_sent.txt	2541	08657e961002bb82558edfea2d53423f34d4e2918146e452e760c7c4528dcefb	sent-labeled text without verified explicit JSON delivery	context	2026-12-01 07:23:18.691990 MST
+r6/state/mail_pp_mail40_sent.txt	4424	9319bd45624fdb4c244b2f5ef48be99e8fd25265af8b3487ace542a59b5e309c	sent-labeled text without verified explicit JSON delivery	context	2026-12-02 03:46:46.895990 MST
+r6/state/mail_pp_mail41_sent.txt	3646	05515a939b9e1f1214b75e2acc727e904096560340c5c9673897a1f02d85fd6a	sent-labeled text without verified explicit JSON delivery	context	2026-12-02 04:01:45.839990 MST
+r6/state/mail_pp_mail42_sent.txt	3584	306cba602dfc03ae44d273f8f4485411f348fe6182cfbd572bc776acc81ca687	sent-labeled text without verified explicit JSON delivery	context	2026-12-02 04:09:48.411990 MST
+r6/state/mail_pp_mail43_sent.txt	3166	3876bc904701b2802a2759f4dbfe549bd828dc94bf742f1212eddbc84ca72cb4	sent-labeled text without verified explicit JSON delivery	context	2026-12-02 04:35:46.859990 MST
+r6/state/mail_pp_mail44_sent.txt	3449	c91c874171dd0554488a5953315f892e901c03602f3c4c9313ec8049cb55e8a8	sent-labeled text without verified explicit JSON delivery	context	2026-12-02 04:48:47.791990 MST
+r6/state/mail_pp_mail45_sent.txt	3977	df65ba0c958421f285f262dc113d62fb03f63ec04ae8e235e49c9fa2cd5c8fb1	sent-labeled text without verified explicit JSON delivery	context	2026-12-02 09:53:41.363990 MST
+r6/state/mail_pp_mail46_sent.txt	3823	843a3b0bf1b3639d3fa82ac96706fbc822aab8274b9e0518ec63b528dc602273	sent-labeled text without verified explicit JSON delivery	context	2026-12-02 12:22:25.835990 MST
+r6/state/mail_pp_mail47_sent.txt	2420	dace75d667b00ae79774a641c946b139b499c9731963ee338f9c30851abddc6d	sent-labeled text without verified explicit JSON delivery	context	2026-12-02 14:04:14.287990 MST
+r6/state/mail_pp_mail48_sent.txt	4467	f0680e0966a2c3c227dc1ffe1dfd4140f1602b6822b9e230060462138248a864	queued not delivered; later reply separate	37	2026-12-02 15:26:19.003990 MST
+r6/state/mail_pp_mail4_jr10_sent.txt	9468	18dec9fe3282211ab13cc9df99cdd492c21dda413b5d147ef896fac8ad197a1d	sent-labeled text without verified explicit JSON delivery	context	2026-12-01 07:52:19.367990 MST
+r6/state/mail_pp_mail4b_sent.txt	2727	1edc5c65616c4ce65cb0e7ce0d9fe6b9b2dfb19457746386c694258ab5e221d2	sent-labeled text without verified explicit JSON delivery	context	2026-12-01 08:01:45.975990 MST
+r6/state/mail_pp_mail5_sent.txt	3605	c6ab776677063a027484ea4e0ccc24d23794e802fbc1941e108d93e067212847	sent-labeled text without verified explicit JSON delivery	context	2026-12-01 08:14:41.535990 MST
+r6/state/mail_pp_mail6_sent.txt	7050	bfc856b099225db9d841ad20f649b9eee8777da48a716d0471968a8886c4c04e	sent-labeled text without verified explicit JSON delivery	context	2026-12-01 08:46:16.275990 MST
+r6/state/mail_pp_mail7_sent.txt	3988	c42cfca35d5a736db0b033cbf5a965db2c097890b24b01fee4ec55cdb67a9ad2	sent-labeled text without verified explicit JSON delivery	context	2026-12-01 08:46:17.079990 MST
+r6/state/mail_pp_mail8_sent.txt	8722	e060cc5e7bbb75211002c236ebaa2a6c07f1f6cb8294acf6e99fda56a2ca7c41	sent-labeled text without verified explicit JSON delivery	context	2026-12-01 09:23:27.799990 MST
+r6/state/mail_pp_mail9_sent.txt	8764	013d7ee6f8ea78bd8360a48c3bb4671701e4c5ada3968662bab8b81539ef0144	sent-labeled text without verified explicit JSON delivery	context	2026-12-01 09:56:10.091990 MST
+r6/state/mail_pp_mail9b_sent.txt	1890	cc8a9da4890c208e9f318f148ab16f513869707f58ba93159257242a0b6b73d3	sent-labeled text without verified explicit JSON delivery	context	2026-12-01 10:00:39.787990 MST
+r6/state/mail_pp_ninth_part1_sent.txt	7058	4297e2791e414e4fab459867d6279debc6a9c111146ae5da26e1033632c1b56f	sent-labeled text without verified explicit JSON delivery	context	2026-12-01 01:13:05.763990 MST
+r6/state/mail_pp_ninth_part1b_sent.txt	3990	4164f02f7ef949dfa595fc4a3f8e46204afe3092ac7fca0f9ad1371b5838ecda	sent-labeled text without verified explicit JSON delivery	context	2026-12-01 01:33:44.035990 MST
+r6/state/mail_pp_ninth_part2_sent.txt	7537	406a0cd3412f49580a74f9aab0dd2b8c979785c991037310c06d826943ba6a3d	sent-labeled text without verified explicit JSON delivery	context	2026-12-01 04:35:20.667990 MST
+r6/state/mail_pp_ninth_part2b_sent.txt	5999	d14abe19da099f28249145cf3da0f9b561ac74af71b0b3cb17cbfcef7b51a2e7	sent-labeled text without verified explicit JSON delivery	context	2026-12-01 04:35:21.303990 MST
+r6/state/mail_pp_point18_sent.txt	2470	f696dfae63815b0f60e581d8e6aa9b9e0f8d0bf1ad1947ab8d04bc6fb03d50e1	sent-labeled text without verified explicit JSON delivery	context	2026-12-01 03:41:18.071990 MST
+r6/state/mail_pp_tenth_kit_sent.txt	8771	05e9bfc4720265b7346f4adfa40357fc3524ea5bb8158d5ee39ed749e6f5abbe	sent-labeled text without verified explicit JSON delivery	context	2026-12-01 06:41:49.279990 MST
+r6/state/partner_line_dec2_buildmode_sent.txt	877	8746e174cc4075db9c077627117ab891547ee1ea7fe85775007a1714da00cea3	sent-labeled text without verified explicit JSON delivery	context	2026-12-02 14:04:14.287990 MST
