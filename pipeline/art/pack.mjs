@@ -1,7 +1,7 @@
 #!/usr/bin/env node
-// npm run pack: the path of a picture from a source file to the sheets the game loads. See PACK.md.
-//   npm run pack                      every assets-src/<part>/part.json into public/assets/<pack>/
-//   npm run pack -- --check           writes nothing; exit 0 only when what lies in public/assets/ is whole and
+// npm run art: the path of a picture from a source file to the sheets the game loads. See PACK.md.
+//   npm run art                      every assets-src/<part>/part.json into public/assets/<pack>/
+//   npm run art -- --check           writes nothing; exit 0 only when what lies in public/assets/ is whole and
 //                                     was made from the sources as they are now
 //   --src <dir> --out <dir>           other folders (the test part: pipeline/art/test-part into out/work/)
 //   --format webp|png                 the sheets' file format (webp: lossless; PACK.md, the measure)
@@ -16,7 +16,7 @@ import { alphaBox, alphaCentre, blank, cleanAlpha, clearHidden, crop, cutByAlpha
 import { encodeWebp, encodeWebpLossy, webpEncoder } from './lib/webp.mjs';
 
 export const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
-/** The largest side of a sheet (the order of Q1; a phone's GPU takes 4096 everywhere, kit/06-RISKS.md). */
+/** The largest side of a sheet (game-plan/STORES.md l.175: sprite sheets are 4096 px a side at most). */
 export const MAX_SIDE = 4096;
 /** Clear pixels around every frame, filled with the frame's own border, so no neighbour shows under a filter (pack_atlas.py: PAD). */
 export const PAD = 4;
@@ -84,6 +84,20 @@ export function readPart(dir, root = ROOT) {
   const okAnchor = (a) => a === 'feet' || a === 'centre' || (Array.isArray(a) && a.length === 2 && a.every((v) => typeof v === 'number'));
   if (m.anchor !== undefined && !okAnchor(m.anchor)) say('"anchor" must be "feet", "centre" or [x, y] in pixels of the source');
   if (m.alpha !== undefined && m.alpha !== 'clean' && m.alpha !== 'asis') say('"alpha" must be "clean" or "asis"');
+  // the mark: the tool's untouched files a frame was made from, or the word that the part is made by code
+  if (m.made !== undefined && m.made !== 'code') say('"made" may only be "code": a part no generated picture stands behind');
+  const fromOf = (v, what) => {
+    const list = v === undefined ? [] : Array.isArray(v) ? v : [v];
+    const out = [];
+    for (const o of list) {
+      if (typeof o !== 'string' || o.includes('..') || o.startsWith('/')) { say(`${what}: "from" ${JSON.stringify(o)} must be a file inside the part's folder`); continue; }
+      if (!existsSync(join(dir, o))) { say(`${what}: "from" names ${folder}/${o}, which is not there`); continue; }
+      out.push(o);
+    }
+    return out;
+  };
+  const partFrom = fromOf(m.from, 'the part');
+  if (m.made === 'code' && m.from !== undefined) say('a part "made" by "code" names no "from"');
   const frames = [];
   const seen = new Set();
   if (!Array.isArray(m.frames) || !m.frames.length) say('"frames" must name at least one frame');
@@ -104,7 +118,9 @@ export function readPart(dir, root = ROOT) {
     if (f.lossy !== undefined && !(f.alone && f.opaque && Number.isInteger(f.lossy) && f.lossy >= 1 && f.lossy <= 100)) say(`the frame ${f.name}: "lossy" is a quality from 1 to 100, for an "alone", "opaque" file only`);
     const names = f.sheet ? Array.from({ length: cols * rows }, (_, i) => `${f.name}_${i}`) : [f.name];
     for (const n of names) { if (seen.has(n)) say(`the frame name ${n} stands twice`); seen.add(n); }
-    frames.push({ name: f.name, src, cols, rows, isSheet: Boolean(f.sheet), names, alone: Boolean(f.alone), opaque: Boolean(f.opaque), anchor: f.anchor ?? m.anchor ?? 'centre', lossy: f.lossy ?? 0 });
+    const from = f.from !== undefined ? fromOf(f.from, `the frame ${f.name}`) : partFrom;
+    if (m.made !== 'code' && !from.length) say(`the frame ${f.name} names no "from": the tool's untouched file it was made from (e.g. "original/take.png"), on the frame or on the part; a part made by code says "made": "code"`);
+    frames.push({ from, name: f.name, src, cols, rows, isSheet: Boolean(f.sheet), names, alone: Boolean(f.alone), opaque: Boolean(f.opaque), anchor: f.anchor ?? m.anchor ?? 'centre', lossy: f.lossy ?? 0 });
   }
   const looks = [];
   for (const l of Array.isArray(m.looks) ? m.looks : []) {
@@ -147,8 +163,13 @@ export function buildPart(part, target, root = ROOT) {
   const want = Math.min(srcPxPerL, target * part.upTo);
   const k = want / srcPxPerL;
   sources[posix(relative(root, part.manifest))] = sha256(readFileSync(part.manifest));
+  const originals = {};
   const decoded = new Map();
   for (const f of part.frames) {
+    for (const o of f.from) {
+      const orel = posix(relative(root, join(part.dir, o)));
+      if (!originals[orel]) originals[orel] = sha256(readFileSync(join(part.dir, o)));
+    }
     const path = join(part.dir, f.src);
     const rel = posix(relative(root, path));
     if (!decoded.has(rel)) {
@@ -176,10 +197,10 @@ export function buildPart(part, target, root = ROOT) {
       const w = Math.max(1, Math.round(c.img.width * k)), h = Math.max(1, Math.round(c.img.height * k));
       const out = clearHidden(resize(c.img, w, h));
       if (f.opaque) for (let p = 3; p < out.data.length; p += 4) out.data[p] = 255;
-      frames.push({ key, img: out, alone: f.alone, lossy: f.lossy, wL: c.img.width / srcPxPerL, hL: c.img.height / srcPxPerL, ax: ax / c.img.width, ay: ay / c.img.height });
+      frames.push({ from: f.from.map((o) => posix(relative(root, join(part.dir, o)))), key, img: out, alone: f.alone, lossy: f.lossy, wL: c.img.width / srcPxPerL, hL: c.img.height / srcPxPerL, ax: ax / c.img.width, ay: ay / c.img.height });
     });
   }
-  return { frames, sources, warnings, pxPerL: want };
+  return { frames, sources, originals, warnings, pxPerL: want };
 }
 
 /** Every pack of a source folder: `{ packs: Map(pack -> { files: Map(name -> bytes), json }), faults, warnings }`. */
@@ -197,7 +218,7 @@ export function buildAll({ src, format = 'webp', root = ROOT }) {
   if (faults.length) return { packs, faults, warnings, parts, target };
   const encode = format === 'png' ? encodePng : encodeWebp;
   for (const name of [...new Set(parts.map((p) => p.pack))].sort()) {
-    const json = { pack: name, packer: PACKER, format, pxPerL: round(target.pxPerL), sheets: [], parts: {}, frames: {}, looks: [], sources: {} };
+    const json = { pack: name, packer: PACKER, format, pxPerL: round(target.pxPerL), sheets: [], parts: {}, frames: {}, looks: [], sources: {}, originals: {} };
     const files = new Map();
     const packed = [], alone = [];
     for (const part of parts.filter((p) => p.pack === name)) {
@@ -207,9 +228,10 @@ export function buildAll({ src, format = 'webp', root = ROOT }) {
       json.parts[part.name] = { sizeL: round(part.sizeL), ...(part.unitL ? { unitL: round(part.unitL), setting: part.setting } : {}), pxPerL: round(built.pxPerL) };
       json.looks.push(...part.looks);
       Object.assign(json.sources, built.sources);
+      Object.assign(json.originals, built.originals);
       for (const f of built.frames) (f.alone ? alone : packed).push(f);
     }
-    const info = (f, sheet, x, y) => { json.frames[f.key] = { sheet, x, y, w: f.img.width, h: f.img.height, wL: round(f.wL), hL: round(f.hL), ax: round(f.ax), ay: round(f.ay) }; };
+    const info = (f, sheet, x, y) => { json.frames[f.key] = { sheet, x, y, w: f.img.width, h: f.img.height, wL: round(f.wL), hL: round(f.hL), ax: round(f.ax), ay: round(f.ay), ...(f.from.length ? { from: f.from } : {}) }; };
     const addSheet = (img, lossy = 0) => {
       const file = `${name}-${json.sheets.length}.${format}`;
       const bytes = lossy && format === 'webp' ? encodeWebpLossy(img, lossy) : encode(img);
@@ -233,6 +255,9 @@ export function buildAll({ src, format = 'webp', root = ROOT }) {
     } catch (e) { faults.push(`${name}: ${e.message}`); continue; }
     json.frames = Object.fromEntries(Object.entries(json.frames).sort((a, b) => (a[0] < b[0] ? -1 : 1)));
     json.sources = Object.fromEntries(Object.entries(json.sources).sort((a, b) => (a[0] < b[0] ? -1 : 1)));
+    json.originals = Object.fromEntries(Object.entries(json.originals).sort((a, b) => (a[0] < b[0] ? -1 : 1)));
+    // what the sheets take once loaded, 4 bytes a pixel and no mipmaps: a line for the ledger of picture memory (game-plan/STORES.md l.175)
+    json.memoryBytes = json.sheets.reduce((n, sh) => n + sh.width * sh.height * 4, 0);
     files.set('pack.json', Buffer.from(JSON.stringify(json, null, 1) + '\n'));
     packs.set(name, { files, json });
   }
@@ -284,13 +309,13 @@ export function checkAll({ src, out, root = ROOT }) {
   for (const p of parts) { if (!want.has(p.pack)) want.set(p.pack, []); want.get(p.pack).push(p); }
   const have = existsSync(out) ? readdirSync(out).filter((n) => statSync(join(out, n)).isDirectory()).sort() : [];
   const rel = (p) => posix(relative(root, p));
-  for (const name of have) if (!want.has(name)) faults.push(`${rel(join(out, name))}: no part goes to this pack any more; run npm run pack`);
+  for (const name of have) if (!want.has(name)) faults.push(`${rel(join(out, name))}: no part goes to this pack any more; run npm run art`);
   let sheets = 0, frames = 0, bytes = 0;
   for (const [name, list] of [...want].sort()) {
     const dir = join(out, name);
-    if (!existsSync(join(dir, 'pack.json'))) { faults.push(`${rel(dir)}/pack.json is not there; run npm run pack`); continue; }
+    if (!existsSync(join(dir, 'pack.json'))) { faults.push(`${rel(dir)}/pack.json is not there; run npm run art`); continue; }
     const json = JSON.parse(readFileSync(join(dir, 'pack.json'), 'utf8'));
-    if (json.packer !== PACKER) faults.push(`${rel(dir)}/pack.json was made by packer ${json.packer}, this is ${PACKER}; run npm run pack`);
+    if (json.packer !== PACKER) faults.push(`${rel(dir)}/pack.json was made by packer ${json.packer}, this is ${PACKER}; run npm run art`);
     // the sources: each one named by a manifest stands in the JSON with its hash of now, and no other
     const now = {};
     for (const p of list) {
@@ -298,10 +323,19 @@ export function checkAll({ src, out, root = ROOT }) {
       for (const f of p.frames) now[rel(join(p.dir, f.src))] = sha256(readFileSync(join(p.dir, f.src)));
     }
     for (const [file, hash] of Object.entries(now)) {
-      if (!json.sources[file]) faults.push(`${rel(dir)}: the source ${file} is not in pack.json; run npm run pack`);
-      else if (json.sources[file] !== hash) faults.push(`${rel(dir)}: the source ${file} has changed since the pack; run npm run pack`);
+      if (!json.sources[file]) faults.push(`${rel(dir)}: the source ${file} is not in pack.json; run npm run art`);
+      else if (json.sources[file] !== hash) faults.push(`${rel(dir)}: the source ${file} has changed since the pack; run npm run art`);
     }
-    for (const file of Object.keys(json.sources)) if (!now[file]) faults.push(`${rel(dir)}: pack.json names the source ${file}, which no manifest names now; run npm run pack`);
+    for (const file of Object.keys(json.sources)) if (!now[file]) faults.push(`${rel(dir)}: pack.json names the source ${file}, which no manifest names now; run npm run art`);
+    // the mark: every original a manifest names stands in the JSON with its hash of now, and no other
+    const marks = {};
+    for (const p of list) for (const f of p.frames) for (const o of f.from) marks[rel(join(p.dir, o))] = sha256(readFileSync(join(p.dir, o)));
+    const held = json.originals ?? {};
+    for (const [file, hash] of Object.entries(marks)) {
+      if (!held[file]) faults.push(`${rel(dir)}: the original ${file} is not in pack.json; run npm run art`);
+      else if (held[file] !== hash) faults.push(`${rel(dir)}: the original ${file} is not the file the pack was made from (sha256 differs): an original is never changed`);
+    }
+    for (const file of Object.keys(held)) if (!marks[file]) faults.push(`${rel(dir)}: pack.json names the original ${file}, which no manifest names now; run npm run art`);
     // the frames: each one a manifest names is in the JSON (an empty cell of a grid is a fault here)
     for (const p of list) for (const f of p.frames) for (const n of f.names) if (!json.frames[`${p.name}/${n}`]) faults.push(`${rel(dir)}: the frame ${p.name}/${n} is named by the manifest and is not in the pack`);
     // the files
@@ -350,7 +384,7 @@ function main() {
   console.log(`pack: 1 L is at most ${r.target.pxPerL.toFixed(2)} px (${r.target.name}); ${r.parts.length} parts from ${posix(relative(ROOT, src))}/`);
   for (const [name, { json }] of r.packs) {
     for (const s of json.sheets) console.log(`pack: ${posix(relative(ROOT, join(out, name, s.file)))}  ${s.width}x${s.height}  ${s.bytes} bytes  ${s.sha256.slice(0, 12)}`);
-    console.log(`pack: ${name}: ${Object.keys(json.frames).length} frames, ${json.sheets.length} sheets, ${json.sheets.reduce((n, s) => n + s.bytes, 0)} bytes`);
+    console.log(`pack: ${name}: ${Object.keys(json.frames).length} frames, ${json.sheets.length} sheets, ${json.sheets.reduce((n, s) => n + s.bytes, 0)} bytes in files, ${json.memoryBytes} bytes of picture memory once loaded`);
   }
   if (!r.packs.size) console.log('pack: no part.json was found; nothing to pack');
 }

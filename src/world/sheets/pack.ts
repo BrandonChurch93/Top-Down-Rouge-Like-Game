@@ -1,4 +1,4 @@
-// What a pack is to the game: the JSON `npm run pack` writes (pipeline/art/pack.mjs, PACK.md) and the
+// What a pack is to the game: the JSON `npm run art` writes (pipeline/art/pack.mjs, PACK.md) and the
 // frames it names. This file holds no picture and asks for none: the tests and the bots read it freely.
 import type { WorldItem, WorldKind, WorldPainter, WorldSink } from '../../contracts/world';
 
@@ -17,6 +17,8 @@ export interface FrameInfo {
   /** Its anchor (the point that lies on the thing's place) as shares of the frame; outside 0 to 1 where the anchor lies off the paint. */
   readonly ax: number;
   readonly ay: number;
+  /** The tool's untouched files it was made from (their sha256 under `originals`); absent on a frame made by code. */
+  readonly from?: readonly string[];
 }
 
 export interface PackSheet { readonly file: string; readonly width: number; readonly height: number; readonly bytes: number; readonly sha256: string; /** The quality of a lossy file (an opaque floor); absent, the file is lossless. */ readonly lossy?: number }
@@ -47,6 +49,10 @@ export interface PackJson {
   readonly frames: Readonly<Record<string, FrameInfo>>;
   readonly looks: readonly PackLook[];
   readonly sources: Readonly<Record<string, string>>;
+  /** The mark: every original (the picture tool's file, kept untouched) a frame was made from, by its sha256. */
+  readonly originals: Readonly<Record<string, string>>;
+  /** What the sheets take once loaded: 4 bytes a pixel, no mipmaps. */
+  readonly memoryBytes: number;
 }
 
 /** The shape this reader knows (pipeline/art/pack.mjs, PACKER). */
@@ -56,7 +62,7 @@ const frames = new Map<string, FrameInfo>();
 
 /** Hold a pack's frames by name (`<part>/<frame>`). The loader calls it; a test may, with no picture at all. */
 export function hold(json: PackJson): void {
-  if (json.packer !== PACKER) throw new Error(`The pack ${json.pack} was made by packer ${json.packer}; this reader knows ${PACKER}. Run: npm run pack`);
+  if (json.packer !== PACKER) throw new Error(`The pack ${json.pack} was made by packer ${json.packer}; this reader knows ${PACKER}. Run: npm run art`);
   for (const [name, f] of Object.entries(json.frames)) frames.set(name, f);
 }
 

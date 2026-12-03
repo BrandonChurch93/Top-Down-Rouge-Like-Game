@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// The measure of the texture format (kit/06-RISKS.md leaves it UNKNOWN; the mapper's pick D7 is lossless WebP):
+// The measure of the texture format (kit/06-ASSETS.md leaves it UNKNOWN; the mapper's pick D7 is lossless WebP):
 // PNG against lossless WebP against lossy WebP, in bytes, in the time a browser takes to load one, and in what
 // an edge looks like at 100%. PACK.md holds what it found on Dec 3, 2026.
 //   node pipeline/art/measure.mjs        writes out/work/measure/ (git ignores it), prints the table,

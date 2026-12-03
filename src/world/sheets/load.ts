@@ -30,7 +30,7 @@ export async function loadPack(pack: string, base: string = ASSETS): Promise<Loa
   if (!canLoad()) throw new Error('loadPack needs a page: under Node no picture is loaded.');
   const dir = `${base}${pack}/`;
   const answer = await fetch(`${dir}pack.json`);
-  if (!answer.ok) throw new Error(`The pack ${dir}pack.json did not load (${answer.status}). Run: npm run pack`);
+  if (!answer.ok) throw new Error(`The pack ${dir}pack.json did not load (${answer.status}). Run: npm run art`);
   const json = (await answer.json()) as PackJson;
   const { Assets, Rectangle, Texture: Tex } = await import('pixi.js');
   const urls = json.sheets.map((s) => `${dir}${s.file}`);
