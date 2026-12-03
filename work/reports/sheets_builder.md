@@ -1,5 +1,16 @@
 # sheets_builder: report (newest on top)
 
+## PAINTED 1 (the lead's order of 1:39 AM MT), branch agent/world-sheets
+
+- Joined with /root/bodies_builder: its rev 6432500b (my a80fb601 merged there, `from` on all 69 frames, body-common made by code) is merged here. `npm run art` wrote `public/assets/la1/` and `public/assets/common/`; they are committed as the script wrote them. The check is whole.
+- The pair: `node src/world/sheets/dev/painted.mjs --what "Boar Raider"`: the real level at the wide window, seed 20261202, tick 1800, once with the stand-ins and once with the two packs entered; 25 bodies, 66 pictures. The two stills and the 400 percent sheet are in `pipeline/art/proof/`. The numbers and my look in words: `pipeline/art/PACK.md`, PAINTED 1.
+- Mipmaps, MEASURED (`node src/world/sheets/dev/mip.mjs`): off against on at zoom 1 and at the widest zoom on the moving Boar Raiders. On costs 19% and 34% of the edges; the flicker is under 0.3% either way. RULING: off. Table in PACK.md.
+- Load time on a phone or a graphics card: STILL UNKNOWN; the cloud machines draw in software only.
+- A fault found and fixed on the way: PixiJS keeps the first load options it was given for an address, so a second load of a sheet with other options took the first ones. The measure's load with mipmaps goes under a name of its own. The game's load is not touched by it.
+- A fault found and fixed: the dev pages asked the server for a favicon and logged a 404; they now name an empty icon.
+- The floor (order 2) waits for the floors builder's FLOOR.
+- The take of mine: its model, read from the file's content credentials before it was deleted, was `gpt-image-2.6-flare` (mailed to the lead at 1:40 AM MT).
+
 ## PACK, Q1 (P2 of work/SAMPLE-MAP.md 3.2), branch agent/world-sheets
 
 Started 12:53 AM MT, Thursday December 3 2026. The full account of the pack is `pipeline/art/PACK.md`; this file holds what the mail has no room for.

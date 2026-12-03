@@ -185,6 +185,20 @@ RULING (mine, the order of Q1 gives it to the measure):
 
 UNKNOWN: the load time on a phone and on a graphics card (measured here in software only). UNKNOWN: the bytes of a whole land (no painted sheet exists yet).
 
+## PAINTED 1: the Boar Raider through the whole path
+
+MEASURED on the joined rev (bodies' 6432500b merged): `npm run art` packs `assets-src/body-la1-boar-raider/` (69 frames, each with its `from`) into `public/assets/la1/la1-0.webp`, 512x500, 190,858 bytes, 1,024,000 bytes of picture memory, and `assets-src/body-common/` (made by code) into `public/assets/common/common-0.webp`, 128x32, 632 bytes. `la1/pack.json` holds 8 originals by path and sha256. `npm run art -- --check`: 2 parts, 2 packs, 2 sheets, 70 frames, whole, exit 0.
+
+`node src/world/sheets/dev/painted.mjs --what "Boar Raider"` (facts in `proof/boar-raider-pair.json`): the real level at the wide window, seed 20261202, tick 1800 (30.00 s of the rules' clock), 25 bodies, all of the look `enemy_la1_boar_raider`. The page calls the bodies' `installBodies()` once and `enter` for `common` and `la1` from `/assets/`, as the game will.
+
+| Picture | File | Bytes | Parts | Of them pictures |
+| --- | --- | --- | --- | --- |
+| the stand-ins | `proof/Dusk Knight - Boar Raider stand-in, seed 20261202 tick 1800 - 1920x1080.png` | 94,926 | 239 | 0 |
+| painted | `proof/Dusk Knight - Boar Raider painted, seed 20261202 tick 1800 - 1920x1080.png` | 169,056 | 129 | 66 |
+| both at 400 percent | `proof/Dusk Knight - Boar Raider stand-in and painted at 400 percent - 1928x1080.jpg` | | | |
+
+My look: every body of the tick is painted, with its shadow under its feet and its light rim; none is cut, none has a box or a seam around it, and each stands on the place its stand-in stood. A body is 44 pixels tall at the wide window (0.55 L), so the face is a few pixels; that is the plan's size for this class, not the pack's. The knight, the coin and the floor are still stand-ins: no painter is named for them.
+
 ## The measure of mipmaps
 
 `node src/world/sheets/dev/mip.mjs` (facts in `proof/mipmaps.json`). MEASURED on the real level at the wide window, seed 20261202, tick 1800, the Boar Raider's packs entered once without and once with mipmaps (PixiJS 8.23.0, Chromium on software drawing; the sheet of 512x500 stood with 1 level and with 10). 16 pictures of the one tick, the draw's alpha stepping from 0 toward 1, so that the bodies move by parts of a pixel. `edge` is the summed step of brightness between neighbours in the bodies' box (higher is crisper); `flicker` is how much that sum swings over the 16 pictures, its standard deviation over its mean.
