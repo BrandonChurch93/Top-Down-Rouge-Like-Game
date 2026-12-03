@@ -2,6 +2,56 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
+## PAINT: THE PART IN SIGHT (Item.clip), AND THE NINE BODIES (Dec 3, 2026, 8:29 AM MT)
+
+Commits 520f71e2 (merge of origin/agent/screens 595a1b8c, G's DOORWAYS 1; main not merged) and 2a9cff32 (the
+mask). NOT MAILED AS A REV: hostcheck fails on this tree by 24 files that are not mine (below). MANIFEST.json
+moved by the merge only (G's). Files of mine: src/ui/paint.ts (lent for PAINT), tests/ui/paint-clip.test.ts
+(new), tests/ui/stills/clip3.mjs (new).
+
+- Built (G's mail of 8:11 AM MT: compose.ts hands `Item.clip`, the mask is the painter's):
+  - `Cut` (src/ui/paint.ts): the holder of an item that carries a `clip`; the item is drawn whole inside it
+    and a rectangle of the clip, in window pixels, is the holder's mask. A word, an ellipse, a ring, and a
+    painted part if one ever carries a clip.
+  - `lay`: an item with a clip stands alone in its holder, in the items' order; shapes with no clip share one
+    Graphics as before.
+  - `show`: when the screen changes a holder's word goes back to the pool as any other word; the holder and
+    its window are destroyed. `word` is now `protected` (a test in node has no canvas to measure a word on).
+- MEASURED (tests/ui/paint-clip.test.ts, 3 passed, 0 failed): over the carried files, 352 hold an item with a
+  clip and 584 items are drawn under a mask of exactly their clip (text 458, ring 54, ellipse 72); G's
+  compose-clip.test.ts counts the same 584.
+- MEASURED in a browser (tests/ui/stills/clip3.mjs, 20 stills: 5 composed pages in the four windows, drawn once
+  with HEAD's painter and once with the mask, compared pixel by pixel): 2 of 20 differ, both on the upright
+  phone: stable/horse_cloth_stepper (421 pixels: the word under the stepper no longer shows past its list's
+  foot) and codex_bestiary/lord_entry (134 pixels in the 2 rows under the pane's foot). The other 18 are the
+  same to the pixel: there the clip cuts the word's box, not its ink. Stills: out/work/stills/screens-3/clip/
+  and clip_before/ (not committed).
+- MEASURED (8:25-8:27 AM MT, this machine; STATED to the lead's log): quick list 104 files passed, 0 failed;
+  1,303 tests: 1,301 passed, 0 failed, 2 skipped. `tsc --noEmit` clean. `npm run build` exit 0, dist 2,780
+  files, 69,630,700 bytes. `npm run hostcheck -- --no-build`: FAIL, 24 faults.
+- THE 24 FAULTS (not mine; on origin/agent/screens 595a1b8c): the 24 files
+  src/ui/layouts/main_menu/{cannot_save,other_tab}_view_victory_not_approved_<family>[_t125|_t150].json (G's
+  2602db37c, from G2's f17594e7) each hold `"icon": "/home/user/workspace/tdr_r6/references/kit/parts/redraw/
+  seal.seal.png"`: hostcheck's "js path from the root". Mailed to G (high) and G2 (low). CORRECTION: those two
+  mails are stamped 8:30 AM MT; by `TZ=America/Boise date` they left between 8:27 and 8:28.
+- THE NINE BODIES whose name does not fit its tile on a land's page (35 names; the widest word of each, measured
+  in the tile's own style where it is worst; units of the file):
+  - Brigand Quarrelmaster: Quarrelmaster, 1 file; sideways phone 100%: 114.5 in 114.0
+  - Briar Huntmistress: Huntmistress, 7 files; computer 150%: 375.8 in 313.5
+  - Leech Broodmother: Broodmother, 7; computer 150%: 372.2 in 313.5
+  - Rotcap Sporemother: Sporemother, 6; computer 150%: 363.3 in 313.5
+  - Hollowmoon Owl: Hollowmoon, 5; computer 150%: 354.4 in 313.5
+  - Wolfmother Thane: Wolfmother, 3; computer 150%: 332.8 in 313.5
+  - Icebound Mortarman: Mortarman, 2; computer 150%: 322.0 in 313.5
+  - Runecarver: Runecarver, 2; computer 150%: 318.1 in 313.5
+  - Glamour Changeling: Changeling, 2; computer 150%: 317.0 in 313.5
+- THE LEAD'S RULING of 8:22 AM MT (the six pairs are built as layouts of the build's own, not approved): the
+  carry's form (src/ui/carry-layouts.mjs) copies a `build` moment from pipeline/compose/layouts/ at every
+  family and every Text size, 12 files a moment; that folder is not mine to write. Asked of G: the line he
+  wants. MEASURED on the computer's files: outside `bodies` and `entry` the land's file and a body's file hold
+  the same boxes, so a pair is the land's file with the body file's `entry` pane.
+- NOT DONE: the six pairs; the lists' `page_plan` port (the cure of the 35 names).
+
 ## BESTIARY: A LAND CHOSEN IN THE ROW SHOWS THAT LAND'S PAGE (Dec 3, 2026, 8:19 AM MT)
 
 Rev cfc597a8, one commit on f414b97e. Third of the NOT DONE of the d8477104 mail (the land filter). MANIFEST.json
