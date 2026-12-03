@@ -63,16 +63,31 @@ export const READ_ONLY: Banner = 'other_tab';
 /** What the read-only Main does not open: the composed `second_tab` dims these four and leaves the Stable and the Codex open. */
 export const SHUT_READ_ONLY: readonly string[] = [RESUME_CARD, LEVEL_SELECT, UPGRADES, STORE];
 export const readOnly = (view: MainView): boolean => view.trouble === READ_ONLY;
+/** The trouble whose banner tells that nothing is being saved (exact rules H7); Main stays whole under it. */
+export const UNSAVED: Banner = 'storage';
+
+/** The moments of Main a view asks for. Those named not approved are the build's own composed files (pipeline/compose/layouts/main_menu/): Brandon has not seen them. */
+export type MainMoment =
+  | 'saved' | 'second_tab' | 'cannot_save_saved_not_approved'
+  | 'view_victory' | 'locked_row_tooltip' | 'locked_row_tooltip_codex' | 'early_locked'
+  | 'other_tab_not_approved' | 'cannot_save_not_approved';
 
 /**
- * The composed moment of a view. With a ride saved the Resume card stands, and under the other tab's
- * banner Main is read-only. With none saved: VIEW VICTORY where a presentation is owed, else a lock tip
- * that is open, else the early menu. NOT SHOWN, for no file of Main is composed with them: a lock tip or
- * VIEW VICTORY beside the Resume card, the other tab's banner with no ride saved, the storage banner.
+ * The composed moment of a view. With a ride saved the Resume card stands: read-only under the other tab's
+ * banner, whole under the storage banner. With none saved: read-only under the other tab's banner; else
+ * VIEW VICTORY where a presentation is owed, else the storage banner, else a lock tip that is open, else
+ * the early menu. PICK (exact rules H6, "starting ... is disabled there"; H7 names no order of the banner
+ * and what else Main shows): the other tab's banner wins over all, for its moment alone dims what starts a
+ * ride; VIEW VICTORY wins over the storage banner, for no other control reaches the presentation owed and
+ * the banner stands again on the Main it returns to; the storage banner wins over a lock tip, which the
+ * next press closes. NOT SHOWN, for no file of Main is composed with them: a lock tip or VIEW VICTORY
+ * beside the Resume card or beside a banner.
  */
-export function momentOf(view: MainView): 'saved' | 'second_tab' | 'view_victory' | 'locked_row_tooltip' | 'locked_row_tooltip_codex' | 'early_locked' {
-  if (view.run) return readOnly(view) ? 'second_tab' : 'saved';
+export function momentOf(view: MainView): MainMoment {
+  if (view.run) return readOnly(view) ? 'second_tab' : view.trouble === UNSAVED ? 'cannot_save_saved_not_approved' : 'saved';
+  if (readOnly(view)) return 'other_tab_not_approved';
   if (view.victory !== undefined) return 'view_victory';
+  if (view.trouble === UNSAVED) return 'cannot_save_not_approved';
   return view.tip !== null ? TIPPED[view.tip] : 'early_locked';
 }
 
