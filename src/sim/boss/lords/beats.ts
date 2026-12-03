@@ -1,0 +1,99 @@
+// The beats of a lord's attacks and the ends of his marks, said as the contract's events (contract 3: V1 and
+// V6, `attackBeat`; V2 and V7, `hazardEnded`; src/sim/contract/events.ts). The frame calls it round each of
+// the module's three steps for a lord (frame.ts: lordMove, lordDamage, lordRest); no card says a beat itself.
+//
+// HOW: a lord's marks are the contract's hazards, laid by `lay` alone, and the frame keeps the ones that
+// stand in two lists of the fight's own (`LordOwn.hazards`, the card under way; `LordOwn.held`, the marks kept
+// past their card). What stood before a step and what stands after it are compared:
+//   - a mark that stands now and did not before: its 'tell', or its 'strike' when it was laid live;
+//   - a mark that stood as a tell and stands live now: its 'strike', on the tick it goes live, hit or miss;
+//   - a mark that stood and stands no more: `hazardEnded`.
+// So a mark a card lays and takes back on the same tick (a placement tried and given up, a card swapped for
+// the plain fallback by the way-out check) says nothing, and a mark of any lord says its beats without a line
+// in his cards. Nothing is kept for it in the state: the two lists are the memory.
+//
+// `liveAt` is left off a mark's 'tell' ("on a 'tell' whose sender knows it", events.ts): the frame does not
+// know it. A card lays each mark with the tick its STRIKE begins (`lay`, Hazard.liveAt), and a stamp, a far
+// part or a second beat goes live at its own instant inside the strike (cards.ts stampCard: "keep the floor
+// warning fully visible until the named contact key", l.46). MEASURED on a whole fight of each of the eight
+// (tests/sim/boss/lords/beats.test.ts logs it): the mark went live after its `Hazard.liveAt` on 195 of
+// the 410 marks that went live. The tell of a card that hurts nobody carries it: its strike begins when its tell ends.
+//
+// `hit` of `hazardEnded`: true where the mark was spent by a step that is not the lord's (the rider's step
+// spends a hazard that landed), which the frame finds at its next look, a tick after the hit (the rider's
+// step 10 runs after this module's step 6); false where the frame or the card ended it.
+// PICK (ENEMIES-lords.md l.43 "every tell and strike cancelled" at a Rise again; the event has one `hit`):
+// at a Rise again's rest every mark ends as not hit, the one that felled him too: the rider's own step
+// spends his marks at his death, and `riderHit` has said the blow. To undo: drop `cancelled` in `sayMarks`.
+import type { Ctx, DamageClass, DataId, Hazard, Shape, State, Tick, Vec } from '../../contract/index';
+import type { AttackBeat } from '../../contract/index';
+
+/** A mark of the lord's lists at one look: its hazard's id, its card's name, and how the hazard stood. */
+export interface StoodMark {
+  id: number;
+  attack: string;
+  /** 'gone': the hazard is spent or already swept out of the state's list. */
+  phase: 'tell' | 'live' | 'gone';
+}
+
+/** The marks the two lists hold now. `nameOf` gives a card's name by its code (the name its hazards carry). */
+export function marksOf(state: State, hazards: readonly number[], card: string, held: readonly { id: number; card: string }[], nameOf: (code: string) => string): StoodMark[] {
+  const out: StoodMark[] = [];
+  const look = (id: number, code: string): void => {
+    const h = state.hazards.find((x) => x.id === id);
+    out.push({ id, attack: h ? h.attack : nameOf(code), phase: !h || h.phase === 'spent' ? 'gone' : h.phase });
+  };
+  for (const id of hazards) look(id, card);
+  for (const m of held) look(m.id, m.card);
+  return out;
+}
+
+/**
+ * Where a mark lies, for `attackBeat.pos` ("`pos` at 'strike' is where the strike lands, not where the body
+ * stands", events.ts).
+ * PICK (the event carries one point and a mark is a shape): a circle's and a ring's middle; the middle of a
+ * capsule's two ends; of a sector, the point on its heading halfway between its inner and its outer rim.
+ */
+export function placeOf(shape: Shape): Vec {
+  switch (shape.kind) {
+    case 'circle':
+    case 'ring':
+      return { x: shape.x, y: shape.y };
+    case 'capsule':
+      return { x: (shape.x0 + shape.x1) / 2, y: (shape.y0 + shape.y1) / 2 };
+    case 'sector': {
+      const away = (shape.rInner + shape.rOuter) / 2;
+      return { x: shape.x + Math.cos(shape.dir) * away, y: shape.y + Math.sin(shape.dir) * away };
+    }
+  }
+}
+
+/** One beat of a card that lays no mark with it (`hazard: -1`): a call's tell and strike, every card's recovery. */
+export function sayBeat(ctx: Ctx, body: { id: number; body: DataId; pos: Vec }, attack: string, cls: DamageClass | null, beat: AttackBeat, liveAt?: Tick): void {
+  ctx.emit({
+    type: 'attackBeat', id: body.id, hazard: -1, body: body.body, attack, class: cls ?? 'none', beat, pos: { x: body.pos.x, y: body.pos.y },
+    ...(liveAt === undefined ? {} : { liveAt }),
+  });
+}
+
+/** What changed between two looks is said (the head of this file). */
+export function sayMarks(state: State, ctx: Ctx, body: { id: number; body: DataId }, was: readonly StoodMark[], now: readonly StoodMark[], cancelled: boolean): void {
+  const before = new Map<number, StoodMark>();
+  for (const m of was) before.set(m.id, m);
+  const after = new Set<number>();
+  for (const m of now) after.add(m.id);
+  for (const m of was) {
+    if (after.has(m.id)) continue;
+    ctx.emit({ type: 'hazardEnded', attack: m.attack, hit: !cancelled && m.phase === 'gone', id: body.id, body: body.body });
+  }
+  const say = (h: Hazard, beat: AttackBeat): void => {
+    ctx.emit({ type: 'attackBeat', id: body.id, hazard: h.id, body: body.body, attack: h.attack, class: h.class, beat, pos: placeOf(h.shape) });
+  };
+  for (const m of now) {
+    if (m.phase === 'gone') continue;
+    const h = state.hazards.find((x) => x.id === m.id)!;
+    const old = before.get(m.id);
+    if (!old) say(h, m.phase === 'tell' ? 'tell' : 'strike');
+    else if (old.phase === 'tell' && m.phase === 'live') say(h, 'strike');
+  }
+}
