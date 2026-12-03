@@ -1,0 +1,8348 @@
+{
+  "EscapeGap": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "2.1",
+    "value": 2.1
+  },
+  "achievement_all_lines_count": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "6",
+    "value": 6
+  },
+  "achievement_kill_total": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "250,000",
+    "value": 250000
+  },
+  "aim_densest_grid_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.5",
+    "unit": "L",
+    "value": 0.5
+  },
+  "aim_hold_when_empty": {
+    "kind": "boolean",
+    "parsed": true,
+    "raw": "yes",
+    "unit": "yes/no",
+    "value": true
+  },
+  "aim_reach_densest_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "6.0",
+    "unit": "L",
+    "value": 6
+  },
+  "aim_reach_nearest_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "7.0",
+    "unit": "L",
+    "value": 7
+  },
+  "aim_reach_strongest_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "7.0",
+    "unit": "L",
+    "value": 7
+  },
+  "aim_strongest_rule": {
+    "kind": "words",
+    "parsed": true,
+    "raw": "elites, giants, bosses and lords first, then most health left",
+    "unit": "rule",
+    "value": "elites, giants, bosses and lords first, then most health left"
+  },
+  "aim_view_margin_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1.0",
+    "unit": "L",
+    "value": 1
+  },
+  "alive_min_end": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "130",
+    "value": 130
+  },
+  "alive_min_start": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "15",
+    "value": 15
+  },
+  "arbalester.overheat_arc_deg": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "20",
+    "value": 20
+  },
+  "arbalester.slag_jam_open_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1.8",
+    "value": 1.8
+  },
+  "arbiter.bearing_tolerance_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.45 L",
+    "unitInValue": "L",
+    "value": 0.45
+  },
+  "arbiter.jam_open_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "2.0 s",
+    "unitInValue": "s",
+    "value": 2
+  },
+  "arbiter.realign_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.9 s",
+    "unitInValue": "s",
+    "value": 0.9
+  },
+  "armour_floor_share": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.50",
+    "value": 0.5
+  },
+  "arrival_grace_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.40",
+    "unit": "s",
+    "value": 0.4
+  },
+  "audio_master_pct": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "100",
+    "unit": "%",
+    "value": 100
+  },
+  "audio_music_pct": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "80",
+    "unit": "%",
+    "value": 80
+  },
+  "audio_mute_background": {
+    "kind": "word",
+    "parsed": true,
+    "raw": "on",
+    "unit": "flag",
+    "value": "on"
+  },
+  "audio_sfx_pct": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "100",
+    "unit": "%",
+    "value": 100
+  },
+  "badger.singed_paw_open_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1.5 s",
+    "unitInValue": "s",
+    "value": 1.5
+  },
+  "badger.still_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.6 s",
+    "unitInValue": "s",
+    "value": 0.6
+  },
+  "behemoth.armour_break_open_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "2.0",
+    "value": 2
+  },
+  "behemoth.crack_hot_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "2.0",
+    "value": 2
+  },
+  "behemoth.plate_cool_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "2.0",
+    "value": 2
+  },
+  "bellcaptain.bank.tell_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1.2 s",
+    "unitInValue": "s",
+    "value": 1.2
+  },
+  "bellcaptain.clapper.open_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "2.0 s",
+    "unitInValue": "s",
+    "value": 2
+  },
+  "bellcaptain.clapper.range_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1.2 L",
+    "unitInValue": "L",
+    "value": 1.2
+  },
+  "bellcaptain.clapper.window_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "2.0 s",
+    "unitInValue": "s",
+    "value": 2
+  },
+  "blood_effects": {
+    "kind": "word",
+    "parsed": true,
+    "raw": "on",
+    "unit": "flag",
+    "value": "on"
+  },
+  "boggart.lee_width_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "2.1 L",
+    "unitInValue": "L",
+    "value": 2.1
+  },
+  "boggart.tantrum_open_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1.5 s",
+    "unitInValue": "s",
+    "value": 1.5
+  },
+  "bombardier.barrel.tell_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "2.4",
+    "value": 2.4
+  },
+  "bombardier.lob.tell_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1.0",
+    "value": 1
+  },
+  "bombardier.ring.tell_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "2.0",
+    "value": 2
+  },
+  "bombardier.roll.tell_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1.0",
+    "value": 1
+  },
+  "bombardier.self_blast_share": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.06",
+    "value": 0.06
+  },
+  "boss_arena_radius_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "6 L",
+    "unitInValue": "L",
+    "value": 6
+  },
+  "boss_arena_radius_runner_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "9 L",
+    "unitInValue": "L",
+    "value": 9
+  },
+  "boss_arena_slide_keep_inside_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "2",
+    "value": 2
+  },
+  "boss_attack_every_s": {
+    "cell": "3.0, 3.2, 2.85",
+    "kind": "number",
+    "parsed": true,
+    "raw": "3.0",
+    "value": 3
+  },
+  "boss_camera_ease_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1.5",
+    "unit": "s",
+    "value": 1.5
+  },
+  "boss_camera_fit": {
+    "kind": "word",
+    "parsed": true,
+    "raw": "on",
+    "unit": "flag",
+    "value": "on"
+  },
+  "boss_camera_max_zoom_out": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1.25",
+    "unit": "mult",
+    "value": 1.25
+  },
+  "boss_camera_phone_portrait_max_zoom_out": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1.00",
+    "unit": "mult",
+    "value": 1
+  },
+  "boss_chest_odds_from_level5": {
+    "kind": "map",
+    "parsed": true,
+    "raw": "1: 60%, 3: 30%, 5: 10%",
+    "unitInValue": "%",
+    "value": {
+      "1": 60,
+      "3": 30,
+      "5": 10
+    }
+  },
+  "boss_crowd_count": {
+    "cell": "0.04, 5",
+    "kind": "number",
+    "parsed": true,
+    "raw": "5",
+    "value": 5
+  },
+  "boss_eff": {
+    "cell": "0.70, 0.80, 0.55",
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.80",
+    "value": 0.8
+  },
+  "boss_entry_key_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.25 s",
+    "unitInValue": "s",
+    "value": 0.25
+  },
+  "boss_entry_min_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "4",
+    "value": 4
+  },
+  "boss_first_loop_extra_tell_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.2 s",
+    "unitInValue": "s",
+    "value": 0.2
+  },
+  "boss_flinch_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.18 s",
+    "unitInValue": "s",
+    "value": 0.18
+  },
+  "boss_freeze_resistance": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.5",
+    "value": 0.5
+  },
+  "boss_gold_pile": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "40",
+    "value": 40
+  },
+  "boss_helper_cap": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "6",
+    "value": 6
+  },
+  "boss_helper_clearance_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "2 L",
+    "unitInValue": "L",
+    "value": 2
+  },
+  "boss_hit_land_mult": {
+    "kind": "columns",
+    "parsed": true,
+    "raw": {
+      "Land 4": "1.50",
+      "Land 5": "1.55",
+      "Land 6": "1.55",
+      "Land 7": "1.60",
+      "Land 8": "1.50"
+    },
+    "value": {
+      "Land 4": 1.5,
+      "Land 5": 1.55,
+      "Land 6": 1.55,
+      "Land 7": 1.6,
+      "Land 8": 1.5
+    }
+  },
+  "boss_kill_proc_every_share": {
+    "cell": "0.04, 5",
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.04",
+    "value": 0.04
+  },
+  "boss_leading_edge_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1.0",
+    "unit": "L",
+    "value": 1
+  },
+  "boss_max_still_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.25",
+    "value": 0.25
+  },
+  "boss_opening_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "2.0 s",
+    "unitInValue": "s",
+    "value": 2
+  },
+  "boss_payout_levels": {
+    "cell": "1.5, 1.0, 1.0",
+    "kind": "number",
+    "parsed": true,
+    "raw": "1.5",
+    "value": 1.5
+  },
+  "boss_reach_margin_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.3",
+    "value": 0.3
+  },
+  "boss_rest_by_land_s": {
+    "kind": "list",
+    "of": "number",
+    "parsed": true,
+    "raw": "0.80, 0.764, 0.729, 0.693, 0.657, 0.621, 0.586, 0.55 by land",
+    "shape": "commas",
+    "unitsInValue": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "by land"
+    ],
+    "value": [
+      0.8,
+      0.764,
+      0.729,
+      0.693,
+      0.657,
+      0.621,
+      0.586,
+      0.55
+    ]
+  },
+  "boss_safe_gap_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "2.1 L",
+    "unitInValue": "L",
+    "value": 2.1
+  },
+  "boss_scaling_share": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.60",
+    "value": 0.6
+  },
+  "boss_slot_mult": {
+    "kind": "list",
+    "of": "number",
+    "parsed": true,
+    "raw": "1.0, 1.5, 2.1",
+    "shape": "commas",
+    "value": [
+      1,
+      1.5,
+      2.1
+    ]
+  },
+  "boss_tell_pose_every_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.35",
+    "value": 0.35
+  },
+  "boss_tell_pose_min": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "3",
+    "value": 3
+  },
+  "boss_times_s": {
+    "kind": "text",
+    "numbers": [
+      300,
+      600,
+      1,
+      2,
+      210,
+      420,
+      600,
+      3,
+      9,
+      300,
+      600,
+      900,
+      10
+    ],
+    "parsed": false,
+    "raw": "300, 600 (levels 1 and 2); 210, 420, 600 (levels 3 to 9); 300, 600, lord 900 (level 10)",
+    "value": null
+  },
+  "boss_warning_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "3.0 s",
+    "unitInValue": "s",
+    "value": 3
+  },
+  "breakable_avg_gold": {
+    "cell": "25, 3",
+    "kind": "number",
+    "parsed": true,
+    "raw": "3",
+    "value": 3
+  },
+  "breakable_every_s": {
+    "cell": "25, 3",
+    "kind": "number",
+    "parsed": true,
+    "raw": "25",
+    "value": 25
+  },
+  "breakable_gold_pouch_chance": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "2",
+    "value": 2
+  },
+  "breaker.charge.length_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "8",
+    "value": 8
+  },
+  "breaker.charge.pace_L_per_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "8",
+    "value": 8
+  },
+  "breaker.charge.range_min_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "3",
+    "value": 3
+  },
+  "breaker.charge.tell_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1.1",
+    "value": 1.1
+  },
+  "breaker.quake.gap_deg": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "70",
+    "value": 70
+  },
+  "breaker.quake.gap_offset_deg": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "90",
+    "value": 90
+  },
+  "breaker.quake.tell_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1.0",
+    "value": 1
+  },
+  "breaker.smash.range_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "3.5",
+    "value": 3.5
+  },
+  "breaker.smash.tell_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1.0",
+    "value": 1
+  },
+  "breaker.twin.tell_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1.1",
+    "value": 1.1
+  },
+  "breaker.wall_stun_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1.8",
+    "value": 1.8
+  },
+  "bridge_escape_gate_spacing_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "24.0",
+    "unit": "L",
+    "value": 24
+  },
+  "bridge_width_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "22.0",
+    "unit": "L",
+    "value": 22
+  },
+  "camera_catchup_rate": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "5.5",
+    "unit": "1/s",
+    "value": 5.5
+  },
+  "camera_lead_max_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1.20",
+    "unit": "L",
+    "value": 1.2
+  },
+  "camera_lead_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.25",
+    "unit": "s",
+    "value": 0.25
+  },
+  "camera_rest_x": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.50",
+    "unit": "screen share",
+    "value": 0.5
+  },
+  "camera_rest_y_landscape": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.54",
+    "unit": "screen share",
+    "value": 0.54
+  },
+  "camera_rest_y_portrait": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.47",
+    "unit": "screen share",
+    "value": 0.47
+  },
+  "camera_ring_follow_weight": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.65",
+    "unit": "ratio",
+    "value": 0.65
+  },
+  "camera_shake_decay_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.22",
+    "unit": "s",
+    "value": 0.22
+  },
+  "camera_shake_max_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.28",
+    "unit": "L",
+    "value": 0.28
+  },
+  "camera_shake_max_deg": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1.2",
+    "unit": "deg",
+    "value": 1.2
+  },
+  "camera_wall_overscan_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1.5",
+    "unit": "L",
+    "value": 1.5
+  },
+  "cap_computer": {
+    "cell": "150, 220, 300",
+    "kind": "number",
+    "parsed": true,
+    "raw": "300",
+    "value": 300
+  },
+  "cap_event_computer": {
+    "cell": "220, 300, 450",
+    "kind": "number",
+    "parsed": true,
+    "raw": "450",
+    "value": 450
+  },
+  "cap_event_ipad": {
+    "cell": "220, 300, 450",
+    "kind": "number",
+    "parsed": true,
+    "raw": "300",
+    "value": 300
+  },
+  "cap_event_phone": {
+    "cell": "220, 300, 450",
+    "kind": "number",
+    "parsed": true,
+    "raw": "220",
+    "value": 220
+  },
+  "cap_ipad": {
+    "cell": "150, 220, 300",
+    "kind": "number",
+    "parsed": true,
+    "raw": "220",
+    "value": 220
+  },
+  "cap_phone": {
+    "cell": "150, 220, 300",
+    "kind": "number",
+    "parsed": true,
+    "raw": "150",
+    "value": 150
+  },
+  "cap_toughness_convert": {
+    "kind": "word",
+    "parsed": true,
+    "raw": "on",
+    "value": "on"
+  },
+  "card_input_delay_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.35",
+    "unit": "s",
+    "value": 0.35
+  },
+  "card_weights": {
+    "kind": "text",
+    "numbers": [
+      3,
+      2,
+      3,
+      2,
+      1
+    ],
+    "parsed": false,
+    "raw": "owned weapon rank 3, new weapon 2 (first two hands 3), recipe relic 2, other relic 1",
+    "value": null
+  },
+  "chainbearer.haul_tell_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.9 s",
+    "unitInValue": "s",
+    "value": 0.9
+  },
+  "chainbearer.snag_open_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "2.0 s",
+    "unitInValue": "s",
+    "value": 2
+  },
+  "chariot.lid_slam.coins": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "5",
+    "value": 5
+  },
+  "chariot.spill.coins": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "5",
+    "value": 5
+  },
+  "chariot.spill.pouches": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1",
+    "value": 1
+  },
+  "chariot.tilt_open_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "2.0 s",
+    "unitInValue": "s",
+    "value": 2
+  },
+  "chariot.unreachable_max_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0",
+    "value": 0
+  },
+  "chest_gold": {
+    "kind": "list",
+    "of": "number",
+    "parsed": true,
+    "raw": "60, 150, 250",
+    "shape": "commas",
+    "value": [
+      60,
+      150,
+      250
+    ]
+  },
+  "chest_odds": {
+    "kind": "map",
+    "parsed": true,
+    "raw": "1: 80%, 3: 17%, 5: 3%",
+    "unitInValue": "%",
+    "value": {
+      "1": 80,
+      "3": 17,
+      "5": 3
+    }
+  },
+  "chest_overflow_gold": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "25",
+    "value": 25
+  },
+  "chest_redraw_charges": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1",
+    "value": 1
+  },
+  "clear_bonus": {
+    "cell": "150, 200",
+    "kind": "number",
+    "parsed": true,
+    "raw": "150",
+    "value": 150
+  },
+  "coin": {
+    "cell": "1, 10, 50",
+    "kind": "number",
+    "parsed": true,
+    "raw": "1",
+    "value": 1
+  },
+  "colossus.sinkhole.life_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "4.0 s",
+    "unitInValue": "s",
+    "value": 4
+  },
+  "colossus.sinkhole.lip_width_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1.5 L",
+    "unitInValue": "L",
+    "value": 1.5
+  },
+  "colossus.sinkhole.open_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "2.2 s",
+    "unitInValue": "s",
+    "value": 2.2
+  },
+  "contact_damage_interval_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.50",
+    "value": 0.5
+  },
+  "contact_rate": {
+    "cell": "0.0016, 180",
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.0016",
+    "value": 0.0016
+  },
+  "control_push_cap_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "2.00 L",
+    "unitInValue": "L",
+    "value": 2
+  },
+  "courtier.arch_arrival_grace_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.4 s",
+    "unitInValue": "s",
+    "value": 0.4
+  },
+  "courtier.arch_open_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1.5 s",
+    "unitInValue": "s",
+    "value": 1.5
+  },
+  "courtier.caught_open_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "2.0 s",
+    "unitInValue": "s",
+    "value": 2
+  },
+  "courtyard_escape_gate_count": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "4",
+    "unit": "count",
+    "value": 4
+  },
+  "courtyard_pillar_count": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "8",
+    "unit": "count",
+    "value": 8
+  },
+  "courtyard_size_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "36.0",
+    "unit": "L",
+    "value": 36
+  },
+  "crit_base_chance": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "5% per eligible direct weapon hit on a target",
+    "unitInValue": "% per eligible direct weapon hit on a target",
+    "value": 5
+  },
+  "crit_chance_cap": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "15%",
+    "unitInValue": "%",
+    "value": 15
+  },
+  "crit_damage_mult": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1.50 x",
+    "unitInValue": "x",
+    "value": 1.5
+  },
+  "crowd_eff": {
+    "cell": "0.70, 0.80, 0.55",
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.70",
+    "value": 0.7
+  },
+  "crowd_land_mult": {
+    "kind": "columns",
+    "parsed": true,
+    "raw": {
+      "Land 4": "1.08",
+      "Land 5": "1.09",
+      "Land 6": "1.09",
+      "Land 7": "1.10",
+      "Land 8": "1.09"
+    },
+    "value": {
+      "Land 4": 1.08,
+      "Land 5": 1.09,
+      "Land 6": 1.09,
+      "Land 7": 1.1,
+      "Land 8": 1.09
+    }
+  },
+  "crowd_ref": {
+    "cell": "0.0016, 180",
+    "kind": "number",
+    "parsed": true,
+    "raw": "180",
+    "value": 180
+  },
+  "crushing": {
+    "cell": "5, 10, 20, 35",
+    "kind": "number",
+    "parsed": true,
+    "raw": "35",
+    "value": 35
+  },
+  "crushing_cap_share": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.60",
+    "value": 0.6
+  },
+  "damage_numbers": {
+    "kind": "word",
+    "parsed": true,
+    "raw": "big_hits",
+    "unit": "enum",
+    "value": "big_hits"
+  },
+  "danger_border_min_pt": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "2.0",
+    "unit": "pt",
+    "value": 2
+  },
+  "danger_mark_palette": {
+    "kind": "word",
+    "parsed": true,
+    "raw": "default",
+    "unit": "enum",
+    "value": "default"
+  },
+  "deathshead.cloud_life_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "3.0 s",
+    "unitInValue": "s",
+    "value": 3
+  },
+  "deathshead.lost_open_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "2.0 s",
+    "unitInValue": "s",
+    "value": 2
+  },
+  "defeat_floor": {
+    "cell": "0.75, 10",
+    "kind": "number",
+    "parsed": true,
+    "raw": "10",
+    "value": 10
+  },
+  "density_per_enemy": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.05",
+    "value": 0.05
+  },
+  "despawn_far_delay_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "4.00",
+    "unit": "s",
+    "value": 4
+  },
+  "despawn_far_margin_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "4.00",
+    "unit": "L",
+    "value": 4
+  },
+  "dodge_boss": {
+    "cell": "0.80, 0.85, 0.86, 0.88",
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.86",
+    "value": 0.86
+  },
+  "dodge_contact": {
+    "cell": "0.80, 0.85, 0.86, 0.88",
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.80",
+    "value": 0.8
+  },
+  "dodge_lord": {
+    "cell": "0.80, 0.85, 0.86, 0.88",
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.88",
+    "value": 0.88
+  },
+  "dodge_tell": {
+    "cell": "0.80, 0.85, 0.86, 0.88",
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.85",
+    "value": 0.85
+  },
+  "duchess.bud_grow_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "2.0 s",
+    "unitInValue": "s",
+    "value": 2
+  },
+  "duchess.trample_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.6 L",
+    "unitInValue": "L",
+    "value": 0.6
+  },
+  "duchess.wilt_open_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "2.0 s",
+    "unitInValue": "s",
+    "value": 2
+  },
+  "dungroller.chain_tell_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.9 s",
+    "unitInValue": "s",
+    "value": 0.9
+  },
+  "dungroller.overturn_open_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "2.0 s",
+    "unitInValue": "s",
+    "value": 2
+  },
+  "early_new_weapon_hands": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "2",
+    "value": 2
+  },
+  "effect_in_mark_alpha": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.40",
+    "unit": "share",
+    "value": 0.4
+  },
+  "elite_clear_after_boss_s": {
+    "cell": "30, 15",
+    "kind": "number",
+    "parsed": true,
+    "raw": "15",
+    "value": 15
+  },
+  "elite_clear_before_boss_s": {
+    "cell": "30, 15",
+    "kind": "number",
+    "parsed": true,
+    "raw": "30",
+    "value": 30
+  },
+  "elite_eff": {
+    "cell": "0.70, 0.80, 0.55",
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.55",
+    "value": 0.55
+  },
+  "elite_push_root_share": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.50",
+    "value": 0.5
+  },
+  "elite_resume_delay_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.50",
+    "value": 0.5
+  },
+  "elite_return_gap_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.5",
+    "value": 0.5
+  },
+  "elite_times_s": {
+    "kind": "text",
+    "numbers": [
+      90,
+      180,
+      375,
+      450,
+      525,
+      90,
+      165,
+      300,
+      375,
+      510,
+      120,
+      240,
+      450,
+      720,
+      810,
+      10
+    ],
+    "parsed": false,
+    "raw": "90, 180, 375, 450, 525 (two-boss); 90, 165, 300, 375, 510 (three-boss); 120, 240, 450, 720, 810 (level 10)",
+    "value": null
+  },
+  "elite_version_hp_by_class": {
+    "kind": "list",
+    "of": "number",
+    "parsed": true,
+    "raw": "0.7, 0.7, 1.0, 1.3",
+    "shape": "commas",
+    "value": [
+      0.7,
+      0.7,
+      1,
+      1.3
+    ]
+  },
+  "ember_wyrm.slab_vent_open_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "2.0",
+    "value": 2
+  },
+  "enemy_boss_body_radius_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.60",
+    "unit": "L",
+    "value": 0.6
+  },
+  "enemy_boss_hurt_radius_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.80",
+    "unit": "L",
+    "value": 0.8
+  },
+  "enemy_elite_body_radius_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.43",
+    "unit": "L",
+    "value": 0.43
+  },
+  "enemy_elite_hurt_radius_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.50",
+    "unit": "L",
+    "value": 0.5
+  },
+  "enemy_fodder_body_radius_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.20",
+    "unit": "L",
+    "value": 0.2
+  },
+  "enemy_fodder_hurt_radius_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.24",
+    "unit": "L",
+    "value": 0.24
+  },
+  "enemy_giant_body_radius_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.60",
+    "unit": "L",
+    "value": 0.6
+  },
+  "enemy_giant_hurt_radius_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.80",
+    "unit": "L",
+    "value": 0.8
+  },
+  "enemy_heavy_body_radius_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.34",
+    "unit": "L",
+    "value": 0.34
+  },
+  "enemy_heavy_hurt_radius_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.40",
+    "unit": "L",
+    "value": 0.4
+  },
+  "enemy_light_body_radius_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.24",
+    "unit": "L",
+    "value": 0.24
+  },
+  "enemy_light_hurt_radius_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.28",
+    "unit": "L",
+    "value": 0.28
+  },
+  "enemy_lord_body_radius_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.72",
+    "unit": "L",
+    "value": 0.72
+  },
+  "enemy_lord_hurt_radius_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.90",
+    "unit": "L",
+    "value": 0.9
+  },
+  "enemy_medium_body_radius_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.24",
+    "unit": "L",
+    "value": 0.24
+  },
+  "enemy_medium_hurt_radius_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.30",
+    "unit": "L",
+    "value": 0.3
+  },
+  "enemy_sep_factor": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.90",
+    "unit": "ratio",
+    "value": 0.9
+  },
+  "enemy_sep_push_L_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "3.0",
+    "unit": "L/s",
+    "value": 3
+  },
+  "escape_gate_width_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "2.0",
+    "unit": "L",
+    "value": 2
+  },
+  "ettin.blind_hold_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1.5",
+    "value": 1.5
+  },
+  "ettin.chunk.dist_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "3.5 L",
+    "unitInValue": "L",
+    "value": 3.5
+  },
+  "ettin.quarrel_open_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1.8",
+    "value": 1.8
+  },
+  "ev_ambush_every_s": {
+    "cell": "300, 120, 1.0, 6 to 10",
+    "kind": "number",
+    "parsed": true,
+    "raw": "120",
+    "value": 120
+  },
+  "ev_ambush_first_s": {
+    "cell": "300, 120, 1.0, 6 to 10",
+    "kind": "number",
+    "parsed": true,
+    "raw": "300",
+    "value": 300
+  },
+  "ev_ambush_size": {
+    "cell": "300, 120, 1.0, 6 to 10",
+    "kind": "range",
+    "parsed": true,
+    "raw": "6 to 10",
+    "value": {
+      "from": 6,
+      "to": 10
+    }
+  },
+  "ev_ambush_warn_s": {
+    "cell": "300, 120, 1.0, 6 to 10",
+    "kind": "number",
+    "parsed": true,
+    "raw": "1.0",
+    "value": 1
+  },
+  "ev_boss_clear_s": {
+    "cell": "20, 20",
+    "kind": "number",
+    "parsed": true,
+    "raw": "20",
+    "value": 20
+  },
+  "ev_gold_runner_times_s": {
+    "kind": "text",
+    "numbers": [
+      135,
+      480,
+      10,
+      180,
+      510,
+      675,
+      15
+    ],
+    "parsed": false,
+    "raw": "135, 480 (10 minute); 180, 510, 675 (15 minute)",
+    "value": null
+  },
+  "ev_min_gap_s": {
+    "cell": "20, 20",
+    "kind": "number",
+    "parsed": true,
+    "raw": "20",
+    "value": 20
+  },
+  "ev_ring_every_s": {
+    "cell": "240, 150, 2.0, 2, 30 to 48",
+    "kind": "number",
+    "parsed": true,
+    "raw": "150",
+    "value": 150
+  },
+  "ev_ring_first_s": {
+    "cell": "240, 150, 2.0, 2, 30 to 48",
+    "kind": "number",
+    "parsed": true,
+    "raw": "240",
+    "value": 240
+  },
+  "ev_ring_gap_L": {
+    "cell": "240, 150, 2.0, 2, 30 to 48",
+    "kind": "number",
+    "parsed": true,
+    "raw": "2",
+    "value": 2
+  },
+  "ev_ring_size": {
+    "cell": "240, 150, 2.0, 2, 30 to 48",
+    "kind": "range",
+    "parsed": true,
+    "raw": "30 to 48",
+    "value": {
+      "from": 30,
+      "to": 48
+    }
+  },
+  "ev_ring_warn_s": {
+    "cell": "240, 150, 2.0, 2, 30 to 48",
+    "kind": "number",
+    "parsed": true,
+    "raw": "2.0",
+    "value": 2
+  },
+  "ev_stampede_every_s": {
+    "cell": "120, 90, 1.5, 12 to 20",
+    "kind": "number",
+    "parsed": true,
+    "raw": "90",
+    "value": 90
+  },
+  "ev_stampede_first_s": {
+    "cell": "120, 90, 1.5, 12 to 20",
+    "kind": "number",
+    "parsed": true,
+    "raw": "120",
+    "value": 120
+  },
+  "ev_stampede_size": {
+    "cell": "120, 90, 1.5, 12 to 20",
+    "kind": "range",
+    "parsed": true,
+    "raw": "12 to 20",
+    "value": {
+      "from": 12,
+      "to": 20
+    }
+  },
+  "ev_stampede_warn_s": {
+    "cell": "120, 90, 1.5, 12 to 20",
+    "kind": "number",
+    "parsed": true,
+    "raw": "1.5",
+    "value": 1.5
+  },
+  "export_code_format": {
+    "kind": "text",
+    "numbers": [
+      1
+    ],
+    "parsed": false,
+    "raw": "`DK1.<payload>.<check>`",
+    "value": null
+  },
+  "extra_reroll_charges": {
+    "cell": "1, 1",
+    "kind": "number",
+    "parsed": true,
+    "raw": "1",
+    "value": 1
+  },
+  "f_cathedral_beam_cooldown_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1",
+    "unit": "s",
+    "value": 1
+  },
+  "f_cathedral_beam_damage": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "12",
+    "unit": "HP",
+    "value": 12
+  },
+  "f_cathedral_beam_length_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "4.5",
+    "unit": "L",
+    "value": 4.5
+  },
+  "f_cathedral_beam_step_deg": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "60",
+    "unit": "deg",
+    "value": 60
+  },
+  "f_cathedral_beam_width_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.5",
+    "unit": "L",
+    "value": 0.5
+  },
+  "f_cathedral_beams": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "6",
+    "unit": "count",
+    "value": 6
+  },
+  "f_cathedral_smoke_damage": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "6",
+    "unit": "HP",
+    "value": 6
+  },
+  "f_cathedral_smoke_radius_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1.2",
+    "unit": "L",
+    "value": 1.2
+  },
+  "f_cathedral_tick_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.25",
+    "unit": "s",
+    "value": 0.25
+  },
+  "f_comet_blast_damage": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "18",
+    "unit": "HP",
+    "value": 18
+  },
+  "f_comet_blast_radius_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1.3",
+    "unit": "L",
+    "value": 1.3
+  },
+  "f_comet_chain_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "2.1",
+    "unit": "L",
+    "value": 2.1
+  },
+  "f_comet_comet_damage": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "16",
+    "unit": "HP",
+    "value": 16
+  },
+  "f_comet_comet_radius_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.5",
+    "unit": "L",
+    "value": 0.5
+  },
+  "f_comet_period_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1",
+    "unit": "s",
+    "value": 1
+  },
+  "f_comet_push_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.8",
+    "unit": "L",
+    "value": 0.8
+  },
+  "f_frostfire_cooldown_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "2.4",
+    "unit": "s",
+    "value": 2.4
+  },
+  "f_frostfire_damage": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "48",
+    "unit": "HP",
+    "value": 48
+  },
+  "f_frostfire_fire_delay_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.6",
+    "unit": "s",
+    "value": 0.6
+  },
+  "f_frostfire_push_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.8",
+    "unit": "L",
+    "value": 0.8
+  },
+  "f_frostfire_radius_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "2.9",
+    "unit": "L",
+    "value": 2.9
+  },
+  "f_frostfire_shatter_mult": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1.5",
+    "unit": "x",
+    "value": 1.5
+  },
+  "f_stormward_bolt_damage": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "34",
+    "unit": "HP",
+    "value": 34
+  },
+  "f_stormward_cooldown_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "2.4",
+    "unit": "s",
+    "value": 2.4
+  },
+  "f_stormward_count": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "3",
+    "unit": "count",
+    "value": 3
+  },
+  "f_stormward_jump_range_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "2.5",
+    "unit": "L",
+    "value": 2.5
+  },
+  "f_stormward_jump_share": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.7",
+    "unit": "share",
+    "value": 0.7
+  },
+  "f_stormward_jumps": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "2",
+    "unit": "count",
+    "value": 2
+  },
+  "f_stormward_lone_return_total_share": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.10",
+    "unit": "share",
+    "value": 0.1
+  },
+  "f_stormward_root_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1.2",
+    "unit": "s",
+    "value": 1.2
+  },
+  "f_stormward_snap_damage": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "14",
+    "unit": "HP",
+    "value": 14
+  },
+  "f_stormward_snap_radius_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1.2",
+    "unit": "L",
+    "value": 1.2
+  },
+  "f_unbroken_block_every_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1.5",
+    "unit": "s",
+    "value": 1.5
+  },
+  "f_unbroken_cooldown_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1.1",
+    "unit": "s",
+    "value": 1.1
+  },
+  "f_unbroken_couch_damage": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "42",
+    "unit": "HP",
+    "value": 42
+  },
+  "f_unbroken_couch_length_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "6",
+    "unit": "L",
+    "value": 6
+  },
+  "f_unbroken_couch_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.5",
+    "unit": "s",
+    "value": 0.5
+  },
+  "f_unbroken_far_share": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.5",
+    "unit": "share",
+    "value": 0.5
+  },
+  "f_unbroken_jab_damage": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "30",
+    "unit": "HP",
+    "value": 30
+  },
+  "f_unbroken_wave_damage": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "18",
+    "unit": "HP",
+    "value": 18
+  },
+  "f_unbroken_wave_push_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1.2",
+    "unit": "L",
+    "value": 1.2
+  },
+  "f_unbroken_wave_radius_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "2.6",
+    "unit": "L",
+    "value": 2.6
+  },
+  "f_wildhunt_arrow_cooldown_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.7",
+    "unit": "s",
+    "value": 0.7
+  },
+  "f_wildhunt_arrow_damage": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "22",
+    "unit": "HP",
+    "value": 22
+  },
+  "f_wildhunt_arrow_speed_L_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "16",
+    "unit": "L/s",
+    "value": 16
+  },
+  "f_wildhunt_arrows": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "2",
+    "unit": "count",
+    "value": 2
+  },
+  "f_wildhunt_chill_stacks": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1",
+    "unit": "stacks",
+    "value": 1
+  },
+  "f_wildhunt_dive_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "2",
+    "unit": "s",
+    "value": 2
+  },
+  "f_wildhunt_falcon_damage": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "26",
+    "unit": "HP",
+    "value": 26
+  },
+  "f_wildhunt_falcons": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "3",
+    "unit": "count",
+    "value": 3
+  },
+  "f_wildhunt_mark_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "4",
+    "unit": "s",
+    "value": 4
+  },
+  "f_wildhunt_pierce": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "3",
+    "unit": "count",
+    "value": 3
+  },
+  "f_wildhunt_turn_deg_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "360",
+    "unit": "deg/s",
+    "value": 360
+  },
+  "facing_flip_deadzone": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.15",
+    "unit": "ratio",
+    "value": 0.15
+  },
+  "facing_flip_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.10",
+    "unit": "s",
+    "value": 0.1
+  },
+  "ferryman.pocket_beat_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.15 s",
+    "unitInValue": "s",
+    "value": 0.15
+  },
+  "ferryman.pocket_count": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "3",
+    "value": 3
+  },
+  "ferryman.pocket_open_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1.8 s",
+    "unitInValue": "s",
+    "value": 1.8
+  },
+  "ferryman.pocket_radius_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1.4 L",
+    "unitInValue": "L",
+    "value": 1.4
+  },
+  "ferryman.pocket_ring_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "2.9 L",
+    "unitInValue": "L",
+    "value": 2.9
+  },
+  "ferryman.pocket_tell_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1.0 s",
+    "unitInValue": "s",
+    "value": 1
+  },
+  "first_chest_rank_count": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "3",
+    "value": 3
+  },
+  "first_clear_bonus": {
+    "cell": "150, 200",
+    "kind": "number",
+    "parsed": true,
+    "raw": "200",
+    "value": 200
+  },
+  "flashing": {
+    "kind": "word",
+    "parsed": true,
+    "raw": "on",
+    "unit": "enum",
+    "value": "on"
+  },
+  "flow_end_per_min": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "200",
+    "value": 200
+  },
+  "flow_start_per_min": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "40",
+    "value": 40
+  },
+  "food_every_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "70",
+    "value": 70
+  },
+  "food_heal": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "30",
+    "value": 30
+  },
+  "fox.cart_thump.coins": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "5",
+    "value": 5
+  },
+  "fox.headoff.coins": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "5",
+    "value": 5
+  },
+  "fox.headoff_range_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1.5 L",
+    "unitInValue": "L",
+    "value": 1.5
+  },
+  "fox.path_preview_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1.5 s",
+    "unitInValue": "s",
+    "value": 1.5
+  },
+  "fox.spill.coins": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "5",
+    "value": 5
+  },
+  "fox.spill.pouches": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1",
+    "value": 1
+  },
+  "fox.unreachable_max_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0",
+    "value": 0
+  },
+  "frame_cap": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "60",
+    "unit": "fps",
+    "value": 60
+  },
+  "front_surround_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.031 L",
+    "unitInValue": "L",
+    "value": 0.031
+  },
+  "frostbow.rebound_stun_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1.6",
+    "value": 1.6
+  },
+  "frostbow.shard_tell_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.90 s",
+    "unitInValue": "s",
+    "value": 0.9
+  },
+  "full_build_gold": {
+    "cell": "0.10, 25",
+    "kind": "number",
+    "parsed": true,
+    "raw": "25",
+    "value": 25
+  },
+  "full_build_heal": {
+    "cell": "0.10, 25",
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.10",
+    "value": 0.1
+  },
+  "fusion_budget_share": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.75",
+    "unit": "share",
+    "value": 0.75
+  },
+  "gamblers_bones_chest_shift": {
+    "kind": "text",
+    "numbers": [
+      3,
+      1,
+      3,
+      1,
+      5,
+      5,
+      60,
+      32,
+      8
+    ],
+    "parsed": false,
+    "raw": "per rank, 3 points from 1 item to 3 items and 1 point to 5 items (rank 5: 60/32/8)",
+    "value": null
+  },
+  "gamepad_deadzone": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.15",
+    "unit": "ratio",
+    "value": 0.15
+  },
+  "gamepad_prompts": {
+    "kind": "word",
+    "parsed": true,
+    "raw": "auto",
+    "unit": "enum",
+    "value": "auto"
+  },
+  "gamepad_vibration": {
+    "kind": "word",
+    "parsed": true,
+    "raw": "on",
+    "unit": "flag",
+    "value": "on"
+  },
+  "gargoyle.block_crash_open_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "2.0 s",
+    "unitInValue": "s",
+    "value": 2
+  },
+  "gem_edge_px": {
+    "cell": "3, #141018",
+    "kind": "number",
+    "parsed": true,
+    "raw": "3",
+    "value": 3
+  },
+  "gem_edge_rgb": {
+    "cell": "3, #141018",
+    "kind": "colour",
+    "parsed": true,
+    "raw": "#141018",
+    "value": "#141018"
+  },
+  "gem_merge_over": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "400",
+    "value": 400
+  },
+  "gem_tier_breaks": {
+    "kind": "list",
+    "of": "number",
+    "parsed": true,
+    "raw": "2, 9",
+    "shape": "commas",
+    "value": [
+      2,
+      9
+    ]
+  },
+  "giant.pounce.travel_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.30",
+    "value": 0.3
+  },
+  "giant_hp_share": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.8",
+    "value": 0.8
+  },
+  "gold_carrier_share": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.02",
+    "value": 0.02
+  },
+  "gold_kept_on_death": {
+    "cell": "0.75, 10",
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.75",
+    "value": 0.75
+  },
+  "gold_runner_escape_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "20",
+    "value": 20
+  },
+  "goldthief.breach_recovery_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.5 s",
+    "unitInValue": "s",
+    "value": 0.5
+  },
+  "goldthief.breach_strike_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.2 s",
+    "unitInValue": "s",
+    "value": 0.2
+  },
+  "goldthief.burrow_ring_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1.5 L",
+    "unitInValue": "L",
+    "value": 1.5
+  },
+  "goldthief.collapse.coins": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "5",
+    "value": 5
+  },
+  "goldthief.collapse_open_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1.8 s",
+    "unitInValue": "s",
+    "value": 1.8
+  },
+  "goldthief.dive_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1.5 s",
+    "unitInValue": "s",
+    "value": 1.5
+  },
+  "goldthief.plunge_tell_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1.0 s",
+    "unitInValue": "s",
+    "value": 1
+  },
+  "goldthief.sledge_thump.coins": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "5",
+    "value": 5
+  },
+  "goldthief.spill.coins": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "5",
+    "value": 5
+  },
+  "goldthief.spill.pouches": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1",
+    "value": 1
+  },
+  "goldthief.unreachable_max_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1.5 s",
+    "unitInValue": "s",
+    "value": 1.5
+  },
+  "graphics_quality": {
+    "kind": "word",
+    "parsed": true,
+    "raw": "high",
+    "unit": "enum",
+    "value": "high"
+  },
+  "graze": {
+    "cell": "5, 10, 20, 35",
+    "kind": "number",
+    "parsed": true,
+    "raw": "5",
+    "value": 5
+  },
+  "greatroc.gust_close_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1.8 L",
+    "unitInValue": "L",
+    "value": 1.8
+  },
+  "greatroc.gust_len_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "4.0 L",
+    "unitInValue": "L",
+    "value": 4
+  },
+  "greatroc.gust_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1.2 s",
+    "unitInValue": "s",
+    "value": 1.2
+  },
+  "greatroc.stall_open_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "2.0 s",
+    "unitInValue": "s",
+    "value": 2
+  },
+  "hand_size": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "3",
+    "value": 3
+  },
+  "hard_body_control_slow": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.20",
+    "value": 0.2
+  },
+  "hart.bramble.life_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "6.0 s",
+    "unitInValue": "s",
+    "value": 6
+  },
+  "hart.cutoff.open_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1.5 s",
+    "unitInValue": "s",
+    "value": 1.5
+  },
+  "hart.cutoff.range_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "2.0 L",
+    "unitInValue": "L",
+    "value": 2
+  },
+  "hart.spill.coins": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "15",
+    "value": 15
+  },
+  "hart.spill.pouches": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0",
+    "value": 0
+  },
+  "heavy": {
+    "cell": "5, 10, 20, 35",
+    "kind": "number",
+    "parsed": true,
+    "raw": "20",
+    "value": 20
+  },
+  "herald.stilt_gap_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1.2 L",
+    "unitInValue": "L",
+    "value": 1.2
+  },
+  "herald.topple_open_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "2.0 s",
+    "unitInValue": "s",
+    "value": 2
+  },
+  "hierarch.align_every_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "5.0 s",
+    "unitInValue": "s",
+    "value": 5
+  },
+  "hierarch.broken_open_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "2.0 s",
+    "unitInValue": "s",
+    "value": 2
+  },
+  "hierarch.inside_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1.5 L",
+    "unitInValue": "L",
+    "value": 1.5
+  },
+  "hierarch.post_offset_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.75 L",
+    "unitInValue": "L",
+    "value": 0.75
+  },
+  "hierarch.square_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "3.0 L",
+    "unitInValue": "L",
+    "value": 3
+  },
+  "highlight_enemy_attacks": {
+    "kind": "word",
+    "parsed": true,
+    "raw": "off",
+    "unit": "flag",
+    "value": "off"
+  },
+  "hit": {
+    "cell": "5, 10, 20, 35",
+    "kind": "number",
+    "parsed": true,
+    "raw": "10",
+    "value": 10
+  },
+  "horsethief.coffer_thump.coins": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "5",
+    "value": 5
+  },
+  "horsethief.pinned_open_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "2.0 s",
+    "unitInValue": "s",
+    "value": 2
+  },
+  "horsethief.shadow_length_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "3.0 L",
+    "unitInValue": "L",
+    "value": 3
+  },
+  "horsethief.shadow_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "3.0 s",
+    "unitInValue": "s",
+    "value": 3
+  },
+  "horsethief.spill.coins": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "5",
+    "value": 5
+  },
+  "horsethief.spill.pouches": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1",
+    "value": 1
+  },
+  "horsethief.unreachable_max_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0",
+    "value": 0
+  },
+  "hp_boss": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "2,200",
+    "value": 2200
+  },
+  "hp_clock_growth": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.70",
+    "value": 0.7
+  },
+  "hp_elite": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "650",
+    "value": 650
+  },
+  "hp_fodder": {
+    "cell": "8, 20, 45, 110",
+    "kind": "number",
+    "parsed": true,
+    "raw": "8",
+    "value": 8
+  },
+  "hp_heavy": {
+    "cell": "8, 20, 45, 110",
+    "kind": "number",
+    "parsed": true,
+    "raw": "110",
+    "value": 110
+  },
+  "hp_light": {
+    "cell": "8, 20, 45, 110",
+    "kind": "number",
+    "parsed": true,
+    "raw": "20",
+    "value": 20
+  },
+  "hp_lord": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "20,000",
+    "value": 20000
+  },
+  "hp_medium": {
+    "cell": "8, 20, 45, 110",
+    "kind": "number",
+    "parsed": true,
+    "raw": "45",
+    "value": 45
+  },
+  "hud_status_chip_pt": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "16.0",
+    "unit": "pt",
+    "value": 16
+  },
+  "huntmistress.stake_count": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "2",
+    "value": 2
+  },
+  "huntmistress.stake_diameter_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.35 L",
+    "unitInValue": "L",
+    "value": 0.35
+  },
+  "huntmistress.stake_life_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "4.0 s",
+    "unitInValue": "s",
+    "value": 4
+  },
+  "huntmistress.stake_open_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1.4 s",
+    "unitInValue": "s",
+    "value": 1.4
+  },
+  "hydra.acid.life_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "3.0 s",
+    "unitInValue": "s",
+    "value": 3
+  },
+  "hydra.acid.open_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1.8 s",
+    "unitInValue": "s",
+    "value": 1.8
+  },
+  "hydra.acid.radius_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.60 L",
+    "unitInValue": "L",
+    "value": 0.6
+  },
+  "hydra.fallback.retreat_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "4.0",
+    "value": 4
+  },
+  "key_bindings": {
+    "kind": "word",
+    "parsed": true,
+    "raw": "defaults",
+    "unit": "map",
+    "value": "defaults"
+  },
+  "key_remap_enabled": {
+    "kind": "word",
+    "parsed": true,
+    "raw": "on",
+    "unit": "flag",
+    "value": "on"
+  },
+  "keyboard_socd_mode": {
+    "kind": "word",
+    "parsed": true,
+    "raw": "last_input",
+    "unit": "enum",
+    "value": "last_input"
+  },
+  "kill_heal_cap_per_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.15",
+    "value": 0.15
+  },
+  "knight_health": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "100",
+    "value": 100
+  },
+  "knight_regen_per_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0",
+    "value": 0
+  },
+  "knight_ride_speed_L_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "4.0 L per second",
+    "unitInValue": "L per second",
+    "value": 4
+  },
+  "land_count_step": {
+    "cell": "0.02, 0.03",
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.03",
+    "value": 0.03
+  },
+  "land_dmg_step": {
+    "cell": "0.03, 0.07",
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.07",
+    "value": 0.07
+  },
+  "land_gold_step": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.25",
+    "value": 0.25
+  },
+  "land_hp_step": {
+    "cell": "0.09, 0.15",
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.15",
+    "value": 0.15
+  },
+  "land_rule_damage_share": {
+    "kind": "text",
+    "numbers": [
+      0,
+      0.03,
+      0.06,
+      0.03,
+      0.06,
+      0.06,
+      0.03,
+      0.04,
+      1,
+      3
+    ],
+    "parsed": false,
+    "raw": "0, 0.03, 0.06, 0.03, 0.06, 0.06, 0.03, 0.04 by land; half on levels 1 to 3",
+    "value": null
+  },
+  "language": {
+    "kind": "word",
+    "parsed": true,
+    "raw": "en",
+    "unit": "code",
+    "value": "en"
+  },
+  "last_boss_hp_mult_l12": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1.35",
+    "value": 1.35
+  },
+  "last_boss_payout_levels": {
+    "cell": "1.5, 1.0, 1.0",
+    "kind": "number",
+    "parsed": true,
+    "raw": "1.0",
+    "value": 1
+  },
+  "level_count_step": {
+    "cell": "0.02, 0.03",
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.02",
+    "value": 0.02
+  },
+  "level_dmg_step": {
+    "cell": "0.03, 0.07",
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.03",
+    "value": 0.03
+  },
+  "level_hp_step": {
+    "cell": "0.09, 0.15",
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.09",
+    "value": 0.09
+  },
+  "level_length_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "600",
+    "value": 600
+  },
+  "loot_catch_share": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.7",
+    "value": 0.7
+  },
+  "lord_alive_min_end": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "140",
+    "value": 140
+  },
+  "lord_arrival_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "900 s",
+    "unitInValue": "s",
+    "value": 900
+  },
+  "lord_attack_every_s": {
+    "cell": "3.0, 3.2, 2.85",
+    "kind": "number",
+    "parsed": true,
+    "raw": "3.2",
+    "value": 3.2
+  },
+  "lord_attack_every_s_land8": {
+    "cell": "3.0, 3.2, 2.85",
+    "kind": "number",
+    "parsed": true,
+    "raw": "2.85",
+    "value": 2.85
+  },
+  "lord_clear_bonus": {
+    "cell": "300, 400",
+    "kind": "number",
+    "parsed": true,
+    "raw": "300",
+    "value": 300
+  },
+  "lord_crowd_land_mult": {
+    "kind": "columns",
+    "parsed": true,
+    "raw": {
+      "Land 4": "1.00",
+      "Land 5": "1.00",
+      "Land 6": "1.00",
+      "Land 7": "1.00",
+      "Land 8": "1.00"
+    },
+    "value": {
+      "Land 4": 1,
+      "Land 5": 1,
+      "Land 6": 1,
+      "Land 7": 1,
+      "Land 8": 1
+    }
+  },
+  "lord_death_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "3.0 s",
+    "unitInValue": "s",
+    "value": 3
+  },
+  "lord_entry_warning_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "3.0 s",
+    "unitInValue": "s",
+    "value": 3
+  },
+  "lord_first_clear_bonus": {
+    "cell": "300, 400",
+    "kind": "number",
+    "parsed": true,
+    "raw": "400",
+    "value": 400
+  },
+  "lord_flow_end_per_min": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "210",
+    "value": 210
+  },
+  "lord_helper_clearance_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "2 L",
+    "unitInValue": "L",
+    "value": 2
+  },
+  "lord_helper_lifetime_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "9.0 s",
+    "unitInValue": "s",
+    "value": 9
+  },
+  "lord_hit_grace_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.75 s",
+    "unitInValue": "s",
+    "value": 0.75
+  },
+  "lord_hit_land_mult": {
+    "kind": "columns",
+    "parsed": true,
+    "raw": {
+      "Land 4": "1.30",
+      "Land 5": "1.22",
+      "Land 6": "1.17",
+      "Land 7": "1.30",
+      "Land 8": "1.04"
+    },
+    "value": {
+      "Land 4": 1.3,
+      "Land 5": 1.22,
+      "Land 6": 1.17,
+      "Land 7": 1.3,
+      "Land 8": 1.04
+    }
+  },
+  "lord_hp_land_mult": {
+    "kind": "list",
+    "of": "number",
+    "parsed": true,
+    "raw": "1.096, 1.108, 1.000, 1.068, 1.102, 1.142, 1.023, 1.191 by land",
+    "shape": "commas",
+    "unitsInValue": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "by land"
+    ],
+    "value": [
+      1.096,
+      1.108,
+      1,
+      1.068,
+      1.102,
+      1.142,
+      1.023,
+      1.191
+    ]
+  },
+  "lord_kill_target_s": {
+    "kind": "list",
+    "of": "number",
+    "parsed": true,
+    "raw": "130, 135, 130, 155, 145, 160, 150, 180 by land",
+    "shape": "commas",
+    "unitsInValue": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "by land"
+    ],
+    "value": [
+      130,
+      135,
+      130,
+      155,
+      145,
+      160,
+      150,
+      180
+    ]
+  },
+  "lord_land_step": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.0",
+    "value": 0
+  },
+  "lord_level_length_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "900",
+    "value": 900
+  },
+  "lord_moving_head_depth_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.7",
+    "unit": "L",
+    "value": 0.7
+  },
+  "lord_no_damage_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "7",
+    "value": 7
+  },
+  "lord_payout_levels": {
+    "cell": "1.5, 1.0, 1.0",
+    "kind": "number",
+    "parsed": true,
+    "raw": "1.0",
+    "value": 1
+  },
+  "lord_phase_break_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "2.0 s",
+    "unitInValue": "s",
+    "value": 2
+  },
+  "lord_phases": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "3",
+    "value": 3
+  },
+  "lord_wave_dmg_land_mult": {
+    "kind": "columns",
+    "parsed": true,
+    "raw": {
+      "Land 4": "1.05",
+      "Land 5": "1.06",
+      "Land 6": "1.08",
+      "Land 7": "1.08",
+      "Land 8": "1.08"
+    },
+    "value": {
+      "Land 4": 1.05,
+      "Land 5": 1.06,
+      "Land 6": 1.08,
+      "Land 7": 1.08,
+      "Land 8": 1.08
+    }
+  },
+  "luck_chest_shift_cap": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "20 percentage points",
+    "unitInValue": "percentage points",
+    "value": 20
+  },
+  "mammoth.crew_window_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1.5",
+    "value": 1.5
+  },
+  "mammoth.platform_stagger_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1.5",
+    "value": 1.5
+  },
+  "mark_paint_outset_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.47",
+    "unit": "L",
+    "value": 0.47
+  },
+  "mark_state": {
+    "kind": "text",
+    "numbers": [],
+    "parsed": false,
+    "raw": "`live` or `preview`",
+    "value": null
+  },
+  "marksman.burst.gap_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.5",
+    "value": 0.5
+  },
+  "marksman.burst.tell_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.9",
+    "value": 0.9
+  },
+  "marksman.fallback.tell_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.9",
+    "value": 0.9
+  },
+  "marksman.fan.angle_deg": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "40",
+    "value": 40
+  },
+  "marksman.fan.tell_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.9",
+    "value": 0.9
+  },
+  "marksman.keep_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "4.5",
+    "value": 4.5
+  },
+  "marksman.wall.fan_deg": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "120",
+    "value": 120
+  },
+  "marksman.wall.gap_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "2.1",
+    "value": 2.1
+  },
+  "marksman.wall.gap_fit_min_range_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "2.5",
+    "value": 2.5
+  },
+  "marksman.wall.gap_lines_over": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "2",
+    "value": 2
+  },
+  "marksman.wall.slots": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "12",
+    "value": 12
+  },
+  "marksman.wall.tell_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1.2",
+    "value": 1.2
+  },
+  "marshal.aura_radius_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "3.0",
+    "value": 3
+  },
+  "marshal.isolate_open_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1.8",
+    "value": 1.8
+  },
+  "marshal.isolate_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1.0 s",
+    "unitInValue": "s",
+    "value": 1
+  },
+  "marshal.rift_life_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "3.0",
+    "value": 3
+  },
+  "marshal.rift_tell_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.90",
+    "value": 0.9
+  },
+  "matriarch.breath_interrupt_open_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1.8",
+    "value": 1.8
+  },
+  "matriarch.s3_tell_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1.0",
+    "value": 1
+  },
+  "mortarman.box_radius_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "3.0",
+    "value": 3
+  },
+  "mortarman.boxed_open_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1.8",
+    "value": 1.8
+  },
+  "mortarman.spike_life_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "4.0",
+    "value": 4
+  },
+  "mouse_control_mode": {
+    "kind": "word",
+    "parsed": true,
+    "raw": "off",
+    "unit": "enum",
+    "value": "off"
+  },
+  "mouse_steer_deadzone_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.50",
+    "unit": "L",
+    "value": 0.5
+  },
+  "mouse_steer_full_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1.50",
+    "unit": "L",
+    "value": 1.5
+  },
+  "mouse_steer_hold_required": {
+    "kind": "word",
+    "parsed": true,
+    "raw": "off",
+    "unit": "flag",
+    "value": "off"
+  },
+  "mutation_cc_cap": {
+    "kind": "list",
+    "of": "number",
+    "parsed": true,
+    "raw": "0.30, 0.75, 0.75",
+    "shape": "commas",
+    "value": [
+      0.3,
+      0.75,
+      0.75
+    ]
+  },
+  "mutation_damage_cap": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.25 of nominal current crowd weapon DPS",
+    "unitInValue": "of nominal current crowd weapon DPS",
+    "value": 0.25
+  },
+  "mutation_dps_reference": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "17 HP",
+    "unitInValue": "HP",
+    "value": 17
+  },
+  "mutation_fire_trail_cadence": {
+    "kind": "list",
+    "of": "number",
+    "parsed": true,
+    "raw": "(0.25 stamp s, 0.50 tick s, 0.50 minimum actual travel L/s, 1.00 Burn re-entry rearm s)",
+    "shape": "tuple",
+    "unitsInValue": [
+      "stamp s",
+      "tick s",
+      "minimum actual travel L/s",
+      "Burn re-entry rearm s"
+    ],
+    "value": [
+      0.25,
+      0.5,
+      0.5,
+      1
+    ]
+  },
+  "mutation_heal_cap_per_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.25",
+    "value": 0.25
+  },
+  "mutation_reach_mult_bounds": {
+    "kind": "list",
+    "of": "number",
+    "parsed": true,
+    "raw": "(0.75, 1.25)",
+    "shape": "tuple",
+    "value": [
+      0.75,
+      1.25
+    ]
+  },
+  "mutation_stage_share": {
+    "kind": "list",
+    "of": "number",
+    "parsed": true,
+    "raw": "(0.03, 0.06, 0.10)",
+    "shape": "tuple",
+    "value": [
+      0.03,
+      0.06,
+      0.1
+    ]
+  },
+  "offscreen_arrows": {
+    "kind": "word",
+    "parsed": true,
+    "raw": "on",
+    "unit": "flag",
+    "value": "on"
+  },
+  "ogre.turn_step_deg": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "30",
+    "value": 30
+  },
+  "ogre.wrongfoot_open_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1.8 s",
+    "unitInValue": "s",
+    "value": 1.8
+  },
+  "ogre.wrongfoot_turn_deg": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "90",
+    "value": 90
+  },
+  "ogre.wrongfoot_window_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1.0 s",
+    "unitInValue": "s",
+    "value": 1
+  },
+  "open_bonus_boss": {
+    "cell": "0.50, 0.50, 0.50",
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.50",
+    "value": 0.5
+  },
+  "open_bonus_giant": {
+    "cell": "0.50, 0.50, 0.50",
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.50",
+    "value": 0.5
+  },
+  "open_bonus_lord": {
+    "cell": "0.50, 0.50, 0.50",
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.50",
+    "value": 0.5
+  },
+  "open_time_share_boss": {
+    "cell": "0.18; 0.133, 0.110, 0.109, 0.088, 0.089, 0.078, 0.087, 0.074 by land",
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.18",
+    "value": 0.18
+  },
+  "open_time_share_lord": {
+    "cell": "0.18; 0.133, 0.110, 0.109, 0.088, 0.089, 0.078, 0.087, 0.074 by land",
+    "kind": "list",
+    "of": "number",
+    "parsed": true,
+    "raw": "0.133, 0.110, 0.109, 0.088, 0.089, 0.078, 0.087, 0.074 by land",
+    "shape": "commas",
+    "unitsInValue": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "by land"
+    ],
+    "value": [
+      0.133,
+      0.11,
+      0.109,
+      0.088,
+      0.089,
+      0.078,
+      0.087,
+      0.074
+    ]
+  },
+  "overlay_safety_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.4",
+    "value": 0.4
+  },
+  "owl.drop.obstacle_length_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "2.0",
+    "value": 2
+  },
+  "owl.feather.bank_step_deg": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "23",
+    "value": 23
+  },
+  "owl.feather.count": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "6",
+    "value": 6
+  },
+  "owl.feather.counter_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.60 s",
+    "unitInValue": "s",
+    "value": 0.6
+  },
+  "owl.feather.open_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1.6 s",
+    "unitInValue": "s",
+    "value": 1.6
+  },
+  "owl.feather.tell_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.9 s",
+    "unitInValue": "s",
+    "value": 0.9
+  },
+  "owl.feather.travel_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.3 s",
+    "unitInValue": "s",
+    "value": 0.3
+  },
+  "owl.feather.width_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.25 L",
+    "unitInValue": "L",
+    "value": 0.25
+  },
+  "pause_on_focus_loss": {
+    "kind": "word",
+    "parsed": true,
+    "raw": "on",
+    "unit": "flag",
+    "value": "on"
+  },
+  "pickup_collect_radius_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.40",
+    "unit": "L",
+    "value": 0.4
+  },
+  "pickup_pull_speed_L_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "10.0",
+    "unit": "L/s",
+    "value": 10
+  },
+  "pickup_reach_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1.5",
+    "unit": "L",
+    "value": 1.5
+  },
+  "post_boss_dip": {
+    "cell": "30, 0.6",
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.6",
+    "value": 0.6
+  },
+  "post_boss_dip_s": {
+    "cell": "30 s, x0.6",
+    "kind": "number",
+    "parsed": true,
+    "raw": "30 s",
+    "unitInValue": "s",
+    "value": 30
+  },
+  "pouch": {
+    "cell": "1, 10, 50",
+    "kind": "number",
+    "parsed": true,
+    "raw": "10",
+    "value": 10
+  },
+  "pre_boss_ramp": {
+    "cell": "45, 1.2",
+    "kind": "number",
+    "parsed": true,
+    "raw": "1.2",
+    "value": 1.2
+  },
+  "pre_boss_ramp_s": {
+    "cell": "45 s, x1.2",
+    "kind": "number",
+    "parsed": true,
+    "raw": "45 s",
+    "unitInValue": "s",
+    "value": 45
+  },
+  "price_armour_sets": {
+    "kind": "text",
+    "numbers": [
+      600,
+      1500,
+      100,
+      1500
+    ],
+    "parsed": false,
+    "raw": "600 to 1,500 by 100, last three 1,500",
+    "value": null
+  },
+  "price_banner": {
+    "cell": "200, 400, 300",
+    "kind": "number",
+    "parsed": true,
+    "raw": "200",
+    "value": 200
+  },
+  "price_card_frame": {
+    "cell": "200, 400, 300",
+    "kind": "number",
+    "parsed": true,
+    "raw": "400",
+    "value": 400
+  },
+  "price_dye": {
+    "cell": "250, 400",
+    "kind": "number",
+    "parsed": true,
+    "raw": "250",
+    "value": 250
+  },
+  "price_finish_dye": {
+    "cell": "250, 400",
+    "kind": "number",
+    "parsed": true,
+    "raw": "400",
+    "value": 400
+  },
+  "price_found_weapon_base": {
+    "cell": "400, 150",
+    "kind": "number",
+    "parsed": true,
+    "raw": "400",
+    "value": 400
+  },
+  "price_found_weapon_step": {
+    "cell": "400, 150",
+    "kind": "number",
+    "parsed": true,
+    "raw": "150",
+    "value": 150
+  },
+  "price_horse_cloth": {
+    "cell": "200, 400, 300",
+    "kind": "number",
+    "parsed": true,
+    "raw": "300",
+    "value": 300
+  },
+  "price_per_rank": {
+    "kind": "text",
+    "numbers": [
+      0.2,
+      2,
+      3,
+      4.2,
+      5.6,
+      15
+    ],
+    "parsed": false,
+    "raw": "base x weight of the rank; weights 0.2, 2.0, 3.0, 4.2, 5.6 (they add up to 15, as base x rank did)",
+    "value": null
+  },
+  "price_starter_weapon": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "200",
+    "value": 200
+  },
+  "prop_density_per_100L2": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.70",
+    "unit": "count",
+    "value": 0.7
+  },
+  "prop_medium_radius_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1.00",
+    "unit": "L",
+    "value": 1
+  },
+  "prop_min_gap_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "3.5",
+    "unit": "L",
+    "value": 3.5
+  },
+  "prop_small_radius_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.55",
+    "unit": "L",
+    "value": 0.55
+  },
+  "prop_start_clear_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "5.0",
+    "unit": "L",
+    "value": 5
+  },
+  "purse": {
+    "cell": "1, 10, 50",
+    "kind": "number",
+    "parsed": true,
+    "raw": "50",
+    "value": 50
+  },
+  "quarrel.crank_wind_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1.0 s",
+    "unitInValue": "s",
+    "value": 1
+  },
+  "quarrel.jam_open_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1.5 s",
+    "unitInValue": "s",
+    "value": 1.5
+  },
+  "quarter_bonus": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "25",
+    "value": 25
+  },
+  "quarter_bonus_marks": {
+    "kind": "text",
+    "numbers": [
+      2,
+      30,
+      5,
+      0,
+      7,
+      30,
+      10,
+      3,
+      45,
+      7,
+      30,
+      11,
+      15
+    ],
+    "parsed": false,
+    "raw": "a quarter, a half and three quarters of the level's length: 2:30, 5:00, 7:30 (10 minute levels); 3:45, 7:30, 11:15 (lord levels)",
+    "value": null
+  },
+  "queen.meal.cone_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "2.4 L",
+    "unitInValue": "L",
+    "value": 2.4
+  },
+  "queen.meal.cone_deg": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "70",
+    "value": 70
+  },
+  "queen.meal.open_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "2.0 s",
+    "unitInValue": "s",
+    "value": 2
+  },
+  "queen.meal.plain_recovery_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.60 s",
+    "unitInValue": "s",
+    "value": 0.6
+  },
+  "queen.meal.scent_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "3.2 L",
+    "unitInValue": "L",
+    "value": 3.2
+  },
+  "queen.meal.strike_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.50 s",
+    "unitInValue": "s",
+    "value": 0.5
+  },
+  "queen.meal.tell_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1.4 s",
+    "unitInValue": "s",
+    "value": 1.4
+  },
+  "quick_chests": {
+    "kind": "word",
+    "parsed": true,
+    "raw": "off",
+    "unit": "flag",
+    "value": "off"
+  },
+  "quiver_extra_hit_share": {
+    "kind": "list",
+    "of": "number",
+    "parsed": true,
+    "raw": "(50%, 55%, 55%, 60%, 60%)",
+    "shape": "tuple",
+    "unitsInValue": [
+      "%",
+      "%",
+      "%",
+      "%",
+      "%"
+    ],
+    "value": [
+      50,
+      55,
+      55,
+      60,
+      60
+    ]
+  },
+  "quiver_extra_same_target_cap": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1",
+    "value": 1
+  },
+  "rally_speed_classes_up": {
+    "cell": "1, Hit",
+    "kind": "number",
+    "parsed": true,
+    "raw": "1",
+    "value": 1
+  },
+  "rally_strike_class": {
+    "cell": "1, Hit",
+    "kind": "word",
+    "parsed": true,
+    "raw": "Hit",
+    "value": "Hit"
+  },
+  "rank_cap": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "5",
+    "value": 5
+  },
+  "reach_share_per_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.20",
+    "value": 0.2
+  },
+  "reduce_motion": {
+    "kind": "word",
+    "parsed": true,
+    "raw": "auto",
+    "unit": "flag",
+    "value": "auto"
+  },
+  "relic_barding": {
+    "kind": "columns",
+    "parsed": true,
+    "raw": {
+      "Rank 1": "1",
+      "Rank 2": "2",
+      "Rank 3": "3",
+      "Rank 4": "4",
+      "Rank 5": "5"
+    },
+    "unit": "HP off incoming hits",
+    "value": {
+      "Rank 1": 1,
+      "Rank 2": 2,
+      "Rank 3": 3,
+      "Rank 4": 4,
+      "Rank 5": 5
+    }
+  },
+  "relic_fletching": {
+    "kind": "columns",
+    "parsed": true,
+    "raw": {
+      "Rank 1": "12 / 1",
+      "Rank 2": "24 / 1",
+      "Rank 3": "36 / 2",
+      "Rank 4": "48 / 2",
+      "Rank 5": "60 / 3"
+    },
+    "unit": "% flight speed / extra enemies a finite-pierce projectile can pass",
+    "value": {
+      "Rank 1": [
+        12,
+        1
+      ],
+      "Rank 2": [
+        24,
+        1
+      ],
+      "Rank 3": [
+        36,
+        2
+      ],
+      "Rank 4": [
+        48,
+        2
+      ],
+      "Rank 5": [
+        60,
+        3
+      ]
+    }
+  },
+  "relic_gamblers_bones": {
+    "kind": "columns",
+    "parsed": true,
+    "raw": {
+      "Rank 1": "2 / 3 / 1",
+      "Rank 2": "4 / 6 / 2",
+      "Rank 3": "6 / 9 / 3",
+      "Rank 4": "8 / 12 / 4",
+      "Rank 5": "10 / 15 / 5"
+    },
+    "unit": "Percentage points to crit chance / single-to-three / single-to-five chest shifts",
+    "value": {
+      "Rank 1": [
+        2,
+        3,
+        1
+      ],
+      "Rank 2": [
+        4,
+        6,
+        2
+      ],
+      "Rank 3": [
+        6,
+        9,
+        3
+      ],
+      "Rank 4": [
+        8,
+        12,
+        4
+      ],
+      "Rank 5": [
+        10,
+        15,
+        5
+      ]
+    }
+  },
+  "relic_gilded_spurs": {
+    "kind": "columns",
+    "parsed": true,
+    "raw": {
+      "Rank 1": "2.5",
+      "Rank 2": "5",
+      "Rank 3": "7.5",
+      "Rank 4": "10",
+      "Rank 5": "12.5"
+    },
+    "unit": "% mount speed before the cap",
+    "value": {
+      "Rank 1": 2.5,
+      "Rank 2": 5,
+      "Rank 3": 7.5,
+      "Rank 4": 10,
+      "Rank 5": 12.5
+    }
+  },
+  "relic_grimoire": {
+    "kind": "columns",
+    "parsed": true,
+    "raw": {
+      "Rank 1": "8",
+      "Rank 2": "16",
+      "Rank 3": "24",
+      "Rank 4": "32",
+      "Rank 5": "40"
+    },
+    "unit": "% linear radius, length or width where an attack opts in",
+    "value": {
+      "Rank 1": 8,
+      "Rank 2": 16,
+      "Rank 3": 24,
+      "Rank 4": 32,
+      "Rank 5": 40
+    }
+  },
+  "relic_hourglass": {
+    "kind": "columns",
+    "parsed": true,
+    "raw": {
+      "Rank 1": "6",
+      "Rank 2": "12",
+      "Rank 3": "18",
+      "Rank 4": "24",
+      "Rank 5": "30"
+    },
+    "unit": "% attack rate, not % off the timer",
+    "value": {
+      "Rank 1": 6,
+      "Rank 2": 12,
+      "Rank 3": 18,
+      "Rank 4": 24,
+      "Rank 5": 30
+    }
+  },
+  "relic_lodestone": {
+    "kind": "columns",
+    "parsed": true,
+    "raw": {
+      "Rank 1": "20",
+      "Rank 2": "40",
+      "Rank 3": "60",
+      "Rank 4": "80",
+      "Rank 5": "100"
+    },
+    "unit": "% automatic pickup radius for gems and gold",
+    "value": {
+      "Rank 1": 20,
+      "Rank 2": 40,
+      "Rank 3": 60,
+      "Rank 4": 80,
+      "Rank 5": 100
+    }
+  },
+  "relic_quiver": {
+    "kind": "columns",
+    "parsed": true,
+    "raw": {
+      "Rank 1": "1",
+      "Rank 2": "1",
+      "Rank 3": "2",
+      "Rank 4": "2",
+      "Rank 5": "3"
+    },
+    "unit": "Extra eligible projectiles, birds or stones per primary cycle",
+    "value": {
+      "Rank 1": 1,
+      "Rank 2": 1,
+      "Rank 3": 2,
+      "Rank 4": 2,
+      "Rank 5": 3
+    }
+  },
+  "relic_reliquary": {
+    "kind": "columns",
+    "parsed": true,
+    "raw": {
+      "Rank 1": "10",
+      "Rank 2": "20",
+      "Rank 3": "30",
+      "Rank 4": "40",
+      "Rank 5": "50"
+    },
+    "unit": "% duration of eligible weapon effects and armed traps",
+    "value": {
+      "Rank 1": 10,
+      "Rank 2": 20,
+      "Rank 3": 30,
+      "Rank 4": 40,
+      "Rank 5": 50
+    }
+  },
+  "relic_scholars_crown": {
+    "kind": "columns",
+    "parsed": true,
+    "raw": {
+      "Rank 1": "5",
+      "Rank 2": "10",
+      "Rank 3": "15",
+      "Rank 4": "20",
+      "Rank 5": "25"
+    },
+    "unit": "% XP credited from gems, including fight payout",
+    "value": {
+      "Rank 1": 5,
+      "Rank 2": 10,
+      "Rank 3": 15,
+      "Rank 4": 20,
+      "Rank 5": 25
+    }
+  },
+  "relic_trolls_heart": {
+    "kind": "columns",
+    "parsed": true,
+    "raw": {
+      "Rank 1": "10 / 0.10",
+      "Rank 2": "20 / 0.20",
+      "Rank 3": "30 / 0.30",
+      "Rank 4": "40 / 0.40",
+      "Rank 5": "50 / 0.50"
+    },
+    "unit": "% maximum health / HP regenerated per s",
+    "value": {
+      "Rank 1": [
+        10,
+        0.1
+      ],
+      "Rank 2": [
+        20,
+        0.2
+      ],
+      "Rank 3": [
+        30,
+        0.3
+      ],
+      "Rank 4": [
+        40,
+        0.4
+      ],
+      "Rank 5": [
+        50,
+        0.5
+      ]
+    }
+  },
+  "relic_whetstone": {
+    "kind": "columns",
+    "parsed": true,
+    "raw": {
+      "Rank 1": "8",
+      "Rank 2": "16",
+      "Rank 3": "24",
+      "Rank 4": "32",
+      "Rank 5": "40"
+    },
+    "unit": "% outgoing base damage",
+    "value": {
+      "Rank 1": 8,
+      "Rank 2": 16,
+      "Rank 3": 24,
+      "Rank 4": 32,
+      "Rank 5": 40
+    }
+  },
+  "revive_boss_rest_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "2.0",
+    "value": 2
+  },
+  "revive_charges": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1",
+    "value": 1
+  },
+  "revive_health": {
+    "cell": "0.50, 2.0",
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.50",
+    "value": 0.5
+  },
+  "revive_push_distance_l": {
+    "cell": "3.0, 2.0",
+    "kind": "number",
+    "parsed": true,
+    "raw": "2.0",
+    "value": 2
+  },
+  "revive_push_radius_l": {
+    "cell": "3.0, 2.0",
+    "kind": "number",
+    "parsed": true,
+    "raw": "3.0",
+    "value": 3
+  },
+  "revive_safety_s": {
+    "cell": "0.50, 2.0",
+    "kind": "number",
+    "parsed": true,
+    "raw": "2.0",
+    "value": 2
+  },
+  "rider_accel_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.08",
+    "unit": "s",
+    "value": 0.08
+  },
+  "rider_body_radius_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.36",
+    "unit": "L",
+    "value": 0.36
+  },
+  "rider_heavy_block_mult": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.55",
+    "unit": "mult",
+    "value": 0.55
+  },
+  "rider_hit_push_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.00",
+    "unit": "L",
+    "value": 0
+  },
+  "rider_hit_recoil_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.18",
+    "unit": "L",
+    "value": 0.18
+  },
+  "rider_hit_recoil_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.12",
+    "unit": "s",
+    "value": 0.12
+  },
+  "rider_hurt_radius_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.32",
+    "unit": "L",
+    "value": 0.32
+  },
+  "rider_small_crowd_floor": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.75",
+    "unit": "mult",
+    "value": 0.75
+  },
+  "rider_small_crowd_mult": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.92",
+    "unit": "mult",
+    "value": 0.92
+  },
+  "rider_stop_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.06",
+    "unit": "s",
+    "value": 0.06
+  },
+  "rider_turn_instant": {
+    "kind": "word",
+    "parsed": true,
+    "raw": "on",
+    "unit": "flag",
+    "value": "on"
+  },
+  "right_stick_facing": {
+    "kind": "word",
+    "parsed": true,
+    "raw": "off",
+    "unit": "flag",
+    "value": "off"
+  },
+  "run_checkpoint_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "10",
+    "value": 10
+  },
+  "runner.burst_every_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "5.0",
+    "value": 5
+  },
+  "runner.caltrop.spacing_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1.2",
+    "value": 1.2
+  },
+  "runner.dread_chest": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "5",
+    "value": 5
+  },
+  "runner.escape_payout_levels": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.75",
+    "value": 0.75
+  },
+  "runner.escape_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "30 s",
+    "unitInValue": "s",
+    "value": 30
+  },
+  "runner.gore.tell_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.9",
+    "value": 0.9
+  },
+  "runner.gore.travel_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.6",
+    "value": 0.6
+  },
+  "runner.opening_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1.5",
+    "value": 1.5
+  },
+  "runner.spill_every_share": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.2",
+    "value": 0.2
+  },
+  "runner.trail_gold_cap": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "120",
+    "value": 120
+  },
+  "runner_chest_min": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "3",
+    "value": 3
+  },
+  "safety_after_hit_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.50 s",
+    "unitInValue": "s",
+    "value": 0.5
+  },
+  "sandkhan.fork_open_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "2.0 s",
+    "unitInValue": "s",
+    "value": 2
+  },
+  "sandkhan.fork_trail_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1.6 s",
+    "unitInValue": "s",
+    "value": 1.6
+  },
+  "sandkhan.fork_window_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "4.0 s",
+    "unitInValue": "s",
+    "value": 4
+  },
+  "scorpion.spray_open_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "2.0 s",
+    "unitInValue": "s",
+    "value": 2
+  },
+  "scorpion.spray_tell_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.9 s",
+    "unitInValue": "s",
+    "value": 0.9
+  },
+  "screen_shake_pct": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "100",
+    "unit": "%",
+    "value": 100
+  },
+  "sentinel.graft.open_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1.8 s",
+    "unitInValue": "s",
+    "value": 1.8
+  },
+  "sentinel.graft.reach_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1.5 L",
+    "unitInValue": "L",
+    "value": 1.5
+  },
+  "sentinel.graft.seam_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1.6 L",
+    "unitInValue": "L",
+    "value": 1.6
+  },
+  "sentinel.graft.tell_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1.4 s",
+    "unitInValue": "s",
+    "value": 1.4
+  },
+  "seraph.guard_range_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1.2 L",
+    "unitInValue": "L",
+    "value": 1.2
+  },
+  "seraph.reach_open_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "2.0 s",
+    "unitInValue": "s",
+    "value": 2
+  },
+  "shot_body_max_len_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.50",
+    "unit": "L",
+    "value": 0.5
+  },
+  "shot_clear_radius_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.45",
+    "unit": "L",
+    "value": 0.45
+  },
+  "shot_fit_tolerance_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.04",
+    "unit": "L",
+    "value": 0.04
+  },
+  "shot_flight_height_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.38",
+    "unit": "L",
+    "value": 0.38
+  },
+  "shot_rim_bright_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.021",
+    "unit": "L",
+    "value": 0.021
+  },
+  "shot_rim_dark_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.031",
+    "unit": "L",
+    "value": 0.031
+  },
+  "shot_settle_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.50",
+    "unit": "L",
+    "value": 0.5
+  },
+  "shot_shadow_alpha": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.45",
+    "unit": "ratio",
+    "value": 0.45
+  },
+  "shot_shadow_feather_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.02",
+    "unit": "L",
+    "value": 0.02
+  },
+  "shot_shadow_h_share": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.5",
+    "unit": "ratio",
+    "value": 0.5
+  },
+  "shot_shadow_w_share": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1.0",
+    "unit": "ratio",
+    "value": 1
+  },
+  "shot_tail_alpha": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.60",
+    "unit": "ratio",
+    "value": 0.6
+  },
+  "shot_tail_len_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.45",
+    "unit": "L",
+    "value": 0.45
+  },
+  "show_mount_health_bar": {
+    "kind": "word",
+    "parsed": true,
+    "raw": "on",
+    "unit": "flag",
+    "value": "on"
+  },
+  "sim_max_frame_dt_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.10",
+    "unit": "s",
+    "value": 0.1
+  },
+  "sim_step_hz": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "60",
+    "unit": "Hz",
+    "value": 60
+  },
+  "single_chest_redraw": {
+    "cell": "15,000, 6,000, 6,000",
+    "kind": "number",
+    "parsed": true,
+    "raw": "6,000",
+    "value": 6000
+  },
+  "single_extra_reroll": {
+    "cell": "15,000, 6,000, 6,000",
+    "kind": "number",
+    "parsed": true,
+    "raw": "6,000",
+    "value": 6000
+  },
+  "single_revive": {
+    "cell": "15,000, 6,000, 6,000",
+    "kind": "number",
+    "parsed": true,
+    "raw": "15,000",
+    "value": 15000
+  },
+  "skip_revive_gold": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "15,000",
+    "value": 15000
+  },
+  "skip_xp_share": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.10",
+    "value": 0.1
+  },
+  "skylord.block_life_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "6.0",
+    "value": 6
+  },
+  "skylord.call.tell_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.9",
+    "value": 0.9
+  },
+  "skylord.cross.angle_deg": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "90",
+    "value": 90
+  },
+  "skylord.cross.tell_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1.2",
+    "value": 1.2
+  },
+  "skylord.drop.tell_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1.0",
+    "value": 1
+  },
+  "skylord.swoop.pace_L_per_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "10",
+    "value": 10
+  },
+  "skylord.swoop.tell_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1.2",
+    "value": 1.2
+  },
+  "sled.cut_loose_open_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1.8",
+    "value": 1.8
+  },
+  "sled.cut_loose_share": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.50",
+    "value": 0.5
+  },
+  "sled.fishtail.coins": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "5",
+    "value": 5
+  },
+  "sled.spill.coins": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "5",
+    "value": 5
+  },
+  "sled.spill.pouches": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1",
+    "value": 1
+  },
+  "sled.unreachable_max_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0",
+    "value": 0
+  },
+  "slot_counts": {
+    "kind": "list",
+    "of": "number",
+    "parsed": true,
+    "raw": "6 weapons, 6 relics",
+    "shape": "commas",
+    "unitsInValue": [
+      "weapons",
+      "relics"
+    ],
+    "value": [
+      6,
+      6
+    ]
+  },
+  "smuggler.hop.catch_range_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1.5 L",
+    "unitInValue": "L",
+    "value": 1.5
+  },
+  "smuggler.hop.impact_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.15 s",
+    "unitInValue": "s",
+    "value": 0.15
+  },
+  "smuggler.hop.open_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "2.2 s",
+    "unitInValue": "s",
+    "value": 2.2
+  },
+  "smuggler.hop.radius_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1.2 L",
+    "unitInValue": "L",
+    "value": 1.2
+  },
+  "smuggler.spill.coins": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0",
+    "value": 0
+  },
+  "smuggler.spill.pouches": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "2",
+    "value": 2
+  },
+  "snare_root_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.80 s",
+    "unitInValue": "s",
+    "value": 0.8
+  },
+  "spawn_ahead_arc_deg": {
+    "cell": "0.5, 120",
+    "kind": "number",
+    "parsed": true,
+    "raw": "120",
+    "value": 120
+  },
+  "spawn_ahead_share": {
+    "cell": "0.5, 120",
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.5",
+    "value": 0.5
+  },
+  "spawn_ring_margin_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.75",
+    "unit": "L",
+    "value": 0.75
+  },
+  "special_rate": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.0030",
+    "value": 0.003
+  },
+  "speed_run": {
+    "cell": "0.45, 0.60, 0.80, 1.10",
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.80",
+    "value": 0.8
+  },
+  "speed_slow": {
+    "cell": "0.45, 0.60, 0.80, 1.10",
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.45",
+    "value": 0.45
+  },
+  "speed_sprint": {
+    "cell": "0.45, 0.60, 0.80, 1.10",
+    "kind": "number",
+    "parsed": true,
+    "raw": "1.10",
+    "value": 1.1
+  },
+  "speed_walk": {
+    "cell": "0.45, 0.60, 0.80, 1.10",
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.60",
+    "value": 0.6
+  },
+  "splitter_children": {
+    "kind": "text",
+    "numbers": [
+      2,
+      3
+    ],
+    "parsed": false,
+    "raw": "2 (3 where the roster names it)",
+    "value": null
+  },
+  "sporemother.backdraft_open_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1.8 s",
+    "unitInValue": "s",
+    "value": 1.8
+  },
+  "sporemother.cloud_life_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "3.0 s",
+    "unitInValue": "s",
+    "value": 3
+  },
+  "starting_banishes": {
+    "cell": "1, 1",
+    "kind": "number",
+    "parsed": true,
+    "raw": "1",
+    "value": 1
+  },
+  "starting_holds": {
+    "cell": "1, 1",
+    "kind": "number",
+    "parsed": true,
+    "raw": "1",
+    "value": 1
+  },
+  "starting_rerolls": {
+    "cell": "1, 1",
+    "kind": "number",
+    "parsed": true,
+    "raw": "1",
+    "value": 1
+  },
+  "status_dot_tick_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.25 s",
+    "unitInValue": "s",
+    "value": 0.25
+  },
+  "status_icon_min_pt": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "14.0",
+    "unit": "pt",
+    "value": 14
+  },
+  "steer_analog_curve": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1.2",
+    "unit": "exponent",
+    "value": 1.2
+  },
+  "steer_full_tilt": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.85",
+    "unit": "ratio",
+    "value": 0.85
+  },
+  "steer_min_speed_ratio": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.25",
+    "unit": "ratio",
+    "value": 0.25
+  },
+  "strong_boss_mult": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1.25",
+    "value": 1.25
+  },
+  "summoner_live_adds": {
+    "cell": "2 (3 where the roster names it), 6, 4",
+    "kind": "number",
+    "parsed": true,
+    "raw": "4",
+    "value": 4
+  },
+  "summoner_raise_count": {
+    "cell": "2 (3 where the roster names it), 6, 4",
+    "kind": "text",
+    "numbers": [
+      2,
+      3
+    ],
+    "parsed": false,
+    "raw": "2 (3 where the roster names it)",
+    "value": null
+  },
+  "summoner_raise_every_s": {
+    "cell": "2 (3 where the roster names it), 6, 4",
+    "kind": "number",
+    "parsed": true,
+    "raw": "6",
+    "value": 6
+  },
+  "sunarcher.flank_range_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "2.5 L",
+    "unitInValue": "L",
+    "value": 2.5
+  },
+  "sunarcher.mirror_open_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "2.0 s",
+    "unitInValue": "s",
+    "value": 2
+  },
+  "tactical_carrier_share": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1",
+    "value": 1
+  },
+  "test_upgrade_set": {
+    "kind": "text",
+    "numbers": [
+      13,
+      25,
+      50
+    ],
+    "parsed": false,
+    "raw": "off, quarter (13 ranks), half (25 ranks), full (50)",
+    "value": null
+  },
+  "text_size_pct": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "100",
+    "unit": "%",
+    "value": 100
+  },
+  "tier2_dmg": {
+    "cell": "one health class up per behaviour card (model stand-in 1.6), 1.25, 1.5, 6",
+    "kind": "number",
+    "parsed": true,
+    "raw": "1.25",
+    "value": 1.25
+  },
+  "tier2_from_level": {
+    "cell": "one health class up per behaviour card (model stand-in 1.6), 1.25, 1.5, 6",
+    "kind": "number",
+    "parsed": true,
+    "raw": "6",
+    "value": 6
+  },
+  "tier2_hp": {
+    "cell": "one health class up per behaviour card (model stand-in 1.6), 1.25, 1.5, 6",
+    "kind": "text",
+    "numbers": [
+      1.6
+    ],
+    "parsed": false,
+    "raw": "one health class up per behaviour card (model stand-in 1.6)",
+    "value": null
+  },
+  "tier2_xp": {
+    "cell": "one health class up per behaviour card (model stand-in 1.6), 1.25, 1.5, 6",
+    "kind": "number",
+    "parsed": true,
+    "raw": "1.5",
+    "value": 1.5
+  },
+  "titan.drum_life_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "8.0 s",
+    "unitInValue": "s",
+    "value": 8
+  },
+  "titan.drum_roll_speed_L_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "3.2",
+    "value": 3.2
+  },
+  "titan.drum_stagger_open_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1.8 s",
+    "unitInValue": "s",
+    "value": 1.8
+  },
+  "tithe_rider.greed_stagger_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1.5",
+    "value": 1.5
+  },
+  "tithe_rider.r1_patch_life_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "3.0",
+    "value": 3
+  },
+  "tithe_rider.spill.coins": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "5",
+    "value": 5
+  },
+  "tithe_rider.spill.pouches": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1",
+    "value": 1
+  },
+  "tithe_rider.trail_puddle.coins": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1",
+    "value": 1
+  },
+  "tithe_rider.unreachable_max_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0",
+    "value": 0
+  },
+  "tithe_rider.whip.coins": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "5",
+    "value": 5
+  },
+  "topup_share_per_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.25",
+    "value": 0.25
+  },
+  "touch_stick_deadzone": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.14",
+    "unit": "ratio",
+    "value": 0.14
+  },
+  "touch_stick_mode": {
+    "kind": "word",
+    "parsed": true,
+    "raw": "floating",
+    "unit": "enum",
+    "value": "floating"
+  },
+  "touch_stick_sensitivity": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1.0",
+    "unit": "mult",
+    "value": 1
+  },
+  "touch_stick_size": {
+    "kind": "word",
+    "parsed": true,
+    "raw": "medium",
+    "unit": "enum",
+    "value": "medium"
+  },
+  "touch_stick_zone_pct": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "40",
+    "unit": "%",
+    "value": 40
+  },
+  "up_area": {
+    "cell": "0.08, 0.10, 0.6, 0.1, 0.03, 0.05, 0.03, 0.10, 0.04, 0.06",
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.05",
+    "value": 0.05
+  },
+  "up_armour": {
+    "cell": "0.08, 0.10, 0.6, 0.1, 0.03, 0.05, 0.03, 0.10, 0.04, 0.06",
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.6",
+    "value": 0.6
+  },
+  "up_attack_speed": {
+    "cell": "0.08, 0.10, 0.6, 0.1, 0.03, 0.05, 0.03, 0.10, 0.04, 0.06",
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.03",
+    "value": 0.03
+  },
+  "up_damage": {
+    "cell": "0.08, 0.10, 0.6, 0.1, 0.03, 0.05, 0.03, 0.10, 0.04, 0.06",
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.08",
+    "value": 0.08
+  },
+  "up_gold": {
+    "cell": "0.08, 0.10, 0.6, 0.1, 0.03, 0.05, 0.03, 0.10, 0.04, 0.06",
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.06",
+    "value": 0.06
+  },
+  "up_healing": {
+    "cell": "0.08, 0.10, 0.6, 0.1, 0.03, 0.05, 0.03, 0.10, 0.04, 0.06",
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.1",
+    "value": 0.1
+  },
+  "up_health": {
+    "cell": "0.08, 0.10, 0.6, 0.1, 0.03, 0.05, 0.03, 0.10, 0.04, 0.06",
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.10",
+    "value": 0.1
+  },
+  "up_mount_speed": {
+    "cell": "0.08, 0.10, 0.6, 0.1, 0.03, 0.05, 0.03, 0.10, 0.04, 0.06",
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.03",
+    "value": 0.03
+  },
+  "up_pickup": {
+    "cell": "0.08, 0.10, 0.6, 0.1, 0.03, 0.05, 0.03, 0.10, 0.04, 0.06",
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.10",
+    "value": 0.1
+  },
+  "up_xp": {
+    "cell": "0.08, 0.10, 0.6, 0.1, 0.03, 0.05, 0.03, 0.10, 0.04, 0.06",
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.04",
+    "value": 0.04
+  },
+  "upgrade_spend_share": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.75",
+    "value": 0.75
+  },
+  "vfx_brightness_pct": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "100",
+    "unit": "%",
+    "value": 100
+  },
+  "victory_settle_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1.2",
+    "value": 1.2
+  },
+  "view_area_L2": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "324.0",
+    "unit": "L^2",
+    "value": 324
+  },
+  "view_max_aspect": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "2.35",
+    "unit": "ratio",
+    "value": 2.35
+  },
+  "view_min_aspect": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.42",
+    "unit": "ratio",
+    "value": 0.42
+  },
+  "w_bell_anim_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.4",
+    "unit": "s",
+    "value": 0.4
+  },
+  "w_bell_chain_range_L_evolved": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "2.5",
+    "unit": "L",
+    "value": 2.5
+  },
+  "w_bell_chain_share_evolved": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.4",
+    "unit": "share of bolt damage",
+    "value": 0.4
+  },
+  "w_bell_cooldown_s": {
+    "kind": "list",
+    "of": "number",
+    "parsed": true,
+    "raw": "(1.4, 1.6, 1.6, 1.3, 1.4)",
+    "shape": "tuple",
+    "unit": "s",
+    "value": [
+      1.4,
+      1.6,
+      1.6,
+      1.3,
+      1.4
+    ]
+  },
+  "w_bell_cooldown_s_evolved": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1.3",
+    "unit": "s",
+    "value": 1.3
+  },
+  "w_bell_count": {
+    "kind": "list",
+    "of": "number",
+    "parsed": true,
+    "raw": "(2, 3, 3, 3, 4)",
+    "shape": "tuple",
+    "unit": "count",
+    "value": [
+      2,
+      3,
+      3,
+      3,
+      4
+    ]
+  },
+  "w_bell_count_evolved": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "5",
+    "unit": "count",
+    "value": 5
+  },
+  "w_bell_damage": {
+    "kind": "list",
+    "of": "number",
+    "parsed": true,
+    "raw": "(10, 10, 13, 13, 13)",
+    "shape": "tuple",
+    "unit": "HP",
+    "value": [
+      10,
+      10,
+      13,
+      13,
+      13
+    ]
+  },
+  "w_bell_damage_evolved": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "15",
+    "unit": "HP",
+    "value": 15
+  },
+  "w_bell_hit_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.1",
+    "unit": "s",
+    "value": 0.1
+  },
+  "w_bell_lone_return_total_share": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.10",
+    "unit": "share",
+    "value": 0.1
+  },
+  "w_bell_shock": {
+    "kind": "list",
+    "of": "boolean",
+    "parsed": true,
+    "raw": "(no, no, yes, yes, yes)",
+    "shape": "tuple",
+    "unit": "yes/no",
+    "value": [
+      false,
+      false,
+      true,
+      true,
+      true
+    ]
+  },
+  "w_bell_shock_evolved": {
+    "kind": "boolean",
+    "parsed": true,
+    "raw": "yes",
+    "unit": "yes/no",
+    "value": true
+  },
+  "w_bell_strike_radius_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.35",
+    "unit": "L",
+    "value": 0.35
+  },
+  "w_bell_windup_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.25",
+    "unit": "s",
+    "value": 0.25
+  },
+  "w_bulwark_anim_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.4",
+    "unit": "s",
+    "value": 0.4
+  },
+  "w_bulwark_bleed": {
+    "kind": "list",
+    "of": "boolean",
+    "parsed": true,
+    "raw": "(no, no, no, no, no)",
+    "shape": "tuple",
+    "unit": "yes/no",
+    "value": [
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "w_bulwark_bleed_evolved": {
+    "kind": "boolean",
+    "parsed": true,
+    "raw": "yes",
+    "unit": "yes/no",
+    "value": true
+  },
+  "w_bulwark_block_expected_share": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.5",
+    "unit": "share",
+    "value": 0.5
+  },
+  "w_bulwark_block_gap_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.50",
+    "unit": "s",
+    "value": 0.5
+  },
+  "w_bulwark_block_rule": {
+    "kind": "words",
+    "parsed": true,
+    "raw": "any one enemy hit, any class",
+    "unit": "rule",
+    "value": "any one enemy hit, any class"
+  },
+  "w_bulwark_charges": {
+    "kind": "list",
+    "of": "number",
+    "parsed": true,
+    "raw": "(1, 1, 1, 1, 1)",
+    "shape": "tuple",
+    "unit": "count",
+    "value": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  "w_bulwark_charges_evolved": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "2",
+    "unit": "count",
+    "value": 2
+  },
+  "w_bulwark_damage": {
+    "kind": "list",
+    "of": "number",
+    "parsed": true,
+    "raw": "(15, 19, 21, 26, 31)",
+    "shape": "tuple",
+    "unit": "HP",
+    "value": [
+      15,
+      19,
+      21,
+      26,
+      31
+    ]
+  },
+  "w_bulwark_damage_evolved": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "34",
+    "unit": "HP",
+    "value": 34
+  },
+  "w_bulwark_hit_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.3",
+    "unit": "s",
+    "value": 0.3
+  },
+  "w_bulwark_pulse_s": {
+    "kind": "list",
+    "of": "number",
+    "parsed": true,
+    "raw": "(3, 3, 2.6, 2.6, 2.6)",
+    "shape": "tuple",
+    "unit": "s",
+    "value": [
+      3,
+      3,
+      2.6,
+      2.6,
+      2.6
+    ]
+  },
+  "w_bulwark_pulse_s_evolved": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "2.2",
+    "unit": "s",
+    "value": 2.2
+  },
+  "w_bulwark_push_L": {
+    "kind": "list",
+    "of": "number",
+    "parsed": true,
+    "raw": "(1, 1.2, 1.2, 1.2, 1.4)",
+    "shape": "tuple",
+    "unit": "L",
+    "value": [
+      1,
+      1.2,
+      1.2,
+      1.2,
+      1.4
+    ]
+  },
+  "w_bulwark_push_L_evolved": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1.4",
+    "unit": "L",
+    "value": 1.4
+  },
+  "w_bulwark_radius_L": {
+    "kind": "list",
+    "of": "number",
+    "parsed": true,
+    "raw": "(2.2, 2.2, 2.2, 2.35, 2.35)",
+    "shape": "tuple",
+    "unit": "L",
+    "value": [
+      2.2,
+      2.2,
+      2.2,
+      2.35,
+      2.35
+    ]
+  },
+  "w_bulwark_radius_L_evolved": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "2.6",
+    "unit": "L",
+    "value": 2.6
+  },
+  "w_bulwark_recharge_s": {
+    "kind": "list",
+    "of": "number",
+    "parsed": true,
+    "raw": "(8, 8, 6, 6, 5)",
+    "shape": "tuple",
+    "unit": "s",
+    "value": [
+      8,
+      8,
+      6,
+      6,
+      5
+    ]
+  },
+  "w_bulwark_recharge_s_evolved": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "5",
+    "unit": "s",
+    "value": 5
+  },
+  "w_bulwark_windup_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.1",
+    "unit": "s",
+    "value": 0.1
+  },
+  "w_censer_damage": {
+    "kind": "list",
+    "of": "number",
+    "parsed": true,
+    "raw": "(3, 4, 4, 5, 6)",
+    "shape": "tuple",
+    "unit": "HP",
+    "value": [
+      3,
+      4,
+      4,
+      5,
+      6
+    ]
+  },
+  "w_censer_damage_evolved": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "7",
+    "unit": "HP",
+    "value": 7
+  },
+  "w_censer_heal_per_kill_evolved": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.5",
+    "unit": "HP per kill",
+    "value": 0.5
+  },
+  "w_censer_radius_L": {
+    "kind": "list",
+    "of": "number",
+    "parsed": true,
+    "raw": "(1.4, 1.45, 1.45, 1.45, 1.5)",
+    "shape": "tuple",
+    "unit": "L",
+    "value": [
+      1.4,
+      1.45,
+      1.45,
+      1.45,
+      1.5
+    ]
+  },
+  "w_censer_radius_L_evolved": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1.7",
+    "unit": "L",
+    "value": 1.7
+  },
+  "w_censer_smite": {
+    "kind": "list",
+    "of": "boolean",
+    "parsed": true,
+    "raw": "(no, no, yes, yes, yes)",
+    "shape": "tuple",
+    "unit": "yes/no",
+    "value": [
+      false,
+      false,
+      true,
+      true,
+      true
+    ]
+  },
+  "w_censer_smite_evolved": {
+    "kind": "boolean",
+    "parsed": true,
+    "raw": "yes",
+    "unit": "yes/no",
+    "value": true
+  },
+  "w_censer_tick_s": {
+    "kind": "list",
+    "of": "number",
+    "parsed": true,
+    "raw": "(1, 1, 0.8, 0.8, 0.8)",
+    "shape": "tuple",
+    "unit": "s",
+    "value": [
+      1,
+      1,
+      0.8,
+      0.8,
+      0.8
+    ]
+  },
+  "w_censer_tick_s_evolved": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.55",
+    "unit": "s",
+    "value": 0.55
+  },
+  "w_curse_anim_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.3",
+    "unit": "s",
+    "value": 0.3
+  },
+  "w_curse_cooldown_s": {
+    "kind": "list",
+    "of": "number",
+    "parsed": true,
+    "raw": "(1.65, 1.6, 1.6, 1.25, 1.25)",
+    "shape": "tuple",
+    "unit": "s",
+    "value": [
+      1.65,
+      1.6,
+      1.6,
+      1.25,
+      1.25
+    ]
+  },
+  "w_curse_cooldown_s_evolved": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1.2",
+    "unit": "s",
+    "value": 1.2
+  },
+  "w_curse_damage": {
+    "kind": "list",
+    "of": "number",
+    "parsed": true,
+    "raw": "(10, 13, 16, 16, 19)",
+    "shape": "tuple",
+    "unit": "HP",
+    "value": [
+      10,
+      13,
+      16,
+      16,
+      19
+    ]
+  },
+  "w_curse_damage_evolved": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "32",
+    "unit": "HP",
+    "value": 32
+  },
+  "w_curse_jump_gap_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.08",
+    "unit": "s",
+    "value": 0.08
+  },
+  "w_curse_jump_range_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "2.5",
+    "unit": "L",
+    "value": 2.5
+  },
+  "w_curse_jumps": {
+    "kind": "list",
+    "of": "number",
+    "parsed": true,
+    "raw": "(3, 3, 4, 4, 4)",
+    "shape": "tuple",
+    "unit": "count",
+    "value": [
+      3,
+      3,
+      4,
+      4,
+      4
+    ]
+  },
+  "w_curse_jumps_evolved": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "4",
+    "unit": "count",
+    "value": 4
+  },
+  "w_curse_lone_return_total_share": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.05",
+    "unit": "share",
+    "value": 0.05
+  },
+  "w_curse_max_threads": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "6",
+    "unit": "count",
+    "value": 6
+  },
+  "w_curse_pest_cascade": {
+    "kind": "boolean",
+    "parsed": true,
+    "raw": "no",
+    "unit": "yes/no",
+    "value": false
+  },
+  "w_curse_pest_jumps_evolved": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "2",
+    "unit": "count",
+    "value": 2
+  },
+  "w_curse_pest_window_s": {
+    "kind": "text",
+    "numbers": [],
+    "parsed": false,
+    "raw": "the Rot timer",
+    "unit": "s",
+    "value": null
+  },
+  "w_curse_pestilence_share_evolved": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.4",
+    "unit": "share of curse damage",
+    "value": 0.4
+  },
+  "w_curse_rot_s": {
+    "kind": "list",
+    "of": "number",
+    "parsed": true,
+    "raw": "(3, 3, 3.5, 3.5, 4)",
+    "shape": "tuple",
+    "unit": "s",
+    "value": [
+      3,
+      3,
+      3.5,
+      3.5,
+      4
+    ]
+  },
+  "w_curse_rot_s_evolved": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "4",
+    "unit": "s",
+    "value": 4
+  },
+  "w_curse_windup_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.2",
+    "unit": "s",
+    "value": 0.2
+  },
+  "w_falcons_anim_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.9",
+    "unit": "s",
+    "value": 0.9
+  },
+  "w_falcons_bolt_radius_L_evolved": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1.0",
+    "unit": "L",
+    "value": 1
+  },
+  "w_falcons_bolt_share_evolved": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.33",
+    "unit": "share of dive damage",
+    "value": 0.33
+  },
+  "w_falcons_count": {
+    "kind": "list",
+    "of": "number",
+    "parsed": true,
+    "raw": "(1, 2, 2, 2, 3)",
+    "shape": "tuple",
+    "unit": "count",
+    "value": [
+      1,
+      2,
+      2,
+      2,
+      3
+    ]
+  },
+  "w_falcons_count_evolved": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "4",
+    "unit": "count",
+    "value": 4
+  },
+  "w_falcons_damage": {
+    "kind": "list",
+    "of": "number",
+    "parsed": true,
+    "raw": "(20, 20, 20, 25, 25)",
+    "shape": "tuple",
+    "unit": "HP",
+    "value": [
+      20,
+      20,
+      20,
+      25,
+      25
+    ]
+  },
+  "w_falcons_damage_evolved": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "24",
+    "unit": "HP",
+    "value": 24
+  },
+  "w_falcons_dive_s": {
+    "kind": "list",
+    "of": "number",
+    "parsed": true,
+    "raw": "(1.4, 2.1, 1.65, 1.65, 2)",
+    "shape": "tuple",
+    "unit": "s",
+    "value": [
+      1.4,
+      2.1,
+      1.65,
+      1.65,
+      2
+    ]
+  },
+  "w_falcons_dive_s_evolved": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "2",
+    "unit": "s",
+    "value": 2
+  },
+  "w_falcons_dive_speed_L_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "12.0",
+    "unit": "L/s",
+    "value": 12
+  },
+  "w_falcons_hit_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.08",
+    "unit": "s",
+    "value": 0.08
+  },
+  "w_falcons_max_per_target": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "2",
+    "unit": "count",
+    "value": 2
+  },
+  "w_falcons_orbit_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1.2",
+    "unit": "L",
+    "value": 1.2
+  },
+  "w_falcons_shock": {
+    "kind": "list",
+    "of": "boolean",
+    "parsed": true,
+    "raw": "(no, no, yes, yes, yes)",
+    "shape": "tuple",
+    "unit": "yes/no",
+    "value": [
+      false,
+      false,
+      true,
+      true,
+      true
+    ]
+  },
+  "w_falcons_shock_evolved": {
+    "kind": "boolean",
+    "parsed": true,
+    "raw": "yes",
+    "unit": "yes/no",
+    "value": true
+  },
+  "w_falcons_strike_radius_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.4",
+    "unit": "L",
+    "value": 0.4
+  },
+  "w_falcons_windup_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.3",
+    "unit": "s",
+    "value": 0.3
+  },
+  "w_fireball_anim_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.3",
+    "unit": "s",
+    "value": 0.3
+  },
+  "w_fireball_blasts_evolved": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "5",
+    "unit": "count",
+    "value": 5
+  },
+  "w_fireball_burn": {
+    "kind": "list",
+    "of": "boolean",
+    "parsed": true,
+    "raw": "(no, no, yes, yes, yes)",
+    "shape": "tuple",
+    "unit": "yes/no",
+    "value": [
+      false,
+      false,
+      true,
+      true,
+      true
+    ]
+  },
+  "w_fireball_burn_evolved": {
+    "kind": "boolean",
+    "parsed": true,
+    "raw": "yes",
+    "unit": "yes/no",
+    "value": true
+  },
+  "w_fireball_child_offset_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.9",
+    "unit": "L",
+    "value": 0.9
+  },
+  "w_fireball_cooldown_s": {
+    "kind": "list",
+    "of": "number",
+    "parsed": true,
+    "raw": "(1.6, 1.55, 1.55, 1.3, 1.3)",
+    "shape": "tuple",
+    "unit": "s",
+    "value": [
+      1.6,
+      1.55,
+      1.55,
+      1.3,
+      1.3
+    ]
+  },
+  "w_fireball_cooldown_s_evolved": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1.35",
+    "unit": "s",
+    "value": 1.35
+  },
+  "w_fireball_damage": {
+    "kind": "list",
+    "of": "number",
+    "parsed": true,
+    "raw": "(10, 12, 15, 15, 19)",
+    "shape": "tuple",
+    "unit": "HP",
+    "value": [
+      10,
+      12,
+      15,
+      15,
+      19
+    ]
+  },
+  "w_fireball_damage_evolved": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "7",
+    "unit": "HP",
+    "value": 7
+  },
+  "w_fireball_hit_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.2",
+    "unit": "s",
+    "value": 0.2
+  },
+  "w_fireball_lob_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.50",
+    "unit": "s",
+    "value": 0.5
+  },
+  "w_fireball_push_L": {
+    "kind": "list",
+    "of": "number",
+    "parsed": true,
+    "raw": "(0.6, 0.6, 0.7, 0.7, 0.8)",
+    "shape": "tuple",
+    "unit": "L",
+    "value": [
+      0.6,
+      0.6,
+      0.7,
+      0.7,
+      0.8
+    ]
+  },
+  "w_fireball_push_L_evolved": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.8",
+    "unit": "L",
+    "value": 0.8
+  },
+  "w_fireball_quiver_rule": {
+    "kind": "words",
+    "parsed": true,
+    "raw": "one child blast per extra",
+    "unit": "rule",
+    "value": "one child blast per extra"
+  },
+  "w_fireball_radius_L": {
+    "kind": "list",
+    "of": "number",
+    "parsed": true,
+    "raw": "(1.2, 1.25, 1.25, 1.25, 1.25)",
+    "shape": "tuple",
+    "unit": "L",
+    "value": [
+      1.2,
+      1.25,
+      1.25,
+      1.25,
+      1.25
+    ]
+  },
+  "w_fireball_radius_L_evolved": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1.3",
+    "unit": "L",
+    "value": 1.3
+  },
+  "w_fireball_windup_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.2",
+    "unit": "s",
+    "value": 0.2
+  },
+  "w_flail_ball_radius_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.35",
+    "unit": "L",
+    "value": 0.35
+  },
+  "w_flail_balls": {
+    "kind": "list",
+    "of": "number",
+    "parsed": true,
+    "raw": "(1, 1, 1, 1, 1)",
+    "shape": "tuple",
+    "unit": "count",
+    "value": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  "w_flail_balls_evolved": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "2",
+    "unit": "count",
+    "value": 2
+  },
+  "w_flail_chain_L": {
+    "kind": "list",
+    "of": "number",
+    "parsed": true,
+    "raw": "(1.6, 1.6, 1.8, 1.8, 1.8)",
+    "shape": "tuple",
+    "unit": "L",
+    "value": [
+      1.6,
+      1.6,
+      1.8,
+      1.8,
+      1.8
+    ]
+  },
+  "w_flail_chain_L_evolved": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "2.1",
+    "unit": "L",
+    "value": 2.1
+  },
+  "w_flail_damage": {
+    "kind": "list",
+    "of": "number",
+    "parsed": true,
+    "raw": "(8, 9, 11, 12, 15)",
+    "shape": "tuple",
+    "unit": "HP",
+    "value": [
+      8,
+      9,
+      11,
+      12,
+      15
+    ]
+  },
+  "w_flail_damage_evolved": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "13",
+    "unit": "HP",
+    "value": 13
+  },
+  "w_flail_period_s": {
+    "kind": "list",
+    "of": "number",
+    "parsed": true,
+    "raw": "(1.6, 1.35, 1.35, 1.15, 1.15)",
+    "shape": "tuple",
+    "unit": "s",
+    "value": [
+      1.6,
+      1.35,
+      1.35,
+      1.15,
+      1.15
+    ]
+  },
+  "w_flail_period_s_evolved": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1.15",
+    "unit": "s",
+    "value": 1.15
+  },
+  "w_flail_rot_bonus_evolved": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.12",
+    "unit": "share",
+    "value": 0.12
+  },
+  "w_flail_rot_s": {
+    "kind": "list",
+    "of": "number",
+    "parsed": true,
+    "raw": "(3, 3, 3.5, 3.5, 4)",
+    "shape": "tuple",
+    "unit": "s",
+    "value": [
+      3,
+      3,
+      3.5,
+      3.5,
+      4
+    ]
+  },
+  "w_flail_rot_s_evolved": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "4",
+    "unit": "s",
+    "value": 4
+  },
+  "w_flail_rot_stacks_per_hit": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1",
+    "unit": "stacks",
+    "value": 1
+  },
+  "w_glaive_anim_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.25",
+    "unit": "s",
+    "value": 0.25
+  },
+  "w_glaive_chill": {
+    "kind": "list",
+    "of": "boolean",
+    "parsed": true,
+    "raw": "(no, no, yes, yes, yes)",
+    "shape": "tuple",
+    "unit": "yes/no",
+    "value": [
+      false,
+      false,
+      true,
+      true,
+      true
+    ]
+  },
+  "w_glaive_chill_evolved": {
+    "kind": "boolean",
+    "parsed": true,
+    "raw": "yes",
+    "unit": "yes/no",
+    "value": true
+  },
+  "w_glaive_cooldown_s": {
+    "kind": "list",
+    "of": "number",
+    "parsed": true,
+    "raw": "(1.8, 1.7, 1.7, 1.35, 1.35)",
+    "shape": "tuple",
+    "unit": "s",
+    "value": [
+      1.8,
+      1.7,
+      1.7,
+      1.35,
+      1.35
+    ]
+  },
+  "w_glaive_cooldown_s_evolved": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1.3",
+    "unit": "s",
+    "value": 1.3
+  },
+  "w_glaive_count": {
+    "kind": "list",
+    "of": "number",
+    "parsed": true,
+    "raw": "(1, 1, 1, 1, 1)",
+    "shape": "tuple",
+    "unit": "count",
+    "value": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  "w_glaive_count_evolved": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "2",
+    "unit": "count",
+    "value": 2
+  },
+  "w_glaive_damage": {
+    "kind": "list",
+    "of": "number",
+    "parsed": true,
+    "raw": "(8, 10, 13, 13, 16)",
+    "shape": "tuple",
+    "unit": "HP",
+    "value": [
+      8,
+      10,
+      13,
+      13,
+      16
+    ]
+  },
+  "w_glaive_damage_evolved": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "25",
+    "unit": "HP",
+    "value": 25
+  },
+  "w_glaive_pierce": {
+    "kind": "word",
+    "parsed": true,
+    "raw": "all",
+    "unit": "count",
+    "value": "all"
+  },
+  "w_glaive_radius_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.35",
+    "unit": "L",
+    "value": 0.35
+  },
+  "w_glaive_second_throw_L_evolved": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "3",
+    "unit": "L",
+    "value": 3
+  },
+  "w_glaive_speed_L_s": {
+    "kind": "list",
+    "of": "number",
+    "parsed": true,
+    "raw": "(8, 8, 8.5, 9, 9)",
+    "shape": "tuple",
+    "unit": "L/s",
+    "value": [
+      8,
+      8,
+      8.5,
+      9,
+      9
+    ]
+  },
+  "w_glaive_speed_L_s_evolved": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "9.5",
+    "unit": "L/s",
+    "value": 9.5
+  },
+  "w_glaive_throw_L": {
+    "kind": "list",
+    "of": "number",
+    "parsed": true,
+    "raw": "(3.8, 4.2, 4.2, 4.2, 4.2)",
+    "shape": "tuple",
+    "unit": "L",
+    "value": [
+      3.8,
+      4.2,
+      4.2,
+      4.2,
+      4.2
+    ]
+  },
+  "w_glaive_throw_L_evolved": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "4.2",
+    "unit": "L",
+    "value": 4.2
+  },
+  "w_glaive_windup_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.1",
+    "unit": "s",
+    "value": 0.1
+  },
+  "w_greatsword_anim_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.65",
+    "unit": "s",
+    "value": 0.65
+  },
+  "w_greatsword_arc_deg": {
+    "kind": "list",
+    "of": "number",
+    "parsed": true,
+    "raw": "(110, 110, 120, 120, 125)",
+    "shape": "tuple",
+    "unit": "deg",
+    "value": [
+      110,
+      110,
+      120,
+      120,
+      125
+    ]
+  },
+  "w_greatsword_arc_deg_evolved": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "125",
+    "unit": "deg",
+    "value": 125
+  },
+  "w_greatsword_bleed_s": {
+    "kind": "list",
+    "of": "number",
+    "parsed": true,
+    "raw": "(3, 3, 3.5, 3.5, 4)",
+    "shape": "tuple",
+    "unit": "s",
+    "value": [
+      3,
+      3,
+      3.5,
+      3.5,
+      4
+    ]
+  },
+  "w_greatsword_bleed_s_evolved": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "4",
+    "unit": "s",
+    "value": 4
+  },
+  "w_greatsword_bleed_stacks_per_hit": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1",
+    "unit": "stacks",
+    "value": 1
+  },
+  "w_greatsword_circle_cut_evolved": {
+    "kind": "boolean",
+    "parsed": true,
+    "raw": "yes",
+    "unit": "yes/no",
+    "value": true
+  },
+  "w_greatsword_cooldown_s": {
+    "kind": "list",
+    "of": "number",
+    "parsed": true,
+    "raw": "(1.1, 1.1, 1.05, 0.9, 0.85)",
+    "shape": "tuple",
+    "unit": "s",
+    "value": [
+      1.1,
+      1.1,
+      1.05,
+      0.9,
+      0.85
+    ]
+  },
+  "w_greatsword_cooldown_s_evolved": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1.15",
+    "unit": "s",
+    "value": 1.15
+  },
+  "w_greatsword_cuts": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "2",
+    "unit": "count",
+    "value": 2
+  },
+  "w_greatsword_damage": {
+    "kind": "list",
+    "of": "number",
+    "parsed": true,
+    "raw": "(9, 12, 14, 16, 18)",
+    "shape": "tuple",
+    "unit": "HP",
+    "value": [
+      9,
+      12,
+      14,
+      16,
+      18
+    ]
+  },
+  "w_greatsword_damage_evolved": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "21",
+    "unit": "HP",
+    "value": 21
+  },
+  "w_greatsword_hit_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.15",
+    "unit": "s",
+    "value": 0.15
+  },
+  "w_greatsword_overlap_deg": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "20",
+    "unit": "deg",
+    "value": 20
+  },
+  "w_greatsword_radius_L": {
+    "kind": "list",
+    "of": "number",
+    "parsed": true,
+    "raw": "(2, 2, 2, 2, 2)",
+    "shape": "tuple",
+    "unit": "L",
+    "value": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ]
+  },
+  "w_greatsword_radius_L_evolved": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "2",
+    "unit": "L",
+    "value": 2
+  },
+  "w_greatsword_windup_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.12",
+    "unit": "s",
+    "value": 0.12
+  },
+  "w_hatchets_anim_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.25",
+    "unit": "s",
+    "value": 0.25
+  },
+  "w_hatchets_burn": {
+    "kind": "list",
+    "of": "boolean",
+    "parsed": true,
+    "raw": "(no, no, yes, yes, yes)",
+    "shape": "tuple",
+    "unit": "yes/no",
+    "value": [
+      false,
+      false,
+      true,
+      true,
+      true
+    ]
+  },
+  "w_hatchets_burn_evolved": {
+    "kind": "boolean",
+    "parsed": true,
+    "raw": "yes",
+    "unit": "yes/no",
+    "value": true
+  },
+  "w_hatchets_burst_radius_L_evolved": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.6",
+    "unit": "L",
+    "value": 0.6
+  },
+  "w_hatchets_burst_share_evolved": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.4",
+    "unit": "share of hatchet damage",
+    "value": 0.4
+  },
+  "w_hatchets_cooldown_s": {
+    "kind": "list",
+    "of": "number",
+    "parsed": true,
+    "raw": "(1, 1, 1, 0.8, 0.82)",
+    "shape": "tuple",
+    "unit": "s",
+    "value": [
+      1,
+      1,
+      1,
+      0.8,
+      0.82
+    ]
+  },
+  "w_hatchets_cooldown_s_evolved": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.8",
+    "unit": "s",
+    "value": 0.8
+  },
+  "w_hatchets_count": {
+    "kind": "list",
+    "of": "number",
+    "parsed": true,
+    "raw": "(3, 4, 4, 4, 5)",
+    "shape": "tuple",
+    "unit": "count",
+    "value": [
+      3,
+      4,
+      4,
+      4,
+      5
+    ]
+  },
+  "w_hatchets_count_evolved": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "6",
+    "unit": "count",
+    "value": 6
+  },
+  "w_hatchets_damage": {
+    "kind": "list",
+    "of": "number",
+    "parsed": true,
+    "raw": "(9, 9, 11, 11, 12)",
+    "shape": "tuple",
+    "unit": "HP",
+    "value": [
+      9,
+      9,
+      11,
+      11,
+      12
+    ]
+  },
+  "w_hatchets_damage_evolved": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "14",
+    "unit": "HP",
+    "value": 14
+  },
+  "w_hatchets_fan_deg": {
+    "kind": "list",
+    "of": "number",
+    "parsed": true,
+    "raw": "(30, 30, 30, 30, 32)",
+    "shape": "tuple",
+    "unit": "deg",
+    "value": [
+      30,
+      30,
+      30,
+      30,
+      32
+    ]
+  },
+  "w_hatchets_fan_deg_evolved": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "40",
+    "unit": "deg",
+    "value": 40
+  },
+  "w_hatchets_pierce": {
+    "kind": "list",
+    "of": "number",
+    "parsed": true,
+    "raw": "(1, 1, 1, 1, 1)",
+    "shape": "tuple",
+    "unit": "count",
+    "value": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  "w_hatchets_pierce_evolved": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1",
+    "unit": "count",
+    "value": 1
+  },
+  "w_hatchets_radius_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.25",
+    "unit": "L",
+    "value": 0.25
+  },
+  "w_hatchets_range_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "6.0",
+    "unit": "L",
+    "value": 6
+  },
+  "w_hatchets_speed_L_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "10.0",
+    "unit": "L/s",
+    "value": 10
+  },
+  "w_hatchets_windup_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.1",
+    "unit": "s",
+    "value": 0.1
+  },
+  "w_horn_angle_deg": {
+    "kind": "list",
+    "of": "number",
+    "parsed": true,
+    "raw": "(60, 60, 60, 60, 60)",
+    "shape": "tuple",
+    "unit": "deg",
+    "value": [
+      60,
+      60,
+      60,
+      60,
+      60
+    ]
+  },
+  "w_horn_angle_deg_evolved": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "80",
+    "unit": "deg",
+    "value": 80
+  },
+  "w_horn_anim_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.55",
+    "unit": "s",
+    "value": 0.55
+  },
+  "w_horn_chill_stacks": {
+    "kind": "list",
+    "of": "number",
+    "parsed": true,
+    "raw": "(1, 1, 1, 2, 2)",
+    "shape": "tuple",
+    "unit": "stacks",
+    "value": [
+      1,
+      1,
+      1,
+      2,
+      2
+    ]
+  },
+  "w_horn_chill_stacks_evolved": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0",
+    "unit": "stacks",
+    "value": 0
+  },
+  "w_horn_cooldown_s": {
+    "kind": "list",
+    "of": "number",
+    "parsed": true,
+    "raw": "(2, 2, 2, 1.6, 1.6)",
+    "shape": "tuple",
+    "unit": "s",
+    "value": [
+      2,
+      2,
+      2,
+      1.6,
+      1.6
+    ]
+  },
+  "w_horn_cooldown_s_evolved": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1.2",
+    "unit": "s",
+    "value": 1.2
+  },
+  "w_horn_damage": {
+    "kind": "list",
+    "of": "number",
+    "parsed": true,
+    "raw": "(18, 23, 30, 30, 37)",
+    "shape": "tuple",
+    "unit": "HP",
+    "value": [
+      18,
+      23,
+      30,
+      30,
+      37
+    ]
+  },
+  "w_horn_damage_evolved": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "45",
+    "unit": "HP",
+    "value": 45
+  },
+  "w_horn_freeze_evolved": {
+    "kind": "boolean",
+    "parsed": true,
+    "raw": "yes",
+    "unit": "yes/no",
+    "value": true
+  },
+  "w_horn_hit_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.25",
+    "unit": "s",
+    "value": 0.25
+  },
+  "w_horn_length_L": {
+    "kind": "list",
+    "of": "number",
+    "parsed": true,
+    "raw": "(3, 3.2, 3.2, 3.2, 3.2)",
+    "shape": "tuple",
+    "unit": "L",
+    "value": [
+      3,
+      3.2,
+      3.2,
+      3.2,
+      3.2
+    ]
+  },
+  "w_horn_length_L_evolved": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "3.2",
+    "unit": "L",
+    "value": 3.2
+  },
+  "w_horn_windup_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.2",
+    "unit": "s",
+    "value": 0.2
+  },
+  "w_lance_anim_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.35",
+    "unit": "s",
+    "value": 0.35
+  },
+  "w_lance_burst_at_evolved": {
+    "kind": "words",
+    "parsed": true,
+    "raw": "where the line leaves the view, or 12.0 L",
+    "unit": "rule",
+    "value": "where the line leaves the view, or 12.0 L"
+  },
+  "w_lance_burst_radius_L_evolved": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1.2",
+    "unit": "L",
+    "value": 1.2
+  },
+  "w_lance_burst_share_evolved": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.5",
+    "unit": "share of couched damage",
+    "value": 0.5
+  },
+  "w_lance_cooldown_s": {
+    "kind": "list",
+    "of": "number",
+    "parsed": true,
+    "raw": "(1.5, 1.5, 1.4, 1.35, 1.3)",
+    "shape": "tuple",
+    "unit": "s",
+    "value": [
+      1.5,
+      1.5,
+      1.4,
+      1.35,
+      1.3
+    ]
+  },
+  "w_lance_cooldown_s_evolved": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1.2",
+    "unit": "s",
+    "value": 1.2
+  },
+  "w_lance_couch_damage": {
+    "kind": "list",
+    "of": "number",
+    "parsed": true,
+    "raw": "(17, 23, 26, 31, 34)",
+    "shape": "tuple",
+    "unit": "HP",
+    "value": [
+      17,
+      23,
+      26,
+      31,
+      34
+    ]
+  },
+  "w_lance_couch_damage_evolved": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "50",
+    "unit": "HP",
+    "value": 50
+  },
+  "w_lance_couch_length_L": {
+    "kind": "list",
+    "of": "number",
+    "parsed": true,
+    "raw": "(4, 4, 4, 4.5, 4.5)",
+    "shape": "tuple",
+    "unit": "L",
+    "value": [
+      4,
+      4,
+      4,
+      4.5,
+      4.5
+    ]
+  },
+  "w_lance_couch_length_L_evolved": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "12",
+    "unit": "L",
+    "value": 12
+  },
+  "w_lance_couch_min_speed_share": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.50",
+    "unit": "share of riding speed",
+    "value": 0.5
+  },
+  "w_lance_couch_pierce": {
+    "kind": "word",
+    "parsed": true,
+    "raw": "all",
+    "unit": "count",
+    "value": "all"
+  },
+  "w_lance_couch_s": {
+    "kind": "list",
+    "of": "number",
+    "parsed": true,
+    "raw": "(1, 1, 0.8, 0.8, 0.6)",
+    "shape": "tuple",
+    "unit": "s",
+    "value": [
+      1,
+      1,
+      0.8,
+      0.8,
+      0.6
+    ]
+  },
+  "w_lance_couch_s_evolved": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.5",
+    "unit": "s",
+    "value": 0.5
+  },
+  "w_lance_couch_smite": {
+    "kind": "list",
+    "of": "boolean",
+    "parsed": true,
+    "raw": "(no, no, yes, yes, yes)",
+    "shape": "tuple",
+    "unit": "yes/no",
+    "value": [
+      false,
+      false,
+      true,
+      true,
+      true
+    ]
+  },
+  "w_lance_couch_smite_evolved": {
+    "kind": "boolean",
+    "parsed": true,
+    "raw": "yes",
+    "unit": "yes/no",
+    "value": true
+  },
+  "w_lance_couch_turn_deg": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "25",
+    "unit": "deg",
+    "value": 25
+  },
+  "w_lance_far_share_evolved": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.50",
+    "unit": "share",
+    "value": 0.5
+  },
+  "w_lance_hit_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.12",
+    "unit": "s",
+    "value": 0.12
+  },
+  "w_lance_jab_damage": {
+    "kind": "list",
+    "of": "number",
+    "parsed": true,
+    "raw": "(10, 13, 15, 18, 24)",
+    "shape": "tuple",
+    "unit": "HP",
+    "value": [
+      10,
+      13,
+      15,
+      18,
+      24
+    ]
+  },
+  "w_lance_jab_damage_evolved": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "30",
+    "unit": "HP",
+    "value": 30
+  },
+  "w_lance_jab_length_L": {
+    "kind": "list",
+    "of": "number",
+    "parsed": true,
+    "raw": "(2.2, 2.2, 2.2, 2.4, 2.4)",
+    "shape": "tuple",
+    "unit": "L",
+    "value": [
+      2.2,
+      2.2,
+      2.2,
+      2.4,
+      2.4
+    ]
+  },
+  "w_lance_jab_length_L_evolved": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "2.6",
+    "unit": "L",
+    "value": 2.6
+  },
+  "w_lance_jab_pierce": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1",
+    "unit": "count",
+    "value": 1
+  },
+  "w_lance_lane_width_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.6",
+    "unit": "L",
+    "value": 0.6
+  },
+  "w_lance_windup_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.1",
+    "unit": "s",
+    "value": 0.1
+  },
+  "w_longbow_anim_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.3",
+    "unit": "s",
+    "value": 0.3
+  },
+  "w_longbow_arrow_radius_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.12",
+    "unit": "L",
+    "value": 0.12
+  },
+  "w_longbow_big_bonus_evolved": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.15",
+    "unit": "share",
+    "value": 0.15
+  },
+  "w_longbow_chill_stacks": {
+    "kind": "list",
+    "of": "number",
+    "parsed": true,
+    "raw": "(1, 1, 1, 1, 2)",
+    "shape": "tuple",
+    "unit": "stacks",
+    "value": [
+      1,
+      1,
+      1,
+      1,
+      2
+    ]
+  },
+  "w_longbow_chill_stacks_evolved": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0",
+    "unit": "stacks",
+    "value": 0
+  },
+  "w_longbow_cooldown_s": {
+    "kind": "list",
+    "of": "number",
+    "parsed": true,
+    "raw": "(0.85, 0.85, 0.85, 0.65, 0.65)",
+    "shape": "tuple",
+    "unit": "s",
+    "value": [
+      0.85,
+      0.85,
+      0.85,
+      0.65,
+      0.65
+    ]
+  },
+  "w_longbow_cooldown_s_evolved": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.8",
+    "unit": "s",
+    "value": 0.8
+  },
+  "w_longbow_count": {
+    "kind": "list",
+    "of": "number",
+    "parsed": true,
+    "raw": "(1, 1, 1, 1, 1)",
+    "shape": "tuple",
+    "unit": "count",
+    "value": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  "w_longbow_count_evolved": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "3",
+    "unit": "count",
+    "value": 3
+  },
+  "w_longbow_damage": {
+    "kind": "list",
+    "of": "number",
+    "parsed": true,
+    "raw": "(12, 15, 20, 20, 24)",
+    "shape": "tuple",
+    "unit": "HP",
+    "value": [
+      12,
+      15,
+      20,
+      20,
+      24
+    ]
+  },
+  "w_longbow_damage_evolved": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "16",
+    "unit": "HP",
+    "value": 16
+  },
+  "w_longbow_freeze_evolved": {
+    "kind": "boolean",
+    "parsed": true,
+    "raw": "yes",
+    "unit": "yes/no",
+    "value": true
+  },
+  "w_longbow_pierce": {
+    "kind": "list",
+    "of": "number",
+    "parsed": true,
+    "raw": "(1, 2, 2, 2, 2)",
+    "shape": "tuple",
+    "unit": "count",
+    "value": [
+      1,
+      2,
+      2,
+      2,
+      2
+    ]
+  },
+  "w_longbow_pierce_evolved": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "4",
+    "unit": "count",
+    "value": 4
+  },
+  "w_longbow_range_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "8.0",
+    "unit": "L",
+    "value": 8
+  },
+  "w_longbow_spare_rule": {
+    "kind": "words",
+    "parsed": true,
+    "raw": "nearest again",
+    "unit": "rule",
+    "value": "nearest again"
+  },
+  "w_longbow_speed_L_s": {
+    "kind": "list",
+    "of": "number",
+    "parsed": true,
+    "raw": "(14, 14, 15, 15, 16)",
+    "shape": "tuple",
+    "unit": "L/s",
+    "value": [
+      14,
+      14,
+      15,
+      15,
+      16
+    ]
+  },
+  "w_longbow_speed_L_s_evolved": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "18",
+    "unit": "L/s",
+    "value": 18
+  },
+  "w_longbow_windup_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.15",
+    "unit": "s",
+    "value": 0.15
+  },
+  "w_mire_anim_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.25",
+    "unit": "s",
+    "value": 0.25
+  },
+  "w_mire_cooldown_s": {
+    "kind": "list",
+    "of": "number",
+    "parsed": true,
+    "raw": "(3, 3, 3, 3, 3)",
+    "shape": "tuple",
+    "unit": "s",
+    "value": [
+      3,
+      3,
+      3,
+      3,
+      3
+    ]
+  },
+  "w_mire_cooldown_s_evolved": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "3",
+    "unit": "s",
+    "value": 3
+  },
+  "w_mire_count": {
+    "kind": "list",
+    "of": "number",
+    "parsed": true,
+    "raw": "(1, 1, 2, 2, 3)",
+    "shape": "tuple",
+    "unit": "count",
+    "value": [
+      1,
+      1,
+      2,
+      2,
+      3
+    ]
+  },
+  "w_mire_count_evolved": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "4",
+    "unit": "count",
+    "value": 4
+  },
+  "w_mire_damage": {
+    "kind": "list",
+    "of": "number",
+    "parsed": true,
+    "raw": "(1.5, 2, 1.4, 1.6, 1.4)",
+    "shape": "tuple",
+    "unit": "HP",
+    "value": [
+      1.5,
+      2,
+      1.4,
+      1.6,
+      1.4
+    ]
+  },
+  "w_mire_damage_evolved": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1.6",
+    "unit": "HP",
+    "value": 1.6
+  },
+  "w_mire_join_evolved": {
+    "kind": "words",
+    "parsed": true,
+    "raw": "touching pools draw one outline",
+    "unit": "rule",
+    "value": "touching pools draw one outline"
+  },
+  "w_mire_life_s": {
+    "kind": "list",
+    "of": "number",
+    "parsed": true,
+    "raw": "(3, 3, 3, 3.5, 3.5)",
+    "shape": "tuple",
+    "unit": "s",
+    "value": [
+      3,
+      3,
+      3,
+      3.5,
+      3.5
+    ]
+  },
+  "w_mire_life_s_evolved": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "4",
+    "unit": "s",
+    "value": 4
+  },
+  "w_mire_max_pools": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "8",
+    "unit": "count",
+    "value": 8
+  },
+  "w_mire_place_rule": {
+    "kind": "words",
+    "parsed": true,
+    "raw": "next densest spot at least 1.5 x radius from the others; if none, the densest again",
+    "unit": "rule",
+    "value": "next densest spot at least 1.5 x radius from the others; if none, the densest again"
+  },
+  "w_mire_radius_L": {
+    "kind": "list",
+    "of": "number",
+    "parsed": true,
+    "raw": "(1.2, 1.2, 1.2, 1.25, 1.25)",
+    "shape": "tuple",
+    "unit": "L",
+    "value": [
+      1.2,
+      1.2,
+      1.2,
+      1.25,
+      1.25
+    ]
+  },
+  "w_mire_radius_L_evolved": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1.4",
+    "unit": "L",
+    "value": 1.4
+  },
+  "w_mire_spread_L_evolved": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.4",
+    "unit": "L",
+    "value": 0.4
+  },
+  "w_mire_tick_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.50",
+    "unit": "s",
+    "value": 0.5
+  },
+  "w_mire_windup_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.3",
+    "unit": "s",
+    "value": 0.3
+  },
+  "w_pyre_anim_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.95",
+    "unit": "s",
+    "value": 0.95
+  },
+  "w_pyre_cooldown_s": {
+    "kind": "list",
+    "of": "number",
+    "parsed": true,
+    "raw": "(3.2, 3.2, 3.2, 2.7, 2.7)",
+    "shape": "tuple",
+    "unit": "s",
+    "value": [
+      3.2,
+      3.2,
+      3.2,
+      2.7,
+      2.7
+    ]
+  },
+  "w_pyre_cooldown_s_evolved": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "2.7",
+    "unit": "s",
+    "value": 2.7
+  },
+  "w_pyre_damage": {
+    "kind": "list",
+    "of": "number",
+    "parsed": true,
+    "raw": "(14, 18, 24, 25, 31)",
+    "shape": "tuple",
+    "unit": "HP",
+    "value": [
+      14,
+      18,
+      24,
+      25,
+      31
+    ]
+  },
+  "w_pyre_damage_evolved": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "26",
+    "unit": "HP",
+    "value": 26
+  },
+  "w_pyre_hit_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.6",
+    "unit": "s",
+    "value": 0.6
+  },
+  "w_pyre_push_L": {
+    "kind": "list",
+    "of": "number",
+    "parsed": true,
+    "raw": "(0.8, 0.8, 0.9, 1, 1.1)",
+    "shape": "tuple",
+    "unit": "L",
+    "value": [
+      0.8,
+      0.8,
+      0.9,
+      1,
+      1.1
+    ]
+  },
+  "w_pyre_push_L_evolved": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1.1",
+    "unit": "L",
+    "value": 1.1
+  },
+  "w_pyre_radius_L": {
+    "kind": "list",
+    "of": "number",
+    "parsed": true,
+    "raw": "(3, 3.2, 3.2, 3.2, 3.2)",
+    "shape": "tuple",
+    "unit": "L",
+    "value": [
+      3,
+      3.2,
+      3.2,
+      3.2,
+      3.2
+    ]
+  },
+  "w_pyre_radius_L_evolved": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "3.4",
+    "unit": "L",
+    "value": 3.4
+  },
+  "w_pyre_radius_cap_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "5.0",
+    "unit": "L",
+    "value": 5
+  },
+  "w_pyre_ring_band_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.5",
+    "unit": "L",
+    "value": 0.5
+  },
+  "w_pyre_rings_evolved": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "2",
+    "unit": "count",
+    "value": 2
+  },
+  "w_pyre_windup_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.25",
+    "unit": "s",
+    "value": 0.25
+  },
+  "w_ray_beams": {
+    "kind": "list",
+    "of": "number",
+    "parsed": true,
+    "raw": "(1, 1, 1, 1, 1)",
+    "shape": "tuple",
+    "unit": "count",
+    "value": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  "w_ray_beams_evolved": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "2",
+    "unit": "count",
+    "value": 2
+  },
+  "w_ray_cooldown_s": {
+    "kind": "list",
+    "of": "number",
+    "parsed": true,
+    "raw": "(2.8, 2.8, 2.8, 2.4, 2.4)",
+    "shape": "tuple",
+    "unit": "s",
+    "value": [
+      2.8,
+      2.8,
+      2.8,
+      2.4,
+      2.4
+    ]
+  },
+  "w_ray_cooldown_s_evolved": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "2.2",
+    "unit": "s",
+    "value": 2.2
+  },
+  "w_ray_damage": {
+    "kind": "list",
+    "of": "number",
+    "parsed": true,
+    "raw": "(17, 22, 28, 30, 38)",
+    "shape": "tuple",
+    "unit": "HP",
+    "value": [
+      17,
+      22,
+      28,
+      30,
+      38
+    ]
+  },
+  "w_ray_damage_evolved": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "28",
+    "unit": "HP",
+    "value": 28
+  },
+  "w_ray_length_L": {
+    "kind": "list",
+    "of": "number",
+    "parsed": true,
+    "raw": "(4, 4.2, 4.2, 4.2, 4.2)",
+    "shape": "tuple",
+    "unit": "L",
+    "value": [
+      4,
+      4.2,
+      4.2,
+      4.2,
+      4.2
+    ]
+  },
+  "w_ray_length_L_evolved": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "4.7",
+    "unit": "L",
+    "value": 4.7
+  },
+  "w_ray_length_cap_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "5.87",
+    "unit": "L",
+    "value": 5.87
+  },
+  "w_ray_smite": {
+    "kind": "list",
+    "of": "boolean",
+    "parsed": true,
+    "raw": "(no, no, yes, yes, yes)",
+    "shape": "tuple",
+    "unit": "yes/no",
+    "value": [
+      false,
+      false,
+      true,
+      true,
+      true
+    ]
+  },
+  "w_ray_smite_evolved": {
+    "kind": "boolean",
+    "parsed": true,
+    "raw": "yes",
+    "unit": "yes/no",
+    "value": true
+  },
+  "w_ray_sweep_s": {
+    "kind": "list",
+    "of": "number",
+    "parsed": true,
+    "raw": "(1.6, 1.6, 1.6, 1.2, 1.2)",
+    "shape": "tuple",
+    "unit": "s",
+    "value": [
+      1.6,
+      1.6,
+      1.6,
+      1.2,
+      1.2
+    ]
+  },
+  "w_ray_sweep_s_evolved": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1.2",
+    "unit": "s",
+    "value": 1.2
+  },
+  "w_ray_width_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.5",
+    "unit": "L",
+    "value": 0.5
+  },
+  "w_ray_windup_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.15",
+    "unit": "s",
+    "value": 0.15
+  },
+  "w_runestones_anim_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.25",
+    "unit": "s",
+    "value": 0.25
+  },
+  "w_runestones_bounce_reach_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "2.5",
+    "unit": "L",
+    "value": 2.5
+  },
+  "w_runestones_bounce_rule": {
+    "kind": "words",
+    "parsed": true,
+    "raw": "turn to the nearest unhit foe",
+    "unit": "rule",
+    "value": "turn to the nearest unhit foe"
+  },
+  "w_runestones_bounces": {
+    "kind": "list",
+    "of": "number",
+    "parsed": true,
+    "raw": "(3, 3, 3, 3, 4)",
+    "shape": "tuple",
+    "unit": "count",
+    "value": [
+      3,
+      3,
+      3,
+      3,
+      4
+    ]
+  },
+  "w_runestones_bounces_evolved": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "5",
+    "unit": "count",
+    "value": 5
+  },
+  "w_runestones_box_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "10.0",
+    "unit": "L",
+    "value": 10
+  },
+  "w_runestones_cooldown_s": {
+    "kind": "list",
+    "of": "number",
+    "parsed": true,
+    "raw": "(1.3, 1.95, 2, 1.6, 1.55)",
+    "shape": "tuple",
+    "unit": "s",
+    "value": [
+      1.3,
+      1.95,
+      2,
+      1.6,
+      1.55
+    ]
+  },
+  "w_runestones_cooldown_s_evolved": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1.55",
+    "unit": "s",
+    "value": 1.55
+  },
+  "w_runestones_count": {
+    "kind": "list",
+    "of": "number",
+    "parsed": true,
+    "raw": "(1, 2, 2, 2, 2)",
+    "shape": "tuple",
+    "unit": "count",
+    "value": [
+      1,
+      2,
+      2,
+      2,
+      2
+    ]
+  },
+  "w_runestones_count_evolved": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "3",
+    "unit": "count",
+    "value": 3
+  },
+  "w_runestones_damage": {
+    "kind": "list",
+    "of": "number",
+    "parsed": true,
+    "raw": "(8, 8, 11, 11, 12)",
+    "shape": "tuple",
+    "unit": "HP",
+    "value": [
+      8,
+      8,
+      11,
+      11,
+      12
+    ]
+  },
+  "w_runestones_damage_evolved": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "14",
+    "unit": "HP",
+    "value": 14
+  },
+  "w_runestones_fan_deg": {
+    "kind": "list",
+    "of": "number",
+    "parsed": true,
+    "raw": "(0, 6, 10)",
+    "shape": "tuple",
+    "unit": "deg",
+    "value": [
+      0,
+      6,
+      10
+    ]
+  },
+  "w_runestones_life_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "3.0",
+    "unit": "s",
+    "value": 3
+  },
+  "w_runestones_lone_return_total_share": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.03",
+    "unit": "share",
+    "value": 0.03
+  },
+  "w_runestones_max_alive": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "12",
+    "unit": "count",
+    "value": 12
+  },
+  "w_runestones_radius_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.25",
+    "unit": "L",
+    "value": 0.25
+  },
+  "w_runestones_shock": {
+    "kind": "list",
+    "of": "boolean",
+    "parsed": true,
+    "raw": "(no, no, no, no, no)",
+    "shape": "tuple",
+    "unit": "yes/no",
+    "value": [
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "w_runestones_shock_evolved": {
+    "kind": "boolean",
+    "parsed": true,
+    "raw": "yes",
+    "unit": "yes/no",
+    "value": true
+  },
+  "w_runestones_speed_L_s": {
+    "kind": "list",
+    "of": "number",
+    "parsed": true,
+    "raw": "(7, 7, 7, 7.5, 7.5)",
+    "shape": "tuple",
+    "unit": "L/s",
+    "value": [
+      7,
+      7,
+      7,
+      7.5,
+      7.5
+    ]
+  },
+  "w_runestones_speed_L_s_evolved": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "8",
+    "unit": "L/s",
+    "value": 8
+  },
+  "w_runestones_windup_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.12",
+    "unit": "s",
+    "value": 0.12
+  },
+  "w_snares_anim_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.2",
+    "unit": "s",
+    "value": 0.2
+  },
+  "w_snares_armed_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "6.0",
+    "unit": "s",
+    "value": 6
+  },
+  "w_snares_bite_gap_s_evolved": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.30",
+    "unit": "s",
+    "value": 0.3
+  },
+  "w_snares_bites_evolved": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "3",
+    "unit": "count",
+    "value": 3
+  },
+  "w_snares_bleed_s": {
+    "kind": "list",
+    "of": "number",
+    "parsed": true,
+    "raw": "(3, 3, 3, 3.5, 3.5)",
+    "shape": "tuple",
+    "unit": "s",
+    "value": [
+      3,
+      3,
+      3,
+      3.5,
+      3.5
+    ]
+  },
+  "w_snares_bleed_s_evolved": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "4",
+    "unit": "s",
+    "value": 4
+  },
+  "w_snares_bleed_stacks_per_hit": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1",
+    "unit": "stacks",
+    "value": 1
+  },
+  "w_snares_cooldown_s": {
+    "kind": "list",
+    "of": "number",
+    "parsed": true,
+    "raw": "(2, 2, 2.9, 2.9, 3.5)",
+    "shape": "tuple",
+    "unit": "s",
+    "value": [
+      2,
+      2,
+      2.9,
+      2.9,
+      3.5
+    ]
+  },
+  "w_snares_cooldown_s_evolved": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "3",
+    "unit": "s",
+    "value": 3
+  },
+  "w_snares_count": {
+    "kind": "list",
+    "of": "number",
+    "parsed": true,
+    "raw": "(1, 1, 2, 2, 3)",
+    "shape": "tuple",
+    "unit": "count",
+    "value": [
+      1,
+      1,
+      2,
+      2,
+      3
+    ]
+  },
+  "w_snares_count_evolved": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "4",
+    "unit": "count",
+    "value": 4
+  },
+  "w_snares_damage": {
+    "kind": "list",
+    "of": "number",
+    "parsed": true,
+    "raw": "(11, 14, 14, 17, 17)",
+    "shape": "tuple",
+    "unit": "HP",
+    "value": [
+      11,
+      14,
+      14,
+      17,
+      17
+    ]
+  },
+  "w_snares_damage_evolved": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "24",
+    "unit": "HP",
+    "value": 24
+  },
+  "w_snares_hit_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.1",
+    "unit": "s",
+    "value": 0.1
+  },
+  "w_snares_max_alive": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "12",
+    "unit": "count",
+    "value": 12
+  },
+  "w_snares_pull_L_evolved": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1.0",
+    "unit": "L",
+    "value": 1
+  },
+  "w_snares_pull_radius_L_evolved": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1.5",
+    "unit": "L",
+    "value": 1.5
+  },
+  "w_snares_root_s": {
+    "kind": "list",
+    "of": "number",
+    "parsed": true,
+    "raw": "(0.8, 1, 1, 1, 1.2)",
+    "shape": "tuple",
+    "unit": "s",
+    "value": [
+      0.8,
+      1,
+      1,
+      1,
+      1.2
+    ]
+  },
+  "w_snares_root_s_evolved": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1.2",
+    "unit": "s",
+    "value": 1.2
+  },
+  "w_snares_snap_radius_L": {
+    "kind": "list",
+    "of": "number",
+    "parsed": true,
+    "raw": "(1.2, 1.2, 1.2, 1.2, 1.2)",
+    "shape": "tuple",
+    "unit": "L",
+    "value": [
+      1.2,
+      1.2,
+      1.2,
+      1.2,
+      1.2
+    ]
+  },
+  "w_snares_snap_radius_L_evolved": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.6",
+    "unit": "L",
+    "value": 0.6
+  },
+  "w_snares_trigger_radius_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.4",
+    "unit": "L",
+    "value": 0.4
+  },
+  "w_snares_windup_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.1",
+    "unit": "s",
+    "value": 0.1
+  },
+  "war_chest_gold": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "300",
+    "value": 300
+  },
+  "war_chest_odds": {
+    "kind": "text",
+    "numbers": [
+      3,
+      85,
+      5,
+      15
+    ],
+    "parsed": false,
+    "raw": "3 items 85%, 5 items 15%",
+    "value": null
+  },
+  "warchief.raise_open_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "2.0 s",
+    "unitInValue": "s",
+    "value": 2
+  },
+  "warchief.standard_topple_share": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.06",
+    "value": 0.06
+  },
+  "warden.crossfire_open_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1.5",
+    "value": 1.5
+  },
+  "warden.gunner_keep_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "4.0",
+    "value": 4
+  },
+  "warlord.banner_guard_share": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.35",
+    "value": 0.35
+  },
+  "warlord.muster.gap_offset_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "2.5",
+    "value": 2.5
+  },
+  "warlord.muster.tell_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1.2",
+    "value": 1.2
+  },
+  "warlord.reave.tell_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.9",
+    "value": 0.9
+  },
+  "warlord.roar_haste_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "5.0",
+    "value": 5
+  },
+  "wave_dmg_land_mult": {
+    "kind": "columns",
+    "parsed": true,
+    "raw": {
+      "Land 4": "1.15",
+      "Land 5": "1.18",
+      "Land 6": "1.18",
+      "Land 7": "1.20",
+      "Land 8": "1.18"
+    },
+    "value": {
+      "Land 4": 1.15,
+      "Land 5": 1.18,
+      "Land 6": 1.18,
+      "Land 7": 1.2,
+      "Land 8": 1.18
+    }
+  },
+  "way_out_clear_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1.16 L",
+    "unitInValue": "L",
+    "value": 1.16
+  },
+  "way_out_solid_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1.63 L",
+    "unitInValue": "L",
+    "value": 1.63
+  },
+  "weapon_anim_scale_rule": {
+    "kind": "words",
+    "parsed": true,
+    "raw": "scale only when short",
+    "unit": "rule",
+    "value": "scale only when short"
+  },
+  "weapon_evolved_mult": {
+    "cell": "4.5, 1.3",
+    "kind": "number",
+    "parsed": true,
+    "raw": "4.5",
+    "value": 4.5
+  },
+  "weapon_evolved_targets": {
+    "cell": "4.5, 1.3",
+    "kind": "number",
+    "parsed": true,
+    "raw": "1.3",
+    "value": 1.3
+  },
+  "weapon_ground_alpha_max": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.35",
+    "unit": "share",
+    "value": 0.35
+  },
+  "weapon_mark_colour_rule": {
+    "kind": "words",
+    "parsed": true,
+    "raw": "never the danger colour",
+    "unit": "rule",
+    "value": "never the danger colour"
+  },
+  "weapon_rank_mult": {
+    "kind": "list",
+    "of": "number",
+    "parsed": true,
+    "raw": "1.00, 1.35, 1.75, 2.20, 2.70",
+    "shape": "commas",
+    "value": [
+      1,
+      1.35,
+      1.75,
+      2.2,
+      2.7
+    ]
+  },
+  "weapon_rehit_gate_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.50",
+    "unit": "s",
+    "value": 0.5
+  },
+  "wk_burst": {
+    "groupOf": [
+      "wk_single",
+      "wk_line",
+      "wk_sweep",
+      "wk_burst",
+      "wk_orbit",
+      "wk_field",
+      "wk_chain"
+    ],
+    "kind": "text",
+    "parsed": false,
+    "raw": "section 3 table",
+    "value": null,
+    "why": "the row names 7 settings and its value cell does not cut into 7 values"
+  },
+  "wk_chain": {
+    "groupOf": [
+      "wk_single",
+      "wk_line",
+      "wk_sweep",
+      "wk_burst",
+      "wk_orbit",
+      "wk_field",
+      "wk_chain"
+    ],
+    "kind": "text",
+    "parsed": false,
+    "raw": "section 3 table",
+    "value": null,
+    "why": "the row names 7 settings and its value cell does not cut into 7 values"
+  },
+  "wk_field": {
+    "groupOf": [
+      "wk_single",
+      "wk_line",
+      "wk_sweep",
+      "wk_burst",
+      "wk_orbit",
+      "wk_field",
+      "wk_chain"
+    ],
+    "kind": "text",
+    "parsed": false,
+    "raw": "section 3 table",
+    "value": null,
+    "why": "the row names 7 settings and its value cell does not cut into 7 values"
+  },
+  "wk_line": {
+    "groupOf": [
+      "wk_single",
+      "wk_line",
+      "wk_sweep",
+      "wk_burst",
+      "wk_orbit",
+      "wk_field",
+      "wk_chain"
+    ],
+    "kind": "text",
+    "parsed": false,
+    "raw": "section 3 table",
+    "value": null,
+    "why": "the row names 7 settings and its value cell does not cut into 7 values"
+  },
+  "wk_orbit": {
+    "groupOf": [
+      "wk_single",
+      "wk_line",
+      "wk_sweep",
+      "wk_burst",
+      "wk_orbit",
+      "wk_field",
+      "wk_chain"
+    ],
+    "kind": "text",
+    "parsed": false,
+    "raw": "section 3 table",
+    "value": null,
+    "why": "the row names 7 settings and its value cell does not cut into 7 values"
+  },
+  "wk_single": {
+    "groupOf": [
+      "wk_single",
+      "wk_line",
+      "wk_sweep",
+      "wk_burst",
+      "wk_orbit",
+      "wk_field",
+      "wk_chain"
+    ],
+    "kind": "text",
+    "parsed": false,
+    "raw": "section 3 table",
+    "value": null,
+    "why": "the row names 7 settings and its value cell does not cut into 7 values"
+  },
+  "wk_sweep": {
+    "groupOf": [
+      "wk_single",
+      "wk_line",
+      "wk_sweep",
+      "wk_burst",
+      "wk_orbit",
+      "wk_field",
+      "wk_chain"
+    ],
+    "kind": "text",
+    "parsed": false,
+    "raw": "section 3 table",
+    "value": null,
+    "why": "the row names 7 settings and its value cell does not cut into 7 values"
+  },
+  "wolfmother.hunt.max_wolves": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "2",
+    "value": 2
+  },
+  "wolfmother.hunt.open_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1.6 s",
+    "unitInValue": "s",
+    "value": 1.6
+  },
+  "wolfmother.hunt.tell_s": {
+    "cell": "0.9, 1.8, 1.5, 6.0",
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.9",
+    "value": 0.9
+  },
+  "xp_curve": {
+    "cell": "8, 10, 0.6",
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.6",
+    "value": 0.6
+  },
+  "xp_elite": {
+    "cell": "1, 2, 4, 8, 30",
+    "kind": "number",
+    "parsed": true,
+    "raw": "30",
+    "value": 30
+  },
+  "xp_first": {
+    "cell": "8, 10, 0.6",
+    "kind": "number",
+    "parsed": true,
+    "raw": "8",
+    "value": 8
+  },
+  "xp_fodder": {
+    "cell": "1, 2, 4, 8, 30",
+    "kind": "number",
+    "parsed": true,
+    "raw": "1",
+    "value": 1
+  },
+  "xp_heavy": {
+    "cell": "1, 2, 4, 8, 30",
+    "kind": "number",
+    "parsed": true,
+    "raw": "8",
+    "value": 8
+  },
+  "xp_light": {
+    "cell": "1, 2, 4, 8, 30",
+    "kind": "number",
+    "parsed": true,
+    "raw": "2",
+    "value": 2
+  },
+  "xp_medium": {
+    "cell": "1, 2, 4, 8, 30",
+    "kind": "number",
+    "parsed": true,
+    "raw": "4",
+    "value": 4
+  },
+  "xp_step": {
+    "cell": "8, 10, 0.6",
+    "kind": "number",
+    "parsed": true,
+    "raw": "10",
+    "value": 10
+  }
+}

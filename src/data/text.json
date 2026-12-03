@@ -1,0 +1,2967 @@
+{
+  "placeholders": {
+    "achievement": {
+      "longest": "Keeper of the Bestiary"
+    },
+    "amount": {
+      "longest": "999,999"
+    },
+    "attack": {
+      "longest": "Judgement Halberd-Cross"
+    },
+    "base_boss": {
+      "longest": "Gold-Thief on a Sand Strider"
+    },
+    "base_weapon": {
+      "longest": "Cinder Hatchets"
+    },
+    "base_weapon_a": {
+      "longest": "Cinder Hatchets"
+    },
+    "base_weapon_b": {
+      "longest": "Cinder Hatchets"
+    },
+    "boss": {
+      "longest": "Dread Gold-Thief on a Sand Strider"
+    },
+    "charges": {
+      "longest": "9"
+    },
+    "class": {
+      "longest": "Crushing"
+    },
+    "class_caps": {
+      "longest": "CRUSHING"
+    },
+    "clock": {
+      "longest": "15:00"
+    },
+    "count": {
+      "longest": "250,000"
+    },
+    "deg": {
+      "longest": "120"
+    },
+    "done": {
+      "longest": "250,000"
+    },
+    "dps": {
+      "longest": "9,999"
+    },
+    "element": {
+      "longest": "Storm"
+    },
+    "from": {
+      "longest": "5"
+    },
+    "goal": {
+      "longest": "Beat a lord riding each of the 9 mounts, your first horse too."
+    },
+    "gold": {
+      "longest": "9,999,999"
+    },
+    "granted": {
+      "longest": "9"
+    },
+    "hp": {
+      "longest": "9,999"
+    },
+    "item": {
+      "longest": "Black and white dye, quartered"
+    },
+    "item_caps": {
+      "longest": "BLACK AND WHITE DYE, QUARTERED"
+    },
+    "kills": {
+      "longest": "99,999"
+    },
+    "land": {
+      "longest": "Highdawn Terrace"
+    },
+    "land_caps": {
+      "longest": "HIGHDAWN TERRACE"
+    },
+    "level": {
+      "longest": "10"
+    },
+    "look": {
+      "longest": "Black and white dye, quartered"
+    },
+    "lord": {
+      "longest": "The Winter Sovereign"
+    },
+    "max_hp": {
+      "longest": "9,999"
+    },
+    "met": {
+      "longest": "176"
+    },
+    "met_total": {
+      "longest": "176"
+    },
+    "mount": {
+      "longest": "Wingless Drake"
+    },
+    "mount_caps": {
+      "longest": "WINGLESS DRAKE"
+    },
+    "n": {
+      "longest": "99"
+    },
+    "pack": {
+      "longest": "Sample pack of 25 letters"
+    },
+    "pct": {
+      "longest": "100"
+    },
+    "phase": {
+      "longest": "3"
+    },
+    "phases": {
+      "longest": "3"
+    },
+    "price": {
+      "longest": "99,999"
+    },
+    "rank": {
+      "longest": "5"
+    },
+    "relic": {
+      "longest": "Gambler's Bones"
+    },
+    "rule": {
+      "longest": "Geometric Formation"
+    },
+    "run_level": {
+      "longest": "199"
+    },
+    "s": {
+      "longest": "10.5"
+    },
+    "stage": {
+      "longest": "Living Lightning"
+    },
+    "stage_b": {
+      "longest": "Living Lightning"
+    },
+    "stat_value": {
+      "longest": "4.80 L/s"
+    },
+    "state": {
+      "longest": "Beat The Winter Sovereign"
+    },
+    "to": {
+      "longest": "5"
+    },
+    "total": {
+      "longest": "9"
+    },
+    "upgrade": {
+      "longest": "Knight's Lance"
+    },
+    "version": {
+      "longest": "99"
+    },
+    "weapon": {
+      "longest": "Horn of the Long Winter"
+    },
+    "weapon_a": {
+      "longest": "Horn of the Long Winter"
+    },
+    "weapon_b": {
+      "longest": "Horn of the Long Winter"
+    },
+    "xp": {
+      "longest": "9,999"
+    }
+  },
+  "rankCards": {
+    "card.weapon.blight_curse.rank2": {
+      "lines": [
+        {
+          "fills": {
+            "pct": 30
+          },
+          "from": [
+            "w_curse_damage"
+          ],
+          "key": "card.stat.damage",
+          "raw": "`card.stat.damage` pct=30 from `w_curse_damage`"
+        },
+        {
+          "fills": {
+            "pct": 3
+          },
+          "from": [
+            "w_curse_cooldown_s"
+          ],
+          "key": "card.stat.attack_speed_up",
+          "raw": "`card.stat.attack_speed_up` pct=3 from `w_curse_cooldown_s`"
+        }
+      ],
+      "rank": 2,
+      "weaponId": "blight_curse"
+    },
+    "card.weapon.blight_curse.rank3": {
+      "lines": [
+        {
+          "fills": {
+            "pct": 23
+          },
+          "from": [
+            "w_curse_damage"
+          ],
+          "key": "card.stat.damage",
+          "raw": "`card.stat.damage` pct=23 from `w_curse_damage`"
+        },
+        {
+          "fills": {
+            "n": 1
+          },
+          "from": [
+            "w_curse_jumps"
+          ],
+          "key": "card.stat.jumps",
+          "raw": "`card.stat.jumps` n=1 from `w_curse_jumps`"
+        },
+        {
+          "fills": {
+            "s": 0.5
+          },
+          "from": [
+            "w_curse_rot_s"
+          ],
+          "key": "card.stat.rot",
+          "raw": "`card.stat.rot` s=0.5 from `w_curse_rot_s`"
+        }
+      ],
+      "rank": 3,
+      "weaponId": "blight_curse"
+    },
+    "card.weapon.blight_curse.rank4": {
+      "lines": [
+        {
+          "fills": {
+            "pct": 28
+          },
+          "from": [
+            "w_curse_cooldown_s"
+          ],
+          "key": "card.stat.attack_speed_up",
+          "raw": "`card.stat.attack_speed_up` pct=28 from `w_curse_cooldown_s`"
+        }
+      ],
+      "rank": 4,
+      "weaponId": "blight_curse"
+    },
+    "card.weapon.blight_curse.rank5": {
+      "lines": [
+        {
+          "fills": {
+            "pct": 19
+          },
+          "from": [
+            "w_curse_damage"
+          ],
+          "key": "card.stat.damage",
+          "raw": "`card.stat.damage` pct=19 from `w_curse_damage`"
+        },
+        {
+          "fills": {
+            "s": 0.5
+          },
+          "from": [
+            "w_curse_rot_s"
+          ],
+          "key": "card.stat.rot",
+          "raw": "`card.stat.rot` s=0.5 from `w_curse_rot_s`"
+        }
+      ],
+      "rank": 5,
+      "weaponId": "blight_curse"
+    },
+    "card.weapon.censer.rank2": {
+      "lines": [
+        {
+          "fills": {
+            "pct": 33
+          },
+          "from": [
+            "w_censer_damage"
+          ],
+          "key": "card.stat.damage",
+          "raw": "`card.stat.damage` pct=33 from `w_censer_damage`"
+        },
+        {
+          "fills": {
+            "pct": 4
+          },
+          "from": [
+            "w_censer_radius_L"
+          ],
+          "key": "card.stat.area",
+          "raw": "`card.stat.area` pct=4 from `w_censer_radius_L`"
+        }
+      ],
+      "rank": 2,
+      "weaponId": "censer"
+    },
+    "card.weapon.censer.rank3": {
+      "lines": [
+        {
+          "fills": {
+            "pct": 25
+          },
+          "from": [
+            "w_censer_tick_s"
+          ],
+          "key": "card.stat.attack_speed_up",
+          "raw": "`card.stat.attack_speed_up` pct=25 from `w_censer_tick_s`"
+        },
+        {
+          "fills": {},
+          "from": [
+            "w_censer_smite"
+          ],
+          "key": "card.stat.status_smite",
+          "raw": "`card.stat.status_smite` from `w_censer_smite`"
+        }
+      ],
+      "rank": 3,
+      "weaponId": "censer"
+    },
+    "card.weapon.censer.rank4": {
+      "lines": [
+        {
+          "fills": {
+            "pct": 25
+          },
+          "from": [
+            "w_censer_damage"
+          ],
+          "key": "card.stat.damage",
+          "raw": "`card.stat.damage` pct=25 from `w_censer_damage`"
+        }
+      ],
+      "rank": 4,
+      "weaponId": "censer"
+    },
+    "card.weapon.censer.rank5": {
+      "lines": [
+        {
+          "fills": {
+            "pct": 20
+          },
+          "from": [
+            "w_censer_damage"
+          ],
+          "key": "card.stat.damage",
+          "raw": "`card.stat.damage` pct=20 from `w_censer_damage`"
+        },
+        {
+          "fills": {
+            "pct": 3
+          },
+          "from": [
+            "w_censer_radius_L"
+          ],
+          "key": "card.stat.area",
+          "raw": "`card.stat.area` pct=3 from `w_censer_radius_L`"
+        }
+      ],
+      "rank": 5,
+      "weaponId": "censer"
+    },
+    "card.weapon.cinder_hatchets.rank2": {
+      "lines": [
+        {
+          "fills": {
+            "n": 1
+          },
+          "from": [
+            "w_hatchets_count"
+          ],
+          "key": "card.count.cinder_hatchets",
+          "raw": "`card.count.cinder_hatchets` n=1 from `w_hatchets_count`"
+        }
+      ],
+      "rank": 2,
+      "weaponId": "cinder_hatchets"
+    },
+    "card.weapon.cinder_hatchets.rank3": {
+      "lines": [
+        {
+          "fills": {
+            "pct": 22
+          },
+          "from": [
+            "w_hatchets_damage"
+          ],
+          "key": "card.stat.damage",
+          "raw": "`card.stat.damage` pct=22 from `w_hatchets_damage`"
+        },
+        {
+          "fills": {},
+          "from": [
+            "w_hatchets_burn"
+          ],
+          "key": "card.stat.status_burn",
+          "raw": "`card.stat.status_burn` from `w_hatchets_burn`"
+        }
+      ],
+      "rank": 3,
+      "weaponId": "cinder_hatchets"
+    },
+    "card.weapon.cinder_hatchets.rank4": {
+      "lines": [
+        {
+          "fills": {
+            "pct": 25
+          },
+          "from": [
+            "w_hatchets_cooldown_s"
+          ],
+          "key": "card.stat.attack_speed_up",
+          "raw": "`card.stat.attack_speed_up` pct=25 from `w_hatchets_cooldown_s`"
+        }
+      ],
+      "rank": 4,
+      "weaponId": "cinder_hatchets"
+    },
+    "card.weapon.cinder_hatchets.rank5": {
+      "lines": [
+        {
+          "fills": {
+            "n": 1
+          },
+          "from": [
+            "w_hatchets_count"
+          ],
+          "key": "card.count.cinder_hatchets",
+          "raw": "`card.count.cinder_hatchets` n=1 from `w_hatchets_count`"
+        },
+        {
+          "fills": {
+            "pct": 9
+          },
+          "from": [
+            "w_hatchets_damage"
+          ],
+          "key": "card.stat.damage",
+          "raw": "`card.stat.damage` pct=9 from `w_hatchets_damage`"
+        },
+        {
+          "fills": {
+            "deg": 2
+          },
+          "from": [
+            "w_hatchets_fan_deg"
+          ],
+          "key": "card.stat.arc",
+          "raw": "`card.stat.arc` deg=2 from `w_hatchets_fan_deg`"
+        },
+        {
+          "fills": {
+            "pct": 2
+          },
+          "from": [
+            "w_hatchets_cooldown_s"
+          ],
+          "key": "card.stat.attack_speed_down",
+          "raw": "`card.stat.attack_speed_down` pct=2 from `w_hatchets_cooldown_s`"
+        }
+      ],
+      "rank": 5,
+      "weaponId": "cinder_hatchets"
+    },
+    "card.weapon.fireball.rank2": {
+      "lines": [
+        {
+          "fills": {
+            "pct": 20
+          },
+          "from": [
+            "w_fireball_damage"
+          ],
+          "key": "card.stat.damage",
+          "raw": "`card.stat.damage` pct=20 from `w_fireball_damage`"
+        },
+        {
+          "fills": {
+            "pct": 3
+          },
+          "from": [
+            "w_fireball_cooldown_s"
+          ],
+          "key": "card.stat.attack_speed_up",
+          "raw": "`card.stat.attack_speed_up` pct=3 from `w_fireball_cooldown_s`"
+        },
+        {
+          "fills": {
+            "pct": 4
+          },
+          "from": [
+            "w_fireball_radius_L"
+          ],
+          "key": "card.stat.area",
+          "raw": "`card.stat.area` pct=4 from `w_fireball_radius_L`"
+        }
+      ],
+      "rank": 2,
+      "weaponId": "fireball"
+    },
+    "card.weapon.fireball.rank3": {
+      "lines": [
+        {
+          "fills": {
+            "pct": 25
+          },
+          "from": [
+            "w_fireball_damage"
+          ],
+          "key": "card.stat.damage",
+          "raw": "`card.stat.damage` pct=25 from `w_fireball_damage`"
+        },
+        {
+          "fills": {},
+          "from": [
+            "w_fireball_burn"
+          ],
+          "key": "card.stat.status_burn",
+          "raw": "`card.stat.status_burn` from `w_fireball_burn`"
+        },
+        {
+          "fills": {
+            "pct": 17
+          },
+          "from": [
+            "w_fireball_push_L"
+          ],
+          "key": "card.stat.push",
+          "raw": "`card.stat.push` pct=17 from `w_fireball_push_L`"
+        }
+      ],
+      "rank": 3,
+      "weaponId": "fireball"
+    },
+    "card.weapon.fireball.rank4": {
+      "lines": [
+        {
+          "fills": {
+            "pct": 19
+          },
+          "from": [
+            "w_fireball_cooldown_s"
+          ],
+          "key": "card.stat.attack_speed_up",
+          "raw": "`card.stat.attack_speed_up` pct=19 from `w_fireball_cooldown_s`"
+        }
+      ],
+      "rank": 4,
+      "weaponId": "fireball"
+    },
+    "card.weapon.fireball.rank5": {
+      "lines": [
+        {
+          "fills": {
+            "pct": 27
+          },
+          "from": [
+            "w_fireball_damage"
+          ],
+          "key": "card.stat.damage",
+          "raw": "`card.stat.damage` pct=27 from `w_fireball_damage`"
+        },
+        {
+          "fills": {
+            "pct": 14
+          },
+          "from": [
+            "w_fireball_push_L"
+          ],
+          "key": "card.stat.push",
+          "raw": "`card.stat.push` pct=14 from `w_fireball_push_L`"
+        }
+      ],
+      "rank": 5,
+      "weaponId": "fireball"
+    },
+    "card.weapon.frost_horn.rank2": {
+      "lines": [
+        {
+          "fills": {
+            "pct": 28
+          },
+          "from": [
+            "w_horn_damage"
+          ],
+          "key": "card.stat.damage",
+          "raw": "`card.stat.damage` pct=28 from `w_horn_damage`"
+        },
+        {
+          "fills": {
+            "pct": 7
+          },
+          "from": [
+            "w_horn_length_L"
+          ],
+          "key": "card.stat.reach",
+          "raw": "`card.stat.reach` pct=7 from `w_horn_length_L`"
+        }
+      ],
+      "rank": 2,
+      "weaponId": "frost_horn"
+    },
+    "card.weapon.frost_horn.rank3": {
+      "lines": [
+        {
+          "fills": {
+            "pct": 30
+          },
+          "from": [
+            "w_horn_damage"
+          ],
+          "key": "card.stat.damage",
+          "raw": "`card.stat.damage` pct=30 from `w_horn_damage`"
+        }
+      ],
+      "rank": 3,
+      "weaponId": "frost_horn"
+    },
+    "card.weapon.frost_horn.rank4": {
+      "lines": [
+        {
+          "fills": {
+            "pct": 25
+          },
+          "from": [
+            "w_horn_cooldown_s"
+          ],
+          "key": "card.stat.attack_speed_up",
+          "raw": "`card.stat.attack_speed_up` pct=25 from `w_horn_cooldown_s`"
+        },
+        {
+          "fills": {
+            "n": 1
+          },
+          "from": [
+            "w_horn_chill_stacks"
+          ],
+          "key": "card.stat.chill",
+          "raw": "`card.stat.chill` n=1 from `w_horn_chill_stacks`"
+        }
+      ],
+      "rank": 4,
+      "weaponId": "frost_horn"
+    },
+    "card.weapon.frost_horn.rank5": {
+      "lines": [
+        {
+          "fills": {
+            "pct": 23
+          },
+          "from": [
+            "w_horn_damage"
+          ],
+          "key": "card.stat.damage",
+          "raw": "`card.stat.damage` pct=23 from `w_horn_damage`"
+        }
+      ],
+      "rank": 5,
+      "weaponId": "frost_horn"
+    },
+    "card.weapon.greatsword.rank2": {
+      "lines": [
+        {
+          "fills": {
+            "pct": 33
+          },
+          "from": [
+            "w_greatsword_damage"
+          ],
+          "key": "card.stat.damage",
+          "raw": "`card.stat.damage` pct=33 from `w_greatsword_damage`"
+        }
+      ],
+      "rank": 2,
+      "weaponId": "greatsword"
+    },
+    "card.weapon.greatsword.rank3": {
+      "lines": [
+        {
+          "fills": {
+            "pct": 17
+          },
+          "from": [
+            "w_greatsword_damage"
+          ],
+          "key": "card.stat.damage",
+          "raw": "`card.stat.damage` pct=17 from `w_greatsword_damage`"
+        },
+        {
+          "fills": {
+            "pct": 5
+          },
+          "from": [
+            "w_greatsword_cooldown_s"
+          ],
+          "key": "card.stat.attack_speed_up",
+          "raw": "`card.stat.attack_speed_up` pct=5 from `w_greatsword_cooldown_s`"
+        },
+        {
+          "fills": {
+            "deg": 10
+          },
+          "from": [
+            "w_greatsword_arc_deg"
+          ],
+          "key": "card.stat.arc",
+          "raw": "`card.stat.arc` deg=10 from `w_greatsword_arc_deg`"
+        },
+        {
+          "fills": {
+            "s": 0.5
+          },
+          "from": [
+            "w_greatsword_bleed_s"
+          ],
+          "key": "card.stat.bleed",
+          "raw": "`card.stat.bleed` s=0.5 from `w_greatsword_bleed_s`"
+        }
+      ],
+      "rank": 3,
+      "weaponId": "greatsword"
+    },
+    "card.weapon.greatsword.rank4": {
+      "lines": [
+        {
+          "fills": {
+            "pct": 14
+          },
+          "from": [
+            "w_greatsword_damage"
+          ],
+          "key": "card.stat.damage",
+          "raw": "`card.stat.damage` pct=14 from `w_greatsword_damage`"
+        },
+        {
+          "fills": {
+            "pct": 17
+          },
+          "from": [
+            "w_greatsword_cooldown_s"
+          ],
+          "key": "card.stat.attack_speed_up",
+          "raw": "`card.stat.attack_speed_up` pct=17 from `w_greatsword_cooldown_s`"
+        }
+      ],
+      "rank": 4,
+      "weaponId": "greatsword"
+    },
+    "card.weapon.greatsword.rank5": {
+      "lines": [
+        {
+          "fills": {
+            "pct": 12
+          },
+          "from": [
+            "w_greatsword_damage"
+          ],
+          "key": "card.stat.damage",
+          "raw": "`card.stat.damage` pct=12 from `w_greatsword_damage`"
+        },
+        {
+          "fills": {
+            "pct": 6
+          },
+          "from": [
+            "w_greatsword_cooldown_s"
+          ],
+          "key": "card.stat.attack_speed_up",
+          "raw": "`card.stat.attack_speed_up` pct=6 from `w_greatsword_cooldown_s`"
+        },
+        {
+          "fills": {
+            "deg": 5
+          },
+          "from": [
+            "w_greatsword_arc_deg"
+          ],
+          "key": "card.stat.arc",
+          "raw": "`card.stat.arc` deg=5 from `w_greatsword_arc_deg`"
+        },
+        {
+          "fills": {
+            "s": 0.5
+          },
+          "from": [
+            "w_greatsword_bleed_s"
+          ],
+          "key": "card.stat.bleed",
+          "raw": "`card.stat.bleed` s=0.5 from `w_greatsword_bleed_s`"
+        }
+      ],
+      "rank": 5,
+      "weaponId": "greatsword"
+    },
+    "card.weapon.iron_bulwark.rank2": {
+      "lines": [
+        {
+          "fills": {
+            "pct": 27
+          },
+          "from": [
+            "w_bulwark_damage"
+          ],
+          "key": "card.stat.damage",
+          "raw": "`card.stat.damage` pct=27 from `w_bulwark_damage`"
+        },
+        {
+          "fills": {
+            "pct": 20
+          },
+          "from": [
+            "w_bulwark_push_L"
+          ],
+          "key": "card.stat.push",
+          "raw": "`card.stat.push` pct=20 from `w_bulwark_push_L`"
+        }
+      ],
+      "rank": 2,
+      "weaponId": "iron_bulwark"
+    },
+    "card.weapon.iron_bulwark.rank3": {
+      "lines": [
+        {
+          "fills": {
+            "pct": 11
+          },
+          "from": [
+            "w_bulwark_damage"
+          ],
+          "key": "card.stat.damage",
+          "raw": "`card.stat.damage` pct=11 from `w_bulwark_damage`"
+        },
+        {
+          "fills": {
+            "pct": 15
+          },
+          "from": [
+            "w_bulwark_pulse_s"
+          ],
+          "key": "card.stat.attack_speed_up",
+          "raw": "`card.stat.attack_speed_up` pct=15 from `w_bulwark_pulse_s`"
+        },
+        {
+          "fills": {
+            "s": 2
+          },
+          "from": [
+            "w_bulwark_recharge_s"
+          ],
+          "key": "card.stat.recharge",
+          "raw": "`card.stat.recharge` s=2 from `w_bulwark_recharge_s`"
+        }
+      ],
+      "rank": 3,
+      "weaponId": "iron_bulwark"
+    },
+    "card.weapon.iron_bulwark.rank4": {
+      "lines": [
+        {
+          "fills": {
+            "pct": 24
+          },
+          "from": [
+            "w_bulwark_damage"
+          ],
+          "key": "card.stat.damage",
+          "raw": "`card.stat.damage` pct=24 from `w_bulwark_damage`"
+        },
+        {
+          "fills": {
+            "pct": 7
+          },
+          "from": [
+            "w_bulwark_radius_L"
+          ],
+          "key": "card.stat.area",
+          "raw": "`card.stat.area` pct=7 from `w_bulwark_radius_L`"
+        }
+      ],
+      "rank": 4,
+      "weaponId": "iron_bulwark"
+    },
+    "card.weapon.iron_bulwark.rank5": {
+      "lines": [
+        {
+          "fills": {
+            "pct": 19
+          },
+          "from": [
+            "w_bulwark_damage"
+          ],
+          "key": "card.stat.damage",
+          "raw": "`card.stat.damage` pct=19 from `w_bulwark_damage`"
+        },
+        {
+          "fills": {
+            "pct": 17
+          },
+          "from": [
+            "w_bulwark_push_L"
+          ],
+          "key": "card.stat.push",
+          "raw": "`card.stat.push` pct=17 from `w_bulwark_push_L`"
+        },
+        {
+          "fills": {
+            "s": 1
+          },
+          "from": [
+            "w_bulwark_recharge_s"
+          ],
+          "key": "card.stat.recharge",
+          "raw": "`card.stat.recharge` s=1 from `w_bulwark_recharge_s`"
+        }
+      ],
+      "rank": 5,
+      "weaponId": "iron_bulwark"
+    },
+    "card.weapon.iron_snares.rank2": {
+      "lines": [
+        {
+          "fills": {
+            "pct": 27
+          },
+          "from": [
+            "w_snares_damage"
+          ],
+          "key": "card.stat.damage",
+          "raw": "`card.stat.damage` pct=27 from `w_snares_damage`"
+        },
+        {
+          "fills": {
+            "s": 0.2
+          },
+          "from": [
+            "w_snares_root_s"
+          ],
+          "key": "card.stat.root",
+          "raw": "`card.stat.root` s=0.2 from `w_snares_root_s`"
+        }
+      ],
+      "rank": 2,
+      "weaponId": "iron_snares"
+    },
+    "card.weapon.iron_snares.rank3": {
+      "lines": [
+        {
+          "fills": {
+            "n": 1
+          },
+          "from": [
+            "w_snares_count"
+          ],
+          "key": "card.count.iron_snares",
+          "raw": "`card.count.iron_snares` n=1 from `w_snares_count`"
+        },
+        {
+          "fills": {
+            "pct": 31
+          },
+          "from": [
+            "w_snares_cooldown_s"
+          ],
+          "key": "card.stat.attack_speed_down",
+          "raw": "`card.stat.attack_speed_down` pct=31 from `w_snares_cooldown_s`"
+        }
+      ],
+      "rank": 3,
+      "weaponId": "iron_snares"
+    },
+    "card.weapon.iron_snares.rank4": {
+      "lines": [
+        {
+          "fills": {
+            "pct": 21
+          },
+          "from": [
+            "w_snares_damage"
+          ],
+          "key": "card.stat.damage",
+          "raw": "`card.stat.damage` pct=21 from `w_snares_damage`"
+        },
+        {
+          "fills": {
+            "s": 0.5
+          },
+          "from": [
+            "w_snares_bleed_s"
+          ],
+          "key": "card.stat.bleed",
+          "raw": "`card.stat.bleed` s=0.5 from `w_snares_bleed_s`"
+        }
+      ],
+      "rank": 4,
+      "weaponId": "iron_snares"
+    },
+    "card.weapon.iron_snares.rank5": {
+      "lines": [
+        {
+          "fills": {
+            "n": 1
+          },
+          "from": [
+            "w_snares_count"
+          ],
+          "key": "card.count.iron_snares",
+          "raw": "`card.count.iron_snares` n=1 from `w_snares_count`"
+        },
+        {
+          "fills": {
+            "pct": 17
+          },
+          "from": [
+            "w_snares_cooldown_s"
+          ],
+          "key": "card.stat.attack_speed_down",
+          "raw": "`card.stat.attack_speed_down` pct=17 from `w_snares_cooldown_s`"
+        },
+        {
+          "fills": {
+            "s": 0.2
+          },
+          "from": [
+            "w_snares_root_s"
+          ],
+          "key": "card.stat.root",
+          "raw": "`card.stat.root` s=0.2 from `w_snares_root_s`"
+        }
+      ],
+      "rank": 5,
+      "weaponId": "iron_snares"
+    },
+    "card.weapon.knight_lance.rank2": {
+      "lines": [
+        {
+          "fills": {
+            "pct": 30
+          },
+          "from": [
+            "w_lance_jab_damage"
+          ],
+          "key": "card.stat.damage",
+          "raw": "`card.stat.damage` pct=30 from `w_lance_jab_damage`"
+        },
+        {
+          "fills": {
+            "pct": 35
+          },
+          "from": [
+            "w_lance_couch_damage"
+          ],
+          "key": "card.stat.couched",
+          "raw": "`card.stat.couched` pct=35 from `w_lance_couch_damage`"
+        }
+      ],
+      "rank": 2,
+      "weaponId": "knight_lance"
+    },
+    "card.weapon.knight_lance.rank3": {
+      "lines": [
+        {
+          "fills": {
+            "pct": 15
+          },
+          "from": [
+            "w_lance_jab_damage"
+          ],
+          "key": "card.stat.damage",
+          "raw": "`card.stat.damage` pct=15 from `w_lance_jab_damage`"
+        },
+        {
+          "fills": {
+            "pct": 13
+          },
+          "from": [
+            "w_lance_couch_damage"
+          ],
+          "key": "card.stat.couched",
+          "raw": "`card.stat.couched` pct=13 from `w_lance_couch_damage`"
+        },
+        {
+          "fills": {
+            "pct": 7
+          },
+          "from": [
+            "w_lance_cooldown_s"
+          ],
+          "key": "card.stat.attack_speed_up",
+          "raw": "`card.stat.attack_speed_up` pct=7 from `w_lance_cooldown_s`"
+        },
+        {
+          "fills": {
+            "s": 0.2
+          },
+          "from": [
+            "w_lance_couch_s"
+          ],
+          "key": "card.stat.couch_time",
+          "raw": "`card.stat.couch_time` s=0.2 from `w_lance_couch_s`"
+        },
+        {
+          "fills": {},
+          "from": [
+            "w_lance_couch_smite"
+          ],
+          "key": "card.stat.status_smite_couched",
+          "raw": "`card.stat.status_smite_couched` from `w_lance_couch_smite`"
+        }
+      ],
+      "rank": 3,
+      "weaponId": "knight_lance"
+    },
+    "card.weapon.knight_lance.rank4": {
+      "lines": [
+        {
+          "fills": {
+            "pct": 20
+          },
+          "from": [
+            "w_lance_jab_damage"
+          ],
+          "key": "card.stat.damage",
+          "raw": "`card.stat.damage` pct=20 from `w_lance_jab_damage`"
+        },
+        {
+          "fills": {
+            "pct": 19
+          },
+          "from": [
+            "w_lance_couch_damage"
+          ],
+          "key": "card.stat.couched",
+          "raw": "`card.stat.couched` pct=19 from `w_lance_couch_damage`"
+        },
+        {
+          "fills": {
+            "pct": 4
+          },
+          "from": [
+            "w_lance_cooldown_s"
+          ],
+          "key": "card.stat.attack_speed_up",
+          "raw": "`card.stat.attack_speed_up` pct=4 from `w_lance_cooldown_s`"
+        },
+        {
+          "fills": {
+            "pct": 9
+          },
+          "from": [
+            "w_lance_jab_length_L"
+          ],
+          "key": "card.stat.reach",
+          "raw": "`card.stat.reach` pct=9 from `w_lance_jab_length_L`"
+        },
+        {
+          "fills": {
+            "pct": 12
+          },
+          "from": [
+            "w_lance_couch_length_L"
+          ],
+          "key": "card.stat.couched_reach",
+          "raw": "`card.stat.couched_reach` pct=12 from `w_lance_couch_length_L`"
+        }
+      ],
+      "rank": 4,
+      "weaponId": "knight_lance"
+    },
+    "card.weapon.knight_lance.rank5": {
+      "lines": [
+        {
+          "fills": {
+            "pct": 33
+          },
+          "from": [
+            "w_lance_jab_damage"
+          ],
+          "key": "card.stat.damage",
+          "raw": "`card.stat.damage` pct=33 from `w_lance_jab_damage`"
+        },
+        {
+          "fills": {
+            "pct": 10
+          },
+          "from": [
+            "w_lance_couch_damage"
+          ],
+          "key": "card.stat.couched",
+          "raw": "`card.stat.couched` pct=10 from `w_lance_couch_damage`"
+        },
+        {
+          "fills": {
+            "pct": 4
+          },
+          "from": [
+            "w_lance_cooldown_s"
+          ],
+          "key": "card.stat.attack_speed_up",
+          "raw": "`card.stat.attack_speed_up` pct=4 from `w_lance_cooldown_s`"
+        },
+        {
+          "fills": {
+            "s": 0.2
+          },
+          "from": [
+            "w_lance_couch_s"
+          ],
+          "key": "card.stat.couch_time",
+          "raw": "`card.stat.couch_time` s=0.2 from `w_lance_couch_s`"
+        }
+      ],
+      "rank": 5,
+      "weaponId": "knight_lance"
+    },
+    "card.weapon.longbow.rank2": {
+      "lines": [
+        {
+          "fills": {
+            "pct": 25
+          },
+          "from": [
+            "w_longbow_damage"
+          ],
+          "key": "card.stat.damage",
+          "raw": "`card.stat.damage` pct=25 from `w_longbow_damage`"
+        },
+        {
+          "fills": {
+            "n": 1
+          },
+          "from": [
+            "w_longbow_pierce"
+          ],
+          "key": "card.stat.pierce",
+          "raw": "`card.stat.pierce` n=1 from `w_longbow_pierce`"
+        }
+      ],
+      "rank": 2,
+      "weaponId": "longbow"
+    },
+    "card.weapon.longbow.rank3": {
+      "lines": [
+        {
+          "fills": {
+            "pct": 33
+          },
+          "from": [
+            "w_longbow_damage"
+          ],
+          "key": "card.stat.damage",
+          "raw": "`card.stat.damage` pct=33 from `w_longbow_damage`"
+        },
+        {
+          "fills": {
+            "pct": 7
+          },
+          "from": [
+            "w_longbow_speed_L_s"
+          ],
+          "key": "card.stat.proj_speed",
+          "raw": "`card.stat.proj_speed` pct=7 from `w_longbow_speed_L_s`"
+        }
+      ],
+      "rank": 3,
+      "weaponId": "longbow"
+    },
+    "card.weapon.longbow.rank4": {
+      "lines": [
+        {
+          "fills": {
+            "pct": 31
+          },
+          "from": [
+            "w_longbow_cooldown_s"
+          ],
+          "key": "card.stat.attack_speed_up",
+          "raw": "`card.stat.attack_speed_up` pct=31 from `w_longbow_cooldown_s`"
+        }
+      ],
+      "rank": 4,
+      "weaponId": "longbow"
+    },
+    "card.weapon.longbow.rank5": {
+      "lines": [
+        {
+          "fills": {
+            "pct": 20
+          },
+          "from": [
+            "w_longbow_damage"
+          ],
+          "key": "card.stat.damage",
+          "raw": "`card.stat.damage` pct=20 from `w_longbow_damage`"
+        },
+        {
+          "fills": {
+            "n": 1
+          },
+          "from": [
+            "w_longbow_chill_stacks"
+          ],
+          "key": "card.stat.chill",
+          "raw": "`card.stat.chill` n=1 from `w_longbow_chill_stacks`"
+        },
+        {
+          "fills": {
+            "pct": 7
+          },
+          "from": [
+            "w_longbow_speed_L_s"
+          ],
+          "key": "card.stat.proj_speed",
+          "raw": "`card.stat.proj_speed` pct=7 from `w_longbow_speed_L_s`"
+        }
+      ],
+      "rank": 5,
+      "weaponId": "longbow"
+    },
+    "card.weapon.plague_mire.rank2": {
+      "lines": [
+        {
+          "fills": {
+            "pct": 33
+          },
+          "from": [
+            "w_mire_damage"
+          ],
+          "key": "card.stat.damage",
+          "raw": "`card.stat.damage` pct=33 from `w_mire_damage`"
+        }
+      ],
+      "rank": 2,
+      "weaponId": "plague_mire"
+    },
+    "card.weapon.plague_mire.rank3": {
+      "lines": [
+        {
+          "fills": {
+            "n": 1
+          },
+          "from": [
+            "w_mire_count"
+          ],
+          "key": "card.count.plague_mire",
+          "raw": "`card.count.plague_mire` n=1 from `w_mire_count`"
+        },
+        {
+          "fills": {
+            "pct": 30
+          },
+          "from": [
+            "w_mire_damage"
+          ],
+          "key": "card.stat.damage_down",
+          "raw": "`card.stat.damage_down` pct=30 from `w_mire_damage`"
+        }
+      ],
+      "rank": 3,
+      "weaponId": "plague_mire"
+    },
+    "card.weapon.plague_mire.rank4": {
+      "lines": [
+        {
+          "fills": {
+            "pct": 14
+          },
+          "from": [
+            "w_mire_damage"
+          ],
+          "key": "card.stat.damage",
+          "raw": "`card.stat.damage` pct=14 from `w_mire_damage`"
+        },
+        {
+          "fills": {
+            "pct": 4
+          },
+          "from": [
+            "w_mire_radius_L"
+          ],
+          "key": "card.stat.area",
+          "raw": "`card.stat.area` pct=4 from `w_mire_radius_L`"
+        },
+        {
+          "fills": {
+            "s": 0.5
+          },
+          "from": [
+            "w_mire_life_s"
+          ],
+          "key": "card.stat.lasts",
+          "raw": "`card.stat.lasts` s=0.5 from `w_mire_life_s`"
+        }
+      ],
+      "rank": 4,
+      "weaponId": "plague_mire"
+    },
+    "card.weapon.plague_mire.rank5": {
+      "lines": [
+        {
+          "fills": {
+            "n": 1
+          },
+          "from": [
+            "w_mire_count"
+          ],
+          "key": "card.count.plague_mire",
+          "raw": "`card.count.plague_mire` n=1 from `w_mire_count`"
+        },
+        {
+          "fills": {
+            "pct": 13
+          },
+          "from": [
+            "w_mire_damage"
+          ],
+          "key": "card.stat.damage_down",
+          "raw": "`card.stat.damage_down` pct=13 from `w_mire_damage`"
+        }
+      ],
+      "rank": 5,
+      "weaponId": "plague_mire"
+    },
+    "card.weapon.pyre_nova.rank2": {
+      "lines": [
+        {
+          "fills": {
+            "pct": 29
+          },
+          "from": [
+            "w_pyre_damage"
+          ],
+          "key": "card.stat.damage",
+          "raw": "`card.stat.damage` pct=29 from `w_pyre_damage`"
+        },
+        {
+          "fills": {
+            "pct": 7
+          },
+          "from": [
+            "w_pyre_radius_L"
+          ],
+          "key": "card.stat.area",
+          "raw": "`card.stat.area` pct=7 from `w_pyre_radius_L`"
+        }
+      ],
+      "rank": 2,
+      "weaponId": "pyre_nova"
+    },
+    "card.weapon.pyre_nova.rank3": {
+      "lines": [
+        {
+          "fills": {
+            "pct": 33
+          },
+          "from": [
+            "w_pyre_damage"
+          ],
+          "key": "card.stat.damage",
+          "raw": "`card.stat.damage` pct=33 from `w_pyre_damage`"
+        },
+        {
+          "fills": {
+            "pct": 12
+          },
+          "from": [
+            "w_pyre_push_L"
+          ],
+          "key": "card.stat.push",
+          "raw": "`card.stat.push` pct=12 from `w_pyre_push_L`"
+        }
+      ],
+      "rank": 3,
+      "weaponId": "pyre_nova"
+    },
+    "card.weapon.pyre_nova.rank4": {
+      "lines": [
+        {
+          "fills": {
+            "pct": 4
+          },
+          "from": [
+            "w_pyre_damage"
+          ],
+          "key": "card.stat.damage",
+          "raw": "`card.stat.damage` pct=4 from `w_pyre_damage`"
+        },
+        {
+          "fills": {
+            "pct": 19
+          },
+          "from": [
+            "w_pyre_cooldown_s"
+          ],
+          "key": "card.stat.attack_speed_up",
+          "raw": "`card.stat.attack_speed_up` pct=19 from `w_pyre_cooldown_s`"
+        },
+        {
+          "fills": {
+            "pct": 11
+          },
+          "from": [
+            "w_pyre_push_L"
+          ],
+          "key": "card.stat.push",
+          "raw": "`card.stat.push` pct=11 from `w_pyre_push_L`"
+        }
+      ],
+      "rank": 4,
+      "weaponId": "pyre_nova"
+    },
+    "card.weapon.pyre_nova.rank5": {
+      "lines": [
+        {
+          "fills": {
+            "pct": 24
+          },
+          "from": [
+            "w_pyre_damage"
+          ],
+          "key": "card.stat.damage",
+          "raw": "`card.stat.damage` pct=24 from `w_pyre_damage`"
+        },
+        {
+          "fills": {
+            "pct": 10
+          },
+          "from": [
+            "w_pyre_push_L"
+          ],
+          "key": "card.stat.push",
+          "raw": "`card.stat.push` pct=10 from `w_pyre_push_L`"
+        }
+      ],
+      "rank": 5,
+      "weaponId": "pyre_nova"
+    },
+    "card.weapon.rime_glaive.rank2": {
+      "lines": [
+        {
+          "fills": {
+            "pct": 25
+          },
+          "from": [
+            "w_glaive_damage"
+          ],
+          "key": "card.stat.damage",
+          "raw": "`card.stat.damage` pct=25 from `w_glaive_damage`"
+        },
+        {
+          "fills": {
+            "pct": 11
+          },
+          "from": [
+            "w_glaive_throw_L"
+          ],
+          "key": "card.stat.reach",
+          "raw": "`card.stat.reach` pct=11 from `w_glaive_throw_L`"
+        },
+        {
+          "fills": {
+            "pct": 6
+          },
+          "from": [
+            "w_glaive_cooldown_s"
+          ],
+          "key": "card.stat.attack_speed_up",
+          "raw": "`card.stat.attack_speed_up` pct=6 from `w_glaive_cooldown_s`"
+        }
+      ],
+      "rank": 2,
+      "weaponId": "rime_glaive"
+    },
+    "card.weapon.rime_glaive.rank3": {
+      "lines": [
+        {
+          "fills": {
+            "pct": 30
+          },
+          "from": [
+            "w_glaive_damage"
+          ],
+          "key": "card.stat.damage",
+          "raw": "`card.stat.damage` pct=30 from `w_glaive_damage`"
+        },
+        {
+          "fills": {},
+          "from": [
+            "w_glaive_chill"
+          ],
+          "key": "card.stat.status_chill",
+          "raw": "`card.stat.status_chill` from `w_glaive_chill`"
+        },
+        {
+          "fills": {
+            "pct": 6
+          },
+          "from": [
+            "w_glaive_speed_L_s"
+          ],
+          "key": "card.stat.proj_speed",
+          "raw": "`card.stat.proj_speed` pct=6 from `w_glaive_speed_L_s`"
+        }
+      ],
+      "rank": 3,
+      "weaponId": "rime_glaive"
+    },
+    "card.weapon.rime_glaive.rank4": {
+      "lines": [
+        {
+          "fills": {
+            "pct": 26
+          },
+          "from": [
+            "w_glaive_cooldown_s"
+          ],
+          "key": "card.stat.attack_speed_up",
+          "raw": "`card.stat.attack_speed_up` pct=26 from `w_glaive_cooldown_s`"
+        },
+        {
+          "fills": {
+            "pct": 6
+          },
+          "from": [
+            "w_glaive_speed_L_s"
+          ],
+          "key": "card.stat.proj_speed",
+          "raw": "`card.stat.proj_speed` pct=6 from `w_glaive_speed_L_s`"
+        }
+      ],
+      "rank": 4,
+      "weaponId": "rime_glaive"
+    },
+    "card.weapon.rime_glaive.rank5": {
+      "lines": [
+        {
+          "fills": {
+            "pct": 23
+          },
+          "from": [
+            "w_glaive_damage"
+          ],
+          "key": "card.stat.damage",
+          "raw": "`card.stat.damage` pct=23 from `w_glaive_damage`"
+        }
+      ],
+      "rank": 5,
+      "weaponId": "rime_glaive"
+    },
+    "card.weapon.rune_stones.rank2": {
+      "lines": [
+        {
+          "fills": {
+            "n": 1
+          },
+          "from": [
+            "w_runestones_count"
+          ],
+          "key": "card.count.rune_stones",
+          "raw": "`card.count.rune_stones` n=1 from `w_runestones_count`"
+        },
+        {
+          "fills": {
+            "pct": 33
+          },
+          "from": [
+            "w_runestones_cooldown_s"
+          ],
+          "key": "card.stat.attack_speed_down",
+          "raw": "`card.stat.attack_speed_down` pct=33 from `w_runestones_cooldown_s`"
+        }
+      ],
+      "rank": 2,
+      "weaponId": "rune_stones"
+    },
+    "card.weapon.rune_stones.rank3": {
+      "lines": [
+        {
+          "fills": {
+            "pct": 38
+          },
+          "from": [
+            "w_runestones_damage"
+          ],
+          "key": "card.stat.damage",
+          "raw": "`card.stat.damage` pct=38 from `w_runestones_damage`"
+        },
+        {
+          "fills": {
+            "pct": 3
+          },
+          "from": [
+            "w_runestones_cooldown_s"
+          ],
+          "key": "card.stat.attack_speed_down",
+          "raw": "`card.stat.attack_speed_down` pct=3 from `w_runestones_cooldown_s`"
+        }
+      ],
+      "rank": 3,
+      "weaponId": "rune_stones"
+    },
+    "card.weapon.rune_stones.rank4": {
+      "lines": [
+        {
+          "fills": {
+            "pct": 25
+          },
+          "from": [
+            "w_runestones_cooldown_s"
+          ],
+          "key": "card.stat.attack_speed_up",
+          "raw": "`card.stat.attack_speed_up` pct=25 from `w_runestones_cooldown_s`"
+        },
+        {
+          "fills": {
+            "pct": 7
+          },
+          "from": [
+            "w_runestones_speed_L_s"
+          ],
+          "key": "card.stat.proj_speed",
+          "raw": "`card.stat.proj_speed` pct=7 from `w_runestones_speed_L_s`"
+        }
+      ],
+      "rank": 4,
+      "weaponId": "rune_stones"
+    },
+    "card.weapon.rune_stones.rank5": {
+      "lines": [
+        {
+          "fills": {
+            "pct": 9
+          },
+          "from": [
+            "w_runestones_damage"
+          ],
+          "key": "card.stat.damage",
+          "raw": "`card.stat.damage` pct=9 from `w_runestones_damage`"
+        },
+        {
+          "fills": {
+            "n": 1
+          },
+          "from": [
+            "w_runestones_bounces"
+          ],
+          "key": "card.stat.bounces",
+          "raw": "`card.stat.bounces` n=1 from `w_runestones_bounces`"
+        }
+      ],
+      "rank": 5,
+      "weaponId": "rune_stones"
+    },
+    "card.weapon.saints_ray.rank2": {
+      "lines": [
+        {
+          "fills": {
+            "pct": 29
+          },
+          "from": [
+            "w_ray_damage"
+          ],
+          "key": "card.stat.damage",
+          "raw": "`card.stat.damage` pct=29 from `w_ray_damage`"
+        },
+        {
+          "fills": {
+            "pct": 5
+          },
+          "from": [
+            "w_ray_length_L"
+          ],
+          "key": "card.stat.reach",
+          "raw": "`card.stat.reach` pct=5 from `w_ray_length_L`"
+        }
+      ],
+      "rank": 2,
+      "weaponId": "saints_ray"
+    },
+    "card.weapon.saints_ray.rank3": {
+      "lines": [
+        {
+          "fills": {
+            "pct": 27
+          },
+          "from": [
+            "w_ray_damage"
+          ],
+          "key": "card.stat.damage",
+          "raw": "`card.stat.damage` pct=27 from `w_ray_damage`"
+        },
+        {
+          "fills": {},
+          "from": [
+            "w_ray_smite"
+          ],
+          "key": "card.stat.status_smite",
+          "raw": "`card.stat.status_smite` from `w_ray_smite`"
+        }
+      ],
+      "rank": 3,
+      "weaponId": "saints_ray"
+    },
+    "card.weapon.saints_ray.rank4": {
+      "lines": [
+        {
+          "fills": {
+            "pct": 7
+          },
+          "from": [
+            "w_ray_damage"
+          ],
+          "key": "card.stat.damage",
+          "raw": "`card.stat.damage` pct=7 from `w_ray_damage`"
+        },
+        {
+          "fills": {
+            "pct": 17
+          },
+          "from": [
+            "w_ray_cooldown_s"
+          ],
+          "key": "card.stat.attack_speed_up",
+          "raw": "`card.stat.attack_speed_up` pct=17 from `w_ray_cooldown_s`"
+        },
+        {
+          "fills": {
+            "pct": 33
+          },
+          "from": [
+            "w_ray_sweep_s"
+          ],
+          "key": "card.stat.sweep",
+          "raw": "`card.stat.sweep` pct=33 from `w_ray_sweep_s`"
+        }
+      ],
+      "rank": 4,
+      "weaponId": "saints_ray"
+    },
+    "card.weapon.saints_ray.rank5": {
+      "lines": [
+        {
+          "fills": {
+            "pct": 27
+          },
+          "from": [
+            "w_ray_damage"
+          ],
+          "key": "card.stat.damage",
+          "raw": "`card.stat.damage` pct=27 from `w_ray_damage`"
+        }
+      ],
+      "rank": 5,
+      "weaponId": "saints_ray"
+    },
+    "card.weapon.spiked_flail.rank2": {
+      "lines": [
+        {
+          "fills": {
+            "pct": 12
+          },
+          "from": [
+            "w_flail_damage"
+          ],
+          "key": "card.stat.damage",
+          "raw": "`card.stat.damage` pct=12 from `w_flail_damage`"
+        },
+        {
+          "fills": {
+            "pct": 19
+          },
+          "from": [
+            "w_flail_period_s"
+          ],
+          "key": "card.stat.spin",
+          "raw": "`card.stat.spin` pct=19 from `w_flail_period_s`"
+        }
+      ],
+      "rank": 2,
+      "weaponId": "spiked_flail"
+    },
+    "card.weapon.spiked_flail.rank3": {
+      "lines": [
+        {
+          "fills": {
+            "pct": 22
+          },
+          "from": [
+            "w_flail_damage"
+          ],
+          "key": "card.stat.damage",
+          "raw": "`card.stat.damage` pct=22 from `w_flail_damage`"
+        },
+        {
+          "fills": {
+            "pct": 12
+          },
+          "from": [
+            "w_flail_chain_L"
+          ],
+          "key": "card.stat.reach",
+          "raw": "`card.stat.reach` pct=12 from `w_flail_chain_L`"
+        },
+        {
+          "fills": {
+            "s": 0.5
+          },
+          "from": [
+            "w_flail_rot_s"
+          ],
+          "key": "card.stat.rot",
+          "raw": "`card.stat.rot` s=0.5 from `w_flail_rot_s`"
+        }
+      ],
+      "rank": 3,
+      "weaponId": "spiked_flail"
+    },
+    "card.weapon.spiked_flail.rank4": {
+      "lines": [
+        {
+          "fills": {
+            "pct": 9
+          },
+          "from": [
+            "w_flail_damage"
+          ],
+          "key": "card.stat.damage",
+          "raw": "`card.stat.damage` pct=9 from `w_flail_damage`"
+        },
+        {
+          "fills": {
+            "pct": 17
+          },
+          "from": [
+            "w_flail_period_s"
+          ],
+          "key": "card.stat.spin",
+          "raw": "`card.stat.spin` pct=17 from `w_flail_period_s`"
+        }
+      ],
+      "rank": 4,
+      "weaponId": "spiked_flail"
+    },
+    "card.weapon.spiked_flail.rank5": {
+      "lines": [
+        {
+          "fills": {
+            "pct": 25
+          },
+          "from": [
+            "w_flail_damage"
+          ],
+          "key": "card.stat.damage",
+          "raw": "`card.stat.damage` pct=25 from `w_flail_damage`"
+        },
+        {
+          "fills": {
+            "s": 0.5
+          },
+          "from": [
+            "w_flail_rot_s"
+          ],
+          "key": "card.stat.rot",
+          "raw": "`card.stat.rot` s=0.5 from `w_flail_rot_s`"
+        }
+      ],
+      "rank": 5,
+      "weaponId": "spiked_flail"
+    },
+    "card.weapon.storm_falcons.rank2": {
+      "lines": [
+        {
+          "fills": {
+            "n": 1
+          },
+          "from": [
+            "w_falcons_count"
+          ],
+          "key": "card.count.storm_falcons",
+          "raw": "`card.count.storm_falcons` n=1 from `w_falcons_count`"
+        },
+        {
+          "fills": {
+            "pct": 33
+          },
+          "from": [
+            "w_falcons_dive_s"
+          ],
+          "key": "card.stat.attack_speed_down",
+          "raw": "`card.stat.attack_speed_down` pct=33 from `w_falcons_dive_s`"
+        }
+      ],
+      "rank": 2,
+      "weaponId": "storm_falcons"
+    },
+    "card.weapon.storm_falcons.rank3": {
+      "lines": [
+        {
+          "fills": {},
+          "from": [
+            "w_falcons_shock"
+          ],
+          "key": "card.stat.status_shock",
+          "raw": "`card.stat.status_shock` from `w_falcons_shock`"
+        },
+        {
+          "fills": {
+            "pct": 27
+          },
+          "from": [
+            "w_falcons_dive_s"
+          ],
+          "key": "card.stat.attack_speed_up",
+          "raw": "`card.stat.attack_speed_up` pct=27 from `w_falcons_dive_s`"
+        }
+      ],
+      "rank": 3,
+      "weaponId": "storm_falcons"
+    },
+    "card.weapon.storm_falcons.rank4": {
+      "lines": [
+        {
+          "fills": {
+            "pct": 25
+          },
+          "from": [
+            "w_falcons_damage"
+          ],
+          "key": "card.stat.damage",
+          "raw": "`card.stat.damage` pct=25 from `w_falcons_damage`"
+        }
+      ],
+      "rank": 4,
+      "weaponId": "storm_falcons"
+    },
+    "card.weapon.storm_falcons.rank5": {
+      "lines": [
+        {
+          "fills": {
+            "n": 1
+          },
+          "from": [
+            "w_falcons_count"
+          ],
+          "key": "card.count.storm_falcons",
+          "raw": "`card.count.storm_falcons` n=1 from `w_falcons_count`"
+        },
+        {
+          "fills": {
+            "pct": 18
+          },
+          "from": [
+            "w_falcons_dive_s"
+          ],
+          "key": "card.stat.attack_speed_down",
+          "raw": "`card.stat.attack_speed_down` pct=18 from `w_falcons_dive_s`"
+        }
+      ],
+      "rank": 5,
+      "weaponId": "storm_falcons"
+    },
+    "card.weapon.thunder_bell.rank2": {
+      "lines": [
+        {
+          "fills": {
+            "n": 1
+          },
+          "from": [
+            "w_bell_count"
+          ],
+          "key": "card.count.thunder_bell",
+          "raw": "`card.count.thunder_bell` n=1 from `w_bell_count`"
+        },
+        {
+          "fills": {
+            "pct": 13
+          },
+          "from": [
+            "w_bell_cooldown_s"
+          ],
+          "key": "card.stat.attack_speed_down",
+          "raw": "`card.stat.attack_speed_down` pct=13 from `w_bell_cooldown_s`"
+        }
+      ],
+      "rank": 2,
+      "weaponId": "thunder_bell"
+    },
+    "card.weapon.thunder_bell.rank3": {
+      "lines": [
+        {
+          "fills": {
+            "pct": 30
+          },
+          "from": [
+            "w_bell_damage"
+          ],
+          "key": "card.stat.damage",
+          "raw": "`card.stat.damage` pct=30 from `w_bell_damage`"
+        },
+        {
+          "fills": {},
+          "from": [
+            "w_bell_shock"
+          ],
+          "key": "card.stat.status_shock",
+          "raw": "`card.stat.status_shock` from `w_bell_shock`"
+        }
+      ],
+      "rank": 3,
+      "weaponId": "thunder_bell"
+    },
+    "card.weapon.thunder_bell.rank4": {
+      "lines": [
+        {
+          "fills": {
+            "pct": 23
+          },
+          "from": [
+            "w_bell_cooldown_s"
+          ],
+          "key": "card.stat.attack_speed_up",
+          "raw": "`card.stat.attack_speed_up` pct=23 from `w_bell_cooldown_s`"
+        }
+      ],
+      "rank": 4,
+      "weaponId": "thunder_bell"
+    },
+    "card.weapon.thunder_bell.rank5": {
+      "lines": [
+        {
+          "fills": {
+            "n": 1
+          },
+          "from": [
+            "w_bell_count"
+          ],
+          "key": "card.count.thunder_bell",
+          "raw": "`card.count.thunder_bell` n=1 from `w_bell_count`"
+        },
+        {
+          "fills": {
+            "pct": 7
+          },
+          "from": [
+            "w_bell_cooldown_s"
+          ],
+          "key": "card.stat.attack_speed_down",
+          "raw": "`card.stat.attack_speed_down` pct=7 from `w_bell_cooldown_s`"
+        }
+      ],
+      "rank": 5,
+      "weaponId": "thunder_bell"
+    }
+  },
+  "strings": {
+    "achievement.achievement_all_six_ablaze.task": "Reach stage 3 in {count} mutation lines in one run.",
+    "achievement.achievement_bound_in_union.task": "Make all {count} fusions.",
+    "achievement.achievement_dawnbringer.task": "Win all {count} levels.",
+    "achievement.achievement_forge_master.task": "Evolve {count} different weapons.",
+    "achievement.achievement_keeper_of_the_bestiary.task": "Defeat each of the {count} enemies in the Bestiary.",
+    "achievement.achievement_rider_of_every_beast.task": "Beat a lord riding each of the {count} mounts, your first horse too.",
+    "achievement.achievement_slayer_of_hosts.task": "Defeat {count} enemies.",
+    "achievement.achievement_unbroken_oath.task": "Beat each of the {count} lords without a revive.",
+    "achievement.achievement_unscathed.task": "Win a level without taking a hit.",
+    "achievement.progress": "{done} of {count}",
+    "bestiary.enemy_la1_battlement_gargoyle.lore": "A moss-grown gargoyle that tears blocks from the walls and drops them. A fallen block stops its swoop short, so keep one between you.",
+    "bestiary.enemy_la1_brigand_quarrelmaster.lore": "A masked brigand in a green hood with a crossbow that fires five bolts. After each volley he cranks it, and he cannot leap while it spins.",
+    "bestiary.enemy_la1_fox_plunder_rider.lore": "A fox thief riding a boar loaded with treasure. Its dust trail shows its path, so cut across and wait on the trail.",
+    "bestiary.enemy_la1_giant_battering_rammer.lore": "A Rammer the size of a gatehouse, with a whole tree trunk for a ram. Its long charge ends in a ring at the end of the lane. Step out of both, then strike while its ram is stuck in the ground.",
+    "bestiary.enemy_la1_giant_boar_raider.lore": "A Boar Raider grown as big as a cart, cleaver and shield to match. Once each round it gives a war cry in a ring round itself and calls up to six more. Be outside the ring when it braces.",
+    "bestiary.enemy_la1_giant_gargoyle_hound.lore": "The oldest gutter cur of the Keep, its stone gone green and its chain still on. It pounces three times along marked lanes. Turn hard after each one, because a straight line away loses.",
+    "bestiary.enemy_la1_powder_badger.lore": "A badger in a leather cap with three kegs on its back and a lit match. It aims by your hoofbeats, so stand still outside the rings, though its helpers still come for you.",
+    "bestiary.enemy_la1_siege_breaker_ogre.lore": "An ogre in a horned helm who swings a log club bound in iron bands. He cannot sidestep, so after each charge or smash, ride close round his shoulder.",
+    "bestiary.enemy_la1_skull_banner_warchief.lore": "A boar-man chief who carries an ox-skull standard. Guards near the standard take less harm, so break the pole first.",
+    "bestiary.enemy_la2_briar_huntmistress.lore": "A huntress with grey bark for skin and a bow that is still alive. Two missed darts grow a vine; draw her next shot across it from the far side.",
+    "bestiary.enemy_la2_giant_barkskin_treant.lore": "A walking oak taller than the others, with a bark slab like a door. Its slam strikes a wide ring with a gap at its back. Ride round behind it before the shield comes down.",
+    "bestiary.enemy_la2_giant_briar_thrall.lore": "A Briar Thrall so old the roots in its ribs have grown into a thicket. Once each round it gives a war cry in a ring round itself and calls up to six more. Be outside the ring when it braces.",
+    "bestiary.enemy_la2_giant_dire_wolf.lore": "The oldest wolf of the Blackwood, grey at the muzzle and as big as a horse. It pounces three times along marked lanes. Turn hard after each one, because a straight line away loses.",
+    "bestiary.enemy_la2_hollow_sentinel.lore": "A hollow tree giant split down the middle, with embers glowing in its chest. Cross the root seam and back, and the roots pull its chest open.",
+    "bestiary.enemy_la2_hollowmoon_owl.lore": "A barred owl as big as a hut that roosts on dead branches. From its second perch it sheds quills; come in through the clear flank and strike the bare wing.",
+    "bestiary.enemy_la2_reliquary_hart.lore": "A tawny fawn stag with a gold chest caught in its antlers. Ride level with it on the inside and strike the hinge from the side.",
+    "bestiary.enemy_la2_rotcap_sporemother.lore": "A crone with shelf fungus for a hat and a spore sack on her back. Steer her rolling ball through her own cloud, and the backdraft bursts the sack.",
+    "bestiary.enemy_la2_wolfmother_thane.lore": "A wolf chieftain with a spear for a standard. Leave the first wolf's lane, then strike her raised hand before the next wolf is marked.",
+    "bestiary.enemy_la3_bloodfen_mosquito_queen.lore": "A mosquito as long as a horse that rules the Bloodfen. When she aims her needle, ride out past the dashed rim.",
+    "bestiary.enemy_la3_drowned_bell_captain.lore": "A drowned captain with a lantern boathook who tolls the shore bells. Strike the clapper of a bell on the quiet bank to stop the next toll.",
+    "bestiary.enemy_la3_drowned_colossus.lore": "A stone knight hung with weed, with a bell for an arm. Its sinkhole has a dashed outline; dodge toward the bell side and ride round the marked lip.",
+    "bestiary.enemy_la3_fen_hydra_spawn.lore": "A six-headed coil that lives in the deep pools. One spit ends in a marked pool; lead its retreat through it and the heads choke.",
+    "bestiary.enemy_la3_giant_bog_drowned.lore": "A Bog Drowned grown huge on the water it swallowed, its boat-hook as long as a mast. Once each round it gives a war cry in a ring round itself and calls up to six more. Be outside the ring when it braces.",
+    "bestiary.enemy_la3_giant_marsh_leech.lore": "A leech as long as a punt that has fed on the Mire for years. It pounces three times along marked lanes. Turn hard after each one, because a straight line away loses.",
+    "bestiary.enemy_la3_giant_mire_troll.lore": "A troll that has lashed a whole stretch of causeway to its arm. Its slam strikes a wide ring with a gap at its back. Ride round behind it before the shield comes down.",
+    "bestiary.enemy_la3_marsh_gas_ferryman.lore": "A ferryman with a punt pole and jars of marsh gas. Burst one of the linked pockets; the trench sets off the pair and the jars blow open.",
+    "bestiary.enemy_la3_toadback_smuggler.lore": "A smuggler riding a huge toad with a strongbox on its back. Cross its lane and wait inside; catch the toad when the end ring stops hurting.",
+    "bestiary.enemy_la4_cinder_dung_roller.lore": "A beetle that rolls a ball of hot cinders across the sand. Herd a Sand Skitterer close, and the beetle's own blast sets it off under its belly.",
+    "bestiary.enemy_la4_giant_dune_scorpion.lore": "A scorpion so big it carries a watchtower on its back. When the stinger pins the floor, stay out of the ring and ride into a gap between the eight lines near its flank.",
+    "bestiary.enemy_la4_giant_jackal_raider.lore": "A jackal outrider taller than a camel, still running on bare paws. It pounces three times along marked lanes. Turn hard after each one, because a straight line away loses.",
+    "bestiary.enemy_la4_giant_sand_skitterer.lore": "A Sand Skitterer the size of a wagon, its shell scoured white. Once each round it gives a war cry in a ring round itself and calls up to six more. Be outside the ring when it braces.",
+    "bestiary.enemy_la4_giant_sandstone_golem.lore": "A tomb guard carved to hold up a whole roof, its domed shield cracked. Its slam strikes a wide ring with a gap at its back. Ride round behind it before the shield comes down.",
+    "bestiary.enemy_la4_gold_thief_on_a_sand_strider.lore": "A thief riding a racing lizard with stolen gold. When it stops to dig, ride onto its tail and it cannot burrow.",
+    "bestiary.enemy_la4_great_roc.lore": "A great bird of the Wastes that carries a column drum in its talons. When it lands to cry and beats its wings to rise, ride straight up into its sand wind to stall it.",
+    "bestiary.enemy_la4_jackal_sun_archer.lore": "A jackal archer who carries two mirrors to catch the sun. Watch which mirror is lit, then ride round its dark back to his shaded side.",
+    "bestiary.enemy_la4_sand_khan_of_the_jackals.lore": "A jackal lord in a lion skin with a sun-disc standard. Ripples in the sand show his outriders; cut inside the fork and down the nearer one first.",
+    "bestiary.enemy_la5_avalanche_ettin.lore": "A two-headed giant who swings a pine trunk. Hold its blind side and the heads fight over the club.",
+    "bestiary.enemy_la5_crag_wyvern_matriarch.lore": "The mother of the crag wyverns, with wings like grey sails. She lands to breathe; ride round the edge of the breath to her folded wings.",
+    "bestiary.enemy_la5_draugr_sled_robber.lore": "A draugr on a stolen sled pulled by two Snow Stalkers. At half health he cuts them loose and the sled slows to a walk.",
+    "bestiary.enemy_la5_frostbow_draugr.lore": "A draugr archer with a bow of horn and ice. Lead him to an ice wall and sidestep his shot, so the arrow strikes the ice beside him and its shard hits his bow arm.",
+    "bestiary.enemy_la5_giant_frost_draugr.lore": "A frozen soldier taller than the pass gate, still keeping watch. Once each round it gives a war cry in a ring round itself and calls up to six more. Be outside the ring when it braces.",
+    "bestiary.enemy_la5_giant_glacial_ram.lore": "A ram buck big enough to knock down a whole byre. Its long charge ends in a ring at the end of the lane. Step out of both, then strike while its horns are stuck in the ground.",
+    "bestiary.enemy_la5_giant_snow_stalker.lore": "The grey leader of the Snow Stalkers, as big as a bear. It pounces three times along marked lanes. Turn hard after each one, because a straight line away loses.",
+    "bestiary.enemy_la5_icebound_mortarman.lore": "A frost dwarf with a mortar on his back. His shells leave ice spikes; circle close so three of them hem in the mortar.",
+    "bestiary.enemy_la5_mammoth_bull.lore": "A mammoth bull with a war platform and two javelin throwers on its back. Read the throwers' lines and strike the flank behind its hind legs.",
+    "bestiary.enemy_la6_ashen_tithe_rider.lore": "A tax rider on a Hellhound who drips molten gold. The puddles cool into coins; ride the cooled line and gather three to make him skid.",
+    "bestiary.enemy_la6_basalt_behemoth.lore": "A beast of black stone with lava running in its seams. A burning crack cools into a grey plate; stand on it before the crush, then step clear.",
+    "bestiary.enemy_la6_ember_wyrm.lore": "A wyrm with an iron collar that sheds cinders as it flies. Step between the four shard lines and break the slab, and the smoke brings it down.",
+    "bestiary.enemy_la6_giant_ash_thrall.lore": "An Ash Thrall built from a whole burned wall, light as cinders for its size. Once each round it gives a war cry in a ring round itself and calls up to six more. Be outside the ring when it braces.",
+    "bestiary.enemy_la6_giant_hellhound.lore": "A Hellhound as big as a horse that leaves burning prints on stone. It pounces three times along marked lanes. Turn hard after each one, because a straight line away loses.",
+    "bestiary.enemy_la6_giant_iron_juggernaut.lore": "A Juggernaut the size of a siege tower, with a forge burning in its helm. Its long charge ends in a ring at the end of the lane. Step out of both, then strike while it is stuck fast at the end.",
+    "bestiary.enemy_la6_marshal_of_ruin.lore": "The citadel's marshal, who carries a burning banner. Keep two of his guards alive and lead them away from the banner's glow until it goes out, then turn back and strike him.",
+    "bestiary.enemy_la6_ruin_arbalester.lore": "A gaunt siege marksman in charred mail and a furnace-visor helm, with a heavy iron arbalest. Sidestep each narrow bolt and stay inside the heat band, so its shots run down one line and foul the groove.",
+    "bestiary.enemy_la6_twin_forge_wardens.lore": "Two forge guards who share one life, one with a cannon and one with a hammer. Lead the hammer warden into the cannon's rings and the blast stuns him.",
+    "bestiary.enemy_la7_briar_boggart.lore": "A boggart with toadstools on its scalp and a spiral stone in its hand. Its Smash leaves the stone as shelter; step out and get behind it before the quake.",
+    "bestiary.enemy_la7_deaths_head_moth.lore": "A charcoal hawk-moth with a skull on its back. Its dust cloud never hurts you, so wait inside while it rests, though its helpers still come.",
+    "bestiary.enemy_la7_giant_blackthorn_knight.lore": "A thorn-bronze shell grown round a whole standing stone. Its slam strikes a wide ring with a gap at its back. Ride round behind it before the shield comes down.",
+    "bestiary.enemy_la7_giant_gloam_hound.lore": "A Gloam Hound with a coat as pale as moonlight and a horse's height. It pounces three times along marked lanes. Turn hard after each one, because a straight line away loses.",
+    "bestiary.enemy_la7_giant_redcap_cutthroat.lore": "A Redcap grown as tall as a birch, its sickle as long as a scythe. Once each round it gives a war cry in a ring round itself and calls up to six more. Be outside the ring when it braces.",
+    "bestiary.enemy_la7_hob_horse_thief.lore": "A hob thief on a water horse, heavy with gold, that makes for the gate. Stay on its tail, and when its shadow stretches out behind, ride onto the shadow's head.",
+    "bestiary.enemy_la7_hollow_herald.lore": "A herald on tall stilts who calls the court to order. When it plants its stilts wide, ride between its legs.",
+    "bestiary.enemy_la7_lantern_courtier.lore": "A fae courtier in a gown of moth wings and a half-mask. Follow her through the vine arch.",
+    "bestiary.enemy_la7_spore_duchess.lore": "A fae duchess with skirts like the gills of a mushroom. Ride over her buds before they hatch into new foes.",
+    "bestiary.enemy_la8_arbiter_of_rays.lore": "A judge of the terrace with a halo of eight blades. It shoots only along eight bearings, so stay between two.",
+    "bestiary.enemy_la8_giant_brazen_eye_wheel.lore": "A Brazen Eye-Wheel as wide as a gate that turns with no axle. It rolls three times along marked lanes. Turn hard after each one, because a straight line away loses.",
+    "bestiary.enemy_la8_giant_dawn_lancer.lore": "A Dawn Lancer twice a man's height whose lance is a temple beam. Its long charge ends in a ring at the end of the lane. Step out of both, then strike while its lance is stuck in the ground.",
+    "bestiary.enemy_la8_giant_marble_acolyte.lore": "A witness statue as tall as the colonnade, still marching in step. Once each round it gives a war cry in a ring round itself and calls up to six more. Be outside the ring when it braces.",
+    "bestiary.enemy_la8_gold_seam_titan.lore": "A marble titan mended with gold seams that guards the terrace gate. Get a drum between you and it, then push the drum into it.",
+    "bestiary.enemy_la8_hierarch_of_the_host.lore": "The high priest of the host, with a sun standard and a square of guards. Ride to the open side of the square right after the chime.",
+    "bestiary.enemy_la8_seraph_of_the_long_watch.lore": "A seraph with six iron wings that has watched the terrace for an age. After its head drops, wait beside it and watch the gold hand that marks its next dive.",
+    "bestiary.enemy_la8_smoke_chain_bearer.lore": "A priest who swings a censer on a long chain. After the burst, ride straight across its lane, not round it.",
+    "bestiary.enemy_la8_treasury_chariot.lore": "A winged marble horse drawing a chariot of gold on gold rails. Stand ahead of a junction so it turns inward, then cut across to the tight curve.",
+    "card.count.cinder_hatchets": "{n, plural, one {+1 Hatchet} other {+# Hatchets}}",
+    "card.count.iron_snares": "{n, plural, one {+1 Snare} other {+# Snares}}",
+    "card.count.longbow": "{n, plural, one {+1 Arrow} other {+# Arrows}}",
+    "card.count.plague_mire": "{n, plural, one {+1 Pool} other {+# Pools}}",
+    "card.count.rune_stones": "{n, plural, one {+1 Stone} other {+# Stones}}",
+    "card.count.storm_falcons": "{n, plural, one {+1 Falcon} other {+# Falcons}}",
+    "card.count.thunder_bell": "{n, plural, one {+1 Bolt} other {+# Bolts}}",
+    "card.element.blight": "Blight",
+    "card.element.fire": "Fire",
+    "card.element.frost": "Frost",
+    "card.element.holy": "Holy",
+    "card.element.steel": "Steel",
+    "card.element.storm": "Storm",
+    "card.evolved.evolved_aegis_of_the_last_keep.desc": "Blocks two hits. The shockwave Bleeds.",
+    "card.evolved.evolved_bow_of_the_long_winter.desc": "Three arrows, more damage to big foes. Hits Freeze ordinary foes.",
+    "card.evolved.evolved_crimson_oath.desc": "Every third cut is a full circle.",
+    "card.evolved.evolved_doom_bell.desc": "Each bolt jumps once to the next nearest foe.",
+    "card.evolved.evolved_drowned_fen.desc": "Pools spread and join.",
+    "card.evolved.evolved_eye_of_dawn.desc": "Two beams, back to back.",
+    "card.evolved.evolved_hellfire_barrage.desc": "Lobs a cluster of five blasts.",
+    "card.evolved.evolved_horn_of_the_long_winter.desc": "A wider cone that Freezes ordinary foes.",
+    "card.evolved.evolved_maw_of_the_pit.desc": "A ring of snares round you that pull foes in.",
+    "card.evolved.evolved_morning_star_of_ruin.desc": "Two balls on a longer chain. Heavier Rot.",
+    "card.evolved.evolved_pestilence.desc": "Cursed foes burst into more curses.",
+    "card.evolved.evolved_pyre_of_kings.desc": "Two rings of flame. The second leaves Burn.",
+    "card.evolved.evolved_storm_eagles.desc": "Each dive calls down lightning.",
+    "card.evolved.evolved_sunderlance.desc": "The couched thrust pierces a whole line of the screen and ends in a burst of light.",
+    "card.evolved.evolved_thurible_of_judgement.desc": "Wider smoke. Each kill heals you a little.",
+    "card.evolved.evolved_wildfire_volley.desc": "A wider fan of hatchets. The last hit bursts.",
+    "card.evolved.evolved_winters_crescent.desc": "Two glaives: one at the nearest foe, one the opposite way.",
+    "card.evolved.evolved_wyrd_stones.desc": "More stones. Hits Shock.",
+    "card.fusion.cathedral_of_dawn.desc": "Beams burst from the ground in a star round you.",
+    "card.fusion.comet_flail.desc": "The ball becomes a burning comet. Each full turn hurls a fireball.",
+    "card.fusion.frostfire_maelstrom.desc": "The ring turns fire, then ice. Burning shatters frozen foes.",
+    "card.fusion.stormward_snares.desc": "Each snare that snaps calls lightning onto nearby foes.",
+    "card.fusion.the_wild_hunt.desc": "Falcons mark the toughest foes. Arrows seek the marked.",
+    "card.fusion.unbroken_charge.desc": "Shielded while you gallop. Each lance hit sends a shockwave.",
+    "card.mutation.mutation_blight_blight_veins.line": "Foes that touch your mount get Rot.",
+    "card.mutation.mutation_blight_blight_veins.name": "Blight Veins",
+    "card.mutation.mutation_blight_blightborn.line": "Foes that die with Rot burst and spread it.",
+    "card.mutation.mutation_blight_blightborn.name": "Blightborn",
+    "card.mutation.mutation_blight_plague_hide.line": "When you are hit, a puff of rot bursts out.",
+    "card.mutation.mutation_blight_plague_hide.name": "Plague Hide",
+    "card.mutation.mutation_fire_blazing_hooves.line": "A longer flame trail, with more Burn.",
+    "card.mutation.mutation_fire_blazing_hooves.name": "Blazing Hooves",
+    "card.mutation.mutation_fire_ember_hooves.line": "A short flame trail behind your mount Burns foes.",
+    "card.mutation.mutation_fire_ember_hooves.name": "Ember Hooves",
+    "card.mutation.mutation_fire_scorched_earth.line": "A wide trail of scorched ground that lasts longer.",
+    "card.mutation.mutation_fire_scorched_earth.name": "Scorched Earth",
+    "card.mutation.mutation_frost_frost_breath.line": "Now and then your mount breathes a short cold cone that Chills.",
+    "card.mutation.mutation_frost_frost_breath.name": "Frost Breath",
+    "card.mutation.mutation_frost_rime_horns.line": "A longer breath with stronger Chill.",
+    "card.mutation.mutation_frost_rime_horns.name": "Rime Horns",
+    "card.mutation.mutation_frost_winter_crown.line": "A long freezing breath that Freezes small foes.",
+    "card.mutation.mutation_frost_winter_crown.name": "Winter Crown",
+    "card.mutation.mutation_holy_halo.line": "Each kill heals you a little.",
+    "card.mutation.mutation_holy_halo.name": "Halo",
+    "card.mutation.mutation_holy_radiant_glory.line": "Now and then a flash Smites the strongest foes on screen.",
+    "card.mutation.mutation_holy_radiant_glory.name": "Radiant Glory",
+    "card.mutation.mutation_holy_wings_of_light.line": "A wing sweep beside your mount pushes small foes back.",
+    "card.mutation.mutation_holy_wings_of_light.name": "Wings of Light",
+    "card.mutation.mutation_steel_forged_plate.line": "Foes your mount rams take Bleed.",
+    "card.mutation.mutation_steel_forged_plate.name": "Forged Plate",
+    "card.mutation.mutation_steel_ironclad.line": "When you are hit, a pulse pushes foes back, then rests a while.",
+    "card.mutation.mutation_steel_ironclad.name": "Ironclad",
+    "card.mutation.mutation_steel_war_barding.line": "Foes that touch your mount take damage.",
+    "card.mutation.mutation_steel_war_barding.name": "War Barding",
+    "card.mutation.mutation_storm_living_lightning.line": "Mane and tail turn to lightning. Arcs chain between foes.",
+    "card.mutation.mutation_storm_living_lightning.name": "Living Lightning",
+    "card.mutation.mutation_storm_static_charge.line": "Foes close to you while you gallop take Shock.",
+    "card.mutation.mutation_storm_static_charge.name": "Static Charge",
+    "card.mutation.mutation_storm_stormcrest.line": "Now and then an arc leaps from the mane to a near foe.",
+    "card.mutation.mutation_storm_stormcrest.name": "Stormcrest",
+    "card.mutation.stage": "Stage {n} of 3",
+    "card.relic.barding.armour": "Armour +{n}",
+    "card.relic.barding.desc": "Armour for horse and rider. Each hit takes less health.",
+    "card.relic.fletching.desc": "Projectiles fly faster and pass through more foes.",
+    "card.relic.fletching.pierce": "Pierce +{n}",
+    "card.relic.fletching.proj_speed": "Projectile speed +{pct}%",
+    "card.relic.gamblers_bones.chests": "Better chests",
+    "card.relic.gamblers_bones.crit": "Critical chance +{pct}%",
+    "card.relic.gamblers_bones.desc": "More critical hits. Chests hold more.",
+    "card.relic.gilded_spurs.desc": "Your mount rides faster.",
+    "card.relic.gilded_spurs.mount_speed": "Mount speed +{s}%",
+    "card.relic.grimoire.area": "Area +{pct}%",
+    "card.relic.grimoire.desc": "All your attacks cover more ground.",
+    "card.relic.hourglass.attack_speed": "Attack speed +{pct}%",
+    "card.relic.hourglass.desc": "All your weapons attack sooner.",
+    "card.relic.lodestone.desc": "Gems and gold come to you from farther away.",
+    "card.relic.lodestone.pickup": "Pickup range +{pct}%",
+    "card.relic.quiver.desc": "More projectiles for weapons that throw or shoot.",
+    "card.relic.quiver.extra_damage": "Extra shot damage +{pct}%",
+    "card.relic.quiver.projectiles": "Projectiles +{n}",
+    "card.relic.reliquary.desc": "Pools, traps and fields last longer.",
+    "card.relic.reliquary.duration": "Duration +{pct}%",
+    "card.relic.scholars_crown.desc": "Gain more experience.",
+    "card.relic.scholars_crown.experience": "Experience +{pct}%",
+    "card.relic.trolls_heart.desc": "More health, and you heal slowly.",
+    "card.relic.trolls_heart.health": "Max health +{pct}%",
+    "card.relic.trolls_heart.mend": "Heal {s} health a second",
+    "card.relic.whetstone.damage": "Damage +{pct}%",
+    "card.relic.whetstone.desc": "Sharpens every weapon you carry.",
+    "card.stat.arc": "Arc +{deg} degrees",
+    "card.stat.area": "Area +{pct}%",
+    "card.stat.attack_speed_down": "Attack speed -{pct}%",
+    "card.stat.attack_speed_up": "Attack speed +{pct}%",
+    "card.stat.bleed": "Bleed +{s} s",
+    "card.stat.bounces": "Bounces +{n}",
+    "card.stat.chill": "Chill stacks +{n}",
+    "card.stat.couch_time": "Couches {s} s sooner",
+    "card.stat.couched": "Couched damage +{pct}%",
+    "card.stat.couched_reach": "Couched reach +{pct}%",
+    "card.stat.damage": "Damage +{pct}%",
+    "card.stat.damage_down": "Damage per pool -{pct}%",
+    "card.stat.jumps": "Jumps +{n}",
+    "card.stat.lasts": "Lasts +{s} s",
+    "card.stat.pierce": "Pierce +{n}",
+    "card.stat.proj_speed": "Projectile speed +{pct}%",
+    "card.stat.push": "Push +{pct}%",
+    "card.stat.reach": "Reach +{pct}%",
+    "card.stat.recharge": "Shield back {s} s sooner",
+    "card.stat.root": "Root +{s} s",
+    "card.stat.rot": "Rot +{s} s",
+    "card.stat.spin": "Spin speed +{pct}%",
+    "card.stat.status_burn": "Hits now Burn",
+    "card.stat.status_chill": "Hits now Chill",
+    "card.stat.status_shock": "Hits now Shock",
+    "card.stat.status_smite": "Hits now Smite",
+    "card.stat.status_smite_couched": "Couched hits now Smite",
+    "card.stat.sweep": "Sweep speed +{pct}%",
+    "card.weapon.blight_curse.desc": "Curses the nearest foe, then jumps to the next. Rots.",
+    "card.weapon.censer.desc": "Holy smoke hurts foes close round you.",
+    "card.weapon.cinder_hatchets.desc": "Throws a fan of hatchets the way you face.",
+    "card.weapon.fireball.desc": "Lobs a blast at the thickest crowd and pushes it back.",
+    "card.weapon.frost_horn.desc": "Blows a cone of freezing wind ahead. Chills.",
+    "card.weapon.greatsword.desc": "Cuts left, then right, across your front. Bleeds.",
+    "card.weapon.iron_bulwark.desc": "Blocks one hit, then sends out a shockwave that pushes.",
+    "card.weapon.iron_snares.desc": "Drops traps behind you that root and Bleed.",
+    "card.weapon.knight_lance.desc": "Jabs ahead. Ride straight to couch it and pierce a line.",
+    "card.weapon.longbow.desc": "Shoots the nearest foe and pierces one. Chills.",
+    "card.weapon.plague_mire.desc": "Opens rotting pools under the thickest crowd.",
+    "card.weapon.pyre_nova.desc": "A ring of flame spreads from you and pushes foes back.",
+    "card.weapon.rime_glaive.desc": "Throws a blade at the nearest foe. It flies back to you.",
+    "card.weapon.rune_stones.desc": "Stones fly the way you face and bounce off foes.",
+    "card.weapon.saints_ray.desc": "A beam sweeps round you, starting where you face.",
+    "card.weapon.spiked_flail.desc": "A spiked ball whirls round you. Rots.",
+    "card.weapon.storm_falcons.desc": "Falcons dive at elites first, then the toughest foe.",
+    "card.weapon.thunder_bell.desc": "Each peal drops bolts on the nearest foes.",
+    "menu.abandon.action": "ABANDON",
+    "menu.abandon.body": "You keep {amount} gold. No survival or clear bonuses.",
+    "menu.abandon.receipt": "Run abandoned. {amount} gold kept.",
+    "menu.abandon.title": "ABANDON THIS RUN?",
+    "menu.abandon.title_ride": "ABANDON AND RIDE?",
+    "menu.achievements.count": "{granted} of {total}",
+    "menu.achievements.done": "DONE",
+    "menu.achievements.progress": "{done} of {count}",
+    "menu.achievements.reward": "Reward: {look}",
+    "menu.achievements.reward_label": "Reward:",
+    "menu.app.name": "Dusk Knight",
+    "menu.codex.attack_name": "{attack}",
+    "menu.codex.attacks": "ATTACKS",
+    "menu.codex.bestiary_count": "{met} of {met_total} met",
+    "menu.codex.damage": "DAMAGE {class_caps}",
+    "menu.codex.entry_name": "{item_caps}",
+    "menu.codex.filter_all": "All lands",
+    "menu.codex.found_on_sale": "Revealed. Buy it in the Store or Loadout.",
+    "menu.codex.found_where": "Found on {land} • Level {level}",
+    "menu.codex.health": "HEALTH {class_caps}",
+    "menu.codex.hint_evolve": "A weapon at rank 5 and its relic, at a chest.",
+    "menu.codex.hint_fuse": "Two weapons at rank 5, at a chest.",
+    "menu.codex.lands": "Found in {land}",
+    "menu.codex.lesson_la1": "This land has no rule of its own. Learn how each foe attacks.",
+    "menu.codex.phases": "Phase {phase} of {phases}",
+    "menu.codex.rank_note": "Rank 5 and a chest",
+    "menu.codex.recipe_evolve": "{weapon} at rank 5 with {relic}",
+    "menu.codex.recipe_fuse": "{weapon_a} and {weapon_b}, both at rank 5",
+    "menu.codex.rule_heading": "LAND RULE",
+    "menu.codex.rule_la2": "Briar Snags",
+    "menu.codex.rule_la3": "Lingering Bile",
+    "menu.codex.rule_la4": "Sand Ridges",
+    "menu.codex.rule_la5": "Shatter Shards",
+    "menu.codex.rule_la6": "Cinder Fall",
+    "menu.codex.rule_la7": "Fae Glamour",
+    "menu.codex.rule_la8": "Geometric Formation",
+    "menu.codex.section_evolved": "Evolved Forms",
+    "menu.codex.section_fusions": "Fusions",
+    "menu.codex.section_relics": "Relics",
+    "menu.codex.section_weapons": "Weapons",
+    "menu.codex.slain": "SLAIN {count}",
+    "menu.codex.speed": "SPEED {class_caps}",
+    "menu.codex.tab_achievements": "ACHIEVEMENTS",
+    "menu.codex.tab_armoury": "ARMOURY",
+    "menu.codex.tab_bestiary": "BESTIARY",
+    "menu.codex.title": "CODEX",
+    "menu.codex.unmet": "Not yet found",
+    "menu.codex.unmet_enemy": "Not yet met",
+    "menu.common.back": "BACK",
+    "menu.common.cancel": "CANCEL",
+    "menu.common.close": "CLOSE",
+    "menu.common.confirm": "CONFIRM",
+    "menu.common.continue": "CONTINUE",
+    "menu.credits.title": "CREDITS",
+    "menu.credits.to_map": "WORLD MAP",
+    "menu.ending.title": "DUSK KNIGHT",
+    "menu.glyph.arrows": "Arrows",
+    "menu.land.best_lord": "Best lord fight",
+    "menu.land.boss_row": "{boss}",
+    "menu.land.boss_time": "{clock}",
+    "menu.land.bosses": "BOSSES",
+    "menu.land.cleared": "Cleared",
+    "menu.land.event_ambush": "Ambush",
+    "menu.land.event_crow_sweep": "Crow Sweep",
+    "menu.land.event_gold_runner": "Gold runner",
+    "menu.land.event_lord": "The lord",
+    "menu.land.event_new_foes": "New foes",
+    "menu.land.event_ring_or_wall": "Ring or wall",
+    "menu.land.event_rule": "Land rule: {rule}",
+    "menu.land.event_stampede": "Stampede lane",
+    "menu.land.featured": "FEATURED EVENT",
+    "menu.land.first_clear": "FIRST CLEAR REWARD",
+    "menu.land.first_clear_value": "+{amount}",
+    "menu.land.found_hint": "A weapon can be found on this level",
+    "menu.land.found_named": "Found here: {weapon}",
+    "menu.land.length": "LENGTH {clock}",
+    "menu.land.level": "LEVEL {level}",
+    "menu.land.level_lock": "Win the level before",
+    "menu.land.longest": "Longest survived {clock}",
+    "menu.land.start": "START",
+    "menu.loadout.equipped": "Equipped",
+    "menu.loadout.mount": "MOUNT",
+    "menu.loadout.mount_line": "{mount} • {state}",
+    "menu.loadout.mount_lock": "Beat {lord}",
+    "menu.loadout.outfitter": "OUTFITTER",
+    "menu.loadout.owned": "Owned",
+    "menu.loadout.ride_out": "RIDE OUT",
+    "menu.loadout.rider": "RIDER",
+    "menu.loadout.starter": "STARTER",
+    "menu.loadout.title": "LOADOUT",
+    "menu.main.codex": "CODEX",
+    "menu.main.codex_lock": "Defeat your first boss",
+    "menu.main.land_line": "{land} • Level {level}",
+    "menu.main.level_select": "LEVEL SELECT",
+    "menu.main.longest": "Longest survived {clock}",
+    "menu.main.new": "NEW",
+    "menu.main.packs": "PACKS",
+    "menu.main.stable": "STABLE",
+    "menu.main.stable_lock": "Trigger your first mutation",
+    "menu.main.store": "STORE",
+    "menu.main.upgrades": "UPGRADES",
+    "menu.main.view_victory": "VIEW VICTORY",
+    "menu.map.enter": "ENTER",
+    "menu.map.land_count": "{n}/10",
+    "menu.map.land_lock": "Beat {lord}",
+    "menu.map.land_name": "{land_caps}",
+    "menu.map.lock_place": "{land} • Level 10",
+    "menu.map.title": "WORLD MAP",
+    "menu.mount_won.continue": "CONTINUE",
+    "menu.mount_won.name": "{mount_caps}",
+    "menu.mount_won.title": "MOUNT WON",
+    "menu.outfitter.equip": "EQUIP",
+    "menu.outfitter.equipped": "EQUIPPED",
+    "menu.outfitter.get_in_store": "Buy this look in the Store.",
+    "menu.outfitter.title": "OUTFITTER",
+    "menu.packs.added": "{pack} added.",
+    "menu.packs.contents": "IN THIS PACK",
+    "menu.packs.failed": "Purchase not completed.",
+    "menu.packs.kind_armour": "ARMOUR",
+    "menu.packs.kind_banner": "BANNER",
+    "menu.packs.kind_card_frame": "CARD FRAME",
+    "menu.packs.kind_dye": "DYE",
+    "menu.packs.kind_horse_cloth": "HORSE CLOTH",
+    "menu.packs.kind_weapon": "WEAPON",
+    "menu.packs.owned": "Owned",
+    "menu.packs.payments_off": "Purchases are turned off on this device.",
+    "menu.packs.pending": "Pending",
+    "menu.packs.removed": "{pack} is no longer owned and was removed.",
+    "menu.packs.restore": "RESTORE PURCHASES",
+    "menu.packs.restore_failed": "Could not restore. Try again.",
+    "menu.packs.restore_none": "Nothing to restore.",
+    "menu.packs.restored": "Purchases restored.",
+    "menu.packs.title": "PACKS",
+    "menu.packs.try_again": "TRY AGAIN",
+    "menu.packs.unreachable": "Cannot reach the store.",
+    "menu.packs.waiting": "Waiting for approval. The pack arrives when the purchase is approved.",
+    "menu.remap.banish": "Banish",
+    "menu.remap.capture": "Press any key, or Esc to cancel",
+    "menu.remap.capture_pad": "Press a button, or B to cancel",
+    "menu.remap.hold": "Hold",
+    "menu.remap.move_down": "Move Down",
+    "menu.remap.move_left": "Move Left",
+    "menu.remap.move_right": "Move Right",
+    "menu.remap.move_up": "Move Up",
+    "menu.remap.next_tab": "Next Tab",
+    "menu.remap.open_settings": "Open Settings",
+    "menu.remap.pause": "Pause",
+    "menu.remap.previous_tab": "Previous Tab",
+    "menu.remap.primary": "Primary",
+    "menu.remap.quick_pick_1": "Quick-pick 1",
+    "menu.remap.quick_pick_2": "Quick-pick 2",
+    "menu.remap.quick_pick_3": "Quick-pick 3",
+    "menu.remap.reroll": "Reroll",
+    "menu.remap.reset": "RESET TO DEFAULTS",
+    "menu.remap.secondary": "Secondary",
+    "menu.remap.skip": "Skip",
+    "menu.remap.tab_controller": "CONTROLLER",
+    "menu.remap.tab_keyboard": "KEYBOARD",
+    "menu.remap.title": "REMAP KEYS",
+    "menu.remap.turn_plinth_left": "Turn Knight Left",
+    "menu.remap.turn_plinth_right": "Turn Knight Right",
+    "menu.resume.abandon": "ABANDON",
+    "menu.resume.boss_note": "This fight restarts at its warning. The boss returns at full health.",
+    "menu.resume.clock": "Saved time {clock}",
+    "menu.resume.discard": "DISCARD RUN",
+    "menu.resume.discard_body": "It cannot be resumed. Your gold and unlocks stay as they are.",
+    "menu.resume.discard_btn": "DISCARD",
+    "menu.resume.discard_title": "DISCARD THIS RUN?",
+    "menu.resume.incompatible": "This run is from an older version of the game and cannot be resumed.",
+    "menu.resume.land": "{land}",
+    "menu.resume.level": "Level {level}",
+    "menu.resume.resume": "RESUME",
+    "menu.resume.title": "RESUME RUN",
+    "menu.save.cannot_save": "Progress cannot be saved",
+    "menu.save.delete1_body": "This removes progress and any saved run on this device only.",
+    "menu.save.delete1_title": "DELETE LOCAL SAVE?",
+    "menu.save.delete2_body": "This cannot be undone. Exports and saves on other devices are not affected.",
+    "menu.save.delete2_title": "DELETE THIS SAVE FOR GOOD?",
+    "menu.save.delete_btn": "DELETE SAVE",
+    "menu.save.export_btn": "Export code",
+    "menu.save.export_code": "EXPORT CODE",
+    "menu.save.export_done": "Save code copied.",
+    "menu.save.import_btn": "IMPORT",
+    "menu.save.import_cleared": "Lands and levels cleared",
+    "menu.save.import_gold": "Gold",
+    "menu.save.import_invalid": "This code could not be read. Your save has not changed.",
+    "menu.save.import_mounts": "Unlocked mounts",
+    "menu.save.import_newer": "This code is from a newer version of Dusk Knight. Update the game to use it. Your save has not changed.",
+    "menu.save.import_paste": "Paste your save code here.",
+    "menu.save.import_title": "IMPORT SAVE",
+    "menu.save.import_unknown": "This code holds an item this version does not know. Your save has not changed.",
+    "menu.save.import_version": "Save version {version}",
+    "menu.save.import_warning": "This replaces this profile and any saved run. It does not combine them.",
+    "menu.save.import_weapons": "Unlocked weapons",
+    "menu.save.incompatible": "This save is from a newer version. Update the game, or export the code to keep it.",
+    "menu.save.incompatible_title": "SAVE NOT LOADED",
+    "menu.save.other_tab": "Dusk Knight is open in another tab",
+    "menu.save.play_unsaved": "PLAY WITHOUT SAVING",
+    "menu.save.retry": "Retry save",
+    "menu.save.take_over": "Take over",
+    "menu.save.unreadable": "This save is damaged and cannot be read. Export the code to keep what is left, or play without saving.",
+    "menu.settings.audio_master_pct.label": "Master volume",
+    "menu.settings.audio_music_pct.label": "Music volume",
+    "menu.settings.audio_mute_background.label": "Mute in background",
+    "menu.settings.audio_sfx_pct.label": "Effects volume",
+    "menu.settings.blood_effects.label": "Blood",
+    "menu.settings.card_input_delay_s.label": "Card input delay",
+    "menu.settings.choice.all": "All",
+    "menu.settings.choice.auto": "Auto",
+    "menu.settings.choice.big_hits": "Big hits",
+    "menu.settings.choice.delay_0": "None",
+    "menu.settings.choice.delay_s": "{s} s",
+    "menu.settings.choice.en": "English",
+    "menu.settings.choice.face": "Face",
+    "menu.settings.choice.fixed": "Fixed",
+    "menu.settings.choice.floating": "Floating",
+    "menu.settings.choice.fps_120": "120",
+    "menu.settings.choice.fps_30": "30",
+    "menu.settings.choice.fps_60": "60",
+    "menu.settings.choice.high": "High",
+    "menu.settings.choice.large": "Large",
+    "menu.settings.choice.low": "Low",
+    "menu.settings.choice.medium": "Medium",
+    "menu.settings.choice.nintendo": "Nintendo",
+    "menu.settings.choice.off": "Off",
+    "menu.settings.choice.on": "On",
+    "menu.settings.choice.palette_blue_yellow": "Blue-yellow safe",
+    "menu.settings.choice.palette_default": "Standard",
+    "menu.settings.choice.palette_red_green": "Red-green safe",
+    "menu.settings.choice.playstation": "PlayStation",
+    "menu.settings.choice.reduced": "Reduced",
+    "menu.settings.choice.small": "Small",
+    "menu.settings.choice.steer": "Steer",
+    "menu.settings.choice.text_100": "100%",
+    "menu.settings.choice.text_125": "125%",
+    "menu.settings.choice.text_150": "150%",
+    "menu.settings.choice.unlimited": "No limit",
+    "menu.settings.choice.xbox": "Xbox",
+    "menu.settings.credits": "CREDITS",
+    "menu.settings.damage_numbers.label": "Damage numbers",
+    "menu.settings.danger_mark_palette.label": "Danger mark colour",
+    "menu.settings.delete": "DELETE SAVE",
+    "menu.settings.export": "EXPORT SAVE CODE",
+    "menu.settings.flashing.label": "Flashing",
+    "menu.settings.frame_cap.label": "Frame cap",
+    "menu.settings.gamepad_deadzone.label": "Controller dead zone",
+    "menu.settings.gamepad_prompts.label": "Button prompts",
+    "menu.settings.gamepad_vibration.label": "Controller vibration",
+    "menu.settings.graphics_quality.label": "Graphics quality",
+    "menu.settings.group_controls": "Controls",
+    "menu.settings.group_danger": "Danger Marks",
+    "menu.settings.group_display": "Display",
+    "menu.settings.group_gameplay": "Gameplay",
+    "menu.settings.group_save": "Save",
+    "menu.settings.group_sound": "Sound",
+    "menu.settings.highlight_enemy_attacks.label": "Highlight enemy attacks",
+    "menu.settings.import": "IMPORT SAVE CODE",
+    "menu.settings.key_bindings.label": "REMAP KEYS",
+    "menu.settings.language.label": "Language",
+    "menu.settings.mouse_control_mode.label": "Mouse control",
+    "menu.settings.mouse_steer_hold_required.label": "Hold click to steer",
+    "menu.settings.needs_steer": "Needs Mouse control set to Steer",
+    "menu.settings.no_saved_run": "No saved run.",
+    "menu.settings.not_in_run": "Not during a run. Open Settings from the main menu.",
+    "menu.settings.offscreen_arrows.help": "Arrows at the screen edge to chests and elites. Danger warnings always show.",
+    "menu.settings.offscreen_arrows.label": "Guide arrows",
+    "menu.settings.pause_on_focus_loss.label": "Pause on focus loss",
+    "menu.settings.privacy_choices": "PRIVACY CHOICES",
+    "menu.settings.quick_chests.label": "Quick chests",
+    "menu.settings.reduce_motion.label": "Reduce motion",
+    "menu.settings.report_ad": "REPORT AN AD",
+    "menu.settings.restore": "RESTORE PURCHASES",
+    "menu.settings.right_stick_facing.label": "Right-stick facing",
+    "menu.settings.save_browser": "Saved in this browser",
+    "menu.settings.save_ok": "Saved on this device",
+    "menu.settings.save_scope": "This save stays on this device. Importing a code replaces it.",
+    "menu.settings.save_status": "Save status",
+    "menu.settings.save_version": "Save version {version}",
+    "menu.settings.screen_shake_pct.label": "Screen shake",
+    "menu.settings.shake_reduced": "0 (Reduce Motion)",
+    "menu.settings.show_mount_health_bar.label": "Health bar under mount",
+    "menu.settings.text_size_pct.label": "Text size",
+    "menu.settings.title": "SETTINGS",
+    "menu.settings.touch_stick_deadzone.label": "Touch stick dead zone",
+    "menu.settings.touch_stick_mode.label": "Touch stick placement",
+    "menu.settings.touch_stick_sensitivity.label": "Touch stick sensitivity",
+    "menu.settings.touch_stick_size.label": "Touch stick size",
+    "menu.settings.vfx_brightness_pct.label": "Effect brightness",
+    "menu.stable.cloth": "HORSE CLOTH",
+    "menu.stable.equip": "EQUIP",
+    "menu.stable.equipped": "Equipped",
+    "menu.stable.line_stage": "{element}: {stage}",
+    "menu.stable.mount_name": "{mount}",
+    "menu.stable.ninth": "White Hart",
+    "menu.stable.no_stats": "Mounts change how you look, not how strong you are.",
+    "menu.stable.preview": "MUTATION PREVIEW",
+    "menu.stable.title": "STABLE",
+    "menu.stable.trigger_1_blight": "Stage 1: carry a Blight weapon.",
+    "menu.stable.trigger_1_fire": "Stage 1: carry a Fire weapon.",
+    "menu.stable.trigger_1_frost": "Stage 1: carry a Frost weapon.",
+    "menu.stable.trigger_1_holy": "Stage 1: carry a Holy weapon.",
+    "menu.stable.trigger_1_steel": "Stage 1: carry a Steel weapon.",
+    "menu.stable.trigger_1_storm": "Stage 1: carry a Storm weapon.",
+    "menu.stable.trigger_2": "Stage 2: that weapon reaches rank 3.",
+    "menu.stable.trigger_3": "Stage 3: that weapon evolves. A fusion counts for both its elements.",
+    "menu.store.achievement": "ACHIEVEMENT",
+    "menu.store.achievement_task": "{goal} • {done} of {count}",
+    "menu.store.buy": "BUY",
+    "menu.store.found_heading": "Found weapons",
+    "menu.store.found_none": "No weapons revealed yet.",
+    "menu.store.found_note": "Adds to card choices on every level. Not a starter.",
+    "menu.store.item_name": "{item}",
+    "menu.store.lock_lord": "Beat {lord}",
+    "menu.store.owned": "OWNED",
+    "menu.store.price": "{price}",
+    "menu.store.short": "Need {amount} more gold.",
+    "menu.store.tab_armour": "ARMOUR",
+    "menu.store.tab_banners": "BANNERS",
+    "menu.store.tab_card_frames": "CARD FRAMES",
+    "menu.store.tab_dyes": "DYES",
+    "menu.store.tab_horse_cloth": "HORSE CLOTH",
+    "menu.store.tab_weapons": "WEAPONS",
+    "menu.store.title": "STORE",
+    "menu.title.logo": "DUSK KNIGHT",
+    "menu.title.main_menu": "MAIN MENU",
+    "menu.title.resume": "RESUME",
+    "menu.title.ride": "RIDE",
+    "menu.upgrades.buy": "BUY",
+    "menu.upgrades.buy_final": "Weapons and looks cannot be refunded.",
+    "menu.upgrades.buy_refundable": "You can refund this in Upgrades at any time.",
+    "menu.upgrades.buy_title": "BUY {item_caps}?",
+    "menu.upgrades.maxed": "All ranks bought",
+    "menu.upgrades.next": "Next",
+    "menu.upgrades.now": "Now",
+    "menu.upgrades.owned": "Owned",
+    "menu.upgrades.rank": "Rank {rank} of 5",
+    "menu.upgrades.rank_count": "{rank}/5",
+    "menu.upgrades.refund": "REFUND",
+    "menu.upgrades.refund_body": "You get {amount} gold back. All upgrade ranks and single purchases reset. Weapons and looks stay owned.",
+    "menu.upgrades.refund_none": "No upgrades to refund.",
+    "menu.upgrades.refund_saved": "Your saved run keeps the upgrades it started with. Charges it has spent stay spent.",
+    "menu.upgrades.refund_title": "REFUND UPGRADES?",
+    "menu.upgrades.short": "Need {amount} more gold.",
+    "menu.upgrades.single_chest_redraw": "CHEST REDRAW",
+    "menu.upgrades.single_chest_redraw_desc": "One chest redraw each run.",
+    "menu.upgrades.single_extra_reroll": "EXTRA REROLL",
+    "menu.upgrades.single_extra_reroll_desc": "One more card reroll in every run.",
+    "menu.upgrades.single_note": "Bought once. Charges reset for each new run.",
+    "menu.upgrades.single_revive": "REVIVE",
+    "menu.upgrades.single_revive_desc": "A second life once in every run, in any fight, with {pct}% health.",
+    "menu.upgrades.singles_heading": "SINGLE PURCHASES",
+    "menu.upgrades.title": "UPGRADES",
+    "menu.upgrades.up_area": "AREA",
+    "menu.upgrades.up_area_desc": "Your weapons cover more ground.",
+    "menu.upgrades.up_armour": "ARMOUR",
+    "menu.upgrades.up_armour_desc": "Each hit takes less health.",
+    "menu.upgrades.up_attack_speed": "ATTACK SPEED",
+    "menu.upgrades.up_attack_speed_desc": "Your weapons attack more often.",
+    "menu.upgrades.up_damage": "MIGHT",
+    "menu.upgrades.up_damage_desc": "All your weapons deal more damage.",
+    "menu.upgrades.up_gold": "GOLD GAIN",
+    "menu.upgrades.up_gold_desc": "Gain more gold from coins, chests and cards.",
+    "menu.upgrades.up_healing": "HEALING",
+    "menu.upgrades.up_healing_desc": "Regain health slowly while you ride.",
+    "menu.upgrades.up_health": "HEALTH",
+    "menu.upgrades.up_health_desc": "More health for knight and mount.",
+    "menu.upgrades.up_mount_speed": "SPEED",
+    "menu.upgrades.up_mount_speed_desc": "Your mount rides faster.",
+    "menu.upgrades.up_pickup": "PICKUP RANGE",
+    "menu.upgrades.up_pickup_desc": "Gems and gold come to you from farther away.",
+    "menu.upgrades.up_xp": "EXPERIENCE",
+    "menu.upgrades.up_xp_desc": "Gain more experience from gems.",
+    "menu.upgrades.value_armour": "+{s}",
+    "menu.upgrades.value_healing": "+{s} a second",
+    "menu.upgrades.value_pct": "+{pct}%",
+    "run.boss.bar_name": "{boss}",
+    "run.boss.dread_name": "Dread {base_boss}",
+    "run.boss.escape": "Escaping",
+    "run.boss.escaped": "{boss} got away.",
+    "run.boss.kind_boss": "BOSS",
+    "run.boss.kind_dread": "DREAD BOSS",
+    "run.boss.kind_giant": "GIANT",
+    "run.boss.kind_lord": "LORD",
+    "run.boss.kind_runner": "RUNNER",
+    "run.boss.name_banner": "{boss}",
+    "run.boss.phase": "Phase {phase} of {phases}",
+    "run.boss.phase_break": "Guarded",
+    "run.boss.stage_clear": "Level clear",
+    "run.boss.twin_label": "One health for both",
+    "run.card.badge_evolve_ready": "Evolve Ready",
+    "run.card.badge_found": "Found",
+    "run.card.badge_held": "Held",
+    "run.card.badge_mutation": "Mutation",
+    "run.card.badge_new": "New",
+    "run.card.badge_relic": "Relic",
+    "run.card.badge_weapon": "Weapon",
+    "run.card.banish_carried": "Keep {item}, but it cannot gain more ranks from cards or chests this run.",
+    "run.card.banish_confirm": "BANISH",
+    "run.card.banish_new": "Remove {item} from choices for this run.",
+    "run.card.banish_title": "BANISH?",
+    "run.card.cancel": "CANCEL",
+    "run.card.fallback_badge": "Supplies",
+    "run.card.fallback_gold_name": "Gold",
+    "run.card.fallback_gold_text": "Gain {amount} gold.",
+    "run.card.fallback_heal_name": "Heal",
+    "run.card.fallback_heal_text": "Restore {pct}% of your health.",
+    "run.card.help_banish": "Remove an item for this run. You still choose.",
+    "run.card.help_hold": "Save an item for the next hand.",
+    "run.card.help_reroll": "Redraw unheld choices. Guarantees stay.",
+    "run.card.help_skip": "Pass and regain part of this level's experience.",
+    "run.card.mutation_line": "Your mount gains {stage}.",
+    "run.card.partner_evolve": "Evolves with {relic}",
+    "run.card.partner_evolves_one": "Evolves {base_weapon}",
+    "run.card.partner_evolves_two": "Evolves {base_weapon_a} or {base_weapon_b}",
+    "run.card.pick_banish": "Choose a card to banish.",
+    "run.card.pick_hold": "Choose a card to hold.",
+    "run.card.queue": "{from} of {to}",
+    "run.card.rank_change": "Rank {from} to {to}",
+    "run.card.rank_new": "New",
+    "run.card.title": "LEVEL UP",
+    "run.card.tool_banish": "Banish {charges}",
+    "run.card.tool_cancel": "Cancel",
+    "run.card.tool_dim_banish": "No item to banish",
+    "run.card.tool_dim_hold": "No item to hold",
+    "run.card.tool_dim_reroll": "No choices to redraw",
+    "run.card.tool_dim_skip": "No item to skip",
+    "run.card.tool_dim_used": "Used this run",
+    "run.card.tool_hold": "Hold {charges}",
+    "run.card.tool_reroll": "Reroll {charges}",
+    "run.card.tool_skip": "Skip",
+    "run.card.tool_skip_xp": "+{xp} XP",
+    "run.chest.choice_badge_evolve": "Evolution",
+    "run.chest.choice_badge_fuse": "Fusion",
+    "run.chest.choice_closes": "{weapon} can no longer evolve this run.",
+    "run.chest.choice_closes_both": "Neither {weapon_a} nor {weapon_b} can evolve this run.",
+    "run.chest.choice_closes_fusion": "{weapon} can no longer be fused this run.",
+    "run.chest.choice_keeps_fusion": "{weapon} can still be fused at a later chest.",
+    "run.chest.choice_mount_one": "Your mount gains {stage}.",
+    "run.chest.choice_mount_two": "Your mount gains {stage} and {stage_b}.",
+    "run.chest.choice_title_evolve": "EVOLUTION READY",
+    "run.chest.choice_title_fuse": "FUSION READY",
+    "run.chest.choice_title_multi": "CHOOSE ONE CHANGE",
+    "run.chest.choice_uses_evolve": "Uses {weapon} at rank 5. {relic} stays.",
+    "run.chest.choice_uses_fuse": "Uses {weapon_a} and {weapon_b}. One weapon slot is freed.",
+    "run.chest.collect": "COLLECT",
+    "run.chest.gold": "+{amount}",
+    "run.chest.not_now": "NOT NOW",
+    "run.chest.not_now_helper": "Take ranks instead. The change stays ready for a later chest.",
+    "run.chest.overflow": "No rank to give. Paid in gold: +{amount}",
+    "run.chest.rank_change": "Rank {from} to {to}",
+    "run.chest.redraw": "Redraw ({n})",
+    "run.chest.redraw_dim_none": "Nothing to redraw in this chest",
+    "run.chest.redraw_dim_used": "Used this run",
+    "run.chest.skip": "Skip",
+    "run.chest.title": "TREASURE",
+    "run.chest.war_gold": "War chest: +{amount}",
+    "run.ctrl.lost_body": "Connect it again, or carry on with keys, mouse or touch. The run waits until you press a button.",
+    "run.ctrl.lost_resume": "RESUME",
+    "run.ctrl.lost_title": "CONTROLLER LOST",
+    "run.defeat.first_buy_hint": "Your gold can buy {upgrade}.",
+    "run.defeat.ring_heading": "{boss}",
+    "run.defeat.ring_heading_lord": "{boss}, Phase {phase} of {phases}",
+    "run.defeat.title": "DEFEAT",
+    "run.evolve.continue": "CONTINUE",
+    "run.evolve.recipe": "{base_weapon} + {relic}",
+    "run.evolve.title": "EVOLUTION",
+    "run.found.banner": "A weapon can be found on this level: {weapon}",
+    "run.fuse.recipe": "{weapon_a} + {weapon_b}",
+    "run.fuse.slot_freed": "One weapon slot freed",
+    "run.fuse.title": "FUSION",
+    "run.hud.clock": "{clock}",
+    "run.hud.gold": "{gold}",
+    "run.hud.health": "{hp} / {max_hp}",
+    "run.hud.kills": "{kills}",
+    "run.hud.land_rule_la2": "Root patches slow your horse. They do not hurt. Ride a clean path.",
+    "run.hud.land_rule_la3": "Hits can leave pools. Stay clear until they dry.",
+    "run.hud.land_rule_la4": "Ride around the sand ridge. Use it to block bolts.",
+    "run.hud.land_rule_la5": "Ice shards fly on after a strike. Leave on a slant.",
+    "run.hud.land_rule_la6": "Some foes burst when they fall. Wait for the embers, then take the gems.",
+    "run.hud.land_rule_la7": "Some foes cast a copy with no shadow. Strike it, or keep both on one side.",
+    "run.hud.land_rule_la8": "Foes here march in files and shoot in straight lines. Look for the gaps.",
+    "run.hud.level": "Level {run_level}",
+    "run.hud.levelups_waiting": "+{n}",
+    "run.hud.ready": "READY",
+    "run.pause.end_title": "END THE RUN?",
+    "run.pause.item_evolved": "Evolved",
+    "run.pause.item_fused": "Fused",
+    "run.pause.item_rank": "Rank {rank}",
+    "run.pause.leave": "LEAVE",
+    "run.pause.leave_cancel": "CANCEL",
+    "run.pause.leave_end_btn": "END THE RUN",
+    "run.pause.leave_end_desc": "You keep {amount} gold. No survival or clear bonuses.",
+    "run.pause.leave_save_btn": "SAVE AND LEAVE",
+    "run.pause.leave_save_desc": "Your run is kept. Resume it from the menu.",
+    "run.pause.leave_title": "LEAVE THE RUN?",
+    "run.pause.restart": "RESTART",
+    "run.pause.restart_btn": "RESTART",
+    "run.pause.restart_desc": "You keep {amount} gold. No survival or clear bonuses.",
+    "run.pause.restart_kept": "Kept {amount} gold from the last run.",
+    "run.pause.restart_title": "RESTART THE LEVEL?",
+    "run.pause.resume": "RESUME",
+    "run.pause.settings": "SETTINGS",
+    "run.pause.stat_area": "Area multiplier",
+    "run.pause.stat_armour": "Armour",
+    "run.pause.stat_attack_rate": "Attack rate",
+    "run.pause.stat_banish_left": "Banishes left",
+    "run.pause.stat_chest_luck": "Chest luck bonus",
+    "run.pause.stat_crit": "Critical chance",
+    "run.pause.stat_damage": "Damage dealt",
+    "run.pause.stat_gold": "Gold so far",
+    "run.pause.stat_health": "Health",
+    "run.pause.stat_hits": "Hits taken",
+    "run.pause.stat_hold_left": "Holds left",
+    "run.pause.stat_kills": "Kills",
+    "run.pause.stat_might": "Damage multiplier",
+    "run.pause.stat_pickup": "Pickup range",
+    "run.pause.stat_redraw_left": "Chest redraws left",
+    "run.pause.stat_reroll_left": "Rerolls left",
+    "run.pause.stat_revive_left": "Revives left",
+    "run.pause.stat_speed": "Ride speed",
+    "run.pause.stat_time": "Time",
+    "run.pause.stat_value": "{stat_value}",
+    "run.pause.tab_build": "BUILD",
+    "run.pause.tab_stats": "STATS",
+    "run.pause.title": "PAUSED",
+    "run.result.achievement_moved": "{achievement}: {done} of {count}",
+    "run.result.banked": "Already in your purse",
+    "run.result.base_pay": "Base pay",
+    "run.result.clear_bonus": "Clear bonus",
+    "run.result.collected": "Collected",
+    "run.result.damage_dps": "{dps} DPS",
+    "run.result.damage_heading": "Damage by weapon",
+    "run.result.first_clear_bonus": "First clear bonus",
+    "run.result.gold": "GOLD",
+    "run.result.gold_kept": "Gold kept",
+    "run.result.gold_lost": "Gold lost",
+    "run.result.ground_chests": "Unopened chests",
+    "run.result.kills": "KILLS",
+    "run.result.land_open": "{land} is open.",
+    "run.result.level": "LEVEL",
+    "run.result.look_won": "Look won: {look}",
+    "run.result.main_menu": "MAIN MENU",
+    "run.result.mount_won": "Mount won: {mount}",
+    "run.result.retry": "RETRY",
+    "run.result.survival_bonus": "{n, plural, one {Survival bonus, 1 quarter} other {Survival bonus, # quarters}}",
+    "run.result.time": "TIME",
+    "run.result.upgrades": "UPGRADES",
+    "run.result.weapon_price": "Buy it in the Store or Loadout for {price} gold.",
+    "run.result.weapon_revealed": "Weapon revealed: {weapon}",
+    "run.revive.ad": "WATCH AN AD TO RISE",
+    "run.revive.ad_mark": "AD",
+    "run.revive.ad_none": "No ad is ready right now.",
+    "run.revive.ad_subline": "One ad, one rise with {pct}% health. Once a run.",
+    "run.revive.ad_wait": "Getting an ad ready",
+    "run.revive.fall": "FALL",
+    "run.revive.rise": "RISE AGAIN",
+    "run.revive.subline": "Rise with {pct}% health. Revives left this run: {n}",
+    "run.revive.title": "FALLEN",
+    "run.teach.first_boss": "A boss is coming. Red marks show where and when it will strike.",
+    "run.teach.first_boss_alt": "A boss is coming. The marks show where and when it will strike.",
+    "run.teach.first_card": "Choose a weapon or relic",
+    "run.teach.first_card_tools": "Reroll, Banish and Hold use charges. Skip is free.",
+    "run.teach.first_chest": "Skip the show any time. The reward is the same.",
+    "run.teach.first_chest_collect": "Press Collect to take it.",
+    "run.teach.ride": "Hold to ride",
+    "run.teach.ride_point": "Point to ride",
+    "run.victory.continue": "CONTINUE",
+    "run.victory.next": "NEXT LEVEL",
+    "run.victory.title": "VICTORY"
+  }
+}

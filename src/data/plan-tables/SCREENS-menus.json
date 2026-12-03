@@ -1,0 +1,2667 @@
+{
+  "file": "game-plan/SCREENS-menus.md",
+  "tables": [
+    {
+      "header": [
+        "Screen",
+        "Device shape",
+        "What changes",
+        "New or redraw",
+        "Drawn code"
+      ],
+      "id": "L5",
+      "rows": [
+        [
+          "Title",
+          "Computer, iPad, upright phone, sideways phone",
+          "`DUSK KNIGHT`, first-profile `RIDE` and small gear. Honour device Reduce Motion from the first frame. Show first Ride, returning with Main only, and returning with Resume primary plus Main.",
+          "New",
+          "None; reuse UI10 title art"
+        ],
+        [
+          "Main menu B",
+          "Computer and upright phone",
+          "Correct title; same shared save, one gold balance, visible locked entries, Resume card only with a saved run; show Abandon confirmation and deferred View victory.",
+          "Redraw",
+          "UI10-3, UI10-4"
+        ],
+        [
+          "Main menu B",
+          "iPad and sideways phone",
+          "Separate compositions; early locked-entry, saved, and unsaved states.",
+          "New",
+          "None"
+        ],
+        [
+          "Settings",
+          "All four shapes",
+          "Open from Title gear, Main or Pause and return to the caller. Browser: English, no Language row. Show Save and About with account-only export and Credits. Guide arrows changes chest and elite arrows only; always keep danger cues.",
+          "New",
+          "None"
+        ],
+        [
+          "Resume panel",
+          "All four shapes",
+          "Saved land, level, wave clock and ranked weapon/relic strip; Resume and Abandon, on a panel over the dimmed Main menu or Title that is closed by the X at its top right (LR242; `Back` stood here until Nov 30, 2026). Show boss-restart copy only for that state.",
+          "New",
+          "None"
+        ],
+        [
+          "Import save preview",
+          "All four shapes",
+          "Show a valid replacement preview. Noncanonical payload, unsupported version and unknown ID all stop before preview (LR85).",
+          "New",
+          "None"
+        ],
+        [
+          "Delete-save confirmations",
+          "All four shapes",
+          "Show both explicit steps and Back to the previous step.",
+          "New",
+          "None"
+        ],
+        [
+          "Storage and extra-tab notices",
+          "All four shapes",
+          "Persistent unsaved-progress banner with Retry, and read-only extra tab with Take over.",
+          "New",
+          "None"
+        ],
+        [
+          "World map",
+          "Computer",
+          "Eight named regions, clear counts, fog and locks; previous lord on each land lock.",
+          "Redraw",
+          "UI12-1"
+        ],
+        [
+          "World map",
+          "iPad, upright phone, sideways phone",
+          "Same realm with different layouts and readable paths and lock tips.",
+          "New",
+          "None"
+        ],
+        [
+          "Land view and level panel",
+          "Upright phone",
+          "Actual boss names and times, first-clear reward and lock tips, dark found-weapon marks on the right levels. Add Weald Level 10 for the checked best-lord bar.",
+          "Redraw",
+          "UI12-2"
+        ],
+        [
+          "Land view and level panel",
+          "Computer, iPad, sideways phone",
+          "Separate layouts; cleared, locked, open Level 4 and later Level 10 proofs. Prove the best lord bar at Blackwood Weald Level 10, separate from Keep Level 10 (LR68, LR93).",
+          "New",
+          "None"
+        ],
+        [
+          "Upgrades and refund",
+          "Computer",
+          "Ten kinds with five ranks; show three single purchases that are not consumed; Revive works once per run, including lord fights. Show Balance prices and free refund of all Upgrades spend (LR61).",
+          "Redraw",
+          "UI11-3"
+        ],
+        [
+          "Upgrades and refund",
+          "iPad, upright phone, sideways phone",
+          "Fit or scroll the same rows and the three singles.",
+          "New",
+          "None"
+        ],
+        [
+          "Loadout",
+          "Computer",
+          "Correct equipped weapon, four starters, mounts and outfit. A purchasable starter tile shows coin and price and opens Buy confirm; found weapons show a separate `BUY` outside that tray.",
+          "Redraw",
+          "UI6-2"
+        ],
+        [
+          "Loadout",
+          "iPad, upright phone, sideways phone",
+          "Same choices and Buy proof; return to the chosen level.",
+          "New",
+          "None"
+        ],
+        [
+          "Owned-looks Outfitter",
+          "Computer",
+          "Show owned, equipped and locked looks; return to Loadout, not Store.",
+          "Redraw",
+          "UI8-2"
+        ],
+        [
+          "Owned-looks Outfitter",
+          "iPad, upright phone, sideways phone",
+          "Adapt preview and owned, equipped and locked looks to each layout.",
+          "New",
+          "None"
+        ],
+        [
+          "B Store",
+          "Computer",
+          "Six tabs, `BUY` with coin, actual lock causes and revealed found-weapon proof.",
+          "Redraw",
+          "UI16-2"
+        ],
+        [
+          "B Store",
+          "iPad, upright phone, sideways phone",
+          "Lay out all six tabs and a usable preview with the same prices as Loadout.",
+          "New",
+          "None"
+        ],
+        [
+          "Stable",
+          "Computer",
+          "Nine mounts, including the starting horse and Land 7's White Hart (MO15-1, the working picture, LR233; same stats as every mount), six labelled mutation previews.",
+          "Redraw",
+          "UI8-1"
+        ],
+        [
+          "Stable",
+          "iPad, upright phone, sideways phone",
+          "Distinct layouts for earned mount locks and the mutation preview.",
+          "New",
+          "None"
+        ],
+        [
+          "Armoury",
+          "Computer",
+          "Four sections with actual recipes and revealed weapons; early save has none of the eight found weapons revealed.",
+          "Redraw",
+          "UI7-1"
+        ],
+        [
+          "Armoury",
+          "iPad, upright phone, sideways phone",
+          "Adapt the index and recipe detail; prove an early lock and later reveal.",
+          "New",
+          "None"
+        ],
+        [
+          "Bestiary grid and entry",
+          "Computer",
+          "Keep the painted reference compositions, replace sample data, show land-rule, lord-phase and named elite entries, with 176 entries under LR65.",
+          "Redraw copy and state only",
+          "UI15-1, UI15-2"
+        ],
+        [
+          "Bestiary grid and entry",
+          "iPad, upright phone, sideways phone",
+          "Show index and detail; add a land page and named elite and lord entries.",
+          "New",
+          "None"
+        ],
+        [
+          "Achievements",
+          "Computer",
+          "Show exact tasks and rewards when Codex opens; Rider of Every Beast counts nine distinct mounts ridden on lord Clears, starter included.",
+          "Redraw",
+          "UI15-3"
+        ],
+        [
+          "Achievements",
+          "iPad, upright phone, sideways phone",
+          "Separate layouts for the same details and locks.",
+          "New",
+          "None"
+        ],
+        [
+          "Abandon confirmation",
+          "All four shapes",
+          "Show Abandon and Abandon-and-ride; confirm states retained gold using the checked sample. Cancel preserves the ride.",
+          "New",
+          "None"
+        ],
+        [
+          "Buy and Refund confirmations",
+          "All four shapes",
+          "Shared buy from Store, Upgrades or Loadout; refund covers ranks and singles. Show the amount spent or returned.",
+          "New",
+          "None"
+        ],
+        [
+          "Locked tips",
+          "All four shapes",
+          "Name the locked target and what opens it; Back keeps focus on it. Do not name an unseen found weapon.",
+          "New",
+          "None"
+        ],
+        [
+          "Mount won",
+          "All four shapes",
+          "Victory Next on a first lord kill. Show Giant Boar after Castellan Vane, White Hart after The Gloaming Queen, and Gryphon after Dawn Archon. Continue and Back differ.",
+          "New",
+          "None"
+        ],
+        [
+          "Map opening",
+          "All four shapes",
+          "Fog lifts over the next land after Mount won; after the credits, show every land open with no new fog event.",
+          "New",
+          "None"
+        ],
+        [
+          "Campaign ending",
+          "All four shapes",
+          "After Gryphon reveal and before credits. Back returns to Victory; the ending stays pending and the grant is kept. No Back arrow is drawn: `CONTINUE` is the one thing to press; Escape, `B` and the device's Back take that route (LR510).",
+          "New",
+          "None"
+        ],
+        [
+          "Credits",
+          "All four shapes",
+          "First-view Back returns to ending; the World Map action continues. Ordinary viewing returns to the caller.",
+          "New",
+          "None"
+        ],
+        [
+          "Kit swatch",
+          "Reference only",
+          "Retain UI17-1 materials, remove second wallet, use current card and slot examples.",
+          "Redraw contents",
+          "UI17-1"
+        ]
+      ],
+      "section": [
+        "Dusk Knight: screen audit outside a run",
+        "Redraw list for the reference chat"
+      ]
+    },
+    {
+      "header": [
+        "Key",
+        "What it means in the checks"
+      ],
+      "id": "L52",
+      "rows": [
+        [
+          "Spine",
+          "`SPINE.md`, especially Shape, One level, One run, Mutations, and Screens and picks so far. The game is free and earned gold is the only currency. There are eight lands and eight lords, with 10 levels per land (80) and the horse plus eight lord-earned mounts (nine)."
+        ],
+        [
+          "Lead / owners",
+          "`LEAD-RULINGS.md` (LR codes), `GAME-PLAN-systems.md` (Systems, shared rules), `GAME-PLAN-exact-rules.md` (Exact Rules, parent and back targets, Resume and Abandon), `BALANCE.md` (Balance, prices and effects), `ENEMIES-bosses.md` (schedules and names), `ENEMIES-rosters.md` (Bestiary names, copy and classes), `ENEMIES-behaviours.md` (land rules), `ENEMIES-lords.md` and `ENEMIES-elites.md` (named lords and elites)."
+        ],
+        [
+          "Reference copy and complete lists",
+          "`GAME-PLAN-text.md` owns the keyed text (LR76). `GAME-PLAN-catalogue.md` owns the complete Store, mount, Achievement and Bestiary lists; `GAME-PLAN-settings.md` owns defaults and input legends (LR77)."
+        ],
+        [
+          "Menu",
+          "`research/round4/ROUND4-ANSWERS.md`, §3, `The main menu, and where a store goes`; comparison drafts. Systems and LR15 own the working layout."
+        ],
+        [
+          "Map",
+          "The same file, §5, `World map`, and `references/SHEETS-PLAN.md`, Group 6, UI12. The Spine and Brandon's later fog note take precedence."
+        ],
+        [
+          "Book",
+          "The same file, §5, `Bestiary and Achievements`; `PLAN.md`, Nov 28 about 12:50 PM MT; `references/SHEETS-PLAN.md`, Group 6, UI15."
+        ],
+        [
+          "Upgrades",
+          "Systems §10, LR6 and LR19. `research/base/BASE-PLAN.md`, under Permanent upgrades, is historical; `research/round3/ROUND3-DECISIONS.md`, under Chests, supplies the chest redraw background. Prices and rank effects are per `BALANCE.md`, §2, under Permanent upgrades."
+        ],
+        [
+          "Unlocks",
+          "`research/round2/unlocks_and_replay.md`, §2, `The split: what gold buys and what play alone unlocks`, and its price table. Earlier prices and schedule are samples; older roster totals and weapons placement do not override the Spine, Starters or Menu."
+        ],
+        [
+          "Starters",
+          "`research/round3/starters.md`, §1, and `ROUND3-DECISIONS.md`: four non-magic starters, the Greatsword free and three bought with gold; Fireball is run-only."
+        ],
+        [
+          "Cosmetics",
+          "`PLAN.md`, Nov 28 about 12:50 PM MT and `What is added`; `ROUND4-ANSWERS.md`, §6: 18 armour sets, 20 dyes and three additional special dyes."
+        ],
+        [
+          "Drawing brief",
+          "`references/drafts/round-4/README.md`, by picture code, and `references/SHEETS-PLAN.md`, Group 6. Describes draft art and samples, not rules. Round 3 kit provenance is in `ROUND4-ANSWERS.md` §1."
+        ]
+      ],
+      "section": [
+        "Dusk Knight: screen audit outside a run",
+        "Source key"
+      ]
+    },
+    {
+      "header": [
+        "Where",
+        "MEASURED",
+        "Check"
+      ],
+      "id": "L78",
+      "rows": [
+        [
+          "Upper left",
+          "`ROUGELITE` in gold, rule with centre diamond.",
+          "CHANGE: `DUSK KNIGHT` (PLAN.md, Name)."
+        ],
+        [
+          "Upper right",
+          "Coin stack and `1,240`, separate gear icon to its right.",
+          "MATCHES THE PLAN: one earned-gold balance and gear, not a separate Settings row (Menu, `Top right`)."
+        ],
+        [
+          "Left, large gold plaque",
+          "Wax sunburst and leaves over `RESUME`; ruined keep with a bridge thumbnail; `LEVEL 4` and `6:40` on two lines.",
+          "MATCHES THE PLAN: primary saved-run action, map level and saved wave time; show only with a valid save (Menu, `Large button 1`)."
+        ],
+        [
+          "Left, second",
+          "`LEVEL SELECT` then `Borderland Keep • Level 4 • Best 8:21`.",
+          "MATCHES THE PLAN: Level Select, land and stage (Menu, `Large button 2`). CHANGE: `8:21` fits an uncleared survival record, not a clear at a 10:00 wave length; replace the `Best` label. See timing under UI12-2."
+        ],
+        [
+          "Left, third",
+          "`UPGRADES`.",
+          "MATCHES THE PLAN: third primary action (Menu)."
+        ],
+        [
+          "Left, fourth",
+          "`STORE` with gold `NEW` badge at right; no coin in this button.",
+          "MATCHES THE PLAN for the historical Layout A: one Store entry and earned-item mark (Menu). CHANGE for the approved layout (LR123): separate Store, Stable and Codex; put a coin on Store (LR15; Systems §11). Do not edit the A reference."
+        ],
+        [
+          "Right and background",
+          "Gold-trimmed silver rider holding red and gold lance, crimson plume and cape with gold sunburst, brown horse with red and gold cloth, sun, ruined keep, ridge and mist.",
+          "MATCHES THE PLAN: title art and selected default figure (Menu; UI10 brief). An image alone cannot prove it changes with equipment."
+        ]
+      ],
+      "section": [
+        "Dusk Knight: screen audit outside a run",
+        "Main menu",
+        "UI10-1: layout A, wide"
+      ]
+    },
+    {
+      "header": [
+        "Where",
+        "MEASURED",
+        "Check"
+      ],
+      "id": "L92",
+      "rows": [
+        [
+          "Upper right",
+          "Coin stack `1,240`, then a separate gear button.",
+          "MATCHES THE PLAN: gold and settings (Menu, `Top right`)."
+        ],
+        [
+          "Upper centre",
+          "Crimson sunburst wax seal, gold leaves, `ROUGELITE`, gold rule and diamond.",
+          "CHANGE: `DUSK KNIGHT`. The seal and leaves are the picked kit."
+        ],
+        [
+          "Centre",
+          "Sunset keep and ridge, brown horse and mounted crimson knight with lance pointing right.",
+          "MATCHES THE PLAN: title art. On this phone view the controls are below the art, not a shrunken left column (Drawing brief, UI10)."
+        ],
+        [
+          "First full-width action at bottom",
+          "Gold `RESUME`, keep thumbnail, `LEVEL 4`, `6:40`.",
+          "MATCHES THE PLAN: saved-run button and values (Menu)."
+        ],
+        [
+          "Second full-width action",
+          "`LEVEL SELECT` over `Borderland Keep • Level 4 • Best 8:21`.",
+          "MATCHES THE PLAN: stage and land progress. CHANGE: record label and sample (UI12-2 timing)."
+        ],
+        [
+          "Third full-width action",
+          "`UPGRADES`.",
+          "MATCHES THE PLAN: permanent upgrades route (Menu)."
+        ],
+        [
+          "Fourth full-width action",
+          "`STORE`, inset gold `NEW` at right; no coin in the button.",
+          "MATCHES THE PLAN for the historical A: Stable and Codex were intentionally inside the directory. CHANGE for approved B (LR123): they are separate actions (LR15; Systems §11)."
+        ]
+      ],
+      "section": [
+        "Dusk Knight: screen audit outside a run",
+        "Main menu",
+        "UI10-2: layout A, upright phone"
+      ]
+    },
+    {
+      "header": [
+        "Where",
+        "MEASURED",
+        "Check"
+      ],
+      "id": "L106",
+      "rows": [
+        [
+          "Upper left",
+          "`ROUGELITE`, gold diamond rule.",
+          "CHANGE: `DUSK KNIGHT`."
+        ],
+        [
+          "Upper right",
+          "Coin stack `1,240` and separate gear.",
+          "MATCHES THE PLAN: one gold counter and settings (Menu)."
+        ],
+        [
+          "Left, first",
+          "Wax seal and leaves, gold `RESUME`, ruin and bridge thumbnail, `LEVEL 4` and `6:40`.",
+          "MATCHES THE PLAN: primary saved-run action (Menu)."
+        ],
+        [
+          "Left, second",
+          "Castle icon, `LEVEL SELECT`, `Borderland Keep • Level 4 • Best 8:21`.",
+          "MATCHES THE PLAN: stage and land. CHANGE: record label and sample (UI12-2 timing). Castle icon is a fitting navigation cue, not another mechanic."
+        ],
+        [
+          "Left, third",
+          "Crossed swords and `UPGRADES`.",
+          "MATCHES THE PLAN: third button (Menu); crossed swords do not mean a weapons shop."
+        ],
+        [
+          "Left bottom, quiet row",
+          "Chest and `STORE`, gold `NEW` over Store; horse head and `STABLE`; open book and `CODEX`.",
+          "MATCHES THE PLAN for B: these are three separate doors, and `NEW` is earned, not a sale tag (Menu). CHANGE: a coin on the Store entry, as specified by Menu under `Why a Store`, can replace or accompany the chest."
+        ],
+        [
+          "Right and background",
+          "Mounted crimson knight, brown horse in red-and-gold cloth, red-and-gold lance, glowing sky, ridge and ruined keep.",
+          "MATCHES THE PLAN: default example (UI10 brief)."
+        ]
+      ],
+      "section": [
+        "Dusk Knight: screen audit outside a run",
+        "Main menu",
+        "UI10-3: layout B, wide"
+      ]
+    },
+    {
+      "header": [
+        "Where",
+        "MEASURED",
+        "Check"
+      ],
+      "id": "L120",
+      "rows": [
+        [
+          "Upper right",
+          "Coin stack `1,240`, then gear.",
+          "MATCHES THE PLAN: one gold and settings (Menu)."
+        ],
+        [
+          "Upper centre",
+          "Wax and leaves, `ROUGELITE`, diamond rule.",
+          "CHANGE: `DUSK KNIGHT`."
+        ],
+        [
+          "Centre",
+          "Mounted crimson knight on brown horse with lance, keep and orange sun behind.",
+          "MATCHES THE PLAN: same subject as wide, art above navigation (UI10 brief)."
+        ],
+        [
+          "First large button below art",
+          "Ruin and bridge thumbnail, gold `RESUME`, `LEVEL 4`, `6:40`.",
+          "MATCHES THE PLAN (Menu, saved-run action)."
+        ],
+        [
+          "Second large button",
+          "`LEVEL SELECT`, `Borderland Keep • Level 4 • Best 8:21`; no castle icon.",
+          "MATCHES THE PLAN: stage and land. CHANGE: record label and sample (UI12-2 timing). No castle icon is needed to match desktop."
+        ],
+        [
+          "Third large button",
+          "`UPGRADES`; no crossed swords.",
+          "MATCHES THE PLAN: third button (Menu)."
+        ],
+        [
+          "Bottom, quiet row",
+          "`STORE`, `STABLE`, `CODEX`; a gold `NEW` badge over Store. Unlike wide, no chest, horse or book icons.",
+          "MATCHES THE PLAN for B: three separate actions (Menu). CHANGE: fit the same earned-gold cue on Store without squeezing the phone targets."
+        ]
+      ],
+      "section": [
+        "Dusk Knight: screen audit outside a run",
+        "Main menu",
+        "UI10-4: layout B, upright phone"
+      ]
+    },
+    {
+      "header": [
+        "Where",
+        "MEASURED",
+        "Check"
+      ],
+      "id": "L140",
+      "rows": [
+        [
+          "Centre, header",
+          "`UPGRADES` under crimson seal and leaves; diamond rule, iron and gold panel.",
+          "MATCHES THE PLAN: permanent upgrades screen (Upgrades); UI17-1."
+        ],
+        [
+          "First row",
+          "Sword, `MIGHT`, coin stack `120`, three gold squares and one dark square.",
+          "MATCHES THE PLAN in kind: Damage (`up_damage`). CHANGE: keep keyed `MIGHT` (`menu.upgrades.up_damage`, LR76), use five ranks and show current and next damage percentage. Gold is correct; 120 is not a confirmed price (Upgrades)."
+        ],
+        [
+          "Second row",
+          "Red heart, `HEALTH`, coin stack `60`, two gold and two dark squares.",
+          "MATCHES THE PLAN in kind: Health. CHANGE: five ranks, current and next value. 60 is a sample (Upgrades)."
+        ],
+        [
+          "Third row",
+          "Horseshoe, `SPEED`, coin stack `195`, three gold and one dark square.",
+          "MATCHES THE PLAN in kind: mount speed (`up_mount_speed`). CHANGE: keep keyed `SPEED` (`menu.upgrades.up_mount_speed`, LR76), give it five ranks, current and next value, and distinguish `ATTACK SPEED` (Upgrades). 195 is a sample."
+        ],
+        [
+          "Below rows",
+          "`REFUND` button with dark circular token; no legible glyph or amount.",
+          "MATCHES THE PLAN: free refund control (Upgrades). NOT IN ANY PLAN: the blank circle has no assigned function. Keep a real device hint only if it earns its place."
+        ],
+        [
+          "Behind and either side",
+          "Stone forge, lit fire and hanging lantern, crimson sunburst banner, anvil, tongs and coal bin left; hanging hammers and barrel right.",
+          "MATCHES THE PLAN: forge setting and mature painted style (Drawing brief, UI11)."
+        ]
+      ],
+      "section": [
+        "Dusk Knight: screen audit outside a run",
+        "Permanent upgrades",
+        "UI11-3: forge"
+      ]
+    },
+    {
+      "header": [
+        "Where",
+        "MEASURED",
+        "Check"
+      ],
+      "id": "L161",
+      "rows": [
+        [
+          "Top left",
+          "Gold left-arrow button.",
+          "MATCHES THE PLAN: travel back (Map flow)."
+        ],
+        [
+          "Top centre",
+          "`WORLD MAP`, crimson sunburst wax ornament, paired gold leaves.",
+          "MATCHES THE PLAN: realm opener (Map and Spine)."
+        ],
+        [
+          "Upper left",
+          "`BORDERLAND KEEP`; `3/10`; crimson sun banner at bright ruins beside stone bridge, blue stream and path.",
+          "MATCHES THE PLAN: LA1 and ten levels with 3 sample clears (Spine, Shape and Map)."
+        ],
+        [
+          "Upper middle",
+          "`BLACKWOOD WEALD`; `0/10`; crimson sun banner, roots and ruin arch in mist.",
+          "MATCHES THE PLAN: LA2, progression and partly fogged silhouette (Map). CHANGE: make locked versus open unmistakable."
+        ],
+        [
+          "Upper right",
+          "`BLIGHTED MIRE`; `0/10`; crimson sun banner, bare trees and boardwalk with mist.",
+          "MATCHES THE PLAN: LA3 and progress (Map). CHANGE: same clearer lock state."
+        ],
+        [
+          "Lower left",
+          "`SCORCHED WASTES`; `0/10`; crimson sun banner, sand canyon, ruined arch and pillars with mist.",
+          "MATCHES THE PLAN: LA4 and progress (Map). CHANGE: same clearer lock state."
+        ],
+        [
+          "Lower middle",
+          "`FROSTPEAK PASS`; `0/10`; crimson sun banner, snowy ridge, glacial falls, ruin arch and road in mist.",
+          "MATCHES THE PLAN: LA5 and progress (Map). CHANGE: same clearer lock state."
+        ],
+        [
+          "Lower right",
+          "`ASHEN CITADEL`; `0/10`; crimson sun banner, black towers, firelit gate and lava bridge with mist.",
+          "MATCHES THE PLAN: LA6 and progress (Map). CHANGE: same clearer lock state and not the end of the route."
+        ],
+        [
+          "Across map",
+          "Six title plaques, six counters, six near-identical crimson sun flags, connecting bits of road and fog. Later landmarks remain legible. No padlocks, individual stage stops, gold or clear-time panel. No knight marker found in this file, including lower-left crop.",
+          "MATCHES THE PLAN: only lands on realm, road and fog (Map). CHANGE: eight land plaques, counters, banners and landmarks. Idea A calls for each lord's banner; differentiate, or ask whether the sun flag is the player's progress marker. UNKNOWN whether a small knight marker on realm is wanted; brief allows it, Idea A does not require it."
+        ]
+      ],
+      "section": [
+        "Dusk Knight: screen audit outside a run",
+        "World map",
+        "UI12-1: Idea A, wide realm"
+      ]
+    },
+    {
+      "header": [
+        "Where",
+        "MEASURED",
+        "Check"
+      ],
+      "id": "L179",
+      "rows": [
+        [
+          "Top",
+          "`BORDERLAND KEEP`, wax sun and leaves, left-arrow button with unlettered round disk to its left.",
+          "MATCHES THE PLAN: current land and Back (Map). NOT IN ANY PLAN: no readable purpose for the disk. Remove the disk; keep Back."
+        ],
+        [
+          "Winding route from lower left",
+          "`1` low left; `2` above-right of 1; `3` farther right at roughly the same height as 2. Red wax on each, each with a gold tick.",
+          "MATCHES THE PLAN: ten-stage path and three cleared (Map; UI12 brief). Show a tick and `Cleared` in the selected-stage panel when one of these is selected (LR14)."
+        ],
+        [
+          "Lower right of route",
+          "`4` on red wax with orange luminous outline and no tick; a crimson knight on a brown horse with lance, on a round base to its right.",
+          "MATCHES THE PLAN: next stage selected and player marker follows the selected spot in this sample (Map and UI12 brief); marker is not another stage."
+        ],
+        [
+          "Middle of route",
+          "`5` centre, `6` left, `7` above 6, `8` to the right of 7, `9` farther right. All dark seals with one padlock each.",
+          "MATCHES THE PLAN: five visibly locked levels (Map). CHANGE: cover their unreached ground in fog while retaining locks and numbers as redundant cues (Brandon, message 37)."
+        ],
+        [
+          "Top of route at ruin doorway",
+          "`10` on a dark seal with a padlock, sixth locked level.",
+          "MATCHES THE PLAN: tenth stage (Spine); CHANGE: fog here too. PROPOSAL: add lord crest once revealed to show why the last stop is different."
+        ],
+        [
+          "Map ground",
+          "Sunlit stream, bridge, old arches, grass and flower banks; pale dotted path links 1 through 10. No fog on 5 through 10. No realm overview, banners, gold or other region controls.",
+          "MATCHES THE PLAN: familiar Keep ground and one-land scope (Map and UI12 brief). CHANGE: the plan's unreached level fog, not just padlock art."
+        ],
+        [
+          "Lower info panel",
+          "Wax ornament, `LEVEL 4`, `BOSSES`, then `SIEGE-BREAKER OGRE` and `CASTELLAN VANE`.",
+          "CHANGE: for Keep Level 4, name Brigand Quarrelmaster, Giant Battering Rammer and Battlement Gargoyle at 03:30, 07:00 and 10:00 (two digits of minutes, LR502) (`ENEMIES-bosses.md`, §4.1 and schedule §5; times per Spine). Siege-Breaker Ogre is not on that level. Castellan Vane is the Keep's lord at Level 10 only."
+        ],
+        [
+          "Lower panel, stat line",
+          "`LENGTH 10:00` and `BEST TIME 8:21`.",
+          "MATCHES THE PLAN: 10:00 wave length (Spine). CHANGE: before first clear, show `Longest survived` only once a record exists; use `Longest survived 04:30` in the checked post-Abandon proof; after first clear, a tick and `Cleared`. No best time (LR14)."
+        ],
+        [
+          "Bottom",
+          "Gold `START`.",
+          "MATCHES THE PLAN: begin the level flow. Keep the button, and open Loadout before the ride (Systems §11)."
+        ]
+      ],
+      "section": [
+        "Dusk Knight: screen audit outside a run",
+        "World map",
+        "UI12-2: Idea A, Borderland Keep on upright phone"
+      ]
+    },
+    {
+      "header": [
+        "Land and level",
+        "Weapon",
+        "Gold after reveal, per Balance"
+      ],
+      "id": "L199",
+      "rows": [
+        [
+          "Borderland Keep Level 5",
+          "Pyre Nova",
+          "400"
+        ],
+        [
+          "Borderland Keep Level 8",
+          "Rune Stones",
+          "400"
+        ],
+        [
+          "Blackwood Weald Level 3",
+          "Iron Snares",
+          "550"
+        ],
+        [
+          "Blighted Mire Level 3",
+          "Plague Mire",
+          "700"
+        ],
+        [
+          "Scorched Wastes Level 3",
+          "Cinder Hatchets",
+          "850"
+        ],
+        [
+          "Frostpeak Pass Level 3",
+          "Rime Glaive",
+          "1,000"
+        ],
+        [
+          "Ashen Citadel Level 3",
+          "Saint's Ray",
+          "1,150"
+        ],
+        [
+          "Gloaming Glade Level 3",
+          "Storm Falcons",
+          "1,300"
+        ]
+      ],
+      "section": [
+        "Dusk Knight: screen audit outside a run",
+        "World map",
+        "Found-weapon proofs"
+      ]
+    },
+    {
+      "header": [
+        "Where",
+        "MEASURED",
+        "Check"
+      ],
+      "id": "L220",
+      "rows": [
+        [
+          "Top left",
+          "Crimson wax seal and leaves, `CODEX`, gold divider and left arrow.",
+          "MATCHES THE PLAN: UI17-1 navigation shell (Book)."
+        ],
+        [
+          "Top right",
+          "`ARMOURY`, selected gold `BESTIARY`, `ACHIEVEMENTS`.",
+          "MATCHES THE PLAN: three sections; new name instead of Deeds (Book)."
+        ],
+        [
+          "Row 1, left to right",
+          "1: boar with cleaver and round shield; 2: winged stone hound, gold focus border; 3: broad ogre with spiked mace and door shield; 4: hooded crossbowman; 5: animal-headed sapper with lit barrel. Full portraits, no locks or printed names.",
+          "MATCHES THE PLAN: slain EN1 entries (Boar Raider, Gargoyle Hound, Ogre-Knight, Brigand Crossbowman, Siege Sapper). Names here identify the references, not words on the cards (Book; SHEETS-PLAN EN1)."
+        ],
+        [
+          "Row 2, left to right",
+          "1: spiked humanoid with axe; 2: winged crouching creature; 3: bulky hunched brute; 4: cloaked curved-sword fighter; 5: ragged clawed creature. Every card has a lower-right padlock, none a label.",
+          "MATCHES THE PLAN: unrevealed shapes and locks (Book). UNKNOWN which designs the silhouettes intend. Do not canonize them from their edges."
+        ],
+        [
+          "Row 3, left to right",
+          "1: horned staff bearer; 2: four-legged wolf-like animal; 3: rectangular-shield and spear fighter; 4: winged croucher with a long curled tail; 5: low jagged creature with raised tail. Every card has a lower-right padlock, including the last; none a label.",
+          "MATCHES THE PLAN: unrevealed shapes and locks (Book). UNKNOWN exact identities. The README fault about a blank last card refers to an earlier take."
+        ],
+        [
+          "Right edge",
+          "Slim scroll track with a gold thumb near top.",
+          "MATCHES THE PLAN: continues below; 15 visible slots, not 15 enemies in the game (Drawing brief, UI15)."
+        ]
+      ],
+      "section": [
+        "Dusk Knight: screen audit outside a run",
+        "Codex and Achievements",
+        "UI15-1: Bestiary grid"
+      ]
+    },
+    {
+      "header": [
+        "Where",
+        "MEASURED",
+        "Check"
+      ],
+      "id": "L233",
+      "rows": [
+        [
+          "Top",
+          "`CODEX`, divider, left arrow, `ARMOURY`, selected gold `BESTIARY`, `ACHIEVEMENTS`; no wax on header itself.",
+          "MATCHES THE PLAN: same tabs as UI15-1 (Book), still UI17-1."
+        ],
+        [
+          "Left portrait",
+          "Horned, winged stone hound with lit eyes, flagstones, ruined arches and bridge in background.",
+          "MATCHES THE PLAN: the slain creature's painting in its land (Book, Drawing brief EN1-2 and LA1)."
+        ],
+        [
+          "Right, heading",
+          "Wax and leaves, `GARGOYLE HOUND`, gold rule, `BORDERLAND KEEP`.",
+          "MATCHES THE PLAN: name and land (Book; SHEETS-PLAN EN1)."
+        ],
+        [
+          "Right, body",
+          "`It was carved to guard the gate. When it shakes off rain, the drops chip flagstones.`",
+          "MATCHES THE PLAN: two lively sentences before the data (Book). Sample lore, not a confirmed game event."
+        ],
+        [
+          "Right, below lore",
+          "`SLAIN 37`.",
+          "MATCHES THE PLAN: tally slayings, not simple encounters (Book). 37 is a sample."
+        ],
+        [
+          "Right, footer",
+          "`HEALTH 80`, `DAMAGE 12`, `SPEED 1.4`, separated by gold rules.",
+          "CHANGE: use class words, not raw values. For the base Gargoyle Hound: `HEALTH LIGHT`, `DAMAGE HIT`, `SPEED RUN`; optionally note `GRAZE ON BODY TOUCH` in attack detail (Spine classes; `ENEMIES-rosters.md`, Borderland Keep, Gargoyle Hound). The picture's units are UNKNOWN; do not use them to set balance."
+        ]
+      ],
+      "section": [
+        "Dusk Knight: screen audit outside a run",
+        "Codex and Achievements",
+        "UI15-2: Gargoyle Hound entry"
+      ]
+    },
+    {
+      "header": [
+        "Land page",
+        "Rule to name",
+        "Teaching enemies in Levels 1, 2 and 3",
+        "Short lesson the page should make clear"
+      ],
+      "id": "L248",
+      "rows": [
+        [
+          "Borderland Keep",
+          "Plain roles",
+          "Base enemy lessons only",
+          "This land teaches the base enemies. It has no local rule."
+        ],
+        [
+          "Blackwood Weald",
+          "Briar Snags",
+          "Briar Thrall, Thorn Archer, Bramble Pod",
+          "The marked roots slow the rider without doing damage; keep a clear path out."
+        ],
+        [
+          "Blighted Mire",
+          "Lingering Bile",
+          "Marsh Leech, Venom Toad, Bloat Corpse",
+          "An attack can leave a second, separately warned patch; watch both boundaries."
+        ],
+        [
+          "Scorched Wastes",
+          "Sand Ridges",
+          "Jackal Raider, Sandstone Golem, Dune Scorpion",
+          "Certain strikes raise a warned ridge. Ride around an end or put it between the rider and a bolt."
+        ],
+        [
+          "Frostpeak Pass",
+          "Shatter Shards",
+          "Snow Stalker, Rime Javelineer, Shatter Wisp",
+          "Leave an angled exit after the first attack passes; shards can follow."
+        ],
+        [
+          "Ashen Citadel",
+          "Cinder Fall",
+          "Hellhound, Obsidian Knight, Iron Juggernaut",
+          "Ride past the fall and return for gems after the separate ember warning."
+        ],
+        [
+          "Gloaming Glade",
+          "Fae Glamour",
+          "Gloam Hound, Will-o'-Wisp, Glamour Changeling",
+          "A carrier can step through to a standing copy, then telegraph from its real new position. Dissolve the copy with a hit or ride through it, or circle to keep both on one side (LR55)."
+        ],
+        [
+          "Highdawn Terrace",
+          "Geometric Formation",
+          "Marble Acolyte, Choir Cantor, Dawn Lancer",
+          "Read the lanes and gaps between straight files and separate charges."
+        ]
+      ],
+      "section": [
+        "Dusk Knight: screen audit outside a run",
+        "Codex and Achievements",
+        "Bestiary land pages, lords and elites"
+      ]
+    },
+    {
+      "header": [
+        "Detail proof",
+        "What to show"
+      ],
+      "id": "L261",
+      "rows": [
+        [
+          "Ironclad Captain",
+          "Borderland Keep; blackened plate, plumed helm, torn crimson cloak and kite shield (EN3-1). Use the two-sentence roster entry, then Elite health, Heavy cleave, Hit contact and Walk. Name Shield-Wall Rally and Heavy Cleave; the open shield after the cleave is the rider's chance to strike. Use the revealed portrait only in a state that has killed him."
+        ],
+        [
+          "Castellan Vane",
+          "Borderland Keep lord, EN6 take 2. Phase I: full helm and blue plume, Gate Sweep. Phase II: open face and shortened crest, Pike Wall. Phase III: bare grey head and broken hooked halberd, Banner Reversal and Last Gate. Show a silhouette before Vane has fallen, then the phases in a separate earned proof."
+        ]
+      ],
+      "section": [
+        "Dusk Knight: screen audit outside a run",
+        "Codex and Achievements",
+        "Bestiary land pages, lords and elites"
+      ]
+    },
+    {
+      "header": [
+        "Where",
+        "MEASURED",
+        "Check"
+      ],
+      "id": "L268",
+      "rows": [
+        [
+          "Header",
+          "Left-arrow button, crimson wax seal and leaves, `ACHIEVEMENTS`, completion `12/40` at right. No tabs on this page.",
+          "MATCHES THE PLAN: name, progress and UI17-1. CHANGE for this view: the Systems proposal has nine Achievements, not a forty-row list. Under B the Codex tab opens this page."
+        ],
+        [
+          "Row 1",
+          "Skulls, `SLAY 1,000 FOES`, filled gold bar, tick and `DONE`; wooden and gold chest reward image.",
+          "MATCHES THE PLAN in kind: lifetime kills and a reward preview. CHANGE: Slayer of Hosts counts 250,000 lifetime true kills and grants Galaxy dye, not a chest (Systems D43; Balance D42)."
+        ],
+        [
+          "Row 2",
+          "Crown, `BEAT 3 LORDS`, blue bar about two-thirds, `2/3`; blue powder bowl and blue cloth reward image.",
+          "MATCHES THE PLAN in kind: progress towards a dye. CHANGE: Unbroken Oath tracks all eight different lords beaten without having used a Revive on those runs; the reward is Obsidian Ember dye (Systems D43)."
+        ],
+        [
+          "Row 3",
+          "Slashed red heart, `NO HEALING LORD`, empty bar, `0/1`; dark armour reward with a padlock.",
+          "CHANGE: the current Unscathed goal is to win a level without taking a hit. A hit blocked by Iron Bulwark does not count. Award Winged Helm on settlement (Systems D43)."
+        ],
+        [
+          "Row 4",
+          "Smith's hammer, sparks and anvil, `SHARPENED STEEL`, gold bar roughly half, `5/10`; gold-edged card frame.",
+          "NOT IN ANY PLAN as a current goal or reward. CHANGE: use Forge Master if preserving the smith motif: evolve all 18 different weapons for Crown of Swords (Systems D43)."
+        ],
+        [
+          "Row 5",
+          "Mounted-world theme shown as a standing caped knight before sunrise, `TRAILBLAZER`, blue bar a bit over half, `6/10`; red-and-gold sunburst banner.",
+          "NOT IN ANY PLAN as a current goal or reward. CHANGE: use Rider of Every Beast for a mount-related goal: clear lord levels while riding nine distinct mounts, including Destrier, for Gravewarden. Count the ride's `mount_used_id`, not the mount awarded by the lord (LR84)."
+        ]
+      ],
+      "section": [
+        "Dusk Knight: screen audit outside a run",
+        "Codex and Achievements",
+        "UI15-3: Achievements"
+      ]
+    },
+    {
+      "header": [
+        "Task to show",
+        "Count or condition",
+        "Reward to paint"
+      ],
+      "id": "L279",
+      "rows": [
+        [
+          "Forge Master",
+          "Evolve each of the 18 different weapons.",
+          "Crown of Swords (CO2-2)"
+        ],
+        [
+          "Bound in Union",
+          "Make each of the six different fusions.",
+          "Sunward Paladin (CO10-2)"
+        ],
+        [
+          "Unscathed",
+          "Win a level without taking a hit; a hit fully blocked by Iron Bulwark does not count.",
+          "Winged Helm (CO2-1)"
+        ],
+        [
+          "All Six Ablaze",
+          "Show all six mutation lines at stage 3 in the same run (Balance: `achievement_all_lines_count` = 6).",
+          "Dragonslayer (CO10-1)"
+        ],
+        [
+          "Rider of Every Beast",
+          "Clear any lord level while riding each of the nine mounts, including the starter Destrier. Count distinct `mount_used_id` values on committed Clears; replaying a lord on a different mount counts, and an awarded mount does not count until ridden on a Clear (LR84).",
+          "Gravewarden (CO10-3)"
+        ],
+        [
+          "Dawnbringer",
+          "Clear all 80 levels.",
+          "Crowned Marshal (CO2-3)"
+        ],
+        [
+          "Slayer of Hosts",
+          "Defeat 250,000 enemies in total (Balance: `achievement_kill_total` = 250,000 true kills, excluding helpers and scripted clearing).",
+          "Galaxy dye (CO13-1, CO13-2)"
+        ],
+        [
+          "Keeper of the Bestiary",
+          "Slay every one of the 176 named Bestiary bodies once, excluding alternate forms and phases (LR65).",
+          "Many-coloured dye (CO13-3, CO13-4)"
+        ],
+        [
+          "Unbroken Oath",
+          "Defeat each of the eight lords without using a Revive in those runs.",
+          "Obsidian Ember dye (CO13-5, CO13-6)"
+        ]
+      ],
+      "section": [
+        "Dusk Knight: screen audit outside a run",
+        "Codex and Achievements",
+        "UI15-3: Achievements"
+      ]
+    },
+    {
+      "header": [
+        "Where",
+        "MEASURED",
+        "Check"
+      ],
+      "id": "L295",
+      "rows": [
+        [
+          "Top",
+          "`CODEX`, gold divider, gold active `ARMOURY`, `BESTIARY`, `DEEDS`. No back arrow; old UI1-1 kit, not UI17-1.",
+          "MATCHES THE PLAN: Codex with Armoury and Bestiary (Book). CHANGE: `ACHIEVEMENTS`, Back and same picked template as UI15."
+        ],
+        [
+          "Left, row 1",
+          "Five icon tiles: glowing selected sword; lance with red pennant; gold-framed spiked flail; bow; red-framed flaming orb. No text, prices or padlocks in this row.",
+          "MATCHES THE PLAN: Greatsword, Knight's Lance, Spiked Flail, Longbow and Fireball all exist. Fireball belongs here, not as a starter. CHANGE: remove unexplained rim colours; state uses an explicit focus cue or label, never a meaningful card border (LR8)."
+        ],
+        [
+          "Left, rows 2, 3 and 4",
+          "Five empty frames with a padlock in each row, 15 locks and no names or silhouettes. No scrollbar.",
+          "MATCHES THE PLAN: locked entries and discoverable index (SHEETS-PLAN UI7; Unlocks). CHANGE: four clear sections for 18 weapons, 18 evolved forms, 12 relics and six fusions. The 20 visible positions are not the planned roster."
+        ],
+        [
+          "Right, top",
+          "Gold parchment sword card and `GREATSWORD` header with gold rule.",
+          "MATCHES THE PLAN: selected weapon detail (Book; `weapons_relics_mutations_v2.md`, weapon 1)."
+        ],
+        [
+          "Right, upper recipe",
+          "Sword `GREATSWORD` plus stone `WHETSTONE`, right arrow to `CRIMSON OATH` sword in gold frame.",
+          "MATCHES THE PLAN: correct recipe (Spine; weapon file). CHANGE: show rank 5 Greatsword, matching relic and next chest. Do not read the plus sign as an immediate craft button."
+        ],
+        [
+          "Right, lower recipe",
+          "Pennanted `KNIGHT'S LANCE` plus shield `IRON BULWARK`, right arrow to `UNBROKEN CHARGE` icon with small gold cross on shield.",
+          "MATCHES THE PLAN: correct fusion parents and result (weapon file). CHANGE: show the two maxed weapons and current fusion unlock condition; put the recipe under a Fusions view or the related entries so it is not mistaken for another Greatsword recipe."
+        ],
+        [
+          "Right, bottom",
+          "Padlock, divider and `CLEAR LEVEL 8`; doesn't name an item or a land.",
+          "MATCHES THE PLAN in kind: unlock-by-play hint (PLAN.md, Nov 27 around 6:05 PM MT). NOT IN ANY PLAN as drawn: UNKNOWN whose unlock it describes. Earlier Unlocks option 1 has a level 8 reveal in the Keep, not a generic lock on Greatsword or this fusion. Ask for a named item, land and condition; don't make it a new rule."
+        ]
+      ],
+      "section": [
+        "Dusk Knight: screen audit outside a run",
+        "Codex and Achievements",
+        "UI7-1: old Codex, Armoury open"
+      ]
+    },
+    {
+      "header": [
+        "Where",
+        "MEASURED",
+        "Check"
+      ],
+      "id": "L315",
+      "rows": [
+        [
+          "Top",
+          "`LOADOUT`, long gold rules with diamonds. Old UI1-1 kit, no wax-and-leaf header.",
+          "MATCHES THE PLAN: screen after Level Select (Menu). CHANGE: update to UI17-1."
+        ],
+        [
+          "Left",
+          "Large crimson knight with gold-trimmed silver plate, plume, sunburst cape, lance and a brown horse with caparison; round stone preview plinth.",
+          "MATCHES THE PLAN: large equipped preview on selection (SHEETS-PLAN UI6). CHANGE: the image holds a lance while `GREATSWORD` is selected; pose it with the selected weapon."
+        ],
+        [
+          "Right, first selector",
+          "`RIDER`, `CRIMSON KNIGHT`; three portraits: active gold-edged crimson plume, plain silver helm with blue cloth, gold winged helm. No price or lock on any.",
+          "MATCHES THE PLAN: previews rider/cosmetic choice (SHEETS-PLAN UI6). UNKNOWN whether old portraits are intended as cosmetics or distinct riders. Draw them as owned armour looks, not classes or extra stats (Cosmetics)."
+        ],
+        [
+          "Right, second selector",
+          "`MOUNT`, `DESTRIER`; six tiles: selected brown horse, silver-grey wolf, brown bear, then three dark outlines, each with a padlock. No unlock text.",
+          "MATCHES THE PLAN in kind: choice of mount (Spine). CHANGE: support all nine mounts, including Land 7's White Hart (MO15-1, the working picture, LR233; cosmetic look, same stats). Use War Wolf for mount MO4-1 (LR16), ivory War Bear instead of brown, and name the lord on locks. UNKNOWN: the three silhouettes are unnamed."
+        ],
+        [
+          "Right, third selector",
+          "`STARTER`, `GREATSWORD`; highlighted sword without price, pennanted lance with coin `200`, spiked flail with coin `200`, bow with coin `200`, flaming orb with neither coin nor lock. The other four have icons only, no printed names.",
+          "MATCHES THE PLAN: Greatsword free, three other non-magic starters for earned gold (Systems §10). CHANGE: omit Fireball from starter choice. Show `OWNED` or unlock status, with a `BUY` action and the same confirm box as Store for a purchasable locked weapon (LR5). Prices per `BALANCE.md`, not a per-ride amount."
+        ],
+        [
+          "Right, comparison strip",
+          "`DAMAGE 24`, `RANGE 3` and green up arrow, `SPEED 100`.",
+          "NOT IN ANY PLAN as an agreed Loadout comparison or scale; sample figures. What changes and what do units mean? PROPOSAL: if kept, attach damage, reach and speed to the weapon only and name comparison baseline. Mount and armour choices never add stat bonuses."
+        ],
+        [
+          "Lower right, left of action",
+          "Three connected fleur-de-lis wax seals: red with black diagonal slash, red with gold glow, grey with padlock. No stage numbers or words.",
+          "NOT IN ANY PLAN: three unasked-for seals (Round 3 README). Remove all three."
+        ],
+        [
+          "Lower right",
+          "Gold `RIDE OUT`.",
+          "MATCHES THE PLAN: final action entering the run (Menu)."
+        ]
+      ],
+      "section": [
+        "Dusk Knight: screen audit outside a run",
+        "Loadout and Stable",
+        "UI6-2: old Loadout"
+      ]
+    },
+    {
+      "header": [
+        "Where",
+        "MEASURED",
+        "Check"
+      ],
+      "id": "L332",
+      "rows": [
+        [
+          "Top",
+          "`STABLE`, `DESTRIER`, gold rules and diamonds. Old UI1-1, not UI17-1.",
+          "MATCHES THE PLAN: Stable and default horse (Spine). CHANGE: new kit and Back."
+        ],
+        [
+          "Left",
+          "One horse, bay-brown Destrier with face plate, chest plate, crimson and gold saddle cloth, fiery orange mane, tail and hoof outlines; wooden stall, lantern and straw. No other mount or mount silhouette.",
+          "MATCHES THE PLAN: bay horse is first, stall preview, Fire hooves/trail and Steel armour are viable in a stack (Spine). CHANGE: remove flames from mane and tail; those belong to Storm's look. Steel leaves the head clear for Frost. Here no clear frosted breath or Holy halo appears despite lit dots in those rows."
+        ],
+        [
+          "Right row 1",
+          "Shield icon, `IRONCLAD`, gold/gold/empty dots.",
+          "MATCHES THE PLAN: Steel and three-stage tracker (Spine). CHANGE: Ironclad is specifically Stage 3 under the proposed names; Stage 2 as shown would be War Barding. Use line name Steel, then stage name."
+        ],
+        [
+          "Right row 2",
+          "Fire icon, `EMBERBORN`, gold/gold/gold.",
+          "MATCHES THE PLAN: Fire line has three stages. CHANGE: proposed names Ember Hooves, Blazing Hooves, Scorched Earth; fire only at hooves/ground (Spine)."
+        ],
+        [
+          "Right row 3",
+          "Snowflake, `RIMEBORN`, `NEXT: 2 FROST`, gold/empty/empty.",
+          "CHANGE: Frost Breath, Rime Horns, Winter Crown are the proposed stages; next is a Frost weapon reaching rank 3, not two Frost weapons (Spine)."
+        ],
+        [
+          "Right row 4",
+          "Lightning bolt, `STORMBORN`, empty/empty/empty.",
+          "MATCHES THE PLAN in kind: Storm stage track. CHANGE: Static Charge, Stormcrest, Living Lightning (Spine)."
+        ],
+        [
+          "Right row 5",
+          "Gold sun, `HALOED`, gold/empty/empty.",
+          "MATCHES THE PLAN in kind: Holy. CHANGE: Halo, Wings of Light, Radiant Glory (Spine); show the promised first-stage halo if it is active in the preview."
+        ],
+        [
+          "Right row 6",
+          "Green droplet, `BLIGHTBORN`, empty/empty/empty.",
+          "MATCHES THE PLAN in kind: Blight. CHANGE: Blight Veins, Plague Hide, Blightborn. Blightborn is Stage 3, not the main row title (Spine). The six rows are six elements, so that count stays six."
+        ],
+        [
+          "Lower right",
+          "Gold plaque, coin stack and `1,284`; no purchase word or price.",
+          "NOT IN ANY PLAN as a Stable control; the same value was noted in Round 3 README. Remove the button-shaped wallet from this preview so it cannot read as a mount purchase. Mounts are earned only under the current plan. (Read with rule WL of Nov 30, 2026: the wallet shows on the Stable as the coin pill in the header bar; this line judges the gold plaque at the lower right, which stays out.)"
+        ]
+      ],
+      "section": [
+        "Dusk Knight: screen audit outside a run",
+        "Loadout and Stable",
+        "UI8-1: old Stable"
+      ]
+    },
+    {
+      "header": [
+        "Where",
+        "MEASURED",
+        "Check"
+      ],
+      "id": "L354",
+      "rows": [
+        [
+          "Top",
+          "`OUTFITTER`; gold active `ARMOUR`, `DYES`, `BANNERS`, `CARD FRAMES`; coin stack `1,240`; no Back. All in old UI1-1.",
+          "MATCHES THE PLAN in kind: dedicated looks view. CHANGE: UI17-1, Back to Loadout, and Horse Cloth. This Outfitter is for wearing looks; Store now owns buying (Systems §10 and §11)."
+        ],
+        [
+          "Grid row 1, col 1",
+          "Battlement helm, crimson cape with white trim, selected gold frame, coin `600`.",
+          "MATCHES THE PLAN in kind: priced armour and clear selection (Cosmetics, Unlocks)."
+        ],
+        [
+          "Grid row 1, col 2",
+          "Green antlered helm, red cape, coin `600`.",
+          "MATCHES THE PLAN in kind: priced armour; UI16-2 has 900 for the similar set, neither amount is settled."
+        ],
+        [
+          "Grid row 1, col 3",
+          "Steel helm with dark fan crest, crimson cape, coin `600`.",
+          "MATCHES THE PLAN in kind: priced armour."
+        ],
+        [
+          "Grid row 1, col 4",
+          "Gold plate, pointed helm, crimson plume and cape, coin `600`.",
+          "MATCHES THE PLAN in kind: priced armour."
+        ],
+        [
+          "Grid row 2, col 1",
+          "Silver plate, white fur shoulder and trimmed crimson cape, `OWNED`.",
+          "MATCHES THE PLAN: ownership state and preview (Cosmetics, Unlocks)."
+        ],
+        [
+          "Grid row 2, col 2",
+          "Tall gold spiked helm, dark metal and crimson cape, coin `600`.",
+          "MATCHES THE PLAN in kind: priced armour."
+        ],
+        [
+          "Grid row 2, col 3",
+          "Icy fur and silver plate, blue plume and cape, padlock, scroll and `DEED ONLY`.",
+          "MATCHES THE PLAN: a play-only lock may be shown beside paid stock (Unlocks). CHANGE: `ACHIEVEMENT`, with exact requirement; confirm whether this look is achievement-gated rather than a landscape purchase."
+        ],
+        [
+          "Grid row 2, col 4",
+          "Fiery orange plume and cape shapes over dark gold and steel, coin `600`.",
+          "MATCHES THE PLAN in kind: priced armour. CHANGE if it is active fire: cosmetics must not imitate the weapon-caused mutation or hide the knight. A painted ember-coloured textile is different."
+        ],
+        [
+          "Grid row 3, col 1",
+          "Blue plume, silver plate and lightning-like blue cape, padlock, scroll and `DEED ONLY`.",
+          "MATCHES THE PLAN: play-only item. CHANGE: `ACHIEVEMENT` plus actual condition; reserve active Storm effects for their mechanic."
+        ],
+        [
+          "Grid row 3, col 2",
+          "Gold sun-rays helm, pale gold-and-white cape, `OWNED`.",
+          "MATCHES THE PLAN in kind: owned armour."
+        ],
+        [
+          "Grid row 3, col 3",
+          "Green plumed, torn-cape rider and dark metal, padlock, scroll and `DEED ONLY`.",
+          "MATCHES THE PLAN: play-only item. CHANGE: `ACHIEVEMENT` and actual condition."
+        ],
+        [
+          "Grid row 3, col 4",
+          "Blue-grey plumed rider, torn grey cape and silver metal, coin `600`.",
+          "MATCHES THE PLAN in kind: priced armour."
+        ],
+        [
+          "Right preview",
+          "The selected first rider enlarged on brown horse and stone turntable. Two curved arrows.",
+          "MATCHES THE PLAN: full look preview (Systems §10; SHEETS-PLAN UI8). Move the purchase version to the B Store; keep this preview for equipping. The draft does not show how the arrows move through angles."
+        ],
+        [
+          "Lower right",
+          "Gold `BUY 600` button with no coin on it.",
+          "CHANGE: move purchase to the B Store; for an owned look this action is `EQUIP`. The Store action is `BUY` with coin and price (LR5)."
+        ]
+      ],
+      "section": [
+        "Dusk Knight: screen audit outside a run",
+        "Outfitter and Store",
+        "UI8-2: old Outfitter"
+      ]
+    },
+    {
+      "header": [
+        "Where",
+        "MEASURED",
+        "Check"
+      ],
+      "id": "L376",
+      "rows": [
+        [
+          "Header",
+          "Gold left arrow, crimson sun and paired leaves, `STORE`, coin stack `1,240`.",
+          "MATCHES THE PLAN for A: one Store directory, UI17-1, wallet not a checkout (Menu; Drawing brief)."
+        ],
+        [
+          "Upper left card",
+          "Silver/gold sunburst breastplate and crimson cape on a stand, gold `OUTFITTER`.",
+          "MATCHES THE PLAN for A: route to cosmetics (Menu)."
+        ],
+        [
+          "Upper right card",
+          "Brown horse in a wooden stall with crimson and gold cloth and a lantern; flaming mane and tail; gold `STABLE`.",
+          "MATCHES THE PLAN for A: Stable door, no sale (Menu). CHANGE: use plain Destrier, or actual Fire hooves/trail and Storm mane/tail. This picture combines the wrong flame placement with the horse."
+        ],
+        [
+          "Lower left card",
+          "Open book (left page winged dragon drawing, right page plant branch and grey stone, small penlike streaks not legible as words), red bookmark; gold `CODEX`.",
+          "MATCHES THE PLAN for A: Codex door (Menu). The painted decorations do not add ingredients or a creature rule. UNKNOWN whether the pen marks have any intended wording."
+        ],
+        [
+          "Lower right card",
+          "Gold helm medallion with leaves and red ribbon, `ACHIEVEMENTS`.",
+          "MATCHES THE PLAN for A: renamed doorway (Menu and Book)."
+        ],
+        [
+          "Whole directory",
+          "Four panels; no prices, shopping button, tabs, locks, progress numbers other than wallet or cash symbols.",
+          "MATCHES THE PLAN for a directory (Drawing brief UI16-1), not for a shop."
+        ]
+      ],
+      "section": [
+        "Dusk Knight: screen audit outside a run",
+        "Outfitter and Store",
+        "UI16-1: layout A, Store directory"
+      ]
+    },
+    {
+      "header": [
+        "Where",
+        "MEASURED",
+        "Check"
+      ],
+      "id": "L391",
+      "rows": [
+        [
+          "Header",
+          "Left arrow, crimson wax and gold leaves, `STORE`, coin stack `1,240` to right. UI17-1.",
+          "MATCHES THE PLAN for B: dedicated gold-only shop (Menu)."
+        ],
+        [
+          "Top tab row",
+          "`WEAPONS`, gold active `ARMOUR`, `DYES`, `BANNERS`, `CARD FRAMES`.",
+          "MATCHES THE PLAN for five of B's six tabs. CHANGE: add `HORSE CLOTH` (LR7); no Stable or Codex doors in Store."
+        ],
+        [
+          "Grid upper left",
+          "Selected frame, mounted battlement-helm rider, `BORDERLAND KEEP`, coin `600`.",
+          "MATCHES THE PLAN after the Keep's lord is beaten. CHANGE in the shared Level 4 save: show locked until Castellan Vane is beaten. Price per Balance, not the draft 600."
+        ],
+        [
+          "Grid upper right",
+          "Antlered green armour on horse, `BLACKWOOD WEALD`, coin `900`.",
+          "MATCHES THE PLAN after the Weald's lord is beaten. CHANGE in the shared Level 4 save: show locked until the Horned Warden is beaten. Price per Balance, not the draft 900."
+        ],
+        [
+          "Grid lower left",
+          "Fur-trimmed mounted rider, `BLIGHTED MIRE`, `OWNED`.",
+          "MATCHES THE PLAN as an ownership label. CHANGE in the shared Level 4 save: this land armour is locked until the Drowned Baron is beaten. To show `OWNED`, use a look available earlier that this save actually owns."
+        ],
+        [
+          "Grid lower right",
+          "Mounted rider in frost-blue cloth and plume, `FROSTPEAK PASS`, padlock and `ACHIEVEMENT`.",
+          "CHANGE: this is land armour and goes on sale after the player beats that land's lord (Systems §10). State the Winter Sovereign clear requirement, then the gold price per `BALANCE.md`. Reserve `ACHIEVEMENT` for an actual reward with a named task."
+        ],
+        [
+          "Right",
+          "Large mounted Borderland Keep armour preview with a lance, round stone stand and two gold curved arrows.",
+          "MATCHES THE PLAN: turning plinth preview before gold purchase (Systems §10). The draft does not prove what angles or controller actions work. No paid rotation."
+        ],
+        [
+          "Lower right",
+          "Gold `EXCHANGE`, coin stack and `600`.",
+          "CHANGE: `BUY` with coin and price (LR5; price per `BALANCE.md`). The coin stays. No currency sign, cash, gem totals, checkout bundle or randomness."
+        ],
+        [
+          "Left grid edges",
+          "Four items; no scroll bar, page marks, count or continuation.",
+          "CHANGE: expose page/scroll cue for the 18 in this category (Cosmetics) and allow a large preview rather than cramming every tile into this screen."
+        ]
+      ],
+      "section": [
+        "Dusk Knight: screen audit outside a run",
+        "Outfitter and Store",
+        "UI16-2: layout B, Store with tabs"
+      ]
+    },
+    {
+      "header": [
+        "Where",
+        "MEASURED",
+        "Check"
+      ],
+      "id": "L413",
+      "rows": [
+        [
+          "Left, upper panel",
+          "Dark iron bevels, corner studs, gold border, crimson pointed-sun wax seal and gold leaves; `ROUGELITE`, diamond rule, `Choose your fate`.",
+          "MATCHES THE PLAN: the material and red seal Brandon picked (message 37). CHANGE: `DUSK KNIGHT`. NOT IN ANY PLAN as live copy: the tagline is only swatch text; should it become real?"
+        ],
+        [
+          "Left, within upper panel",
+          "Gold `Begin Run` button, slate `Armoury` button.",
+          "MATCHES THE PLAN as primary and secondary styles (kit). CHANGE if shown as live hierarchy: menu's main actions are Resume, Level Select and Upgrades, and Armoury lives under Codex in B (Menu)."
+        ],
+        [
+          "Left, lower panel",
+          "Separate dark and gold example, red wax and leaves, `Blackwood Weald`, gold rule, `Ride into darkness.`",
+          "MATCHES THE PLAN: LA2 name and visual rule (Spine). NOT IN ANY PLAN as live copy: sample flavour line; keep only if intended."
+        ],
+        [
+          "Top right",
+          "Red bar with `120 / 150`, dark unfilled end, gold accent, and below it a thin blue bar partly filled with right badge `Level 12`.",
+          "MATCHES THE PLAN: numeric health and in-run XP styling (Spine, One run). `Level 12` is experience in a run, not account level; name that in this reference if shown apart from the HUD."
+        ],
+        [
+          "Right, first slot row",
+          "Six slots: sword, pennanted lance, four empty. First border gold-toned, second silver-toned. No ranks printed.",
+          "MATCHES THE PLAN: 6 weapon slots (Spine, play-review setting). Not six lands or two initial weapons."
+        ],
+        [
+          "Right, second slot row",
+          "Six slots: grey Whetstone, gold spur icon, four empty. First two rims warmed gold. No ranks printed.",
+          "MATCHES THE PLAN: 6 relic slots (Spine). CHANGE: remove unexplained outline colours in both rows. Card borders carry no state or rarity meaning (LR8); use labels, rank pips or a distinct focus cue where relevant."
+        ],
+        [
+          "Lower middle",
+          "Gold parchment sword card and red seal; `Greatsword`, `Damage +15%`.",
+          "MATCHES THE PLAN: weapon card style. NOT IN ANY PLAN as a confirmed buff: `+15%` is swatch text, not a set rank value. Use a real card example once balance supplies one."
+        ],
+        [
+          "Lower right, upper detail",
+          "Grey stone icon, divider, dark panel `Whetstone`, `Crit +8%`.",
+          "CHANGE: Whetstone is Damage, not Crit (`weapons_relics_mutations_v2.md`, relic table; Starters). Sample value not a rule."
+        ],
+        [
+          "Lower right, first balance",
+          "Gold coin stack, `1,284`.",
+          "MATCHES THE PLAN: one earned-gold balance (Spine)."
+        ],
+        [
+          "Lower right, second balance",
+          "Separate framed blue faceted gem, `36`.",
+          "CHANGE: reads as a second wallet next to gold; remove. Experience already has a bar, and in-run XP pickups are not currency (Spine)."
+        ]
+      ],
+      "section": [
+        "Dusk Knight: screen audit outside a run",
+        "Kit and app icon",
+        "UI17-1: the chosen kit swatch"
+      ]
+    },
+    {
+      "header": [
+        "Where",
+        "MEASURED",
+        "Check"
+      ],
+      "id": "L430",
+      "rows": [
+        [
+          "Inside rounded square, upper left",
+          "Strong crimson plume and gold plume band. Blue-black field around its right edge.",
+          "MATCHES THE PLAN: readable silhouette and crimson identity (SHEETS-PLAN UI9 and PLAN.md icon pick)."
+        ],
+        [
+          "Inside icon, centre to right",
+          "Close silver knight helmet, gold trim and warm slit, round bolts, perforated face plate, cool rim light.",
+          "MATCHES THE PLAN: head fills the crop, rather than a tiny horse and rider (PLAN.md; Round 4 Answers §2)."
+        ],
+        [
+          "Inside icon, lower left",
+          "Crimson cloak and a gold sunburst at the shoulder.",
+          "MATCHES THE PLAN: knight's own heraldry; no wordmark to become stale."
+        ],
+        [
+          "Four corners and outer rim of clean PNG",
+          "Clean original (`references/drafts/round-3/clean/Rouge lite Game - Round 3 UI9-4 - Clean - 1254x1254.png`, 1254 by 1254 RGB PNG) has rounded corners painted in at radius about 296 px (23.6 percent of icon width, diagonal inset 86 to 87 px): 75,329 pixels (4.79 percent of the square) in the four 320 by 320 corners plus a 1 to 2 px outer rim are flat mid-grey (`#797773`), slicing across the crimson plume (upper left), crimson cloak, gold pauldron trim and steel shoulder plate (lower left), and lower cloak fold (lower right). Review caption `UI9-4` sits only on the 1254 by 1404 sheet tile, not on the clean PNG.",
+          "CHANGE (corner edit): stores and web manifests require an unmasked full square (`research/round6/ui9_4_icon_corners_and_masks.jpg`). Inside the centered 40 percent radius maskable safe circle (radius 501.6 px from `(627, 627)`), 100 percent of the helmet, visor (31.5 percent), chin (33.7 percent), glowing eye slit (17.8 percent) and gold plume clasp (32.6 percent) already fit (`MEASURED`)."
+        ]
+      ],
+      "section": [
+        "Dusk Knight: screen audit outside a run",
+        "Kit and app icon",
+        "UI9-4: chosen app icon"
+      ]
+    },
+    {
+      "header": [
+        "Picture",
+        "Kit",
+        "Verdict"
+      ],
+      "id": "L445",
+      "rows": [
+        [
+          "UI10-1",
+          "UI17-1",
+          "Keep as A computer comparison. Do not redraw."
+        ],
+        [
+          "UI10-2",
+          "UI17-1",
+          "Keep as A upright phone comparison. Do not redraw."
+        ],
+        [
+          "UI10-3",
+          "UI17-1",
+          "Redraw B, the approved computer menu (LR123)."
+        ],
+        [
+          "UI10-4",
+          "UI17-1",
+          "Redraw B, the approved upright phone menu (LR123)."
+        ],
+        [
+          "UI11-3",
+          "UI17-1",
+          "Draw again. Keep the forge."
+        ],
+        [
+          "UI12-1",
+          "UI17-1",
+          "Draw again in picked Idea A. Widen the realm from six to eight lands."
+        ],
+        [
+          "UI12-2",
+          "UI17-1",
+          "Draw again in picked Idea A. Add fog and correct the Level 4 panel."
+        ],
+        [
+          "UI15-1",
+          "UI17-1",
+          "Keep as grid reference. Expand the data behind it; do not try to show the entire Bestiary at once."
+        ],
+        [
+          "UI15-2",
+          "UI17-1",
+          "Keep as entry reference. Use roster lore and Spine class words, not raw stats or new creature art."
+        ],
+        [
+          "UI15-3",
+          "UI17-1",
+          "Redraw text and progress states on the existing composition using the nine catalogue tasks and rewards."
+        ],
+        [
+          "UI16-1",
+          "UI17-1",
+          "Keep as A directory comparison. Do not redraw."
+        ],
+        [
+          "UI16-2",
+          "UI17-1",
+          "Use UI40 as the approved Store B reference: six tabs and `BUY` plus coin and price; apply the Round 6 device tests."
+        ],
+        [
+          "UI17-1",
+          "Picked UI17-1",
+          "Keep visual kit. Draw a corrected contents swatch."
+        ],
+        [
+          "UI6-2",
+          "Old UI1-1",
+          "Draw again. Preserve the preview and three choices, correct the counts and old art."
+        ],
+        [
+          "UI7-1",
+          "Old UI1-1",
+          "Draw again. Preserve the recipe layout and join the UI15 shell."
+        ],
+        [
+          "UI8-1",
+          "Old UI1-1",
+          "Draw again. Preserve the stall and large preview."
+        ],
+        [
+          "UI8-2",
+          "Old UI1-1",
+          "Redraw owned-looks Outfitter from Loadout. Keep full preview art; buy looks in B Store. A buyable locked weapon can also be bought in Loadout (LR5), not in Outfitter."
+        ],
+        [
+          "UI9-4",
+          "No interface kit",
+          "Keep art. Fill the four grey corners to a square master (LR159), then export the platform sizes by script."
+        ]
+      ],
+      "section": [
+        "Dusk Knight: screen audit outside a run",
+        "Verdicts for all pictures"
+      ]
+    },
+    {
+      "header": [
+        "Save",
+        "Progress, wallet and equipment",
+        "Screens"
+      ],
+      "id": "L474",
+      "rows": [
+        [
+          "A: early Keep",
+          "Borderland Keep Levels 1 to 3 cleared; Level 4 open and uncleared, Level 5 locked. 4,257 banked to date, 2,260 spent on the first rank of each of the ten upgrades, wallet 1,997. No singles or found weapons owned or revealed, no land armour or lord mount owned. Use Greatsword, Destrier and the default Knight's Plate, Original Colours, Crimson Standard, Standard Frame and Crimson Sunbursts. Codex and Stable gates met.",
+          "Main with Resume, returning Title with Resume, realm and Keep Level 3 to 5 panels, Upgrades, starter Loadout, early Armoury, Stable, Outfitter defaults and Store with locked land armour. Achievements: Dawnbringer 3 of 80, Unbroken Oath 0 of 8, and Rider of Every Beast 0 of 9."
+        ],
+        [
+          "B: later Keep",
+          "Keep Levels 1 to 9 cleared; Level 10 open and uncleared, Vane not beaten and Blackwood Weald fogged. Wallet 4,825 before attempting the lord: 13,885 banked, less 9,060 for ranks. Damage, Health and Pickup range at rank 2; seven other kinds at rank 1. Pyre Nova and Rune Stones revealed and unbought at 400 each. No new mount yet.",
+          "Later map before Vane, named Armoury entries, Weapons tab, found-weapon section of Loadout, buy and refund examples. Achievements: Dawnbringer 9 of 80, Unbroken Oath 0 of 8, and Rider of Every Beast 0 of 9. Use the checked story's later Blackwood Weald Level 10 state for the best-lord bar, not this B baseline."
+        ]
+      ],
+      "section": [
+        "Dusk Knight: screen audit outside a run",
+        "Brief for the painter",
+        "Which save each proof uses"
+      ]
+    },
+    {
+      "header": [
+        "Proof",
+        "Checked values the reference uses"
+      ],
+      "id": "L479",
+      "rows": [
+        [
+          "A, Resume from Title or Main",
+          "`Borderland Keep`, `Level 4`, saved wave time `04:30` (seed 30003). Health 74/110, kills 787, collected run gold 355, rider level 14, three chests; show detailed stats only in the run audit or where the keyed Resume view needs them."
+        ],
+        [
+          "A, ranked build strip",
+          "Weapon row: Greatsword 3, Spiked Flail 2, Fireball 3, Longbow 1, Frost Horn 1, Thunder Bell 1. Relic row: Fletching 2, Barding 1, Grimoire 2, Whetstone 1, two empty slots. An item seen in this strip is not necessarily a bought starter or pool unlock."
+        ],
+        [
+          "A, no record then Abandon",
+          "At the saved checkpoint Level 4 is on its first attempt, so show no earlier `Longest survived` time. Abandon pays `You keep 266 gold. No survival or clear bonuses.` using the checkpoint's exact credited gold and the Balance share of 75%. The displayed run-gold amount is 355; do not calculate from that already rounded display. On Confirm, show `Run abandoned. 266 gold kept.` The wallet is 2,263, Resume disappears and Level 4 now reads `Longest survived 04:30`. On Cancel, wallet, record and Resume remain unchanged."
+        ],
+        [
+          "A, Upgrades and an unavailable purchase",
+          "Damage rank 1 is +8%; rank 2 is +16% at 2,800, with 1,997 available. Pickup range rank 1 is +10%; rank 2 is +20% at 1,600. Confirm Pickup range only in its branch: wallet 397. Undo/reset to the baseline for the other proofs. A baseline free Refund returns 2,260 and leaves 4,257 in the wallet, with the saved ride's own state unchanged."
+        ],
+        [
+          "A, an owned look after buying",
+          "Catalogue's Tourney Champion costs 700 from the start, while all shown land sets remain locked. From A's 1,997 wallet it leaves 1,297; only this purchase branch shows it `OWNED` in Store and equippable in Outfitter. Keep Knight's Plate equipped in baseline A."
+        ],
+        [
+          "B, found-weapon transaction",
+          "In both Store and Loadout show Pyre Nova, coin 400 and the same helper. From 4,825, Confirm leaves 4,425 and adds Pyre Nova to future cards, never to the starter tray. Rune Stones remains revealed and unbought. Cancel keeps 4,825 and both items unbought."
+        ],
+        [
+          "B story, later Weald repeat-fight record",
+          "Use the same checked story extended to Blackwood Weald Level 10, not the B Keep baseline. With 31,021 banked and 23,060 spent on 19 ranks, the pre-attempt wallet is 7,961. The first defeat (seed 30022, 16:04 total) banks 1,183, bringing the wallet to 9,144; the lord is at 55% in phase II. The second defeat (seed 30023, 16:48 total) banks 1,375, with 33,579 banked and 10,519 in the wallet before any next buy. Keep Level 10 of the Weald uncleared. Its wave record is `Longest survived 15:00`; `Best lord fight` shows The Horned Warden at 34% remaining in phase II. The lowest remaining health share wins, independent of real-time result clocks. Show the three-phase bar with two phase marks (LR68, LR93)."
+        ],
+        [
+          "B, first lord reward handoff",
+          "B clears Castellan Vane on its first try (seed 30012, 17:06 total). The 1,708 banked brings the wallet from 4,825 to 6,533 without any purchase. Use this branch for the Giant Boar reveal and the map's fog lifting over Blackwood Weald at 0/10, with Borderland Keep at 10/10. Destrier counts as mount ridden and the Giant Boar as mount awarded. There is no Keep best-lord bar in this story. The Dawn Archon sequence is a separate state proof with no invented wallet or tally."
+        ],
+        [
+          "B, owned single after free refund",
+          "For the separate Upgrades proof, refund the pre-lord B ranks (9,060 returned, wallet 13,885), then buy Chest redraw for 6,000 (wallet 7,885); show `Owned` and `One chest redraw each run`. For the combined owned-single and maxed-kind proof, refund the later Weald B ranks (23,060 returned from 31,021 banked), then buy Chest redraw for 6,000 and all five Pickup range ranks for 12,000 (wallet 13,021); show `Owned` on Chest redraw and `All ranks bought` (`+50%`, disabled Buy) on Pickup range. These are derived transactions from checked prices, not new model runs. Next full Refund returns the full Upgrades spend."
+        ],
+        [
+          "First-defeat pointer, not A",
+          "Balance's new player's first Level 1 defeat (seed 21329, `06:39`) banks 461 with zero upgrades. Point from Defeat to Damage rank 1 (280) and Upgrades; that purchase leaves 181. This is the LR58 onboarding proof, not a Keep Level 4 wallet."
+        ]
+      ],
+      "section": [
+        "Dusk Knight: screen audit outside a run",
+        "Brief for the painter",
+        "Which save each proof uses"
+      ]
+    },
+    {
+      "header": [
+        "Draw",
+        "Exact changes to the reference"
+      ],
+      "id": "L494",
+      "rows": [
+        [
+          "Title, Settings and save states",
+          "Use the kept menu landscape with `DUSK KNIGHT` over the open sky (never boxed inside a heavy iron modal over the landscape), in a reserved box whose place and size the layout file records: until Brandon picks the lettering (LR459 (4), LR246 (3)) the box holds `menu.title.logo` set by code in the display face, and the tile says `Title lettering: stand-in set by code`; nothing is painted for it (LR378; `in the UI17-1 header lettering` stood here until Nov 30, 2026), `RIDE` and a gear button meeting the touch floor. On a returning profile show Main, plus primary Resume with the ranked build strip only with a valid active ride. One exception (LR390): a saved run this build cannot read keeps its card, drawn dark, with the heading `RESUME`, the `warning` icon and the reason line, and no run details; `MAIN MENU` leads and holds the focus (PROPOSAL of Project Planner, Nov 30, 2026; the row `Resume card and Resume panel`). Show Reduce Motion enabled at the device before the title opens, then prove `RIDE` cross-fading motionlessly into Keep Level 1 (`00:00`) rather than dimming the Title button. Group Sound, Display, Danger Marks, Controls, Gameplay and Save per Systems §12, scrolling the settings list on touch views where rows would fall below the touch floor. No Language row in the English browser build. Prove a valid Resume, no Resume after settlement, an in-progress boss warning on Resume, a run this build cannot read (the dark card; on its panel `RESUME` dimmed, `DISCARD RUN` and its prompt; LR390), a blocked save with `Progress cannot be saved` and Retry save, read-only duplicate tab with `Dusk Knight is open in another tab` and Take over, valid import with replacement preview, invalid import, two-step Delete and recovery for incompatible data (Exact Rules H4 to H9). In Delete step two, paint `DELETE SAVE` in a high-contrast destructive red distinct from the UI17-1 header wax seal (fill `#CC2C16` with a white label, set by code; one test: the mean of the button's face within `CIE76 dE 2` of `#CC2C16`, which reads `CIE76 dE` 35.1 from the seal against the 28 asked and gives the white label 5.33:1 against the `4.5:1` asked; LR301, LR247) with `CANCEL` focused by default. For LR85 draw three rejected import fixtures with no preview, no confirmation and the old profile and saved run intact: a payload that decodes but does not encode back to itself, an unsupported save version, and an unknown catalogue ID. In Settings Display, show `Guide arrows` (`menu.settings.offscreen_arrows.label`) with `menu.settings.offscreen_arrows.help`; the live arena on/off arrow comparison belongs to `SCREENS-run.md` (LR83). Export only account progress, not the active ride. When Settings opens from Pause, show `IMPORT SAVE CODE` and `DELETE SAVE` visibly disabled (`EXPORT SAVE CODE` and `CREDITS` remain active; the words in capitals, LR508), since replacing or deleting a save requires returning to Title or Main."
+        ],
+        [
+          "Main menu, approved B (LR123)",
+          "Preserve ruined keep at sunset and the crimson knight on the bay horse in the default example. Set `DUSK KNIGHT` in the gold title (the same lettering box as the Title's, LR378: a stand-in set by code until Brandon picks the lettering). Put coin balance then gear at top right. Draw the Save A Resume card with land and level, saved wave clock and ranked build strip; tapping opens Resume and Abandon. No Resume when no file is saved. For unfinished earned presentations, show `VIEW VICTORY` (`menu.main.view_victory`, in capitals on a gold `main` plate with the seal at its left, the one gold control of that view; LR500) returning to saved Victory, not Resume (Exact Rules F6). Level Select then Upgrades; below, Store with gold coin plus Stable and Codex. On the first-attempt Resume proof, the Level Select line keeps the land and level with no prior record. In the post-Abandon proof it repeats `Longest survived 04:30`. Show the baseline Greatsword in the title rider's hands. Show a second equipped look; validate touch targets, wrapped record copy and full footer on phone, and controller focus on wide. Also draw two early proofs from Systems D48: first launch goes from Title straight to Keep Level 1; in the early menu, show a locked Codex with `Defeat your first boss` and locked Stable with `Trigger your first mutation`. The early menu's save is a fixture that needs no modelled number: the first ride ended from Pause with End the run before any gold was collected, so the wallet reads 0, no run is saved, no Resume card shows, and Codex and Stable show locked (no boss kill, no mutation; Systems D35, Exact Rules G6, Back table row Main menu). It is not Balance seed 21329, which killed its 5:00 boss (BALANCE.md, the Level 1 defeat near 06:40). Show the Achievements goals as soon as the Codex opens, including before the first award. Keep A images unchanged for comparison."
+        ],
+        [
+          "Upgrades",
+          "Keep fire/anvil background and centred iron panel. Two groups: ten five-square training rows and three singles, Extra Reroll, Revive and Chest Redraw; fit or prove scroll to all ten ranked kinds and all three singles on every device shape, never omitting singles below the fold. Use the keyed labels (`MIGHT` for `up_damage`, `SPEED` for `up_mount_speed`, LR76). Each single is bought once and is not consumed when used. Set the Chest Redraw line to `One chest redraw each run`; label the other charges per run. Revive is one second life in every run, including lord fights, and uses Balance's restored-health value in `menu.upgrades.single_revive_desc` (LR87). Replace an owned single's price with `Owned`; the new charge is only for future rides. Show gold balance, next price and effect before/after per `BALANCE.md`, §2, plus visible continuation, maxed (`All ranks bought`, disabled Buy) and unaffordable states, and a free refund of all Upgrades spend, ranks and singles, with amount and confirmation (LR61). Weapons and looks stay owned. A saved ride keeps its original upgrade state and current charge counters, without a refill. No vacant circle in Refund."
+        ],
+        [
+          "World map, realm",
+          "Keep Idea A's top-down painted road. Show eight distinct region landmarks and progress plaques at the touch floor (a tapped land flag or seal is drawn at least 52 pt across, with a touch rectangle of at least 52 x 52 pt and 8 pt gaps, and a tapped plaque is at least 52 pt high, or, on the two phones, where the plaque is 32 pt high, the plaque and its count are tapped as one box 56 pt high (LR501); 73 px on the computer; LR312, LR223, LR241), keeping the first six identities and route order. After Ashen Citadel add Gloaming Glade's teal moss, white roots, spiral stones and vine arch; then Highdawn Terrace's marble, gold birches, blue pools and cloud edge. Put eight distinct lord flags (`PROPOSAL`, after each lord's look in `ENEMIES-lords.md`: LA1 white tower on blue-brass, LA2 bone stag antlers on moss-bronze, LA3 rusted two-fluke anchor on green-bronze, LA4 gold-turquoise split crown mask on sand-ochre, LA5 ice-spire crown on frost blue, LA6 spiked iron censer on blackened steel, LA7 silver-birch split crown on bruised teal, LA8 aged-gold double halo and stone wing on marble white-grey; never repeat the player's crimson sunburst on all eight). Shroud unreached regions in dense UI12-1 fog tested by code (`research/round6/tools/fog_check.py`): after masking UI plaques and flags, each locked land's terrain must have mean HSV saturation `<= 0.45 * open_sat` and `<= 0.24`, `17x17` local luminance contrast `<= 0.78 * open_contrast` (locked-land mean `<= 0.65 * open_contrast`), and Sobel edge mean `<= 0.75 * open_edge` (locked-land mean `<= 0.60 * open_edge`), clearing fog after unlock rather than by whether the count reads 0/10. Block entry to locked lands. Show a lock on each; focus or tap on a locked land shows its lock line, with the previous lord's name, in the land tip, the map's detail area, in place of the land's action (LR243; a dark-iron UI17-1 plate, never a centred lock panel, a hanging plaque or a parchment speech bubble), for example `Beat Castellan Vane` / `Borderland Keep • Level 10` on Blackwood Weald. The little knight marker is drawn, the crimson rider of UI12-2 (LR412; `If using` stood here until Nov 30, 2026): keep the crimson rider on the proper bay horse in this example; do not use it as the only current-region indicator."
+        ],
+        [
+          "World map, land",
+          "Lay the Keep route in tiers, not winding: two tiers of five on the phones and the computer, three of 4, 3 and 3 on the iPad, with the knight behind and above the open level's seal (LR502). Keep checks at 1 to 3, the glint and mounted marker on 4, locks and numbers at 5 to 10, with every map seal drawn at least 52 pt across, its touch rectangle at least 52 x 52 pt and 8 pt from its neighbours' (LR312). Shroud unreached ground (`Levels 5 to 10` in Keep Save A) in dense fog meeting the same `fog_check.py` terrain ratios against open `Levels 1 to 4` while keeping numbered lock seals crisp above the fog; remove the blank disk beside Back. In the Level 4 example show `FEATURED EVENT` / `Ring or wall` without a trailing period (Systems §9), then Brigand Quarrelmaster (03:30), Giant Battering Rammer (07:00; two digits of minutes on every clock, LR502), Battlement Gargoyle (10:00), `LENGTH 10:00`, the post-Abandon `Longest survived 04:30` when drawing that state, and a separate `FIRST CLEAR REWARD` line with coin and `+200` (per `BALANCE.md`, first-clear bonus). In LA1 Levels 2 and 3, omit `FEATURED EVENT` because LA1 has no local land rule (`menu.land.event_rule` applies to LA2 to LA8 only). In the later, still-uncleared Level 10 example show `FEATURED EVENT` / `The lord`, then Dread Skull-Banner Warchief (05:00, LR502), Dread Siege-Breaker Ogre (10:00), Castellan Vane (15:00) and `LENGTH 15:00`, coin and the lord's `+400` first-clear reward per Balance. Do not put a best-lord bar on this Keep panel: B has not attempted Vane, and its first Vane fight is a clear. Use a separate Blackwood Weald Level 10 panel after the two checked lord defeats: Dread Wolfmother Thane (05:00, LR502), Dread Hollow Sentinel (10:00), The Horned Warden (15:00), `LENGTH 15:00`, `Longest survived 15:00`, best bar 34% remaining in phase II and `FIRST CLEAR REWARD` with coin and `+500` (the Weald's land factor). Names are from `ENEMIES-bosses.md`, §4.1 and §5, and `ENEMIES-lords.md`; times are per the stage schedule. Select Level 3 for a same-save completed example: show a tick and `Cleared`, no best timer or first-clear reward still available. Put `START` leading to Loadout. Place dark found-weapon silhouettes on a high-contrast badge on the seal itself (Pyre Nova on Keep seal 5, Rune Stones on Keep seal 8, and each named Land 2 to 7 Level 3 seal, LR23), never loose on the grass. Once the weapon of a level is revealed, the dark shape on that level's seal becomes the weapon's own icon and stays, bought or not; in the level panel `menu.land.found_hint` gives way to `Found here: {weapon}` (`menu.land.found_named`; LR418). Select locked Level 5 for its lock message, `Win the level before`, shown in the level panel in place of `START` (LR243). Do not offer Start on a locked level."
+        ],
+        [
+          "Loadout",
+          "Restyle in UI17-1. Use a Greatsword in the sword-selected large image. Name the four starters: Greatsword, Knight's Lance, Spiked Flail, Longbow. No Fireball. Greatsword is owned; each purchasable, unowned starter shows coin and `price_starter_weapon` from Balance (200) and opens the shared Buy confirm when selected, with no BUY word in the starter tray. For Save A the found-weapon section has nothing revealed to buy. For Save B show Pyre Nova and Rune Stones at 400 each, with explicit `BUY` outside the starter choices; the found-weapon confirmation adds `Adds to card choices on every level. Not a starter.` (Exact Rules E5). Label rider options as armour looks. Give the mount picker capacity for nine and owned/locked labels, including War Wolf for MO4-1 and the ivory bear. Add selected stage, Back and the Outfitter route for looks. Remove all three fleur-de-lis seals. Leave the optional old comparison strip out of this redraw; if reinstated later, attach it only to weapons and use Balance quantities. Keep `RIDE OUT` final."
+        ],
+        [
+          "Stable",
+          "Use the old stall plus UI17-1. Show nine mounts or obvious scrolling to all nine. Show Destrier Equipped and an actual lock, e.g. Giant Boar, `Beat Castellan Vane`, with `Borderland Keep • Level 10` on the next line, with no price. Name MO4-1 War Wolf; the enemy remains Dire Wolf. Name Land 7's slot White Hart (MO15-1, the working picture, LR233; LR111), awarded by The Gloaming Queen, with the same stats as every mount. Show horse cloth as an owned cosmetic choice, not a mount purchase. Show three mutation stages in each of six elemental lines with current names and triggers. Label it a preview; stage 1 carries matching element, stage 2 is rank 3, stage 3 evolved, fusions count for both. For a Fire and Storm stack, show flame at hooves/trail and lightning at mane/tail."
+        ],
+        [
+          "Armoury",
+          "Same shell as Bestiary, with `ARMOURY`, `BESTIARY`, `ACHIEVEMENTS` and Back. Show four sections: Weapons, Evolved Forms, Relics, Fusions. Base entries link to their matching relic and evolved form. Greatsword + Whetstone → Crimson Oath, with rank 5 and next chest indicated. Keep Knight's Lance + Iron Bulwark → Unbroken Charge, with both weapons maxed, in the fusion section. Replace ambiguous `CLEAR LEVEL 8` with an exact stage and affected item; show unseen versus revealed Pyre Nova across A and B. Mark the revealed one as available from Store and Loadout if unbought; do not sell from the Codex. Keep Fireball in the record, not a starter. Remove unexplained rarity rims."
+        ],
+        [
+          "Bestiary and Achievements follow-up",
+          "Keep the grid's 15 visible slots and scroll. Preserve lore first; use `ENEMIES-rosters.md` text and the Spine's health, damage and speed class words. For Gargoyle Hound, show Light, Hit and Run, not raw stats. Add a land page naming its rule, a lord page showing its three phases, and a named elite from `ENEMIES-elites.md`. In Achievements the nine tasks of Systems D43 are a list that scrolls in a fixed frame; how many rows show follows from the row height; five is not a rule (LR450; `keep the five rows as a layout study` stood here until Nov 30, 2026). Use the nine Systems D43 tasks in place of the draft text, with names, progress and granted state. A finished row shows its bar full, the tick, and `{count} of {count}`; its look is granted at settlement with no claim button (LR450). Rider of Every Beast is 0 of 9 in A and pre-clear B; show 1 of 9 only when the B branch records a first lord Clear ridden on Destrier. The Giant Boar grant is not an extra count (LR84). Do not keep the chest, frame or banner rewards from the draft. Show how the Codex tab opens Achievements and returns."
+        ],
+        [
+          "B Store",
+          "Keep the full-size turning plinth. Show six tabs, Weapons, Armour, Dyes, Banners, Card Frames, Horse Cloth. Show one coin balance, `BUY` with coin and price per `BALANCE.md`, and the shared Buy confirm. Prove scroll beyond four armour cards to 18, the 20 regular and three special dyes, and owned, achievement-only, buyable and short-gold states. Draw the other panes, not just their tabs. Six cloth looks include the owned default; five are paid. Use the plinth controls and motion behaviour in the Settings file. In Save B, show Pyre Nova's revealed-but-unbought card at 400 gold. In Save A, show no buyable found weapon. In the early sample, Keep, Weald, Mire and Frostpeak land sets are all locked: name each set's own lord, not an achievement or an active price on the locked item. If showing a priced or owned example, use an available CO9 look such as Tourney Champion at the catalogue's 700 gold or Old Legion at 800; show `OWNED` only if this save actually has it. Use an actual prestige set for the Achievement lock, not Frostpeak. Do not show cash, rotating offers, advertised bundles, gems or paid short cuts."
+        ],
+        [
+          "Outfitter from Loadout",
+          "Use UI17-1 and the large preview with the save's equipped weapon (`Greatsword` in Save A, never an unequipped lance) and each tab control meeting the touch floor. Reuse the five cosmetic tab keys (`menu.store.tab_armour`, `tab_dyes`, `tab_banners`, `tab_card_frames`, `tab_horse_cloth`) and list every look in `GAME-PLAN-catalogue.md` order in each tab, owned and locked alike. Owned looks show `EQUIP` or `EQUIPPED`; the worn look in focus shows the `Equipped` pill where `EQUIP` stands, and no button (LR503); focusing an unowned look replaces `EQUIP` with how to get it (`menu.outfitter.get_in_store`: `Buy this look in the Store.`, or `ACHIEVEMENT` with its task and count; a land armour locked behind a lord shows `Beat {lord}` while that lord stands, and `Buy this look in the Store.` once the set can be bought, LR427). Set the focused look's name in a dark-iron nameplate, never styled like a gold primary button. Set a look's name on its tile in `small` Bold (14, 14, 18 and 26 on the upright phone, the sideways phone, the iPad and the computer) on up to two lines (LR503); on the sideways phone the tiles are pictures with no name, and the name stands on the nameplate (LR503). Text does not shrink to a cell, so the cell is as wide as the longest name of its tab needs and the number of columns follows (LR316). An achievement look's tile reads its name and `ACHIEVEMENT` and nothing else; its achievement's name, over its goal and count (`menu.store.achievement_task`), stands in the fixed lower area while the look is in focus (LR489, LR503). Show no prices or Store button in Outfitter, and nothing is bought there; the wallet stands in its header by rule WL (LR425, which took `wallet` out of this list on Nov 30, 2026); buying looks is in Store. Loadout itself still buys a buyable locked weapon with the shared confirmation (LR5). Return to Loadout with the chosen look visible. Show a vertical scrollbar where the tab's looks exceed the frame. Draw two moments on each shape (`LR127`), both on the save `A, an owned look after buying`: Moment 1 focuses owned `Tourney Champion` with `EQUIP` active beside `EQUIPPED` on `Knight's Plate`; Moment 2 focuses a locked Store look with `Buy this look in the Store.` and shows one achievement-locked card reading its name and `ACHIEVEMENT`; its task and count stand in the fixed lower area while it is in focus (LR489, LR503)."
+        ],
+        [
+          "Kit swatch",
+          "Keep picked UI17-1 materials and wax red. Replace `ROUGELITE` with `DUSK KNIGHT`; remove blue gem `36` and unexplained outline colours. Leave gold, health, XP and two rows of six. Show XP separately from any stage marker. For the rank 1 Whetstone example, replace `Crit +8%` with `Damage +8%` (Balance §3). Use the checked build when a swatch shows item ranks. Card Frames are cosmetic; use labelled state and partner icon rather than a border code (LR8). Show a focused, disabled and locked control each; the swatch is composed by the tool from the cut parts, with those states made by code, and nothing of it is painted as a state (LR239)."
+        ]
+      ],
+      "section": [
+        "Dusk Knight: screen audit outside a run",
+        "Brief for the painter",
+        "Which save each proof uses"
+      ]
+    },
+    {
+      "header": [
+        "Screen",
+        "Computer",
+        "iPad",
+        "Upright phone",
+        "Sideways phone"
+      ],
+      "id": "L513",
+      "rows": [
+        [
+          "Title and Main",
+          "Art right; actions and Resume left; gear and wallet above the Main actions.",
+          "Centre the logo across the art; keep actions and extended Resume card beside the rider.",
+          "Art above stacked actions; Resume above Level Select and a full three-door footer.",
+          "Rider to one side, shorter scrolling action column; keep the gear outside it. Main draws no Back arrow (LR124)."
+        ],
+        [
+          "Settings and save tools",
+          "The six groups in a left rail of `tab` parts, settings in a right pane; centre confirms (LR244).",
+          "The six groups in a rail of `tab` parts beside the detail, with full-width storage warning above; the painted square tiles are retired (LR244).",
+          "The six groups as `tab` parts, three columns by two rows as the Store has, above the stacked controls; save previews and confirms open on their own view (LR244).",
+          "The six groups as `tab` parts in one row of six above the scrolling detail; the Back arrow fixed in the header (LR242) and confirmation buttons below. On every shape all six groups are in view at once and no row of tabs scrolls sideways (LR244)."
+        ],
+        [
+          "World Map",
+          "Full painted realm with locks beside landmarks. A locked land's lock line is shown in the land tip, one plate at the right end of the map's foot on the computer (LR501; LR414 said a side panel), in place of the land's action; no hanging plaque (LR243).",
+          "Keep the full map where labels fit; the land tip is one plate across the map's foot (LR501; LR414 said an attached tip), which carries a locked land's lock line in place of its action (LR243).",
+          "Scroll the route top to bottom and anchor the selected-land tip at bottom; it carries a locked land's lock line in place of its action (LR243).",
+          "Pan map left to right; pin the selected-land tip in a short side panel; it carries a locked land's lock line in place of its action (LR243)."
+        ],
+        [
+          "Land and level panel",
+          "Route left, selected facts and Start right.",
+          "Large touch seals and adjacent detail card; retain the selected seal.",
+          "Tall route and bottom details panel like UI12-2; details can scroll, and `START` is fixed outside the scrolling panel (LR419).",
+          "Whole route and side details; the route stands whole and does not scroll on any shape, the details can scroll, Start stays fixed (LR502)."
+        ],
+        [
+          "Upgrades",
+          "Training and singles columns over the forge, Refund below ranks.",
+          "Ranks left and price/effect comparison right; singles in a second bank.",
+          "Stack ranks then singles; keep wallet, Back and selected purchase visible.",
+          "List scrolls beside a short, persistent purchase and refund pane."
+        ],
+        [
+          "Loadout and Outfitter",
+          "Full figure left; category controls and selections right.",
+          "Larger preview and touch tiles; category headings stay visible as the lists scroll.",
+          "Preview above the pickers; fixed Ride Out or Equip at bottom. On the Loadout all pickers stand open in one column in the painted order; the head, the preview and Ride Out do not scroll. The preview takes what the pickers leave and is never under 120 pt; where the column does not hold with the preview at 120 pt, the column scrolls under a preview of 150 pt (LR503, which amends LR422). A proof opens one picker: one moment for the mounts, one for the weapons (LR315).",
+          "Short right-hand picker and left preview; Ride Out or Equip outside its scroll."
+        ],
+        [
+          "Store",
+          "Large turning plinth to the right of stock, six tabs above, fixed action below the preview.",
+          "Keep preview and broad touch grid with the whole category strip above.",
+          "Three columns by two rows of always-visible tabs; compact preview above two-column stock, with Buy in a fixed bottom safe-area dock. Set tab labels at 15 pt, on one or two lines inside the 52 pt tab (LR244; 12 pt until Nov 30, 2026), and item names at 16 pt with room to wrap. On every tab the label stands at least 16 pt from the plate's left and right edges, selected or not; the selected tab's plate carries no rivets; selecting a tab never changes its width or moves its label. A row of tabs is laid by the first of these that gives every label its 16 pt: (a) equal widths at 15 pt; (b) each tab its label plus the same padding at 15 pt, none under 88 pt, the row filling its box; (c) as (b) with every label of that row at 14 pt, then at 13 pt, never lower and never one tab alone; (d) a grid of fewer columns at 15 pt in which every row fills the width, so no cell stands empty. On the upright phone the Store's six tabs stay three by two, each 115 pt wide; the Codex's three tabs stand on two rows at 18 pt, `ARMOURY` and `BESTIARY` side by side, each 176.5 pt wide, and `ACHIEVEMENTS` across the row under them, 361 pt wide (LR507); the Outfitter's five tabs stand three over two by (d), the top cells 115 pt and the bottom cells 176.5 pt wide (LR244, LR310).",
+          "Preview left, compact stock right with six tabs above; pin wallet and left-side Buy separately from stock scroll. See the Round 6 fixtures below."
+        ],
+        [
+          "Stable",
+          "Stall and mount left, with the nine mount tiles and the detail plate under them; mutation controls right (LR504; this line said owned mounts right). Each stage row reads `menu.stable.line_stage` (element word, then stage name); `menu.stable.no_stats` sits once under the mount strip; the ninth slot shows the White Hart.",
+          "Broad stall with enlarged mount tiles and touch stage selectors.",
+          "Stack stall, mount strip and mutation details; pin selected mount name. The stall's name plate, pinned at the top, names the chosen mount; the Stable's detail area on the upright phone is a foot bar pinned at the screen's foot (LR504; LR442 said the pinned name line); a locked mount's lock line stands there on two lines: `Beat {lord}`, then `{land} • Level 10` (LR442). The six mutation rows are tapped and at least 52 pt high (LR317); where they do not fit, the list scrolls inside a fixed frame (LR304).",
+          "Stall beside one list (the nine tiles, the promise line and the preview panel) over the detail plate; no list is switched (LR504; this line said one active list at a time). The six mutation rows are tapped and at least 52 pt high (LR317): the six rows stand one under the other in the preview panel, their words on two lines, and the one list scrolls inside a fixed frame (LR304, LR504; two columns of three fail by width)."
+        ],
+        [
+          "Armoury",
+          "Section index beside recipe detail, partner icons on one line.",
+          "Larger touch entries and link targets in a split index and detail.",
+          "Full-width index, then full-width recipe when an entry is selected.",
+          "Compact index and details side by side; break recipe into lines where needed."
+        ],
+        [
+          "Bestiary",
+          "UI15 grid then portrait with lore and footer to its right. `menu.codex.bestiary_count` toward 176 stands on a pill on the top rail of the content panel, at its right, not in the header (LR507); a land jump row (`menu.codex.filter_all`, then land names) sits above the grid on every device. An entry is a full view on the phones and stands beside the grid on the iPad and the computer (LR446). On a phone's entry view the header stays the Codex's own (Back, `BESTIARY`, the wallet); the entry's name stands at the head of the content in `head`, with room to wrap; the met count and the land jump row stay with the grid. On the wide shapes the grid stays, so both stay (LR448).",
+          "Larger cells with tall portrait and detail pane.",
+          "Fewer columns; open lore above classes, attacks and phases. Give the lore block 312 CSS px at 15 px and room for eight lines.",
+          "Portrait beside a scrolling lore and phase pane; tabs do not move."
+        ],
+        [
+          "Achievements",
+          "Task, progress and prize share a row. Each prize preview shows its own catalogue look, so no two rows share a picture; a dye prize shows the knight in that dye plus a swatch chip.",
+          "Larger rows and prize previews, visible together.",
+          "Wrap long task and prize names, with progress on its own line.",
+          "Scroll short task list beside the selected prize; progress visible on the list."
+        ],
+        [
+          "Resume and confirmations",
+          "Centred panel with ranked build strip; separate Cancel and Confirm.",
+          "Large actions below the save details; allow the ranked strip to wrap.",
+          "Stack stage, clock and build; full-width actions, distinct destructive control.",
+          "Put build and copy beside actions; long preview detail scrolls, buttons do not."
+        ],
+        [
+          "Mount won, ending and credits",
+          "Full-width mount art, heading and Continue; ending replaces it before credits.",
+          "Keep full mounted silhouette; Continue below it rather than over a key pose.",
+          "Standing silhouette framed above mount name and Continue; readable centred credits.",
+          "Mount at one side and action on the other; hold credits in the safe centre."
+        ]
+      ],
+      "section": [
+        "Dusk Knight: screen audit outside a run",
+        "Brief for the painter",
+        "Layouts by device"
+      ]
+    },
+    {
+      "header": [
+        "Screen or state",
+        "Words to show"
+      ],
+      "id": "L537",
+      "rows": [
+        [
+          "Title and Main",
+          "`DUSK KNIGHT`, `RIDE` on first launch, `MAIN MENU` on returning Title, and `RESUME` only with a valid ride, or as the heading of the dark card of a run this build cannot read (LR390). Main: `LEVEL SELECT`, `UPGRADES`, `STORE`, `STABLE`, `CODEX`, `VIEW VICTORY` (LR500) for a pending earned presentation."
+        ],
+        [
+          "Settings",
+          "`SETTINGS`; groups `Sound`, `Display`, `Danger Marks`, `Controls`, `Gameplay` and `Save`. Do not show `Language` in the English browser build."
+        ],
+        [
+          "Settings, Sound and Display",
+          "`Master volume`, `Music`, `Effects`, `Mute in background`. `Health bar under mount`, `Blood`, `Effect brightness`, `Screen shake`, `Reduce motion`, `Flashing` with `On`, `Reduced`, `Off`, `Damage numbers` with `Off`, `Big hits`, `All`, `Guide arrows` with `menu.settings.offscreen_arrows.help` (`Arrows at the screen edge to chests and elites. Danger warnings always show.`), `Text size`, `Graphics quality`, `Frame cap`. The live arena on/off edge-arrow comparison belongs to `SCREENS-run.md` (LR83)."
+        ],
+        [
+          "Settings, Danger Marks and Controls",
+          "`Danger mark colour`, `Highlight enemy attacks`, `Touch stick placement` with `Floating` and `Fixed`, `Touch stick size`, `Touch stick dead zone`, `Touch stick sensitivity`, `REMAP KEYS` (a `second` iron button, the last of Controls, shown only with a keyboard; LR508), `Mouse control`, `Hold click to steer`, `Right-stick facing`, `Controller dead zone`, `Controller vibration`, `Button prompts`."
+        ],
+        [
+          "Settings, Gameplay and Save",
+          "`Pause on focus loss`, `Quick chests`, `Card input delay`, `Save status`, `EXPORT SAVE CODE`, `IMPORT SAVE CODE`, `DELETE SAVE`. Also provide `CREDITS` (the four are iron buttons with their words in capitals, LR508) via Save and About (Settings file). Use its defaults, not sampled sticker text."
+        ],
+        [
+          "Empty and unavailable states",
+          "`No saved run.` in Settings only, not a disabled Resume on Title or Main (an unreadable run shows the dark card of LR490 (15)). `No weapons revealed yet.` in the `Found weapons` section in Save A. Disabled-action hints: `Need {amount} more gold.`, `No upgrades to refund.`"
+        ],
+        [
+          "Resume panel",
+          "`RESUME RUN`, saved land and `Level {level}`, `Saved time {wave clock}`, named weapon and relic strip with ranks (on the sideways phone no name is drawn under a tile: a tap on a tile, or the focus on it, shows its name in the `tooltip` part; LR500), `RESUME` (gold) and `ABANDON` (iron). The panel lies over the dimmed Main menu or Title on every shape and is closed by the X icon box at its top right corner (LR242); it is not a prompt, since it offers two different actions and leaving is a third. The word `BACK` is not drawn (it stood here until Nov 30, 2026). Boss checkpoint only: `This fight restarts at its warning. The boss returns at full health.`"
+        ],
+        [
+          "Abandon or replacing a ride",
+          "`ABANDON THIS RUN?` or `ABANDON AND RIDE?`; `You keep {amount} gold. No survival or clear bonuses.`; `CANCEL`, `ABANDON` (`menu.abandon.action`, on both titles; LR500)."
+        ],
+        [
+          "Import preview",
+          "`IMPORT SAVE`, `Save version {version}`, `Lands and levels cleared` with `{furthest_open_land} {cleared_in_land}/10` (for example `Borderland Keep 9/10` in Save B), `Gold` with `{amount}`, `Unlocked mounts` with the owned mount name when one (`Destrier`) or `{count}` when two or more, and `Unlocked weapons` counting or naming permanent owned account weapons (`Greatsword` when one, `{count}` when two or more, excluding unbought starters and run-only pool items); `This replaces this profile and any saved run. It does not combine them.`; `CANCEL`, `IMPORT`. Two steps (LR405). The entry view: the box, `Paste your save code here.`, and `CONTINUE`, dimmed while the box is empty. `CONTINUE` checks the code: a bad code stays on the entry view with its line under the box and changes nothing; a good one opens the preview with `CANCEL` and `IMPORT`. For invalid input, stay on the entry view and use `menu.save.import_invalid`: `This code could not be read. Your save has not changed.` Prove noncanonical payload (strict base64url without padding and exact re-encode comparison), wrong version and unknown ID, in three pictures of the entry view, one for each of `menu.save.import_invalid`, `import_newer`, `import_unknown` (LR406); none reaches preview or enables Import (LR85)."
+        ],
+        [
+          "Delete, step one",
+          "`DELETE LOCAL SAVE?`; `This removes progress and any saved run on this device only.`; `CANCEL`, `CONTINUE`."
+        ],
+        [
+          "Delete, step two",
+          "`DELETE THIS SAVE FOR GOOD?`; `This cannot be undone. Exports and saves on other devices are not affected.`; `CANCEL`, `DELETE SAVE`."
+        ],
+        [
+          "Storage and tab notices",
+          "`Progress cannot be saved`, `Retry save`, `Export code`; `Dusk Knight is open in another tab`, `Take over`. A save this build cannot read (too new, or broken) opens a full view before the Title: `menu.save.incompatible` for a save from a newer version, or `menu.save.unreadable` for a broken one (PROPOSAL of Project Planner, Nov 30, 2026), then three worded buttons: `EXPORT CODE` (`menu.save.export_code`; main, in focus), `PLAY WITHOUT SAVING` (second; `menu.save.play_unsaved`) (LR509), `DELETE SAVE` (`button.warn`, which opens the two-step Delete). Playing on puts the banner of rule BN on every menu. Fixture by rule FX (LR409)."
+        ],
+        [
+          "Locked tips",
+          "Heading: the locked target's own name. Stage: `Win the level before`. Land, mount or land armour: `Beat {lord}`; add `{land} • Level 10` on a second line where needed. Codex: `Defeat your first boss`. Stable: `Trigger your first mutation`. Achievement item: `ACHIEVEMENT` with exact goal and count. Unseen found-weapon marker: `A weapon can be found on this level`, without exposing the weapon's name."
+        ],
+        [
+          "Buy and Refund",
+          "`BUY {item_caps}?` (`menu.upgrades.buy_title`), the thing's name in capitals (LR327, LR331, LR506; `BUY {item}?`, keeping the exact name case, until Nov 30, 2026), plus coin, price, item effect, `CANCEL` and `BUY`. For weapons and looks include `Weapons and looks cannot be refunded.` (`menu.upgrades.buy_final`), not for refundable upgrades. Found weapon: `Adds to card choices on every level. Not a starter.` Single purchase: show one purchase and a charge refreshed only in a new run. For Revive use `menu.upgrades.single_revive_desc`: once in every run, at the Balance health percentage, including lord fights (LR87). Refund: `REFUND UPGRADES?`, `You get {amount} gold back. All upgrade ranks and single purchases reset. Weapons and looks stay owned.` With an active save, use full `menu.upgrades.refund_saved`: `Your saved run keeps the upgrades it started with. Charges it has spent stay spent.`, `CANCEL`, `REFUND`."
+        ],
+        [
+          "First defeat link to Upgrades",
+          "On the Defeat screen in the run audit, pair `UPGRADES` with a named item or rank that the checked reward really buys (LR58). Use `run.defeat.first_buy_hint`: `Your gold can buy {upgrade}.` Keep the named item, amount and availability consistent with Upgrades."
+        ],
+        [
+          "Mount won",
+          "`MOUNT WON`, `GIANT BOAR` after Castellan Vane, `WHITE HART` after The Gloaming Queen, or `GRYPHON` after the Dawn Archon, `CONTINUE`."
+        ],
+        [
+          "Ending and Credits",
+          "`DUSK KNIGHT`, `CONTINUE` to `CREDITS`, then the `WORLD MAP` action. The first continuation cannot bypass these screens; Back holds it pending. Do not invent ending prose or contributor names; there are no approved credits in this audit."
+        ]
+      ],
+      "section": [
+        "Dusk Knight: screen audit outside a run",
+        "Brief for the painter",
+        "Copy for new screens and states"
+      ]
+    },
+    {
+      "header": [
+        "Screen",
+        "Parent and way back",
+        "Forward or confirmed action"
+      ],
+      "id": "L573",
+      "rows": [
+        [
+          "Title",
+          "No parent. In-game Back stays here; browser-level Back stays a browser action.",
+          "`RIDE` goes straight to Keep Level 1 on first launch. Returning Title offers Main and, only with a valid active ride, primary Resume. A run this build cannot read keeps a dark card that opens its panel (LR390; the row `Resume card and Resume panel`). Gear opens Settings. Application launch with an unresolved result follows that saved result instead (Exact Rules H5 and I1)."
+        ],
+        [
+          "Main menu",
+          "Title; Back returns to Title. On touch shapes no Back arrow is drawn (LR124); on the computer's Main the Back arrow is an icon box at the top left of the page, in the row of the wallet and gear, with no bar (LR383).",
+          "Level Select opens World Map. Store, Stable, Codex, Upgrades and Settings open from their entries. Codex remains a visible lock before the first boss kill; Stable before the first mutation. Selecting a locked entry opens the `tooltip` part with its lock line (`menu.main.codex_lock`, `menu.main.stable_lock`; LR243); where the tooltip above and below the entry would both cover a control, as on the upright phone, the same line stands as a notice plate with no pointer above the stack of controls (LR500). `VIEW VICTORY` (LR500) returns to the oldest deferred earned presentation via its saved Victory."
+        ],
+        [
+          "Settings and save tools",
+          "Title gear, Main gear or Pause: Back returns to its exact opener. Back from an import preview or other settings subpage returns to Settings without replacing progress. Back from Delete returns to the previous confirm step, then Settings. Invalid import cannot open a preview; a valid import confirms replacement and returns to Title (LR85; Exact Rules H8).",
+          "Read device Reduce Motion at Title before drawing its first frame. The browser build is English and shows no language row. Only builds shipping more than one language show that row (LR36)."
+        ],
+        [
+          "Resume card and Resume panel",
+          "Title or Main; Back from Resume preserves the save and returns to its opener.",
+          "Show land, level, saved wave clock and build strip with item ranks. `RESUME` continues the saved state. A saved boss fight restarts at its warning with the boss at full health; do not swap the saved hand or chest. No Resume card unless the saved run is valid, with one exception (LR390): a saved run this build cannot read (Exact Rules H9) keeps its Resume card where it was, drawn dark (PROPOSAL of Project Planner, Nov 30, 2026): the heading `RESUME` (`menu.title.resume`), the `warning` icon and the reason line (`menu.resume.incompatible`); no land, level, clock or build strip; not gold and no glow; as high as its words need; it can be pressed and can take the focus. `MAIN MENU` on the Title and `LEVEL SELECT` on Main lead and hold the focus, as when no run is saved. Opening it shows the panel with `RESUME` dimmed and one reason line under it: `This run is from an older version of the game and cannot be resumed.` In `ABANDON`'s place stands `DISCARD RUN` (iron), which opens a prompt: `DISCARD THIS RUN?` / `It cannot be resumed. Your gold and unlocks stay as they are.` / `DISCARD` (`button.warn`) and `CANCEL`, focus on `CANCEL`. After `DISCARD` the card is gone and no receipt stands in its place. No gold amount is shown anywhere. Keys, in the ruling's order: `menu.resume.incompatible`, `menu.resume.discard`, `menu.resume.discard_title`, `menu.resume.discard_body`, `menu.resume.discard_btn`. Pause's `Save and leave` returns with Resume available; `End the run` does not (LR59; Pause itself is in the run audit)."
+        ],
+        [
+          "Abandon or Abandon-and-ride confirm",
+          "Resume or the attempted Ride. Cancel and Back return to that caller and keep the save.",
+          "`You keep {amount} gold. No survival or clear bonuses.` Use the collected gold in the saved checkpoint times the Balance death share, rounded down once. Keep the earlier wallet intact; record credited kills, deed progress and reveals, not loose drops. Confirm from Resume goes to Main with the receipt; confirm from Ride starts the requested ride (Exact Rules G3 to G6)."
+        ],
+        [
+          "World Map",
+          "Main; Back returns to Main.",
+          "Open a land; a locked land shows its lock line in the land tip, in place of the land's action, and opens nothing (LR243); after a first lord win also used for the fog-opening handoff."
+        ],
+        [
+          "Land view and level panel",
+          "World Map; Back returns to World Map with the same land focused.",
+          "Start opens Loadout for the chosen unlocked level. A locked level shows `Win the level before` in the level panel, in place of `START` (LR243)."
+        ],
+        [
+          "Loadout",
+          "Chosen land and level; Back restores that selection. This also applies to Loadout reached via Victory Next or Retry, or Defeat Retry.",
+          "Choose starter, mount and look, open Outfitter or a permitted Buy, or `RIDE OUT`. The Loadout's detail area is one line inside the mount group, under the mount tiles, its room always held: the mount in focus, or the worn mount when no other has focus, as its name, a bullet and its state (`Equipped`, `Owned`) or the lock sentence in the state's place (`menu.loadout.mount_line`, `{mount} • {state}`, LR243); where the longest does not hold on one line at a shape and Text size, the name stands over the state for every mount. The starters and the found weapons carry their names and prices on their tiles (LR503, which amends LR423 in the line's place). `RIDE OUT` stays in the dock whatever is focused: it is the screen's action, not the focused thing's. Choosing an owned thing equips it at once; the large preview always shows what rides out, and changes when a thing is equipped, not when it is focused. A locked mount is named and explained on that line and seen large in the Stable (LR423, LR503)."
+        ],
+        [
+          "Outfitter",
+          "Loadout; Back returns to the selected loadout and keeps the equipped look.",
+          "Equip an owned look, never buy here."
+        ],
+        [
+          "Store and Stable",
+          "Main normally; a returnable shortcut goes back to the calling view.",
+          "Store opens Buy; a locked item shows its lock line in the detail area, in place of the price (LR243). Stable opens previews and equips (LR441): an owned mount that is not equipped shows `EQUIP` in the detail area's action place (`menu.stable.equip`); the equipped one shows `Equipped`; a locked mount shows its lord lock line in the detail area, in place of the action (LR243). The horse cloth row is a stepper among the cloths owned, and shows its value with no arrows while one is owned. A change applies from the next ride started (LR441); mounts are not sold."
+        ],
+        [
+          "Upgrades",
+          "Main, Victory or Defeat; Back restores the exact opener.",
+          "Open Buy or Refund and return to Upgrades after Cancel."
+        ],
+        [
+          "Armoury, Bestiary and Achievements",
+          "Codex from Main; its tabs are siblings. Back from a detail restores the same tab and scroll. Back from the Codex shell returns Main.",
+          "Goals are visible as soon as the Codex opens. Tabs are not a chain of screens to back through."
+        ],
+        [
+          "Buy, Refund and lock tips",
+          "The owning item or screen in Store, Loadout, Upgrades, the map or Codex; Back or Cancel returns to that exact opener.",
+          "Confirm returns to the initiating view with updated state. A lock line in a detail area (Store, Outfitter, Loadout, Stable, Codex, Upgrades, the World Map's land tip, the Land view's level panel) opens nothing, so focus stays on the thing; a lock `tooltip` (a locked row of the Main menu, which has no detail area) closes on the next tap or by Back, Escape or B and restores focus to its row (LR243). A Buy or Refund prompt has two worded buttons and neither an arrow nor an X (LR242). Refund returns all Upgrades spend, including singles, but not weapons or looks. A saved ride keeps its original upgrade state and current counters, without a refill (LR61; Exact I8). Locked items never skip to buy without meeting their gate."
+        ],
+        [
+          "Mount reveal and next-land opening",
+          "First lord win: Victory opens the reveal on Next; Back returns to that Victory without clearing the pending reveal. Mount won draws no arrow: `CONTINUE` is the one thing to press; Escape, `B` and the device's Back take this route (LR451).",
+          "The mount is already earned. Continue to the map and lift the fog over the next land. At the final reveal, Continue goes to the ending instead."
+        ],
+        [
+          "Campaign ending",
+          "Final result route through Gryphon reveal; first-viewing Back returns to Victory with the ending still pending. The Ending draws no Back arrow: `CONTINUE` is the one thing to press; Escape, `B` and the device's Back take this route (LR510).",
+          "Continue opens Credits. The mount grant is already recorded and cannot be lost here (Exact I4)."
+        ],
+        [
+          "Credits",
+          "On first viewing, Back returns to Campaign ending; on later viewing, Back returns to the Settings caller: Credits open from Settings only, wherever Settings was opened (LR457). A later viewing of the Credits shows Back alone; `WORLD MAP` shows only in the campaign's finale (LR456).",
+          "The first viewing's `WORLD MAP` button opens the fully open World Map (LR456). Gryphon is already owned (LR26; Exact I4)."
+        ]
+      ],
+      "section": [
+        "Dusk Knight: screen audit outside a run",
+        "Brief for the painter",
+        "Parent and Back"
+      ]
+    },
+    {
+      "header": [
+        "Screen",
+        "Shapes drawn",
+        "Shapes still to draw"
+      ],
+      "id": "L596",
+      "rows": [
+        [
+          "Title / Ride",
+          "None as its own screen; UI10 supplies the title art.",
+          "Computer, iPad, upright phone, sideways phone; show small gear and prove Ride starts Keep Level 1 directly; returning Title shows Main alone or primary Resume plus Main if an active ride exists."
+        ],
+        [
+          "Main menu, B",
+          "Computer (UI10-3), upright phone (UI10-4).",
+          "iPad and sideways phone; prove early menu, no-save state and controller focus."
+        ],
+        [
+          "A menu and A directory, comparison only",
+          "Computer (UI10-1, UI16-1) and upright phone menu (UI10-2).",
+          "None for the archived option."
+        ],
+        [
+          "World map, realm",
+          "Computer (UI12-1).",
+          "iPad, upright phone, sideways phone; show the locked land's opening condition."
+        ],
+        [
+          "Land view",
+          "Upright phone (UI12-2).",
+          "Computer, iPad, sideways phone; add first-clear reward, cleared, locked and separate Keep/Weald Level 10 lord panels."
+        ],
+        [
+          "Upgrades",
+          "Computer (UI11-3).",
+          "iPad, upright phone, sideways phone."
+        ],
+        [
+          "Loadout",
+          "Computer (UI6-2).",
+          "iPad, upright phone, sideways phone."
+        ],
+        [
+          "Outfitter, from Loadout",
+          "Computer (UI8-2).",
+          "iPad, upright phone, sideways phone."
+        ],
+        [
+          "B Store",
+          "Computer (UI16-2).",
+          "iPad, upright phone, sideways phone; show each category, including Horse Cloth."
+        ],
+        [
+          "Stable",
+          "Computer (UI8-1).",
+          "iPad, upright phone, sideways phone; prove an actual unlock and the mutation preview."
+        ],
+        [
+          "Codex, Armoury",
+          "Computer (UI7-1).",
+          "iPad, upright phone, sideways phone; show the four sections and an exact lock."
+        ],
+        [
+          "Codex, Bestiary grid and entry",
+          "Computer (UI15-1 and UI15-2).",
+          "iPad, upright phone, sideways phone; prove scrolling beyond the opening page."
+        ],
+        [
+          "Codex, Achievements",
+          "Computer (UI15-3).",
+          "iPad, upright phone, sideways phone."
+        ],
+        [
+          "Settings and save states",
+          "None.",
+          "Computer, iPad, upright phone, sideways phone. Settings content per Systems §12; show an English-only browser layout, no Language row, a usable save, disabled Import/Delete when opened from Pause, storage trouble, LR85 rejection cases, and import/delete prompts. Show `Guide arrows` and its help line in Display (`SCREENS-run.md` proves the live arena arrow comparison, LR83)."
+        ],
+        [
+          "Shared buy/refund confirmation and locked tooltip",
+          "None.",
+          "Computer, iPad, upright phone, sideways phone. Same Buy confirmation for a weapon in Loadout or Store. A locked thing explains itself in the screen's detail area or in the `tooltip` part, one look on every shape; no centred lock panel and no hanging plaque (LR243)."
+        ],
+        [
+          "Campaign end and credits",
+          "None.",
+          "Computer, iPad, upright phone, sideways phone; LR26 and Exact Rules; show the Gryphon reveal, ending and credits before the fully open map. Prove the normal mount reveal and next-land fog separately."
+        ],
+        [
+          "Kit swatch and app icon",
+          "UI17-1 is a swatch and UI9-4 an icon, not device layouts.",
+          "No device screen cuts for these two references. Fill UI9-4's four grey corners to a plain square master, export the store and manifest icon sizes, and make the corrected swatch."
+        ]
+      ],
+      "section": [
+        "Dusk Knight: screen audit outside a run",
+        "Views not yet shown in the supplied pictures"
+      ]
+    },
+    {
+      "header": [
+        "Issue",
+        "Two possible answers or reading",
+        "Answer"
+      ],
+      "id": "L622",
+      "rows": [
+        [
+          "Menu and Store",
+          "Do the proposed New state and equipped title art stay?",
+          "Main menu B and Store B are approved with the Nov 29 recommendations (D47 and D40). A is parked. The New mark and the equipped rider in the title art stay as PROPOSALS of record M1."
+        ],
+        [
+          "Realm details",
+          "Should the realm itself have a knight marker, and should lord flags vary by lord? The stage record itself follows LR14.",
+          "The flags vary: one flag for each lord, eight different flags (record W1; Brief for the painter, the row World map, realm), using the eight working `PROPOSAL` lord emblems from `ENEMIES-lords.md` listed in the `World map, realm` row above rather than repeating the player's sunburst. The knight marker on the realm is drawn (LR412; `allowed and not required` stood here until Nov 30, 2026): it is the crimson rider of UI12-2, and it is never the only sign of the current land (the same row of the brief). He judges it on the picture."
+        ],
+        [
+          "Mounts and mutations",
+          "Land 7's mount and its working name. Whether a lord's mount could also be bought stays a working pick he can overrule; do not draw a purchase path in the current earn-only plan. Confirm mutation names before final art.",
+          "Land 7's mount is the White Hart (MO15-1, the working picture, LR233; the second take is MO16-1 and the pick is Brandon's, LR225 (3)), recommended by Project Planner from the six LR72 candidates and approved with the Round 5 report on Nov 29, 2026 (LR111); White Hart is a low-risk working name and not cleared. Mounts are cosmetic looks with the same stats, earned from lords and not sold, a working pick he can overrule (Systems §14, D32); no purchase path is drawn. The eighteen mutation names are in Systems §7."
+        ],
+        [
+          "Decorative copy",
+          "Leave seals, the blank disk and unexplained outlines out. Do the two kit taglines have a place in live text, or are they swatch-only?",
+          "Left out, as record A1 says. The two taglines are swatch samples only: `GAME-PLAN-text.md` (section 17, the row for the kit swatch) places neither, so no screen carries them."
+        ]
+      ],
+      "section": [
+        "Dusk Knight: screen audit outside a run",
+        "Questions for the team lead"
+      ]
+    },
+    {
+      "header": [
+        "View",
+        "Row",
+        "What it settles"
+      ],
+      "id": "L633",
+      "rows": [
+        [
+          "Title",
+          "LR378",
+          "No layout table for the Title on any shape."
+        ],
+        [
+          "Title",
+          "LR379",
+          "Returning Title: build strip one row of six or two rows of three on the upright phone."
+        ],
+        [
+          "Title",
+          "LR380",
+          "Where a storage or other-tab banner sits on the Title at first launch."
+        ],
+        [
+          "Main menu B (UI10-3, UI10-4)",
+          "LR381",
+          "No layout table for Main on any shape."
+        ],
+        [
+          "Main menu B (UI10-3, UI10-4)",
+          "LR382",
+          "The NEW mark and the equipped rider are PROPOSALS, not passed by Brandon."
+        ],
+        [
+          "Main menu B (UI10-3, UI10-4)",
+          "LR383",
+          "The computer keeps a drawn Back on Main, and Main has no header bar: where does it sit."
+        ],
+        [
+          "Main menu B (UI10-3, UI10-4)",
+          "LR384",
+          "Which save shows the second equipped look, and on which shapes."
+        ],
+        [
+          "Main menu B (UI10-3, UI10-4)",
+          "LR385",
+          "Where the Run abandoned line sits, and how long it stays."
+        ],
+        [
+          "Resume panel",
+          "LR386",
+          "No layout table for the Resume Run panel."
+        ],
+        [
+          "Resume panel",
+          "LR387",
+          "Three words (RESUME, ABANDON, BACK): a prompt, or a panel with an X."
+        ],
+        [
+          "Resume panel",
+          "LR388",
+          "Which parent is drawn behind it, Title or Main."
+        ],
+        [
+          "Resume panel",
+          "LR389",
+          "No checked save for the boss-restart state."
+        ],
+        [
+          "Resume panel",
+          "LR390",
+          "An incompatible saved run: Resume disabled, an explanation and a discard; no key, no place."
+        ],
+        [
+          "Abandon confirmation",
+          "LR391",
+          "Abandon-and-ride: which parent is behind it."
+        ],
+        [
+          "Abandon confirmation",
+          "LR392",
+          "Is CONFIRM in the destructive red here."
+        ],
+        [
+          "Settings",
+          "LR393",
+          "No layout table for Settings."
+        ],
+        [
+          "Settings",
+          "LR394",
+          "Which Controls rows the iPad shows."
+        ],
+        [
+          "Settings",
+          "LR395",
+          "Which control each row uses; Card input delay and the dead zones."
+        ],
+        [
+          "Settings",
+          "LR396",
+          "No text key for five things in the Save group and the shake slider."
+        ],
+        [
+          "Settings",
+          "LR397",
+          "Text size 125% and 150%: which menu screens get a picture."
+        ],
+        [
+          "Settings",
+          "LR398",
+          "Settings from Pause: over the dimmed run, or a full screen."
+        ],
+        [
+          "Settings",
+          "LR399",
+          "Hold click to steer when Mouse control is not Steer: hidden or shown disabled."
+        ],
+        [
+          "Remap keys",
+          "LR400",
+          "Remap keys has no screen entry, layout or picture."
+        ],
+        [
+          "Remap keys",
+          "LR401",
+          "The 17 action names have no text keys."
+        ],
+        [
+          "Remap keys",
+          "LR402",
+          "Do key and controller caps show on menus on touch shapes; where is the computer legend."
+        ],
+        [
+          "Remap keys",
+          "LR403",
+          "A panel with an X, or a full view with a Back box."
+        ],
+        [
+          "Import save preview",
+          "LR404",
+          "No layout table for the Import views."
+        ],
+        [
+          "Import save preview",
+          "LR405",
+          "Paste box as its own step, or one view that grows a preview."
+        ],
+        [
+          "Import save preview",
+          "LR406",
+          "Three rejected fixtures; two have their own words."
+        ],
+        [
+          "Delete-save confirmations",
+          "LR407",
+          "No layout table for the Delete prompts."
+        ],
+        [
+          "Storage and extra-tab notices",
+          "LR408",
+          "Where each banner sits, and whether it pushes content down."
+        ],
+        [
+          "Storage and extra-tab notices",
+          "LR409",
+          "Recovery for incompatible data: one sentence, no buttons, layout or fixture."
+        ],
+        [
+          "Storage and extra-tab notices",
+          "LR410",
+          "Which screen proves the read-only second tab."
+        ],
+        [
+          "World map (UI12-1)",
+          "LR411",
+          "No layout table for the World Map."
+        ],
+        [
+          "World map (UI12-1)",
+          "LR412",
+          "Knight marker on the realm: draw it or not."
+        ],
+        [
+          "World map (UI12-1)",
+          "LR413",
+          "The eight lord flags are PROPOSAL emblems."
+        ],
+        [
+          "World map (UI12-1)",
+          "LR414",
+          "Where the lock tip opens now that pinned tips are retired."
+        ],
+        [
+          "World map (UI12-1)",
+          "LR415",
+          "Does the wallet show in the map header."
+        ],
+        [
+          "Land view and level panel (UI12-2)",
+          "LR416",
+          "No layout table for the Land view and Level Panel."
+        ],
+        [
+          "Land view and level panel (UI12-2)",
+          "LR417",
+          "Lock line of a level: tooltip, or the Level Panel."
+        ],
+        [
+          "Land view and level panel (UI12-2)",
+          "LR418",
+          "What a found-weapon seal shows after the reveal, and after the weapon is bought."
+        ],
+        [
+          "Land view and level panel (UI12-2)",
+          "LR419",
+          "Is START pinned outside the scrolling panel on the upright phone."
+        ],
+        [
+          "Land view and level panel (UI12-2)",
+          "LR420",
+          "Lands 2 to 8 show their land rule as the featured event; no picture."
+        ],
+        [
+          "Loadout (UI6-2)",
+          "LR421",
+          "No layout table for Loadout."
+        ],
+        [
+          "Loadout (UI6-2)",
+          "LR422",
+          "Upright phone: which picker is open first, and how the player swaps."
+        ],
+        [
+          "Loadout (UI6-2)",
+          "LR423",
+          "Where a locked mount's lock line goes on phones."
+        ],
+        [
+          "Loadout (UI6-2)",
+          "LR424",
+          "Does the wallet show on Loadout."
+        ],
+        [
+          "Owned-looks Outfitter (UI8-2)",
+          "LR425",
+          "No layout table for the Outfitter."
+        ],
+        [
+          "Owned-looks Outfitter (UI8-2)",
+          "LR426",
+          "Five tabs: Round 6 let them scroll; no row of tabs may scroll."
+        ],
+        [
+          "Owned-looks Outfitter (UI8-2)",
+          "LR427",
+          "A lord-locked land armour in the Outfitter: which line."
+        ],
+        [
+          "B Store (UI16-2)",
+          "LR428",
+          "Computer and iPad are in words only."
+        ],
+        [
+          "B Store (UI16-2)",
+          "LR429",
+          "Sideways tabs: 48 pt in the fixture, 52 pt by LR-K7."
+        ],
+        [
+          "B Store (UI16-2)",
+          "LR430",
+          "Does NEW show inside the Store, and when does it clear."
+        ],
+        [
+          "B Store (UI16-2)",
+          "LR431",
+          "No short-gold item is named."
+        ],
+        [
+          "B Store (UI16-2)",
+          "LR432",
+          "At 125% and 150% on the upright Store, what gives way first."
+        ],
+        [
+          "Buy and Refund confirmations",
+          "LR433",
+          "Which button holds focus when a Buy prompt opens."
+        ],
+        [
+          "Buy and Refund confirmations",
+          "LR434",
+          "One prompt, two keys with the same word BUY."
+        ],
+        [
+          "Buy and Refund confirmations",
+          "LR435",
+          "No layout table for the prompt."
+        ],
+        [
+          "Buy and Refund confirmations",
+          "LR436",
+          "Save A has a saved run, so which fixture shows the prompt without the saved-run line."
+        ],
+        [
+          "Upgrades and refund (UI11-3)",
+          "LR437",
+          "No layout table for Upgrades."
+        ],
+        [
+          "Upgrades and refund (UI11-3)",
+          "LR438",
+          "The computer has a Round 6 picture of one moment only."
+        ],
+        [
+          "Upgrades and refund (UI11-3)",
+          "LR439",
+          "LR-K6 lists Upgrades, yet nothing there is locked."
+        ],
+        [
+          "Stable (UI8-1)",
+          "LR440",
+          "No layout table for the Stable."
+        ],
+        [
+          "Stable (UI8-1)",
+          "LR441",
+          "Can the player change mount or cloth in the Stable."
+        ],
+        [
+          "Stable (UI8-1)",
+          "LR442",
+          "Where the detail area for a locked mount sits."
+        ],
+        [
+          "Stable (UI8-1)",
+          "LR443",
+          "The mutation names are to be confirmed before final art."
+        ],
+        [
+          "Armoury (UI7-1)",
+          "LR444",
+          "No layout table for the Codex."
+        ],
+        [
+          "Armoury (UI7-1)",
+          "LR445",
+          "Computer and iPad rest on Round 5 pictures."
+        ],
+        [
+          "Bestiary grid and entry (UI15-1, UI15-2)",
+          "LR446",
+          "An entry: a full view with Back, or a panel over the grid with an X."
+        ],
+        [
+          "Bestiary grid and entry (UI15-1, UI15-2)",
+          "LR447",
+          "Five of six Bestiary moments rest on Round 5 pictures."
+        ],
+        [
+          "Bestiary grid and entry (UI15-1, UI15-2)",
+          "LR448",
+          "Do the header count and the jump row show on the entry and land page."
+        ],
+        [
+          "Achievements (UI15-3)",
+          "LR449",
+          "No fixture shows a finished achievement or a prize granted."
+        ],
+        [
+          "Achievements (UI15-3)",
+          "LR450",
+          "Five rows kept as a study, nine tasks listed: how many rows show."
+        ],
+        [
+          "Mount won",
+          "LR451",
+          "Round 6 keeps a Back arrow; this view has no header bar."
+        ],
+        [
+          "Mount won",
+          "LR452",
+          "The five other lord mounts have no reveal picture."
+        ],
+        [
+          "Campaign ending",
+          "LR453",
+          "The ending's prose is UNKNOWN."
+        ],
+        [
+          "Campaign ending",
+          "LR454",
+          "Rests on Round 5 pictures only."
+        ],
+        [
+          "Credits",
+          "LR455",
+          "The names in the credits are UNKNOWN; the panel is empty."
+        ],
+        [
+          "Credits",
+          "LR456",
+          "Does a later viewing show the WORLD MAP button."
+        ],
+        [
+          "Credits",
+          "LR457",
+          "Credits from Main: two lines say so, Main B has no entry."
+        ]
+      ],
+      "section": [
+        "Dusk Knight: screen audit outside a run",
+        "Rulings of Nov 30, 2026 on these views (LR378 to LR457)"
+      ]
+    },
+    {
+      "header": [
+        "Record and screens",
+        "Vampire Survivors",
+        "Survivor.io",
+        "Dusk Knight and why"
+      ],
+      "id": "L722",
+      "rows": [
+        [
+          "M1: Home order, save, progress and equipped title art (UI10)",
+          "MEASURED: the PC example has prominent Start, separate Power Up, Collection, Unlocks, a top gold counter and Options. No Resume in that frame ([PC main menu screenshot](https://vampire.survivors.wiki/images/Main_menu_-_basic.png)). STATED: the account menu can support cloud saves ([Main menu](https://vampire.survivors.wiki/w/Main_menu)); first-time play starts with Mad Forest, unlocked by default ([Stages](https://vampire.survivors.wiki/w/Stages)).",
+          "MEASURED: current chapter art, name, Longest Survived, a numbered chest mark and Start are together ([Battle screen sample](https://medievalfun.com/wp-content/uploads/2023/04/how-to-access-chapter-chest-survivor-io.jpg)); account level, gems, coins, energy and menu are separate above ([header sample](https://medievalfun.com/wp-content/uploads/2023/04/settings-menu-and-announcements-survivors-io.jpg)). An independent fresh-account capture reports three locked bottom tabs ([Dumb Game Lab](https://dumbgamelab.com/ref/en/survivor-io/)). UNKNOWN whether current home has a dedicated saved-run action.",
+          "Keep Brandon's Resume, Level Select and Upgrades order, gold and gear. Under working B (LR15), Resume only when a save can be used, with land, level, clock and ranked build strip; Abandon shows what is banked before the player confirms (LR27 and Exact Rules). Show land/stage progress and use the LR14 label if repeating a record. PROPOSAL: a quiet earned-only New mark and the actual equipped title rider rather than a generic portrait. Brotato demonstrates a direct return from home ([Brotato progression](https://brotato.wiki.spellsandguns.com/Progress)). Variable title art makes earned looks visible and costs extra skin-fit proofs. First launch uses Title Ride to start Keep Level 1; its gear opens Settings before a fight. Keep Codex and Stable visible with clear locks and open Achievements goals when Codex opens (LR28). Players can see what is ahead without guessing what to unlock. No account XP signal."
+        ],
+        [
+          "M2: Store versus collection, coin cue and A/B (UI10, UI16, UI8-2, UI17-1)",
+          "STATED: Power Up, the item Collection and Unlocks are separate from real-money mobile DLC Store ([Main menu](https://vampire.survivors.wiki/w/Main_menu)); the PC screenshot visibly handles gold up top ([PC main menu](https://vampire.survivors.wiki/images/Main_menu_-_basic.png)).",
+          "STATED: Battle and Equipment are distinct from Shop ([Talk Android guide](https://www.talkandroid.com/24372-survivor-io-ultimate-game-guide-with-tips-2023/)); premium gems and paid packs are explicitly sold ([App Store listing](https://apps.apple.com/us/app/survivor-io/id1528941310)).",
+          "PROJECT PLANNER: B is approved for the menu and Store (D47 and D40; LR7 for Store tabs). Keep A only as an unchanged comparison. Separate Store, Stable and Codex because buying, riding and reading are distinct goals. The Outfitter reachable from Loadout is for wearing looks, not a second store. Use a clear gold cue and no premium offers, gem wallet or account-level progression."
+        ],
+        [
+          "U1: Training, ranks, prices, singles and refund (UI11-3)",
+          "STATED: the shop displays icon, rank boxes, selected benefit, buy/upgrade, total gold and refund; its ranks vary and Revival is one purchase. Card Reroll is a separate upgrade with multiple ranks ([PowerUps](https://vampire.survivors.wiki/w/PowerUps)). Ordinary chest reroll is not its card reroll (`research/round3/ROUND3-DECISIONS.md`, Chests, cites the Arcana and Treasure Chest pages).",
+          "MEASURED: one Restoration upgrade in Evolve shows a gold-coin price ([Evolve screenshot](https://medievalfun.com/wp-content/uploads/2023/04/Evolve-upgrades-and-Adventure-level.jpg)). STATED: Evolve nodes unlock with Adventure Level ([MedievalFun guide](https://medievalfun.com/survivor-io-guide-tips-and-tricks-for-beginners/)). A separate guide describes gems in its Evolution Tree, so do not generalise one price across all nodes ([LevelWinner guide](https://www.levelwinner.com/survivor-io-guide-tips-tricks-strategies-to-slay-hordes-of-zombies-and-save-the-city/)). Full refund is UNKNOWN.",
+          "PROJECT PLANNER: ten five-rank kinds and three singles, Extra Reroll, Revive and Chest Redraw (LR6). Prices and effects per `BALANCE.md`, §2 and LR19. Show current and next, more rows, maxed and short-gold states, plus a full free refund of every rank and the three singles, with amount and confirmation (LR61). A saved ride keeps its original upgrade state and current counters, without a refill. Halls of Torment is another full-refund example ([IGN's Blessings guide](https://www.ign.com/wikis/halls-of-torment/Beginner%27s_Guide)). Each single is permanent unless refunded: one extra Reroll, one Revive and one Chest Redraw charge per run (LR21). Revive is a second life even in a lord fight (LR87). No rebuy without an explicit refund. The full refund lets a player try a different weapon without a second grind."
+        ],
+        [
+          "W1: Eight lands, foreshadowed landmarks, lane of seals and input (UI12)",
+          "STATED: stages open by play, chosen in a stage selector after character choice ([Stages](https://vampire.survivors.wiki/w/Stages)); MEASURED: illustrated scrolling rows with stage labels, thumbnail, description and a separate Start ([stage selector sample](https://vampire.survivors.wiki/images/Stage_Selection_UI.jpg)).",
+          "STATED: current Battle chapter art opens the chapter list, and clearing one opens the next ([Talk Android guide](https://www.talkandroid.com/24372-survivor-io-ultimate-game-guide-with-tips-2023/)). Exact current appearance of locked chapters is UNKNOWN.",
+          "Brandon picked the painted Idea A and fog. Keep eight named landmarks with clear progress and eight lord flags; each open land shows ten numbered stops. Apply fog to unreached lands and levels, with lock shapes and states still discernible. After a first lord win, Victory goes to mount reveal then the opening map. After the Dawn Archon, Victory goes to the Gryphon reveal, the ending and credits, then the fully open map (revised LR26). An equivalent complete campaign handoff is UNKNOWN in both direct comparisons. Hades rolls credits during the return home rather than closing off further play ([GINX ending guide](https://www.ginx.tv/en/hades/true-ending-requirements)); here the Gryphon gets its own beat before the ending, and the open map clearly offers more rides. Locked lands name the lord who opens them; locked levels say `Win the level before` (Systems §9 and §11). Use an obvious current spot and complete/available/locked set, not red versus grey alone. Super Mario World shows why a connected map built around forests, caves and bridges feels like a single world ([Nintendo World Report retrospective](https://www.nintendoworldreport.com/feature/42441/super-mario-world-review-revisit)). Here the cost is distinct terrain and responsive layouts, and the gain is a road the player remembers rather than 80 tiny seals in a grid."
+        ],
+        [
+          "W2: Stage details, survival record and clear timing (UI12, UI10)",
+          "MEASURED: selected-stage info includes Time Limit and modifiers ([stage selector sample](https://vampire.survivors.wiki/images/Stage_Selection_UI.jpg)). STATED: normal clears are by reaching the clock time rather than killing the Reaper ([Stages](https://vampire.survivors.wiki/w/Stages)).",
+          "MEASURED: Chapter 1 has `Longest Survived: 6m 28s` distinct from Start ([Battle screen sample](https://medievalfun.com/wp-content/uploads/2023/04/how-to-access-chapter-chest-survivor-io.jpg)). STATED: survival milestones and clear rewards are distinct ([chapter guide](https://medievalfun.com/survivor-io-guide-tips-and-tricks-for-beginners/)); killing the boss is required to clear ([PocketGamer.biz](https://www.pocketgamer.biz/how-innovation-and-iteration-has-transformed-survivorio/)). The 5:00, 10:00, 15:00 precedent is sourced in `research/round3/ROUND3-DECISIONS.md`, Bosses, elites and how a level ends.",
+          "PROJECT PLANNER (LR14): before first clear, `Longest survived` with the time if a record exists; after first clear, a tick and `Cleared`. No best time: the wave clock ends at the same minute and the final boss must die. Leave it blank before Save A's first Level 4 run ends; after Abandon, show `Longest survived 04:30`. Dark shapes mark LR23's loan locations without making a purchase available before reveal. Display the first-clear reward before the first win and never promise it on a replay (Systems §2; amounts per Balance). Use named bosses from `ENEMIES-bosses.md`, §4.1 and §5, and Spine times for every stage panel. Darkest Dungeon shows length and objective beside a selectable quest ([IGN Estate Map walkthrough](https://www.ign.com/wikis/darkest-dungeon/HUD)). Players can compare their survival before a win and prepare for the actual opponents. At a lord stop, LR68 also keeps the best recorded lord health bar with phase marks after an in-ring defeat. Exact equivalent in both games is UNKNOWN. Cuphead shows closeness to victory on its death screen ([Critics at Large](https://www.criticsatlarge.ca/2017/10/victory-vindication-studio-mdhr-cuphead.html)); Dusk Knight keeps the best lord attempt on the map too because the fixed 15:00 wave clock alone cannot distinguish lord attempts."
+        ],
+        [
+          "L1: Choose armour, mount and four starters before Ride Out (UI6-2)",
+          "STATED: character tiles and detail show starting weapon, outfit and stats, with stages chosen separately ([Characters](https://vampire.survivors.wiki/w/Characters), [Stages](https://vampire.survivors.wiki/w/Stages)).",
+          "STATED: gear chosen before a battle; the equipped weapon determines starting Active Skill. A matching Passive at level 1 is required for that skill's Evo ([One Chilled Gamer skills guide](https://onechilledgamer.com/survivor-io-skill-guide/)).",
+          "Use a clear pre-ride view of this stage, with the assembled rider and the chosen weapon actually shown. Four non-magic starters, three gold unlocks, Fireball in runs only. Outfits and mounts do not add stats. PROJECT PLANNER (LR5): a locked weapon that can be bought has `BUY`, coin and a Balance price in Loadout, with the same confirm as Store. Its unlock is permanent, not a start toll. A revealed found weapon buy belongs beside the kit, not in its starter choices (LR23). 20 Minutes Till Dawn documents separate character and weapon selection ([Gigazine walkthrough](https://gigazine.net/gsc_news/en/20230415-20-minutes-till-dawn/)); combining the Dusk Knight choices lets you see the rider/weapon fit. Remove the invented seals."
+        ],
+        [
+          "L2: Mount unlocks and weapon-driven mutation preview (UI8-1, UI6-2, UI16-1)",
+          "STATED: character select shows skins and stats ([Characters](https://vampire.survivors.wiki/w/Characters)); collecting Chaos Malachite lets Mortaccio morph and evolve its Bone mid-run at level 80 ([Chaos Malachite](https://vampire.survivors.wiki/w/Chaos_Malachite)). UNKNOWN whether it has a cosmetic, boss-earned mount collection.",
+          "STATED: pets appear in Equipment, can be deployed or used as assists, and have distinct skills/stats ([pet guide](https://onechilledgamer.com/survivor-io-pet-guide/)). Those companions do not establish an equivalent mount transformation or cosmetic unlock.",
+          "Horse plus eight lord-earned mounts, unchanged stats. A clear gives a mount, not a random roll, unlike the drops from named Final Fantasy XIV trials ([Extreme Trial mount guide](https://ffxiv.consolegameswiki.com/wiki/Extreme_Trial_mounts)). State the lord at each lock. Use War Wolf for MO4-1; the enemy is Dire Wolf (LR16). The Gloaming Queen grants the White Hart (MO15-1, the working picture, LR233; LR111), a working name not yet cleared; any purchase alternative stays a working pick he can overrule, not in the current Stable. Show how six three-stage elemental lines stack in distinct regions. Making a clean animal, a lock and a real stack costs extra art but separates earned style from strength and teaches a combo."
+        ],
+        [
+          "C1: Armoury, recipes and lock hints (UI7-1)",
+          "STATED: Collection records acquired weapons and relics, with question marks for unknown slots; Unlocks states required tasks separately ([Collection](https://vampire.survivors.wiki/w/Collection), [Unlocks](https://vampire.survivors.wiki/w/Unlocks)). Deeds can unlock base weapons ([Unlocks](https://vampire.survivors.wiki/w/Unlocks)). The in-run Grimoire shows discovered evolution and union equations ([Grim Grimoire](https://vampire.survivors.wiki/w/Grim_Grimoire)).",
+          "STATED: equipment can come from chapter rewards, drops and paid chest rolls ([AppGamer equipment guide](https://www.appgamer.com/survivorio/equipment-guide)); Collection Hall shows equipment-boosting collectibles rather than just recording them ([Collection Hall guide](https://mturbogamer.com/2023/11/survivor-io-collectible-guide-collectible-chest/)); the matching passive is indicated in the run skill system ([skills guide](https://onechilledgamer.com/survivor-io-skill-guide/)).",
+          "Four sections: Weapons, Evolved Forms, Relics and Fusions, covering 18 base weapons, their 18 evolutions, 12 relics and six fusions. Each base weapon links to its relic and evolved form; show rank and next chest. Give actual lock reasons. After the first hand reveals a loaned weapon, show its entry even if the player did not take it or lost the run (LR23). HoloCure's Armoury models grouping weapons, items and combinations ([Armory](https://holocure.wiki.gg/wiki/Armory)); linked recipes go further and let a player plan without a wiki. The book explains; any purchase uses Store or Loadout. Brotato separates weapon unlock requirements ([Progress](https://brotato.wiki.spellsandguns.com/Progress)) from the shop draws ([Shop](https://brotato.wiki.spellsandguns.com/Shop)). A scheduled loan combines discovery with a chance to test before a permanent purchase; same-stage retries preserve that chance, and the weapon is never a starter."
+        ],
+        [
+          "C2: Bestiary report and unknown states (UI15-1, UI15-2)",
+          "STATED: Bestiary includes slain count, illustration, text, HP, Power, Speed, resistances, skills, and stages; unencountered entries show unknown fields, and the book gives a visible unique-enemy tally ([Bestiary](https://vampire.survivors.wiki/w/Bestiary)).",
+          "UNKNOWN: no enemy-lore book confirmed. The documented Collection Hall only names and tracks stat-granting collectibles ([Collection Hall guide](https://mturbogamer.com/2023/11/survivor-io-collectible-guide-collectible-chest/)).",
+          "Follow Brandon: paintings for slain enemies and two memorable sentences. Use lore and actual stats from `ENEMIES-rosters.md`, with Spine classes instead of raw footer numbers. For the Gargoyle Hound, Light health, Hit damage, Run speed. Show body-touch Graze only if explaining attacks. Keep the scroll and unseen shapes. Name each local rule on its land page, show three phases per lord and include a separate entry for each of the 16 named elites (LR41 and LR42; behaviours, lords and elites owner files). Brotato confirms enemy kill counts alongside descriptions in an out-of-run Codex ([New Dawn notes](https://steamdb.info/patchnotes/20558554/)). Class words make enemy strengths easier to compare; put optional variant and attack details after lore if useful."
+        ],
+        [
+          "C3: Achievements with exact criteria and known rewards (UI15-3)",
+          "STATED: completing a named condition unlocks its associated reward, and the Unlocks list names both ([Unlocks](https://vampire.survivors.wiki/w/Unlocks)); a separate claim click is not documented there.",
+          "STATED: achievement awards include gems; a red mark says the reward can be collected ([achievement guide](https://pocketgamer.io/best-ways-to-get-gems-all-methods-and-tips/)).",
+          "Use the picked Achievements name, exact clear criteria and fixed named rewards alongside progress. Systems D43 proposes nine goals with six prestige sets and three special dyes; none give power. Grant rewards at settlement and celebrate the earned state, without a claim button. A named prize gives the rider a reason to pursue a goal; the draft's chest, frame and banner are not the specified rewards."
+        ],
+        [
+          "S1: Shop stock, price, lock reasons and preview (UI16-2, UI8-2, UI6-2)",
+          "STATED: gold can buy characters and lock conditions can precede availability ([Characters](https://vampire.survivors.wiki/w/Characters)); permanent stat upgrades have a distinct menu ([PowerUps](https://vampire.survivors.wiki/w/PowerUps)). Exact dedicated same-stat armour shop equivalent is UNKNOWN.",
+          "STATED: gold pays for gear/character upgrades, while shop gems buy equipment-chest chances ([MedievalFun guide](https://medievalfun.com/survivor-io-guide-tips-and-tricks-for-beginners/)).",
+          "PROJECT PLANNER: six Store tabs (LR7), Weapons, Armour, Dyes, Banners, Card Frames and Horse Cloth; no Mounts tab without Brandon's approval. Show fixed `BUY` with coin and price (LR5, LR19; `BALANCE.md`), a turning plinth and named qualifications for play-earned looks. Plain Buy is not ambiguous in a gold-only game; keeping the same confirm in Store and Loadout protects a purchase whichever way the player got there. Dead Cells shows distinguished boss-challenge outfits ([Outfits](https://deadcells.wiki.gg/wiki/Outfits)); preserve the accomplishment, not random spend. In the shared Keep Level 4 save, no land armour is for sale: show the lord requirement. Show an already available set when proving a normal look purchase. In Save B, the revealed Pyre Nova appears with the same 400-gold purchase in Store and Loadout (LR23 and Balance). Keep the 18 armour looks and 20 plus three dyes, with scroll and category proofs rather than cramming every item into view."
+        ],
+        [
+          "A1: Art, states and readable layout across devices (all)",
+          "MEASURED: Start and Power Up are labelled and distinct, stage rows show name and number, and Back is visible ([main menu](https://vampire.survivors.wiki/images/Main_menu_-_basic.png), [stage select](https://vampire.survivors.wiki/images/Stage_Selection_UI.jpg)). STATED: adjusts orientation and display/input settings ([Options](https://vampire.survivors.wiki/w/Options)).",
+          "MEASURED: portrait sets controls around legible chapter art and a clear Start ([Battle screen](https://medievalfun.com/wp-content/uploads/2023/04/how-to-access-chapter-chest-survivor-io.jpg)). Exact controller treatment is UNKNOWN.",
+          "Keep picked UI17-1 materials, the proper title, one gold wallet, in-run XP, six plus six slots and a correct Whetstone. Remove unexplained outlines, gem `36` and blank map disk. Card Frames are cosmetic (LR8); put kind and readiness in labelled badges and partner icons, not in the border. Plan all four shapes (LR18): computer, iPad, upright phone, sideways phone. Design visible focus and disabled states with shape, type and wording. Every screen picture passes three tests (LR125). Shape: an upright-phone picture is 0.461 wide to tall within 0.005 and a sideways one between 2.146 and 2.193, the upright band turned on its side, measured as pixel width over pixel height of the screen area. Touch floor: every finger control is at least 48 × 48 pt, Material's 48 dp target ([Material 3 structure](https://m3.material.io/foundations/designing/structure)) above Apple's 44 × 44 pt default ([Apple accessibility guidance](https://developer.apple.com/design/human-interface-guidelines/accessibility)), measured as the control's drawn frame, 144 × 144 px on a 1179 px wide upright or 2556 px wide sideways phone picture or 96 × 96 px on a 2048 px wide iPad picture; a picture drawn at another size scales from the width of its own shape. Text floor: the smallest text is 11 pt, Apple's minimum ([Apple typography](https://developer.apple.com/design/human-interface-guidelines/typography)), measured as a cap height of about 23 px on a 1179 px wide upright or 2556 px wide sideways phone picture, scaled from the width of its own shape at another size; where this plan gives a larger size, that size is the test. Distinct layouts preserve both the paintings and useful controls."
+        ],
+        [
+          "A2: Settings and no-save screen (missing views)",
+          "STATED: Options separates music/SFX, language, control and display settings; orientation on mobile and a blood toggle are documented ([Options](https://vampire.survivors.wiki/w/Options)).",
+          "MEASURED: gear-labelled Settings is one tap into the drawer on the sample, beside Mail and Announcement ([header sample](https://medievalfun.com/wp-content/uploads/2023/04/settings-menu-and-announcements-survivors-io.jpg)). Full settings contents are UNKNOWN.",
+          "Use the same Settings from the Title gear, Main or Pause, returning to the exact caller. Obey device Reduce Motion from the first frame, before the player can open Settings; the browser preference communicates which motion to reduce ([MDN](https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion)). Matching support in the two competitors is UNKNOWN. The browser is English with no Language row; add a chooser only when a build ships more than one language (LR36). No fake browser Quit. No Resume if there is no file; an explicit Abandon and summary protects the saved run (LR27). Separate state proofs show the player can control their session and not accidentally lose a run."
+        ],
+        [
+          "A3: App icon (UI9-4)",
+          "MEASURED: the iOS listing's icon is a close, high-contrast portrait of a dark-haired man in a red-lined cloak against a dark red field, with no wordmark ([Vampire Survivors App Store listing](https://apps.apple.com/us/app/vampire-survivors/id6444525702)).",
+          "MEASURED: the iOS listing's icon uses a large purple-hatted figure above gold and a pumpkin, with no title wordmark ([Survivor.io App Store listing](https://apps.apple.com/us/app/survivor-io/id1528941310)).",
+          "Retain Brandon's UI9-4, the close helm with plume, not the more distant horse and knight. Both examples put the character first. Dusk Knight gives the silhouette one job, to be recognisable quickly. The repo's tiny-size comparison backs the close crop (`research/round4/ROUND4-ANSWERS.md`, §2). Fill the four grey corners to a square master (LR159), export that at platform sizes and check it on dark and light backgrounds; don't reopen the concept."
+        ]
+      ],
+      "section": [
+        "Dusk Knight: screen audit outside a run",
+        "Decision records"
+      ]
+    }
+  ]
+}

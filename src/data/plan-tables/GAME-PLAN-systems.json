@@ -1,0 +1,1633 @@
+{
+  "file": "game-plan/GAME-PLAN-systems.md",
+  "tables": [
+    {
+      "header": [
+        "File in `game-plan/`",
+        "Holds"
+      ],
+      "id": "L34",
+      "rows": [
+        [
+          "`GAME-PLAN-systems.md` (this file)",
+          "The rules of the game; the list of screens; Decision records D1 to D57"
+        ],
+        [
+          "`GAME-PLAN-exact-rules.md`",
+          "Exact order and edge cases: hands, card tools, chests, found weapons, the end of a level, death and leaving, saving, first launch and Back"
+        ],
+        [
+          "`GAME-PLAN-text.md`",
+          "Every word the player reads"
+        ],
+        [
+          "`GAME-PLAN-catalogue.md`",
+          "Every store item, mount, achievement and Bestiary entry by name"
+        ],
+        [
+          "`GAME-PLAN-settings.md`",
+          "Every setting and default, Reduce Motion, danger-mark colours, keys and buttons"
+        ],
+        [
+          "`BALANCE.md`, `BALANCE-weapons.md`, `BALANCE-build.md`, `BALANCE-feel.md`",
+          "Every number"
+        ],
+        [
+          "`ENEMIES-rosters.md`, `ENEMIES-behaviours.md`, `ENEMIES-elites.md`, `ENEMIES-bosses.md`, `ENEMIES-lords.md`, `boss-cards/`",
+          "Every enemy, land rule, elite, boss and lord"
+        ],
+        [
+          "`SCREENS-run.md`, `SCREENS-menus.md`",
+          "Every screen as it will be drawn"
+        ],
+        [
+          "`references/SHEETS-PLAN.md`, section 10 (not in this folder)",
+          "The pictures still to draw"
+        ]
+      ],
+      "section": [
+        "Dusk Knight: the game plan, core systems",
+        "The game on one page"
+      ]
+    },
+    {
+      "header": [
+        "Input",
+        "How it works"
+      ],
+      "id": "L85",
+      "rows": [
+        [
+          "Touch",
+          "A floating stick appears where the thumb lands in the lower part of the screen (the zone is `BALANCE-feel.md`'s). Settings: floating or fixed stick, size, dead zone."
+        ],
+        [
+          "Keyboard",
+          "Steering keys, remappable (`GAME-PLAN-settings.md`). Option: hold the mouse button to ride toward the pointer."
+        ],
+        [
+          "Controller",
+          "Left stick, through the browser Gamepad API and the app. D-pad and A for menus, B for Back. Setting: stick dead zone (default in `GAME-PLAN-settings.md`)."
+        ]
+      ],
+      "section": [
+        "Dusk Knight: the game plan, core systems",
+        "3. The knight",
+        "Steering"
+      ]
+    },
+    {
+      "header": [
+        "Pickup",
+        "What it does",
+        "Picture"
+      ],
+      "id": "L120",
+      "rows": [
+        [
+          "Experience gem, small, middle, large",
+          "Experience; size by tier",
+          "PA3"
+        ],
+        [
+          "Gold coin, gold pouch",
+          "Gold",
+          "PA4"
+        ],
+        [
+          "Roast Haunch",
+          "Gives back a set amount of health (`food_heal`)",
+          "PA4"
+        ],
+        [
+          "Rallying Horn",
+          "Pulls every gem on screen to the knight",
+          "PA4"
+        ],
+        [
+          "Powder Keg",
+          "Kills ordinary enemies on screen; bosses and elites take a hit",
+          "PA4"
+        ],
+        [
+          "Stillwater Phial",
+          "Freezes ordinary enemies on screen for a short time (setting); bosses and lords slow only",
+          "to be drawn"
+        ],
+        [
+          "Chest",
+          "Opens the chest screen",
+          "PA4"
+        ],
+        [
+          "War chest",
+          "Dropped by a caught Runner boss; rich in gold",
+          "to be drawn"
+        ]
+      ],
+      "section": [
+        "Dusk Knight: the game plan, core systems",
+        "3. The knight",
+        "Pickups (PROPOSAL names)"
+      ]
+    },
+    {
+      "header": [
+        "#",
+        "Weapon",
+        "Element",
+        "Starter or found",
+        "Magic",
+        "Aim",
+        "Attack",
+        "Ranks 2 to 5 add",
+        "Relic",
+        "Evolved form and change"
+      ],
+      "id": "L142",
+      "rows": [
+        [
+          "1",
+          "Greatsword",
+          "Steel",
+          "Starter, free",
+          "No",
+          "Facing",
+          "Cuts left then right across the front, Bleed.",
+          "Wider arc, more damage, faster, longer Bleed.",
+          "Whetstone",
+          "Crimson Oath: every third cut is a full circle."
+        ],
+        [
+          "2",
+          "Knight's Lance",
+          "Holy",
+          "Starter, bought",
+          "No",
+          "Facing",
+          "Jabs ahead; after straight riding it couches and pierces a line.",
+          "Longer reach, faster couch, more damage; Smite on couched hits from rank 3.",
+          "Gilded Spurs",
+          "Sunderlance: the couch pierces a whole screen line and ends in a light burst."
+        ],
+        [
+          "3",
+          "Spiked Flail",
+          "Blight",
+          "Starter, bought",
+          "No",
+          "Around the knight",
+          "A ball whirls round the rider, Rot.",
+          "Longer chain, faster spin, more damage, longer Rot.",
+          "Whetstone",
+          "Morning Star of Ruin: two balls, longer chain, heavier Rot. The icon EV6-3 draws three; the icon is redrawn to two."
+        ],
+        [
+          "4",
+          "Longbow",
+          "Frost",
+          "Starter, bought",
+          "No",
+          "Nearest",
+          "Arrow at the nearest foe, pierces one, Chill.",
+          "More pierce, more damage, faster, stronger Chill.",
+          "Fletching",
+          "Bow of the Long Winter: three arrows, extra boss damage; hits Freeze ordinary foes outright."
+        ],
+        [
+          "5",
+          "Fireball",
+          "Fire",
+          "Open from run 1",
+          "Yes",
+          "Densest group",
+          "Lobbed burst at the densest group, push.",
+          "Bigger burst, more damage, faster; Burn from rank 3.",
+          "Grimoire",
+          "Hellfire Barrage: a cluster of five."
+        ],
+        [
+          "6",
+          "Cinder Hatchets",
+          "Fire",
+          "Found, LA4 level 3",
+          "No",
+          "Facing, fixed fan",
+          "A fan of hatchets thrown in the facing direction.",
+          "More hatchets, more damage, faster; Burn from rank 3.",
+          "Quiver",
+          "Wildfire Volley: wider fan; the last hit bursts."
+        ],
+        [
+          "7",
+          "Pyre Nova",
+          "Fire",
+          "Found, LA1 level 5",
+          "Yes",
+          "Around the knight",
+          "A ring of flame expands from the rider and pushes foes back.",
+          "Wider ring, more damage, shorter wait, more push.",
+          "Hourglass",
+          "Pyre of Kings: two rings; the second leaves Burn."
+        ],
+        [
+          "8",
+          "Frost Horn",
+          "Frost",
+          "Open from run 1",
+          "Yes",
+          "Facing",
+          "A cone of freezing wind in the facing direction, Chill.",
+          "Longer cone, more damage, stronger Chill, shorter wait.",
+          "Grimoire",
+          "Horn of the Long Winter: wider cone that Freezes."
+        ],
+        [
+          "9",
+          "Rime Glaive",
+          "Frost",
+          "Found, LA5 level 3",
+          "No",
+          "Nearest, out and back",
+          "A boomerang toward the nearest foe, out and back.",
+          "Longer throw, more damage, faster; Chill from rank 3.",
+          "Lodestone",
+          "Winter's Crescent: two glaives, one at the nearest foe and one the opposite way."
+        ],
+        [
+          "10",
+          "Iron Bulwark",
+          "Steel",
+          "Open from run 1",
+          "No",
+          "Around the knight",
+          "A shield blocks one hit, then lets out a shockwave that pushes.",
+          "Shorter recharge, bigger wave, more damage, more push.",
+          "Barding",
+          "Aegis of the Last Keep: blocks two hits; the wave Bleeds."
+        ],
+        [
+          "11",
+          "Iron Snares",
+          "Steel",
+          "Found, LA2 level 3",
+          "No",
+          "Fixed pattern, behind the knight",
+          "A trap dropped behind the knight roots and Bleeds what steps in.",
+          "More snares, longer root, more damage, longer Bleed.",
+          "Reliquary",
+          "Maw of the Pit: snares in a ring round the knight that pull foes in."
+        ],
+        [
+          "12",
+          "Thunder Bell",
+          "Storm",
+          "Open from run 1",
+          "Yes",
+          "Nearest, one bolt each",
+          "Each peal drops its bolts on the nearest foes, one bolt per foe, working outward from the knight; with fewer foes than bolts, the spare bolts strike the nearest again.",
+          "More bolts, more damage, shorter wait; Shock from rank 3.",
+          "Hourglass",
+          "Doom Bell: each bolt chains once to the next nearest foe."
+        ],
+        [
+          "13",
+          "Rune Stones",
+          "Storm",
+          "Found, LA1 level 8",
+          "Yes",
+          "Facing, then bounce",
+          "Stones launch along the knight's facing (more than one fan out at fixed angles round it), then bounce off foes and screen edges.",
+          "More stones, more bounces, more damage, faster.",
+          "Fletching",
+          "Wyrd Stones: more stones, Shock on hit."
+        ],
+        [
+          "14",
+          "Storm Falcons",
+          "Storm",
+          "Found, LA7 level 3",
+          "Yes, borderline",
+          "Strongest",
+          "Summoned falcons dive at elites first, then the foe with the most health left.",
+          "More falcons, faster dives, more damage; Shock from rank 3.",
+          "Quiver",
+          "Storm Eagles: each dive calls lightning."
+        ],
+        [
+          "15",
+          "Censer",
+          "Holy",
+          "Open from run 1",
+          "Yes, borderline",
+          "Around the knight",
+          "A ring of holy smoke close round the knight.",
+          "Wider, more damage, faster ticks; Smite from rank 3.",
+          "Troll's Heart",
+          "Thurible of Judgement: wider; heals a little per kill."
+        ],
+        [
+          "16",
+          "Saint's Ray",
+          "Holy",
+          "Found, LA6 level 3",
+          "Yes",
+          "Fixed pattern, sweep",
+          "A beam that starts on the facing and sweeps clockwise round the rider.",
+          "Longer beam, more damage, faster sweep; Smite from rank 3.",
+          "Scholar's Crown",
+          "Eye of Dawn: two beams, opposite each other."
+        ],
+        [
+          "17",
+          "Blight Curse",
+          "Blight",
+          "Open from run 1",
+          "Yes",
+          "Nearest, then chain",
+          "A curse that strikes the nearest foe and jumps to the next nearest, Rot.",
+          "More jumps, more damage, longer Rot, shorter wait.",
+          "Gambler's Bones",
+          "Pestilence: cursed foes burst into more curses."
+        ],
+        [
+          "18",
+          "Plague Mire",
+          "Blight",
+          "Found, LA3 level 3",
+          "Yes",
+          "Densest group",
+          "Rot pools open on the ground under the densest group.",
+          "More pools, bigger, longer, more damage.",
+          "Reliquary",
+          "Drowned Fen: pools spread and join."
+        ]
+      ],
+      "section": [
+        "Dusk Knight: the game plan, core systems",
+        "4. Weapons"
+      ]
+    },
+    {
+      "header": [
+        "Status",
+        "Element",
+        "What it does",
+        "Applied by, and from which rank",
+        "How long",
+        "How it stacks",
+        "Elites, bosses, lords",
+        "Icon"
+      ],
+      "id": "L171",
+      "rows": [
+        [
+          "Bleed",
+          "Steel",
+          "Damage over time",
+          "Greatsword rank 1; Iron Snares rank 1; Aegis of the Last Keep; Steel mutation stage 1 (foes rammed)",
+          "`status_bleed_s` per stack",
+          "Stacks up to `status_bleed_max_stacks`, each on its own timer",
+          "Full effect",
+          "To be drawn: a falling drop"
+        ],
+        [
+          "Burn",
+          "Fire",
+          "Damage over time; a foe that dies burning shows the Fire death (FX4)",
+          "Fireball rank 3; Cinder Hatchets rank 3; Pyre of Kings; Comet Flail; Frostfire Maelstrom; Fire mutation stage 1 (trail)",
+          "`status_burn_s`, renewed by each new hit",
+          "One stack; a new hit renews it",
+          "Full effect",
+          "To be drawn: a flame"
+        ],
+        [
+          "Chill, then Freeze",
+          "Frost",
+          "Chill slows per stack. At `status_chill_stacks_to_freeze` stacks the foe Freezes: it cannot move or attack and still takes damage",
+          "Chill: Longbow rank 1, Frost Horn rank 1, Rime Glaive rank 3, Frost mutation stages 1 and 2. Freeze outright: Bow of the Long Winter, Horn of the Long Winter, Frostfire Maelstrom, Winter Crown (small foes), Stillwater Phial",
+          "Chill `status_chill_s` per stack; Freeze `status_freeze_s`, then the foe cannot be frozen again for `status_freeze_immunity_s`",
+          "Chill stacks; Freeze does not",
+          "Elites take Chill and Freeze for half the time (the recipient table in the status section of `BALANCE-build.md`). A Freeze holds a giant, boss or lord only while it walks, rests or recovers, for half the time (`boss_freeze_resistance`); during a tell or a strike it becomes a slow of its movement for that half time and the attack's timing does not change (LR67). The Phial only slows them",
+          "To be drawn: a snowflake with stack pips for Chill; an ice block over the body for Freeze"
+        ],
+        [
+          "Shock",
+          "Storm",
+          "The next hit from any weapon deals extra damage (`status_shock_bonus`), then the Shock ends",
+          "Thunder Bell rank 3; Storm Falcons rank 3; Wyrd Stones; Doom Bell; Storm Eagles; Stormward Snares; Storm mutation stage 1",
+          "Until used, or `status_shock_s`",
+          "One charge; a new Shock renews it",
+          "Full effect",
+          "To be drawn: a spark"
+        ],
+        [
+          "Smite",
+          "Holy",
+          "That hit deals extra damage to an elite, boss or lord (`status_smite_bonus`); ordinary foes take the plain hit",
+          "Knight's Lance couched hits rank 3; Censer rank 3; Saint's Ray rank 3; Cathedral of Dawn; Holy mutation stage 3",
+          "On the hit only",
+          "Does not stack",
+          "This is what it is for",
+          "To be drawn: a short burst of rays at the hit"
+        ],
+        [
+          "Rot",
+          "Blight",
+          "The foe takes more damage from every source (`status_rot_damage_taken`)",
+          "Spiked Flail rank 1; Blight Curse rank 1; Plague Mire rank 1; Blight mutation stages 1 and 3",
+          "`status_rot_s`, renewed by each new hit",
+          "One stack; renewed",
+          "Full effect",
+          "To be drawn: a cracked spore"
+        ]
+      ],
+      "section": [
+        "Dusk Knight: the game plan, core systems",
+        "4. Weapons",
+        "Status effects (PROPOSAL, D46)"
+      ]
+    },
+    {
+      "header": [
+        "Relic",
+        "Raises",
+        "Evolves"
+      ],
+      "id": "L199",
+      "rows": [
+        [
+          "Whetstone",
+          "Damage",
+          "Greatsword, Spiked Flail"
+        ],
+        [
+          "Barding",
+          "Armour for knight and mount",
+          "Iron Bulwark"
+        ],
+        [
+          "Gilded Spurs",
+          "Mount speed",
+          "Knight's Lance"
+        ],
+        [
+          "Quiver",
+          "Projectile count",
+          "Cinder Hatchets, Storm Falcons"
+        ],
+        [
+          "Hourglass",
+          "Shorter cooldowns",
+          "Thunder Bell, Pyre Nova"
+        ],
+        [
+          "Grimoire",
+          "Area",
+          "Fireball, Frost Horn"
+        ],
+        [
+          "Reliquary",
+          "Duration",
+          "Iron Snares, Plague Mire"
+        ],
+        [
+          "Fletching",
+          "Projectile speed and pierce",
+          "Longbow, Rune Stones"
+        ],
+        [
+          "Troll's Heart",
+          "Max health and regeneration",
+          "Censer"
+        ],
+        [
+          "Lodestone",
+          "Pickup range",
+          "Rime Glaive"
+        ],
+        [
+          "Gambler's Bones",
+          "Luck: critical hits, chest quality",
+          "Blight Curse"
+        ],
+        [
+          "Scholar's Crown",
+          "Experience gain",
+          "Saint's Ray"
+        ]
+      ],
+      "section": [
+        "Dusk Knight: the game plan, core systems",
+        "4. Weapons",
+        "The 12 relics"
+      ]
+    },
+    {
+      "header": [
+        "Fusion",
+        "Parents",
+        "Aim",
+        "What it does"
+      ],
+      "id": "L221",
+      "rows": [
+        [
+          "Unbroken Charge",
+          "Knight's Lance + Iron Bulwark",
+          "Facing, and around the knight",
+          "Shielded while galloping; each lance hit sends a shockwave."
+        ],
+        [
+          "Stormward Snares",
+          "Thunder Bell + Iron Snares",
+          "Fixed pattern behind the knight, then nearest",
+          "Each snare that snaps calls lightning that chains to the nearest foes."
+        ],
+        [
+          "Frostfire Maelstrom",
+          "Pyre Nova + Frost Horn",
+          "Around the knight",
+          "The ring alternates fire and ice; frozen foes shatter when burned."
+        ],
+        [
+          "The Wild Hunt",
+          "Storm Falcons + Longbow",
+          "Strongest, then nearest",
+          "Falcons mark elites and the strongest; arrows home on marked foes, else the nearest."
+        ],
+        [
+          "Cathedral of Dawn",
+          "Censer + Saint's Ray",
+          "Fixed pattern, star",
+          "The ground fires beams in a star round the knight, one point on his facing."
+        ],
+        [
+          "Comet Flail",
+          "Spiked Flail + Fireball",
+          "Around the knight, then densest group",
+          "The ball becomes a burning comet; each full circle hurls a fireball at the densest group."
+        ]
+      ],
+      "section": [
+        "Dusk Knight: the game plan, core systems",
+        "4. Weapons",
+        "The 6 fusions"
+      ]
+    },
+    {
+      "header": [
+        "Button",
+        "Uses",
+        "What it does"
+      ],
+      "id": "L255",
+      "rows": [
+        [
+          "Reroll",
+          "1 per run, plus 1 more if Extra Reroll is owned",
+          "Draws new cards for the places not held. A guaranteed place gets another item that meets the guarantee when one exists; a FOUND loan and fallbacks stay (exact rules C2)."
+        ],
+        [
+          "Banish",
+          "1 per run",
+          "Removes an item from this run's cards. For an item already carried it also stops further ranks from cards and chests this run, and the card says so before the tap is confirmed. The empty place fills with a new legal card; the player still picks (LR38)."
+        ],
+        [
+          "Hold",
+          "1 per run",
+          "Keeps one card for the next hand."
+        ],
+        [
+          "Skip",
+          "Free",
+          "No pick; gives back a share of that level's experience (`skip_xp_share`)."
+        ]
+      ],
+      "section": [
+        "Dusk Knight: the game plan, core systems",
+        "5. Experience and level-up cards",
+        "The four buttons"
+      ]
+    },
+    {
+      "header": [
+        "Line",
+        "Stage 1",
+        "Stage 2",
+        "Stage 3"
+      ],
+      "id": "L327",
+      "rows": [
+        [
+          "Fire, hooves (MU5)",
+          "Ember Hooves: embers at the hooves, short flame trail; foes crossing it take Burn.",
+          "Blazing Hooves: burning hooves, longer trail, more Burn.",
+          "Scorched Earth: legs in flame to the knee, wide trail of scorched ground that lasts longer."
+        ],
+        [
+          "Storm, mane and tail (MU7)",
+          "Static Charge: white-gold streaks, blue sparks; foes close while galloping take Shock.",
+          "Stormcrest: mane and tail white-gold and standing, arcs on the neck; an arc leaps from the mane to a near foe now and then.",
+          "Living Lightning: mane and tail turn to lightning; arcs chain between foes."
+        ],
+        [
+          "Steel, armour (MU5)",
+          "Forged Plate: chest plate; foes rammed take Bleed.",
+          "War Barding: flank and rump plates; foes touching the mount take damage.",
+          "Ironclad: heavy crested plates with mail; a push pulse when hit, on a cooldown."
+        ],
+        [
+          "Blight, skin (MU7)",
+          "Blight Veins: dark patches, faint green veins; foes touching the mount get Rot.",
+          "Plague Hide: ashen grey-green coat, glowing veins; a rot puff when hit.",
+          "Blightborn: bark-cracked hide, green eyes; foes dying with Rot burst and spread it."
+        ],
+        [
+          "Frost, head and breath (MU6)",
+          "Frost Breath: frosted muzzle; a short cold breath cone ahead now and then, Chill.",
+          "Rime Horns: ice horns and icicle beard; longer breath, stronger Chill.",
+          "Winter Crown: ice crown; long freezing breath that Freezes small foes."
+        ],
+        [
+          "Holy, above and beside (MU6)",
+          "Halo: thin gold halo; a small heal per kill.",
+          "Wings of Light: brighter halo, small folded wings; a wing sweep beside the mount pushes small foes back.",
+          "Radiant Glory: rayed halo, wide raised wings kept clear of the rider; a flash Smites the strongest foes on screen now and then."
+        ]
+      ],
+      "section": [
+        "Dusk Knight: the game plan, core systems",
+        "7. Mount mutations",
+        "The six lines"
+      ]
+    },
+    {
+      "header": [
+        "Line",
+        "Its place and clearance"
+      ],
+      "id": "L340",
+      "rows": [
+        [
+          "Fire",
+          "Lower legs, paws/hooves and ground behind. Keep the two nearer limb ends separately traceable, with at least `0.12 B` distal length each clear of armour and cloth; do not mask the other feet where the pose shows them. Reserve a clear ground lane `0.35 B` to the rear along the foot plane; a tail or cape may cross above it but not at the trail anchor."
+        ],
+        [
+          "Storm",
+          "Rear nape, crest/ruff/bristle or back ridge, and tail. Leave one strip `0.16 B` along the natural ridge and `0.05 B` across, plus `0.06 B` of recognizable free tail length. No electricity attachment on the forehead, anatomical antlers, horn tips or saddlecloth; reserve those spaces separately."
+        ],
+        [
+          "Steel",
+          "Front sternum/breast and high rump/outer flank, below the cloth rim and separate from the Holy shoulder root. One clear patch at each, at least `0.14 B × 0.09 B`; armour may grow there, not cover the Blight window or Fire feet."
+        ],
+        [
+          "Blight",
+          "Bare coat between the cloth hem and the knees and hocks, not on tack, wings or rider: at least `0.06 B²` in total, with one piece at least `0.12 B × 0.08 B`. Blight is a change of the coat itself, so it is tested by how much coat shows. The whole existing coat may change, but this much must stay visible after Steel and Holy are layered; avoid Storm's ridge and tail."
+        ],
+        [
+          "Frost",
+          "Muzzle, brow and forward breath. Keep `0.12 B` of visible muzzle/cheek and a clear `0.14 B × 0.10 B` pocket immediately forward/above the brow, separate from the lance, antler beams and Holy. The muzzle projects at least `0.25 B` of open breath direction ahead; no weapon tip, tack or body crosses that lane. Frost may coat existing horns/antlers (no second pair); the crown must still show as a separate attachment."
+        ],
+        [
+          "Holy",
+          "Leading shoulder socket and a halo place near it. Keep a `0.12 B × 0.10 B` near-side shoulder root in bare coat. Keep a halo place of `0.15 B × 0.09 B` in front of the rider, above or below the lance shaft. Holy is light drawn on top: up to a third of the halo place may lie over the mount's own neck, mane, crest or antler. None of it may lie on the rider, cape, lance tip or Frost's brow place. Allow one wing to project to each side; an occluded far root is tagged on the mount, never on the rider. On the Gryphon use its own two folded wings, not a second pair."
+        ]
+      ],
+      "section": [
+        "Dusk Knight: the game plan, core systems",
+        "7. Mount mutations",
+        "Six places on every mount"
+      ]
+    },
+    {
+      "header": [
+        "Mount",
+        "How it is won",
+        "Picture"
+      ],
+      "id": "L380",
+      "rows": [
+        [
+          "Destrier",
+          "Start",
+          "MO1-1"
+        ],
+        [
+          "Giant Boar",
+          "Beat Castellan Vane, LA1",
+          "MO7-1"
+        ],
+        [
+          "War Wolf (working name)",
+          "Beat the Horned Warden, LA2",
+          "MO4-1"
+        ],
+        [
+          "Aurochs",
+          "Beat the Drowned Baron, LA3",
+          "MO2-2"
+        ],
+        [
+          "Sabre Cat",
+          "Beat the Pharaoh of Dust, LA4",
+          "MO9-3"
+        ],
+        [
+          "War Bear, ivory",
+          "Beat the Winter Sovereign, LA5",
+          "MO5-3"
+        ],
+        [
+          "Wingless Drake, ember red",
+          "Beat the Ashen Monarch, LA6",
+          "MO14-2"
+        ],
+        [
+          "White Hart (working name)",
+          "Beat the Gloaming Queen, LA7",
+          "MO15-1, the working picture (LR233); the second take, `MO16-1`, is drawn and replaces it only if Brandon picks it (LR225 (3)); the six clear places are in section 7 (LR111)"
+        ],
+        [
+          "Gryphon, pale grey",
+          "Beat the Dawn Archon, LA8",
+          "MO12-3"
+        ]
+      ],
+      "section": [
+        "Dusk Knight: the game plan, core systems",
+        "8. Mounts"
+      ]
+    },
+    {
+      "header": [
+        "#",
+        "Land",
+        "Lord",
+        "Land rule for regular enemies (`ENEMIES-behaviours.md`, section What changes from one land to the next)"
+      ],
+      "id": "L407",
+      "rows": [
+        [
+          "LA1",
+          "Borderland Keep",
+          "Castellan Vane",
+          "None: the plain roles are taught"
+        ],
+        [
+          "LA2",
+          "Blackwood Weald",
+          "The Horned Warden",
+          "Briar Snags"
+        ],
+        [
+          "LA3",
+          "Blighted Mire",
+          "The Drowned Baron",
+          "Lingering Bile"
+        ],
+        [
+          "LA4",
+          "Scorched Wastes",
+          "Pharaoh of Dust",
+          "Sand Ridges"
+        ],
+        [
+          "LA5",
+          "Frostpeak Pass",
+          "The Winter Sovereign",
+          "Shatter Shards"
+        ],
+        [
+          "LA6",
+          "Ashen Citadel",
+          "The Ashen Monarch",
+          "Cinder Fall"
+        ],
+        [
+          "LA7",
+          "Gloaming Glade",
+          "The Gloaming Queen",
+          "Fae Glamour"
+        ],
+        [
+          "LA8",
+          "Highdawn Terrace",
+          "The Dawn Archon, the last lord",
+          "Geometric Formation"
+        ]
+      ],
+      "section": [
+        "Dusk Knight: the game plan, core systems",
+        "9. Lands and levels",
+        "Order and unlocks"
+      ]
+    },
+    {
+      "header": [
+        "Level",
+        "Map shape",
+        "Featured event on the level panel"
+      ],
+      "id": "L437",
+      "rows": [
+        [
+          "1",
+          "Open Field",
+          "The land's first new role (land rule lesson 1)"
+        ],
+        [
+          "2",
+          "Open Field",
+          "Land rule lesson 2 (LA2 to LA8; in LA1 the panel shows no featured event, LR129)"
+        ],
+        [
+          "3",
+          "Walled Courtyard",
+          "Land rule lesson 3 (LA2 to LA8; in LA1 no featured event, LR129); in LA2 to LA7 the found weapon"
+        ],
+        [
+          "4",
+          "Open Field",
+          "Ring or wall"
+        ],
+        [
+          "5",
+          "Bridge",
+          "Stampede lane (in LA1 the Crow Sweep, and Pyre Nova found)"
+        ],
+        [
+          "6",
+          "Walled Courtyard",
+          "Gold runner (the Plunderer's first level)"
+        ],
+        [
+          "7",
+          "Open Field",
+          "Ambush"
+        ],
+        [
+          "8",
+          "Bridge",
+          "Stampede lane (in LA1 Rune Stones found)"
+        ],
+        [
+          "9",
+          "Walled Courtyard",
+          "Ring or wall"
+        ],
+        [
+          "10",
+          "Open Field",
+          "The lord"
+        ]
+      ],
+      "section": [
+        "Dusk Knight: the game plan, core systems",
+        "9. Lands and levels",
+        "How the ten levels differ (PROPOSAL, D33)"
+      ]
+    },
+    {
+      "header": [
+        "Screen",
+        "Shows",
+        "Player can",
+        "From, to",
+        "Picture"
+      ],
+      "id": "L541",
+      "rows": [
+        [
+          "Title",
+          "Logo (must read DUSK KNIGHT, not ROUGELITE), Ride, gear; Resume as the main action only when a saved run exists",
+          "Ride, Resume, Settings",
+          "App open; first launch to LA1 level 1, else Main menu; Resume to the Resume run screen (exact rules I1)",
+          "UI10"
+        ],
+        [
+          "Main menu, layout B",
+          "Gold, gear, Resume only when a run is saved, View victory when an earned reveal or ending is still unseen (exact rules F6), Level Select with the last land line, Upgrades, Store, Stable, Codex; locked entries show a lock and what opens them (D47)",
+          "Pick any",
+          "Title; to all below",
+          "UI10-3"
+        ],
+        [
+          "Settings",
+          "Section 12",
+          "Change, export, import, delete save",
+          "The screen that opened it",
+          "no picture yet"
+        ],
+        [
+          "World map",
+          "Realm, road, banners, fog, counts, found-weapon shapes",
+          "Pick a land",
+          "Main menu; to land view",
+          "UI12-1 (add LA7, LA8)"
+        ],
+        [
+          "Land view",
+          "Ten levels, locks, fog over levels not yet open, `Longest survived` or a tick and `Cleared` (LR14), the best a lord fight got on level 10 (LR68), featured event",
+          "Pick a level",
+          "World map; to Loadout",
+          "UI12-2"
+        ],
+        [
+          "Locked tooltip",
+          "What opens it",
+          "Close",
+          "A locked thing on a screen with no detail area (a locked row of the Main menu); where the screen has a detail area the lock line stands there (LR243 (2) and (3))",
+          "no picture yet"
+        ],
+        [
+          "Loadout",
+          "Starter, mount, look",
+          "Change, buy a locked starter or revealed weapon there (LR5), Ride",
+          "Land view; to run, Outfitter",
+          "UI6-2"
+        ],
+        [
+          "Outfitter",
+          "Owned looks; locked ones with how to get them",
+          "Wear",
+          "Loadout",
+          "UI8-2"
+        ],
+        [
+          "Run HUD",
+          "Level badge and health top left, full-width experience bar, timer, gold, kill count (beside the gold on iPad and computer, under it on the upright phone, LR35), pause, two rows of six slots with rank pips and a Ready mark on a weapon ready to evolve, a thin health bar under the mount (a setting can hide it). No relic in the weapon row (LR10, D44)",
+          "Steer",
+          "Loadout; to all run screens",
+          "UI2-1, UI18-1, UI18-2"
+        ],
+        [
+          "First-run teaching",
+          "`Hold to ride`, then short captions at the first card, the first chest, and the first boss warning with its danger marks",
+          "Nothing; fades",
+          "Each caption at the first time its moment is reached, on any run; a first chest opened on a later run gets its caption but not the first-run count (exact rules I2, D2)",
+          "no picture yet"
+        ],
+        [
+          "Weapon revealed (a banner)",
+          "The found weapon's name as the level opens",
+          "Nothing; fades",
+          "Run, on a level with an unbought found weapon (LR23)",
+          "no picture yet"
+        ],
+        [
+          "Level-up cards",
+          "Three cards, build strip, four buttons",
+          "Pick, Reroll, Banish, Hold, Skip",
+          "Run",
+          "UI3-1"
+        ],
+        [
+          "Boss warning",
+          "3 second banner, name",
+          "Nothing",
+          "Run",
+          "no picture yet"
+        ],
+        [
+          "Boss bar",
+          "Name, big health bar, status icons",
+          "Nothing",
+          "Run",
+          "UI18-2. On the upright phone it fills all the space right of the slots, name centred above (LR11, LR35). iPad and computer as drawn"
+        ],
+        [
+          "Chest",
+          "Four moments",
+          "Skip, Collect, Redraw",
+          "Run, on touching a chest",
+          "UI13"
+        ],
+        [
+          "Evolution, fusion",
+          "The joining",
+          "Continue",
+          "Chest",
+          "UI14"
+        ],
+        [
+          "Pause",
+          "Build with ranks, evolution partners and each weapon's damage so far, total stats, time, gold so far, hits taken (D54)",
+          "Resume, Settings, Restart, Leave",
+          "Run",
+          "UI11-1"
+        ],
+        [
+          "Leave",
+          "Save and leave, or End the run with the gold you keep (LR59)",
+          "Save and leave, End the run, Cancel",
+          "Pause",
+          "no picture yet"
+        ],
+        [
+          "End the run or Restart confirm",
+          "Gold you keep, no survival or clear bonuses",
+          "Confirm, Cancel",
+          "Leave or Pause",
+          "no picture yet"
+        ],
+        [
+          "Revive prompt",
+          "Rise again or Fall",
+          "Pick",
+          "Death with revive owned",
+          "no picture yet"
+        ],
+        [
+          "Victory",
+          "Time, kills, run level, damage per weapon, each gold line apart, new unlocks and reveals (D55)",
+          "Next Level (`CONTINUE` on a lord's level, LR374), Upgrades, Retry, Main Menu",
+          "Last boss; Next Level opens the next level's Loadout; on a lord's level the button reads `CONTINUE` and plays the mount reveal on the first defeat (LR374; exact rules F6)",
+          "UI11-2 (redraw, SCREENS-run.md)"
+        ],
+        [
+          "Mount won",
+          "The new mount",
+          "Continue",
+          "Victory after a lord's first defeat; to the map, or after the Dawn Archon to the ending",
+          "no picture yet"
+        ],
+        [
+          "Campaign end, credits",
+          "Ending, credits",
+          "`CONTINUE` on the Ending, `WORLD MAP` on the Credits in the finale; Back alone on a later viewing of the Credits (LR453, LR456)",
+          "Gryphon's reveal; to the map with every land open (LR26)",
+          "no picture yet"
+        ],
+        [
+          "Defeat",
+          "Same as victory, plus the gold not kept (D55); inside a ring, the boss or lord's name and health bar as it stood, with a lord's phase marks (LR68)",
+          "Retry, Upgrades, Main Menu",
+          "Death; Retry opens the same level's Loadout",
+          "UI11-4 (redraw, SCREENS-run.md)"
+        ],
+        [
+          "Upgrades",
+          "Ten kinds, single purchases, Refund",
+          "BUY, Refund",
+          "Main menu or the result that opened it",
+          "UI11-3 (redraw)"
+        ],
+        [
+          "Buy or Refund confirm",
+          "Item, coin and price, what it does, whether it can be refunded",
+          "BUY or Refund, Cancel",
+          "Upgrades, Store, and Loadout for a locked weapon (LR5)",
+          "no picture yet"
+        ],
+        [
+          "Store",
+          "Tabs, plinth, prices",
+          "BUY, preview",
+          "Main menu",
+          "UI16-2"
+        ],
+        [
+          "Stable",
+          "Nine mounts, mutation preview",
+          "Pick",
+          "Main menu",
+          "UI8-1 (redraw)"
+        ],
+        [
+          "Codex",
+          "Armoury, Bestiary, Achievements",
+          "Read",
+          "Main menu",
+          "UI7-1, UI15"
+        ],
+        [
+          "Resume run",
+          "Saved land, level, clock and build strip",
+          "Resume, Abandon",
+          "App open with a saved run",
+          "no picture yet"
+        ],
+        [
+          "Abandon confirm",
+          "Gold you keep",
+          "Confirm, Cancel",
+          "Resume run, or Ride when a saved run would be replaced",
+          "no picture yet"
+        ],
+        [
+          "Import preview",
+          "What the code holds; that it replaces this save",
+          "Confirm, Cancel",
+          "Settings",
+          "no picture yet"
+        ],
+        [
+          "Delete save confirm",
+          "Two steps",
+          "Confirm twice",
+          "Settings",
+          "no picture yet"
+        ],
+        [
+          "Progress cannot be saved",
+          "A banner that stays while storage fails",
+          "Retry save, export",
+          "Any screen, but it is not drawn over live play (LR408; exact rules H7)",
+          "no picture yet"
+        ],
+        [
+          "Open in another tab",
+          "Read-only notice",
+          "Take over",
+          "Browser, second tab (exact rules H6)",
+          "no picture yet"
+        ],
+        [
+          "Controller lost",
+          "Paused",
+          "Reconnect, or carry on with keyboard or touch",
+          "Run",
+          "no picture yet"
+        ]
+      ],
+      "section": [
+        "Dusk Knight: the game plan, core systems",
+        "11. Every screen"
+      ]
+    },
+    {
+      "header": [
+        "ID",
+        "Decision",
+        "VS does",
+        "S.io does",
+        "Dusk Knight does",
+        "Why"
+      ],
+      "id": "L727",
+      "rows": [
+        [
+          "D1",
+          "Weapons fire on their own",
+          "Weapons fire on their own cooldowns ([VS wiki, Weapons](https://vampire.survivors.wiki/w/Weapon); Steam pointer in research/systems/feature_gap_researcher.md)",
+          "`Standard attacks fire automatically` ([MiniReview](https://minireview.io/arcade/survivor-io))",
+          "Same",
+          "Both games; the player's skill is the route he rides."
+        ],
+        [
+          "D2",
+          "He stands still with no input",
+          "UNKNOWN",
+          "UNKNOWN",
+          "Stands still",
+          "HIS (spine). Gives the player a real choice to hold ground."
+        ],
+        [
+          "D3",
+          "Facing kept when still; starts facing right",
+          "Knife and others fire `in the faced direction`; Flames of Misspell in the moving or last moved direction (found by the auditor) ([VS wiki, Weapons](https://vampire.survivors.wiki/w/Weapon))",
+          "Shotgun, sword and bat attack in the direction the survivor is moving ([App Store story](https://apps.apple.com/us/mac/story/id1641743438)); facing when still UNKNOWN",
+          "Last ridden direction, kept when still; right at the start",
+          "Lance couch and Frost Horn need a stable facing; a fixed start means the first swing goes where the knight is drawn looking."
+        ],
+        [
+          "D4",
+          "Optional mouse or right-stick facing",
+          "No manual aim found in the opened pages (UNKNOWN)",
+          "UNKNOWN",
+          "Option, off by default, forward weapons only; mouse steering and mouse facing exclusive; right stick released returns to riding facing",
+          "Halls of Torment, Brotato and HoloCure offer optional aim (research/systems/genre_tone_researcher.md). Lets a skilled player point the lance at a boss without costing the one-thumb phone player anything. Not claimed unique."
+        ],
+        [
+          "D5",
+          "One health pool for knight and mount",
+          "One character, one bar",
+          "One survivor, one bar; mounts add stats (research/systems/feature_gap_researcher.md, Habby post)",
+          "One pool",
+          "Two bars would split attention; the mount is part of the knight."
+        ],
+        [
+          "D6",
+          "Contact damage and safety windows",
+          "Brief invulnerability after a card pick and after Floor Chicken (found by the auditor; [VS wiki, Level up](https://vampire.survivors.wiki/w/Level_up), [Pickups](https://vampire.survivors.wiki/w/Pickups)); a window after a hit is UNKNOWN",
+          "UNKNOWN",
+          "Short safety after a hit and after a hand or chest closes (LR60), outline pulse and a recoil on the picture only, never moved (LR69), passes heavies while safe",
+          "Stops chain deaths in a crowd, which reads as unfair; agreed with the enemies file. No competitor is claimed as the model."
+        ],
+        [
+          "D7",
+          "Revive",
+          "Revival PowerUp, 1 rank, permanent: `Revives once with 50% health` ([VS wiki, PowerUps](https://vampire.survivors.wiki/w/PowerUps))",
+          "Older main-chapter reports list an ad, coins or gems to revive, with nearby enemies cleared ([Reddit thread](https://www.reddit.com/r/Survivorio/comments/13680ls/anyone_know_how_the_revive_system_works/), found by the auditor); current price and limit UNKNOWN. Survivor Showdown players complain about gem revives (research/systems/feature_gap_researcher.md, line 117)",
+          "Bought once with gold and kept for good: one revive in every run, share of health, attacks in flight removed, pushback, safety (LR21, LR34)",
+          "VS model, no toll per death. The clearing matches S.io's, so rising is not an instant second death. A whole second life, in a lord fight as anywhere; lands 4 to 8 are tuned for the rider who owns it, and a rider who skips it is not promised the same band (LR87)."
+        ],
+        [
+          "D8",
+          "Aim rules never random",
+          "Magic Wand `Fires at the nearest enemy`, Knife `in the faced direction`, King Bible `Orbits around the character`, Cross `Aims at nearest enemy, has boomerang effect`, Runetracer `bounces around`, Peachone `Bombards in a circling zone`; but Lightning Ring `Strikes at random enemies` and Fire Wand fires at a random enemy ([VS wiki, Weapons](https://vampire.survivors.wiki/w/Weapon))",
+          "Lightning Emitter: `Lightning shower on random target area` ([S.io wiki](https://survivorio.fandom.com/wiki/Lightning_Emitter)); Kunai attacks one zombie at a time, Guardian tops `spin around you`, Drill Shot bounces off the screen edges, Revolver fires the way the survivor faces ([AppGamer](https://www.appgamer.com/survivorio/best-weapons-tier-list)); Sharkmaw is one example of random aim (research/systems/weapon_system_researcher.md, line 79)",
+          "Every weapon has one of six rules (Aim column). Closest pairs: Greatsword with Whip and S.io's bat; Knight's Lance and Cinder Hatchets with Knife and Revolver; Longbow with Magic Wand and Kunai; Spiked Flail, Censer and Iron Bulwark with King Bible and Guardian; Rime Glaive with Cross; Rune Stones with Runetracer and Drill Shot; Thunder Bell with Lightning Ring and Lightning Emitter, made nearest instead of random",
+          "AppGamer's writer turns down the Lightning Emitter's random spot, and players in the repo file complain of unreliable aim. A rule the player can learn lets him steer the crowd into it. The Thunder Bell keeps the lightning feel and S.io's boss value, since a boss near the knight is struck first."
+        ],
+        [
+          "D9",
+          "18 weapons, ranks 1 to 5",
+          "Many weapons max at level 8 ([VS wiki, Weapons](https://vampire.survivors.wiki/w/Weapon))",
+          "Active skills have 5 levels, then an Evo; passives level to 5 but do not evolve themselves ([S.io wiki, Skills](https://survivorio.fandom.com/wiki/Skills), [One Chilled Gamer](https://onechilledgamer.com/survivor-io-skill-guide/))",
+          "Weapons: five ranks, then evolve. Relics: five ranks, never evolve",
+          "S.io's shape. Five steps fit a 10 minute level; every pick is a visible step. 18 is Brandon's approved count (spine)."
+        ],
+        [
+          "D10",
+          "Evolution rule",
+          "Max weapon plus counterpart plus chest; most evolution chests come at or after 10:00, with stage exceptions such as an early Mad Forest chest (found by the auditor) ([VS wiki, Evolution](https://vampire.survivors.wiki/w/Evolution))",
+          "5 stars plus the passive at level 1; AllClash reports a chest then gives it for sure ([AllClash](https://www.allclash.com/survivor-io-evo-skill-guide-tier-list/)); LevelWinner says some EVOs are also offered as a level-up choice ([LevelWinner](https://www.levelwinner.com/survivor-io-guide-tips-tricks-strategies-to-slay-hordes-of-zombies-and-save-the-city/))",
+          "Rank 5 plus the relic at any rank; only a chest evolves, at any time; two ready changes are a visible choice with Not now (LR25)",
+          "A deliberate milestone, not a copy: the chest is the moment the player waits for (UI13, UI14), and a card among cards would waste it. VS's 10:00 gate would block evolutions in a 10 minute level. The first run is aimed so the Greatsword can evolve."
+        ],
+        [
+          "D11",
+          "Fusion rule",
+          "Union: base weapons fully levelled, removed, one slot ([VS wiki, Evolution](https://vampire.survivors.wiki/w/Evolution))",
+          "Combination skills such as Type-A plus Type-B Drone make Destroyer ([S.io wiki](https://survivorio.fandom.com/wiki/Weapon_Skill_Evolution_Guide))",
+          "Two rank 5 weapons plus a chest; one slot freed",
+          "Both games have a two-into-one join; the freed slot is the reward a player feels. Not a claim that every union in either game works this way."
+        ],
+        [
+          "D12",
+          "Pickups: heal, magnet, bomb, freeze; never time out",
+          "Floor Chicken, Vacuum, Rosary, Orologion from light sources ([VS wiki, Pickups](https://vampire.survivors.wiki/w/Pickups))",
+          "Crates drop money, meat, magnets, bombs; pickups vanish if off screen too long ([LevelWinner](https://www.levelwinner.com/survivor-io-guide-tips-tricks-strategies-to-slay-hordes-of-zombies-and-save-the-city/))",
+          "Roast Haunch, Rallying Horn, Powder Keg, Stillwater Phial, from props; they stay",
+          "All four come from the two games. Keeping them lets a player save a heal for later, as the S.io beginner guide advises ([YouTube guide](https://www.youtube.com/watch?v=drcN7iXly00)). Not claimed unique."
+        ],
+        [
+          "D13",
+          "Three cards, no repeats",
+          "Base hand of 3; a 4th only by Luck ([VS wiki, Level up](https://vampire.survivors.wiki/w/Level_up))",
+          "3 random choices ([One Chilled Gamer](https://onechilledgamer.com/survivor-io-skill-guide/))",
+          "Three legal picks when three exist, else the fallbacks (LR24); side by side on computer and iPad, stacked rows on an upright phone",
+          "Both games' base hand is three. Dusk Knight has Luck (Gambler's Bones) but it raises critical hits and chest quality, not hand size, so the hand stays three on every device (LR9)."
+        ],
+        [
+          "D14",
+          "Which weapons are open; found, lent, bought",
+          "Seven base weapons start unlocked; others open by deeds such as `Find a Rosary`, `Destroy 20 light sources`, `Survive 10 minutes with any character` ([VS wiki, Weapons](https://vampire.survivors.wiki/w/Weapon)); a late base weapon comes after the final stage (found by the auditor)",
+          "Skills open by chapter in a 2024 player log ([Reddit](https://www.reddit.com/r/Survivorio/comments/1bl2krx/when_things_unlock_guide/), found by the auditor); exact gates UNKNOWN",
+          "Ten open from run 1; eight found, two in LA1 and one in each of LA2 to LA7, none in LA8; on loan in every run of that level until bought; FOUND badge; revealed when shown; never a starter; no blocking screen (LR23)",
+          "Neither game saves its weapons for the end. Two in the first land keep its second half fresh; one a land after that means every land but the last brings a new weapon, and the last is played with the whole kit. A loan that repeats lets a player try before paying, and a lost run never wastes the find."
+        ],
+        [
+          "D15",
+          "No rarity shown; badges for kind and state",
+          "Hidden selection weight per item ([VS wiki, Level up](https://vampire.survivors.wiki/w/Level_up)); a NEW mark, the level and the partner on cards (LR8)",
+          "NEW, the level and the partner (LR8)",
+          "Border is the Card Frame cosmetic; badges Weapon or Relic, NEW, EVOLVE READY, MUTATION, FOUND",
+          "Items have fixed ranks, so a rarity says nothing. A bought frame cannot also be a code. Labels, not colour alone, read for colour-blind players."
+        ],
+        [
+          "D16",
+          "Reroll, Banish, Hold, Skip",
+          "Reroll, Skip, Banish bought as PowerUps, two per rank ([VS wiki, PowerUps](https://vampire.survivors.wiki/w/PowerUps)); Banish can remove a carried item and does not use up the pick (LR38)",
+          "Reroll bought in the Evolution tree in an older guide ([LevelWinner](https://www.levelwinner.com/survivor-io-guide-tips-tricks-strategies-to-slay-hordes-of-zombies-and-save-the-city/)); current prices and limits UNKNOWN",
+          "One each per run free; Skip free; extra Reroll bought with gold; each button shows its count and what it does (exact rules C6)",
+          "Spine counts. A new player has all four from run 1. Hold follows Brotato's free lock ([Brotato wiki, Shop](https://brotato.wiki.spellsandguns.com/Shop))."
+        ],
+        [
+          "D17",
+          "Chained level-ups, card input delay",
+          "UNKNOWN",
+          "UNKNOWN",
+          "`1 of 3` counter; short delay and a fresh press before a card can be picked",
+          "Stops a stray thumb on a phone picking a card the player never read."
+        ],
+        [
+          "D18",
+          "Early guarantees",
+          "Fills out with extra items when fewer than 3 are available; this is a fallback, not a new-weapon guarantee ([VS wiki, Level up](https://vampire.survivors.wiki/w/Level_up))",
+          "UNKNOWN",
+          "New weapon in hands 1 and 2 while a slot is free, a FOUND loan counting; a carried rank from hand 3; Reroll keeps the guarantee (exact rules B2, B4)",
+          "Brotato guarantees `Exactly 2 Weapons` in its first two shops ([Brotato wiki, Shop](https://brotato.wiki.spellsandguns.com/Shop)). The build takes shape in the first minute."
+        ],
+        [
+          "D19",
+          "Three gem tiers; merging",
+          "Blue, green and red gems; red also carries the overflow (found by the auditor; [VS wiki, Experience Gem](https://vampire.survivors.wiki/w/Experience_Gem))",
+          "Green, blue, gold crystals ([Pocket Gamer](https://pocketgamer.io/tips-and-tricks/))",
+          "Three tiers by size and colour (PA3); past a gem count, new gems join the nearest large gem",
+          "Both games. Colour plus size reads for colour-blind players; merging keeps an endless field from throwing experience away."
+        ],
+        [
+          "D20",
+          "Chest sources and 1, 3, 5",
+          "Chests mostly from bosses; 1 item, or 3 or 5 by Luck ([VS wiki, Treasure Chest](https://vampire.survivors.wiki/w/Treasure_Chest))",
+          "Minibosses and bosses drop chests with 1, 3 or 5 items plus gold ([LevelWinner](https://www.levelwinner.com/survivor-io-guide-tips-tricks-strategies-to-slay-hordes-of-zombies-and-save-the-city/))",
+          "Elites on kill and middle bosses: at most six (levels 1 and 2) or seven; a caught Runner's war chest (3 or 5) replaces its chest; 1, 3 or 5 plus gold",
+          "Both games. Up to seven chests in 10 minutes keeps the big moments coming, and each must be earned by a kill. These are the most a level gives, not a count every run gets."
+        ],
+        [
+          "D21",
+          "Slots 6 weapons and 6 relics",
+          "Six weapons and six passive items from level-ups ([VS wiki, Level up](https://vampire.survivors.wiki/w/Level_up), [VS wiki, Weapons](https://vampire.survivors.wiki/w/Weapon))",
+          "6 active and 6 passive ([One Chilled Gamer](https://onechilledgamer.com/survivor-io-skill-guide/))",
+          "6 and 6, a play-review setting; 6+4 is a test option",
+          "Both games use 6+6, which keeps partner freedom. Six of the 12 relics fit in one run, so choosing which six is a real build choice. Brandon is torn (spine) and judges it at the play review (LR37)."
+        ],
+        [
+          "D22",
+          "Fallback cards",
+          "Extra gold or Floor Chicken when nothing is left ([VS wiki, Level up](https://vampire.survivors.wiki/w/Level_up))",
+          "Healing or gold skills once slots are full ([AllClash](https://www.allclash.com/survivor-io-evo-skill-guide-tier-list/))",
+          "Heal, then gold, whenever fewer than three legal picks exist (LR24)",
+          "Both games agree. Covers a part-full build too, not only a maxed one."
+        ],
+        [
+          "D23",
+          "Chests wait; open on touch; arrow",
+          "Chests are not drawn to the player; marked by a yellow or golden arrow, arcana chests purple ([VS wiki, Treasure Chest](https://vampire.survivors.wiki/w/Treasure_Chest))",
+          "Guides advise leaving boss chests until an evolution is ready ([AllClash](https://www.allclash.com/survivor-io-evo-skill-guide-tier-list/)); chest markers UNKNOWN",
+          "Waits on the ground; off-screen arrow",
+          "VS's arrow, not claimed unique; keeps the timing trick S.io players use."
+        ],
+        [
+          "D24",
+          "Chest redraw and Quick Chests",
+          "Quick Treasures opens later; early chests play in full (found by the auditor; [VS wiki, Treasure Chest](https://vampire.survivors.wiki/w/Treasure_Chest))",
+          "A player reports tapping to skip the chest show ([Reddit](https://www.reddit.com/r/Survivorio/comments/17a1sx2/does_anyone_just_leave_this_chest_because_it/), found by the auditor)",
+          "Redraw bought once and kept: one redraw charge in every run, shown as Redraw (1); it changes which items get the rank places and never the count, the gold or a chosen change (LR21); skip from the first chest",
+          "Redraws in Halls of Torment and Brotato are a few charges a run; one on every chest would turn each reward into a chore (LR21). Quick Chests respects a player who has seen the show."
+        ],
+        [
+          "D25",
+          "Lands and levels open in order; lords give mounts",
+          "Stages unlock by achievement, such as reaching level 20 in Mad Forest ([VS wiki, Stages](https://vampire.survivors.wiki/w/Stages))",
+          "`Completing a chapter unlocks the next` ([MiniReview](https://minireview.io/arcade/survivor-io))",
+          "Win a level to open the next; beat a lord to open a land and win a mount",
+          "S.io rule. Clear, and the mount gives every land a prize the player sees."
+        ],
+        [
+          "D26",
+          "World map with fog",
+          "Stage list, not a map ([VS wiki, Stage Selection](https://vampire.survivors.wiki/w/Stage_Selection))",
+          "The Battle page is a chapter hub with the chapter's art, Longest Survived and the Chapter Chest ([MedievalFun screenshot](https://medievalfun.com/wp-content/uploads/2023/04/how-to-access-chapter-chest-survivor-io.jpg), found by the auditor)",
+          "Map of the realm, idea A; fog over locked lands and unopened levels with locks still readable; each level shows Longest survived, then Cleared",
+          "HIS. The realm shows how far the player has come, which a list or a one-chapter hub does not."
+        ],
+        [
+          "D27",
+          "Level length, boss times, warning",
+          "30, 20 or 15 minute stages ([VS wiki, Stages](https://vampire.survivors.wiki/w/Stages))",
+          "In S.io's Chapter 1, bosses every 5 minutes and a final boss at 15:00 ([LevelWinner](https://www.levelwinner.com/survivor-io-guide-tips-tricks-strategies-to-slay-hordes-of-zombies-and-save-the-city/)). Legacy chapters ran 8 minutes on square maps or 15 on open and vertical maps, with five elites at different times ([Phasecast video](https://www.youtube.com/watch?v=CLXNNX_Vkys), found by the auditor)",
+          "10 minutes, 15 for level 10; spine boss times; 3 second warning; length a play-review setting",
+          "HIS times. Shorter than VS and closest to S.io's short square maps, so a phone run fits a break; two or three bosses keep a peak every few minutes. The warning gives time to steer before the ring shuts."
+        ],
+        [
+          "D28",
+          "Boss arena and the stopped clock",
+          "UNKNOWN",
+          "Bosses at 5, 10, 15 `kill everything on the screen`; the cage walls `dissolve and turn into ability energy` ([YouTube beginner guide](https://www.youtube.com/watch?v=drcN7iXly00)); fights in a boss zone ([AppGamer](https://www.appgamer.com/survivorio/chapter-11-armory-warning)); older players report that the clock stops in fights and on choices and chests ([Reddit](https://www.reddit.com/r/Survivorio/comments/y78ark/15_minutes_of_game_play_why/), found by the auditor); current footage UNKNOWN",
+          "Ordinary enemies die and leave gems with no kill credit (LR33); ring closes (LR29); clock stops; called helpers pay nothing; the kill pays once as the ring breaks into gems (LR1); a live elite withdraws (LR4)",
+          "Follows S.io's reported stopped clock; not claimed unique. A long fight never eats the level's time, and paying once on the kill means leaving the boss alive to farm helpers gains nothing."
+        ],
+        [
+          "D29",
+          "Mutation stages by weapon rank",
+          "No mounts",
+          "Mounts add stats and skills (research/systems/feature_gap_researcher.md, line 102); whether a ride's look changes during a run is UNKNOWN",
+          "Carry, rank 3, evolve",
+          "Dusk Knight's own idea as far as the opened sources show. Rank ties the look to choices the player made."
+        ],
+        [
+          "D30",
+          "All mutation lines stack and show",
+          "No match",
+          "No match",
+          "All six at once, each on its own part",
+          "HIS: \"mutations will stack\". Showing every line, not at most three, is a working pick, to ask once he has seen the stacked pictures (`PLAN.md`)."
+        ],
+        [
+          "D31",
+          "Mutation caps",
+          "No match",
+          "No match",
+          "Three named caps: damage, healing, crowd control (`BALANCE.md`); kill healing capped too (LR48)",
+          "One cap could not hold back endless slow or Holy healing; three keep the mount a flavour, so weapons stay the build."
+        ],
+        [
+          "D32",
+          "Mounts cosmetic, same stats",
+          "Characters differ in stats (research/systems/feature_gap_researcher.md, line 133)",
+          "Survivors differ in abilities ([AllClash](https://www.allclash.com/best-survivor-in-survivor-io-guide/)); mounts add stats and are unlocked with shards (repo line 102); whether shards are bought or earned is not settled there",
+          "Same stats; pick for looks; earned, never sold",
+          "Spine. No mount is a must-have; mutations give the change in play. A lord's prize keeps its weight only if it cannot be bought."
+        ],
+        [
+          "D33",
+          "Levels differ by map shape, enemies, event",
+          "Open and confined stages, walls and corridors ([VS wiki, Stage Selection](https://vampire.survivors.wiki/w/Stage_Selection))",
+          "Square, open and vertical maps (research/systems/enemy_spawn_researcher.md)",
+          "Open Field, Walled Courtyard, Bridge by level number; enemy set; a featured event; bridge wide enough for the ring",
+          "Both games use shapes. Ten levels of one land need more than new numbers, and a fixed pattern lets the player know what the next level holds."
+        ],
+        [
+          "D34",
+          "Gold kept on death",
+          "All gold kept on death or quit ([Steam discussion](https://steamcommunity.com/app/1794680/discussions/0/3734079155585481570/), [PCMag](https://www.pcmag.com/reviews/vampire-survivors-for-pc))",
+          "One tester's six short lost runs each paid 2,500 gold, and a 2:13 screenshot in the same report shows 2,520 ([DumbGameLab](https://dumbgamelab.com/ref/en/survivor-io/)); a general rule is UNKNOWN",
+          "A share kept (setting), plus survival bonuses earned and a floor",
+          "HIS that a share is lost (Nov 27, LR22). VS keeps all; Dusk Knight keeps a share, and the survival bonuses mean a near win still pays for the time put in."
+        ],
+        [
+          "D35",
+          "Leave, Restart, Abandon",
+          "Quitting counts as a death and keeps all gold (same Steam discussion)",
+          "The quit dialog warns that quitting gives no rewards ([DumbGameLab screenshot](https://dumbgamelab.com/ref/img/survivor-io/quit-warning.t.webp), found by the auditor)",
+          "Save and leave keeps the run (LR59); End the run, Restart and Abandon pay the death share only, no bonuses and no floor; the confirm shows the amount",
+          "Between the two: leaving is never better than dying, so it is not a trick, and not a total loss as in S.io."
+        ],
+        [
+          "D36",
+          "Replays pay base; first-clear bonus",
+          "UNKNOWN",
+          "Chapter rewards tied to milestones, usually bosses ([TheClashify](https://theclashify.com/survivor-io-wiki))",
+          "Base on replay; bonus once",
+          "Gives a reason to push forward and still pays for practice."
+        ],
+        [
+          "D37",
+          "Gold from props, carriers, chests, bonuses",
+          "Coin bags from light sources; chest gold ([VS wiki, Pickups](https://vampire.survivors.wiki/w/Pickups), [Treasure Chest](https://vampire.survivors.wiki/w/Treasure_Chest))",
+          "Gold from kills and from surviving, coins and sacks from crates, a lump sum in chests ([LevelWinner](https://www.levelwinner.com/survivor-io-guide-tips-tricks-strategies-to-slay-hordes-of-zombies-and-save-the-city/))",
+          "Props, the Plunderer's pile, chests, bonuses; not every kill",
+          "VS model, not S.io's per-kill gold. Gold that drops at chosen places keeps a detour worth taking, and the screen is not littered with coins."
+        ],
+        [
+          "D38",
+          "Permanent upgrades",
+          "27 PowerUps, ranks 1 to 10; refund returns all gold, with small rounding exceptions (found by the auditor) ([VS wiki, PowerUps](https://vampire.survivors.wiki/w/PowerUps))",
+          "Evolve nodes cost gold, and the number of upgrades is limited by Adventure Level ([MedievalFun guide](https://medievalfun.com/survivor-io-guide-tips-and-tricks-for-beginners/); [MedievalFun Evolve screenshot](https://medievalfun.com/wp-content/uploads/2023/04/Evolve-upgrades-and-Adventure-level.jpg), found by the auditor); special nodes use another currency (auditor); refunds UNKNOWN",
+          "Ten stat kinds, five ranks, bought with gold, all open from the start; the three single purchases; free full refund of all of it (LR61)",
+          "VS's free refund and gold price. No S.io-style Adventure Level gate, since Dusk Knight has no account level, so a stuck player can always buy power."
+        ],
+        [
+          "D39",
+          "Starters bought with gold",
+          "Characters bring their own starting weapon (repo line 133)",
+          "The equipped weapon gives the first skill ([One Chilled Gamer](https://onechilledgamer.com/survivor-io-skill-guide/))",
+          "Greatsword free; three bought",
+          "Spine. The first purchases change how a run opens."
+        ],
+        [
+          "D40",
+          "Store layout B and tabs",
+          "Selected item and Buy together below the PowerUp grid ([PowerUps wiki](https://vampire.survivors.wiki/w/PowerUps); [Recovery purchase screenshot](https://www.setreadygame.com/wp-content/uploads/2022/03/Recovery-Powerup-1024x638.jpg))",
+          "Stock and purchase actions together in the shop ([Survivor.io guide](https://medievalfun.com/survivor-io-guide-tips-and-tricks-for-beginners/))",
+          "Six tabs: Weapons, Armour, Dyes, Banners, Card Frames, Horse Cloth (LR7)",
+          "Project Planner's Round 5 recommendation was approved with the report on Nov 29. B is the Store; A is comparison only. Screen sizes and the fixed action are in SCREENS-menus, Round 6 Store, Loadout and prompts."
+        ],
+        [
+          "D41",
+          "Prices up front, no random buys, no ads",
+          "Phone version: ads only as an after-run offer, no pop-ups (research/systems/ui_ux_menu_researcher.md, line 124)",
+          "Ad-unlocked chests, gem packages, daily free crates ([Pocket Gamer](https://pocketgamer.io/tips-and-tricks/))",
+          "Gold only, fixed prices, no ads",
+          "Spine: free with gold only. The player is never asked to watch or pay, which S.io asks; close to VS's after-run offer, with none at all. Read with LR513: this stands for the showcase and for store version 1.0; from store version 1.1 one ad a run may be chosen at death for an extra try, and there is still no ad for gold (`STORES.md` section 11)."
+        ],
+        [
+          "D42",
+          "Codex: Armoury and Bestiary",
+          "Collection marks unknown items with a question mark ([VS wiki, Collection](https://vampire.survivors.wiki/w/Collection)); Bestiary shows kills, unseen entries hidden, a description, then HP and stats ([VS wiki, Bestiary](https://vampire.survivors.wiki/w/Bestiary)); recipes sit in a separate Grim Grimoire (found by the auditor; [VS wiki, Grim Grimoire](https://vampire.survivors.wiki/w/Grim_Grimoire))",
+          "A comparable in-game bestiary with recipes is UNKNOWN",
+          "Dark shapes with a hint; paintings; lore, then stats, kills and lands; recipes on the weapon's own entry, linked from the relic",
+          "VS model. The one change: the recipe sits on the item's own entry, from both sides, so there is one place to look."
+        ],
+        [
+          "D43",
+          "Achievements give looks; full list",
+          "Achievements, shown as Unlocks, open characters, items and stages; tasks read as short deeds with the number in them: `Get King Bible to Level 4.`, `Survive 5 minutes with Pasqualina.`, `Defeat a total of 3000 Skeletons.` Whether live progress shows is not stated (UNKNOWN) ([VS wiki, Unlocks](https://vampire.survivors.wiki/w/Unlocks))",
+          "Milestones grant currencies or open systems (repo line 104)",
+          "Achievements pay only the prestige sets and the special dyes (the list is `GAME-PLAN-catalogue.md`'s); tasks in VS's wording; each shows its count on its row, its reward tile and Results",
+          "VS's wording, narrowed to looks so no stat or weapon waits on a side task. Showing the count everywhere goes past VS, so a player always knows how far he is."
+        ],
+        [
+          "D44",
+          "HUD contents",
+          "Kill count top right beside gold; a short health bar under the character ([survivorslikes UI walkthrough](https://survivorslikes.com/videogame/vampire-survivors/), [Game Design Lab UI](https://teemo.dev/game-design/vampire-survivors/systems/ui-ux-design/), from SCREENS-run.md DR-3, DR-4)",
+          "Pause left, clock centre, gold and kills right, health under the survivor, no build rows on the field; skills on pause ([S.io HUD capture](https://dumbgamelab.com/ref/img/survivor-io/first-run.t.webp), found by the auditor)",
+          "What Brandon passed, plus kill count, thin health bar under the mount (setting hides it), rank pips, Ready mark (LR10, LR35)",
+          "Halls of Torment shows kills and numeric health ([survivorslikes](https://survivorslikes.com/videogame/halls-of-torment/)). The two rows stay on the field, unlike S.io, because the pips and the Ready mark tell the player when the next chest matters; the phone layout is checked with a full build so tells, the mount and the boss bar stay readable."
+        ],
+        [
+          "D45",
+          "Five elites per level, three schedules",
+          "UNKNOWN",
+          "Five elites per chapter on both 8 and 15 minute maps, at different times ([Phasecast video](https://www.youtube.com/watch?v=CLXNNX_Vkys), found by the auditor); minibosses with a red aura ([LevelWinner](https://www.levelwinner.com/survivor-io-guide-tips-tricks-strategies-to-slay-hordes-of-zombies-and-save-the-city/))",
+          "Five at fixed clock times in three schedules (levels 1 and 2, levels 3 to 9, level 10; `elite_times_s` in `BALANCE.md`), a thin steady gold rim with a dark outer line (LR70, EN11, EN27); the first chest on LA1 level 1 is a target, not a clock promise",
+          "S.io count, ROUND3-DECISIONS. Spaced chest moments between bosses; the schedule changes with the boss count so no elite lands just before a boss."
+        ],
+        [
+          "D46",
+          "Six status effects",
+          "Concrete examples: Clock Lancet freezes; bosses resist or are immune to freeze ([VS wiki, Freeze](https://vampire.survivors.wiki/w/Freeze)); a general one-per-element rule is UNKNOWN",
+          "Concrete examples: Forcefield slows, the bat bleeds (search excerpts, [WhatIfGaming](https://whatifgaming.com/survivor-io-tier-list-best-weapons-and-skills/)); a general rule is UNKNOWN",
+          "One status per element, each with source, rank, length, stacking, boss rule and icon in the status table",
+          "A build reads at a glance: one element, one mark (weapons_relics_mutations_v2.md). Bosses taking freeze at half follows VS's boss resistance and keeps boss fights from being frozen flat."
+        ],
+        [
+          "D47",
+          "Main menu layout B, approved (LR123; was the working pick, LR15)",
+          "Basic PC menu: Start, then Collection, Power Up, Unlocks, Credits, gold and Options at the top ([VS menu screenshot](https://vampire.survivors.wiki/images/Main_menu_-_basic.png), found by the auditor)",
+          "Portrait lobby with Start on the chapter, and tabs Shop, Equipment, Battle, Trials, Evolve; some tabs locked on a fresh account ([S.io lobby](https://dumbgamelab.com/ref/img/survivor-io/lobby.t.webp), found by the auditor)",
+          "UI10-3; Resume only with a saved run; locked entries show with a lock",
+          "Spine pick. Resume first when it exists, so a phone player is back in one tap; locks as in S.io tell the player what comes next."
+        ],
+        [
+          "D48",
+          "First launch: Ride and gear, then straight in",
+          "Home, then Start, then the character pick; the stage pick is skipped until a second stage opens ([VS wiki, Stages](https://vampire.survivors.wiki/w/Stages))",
+          "Fresh account goes into a first run with locked tabs (found by the auditor; [DumbGameLab](https://dumbgamelab.com/ref/en/survivor-io/))",
+          "Title with Ride and a gear; first Ride starts LA1 level 1; reduce motion read from the first frame (LR28)",
+          "Dusk Knight has one knight, so the first tap is play, and a player who needs sound, flashing or controls set can do it before any fight."
+        ],
+        [
+          "D49",
+          "Comfort settings",
+          "Damage numbers, flashing effects, screen shake options ([VS wiki, Options](https://vampire.survivors.wiki/w/Options))",
+          "Sound and music, vibration, effects, damage numbers, joystick and quality on the panel inspected (found by the auditor; [DumbGameLab](https://dumbgamelab.com/ref/en/survivor-io/))",
+          "Those plus effect brightness, text size, colour-safe marks",
+          "About 1 in 12 men have a colour vision deficiency (research/systems/ui_ux_menu_researcher.md, line 93). Settings named as seen, not as a full list of either game's."
+        ],
+        [
+          "D50",
+          "Blood on, with an off switch",
+          "`Disable blood` option ([VS wiki, Options](https://vampire.survivors.wiki/w/Options))",
+          "No blood option on the settings panel inspected (found by the auditor; [DumbGameLab](https://dumbgamelab.com/ref/en/survivor-io/)); elsewhere UNKNOWN",
+          "On by default, Off turns sprays to dust with the same signal",
+          "Mature tone (spine); the switch as in VS."
+        ],
+        [
+          "D51",
+          "Touch stick, keys, controller",
+          "Touch stick with two joystick types ([VS wiki, Options](https://vampire.survivors.wiki/w/Options))",
+          "`A simple virtual joystick` ([MiniReview](https://minireview.io/arcade/survivor-io))",
+          "Floating stick, remappable keys, controller, dead zone default, menus walked by keys or D-pad, Back on Escape or B",
+          "Both games, plus remapping and full keyboard and controller menus."
+        ],
+        [
+          "D52",
+          "Saving",
+          "Local slots, Steam Cloud, manual cross-platform upload (research/systems/feature_gap_researcher.md, line 56); cross-platform progress through a Poncle Account (found by the auditor; [Poncle](https://poncle.games/accounts))",
+          "Same-system restore; cross-system needs support (same file, line 107)",
+          "On-device save, one saved run, the same hand and chest on resume, export code with a preview before import (LR27)",
+          "HIS: a browser save may be lost. The export code is better than a support ticket, and a phone call never costs a run."
+        ],
+        [
+          "D53",
+          "Language",
+          "14 interface languages on Steam ([Steam](https://store.steampowered.com/app/1794680/Vampire_Survivors/), found by the auditor)",
+          "5 languages on the US App Store listing ([App Store](https://apps.apple.com/us/app/survivor-io/id1528941310), found by the auditor)",
+          "Built for translation from the first day; English in the browser build; other languages decided with the store release (LR36)",
+          "The player gains a translation that has been checked; one nobody can check is worse than none. Long labels are tested from the start so a later language fits."
+        ],
+        [
+          "D54",
+          "Pause shows the build",
+          "Pause shows the build with stats and the map, and recipes once unlocked (found by the auditor)",
+          "Pause shows skills and damage (found by the auditor; [DumbGameLab](https://dumbgamelab.com/ref/en/survivor-io/))",
+          "Ranks, partners, damage per weapon, total stats, hits taken",
+          "Both games; lets a player plan the next pick without the card screen."
+        ],
+        [
+          "D55",
+          "Results show each gold line",
+          "Results show time, kills, level and damage per weapon (found by the auditor; [VS wiki, Results](https://vampire.survivors.wiki/w/Results))",
+          "Lost runs show a gold reward ([DumbGameLab](https://dumbgamelab.com/ref/en/survivor-io/)); line-by-line breakdown UNKNOWN",
+          "VS's lines plus each gold line apart, gold lost, chest gold, reveals and achievement counts",
+          "The player sees why a win pays more and what a loss still bought."
+        ],
+        [
+          "D56",
+          "Sound list",
+          "Not compared here",
+          "Not compared here",
+          "game-plan/SOUND.md (LR518), which replaces the list of Nov 27, 2026, research/round2/sound_asset_list.md; meaning cues repeatable and shown too",
+          "Sound is planned in its own file; no needed signal is sound alone."
+        ],
+        [
+          "D57",
+          "The record shown for a level",
+          "Stage Selection shows the stage's time limit, not a personal best ([VS Stage Selection screenshot](https://vampire.survivors.wiki/images/Stage_Selection_UI.jpg), found by the auditor)",
+          "The chapter shows Longest Survived, for example 6m 28s ([MedievalFun screenshot](https://medievalfun.com/wp-content/uploads/2023/04/how-to-access-chapter-chest-survivor-io.jpg), found by the auditor)",
+          "Before the first clear, `Longest survived` with the wave-clock time; after, a tick and `Cleared` (LR14); a lord level also keeps the best a lord fight got (LR68)",
+          "S.io's record. A fastest time means nothing on a fixed clock, and the wave clock leaves out pause and stopped boss fights, so it measures what the player survived."
+        ]
+      ],
+      "section": [
+        "Dusk Knight: the game plan, core systems",
+        "Decision records"
+      ]
+    }
+  ]
+}

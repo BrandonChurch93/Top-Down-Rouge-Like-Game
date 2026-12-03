@@ -1,0 +1,6896 @@
+{
+  "file": "game-plan/BALANCE-weapons.md",
+  "tables": [
+    {
+      "header": [
+        "Weapon",
+        "Item ID",
+        "Setting key",
+        "Fusion",
+        "Item ID",
+        "Setting key"
+      ],
+      "id": "L21",
+      "rows": [
+        [
+          "Greatsword",
+          "`greatsword`",
+          "greatsword",
+          "Unbroken Charge",
+          "`unbroken_charge`",
+          "unbroken"
+        ],
+        [
+          "Knight's Lance",
+          "`knight_lance`",
+          "lance",
+          "Stormward Snares",
+          "`stormward_snares`",
+          "stormward"
+        ],
+        [
+          "Spiked Flail",
+          "`spiked_flail`",
+          "flail",
+          "Frostfire Maelstrom",
+          "`frostfire_maelstrom`",
+          "frostfire"
+        ],
+        [
+          "Longbow",
+          "`longbow`",
+          "longbow",
+          "The Wild Hunt",
+          "`the_wild_hunt`",
+          "wildhunt"
+        ],
+        [
+          "Fireball",
+          "`fireball`",
+          "fireball",
+          "Cathedral of Dawn",
+          "`cathedral_of_dawn`",
+          "cathedral"
+        ],
+        [
+          "Cinder Hatchets",
+          "`cinder_hatchets`",
+          "hatchets",
+          "Comet Flail",
+          "`comet_flail`",
+          "comet"
+        ],
+        [
+          "Pyre Nova",
+          "`pyre_nova`",
+          "pyre",
+          "",
+          "",
+          ""
+        ],
+        [
+          "Frost Horn",
+          "`frost_horn`",
+          "horn",
+          "",
+          "",
+          ""
+        ],
+        [
+          "Rime Glaive",
+          "`rime_glaive`",
+          "glaive",
+          "",
+          "",
+          ""
+        ],
+        [
+          "Iron Bulwark",
+          "`iron_bulwark`",
+          "bulwark",
+          "",
+          "",
+          ""
+        ],
+        [
+          "Iron Snares",
+          "`iron_snares`",
+          "snares",
+          "",
+          "",
+          ""
+        ],
+        [
+          "Thunder Bell",
+          "`thunder_bell`",
+          "bell",
+          "",
+          "",
+          ""
+        ],
+        [
+          "Rune Stones",
+          "`rune_stones`",
+          "runestones",
+          "",
+          "",
+          ""
+        ],
+        [
+          "Storm Falcons",
+          "`storm_falcons`",
+          "falcons",
+          "",
+          "",
+          ""
+        ],
+        [
+          "Censer",
+          "`censer`",
+          "censer",
+          "",
+          "",
+          ""
+        ],
+        [
+          "Saint's Ray",
+          "`saints_ray`",
+          "ray",
+          "",
+          "",
+          ""
+        ],
+        [
+          "Blight Curse",
+          "`blight_curse`",
+          "curse",
+          "",
+          "",
+          ""
+        ],
+        [
+          "Plague Mire",
+          "`plague_mire`",
+          "mire",
+          "",
+          "",
+          ""
+        ]
+      ],
+      "section": [
+        "BALANCE-weapons: every number for the 18 weapons, 18 evolved forms and 6 fusions",
+        "How to read a weapon section"
+      ]
+    },
+    {
+      "header": [
+        "Weapon",
+        "Kind",
+        "Weapon",
+        "Kind"
+      ],
+      "id": "L48",
+      "rows": [
+        [
+          "Greatsword",
+          "sweep",
+          "Iron Bulwark",
+          "burst"
+        ],
+        [
+          "Knight's Lance",
+          "line",
+          "Iron Snares",
+          "burst"
+        ],
+        [
+          "Spiked Flail",
+          "orbit",
+          "Thunder Bell",
+          "single"
+        ],
+        [
+          "Longbow",
+          "single",
+          "Rune Stones",
+          "chain"
+        ],
+        [
+          "Fireball",
+          "burst",
+          "Storm Falcons",
+          "single"
+        ],
+        [
+          "Cinder Hatchets",
+          "line",
+          "Censer",
+          "field"
+        ],
+        [
+          "Pyre Nova",
+          "burst 50 %, field 50 %",
+          "Saint's Ray",
+          "sweep 50 %, field 50 %"
+        ],
+        [
+          "Frost Horn",
+          "sweep",
+          "Blight Curse",
+          "chain"
+        ],
+        [
+          "Rime Glaive",
+          "line",
+          "Plague Mire",
+          "field"
+        ]
+      ],
+      "section": [
+        "BALANCE-weapons: every number for the 18 weapons, 18 evolved forms and 6 fusions",
+        "Rules shared by every weapon",
+        "Kinds and budgets"
+      ]
+    },
+    {
+      "header": [
+        "Weapon key",
+        "Wind-up (s) `w_<key>_windup_s`",
+        "Hit span (s) `w_<key>_hit_s`",
+        "Attack ends (s) `w_<key>_anim_s`",
+        "Angles and path",
+        "Follows the knight"
+      ],
+      "id": "L122",
+      "rows": [
+        [
+          "greatsword",
+          "0.12",
+          "0.15",
+          "0.65",
+          "Cut 1 (left side) sweeps from (arc minus 10) deg left of facing to 10 deg right, hit from 0.12 to 0.27 s; cut 2 (right side) mirrors it, hit from 0.40 to 0.55 s. Evolved: the third cut is a full circle starting on the facing and turning clockwise, hit from 0.70 to 0.95 s, end 1.05 s.",
+          "Yes, both cuts are centred on the knight every frame"
+        ],
+        [
+          "lance",
+          "0.1",
+          "0.12",
+          "0.35",
+          "Jab: a straight lane on the facing, hit from 0.10 to 0.22 s. Couched thrust: wind-up 0.08 s, hit from 0.08 to 0.23 s, end 0.40 s.",
+          "Yes, the lane is fixed to the knight while it is live"
+        ],
+        [
+          "flail",
+          "0",
+          "see path",
+          "continuous",
+          "Continuous: the ball starts on the facing when the weapon is taken and turns clockwise one full circle per `w_flail_period_s`; it never stops.",
+          "Yes"
+        ],
+        [
+          "longbow",
+          "0.15",
+          "see path",
+          "0.3",
+          "Draw 0.15 s, the arrow leaves at 0.15 s straight at the target's position at release (no lead), and hits on contact.",
+          "No, the arrow flies on its own"
+        ],
+        [
+          "fireball",
+          "0.2",
+          "0.2",
+          "0.3",
+          "Cast 0.20 s, then a lob that always takes 0.50 s to land on the chosen spot (speed is distance over 0.50 s), then the blast is live for 0.20 s.",
+          "No, the blast stays where it lands"
+        ],
+        [
+          "hatchets",
+          "0.1",
+          "see path",
+          "0.25",
+          "All hatchets leave at 0.10 s, spread evenly across the fan centred on the facing (3 in 30 deg: minus 15, 0, plus 15).",
+          "No"
+        ],
+        [
+          "pyre",
+          "0.25",
+          "0.6",
+          "0.95",
+          "The ring grows from 0.5 L to its last radius between 0.25 and 0.85 s; the ring band is 0.5 L thick; each foe is hit once per ring. Evolved: the second ring starts 0.50 s after the first.",
+          "Yes, the ring's centre moves with the knight"
+        ],
+        [
+          "horn",
+          "0.2",
+          "0.25",
+          "0.55",
+          "The cone opens on the facing, half its angle each side, live from 0.20 to 0.45 s; each foe in it once per gust.",
+          "Yes"
+        ],
+        [
+          "glaive",
+          "0.1",
+          "see path",
+          "0.25",
+          "Thrown at 0.10 s toward the target's position, flies straight out its throw distance, then flies back toward the knight's current position at the same speed.",
+          "The return leg homes on the knight"
+        ],
+        [
+          "bulwark",
+          "0.1",
+          "0.3",
+          "0.4",
+          "The wave grows from 0.3 L to its radius between 0.10 and 0.40 s; each foe once per wave.",
+          "Yes"
+        ],
+        [
+          "snares",
+          "0.1",
+          "0.1",
+          "0.2",
+          "Dropped at 0.10 s, armed 0.30 s after landing; a snap is live for 0.10 s. Ranks: a line straight behind the knight, first snare 0.8 L behind, then every 0.9 L. Evolved: four snares at 2.2 L round the knight at 45, 135, 225 and 315 deg from the facing.",
+          "No, snares stay on the ground"
+        ],
+        [
+          "bell",
+          "0.25",
+          "0.1",
+          "0.4",
+          "The bell tolls over the knight for 0.25 s, then every bolt lands at once and is live 0.10 s. Evolved chain jumps land 0.08 s later.",
+          "No"
+        ],
+        [
+          "runestones",
+          "0.12",
+          "see path",
+          "0.25",
+          "Stones leave at 0.12 s on the facing: 1 stone at 0 deg; 2 at plus and minus 6 deg; 3 at 0 and plus and minus 10 deg.",
+          "No"
+        ],
+        [
+          "falcons",
+          "0.3",
+          "0.08",
+          "0.9",
+          "Each falcon circles 1.2 L from the knight; a dive rises for 0.30 s, flies to the target at 12 L/s, strikes for 0.08 s, then returns. Dives of different falcons are spread evenly across the dive cooldown.",
+          "Falcons circle the knight; a dive leaves him"
+        ],
+        [
+          "censer",
+          "0",
+          "see path",
+          "continuous",
+          "Continuous circle; a tick every `w_censer_tick_s` hits each foe inside once.",
+          "Yes"
+        ],
+        [
+          "ray",
+          "0.15",
+          "see path",
+          "continuous",
+          "The beam appears on the facing at 0.15 s and turns one full circle clockwise in `w_ray_sweep_s`, then rests until the cooldown ends; the start angle is fixed when it appears and the beam does not re-aim. Evolved: two beams 180 deg apart, each turning a full circle.",
+          "Yes, the beam's root moves with the knight"
+        ],
+        [
+          "curse",
+          "0.2",
+          "see path",
+          "0.3",
+          "Cast 0.20 s, strikes the first foe at 0.20 s, then one jump every 0.08 s.",
+          "No"
+        ],
+        [
+          "mire",
+          "0.3",
+          "see path",
+          "0.25",
+          "A pool bubbles for 0.30 s (weapon colour, never enemy danger colour), then ticks every 0.50 s for its life.",
+          "No"
+        ]
+      ],
+      "section": [
+        "BALANCE-weapons: every number for the 18 weapons, 18 evolved forms and 6 fusions",
+        "Rules shared by every weapon",
+        "Attack timing, all weapons"
+      ]
+    },
+    {
+      "header": [
+        "Row",
+        "Damage per cut (HP) `w_greatsword_damage`",
+        "Cooldown (s) `w_greatsword_cooldown_s`",
+        "Arc of each side cut (deg) `w_greatsword_arc_deg`",
+        "Radius (L) `w_greatsword_radius_L`",
+        "Bleed timer per stack (s) `w_greatsword_bleed_s`",
+        "Third cut a full circle (yes/no) `w_greatsword_circle_cut`"
+      ],
+      "id": "L150",
+      "rows": [
+        [
+          "Rank 1",
+          "9",
+          "1.1",
+          "110",
+          "2",
+          "3",
+          "none"
+        ],
+        [
+          "Rank 2",
+          "12",
+          "1.1",
+          "110",
+          "2",
+          "3",
+          "none"
+        ],
+        [
+          "Rank 3",
+          "14",
+          "1.05",
+          "120",
+          "2",
+          "3.5",
+          "none"
+        ],
+        [
+          "Rank 4",
+          "16",
+          "0.9",
+          "120",
+          "2",
+          "3.5",
+          "none"
+        ],
+        [
+          "Rank 5",
+          "18",
+          "0.85",
+          "125",
+          "2",
+          "4",
+          "none"
+        ],
+        [
+          "Evolved",
+          "21",
+          "1.15",
+          "125",
+          "2",
+          "4",
+          "yes"
+        ]
+      ],
+      "section": [
+        "BALANCE-weapons: every number for the 18 weapons, 18 evolved forms and 6 fusions",
+        "Weapon 1. Greatsword"
+      ]
+    },
+    {
+      "header": [
+        "Row",
+        "One target",
+        "Budget",
+        "Off (percent)",
+        "Crowd",
+        "Budget",
+        "Off (percent)",
+        "Boss in reach",
+        "Limit",
+        "Off (percent)",
+        "Named bonus",
+        "Boss in the model (assumption)"
+      ],
+      "id": "L178",
+      "rows": [
+        [
+          "Rank 1",
+          "9.2",
+          "9.0",
+          "+2",
+          "27.5",
+          "27.0",
+          "+2",
+          "9.2",
+          "9.0",
+          "+2",
+          "none",
+          "8.2"
+        ],
+        [
+          "Rank 2",
+          "12.2",
+          "12.2",
+          "+1",
+          "36.7",
+          "36.5",
+          "+1",
+          "12.2",
+          "12.2",
+          "+1",
+          "none",
+          "11.0"
+        ],
+        [
+          "Rank 3",
+          "15.0",
+          "15.8",
+          "-5",
+          "49.2",
+          "47.2",
+          "+4",
+          "15.0",
+          "15.8",
+          "-5",
+          "none",
+          "13.5"
+        ],
+        [
+          "Rank 4",
+          "19.7",
+          "19.8",
+          "-1",
+          "64.5",
+          "59.4",
+          "+9",
+          "19.7",
+          "19.8",
+          "-1",
+          "none",
+          "17.7"
+        ],
+        [
+          "Rank 5",
+          "23.3",
+          "24.3",
+          "-4",
+          "79.6",
+          "72.9",
+          "+9",
+          "23.3",
+          "24.3",
+          "-4",
+          "none",
+          "21.0"
+        ],
+        [
+          "Evolved",
+          "39.0",
+          "40.5",
+          "-4",
+          "165.5",
+          "158.0",
+          "+5",
+          "39.0",
+          "40.5",
+          "-4",
+          "none",
+          "35.1"
+        ]
+      ],
+      "section": [
+        "BALANCE-weapons: every number for the 18 weapons, 18 evolved forms and 6 fusions",
+        "Weapon 1. Greatsword"
+      ]
+    },
+    {
+      "header": [
+        "Row",
+        "Jab damage (HP) `w_lance_jab_damage`",
+        "Couched damage (HP) `w_lance_couch_damage`",
+        "Cooldown (s) `w_lance_cooldown_s`",
+        "Straight riding to couch (s) `w_lance_couch_s`",
+        "Jab lane length (L) `w_lance_jab_length_L`",
+        "Couched lane length (L) `w_lance_couch_length_L`",
+        "Smite on couched hits (yes/no) `w_lance_couch_smite`",
+        "End burst damage (share of couched damage) `w_lance_burst_share`",
+        "End burst radius (L) `w_lance_burst_radius_L`"
+      ],
+      "id": "L195",
+      "rows": [
+        [
+          "Rank 1",
+          "10",
+          "17",
+          "1.5",
+          "1",
+          "2.2",
+          "4",
+          "no",
+          "none",
+          "none"
+        ],
+        [
+          "Rank 2",
+          "13",
+          "23",
+          "1.5",
+          "1",
+          "2.2",
+          "4",
+          "no",
+          "none",
+          "none"
+        ],
+        [
+          "Rank 3",
+          "15",
+          "26",
+          "1.4",
+          "0.8",
+          "2.2",
+          "4",
+          "yes",
+          "none",
+          "none"
+        ],
+        [
+          "Rank 4",
+          "18",
+          "31",
+          "1.35",
+          "0.8",
+          "2.4",
+          "4.5",
+          "yes",
+          "none",
+          "none"
+        ],
+        [
+          "Rank 5",
+          "24",
+          "34",
+          "1.3",
+          "0.6",
+          "2.4",
+          "4.5",
+          "yes",
+          "none",
+          "none"
+        ],
+        [
+          "Evolved",
+          "30",
+          "50",
+          "1.2",
+          "0.5",
+          "2.6",
+          "12",
+          "yes",
+          "0.5",
+          "1.2"
+        ]
+      ],
+      "section": [
+        "BALANCE-weapons: every number for the 18 weapons, 18 evolved forms and 6 fusions",
+        "Weapon 2. Knight's Lance"
+      ]
+    },
+    {
+      "header": [
+        "Row",
+        "One target",
+        "Budget",
+        "Off (percent)",
+        "Crowd",
+        "Budget",
+        "Off (percent)",
+        "Boss in reach",
+        "Limit",
+        "Off (percent)",
+        "Named bonus",
+        "Boss in the model (assumption)"
+      ],
+      "id": "L227",
+      "rows": [
+        [
+          "Rank 1",
+          "9.5",
+          "9.0",
+          "+6",
+          "20.7",
+          "22.5",
+          "-8",
+          "9.5",
+          "9.0",
+          "+6",
+          "none",
+          "9.5"
+        ],
+        [
+          "Rank 2",
+          "12.7",
+          "12.2",
+          "+5",
+          "27.8",
+          "30.4",
+          "-9",
+          "12.7",
+          "12.2",
+          "+5",
+          "none",
+          "12.7"
+        ],
+        [
+          "Rank 3",
+          "16.0",
+          "15.8",
+          "+1",
+          "35.5",
+          "39.4",
+          "-10",
+          "17.5",
+          "17.2",
+          "+1",
+          "Smite",
+          "17.5"
+        ],
+        [
+          "Rank 4",
+          "19.8",
+          "19.8",
+          "-0",
+          "48.6",
+          "49.5",
+          "-2",
+          "21.6",
+          "21.6",
+          "-0",
+          "Smite",
+          "21.6"
+        ],
+        [
+          "Rank 5",
+          "24.2",
+          "24.3",
+          "-1",
+          "60.0",
+          "60.8",
+          "-1",
+          "26.5",
+          "26.6",
+          "-1",
+          "Smite",
+          "26.5"
+        ],
+        [
+          "Evolved",
+          "38.0",
+          "40.5",
+          "-6",
+          "129.4",
+          "131.6",
+          "-2",
+          "41.9",
+          "44.7",
+          "-6",
+          "Smite",
+          "41.9"
+        ]
+      ],
+      "section": [
+        "BALANCE-weapons: every number for the 18 weapons, 18 evolved forms and 6 fusions",
+        "Weapon 2. Knight's Lance"
+      ]
+    },
+    {
+      "header": [
+        "Row",
+        "Damage per ball hit (HP) `w_flail_damage`",
+        "One full circle (s) `w_flail_period_s`",
+        "Chain (ball centre from knight) (L) `w_flail_chain_L`",
+        "Balls (count) `w_flail_balls`",
+        "Rot timer (s) `w_flail_rot_s`"
+      ],
+      "id": "L244",
+      "rows": [
+        [
+          "Rank 1",
+          "8",
+          "1.6",
+          "1.6",
+          "1",
+          "3"
+        ],
+        [
+          "Rank 2",
+          "9",
+          "1.35",
+          "1.6",
+          "1",
+          "3"
+        ],
+        [
+          "Rank 3",
+          "11",
+          "1.35",
+          "1.8",
+          "1",
+          "3.5"
+        ],
+        [
+          "Rank 4",
+          "12",
+          "1.15",
+          "1.8",
+          "1",
+          "3.5"
+        ],
+        [
+          "Rank 5",
+          "15",
+          "1.15",
+          "1.8",
+          "1",
+          "4"
+        ],
+        [
+          "Evolved",
+          "13",
+          "1.15",
+          "2.1",
+          "2",
+          "4"
+        ]
+      ],
+      "section": [
+        "BALANCE-weapons: every number for the 18 weapons, 18 evolved forms and 6 fusions",
+        "Weapon 3. Spiked Flail"
+      ]
+    },
+    {
+      "header": [
+        "Row",
+        "One target",
+        "Budget",
+        "Off (percent)",
+        "Crowd",
+        "Budget",
+        "Off (percent)",
+        "Boss in reach",
+        "Limit",
+        "Off (percent)",
+        "Named bonus",
+        "Boss in the model (assumption)"
+      ],
+      "id": "L272",
+      "rows": [
+        [
+          "Rank 1",
+          "5.0",
+          "5.0",
+          "+0",
+          "20.0",
+          "20.0",
+          "+0",
+          "5.0",
+          "5.0",
+          "+0",
+          "none",
+          "3.0"
+        ],
+        [
+          "Rank 2",
+          "6.7",
+          "6.8",
+          "-1",
+          "26.7",
+          "27.0",
+          "-1",
+          "6.7",
+          "6.8",
+          "-1",
+          "none",
+          "4.0"
+        ],
+        [
+          "Rank 3",
+          "8.1",
+          "8.8",
+          "-7",
+          "36.7",
+          "35.0",
+          "+5",
+          "8.1",
+          "8.8",
+          "-7",
+          "none",
+          "4.9"
+        ],
+        [
+          "Rank 4",
+          "10.4",
+          "11.0",
+          "-5",
+          "47.0",
+          "44.0",
+          "+7",
+          "10.4",
+          "11.0",
+          "-5",
+          "none",
+          "6.3"
+        ],
+        [
+          "Rank 5",
+          "13.0",
+          "13.5",
+          "-3",
+          "58.7",
+          "54.0",
+          "+9",
+          "13.0",
+          "13.5",
+          "-3",
+          "none",
+          "7.8"
+        ],
+        [
+          "Evolved",
+          "22.6",
+          "22.5",
+          "+0",
+          "118.7",
+          "117.0",
+          "+1",
+          "22.6",
+          "22.5",
+          "+0",
+          "none",
+          "13.6"
+        ]
+      ],
+      "section": [
+        "BALANCE-weapons: every number for the 18 weapons, 18 evolved forms and 6 fusions",
+        "Weapon 3. Spiked Flail"
+      ]
+    },
+    {
+      "header": [
+        "Row",
+        "Damage per arrow (HP) `w_longbow_damage`",
+        "Cooldown (s) `w_longbow_cooldown_s`",
+        "Arrows per shot (count) `w_longbow_count`",
+        "Pierce (count) `w_longbow_pierce`",
+        "Arrow speed (L/s) `w_longbow_speed_L_s`",
+        "Chill stacks per hit (stacks) `w_longbow_chill_stacks`",
+        "Freezes ordinary foes outright (yes/no) `w_longbow_freeze`",
+        "Extra damage on elites, giants, bosses, lords (share) `w_longbow_big_bonus`"
+      ],
+      "id": "L289",
+      "rows": [
+        [
+          "Rank 1",
+          "12",
+          "0.85",
+          "1",
+          "1",
+          "14",
+          "1",
+          "none",
+          "none"
+        ],
+        [
+          "Rank 2",
+          "15",
+          "0.85",
+          "1",
+          "2",
+          "14",
+          "1",
+          "none",
+          "none"
+        ],
+        [
+          "Rank 3",
+          "20",
+          "0.85",
+          "1",
+          "2",
+          "15",
+          "1",
+          "none",
+          "none"
+        ],
+        [
+          "Rank 4",
+          "20",
+          "0.65",
+          "1",
+          "2",
+          "15",
+          "1",
+          "none",
+          "none"
+        ],
+        [
+          "Rank 5",
+          "24",
+          "0.65",
+          "1",
+          "2",
+          "16",
+          "2",
+          "none",
+          "none"
+        ],
+        [
+          "Evolved",
+          "16",
+          "0.8",
+          "3",
+          "4",
+          "18",
+          "0",
+          "yes",
+          "0.15"
+        ]
+      ],
+      "section": [
+        "BALANCE-weapons: every number for the 18 weapons, 18 evolved forms and 6 fusions",
+        "Weapon 4. Longbow"
+      ]
+    },
+    {
+      "header": [
+        "Row",
+        "One target",
+        "Budget",
+        "Off (percent)",
+        "Crowd",
+        "Budget",
+        "Off (percent)",
+        "Boss in reach",
+        "Limit",
+        "Off (percent)",
+        "Named bonus",
+        "Boss in the model (assumption)"
+      ],
+      "id": "L318",
+      "rows": [
+        [
+          "Rank 1",
+          "14.1",
+          "14.0",
+          "+1",
+          "16.2",
+          "16.8",
+          "-3",
+          "14.1",
+          "14.0",
+          "+1",
+          "none",
+          "14.1"
+        ],
+        [
+          "Rank 2",
+          "17.6",
+          "18.9",
+          "-7",
+          "22.9",
+          "22.7",
+          "+1",
+          "17.6",
+          "18.9",
+          "-7",
+          "none",
+          "17.6"
+        ],
+        [
+          "Rank 3",
+          "23.5",
+          "24.5",
+          "-4",
+          "30.6",
+          "29.4",
+          "+4",
+          "23.5",
+          "24.5",
+          "-4",
+          "none",
+          "23.5"
+        ],
+        [
+          "Rank 4",
+          "30.8",
+          "30.8",
+          "-0",
+          "40.0",
+          "37.0",
+          "+8",
+          "30.8",
+          "30.8",
+          "-0",
+          "none",
+          "30.8"
+        ],
+        [
+          "Rank 5",
+          "36.9",
+          "37.8",
+          "-2",
+          "48.0",
+          "45.4",
+          "+6",
+          "36.9",
+          "37.8",
+          "-2",
+          "none",
+          "36.9"
+        ],
+        [
+          "Evolved",
+          "60.0",
+          "63.0",
+          "-5",
+          "96.0",
+          "98.3",
+          "-2",
+          "69.0",
+          "72.4",
+          "-5",
+          "big-target bonus",
+          "69.0"
+        ]
+      ],
+      "section": [
+        "BALANCE-weapons: every number for the 18 weapons, 18 evolved forms and 6 fusions",
+        "Weapon 4. Longbow"
+      ]
+    },
+    {
+      "header": [
+        "Row",
+        "Damage per blast (HP) `w_fireball_damage`",
+        "Cooldown (s) `w_fireball_cooldown_s`",
+        "Blast radius (L) `w_fireball_radius_L`",
+        "Push (L) `w_fireball_push_L`",
+        "Burn (yes/no) `w_fireball_burn`",
+        "Blasts per cast (count) `w_fireball_blasts`"
+      ],
+      "id": "L335",
+      "rows": [
+        [
+          "Rank 1",
+          "10",
+          "1.6",
+          "1.2",
+          "0.6",
+          "no",
+          "none"
+        ],
+        [
+          "Rank 2",
+          "12",
+          "1.55",
+          "1.25",
+          "0.6",
+          "no",
+          "none"
+        ],
+        [
+          "Rank 3",
+          "15",
+          "1.55",
+          "1.25",
+          "0.7",
+          "yes",
+          "none"
+        ],
+        [
+          "Rank 4",
+          "15",
+          "1.3",
+          "1.25",
+          "0.7",
+          "yes",
+          "none"
+        ],
+        [
+          "Rank 5",
+          "19",
+          "1.3",
+          "1.25",
+          "0.8",
+          "yes",
+          "none"
+        ],
+        [
+          "Evolved",
+          "7",
+          "1.35",
+          "1.3",
+          "0.8",
+          "yes",
+          "5"
+        ]
+      ],
+      "section": [
+        "BALANCE-weapons: every number for the 18 weapons, 18 evolved forms and 6 fusions",
+        "Weapon 5. Fireball"
+      ]
+    },
+    {
+      "header": [
+        "Row",
+        "One target",
+        "Budget",
+        "Off (percent)",
+        "Crowd",
+        "Budget",
+        "Off (percent)",
+        "Boss in reach",
+        "Limit",
+        "Off (percent)",
+        "Named bonus",
+        "Boss in the model (assumption)"
+      ],
+      "id": "L364",
+      "rows": [
+        [
+          "Rank 1",
+          "6.2",
+          "6.0",
+          "+4",
+          "28.1",
+          "27.0",
+          "+4",
+          "6.2",
+          "6.0",
+          "+4",
+          "none",
+          "5.0"
+        ],
+        [
+          "Rank 2",
+          "7.7",
+          "8.1",
+          "-4",
+          "37.8",
+          "36.5",
+          "+4",
+          "7.7",
+          "8.1",
+          "-4",
+          "none",
+          "6.2"
+        ],
+        [
+          "Rank 3",
+          "10.6",
+          "10.5",
+          "+1",
+          "51.6",
+          "47.2",
+          "+9",
+          "10.6",
+          "10.5",
+          "+1",
+          "none",
+          "8.5"
+        ],
+        [
+          "Rank 4",
+          "12.4",
+          "13.2",
+          "-6",
+          "60.7",
+          "59.4",
+          "+2",
+          "12.4",
+          "13.2",
+          "-6",
+          "none",
+          "10.0"
+        ],
+        [
+          "Rank 5",
+          "15.8",
+          "16.2",
+          "-3",
+          "76.9",
+          "72.9",
+          "+6",
+          "15.8",
+          "16.2",
+          "-3",
+          "none",
+          "12.6"
+        ],
+        [
+          "Evolved",
+          "26.3",
+          "27.0",
+          "-2",
+          "143.3",
+          "158.0",
+          "-9",
+          "26.3",
+          "27.0",
+          "-2",
+          "none",
+          "21.1"
+        ]
+      ],
+      "section": [
+        "BALANCE-weapons: every number for the 18 weapons, 18 evolved forms and 6 fusions",
+        "Weapon 5. Fireball"
+      ]
+    },
+    {
+      "header": [
+        "Row",
+        "Damage per hatchet (HP) `w_hatchets_damage`",
+        "Cooldown (s) `w_hatchets_cooldown_s`",
+        "Hatchets (count) `w_hatchets_count`",
+        "Fan width (deg) `w_hatchets_fan_deg`",
+        "Pierce (count) `w_hatchets_pierce`",
+        "Burn (yes/no) `w_hatchets_burn`",
+        "Last-hit burst (share of hatchet damage) `w_hatchets_burst_share`"
+      ],
+      "id": "L381",
+      "rows": [
+        [
+          "Rank 1",
+          "9",
+          "1",
+          "3",
+          "30",
+          "1",
+          "no",
+          "none"
+        ],
+        [
+          "Rank 2",
+          "9",
+          "1",
+          "4",
+          "30",
+          "1",
+          "no",
+          "none"
+        ],
+        [
+          "Rank 3",
+          "11",
+          "1",
+          "4",
+          "30",
+          "1",
+          "yes",
+          "none"
+        ],
+        [
+          "Rank 4",
+          "11",
+          "0.8",
+          "4",
+          "30",
+          "1",
+          "yes",
+          "none"
+        ],
+        [
+          "Rank 5",
+          "12",
+          "0.82",
+          "5",
+          "32",
+          "1",
+          "yes",
+          "none"
+        ],
+        [
+          "Evolved",
+          "14",
+          "0.8",
+          "6",
+          "40",
+          "1",
+          "yes",
+          "0.4"
+        ]
+      ],
+      "section": [
+        "BALANCE-weapons: every number for the 18 weapons, 18 evolved forms and 6 fusions",
+        "Weapon 6. Cinder Hatchets"
+      ]
+    },
+    {
+      "header": [
+        "Row",
+        "One target",
+        "Budget",
+        "Off (percent)",
+        "Crowd",
+        "Budget",
+        "Off (percent)",
+        "Boss in reach",
+        "Limit",
+        "Off (percent)",
+        "Named bonus",
+        "Boss in the model (assumption)"
+      ],
+      "id": "L411",
+      "rows": [
+        [
+          "Rank 1",
+          "9.0",
+          "9.0",
+          "+0",
+          "23.3",
+          "22.5",
+          "+3",
+          "9.0",
+          "9.0",
+          "+0",
+          "none",
+          "9.0"
+        ],
+        [
+          "Rank 2",
+          "12.0",
+          "12.2",
+          "-1",
+          "31.0",
+          "30.4",
+          "+2",
+          "12.0",
+          "12.2",
+          "-1",
+          "none",
+          "12.0"
+        ],
+        [
+          "Rank 3",
+          "15.3",
+          "15.8",
+          "-3",
+          "39.9",
+          "39.4",
+          "+1",
+          "15.3",
+          "15.8",
+          "-3",
+          "none",
+          "15.3"
+        ],
+        [
+          "Rank 4",
+          "19.0",
+          "19.8",
+          "-4",
+          "49.4",
+          "49.5",
+          "-0",
+          "19.0",
+          "19.8",
+          "-4",
+          "none",
+          "19.0"
+        ],
+        [
+          "Rank 5",
+          "24.1",
+          "24.3",
+          "-1",
+          "65.3",
+          "60.8",
+          "+7",
+          "24.1",
+          "24.3",
+          "-1",
+          "none",
+          "24.1"
+        ],
+        [
+          "Evolved",
+          "40.9",
+          "40.5",
+          "+1",
+          "132.7",
+          "131.6",
+          "+1",
+          "40.9",
+          "40.5",
+          "+1",
+          "none",
+          "40.9"
+        ]
+      ],
+      "section": [
+        "BALANCE-weapons: every number for the 18 weapons, 18 evolved forms and 6 fusions",
+        "Weapon 6. Cinder Hatchets"
+      ]
+    },
+    {
+      "header": [
+        "Row",
+        "Damage per ring (HP) `w_pyre_damage`",
+        "Cooldown (s) `w_pyre_cooldown_s`",
+        "Ring's last radius (L) `w_pyre_radius_L`",
+        "Push (L) `w_pyre_push_L`",
+        "Rings (count) `w_pyre_rings`"
+      ],
+      "id": "L428",
+      "rows": [
+        [
+          "Rank 1",
+          "14",
+          "3.2",
+          "3",
+          "0.8",
+          "none"
+        ],
+        [
+          "Rank 2",
+          "18",
+          "3.2",
+          "3.2",
+          "0.8",
+          "none"
+        ],
+        [
+          "Rank 3",
+          "24",
+          "3.2",
+          "3.2",
+          "0.9",
+          "none"
+        ],
+        [
+          "Rank 4",
+          "25",
+          "2.7",
+          "3.2",
+          "1",
+          "none"
+        ],
+        [
+          "Rank 5",
+          "31",
+          "2.7",
+          "3.2",
+          "1.1",
+          "none"
+        ],
+        [
+          "Evolved",
+          "26",
+          "2.7",
+          "3.4",
+          "1.1",
+          "2"
+        ]
+      ],
+      "section": [
+        "BALANCE-weapons: every number for the 18 weapons, 18 evolved forms and 6 fusions",
+        "Weapon 7. Pyre Nova"
+      ]
+    },
+    {
+      "header": [
+        "Row",
+        "One target",
+        "Budget",
+        "Off (percent)",
+        "Crowd",
+        "Budget",
+        "Off (percent)",
+        "Boss in reach",
+        "Limit",
+        "Off (percent)",
+        "Named bonus",
+        "Boss in the model (assumption)"
+      ],
+      "id": "L456",
+      "rows": [
+        [
+          "Rank 1",
+          "4.4",
+          "4.5",
+          "-3",
+          "23.3",
+          "24.0",
+          "-3",
+          "4.4",
+          "4.5",
+          "-3",
+          "none",
+          "3.8"
+        ],
+        [
+          "Rank 2",
+          "5.6",
+          "6.1",
+          "-7",
+          "34.1",
+          "32.4",
+          "+5",
+          "5.6",
+          "6.1",
+          "-7",
+          "none",
+          "4.9"
+        ],
+        [
+          "Rank 3",
+          "7.5",
+          "7.9",
+          "-5",
+          "45.5",
+          "42.0",
+          "+8",
+          "7.5",
+          "7.9",
+          "-5",
+          "none",
+          "6.5"
+        ],
+        [
+          "Rank 4",
+          "9.3",
+          "9.9",
+          "-6",
+          "56.2",
+          "52.8",
+          "+6",
+          "9.3",
+          "9.9",
+          "-6",
+          "none",
+          "8.0"
+        ],
+        [
+          "Rank 5",
+          "11.5",
+          "12.2",
+          "-6",
+          "69.7",
+          "64.8",
+          "+8",
+          "11.5",
+          "12.2",
+          "-6",
+          "none",
+          "10.0"
+        ],
+        [
+          "Evolved",
+          "20.8",
+          "20.2",
+          "+3",
+          "142.6",
+          "140.4",
+          "+2",
+          "20.8",
+          "20.2",
+          "+3",
+          "none",
+          "18.0"
+        ]
+      ],
+      "section": [
+        "BALANCE-weapons: every number for the 18 weapons, 18 evolved forms and 6 fusions",
+        "Weapon 7. Pyre Nova"
+      ]
+    },
+    {
+      "header": [
+        "Row",
+        "Damage per gust (HP) `w_horn_damage`",
+        "Cooldown (s) `w_horn_cooldown_s`",
+        "Cone length (L) `w_horn_length_L`",
+        "Cone angle (deg) `w_horn_angle_deg`",
+        "Chill stacks per hit (stacks) `w_horn_chill_stacks`",
+        "Freezes ordinary foes outright (yes/no) `w_horn_freeze`"
+      ],
+      "id": "L473",
+      "rows": [
+        [
+          "Rank 1",
+          "18",
+          "2",
+          "3",
+          "60",
+          "1",
+          "none"
+        ],
+        [
+          "Rank 2",
+          "23",
+          "2",
+          "3.2",
+          "60",
+          "1",
+          "none"
+        ],
+        [
+          "Rank 3",
+          "30",
+          "2",
+          "3.2",
+          "60",
+          "1",
+          "none"
+        ],
+        [
+          "Rank 4",
+          "30",
+          "1.6",
+          "3.2",
+          "60",
+          "2",
+          "none"
+        ],
+        [
+          "Rank 5",
+          "37",
+          "1.6",
+          "3.2",
+          "60",
+          "2",
+          "none"
+        ],
+        [
+          "Evolved",
+          "45",
+          "1.2",
+          "3.2",
+          "80",
+          "0",
+          "yes"
+        ]
+      ],
+      "section": [
+        "BALANCE-weapons: every number for the 18 weapons, 18 evolved forms and 6 fusions",
+        "Weapon 8. Frost Horn"
+      ]
+    },
+    {
+      "header": [
+        "Row",
+        "One target",
+        "Budget",
+        "Off (percent)",
+        "Crowd",
+        "Budget",
+        "Off (percent)",
+        "Boss in reach",
+        "Limit",
+        "Off (percent)",
+        "Named bonus",
+        "Boss in the model (assumption)"
+      ],
+      "id": "L500",
+      "rows": [
+        [
+          "Rank 1",
+          "9.0",
+          "9.0",
+          "+0",
+          "27.0",
+          "27.0",
+          "+0",
+          "9.0",
+          "9.0",
+          "+0",
+          "none",
+          "8.1"
+        ],
+        [
+          "Rank 2",
+          "11.5",
+          "12.2",
+          "-5",
+          "39.3",
+          "36.5",
+          "+8",
+          "11.5",
+          "12.2",
+          "-5",
+          "none",
+          "10.4"
+        ],
+        [
+          "Rank 3",
+          "15.0",
+          "15.8",
+          "-5",
+          "51.2",
+          "47.2",
+          "+8",
+          "15.0",
+          "15.8",
+          "-5",
+          "none",
+          "13.5"
+        ],
+        [
+          "Rank 4",
+          "18.8",
+          "19.8",
+          "-5",
+          "64.0",
+          "59.4",
+          "+8",
+          "18.8",
+          "19.8",
+          "-5",
+          "none",
+          "16.9"
+        ],
+        [
+          "Rank 5",
+          "23.1",
+          "24.3",
+          "-5",
+          "78.9",
+          "72.9",
+          "+8",
+          "23.1",
+          "24.3",
+          "-5",
+          "none",
+          "20.8"
+        ],
+        [
+          "Evolved",
+          "37.5",
+          "40.5",
+          "-7",
+          "170.7",
+          "158.0",
+          "+8",
+          "37.5",
+          "40.5",
+          "-7",
+          "none",
+          "33.8"
+        ]
+      ],
+      "section": [
+        "BALANCE-weapons: every number for the 18 weapons, 18 evolved forms and 6 fusions",
+        "Weapon 8. Frost Horn"
+      ]
+    },
+    {
+      "header": [
+        "Row",
+        "Damage per pass (HP) `w_glaive_damage`",
+        "Cooldown (s) `w_glaive_cooldown_s`",
+        "Throw distance (L) `w_glaive_throw_L`",
+        "Glaive speed (L/s) `w_glaive_speed_L_s`",
+        "Chill 1 stack per hit (yes/no) `w_glaive_chill`",
+        "Glaives (count) `w_glaive_count`",
+        "Second glaive's throw (L) `w_glaive_second_throw_L`"
+      ],
+      "id": "L517",
+      "rows": [
+        [
+          "Rank 1",
+          "8",
+          "1.8",
+          "3.8",
+          "8",
+          "no",
+          "1",
+          "none"
+        ],
+        [
+          "Rank 2",
+          "10",
+          "1.7",
+          "4.2",
+          "8",
+          "no",
+          "1",
+          "none"
+        ],
+        [
+          "Rank 3",
+          "13",
+          "1.7",
+          "4.2",
+          "8.5",
+          "yes",
+          "1",
+          "none"
+        ],
+        [
+          "Rank 4",
+          "13",
+          "1.35",
+          "4.2",
+          "9",
+          "yes",
+          "1",
+          "none"
+        ],
+        [
+          "Rank 5",
+          "16",
+          "1.35",
+          "4.2",
+          "9",
+          "yes",
+          "1",
+          "none"
+        ],
+        [
+          "Evolved",
+          "25",
+          "1.3",
+          "4.2",
+          "9.5",
+          "yes",
+          "2",
+          "3"
+        ]
+      ],
+      "section": [
+        "BALANCE-weapons: every number for the 18 weapons, 18 evolved forms and 6 fusions",
+        "Weapon 9. Rime Glaive"
+      ]
+    },
+    {
+      "header": [
+        "Row",
+        "One target",
+        "Budget",
+        "Off (percent)",
+        "Crowd",
+        "Budget",
+        "Off (percent)",
+        "Boss in reach",
+        "Limit",
+        "Off (percent)",
+        "Named bonus",
+        "Boss in the model (assumption)"
+      ],
+      "id": "L545",
+      "rows": [
+        [
+          "Rank 1",
+          "8.9",
+          "9.0",
+          "-1",
+          "22.2",
+          "22.5",
+          "-1",
+          "8.9",
+          "9.0",
+          "-1",
+          "none",
+          "8.9"
+        ],
+        [
+          "Rank 2",
+          "11.8",
+          "12.2",
+          "-3",
+          "32.5",
+          "30.4",
+          "+7",
+          "11.8",
+          "12.2",
+          "-3",
+          "none",
+          "11.8"
+        ],
+        [
+          "Rank 3",
+          "15.3",
+          "15.8",
+          "-3",
+          "42.3",
+          "39.4",
+          "+7",
+          "15.3",
+          "15.8",
+          "-3",
+          "none",
+          "15.3"
+        ],
+        [
+          "Rank 4",
+          "19.3",
+          "19.8",
+          "-3",
+          "53.2",
+          "49.5",
+          "+8",
+          "19.3",
+          "19.8",
+          "-3",
+          "none",
+          "19.3"
+        ],
+        [
+          "Rank 5",
+          "23.7",
+          "24.3",
+          "-2",
+          "65.5",
+          "60.8",
+          "+8",
+          "23.7",
+          "24.3",
+          "-2",
+          "none",
+          "23.7"
+        ],
+        [
+          "Evolved",
+          "38.5",
+          "40.5",
+          "-5",
+          "144.2",
+          "131.6",
+          "+10",
+          "38.5",
+          "40.5",
+          "-5",
+          "none",
+          "38.5"
+        ]
+      ],
+      "section": [
+        "BALANCE-weapons: every number for the 18 weapons, 18 evolved forms and 6 fusions",
+        "Weapon 9. Rime Glaive"
+      ]
+    },
+    {
+      "header": [
+        "Row",
+        "Wave damage (HP) `w_bulwark_damage`",
+        "Pulse (wave without a block) (s) `w_bulwark_pulse_s`",
+        "Wave radius (L) `w_bulwark_radius_L`",
+        "Push (L) `w_bulwark_push_L`",
+        "Shield recharge after a block (s) `w_bulwark_recharge_s`",
+        "Shield charges (count) `w_bulwark_charges`",
+        "Wave Bleeds (yes/no) `w_bulwark_bleed`"
+      ],
+      "id": "L563",
+      "rows": [
+        [
+          "Rank 1",
+          "15",
+          "3",
+          "2.2",
+          "1",
+          "8",
+          "1",
+          "no"
+        ],
+        [
+          "Rank 2",
+          "19",
+          "3",
+          "2.2",
+          "1.2",
+          "8",
+          "1",
+          "no"
+        ],
+        [
+          "Rank 3",
+          "21",
+          "2.6",
+          "2.2",
+          "1.2",
+          "6",
+          "1",
+          "no"
+        ],
+        [
+          "Rank 4",
+          "26",
+          "2.6",
+          "2.35",
+          "1.2",
+          "6",
+          "1",
+          "no"
+        ],
+        [
+          "Rank 5",
+          "31",
+          "2.6",
+          "2.35",
+          "1.4",
+          "5",
+          "1",
+          "no"
+        ],
+        [
+          "Evolved",
+          "34",
+          "2.2",
+          "2.6",
+          "1.4",
+          "5",
+          "2",
+          "yes"
+        ]
+      ],
+      "section": [
+        "BALANCE-weapons: every number for the 18 weapons, 18 evolved forms and 6 fusions",
+        "Weapon 10. Iron Bulwark"
+      ]
+    },
+    {
+      "header": [
+        "Row",
+        "One target",
+        "Budget",
+        "Off (percent)",
+        "Crowd",
+        "Budget",
+        "Off (percent)",
+        "Boss in reach",
+        "Limit",
+        "Off (percent)",
+        "Named bonus",
+        "Boss in the model (assumption)"
+      ],
+      "id": "L592",
+      "rows": [
+        [
+          "Rank 1",
+          "5.9",
+          "6.0",
+          "-1",
+          "26.7",
+          "27.0",
+          "-1",
+          "5.9",
+          "6.0",
+          "-1",
+          "none",
+          "4.8"
+        ],
+        [
+          "Rank 2",
+          "7.5",
+          "8.1",
+          "-7",
+          "33.8",
+          "36.5",
+          "-7",
+          "7.5",
+          "8.1",
+          "-7",
+          "none",
+          "6.0"
+        ],
+        [
+          "Rank 3",
+          "9.8",
+          "10.5",
+          "-6",
+          "44.2",
+          "47.2",
+          "-6",
+          "9.8",
+          "10.5",
+          "-6",
+          "none",
+          "7.9"
+        ],
+        [
+          "Rank 4",
+          "12.2",
+          "13.2",
+          "-8",
+          "62.5",
+          "59.4",
+          "+5",
+          "12.2",
+          "13.2",
+          "-8",
+          "none",
+          "9.7"
+        ],
+        [
+          "Rank 5",
+          "15.0",
+          "16.2",
+          "-7",
+          "77.1",
+          "72.9",
+          "+6",
+          "15.0",
+          "16.2",
+          "-7",
+          "none",
+          "12.0"
+        ],
+        [
+          "Evolved",
+          "24.9",
+          "27.0",
+          "-8",
+          "156.7",
+          "158.0",
+          "-1",
+          "24.9",
+          "27.0",
+          "-8",
+          "none",
+          "19.9"
+        ]
+      ],
+      "section": [
+        "BALANCE-weapons: every number for the 18 weapons, 18 evolved forms and 6 fusions",
+        "Weapon 10. Iron Bulwark"
+      ]
+    },
+    {
+      "header": [
+        "Row",
+        "Damage per snap or bite (HP) `w_snares_damage`",
+        "Drop cooldown (s) `w_snares_cooldown_s`",
+        "Snares per drop (count) `w_snares_count`",
+        "Snap radius (L) `w_snares_snap_radius_L`",
+        "Root (s) `w_snares_root_s`",
+        "Bleed timer per stack (s) `w_snares_bleed_s`",
+        "Bites per catch (count) `w_snares_bites`"
+      ],
+      "id": "L609",
+      "rows": [
+        [
+          "Rank 1",
+          "11",
+          "2",
+          "1",
+          "1.2",
+          "0.8",
+          "3",
+          "none"
+        ],
+        [
+          "Rank 2",
+          "14",
+          "2",
+          "1",
+          "1.2",
+          "1",
+          "3",
+          "none"
+        ],
+        [
+          "Rank 3",
+          "14",
+          "2.9",
+          "2",
+          "1.2",
+          "1",
+          "3",
+          "none"
+        ],
+        [
+          "Rank 4",
+          "17",
+          "2.9",
+          "2",
+          "1.2",
+          "1",
+          "3.5",
+          "none"
+        ],
+        [
+          "Rank 5",
+          "17",
+          "3.5",
+          "3",
+          "1.2",
+          "1.2",
+          "3.5",
+          "none"
+        ],
+        [
+          "Evolved",
+          "24",
+          "3",
+          "4",
+          "0.6",
+          "1.2",
+          "4",
+          "3"
+        ]
+      ],
+      "section": [
+        "BALANCE-weapons: every number for the 18 weapons, 18 evolved forms and 6 fusions",
+        "Weapon 11. Iron Snares"
+      ]
+    },
+    {
+      "header": [
+        "Row",
+        "One target",
+        "Budget",
+        "Off (percent)",
+        "Crowd",
+        "Budget",
+        "Off (percent)",
+        "Boss in reach",
+        "Limit",
+        "Off (percent)",
+        "Named bonus",
+        "Boss in the model (assumption)"
+      ],
+      "id": "L643",
+      "rows": [
+        [
+          "Rank 1",
+          "6.2",
+          "6.0",
+          "+3",
+          "27.7",
+          "27.0",
+          "+3",
+          "6.2",
+          "6.0",
+          "+3",
+          "none",
+          "4.9"
+        ],
+        [
+          "Rank 2",
+          "7.8",
+          "8.1",
+          "-3",
+          "35.3",
+          "36.5",
+          "-3",
+          "7.8",
+          "8.1",
+          "-3",
+          "none",
+          "6.3"
+        ],
+        [
+          "Rank 3",
+          "10.8",
+          "10.5",
+          "+3",
+          "48.7",
+          "47.2",
+          "+3",
+          "10.8",
+          "10.5",
+          "+3",
+          "none",
+          "8.7"
+        ],
+        [
+          "Rank 4",
+          "13.4",
+          "13.2",
+          "+1",
+          "60.1",
+          "59.4",
+          "+1",
+          "13.4",
+          "13.2",
+          "+1",
+          "none",
+          "10.7"
+        ],
+        [
+          "Rank 5",
+          "16.6",
+          "16.2",
+          "+3",
+          "74.8",
+          "72.9",
+          "+3",
+          "16.6",
+          "16.2",
+          "+3",
+          "none",
+          "13.3"
+        ],
+        [
+          "Evolved",
+          "26.9",
+          "27.0",
+          "-0",
+          "150.5",
+          "158.0",
+          "-5",
+          "26.9",
+          "27.0",
+          "-0",
+          "none",
+          "21.5"
+        ]
+      ],
+      "section": [
+        "BALANCE-weapons: every number for the 18 weapons, 18 evolved forms and 6 fusions",
+        "Weapon 11. Iron Snares"
+      ]
+    },
+    {
+      "header": [
+        "Row",
+        "Damage per bolt (HP) `w_bell_damage`",
+        "Cooldown (s) `w_bell_cooldown_s`",
+        "Bolts per peal (count) `w_bell_count`",
+        "Shock (yes/no) `w_bell_shock`",
+        "Chain jump damage (share of bolt damage) `w_bell_chain_share`"
+      ],
+      "id": "L660",
+      "rows": [
+        [
+          "Rank 1",
+          "10",
+          "1.4",
+          "2",
+          "no",
+          "none"
+        ],
+        [
+          "Rank 2",
+          "10",
+          "1.6",
+          "3",
+          "no",
+          "none"
+        ],
+        [
+          "Rank 3",
+          "13",
+          "1.6",
+          "3",
+          "yes",
+          "none"
+        ],
+        [
+          "Rank 4",
+          "13",
+          "1.3",
+          "3",
+          "yes",
+          "none"
+        ],
+        [
+          "Rank 5",
+          "13",
+          "1.4",
+          "4",
+          "yes",
+          "none"
+        ],
+        [
+          "Evolved",
+          "15",
+          "1.3",
+          "5",
+          "yes",
+          "0.4"
+        ]
+      ],
+      "section": [
+        "BALANCE-weapons: every number for the 18 weapons, 18 evolved forms and 6 fusions",
+        "Weapon 12. Thunder Bell"
+      ]
+    },
+    {
+      "header": [
+        "Row",
+        "One target",
+        "Budget",
+        "Off (percent)",
+        "Crowd",
+        "Budget",
+        "Off (percent)",
+        "Boss in reach",
+        "Limit",
+        "Off (percent)",
+        "Named bonus",
+        "Boss in the model (assumption)"
+      ],
+      "id": "L688",
+      "rows": [
+        [
+          "Rank 1",
+          "14.3",
+          "14.0",
+          "+2",
+          "16.4",
+          "16.8",
+          "-2",
+          "14.3",
+          "14.0",
+          "+2",
+          "none",
+          "14.3"
+        ],
+        [
+          "Rank 2",
+          "18.8",
+          "18.9",
+          "-1",
+          "21.6",
+          "22.7",
+          "-5",
+          "18.8",
+          "18.9",
+          "-1",
+          "none",
+          "18.8"
+        ],
+        [
+          "Rank 3",
+          "24.4",
+          "24.5",
+          "-1",
+          "28.0",
+          "29.4",
+          "-5",
+          "24.4",
+          "24.5",
+          "-1",
+          "none",
+          "24.4"
+        ],
+        [
+          "Rank 4",
+          "30.0",
+          "30.8",
+          "-3",
+          "34.5",
+          "37.0",
+          "-7",
+          "30.0",
+          "30.8",
+          "-3",
+          "none",
+          "30.0"
+        ],
+        [
+          "Rank 5",
+          "37.1",
+          "37.8",
+          "-2",
+          "42.7",
+          "45.4",
+          "-6",
+          "37.1",
+          "37.8",
+          "-2",
+          "none",
+          "37.1"
+        ],
+        [
+          "Evolved",
+          "57.7",
+          "63.0",
+          "-8",
+          "89.4",
+          "98.3",
+          "-9",
+          "63.5",
+          "63.0",
+          "+1",
+          "none",
+          "63.5"
+        ]
+      ],
+      "section": [
+        "BALANCE-weapons: every number for the 18 weapons, 18 evolved forms and 6 fusions",
+        "Weapon 12. Thunder Bell"
+      ]
+    },
+    {
+      "header": [
+        "Row",
+        "Damage per hit (HP) `w_runestones_damage`",
+        "Cooldown (s) `w_runestones_cooldown_s`",
+        "Stones per cast (count) `w_runestones_count`",
+        "Foe bounces per stone (count) `w_runestones_bounces`",
+        "Stone speed (L/s) `w_runestones_speed_L_s`",
+        "Shock (yes/no) `w_runestones_shock`"
+      ],
+      "id": "L705",
+      "rows": [
+        [
+          "Rank 1",
+          "8",
+          "1.3",
+          "1",
+          "3",
+          "7",
+          "no"
+        ],
+        [
+          "Rank 2",
+          "8",
+          "1.95",
+          "2",
+          "3",
+          "7",
+          "no"
+        ],
+        [
+          "Rank 3",
+          "11",
+          "2",
+          "2",
+          "3",
+          "7",
+          "no"
+        ],
+        [
+          "Rank 4",
+          "11",
+          "1.6",
+          "2",
+          "3",
+          "7.5",
+          "no"
+        ],
+        [
+          "Rank 5",
+          "12",
+          "1.55",
+          "2",
+          "4",
+          "7.5",
+          "no"
+        ],
+        [
+          "Evolved",
+          "14",
+          "1.55",
+          "3",
+          "5",
+          "8",
+          "yes"
+        ]
+      ],
+      "section": [
+        "BALANCE-weapons: every number for the 18 weapons, 18 evolved forms and 6 fusions",
+        "Weapon 13. Rune Stones"
+      ]
+    },
+    {
+      "header": [
+        "Row",
+        "One target",
+        "Budget",
+        "Off (percent)",
+        "Crowd",
+        "Budget",
+        "Off (percent)",
+        "Boss in reach",
+        "Limit",
+        "Off (percent)",
+        "Named bonus",
+        "Boss in the model (assumption)"
+      ],
+      "id": "L740",
+      "rows": [
+        [
+          "Rank 1",
+          "6.2",
+          "6.0",
+          "+3",
+          "22.2",
+          "24.0",
+          "-8",
+          "6.3",
+          "6.0",
+          "+6",
+          "none",
+          "4.4"
+        ],
+        [
+          "Rank 2",
+          "8.2",
+          "8.1",
+          "+1",
+          "29.5",
+          "32.4",
+          "-9",
+          "8.5",
+          "8.1",
+          "+4",
+          "none",
+          "5.9"
+        ],
+        [
+          "Rank 3",
+          "11.0",
+          "10.5",
+          "+5",
+          "39.6",
+          "42.0",
+          "-6",
+          "11.3",
+          "10.5",
+          "+8",
+          "none",
+          "7.9"
+        ],
+        [
+          "Rank 4",
+          "13.8",
+          "13.2",
+          "+4",
+          "49.5",
+          "52.8",
+          "-6",
+          "14.2",
+          "13.2",
+          "+7",
+          "none",
+          "9.9"
+        ],
+        [
+          "Rank 5",
+          "15.5",
+          "16.2",
+          "-4",
+          "69.7",
+          "64.8",
+          "+8",
+          "15.9",
+          "16.2",
+          "-2",
+          "none",
+          "11.2"
+        ],
+        [
+          "Evolved",
+          "27.1",
+          "27.0",
+          "+0",
+          "146.3",
+          "140.4",
+          "+4",
+          "27.9",
+          "27.0",
+          "+3",
+          "none",
+          "19.5"
+        ]
+      ],
+      "section": [
+        "BALANCE-weapons: every number for the 18 weapons, 18 evolved forms and 6 fusions",
+        "Weapon 13. Rune Stones"
+      ]
+    },
+    {
+      "header": [
+        "Row",
+        "Damage per dive (HP) `w_falcons_damage`",
+        "Each falcon's dive cooldown (s) `w_falcons_dive_s`",
+        "Falcons (count) `w_falcons_count`",
+        "Shock (yes/no) `w_falcons_shock`",
+        "Lightning per dive (share of dive damage) `w_falcons_bolt_share`"
+      ],
+      "id": "L757",
+      "rows": [
+        [
+          "Rank 1",
+          "20",
+          "1.4",
+          "1",
+          "no",
+          "none"
+        ],
+        [
+          "Rank 2",
+          "20",
+          "2.1",
+          "2",
+          "no",
+          "none"
+        ],
+        [
+          "Rank 3",
+          "20",
+          "1.65",
+          "2",
+          "yes",
+          "none"
+        ],
+        [
+          "Rank 4",
+          "25",
+          "1.65",
+          "2",
+          "yes",
+          "none"
+        ],
+        [
+          "Rank 5",
+          "25",
+          "2",
+          "3",
+          "yes",
+          "none"
+        ],
+        [
+          "Evolved",
+          "24",
+          "2",
+          "4",
+          "yes",
+          "0.33"
+        ]
+      ],
+      "section": [
+        "BALANCE-weapons: every number for the 18 weapons, 18 evolved forms and 6 fusions",
+        "Weapon 14. Storm Falcons"
+      ]
+    },
+    {
+      "header": [
+        "Row",
+        "One target",
+        "Budget",
+        "Off (percent)",
+        "Crowd",
+        "Budget",
+        "Off (percent)",
+        "Boss in reach",
+        "Limit",
+        "Off (percent)",
+        "Named bonus",
+        "Boss in the model (assumption)"
+      ],
+      "id": "L788",
+      "rows": [
+        [
+          "Rank 1",
+          "14.3",
+          "14.0",
+          "+2",
+          "17.1",
+          "16.8",
+          "+2",
+          "14.3",
+          "14.0",
+          "+2",
+          "none",
+          "14.3"
+        ],
+        [
+          "Rank 2",
+          "19.0",
+          "18.9",
+          "+1",
+          "22.9",
+          "22.7",
+          "+1",
+          "19.0",
+          "18.9",
+          "+1",
+          "none",
+          "19.0"
+        ],
+        [
+          "Rank 3",
+          "24.2",
+          "24.5",
+          "-1",
+          "29.1",
+          "29.4",
+          "-1",
+          "24.2",
+          "24.5",
+          "-1",
+          "none",
+          "24.2"
+        ],
+        [
+          "Rank 4",
+          "30.3",
+          "30.8",
+          "-2",
+          "36.4",
+          "37.0",
+          "-2",
+          "30.3",
+          "30.8",
+          "-2",
+          "none",
+          "30.3"
+        ],
+        [
+          "Rank 5",
+          "37.5",
+          "37.8",
+          "-1",
+          "45.0",
+          "45.4",
+          "-1",
+          "37.5",
+          "37.8",
+          "-1",
+          "none",
+          "37.5"
+        ],
+        [
+          "Evolved",
+          "63.8",
+          "63.0",
+          "+1",
+          "95.5",
+          "98.3",
+          "-3",
+          "63.8",
+          "63.0",
+          "+1",
+          "none",
+          "63.8"
+        ]
+      ],
+      "section": [
+        "BALANCE-weapons: every number for the 18 weapons, 18 evolved forms and 6 fusions",
+        "Weapon 14. Storm Falcons"
+      ]
+    },
+    {
+      "header": [
+        "Row",
+        "Damage per tick (HP) `w_censer_damage`",
+        "Tick (s) `w_censer_tick_s`",
+        "Smoke radius (L) `w_censer_radius_L`",
+        "Smite (yes/no) `w_censer_smite`",
+        "Heal per kill (HP per kill) `w_censer_heal_per_kill`"
+      ],
+      "id": "L805",
+      "rows": [
+        [
+          "Rank 1",
+          "3",
+          "1",
+          "1.4",
+          "no",
+          "none"
+        ],
+        [
+          "Rank 2",
+          "4",
+          "1",
+          "1.45",
+          "no",
+          "none"
+        ],
+        [
+          "Rank 3",
+          "4",
+          "0.8",
+          "1.45",
+          "yes",
+          "none"
+        ],
+        [
+          "Rank 4",
+          "5",
+          "0.8",
+          "1.45",
+          "yes",
+          "none"
+        ],
+        [
+          "Rank 5",
+          "6",
+          "0.8",
+          "1.5",
+          "yes",
+          "none"
+        ],
+        [
+          "Evolved",
+          "7",
+          "0.55",
+          "1.7",
+          "yes",
+          "0.5"
+        ]
+      ],
+      "section": [
+        "BALANCE-weapons: every number for the 18 weapons, 18 evolved forms and 6 fusions",
+        "Weapon 15. Censer"
+      ]
+    },
+    {
+      "header": [
+        "Row",
+        "One target",
+        "Budget",
+        "Off (percent)",
+        "Crowd",
+        "Budget",
+        "Off (percent)",
+        "Boss in reach",
+        "Limit",
+        "Off (percent)",
+        "Named bonus",
+        "Boss in the model (assumption)"
+      ],
+      "id": "L832",
+      "rows": [
+        [
+          "Rank 1",
+          "3.0",
+          "3.0",
+          "+0",
+          "21.0",
+          "21.0",
+          "+0",
+          "3.0",
+          "3.0",
+          "+0",
+          "none",
+          "3.0"
+        ],
+        [
+          "Rank 2",
+          "4.0",
+          "4.1",
+          "-1",
+          "30.0",
+          "28.4",
+          "+6",
+          "4.0",
+          "4.1",
+          "-1",
+          "none",
+          "4.0"
+        ],
+        [
+          "Rank 3",
+          "5.0",
+          "5.2",
+          "-5",
+          "37.5",
+          "36.8",
+          "+2",
+          "5.6",
+          "5.9",
+          "-5",
+          "Smite",
+          "5.6"
+        ],
+        [
+          "Rank 4",
+          "6.2",
+          "6.6",
+          "-5",
+          "46.9",
+          "46.2",
+          "+2",
+          "7.0",
+          "7.4",
+          "-5",
+          "Smite",
+          "7.0"
+        ],
+        [
+          "Rank 5",
+          "7.5",
+          "8.1",
+          "-7",
+          "60.3",
+          "56.7",
+          "+6",
+          "8.4",
+          "9.1",
+          "-7",
+          "Smite",
+          "8.4"
+        ],
+        [
+          "Evolved",
+          "12.7",
+          "13.5",
+          "-6",
+          "131.4",
+          "122.9",
+          "+7",
+          "14.3",
+          "15.1",
+          "-6",
+          "Smite",
+          "14.3"
+        ]
+      ],
+      "section": [
+        "BALANCE-weapons: every number for the 18 weapons, 18 evolved forms and 6 fusions",
+        "Weapon 15. Censer"
+      ]
+    },
+    {
+      "header": [
+        "Row",
+        "Damage per pass (HP) `w_ray_damage`",
+        "Cooldown (s) `w_ray_cooldown_s`",
+        "Full circle takes (s) `w_ray_sweep_s`",
+        "Beam length (L) `w_ray_length_L`",
+        "Smite (yes/no) `w_ray_smite`",
+        "Beams (count) `w_ray_beams`"
+      ],
+      "id": "L849",
+      "rows": [
+        [
+          "Rank 1",
+          "17",
+          "2.8",
+          "1.6",
+          "4",
+          "no",
+          "1"
+        ],
+        [
+          "Rank 2",
+          "22",
+          "2.8",
+          "1.6",
+          "4.2",
+          "no",
+          "1"
+        ],
+        [
+          "Rank 3",
+          "28",
+          "2.8",
+          "1.6",
+          "4.2",
+          "yes",
+          "1"
+        ],
+        [
+          "Rank 4",
+          "30",
+          "2.4",
+          "1.2",
+          "4.2",
+          "yes",
+          "1"
+        ],
+        [
+          "Rank 5",
+          "38",
+          "2.4",
+          "1.2",
+          "4.2",
+          "yes",
+          "1"
+        ],
+        [
+          "Evolved",
+          "28",
+          "2.2",
+          "1.2",
+          "4.7",
+          "yes",
+          "2"
+        ]
+      ],
+      "section": [
+        "BALANCE-weapons: every number for the 18 weapons, 18 evolved forms and 6 fusions",
+        "Weapon 16. Saint's Ray"
+      ]
+    },
+    {
+      "header": [
+        "Row",
+        "One target",
+        "Budget",
+        "Off (percent)",
+        "Crowd",
+        "Budget",
+        "Off (percent)",
+        "Boss in reach",
+        "Limit",
+        "Off (percent)",
+        "Named bonus",
+        "Boss in the model (assumption)"
+      ],
+      "id": "L877",
+      "rows": [
+        [
+          "Rank 1",
+          "6.1",
+          "6.0",
+          "+1",
+          "24.3",
+          "24.0",
+          "+1",
+          "6.1",
+          "6.0",
+          "+1",
+          "none",
+          "5.6"
+        ],
+        [
+          "Rank 2",
+          "7.9",
+          "8.1",
+          "-3",
+          "34.7",
+          "32.4",
+          "+7",
+          "7.9",
+          "8.1",
+          "-3",
+          "none",
+          "7.3"
+        ],
+        [
+          "Rank 3",
+          "10.0",
+          "10.5",
+          "-5",
+          "44.1",
+          "42.0",
+          "+5",
+          "11.2",
+          "11.8",
+          "-5",
+          "Smite",
+          "10.4"
+        ],
+        [
+          "Rank 4",
+          "12.5",
+          "13.2",
+          "-5",
+          "55.1",
+          "52.8",
+          "+4",
+          "14.0",
+          "14.8",
+          "-5",
+          "Smite",
+          "13.0"
+        ],
+        [
+          "Rank 5",
+          "15.8",
+          "16.2",
+          "-2",
+          "69.8",
+          "64.8",
+          "+8",
+          "17.7",
+          "18.1",
+          "-2",
+          "Smite",
+          "16.4"
+        ],
+        [
+          "Evolved",
+          "25.5",
+          "27.0",
+          "-6",
+          "140.6",
+          "140.4",
+          "+0",
+          "28.5",
+          "30.2",
+          "-6",
+          "Smite",
+          "26.4"
+        ]
+      ],
+      "section": [
+        "BALANCE-weapons: every number for the 18 weapons, 18 evolved forms and 6 fusions",
+        "Weapon 16. Saint's Ray"
+      ]
+    },
+    {
+      "header": [
+        "Row",
+        "Damage per strike (HP) `w_curse_damage`",
+        "Cooldown (s) `w_curse_cooldown_s`",
+        "Jumps (count) `w_curse_jumps`",
+        "Rot timer (s) `w_curse_rot_s`",
+        "Pestilence burst damage (share of curse damage) `w_curse_pestilence_share`"
+      ],
+      "id": "L894",
+      "rows": [
+        [
+          "Rank 1",
+          "10",
+          "1.65",
+          "3",
+          "3",
+          "none"
+        ],
+        [
+          "Rank 2",
+          "13",
+          "1.6",
+          "3",
+          "3",
+          "none"
+        ],
+        [
+          "Rank 3",
+          "16",
+          "1.6",
+          "4",
+          "3.5",
+          "none"
+        ],
+        [
+          "Rank 4",
+          "16",
+          "1.25",
+          "4",
+          "3.5",
+          "none"
+        ],
+        [
+          "Rank 5",
+          "19",
+          "1.25",
+          "4",
+          "4",
+          "none"
+        ],
+        [
+          "Evolved",
+          "32",
+          "1.2",
+          "4",
+          "4",
+          "0.4"
+        ]
+      ],
+      "section": [
+        "BALANCE-weapons: every number for the 18 weapons, 18 evolved forms and 6 fusions",
+        "Weapon 17. Blight Curse"
+      ]
+    },
+    {
+      "header": [
+        "Row",
+        "One target",
+        "Budget",
+        "Off (percent)",
+        "Crowd",
+        "Budget",
+        "Off (percent)",
+        "Boss in reach",
+        "Limit",
+        "Off (percent)",
+        "Named bonus",
+        "Boss in the model (assumption)"
+      ],
+      "id": "L926",
+      "rows": [
+        [
+          "Rank 1",
+          "6.1",
+          "6.0",
+          "+1",
+          "22.5",
+          "24.0",
+          "-6",
+          "6.4",
+          "6.0",
+          "+6",
+          "none",
+          "4.5"
+        ],
+        [
+          "Rank 2",
+          "8.1",
+          "8.1",
+          "+0",
+          "30.1",
+          "32.4",
+          "-7",
+          "8.5",
+          "8.1",
+          "+5",
+          "none",
+          "6.0"
+        ],
+        [
+          "Rank 3",
+          "10.0",
+          "10.5",
+          "-5",
+          "45.2",
+          "42.0",
+          "+8",
+          "10.5",
+          "10.5",
+          "+0",
+          "none",
+          "7.3"
+        ],
+        [
+          "Rank 4",
+          "12.8",
+          "13.2",
+          "-3",
+          "57.9",
+          "52.8",
+          "+10",
+          "13.4",
+          "13.2",
+          "+2",
+          "none",
+          "9.4"
+        ],
+        [
+          "Rank 5",
+          "15.2",
+          "16.2",
+          "-6",
+          "68.8",
+          "64.8",
+          "+6",
+          "16.0",
+          "16.2",
+          "-1",
+          "none",
+          "11.2"
+        ],
+        [
+          "Evolved",
+          "26.7",
+          "27.0",
+          "-1",
+          "151.1",
+          "140.4",
+          "+8",
+          "28.0",
+          "27.0",
+          "+4",
+          "none",
+          "19.6"
+        ]
+      ],
+      "section": [
+        "BALANCE-weapons: every number for the 18 weapons, 18 evolved forms and 6 fusions",
+        "Weapon 17. Blight Curse"
+      ]
+    },
+    {
+      "header": [
+        "Row",
+        "Damage per tick (HP) `w_mire_damage`",
+        "Cooldown (s) `w_mire_cooldown_s`",
+        "Pools per cast (count) `w_mire_count`",
+        "Pool radius (L) `w_mire_radius_L`",
+        "Pool life (s) `w_mire_life_s`",
+        "Growth over its life (L) `w_mire_spread_L`"
+      ],
+      "id": "L943",
+      "rows": [
+        [
+          "Rank 1",
+          "1.5",
+          "3",
+          "1",
+          "1.2",
+          "3",
+          "none"
+        ],
+        [
+          "Rank 2",
+          "2",
+          "3",
+          "1",
+          "1.2",
+          "3",
+          "none"
+        ],
+        [
+          "Rank 3",
+          "1.4",
+          "3",
+          "2",
+          "1.2",
+          "3",
+          "none"
+        ],
+        [
+          "Rank 4",
+          "1.6",
+          "3",
+          "2",
+          "1.25",
+          "3.5",
+          "none"
+        ],
+        [
+          "Rank 5",
+          "1.4",
+          "3",
+          "3",
+          "1.25",
+          "3.5",
+          "none"
+        ],
+        [
+          "Evolved",
+          "1.6",
+          "3",
+          "4",
+          "1.4",
+          "4",
+          "0.4"
+        ]
+      ],
+      "section": [
+        "BALANCE-weapons: every number for the 18 weapons, 18 evolved forms and 6 fusions",
+        "Weapon 18. Plague Mire"
+      ]
+    },
+    {
+      "header": [
+        "Row",
+        "One target",
+        "Budget",
+        "Off (percent)",
+        "Crowd",
+        "Budget",
+        "Off (percent)",
+        "Boss in reach",
+        "Limit",
+        "Off (percent)",
+        "Named bonus",
+        "Boss in the model (assumption)"
+      ],
+      "id": "L974",
+      "rows": [
+        [
+          "Rank 1",
+          "3.0",
+          "3.0",
+          "+0",
+          "21.0",
+          "21.0",
+          "+0",
+          "3.0",
+          "3.0",
+          "+0",
+          "none",
+          "3.0"
+        ],
+        [
+          "Rank 2",
+          "4.0",
+          "4.1",
+          "-1",
+          "28.0",
+          "28.4",
+          "-1",
+          "4.0",
+          "4.1",
+          "-1",
+          "none",
+          "4.0"
+        ],
+        [
+          "Rank 3",
+          "5.6",
+          "5.2",
+          "+7",
+          "35.3",
+          "36.8",
+          "-4",
+          "5.6",
+          "5.2",
+          "+7",
+          "none",
+          "5.6"
+        ],
+        [
+          "Rank 4",
+          "6.4",
+          "6.6",
+          "-3",
+          "43.8",
+          "46.2",
+          "-5",
+          "6.4",
+          "6.6",
+          "-3",
+          "none",
+          "6.4"
+        ],
+        [
+          "Rank 5",
+          "8.4",
+          "8.1",
+          "+4",
+          "52.1",
+          "56.7",
+          "-8",
+          "8.4",
+          "8.1",
+          "+4",
+          "none",
+          "8.4"
+        ],
+        [
+          "Evolved",
+          "12.8",
+          "13.5",
+          "-5",
+          "119.5",
+          "122.9",
+          "-3",
+          "12.8",
+          "13.5",
+          "-5",
+          "none",
+          "12.8"
+        ]
+      ],
+      "section": [
+        "BALANCE-weapons: every number for the 18 weapons, 18 evolved forms and 6 fusions",
+        "Weapon 18. Plague Mire"
+      ]
+    },
+    {
+      "header": [
+        "Setting",
+        "Value",
+        "Unit",
+        "What it sets"
+      ],
+      "id": "L996",
+      "rows": [
+        [
+          "`f_unbroken_jab_damage`",
+          "30",
+          "HP",
+          "jab damage"
+        ],
+        [
+          "`f_unbroken_couch_damage`",
+          "42",
+          "HP",
+          "couched thrust damage"
+        ],
+        [
+          "`f_unbroken_cooldown_s`",
+          "1.1",
+          "s",
+          "lance cooldown, start to start"
+        ],
+        [
+          "`f_unbroken_couch_s`",
+          "0.5",
+          "s",
+          "straight riding before the next thrust is couched"
+        ],
+        [
+          "`f_unbroken_couch_length_L`",
+          "6",
+          "L",
+          "couched lane length, pierce all, 0.6 L wide"
+        ],
+        [
+          "`f_unbroken_wave_damage`",
+          "18",
+          "HP",
+          "wave damage, once per lance attack that hits"
+        ],
+        [
+          "`f_unbroken_wave_radius_L`",
+          "2.6",
+          "L",
+          "wave radius"
+        ],
+        [
+          "`f_unbroken_wave_push_L`",
+          "1.2",
+          "L",
+          "wave push"
+        ],
+        [
+          "`f_unbroken_block_every_s`",
+          "1.5",
+          "s",
+          "while couched, the shield blocks one enemy hit at most this often"
+        ],
+        [
+          "`f_unbroken_far_share`",
+          "0.5",
+          "share",
+          "damage share past 4.5 L along the couched lane"
+        ]
+      ],
+      "section": [
+        "BALANCE-weapons: every number for the 18 weapons, 18 evolved forms and 6 fusions",
+        "The six fusions",
+        "Unbroken Charge row"
+      ]
+    },
+    {
+      "header": [
+        "Setting",
+        "Value",
+        "Unit",
+        "What it sets"
+      ],
+      "id": "L1013",
+      "rows": [
+        [
+          "`f_stormward_snap_damage`",
+          "14",
+          "HP",
+          "snap damage"
+        ],
+        [
+          "`f_stormward_bolt_damage`",
+          "34",
+          "HP",
+          "bolt damage on the snared spot, strike radius 0.35 L"
+        ],
+        [
+          "`f_stormward_cooldown_s`",
+          "2.4",
+          "s",
+          "drop cooldown"
+        ],
+        [
+          "`f_stormward_count`",
+          "3",
+          "count",
+          "snares per drop, in a line behind the knight 0.8 L then every 0.9 L"
+        ],
+        [
+          "`f_stormward_snap_radius_L`",
+          "1.2",
+          "L",
+          "snap radius"
+        ],
+        [
+          "`f_stormward_root_s`",
+          "1.2",
+          "s",
+          "root on a snap"
+        ],
+        [
+          "`f_stormward_jumps`",
+          "2",
+          "count",
+          "bolt jumps after the first strike"
+        ],
+        [
+          "`f_stormward_jump_share`",
+          "0.7",
+          "share",
+          "jump damage as a share of bolt damage"
+        ],
+        [
+          "`f_stormward_jump_range_L`",
+          "2.5",
+          "L",
+          "each jump's reach from the last foe"
+        ]
+      ],
+      "section": [
+        "BALANCE-weapons: every number for the 18 weapons, 18 evolved forms and 6 fusions",
+        "The six fusions",
+        "Stormward Snares row"
+      ]
+    },
+    {
+      "header": [
+        "Setting",
+        "Value",
+        "Unit",
+        "What it sets"
+      ],
+      "id": "L1029",
+      "rows": [
+        [
+          "`f_frostfire_damage`",
+          "48",
+          "HP",
+          "damage per ring, ice and fire alike"
+        ],
+        [
+          "`f_frostfire_cooldown_s`",
+          "2.4",
+          "s",
+          "cooldown, start of ice ring to the next"
+        ],
+        [
+          "`f_frostfire_radius_L`",
+          "2.9",
+          "L",
+          "rings' last radius, grown in 0.6 s"
+        ],
+        [
+          "`f_frostfire_fire_delay_s`",
+          "0.6",
+          "s",
+          "fire ring starts this long after the ice ring"
+        ],
+        [
+          "`f_frostfire_shatter_mult`",
+          "1.5",
+          "x",
+          "fire ring damage on a foe still Frozen"
+        ],
+        [
+          "`f_frostfire_push_L`",
+          "0.8",
+          "L",
+          "fire ring push"
+        ]
+      ],
+      "section": [
+        "BALANCE-weapons: every number for the 18 weapons, 18 evolved forms and 6 fusions",
+        "The six fusions",
+        "Frostfire Maelstrom row"
+      ]
+    },
+    {
+      "header": [
+        "Setting",
+        "Value",
+        "Unit",
+        "What it sets"
+      ],
+      "id": "L1042",
+      "rows": [
+        [
+          "`f_wildhunt_falcons`",
+          "3",
+          "count",
+          "falcons"
+        ],
+        [
+          "`f_wildhunt_falcon_damage`",
+          "26",
+          "HP",
+          "damage per dive"
+        ],
+        [
+          "`f_wildhunt_dive_s`",
+          "2",
+          "s",
+          "each falcon's dive cooldown"
+        ],
+        [
+          "`f_wildhunt_arrows`",
+          "2",
+          "count",
+          "arrows per volley"
+        ],
+        [
+          "`f_wildhunt_arrow_damage`",
+          "22",
+          "HP",
+          "damage per arrow"
+        ],
+        [
+          "`f_wildhunt_arrow_cooldown_s`",
+          "0.7",
+          "s",
+          "volley cooldown"
+        ],
+        [
+          "`f_wildhunt_pierce`",
+          "3",
+          "count",
+          "arrow pierce"
+        ],
+        [
+          "`f_wildhunt_mark_s`",
+          "4",
+          "s",
+          "a dive marks its target this long"
+        ],
+        [
+          "`f_wildhunt_arrow_speed_L_s`",
+          "16",
+          "L/s",
+          "arrow speed"
+        ],
+        [
+          "`f_wildhunt_chill_stacks`",
+          "1",
+          "stacks",
+          "Chill stacks per arrow hit"
+        ],
+        [
+          "`f_wildhunt_turn_deg_s`",
+          "360",
+          "deg/s",
+          "arrow homing turn rate"
+        ]
+      ],
+      "section": [
+        "BALANCE-weapons: every number for the 18 weapons, 18 evolved forms and 6 fusions",
+        "The six fusions",
+        "The Wild Hunt row"
+      ]
+    },
+    {
+      "header": [
+        "Setting",
+        "Value",
+        "Unit",
+        "What it sets"
+      ],
+      "id": "L1060",
+      "rows": [
+        [
+          "`f_cathedral_smoke_damage`",
+          "6",
+          "HP",
+          "smoke damage per tick"
+        ],
+        [
+          "`f_cathedral_tick_s`",
+          "0.25",
+          "s",
+          "smoke tick"
+        ],
+        [
+          "`f_cathedral_smoke_radius_L`",
+          "1.2",
+          "L",
+          "smoke radius"
+        ],
+        [
+          "`f_cathedral_beams`",
+          "6",
+          "count",
+          "beams in the star"
+        ],
+        [
+          "`f_cathedral_beam_length_L`",
+          "4.5",
+          "L",
+          "beam length"
+        ],
+        [
+          "`f_cathedral_beam_damage`",
+          "12",
+          "HP",
+          "beam damage per flash on each foe crossed"
+        ],
+        [
+          "`f_cathedral_beam_cooldown_s`",
+          "1",
+          "s",
+          "star flash cooldown"
+        ],
+        [
+          "`f_cathedral_beam_width_L`",
+          "0.5",
+          "L",
+          "beam width"
+        ],
+        [
+          "`f_cathedral_beam_step_deg`",
+          "60",
+          "deg",
+          "angle between beams, first on the facing"
+        ]
+      ],
+      "section": [
+        "BALANCE-weapons: every number for the 18 weapons, 18 evolved forms and 6 fusions",
+        "The six fusions",
+        "Cathedral of Dawn row"
+      ]
+    },
+    {
+      "header": [
+        "Setting",
+        "Value",
+        "Unit",
+        "What it sets"
+      ],
+      "id": "L1076",
+      "rows": [
+        [
+          "`f_comet_comet_damage`",
+          "16",
+          "HP",
+          "comet damage per hit, with Burn and Rot"
+        ],
+        [
+          "`f_comet_blast_damage`",
+          "18",
+          "HP",
+          "fireball blast damage, once per full circle"
+        ],
+        [
+          "`f_comet_period_s`",
+          "1",
+          "s",
+          "one full circle"
+        ],
+        [
+          "`f_comet_chain_L`",
+          "2.1",
+          "L",
+          "chain, comet centre from the knight"
+        ],
+        [
+          "`f_comet_blast_radius_L`",
+          "1.3",
+          "L",
+          "fireball blast radius"
+        ],
+        [
+          "`f_comet_push_L`",
+          "0.8",
+          "L",
+          "fireball push"
+        ],
+        [
+          "`f_comet_comet_radius_L`",
+          "0.5",
+          "L",
+          "comet radius"
+        ]
+      ],
+      "section": [
+        "BALANCE-weapons: every number for the 18 weapons, 18 evolved forms and 6 fusions",
+        "The six fusions",
+        "Comet Flail row"
+      ]
+    },
+    {
+      "header": [
+        "Fusion",
+        "One target",
+        "Budget",
+        "Off (percent)",
+        "Crowd",
+        "Budget",
+        "Off (percent)",
+        "Boss in reach",
+        "Limit",
+        "Off (percent)",
+        "Named bonus",
+        "Boss in the model (assumption)"
+      ],
+      "id": "L1088",
+      "rows": [
+        [
+          "Unbroken Charge",
+          "47.0",
+          "50.6",
+          "-7",
+          "195.5",
+          "217.2",
+          "-10",
+          "50.6",
+          "54.5",
+          "-7",
+          "Smite",
+          "46.6"
+        ],
+        [
+          "Stormward Snares",
+          "61.7",
+          "67.5",
+          "-9",
+          "190.3",
+          "192.2",
+          "-1",
+          "65.9",
+          "67.5",
+          "-2",
+          "none",
+          "62.0"
+        ],
+        [
+          "Frostfire Maelstrom",
+          "46.9",
+          "45.6",
+          "+3",
+          "233.6",
+          "223.8",
+          "+4",
+          "42.9",
+          "45.6",
+          "-6",
+          "none",
+          "38.1"
+        ],
+        [
+          "The Wild Hunt",
+          "101.9",
+          "94.5",
+          "+8",
+          "137.9",
+          "147.4",
+          "-6",
+          "101.9",
+          "94.5",
+          "+8",
+          "none",
+          "101.9"
+        ],
+        [
+          "Cathedral of Dawn",
+          "27.6",
+          "30.4",
+          "-9",
+          "209.8",
+          "197.4",
+          "+6",
+          "30.9",
+          "34.0",
+          "-9",
+          "Smite",
+          "29.4"
+        ],
+        [
+          "Comet Flail",
+          "35.1",
+          "37.1",
+          "-6",
+          "208.7",
+          "206.2",
+          "+1",
+          "35.1",
+          "37.1",
+          "-6",
+          "none",
+          "24.9"
+        ]
+      ],
+      "section": [
+        "BALANCE-weapons: every number for the 18 weapons, 18 evolved forms and 6 fusions",
+        "The six fusions",
+        "Comet Flail row"
+      ]
+    },
+    {
+      "header": [
+        "Starter",
+        "Fodder 8",
+        "Light 20",
+        "Medium 45"
+      ],
+      "id": "L1147",
+      "rows": [
+        [
+          "Greatsword r1",
+          "1 hit, 0.00 s",
+          "3 hits, 2.20 s",
+          "5 hits, 4.40 s"
+        ],
+        [
+          "Knight's Lance r1 jab",
+          "1 hit, 0.00 s",
+          "2 hits, 1.50 s",
+          "5 hits, 6.00 s"
+        ],
+        [
+          "Knight's Lance r1 couched",
+          "1 hit, 0.00 s",
+          "2 hits, 1.50 s",
+          "3 hits, 3.00 s"
+        ],
+        [
+          "Spiked Flail r1",
+          "1 hit, 0.00 s",
+          "3 hits, 3.20 s",
+          "6 hits, 8.00 s"
+        ],
+        [
+          "Longbow r1",
+          "1 hit, 0.00 s",
+          "2 hits, 0.85 s",
+          "4 hits, 2.55 s"
+        ]
+      ],
+      "section": [
+        "BALANCE-weapons: every number for the 18 weapons, 18 evolved forms and 6 fusions",
+        "The first minute"
+      ]
+    },
+    {
+      "header": [
+        "Weapon",
+        "Rank",
+        "Crowd DPS",
+        "Boss DPS in the model"
+      ],
+      "id": "L1167",
+      "rows": [
+        [
+          "Greatsword",
+          "evolved",
+          "527",
+          "80"
+        ],
+        [
+          "Knight's Lance",
+          "evolved",
+          "412",
+          "95"
+        ],
+        [
+          "Spiked Flail",
+          "r5",
+          "187",
+          "18"
+        ],
+        [
+          "Longbow",
+          "r5",
+          "153",
+          "84"
+        ],
+        [
+          "Fireball",
+          "r5",
+          "245",
+          "29"
+        ],
+        [
+          "Rune Stones",
+          "r5",
+          "222",
+          "25"
+        ]
+      ],
+      "section": [
+        "BALANCE-weapons: every number for the 18 weapons, 18 evolved forms and 6 fusions",
+        "The last minute"
+      ]
+    },
+    {
+      "header": [
+        "Weapon",
+        "What counts",
+        "Most bodies",
+        "Cap setting",
+        "Largest size"
+      ],
+      "id": "L1184",
+      "rows": [
+        [
+          "Greatsword",
+          "cut arcs (live 0.15 s, 0.15 s, then the circle 0.25 s)",
+          "3",
+          "none needed",
+          "radius 3.30 L"
+        ],
+        [
+          "Knight's Lance",
+          "lance lane + end burst",
+          "2",
+          "none needed",
+          "lane 12.0 L, burst 1.98 L"
+        ],
+        [
+          "Spiked Flail",
+          "balls (Quiver ignored)",
+          "2",
+          "none needed",
+          "chain 3.47 L"
+        ],
+        [
+          "Longbow",
+          "arrows in flight (6 per volley, up to 0.44 s flight to 8 L at 18 L/s)",
+          "6",
+          "none needed",
+          "arrow 0.6 L"
+        ],
+        [
+          "Fireball",
+          "blasts per cast (5 + 3 child blasts) + 1 ball in flight",
+          "9",
+          "none needed",
+          "blast 2.15 L"
+        ],
+        [
+          "Cinder Hatchets",
+          "hatchets in flight (9, 0.6 s) + bursts",
+          "12",
+          "none needed",
+          "hatchet 0.40 L"
+        ],
+        [
+          "Pyre Nova",
+          "rings",
+          "2",
+          "none needed",
+          "ring 5.0 L (Area capped at 5.0 L)"
+        ],
+        [
+          "Frost Horn",
+          "cone gust",
+          "1",
+          "none needed",
+          "cone 5.28 L"
+        ],
+        [
+          "Rime Glaive",
+          "glaives (2 + 3)",
+          "5",
+          "none needed",
+          "glaive 0.58 L"
+        ],
+        [
+          "Iron Bulwark",
+          "waves",
+          "2",
+          "none needed",
+          "wave 4.29 L"
+        ],
+        [
+          "Iron Snares",
+          "armed Maw snares (4 per drop, 9.0 s life, 3.0 s drops)",
+          "12",
+          "`w_snares_max_alive`",
+          "snare 0.99 L"
+        ],
+        [
+          "Thunder Bell",
+          "bolts (5 + 3, live 0.10 s) and their chain jumps 0.08 s later, which overlap the bolts",
+          "16",
+          "none needed",
+          "strike 0.58 L"
+        ],
+        [
+          "Rune Stones",
+          "stones (6 per cast x 4.5 s life / 1.55 s = 18)",
+          "12",
+          "`w_runestones_max_alive`",
+          "stone 0.41 L"
+        ],
+        [
+          "Storm Falcons",
+          "eagles (4 + 3) + bolts",
+          "10",
+          "none needed",
+          "bolt 1.65 L"
+        ],
+        [
+          "Censer",
+          "smoke circle",
+          "1",
+          "none needed",
+          "circle 2.81 L"
+        ],
+        [
+          "Saint's Ray",
+          "beams",
+          "2",
+          "none needed",
+          "beam 5.87 L (radial cap)"
+        ],
+        [
+          "Blight Curse",
+          "curse threads and bursts",
+          "6",
+          "`w_curse_max_threads`",
+          "thread 2.5 L jumps"
+        ],
+        [
+          "Plague Mire",
+          "pools (4 per cast x 6.0 s / 3.0 s = 8)",
+          "8",
+          "`w_mire_max_pools`",
+          "pool 2.97 L"
+        ]
+      ],
+      "section": [
+        "BALANCE-weapons: every number for the 18 weapons, 18 evolved forms and 6 fusions",
+        "Screen load"
+      ]
+    },
+    {
+      "header": [
+        "Weapon",
+        "Damage",
+        "Attack speed",
+        "Area",
+        "Projectile count (Quiver)",
+        "Duration (Reliquary)",
+        "Projectile speed (Fletching)",
+        "Pierce (Fletching)",
+        "Critical hits"
+      ],
+      "id": "L1218",
+      "rows": [
+        [
+          "Greatsword",
+          "yes",
+          "yes",
+          "radius",
+          "no",
+          "no",
+          "no",
+          "no",
+          "yes"
+        ],
+        [
+          "Knight's Lance",
+          "yes",
+          "cooldown only",
+          "lane length and width (not the 12 L line)",
+          "no",
+          "no",
+          "no",
+          "no",
+          "yes"
+        ],
+        [
+          "Spiked Flail",
+          "yes",
+          "circle time",
+          "chain and ball",
+          "no",
+          "no",
+          "no",
+          "no",
+          "yes"
+        ],
+        [
+          "Longbow",
+          "yes",
+          "yes",
+          "arrow size",
+          "yes",
+          "no",
+          "yes",
+          "yes",
+          "yes"
+        ],
+        [
+          "Fireball",
+          "yes",
+          "yes",
+          "blast and offset",
+          "yes (ball or child blast)",
+          "no",
+          "lob time",
+          "no",
+          "yes"
+        ],
+        [
+          "Cinder Hatchets",
+          "yes",
+          "yes",
+          "hatchet and burst size",
+          "yes",
+          "no",
+          "yes",
+          "yes",
+          "yes"
+        ],
+        [
+          "Pyre Nova",
+          "yes",
+          "yes",
+          "ring, up to 5.0 L",
+          "no",
+          "no",
+          "no",
+          "no",
+          "yes"
+        ],
+        [
+          "Frost Horn",
+          "yes",
+          "yes",
+          "cone length",
+          "no",
+          "no",
+          "no",
+          "no",
+          "yes"
+        ],
+        [
+          "Rime Glaive",
+          "yes",
+          "yes",
+          "glaive size",
+          "yes",
+          "no",
+          "yes",
+          "no (infinite)",
+          "yes"
+        ],
+        [
+          "Iron Bulwark",
+          "yes",
+          "pulse and recharge",
+          "wave",
+          "no",
+          "no",
+          "no",
+          "no",
+          "yes (wave)"
+        ],
+        [
+          "Iron Snares",
+          "yes",
+          "drop cooldown",
+          "snap, ring, jaws",
+          "no",
+          "armed life",
+          "no",
+          "no",
+          "yes"
+        ],
+        [
+          "Thunder Bell",
+          "yes",
+          "yes",
+          "strike circle",
+          "yes",
+          "no",
+          "no",
+          "no",
+          "yes"
+        ],
+        [
+          "Rune Stones",
+          "yes",
+          "yes",
+          "stone size",
+          "yes",
+          "stone life",
+          "yes",
+          "becomes bounces",
+          "yes"
+        ],
+        [
+          "Storm Falcons",
+          "yes",
+          "dive cooldown",
+          "strike and bolt circle",
+          "yes",
+          "no",
+          "no",
+          "no",
+          "yes"
+        ],
+        [
+          "Censer",
+          "yes",
+          "tick",
+          "radius",
+          "no",
+          "no",
+          "no",
+          "no",
+          "yes"
+        ],
+        [
+          "Saint's Ray",
+          "yes",
+          "yes",
+          "length and width, up to 5.87 L",
+          "no",
+          "no",
+          "no",
+          "no",
+          "yes"
+        ],
+        [
+          "Blight Curse",
+          "yes",
+          "yes",
+          "no",
+          "no",
+          "no",
+          "no",
+          "no",
+          "yes"
+        ],
+        [
+          "Plague Mire",
+          "yes",
+          "cast cooldown only",
+          "radius and growth",
+          "no",
+          "pool life",
+          "no",
+          "no",
+          "yes"
+        ]
+      ],
+      "section": [
+        "BALANCE-weapons: every number for the 18 weapons, 18 evolved forms and 6 fusions",
+        "Which build stats change each weapon"
+      ]
+    },
+    {
+      "header": [
+        "Setting",
+        "Start value",
+        "Unit",
+        "What it changes"
+      ],
+      "id": "L1254",
+      "rows": [
+        [
+          "`aim_reach_nearest_L`",
+          "7.0",
+          "L",
+          "reach for Nearest and for the first target of Nearest-then-chain weapons, measured centre to centre."
+        ],
+        [
+          "`aim_reach_strongest_L`",
+          "7.0",
+          "L",
+          "reach for Strongest (Storm Falcons, The Wild Hunt's marks)."
+        ],
+        [
+          "`aim_reach_densest_L`",
+          "6.0",
+          "L",
+          "the densest-group search reaches spots whose centre is within this distance."
+        ],
+        [
+          "`aim_view_margin_L`",
+          "1.0",
+          "L",
+          "a foe is a target only while its centre is inside the view plus this margin, on every device shape (agreed with the feel numbers writer)."
+        ],
+        [
+          "`aim_densest_grid_L`",
+          "0.5",
+          "L",
+          "the densest-group search tests spots on this grid round the knight and picks the spot whose attack radius holds the most foe centres; ties go to the nearer spot, then the older foe at it (systems section 3)."
+        ],
+        [
+          "`aim_strongest_rule`",
+          "elites, giants, bosses and lords first, then most health left",
+          "rule",
+          "ties nearer, then older."
+        ],
+        [
+          "`aim_hold_when_empty`",
+          "yes",
+          "yes/no",
+          "a Nearest, Densest or Strongest weapon with nothing in reach keeps its cooldown full and fires on the first frame a foe enters reach. It never fires at nothing, so no attack is wasted on an empty screen."
+        ],
+        [
+          "`weapon_anim_scale_rule`",
+          "scale only when short",
+          "rule",
+          "the attack animation (wind-up, hit span, end) keeps its authored length unless the period is shorter than the end time; then every timing of that attack is multiplied by period divided by the end time."
+        ],
+        [
+          "`weapon_rehit_gate_s`",
+          "0.50",
+          "s",
+          "a weapon shape that stays live (Flail ball, glaive, stone) cannot hit the same foe twice inside this time; the glaive's out and back legs count as separate passes."
+        ],
+        [
+          "`w_bell_lone_return_total_share`",
+          "0.10",
+          "share",
+          "Doom Bell, all returns of one peal's chains on one target; ranks 1 to 5 have no chain."
+        ],
+        [
+          "`w_runestones_lone_return_total_share`",
+          "0.03",
+          "share",
+          "Rune Stones, every rank and evolved."
+        ],
+        [
+          "`w_curse_lone_return_total_share`",
+          "0.05",
+          "share",
+          "Blight Curse, every rank and evolved; a Pestilence burst born on a lone target counts as a return of the cast that cursed it."
+        ],
+        [
+          "`f_stormward_lone_return_total_share`",
+          "0.10",
+          "share",
+          "Stormward Snares, per bolt: the returns of one bolt's two jumps."
+        ],
+        [
+          "`w_greatsword_cuts`",
+          "2",
+          "count",
+          "side cuts per attack at every rank; the evolved form adds the circle as cut 3."
+        ],
+        [
+          "`w_greatsword_overlap_deg`",
+          "20",
+          "deg",
+          "the two side cuts overlap across the front so it has no gap; a foe takes at most one side cut in one attack (LR82)."
+        ],
+        [
+          "`w_greatsword_bleed_stacks_per_hit`",
+          "1",
+          "stacks",
+          "every cut that lands adds one Bleed stack, from rank 1 (Bleed values in `BALANCE-build.md`: 3 stacks, 0.04 of the hit per second per stack)."
+        ],
+        [
+          "`w_lance_lane_width_L`",
+          "0.6",
+          "L",
+          "width of the jab lane and the couched lane."
+        ],
+        [
+          "`w_lance_jab_pierce`",
+          "1",
+          "count",
+          "a jab hits the first foe in its lane and one more behind it."
+        ],
+        [
+          "`w_lance_couch_pierce`",
+          "all",
+          "count",
+          "a couched thrust hits every foe in its lane."
+        ],
+        [
+          "`w_lance_couch_turn_deg`",
+          "25",
+          "deg",
+          "heading change that breaks the couch."
+        ],
+        [
+          "`w_lance_couch_min_speed_share`",
+          "0.50",
+          "share of riding speed",
+          "slower than this breaks the couch."
+        ],
+        [
+          "`w_lance_far_share_evolved`",
+          "0.50",
+          "share",
+          "Sunderlance's line past 4.5 L from the knight deals this share of couched damage."
+        ],
+        [
+          "`w_lance_burst_at_evolved`",
+          "where the line leaves the view, or 12.0 L",
+          "rule",
+          "the light burst sits at the far end of the line, clipped to the view edge."
+        ],
+        [
+          "`w_flail_ball_radius_L`",
+          "0.35",
+          "L",
+          "ball hit radius; Area scales it."
+        ],
+        [
+          "`w_flail_rot_stacks_per_hit`",
+          "1",
+          "stacks",
+          "every hit renews Rot from rank 1 (Rot +0.08 damage taken, in `BALANCE-build.md`)."
+        ],
+        [
+          "`w_flail_rot_bonus_evolved`",
+          "0.12",
+          "share",
+          "Morning Star's heavier Rot replaces the ordinary +0.08 on foes it hits (agreed with the build numbers writer)."
+        ],
+        [
+          "`w_longbow_range_L`",
+          "8.0",
+          "L",
+          "an arrow flies this far, then ends."
+        ],
+        [
+          "`w_longbow_arrow_radius_L`",
+          "0.12",
+          "L",
+          "arrow hit radius; Area scales it."
+        ],
+        [
+          "`w_longbow_spare_rule`",
+          "nearest again",
+          "rule",
+          "with fewer foes than arrows, spare arrows go to the nearest foe again."
+        ],
+        [
+          "`w_fireball_lob_s`",
+          "0.50",
+          "s",
+          "the lob always takes this long; Projectile speed shortens it (fixed endpoint)."
+        ],
+        [
+          "`w_fireball_child_offset_L`",
+          "0.9",
+          "L",
+          "Hellfire Barrage's four outer blasts sit this far from the spot, in a plus turned to the facing."
+        ],
+        [
+          "`w_fireball_quiver_rule`",
+          "one child blast per extra",
+          "rule",
+          "before evolving, each Quiver extra throws one more ball at the next densest spot at `quiver_extra_hit_share`; after evolving, each extra adds one child blast on a diagonal (agreed with the build numbers writer)."
+        ],
+        [
+          "`w_hatchets_speed_L_s`",
+          "10.0",
+          "L/s",
+          "hatchet speed."
+        ],
+        [
+          "`w_hatchets_range_L`",
+          "6.0",
+          "L",
+          "a hatchet flies this far, then ends."
+        ],
+        [
+          "`w_hatchets_radius_L`",
+          "0.25",
+          "L",
+          "hatchet hit radius; Area scales it."
+        ],
+        [
+          "`w_hatchets_burst_radius_L_evolved`",
+          "0.6",
+          "L",
+          "Wildfire Volley's burst radius, at the point where the hatchet ends after it has hit at least one foe."
+        ],
+        [
+          "`w_pyre_ring_band_L`",
+          "0.5",
+          "L",
+          "ring thickness."
+        ],
+        [
+          "`w_pyre_radius_cap_L`",
+          "5.0",
+          "L",
+          "the ring's last radius never passes this, whatever Area gives (agreed with the feel numbers writer: fits every device)."
+        ],
+        [
+          "`w_glaive_radius_L`",
+          "0.35",
+          "L",
+          "glaive hit radius; Area scales it."
+        ],
+        [
+          "`w_glaive_pierce`",
+          "all",
+          "count",
+          "the glaive hits every foe it passes, once per leg."
+        ],
+        [
+          "`w_bulwark_block_rule`",
+          "any one enemy hit, any class",
+          "rule",
+          "a charged shield turns the next hit that would remove rider health into 0, then fires the wave at once and restarts the pulse clock; the recharge clock starts."
+        ],
+        [
+          "`w_bulwark_block_gap_s`",
+          "0.50",
+          "s",
+          "with two charges, the second cannot block inside this time of the first."
+        ],
+        [
+          "`w_bulwark_block_expected_share`",
+          "0.5",
+          "share",
+          "the script assumes, under pressure, that a charge is used half way through each recharge on average (expected waves per second x (1 + pulse x charges / (2 x recharge)))."
+        ],
+        [
+          "`w_snares_trigger_radius_L`",
+          "0.4",
+          "L",
+          "a foe whose hurt circle touches this circle springs the snare."
+        ],
+        [
+          "`w_snares_armed_s`",
+          "6.0",
+          "s",
+          "a snare that is not sprung vanishes after this; Duration lengthens it."
+        ],
+        [
+          "`w_snares_max_alive`",
+          "12",
+          "count",
+          "the oldest unsprung snare vanishes when a new one would pass this."
+        ],
+        [
+          "`w_snares_bleed_stacks_per_hit`",
+          "1",
+          "stacks",
+          "per snap or bite."
+        ],
+        [
+          "`w_snares_pull_radius_L_evolved`",
+          "1.5",
+          "L",
+          "the Maw pulls foes within this of a jaw."
+        ],
+        [
+          "`w_snares_pull_L_evolved`",
+          "1.0",
+          "L",
+          "pull distance over 0.40 s toward the jaw; elites, giants, bosses and lords by the push column of the recipient table in `BALANCE-build.md`."
+        ],
+        [
+          "`w_snares_bite_gap_s_evolved`",
+          "0.30",
+          "s",
+          "time between the three bites."
+        ],
+        [
+          "`w_bell_strike_radius_L`",
+          "0.35",
+          "L",
+          "a bolt hits its target and any foe inside this circle; Area scales it."
+        ],
+        [
+          "`w_bell_chain_range_L_evolved`",
+          "2.5",
+          "L",
+          "Doom Bell's jump finds the nearest foe this bolt has not struck within this distance of the bolt's target (ties by lowest spawn id)."
+        ],
+        [
+          "`w_runestones_box_L`",
+          "10.0",
+          "L",
+          "side of the bounce box; edge bounces are free and unlimited."
+        ],
+        [
+          "`w_runestones_life_s`",
+          "3.0",
+          "s",
+          "a stone vanishes after this; Duration lengthens it."
+        ],
+        [
+          "`w_runestones_radius_L`",
+          "0.25",
+          "L",
+          "stone hit radius; Area scales it."
+        ],
+        [
+          "`w_runestones_fan_deg`",
+          "(0, 6, 10)",
+          "deg",
+          "fan half-angle for 1, 2 and 3 stones; a lone foe 3 L ahead meets every stone of a cast."
+        ],
+        [
+          "`w_runestones_bounce_rule`",
+          "turn to the nearest unhit foe",
+          "rule",
+          "after a hit the stone turns to the nearest foe within `w_runestones_bounce_reach_L` this stone has not hit (ties by lowest spawn id); b bounces give b + 1 hits; with none in reach the bounces left are returns and the stone ends when they are drawn; the box edges turn a stone only while it flies, never a return."
+        ],
+        [
+          "`w_runestones_bounce_reach_L`",
+          "2.5",
+          "L",
+          "reach of a bounce from the body last hit."
+        ],
+        [
+          "`w_runestones_max_alive`",
+          "12",
+          "count",
+          "the oldest stone in flight vanishes when a new one would pass this; a stone whose returns are being drawn is not counted and is not removed."
+        ],
+        [
+          "`w_falcons_orbit_L`",
+          "1.2",
+          "L",
+          "falcons circle the knight at this distance."
+        ],
+        [
+          "`w_falcons_dive_speed_L_s`",
+          "12.0",
+          "L/s",
+          "dive flight speed."
+        ],
+        [
+          "`w_falcons_strike_radius_L`",
+          "0.4",
+          "L",
+          "a dive hits its target and any foe inside this circle; Area scales it."
+        ],
+        [
+          "`w_falcons_max_per_target`",
+          "2",
+          "count",
+          "an ordinary foe takes at most two falcons per round of dives, unless it is the only target."
+        ],
+        [
+          "`w_falcons_bolt_radius_L_evolved`",
+          "1.0",
+          "L",
+          "Storm Eagles' lightning circle round the target."
+        ],
+        [
+          "`w_ray_width_L`",
+          "0.5",
+          "L",
+          "beam width; Area scales it and the length."
+        ],
+        [
+          "`w_ray_length_cap_L`",
+          "5.87",
+          "L",
+          "Area never takes the beam past `area_local_short_side_share` x the phone's short side (`BALANCE-build.md`)."
+        ],
+        [
+          "`w_curse_jump_range_L`",
+          "2.5",
+          "L",
+          "each jump finds the nearest foe this cast has not struck within this of the last (ties by lowest spawn id)."
+        ],
+        [
+          "`w_curse_jump_gap_s`",
+          "0.08",
+          "s",
+          "time between jumps."
+        ],
+        [
+          "`w_curse_pest_jumps_evolved`",
+          "2",
+          "count",
+          "a Pestilence curse strikes the nearest foe within 2.5 L of the dead foe and jumps twice."
+        ],
+        [
+          "`w_curse_pest_window_s`",
+          "the Rot timer",
+          "s",
+          "the dead foe must have been struck by this weapon within its Rot time."
+        ],
+        [
+          "`w_curse_pest_cascade`",
+          "no",
+          "yes/no",
+          "a foe killed by a Pestilence curse does not burst again."
+        ],
+        [
+          "`w_curse_max_threads`",
+          "6",
+          "count",
+          "at most 6 curses (cast plus bursts) are live at once; extra bursts are dropped."
+        ],
+        [
+          "`w_mire_tick_s`",
+          "0.50",
+          "s",
+          "each pool ticks every foe inside; Attack speed does not change it."
+        ],
+        [
+          "`w_mire_place_rule`",
+          "next densest spot at least 1.5 x radius from the others; if none, the densest again",
+          "rule",
+          "pools that land on the same spot overlap, and a foe inside k pools takes k ticks."
+        ],
+        [
+          "`w_mire_max_pools`",
+          "8",
+          "count",
+          "the oldest pool closes when a new one would pass this."
+        ],
+        [
+          "`w_mire_join_evolved`",
+          "touching pools draw one outline",
+          "rule",
+          "joining is a look only; ticks stay per pool."
+        ],
+        [
+          "`fusion_budget_share`",
+          "0.75",
+          "share",
+          "a fusion's budget is this share of the sum of both parents' evolved budgets, on one target, crowd and boss (agreed with the balance modeller). It is less than two evolved weapons because it frees a slot."
+        ],
+        [
+          "`effect_in_mark_alpha`",
+          "0.40",
+          "share",
+          "inside an enemy danger mark, the listed weapons draw at this share of their opacity (after `vfx_brightness_pct`); the mark itself is never dimmed. Within `shot_clear_radius_L` (`BALANCE-feel.md`) of a drawn enemy missile the listed weapons draw at this share too, as they do inside a mark (LR474 (8) point 7)."
+        ],
+        [
+          "`weapon_ground_alpha_max`",
+          "0.35",
+          "share",
+          "ground effects (Censer smoke, Plague Mire pools, snares, Fireball scorch) never draw above this opacity anywhere, so a ground danger mark under them reads."
+        ],
+        [
+          "`weapon_mark_colour_rule`",
+          "never the danger colour",
+          "rule",
+          "no weapon effect uses the enemy danger mark colour or its dark outer border (`BALANCE-feel.md`, `danger_border_min_pt`)."
+        ],
+        [
+          "`w_greatsword_windup_s`",
+          "0.12",
+          "s",
+          "greatsword: time from attack start to the first live frame"
+        ],
+        [
+          "`w_greatsword_hit_s`",
+          "0.15",
+          "s",
+          "greatsword: how long one hit shape is live"
+        ],
+        [
+          "`w_greatsword_anim_s`",
+          "0.65",
+          "s",
+          "greatsword: attack animation end; scales down only when the period is shorter"
+        ],
+        [
+          "`w_lance_windup_s`",
+          "0.1",
+          "s",
+          "lance: time from attack start to the first live frame"
+        ],
+        [
+          "`w_lance_hit_s`",
+          "0.12",
+          "s",
+          "lance: how long one hit shape is live"
+        ],
+        [
+          "`w_lance_anim_s`",
+          "0.35",
+          "s",
+          "lance: attack animation end; scales down only when the period is shorter"
+        ],
+        [
+          "`w_longbow_windup_s`",
+          "0.15",
+          "s",
+          "longbow: time from attack start to the first live frame"
+        ],
+        [
+          "`w_longbow_anim_s`",
+          "0.3",
+          "s",
+          "longbow: attack animation end; scales down only when the period is shorter"
+        ],
+        [
+          "`w_fireball_windup_s`",
+          "0.2",
+          "s",
+          "fireball: time from attack start to the first live frame"
+        ],
+        [
+          "`w_fireball_hit_s`",
+          "0.2",
+          "s",
+          "fireball: how long one hit shape is live"
+        ],
+        [
+          "`w_fireball_anim_s`",
+          "0.3",
+          "s",
+          "fireball: attack animation end; scales down only when the period is shorter"
+        ],
+        [
+          "`w_hatchets_windup_s`",
+          "0.1",
+          "s",
+          "hatchets: time from attack start to the first live frame"
+        ],
+        [
+          "`w_hatchets_anim_s`",
+          "0.25",
+          "s",
+          "hatchets: attack animation end; scales down only when the period is shorter"
+        ],
+        [
+          "`w_pyre_windup_s`",
+          "0.25",
+          "s",
+          "pyre: time from attack start to the first live frame"
+        ],
+        [
+          "`w_pyre_hit_s`",
+          "0.6",
+          "s",
+          "pyre: how long one hit shape is live"
+        ],
+        [
+          "`w_pyre_anim_s`",
+          "0.95",
+          "s",
+          "pyre: attack animation end; scales down only when the period is shorter"
+        ],
+        [
+          "`w_horn_windup_s`",
+          "0.2",
+          "s",
+          "horn: time from attack start to the first live frame"
+        ],
+        [
+          "`w_horn_hit_s`",
+          "0.25",
+          "s",
+          "horn: how long one hit shape is live"
+        ],
+        [
+          "`w_horn_anim_s`",
+          "0.55",
+          "s",
+          "horn: attack animation end; scales down only when the period is shorter"
+        ],
+        [
+          "`w_glaive_windup_s`",
+          "0.1",
+          "s",
+          "glaive: time from attack start to the first live frame"
+        ],
+        [
+          "`w_glaive_anim_s`",
+          "0.25",
+          "s",
+          "glaive: attack animation end; scales down only when the period is shorter"
+        ],
+        [
+          "`w_bulwark_windup_s`",
+          "0.1",
+          "s",
+          "bulwark: time from attack start to the first live frame"
+        ],
+        [
+          "`w_bulwark_hit_s`",
+          "0.3",
+          "s",
+          "bulwark: how long one hit shape is live"
+        ],
+        [
+          "`w_bulwark_anim_s`",
+          "0.4",
+          "s",
+          "bulwark: attack animation end; scales down only when the period is shorter"
+        ],
+        [
+          "`w_snares_windup_s`",
+          "0.1",
+          "s",
+          "snares: time from attack start to the first live frame"
+        ],
+        [
+          "`w_snares_hit_s`",
+          "0.1",
+          "s",
+          "snares: how long one hit shape is live"
+        ],
+        [
+          "`w_snares_anim_s`",
+          "0.2",
+          "s",
+          "snares: attack animation end; scales down only when the period is shorter"
+        ],
+        [
+          "`w_bell_windup_s`",
+          "0.25",
+          "s",
+          "bell: time from attack start to the first live frame"
+        ],
+        [
+          "`w_bell_hit_s`",
+          "0.1",
+          "s",
+          "bell: how long one hit shape is live"
+        ],
+        [
+          "`w_bell_anim_s`",
+          "0.4",
+          "s",
+          "bell: attack animation end; scales down only when the period is shorter"
+        ],
+        [
+          "`w_runestones_windup_s`",
+          "0.12",
+          "s",
+          "runestones: time from attack start to the first live frame"
+        ],
+        [
+          "`w_runestones_anim_s`",
+          "0.25",
+          "s",
+          "runestones: attack animation end; scales down only when the period is shorter"
+        ],
+        [
+          "`w_falcons_windup_s`",
+          "0.3",
+          "s",
+          "falcons: time from attack start to the first live frame"
+        ],
+        [
+          "`w_falcons_hit_s`",
+          "0.08",
+          "s",
+          "falcons: how long one hit shape is live"
+        ],
+        [
+          "`w_falcons_anim_s`",
+          "0.9",
+          "s",
+          "falcons: attack animation end; scales down only when the period is shorter"
+        ],
+        [
+          "`w_ray_windup_s`",
+          "0.15",
+          "s",
+          "ray: time from attack start to the first live frame"
+        ],
+        [
+          "`w_curse_windup_s`",
+          "0.2",
+          "s",
+          "curse: time from attack start to the first live frame"
+        ],
+        [
+          "`w_curse_anim_s`",
+          "0.3",
+          "s",
+          "curse: attack animation end; scales down only when the period is shorter"
+        ],
+        [
+          "`w_mire_windup_s`",
+          "0.3",
+          "s",
+          "mire: time from attack start to the first live frame"
+        ],
+        [
+          "`w_mire_anim_s`",
+          "0.25",
+          "s",
+          "mire: attack animation end; scales down only when the period is shorter"
+        ],
+        [
+          "`w_greatsword_damage`",
+          "(9, 12, 14, 16, 18)",
+          "HP",
+          "Greatsword: damage per cut, ranks 1 to 5"
+        ],
+        [
+          "`w_greatsword_damage_evolved`",
+          "21",
+          "HP",
+          "Greatsword: damage per cut, evolved form"
+        ],
+        [
+          "`w_greatsword_cooldown_s`",
+          "(1.1, 1.1, 1.05, 0.9, 0.85)",
+          "s",
+          "Greatsword: cooldown, ranks 1 to 5"
+        ],
+        [
+          "`w_greatsword_cooldown_s_evolved`",
+          "1.15",
+          "s",
+          "Greatsword: cooldown, evolved form"
+        ],
+        [
+          "`w_greatsword_arc_deg`",
+          "(110, 110, 120, 120, 125)",
+          "deg",
+          "Greatsword: arc of each side cut, ranks 1 to 5"
+        ],
+        [
+          "`w_greatsword_arc_deg_evolved`",
+          "125",
+          "deg",
+          "Greatsword: arc of each side cut, evolved form"
+        ],
+        [
+          "`w_greatsword_radius_L`",
+          "(2, 2, 2, 2, 2)",
+          "L",
+          "Greatsword: radius, ranks 1 to 5"
+        ],
+        [
+          "`w_greatsword_radius_L_evolved`",
+          "2",
+          "L",
+          "Greatsword: radius, evolved form"
+        ],
+        [
+          "`w_greatsword_bleed_s`",
+          "(3, 3, 3.5, 3.5, 4)",
+          "s",
+          "Greatsword: bleed timer per stack, ranks 1 to 5"
+        ],
+        [
+          "`w_greatsword_bleed_s_evolved`",
+          "4",
+          "s",
+          "Greatsword: bleed timer per stack, evolved form"
+        ],
+        [
+          "`w_greatsword_circle_cut_evolved`",
+          "yes",
+          "yes/no",
+          "Greatsword: third cut a full circle, evolved form"
+        ],
+        [
+          "`w_lance_jab_damage`",
+          "(10, 13, 15, 18, 24)",
+          "HP",
+          "Knight's Lance: jab damage, ranks 1 to 5"
+        ],
+        [
+          "`w_lance_jab_damage_evolved`",
+          "30",
+          "HP",
+          "Knight's Lance: jab damage, evolved form"
+        ],
+        [
+          "`w_lance_couch_damage`",
+          "(17, 23, 26, 31, 34)",
+          "HP",
+          "Knight's Lance: couched damage, ranks 1 to 5"
+        ],
+        [
+          "`w_lance_couch_damage_evolved`",
+          "50",
+          "HP",
+          "Knight's Lance: couched damage, evolved form"
+        ],
+        [
+          "`w_lance_cooldown_s`",
+          "(1.5, 1.5, 1.4, 1.35, 1.3)",
+          "s",
+          "Knight's Lance: cooldown, ranks 1 to 5"
+        ],
+        [
+          "`w_lance_cooldown_s_evolved`",
+          "1.2",
+          "s",
+          "Knight's Lance: cooldown, evolved form"
+        ],
+        [
+          "`w_lance_couch_s`",
+          "(1, 1, 0.8, 0.8, 0.6)",
+          "s",
+          "Knight's Lance: straight riding to couch, ranks 1 to 5"
+        ],
+        [
+          "`w_lance_couch_s_evolved`",
+          "0.5",
+          "s",
+          "Knight's Lance: straight riding to couch, evolved form"
+        ],
+        [
+          "`w_lance_jab_length_L`",
+          "(2.2, 2.2, 2.2, 2.4, 2.4)",
+          "L",
+          "Knight's Lance: jab lane length, ranks 1 to 5"
+        ],
+        [
+          "`w_lance_jab_length_L_evolved`",
+          "2.6",
+          "L",
+          "Knight's Lance: jab lane length, evolved form"
+        ],
+        [
+          "`w_lance_couch_length_L`",
+          "(4, 4, 4, 4.5, 4.5)",
+          "L",
+          "Knight's Lance: couched lane length, ranks 1 to 5"
+        ],
+        [
+          "`w_lance_couch_length_L_evolved`",
+          "12",
+          "L",
+          "Knight's Lance: couched lane length, evolved form"
+        ],
+        [
+          "`w_lance_couch_smite`",
+          "(no, no, yes, yes, yes)",
+          "yes/no",
+          "Knight's Lance: smite on couched hits, ranks 1 to 5"
+        ],
+        [
+          "`w_lance_couch_smite_evolved`",
+          "yes",
+          "yes/no",
+          "Knight's Lance: smite on couched hits, evolved form"
+        ],
+        [
+          "`w_lance_burst_share_evolved`",
+          "0.5",
+          "share of couched damage",
+          "Knight's Lance: end burst damage, evolved form"
+        ],
+        [
+          "`w_lance_burst_radius_L_evolved`",
+          "1.2",
+          "L",
+          "Knight's Lance: end burst radius, evolved form"
+        ],
+        [
+          "`w_flail_damage`",
+          "(8, 9, 11, 12, 15)",
+          "HP",
+          "Spiked Flail: damage per ball hit, ranks 1 to 5"
+        ],
+        [
+          "`w_flail_damage_evolved`",
+          "13",
+          "HP",
+          "Spiked Flail: damage per ball hit, evolved form"
+        ],
+        [
+          "`w_flail_period_s`",
+          "(1.6, 1.35, 1.35, 1.15, 1.15)",
+          "s",
+          "Spiked Flail: one full circle, ranks 1 to 5"
+        ],
+        [
+          "`w_flail_period_s_evolved`",
+          "1.15",
+          "s",
+          "Spiked Flail: one full circle, evolved form"
+        ],
+        [
+          "`w_flail_chain_L`",
+          "(1.6, 1.6, 1.8, 1.8, 1.8)",
+          "L",
+          "Spiked Flail: chain (ball centre from knight), ranks 1 to 5"
+        ],
+        [
+          "`w_flail_chain_L_evolved`",
+          "2.1",
+          "L",
+          "Spiked Flail: chain (ball centre from knight), evolved form"
+        ],
+        [
+          "`w_flail_balls`",
+          "(1, 1, 1, 1, 1)",
+          "count",
+          "Spiked Flail: balls, ranks 1 to 5"
+        ],
+        [
+          "`w_flail_balls_evolved`",
+          "2",
+          "count",
+          "Spiked Flail: balls, evolved form"
+        ],
+        [
+          "`w_flail_rot_s`",
+          "(3, 3, 3.5, 3.5, 4)",
+          "s",
+          "Spiked Flail: rot timer, ranks 1 to 5"
+        ],
+        [
+          "`w_flail_rot_s_evolved`",
+          "4",
+          "s",
+          "Spiked Flail: rot timer, evolved form"
+        ],
+        [
+          "`w_longbow_damage`",
+          "(12, 15, 20, 20, 24)",
+          "HP",
+          "Longbow: damage per arrow, ranks 1 to 5"
+        ],
+        [
+          "`w_longbow_damage_evolved`",
+          "16",
+          "HP",
+          "Longbow: damage per arrow, evolved form"
+        ],
+        [
+          "`w_longbow_cooldown_s`",
+          "(0.85, 0.85, 0.85, 0.65, 0.65)",
+          "s",
+          "Longbow: cooldown, ranks 1 to 5"
+        ],
+        [
+          "`w_longbow_cooldown_s_evolved`",
+          "0.8",
+          "s",
+          "Longbow: cooldown, evolved form"
+        ],
+        [
+          "`w_longbow_count`",
+          "(1, 1, 1, 1, 1)",
+          "count",
+          "Longbow: arrows per shot, ranks 1 to 5"
+        ],
+        [
+          "`w_longbow_count_evolved`",
+          "3",
+          "count",
+          "Longbow: arrows per shot, evolved form"
+        ],
+        [
+          "`w_longbow_pierce`",
+          "(1, 2, 2, 2, 2)",
+          "count",
+          "Longbow: pierce, ranks 1 to 5"
+        ],
+        [
+          "`w_longbow_pierce_evolved`",
+          "4",
+          "count",
+          "Longbow: pierce, evolved form"
+        ],
+        [
+          "`w_longbow_speed_L_s`",
+          "(14, 14, 15, 15, 16)",
+          "L/s",
+          "Longbow: arrow speed, ranks 1 to 5"
+        ],
+        [
+          "`w_longbow_speed_L_s_evolved`",
+          "18",
+          "L/s",
+          "Longbow: arrow speed, evolved form"
+        ],
+        [
+          "`w_longbow_chill_stacks`",
+          "(1, 1, 1, 1, 2)",
+          "stacks",
+          "Longbow: chill stacks per hit, ranks 1 to 5"
+        ],
+        [
+          "`w_longbow_chill_stacks_evolved`",
+          "0",
+          "stacks",
+          "Longbow: chill stacks per hit, evolved form"
+        ],
+        [
+          "`w_longbow_freeze_evolved`",
+          "yes",
+          "yes/no",
+          "Longbow: freezes ordinary foes outright, evolved form"
+        ],
+        [
+          "`w_longbow_big_bonus_evolved`",
+          "0.15",
+          "share",
+          "Longbow: extra damage on elites, giants, bosses, lords, evolved form"
+        ],
+        [
+          "`w_fireball_damage`",
+          "(10, 12, 15, 15, 19)",
+          "HP",
+          "Fireball: damage per blast, ranks 1 to 5"
+        ],
+        [
+          "`w_fireball_damage_evolved`",
+          "7",
+          "HP",
+          "Fireball: damage per blast, evolved form"
+        ],
+        [
+          "`w_fireball_cooldown_s`",
+          "(1.6, 1.55, 1.55, 1.3, 1.3)",
+          "s",
+          "Fireball: cooldown, ranks 1 to 5"
+        ],
+        [
+          "`w_fireball_cooldown_s_evolved`",
+          "1.35",
+          "s",
+          "Fireball: cooldown, evolved form"
+        ],
+        [
+          "`w_fireball_radius_L`",
+          "(1.2, 1.25, 1.25, 1.25, 1.25)",
+          "L",
+          "Fireball: blast radius, ranks 1 to 5"
+        ],
+        [
+          "`w_fireball_radius_L_evolved`",
+          "1.3",
+          "L",
+          "Fireball: blast radius, evolved form"
+        ],
+        [
+          "`w_fireball_push_L`",
+          "(0.6, 0.6, 0.7, 0.7, 0.8)",
+          "L",
+          "Fireball: push, ranks 1 to 5"
+        ],
+        [
+          "`w_fireball_push_L_evolved`",
+          "0.8",
+          "L",
+          "Fireball: push, evolved form"
+        ],
+        [
+          "`w_fireball_burn`",
+          "(no, no, yes, yes, yes)",
+          "yes/no",
+          "Fireball: burn, ranks 1 to 5"
+        ],
+        [
+          "`w_fireball_burn_evolved`",
+          "yes",
+          "yes/no",
+          "Fireball: burn, evolved form"
+        ],
+        [
+          "`w_fireball_blasts_evolved`",
+          "5",
+          "count",
+          "Fireball: blasts per cast, evolved form"
+        ],
+        [
+          "`w_hatchets_damage`",
+          "(9, 9, 11, 11, 12)",
+          "HP",
+          "Cinder Hatchets: damage per hatchet, ranks 1 to 5"
+        ],
+        [
+          "`w_hatchets_damage_evolved`",
+          "14",
+          "HP",
+          "Cinder Hatchets: damage per hatchet, evolved form"
+        ],
+        [
+          "`w_hatchets_cooldown_s`",
+          "(1, 1, 1, 0.8, 0.82)",
+          "s",
+          "Cinder Hatchets: cooldown, ranks 1 to 5"
+        ],
+        [
+          "`w_hatchets_cooldown_s_evolved`",
+          "0.8",
+          "s",
+          "Cinder Hatchets: cooldown, evolved form"
+        ],
+        [
+          "`w_hatchets_count`",
+          "(3, 4, 4, 4, 5)",
+          "count",
+          "Cinder Hatchets: hatchets, ranks 1 to 5"
+        ],
+        [
+          "`w_hatchets_count_evolved`",
+          "6",
+          "count",
+          "Cinder Hatchets: hatchets, evolved form"
+        ],
+        [
+          "`w_hatchets_fan_deg`",
+          "(30, 30, 30, 30, 32)",
+          "deg",
+          "Cinder Hatchets: fan width, ranks 1 to 5"
+        ],
+        [
+          "`w_hatchets_fan_deg_evolved`",
+          "40",
+          "deg",
+          "Cinder Hatchets: fan width, evolved form"
+        ],
+        [
+          "`w_hatchets_pierce`",
+          "(1, 1, 1, 1, 1)",
+          "count",
+          "Cinder Hatchets: pierce, ranks 1 to 5"
+        ],
+        [
+          "`w_hatchets_pierce_evolved`",
+          "1",
+          "count",
+          "Cinder Hatchets: pierce, evolved form"
+        ],
+        [
+          "`w_hatchets_burn`",
+          "(no, no, yes, yes, yes)",
+          "yes/no",
+          "Cinder Hatchets: burn, ranks 1 to 5"
+        ],
+        [
+          "`w_hatchets_burn_evolved`",
+          "yes",
+          "yes/no",
+          "Cinder Hatchets: burn, evolved form"
+        ],
+        [
+          "`w_hatchets_burst_share_evolved`",
+          "0.4",
+          "share of hatchet damage",
+          "Cinder Hatchets: last-hit burst, evolved form"
+        ],
+        [
+          "`w_pyre_damage`",
+          "(14, 18, 24, 25, 31)",
+          "HP",
+          "Pyre Nova: damage per ring, ranks 1 to 5"
+        ],
+        [
+          "`w_pyre_damage_evolved`",
+          "26",
+          "HP",
+          "Pyre Nova: damage per ring, evolved form"
+        ],
+        [
+          "`w_pyre_cooldown_s`",
+          "(3.2, 3.2, 3.2, 2.7, 2.7)",
+          "s",
+          "Pyre Nova: cooldown, ranks 1 to 5"
+        ],
+        [
+          "`w_pyre_cooldown_s_evolved`",
+          "2.7",
+          "s",
+          "Pyre Nova: cooldown, evolved form"
+        ],
+        [
+          "`w_pyre_radius_L`",
+          "(3, 3.2, 3.2, 3.2, 3.2)",
+          "L",
+          "Pyre Nova: ring's last radius, ranks 1 to 5"
+        ],
+        [
+          "`w_pyre_radius_L_evolved`",
+          "3.4",
+          "L",
+          "Pyre Nova: ring's last radius, evolved form"
+        ],
+        [
+          "`w_pyre_push_L`",
+          "(0.8, 0.8, 0.9, 1, 1.1)",
+          "L",
+          "Pyre Nova: push, ranks 1 to 5"
+        ],
+        [
+          "`w_pyre_push_L_evolved`",
+          "1.1",
+          "L",
+          "Pyre Nova: push, evolved form"
+        ],
+        [
+          "`w_pyre_rings_evolved`",
+          "2",
+          "count",
+          "Pyre Nova: rings, evolved form"
+        ],
+        [
+          "`w_horn_damage`",
+          "(18, 23, 30, 30, 37)",
+          "HP",
+          "Frost Horn: damage per gust, ranks 1 to 5"
+        ],
+        [
+          "`w_horn_damage_evolved`",
+          "45",
+          "HP",
+          "Frost Horn: damage per gust, evolved form"
+        ],
+        [
+          "`w_horn_cooldown_s`",
+          "(2, 2, 2, 1.6, 1.6)",
+          "s",
+          "Frost Horn: cooldown, ranks 1 to 5"
+        ],
+        [
+          "`w_horn_cooldown_s_evolved`",
+          "1.2",
+          "s",
+          "Frost Horn: cooldown, evolved form"
+        ],
+        [
+          "`w_horn_length_L`",
+          "(3, 3.2, 3.2, 3.2, 3.2)",
+          "L",
+          "Frost Horn: cone length, ranks 1 to 5"
+        ],
+        [
+          "`w_horn_length_L_evolved`",
+          "3.2",
+          "L",
+          "Frost Horn: cone length, evolved form"
+        ],
+        [
+          "`w_horn_angle_deg`",
+          "(60, 60, 60, 60, 60)",
+          "deg",
+          "Frost Horn: cone angle, ranks 1 to 5"
+        ],
+        [
+          "`w_horn_angle_deg_evolved`",
+          "80",
+          "deg",
+          "Frost Horn: cone angle, evolved form"
+        ],
+        [
+          "`w_horn_chill_stacks`",
+          "(1, 1, 1, 2, 2)",
+          "stacks",
+          "Frost Horn: chill stacks per hit, ranks 1 to 5"
+        ],
+        [
+          "`w_horn_chill_stacks_evolved`",
+          "0",
+          "stacks",
+          "Frost Horn: chill stacks per hit, evolved form"
+        ],
+        [
+          "`w_horn_freeze_evolved`",
+          "yes",
+          "yes/no",
+          "Frost Horn: freezes ordinary foes outright, evolved form"
+        ],
+        [
+          "`w_glaive_damage`",
+          "(8, 10, 13, 13, 16)",
+          "HP",
+          "Rime Glaive: damage per pass, ranks 1 to 5"
+        ],
+        [
+          "`w_glaive_damage_evolved`",
+          "25",
+          "HP",
+          "Rime Glaive: damage per pass, evolved form"
+        ],
+        [
+          "`w_glaive_cooldown_s`",
+          "(1.8, 1.7, 1.7, 1.35, 1.35)",
+          "s",
+          "Rime Glaive: cooldown, ranks 1 to 5"
+        ],
+        [
+          "`w_glaive_cooldown_s_evolved`",
+          "1.3",
+          "s",
+          "Rime Glaive: cooldown, evolved form"
+        ],
+        [
+          "`w_glaive_throw_L`",
+          "(3.8, 4.2, 4.2, 4.2, 4.2)",
+          "L",
+          "Rime Glaive: throw distance, ranks 1 to 5"
+        ],
+        [
+          "`w_glaive_throw_L_evolved`",
+          "4.2",
+          "L",
+          "Rime Glaive: throw distance, evolved form"
+        ],
+        [
+          "`w_glaive_speed_L_s`",
+          "(8, 8, 8.5, 9, 9)",
+          "L/s",
+          "Rime Glaive: glaive speed, ranks 1 to 5"
+        ],
+        [
+          "`w_glaive_speed_L_s_evolved`",
+          "9.5",
+          "L/s",
+          "Rime Glaive: glaive speed, evolved form"
+        ],
+        [
+          "`w_glaive_chill`",
+          "(no, no, yes, yes, yes)",
+          "yes/no",
+          "Rime Glaive: chill 1 stack per hit, ranks 1 to 5"
+        ],
+        [
+          "`w_glaive_chill_evolved`",
+          "yes",
+          "yes/no",
+          "Rime Glaive: chill 1 stack per hit, evolved form"
+        ],
+        [
+          "`w_glaive_count`",
+          "(1, 1, 1, 1, 1)",
+          "count",
+          "Rime Glaive: glaives, ranks 1 to 5"
+        ],
+        [
+          "`w_glaive_count_evolved`",
+          "2",
+          "count",
+          "Rime Glaive: glaives, evolved form"
+        ],
+        [
+          "`w_glaive_second_throw_L_evolved`",
+          "3",
+          "L",
+          "Rime Glaive: second glaive's throw, evolved form"
+        ],
+        [
+          "`w_bulwark_damage`",
+          "(15, 19, 21, 26, 31)",
+          "HP",
+          "Iron Bulwark: wave damage, ranks 1 to 5"
+        ],
+        [
+          "`w_bulwark_damage_evolved`",
+          "34",
+          "HP",
+          "Iron Bulwark: wave damage, evolved form"
+        ],
+        [
+          "`w_bulwark_pulse_s`",
+          "(3, 3, 2.6, 2.6, 2.6)",
+          "s",
+          "Iron Bulwark: pulse (wave without a block), ranks 1 to 5"
+        ],
+        [
+          "`w_bulwark_pulse_s_evolved`",
+          "2.2",
+          "s",
+          "Iron Bulwark: pulse (wave without a block), evolved form"
+        ],
+        [
+          "`w_bulwark_radius_L`",
+          "(2.2, 2.2, 2.2, 2.35, 2.35)",
+          "L",
+          "Iron Bulwark: wave radius, ranks 1 to 5"
+        ],
+        [
+          "`w_bulwark_radius_L_evolved`",
+          "2.6",
+          "L",
+          "Iron Bulwark: wave radius, evolved form"
+        ],
+        [
+          "`w_bulwark_push_L`",
+          "(1, 1.2, 1.2, 1.2, 1.4)",
+          "L",
+          "Iron Bulwark: push, ranks 1 to 5"
+        ],
+        [
+          "`w_bulwark_push_L_evolved`",
+          "1.4",
+          "L",
+          "Iron Bulwark: push, evolved form"
+        ],
+        [
+          "`w_bulwark_recharge_s`",
+          "(8, 8, 6, 6, 5)",
+          "s",
+          "Iron Bulwark: shield recharge after a block, ranks 1 to 5"
+        ],
+        [
+          "`w_bulwark_recharge_s_evolved`",
+          "5",
+          "s",
+          "Iron Bulwark: shield recharge after a block, evolved form"
+        ],
+        [
+          "`w_bulwark_charges`",
+          "(1, 1, 1, 1, 1)",
+          "count",
+          "Iron Bulwark: shield charges, ranks 1 to 5"
+        ],
+        [
+          "`w_bulwark_charges_evolved`",
+          "2",
+          "count",
+          "Iron Bulwark: shield charges, evolved form"
+        ],
+        [
+          "`w_bulwark_bleed`",
+          "(no, no, no, no, no)",
+          "yes/no",
+          "Iron Bulwark: wave bleeds, ranks 1 to 5"
+        ],
+        [
+          "`w_bulwark_bleed_evolved`",
+          "yes",
+          "yes/no",
+          "Iron Bulwark: wave bleeds, evolved form"
+        ],
+        [
+          "`w_snares_damage`",
+          "(11, 14, 14, 17, 17)",
+          "HP",
+          "Iron Snares: damage per snap or bite, ranks 1 to 5"
+        ],
+        [
+          "`w_snares_damage_evolved`",
+          "24",
+          "HP",
+          "Iron Snares: damage per snap or bite, evolved form"
+        ],
+        [
+          "`w_snares_cooldown_s`",
+          "(2, 2, 2.9, 2.9, 3.5)",
+          "s",
+          "Iron Snares: drop cooldown, ranks 1 to 5"
+        ],
+        [
+          "`w_snares_cooldown_s_evolved`",
+          "3",
+          "s",
+          "Iron Snares: drop cooldown, evolved form"
+        ],
+        [
+          "`w_snares_count`",
+          "(1, 1, 2, 2, 3)",
+          "count",
+          "Iron Snares: snares per drop, ranks 1 to 5"
+        ],
+        [
+          "`w_snares_count_evolved`",
+          "4",
+          "count",
+          "Iron Snares: snares per drop, evolved form"
+        ],
+        [
+          "`w_snares_snap_radius_L`",
+          "(1.2, 1.2, 1.2, 1.2, 1.2)",
+          "L",
+          "Iron Snares: snap radius, ranks 1 to 5"
+        ],
+        [
+          "`w_snares_snap_radius_L_evolved`",
+          "0.6",
+          "L",
+          "Iron Snares: snap radius, evolved form"
+        ],
+        [
+          "`w_snares_root_s`",
+          "(0.8, 1, 1, 1, 1.2)",
+          "s",
+          "Iron Snares: root, ranks 1 to 5"
+        ],
+        [
+          "`w_snares_root_s_evolved`",
+          "1.2",
+          "s",
+          "Iron Snares: root, evolved form"
+        ],
+        [
+          "`w_snares_bleed_s`",
+          "(3, 3, 3, 3.5, 3.5)",
+          "s",
+          "Iron Snares: bleed timer per stack, ranks 1 to 5"
+        ],
+        [
+          "`w_snares_bleed_s_evolved`",
+          "4",
+          "s",
+          "Iron Snares: bleed timer per stack, evolved form"
+        ],
+        [
+          "`w_snares_bites_evolved`",
+          "3",
+          "count",
+          "Iron Snares: bites per catch, evolved form"
+        ],
+        [
+          "`w_bell_damage`",
+          "(10, 10, 13, 13, 13)",
+          "HP",
+          "Thunder Bell: damage per bolt, ranks 1 to 5"
+        ],
+        [
+          "`w_bell_damage_evolved`",
+          "15",
+          "HP",
+          "Thunder Bell: damage per bolt, evolved form"
+        ],
+        [
+          "`w_bell_cooldown_s`",
+          "(1.4, 1.6, 1.6, 1.3, 1.4)",
+          "s",
+          "Thunder Bell: cooldown, ranks 1 to 5"
+        ],
+        [
+          "`w_bell_cooldown_s_evolved`",
+          "1.3",
+          "s",
+          "Thunder Bell: cooldown, evolved form"
+        ],
+        [
+          "`w_bell_count`",
+          "(2, 3, 3, 3, 4)",
+          "count",
+          "Thunder Bell: bolts per peal, ranks 1 to 5"
+        ],
+        [
+          "`w_bell_count_evolved`",
+          "5",
+          "count",
+          "Thunder Bell: bolts per peal, evolved form"
+        ],
+        [
+          "`w_bell_shock`",
+          "(no, no, yes, yes, yes)",
+          "yes/no",
+          "Thunder Bell: shock, ranks 1 to 5"
+        ],
+        [
+          "`w_bell_shock_evolved`",
+          "yes",
+          "yes/no",
+          "Thunder Bell: shock, evolved form"
+        ],
+        [
+          "`w_bell_chain_share_evolved`",
+          "0.4",
+          "share of bolt damage",
+          "Thunder Bell: chain jump damage, evolved form"
+        ],
+        [
+          "`w_runestones_damage`",
+          "(8, 8, 11, 11, 12)",
+          "HP",
+          "Rune Stones: damage per hit, ranks 1 to 5"
+        ],
+        [
+          "`w_runestones_damage_evolved`",
+          "14",
+          "HP",
+          "Rune Stones: damage per hit, evolved form"
+        ],
+        [
+          "`w_runestones_cooldown_s`",
+          "(1.3, 1.95, 2, 1.6, 1.55)",
+          "s",
+          "Rune Stones: cooldown, ranks 1 to 5"
+        ],
+        [
+          "`w_runestones_cooldown_s_evolved`",
+          "1.55",
+          "s",
+          "Rune Stones: cooldown, evolved form"
+        ],
+        [
+          "`w_runestones_count`",
+          "(1, 2, 2, 2, 2)",
+          "count",
+          "Rune Stones: stones per cast, ranks 1 to 5"
+        ],
+        [
+          "`w_runestones_count_evolved`",
+          "3",
+          "count",
+          "Rune Stones: stones per cast, evolved form"
+        ],
+        [
+          "`w_runestones_bounces`",
+          "(3, 3, 3, 3, 4)",
+          "count",
+          "Rune Stones: foe bounces per stone, ranks 1 to 5"
+        ],
+        [
+          "`w_runestones_bounces_evolved`",
+          "5",
+          "count",
+          "Rune Stones: foe bounces per stone, evolved form"
+        ],
+        [
+          "`w_runestones_speed_L_s`",
+          "(7, 7, 7, 7.5, 7.5)",
+          "L/s",
+          "Rune Stones: stone speed, ranks 1 to 5"
+        ],
+        [
+          "`w_runestones_speed_L_s_evolved`",
+          "8",
+          "L/s",
+          "Rune Stones: stone speed, evolved form"
+        ],
+        [
+          "`w_runestones_shock`",
+          "(no, no, no, no, no)",
+          "yes/no",
+          "Rune Stones: shock, ranks 1 to 5"
+        ],
+        [
+          "`w_runestones_shock_evolved`",
+          "yes",
+          "yes/no",
+          "Rune Stones: shock, evolved form"
+        ],
+        [
+          "`w_falcons_damage`",
+          "(20, 20, 20, 25, 25)",
+          "HP",
+          "Storm Falcons: damage per dive, ranks 1 to 5"
+        ],
+        [
+          "`w_falcons_damage_evolved`",
+          "24",
+          "HP",
+          "Storm Falcons: damage per dive, evolved form"
+        ],
+        [
+          "`w_falcons_dive_s`",
+          "(1.4, 2.1, 1.65, 1.65, 2)",
+          "s",
+          "Storm Falcons: each falcon's dive cooldown, ranks 1 to 5"
+        ],
+        [
+          "`w_falcons_dive_s_evolved`",
+          "2",
+          "s",
+          "Storm Falcons: each falcon's dive cooldown, evolved form"
+        ],
+        [
+          "`w_falcons_count`",
+          "(1, 2, 2, 2, 3)",
+          "count",
+          "Storm Falcons: falcons, ranks 1 to 5"
+        ],
+        [
+          "`w_falcons_count_evolved`",
+          "4",
+          "count",
+          "Storm Falcons: falcons, evolved form"
+        ],
+        [
+          "`w_falcons_shock`",
+          "(no, no, yes, yes, yes)",
+          "yes/no",
+          "Storm Falcons: shock, ranks 1 to 5"
+        ],
+        [
+          "`w_falcons_shock_evolved`",
+          "yes",
+          "yes/no",
+          "Storm Falcons: shock, evolved form"
+        ],
+        [
+          "`w_falcons_bolt_share_evolved`",
+          "0.33",
+          "share of dive damage",
+          "Storm Falcons: lightning per dive, evolved form"
+        ],
+        [
+          "`w_censer_damage`",
+          "(3, 4, 4, 5, 6)",
+          "HP",
+          "Censer: damage per tick, ranks 1 to 5"
+        ],
+        [
+          "`w_censer_damage_evolved`",
+          "7",
+          "HP",
+          "Censer: damage per tick, evolved form"
+        ],
+        [
+          "`w_censer_tick_s`",
+          "(1, 1, 0.8, 0.8, 0.8)",
+          "s",
+          "Censer: tick, ranks 1 to 5"
+        ],
+        [
+          "`w_censer_tick_s_evolved`",
+          "0.55",
+          "s",
+          "Censer: tick, evolved form"
+        ],
+        [
+          "`w_censer_radius_L`",
+          "(1.4, 1.45, 1.45, 1.45, 1.5)",
+          "L",
+          "Censer: smoke radius, ranks 1 to 5"
+        ],
+        [
+          "`w_censer_radius_L_evolved`",
+          "1.7",
+          "L",
+          "Censer: smoke radius, evolved form"
+        ],
+        [
+          "`w_censer_smite`",
+          "(no, no, yes, yes, yes)",
+          "yes/no",
+          "Censer: smite, ranks 1 to 5"
+        ],
+        [
+          "`w_censer_smite_evolved`",
+          "yes",
+          "yes/no",
+          "Censer: smite, evolved form"
+        ],
+        [
+          "`w_censer_heal_per_kill_evolved`",
+          "0.5",
+          "HP per kill",
+          "Censer: heal per kill, evolved form"
+        ],
+        [
+          "`w_ray_damage`",
+          "(17, 22, 28, 30, 38)",
+          "HP",
+          "Saint's Ray: damage per pass, ranks 1 to 5"
+        ],
+        [
+          "`w_ray_damage_evolved`",
+          "28",
+          "HP",
+          "Saint's Ray: damage per pass, evolved form"
+        ],
+        [
+          "`w_ray_cooldown_s`",
+          "(2.8, 2.8, 2.8, 2.4, 2.4)",
+          "s",
+          "Saint's Ray: cooldown, ranks 1 to 5"
+        ],
+        [
+          "`w_ray_cooldown_s_evolved`",
+          "2.2",
+          "s",
+          "Saint's Ray: cooldown, evolved form"
+        ],
+        [
+          "`w_ray_sweep_s`",
+          "(1.6, 1.6, 1.6, 1.2, 1.2)",
+          "s",
+          "Saint's Ray: full circle takes, ranks 1 to 5"
+        ],
+        [
+          "`w_ray_sweep_s_evolved`",
+          "1.2",
+          "s",
+          "Saint's Ray: full circle takes, evolved form"
+        ],
+        [
+          "`w_ray_length_L`",
+          "(4, 4.2, 4.2, 4.2, 4.2)",
+          "L",
+          "Saint's Ray: beam length, ranks 1 to 5"
+        ],
+        [
+          "`w_ray_length_L_evolved`",
+          "4.7",
+          "L",
+          "Saint's Ray: beam length, evolved form"
+        ],
+        [
+          "`w_ray_smite`",
+          "(no, no, yes, yes, yes)",
+          "yes/no",
+          "Saint's Ray: smite, ranks 1 to 5"
+        ],
+        [
+          "`w_ray_smite_evolved`",
+          "yes",
+          "yes/no",
+          "Saint's Ray: smite, evolved form"
+        ],
+        [
+          "`w_ray_beams`",
+          "(1, 1, 1, 1, 1)",
+          "count",
+          "Saint's Ray: beams, ranks 1 to 5"
+        ],
+        [
+          "`w_ray_beams_evolved`",
+          "2",
+          "count",
+          "Saint's Ray: beams, evolved form"
+        ],
+        [
+          "`w_curse_damage`",
+          "(10, 13, 16, 16, 19)",
+          "HP",
+          "Blight Curse: damage per strike, ranks 1 to 5"
+        ],
+        [
+          "`w_curse_damage_evolved`",
+          "32",
+          "HP",
+          "Blight Curse: damage per strike, evolved form"
+        ],
+        [
+          "`w_curse_cooldown_s`",
+          "(1.65, 1.6, 1.6, 1.25, 1.25)",
+          "s",
+          "Blight Curse: cooldown, ranks 1 to 5"
+        ],
+        [
+          "`w_curse_cooldown_s_evolved`",
+          "1.2",
+          "s",
+          "Blight Curse: cooldown, evolved form"
+        ],
+        [
+          "`w_curse_jumps`",
+          "(3, 3, 4, 4, 4)",
+          "count",
+          "Blight Curse: jumps, ranks 1 to 5"
+        ],
+        [
+          "`w_curse_jumps_evolved`",
+          "4",
+          "count",
+          "Blight Curse: jumps, evolved form"
+        ],
+        [
+          "`w_curse_rot_s`",
+          "(3, 3, 3.5, 3.5, 4)",
+          "s",
+          "Blight Curse: rot timer, ranks 1 to 5"
+        ],
+        [
+          "`w_curse_rot_s_evolved`",
+          "4",
+          "s",
+          "Blight Curse: rot timer, evolved form"
+        ],
+        [
+          "`w_curse_pestilence_share_evolved`",
+          "0.4",
+          "share of curse damage",
+          "Blight Curse: pestilence burst damage, evolved form"
+        ],
+        [
+          "`w_mire_damage`",
+          "(1.5, 2, 1.4, 1.6, 1.4)",
+          "HP",
+          "Plague Mire: damage per tick, ranks 1 to 5"
+        ],
+        [
+          "`w_mire_damage_evolved`",
+          "1.6",
+          "HP",
+          "Plague Mire: damage per tick, evolved form"
+        ],
+        [
+          "`w_mire_cooldown_s`",
+          "(3, 3, 3, 3, 3)",
+          "s",
+          "Plague Mire: cooldown, ranks 1 to 5"
+        ],
+        [
+          "`w_mire_cooldown_s_evolved`",
+          "3",
+          "s",
+          "Plague Mire: cooldown, evolved form"
+        ],
+        [
+          "`w_mire_count`",
+          "(1, 1, 2, 2, 3)",
+          "count",
+          "Plague Mire: pools per cast, ranks 1 to 5"
+        ],
+        [
+          "`w_mire_count_evolved`",
+          "4",
+          "count",
+          "Plague Mire: pools per cast, evolved form"
+        ],
+        [
+          "`w_mire_radius_L`",
+          "(1.2, 1.2, 1.2, 1.25, 1.25)",
+          "L",
+          "Plague Mire: pool radius, ranks 1 to 5"
+        ],
+        [
+          "`w_mire_radius_L_evolved`",
+          "1.4",
+          "L",
+          "Plague Mire: pool radius, evolved form"
+        ],
+        [
+          "`w_mire_life_s`",
+          "(3, 3, 3, 3.5, 3.5)",
+          "s",
+          "Plague Mire: pool life, ranks 1 to 5"
+        ],
+        [
+          "`w_mire_life_s_evolved`",
+          "4",
+          "s",
+          "Plague Mire: pool life, evolved form"
+        ],
+        [
+          "`w_mire_spread_L_evolved`",
+          "0.4",
+          "L",
+          "Plague Mire: growth over its life, evolved form"
+        ],
+        [
+          "`f_unbroken_jab_damage`",
+          "30",
+          "HP",
+          "Unbroken Charge: jab damage"
+        ],
+        [
+          "`f_unbroken_couch_damage`",
+          "42",
+          "HP",
+          "Unbroken Charge: couched thrust damage"
+        ],
+        [
+          "`f_unbroken_cooldown_s`",
+          "1.1",
+          "s",
+          "Unbroken Charge: lance cooldown, start to start"
+        ],
+        [
+          "`f_unbroken_couch_s`",
+          "0.5",
+          "s",
+          "Unbroken Charge: straight riding before the next thrust is couched"
+        ],
+        [
+          "`f_unbroken_couch_length_L`",
+          "6",
+          "L",
+          "Unbroken Charge: couched lane length, pierce all, 0.6 L wide"
+        ],
+        [
+          "`f_unbroken_wave_damage`",
+          "18",
+          "HP",
+          "Unbroken Charge: wave damage, once per lance attack that hits"
+        ],
+        [
+          "`f_unbroken_wave_radius_L`",
+          "2.6",
+          "L",
+          "Unbroken Charge: wave radius"
+        ],
+        [
+          "`f_unbroken_wave_push_L`",
+          "1.2",
+          "L",
+          "Unbroken Charge: wave push"
+        ],
+        [
+          "`f_unbroken_block_every_s`",
+          "1.5",
+          "s",
+          "Unbroken Charge: while couched, the shield blocks one enemy hit at most this often"
+        ],
+        [
+          "`f_unbroken_far_share`",
+          "0.5",
+          "share",
+          "Unbroken Charge: damage share past 4.5 L along the couched lane"
+        ],
+        [
+          "`f_stormward_snap_damage`",
+          "14",
+          "HP",
+          "Stormward Snares: snap damage"
+        ],
+        [
+          "`f_stormward_bolt_damage`",
+          "34",
+          "HP",
+          "Stormward Snares: bolt damage on the snared spot, strike radius 0.35 L"
+        ],
+        [
+          "`f_stormward_cooldown_s`",
+          "2.4",
+          "s",
+          "Stormward Snares: drop cooldown"
+        ],
+        [
+          "`f_stormward_count`",
+          "3",
+          "count",
+          "Stormward Snares: snares per drop, in a line behind the knight 0.8 L then every 0.9 L"
+        ],
+        [
+          "`f_stormward_snap_radius_L`",
+          "1.2",
+          "L",
+          "Stormward Snares: snap radius"
+        ],
+        [
+          "`f_stormward_root_s`",
+          "1.2",
+          "s",
+          "Stormward Snares: root on a snap"
+        ],
+        [
+          "`f_stormward_jumps`",
+          "2",
+          "count",
+          "Stormward Snares: bolt jumps after the first strike"
+        ],
+        [
+          "`f_stormward_jump_share`",
+          "0.7",
+          "share",
+          "Stormward Snares: jump damage as a share of bolt damage"
+        ],
+        [
+          "`f_stormward_jump_range_L`",
+          "2.5",
+          "L",
+          "Stormward Snares: each jump's reach from the last foe"
+        ],
+        [
+          "`f_frostfire_damage`",
+          "48",
+          "HP",
+          "Frostfire Maelstrom: damage per ring, ice and fire alike"
+        ],
+        [
+          "`f_frostfire_cooldown_s`",
+          "2.4",
+          "s",
+          "Frostfire Maelstrom: cooldown, start of ice ring to the next"
+        ],
+        [
+          "`f_frostfire_radius_L`",
+          "2.9",
+          "L",
+          "Frostfire Maelstrom: rings' last radius, grown in 0.6 s"
+        ],
+        [
+          "`f_frostfire_fire_delay_s`",
+          "0.6",
+          "s",
+          "Frostfire Maelstrom: fire ring starts this long after the ice ring"
+        ],
+        [
+          "`f_frostfire_shatter_mult`",
+          "1.5",
+          "x",
+          "Frostfire Maelstrom: fire ring damage on a foe still Frozen"
+        ],
+        [
+          "`f_frostfire_push_L`",
+          "0.8",
+          "L",
+          "Frostfire Maelstrom: fire ring push"
+        ],
+        [
+          "`f_wildhunt_falcons`",
+          "3",
+          "count",
+          "The Wild Hunt: falcons"
+        ],
+        [
+          "`f_wildhunt_falcon_damage`",
+          "26",
+          "HP",
+          "The Wild Hunt: damage per dive"
+        ],
+        [
+          "`f_wildhunt_dive_s`",
+          "2",
+          "s",
+          "The Wild Hunt: each falcon's dive cooldown"
+        ],
+        [
+          "`f_wildhunt_arrows`",
+          "2",
+          "count",
+          "The Wild Hunt: arrows per volley"
+        ],
+        [
+          "`f_wildhunt_arrow_damage`",
+          "22",
+          "HP",
+          "The Wild Hunt: damage per arrow"
+        ],
+        [
+          "`f_wildhunt_arrow_cooldown_s`",
+          "0.7",
+          "s",
+          "The Wild Hunt: volley cooldown"
+        ],
+        [
+          "`f_wildhunt_pierce`",
+          "3",
+          "count",
+          "The Wild Hunt: arrow pierce"
+        ],
+        [
+          "`f_wildhunt_mark_s`",
+          "4",
+          "s",
+          "The Wild Hunt: a dive marks its target this long"
+        ],
+        [
+          "`f_wildhunt_arrow_speed_L_s`",
+          "16",
+          "L/s",
+          "The Wild Hunt: arrow speed"
+        ],
+        [
+          "`f_wildhunt_chill_stacks`",
+          "1",
+          "stacks",
+          "The Wild Hunt: Chill stacks per arrow hit"
+        ],
+        [
+          "`f_wildhunt_turn_deg_s`",
+          "360",
+          "deg/s",
+          "The Wild Hunt: arrow homing turn rate"
+        ],
+        [
+          "`f_cathedral_smoke_damage`",
+          "6",
+          "HP",
+          "Cathedral of Dawn: smoke damage per tick"
+        ],
+        [
+          "`f_cathedral_tick_s`",
+          "0.25",
+          "s",
+          "Cathedral of Dawn: smoke tick"
+        ],
+        [
+          "`f_cathedral_smoke_radius_L`",
+          "1.2",
+          "L",
+          "Cathedral of Dawn: smoke radius"
+        ],
+        [
+          "`f_cathedral_beams`",
+          "6",
+          "count",
+          "Cathedral of Dawn: beams in the star"
+        ],
+        [
+          "`f_cathedral_beam_length_L`",
+          "4.5",
+          "L",
+          "Cathedral of Dawn: beam length"
+        ],
+        [
+          "`f_cathedral_beam_damage`",
+          "12",
+          "HP",
+          "Cathedral of Dawn: beam damage per flash on each foe crossed"
+        ],
+        [
+          "`f_cathedral_beam_cooldown_s`",
+          "1",
+          "s",
+          "Cathedral of Dawn: star flash cooldown"
+        ],
+        [
+          "`f_cathedral_beam_width_L`",
+          "0.5",
+          "L",
+          "Cathedral of Dawn: beam width"
+        ],
+        [
+          "`f_cathedral_beam_step_deg`",
+          "60",
+          "deg",
+          "Cathedral of Dawn: angle between beams, first on the facing"
+        ],
+        [
+          "`f_comet_comet_damage`",
+          "16",
+          "HP",
+          "Comet Flail: comet damage per hit, with Burn and Rot"
+        ],
+        [
+          "`f_comet_blast_damage`",
+          "18",
+          "HP",
+          "Comet Flail: fireball blast damage, once per full circle"
+        ],
+        [
+          "`f_comet_period_s`",
+          "1",
+          "s",
+          "Comet Flail: one full circle"
+        ],
+        [
+          "`f_comet_chain_L`",
+          "2.1",
+          "L",
+          "Comet Flail: chain, comet centre from the knight"
+        ],
+        [
+          "`f_comet_blast_radius_L`",
+          "1.3",
+          "L",
+          "Comet Flail: fireball blast radius"
+        ],
+        [
+          "`f_comet_push_L`",
+          "0.8",
+          "L",
+          "Comet Flail: fireball push"
+        ],
+        [
+          "`f_comet_comet_radius_L`",
+          "0.5",
+          "L",
+          "Comet Flail: comet radius"
+        ]
+      ],
+      "section": [
+        "BALANCE-weapons: every number for the 18 weapons, 18 evolved forms and 6 fusions",
+        "Settings introduced in this file"
+      ]
+    }
+  ]
+}

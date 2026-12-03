@@ -1,0 +1,5560 @@
+{
+  "columns": {
+    "cues": [
+      "id",
+      "group",
+      "name",
+      "plays_when",
+      "sounds_like",
+      "length_s",
+      "loop",
+      "takes",
+      "tier",
+      "check",
+      "from_rows",
+      "old_cue"
+    ],
+    "music": [
+      "id",
+      "where",
+      "mood",
+      "tempo_bpm",
+      "instruments",
+      "kind",
+      "beside"
+    ]
+  },
+  "cues": {
+    "A001": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1260
+    },
+    "A002": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1261
+    },
+    "A003": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1262
+    },
+    "A004": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1263
+    },
+    "A005": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1264
+    },
+    "A006": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1265
+    },
+    "A007": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1266
+    },
+    "A008": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1267
+    },
+    "A009": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1268
+    },
+    "A010": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1269
+    },
+    "A011": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1270
+    },
+    "A012": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1271
+    },
+    "A013": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1272
+    },
+    "A014": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1273
+    },
+    "A015": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1274
+    },
+    "A016": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1275
+    },
+    "A017": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1276
+    },
+    "A018": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1277
+    },
+    "A019": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1278
+    },
+    "A020": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1279
+    },
+    "A021": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1280
+    },
+    "A022": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1281
+    },
+    "A023": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1282
+    },
+    "A024": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1283
+    },
+    "A025": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1284
+    },
+    "A026": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1285
+    },
+    "A027": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1286
+    },
+    "A028": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1287
+    },
+    "A029": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1288
+    },
+    "A030": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1289
+    },
+    "A031": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1290
+    },
+    "A032": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1291
+    },
+    "A033": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1292
+    },
+    "A034": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1293
+    },
+    "A035": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1294
+    },
+    "A036": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1295
+    },
+    "A037": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1296
+    },
+    "A038": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1297
+    },
+    "A039": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1298
+    },
+    "A040": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1299
+    },
+    "A041": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1300
+    },
+    "A042": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1301
+    },
+    "A043": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1302
+    },
+    "A044": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1303
+    },
+    "A045": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1304
+    },
+    "A046": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1305
+    },
+    "A047": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1306
+    },
+    "A048": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1307
+    },
+    "A049": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1308
+    },
+    "A050": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1309
+    },
+    "A051": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1310
+    },
+    "A052": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1311
+    },
+    "A053": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1312
+    },
+    "A054": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1313
+    },
+    "A055": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1314
+    },
+    "A056": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1315
+    },
+    "A057": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1316
+    },
+    "A058": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1317
+    },
+    "A059": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1318
+    },
+    "A060": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1319
+    },
+    "A061": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1320
+    },
+    "A062": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1321
+    },
+    "A063": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1322
+    },
+    "A064": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1323
+    },
+    "A065": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1324
+    },
+    "B001": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 313
+    },
+    "B002": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 314
+    },
+    "B003": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 315
+    },
+    "B004": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 316
+    },
+    "B005": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 317
+    },
+    "B006": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 318
+    },
+    "B007": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 319
+    },
+    "B008": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 320
+    },
+    "B009": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 321
+    },
+    "B010": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 322
+    },
+    "B011": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 323
+    },
+    "B012": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 324
+    },
+    "B013": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 325
+    },
+    "B014": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 326
+    },
+    "B015": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 327
+    },
+    "B016": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 328
+    },
+    "B017": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 329
+    },
+    "B018": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 330
+    },
+    "B019": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 331
+    },
+    "B020": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 332
+    },
+    "B021": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 333
+    },
+    "B022": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 334
+    },
+    "B023": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 335
+    },
+    "B024": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 336
+    },
+    "B025": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 337
+    },
+    "B026": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 338
+    },
+    "B027": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 339
+    },
+    "B028": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 340
+    },
+    "B029": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 341
+    },
+    "B030": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 342
+    },
+    "B031": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 343
+    },
+    "B032": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 344
+    },
+    "B033": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 345
+    },
+    "B034": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 346
+    },
+    "B035": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 347
+    },
+    "B036": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 348
+    },
+    "B037": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 349
+    },
+    "B038": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 350
+    },
+    "B039": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 351
+    },
+    "B040": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 352
+    },
+    "B041": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 353
+    },
+    "B042": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 354
+    },
+    "B043": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 355
+    },
+    "B044": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 356
+    },
+    "B045": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 357
+    },
+    "B046": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 358
+    },
+    "B047": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 359
+    },
+    "B048": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 360
+    },
+    "B049": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 361
+    },
+    "B050": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 362
+    },
+    "B051": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 363
+    },
+    "B052": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 364
+    },
+    "B053": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 365
+    },
+    "B054": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 366
+    },
+    "B055": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 367
+    },
+    "B056": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 368
+    },
+    "B057": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 369
+    },
+    "B058": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 370
+    },
+    "B059": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 371
+    },
+    "B060": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 372
+    },
+    "B061": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 373
+    },
+    "B062": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 374
+    },
+    "B063": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 375
+    },
+    "B064": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 376
+    },
+    "B065": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 377
+    },
+    "B066": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 378
+    },
+    "B067": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 379
+    },
+    "B068": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 380
+    },
+    "B069": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 381
+    },
+    "B070": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 382
+    },
+    "B071": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 383
+    },
+    "B072": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 384
+    },
+    "B073": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 385
+    },
+    "B074": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 386
+    },
+    "B075": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 387
+    },
+    "B076": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 388
+    },
+    "B077": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 389
+    },
+    "B078": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 390
+    },
+    "B079": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 391
+    },
+    "B080": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 392
+    },
+    "B081": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 393
+    },
+    "B082": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 394
+    },
+    "B083": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 395
+    },
+    "B084": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 396
+    },
+    "B085": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 397
+    },
+    "B086": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 398
+    },
+    "B087": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 399
+    },
+    "B088": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 400
+    },
+    "B089": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 401
+    },
+    "B090": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 402
+    },
+    "B091": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 403
+    },
+    "B092": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 404
+    },
+    "B093": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 405
+    },
+    "B094": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 406
+    },
+    "B095": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 407
+    },
+    "B096": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 408
+    },
+    "B097": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 409
+    },
+    "B098": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 410
+    },
+    "B099": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 411
+    },
+    "B100": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 412
+    },
+    "B101": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 413
+    },
+    "B102": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 414
+    },
+    "B103": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 415
+    },
+    "B104": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 416
+    },
+    "B105": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 417
+    },
+    "B106": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 418
+    },
+    "B107": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 419
+    },
+    "B108": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 420
+    },
+    "B109": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 421
+    },
+    "B110": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 422
+    },
+    "B111": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 423
+    },
+    "B112": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 424
+    },
+    "B113": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 425
+    },
+    "B114": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 426
+    },
+    "B115": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 427
+    },
+    "B116": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 428
+    },
+    "B117": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 429
+    },
+    "B118": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 430
+    },
+    "B119": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 431
+    },
+    "B120": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 432
+    },
+    "B121": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 433
+    },
+    "B122": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 434
+    },
+    "B123": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 435
+    },
+    "B124": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 436
+    },
+    "B125": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 437
+    },
+    "B126": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 438
+    },
+    "B127": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 439
+    },
+    "B128": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 440
+    },
+    "B129": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 441
+    },
+    "B130": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 442
+    },
+    "B131": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 443
+    },
+    "B132": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 444
+    },
+    "B133": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 445
+    },
+    "B134": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 446
+    },
+    "B135": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 447
+    },
+    "B136": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 448
+    },
+    "B137": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 449
+    },
+    "B138": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 450
+    },
+    "B139": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 451
+    },
+    "B140": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 452
+    },
+    "B141": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 453
+    },
+    "B142": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 454
+    },
+    "B143": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 455
+    },
+    "B144": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 456
+    },
+    "B145": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 457
+    },
+    "B146": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 458
+    },
+    "B147": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 459
+    },
+    "B148": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 460
+    },
+    "B149": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 461
+    },
+    "B150": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 462
+    },
+    "B151": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 463
+    },
+    "B152": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 464
+    },
+    "B153": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 465
+    },
+    "B154": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 466
+    },
+    "B155": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 467
+    },
+    "B156": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 468
+    },
+    "B157": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 469
+    },
+    "B158": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 470
+    },
+    "B159": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 471
+    },
+    "B160": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 472
+    },
+    "B161": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 473
+    },
+    "B162": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 474
+    },
+    "B163": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 475
+    },
+    "B164": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 476
+    },
+    "B165": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 477
+    },
+    "B166": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 478
+    },
+    "B167": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 479
+    },
+    "B168": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 480
+    },
+    "B169": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 481
+    },
+    "B170": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 482
+    },
+    "B171": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 483
+    },
+    "B172": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 484
+    },
+    "B173": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 485
+    },
+    "B174": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 486
+    },
+    "B175": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 487
+    },
+    "B176": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 488
+    },
+    "B177": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 489
+    },
+    "B178": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 490
+    },
+    "B179": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 491
+    },
+    "B180": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 492
+    },
+    "B181": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 493
+    },
+    "B182": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 494
+    },
+    "B183": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 495
+    },
+    "B184": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 496
+    },
+    "B185": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 497
+    },
+    "B186": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 498
+    },
+    "B187": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 499
+    },
+    "B188": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 500
+    },
+    "B189": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 501
+    },
+    "B190": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 502
+    },
+    "B191": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 503
+    },
+    "B192": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 504
+    },
+    "B193": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 505
+    },
+    "B194": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 506
+    },
+    "B195": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 507
+    },
+    "B196": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 508
+    },
+    "B197": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 509
+    },
+    "B198": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 510
+    },
+    "B199": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 511
+    },
+    "B200": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 512
+    },
+    "B201": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 513
+    },
+    "B202": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 514
+    },
+    "B203": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 515
+    },
+    "B204": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 516
+    },
+    "B205": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 517
+    },
+    "B206": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 518
+    },
+    "B207": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 519
+    },
+    "B208": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 520
+    },
+    "B209": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 521
+    },
+    "B210": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 522
+    },
+    "B211": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 523
+    },
+    "B212": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 524
+    },
+    "B213": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 525
+    },
+    "B214": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 526
+    },
+    "B215": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 527
+    },
+    "B216": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 528
+    },
+    "B217": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 529
+    },
+    "B218": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 530
+    },
+    "B219": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 531
+    },
+    "B220": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 532
+    },
+    "B221": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 533
+    },
+    "B222": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 534
+    },
+    "B223": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 535
+    },
+    "B224": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 536
+    },
+    "B225": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 537
+    },
+    "B226": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 538
+    },
+    "B227": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 539
+    },
+    "B228": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 540
+    },
+    "B229": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 541
+    },
+    "B230": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 542
+    },
+    "B231": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 543
+    },
+    "B232": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 544
+    },
+    "B233": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 545
+    },
+    "B234": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 546
+    },
+    "B235": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 547
+    },
+    "B236": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 548
+    },
+    "B237": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 549
+    },
+    "B238": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 550
+    },
+    "B239": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 551
+    },
+    "B240": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 552
+    },
+    "B241": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 553
+    },
+    "B242": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 554
+    },
+    "B243": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 555
+    },
+    "B244": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 556
+    },
+    "B245": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 557
+    },
+    "B246": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 558
+    },
+    "B247": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 559
+    },
+    "B248": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 560
+    },
+    "B249": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 561
+    },
+    "B250": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 562
+    },
+    "B251": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 563
+    },
+    "B252": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 564
+    },
+    "B253": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 565
+    },
+    "B254": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 566
+    },
+    "B255": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 567
+    },
+    "B256": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 568
+    },
+    "B257": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 569
+    },
+    "B258": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 570
+    },
+    "B259": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 571
+    },
+    "B260": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 572
+    },
+    "B261": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 573
+    },
+    "B262": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 574
+    },
+    "B263": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 575
+    },
+    "B264": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 576
+    },
+    "B265": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 577
+    },
+    "B266": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 578
+    },
+    "B267": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 579
+    },
+    "B268": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 580
+    },
+    "B269": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 581
+    },
+    "B270": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 582
+    },
+    "B271": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 583
+    },
+    "B272": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 584
+    },
+    "B273": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 585
+    },
+    "B274": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 586
+    },
+    "B275": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 587
+    },
+    "B276": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 588
+    },
+    "B277": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 589
+    },
+    "B278": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 590
+    },
+    "B279": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 591
+    },
+    "B280": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 592
+    },
+    "B281": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 593
+    },
+    "B282": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 594
+    },
+    "B283": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 595
+    },
+    "B284": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 596
+    },
+    "B285": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 597
+    },
+    "B286": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 598
+    },
+    "B287": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 599
+    },
+    "B288": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 600
+    },
+    "B289": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 601
+    },
+    "B290": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 602
+    },
+    "B291": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 603
+    },
+    "B292": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 604
+    },
+    "B293": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 605
+    },
+    "B294": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 606
+    },
+    "B295": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 607
+    },
+    "B296": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 608
+    },
+    "B297": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 609
+    },
+    "B298": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 610
+    },
+    "B299": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 611
+    },
+    "B300": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 612
+    },
+    "B301": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 613
+    },
+    "B302": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 614
+    },
+    "B303": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 615
+    },
+    "B304": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 616
+    },
+    "B305": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 617
+    },
+    "B306": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 618
+    },
+    "B307": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 619
+    },
+    "B308": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 620
+    },
+    "B309": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 621
+    },
+    "B310": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 622
+    },
+    "B311": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 623
+    },
+    "B312": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 624
+    },
+    "B313": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 625
+    },
+    "B314": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 626
+    },
+    "B315": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 627
+    },
+    "B316": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 628
+    },
+    "B317": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 629
+    },
+    "B318": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 630
+    },
+    "B319": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 631
+    },
+    "B320": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 632
+    },
+    "B321": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 633
+    },
+    "B322": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 634
+    },
+    "B323": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 635
+    },
+    "B324": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 636
+    },
+    "B325": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 637
+    },
+    "B326": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 638
+    },
+    "B327": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 639
+    },
+    "B328": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 640
+    },
+    "B329": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 641
+    },
+    "B330": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 642
+    },
+    "B331": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 643
+    },
+    "B332": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 644
+    },
+    "B333": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 645
+    },
+    "B334": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 646
+    },
+    "B335": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 647
+    },
+    "B336": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 648
+    },
+    "B337": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 649
+    },
+    "B338": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 650
+    },
+    "B339": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 651
+    },
+    "B340": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 652
+    },
+    "B341": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 653
+    },
+    "B342": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 654
+    },
+    "B343": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 655
+    },
+    "B344": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 656
+    },
+    "B345": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 657
+    },
+    "B346": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 658
+    },
+    "B347": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 659
+    },
+    "B348": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 660
+    },
+    "B349": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 661
+    },
+    "B350": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 662
+    },
+    "B351": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 663
+    },
+    "B352": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 664
+    },
+    "B353": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 665
+    },
+    "B354": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 666
+    },
+    "B355": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 667
+    },
+    "B356": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 668
+    },
+    "B357": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 669
+    },
+    "B358": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 670
+    },
+    "B359": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 671
+    },
+    "B360": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 672
+    },
+    "B361": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 673
+    },
+    "B362": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 674
+    },
+    "B363": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 675
+    },
+    "B364": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 676
+    },
+    "B365": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 677
+    },
+    "B366": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 678
+    },
+    "B367": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 679
+    },
+    "B368": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 680
+    },
+    "B369": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 681
+    },
+    "B370": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 682
+    },
+    "B371": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 683
+    },
+    "B372": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 684
+    },
+    "B373": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 685
+    },
+    "B374": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 686
+    },
+    "B375": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 687
+    },
+    "B376": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 688
+    },
+    "B377": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 689
+    },
+    "B378": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 690
+    },
+    "B379": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 691
+    },
+    "B380": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 692
+    },
+    "B381": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 693
+    },
+    "B382": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 694
+    },
+    "B383": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 695
+    },
+    "B384": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 696
+    },
+    "B385": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 697
+    },
+    "B386": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 698
+    },
+    "B387": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 699
+    },
+    "B388": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 700
+    },
+    "B389": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 701
+    },
+    "B390": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 702
+    },
+    "B391": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 703
+    },
+    "B392": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 704
+    },
+    "B393": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 705
+    },
+    "B394": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 706
+    },
+    "B395": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 707
+    },
+    "B396": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 708
+    },
+    "B397": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 709
+    },
+    "B398": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 710
+    },
+    "B399": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 711
+    },
+    "B400": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 712
+    },
+    "B401": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 713
+    },
+    "B402": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 714
+    },
+    "B403": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 715
+    },
+    "B404": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 716
+    },
+    "B405": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 717
+    },
+    "B406": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 718
+    },
+    "B407": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 719
+    },
+    "B408": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 720
+    },
+    "B409": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 721
+    },
+    "B410": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 722
+    },
+    "B411": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 723
+    },
+    "B412": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 724
+    },
+    "B413": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 725
+    },
+    "B414": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 726
+    },
+    "B415": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 727
+    },
+    "B416": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 728
+    },
+    "B417": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 729
+    },
+    "B418": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 730
+    },
+    "B419": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 731
+    },
+    "B420": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 732
+    },
+    "B421": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 733
+    },
+    "B422": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 734
+    },
+    "B423": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 735
+    },
+    "B424": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 736
+    },
+    "B425": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 737
+    },
+    "B426": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 738
+    },
+    "B427": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 739
+    },
+    "B428": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 740
+    },
+    "B429": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 741
+    },
+    "B430": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 742
+    },
+    "B431": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 743
+    },
+    "B432": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 744
+    },
+    "B433": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 745
+    },
+    "B434": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 746
+    },
+    "B435": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 747
+    },
+    "B436": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 748
+    },
+    "B437": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 749
+    },
+    "B438": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 750
+    },
+    "B439": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 751
+    },
+    "B440": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 752
+    },
+    "B441": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 753
+    },
+    "B442": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 754
+    },
+    "B443": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 755
+    },
+    "B444": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 756
+    },
+    "B445": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 757
+    },
+    "B446": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 758
+    },
+    "B447": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 759
+    },
+    "B448": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 760
+    },
+    "B449": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 761
+    },
+    "B450": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 762
+    },
+    "B451": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 763
+    },
+    "B452": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 764
+    },
+    "B453": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 765
+    },
+    "B454": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 766
+    },
+    "B455": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 767
+    },
+    "B456": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 768
+    },
+    "B457": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 769
+    },
+    "B458": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 770
+    },
+    "B459": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 771
+    },
+    "B460": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 772
+    },
+    "B461": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 773
+    },
+    "B462": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 774
+    },
+    "B463": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 775
+    },
+    "B464": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 776
+    },
+    "B465": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 777
+    },
+    "B466": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 778
+    },
+    "B467": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 779
+    },
+    "B468": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 780
+    },
+    "B469": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 781
+    },
+    "B470": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 782
+    },
+    "B471": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 783
+    },
+    "B472": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 784
+    },
+    "B473": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 785
+    },
+    "B474": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 786
+    },
+    "B475": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 787
+    },
+    "B476": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 788
+    },
+    "B477": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 789
+    },
+    "B478": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 790
+    },
+    "B479": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 791
+    },
+    "B480": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 792
+    },
+    "B481": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 793
+    },
+    "B482": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 794
+    },
+    "B483": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 795
+    },
+    "B484": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 796
+    },
+    "B485": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 797
+    },
+    "B486": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 798
+    },
+    "B487": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 799
+    },
+    "B488": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 800
+    },
+    "B489": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 801
+    },
+    "B490": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 802
+    },
+    "B494": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 803
+    },
+    "B495": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 804
+    },
+    "B496": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 805
+    },
+    "B497": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 806
+    },
+    "B498": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 807
+    },
+    "B499": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 808
+    },
+    "B500": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 809
+    },
+    "B501": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 810
+    },
+    "B502": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 811
+    },
+    "B503": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 812
+    },
+    "B504": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 813
+    },
+    "B505": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 814
+    },
+    "B506": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 815
+    },
+    "B507": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 816
+    },
+    "B508": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 817
+    },
+    "B509": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 818
+    },
+    "B510": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 819
+    },
+    "B511": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 820
+    },
+    "B512": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 821
+    },
+    "B513": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 822
+    },
+    "B514": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 823
+    },
+    "B515": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 824
+    },
+    "B516": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 825
+    },
+    "B517": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 826
+    },
+    "B518": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 827
+    },
+    "B519": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 828
+    },
+    "B520": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 829
+    },
+    "B521": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 830
+    },
+    "B522": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 831
+    },
+    "B523": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 832
+    },
+    "B524": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 833
+    },
+    "B525": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 834
+    },
+    "B526": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 835
+    },
+    "B527": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 836
+    },
+    "B528": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 837
+    },
+    "B529": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 838
+    },
+    "B530": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 839
+    },
+    "B531": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 840
+    },
+    "B532": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 841
+    },
+    "B533": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 842
+    },
+    "B534": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 843
+    },
+    "B535": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 844
+    },
+    "B536": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 845
+    },
+    "B537": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 846
+    },
+    "B538": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 847
+    },
+    "B539": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 848
+    },
+    "B540": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 849
+    },
+    "B542": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 850
+    },
+    "B543": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 851
+    },
+    "B544": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 852
+    },
+    "B547": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 853
+    },
+    "B548": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 854
+    },
+    "B552": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 855
+    },
+    "B553": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 856
+    },
+    "B554": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 857
+    },
+    "B555": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 858
+    },
+    "B556": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 859
+    },
+    "B557": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 860
+    },
+    "B558": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 861
+    },
+    "B559": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 862
+    },
+    "B560": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 863
+    },
+    "B561": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 864
+    },
+    "B563": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 865
+    },
+    "B564": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 866
+    },
+    "B565": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 867
+    },
+    "B566": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 868
+    },
+    "B567": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 869
+    },
+    "B568": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 870
+    },
+    "B569": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 871
+    },
+    "B570": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 872
+    },
+    "B571": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 873
+    },
+    "B572": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 874
+    },
+    "B573": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 875
+    },
+    "B574": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 876
+    },
+    "B575": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 877
+    },
+    "B576": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 878
+    },
+    "B577": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 879
+    },
+    "B578": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 880
+    },
+    "B579": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 881
+    },
+    "B580": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 882
+    },
+    "B581": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 883
+    },
+    "B582": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 884
+    },
+    "B583": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 885
+    },
+    "B584": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 886
+    },
+    "B585": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 887
+    },
+    "B586": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 888
+    },
+    "B587": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 889
+    },
+    "B588": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 890
+    },
+    "B589": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 891
+    },
+    "B590": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 892
+    },
+    "B591": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 893
+    },
+    "B592": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 894
+    },
+    "B593": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 895
+    },
+    "B594": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 896
+    },
+    "B595": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 897
+    },
+    "B596": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 898
+    },
+    "B597": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 899
+    },
+    "B598": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 900
+    },
+    "B599": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 901
+    },
+    "B600": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 902
+    },
+    "B601": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 903
+    },
+    "B602": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 904
+    },
+    "B603": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 905
+    },
+    "B604": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 906
+    },
+    "B605": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 907
+    },
+    "B606": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 908
+    },
+    "B607": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 909
+    },
+    "B608": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 910
+    },
+    "B609": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 911
+    },
+    "B610": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 912
+    },
+    "B611": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 913
+    },
+    "B612": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 914
+    },
+    "B613": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 915
+    },
+    "B614": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 916
+    },
+    "B615": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 917
+    },
+    "B616": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 918
+    },
+    "B617": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 919
+    },
+    "B618": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 920
+    },
+    "B619": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 921
+    },
+    "B620": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 922
+    },
+    "B621": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 923
+    },
+    "B622": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 924
+    },
+    "B623": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 925
+    },
+    "B624": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 926
+    },
+    "B625": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 927
+    },
+    "B626": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 928
+    },
+    "B627": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 929
+    },
+    "B628": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 930
+    },
+    "B629": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 931
+    },
+    "B630": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 932
+    },
+    "B631": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 933
+    },
+    "B632": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 934
+    },
+    "B633": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 935
+    },
+    "B634": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 936
+    },
+    "B635": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 937
+    },
+    "B636": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 938
+    },
+    "B637": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 939
+    },
+    "B638": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 940
+    },
+    "B639": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 941
+    },
+    "B640": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 942
+    },
+    "B641": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 943
+    },
+    "B642": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 944
+    },
+    "B643": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 945
+    },
+    "B644": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 946
+    },
+    "B645": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 947
+    },
+    "B646": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 948
+    },
+    "B647": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 949
+    },
+    "B648": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 950
+    },
+    "B649": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 951
+    },
+    "B650": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 952
+    },
+    "B651": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 953
+    },
+    "B652": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 954
+    },
+    "B653": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 955
+    },
+    "B654": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 956
+    },
+    "B655": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 957
+    },
+    "B656": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 958
+    },
+    "B657": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 959
+    },
+    "B658": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 960
+    },
+    "B659": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 961
+    },
+    "B660": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 962
+    },
+    "B661": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 963
+    },
+    "B662": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 964
+    },
+    "B663": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 965
+    },
+    "B664": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 966
+    },
+    "B665": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 967
+    },
+    "B666": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 968
+    },
+    "B667": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 969
+    },
+    "B668": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 970
+    },
+    "B669": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 971
+    },
+    "B670": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 972
+    },
+    "B671": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 973
+    },
+    "B672": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 974
+    },
+    "B673": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 975
+    },
+    "B674": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 976
+    },
+    "B675": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 977
+    },
+    "B676": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 978
+    },
+    "B677": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 979
+    },
+    "B678": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 980
+    },
+    "B679": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 981
+    },
+    "B680": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 982
+    },
+    "B681": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 983
+    },
+    "B682": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 984
+    },
+    "B683": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 985
+    },
+    "B684": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 986
+    },
+    "B685": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 987
+    },
+    "B686": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 988
+    },
+    "B687": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 989
+    },
+    "B688": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 990
+    },
+    "B689": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 991
+    },
+    "B690": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 992
+    },
+    "B691": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 993
+    },
+    "B692": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 994
+    },
+    "B693": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 995
+    },
+    "B694": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 996
+    },
+    "B695": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 997
+    },
+    "B696": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 998
+    },
+    "B697": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 999
+    },
+    "B698": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1000
+    },
+    "B699": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1001
+    },
+    "B700": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1002
+    },
+    "B701": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1003
+    },
+    "B702": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1004
+    },
+    "B703": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1005
+    },
+    "B704": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1006
+    },
+    "B705": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1007
+    },
+    "B706": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1008
+    },
+    "D001": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1009
+    },
+    "D002": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1010
+    },
+    "D003": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1011
+    },
+    "D004": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1012
+    },
+    "D005": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1013
+    },
+    "D006": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1014
+    },
+    "D007": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1015
+    },
+    "D008": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1016
+    },
+    "D009": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1017
+    },
+    "D010": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1018
+    },
+    "D011": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1019
+    },
+    "D012": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1020
+    },
+    "D013": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1021
+    },
+    "D014": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1022
+    },
+    "D015": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1023
+    },
+    "D016": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1024
+    },
+    "D017": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1025
+    },
+    "D018": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1026
+    },
+    "D019": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1027
+    },
+    "D020": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1028
+    },
+    "D021": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1029
+    },
+    "D022": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1030
+    },
+    "D023": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1031
+    },
+    "D024": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1032
+    },
+    "D025": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1033
+    },
+    "D026": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1034
+    },
+    "D027": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1035
+    },
+    "D028": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1036
+    },
+    "D029": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1037
+    },
+    "D030": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1038
+    },
+    "D031": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1039
+    },
+    "D032": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1040
+    },
+    "D033": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1041
+    },
+    "D034": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1042
+    },
+    "D035": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1043
+    },
+    "D036": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1044
+    },
+    "D037": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1045
+    },
+    "D038": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1046
+    },
+    "D039": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1047
+    },
+    "D040": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1048
+    },
+    "D041": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1049
+    },
+    "D042": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1050
+    },
+    "D043": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1051
+    },
+    "D044": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1052
+    },
+    "D045": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1053
+    },
+    "D046": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1054
+    },
+    "D047": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1055
+    },
+    "D048": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1056
+    },
+    "D049": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1057
+    },
+    "D050": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1058
+    },
+    "D051": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1059
+    },
+    "D052": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1060
+    },
+    "D053": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1061
+    },
+    "D054": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1062
+    },
+    "D055": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1063
+    },
+    "D056": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1064
+    },
+    "D057": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1065
+    },
+    "D058": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1066
+    },
+    "D059": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1067
+    },
+    "D060": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1068
+    },
+    "D061": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1069
+    },
+    "D062": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1070
+    },
+    "D063": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1071
+    },
+    "D064": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1072
+    },
+    "D065": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1073
+    },
+    "D066": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1074
+    },
+    "D067": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1075
+    },
+    "D068": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1076
+    },
+    "D069": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1077
+    },
+    "D070": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1078
+    },
+    "D071": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1079
+    },
+    "D072": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1080
+    },
+    "D073": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1081
+    },
+    "D074": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1082
+    },
+    "D075": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1083
+    },
+    "D076": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1084
+    },
+    "D077": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1085
+    },
+    "D078": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1086
+    },
+    "D079": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1087
+    },
+    "D080": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1088
+    },
+    "D081": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1089
+    },
+    "D082": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1090
+    },
+    "D083": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1091
+    },
+    "D084": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1092
+    },
+    "D085": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1093
+    },
+    "D086": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1094
+    },
+    "D087": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1095
+    },
+    "D088": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1096
+    },
+    "D089": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1097
+    },
+    "D090": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1098
+    },
+    "D091": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1099
+    },
+    "D092": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1100
+    },
+    "D093": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1101
+    },
+    "D094": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1102
+    },
+    "D095": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1103
+    },
+    "D096": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1104
+    },
+    "D097": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1105
+    },
+    "D098": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1106
+    },
+    "D099": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1107
+    },
+    "D100": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1108
+    },
+    "D101": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1109
+    },
+    "D102": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1110
+    },
+    "D103": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1111
+    },
+    "D104": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1112
+    },
+    "D105": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1113
+    },
+    "D106": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1114
+    },
+    "D107": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1115
+    },
+    "D108": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1116
+    },
+    "D109": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1117
+    },
+    "D110": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1118
+    },
+    "D111": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1119
+    },
+    "D112": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1120
+    },
+    "D113": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1121
+    },
+    "D114": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1122
+    },
+    "D115": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1123
+    },
+    "D116": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1124
+    },
+    "D117": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1125
+    },
+    "D118": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1126
+    },
+    "D119": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1127
+    },
+    "D120": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1128
+    },
+    "D121": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1129
+    },
+    "D122": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1130
+    },
+    "D123": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1131
+    },
+    "D124": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1132
+    },
+    "D125": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1133
+    },
+    "D126": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1134
+    },
+    "D127": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1135
+    },
+    "D128": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1136
+    },
+    "D129": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1137
+    },
+    "D130": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1138
+    },
+    "D131": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1139
+    },
+    "D132": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1140
+    },
+    "D133": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1141
+    },
+    "D134": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1142
+    },
+    "D135": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1143
+    },
+    "D136": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1144
+    },
+    "D137": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1145
+    },
+    "D138": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1146
+    },
+    "D139": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1147
+    },
+    "D140": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1148
+    },
+    "D141": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1149
+    },
+    "D142": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1150
+    },
+    "D143": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1151
+    },
+    "D144": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1152
+    },
+    "D145": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1153
+    },
+    "D146": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1154
+    },
+    "D147": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1155
+    },
+    "D148": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1156
+    },
+    "D149": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1157
+    },
+    "D150": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1158
+    },
+    "D151": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1159
+    },
+    "D152": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1160
+    },
+    "D153": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1161
+    },
+    "D154": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1162
+    },
+    "D155": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1163
+    },
+    "D156": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1164
+    },
+    "D157": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1165
+    },
+    "D158": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1166
+    },
+    "D159": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1167
+    },
+    "D160": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1168
+    },
+    "D161": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1169
+    },
+    "D162": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1170
+    },
+    "D163": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1171
+    },
+    "D164": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1172
+    },
+    "D165": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1173
+    },
+    "D166": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1174
+    },
+    "D167": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1175
+    },
+    "D168": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1176
+    },
+    "D169": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1177
+    },
+    "D170": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1178
+    },
+    "E001": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 127
+    },
+    "E002": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 128
+    },
+    "E003": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 129
+    },
+    "E004": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 130
+    },
+    "E005": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 131
+    },
+    "E006": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 132
+    },
+    "E007": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 133
+    },
+    "E008": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 134
+    },
+    "E009": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 135
+    },
+    "E010": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 136
+    },
+    "E011": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 137
+    },
+    "E012": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 138
+    },
+    "E013": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 139
+    },
+    "E014": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 140
+    },
+    "E015": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 141
+    },
+    "E016": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 142
+    },
+    "E017": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 143
+    },
+    "E018": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 144
+    },
+    "E019": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 145
+    },
+    "E020": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 146
+    },
+    "E021": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 147
+    },
+    "E022": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 148
+    },
+    "E023": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 149
+    },
+    "E024": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 150
+    },
+    "E025": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 151
+    },
+    "E026": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 152
+    },
+    "E027": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 153
+    },
+    "E028": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 154
+    },
+    "E029": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 155
+    },
+    "E030": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 156
+    },
+    "E031": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 157
+    },
+    "E032": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 158
+    },
+    "E033": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 159
+    },
+    "E034": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 160
+    },
+    "E035": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 161
+    },
+    "E036": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 162
+    },
+    "E037": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 163
+    },
+    "E038": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 164
+    },
+    "E039": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 165
+    },
+    "E040": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 166
+    },
+    "E041": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 167
+    },
+    "E042": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 168
+    },
+    "E043": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 169
+    },
+    "E044": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 170
+    },
+    "E045": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 171
+    },
+    "E046": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 172
+    },
+    "E047": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 173
+    },
+    "E048": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 174
+    },
+    "E049": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 175
+    },
+    "E050": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 176
+    },
+    "E051": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 177
+    },
+    "E052": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 178
+    },
+    "E053": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 179
+    },
+    "E054": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 180
+    },
+    "E055": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 181
+    },
+    "E056": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 182
+    },
+    "E057": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 183
+    },
+    "E058": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 184
+    },
+    "E059": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 185
+    },
+    "E060": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 186
+    },
+    "E061": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 187
+    },
+    "E062": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 188
+    },
+    "E063": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 189
+    },
+    "E064": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 190
+    },
+    "E065": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 191
+    },
+    "E066": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 192
+    },
+    "E067": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 193
+    },
+    "E068": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 194
+    },
+    "E069": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 195
+    },
+    "E070": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 196
+    },
+    "E071": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 197
+    },
+    "E072": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 198
+    },
+    "E073": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 199
+    },
+    "E074": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 200
+    },
+    "E075": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 201
+    },
+    "E076": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 202
+    },
+    "E077": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 203
+    },
+    "E078": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 204
+    },
+    "E079": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 205
+    },
+    "E080": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 206
+    },
+    "E081": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 207
+    },
+    "E082": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 208
+    },
+    "E083": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 209
+    },
+    "E084": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 210
+    },
+    "E085": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 211
+    },
+    "E086": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 212
+    },
+    "E087": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 213
+    },
+    "E088": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 214
+    },
+    "E089": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 215
+    },
+    "E090": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 216
+    },
+    "E091": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 217
+    },
+    "E092": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 218
+    },
+    "E093": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 219
+    },
+    "E094": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 220
+    },
+    "E095": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 221
+    },
+    "E096": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 222
+    },
+    "E097": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 223
+    },
+    "E098": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 224
+    },
+    "E099": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 225
+    },
+    "E100": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 226
+    },
+    "E101": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 227
+    },
+    "E102": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 228
+    },
+    "E103": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 229
+    },
+    "E104": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 230
+    },
+    "E105": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 231
+    },
+    "L001": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 232
+    },
+    "L002": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 233
+    },
+    "L003": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 234
+    },
+    "L004": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 235
+    },
+    "L005": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 236
+    },
+    "L006": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 237
+    },
+    "L007": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 238
+    },
+    "L008": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 239
+    },
+    "L009": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 240
+    },
+    "L010": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 241
+    },
+    "L011": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 242
+    },
+    "L012": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 243
+    },
+    "L013": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 244
+    },
+    "L014": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 245
+    },
+    "L015": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 246
+    },
+    "L016": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 247
+    },
+    "L017": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 248
+    },
+    "L018": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 249
+    },
+    "L019": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 250
+    },
+    "L020": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 251
+    },
+    "L021": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 252
+    },
+    "L022": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 253
+    },
+    "L023": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 254
+    },
+    "L024": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 255
+    },
+    "L025": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 256
+    },
+    "L026": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 257
+    },
+    "L027": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 258
+    },
+    "L028": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 259
+    },
+    "L029": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 260
+    },
+    "L030": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 261
+    },
+    "L031": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 262
+    },
+    "L032": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 263
+    },
+    "L033": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 264
+    },
+    "L034": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 265
+    },
+    "L035": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 266
+    },
+    "L036": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 267
+    },
+    "L037": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 268
+    },
+    "L038": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 269
+    },
+    "L039": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 270
+    },
+    "L040": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 271
+    },
+    "L041": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 272
+    },
+    "L042": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 273
+    },
+    "L043": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 274
+    },
+    "L044": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 275
+    },
+    "L045": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 276
+    },
+    "L046": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 277
+    },
+    "L047": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 278
+    },
+    "L048": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 279
+    },
+    "L049": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 280
+    },
+    "L050": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 281
+    },
+    "L051": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 282
+    },
+    "L052": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 283
+    },
+    "L053": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 284
+    },
+    "L054": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 285
+    },
+    "L055": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 286
+    },
+    "L056": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 287
+    },
+    "L057": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 288
+    },
+    "L058": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 289
+    },
+    "L059": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 290
+    },
+    "L060": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 291
+    },
+    "L061": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 292
+    },
+    "L062": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 293
+    },
+    "L063": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 294
+    },
+    "L064": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 295
+    },
+    "L065": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 296
+    },
+    "L066": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 297
+    },
+    "L067": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 298
+    },
+    "L068": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 299
+    },
+    "L069": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 300
+    },
+    "L070": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 301
+    },
+    "L071": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 302
+    },
+    "L072": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 303
+    },
+    "L073": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 304
+    },
+    "L074": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 305
+    },
+    "L075": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 306
+    },
+    "L076": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 307
+    },
+    "L077": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 308
+    },
+    "L078": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 309
+    },
+    "L079": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 310
+    },
+    "L080": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 311
+    },
+    "L081": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 312
+    },
+    "M001": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 2
+    },
+    "M002": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 3
+    },
+    "M003": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 4
+    },
+    "M004": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 5
+    },
+    "M005": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 6
+    },
+    "M006": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 7
+    },
+    "M007": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 8
+    },
+    "M008": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 9
+    },
+    "M009": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 10
+    },
+    "M010": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 11
+    },
+    "M011": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 12
+    },
+    "M012": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 13
+    },
+    "M013": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 14
+    },
+    "M014": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 15
+    },
+    "M015": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 16
+    },
+    "M016": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 17
+    },
+    "M017": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 18
+    },
+    "M018": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 19
+    },
+    "M019": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 20
+    },
+    "M020": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 21
+    },
+    "M021": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 22
+    },
+    "M022": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 23
+    },
+    "P001": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1179
+    },
+    "P002": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1180
+    },
+    "P003": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1181
+    },
+    "P004": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1182
+    },
+    "P005": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1183
+    },
+    "P006": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1184
+    },
+    "P007": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1185
+    },
+    "P008": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1186
+    },
+    "P009": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1187
+    },
+    "P010": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1188
+    },
+    "P011": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1189
+    },
+    "P012": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1190
+    },
+    "P013": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1191
+    },
+    "P014": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1192
+    },
+    "R001": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1228
+    },
+    "R002": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1229
+    },
+    "R003": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1230
+    },
+    "R004": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1231
+    },
+    "R005": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1232
+    },
+    "R006": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1233
+    },
+    "R007": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1234
+    },
+    "R008": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1235
+    },
+    "R009": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1236
+    },
+    "R010": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1237
+    },
+    "R011": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1238
+    },
+    "R012": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1239
+    },
+    "R013": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1240
+    },
+    "R014": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1241
+    },
+    "R015": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1242
+    },
+    "R016": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1243
+    },
+    "R017": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1244
+    },
+    "R018": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1245
+    },
+    "R019": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1246
+    },
+    "R020": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1247
+    },
+    "R021": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1248
+    },
+    "R022": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1249
+    },
+    "R023": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1250
+    },
+    "R024": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1251
+    },
+    "R025": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1252
+    },
+    "R026": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1253
+    },
+    "R027": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1254
+    },
+    "R028": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1255
+    },
+    "R029": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1256
+    },
+    "R030": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1257
+    },
+    "R031": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1258
+    },
+    "R032": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1259
+    },
+    "S001": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1325
+    },
+    "S002": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1326
+    },
+    "S003": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1327
+    },
+    "S004": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1328
+    },
+    "S005": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1329
+    },
+    "S006": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1330
+    },
+    "S007": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1331
+    },
+    "S008": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1332
+    },
+    "S009": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1333
+    },
+    "S010": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1334
+    },
+    "S011": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1335
+    },
+    "S012": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1336
+    },
+    "S013": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1337
+    },
+    "S014": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1338
+    },
+    "S015": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1339
+    },
+    "S016": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1340
+    },
+    "S017": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1341
+    },
+    "S018": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1342
+    },
+    "S019": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1343
+    },
+    "S020": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1344
+    },
+    "S021": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1345
+    },
+    "S022": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1346
+    },
+    "S023": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1347
+    },
+    "S024": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1348
+    },
+    "S025": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1349
+    },
+    "S026": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1350
+    },
+    "S027": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1351
+    },
+    "S028": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1352
+    },
+    "S029": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1353
+    },
+    "S030": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1354
+    },
+    "S031": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1355
+    },
+    "S032": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1356
+    },
+    "S033": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1357
+    },
+    "U001": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1193
+    },
+    "U002": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1194
+    },
+    "U003": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1195
+    },
+    "U004": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1196
+    },
+    "U005": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1197
+    },
+    "U006": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1198
+    },
+    "U007": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1199
+    },
+    "U008": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1200
+    },
+    "U009": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1201
+    },
+    "U010": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1202
+    },
+    "U011": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1203
+    },
+    "U012": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1204
+    },
+    "U013": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1205
+    },
+    "U014": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1206
+    },
+    "U015": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1207
+    },
+    "U016": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1208
+    },
+    "U017": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1209
+    },
+    "U018": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1210
+    },
+    "U019": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1211
+    },
+    "U020": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1212
+    },
+    "U021": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1213
+    },
+    "U022": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1214
+    },
+    "U023": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1215
+    },
+    "U024": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1216
+    },
+    "U025": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1217
+    },
+    "U026": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1218
+    },
+    "U027": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1219
+    },
+    "U028": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1220
+    },
+    "U029": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1221
+    },
+    "U030": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1222
+    },
+    "U031": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1223
+    },
+    "U032": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1224
+    },
+    "U033": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1225
+    },
+    "U034": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1226
+    },
+    "U035": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 1227
+    },
+    "W001": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 24
+    },
+    "W002": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 25
+    },
+    "W003": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 26
+    },
+    "W004": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 27
+    },
+    "W005": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 28
+    },
+    "W006": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 29
+    },
+    "W007": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 30
+    },
+    "W008": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 31
+    },
+    "W009": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 32
+    },
+    "W010": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 33
+    },
+    "W011": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 34
+    },
+    "W012": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 35
+    },
+    "W013": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 36
+    },
+    "W014": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 37
+    },
+    "W015": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 38
+    },
+    "W016": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 39
+    },
+    "W017": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 40
+    },
+    "W018": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 41
+    },
+    "W019": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 42
+    },
+    "W020": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 43
+    },
+    "W021": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 44
+    },
+    "W022": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 45
+    },
+    "W023": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 46
+    },
+    "W024": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 47
+    },
+    "W025": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 48
+    },
+    "W026": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 49
+    },
+    "W027": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 50
+    },
+    "W028": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 51
+    },
+    "W029": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 52
+    },
+    "W030": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 53
+    },
+    "W031": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 54
+    },
+    "W032": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 55
+    },
+    "W033": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 56
+    },
+    "W034": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 57
+    },
+    "W035": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 58
+    },
+    "W036": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 59
+    },
+    "W037": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 60
+    },
+    "W038": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 61
+    },
+    "W039": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 62
+    },
+    "W040": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 63
+    },
+    "W041": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 64
+    },
+    "W042": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 65
+    },
+    "W043": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 66
+    },
+    "W044": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 67
+    },
+    "W045": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 68
+    },
+    "W046": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 69
+    },
+    "W047": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 70
+    },
+    "W048": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 71
+    },
+    "W049": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 72
+    },
+    "W050": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 73
+    },
+    "W051": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 74
+    },
+    "W052": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 75
+    },
+    "W053": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 76
+    },
+    "W054": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 77
+    },
+    "W055": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 78
+    },
+    "W056": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 79
+    },
+    "W057": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 80
+    },
+    "W058": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 81
+    },
+    "W059": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 82
+    },
+    "W060": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 83
+    },
+    "W061": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 84
+    },
+    "W062": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 85
+    },
+    "W063": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 86
+    },
+    "W064": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 87
+    },
+    "W065": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 88
+    },
+    "W066": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 89
+    },
+    "W067": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 90
+    },
+    "W068": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 91
+    },
+    "W069": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 92
+    },
+    "W070": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 93
+    },
+    "W071": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 94
+    },
+    "W072": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 95
+    },
+    "W073": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 96
+    },
+    "W074": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 97
+    },
+    "W075": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 98
+    },
+    "W076": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 99
+    },
+    "W077": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 100
+    },
+    "W078": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 101
+    },
+    "W079": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 102
+    },
+    "X001": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 103
+    },
+    "X002": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 104
+    },
+    "X003": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 105
+    },
+    "X004": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 106
+    },
+    "X005": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 107
+    },
+    "X006": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 108
+    },
+    "X007": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 109
+    },
+    "X008": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 110
+    },
+    "X009": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 111
+    },
+    "X010": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 112
+    },
+    "X011": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 113
+    },
+    "X012": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 114
+    },
+    "X013": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 115
+    },
+    "X014": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 116
+    },
+    "X015": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 117
+    },
+    "X016": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 118
+    },
+    "X017": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 119
+    },
+    "X018": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 120
+    },
+    "X019": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 121
+    },
+    "X020": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 122
+    },
+    "X021": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 123
+    },
+    "X022": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 124
+    },
+    "X023": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 125
+    },
+    "X024": {
+      "file": "game-plan/sound/cues.tsv",
+      "line": 126
+    }
+  },
+  "music": {
+    "S001": {
+      "file": "game-plan/sound/music.tsv",
+      "line": 2
+    },
+    "S002": {
+      "file": "game-plan/sound/music.tsv",
+      "line": 3
+    },
+    "S003": {
+      "file": "game-plan/sound/music.tsv",
+      "line": 4
+    },
+    "S004": {
+      "file": "game-plan/sound/music.tsv",
+      "line": 5
+    },
+    "S005": {
+      "file": "game-plan/sound/music.tsv",
+      "line": 6
+    },
+    "S006": {
+      "file": "game-plan/sound/music.tsv",
+      "line": 7
+    },
+    "S007": {
+      "file": "game-plan/sound/music.tsv",
+      "line": 8
+    },
+    "S008": {
+      "file": "game-plan/sound/music.tsv",
+      "line": 9
+    },
+    "S018": {
+      "file": "game-plan/sound/music.tsv",
+      "line": 10
+    },
+    "S019": {
+      "file": "game-plan/sound/music.tsv",
+      "line": 20
+    },
+    "S020": {
+      "file": "game-plan/sound/music.tsv",
+      "line": 11
+    },
+    "S021": {
+      "file": "game-plan/sound/music.tsv",
+      "line": 12
+    },
+    "S022": {
+      "file": "game-plan/sound/music.tsv",
+      "line": 21
+    },
+    "S023": {
+      "file": "game-plan/sound/music.tsv",
+      "line": 22
+    },
+    "S024": {
+      "file": "game-plan/sound/music.tsv",
+      "line": 13
+    },
+    "S025": {
+      "file": "game-plan/sound/music.tsv",
+      "line": 23
+    },
+    "S026": {
+      "file": "game-plan/sound/music.tsv",
+      "line": 14
+    },
+    "S027": {
+      "file": "game-plan/sound/music.tsv",
+      "line": 15
+    },
+    "S028": {
+      "file": "game-plan/sound/music.tsv",
+      "line": 16
+    },
+    "S029": {
+      "file": "game-plan/sound/music.tsv",
+      "line": 17
+    },
+    "S030": {
+      "file": "game-plan/sound/music.tsv",
+      "line": 24
+    },
+    "S031": {
+      "file": "game-plan/sound/music.tsv",
+      "line": 25
+    },
+    "S032": {
+      "file": "game-plan/sound/music.tsv",
+      "line": 18
+    },
+    "S033": {
+      "file": "game-plan/sound/music.tsv",
+      "line": 19
+    }
+  },
+  "numericColumns": {
+    "cues": [
+      "length_s",
+      "takes"
+    ],
+    "music": [
+      "tempo_bpm"
+    ]
+  }
+}

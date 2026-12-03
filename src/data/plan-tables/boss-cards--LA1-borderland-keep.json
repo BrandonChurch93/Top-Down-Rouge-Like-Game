@@ -1,0 +1,443 @@
+{
+  "file": "game-plan/boss-cards/LA1-borderland-keep.md",
+  "tables": [
+    {
+      "header": [
+        "Attack",
+        "Kit card",
+        "Tell poses",
+        "Strike poses",
+        "Recovery poses",
+        "Mark",
+        "Overrides"
+      ],
+      "id": "L29",
+      "rows": [
+        [
+          "Breaker Charge",
+          "B1",
+          "4: club swings down off the shoulder, eyes on the rider; club levelled forward like a ram, head drops behind it; back boot scuffs once, dust; boot scuffs again, body coiled low (held as the lane fills)",
+          "2: travel pose, a charging run with the club levelled and chains flying back; impact pose, the leading club end at the lane's front 1 L as the damage starts",
+          "3: skid with heels dug in; club driven into the ground to stop; straightens and turns to the rider. If it hits the ring wall, Wall Stun instead (the kit's counter)",
+          "Charge lane FX6-2 and FX6-3 from its feet along the locked line",
+          "none"
+        ],
+        [
+          "Overhead Smash",
+          "B2",
+          "3: both hands take the haft and the club swings back over the shoulder; club rises high overhead, body arched back, chains swinging; held at the top, eyes on the ring's centre",
+          "1: the downswing lands, the club's head buried in the flagstones as the ring's damage starts, chips flying",
+          "3: club stuck, it hauls with both arms; one boot braced on the haft; club comes free and swings back to the shoulder. Open (`open_bonus_boss`), the opening pose's breathing on the haul",
+          "Landing ring FX6-7 centred 1.8 L ahead of its front edge",
+          "none"
+        ],
+        [
+          "Quake Stomp",
+          "B3",
+          "3: club goes back onto the shoulder; right foot lifts high, knee to chest; held on one leg, dust lifting from the ground around it",
+          "1: the foot drops and the band starts at 1 L as the damage starts; the travelling band is the FX, not a pose",
+          "3: both feet planted, swaying; a step forward; club back on the shoulder",
+          "Shockwave ring FX6-8 with its gap placed by the LR29 rule (bosses file, section 1)",
+          "none"
+        ],
+        [
+          "Twin Charge (stronger form)",
+          "B4",
+          "4 for the first lane, as B1 but with the maul; 4 for the second lane: plants its feet at the end of the first run; wheels round with the maul swinging wide; lowers the maul toward the new lane; coils low (held)",
+          "2 per run, as B1 with the maul: travel; impact",
+          "3: as B1 after the second run, or Wall Stun",
+          "Two Charge lanes, the second drawn only when the first run ends",
+          "none"
+        ]
+      ],
+      "section": [
+        "Borderland Keep (land 1): boss and giant body cards",
+        "Siege-Breaker Ogre (Breaker)"
+      ]
+    },
+    {
+      "header": [
+        "Attack",
+        "Kit card",
+        "Tell poses",
+        "Strike poses",
+        "Recovery poses",
+        "Mark",
+        "Overrides"
+      ],
+      "id": "L57",
+      "rows": [
+        [
+          "Fan Volley",
+          "M1",
+          "3: crossbow up to the shoulder; left hand winds the crank one turn; head bent to sight down the bolts, cloak still (held)",
+          "1: release kick, the bow jumping up as the five bolts leave",
+          "3: bow kicks up; half step back; bow lowered with the crank spinning (signature window)",
+          "Five Bolt lines FX6-1 from the bow's mouth",
+          "none"
+        ],
+        [
+          "Tracking Burst",
+          "M2",
+          "3 for each line: shoulders twist to the new aim; crank click; sighting (held as that line fills); the bow turns between lines on its pivot",
+          "1 per bolt: a small release kick",
+          "3: as M1",
+          "Three single Bolt lines, each locked from the bow's mouth when it appears",
+          "none"
+        ],
+        [
+          "Fall Back",
+          "M3",
+          "3: left hand flings a bag at its own feet; crouches to spring; held, knees bent, eyes on the rider",
+          "1: travel pose, the leap back with cloak streaming; the caltrops hit the ground as the patch's damage starts",
+          "3: lands in a crouch; crossbow comes up; stands",
+          "Four Landing rings FX6-7 where it stood, then the striped caltrop patch",
+          "none"
+        ],
+        [
+          "Bolt Wall (stronger form)",
+          "M4",
+          "4: the doubled bank swings up; crank wound once; crank wound twice; back foot braced (held)",
+          "1: both rows fire together, the recoil rocking it",
+          "3: dragged a step back; bank lowered; breathing hard with the bank resting. Open (`open_bonus_boss`)",
+          "Ten Bolt lines from the bow's mouth, as the kit's M4",
+          "none"
+        ]
+      ],
+      "section": [
+        "Borderland Keep (land 1): boss and giant body cards",
+        "Brigand Quarrelmaster (Marksman)"
+      ]
+    },
+    {
+      "header": [
+        "Attack",
+        "Kit card",
+        "Tell poses",
+        "Strike poses",
+        "Recovery poses",
+        "Mark",
+        "Overrides"
+      ],
+      "id": "L85",
+      "rows": [
+        [
+          "Keg Lob",
+          "Bo1",
+          "3 per throw: reaches back over the shoulder to pull a keg; touches the match to its fuse; arm cocked back (held as the ring starts)",
+          "1 per keg: the keg bursts in its ring as the damage starts; the throw follow-through is shown at the throw, not at the burst",
+          "3: pats the empty slot on its frame; looks at the ring; grins",
+          "Three Landing rings FX6-6 and FX6-7, one per throw",
+          "none"
+        ],
+        [
+          "Fuse Roll",
+          "Bo2",
+          "3: sets a keg on its side; lights it; crouches with the keg under its paw (held)",
+          "2: travel pose, the rolling keg (its own 3-step roll layer); impact pose, the burst in the end ring as the damage starts",
+          "3: straightens; shades its eyes to watch; claps once",
+          "Charge lane and end Landing ring",
+          "none"
+        ],
+        [
+          "Powder Ring",
+          "Bo3",
+          "6: unhooks the first keg; drops it to the left; drops one to the right; drops one in front; drops the last behind; crouches between them, paws over its ears (held)",
+          "1: all four burst together as the damage starts; it cowers in the safe middle",
+          "3: straight into the opening pose, first a cough, then soot shaken off, then the sit",
+          "Four Landing rings at the square's corners",
+          "none"
+        ],
+        [
+          "Great Barrel (stronger form)",
+          "Bo4",
+          "7: unshoulders the barrel with both arms; sets it down; slaps the lid; first fuse burning; turns to run; running (walk cycle at Run); looks back over its shoulder (held as the last fuse burns)",
+          "1: the barrel bursts as the damage starts",
+          "3: wherever it stands, into the opening pose; if caught in its own blast, the self-blast stun first",
+          "One large Landing ring with three fuse marks burning in turn",
+          "none"
+        ]
+      ],
+      "section": [
+        "Borderland Keep (land 1): boss and giant body cards",
+        "Powder-Badger (Bombardier)"
+      ]
+    },
+    {
+      "header": [
+        "Attack",
+        "Kit card",
+        "Tell poses",
+        "Strike poses",
+        "Recovery poses",
+        "Mark",
+        "Overrides"
+      ],
+      "id": "L113",
+      "rows": [
+        [
+          "Swoop",
+          "S1",
+          "4: wings up for the climb; climbing steeply out of view (shadow shrinking); shadow slides to the lane's start; shadow small and still, a whistle rising (held)",
+          "2: travel pose, the dive with wings swept back, talons forward; impact pose, the leading 1.8 L as the damage starts",
+          "3: the perch: lands at the far end; wings half folded; head low. Open (the kit's perch, `open_bonus_boss`)",
+          "Stampede lane FX6-4 and FX6-5, with an edge marker if the start is off screen",
+          "none"
+        ],
+        [
+          "Block Drop",
+          "S2",
+          "3: flies to above the rider; hovers with heavy wingbeats; lifts the block in both claws (held)",
+          "1: release, the block landing in the ring as the damage starts",
+          "3, during the loop's rest: flies to the ring wall; claws into the stakes; tears a new block free",
+          "Landing ring FX6-6 with the block's shadow growing inside it",
+          "none"
+        ],
+        [
+          "Rookery Call",
+          "S3",
+          "3: lands; rears up on its hind legs, wings flung wide; beak open (held)",
+          "1: the shriek as the band's damage starts",
+          "3: crouch; wings beat; takes off",
+          "Shockwave ring from its body; dashed grey entry marks for the Rookery Gargoyles",
+          "none"
+        ],
+        [
+          "Cross Swoop (stronger form)",
+          "S4",
+          "4 for the first lane, as S1; 4 for the second: banks out of view at the end of the first lane; shadow swings round; shadow slides to the second lane's start; still (held)",
+          "2 per dive, as S1",
+          "3: the perch after the second dive",
+          "Two Stampede lanes crossing at the rider's position at lock, both outlined from the first frame, the second filling only after the first dive ends",
+          "none"
+        ]
+      ],
+      "section": [
+        "Borderland Keep (land 1): boss and giant body cards",
+        "Battlement Gargoyle (Skylord)"
+      ]
+    },
+    {
+      "header": [
+        "Attack",
+        "Kit card",
+        "Tell poses",
+        "Strike poses",
+        "Recovery poses",
+        "Mark",
+        "Overrides"
+      ],
+      "id": "L140",
+      "rows": [
+        [
+          "Call to Arms",
+          "W1",
+          "3: plants the standard's foot with a stamp; raises the scimitar high; mouth open on the first horn blast (held)",
+          "1: the scimitar points at a mark as the first guard steps in (no damage)",
+          "3: lowers the scimitar; points it at the rider; steps back to the standard",
+          "Dashed grey entry marks at four points of the ring",
+          "none"
+        ],
+        [
+          "Rallying Roar",
+          "W2",
+          "3: throws its head back; chest swelling; standard shaken overhead (held)",
+          "1: the roar as the gust starts (it never hurts the knight)",
+          "3: slams the standard down; snorts; turns to the rider",
+          "Neutral gust from the banner: separated thin pale puffs of road dust and straw, with no ring line, no band edge, no fill, no glow on the floor, never the danger colour; pale gold rim glow on the guards",
+          "none"
+        ],
+        [
+          "Scimitar Reave",
+          "W3",
+          "3: draws the scimitar back across its body to the far hip; crouches; banner held behind (held)",
+          "1: the sweep across the cone as the damage starts",
+          "3: blade low and wide; straightens; steps back toward the standard",
+          "Cone in front of it",
+          "none"
+        ],
+        [
+          "Muster Line (stronger form)",
+          "W4",
+          "4: raises the three-tier standard high; swings it back; swings it down to point along the lane; held pointing, six drum beats",
+          "1: the point as the spectral row starts to march",
+          "3: lowers the standard; plants it; snorts",
+          "The row's whole path, way B (`FX6-5`): the ring's floor from the wall behind it to the far wall, on both sides of one clear aisle 2.1 L wide (the gap's path, LR471 (5)); the fill sweeps with the march over the 1.2 s tell; edge markers at the start wall (`LR105`)",
+          "none"
+        ]
+      ],
+      "section": [
+        "Borderland Keep (land 1): boss and giant body cards",
+        "Skull-Banner Warchief (Warlord)"
+      ]
+    },
+    {
+      "header": [
+        "Attack",
+        "Kit card",
+        "Tell poses",
+        "Strike poses",
+        "Recovery poses",
+        "Mark",
+        "Overrides"
+      ],
+      "id": "L167",
+      "rows": [
+        [
+          "Caltrop Spill",
+          "R1",
+          "3: the fox reaches back to a sack on the boar's flank; draws its hooked knife; holds the knife at the sack (held as the rings fill)",
+          "1: the sack slit and caltrops pouring as the patch's damage starts",
+          "3: the fox sheathes the knife; looks ahead; urges the boar on",
+          "Five Landing rings behind it, then the striped patch",
+          "none"
+        ],
+        [
+          "Knife Flick",
+          "R2",
+          "3: the fox twists round in the saddle; three knives fanned between its fingers; arm cocked (held)",
+          "1: the throw as the knives fly",
+          "3: turns forward; grabs the reins; leans into the run",
+          "Three Bolt lines backward",
+          "none"
+        ],
+        [
+          "Wheel and Gore",
+          "R3",
+          "3: the boar plants its forefeet; wheels round 180 degrees; head down with tusks forward, fox clinging (held)",
+          "2: travel pose, the charge; impact pose, the tusks at the lane's leading edge",
+          "3: into the opening pose",
+          "Charge lane from the boar toward the rider",
+          "none"
+        ],
+        [
+          "Cart Fishtail (stronger form)",
+          "R4",
+          "3: the boar swerves hard; the cart begins to slew outward; the cart at the edge of its swing (held)",
+          "1: the cart swings through the cone as the damage starts",
+          "3: the cart rights itself on two wheels; it thumps down, coins spilling; the boar runs on",
+          "Cone behind the cart",
+          "none"
+        ]
+      ],
+      "section": [
+        "Borderland Keep (land 1): boss and giant body cards",
+        "Fox Plunder-Rider (Runner)"
+      ]
+    },
+    {
+      "header": [
+        "Name",
+        "What",
+        "Drawn code or to be drawn"
+      ],
+      "id": "L226",
+      "rows": [
+        [
+          "All six bosses, plain and stronger",
+          "Reference bodies",
+          "Drawn: EN4, EN5, EN9, EN10 (EN10-3 take 2)"
+        ],
+        [
+          "Three giants",
+          "Reference bodies",
+          "Drawn: EN3"
+        ],
+        [
+          "Each boss",
+          "Key-pose sheet: entry, rest, opening, flinch, death, and every attack's tell, strike and recovery poses as listed above",
+          "To be drawn"
+        ],
+        [
+          "Each giant",
+          "Key-pose sheet as above",
+          "To be drawn"
+        ],
+        [
+          "Signature poses",
+          "Ogre Wrong Foot and Wall Stun, Quarrelmaster Crank Wind, Badger Hold Still and self-blast, Gargoyle Stone on Stone, Warchief Strike the Standard, Fox Head Off and escape",
+          "To be drawn"
+        ],
+        [
+          "Props and marks",
+          "Ogre shuffle dust, Badger hoof-dust puffs and sputtering fuse, crank-spin glint, block crack glint, standard target bar, neutral dust trail, caltrop patch, falling block, rolling keg, great barrel fuse states",
+          "To be drawn"
+        ],
+        [
+          "Arena wall",
+          "Sharpened stakes and torn blue banners, rising and breaking into gems",
+          "To be drawn"
+        ]
+      ],
+      "section": [
+        "Borderland Keep (land 1): boss and giant body cards",
+        "Pictures this land still needs"
+      ]
+    },
+    {
+      "header": [
+        "#",
+        "Decision",
+        "Vampire Survivors",
+        "Survivor.io",
+        "Dusk Knight",
+        "Why it is better for the player"
+      ],
+      "id": "L238",
+      "rows": [
+        [
+          "K1",
+          "Quarrelmaster's Crank Wind: a dash in past the fan earns an opening (LR471 (3) point 5)",
+          "UNKNOWN",
+          "The Manager boss leaves a second or two to run in after a throw ([AppGamer, Chapter 11](https://www.appgamer.com/survivorio/chapter-11-armory-warning)); a jam like this UNKNOWN",
+          "`quarrel.crank_wind_s` = 1.0, `quarrel.jam_open_s` = 1.5",
+          "The rider learns to ride at a shooter past the edge of his fan, not away from it, and is paid for courage with a window he can see coming (LR471 (3) point 5)"
+        ],
+        [
+          "K2",
+          "Gargoyle's Stone on Stone: a fallen block stops a dive",
+          "UNKNOWN",
+          "UNKNOWN",
+          "`gargoyle.block_crash_open_s` = 2.0",
+          "The Block Drop that threatened him becomes his tool; the shortened lane tells him the play worked before it lands"
+        ],
+        [
+          "K3",
+          "Warchief's Strike the Standard",
+          "Bosses have health and can resist effects; a breakable standard UNKNOWN ([VS Wiki, Enemies](https://vampire.survivors.wiki/w/Enemies))",
+          "UNKNOWN",
+          "`warchief.standard_topple_share` (`BALANCE.md`), `warchief.raise_open_s` = 2.0",
+          "Gives a reason to choose a target: the banner, not the crowd, and the guards' glow tells him why"
+        ],
+        [
+          "K4",
+          "Fox's Head Off: a neutral path trail and a reward for cutting it off",
+          "UNKNOWN",
+          "UNKNOWN",
+          "`fox.path_preview_s` = 1.5, `fox.headoff_range_L` = 1.5",
+          "A chase that only rewards following is dull; reading the curve and cutting across is the skill the Runner exists to teach"
+        ],
+        [
+          "K5",
+          "Ogre's Wrong Foot: a close pass that makes it turn too fast trips it; the Wall Stun stays as the kit's counter",
+          "UNKNOWN: no boss with a turning limit was found in an opened source",
+          "STATED: against Corpsehound, move at 90 degrees while it winds up its rush ([The Clashify](https://theclashify.com/survivor-io-chapter-guide)); a trip UNKNOWN",
+          "`ogre.turn_step_deg` = 30, `ogre.wrongfoot_turn_deg` = 90, `ogre.wrongfoot_window_s` = 1.0, `ogre.wrongfoot_open_s` = 1.8",
+          "LR51 takes the wall stun away as a signature. A brute that always faces you is beaten by making it turn, which teaches close riding round a Breaker from the first boss of the game; the shuffle steps show it working"
+        ],
+        [
+          "K6",
+          "Badger's Hold Still: stopping dead makes it lose the rider and burn its paw; the self-blast stays as the kit's counter",
+          "UNKNOWN",
+          "UNKNOWN",
+          "`badger.still_s` = 0.6, `badger.singed_paw_open_s` = 1.5",
+          "LR51 asks for a signature beyond the self-blast. Stopping is the one control no other boss asks for, it costs the rider his safety from helpers, and the hoof-dust shows him why it works"
+        ]
+      ],
+      "section": [
+        "Borderland Keep (land 1): boss and giant body cards",
+        "Decision records"
+      ]
+    }
+  ]
+}

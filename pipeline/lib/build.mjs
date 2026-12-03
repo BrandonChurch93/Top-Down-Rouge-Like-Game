@@ -1,0 +1,206 @@
+// Plan to data. Reads the plan as it stands and returns every made file as text, in memory.
+// Nothing of the game is typed here: every value comes from a plan file and a line.
+import fs from 'node:fs';
+import path from 'node:path';
+import { execFileSync } from 'node:child_process';
+import { parseMd } from './md.mjs';
+import { readSettingOccurrences, chooseOwners } from './settings.mjs';
+import { readOverrides, applyOverrides } from './overrides.mjs';
+import { readWords, readOtherWords } from './words.mjs';
+import { readSoundTsv } from './sound.mjs';
+import { readPlanTables } from './tables.mjs';
+import { readFirstRun } from './firstrun.mjs';
+import { makeIndexTs } from './indexts.mjs';
+import { sha256, gitBlobId, stableJson, cmp } from './util.mjs';
+
+export class BuildError extends Error {}
+
+function walk(dir, keep, out = []) {
+  for (const e of fs.readdirSync(dir, { withFileTypes: true }).sort((a, b) => cmp(a.name, b.name))) {
+    const p = path.join(dir, e.name);
+    if (e.isDirectory()) walk(p, keep, out);
+    else if (keep(e.name)) out.push(p);
+  }
+  return out;
+}
+
+function blobsAtCommit(root, commit) {
+  const full = execFileSync('git', ['rev-parse', '--verify', `${commit}^{commit}`], { cwd: root, encoding: 'utf8' }).trim();
+  const out = execFileSync('git', ['ls-tree', '-r', full], { cwd: root, encoding: 'utf8', maxBuffer: 1 << 28 });
+  const map = new Map();
+  for (const line of out.split('\n')) {
+    const m = /^\d+ blob ([0-9a-f]+)\t(.*)$/.exec(line);
+    if (m) map.set(m[2], m[1]);
+  }
+  return { full, map };
+}
+
+/**
+ * @param {string} root the repo's root
+ * @param {{overridesFile?: string, git?: boolean}} opt
+ */
+export function buildData(root, opt = {}) {
+  const config = JSON.parse(fs.readFileSync(path.join(root, 'config/showcase.json'), 'utf8'));
+  const planDir = path.dirname(config.plan.door); // game-plan
+  const rel = (p) => path.relative(root, p).split(path.sep).join('/');
+  const sources = {};
+  const readSource = (relPath) => {
+    const buf = fs.readFileSync(path.join(root, relPath));
+    sources[relPath] = { sha256: sha256(buf), bytes: buf.length, gitBlob: gitBlobId(buf) };
+    return buf.toString('utf8');
+  };
+
+  // 1. The plan's Markdown files.
+  const mdPaths = walk(path.join(root, planDir), (n) => n.endsWith('.md')).map(rel);
+  const mds = mdPaths.map((p) => ({ path: p, md: parseMd(readSource(p)) }));
+
+  // 2. The settings.
+  const { occurrences, skipped, tablesRead } = readSettingOccurrences(mds);
+  const { settings, provenance: settingsProv, disagreements, sentenceOnlyDisagree } = chooseOwners(occurrences);
+  const overridesFile = opt.overridesFile ?? path.join(root, config.plan.overrides);
+  const overridesName = rel(overridesFile).startsWith('..') ? overridesFile : rel(overridesFile);
+  const overrides = readOverrides(fs.readFileSync(overridesFile, 'utf8'), overridesName);
+  const planSettingCount = Object.keys(settings).length;
+  applyOverrides(settings, settingsProv, overrides, overridesName);
+
+  const notParsed = [];
+  for (const name of Object.keys(settings).sort(cmp)) {
+    const s = settings[name];
+    if (!s.parsed) notParsed.push({ what: 'setting', name, file: settingsProv[name].file, line: settingsProv[name].line, raw: s.raw, why: s.why ?? (s.kind === 'pointer' ? 'the row points at another file and holds no value' : 'the value is not a number, a list or another shape this reader reads; the plan\'s text is kept') });
+  }
+  for (const s of skipped) notParsed.push({ what: 'setting row', name: s.text, file: s.file, line: s.line, why: s.why });
+  for (const s of sentenceOnlyDisagree) notParsed.push({ what: 'setting in sentences', name: s.name, file: s.at[0].file, line: s.at[0].line, why: 'its sentences give different values and no setting table holds it', at: s.at });
+
+  // 3. The words.
+  const textPath = config.plan.text;
+  const textMd = mds.find((m) => m.path === textPath);
+  if (!textMd) throw new BuildError(`the text file ${textPath} is not in the plan`);
+  const words = readWords(textPath, textMd.md);
+  const otherWords = { strings: {}, provenance: {}, differ: [] };
+  for (const m of mds) {
+    if (m.path === textPath) continue;
+    const o = readOtherWords(m.path, m.md, { ...words.strings, ...otherWords.strings });
+    Object.assign(otherWords.strings, o.strings);
+    Object.assign(otherWords.provenance, o.provenance);
+    otherWords.differ.push(...o.differ);
+    for (const n of o.notParsed) notParsed.push({ what: 'words', ...n });
+  }
+  for (const n of words.notParsed) notParsed.push({ what: 'words', ...n });
+  for (const d of words.double) notParsed.push({ what: 'words', name: d.key, file: d.file, line: d.line, why: 'the key is in the text file twice; the first stands' });
+
+  // 4. The sound events and the list of music.
+  const soundDir = config.plan.soundData.replace(/\/$/, '');
+  const cues = readSoundTsv(`${soundDir}/cues.tsv`, readSource(`${soundDir}/cues.tsv`));
+  const music = readSoundTsv(`${soundDir}/music.tsv`, readSource(`${soundDir}/music.tsv`));
+  for (const n of [...cues.problems, ...music.problems]) notParsed.push({ what: 'sound', ...n });
+
+  // 5. Every table of the plan's catalogue files, as the plan's own cells (not interpreted).
+  const planTables = readPlanTables(mds, planDir);
+
+  // 6. What the first playable run needs, read from those tables by their headings.
+  const firstRun = readFirstRun(mds, planDir, settings, settingsProv);
+  for (const n of firstRun.notParsed) notParsed.push(n);
+
+  // 7. The composed screen lists and the interface kit's list: JSON of the planning, carried as it stands.
+  const ui = {};
+  const uiFiles = [
+    ['screens_menus', `${config.plan.composed}list/screens_menus.json`],
+    ['screens_run', `${config.plan.composed}list/screens_run.json`],
+    ['rules', `${config.plan.composed}rules.json`],
+    ['styles', `${config.plan.composed}styles.json`],
+    ['icons', `${config.plan.composed}icons.json`],
+    ['kit_parts', `${config.plan.interfaceKit}kit_parts.json`],
+  ];
+  const uiProv = {};
+  const notRead = [];
+  for (const [name, p] of uiFiles) {
+    if (!fs.existsSync(path.join(root, p))) { notRead.push({ file: p, why: 'the file is not checked out in this clone' }); continue; }
+    ui[name] = JSON.parse(readSource(p));
+    uiProv[name] = { file: p, sha256: sources[p].sha256 };
+  }
+
+  // The plan commit: every plan file read must be the file of that commit.
+  let planCommitFull = null;
+  if (opt.git !== false) {
+    const { full, map } = blobsAtCommit(root, config.plan.commit);
+    planCommitFull = full;
+    const moved = [];
+    for (const p of Object.keys(sources)) {
+      const same = map.get(p) === sources[p].gitBlob;
+      sources[p].atPlanCommit = same;
+      if (!same && p.startsWith(`${planDir}/`)) moved.push(p);
+    }
+    if (moved.length) throw new BuildError(`these plan files are not the files of plan.commit ${config.plan.commit}: ${moved.join(', ')}`);
+  }
+  for (const p of Object.keys(sources)) delete sources[p].gitBlob;
+
+  // The made files.
+  const files = {};
+  const put = (name, value) => { files[name] = stableJson(value); };
+  put('settings.json', settings);
+  put('provenance/settings.json', settingsProv);
+  put('text.json', { strings: { ...words.strings, ...otherWords.strings }, rankCards: words.rankCards, placeholders: words.placeholders });
+  put('provenance/text.json', { ...words.provenance, ...otherWords.provenance });
+  put('sound.json', { cues: cues.rows, cueOrder: cues.order, music: music.rows, musicOrder: music.order });
+  put('provenance/sound.json', { cues: cues.provenance, music: music.provenance, columns: { cues: cues.columns, music: music.columns }, numericColumns: { cues: cues.numericColumns, music: music.numericColumns } });
+  for (const [slug, t] of Object.entries(planTables.values)) put(`plan-tables/${slug}.json`, t);
+  put('provenance/plan-tables.json', planTables.provenance);
+  put('first-run.json', firstRun.values);
+  put('provenance/first-run.json', firstRun.provenance);
+  for (const [name, v] of Object.entries(ui)) put(`ui/${name}.json`, v);
+  put('provenance/ui.json', uiProv);
+  put('provenance/not-parsed.json', notParsed);
+  put('provenance/setting-tables.json', tablesRead);
+  put('provenance/differ-inside-the-plan.json', { settings: disagreements, words: otherWords.differ });
+
+  const bySource = {};
+  for (const [name, p] of Object.entries(settingsProv)) bySource[p.file] = (bySource[p.file] ?? 0) + 1;
+  const counts = {
+    planFilesRead: Object.keys(sources).length,
+    settings: Object.keys(settings).length,
+    settingsFromTables: Object.values(settingsProv).filter((p) => p.source === 'table').length,
+    settingsFromSentences: Object.values(settingsProv).filter((p) => p.source === 'sentence').length,
+    settingsByFile: bySource,
+    settingsParsed: Object.values(settings).filter((s) => s.parsed).length,
+    settingsNotParsed: Object.values(settings).filter((s) => !s.parsed).length,
+    settingRowsWithNoSetting: skipped.length,
+    notParsed: notParsed.length,
+    differInsideThePlan: disagreements.length + otherWords.differ.length,
+    overrideRows: overrides.length,
+    planSettingsBeforeOverrides: planSettingCount,
+    strings: Object.keys(words.strings).length + Object.keys(otherWords.strings).length,
+    stringsInTextFile: Object.keys(words.strings).length,
+    stringsInOtherFiles: Object.keys(otherWords.strings).length,
+    rankCards: Object.keys(words.rankCards).length,
+    placeholders: Object.keys(words.placeholders).length,
+    soundCues: cues.order.length,
+    music: music.order.length,
+    planTables: planTables.count,
+    planTableRows: planTables.rows,
+    firstRun: firstRun.counts,
+    uiFiles: Object.keys(ui).length,
+  };
+
+  const hashOf = (names) => sha256(names.sort(cmp).map((n) => `${n}\n${sha256(files[n])}\n`).join(''));
+  const valueFiles = Object.keys(files).filter((n) => !n.startsWith('provenance/'));
+  const provFiles = Object.keys(files).filter((n) => n.startsWith('provenance/'));
+  const dataSetHash = hashOf(valueFiles);
+  const manifest = {
+    project: config.name,
+    madeBy: 'pipeline/data.mjs (never edit a file of this folder by hand)',
+    planCommit: config.plan.commit,
+    planCommitFull,
+    planFilesAreOfPlanCommit: opt.git === false ? 'not checked' : true,
+    sources,
+    notRead,
+    counts,
+    files: Object.fromEntries(Object.keys(files).sort(cmp).map((n) => [n, sha256(files[n])])),
+    dataSetHash,
+    dataSetHashCovers: 'every made file of this folder but provenance/, MANIFEST.json and index.ts: sha256 of the lines "<name>\\n<sha256 of the file>\\n" in name order',
+    provenanceHash: hashOf(provFiles),
+  };
+  files['index.ts'] = makeIndexTs({ settings, strings: { ...words.strings, ...otherWords.strings }, rankCards: words.rankCards, cues: cues.order, music: music.order });
+  manifest.indexTsSha256 = sha256(files['index.ts']);
+  files['MANIFEST.json'] = stableJson(manifest);
+  return { files, manifest, counts, notParsed, overrides, disagreements, settings, settingsProv };
+}

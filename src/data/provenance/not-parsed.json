@@ -1,0 +1,285 @@
+[
+  {
+    "file": "game-plan/BALANCE.md",
+    "line": 926,
+    "name": "boss_times_s",
+    "raw": "300, 600 (levels 1 and 2); 210, 420, 600 (levels 3 to 9); 300, 600, lord 900 (level 10)",
+    "what": "setting",
+    "why": "the value is not a number, a list or another shape this reader reads; the plan's text is kept"
+  },
+  {
+    "file": "game-plan/BALANCE.md",
+    "line": 999,
+    "name": "card_weights",
+    "raw": "owned weapon rank 3, new weapon 2 (first two hands 3), recipe relic 2, other relic 1",
+    "what": "setting",
+    "why": "the value is not a number, a list or another shape this reader reads; the plan's text is kept"
+  },
+  {
+    "file": "game-plan/BALANCE.md",
+    "line": 927,
+    "name": "elite_times_s",
+    "raw": "90, 180, 375, 450, 525 (two-boss); 90, 165, 300, 375, 510 (three-boss); 120, 240, 450, 720, 810 (level 10)",
+    "what": "setting",
+    "why": "the value is not a number, a list or another shape this reader reads; the plan's text is kept"
+  },
+  {
+    "file": "game-plan/BALANCE.md",
+    "line": 975,
+    "name": "ev_gold_runner_times_s",
+    "raw": "135, 480 (10 minute); 180, 510, 675 (15 minute)",
+    "what": "setting",
+    "why": "the value is not a number, a list or another shape this reader reads; the plan's text is kept"
+  },
+  {
+    "file": "game-plan/BALANCE.md",
+    "line": 1061,
+    "name": "export_code_format",
+    "raw": "`DK1.<payload>.<check>`",
+    "what": "setting",
+    "why": "the value is not a number, a list or another shape this reader reads; the plan's text is kept"
+  },
+  {
+    "file": "game-plan/BALANCE.md",
+    "line": 996,
+    "name": "gamblers_bones_chest_shift",
+    "raw": "per rank, 3 points from 1 item to 3 items and 1 point to 5 items (rank 5: 60/32/8)",
+    "what": "setting",
+    "why": "the value is not a number, a list or another shape this reader reads; the plan's text is kept"
+  },
+  {
+    "file": "game-plan/BALANCE.md",
+    "line": 1040,
+    "name": "land_rule_damage_share",
+    "raw": "0, 0.03, 0.06, 0.03, 0.06, 0.06, 0.03, 0.04 by land; half on levels 1 to 3",
+    "what": "setting",
+    "why": "the value is not a number, a list or another shape this reader reads; the plan's text is kept"
+  },
+  {
+    "file": "game-plan/BALANCE.md",
+    "line": 1063,
+    "name": "mark_state",
+    "raw": "`live` or `preview`",
+    "what": "setting",
+    "why": "the value is not a number, a list or another shape this reader reads; the plan's text is kept"
+  },
+  {
+    "file": "game-plan/BALANCE.md",
+    "line": 1026,
+    "name": "price_armour_sets",
+    "raw": "600 to 1,500 by 100, last three 1,500",
+    "what": "setting",
+    "why": "the value is not a number, a list or another shape this reader reads; the plan's text is kept"
+  },
+  {
+    "file": "game-plan/BALANCE.md",
+    "line": 1018,
+    "name": "price_per_rank",
+    "raw": "base x weight of the rank; weights 0.2, 2.0, 3.0, 4.2, 5.6 (they add up to 15, as base x rank did)",
+    "what": "setting",
+    "why": "the value is not a number, a list or another shape this reader reads; the plan's text is kept"
+  },
+  {
+    "file": "game-plan/BALANCE.md",
+    "line": 1009,
+    "name": "quarter_bonus_marks",
+    "raw": "a quarter, a half and three quarters of the level's length: 2:30, 5:00, 7:30 (10 minute levels); 3:45, 7:30, 11:15 (lord levels)",
+    "what": "setting",
+    "why": "the value is not a number, a list or another shape this reader reads; the plan's text is kept"
+  },
+  {
+    "file": "game-plan/BALANCE.md",
+    "line": 1093,
+    "name": "splitter_children",
+    "raw": "2 (3 where the roster names it)",
+    "what": "setting",
+    "why": "the value is not a number, a list or another shape this reader reads; the plan's text is kept"
+  },
+  {
+    "file": "game-plan/BALANCE.md",
+    "line": 1092,
+    "name": "summoner_raise_count",
+    "raw": "2 (3 where the roster names it)",
+    "what": "setting",
+    "why": "the value is not a number, a list or another shape this reader reads; the plan's text is kept"
+  },
+  {
+    "file": "game-plan/BALANCE.md",
+    "line": 1019,
+    "name": "test_upgrade_set",
+    "raw": "off, quarter (13 ranks), half (25 ranks), full (50)",
+    "what": "setting",
+    "why": "the value is not a number, a list or another shape this reader reads; the plan's text is kept"
+  },
+  {
+    "file": "game-plan/BALANCE.md",
+    "line": 958,
+    "name": "tier2_hp",
+    "raw": "one health class up per behaviour card (model stand-in 1.6)",
+    "what": "setting",
+    "why": "the value is not a number, a list or another shape this reader reads; the plan's text is kept"
+  },
+  {
+    "file": "game-plan/BALANCE-weapons.md",
+    "line": 1325,
+    "name": "w_curse_pest_window_s",
+    "raw": "the Rot timer",
+    "what": "setting",
+    "why": "the value is not a number, a list or another shape this reader reads; the plan's text is kept"
+  },
+  {
+    "file": "game-plan/BALANCE.md",
+    "line": 1071,
+    "name": "war_chest_odds",
+    "raw": "3 items 85%, 5 items 15%",
+    "what": "setting",
+    "why": "the value is not a number, a list or another shape this reader reads; the plan's text is kept"
+  },
+  {
+    "file": "game-plan/BALANCE.md",
+    "line": 986,
+    "name": "wk_burst",
+    "raw": "section 3 table",
+    "what": "setting",
+    "why": "the row names 7 settings and its value cell does not cut into 7 values"
+  },
+  {
+    "file": "game-plan/BALANCE.md",
+    "line": 986,
+    "name": "wk_chain",
+    "raw": "section 3 table",
+    "what": "setting",
+    "why": "the row names 7 settings and its value cell does not cut into 7 values"
+  },
+  {
+    "file": "game-plan/BALANCE.md",
+    "line": 986,
+    "name": "wk_field",
+    "raw": "section 3 table",
+    "what": "setting",
+    "why": "the row names 7 settings and its value cell does not cut into 7 values"
+  },
+  {
+    "file": "game-plan/BALANCE.md",
+    "line": 986,
+    "name": "wk_line",
+    "raw": "section 3 table",
+    "what": "setting",
+    "why": "the row names 7 settings and its value cell does not cut into 7 values"
+  },
+  {
+    "file": "game-plan/BALANCE.md",
+    "line": 986,
+    "name": "wk_orbit",
+    "raw": "section 3 table",
+    "what": "setting",
+    "why": "the row names 7 settings and its value cell does not cut into 7 values"
+  },
+  {
+    "file": "game-plan/BALANCE.md",
+    "line": 986,
+    "name": "wk_single",
+    "raw": "section 3 table",
+    "what": "setting",
+    "why": "the row names 7 settings and its value cell does not cut into 7 values"
+  },
+  {
+    "file": "game-plan/BALANCE.md",
+    "line": 986,
+    "name": "wk_sweep",
+    "raw": "section 3 table",
+    "what": "setting",
+    "why": "the row names 7 settings and its value cell does not cut into 7 values"
+  },
+  {
+    "file": "game-plan/BALANCE.md",
+    "line": 350,
+    "name": "Gem values (`xp_<class>`)",
+    "what": "setting row",
+    "why": "the row names no setting in code marks"
+  },
+  {
+    "file": "game-plan/BALANCE.md",
+    "line": 351,
+    "name": "Gem colours (`gem_tier_breaks`)",
+    "what": "setting row",
+    "why": "the row names no setting in code marks"
+  },
+  {
+    "file": "game-plan/BALANCE.md",
+    "line": 352,
+    "name": "Gem edge (`gem_edge_px`, `gem_edge_rgb`)",
+    "what": "setting row",
+    "why": "the row names no setting in code marks"
+  },
+  {
+    "file": "game-plan/BALANCE.md",
+    "line": 353,
+    "name": "Merge (`gem_merge_over`)",
+    "what": "setting row",
+    "why": "the row names no setting in code marks"
+  },
+  {
+    "file": "game-plan/BALANCE.md",
+    "line": 354,
+    "name": "Experience curve (`experience_curve`)",
+    "what": "setting row",
+    "why": "the row names no setting in code marks"
+  },
+  {
+    "file": "game-plan/BALANCE.md",
+    "line": 355,
+    "name": "Base pickup share (model only)",
+    "what": "setting row",
+    "why": "the row names no setting in code marks"
+  },
+  {
+    "file": "game-plan/BALANCE.md",
+    "line": 971,
+    "name": "Camera, spawn margin, far recycle",
+    "what": "setting row",
+    "why": "the row names no setting in code marks"
+  },
+  {
+    "file": "game-plan/BALANCE.md",
+    "line": 998,
+    "name": "Pickup drops, summary",
+    "what": "setting row",
+    "why": "the row names no setting in code marks"
+  },
+  {
+    "file": "game-plan/BALANCE.md",
+    "line": 1017,
+    "name": "`up_price_base_<kind>`",
+    "what": "setting row",
+    "why": "the name is a pattern, not one setting"
+  },
+  {
+    "file": "game-plan/BALANCE.md",
+    "line": 1064,
+    "name": "Keeper of the Bestiary (roster count, no setting key)",
+    "what": "setting row",
+    "why": "the row names no setting in code marks"
+  },
+  {
+    "file": "game-plan/BALANCE.md",
+    "line": 1067,
+    "name": "`<runner>.unreachable_max_s`",
+    "what": "setting row",
+    "why": "the name is a pattern, not one setting"
+  },
+  {
+    "file": "game-plan/BALANCE.md",
+    "line": 1075,
+    "name": "`status_bleed_*`, `status_burn_*`, `status_chill_*`, `status_freeze_*`, `status_shock_*`, `status_smite_bonus`, `status_rot_*`, `snare_root_s`",
+    "what": "setting row",
+    "why": "the name is a pattern, not one setting"
+  },
+  {
+    "file": "game-plan/BALANCE.md",
+    "line": 1076,
+    "name": "Status and crowd control on elites",
+    "what": "setting row",
+    "why": "the row names no setting in code marks"
+  }
+]

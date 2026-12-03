@@ -1,0 +1,504 @@
+{
+  "file": "game-plan/boss-cards/LA5-frostpeak-pass.md",
+  "tables": [
+    {
+      "header": [
+        "Attack",
+        "Kit card",
+        "Tell poses (count: each pose)",
+        "Strike poses (one per damage beat)",
+        "Recovery poses",
+        "Mark",
+        "Overrides"
+      ],
+      "id": "L20",
+      "rows": [
+        [
+          "Glacier Rush",
+          "B1 Breaker Charge (1.1 s tell, 1.6x8 L, 8 L/s, Heavy)",
+          "4: 1. Rear foot scuffs snow, club pulled across the belly, bearded eyes locking the lane and blind head sniffing forward. 2. Shoulders drop into a low ram crouch, club held like a battering bar, bearded eyes squinting and blind jaw parted. 3. Front knee bends deep with frost bursting off the heels, club braced tight, bearded eyes bright blue. 4. Held taut lean at the edge of launch, club forward, bearded eyes locked down the filled lane while pelts flutter.",
+          "2: 1. Travel pose: pounding full-stride charge low to the ground, club sweeping ahead, bearded eyes fierce and blind head tucked. 2. Impact pose: shoulder and club slam through the front of the lane, bearded eyes wide and blind mouth roaring.",
+          "3 (skid 0.7 s, or 1.8 s open Wall Stun): 1. Boots dig twin snow trenches, club dragging wide, both heads jolted back. 2. Torso twists upright, club levered off the snow, bearded eyes blinking frost. 3. Settles into rest stance, club back on shoulder, bearded eyes tracking. If wall-stunned, holds the open Opening pose for 1.8 s.",
+          "Charge lane (FX6-2/3), 1.6x8 L.",
+          "None."
+        ],
+        [
+          "Pine-Trunk Slam",
+          "B2 Overhead Smash (1.0 s tell, 2 L ring at 1.8 L from its front edge, Heavy)",
+          "3: 1. Wide plant, both hands sliding down the trunk grip, bearded eyes measuring the snow ahead and blind head leaning back. 2. Club hoisted high over both heads, pelts flaring, bearded eyes fixed on the ring centre and blind head cocked. 3. Held peak arch with snow shedding off the bark, club trembling at the apex, bearded eyes hard.",
+          "1: 1. Club crashes straight down into the ring centre, spine bowed, bearded eyes narrowed against the snow burst and blind head snapping down.",
+          "3 (1.2 s open): 1. Club wedged deep in frozen earth, shoulders slumped in the open Opening pose, bearded eyes squinting and blind head swaying. 2. Both hands yank upward on the shaft, knees straining, bearded eyes glaring. 3. Trunk breaks free onto the shoulder, chest heaving, eyes back on the rider.",
+          "Landing ring (FX6-7), 2 L radius centred 1.8 L ahead of its front edge (2.6 L from its centre, LR218).",
+          "None."
+        ],
+        [
+          "Snowslide Stomp",
+          "B3 Quake Stomp (1.0 s tell, ring 1 to 6 L with 70 deg gap, Hit)",
+          "3: 1. Right knee lifts high toward the chest, club planted upright as a crutch, bearded eyes scanning the ring and blind head raised. 2. Body leans slightly toward the gap side, lifted boot frosted bright, club braced tight, bearded eyes focused down. 3. Held high-knee poise with frost mist gathering under the sole, club steady, both heads roaring.",
+          "1: 1. Boot slams the frozen ground, shockwave ring radiating out while club vibrates in both hands, bearded eyes bright and blind head thrown back.",
+          "3 (0.8 s): 1. Weight settles onto both soles, snow settling around the ankles, bearded eyes watching the gap. 2. Club lifted off the ground to hip level, shoulders rolling, blind head tilting. 3. Returns to rest stance, club on shoulder, bearded eyes tracking.",
+          "Shockwave ring (FX6-8), 1 to 6 L with 70 deg gap.",
+          "None."
+        ],
+        [
+          "Twin Avalanche",
+          "B4 Twin Charge (stronger form; two 1.1 s tells, two 8 L/s runs, Heavy)",
+          "4 per charge: 1. Heel digs in and club drops low, bearded eyes locking the first lane and blind head sniffing. 2. Low ram crouch, club braced across the chest, bearded eyes narrowed. 3. Front boot drives into the snow, snow dust puffing, blind mouth open. 4. Held launch lean with pelts shaking, club forward, bearded eyes locked. Second charge repeats 4 shorter-arc turn poses pivoting on the lead heel.",
+          "2 per charge: 1. Travel pose: driving charge low over the snow, club forward, bearded eyes fierce. 2. Impact pose: club and shoulder smash through the lane front, blind head tucked.",
+          "3 (0.9 s skid, or 1.8 s open Wall Stun if first charge hits wall and cancels second): 1. Hard heel skid throwing up snow, club flung wide, both heads shaken. 2. Pulls the trunk upright, knees steady, bearded eyes refocusing. 3. Restores rest stance, club shouldered, blind head swaying.",
+          "Two Charge lanes (FX6-2/3), 1.6x8 L each, second shown after first ends.",
+          "None."
+        ]
+      ],
+      "section": [
+        "LA5 Frostpeak Pass: boss and giant body cards",
+        "Boss cards",
+        "Avalanche Ettin (Breaker)"
+      ]
+    },
+    {
+      "header": [
+        "Attack",
+        "Kit card",
+        "Tell poses (count: each pose)",
+        "Strike poses (one per damage beat)",
+        "Recovery poses",
+        "Mark",
+        "Overrides"
+      ],
+      "id": "L46",
+      "rows": [
+        [
+          "Frost Fan",
+          "M1 Fan Volley (0.9 s tell, 5 Bolt lines in 40 deg fan, Hit)",
+          "3: 1. Plucks a fan of five crystal arrows between frozen fingers, bow tilted horizontal, cyan eyes measuring the rider. 2. Draws the bowstring to the cheekbone, five tips fanning wide, cloak stiffening, eyes narrowed. 3. Held full draw as frost glints along all five arrowheads, bow arm rock-steady, cyan eyes locked.",
+          "1: 1. Fingers snap open, bow kicking slightly upward as five ice arrows streak along the fan, cyan eyes bright.",
+          "3 (0.6 s): 1. Bow arm lowers to chest height, frost puffing off the string, eyes watching the arrows reach the wall. 2. Drawing hand drops to the hip quiver, shoulders easing, eyes tracking the rider. 3. Returns to sideways rest stance, bow vertical, cyan eyes calm.",
+          "5 Bolt lines, 40 deg fan, 0.25 L wide.",
+          "None."
+        ],
+        [
+          "Rime Bead",
+          "M2 Tracking Burst (3 Bolt lines 0.5 s apart, 0.9 s tell each, Hit)",
+          "3 per shot: 1. Nocks a single heavy ice arrow, lead foot pivoting onto the rider's line, cyan eyes locking. 2. Pulls back to a taut cheek draw, bow limb bending with an audible creak, eyes narrowed to slits. 3. Held steady aim on the locked line, arrowhead glowing cyan, eyes unblinking.",
+          "1 per shot (3 beats): 1. Crisp release snap, bow kicking straight back, drawing elbow whipping behind, eyes tracking the flight.",
+          "3 (0.6 s after 3rd shot): 1. Bow lowers slightly as frost dust shakes off the limbs, shoulders dropping, eyes scanning. 2. Drawing hand rubs rime off the string, feet resetting sideways, eyes steady. 3. Settles into rest stance, bow raised, cyan eyes locked on the rider.",
+          "3 Bolt lines, 0.25 L wide, each locked at its own tell start.",
+          "None."
+        ],
+        [
+          "Hoarfrost Vault",
+          "M3 Fall Back (<=2.5 L trigger, once/loop; 0.9 s tell, 4 rings 0.7 L, leap 3 L, Graze)",
+          "3: 1. Crouches low with bow slung behind the hip, free hand snatching four frost-caltrop arrows, cyan eyes darting to the ground ahead. 2. Coils heels deep in the snow, arm drawn back to scatter the arrows, eyes fixed on the rider's hooves. 3. Held spring crouch as frost swirls around the ankles, cloak flaring, cyan eyes sharp.",
+          "2: 1. Travel pose: high backward vault 3 L through the air, bow tucked tight, cyan eyes watching below. 2. Impact pose: flicks four frost-spiked arrows down into the Landing rings as boots land cleanly, eyes bright.",
+          "3 (0.4 s): 1. Knees absorb the landing in a low crouch, cloak snapping flat, eyes locked forward. 2. Springs upright, bow swung back to the front, drawing hand on the quiver. 3. Settles into rest stance at range, cyan eyes steady.",
+          "4 Landing rings (0.7 L radius), striped Graze patch for 3.0 s.",
+          "None."
+        ],
+        [
+          "Glacier Volley",
+          "M4 Bolt Wall (stronger form; 1.2 s tell, 10 Bolt lines in a 120 deg fan from the bow, 12 even slots with one gap of 2 neighbouring empty slots (LR471 (4)), Hit)",
+          "4: 1. Steps wide and plants the lower bow tip in the snow, drawing hand sweeping a bundle of ice arrows, cyan eyes scanning the 120 deg arc. 2. Lifts the bow across the chest as frost crystallizes into ten fanned shafts across the string, cloak billowing, eyes burning bright. 3. Pulls the wide frost-band string back to full tension across the 120 deg fan, knees braced, cyan eyes sweeping the gap. 4. Held taut draw with blue light trembling along the ten fanned shafts, shoulders locked, eyes fixed ahead.",
+          "1: 1. Releases the ten-arrow frost fan in one whip-snap, bow recoiling high, ten shafts surging across the 120 deg arc with one clear gap, cyan eyes flaring.",
+          "3 (0.9 s open): 1. Staggers a half-step back into the open Opening pose, bow sagging while both hands clear cracked ice from the string, eyes dim. 2. Straightens spine and shakes frost off the gauntlets, bow rising, eyes brightening. 3. Resumes rest stance, quiver hand ready, cyan eyes steady.",
+          "10 Bolt lines in a 120 deg fan (12 even slots, 2 neighbouring slots left empty as the one gap, `LR471 (4)`).",
+          "None."
+        ]
+      ],
+      "section": [
+        "LA5 Frostpeak Pass: boss and giant body cards",
+        "Boss cards",
+        "Frostbow Draugr (Marksman)"
+      ]
+    },
+    {
+      "header": [
+        "Attack",
+        "Kit card",
+        "Tell poses (count: each pose)",
+        "Strike poses (one per damage beat)",
+        "Recovery poses",
+        "Mark",
+        "Overrides"
+      ],
+      "id": "L72",
+      "rows": [
+        [
+          "Frost Shell Lob",
+          "Bo1 Keg Lob (0.6 s pre-throw + 3 rings 1.4 L, 0.4 s apart, 1.0 s tell, Heavy)",
+          "3: 1. Plants the stone mortar base at a steep angle, right hand dropping the first frost bomb into the mouth, amber eyes gauging distance. 2. Covers his helm rim with his elbow as the mortar mouth glows pale cyan, knees braced, eyes narrowed. 3. Held braced crouch as frost pressure hisses from the touch-hole, barrel trembling, amber eyes fixed downrange.",
+          "3 (one per shell): 1. First shell thumps skyward with a cold muzzle flash, dwarf jolting back, eyes bright. 2. Second bomb jammed in and fired immediately, barrel bucking, eyes sharp. 3. Third shell blasts out in a frost cloud, mortar rocking hard, eyes squinting.",
+          "3 (0.6 s): 1. Hoists the mortar back off the snow, frost soot clearing from the muzzle, eyes tracking. 2. Reaches over his shoulder to grab a fresh bomb, boots shuffling, eyes steady. 3. Settles into rest stance, mortar braced on hip, amber eyes watching.",
+          "3 Landing rings (1.4 L radius), 0.4 s apart, 1.0 s tell each.",
+          "None."
+        ],
+        [
+          "Glacier Bowl",
+          "Bo2 Fuse Roll (1.0 s tell, 1x7 L Charge lane + 2 L ring, Run roll Hit + end Heavy)",
+          "3: 1. Slings the mortar behind his left hip and hefts a large hoarfrost sphere in both hands, amber eyes lining up the snow lane. 2. Steps back onto his rear boot, swinging the heavy frost sphere low behind his knee, visor angled down the lane. 3. Held low-pendulum backswing with crackling rime trails on the sphere, knees bent deep, amber eyes locked on the target.",
+          "2: 1. Travel pose: lunges forward bowling the frost sphere low down the lane, right arm following through, eyes tracking the roll. 2. Impact pose: braces both hands up as the sphere bursts at the lane end, eyes glaring through frost mist.",
+          "3 (0.6 s; or 1.5 s open self-blast stun from the Bombardier kit): 1. Straightens from the bowling lunge, left hand pulling the mortar forward, eyes watching the blast. 2. Shakes cold dust off his throwing mitt, feet resetting, eyes tracking the rider. 3. Returns to rest stance, mortar braced, amber eyes calm.",
+          "Charge lane (FX6-2/3), 1x7 L + 2 L Landing ring at end.",
+          "None."
+        ],
+        [
+          "Rime-Mine Ring",
+          "Bo3 Powder Ring (2.0 s tell, four 1.5 L rings in a plus shape ahead, behind, left and right at 2.5 L; the centre is the boss's own, not the rider's way out (LR471 (6) point 3); Heavy)",
+          "6: 1. Unstraps four spiked frost mines from his belt, mortar planted upright, amber eyes checking the four plus-shape points around him. 2. Pitches the first mine straight ahead to 2.5 L, eyes following it. 3. Spins left to toss the second mine to the left point, fur coat whipping. 4. Pivots right to fling the third mine to the right point, knees bent low. 5. Drops the fourth mine straight behind at 2.5 L, both hands snapping to a flint-striker, amber eyes bright. 6. Held deep squat in the safe centre with hands over his helm as all four rings finish filling, eyes squinted shut.",
+          "1: 1. All four frost mines detonate together while the dwarf hunkers in the safe centre, frost plumes shooting up around him, amber eyes snapping open.",
+          "3 (straight to 2.0 s open): 1. Rocks upright out of his crouch, ears ringing, sinking into the open Opening pose. 2. Props one hand on the stone mortar while chest heaves, amber eyes blinking through frost smoke. 3. Slowly hauls the mortar back to his hip as the opening ends, eyes refocusing.",
+          "4 Landing rings (1.5 L radius) in a plus shape ahead, behind, left and right at 2.5 L; the centre is the boss's own, not the rider's way out (`LR471 (6) point 3`).",
+          "None."
+        ],
+        [
+          "Glacial Keg",
+          "Bo4 Great Barrel (stronger form; 2.4 s tell with 3 fuse marks 0.8 s each, 3.5 L ring, Heavy)",
+          "7: 1. Heaves a huge iron-hooped frost barrel off his back rack with both arms, amber eyes straining. 2. Staggers two short steps to heave the barrel onto the snow at his feet, knees bowing, eyes locked down. 3. Strikes a pale-blue rune spark onto the first fuse bead, right hand whipping back, eyes wide. 4. Second fuse bead ignites as he turns sharply away from the barrel, mortar clutched tight, eyes glancing back. 5. Breaks into a heavy waddling run away at Run speed, boots throwing snow, eyes darting ahead. 6. Third fuse bead flares bright cyan while he scrambles to the rim of the 3.5 L ring, shoulders hunched, eyes squinting. 7. Held braced dive-crouch just outside the ring rim with arms over his helm as the ring finishes filling, eyes shut tight.",
+          "1: 1. The great frost barrel erupts across the 3.5 L ring while the dwarf skids across the snow from the shock, helm ringing, eyes popping wide.",
+          "3 (straight to 2.0 s open): 1. Rolls onto one knee in the open Opening pose, hugging the smoking mortar, amber eyes dazed. 2. Shakes snow out of his visor grille while panting cold mist, chest heaving. 3. Pushes up to standing and settles the mortar on his hip, eyes tracking the rider.",
+          "Landing ring (3.5 L radius), 2.4 s tell with 3 fuse marks 0.8 s each.",
+          "None."
+        ]
+      ],
+      "section": [
+        "LA5 Frostpeak Pass: boss and giant body cards",
+        "Boss cards",
+        "Icebound Mortarman (Bombardier)"
+      ]
+    },
+    {
+      "header": [
+        "Attack",
+        "Kit card",
+        "Tell poses (count: each pose)",
+        "Strike poses (one per damage beat)",
+        "Recovery poses",
+        "Mark",
+        "Overrides"
+      ],
+      "id": "L98",
+      "rows": [
+        [
+          "Crag Swoop",
+          "S1 Swoop (1.2 s tell, 1.8 L Stampede lane wall to wall, 10 L/s, Heavy)",
+          "4: 1. Climbs to the arena wall rim and banks sideways, wings swept back, yellow eyes sighting across the ring. 2. Folds wings tight against the ribs and lowers her horned head into a dive crouch, talons tucked, eyes locked down the lane. 3. Tail snaps straight behind like an arrow, frost mist streaming off the brow crests, jaws parted. 4. Held taut launch poise at the wall edge as the lane finishes filling, wing muscles coiled, yellow eyes burning.",
+          "2: 1. Travel pose: blistering low-altitude skim across the full lane, wingtips slicing snow, jaws open, eyes fierce. 2. Impact pose: flared talon-rake through the far end of the lane, wings snapping open to brake, yellow eyes wide.",
+          "3 (1.5 s open perch): 1. Touches down hard on wing knuckles and talons, snow skidding ahead, entering the open Opening pose. 2. Holds the panting grounded perch with chest heaving and frost mist curling from the jaw. 3. Pushes off the snow with a heavy wingbeat back to flight height, eyes tracking.",
+          "Stampede lane (FX6-4/5), 1.8 L wide, wall to wall.",
+          "None."
+        ],
+        [
+          "Ice-Boulder Drop",
+          "S2 Block Drop (1.0 s tell, 1.6 L ring, Heavy; 1 L solid block 6.0 s)",
+          "3: 1. Rips a jagged 1 L ice boulder from the arena wall with both hind talons, wings beating hard, yellow eyes looking toward the ring. 2. Climbs over the chosen ring holding the ice boulder tucked under her belly, neck craned down, eyes fixed on the mark. 3. Held peak hover with talons opening slightly and frost dust cascading onto the ring below, wings spread wide, yellow eyes locked.",
+          "1: 1. Talons release cleanly and wings flare upward from the kickback as the ice boulder slams into the ring centre, yellow eyes watching the impact.",
+          "3 (1.2 s wall-tear rest): 1. Banks back toward the jagged ice wall, wings gliding wide, eyes scanning the rim. 2. Claws briefly at the ice wall to steady her hover, tail swaying, eyes checking the rider. 3. Settles into flight rest above the ring, talons tucked, yellow eyes calm.",
+          "Landing ring (1.6 L radius); leaves 1 L solid ice boulder for 6.0 s.",
+          "None."
+        ],
+        [
+          "Glacial Breath and Call",
+          "S3 Rookery Call (1.0 s tell, 90 deg 3.0 L Cone Hit + calls up to 3 Crag Wyverns, cap 4)",
+          "3: 1. Drops to the snow and plants both wing knuckles wide, throat sac beginning to swell bright pale blue, yellow eyes locking forward. 2. Pulls head back on an arched neck as frost sparks swirl around her jaws, chest expanding, eyes blazing cyan-yellow. 3. Held deep inhale with throat sac glowing full and wings folded high behind, jaws trembling open, eyes fixed down the cone.",
+          "1: 1. Snaps head forward unleashing a roaring 90 deg cone of frost breath across 3.0 L while screeching a high call to the crags, yellow eyes bright.",
+          "3 (0.6 s; or 1.8 s open stagger if interrupted): 1. Throat sac deflates with a cold hiss, wings lifting off the snow, eyes glancing up as Crag Wyverns swoop in. 2. Pushes off into a low beat, tail clearing the ground, eyes tracking the rider. 3. Climbs to flight rest, wings steady, yellow eyes calm. If interrupted from behind, drops straight into the open Opening pose for 1.8 s.",
+          "Cone (90 deg, 3.0 L radius) replacing S3 Shockwave ring.",
+          "`matriarch.s3_tell_s` = 1.0 (from 0.9 s); 90 deg 3.0 L Frost Breath Cone (Hit) replaces S3's 360 deg 3.0 L Graze Shockwave ring."
+        ],
+        [
+          "Twin Crag Cross",
+          "S4 Cross Swoop (stronger form; two 1.2 s tells, two 1.8 L Stampede lanes in X, 10 L/s, Heavy)",
+          "4 per swoop: 1. Climbs to the first wall rim, banking sharply onto the diagonal, yellow eyes sighting the X. 2. Tucks wings tight and drops her head low, talons drawn under the ribs, eyes locked. 3. Tail snaps straight as frost trails off the crests, jaws parted. 4. Held taut launch crouch at the wall edge, yellow eyes fierce. Second swoop repeats 4 tight turn-and-dive poses from the opposite rim on the second non-overlapping arm.",
+          "2 per swoop: 1. Travel pose: razor-low diagonal skim across the lane, wingtips kicking snow, eyes blazing. 2. Impact pose: braking wing flare and talon rake at the far wall, eyes wide.",
+          "3 (1.5 s open perch after second swoop): 1. Drops onto wing knuckles in a long snow skid, entering the open Opening pose. 2. Holds the panting grounded pose with wings sagging and frost breath pulsing. 3. Beats heavily back into flight rest, eyes back on the rider.",
+          "Two Stampede lanes (FX6-4/5), 1.8 L wide in an X, non-overlapping tells.",
+          "None."
+        ]
+      ],
+      "section": [
+        "LA5 Frostpeak Pass: boss and giant body cards",
+        "Boss cards",
+        "Crag Wyvern Matriarch (Skylord)"
+      ]
+    },
+    {
+      "header": [
+        "Attack",
+        "Kit card",
+        "Tell poses (count: each pose)",
+        "Strike poses (one per damage beat)",
+        "Recovery poses",
+        "Mark",
+        "Overrides"
+      ],
+      "id": "L124",
+      "rows": [
+        [
+          "Frost-Horn Muster",
+          "W1 Call to Arms (1.0 s tell, 4 dashed grey entry marks >=2 L from rider, up to 4 guards, cap 6)",
+          "3: 1. Shifts weight back onto the hind greaves, trunk curling tight against the brow, amber eyes scanning the ring edge. 2. Rears the forelegs slightly off the snow as the timber platform tilts up and banners flare, tusks lifted, eyes bright. 3. Held high-head poise with trunk raised vertical, ribs swelled for a horn-like blast, amber eyes blazing.",
+          "1: 1. Forefeet slam down together as the trunk trumpets a booming call across the snow, banners snapping straight back, amber eyes fierce.",
+          "3 (0.6 s): 1. Head lowers as snow settles round the iron greaves, trunk coiling back, eyes watching the entering guards. 2. Shoulders roll forward to steady the timber box, tusks levelling, eyes tracking the rider. 3. Returns to four-point rest stance, banners rippling, amber eyes steady.",
+          "4 dashed grey entry marks >=2 L from rider.",
+          "None."
+        ],
+        [
+          "Bull's Trumpet",
+          "W2 Rallying Roar (0.9 s tell, neutral gust 0 to 6 L, 1.0 s wave; guards gain pale gold rim glow and +1 speed step for 5.0 s)",
+          "3: 1. Plants all four iron-greaved feet wide, head dipping low between the shoulders, trunk drawing in frost mist, amber eyes narrowing. 2. Sweeps the iron-banded tusks upward while the trunk lifts in an S-curve, frost-skull harness gleaming, eyes burning orange. 3. Held peak bellow poise with ears flared wide and banners trembling, trunk aimed skyward, amber eyes locked ahead.",
+          "1: 1. Trunk blasts a gust of powder snow outward from 0 to 6 L (separated thin pale puffs, no ring line), tusks shaking with the roar, amber eyes bright.",
+          "3 (0.6 s): 1. Head drops back to shoulder height, trunk curling down, eyes sweeping the quickened guards. 2. Forelegs shift to square up to the rider, platform rocking back level, eyes steady. 3. Settles into rest stance, tusks angled forward, amber eyes calm.",
+          "Neutral gust spreading 0 to 6 L (separated thin pale puffs of powder snow, no ring line, no band edge, no fill, no glow on the floor; no damage).",
+          "None."
+        ],
+        [
+          "Iron-Tusk Sweep",
+          "W3 Scimitar Reave (<=2.5 L; 0.9 s tell, 130 deg 2.5 L Cone, Heavy)",
+          "3: 1. Pivots its massive forequarters sideways, pulling the right iron-banded tusk far back across the flank, trunk tucked tight, amber eyes glaring sideways at the rider. 2. Lowers its brow almost to hoof level, neck muscles bunched and snow ruffling under the cheek, amber eyes locked on the cone. 3. Held coiled back-swing with the spiked iron tusk bands glinting at the rear edge of the cone, ears pinned, eyes fierce.",
+          "1: 1. Neck whips violently across the full 130 deg arc, both iron-banded tusks raking snow and ice across 2.5 L, trunk flung high, amber eyes blazing.",
+          "3 (0.8 s + 1.5 L step back): 1. Follows through to the far side of the arc, forelegs braking, banners whipping forward. 2. Takes a heavy 1.5 L lumbering step backward on all four feet, tusks lifting clear of the snow, eyes tracking. 3. Squares back into rest stance, trunk curled, amber eyes steady.",
+          "Cone (130 deg, 2.5 L radius).",
+          "None."
+        ],
+        [
+          "Shieldwall March",
+          "W4 Muster Line (stronger form; 1.2 s tell, a row 1.2 L deep, abreast from wall to wall, with one 2.1 L gap, sweeping the whole ring (LR105, LR471 (5)), 6 spectral guards at Run, Hit)",
+          "4: 1. Forefeet scuff twin furrows in the snow, head dipping as frost mist pours off the frost-skull harness bosses, amber eyes fixed across the ring. 2. Raises its trunk high and shakes the timber platform so all three frost-sigil banners whip straight out, tusks lifted, eyes glowing bright. 3. Lowers its tusks toward the marked Stampede lane as pale-blue spectral Icebound Huskarls form along the wall, neck braced, eyes narrowed. 4. Held tense command stance with trunk pointing down the lane and banners rigid, amber eyes locked on the march.",
+          "1: 1. Forefoot stomps once to loose the line of six spectral guards marching wall to wall at Run with a clear 2.1 L gap, tusks levelled, amber eyes steady.",
+          "3 (0.8 s): 1. Trunk curls back in as the spectral frost fades from the harness bosses, shoulders easing, eyes watching the gap. 2. Weight shifts back onto all four greaves, platform steadying, eyes tracking the rider. 3. Returns to rest stance, banners rippling, amber eyes calm.",
+          "The row's whole path, way B (`FX6-5`): the ring's floor from the wall behind it to the far wall, on both sides of one clear aisle 2.1 L wide (the gap's path); the fill sweeps with the march over the 1.2 s tell; edge markers at the start wall (`LR105`, `LR471 (5)`).",
+          "None."
+        ]
+      ],
+      "section": [
+        "LA5 Frostpeak Pass: boss and giant body cards",
+        "Boss cards",
+        "Mammoth Bull (Warlord)"
+      ]
+    },
+    {
+      "header": [
+        "Attack",
+        "Kit card",
+        "Tell poses (count: each pose)",
+        "Strike poses (one per damage beat)",
+        "Recovery poses",
+        "Mark",
+        "Overrides"
+      ],
+      "id": "L151",
+      "rows": [
+        [
+          "Ice-Caltrop Toss",
+          "R1 Caltrop Spill (0.9 s tell, 5 rings 0.6 L behind, 4.0 s striped Graze)",
+          "3: 1. Raider leans backward over the rear coin chest, free hand dipping into a spiky frost-iron pouch, cyan eyes eyeing the rider's line. 2. Draws his throwing arm wide across the sled tail, five jagged ice-caltrops glinting between his fingers, axe braced on the rail, eyes narrowed. 3. Held coiled pitch pose with chest twisted backward and snow spraying off the runners, cyan eyes locked behind.",
+          "1: 1. Sweeps his arm backward in a wide arc, scattering five ice-caltrop clusters into the marked Landing rings behind the sled, cyan eyes bright.",
+          "3 (continues running): 1. Hand drops back to the traces, sled runners biting straight again, eyes glancing forward. 2. Shifts weight to steady the piled chests, axe rising to his hip, eyes checking the gate. 3. Settles into gliding rest pose, fur cape streaming, cyan eyes watching over his shoulder.",
+          "5 Landing rings (0.6 L radius) behind the sled, striped Graze patch for 4.0 s.",
+          "None."
+        ],
+        [
+          "Frost-Knife Fan",
+          "R2 Knife Flick (0.9 s tell, 3 Bolt lines 30 deg fan backward, Hit)",
+          "3: 1. Raider pivots his hips on the rear runners, left hand holding the traces taut while right hand fans three frost-bladed knives, cyan eyes locking onto the rider. 2. Pulls his knife elbow high beside his helm, three blades sparkling pale blue, fur cape flaring, eyes narrowed. 3. Held taut wrist-cock with all three knife tips lined up along the 30 deg fan, sled steady, cyan eyes fixed back.",
+          "1: 1. Snaps his wrist backward releasing all three frost knives together down the Bolt lines, shoulder recoiling, cyan eyes bright.",
+          "3 (0.4 s): 1. Throwing hand drops to his belt, body turning half-forward on the runners, eyes checking the track. 2. Grips the ice-axe again and leans into the sled's turn, eyes scanning the rider. 3. Resumes gliding rest pose, cape streaming, cyan eyes steady.",
+          "3 Bolt lines, 30 deg fan backward.",
+          "None."
+        ],
+        [
+          "Sled-Horn Ram",
+          "R3 Wheel and Gore (0.9 s tell, 1.4x5 L Charge lane, Heavy)",
+          "3: 1. Raider yanks hard on one trace, whipping the sled into a sharp tight U-turn toward the rider, axe raised high, cyan eyes blazing. 2. Plants both boots wide on the sled deck, lowering the iron-shod sled prow straight down the lane, Snow Stalkers (or poling axe if unhitched) coiled low, eyes locked. 3. Held braced charge stance as snow plumes behind the runners, axe pointed forward, cyan eyes fierce.",
+          "2: 1. Travel pose: sled hurtles straight down the 5 L lane with iron prow gleaming, raider leaning low over the front chest, eyes bright. 2. Impact pose: prow and axe slash through the end of the lane in a burst of snow, raider braced wide, eyes wide.",
+          "3 (straight to 1.5 s open): 1. Sled skids sideways to a halt with one runner dug deep, dropping into the open Opening pose. 2. Raider clings to the rail panting frost while the sled rocks still, cyan eyes blinking. 3. Hauls the sled back onto its runners and kicks off toward the gate, eyes refocusing.",
+          "Charge lane (FX6-2/3), 1.4x5 L.",
+          "None."
+        ],
+        [
+          "Runner Fishtail",
+          "R4 Cart Fishtail (stronger form; 0.9 s tell, 120 deg 3 L Cone behind, Heavy)",
+          "3: 1. Raider shifts all weight onto the outside runner, kicking the inside edge hard into the snow, axe gripped two-handed for balance, cyan eyes glancing back. 2. Yanks the traces sharply inward so the sled tail begins to swing wide across the rider's bow, coin chests rattling loud, eyes narrowed. 3. Held high-lean drift poise at the edge of the whip, snow cresting under the rear iron rail, cyan eyes locked on the cone.",
+          "1: 1. Sled tail whips violently across the full 120 deg 3 L Cone behind, throwing a rooster-tail of ice and smashing everything in the arc, cyan eyes fierce.",
+          "3 (0.5 s, spilling coins): 1. Sled snaps back straight onto both runners as a fresh handful of gold coins bursts from the rear chest, raider steadying. 2. Shifts boots back to the centre deck, axe raised, eyes checking the gate clock. 3. Resumes gliding rest pose, cape streaming, cyan eyes watching back.",
+          "Cone (120 deg, 3 L radius) behind the sled.",
+          "None."
+        ]
+      ],
+      "section": [
+        "LA5 Frostpeak Pass: boss and giant body cards",
+        "Boss cards",
+        "Draugr Sled-Robber (Runner)"
+      ]
+    },
+    {
+      "header": [
+        "Name",
+        "What",
+        "Status"
+      ],
+      "id": "L214",
+      "rows": [
+        [
+          "Avalanche Ettin",
+          "2.5x boss, two-headed frost giant with pine trunk club, right-facing three-quarter + parted limbs",
+          "To be drawn"
+        ],
+        [
+          "Dread Avalanche Ettin",
+          "Stronger form add-ons: ice horns on both skulls, frozen chains on pine trunk club",
+          "To be drawn"
+        ],
+        [
+          "Frostbow Draugr",
+          "2.5x boss, frozen cloak corpse archer with ice longbow, right-facing three-quarter + parted limbs",
+          "To be drawn"
+        ],
+        [
+          "Dread Frostbow Draugr",
+          "Stronger form add-ons: crystal-ice longbow, smoking frost-plated quiver",
+          "To be drawn"
+        ],
+        [
+          "Icebound Mortarman",
+          "2.5x boss, frost dwarf with stone hip mortar and frost bombs, right-facing three-quarter + parted limbs",
+          "To be drawn"
+        ],
+        [
+          "Dread Icebound Mortarman",
+          "Stronger form add-ons: twin-mouthed iron-banded mortar, glowing rune frost keg on back",
+          "To be drawn"
+        ],
+        [
+          "Crag Wyvern Matriarch",
+          "2.5x boss, slate-blue ice-crested wyvern, right-facing three-quarter + parted wings and jaw",
+          "To be drawn"
+        ],
+        [
+          "Dread Crag Wyvern Matriarch",
+          "Stronger form add-ons: icicle wing spikes, glowing pale-blue dorsal frost mane",
+          "To be drawn"
+        ],
+        [
+          "Mammoth Bull",
+          "2.5x boss, woolly war mammoth with iron-banded tusks and timber banner platform",
+          "Drawn: `EN25-3` (needs parted rig layers and two Rime Javelineer platform helper sprites)"
+        ],
+        [
+          "Dread Mammoth Bull",
+          "Stronger form add-ons: spiked frost-iron brow barding, fourth frost-sigil prow banner",
+          "To be drawn"
+        ],
+        [
+          "Draugr Sled-Robber",
+          "2.5x boss, corpse raider on coin-chest sled pulled by two Snow Stalkers, right-facing three-quarter + parted pieces",
+          "To be drawn"
+        ],
+        [
+          "Dread Draugr Sled-Robber",
+          "Stronger form add-ons: spiked iron tail-blades on sled frame, frost lanterns on runner tips",
+          "To be drawn"
+        ],
+        [
+          "Giant Frost Draugr",
+          "2.5x giant painting based on `EN18-1` (regular drawn), parted limbs",
+          "To be drawn (regular drawn: `EN18-1`)"
+        ],
+        [
+          "Giant Snow Stalker",
+          "2.5x giant painting based on `EN18-2` (regular drawn), parted limbs",
+          "To be drawn (regular drawn: `EN18-2`)"
+        ],
+        [
+          "Giant Glacial Ram",
+          "2.5x giant painting based on `EN19-1` (regular drawn), parted limbs",
+          "To be drawn (regular drawn: `EN19-1`)"
+        ],
+        [
+          "LA5 attack-key pose sheets (animation only, not new bodies)",
+          "Full entry, rest, opening, flinch, death, tell, strike and recovery key-pose sheets for all 6 LA5 bosses and 3 LA5 giants above (no attack poses drawn yet)",
+          "To be drawn"
+        ],
+        [
+          "LA5 signature props and mark variants",
+          "Ettin 120 deg blind-side segments, wall-rebound shard Bolt line glow, 1.0 L solid ice-spike clusters and Mortarman frost lock shards, Sled-Robber neutral broken trace-release ring, plus shared Cone and Arena ring marks if not yet painted",
+          "To be drawn"
+        ],
+        [
+          "LA5 boss arena wall and collapse",
+          "Ring wall of jagged ice shards, solid rim art plus wall-break collapse into gems",
+          "To be drawn"
+        ]
+      ],
+      "section": [
+        "LA5 Frostpeak Pass: boss and giant body cards",
+        "Pictures this land still needs"
+      ]
+    },
+    {
+      "header": [
+        "Choice",
+        "Vampire Survivors",
+        "Survivor.io",
+        "Dusk Knight",
+        "Why better for the player",
+        "Source"
+      ],
+      "id": "L237",
+      "rows": [
+        [
+          "Avalanche Ettin Two-Head Quarrel (`ettin.blind_hold_s` = 1.5, `ettin.quarrel_open_s` = 1.8)",
+          "UNKNOWN",
+          "STATED: Corpsehound and Mega Devourer charge without blind-side positioning counterplay",
+          "Holding inside the bald blind head's marked 120 deg left-flank sector for 1.5 s makes the two heads fight over the pine club for a 1.8 s open stagger",
+          "Turns the Ettin's two-headed body into a readable flank-holding play distinct from wall stuns and prop-baiting",
+          "`game-plan/ENEMIES-bosses.md` (citing [The Clashify](https://theclashify.com/survivor-io-chapter-guide))"
+        ],
+        [
+          "Wall-shatter rebound stuns Frostbow Draugr (`frostbow.shard_tell_s` = 0.90, `frostbow.rebound_stun_s` = 1.6)",
+          "UNKNOWN; projectiles mostly travel without wall-bounce punish",
+          "STATED: Manager throws phones that bounce off walls and leaves a brief punish window",
+          "Arrow wall-impact triggers two reflected 0.90 s Bolt lines (meeting the boss tell floor); angling a shot near the wall lets the Draugr's own shard snap its bowstring for a 1.6 s open stagger",
+          "Turns a kiting archer's wall hazard into a skill play the rider can aim back at the boss, instead of passive extra bullets",
+          "`game-plan/ENEMIES-bosses.md` (citing [AppGamer, Chapter 11](https://www.appgamer.com/survivorio/chapter-11-armory-warning))"
+        ],
+        [
+          "Crag Wyvern Matriarch S3 Frost Breath Cone replaces 360 deg Shockwave ring (`matriarch.s3_tell_s` = 1.0)",
+          "UNKNOWN",
+          "STATED: Queen Papillon sprays projectiles and spawns mobs without a flank-interrupt rule",
+          "Forward 90 deg 3.0 L Cone (1.0 s tell, Hit) leaves her back open; striking her flanks during the inhale cancels the summon and earns a 1.8 s open stagger",
+          "Rewards bold flanking behind a grounded flier instead of forcing the rider to wait out an unavoidable ring and summon",
+          "`game-plan/ENEMIES-bosses.md` (citing [The Clashify](https://theclashify.com/survivor-io-chapter-guide))"
+        ],
+        [
+          "Icebound Mortarman Ice-Spike Box-In (`mortarman.spike_life_s` = 4.0, `mortarman.box_radius_L` = 3.0, `mortarman.boxed_open_s` = 1.8)",
+          "UNKNOWN",
+          "STATED: Chairman hops and explodes without shell-placement box-in counterplay",
+          "Circling tight during Bo1 so all three aimed shells land within 3.0 L of him hems his stone mortar in with three solid ice-spike clusters for a 1.8 s open stagger, separate from self-blast",
+          "Flips normal Bombardier kiting into tight close-in shell placement and gives a signature distinct from the kit's self-blast counter",
+          "`game-plan/ENEMIES-bosses.md` (citing [The Clashify](https://theclashify.com/survivor-io-chapter-guide))"
+        ],
+        [
+          "Mammoth Bull Platform Crew rattle stagger (`mammoth.platform_stagger_s` = 1.5)",
+          "UNKNOWN",
+          "UNKNOWN",
+          "Two platform Javelineers fire 0.90 s Bolt lines during rests with a 120 deg rear blind spot; striking the Mammoth during their 0.6 s recovery rattles the platform for a 1.5 s open stagger",
+          "Keeps Warlord rests active and gives melee and ranged riders alike a way to counter elevated crew fire",
+          "`game-plan/ENEMIES-bosses.md` section 6 (D8, D12)"
+        ],
+        [
+          "Draugr Sled-Robber Cut Loose open stall (`sled.cut_loose_open_s` = 1.8)",
+          "UNKNOWN",
+          "UNKNOWN",
+          "At 50% health the Snow Stalkers break free as the fight's 2 helpers, the sled stalls open for 1.8 s and then drops from Run to Walk with no Sprint bursts",
+          "Rewards aggressive early damage in the 30 s Runner chase with a clear turning point that slows the quarry before the gate opens",
+          "`game-plan/ENEMIES-bosses.md` section 6 (D20)"
+        ]
+      ],
+      "section": [
+        "LA5 Frostpeak Pass: boss and giant body cards",
+        "Decision records (choices beyond the role kit)"
+      ]
+    }
+  ]
+}

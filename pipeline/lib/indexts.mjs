@@ -1,0 +1,98 @@
+// Makes src/data/index.ts: typed access for the game code. Needs resolveJsonModule.
+import { cmp } from './util.mjs';
+
+const union = (names) => (names.length ? names.sort(cmp).map((n) => `\n  | ${JSON.stringify(n)}`).join('') : ' never');
+
+export function makeIndexTs({ settings, strings, rankCards, cues, music }) {
+  const kinds = [...new Set(Object.values(settings).map((s) => s.kind))];
+  return `// MADE BY pipeline/data.mjs from the plan. Never edit by hand: run "node pipeline/data.mjs".
+// Typed access to the made data. The provenance (plan file and line of every value) is in ./provenance/
+// and is not imported here, so the shipped game need not carry it.
+import settingsJson from './settings.json';
+import textJson from './text.json';
+import soundJson from './sound.json';
+import firstRunJson from './first-run.json';
+import manifestJson from './MANIFEST.json';
+
+export type SettingKind =${union(kinds)};
+
+export interface Setting {
+  kind: SettingKind;
+  /** The plan's own text of the value (for a table with several value columns: one text a column). */
+  raw: string | Record<string, string>;
+  /** The value read from that text; null when the text is not parsed. */
+  value: unknown;
+  parsed: boolean;
+  unit?: string;
+  unitInValue?: string;
+  overridden?: boolean;
+}
+
+export type SettingName =${union(Object.keys(settings))};
+
+export const settings = settingsJson as unknown as Record<SettingName, Setting>;
+
+function fail(name: string, want: string): never {
+  throw new Error('setting ' + name + ' is not ' + want + ' in src/data/settings.json');
+}
+
+/** A setting that is one number. */
+export function settingNumber(name: SettingName): number {
+  const s = settings[name];
+  if (!s || s.kind !== 'number' || typeof s.value !== 'number') fail(name, 'a number');
+  return s.value as number;
+}
+
+/** A setting that is a list of numbers (for example one value a rank). */
+export function settingNumbers(name: SettingName): number[] {
+  const s = settings[name];
+  if (!s || s.kind !== 'list' || !Array.isArray(s.value) || s.value.some((x) => typeof x !== 'number')) fail(name, 'a list of numbers');
+  return s.value as number[];
+}
+
+/** A setting that is yes or no. */
+export function settingFlag(name: SettingName): boolean {
+  const s = settings[name];
+  if (!s || s.kind !== 'boolean' || typeof s.value !== 'boolean') fail(name, 'yes or no');
+  return s.value as boolean;
+}
+
+/** A setting that is one word (an enum value). */
+export function settingWord(name: SettingName): string {
+  const s = settings[name];
+  if (!s || (s.kind !== 'word' && s.kind !== 'words' && s.kind !== 'colour') || typeof s.value !== 'string') fail(name, 'a word');
+  return s.value as string;
+}
+
+/** A setting of a table with several value columns (Rank 1 to Rank 5, Land 4 to Land 8). */
+export function settingColumns(name: SettingName): Record<string, unknown> {
+  const s = settings[name];
+  if (!s || s.kind !== 'columns') fail(name, 'a row of columns');
+  return s.value as Record<string, unknown>;
+}
+
+export type TextKey =${union(Object.keys(strings))};
+
+/** Every string the player reads, under its key (LR76). */
+export const strings = textJson.strings as unknown as Record<TextKey, string>;
+
+export type RankCardKey =${union(Object.keys(rankCards))};
+
+export interface RankCardLine { key: string; fills: Record<string, number | string>; from: string[]; raw: string }
+export interface RankCard { weaponId: string; rank: number; lines: RankCardLine[] }
+export const rankCards = textJson.rankCards as unknown as Record<RankCardKey, RankCard>;
+export const placeholders = textJson.placeholders as unknown as Record<string, { longest: string }>;
+
+export type SoundCueId =${union([...cues])};
+export type MusicId =${union([...music])};
+export const soundCues = soundJson.cues as unknown as Record<SoundCueId, Record<string, string | number | null>>;
+export const musicList = soundJson.music as unknown as Record<MusicId, Record<string, string | number | null>>;
+
+/** What the first playable run needs, read from the plan's tables. */
+export const firstRun = firstRunJson as unknown as Record<string, unknown>;
+
+/** The hash of the whole data set. A replay file names it. */
+export const DATA_SET_HASH: string = manifestJson.dataSetHash;
+export const PLAN_COMMIT: string = manifestJson.planCommit;
+`;
+}

@@ -1,0 +1,2532 @@
+{
+  "file": "game-plan/SCREENS-run.md",
+  "tables": [
+    {
+      "header": [
+        "Screen",
+        "Device shape",
+        "What changes",
+        "New or redraw",
+        "Drawn code"
+      ],
+      "id": "L7",
+      "rows": [
+        [
+          "Run HUD",
+          "Computer (`1920x1080`), iPad (`2048x1536`), upright phone (`1179x2556`)",
+          "Draw at true play-view scale (`80.0 / 98.5 / 96.4 px/L` in waves, `64.0 / 81.4 / 96.4 px/L` in the `8 L` lord ring, replacing the close-up mockup view widths of `8.80 / 7.70 / 4.83 L` against the plan's `24.00 / 20.78 / 12.23 L`, where the knight takes `2.73x / 2.70x / 2.53x` more of the screen width); unify on kit `UI17-1`; crimson wax seal on top-left level badge on every shape with NO second seal on the boss plate (`LR57`); move Whetstone to relic row; add rank pips, `READY` mark, thin under-mount health bar, off-screen chest arrow (`LR83` split), stacked mount mutations, and Borderland Keep `8 L` stake-and-banner arena wall with ordinary enemies cleared (no kill increment per `LR33`; dropped gems and coins stay on grass per `LR62`); kill count beside gold on computer and iPad, under gold right-aligned on upright phone (`LR35`); parked `15:00` with Castellan Vane; translatable live text (`LR36`, `game-plan/GAME-PLAN-text.md`).",
+          "Redraw",
+          "`UI2-1`, `UI18-1`, `UI18-2`"
+        ],
+        [
+          "Run HUD",
+          "Phone held sideways (`2556x1179`)",
+          "Compact landscape HUD in kit `UI17-1` at true play-view scale (`96.4 px/L` in waves, `77.2 px/L` in the `8 L` lord ring), crimson wax seal on top-left level badge (`LR57`), kill count beside gold, touch-safe Pause and slot spacing, lower 40% steering zone clear, and `game-plan/BALANCE.md` crowd density for the minute shown (`LR18`).",
+          "New",
+          "None"
+        ],
+        [
+          "Run HUD, land rules (LA2 to LA8)",
+          "Computer (`1920x1080`), iPad (`2048x1536`), upright phone (`1179x2556`), sideways phone (`2556x1179`)",
+          "True play-view scale (`80.0 / 98.5 / 96.4 / 96.4 px/L`) with minute-matched wave crowd; distinct ground marks and non-blocking first-meeting captions (`land_rule_caption_s = 4.5 s`, text in `game-plan/GAME-PLAN-text.md`) for LA2 `Briar Snags`, LA3 `Lingering Bile`, LA4 `Sand Ridges`, LA5 `Shatter Shards`, LA6 `Cinder Fall`, LA7 `Fae Glamour` (step-through copy per `LR55`), and LA8 `Geometric Formation` (`LR42`, `LR46`).",
+          "New",
+          "None"
+        ],
+        [
+          "First-run teaching captions",
+          "Computer (`1920x1080`), iPad (`2048x1536`), upright phone (`1179x2556`), sideways phone (`2556x1179`)",
+          "True play-view scale (opening medians `15` at `0:15` and `16` at `0:30`; later captions use minute-matched crowds); non-blocking `Hold to ride` (`teach_ride_caption_s = 5.0 s`) with active-device icon, first-card `Choose a weapon or relic` with tool captions, first-chest Skip caption on the reveal and Collect caption on the summary (LR340), and first-boss danger-mark caption (`game-plan/GAME-PLAN-text.md`); fades cleanly without covering knight, danger marks, or boss bar.",
+          "New",
+          "None"
+        ],
+        [
+          "Found-weapon banner",
+          "Computer (`1920x1080`), iPad (`2048x1536`), upright phone (`1179x2556`), sideways phone (`2556x1179`)",
+          "True play-view scale (level-entry crowd); non-blocking level-entry banner `A weapon can be found on this level: {weapon}` (`run.found.banner`, `found_weapon_banner_s = 4.0 s`) on reveal levels until bought (`LR23`, `LR76`, `LR81`); fades without stealing focus.",
+          "New",
+          "None"
+        ],
+        [
+          "Level-up cards",
+          "Computer (`1920x1080`)",
+          "True play-view scale dimmed behind modal (minute-matched wave crowd); kit `UI17-1`; 3 vertical cards (`LR9`); uniform equipped Card Frame border (`LR8`); labelled badges (`Weapon` or `Relic`, `New`, `Evolve Ready`, `Mutation`, `Found`); 6+6 build strip; `1 of 3` queue counter; `Hold` button; Banish carried-item confirmation (`LR38`); live Skip XP amount; exact stat-tag lines and helper copy (`game-plan/GAME-PLAN-text.md`); controller focus ring; `overlay_safety_s = 0.4 s` on close (`LR60`).",
+          "Redraw",
+          "`UI3-1`"
+        ],
+        [
+          "Level-up cards (layouts, short/fallback hand, Banish confirm)",
+          "iPad (`2048x1536`), upright phone (`1179x2556`), sideways phone (`2556x1179`), plus computer (`1920x1080`) proof of fallback/Banish",
+          "True play-view scale dimmed behind modal; 3 columns on iPad, wide rows on sideways phone, 3 stacked horizontal rows on upright phone (`LR9`, `LR18`); one proof of the short and fallback-only hand (`Supplies`: `Heal` + `Gold` with tools dimmed, `LR24`); carried-item Banish confirmation (`LR38`).",
+          "New",
+          "None"
+        ],
+        [
+          "Boss warning",
+          "Computer (`1920x1080`), iPad (`2048x1536`), upright phone (`1179x2556`), sideways phone (`2556x1179`)",
+          "True play-view scale with boss camera ease (`game-plan/BALANCE-feel.md`); `3.0 s` (`boss_warning_s = 3.0`) danger-coloured top banner with boss name and kind, pulsing edge vignette (1/s max), always-on entry-edge marker (`LR83`), faint moving arena ring locking at `3.0 s` (`LR29`), ordinary enemies fading to ash with no kills added (`LR33`), and dropped gems and coins staying where they fell (`LR62`).",
+          "New",
+          "None"
+        ],
+        [
+          "Boss bar",
+          "Computer (`1920x1080`), iPad (`2048x1536`), upright phone (`1179x2556`)",
+          "True play-view scale; remove the second crimson seal from the boss plate (`LR57`); add lord 3-phase bar on all shapes (two notches at 2/3 and 1/3 health, `Phase 1 of 3`, `Guarded` phase-break shield hatch, `LR41`); on upright phone fill the right-of-slots span (moved down below the `LR35` kill pill, ending flush with slot bottom, `LR11`, `LR35`).",
+          "Redraw",
+          "`UI2-1`, `UI18-1`, `UI18-2`"
+        ],
+        [
+          "Boss bar variants (Dread, Giant, Runner escape clock, Twin divider, sideways phone)",
+          "Computer (`1920x1080`), iPad (`2048x1536`), upright phone (`1179x2556`), sideways phone (`2556x1179`)",
+          "True play-view scale; no second seal (`LR57`); `Dread {boss}` + second iron band, Giant bar, Runner escape bar (`runner.escape_s = 30 s`, paused while Runner cannot be hit per `LR63`, always-on Runner marker and gate marks per `LR83`, switching to `Escaping` when expired per `LR32` revised), Twin Forge-Wardens divider (`One health for both`), and sideways phone centered boss bar (`LR18`).",
+          "New",
+          "None"
+        ],
+        [
+          "Live lord overlays (`UI51`: Phase break and Level clear)",
+          "iPad (`2048x1536`), upright phone (`1179x2556`), sideways phone (`2556x1179`); same live treatment on computer (`1920x1080`, no extra tile)",
+          "Per `LR92` and `game-plan/ENEMIES-lords.md`, one 2-moment strip per shape with a compact underbar caption centered on the lord bar (on the upright phone `Guarded` starts at the left end of the right-of-slots column, because the phase tag shares its row, and `Level clear` stands alone, centred, `LR109`), neutral light text on dark backing, no arena dimmer, and only the top-left level seal (`LR57`): Moment 1 **Phase break** switches the badge to `Phase 2 of 3` or `Phase 3 of 3` (`run.boss.phase`), hatches the held fill without hiding either notch, and shows `Guarded` (`run.boss.phase_break`) for `lord_phase_break_s = 2.0 s` until the next full tell; Moment 2 **Level clear** clears danger art on the final hit, holds the empty bar and both notches, and swaps to `Level clear` (`run.boss.stage_clear`, `120/14/1`) through `lord_death_s = 3.0 s` + `victory_settle_s = 1.2 s` before Victory (still camera/no flash and still settlement under Reduce Motion; rider defeat snapshots actual bar under `LR68`).",
+          "New",
+          "None (new code `UI51`)"
+        ],
+        [
+          "Chest opening (5 moments and 1/3/5 peaks)",
+          "Computer (`1920x1080`)",
+          "True play-view scale dimmed behind modal; preserve lighting and art; unify keyhole lock plate, banner trim, and tile frames (`LR8`); add rank changes (`Rank {from} to {to}`), exact stat-tag lines (`game-plan/GAME-PLAN-text.md`), `Skip` cue from chest 1, `Redraw (1)` dimming to `(0)` when owned and hidden when unowned (`LR21`), verified `BALANCE.md` gold (`+60`, `+150`, `+250`; caught Runner war chest 3 or 5 items never 1 per `LR66`), and `overlay_safety_s = 0.4 s` on Collect (`LR60`).",
+          "Redraw",
+          "`UI13-1`, `UI13-2`, `UI13-3`, `UI13-4`"
+        ],
+        [
+          "Chest opening (mobile/tablet layouts) and Evolve/Fuse choice",
+          "Computer (`1920x1080`), iPad (`2048x1536`), upright phone (`1179x2556`), sideways phone (`2556x1179`)",
+          "True play-view scale dimmed behind modal; iPad (centered chest + horizontal arc + side gold plate), upright phone (stacked vertical item rows above chest + sticky bottom `Collect` / `Redraw`), and sideways phone (compact chest + horizontal row + side buttons) (`LR18`); plus the new Evolve or Fuse choice screen (`LR25`) showing each ready transformation card (uses, gives, mount change, closes for this run) and `Not now`.",
+          "New",
+          "None"
+        ],
+        [
+          "Evolution and fusion",
+          "Computer (`1920x1080`)",
+          "True play-view scale dimmed behind modal; keep `UI14-3` spark loop (swap Sunderlance text line only); in `UI14-1` Moment 2 keep `Gilded Spurs` whole (`LR13`) and use `card.evolved.evolved_sunderlance.desc`; in `UI14-2` restore Moment 4 crimson wax seal, use `card.fusion.comet_flail.desc`, state `One weapon slot freed` (`run.fuse.slot_freed`), and draw the freed slot empty (`LR13`); add `Skip` cue.",
+          "Redraw",
+          "`UI14-1`, `UI14-2`"
+        ],
+        [
+          "Evolution and fusion",
+          "iPad (`2048x1536`), upright phone (`1179x2556`), sideways phone (`2556x1179`)",
+          "True play-view scale dimmed behind modal; iPad (centered vortex and resting card + bottom `Continue`), upright phone (stacked source cards pulling to center + tall resting card + bottom `Continue`), and sideways phone (wide split source cards + centered resting card + side/bottom `Continue`) matching `UI14-1`, `UI14-2`, and `UI14-3` (`LR18`).",
+          "New",
+          "None"
+        ],
+        [
+          "Pause",
+          "Computer (`1920x1080`)",
+          "True play-view scale dimmed behind modal (minute `07:42` crowd of about 105 enemies); widened two-area tabbed panel (`BUILD` + `STATS`) in kit `UI17-1`; run time, gold so far, hits taken, 6+6 ranks, live weapon damage, evolution/fusion partners, four buttons (`RESUME`, `SETTINGS`, `RESTART`, `LEAVE`), with `LEAVE` opening the new `SAVE AND LEAVE` / `END THE RUN` prompt (`LR59`; capitals by LR498).",
+          "Redraw",
+          "`UI11-1`"
+        ],
+        [
+          "Pause",
+          "iPad (`2048x1536`), upright phone (`1179x2556`), sideways phone (`2556x1179`)",
+          "True play-view scale dimmed behind modal; landscape two-area on iPad and sideways phone; single-column scroll with sticky bottom action bar on upright phone (`LR18`).",
+          "New",
+          "None"
+        ],
+        [
+          "Leave prompt (`LR59`) and Restart confirm",
+          "Computer (`1920x1080`), iPad (`2048x1536`), upright phone (`1179x2556`), sideways phone (`2556x1179`)",
+          "New `LR59` Leave prompt offering `SAVE AND LEAVE` (the buttons' words in capitals, LR498; keeps saved run for Title/Main Menu `Resume`) or `END THE RUN` (requires separate confirmation, `END THE RUN?`, key `run.pause.end_title`; keeps `gold_kept_on_death = 75%` start value, with no bonuses or defeat floor) plus `CANCEL` (Back cancels); plus companion Restart confirm showing `You keep {amount} gold. No survival or clear bonuses.` (`GAME-PLAN-exact-rules.md` G6, `game-plan/GAME-PLAN-text.md`).",
+          "New",
+          "None"
+        ],
+        [
+          "Revive prompt and post-revive safety window",
+          "Computer (`1920x1080`), iPad (`2048x1536`), upright phone (`1179x2556`), sideways phone (`2556x1179`)",
+          "True play-view scale with minute-matched crowd or boss ring; frozen lethal frame with `Rise again` (remaining charge) and `Fall`; Back does nothing (`LR28`); plus proof of the `2.0 s` post-revive safety window (`revive_health = 50%`, `revive_safety_s = 2.0 s`, `revive_boss_rest_s = 2.0 s` per `LR34`, cleared shots/marks).",
+          "New",
+          "None"
+        ],
+        [
+          "Victory",
+          "Computer (`1920x1080`)",
+          "True play-view scale settled battlefield behind modal; remove `SEALS 2/3` (`LR12`); fix `TIME` to `10:00` (sample A `Seed 20015`) or `16:59` (`15:00` parked, sample C `Seed 20069`) and real kill count from `BALANCE.md` section 10; two-column layout with itemized gold (`Collected`, `Unopened chests` if any, `Survival bonus, 3 quarters`, `Clear bonus`, `First clear bonus`, `Total gold`, `Already in your purse`), level reached, `Damage by weapon` + DPS, unlocks + `Weapon revealed: {weapon}` with price (`LR23`), and four buttons (`NEXT LEVEL` or, on a lord's level, `CONTINUE` per LR374; `UPGRADES`, `RETRY`, `MAIN MENU`, `LR151`).",
+          "Redraw",
+          "`UI11-2`"
+        ],
+        [
+          "Victory",
+          "iPad (`2048x1536`), upright phone (`1179x2556`), sideways phone (`2556x1179`)",
+          "True play-view scale dimmed behind modal; two-column on iPad and sideways phone; stacked single column on upright phone (`LR18`).",
+          "New",
+          "None"
+        ],
+        [
+          "Defeat",
+          "Computer (`1920x1080`)",
+          "Keep the `UI11-4` background as Brandon picked it (`LR75`); two-column layout with `TIME`, `KILLS`, `LEVEL`, itemized gold separating `Gold kept` and `Gold lost` (`gold_kept_on_death = 75%` start value, `LR22`), `Survival bonus, {n} quarters`, `Base pay` (`defeat_floor = 10`), `Total gold`, `Already in your purse`, first-defeat buy hint (`LR58`), `Damage by weapon` + DPS, and three buttons (`RETRY`, `UPGRADES`, `MAIN MENU`).",
+          "Redraw",
+          "`UI11-4`"
+        ],
+        [
+          "Defeat (mobile/tablet and defeat-inside-ring proof)",
+          "iPad (`2048x1536`), upright phone (`1179x2556`), sideways phone (`2556x1179`), plus computer (`1920x1080`) defeat-in-ring proof",
+          "Keep `UI11-4` background as picked (`LR75`); two-column on iPad and sideways phone, stacked single column on upright phone (`LR18`); plus defeat-inside-ring state (`LR68`) showing the boss's or lord's name and its health bar as it stood at defeat (with phase notches at 2/3 and 1/3 for a lord, e.g. `Castellan Vane`).",
+          "New",
+          "None"
+        ],
+        [
+          "Controller lost",
+          "Computer (`1920x1080`), iPad (`2048x1536`), upright phone (`1179x2556`), sideways phone (`2556x1179`)",
+          "True play-view scale paused behind modal; pause overlay on controller disconnect mid-run (`game-plan/GAME-PLAN-text.md`); reconnect alone does not resume; any fresh input or `RESUME` tap clears it without leaking into play (`GAME-PLAN-exact-rules.md` I5).",
+          "New",
+          "None"
+        ],
+        [
+          "Size check (true play-view scale)",
+          "Computer (`1920x1080`), iPad (`2048x1536`), upright phone (`1179x2556`), sideways phone (`2556x1179`)",
+          "Line-up on Borderland Keep grass showing Knight (`1.00 L` body / `1.71 x 0.95 L` full sprite), Fodder (`0.55 L`), Heavy (`1.05 L`), Elite (`1.35 L`, steady gold rim per `LR70`), Boss (`1.85 L`), and Lord (`2.20 L`) side by side at exact true play-view `px/L` (`80.0 / 98.5 / 96.4 / 96.4 px/L` at `view_area_L2 = 324.0 L^2`) across all four device shapes (`game-plan/BALANCE-feel.md`).",
+          "New",
+          "None"
+        ],
+        [
+          "View choice (three play-view sizes for Brandon)",
+          "Computer (`1920x1080`), upright phone (`1179x2556`)",
+          "Same live Borderland Keep minute `07:42` combat scene (about 105 enemies on screen, danger marks active, kit `UI17-1` HUD with `LR57` single top-left seal) rendered at three equal-area view sizes agreed with `game-plan/BALANCE-feel.md`: Option A Close `225 L^2` (`96.0 / 115.7 px/L`), Option B Recommended `324 L^2` (`80.0 / 96.4 px/L`), and Option C Wide `400 L^2` (`72.0 / 86.8 px/L`), so Brandon can pick gameplay zoom. Picked: Option B (LR339).",
+          "New",
+          "None"
+        ]
+      ],
+      "section": [
+        "Dusk Knight: In-Run Screens Audit",
+        "Redraw list for the reference chat"
+      ]
+    },
+    {
+      "header": [
+        "Device shape",
+        "Canonical pixel size",
+        "Point / density",
+        "Aspect",
+        "Visible play view (`324 L^2`)",
+        "True scale (`px/L`)",
+        "Full knight sprite (`1.71 x 0.95 L`)",
+        "Ordinary crowd cap (`BALANCE.md`)"
+      ],
+      "id": "L54",
+      "rows": [
+        [
+          "Computer 16:9",
+          "`1920 x 1080 px`",
+          "`1920 x 1080 @1x`",
+          "1.778",
+          "`24.00 x 13.50 L`",
+          "`80.0 px/L`",
+          "`137 x 76 px`",
+          "`300` (`450` event)"
+        ],
+        [
+          "iPad 4:3",
+          "`2048 x 1536 px`",
+          "`1024 x 768 pt @2x`",
+          "1.333",
+          "`20.78 x 15.59 L`",
+          "`98.5 px/L`",
+          "`169 x 93 px`",
+          "`220` (`300` event)"
+        ],
+        [
+          "Upright phone 9:19.5",
+          "`1179 x 2556 px`",
+          "`393 x 852 pt @3x`",
+          "0.462",
+          "`12.23 x 26.50 L`",
+          "`96.4 px/L`",
+          "`165 x 91 px`",
+          "`150` (`220` event)"
+        ],
+        [
+          "Sideways phone 19.5:9",
+          "`2556 x 1179 px`",
+          "`852 x 393 pt @3x`",
+          "2.168",
+          "`26.50 x 12.23 L`",
+          "`96.4 px/L`",
+          "`165 x 91 px`",
+          "`150` (`220` event)"
+        ]
+      ],
+      "section": [
+        "Dusk Knight: In-Run Screens Audit",
+        "Canonical device sizes and true play-view scale"
+      ]
+    },
+    {
+      "header": [
+        "Element",
+        "Exact text or appearance",
+        "Where it sits",
+        "Status"
+      ],
+      "id": "L103",
+      "rows": [
+        [
+          "Reference label",
+          "`UI2-1` in white inside a black rounded box on a flat gray strip",
+          "Top-left header strip",
+          "MEASURED"
+        ],
+        [
+          "Experience bar",
+          "Full-width bright cyan-blue bar in a dark iron and gold frame with pointed diamond endcaps, about 52% filled",
+          "Across top edge of gameplay area",
+          "MEASURED"
+        ],
+        [
+          "Run level pill",
+          "`Level 12` in white serif inside a dark iron hexagon-sided gold-trimmed frame",
+          "Top-left, just below experience bar",
+          "MEASURED"
+        ],
+        [
+          "Player health bar",
+          "Red bar labeled `120 / 150` in white serif inside a pointed dark iron frame, about 75% filled, joined to the right side of the `Level 12` pill",
+          "Top-left, beside `Level 12`",
+          "MEASURED"
+        ],
+        [
+          "Top slot row",
+          "6 square iron-framed slots: slot 1 Greatsword, slot 2 Knight's Lance (with red tassel), slot 3 Whetstone (grey rectangular bar), slots 4 to 6 empty; no rank pips or badges",
+          "Top-left, below `Level 12` and health bar",
+          "MEASURED"
+        ],
+        [
+          "Bottom slot row",
+          "6 square iron-framed slots: slot 1 Gilded Spurs, slots 2 to 6 empty; no rank pips or badges",
+          "Top-left, below top slot row",
+          "MEASURED"
+        ],
+        [
+          "Run clock",
+          "`07:42` in large white serif numerals, no box",
+          "Top-center, below experience bar",
+          "MEASURED"
+        ],
+        [
+          "Boss nameplate",
+          "`Castellan Vane` in gold serif inside a dark iron beveled plaque with gold rivets",
+          "Top-center, directly below `07:42`",
+          "MEASURED"
+        ],
+        [
+          "Boss health bar",
+          "Long red bar inside a pointed dark iron frame, about 75% filled, no numbers",
+          "Top-center, directly below `Castellan Vane`",
+          "MEASURED"
+        ],
+        [
+          "Gold counter",
+          "Stacked gold coin icon beside `1,284` in white serif inside a dark iron gold-trimmed plate",
+          "Top-right, left of pause button",
+          "MEASURED"
+        ],
+        [
+          "Pause button",
+          "Two vertical white bars (`||`) inside a square chamfered dark iron gold-trimmed button",
+          "Top-right corner",
+          "MEASURED"
+        ],
+        [
+          "Gameplay scene",
+          "Mounted knight riding right in sunlit Borderland Keep ruins at `190 px/L` on a `1672 px` canvas (`8.80 L` wide vs `24.00 L` planned, `2.73x` share of screen width); Castellan Vane upper right; Boar Raiders and Gargoyle Hounds scattered across the field; cyan XP gems and gold coins on grass; no health bar under horse; no arena ring",
+          "Full background",
+          "MEASURED"
+        ]
+      ],
+      "section": [
+        "Dusk Knight: In-Run Screens Audit",
+        "Screen 1: HUD on a computer (`UI2-1`)",
+        "Inventory (`UI2-1`)"
+      ]
+    },
+    {
+      "header": [
+        "Element",
+        "Exact text or appearance",
+        "Where it sits",
+        "Status"
+      ],
+      "id": "L164",
+      "rows": [
+        [
+          "Reference label",
+          "`UI18-1` (bold white) and `HUD on iPad` (light gray) on a dark strip",
+          "Top-left header strip",
+          "MEASURED"
+        ],
+        [
+          "Experience bar",
+          "Full-width cyan-blue bar in an iron and gold frame with pointed diamond endcaps, about 65% filled",
+          "Across top edge of gameplay area",
+          "MEASURED"
+        ],
+        [
+          "Crimson wax seal",
+          "Round red wax seal stamped with an eight-point star, no fern leaves",
+          "Overlapping left end of `Level 12` pill, top-left",
+          "MEASURED"
+        ],
+        [
+          "Run level pill",
+          "`Level 12` in white serif inside a dark iron gold-trimmed plate",
+          "Top-left, right of the crimson seal",
+          "MEASURED"
+        ],
+        [
+          "Player health bar",
+          "Red bar labeled `120 / 150` in white serif inside a pointed dark iron frame, about 75% filled, joined to `Level 12`",
+          "Top-left, beside `Level 12`",
+          "MEASURED"
+        ],
+        [
+          "Top slot row",
+          "6 square iron-framed slots: slot 1 Greatsword, slot 2 Knight's Lance, slot 3 Whetstone (grey rectangular bar), slots 4 to 6 empty; no rank pips or badges",
+          "Top-left, below `Level 12` and health bar",
+          "MEASURED"
+        ],
+        [
+          "Bottom slot row",
+          "6 square iron-framed slots: slot 1 Gilded Spurs, slots 2 to 6 empty; no rank pips or badges",
+          "Top-left, below top slot row",
+          "MEASURED"
+        ],
+        [
+          "Run clock",
+          "`07:42` in large white serif numerals, flanked left and right by tapered gold spear-point lines and four-point diamonds",
+          "Top-center, below experience bar",
+          "MEASURED"
+        ],
+        [
+          "Boss frame",
+          "Single unified dark iron beveled panel with gold trim and side rivets containing `Castellan Vane` in gold serif above a red health bar (about 75% filled, no numbers)",
+          "Top-center, directly below `07:42`",
+          "MEASURED"
+        ],
+        [
+          "Gold counter",
+          "Stacked gold coin icon beside `1,284` in white serif inside a chamfered dark iron gold-trimmed plate",
+          "Top-right, left of pause button",
+          "MEASURED"
+        ],
+        [
+          "Pause button",
+          "Two vertical white bars (`||`) inside a square chamfered dark iron gold-trimmed button",
+          "Top-right corner",
+          "MEASURED"
+        ],
+        [
+          "Gameplay scene",
+          "Mounted knight riding right in Borderland Keep ruins at `188 px/L` on a `1448 px` canvas (`7.70 L` wide vs `20.78 L` planned, `2.70x` share of screen width); Castellan Vane at upper right; Boar Raiders and Gargoyle Hounds scattered around; cyan XP gems and gold coins; no under-horse health bar; no arena ring",
+          "Full background",
+          "MEASURED"
+        ]
+      ],
+      "section": [
+        "Dusk Knight: In-Run Screens Audit",
+        "Screen 2: HUD on an iPad (`UI18-1`)",
+        "Inventory (`UI18-1`)"
+      ]
+    },
+    {
+      "header": [
+        "Element",
+        "Exact text or appearance",
+        "Where it sits",
+        "Status"
+      ],
+      "id": "L219",
+      "rows": [
+        [
+          "Reference label",
+          "`UI18-2` (bold white) and `HUD on upright phone` (light gray) on a dark strip",
+          "Top-left header strip (y = 0 to 91)",
+          "MEASURED"
+        ],
+        [
+          "Experience bar",
+          "Full-width cyan-blue bar in an iron and gold frame with pointed diamond endcaps, about 68% filled",
+          "Top edge of gameplay area (x = 8 to 932, art y = 10 to 45)",
+          "MEASURED"
+        ],
+        [
+          "Run level oval",
+          "`Level 12` in white serif inside an oval dark iron gold-trimmed frame (no crimson wax seal here)",
+          "Top-left below experience bar (x = 12 to 145, art y = 54 to 134)",
+          "MEASURED"
+        ],
+        [
+          "Player health bar",
+          "Red bar labeled `120 / 150` in white serif inside a pointed dark iron frame, about 75% filled, joined to `Level 12`",
+          "Top-left, beside `Level 12` (x = 145 to 402, art y = 54 to 134)",
+          "MEASURED"
+        ],
+        [
+          "Run clock",
+          "`07:42` in large white serif numerals, no box or dividers",
+          "Top-center, below experience bar (x = 467 to 590, art y = 70 to 124)",
+          "MEASURED"
+        ],
+        [
+          "Gold counter",
+          "Stacked gold coin icon beside `1,284` in white serif inside a chamfered dark iron gold-trimmed plate",
+          "Top-right, left of pause button (x = 668 to 840, art y = 67 to 128)",
+          "MEASURED"
+        ],
+        [
+          "Pause button",
+          "Two vertical white bars (`||`) inside a square chamfered gold-trimmed button",
+          "Top-right corner (x = 851 to 927, art y = 61 to 134)",
+          "MEASURED"
+        ],
+        [
+          "Top slot row",
+          "6 square iron-framed slots (x = 19 to 369): slot 1 Greatsword, slot 2 Knight's Lance, slot 3 Whetstone, slots 4 to 6 empty; no rank pips or badges",
+          "Below `Level 12` and health bar, left side (art y = 148 to 204)",
+          "MEASURED"
+        ],
+        [
+          "Bottom slot row",
+          "6 square iron-framed slots (x = 19 to 369, bottom at art y = 272): slot 1 Gilded Spurs, slot 2 Whetstone (second copy of Whetstone), slots 3 to 6 empty; no rank pips or badges",
+          "Directly below top slot row, left side (art y = 214 to 272)",
+          "MEASURED"
+        ],
+        [
+          "Boss seal and leaves",
+          "Crimson eight-point-star wax seal flanked by gold fern leaves",
+          "Centered above `Castellan Vane` (x = 460 to 699, art y = 124 to 179)",
+          "MEASURED"
+        ],
+        [
+          "Boss nameplate",
+          "`Castellan Vane` in gold serif inside a dark iron pointed-end plaque",
+          "Right of top slot row (x = 410 to 714, art y = 171 to 220)",
+          "MEASURED"
+        ],
+        [
+          "Boss health bar",
+          "Red bar inside a pointed dark iron frame, about 75% filled, no numbers",
+          "Directly below `Castellan Vane` (x = 383 to 745, art y = 222 to 260)",
+          "MEASURED"
+        ],
+        [
+          "Gameplay scene",
+          "Mounted knight near vertical center at `195 px/L` on a `941 px` canvas (`4.83 L` wide vs `12.23 L` planned, `2.53x` share of screen width) surrounded by two spinning flaming axes (a weapon not shown in his slots); Castellan Vane at upper right; Boar Raiders and Gargoyle Hounds across the field; cyan and yellow XP gems and gold coins; lower 83.3% of art height is free of HUD elements",
+          "Full background",
+          "MEASURED"
+        ]
+      ],
+      "section": [
+        "Dusk Knight: In-Run Screens Audit",
+        "Screen 3: HUD on an upright phone (`UI18-2`)",
+        "Inventory (`UI18-2`)"
+      ]
+    },
+    {
+      "header": [
+        "Element on current `UI18-2`",
+        "Horizontal span (x)",
+        "Vertical span (art y)",
+        "Notes"
+      ],
+      "id": "L247",
+      "rows": [
+        [
+          "Experience bar",
+          "8 to 932",
+          "10 to 45",
+          "Full width"
+        ],
+        [
+          "`Level 12` oval + `120 / 150` health bar",
+          "12 to 402",
+          "54 to 134",
+          "Width 390 px (oval 12 to 145, HP bar 145 to 402)"
+        ],
+        [
+          "Timer `07:42`",
+          "467 to 590",
+          "70 to 124",
+          "Width 123 px (65 px gap left, 78 px gap right)"
+        ],
+        [
+          "Gold box (`1,284`)",
+          "668 to 840",
+          "67 to 128",
+          "Width 172 px"
+        ],
+        [
+          "Pause button (`||`)",
+          "851 to 927",
+          "61 to 134",
+          "Width 76 px (11 px gap from Gold)"
+        ],
+        [
+          "6+6 slot grid (inner frames)",
+          "19 to 369",
+          "148 to 272",
+          "Ends at x = 369; outer glow 10 to 377"
+        ],
+        [
+          "Boss seal + gold fern leaves (current, removed by `LR57`)",
+          "460 to 699",
+          "124 to 179",
+          "Centered at x = 562; collided with Gold when moved right; removed by `LR57`"
+        ],
+        [
+          "Boss nameplate `Castellan Vane` (current)",
+          "410 to 714",
+          "171 to 220",
+          "Width 304 px, centered at x = 562"
+        ],
+        [
+          "Boss health bar (current)",
+          "383 to 745",
+          "222 to 260",
+          "Width 362 px; only 14 px from slots vs 182 px from Pause right edge"
+        ]
+      ],
+      "section": [
+        "Dusk Knight: In-Run Screens Audit",
+        "Screen 3: HUD on an upright phone (`UI18-2`)",
+        "Exact pixel measurement and collision check on the upright phone (`UI18-2`)"
+      ]
+    },
+    {
+      "header": [
+        "Element in redrawn `UI18-2`",
+        "Audit grid x (941 px)",
+        "Canonical x (1179 px)",
+        "Audit grid art y",
+        "Width / gap check"
+      ],
+      "id": "L263",
+      "rows": [
+        [
+          "Experience bar",
+          "8 to 932",
+          "10 to 1168",
+          "10 to 45",
+          "Full width below top safe-area inset"
+        ],
+        [
+          "Crimson wax seal + `Level 36` badge + full-length health bar (`112 / 120`)",
+          "12 to 402",
+          "15 to 504",
+          "54 to 134",
+          "Width 390 px (seal on `Level 36` per `LR57`, full HP length kept per `LR35`)"
+        ],
+        [
+          "Timer (parked `15:00`)",
+          "467 to 590",
+          "585 to 739",
+          "70 to 124",
+          "Width 123 px; centered on Row 2 (unchanged per `LR35`)"
+        ],
+        [
+          "Gold pill (coin icon + `1,118`, `BALANCE.md` checked sample C)",
+          "630 to 800",
+          "789 to 1003",
+          "67 to 128",
+          "Width 214 px canonical; 50 px gap from Timer, 14 px gap from Pause (Round 6 correction, `LR141`)"
+        ],
+        [
+          "Pause button (`||`)",
+          "812 to 927",
+          "1017 to 1161",
+          "61 to 176 (144 px canonical tall)",
+          "144 x 144 px canonical = 48 x 48 pt touch floor (Round 6 correction; was 76 audit px = 95 px = 32 pt); right edge locked to margin"
+        ],
+        [
+          "6+6 slot grid",
+          "19 to 369",
+          "24 to 462",
+          "148 to 272",
+          "Unchanged; 14 px vertical gap below Row 2"
+        ],
+        [
+          "Kill count pill (skull icon + `7,989`, `BALANCE.md` checked sample C)",
+          "654 to 800",
+          "819 to 1003",
+          "142 to 182",
+          "Width 184 px canonical; under Gold, right aligned with Gold's right edge (Round 6 correction: Pause is now taller, so the pill no longer aligns with Pause); at least 8 px clear of Pause"
+        ],
+        [
+          "Boss nameplate (`Castellan Vane` only, NO second seal per `LR57`)",
+          "518 to 798",
+          "649 to 1000",
+          "194 to 232",
+          "Width 351 px canonical for `Castellan Vane`; the plate grows with longer names (up to the bar's 674 px, `Dread Gold-Thief on a Sand Strider` about 583 px at 33 px type), always centred over the boss bar at x = 824 (bar centre (487 + 1161) / 2) within 6 px; name type at least 33 px tall (11 pt); 18 audit px below the Pause bottom (`176`) (Round 6 correction, `LR140`)"
+        ],
+        [
+          "Boss health bar (`LR11`, `LR35`, `LR41`)",
+          "389 to 927",
+          "487 to 1161",
+          "238 to 272",
+          "Width 538 px (674 px canonical); 20 px right of slots (`369`), right edge locked to Pause, bottom flush with slot bottom (`272`), two notches at 2/3 and 1/3"
+        ],
+        [
+          "Phase tag `Phase 1 of 3` (Round 6, `LR140`, `LR109`)",
+          "about 717 to 927",
+          "about 899 to 1161",
+          "under the bar, at the right end of the underbar row",
+          "Right end at x = 1161 (bar's right end) within 6 px; 14 pt type (42 px); at least 8 px clear of the caption, which starts at the bar's left end (`Guarded` about 487 to 640); after the last hit `Level clear` replaces both and stands alone, centred under the bar (about 704 to 944)"
+        ],
+        [
+          "Evolution `READY` mark on a slot (Round 6, `LR142`)",
+          "inside the slot",
+          "inside the slot",
+          "inside the slot",
+          "Slot is about 73 px (24 pt) wide, too narrow for `READY` at 11 pt; on every shape READY is a gold double frame plus a corner star on the slot, no word, and `run.hud.ready` is read out for a screen reader (LR492; until Dec 1, 2026 the word stayed on computer and iPad)"
+        ]
+      ],
+      "section": [
+        "Dusk Knight: In-Run Screens Audit",
+        "Screen 3: HUD on an upright phone (`UI18-2`)",
+        "Exact pixel measurement and collision check on the upright phone (`UI18-2`)"
+      ]
+    },
+    {
+      "header": [
+        "Element",
+        "x (px)",
+        "y (px)",
+        "Size"
+      ],
+      "id": "L300",
+      "rows": [
+        [
+          "Experience bar",
+          "21 to 1901",
+          "10 to 42",
+          "1880 x 32 px; n/a (mouse; no pt grid)"
+        ],
+        [
+          "Crimson wax seal + `Level 36` badge + health bar (`112 / 120`)",
+          "16 to 478",
+          "54 to 134",
+          "462 x 80 px; n/a (mouse; no pt grid)"
+        ],
+        [
+          "Timer `15:00` with flourishes",
+          "815 to 1108",
+          "61 to 119",
+          "293 x 58 px; n/a (mouse; no pt grid)"
+        ],
+        [
+          "Gold pill (`1,118`)",
+          "1480 to 1646",
+          "68 to 129",
+          "166 x 61 px; n/a (mouse; no pt grid)"
+        ],
+        [
+          "Kill count pill (`7,989`)",
+          "1672 to 1819",
+          "68 to 127",
+          "147 x 59 px; n/a (mouse; no pt grid)"
+        ],
+        [
+          "Pause button (`||`)",
+          "1834 to 1901",
+          "61 to 128",
+          "67 x 67 px, square (LR241; 61 to 122 and 67 x 61 px until Nov 30, 2026); 76 x 76 px in the composed HUD (LR492); n/a (mouse; no touch rectangle test)"
+        ],
+        [
+          "6+6 slot grid",
+          "17 to 482",
+          "141 to 311",
+          "465 x 170 px; n/a (mouse; no pt grid)"
+        ],
+        [
+          "Boss nameplate (`Castellan Vane` + `Phase 1 of 3` in one plate)",
+          "632 to 1288",
+          "126 to 178",
+          "656 x 52 px; n/a (mouse; no pt grid)"
+        ],
+        [
+          "Boss health bar",
+          "560 to 1360",
+          "182 to 223",
+          "800 x 41 px; n/a (mouse; no pt grid)"
+        ],
+        [
+          "Chest edge marker",
+          "1824 to 1911",
+          "494 to 550",
+          "87 x 56 px; n/a (mouse; no pt grid)"
+        ]
+      ],
+      "section": [
+        "Dusk Knight: In-Run Screens Audit",
+        "Screen 3: HUD on an upright phone (`UI18-2`)",
+        "Verdict (`UI18-2`)"
+      ]
+    },
+    {
+      "header": [
+        "Element",
+        "x (px)",
+        "y (px)",
+        "Size"
+      ],
+      "id": "L315",
+      "rows": [
+        [
+          "Experience bar",
+          "24 to 2013",
+          "15 to 48",
+          "1989 x 33 px; 994 x 16 pt"
+        ],
+        [
+          "Crimson wax seal + `Level 36` badge + health bar",
+          "20 to 590",
+          "71 to 156",
+          "570 x 85 px; 285 x 42 pt"
+        ],
+        [
+          "Timer `15:00` with flourishes",
+          "856 to 1192",
+          "74 to 141",
+          "336 x 67 px; 168 x 34 pt"
+        ],
+        [
+          "Gold pill (`1,118`)",
+          "1517 to 1720",
+          "74 to 155",
+          "203 x 81 px; 102 x 40 pt"
+        ],
+        [
+          "Kill count pill (`7,989`)",
+          "1743 to 1921",
+          "76 to 156",
+          "178 x 80 px; 89 x 40 pt"
+        ],
+        [
+          "Pause button (`||`)",
+          "1936 to 2028",
+          "74 to 160",
+          "92 x 86 px; 46 x 43 pt"
+        ],
+        [
+          "6+6 slot grid",
+          "20 to 590",
+          "177 to 378",
+          "570 x 201 px; 285 x 100 pt"
+        ],
+        [
+          "Boss nameplate (name + phase tag in one plate)",
+          "707 to 1361",
+          "158 to 218",
+          "654 x 60 px; 327 x 30 pt"
+        ],
+        [
+          "Boss health bar",
+          "631 to 1441",
+          "222 to 270",
+          "810 x 48 px; 405 x 24 pt"
+        ],
+        [
+          "Chest edge marker",
+          "1933 to 2041",
+          "752 to 830",
+          "108 x 78 px; 54 x 39 pt"
+        ],
+        [
+          "Pause button, corrected (Round 6)",
+          "1932 to 2028",
+          "74 to 170",
+          "96 x 96 px; 48 x 48 pt; right edge kept; Kill pill keeps 1743 to 1921 (11 px gap); 64 x 64 pt in the composed HUD (LR492)"
+        ]
+      ],
+      "section": [
+        "Dusk Knight: In-Run Screens Audit",
+        "Screen 3: HUD on an upright phone (`UI18-2`)",
+        "Verdict (`UI18-2`)"
+      ]
+    },
+    {
+      "header": [
+        "Element",
+        "x (px)",
+        "y (px)",
+        "Size"
+      ],
+      "id": "L333",
+      "rows": [
+        [
+          "Experience bar",
+          "156 to 2403",
+          "12 to 56",
+          "2247 x 44 px; 749 x 15 pt"
+        ],
+        [
+          "Crimson wax seal + `Level 36` badge + health bar",
+          "149 to 685",
+          "63 to 144",
+          "536 x 81 px; 179 x 27 pt"
+        ],
+        [
+          "Timer `15:00` with flourishes",
+          "1115 to 1441",
+          "70 to 139",
+          "326 x 69 px; 109 x 23 pt"
+        ],
+        [
+          "Gold pill (`1,118`)",
+          "1917 to 2105",
+          "74 to 153",
+          "188 x 79 px; 63 x 26 pt"
+        ],
+        [
+          "Kill count pill (`7,989`)",
+          "2138 to 2307",
+          "77 to 146",
+          "169 x 69 px; 56 x 23 pt"
+        ],
+        [
+          "Pause button (`||`)",
+          "2319 to 2405",
+          "70 to 153",
+          "86 x 83 px; 29 x 28 pt"
+        ],
+        [
+          "6+6 slot grid",
+          "149 to 665",
+          "156 to 342",
+          "516 x 186 px; 172 x 62 pt"
+        ],
+        [
+          "Boss nameplate (name + phase tag in one plate)",
+          "1004 to 1657",
+          "153 to 214",
+          "653 x 61 px; 218 x 20 pt"
+        ],
+        [
+          "Boss health bar",
+          "897 to 1659",
+          "221 to 263",
+          "762 x 42 px; 254 x 14 pt"
+        ],
+        [
+          "Chest edge marker",
+          "2407 to 2542",
+          "516 to 595",
+          "135 x 79 px; 45 x 26 pt"
+        ],
+        [
+          "Pause button, corrected (Round 6)",
+          "2261 to 2405",
+          "70 to 214",
+          "144 x 144 px; 48 x 48 pt; right edge kept"
+        ],
+        [
+          "Gold pill, moved (Round 6)",
+          "1857 to 2045",
+          "74 to 153",
+          "188 x 79 px; shifted 60 px left"
+        ],
+        [
+          "Kill count pill, moved (Round 6)",
+          "2078 to 2247",
+          "77 to 146",
+          "169 x 69 px; shifted 60 px left; 14 px clear of the corrected Pause"
+        ]
+      ],
+      "section": [
+        "Dusk Knight: In-Run Screens Audit",
+        "Screen 3: HUD on an upright phone (`UI18-2`)",
+        "Verdict (`UI18-2`)"
+      ]
+    },
+    {
+      "header": [
+        "Element",
+        "Computer (`UI2-1`)",
+        "iPad (`UI18-1`)",
+        "Upright phone (`UI18-2`)",
+        "Consistent?"
+      ],
+      "id": "L351",
+      "rows": [
+        [
+          "Play-view figure scale (`game-plan/BALANCE-feel.md`)",
+          "`8.80 L` wide vs `24.00 L` planned (`2.73x` share of screen width; drawn `190 px/L` on `1672 px`)",
+          "`7.70 L` wide vs `20.78 L` planned (`2.70x` share of screen width; drawn `188 px/L` on `1448 px`)",
+          "`4.83 L` wide vs `12.23 L` planned (`2.53x` share of screen width; drawn `195 px/L` on `941 px`)",
+          "Consistently wrong: redraw at canonical `1920x1080` (`80.0 px/L`, `64.0` in lord ring), `2048x1536` (`98.5`, `81.4` in lord ring), `1179x2556` (`96.4` always), `2556x1179` (`96.4`, `77.2` in lord ring)"
+        ],
+        [
+          "Interface kit & wax seal",
+          "Old Kit 1 (no seal)",
+          "Kit `UI17-1` (seal on `Level 12`, no seal on boss)",
+          "Kit `UI17-1` (no seal on `Level 12`, seal + leaves on boss)",
+          "No: unify on `UI17-1` with crimson wax seal on top-left level badge on every shape and NO second seal on the boss plate (`LR57`)"
+        ],
+        [
+          "Top XP bar",
+          "Full width, cyan-blue (~52%)",
+          "Full width, cyan-blue (~65%)",
+          "Full width, cyan-blue (~68%)",
+          "Yes (`LR10`)"
+        ],
+        [
+          "Run level frame",
+          "Hex-sided iron plate `Level 12`",
+          "Plate with crimson wax seal `Level 12`",
+          "Oval gold-trimmed plate `Level 12`",
+          "No: unify on `UI18-1`'s crimson wax seal level badge across all four shapes (`LR57`)"
+        ],
+        [
+          "Player HP bar",
+          "Top-left `120 / 150`, joined to level",
+          "Top-left `120 / 150`, joined to level",
+          "Top-left `120 / 150`, joined to level",
+          "Yes (full length kept on all shapes per `LR35`; all missing thin bar under mount, `LR10`)"
+        ],
+        [
+          "Weapon slots (top row)",
+          "6 slots: Greatsword, Lance, Whetstone",
+          "6 slots: Greatsword, Lance, Whetstone",
+          "6 slots: Greatsword, Lance, Whetstone",
+          "Consistently wrong: Whetstone is a relic (`LR10`)"
+        ],
+        [
+          "Relic slots (bottom row)",
+          "6 slots: Gilded Spurs",
+          "6 slots: Gilded Spurs",
+          "6 slots: Gilded Spurs, Whetstone",
+          "No: phone duplicates Whetstone"
+        ],
+        [
+          "Slot rank pips / `READY` mark",
+          "None",
+          "None",
+          "None",
+          "Consistently missing (`LR10`)"
+        ],
+        [
+          "Timer vs Boss",
+          "`07:42` with Castellan Vane",
+          "`07:42` with Castellan Vane",
+          "`07:42` with Castellan Vane",
+          "Consistently impossible: Castellan Vane comes at parked `15:00` (`ENEMIES-lords.md`)"
+        ],
+        [
+          "Boss frame",
+          "Separate nameplate + bar below timer, no phase notches",
+          "Unified frame enclosing name + bar, no phase notches",
+          "Seal + leaves + nameplate + bar, pushed left, no phase notches",
+          "No: remove second seal on phone (`LR57`); add 2 phase notches + `Phase 1 of 3` (`LR41`); keep computer/iPad position (`LR11`), widen phone right of slots ending flush with slot bottom (`LR11`, `LR35`); `UI51` adds Phase break and Level clear underbar caption (`LR92`)"
+        ],
+        [
+          "Gold counter",
+          "Top-right `1,284`",
+          "Top-right `1,284`",
+          "Top-right `1,284`",
+          "Yes (scale matches `LR19`; Land 1 level 10 checked sample C `1,118` at `15:00` per `BALANCE.md` section 10)"
+        ],
+        [
+          "Kill counter",
+          "Absent",
+          "Absent",
+          "Absent",
+          "Consistently missing: beside Gold on computer/iPad/sideways phone, under Gold right-aligned on upright phone (`LR10`, `LR35`); never counts field clear (`LR33`)"
+        ],
+        [
+          "Pause button",
+          "Top-right square `||`",
+          "Top-right square `||`",
+          "Top-right square `||`",
+          "Yes (Back opens Pause, `LR28`)"
+        ],
+        [
+          "Under-mount HP bar",
+          "Absent",
+          "Absent",
+          "Absent",
+          "Consistently missing (`LR10`)"
+        ],
+        [
+          "Boss arena wall & field clear",
+          "Absent (regular mobs present)",
+          "Absent (regular mobs present)",
+          "Absent (regular mobs present)",
+          "Consistently wrong: `8 L` stake-and-banner wall + ordinary enemies cleared (`LR33`); dropped gems and coins stay on grass (`LR62`)"
+        ],
+        [
+          "Mount mutations on horse",
+          "Absent",
+          "Absent",
+          "Absent",
+          "Consistently missing (`GAME-PLAN-systems.md` D30)"
+        ],
+        [
+          "Sideways phone HUD & LA2 to LA8 land marks",
+          "Not drawn",
+          "Not drawn",
+          "Not drawn",
+          "Still to draw (`LR18`, `LR42`, `LR55`)"
+        ]
+      ],
+      "section": [
+        "Dusk Knight: In-Run Screens Audit",
+        "Comparison across the three HUDs (`UI2-1`, `UI18-1`, `UI18-2`)"
+      ]
+    },
+    {
+      "header": [
+        "Element",
+        "Exact text or appearance",
+        "Where it sits",
+        "Status"
+      ],
+      "id": "L382",
+      "rows": [
+        [
+          "Reference label",
+          "`UI3-1` in white inside a black rounded box on a gray header strip",
+          "Top-left header strip",
+          "MEASURED"
+        ],
+        [
+          "Screen heading",
+          "`LEVEL UP` in large gold serif, flanked by gold horizontal lines and four-point diamonds",
+          "Top-center over darkened gameplay",
+          "MEASURED"
+        ],
+        [
+          "Current-build strip",
+          "Small dark iron bar holding only 2 square icon slots: Greatsword (left) and Gilded Spurs (right), with no rank pips",
+          "Centered directly below `LEVEL UP`",
+          "MEASURED"
+        ],
+        [
+          "Card 1 (left)",
+          "Iron frame, parchment face, Greatsword art, `Greatsword` (gold), `Damage +15%` (white), 5 diamond pips (3 gold filled, 2 dark)",
+          "Left of center row",
+          "MEASURED"
+        ],
+        [
+          "Card 2 (mid-left)",
+          "Silver chamfered frame, parchment face, Longbow art, `Longbow` (gold), `+1 Arrow` (white), 5 diamond pips (1 gold filled, 4 dark)",
+          "Mid-left of center row",
+          "MEASURED"
+        ],
+        [
+          "Card 3 (mid-right)",
+          "Gold inward-notched frame, top ribbon badge `Evolve Ready` (red/gold), Knight's Lance art, `Knight's Lance` (gold), `Pierce +2` (white), 5 diamond pips (5 gold filled, 0 dark)",
+          "Mid-right of center row",
+          "MEASURED"
+        ],
+        [
+          "Card 4 (right)",
+          "Crimson barbed/spiked frame, top ribbon badge with gold horseshoe icon + `Mutation`, Gilded Spurs art, `Gilded Spurs` (gold), `Speed +10%` (white), 5 diamond pips (2 gold filled, 3 dark)",
+          "Right of center row",
+          "MEASURED"
+        ],
+        [
+          "Reroll button",
+          "Gold metallic button with circular arrow icon and `Reroll 2`",
+          "Bottom-left of button row",
+          "MEASURED"
+        ],
+        [
+          "Skip button",
+          "Dark iron button with fast-forward icon and `Skip` (no count)",
+          "Bottom-center of button row",
+          "MEASURED"
+        ],
+        [
+          "Banish button",
+          "Gold metallic button with crossed-circle icon and `Banish 1`",
+          "Bottom-right of button row",
+          "MEASURED"
+        ],
+        [
+          "Background",
+          "Dimmed gameplay scene showing mounted knight and enemy swarm",
+          "Behind modal",
+          "MEASURED"
+        ]
+      ],
+      "section": [
+        "Dusk Knight: In-Run Screens Audit",
+        "Screen 4: Level-up cards (`UI3-1`)",
+        "Inventory (`UI3-1`)"
+      ]
+    },
+    {
+      "header": [
+        "Element",
+        "Exact text or appearance",
+        "Where it sits",
+        "Status"
+      ],
+      "id": "L444",
+      "rows": [
+        [
+          "Strip header",
+          "`UI13-1` (bold white) and `Chest opening as five moments` (light gray)",
+          "Top dark strip",
+          "MEASURED"
+        ],
+        [
+          "Top banner (all 5 panels)",
+          "Dark iron gold-trimmed plate with crimson eight-point-star wax seal and gold fern leaves, gold serif title `TREASURE`",
+          "Top-center of each panel",
+          "MEASURED"
+        ],
+        [
+          "Moment 1 (`The chest lands, the fight frozen behind it`)",
+          "Closed iron-bound wooden chest with gold keyhole lock plate resting on darkened battlefield; coin counter plate to right reads `+0`",
+          "Bottom-center chest, bottom-right counter",
+          "MEASURED"
+        ],
+        [
+          "Moment 2 (`Open`)",
+          "Chest lid bursts open upward with warm golden glow spilling out; coin counter reads `+0`",
+          "Bottom-center chest, bottom-right counter",
+          "MEASURED"
+        ],
+        [
+          "Moment 3 (`Light bursts upward, the items stream past`)",
+          "Vertical pillar of golden rays and flying coins erupting from open chest; three unframed item icons (Knight's Lance, Greatsword, Gilded Spurs) rising in the beam; coin counter reads `+0`",
+          "Center beam, bottom-right counter",
+          "MEASURED"
+        ],
+        [
+          "Moment 4 (`Each item locks in with a flash, the gold counts up`)",
+          "Three framed item tiles (Knight's Lance in silver chamfered frame, Greatsword in gold notched frame, Gilded Spurs in gold notched frame flashing bright white-gold); coin counter reads `+90`",
+          "Mid-screen arc, bottom-right counter",
+          "MEASURED"
+        ],
+        [
+          "Moment 5 (`The finished screen`)",
+          "Three framed item tiles with separate dark iron nameplates beneath each: `Knight's Lance`, `Greatsword`, `Gilded Spurs` (no rank numbers or stat lines); open chest glowing softly below; coin counter reads `+150`; wide gold button `Collect` at bottom center",
+          "Mid-screen row, bottom-right counter, bottom-center button",
+          "MEASURED"
+        ],
+        [
+          "Background (all 5 panels)",
+          "Dimmed frozen Borderland Keep fight with mounted knight and enemy swarm",
+          "Full background",
+          "MEASURED"
+        ]
+      ],
+      "section": [
+        "Dusk Knight: In-Run Screens Audit",
+        "Screen 5: Chest opening as five moments (`UI13-1`)",
+        "Inventory (`UI13-1`)"
+      ]
+    },
+    {
+      "header": [
+        "Element",
+        "Exact text or appearance",
+        "Where it sits",
+        "Status"
+      ],
+      "id": "L492",
+      "rows": [
+        [
+          "Reference label",
+          "`UI13-2` (bold white) and `Chest peak: one item` (light gray)",
+          "Top dark strip",
+          "MEASURED"
+        ],
+        [
+          "Top banner",
+          "Dark iron plate with crimson eight-point-star wax seal and gold fern leaves above, plus small curved gold leaf flourishes inside the plate flanking `TREASURE`",
+          "Top-center",
+          "MEASURED"
+        ],
+        [
+          "Item card",
+          "Single upright parchment card in a gold-trimmed frame with a small crimson wax seal centered at top; Greatsword art; `Greatsword` (gold serif); `Damage +15%` (white)",
+          "Center",
+          "MEASURED"
+        ],
+        [
+          "Open chest",
+          "Iron-bound wooden chest with gold keyhole lock plate, open lid with gentle golden glow and sparkles",
+          "Bottom-center",
+          "MEASURED"
+        ],
+        [
+          "Gold counter",
+          "Stacked gold coin icon beside `+60` in white serif inside a dark iron gold-trimmed plate, with a stream of gold coins flying into it from the chest",
+          "Bottom-right of chest",
+          "MEASURED"
+        ],
+        [
+          "Background",
+          "Dimmed frozen Borderland Keep fight with mounted knight and enemy swarm",
+          "Full background",
+          "MEASURED"
+        ]
+      ],
+      "section": [
+        "Dusk Knight: In-Run Screens Audit",
+        "Screen 6: Chest peak, one item (`UI13-2`)",
+        "Inventory (`UI13-2`)"
+      ]
+    },
+    {
+      "header": [
+        "Element",
+        "Exact text or appearance",
+        "Where it sits",
+        "Status"
+      ],
+      "id": "L532",
+      "rows": [
+        [
+          "Reference label",
+          "`UI13-3` (bold white) and `Chest peak: three items` (light gray)",
+          "Top dark strip",
+          "MEASURED"
+        ],
+        [
+          "Top banner",
+          "Dark iron plate with crimson eight-point-star wax seal and gold fern leaves, `TREASURE` in gold serif (no inner flourishes)",
+          "Top-center",
+          "MEASURED"
+        ],
+        [
+          "Three item tiles",
+          "Three framed square icon tiles suspended in golden light rays: left Knight's Lance (silver chamfered frame), center Greatsword (gold notched frame), right Gilded Spurs (gold notched frame); no names, no rank changes, no stat lines",
+          "Mid-screen row",
+          "MEASURED"
+        ],
+        [
+          "Open chest",
+          "Iron-bound wooden chest with open lid; lock plate has an embossed eight-point star instead of a keyhole (differs from `UI13-1`, `UI13-2`, and `UI13-4`)",
+          "Bottom-center",
+          "MEASURED"
+        ],
+        [
+          "Gold counter",
+          "Stacked gold coin icon beside `+150` in white serif inside a dark iron gold-trimmed plate, with coins arcing into it",
+          "Bottom-right of chest",
+          "MEASURED"
+        ],
+        [
+          "Background",
+          "Dimmed frozen Borderland Keep fight",
+          "Full background",
+          "MEASURED"
+        ]
+      ],
+      "section": [
+        "Dusk Knight: In-Run Screens Audit",
+        "Screen 7: Chest peak, three items (`UI13-3`)",
+        "Inventory (`UI13-3`)"
+      ]
+    },
+    {
+      "header": [
+        "Element",
+        "Exact text or appearance",
+        "Where it sits",
+        "Status"
+      ],
+      "id": "L573",
+      "rows": [
+        [
+          "Reference label",
+          "`UI13-4` (bold white) and `Chest peak: five items` (light gray)",
+          "Top dark strip",
+          "MEASURED"
+        ],
+        [
+          "Top banner",
+          "Dark iron plate with crimson eight-point-star wax seal and gold fern leaves, `TREASURE` in gold serif",
+          "Top-center",
+          "MEASURED"
+        ],
+        [
+          "Five item tiles",
+          "Five framed square icon tiles in a grand curved arc across a bright golden burst ring: far left Longbow (silver frame), mid-left Knight's Lance (silver frame), top-center Greatsword (gold notched frame), mid-right Gilded Spurs (gold notched frame), far right Whetstone (silver frame); no names, no rank changes, no stat lines",
+          "Upper-to-mid screen arc",
+          "MEASURED"
+        ],
+        [
+          "Celebration effects",
+          "Expanding circular golden shockwave, radial light rays, sparkling confetti embers, and raining coins",
+          "Full center",
+          "MEASURED"
+        ],
+        [
+          "Open chest",
+          "Iron-bound wooden chest with gold keyhole lock plate, lid open and glowing brightly",
+          "Bottom-center",
+          "MEASURED"
+        ],
+        [
+          "Gold counter",
+          "Stacked gold coin icon beside `+250` in white serif inside a dark iron gold-trimmed plate",
+          "Bottom-right of chest",
+          "MEASURED"
+        ],
+        [
+          "Background",
+          "Dimmed frozen Borderland Keep fight",
+          "Full background",
+          "MEASURED"
+        ]
+      ],
+      "section": [
+        "Dusk Knight: In-Run Screens Audit",
+        "Screen 8: Chest peak, five items (`UI13-4`)",
+        "Inventory (`UI13-4`)"
+      ]
+    },
+    {
+      "header": [
+        "Element",
+        "Exact text or appearance",
+        "Where it sits",
+        "Status"
+      ],
+      "id": "L614",
+      "rows": [
+        [
+          "Strip header",
+          "`UI14-1` (bold white) and `Evolution as four moments: Knight's Lance and Gilded Spurs become the Sunderlance` (light gray)",
+          "Top dark strip",
+          "MEASURED"
+        ],
+        [
+          "Top banner (all 4 panels)",
+          "Dark iron plate with crimson eight-point-star wax seal and gold fern leaves, gold serif title `EVOLUTION`",
+          "Top-center of each panel",
+          "MEASURED"
+        ],
+        [
+          "Moment 1 (`The two are pulled toward each other`)",
+          "Two tilted parchment cards with small red wax seals drawn toward a swirling golden light vortex: left card `Knight's Lance`, right card `Gilded Spurs`",
+          "Mid-screen left and right",
+          "MEASURED"
+        ],
+        [
+          "Moment 2 (`They meet in a flash`)",
+          "Bright white-gold explosion at center; BOTH parent cards (`Knight's Lance` and `Gilded Spurs`) visibly crack and shatter into fragments",
+          "Center",
+          "MEASURED"
+        ],
+        [
+          "Moment 3 (`The new card springs out larger`)",
+          "Larger crimson-and-gold spiked card tilted slightly upward, glowing rays behind, red wax seal at top, ornate winged lance art, `Sunderlance` in gold serif (no stat text yet)",
+          "Center",
+          "MEASURED"
+        ],
+        [
+          "Moment 4 (`It rests in its frame`)",
+          "Upright crimson-and-gold spiked card with red wax seal at top, bright traveling spark bead on right border, `Sunderlance` (gold serif), `Damage +100%` (white); wide gold button `Continue` below",
+          "Center card, bottom-center button",
+          "MEASURED"
+        ],
+        [
+          "Background (all 4 panels)",
+          "Dimmed frozen Borderland Keep fight with mounted knight and enemy swarm",
+          "Full background",
+          "MEASURED"
+        ]
+      ],
+      "section": [
+        "Dusk Knight: In-Run Screens Audit",
+        "Screen 9: Evolution as four moments (`UI14-1`)",
+        "Inventory (`UI14-1`)"
+      ]
+    },
+    {
+      "header": [
+        "Element",
+        "Exact text or appearance",
+        "Where it sits",
+        "Status"
+      ],
+      "id": "L659",
+      "rows": [
+        [
+          "Strip header",
+          "`UI14-2` (bold white) and `Fusion as four moments: Spiked Flail and Fireball become the Comet Flail` (light gray)",
+          "Top dark strip",
+          "MEASURED"
+        ],
+        [
+          "Top banner (all 4 panels)",
+          "Dark iron plate with crimson eight-point-star wax seal and gold fern leaves, gold serif title `FUSION`",
+          "Top-center of each panel",
+          "MEASURED"
+        ],
+        [
+          "Moment 1 (`The two are pulled toward each other`)",
+          "Two tilted parchment cards with red wax seals pulled into a fiery orange-gold vortex: left card `Spiked Flail`, right card `Fireball`",
+          "Mid-screen left and right",
+          "MEASURED"
+        ],
+        [
+          "Moment 2 (`They meet in a flash`)",
+          "Intense fiery white-orange burst at center; both cards (`Spiked Flail` and `Fireball`) crack and shatter into the flash",
+          "Center",
+          "MEASURED"
+        ],
+        [
+          "Moment 3 (`The new card springs out larger`)",
+          "Larger crimson-and-gold spiked card tilted upward with blazing comet-flail art, red wax seal at top, `Comet Flail` in gold serif",
+          "Center",
+          "MEASURED"
+        ],
+        [
+          "Moment 4 (`It rests in its frame`)",
+          "Upright crimson-and-gold spiked card with blazing comet-flail art, `Comet Flail` (gold serif), `Fire damage +100%` (white); **the crimson wax seal at the top of the card has vanished** (present in Moment 3, missing in Moment 4); wide gold button `Continue` below",
+          "Center card, bottom-center button",
+          "MEASURED"
+        ],
+        [
+          "Background (all 4 panels)",
+          "Dimmed frozen Borderland Keep fight",
+          "Full background",
+          "MEASURED"
+        ]
+      ],
+      "section": [
+        "Dusk Knight: In-Run Screens Audit",
+        "Screen 10: Fusion as four moments (`UI14-2`)",
+        "Inventory (`UI14-2`)"
+      ]
+    },
+    {
+      "header": [
+        "Element",
+        "Exact text or appearance",
+        "Where it sits",
+        "Status"
+      ],
+      "id": "L701",
+      "rows": [
+        [
+          "Strip header",
+          "`UI14-3` (bold white) and `The evolved card's frame: three frames of its loop` (light gray)",
+          "Top dark strip",
+          "MEASURED"
+        ],
+        [
+          "Top banner (all 3 panels)",
+          "Dark iron plate with crimson eight-point-star wax seal and gold fern leaves, `EVOLUTION` in gold serif",
+          "Top-center of each panel",
+          "MEASURED"
+        ],
+        [
+          "Resting card (all 3 panels)",
+          "Upright crimson-and-gold spiked card with crimson wax seal at top, Sunderlance art, `Sunderlance` (gold serif), `Damage +100%` (white), golden rays behind",
+          "Center",
+          "MEASURED"
+        ],
+        [
+          "Moving border highlight (`Loop frame 1`)",
+          "Bright white-gold glowing spark bead with trailing light glint near the top-left corner of the card border",
+          "Top-left border",
+          "MEASURED"
+        ],
+        [
+          "Moving border highlight (`Loop frame 2`)",
+          "Bright glowing spark bead traveling down the lower-right side of the card border",
+          "Lower-right border",
+          "MEASURED"
+        ],
+        [
+          "Moving border highlight (`Loop frame 3`)",
+          "Bright glowing spark bead traveling along the bottom-left edge of the card border",
+          "Bottom-left border",
+          "MEASURED"
+        ],
+        [
+          "Button (all 3 panels)",
+          "Wide gold metallic button labeled `Continue`",
+          "Bottom-center",
+          "MEASURED"
+        ],
+        [
+          "Background (all 3 panels)",
+          "Dimmed frozen Borderland Keep fight",
+          "Full background",
+          "MEASURED"
+        ]
+      ],
+      "section": [
+        "Dusk Knight: In-Run Screens Audit",
+        "Screen 11: The evolved card's moving frame (`UI14-3`)",
+        "Inventory (`UI14-3`)"
+      ]
+    },
+    {
+      "header": [
+        "Element",
+        "Exact text or appearance",
+        "Where it sits",
+        "Status"
+      ],
+      "id": "L738",
+      "rows": [
+        [
+          "Reference label",
+          "`UI11-1` (bold white) and `Pause` (light gray)",
+          "Top dark strip",
+          "MEASURED"
+        ],
+        [
+          "Modal panel",
+          "Tall narrow dark iron gold-trimmed rectangle with corner rivets and subtle inner border, topped with crimson eight-point-star wax seal and gold fern leaves",
+          "Center",
+          "MEASURED"
+        ],
+        [
+          "Heading",
+          "`PAUSED` in large gold serif above a thin gold diamond divider",
+          "Top of modal panel",
+          "MEASURED"
+        ],
+        [
+          "Resume button",
+          "Wide gold metallic button with triangular play icon and `RESUME` in dark serif",
+          "Upper button slot",
+          "MEASURED"
+        ],
+        [
+          "Settings button",
+          "Wide dark iron gold-trimmed button with gear icon and `SETTINGS` in white serif",
+          "Middle button slot",
+          "MEASURED"
+        ],
+        [
+          "Quit button",
+          "Wide dark iron gold-trimmed button with open-door icon and `QUIT RUN` in white serif",
+          "Bottom button slot",
+          "MEASURED"
+        ],
+        [
+          "Background",
+          "Sunlit Borderland Keep battlefield with mounted knight, Castellan Vane, and enemy swarm (HUD hidden)",
+          "Full background",
+          "MEASURED"
+        ]
+      ],
+      "section": [
+        "Dusk Knight: In-Run Screens Audit",
+        "Screen 12: Pause (`UI11-1`)",
+        "Inventory (`UI11-1`)"
+      ]
+    },
+    {
+      "header": [
+        "Element",
+        "Exact text or appearance",
+        "Where it sits",
+        "Status"
+      ],
+      "id": "L786",
+      "rows": [
+        [
+          "Reference label",
+          "`UI11-2` (bold white) and `Victory` (light gray)",
+          "Top dark strip",
+          "MEASURED"
+        ],
+        [
+          "Modal panel",
+          "Tall dark iron gold-trimmed rectangle with corner rivets, topped with crimson eight-point-star wax seal and gold fern leaves",
+          "Center",
+          "MEASURED"
+        ],
+        [
+          "Heading",
+          "`VICTORY` in large gold serif",
+          "Top of modal panel",
+          "MEASURED"
+        ],
+        [
+          "Victory banner emblem",
+          "Forked red cloth pennant bearing a gold eight-point star, flanked by faint gold lines",
+          "Directly below `VICTORY`",
+          "MEASURED"
+        ],
+        [
+          "Time row",
+          "Gold hourglass icon, label `TIME`, value `9:12`",
+          "Stat row 1",
+          "MEASURED"
+        ],
+        [
+          "Kills row",
+          "Gold skull icon, label `KILLS`, value `1,284`",
+          "Stat row 2",
+          "MEASURED"
+        ],
+        [
+          "Gold row",
+          "Stacked gold coins icon, label `GOLD`, value `+90`",
+          "Stat row 3",
+          "MEASURED"
+        ],
+        [
+          "Seals row",
+          "Three small wax seal icons (two bright red filled, one dark empty), label `SEALS`, value `2/3`",
+          "Stat row 4",
+          "MEASURED"
+        ],
+        [
+          "Action button",
+          "Wide gold metallic button labeled `CONTINUE`",
+          "Bottom of modal panel",
+          "MEASURED"
+        ],
+        [
+          "Background",
+          "Sunlit Borderland Keep grass with mounted knight riding at center-right; dead Boar Raiders and Gargoyle Hounds lying on the grass as bodies",
+          "Full background",
+          "MEASURED"
+        ]
+      ],
+      "section": [
+        "Dusk Knight: In-Run Screens Audit",
+        "Screen 13: Victory (`UI11-2`)",
+        "Inventory (`UI11-2`)"
+      ]
+    },
+    {
+      "header": [
+        "Element",
+        "Exact text or appearance",
+        "Where it sits",
+        "Status"
+      ],
+      "id": "L840",
+      "rows": [
+        [
+          "Reference label",
+          "`UI11-4` (bold white) and `Defeat` (light gray)",
+          "Top dark strip",
+          "MEASURED"
+        ],
+        [
+          "Modal panel",
+          "Dark iron gold-trimmed rectangle with corner rivets, topped with crimson eight-point-star wax seal and gold fern leaves",
+          "Center",
+          "MEASURED"
+        ],
+        [
+          "Heading",
+          "`DEFEAT` in large gold serif above a thin gold diamond divider",
+          "Top of modal panel",
+          "MEASURED"
+        ],
+        [
+          "Time row",
+          "Gold hourglass icon, label `TIME`, value `6:40`",
+          "Stat row 1",
+          "MEASURED"
+        ],
+        [
+          "Kills row",
+          "Gold skull icon, label `KILLS`, value `812`",
+          "Stat row 2",
+          "MEASURED"
+        ],
+        [
+          "Gold row",
+          "Stacked gold coins icon, label `GOLD`, value `+54`",
+          "Stat row 3",
+          "MEASURED"
+        ],
+        [
+          "Retry button",
+          "Gold metallic button labeled `RETRY`",
+          "Bottom-left of modal panel",
+          "MEASURED"
+        ],
+        [
+          "Main Menu button",
+          "Dark iron gold-trimmed button labeled `MAIN MENU`",
+          "Bottom-right of modal panel",
+          "MEASURED"
+        ],
+        [
+          "Background",
+          "Dimmed moody Borderland Keep field with fallen knight, fallen horse, dropped sword, Castellan Vane's fallen banner, and dead enemies",
+          "Full background",
+          "MEASURED"
+        ]
+      ],
+      "section": [
+        "Dusk Knight: In-Run Screens Audit",
+        "Screen 14: Defeat (`UI11-4`)",
+        "Inventory (`UI11-4`)"
+      ]
+    },
+    {
+      "header": [
+        "Figure",
+        "Drawn length (`L`)",
+        "Computer `1920x1080` (`80.0 px/L`)",
+        "iPad `2048x1536` (`98.5 px/L`)",
+        "Upright phone `1179x2556` (`96.4 px/L`)",
+        "Sideways phone `2556x1179` (`96.4 px/L`)",
+        "Visual check notes"
+      ],
+      "id": "L1195",
+      "rows": [
+        [
+          "Knight + Destrier",
+          "`1.00 L` horse core body (`1.71 x 0.95 L` full sprite)",
+          "`80 px` body (`137 x 76 px` full)",
+          "`99 px` body (`169 x 93 px` full)",
+          "`96 px` body (`165 x 91 px` full)",
+          "`96 px` body (`165 x 91 px` full)",
+          "Under-mount thin HP bar + `War Barding` / `Wings of Light` silhouette readable"
+        ],
+        [
+          "Fodder (Boar Raider)",
+          "`0.55 L`",
+          "`44 px`",
+          "`54 px`",
+          "`53 px`",
+          "`53 px`",
+          "Smallest enemy; attack wind-up stays above readable floor (`>= 17.7 pt` on phone)"
+        ],
+        [
+          "Heavy (Ogre-Knight)",
+          "`1.05 L`",
+          "`84 px`",
+          "`103 px`",
+          "`101 px`",
+          "`101 px`",
+          "Clearly heavier and wider than Fodder and horse core"
+        ],
+        [
+          "Elite (Ironclad Captain)",
+          "`1.35 L`",
+          "`108 px`",
+          "`133 px`",
+          "`130 px`",
+          "`130 px`",
+          "Steady thin gold rim + dark outer outline (`LR70`, never pulsing, readable against red danger marks)"
+        ],
+        [
+          "Boss (Siege-Breaker Ogre)",
+          "`1.85 L`",
+          "`148 px`",
+          "`182 px`",
+          "`178 px`",
+          "`178 px`",
+          "`1.60 L` torso width; unmistakable centerpiece in a `6 L` ring"
+        ],
+        [
+          "Lord (Castellan Vane)",
+          "`2.20 L`",
+          "`176 px` (`141 px` at `1.25x` ring zoom)",
+          "`217 px` (`179 px` at `1.21x` ring zoom)",
+          "`212 px` (`1.00x`)",
+          "`212 px` (`170 px` at `1.25x` ring zoom)",
+          "Dominant silhouette inside `8 L` stake-and-banner ring"
+        ]
+      ],
+      "section": [
+        "Dusk Knight: In-Run Screens Audit",
+        "Screen 25 (New): Size check (true play-view scale across all four shapes)"
+      ]
+    },
+    {
+      "header": [
+        "Option",
+        "`view_area_L2`",
+        "Computer `1920x1080` (`L` span, `px/L`, full knight)",
+        "Upright phone `1179x2556` (`L` span, `px/L`, full knight)",
+        "Gameplay trade-off shown to Brandon"
+      ],
+      "id": "L1220",
+      "rows": [
+        [
+          "Option A (Close / Hero-forward)",
+          "`225 L^2`",
+          "`20.00 x 11.25 L`, `96.0 px/L`, knight `164 x 91 px`",
+          "`10.19 x 22.09 L`, `115.7 px/L` (`38.6 pt/L`), knight `198 x 110 px`",
+          "`+20%` larger painted figures than Option B; sprint warning tightens 17% (`1.16 s` upright); `6 L` boss floor no longer fits upright phone at `1.00x`; crowd caps drop to ~`105 / 155 / 210` to avoid crowding."
+        ],
+        [
+          "Option B (Recommended / Balanced, plan baseline)",
+          "`324 L^2`",
+          "`24.00 x 13.50 L`, `80.0 px/L`, knight `137 x 76 px`",
+          "`12.23 x 26.50 L`, `96.4 px/L` (`32.1 pt/L`), knight `165 x 91 px`",
+          "Caps `150 / 220 / 300` sit cleanly at `0.46 / 0.68 / 0.93` per `L^2`; `6 L` boss floor fits upright phone at `1.00x`; sprint warning `1.39 s` upright; `10 L` Rune Stones box fits shortest side (`12.23 L`)."
+        ],
+        [
+          "Option C (Wide / Tactical)",
+          "`400 L^2`",
+          "`26.67 x 15.00 L`, `72.0 px/L`, knight `123 x 68 px`",
+          "`13.58 x 29.45 L`, `86.8 px/L` (`28.9 pt/L`), knight `149 x 82 px`",
+          "`-10%` smaller figures, `+23%` visible ground; full `12.8 L` outer `6 L` boss ring fits computer, iPad, and upright phone at `1.00x` with zero zoom-out; sprint warning grows `+11%` (`1.54 s` upright); smallest Fodder wind-up `47.7 px` (`15.9 pt`) on upright phone."
+        ]
+      ],
+      "section": [
+        "Dusk Knight: In-Run Screens Audit",
+        "Screen 26 (New): View choice (three play-view sizes for Brandon)"
+      ]
+    },
+    {
+      "header": [
+        "#",
+        "Picture",
+        "File",
+        "Verdict",
+        "Key reason"
+      ],
+      "id": "L1237",
+      "rows": [
+        [
+          "1",
+          "Computer HUD",
+          "`Rouge lite Game - Round 3 UI2-1 - 1672x1054.jpg`",
+          "Draw again",
+          "Paint at true play-view scale (`1920x1080`, `80.0 px/L` waves / `64.0 px/L` in `8 L` lord ring, `game-plan/BALANCE-feel.md`); kit `UI17-1` with single top-left wax seal on `Level 36` and NO second seal on boss plate (`LR57`); impossible `07:42` + Castellan Vane pairing (park `15:00` + two phase notches + `Phase 1 of 3`, `LR41`); Whetstone in weapon row (`LR10`); missing kill count beside gold (`LR35`, no field clear kills per `LR33`), under-mount HP bar, rank pips, `READY` mark, off-screen pointer (`LR83` split), mount mutations, `BALANCE.md` checked sample C (`Seed 20069`), live text (`game-plan/GAME-PLAN-text.md`), and `8 L` arena wall with dropped gems left on grass (`LR62`)"
+        ],
+        [
+          "2",
+          "iPad HUD",
+          "`references/drafts/round-4/Rouge lite Game - Round 4 UI18-1 - 1448x1178.jpg`",
+          "Draw again",
+          "Paint at true play-view scale (`2048x1536`, `98.5 px/L` waves / `81.4 px/L` in `8 L` lord ring, `game-plan/BALANCE-feel.md`); keep `UI18-1` top-left crimson seal on `Level 36` with NO seal on boss plate (`LR57`); impossible `07:42` + Castellan Vane pairing (park `15:00` + 2 phase notches + `Phase 1 of 3`, `LR41`); Whetstone in weapon row (`LR10`); missing kill count beside gold (`LR35`), under-mount HP bar, rank pips, `READY` mark, off-screen pointer (`LR83` split), mount mutations, `8 L` arena wall with gems left on grass (`LR62`), and `BALANCE.md` checked sample C (`Seed 20069`)"
+        ],
+        [
+          "3",
+          "Upright phone HUD",
+          "`references/drafts/round-4/Rouge lite Game - Round 4 UI18-2 - 941x1764.jpg`",
+          "Draw again",
+          "Paint at true play-view scale (`1179x2556`, `96.4 px/L` always `1.00x`, `game-plan/BALANCE-feel.md`); apply `LR11` + `LR35` + `LR57`: move crimson wax seal to top-left `Level 36` badge and remove second seal from boss plate (`LR57`), keep full-length HP bar and centered parked `15:00` Timer, put kill count under Gold right-aligned, center `Castellan Vane` below kill pill, stretch boss bar full right-of-slots flush with slot bottom; add 2 phase notches; remove duplicate Whetstone; match knight's weapon and mount mutations; add pips, `READY` mark, under-mount HP bar, off-screen pointer (`LR83` split), and top/bottom wall arcs with gems left on grass (`LR62`)"
+        ],
+        [
+          "4",
+          "Level-up cards",
+          "`Rouge lite Game - Round 3 UI3-1 - 1672x1054.jpg`",
+          "Draw again",
+          "True play-view scale dimmed wave crowd (`1920x1080`, `80.0 px/L`); kit `UI17-1`; cut 4 cards to 3 (`LR9`); uniform Card Frame style with labelled badges (`Weapon` or `Relic`, `New`, `Evolve Ready`, `Mutation`, `Found`) (`LR8`, `LR23`); expand build bar to 6+6; add `Hold`, exact tool captions (`game-plan/GAME-PLAN-text.md`) + live Skip XP (`skip_xp_share = 10%`), Banish carried confirm (`LR38`), rank changes, element/mount-change lines, `1 of 3` counter, partner icons, `game-plan/GAME-PLAN-text.md` stat-tag lines backed by `BALANCE-weapons.md`/`BALANCE-build.md` owner names (`LR81`), `overlay_safety_s = 0.4 s` on final close (`LR60`), and Back does nothing (`LR28`)"
+        ],
+        [
+          "5",
+          "Chest opening (5 moments)",
+          "`references/drafts/round-4/Rouge lite Game - Round 4 UI13-1 - 6965x930.jpg`",
+          "Draw again (light polish)",
+          "True play-view scale dimmed background; preserve lighting and verified `+150` gold (`chest_gold = 150`, caught Runner 3 or 5 items per `LR66`); add rank changes and exact `game-plan/GAME-PLAN-text.md` stat tags in Moment 5, the `LR144` `Skip` cue in Moments 1 to 4, uniform tile frames (`LR8`), live text (`game-plan/GAME-PLAN-text.md`), `overlay_safety_s = 0.4 s` on Collect (`LR60`), and required Moment 5 variant with `Redraw (1)` dimming to `(0)` when owned and hidden when unowned (`LR21` revised)"
+        ],
+        [
+          "6",
+          "Chest peak (1 item)",
+          "`references/drafts/round-4/Rouge lite Game - Round 4 UI13-2 - 1672x1033.jpg`",
+          "Draw again (small polish)",
+          "True play-view scale dimmed background; preserve look and verified `+60` gold (`chest_gold = 60` start value); add rank change (`Rank 3 to 4`) and exact `game-plan/GAME-PLAN-text.md` Greatsword stat tags (`card.weapon.greatsword.rank4`), the `LR144` `Skip` cue, and match banner trim to `UI13-1`"
+        ],
+        [
+          "7",
+          "Chest peak (3 items)",
+          "`references/drafts/round-4/Rouge lite Game - Round 4 UI13-3 - 1672x1033.jpg`",
+          "Draw again (small polish)",
+          "True play-view scale dimmed background; preserve look and verified `+150` gold (`chest_gold = 150` start value); add item names and rank changes, unify lock plate to keyhole and tile frames (`LR8`), and add the `LR144` `Skip` cue"
+        ],
+        [
+          "8",
+          "Chest peak (5 items)",
+          "`references/drafts/round-4/Rouge lite Game - Round 4 UI13-4 - 1672x1033.jpg`",
+          "Draw again (small polish)",
+          "True play-view scale dimmed background; preserve look and verified `+250` gold (`chest_gold = 250` start value); add compact item names and rank changes, unify tile frames (`LR8`), and add the `LR144` `Skip` cue"
+        ],
+        [
+          "9",
+          "Evolution (4 moments)",
+          "`references/drafts/round-4/Rouge lite Game - Round 4 UI14-1 - 5571x930.jpg`",
+          "Draw again (targeted)",
+          "Preserve Sunderlance reveal; Moment 2 must keep `Gilded Spurs` whole (`LR13`); replace `Damage +100%` with exact `game-plan/GAME-PLAN-text.md` Sunderlance text (`card.evolved.evolved_sunderlance.desc`) + `Uses Knight's Lance at rank 5. Gilded Spurs stays.` + `Radiant Glory`; add `Skip` cue; Back does nothing (`LR28`)"
+        ],
+        [
+          "10",
+          "Fusion (4 moments)",
+          "`references/drafts/round-4/Rouge lite Game - Round 4 UI14-2 - 5572x930.jpg`",
+          "Draw again (small fix)",
+          "Restore vanished crimson wax seal on Moment 4 `Comet Flail`; replace `Fire damage +100%` with exact `game-plan/GAME-PLAN-text.md` Comet Flail text (`card.fusion.comet_flail.desc`) + `One weapon slot freed` (`run.fuse.slot_freed`) and empty freed slot (`LR13`); add `Skip` cue; Back does nothing (`LR28`)"
+        ],
+        [
+          "11",
+          "Evolved moving frame",
+          "`references/drafts/round-4/Rouge lite Game - Round 4 UI14-3 - 4172x930.jpg`",
+          "Keep as it is",
+          "Clean 3-frame border spark loop; swap `Damage +100%` text line only to match `UI14-1` (`card.evolved.evolved_sunderlance.desc`)"
+        ],
+        [
+          "12",
+          "Pause",
+          "`references/drafts/round-4/Rouge lite Game - Round 4 UI11-1 - 1672x1033.jpg`",
+          "Draw again",
+          "True play-view scale minute `07:42` crowd (~105 enemies) dimmed behind modal; rename `QUIT RUN` to `LEAVE`; add time, gold so far, hits taken, `BUILD` + `STATS` tabs with 6+6 ranks, live damage per weapon, evolution partners, `RESTART`, four-button bar routing `LEAVE` to the new `SAVE AND LEAVE` / `END THE RUN` prompt (`LR59`; capitals by LR498), Back-to-resume (`LR28`), and live text (`game-plan/GAME-PLAN-text.md`)"
+        ],
+        [
+          "13",
+          "Victory",
+          "`references/drafts/round-4/Rouge lite Game - Round 4 UI11-2 - 1672x1033.jpg`",
+          "Draw again",
+          "True play-view scale settled battlefield; remove `SEALS 2/3` (`LR12`); fix impossible `TIME 9:12` to `16:59` (`15:00` parked, sample C `Seed 20069`) or `10:00` (sample A `Seed 20015`); use `BALANCE.md` section 10 checked samples (`7,989` kills / `Level 38` / `1,935` gold in sample C, or `3,846` kills / `Level 27` / `1,250` gold in sample A); itemized gold (`Collected`, `Unopened chests` if any, `Survival bonus, 3 quarters`, `Clear bonus`, `First clear bonus`, `Total gold`, `Already in your purse`), `Damage by weapon`, unlocks (`Mount won: Giant Boar`, `Blackwood Weald is open.`) + `Weapon revealed: {weapon}` (`LR23`), and 4 buttons (`NEXT LEVEL`, `UPGRADES`, `RETRY`, `MAIN MENU`, with `CONTINUE` in place of `NEXT LEVEL` on a lord's level (LR374), opening `Mount won` on lord clear or `Gryphon` -> ending & credits on Dawn Archon per `LR26` revised)"
+        ],
+        [
+          "14",
+          "Defeat",
+          "`references/drafts/round-4/Rouge lite Game - Round 4 UI11-4 - 1672x1033.jpg`",
+          "Draw again",
+          "**Keep `UI11-4` background as Brandon picked it (`LR75`)**; separate `Gold kept` and `Gold lost` lines (`LR22`, `gold_kept_on_death = 75%` start value) plus `Survival bonus, # quarters`, `Base pay` (`10` start value), `Total gold`, `Already in your purse`, `BALANCE.md` checked sample B (`Seed 21329`) / sample D (`Seed 20072`) kills & level, `Damage by weapon`, `UPGRADES` button with first-defeat buy hint (`Your gold can buy MIGHT.`, `LR58`), and companion defeat-inside-ring state (`LR68`) showing boss/lord name + remaining-health bar as it stood (`62%` left with phase notches for `Castellan Vane, Phase 2 of 3`)"
+        ]
+      ],
+      "section": [
+        "Dusk Knight: In-Run Screens Audit",
+        "Summary verdict table (all 14 pictures)"
+      ]
+    },
+    {
+      "header": [
+        "Run screen or state",
+        "Computer (`1920x1080`)",
+        "iPad (`2048x1536`)",
+        "Upright phone (`1179x2556`)",
+        "Sideways phone (`2556x1179`)"
+      ],
+      "id": "L1260",
+      "rows": [
+        [
+          "Run HUD & Lord boss bar (true scale, single top-left wax seal `LR57`, parked `15:00`, 2 phase notches, `LR35`, `LR62`)",
+          "Drawn (`UI2-1`), redraw (true scale, kills beside Gold)",
+          "Drawn (`UI18-1`), redraw (true scale, kills beside Gold)",
+          "Drawn (`UI18-2`), redraw (true scale, kills under Gold right-aligned, no boss seal, full right-of-slots bar)",
+          "Still to draw (true scale, compact landscape, kills beside Gold, lower 40% clear)"
+        ],
+        [
+          "Run HUD, land rules LA2 to LA8 (Screen 19, `LR42`, `LR46`, `LR55`)",
+          "Still to draw (true scale + ground marks + centered ribbon)",
+          "Still to draw (true scale + ground marks + centered ribbon)",
+          "Still to draw (true scale + ground marks + ribbon below slots)",
+          "Still to draw (true scale + ground marks + compact centered ribbon)"
+        ],
+        [
+          "First-run teaching captions (Screen 15, `teach_ride_caption_s = 5.0 s`)",
+          "Still to draw (true scale + slim centered ribbon)",
+          "Still to draw (true scale + slim centered ribbon)",
+          "Still to draw (true scale + ribbon below slots, above knight)",
+          "Still to draw (true scale + slim centered ribbon below timer)"
+        ],
+        [
+          "Found-weapon banner (Screen 16, `LR23`, `found_weapon_banner_s = 4.0 s`)",
+          "Still to draw (true scale + slim banner below clock)",
+          "Still to draw (true scale + slim banner below clock)",
+          "Still to draw (true scale + wrapped banner below slots)",
+          "Still to draw (true scale + slim banner below clock)"
+        ],
+        [
+          "Boss warning (Screen 17, `LR29`, `LR33`, `LR62`, `LR83`)",
+          "Still to draw (true scale + banner below clock + always-on entry marker + moving ring)",
+          "Still to draw (true scale + banner below clock + always-on entry marker + moving ring)",
+          "Still to draw (true scale + banner right of slots, marker below boss bar)",
+          "Still to draw (true scale + compact banner below clock + always-on entry marker)"
+        ],
+        [
+          "Boss bar variants: Dread, Giant, Runner `30 s` paused when untargetable / `Escaping` (`LR32`, `LR63`, `LR83`), Twin divider (Screen 18)",
+          "Still to draw (centered below clock, no seal per `LR57`)",
+          "Still to draw (centered below clock, no seal per `LR57`)",
+          "Still to draw (right of slots; Runner bar directly below boss bar)",
+          "Still to draw (compact centered below clock, no seal per `LR57`)"
+        ],
+        [
+          "Live lord overlays (`UI51`: Phase break and Level clear, Screen 18, `LR92`)",
+          "Live behavior mirrors underbar caption (no extra `UI51` tile requested)",
+          "Still to draw (`UI51`, 2-moment strip centered under lord bar)",
+          "Still to draw (`UI51`, 2-moment strip in right-of-slots column under lord bar)",
+          "Still to draw (`UI51`, 2-moment strip centered under lord bar)"
+        ],
+        [
+          "Level-up cards (`UI3-1`, `LR9`), plus short/fallback hand (`LR24`) and Banish carried confirm (`LR38`, Screen 20)",
+          "Drawn (`UI3-1`), redraw (true scale behind modal, 3 vertical columns + fallback & Banish proofs)",
+          "Still to draw (3 vertical columns)",
+          "Still to draw (3 stacked horizontal rows, `LR9`; 2 stacked rows on fallback)",
+          "Still to draw (3 wide horizontal rows; 2 wide rows on fallback)"
+        ],
+        [
+          "Chest opening 5 moments & 1/3/5 peaks (`UI13-1` to `UI13-4`, `Redraw (1)`/`(0)` per `LR21`, `LR66`)",
+          "Drawn (`UI13-1` to `UI13-4`), polish + Redraw variant",
+          "Still to draw (centered chest + 1/3/5 horizontal arc + side gold plate)",
+          "Still to draw (stacked vertical 1/3/5 card rows above chest + sticky bottom `Collect` / `Redraw`)",
+          "Still to draw (compact chest left/bottom + 1/3/5 horizontal row + side buttons)"
+        ],
+        [
+          "Chest Evolve or Fuse choice (Screen 21, `LR25`)",
+          "Still to draw (2 to 3 vertical cards + `Not now` below)",
+          "Still to draw (2 to 3 vertical cards + `Not now` below)",
+          "Still to draw (stacked full-width cards + sticky `Not now`)",
+          "Still to draw (2 to 3 compact side-by-side cards + `Not now`)"
+        ],
+        [
+          "Evolution & Fusion (`UI14-1`, `UI14-2`, `LR13`)",
+          "Drawn (`UI14-1`, `UI14-2`), targeted fix",
+          "Still to draw (centered vortex & resting card + bottom `Continue`)",
+          "Still to draw (stacked source cards pulling to center + tall resting card + bottom `Continue`)",
+          "Still to draw (wide split source cards + centered resting card + right/bottom `Continue`)"
+        ],
+        [
+          "Evolved moving frame (`UI14-3`)",
+          "Drawn (`UI14-3`), keep as it is (text line sync only)",
+          "Covered by `UI14-3` border spark loop",
+          "Covered by `UI14-3` border spark loop",
+          "Covered by `UI14-3` border spark loop"
+        ],
+        [
+          "Pause (`UI11-1`, `LR27`, `LR59`)",
+          "Drawn (`UI11-1`), redraw (true scale `07:42` crowd behind 2-area tabbed panel)",
+          "Still to draw (2-area tabbed panel)",
+          "Still to draw (single-column scroll + sticky 4-button bar)",
+          "Still to draw (compact 2-area tabbed panel)"
+        ],
+        [
+          "Leave prompt (`SAVE AND LEAVE` / `END THE RUN`, `LR59`; capitals by LR498) and Restart confirm (Screen 22)",
+          "Still to draw (compact centered modal)",
+          "Still to draw (centered modal)",
+          "Still to draw (88% width modal, stacked buttons)",
+          "Still to draw (compact centered modal)"
+        ],
+        [
+          "Revive prompt & `2.0 s` safety window (Screen 23, `LR34`)",
+          "Still to draw (true scale + centered modal + golden safety aura)",
+          "Still to draw (true scale + centered modal + golden safety aura)",
+          "Still to draw (true scale + 88% width stacked modal + golden safety aura)",
+          "Still to draw (true scale + compact centered modal + golden safety aura)"
+        ],
+        [
+          "Victory (`UI11-2`, `LR12`, `LR26`)",
+          "Drawn (`UI11-2`), redraw (true scale settled field, 2-column)",
+          "Still to draw (2-column)",
+          "Still to draw (stacked single column + 2x2 button grid)",
+          "Still to draw (compact 2-column + 4-button row)"
+        ],
+        [
+          "Defeat (`UI11-4`, `LR22`, `LR58`, `LR68`, `LR75` keep background)",
+          "Drawn (`UI11-4`), redraw + defeat-inside-ring proof (2-column)",
+          "Still to draw (2-column)",
+          "Still to draw (stacked single column + stacked/row buttons)",
+          "Still to draw (compact 2-column + 3-button row)"
+        ],
+        [
+          "Controller lost (Screen 24)",
+          "Still to draw (compact centered modal)",
+          "Still to draw (centered modal)",
+          "Still to draw (86% width modal for paired gamepad)",
+          "Still to draw (compact centered modal)"
+        ],
+        [
+          "Size check (Screen 25, true play-view line-up of 6 silhouettes)",
+          "Still to draw (`1920x1080`, `80.0 px/L`)",
+          "Still to draw (`2048x1536`, `98.5 px/L`)",
+          "Still to draw (`1179x2556`, `96.4 px/L`)",
+          "Still to draw (`2556x1179`, `96.4 px/L`)"
+        ],
+        [
+          "View choice (Screen 26, `225 / 324 / 400 L^2` at minute `07:42`)",
+          "Still to draw (`1920x1080`, 3 zoom frames)",
+          "Covered by Computer + Upright phone choice",
+          "Still to draw (`1179x2556`, 3 zoom frames)",
+          "Covered by Computer + Upright phone choice"
+        ],
+        [
+          "Controller focus ring across run modals",
+          "Still to draw",
+          "Still to draw",
+          "N/A (touch default; shown if paired)",
+          "Still to draw"
+        ]
+      ],
+      "section": [
+        "Dusk Knight: In-Run Screens Audit",
+        "Device-shape coverage (`LR18`)"
+      ]
+    },
+    {
+      "header": [
+        "Screen",
+        "Row",
+        "What it settles"
+      ],
+      "id": "L1397",
+      "rows": [
+        [
+          "Screen 1: HUD on a computer (`UI2-1`); Screen 2: HUD on an iPad (`UI18-1`); Screen 3: HUD on an upright phone (`UI18-2`)",
+          "LR334",
+          "HUD px tables or LR302: which does the composed HUD follow"
+        ],
+        [
+          "Screen 1: HUD on a computer (`UI2-1`); Screen 2: HUD on an iPad (`UI18-1`); Screen 3: HUD on an upright phone (`UI18-2`)",
+          "LR335",
+          "Where the waiting level-up count `+{n}` sits"
+        ],
+        [
+          "Screen 1: HUD on a computer (`UI2-1`); Screen 2: HUD on an iPad (`UI18-1`); Screen 3: HUD on an upright phone (`UI18-2`)",
+          "LR336",
+          "Which run screens are shown at Text size 125% and 150%"
+        ],
+        [
+          "Screen 1: HUD on a computer (`UI2-1`); Screen 2: HUD on an iPad (`UI18-1`); Screen 3: HUD on an upright phone (`UI18-2`)",
+          "LR337",
+          "Key cap or controller cap on the live HUD"
+        ],
+        [
+          "Screen 1: HUD on a computer (`UI2-1`); Screen 2: HUD on an iPad (`UI18-1`); Screen 3: HUD on an upright phone (`UI18-2`)",
+          "LR338",
+          "Touch stick: fixed placement, small and large sizes"
+        ],
+        [
+          "Screen 1: HUD on a computer (`UI2-1`); Screen 2: HUD on an iPad (`UI18-1`); Screen 3: HUD on an upright phone (`UI18-2`); Screen 26 (New): View choice (three play-view sizes for Brandon)",
+          "LR339",
+          "Is the zoom pick still open"
+        ],
+        [
+          "Screen 15 (New): First-run teaching captions",
+          "LR340",
+          "What the first-chest summary prints"
+        ],
+        [
+          "Screen 15 (New): First-run teaching captions",
+          "LR341",
+          "Which device icon on Hold to ride"
+        ],
+        [
+          "Screen 15 (New): First-run teaching captions",
+          "LR342",
+          "HUD values on the first boss warning (05:00)"
+        ],
+        [
+          "Screen 19 (New): Lands 2 to 8 land-rule ground marks and first-meeting captions",
+          "LR343",
+          "HUD values on the seven land-rule lessons"
+        ],
+        [
+          "Screen 17 (New): Boss warning",
+          "LR344",
+          "One banner with a swapped word, or five pictures"
+        ],
+        [
+          "Screen 17 (New): Boss warning",
+          "LR345",
+          "Room for the longest boss name on the upright phone"
+        ],
+        [
+          "Screen 18 (New): Boss bar variants and Live lord overlays (`UI51`)",
+          "LR346",
+          "`{boss} got away.`: where, how long, which part"
+        ],
+        [
+          "Screen 18 (New): Boss bar variants and Live lord overlays (`UI51`)",
+          "LR347",
+          "Composed computer picture for Guarded and Level clear"
+        ],
+        [
+          "Screen 18 (New): Boss bar variants and Live lord overlays (`UI51`)",
+          "LR348",
+          "Plain level boss and Giant: one picture for both"
+        ],
+        [
+          "Screen 4: Level-up cards (`UI3-1`)",
+          "LR349",
+          "Hold and Banish pick steps: prompt, badge, cancel"
+        ],
+        [
+          "Screen 4: Level-up cards (`UI3-1`); Screen 20 (New): Short and fallback-only Level-up hand + Banish carried-item confirm",
+          "LR350",
+          "Tool helper lines on touch (no hover)"
+        ],
+        [
+          "Screen 4: Level-up cards (`UI3-1`)",
+          "LR351",
+          "Tool key caps and controller caps on the hand"
+        ],
+        [
+          "Screen 4: Level-up cards (`UI3-1`)",
+          "LR352",
+          "What number Skip shows on the first hand"
+        ],
+        [
+          "Screen 4: Level-up cards (`UI3-1`)",
+          "LR353",
+          "Text size 150% on the upright hand: scroll or change"
+        ],
+        [
+          "Screen 20 (New): Short and fallback-only Level-up hand + Banish carried-item confirm",
+          "LR354",
+          "Which button opens in focus"
+        ],
+        [
+          "Screen 5: Chest opening as five moments (`UI13-1`)",
+          "LR355",
+          "A dimmed `Redraw (1)`: look and helper line"
+        ],
+        [
+          "Screen 5: Chest opening as five moments (`UI13-1`)",
+          "LR356",
+          "Where the overflow line sits; war chest gold as one sum or two"
+        ],
+        [
+          "Screen 5: Chest opening as five moments (`UI13-1`)",
+          "LR357",
+          "Quick chests: summary only, any mark of a skipped reveal"
+        ],
+        [
+          "Screen 5: Chest opening as five moments (`UI13-1`)",
+          "LR358",
+          "Tap anywhere to skip, or the one plated Skip button"
+        ],
+        [
+          "Screen 21 (New): Chest Evolve or Fuse choice screen",
+          "LR359",
+          "Which control opens in focus"
+        ],
+        [
+          "Screen 21 (New): Chest Evolve or Fuse choice screen",
+          "LR360",
+          "Fixture with three or more ready changes; does it scroll"
+        ],
+        [
+          "Screen 9: Evolution as four moments (`UI14-1`); Screen 10: Fusion as four moments (`UI14-2`)",
+          "LR361",
+          "Fusion and Evolution share `run.evolve.continue`"
+        ],
+        [
+          "Screen 12: Pause (`UI11-1`)",
+          "LR362",
+          "Which value Hits taken shows"
+        ],
+        [
+          "Screen 12: Pause (`UI11-1`)",
+          "LR363",
+          "Does Build or Stats scroll on other shapes"
+        ],
+        [
+          "Screen 12: Pause (`UI11-1`)",
+          "LR364",
+          "After a return from the background or a rotation"
+        ],
+        [
+          "Screen 22 (New): Leave prompt (`LR59`) and Restart confirm",
+          "LR365",
+          "Storage failed: is Save and leave dimmed, or a banner over the prompt"
+        ],
+        [
+          "Screen 22 (New): Leave prompt (`LR59`) and Restart confirm",
+          "LR366",
+          "What stands dimmed under the confirm"
+        ],
+        [
+          "Screen 22 (New): Leave prompt (`LR59`) and Restart confirm",
+          "LR367",
+          "`Kept {amount} gold from the last run.`: where and how long"
+        ],
+        [
+          "Screen 23 (New): Revive prompt and post-revive safety window",
+          "LR368",
+          "Which save the Revive screen uses (150 HP knight)"
+        ],
+        [
+          "Screen 23 (New): Revive prompt and post-revive safety window; Screen 24 (New): Controller lost interruption",
+          "LR369",
+          "Crimson vignette or local dim only"
+        ],
+        [
+          "Screen 24 (New): Controller lost interruption",
+          "LR370",
+          "Notice over a hand or chest: where, and what is dimmed"
+        ],
+        [
+          "Screen 13: Victory (`UI11-2`)",
+          "LR371",
+          "Where the unlock lines sit on a lord level"
+        ],
+        [
+          "Screen 13: Victory (`UI11-2`)",
+          "LR372",
+          "Where the achievement lines sit, and how many at once"
+        ],
+        [
+          "Screen 13: Victory (`UI11-2`)",
+          "LR373",
+          "Unopened chests: which fixture, what amount"
+        ],
+        [
+          "Screen 13: Victory (`UI11-2`)",
+          "LR374",
+          "Does the button keep NEXT LEVEL with no next level"
+        ],
+        [
+          "Screen 14: Defeat (`UI11-4`)",
+          "LR375",
+          "Defeat in a boss ring: which boss, health, gold"
+        ],
+        [
+          "Screen 14: Defeat (`UI11-4`)",
+          "LR376",
+          "Does the store age-rating check change what is composed"
+        ],
+        [
+          "Screen 14: Defeat (`UI11-4`)",
+          "LR377",
+          "Does Defeat scroll on the upright phone"
+        ]
+      ],
+      "section": [
+        "Dusk Knight: In-Run Screens Audit",
+        "Rulings of Nov 30, 2026 on these screens (LR334 to LR377)"
+      ]
+    },
+    {
+      "header": [
+        "ID",
+        "Screen & decision",
+        "Vampire Survivors",
+        "Survivor.io",
+        "Best-regarded peer (if needed)",
+        "Dusk Knight choice & why"
+      ],
+      "id": "L1450",
+      "rows": [
+        [
+          "DR-1",
+          "In-run gold number scale (`LR19`)",
+          "Gold Coin = 1, Coin Bag = 10, Rich Coin Bag = 100 ([Pickups](https://vampire.survivors.wiki/w/Pickups)); chests pay 100 to 1,000 base gold ([Treasure Chest](https://vampire.survivors.wiki/w/Treasure_Chest)); runs yield hundreds to low thousands of gold ([Economy](https://teemo.dev/game-design/vampire-survivors/systems/economy-and-resource-design/)).",
+          "Lost runs pay 2,500 gold into 100 to 200 gold upgrade nodes ([Dumb Game Lab](https://dumbgamelab.com/ref/en/survivor-io/)); chests award a large lump sum of gold ([Level Winner](https://www.levelwinner.com/survivor-io-guide-tips-tricks-strategies-to-slay-hordes-of-zombies-and-save-the-city/)).",
+          "N/A",
+          "STATED (`LR19`, `game-plan/BALANCE.md`): Count gold in hundreds and thousands (`coin` = 1, `pouch` = 10, `purse` = 50, `chest_gold` = 60/150/250, `clear_bonus` = 150, `lord_clear_bonus` = 300, start values). Screens strictly use `game-plan/BALANCE.md` start values."
+        ],
+        [
+          "DR-2",
+          "Run level display, single top-left wax seal, & XP bar color (`LR10`, `LR57`)",
+          "Full-width XP bar across the top edge with the run level number at the top-left corner ([UI Walkthrough](https://survivorslikes.com/videogame/vampire-survivors/), [Level up](https://vampire.survivors.wiki/w/Level_up)).",
+          "XP/dust bar spans the top center of the battle screen ([Talk Android](https://www.talkandroid.com/24372-survivor-io-ultimate-game-guide-with-tips-2023/)); exact level label placement UNKNOWN.",
+          "Halls of Torment shows Player Level directly alongside the XP meter and Health/Max ([Halls of Torment UI](https://survivorslikes.com/videogame/halls-of-torment/)).",
+          "STATED (`LR10`, `LR57`): Keep full-width bright cyan-blue XP bar across the top and run level badge (`Level 36` at `15:00` in checked sample C `Seed 20069`) top-left wearing the crimson wax seal on every device shape (as on `UI18-1`), with NO second seal on the boss plate."
+        ],
+        [
+          "DR-3",
+          "Player health display: top-left bar + thin bar under mount (`LR10`)",
+          "Short red health bar directly under the character sprite, NOT on the top bar, so eyes stay on the hero ([UI/UX Design](https://teemo.dev/game-design/vampire-survivors/systems/ui-ux-design/)).",
+          "Has a battle HP bar ([Pocket Gamer](https://www.pocketgamer.com/survivor-io/guide/)); exact on-screen placement UNKNOWN from opened sources.",
+          "Halls of Torment shows numeric Health/Max on the HUD ([Halls of Torment UI](https://survivorslikes.com/videogame/halls-of-torment/)).",
+          "STATED (`LR10`, `LR35`): Show both the thin red bar directly under the mount (with a setting in `game-plan/GAME-PLAN-settings.md` to hide it) and the full-length numeric health bar top-left (`112 / 120` at `15:00` in checked sample C `Seed 20069`; `knight_health = 100` base, `150` at 5 ranks of `up_health`, start values)."
+        ],
+        [
+          "DR-4",
+          "Kill counter on the live HUD (`LR10`, `LR33`, `LR35`)",
+          "Shows enemy kill count in the top-right corner beside gold ([UI Walkthrough](https://survivorslikes.com/videogame/vampire-survivors/), [UI/UX Design](https://teemo.dev/game-design/vampire-survivors/systems/ui-ux-design/)).",
+          "Tracks run kills (`17`, `80`, `176`, `202` kills measured; [Dumb Game Lab](https://dumbgamelab.com/ref/en/survivor-io/)); exact live HUD placement UNKNOWN.",
+          "Halls of Torment shows Enemies Slain count on the live HUD ([Halls of Torment UI](https://survivorslikes.com/videogame/halls-of-torment/)).",
+          "STATED (`LR10`, `LR33`, `LR35`): Compact skull icon + kill count (`7,989` at `15:00` in checked sample C `Seed 20069`, `game-plan/BALANCE.md` section 10) **beside Gold** on computer, iPad, and sideways phone, and **under Gold, right aligned** on upright phone (`LR35`). Never counts boss-warning field clear or helper fade as kills (`LR33`)."
+        ],
+        [
+          "DR-5",
+          "Equipped slots (6+6), rank pips, and evolution `READY` mark (`LR10`)",
+          "6 weapon slots and 6 passive slots in the top-left corner ([UI Walkthrough](https://survivorslikes.com/videogame/vampire-survivors/)); weapon levels shown when leveling up and pausing ([Level up](https://vampire.survivors.wiki/w/Level_up)).",
+          "6 Active Skill slots and 6 Passive Skill slots, each leveling to 5 stars plus Evo ([Skill Guide](https://onechilledgamer.com/survivor-io-skill-guide/), [Dumb Game Lab](https://dumbgamelab.com/ref/en/survivor-io/)).",
+          "N/A",
+          "STATED (`LR10`): Keep 6 weapon slots (top row) and 6 relic slots (bottom row), never place a relic in the weapon row, show rank pips on every filled slot, and show a `READY` mark when a rank-5 weapon has its relic. Beats VS's bare icons by showing evolution readiness mid-fight."
+        ],
+        [
+          "DR-6",
+          "Off-screen arrows, boss arena clarity, gems left on grass, and true play-view scale",
+          "Edge-of-screen directional arrows point to pickups and treasure chests ([UI Walkthrough](https://survivorslikes.com/videogame/vampire-survivors/)); no live boss HP bar in base HUD ([UI/UX Design](https://teemo.dev/game-design/vampire-survivors/systems/ui-ux-design/)).",
+          "Directional on-screen pointer leads directly to dropped elite chests ([Pocket Gamer](https://www.pocketgamer.com/survivor-io/guide/)); boss arrival clears the field into a fixed boss arena (`game-plan/ENEMIES-bosses.md` section 1, `game-plan/GAME-PLAN-systems.md` D28).",
+          "Halls of Torment uses edge arrows for objectives and ends stages with a dedicated boss encounter ([Halls of Torment UI](https://survivorslikes.com/videogame/halls-of-torment/)).",
+          "STATED (`LR29`, `LR32`, `LR41`, `LR42`, `LR55`, `LR62`, `LR63`, `game-plan/BALANCE-feel.md`): Edge arrows for unopened chests, lord bar with 3-phase notches (`LR41`), Runner `30 s` / `Escaping` bar paused when untargetable (`LR32`, `LR63`), moving-then-locking arena ring (`LR29`), dropped gems/coins left on grass (`LR62`), Lands 2 to 8 ground marks (`LR42`, `LR55`), and true play-view `px/L` scale (`Size check` & `View choice`)."
+        ],
+        [
+          "DR-7",
+          "Upright phone boss bar, single top-left seal, & kill count placement (`UI18-2`, `LR11`, `LR35`, `LR57`)",
+          "Mobile portrait mode exists ([Options](https://vampire.survivors.wiki/w/Options)), but VS has no live boss bar to place ([UI/UX Design](https://teemo.dev/game-design/vampire-survivors/systems/ui-ux-design/)).",
+          "Portrait-first mobile HUD; exact boss bar coordinates UNKNOWN from opened sources.",
+          "N/A (specific to Dusk Knight's `UI18-2` layout and Brandon message 37).",
+          "STATED (`LR11`, `LR35`, `LR57`) + MEASURED fix: Move crimson wax seal onto top-left `Level 35` badge and remove second seal from boss plate (`LR57`); keep full-length HP bar and centered Timer; put kill count **under Gold, right aligned** (`x = 780..927`, `art y = 142..182` on 941 px grid); center `Castellan Vane` below kill pill (`art y = 194..232`); stretch boss bar full right-of-slots (`x = 389..927`, `art y = 238..272`, flush with slot bottom)."
+        ],
+        [
+          "DR-8",
+          "Level-up card count, uniform Card Frame border, labelled badges, fallback hand, and phone rows (`UI3-1`, `LR8`, `LR9`, `LR23`, `LR24`, `LR60`)",
+          "Offers 3 choices by default (4th only via Luck); no rarity frames on level-up; shows NEW, level, and discovered evolution partner ([Level up](https://vampire.survivors.wiki/w/Level_up)).",
+          "Always 3 choices per level-up ([Level Winner](https://www.levelwinner.com/survivor-io-guide-tips-tricks-strategies-to-slay-hordes-of-zombies-and-save-the-city/), [Dumb Game Lab](https://dumbgamelab.com/ref/en/survivor-io/)); rarity frames, NEW badges, and evolution synergy reminder text on level-up cards UNKNOWN from opened sources.",
+          "N/A",
+          "STATED (`LR8`, `LR9`, `LR23`, `LR24`, `LR60`): Strictly 3 unique cards (3 columns on computer/iPad, 3 wide rows on sideways phone, 3 stacked rows on upright phone); short hands fill with `Heal` (`full_build_heal = 10%`) then `Gold` (`full_build_gold = 25 x land factor`), or 2 fallback cards with tools dimmed (`LR24`). All cards wear the equipped Card Frame cosmetic; badges carry all meaning; `overlay_safety_s = 0.4 s` on final close back to live play (`LR60`)."
+        ],
+        [
+          "DR-9",
+          "Level-up card tools (`Reroll`, `Banish`, `Hold`, `Skip`) (`UI3-1`, `LR28`, `LR38`)",
+          "Reroll, Skip (retaining some experience, exact percentage not stated on wiki), and Banish ([Level up](https://vampire.survivors.wiki/w/Level_up)). No Hold/Lock.",
+          "Reroll unlocked via Evolution Tree; cannot skip or drop choices ([Level Winner](https://www.levelwinner.com/survivor-io-guide-tips-tricks-strategies-to-slay-hordes-of-zombies-and-save-the-city/)). No Banish or Hold.",
+          "Halls of Torment provides Reroll, Banish (without losing your pick), and Memorize/Hold via Potion of Memories ([Potions](https://hot.fandom.com/wiki/Potion)); Brotato provides free Lock ([Shop](https://brotato.wiki.spellsandguns.com/Shop)).",
+          "STATED (`LR28`, `LR38`, `game-plan/GAME-PLAN-exact-rules.md` C1 to C6): Keep all four tools (`Reroll`, `Banish` with carried-item confirmation per `LR38`, `Hold`, and `Skip` returning `skip_xp_share = 10%` start value) with exact helper captions (`game-plan/GAME-PLAN-text.md`) and Back disabled (`LR28`)."
+        ],
+        [
+          "DR-10",
+          "Chest summary details, Runner war chests, & chest animation skipping (`UI13-1` to `UI13-4`, `LR25`, `LR28`, `LR60`, `LR66`)",
+          "Chests grant 1, 3, or 5 upgrades plus gold; skipping is locked for the first 6 chests (and 5-item chests until 50 seen), then ESC/right-click/B skips ([Treasure Chest](https://vampire.survivors.wiki/w/Treasure_Chest)).",
+          "Chests award 1, 3, or 5 owned-item upgrades plus lump gold ([Level Winner](https://www.levelwinner.com/survivor-io-guide-tips-tricks-strategies-to-slay-hordes-of-zombies-and-save-the-city/)). Skip behavior UNKNOWN from opened sources.",
+          "N/A",
+          "STATED (`LR25`, `LR28`, `LR60`, `LR66`, `game-plan/GAME-PLAN-exact-rules.md` D1 to D5): Show Evolve/Fuse choice screen + `Not now` when ready (`LR25`); caught Runner war chest pays 3 or 5 items never 1 (`LR66`); show item name, rank change, plan wording, and verified `BALANCE.md` gold (`+60`/`+150`/`+250`); skippable from chest 1; Back does nothing (`LR28`); `overlay_safety_s = 0.4 s` on Collect back to live play (`LR60`)."
+        ],
+        [
+          "DR-11",
+          "Chest redraw perk button (`UI13-1`, `LR6`, `LR21` revised)",
+          "Base Vampire Survivors chests cannot be rerolled ([Treasure Chest](https://vampire.survivors.wiki/w/Treasure_Chest)).",
+          "Chest reroll UNKNOWN / not present in opened guides.",
+          "Halls of Torment's Hallucinogenic Elixir rerolls chest items ([Potions](https://hot.fandom.com/wiki/Potion)).",
+          "STATED (`LR6`, `LR21` revised): `single_chest_redraw` (`6,000` gold once, start value) grants 1 redraw charge per run (`chest_redraw_charges = 1`). Shown as `Redraw (1)` beside `Collect` when owned, dims to `Redraw (0)` after use, or stays at `Redraw (1)` dimmed if no alternate roll exists, and is absent until bought."
+        ],
+        [
+          "DR-12",
+          "Evolution vs Fusion animation clarity, freed slot, and plan-backed text (`UI14-1`, `UI14-2`, `LR13`)",
+          "Evolution replaces base weapon and leaves passive intact; Union removes both base weapons and frees 1 weapon slot ([Evolution](https://vampire.survivors.wiki/w/Evolution)).",
+          "Evolved weapon replaces base weapon (5 stars + level-1 passive), passive stays ([Skill Guide](https://onechilledgamer.com/survivor-io-skill-guide/)).",
+          "N/A",
+          "STATED (`LR13`, `game-plan/GAME-PLAN-systems.md` D10, D11): In `UI14-1`, `Gilded Spurs` stays whole and stays in its slot while `Knight's Lance` becomes `Sunderlance` (exact plan wording + `Uses Knight's Lance at rank 5. Gilded Spurs stays.` + `Radiant Glory`). In `UI14-2`, both weapons shatter into `Comet Flail`, the crimson wax seal is restored on Moment 4, exact plan wording is shown, the card states `One weapon slot freed`, and the freed slot is drawn empty."
+        ],
+        [
+          "DR-13",
+          "Pause screen contents and `LR59` Leave prompt (`UI11-1`, `LR27`, `LR28`, `LR59`)",
+          "Pause opens current build, full stats sidebar, map, Grim Grimoire evolution recipes, Options, Resume, and Quit ([UI Walkthrough](https://survivorslikes.com/videogame/vampire-survivors/), [Options](https://vampire.survivors.wiki/w/Options)).",
+          "Pause includes a Total Damage tab tracking damage by skill/weapon ([AllClash](https://www.allclash.com/survivor-io-evo-skill-guide-tier-list/)) alongside build and pause options ([Dumb Game Lab](https://dumbgamelab.com/ref/en/survivor-io/)).",
+          "Halls of Torment Pause offers tabbed Character stats, Traits and Abilities, Settings, and Quit ([Halls of Torment UI](https://survivorslikes.com/videogame/halls-of-torment/)).",
+          "STATED (`LR27`, `LR28`, `LR59`, `game-plan/GAME-PLAN-systems.md` D35, D54): Redraw `UI11-1` with run time, gold so far, hits taken, tabbed `BUILD` + `STATS` showing 6+6 items with ranks, live damage per weapon, evolution/fusion partners, four buttons (`RESUME`, `SETTINGS`, `RESTART`, `LEAVE`), no standalone Save button on Pause (`LR27`), Back-to-resume (`LR28`), and `LEAVE` opening the `LR59` Leave prompt (`SAVE AND LEAVE` or `END THE RUN` + `CANCEL`; capitals by LR498)."
+        ],
+        [
+          "DR-14",
+          "Victory and Defeat breakdowns, `LR68` fight readout, `LR58` buy hint, `LR75` background, and post-clear flow (`UI11-2`, `UI11-4`)",
+          "Results show stage, time, gold, level reached, enemies defeated, full weapon table (Level, Damage, Time Used, DPS with top Damage and top DPS highlighted), item list, Unlocks, and `DONE` ([Results](https://vampire.survivors.wiki/w/Results)).",
+          "Results show run time, kills, gold and XP rewards ([Dumb Game Lab](https://dumbgamelab.com/ref/en/survivor-io/)), and per-skill damage chart ([AllClash](https://www.allclash.com/survivor-io-evo-skill-guide-tier-list/)).",
+          "Halls of Torment Results show run stats and completed quests before returning to Camp ([Halls of Torment UI](https://survivorslikes.com/videogame/halls-of-torment/)).",
+          "STATED (`LR19`, `LR22`, `LR23`, `LR26` revised, `LR58`, `LR68`, `LR75`): Victory shows **first** with itemized gold, level, weapon damage/DPS, unlocks + `Weapon revealed: {weapon}`, and 4 buttons (the main one reads `NEXT LEVEL` on levels 1 to 9 and, by LR374, a PROPOSAL of Project Planner, `CONTINUE` on a lord's level, where it opens `Mount won` -> map on lords 1 to 7, or `Gryphon` -> ending & credits on Dawn Archon). Defeat keeps Brandon's `UI11-4` background (`LR75`), separates `Gold kept` and `Gold lost` (`LR22`), adds first-defeat buy hint (`LR58`), shows boss/lord name + remaining-health bar as it stood (with phase marks for a lord) on any defeat inside a ring (`LR68`), and offers `RETRY`, `UPGRADES`, `MAIN MENU`."
+        ],
+        [
+          "DR-15",
+          "`SEALS 2/3` stage rating on Victory (`UI11-2`, `LR12`)",
+          "No 3-star or 3-seal per-run rating on Victory ([Results](https://vampire.survivors.wiki/w/Results)).",
+          "No 3-seal rating mentioned on battle results in opened sources; chapter challenge tiers live outside the main victory popup ([Dumb Game Lab](https://dumbgamelab.com/ref/en/survivor-io/)).",
+          "N/A",
+          "STATED (`LR12`): Removed. It is in no plan and was added by the painter; removing it keeps Victory clear and focused on progression and unlocks."
+        ]
+      ],
+      "section": [
+        "Dusk Knight: In-Run Screens Audit",
+        "Decision records"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,352 @@
+[
+  {
+    "file": "game-plan/BALANCE-build.md",
+    "header": [
+      "Setting / relic",
+      "Rank 1",
+      "Rank 2",
+      "Rank 3",
+      "Rank 4",
+      "Rank 5",
+      "Unit and effect",
+      "Replaces"
+    ],
+    "line": 9,
+    "mode": "columns",
+    "section": [
+      "Dusk Knight: build numbers for play review",
+      "Relics"
+    ],
+    "settings": 12
+  },
+  {
+    "file": "game-plan/BALANCE-build.md",
+    "header": [
+      "Setting",
+      "Start value",
+      "Effect"
+    ],
+    "line": 55,
+    "mode": "scalar",
+    "section": [
+      "Dusk Knight: build numbers for play review",
+      "Critical hits and Luck"
+    ],
+    "settings": 4
+  },
+  {
+    "file": "game-plan/BALANCE-build.md",
+    "header": [
+      "Setting",
+      "Start value",
+      "What it limits"
+    ],
+    "line": 189,
+    "mode": "scalar",
+    "section": [
+      "Dusk Knight: build numbers for play review",
+      "Mount mutations",
+      "Coupled caps and helper checks"
+    ],
+    "settings": 4
+  },
+  {
+    "file": "game-plan/BALANCE-build.md",
+    "header": [
+      "Setting",
+      "Start value",
+      "Counts"
+    ],
+    "line": 210,
+    "mode": "scalar",
+    "section": [
+      "Dusk Knight: build numbers for play review",
+      "Achievement targets"
+    ],
+    "settings": 2
+  },
+  {
+    "file": "game-plan/BALANCE-feel.md",
+    "header": [
+      "Setting",
+      "Start value",
+      "Unit",
+      "What it changes",
+      "Differs by shape?"
+    ],
+    "line": 441,
+    "mode": "scalar",
+    "section": [
+      "Dusk Knight: Camera, Feel, Bodies and World Numbers",
+      "8. Every setting in this file"
+    ],
+    "settings": 113
+  },
+  {
+    "file": "game-plan/BALANCE-weapons.md",
+    "header": [
+      "Setting",
+      "Value",
+      "Unit",
+      "What it sets"
+    ],
+    "line": 996,
+    "mode": "scalar",
+    "section": [
+      "BALANCE-weapons: every number for the 18 weapons, 18 evolved forms and 6 fusions",
+      "The six fusions",
+      "Unbroken Charge row"
+    ],
+    "settings": 10
+  },
+  {
+    "file": "game-plan/BALANCE-weapons.md",
+    "header": [
+      "Setting",
+      "Value",
+      "Unit",
+      "What it sets"
+    ],
+    "line": 1013,
+    "mode": "scalar",
+    "section": [
+      "BALANCE-weapons: every number for the 18 weapons, 18 evolved forms and 6 fusions",
+      "The six fusions",
+      "Stormward Snares row"
+    ],
+    "settings": 9
+  },
+  {
+    "file": "game-plan/BALANCE-weapons.md",
+    "header": [
+      "Setting",
+      "Value",
+      "Unit",
+      "What it sets"
+    ],
+    "line": 1029,
+    "mode": "scalar",
+    "section": [
+      "BALANCE-weapons: every number for the 18 weapons, 18 evolved forms and 6 fusions",
+      "The six fusions",
+      "Frostfire Maelstrom row"
+    ],
+    "settings": 6
+  },
+  {
+    "file": "game-plan/BALANCE-weapons.md",
+    "header": [
+      "Setting",
+      "Value",
+      "Unit",
+      "What it sets"
+    ],
+    "line": 1042,
+    "mode": "scalar",
+    "section": [
+      "BALANCE-weapons: every number for the 18 weapons, 18 evolved forms and 6 fusions",
+      "The six fusions",
+      "The Wild Hunt row"
+    ],
+    "settings": 11
+  },
+  {
+    "file": "game-plan/BALANCE-weapons.md",
+    "header": [
+      "Setting",
+      "Value",
+      "Unit",
+      "What it sets"
+    ],
+    "line": 1060,
+    "mode": "scalar",
+    "section": [
+      "BALANCE-weapons: every number for the 18 weapons, 18 evolved forms and 6 fusions",
+      "The six fusions",
+      "Cathedral of Dawn row"
+    ],
+    "settings": 9
+  },
+  {
+    "file": "game-plan/BALANCE-weapons.md",
+    "header": [
+      "Setting",
+      "Value",
+      "Unit",
+      "What it sets"
+    ],
+    "line": 1076,
+    "mode": "scalar",
+    "section": [
+      "BALANCE-weapons: every number for the 18 weapons, 18 evolved forms and 6 fusions",
+      "The six fusions",
+      "Comet Flail row"
+    ],
+    "settings": 7
+  },
+  {
+    "file": "game-plan/BALANCE-weapons.md",
+    "header": [
+      "Setting",
+      "Start value",
+      "Unit",
+      "What it changes"
+    ],
+    "line": 1254,
+    "mode": "scalar",
+    "section": [
+      "BALANCE-weapons: every number for the 18 weapons, 18 evolved forms and 6 fusions",
+      "Settings introduced in this file"
+    ],
+    "settings": 378
+  },
+  {
+    "file": "game-plan/BALANCE.md",
+    "header": [
+      "Setting",
+      "Start value",
+      "Meaning",
+      "Record"
+    ],
+    "line": 67,
+    "mode": "scalar",
+    "section": [
+      "Dusk Knight: balance, difficulty, scaling, spawning, experience and gold",
+      "2. The knight's starting numbers"
+    ],
+    "settings": 9
+  },
+  {
+    "file": "game-plan/BALANCE.md",
+    "header": [
+      "Setting",
+      "Land 4",
+      "Land 5",
+      "Land 6",
+      "Land 7",
+      "Land 8",
+      "What it multiplies"
+    ],
+    "line": 256,
+    "mode": "columns",
+    "section": [
+      "Dusk Knight: balance, difficulty, scaling, spawning, experience and gold",
+      "5. Scaling"
+    ],
+    "settings": 6
+  },
+  {
+    "file": "game-plan/BALANCE.md",
+    "header": [
+      "Setting",
+      "Start value",
+      "Meaning"
+    ],
+    "line": 281,
+    "mode": "scalar",
+    "section": [
+      "Dusk Knight: balance, difficulty, scaling, spawning, experience and gold",
+      "6. The spawn director",
+      "Budget per minute"
+    ],
+    "settings": 11
+  },
+  {
+    "file": "game-plan/BALANCE.md",
+    "header": [
+      "Setting",
+      "Start value"
+    ],
+    "line": 348,
+    "mode": "scalar",
+    "section": [
+      "Dusk Knight: balance, difficulty, scaling, spawning, experience and gold",
+      "7. Experience"
+    ],
+    "settings": 0
+  },
+  {
+    "file": "game-plan/BALANCE.md",
+    "header": [
+      "Setting",
+      "Start value",
+      "What it changes"
+    ],
+    "line": 922,
+    "mode": "scalar",
+    "section": [
+      "Dusk Knight: balance, difficulty, scaling, spawning, experience and gold",
+      "11. Every setting"
+    ],
+    "settings": 292
+  },
+  {
+    "file": "game-plan/GAME-PLAN-settings.md",
+    "header": [
+      "Group",
+      "Name on screen",
+      "Setting name",
+      "Default",
+      "Range or choices",
+      "Unit",
+      "What it changes",
+      "Where saved"
+    ],
+    "line": 26,
+    "mode": "scalar",
+    "section": [
+      "Dusk Knight settings, accessibility and controls (Nov 28, 2026)",
+      "1. Every player setting",
+      "Master settings table (32 settings, 31 active in the English browser build)"
+    ],
+    "settings": 32
+  },
+  {
+    "file": "game-plan/SOUND.md",
+    "header": [
+      "Setting",
+      "Key",
+      "Default",
+      "Range",
+      "What it does (the plan's words)"
+    ],
+    "line": 198,
+    "mode": "scalar",
+    "section": [
+      "Dusk Knight: the sound",
+      "5. How sound is made and played",
+      "5.7 The settings the plan already has"
+    ],
+    "settings": 5
+  },
+  {
+    "file": "game-plan/boss-cards/LA2-blackwood-weald.md",
+    "header": [
+      "Spill setting",
+      "Count per spill"
+    ],
+    "line": 175,
+    "mode": "scalar",
+    "section": [
+      "Blackwood Weald boss and giant body cards",
+      "Bosses",
+      "Reliquary Hart (Runner)"
+    ],
+    "settings": 2
+  },
+  {
+    "file": "game-plan/boss-cards/LA3-blighted-mire.md",
+    "header": [
+      "Spill setting",
+      "Count per spill"
+    ],
+    "line": 176,
+    "mode": "scalar",
+    "section": [
+      "Blighted Mire boss and giant body cards",
+      "Bosses",
+      "Toadback Smuggler (Runner)"
+    ],
+    "settings": 2
+  }
+]

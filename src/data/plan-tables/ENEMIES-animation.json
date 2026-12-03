@@ -1,0 +1,59 @@
+{
+  "file": "game-plan/ENEMIES-animation.md",
+  "tables": [
+    {
+      "header": [
+        "Class",
+        "Painted on its own layer",
+        "Driven by code"
+      ],
+      "id": "L27",
+      "rows": [
+        [
+          "Regular (Fodder, Light, Medium)",
+          "Body key; the striking part (weapon, claw, shell lip) where the card names one",
+          "Shadow, squash (`enemy_squash_height_share` 8%), facing tilt (`enemy_facing_tilt_deg` 8 degrees, STATED `ENEMIES-behaviours.md`, `## The animation set`), mark, effects"
+        ],
+        [
+          "Heavy regular",
+          "As regular, plus a shield or shell layer where the card names one",
+          "As regular"
+        ],
+        [
+          "Flier",
+          "As its regular, plus wings as their own layer (STATED LR39)",
+          "As regular; the shadow stays on the floor under the body"
+        ],
+        [
+          "Elite",
+          "As its regular, plus head or crest, and cloak or cape where the body has one",
+          "As regular, plus the elite rim (LR70) and, from Level 6, the veteran ring (LR202)"
+        ],
+        [
+          "Giant",
+          "As the regular it grows from; no new parts unless its card names them",
+          "As regular, scaled"
+        ],
+        [
+          "Boss",
+          "Weapon and carried things (club, crossbow, block, banner) (STATED `ENEMIES-bosses.md`, the animation lines of section 1), arms, cloak, head, wings where present",
+          "As regular"
+        ],
+        [
+          "Lord",
+          "As boss, plus `loose weapons, beams, haze and floor marks as separate parts` (STATED `ENEMIES-lords.md`, `## What is to be drawn`), and each phase part the card names (mantle, face guard)",
+          "As boss; facing per LR39"
+        ],
+        [
+          "The knight's mount",
+          "Body and legs as painted gallop keys; mane and tail; the rider's upper body, lance and cape (PROPOSAL; mutations change the mane and tail, for example MU7 in `GAME-PLAN-systems.md`, mutation table, so they need their own layer)",
+          "Squash flip (`facing_flip_s` 0.10 s, `BALANCE-feel.md`, setting table), hit recoil (`rider_hit_recoil_L` 0.18 L over `rider_hit_recoil_s` 0.12 s)"
+        ]
+      ],
+      "section": [
+        "Enemy animation: how a clip is built from a card",
+        "3. Layers by body class"
+      ]
+    }
+  ]
+}

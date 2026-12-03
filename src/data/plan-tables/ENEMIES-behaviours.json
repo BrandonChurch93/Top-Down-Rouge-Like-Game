@@ -1,0 +1,1323 @@
+{
+  "file": "game-plan/ENEMIES-behaviours.md",
+  "tables": [
+    {
+      "header": [
+        "Attack and mark",
+        "FX6 way",
+        "What the motion tells the rider"
+      ],
+      "id": "L46",
+      "rows": [
+        [
+          "Quick Cut-in when an elite, a giant, a boss or a lord uses it (LR467 (8); a regular's Cut-in has no ground mark), and Crow Sweep: Charge or Stampede lane",
+          "**A**: travelling chevrons, FX6-2/4",
+          "Chevrons point along the attack path and reach the far rim at release. Ride sideways out of the whole lane before then. Crow Sweep also shows its entry edge."
+        ],
+        [
+          "Heavy Ram and boss Stampede lanes with a swept fill: Charge or Stampede lane",
+          "**B**: sweeping band, FX6-3/5",
+          "The band travels from attacker to far rim, showing direction and progress to release. It is the timer, not a moving safe boundary or the live hit."
+        ],
+        [
+          "Flier Dive: Landing ring",
+          "**A**: rotating ticks, FX6-6",
+          "Ticks make one turn from a fixed rim notch and return to it as the dive starts. The shadow shows where the flier is descending. The card sets how long the rider then has before impact."
+        ],
+        [
+          "Lit Fuse, Erupt and LA7 Fairy-ring Raise: Landing ring",
+          "**B**: advancing fill, FX6-7",
+          "The growth or closing arc completes at the pulse or breakout. The fixed rim shows the full area to leave. In the ritual, only the damaging ring uses the danger colour; child cues stay broken and neutral."
+        ],
+        [
+          "Boss or lord Shockwave ring",
+          "**A/B**: tick or radial fill, FX6-8/9, as the fight card specifies",
+          "The preview shows which way the damaging band will travel and when it will start. The fixed footprint includes the entire path and leaves any safe wedge unfilled. The live band, not the warning fill, deals damage."
+        ],
+        [
+          "Bolt line and close Cone when an elite, a giant, a boss or a lord uses the move (LR467 (8); a regular's shot before release and a regular's close strike have no ground mark)",
+          "**Same rule, not an A/B pair**: travelling tip or sweeping crescent",
+          "The tip shows the bolt's direction and time to fire. The crescent completes the swing's wind-up at the fan rim. FX6-1 shows the released bolt, not its pre-release line."
+        ],
+        [
+          "Splitter Clamp box when an elite, a giant, a boss or a lord uses it (LR467 (8); a regular's Shell Snap has no ground mark), and Burrower Fissure strip",
+          "**FX8-2 / FX8-3**: inward closing seams for Clamp; lengthwise sweep for Fissure",
+          "Clamp squeezes toward its centreline in the card's fixed box (1.00 × 0.80 L for the Elite Shell Snap; a regular's 0.80 × 0.62 L hit box is not painted, LR467 (1)); Fissure runs along the fixed 1.90 × 0.65 L strip with a separate pale head. Those are ground-plane sizes, not projected on-screen depths."
+        ],
+        [
+          "Striped lingering patch (FX8-4)",
+          "**Live time remaining**: the separate pale rim arc drains; the outline and stripes hold",
+          "Keep every harmful stripe and fixed rim to the last harmful frame. At cutoff, remove the damage mark and leave only a harmless cosmetic fade if the card needs one. The draining arc is not a shrinking hit area."
+        ]
+      ],
+      "section": [
+        "Dusk Knight: enemy movement, attacks and progression",
+        "Rules every enemy follows",
+        "What the warning tells the rider"
+      ]
+    },
+    {
+      "header": [
+        "Element",
+        "At the fall, in order",
+        "Remnant"
+      ],
+      "id": "L61",
+      "rows": [
+        [
+          "Steel",
+          "Twist away from the blow, fold a knee or foreleg, then drop whole. Draw a thin silver cut of light and a little directional spark fan, not cut body parts. With Blood On add a small dark spray in the hit direction, under hoof height; with Off use dust and metal sparks at equal visual weight.",
+          "`steel_blood_fade_s` 0.50 s; no pools, stains or limbs."
+        ],
+        [
+          "Fire",
+          "Clutch in, silhouette blackens from the point of impact, then collapses to ash under short climbing flames.",
+          "Ash and a few upward embers fade in 2.00 s."
+        ],
+        [
+          "Frost",
+          "Choose a braced silhouette, freeze it, then crack that shell into small faceted ice glints, not recognizable anatomy.",
+          "Flat rime fades in 1.50 s."
+        ],
+        [
+          "Storm",
+          "Lock the body upright for a beat; a crooked arc outlines it once, then it buckles in a snapping shower of blue-white forks.",
+          "A thin, non-burning scorch fades in 1.50 s."
+        ],
+        [
+          "Holy",
+          "Fine light cracks open on the silhouette, a narrow shaft lifts the colour out, then the whole shape becomes rising gold sparks.",
+          "Motes fade in 1.00 s; no ground remnant."
+        ],
+        [
+          "Blight",
+          "Fold the coat or flesh inward and low, then hollow bubbles pop and the silhouette sinks into subsoil wisps.",
+          "A small green-black, non-blood stain fades in 1.50 s; no pool."
+        ]
+      ],
+      "section": [
+        "Dusk Knight: enemy movement, attacks and progression",
+        "Rules every enemy follows",
+        "Falls and elemental finish"
+      ]
+    },
+    {
+      "header": [
+        "Land rule",
+        "Level 1 lesson",
+        "Level 2 lesson",
+        "Level 3 lesson",
+        "What the rider learns"
+      ],
+      "id": "L506",
+      "rows": [
+        [
+          "LA1: plain roles",
+          "Swarmer, then Flanker",
+          "Heavy, then Skirmisher",
+          "Sapper, then Charger",
+          "Read pursuit, a wind-up, an advancing lane and one hit at a time (LR467 (8)). No local modifier."
+        ],
+        [
+          "LA2: Briar Snags",
+          "Briar Thrall",
+          "Thorn Archer",
+          "Bramble Pod",
+          "A visible root patch costs speed, not health. Pick a clean path back."
+        ],
+        [
+          "LA3: Lingering Bile",
+          "Marsh Leech",
+          "Venom Toad",
+          "Bloat Corpse",
+          "A direct hit can leave a second separately warned patch. Cross neither rim until it is gone."
+        ],
+        [
+          "LA4: Sand Ridges",
+          "Jackal Raider",
+          "Sandstone Golem",
+          "Dune Scorpion",
+          "The broken tan line becomes a short solid barrier. Ride around a tip or put it between you and a bolt."
+        ],
+        [
+          "LA5: Shatter Shards",
+          "Snow Stalker",
+          "Rime Javelineer",
+          "Shatter Wisp",
+          "Keep a diagonal exit from the endpoint after the first attack passes."
+        ],
+        [
+          "LA6: Cinder Fall",
+          "Hellhound",
+          "Obsidian Knight",
+          "Iron Juggernaut",
+          "Kill, ride past, then come back for gems after the distinct ember beat."
+        ],
+        [
+          "LA7: Fae Glamour",
+          "Gloam Hound",
+          "Will-o'-Wisp",
+          "Glamour Changeling",
+          "Hit or ride through the shadowless copy, or keep it and the carrier on the same side. If the carrier steps to it, read the full warning from the new origin."
+        ],
+        [
+          "LA8: Geometric Formation",
+          "Marble Acolyte",
+          "Choir Cantor",
+          "Dawn Lancer",
+          "Read straight files, cardinal shots and independent parallel charge warnings as a grid with gaps."
+        ]
+      ],
+      "section": [
+        "Dusk Knight: enemy movement, attacks and progression",
+        "What changes from one land to the next"
+      ]
+    },
+    {
+      "header": [
+        "Land rule",
+        "Concurrent setting, levels 4 to 10",
+        "Target share in normal crowds",
+        "Visible starts per active crowd minute"
+      ],
+      "id": "L525",
+      "rows": [
+        [
+          "Briar Snags",
+          "`LandRule.BriarSnagsCap` = 2",
+          "50 to 70% of completed carrier attack sequences",
+          "4 to 7"
+        ],
+        [
+          "Lingering Bile",
+          "`LandRule.LingeringBileCap` = 2",
+          "40 to 60% of completed carrier attack sequences",
+          "3 to 5"
+        ],
+        [
+          "Sand Ridges",
+          "`LandRule.SandRidgesCap` = 2",
+          "40 to 60% of completed carrier attack sequences",
+          "3 to 5"
+        ],
+        [
+          "Shatter Shards",
+          "`LandRule.ShatterShardsCap` = 2",
+          "40 to 60% of completed carrier attack sequences",
+          "3 to 5"
+        ],
+        [
+          "Cinder Fall",
+          "`LandRule.CinderFallCap` = 2",
+          "20 to 35% of completed carrier attacks linked to a visible death pulse; 45 to 65% of actual carrier deaths show it",
+          "3 to 6"
+        ],
+        [
+          "Fae Glamour",
+          "`LandRule.FaeGlamourCap` = 3",
+          "30 to 50% of completed carrier attacks release from the copy's position. Track pop and safe-route failures separately.",
+          "4 to 8 copy starts; 3 to 5 shifted releases"
+        ],
+        [
+          "Geometric Formation",
+          "`LandRule.GeometricFormationCap` = 3",
+          "65 to 85% of completed Cantor/Lancer attacks use the grid; 65 to 85% of Acolyte file requests enter as files",
+          "4 to 8"
+        ]
+      ],
+      "section": [
+        "Dusk Knight: enemy movement, attacks and progression",
+        "What changes from one land to the next",
+        "Land rule caps and frequency (D36)"
+      ]
+    },
+    {
+      "header": [
+        "Clip",
+        "Regular",
+        "Heavy (1.4x moves use planted weight)",
+        "Elite",
+        "Flier"
+      ],
+      "id": "L622",
+      "rows": [
+        [
+          "Move",
+          "4 frames: near step, rise, far step, drop. `regular_move_pose_rate_per_s` 6 frames/s Slow, 8 Walk, 11 Run, 14 Sprint.",
+          "6 frames, 8 frames/s at Slow, 10 at Walk. Add the last heel plant and shoulder lag, not two identical holds.",
+          "6 frames, 10 frames/s at Walk, 12 Run, 14 Sprint, 8 Slow. Show buildup of weight before each foot lift.",
+          "6 frames, 12 frames/s. Lift wings, reach, downbeat, bottom flex, sweep back, high pause. Fixed offset gait by arrival order; flying height bobs slightly while the ground shadow stays put."
+        ],
+        [
+          "Idle or waiting",
+          "2 poses at 3 frames/s: settle weight then breathe. Do not play a walk loop when feet stop.",
+          "2 at 2 frames/s: planted brace, shift shield or shell.",
+          "3 at 3 frames/s: breathe, ready the striking part, settle.",
+          "Reuse the 6 wingbeats at 8 frames/s, drifting no further when position is held."
+        ],
+        [
+          "Arrival",
+          "3 frames over `arrival_grace_s`: lead foot on screen, shoulders follow, stance opens.",
+          "3 over `arrival_grace_s`: foot weight, shell/plate follows, brace.",
+          "4 over `arrival_grace_s`: boot or claws, upper silhouette, rim comes in, ready.",
+          "3 over `arrival_grace_s`: shadow first, wings cross edge, head turns into orbit."
+        ],
+        [
+          "Wind-up / Strike / Recovery",
+          "3 / 3 / 3, exact holds and durations in cards. Never reuse a moving attack as a still pose.",
+          "3 / 3 / 3 from its own card. Show inertia in the planted edge and delayed back shoulder.",
+          "4 / 4 / 3, extra last pose called out in each card. Linked attacks still read separately.",
+          "3 / 3 / 3, with Dive S1 held until landing. Ground shadow and descent are separate."
+        ],
+        [
+          "Hit",
+          "2 frames over 0.12 s: head/shoulder away, then replant.",
+          "3 over 0.16 s: hit dips, weight follows, recovers. Block spark does not play the body flinch.",
+          "3 over 0.18 s: first recoil, full readable stagger, brace.",
+          "2 over 0.12 s: hit twists one wing inward, then both wings reopen; flight does not suddenly touch ground."
+        ],
+        [
+          "Death",
+          "3 over 0.30 s: recoil or lock, fold, settle/dissolve; six distinct effects as above.",
+          "4 over 0.40 s: lock, weight falls to one side, limb or shell follows, rest.",
+          "4 over 0.44 s: impact, crest/shape breaks stance, weight goes down, slow rim goes dark. Effects read larger, but keep the space near the rider clear.",
+          "3 over 0.36 s: wings stall, wings close on the drop, body settles at its own ground point and resolves the element. No harmful fall."
+        ],
+        [
+          "Special locomotion",
+          "Burrower dig: 3 over 0.24 s, forelimbs brace, hide head, tip bobs below soil. Then code moves the inert dirt ripple during `burrower_soil_travel_s`.",
+          "If a skin replaces feet with wheels or roots, retain the same weight beats, not foot art.",
+          "Use the card's linked-attack recipe; an elite Burrower reuses dig and trace with its shorter follow-up.",
+          "Air layers cover walls with a floor shadow. R3 of Dive is the takeoff; no added unmarked hit as it climbs."
+        ]
+      ],
+      "section": [
+        "Dusk Knight: enemy movement, attacks and progression",
+        "The animation set"
+      ]
+    },
+    {
+      "header": [
+        "Starts",
+        "600 s run (levels 1 to 9)",
+        "900 s run (level 10)"
+      ],
+      "id": "L651",
+      "rows": [
+        [
+          "0 s (0:00)",
+          "Loose Swarmer stream; settle into reach and follow experience drops.",
+          "Same."
+        ],
+        [
+          "60 s (1:00)",
+          "Lesson A or Pack Flanker + Swarmer.",
+          "Pack Flanker + Swarmer."
+        ],
+        [
+          "120 s (2:00)",
+          "Swarmer + Pack Flanker. Return to the normal pursuit pair after the lesson.",
+          "Swarmer + Pack Flanker; alternate approach edges."
+        ],
+        [
+          "180 s (3:00)",
+          "Lesson B or Skirmisher or Sapper + Swarmer. In three-boss levels, this is first peak until the 210 s boss.",
+          "Skirmisher or Sapper + Swarmer; make the rider leave a settled line."
+        ],
+        [
+          "240 s (4:00)",
+          "Swarmer + Pack Flanker + optional Skirmisher or Sapper after the lesson beat. In two-boss levels, this is first peak.",
+          "Swarmer + Heavy Shieldbearer or Skirmisher + Pack Flanker, first peak."
+        ],
+        [
+          "300 s (5:00)",
+          "In levels 1 and 2 first boss then Swarmer + known Heavy or Flanker rebuild. In levels 3 to 9 Swarmer + Heavy or Flanker and a scheduled elite within the wave.",
+          "First boss, then Swarmer + known Heavy or Flanker rebuild."
+        ],
+        [
+          "360 s (6:00)",
+          "Swarmer + Telegraphed Charger or Flier or Burrower + optional Pack Flanker.",
+          "Swarmer + Telegraphed Charger or Flier or Burrower."
+        ],
+        [
+          "420 s (7:00)",
+          "Second middle boss if scheduled, then a light Swarmer + familiar Flanker rebuild. Otherwise use that pair as the trough before the final surge.",
+          "Swarmer + Splitter, Summoner or War Banner; add only one support."
+        ],
+        [
+          "480 s (8:00)",
+          "Swarmer + Splitter or Summoner or War Banner + optional Skirmisher or Flier. A permitted gold event substitutes Plunderer for the last occupied non-Swarmer slot.",
+          "Swarmer + Skirmisher or Sapper. A permitted scripted event substitutes for slot two if it has a safe exit."
+        ],
+        [
+          "540 s (9:00)",
+          "Swarmer + Telegraphed Charger or Flier or Burrower or Skirmisher or Sapper or Heavy Shieldbearer or Pack Flanker, with no optional third slot. No new role or closure.",
+          "Swarmer + Pack Flanker + Skirmisher or Flier, second peak."
+        ],
+        [
+          "600 s (10:00)",
+          "Closing fight only.",
+          "Second middle boss, then Swarmer + Heavy or Flanker rebuild."
+        ],
+        [
+          "660 s (11:00)",
+          "Not in this run.",
+          "Swarmer + Flier or Burrower or Telegraphed Charger."
+        ],
+        [
+          "720 s (12:00)",
+          "Not in this run.",
+          "Swarmer + one known War Banner, Summoner or Splitter; scheduled elite gives a focus."
+        ],
+        [
+          "780 s (13:00)",
+          "Not in this run.",
+          "Swarmer + Skirmisher or Sapper + optional War Banner or Summoner or Splitter. A permitted scripted event can take slot three instead."
+        ],
+        [
+          "840 s (14:00)",
+          "Not in this run.",
+          "Swarmer + Pack Flanker or Heavy Shieldbearer + Telegraphed Charger or Flier or Burrower + optional War Banner or Summoner or Splitter or Skirmisher or Sapper, subject to the safe gap. No new behaviour, surge or mark in last `final_wave_quiet_s` 3 s before the lord cue."
+        ],
+        [
+          "900 s (15:00)",
+          "Not in this run.",
+          "Lord duel only."
+        ]
+      ],
+      "section": [
+        "Dusk Knight: enemy movement, attacks and progression",
+        "How enemies progress",
+        "The minute pattern inside a level"
+      ]
+    },
+    {
+      "header": [
+        "Level",
+        "Slot 1",
+        "Slot 2",
+        "Slot 3",
+        "Slot 4",
+        "Slot 5"
+      ],
+      "id": "L678",
+      "rows": [
+        [
+          "1",
+          "E1",
+          "A",
+          "B",
+          "A",
+          "B"
+        ],
+        [
+          "2",
+          "E2",
+          "A",
+          "E1",
+          "C",
+          "D"
+        ],
+        [
+          "3 to 5",
+          "A",
+          "E1",
+          "B",
+          "E2",
+          "D"
+        ],
+        [
+          "6 to 9",
+          "B",
+          "E2",
+          "D",
+          "E1",
+          "C"
+        ],
+        [
+          "10",
+          "C",
+          "E1",
+          "A",
+          "E2",
+          "B"
+        ]
+      ],
+      "section": [
+        "Dusk Knight: enemy movement, attacks and progression",
+        "How enemies progress",
+        "Boss boundaries and elite cadence"
+      ]
+    },
+    {
+      "header": [
+        "Land",
+        "E1, named",
+        "E2, named",
+        "A, Swarmer",
+        "B, Flanker",
+        "C, Heavy Shieldbearer",
+        "D, Skirmisher"
+      ],
+      "id": "L686",
+      "rows": [
+        [
+          "LA1",
+          "Ironclad Captain",
+          "Houndmaster",
+          "Boar Raider",
+          "Gargoyle Hound",
+          "Ogre-Knight",
+          "Brigand Crossbowman"
+        ],
+        [
+          "LA2",
+          "Alpha Dire Wolf",
+          "Elder Briar Witch",
+          "Briar Thrall",
+          "Dire Wolf",
+          "Barkskin Treant",
+          "Thorn Archer"
+        ],
+        [
+          "LA3",
+          "Bile-Belly Troll",
+          "Coven Mire-Witch",
+          "Bog Drowned",
+          "Marsh Leech",
+          "Mire Troll",
+          "Venom Toad"
+        ],
+        [
+          "LA4",
+          "Obsidian Scarab-Guard",
+          "Sun-Priestess",
+          "Sand Skitterer",
+          "Jackal Raider",
+          "Sandstone Golem",
+          "Sun-Cult Archer"
+        ],
+        [
+          "LA5",
+          "Frost Giant Jarl",
+          "Blizzard Caller",
+          "Frost Draugr",
+          "Snow Stalker",
+          "Icebound Huskarl",
+          "Rime Javelineer"
+        ],
+        [
+          "LA6",
+          "Dread Champion",
+          "Brimstone Warlock",
+          "Ash Thrall",
+          "Hellhound",
+          "Obsidian Knight",
+          "Cinder Acolyte"
+        ],
+        [
+          "LA7",
+          "Huntsman of the Glade",
+          "Armillary Countess",
+          "Redcap Cutthroat",
+          "Gloam Hound",
+          "Blackthorn Knight",
+          "Will-o'-Wisp"
+        ],
+        [
+          "LA8",
+          "Judicator of the Gate",
+          "Chime Caller",
+          "Marble Acolyte",
+          "Brazen Eye-Wheel",
+          "Marble Praetor",
+          "Choir Cantor"
+        ]
+      ],
+      "section": [
+        "Dusk Knight: enemy movement, attacks and progression",
+        "How enemies progress",
+        "Boss boundaries and elite cadence"
+      ]
+    },
+    {
+      "header": [
+        "Land",
+        "L1, pursuit",
+        "L2, block and shot",
+        "L3, blast plus one",
+        "L4, air plus one",
+        "L5, specialist",
+        "L6, roster complete and tougher tier"
+      ],
+      "id": "L705",
+      "rows": [
+        [
+          "LA1",
+          "Swarmer, Pack Flanker",
+          "Heavy Shieldbearer, Skirmisher",
+          "Sapper, Telegraphed Charger",
+          "Flier, War Banner",
+          "Carrion Crow-Swarm local event (Swarmer)",
+          "Plunderer"
+        ],
+        [
+          "LA2",
+          "Swarmer, Pack Flanker",
+          "Heavy Shieldbearer, Skirmisher",
+          "Sapper, Splitter",
+          "Flier, Summoner",
+          "Burrower",
+          "Plunderer"
+        ],
+        [
+          "LA3",
+          "Swarmer, Pack Flanker",
+          "Heavy Shieldbearer, Skirmisher",
+          "Sapper, Splitter",
+          "Flier, War Banner",
+          "Burrower",
+          "Plunderer"
+        ],
+        [
+          "LA4",
+          "Swarmer, Pack Flanker",
+          "Heavy Shieldbearer, Skirmisher",
+          "Sapper, Telegraphed Charger",
+          "Flier, Summoner",
+          "Splitter",
+          "Burrower"
+        ],
+        [
+          "LA5",
+          "Swarmer, Pack Flanker",
+          "Heavy Shieldbearer, Skirmisher",
+          "Sapper, Telegraphed Charger",
+          "Flier, War Banner",
+          "Splitter",
+          "Burrower"
+        ],
+        [
+          "LA6",
+          "Swarmer, Pack Flanker",
+          "Heavy Shieldbearer, Skirmisher",
+          "Sapper, Telegraphed Charger",
+          "Flier, War Banner",
+          "Splitter",
+          "Summoner"
+        ],
+        [
+          "LA7",
+          "Swarmer, Pack Flanker",
+          "Heavy Shieldbearer, Skirmisher",
+          "Sapper, Splitter",
+          "Flier, War Banner",
+          "Summoner",
+          "Plunderer"
+        ],
+        [
+          "LA8",
+          "Swarmer, Pack Flanker",
+          "Heavy Shieldbearer, Skirmisher",
+          "Sapper, Telegraphed Charger",
+          "Flier, War Banner",
+          "Splitter",
+          "Summoner"
+        ]
+      ],
+      "section": [
+        "Dusk Knight: enemy movement, attacks and progression",
+        "How enemies progress",
+        "First meetings in the ten levels of each land"
+      ]
+    },
+    {
+      "header": [
+        "Land",
+        "Global warnings",
+        "Extra pressure and a clear way to answer"
+      ],
+      "id": "L725",
+      "rows": [
+        [
+          "LA1 Borderland Keep",
+          "2",
+          "Mounted fundamentals in ruin gaps. Teach one Charge lane before the Crow Sweep ever joins a wave. Keep Crow Sweep and any other through-screen shape in separate blocks."
+        ],
+        [
+          "LA2 Blackwood Weald",
+          "2",
+          "A locally taught Splitter or Summoner adds targets near root gaps; fall zones and their exits do not pick the same flank. A Burrower trace is a separate cue from a Flier."
+        ],
+        [
+          "LA3 Blighted Mire",
+          "2",
+          "Read the Dive disk and Erupt strip over water and boardwalk, not just grass. Put a warning on only one side of a usable crossing at once; keep a dry exit."
+        ],
+        [
+          "LA4 Scorched Wastes",
+          "3",
+          "A Sapper flushes a straight ruin route and a Charger catches long retreats. Sand Ridges block a direct route and provide cover; never combine a ridge, live fuse and Ram so they occupy both exits."
+        ],
+        [
+          "LA5 Frostpeak Pass",
+          "3",
+          "Heavy/War Banner ground pressure and a Flier test riding along ridges. Ice cracks for Burrower and pale snow require the same dark red border, not a white-only warning."
+        ],
+        [
+          "LA6 Ashen Citadel",
+          "3",
+          "A marked Ram steers the rider towards a priority target, a Skirmisher or Summoner, not onto a bridge wall. Let a failed Sapper light adjacent bodies without consuming all exits. Add attacks, not immovable fodder."
+        ],
+        [
+          "LA7 Gloaming Glade",
+          "3",
+          "Pop the teal copy or keep it on the carrier's side of the rider. Otherwise a step can open a real attack on the rider's other flank, with its full warning. The fairy-ring summon is a separate warned Graze; a copy, spawn ring or lit fungus never conceals it."
+        ],
+        [
+          "LA8 Highdawn Terrace",
+          "4",
+          "Swarmer columns march straight until `column_release_L` 2.00 L from the rider, first hit or blocked footing; then members use ordinary chase. Their separate body circles remain. Chargers often choose parallel lanes, each warned on its own clock, never closer than the same-type StartGap, and with at least the safe gap along a route through them. Gold architectural lines and the Banner's octagonal, broken, non-red cue are not harm."
+        ]
+      ],
+      "section": [
+        "Dusk Knight: enemy movement, attacks and progression",
+        "How enemies progress",
+        "Across all eight lands"
+      ]
+    },
+    {
+      "header": [
+        "Behaviour",
+        "Attack or pattern",
+        "Danger mark",
+        "Tell, s",
+        "Strike size",
+        "Damage class",
+        "Frames W/S/R"
+      ],
+      "id": "L754",
+      "rows": [
+        [
+          "Shared",
+          "Body contact",
+          "None; visible feet",
+          "None",
+          "0.24 L radius at 1x, vs rider 0.32 L radius",
+          "Graze; Hit on Heavy Shieldbearer and scheduled elite",
+          "No attack drawings"
+        ],
+        [
+          "Swarmer",
+          "Hook",
+          "None for a regular; wind-up pose and sound (LR467 (1))",
+          "0.70",
+          "0.75 L, 55 degrees",
+          "Graze, Hit if rallied",
+          "3/3/3"
+        ],
+        [
+          "Swarmer elite",
+          "Raking Pair",
+          "Cone twice",
+          "0.76 each",
+          "0.75 L, 55 degrees each; offset second bearing 35 degrees",
+          "Graze each",
+          "4/4/3 per cut"
+        ],
+        [
+          "Swarmer giant",
+          "Giant Hook",
+          "Cone",
+          "0.90",
+          "1.90 L, 55 degrees",
+          "Hit",
+          "3/3/3, repainted at boss size"
+        ],
+        [
+          "Swarmer event",
+          "Crow Sweep",
+          "Stampede lane and always-on edge cue",
+          "`ev_stampede_warn_s`",
+          "Screen crossing, width 1.40 L, harmful front 0.45 L deep",
+          "Graze",
+          "5/3/3, strike loop"
+        ],
+        [
+          "Pack Flanker",
+          "Cut-in",
+          "None for a regular; wind-up pose and sound (LR467 (1))",
+          "0.72",
+          "1.50 x 0.52 L",
+          "Hit",
+          "3/3/3"
+        ],
+        [
+          "Pack Flanker elite",
+          "Crossing Pair",
+          "Charge lane twice",
+          "0.85 each",
+          "1.50 x 0.52 L each",
+          "Hit each",
+          "4/4/3 per cut"
+        ],
+        [
+          "Pack Flanker giant",
+          "Giant Cut-in",
+          "Charge lane, FX6-2",
+          "0.90",
+          "2.25 x 1.30 L",
+          "Hit",
+          "3/3/3, repainted at boss size"
+        ],
+        [
+          "Heavy Shieldbearer",
+          "Shield Shove",
+          "None for a regular; wind-up pose and sound (LR467 (1))",
+          "0.85",
+          "0.90 L, 70 degrees",
+          "Hit",
+          "3/3/3"
+        ],
+        [
+          "Heavy Shieldbearer elite",
+          "Braced Shove",
+          "Cone",
+          "1.00",
+          "1.25 L, 90 degrees",
+          "Hit",
+          "4/4/3"
+        ],
+        [
+          "Heavy Shieldbearer giant",
+          "Giant Shield Shove",
+          "Cone",
+          "0.90",
+          "2.25 L, 70 degrees",
+          "Hit",
+          "3/3/3, repainted at boss size"
+        ],
+        [
+          "Telegraphed Charger",
+          "Ram",
+          "Charge lane, FX6-3",
+          "0.90",
+          "3.20 x 0.75 L; tougher 3.55 x 0.75 L",
+          "Heavy",
+          "3/3/3"
+        ],
+        [
+          "Telegraphed Charger elite",
+          "Turnback Ram",
+          "Charge lane twice",
+          "1.00, then 0.90",
+          "3.50 x 0.95 L; return 2.40 x 0.95 L",
+          "Heavy each",
+          "4/4/3 per lane"
+        ],
+        [
+          "Telegraphed Charger giant",
+          "Giant Ram",
+          "Charge lane",
+          "1.00",
+          "4.80 x 1.90 L",
+          "Heavy",
+          "3/3/3, repainted at boss size"
+        ],
+        [
+          "Skirmisher",
+          "Single Bolt",
+          "None for a regular; wind-up pose and sound (LR467 (1)); FX6-1 family in flight. Bolt line, FX8-5 before release, when an elite, a giant, a boss or a lord uses the move (LR467 (5); LR473)",
+          "0.75",
+          "5.00 L of travel, 0.22 L disk",
+          "Hit",
+          "3/3/3"
+        ],
+        [
+          "Skirmisher LA3",
+          "Acid Glob and Puddle",
+          "None for a regular; wind-up pose and sound (LR467 (1)), then Landing ring at impact",
+          "0.75 then 0.60",
+          "5.00 L travel, 0.22 L disk; puddle 1.00 L diameter, live 2.50 s",
+          "Hit glob; Graze pool",
+          "3/3/3, separate glob and 3 pool drawings"
+        ],
+        [
+          "Skirmisher elite",
+          "Fan Shot",
+          "Three Bolt lines together",
+          "0.92",
+          "Three disks, 0.22 L each, 5.00 L per path",
+          "Hit once for fan",
+          "4/4/3"
+        ],
+        [
+          "Sapper",
+          "Lit Fuse",
+          "Landing ring, FX6-7",
+          "1.05",
+          "Radius 1.35 L; tougher 1.50 L",
+          "Heavy, rider and enemies",
+          "3/3/3"
+        ],
+        [
+          "Sapper elite",
+          "Deep Fuse",
+          "Landing ring with inner core",
+          "1.25",
+          "Radius 1.80 L, 0.75 L core",
+          "Heavy core, Hit outer, rider and enemies",
+          "4/4/3"
+        ],
+        [
+          "Sapper",
+          "Dead Fuse",
+          "None; neutral spark",
+          "0 direct, 0.10 chain",
+          "Radius 1.35 L, tougher 1.50 L, elite 1.80 L",
+          "Heavy to enemies only",
+          "0/3/3, elite 0/4/3"
+        ],
+        [
+          "Splitter",
+          "Shell Snap",
+          "None for a regular; wind-up pose and sound (LR467 (1))",
+          "0.75",
+          "0.80 x 0.62 L",
+          "Graze, Hit if rallied",
+          "3/3/3"
+        ],
+        [
+          "Splitter elite",
+          "Elite Shell Snap",
+          "Clamp box",
+          "0.90",
+          "1.00 x 0.80 L",
+          "Hit",
+          "4/4/3"
+        ],
+        [
+          "Splitter",
+          "Split",
+          "None; broken birth circles",
+          "0.60",
+          "Child points at radius 0.85 L; no damage zone",
+          "None; later child Graze touch",
+          "3/3/3"
+        ],
+        [
+          "Splitter elite",
+          "Backlog Brood",
+          "None; two successive birth cues",
+          "0.60 then 0.75",
+          "Same birth points, plus one child at a new valid point",
+          "None; later child Graze touch",
+          "4/4/3 per group"
+        ],
+        [
+          "Summoner",
+          "Raise",
+          "None; broken birth circles",
+          "1.00",
+          "Cue radius 0.35 L, two sites or three where rostered",
+          "None; later Fodder uses Swarmer attacks",
+          "3/3/3"
+        ],
+        [
+          "Summoner LA7",
+          "Fairy-ring Raise",
+          "Landing ring and neutral child spots",
+          "1.15",
+          "Radius 1.20 L",
+          "Graze at S1",
+          "4/3/3"
+        ],
+        [
+          "Summoner elite",
+          "Rank Raise",
+          "None; broken birth circles",
+          "1.20",
+          "Cue radius 0.35 L, up to three sites",
+          "None; later Fodder uses Swarmer attacks",
+          "4/4/3"
+        ],
+        [
+          "Summoner LA7 elite",
+          "Fairy-ring Rank Raise",
+          "Landing ring and neutral child spots",
+          "1.20",
+          "Radius 1.40 L",
+          "Graze at S1",
+          "4/4/3"
+        ],
+        [
+          "War Banner",
+          "Rally",
+          "None; broken neutral aura",
+          "0.70",
+          "Radius 2.40 L",
+          "None directly; eligible Graze strike can become Hit",
+          "3/3/3"
+        ],
+        [
+          "War Banner elite",
+          "Marching Rally",
+          "None; broken neutral aura",
+          "0.92",
+          "Radius 3.00 L, harmless refresh pulse",
+          "None directly; eligible Graze strike can become Hit",
+          "4/4/3"
+        ],
+        [
+          "Flier",
+          "Dive",
+          "Landing ring, FX6-6",
+          "0.95 plus 0.18 descent",
+          "Radius 0.90 L; tougher 1.05 L",
+          "Hit",
+          "3/3/3"
+        ],
+        [
+          "Flier elite",
+          "Echo Dive",
+          "Landing ring twice",
+          "1.12 and 1.00, each plus 0.18 descent",
+          "Radius 1.15 L, then 0.90 L",
+          "Hit each",
+          "4/4/3 per dive"
+        ],
+        [
+          "Burrower",
+          "Erupt",
+          "Fissure strip",
+          "0.95",
+          "1.90 x 0.65 L; tougher 2.20 x 0.72 L",
+          "Hit",
+          "3/3/3, plus dig"
+        ],
+        [
+          "Burrower elite",
+          "Double Break",
+          "Fissure strip twice",
+          "1.10, then 0.90",
+          "2.40 x 0.80 L, then 1.90 x 0.65 L crosswise",
+          "Hit each",
+          "4/4/3 per eruption, plus dig"
+        ],
+        [
+          "Plunderer",
+          "Back Kick",
+          "None for a regular; wind-up pose and sound (LR467 (1))",
+          "0.70",
+          "0.75 L, 60 degrees",
+          "Graze",
+          "3/3/3"
+        ],
+        [
+          "LA2 Hook, Bolt or Snap follow-up",
+          "Briar Snags",
+          "Neutral broken amber circle",
+          "0.60",
+          "Diameter 0.90 L, live 2.00 s",
+          "None; slower traversal only",
+          "Parent keys + 3/1/3 root keys"
+        ],
+        [
+          "LA3 Cut-in, glob or Lit Fuse follow-up",
+          "Lingering Bile",
+          "Landing ring",
+          "0.60 after parent",
+          "Diameter 1.00 L, live 2.50 s",
+          "Graze once",
+          "Parent keys + 3/1/3 pool keys"
+        ],
+        [
+          "LA4 Cut-in, Shove or Ram follow-up",
+          "Sand Ridges",
+          "Neutral broken tan bracket",
+          "0.70",
+          "Crosswise 1.50 x 0.45 L, solid 2.00 s",
+          "None; blocks riding, grounded rushes and bolts",
+          "Parent keys + 3/1/3 sand keys"
+        ],
+        [
+          "LA5 Cut-in, bolt or Lit Fuse follow-up",
+          "Shatter Shards",
+          "Three Bolt lines",
+          "0.75 after parent",
+          "2.30 L travel per shard, 0.18 L disks",
+          "Graze once for group",
+          "Parent keys + 3/1/3 ice keys"
+        ],
+        [
+          "LA6 Flanker, Heavy or Charger on death",
+          "Cinder Fall",
+          "Landing ring",
+          "0.85",
+          "Radius 0.70 L, live 0.12 s",
+          "Graze once",
+          "Death keys + 3/1/3 ember keys"
+        ],
+        [
+          "LA7 Flanker, Skirmisher or Splitter; named fight carriers",
+          "Fae Glamour",
+          "Teal-white outline and taut step ribbons; the parent's full wind-up after the step, with a mark only where LR467 (1) gives one",
+          "0.25 appearance + 0.22 step, then full parent tell",
+          "Copy offset by body size; pop circle only; true attack locks at new feet on step completion",
+          "None from copy or step; parent hit class unchanged",
+          "3/3/3 extra outline, step and fade keys, then full parent W/S/R"
+        ],
+        [
+          "LA8 Swarmer, Skirmisher or Charger",
+          "Geometric Formation",
+          "Neutral file bracket; none for a regular Cantor's bolt, wind-up pose and sound (LR467 (1)); Charge lane for the Lancer",
+          "0.40 grace; 0.75 bolt, 0.90 Ram",
+          "Individual body circles; cardinal bolt; one or two parallel base Ram lanes",
+          "Graze contact; Hit bolt; Heavy Ram",
+          "Arrival/gait or 3/3/3 base attack keys"
+        ]
+      ],
+      "section": [
+        "Dusk Knight: enemy movement, attacks and progression",
+        "All attacks at a glance"
+      ]
+    },
+    {
+      "header": [
+        "ID and decision",
+        "Vampire Survivors",
+        "Survivor.io",
+        "Dusk Knight and why"
+      ],
+      "id": "L803",
+      "rows": [
+        [
+          "D1. World scale, chase, side movement and separation",
+          "Standard foes mostly approach in a straight chase; exact neighbour-spacing algorithm UNKNOWN ([Game Design Lab enemy design](https://teemo.dev/game-design/vampire-survivors/systems/enemy-opponent-design/)).",
+          "Chapter 1 varies regular pursuit and timed cross, surround and diagonal movement; exact separation rule UNKNOWN ([Level Winner waves](https://www.levelwinner.com/survivor-io-guide-tips-tricks-strategies-to-slay-hordes-of-zombies-and-save-the-city/)).",
+          "Preserve direct horde pressure, but use readable layered sizes and sliding fronts, side orbits and obstacle handling. An open riding arc is a skill choice, not luck about stacked invisible bodies. Separate the solid body and hurt circle and use the named dimensions and crowd-yield speeds in `BALANCE-feel.md`; test both narrow and open maps so collision and visible contact feel consistent."
+        ],
+        [
+          "D2. Contact class, rider-wide gate, first-hit and overlap priority",
+          "The wiki defines enemy Power on contact and a 0.24 s additive immunity stat; Game Design Lab reports a flashing window of approximately 0.5 s, not a game code verification ([Vampire Survivors Wiki: Enemies](https://vampire.survivors.wiki/w/Enemies), [Vampire Survivors Wiki: Invulnerability Time](https://vampire.survivors.wiki/w/Invulnerability_Time), [Game Design Lab tuning matrix](https://teemo.dev/game-design/vampire-survivors/systems/balancing-levers-and-tuning-matrix/)).",
+          "Exact contact interval and overlap priority UNKNOWN in the [Level Winner combat guide](https://www.levelwinner.com/survivor-io-guide-tips-tricks-strategies-to-slay-hordes-of-zombies-and-save-the-city/). Brotato uses 0.20 to 0.40 s outside Endless Mode and separates Spitter contact/projectile scaling per wave ([Brotato Wiki: Iframes](https://brotato.wiki.spellsandguns.com/Iframes), [Brotato Wiki: Enemies](https://brotato.wiki.spellsandguns.com/Enemies)).",
+          "Use the rider-wide `safety_after_hit_s` in `BALANCE.md`, not a timer per foe; one hit per attack, and strongest first at the same moment. The rider can feel one mistake, then steer clear, instead of losing the whole run because enemies overlap. Body pressure still matters if they stay put."
+        ],
+        [
+          "D3. Pushback, guards, anchored tells and recoveries",
+          "Knockback multipliers differ by enemy; some are resistant ([Vampire Survivors Wiki: Enemies](https://vampire.survivors.wiki/w/Enemies)).",
+          "The Baseball Bat is used for high knockback in the [Pro Game Guides Chapters 1 to 10 guide](https://progameguides.com/survivor-io/how-to-clear-chapters-1-10-in-survivor-io/); exact enemy resistance values UNKNOWN. Brotato lists distinct resistance by enemy ([Brotato Wiki: Enemies](https://brotato.wiki.spellsandguns.com/Enemies)).",
+          "Use the class-and-phase ceilings in `BALANCE-build.md`, not flat immunities or bonus push for dropping a guard. Planted feet preserve honest aim under many small hits. Frost can earn a longer opening on a big body without delaying an announced hit."
+        ],
+        [
+          "D4. Entry, far removal, protect chest elites",
+          "Periodic arrivals are off camera, normals may despawn and bosses return to view ([Game Design Lab spawn director](https://teemo.dev/game-design/vampire-survivors/systems/spawn-director/), [Vampire Survivors Wiki: Enemies](https://vampire.survivors.wiki/w/Enemies)).",
+          "Scheduled arrivals and rewards are documented; exact regular removal and elite return distances UNKNOWN ([Level Winner waves](https://www.levelwinner.com/survivor-io-guide-tips-tricks-strategies-to-slay-hordes-of-zombies-and-save-the-city/)).",
+          "Entry from outside, visible grace, no pop-in or surprise hurt, and no delete for a chest elite. An edge-cued return with preserved health is readable and keeps damage earned in a chase."
+        ],
+        [
+          "D5. Mark family, locked size, floors and sound",
+          "Contact pressure dominates; an Undead Mage fires regularly, but a standard ground-mark system was not verified ([Game Design Lab enemy design](https://teemo.dev/game-design/vampire-survivors/systems/enemy-opponent-design/), [Vampire Survivors Wiki: Undead Mage](https://vampire.survivors.wiki/w/Undead_Mage)).",
+          "Red boss danger areas and directional arrows are reported ([TalkAndroid combat guide](https://www.talkandroid.com/24372-survivor-io-ultimate-game-guide-with-tips-2023/), [Survivor.io player report on charge arrows](https://www.reddit.com/r/Survivorio/comments/125zkfm/red_arrows/)). Halls of Torment uses marked ground eruptions and charged attacks ([Gamepressure Halls of Torment boss guide](https://www.gamepressure.com/newsroom/halls-of-torment-how-to-beat-lord-of-pain-first-final-boss-explai/zc5acc)).",
+          "Use a fixed shape to show where, with FX6 Way A ticks or arrows and Way B fills or bands showing when (LR17). Extend this to ranged and most close authored strikes so the warning still reads on touch controls, without sound or in a crowd. Superseded for regulars' close strikes and shots by LR467 (1) (HIS, Nov 30, 2026). A louder impact never substitutes for lead time."
+        ],
+        [
+          "D6. Hit feedback and target state",
+          "Describes a player flash during post-hit immunity; enemy flash and stagger timings UNKNOWN ([Game Design Lab controls](https://teemo.dev/game-design/vampire-survivors/systems/player-controls-and-interaction-model/)).",
+          "Enemy recoil frame count and timing UNKNOWN in the [Level Winner guide](https://www.levelwinner.com/survivor-io-guide-tips-tricks-strategies-to-slay-hordes-of-zombies-and-save-the-city/). No exact peer timing copied; the local Round 4 report cites feedback layering in action games.",
+          "One 0.05 s local pulse and a weight-appropriate enemy recoil, with optional dimming. The rider's hit recoil is visual only, so a hit does not steer the mount into a new hazard. The swing reads as a hit, not a strobe or a frozen horde. A passing flinch cannot erase a readable attack tell."
+        ],
+        [
+          "D7. Elemental death art, blood and drop moment",
+          "Contact chase focus is documented; an equivalent six-element death system was not verified ([Game Design Lab enemy design](https://teemo.dev/game-design/vampire-survivors/systems/enemy-opponent-design/)).",
+          "Defeated enemies drop experience; no comparable element/death setting verified in the [Level Winner guide](https://www.levelwinner.com/survivor-io-guide-tips-tricks-strategies-to-slay-hordes-of-zombies-and-save-the-city/). Hades offers a readable visual hierarchy in a busy frame, not these specific deaths ([Game Design Lab Hades art analysis](https://teemo.dev/game-design/hades/systems/art-direction-and-visual-language/)).",
+          "At death, turn off body damage and pay experience immediately; show six shape-based effects, no gore, and short optional Steel blood replaced by equivalent dust/sparks. This follows Brandon and stays legible over loot; decorative art never hurts."
+        ],
+        [
+          "D8. Solid terrain and elite boundaries",
+          "One wiki enemy explicitly ignores collision and bosses return to view; no mapped terrain rule to copy ([Vampire Survivors Wiki: Enemies](https://vampire.survivors.wiki/w/Enemies)).",
+          "Bosses enclose the stage; regular obstacle policy UNKNOWN ([PocketGamer.biz genre analysis](https://www.pocketgamer.biz/how-innovation-and-iteration-has-transformed-survivorio/)). Deep Rock Galactic: Survivor distinguishes digging and flight from grounded motion ([DRG: Survivor creature guide](https://deeprockgalactic.wiki.gg/wiki/Survivor:Creatures)).",
+          "Grounded bodies stop at pillars; shots and marks stay readable and pass over. Fliers clear pillars but not a boss boundary. A Breaker still pays for a pillar collision; riders can bait it without trusting a pillar to shield them from bolts."
+        ],
+        [
+          "D9. In-progress budgets, off-screen arrows and route fairness",
+          "Mad Forest adds Flower Walls and sweeps, making reading a route important; exact regular attack concurrency UNKNOWN ([Vampire Survivors Wiki: Mad Forest](https://vampire.survivors.wiki/w/Mad_Forest)).",
+          "Waves can surround or cross; some charges display arrows, but an authored same-kind concurrency limit was not verified ([Level Winner waves](https://www.levelwinner.com/survivor-io-guide-tips-tricks-strategies-to-slay-hordes-of-zombies-and-save-the-city/), [Survivor.io player report on charge arrows](https://www.reddit.com/r/Survivorio/comments/125zkfm/red_arrows/)).",
+          "Reserve tell places through harm, stagger same-kind starts, keep a route with physical clearance and teach an edge cue before off-screen initiation. Use the gold rim from EN11/EN27 for a loot-bearing elite and match its arrow; neither is danger crimson. This preserves the feel of a large crowd without a forty-shot surprise or a wall that always hits."
+        ],
+        [
+          "D10. Swarmer Hook, Crow Sweep and elite pair",
+          "Ordinary contact chasers and scripted bat/ghost line sweeps ([Game Design Lab enemy design](https://teemo.dev/game-design/vampire-survivors/systems/enemy-opponent-design/), [Vampire Survivors Wiki: Mad Forest](https://vampire.survivors.wiki/w/Mad_Forest)).",
+          "The first chapter uses diagonal fly sweeps ([Level Winner waves](https://www.levelwinner.com/survivor-io-guide-tips-tricks-strategies-to-slay-hordes-of-zombies-and-save-the-city/)). Death Must Die gives even its Skeleton Knight a melee attack ([Death Must Die Wiki: Monster](https://dmd.fandom.com/wiki/Monster)).",
+          "A low-health crowd stays mostly a moving obstacle while a few readable close Hooks teach axe and claw timing. The elite pair changes flank choice; the marked crow wave asks for a lane crossing rather than adding live attack spam."
+        ],
+        [
+          "D11. Pack Flanker Cut-in and crossing pair",
+          "Straight chasers dominate; a predictive regular flanker is UNKNOWN ([Game Design Lab enemy design](https://teemo.dev/game-design/vampire-survivors/systems/enemy-opponent-design/)).",
+          "Dogs arrive as timed pressure; predictive steering and group logic UNKNOWN ([Level Winner waves](https://www.levelwinner.com/survivor-io-guide-tips-tricks-strategies-to-slay-hordes-of-zombies-and-save-the-city/)). DRG: Survivor's Fast Grunts are quick cousins; its Q'ronar Youngling Mini Elites have slight steering ([DRG: Survivor creature guide](https://deeprockgalactic.wiki.gg/wiki/Survivor:Creatures)).",
+          "Run with capped lead and staggered left/right assignment, then commit to a short narrow lunge. Show coil, straight extension and skid. The rider gets rewarded for changing line, not merely for a higher speed stat."
+        ],
+        [
+          "D12. Shield Shove, frontal guard and unguarded recovery",
+          "Records resistant high-health foes; an equivalent front guard was not verified ([Vampire Survivors Wiki: Enemies](https://vampire.survivors.wiki/w/Enemies)).",
+          "Chapter 1 replaces ordinary zombies with armoured zombies; exact front/back mitigation UNKNOWN ([Level Winner waves](https://www.levelwinner.com/survivor-io-guide-tips-tricks-strategies-to-slay-hordes-of-zombies-and-save-the-city/)). DRG: Survivor has durable Praetorians; this supports mass, not half frontal damage ([DRG: Survivor creature guide](https://deeprockgalactic.wiki.gg/wiki/Survivor:Creatures)).",
+          "A deterministic front block, armoured wind-up, marked shove and guaranteed stance break make flank and piercing choices visible. Wider elite shove creates new room after it, rather than adding an invisible block chance. Since LR467 (1) (HIS, Nov 30, 2026) a regular's shove carries no ground mark; the mark is the elite's and the giant's."
+        ],
+        [
+          "D13. Ram, tougher reach and marked return",
+          "Most regulars contact-chase; scripted straight sweeps are its closest baseline here ([Game Design Lab enemy design](https://teemo.dev/game-design/vampire-survivors/systems/enemy-opponent-design/), [Vampire Survivors Wiki: Mad Forest](https://vampire.survivors.wiki/w/Mad_Forest)).",
+          "Raging Bull charges; Mega Devourer repeats, and players report directional arrows ([Touch, Tap, Play Chapter 3](https://www.touchtapplay.com/how-to-beat-chapter-3-in-survivor-io-chapter-guide/), [Simple Game Guide Chapter 2](https://simplegameguide.com/how-to-beat-chapter-2-survivor-io/), [Survivor.io player report on charge arrows](https://www.reddit.com/r/Survivorio/comments/125zkfm/red_arrows/)).",
+          "Lock the rumbling rectangular lane before release; only the moving leading body hits. The elite gives a fresh tell on return. This is more committal than the flanker and more readable than a chase that swivels mid-dodge."
+        ],
+        [
+          "D14. Single Bolt, retreat band and elite fan",
+          "Undead Mage is a periodic shooter, while ranged behaviour is rare ([Vampire Survivors Wiki: Undead Mage](https://vampire.survivors.wiki/w/Undead_Mage), [Game Design Lab enemy design](https://teemo.dev/game-design/vampire-survivors/systems/enemy-opponent-design/)).",
+          "Shooters enter in small numbered groups, later a cross ([Level Winner waves](https://www.levelwinner.com/survivor-io-guide-tips-tricks-strategies-to-slay-hordes-of-zombies-and-save-the-city/)). DRG: Survivor's Acid Spitter retreats and its stronger forms broaden the shot ([DRG: Survivor creature guide](https://deeprockgalactic.wiki.gg/wiki/Survivor:Creatures)).",
+          "Paint a shoulder-led aim, tension and physical release. A moving slip-out projectile with a visible shadow never damages outside the reserved Bolt line; each fan ray is promised. A precise steer beats circling forever or needing a shield item. Since LR467 (1) (HIS, Nov 30, 2026) a regular's line is not painted before release; the shot still never damages off that line."
+        ],
+        [
+          "D15. Lit Fuse, Dead Fuse and chain rules",
+          "Poltergeist detonates after proximity and a delay, ignores knockback ([Vampire Survivors Wiki: Poltergeist](https://vampire.survivors.wiki/w/Poltergeist)).",
+          "Sapper Worm uses explosive projectiles; a normal bug-harming on-death fuse wasn't verified ([Touch, Tap, Play Chapter 3](https://www.touchtapplay.com/how-to-beat-chapter-3-in-survivor-io-chapter-guide/)). DRG: Survivor Exploders harm other bugs and chain ([DRG: Survivor creature guide](https://deeprockgalactic.wiki.gg/wiki/Survivor:Creatures)).",
+          "The live fuse threatens everyone inside a blunt red disk. Killing it before the hit removes all rider danger and still rewards crowd positioning. Distinct visuals and one reward per dead body make cause, risk and the chain obvious."
+        ],
+        [
+          "D16. Shell Snap, death brood and grace",
+          "No comparable on-death brood verified in the [Game Design Lab enemy design survey](https://teemo.dev/game-design/vampire-survivors/systems/enemy-opponent-design/).",
+          "No comparable regular on-death brood verified in [Level Winner chapter guide](https://www.levelwinner.com/survivor-io-guide-tips-tricks-strategies-to-slay-hordes-of-zombies-and-save-the-city/). Brotato's Spawner drops three Junkie Aliens ([Brotato Wiki: Enemies](https://brotato.wiki.spellsandguns.com/Enemies)).",
+          "A straight rectangular clamp with a two-sided tell, not the Swarmer's fan, followed by marked, harmless births on death (LR42), with no extra unearned loot. A rider can kill and keep an open line instead of being hurt immediately by the kill. Elite's delayed brood tests return path. Fae Glamour changes where Shell Snap can start, not how the death brood works; see D34."
+        ],
+        [
+          "D17. Raise, capped summoned adds and hostile fairy-ring variant",
+          "Flower Walls introduce bodies in a group; a normal field ritual equivalent was not verified ([Vampire Survivors Wiki: Mad Forest](https://vampire.survivors.wiki/w/Mad_Forest)).",
+          "Waves introduce timed surrounds; no similar regular casting loop verified ([Level Winner waves](https://www.levelwinner.com/survivor-io-guide-tips-tricks-strategies-to-slay-hordes-of-zombies-and-save-the-city/)). Death Must Die's Summoner wanders and makes adds ([Death Must Die Wiki: Monster](https://dmd.fandom.com/wiki/Monster)).",
+          "Make births local, small and interruptible by killing the caster, with clear spots and no same-frame contact. In one land the conjuration itself hits, behind a true red Landing ring; the visual difference makes a new risk learnable."
+        ],
+        [
+          "D18. Rally, target cap, one boosted strike and visible links",
+          "No comparable normal buff bearer was verified ([Game Design Lab enemy design](https://teemo.dev/game-design/vampire-survivors/systems/enemy-opponent-design/)).",
+          "The Chapter 1 guide does not verify a buff caster on regular waves ([Level Winner waves](https://www.levelwinner.com/survivor-io-guide-tips-tricks-strategies-to-slay-hordes-of-zombies-and-save-the-city/)). Brotato has a crowd Buffer; DRG: Survivor Wardens give resistance through a link ([Brotato Wiki: Enemies](https://brotato.wiki.spellsandguns.com/Enemies), [DRG: Survivor creature guide](https://deeprockgalactic.wiki.gg/wiki/Survivor:Creatures)).",
+          "A non-red support cue and pennants show the four bodies that actually gain speed and one announced strike. Never buff bosses, stack, or apply it to touch; priority kills visibly tear down support and don't turn a crowd into a silent health wall."
+        ],
+        [
+          "D19. Dive, shadow, landing and second strike",
+          "Bats and ghosts sweep through map events; no collision-shadow dive standard verified ([Vampire Survivors Wiki: Mad Forest](https://vampire.survivors.wiki/w/Mad_Forest)).",
+          "Flies sweep diagonally; Chapter 2's first butterfly boss fires projectiles ([Level Winner waves](https://www.levelwinner.com/survivor-io-guide-tips-tricks-strategies-to-slay-hordes-of-zombies-and-save-the-city/), [Simple Game Guide Chapter 2](https://simplegameguide.com/how-to-beat-chapter-2-survivor-io/)). DRG: Survivor's Mactera cross terrain; its Dreadnought telegraphs a long leap ([DRG: Survivor creature guide](https://deeprockgalactic.wiki.gg/wiki/Survivor:Creatures)).",
+          "Keep the flier targetable above its shadow. Only its marked point and impact hit, not the invisible air corridor. A second elite landing uses a new tell. This gives cover counterplay without invisible damage or universal aerial immunity."
+        ],
+        [
+          "D20. Dig travel, Erupt and Double Break",
+          "A regular trace-to-eruption cycle was not verified ([Game Design Lab enemy design](https://teemo.dev/game-design/vampire-survivors/systems/enemy-opponent-design/)).",
+          "Chapter 3's named Sapper Worm uses projectiles, not a verified tunnelling cycle ([Touch, Tap, Play Chapter 3](https://www.touchtapplay.com/how-to-beat-chapter-3-in-survivor-io-chapter-guide/)). DRG: Survivor verifies dig-aware monsters; Halls of Torment has ground-marked eruptions ([DRG: Survivor creature guide](https://deeprockgalactic.wiki.gg/wiki/Survivor:Creatures), [Gamepressure Halls of Torment boss guide](https://www.gamepressure.com/newsroom/halls-of-torment-how-to-beat-lord-of-pain-first-final-boss-explai/zc5acc)).",
+          "Trace bounded travel, announce a fixed lengthwise strip and expose the Burrower before it strikes. Cross its narrow side; do not use the Flier's step-out-of-the-disk answer (LR42). A failed location comes up harmlessly instead of hiding forever. Movement wins, and the rider gets a long real opening."
+        ],
+        [
+          "D21. Plunderer chase, once-only kick and gold",
+          "Boss and special event drops documented; a fleeing regular analogue was not verified ([Vampire Survivors Wiki: Enemies](https://vampire.survivors.wiki/w/Enemies)).",
+          "Loot crates and mini-boss chests documented; a fleeing regular equivalent was not verified ([Level Winner guide](https://www.levelwinner.com/survivor-io-guide-tips-tricks-strategies-to-slay-hordes-of-zombies-and-save-the-city/)). Brotato's Looter flees and pays a crate and materials ([Brotato Wiki: Enemies](https://brotato.wiki.spellsandguns.com/Enemies)).",
+          "The kill pays its regular class gem and gold, not a chest, with a single aimed, dodgeable kick if ridden straight down. An optional route and reward are useful; losing it never deprives a run of a needed chest. A walled-field gate gives a visible end to the chase rather than a disappearance behind a pillar; on Open Field the thief must run out of view. No scheduled elite variant."
+        ],
+        [
+          "D22. Key pose cadence, mirror, separate layers and motion review",
+          "Most regulars are contact movers, not a published phase-key standard ([Game Design Lab enemy design](https://teemo.dev/game-design/vampire-survivors/systems/enemy-opponent-design/)).",
+          "Enemy phase-key minimum UNKNOWN in the [Level Winner guide](https://www.levelwinner.com/survivor-io-guide-tips-tricks-strategies-to-slay-hordes-of-zombies-and-save-the-city/). Hades is a benchmark for telegraphs and silhouettes that read above scenery and decorative effects ([Game Design Lab Hades art analysis](https://teemo.dev/game-design/hades/systems/art-direction-and-visual-language/)).",
+          "Give every warning regular keys across its actual length, strike keys on damage beats and a breathing recovery silhouette (LR39). Mirror one painted facing and ease independent moving layers; Crow needs five tell keys, not the same three as a short swing. Giant Hook needs three distinct strike keys, including its exact first impact and separate follow-through and overshoot; one held key loses the weight change. Review at phone size instead of enforcing identical key counts."
+        ],
+        [
+          "D23. Wave clocks, ramp and boss intervals",
+          "Per-minute table, rising minimums, scripted events and timer clear ([Vampire Survivors Wiki: Mad Forest](https://vampire.survivors.wiki/w/Mad_Forest), [Vampire Survivors Wiki: Stages](https://vampire.survivors.wiki/w/Stages)).",
+          "Chapter 1 tempo changes, timed waves, 5/10/15-minute bosses ([Level Winner waves](https://www.levelwinner.com/survivor-io-guide-tips-tricks-strategies-to-slay-hordes-of-zombies-and-save-the-city/)).",
+          "Follow timed surges, but teach one baseline counter at a time, rebuild after middle fights, and peak just before each last fight. The 600/900 s formats get distinct rhythms without longer periods of identical circling. Balance's ordered arrival shares give each new warning enough attempts to teach without erasing ordinary pursuit; a brief event cannot accidentally consume a whole minute's spawn stream."
+        ],
+        [
+          "D24. Five elite times, overlapping elites and boss withdrawal",
+          "Scripted bosses are added independently and persist when left behind; Mad Forest has overlapping listed boss times. Exact prior-boss-alive condition UNKNOWN ([Vampire Survivors Wiki: Enemies](https://vampire.survivors.wiki/w/Enemies), [Vampire Survivors Wiki: Mad Forest](https://vampire.survivors.wiki/w/Mad_Forest), [Game Design Lab spawn director](https://teemo.dev/game-design/vampire-survivors/systems/spawn-director/)).",
+          "Chapter 1 lists five red-aura mini-boss arrivals and three bosses. A community guide reports that the clear includes living elite zombies; exact chest conditions UNKNOWN ([Level Winner waves](https://www.levelwinner.com/survivor-io-guide-tips-tricks-strategies-to-slay-hordes-of-zombies-and-save-the-city/), [HONOR Club Survivor.io guide](https://www.honor.com/globalgm/club/topicdetail/topicid-3490734237908992/)).",
+          "Keep independently scheduled chest elites and a clean boss duel. Elites withdraw with health intact and return after non-final fights instead of donating a chest or wiping progress; final boss ends the run. Adjust the working two-boss times and keep a boss-first safety net. Better focus than fighting an elite plus a lord and better reward integrity than a free chest."
+        ],
+        [
+          "D25. Levels 1 to 10, tougher recolours, elite and giant forms",
+          "Mad Forest introduces different named variants in order, with giant familiar bodies as bosses ([Vampire Survivors Wiki: Mad Forest](https://vampire.survivors.wiki/w/Mad_Forest)).",
+          "Chapter 1 swaps plain zombies for armour, and Chapter 2 upgrades a charge into repeats ([Level Winner waves](https://www.levelwinner.com/survivor-io-guide-tips-tricks-strategies-to-slay-hordes-of-zombies-and-save-the-city/), [Simple Game Guide Chapter 2](https://simplegameguide.com/how-to-beat-chapter-2-survivor-io/)).",
+          "Teach each pair in separate blocks, not all new answers together; level 6 tougher forms keep readable shape and add one tuning change. Elites add a marked pattern and chest. Early giants reuse the regular's move and applicable land rule at giant size with shared giant moves. They do not receive a signature. Repetition makes the rider's newly learned tell useful against a large body."
+        ],
+        [
+          "D26. Fixed tells and rising land pressure (LR50)",
+          "Inverse scales speed and health over time, while stages vary mixtures and terrain events; stage-wide shortening of a given tell is UNKNOWN ([Vampire Survivors Wiki: Stages](https://vampire.survivors.wiki/w/Stages), [Vampire Survivors Wiki: Mad Forest](https://vampire.survivors.wiki/w/Mad_Forest)).",
+          "Harder variants, shooting lines and repeated charges are documented; systematic stage-wide shortening of the same tell is UNKNOWN ([Level Winner waves](https://www.levelwinner.com/survivor-io-guide-tips-tricks-strategies-to-slay-hordes-of-zombies-and-save-the-city/), [Simple Game Guide Chapter 2](https://simplegameguide.com/how-to-beat-chapter-2-survivor-io/)).",
+          "A learned mark keeps its timing. Increase difficulty by the land rule, new pairings, the higher global warning ceiling and tougher forms, not a tiny unseen change to the rider's reaction window. Keep the route and tell-floor tests at every level."
+        ],
+        [
+          "D27. Fight helpers and the once-only ring payment",
+          "Comparable reward policy for boss-called helpers and arena-ring experience UNKNOWN in the [Vampire Survivors Wiki enemy survey](https://vampire.survivors.wiki/w/Enemies).",
+          "The boss cage dissolves into ability energy (the source in `GAME-PLAN-systems.md` D28). Whether called helpers yield individual rewards there is UNKNOWN; the ring payment, not a helper rule, is the precedent.",
+          "LR1 gives called helpers no drops, preserves actual kills for on-kill weapons, and pays experience once on ring break. This keeps helpers useful to fight and the win rewarding without letting an untimed fight become a farm."
+        ],
+        [
+          "D28. LA3 acid glob and fixed puddle",
+          "A comparable glob-to-ground pool on a normal enemy is UNKNOWN in the [Game Design Lab enemy design survey](https://teemo.dev/game-design/vampire-survivors/systems/enemy-opponent-design/).",
+          "Chapter 3 has a boss poison trail; a player guide also reports poison ground left by killed butterflies. A glob landing in a telegraphed pool is not verified ([Touch, Tap, Play Chapter 3](https://www.touchtapplay.com/how-to-beat-chapter-3-in-survivor-io-chapter-guide/), [HONOR Club Survivor.io guide](https://www.honor.com/globalgm/club/topicdetail/topicid-3490734237908992/)).",
+          "LA3 gives one toad projectile a separately warned puddle. Bolt and disk teach two different dodges without spawning instant ground damage under the rider. Share the deposit limit with the other carriers, show a clear rim as long as it hurts, and cancel a deposit with no escape route."
+        ],
+        [
+          "D29. Weald: slowing root patch",
+          "Flower Walls reserve space but do not establish a marked slow patch on a normal attack ([Vampire Survivors Wiki: Mad Forest](https://vampire.survivors.wiki/w/Mad_Forest)).",
+          "A poison trail is reported, not a neutral slow patch ([Touch, Tap, Play Chapter 3](https://www.touchtapplay.com/how-to-beat-chapter-3-in-survivor-io-chapter-guide/)). City of Heroes has a targeted Quicksand zone that slows foes while inside; that is a player power, not the proposed source ([Paragon Wiki: Earth Control](https://archive.paragonwiki.com/wiki/Earth_Control)).",
+          "Briar Snags teach clean footing before later land rules. One small, neutrally marked patch in a lesson, then separate safe patches up to the late cap; no damage or lingering loss of input."
+        ],
+        [
+          "D30. Mire: after-hit acid on three local roles",
+          "A comparable lingering pool left by an attack is UNKNOWN in the [Game Design Lab enemy design survey](https://teemo.dev/game-design/vampire-survivors/systems/enemy-opponent-design/).",
+          "A poison trail and reported poison ground teach persistence; see D28. Diablo Immortal's Fleshcraft Hydra is reported to leave acid after its charge, a boss precedent, not an ordinary wave rule ([Icy Veins: Kulle's Hidden Chambers](https://www.icy-veins.com/diablo-immortal/kulles-hidden-chambers-zone-event-guide)).",
+          "Teach the same closed crimson rim after a rush, a glob and then an actual live blast across the first three levels. Start with one pending or live disk, move to separate disks at the late cap, and always give the second tell: no unseen acid at the horse's feet."
+        ],
+        [
+          "D31. Wastes: Sand Ridges as obstacles and cover",
+          "The Inlaid Library's walls constrain routing; Dairy Plant uses fixed trap plates and rail carts that knock the player back without dealing player damage. Short-lived cover created by a regular enemy was not verified ([Game Design Lab world design](https://teemo.dev/game-design/vampire-survivors/systems/level-world-encounter-design/)).",
+          "A recorded Daily Challenge guide shows walls that stop most enemy projectiles and return after a moving boss breaks them; Chapter 3's boss poison trail is a damaging ground hazard, not cover ([PlayMe Daily Challenge walls](https://www.youtube.com/watch?v=-OjUJmZDGtw), [Touch, Tap, Play Chapter 3](https://www.touchtapplay.com/how-to-beat-chapter-3-in-survivor-io-chapter-guide/)). Regular enemies raising temporary cover are UNKNOWN in both baselines. Diablo III's Waller enemies raise short-lived walls that block travel and most projectiles and can also trap the player, a risk not to copy ([DiabloWiki Waller](https://www.diablowiki.net/Waller)).",
+          "A warned short ridge changes the route and who has a clear shot, without a push or another damaging patch. The rider loses the direct route and time if they ignore it, but can gain breathing room by using it as cover. No overlapping ridges, boxing in or forced movement. A moving dust devil would chiefly teach dodging another moving hazard; a solid creates a distinct choice."
+        ],
+        [
+          "D32. Frostpeak: marked secondary shards",
+          "A three-way fragment follow-up after a normal hit is UNKNOWN in the [Game Design Lab enemy design survey](https://teemo.dev/game-design/vampire-survivors/systems/enemy-opponent-design/).",
+          "Same delayed endpoint follow-up UNKNOWN in the [Level Winner chapter guide](https://www.levelwinner.com/survivor-io-guide-tips-tricks-strategies-to-slay-hordes-of-zombies-and-save-the-city/). DRG: Survivor's Acid Spitter Mini Elite fires three spread shots, a directional precedent rather than an ice endpoint rule ([DRG: Survivor creature guide](https://deeprockgalactic.wiki.gg/wiki/Survivor:Creatures)).",
+          "Three thin marks at the stopped hit teach a diagonal exit and reward waiting to turn back. All fragments are shown before release; no residual patch or unwarned burst."
+        ],
+        [
+          "D33. Citadel: separately marked death pulse",
+          "Poltergeist approaches and detonates on proximity plus a delay, not a standard delayed corpse attack ([Vampire Survivors Wiki: Poltergeist](https://vampire.survivors.wiki/w/Poltergeist)).",
+          "A player guide reports poison ground from slain butterflies, not a single delayed ember hit ([HONOR Club Survivor.io guide](https://www.honor.com/globalgm/club/topicdetail/topicid-3490734237908992/)). DRG: Survivor Exploders can be set off by killing them, a death-position precedent ([DRG: Survivor creature guide](https://deeprockgalactic.wiki.gg/wiki/Survivor:Creatures)).",
+          "Finishing a named body starts a local red warning, then one modest pulse, not a pool, a change in drop value or an unmarked hazard. Teaches riding a clean loot loop."
+        ],
+        [
+          "D34. Glade: disruptible alternate attack origins",
+          "A shadowless false copy on regular approach is UNKNOWN in the [Game Design Lab enemy design survey](https://teemo.dev/game-design/vampire-survivors/systems/enemy-opponent-design/).",
+          "A comparable approach decoy is UNKNOWN in the [Level Winner chapter guide](https://www.levelwinner.com/survivor-io-guide-tips-tricks-strategies-to-slay-hordes-of-zombies-and-save-the-city/). Hades II's Hecate uses copies that can attack but cannot be hurt ([Gamepressure: Hecate](https://www.gamepressure.com/hades-2/hecate/zf11418)).",
+          "Keep Hecate's choice of which side to watch, not her attacking doubles. A visible, disruptible copy lets the real body take a different starting point and threaten an escape line without claiming its damage area until the full true warning. One copy per carrier encourages a deliberate crossing or shot. The same-sided route still works even if the rider cannot reach the copy. The cap and shifted-release target keep the answer worth learning without flooding the field."
+        ],
+        [
+          "D35. Terrace: readable grid formations",
+          "Mad Forest uses recognisable formations including Flower Walls ([Vampire Survivors Wiki: Mad Forest](https://vampire.survivors.wiki/w/Mad_Forest)).",
+          "Chapter 1 puts shooters in a cross and uses diagonal fly sweeps ([Level Winner chapter guide](https://www.levelwinner.com/survivor-io-guide-tips-tricks-strategies-to-slay-hordes-of-zombies-and-save-the-city/)).",
+          "Add ordered files, strictly aimed grid rays and safely separated parallel lanes in that lesson order. The building grid teaches alignment, but only real enemy marks warn damage. Separate start times keep the busiest land readable."
+        ],
+        [
+          "D36. Frequency and caps after each land lesson",
+          "Mad Forest reuses signature wall formations in different timed waves; concurrent per-carrier effect caps UNKNOWN ([Vampire Survivors Wiki: Mad Forest](https://vampire.survivors.wiki/w/Mad_Forest)).",
+          "Chapter 1 reuses groups and directional sweeps across waves; per-carrier attempt and effect frequencies UNKNOWN ([Level Winner waves](https://www.levelwinner.com/survivor-io-guide-tips-tricks-strategies-to-slay-hordes-of-zombies-and-save-the-city/)).",
+          "Start with one in the lesson, then allow two distinct sites for slow, damage or obstruction. Allow up to three for non-damaging origins or files, provided their real follow-ups still fit the warning budget. Keep the original global warning ceiling, reject overlap and measure recurring exposure instead of mistaking high theoretical concurrency for frequent readable examples."
+        ],
+        [
+          "D37. Which elite uses each clock slot",
+          "Mad Forest's scripted elite-sized enemies associate set times with known bodies ([Vampire Survivors Wiki: Mad Forest](https://vampire.survivors.wiki/w/Mad_Forest)).",
+          "Chapter 1 assigns recognisable mini-boss types at scripted times ([Level Winner waves](https://www.levelwinner.com/survivor-io-guide-tips-tricks-strategies-to-slay-hordes-of-zombies-and-save-the-city/)).",
+          "Introduce each named elite when its roster says it first appears. Interleave with readable elite forms of known silhouettes, then shuffle their order by level band so no new move is taught during a final duel or guessed at a clock tick."
+        ]
+      ],
+      "section": [
+        "Dusk Knight: enemy movement, attacks and progression",
+        "Decision records"
+      ]
+    }
+  ]
+}
