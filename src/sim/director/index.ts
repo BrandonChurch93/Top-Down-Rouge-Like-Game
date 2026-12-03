@@ -705,9 +705,7 @@ export const director: DirectorModule = {
       // In step with heldElites: a list another module emptied (the level's end) leaves nothing kept.
       if (state.director.heldElites.length === 0) own.kept = [];
       state.director.heldElites.push({ body: e.body, hp: e.hp, maxHp: e.maxHp, slot: x.slot });
-      // NOT YET (contract 3, E13, `pos`): tests/sim/boss/elites-t0.test.ts l.135 (the boss owner's) holds the
-      // event to its four fields of contract 2; `pos` is sent once that test lets it.
-      ctx.emit({ type: 'eliteWithdrawn', id: e.id, body: e.body, hp: e.hp });
+      ctx.emit({ type: 'eliteWithdrawn', id: e.id, body: e.body, hp: e.hp, pos: { x: e.pos.x, y: e.pos.y } });
       const rx = e.pos.x - state.view.x;
       const ry = e.pos.y - state.view.y;
       ctx.modules.enemies.remove(state, ctx, e.id, 'withdrawn');

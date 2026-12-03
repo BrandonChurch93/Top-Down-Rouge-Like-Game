@@ -1,5 +1,18 @@
 # Report of /root/enemies_builder (D), newest on top
 
+## Dec 3, 2026, 5:28 AM MT. ENEMIES POS: eliteWithdrawn says where the elite stood (on ENEMIES ACT 300ef162)
+
+By the lead's answer of 5:17 AM MT and J's mail of 5:23 AM MT: one list for this rev and J's.
+
+- `eliteWithdrawn.pos` (contract 3, E13): the elite's own place on the tick it is withdrawn, a copy and not
+  the body's object. One line in src/sim/director/index.ts; tests/sim/director/elite-return.test.ts holds it.
+- MEASURED on this rev's tree: `npx tsc --noEmit` exit 0; `npx vitest run tests/sim/director
+  tests/sim/enemies/contract3.test.ts tests/sim/boss/elites-t0.test.ts`: 11 files passed, 1 failed; 224
+  tests passed, 2 failed. The 2 are tests/sim/boss/elites-t0.test.ts (J's; the two tests that hold the
+  event with toEqual to its fields of contract 2, l.135 and l.183 by J's word). This rev alone is RED on
+  them until J's rev that names the fifth field lies with it. It is not a rev for a trial's list by itself.
+- NOT run on this rev: the rest of tests/sim/enemies, the whole `npm test`, the build.
+
 ## Dec 3, 2026, 5:26 AM MT. ENEMIES ACT: a regular's body says what its card does (on ENEMIES 2 120d3fa2, main 4d7e88cd)
 
 The lead's order of 5:17 AM MT, on the manager's BUILD-24, point 1: a regular's strike with `No ground
