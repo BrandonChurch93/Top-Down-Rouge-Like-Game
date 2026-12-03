@@ -1,5 +1,86 @@
 # Report of /root/enemies_builder (D), newest on top
 
+## Dec 3, 2026, 5:15 AM MT. ENEMIES 2: the stand-ins are out, on DV16 (holds main 4d7e88cd)
+
+MEASURED on this rev's tree (094b59bd; this rev adds this report alone): `npm test` (the plan-values
+check, tsc --noEmit, vitest run) exit 0: 349 test files passed, 0 failed; 4,772 tests passed, 0 failed, 92 skipped, 11 todo; `npm run build` exit 0, 703 files, 18,550,147 bytes.
+
+**What it holds**
+
+- Merge: main 4d7e88cd (T26: CONTRACT 3, DV16 and the rest of the batch). src/data/MANIFEST.json is not
+  moved by me.
+- The stand-ins are out. `reads.ts` reads a measure by its name from the data alone: the view enemyAttacks,
+  then the view behaviourAttacks (DV16: 24 cards, 86 names, 267 numbers). A name neither view holds throws.
+  Gone: the table `STAND` and every hand's `standIns({...})` block (202 lines of measures by place or by the
+  plan's words), `standInTable`, `STANDS_OVER`, the attack-card time fallback (`TIMES`, `timeOf` of reads.ts),
+  `at`, `like`, `words`, `LOW`. The Fan Shot's and the Acid Glob's strike is the view's 0.14 s (the data
+  agent's DV17 sets the attack cards' own to 0.14 too; no hand reads a time off an attack card any more).
+  `classOf` is the data's strikeClass (a view's, then the attack card's) and throws for a card with none.
+- ONE read by the plan's words is left in reads.ts, a class and no number: `classesOf` where the attack card
+  names one class (the Toad's pool, "deals Graze once", ENEMIES-behaviours.md l.268: the data names the
+  glob's Hit alone). Two more of the same kind stand in their hands, as before: the Splitter's child class
+  ("Children are ...", splitter.ts) and the roster's count word (summoner.ts, splitter.ts).
+- Three settings of DV16, by name: `burrower_soil_travel_s` (the first travel ends at it; the second's is
+  the card's `secondTravel_s`, as before); `summoner_retreat_inside_L` (inside it the Summoner walks directly
+  away; between it and the band it walks out to the band, a PICK on "preferring `RitualBand`", l.362);
+  `flier_orbit_L`: the orbit is BUILT. While it plays no card the Flier is its hand's to move: a stride of
+  its Run a tick, as much of it straight to the ring of that distance as the ring is away, the rest along
+  the ring by the body's side (l.436). The module's pursuit no longer takes a Flier.
+- A rally's raise on the cards a hand plays (commit 1076f827): `strikeClass` of hand.ts is the one rule
+  (BALANCE.md l.194: the next Graze strike of a linked body takes `rally_strike_class`, once); the module's
+  own cards ask it, and so do the Plunderer's Back Kick, the Splitter's Shell Snap and the disk of the
+  Ring-Weaver's Fairy-ring Raise (spent where the hazard is laid, as for the module's own).
+- CONTRACT 3, the enemies' row of "What each owner fills" (README l.447 to l.459), first cut: E1 `SpawnRequest.heading` (the director writes a stampede's and a sweep's
+  heading into the request; the enemies' spawn makes the body a lane body facing that way; the two stand-ins
+  by the spawn tick's velocity are out, in the director and in the enemies); E2 `SpawnRequest.parent` and
+  `Enemy.parent` (a child's request names the body it broke from or was raised by; `ai.parent` stays for
+  the hands); H9 `Hazard.prev` on the Skirmisher's and the Toad's travelling shots; H10 `Hazard.gapDir` and
+  `gapL` on the ring event's mark (the same pair stays in `own`). E3 `Enemy.pose`, written once a tick after
+  every body has thought: 'under' while a Burrower is under the soil; 'air' for a body that flies, but for a
+  Flier from the tick its feet touch to its recovery's end (l.443, l.444); absent for the ground. E5
+  `Enemy.rallyUntil` on every body a rally links (Host.link, so the Banner's and the Captain's), taken off
+  when the link snaps. E7 (c) `holdAttackUntil`: no body starts a tell before it (Host.mayStart for every
+  hand and the second hand, and the module's own cards); a card under way goes on. E7 (b) `takenMult` in
+  enemies.damage, before the guard's share.
+
+**Tests** (new or changed): `hands.test.ts` (every one of the view's numbers is what `num` gives, by the
+data's own typed reader; a name the data does not hold throws; class and marks from the data's card);
+`flier.test.ts` (the orbit from inside, on and outside the ring, both sides: a Run stride a tick, never
+farther from the ring but by its bend, the turn by the side, facing the rider); `summoner.test.ts` (the
+retreat); `rally-class.test.ts` (new: the rule, the Splitter, the Plunderer); `solids.test.ts`,
+`crow.test.ts`, `sweep.test.ts` (the heading of the request in place of the velocity); `wiring.test.ts`
+(`parent`); `skirmisher.test.ts` (`prev`); `stampede-ring.test.ts` (`gapDir`, `gapL`); `contract3.test.ts`
+(new: the hold on a hand's body and on a body of the module's own cards, the share in damage, the rally's
+end on the body, the three poses).
+
+**PICKS**: 69 PICK lines in 16 files of src/sim/enemies and src/sim/director, the elites' folder not counted (one fell: "retreat at Walk inside 2.40 L", the data names it; one new in
+summoner.ts: the ground between the retreat's distance and the band).
+
+**NOT DONE**
+
+- CONTRACT 3, E13 `eliteWithdrawn.pos`: built, MEASURED red in the boss owner's test and taken out again
+  (tests/sim/boss/elites-t0.test.ts l.135 holds the event to its four fields by toEqual; the whole test of
+  76c40c8b: 1 file failed, 2 tests failed, both there, 4,770 passed). It is one line of the director once
+  that test lets a fifth field through.
+- D2's finding (ELITES 2): the crowd's separation carries a tethered Sun-Priestess past her `tether_L` when a
+  regular walks into her. Not mended; my pick for the next rev is an optional `Hand.settle`, called after
+  the separation.
+- CONTRACT 3, the rest of my row: the events `attackBeat`, `enemyBeat`, `hazardEnded` (the module sends
+  no beat event of its own today, so nothing is replaced yet); the form `child` (a child is still 'regular',
+  or 'helper' under a helper: the field's clearing, the director's counts, the gold carrier, the rally's
+  targets and the weapons' small-body test all read 'regular', so the move is not one line); `Enemy.facing`
+  and `Enemy.act`; `eliteArrived.veteran` (no setting names the veteran's level, ENEMIES-elites.md l.24);
+  `landRuleMet` (the land twists are not built); H6 `tellAt`, H7 `Hazard.mark`, H8 `Hazard.card`, the shape
+  'box' for the Clamp box and the strips (they stay capsules); an enemy's shot ending at the first 'wall'
+  (l.246). A pose of a named elite that flies is 'air' on every tick (the second hand's landing is not asked).
+- The Flier's "cannot leave the playable world or cross an arena wall" beyond the locked ring's wall.
+- The ring event's gap is still read by the enemies from the director's own bag (`state.director.own.gap`);
+  it could be read from the mark's `gapDir` and `gapL` now.
+- As before: the card of two cuts by Tell's first word (bodies.ts PICK); "only familiar Swarmer pressure" of the
+  event-only lesson; the Sapper's blast on boss-owned bodies; WarningBudget per card name; clip.ts B13; land
+  twists; the Cantor's ray; the way out rule; Banner group seeking; tougher-tier health classes; the
+  Plunderer's escape gates and its burst (the data names no `burstWithin_L`); pool extras.
+
 ## Dec 3, 2026, 3:43 AM MT. ENEMIES on DV15 (holds main fa0ae7a1, ELITES f2ebed5)
 
 MEASURED on this rev's tree: on 022e0226 (this rev adds this report alone): `npm test` (the
