@@ -48,6 +48,9 @@ export function weaponFixture(weapon: string, rank: number, form: Form = 'base',
   fx.state.build.weapons = [{ item: weapon, rank, form, since: fx.state.clock.tick, own: {} }];
   weapons.rebuild(fx.state, fx.ctx);
   fx.state.build.derived.critChancePct = 0;
+  // The mount's mutation lines are taken off: a weapon's rows and the check's columns count no mutation
+  // (BALANCE-build.md l.167). A test of the mutations makes the build again (weapons.rebuild) to show them.
+  fx.state.build.mutation = {};
   return { ...fx, hits, slot: fx.state.build.weapons[0]! };
 }
 

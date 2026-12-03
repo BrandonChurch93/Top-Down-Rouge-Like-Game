@@ -320,7 +320,24 @@ export function isBig(e: Enemy): boolean {
   return e.form === 'elite' || e.form === 'namedElite' || e.form === 'giant' || e.form === 'boss';
 }
 
-function credit(state: State, weapon: DataId, dealt: number): void {
+/** A body killed by a hit or a mark of this module, in this tick's fire: the mount's mutations read them. */
+export interface Kill { [key: string]: Json; id: number; x: number; y: number; rotted: boolean }
+
+// Filled and emptied inside one call of fire (index.ts takes it at the start and the mutations at the end):
+// nothing of it lives from one tick to the next.
+let kills: Kill[] = [];
+
+export function takeKills(): Kill[] {
+  const out = kills;
+  kills = [];
+  return out;
+}
+
+function noteKill(e: Enemy, rotted: boolean): void {
+  kills.push({ id: e.id, x: e.pos.x, y: e.pos.y, rotted });
+}
+
+export function credit(state: State, weapon: DataId, dealt: number): void {
   state.stats.damageByWeapon[weapon] = (state.stats.damageByWeapon[weapon] ?? 0) + dealt;
 }
 
@@ -341,8 +358,10 @@ export function hit(f: Fire, e: Enemy, rowHit: number, options: HitOptions = {})
     if (takeShock(f.state, e)) amount *= 1 + num('status_shock_bonus');
     amount *= 1 + rotOn(f.state, e);
   }
+  const rotted = rotOn(f.state, e) > 0;
   const result = f.ctx.modules.enemies.damage(f.state, f.ctx, { enemyId: e.id, amount, weapon: f.id, crit });
   credit(f.state, f.id, result.dealt);
+  if (result.killed) noteKill(e, rotted);
   return { dealt: result.dealt, killed: result.killed, basis, amount, crit };
 }
 
@@ -541,8 +560,10 @@ export function push(f: Fire, e: Enemy, from: Vec, distance: number): void {
 
 function dotTick(state: State, ctx: Ctx, e: Enemy, d: Dot, share: number, tickS: number): void {
   const amount = d.basis * share * tickS * (1 + rotOn(state, e));
+  const rotted = rotOn(state, e) > 0;
   const result = ctx.modules.enemies.damage(state, ctx, { enemyId: e.id, amount, weapon: d.weapon, crit: false });
   credit(state, d.weapon, result.dealt);
+  if (result.killed) noteKill(e, rotted);
 }
 
 /**
