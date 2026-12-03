@@ -1,5 +1,5 @@
 // S6 of work/PHASE-1-MAP.md, 3.8: what the death of each boss does.
-// The middle boss: the payout (boss_payout_levels), the pile (boss_gold_pile), its chest through enemies.kill,
+// The middle boss: the payout (boss_payout_levels), the pile (boss_gold_pile), its chest through chests.drop,
 // the helpers faded, director.resume, the wave clock released.
 // The last boss: clock.held is 'cleared' at the hit (the last kill wins before pending enemy damage); no hand
 // opens; no chest drops, and a ground chest is left as it lies, to pay its base gold only (exact-rules F1, J7).
@@ -99,12 +99,23 @@ describe('the death of the middle boss', () => {
     expect(f.calls.gold).toEqual([]);
   });
 
-  it('is a kill through enemies.kill (which counts it and drops its chest), with the weapon of the hit', () => {
+  it('is a kill through enemies.kill (which counts it and tells it), once, with the weapon of the hit', () => {
     const f = middle();
     const b = bossBody(f);
     hit(f, b.maxHp);
     expect(f.calls.killed).toEqual([{ id: b.id, weapon: TEST_WEAPON }]);
     expect(b.gone).toBe(true);
+  });
+
+  it("drops the middle boss's chest where it fell: one chest, of the source 'boss', through chests.drop", () => {
+    const f = middle();
+    const b = bossBody(f);
+    const where = { ...b.pos };
+    expect(f.calls.chests).toEqual([]);
+    hit(f, b.maxHp);
+    expect(f.calls.chests).toEqual([{ pos: where, source: 'boss' }]);
+    // The chest lies on the ground, not touched: it opens when the rider rides onto it.
+    expect(f.state.field.touchedChests).toEqual([]);
   });
 
   it('its helpers fade with it: taken off by faded, with no kill', () => {
@@ -196,9 +207,10 @@ describe('the death of the last boss', () => {
     const kills = f.state.stats.kills;
     hit(f, b.maxHp);
     expect(f.calls.chestsDropped).toBe(0);
-    // The last boss is not handed to enemies.kill, which drops a boss's chest; the kill is still counted, once.
+    // The last boss is not handed to enemies.kill; the kill is still counted, once, and in its minute.
     expect(f.calls.killed).toEqual([]);
     expect(f.state.stats.kills).toBe(kills + 1);
+    expect(f.state.stats.killsByMinute[f.state.clock.minute]).toBe(1);
     expect(b.gone).toBe(true);
     expect(events(f, 'enemyKilled').length).toBe(1);
     expect(f.state.field.chests).toEqual([before]);

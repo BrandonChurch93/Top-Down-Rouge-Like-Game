@@ -22,6 +22,8 @@ export interface Calls {
   gold: { amount: number; line: string }[];
   handsOpened: number;
   chestsDropped: number;
+  /** Every chest dropped through chests.drop: where, and by what. */
+  chests: { pos: Vec; source: string }[];
   fieldDrops: number;
 }
 
@@ -41,7 +43,7 @@ const STUB_XP_NEED = 12;
 export const TEST_WEAPON: DataId = 'test-weapon';
 
 export function bossFixture(): BossFixture {
-  const calls: Calls = { removed: [], killed: [], spawned: [], withdrawals: 0, resumes: 0, xp: [], placed: [], gold: [], handsOpened: 0, chestsDropped: 0, fieldDrops: 0 };
+  const calls: Calls = { removed: [], killed: [], spawned: [], withdrawals: 0, resumes: 0, xp: [], placed: [], gold: [], handsOpened: 0, chestsDropped: 0, chests: [], fieldDrops: 0 };
   const stubs = stubModules();
   const modules: Partial<Modules> = {
     boss,
@@ -96,6 +98,7 @@ export function bossFixture(): BossFixture {
       ...stubs.chests,
       drop(state, ctx, pos, source) {
         calls.chestsDropped += 1;
+        calls.chests.push({ pos: { ...pos }, source });
         return stubs.chests.drop(state, ctx, pos, source);
       },
     },

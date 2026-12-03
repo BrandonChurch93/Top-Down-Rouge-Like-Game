@@ -614,16 +614,25 @@ function die(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, hit: EnemyHi
   if (fight.last) {
     // The boss that ends a level drops no chest (ENEMIES-bosses.md l.185).
     // PICK (src/sim/contract/modules.ts, EnemiesModule.kill "its drop, its chest"): the last boss is not handed
-    // to enemies.kill, which drops a boss's chest; this module takes the body off and counts the kill itself.
+    // to enemies.kill, whose words allow it to drop a chest; this module takes the body off and counts the kill
+    // itself, in the run's count and in the count of its minute.
     boss.gone = true;
     boss.targetable = false;
     state.stats.kills += 1;
+    const minute = state.clock.minute;
+    while (state.stats.killsByMinute.length <= minute) state.stats.killsByMinute.push(0);
+    state.stats.killsByMinute[minute]! += 1;
     ctx.emit({ type: 'enemyKilled', id: boss.id, body: boss.body, form: boss.form, weapon: hit.weapon, credit: true, pos: { ...boss.pos } });
     ctx.emit({ type: 'bossKilled', fight: fight.fight, card: fight.card, last: true });
     ctx.checkpoint('bossDeath');
     return;
   }
-  // A middle boss: its chest drops with the kill, the waves go on, the elites return, the clock is released.
+  // A middle boss: its chest drops where it fell, the waves go on, the elites return, the clock is released.
+  // PICK (work/PHASE-1-MAP.md l.172 gives this module "the middle boss's chest"; src/sim/contract/modules.ts,
+  // ChestsModule.drop "for the enemies and the boss", against EnemiesModule.kill "its drop, its chest"): this
+  // module drops the chest itself through chests.drop, and enemies.kill counts the kill and tells it. Should
+  // enemies.kill come to drop a chest for a body of the boss's, this one line goes.
+  ctx.modules.chests.drop(state, ctx, { x: boss.pos.x, y: boss.pos.y }, 'boss');
   ctx.modules.enemies.kill(state, ctx, boss.id, hit.weapon);
   ctx.modules.director.resume(state, ctx);
   state.clock.held = 'none';
