@@ -9,8 +9,8 @@ import { describe, expect, it } from 'vitest';
 import { hashState } from '../../../../src/sim/contract/index';
 import type { Enemy, Hazard } from '../../../../src/sim/contract/index';
 import { eliteCards, eliteHas, eliteNumber } from '../../../../src/sim/enemies/elites/index';
-import { bodiesOf, hazardsOf, makeBed } from '../driver';
-import { idByName } from './bed';
+import { hazardsOf, makeBed } from '../driver';
+import { idByName, walkerOf } from './bed';
 
 const probe = makeBed();
 const all = eliteCards((s) => probe.ctx.ticks(s), probe.data.stepHz);
@@ -27,7 +27,8 @@ function ride(name: string, freeze: boolean): Ride {
   const hz = bed.data.stepHz;
   const centre = { ...bed.state.rider.pos };
   const e = bed.put(idByName(name).id, 'namedElite', { x: centre.x + far, y: centre.y });
-  const regular = bodiesOf(bed).find((b) => b.form === 'regular')!;
+  // Walking regulars of the elite's own land: the bodies every rally's When line names.
+  const regular = { body: idByName(walkerOf(idByName(name).land)).id };
   bed.put(regular.body, 'regular', { x: e.pos.x, y: e.pos.y + far / 2 });
   bed.put(regular.body, 'regular', { x: e.pos.x, y: e.pos.y - far / 2 });
   const long = cards.reduce((sum, c) => sum + c.cooldown, 0);

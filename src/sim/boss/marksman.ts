@@ -31,7 +31,7 @@ import type { BossFight, Ctx, DamageClass, Enemy, Shape, SimData, State, Tick, V
 import { beats, beatsOwn } from './beat';
 import type { BeatMark, BeatSeams, BeatsOwn, Ground } from './beat';
 import { rad } from './kit';
-import { angleTo, cardCount, cardMeasure, cardWords, dist, fleeStep, held, holdInRing, layOwn, namedOrNull, ownOf, seamsOf, setOpen, stepBody, strongerForm, tellSeconds, toRingWall, unitOf } from './role';
+import { angleTo, cardCount, cardMeasure, cardWords, dist, fleeStep, held, holdInRing, layOwn, namedOrNull, ownOf, seamsOf, setOpen, stepBody, strongerForm, tellSeconds, toRingWall, unitOf, stamped } from './role';
 import type { Frame, LoopOwn, Role, RoleKit, Signature } from './role';
 
 /** The key of fight.own this role keeps its state under. */
@@ -889,7 +889,7 @@ export function marksman(frame: Frame, signs: readonly Signature<MarksmanSeams>[
     holdInRing(ring, body);
   }
 
-  return {
+  return stamped({
     role: 'Marksman',
     key: MARKSMAN_KEY,
     kitOf: marksmanKit,
@@ -987,5 +987,5 @@ export function marksman(frame: Frame, signs: readonly Signature<MarksmanSeams>[
       if (own.phase === 'start') return;
       if (body.id === fight.enemyId) bt.hit(state, ctx, fight, body, dealt);
     },
-  };
+  }, { fan: 'M1', burst: 'M2', fallback: 'M3', wall: 'M4' });
 }

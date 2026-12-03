@@ -7,9 +7,9 @@
 // role's own stand. The guards are the helpers the role's own Call to Arms called; the stand of the enemies
 // in these tests moves nobody, so a test herds them: so many beside the Marshal, the rest beyond his aura.
 //
-// Two numbers of l.132 and l.133 have no name in the data yet (asked of the data agent, its DV16): the
-// fixture stands another number of the data in for each (signs-b-helpers.ts), so the rule is proved and not
-// the value.
+// Two numbers of l.132 and l.133 had no name in the data until its DV16 (main 4d7e88cd). On a data set
+// that names one, the test of its own value runs; on one that does not, the fixture stands another number of
+// the data in for it (signs-b-helpers.ts), so the rule is proved and not the value.
 import { describe, expect, it } from 'vitest';
 import { kitCardDurationS, kitCardNumber } from '../../../src/data/index';
 import { buildData } from '../../../src/sim/contract/index';

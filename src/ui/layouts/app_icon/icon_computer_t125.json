@@ -1,0 +1,739 @@
+{
+ "screen": "App icon, icon",
+ "screen_id": "app_icon",
+ "shape": "computer",
+ "proposals": [
+  "The sheet is laid once, on the computer's canvas. Why: an icon is not a device screen (SCREENS-menus.md line 592), and there one unit is one pixel, so the small sizes are true.",
+  "The three cuts wear rings at the plan's safe zones (Google Play 30% corners, the maskable circle at radius 40%, Android 66 of 108). The board draws none. Why: whether the helmet clears each cut is seen only so (SCREENS-menus.md lines 414 to 421).",
+  "On the two home-screen grounds the icons wear Google Play's 30% corner, the one corner the plan states, and the name stands under the 60 px icon. The board draws them square and with no name. Why: the list asks for the icon and the name under it, and this is how a player meets it."
+ ],
+ "text_scale": 1.25,
+ "elements": [
+  {
+   "name": "backdrop (a proof sheet's plain ground)",
+   "box": [
+    0.0,
+    0.0,
+    1920.0,
+    1080.0
+   ],
+   "fill": "#150f0f",
+   "bleed": true
+  },
+  {
+   "name": "PLACEHOLDER App Store, 1024 px: export file owed",
+   "box": [
+    48.0,
+    818.0,
+    171.0,
+    171.0
+   ],
+   "fill": "rgba(120,40,160,.35)",
+   "stroke": "rgba(200,120,255,.9)",
+   "stroke_w": 1,
+   "bleed": true
+  },
+  {
+   "name": "SHEET CAPTION App Store, 1024 px",
+   "box": [
+    48.0,
+    1000.0,
+    250.0,
+    32.0
+   ],
+   "bleed": true,
+   "children": [
+    {
+     "name": "sheet caption words App Store, 1024 px",
+     "box": [
+      11.0,
+      0.0,
+      228.0,
+      32.0
+     ],
+     "text": "App Store, 1024 px",
+     "free": true,
+     "style": "small",
+     "size": 26,
+     "scales": false,
+     "align": "left"
+    }
+   ]
+  },
+  {
+   "name": "PLACEHOLDER Play, 512 px: export file owed",
+   "box": [
+    318.0,
+    904.0,
+    85.0,
+    85.0
+   ],
+   "fill": "rgba(120,40,160,.35)",
+   "stroke": "rgba(200,120,255,.9)",
+   "stroke_w": 1,
+   "bleed": true
+  },
+  {
+   "name": "SHEET CAPTION Play, 512 px",
+   "box": [
+    318.0,
+    1000.0,
+    167.0,
+    32.0
+   ],
+   "bleed": true,
+   "children": [
+    {
+     "name": "sheet caption words Play, 512 px",
+     "box": [
+      11.0,
+      0.0,
+      145.0,
+      32.0
+     ],
+     "text": "Play, 512 px",
+     "free": true,
+     "style": "small",
+     "size": 26,
+     "scales": false,
+     "align": "left"
+    }
+   ]
+  },
+  {
+   "name": "PLACEHOLDER Manifest any, 512 px: export file owed",
+   "box": [
+    505.0,
+    904.0,
+    85.0,
+    85.0
+   ],
+   "fill": "rgba(120,40,160,.35)",
+   "stroke": "rgba(200,120,255,.9)",
+   "stroke_w": 1,
+   "bleed": true
+  },
+  {
+   "name": "SHEET CAPTION Manifest any, 512 px",
+   "box": [
+    505.0,
+    1000.0,
+    274.0,
+    32.0
+   ],
+   "bleed": true,
+   "children": [
+    {
+     "name": "sheet caption words Manifest any, 512 px",
+     "box": [
+      11.0,
+      0.0,
+      252.0,
+      32.0
+     ],
+     "text": "Manifest any, 512 px",
+     "free": true,
+     "style": "small",
+     "size": 26,
+     "scales": false,
+     "align": "left"
+    }
+   ]
+  },
+  {
+   "name": "PLACEHOLDER Manifest maskable, 512 px: export file owed",
+   "box": [
+    799.0,
+    904.0,
+    85.0,
+    85.0
+   ],
+   "fill": "rgba(120,40,160,.35)",
+   "stroke": "rgba(200,120,255,.9)",
+   "stroke_w": 1,
+   "bleed": true
+  },
+  {
+   "name": "SHEET CAPTION Manifest maskable, 512 px",
+   "box": [
+    799.0,
+    1000.0,
+    351.0,
+    32.0
+   ],
+   "bleed": true,
+   "children": [
+    {
+     "name": "sheet caption words Manifest maskable, 512 px",
+     "box": [
+      11.0,
+      0.0,
+      329.0,
+      32.0
+     ],
+     "text": "Manifest maskable, 512 px",
+     "free": true,
+     "style": "small",
+     "size": 26,
+     "scales": false,
+     "align": "left"
+    }
+   ]
+  },
+  {
+   "name": "PLACEHOLDER Android ground, 432 px: export file owed",
+   "box": [
+    1170.0,
+    917.0,
+    72.0,
+    72.0
+   ],
+   "fill": "rgba(120,40,160,.35)",
+   "stroke": "rgba(200,120,255,.9)",
+   "stroke_w": 1,
+   "bleed": true
+  },
+  {
+   "name": "SHEET CAPTION Android ground, 432 px",
+   "box": [
+    1170.0,
+    1000.0,
+    314.0,
+    32.0
+   ],
+   "bleed": true,
+   "children": [
+    {
+     "name": "sheet caption words Android ground, 432 px",
+     "box": [
+      11.0,
+      0.0,
+      292.0,
+      32.0
+     ],
+     "text": "Android ground, 432 px",
+     "free": true,
+     "style": "small",
+     "size": 26,
+     "scales": false,
+     "align": "left"
+    }
+   ]
+  },
+  {
+   "name": "PLACEHOLDER Android one colour, 432 px: export file owed",
+   "box": [
+    1504.0,
+    917.0,
+    72.0,
+    72.0
+   ],
+   "fill": "rgba(120,40,160,.35)",
+   "stroke": "rgba(200,120,255,.9)",
+   "stroke_w": 1,
+   "bleed": true
+  },
+  {
+   "name": "SHEET CAPTION Android one colour, 432 px",
+   "box": [
+    1504.0,
+    1000.0,
+    351.0,
+    32.0
+   ],
+   "bleed": true,
+   "children": [
+    {
+     "name": "sheet caption words Android one colour, 432 px",
+     "box": [
+      11.0,
+      0.0,
+      329.0,
+      32.0
+     ],
+     "text": "Android one colour, 432 px",
+     "free": true,
+     "style": "small",
+     "size": 26,
+     "scales": false,
+     "align": "left"
+    }
+   ]
+  },
+  {
+   "name": "app icon master",
+   "box": [
+    48.0,
+    48.0,
+    687.0,
+    687.0
+   ],
+   "picture": "art/cache/app_icon_square_1280.webp"
+  },
+  {
+   "name": "SHEET CAPTION Square master, 1254 px",
+   "box": [
+    48.0,
+    746.0,
+    306.0,
+    32.0
+   ],
+   "bleed": true,
+   "children": [
+    {
+     "name": "sheet caption words Square master, 1254 px",
+     "box": [
+      11.0,
+      0.0,
+      284.0,
+      32.0
+     ],
+     "text": "Square master, 1254 px",
+     "free": true,
+     "style": "small",
+     "size": 26,
+     "scales": false,
+     "align": "left"
+    }
+   ]
+  },
+  {
+   "name": "icon, Google Play cut",
+   "box": [
+    795.0,
+    48.0,
+    160.0,
+    160.0
+   ],
+   "picture": "art/cache/app_icon_square.webp",
+   "radius": 48
+  },
+  {
+   "name": "SHEET CAPTION Play: corners cut at 30%",
+   "box": [
+    795.0,
+    219.0,
+    312.0,
+    32.0
+   ],
+   "bleed": true,
+   "children": [
+    {
+     "name": "sheet caption words Play: corners cut at 30%",
+     "box": [
+      11.0,
+      0.0,
+      290.0,
+      32.0
+     ],
+     "text": "Play: corners cut at 30%",
+     "free": true,
+     "style": "small",
+     "size": 26,
+     "scales": false,
+     "align": "left"
+    }
+   ]
+  },
+  {
+   "name": "icon, maskable",
+   "box": [
+    1127.0,
+    48.0,
+    160.0,
+    160.0
+   ],
+   "picture": "art/cache/app_icon_square.webp"
+  },
+  {
+   "name": "maskable safe circle",
+   "box": [
+    1143.0,
+    64.0,
+    128.0,
+    128.0
+   ],
+   "shape": "ring",
+   "stroke": "rgba(244,236,216,.65)",
+   "stroke_w": 2
+  },
+  {
+   "name": "SHEET CAPTION Maskable: safe radius 40%",
+   "box": [
+    1127.0,
+    219.0,
+    347.0,
+    32.0
+   ],
+   "bleed": true,
+   "children": [
+    {
+     "name": "sheet caption words Maskable: safe radius 40%",
+     "box": [
+      11.0,
+      0.0,
+      325.0,
+      32.0
+     ],
+     "text": "Maskable: safe radius 40%",
+     "free": true,
+     "style": "small",
+     "size": 26,
+     "scales": false,
+     "align": "left"
+    }
+   ]
+  },
+  {
+   "name": "adaptive ground",
+   "box": [
+    1494.0,
+    48.0,
+    160.0,
+    160.0
+   ],
+   "fill": "#05080D"
+  },
+  {
+   "name": "icon, adaptive foreground",
+   "box": [
+    1507.5,
+    61.5,
+    133.5,
+    133.5
+   ],
+   "picture": "art/cache/app_icon_square.webp"
+  },
+  {
+   "name": "adaptive safe zone",
+   "box": [
+    1525.0,
+    79.0,
+    98.0,
+    98.0
+   ],
+   "shape": "ring",
+   "stroke": "rgba(244,236,216,.65)",
+   "stroke_w": 2
+  },
+  {
+   "name": "SHEET CAPTION Android: safe 66 of 108",
+   "box": [
+    1494.0,
+    219.0,
+    304.0,
+    32.0
+   ],
+   "bleed": true,
+   "children": [
+    {
+     "name": "sheet caption words Android: safe 66 of 108",
+     "box": [
+      11.0,
+      0.0,
+      282.0,
+      32.0
+     ],
+     "text": "Android: safe 66 of 108",
+     "free": true,
+     "style": "small",
+     "size": 26,
+     "scales": false,
+     "align": "left"
+    }
+   ]
+  },
+  {
+   "name": "icon, 192 px",
+   "box": [
+    795.0,
+    291.0,
+    192.0,
+    192.0
+   ],
+   "picture": "art/cache/app_icon_square.webp"
+  },
+  {
+   "name": "SHEET CAPTION Web manifest, 192 px",
+   "box": [
+    795.0,
+    494.0,
+    285.0,
+    32.0
+   ],
+   "bleed": true,
+   "children": [
+    {
+     "name": "sheet caption words Web manifest, 192 px",
+     "box": [
+      11.0,
+      0.0,
+      263.0,
+      32.0
+     ],
+     "text": "Web manifest, 192 px",
+     "free": true,
+     "style": "small",
+     "size": 26,
+     "scales": false,
+     "align": "left"
+    }
+   ]
+  },
+  {
+   "name": "icon, 180 px",
+   "box": [
+    1100.0,
+    303.0,
+    180.0,
+    180.0
+   ],
+   "picture": "art/cache/app_icon_square.webp"
+  },
+  {
+   "name": "SHEET CAPTION Apple touch, 180 px",
+   "box": [
+    1100.0,
+    494.0,
+    262.0,
+    32.0
+   ],
+   "bleed": true,
+   "children": [
+    {
+     "name": "sheet caption words Apple touch, 180 px",
+     "box": [
+      11.0,
+      0.0,
+      240.0,
+      32.0
+     ],
+     "text": "Apple touch, 180 px",
+     "free": true,
+     "style": "small",
+     "size": 26,
+     "scales": false,
+     "align": "left"
+    }
+   ]
+  },
+  {
+   "name": "icon, 32 px",
+   "box": [
+    1382.0,
+    451.0,
+    32.0,
+    32.0
+   ],
+   "picture": "art/cache/app_icon_square.webp"
+  },
+  {
+   "name": "SHEET CAPTION Favicon, 32 px",
+   "box": [
+    1382.0,
+    494.0,
+    196.0,
+    32.0
+   ],
+   "bleed": true,
+   "children": [
+    {
+     "name": "sheet caption words Favicon, 32 px",
+     "box": [
+      11.0,
+      0.0,
+      174.0,
+      32.0
+     ],
+     "text": "Favicon, 32 px",
+     "free": true,
+     "style": "small",
+     "size": 26,
+     "scales": false,
+     "align": "left"
+    }
+   ]
+  },
+  {
+   "name": "icon, 16 px",
+   "box": [
+    1598.0,
+    467.0,
+    16.0,
+    16.0
+   ],
+   "picture": "art/cache/app_icon_square.webp"
+  },
+  {
+   "name": "SHEET CAPTION Favicon, 16 px",
+   "box": [
+    1598.0,
+    494.0,
+    196.0,
+    32.0
+   ],
+   "bleed": true,
+   "children": [
+    {
+     "name": "sheet caption words Favicon, 16 px",
+     "box": [
+      11.0,
+      0.0,
+      174.0,
+      32.0
+     ],
+     "text": "Favicon, 16 px",
+     "free": true,
+     "style": "small",
+     "size": 26,
+     "scales": false,
+     "align": "left"
+    }
+   ]
+  },
+  {
+   "name": "home screen ground, dark",
+   "box": [
+    795.0,
+    566.0,
+    246.0,
+    137.0
+   ],
+   "fill": "#0E0E10"
+  },
+  {
+   "name": "icon, 60 px, on dark",
+   "box": [
+    862.0,
+    586.0,
+    60.0,
+    60.0
+   ],
+   "picture": "art/cache/app_icon_square.webp",
+   "radius": 18
+  },
+  {
+   "name": "icon, 32 px, on dark",
+   "box": [
+    989.0,
+    614.0,
+    32.0,
+    32.0
+   ],
+   "picture": "art/cache/app_icon_square.webp",
+   "radius": 10
+  },
+  {
+   "name": "app name, on dark",
+   "box": [
+    815.0,
+    651.5,
+    154.0,
+    31.5
+   ],
+   "style": "small",
+   "size": 26,
+   "scales": false,
+   "text_key": "menu.app.name"
+  },
+  {
+   "name": "SHEET CAPTION 60 and 32 px on #0E0E10",
+   "box": [
+    795.0,
+    714.0,
+    322.0,
+    32.0
+   ],
+   "bleed": true,
+   "children": [
+    {
+     "name": "sheet caption words 60 and 32 px on #0E0E10",
+     "box": [
+      11.0,
+      0.0,
+      300.0,
+      32.0
+     ],
+     "text": "60 and 32 px on #0E0E10",
+     "free": true,
+     "style": "small",
+     "size": 26,
+     "scales": false,
+     "align": "left"
+    }
+   ]
+  },
+  {
+   "name": "home screen ground, light",
+   "box": [
+    1137.0,
+    566.0,
+    246.0,
+    137.0
+   ],
+   "fill": "#F2F2F7"
+  },
+  {
+   "name": "icon, 60 px, on light",
+   "box": [
+    1204.0,
+    586.0,
+    60.0,
+    60.0
+   ],
+   "picture": "art/cache/app_icon_square.webp",
+   "radius": 18
+  },
+  {
+   "name": "icon, 32 px, on light",
+   "box": [
+    1331.0,
+    614.0,
+    32.0,
+    32.0
+   ],
+   "picture": "art/cache/app_icon_square.webp",
+   "radius": 10
+  },
+  {
+   "name": "app name, on light",
+   "box": [
+    1157.0,
+    651.5,
+    154.0,
+    31.5
+   ],
+   "style": "ink_text",
+   "size": 26,
+   "scales": false,
+   "text_key": "menu.app.name"
+  },
+  {
+   "name": "SHEET CAPTION 60 and 32 px on #F2F2F7",
+   "box": [
+    1137.0,
+    714.0,
+    322.0,
+    32.0
+   ],
+   "bleed": true,
+   "children": [
+    {
+     "name": "sheet caption words 60 and 32 px on #F2F2F7",
+     "box": [
+      11.0,
+      0.0,
+      300.0,
+      32.0
+     ],
+     "text": "60 and 32 px on #F2F2F7",
+     "free": true,
+     "style": "small",
+     "size": 26,
+     "scales": false,
+     "align": "left"
+    }
+   ]
+  }
+ ]
+}

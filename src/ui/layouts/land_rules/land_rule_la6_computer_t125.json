@@ -1,0 +1,4165 @@
+{
+ "screen": "Land-rule lessons, land_rule_la6",
+ "screen_id": "land_rules",
+ "shape": "computer",
+ "proposals": [
+  "P2-57: the rule of Land 6 breaks at its sentence end by the tool's key: \"Some foes burst when they fall. / Wait for the embers, then take the gems.\".",
+  "At a larger Text size the plate grows as wide as its words grew, up to its room, before it takes a line more. Why: the lines then break where they do at 100%.",
+  "STAND-IN that names no kit part (none exists; art owed, P2C-143 (c), item 52: the art list): the floor is the land painting (LR230: no floor is painted) and the seven ground marks are drawn by code; they wait on the painters (the orders in the notes). The crowd is a fixture (LR102).",
+  "The neutral marks (amber, olive, tan, ivory) use stand-in colours chosen here; danger marks use the default set of GAME-PLAN-settings.md. Why: the plan names the colours of the neutral marks in words only.",
+  "The field holds a stand-in crowd of 105 of the land's own regulars (the count SCREENS-run.md gives for a run at this time), set by a fixed seed, and one staged example of the land's rule beside the knight. Why: a caption is judged true only over a field as busy as the game's; the places are not modelled."
+ ],
+ "text_scale": 1.25,
+ "elements": [
+  {
+   "name": "floor of Land 6 (stand-in: the land painting LA6; no floor is painted, LR230)",
+   "box": [
+    0.0,
+    0.0,
+    1920.0,
+    1080.0
+   ],
+   "picture": "art/cache/LA6_2560.webp",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Obsidian Knight ground shadow",
+   "box": [
+    278.5,
+    352.5,
+    53.0,
+    14.5
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Obsidian Knight",
+   "box": [
+    268.0,
+    279.5,
+    73.5,
+    80.0
+   ],
+   "picture": "art/cache/enemy_la6_obsidian_knight.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    447.0,
+    487.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Ash Thrall ground shadow",
+   "box": [
+    76.0,
+    359.5,
+    47.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Ash Thrall",
+   "box": [
+    67.0,
+    308.5,
+    66.0,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la6_ash_thrall.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    410.0,
+    347.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Ash Thrall ground shadow",
+   "box": [
+    751.0,
+    365.5,
+    47.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Ash Thrall",
+   "box": [
+    741.5,
+    314.5,
+    66.0,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la6_ash_thrall.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    410.0,
+    347.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Ash Thrall ground shadow",
+   "box": [
+    543.5,
+    367.0,
+    47.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Ash Thrall",
+   "box": [
+    534.0,
+    316.0,
+    66.0,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la6_ash_thrall.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    410.0,
+    347.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Ash Thrall ground shadow",
+   "box": [
+    630.5,
+    368.5,
+    47.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Ash Thrall",
+   "box": [
+    621.5,
+    317.5,
+    66.0,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la6_ash_thrall.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    410.0,
+    347.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Ash Thrall ground shadow",
+   "box": [
+    1772.0,
+    377.5,
+    47.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Ash Thrall",
+   "box": [
+    1762.5,
+    326.5,
+    66.0,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la6_ash_thrall.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    410.0,
+    347.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Hellhound ground shadow",
+   "box": [
+    1546.5,
+    385.0,
+    65.0,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Hellhound",
+   "box": [
+    1533.5,
+    334.0,
+    90.5,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la6_hellhound.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    504.0,
+    312.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Ash Thrall ground shadow",
+   "box": [
+    1070.0,
+    404.0,
+    47.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Ash Thrall",
+   "box": [
+    1060.5,
+    353.0,
+    66.0,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la6_ash_thrall.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    410.0,
+    347.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Cinder Acolyte ground shadow",
+   "box": [
+    1458.0,
+    407.5,
+    37.0,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Cinder Acolyte",
+   "box": [
+    1451.0,
+    356.5,
+    51.5,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la6_cinder_acolyte.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    433.0,
+    471.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Ash Thrall ground shadow",
+   "box": [
+    526.5,
+    415.0,
+    47.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Ash Thrall",
+   "box": [
+    517.0,
+    364.0,
+    66.0,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la6_ash_thrall.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    410.0,
+    347.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Cinder Acolyte ground shadow",
+   "box": [
+    1299.5,
+    429.5,
+    37.0,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Cinder Acolyte",
+   "box": [
+    1292.0,
+    378.5,
+    51.5,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la6_cinder_acolyte.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    433.0,
+    471.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Ash Thrall ground shadow",
+   "box": [
+    921.5,
+    429.5,
+    47.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Ash Thrall",
+   "box": [
+    912.0,
+    379.0,
+    66.0,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la6_ash_thrall.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    410.0,
+    347.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Ash Thrall ground shadow",
+   "box": [
+    1829.5,
+    431.5,
+    47.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Ash Thrall",
+   "box": [
+    1820.0,
+    380.5,
+    66.0,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la6_ash_thrall.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    410.0,
+    347.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Hellhound ground shadow",
+   "box": [
+    330.5,
+    438.5,
+    65.0,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Hellhound",
+   "box": [
+    317.5,
+    387.5,
+    90.5,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la6_hellhound.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    504.0,
+    312.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Hellhound ground shadow",
+   "box": [
+    25.0,
+    453.5,
+    65.0,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Hellhound",
+   "box": [
+    12.5,
+    402.5,
+    90.5,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la6_hellhound.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    504.0,
+    312.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Ash Thrall ground shadow",
+   "box": [
+    863.5,
+    465.5,
+    47.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Ash Thrall",
+   "box": [
+    854.5,
+    414.5,
+    66.0,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la6_ash_thrall.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    410.0,
+    347.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Ash Thrall ground shadow",
+   "box": [
+    1428.5,
+    467.0,
+    47.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Ash Thrall",
+   "box": [
+    1419.5,
+    416.0,
+    66.0,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la6_ash_thrall.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    410.0,
+    347.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Cinder Acolyte ground shadow",
+   "box": [
+    247.5,
+    487.5,
+    37.0,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Cinder Acolyte",
+   "box": [
+    240.0,
+    436.5,
+    51.5,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la6_cinder_acolyte.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    433.0,
+    471.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Ash Thrall ground shadow",
+   "box": [
+    1622.0,
+    490.0,
+    47.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Ash Thrall",
+   "box": [
+    1613.0,
+    439.0,
+    66.0,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la6_ash_thrall.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    410.0,
+    347.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Obsidian Knight ground shadow",
+   "box": [
+    693.0,
+    491.0,
+    53.0,
+    14.5
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Obsidian Knight",
+   "box": [
+    682.5,
+    418.0,
+    73.5,
+    80.0
+   ],
+   "picture": "art/cache/enemy_la6_obsidian_knight.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    447.0,
+    487.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Hellhound ground shadow",
+   "box": [
+    1794.5,
+    499.5,
+    65.0,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Hellhound",
+   "box": [
+    1781.5,
+    448.5,
+    90.5,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la6_hellhound.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    504.0,
+    312.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Ash Thrall ground shadow",
+   "box": [
+    1856.5,
+    504.0,
+    47.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Ash Thrall",
+   "box": [
+    1847.5,
+    453.0,
+    66.0,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la6_ash_thrall.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    410.0,
+    347.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Ash Thrall ground shadow",
+   "box": [
+    1347.5,
+    511.0,
+    47.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Ash Thrall",
+   "box": [
+    1338.0,
+    460.0,
+    66.0,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la6_ash_thrall.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    410.0,
+    347.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Hellhound ground shadow",
+   "box": [
+    732.0,
+    519.5,
+    65.0,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Hellhound",
+   "box": [
+    719.5,
+    468.5,
+    90.5,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la6_hellhound.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    504.0,
+    312.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Hellhound ground shadow",
+   "box": [
+    -28.5,
+    520.5,
+    65.0,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Hellhound",
+   "box": [
+    -41.0,
+    469.5,
+    90.5,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la6_hellhound.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    504.0,
+    312.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Cinder Acolyte ground shadow",
+   "box": [
+    827.5,
+    523.0,
+    37.0,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Cinder Acolyte",
+   "box": [
+    820.5,
+    472.0,
+    51.5,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la6_cinder_acolyte.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    433.0,
+    471.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Ash Thrall ground shadow",
+   "box": [
+    1431.0,
+    525.0,
+    47.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Ash Thrall",
+   "box": [
+    1421.5,
+    474.0,
+    66.0,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la6_ash_thrall.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    410.0,
+    347.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Ash Thrall ground shadow",
+   "box": [
+    133.5,
+    526.5,
+    47.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Ash Thrall",
+   "box": [
+    124.0,
+    475.5,
+    66.0,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la6_ash_thrall.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    410.0,
+    347.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Ash Thrall ground shadow",
+   "box": [
+    1186.5,
+    543.0,
+    47.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Ash Thrall",
+   "box": [
+    1177.0,
+    492.0,
+    66.0,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la6_ash_thrall.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    410.0,
+    347.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Ash Thrall ground shadow",
+   "box": [
+    371.0,
+    543.5,
+    47.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Ash Thrall",
+   "box": [
+    361.5,
+    492.5,
+    66.0,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la6_ash_thrall.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    410.0,
+    347.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Hellhound ground shadow",
+   "box": [
+    59.5,
+    549.0,
+    65.0,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Hellhound",
+   "box": [
+    47.0,
+    498.0,
+    90.5,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la6_hellhound.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    504.0,
+    312.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Hellhound ground shadow",
+   "box": [
+    239.0,
+    551.0,
+    65.0,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Hellhound",
+   "box": [
+    226.0,
+    500.0,
+    90.5,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la6_hellhound.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    504.0,
+    312.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Cinder Acolyte ground shadow",
+   "box": [
+    1336.0,
+    565.5,
+    37.0,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Cinder Acolyte",
+   "box": [
+    1329.0,
+    514.5,
+    51.5,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la6_cinder_acolyte.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    433.0,
+    471.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Obsidian Knight ground shadow",
+   "box": [
+    719.5,
+    569.5,
+    53.0,
+    14.5
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Obsidian Knight",
+   "box": [
+    709.0,
+    497.0,
+    73.5,
+    80.0
+   ],
+   "picture": "art/cache/enemy_la6_obsidian_knight.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    447.0,
+    487.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Ash Thrall ground shadow",
+   "box": [
+    447.5,
+    572.5,
+    47.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Ash Thrall",
+   "box": [
+    438.5,
+    521.5,
+    66.0,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la6_ash_thrall.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    410.0,
+    347.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Hellhound ground shadow",
+   "box": [
+    323.5,
+    582.5,
+    65.0,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Hellhound",
+   "box": [
+    310.5,
+    531.5,
+    90.5,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la6_hellhound.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    504.0,
+    312.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Ash Thrall ground shadow",
+   "box": [
+    505.5,
+    592.0,
+    47.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Ash Thrall",
+   "box": [
+    496.0,
+    541.0,
+    66.0,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la6_ash_thrall.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    410.0,
+    347.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Ash Thrall ground shadow",
+   "box": [
+    220.0,
+    597.5,
+    47.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Ash Thrall",
+   "box": [
+    211.0,
+    546.5,
+    66.0,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la6_ash_thrall.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    410.0,
+    347.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Ash Thrall ground shadow",
+   "box": [
+    -0.5,
+    601.0,
+    47.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Ash Thrall",
+   "box": [
+    -9.5,
+    550.0,
+    66.0,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la6_ash_thrall.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    410.0,
+    347.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Ash Thrall ground shadow",
+   "box": [
+    1713.0,
+    606.0,
+    47.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Ash Thrall",
+   "box": [
+    1703.5,
+    555.0,
+    66.0,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la6_ash_thrall.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    410.0,
+    347.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Ash Thrall ground shadow",
+   "box": [
+    613.5,
+    611.0,
+    47.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Ash Thrall",
+   "box": [
+    604.0,
+    560.0,
+    66.0,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la6_ash_thrall.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    410.0,
+    347.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Cinder Acolyte ground shadow",
+   "box": [
+    138.5,
+    619.5,
+    37.0,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Cinder Acolyte",
+   "box": [
+    131.5,
+    568.5,
+    51.5,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la6_cinder_acolyte.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    433.0,
+    471.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Cinder Acolyte ground shadow",
+   "box": [
+    567.5,
+    628.0,
+    37.0,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Cinder Acolyte",
+   "box": [
+    560.5,
+    577.0,
+    51.5,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la6_cinder_acolyte.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    433.0,
+    471.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Hellhound ground shadow",
+   "box": [
+    1625.0,
+    634.0,
+    65.0,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Hellhound",
+   "box": [
+    1612.5,
+    583.0,
+    90.5,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la6_hellhound.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    504.0,
+    312.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Cinder Acolyte ground shadow",
+   "box": [
+    441.0,
+    640.5,
+    37.0,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Cinder Acolyte",
+   "box": [
+    433.5,
+    589.5,
+    51.5,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la6_cinder_acolyte.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    433.0,
+    471.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Ash Thrall ground shadow",
+   "box": [
+    1153.0,
+    641.5,
+    47.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Ash Thrall",
+   "box": [
+    1144.0,
+    590.5,
+    66.0,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la6_ash_thrall.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    410.0,
+    347.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Ash Thrall ground shadow",
+   "box": [
+    1308.0,
+    642.5,
+    47.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Ash Thrall",
+   "box": [
+    1299.0,
+    591.5,
+    66.0,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la6_ash_thrall.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    410.0,
+    347.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Ash Thrall ground shadow",
+   "box": [
+    1574.5,
+    653.5,
+    47.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Ash Thrall",
+   "box": [
+    1565.5,
+    602.5,
+    66.0,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la6_ash_thrall.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    410.0,
+    347.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Ash Thrall ground shadow",
+   "box": [
+    260.5,
+    668.0,
+    47.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Ash Thrall",
+   "box": [
+    251.0,
+    617.0,
+    66.0,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la6_ash_thrall.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    410.0,
+    347.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Hellhound ground shadow",
+   "box": [
+    1866.0,
+    674.5,
+    65.0,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Hellhound",
+   "box": [
+    1853.5,
+    623.5,
+    90.5,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la6_hellhound.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    504.0,
+    312.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Cinder Acolyte ground shadow",
+   "box": [
+    -18.0,
+    682.0,
+    37.0,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Cinder Acolyte",
+   "box": [
+    -25.5,
+    631.0,
+    51.5,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la6_cinder_acolyte.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    433.0,
+    471.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Obsidian Knight ground shadow",
+   "box": [
+    190.5,
+    680.0,
+    53.0,
+    14.5
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Obsidian Knight",
+   "box": [
+    180.0,
+    607.5,
+    73.5,
+    80.0
+   ],
+   "picture": "art/cache/enemy_la6_obsidian_knight.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    447.0,
+    487.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Ash Thrall ground shadow",
+   "box": [
+    1456.0,
+    700.0,
+    47.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Ash Thrall",
+   "box": [
+    1446.5,
+    649.0,
+    66.0,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la6_ash_thrall.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    410.0,
+    347.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Hellhound ground shadow",
+   "box": [
+    1764.5,
+    706.5,
+    65.0,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Hellhound",
+   "box": [
+    1751.5,
+    655.5,
+    90.5,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la6_hellhound.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    504.0,
+    312.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Hellhound ground shadow",
+   "box": [
+    1137.5,
+    708.5,
+    65.0,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Hellhound",
+   "box": [
+    1125.0,
+    657.5,
+    90.5,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la6_hellhound.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    504.0,
+    312.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Ash Thrall ground shadow",
+   "box": [
+    1248.0,
+    721.5,
+    47.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Ash Thrall",
+   "box": [
+    1239.0,
+    670.5,
+    66.0,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la6_ash_thrall.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    410.0,
+    347.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Ash Thrall ground shadow",
+   "box": [
+    997.5,
+    750.0,
+    47.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Ash Thrall",
+   "box": [
+    988.5,
+    699.0,
+    66.0,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la6_ash_thrall.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    410.0,
+    347.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Ash Thrall ground shadow",
+   "box": [
+    879.5,
+    758.0,
+    47.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Ash Thrall",
+   "box": [
+    870.5,
+    707.0,
+    66.0,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la6_ash_thrall.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    410.0,
+    347.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Ash Thrall ground shadow",
+   "box": [
+    1686.0,
+    758.5,
+    47.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Ash Thrall",
+   "box": [
+    1676.5,
+    707.5,
+    66.0,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la6_ash_thrall.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    410.0,
+    347.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Hellhound ground shadow",
+   "box": [
+    736.5,
+    762.5,
+    65.0,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Hellhound",
+   "box": [
+    723.5,
+    711.5,
+    90.5,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la6_hellhound.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    504.0,
+    312.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Ash Thrall ground shadow",
+   "box": [
+    93.0,
+    763.5,
+    47.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Ash Thrall",
+   "box": [
+    83.5,
+    712.5,
+    66.0,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la6_ash_thrall.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    410.0,
+    347.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Ash Thrall ground shadow",
+   "box": [
+    1493.5,
+    767.0,
+    47.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Ash Thrall",
+   "box": [
+    1484.0,
+    716.5,
+    66.0,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la6_ash_thrall.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    410.0,
+    347.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Cinder Acolyte ground shadow",
+   "box": [
+    1061.0,
+    779.5,
+    37.0,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Cinder Acolyte",
+   "box": [
+    1053.5,
+    728.5,
+    51.5,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la6_cinder_acolyte.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    433.0,
+    471.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Ash Thrall ground shadow",
+   "box": [
+    1584.5,
+    781.5,
+    47.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Ash Thrall",
+   "box": [
+    1575.0,
+    730.5,
+    66.0,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la6_ash_thrall.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    410.0,
+    347.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Ash Thrall ground shadow",
+   "box": [
+    1107.5,
+    789.5,
+    47.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Ash Thrall",
+   "box": [
+    1098.0,
+    739.0,
+    66.0,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la6_ash_thrall.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    410.0,
+    347.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Hellhound ground shadow",
+   "box": [
+    289.0,
+    793.0,
+    65.0,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Hellhound",
+   "box": [
+    276.5,
+    742.0,
+    90.5,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la6_hellhound.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    504.0,
+    312.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Ash Thrall ground shadow",
+   "box": [
+    1747.5,
+    799.5,
+    47.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Ash Thrall",
+   "box": [
+    1738.5,
+    748.5,
+    66.0,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la6_ash_thrall.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    410.0,
+    347.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Hellhound ground shadow",
+   "box": [
+    1399.0,
+    803.0,
+    65.0,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Hellhound",
+   "box": [
+    1386.0,
+    752.0,
+    90.5,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la6_hellhound.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    504.0,
+    312.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Ash Thrall ground shadow",
+   "box": [
+    1194.5,
+    803.0,
+    47.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Ash Thrall",
+   "box": [
+    1185.5,
+    752.0,
+    66.0,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la6_ash_thrall.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    410.0,
+    347.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Ash Thrall ground shadow",
+   "box": [
+    1882.5,
+    809.0,
+    47.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Ash Thrall",
+   "box": [
+    1873.0,
+    758.0,
+    66.0,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la6_ash_thrall.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    410.0,
+    347.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Ash Thrall ground shadow",
+   "box": [
+    391.5,
+    809.0,
+    47.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Ash Thrall",
+   "box": [
+    382.0,
+    758.0,
+    66.0,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la6_ash_thrall.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    410.0,
+    347.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Hellhound ground shadow",
+   "box": [
+    511.5,
+    816.0,
+    65.0,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Hellhound",
+   "box": [
+    499.0,
+    765.0,
+    90.5,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la6_hellhound.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    504.0,
+    312.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Hellhound ground shadow",
+   "box": [
+    1028.5,
+    844.5,
+    65.0,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Hellhound",
+   "box": [
+    1016.0,
+    793.5,
+    90.5,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la6_hellhound.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    504.0,
+    312.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Cinder Acolyte ground shadow",
+   "box": [
+    1832.5,
+    845.0,
+    37.0,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Cinder Acolyte",
+   "box": [
+    1825.5,
+    794.0,
+    51.5,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la6_cinder_acolyte.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    433.0,
+    471.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Ash Thrall ground shadow",
+   "box": [
+    639.5,
+    847.0,
+    47.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Ash Thrall",
+   "box": [
+    630.5,
+    796.0,
+    66.0,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la6_ash_thrall.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    410.0,
+    347.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Obsidian Knight ground shadow",
+   "box": [
+    794.0,
+    848.0,
+    53.0,
+    14.5
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Obsidian Knight",
+   "box": [
+    783.5,
+    775.0,
+    73.5,
+    80.0
+   ],
+   "picture": "art/cache/enemy_la6_obsidian_knight.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    447.0,
+    487.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Hellhound ground shadow",
+   "box": [
+    557.0,
+    854.0,
+    65.0,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Hellhound",
+   "box": [
+    544.0,
+    803.0,
+    90.5,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la6_hellhound.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    504.0,
+    312.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Obsidian Knight ground shadow",
+   "box": [
+    1229.5,
+    864.5,
+    53.0,
+    14.5
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Obsidian Knight",
+   "box": [
+    1219.5,
+    792.0,
+    73.5,
+    80.0
+   ],
+   "picture": "art/cache/enemy_la6_obsidian_knight.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    447.0,
+    487.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Obsidian Knight ground shadow",
+   "box": [
+    974.0,
+    864.5,
+    53.0,
+    14.5
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Obsidian Knight",
+   "box": [
+    964.0,
+    792.0,
+    73.5,
+    80.0
+   ],
+   "picture": "art/cache/enemy_la6_obsidian_knight.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    447.0,
+    487.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Cinder Acolyte ground shadow",
+   "box": [
+    1337.0,
+    889.5,
+    37.0,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Cinder Acolyte",
+   "box": [
+    1329.5,
+    839.0,
+    51.5,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la6_cinder_acolyte.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    433.0,
+    471.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Hellhound ground shadow",
+   "box": [
+    1531.5,
+    893.5,
+    65.0,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Hellhound",
+   "box": [
+    1519.0,
+    842.5,
+    90.5,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la6_hellhound.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    504.0,
+    312.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Ash Thrall ground shadow",
+   "box": [
+    90.0,
+    901.0,
+    47.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Ash Thrall",
+   "box": [
+    81.0,
+    850.0,
+    66.0,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la6_ash_thrall.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    410.0,
+    347.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Cinder Acolyte ground shadow",
+   "box": [
+    1700.0,
+    901.0,
+    37.0,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Cinder Acolyte",
+   "box": [
+    1692.5,
+    850.5,
+    51.5,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la6_cinder_acolyte.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    433.0,
+    471.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Ash Thrall ground shadow",
+   "box": [
+    273.5,
+    907.5,
+    47.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Ash Thrall",
+   "box": [
+    264.5,
+    856.5,
+    66.0,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la6_ash_thrall.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    410.0,
+    347.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Cinder Acolyte ground shadow",
+   "box": [
+    550.5,
+    911.0,
+    37.0,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Cinder Acolyte",
+   "box": [
+    543.0,
+    860.0,
+    51.5,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la6_cinder_acolyte.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    433.0,
+    471.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Ash Thrall ground shadow",
+   "box": [
+    1801.0,
+    926.0,
+    47.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Ash Thrall",
+   "box": [
+    1791.5,
+    875.0,
+    66.0,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la6_ash_thrall.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    410.0,
+    347.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Obsidian Knight ground shadow",
+   "box": [
+    229.5,
+    936.5,
+    53.0,
+    14.5
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Obsidian Knight",
+   "box": [
+    219.5,
+    864.0,
+    73.5,
+    80.0
+   ],
+   "picture": "art/cache/enemy_la6_obsidian_knight.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    447.0,
+    487.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Hellhound ground shadow",
+   "box": [
+    1132.5,
+    945.0,
+    65.0,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Hellhound",
+   "box": [
+    1119.5,
+    894.0,
+    90.5,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la6_hellhound.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    504.0,
+    312.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Ash Thrall ground shadow",
+   "box": [
+    910.0,
+    950.5,
+    47.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Ash Thrall",
+   "box": [
+    901.0,
+    900.0,
+    66.0,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la6_ash_thrall.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    410.0,
+    347.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Ash Thrall ground shadow",
+   "box": [
+    279.5,
+    968.5,
+    47.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Ash Thrall",
+   "box": [
+    270.5,
+    917.5,
+    66.0,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la6_ash_thrall.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    410.0,
+    347.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Hellhound ground shadow",
+   "box": [
+    727.5,
+    971.0,
+    65.0,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Hellhound",
+   "box": [
+    714.5,
+    920.0,
+    90.5,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la6_hellhound.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    504.0,
+    312.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Ash Thrall ground shadow",
+   "box": [
+    1777.5,
+    977.5,
+    47.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Ash Thrall",
+   "box": [
+    1768.0,
+    926.5,
+    66.0,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la6_ash_thrall.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    410.0,
+    347.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Cinder Acolyte ground shadow",
+   "box": [
+    1038.0,
+    983.5,
+    37.0,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Cinder Acolyte",
+   "box": [
+    1030.5,
+    932.5,
+    51.5,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la6_cinder_acolyte.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    433.0,
+    471.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Hellhound ground shadow",
+   "box": [
+    1685.0,
+    987.0,
+    65.0,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Hellhound",
+   "box": [
+    1672.5,
+    936.0,
+    90.5,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la6_hellhound.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    504.0,
+    312.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Hellhound ground shadow",
+   "box": [
+    1540.0,
+    988.0,
+    65.0,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Hellhound",
+   "box": [
+    1527.0,
+    937.0,
+    90.5,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la6_hellhound.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    504.0,
+    312.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Ash Thrall ground shadow",
+   "box": [
+    181.5,
+    991.0,
+    47.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Ash Thrall",
+   "box": [
+    172.0,
+    940.0,
+    66.0,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la6_ash_thrall.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    410.0,
+    347.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Ash Thrall ground shadow",
+   "box": [
+    1854.5,
+    1009.5,
+    47.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Ash Thrall",
+   "box": [
+    1845.5,
+    959.0,
+    66.0,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la6_ash_thrall.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    410.0,
+    347.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Cinder Acolyte ground shadow",
+   "box": [
+    1641.0,
+    1020.5,
+    37.0,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Cinder Acolyte",
+   "box": [
+    1633.5,
+    969.5,
+    51.5,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la6_cinder_acolyte.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    433.0,
+    471.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Ash Thrall ground shadow",
+   "box": [
+    797.0,
+    1032.5,
+    47.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Ash Thrall",
+   "box": [
+    788.0,
+    981.5,
+    66.0,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la6_ash_thrall.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    410.0,
+    347.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Ash Thrall ground shadow",
+   "box": [
+    597.0,
+    1034.0,
+    47.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Ash Thrall",
+   "box": [
+    587.5,
+    983.0,
+    66.0,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la6_ash_thrall.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    410.0,
+    347.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Cinder Acolyte ground shadow",
+   "box": [
+    1721.0,
+    1035.0,
+    37.0,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Cinder Acolyte",
+   "box": [
+    1714.0,
+    984.0,
+    51.5,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la6_cinder_acolyte.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    433.0,
+    471.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Ash Thrall ground shadow",
+   "box": [
+    1525.5,
+    1036.5,
+    47.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Ash Thrall",
+   "box": [
+    1516.5,
+    985.5,
+    66.0,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la6_ash_thrall.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    410.0,
+    347.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Ash Thrall ground shadow",
+   "box": [
+    1024.5,
+    1059.0,
+    47.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Ash Thrall",
+   "box": [
+    1015.0,
+    1008.0,
+    66.0,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la6_ash_thrall.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    410.0,
+    347.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Ash Thrall ground shadow",
+   "box": [
+    316.5,
+    1064.5,
+    47.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Ash Thrall",
+   "box": [
+    307.0,
+    1014.0,
+    66.0,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la6_ash_thrall.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    410.0,
+    347.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Ash Thrall ground shadow",
+   "box": [
+    696.5,
+    1072.5,
+    47.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Ash Thrall",
+   "box": [
+    687.0,
+    1021.5,
+    66.0,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la6_ash_thrall.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    410.0,
+    347.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "landing ring dark border",
+   "box": [
+    765.0,
+    571.0,
+    118.0,
+    118.0
+   ],
+   "shape": "ellipse",
+   "stroke": "#240812",
+   "stroke_w": 7.6,
+   "bleed": true
+  },
+  {
+   "name": "landing ring (FX6-7 stand-in)",
+   "box": [
+    768.0,
+    574.0,
+    112.0,
+    112.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(230,57,98,.30)",
+   "stroke": "#CD2449",
+   "stroke_w": 4.8,
+   "bleed": true
+  },
+  {
+   "name": "fallen Hellhound (standing art, faint)",
+   "box": [
+    779.0,
+    592.0,
+    90.5,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la6_hellhound.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    504.0,
+    312.0
+   ],
+   "opacity": 0.45,
+   "bleed": true
+  },
+  {
+   "name": "ember point",
+   "box": [
+    794.0,
+    605.0,
+    5.5,
+    5.5
+   ],
+   "shape": "ellipse",
+   "fill": "#FFB04A",
+   "bleed": true
+  },
+  {
+   "name": "ember point",
+   "box": [
+    845.0,
+    598.5,
+    5.5,
+    5.5
+   ],
+   "shape": "ellipse",
+   "fill": "#FFB04A",
+   "bleed": true
+  },
+  {
+   "name": "ember point",
+   "box": [
+    855.0,
+    643.5,
+    5.5,
+    5.5
+   ],
+   "shape": "ellipse",
+   "fill": "#FFB04A",
+   "bleed": true
+  },
+  {
+   "name": "ember point",
+   "box": [
+    811.5,
+    661.0,
+    5.5,
+    5.5
+   ],
+   "shape": "ellipse",
+   "fill": "#FFB04A",
+   "bleed": true
+  },
+  {
+   "name": "ember point",
+   "box": [
+    784.5,
+    638.5,
+    5.5,
+    5.5
+   ],
+   "shape": "ellipse",
+   "fill": "#FFB04A",
+   "bleed": true
+  },
+  {
+   "name": "ember point",
+   "box": [
+    827.5,
+    621.0,
+    5.5,
+    5.5
+   ],
+   "shape": "ellipse",
+   "fill": "#FFB04A",
+   "bleed": true
+  },
+  {
+   "name": "enemy_la6_obsidian_knight ground shadow",
+   "box": [
+    1149.5,
+    455.0,
+    53.0,
+    14.5
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "Obsidian Knight",
+   "box": [
+    1139.5,
+    382.0,
+    73.5,
+    80.0
+   ],
+   "picture": "art/cache/enemy_la6_obsidian_knight.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    447.0,
+    487.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "rider shadow",
+   "box": [
+    907.0,
+    562.0,
+    106.5,
+    33.5
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "the knight on the Destrier",
+   "box": [
+    890.0,
+    472.5,
+    140.0,
+    109.0
+   ],
+   "picture": "art/cache/mount_destrier.webp",
+   "fit": "contain",
+   "bleed": true
+  },
+  {
+   "name": "mount health bar track",
+   "box": [
+    918.0,
+    585.5,
+    84.0,
+    7.0
+   ],
+   "fill": "rgba(12,9,6,.85)",
+   "radius": 1,
+   "bleed": true
+  },
+  {
+   "name": "mount health bar fill",
+   "box": [
+    919.0,
+    586.5,
+    65.0,
+    5.0
+   ],
+   "fill": "#c8262a",
+   "bleed": true
+  },
+  {
+   "name": "experience bar",
+   "box": [
+    20.0,
+    12.0,
+    1880.0,
+    27.0
+   ],
+   "role": "read",
+   "part": "bar.xp.track",
+   "children": [
+    {
+     "name": "experience bar fill",
+     "part": "bar.fill.cyan",
+     "well": true,
+     "amount": 0.52
+    }
+   ],
+   "pin": "span_top"
+  },
+  {
+   "name": "health bar",
+   "box": [
+    189.0,
+    53.0,
+    303.0,
+    52.0
+   ],
+   "role": "read",
+   "part": "bar.health.track",
+   "children": [
+    {
+     "name": "health bar fill",
+     "box": [
+      0.0,
+      0.0,
+      303.0,
+      52.0
+     ],
+     "part": "bar.fill.red",
+     "well": true,
+     "amount": 0.8142021276595746
+    }
+   ],
+   "pin": "top_left"
+  },
+  {
+   "name": "health",
+   "box": [
+    253.0,
+    53.0,
+    218.0,
+    52.0
+   ],
+   "style": "hud_clock_outline",
+   "size": 34,
+   "scales": false,
+   "role": "read",
+   "text_key": "run.hud.health",
+   "vars": {
+    "hp": "79",
+    "max_hp": "100"
+   },
+   "pin": "top_left"
+  },
+  {
+   "name": "level plate",
+   "box": [
+    56.0,
+    53.0,
+    176.0,
+    52.0
+   ],
+   "part": "plate.level",
+   "role": "read",
+   "pin": "top_left"
+  },
+  {
+   "name": "level seal",
+   "box": [
+    20.0,
+    43.0,
+    72.0,
+    72.0
+   ],
+   "part": "seal",
+   "pin": "top_left"
+  },
+  {
+   "name": "level",
+   "box": [
+    97.0,
+    53.0,
+    114.0,
+    52.0
+   ],
+   "style": "small",
+   "size": 30,
+   "scales": false,
+   "role": "read",
+   "align": "left",
+   "text_key": "run.hud.level",
+   "vars": {
+    "run_level": 21
+   },
+   "pin": "top_left"
+  },
+  {
+   "name": "level seal star",
+   "box": [
+    39.0,
+    61.0,
+    34.5,
+    36.0
+   ],
+   "part": "seal.star.pale",
+   "pin": "top_left"
+  },
+  {
+   "name": "clock",
+   "box": [
+    887.0,
+    44.5,
+    146.5,
+    69.0
+   ],
+   "style": "hud_clock_outline",
+   "size": 55,
+   "scales": false,
+   "role": "read",
+   "text_key": "run.hud.clock",
+   "vars": {
+    "clock": "07:42"
+   },
+   "pin": "top"
+  },
+  {
+   "name": "clock flourish left",
+   "box": [
+    820.5,
+    65.0,
+    55.5,
+    27.5
+   ],
+   "part": "timer.flourish",
+   "pin": "top"
+  },
+  {
+   "name": "clock flourish right",
+   "box": [
+    1044.5,
+    65.0,
+    55.5,
+    27.5
+   ],
+   "part": "timer.flourish",
+   "flip": "h",
+   "pin": "top"
+  },
+  {
+   "name": "gold plate",
+   "box": [
+    1403.0,
+    53.0,
+    197.5,
+    52.0
+   ],
+   "part": "pill.dark.plain",
+   "role": "read",
+   "pin": "top_right"
+  },
+  {
+   "name": "gold icon",
+   "box": [
+    1424.0,
+    59.5,
+    39.0,
+    39.0
+   ],
+   "part": "icon.coin",
+   "pin": "top_right"
+  },
+  {
+   "name": "gold",
+   "box": [
+    1476.0,
+    53.0,
+    103.5,
+    52.0
+   ],
+   "style": "number",
+   "size": 34,
+   "scales": false,
+   "role": "read",
+   "align": "left",
+   "text_key": "run.hud.gold",
+   "vars": {
+    "gold": "624"
+   },
+   "pin": "top_right"
+  },
+  {
+   "name": "kills plate",
+   "box": [
+    1611.5,
+    53.0,
+    197.5,
+    52.0
+   ],
+   "part": "pill.dark.plain",
+   "role": "read",
+   "pin": "top_right"
+  },
+  {
+   "name": "kills icon",
+   "box": [
+    1632.5,
+    59.5,
+    39.0,
+    39.0
+   ],
+   "part": "icon.boss_skull",
+   "pin": "top_right"
+  },
+  {
+   "name": "kills",
+   "box": [
+    1684.5,
+    53.0,
+    103.5,
+    52.0
+   ],
+   "style": "number",
+   "size": 34,
+   "scales": false,
+   "role": "read",
+   "align": "left",
+   "text_key": "run.hud.kills",
+   "vars": {
+    "kills": "2,504"
+   },
+   "pin": "top_right"
+  },
+  {
+   "name": "weapon slot 1",
+   "box": [
+    20.0,
+    126.0,
+    72.0,
+    72.0
+   ],
+   "part": "slot.hud",
+   "children": [
+    {
+     "name": "weapon slot 1 art",
+     "box": [
+      6.0,
+      6.0,
+      60.0,
+      60.0
+     ],
+     "picture": "art/cache/greatsword.webp",
+     "fit": "contain"
+    },
+    {
+     "name": "weapon slot 1 rank pip 1",
+     "box": [
+      1.0,
+      53.0,
+      18.0,
+      18.0
+     ],
+     "part": "pips",
+     "state": "diamond filled"
+    },
+    {
+     "name": "weapon slot 1 rank pip 2",
+     "box": [
+      14.0,
+      53.0,
+      18.0,
+      18.0
+     ],
+     "part": "pips",
+     "state": "diamond filled"
+    },
+    {
+     "name": "weapon slot 1 rank pip 3",
+     "box": [
+      27.0,
+      53.0,
+      18.0,
+      18.0
+     ],
+     "part": "pips",
+     "state": "diamond filled"
+    },
+    {
+     "name": "weapon slot 1 rank pip 4",
+     "box": [
+      40.0,
+      53.0,
+      18.0,
+      18.0
+     ],
+     "part": "pips",
+     "state": "diamond empty"
+    },
+    {
+     "name": "weapon slot 1 rank pip 5",
+     "box": [
+      53.0,
+      53.0,
+      18.0,
+      18.0
+     ],
+     "part": "pips",
+     "state": "diamond empty"
+    }
+   ],
+   "pin": "top_left"
+  },
+  {
+   "name": "weapon slot 2",
+   "box": [
+    98.0,
+    126.0,
+    72.0,
+    72.0
+   ],
+   "part": "slot.hud",
+   "children": [
+    {
+     "name": "weapon slot 2 art",
+     "box": [
+      6.0,
+      6.0,
+      60.0,
+      60.0
+     ],
+     "picture": "art/cache/knight_lance.webp",
+     "fit": "contain"
+    },
+    {
+     "name": "weapon slot 2 rank pip 1",
+     "box": [
+      1.0,
+      53.0,
+      18.0,
+      18.0
+     ],
+     "part": "pips",
+     "state": "diamond filled"
+    },
+    {
+     "name": "weapon slot 2 rank pip 2",
+     "box": [
+      14.0,
+      53.0,
+      18.0,
+      18.0
+     ],
+     "part": "pips",
+     "state": "diamond filled"
+    },
+    {
+     "name": "weapon slot 2 rank pip 3",
+     "box": [
+      27.0,
+      53.0,
+      18.0,
+      18.0
+     ],
+     "part": "pips",
+     "state": "diamond filled"
+    },
+    {
+     "name": "weapon slot 2 rank pip 4",
+     "box": [
+      40.0,
+      53.0,
+      18.0,
+      18.0
+     ],
+     "part": "pips",
+     "state": "diamond filled"
+    },
+    {
+     "name": "weapon slot 2 rank pip 5",
+     "box": [
+      53.0,
+      53.0,
+      18.0,
+      18.0
+     ],
+     "part": "pips",
+     "state": "diamond filled"
+    }
+   ],
+   "pin": "top_left"
+  },
+  {
+   "name": "weapon slot 2 ready frame",
+   "box": [
+    95.0,
+    117.0,
+    84.0,
+    83.0
+   ],
+   "part": "frame.ready",
+   "floor": false,
+   "pin": "top_left"
+  },
+  {
+   "name": "weapon slot 2 ready star",
+   "box": [
+    156.0,
+    115.0,
+    27.0,
+    27.0
+   ],
+   "part": "pips",
+   "state": "star filled",
+   "pin": "top_left"
+  },
+  {
+   "name": "weapon slot 3",
+   "box": [
+    176.0,
+    126.0,
+    72.0,
+    72.0
+   ],
+   "part": "slot.hud",
+   "pin": "top_left"
+  },
+  {
+   "name": "weapon slot 4",
+   "box": [
+    254.0,
+    126.0,
+    72.0,
+    72.0
+   ],
+   "part": "slot.hud",
+   "pin": "top_left"
+  },
+  {
+   "name": "weapon slot 5",
+   "box": [
+    332.0,
+    126.0,
+    72.0,
+    72.0
+   ],
+   "part": "slot.hud",
+   "pin": "top_left"
+  },
+  {
+   "name": "weapon slot 6",
+   "box": [
+    410.0,
+    126.0,
+    72.0,
+    72.0
+   ],
+   "part": "slot.hud",
+   "pin": "top_left"
+  },
+  {
+   "name": "relic slot 1",
+   "box": [
+    20.0,
+    207.0,
+    72.0,
+    72.0
+   ],
+   "part": "slot.hud",
+   "children": [
+    {
+     "name": "relic slot 1 art",
+     "box": [
+      6.0,
+      6.0,
+      60.0,
+      60.0
+     ],
+     "picture": "art/cache/relic_gilded_spurs.webp",
+     "fit": "contain"
+    },
+    {
+     "name": "relic slot 1 rank pip 1",
+     "box": [
+      1.0,
+      53.0,
+      18.0,
+      18.0
+     ],
+     "part": "pips",
+     "state": "diamond filled"
+    },
+    {
+     "name": "relic slot 1 rank pip 2",
+     "box": [
+      14.0,
+      53.0,
+      18.0,
+      18.0
+     ],
+     "part": "pips",
+     "state": "diamond filled"
+    },
+    {
+     "name": "relic slot 1 rank pip 3",
+     "box": [
+      27.0,
+      53.0,
+      18.0,
+      18.0
+     ],
+     "part": "pips",
+     "state": "diamond empty"
+    },
+    {
+     "name": "relic slot 1 rank pip 4",
+     "box": [
+      40.0,
+      53.0,
+      18.0,
+      18.0
+     ],
+     "part": "pips",
+     "state": "diamond empty"
+    },
+    {
+     "name": "relic slot 1 rank pip 5",
+     "box": [
+      53.0,
+      53.0,
+      18.0,
+      18.0
+     ],
+     "part": "pips",
+     "state": "diamond empty"
+    }
+   ],
+   "pin": "top_left"
+  },
+  {
+   "name": "relic slot 2",
+   "box": [
+    98.0,
+    207.0,
+    72.0,
+    72.0
+   ],
+   "part": "slot.hud",
+   "children": [
+    {
+     "name": "relic slot 2 art",
+     "box": [
+      6.0,
+      6.0,
+      60.0,
+      60.0
+     ],
+     "picture": "art/cache/relic_whetstone.webp",
+     "fit": "contain"
+    },
+    {
+     "name": "relic slot 2 rank pip 1",
+     "box": [
+      1.0,
+      53.0,
+      18.0,
+      18.0
+     ],
+     "part": "pips",
+     "state": "diamond filled"
+    },
+    {
+     "name": "relic slot 2 rank pip 2",
+     "box": [
+      14.0,
+      53.0,
+      18.0,
+      18.0
+     ],
+     "part": "pips",
+     "state": "diamond empty"
+    },
+    {
+     "name": "relic slot 2 rank pip 3",
+     "box": [
+      27.0,
+      53.0,
+      18.0,
+      18.0
+     ],
+     "part": "pips",
+     "state": "diamond empty"
+    },
+    {
+     "name": "relic slot 2 rank pip 4",
+     "box": [
+      40.0,
+      53.0,
+      18.0,
+      18.0
+     ],
+     "part": "pips",
+     "state": "diamond empty"
+    },
+    {
+     "name": "relic slot 2 rank pip 5",
+     "box": [
+      53.0,
+      53.0,
+      18.0,
+      18.0
+     ],
+     "part": "pips",
+     "state": "diamond empty"
+    }
+   ],
+   "pin": "top_left"
+  },
+  {
+   "name": "relic slot 3",
+   "box": [
+    176.0,
+    207.0,
+    72.0,
+    72.0
+   ],
+   "part": "slot.hud",
+   "pin": "top_left"
+  },
+  {
+   "name": "relic slot 4",
+   "box": [
+    254.0,
+    207.0,
+    72.0,
+    72.0
+   ],
+   "part": "slot.hud",
+   "pin": "top_left"
+  },
+  {
+   "name": "relic slot 5",
+   "box": [
+    332.0,
+    207.0,
+    72.0,
+    72.0
+   ],
+   "part": "slot.hud",
+   "pin": "top_left"
+  },
+  {
+   "name": "relic slot 6",
+   "box": [
+    410.0,
+    207.0,
+    72.0,
+    72.0
+   ],
+   "part": "slot.hud",
+   "pin": "top_left"
+  },
+  {
+   "name": "Pause",
+   "box": [
+    1825.0,
+    61.0,
+    76.0,
+    76.0
+   ],
+   "role": "pause",
+   "part": "button.iconbox.pause",
+   "icon": "icon.pause",
+   "icon_h": 38.0,
+   "pin": "top_right"
+  },
+  {
+   "name": "land rule notice, land 6",
+   "box": [
+    493.0,
+    126.0,
+    785.0,
+    107.0
+   ],
+   "part": "plate.notice",
+   "role": "read",
+   "children": [
+    {
+     "name": "land rule notice, land 6 stud 1",
+     "box": [
+      8.0,
+      51.5,
+      4.0,
+      4.0
+     ],
+     "part": "plate.notice.stud"
+    },
+    {
+     "name": "land rule notice, land 6 stud 2",
+     "box": [
+      773.0,
+      51.5,
+      4.0,
+      4.0
+     ],
+     "part": "plate.notice.stud"
+    },
+    {
+     "name": "land rule notice, land 6 words",
+     "box": [
+      37.5,
+      0.0,
+      710.0,
+      107.0
+     ],
+     "style": "small_bold",
+     "size": 30,
+     "scales": true,
+     "lines": 2,
+     "break": "sentence",
+     "text_key": "run.hud.land_rule_la6"
+    }
+   ],
+   "pin": "top_left"
+  }
+ ],
+ "over_field": true,
+ "notes": [
+  "Layout fixture: values not modelled (LR102, R10): HUD values are the Borderland Keep sample's at 07:42.",
+  "This layout lies over the live field (`over_field`; P2C-141 (e), P2C-151 (c)): in a real window the notice plate hangs from the anchor of the real safe box that the slots it is placed from hang from (`top_left`); the HUD's pieces carry the HUD's own pins. The floor, the crowd, the marks, the knight and the mount bar are the field's: ground, marked `bleed` (P2C-161 (b) and (f), P2C-170 (b) (2)); they take the ground's transform and carry no pin.",
+  "The notice stays 4.5 s in all, once, fades over its last 0.4 s (P2C-143 (l); land_rule_caption_s), and is replaced at once by a boss warning (rule PN).",
+  "Orders to the painters: the floor of lands 2 to 8 as a run sees it (seven floors; the land paintings are tilted views, LR230); the seven land-rule ground marks (drawn flat by code here); a fallen pose for the Cinder Fall carrier (the standing Hellhound is drawn faint)."
+ ]
+}
