@@ -54,9 +54,10 @@ describe('the build\'s slots on the HUD', () => {
       const name = laid.elements.find((el) => el.text_key === 'run.boss.bar_name')!;
       const plate = laid.elements.find((el) => el.name === 'boss name plate')!;
       expect(name.valign).toBe('middle');
-      // The fixed moment's sample (no run standing) is set the same.
-      const sample = bound('boss_bar', layoutFile('boss_bar', 'bar_giant', lay.family), null, core.ui(), true);
-      expect(sample.elements.find((el) => el.text_key === 'run.boss.bar_name')!.valign).toBe('middle');
+      // A screen opened from outside at a fixed moment is its file as it stands: the sample's name is not moved.
+      const file = layoutFile('boss_bar', 'bar_giant', lay.family);
+      expect(bound('boss_bar', file, null, core.ui(), false)).toBe(file);
+      expect(file.elements.find((el) => el.text_key === 'run.boss.bar_name')!.valign).toBeUndefined();
       const HALF = 2;
       const UNIT = 1; // a design unit: the composer's own rounding
       expect(Math.abs(name.box![1]! + name.box![3]! / HALF - (plate.box![1]! + plate.box![3]! / HALF))).toBeLessThan(UNIT);

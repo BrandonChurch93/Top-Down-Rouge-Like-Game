@@ -2,10 +2,14 @@
 //   npm run picks              writes work/PICKS.md
 //   npm run picks -- --check   exits 1 when work/PICKS.md is not what a fresh writing gives
 // A pick is a reading made where the plan or the kit gives no line, or gives two that do not agree.
-// Each is marked in the code by a comment that begins with the word PICK, beside the plan's line it
-// rests on. This tool gathers those comments, with file and line, from src/, bots/, pipeline/ and
-// tests/, so that the manager reads them in one place. It writes no date: the same tree gives the
-// same file.
+// Each is marked in the code by the word PICK where it opens a sentence of a comment, beside the plan's
+// line it rests on: at the comment's start, after a full stop, a semicolon or a colon, or after an
+// opening bracket whose words hold a colon ("(PICK, the line: the reading"). PICKS or PICKs marks a
+// comment that lists several. A line that only names the word is no mark: the word inside a sentence
+// ("the module's PICK of l.280"), a pointer in brackets ("(PICK 2)", "(PICK, see below)"), a heading
+// over the marks that follow (its words end in a colon), a name of the code (PICKUP), a test's name.
+// This tool gathers the marked comments, with file and line, from src/, bots/, pipeline/ and tests/,
+// so that the manager reads them in one place. It writes no date: the same tree gives the same file.
 import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -13,8 +17,11 @@ import { fileURLToPath } from 'node:url';
 // ---------------------------------------------------------------------------------------------
 // Pure parts (tests/tools/picks.test.ts).
 
-/** A comment that begins with the word PICK: after "//", after the opening of a block, or after a block's "*". */
-const START = /(?:\/\/|\/\*\*?|^\s*\*)\s*(PICK(?![A-Za-z_]).*)$/;
+/**
+ * The word where it opens a sentence of a comment: at the comment's start, after a comment's opening
+ * mark, after the end of a sentence, or after an opening bracket. Never a part of a longer word.
+ */
+const MARK = /(^\s*|\/\/\s*|\/\*\*?\s*|[.;:!?]\s+|\()(PICK[Ss]?)(?![A-Za-z_])/g;
 /** A line that is nothing but comment: "// ..." or the " * ..." of a block. */
 const COMMENT_LINE = /^\s*(?:\/\/|\*(?!\/))\s?(.*)$/;
 
@@ -23,30 +30,77 @@ function clean(s) {
   return s.replace(/\*\/\s*$/, '').trim();
 }
 
+/** The column at which a line's comment begins (after "//", a block's opening, or a block's "*"); -1 where it holds none. */
+function commentStart(line) {
+  const star = /^\s*\*(?!\/)/.exec(line);
+  if (star) return star[0].length;
+  const a = line.indexOf('//');
+  const b = line.indexOf('/*');
+  if (a < 0 && b < 0) return -1;
+  if (b >= 0 && (a < 0 || b < a)) return b + (line.startsWith('/**', b) ? 3 : 2);
+  return a + 2;
+}
+
+/** Every mark of a text in its order: the line (from 0) and the column of the word. */
+function findMarks(lines, starts) {
+  const marks = [];
+  for (let i = 0; i < lines.length; i += 1) {
+    if (starts[i] < 0) continue;
+    const c = lines[i].slice(starts[i]);
+    MARK.lastIndex = 0;
+    for (let m = MARK.exec(c); m !== null; m = MARK.exec(c)) {
+      const after = c.slice(m.index + m[0].length);
+      if (m[1] === '(') {
+        // In brackets: a pick holds its reading after a colon; "(PICK 2)" and "(PICK, see below)" only point at one.
+        const close = after.indexOf(')');
+        if (!(close < 0 ? after : after.slice(0, close)).includes(':')) continue;
+      }
+      marks.push({ line: i, col: starts[i] + m.index + m[1].length });
+    }
+  }
+  return marks;
+}
+
 /**
  * Every pick of one file's text: the line the mark stands on (counted from 1) and the comment's words
  * from the mark to the comment's end, to an empty comment line, or to the next mark, as one line.
+ * Where the next mark stands in the middle of a line, the words before it on that line are taken only
+ * if this pick's sentence is still running (else they open the next).
  * @param {string} text
  * @returns {{ line: number, words: string }[]}
  */
 export function findPicks(text) {
   const lines = text.split('\n');
+  const starts = lines.map(commentStart);
+  const marks = findMarks(lines, starts);
   const out = [];
-  for (let i = 0; i < lines.length; i += 1) {
-    const m = START.exec(lines[i]);
-    if (!m) continue;
-    const parts = [clean(m[1])];
-    let closed = /\*\/\s*$/.test(lines[i]);
-    for (let j = i + 1; !closed && j < lines.length; j += 1) {
-      if (START.test(lines[j])) break;
-      const c = COMMENT_LINE.exec(lines[j]);
-      if (!c) break;
-      const words = clean(c[1]);
-      if (words === '' || words.startsWith('@')) break;
-      parts.push(words);
-      closed = /\*\/\s*$/.test(lines[j]);
+  for (let k = 0; k < marks.length; k += 1) {
+    const { line: i, col } = marks[k];
+    const next = marks[k + 1];
+    const upTo = (j) => clean(lines[j].slice(j === i ? col : starts[j], next.col).replace(/\(\s*$/, ''));
+    const parts = [];
+    if (next && next.line === i) parts.push(upTo(i));
+    else {
+      parts.push(clean(lines[i].slice(col)));
+      let closed = /\*\/\s*$/.test(lines[i]);
+      for (let j = i + 1; !closed && j < lines.length; j += 1) {
+        const c = COMMENT_LINE.exec(lines[j]);
+        if (!c) break;
+        if (next && next.line === j) {
+          // The words before the next mark on its line are this pick's only where its sentence still runs.
+          const before = /[.!?]["'`)\]]*$/.test(parts[parts.length - 1]) ? '' : upTo(j);
+          if (before !== '') parts.push(before);
+          break;
+        }
+        const words = clean(c[1]);
+        if (words === '' || words.startsWith('@')) break;
+        parts.push(words);
+        closed = /\*\/\s*$/.test(lines[j]);
+      }
     }
-    out.push({ line: i + 1, words: parts.join(' ').replace(/\s+/g, ' ') });
+    const words = parts.join(' ').replace(/\s+/g, ' ').trim();
+    if (words.endsWith(':')) continue; // a heading over the marks that follow
+    out.push({ line: i + 1, words });
   }
   return out;
 }
@@ -80,7 +134,7 @@ export function render(files) {
   out.push('# Every pick of the build');
   out.push('');
   out.push(
-    'Made by `npm run picks` from the comments that begin with the word `PICK` in `src/`, `bots/`, `pipeline/` and `tests/`. ' +
+    'Made by `npm run picks` from the comments of `src/`, `bots/`, `pipeline/` and `tests/` in which the word `PICK` opens a sentence (a line that only names the word is left out). ' +
       'A pick is a reading made where the plan or the kit gives no line, or gives two that do not agree; it stands in the code beside the line it rests on. ' +
       'Each line below is the comment as written, with its file and line. Do not edit this file by hand: mend the comment and run the command.',
   );
@@ -103,6 +157,8 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const FOLDERS = ['src', 'bots', 'pipeline', 'tests'];
 const KINDS = /\.(ts|tsx|mts|mjs|js)$/;
 const SKIP = new Set(['node_modules', 'out', 'dist', 'layouts']);
+/** This tool's own test: its strings hold comments made up for the test, not picks of the build. */
+const SAMPLES = new Set(['tests/tools/picks.test.ts']);
 export const PICKS_FILE = 'work/PICKS.md';
 
 function walk(dir, found) {
@@ -124,6 +180,7 @@ function gather() {
     walk(dir, found);
     for (const full of found) {
       const path = full.slice(ROOT.length + 1).split('\\').join('/');
+      if (SAMPLES.has(path)) continue;
       files.push({ path, picks: findPicks(readFileSync(full, 'utf8')) });
     }
   }

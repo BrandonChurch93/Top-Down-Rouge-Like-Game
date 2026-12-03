@@ -11,7 +11,8 @@ export const screens = ['boss_bar'] as const;
 export const bind: Binder = (elements, { state }) => {
   // The name stands in the middle of its box, which is the middle of its plate: where the composed box holds
   // two lines (the iPad, the upright phone) and begins above the plate, a name of one line set at the box's
-  // top would sit on the plate's top edge. The fixed moment's sample is set the same.
+  // top would sit on the plate's top edge. A screen opened from outside at a fixed moment is its file as
+  // it stands (src/ui/bound.ts), so the sample's name there stays where the composed layout sets it.
   for (const el of byKey(elements, 'run.boss.bar_name')) el.valign = 'middle';
   if (state === null) return;
   hudKeys(elements);
