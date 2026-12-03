@@ -133,6 +133,18 @@ export function tickWithWall(f: BossFixture): void {
   tick(f);
 }
 
+/**
+ * A tick for a fixture made with the real rider in which the boss's marks can land on him: steps 5 and 6
+ * (tickWithWall), then step 10, the rider's own takeHits. The test keeps him alive: after the step his health
+ * is his own full health again (no number of the game), so a long ride counts every hit that lands
+ * (`riderHit` of the events).
+ */
+export function tickWithHits(f: BossFixture): void {
+  tickWithWall(f);
+  rider.takeHits(f.state, f.ctx);
+  f.state.rider.hp = f.state.rider.maxHp;
+}
+
 // ---------------------------------------------------------------------------------------------------
 // The expected numbers, read from the data and the plan
 

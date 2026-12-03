@@ -4,7 +4,7 @@
 import { describe, expect, it } from 'vitest';
 import type { AnyShape, Enemy, Hazard, Shape, Solid, Vec } from '../../../../src/sim/contract/index';
 import { lordOf } from '../../../../src/sim/boss/lords/index';
-import { answerable, lordOwn, wayOut } from '../../../../src/sim/boss/lords/frame';
+import { answerable, lordOwn, ridesOn, wayOut } from '../../../../src/sim/boss/lords/frame';
 import type { CardCtx, LordCard } from '../../../../src/sim/boss/lords/frame';
 import { NEAR, at, enter, events, hazards, hit, inside, kit, lordBody, lordFixture, own, radians, rideTo, tick, toPhase, until, view } from './helpers';
 import type { LordFixture } from './helpers';
@@ -871,6 +871,137 @@ describe('D7 Pillars of the Last Door', () => {
     expect(own(g)).toMatchObject({ card: 'D4', fallback: true, step: 'recovery' });
     expect(hazards(g)).toHaveLength(0);
     expect(of(g, 'D7')).toHaveLength(0);
+  });
+
+  describe('"or a validated route during the harmless pivot" (l.363; l.369, "cross into the second corridor during the pause")', () => {
+    /** The seconds of the pause: from the first pair's end to the second's start, as the plan's Strike has them. */
+    const pauseS = (): number => secondFromS! - firstToS!;
+    /** The set laid about the middle of the ring's free floor, then the rider put elsewhere by hand. */
+    function laidThenAt(where: (c: CardCtx, point: Vec) => Vec, solids: (c: CardCtx, point: Vec) => Solid[] = () => []): { f: LordFixture; c: CardCtx; card: LordCard; point: Vec } {
+      const { f, c, card, fits } = asked((g, h) => rideTo(h, at(g.fight.ring!, g.own.aim + QUARTER, g.body.radius + g.kit.wayOutClearL)));
+      expect(fits).toBe(true);
+      const point = pointOf(c);
+      expect(point).toEqual({ x: f.state.rider.pos.x, y: f.state.rider.pos.y });
+      f.state.field.solids = solids(c, point);
+      const to = where(c, point);
+      f.state.rider.pos.x = to.x;
+      f.state.rider.pos.y = to.y;
+      return { f, c, card, point };
+    }
+    /** How far he rides in the pause, and the half of the clear disk. */
+    const pauseRide = (c: CardCtx): number => pauseS() * c.kit.rideLs;
+    const half = (c: CardCtx): number => c.kit.wayOutClearL / 2;
+    /** The card's first way out with a tell of no ride: the intersection, by the frame's check over all four lines. */
+    const first = (f: LordFixture, c: CardCtx, card: LordCard): boolean => wayOut(c, hazards(f).map((h) => h.shape), noRide(c), (p) => card.refuge!(c, p), card.places!(c));
+
+    it('the pause is the plan\'s, and a knight rides farther in it than the clear disk\'s half: the route is a ride and no standing still', () => {
+      const { c } = laidThenAt((_c, point) => point);
+      expect(pauseS()).toBeGreaterThan(0);
+      expect(pauseRide(c)).toBeGreaterThan(half(c) * 2);
+    });
+
+    it('a rider in the first corridor, out of reach of the intersection in the tell, who reaches it in the pause: the layout stands', () => {
+      const { f, c, card } = laidThenAt((g, point) => at(point, g.own.aim, pauseRide(g) - NEAR));
+      expect(first(f, c, card)).toBe(false);
+      expect(card.orElse!(c, noRide(c), [])).toBe(true);
+      // The frame asks the second where the first is not there, and keeps the place it found: his own, on the
+      // first corridor's middle line.
+      const firstLoop = c.own.plainTells;
+      c.own.plainTells = true;
+      const tellS = card.tellS;
+      (card as { tellS: number }).tellS = noRide(c);
+      expect(answerable(c, card)).toBe(true);
+      expect(c.own.way!.place).toEqual({ x: f.state.rider.pos.x, y: f.state.rider.pos.y });
+      (card as { tellS: number }).tellS = tellS;
+      c.own.plainTells = firstLoop;
+    });
+
+    it('the other way along the corridor too; and from under a line of the second pair, which is dark until the pause is over', () => {
+      const back = laidThenAt((g, point) => at(point, g.own.aim + Math.PI, pauseRide(g) - NEAR));
+      expect(back.card.orElse!(back.c, noRide(back.c), [])).toBe(true);
+      const under = laidThenAt((g, point) => at(point, g.own.aim, corridor! / 2 + wide! / 2));
+      expect(parts(under.f, 'second').some((h) => inside(h.shape, under.f.state.rider.pos))).toBe(true);
+      expect(first(under.f, under.c, under.card)).toBe(false);
+      expect(under.card.orElse!(under.c, noRide(under.c), [])).toBe(true);
+    });
+
+    it('too far along the corridor for the pause: no route, though the place is clear of the first pair', () => {
+      const { f, c, card } = laidThenAt((g, point) => at(point, g.own.aim, pauseRide(g) + half(g) * 2));
+      expect(parts(f, 'first').some((h) => inside(h.shape, f.state.rider.pos))).toBe(false);
+      expect(far(f.state.rider.pos, c.fight.ring!)).toBeLessThan(c.fight.ring!.r - half(c));
+      expect(card.orElse!(c, noRide(c), [])).toBe(false);
+      // With the whole tell to ride in he reaches the intersection itself: the first way out.
+      expect(answerable(c, card)).toBe(true);
+    });
+
+    it('a rider under a line of the first pair with no time to leave it: no route', () => {
+      const { f, c, card } = laidThenAt((g, point) => at(point, g.own.aim + QUARTER, corridor! / 2 + wide! / 2));
+      expect(parts(f, 'first').some((h) => inside(h.shape, f.state.rider.pos))).toBe(true);
+      expect(card.orElse!(c, noRide(c), [])).toBe(false);
+    });
+
+    it('a solid across the corridor between him and the intersection, wall to wall of the two lines: no route in the pause; with it gone, the route', () => {
+      const wall = (g: CardCtx, point: Vec): Solid[] => {
+        // Disks side by side across the first corridor and both its lines, half way to the rider.
+        const mid = at(point, g.own.aim, pauseRide(g) / 2);
+        const r = g.ctx.data.number('rider_body_radius_L') / 4;
+        const n = Math.ceil((corridor! / 2 + wide!) / r) + 1;
+        return range(-n, n + 1).map((i) => solid(100 + i + n, at(mid, g.own.aim + QUARTER, i * r).x, at(mid, g.own.aim + QUARTER, i * r).y, r));
+      };
+      const shut = laidThenAt((g, point) => at(point, g.own.aim, pauseRide(g) - NEAR), wall);
+      // The solid is far enough from both ends for a clear disk to fit at each: his own place counts for the
+      // first ride and the intersection for the second. What fails is the ride between them.
+      expect(wayOut(shut.c, parts(shut.f, 'first').map((h) => h.shape), noRide(shut.c))).toBe(true);
+      expect(ridesOn(shut.c, shut.point, shut.point, parts(shut.f, 'second').map((h) => h.shape), 0)).toBe(true);
+      expect(shut.card.orElse!(shut.c, noRide(shut.c), [])).toBe(false);
+      shut.f.state.field.solids = [];
+      expect(shut.card.orElse!(shut.c, noRide(shut.c), [])).toBe(true);
+    });
+
+    it('a mark a card before left live counts in both rides: one over the intersection shuts the route, and one over his own place', () => {
+      const { f, c, card, point } = laidThenAt((g, pt) => at(pt, g.own.aim, pauseRide(g) - NEAR));
+      const over = (p: Vec): AnyShape => ({ kind: 'circle', x: p.x, y: p.y, r: half(c) });
+      expect(card.orElse!(c, noRide(c), [over(point)])).toBe(false);
+      expect(card.orElse!(c, noRide(c), [over(f.state.rider.pos)])).toBe(false);
+      expect(card.orElse!(c, noRide(c), [])).toBe(true);
+    });
+
+    it('a rider off the corridor\'s middle line, where no clear disk fits: the foot of his place on the line is tried, and the set\'s own bearing is kept whatever his aim does after', () => {
+      const { f, c, card } = laidThenAt((g, pt) => at(at(pt, g.own.aim, pauseRide(g) - NEAR), g.own.aim + QUARTER, half(g) / 2));
+      expect(parts(f, 'first').some((h) => inside(h.shape, f.state.rider.pos))).toBe(false);
+      // His own place does not count: the corridor is as wide as the gap with no margin.
+      expect(wayOut(c, parts(f, 'first').map((h) => h.shape), noRide(c))).toBe(false);
+      expect(card.orElse!(c, noRide(c), [])).toBe(true);
+      c.own.aim += 1;
+      expect(card.orElse!(c, noRide(c), [])).toBe(true);
+    });
+
+    it('ridesOn: the distance between the two middles at his plain speed, no read time taken off; a place that does not count is none', () => {
+      const { f, c, point } = laidThenAt((_g, pt) => pt);
+      const second = parts(f, 'second').map((h) => h.shape);
+      const from = (d: number): Vec => at(point, c.own.aim, d);
+      expect(ridesOn(c, from(pauseRide(c)), point, second, pauseS())).toBe(true);
+      expect(ridesOn(c, from(pauseRide(c) + NEAR), point, second, pauseS())).toBe(false);
+      expect(ridesOn(c, from(NEAR), point, second, 0)).toBe(false);
+      expect(ridesOn(c, point, point, second, 0)).toBe(true);
+      // Under a line of the second pair: no place of a route, however near.
+      const under = from(corridor! / 2 + wide! / 2);
+      expect(ridesOn(c, point, under, second, pauseS())).toBe(false);
+    });
+
+    it('the first way is asked first and the second not at all where it holds; a card with no second way is asked for none', () => {
+      const { c, card } = laidThenAt((_g, pt) => pt);
+      let asks = 0;
+      const orElse = card.orElse!;
+      (card as { orElse?: LordCard['orElse'] }).orElse = (...args) => {
+        asks += 1;
+        return orElse.apply(card, args);
+      };
+      expect(answerable(c, card)).toBe(true);
+      expect(asks).toBe(0);
+      (card as { orElse?: LordCard['orElse'] }).orElse = orElse;
+      expect(c.lord.cards['D4']!.orElse).toBeUndefined();
+    });
   });
 
   it('hurts a rider in a line of the first pair once, as a Crushing hit; one in a line of the second pair alone at its beat; one who stays in the intersection rides free', () => {

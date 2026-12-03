@@ -298,7 +298,8 @@ export function show(elements: LayoutElement[], view: StoreView, sibling: (momen
   }
 
   // The turn: a figure turned from its front shows the composed stand-in of `preview_turned`; at the front, the picture of the thing picked.
-  const back = showTurn(elements, turnOf(view), sibling, momentOf(view));
+  // A weapon stands in the medallion and is no figure: a turn kept from a look's tab is not shown on it.
+  const back = showTurn(elements, view.tab === FOUND_TAB ? 0 : turnOf(view), sibling, momentOf(view));
   if (back !== null && picked !== undefined && back.picture !== undefined) { const of = back.name.slice(TURNED.art.length); back.picture = back.picture.replace(of, picked.id); back.name = `${TURNED.art}${picked.id}`; }
 
   // The foot: BUY alive or dead with its reason, or why the thing is not for sale.
@@ -407,12 +408,14 @@ export function viewOf(account: Kept, was?: StoreView): StoreView {
 /**
  * A press. A tab opens its stock on its first thing; a tile picks its thing; BUY opens the purchase prompt
  * over the Store (`with` the prompt's view) and takes no press unless the thing picked is for sale and the
- * wallet pays it.
+ * wallet pays it. An arrow turns the figure on the plinth; on the weapons' tab, where the medallion stands
+ * and no arrow is composed, a turn takes no press (the planning's module lays the medallion for a weapon:
+ * research/round7/compose/screens/store.py, `lay_preview`).
  */
 export function press(view: StoreView, control: string): Step<StoreView> | null {
   if (control === BUY) return formOf(view) === 'buy' ? { kind: 'open', view, screen: OPENS.buy, with: { over: 'store', store: view } } : null;
   const turnedTo = turnView(view, control);
-  if (turnedTo !== null) return { kind: 'stay', view: turnedTo };
+  if (turnedTo !== null) return view.tab === FOUND_TAB ? null : { kind: 'stay', view: turnedTo };
   const tab = TABS.find((t) => tabControl(t) === control);
   if (tab !== undefined) return { kind: 'stay', view: tab === view.tab ? view : { ...view, tab, picked: null } };
   const item = stockOf(view).find((i) => tileControl(i.id) === control);

@@ -1,0 +1,19 @@
+A sprite sheet of three game objects, cut-outs on a fully transparent background: three ruined square stone pillars of an old keep's courtyard, in one row with wide clear empty space between them, none touching another, all seen from the front and steeply from above exactly as the objects of picture 2 are seen, all three standing on the same low square plinth of one step, the plinth the same width in all three.
+
+Each pillar is built of many small stone blocks, as small as the blocks of the broken pillar at the left of picture 2 (four or five blocks to a side of the shaft, not two), and the shaft is narrower than the plinth. The three are unlike at a glance by their height and their outline:
+
+Left: the whole pillar, about one and a half times as tall as its plinth is wide, with a plain flat capstone, its edges chipped, moss on the capstone.
+
+Middle: the same pillar with its top broken off unevenly at about two thirds of that height, a jagged slanting break with the small blocks showing, moss in the break.
+
+Right: a stub of the same pillar only half that height, broken off roughly level, with one or two fallen blocks lying on the plinth itself against the foot of the shaft, not beside the plinth and not on the ground.
+
+The stone is the stone of the ruins in picture 1: warm, sun-yellowed ochre and tan with grey-brown shade, old and weathered, stained and mottled, chipped corners and edges, moss in the joints and on the tops, dark gaps between the blocks. It is not pale, not clean, not new.
+
+The foot: no ring, no skirt, no wreath and no mat of leaves round the plinth. The plinth's stone edge stands bare and is broken only here and there by a few separate upright tufts of grass that overlap its lowest edge, and by two or three small yellow or violet flowers, as the ruins of picture 1 stand in their grass; most of the plinth's lower edge is bare stone. Nothing more of the ground: no floor, no earth patch, no stones lying apart, no shadow under or beside anything; the game lays the ground and the shadows itself.
+
+The outline: the same thin dark outline as round the objects of picture 2, no heavier, the same weight all round.
+
+Style and finish: the hand-painted game art of picture 1 and picture 2: rich painterly colour, hand-brushed rather than clean, so that each still reads when it is drawn only 90 pixels wide. Light from the upper left.
+
+No letters, no numbers, no runes, no symbols, no emblems, no banner, no torch, no ivy curtain, no red, no crimson, no orange-red, no magenta, no pink, no flame, no glow, no light rays, no shadow, no people, no animals, no frame, no border, no background colour, no text.
