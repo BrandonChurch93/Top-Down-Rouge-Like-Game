@@ -111,6 +111,18 @@ export interface Host {
    */
   follow?(e: Enemy, init: Omit<Hazard, 'id'>): Hazard | null;
   /**
+   * A follow-up of several hazards that are ONE instance of their rule (l.523: "For casts that create
+   * several marks, the cap counts the cast"; Shatter Shards' three rays, l.572): as `follow`, with one place
+   * of the land, held by the first of them, and the way out asked once with all of them on the ground. The
+   * hazards as laid, in the order given; null, and none laid, when the place or the way out says no.
+   */
+  cast?(e: Enemy, inits: readonly Omit<Hazard, 'id'>[]): Hazard[] | null;
+  /**
+   * A carrier's authored attack ended (LandRule.ended): said by a hand of its own file where its card's
+   * last strike is over, and passed by the module to every land rule of its list.
+   */
+  ended?(e: Enemy, end: RuleEnd): void;
+  /**
    * The place is given back: said by a hand with `places` on the tick the last possible damage of the card
    * is over; twice does nothing. The module gives it back itself when the body is gone, and for every body
    * of a hand without `places` by its own rule (the stage, the hazards that can still hurt, `keeps`).
@@ -211,3 +223,44 @@ export interface Hand {
    */
   places?: true;
 }
+
+/** Where and how a body's authored attack ended, as a land rule is told of it (LandRule.ended). */
+export interface RuleEnd {
+  /**
+   * The ground point the attack ended at: the stopped feet of a rush (Cut-in, Ram), the tip of a standing
+   * cone (Hook, Shield Shove), the far face of a Shell Snap, the tip of a shot where it stopped (of a fan
+   * the centre ray's), the centre of a live Lit Fuse blast.
+   */
+  at: Vec;
+  /** The attack's bearing as it was locked, a unit vector. */
+  dir: Vec;
+  /** The heading of the attack's card, as the data's tables are read by it. */
+  card: string;
+  /** True for a rush that a solid or a root stopped short of its lane's end. */
+  blocked: boolean;
+}
+
+/**
+ * A land rule that lives in a file of its own (ENEMIES-behaviours.md l.502 to l.535), as the module's list
+ * of them (rules.ts) calls it. A rule tests its carrier itself (the three bodies of its row, regular or
+ * elite), lays its effects through landrule.ts (layRule: the cap, the site, the place, the way out, the
+ * site's rest) and writes no line of another file.
+ */
+export interface LandRule {
+  /** The rule's name, as its hazards carry it in `attack` and `own.rule`. */
+  rule: string;
+  /**
+   * A body's authored attack ended, once for each completed sequence (of a linked pair the last completed
+   * movement alone; never a cancelled one, never a shot that went with its shooter, never a Dead Fuse).
+   * Every body of the module is passed: the rule answers for its own carriers.
+   */
+  ended?(state: State, ctx: Ctx, host: Host, e: Enemy, end: RuleEnd): void;
+  /**
+   * A body was killed (by the rider, or by another body's strike), after it let its own hazards go: never
+   * on a clear, a despawn or a helper's removal.
+   */
+  died?(state: State, ctx: Ctx, host: Host, e: Enemy): void;
+  /** Once a tick, before any body thinks, beside the hands' own tick; whether bodies stand or none. */
+  tick?(state: State, ctx: Ctx, host: Host): void;
+}
+

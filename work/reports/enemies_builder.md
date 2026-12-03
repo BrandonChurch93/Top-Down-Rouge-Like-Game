@@ -1,5 +1,81 @@
 # Report of /root/enemies_builder (D), newest on top
 
+## Dec 3, 2026, 9:45 AM MT. ENEMIES 12: the frame for the land rules in files of their own
+
+The lead's words of 9:21, 9:22, 9:26 and 9:30 AM MT: the rules of lands 4 and 5 are L1's (/root/lords_builder:
+Sand Ridges, Shatter Shards), of lands 7 and 8 L2's (/root/sample_mapper: Fae Glamour, Geometric Formation);
+the frame, Briar Snags, Cinder Fall and Lingering Bile are mine; every call in a file of mine is placed by
+me, in this rev. On ENEMIES 11 0b509643. MANIFEST not moved.
+
+**What it holds**
+
+- src/sim/enemies/frame.ts: `LandRule { rule; ended?; died?; tick? }`, `RuleEnd { at, dir, card, blocked }`,
+  `Host.cast?(e, inits)` (a follow-up of several hazards, one place, one asking), `Host.ended?(e, end)` (a
+  hand says its card's last strike is over; the module passes it to the list).
+- src/sim/enemies/rules.ts: `RULES = [ridges, shards, glamour, formation]` (the plan's order of lands),
+  `rulesEnded`, `rulesDied`, `rulesTick`, `anyRuleEnds`.
+- STUBS, each its builder's own from now on: src/sim/enemies/ridges.ts, shards.ts, glamour.ts, formation.ts
+  (a LandRule with its name read off its card's heading, no call), and tests/sim/enemies/ridges.m9.ts,
+  shards.m9.ts, glamour.m9.ts, formation.m9.ts (`M9_ROWS`, empty), read by m9.test.ts.
+- tests/sim/enemies/m9-row.ts: `M9Row` (as the rows of m9.test.ts were; one field more, `play?: () => M9Laid`,
+  for a rule that rides a hand's card or needs a scene of its own), `M9Laid`, `none`, `watch(bed, e, attack)`
+  (the count m9.test.ts makes of a body's hazards in the real module). m9.test.ts reads it; its line is
+  unchanged: with a ground mark 24 (the list's 24), without 8 (the list's 8), 32 cards played, 0 not built.
+- THE CALLS, all in files of mine:
+  - `ended`: index.ts (`cardEnded`: a Hook's or a Shield Shove's fan tip, a Cut-in's stopped feet; of a pair
+    the last completed movement alone, the first when no second follows, told at that recovery's end; a
+    rush a solid or a root stopped is `blocked`), skirmisher.ts (`shotsEnded`, from the module's cleanUp
+    before the spent leave: a shot's tip and its own bearing, of a fan the centre ray alone, never a shot
+    whose shooter is gone; a Toad's glob under the Toad's card), sapper.ts (a live blast's centre, before
+    the Sapper leaves; never a Dead Fuse), splitter.ts (the Shell Snap's far face), charger.ts (the Ram's
+    stopped feet; an elite's return, or its first leg at that recovery's end when no return follows;
+    `blocked` for a leg a solid or a root stopped).
+  - `died`: index.ts, in `kill` and in `fall` when another body's strike killed it, beside Cinder Fall;
+    never from `remove` or `perish`.
+  - `tick`: index.ts `move`, after the hands' tick and before any body thinks.
+- src/sim/enemies/landrule.ts:
+  - `layRule(state, ctx, host, e, capSetting, inits)`: the cap, the site of every shape, the place and the
+    way out (Host.follow for one, Host.cast for several), then the rest of each shape's site. It writes
+    `own.rule` on all, `own.place` on the first, and for a cast `own.cast` (the first's number) on all and
+    `own.part` on all but the first. `layEffect` (the snag, the pulse) goes through it.
+  - `ruleInPlay` counts a cast once for as long as any of its hazards stands (l.523, l.572).
+  - `siteFree(state, shape)`: a disk, a capsule or a box, read as disks (`disksOf`); a rest carries its
+    footprint in `own.site` (it was own.sx, sy, sr) and `own.of`, the number of the effect it rests for.
+  - `restSite`, `onFloor`, `inView`, `carries` exported.
+- index.ts `followUp` takes the cast; a refused cast is taken off whole.
+
+**MEASURED** (Dec 3, 2026, 9:45 AM MT, on this tree)
+
+- `npx tsc --noEmit`: exit 0.
+- Focused set (tests/sim/enemies, tests/sim/director, tests/engine-math.test.ts, tests/no-clock.test.ts):
+  78 files, 1,124 passed, 0 failed, 0 skipped.
+- tests/sim/enemies/land-frame.test.ts: 23 tests, all passed.
+- Rule-offs (/tmp/mut15.py: each a one-line change of the source, then land-frame, briar-snags,
+  cinder-fall and m9): 79 red of 80. The one green: `b.used += 1` of followUp taken out (a line of ENEMIES
+  10, not of this rev: outside the module's move the book is opened anew at each asking, so no test of a
+  hazard laid by hand reads it; UNMEASURED within one tick of the module).
+
+**PICKS** (2 new lines of PICK in landrule.ts; 94 lines in 18 files)
+
+- `disksOf`: a rule's footprint is read as disks (a capsule a chain of its own disks no farther apart than
+  its radius; a box the chain of its half width and its four corners): thin slivers of a long shape's
+  edge between two disks are unread. To undo: an exact test of two shapes.
+- `inView` (moved from cinderFall, now shared): visible = not the whole of the disk outside the camera
+  rectangle.
+
+**NOT RUN**: whole `npm test`, `npm run build` (the trial's; the lead's word of 9:26 AM MT: the frame's rev
+may be handed with focused tests alone).
+
+**NOT DONE**
+
+- The calls L2 asked for at 9:34 AM MT are NOT in this rev (ENEMIES 13): the aim of a Skirmisher's shot and
+  of a Charger's first leg through a rule (`gridAim`), the gate and the start of a carrier's first card
+  (`glamourGate`, `glamourStart`, no touch and the place kept while the step runs), the march at the top of
+  the Swarmer's think (`marchFile`).
+- A hazard key that tells the rider's way out "this neutral shape will be a solid" (L1's ridge in its
+  tell): none in the contract; the rider's code reads `effect: 'slow'` alone as a solid for the widths.
+- Lingering Bile's two other carriers (LA3), next after ENEMIES 13.
+
 ## Dec 3, 2026, 9:24 AM MT. ENEMIES 11: Cinder Fall, the land rule of LA6; main d2f4fe5b merged
 
 The lead's word of 9:13 AM MT ("T30 LANDED ... merge origin/main"; "Cinder Fall next, its own rev: yes").

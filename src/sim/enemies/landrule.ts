@@ -7,7 +7,7 @@
 // A follow-up is a hazard of its own, laid by the body that carries the rule and outliving it (l.517: "Drop
 // pending or live land effects on an arena boundary or stage end, not merely because their source gets hit").
 import { addHazard } from '../contract/index';
-import type { Ctx, Enemy, Hazard, State, Vec } from '../contract/index';
+import type { AnyShape, Ctx, Enemy, Hazard, JsonObject, State, Vec } from '../contract/index';
 import { eliteAttackNumber, enemyCardNumber } from '../../data/index';
 import type { SettingName } from '../../data/index';
 import { measure, rosterBody } from './bodies';
@@ -58,11 +58,45 @@ export function ruleCap(state: State, ctx: Ctx, setting: SettingName): number {
 /** True for a rule's effect that is pending or live (no rest of a site, nothing spent). */
 const stands = (h: Hazard, rule: string): boolean => h.own['rule'] === rule && h.own['rest'] !== true && h.phase !== 'spent';
 
-/** The instances of a rule in play: "Count previews and live snags" (l.539). */
+/**
+ * The instances of a rule in play: "Count previews and live snags" (l.539). The hazards of one cast are one
+ * instance for as long as any of them stands (l.523, "For casts that create several marks, the cap counts
+ * the cast"; l.572, "Count all three previewed or live rays together"): each carries the cast's number.
+ */
 export function ruleInPlay(state: State, rule: string): number {
-  let n = 0;
-  for (const h of state.hazards) if (stands(h, rule)) n += 1;
-  return n;
+  const casts = new Set<number>();
+  for (const h of state.hazards) if (stands(h, rule)) casts.add(typeof h.own['cast'] === 'number' ? h.own['cast'] : h.id);
+  return casts.size;
+}
+
+/**
+ * The disks a rule's footprint is read by: a disk is itself; a capsule is a chain of its own disks along its
+ * middle line, no farther apart than its radius; a box (a middle, a half length as a vector, a half width
+ * across) is the chain of disks of its half width along its middle line, and its four corners as points.
+ * PICK (l.519, "may not overlap another pending or live rule footprint", names no test of two shapes, and
+ * the module holds a test of a shape against a disk alone): the chain leaves thin slivers of a long shape's
+ * edge, between two of its disks, unread. To undo: an exact test of two shapes here.
+ */
+function disksOf(shape: AnyShape): { x: number; y: number; r: number }[] {
+  if (shape.kind === 'circle') return [{ x: shape.x, y: shape.y, r: shape.r }];
+  const chain = (x0: number, y0: number, x1: number, y1: number, r: number): { x: number; y: number; r: number }[] => {
+    const len = Math.sqrt((x1 - x0) * (x1 - x0) + (y1 - y0) * (y1 - y0));
+    const steps = r > 0 ? Math.ceil(len / r) : 0;
+    const out = [{ x: x0, y: y0, r }];
+    for (let i = 1; i <= steps; i++) out.push({ x: x0 + (x1 - x0) * i / steps, y: y0 + (y1 - y0) * i / steps, r });
+    return out;
+  };
+  if (shape.kind === 'capsule') return chain(shape.x0, shape.y0, shape.x1, shape.y1, shape.r);
+  if (shape.kind === 'box') {
+    const half = Math.sqrt(shape.hx * shape.hx + shape.hy * shape.hy);
+    const ux = half > 0 ? shape.hx / half : 1;
+    const uy = half > 0 ? shape.hy / half : 0;
+    const inner = Math.max(half - shape.w, 0);
+    const out = chain(shape.x - ux * inner, shape.y - uy * inner, shape.x + ux * inner, shape.y + uy * inner, Math.min(shape.w, half));
+    for (const a of [-1, 1]) for (const b of [-1, 1]) out.push({ x: shape.x + a * shape.hx - b * uy * shape.w, y: shape.y + a * shape.hy + b * ux * shape.w, r: 0 });
+    return out;
+  }
+  throw new Error(`A land rule's footprint is a disk, a capsule or a box, not a ${shape.kind}`);
 }
 
 /**
@@ -74,15 +108,18 @@ export function ruleInPlay(state: State, rule: string): number {
  *  - "or obscure another mark": no mark of an attack in its tell meets it.
  * PICK (l.519, "obscure another mark", names no measure): a mark is obscured where the two shapes meet. To
  * undo: the last test below.
+ * The footprint asked for: a disk, a capsule or a box (disksOf).
  */
-export function siteFree(state: State, at: Vec, r: number): boolean {
+export function siteFree(state: State, shape: AnyShape): boolean {
+  const disks = disksOf(shape);
+  const meets = (other: AnyShape): boolean => disks.some((d) => shapeTouches(other, d, d.r));
   for (const h of state.hazards) {
     if (h.owner !== 'enemies' || h.phase === 'spent') continue;
     if (typeof h.own['rule'] === 'string') {
       if (h.own['rest'] === true) {
-        if (shapeTouches({ kind: 'circle', x: h.own['sx'] as number, y: h.own['sy'] as number, r: h.own['sr'] as number }, at, r)) return false;
-      } else if (shapeTouches(h.shape, at, r)) return false;
-    } else if (h.phase === 'tell' && h.effect === undefined && shapeTouches(h.shape, at, r)) return false;
+        if (meets(h.own['site'] as unknown as AnyShape)) return false;
+      } else if (meets(h.shape)) return false;
+    } else if (h.phase === 'tell' && h.effect === undefined && meets(h.shape)) return false;
   }
   return true;
 }
@@ -95,16 +132,26 @@ export function siteFree(state: State, at: Vec, r: number): boolean {
  * cannot meet the tests, use the plain parent result"). To undo: lay it and clip its picture.
  * NOT BUILT: "dry": the field holds no water.
  */
-function onFloor(state: State, ctx: Ctx, at: Vec, r: number): boolean {
+export function onFloor(state: State, ctx: Ctx, at: Vec, r: number): boolean {
   const free = ctx.modules.field.freePlace?.(state, ctx, at, r);
   return free === undefined || (free.x === at.x && free.y === at.y);
+}
+
+/**
+ * True when a disk is visible.
+ * PICK (ENEMIES-behaviours.md l.583, "If it is not visible"; l.572, "off-screen terminals"; l.561, "visible,
+ * open floor": no test is named): visible as a body is logically on screen (BALANCE-feel.md l.404): not the
+ * whole of the disk lies outside the camera rectangle. To undo: this one test.
+ */
+export function inView(state: State, at: Vec, r: number): boolean {
+  return Math.max(Math.abs(at.x - state.view.x) - state.view.w / 2, Math.abs(at.y - state.view.y) - state.view.h / 2) < r;
 }
 
 /**
  * True for a body that carries a rule: one of the rule's three, as a regular or an elite (l.517: "Other
  * regular bodies of that role and arena helpers keep the plain attack"; a named elite's is its own card's).
  */
-function carries(ctx: Ctx, e: Enemy, names: readonly string[]): boolean {
+export function carries(ctx: Ctx, e: Enemy, names: readonly string[]): boolean {
   if (e.owner !== 'enemies' || (e.form !== 'regular' && e.form !== 'elite')) return false;
   return names.includes(rosterBody(ctx.data, e.body).name);
 }
@@ -113,27 +160,55 @@ function carries(ctx: Ctx, e: Enemy, names: readonly string[]): boolean {
 export const carriesSnags = (ctx: Ctx, e: Enemy): boolean => carries(ctx, e, SNAG_CARRIERS);
 
 /**
- * Lay a rule's effect, a disk, under what the rules share: the rule's cap, the site (siteFree), the land's
- * place and the way out (Host.follow). Null, and nothing laid, when one of them says no. The site rests from
- * the end of the effect's live phase: a mark of no size that shows nothing and carries the disk (the module
- * has no bag of its own in the state).
+ * The rest of a rule's site (l.524: "use `LandRule.SiteRest` 1.50 s from the end of the live phase before
+ * the same footprint may host another instance"): a mark of no size that shows nothing, hurts nothing and
+ * carries the footprint (the module has no bag of its own in the state), from now until the rest's end
+ * after `endAt`. `of`: the number of the effect it rests for, so that a rule whose effect never went live
+ * may end its rest with it (spend the hazard whose `own.of` is the effect's id).
  */
-function layEffect(state: State, ctx: Ctx, host: Host, e: Enemy, cap: SettingName, init: Omit<Hazard, 'id'>): Hazard | null {
-  const rule = init.attack;
-  if (init.shape.kind !== 'circle') throw new Error(`The effect of ${rule} is no disk`);
-  const { x, y, r } = init.shape;
-  if (ruleInPlay(state, rule) >= ruleCap(state, ctx, cap)) return null;
-  if (!siteFree(state, { x, y }, r)) return null;
-  const laid = host.follow ? host.follow(e, init) : addHazard(state, init);
-  if (!laid) return null;
-  const until = init.endAt + ctx.ticks(eliteAttackNumber(SHARED, 'snagSiteRest_s'));
-  addHazard(state, {
+export function restSite(state: State, ctx: Ctx, e: Enemy, rule: string, card: string | undefined, shape: AnyShape, endAt: number, of: number): Hazard {
+  const until = endAt + ctx.ticks(eliteAttackNumber(SHARED, 'snagSiteRest_s'));
+  const at = disksOf(shape)[0]!;
+  return addHazard(state, {
     ownerId: e.id, owner: 'enemies', attack: rule, class: NEUTRAL_CLASS, phase: 'tell',
-    shape: { kind: 'circle', x, y, r: 0 }, liveAt: until, endAt: until, once: true, raw: 0,
-    effect: 'none', ...(init.card === undefined ? {} : { card: init.card }),
-    own: { hand: REST, rule, rest: true, stays: true, effect: 'none', sx: x, sy: y, sr: r },
+    shape: { kind: 'circle', x: at.x, y: at.y, r: 0 }, liveAt: until, endAt: until, once: true, raw: 0,
+    effect: 'none', ...(card === undefined ? {} : { card }),
+    own: { hand: REST, rule, rest: true, stays: true, effect: 'none', site: { ...shape } as unknown as JsonObject, of },
   });
+}
+
+/**
+ * Lay a rule's effect, one hazard or a cast of several that are one instance, under what the rules share:
+ * the rule's cap (ruleCap, ruleInPlay), the site of each shape (siteFree), the land's place and the way
+ * out (Host.follow, Host.cast: one place, one asking), and then the rest of each shape's site from the end
+ * of its own hazard. Null, and nothing laid, when one of them says no (l.519, "If a follow-up cannot meet
+ * the tests, use the plain parent result").
+ * Each init is laid as given, the rule's name read from the first one's `attack`; this function writes
+ * into `own`: `rule` on every hazard, `place: true` on the first (it holds the land's place until it is
+ * spent or over), and on a cast of several `cast` (the first's number, on all) and `part: true` on all but
+ * the first. A hazard that must outlive its living source's next attack carries `own.stays: true` itself.
+ */
+export function layRule(state: State, ctx: Ctx, host: Host, e: Enemy, cap: SettingName, inits: readonly Omit<Hazard, 'id'>[]): Hazard[] | null {
+  const first = inits[0];
+  if (!first) return null;
+  const rule = first.attack;
+  if (ruleInPlay(state, rule) >= ruleCap(state, ctx, cap)) return null;
+  if (!inits.every((init) => siteFree(state, init.shape))) return null;
+  const given = inits.map((init, i) => ({ ...init, own: { ...init.own, rule, ...(i === 0 ? { place: true } : { part: true }) } }));
+  let laid: Hazard[] | null;
+  if (given.length === 1) {
+    const one = host.follow ? host.follow(e, given[0]!) : addHazard(state, given[0]!);
+    laid = one ? [one] : null;
+  } else laid = host.cast ? host.cast(e, given) : given.map((init) => addHazard(state, init));
+  if (!laid) return null;
+  if (laid.length > 1) for (const h of laid) h.own['cast'] = laid[0]!.id;
+  for (const h of laid) restSite(state, ctx, e, rule, h.card, h.shape, h.endAt, laid[0]!.id);
   return laid;
+}
+
+/** Lay a rule's effect of one hazard (layRule). */
+function layEffect(state: State, ctx: Ctx, host: Host, e: Enemy, cap: SettingName, init: Omit<Hazard, 'id'>): Hazard | null {
+  return layRule(state, ctx, host, e, cap, [init])?.[0] ?? null;
 }
 
 /** The snag's disk: "0.90 L diameter" (l.540), the first length of its Tell. */
@@ -167,7 +242,7 @@ export function leaveSnag(state: State, ctx: Ctx, host: Host, e: Enemy, at: Vec)
     ownerId: e.id, owner: 'enemies', attack: SNAG_RULE, class: NEUTRAL_CLASS, phase: 'tell',
     shape: { kind: 'circle', x: at.x, y: at.y, r }, liveAt, endAt: liveAt + ctx.ticks(times.live), once: false, raw: 0,
     effect: 'slow', share: ctx.data.number('BriarSpeedShare'), card: SNAGS,
-    own: { hand: SNAG, rule: SNAG_RULE, stays: true, place: true },
+    own: { hand: SNAG, stays: true },
   });
 }
 
@@ -209,9 +284,7 @@ export function cinderMeasures(): { radius: number; tell: number; strike: number
  * tell, then "One ... Graze pulse inside the exact disk"; "no damaging fire pool"; the recovery is the
  * picture's. Null, and "only ordinary elemental finish plays", when "it is not visible, already capped or
  * the safe route fails" (the cap, the site, the place and the way out are layEffect's).
- * PICK (l.583, "If it is not visible", names no test): visible as a body is logically on screen
- * (BALANCE-feel.md l.404): not the whole of the disk lies outside the camera rectangle. To undo: the test
- * of the view below.
+ * "Not visible" is inView's reading.
  * PICK (l.586, "clipped for terrain before warning"): the contract holds one shape a hazard and no clipped
  * one; the disk is laid whole, and what of it lies in a solid meets no rider (he is never in one). To undo:
  * lay the clipped shape when the contract holds one.
@@ -219,13 +292,12 @@ export function cinderMeasures(): { radius: number; tell: number; strike: number
 export function cinderFall(state: State, ctx: Ctx, host: Host, e: Enemy): Hazard | null {
   if (!carriesCinder(ctx, e)) return null;
   const m = cinderMeasures();
-  const past = Math.max(Math.abs(e.pos.x - state.view.x) - state.view.w / 2, Math.abs(e.pos.y - state.view.y) - state.view.h / 2);
-  if (past >= m.radius) return null;
+  if (!inView(state, e.pos, m.radius)) return null;
   const cls = classOf(CINDER);
   const liveAt = state.clock.tick + ctx.ticks(m.tell);
   return layEffect(state, ctx, host, e, 'LandRule.CinderFallCap', {
     ownerId: e.id, owner: 'enemies', attack: CINDER_RULE, class: cls, phase: 'tell',
     shape: { kind: 'circle', x: e.pos.x, y: e.pos.y, r: m.radius }, liveAt, endAt: liveAt + ctx.ticks(m.strike), once: true, raw: host.raw(cls),
-    card: CINDER, own: { hand: PULSE, rule: CINDER_RULE, place: true },
+    card: CINDER, own: { hand: PULSE },
   });
 }
