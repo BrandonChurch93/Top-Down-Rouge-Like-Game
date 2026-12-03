@@ -141,6 +141,19 @@ export function rowsNotMet(text) {
 }
 
 /**
+ * The last line a command said: the last line of what it printed (stdout). The riders print their wall time
+ * and their faults on the other stream (stderr) and "bots: PASS" or "bots: FAIL" last on stdout, so the two
+ * streams joined end on a line of stderr: the verdict is read from stdout, and from stderr only when stdout
+ * holds no line (a command that died before it printed).
+ * @param {string} stdout
+ * @param {string} [stderr]
+ */
+export function lastLineOf(stdout, stderr = '') {
+  const last = (t) => String(t ?? '').split('\n').map((l) => l.trim()).filter(Boolean).pop() ?? '';
+  return last(stdout) || last(stderr);
+}
+
+/**
  * M5. PASS only if the riders' command with --check exits 0, its run wrote a record, every ride of it
  * reached an end with no error, and every replay of the run plays again exactly. A row that reads not met
  * is no failed check: it is named.
@@ -335,14 +348,13 @@ function runWords(shown, argv) {
   const r = spawnSync(argv[0], argv.slice(1), { cwd: at('.'), encoding: 'utf8', maxBuffer: 256 * 1024 * 1024, env: { ...process.env, NO_COLOR: '1', FORCE_COLOR: '0' } });
   const seconds = Number(process.hrtime.bigint() - t0) / 1e9;
   log.push(`===== ${shown}: exit code ${r.status}, ${seconds.toFixed(2)} s, ${mt()}`, r.stdout ?? '', r.stderr ?? '');
-  return { code: r.status, seconds, out: ((r.stdout ?? '') + (r.stderr ?? '')).replace(/\u001b\[[0-9;]*m/g, '') };
+  return { code: r.status, seconds, out: ((r.stdout ?? '') + (r.stderr ?? '')).replace(/\u001b\[[0-9;]*m/g, ''), stdout: (r.stdout ?? '').replace(/\u001b\[[0-9;]*m/g, ''), stderr: (r.stderr ?? '').replace(/\u001b\[[0-9;]*m/g, '') };
 }
 const run = (script) => runWords(`npm run ${script}`, ['npm', 'run', script]);
 const readRecord = (path) => {
   if (!existsSync(at(path))) return null;
   try { return JSON.parse(readFileSync(at(path), 'utf8')); } catch (e) { return { fault: `no JSON: ${String(e.message ?? e).split('\n')[0]}` }; }
 };
-const lastLine = (out) => out.split('\n').map((l) => l.trim()).filter(Boolean).pop() ?? '';
 let fresh = null;
 let freshNote = '';
 {
@@ -452,7 +464,7 @@ if (phase === '1') {
       const r = runWords(shown, words);
       replay = { shown, code: r.code, record: readRecord(out) };
     }
-    const read = readM5({ bots: { shown: c.shown, code: b.code, lastLine: lastLine(b.out) }, runs, missing, others, replay });
+    const read = readM5({ bots: { shown: c.shown, code: b.code, lastLine: lastLineOf(b.stdout, b.stderr) }, runs, missing, others, replay });
     log.push(`===== M5, ${mt()}`, JSON.stringify({ runs: runs.map((r) => ({ level: r.level, path: r.path, commit: r.record?.commit, tree: r.record?.tree, dataHash: r.record?.dataHash, rides: r.record?.rides, table: r.record?.table, notMet: r.tableText === null ? null : rowsNotMet(r.tableText) })), missing, others }, null, 2));
     say('M5', read.state, read.text);
   }

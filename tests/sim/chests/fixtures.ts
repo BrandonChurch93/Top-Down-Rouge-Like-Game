@@ -29,6 +29,8 @@ export interface ChestRide {
   chest: GroundChest;
   /** The seed the ride was made with: the first under which the rules rolled this chest. */
   seed: number;
+  /** The ride's modules, made anew: what a replay of the ride is checked with (checkReplay(sim.replay(), modules())). */
+  modules: () => Modules;
 }
 
 /** Where the ride stands when it is given: under the reveal (the peaks), or at the summary (after one Skip). */
@@ -123,7 +125,7 @@ export function chestRide(wanted: ChestWanted, at: ChestAt = 'summary'): ChestRi
     waitGuard(sim);
     if (at === 'summary' && overlay.stage === 'reveal') { sim.step([{ type: 'skip' }]); waitGuard(sim); }
     const chest = sim.state.field.chests.find((c) => c.id === overlay.chestId)!;
-    return { sim, overlay: overlayOf(sim)!, chest, seed };
+    return { sim, overlay: overlayOf(sim)!, chest, seed, modules: () => modulesOf(wanted) };
   }
   throw new Error(`No seed up to ${TRIES} rolls a chest of ${wanted.count} places from "${wanted.source}"`);
 }
@@ -158,6 +160,20 @@ export function overflowChest(at: ChestAt = 'summary'): ChestRide {
 /** Four cards: a chest of the most places on a build with one rank fewer left to give: four ranks and one overflow. */
 export function fiveWithOverflow(at: ChestAt = 'summary'): ChestRide {
   return chestRide({ source: 'elite', count: MOST, build: tightBuild(MOST - FIRST), holds: gives(MOST - FIRST, FIRST) }, at);
+}
+
+/**
+ * A build with no rank left to give and no recipe ready: the weapons the ride starts with at rank_cap and no
+ * relic carried (with a weapon's own relic beside it at cap the real weapons module reads its evolution ready,
+ * and the chest opens on a choice).
+ */
+export function spentBuild(state: State, ctx: Ctx): void {
+  for (const slot of [...state.build.weapons]) carry(state, ctx, slot.item, CAP);
+}
+
+/** No position ranks: a chest of the most places on a build with no rank left to give; every place pays chest_overflow_gold. With Redraw bought it has its charge and nothing to redraw. */
+export function noRankChest(at: ChestAt = 'summary', redraw = false): ChestRide {
+  return chestRide({ source: 'elite', count: MOST, build: spentBuild, holds: gives(0, MOST), redraw }, at);
 }
 
 /** The raw gold of a chest of `count` places, by the data (chest_gold at the count's place in chest_odds). */

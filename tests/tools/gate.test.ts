@@ -147,6 +147,15 @@ describe('npm run gate, M5 read from the records', () => {
     replay: { shown: 'node tools/replay.mjs over the files', code: 0 as number | null, record: { results: rides.map((r) => ({ file: fileOf(r), pass: true })) } },
   });
 
+  it('reads the command\'s last line from what it printed, not from the other stream written after it', () => {
+    expect(gate.lastLineOf('a table\nbots: PASS  the words\n', 'so many runs in so long\n')).toBe('bots: PASS  the words');
+    expect(gate.lastLineOf('', 'it died: no such word\n\n')).toBe('it died: no such word');
+    expect(gate.lastLineOf('', '')).toBe('');
+    const m = good();
+    m.bots.lastLine = gate.lastLineOf('a table\nbots: PASS  the words\n', 'so many runs in so long\n');
+    expect(gate.readM5(m).state).toBe('PASS');
+  });
+
   it('names a ride\'s replay file as the riders write it', () => {
     expect(fileOf(rides[0]!)).toBe(`${gate.BOTS_OUT}/${level}/slow/seed-0.json`);
   });
