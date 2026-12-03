@@ -3,6 +3,132 @@
 Every claim is MEASURED (run by F: the command and the number), STATED (read, not run) or UNKNOWN.
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
+## SCENE 29 rev 7, the flash rev: the flash by the word, the knight's capped pulse (R75), the rise's safety and the fall on the rider's item, the slow's ring as dashes (written Dec 3, 12:50 PM MT by my clock)
+
+Branch `agent/scene-29`. Commits on rev 6 08e5cea9: 4485c112 (the rev), c2d805e2 (the merge of origin/main
+470a8a74, the landing of T32; `src/data/MANIFEST.json` moved by main in that merge, not by me), then this report.
+Ordered by the lead's mails of 12:29 PM and 12:37 PM MT and the manager's BUILD-31 (items 2 and 8 (d)).
+
+### What it holds
+
+1. THE WORD. `LevelScene.setFlashing?(word: string | null)` (src/contracts/level-scene.ts l.61, an optional
+   line cut on the lead's word of 12:10 PM MT; agreed with the app's builder: handed after setQuality). The
+   three words are `FLASHING` of `kinds.ts`: the first is the data's start (`settingWord('flashing')`), then
+   reduced, off. null takes the word back (on). A word that is none of the three throws by name. The view
+   writes the same word on `sink.flashing` for the painters (it stood on the door before this rev).
+2. THE LIST BY THE WORD (`model.ts`, setFlashing's doc and the rider's lines):
+   - on: as before. A hit body carries FLAG.flash, the knight his pulse (FLAG.flash) for `flash_hit_pulse_s`.
+   - reduced: the knight carries NO flash; for the same ticks he carries FLAG.hitTint (8192), and his
+     painter lays the pulse at its cap. An enemy's flash flag stays: its painter reads `sink.flashing` and
+     lays the gentle tint in the flash's place.
+   - off: no flash flag on any body, alive or dead, and no capped pulse (game-plan/GAME-PLAN-systems.md
+     l.608). The knight's hit stays on his item (hitAt, endAt) for the outline of addendum 012 rule 7.
+3. R75, the two lines lent of src/contracts/world.ts: `hitTint?: 8192` in WorldFlags (l.64) and the doc of
+   `state`, `stateSince`, `until` (l.198 on): those three may stand on the rider.
+4. THE RISE'S SAFETY AND THE FALL, by the three fields that stand (the lead's ruling of 12:37 PM MT, no new
+   field). On the rider's item: `state` 'risen', `until` = the rules' `rider.reviveSafetyUntil` while it is
+   not 0, `stateSince` the tick of the event `revived` where the scene saw it; `state` 'down' and
+   `stateSince` = `state.run.end.tick` from an end whose route is death (the lethal hit with no revive left
+   and the press of Fall alike). The scene lays nothing of either on the floor. The ring `revive` is still
+   listed (the lead's (6)).
+5. THE SLOW'S MARK (BUILD-31 8 (d), LR290 (2)): the scene's stand-in of the status `slowed` is the shape
+   `dash` (ten separated dashes, no closed line, no fill, no glow), at the body's radius times 1.15, as
+   before in place and colour. `BROKEN_RING_SHAPES` (`table.ts`) names the shapes that are no closed line.
+6. The scene's stand-in of a hit enemy by the word (dev page and wherever no painter stands): white under
+   on, its own colours a little thinner under reduced (`ALPHA.hitTint`, a look value of the stand-in), as
+   if not hit under off. `level.enemy.flash` of the stand-ins' list says so (standins.ts, STAND-INS.md).
+
+### MEASURED (on c2d805e2, the merged tree)
+
+- `npx tsc --noEmit -p .`: 0 lines.
+- `npx vitest run tests/scenes/level tests/no-clock.test.ts tests/engine-math.test.ts tests/world/marks
+  tests/world/effects/rings.test.ts tests/world/sheets/door.test.ts tests/capture tests/app tests/world/rider`
+  (/tmp/r7-d.log): 86 files, 84 passed, 2 failed; 978 tests, 974 passed, 4 failed, 0 skipped. My folder:
+  37 files of 37 passed. tests/no-clock.test.ts and tests/engine-math.test.ts passed. The 4 red are of
+  other parts and read lists of mine:
+  - tests/world/sheets/door.test.ts, "gives every flag a bit of its own" (R46): FLAG gained `hitTint` in
+    this rev (and held `reduceMotion` before it); the row is the sheets' painter's on my word, mailed.
+  - tests/world/marks/marks.test.ts, 3 tests (the row warning `solid`; the row ring riderHit, 0 cases; the
+    unknown look): red before this rev, of rev 4b and rev 5's lists, told to the marks' painter then.
+- `npm run build` (/tmp/r7-build2.log): exit 0; paths in dist/index.html that are not relative 0; outside
+  addresses in dist/ that could be loaded 0.
+- The new tests, each with a control that goes red: tests/scenes/level/flashing.test.ts (6 tests),
+  tests/scenes/level/rider-rise-fall.test.ts (2 tests: a ride of the real rules with the Revive bought, in
+  which he dies, rises and dies; and by hand), tests/scenes/level/status.test.ts (the slow's shape).
+  Mutations run before the commit, each put back: without `r.until` 2 failed; `end !== null` for any route
+  1 failed; `stateSince = now` 1 failed; the slow back to `edgeThin` 1 failed; the stand-in's gentle look
+  off 1 failed.
+- The lead's check of 12:48 PM MT, in a scratch tree: rev 6 08e5cea9 with 3619d19e, 13f452fb and 46bfbb64
+  merged in (no conflict): `npx tsc --noEmit -p .` 0 lines; `npx vitest run tests/scenes/level
+  tests/no-clock.test.ts tests/engine-math.test.ts`: 37 files of 37 passed, 254 tests passed, 0 failed.
+- PICKS in my folders: 76 (`node tools/picks.mjs`, then `rg -c` on the lines of src/scenes/level and
+  tests/scenes/level; work/PICKS.md put back, not committed). Two new, below.
+
+### PICKS of this rev
+
+1. `src/scenes/level/model.ts` l.308: the capped pulse lasts as the pulse does (`flash_hit_pulse_s`), with
+   Reduce Motion or without; `reduce_motion_rider_hit_tint_s` times nothing of the list (settings l.97's
+   steady tint lies inside the hurt's outline, which holds one strength for the whole safety, BUILD-31
+   2 (c)). Agreed with the knight's painter by mail. To undo: the rider's lines that read the word.
+2. `src/scenes/level/kinds.ts` l.914: the two words 'risen' and 'down' (`RIDER_STATE`). Agreed with the
+   knight's painter by mail (no other word asked for by 12:50 PM MT).
+
+### The still, looked at
+
+`out/work/scene/attach/rev7-dev-page-wide-slowed-body-ring-of-dashes-400pct.png` (sha256 1144e3f6af22,
+a crop of the dev page's wide still at 400 percent, stand-ins, the made-up state of the dev page, no ride).
+What I see: a red stand-in body right of centre with short blue dashes at its rim, gaps between them, no
+closed blue line; below it a body drawn flat white (a hit body with the word on) with the same dashes. The
+dashes lie close on the body's dark rim and are thin: at play size they read weakly, weaker than the
+closed ring did. FAULT SEEN, not of this order: at the right edge a closed thin cyan circle round another
+body. It is the stand-in of the row `ring`, look gem (a pickup's pulse, colour 0x4fd1ff), a harmless cue
+as a closed line. The rows' real pictures are the effects' painter's; the scene's stand-in rings (pickup,
+gem, heal, level, chest, revive) are closed lines still. My pick: break the stand-ins in the next rev.
+
+### THE HELPERS' PAGE RIDE (owed from 12:10 PM MT), MEASURED on main 34a176cf, before ENEMIES 18
+
+`node out/work/scene/p5/strikes.mjs wide 3 still none 20261202` in a tree of main 34a176cf with its own
+dist: LA1.1, seed 20261202, rider none, way still. From the FACTS file
+(`out/work/scene/attach/P5-FACTS-wide-still-none-20261202-main-34a176cf.json`, sha256 8417e1aebc07):
+steps 19742, pictures drawn 6469, faults [], errors [], last tick 19400.
+- The helper (`enemy_la1_boar_raider | helper | Hook, Swarmer`): 1 strike, 1 with a tell of 42 ticks, first
+  at tick 18845, no floor mark in the tell.
+- Regular Hook 51 strikes, 51 with a tell (42 ticks). Regular Cut-in 148, 148 with a tell (44 ticks).
+- Live hazards: Hook 14, Cut-in 148, each with no tell of its own on that main (they go with kind none).
+- The still `out/work/scene/attach/la11-seed20261202-none-helper-id1964-hook-tell-tick18837-left-strike-
+  tick18845-right-main-34a176cf-400pct.png` (sha256 df97983631dd), looked at: left, the tell at tick
+  18837: the small helper (id 1964) left of the knight, leaning back away from him; the wind-up reads at
+  400 percent and is small at play size (radius 13.6 px); no floor mark. Right, the strike at tick 18845:
+  the helper let go toward the knight, the knight a flat white shape (the flash, word on), and a small
+  dark closed ring at the hooves: the Hook's live hazard as that main lists it.
+- NOT DONE: the same ride on the main that holds T33 (rev 6, ENEMIES 18). Owed when it lands.
+
+### Painters that read the word for an enemy's tint, by file (STATED, read in the tree)
+
+- src/world/bodies/regular.ts l.212 (the bodies' painter: it said yes by mail, 12:31 PM MT).
+- src/world/bodies/big/painter.ts l.50 and src/world/bodies/big/elite.ts l.258 (the giants' painter: mailed).
+- src/world/rider/index.ts l.225 (the knight's painter: agreed).
+- src/world/marks/numbers.ts l.235 reads `settingWord('flashing')`, the data's start, not the sink.
+
+### R78 (STATED)
+
+The rules can tell the two: `Enemy.shown` (src/sim/contract/types.ts l.577 to l.581, E14) holds `frozen`
+while the weapons' Freeze stands; a lord's hold writes `stunUntil` alone. The scene does not read `shown`
+in this rev. The lead's word of 12:48 PM MT: list the frozen body's fact for the bodies' painter in the
+rev with R76 and R77, the form agreed with it, no new word of the contract where what stands can say it.
+
+### NOT DONE, and needs
+
+1. The rider's stand-in shows no capped pulse under reduced: his picture is his painter's.
+2. NEED: after an end by death the rules run no world tick, so `state.clock.tick` stands and with it
+   `sink.now` (view.ts l.294); `state.run.gateTick` counts on (tests/sim/rider/death-moment.test.ts). A
+   fall timed on `sink.now` does not move. `death_moment_s` stands in src/data and is read by no code of
+   src/ (MEASURED: `rg -l death_moment_s src` gives the three files of src/data only). My pick, not
+   built: after such an end the scene hands `now` moved on by the gate's ticks since the end. I told the
+   knight's painter at 12:40 PM MT that the name is in no file of src/: false, corrected to it by mail.
+3. R76, R77, the frozen fact, the coming cue clear of the top strip and `size2`: the next rev.
+4. The page ride on the landed main with kind none, and the stills of a Hook's wind-up and a Cut-in.
+
 ## SCENE 29 rev 6: the ground looks as one layer at the most of a ground effect (R70); a hazard of mark kind none is nothing at all (written Dec 3, 12:25 PM MT)
 
 Branch `agent/scene-29`. `src/data/MANIFEST.json` not moved by me. Commits on 42a1bf34: bfdf52e3 (the
