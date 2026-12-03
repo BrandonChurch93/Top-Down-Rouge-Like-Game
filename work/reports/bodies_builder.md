@@ -10,7 +10,7 @@
 
 ## Dec 3, 2026, T30's main merged (94347485): what holds and what the proofs on file are of
 
-Written at 9:19 AM MT (start 12:53 AM MT; 433 working minutes: 427 at 8:13 AM, none from then to the lead's mail of 9:13 AM). No take; no picture; no code changed.
+Written at 9:17 AM MT (start 12:53 AM MT; 431 working minutes: 427 at 8:13 AM, none from then to the lead's mail of 9:13 AM). No take; no picture; no code changed.
 Whether generated pictures may ship in the game that is sold is open until Brandon names the account's plan.
 
 - MERGED origin/main d2f4fe5b (T30) into agent/world-bodies: 94347485, no conflict, the trailer once. WORLD 5 (86378726, Q1's) holds BODY CUTS e9c06ec8 and closes M12.8 on it (STATED by Q1, 8:22 AM MT: la1-0.webp 4096x4056, peak 126.8 MB of 300, its whole test 525 files passed); BODY CROSSING d63a51c8 rides in WORLD 6 (STATED by the lead, 9:13 AM MT: 4ae95788, in T31's list). Neither is on main d2f4fe5b yet.
