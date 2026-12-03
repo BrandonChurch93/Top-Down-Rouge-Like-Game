@@ -14,18 +14,17 @@
 //   measures asked"); when a name lands, the one call here moves to enemyCardNumber and nothing else moves.
 //   tests/sim/boss/lords/numbers.test.ts reads each of these again off its own line of game-plan/, so a read
 //   that lands on another number of the same field fails there;
-// - the lords' rest by land: the table "Fight tempo" of ENEMIES-lords.md (planTable, column "Base rest, s");
+// - the lords' rest by land and the shares of health at their gates: the data's view of the lords' shared
+//   sentences (DV17: lordBaseRest, lordGateShare; ENEMIES-lords.md l.767, l.38);
 // - a lord's fight order, helpers, mount and land: the data's view of the lords' fights (DV16,
 //   lordFightOfLand), where the pipeline has read his section card's words.
-import { enemyCardNumber, enemyCards, levels, lordFightOfLand, planTable, proseNumber } from '../../../data/index';
+import { enemyCardNumber, enemyCards, levels, lordBaseRest, lordFightOfLand, lordGateShare, proseNumber, views } from '../../../data/index';
 import type { SettingName } from '../../../data/index';
 import type { DataId, SimData } from '../../contract/index';
 
 const SHARED_SPACE = 'Fight, space and warnings';
 const SHARED_PHASES = 'Phases, loops, helpers and the wall';
 const LORDS_FILE = 'ENEMIES-lords';
-const TEMPO_SECTION = 'Fight tempo';
-const REST_COLUMN = 'Base rest, s';
 
 function cardOf(heading: string): (typeof enemyCards)[number] {
   const found = enemyCards.filter((c) => c.heading === heading && c.file.endsWith(`${LORDS_FILE}.md`));
@@ -122,19 +121,6 @@ export interface LordKit {
   hitMult: number;
 }
 
-function restOfLand(land: number): number {
-  const table = planTable(LORDS_FILE).tables.find((t) => t.section[t.section.length - 1] === TEMPO_SECTION && t.header.includes(REST_COLUMN));
-  if (!table) throw new Error(`the lords' file has no table of ${TEMPO_SECTION} with a column "${REST_COLUMN}"`);
-  const row = table.rows.find((r) => r[0]!.startsWith(`${land}. `));
-  if (!row) throw new Error(`the table of ${TEMPO_SECTION} has no row of land ${land}`);
-  // PICK (ENEMIES-lords.md l.767 "Use the exact evenly stepped base rest ... The table rounds the durations
-  // only for display"): the data names neither end of the formula, so the rest is the table's cell, which is
-  // the formula's value rounded to a thousandth of a second (less than a tick). Asked of the data agent.
-  const rest = Number(row[table.header.indexOf(REST_COLUMN)]);
-  if (!Number.isFinite(rest)) throw new Error(`the table of ${TEMPO_SECTION} holds no rest for land ${land}`);
-  return rest;
-}
-
 function hitMultOf(data: SimData, land: number): number {
   const columns = data.columns('lord_hit_land_mult');
   const v = columns[`Land ${land}`];
@@ -174,7 +160,8 @@ export function lordKit(data: SimData, land: number): LordKit {
     breakS: n('lord_phase_break_s'),
     // Loops: "last 0.50 to 1.00 s ... Approach at Walk up to 1.2 s if needed".
     approachS: measure(SHARED_PHASES, 'Loops', 's', SECOND),
-    restS: restOfLand(land),
+    // "Use the exact evenly stepped base rest ... The table rounds the durations only for display" (l.767).
+    restS: lordBaseRest(land),
     openBonus: n('open_bonus_lord'),
     helperLifeS: n('lord_helper_lifetime_s'),
     helperClearL: n('lord_helper_clearance_L'),
@@ -211,10 +198,14 @@ export function lordHealth(data: SimData, land: number, level: number): number {
 
 /** The health a phase ends at: two notches on one bar (ENEMIES-lords.md l.38). */
 export function gateHealth(maxHp: number, phase: number, phases: number): number {
-  // PICK (l.38 "lord_three_phase_gate_first_share = two thirds and lord_three_phase_gate_second_share = one
-  // third of maximum health remaining"; the data holds neither setting, asked by name): the notches are the
-  // even shares of lord_phases, which are two thirds and one third for three phases.
-  return phase >= phases ? 0 : (maxHp * (phases - phase)) / phases;
+  if (phase >= phases) return 0;
+  // "Put two notches on one bar at lord_three_phase_gate_first_share = two thirds and
+  // lord_three_phase_gate_second_share = one third of maximum health remaining" (l.38): the share by the plan's
+  // own name of the gate, the gates in the plan's order.
+  const gates = views.lordRules.gateShares.order;
+  const name = gates[phase - 1];
+  if (gates.length !== phases - 1 || name === undefined) throw new Error(`the plan names ${gates.length} gates of a lord; a fight of ${phases} phases has no gate at the end of phase ${phase}`);
+  return maxHp * lordGateShare(name);
 }
 
 // ---------------------------------------------------------------------------------------------------
