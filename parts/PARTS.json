@@ -88,6 +88,11 @@
       "from": "research/round7/compose/STAND-INS.md, Part 2: the writers' stand-in lines, named \"<screen> <line>\""
     },
     {
+      "kind": "scene_stand_in",
+      "on": true,
+      "from": "src/scenes/level/STAND-INS.md, the table: what a level's scene draws by code that stands for no one id of the data"
+    },
+    {
       "kind": "sound_cue",
       "on": true,
       "from": "src/data/sound.json, cues"
@@ -109,7 +114,7 @@
     }
   ],
   "counts": {
-    "parts": 2034,
+    "parts": 2056,
     "gone": 0,
     "by_kind": {
       "body": 176,
@@ -128,6 +133,7 @@
       "card_frame": 7,
       "screen": 47,
       "screen_stand_in": 186,
+      "scene_stand_in": 22,
       "sound_cue": 1356,
       "music_line": 24
     },
@@ -144,10 +150,10 @@
       "rider": 139,
       "screens-run": 124,
       "screens-menus": 196,
-      "game": 370
+      "game": 392
     },
     "by_state": {
-      "stand-in": 2034
+      "stand-in": 2056
     }
   },
   "parts": [
@@ -805,6 +811,28 @@
     {"id":"store.146","kind":"screen_stand_in","unit":"screens-menus","state":"stand-in","file":null,"hash":null},
     {"id":"upgrades.134","kind":"screen_stand_in","unit":"screens-menus","state":"stand-in","file":null,"hash":null},
     {"id":"upgrades.138","kind":"screen_stand_in","unit":"screens-menus","state":"stand-in","file":null,"hash":null},
+    {"id":"level.ground","kind":"scene_stand_in","unit":"game","state":"stand-in","file":null,"hash":null},
+    {"id":"level.rider","kind":"scene_stand_in","unit":"game","state":"stand-in","file":null,"hash":null},
+    {"id":"level.enemy","kind":"scene_stand_in","unit":"game","state":"stand-in","file":null,"hash":null},
+    {"id":"level.enemy.form","kind":"scene_stand_in","unit":"game","state":"stand-in","file":null,"hash":null},
+    {"id":"level.enemy.health","kind":"scene_stand_in","unit":"game","state":"stand-in","file":null,"hash":null},
+    {"id":"level.enemy.flash","kind":"scene_stand_in","unit":"game","state":"stand-in","file":null,"hash":null},
+    {"id":"level.elite.going","kind":"scene_stand_in","unit":"game","state":"stand-in","file":null,"hash":null},
+    {"id":"level.hazard","kind":"scene_stand_in","unit":"game","state":"stand-in","file":null,"hash":null},
+    {"id":"level.warning","kind":"scene_stand_in","unit":"game","state":"stand-in","file":null,"hash":null},
+    {"id":"level.arena","kind":"scene_stand_in","unit":"game","state":"stand-in","file":null,"hash":null},
+    {"id":"level.shot","kind":"scene_stand_in","unit":"game","state":"stand-in","file":null,"hash":null},
+    {"id":"level.gem","kind":"scene_stand_in","unit":"game","state":"stand-in","file":null,"hash":null},
+    {"id":"level.coin","kind":"scene_stand_in","unit":"game","state":"stand-in","file":null,"hash":null},
+    {"id":"level.pickup","kind":"scene_stand_in","unit":"game","state":"stand-in","file":null,"hash":null},
+    {"id":"level.chest","kind":"scene_stand_in","unit":"game","state":"stand-in","file":null,"hash":null},
+    {"id":"level.prop","kind":"scene_stand_in","unit":"game","state":"stand-in","file":null,"hash":null},
+    {"id":"level.weapon.trace","kind":"scene_stand_in","unit":"game","state":"stand-in","file":null,"hash":null},
+    {"id":"level.weapon.spark","kind":"scene_stand_in","unit":"game","state":"stand-in","file":null,"hash":null},
+    {"id":"level.guard.spark","kind":"scene_stand_in","unit":"game","state":"stand-in","file":null,"hash":null},
+    {"id":"level.burst","kind":"scene_stand_in","unit":"game","state":"stand-in","file":null,"hash":null},
+    {"id":"level.ring","kind":"scene_stand_in","unit":"game","state":"stand-in","file":null,"hash":null},
+    {"id":"level.number","kind":"scene_stand_in","unit":"game","state":"stand-in","file":null,"hash":null},
     {"id":"M001","kind":"sound_cue","unit":"rider","state":"stand-in","file":null,"hash":null},
     {"id":"M002","kind":"sound_cue","unit":"rider","state":"stand-in","file":null,"hash":null},
     {"id":"M003","kind":"sound_cue","unit":"rider","state":"stand-in","file":null,"hash":null},

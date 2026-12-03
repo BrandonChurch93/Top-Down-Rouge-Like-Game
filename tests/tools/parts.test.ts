@@ -43,6 +43,7 @@ function dataCounts(): Record<string, number> {
     card_frame: group('Store and Outfitter / Card Frames'),
     screen: json(`${data}ui/screens_run.json`).counts.screens + json(`${data}ui/screens_menus.json`).counts.screens,
     screen_stand_in: stated.lines,
+    scene_stand_in: readFileSync(join(root, 'src/scenes/level/STAND-INS.md'), 'utf8').split('\n').filter((l) => l.startsWith('| `level.')).length,
     sound_cue: Object.keys(sound.cues).length,
     music_line: Object.keys(sound.music).length,
     weaponsOfTheWeaponsFile: Object.keys(weapons.weapons).length,

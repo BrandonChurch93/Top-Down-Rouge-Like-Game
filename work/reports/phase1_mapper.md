@@ -1,5 +1,15 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## R1, the parts register: second rev (Dec 3, 2026, 12:45 AM MT)
+
+One kind more than the first rev below, asked by the scene's owner (his mail of 12:37 AM MT): `scene_stand_in`, the stand-in lines the level scene declares of itself in `src/scenes/level/STAND-INS.md` (read as it stands; the file is the scene owner's and the script only reads the code-marked id that opens each table row). Unit `game`: a line of the scene is drawn in every land.
+
+MEASURED (`npm run parts -- --check`, exit 0): 2056 parts in 19 kinds, every state `stand-in`; the 18 kinds of the first rev are as in the table below, and `scene_stand_in` is 22 in the register and 22 in the data, equal; total 2056 and 2056, equal. The test reads the 22 a second time by its own code (`dataCounts`).
+
+Ids, as the owners asked: a land's ground is `land_ground:LA2`; a body is `body:<id of src/data/enemies>`; a scene's line is `scene_stand_in:<id>` (for example `scene_stand_in:level.hazard`). In the record `out/work/parts/check.json` the ids of `missing`, `extra`, `gone` and `badState` are written `<kind>:<id>`.
+
+PICK 2 gains the kind; PICK 7 gains: of the scene's file every table row whose first cell is an id in code marks is a part, and nothing else of the file.
+
 ## R1, the parts register: first rev (Dec 3, 2026, 12:36 AM MT)
 
 Branch `agent/parts`, from main `7d93ec3d`. Files: `pipeline/parts.mjs`, `parts/PARTS.json`, `tests/tools/parts.test.ts`, one line of `package.json` (`"parts": "node pipeline/parts.mjs"`), this file.

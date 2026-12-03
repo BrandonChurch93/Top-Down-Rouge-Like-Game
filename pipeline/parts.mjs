@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Dusk Knight: the parts register ("npm run parts"). Plain Node 20, no dependency.
-//   node pipeline/parts.mjs            make parts/PARTS.json from src/data/ and the stand-ins of the composed screens
+//   node pipeline/parts.mjs            make parts/PARTS.json from src/data/, the stand-ins of the composed screens
+//                                      and the level scene's own list of stand-ins
 //   node pipeline/parts.mjs --check    make it in memory and fail if the committed parts/PARTS.json differs
 //   node pipeline/parts.mjs --count    print the count by kind and by unit, and write nothing
 // Options: --root <repo root>  --out <file>
@@ -26,6 +27,7 @@ import { fileURLToPath } from 'node:url';
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 export const STATES = ['stand-in', 'built', 'fallback'];
 export const STAND_INS_FILE = 'research/round7/compose/STAND-INS.md';
+export const SCENE_STAND_INS_FILE = 'src/scenes/level/STAND-INS.md';
 export const REGISTER_FILE = 'parts/PARTS.json';
 export const FILES_FILE = 'parts/FILES.tsv';
 
@@ -96,6 +98,8 @@ export const KINDS = [
       // A screen of neither list (the packs' two) is a menu's: the packs live in the menus (game-plan/PACKS.md).
       return standInLines(d.standIns).map((id) => ({ id: id.replace(' ', '.'), unit: run.has(id.split(' ')[0]) ? 'screens-run' : 'screens-menus' }));
     } },
+  { kind: 'scene_stand_in', on: true, from: `${SCENE_STAND_INS_FILE}, the table: what a level's scene draws by code that stands for no one id of the data`,
+    parts: (d) => sceneStandIns(d.sceneStandIns).map((id) => ({ id, unit: 'game' })) },
   { kind: 'sound_cue', on: true, from: 'src/data/sound.json, cues',
     parts: (d) => d.sound.cueOrder.map((id) => ({ id, unit: cueUnit(d.sound.cues[id]) })) },
   { kind: 'music_line', on: true, from: 'src/data/sound.json, music (a line has the id of its cue)',
@@ -117,6 +121,11 @@ export function standInLines(text) {
     if (m) out.push(m[1]);
   }
   return out;
+}
+
+/** The ids of the scene's own list of stand-ins: the first cell of a row of its table, in code marks. */
+export function sceneStandIns(text) {
+  return text.split('\n').map((l) => /^\| `([^`]+)` \|/.exec(l)?.[1]).filter(Boolean);
 }
 
 /** What STAND-INS.md itself counts: "Stand-in lines (...): <n>, on <m> screens". */
@@ -150,6 +159,7 @@ export function readSources(root) {
     screensRun: readJson(root, `${data}ui/screens_run.json`),
     screensMenus: readJson(root, `${data}ui/screens_menus.json`),
     standIns: recordText(root, STAND_INS_FILE),
+    sceneStandIns: recordText(root, SCENE_STAND_INS_FILE),
   };
 }
 
