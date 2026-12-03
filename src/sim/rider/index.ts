@@ -156,13 +156,17 @@ export function ringFit(data: Ctx['data'], base: CameraWindow, ringR: number): R
  *    while state.boss holds a ring, its stage is not 'dead', the run is live and the clock is not held
  *    'cleared'. From the first step after that (the boss dead, the rider dead, the level's end) the zoom
  *    eases back to ZOOM_NONE and the centre from the ring to the field camera, by the same curve over
- *    boss_camera_ease_s. STATED: after the rider's death and in the settling the loop calls no step 5, so
- *    the ease stands at its first step there until the loop calls the rider's step again.
+ *    boss_camera_ease_s. In the settling (the fly-in after Clear) the loop runs no step 5: it calls
+ *    settleCamera each tick instead (the lead's ruling of Dec 2, 2026, 9:11 PM MT), and the ease runs on.
+ *    PICK (l.173 leads "along his velocity"; in the settling he is not stepped and his last velocity
+ *    stands in the state): the lead is 0 there, so the camera comes to rest on his rest place.
+ *    STATED: a death ends the run in its own tick, after step 5 of that tick, and no tick runs after the
+ *    end: the view of a run that ended by death stands where that step 5 left it.
  *  - A window that changes in a fight (rule 7): the zoom eases from where it stands to the new window's.
  * PICK (the contract does not say which way y grows): y grows down the screen, as PixiJS has it, so "up by
  * half the strip" is toward the smaller y, and a rest place of 0.54 is under the rectangle's middle.
  */
-function camera(state: State, ctx: Ctx): void {
+function camera(state: State, ctx: Ctx, rides = true): void {
   const r = state.rider;
   const cam = ownOf(state).cam;
   const view = state.view;
@@ -223,7 +227,7 @@ function camera(state: State, ctx: Ctx): void {
 
   // The field camera: his rest place, the lead ahead of him, the catch-up.
   const rest = restOffset(ctx, base, w, h);
-  const leadS = optionOn(state, ctx.data, 'reduceMotion') ? 0 : ctx.data.number('camera_lead_s');
+  const leadS = !rides || optionOn(state, ctx.data, 'reduceMotion') ? 0 : ctx.data.number('camera_lead_s');
   let leadX = r.vel.x * leadS;
   let leadY = r.vel.y * leadS;
   const lead = Math.sqrt(leadX * leadX + leadY * leadY);
@@ -611,6 +615,15 @@ export const rider: RiderModule = {
     // shown, in the field and at a ring: the field camera of l.172 to l.175 runs here (the manager's ruling
     // of Dec 2, 2026, 8:40 PM MT). The shake alone is the drawing's.
     camera(state, ctx);
+  },
+
+  /**
+   * The camera's step of a tick of the settling, where no step 5 runs (the loop's settleTick calls it before
+   * field.settle): the way back from the last ring goes on. It writes the view and the rider's own camera
+   * state alone: it moves no body, reads no input and draws no random number.
+   */
+  settleCamera(state, ctx) {
+    camera(state, ctx, false);
   },
 
   /** Step 10: every live hazard and every body with `contact`, in id order, through `hurt`. */

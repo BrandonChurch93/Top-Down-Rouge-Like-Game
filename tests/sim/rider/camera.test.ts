@@ -369,6 +369,54 @@ describe('the camera at a ring, on the plan\'s four windows', () => {
     expect(slack(f)).toBeGreaterThanOrEqual(-ROUNDING(f));
   });
 
+  // The lead's ruling of Dec 2, 2026, 9:11 PM MT: the ease runs in the settling, by the contract's
+  // RiderModule.settleCamera, which the loop's settleTick calls once a tick before field.settle.
+  describe('the way back in the settling, where no step of the rider runs', () => {
+    const w = WINDOWS.find((x) => x.fits && x.zoom > ZOOM_NONE)!;
+    /** A tick of the settling as the loop runs it for the rider: the clock's tick, then his camera. */
+    const settleTick = (f: Fixture): void => {
+      f.state.clock.tick += 1;
+      rider.settleCamera!(f.state, f.ctx);
+    };
+    const CASES: { name: string; end: (f: Fixture) => void }[] = [
+      { name: 'after the last boss (Clear: the fight stays with its ring, dead)', end: (f) => { f.state.boss!.stage = 'dead'; f.state.boss!.last = true; f.state.clock.held = 'cleared'; f.state.run.phase = 'settling'; } },
+      { name: 'after a death (were a tick to run after it)', end: (f) => { f.state.rider.hp = 0; f.state.run.phase = 'defeat'; } },
+    ];
+    for (const how of CASES) {
+      it(`${how.name}: the zoom eases to ZOOM_NONE and the rectangle to his rest place over boss_camera_ease_s, by no jump; no body moves and no random number is drawn`, () => {
+        const f = fixture(w);
+        toFight(f);
+        tick(f, EASE);
+        how.end(f);
+        const stood = { ...f.state.view };
+        const knight = JSON.stringify({ pos: f.state.rider.pos, vel: f.state.rider.vel, prev: f.state.rider.prev });
+        expect(Math.sqrt(f.state.rider.vel.x * f.state.rider.vel.x + f.state.rider.vel.y * f.state.rider.vel.y)).toBeGreaterThan(0);
+        f.ctx.syncStreams();
+        const streams = JSON.stringify(f.state.rng);
+        const far = Math.sqrt((stood.x - f.state.rider.pos.x) * (stood.x - f.state.rider.pos.x) + (stood.y - f.state.rider.pos.y) * (stood.y - f.state.rider.pos.y)) + Math.abs(rest(f).x) + Math.abs(rest(f).y) + settingNumber('camera_lead_max_L');
+        let before = { ...stood };
+        const v = f.state.view;
+        for (let i = 1; i <= EASE; i++) {
+          settleTick(f);
+          // It moves from the first tick, and never by more than the smooth step's steepest share of the way.
+          if (i === 1) expect(v.zoom).toBeLessThan(stood.zoom);
+          expect(v.zoom).toBeLessThanOrEqual(before.zoom);
+          const d = Math.sqrt((v.x - before.x) * (v.x - before.x) + (v.y - before.y) * (v.y - before.y));
+          expect(d).toBeLessThanOrEqual(far * (1 + 1) / EASE + settingNumber('camera_lead_max_L') * (1 - LEFT) + SMALL);
+          before = { ...v };
+        }
+        expect({ w: v.w, h: v.h, zoom: v.zoom }).toEqual({ w: v.base.w, h: v.base.h, zoom: ZOOM_NONE });
+        // He is not stepped there: no lead of the velocity that stands in the state; the camera rests on his rest place.
+        for (let i = 0; i < EASE * (PER_CENT / (1 + 1 + 1 + 1 + 1)); i++) settleTick(f);
+        expect(v.x).toBeCloseTo(f.state.rider.pos.x + rest(f).x, 9);
+        expect(v.y).toBeCloseTo(f.state.rider.pos.y + rest(f).y, 9);
+        expect(JSON.stringify({ pos: f.state.rider.pos, vel: f.state.rider.vel, prev: f.state.rider.prev })).toBe(knight);
+        f.ctx.syncStreams();
+        expect(JSON.stringify(f.state.rng)).toBe(streams);
+      });
+    }
+  });
+
   it('with Reduce motion on the camera does not lead: riding evenly it stands behind his rest place by the catch-up\'s lag alone, and it leads again with the option off', () => {
     const w = WINDOWS[0]!;
     const ride = (reduce: boolean | undefined): number => {
