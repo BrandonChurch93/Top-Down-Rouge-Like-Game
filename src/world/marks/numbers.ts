@@ -299,13 +299,48 @@ export const CUE = { arcs: 3, arcDeg: 70, firstDeg: 8, widthInDarks: 3 } as cons
 // cue's own, CUE.widthInDarks, where that is narrower).
 // PICK 18 (the lead's ruling of Dec 3, 2026, 11:34 AM MT: "At the ridge's own size the four pieces read as
 // dashes: offer a form that reads as a bracket at 1.50 L by 0.45 L, your pick"): the back of each bracket is
-// the WHOLE end, so the ridge wears two square brackets open toward each other and not the fixture's four
-// corner pieces (l.519 counts four): at 0.45 L an end broken in its middle leaves two stubs shorter than
-// the line is wide, which read as the ends of two dashes. Still broken and never closed: the long middle
-// between the two brackets is bare (LR290 (2)). To undo: `across` back, an arm on each end from its corner.
+// the WHOLE end, not the fixture's two corner stubs of an end (l.519 counts four pieces): at 0.45 L an end
+// broken in its middle leaves two stubs shorter than the line is wide.
+// PICK 20 (the lead's ruling of Dec 3, 2026, 12:16 PM MT, on the sheet of the two forms at four angles: "B
+// goes in, as your PICK 20 (gap half a line width, dash two and a half)"; ENEMIES-behaviours.md l.562, "No
+// arrows"): the bracket is BROKEN AT ITS CORNERS. Each end wears its back and, parted from it by `gap`, a
+// dash of `dash` along each long side, both in widths of the line, so that no piece has a corner and none
+// stands as an arrow head at any angle (MARKS 14's joined arms did at 45 degrees). Looked at and let go: gap
+// 1 with dash 2 (six loose dashes), gap 0.35 (the corner closes at play size on a dark floor). `bare`: the
+// least floor left bare at the middle of a long side between the two brackets' dashes, in line widths: a
+// short ridge has its dashes cut to keep it, so the outline never closes (LR290 (2)).
+// `along` stays the fixture's share for the pieces of a wedge and of a neutral lane's dashes.
 // These are shares of the plate's paint and no number of the game: the footprint is the rules'.
 // To undo the look: the case `solid` of paint.ts (warning, brokenMark) and this line.
-export const BRACKET = { along: (0.75 - 0.43) / 0.75, mostOfRoom: 0.138 / 0.225 } as const;
+export const BRACKET = { along: (0.75 - 0.43) / 0.75, mostOfRoom: 0.138 / 0.225, gap: 0.5, dash: 2.5, bare: 1 } as const;
+
+// The three neutral families of a whole circle (the contract's R71, src/sim/contract/types.ts,
+// NEUTRAL_MARK_KINDS: `spark`, `aura`, `spot`; the fourth, `bracket`, is BRACKET above). Each is the cue's
+// own line in separated pieces (CUE; GAME-PLAN-settings.md l.120), never closed, with nothing at its centre
+// (LEAD-RULINGS.md l.377, LR290 (2)), inside its footprint (settings l.138). Shares of paint, no number of
+// the game. To undo a look: its row here and its case in paint.ts (brokenMark); the plain neutral comes back.
+// PICK 21 (game-plan/ENEMIES-behaviours.md l.303: "a neutral broken spark at the death point ... Chain links
+// show a growing neutral spark during their 0.10 s delay"; no fixture and no picture draws it): `rays`
+// separate strokes on the bearings of a star about the death point, long and short by turns, each from
+// `from` of the footprint's radius out to `long` or `short` of it; in a tell they grow from their inner ends
+// (the chain link's "growing"), from `grown` of their length at its first step, so that the mark is on the
+// floor from the first picture of a tell six steps long; in the strike they are whole.
+export const SPARK = { rays: 8, from: 0.3, long: 0.8, short: 0.55, grown: 1 / 3 } as const;
+// PICK 22 (research/round6/tools/mark_paint.py l.377 to l.379, fixture FX9-5, "for a in range(0, 360, 30):
+// s.arc(3, a + 5, a + 22, 19)", its l.92 "3.00 L aura reach; short segmented edge"; ENEMIES-elites.md l.43:
+// "Broken ... circle, radius 3.00 L, expands with notched shield-rim ticks ... for 0.90 s";
+// ENEMIES-behaviours.md l.784 "broken neutral aura"; LEAD-RULINGS.md LR291: "separated segments ... never one
+// closed ring, no glow on the floor, no hot core line"): twelve short segments of 17 degrees, the bare
+// notches between them the rim's ticks; in the tell the rim runs out from `from` of its radius to the whole
+// (the fixture is the whole aura; where it starts is mine), in the strike it is whole.
+export const AURA = { segments: 12, segmentDeg: 17, firstDeg: 5, from: 0.5 } as const;
+// PICK 23 (ENEMIES-behaviours.md l.367: "Neutral broken spawn circles at child spots, radius 0.35 L ... broken
+// rings rotate toward the centres"; l.378 "turning toward their centres"; the arcs are the fixture FX9-4's,
+// which CUE holds): the spot's three arcs turn by `turn` of a whole turn over the tell while their radius
+// draws in to `close` of the footprint's; in the strike they stand there. The fixture's notch in one arc's
+// outer lip (mark_paint.py l.375; GAME-PLAN-settings.md l.186, "a hollow arrival notch") is NOT painted: the
+// line is three dark edges wide and holds no bite that keeps its two edges.
+export const SPOT = { turn: 1 / 3, close: 0.75 } as const;
 
 // PICK 19 (game-plan/ENEMIES-behaviours.md l.562, "neutral broken tan bracket", names no colour, and no
 // table of src/data carries a tan; research/round6/tools/mark_paint.py l.69, the palette `neutral` of the
