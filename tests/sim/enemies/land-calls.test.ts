@@ -88,15 +88,25 @@ const spotOf = (bed: Bed, c: Carrier, e: Enemy): Vec => {
 describe('A land rule\'s say of a card\'s aim (LandRule.aim)', () => {
   it('the host lends the aim and the start only while a rule of the list has one', () => {
     const bed = makeBed();
-    expect([anyRuleAims(), anyRuleStarts()]).toEqual([false, false]);
-    expect([hostOf(bed.state, bed.ctx).aim, hostOf(bed.state, bed.ctx).ruleStart]).toEqual([undefined, undefined]);
-    rule({ aim: (_s, _c, _h, _e, _heading, plain) => plain });
-    expect([anyRuleAims(), anyRuleStarts()]).toEqual([true, false]);
-    expect(hostOf(bed.state, bed.ctx).aim).toBeTypeOf('function');
-    expect(hostOf(bed.state, bed.ctx).ruleStart).toBeUndefined();
-    rule({ start: () => false });
-    expect(anyRuleStarts()).toBe(true);
-    expect(hostOf(bed.state, bed.ctx).ruleStart).toBeTypeOf('function');
+    // The list's own rules are off it for this test (a rule of the list may bring an aim or a start of its
+    // own: Geometric Formation's aim), and back on it at its end: the lending is read with the test's rules.
+    const real = (RULES as LandRule[]).splice(0, RULES.length);
+    try {
+      expect([anyRuleAims(), anyRuleStarts()]).toEqual([false, false]);
+      expect([hostOf(bed.state, bed.ctx).aim, hostOf(bed.state, bed.ctx).ruleStart]).toEqual([undefined, undefined]);
+      rule({ aim: (_s, _c, _h, _e, _heading, plain) => plain });
+      expect([anyRuleAims(), anyRuleStarts()]).toEqual([true, false]);
+      expect(hostOf(bed.state, bed.ctx).aim).toBeTypeOf('function');
+      expect(hostOf(bed.state, bed.ctx).ruleStart).toBeUndefined();
+      rule({ start: () => false });
+      expect(anyRuleStarts()).toBe(true);
+      expect(hostOf(bed.state, bed.ctx).ruleStart).toBeTypeOf('function');
+    } finally {
+      // The test's own rules first (the list's end is theirs for afterEach), then the list's own in front.
+      (RULES as LandRule[]).splice(0, RULES.length);
+      listed = 0;
+      (RULES as LandRule[]).unshift(...real);
+    }
   });
 
   it('the rules are asked in the list\'s order, each with the answer of the one before it; null from one, and none after it is asked', () => {

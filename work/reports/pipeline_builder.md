@@ -2,6 +2,101 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## DV23 (the rest of the one move), written Dec 3, 2026, 9:46 AM MT
+
+Branch agent/data-views: DV22 0012a75e (addendum 012's settings, the block below) and one merge commit that brings the four commits of this move (the elites' keys; the boss attacks' names and what a boss owns; the PICK's lines; views.landRuleAttacks), built on DV21 before the lead's order of 9:30 AM MT put the addendum first; merged, never rebased; src/data made again by `npm run data` in the merge. The tree holds origin/main 261d92f5. src/data/MANIFEST.json MOVES: data set sha256 `4e0298f7cd449b056588b7ffcc1483068614fe842e297ec532ad79cb6343d641` (DV22: `18904aaa...`). The second move within the hour, by the lead's yes of 9:42 AM MT ("the rest of the one move as DV23 on top of DV22, for t32"). The push time and the head are in the mail.
+
+Ordered by the lead (8:41 AM MT): "the elites' three sound keys and the cards' own names (E064, E065, the inherited giants' cards, the sound's pairing-ahead rows) together in one move"; and (9:13 AM MT) "In the same move, asked by D (its pick LR52 stands until then): the Briar Snags' measures named on the Briar Snags card itself".
+
+### ONE TEST OF THE ELITES GOES RED ON THIS REV, BY THAT TEST'S OWN WORD
+
+MEASURED on this rev's tree: tests/sim/enemies/elites/obsidian-scarab-guard.test.ts, "Obsidian Lance-Charge: a lane, then the body travels it", fails with "a cue for Obsidian Lance-Charge, tell: expected true to be false". The elites' bed holds a list of cues owed by the data (tests/sim/enemies/elites/bed.ts l.322, `OWED_CUES = ['Obsidian Lance-Charge']`; l.473 to l.478: "the day the key is mended this goes red and the name comes off"). This rev mends the key (L032, L033), so the test says what it was written to say. The cure is one line of the elites' (the name off the list); it is not in a folder of mine. Told to the elites at 9:23 AM MT. STATED by the elites, 9:46 AM MT: the cut is committed on its tree ("OWED_CUES gone, bed.ts asks a cue for every card's tell and strike under its own name") and rides t32, tested over this rev before it is pushed. The lead's ruling of 9:42 AM MT: this rev is handed only together with the elites' cut. The two revs are green only together.
+
+### What it holds
+
+This rev CHANGES entries that were there: the keys of 30 cues of src/data/sound-triggers.json (and their provenance). It is the sound owner's ask (mails of 7:38 and 7:56 AM MT: "Take the rows from src/sound/pairing-ahead.json at that sha"), the elites' ask for three of them, and the lead's yes. No shape, no kind and no export changes; no other file of src/data changes but MANIFEST.json. The only reader of these keys is the sound (MEASURED: `rg -l "soundTriggerLines|sound-triggers.json|soundTriggers\b" src tests` outside src/data names src/sound/pairing.ts, tests/sound/gen/pairing-gen.ts, tests/sound/pairing.test.ts and my own tests/data files).
+
+1. The reader of the sound lines (pipeline/lib/soundtriggers.mjs) follows the sound's maker as of SOUND 10 (agent/sound 58534f90, tests/sound/gen/pairing-gen.ts), the same rules in the same order. None of the names is typed: each is read from data the build has already made.
+   - A move a giant inherits is keyed by its card's name: `Giant Hook`, `Giant Cut-in`, `Giant Shield Shove`, `Giant Ram` (the attack cards of the behaviours whose heading reads "<name>, inherited giant ... move"; game-plan/ENEMIES-behaviours.md). A cue row names it whole, or by its short name after the word "inherited" ("the inherited Cut-in"); the words after `PROPOSAL` in a row are not built.
+   - An attack of a behaviour card is keyed by the whole name of its heading where a row says only its first words and one card alone begins with them: E064, E065 `Acid Glob and Puddle` (was `Acid Glob`); B114 `Briar Snags` (was `Briar Snag`).
+   - A signature is keyed by its name (`views.bossSignatures`, DV21): B134 `False Moorings` (was "gas pocket of the signature False Moorings").
+   - A row that names no attack before its colon and names kit cards after it sounds at that beat of each of those cards: B127, B128 (Fan Volley, Tracking Burst, Bolt Wall), B554 (Keg Lob, Powder Ring, Great Barrel). The sound owner's pick, kept (see PICKS).
+   - A line whose body is a boss that does not own the attack is not made. What a boss owns: its attacks of attack-cards.json (`bosses`: a kit card by the kit's name, an inherited move by its card's name), its signature, and the behaviour cards of its land (a land rule). A row that would keep no line keeps them all. The 39 lines left out are listed in provenance/sound-triggers.json (`notOwned`, and on each cue): cues B451, B452, B572, B697, B699, B701, B703.
+   - The elites' three keys (asked by the elites, made by the sound since SOUND 8): L032 and L033 by the heading's name `Obsidian Lance-Charge` (`views.eliteAttacks.order`); A059 at the `recovery` of Sand Ridges (a `beat` row of pipeline/sound-triggers.where.tsv; the elites' owner's pick, ENEMIES-behaviours.md l.565).
+2. MEASURED: the 64 cues of src/sound/pairing-ahead.json at 58534f90 read the same here, line for line (trigger and key; the order of the lines in a cue aside): 64 same, 0 differ. Against DV21: 30 cues changed, every one of them among those 64; the lines went from 2,190 to 2,179; no cue lost its last line.
+   - The 30: A059, B114, B117, B127, B128, B134, B208, B210, B245, B248, B249, B272, B273, B276, B277, B421, B451, B452, B554, B610, B663, B676, B697, B699, B701, B703, E064, E065, L032, L033.
+3. Three words of the plan the reader goes by are `word` rows of pipeline/sound-triggers.where.tsv (`giant` = Giant, `inheritedBy` = inherited giant, `proposal` = PROPOSAL): none is typed in code. The reader stops by name (SoundTriggerError) when one is gone, when the attack cards are not made, when no card is a giant's move, and when a boss of the attack cards is no body of the Bestiary.
+4. `views.landRuleAttacks`, a new view (D's ask through the lead, 9:13 AM MT): the numbers of a land rule's own card, by the rows of pipeline/landrule-numbers.where.tsv (the reader of the behaviours' numbers). One card today, `Briar Snags, LA2 Swarmer, Skirmisher and Splitter` (game-plan/ENEMIES-behaviours.md l.537 on): `tell_s` 0.6 and `diameter_L` 0.9 (Tell), `live_s` 2 (Strike), `recovery_s` 0.3 (Recovery). Accessors `landRuleAttack(card)`, `landRuleAttackNumber(card, key)`; types `LandRuleAttackCard`, `LandRuleAttackMeasure`, `LandRuleAttack`. A view of its own: the lists of the behaviours' and of the giants' cards stand as they were (the build stops if a card stands in two).
+   - What every land rule shares, six values of the prose (`proseNumber(name)`), rows 118 to 120 of pipeline/views.where.tsv, all on game-plan/ENEMIES-behaviours.md l.523: `LandRule.SiteRest` 1.5 (the plan's own name, "use `LandRule.SiteRest` <n> s from the end of the live phase ..."); `land_rule_early_from_level` 1, `land_rule_early_to_level` 3, `land_rule_early_cap` 1 ("Levels <n> to <n> use a cap of <w> across the land": the cap is the plan's word "one"); `land_rule_cap_setting_from_level` 4, `land_rule_cap_setting_to_level` 10 ("The table gives starting settings for levels <n> to <n>").
+   - DECISION (what, why, where): the share of the rider's speed and the cap of levels 4 to 10 are not laid a second time: they are the settings `BriarSpeedShare` and `LandRule.BriarSnagsCap` already. The shared numbers are values of the prose and not keys of the card, because the plan writes them in the section over the cards and not on the card (l.523), and a view's key names the line it was read from. The Alpha Dire Wolf's keys (`snagCap`, `snagSiteRest_s` ...) stand as they are, so D's module of today reads on; MEASURED in tests/data/land-rule-attacks.test.ts that the two say the same numbers.
+5. Tests: pipeline/tests/landrulenumbers.test.mjs (2), tests/data/land-rule-attacks.test.ts (6); pipeline/tests/views.test.mjs: the test of a row of several names now reads a count the plan writes as a word at its place of the pattern. pipeline/tests/soundtriggers.test.mjs (the four new stops); tests/data/sound-keys.test.ts, four new (every boss of the attack cards is a body; no line of a boss with an attack it does not own, and the lines left out are in the provenance and not made; a giant's move by its card's name and only on the giants that inherit it; a behaviour card's attack by the whole name of its heading). pipeline/README.md: two paragraphs.
+
+### MEASURED (this clone, node v20)
+
+- npm run data: exit 0; 1,239 settings read, 0 differ; OVERRIDES rows 4; pipeline tests 146 pass, 0 fail. Counts of the manifest: sound lines 2,179 (DV22: 2,190), views 42 (41), prose values 157 (151).
+- npm run data:check: equals a fresh build, 99 files. tsc: 0.
+- npx vitest run tests/data tests/sound tests/sim/boss tests/sim/enemies tests/tools tests/engine-math.test.ts tests/no-clock.test.ts: 233 files, 232 passed, 1 failed (the elites' test above and no other); 3,384 tests passed, 1 failed, 11 skipped, 11 todo.
+- npm run build: dist/ 2,708 files; npm run hostcheck: PASS; npm run seams: 4 passed, 0 failed.
+- Additive against DV22: sound-triggers.json (the keys of the 30 cues, counts.lines) and its provenance change; views.json and views.ts only gain; MANIFEST.json (hashes, three counts). MEASURED on the commits before the merge against DV21 (`git diff abb56015 -- 'src/data/*.ts'` removes no line); the merge adds DV22's nine settings and nothing else.
+- A whole npm test: started at 9:22 AM MT on the earlier tree of this move and stopped at 9:34 AM MT for the lead's order (32 files passed, the elites' one failed, by then); NOT run whole on this rev (UNKNOWN; the trial is the judge).
+
+### PICKS
+
+Two new. (1) The sound owner's, kept so that the two read the same: pipeline/lib/soundtriggers.mjs (the comment over the last lines of `attacksIn`): B127, B128, B554 (game-plan/sound/cues.tsv l.439, l.440, l.857) name no attack before the colon and name kit cards after it; they sound at that beat of each of those cards. (2) tests/data/land-rule-attacks.test.ts: the five names `land_rule_early_from_level`, `land_rule_early_to_level`, `land_rule_early_cap`, `land_rule_cap_setting_from_level`, `land_rule_cap_setting_to_level` (the plan names none in code marks; `LandRule.SiteRest` is the plan's own). DV21's one pick stands (tests/data/giant-near-ends.test.ts).
+
+### NOT DONE
+
+- The lead's NOTE of 8:41 AM MT, kept here as asked, no work owed: STATED by the lead, t30's whole run had one red in the trial's partial clone (tests/ui/carry.test.ts, a whole carry read from the commit, 413.7 s against its 120 s limit); it is not the data's.
+- src/sound/pairing-ahead.json is the sound's file: its 64 rows now equal the view and can go when the sound chooses (its test lets a cue the view has taken still stand in the file; STATED by the sound, 7:56 AM MT; MEASURED green here with the file as it is).
+- The table of the forms a body can show (the lead's order of 9:22 AM MT, for the scene): NOT built, and the answer the order asks for instead. MEASURED by reading: the roster (game-plan/ENEMIES-rosters.md) names no forms per body; a body's section holds Land, Behaviour, Size, Stats, First met, Look, Attack on this body, Land twist, Tougher tier, Bestiary entry (l.42 to l.48 for the first). The nearest lines of the plan:
+  - game-plan/GAME-PLAN-catalogue.md l.218 on, the column "Kind and role": one kind word a body (Regular, Named elite, Giant, Boss, Lord) and, on l.228 alone, "(event)" (`Regular: Swarmer (event)`, the Carrion Crow-Swarm). It is in the data (catalogue.json) and is what the scene reads today.
+  - game-plan/ENEMIES-behaviours.md l.676 and the table from l.686: the scheduled elites, four regulars a land by shown name (columns A Swarmer, B Flanker, C Heavy Shieldbearer, D Skirmisher) beside the two named ones; l.500: the Plunderer has "No scheduled elite or giant". Not in the data as a list of bodies.
+  - Helpers are named card by card: the lords' in views.lordFights already (`helpers.body`, three lords); the bosses' in the prose of the boss cards, not read by body. Children: the Summoner's and the Splitter's lines.
+  - So "a Regular can be an elite, a helper and an event's body" is wider than the plan: the plan names 4 scheduled elites a land, not 10, and one event body. STATED by the lead, 9:42 AM MT: "No table in the plan, so the scene's table stays its PICK; I name it to the manager."
+- `ettin.chunk.count` (offered to J, no answer). The older open list stands: mark_paint.py-only numbers; the lesson-showing rules; the 8 word-valued appendix rows; a view of the overrides; the rear hoof offset (addendum 012 rule 8 makes no number yet).
+
+## DV22 (addendum 012's settings), written Dec 3, 2026, 9:41 AM MT
+
+The lead's order of 9:30 AM MT: the nine settings of kit/addenda/012-sizes-and-lengths.md in the data, first and as a small rev of their own. Branch agent/data-views: DV21 abb56015, a merge of origin/main f9595466 (T30's main d2f4fe5b and the commits after it, addendum 012 among them; merged, never rebased) and one commit. src/data/MANIFEST.json MOVES: data set sha256 18904aaa3242a4005e9ad5336a0cd57c6732758f9761c00cf487bdb0e44a7953 (DV21: 9572e632).
+
+### What it holds
+
+- pipeline/lib/addenda.mjs, the one place for every addendum's settings, and pipeline/addenda.where.tsv, one row an addendum (its file, the heading its settings stand under, why). Under that heading every line of a list that opens with a code mark is one setting, in the form the addendum itself names ("written in the form of the plan's own cards"): - `name` = value. The name is the addendum's own; the value is read from the line, never typed.
+- The nine go into src/data/settings.json beside the plan's, in the shape the plan's have (kind number, raw, value, unitInValue where the line gives a unit), and are read as the plan's are: settingNumber(name), ctx.data.number(name); SettingName holds the nine names. provenance/settings.json: the addendum's file and line, source 'addendum', the heading, the row of the where file. MANIFEST.json: the addendum is a source with its hash (so a mend of the addendum fails data:check until the data is made again), counts.settingsFromAddenda 9, counts.addendaRead.
+- The values, each MEASURED against its line of the addendum (l.11 to l.19): warchief.standard_radius_L 0.5, warchief.standard_radius_strong_L 0.6, bellcaptain.clapper.radius_L 0.5, death_moment_s 1.8, take_over_reply_s 2, transformation.moment_1_s 1.2, transformation.moment_2_s 1.2, transformation.moment_3_s 1, runner.escape_gem_count 24.
+- Stops, each by name: the addendum of a row is not in the clone; the heading does not stand once; a line of the list does not read as `name` = value; the value does not read; the list lays no setting; the name is a setting of the plan already (the addendum: "No value of the plan changes"; a change of a plan's value stays with pipeline/OVERRIDES.tsv) or stands twice.
+- The data's own check (pipeline/lib/verify.mjs, which uses none of the readers) holds each of the nine against its line as it holds the plan's: the line must hold the name in code marks and the value's own text.
+- Tests: pipeline/tests/addenda.test.mjs (3: every line against the file read again; the reader makes the same nine and takes no name of the plan; ten stops) and tests/data/addenda-settings.test.ts (2: each name of the addendum's list holds the number of its line, read from the addendum's own file; the addendum is a source). No name and no number is typed in either. pipeline/README.md: one section.
+
+### Decisions (the kit leaves it open: "How the data takes a setting of an addendum is the Builder's to lay")
+
+- In settings.json, not a view: the lead's order has them read by ctx.data.number(name), which reads settings.json. The lead's ruling "a word no line of the plan gives stays out of settings.json" stands: the addendum is that line (its own words), and each setting names it.
+- Only an addendum with a row is read. Scanning every addendum would make every new addendum on main a source of the manifest and fail data:check on main until the data moved; with a row, an addendum that lays no setting never touches the data.
+- An addendum cannot change a value of the plan here: that is a named stop. File pipeline/lib/addenda.mjs.
+- tools/plan-values.mjs is not mine and is not changed. It holds its own 12 named settings against settings.json and the plan commit against the manifest; MEASURED: `node tools/plan-values.mjs --check` passes on this rev. If "knows the new source" asks more of that tool, it is its owner's.
+
+### Additive
+
+MEASURED: settings.json and provenance/settings.json gain nine keys and change no other (diff: lines added only); settings.ts gains nine names of SettingName; MANIFEST.json: hashes, sources (one more), counts (settings 1,230 to 1,239, two new counts). index.ts and every other made file equal DV21. No export renamed.
+
+### MEASURED on this rev (the tree holds origin/main f9595466)
+
+- npm run data: exit 0; 1,239 settings read (765 tables, 349 sentences, 116 the plan's words, 9 the addenda), 0 differ; OVERRIDES rows 4; pipeline tests 144 pass, 0 fail.
+- npm run data:check: equals a fresh build, 99 files. plan-values --check: passes. tsc: 0.
+- npx vitest run tests/data tests/sound tests/sim/boss tests/sim/enemies tests/tools tests/engine-math.test.ts tests/no-clock.test.ts: 232 files, 232 passed; 3,373 tests passed, 11 skipped, 11 todo, 0 failed.
+- npm run build: dist/ 2,708 files; npm run hostcheck: PASS.
+- A whole npm test: NOT run on this rev (UNKNOWN; the trial is the judge).
+
+### PICKS
+
+None new (no comment opens with the word).
+
+### NOT DONE
+
+- The rest of the one move (the elites' three sound keys, the cards' own names, the Briar Snags' measures on their own card): built and measured on a local branch, pushed next on top of this rev. One elites' test goes red on it by its own word (tests/sim/enemies/elites/bed.ts l.322 OWED_CUES); told the elites' builder 9:23 AM MT.
+- The forms table (the lead's order of 9:22 AM MT): the plan names no forms per body; the nearest lines are in the next block's report.
+- Addendum 012 rule 8 (the rear hoof): the addendum makes no number, so the data holds none.
+
 ## DV21, written Dec 3, 2026, 8:18 AM MT
 
 Branch agent/data-views, a fast-forward of DV20 08bb3421 plus two commits and two merges of main: 6774b150 (addendum 010 and progress update 17) and b370ceda (addendum 011), both kit/ only; merged, never rebased. src/data/MANIFEST.json MOVED: data set sha256 `9572e63225dce7b13f6eb1f8c0e15bb1bd8cdd0b67a644f4f0c6162df457d13d` (DV20: `d48a39fe...`). The push time and the head are in the mail to the lead (one move of the data set an hour: no push before 8:33:34 AM MT, DV20's push being 7:33:34).

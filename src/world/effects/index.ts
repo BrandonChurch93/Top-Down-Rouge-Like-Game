@@ -19,6 +19,7 @@ import { RINGS_PART_SETTING, RING_LOOKS, ringLight } from './rings';
 import type { RingLook } from './rings';
 import { ARROW_PART_SETTING, FLAIL_PART_SETTING, LANCE_PART_SETTING, SUNDER_PART_SETTING, arrowFlight, flailBall, lanceThrust, sunderBurst } from './starters';
 import { bigDeathSpray as steelBigSpray, guardSpark, hitSpark, PART, steelDeath } from './steel';
+import { mutationShapeLines, trailFire } from './mutations';
 import { shapeLines } from './weapons';
 import type { ShapeFacts, ShapeLine } from './weapons';
 
@@ -219,6 +220,35 @@ export function weaponLines(book: FrameBook): ShapeLine[] {
   }, effects, shapeFacts());
 }
 
+/** The ticks between two stamps of the fire line's trail (`mutation_fire_trail_cadence`, its first number: the stamp's seconds). */
+export function trailStampTicks(): number {
+  return ticksOf(settingNumbers('mutation_fire_trail_cadence')[0] ?? 0);
+}
+/**
+ * The width of the band of fire in the trail's picture as the pack holds it, in L: the part's size
+ * (assets-src/fx-trail/part.json, `size.L`, held to this by tests/world/effects/mutations.test.ts), the
+ * widest trail of the plan, the first number of `mutation_fire_scorched_earth`.
+ */
+export function trailBandL(): number {
+  return settingNumbers('mutation_fire_scorched_earth')[0] ?? 0;
+}
+/** The painter of the fire line's trail over a frame book. */
+export function trailPainter(book: FrameBook): WorldPainter {
+  return trailFire(book, effects, settingNumber('weapon_ground_alpha_max'), trailStampTicks(), trailBandL());
+}
+/**
+ * The painters of what the knight's mutations lay (mutations.ts): the fire line's trail on its capsules, the
+ * frost line's breath on its sector with the Frost Horn's gust, the steel line's pulse on its circle with
+ * the Iron Bulwark's wave; look = the mutation's id of the data, in every form.
+ */
+export function mutationLines(book: FrameBook): ShapeLine[] {
+  return mutationShapeLines({
+    trail: (s) => trailFire(book, s, settingNumber('weapon_ground_alpha_max'), trailStampTicks(), trailBandL()),
+    gust: (s) => hornGust(book, s, hornAnglesOfTheData(), settingNumber(HORN_PART_SETTING)),
+    wave: (s) => bulwarkWave(book, s, settingNumber(BULWARK_PART_SETTING)),
+  }, effects, { flashLifeTicks: sunderLifeTicks() });
+}
+
 /** The painter of the scene's `trace`: nothing (see `installEffects`). */
 export const noTrace: WorldPainter = () => undefined;
 
@@ -244,7 +274,8 @@ export function installEffects(register: Sheets = world as Sheets): number {
   paint(PACK, 'spark', '', any, hitSpark(frameInfo, effects, paintedForL()));
   paint(PACK, 'spark', GUARD, any, guardSpark(frameInfo, effects, paintedForL()));
   // The knight's weapons, each on the shapes the rules lay for it (R24): in every form.
-  const lines = weaponLines(frameInfo);
+  // and what his mutations leave on the ground and in the air (kit/03-METHOD.md l.103), on their shapes.
+  const lines = [...weaponLines(frameInfo), ...mutationLines(frameInfo)];
   for (const l of lines) paint(PACK, 'shape', l.look, any, l.painter);
   // The scene's line from the knight to each hit stood "for every weapon's swing, shot and area, which the
   // frozen contract gives the scene no way to see" (src/scenes/level/STAND-INS.md l.25). The scene sees them
