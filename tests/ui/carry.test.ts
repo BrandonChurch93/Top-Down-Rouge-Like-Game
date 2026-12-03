@@ -5,22 +5,32 @@
 // Two lists name the copies: CARRY.json with MANIFEST.json (the screens of Phase 1, src/ui/carry-layouts.mjs)
 // and a file a screen in src/ui/carry/ (src/ui/carry-screen.mjs), so that a new screen joins by its own
 // files alone.
+// A second source, pipeline/compose/layouts/, holds the build's own composed files (the lead's BUILD-27 and
+// his ruling of Dec 3, 7:12 AM MT): each copy of it is named not approved in its ledger, by file; the
+// planning's file is the one carried where both sources hold a name; the carry writes nothing but its own
+// copies and ledgers.
+import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import carry from '../../src/ui/layouts/CARRY.json';
 import manifest from '../../src/ui/layouts/MANIFEST.json';
-import { carriedNames } from '../../src/ui/carry-layouts.mjs';
-import { partsOf, screenLists, screenNames, screenSums } from '../../src/ui/carry-screen.mjs';
+import { buildMoments, buildNames, carriedNames } from '../../src/ui/carry-layouts.mjs';
+import { BUILD, BUILT, NOT_APPROVED, PLANNING, SOURCE, fromOf, listMoments, partsOf, screenLists, screenNames, screenSums } from '../../src/ui/carry-screen.mjs';
 import { hasLayout, layoutMoments } from '../../src/ui/layouts';
 import type { Family } from '../../src/ui/window-rule';
 
 const here = (path: string): URL => new URL(`../../${path}`, import.meta.url);
-const SOURCE = 'research/round7/compose/layouts';
 const COPIES = 'src/ui/layouts';
 const sha = (path: string): string => createHash('sha256').update(readFileSync(here(path))).digest('hex');
-type Sums = Record<string, { sha256: string; bytes: number }>;
-const lists: { screen: string; moments: string[]; files: Sums }[] = screenLists();
+type Sums = Record<string, { sha256: string; bytes: number; notApproved?: true }>;
+const lists: { screen: string; moments: string[]; build?: { source: string; moments: string[] }; files: Sums }[] = screenLists();
+const root = fileURLToPath(new URL('../../', import.meta.url));
+/** The folders the carry never writes in (the lead, Dec 3, 7:12 AM MT). */
+const NEVER_WRITTEN = ['pipeline/compose', 'research', 'references', 'game-plan', 'prompts'];
+/** The time a whole carry into a folder aside may take, in ms: every layout is read and written once. A test's patience, not a number of the game. */
+const CARRY_MS = 120_000;
 const names: string[] = [...carriedNames(), ...screenNames()];
 const sums: Sums = { ...(manifest as unknown as { files: Sums }).files, ...(screenSums() as Sums) };
 
@@ -41,15 +51,72 @@ describe('the carried layouts', () => {
     for (const name of names) expect(sha(`${COPIES}/${name}`), name).toBe(sums[name]!.sha256);
   });
   const source = existsSync(here(SOURCE));
-  (source ? it : it.skip)('every copy equals its source in research/round7/compose/layouts (skipped where research/ is not checked out)', () => {
+  (source ? it : it.skip)('every copy equals its source: the planning\'s in research/round7/compose/layouts, a copy named not approved in pipeline/compose/layouts (skipped where research/ is not checked out)', () => {
     for (const name of names) {
-      expect(existsSync(here(`${SOURCE}/${name}`)), `${name} is in the source`).toBe(true);
+      const from = sums[name]!.notApproved === true ? BUILD : SOURCE;
+      expect(existsSync(here(`${from}/${name}`)), `${name} is in the source ${from}`).toBe(true);
+      expect(sha(`${COPIES}/${name}`), name).toBe(sha(`${from}/${name}`));
+    }
+  });
+  it('a copy of the build\'s own source is named not approved by file, its moment\'s name says so, and no other copy is', () => {
+    const notApproved = names.filter((name) => sums[name]!.notApproved === true);
+    expect(notApproved.length).toBeGreaterThan(0);
+    // Each is in the build's source to the byte (pipeline/ is in every clone), and the name of its moment holds the words.
+    for (const name of notApproved) {
+      expect(partsOf(name.slice(name.indexOf('/') + 1))!.moment, name).toContain(NOT_APPROVED);
+      expect(existsSync(here(`${BUILD}/${name}`)), `${name} is in ${BUILD}`).toBe(true);
+      expect(sha(`${COPIES}/${name}`), name).toBe(sha(`${BUILD}/${name}`));
+    }
+    // The ledgers name them: CARRY.json's `build` and each list's `build.moments`; a moment of the planning's lists is never one.
+    const told = [...buildNames(), ...lists.flatMap((l) => Object.keys(l.files).filter((f) => (l.build?.moments ?? []).includes(partsOf(f)!.moment)).map((f) => `${l.screen}/${f}`))];
+    expect([...notApproved].sort()).toEqual([...told].sort());
+    for (const l of lists) for (const moment of l.build?.moments ?? []) expect(l.moments, `${l.screen}/${moment}`).not.toContain(moment);
+    for (const l of lists) if (l.build !== undefined) expect(l.build.source, l.screen).toBe(BUILD);
+    const list = carry as unknown as { screens: Record<string, string[]> };
+    for (const [id, moments] of Object.entries(buildMoments() as Record<string, string[]>)) for (const moment of moments) expect(list.screens[id] ?? [], `${id}/${moment}`).not.toContain(moment);
+  });
+  it('the source a name is carried from: the planning\'s where it holds the name, also where both do; the build\'s where it alone does; none where neither does', () => {
+    const planned = ['a_computer.json', 'both_computer.json'], offered = ['both_computer.json', `b_${NOT_APPROVED}_computer.json`];
+    expect(fromOf('a_computer.json', planned, offered)).toBe(PLANNING);
+    expect(fromOf('both_computer.json', planned, offered)).toBe(PLANNING);
+    expect(fromOf(`b_${NOT_APPROVED}_computer.json`, planned, offered)).toBe(BUILT);
+    expect(fromOf('c_computer.json', planned, offered)).toBeNull();
+    // A moment of CARRY.json's `screens` is offered nothing by the build's source.
+    expect(fromOf(`b_${NOT_APPROVED}_computer.json`, planned, [])).toBeNull();
+  });
+  (source ? it : it.skip)('where both sources hold a file of one name the planning\'s is the copy (skipped where research/ is not checked out)', () => {
+    // Any name the build's source holds that the planning's holds too: the copy, if carried, is the planning's and is not named not approved.
+    const offered = readdirSync(here(BUILD), { withFileTypes: true }).filter((d) => d.isDirectory()).flatMap((d) => readdirSync(here(`${BUILD}/${d.name}`)).map((f) => `${d.name}/${f}`));
+    expect(offered.length).toBeGreaterThan(0);
+    for (const name of offered.filter((n) => existsSync(here(`${SOURCE}/${n}`)) && names.includes(n))) {
+      expect(sums[name]!.notApproved, name).toBeUndefined();
       expect(sha(`${COPIES}/${name}`), name).toBe(sha(`${SOURCE}/${name}`));
     }
   });
+  const git = existsSync(here('.git'));
+  (git ? it : it.skip)('the carry writes nothing under pipeline/compose/, research/, references/, game-plan/ or prompts/: a whole carry into a folder aside leaves them as they were (skipped where there is no commit to compare with)', () => {
+    const standing = (): string => execFileSync('git', ['status', '--porcelain', '--untracked-files=all', '--', ...NEVER_WRITTEN], { cwd: root }).toString();
+    const sumsOf = (folder: string): string[] => execFileSync('git', ['ls-files', '-s', '--', folder], { cwd: root }).toString().split('\n').filter((l) => l !== '');
+    const aside = `${root}out/work/carry-aside`;
+    rmSync(aside, { recursive: true, force: true });
+    mkdirSync(aside, { recursive: true });
+    const before = standing();
+    const tracked = sumsOf(BUILD).length;
+    execFileSync('node', ['src/ui/carry-layouts.mjs', '--to', aside], { cwd: root });
+    execFileSync('node', ['src/ui/carry-screen.mjs', ...lists.map((l) => l.screen), '--to', aside], { cwd: root });
+    expect(standing()).toBe(before);
+    expect(sumsOf(BUILD).length).toBe(tracked);
+    // What was laid aside is what stands in src/ui/: the same names, the same bytes.
+    const laid = readdirSync(`${aside}/layouts`, { withFileTypes: true }).filter((d) => d.isDirectory()).flatMap((d) => readdirSync(`${aside}/layouts/${d.name}`).map((f) => `${d.name}/${f}`));
+    expect(laid.sort()).toEqual([...names].sort());
+    for (const name of names) expect(createHash('sha256').update(readFileSync(`${aside}/layouts/${name}`)).digest('hex'), name).toBe(sums[name]!.sha256);
+    rmSync(aside, { recursive: true, force: true });
+  }, CARRY_MS);
   it('every screen and moment of CARRY.json has a layout for each family and each text size; a moment of src/ui/carry/ has one for each text size in every family that holds it at the first', () => {
     const list = carry as unknown as { families: Family[]; textSizes: number[]; screens: Record<string, string[]> };
-    const named = Object.entries(list.screens).flatMap(([id, moments]) => moments.map((m) => `${id}/${m}`));
+    const screens: Record<string, string[]> = { ...list.screens };
+    for (const [id, moments] of Object.entries(buildMoments() as Record<string, string[]>)) screens[id] = [...(screens[id] ?? []), ...moments];
+    const named = Object.entries(screens).flatMap(([id, moments]) => moments.map((m) => `${id}/${m}`));
     // A carried screen's moment is held where its source holds it (a panel of one family only): its files tell.
     const held = lists.flatMap((l) => Object.keys(l.files).map((f) => ({ screen: l.screen, ...partsOf(f)! as { moment: string; family: Family; size: number } })));
     for (const family of list.families) {
@@ -57,13 +124,13 @@ describe('the carried layouts', () => {
       const own = [...new Set(held.filter((h) => h.family === family && h.size === list.textSizes[0]).map((h) => `${h.screen}/${h.moment}`))];
       expect(layoutMoments(family)).toEqual([...named, ...own].sort());
     }
-    for (const [id, moments] of Object.entries(list.screens)) {
+    for (const [id, moments] of Object.entries(screens)) {
       for (const moment of moments) for (const family of list.families) for (const pct of list.textSizes) expect(hasLayout(id, moment, family, pct), `${id}/${moment} ${family} ${pct}`).toBe(true);
     }
     for (const h of held) {
       if (!hasLayout(h.screen, h.moment, h.family, list.textSizes[0]!)) continue;
       for (const pct of list.textSizes) expect(hasLayout(h.screen, h.moment, h.family, pct), `${h.screen}/${h.moment} ${h.family} ${pct}`).toBe(true);
     }
-    for (const l of lists) expect([...new Set(Object.keys(l.files).map((f) => partsOf(f)?.moment))].sort(), l.screen).toEqual([...l.moments].sort());
+    for (const l of lists) expect([...new Set(Object.keys(l.files).map((f) => partsOf(f)?.moment))].sort(), l.screen).toEqual([...listMoments(l)].sort());
   });
 });

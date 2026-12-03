@@ -12,7 +12,7 @@ import {
 import type { Mount, StableView } from '../../../src/ui/binders/stable';
 import { BINDERS, bound } from '../../../src/ui/bound';
 import { freshRunUi } from '../../../src/ui/flow';
-import type { LayoutElement } from '../../../src/ui/layouts';
+import type { LayoutElement, LayoutFile } from '../../../src/ui/layouts';
 import { nameOf, words } from '../../../src/ui/words';
 import { FAMILIES, carried, plain, said, sayings, uncontrolled } from './g2-kit';
 import * as road from '../../../src/ui/binders/stable';
@@ -20,9 +20,21 @@ import { STEPPER_ENDS } from '../../../src/ui/compose';
 import { kindOf } from '../../../src/ui/binders/store';
 import { emptyKept } from '../../../src/ui/binders/g2/account';
 import { DEED } from '../../../src/ui/binders/g2/deeds';
+import { STANDS, TURNED, turnStepDeg } from '../../../src/ui/binders/g2/turn';
 import { pressable, unanswered } from './g2-kit';
 
-const FILES = carried('stable');
+const STAND = STANDS.stable;
+const ALL = carried('stable');
+/** The build's own moment of a turn (not approved) is no moment a view asks for: the binder lays its stand-in on the others. */
+const STOOD = ALL.filter((f) => f.moment === STAND.turned);
+const FILES = ALL.filter((f) => f.moment !== STAND.turned);
+/** The other moments of a file's own family and text size, as the app hands them to a binder. */
+const siblingOf = (of: { family: string; size: string }) => (moment: string): LayoutFile | null => ALL.find((f) => f.moment === moment && f.family === of.family && f.size === of.size)?.file ?? null;
+const isStand = (el: LayoutElement): boolean => el.name === TURNED.name;
+const isArt = (el: LayoutElement): boolean => el.name.startsWith(STAND.art) && el.picture !== undefined;
+/** A file's elements with one kind of element taken out, however deep. */
+const without = (elements: LayoutElement[], gone: (el: LayoutElement) => boolean): LayoutElement[] =>
+  elements.filter((el) => !gone(el)).map((el) => (el.children === undefined ? el : { ...el, children: without(el.children, gone) }));
 const NONE = [].length;
 const KEY = 'menu.stable.';
 const TRIGGER = `${KEY}trigger_1_`;
@@ -202,6 +214,51 @@ describe('the binder of the Stable', () => {
       expect(bound('stable', file, null, freshRunUi(), false), name).toBe(file);
     }
   });
+
+  it('a mount turned from its front: the build\'s stand-in in the picture\'s own box and nothing else moved; its picture at the front; the file as it is with no stand-in at hand', () => {
+    expect(STOOD.length).toBeGreaterThan(NONE);
+    expect(STOOD).toHaveLength(FILES.filter((f) => f.moment === STAND.front).length);
+    for (const of of FILES) {
+      const view = viewOn(of.file.elements), turned: StableView = { ...view, turn: turnStepDeg() };
+      const front = shown(of.file.elements, view);
+      const art = find(front, isArt)!;
+      const out = structuredClone(of.file.elements);
+      show(out, turned, siblingOf(of));
+      const stand = find(out, isStand)!;
+      expect(find(out, isArt), of.name).toBeNull();
+      expect(stand.box, of.name).toEqual(art.box);
+      const laid = find(siblingOf(of)(STAND.turned)!.elements, isStand)!;
+      expect(kids(stand).map(said), of.name).toEqual(kids(laid).map(said));
+      // The stand-in's words keep their distance from its edges.
+      const [word, was] = [kids(stand)[0]!.box!, kids(laid)[0]!.box!];
+      expect(word.map((n, i) => (i < word.length / 2 ? n : stand.box![i]! - n)), of.name).toEqual(was.map((n, i) => (i < was.length / 2 ? n : laid.box![i]! - n)));
+      expect(without(out, isStand), of.name).toEqual(without(front, isArt));
+      // At the front, and with no stand-in carried, the file is the front's.
+      const still = structuredClone(of.file.elements);
+      show(still, view, siblingOf(of));
+      expect(still, of.name).toEqual(front);
+      const bare = structuredClone(of.file.elements);
+      show(bare, turned);
+      expect(bare, of.name).toEqual(front);
+    }
+  });
+
+  it('the stand-in\'s own file: the moment it was laid over with the stand-in for the picture; at the front the binder lays that moment\'s picture back', () => {
+    for (const of of STOOD) {
+      const base = siblingOf(of)(STAND.front)!;
+      expect(without(of.file.elements, isStand), of.name).toEqual(without(base.elements, isArt));
+      expect(find(of.file.elements, isStand)!.box, of.name).toEqual(find(base.elements, isArt)!.box);
+      const view = viewOn(base.elements);
+      expect(momentOf(view), of.name).toBe(STAND.front);
+      const out = structuredClone(of.file.elements);
+      show(out, view, siblingOf(of));
+      expect(out, of.name).toEqual(shown(base.elements, view));
+      const kept = structuredClone(of.file.elements);
+      show(kept, { ...view, turn: turnStepDeg() }, siblingOf(of));
+      expect(find(kept, isStand), of.name).not.toBeNull();
+      expect(find(kept, isArt), of.name).toBeNull();
+    }
+  });
 });
 
 /** The controls a composed moment leaves live that the reducer does not take, each with its reason. */
@@ -214,7 +271,7 @@ describe('the road of the Stable', () => {
   const CLOTHS = ITEMS.filter((i) => i.tab === ITEMS.find((c) => c.id.startsWith('horse_cloth'))!.tab);
   const KIND = kindOf(CLOTHS[0]!.tab)!;
   it.each(FAMILIES)('every control a composed moment leaves live is taken by press, or is named dead with its reason (%s)', (family) => {
-    for (const { name, file } of FILES.filter((f) => f.family === family)) {
+    for (const { name, file } of [...FILES, ...STOOD].filter((f) => f.family === family)) {
       const view = viewOn(file.elements);
       const controls = pressable(file, shown(file.elements, view));
       expect(controls.length, name).toBeGreaterThan([].length);

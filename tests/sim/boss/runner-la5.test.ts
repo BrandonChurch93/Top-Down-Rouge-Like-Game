@@ -4,17 +4,12 @@
 //
 // Two ways: the signature's seams asked as the role asks them, to prove each answer; and the Sled's flight
 // run through the role (the last describe), to prove the answers are played.
-//
-// One number the card writes with no name is handed in here (the signature's WAITS): the release ring's
-// time. Its stand-in is a time read from the data, of no meaning but that it is a time: when the data names
-// the card's own, the hand-in goes.
 import { describe, expect, it } from 'vitest';
 import { tellSeconds } from '../../../src/sim/boss/role';
 import type { Beat, BeatNow, Joint } from '../../../src/sim/boss/role';
 import { runner, runnerOwn } from '../../../src/sim/boss/runner';
 import type { RunnerKit } from '../../../src/sim/boss/runner';
 import { CUT_LOOSE, CUT_LOOSE_KEY, cutLoose, cutLooseOwn } from '../../../src/sim/boss/runner-la5';
-import type { CutLooseGiven } from '../../../src/sim/boss/runner-la5';
 import { NEAR, at, rideTo, roleFixture, standing, tick, until } from './role-helpers';
 import type { RoleFixture } from './role-helpers';
 
@@ -24,16 +19,17 @@ type Circle = { kind: 'circle'; x: number; y: number; r: number };
 const LAND = cutLoose().land;
 const DATA = roleFixture((frame) => runner(frame, []), 'Runner', false, LAND).data;
 const n = (name: Parameters<F['data']['number']>[0]) => DATA.number(name);
-/** The stand-in (see the head). */
-const GIVEN: Required<CutLooseGiven> = { tellS: n('goldthief.plunge_tell_s'), graceS: n('goldthief.breach_recovery_s') };
+/** The release ring's time (LA5 l.159) and the Stalkers' arrival grace (l.160), by their names. */
+const TELL = n('sled.cut_loose_tell_s');
+const GRACE = n('sled.cut_loose_arrival_grace_s');
 const far = (a: { x: number; y: number }, b: { x: number; y: number }) => Math.hypot(a.x - b.x, a.y - b.y);
 /** Where the two Stalkers burst free: on the rim of the sled's body, a quarter turn to each side of the way it heads. */
 const sides = (s: Sled) => [Math.PI / 2, -Math.PI / 2].map((turn) => at(s.f.body.pos, runnerOwn(s.f.fight).head + turn, s.f.body.radius));
 const SHARE = n('sled.cut_loose_share');
 
 /** The Sled-Robber: the Runner's role with the Pass's signature. */
-function sled(given: CutLooseGiven = GIVEN, strong = false, land = LAND) {
-  const sign = cutLoose(given);
+function sled(strong = false, land = LAND) {
+  const sign = cutLoose();
   const f: F = roleFixture((frame) => runner(frame, [sign]), 'Runner', strong, land);
   f.answer = () => true;
   const seams = sign.seams;
@@ -65,16 +61,6 @@ describe('Cut Loose: its place', () => {
     expect(cutLooseOwn(s.f.fight)).toEqual({ cut: false, stalled: false });
     expect(JSON.parse(JSON.stringify(s.f.fight.own[CUT_LOOSE_KEY]))).toEqual(s.f.fight.own[CUT_LOOSE_KEY]);
   });
-
-  it('with no time handed in it is off whole: at any health no ring shows', () => {
-    const s = sled({});
-    s.hurtTo(SHARE / 2);
-    expect(s.hit()).toBeNull();
-    expect(s.beat()).toBeNull();
-    expect(cutLooseOwn(s.f.fight).cut).toBe(false);
-  });
-
-  it.todo('the release ring\'s 0.9 s by its own name: the card writes it with no name (LA5 l.159; asked of the data agent)');
 });
 
 describe('Cut Loose, Sees (LA5 l.159)', () => {
@@ -90,7 +76,7 @@ describe('Cut Loose, Sees (LA5 l.159)', () => {
     expect(cutLooseOwn(there.f.fight).cut).toBe(true);
   });
 
-  it('the ring: one neutral circle on the rim of its own body where it stands, for the handed time, before what it broke off', () => {
+  it('the ring: one neutral circle on the rim of its own body where it stands, for sled.cut_loose_tell_s, before what it broke off', () => {
     const s = sled();
     s.hurtTo(SHARE / 2);
     const beat = s.hit()!;
@@ -99,7 +85,7 @@ describe('Cut Loose, Sees (LA5 l.159)', () => {
     expect(beat.marks[0]!.class).toBeNull();
     const ring = beat.marks[0]!.shape as Circle;
     expect(ring).toEqual({ kind: 'circle', x: s.f.body.pos.x, y: s.f.body.pos.y, r: s.f.body.radius });
-    expect(beat.tellS).toBe(GIVEN.tellS);
+    expect(beat.tellS).toBe(TELL);
     expect(beat.strikeS).toBe(0);
     expect(beat.openS).toBe(0);
     expect(beat.instead).toBe(false);
@@ -143,7 +129,7 @@ describe('Cut Loose, Happens (LA5 l.160)', () => {
     const ring = s.f.fight.ring!;
     for (const p of sides(s)) expect(far(p, ring)).toBeLessThan(ring.r);
     const called = s.hit()!.helpers!;
-    expect(called).toMatchObject({ behaviour: s.f.kit.helper, count: s.f.kit.helperCap, graceS: GIVEN.graceS });
+    expect(called).toMatchObject({ behaviour: s.f.kit.helper, count: s.f.kit.helperCap, graceS: GRACE });
     expect(called.count).toBe(['left', 'right'].length);
     // Beside the sled: one at each side.
     expect(called.at).toHaveLength(called.count);
@@ -181,14 +167,6 @@ describe('Cut Loose, Happens (LA5 l.160)', () => {
       expect(beat.marks[0]!.shape).toMatchObject({ x: ring.x, y: ring.y });
       beat.helpers!.at!.forEach((p, k) => expect(far(p, sides(s)[k]!)).toBeLessThan(NEAR));
     }
-  });
-
-  it('with no grace handed in the Stalkers come with no grace of the card\'s own', () => {
-    const s = sled({ tellS: GIVEN.tellS });
-    s.hurtTo(SHARE);
-    const called = s.hit()!.helpers!;
-    expect('graceS' in called).toBe(false);
-    expect(called.at).toHaveLength(called.count);
   });
 
   it('"replacing the 15 s helper call if not yet used": after the role\'s own call the slash frees none', () => {
@@ -234,11 +212,11 @@ describe('Cut Loose, Never (LA5 l.162)', () => {
 
 describe('Cut Loose, the stronger form (LA5 l.163)', () => {
   it('the Dread Sled-Robber is cut loose the same', () => {
-    const s = sled(GIVEN, true);
+    const s = sled(true);
     expect(runnerOwn(s.f.fight).strong).toBe(true);
     s.hurtTo(SHARE);
     const beat = s.hit()!;
-    expect(beat.tellS).toBe(GIVEN.tellS);
+    expect(beat.tellS).toBe(TELL);
     expect(s.tick(now(s, 'recovery'))?.slowTo).toBe(s.walk());
   });
 });
@@ -255,7 +233,7 @@ describe('Cut Loose, through the role', () => {
   }
   /** The flight run a little, then the blow, then on to the ring's first tick. */
   function atSlash(strong = false): Sled {
-    const s = sled(GIVEN, strong);
+    const s = sled(strong);
     for (let k = 0; k < s.f.ctx.ticks(s.f.kit.caltrop.tellS); k++) {
       chase(s);
       tick(s.f);
@@ -286,7 +264,7 @@ describe('Cut Loose, through the role', () => {
     for (const strong of [false, true]) {
       const s = atSlash(strong);
       const from = s.f.state.clock.tick;
-      const tell = s.f.ctx.ticks(tellSeconds(s.f.data, bag(s), GIVEN.tellS));
+      const tell = s.f.ctx.ticks(tellSeconds(s.f.data, bag(s), TELL));
       let hazards = 0;
       let open = 0;
       until(s.f, () => {
@@ -380,7 +358,7 @@ describe('Cut Loose, through the role', () => {
     }
   });
 
-  it('the Stalkers burst free beside the sled, with the handed grace of their own (l.160)', () => {
+  it('the Stalkers burst free beside the sled, with sled.cut_loose_arrival_grace_s of grace (l.160)', () => {
     for (const strong of [false, true]) {
       const s = atSlash(strong);
       const spots = sides(s);
@@ -396,12 +374,12 @@ describe('Cut Loose, through the role', () => {
       });
       const came = s.f.state.enemies.filter((e) => e.form === 'helper').map((e) => e.id);
       expect(came).toHaveLength(spots.length);
-      expect(bag(s).graced).toEqual(came.map((id) => ({ id, until: loose + s.f.ctx.ticks(GIVEN.graceS) })));
+      expect(bag(s).graced).toEqual(came.map((id) => ({ id, until: loose + s.f.ctx.ticks(GRACE) })));
     }
   });
 
   it('in another land the same Runner is not cut loose', () => {
-    const s = sled(GIVEN, false, LAND - 1);
+    const s = sled(false, LAND - 1);
     blow(s);
     for (let k = 0; k < s.f.ctx.ticks(s.f.kit.helpersAtS) / 2; k++) {
       chase(s);
