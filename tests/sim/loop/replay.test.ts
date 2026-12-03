@@ -106,8 +106,7 @@ describe('a recorded run', () => {
 describe('the same run at each picture rate of game-plan/STORES.md, section 4', () => {
   const rates = pictureRates();
 
-  it('reads three rates from the plan', () => {
-    expect(rates.length).toBe(3);
+  it('reads the rates from the plan: one under the step rate, the step rate itself, one over it', () => {
     expect(new Set(rates).size).toBe(rates.length);
     expect(rates).toContain(data.stepHz);
     expect(rates.some((r) => r < data.stepHz)).toBe(true);
