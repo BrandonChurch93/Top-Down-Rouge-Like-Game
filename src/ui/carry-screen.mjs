@@ -6,6 +6,8 @@
 // people carry two screens without touching one file. tests/ui/carry.test.ts reads both.
 // The source is read from the working tree where research/ is checked out, and from the commit on hand
 // (git cat-file) where it is not, so a sparse clone carries without checking research/ out.
+// A moment is held where the source holds it: the list's `files` is the truth. A moment the source composed
+// for fewer families than four (a panel of the upright phone only) is carried so, and the gaps are printed.
 // --check copies nothing and exits 1 when a copy differs from its source or is missing.
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
@@ -22,22 +24,24 @@ const sum = (buf) => createHash('sha256').update(buf).digest('hex');
 const git = (args) => execFileSync('git', args, { cwd: root, maxBuffer: 1 << 28 });
 
 /** The tails a layout's name may end on: a family, then a text size past the first. */
-const TAILS = shared.families.flatMap((family) => shared.textSizes.map((size) => `_${family}${size === shared.textSizes[0] ? '' : `_t${size}`}.json`));
-/** The moment a layout's file name tells, or null when the name is not a layout's. */
-export function momentOf(file) {
+const TAILS = shared.families.flatMap((family) => shared.textSizes.map((size) => ({ family, size, tail: `_${family}${size === shared.textSizes[0] ? '' : `_t${size}`}.json` })));
+/** What a layout's file name tells: its moment, its family and its text size; null when the name is not a layout's. */
+export function partsOf(file) {
   // The longest tail that fits, should one family's name ever end another's.
-  const tail = TAILS.filter((t) => file.endsWith(t)).sort((a, b) => b.length - a.length)[0];
-  return tail === undefined ? null : file.slice(0, -tail.length);
+  const found = TAILS.filter((t) => file.endsWith(t.tail)).sort((a, b) => b.tail.length - a.tail.length)[0];
+  return found === undefined ? null : { moment: file.slice(0, -found.tail.length), family: found.family, size: found.size };
 }
+/** The moment a layout's file name tells, or null when the name is not a layout's. */
+export const momentOf = (file) => partsOf(file)?.moment ?? null;
 
 /** The lists of src/ui/carry/: a screen each, as { screen, source, moments, files }. */
 export function screenLists() {
   if (!existsSync(LISTS)) return [];
   return readdirSync(LISTS).filter((f) => f.endsWith('.json')).sort().map((f) => ({ screen: f.slice(0, -'.json'.length), ...JSON.parse(readFileSync(join(LISTS, f), 'utf8')) }));
 }
-/** Every layout the lists of src/ui/carry/ name, as "screen/file". */
+/** Every layout the lists of src/ui/carry/ name, as "screen/file": the files of each list. */
 export function screenNames() {
-  return screenLists().flatMap((list) => list.moments.flatMap((moment) => TAILS.map((tail) => `${list.screen}/${moment}${tail}`)));
+  return screenLists().flatMap((list) => Object.keys(list.files).map((file) => `${list.screen}/${file}`));
 }
 /** The sha256 and the bytes of every copy the lists name, by "screen/file". */
 export function screenSums() {
@@ -63,7 +67,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     const layouts = source.names.filter((name) => momentOf(name) !== null);
     if (layouts.length === 0) { console.error(`carry-screen: the source holds no layout of "${screen}".`); bad += 1; continue; }
     const moments = [...new Set(layouts.map(momentOf))].sort();
-    const missing = moments.flatMap((moment) => TAILS.map((tail) => `${moment}${tail}`)).filter((name) => !layouts.includes(name));
+    const missing = moments.flatMap((moment) => TAILS.map((t) => `${moment}${t.tail}`)).filter((name) => !layouts.includes(name));
     const files = {};
     const differ = [];
     let bytes = 0;
@@ -77,7 +81,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     }
     if (!check) { mkdirSync(LISTS, { recursive: true }); writeFileSync(join(LISTS, `${screen}.json`), `${JSON.stringify({ source: SOURCE, moments, files }, null, 1)}\n`); }
     console.log(`carry-screen: ${screen}: ${moments.length} moments, ${layouts.length} layouts, ${bytes} bytes; ${missing.length} of a moment's files are not in the source${missing.length ? `: ${missing.join(', ')}` : ''}${check ? `; ${differ.length} copies differ` : ''}`);
-    if (missing.length > 0 || differ.length > 0) bad += 1;
+    if (differ.length > 0) bad += 1;
     if (differ.length > 0) console.error(differ.join('\n'));
   }
   process.exit(bad > 0 ? 1 : 0);
