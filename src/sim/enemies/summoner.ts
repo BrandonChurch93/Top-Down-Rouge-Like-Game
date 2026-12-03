@@ -9,7 +9,7 @@ import { addHazard } from '../contract/index';
 import type { Ctx, DataId, Enemy, JsonObject, State, Vec } from '../contract/index';
 import { bodyDef, bodyId, rosterBody } from './bodies';
 import type { Hand, Host } from './frame';
-import { bagOf, bearing, clearAt, dist, enter, faceRider, holdHazard, inProgress, keysOf, lock, over, spendOwn, strikeClass, tierOf } from './hand';
+import { bagOf, bearing, clearAt, dist, enter, faceRider, holdHazard, inProgress, keysOf, lock, over, spendOwn, strikeClass, takePlace, tierOf } from './hand';
 import { classOf, COUNT_WORDS, NEUTRAL_CLASS, num, tierNum } from './reads';
 
 const ROLE = 'Summoner';
@@ -169,15 +169,19 @@ function startCast(state: State, ctx: Ctx, e: Enemy, host: Host, heading: string
 function bear(state: State, ctx: Ctx, e: Enemy, host: Host, heading: string): void {
   const play = playOf(e);
   const graceUntil = state.clock.tick + ctx.ticks(num(heading, 'childGrace_s'));
+  let born = 0;
   for (const [i, x] of play.xs.entries()) {
     const child = host.spawnChild(play.swarm as DataId, { x, y: play.ys[i]! }, e);
     if (!child) continue;
+    born += 1;
     child.ai['summon'] = { by: e.id, graceUntil };
     child.contact = false;
     // Its Hook waits out the grace too: the cooldowns of its cards start no sooner.
     const cds = keysOf(child).cds;
     if (Array.isArray(cds)) for (const [at, until] of cds.entries()) cds[at] = Math.max(until, graceUntil);
   }
+  // Contract 3, V2: the bodies it called arrive, once a cast.
+  if (born > 0) ctx.emit({ type: 'enemyBeat', id: e.id, body: e.body, beat: 'summon' });
   play.xs = [];
   play.ys = [];
   play.marks = [];
@@ -229,7 +233,8 @@ export const summoner: Hand = {
       if (tick >= (k.cds[0] ?? 0) && inProgress(state, ROLE) < castCap(state) && host.mayStart(e)) {
         // "Skip if no valid spot is available" (l.375); "Do not cast if all spots fail" (l.386).
         const spots = castSpots(state, ctx, e, heading, aim);
-        if (spots.length > 0) {
+        // The land's place, asked last (Host.place; l.38, "or active spawn cue").
+        if (spots.length > 0 && takePlace(host, e)) {
           startCast(state, ctx, e, host, heading, aim, spots);
           return 'busy';
         }

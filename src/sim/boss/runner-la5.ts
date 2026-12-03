@@ -26,11 +26,6 @@
 // Every number is read by its name from src/data/. No number of the game is typed here.
 //
 // WAITS:
-// - The ring's time, "for 0.9 s" (l.159), has no name (asked of the data agent). Until it is named it is
-//   handed in (`given.tellS`); with none handed in the signature is off whole.
-// - "0.60 s arrival grace" (l.160) has no name (asked of the data agent, DV18's
-//   `sled.cut_loose_arrival_grace_s`). Until it is named it is handed in (`given.graceS`); with none handed
-//   in the Stalkers come with the frame's own grace alone.
 // - "using standard Cut-in without Shatter Shards" (l.160): the helpers' own behaviour and the land rule,
 //   the enemies' module; nothing here.
 import { PI, cos, hypot, sin } from '../../core/math';
@@ -59,21 +54,11 @@ export function cutLooseOwn(fight: BossFight): CutLooseOwn {
   return signOwn<CutLooseOwn>(fight, CUT_LOOSE_KEY);
 }
 
-/** What the card writes with no name, handed in until the data names it (see WAITS). */
-export type CutLooseGiven = {
-  /** How long the release ring shows before the slash, in seconds (l.159). */
-  tellS?: number;
-  /** The Stalkers' arrival grace, in seconds (l.160 "with 0.60 s arrival grace"). */
-  graceS?: number;
-};
-
 /** The two Stalkers in the traces, one at each side of the sled (l.160 "the two Snow Stalkers"). */
 const SIDES = ['left', 'right'] as const;
 
-/** Cut Loose, for the Runner's role: `runner(frame, [cutLoose(given)])`. */
-export function cutLoose(given: CutLooseGiven = {}): Signature<RunnerSeams> {
-  const tellS = given.tellS ?? null;
-
+/** Cut Loose, for the Runner's role: `runner(frame, [cutLoose()])`. */
+export function cutLoose(): Signature<RunnerSeams> {
   /**
    * Sees (l.159), Happens (l.160): the slash, when its health is at the card's share or under it.
    * PICK (l.159 "a neutral broken release ring ... around the leather traces" names no size): the rim of its
@@ -91,7 +76,6 @@ export function cutLoose(given: CutLooseGiven = {}): Signature<RunnerSeams> {
    * the stall.
    */
   function slash(ctx: Ctx, fight: BossFight, body: Enemy): Beat | null {
-    if (tellS === null) return null;
     const own = cutLooseOwn(fight);
     const bag = runnerOwn(fight);
     if (own.cut || bag.leaving) return null;
@@ -105,13 +89,17 @@ export function cutLoose(given: CutLooseGiven = {}): Signature<RunnerSeams> {
       const out = ring ? hypot(p.x - ring.x, p.y - ring.y) : 0;
       return ring && out > ring.r ? { x: ring.x + ((p.x - ring.x) / out) * ring.r + 0, y: ring.y + ((p.y - ring.y) / out) * ring.r + 0 } : p;
     });
-    const called: NonNullable<Beat['helpers']> = { behaviour: kit.helper, count: Math.min(kit.helperCap, SIDES.length), at };
-    if (given.graceS !== undefined) called.graceS = given.graceS;
+    const called: NonNullable<Beat['helpers']> = {
+      behaviour: kit.helper,
+      count: Math.min(kit.helperCap, SIDES.length),
+      at,
+      graceS: ctx.data.number('sled.cut_loose_arrival_grace_s'),
+    };
     return {
       name: CUT_LOOSE,
       marks: [{ class: null, shape: { kind: 'circle', x: body.pos.x + 0, y: body.pos.y + 0, r: body.radius } }],
       clearOf: null,
-      tellS,
+      tellS: ctx.data.number('sled.cut_loose_tell_s'),
       strikeS: 0,
       // The stall: given on its first tick (`beatTick`), so these seconds never run out as a recovery.
       recoveryS: ctx.data.number('sled.cut_loose_open_s'),

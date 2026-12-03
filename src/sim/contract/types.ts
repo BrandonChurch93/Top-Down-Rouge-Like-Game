@@ -451,6 +451,18 @@ export type DamageClass = 'Graze' | 'Hit' | 'Heavy' | 'Crushing';
  *    'boss', targetable while its role says so, contact false; it pays no reward and has no place in any cap;
  *    boss.damage hands the damage dealt to the role and never removes the body by its health. A reader that
  *    sorts by form treats a part as the boss's: aimed at and hit like the boss, drawn by its `body`.
+ *    Contract 3A3 (D2's ask of Dec 3, 2026, 5:36 AM MT, taken by the lead; ENEMIES-elites.md l.551, l.554,
+ *    the Chime Caller's planted Chime-Staff): a part may be the enemies' as well, owner 'enemies': a thing an
+ *    elite planted, a target that is neither the elite nor a child. Everything above holds for it with its
+ *    owner in the boss's place: targetable while its holder's card says so, contact false, no reward, no
+ *    place in any cap; enemies.damage hands the damage dealt to the holder's hand (its card's state), which
+ *    keeps the part's own health, and never removes the part by `hp`; the holder's hp is not touched (D2's
+ *    reading of Dec 3, 2026, 6:19 AM MT). A reader that sorts by form reads `owner` beside it.
+ *    PICK (D2's ask names no field for the holder; ENEMIES-elites.md l.551, "its Chime-Staff"): an enemies'
+ *    part names the body that holds it in `parent`, as a child names its caster. To undo: this sentence and
+ *    the bed's line for it (tests/sim/integration/fills.ts).
+ *    PICK (ENEMIES-elites.md l.551 and l.554 name the staff and no class for a weapon's aim): an enemies'
+ *    part is aimed at and hit like the elite that holds it. To undo: this sentence.
  * Words, no field (E11; BALANCE-weapons.md l.69, l.90 to l.94): a lord is form 'boss' with hpClass 'Lord';
  * there is no form of its own for a lord, and "elites, giants, bosses and lords first" and Smite read it as big.
  */
@@ -534,7 +546,10 @@ export interface Enemy {
   /** The state machine of its attack card and its motion: its owner's own. */
   ai: JsonObject;
   // Contract 3: every field below is optional, and absent reads as the body read before it.
-  /** E2: the id of the body that summoned it (SpawnRequest.parent); absent when none did. */
+  /**
+   * E2: the id of the body that summoned it (SpawnRequest.parent); absent when none did.
+   * Contract 3A3: for a part of the enemies (EnemyForm, 'part'), the id of the body that holds it.
+   */
   parent?: number;
   /** E3: where the body is; absent = 'ground'. Its owner writes it. */
   pose?: EnemyPose;

@@ -14,18 +14,17 @@
 //   measures asked"); when a name lands, the one call here moves to enemyCardNumber and nothing else moves.
 //   tests/sim/boss/lords/numbers.test.ts reads each of these again off its own line of game-plan/, so a read
 //   that lands on another number of the same field fails there;
-// - the lords' rest by land: the table "Fight tempo" of ENEMIES-lords.md (planTable, column "Base rest, s");
+// - the lords' rest by land and the shares of health at their gates: the data's view of the lords' shared
+//   sentences (DV17: lordBaseRest, lordGateShare; ENEMIES-lords.md l.767, l.38);
 // - a lord's fight order, helpers, mount and land: the data's view of the lords' fights (DV16,
 //   lordFightOfLand), where the pipeline has read his section card's words.
-import { enemyCardNumber, enemyCards, levels, lordFightOfLand, planTable, proseNumber } from '../../../data/index';
+import { enemyCardNumber, enemyCards, levels, lordBaseRest, lordFightOfLand, lordGateShare, proseNumber, views } from '../../../data/index';
 import type { SettingName } from '../../../data/index';
 import type { DataId, SimData } from '../../contract/index';
 
 const SHARED_SPACE = 'Fight, space and warnings';
 const SHARED_PHASES = 'Phases, loops, helpers and the wall';
 const LORDS_FILE = 'ENEMIES-lords';
-const TEMPO_SECTION = 'Fight tempo';
-const REST_COLUMN = 'Base rest, s';
 
 function cardOf(heading: string): (typeof enemyCards)[number] {
   const found = enemyCards.filter((c) => c.heading === heading && c.file.endsWith(`${LORDS_FILE}.md`));
@@ -112,6 +111,8 @@ export interface LordKit {
   bodyR: number;
   hurtR: number;
   walkLs: number;
+  /** l.840: the length of one step of a lord's march, a weight transfer. */
+  marchStepL: number;
   rideLs: number;
   riderBodyR: number;
   /** l.30: the room to answer. */
@@ -120,19 +121,6 @@ export interface LordKit {
   wayOutClearL: number;
   /** BALANCE.md l.263, l.1042: what a lord's strike is multiplied by in this land. */
   hitMult: number;
-}
-
-function restOfLand(land: number): number {
-  const table = planTable(LORDS_FILE).tables.find((t) => t.section[t.section.length - 1] === TEMPO_SECTION && t.header.includes(REST_COLUMN));
-  if (!table) throw new Error(`the lords' file has no table of ${TEMPO_SECTION} with a column "${REST_COLUMN}"`);
-  const row = table.rows.find((r) => r[0]!.startsWith(`${land}. `));
-  if (!row) throw new Error(`the table of ${TEMPO_SECTION} has no row of land ${land}`);
-  // PICK (ENEMIES-lords.md l.767 "Use the exact evenly stepped base rest ... The table rounds the durations
-  // only for display"): the data names neither end of the formula, so the rest is the table's cell, which is
-  // the formula's value rounded to a thousandth of a second (less than a tick). Asked of the data agent.
-  const rest = Number(row[table.header.indexOf(REST_COLUMN)]);
-  if (!Number.isFinite(rest)) throw new Error(`the table of ${TEMPO_SECTION} holds no rest for land ${land}`);
-  return rest;
 }
 
 function hitMultOf(data: SimData, land: number): number {
@@ -174,7 +162,8 @@ export function lordKit(data: SimData, land: number): LordKit {
     breakS: n('lord_phase_break_s'),
     // Loops: "last 0.50 to 1.00 s ... Approach at Walk up to 1.2 s if needed".
     approachS: measure(SHARED_PHASES, 'Loops', 's', SECOND),
-    restS: restOfLand(land),
+    // "Use the exact evenly stepped base rest ... The table rounds the durations only for display" (l.767).
+    restS: lordBaseRest(land),
     openBonus: n('open_bonus_lord'),
     helperLifeS: n('lord_helper_lifetime_s'),
     helperClearL: n('lord_helper_clearance_L'),
@@ -183,6 +172,7 @@ export function lordKit(data: SimData, land: number): LordKit {
     bodyR: n('enemy_lord_body_radius_L'),
     hurtR: n('enemy_lord_hurt_radius_L'),
     walkLs: n('speed_walk') * n('knight_ride_speed_L_s'),
+    marchStepL: n('lord_march_step_L'),
     rideLs: n('knight_ride_speed_L_s'),
     riderBodyR: n('rider_body_radius_L'),
     reachMarginS: n('boss_reach_margin_s'),
@@ -211,10 +201,14 @@ export function lordHealth(data: SimData, land: number, level: number): number {
 
 /** The health a phase ends at: two notches on one bar (ENEMIES-lords.md l.38). */
 export function gateHealth(maxHp: number, phase: number, phases: number): number {
-  // PICK (l.38 "lord_three_phase_gate_first_share = two thirds and lord_three_phase_gate_second_share = one
-  // third of maximum health remaining"; the data holds neither setting, asked by name): the notches are the
-  // even shares of lord_phases, which are two thirds and one third for three phases.
-  return phase >= phases ? 0 : (maxHp * (phases - phase)) / phases;
+  if (phase >= phases) return 0;
+  // "Put two notches on one bar at lord_three_phase_gate_first_share = two thirds and
+  // lord_three_phase_gate_second_share = one third of maximum health remaining" (l.38): the share by the plan's
+  // own name of the gate, the gates in the plan's order.
+  const gates = views.lordRules.gateShares.order;
+  const name = gates[phase - 1];
+  if (gates.length !== phases - 1 || name === undefined) throw new Error(`the plan names ${gates.length} gates of a lord; a fight of ${phases} phases has no gate at the end of phase ${phase}`);
+  return maxHp * lordGateShare(name);
 }
 
 // ---------------------------------------------------------------------------------------------------
@@ -244,7 +238,10 @@ export interface LordSection {
   entry: (string | null)[];
   fallback: string;
   signature: string;
-  /** True when his Fight order has him "Reset in the gate-side half" at a gate (Vane's, l.54). */
+  /**
+   * True when his Fight order has him reset at a gate (Vane's "Reset in the gate-side half", l.54): the view
+   * carries where (LordFight.reset, DV19), null for a lord who stands through his break.
+   */
   resets: boolean;
   /** The heading of each attack card in the data, by its code. */
   cardHeading: Record<string, string>;
@@ -253,13 +250,10 @@ export interface LordSection {
   opensLand: number | null;
 }
 
-/** "Reset in the gate-side half" (Vane's Fight order, l.54): the one word of a section the view does not carry. */
-const RESETS = /\bReset in the gate-side half\b/;
-
 /**
  * A lord's section: his fight's order, entry cards, plain fallback, signature, mount and land from the data's
  * view of the lords' fights (DV16, views.lordFights by the land's code), where the pipeline reads the plan's
- * words once; the headings from the levels' rows. No pattern over the plan's words stands here but RESETS.
+ * words once; the headings from the levels' rows. No pattern over the plan's words stands here.
  */
 /** The levels' row of a land that has a lord, and the land's code (LA1 to LA8), by which the views name it. */
 function lordRow(land: number): { row: (typeof levels)[number] & { lord: NonNullable<(typeof levels)[number]['lord']> }; code: string } {
@@ -289,7 +283,7 @@ export function lordSection(_data: SimData, land: number): LordSection {
     entry: [...fight.phaseEntry],
     fallback: fight.fallback,
     signature: fight.signature,
-    resets: RESETS.test(words(heading, 'Fight order')),
+    resets: fight.reset !== null,
     cardHeading,
     mount: fight.firstClear.mount,
     opensLand: next ? next.number : null,
