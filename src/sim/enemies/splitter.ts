@@ -12,6 +12,7 @@ import type { Ctx, DataId, Enemy, Hazard, JsonObject, State, Vec } from '../cont
 import { rosterBody } from './bodies';
 import type { Hand, Host, Laid } from './frame';
 import { bagOf, bearing, clearAt, dist, enter, hazardBy, inProgress, keysOf, lock, over, spendOwn, strikeClass, takePlace, tierOf } from './hand';
+import { leaveSnag } from './landrule';
 import { cardOf, classOf, marked, num, tierNum, tougher } from './reads';
 
 const ROLE = 'Splitter';
@@ -182,7 +183,13 @@ export const splitter: Hand = {
       return 'busy';
     }
     if (k.st === 'strike') {
-      if (over(state, e)) enter(state, ctx, e, 'recover', num(heading, 'recovery_s'));
+      if (over(state, e)) {
+        enter(state, ctx, e, 'recover', num(heading, 'recovery_s'));
+        // Briar Snags (l.539, "Once per completed ... Shell Snap strike ... Clamp box far-face midpoint"):
+        // the middle of the box's far side, its length along the locked bearing from the feet.
+        const len = num(heading, 'boxLength_L');
+        leaveSnag(state, ctx, host, e, { x: e.pos.x + k.dx * len, y: e.pos.y + k.dy * len });
+      }
       return 'busy';
     }
     if (k.st === 'recover') {

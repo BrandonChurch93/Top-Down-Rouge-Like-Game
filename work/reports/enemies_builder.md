@@ -1,5 +1,149 @@
 # Report of /root/enemies_builder (D), newest on top
 
+## Dec 3, 2026, 9:24 AM MT. ENEMIES 11: Cinder Fall, the land rule of LA6; main d2f4fe5b merged
+
+The lead's word of 9:13 AM MT ("T30 LANDED ... merge origin/main"; "Cinder Fall next, its own rev: yes").
+Merge 5c2f68ea of main d2f4fe5b into ENEMIES 10 59df98da (no conflict; the trailer is on it), then this rev.
+
+**What it holds** (game-plan/ENEMIES-behaviours.md l.581 to l.588; the caps l.522 to l.533; the shared
+placement l.519; pipeline/GROUND-MARKS.tsv row 40: form deathPulse, mark Landing ring)
+
+- src/sim/enemies/landrule.ts, `cinderFall`: a Hellhound, an Obsidian Knight or an Iron Juggernaut (a
+  regular or an elite; no helper) that is KILLED leaves one pulse at its final feet: a disk of the card's
+  radius in its tell for the card's Tell time, then live for its Strike time, class Graze, `once`, raw the
+  level's Graze; no pool after it. The recovery is the picture's.
+- Called from the module's `kill` (the rider's weapons) and from `fall` when another body's strike killed
+  it (l.588, the ally blast); never from `remove` (cleared, silent, withdrawn, faded) nor from `perish`.
+  After the body let go of what was its own, so that its own marks are neither in the site test nor on
+  the ground when the way out is asked.
+- "If it is not visible, already capped or the safe route fails, only ordinary elemental finish plays":
+  the view (the disk whole outside the camera rectangle: none), the cap (`LandRule.CinderFallCap`, one
+  before the later level; pending and live pulses count), the way out (asked with the pulse on the ground).
+- The shared placement as for the snag: no overlap of a rule footprint that stands, the site's rest, no
+  mark in its tell covered, one place of the land from the tell to the pulse's end.
+- `layEffect` (landrule.ts) now holds what the two rules share (cap, site, place, way out, the rest of
+  the site); `leaveSnag` goes through it. The snag's tests and rule-offs were run again on it.
+- M9: one row more, "Cinder Fall, LA6 Flanker, Heavy Shieldbearer and Charger", a Hellhound killed in the
+  real module: the ring is laid in its tell before the pulse. The printed line: `with a ground mark 24
+  (the list's 24; 18 laid it before the hit, 6 are a regular's card that lays none ...), without 8 (the
+  list's 8); 32 cards played (8 of them the module's own, in the real module), 0 not built`.
+
+**MEASURED** (on the tree of this rev, main d2f4fe5b merged)
+
+- `npx tsc --noEmit`: exit 0.
+- Focused set (tests/sim/enemies, tests/sim/director, tests/engine-math.test.ts, tests/no-clock.test.ts):
+  77 files, 1,101 passed, 0 failed, 0 skipped (/tmp/focus11.txt; the merge brought the elites' new files).
+- Riding set (tests/sim/integration, tests/sim/loop, tests/bots, tests/sim/field/loop.test.ts,
+  tests/app/elite-cue.test.ts, tests/scenes/level/seam-bodies.test.ts, tests/world/bodies/clip.test.ts,
+  tests/sim/boss/warlord-la2.test.ts, tests/sound): 42 files, 580 passed, 0 failed, 29 skipped (/tmp/ride11.txt).
+- Rule-offs: 57 red in briar-snags, cinder-fall or m9 (/tmp/mut14.py: 24 of Cinder Fall and the shared `layEffect`, 33 of
+  the snag). 52 were red in one whole pass; that pass left two green (the pulse's `stays`, which nothing
+  reads: taken out; the cap's setting name, both caps being 2: a test now reads the name asked of the data,
+  for each rule) and those, with three of the snag's times rewritten for `layEffect`, were run after: red.
+- PICK lines: 93 in 18 files (was 91 in 18).
+- NOT RUN: the whole `npm test`, `npm run build` (the trial is the judge).
+
+**PICKS (2 new, both in src/sim/enemies/landrule.ts, at `cinderFall`)**
+
+1. "If it is not visible" (l.583) names no test: visible as a body is logically on screen (BALANCE-feel.md
+   l.404): not the whole of the disk lies outside the camera rectangle.
+2. "Clipped for terrain before warning" (l.586): a hazard holds one shape and no clipped one; the disk is
+   laid whole (what of it lies in a solid meets no rider). The snag's PICK is the other way (a patch that
+   meets a solid is not laid): a corpse lies where it lies, a patch has a parent result to fall back to.
+
+**NOT DONE**
+
+- The share of deaths that show a pulse (l.531, "45 to 65% of actual carrier deaths") is a play-review
+  target, not measured: no ride of the integration bed is in LA6.
+- The rider hurt by the pulse: the module's bed has a stub rider; the hazard's fields are MEASURED, the
+  Graze on a real rider is not.
+- The rule's lesson beat, `landRuleMet`, `Hazard.mark` (kind ring) on the pulse: not built.
+- "Readable under reduced effects", the three extra marks, the sounds: the picture's and the sound's.
+- The five other land rules, in the order given: Lingering Bile's two other carriers next.
+- Still owed from before: as listed under ENEMIES 10.
+
+## Dec 3, 2026, 9:08 AM MT. ENEMIES 10: Briar Snags, the land rule of LA2
+
+The lead's order of 8:46 AM MT ("Briar Snags next, its own rev, for t32"), on ENEMIES 9 c7e0aeed (no merge
+in this rev; main is merged only after T30 LANDED).
+
+**THE LINE OWED: the every-tick rider on c7e0aeed** (MEASURED 8:50 AM MT, a scratch test of the integration
+bed, deleted after): seed 20261202: way-out calls 291, begun 291, delayed 0, cancelled 0, held 0, hash
+fe6291018e092345 (the hash of ENEMIES 8), death tick 46,991. Seed 20261203: calls 88 (83 starts and 5
+askings again), begun 82, delayed 3, cancelled 0, held 1 at the end: 83 = 82 + 0 + 1; hash 9af058b16ed37aed.
+
+**What it holds** (game-plan/ENEMIES-behaviours.md l.537 to l.544; the caps l.522 to l.533; the shared
+placement l.519; pipeline/GROUND-MARKS.tsv row 36: form patchSlow, mark none)
+
+- NEW src/sim/enemies/landrule.ts: what the land rules share (`ruleCap`, `ruleInPlay`, `siteFree`) and the
+  snag (`leaveSnag`, `carriesSnags`, `snagRadius`, `snagTimes`, `noteSnagShot`, `snagsWhereShotsEnd`).
+- The patch: a disk of the card's diameter, a hazard of its own with `effect: 'slow'`, `share:
+  BriarSpeedShare`, raw 0, `card` the rule's heading, in its tell for the card's Tell time, then live for
+  its Strike time. B's rider reads it as it reads every slow patch (MEASURED in the test by B's own
+  `slowShare`; STATED of B's way out, by its line 214: a patch and a solid for the widths). It outlives
+  its body (l.517).
+- Who leaves one: a Briar Thrall, a Thorn Archer, a Bramble Pod, as a regular or an elite; no helper, no
+  named elite, no body of another land (l.509, l.517).
+- Where and when (l.539): at the Hook's fan tip on the tick its strike ends (an elite's pair: once, after
+  the last cut that was made, at that fan's tip); where the Archer's bolt ended (on the rider or at its
+  reach; of an elite's fan the centre bolt alone), none when the bolt went with its shooter; at the middle
+  of the Shell Snap box's far side on the tick its strike ends, none by Split, none by the children.
+- The cap (l.524, l.526): `ruleCap`: one across the land before the level the later cap holds from, then
+  `LandRule.BriarSnagsCap`; a snag in its tell counts as a live one does.
+- The site (l.519, l.524): no snag whose disk meets another rule footprint that stands, a site at rest
+  (`snagSiteRest_s` from the live phase's end), or the mark of an attack in its tell; none off the floor.
+- The land's place (l.519): `Host.follow` (frame.ts; `followUp` in index.ts): the snag takes the place its
+  body held (passed, not counted twice) and holds it to its end; a body that holds none needs a free one.
+- The way out (l.519, l.39): the patch is laid, the rider's `wayOut` asked with it on the ground and
+  nothing more laid, told `begun` or `cancelled`; with none it is taken off again. So each snag asked is
+  one asking and one telling more: asked = begun + cancelled + held still holds.
+- M9: one row more, "Briar Snags, LA2 Swarmer, Skirmisher and Splitter", played in the real module by a
+  Briar Thrall's Hook: the patch is laid, no danger mark (the list's cell `mark` is none). The printed line
+  (its words unchanged, its counts moved): `M9: enemies' hands: with a ground mark 23 (the list's 23; 17
+  laid it before the hit, 6 are a regular's card that lays none ...), without 8 (the list's 8); 31 cards
+  played (7 of them the module's own, in the real module), 0 not built`.
+
+**MEASURED** (on the tree of this rev)
+
+- `npx tsc --noEmit`: exit 0.
+- Focused set (tests/sim/enemies, tests/sim/director, tests/engine-math.test.ts, tests/no-clock.test.ts):
+  72 files, 943 passed, 0 failed, 0 skipped (/tmp/focus10.txt). ENEMIES 9 was 71 files, 921: +21 of
+  tests/sim/enemies/briar-snags.test.ts, +1 M9 row.
+- Riding set (tests/sim/integration, tests/sim/loop, tests/bots, tests/sim/field/loop.test.ts,
+  tests/app/elite-cue.test.ts, tests/scenes/level/seam-bodies.test.ts, tests/world/bodies/clip.test.ts,
+  tests/sim/boss/warlord-la2.test.ts, tests/sound): 40 files, 535 passed, 0 failed, 29 skipped (/tmp/ride10.txt): the counts of ENEMIES 9.
+- Rule-offs: 39, each red in tests/sim/enemies/briar-snags.test.ts or m9.test.ts (/tmp/mut13.py; 35 red in
+  the first pass and 4 green, of which three got a sharper test and are red now (a spent snag counts; the
+  overlap of another rule's footprint; a place held past the end) and one showed two guards for one thing
+  (a cancelled bolt): the second guard was taken out and the one that stays is red when off).
+- PICK lines: 91 in 18 files (was 87 in 17).
+- NOT RUN: the whole `npm test`, `npm run build` (the trial is the judge).
+
+**PICKS (3 new, all in src/sim/enemies/landrule.ts)**
+
+1. The measures every land rule shares (the cap of levels 1 to 3, the level the later cap holds from, the
+   site's rest) and the snag's diameter as a named number are read from the Alpha Dire Wolf's card
+   (`eliteAttackNumber('Triple Briar Lunge, Alpha Dire Wolf', ...)`): the data names them nowhere else
+   (the lead's word of 8:46 AM MT: stands until the data names them on the rule's card). The tell, the
+   live time and the diameter of the patch itself are read from the Briar Snags card.
+2. "Obscure another mark" (l.519) names no measure: a mark is obscured where the two shapes meet.
+3. "Clipped to dry playable floor" (l.540): a hazard holds one shape and no clipped one, so a patch whose
+   disk meets a solid or leaves the bounds (the field's `freePlace` moves it) is not laid at all.
+
+**NOT DONE**
+
+- "Dry": the field holds no water. The fade (0.30 s) is the picture's alone: no rule of the game in it.
+- The rule's lesson beat (l.511, the director), `landRuleMet`, `Hazard.mark` on the patch: not built.
+- "The rider must keep a reachable `EscapeGap`" is B's way out as it stands; no test of mine rides a real
+  rider through a snag (the test bed's rider is a stub; the double answers as the test says).
+- No ride of the integration bed is in LA2 with these bodies: the snag is MEASURED in the module's bed only.
+- The Giant Briar Thrall's snag is J's (boss-cards, LA2); the Alpha Dire Wolf's is D2's: `leaveSnag` turns a
+  named elite away (`carriesSnags`), D2 is told what is there to share the cap (`own.rule`).
+- The six other land rules, in the order given: Cinder Fall next.
+- Still owed from before: attackBeat preview/lock/end, hazardEnded, `Hand.settle?`, form 'child',
+  Hazard.mark, landRuleMet, helperRemoved, eliteArrived.veteran, root/push in the travel of Dive, Crow Sweep
+  and Erupt, a ride test with two lesson beats.
+
 ## Dec 3, 2026, 8:42 AM MT. ENEMIES 9: the unasked starts cured, the sum of Keep a way out
 
 The lead's order of 8:30 AM MT, on ENEMIES 8 d33899a8 (no merge in this rev).
