@@ -40,14 +40,15 @@ export interface RoleFixture<K extends RoleKit = RoleKit> extends Fixture {
 }
 
 /** The first fight of the data of a role, in its plain or its stronger form: the level's id and the fight's place. */
-export function fightOf(role: RoleName, strong: boolean): { level: LevelId; fight: number } {
+export function fightOf(role: RoleName, strong: boolean, inLand?: number): { level: LevelId; fight: number; land: number } {
   for (const land of levels) {
+    if (inLand !== undefined && land.number !== inLand) continue;
     for (const lv of land.levels) {
       const at = lv.fights.findIndex((x) => x.role === role && x.strongerForm === strong);
-      if (at >= 0) return { level: `LA${land.number}.${lv.level}`, fight: at };
+      if (at >= 0) return { level: `LA${land.number}.${lv.level}`, fight: at, land: land.number };
     }
   }
-  throw new Error(`the data holds no fight of the ${role}${strong ? ', stronger form' : ''}`);
+  throw new Error(`the data holds no fight of the ${role}${strong ? ', stronger form' : ''}${inLand === undefined ? '' : ` in land ${inLand}`}`);
 }
 
 // ---------------------------------------------------------------------------------------------------
@@ -135,9 +136,10 @@ export function rawOfClass(f: Fixture, cls: DamageClass): number {
 
 /**
  * A role in its fight, at the tick its body stands in the ring: the ring locked on the rider, the body just
- * inside the wall on the rider's right (as the frame lays a boss), the role's begin called.
+ * inside the wall on the rider's right (as the frame lays a boss), the role's begin called. The fight is the
+ * data's first of that role and form; with `inLand`, the first in that land.
  */
-export function roleFixture<K extends RoleKit>(make: (frame: Frame) => Role<K>, name: RoleName, strong = false): RoleFixture<K> {
+export function roleFixture<K extends RoleKit>(make: (frame: Frame) => Role<K>, name: RoleName, strong = false, inLand?: number): RoleFixture<K> {
   const calls: RoleCalls = { spawned: [], helpers: [], wayOut: [], removed: [], placed: [], xp: [], chests: [], resumes: 0 };
   const stubs = stubModules();
   const modules: Partial<Modules> = {
@@ -178,7 +180,7 @@ export function roleFixture<K extends RoleKit>(make: (frame: Frame) => Role<K>, 
       },
     },
   };
-  const where = fightOf(name, strong);
+  const where = fightOf(name, strong, inLand);
   const base = makeFixture({ modules, start: { level: where.level } });
   const out = { ...base, calls, answer: () => undefined } as unknown as RoleFixture<K>;
   const frame: Frame = {
