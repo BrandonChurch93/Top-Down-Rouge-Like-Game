@@ -16,10 +16,12 @@ export interface Account {
   achievements: Record<string, number>;
   /** The achievements whose reward was granted. */
   granted: string[];
+  /** The found weapons revealed, the evolved forms and fusions made, and the found weapons bought. */
+  revealed: string[]; made: string[]; bought: string[];
 }
 
 interface RunRow { land: string; level: number; clock_s: number; at_boss: boolean; weapons: (string | number)[][]; relics: (string | number)[][]; kept: number }
-interface AccountRow { wallet: number; open: { land: string; level: number }; run?: RunRow; achievements: Record<string, number>; granted: string[] }
+interface AccountRow { wallet: number; open: { land: string; level: number }; run?: RunRow; achievements: Record<string, number>; granted: string[]; revealed: string[]; made: string[]; bought: string[] }
 
 const carried = (rows: (string | number)[][]): Carried[] => rows.map(([id, rank]) => ({ id: String(id), rank: Number(rank) }));
 function account(row: AccountRow): Account {
@@ -29,6 +31,7 @@ function account(row: AccountRow): Account {
     open: { ...row.open },
     achievements: { ...row.achievements },
     granted: [...row.granted],
+    revealed: [...row.revealed], made: [...row.made], bought: [...row.bought],
     run: run === undefined ? null : { land: run.land, level: run.level, clock: run.clock_s * stepHz(), atBoss: run.at_boss, weapons: carried(run.weapons), relics: carried(run.relics), kept: run.kept },
   };
 }

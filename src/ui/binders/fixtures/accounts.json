@@ -65,7 +65,11 @@
       "achievement_unbroken_oath": 0
     },
     "granted": [],
-    "achievements_source": "research/round7/compose/list/SCREENS-menus.md l.200: Save A: Dawnbringer 3 of 80, Rider of Every Beast 0 of 9; none done. Unbroken Oath 0 of 8 is the composed file's (src/ui/layouts/codex_achievements/list_save_a_*.json) and the list's l.202. game-plan/SCREENS-menus.md l.492: the sample only uses achievement progress derivable from its cleared levels and lords; a task with no derivable tally shows the mark of no value."
+    "achievements_source": "research/round7/compose/list/SCREENS-menus.md l.200: Save A: Dawnbringer 3 of 80, Rider of Every Beast 0 of 9; none done. Unbroken Oath 0 of 8 is the composed file's (src/ui/layouts/codex_achievements/list_save_a_*.json) and the list's l.202. game-plan/SCREENS-menus.md l.492: the sample only uses achievement progress derivable from its cleared levels and lords; a task with no derivable tally shows the mark of no value.",
+    "revealed": [],
+    "made": [],
+    "bought": [],
+    "armoury_source": "game-plan/SCREENS-menus.md l.476: Save A: no singles or found weapons owned or revealed. No evolved form or fusion is named as made (research/round7/compose/list/SCREENS-menus.md l.187: the found weapons are dark entries)."
   },
   "save_b_code": {
     "source": "research/round7/compose/list/SCREENS-menus.md l.101: The pasted code is Save B: Borderland Keep 9/10, Gold 4,825, Unlocked mounts Destrier, Unlocked weapons Greatsword; save version 1. game-plan/SCREENS-menus.md l.547 (the Import preview's rows).",
@@ -94,6 +98,13 @@
       "achievement_rider_of_every_beast": 0,
       "achievement_unbroken_oath": 0
     },
-    "granted": []
+    "granted": [],
+    "revealed": [
+      "pyre_nova",
+      "rune_stones"
+    ],
+    "made": [],
+    "bought": [],
+    "armoury_source": "game-plan/SCREENS-menus.md l.477: Save B: Pyre Nova and Rune Stones revealed and unbought at 400 each. The recipes made (Crimson Oath, Unbroken Charge: game-plan/SCREENS-menus.md l.503) are the composed moments' own (later_reveal_recipe, sections_scrolled), not Save B's baseline."
   }
 }
