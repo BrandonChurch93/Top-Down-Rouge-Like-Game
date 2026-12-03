@@ -65,6 +65,20 @@
           ]
         }
       ],
+      "lord": {
+        "attackLines": [
+          61,
+          72,
+          83,
+          94,
+          105,
+          116
+        ],
+        "endLine": 126,
+        "file": "game-plan/ENEMIES-lords.md",
+        "line": 48,
+        "tables": []
+      },
       "order": 906,
       "roles": {
         "headerLine": 690,
@@ -160,6 +174,20 @@
           ]
         }
       ],
+      "lord": {
+        "attackLines": [
+          139,
+          150,
+          161,
+          172,
+          183,
+          194
+        ],
+        "endLine": 204,
+        "file": "game-plan/ENEMIES-lords.md",
+        "line": 127,
+        "tables": []
+      },
       "order": 925,
       "roles": {
         "headerLine": 705,
@@ -255,6 +283,20 @@
           ]
         }
       ],
+      "lord": {
+        "attackLines": [
+          217,
+          228,
+          239,
+          250,
+          261,
+          272
+        ],
+        "endLine": 282,
+        "file": "game-plan/ENEMIES-lords.md",
+        "line": 205,
+        "tables": []
+      },
       "order": 960,
       "roles": {
         "headerLine": 722,
@@ -350,6 +392,21 @@
           ]
         }
       ],
+      "lord": {
+        "attackLines": [
+          295,
+          306,
+          317,
+          328,
+          339,
+          350,
+          361
+        ],
+        "endLine": 371,
+        "file": "game-plan/ENEMIES-lords.md",
+        "line": 283,
+        "tables": []
+      },
       "order": 995,
       "roles": {
         "headerLine": 739,
@@ -445,6 +502,21 @@
           ]
         }
       ],
+      "lord": {
+        "attackLines": [
+          384,
+          395,
+          406,
+          417,
+          428,
+          439,
+          450
+        ],
+        "endLine": 460,
+        "file": "game-plan/ENEMIES-lords.md",
+        "line": 372,
+        "tables": []
+      },
       "order": 1030,
       "roles": {
         "headerLine": 756,
@@ -540,6 +612,21 @@
           ]
         }
       ],
+      "lord": {
+        "attackLines": [
+          473,
+          484,
+          495,
+          506,
+          517,
+          528,
+          539
+        ],
+        "endLine": 549,
+        "file": "game-plan/ENEMIES-lords.md",
+        "line": 461,
+        "tables": []
+      },
       "order": 1065,
       "roles": {
         "headerLine": 773,
@@ -635,6 +722,22 @@
           ]
         }
       ],
+      "lord": {
+        "attackLines": [
+          562,
+          573,
+          584,
+          595,
+          606,
+          617,
+          628,
+          639
+        ],
+        "endLine": 649,
+        "file": "game-plan/ENEMIES-lords.md",
+        "line": 550,
+        "tables": []
+      },
       "order": 1100,
       "roles": {
         "headerLine": 792,
@@ -730,6 +833,22 @@
           ]
         }
       ],
+      "lord": {
+        "attackLines": [
+          662,
+          673,
+          684,
+          695,
+          706,
+          717,
+          728,
+          739
+        ],
+        "endLine": 749,
+        "file": "game-plan/ENEMIES-lords.md",
+        "line": 650,
+        "tables": []
+      },
       "order": 1135,
       "roles": {
         "headerLine": 811,

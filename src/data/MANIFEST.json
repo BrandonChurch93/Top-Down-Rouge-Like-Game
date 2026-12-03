@@ -37,6 +37,7 @@
       "lands": 8,
       "levels": 80,
       "lordFights": 8,
+      "lords": 8,
       "rows": 196,
       "sections": 0,
       "tables": 50
@@ -82,13 +83,13 @@
     "stringsInTextFile": 792,
     "uiFiles": 6
   },
-  "dataSetHash": "6229f560fcce8c117711b1bdaf6185c68c6a6dda27c6905ca5c2c8ede559c645",
+  "dataSetHash": "d89b9e5a98e3aa6d5f171b17b6884b5a882ea4c2bd79fddba394a89e1493f7f9",
   "dataSetHashCovers": "every made file of this folder but provenance/, MANIFEST.json and index.ts: sha256 of the lines \"<name>\\n<sha256 of the file>\\n\" in name order",
   "files": {
     "boss-cards.json": "f6a88248e975dfa8ed5938d57cf3759464da12174281c941f97148343b355e03",
     "catalogue.json": "012100ca98f590c2006769311ddac383e389f147d0f6cfbb287bae843c44631f",
     "first-run.json": "2d6405c9635aa4e6d67449c9b8f842ab148d0f091acd5c37deea44e41a8a5f82",
-    "levels.json": "9afee65aeabd552a38b3519402243f4c580f3cc8581af519e510f03f3879fdfb",
+    "levels.json": "8ec881b444bc963435180b041e9b8961964682969f2f18bd0b5ed9d9a6cc9a5b",
     "plan-tables/BALANCE-build.json": "6d7b5ba149e553e8760b7f3eaf3594458d2408e79738cb5adb0dd80fa4e4c9bd",
     "plan-tables/BALANCE-feel.json": "6eca4fa7c44ff8803548ecf211d2a5d23e154d4b93b8d7c9dcdb5f2859c5fe9b",
     "plan-tables/BALANCE-weapons.json": "233a5bd78cd64d55864e84325b7aea97cbbef22259aacffa5a427edbd365bc47",
@@ -119,7 +120,7 @@
     "provenance/catalogue.json": "30bd940edbb338e4921bf944434a66b9d39e7b4b22c799673a9046255189595c",
     "provenance/differ-inside-the-plan.json": "197532d24dfce225d87f63692123b86f1cf242a510da7e9f2e066ab93e155da2",
     "provenance/first-run.json": "6960eefcf3239c5f65bc66059e58f9337e97fd3adb45c720ebafef8e755933c6",
-    "provenance/levels.json": "e9b8d7d68da3ca18bdba4645ce0d9f1584c7677c1fcb332de267b743b7db1f08",
+    "provenance/levels.json": "7191eb3e0429344dc6374af66546f46e0ce4b3d3e2a32f3b7c3e05469d904e3f",
     "provenance/not-parsed.json": "fd4d0a3d78f3b731cc181299218bcf5e9c6173e43d62e3569f116da5d06b0658",
     "provenance/plan-tables.json": "598186821d0bb7af9bf714c0d25869533c36acf844067483af1745496388d1a1",
     "provenance/rosters.json": "119371d0d81706c877aea275cfd669e23e21b8990a9bb9ea3ed990b821f9f968",
@@ -141,14 +142,14 @@
     "ui/styles.json": "f28076c3d7e9a49ec9cb784273313fcbe13253981f75eacea31897d2337696d1",
     "weapons.json": "d5b19685b8a351d2f8d2fb8c1bca12e4c798415137c372464a01a0cf207ff7c7"
   },
-  "indexTsSha256": "9d0136ae30e57234b5b0e7a68f8f9996de0d5f81fb3d1672c10f71e5e6b1409b",
+  "indexTsSha256": "8881e1a6921bbea224664f486cb4a03ef54a57aaf430fcce0bac123558ec9f54",
   "madeBy": "pipeline/data.mjs (never edit a file of this folder by hand)",
   "notRead": [],
   "planCommit": "540d55cd",
   "planCommitFull": "540d55cde13ef0cbf1516b49a260a3413bb22235",
   "planFilesAreOfPlanCommit": true,
   "project": "Dusk Knight",
-  "provenanceHash": "91aa117a6afa63c709c547455dcc0daeb27acca86ce3cbccd7a923a4920431b1",
+  "provenanceHash": "88e4f4f146b889a7674a66664ac11c00d07db81f8e763a579c27ef237678efc7",
   "sources": {
     "game-plan/BALANCE-build.md": {
       "atPlanCommit": true,

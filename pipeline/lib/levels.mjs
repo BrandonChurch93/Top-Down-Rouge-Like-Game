@@ -1,12 +1,13 @@
 // The levels of every land (which boss stands on which level, at what time) and the boss cards of every land,
 // read from the plan's order tables, its tables of roles and its boss card files. Nothing is guessed:
 // a fight whose card is not found is listed, with its plan file and line.
-import { cell, clock, sectionsOf, readCards, giantCard } from './firstrun.mjs';
+import { cell, clock, sectionsOf, readSections, readCards, giantCard } from './firstrun.mjs';
+import { cmp } from './util.mjs';
 
 export function readLevels(byPath, planDir, rosterLands, settings) {
   const file = `${planDir}/ENEMIES-bosses.md`, md = byPath.get(file);
   const notParsed = [];
-  const counts = { lands: 0, levels: 0, fights: 0, fightsWithACard: 0, lordFights: 0, bossBodies: 0, cards: 0, tables: 0, rows: 0, cells: 0, cellsWithAValue: 0, sections: 0 };
+  const counts = { lands: 0, levels: 0, fights: 0, fightsWithACard: 0, lordFights: 0, lords: 0, bossBodies: 0, cards: 0, tables: 0, rows: 0, cells: 0, cellsWithAValue: 0, sections: 0 };
   const lands = [], prov = [], cardsOut = {}, cardsProv = {};
   for (const s of sectionsOf(md, (h) => /^Order for .+ \(land \d+\)$/.test(h.text))) {
     const hm = /^Order for (.+) \(land (\d+)\)$/.exec(s.heading);
@@ -85,6 +86,21 @@ export function readLevels(byPath, planDir, rosterLands, settings) {
         lv.fights.push(fight);
       }
     }
+    // The land's lord: the heading "<land>: <lord>" of the lords file, with its attack cards by their headings.
+    const lordsFile = `${planDir}/ENEMIES-lords.md`, lordsMd = byPath.get(lordsFile);
+    const lordSecs = sectionsOf(lordsMd, (h) => h.level === 2 && h.text.startsWith(`${land.name}: `));
+    if (lordSecs.length === 1) {
+      const ls = lordSecs[0];
+      const r = readSections(lordsFile, lordsMd, [ls], settings, counts);
+      const attacks = [], attackLines = [];
+      for (const a of sectionsOf(lordsMd, (h) => h.level === 3 && h.line > ls.line && h.line <= ls.endLine)) {
+        const am = /^([A-Z]+\d+)\. (.+)$/.exec(a.heading);
+        if (am) { attacks.push({ code: am[1], heading: am[2] }); attackLines.push(a.line); }
+      }
+      land.lord = { name: ls.heading.slice(land.name.length + 2), attacks, settings: [...r.names].sort(cmp), tables: r.tables };
+      lp.lord = { file: lordsFile, line: ls.line, endLine: ls.endLine, attackLines, tables: r.tableProv };
+      counts.lords++;
+    } else notParsed.push({ what: 'levels', name: `land ${number}: the lord`, file: lordsFile, line: 1, why: `${lordSecs.length} headings "${land.name}: <lord>"` });
     land.levels = [...levels.values()];
     counts.levels += land.levels.length; counts.lands++;
     lands.push(land); prov.push(lp);

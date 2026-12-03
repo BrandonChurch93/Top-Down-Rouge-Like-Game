@@ -120,6 +120,10 @@ test('levels: every fight of every land stands on its plan line, and every fight
     assert.ok(planLine(p.file, p.order).includes(land.name) && planLine(p.file, p.order).includes(`(land ${land.number})`));
     assert.equal(land.bosses.length, p.roles.rowLines.length);
     land.bosses.forEach((b, r) => { for (const c of Object.values(b)) assert.ok(planLine(p.file, p.roles.rowLines[r]).includes(c.raw)); });
+    assert.ok(land.lord, `land ${land.number} has its lord`);
+    assert.ok(planLine(p.lord.file, p.lord.line).endsWith(`${land.name}: ${land.lord.name}`));
+    land.lord.attacks.forEach((a, k) => assert.ok(planLine(p.lord.file, p.lord.attackLines[k]).includes(`${a.code}. ${a.heading}`)));
+    cells += checkTables(land.lord.tables, p.lord.tables);
     for (const lv of land.levels) {
       const lines = p.levels.find((x) => x.level === lv.level).lines.map((n) => planLine(p.file, n));
       for (const f of lv.fights) {

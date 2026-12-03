@@ -628,6 +628,37 @@
           "level": 10
         }
       ],
+      "lord": {
+        "attacks": [
+          {
+            "code": "V1",
+            "heading": "Gate Sweep, Castellan Vane"
+          },
+          {
+            "code": "V2",
+            "heading": "Gate Thrust, Castellan Vane"
+          },
+          {
+            "code": "V3",
+            "heading": "Pike Wall, Castellan Vane"
+          },
+          {
+            "code": "V4",
+            "heading": "Last Gate, Castellan Vane"
+          },
+          {
+            "code": "V5",
+            "heading": "Banner Reversal, Castellan Vane"
+          },
+          {
+            "code": "V6",
+            "heading": "To the Gate, Castellan Vane"
+          }
+        ],
+        "name": "Castellan Vane",
+        "settings": [],
+        "tables": []
+      },
       "name": "Borderland Keep",
       "number": 1
     },
@@ -1091,6 +1122,39 @@
           "level": 10
         }
       ],
+      "lord": {
+        "attacks": [
+          {
+            "code": "W1",
+            "heading": "Antler Rush, The Horned Warden"
+          },
+          {
+            "code": "W2",
+            "heading": "Crooked Axe, The Horned Warden"
+          },
+          {
+            "code": "W3",
+            "heading": "Root Snare, The Horned Warden"
+          },
+          {
+            "code": "W4",
+            "heading": "Call the Hunt, The Horned Warden"
+          },
+          {
+            "code": "W5",
+            "heading": "Cut Down the Trail, The Horned Warden"
+          },
+          {
+            "code": "W6",
+            "heading": "Crown in the Oak, The Horned Warden"
+          }
+        ],
+        "name": "The Horned Warden",
+        "settings": [
+          "lord_moving_head_depth_L"
+        ],
+        "tables": []
+      },
       "name": "Blackwood Weald",
       "number": 2
     },
@@ -1554,6 +1618,37 @@
           "level": 10
         }
       ],
+      "lord": {
+        "attacks": [
+          {
+            "code": "B1",
+            "heading": "Anchor Fall, The Drowned Baron"
+          },
+          {
+            "code": "B2",
+            "heading": "Bog Gates, The Drowned Baron"
+          },
+          {
+            "code": "B3",
+            "heading": "Mire Breath, The Drowned Baron"
+          },
+          {
+            "code": "B4",
+            "heading": "Undertow Mooring, The Drowned Baron"
+          },
+          {
+            "code": "B5",
+            "heading": "The Toll Returns, The Drowned Baron"
+          },
+          {
+            "code": "B6",
+            "heading": "Empty Basin, The Drowned Baron"
+          }
+        ],
+        "name": "The Drowned Baron",
+        "settings": [],
+        "tables": []
+      },
       "name": "Blighted Mire",
       "number": 3
     },
@@ -2017,6 +2112,41 @@
           "level": 10
         }
       ],
+      "lord": {
+        "attacks": [
+          {
+            "code": "D1",
+            "heading": "Twin Pillar Sight, Pharaoh of Dust"
+          },
+          {
+            "code": "D2",
+            "heading": "Sandstorm Wall, Pharaoh of Dust"
+          },
+          {
+            "code": "D3",
+            "heading": "Beneath the Crown, Pharaoh of Dust"
+          },
+          {
+            "code": "D4",
+            "heading": "Sarcophagus Mouth, Pharaoh of Dust"
+          },
+          {
+            "code": "D5",
+            "heading": "Crossed Horizons, Pharaoh of Dust"
+          },
+          {
+            "code": "D6",
+            "heading": "The Two Sand Glasses, Pharaoh of Dust"
+          },
+          {
+            "code": "D7",
+            "heading": "Pillars of the Last Door, Pharaoh of Dust"
+          }
+        ],
+        "name": "Pharaoh of Dust",
+        "settings": [],
+        "tables": []
+      },
       "name": "Scorched Wastes",
       "number": 4
     },
@@ -2480,6 +2610,41 @@
           "level": 10
         }
       ],
+      "lord": {
+        "attacks": [
+          {
+            "code": "F1",
+            "heading": "Boreal Sweep, The Winter Sovereign"
+          },
+          {
+            "code": "F2",
+            "heading": "Needles in the Snow, The Winter Sovereign"
+          },
+          {
+            "code": "F3",
+            "heading": "Glacier Draws In, The Winter Sovereign"
+          },
+          {
+            "code": "F4",
+            "heading": "Low Diamonds, The Winter Sovereign"
+          },
+          {
+            "code": "F5",
+            "heading": "Glass Faults, The Winter Sovereign"
+          },
+          {
+            "code": "F6",
+            "heading": "Avalanche Gate, The Winter Sovereign"
+          },
+          {
+            "code": "F7",
+            "heading": "Crown of Rime, The Winter Sovereign"
+          }
+        ],
+        "name": "The Winter Sovereign",
+        "settings": [],
+        "tables": []
+      },
       "name": "Frostpeak Pass",
       "number": 5
     },
@@ -2943,6 +3108,43 @@
           "level": 10
         }
       ],
+      "lord": {
+        "attacks": [
+          {
+            "code": "A1",
+            "heading": "Furnace Lance, The Ashen Monarch"
+          },
+          {
+            "code": "A2",
+            "heading": "Iron Thurible, The Ashen Monarch"
+          },
+          {
+            "code": "A3",
+            "heading": "Bellows Close, The Ashen Monarch"
+          },
+          {
+            "code": "A4",
+            "heading": "Rake the Furnace, The Ashen Monarch"
+          },
+          {
+            "code": "A5",
+            "heading": "Ember Litany, The Ashen Monarch"
+          },
+          {
+            "code": "A6",
+            "heading": "Hung Chain, The Ashen Monarch"
+          },
+          {
+            "code": "A7",
+            "heading": "Last Draught, The Ashen Monarch"
+          }
+        ],
+        "name": "The Ashen Monarch",
+        "settings": [
+          "lord_moving_head_depth_L"
+        ],
+        "tables": []
+      },
       "name": "Ashen Citadel",
       "number": 6
     },
@@ -3406,6 +3608,45 @@
           "level": 10
         }
       ],
+      "lord": {
+        "attacks": [
+          {
+            "code": "G1",
+            "heading": "Thorn Courtesy, The Gloaming Queen"
+          },
+          {
+            "code": "G2",
+            "heading": "Mirror Court, The Gloaming Queen"
+          },
+          {
+            "code": "G3",
+            "heading": "Bad Ground for Dancing, The Gloaming Queen"
+          },
+          {
+            "code": "G4",
+            "heading": "Loose the Pale Hunt, The Gloaming Queen"
+          },
+          {
+            "code": "G5",
+            "heading": "Kindly Lie, The Gloaming Queen"
+          },
+          {
+            "code": "G6",
+            "heading": "Thorn Through Glass, The Gloaming Queen"
+          },
+          {
+            "code": "G7",
+            "heading": "Silver Footfall, The Gloaming Queen"
+          },
+          {
+            "code": "G8",
+            "heading": "Last Court, The Gloaming Queen"
+          }
+        ],
+        "name": "The Gloaming Queen",
+        "settings": [],
+        "tables": []
+      },
       "name": "Gloaming Glade",
       "number": 7
     },
@@ -3869,6 +4110,48 @@
           "level": 10
         }
       ],
+      "lord": {
+        "attacks": [
+          {
+            "code": "R1",
+            "heading": "Justiciar Point, The Dawn Archon"
+          },
+          {
+            "code": "R2",
+            "heading": "Divide the Terrace, The Dawn Archon"
+          },
+          {
+            "code": "R3",
+            "heading": "Procession of Blades, The Dawn Archon"
+          },
+          {
+            "code": "R4",
+            "heading": "Marble Sentence, The Dawn Archon"
+          },
+          {
+            "code": "R5",
+            "heading": "The Three Edicts, The Dawn Archon"
+          },
+          {
+            "code": "R6",
+            "heading": "First Light, The Dawn Archon"
+          },
+          {
+            "code": "R7",
+            "heading": "Hinge Line, The Dawn Archon"
+          },
+          {
+            "code": "R8",
+            "heading": "A Terrace Apart, The Dawn Archon"
+          }
+        ],
+        "name": "The Dawn Archon",
+        "settings": [
+          "lord_moving_head_depth_L",
+          "mark_state"
+        ],
+        "tables": []
+      },
       "name": "Highdawn Terrace",
       "number": 8
     }
