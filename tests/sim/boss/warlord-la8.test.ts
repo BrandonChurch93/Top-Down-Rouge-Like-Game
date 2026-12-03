@@ -78,8 +78,14 @@ function stand(f: F, pos: P): void {
 /** A stride of the knight's, as long as his speed gives in a tick. */
 const stride = (f: F) => n(f, 'knight_ride_speed_L_s') / f.ctx.ticks(1);
 
-/** The knight well outside a side of the square, on the line through its middle. */
-const outside = (f: F, side: number): P => by(f, side, half(f));
+/** The length the Warlord keeps from the knight in its rest (ENEMIES-bosses.md l.477), from the data set that names it on. */
+const keep = (f: F) => (unnamed('warlord.keep_L') ? half(f) + half(f) : n(f, 'warlord.keep_L'));
+
+/**
+ * The knight well outside a side of the square, on the line through its middle: as far from the Hierarch as
+ * it keeps him, so that it stands where it is and its square with it.
+ */
+const outside = (f: F, side: number): P => by(f, side, Math.max(half(f), keep(f) - half(f)));
 
 /** The guards this Hierarch called whose bodies live, in the order they were called. */
 function guards(f: F): Enemy[] {
@@ -591,9 +597,12 @@ describe('Break the Square, Happens (LA8 l.171): the square is broken', () => {
 
   it('a Mace Reave whose tell is already running finishes as marked: the square is broken at once, the Reave strikes, and the stand comes after its strike', () => {
     const f = formed(hierarch(), W);
-    // Near the Hierarch by its open side, outside the square, when the Reave is chosen.
-    stand(f, by(f, E, stride(f)));
-    until(f, () => own(f).phase === 'tell' && own(f).attack === 'reave', 'a Mace Reave is told');
+    // Near the Hierarch by its open side, outside the square, when the Reave is chosen: he keeps by that
+    // side as the Hierarch backs away from him in its rest (ENEMIES-bosses.md l.477).
+    until(f, () => {
+      stand(f, by(f, E, stride(f)));
+      return own(f).phase === 'tell' && own(f).attack === 'reave';
+    }, 'a Mace Reave is told');
     tick(f);
     const marks = structuredClone(f.state.hazards.filter((h) => h.owner === 'boss' && h.phase === 'tell'));
     expect(marks.length).toBeGreaterThan(0);

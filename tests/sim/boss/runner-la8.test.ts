@@ -168,21 +168,22 @@ describe('Rails, Sees (LA8 l.198): the chariot drives only on the rails', () => 
     const f = chariot();
     const start = { ...f.body.pos };
     expect(out(f)).toBeGreaterThan(outer(f));
-    let ticks = 0;
+    const way = far(start, f.fight.ring!) - outer(f);
     until(f, () => {
       if (!rl(f).on) {
         expect(rl(f).leg).toBeNull();
         expect(rl(f).glint).toBeNull();
+        // Straight to it: on the line from the ring's middle through where it stood.
+        expect(f.body.pos.y).toBeCloseTo(start.y, 9);
       }
       return rl(f).on;
     }, 'it is on the rails');
-    ticks = f.state.clock.tick;
-    // A stride of its Walk a tick from the first, the last one the rest of the way.
-    expect(ticks).toBe(Math.ceil((far(start, f.fight.ring!) - outer(f)) / walk(f) - NEAR));
+    const ticks = f.state.clock.tick;
+    // A stride of its Walk a tick from the first; the last one is the rest of the way to the rail and then on along it.
+    expect(ticks).toBe(Math.ceil(way / walk(f) - NEAR));
     expect(railAt(f)).toBe('outer');
-    // Straight to it: on the line from the ring's middle through where it stood.
-    expect(f.body.pos.y).toBeCloseTo(start.y, 9);
     expect(rl(f).leg!.rail).toBe('outer');
+    expect(rode(f, { x: f.fight.ring!.x + outer(f), y: start.y }, 'outer')).toBeCloseTo(ticks * walk(f) - way, 9);
   });
 
   it('every stride of its way to the rail is a Walk\'s', () => {
@@ -450,7 +451,9 @@ describe('Rails, Sees (LA8 l.198): the glint', () => {
   });
 
   it('a leg it rides in less than chariot.glint_s is lit as it is entered', () => {
-    const f = chariot();
+    // A glint as long as the card's time of a visit (a stage of the test): longer than the spoke takes at a Run.
+    const long = { ...DATA, number: ((name: string) => DATA.number((name === GLINT ? 'chariot.tilt_open_s' : name) as never)) as typeof DATA.number };
+    const f = chariot(false, long);
     herdIn(f);
     // Down the spoke: its length at a Run is ridden in less than the glint's time.
     expect((outer(f) - inner(f)) / run(f)).toBeLessThan(glintTicks(f));
@@ -553,7 +556,8 @@ describe('Rails, Happens (LA8 l.199): the inner rail', () => {
     const f = onInner(chariot());
     const leg = structuredClone(rl(f).leg!);
     const from = { ...f.body.pos };
-    expect(far(from, by(f, leg.at, inner(f)))).toBeLessThan(run(f));
+    // It came onto the inner rail on this tick: no farther along it than its longest stride, a Sprint's.
+    expect(far(from, by(f, leg.at, inner(f)))).toBeLessThan(sprint(f));
     until(f, () => rl(f).leg!.rail !== 'inner', 'it leaves the inner rail');
     expect(rl(f).leg).toEqual({ rail: 'spoke', at: wrap(leg.at + leg.way), way: 1 });
     expect(far(f.body.pos, by(f, leg.at + leg.way, inner(f)))).toBeLessThan(run(f));
