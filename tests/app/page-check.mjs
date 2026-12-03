@@ -1,4 +1,4 @@
-// node tests/app/page-check.mjs [stills] [bound] [only=<screen or screen/moment> | only=live | only=devices | only=locks | only=save | only=fresh | only=bar | only=menus]
+// node tests/app/page-check.mjs [stills] [bound] [only=<screen or screen/moment> | only=live | only=devices | only=locks | only=save | only=fresh | only=bar | only=menus | only=map]
 // The app's own headless check: the built page, with the game in the driven drive, opens at the three windows
 // (and the sideways phone), shows every screen moment it has a layout for, and reaches a hand from the Title by
 // the screens. With `stills` it keeps a still of every screen at every window under out/work/screens/.
@@ -32,7 +32,7 @@ async function still(page, name) {
 }
 
 try {
-  for (const [name, size] of only === 'devices' || only === 'locks' || only === 'save' || only === 'fresh' || only === 'bar' || only === 'menus' ? [] : windows) {
+  for (const [name, size] of only === 'devices' || only === 'locks' || only === 'save' || only === 'fresh' || only === 'bar' || only === 'menus' || only === 'map' ? [] : windows) {
     const context = await browser.newContext({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1 });
     const page = await context.newPage();
     const faults = [];
@@ -754,6 +754,32 @@ try {
     say(came && Array.isArray(settled) && settled.every((f) => !f.holding && f.laid.startsWith('main_menu/') && f.controls > 0 && f.screen === 'main_menu'),
       `menus: the files let through, the wait ends and Main is laid with its controls: ${JSON.stringify(Array.isArray(settled) ? settled[settled.length - 1] : settled)}`);
     say(faults.length === 0, `menus: page faults: ${faults.length}${faults.length ? ` ${faults.join(' | ').slice(0, 300)}` : ''}`);
+    await context.close();
+  }
+
+  // The World Map by the keyboard on the built page (the lead's order of Dec 3, 2026, 3:34 PM MT; tests/app/
+  // map-focus.test.ts walks it in every window): the page's list holds each control once, and each arrow,
+  // pressed once for each control, stands on every one of them.
+  if (only === null || only === 'map') {
+    const name = windows[0][0];
+    const context = await browser.newContext({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1 });
+    const page = await context.newPage();
+    const faults = [];
+    page.on('pageerror', (e) => faults.push(String(e.message)));
+    await page.goto(`${site.url}?window=${name}`);
+    const listed = await page.evaluate(async () => { await window.showcase.ready; const g = window.game; g.openLive('world_map', 'realm_save_a'); await g.draw(); return { at: g.screen().id, ids: g.controls().filter((c) => c.enabled).map((c) => c.id) }; });
+    const stops = [...new Set(listed.ids)];
+    say(listed.at === 'world_map' && stops.length === listed.ids.length && stops.some((id) => id.startsWith('menu.map.land.')) && stops.includes('menu.map.enter'),
+      `map: the page's list holds each control once: ${listed.ids.length} live, ${stops.length} ids`);
+    for (const code of ['ArrowRight', 'ArrowLeft', 'ArrowDown', 'ArrowUp']) {
+      const stood = [];
+      for (let n = 0; n < stops.length; n++) {
+        await page.keyboard.press(code);
+        stood.push(await page.evaluate(() => window.game.focus()));
+      }
+      say([...stood].sort().join() === [...stops].sort().join(), `map: ${code} pressed ${stops.length} times stands on every control once: ${stood.map((id) => String(id).split('.').pop()).join(' ')}`);
+    }
+    say(faults.length === 0, `map: page faults: ${faults.length}${faults.length ? ` ${faults.join(' | ').slice(0, 300)}` : ''}`);
     await context.close();
   }
 } finally {

@@ -35,7 +35,7 @@ import type { PadLike } from './inputs/gamepad';
 import { fieldNumbersPt } from './field-numbers';
 import { createDoorways } from './doorways/index';
 import { wireDoorways } from './doors';
-import { Focus, listsFor, takeIntent } from './inputs/intents';
+import { Focus, listsFor, oneEach, takeIntent } from './inputs/intents';
 import type { Intent } from './inputs/intents';
 import { KeySteer, keyIntent, steerOn } from './inputs/keyboard';
 import type { KeyGround } from './inputs/keyboard';
@@ -536,7 +536,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
     openLive(id, moment) { core.openLive(id, moment); },
     controls(): readonly ControlBox[] {
       refresh();
-      return controlsNow().map((c) => ({ id: c.id, x: c.hit.x, y: c.hit.y, width: c.hit.width, height: c.hit.height, enabled: c.enabled && !c.unseen }));
+      return oneEach(controlsNow()).map((c) => ({ id: c.id, x: c.hit.x, y: c.hit.y, width: c.hit.width, height: c.hit.height, enabled: c.enabled && !c.unseen }));
     },
     layout() {
       const lay = core.layout();
