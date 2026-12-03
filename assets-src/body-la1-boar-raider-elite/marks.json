@@ -42,40 +42,52 @@
    "sha256": "6fd27208171215ce59483fa622340fcaa0fcf401516b50ad4183df905da036c3"
   },
   "assets-src/body-la1-boar-raider-elite/keys/death-1.png": {
-   "original": "assets-src/body-la1-boar-raider-elite/original/t1_death.png",
-   "sha256": "14395015dcfe1257d2d0f9734e6462fefde4eda17de811cbda4a68064cc427f5"
+   "original": "assets-src/body-la1-boar-raider-elite/original/e1_death.png",
+   "sha256": "c214d1e87c5efebb849e6df4740f113cd800504e3e97bf050eeaa2be18871a50"
   },
   "assets-src/body-la1-boar-raider-elite/edge/death-1.png": {
-   "original": "assets-src/body-la1-boar-raider-elite/original/t1_death.png",
-   "sha256": "14395015dcfe1257d2d0f9734e6462fefde4eda17de811cbda4a68064cc427f5"
+   "original": "assets-src/body-la1-boar-raider-elite/original/e1_death.png",
+   "sha256": "c214d1e87c5efebb849e6df4740f113cd800504e3e97bf050eeaa2be18871a50"
   },
   "assets-src/body-la1-boar-raider-elite/flash/death-1.png": {
-   "original": "assets-src/body-la1-boar-raider-elite/original/t1_death.png",
-   "sha256": "14395015dcfe1257d2d0f9734e6462fefde4eda17de811cbda4a68064cc427f5"
+   "original": "assets-src/body-la1-boar-raider-elite/original/e1_death.png",
+   "sha256": "c214d1e87c5efebb849e6df4740f113cd800504e3e97bf050eeaa2be18871a50"
   },
   "assets-src/body-la1-boar-raider-elite/keys/death-2.png": {
-   "original": "assets-src/body-la1-boar-raider-elite/original/t1_death.png",
-   "sha256": "14395015dcfe1257d2d0f9734e6462fefde4eda17de811cbda4a68064cc427f5"
+   "original": "assets-src/body-la1-boar-raider-elite/original/e1_death.png",
+   "sha256": "c214d1e87c5efebb849e6df4740f113cd800504e3e97bf050eeaa2be18871a50"
   },
   "assets-src/body-la1-boar-raider-elite/edge/death-2.png": {
-   "original": "assets-src/body-la1-boar-raider-elite/original/t1_death.png",
-   "sha256": "14395015dcfe1257d2d0f9734e6462fefde4eda17de811cbda4a68064cc427f5"
+   "original": "assets-src/body-la1-boar-raider-elite/original/e1_death.png",
+   "sha256": "c214d1e87c5efebb849e6df4740f113cd800504e3e97bf050eeaa2be18871a50"
   },
   "assets-src/body-la1-boar-raider-elite/flash/death-2.png": {
-   "original": "assets-src/body-la1-boar-raider-elite/original/t1_death.png",
-   "sha256": "14395015dcfe1257d2d0f9734e6462fefde4eda17de811cbda4a68064cc427f5"
+   "original": "assets-src/body-la1-boar-raider-elite/original/e1_death.png",
+   "sha256": "c214d1e87c5efebb849e6df4740f113cd800504e3e97bf050eeaa2be18871a50"
   },
   "assets-src/body-la1-boar-raider-elite/keys/death-3.png": {
-   "original": "assets-src/body-la1-boar-raider-elite/original/t1_death.png",
-   "sha256": "14395015dcfe1257d2d0f9734e6462fefde4eda17de811cbda4a68064cc427f5"
+   "original": "assets-src/body-la1-boar-raider-elite/original/e1_death.png",
+   "sha256": "c214d1e87c5efebb849e6df4740f113cd800504e3e97bf050eeaa2be18871a50"
   },
   "assets-src/body-la1-boar-raider-elite/edge/death-3.png": {
-   "original": "assets-src/body-la1-boar-raider-elite/original/t1_death.png",
-   "sha256": "14395015dcfe1257d2d0f9734e6462fefde4eda17de811cbda4a68064cc427f5"
+   "original": "assets-src/body-la1-boar-raider-elite/original/e1_death.png",
+   "sha256": "c214d1e87c5efebb849e6df4740f113cd800504e3e97bf050eeaa2be18871a50"
   },
   "assets-src/body-la1-boar-raider-elite/flash/death-3.png": {
-   "original": "assets-src/body-la1-boar-raider-elite/original/t1_death.png",
-   "sha256": "14395015dcfe1257d2d0f9734e6462fefde4eda17de811cbda4a68064cc427f5"
+   "original": "assets-src/body-la1-boar-raider-elite/original/e1_death.png",
+   "sha256": "c214d1e87c5efebb849e6df4740f113cd800504e3e97bf050eeaa2be18871a50"
+  },
+  "assets-src/body-la1-boar-raider-elite/keys/death-4.png": {
+   "original": "assets-src/body-la1-boar-raider-elite/original/e1_death.png",
+   "sha256": "c214d1e87c5efebb849e6df4740f113cd800504e3e97bf050eeaa2be18871a50"
+  },
+  "assets-src/body-la1-boar-raider-elite/edge/death-4.png": {
+   "original": "assets-src/body-la1-boar-raider-elite/original/e1_death.png",
+   "sha256": "c214d1e87c5efebb849e6df4740f113cd800504e3e97bf050eeaa2be18871a50"
+  },
+  "assets-src/body-la1-boar-raider-elite/flash/death-4.png": {
+   "original": "assets-src/body-la1-boar-raider-elite/original/e1_death.png",
+   "sha256": "c214d1e87c5efebb849e6df4740f113cd800504e3e97bf050eeaa2be18871a50"
   },
   "assets-src/body-la1-boar-raider-elite/keys/hit-1.png": {
    "original": "assets-src/body-la1-boar-raider-elite/original/t2_idlehit.png",

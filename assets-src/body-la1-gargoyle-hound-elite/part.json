@@ -114,17 +114,22 @@
     {
       "name": "death-1",
       "file": "keys/death-1.png",
-      "from": "original/t2_death.png"
+      "from": "original/e1_death.png"
     },
     {
       "name": "death-2",
       "file": "keys/death-2.png",
-      "from": "original/t2_death.png"
+      "from": "original/e1_death.png"
     },
     {
       "name": "death-3",
       "file": "keys/death-3.png",
-      "from": "original/t2_death.png"
+      "from": "original/e1_death.png"
+    },
+    {
+      "name": "death-4",
+      "file": "keys/death-4.png",
+      "from": "original/e1_death.png"
     },
     {
       "name": "edge-move-1",
@@ -229,17 +234,22 @@
     {
       "name": "edge-death-1",
       "file": "edge/death-1.png",
-      "from": "original/t2_death.png"
+      "from": "original/e1_death.png"
     },
     {
       "name": "edge-death-2",
       "file": "edge/death-2.png",
-      "from": "original/t2_death.png"
+      "from": "original/e1_death.png"
     },
     {
       "name": "edge-death-3",
       "file": "edge/death-3.png",
-      "from": "original/t2_death.png"
+      "from": "original/e1_death.png"
+    },
+    {
+      "name": "edge-death-4",
+      "file": "edge/death-4.png",
+      "from": "original/e1_death.png"
     },
     {
       "name": "flash-move-1",
@@ -344,17 +354,22 @@
     {
       "name": "flash-death-1",
       "file": "flash/death-1.png",
-      "from": "original/t2_death.png"
+      "from": "original/e1_death.png"
     },
     {
       "name": "flash-death-2",
       "file": "flash/death-2.png",
-      "from": "original/t2_death.png"
+      "from": "original/e1_death.png"
     },
     {
       "name": "flash-death-3",
       "file": "flash/death-3.png",
-      "from": "original/t2_death.png"
+      "from": "original/e1_death.png"
+    },
+    {
+      "name": "flash-death-4",
+      "file": "flash/death-4.png",
+      "from": "original/e1_death.png"
     }
   ],
   "looks": [
@@ -400,7 +415,8 @@
         "death": [
           "death-1",
           "death-2",
-          "death-3"
+          "death-3",
+          "death-4"
         ]
       }
     }
