@@ -2279,15 +2279,11 @@ function partsOf(state: State, fight: BossFight): Enemy[] {
 
 /**
  * The switch of the frame's two new events, bossEscaped and ringFell (CONTRACT 3, src/sim/contract/events.ts,
- * CONTRACT_3_EVENTS: "none is sent until its owner sends it"). Off: neither is sent; everything else of the
- * fight's end is as with it on.
- * STAND-IN, off (MEASURED Dec 3, 2026, on main 4d7e88cd with it on: the whole `npm test` had 3 failed tests,
- * the every-tick rides of tests/sim/integration, "an event of no kind of the contract: ringFell"): the bed
- * knows an event by EVENT_TYPES alone (tests/sim/integration/bed.ts, KINDS), which holds none of this cut's
- * names until the sound makes one of each. The bed is not this module's; asked of the lead. To undo: true
- * here, when the bed's kinds hold CONTRACT_3_EVENTS or the names have moved into EVENT_TYPES.
+ * CONTRACT_3_EVENTS: "none is sent until its owner sends it"). On, since the bed knows the kinds of this cut
+ * (tests/sim/integration/bed.ts, KINDS, with CONTRACT 3A2 on main b636686e). Off: neither is sent; everything
+ * else of the fight's end is as with it on.
  */
-export const TELLS_NEW_EVENTS: boolean = false;
+export const TELLS_NEW_EVENTS: boolean = true;
 
 /**
  * The fight's role word (the contract's B7, BossFight.role): 'giant' for a giant, 'boss' for a boss of the

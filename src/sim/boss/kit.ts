@@ -14,28 +14,13 @@
 // - the helper cap of card G1 (ENEMIES-bosses.md l.627), by the data's view of the kit cards
 //   (kitCardNumber('G1', 'When', 'cap')).
 // The stand-in kit-from-plan.json, which held what the data did not name, is gone: every number is the data's.
-import { enemyCardNumber, kitCard, kitCardDurationS, kitCardNumber, proseNumber } from '../../data/index';
+import { enemyCardNumber, kitCard, kitCardDurationS, kitCardNumber, kitNumber, proseNumber } from '../../data/index';
 import type { SettingName } from '../../data/index';
 import type { DamageClass, DataId, SimData } from '../contract/index';
 
 /** One turn in degrees: a unit of angle, not a number of the game. */
 const DEG_PER_TURN = 360;
 const RAD_PER_DEG = (Math.PI * 2) / DEG_PER_TURN;
-
-/**
- * The skid after a Twin Charge (ENEMIES-bosses.md l.296 "Otherwise a 0.9 s skid after the second run ...
- * cancelled the same way, with the 0.9 s skid").
- * PICK (the same line gives the skid no setting name, and the data's card B4 names no measure of it and no
- * time in its Recovery label): it is read as the one time of that card's Recovery field that is not the Wall
- * Stun's, and it throws where the field holds none or two that differ. A STAND-IN: the lead orders a name for
- * it of the data (the lead's mail of Dec 3, 2026, 4:12 AM MT); this read goes when the name lands.
- */
-function twinSkidS(wallStunS: number): number {
-  const times = kitCard('B4').fields['Recovery']!.measures.filter((m) => m.unit === 's' && m.value !== wallStunS).map((m) => m.value);
-  const skid = times[0];
-  if (skid === undefined || times.some((t) => t !== skid)) throw new Error(`the card B4 names ${times.length === 0 ? 'no skid' : 'two skids'} in its Recovery`);
-  return skid;
-}
 
 /** A length of angle of the plan, written in degrees, in radians. */
 export function rad(deg: number): number {
@@ -315,7 +300,9 @@ export function kitOf(data: SimData, land: number): Kit {
         code: 'B4',
         tellS: n('breaker.twin.tell_s'),
         strikeS: null,
-        recoveryS: twinSkidS(n('breaker.wall_stun_s')),
+        // The skid after the second run (ENEMIES-bosses.md l.296 "Otherwise a 0.9 s skid after the second run"),
+        // by its name in the view of the numbers of the kit cards.
+        recoveryS: kitNumber('B4', 'Recovery', 'skid_s'),
         // ENEMIES-bosses.md, card B4: "two runs at B1's pace ..., leading edge only. Heavy".
         class: 'Heavy',
         openRecovery: false,
