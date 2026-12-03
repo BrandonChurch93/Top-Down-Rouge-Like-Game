@@ -1,7 +1,7 @@
 // The parts of tools/playproof.mjs with no browser in them: a rider's replay turned into device actions.
 // The whole proof runs in the machine's Chromium (`node tools/playproof.mjs`), not here.
 import { describe, expect, it } from 'vitest';
-import { INPUTS, SEAM, WINDOWS, axesOf, firstLaunchInput, keysOf, padScript, stickOffset, tapeOf, windowSpecs } from '../../tools/playproof.mjs';
+import { GATE_PHASES, INPUTS, OUT, SEAM, WINDOWS, axesOf, firstLaunchInput, gatePairs, gateRecord, keysOf, padScript, stickOffset, tapeOf, windowSpecs } from '../../tools/playproof.mjs';
 import { STEER_GRID, firstRideStart } from '../../src/sim/index';
 import type { InputEvent, ReplayFile } from '../../src/sim/index';
 import showcase from '../../config/showcase.json';
@@ -84,5 +84,18 @@ describe('the windows, the inputs and the seam', () => {
     expect(script).toContain('getGamepads');
     expect(script).toContain(`length: ${SEAM.pad.buttons}`);
     expect(script).not.toMatch(/https?:/);
+  });
+});
+
+describe('the gate of a phase (--gate N)', () => {
+  it('names every window with every input once, as --pairs takes them', () => {
+    const pairs = gatePairs();
+    expect(pairs.length).toBe(WINDOWS.length * INPUTS.length);
+    expect(new Set(pairs).size).toBe(pairs.length);
+    for (const w of WINDOWS) for (const i of INPUTS) expect(pairs).toContain(`${w}-${i}`);
+  });
+
+  it('keeps one record a phase beside the stills', () => {
+    for (const phase of GATE_PHASES) expect(gateRecord(phase)).toBe(`${OUT}/phase-${phase}.json`);
   });
 });
