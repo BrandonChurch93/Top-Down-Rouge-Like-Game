@@ -17,7 +17,8 @@ import type { Card, EliteBag } from '../../../../src/sim/enemies/elites/index';
 import { shapeTouchesRider } from '../../../../src/sim/rider/geometry';
 import { rider as riderModule } from '../../../../src/sim/rider/index';
 
-export interface Link { by: number; targets: number[]; until: number; speedOnly: boolean }
+/** A link the hand asked of the host; `pushCap` is there only where the hand handed one in. */
+export interface Link { by: number; targets: number[]; until: number; speedOnly: boolean; pushCap?: number }
 
 export interface EliteBed extends Fixture {
   e: Enemy;
@@ -191,8 +192,8 @@ export function makeEliteBed(elite: string, takes = false): EliteBed {
       hurt: () => { throw new Error('An elite card asked the host to hurt a body'); },
       perish: () => { throw new Error('An elite card asked the host for its own death'); },
       escape: () => { throw new Error('An elite card asked the host to leave'); },
-      link: (by, targets, until, speedOnly) => {
-        links.push({ by: by.id, targets: targets.map((t) => t.id), until, speedOnly });
+      link: (by, targets, until, speedOnly, pushCap) => {
+        links.push({ by: by.id, targets: targets.map((t) => t.id), until, speedOnly, ...(pushCap === undefined ? {} : { pushCap }) });
         // The module's own record of a link (src/sim/enemies/hand.ts `linked` reads it).
         for (const t of targets) t.ai['rallyUntil'] = until;
       },

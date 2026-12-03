@@ -144,6 +144,12 @@ export interface Rally {
   speedOnly: boolean;
   /** Ticks after the strike's first tick to the one refresh of the links (l.554); 0 when the card has none. */
   refresh: number;
+  /**
+   * The most of a push a linked body takes while linked, as a share, where the card names one (l.45,
+   * `CaptainBraceKnockback`: "0.50x push cap on linked regulars while linked, taking the smaller of 0.50x and
+   * `BALANCE-build.md`'s table"); null: the card names none. The module takes the smaller (../frame.ts, Host.link).
+   */
+  pushCap: number | null;
 }
 
 /**
@@ -402,7 +408,7 @@ function build(ticks: Ticks): Card[] {
   };
 
   /** A rally: a neutral ring for the tell, the link at the strike's first tick. */
-  const rallyCard = (h: string, line: number, who: Whom, targets: number, seconds: number, speedOnly: boolean, other: number, forms: string, waits: string[], zone = false, refreshKey = ''): void => {
+  const rallyCard = (h: string, line: number, who: Whom, targets: number, seconds: number, speedOnly: boolean, other: number, forms: string, waits: string[], zone = false, refreshKey = '', pushCap: number | null = null): void => {
     const n = (k: string): number => eliteNumber(h, k);
     add({
       heading: h, line, form: 'rally', forms, waits, stays: zone ? ticks(seconds) : 0,
@@ -410,7 +416,7 @@ function build(ticks: Ticks): Card[] {
         tell: ticks(n('tell_s')), strike: ticks(n('strike_s')), rush: 0,
         marks: [mark({ form: 'mark', cls: null, tell: ticks(n('tell_s')), live: 0, make: (l) => ({ shape: disk(l.ox, l.oy, n('reach_L')), motion: STAND }) })],
       }],
-      rally: { who, reach: n('reach_L'), targets, ticks: ticks(seconds), speedOnly, refresh: refreshKey ? ticks(n(refreshKey)) : 0 },
+      rally: { who, reach: n('reach_L'), targets, ticks: ticks(seconds), speedOnly, refresh: refreshKey ? ticks(n(refreshKey)) : 0, pushCap },
       when: (look) => (look.regulars(n('range_L'), who).length > 0 && (other < 0 || look.cool(other)) ? look.lock() : null),
     });
   };
@@ -443,7 +449,7 @@ function build(ticks: Ticks): Card[] {
   {
     const h = 'Shield-Wall Rally, Ironclad Captain';
     rallyCard(h, 40, WALKERS, proseNumber('CaptainRallyTargets'), eliteNumber(h, 'CaptainRallyDuration_s'), false, -1, 'rally',
-      ['the link on the bodies it reaches (l.45): host.link, the module keeps it until CONTRACT 3']);
+      ['the link on the bodies it reaches (l.45): host.link, the module keeps it and the push cap it is handed'], false, '', proseNumber('CaptainBraceKnockback'));
     coneCard('Heavy Cleave, Ironclad Captain', 51, -1, true, ['the Level 6 Backhand (l.60): the data names no veteran trim'], true);
   }
 
@@ -555,7 +561,7 @@ function build(ticks: Ticks): Card[] {
         marks: [mark({ form: 'mark', cls: null, tell: ticks(n('tell_s')), live: 0, make: (l) => ({ shape: disk(l.ox, l.oy, n('reach_L')), motion: STAND }) })],
       }],
       summon,
-      rally: { who: WALKERS, reach: n('reach_L'), targets: n('targets'), ticks: ticks(n('duration_s')), speedOnly: false, refresh: 0 },
+      rally: { who: WALKERS, reach: n('reach_L'), targets: n('targets'), ticks: ticks(n('duration_s')), speedOnly: false, refresh: 0, pushCap: null },
       when: (look) => {
         if (look.d > n('range_L')) return null;
         const l = look.lock();

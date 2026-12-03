@@ -530,7 +530,7 @@ function strikeBegins(state: State, ctx: Ctx, e: Enemy, host: Host, bag: EliteBa
     const targets = lookAt(state, e, bag, -1).regulars(card.rally.reach, card.rally.who).slice(0, card.rally.targets);
     const until = tick + card.rally.ticks;
     if (targets.length > 0) {
-      host.link(e, targets, until, card.rally.speedOnly);
+      host.link(e, targets, until, card.rally.speedOnly, card.rally.pushCap ?? undefined);
       bare(ctx, e, RALLY, 'strike');
     }
     bag.rallied = targets.map((o) => o.id);
