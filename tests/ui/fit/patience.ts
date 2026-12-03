@@ -94,6 +94,10 @@ export const WALK_TOOK_MS = {
   ownWordsReachComposed: 331,
   /** paint-filled: every element of every composed file is read for its stepper and its icon's name. */
   paintFilledNamed: 985,
+  /** paint-hold-ride: three rides with the controller lost, walked in one window (two busy loops beside it, Dec 3, 2026, 3:14 PM MT). */
+  holdRideLost: 3_224,
+  /** paint-hold-ride: two rides of a page that cannot save, walked in one window (the same run). */
+  holdRideUnsaved: 638,
 } as const;
 
 export type Walk = keyof typeof WALK_TOOK_MS;
