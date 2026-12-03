@@ -7,6 +7,9 @@
 //   window.showcase.toTick(tick, clock?)         go to a tick of it: from the start, stepping, no picture between
 //   window.showcase.checkReplay()                the checkpoints the page made so far against the file's
 //   window.showcase.startRun(start, seed, capRow), queueInputs(inputs), advance(steps)
+//   window.showcase.clock()                      the run's clocks and what stands open, with no hash made
+//   window.showcase.advanceUntil(steps)          steps one at a time, and stops early after the step at which the
+//                                                screen, the open reward or the wave clock's minute changed, or the run ended
 //   window.showcase.seedNextRun(seed)            the next run started from a screen takes this seed, once
 //   window.showcase.setWindow(nameOrSpec)        a name of `windows`, or { width, height, insets?, touch?, deviceScale? }
 //   window.showcase.setTextSize(pct)             the setting text_size_pct
@@ -46,6 +49,19 @@ export interface RunNow {
   frozen: boolean;
   end: RunEnd | null;
   hash: string;
+}
+
+/** The clocks of the run on hand and what stands open, read with no hash. */
+export interface ClockNow {
+  step: number;
+  tick: number;
+  wave: number;
+  minute: number;
+  overlay: string | null;
+  /** The number of the open hand; null when no hand is open. */
+  handNo: number | null;
+  paused: boolean;
+  ended: boolean;
 }
 
 export interface ReplayInfo {
@@ -117,6 +133,9 @@ export interface GameCalls {
   queueInputs(inputs: readonly InputEvent[]): void;
   seedNextRun(seed: number): void;
   advance(steps: number): RunNow | null;
+  /** The clocks of the run on hand, with no hash made: cheap enough to ask after every step. */
+  clock(): ClockNow | null;
+  advanceUntil(steps: number): { taken: number; screen: ScreenNow; clock: ClockNow | null };
   setWindow(ask: GameWindowAsk): void;
   setTextSize(pct: number): void;
   openScreen(id: string, moment?: string): ScreenNow;
@@ -202,6 +221,17 @@ export function gameCalls(game: Game, deps: GameCallDeps = {}): GameCalls {
     const hash = game.stateHash();
     if (hash === null) throw new Error('The game holds a run and gives no hash of its state.');
     return runOf(state, hash);
+  }
+
+  function clock(): ClockNow | null {
+    const state = game.state();
+    if (state === null) return null;
+    const open = state.run.overlay;
+    return {
+      step: state.run.gateTick, tick: state.clock.tick, wave: state.clock.wave, minute: state.clock.minute,
+      overlay: open === null ? null : open.kind, handNo: open !== null && open.kind === 'hand' ? open.handNo : null,
+      paused: state.run.pause !== null, ended: state.run.end !== null,
+    };
   }
 
   function needRun(): RunNow {
@@ -322,8 +352,27 @@ export function gameCalls(game: Game, deps: GameCallDeps = {}): GameCalls {
 
     advance(steps) {
       wholeNumber(steps, 'A count of steps');
-      if (steps > 0) game.advance(steps);
+      // 0 is passed on too: the app reads its devices when asked for steps, and a proof asks for that alone.
+      game.advance(steps);
       return run();
+    },
+
+    clock,
+
+    advanceUntil(steps) {
+      wholeNumber(steps, 'A count of steps');
+      const from = game.screen();
+      const before = clock();
+      let taken = 0;
+      while (taken < steps) {
+        game.advance(1);
+        taken += 1;
+        const screen = game.screen();
+        const now = clock();
+        if (screen.id !== from.id || screen.moment !== from.moment) break;
+        if (now === null || before === null || now.ended || now.minute !== before.minute || now.overlay !== before.overlay || now.handNo !== before.handNo) break;
+      }
+      return { taken, screen: game.screen(), clock: clock() };
     },
 
     setWindow(ask) {

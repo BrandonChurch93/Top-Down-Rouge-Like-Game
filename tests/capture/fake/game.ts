@@ -1,4 +1,5 @@
 // A FAKE of the app (src/app/game.ts, agent G's), for the tests of capture and for the proof's own test page.
+// The names of its screens' controls are the app's, as agent G gave them on Dec 2 (mail, 6:51 PM MT).
 // It gives every call of Game (src/contracts/game.ts) with the smallest body that keeps the call true: a few
 // screens with one control each, a run of the real loop on the registry of ./modules.ts, the three inputs
 // turned into input events, counted events in the place of sounds, and a picture of flat boxes.
@@ -41,11 +42,11 @@ const OWN_SEED = 1;
 const RESULTS = ['victory', 'defeat'];
 /** Where a control leads, by its id. */
 const LEADS: Record<string, string> = {
-  'title.continue': 'main_menu', 'main.ride': 'land_view', 'land.level': 'loadout', 'results.continue': 'main_menu',
+  'menu.title.main_menu': 'main_menu', level_select: 'land_view', 'menu.land.start': 'loadout', 'run.result.main_menu': 'main_menu',
 };
 /** The controls of a screen with no run: one each. */
-const MENU: Record<string, string> = { main_menu: 'main.ride', land_view: 'land.level', loadout: 'loadout.ride', victory: 'results.continue', defeat: 'results.continue' };
-const RIDE = ['title.ride', 'loadout.ride'];
+const MENU: Record<string, string> = { main_menu: 'level_select', land_view: 'menu.land.start', loadout: 'menu.loadout.ride_out', victory: 'run.result.main_menu', defeat: 'run.result.main_menu' };
+const RIDE = ['menu.title.ride', 'menu.loadout.ride_out'];
 /** The buttons of the standard controller mapping (W3C Gamepad): A, Menu, the D-pad. */
 const PAD = { a: 0, menu: 9, up: 12, down: 13, left: 14, right: 15 } as const;
 
@@ -56,6 +57,7 @@ export function createFakeGame(options: FakeOptions): FakeGame {
   let sim: Sim | null = null;
   let nextSeed: number | null = null;
   let focus = 0;
+  let focusOn = '';
   let queued: InputEvent[] = [];
   let waiting: InputBody[] = [];
   let steer = { x: 0, y: 0 };
@@ -105,21 +107,21 @@ export function createFakeGame(options: FakeOptions): FakeGame {
     const open = overlay();
     switch (now.id) {
       case 'title':
-        return [box(now.moment === 'first_ride' ? 'title.ride' : 'title.continue', 0.3, 0.6, 0.4, 0.1)];
+        return [box(now.moment === 'first_ride' ? 'menu.title.ride' : 'menu.title.main_menu', 0.3, 0.6, 0.4, 0.1)];
       case 'hud':
-        return [box('hud.pause', 0.88, 0.02, 0.1, 0.06), ...(spec.touch ? [box('hud.stick', 0, 0.5, 1, 0.5)] : [])];
+        return [box('pause', 0.88, 0.02, 0.1, 0.06)];
       case 'level_up': {
         const count = open !== null && open.kind === 'hand' ? open.cards.length : 0;
         const ready = open !== null && sim!.state.run.gateTick >= open.inputFrom;
         // Side by side in a window wider than tall, one over the other in an upright one.
         return Array.from({ length: count }, (_, i) => (spec.width > spec.height
-          ? box(`card.${i}`, 0.1 + (0.8 / count) * i, 0.3, (0.8 / count) * 0.9, 0.4, ready)
-          : box(`card.${i}`, 0.1, 0.15 + (0.7 / count) * i, 0.8, (0.7 / count) * 0.9, ready)));
+          ? box(`card:${i}`, 0.1 + (0.8 / count) * i, 0.3, (0.8 / count) * 0.9, 0.4, ready)
+          : box(`card:${i}`, 0.1, 0.15 + (0.7 / count) * i, 0.8, (0.7 / count) * 0.9, ready)));
       }
       case 'chest':
-        return [box('chest.collect', 0.3, 0.7, 0.4, 0.1)];
+        return [box('run.chest.collect', 0.3, 0.7, 0.4, 0.1)];
       case 'pause':
-        return [box('pause.resume', 0.3, 0.4, 0.4, 0.1)];
+        return [box('run.pause.resume', 0.3, 0.4, 0.4, 0.1)];
       default:
         return MENU[now.id] ? [box(MENU[now.id]!, 0.3, 0.6, 0.4, 0.1)] : [];
     }
@@ -139,15 +141,15 @@ export function createFakeGame(options: FakeOptions): FakeGame {
     if (!control) throw new Error(`The screen ${screenNow().id} has no control "${id}".`);
     if (!control.enabled) return;
     if (RIDE.includes(id)) {
-      const start: RunStart = { ...firstRideStart(), view: viewOf(spec.width / spec.height), firstRun: id === 'title.ride' };
+      const start: RunStart = { ...firstRideStart(), view: viewOf(spec.width / spec.height), firstRun: id === 'menu.title.ride' };
       startRun(start, nextSeed ?? OWN_SEED, capRow());
       nextSeed = null;
       return;
     }
-    if (id.startsWith('card.')) waiting.push({ type: 'pick', position: Number(id.slice('card.'.length)) });
-    else if (id === 'chest.collect') waiting.push({ type: 'prompt', prompt: 'chestCollect' });
-    else if (id === 'hud.pause') waiting.push({ type: 'pause' });
-    else if (id === 'pause.resume') waiting.push({ type: 'resume' });
+    if (id.startsWith('card:')) waiting.push({ type: 'pick', position: Number(id.slice('card:'.length)) });
+    else if (id === 'run.chest.collect') waiting.push({ type: 'prompt', prompt: 'chestCollect' });
+    else if (id === 'pause') waiting.push({ type: 'pause' });
+    else if (id === 'run.pause.resume') waiting.push({ type: 'resume' });
     else if (LEADS[id]) {
       if (RESULTS.includes(screen.id)) sim = null;
       screen = { id: LEADS[id]!, moment: null };
@@ -155,16 +157,28 @@ export function createFakeGame(options: FakeOptions): FakeGame {
     }
   }
 
-  /** The controls a key or a controller can stand on: every one but the stick's zone and the Pause button. */
+  /** The controls a key or a controller can stand on: every one but the Pause button. */
   function focusable(): ControlBox[] {
-    return controls().filter((c) => c.id !== 'hud.stick' && c.id !== 'hud.pause');
+    return controls().filter((c) => c.id !== 'pause');
+  }
+  /** The focus starts at the first control of a screen each time another screen, or another hand, shows. */
+  function focusKey(): string {
+    const open = overlay();
+    return `${screenNow().id}/${open !== null && open.kind === 'hand' ? open.handNo : ''}`;
+  }
+  function freshFocus(): void {
+    if (focusOn === focusKey()) return;
+    focusOn = focusKey();
+    focus = 0;
   }
   function pressFocused(): void {
+    freshFocus();
     const list = focusable();
     const control = list[Math.min(focus, list.length - 1)];
     if (control) press(control.id);
   }
   function moveFocus(by: number): void {
+    freshFocus();
     const count = focusable().length;
     if (count > 0) focus = Math.min(count - 1, Math.max(0, Math.min(focus, count - 1) + by));
   }
@@ -183,14 +197,14 @@ export function createFakeGame(options: FakeOptions): FakeGame {
     if (e.repeat) return;
     const now = screenNow().id;
     if (now === 'hud') {
-      if (e.code === 'Escape' || e.code === 'KeyP') return press('hud.pause');
+      if (e.code === 'Escape' || e.code === 'KeyP') return press('pause');
       keys.add(e.code);
       return keySteer();
     }
-    if (now === 'pause' && (e.code === 'Escape' || e.code === 'KeyP')) return press('pause.resume');
+    if (now === 'pause' && (e.code === 'Escape' || e.code === 'KeyP')) return press('run.pause.resume');
     const digit = /^Digit([1-9])$/.exec(e.code);
     if (now === 'level_up' && digit) {
-      const id = `card.${Number(digit[1]) - 1}`;
+      const id = `card:${Number(digit[1]) - 1}`;
       if (controls().some((c) => c.id === id)) press(id);
       return;
     }
@@ -200,7 +214,7 @@ export function createFakeGame(options: FakeOptions): FakeGame {
   }
   function onKeyUp(e: KeyboardEvent): void {
     keys.delete(e.code);
-    if (screenNow().id === 'hud') keySteer();
+    keySteer();
   }
 
   function point(t: Touch): { x: number; y: number } {
@@ -216,10 +230,10 @@ export function createFakeGame(options: FakeOptions): FakeGame {
     for (const t of Array.from(e.changedTouches)) {
       const p = point(t);
       const hit = controls().find((c) => p.x >= c.x && p.x < c.x + c.width && p.y >= c.y && p.y < c.y + c.height);
-      if (!hit) continue;
-      if (hit.id === 'hud.stick') {
-        if (stick === null) stick = { id: t.identifier, x: p.x, y: p.y };
-      } else press(hit.id);
+      if (hit) press(hit.id);
+      // A finger that lands on no control in the lower part of the window (touch_stick_zone_pct) is the
+      // stick, floating at where it landed.
+      else if (stick === null && sim !== null && screenNow().id === 'hud' && p.y >= spec.height * (1 - sim.data.number('touch_stick_zone_pct') / 100)) stick = { id: t.identifier, x: p.x, y: p.y };
     }
   }
   function onTouchMove(e: TouchEvent): void {
@@ -248,8 +262,8 @@ export function createFakeGame(options: FakeOptions): FakeGame {
     const down = pad.buttons.map((b) => b.pressed);
     const fresh = (i: number): boolean => down[i] === true && padWas[i] !== true;
     const now = screenNow().id;
-    if (fresh(PAD.menu) && now === 'hud') press('hud.pause');
-    else if (fresh(PAD.menu) && now === 'pause') press('pause.resume');
+    if (fresh(PAD.menu) && now === 'hud') press('pause');
+    else if (fresh(PAD.menu) && now === 'pause') press('run.pause.resume');
     if (fresh(PAD.right) || fresh(PAD.down)) moveFocus(1);
     if (fresh(PAD.left) || fresh(PAD.up)) moveFocus(-1);
     if (fresh(PAD.a)) pressFocused();
@@ -303,7 +317,6 @@ export function createFakeGame(options: FakeOptions): FakeGame {
     g.fillText(`FAKE ${now.id}${now.moment ? ` / ${now.moment}` : ''}`, unit, unit * 2);
     if (sim !== null) g.fillText(`step ${sim.state.run.gateTick}  wave ${sim.state.clock.wave}  minute ${sim.state.clock.minute}`, unit, unit * 4);
     for (const c of controls()) {
-      if (c.id === 'hud.stick') continue;
       g.strokeStyle = c.enabled ? '#ffd24a' : '#777777';
       g.lineWidth = Math.max(2, unit / 6);
       g.strokeRect(c.x, c.y, c.width, c.height);

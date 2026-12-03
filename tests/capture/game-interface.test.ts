@@ -239,10 +239,10 @@ describe('the window, the text size and the screens', () => {
     const calls = gameCalls(game);
     calls.seedNextRun(short.seed);
     calls.openScreen('title', 'first_ride');
-    game.press('title.ride');
+    game.press('menu.title.ride');
     expect(calls.gameReplay()!.seed).toBe(short.seed);
     calls.openScreen('title', 'first_ride');
-    game.press('title.ride');
+    game.press('menu.title.ride');
     expect(calls.gameReplay()!.seed).not.toBe(short.seed);
     expect(() => calls.seedNextRun(0.5)).toThrow(/whole number/);
   });
@@ -308,5 +308,34 @@ describe('installGameInterface', () => {
     for (const call of ['loadReplay', 'toTick', 'setWindow', 'setTextSize', 'openScreen', 'stateHash', 'soundCounts', 'renderGame', 'info'] as const) {
       expect(typeof api[call]).toBe('function');
     }
+  });
+});
+
+describe('clock and advanceUntil', () => {
+  it('stops after the step at which a hand opens, the minute changes or the run ends', async () => {
+    const calls = gameCalls(fake());
+    expect(calls.clock()).toBeNull();
+    await calls.loadReplay(whole);
+    const first = calls.advanceUntil(whole.steps);
+    // The replay pauses after two seconds: the first stop is the step that took the Pause.
+    expect(first.taken).toBe(2 * hz + 1);
+    expect(first.screen.id).toBe('pause');
+    expect(first.clock).toMatchObject({ step: first.taken, paused: true });
+    const met = new Set<string>([first.screen.id]);
+    let minutes = 0;
+    let now = first;
+    for (let stops = 1; !now.clock!.ended && stops < whole.steps; stops++) {
+      const minute = now.clock!.minute;
+      now = calls.advanceUntil(whole.steps - now.clock!.step);
+      met.add(now.screen.id);
+      if (now.clock!.minute !== minute) minutes += 1;
+    }
+    expect([...met]).toEqual(expect.arrayContaining(['pause', 'hud', 'level_up']));
+    // Every change of the wave clock's minute was a stop: as many as the run's last minute.
+    expect(minutes).toBe(now.clock!.minute);
+    expect(now.clock).toMatchObject({ step: whole.steps, ended: true });
+    expect(now.screen.id).toBe(whole.end!.route === 'clear' ? 'victory' : 'defeat');
+    expect(calls.checkReplay().equal).toBe(true);
+    expect(calls.advanceUntil(0)).toMatchObject({ taken: 0 });
   });
 });

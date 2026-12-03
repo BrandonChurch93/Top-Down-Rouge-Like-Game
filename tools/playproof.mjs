@@ -1,0 +1,651 @@
+// node tools/playproof.mjs: the level played in the built site, in the machine's Chromium, by the three inputs.
+// (The proof of ruling O2: both routes to a run, in the three windows, by keyboard, touch and controller.)
+//
+//   node tools/playproof.mjs                 every window and input, the built site (dist/)
+//   --fake                the fake page of tests/capture/fake/ in the place of the built site (until the app is merged)
+//   --windows a,b         some of: wide, ipad, phoneUpright         --inputs a,b    some of: keyboard, touch, controller
+//   --rider <file>        the rider's replay to play (default: the first of out/work/bots/**.json, then replays/*.json)
+//   --first-launch all    the first-launch route with every input (default: with one input in each window)
+//   --measure             only measure advance(): a minute of ticks with no picture, and with a picture every N ticks
+//   --json <file>         another place for the record (default out/work/playproof/playproof.json)
+//
+// The page is in the drive `driven`: nothing moves until the proof asks. The proof walks a route by pressing
+// the controls Game.controls() gives, by the device under test; it plays the rider's replay as device actions
+// (steer: held keys, a held stick, an axis pair; a pick: a press on that card's control; Collect likewise);
+// it draws only for the stills (each screen first met, each minute of the wave clock); and at the end it
+// takes the events the page really took (window.showcase.gameReplay()), plays those again headless under
+// Node and compares every checkpoint, the end and the state hash. One PASS or FAIL line per window and input.
+//
+// Everything the proof knows of the page stands in SEAM, below: the app's names in one place.
+import { existsSync, mkdirSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { join, relative } from 'node:path';
+import { args, at, mt, readJson, writeJson } from './lib.mjs';
+import { ensureBuilt, launch, pngBytes, record, serveDist } from './browser.mjs';
+import { checkFile, committedReplays, differenceWords, openRules, readReplay, replayFaults } from './lib/replay-run.mjs';
+
+export const WINDOWS = ['wide', 'ipad', 'phoneUpright'];
+export const INPUTS = ['keyboard', 'touch', 'controller'];
+export const OUT = 'out/work/playproof';
+
+/**
+ * The seam with the page: everything the proof knows of the app, in one place. The names are the app's, as
+ * agent G gave them (mail of Dec 2, 6:51 PM MT, branch agent/screens c3f6389); the fake page of
+ * tests/capture/fake/ carries the same names. PICK (ruling 4 of the lead, Dec 2: "settle the moments' exact
+ * names with G"): where G gave no name the proof looks for the control by a word of its id, marked below.
+ */
+export const SEAM = {
+  url: (window) => `?mode=capture&window=${encodeURIComponent(window)}&scene=game`,
+  /** The two routes of ruling O2: the screen and the moment each opens at. */
+  routes: {
+    returning: { screen: 'title', moment: 'returning_main', words: 'returning: Title, Main, Level Select, Loadout, level, results' },
+    first: { screen: 'title', moment: 'first_ride', words: 'first launch: Title, Ride, level, results' },
+  },
+  /** The control that leads on from a screen with no run. */
+  lead(screen) {
+    if (screen.id === 'title') return screen.moment === 'first_ride' ? 'menu.title.ride' : 'menu.title.main_menu';
+    return { main_menu: 'level_select', land_view: 'menu.land.start', loadout: 'menu.loadout.ride_out' }[screen.id] ?? null;
+  },
+  screens: { run: ['hud', 'boss_warning', 'boss_bar'], hand: 'level_up', chest: 'chest', pause: 'pause', results: ['victory', 'defeat'] },
+  controls: {
+    card: (position) => `card:${position}`,
+    isCard: (id) => /^card:\d+$/.test(id),
+    collect: 'run.chest.collect',
+    pause: 'pause',
+    /** PICK: G named no Resume control; the first control of Pause whose id holds the word. */
+    resume: (controls) => controls.find((c) => /resume/.test(c.id))?.id ?? null,
+  },
+  /** The controls a key or a controller's focus does not stand on. */
+  noFocus: ['pause'],
+  keys: {
+    steer: { up: 'KeyW', down: 'KeyS', left: 'KeyA', right: 'KeyD' },
+    card: (position) => `Digit${position + 1}`,
+    confirm: 'Enter', next: 'ArrowRight', pause: 'Escape',
+  },
+  /**
+   * The standard controller mapping (W3C Gamepad): A, Menu, D-pad right; the left stick's axes. The app reads
+   * the controller inside advance(), once a step, before the step: a press is asked for with one step.
+   */
+  pad: { confirm: 0, pause: 9, next: 15, buttons: 17, pollSteps: 1 },
+  /**
+   * The touch stick has no control: a finger that lands on no control in the lower part of the window
+   * (the setting touch_stick_zone_pct) is the stick, floating where it landed. The finger of the proof lands
+   * in the middle of that part.
+   */
+  stickLandsAt: (layout, zonePct) => ({ x: layout.widthPx / 2, y: layout.heightPx * (1 - zonePct / 200) }),
+  /**
+   * PICK: how far the finger moves for full tilt, in device pixels. The stick's radius is not in the data
+   * (G: "the radius is not in the data; open"; BALANCE-feel.md l.522 gives touch_stick_size as a word, not a
+   * number), so the proof takes a share of the lower part's height that stays inside the window; the app
+   * clamps a longer reach to full tilt and reads a shorter one as a lesser tilt.
+   */
+  stickReachPx: (layout, zonePct) => (layout.heightPx * zonePct) / 100 / 2,
+};
+
+// ----------------------------------------------------------------------------------------------------------
+// The parts with no browser in them (tests/capture/playproof.test.ts).
+
+/** The windows of the proof: sizes from config/showcase.json, touch and device scale from the plan's reference shapes. */
+export function windowSpecs(names = WINDOWS) {
+  const sizes = readJson('config/showcase.json').windows;
+  const shapes = readJson('src/scenes/test/plan-values.json').windows;
+  return names.map((name) => {
+    const size = sizes[name];
+    const shape = shapes[name];
+    if (!size || typeof size.width !== 'number' || !shape) throw new Error(`There is no window "${name}" in config/showcase.json and the plan's reference shapes.`);
+    return { name, width: size.width, height: size.height, touch: shape.touch === true, deviceScale: shape.deviceScale };
+  });
+}
+
+/** A steering as held keys: the nearest of the eight ways; no key for no tilt. Sorted. */
+export function keysOf(x, y, keys = SEAM.keys.steer) {
+  if (x === 0 && y === 0) return [];
+  const way = Math.round(Math.atan2(y, x) / (Math.PI / 4));
+  const dx = Math.round(Math.cos(way * (Math.PI / 4)));
+  const dy = Math.round(Math.sin(way * (Math.PI / 4)));
+  return [dx > 0 ? keys.right : dx < 0 ? keys.left : null, dy > 0 ? keys.down : dy < 0 ? keys.up : null].filter(Boolean).sort();
+}
+
+/** A steering as a controller's axis pair, each from -1 to 1. */
+export function axesOf(x, y, grid) {
+  return [x / grid, y / grid];
+}
+
+/** A steering as the offset of a held finger from where it came down, in pixels. */
+export function stickOffset(x, y, grid, reachPx) {
+  return { dx: (x / grid) * reachPx, dy: (y / grid) * reachPx };
+}
+
+/**
+ * A rider's replay as a tape of device actions: the steerings and the Pause and Resume by their tick, the
+ * picks and the Collects in their order, and what the proof has no device action for, counted by type.
+ */
+export function tapeOf(replay) {
+  const tape = { seed: replay.seed, level: replay.start.level, steps: replay.steps, timed: [], picks: [], collects: 0, notTurned: {} };
+  for (const input of replay.inputs) {
+    if (input.type === 'steer') tape.timed.push({ tick: input.tick, type: 'steer', x: input.x, y: input.y });
+    else if (input.type === 'pause' || input.type === 'resume') tape.timed.push({ tick: input.tick, type: input.type });
+    else if (input.type === 'pick') tape.picks.push({ tick: input.tick, position: input.position });
+    else if (input.type === 'prompt' && input.prompt === 'chestCollect') tape.collects += 1;
+    else {
+      const what = input.type === 'prompt' ? `prompt:${input.prompt}` : input.type;
+      tape.notTurned[what] = (tape.notTurned[what] ?? 0) + 1;
+    }
+  }
+  return tape;
+}
+
+/**
+ * The script that replaces navigator.getGamepads before the page's own code runs: one controller of the
+ * standard mapping, whose state the proof sets through `window.__proofPad`.
+ */
+export function padScript(buttons = SEAM.pad.buttons) {
+  return `(() => {
+  const pad = {
+    id: 'Proof controller (STANDARD GAMEPAD)', index: 0, connected: false, mapping: 'standard', timestamp: 0,
+    axes: [0, 0, 0, 0], buttons: Array.from({ length: ${buttons} }, () => ({ pressed: false, touched: false, value: 0 })),
+    hapticActuators: [], vibrationActuator: null,
+  };
+  const list = () => (pad.connected ? [pad, null, null, null] : [null, null, null, null]);
+  Object.defineProperty(Navigator.prototype, 'getGamepads', { value: list, configurable: true, writable: true });
+  window.__proofPad = {
+    connect() { pad.connected = true; pad.timestamp += 1; const e = new Event('gamepadconnected'); e.gamepad = pad; window.dispatchEvent(e); },
+    axes(values) { values.forEach((v, i) => { pad.axes[i] = v; }); pad.timestamp += 1; },
+    button(index, down) { pad.buttons[index] = { pressed: down, touched: down, value: down ? 1 : 0 }; pad.timestamp += 1; },
+  };
+})();`;
+}
+
+/** The inputs of the proof on a window; the first is the one the first-launch route is played with when not all are. */
+export function firstLaunchInput(window, inputs) {
+  const own = window.touch ? 'touch' : 'keyboard';
+  return inputs.includes(own) ? own : inputs[0];
+}
+
+// ----------------------------------------------------------------------------------------------------------
+// The page.
+
+/** Calls window.showcase.<call>(...given) in the page and gives what it gives. */
+function call(page, name, ...given) {
+  return page.evaluate(([n, a]) => window.showcase[n](...a), [name, given]);
+}
+
+async function openPage(browser, baseUrl, window, input) {
+  // The viewport is the window's size in device pixels at a device scale factor of 1 (Phase 0's convention).
+  // A finger needs a screen that takes one: the window stays the named one, with or without touch.
+  const context = await browser.newContext({
+    viewport: { width: window.width, height: window.height }, deviceScaleFactor: 1, hasTouch: window.touch || input === 'touch',
+    colorScheme: 'dark', reducedMotion: 'no-preference',
+  });
+  const outside = [];
+  await context.route('**/*', (route) => {
+    const url = route.request().url();
+    if (url.startsWith(baseUrl) || url.startsWith('data:') || url.startsWith('blob:')) return route.continue();
+    outside.push(url);
+    return route.abort();
+  });
+  await context.addInitScript(padScript());
+  const page = await context.newPage();
+  const faults = [];
+  page.on('pageerror', (e) => faults.push(String(e.message ?? e)));
+  page.on('console', (m) => { if (m.type() === 'error') faults.push(m.text()); });
+  await page.goto(`${baseUrl}${SEAM.url(window.name)}`, { waitUntil: 'load' });
+  await page.evaluate(() => window.showcase.ready);
+  const cdp = await context.newCDPSession(page);
+  return { page, context, cdp, outside, faults, close: () => context.close() };
+}
+
+/** A point of the canvas, given in device pixels of the game's window, as a point of the page. */
+async function pagePoint(page, x, y) {
+  return page.evaluate(([px, py]) => {
+    const canvas = document.querySelector('canvas');
+    const r = canvas.getBoundingClientRect();
+    const layout = window.showcase.layout();
+    return { x: r.left + (px * r.width) / layout.widthPx, y: r.top + (py * r.height) / layout.heightPx };
+  }, [x, y]);
+}
+
+const centre = (c) => ({ x: c.x + c.width / 2, y: c.y + c.height / 2 });
+
+function needControl(controls, id, what) {
+  const control = id === null ? null : controls.find((c) => c.id === id);
+  if (!control) throw new Error(`The screen gives no control for ${what}${id ? ` ("${id}")` : ''}; it gives: ${controls.map((c) => c.id).join(', ') || 'none'}.`);
+  return control;
+}
+
+/** The device under test. Each gives press(control, controls), steer(x, y), rest() and a count of its events. */
+function driver(input, { page, cdp }, grid, zonePct) {
+  const sent = { events: 0 };
+  const focusSteps = (control, controls) => controls.filter((c) => !SEAM.noFocus.includes(c.id)).findIndex((c) => c.id === control.id);
+
+  if (input === 'keyboard') {
+    let held = [];
+    const tap = async (code) => { await page.keyboard.press(code); sent.events += 2; };
+    return {
+      sent,
+      async press(control, controls) {
+        if (SEAM.controls.isCard(control.id)) return tap(SEAM.keys.card(controls.filter((c) => SEAM.controls.isCard(c.id)).findIndex((c) => c.id === control.id)));
+        const steps = focusSteps(control, controls);
+        if (steps < 0) throw new Error(`The keyboard has no way to the control ${control.id}.`);
+        for (let i = 0; i < steps; i++) await tap(SEAM.keys.next);
+        return tap(SEAM.keys.confirm);
+      },
+      async steer(x, y) {
+        const want = keysOf(x, y);
+        for (const code of held.filter((k) => !want.includes(k))) { await page.keyboard.up(code); sent.events += 1; }
+        for (const code of want.filter((k) => !held.includes(k))) { await page.keyboard.down(code); sent.events += 1; }
+        held = want;
+      },
+      pause: () => tap(SEAM.keys.pause),
+      resume: () => tap(SEAM.keys.pause),
+      async rest() { await this.steer(0, 0); },
+    };
+  }
+
+  if (input === 'touch') {
+    let finger = null;
+    const touch = async (type, points) => { await cdp.send('Input.dispatchTouchEvent', { type, touchPoints: points.map((p) => ({ x: Math.round(p.x), y: Math.round(p.y), id: 1 })) }); sent.events += 1; };
+    const lift = async () => { if (finger !== null) { await touch('touchEnd', []); finger = null; } };
+    return {
+      sent,
+      async press(control) {
+        // One finger: it leaves the stick to press, as a thumb does.
+        await lift();
+        const p = centre(control);
+        const at = await pagePoint(page, p.x, p.y);
+        await touch('touchStart', [at]);
+        await touch('touchEnd', []);
+      },
+      async steer(x, y) {
+        if (x === 0 && y === 0) return lift();
+        if (finger === null) {
+          const layout = await call(page, 'layout');
+          const c = SEAM.stickLandsAt(layout, zonePct);
+          finger = { down: await pagePoint(page, c.x, c.y), reach: null };
+          const far = await pagePoint(page, c.x + SEAM.stickReachPx(layout, zonePct), c.y);
+          finger.reach = far.x - finger.down.x;
+          await touch('touchStart', [finger.down]);
+        }
+        const off = stickOffset(x, y, grid, finger.reach);
+        await touch('touchMove', [{ x: finger.down.x + off.dx, y: finger.down.y + off.dy }]);
+      },
+      async pause(controls) { await this.press(needControl(controls, SEAM.controls.pause, 'Pause')); },
+      async resume(controls) { await this.press(needControl(controls, SEAM.controls.resume(controls), 'Resume')); },
+      rest: lift,
+    };
+  }
+
+  // The controller: its state is set in the page, and the page reads it when asked for steps.
+  const poll = () => call(page, 'advance', SEAM.pad.pollSteps);
+  const button = async (index) => {
+    await page.evaluate((i) => window.__proofPad.button(i, true), index);
+    await poll();
+    await page.evaluate((i) => window.__proofPad.button(i, false), index);
+    await poll();
+    sent.events += 2;
+  };
+  return {
+    sent,
+    connect: () => page.evaluate(() => window.__proofPad.connect()),
+    async press(control, controls) {
+      const steps = focusSteps(control, controls);
+      if (steps < 0) throw new Error(`The controller has no way to the control ${control.id}.`);
+      for (let i = 0; i < steps; i++) await button(SEAM.pad.next);
+      return button(SEAM.pad.confirm);
+    },
+    async steer(x, y) {
+      await page.evaluate((values) => window.__proofPad.axes(values), axesOf(x, y, grid));
+      sent.events += 1;
+    },
+    pause: () => button(SEAM.pad.pause),
+    resume: () => button(SEAM.pad.pause),
+    async rest() { await this.steer(0, 0); },
+  };
+}
+
+/** Draws one picture and keeps it. The proof draws nowhere else. */
+async function still(page, dir, name, stills) {
+  let bytes;
+  try {
+    bytes = pngBytes(await call(page, 'gamePng'));
+  } catch {
+    await call(page, 'renderGame');
+    bytes = await page.screenshot({ type: 'png' });
+  }
+  const file = join(dir, `${String(stills.length + 1).padStart(2, '0')}-${name}.png`);
+  mkdirSync(at(dir), { recursive: true });
+  writeFileSync(at(file), bytes);
+  stills.push(file);
+}
+
+/**
+ * One route, from its Title moment to results, by one device. Gives the route's record; throws with the
+ * reason when the page does not go where the route goes.
+ */
+async function playRoute(opened, device, tape, routeName, dir) {
+  const { page } = opened;
+  const route = SEAM.routes[routeName];
+  const stills = [];
+  const met = [];
+  const meet = async (screen, clock) => {
+    const key = screen.id;
+    if (met.includes(key)) return;
+    met.push(key);
+    await still(page, dir, `${routeName}-${key}${clock ? `-step${clock.step}` : ''}`, stills);
+  };
+
+  // The seed of the rider's run, for the run this route starts from a screen.
+  const seeded = await page.evaluate((seed) => {
+    try { window.showcase.seedNextRun(seed); return true; } catch { return false; }
+  }, tape.seed);
+  let screen = await call(page, 'openScreen', route.screen, route.moment);
+  for (let guard = 0; (await call(page, 'clock')) === null; guard++) {
+    await meet(screen, null);
+    const id = SEAM.lead(screen);
+    if (id === null || guard > 12) throw new Error(`The route ${routeName} stands on the screen ${screen.id}${screen.moment ? `/${screen.moment}` : ''} and the proof knows no control that leads on.`);
+    const controls = await call(page, 'controls');
+    const control = controls.find((c) => c.id === id);
+    if (!control) throw new Error(`The screen ${screen.id} gives no control "${id}" (it gives: ${controls.map((c) => c.id).join(', ') || 'none'}).`);
+    await device.press(control, controls);
+    await call(page, 'advance', SEAM.pad.pollSteps);
+    screen = await call(page, 'screen');
+  }
+
+  // The run. `clock` is read from the page after every action: the page counts the steps, not the proof.
+  let clock = await call(page, 'clock');
+  screen = await call(page, 'screen');
+  const startStep = clock.step;
+  const bound = tape.steps * 2 + 1;
+  let next = 0;
+  let picked = 0;
+  let collected = 0;
+  let aim = { x: 0, y: 0 };
+  let steered = false;
+  let minute = clock.minute;
+  const started = Date.now();
+  let advanceMs = 0;
+  const advanceUntil = async (steps) => {
+    const t = Date.now();
+    const r = await call(page, 'advanceUntil', steps);
+    advanceMs += Date.now() - t;
+    screen = r.screen;
+    clock = r.clock;
+    if (clock !== null && clock.minute !== minute) {
+      minute = clock.minute;
+      if (!SEAM.screens.results.includes(screen.id)) await still(page, dir, `${routeName}-minute${String(minute).padStart(2, '0')}`, stills);
+    }
+  };
+  const pressHere = async (id) => {
+    const controls = await call(page, 'controls');
+    const control = controls.find((c) => c.id === id);
+    if (!control) throw new Error(`The screen ${screen.id} gives no control "${id}" (it gives: ${controls.map((c) => c.id).join(', ') || 'none'}).`);
+    if (!control.enabled) return false;
+    await device.press(control, controls);
+    return true;
+  };
+
+  while (!SEAM.screens.results.includes(screen.id)) {
+    if (clock === null) throw new Error(`The run is gone on the screen ${screen.id} before results.`);
+    if (clock.step - startStep > bound) throw new Error(`No end after ${clock.step} steps, twice the rider's ${tape.steps}.`);
+    await meet(screen, clock);
+    const step = clock.step - startStep;
+    if (screen.id === SEAM.screens.hand) {
+      // The rider's pick for this hand, at the rider's tick when the page stands before it; the first card
+      // as soon as it can be pressed when the rider's run had no such hand.
+      const pick = tape.picks[picked] ?? null;
+      const handNo = clock.handNo;
+      if (pick !== null && pick.tick > step) await advanceUntil(pick.tick - step);
+      for (let tries = 0; screen.id === SEAM.screens.hand && clock.handNo === handNo; tries++) {
+        if (tries > bound) throw new Error(`The hand ${handNo} takes no pick.`);
+        const cards = (await call(page, 'controls')).filter((c) => SEAM.controls.isCard(c.id)).length;
+        await pressHere(SEAM.controls.card(Math.min(pick?.position ?? 0, Math.max(0, cards - 1))));
+        await advanceUntil(1);
+      }
+      picked += 1;
+      steered = false;
+      continue;
+    }
+    if (screen.id === SEAM.screens.chest) {
+      await pressHere(SEAM.controls.collect);
+      await advanceUntil(1);
+      if (screen.id !== SEAM.screens.chest) collected += 1;
+      steered = false;
+      continue;
+    }
+    // The tape: every action whose tick has come. The last steering stands.
+    let pause = null;
+    while (next < tape.timed.length && tape.timed[next].tick <= step) {
+      const e = tape.timed[next++];
+      if (e.type === 'steer') { aim = { x: e.x, y: e.y }; steered = false; } else pause = e.type;
+    }
+    if (screen.id === SEAM.screens.pause) {
+      // Paused by the tape: Resume at the tape's tick, or now when the tape has none left.
+      const resume = tape.timed.slice(next).find((e) => e.type === 'resume') ?? null;
+      if (pause !== 'resume' && resume !== null && resume.tick > step) { await advanceUntil(resume.tick - step); continue; }
+      await device.resume(await call(page, 'controls'));
+      await advanceUntil(1);
+      steered = false;
+      continue;
+    }
+    if (!SEAM.screens.run.includes(screen.id)) throw new Error(`The run shows the screen ${screen.id}, which the proof has no device action for.`);
+    if (!steered) {
+      await device.steer(aim.x, aim.y);
+      steered = true;
+    }
+    if (pause === 'pause') {
+      await device.pause(await call(page, 'controls'));
+      await advanceUntil(1);
+      continue;
+    }
+    const until = next < tape.timed.length ? tape.timed[next].tick - step : bound - step + 1;
+    await advanceUntil(Math.max(1, until));
+  }
+  await device.rest();
+  await meet(screen, clock);
+
+  const run = await call(page, 'run');
+  const file = await call(page, 'gameReplay');
+  return {
+    route: routeName, words: route.words, seeded, screens: met, stills, end: run.end, steps: run.step, tick: run.tick, hash: run.hash,
+    picked, collected, deviceEvents: device.sent.events, wallMs: Date.now() - started, advanceMs, replay: file,
+  };
+}
+
+/** The events the page took, played again headless: equal at every checkpoint, at the end and in the hash. */
+function headless(rules, played, modules) {
+  const faults = replayFaults(played.replay);
+  if (faults.length) return { equal: false, words: `the page's replay is not whole: ${faults.join('; ')}` };
+  const check = checkFile(rules, played.replay, { modules });
+  const hashEqual = check.play.hash === played.hash;
+  const equal = check.equal && hashEqual && check.play.steps === played.steps;
+  return {
+    equal, hash: check.play.hash, checkpoints: check.checkpoints, matched: check.matched,
+    words: equal ? `${check.matched} checkpoints, the end and the hash equal` : (differenceWords(check) || `the page's hash ${played.hash} against ${check.play.hash}`),
+  };
+}
+
+/** How the page's inputs stand against the rider's own: equal, or a device turned into events gave others. */
+function againstRider(played, rider) {
+  const same = JSON.stringify(played.replay.inputs) === JSON.stringify(rider.inputs) && played.replay.seed === rider.seed && JSON.stringify(played.replay.start) === JSON.stringify(rider.start);
+  return same ? 'the rider\'s own inputs' : 'the page\'s own events (the device gave other inputs than the rider\'s)';
+}
+
+// ----------------------------------------------------------------------------------------------------------
+// The site and the rider.
+
+/** The fake page, built with the pinned Vite into out/work/playproof/fake-site/. */
+async function buildFake(rider) {
+  const { build } = await import('vite');
+  const outDir = at(OUT, 'fake-site');
+  await build({ configFile: false, root: at('tests/capture/fake'), base: './', logLevel: 'error', build: { outDir, emptyOutDir: true, target: 'es2022' } });
+  mkdirSync(join(outDir, 'replays'), { recursive: true });
+  writeFileSync(join(outDir, 'replays', 'rider.json'), JSON.stringify(rider));
+  return outDir;
+}
+
+/** A hand-made rider for the fake: the fake's modules, steered a new way each second, the middle card of each hand. */
+function fakeRider(rules, modules) {
+  const { sim, data } = rules;
+  const start = sim.firstRideStart();
+  const run = sim.createSim(start, 7, 'computer', modules(), { data });
+  const hz = data.stepHz;
+  for (let n = 0; run.state.run.end === null; n++) {
+    const inputs = [];
+    const open = run.state.run.overlay;
+    if (n % hz === 0) {
+      const turn = (n / hz) * 0.7;
+      const tilt = n % (7 * hz) === 0 ? 0 : 1;
+      inputs.push({ type: 'steer', x: Math.round(Math.cos(turn) * tilt * sim.STEER_GRID), y: Math.round(Math.sin(turn) * tilt * sim.STEER_GRID) });
+    }
+    if (open !== null && open.kind === 'hand' && run.state.run.gateTick === open.inputFrom) inputs.push({ type: 'pick', position: open.handNo % open.cards.length });
+    if (n === 90 * hz) inputs.push({ type: 'pause' });
+    if (n === 91 * hz) inputs.push({ type: 'resume' });
+    run.step(inputs);
+  }
+  return run.replay();
+}
+
+function filesUnder(dir) {
+  if (!existsSync(dir)) return [];
+  return readdirSync(dir).sort().flatMap((n) => (statSync(join(dir, n)).isDirectory() ? filesUnder(join(dir, n)) : n.endsWith('.json') ? [join(dir, n)] : []));
+}
+
+/** The rider's replay: the one named, else the first whole replay of this data set under out/work/bots/, else under replays/. */
+function findRider(rules, named) {
+  const tried = [];
+  const candidates = named ? [named] : [...filesUnder(at('out/work/bots')).map((f) => relative(at('.'), f)), ...committedReplays()];
+  for (const path of candidates) {
+    try {
+      const { replay } = readReplay(path);
+      const faults = replayFaults(replay);
+      if (faults.length) throw new Error(faults.join('; '));
+      rules.sim.refuseReplay(replay, rules.data);
+      return { path, replay };
+    } catch (e) {
+      tried.push(`${path}: ${e.message}`);
+      if (named) break;
+    }
+  }
+  throw new Error(`There is no rider's replay to play (out/work/bots/**.json, replays/*.json${named ? `, --rider ${named}` : ''}).${tried.length ? `\n  ${tried.join('\n  ')}` : ''}`);
+}
+
+// ----------------------------------------------------------------------------------------------------------
+
+/** MEASURE: how long advance() takes for a minute of ticks with no picture, and with a picture every N ticks. */
+async function measure(browser, baseUrl, window, tape, hz, everies) {
+  const opened = await openPage(browser, baseUrl, window, 'keyboard');
+  try {
+    const device = driver('keyboard', opened, 1, 0);
+    const run = async (every) => {
+      await call(opened.page, 'openScreen', SEAM.routes.first.screen, SEAM.routes.first.moment);
+      const controls = await call(opened.page, 'controls');
+      await device.press(controls.find((c) => c.id === SEAM.lead({ id: SEAM.routes.first.screen, moment: SEAM.routes.first.moment })), controls);
+      return opened.page.evaluate(async ([steps, n]) => {
+        const t = performance.now();
+        let pictures = 0;
+        if (n === 0) window.showcase.advance(steps);
+        else for (let done = 0; done < steps; done += n) { window.showcase.advance(Math.min(n, steps - done)); await window.showcase.renderGame(); pictures += 1; }
+        return { ms: performance.now() - t, pictures, step: window.showcase.clock()?.step ?? null };
+      }, [60 * hz, every]);
+    };
+    const out = [];
+    for (const every of [0, ...everies]) out.push({ every, ...(await run(every)) });
+    return out;
+  } finally {
+    await opened.close();
+  }
+}
+
+export async function main(a = args()) {
+  const fake = Boolean(a.fake);
+  const windows = windowSpecs(typeof a.windows === 'string' ? a.windows.split(',') : WINDOWS);
+  const inputs = typeof a.inputs === 'string' ? a.inputs.split(',') : INPUTS;
+  for (const i of inputs) if (!INPUTS.includes(i)) throw new Error(`There is no input "${i}". The inputs are: ${INPUTS.join(', ')}.`);
+  const out = typeof a.json === 'string' ? a.json : `${OUT}/playproof.json`;
+  const rules = await openRules();
+  let server = null;
+  let browser = null;
+  let failed = 0;
+  const lines = [];
+  try {
+    const modules = fake ? (await rules.load('tests/capture/fake/modules.ts')).buildModules : null;
+    const rider = fake && typeof a.rider !== 'string' ? { path: 'a hand-made rider of the fake (tools/playproof.mjs, fakeRider)', replay: fakeRider(rules, modules) } : findRider(rules, typeof a.rider === 'string' ? a.rider : null);
+    const tape = tapeOf(rider.replay);
+    const hz = rules.data.stepHz;
+    let site;
+    if (fake) site = await buildFake(rider.replay);
+    else { ensureBuilt(); site = at('dist'); }
+    server = await serveDist(site);
+    const launched = await launch({ gpu: Boolean(a.gpu) });
+    browser = launched.browser;
+    console.log(`playproof: ${fake ? 'FAKE PAGE (tests/capture/fake/): the app is not proven by this run' : 'the built site (dist/)'}; browser ${launched.version}, drawing by ${launched.drawing}`);
+    console.log(`playproof: rider ${rider.path}: seed ${tape.seed}, level ${tape.level}, ${tape.steps} steps, ${tape.timed.length} timed actions, ${tape.picks.length} picks, ${tape.collects} collects${Object.keys(tape.notTurned).length ? `; NOT TURNED into device actions: ${JSON.stringify(tape.notTurned)}` : ''}`);
+
+    if (a.measure) {
+      const everies = typeof a.every === 'string' ? a.every.split(',').map(Number) : [hz, hz / 2, hz / 10].map(Math.round);
+      const measured = [];
+      for (const window of windows) {
+        const rows = await measure(browser, server.url, window, tape, hz, everies);
+        measured.push({ window: window.name, rows });
+        for (const r of rows) {
+          console.log(`playproof: MEASURED ${window.name} ${window.width}x${window.height}: a minute of ticks (${60 * hz} steps) ${r.every === 0 ? 'with no picture' : `with a picture every ${r.every} ticks (${r.pictures} pictures)`}: ${Math.round(r.ms)} ms${r.every === 0 ? '' : `, ${(Math.round((r.ms / r.pictures) * 10) / 10)} ms a picture and its ticks`}`);
+        }
+      }
+      writeJson(`${OUT}/measure.json`, record({ made: mt(), fake, browser: launched.version, drawing: launched.drawing, measured }));
+      return 0;
+    }
+
+    const results = [];
+    for (const window of windows) {
+      const firstWith = a['first-launch'] === 'all' ? inputs : [firstLaunchInput(window, inputs)];
+      for (const input of inputs) {
+        const name = `${window.name}-${input}`;
+        const dir = `${OUT}/${name}`;
+        rmSync(at(dir), { recursive: true, force: true });
+        const routes = ['returning', ...(firstWith.includes(input) ? ['first'] : [])];
+        const result = { window: window.name, input, pass: true, routes: [], faults: [] };
+        let opened = null;
+        try {
+          opened = await openPage(browser, server.url, window, input);
+          const device = driver(input, opened, rules.sim.STEER_GRID, rules.data.number('touch_stick_zone_pct'));
+          if (device.connect) await device.connect();
+          for (const routeName of routes) {
+            const played = await playRoute(opened, device, tape, routeName, dir);
+            const again = headless(rules, played, modules);
+            const inputsOf = againstRider(played, rider.replay);
+            writeJson(`${dir}/${routeName}-replay.json`, played.replay);
+            const { replay: _replay, ...kept } = played;
+            result.routes.push({ ...kept, headless: again, compared: inputsOf });
+            if (!again.equal || played.end === null) result.pass = false;
+          }
+          if (opened.outside.length) { result.pass = false; result.faults.push(`the page asked for ${opened.outside.length} outside address(es): ${opened.outside.slice(0, 3).join(', ')}`); }
+          if (opened.faults.length) { result.pass = false; result.faults.push(...opened.faults.slice(0, 5)); }
+        } catch (e) {
+          result.pass = false;
+          result.faults.push(String(e.message ?? e).split('\n')[0]);
+        } finally {
+          if (opened) await opened.close();
+        }
+        if (!result.pass) failed++;
+        results.push(result);
+        const said = result.routes.map((r) => `${r.route}: end ${r.end ? r.end.route : 'none'}, ${r.steps} steps (tick ${r.tick}), state hash ${r.hash}, headless replay of ${r.compared} ${r.headless.equal ? 'EQUAL' : 'DIFFERS'} (${r.headless.words}), ${r.screens.length} screens, ${r.stills.length} stills, ${Math.round(r.wallMs / 100) / 10} s`).join(' | ');
+        const line = `playproof: ${result.pass ? 'PASS' : 'FAIL'}  ${name}  ${said}${result.faults.length ? `${said ? ' | ' : ''}${result.faults.join('; ')}` : ''}`;
+        lines.push(line);
+        console.log(line);
+      }
+    }
+    writeJson(out, record({ made: mt(), fake, site: relative(at('.'), site), browser: launched.version, drawing: launched.drawing, rider: { path: rider.path, seed: tape.seed, level: tape.level, steps: tape.steps, notTurned: tape.notTurned }, seam: { routes: SEAM.routes, screens: SEAM.screens }, results }));
+    console.log(`playproof: ${failed ? 'FAIL' : 'PASS'}  ${results.length - failed} of ${results.length} windows and inputs played to results with the headless replay equal${fake ? ' (FAKE PAGE)' : ''}; record: ${out}`);
+    return failed ? 1 : 0;
+  } finally {
+    if (browser) await browser.close();
+    if (server) await server.close();
+    await rules.close();
+  }
+}
+
+if (process.argv[1] && at(process.argv[1]) === at('tools/playproof.mjs')) {
+  main().then((code) => process.exit(code), (e) => {
+    console.error(`playproof: ${e.message ?? e}`);
+    process.exit(1);
+  });
+}
