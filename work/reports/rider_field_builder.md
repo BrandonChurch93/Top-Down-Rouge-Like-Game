@@ -27,7 +27,7 @@ MEASURED: with the old two lines put back, 1 test fails for each (`python3 /tmp/
 - `npx tsc --noEmit`: clean. `npm run build`: passed.
 - `npx vitest run tests/sim/rider tests/sim/field tests/engine-math.test.ts tests/no-clock.test.ts`: 38 files, 749 passed, 0 failed, 0 skipped (way-out.test.ts 73; 69 in rev 1).
 - No whole `npm test` (a trial is beside).
-- Bites (`python3 /tmp/bites2.py`, one changed line each, way-out.test.ts): 19 changes, 17 fail a test; 2 pass and are cost only by their meaning (the `soon` bound; `lost` never pruning): both spare work, neither answers.
+- Bites (`python3 /tmp/bites2.py`, one changed line each, way-out.test.ts, run whole on fee5eb1a): 20 changes, 18 fail a test; 2 pass and are cost only by their meaning (the `soon` bound; `lost` never pruning): both spare work, neither answers.
 - The cost, a call, second pass after a warm-up, node on a vite ssr bundle of a scratch bench (not committed), 0 / 12 solids:
   - he need not move: 0.002 / 0.001 ms; all ground hurts: 0.001 / 0.001 ms; a lane over him: 0.022 / 0.063 ms;
   - the lead's named worst (no way out, a corridor 2 L wide, 1.5 s): 0.35 / 0.34 ms (rev 1: 0.96 / 1.19 ms by vitest);
