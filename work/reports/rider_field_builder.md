@@ -1,0 +1,88 @@
+# Agent B, the rider and the field: reports, newest on top
+
+Branch `agent/rider-field`. Labels: MEASURED (run here: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
+
+## B1-W0, Dec 3, 2026, 12:41 AM MT: the tests of Wave 0
+
+Commit `d5c18042` (on `a4665707`, which is `191d7c17` and main `7d93ec3d`). New files only; no file of `src/` is changed.
+
+### What it holds
+
+- `tests/sim/field/pickups.test.ts`, 12 tests: 10 live, 2 skipped by name.
+  - The first test reads the plan's table of the pickups (`game-plan/GAME-PLAN-systems.md` l.120 to l.129, through `planTable('GAME-PLAN-systems')`) and fails when the table and this file do not hold the same rows. A row the plan adds or renames is red until it has a test.
+  - One live test for each of the eight rows: Experience gem (small, middle, large), Gold coin and pouch, Roast Haunch, Rallying Horn, Powder Keg, Stillwater Phial, Chest, War chest.
+  - One live test: on the first level of each of the eight lands, a gem dropped on a solid is laid free of it.
+  - Skipped until B1: on a Walled Courtyard every breakable lies inside the walls and free of the pillars (`BALANCE-feel.md` l.303, l.304; `BALANCE-build.md` l.132). It waits for my ask L1 of CONTRACT 3.
+  - Skipped until B1: a gem, a coin and a pickup dropped on a solid laid for a time are laid free of it. It waits for my ask 4b of CONTRACT 3.
+- `tests/sim/rider/rise.test.ts`, 7 tests, all skipped by name until CONTRACT 3 item 7 and B1.
+  - `extraTryUsed` is in the run's state from the start, false at the Ride, with the Revive bought or not.
+  - A Rise again by the prompt leaves it false and is a rise by the Revive.
+  - Each source gives the rise of exact-rules G2 (health, shots and tells cleared, pool kept, the push and the boss's rest asked once, the safety).
+  - The two sources give the same rise: the whole state equal but for the charge and `extraTryUsed`, the events equal but for their source.
+  - The Revive's rise spends one charge and leaves `extraTryUsed` false.
+  - The extra try's rise spends no charge and sets `extraTryUsed`, with the Revive bought or not.
+  - A rider who owns the Revive rises twice in a run, once by each, and each is counted (`STORES.md` l.624, l.631).
+
+### MEASURED
+
+- Whole run on `d5c18042`, clean clone at `/tmp/rf-trial`, `npm test` then `npm run build`: `npm test` exit 1. 165 files: 163 passed, 1 failed, 1 skipped. 2304 tests: 2262 passed, 1 failed, 41 skipped. tsc clean. `npm run build` exit 0.
+- The one red is not in my folders: `tests/sim/boss/ring.test.ts`, "he slides along it". It is the boss's test of before the soft shove; it was green 6 of 6 with the boss's own file of `4cd96e2` (measured earlier, on `191d7c17`).
+- My folders, `npx vitest run tests/sim/rider tests/sim/field`: 17 files, 350 passed, 9 skipped, 0 failed (with `tests/engine-math.test.ts` in the same run).
+- The skipped tests are red today for the reason in their names. Run once with `it.skip` read as `it` on a copy of each file, then the copy removed: `rise.test.ts` 7 of 7 failed; the two of `pickups.test.ts` failed ("expected 27.53 to be less than or equal to 18": a breakable outside the yard's wall; "expected 0 to be greater than 0.55": a gem left inside the timed solid).
+- The bodies of the rise tests are sound: against a trial of the routine in `src/sim/rider/index.ts` (not committed; kept outside the repo as `rise-trial.patch`), 7 of 7 passed and `tests/sim/rider/life.test.ts` stayed 12 of 12.
+
+### Two tests I wrote as skipped and then made live or sharper
+
+- "A gem free of the solids on lands 2 to 8" was green when run unskipped: the field lays its solids on every land today, by the same mix. So it is a live test of all eight lands, and it does not say that B1's "solids and props by land" is done. What differs by land is still to be read from the plan and built.
+- The Courtyard test was green in its first form (the knight at the start, where a breakable past the screen's edge is still inside the yard). It now puts the knight in a corner, and is red.
+
+### PICKS
+
+None new. The PICK marks of my folders stand as mailed (1 to 47, and the breakable that goes on along its bearing past a solid).
+
+### NOT DONE
+
+- B1 itself: the rise routine, the slow patch, the timed solids, the walls, pillars, gates and bounds of the Courtyard and the Bridge, solids and props by land. It waits for T21 LANDED.
+- `a4665707` (the merge of main `7d93ec3d`) was not run whole on its own; `d5c18042` on top of it was.
+
+### QUESTIONS, each with my pick
+
+1. Does the routine refuse a second rise by the extra try in one run? The plan says "Once a run" (`STORES.md` l.620) and puts the check in the offer (l.623: "the ad is on offer when ... `extra_try_used` is false"). My pick: the routine does not refuse; the offer does. No test holds either reading.
+2. The state the routine is called in. My pick: a knight at zero health, with no prompt open; the prompt's answer closes the prompt and calls the routine with `revive`. The tests are written to that.
+3. The count of rises. My pick: `state.stats.rises`, every rise by either source. If the contract names it differently, it is one line of `rise.test.ts` (`AWAITED.rises`).
+
+## CONTRACT 3: my lines, mailed to the mapper Dec 3, 12:32 AM MT
+
+- Item 7, KEEP. `state.run.extraTryUsed: boolean`, false at createState (`STORES.md` l.184, l.620, l.655; `GAME-PLAN-systems.md` l.116). `RiderModule.rise(state, ctx, source)`, source `'revive' | 'extraTry'`, the same rise (`STORES.md` l.621; exact-rules G2). The `revived` event gains `source`. ADD `state.stats.rises` (the Unbroken Oath, `STORES.md` l.631, `SCREENS-menus.md` l.289). No ad input and no change of the revive prompt in CONTRACT 3 (my pick).
+- Item 10, STRIKE: a mount changes nothing in the rules (`GAME-PLAN-systems.md` l.378; `SPINE.md` l.74; the catalogue l.152).
+- Item 4, CHANGE: no card lays a status on the rider. Two things of the ground instead. 4a, a slow patch (Briar Snags, `BriarSpeedShare`, `ENEMIES-behaviours.md` l.541): a Hazard's `slow?: number`, read by the rider. 4b, a solid laid for a time (Sand Ridges, `ENEMIES-behaviours.md` l.510, `BALANCE-feel.md` l.251; the Great Roc's drum, `boss-cards/LA4-scorched-wastes.md` l.128): `state.barriers?`, with `solidsOf(state)` giving both.
+- Lacking. L1, the walled maps: SolidClass gains `wall`, `pillar`, `gate`; `state.field.bounds?` (`GAME-PLAN-systems.md` l.437 to l.449; `BALANCE-feel.md` l.303 to l.307). L2, the pickups: nothing new. All of the plan's list is played but the war chest's drop, which is the Runner's fight and the chests'.
+
+## The ring and the solids: the measure, mailed to the lead Dec 3, 12:19 AM MT
+
+MEASURED on a scratch merge (`191d7c17` with the boss's `b6bbeef`, never pushed), the riders' no-upgrades rider, LA1.1, seeds 0 to 199: 274 rings (146 of the giant, 128 of the Ogre). The script and its outputs are outside the repo (`ring-measure.mjs`, `ring-measure-output.txt`, `ring-measure-rings.tsv`) and were attached to that mail.
+
+| Reading | 0.72 L | 1.16 L | 1.63 L | 3.5 L |
+|---|---|---|---|---|
+| A solid nearer the wall than this, either side or through it | 59.1% | 69.3% | 75.2% | 96.7% |
+| A pocket on the rider's side (through, or an inside gap under this) | 45.6% | 52.2% | 54.4% | 75.5% |
+
+The wall goes through a solid in 34.2% of the rings (38.3% of the giant's, 36.1% of the Ogre's). The field alone, 10,000 rings laid on the solids with no ride: through 40.3%; a pocket 52.2%, 58.8%, 64.6%, 81.6%; a solid in the ring 84.6%, 1.04 on average.
+
+My reading (STATED): it is the common case, not an edge. No placement of the solids short of thinning them removes it. It is settled where the ring is locked (the boss's `startFight`), or by the plan.
+
+## The revs before (each mailed when made)
+
+- `191d7c17`: the rev for t21. MEASURED there: 163 files (162 passed, 1 failed), 2285 tests (2252 passed, 1 failed, 32 skipped), tsc clean, build exit 0; the one red the same boss test as above.
+- `ba5868bb` B SOLIDS 4: the Long solid's sizes read from the data. `587b996` B SOLIDS 3: CONTRACT 2's names in place of my stand-in.
+
+## Faults found in the plan or the data (mailed)
+
+- The plan gives no mix of the solids' classes (PICK 44, equal thirds: a lever for Brandon).
+- `ClearancePad` 0.15 L, and the 0.15 L of `BALANCE-feel.md` l.398, have no setting. `ENEMIES-bosses.md` l.60 "At 1.0 s" has no setting.
+- `freePlace` asked again of a place it gave back can differ by one unit in the last place.
+- A knight steered dead at the middle of a round solid stops (he does not slide).
+
+## Owed, and not mine unless ruled
+
+Enemies through solids (the enemies' builder); the boss's charge and way out against solids, and the manager's ruling on the ring's pockets (the boss's builder); the riders' way round a solid (the riders' builder); `lord_hit_grace_s` is read by nothing; the Herald of LA7 and the shove. Offered: the rider closing the last part of a stride into the corner of a solid and the ring's wall (PICK 46).
