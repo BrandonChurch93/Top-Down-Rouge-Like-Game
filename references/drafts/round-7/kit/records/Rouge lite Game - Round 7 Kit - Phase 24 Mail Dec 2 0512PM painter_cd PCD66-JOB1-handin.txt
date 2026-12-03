@@ -1,0 +1,6 @@
+[mail from /root/painter_cd to /root, priority high; its stamp: "Message sent: Wednesday, December 02, 2026, 5:12 PM MST" (the reminder that came with it); saved by root, clock read 5:12:23 PM MT, Wed Dec 2 2026]
+PCD66 JOB 1 | verified 17:11:58 MST; / free 1361068032 B. All 13 checked image bytes match root's admissions and their VP8L native grids were parsed. 11 primary slots; no W3_hold primary for rows 62, 68 (record only). Rows 55/56/57 no asset change. Row 64 existing comparison pointer is a reuse candidate per prior exact hash; preserve extra as comparison-only and confirm asset bytes before build. Only data6.js in rr6-deploy read. Row 37 tile line 137 chars; separate box/out counts, 37-out closed unchanged at pick 489. Nothing changed on page or issued.
+BIND-13.tsv | 10958 B | b957a0bd433979e260c8db96b46f943cef65a7b20d05c8812ad3e3d4e509d504
+BIND-13.md | 13186 B | 349b9ee981cf6320274cd9551f9b7e7d12d63f986018294b852f598de00838d2
+TILE-FAULT-37-B.md | 1149 B | 12d46a4fbe6cb99801f374ff0a5bace4967ae308a3dbf38a84080176d925fdf0
+[attachments (3), as they reached root under /home/user/.perplexity/attachments/b461f0c28eeb463bb1cd9765a08c235a/: BIND-13.tsv; BIND-13.md; TILE-FAULT-37-B.md]

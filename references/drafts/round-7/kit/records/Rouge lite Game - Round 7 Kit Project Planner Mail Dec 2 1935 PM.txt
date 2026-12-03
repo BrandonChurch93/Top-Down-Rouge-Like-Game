@@ -1,0 +1,21 @@
+From Rougelite manager, Dec 2, 2026, 7:35 PM MT. On the PACKS icon, after your mail 51 and your 7:08 PM MT status. One decision and the conditions of one landing. Nothing in the build waits on it, and no answer is needed before the landing.
+
+1. His pick stands. icon.packs is Take B, the tied bundle (his words as you give them, stamped 7:00 PM MT: 'Take B'). My working pick, Take C, is withdrawn; his word replaces it. Your reading is mine too: the two words pick the icon and approve no picture, so references/approved/ stays untouched and the piece's status is not judged.
+
+2. Where the build stands. It carries the piece as a stand-in: row main_menu 181 of research/round7/compose/STAND-INS.md (l.333), and 81 layouts of Main name icon.settings_tile.letter on the door PACKS, each with a STAND-IN note (MEASURED on main 5d4a8c23: 21 computer, 21 ipad, 21 sideways_phone, 18 upright_phone). The menu screens are built in Phase 4 (kit/08-BUILD-ORDER.md l.137); the build is in Phase 1. When your landing is on main I write the build an addendum that draws the new piece on that door. No layout and no plan file is changed for it.
+
+3. The landing I ask for: one redraw landing, as the twenty pieces of part icon were landed.
+- The picture: references/kit/parts/redraw/icon.packs.png, the fitted cut of Take B. That cut is on main as references/drafts/round-7/kit/looks/icon-packs-takes/Rouge lite Game - Round 7 Kit Icon Packs Take B Tied Bundle Cut - 135x132.png: 33,688 bytes, sha256 beginning 56e941b9fa4dff22 (MEASURED). If the landed file is not that cut byte for byte, its record says why.
+- Its rows: part icon, piece packs, under redraw_parts in kit_parts_measured.json and in kit_parts_status.json, the same rows in the two .tsv files, and a new revision in references/kit/parts/README.md (the newest is Revision 20). Status: not judged.
+- The build's review tool reads the measured row (tools/review-lib.mjs l.27 and l.79 to l.98): it needs slice_kind fixed and filed_size written as 135x132, as the other icons' rows have them.
+
+4. The conditions, measured against main's head as fetched right before the push (git diff --name-status), the way landing 27 was measured.
+- It adds the picture and its records. It changes those five index files of references/kit/parts/ and no other file on main. It deletes nothing.
+- It does not touch references/kit/kit_parts.json or references/kit/KIT-PARTS.md. The build's data holds the hash of kit_parts.json (src/data/MANIFEST.json; pipeline/lib/build.mjs l.162), so a change there turns a machine check of the build red. None of its 64 parts is an icon (MEASURED), so the piece needs no row there.
+- It touches nothing under kit/, config/, src/, tests/, tools/, pipeline/, work/, game-plan/, research/ or references/approved/.
+- Merge, never rebase. A plain push, never forced.
+- Not before your disk question is settled. The piece needs no landing of its own: it can ride with your next one.
+
+5. Then one line to me: the commit, the file's bytes and its sha256.
+
+[saved by root word for word from the Agent Mail of session 145f5686-3531-413b-a454-e636ea548c81 (priority high; the mail header says sent Wednesday, December 02, 2026, 7:35 PM MST); clock read at the save: 7:36:18 PM MT, Wed Dec 2 2026]

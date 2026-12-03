@@ -6,7 +6,7 @@ import { atan2, cos, hypot, sin } from '../../core/math';
 import { addHazard, enemyById } from '../contract/index';
 import type { Ctx, DataId, DirectorModule, Enemy, EnemyForm, JsonObject, LevelData, State, Vec } from '../contract/index';
 import { baseHp, bodyRadius, budgetAt, eliteSlots, hpGrowth, inClearWindow, minutePlan, owedCounts, owedSlot, taughtBodies } from './plan-of-level';
-import type { MinutePlan } from './plan-of-level';
+import type { MinutePlan, WaveBody } from './plan-of-level';
 import { lessonBeatS, stampedeLaneWidthL } from './plan';
 
 export * from './plan-of-level';
@@ -168,18 +168,48 @@ function ambushPlace(p: Pending, i: number): Vec {
 }
 
 /**
+ * The body of an event (BALANCE.md l.325 to l.327; ruling O4: the taught bodies): the ring is Fodder; the
+ * stampede Fodder or Light, by a draw; the ambush Light or Medium. A class the level has not taught falls to
+ * its first body.
+ * The ambush (the manager's ruling of Dec 2, 2026, 8:44 PM MT, point 8, on l.327 "6 to 10 Light or Medium"):
+ * "where the level has taught both classes, draw between the two as the stampede draws between its two;
+ * where it has taught one of them, that one; where neither, as built." No draw is made where there is no
+ * choice, so a level that has taught one of the two draws what it drew before.
+ */
+export function eventBody(kind: (typeof EVENT_KINDS)[number], taught: WaveBody[], draw: (n: number) => number): WaveBody {
+  const first = taught[0]!;
+  const fodder = taught.find((b) => b.hpClass === 'Fodder') ?? first;
+  const light = taught.find((b) => b.hpClass === 'Light');
+  const medium = taught.find((b) => b.hpClass === 'Medium');
+  if (kind === 'ring') return fodder;
+  if (kind === 'stampede') {
+    const two = [fodder, light ?? first];
+    return two[draw(two.length)]!;
+  }
+  if (light && medium) {
+    const two = [light, medium];
+    return two[draw(two.length)]!;
+  }
+  return light ?? medium ?? first;
+}
+
+/**
  * The ring's mark, in view (BALANCE-feel.md l.105: an attack that comes from off the screen paints "its
  * lane/line danger mark for the full tell duration"; a mark where the bodies land, past the view's corner,
  * is never seen). The ring lands `reach` L from the rider, off the screen, and closes on him.
  * PICK (BALANCE.md l.326 and BALANCE-feel.md l.105 give the mark no place): the mark is the widest ring about
- * the rider that the rectangle shown holds whole, as thick as a body (its outer edge on the nearest side of
- * state.view), and never wider than where the bodies land. Its gap is the ring's own: the bearing and the
+ * the rider that the rectangle shown holds whole clear of the top HUD strip, as thick as a body (its outer
+ * edge on the nearest side of state.view, the strip's lower edge for the top), and never wider than where the
+ * bodies land. Its gap is the ring's own: the bearing and the
  * width the bodies keep open as they close through it (`gapDir`, `gapL`); `landR` says where they land.
  */
 function ringMark(state: State, r: number, reach: number): { kind: 'ring'; x: number; y: number; rInner: number; rOuter: number } {
   const { x, y } = state.rider.pos;
   const v = state.view;
-  const side = Math.min(v.x + v.w / 2 - x, x - (v.x - v.w / 2), v.y + v.h / 2 - y, y - (v.y - v.h / 2));
+  // The top HUD strip lies over the top of the rectangle shown (work/CAMERA.md: base.hudTop is its height at
+  // 1.00x, so times the zoom on the ground; up is the lesser y, as the rider's step moves the centre up).
+  const top = v.y - v.h / 2 + v.base.hudTop * v.zoom;
+  const side = Math.min(v.x + v.w / 2 - x, x - (v.x - v.w / 2), v.y + v.h / 2 - y, y - top);
   const rOuter = Math.max(2 * r, Math.min(side, reach + r));
   return { kind: 'ring', x, y, rInner: rOuter - 2 * r, rOuter };
 }
@@ -262,11 +292,7 @@ function runEvents(state: State, ctx: Ctx, level: LevelData): void {
     const stream = ctx.stream('spawn.event');
     const range = data.tables.settings[`ev_${kind}_size`].value as { from: number; to: number };
     const size = range.from + stream.int(range.to - range.from + 1);
-    // The bodies (BALANCE.md l.325 to l.327; ruling O4: the taught bodies): the ring is Fodder; the stampede
-    // Fodder or Light, by a draw; the ambush Light. A class the level has not taught falls to its first body.
-    const fodder = taught.find((b) => b.hpClass === 'Fodder') ?? taught[0]!;
-    const light = taught.find((b) => b.hpClass === 'Light') ?? taught[0]!;
-    const body = kind === 'ring' ? fodder : kind === 'ambush' ? light : [fodder, light][stream.int(2)]!;
+    const body = eventBody(kind, taught, (n) => stream.int(n));
     const pending: Pending = {
       kind, at: tick + ctx.ticks(data.number(`ev_${kind}_warn_s`)), size, body: body.id, hpClass: body.hpClass,
       x: state.rider.pos.x, y: state.rider.pos.y, angle: stream.next() * 2 * Math.PI,
