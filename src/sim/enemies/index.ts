@@ -638,6 +638,8 @@ function thinkHand(state: State, ctx: Ctx, e: Enemy, def: BodyDef, hand: Hand, h
   // The touch: the module's rule; a hand only takes it away (a strike, a dive, a body under the ground).
   e.contact = mayTouch(state, ctx, e);
   const says = hand.think(state, ctx, e, host);
+  // No touch through a strike, as for the module's own cards: the strike's hazard is the hit.
+  if (ai.st === 'strike') e.contact = false;
   if (says === 'busy' || e.gone) return;
   pursue(state, ctx, e, def, solids);
 }

@@ -1,6 +1,7 @@
 // M9 (the gate's seam, GATE2): a card whose plan line names a ground mark lays it before the hit, a card set
 // to none lays none. Every card of the hands of this folder is played once in the hands' bed, all the hands
-// together, and what it lays is held against the plan's side.
+// together, and every card of the module's own code (a Swarmer's, a Pack Flanker's, a Heavy Shieldbearer's)
+// once in the real module (driver.ts); what each lays is held against the plan's side.
 // A GROUND MARK is a hazard first seen in its tell that is no neutral cue; a neutral cue (a birth circle, a
 // rally's outline, a dead fuse's spark, a pool's reservation) carries `own.effect: 'none'` and is no mark
 // (the plan's "No danger mark", "Neutral broken spawn circles", "Both are harmless").
@@ -13,7 +14,9 @@ import type { Enemy, EnemyForm, Vec } from '../../../src/sim/contract/index';
 import * as dataIndex from '../../../src/data/index';
 import { enemyCards } from '../../../src/data/index';
 import { HANDS } from '../../../src/sim/enemies/hands';
+import { bodyDef, bodyId } from '../../../src/sim/enemies/index';
 import { cardOf, num } from '../../../src/sim/enemies/reads';
+import { hazardsOf, makeBed } from './driver';
 import { makeHandBed } from './handbed';
 import type { HandBed } from './handbed';
 
@@ -27,7 +30,12 @@ interface Play {
   lay: (bed: HandBed, heading: string) => Enemy | null;
   /** True for a card played by a death: the body is killed on the first tick. */
   onDeath?: boolean;
+  /** A card of the module's own code: the body that plays it, in the real module. */
+  own?: { land: string; name: string };
 }
+
+/** The module's own cards lay nothing through the hands' bed. */
+const none = (): null => null;
 
 const body = (land: string, name: string, at: (h: string) => Vec, rider: (h: string) => Vec = () => ORIGIN) => (form: EnemyForm) => (bed: HandBed, heading: string): Enemy => {
   bed.rider(rider(heading));
@@ -88,6 +96,12 @@ const PLAYS: readonly Play[] = [
   { heading: 'Double Break, elite Burrower', form: 'elite', lay: creeper('elite') },
   { heading: 'Back Kick, Plunderer', form: 'regular', lay: looter('regular') },
   { heading: 'Crow Sweep, Carrion Crow-Swarm event only', form: 'event', lay: flock },
+  { heading: 'Hook, Swarmer', form: 'regular', lay: none, own: { land: 'LA1', name: 'Boar Raider' } },
+  { heading: 'Raking Pair, elite Swarmer', form: 'elite', lay: none, own: { land: 'LA1', name: 'Boar Raider' } },
+  { heading: 'Cut-in, Pack Flanker', form: 'regular', lay: none, own: { land: 'LA1', name: 'Gargoyle Hound' } },
+  { heading: 'Crossing Pair, elite Pack Flanker', form: 'elite', lay: none, own: { land: 'LA1', name: 'Gargoyle Hound' } },
+  { heading: 'Shield Shove, Heavy Shieldbearer', form: 'regular', lay: none, own: { land: 'LA1', name: 'Ogre-Knight' } },
+  { heading: 'Braced Shove, elite Heavy Shieldbearer', form: 'elite', lay: none, own: { land: 'LA1', name: 'Ogre-Knight' } },
 ];
 
 /** The cards of the nine behaviours and the event that no hand plays yet. */
@@ -110,8 +124,31 @@ function planHasMark(heading: string, form: EnemyForm): boolean {
 
 interface Laid { marks: number; before: boolean; hits: number; neutral: number }
 
+/** Play a card of the module's own code once in the real module: the same count, of the hazards of its body. */
+function playOwn(p: Play, own: { land: string; name: string }): Laid {
+  const bed = makeBed();
+  const attack = p.heading.split(',')[0]!.trim();
+  const id = bodyId(bed.data, own.land, own.name);
+  const card = bodyDef(bed.data, id, p.form).cards.find((c) => c.name === attack);
+  if (!card) throw new Error(`The module reads no card "${attack}" for ${own.name} as ${p.form}`);
+  // Where the card's "When" holds: the middle of its range, before the rider.
+  const rider = bed.state.rider.pos;
+  const e = bed.put(id, p.form, { x: rider.x + (card.minL + card.rangeL) / 2, y: rider.y });
+  const first = new Map<number, { phase: string; tick: number; liveAt: number; raw: number }>();
+  const whole = bed.data.number('arrival_grace_s') + (card.pair ? 2 : 1) * (card.tellS + card.strikeS + card.recoveryS);
+  bed.step(bed.ctx.ticks(whole) + 1, () => {
+    for (const h of hazardsOf(bed, e)) {
+      if (h.attack === attack && !first.has(h.id)) first.set(h.id, { phase: h.phase, tick: bed.state.clock.tick, liveAt: h.liveAt, raw: h.raw ?? 0 });
+    }
+  });
+  const seen = [...first.values()];
+  const marks = seen.filter((s) => s.phase === 'tell');
+  return { marks: marks.length, before: marks.every((s) => s.liveAt > s.tick), hits: seen.filter((s) => s.raw > 0).length, neutral: 0 };
+}
+
 /** Play a card once: the marks it lays in a tell, whether each stood a tick or more before it could hurt, and the hazards that could hurt. */
 function play(p: Play): Laid {
+  if (p.own) return playOwn(p, p.own);
   const bed = makeHandBed(HANDS.map((h) => h.hand));
   const e = p.lay(bed, p.heading);
   if (p.onDeath && e) {
@@ -152,7 +189,7 @@ describe('M9: a card lays the ground mark its plan line names before the hit, an
     const without = PLAYS.filter((p) => laid.get(p.heading)?.marks === 0).length;
     const planWith = PLAYS.filter((p) => planHasMark(p.heading, p.form)).length;
     const planWithout = PLAYS.length - planWith;
-    console.log(`M9: enemies' hands: with a ground mark ${withMark} (the plan's ${planWith}), without ${without} (the plan's ${planWithout}); ${PLAYS.length} cards played, ${NOT_BUILT.length} not built; the plan's side is ${fromData ? 'the data\'s attack cards' : 'a stand-in until the attack cards of pipeline/GROUND-MARKS'}.tsv`);
+    console.log(`M9: enemies' hands: with a ground mark ${withMark} (the plan's ${planWith}), without ${without} (the plan's ${planWithout}); ${PLAYS.length} cards played (${PLAYS.filter((p) => p.own).length} of them the module's own, in the real module), ${NOT_BUILT.length} not built; the plan's side is ${fromData ? 'the data\'s attack cards' : 'a stand-in until the attack cards of pipeline/GROUND-MARKS'}.tsv`);
     expect([withMark, without]).toEqual([planWith, planWithout]);
   });
 });

@@ -9,6 +9,8 @@ import { bodyRadius } from '../../../src/sim/director/plan-of-level';
 import { crowSweep } from '../../../src/sim/enemies/crow';
 import { num } from '../../../src/sim/enemies/reads';
 import { makeHandBed } from '../enemies/handbed';
+import { makeBed, mine } from './driver';
+import type { Bed } from './driver';
 
 const bed0 = makeHandBed([crowSweep]);
 const data = bed0.data;
@@ -179,5 +181,78 @@ describe('a flock the director formed, flown by the enemies', () => {
       expect(bed.touches[0]!.tick).toBeGreaterThanOrEqual(lane.liveAt);
       expect(bed.escaped.length).toBe(size);
     }
+  });
+});
+
+describe('the stampede\'s turn on a level with a Crow Sweep, in the director\'s own run', () => {
+  const level = levels.find((l) => sweepBody(data, l) !== null)!;
+  const body = sweepBody(data, level)!;
+  const id = `${level.landCode}.${level.level}` as LevelId;
+  const flockOf = (state: Bed['state']): Enemy[] => mine(state).filter((e) => e.body === body.id);
+
+  /** Run to the stampede's first time, the field kept clear of the waves so that no crowd stands at an edge. */
+  function toSweep(bed: Bed): { tick: number; flock: Enemy[]; heading: { x: number; y: number }[] } {
+    const clear = (state: Bed['state']): void => {
+      for (const e of mine(state)) if (e.form === 'regular') bed.sim.modules.enemies.remove(state, bed.sim.ctx, e.id, 'silent');
+    };
+    let tick = -1;
+    let flock: Enemy[] = [];
+    let heading: { x: number; y: number }[] = [];
+    bed.toWave(data.number('ev_stampede_first_s') + data.number('ev_stampede_warn_s'), (state) => {
+      clear(state);
+      if (tick < 0 && flockOf(state).length > 0) {
+        tick = state.clock.tick;
+        flock = flockOf(state);
+        heading = flock.map((e) => ({ x: e.ai['dx'] as number, y: e.ai['dy'] as number }));
+      }
+    });
+    return { tick, flock, heading };
+  }
+
+  it('forms a flock of the stampede\'s size outside an edge when the stampede is due, and lays no stampede of the waves', () => {
+    const bed = makeBed({ start: { level: id } });
+    const { tick, flock, heading } = toSweep(bed);
+    expect(tick).toBeGreaterThan(0);
+    const range = data.tables.settings['ev_stampede_size'].value as { from: number; to: number };
+    expect(flock.length).toBeGreaterThanOrEqual(range.from);
+    expect(flock.length).toBeLessThanOrEqual(range.to);
+    expect(flock.every((e) => e.form === 'event' && e.role === SWEEP_ROLE && e.spawnTick === flock[0]!.spawnTick)).toBe(true);
+    // One heading for the whole flock, one of the four across the view; the enemies' hand locked it.
+    expect(new Set(heading.map((h) => `${h.x},${h.y}`)).size).toBe(1);
+    expect(SWEEP_EDGES.some((d) => d.x === heading[0]!.x && d.y === heading[0]!.y)).toBe(true);
+    const started = bed.events.filter((e) => e.type === 'eventStarted');
+    expect(started.filter((e) => e.type === 'eventStarted' && e.kind === 'stampede').length).toBe(1);
+    // The lane is the flock's own mark (the card's name), laid for the stampede's warning; no lane of a
+    // stampede of the waves was ever laid.
+    expect(bed.events.some((e) => e.type === 'enemySpawned' && e.form === 'event' && e.body !== body.id)).toBe(false);
+  });
+
+  it('marks the flock\'s lane for the stampede\'s warning from the tick it forms', () => {
+    const bed = makeBed({ start: { level: id } });
+    const attack = SWEEP_CARD.split(',')[0]!;
+    let laid = -1;
+    let liveAt = -1;
+    const clear = (state: Bed['state']): void => {
+      for (const e of mine(state)) if (e.form === 'regular') bed.sim.modules.enemies.remove(state, bed.sim.ctx, e.id, 'silent');
+      const lane = state.hazards.find((h) => h.attack === attack);
+      if (lane && laid < 0) {
+        laid = state.clock.tick;
+        liveAt = lane.liveAt;
+        expect(lane.phase).toBe('tell');
+      }
+    };
+    bed.toWave(data.number('ev_stampede_first_s') + data.number('ev_stampede_warn_s'), clear);
+    expect(laid).toBeGreaterThan(0);
+    expect(liveAt - laid).toBe(bed.sim.ctx.ticks(data.number('ev_stampede_warn_s')));
+  });
+
+  it('a level with no flock runs its stampede as before', () => {
+    const plain = levels.find((l) => sweepBody(data, l) === null)!;
+    const bed = makeBed({ start: { level: `${plain.landCode}.${plain.level}` as LevelId } });
+    let lane = false;
+    bed.toWave(data.number('ev_stampede_first_s') + data.number('ev_stampede_warn_s'), (state) => {
+      if (state.hazards.some((h) => h.attack === 'Stampede lane')) lane = true;
+    });
+    expect(lane).toBe(true);
   });
 });
