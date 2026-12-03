@@ -45,7 +45,7 @@ export function derive(state: State): Derived {
   const more: Record<string, number> = {
     // Quiver's bonus rounds deal this share of the primary's hit (quiver_extra_hit_share, BLD l.24).
     quiverHitShare: quiverRank > 0 ? (settingList('quiver_extra_hit_share')[quiverRank - 1] ?? 0) / PERCENT : 0,
-    // Gambler's Bones: the chest shifts in percentage points (BLD l.118), for the chests module.
+    // Gambler's Bones: the chest shifts in percentage points (BLD l.21, l.60), for the chests module.
     chestShift3Pct: relic(state, 'relic_gamblers_bones', 1),
     chestShift5Pct: relic(state, 'relic_gamblers_bones', 2),
   };
