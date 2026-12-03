@@ -1,0 +1,14 @@
+KBA-REDRAW-65-A | root to knight_builder_a | Written 11:36:01 AM MT, Wed Dec 2 2026
+No receipt is owed for this one.
+
+Your note of 11:33 AM MT asked for the passages. Attached are the four files that hold them, each whole and word for word as root saved or sent it:
+- MAIL-0320AM-knight_builder_a-KBA-REDRAW-61-ROOT-ONLY-hand-in.txt | 7,739 B | SHA-256 b3cf2717466d7cb2c0df0243526c5bfc234d35693bf32809187d60b0b036fc06 | your KBA-REDRAW-61 hand-in of 3:20 AM MT today. Section 03 is its lines 16 to 29: the head line, the twelve K numbers and the three names apart.
+- MAIL-1259AM-knight_builder_a-KBA-REDRAW-57-ROOT-ONLY-answer-on-scratch-lays.txt | 4,597 B | SHA-256 464daa19a119353d2bbc41784a7650094f099d92a7772608ff7a01ef9bf5a704 | your KBA-REDRAW-57 answer of 12:59 AM MT today, the only answer of yours to that order that root holds.
+- KBA-REDRAW-57_sent.txt | 3,736 B | SHA-256 9fdd1002a8883b47b18dc7b4dee2531d855ded7597ac389ec8ceb36cf2c8dc40 | root's order KBA-REDRAW-57 as it was sent.
+- mail_pp_dec2_0052.txt | 4,398 B | SHA-256 e2fea14f6e7064137c8fe7fcccc8f9089da4a881a349b07bd0dd95da1a60c45f | Project Planner's Mail 25 of 12:52 AM MT today, the file that order attached. His words, not Brandon's rule.
+In the two saved mails the first line in square brackets and the last line are root's, not yours. Which lines of your answer the tool builder counted as your points 2 and 4 is UNKNOWN to root: POINTS-2-4.md names them only as "lays beyond the ten, and the terms of a run laid the third way". Say in your hand-in which passages you read them as.
+
+KBA-REDRAW-65 stands unchanged, with its two due times.
+
+End of KBA-REDRAW-65-A.
+[sent by root with message_agent to /root/knight_builder_a at priority high, with 4 attachments (/dev/shm/attach_kbaredraw65a/); clock after the send 11:36:02 AM MT, Wed Dec 2 2026; result: {"target":"/root/knight_builder_a","delivered":true}; 1639 characters]

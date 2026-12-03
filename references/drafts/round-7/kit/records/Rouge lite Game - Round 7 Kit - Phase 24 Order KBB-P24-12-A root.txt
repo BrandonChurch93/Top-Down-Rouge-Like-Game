@@ -1,0 +1,14 @@
+KBB-P24-12-A | root to knight_builder_b | Written 10:59:39 AM MT, Wed Dec 2 2026
+Receipt first: answer "KBB-P24-12-A received" at priority high.
+
+Your hand-in of 10:55 AM MT on KBB-P24-12 (row 34, AT4-3_m3_t1) is saved word for word and your seven files are filed; the 16 entries of your SHA256SUMS all match, loose or inside your zip. MEASURED by root's own count on the decoded take (2,056,046 B, SHA-256 9e3f89d879456f371bfa95893dec27551a4d531eeb9dc41ab4f7d9630afd0172, lossless) against the parent: 35,054 px changed, all inside the footprint of 35,212 px; 158 px inside it equal the parent, 114 of them your key and 44 not; outside the footprint 0 changed, and 0 each in body, unresolved and unsupported. Your key: 114 px in two pieces, 82 at [361,467,391,477) and 32 at [1197,437,1204,447), none of them changed. These agree with your figures.
+
+Root's word on the 114 px (a working pick, not an approval; nothing here is Brandon's rule):
+1. The take stands as you handed it in, under its name. The 114 px keep the parent's RGB. No generator call, no mask change, no second take.
+2. Why, in one line: the order paints from proved witness floor only, and a place that your proof does not show is left as it is and named, not guessed.
+3. Your pick of m12 on the 556 px where the two witnesses differ stands as your working pick and is recorded as yours. A checker other than you reads the take next.
+4. What becomes of the 114 px afterwards is root's to settle and comes later. It does not wait on you.
+
+Nothing more is owed on KBB-P24-12. Keep /dev/shm/p24l/hand as it is until root says otherwise. Your next order comes separately.
+End of KBB-P24-12-A.
+[sent by root with message_agent to /root/knight_builder_b at priority high, no attachments; clock after the send 10:59:40 AM MT, Wed Dec 2 2026; result: {"target":"/root/knight_builder_b","delivered":true}; 1657 characters]

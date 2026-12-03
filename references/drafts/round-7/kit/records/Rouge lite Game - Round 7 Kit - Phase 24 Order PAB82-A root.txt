@@ -1,0 +1,28 @@
+PAB82-A | root to painter_ab | Written 12:06:22 PM MT, Wed Dec 2 2026
+Receipt first: answer "PAB82-A received" at priority high.
+
+Row 32 of PAB82, as that order promised. Finish rows 33 and 34 first; this still comes after them.
+
+The same work on the same terms: lines a. to d. as PAB82 changed them, definitions 02 and 03, the reading of the parent at 400% along the body's edge inside both masks, and the same fences. One thing differs on this still. Its second file has two takes: the painter mended take 1 once on root's order, and take 2 is the one the third file is built on. Check the third file. Take 1 is kept as history; open it only if a line of yours needs it, and say so. The px the painter left as they were are in the left key: check that key against the first-pass take like the other keys, give its places by box and px, and count those px apart in a. and b.
+
+Files, each bound by root just now:
+Row 32, AT4-3_m1_t1:
+- first-pass take: r6/marks/inbox/x_ldb_P24_8_row32/AT4-3_m1_t1_bare_r1_t1.webp | 2,238,200 B | SHA-256 208dbeedede8088ac000a6341e93ca00465d49b1e52e1086c81bff5038445819
+- second file, take 2 (far end laid from m7): r6/marks/inbox/x_ldb_P24_9_row32_partB/AT4-3_m1_t1_bare_r2_t2.webp | 2,238,172 B | SHA-256 26de1a5bffe7d9064a1c1b9d42e64d1e9662aea30eb5548cf5aa5e4f3155240c
+- third file (the rest laid from one generator call), built on take 2: r6/marks/inbox/x_ldb_P24_9_row32_partB/AT4-3_m1_t1_bare_r3_t1.webp | 2,237,452 B | SHA-256 8545c2f888fbcbccd7b4d08e8847ec888fbfdfa858445b71bc4f42371cf1a281
+- the raw call take, as it came: r6/marks/inbox/x_ldb_P24_9_row32_partB/AT4-3_m1_t1_gen_t1.png | 3,217,450 B | SHA-256 1c8cc4cbf05d7da1a1c6d2d7ca20e9f7a5da07b81490ee31bbca7901becea4fb
+- keys: r6/marks/inbox/x_ldb_P24_9_row32_partB/AT4-3_m1_t1_from_m7_key_r2_t2.png | 2,037 B | SHA-256 5d92aa7e9254c02e14b42e6120b8a06c492b8bbf8d46449d0e752de492f7851e
+  r6/marks/inbox/x_ldb_P24_9_row32_partB/AT4-3_m1_t1_from_call_key_r3.png | 1,738 B | SHA-256 bc3ec16bb63effd6e07990413827711411c7f323760ba45e48f9e4af6789d076
+  r6/marks/inbox/x_ldb_P24_9_row32_partB/AT4-3_m1_t1_left_key_r3.png | 1,680 B | SHA-256 82cb4f93c09635cad25ada38d699564eaf515271553227e8a6c0912aa874d411
+- masks: r6/marks/out/root_masks/farend_r2/AT4-3_m1_t1_paint_fp_far_r2.png | 1,931 B | SHA-256 8a8f893cdf25ad12c692188fe88a2724eb956c2456282b00a153f4225bd2e1fd
+  r6/marks/out/root_masks/farend_r2/AT4-3_m1_t1_paint_fp_rest_r2.png | 1,728 B | SHA-256 b5dc4cdcf62c93daa1fe7cef05b0635695e85e7498420623a70b837a9a853f6e
+- second file, take 1 (history): r6/marks/inbox/x_ldb_P24_9_row32_partA/AT4-3_m1_t1_bare_r2_t1.webp | 2,238,210 B | SHA-256 9f35fb88d8a3291ebcc863cdb3cea16ea6a4f6d0c75afe2ac66fc4d368046988
+- m7: /dev/shm/attach_hbap2414/AT96-3_m7_t1.webp | 539,526 B | SHA-256 14785da26b527f8703e1a38585e41f870ae5a643086e2cdedfaa487ed3c765fb
+The parent and the _r1 masks are those of PAB81.
+
+In r6/marks/inbox/x_ldb_P24_9_row32_partA/ and r6/marks/inbox/x_ldb_P24_9_row32_partB/ open the stills, the keys and the raw call take only. The fences of PAB82 stand. Until your hand-in for this still is mailed, open as well no order and no mail of today that names this still's second pass (LDB-P24-9 and LDB-P24-9-A in r6/marks/briefs/dec01_p24/, and the painter's mails in r6/kit/redraw/inbox/x_mail_dec2/), and not r6/kit/ROOT-PICKS-376-ON.md.
+
+Write under r6/marks/out/pab82/: PAB82-ROW32.md and .tsv, your crops, the runner and a SHA256SUMS for the row. One mail to root at priority high, with the bins, the counts and the files by bytes and SHA-256. MEASURED, STATED and UNKNOWN kept apart; times in Mountain Time from the clock; free disk on / at the end. Nothing written outside r6/marks/out/pab82/; no Git; nothing addressed to Brandon or to another helper.
+
+Due: 1:10 PM MT, Wed Dec 2.
+[sent by root with message_agent to /root/painter_ab at priority high, no attachments; clock after the send 12:06:22 PM MT, Wed Dec 2 2026; result: {"target":"/root/painter_ab","delivered":true}; 3781 characters]

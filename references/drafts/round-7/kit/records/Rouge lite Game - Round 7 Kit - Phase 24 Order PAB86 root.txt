@@ -1,0 +1,19 @@
+PAB86 | root to painter_ab | Written 4:41:36 PM MT, Wed Dec 2 2026
+
+Two jobs, both for the next landing of text records (landing 27). You share root's disk; no attachments. Root alone commits and pushes. You read and write nothing under game/ and use no Git.
+
+Where things stand (MEASURED by root at the clock above): main's head is 21caaf2b1bf86adb449edfdcf165323657378578. Five commits reached main since your plan, none of them root's: 291981f5 and f4b345cf (1:41 PM MT), 540d55cd (3:20 PM MT), 1bae1818 (3:22 PM MT) and 21caaf2b (4:24 PM MT). Read main only with gh api. Free on /: 1,363,324,928 B, under the floors of stage7.py (FLOOR_MIB = 1450) and of gitland7.sh (1,500,000,000 B). Root's working pick, which Project Planner let stand at 3:30 PM MT ("Your picks stand (461, 462 to 473a, the landing on the head, your floors)"): landing 27 runs with both floors lowered to about 1,300,000,000 B, by copies of the two tools in which only the floor differs. Root makes those copies itself. Your plan r6/kit/out/pab84/land_r27/STAGE-PLAN-R27.md ("Text records only: 331 new files, 5,490,605 B") was handed in by 1:06 PM MT, and many records were made since: saved mails, orders, hand-ins and the keeper's tables up to r6/marks/out/pcd62/.
+
+JOB 1, first. One plan for landing 27 as the disk stands now, under r6/marks/out/pab86/land_r27b/:
+a. STAGE-PLAN-R27B.md in the exact form of STAGE-PLAN-R27.md, so that stage7.py reads it unchanged as PLAN=. Make it with a copy of your mkplan27.py at a new freeze, by the same rules: the same kinds of text records, the same four folders, the same exclusions, no picture and no archive.
+b. CHANGES-R27B.md: how many lines and bytes are new against R27; every R27 line whose source changed in size or SHA-256 since your R27 freeze, or no longer exists (path, old and new figures); every source you leave out on purpose and why, one line each.
+c. CHECK-R27B.txt by a copy of your check27.py: every source exists with the plan's bytes and SHA-256; no two destinations are equal; no destination exists on main at head 21caaf2b (tree read with gh api; say how many paths the read returned and whether it was truncated); total files and bytes.
+d. COMMIT-MSG-R27B.txt in the form of COMMIT-MSG-R27.txt. Its last line is exactly: Co-authored-by: Perplexity <noreply@perplexity.ai>
+e. The runs of stage7.py and gitland7.sh are root's. Do not run either, with or without DRYRUN.
+Hand in JOB 1 by 5:25 PM MT, Wed Dec 2 in one mail: the files' sizes and SHA-256, the totals, and every doubt as a numbered line.
+
+JOB 2. DISK-PLAN-9.md and DISK-PLAN-9.tsv under r6/marks/out/pab86/: what could bring / back over 1,500,000,000 B after the landing. MEASURED, with nothing removed, moved, linked or compressed by you. For each candidate one line: what it is, how many files, the bytes it frees, which of root's tools does it (xz_cold10.py or att_twin_link1.py; shm_twin_link1.py only for /dev/shm), the exact command with DRYRUN=1 for root to run first, and what could go wrong. Say which lines of your DISK-PLAN-8 the disk shows as carried out and which are still open; root's own notes are in r6/kit/ROOT-PICKS-376-ON.md. Add the twenty largest files and the ten largest folders under r6/ that no plan of yours covers yet. By 6:00 PM MT, Wed Dec 2.
+
+For both jobs: MEASURED, STATED and UNKNOWN kept apart; the clock (America/Boise) and the free bytes on / and /dev/shm at your start and end; sizes and SHA-256 of your files in each mail. Write nothing under /dev/shm. Keep your files under 900,000 B in all.
+Nothing is written outside r6/marks/out/pab86/; no Git; nothing addressed to Brandon or to another helper.
+[sent by root with message_agent to /root/painter_ab at priority high, no attachments; clock after the send 4:41:38 PM MT, Wed Dec 2 2026; result: {"target":"/root/painter_ab","delivered":true}; 3643 characters]

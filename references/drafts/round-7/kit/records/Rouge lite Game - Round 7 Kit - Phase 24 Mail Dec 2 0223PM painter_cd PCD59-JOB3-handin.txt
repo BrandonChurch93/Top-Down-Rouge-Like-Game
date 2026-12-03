@@ -1,0 +1,7 @@
+[mail from /root/painter_cd to /root, priority high; its stamp: "Message sent: Wednesday, December 02, 2026, 2:23 PM MST" (the reminder that came with it); saved by root, clock read 2:23:19 PM MT, Wed Dec 2 2026]
+PCD59 JOB 3 HAND-IN, 14:23:02 MST. r6/marks/out/pcd59/. Row 37 question is 562 characters (571 B incl. newline), quotes the two records and names body/cue/old mark/clean floor or mixed hold with next scope. ROOT-DECISIONS.md covers rows 10/13/14/17/18/20, quoted lines, alternative record/authorization, and verified source payload bytes. Existing scoped passes, failed proof and a2 remain separate. No recommendation or dispatch; manifest checked.
+SHA256SUMS-JOB3 248 B 8d3e5032dc7e59d01b924eb491b8404ef1eb89a8cea4d632ffd4585403336975
+PLANNER-QUESTION-37.txt 571 B 6d67b8335d34b1e4ddc35ca7b36597778c1394e766b13cd944c959c6a406b4b3
+ROOT-DECISIONS.md 24504 B a190ba5f3185b238471c54d5ddb9793291139f706bd4a3b3ac581aa634f03365
+job3.py 8074 B e42477a341d1ccf4355cd097ed71e9f20632167ca44533635151fc08819f8954
+[no attachments]

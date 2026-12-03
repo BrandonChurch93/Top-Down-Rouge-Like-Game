@@ -1,0 +1,15 @@
+PCD58 DRAFT ONLY | Dusk Knight | Phase 24 row 47 | AT1-3_m2_t1
+TO: [ROOT TO APPOINT OR KEEP]; DUE: [ROOT]; NO DISPATCH BY PAINTER_CD.
+
+ONE JOB. Record the exact N10/PCD30-T2 m2 hook-tip disposition [901,589,906,594), or explicitly leave it UNKNOWN/not judged if misbound. Keep all 7552 amber cue pixels separate; no m1 bin transfer or mask revision.
+
+Allowed hands: Root alone handles the protected binding; no new recipient or prior responder.
+
+Root working directions do not approve a look. A test is proved before it judges. Return only the named disposition, precise binding, evidence file/line, time and UNKNOWN if applicability fails. Never send anyone a score, missed control, control identities, archived answers or keys. For a root-only lookup, no helper packet. For a later independent reading, the source context below stays private; root must first bind and prove a new neutral presentation. No paint, generator, admission or page change.
+
+Source/lookup payload (not attachments for a blind reader):
+- MEASURED `r5/clean/AT1-3_m2_t1.webp` (580660 B; SHA-256 `0c9eabb2db776ad66f940de3b1b4dcb7e11277dc801060c28f0329d6fbb0c14f`); agrees with prior inventory.
+- MEASURED `r6/marks/inbox/x_kba_QC2_AT13_base/KBA QC2 AT1-3 base d1.zip!decided/AT1-3_m2_t1_body_matte_d1.png` (5712 B; SHA-256 `98fcad04bdf4fd138f75ae8d43f74ff43dc59a1cb3840fbd5b04df81a5281e40`); agrees with prior inventory.
+- MEASURED `r6/marks/inbox/x_kba_QC2_AT13_base/KBA QC2 AT1-3 base d1.zip!decided/AT1-3_m2_t1_paint_fp_d1.png` (4528 B; SHA-256 `b769bba551167eac04353ed49db03cb21be580142444f5ffd3b463fb87bed4ea`); agrees with prior inventory.
+- MEASURED `r6/marks/inbox/x_kba_QC2_AT13_base/KBA QC2 AT1-3 base d1.zip!decided/AT1-3_m2_t1_staying_cue_d1.png` (4151 B; SHA-256 `34652539bfe81ef3e45f891b60952b4e5522463cb04797a7531ec8f53e28cfb0`); agrees with prior inventory.
+- STATED inventory only; not accessed: `/dev/shm/pcd30t2/packet.tar` (286720 B; SHA-256 133dc391e11bf6c97de409fa4e5a0458688625f34af9d6b135c288f4d1bc9503).
