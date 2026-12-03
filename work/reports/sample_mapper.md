@@ -3,6 +3,84 @@
 Newest on top. Times in Mountain Time. MEASURED means I ran it and read the output; STATED means a line of
 the plan or of a mail; UNKNOWN means neither. The frame is the first lords' agent's (work/reports/lords_builder.md).
 
+## LORDS 5 TO 8 rev 6, Dec 3, 2026, 7:59 AM MT: the march's step asked of the four lords; R6's preview still waits for the frame
+
+Holds main 7fcf9876 (as rev 5) and the first lords' agent's frame at 95e9b783 (LORD MARCH, the lead's mail of
+7:50 AM MT names it; merged at 63cbe78a). `src/data/MANIFEST.json` not moved by me. The rev is the commit
+that lays this report on the branch; the code under it is 60aadaf1. No file under src/ differs from rev 5
+but by the merge: this rev's own work is two test files.
+
+### MANAGER
+
+- Nothing new for him.
+
+### What it holds
+
+- The march's four sound rows of lands 5 to 8 are asked (`sound-rows-late.test.ts`, copied again from the
+  first agent's file of 95e9b783, word for word but the lands): D081, D102, D122, D143 wait no more; the
+  list of rows that wait is empty.
+- `march-late.test.ts`, new, 14 tests: the first agent's march.test.ts copied word for word but the lands
+  (the march is the frame's: the walk in, the walk up, a reset through a break; no card of mine marches and
+  none of my four lords floats, game-plan/ENEMIES-lords.md l.376, l.465, l.554, l.654).
+  PICK (the package's list of my test files names no such file; game-plan/ENEMIES-lords.md l.840 is the line
+  it asks): a file of my own beside the first agent's, as m9-late and sound-rows-late are.
+- The merge of 95e9b783 brought the first agent's edits of six of my test files (archon-fight,
+  monarch-cards, monarch-fight, queen-cards, queen-fight, sovereign-fight: the contract's `AnyShape` in a
+  type, 4 to 6 lines each). Taken as they came; no line of mine on top.
+
+### MEASURED (7:52 to 7:58 AM MT by this sandbox's clock)
+
+- NO whole `npm test` (the lead's word of 7:30 AM MT). On the tree of 60aadaf1: `node tools/plan-values.mjs
+  --check` exit 0; `tsc --noEmit` 0 errors; `npx vitest run tests/sim/boss tests/engine-math.test.ts
+  tests/no-clock.test.ts tests/data/modules.test.ts tests/tools`: 125 files passed, 0 failed; 2,204 tests:
+  2,176 passed, 0 failed, 10 skipped, 18 todo; exit 0 (tests/sim/boss/lords is 45 files of them). `npm run
+  build` exit 0: dist/ 2,536 files, 67,974,752 bytes, no file of 50 MB or more.
+- Before the push, the lords' folder whole with engine-math and no-clock, in the copy: 710 tests passed, 0
+  failed (the lesson of be0d700a).
+- The sound rows, lines asked and said: land 5: 29 of 29 (27 rows of his); land 6: 29 of 29 (26 rows); land
+  7: 31 of 31 (27 rows); land 8: 31 of 31 (27 rows); 0 waiting. Still not said and not asked: a gate's line
+  keyed by a word, 2 a lord (D083, D084; D104, D105; D124, D125; D145, D146: the data's to mend); D006 for
+  the three lords who call no helper.
+- The march: every lord says 3 steps on his walk in. The walk up, the rider held across the ring, phase I:
+  land 6: 3 walks up, 9 steps; land 7: 3 walks up, 9 steps; a step every 30 ticks at Walk. Lands 5 and 8: 0
+  walks up, 0 steps: the walk-up half of the test is asked of nothing there. Measured beside it, a whole
+  fight to the death with the rider held so (a throwaway of mine, not on the branch): the Dawn Archon walked
+  up on no tick of any phase; the Ashen Monarch on 648 ticks of phase I and 504 of phase II (27 and 21
+  steps); the Gloaming Queen on 720, 576 and 432 (30, 24, 18 steps). The Winter Sovereign's fight so did not
+  end in 60,000 ticks (not traced; a rider held at the wall and F3's wait is my guess, UNKNOWN); with the
+  rider standing where the fixture puts him he walked up on no tick of his whole fight, and the Archon on none.
+- Faults put in the frame in the copy, each red, then taken out: no step on the walk in (4 tests of
+  march-late and the 4 lands' sound rows red: 14 passed, 6 failed); no step on the walk up (lands 6 and 7
+  red); a step one tick early (lands 6 and 7 red).
+- A CORRECTION of my last entries: the rides' locks I carried from rev 3 are no longer today's. On this tree
+  (seed 20261203): LA5.10 152, LA6.10 138, LA7.10 154, LA8.10 184 locks (rev 3 and 4 wrote 190 and 155 for
+  lands 6 and 7); the knight over the body at a lock 0 in all four; at the ring's wall, clear of the body, at
+  0, 122, 4, 0 locks. The same two counts, 138 and 154, on the tree of ea3aa7e6 (my merge of main 7fcf9876,
+  before any later frame of the first agent's), in a copy: so it was main that moved them, not the march.
+  Which change of main is UNKNOWN (not traced). The rides are green on both trees.
+- Rule 8 (b), M9 (28 with a ground mark, 2 without) and addendum 009's counts: as rev 5, read again on this
+  tree, no number moved.
+
+### PICKS
+
+- 1 new: the file name `march-late.test.ts` (above). The others stand as written in the entries below.
+
+### NOT DONE
+
+1. R6's later pair as the contract's `HazardMark.preview`: still a prop of kind 'preview' on the branch. The
+   first agent's 95e9b783 does not hold the three changes my card needs (asked in my mail to it of 7:45 AM
+   MT, the patch attached; no answer yet). When its rev with them is mailed: merge, lay the card, the lords'
+   folder whole, the faults, a rev.
+2. `Hazard.liveAt` per mark: ruled OFF by the lead (6:26 AM MT). Not built.
+3. The lord's own step onto the knight (land 6: 96, land 8: 1 on the fixture of rule 8 (b)): with the
+   manager through the lead (7:50 AM MT); nothing built on it.
+4. R6's grown footprint of 0.94 L: UNKNOWN by the plan (l.720). The measures by place wait for names. The
+   soft shove is the rider's.
+
+### QUESTIONS
+
+- None.
+
 ## LORDS 5 TO 8 rev 5, Dec 3, 2026, 7:48 AM MT: rule 8 (b) copied again, the sound rows of lands 5 to 8; R6's preview and the march's step wait for the frame
 
 Holds main 7fcf9876 (T29 LANDED, merged at ea3aa7e6) and the first lords' agent's frame at 36d8642b (LORD
