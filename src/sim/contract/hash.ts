@@ -14,6 +14,8 @@
 //      run in which no camera moves hashes as it did before the camera's lines.
 //   7. The player's options (`options`) are hashed only when the player gave one: with no key it is hashed
 //      as if it were not there, so a run that gives none hashes as it did before the options' lines.
+//   8. The solids (`field.solids`) are hashed only when one stands in the window: an absent or an empty list
+//      is hashed as if it were not there, so a run that meets no solid hashes as it did before contract 2.
 // The hash is 16 hexadecimal digits. It is no secret hash: it tells two states apart, nothing more.
 import { mix32 } from '../../core/rng';
 import { ZOOM_NONE } from './state';
@@ -99,6 +101,16 @@ function nothingGiven(options: State['options'] | undefined): boolean {
   return options === undefined || Object.values(options).every((v) => v === undefined);
 }
 
+/**
+ * Rule 8: the field as it is hashed. A list of solids that holds none is left out (rule 5 does the rest).
+ * PICK (the lead's order of Dec 2, 2026, 9:45 PM MT: "no behaviour moves, the list is empty until the field
+ * fills it"): an empty list is hashed as an absent one, so the field may write its window before a solid
+ * stands in it and no hash moves. To undo: hash the field as it stands.
+ */
+function fieldHashed(field: State['field']): Record<string, unknown> {
+  return { ...field, solids: field.solids !== undefined && field.solids.length > 0 ? field.solids : undefined };
+}
+
 /** The hash of a state, by the rule above. */
 export const hashState: HashState = (state) => {
   const h = new Hasher();
@@ -106,7 +118,7 @@ export const hashState: HashState = (state) => {
   h.feed(keys.length);
   for (const k of keys) {
     h.text(k);
-    walk(h, k === 'view' ? viewHashed(state.view) : state[k], k);
+    walk(h, k === 'view' ? viewHashed(state.view) : k === 'field' ? fieldHashed(state.field) : state[k], k);
   }
   return h.hex();
 };

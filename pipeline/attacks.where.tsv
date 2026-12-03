@@ -3,8 +3,8 @@ card	Hook, Swarmer	ENEMIES-behaviours.md	range_L, cooldown_s, tell_s, strike_s, 
 card	Raking Pair, elite Swarmer	ENEMIES-behaviours.md	range_L, cooldown_s, tell_s, cuts, secondFanTurn_deg, strike_s, reach_L, cone_deg, recovery_s, strikeClass
 card	Cut-in, Pack Flanker	ENEMIES-behaviours.md	rangeFrom_L, range_L, cooldown_s, tell_s, strike_s, reach_L, laneWidth_L, recovery_s, strikeClass
 card	Crossing Pair, elite Pack Flanker	ENEMIES-behaviours.md	rangeFrom_L, range_L, cooldown_s, tell_s, cuts, strike_s, reach_L, laneWidth_L, recovery_s, strikeClass
-card	Shield-Wall Rally, Ironclad Captain	ENEMIES-elites.md	range_L, cooldown_s, tell_s, strike_s, reach_L, CaptainRallyDuration_s, recovery_s, GuardArc_deg
-card	Heavy Cleave, Ironclad Captain	ENEMIES-elites.md	range_L, cooldown_s, tell_s, strike_s, reach_L, cone_deg, recovery_s, strikeClass, GuardArc_deg
+card	Shield-Wall Rally, Ironclad Captain	ENEMIES-elites.md	range_L, cooldown_s, tell_s, strike_s, reach_L, CaptainRallyDuration_s, recovery_s, GuardArc_deg, recoveryPushShare
+card	Heavy Cleave, Ironclad Captain	ENEMIES-elites.md	range_L, cooldown_s, tell_s, strike_s, reach_L, cone_deg, recovery_s, strikeClass, GuardArc_deg, recoveryPushShare
 words	range_L	When	^At most <n> L and facing the rider
 words	range_L	When	front-facing range at most <n> L
 words	rangeFrom_L, range_L	When	^From <n> to <n> L, after approaching
@@ -29,4 +29,6 @@ words	reach_L	Strike	targets inside <n> L;
 words	CaptainRallyDuration_s	Strike	`CaptainRallyDuration` <n> s
 words	strike_s, reach_L, cone_deg	Strike	^<n> s, fixed <n> L, <n>-degree Cone
 words	recovery_s	Recovery	^<n> s
+words	recoveryPushShare	Recovery	<n>x guarded push per
+words	recoveryPushShare	Recovery	elite recovery push (<n>x per
 words	GuardArc_deg	body:Class words	Active <n>-degree frontal `GuardArc`

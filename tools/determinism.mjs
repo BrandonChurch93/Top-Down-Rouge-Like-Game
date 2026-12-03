@@ -21,8 +21,9 @@ const sha = (b) => createHash('sha256').update(b).digest('hex');
 
 /**
  * Every committed replay played twice, on rules loaded afresh each time. Gives the results and how many failed.
- * With no committed replay nothing is proven, and the line says so; it is no failure of what this command
- * proved before there were replays.
+ * PICK (the task lent this file with "extend, keep what it proves today"): with no committed replay nothing
+ * is proven, and the line says so; it is no failure of what this command proved before there were replays.
+ * tools/replay.mjs, which proves nothing else, fails there.
  */
 async function replaysTwice() {
   const files = committedReplays();

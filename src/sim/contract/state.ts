@@ -2,7 +2,7 @@
 import { buildData, parseLevelId } from './data';
 import type { SimData } from './data';
 import { RULE_STREAMS } from './streams';
-import type { CapRow, CapRowName, DataId, Departure, Enemy, EnemyForm, Hazard, KillKind, LevelId, NextIds, PlayerOptions, RunStart, SharedStatus, State, ViewSize } from './types';
+import type { CapRow, CapRowName, DataId, Departure, Enemy, EnemyForm, Hazard, KillKind, LevelId, NextIds, PlayerOptions, RunStart, SharedStatus, Solid, State, ViewSize } from './types';
 
 /** The names of the player's options that reach the rules, in the order they are read. */
 export const OPTION_NAMES = ['reduceMotion', 'quickChests'] as const satisfies readonly (keyof PlayerOptions)[];
@@ -194,16 +194,29 @@ export function sharedStatus(enemy: Enemy): SharedStatus {
   return enemy.status as SharedStatus;
 }
 
+const NO_SOLIDS: readonly Solid[] = Object.freeze([]);
+
+/**
+ * Contract 2: the solid props near the view (state.field.solids), in id order; an empty list until the field
+ * fills it. The one reader: no module reads state.field.solids bare. Hand it to the helpers of solids.ts.
+ */
+export function solidsOf(state: State): readonly Solid[] {
+  return state.field.solids ?? NO_SOLIDS;
+}
+
 /**
  * Revision 1: note that a body left the field (state.departed), on the tick it is marked gone. `credit` as
  * the event enemyKilled says it: true for a kill the rider earned, false for any other leaving. `helper` is
  * filled from the body: its form is 'helper' (a boss's or a lord's helper, whichever module owns it).
+ * Contract 2: `burning` is filled from the body too (SharedStatus.burning), and only when it is true.
  */
 export function noteDeparture(state: State, enemy: Enemy, credit: boolean, weapon: DataId | null): Departure {
   const record: Departure = {
     enemyId: enemy.id, body: enemy.body, form: enemy.form, owner: enemy.owner, tick: state.clock.tick,
     credit, helper: enemy.form === HELPER_FORM, weapon, pos: { x: enemy.pos.x, y: enemy.pos.y },
   };
+  // Contract 2: the Fire death (BALANCE-build.md l.92). The key is written only when the body burned.
+  if (sharedStatus(enemy).burning === true) record.burning = true;
   state.departed.push(record);
   return record;
 }
