@@ -703,7 +703,6 @@ export function build(root = ROOT) {
   const sheets = [];
   const frames = {};
   const packOriginals = { ...originals };
-  const texts = {};
   for (const [path, bytes] of [...files].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))) {
     const at = sheets.length;
     sheets.push({ file: path, bytes: bytes.length, sha256: sha256(bytes), ...(held.holds.has(path) ? { hold: held.holds.get(path) } : {}) });
@@ -715,12 +714,15 @@ export function build(root = ROOT) {
       packOriginals[from] = font.sha256;
       continue;
     }
-    // A licence's text: a byte copy written by this script, a text and no picture. `npm run marks` takes only a
-    // picture or a typeface for an original (tools/marks.mjs), so its frame names none and stands under the
-    // part made by code; what it is a copy of, with the sha256, stands in `texts` below, and the kit's test
-    // holds the bytes.
+    // A licence's text: a byte copy written by this script, a text and no picture. `npm run marks` holds it as a
+    // text original (tools/marks.mjs l.43 to l.47, R49 of kit/REQUESTS.md): its frame names the text kept beside
+    // the sources, and `originals` holds that text's sha256, as for the face. The kit's test holds the bytes.
     const licence = licences.get(path);
-    if (licence) { frames[`${made.part}/licence`] = { sheet: at }; texts[path] = { copy_of: licence.from, sha256: licence.sha256 }; continue; }
+    if (licence) {
+      frames[`${path.slice(path.lastIndexOf('/') + 1)}/whole`] = { sheet: at, from: [licence.from] };
+      packOriginals[licence.from] = licence.sha256;
+      continue;
+    }
     // The picture of a well: made by assets-src/ui-kit/wells/make.py from its track's picture, which is its original.
     const track = wellFiles.get(path);
     if (track) { const [w, h] = own(kit.rows[track]); frames[`${track}.well/whole`] = { sheet: at, x: 0, y: 0, w, h, from: [`${SRC}/${kit.rows[track].original}`] }; continue; }
@@ -730,10 +732,9 @@ export function build(root = ROOT) {
   }
   const pack = {
     packer: PACKER,
-    note: 'Written by `node pipeline/art/ui_kit.mjs`; never by hand. The row of what ships under this folder for `npm run marks`: every file, and the original each is a byte copy of; `texts` names a shipped text that is a byte copy of a text kept beside the sources (the face\'s licence), which is no original of a picture. The screens read kit/register.json, not this file.',
+    note: 'Written by `node pipeline/art/ui_kit.mjs`; never by hand. The row of what ships under this folder for `npm run marks`: every file, and the original each is a byte copy of: a picture, the face, or the face\'s licence, a text kept beside the sources. The one file with no original is the register, made by code. The screens read kit/register.json, not this file.',
     sources: { [`${SRC}/${MADE}`]: sha256(readFileSync(join(root, SRC, MADE))), [`${SRC}/kit.json`]: sha256(readFileSync(join(root, SRC, 'kit.json'))) },
     originals: sorted(packOriginals),
-    texts: sorted(texts),
     sheets,
     frames,
   };
