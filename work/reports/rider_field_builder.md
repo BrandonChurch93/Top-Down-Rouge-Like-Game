@@ -2,6 +2,61 @@
 
 Branch `agent/rider-field`. Labels: MEASURED (run here: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## Dec 3, 2026, 7:39 AM MT: B WAY OUT c3de0b13 (holds main 7fcf9876 by the merge cd505bf9)
+
+The order: the lead's mail of 7:02 AM MT, and its five points of 7:12 AM MT. The line: game-plan/ENEMIES-behaviours.md l.39, "Keep a way out"; LR458 and LR471 (1) of game-plan/LEAD-RULINGS.md (l.594).
+
+### What it holds
+
+- `src/sim/rider/way-out.ts`: `wayOut(state, ctx, laid): WayOut | null`. `laid` is `{ shape: AnyShape; from: Tick; to: Tick }[]`: what a hand would lay, each shape with the tick it first hurts and the tick it ends. The answer is `{ place, at, still }` (the middle of the clear disk, the tick his pivot comes to it, whether he need not move) or null. It writes nothing, tells no event, draws no random number.
+- What it reads of the state: the laid shapes and the hazards that hurt (not spent; a live one from now, a telling one from its `liveAt`, to its `endAt`); the slow patches; the solids (the field's `solidsNear`, asked again twice as far when the probe rides past what it knows; else `solidsOf`), less the barriers he still passes, with every body that blocks as a round solid; the map's walls (`state.field.bounds`); a locked ring's wall; the small and heavy bodies for the crowd.
+- The standstill answer is asked first: a clear disk in reach of his pivot as he stands, against every shape laid or standing, whatever its start.
+- The probe: steps of `route_probe_step_s`, the `route_probe_directions` bearings and stopping from every followed point, at his speed there; a travel is swept (body and pad against solids, the whole way; hurt circle and pad against every shape that hurts within the step, at points no farther apart than its padded radius); a point a shape comes to hurt is followed no more; the first point with a clear disk in reach at its arrival is the answer.
+- `diskCounts`, `diskDistances`, `probeStepS`, `probeBearings` are exported (point 7 of my signature mail: J and L1 can share `diskCounts` later; nothing of theirs is changed).
+- `tellWayOut(state, outcome)` and `wayOutCounts(state)`: the capture's one teller ('begun' | 'delayed' | 'cancelled' | 'begunWithNone'), counted in `state.rider.own.wayOut` (absent until the first tell).
+- `src/sim/rider/index.ts`: the rider's object carries `wayOut` and `tellWayOut` (the interface `RiderWayOut` until the contract names them).
+- `src/sim/rider/stand.ts`: `standOf`, `SOLID_INSIDE`, `onWideStilts`, `passed`, `bodiesShare`, moved whole out of index.ts (no rule changed; index.ts re-exports `SOLID_INSIDE`).
+- `src/sim/rider/geometry.ts`: `shapeAway` (a point's distance from a shape and the way out of it) and `shapeDepth` (how deep a point lies in it, a floor).
+
+### The lead's five points
+
+1. The end: the latest `to` among the laid shapes and the hazards that hurt; the probe stops at the first disk that counts. PICK: a disk counts where his pivot comes to it BEFORE that end, against every shape not ended as he comes.
+2. The widths: I kept LR471 (1) point 1's form and did NOT build the pair form. LR471 says "the disk's centre is 1.05 L or more from every damage shape and 0.58 L or more from every solid"; that gives the three widths between two things (2.1, 1.63, 1.16) and asks more beside a lone shape than the pair form does (1.05 L from it, where the pair form asks 0.58 L). The two are not equal, so this is a QUESTION, not a PICK of equal forms. To undo: `diskDistances` and `diskAt` alone.
+3. The speed: his mount's speed, times the share of the bodies his circle overlaps at each probed place, taken where they stand at the asking (`bodiesShare`, the reading his own step takes: small bodies by `rider_small_crowd_mult` down to `rider_small_crowd_floor`; a Heavy or an Elite by `rider_heavy_block_mult`, whichever way he rides), times the least share of the slow patches his pivot is in at that tick. PICK.
+4. Hit safety counts for nothing: `state.rider.safetyUntil` is not read; one test asks the same null with and without it.
+5. The solids are the map's walls and a locked ring's wall (and the solids of the field). A ledge: STATED by search, the word stands in game-plan/ only in l.39; no map we have has one, and none is read.
+
+### MEASURED (c3de0b13, 7:37 AM MT)
+
+- `npx tsc --noEmit`: exit 0.
+- `npx vitest run tests/sim/rider tests/sim/field tests/engine-math.test.ts tests/no-clock.test.ts`: 38 files, 745 passed, 0 failed, 0 skipped. `tests/sim/rider/way-out.test.ts` alone: 69.
+- No whole `npm test`, no build (the order asks for neither).
+- The cost of a call (a scratch test with performance.now, not committed; Node on this machine, after 30 warm calls): open ground or the standstill answer 0.004 ms (5,000 calls, 0 and 12 solids); a lane over him, out in 3 to 5 steps, 0.08 ms (no solid) and 0.17 ms (12 solids), 500 calls; no way out because all ground hurts at 1.5 s, 0.001 ms (500 calls); the worst I built, no way out in a corridor 2 L wide between two shapes that start at 1.4 s, 0.96 ms (no solid) and 1.19 ms (12 solids), 200 calls. My budget was 0.05 ms on open ground and 1 ms at worst: the worst is over it by a fifth.
+- The first build missed the budget (the same worst: 14 to 20 ms; a lane 0.13 to 0.88 ms). What changed: squares of one bare step with all bearings of one point followed; a point under a shape he cannot leave before it hurts is dropped; no probe where no disk can count before the latest end.
+- Bites on way-out.ts, each run against way-out.test.ts: 10 of 11 bends fail a test (no rule of the bearings of one point 9; no pad along the ride 1; a hazard never ends 1; a patch no solid for the widths 3; no crowd 1; no sweep 1; ended shapes close the floor 1; no patch slow 1; a disk at the last end 7; no walls 1). The eleventh, the "soonest" shortcut off by one tick, fails none: no test holds that shortcut to the tick.
+- 3B line: with `Hazard.shape` as AnyShape and `Pickup.kind` as PickupKind put on my tree (7:28 AM MT, before the merge; the contract's file put back after), tsc names no line of src/sim/rider, src/sim/field or their tests. Nothing was owed here.
+
+### PICKS (8: 7 in `src/sim/rider/way-out.ts`, 1 in `src/sim/rider/stand.ts`)
+
+- The two probe numbers are read from the card's raw words by their names (the lead's word); DV20 08bb3421 names them as settings; I switch when main holds it.
+- Bodies are taken where they stand at the asking (solids and crowd).
+- The crowd's share at each probed place; a Heavy slows him whichever way he rides.
+- A rider asked nearer to a solid than the pad rides off it by his body alone, and must end the pad clear.
+- Two points on the same ground: squares of one bare step; the first travel holds a square; all bearings of one point are followed. It errs to one side: it finds no way that is none; it may find one a step late or miss one.
+- A disk counts only before the latest end.
+- Standing a tight gap out is no way out.
+- stand.ts: where the crowd's rule and a Heavy's both bear on him, the slower holds.
+
+### NOT DONE, and limits
+
+- The pair form of the widths (point 2), by my question.
+- A knight who lies over a body that blocks at the asking gets null: the probe has no shove of its own as the boss's check has.
+- Bodies and shots are taken as they stand; nothing moves in the probe but him.
+- The squares can cost a step near solids (MEASURED above: with 12 solids the lane's answer came at step 5, at finer squares at step 4), and a door narrower than about a step may be missed. Both err to "no way out".
+- The boss's and the lords' checks are unchanged.
+- The contract does not name `wayOut` and `tellWayOut` on RiderModule yet (asked of the lead for A).
+- Standing: `courtyardSolids` 'small' to 'pillar' when SCENE takes `pillar` in SOLID_ROW.
+
 ## Dec 3, 2026, 6:28 AM MT: B M12.17: the rise's proof is titled for the gate
 
 V1's mail of 6:25 AM MT (passed on by H): the gate finds a seam's tests by a title that begins "M12.<n>:" (tools/lib/gate2.mjs l.44). The two groups of `tests/sim/rider/rise.test.ts` that prove seam 17 (STORES.md l.184: the run's extra try from day one; one routine that takes its source, the same rise by each) now begin `M12.17:`. No test's body moved. MEASURED: `npx vitest run tests/sim/rider/rise.test.ts`: 1 file, 7 passed; tsc exit 0. Not run: the gate.
