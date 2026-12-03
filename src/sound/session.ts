@@ -48,7 +48,7 @@ export class SoundSession {
     return this.signal({ trigger: `app.${move}`, key });
   }
 
-  /** Any other signal the rules do not send (the scene's, CONTRACT 3's when it is cut). */
+  /** Any other signal the rules do not send (the scene's). */
   signal(signal: Signal): Moves {
     return this.take(movesOf([signal]));
   }
