@@ -282,14 +282,40 @@ describe('M9, the list of ground marks card by card', () => {
     expect(g.groundMarks('a\tb\n1\t2')).toBeNull();
     expect(g.groundMarks('')).toBeNull();
   });
-  it('holds the tests\' printed counts against the list\'s two, as whole numbers', () => {
-    const base = { path: 'pipeline/GROUND-MARKS.tsv', list: marks, exists: true, printed: ['M9: 2 cards with a mark of the list\'s 2, 1 with none of the list\'s 1.'] };
-    expect(g.readGroundMarks(base)).toEqual({ faults: [], text: 'the list pipeline/GROUND-MARKS.tsv: 3 cards, 2 with a mark, 1 with none' });
-    expect(g.readGroundMarks({ ...base, printed: ['M9: 12 cards with a mark, 21 with none'] }).faults).toEqual(['the count the tests print is not the list\'s (2 with a mark, 1 with none)']);
+  it('sums the counts the tests print, a line an owner, and holds the sums against the list\'s two', () => {
+    const [withMark, without] = [g.MARK_PHRASES.withMark, g.MARK_PHRASES.without];
+    const line = (who: string, a: number, b: number) => `M9: ${who}: ${withMark} ${a} (the plan's ${a}), ${without} ${b} (the plan's ${b}); ${a + b} cards played`;
+    const base = { path: 'pipeline/GROUND-MARKS.tsv', list: marks, exists: true, printed: [line('all hands', marks!.withMark, marks!.without)] };
+    const whole = g.readGroundMarks(base);
+    expect(whole.faults).toEqual([]);
+    expect(whole.text).toBe(`the list pipeline/GROUND-MARKS.tsv: 3 cards, 2 with a mark, 1 with none; the tests' printed lines (1 read) sum to 2 with a mark and 1 with none: 3 of the 3 cards played`);
+    // Two owners, each with a part of the list: the sums are the list's.
+    expect(g.readGroundMarks({ ...base, printed: [line('enemies', 1, 1), line('bosses', 1, 0)] }).faults).toEqual([]);
+    // A part of the list, or more than the list (a card counted by two owners), is not the list.
+    const notTheLists = 'the count the tests print is not the list\'s (2 with a mark, 1 with none)';
+    expect(g.readGroundMarks({ ...base, printed: [line('enemies', 1, 1)] }).faults).toEqual([notTheLists]);
+    expect(g.readGroundMarks({ ...base, printed: [line('enemies', 2, 1), line('bosses', 1, 0)] }).faults).toEqual([notTheLists]);
+    // A line with no pair of counts is a fault by itself, and counts nothing.
+    const bare = g.readGroundMarks({ ...base, printed: [line('enemies', 2, 1), 'M9: 2 cards with a mark, 1 with none'] });
+    expect(bare.faults).toHaveLength(1);
+    expect(bare.faults[0]).toContain('gives no pair of counts');
+    // No printed line: the tests' own reading says so (readTests); the list's half adds no fault.
+    expect(g.readGroundMarks({ ...base, printed: [] })).toEqual({ faults: [], text: 'the list pipeline/GROUND-MARKS.tsv: 3 cards, 2 with a mark, 1 with none' });
     expect(g.readGroundMarks({ ...base, exists: false, list: null }).faults).toEqual(['there is no list pipeline/GROUND-MARKS.tsv']);
     expect(g.readGroundMarks({ ...base, list: null }).faults).toHaveLength(1);
     expect(g.holdsCount('2,203 cards', 203)).toBe(false);
     expect(g.holdsCount('203 cards.', 203)).toBe(true);
+  });
+  it('reads a count as the whole number after its phrase, never a part of a longer one', () => {
+    const [withMark, without] = [g.MARK_PHRASES.withMark, g.MARK_PHRASES.without];
+    expect(g.countsPrinted([`M9: a: ${withMark} 51, ${without} 4.`, `M9: b: ${withMark} 2; ${without} 0`])).toEqual({ withMark: 53, without: 4, read: 2, unread: [] });
+    expect(g.countsPrinted([`M9: a: ${withMark} 1,203, ${without} 4`]).unread).toHaveLength(1);
+    expect(g.countsPrinted([`M9: a: ${withMark} 5`]).read).toBe(0);
+  });
+  it('shows the list by its own column set, in the list\'s order', () => {
+    const bySet = g.groundMarks(['kind\tset\tcard\tmark', 'enemy\tbehaviours\tHook\tCone', 'enemy\tbehaviours\tSplit\tnone', 'boss\tboss\tW1\tRing'].join('\n'));
+    expect(bySet!.sets).toEqual([{ set: 'behaviours', cards: 2, withMark: 1, without: 1 }, { set: 'boss', cards: 1, withMark: 1, without: 0 }]);
+    expect(g.readGroundMarks({ path: 'p', list: bySet, exists: true, printed: [] }).text).toBe('the list p: 3 cards, 2 with a mark, 1 with none, by set: behaviours 2 (1 and 1), boss 1 (1 and 0)');
   });
 });
 
