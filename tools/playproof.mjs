@@ -13,6 +13,12 @@
 //                         tape, and keys or a stick can never follow it to the level's end; this rider can.
 //       --level ID --seeds a,b,c   with --live and no --rider: the level and the seeds, tried in turn until one clears
 //                         (each run tried is named in the line; a route is a whole level only when it ends at Clear)
+//   --gate 1              the Phase 1 gate's record: the nine pairs by the state-reading rider on the built site, the
+//                         first-launch route of each (--routes both | returning for more), the level of the first ride
+//                         and the model's seeds unless --level, --seeds say; writes out/work/playproof/phase-1.json
+//                         { commit, tree, dirty, dist: { files, bytes, sha256 }, pairs: [{ pair, pass, routes: [{ route,
+//                         seed, end, steps, hash, checkpoints, equal, stills }] }] }. With --pairs the pairs played are
+//                         laid into the record of the same commit, tree and site (so the windows can run side by side).
 //   --pairs a-b,c-d       only these windows and inputs of the grid (wide-keyboard,ipad-touch,phoneUpright-touch)
 //   --text-change PCT     with --live: the Text size set to PCT once inside each run (the app then sends the input 'view')
 //   --options a,b         with --live: reduceMotion (on from the first step) and, or quickChests (changed after the
@@ -28,15 +34,23 @@
 // Node and compares every checkpoint, the end and the state hash. One PASS or FAIL line per window and input.
 //
 // Everything the proof knows of the page stands in SEAM, below: the app's names in one place.
+import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { args, at, mt, readJson, writeJson } from './lib.mjs';
 import { ensureBuilt, launch, pngBytes, record, serveDist } from './browser.mjs';
+import { distSum, sameDist } from './lib/dist-sum.mjs';
 import { checkFile, committedReplays, differenceWords, openRules, readReplay, replayFaults } from './lib/replay-run.mjs';
 
 export const WINDOWS = ['wide', 'ipad', 'phoneUpright'];
 export const INPUTS = ['keyboard', 'touch', 'controller'];
 export const OUT = 'out/work/playproof';
+/** The gate of a phase (--gate N): the record the gate reads, and the pairs it must hold. Phase 1: the nine. */
+export const GATE_PHASES = ['1'];
+export const gateRecord = (phase) => `${OUT}/phase-${phase}.json`;
+/** The names of the pairs, as --pairs takes them and as the record's `pair` holds them: "<window>-<input>". */
+export const gatePairs = () => WINDOWS.flatMap((w) => INPUTS.map((i) => `${w}-${i}`));
+const git = (...words) => { try { return execFileSync('git', words, { cwd: at('.'), encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim(); } catch { return null; } };
 
 /**
  * The seam with the page: everything the proof knows of the app, in one place. The names are the app's, as
@@ -821,6 +835,21 @@ export async function main(a = args()) {
   const lines = [];
   try {
     const modules = fake ? (await rules.load('tests/capture/fake/modules.ts')).buildModules : null;
+    // --gate N: the pairs of that phase by the state-reading rider on the built site, and the record the gate reads.
+    const gate = a.gate === undefined ? null : String(a.gate);
+    if (gate !== null) {
+      if (!GATE_PHASES.includes(gate)) throw new Error(`--gate takes a phase of ${GATE_PHASES.join(', ')}, not "${a.gate}".`);
+      if (fake || a.rider !== undefined || a['hand-rider'] || a.measure || a.options !== undefined || a['text-change'] !== undefined) throw new Error('--gate plays the built site by the state-reading rider, as it stands: no --fake, --rider, --hand-rider, --measure, --options or --text-change with it.');
+      a.live = true;
+      // PICK (kit/08-BUILD-ORDER.md l.84 to l.92 names the level; no id is typed here): the level of the
+      // first ride, and the model's seeds from its first, tried in turn until one clears (--level, --seeds say otherwise).
+      if (typeof a.level !== 'string') a.level = rules.sim.firstRideStart(rules.data).level;
+      if (typeof a.seeds !== 'string' && a.seed === undefined) {
+        const bots = await rules.load('bots/index.ts');
+        const model = bots.readModelSeeds(readFileSync(at(bots.MODEL_FILE), 'utf8')).value;
+        a.seeds = Array.from({ length: model.seeds }, (_, i) => model.from + i).join(',');
+      }
+    }
     const byHand = (fake && typeof a.rider !== 'string') || Boolean(a['hand-rider']);
     // The state-reading rider needs no rider's file: the level and the seeds are named (--live --level ID --seeds a,b).
     const noTape = Boolean(a.live) && !byHand && typeof a.rider !== 'string';
@@ -852,6 +881,8 @@ export async function main(a = args()) {
     let site;
     if (fake) site = await buildFake(rider.replay);
     else { ensureBuilt(); site = at('dist'); }
+    const distBefore = gate !== null ? distSum(site) : null;
+    const started = Date.now();
     server = await serveDist(site);
     const launched = await launch({ gpu: Boolean(a.gpu) });
     browser = launched.browser;
@@ -884,7 +915,11 @@ export async function main(a = args()) {
         if (typeof a.pairs === 'string' && !a.pairs.split(',').includes(name)) continue;
         const dir = `${OUT}/${name}`;
         rmSync(at(dir), { recursive: true, force: true });
-        const routes = ['returning', ...(firstWith.includes(input) ? ['first'] : [])];
+        // PICK (the lead's ruling of the gate, 9:34 PM MT: "one route for each pair is enough (the first-time
+        // route); both routes if the time allows"): the gate plays the first-launch route alone; --routes both, or returning.
+        const routes = gate !== null
+          ? (a.routes === 'both' ? ['returning', 'first'] : a.routes === 'returning' ? ['returning'] : ['first'])
+          : ['returning', ...(firstWith.includes(input) ? ['first'] : [])];
         const result = { window: window.name, input, pass: true, routes: [], faults: [] };
         let opened = null;
         try {
@@ -923,6 +958,7 @@ export async function main(a = args()) {
             if (!again.equal && played.replay) again.words += `; the same file played again in a fresh page: ${(again.browser = await samePageAgain(browser, server.url, window, played)).words}`;
             const inputsOf = againstRider(played, rider.replay);
             writeJson(`${dir}/${routeName}-replay.json`, played.replay);
+            played.checkpoints = played.replay?.checkpoints?.length ?? 0;
             const { replay: _replay, ...kept } = played;
             result.routes.push({ ...kept, headless: again, compared: inputsOf });
             if (!again.equal || played.end === null) result.pass = false;
@@ -943,6 +979,40 @@ export async function main(a = args()) {
     }
     writeJson(out, record({ made: mt(), fake, site: relative(at('.'), site), browser: launched.version, drawing: launched.drawing, rider: { path: rider.path, byHand, seed: tape.seed, level: tape.level, steps: tape.steps, notTurned: tape.notTurned }, seam: { routes: SEAM.routes, screens: SEAM.screens }, results }));
     console.log(`playproof: ${failed ? 'FAIL' : 'PASS'}  ${results.length - failed} of ${results.length} windows and inputs played to results with the headless replay equal${fake ? ' (FAKE PAGE)' : ''}; record: ${out}`);
+    if (gate !== null) {
+      // The record the gate reads (npm run gate -- --phase N, the line PLAY). The site's sum is taken before
+      // the first pair and again after the last: a site that moved under the proof is no proof of either.
+      const distAfter = distSum(site);
+      const moved = !sameDist(distBefore, distAfter);
+      const file = gateRecord(gate);
+      // dirty as tools/browser.mjs's record() has it: a tracked file changed. What is not tracked is counted beside it.
+      const dirtyPaths = (git('status', '--porcelain', '--untracked-files=no') ?? '').split('\n').filter(Boolean);
+      const untracked = (git('status', '--porcelain') ?? '').split('\n').filter((l) => l.startsWith('??')).length;
+      const head = { commit: git('rev-parse', 'HEAD'), tree: git('rev-parse', 'HEAD^{tree}'), dirty: dirtyPaths.length > 0, dist: { files: distBefore.files, bytes: distBefore.bytes, sha256: distBefore.sha256 } };
+      const pairs = results.map((r) => ({
+        pair: `${r.window}-${r.input}`, window: r.window, input: r.input, pass: r.pass && !moved, faults: r.faults,
+        routes: r.routes.map((x) => ({
+          route: x.route, seed: x.seed, tried: x.tried, end: x.end?.route ?? null, cleared: x.end?.route === 'clear', steps: x.steps, tick: x.tick, hash: x.hash,
+          checkpoints: x.checkpoints, equal: x.headless.equal, stills: x.stills, view: x.view, options: x.options, wallMs: x.wallMs,
+        })),
+      }));
+      // A run of some pairs (--pairs) is laid into the record of the same commit, tree and site; any other record is begun anew.
+      let old = null;
+      try { old = existsSync(at(file)) ? readJson(file) : null; } catch { old = null; }
+      const same = old !== null && old.commit === head.commit && old.tree === head.tree && sameDist(old.dist, head.dist) && Array.isArray(old.pairs);
+      const names = gatePairs();
+      const merged = [...(same ? old.pairs.filter((p) => !pairs.some((q) => q.pair === p.pair)) : []), ...pairs].sort((x, y) => names.indexOf(x.pair) - names.indexOf(y.pair));
+      const missing = names.filter((n) => !merged.some((p) => p.pair === n));
+      const notPassed = merged.filter((p) => !p.pass).map((p) => p.pair);
+      const pass = !moved && missing.length === 0 && notPassed.length === 0;
+      writeJson(file, record({
+        phase: gate, ...head, dirtyPaths: dirtyPaths.length, untrackedPaths: untracked, pass, missing, notPassed, distMovedDuringTheProof: moved,
+        made: mt(), level: tape.level, seeds: String(a.seeds ?? a.seed), browser: launched.version, drawing: launched.drawing,
+        standIns: saidStandIns ?? (same ? old.standIns : []), wallMs: (same ? old.wallMs ?? 0 : 0) + (Date.now() - started), pairs: merged,
+      }));
+      console.log(`playproof: GATE ${gate} ${pass ? 'PASS' : 'FAIL'}  ${merged.length - notPassed.length} of ${names.length} pairs passed${missing.length ? `; not played: ${missing.join(', ')}` : ''}${notPassed.length ? `; not passed: ${notPassed.join(', ')}` : ''}${moved ? '; dist/ MOVED while the proof ran' : ''}; commit ${String(head.commit).slice(0, 8)}${head.dirty ? ` with ${dirtyPaths.length} uncommitted path(s)` : ''}, dist ${head.dist.files} files, sum ${head.dist.sha256.slice(0, 16)}; this run ${Math.round((Date.now() - started) / 1000)} s; record: ${file}`);
+      return pass ? 0 : 1;
+    }
     return failed ? 1 : 0;
   } finally {
     if (browser) await browser.close();
