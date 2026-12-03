@@ -3,6 +3,52 @@
 Newest on top. Times in Mountain Time. MEASURED means I ran it and read the output; STATED means a line of
 the plan or of a mail; UNKNOWN means neither.
 
+## Rev 19, LORD HIT MARKS (O653), branch agent/lords dd368a07, Dec 3, 2026, 2:11 PM MT
+
+THE ORDER: the lead's mail of 1:58 PM MT ("one line to me naming what of your part has no rev yet, in your
+order, and start the first"); the row is the mapper's O653 (1:39 PM MT, gate M12): the lords' `enemyHit`
+carried neither `smite` nor `shockSpent` of the weapon's request, while the enemies' and the bosses' do.
+
+WHAT IT HOLDS (one file of code, one new test file):
+- src/sim/boss/lords/frame.ts, `emitHit`: the event copies the request's two marks, `smite` (contract 2)
+  and `shockSpent` (contract 3A2), each a key only when it is true, as contract/modules.ts EnemyHit states
+  them. Nothing else of the event moved: `id, weapon, amount, crit, pos` as before, `amount` the damage
+  dealt after the gate's cap, no event for a hit in a break (measured; other hits that take nothing
+  not asked here).
+- tests/sim/boss/lords/hit-flags.test.ts, 12 tests: the registry holds eight lords; the lord of each land
+  1 to 8 asked five requests through boss.damage (no mark, smite true, smite false, a spent Shock, both),
+  the event's keys read exactly (the stamped `tick` with them); a hit capped at a gate carries its marks
+  and a hit in the break sends no event; the killing hit carries them; a hit in an opening carries them.
+  Lands 5 to 8 are L2's lords on the same frame: asked, not changed.
+- WHERE THIS SECTION LIVES: on agent/landrule-ridges, with the other newest sections, as Rev 18's does. I
+  first copied those sections into agent/lords (b7e7e0e5); `git merge-tree` of that with Sand Ridges 3
+  64aea08d met a conflict in this file (MEASURED), so the next commit on agent/lords takes the copy back
+  and its tip's tree is dd368a07's again (MEASURED, `git diff --stat` empty). The rev is dd368a07.
+
+MEASURED on dd368a07's tree, niced, one at a time:
+- `npx tsc --noEmit -p .`: no error.
+- `npx vitest run tests/sim/boss/lords tests/sim/contract tests/sim/integration tests/engine-math.test.ts
+  tests/no-clock.test.ts`: 72 files passed, 1,081 passed, 29 skipped, 0 failed.
+- `npx vitest run tests/bots tests/capture tests/sim/loop tests/scenes/level tests/data/modules.test.ts
+  tests/sound`: 68 files passed, 712 passed, 0 failed. (The stored rides and the sound's tests read the
+  events' stream; none moved with the two new keys.)
+- `npm run build`: exit 0.
+- The whole `npm test` was not run on this rev.
+- `git merge-tree --write-tree` of agent/lords' tip (dd368a07's tree) with origin/main 3717e06c, Sand
+  Ridges 3 64aea08d, origin/agent/lords-2, R74 cd5e18b9 and J BEATS 2cbabb62, each alone: clean, six of six
+  (agent/landrule-ridges e03a61cf the sixth).
+
+RED CONTROLS (each a change of emitHit alone, hit-flags.test.ts run, the file restored after): 10 red.
+no mark copied (the code before this rev) 11 of 12 red; smite alone 10; the spent Shock alone 10; smite on
+every hit 9; a spent Shock on every hit 9; smite as given (false and absent too) 9; a spent Shock as given 9;
+the two marks crossed 10; a hit in a break is said 1; the event says the asked amount, not the dealt 3.
+ONE CONTROL STAYED GREEN and is not counted: emitHit's own guard `dealt <= 0` taken away. That guard is
+older than this rev; by reading (not measured) no caller reaches it with nothing dealt, since damageLord
+returns before it. No test of mine holds it.
+
+PICKS: 0 new. NOT DONE: what the 2:08 PM line names after this (O128 the land's multiplier from the data's
+view, O126 D3's trail, O445 the gates' sound rows, Sand Ridges 4, O397). QUESTIONS: none.
+
 ## T32 LANDED merged into both branches (no rev, no mail), Dec 3, 2026, 1:05 PM MT
 
 The order: the lead's mail of 12:48 PM MT ("T32 LANDED: origin/main 470a8a74 ... Merge it into your branch
