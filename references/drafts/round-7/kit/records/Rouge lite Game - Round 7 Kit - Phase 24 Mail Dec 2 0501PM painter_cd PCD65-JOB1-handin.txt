@@ -1,0 +1,5 @@
+[mail from /root/painter_cd to /root, priority high; its stamp: "Message sent: Wednesday, December 02, 2026, 5:01 PM MST" (the reminder that came with it); saved by root, clock read 5:02:26 PM MT, Wed Dec 2 2026]
+PCD65 JOB 1. Start 2026-12-02 17:00:43 MST / free 1361784832 B; freeze 17:01:27 MST / free 1361707008 B; end 17:01:28 MST / free 1361690624 B. Eight plain tile lines (max 143 characters), exact count sources and open/closed/UNKNOWN state. Row 37 box closed; separate 37-out Gate A only delivered 16:57:07, recipient reports six attachments and nine held bindings verified and work started; seal due 17:40 MST. Row 38 decoded input equality still open. No tile placed or order routed.
+r6/marks/out/pcd65/TILE-FAULTS-8.tsv | 6231 B | 11302f10d5930b92ac40ba792a56ad72c06198e0b0a133056c2385014a9ba125
+r6/marks/out/pcd65/TILE-FAULTS-8.md | 6728 B | 03465a9a81905f07426b11458bee98a165fbd865f721d020a8d625b05120cba7
+[attachments (2), as they reached root under /home/user/.perplexity/attachments/56b49eeb5dc34614be63e7df87b77b26/: TILE-FAULTS-8.tsv; TILE-FAULTS-8.md]

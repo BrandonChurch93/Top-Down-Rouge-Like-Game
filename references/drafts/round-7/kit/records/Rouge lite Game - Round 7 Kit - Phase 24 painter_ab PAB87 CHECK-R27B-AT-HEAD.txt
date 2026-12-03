@@ -1,0 +1,12 @@
+check87.py  plan r6/marks/out/pab86/land_r27b/STAGE-PLAN-R27B.md (read only, not changed)  start 05:13:12 PM MT, Wed Dec 02 2026
+head checked 52649d18e2206bee48e4fa76c5fa0adea8955181; main read again at start of this check: 992dbcb5dc5d01e45d01d670a230e4dc806012f4 (MOVED)
+rows in the plan records section: 643, names unique True
+records folder at head: tree 93fb4e37056b5ff2671212d3b88120a948f03749, 1130 entries, 1130 blobs, truncated False; at 21caaf2b it was tree 93fb4e37, 1130 paths, 1128 blobs
+records folder same as the 21caaf2b read: True
+tree chain to the folder at head: bc2fa5c9 > 117cc5a1 > b3423e55 > cb61d541 > 134508fb > 93fb4e37
+a) destinations that exist on main at head: exact 0, by case only 0
+b) incoming delta paths (MAIN-DELTA-1, 31609 paths) under the records folder: 0; under the case-folded folder chain: 0
+c) incoming delta paths equal to a planned destination by case: 0
+failures 0
+MEASURED: all lines above. UNKNOWN: commits after 992dbcb5; the working copy (game/ not entered).
+end 05:13:16 PM MT

@@ -1,0 +1,41 @@
+[mail from /root/painter_ab to /root, priority high; its stamp: "Message sent: Wednesday, December 02, 2026, 4:45 PM MST" (the reminder that came with it); saved by root, clock read 4:46:45 PM MT, Wed Dec 2 2026]
+PAB86 JOB 1 hand-in (landing 27 plan R27B), 4:45:10 PM MT. Folder: r6/marks/out/pab86/land_r27b/, 11 files, 618,528 B with the folder. Nothing was linked, run or written outside pab86/. No Git, and stage7.py and gitland7.sh were not run.
+
+Free bytes: at start (4:41:42) / 1,363,312,640 and /dev/shm 159,801,344; at end / 1,362,653,184 and /dev/shm 159,801,344.
+
+Files (bytes, SHA-256):
+- STAGE-PLAN-R27B.md 280,889, 0de34f5822586893a6db2ea40f558ec0b1c6091a1acb07919a6de9828b8ab805
+- CHANGES-R27B.md 15,172, d6f9a18bcf07da447e46d090c44c2c76f9d498cd9638ad45579b0499b5dbac56
+- CHECK-R27B.txt 468, 7da32fd4558c38afbf215c06ee36d29a59098d350d753daa84de7e5d03bb229b
+- COMMIT-MSG-R27B.txt 1,392, 9e3e2f735d5201ab58bf383b7ae54b0ad25ee2bf29e652bf4df6017db4446d16
+- LINKS-R27B.tsv 50,694, 7c7c4f41f11509008238c1a2ef3c64940a0727ba998b4b29dc28622aff0ccf11
+- FETCH-LEDGER-R27B.tsv 928, bd70a213…
+- .r27b-state.json 241,849, eb2b36c4…
+- mkplan27b.py 16,440, e14bfda3…
+- changes27b.py 4,737, cf78a36f…
+- check27b.py 5,136, c62aff4b…
+- SHA256SUMS 823, 250801a0e92ec08a0bd353bf1bb87c77bf7a8a62014e5f1675a54559e97ea402
+
+Totals (MEASURED):
+- Freeze was 4:43:37 PM at main 21caaf2b, read with gh api. The records folder holds 1,128 blobs.
+- The plan has 643 files, 11,192,781 B. That is all 331 R27 lines, unchanged in bytes and SHA-256 (5,490,605 B), plus 312 new lines (5,702,176 B).
+- No R27 source changed or went missing.
+- By kind: a 4, b 5, s 6, m 247, o 66, k 17, p 161 (PCD55–62), q 130 (PAB81–83, PAB85), j 7.
+- Already on main with the same bytes, not staged: a 38, b 5, m 70.
+- CHECK result: 643 rows, every source as planned, names and paths unique, 0 destinations on main, 0 failures. The whole tree read (recursive) returned 51,623 paths and was truncated. The records folder tree read returned 1,130 paths and was not truncated; that read is the check.
+- The commit message's last line is exactly "Co-authored-by: Perplexity &lt;noreply@perplexity.ai&gt;", followed by one newline.
+
+Doubts:
+1. stage7.py takes only paths whose realpath is under r6/kit/, and I may write only under pab86/. So 234 rows point to r6/kit/out/pab86/land_r27b/src/&lt;sub&gt;/&lt;file&gt;, which do not exist yet. Root must make those 234 hard links from LINKS-R27B.tsv (columns: original, link) before the DRYRUN, e.g.: while IFS=$'\t' read o d b s; do mkdir -p "$(dirname "$d")"; ln "$o" "$d"; done &lt; &lt;(tail -n +2 r6/marks/out/pab86/land_r27b/LINKS-R27B.tsv). Without them the DRYRUN fails on 234 "missing" lines.
+2. Of the other rows, 331 use the R27 links in kit/out/pab84/land_r27/src/ (checked: same file and R27 bytes). The remaining 78 use originals already under r6/kit/ (saved mails, redraw/sent). Those are not separate links, so a later rewrite in place would change them.
+3. I read "the same four folders" as stage7's four kind folders, of which only records/ is used, as in R27. If you meant something else, tell me.
+4. I extended kinds p and q to PCD57–PCD62 and PAB85, including PAB85's folders ad/ and ad_not_proved/. Other subfolders are left out as in R27: pcd58/look, look_qual, root_only; pab84/land_r27. pcd63 is left out because it is past "up to pcd62"; its 4:26 PM hand-in mail is in kind m.
+5. I added one exclusion beyond R27: paths holding seat, score or root_view are barred and not opened (my standing rule). It bars m 18 and p 1 by count; no R27 line was affected.
+6. PAB85's four DISK-PLAN-8_NOT-PROVED tsvs (about 211–215 KB each) are in the plan. One of them, _NOT-PROVED-rg-globs-let-game-in, lists game/ paths my bad run read. Drop those rows if you don't want them landed.
+7. The largest row is KBA-REDRAW-65 NUMBERED-DETAIL-VERIFIED.tsv at 2,379,226 B, as in R27.
+8. The disk effect of the landing on / is UNKNOWN to me (git objects). The links themselves cost no bytes.
+9. Re-read the head before you run: my read was at 4:43:37 PM.
+
+Root's working picks; not Brandon's rule, not an approval. Starting JOB 2 now.
+[root's note: the angle brackets of this mail reached root written as &lt; and &gt;; they are kept as they came]
+[no attachments]

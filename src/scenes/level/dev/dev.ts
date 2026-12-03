@@ -59,8 +59,9 @@ function need(): State {
 }
 
 /** Start a run of the real rules (the loop and the modules of the registry) in this window's view, for the dev rider (ride.ts). */
-function startRun(row: string, seed: number): { view: { w: number; h: number } } {
-  run = createSim({ ...firstRideStart(), view: viewOf(width / height) }, seed, capRow(row), buildModules());
+function startRun(row: string, seed: number, hudTopShare = 0): { view: { w: number; h: number } } {
+  // The top HUD strip's share of the window's height, for the camera at a ring (work/CAMERA.md); 0 is none.
+  run = createSim({ ...firstRideStart(), view: viewOf(width / height, undefined, hudTopShare) }, seed, capRow(row), buildModules());
   scene.reset();
   shown = run.state;
   return { view: { w: run.state.view.w, h: run.state.view.h } };
@@ -70,7 +71,7 @@ function startRun(row: string, seed: number): { view: { w: number; h: number } }
  * Ride the run on to a stop: `seconds` of the rules' world clock, or the first boss's ring locked,
  * `seconds` more of the fight, and then the first tick with a hit shape of the boss on the ground. The scene is ticked with every step's events, as the app ticks it.
  */
-function rideTo(stop: 'clock' | 'ring' | 'rally' | 'helpers' | 'eventRing' | 'ambush' | 'bossWarning', seconds: number): Record<string, number | string | boolean> {
+function rideTo(stop: 'clock' | 'ring' | 'rally' | 'helpers' | 'eventRing' | 'ambush' | 'bossWarning' | 'locked' | 'bossDead', seconds: number): Record<string, number | string | boolean> {
   if (!run) throw new Error('No run is started: call sceneDev.startRun first');
   const sim = run;
   const hz = settingNumber('sim_step_hz');
@@ -79,7 +80,19 @@ function rideTo(stop: 'clock' | 'ring' | 'rally' | 'helpers' | 'eventRing' | 'am
   let lockedAt = -1;
   let helpersAt = -1;
   let warnedAt = -1;
+  let deadAt = -1;
+  const killsAtStart = sim.state.stats.bossKillTicks.length;
   const until = (state: State): boolean => {
+    if (stop === 'locked') {
+      // `seconds` after the ring locked, whatever stands on the ground: the wall's rise.
+      if (lockedAt < 0 && state.boss?.ring?.locked) lockedAt = state.clock.tick;
+      return lockedAt >= 0 && state.clock.tick >= lockedAt + seconds * hz;
+    }
+    if (stop === 'bossDead') {
+      // `seconds` after a boss's death (the count of the rules' kills grew): the band's fade.
+      if (deadAt < 0 && state.stats.bossKillTicks.length > killsAtStart) deadAt = state.clock.tick;
+      return deadAt >= 0 && state.clock.tick >= deadAt + seconds * hz;
+    }
     if (stop === 'bossWarning') {
       // The boss's warning (the ring not yet locked), `seconds` after its first tick.
       if (warnedAt < 0 && state.boss?.stage === 'warning') warnedAt = state.clock.tick;
@@ -116,7 +129,16 @@ function rideTo(stop: 'clock' | 'ring' | 'rally' | 'helpers' | 'eventRing' | 'am
     warnings: st.hazards.filter((h) => h.raw === 0).length, bossHazards: st.hazards.filter((h) => h.owner === 'boss').length, gems: st.field.gems.length, helpers: st.enemies.filter((e) => e.form === 'helper' && !e.gone).length,
     helperRadius: st.enemies.find((e) => e.form === 'helper' && !e.gone)?.radius ?? 0, helperBody: st.enemies.find((e) => e.form === 'helper' && !e.gone)?.body ?? '', hp: st.rider.hp, boss: st.boss ? st.boss.stage : 'none',
     ringLocked: Boolean(st.boss?.ring?.locked), overlay: st.run.overlay ? st.run.overlay.kind : 'none', runEnd: st.run.end ? st.run.end.route : 'none',
+    // The rectangle the rules show, and their zoom where the view carries one (work/CAMERA.md).
+    viewW: st.view.w, viewH: st.view.h, zoom: zoomOf(st), pxPerL: Math.max(width / st.view.w, height / st.view.h),
+    ringR: st.boss?.ring ? st.boss.ring.r : 0, ringDx: st.boss?.ring ? st.boss.ring.x - st.view.x : 0, ringDy: st.boss?.ring ? st.boss.ring.y - st.view.y : 0,
   };
+}
+
+/** The zoom the rules hold in the view, 1 where the view carries none. */
+function zoomOf(state: State): number {
+  const zoom = (state.view as { zoom?: unknown }).zoom;
+  return typeof zoom === 'number' ? zoom : 1;
 }
 
 /** How long the ring's still waits for a hit shape of the boss, in seconds of the clock: the dev page's own patience. */
@@ -164,7 +186,7 @@ function floors(pxPerPt: number, radii: number[]): Record<string, number>[] {
   for (const r of radii) {
     const hit = lay({ ...blankItem(), kind: 'hazard', look: hazardLook('circle', 'Hit'), form: 'tell', t: 0.5, size: r }).find((p) => p.sx === r && p.shape !== 'disc' && p.shape !== 'discBig')!;
     const warn = lay({ ...blankItem(), kind: 'warning', look: 'circle', form: 'tell', t: 0.5, size: r }).find((p) => p.sx === r && p.shape !== 'disc' && p.shape !== 'discBig')!;
-    const wall = lay({ ...blankItem(), kind: 'arena', form: 'fight', flags: FLAG.set, size: r }).find((p) => p.sx === r)!;
+    const wall = lay({ ...blankItem(), kind: 'arena', form: 'fight', flags: FLAG.set, t: 1, size: r }).find((p) => p.sx === r)!;
     const band = lay({ ...blankItem(), kind: 'arena', form: 'warning', size: r })[0]!;
     out.push({
       radiusL: r, pxPerL,
@@ -185,9 +207,9 @@ const sceneDev = {
   width, height,
   zoom,
   floors,
-  /** The pixels of one point of the screen, told to the scene (the contract has no word for it yet). */
+  /** The pixels of one point of the screen, told to the scene as the app tells it: by resize. */
   pointScale(pxPerPt: number): void {
-    (scene as LevelView).setPointScale(pxPerPt);
+    scene.resize(width, height, pxPerPt);
   },
   load,
   startRun,

@@ -1,0 +1,50 @@
+[mail from /root/look_developer_a to /root, priority high; its stamp: "Message sent: Wednesday, December 02, 2026, 5:08 PM MST" (the reminder that came with it); saved by root, clock read 5:08:58 PM MT, Wed Dec 2 2026]
+LDA-P24-20 Gate B sealed, and stopped: no px is proved. Clock: 17:07:59 MT, Wed Dec 2. I wrote nothing to /, nothing to P24-19, and nothing was retuned, swapped or retried.
+
+Free bytes (MEASURED, df -B1):
+- /dev/shm: 3558055936 available of 4171915264 (613859328 used).
+- /: 1270358016 available (24857452544 used of 26412470272).
+
+STOP (MEASURED): N_BODY is invalid. OUT-CONTROLS.md, as frozen at 17:00:09, says every px of the body block [760,450,830,490) must lie in d1 "or the control is invalid and the test is not proved". Only 1838 of its 2800 px are in d1; the px outside d1 lie at x 760-829, y 462-489. So cand2's discriminator at L is not proved, no source is possible, PROVED = 0 and there is no gate C. You close 37-out with the still unchanged.
+
+Controls at L for cand2 AT21-3_m3_t1 at (0,0), each on its own image (MEASURED, OUT-PROOF.tsv):
+- POSITIVE [600,536,640,546): share 0.9250, as required (≥ 0.8). Of 400 px: 370 pass, 16 fail F2med, 14 fail F3.
+- N_BODY: share 0.0000, but INVALID; this is the stop.
+- N_LIQUID_SHINE: share 0.0000, as required. All 400 fail F2med.
+- N_SHADOW: 0.0000, as required (400 fail F2med).
+- N_OLDCOLOUR: 0.0000, as required (400 fail F1).
+- N_EDGE: 0.0000, as required (400 fail F1).
+- N_SUPPORT: 0.0000, as required (10 of 10 fail F0).
+- N_WRONGSHIFT (3,0): 0.0000, as required (400 fail F2med).
+- ALL: False.
+Because of the stop, no OUT-OLD px at L was floor-tested. The reason "cand2 controls not proved" is filed for all of them.
+
+Counts by place, under the frozen rules (MEASURED):
+- Place L: certain D≥24 4720. None is in d1 or LIQUID-FULL. OUT-OLD 4649; the other 71 certain px are within 2 px of LIQUID-FULL and went to OUT-MIXED. OUT-MIXED 2498 in total, including the faint px. PROVED 0. HOLD 4649, reason "cand2 controls not proved".
+- Place A: certain 27. OUT-OLD 3, and 24 certain px are within 2 px of LIQUID-FULL, so they are in OUT-MIXED (52 in total). PROVED 0. HOLD 3, reason "no registered candidate"; the 3 OUT-OLD px are carried whole.
+- Your mail asked for place A's certain mark in OUT-OLD. Under the frozen rule, 24 of the 27 are ambiguous (near liquid) and sit in OUT-MIXED, not OUT-OLD. I did not change the rule.
+- Totals: OLD 4652, MIXED 2550, PROVED 0, HOLD 4652, nonzero SOURCE px 0. OLD and MIXED are disjoint: overlap 0.
+
+Seals (MEASURED, SHA-256, all read-only):
+- OUT-OLD.png (2500 B) and OUT-HOLD.png (2500 B) are byte-equal: a746f9b3eba44f5f1b61a04c5176ee7b63f68b148e819268d30af67048f319a7
+- OUT-MIXED.png (2900 B): 8170afdb0ef23709aafc14db16516e437aab5dba37ad5a4d520ce2be08e2f5a4
+- OUT-SOURCE.png and OUT-PROVED.png (1604 B each), all zero: bc110cd87867da04e0b7c69282430ac07068956813cf154cf9e1970c556a1343
+- OUT-PROOF.tsv: 28a49408bbb56b29e81e179f9854f7a7c73ff880dc56485f64952c7c2c169713
+- c20_gateB.py: dba0d1823c69779c0008fc30899226c66889de7aae9e378337175a14c3b5be4e
+- c20_gateB_note.py (read-only count breakdown, made after the seal): 9da1a268747a758e96a282f843e5e99043b6422a9386af53d09028dc2b59a6a5
+- gateB_note.txt: 854cf877829733b428c7ead7bbe527ed9cdc96c48fbdb7777eb14cf9e2834a46
+- gateB_reads.tsv: ba368eed43a4c516655d6e2e9ad4e225392a2d51fd9a06d609449963b9386c45
+- b/OUT-READS.tsv: b4c7724c32ade71f307ad05487c0d46a29d44c2060290c4f5193bcefa156c0f9
+
+Notes on the record:
+- b/OUT-READS.tsv has the 24 gate A rows unchanged, plus 6 B-run rows (the parent, m3_t1, d1, LIQUID-FULL, OUT-CONTROLS.md, OUT-REGISTER.tsv) and 5 B-note rows. b/SHA256SUMS lists all 11 files.
+- The SHA256SUMS slip in gate A is noted. This time gateB_note.txt and gateB_reads.tsv are listed in b/SHA256SUMS but not attached; their figures are in this mail.
+
+STATED: my own by-eye reading put the body block in d1, and the freeze did not check that. The control's own validity rule caught it. No by-eye look was made at the gate B masks.
+
+UNKNOWN:
+- Whether cand2 holds bare floor at the 4649 px.
+- stamp.py has never been run.
+
+Not an approval, not a page action, no generator call, no retake. A count is not an approval. I am waiting for you.
+[attachments (10), as they reached root under /home/user/.perplexity/attachments/1833cec6f7a444ca8c29195ccd3cd14a/: OUT-OLD.png; OUT-MIXED.png; OUT-SOURCE.png; OUT-PROVED.png; OUT-HOLD.png; OUT-PROOF.tsv; c20_gateB.py; c20_gateB_note.py; OUT-READS.tsv; SHA256SUMS]

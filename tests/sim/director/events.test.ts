@@ -168,6 +168,42 @@ describe('the events on the ground', () => {
     expect(inGap).toBeLessThanOrEqual(Number.EPSILON * bed.state.view.w);
   });
 
+  it('the ring\'s mark stays clear of the top HUD strip: its top side is lowered by base.hudTop times the zoom', () => {
+    // No share of the HUD is in the data yet (work/CAMERA.md: the app sends it): the strip here is a named
+    // length of the plan, the ring's own gap.
+    const hudTop = settingNumber('ev_ring_gap_L');
+    const first = makeBed().state.view.base;
+    const under = makeBed({ modules: { boss: bossDouble() }, start: { view: { w: first.w, h: first.h, hudTop } } });
+    expect(under.state.view.base.hudTop).toBe(hudTop);
+    let ticks = 0;
+    /** How far the mark's top lay above the strip's lower edge, and its other sides past the view's. */
+    let overStrip = -Infinity;
+    let overSide = -Infinity;
+    let onStrip = Infinity;
+    under.toWave(settingNumber('ev_ring_first_s') + settingNumber('ev_ring_warn_s'), (state) => {
+      for (const h of state.hazards) {
+        if (h.ownerId >= 0 || h.owner !== 'enemies' || h.shape.kind !== 'ring') continue;
+        const v = state.view;
+        const { x, y, rOuter } = h.shape;
+        const strip = v.y - v.h / 2 + v.base.hudTop * v.zoom;
+        overStrip = Math.max(overStrip, strip - (y - rOuter));
+        onStrip = Math.min(onStrip, strip - (y - rOuter));
+        overSide = Math.max(overSide, x + rOuter - (v.x + v.w / 2), v.x - v.w / 2 - (x - rOuter), y + rOuter - (v.y + v.h / 2));
+        ticks += 1;
+      }
+      // As in the run above: the regulars are taken off each second, so the run is short.
+      if (state.clock.wave % under.sim.data.stepHz !== 0) return;
+      for (const e of mine(state)) if (e.form === 'regular') under.sim.modules.enemies.remove(state, under.sim.ctx, e.id, 'silent');
+    });
+    expect(ticks).toBeGreaterThanOrEqual(under.sim.ctx.ticks(settingNumber('ev_ring_warn_s')));
+    const bit = Number.EPSILON * first.w;
+    // Never under the strip, never past another side; and the strip is the nearest side here, so the mark's
+    // top lies on its lower edge.
+    expect(overStrip).toBeLessThanOrEqual(bit);
+    expect(overSide).toBeLessThanOrEqual(bit);
+    expect(onStrip).toBeGreaterThanOrEqual(-bit);
+  }, 600_000);
+
   it('the ambush: a landing ring where each body lands, inside the screen, shown for the whole of its warning', () => {
     const s = firstOf('ambush');
     const size = settings.ev_ambush_size.value as { from: number; to: number };
