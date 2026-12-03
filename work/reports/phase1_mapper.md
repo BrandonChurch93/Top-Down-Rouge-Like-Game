@@ -1,5 +1,23 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## OWED rev 3 on T22 (Dec 3, 2026, 3:32 AM MT)
+
+Ordered by the lead at 2:08 AM MT (keep OWED at each landing) and 3:15 AM MT (T22 LANDED). `work/OWED.md` on `agent/phase2-map`, rev 3 = `dd31931`, which holds main `fa0ae7a1` (merge `33f6862`). ASKS stays rev 21 (`36ec599`): no form moved.
+
+### What it holds
+
+- 248 open rows of 267 ids (MEASURED by the script): nothing 54, the lead 50, another owner 45, CONTRACT 3 32, UNKNOWN 30, not owed 15, the data 11, Brandon 6, CONTRACT 4 5. Closed in this rev 8 (O5, O104, O105, O212 by T22 on main; O129; O203, O204 by G's word; O240 by the cut); 18 new (O250 to O267); 35 moved.
+- Section 2.4, new: the lead's order of 3:15 AM MT rev by rev, with whether each branch holds fa0ae7a1 (MEASURED on the heads fetched 3:23 to 3:29 AM MT; six did not: enemies, saves, gate, signs-a, screens, world-sheets).
+- Section 4.4: what the cut of CONTRACT 3 (`agent/contract-3` 83b27c6f) holds and leaves; S1's five beats and S5 are in it (MEASURED by `git grep`).
+- Section 4.1: the 43 skipped of main fa0ae7a1 by name and row; 4.3: what main holds for each gate line, by `git ls-tree`.
+- Mails answered: G3's two asks "of CONTRACT 4" are already in the cut of CONTRACT 3 (told G3; O267).
+
+### NOT DONE
+
+- Rows without a mark were not read again. Rows built since rev 2 whose report has no new block are read from the commits' subjects (STATED), not from the code.
+- The 32 rows that say CONTRACT 3 were not checked one by one against the cut; A did not read the cut against ASKS rev 20 and 21 line by line either (its mail).
+- The owners were not mailed their rows again (the order of 2:35 AM MT: once). The Phase 2 gate was not run by me.
+
 ## PARTS 4 on T22: holds fa0ae7a1 (Dec 3, 2026, 3:23 AM MT)
 
 Ordered by the lead at 3:15 AM MT (T22 LANDED: merge origin/main, run the whole test and the build, mail the rev by its name). The merge is `381d74a` (no conflict; no file of PARTS 4 moved by it: `git diff origin/main HEAD` names `parts/PARTS.json`, `pipeline/parts.mjs` and this file alone). `src/data/MANIFEST.json` is not moved.
