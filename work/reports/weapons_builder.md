@@ -2,6 +2,33 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## WEAPONS 13 (Dec 3, 2026, 4:04 PM MT): the helper's fire_beat.test.ts through this branch, main f7c9f80a merged; and the riders' own rides of the evolved Snares
+
+The code of the rev is 504a0670 (WEAPONS 12 27f3970b + the Snares' report 8b9de1bb + the helper's test file f71c3732 + the merge of main f7c9f80a). The commit that adds this section holds this report alone.
+
+What it holds beyond WEAPONS 12:
+- tests/sim/weapons/fire_beat.test.ts, new, 17 tests, the helper's file of WEAPONS-2 2341889b taken unchanged (`git diff 2341889b f71c3732 -- tests/sim/weapons/fire_beat.test.ts` is empty; MEASURED). OWED O26: each of the helper's six weapon files (saints_ray, rime_glaive, rune_stones, storm_falcons, the_wild_hunt, stormward_snares) says `fire` and every beat names its slot's item, index and form; the four that start on the cooldown's clock (frame.ts `cycle`) say one `fire` for each attack the slot counts, where the knight stands. No file of src/ moved. The helper's report is its own (work/reports/weapons_helper.md on agent/weapons-2), not taken.
+- The merge of main f7c9f80a (t33d landed), by the lead's mail of 3:30 PM MT. After it `git diff --stat HEAD origin/main` names my files alone: 7 of src/sim/weapons and tests/sim/weapons, and this report.
+
+MEASURED:
+- 3:11 PM MT on f71c3732: `npx vitest run tests/sim/weapons/fire_beat.test.ts`: 1 file, 17 passed. Red control of mine: `cycle` of frame.ts saying no beat: 14 failed, 3 passed (the three whose `fire` is their own call and not the cycle's: the Falcons at both rows and the Hunt); restored, `git diff --stat src/sim/weapons` empty. `npx vitest run tests/sim/weapons --exclude '**/*.real.test.ts'`: 43 files, 1324 passed, 0 failed.
+- 3:20 to 3:39 PM MT, a whole run on the old main (local scratch 1d36937a = 27f3970b + 08e5cea9 + ccc28a11 + 2a21a346 + f71c3732): npm test exit 1 by the four named world reds alone (tests/world/marks/marks.test.ts 3, tests/world/sheets/door.test.ts 1); 627 files, 9615 passed, 4 failed, 1 expected fail, 47 skipped, 14 todo; build exit 0. Superseded by the next line.
+- 3:45 to 4:04 PM MT, THE WHOLE RUN OF THE REV, niced, alone, on local scratch 6e1fc899 (parents: trial/t34 5e001e6f and 504a0670; never pushed), as the lead's mail of 3:40 PM MT asks: tsc --noEmit 0 errors; `npm test` exit 0: 708 files passed, 10,864 passed, 0 failed, 1 expected fail, 47 skipped, 13 todo, 1113 s; `npm run build` exit 0, dist/ 3,338 files, 93,544,266 bytes. The 30 facts lines of the real rides, sorted and compared by cmp: identical to WEAPONS 12's (and so to WEAPONS 11's).
+- tsc on 504a0670 itself (agent/weapons, main merged): 0 errors. A whole run on 504a0670 alone was begun at 3:39 PM MT and stopped by me at 3:44 PM MT for the run above; it gave no count.
+
+Also MEASURED in this stretch, for other agents' revs (mailed to the lead at the time):
+- The land rules' rev 7 067bd0de (2:43 to 2:50 PM MT, scratch 0f7b644a + 08e5cea9 + ccc28a11 + 2a21a346 + 067bd0de, tsc 0): the profile of iron_bulwark.real "rank 1": rosterBody 4.00 s to 0.01 s own time, carriesGlamour 0.27 s to 0.00 s; bodies.ts + glamour.ts + landrule.ts 7.24 s to 2.46 s with formation.ts and ruleland.ts; 4.8 s given back of 59.8 s. The 17 real rides 66 passed, 1 skipped; the 30 facts lines identical.
+- The enemies' 3a263ae7 (3:13 to 3:20 PM MT, scratch f71c3732 + the three cures + 3a263ae7, tsc 0): the 17 real rides 66 passed, 0 failed, 1 skipped; the 30 facts lines identical to WEAPONS 12's. No test of mine expects a regular moved by a push in its tell, and no ride moved.
+
+The riders' own rides of the evolved Snares (STATED: the riders' agent's mail of 3:51 PM MT and its correction of 3:52 PM MT; its tree 65bfea22, its probe; not run by me):
+- No ride of the gate holds the Snares at all: LA1.1, seeds 0 to 19, the three riders, 40 distinct rides, 0 with iron_snares. Its reason, STATED: every rider starts as a new save's first Ride (bots/riders.ts `riderStart`: poolUnlocks [], loan null) and the Snares are a found weapon (GAME-PLAN-systems.md l.154), so no hand deals them; the same holds on every level.
+- With `poolUnlocks: ['iron_snares']` put into the start, the same rides: 16 of 40 hit with the Snares, 5 evolve them by the cards, 4 hold them evolved through the Siege-Breaker Ogre's fight. On the Ogre: none seed 8: 64 of 289 hits, 852 damage in 888 ticks; all seed 8: 30 of 218, 378 in 644 ticks; all seed 11: 39 of 228, 537 in 534 ticks; all seed 16: 7 of 146, 86 in 975 ticks. By the loop's 60 ticks a second (my reckoning from its ticks, not its number): 57.6, 35.2, 60.3 and 5.3 a second; my own 22 fights of the Ogre gave 27.9 a second pooled, 0.0 to 59.8. The fifth ride fused the Snares away (Stormward Snares) before the Ogre. In all five the first boss, the Giant Boar Raider, was fought with the base Snares.
+- So the two readings agree in size, and the riders' adds one fact mine could not: as the riders stand, the evolved Snares are in none of the gate's rides.
+
+PICKS: none new; 99 marks in 28 files (`rg -c "PICK \(" src/sim/weapons tests/sim/weapons`).
+
+NOT DONE: the Unbroken Charge's tells (contract3.test.ts l.505; the lead: the fusion stays without tells); the per-body read left in `showStatuses`; the ridge's four picks wait on the manager (the Volley's burst past the ridge, a stone's returns still paid, Sunderlance's line a thrust, a ball on its chain swung); the Snares on a boss beyond LA1.1 and LA1.10.
+
 ## BUILD-32 point 2 (g), the manager's ASK (Dec 3, 2026, 3:10 PM MT): what the evolved Iron Snares do to a boss over the riders' whole fights
 
 Asked by the manager in BUILD-32 ("what the evolved Snares do to a boss over the riders' whole fights, not the bed's boss that stands on the knight") and given to me by the lead at 2:39 PM MT ("the riders' agent gives the rides, you read the hits"). No rule moved and nothing is tuned; this commit holds the report alone, no code and no test.
