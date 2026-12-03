@@ -131,7 +131,8 @@ export function onScreen(state: State, e: Enemy): boolean {
 /**
  * The field clearing (ENEMIES-bosses.md l.63 to l.72; ruling O14): every ordinary body leaves without a kill.
  * One on screen leaves its gems and its coin where it stood ('clearedOnScreen'); one off screen leaves nothing
- * ('silent'). The elites withdraw with their health through the director (LR4).
+ * ('silent'). The elites are not its to take: they withdrew through the director on the warning's first tick
+ * (the module's warning; LR4), and one that is on the field at the clearing is left where it is.
  */
 function clearField(state: State, ctx: Ctx): void {
   let left = 0;
@@ -146,7 +147,6 @@ function clearField(state: State, ctx: Ctx): void {
     if (seen) left += 1;
     removed += 1;
   }
-  ctx.modules.director.withdrawElites(state, ctx);
   // PICK (src/sim/contract/events.ts l.36 names the two counts and does not say what they hold): `left` is the
   // count of bodies that left their gems and coins (on screen), `removed` every body taken off the field.
   ctx.emit({ type: 'fieldCleared', left, removed });
@@ -1382,9 +1382,9 @@ export const boss: BossModule = {
     state.clock.held = 'warning';
     const own: BossOwn = {
       kind,
-      // PICK (src/sim/contract/modules.ts, DirectorModule.withdrawElites "a warning starts"; ENEMIES-bosses.md
-      // l.60 "At 1.0 s: the field clears", l.71): the clearing and the withdrawal are both done at the plan's
-      // moment, 1.0 s into the warning, not on the warning's first tick.
+      // The clearing of the ordinary bodies, the shots and the marks is done at the plan's moment, 1.0 s into
+      // the warning (ENEMIES-bosses.md l.60 "At 1.0 s: the field clears", l.63); the elites do not wait for it
+      // (below).
       clearAt: tick + ctx.ticks(kit.clearAtS),
       cleared: false,
       // PICK (ENEMIES-bosses.md l.58, l.79 "on the side its edge marker showed"; the plan does not say which
@@ -1423,6 +1423,12 @@ export const boss: BossModule = {
       own,
     };
     ctx.emit({ type: 'bossWarning', fight: index, card: row.card });
+    // The elites withdraw on the warning's first tick (the manager's ruling of Dec 2, 2026, 11:57 PM MT, on
+    // ENEMIES-elites.md l.19 "The instant a boss or lord boss_warning_s 3.00 s warning begins ... every living
+    // elite halts ... and withdraws", ENEMIES-behaviours.md l.697 and the contract's word at
+    // DirectorModule.withdrawElites, "a warning starts"). The one call of the director's withdrawal is here,
+    // before the checkpoint: a run resumed from it holds no elite on the field.
+    ctx.modules.director.withdrawElites(state, ctx);
     ctx.checkpoint('bossWarning');
   },
 
