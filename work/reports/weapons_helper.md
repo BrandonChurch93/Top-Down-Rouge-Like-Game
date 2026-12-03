@@ -2,6 +2,21 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## ON BATCH 1 — rev b9d0426 + this file (Dec 3, 2026, 3:05 AM MT)
+
+b9d0426 = 6329ac4 + merge of origin/main d8ad8b5 (BATCH 1 LANDED) + merge of origin/agent/weapons 778be87
+(the weapons agent's merge of my 6329ac4, three stand-ins' end, its mend of real_ride.ts's `marks`). Both
+merges had no conflict; I mended nothing and changed no file of mine.
+
+MEASURED on b9d0426:
+
+- `npm test`, 2:55 to 3:04 AM MT: exit 0; Test Files 250: 250 passed, 0 failed; Tests 3552: 3518 passed, 0 failed, 34 skipped.
+- `npx tsc --noEmit`, 3:04 AM MT: exit 0. `npm run build`, 3:04 AM MT: exit 0; dist/ 702 files, 14.20 MiB.
+
+STATED: the readers' guesses of the weapons that give way to DV15's views are in the weapons agent's
+src/sim/weapons/plan_words.ts; my files read through it (`planWord`) and through `proseNumber`, and hold no
+reader of their own. No change of mine is owed for DV15 until that file's names move.
+
 ## A real ride a fusion — rev c2a144d + this file (Dec 3, 2026, 2:49 AM MT)
 
 c2a144d = 656230e + merge of origin/agent/weapons 3c180de (the weapons agent's real_ride.ts that takes a
