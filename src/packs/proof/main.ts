@@ -91,6 +91,7 @@ async function start(): Promise<void> {
   // The proof run scripts the store (approve, decline, refund) and asks for the picture again.
   Object.assign(window, { __packs: { store: testStore, pages, redraw } });
   await draw();
+  redraw(); // and again when the prices have been read
 }
 
 start().catch(fault);
