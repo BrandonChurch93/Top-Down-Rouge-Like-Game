@@ -1,5 +1,62 @@
 # Reports of tools (/root/tools_builder), newest on top
 
+## CONFIG LEVEL (Dec 3, 2026, 2:22 AM MT), on 16a06c64, holds origin/main d3960359
+
+The lead's order of 2:08 AM MT, 2 and 3. Code commit 86f77cef.
+
+What it holds:
+
+- `src/core/config.mjs`: a view's `replay` is still held as a path of the repo; a view's `level` is held against
+  `env.levelIds`, the level ids of the data. A level the data does not hold fails by its name:
+  `units.<unit>.views.<view>.level names "<x>", which is no level of src/data/ (it holds 80, LA1.1 to LA8.10)`.
+  While the env gives no list (src/data/ holds no levels), the level is a NOT CHECKED line, never a silent pass.
+- `tools/config-env.mjs`: `makeEnv` gives `levelIds`, read from `levels.json` under `paths.data` by `levelsOfData`
+  of tools/lib/gate2.mjs (one reader). STATED: this file is not on my list; I edited it because the order named
+  it as the giver ("given by tools/config-env.mjs from src/data"). Nine lines.
+- `tests/tools/config-level.test.ts`, new, 2 tests: both ways on a made config (a level of the data passes, a
+  level it does not hold and a path fail by name, a replay stays a path, no list reads NOT CHECKED), and the real
+  env gives the ids of src/data. tests/config.test.ts is untouched.
+- judged/ (order 3): no check of mine lists the top folders (MEASURED: `rg -n -i "top.?folder|topLevel" tools
+  tests/tools pipeline` finds only my new comment). The JUDGED line of the gate reads the one list
+  `committedReplays()` of tools/lib/replay-run.mjs (the capture's file), so its wording now names judged/ and it
+  covers judged/*.json the moment that list holds them.
+
+MEASURED (Dec 3, 2026, 2:13 to 2:22 AM MT, this clone, Node v20.20.2):
+
+- `npm test -- --reporter=default --reporter=json` on 86f77cef: exit 0; 193 files, 2,728 passed, 0 failed,
+  34 skipped (2,762).
+- `npx tsc --noEmit`: exit 0. `npm run build`: exit 0; dist/ 698 files, 13,693,715 bytes.
+- The new test on the old code (`git show 16a06c64:src/core/config.mjs` laid in a second worktree,
+  `npx vitest run tests/tools/config-level.test.ts`): 2 failed. On the new code: 2 passed.
+- The real env (`node /tmp/g/lvl.mjs`: makeEnv, then validateConfig with units.sample.views.still1 set):
+  80 level ids, LA1.1 to LA8.10; level `LA1.1`: 0 errors; `LA9.1`: 1 error, by name; `levels/LA1.1.json`:
+  1 error, by name.
+- `git fetch`; origin/main is d3960359 and is an ancestor of this rev.
+
+The two counts of M7's check of record (the lead's mail of 2:13 AM MT):
+
+- MEASURED: the kept report `research/round7/compose/list/check_text_real_output.txt` reads 50 placeholders and
+  782 keys (710 with text, 72 rank card keys). It was last committed at c34ab152 ("Round 7: compose tool
+  release 6a ...").
+- MEASURED: `python3 -m dk.tests.check_text_real` on a copy laid by `git archive` with the plan as of c34ab152:
+  exit 0, 50 and 782. On the plan of HEAD: exit 0, 58 and 864 (792 with text, 72 rank card keys).
+- What moved them, MEASURED by `git log c34ab152..origin/main -- game-plan/GAME-PLAN-text.md`: three plan
+  commits after the kept report: ec5d0c94 (the rulings LR333 to LR477 written into the plan files), 02130a15
+  (rows LR333 to LR477, the cures and section 12) and 5cf695e2 (the final assembly, rows LR478 to LR517, stores
+  and pack pages). STATED from my reading of that diff earlier this session (not run again): 219 key rows added,
+  131 removed; the largest families added are menu.remap, menu.packs, run.card, menu.codex, menu.settings and
+  run.pause. The check's code did not move; the kept report is older than the plan it reads.
+- The check needs python `uharfbuzz` (0.57.0 here, by pip).
+
+PICKS: none new in this rev.
+
+NOT DONE: the gate amendments of BUILD-19 (B the levels and M10, C M7 on a copy, D M2, E M9, the seams' ledger)
+are written and green on the gate's two test files in a second worktree, not committed: the next rev. A whole
+gate run. Marks as a line of the gate (from the first pack's landing).
+
+QUESTION, with my pick: the capture adds judged/*.json to `committedReplays()` of tools/lib/replay-run.mjs, so
+replay, determinism, M4 and JUDGED cover them from one list. I do not edit that file.
+
 ## MARKS, second rev: what ships is traced to its marked original (Dec 3, 2026, 1:58 AM MT)
 
 The lead's order of 1:15 AM MT with H of the 1:28 AM mail (Partner, 1:16 AM: "the script that makes a game file writes the original's path and sha256 into that piece's row, so that each shipped file can be traced to its marked original"). The first rev's section stands below; this one says what was added and what was measured anew. Files: tools/marks.mjs, tests/tools/marks.test.ts (26 tests; the first 20 stand), tools/lib/c2pa.mjs unchanged.
