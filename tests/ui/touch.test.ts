@@ -56,7 +56,8 @@ function judgeFile(file: LayoutFile, family: TouchFamily, at: string): { tested:
   const { lay, win, made: page } = composedOf(file, family);
   const min = touchMin(family);
   const room: Rect = { x: lay.insetsPx.left, y: lay.insetsPx.top, width: lay.widthPx - lay.insetsPx.left - lay.insetsPx.right, height: lay.heightPx - lay.insetsPx.top - lay.insetsPx.bottom };
-  const live = page.controls.filter((control) => control.enabled);
+  // A touch thing is a control a finger reaches: one that waits out of its list's sight is none until the list is moved.
+  const live = page.controls.filter((control) => control.enabled && !control.unseen);
   const misses: string[] = [];
   live.forEach((control, i) => {
     const why: string[] = [];

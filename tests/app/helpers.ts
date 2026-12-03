@@ -30,7 +30,7 @@ export function layoutFile(id: string, moment: string, family: string, textScale
 }
 
 /** The screen showing, composed as the page composes it. */
-export function composed(core: Core): Composed {
+export function composed(core: Core, scroll?: Record<string, number>): Composed {
   const screen = core.screen();
   const lay = core.layout();
   const state = core.fixed() ? null : core.state();
@@ -41,7 +41,7 @@ export function composed(core: Core): Composed {
   const file = screen.id === 'chest' ? chestFile(own, state, (moment, scale) => layoutFile(screen.id, moment, lay.family, scale))! : own;
   const sibling = (moment: string): LayoutFile | null => { try { return layoutFile(screen.id, moment, lay.family, scale); } catch { return null; } };
   const laid = bound(screen.id, file, state, core.ui(), !core.fixed(), sibling, core.view());
-  return compose(laid, lay, { overScene: core.state() !== null, words, nameOf, deviceScale: core.window().deviceScale });
+  return compose(laid, lay, { overScene: core.state() !== null, words, nameOf, deviceScale: core.window().deviceScale, ...(scroll === undefined ? {} : { scroll }) });
 }
 
 const SECONDS_PER_MINUTE = 60; // a unit of time
