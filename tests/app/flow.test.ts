@@ -395,17 +395,18 @@ describe('the results', () => {
     expect(r.total).toBe(state.run.end!.bankedGold);
     const quarters = [...each(elements)].find((el) => el.text_key === 'run.result.survival_bonus')!;
     expect(quarters.vars).toEqual({ n: r.quarters });
-    // The buttons of map 1.9: all four show; Next Level and Upgrades lead nowhere in Phase 1 and are dim.
+    // The buttons of map 1.9: all four show and all four are live (game-plan/SCREENS-run.md l.823).
     const controls = composed(core).controls;
-    for (const id of ['run.victory.next', 'run.result.upgrades', 'run.result.retry', 'run.result.main_menu']) expect(controls.some((c) => c.id === id), id).toBe(true);
-    expect(controls.filter((c) => c.enabled).map((c) => c.id).sort()).toEqual(['run.result.main_menu', 'run.result.retry']);
+    for (const id of ['run.victory.next', 'run.result.upgrades', 'run.result.retry', 'run.result.main_menu']) expect(controls.some((c) => c.id === id && c.enabled), id).toBe(true);
     expect(goldLines(state)!['run.result.ground_chests']).toBe(r.chestGoldAtEnd);
     // A lord's level (contract 3, B4): with the lord whose victory locked held in the state, the main button
-    // reads CONTINUE in place of NEXT LEVEL (exact-rules F6), and is dim still: its road waits for the save.
+    // reads CONTINUE in place of NEXT LEVEL (exact-rules F6), and is dim: its road waits for the save.
     state.stats.lordKilled = { card: fightsOf(state).at(-1)!.card, mount: null, opensLand: null };
     const lord = composed(core).controls;
     expect(lord.map((c) => c.id)).toEqual(controls.map((c) => (c.id === NEXT ? CONTINUE : c.id)));
-    expect(lord.filter((c) => c.enabled).map((c) => c.id).sort()).toEqual(['run.result.main_menu', 'run.result.retry']);
+    expect(lord.filter((c) => c.enabled).map((c) => c.id).sort()).toEqual(['run.result.main_menu', 'run.result.retry', 'run.result.upgrades']);
+    expect(core.act(CONTINUE)).toBe('none');
+    expect(core.act(NEXT)).toBe('none');
     const word = [...each(boundLines(core).elements)].find((el) => el.text_key === CONTINUE)!;
     expect(words(word.text_key!, word.vars)).toBe(words(CONTINUE));
     delete state.stats.lordKilled;
@@ -453,7 +454,7 @@ describe('the results', () => {
     expect(a.stateHash()).toBe(b.stateHash());
     expect(a.stateHash()).toBe(hashState(a.state()!));
   }, 120_000);
-  it('Defeat by End the run: kept and lost apart, no bonus; Retry starts a run, Main Menu leaves', () => {
+  it('Defeat by End the run: kept and lost apart, no bonus; Retry opens the Loadout, Main Menu leaves', () => {
     const core = makeCore();
     core.act('menu.title.ride');
     core.step();
@@ -466,12 +467,14 @@ describe('the results', () => {
     expect(amountOf('run.result.base_pay')).toBe(count(r.defeatFloor));
     expect(text('total gold amount')).toBe(words('run.chest.gold', { amount: count(r.total) }));
     const controls = composed(core).controls.filter((c) => c.enabled).map((c) => c.id).sort();
-    expect(controls).toEqual(['run.result.main_menu', 'run.result.retry']);
+    expect(controls).toEqual(['run.result.main_menu', 'run.result.retry', 'run.result.upgrades']);
     const again = makeCore();
     again.act('menu.title.ride');
     again.step();
     for (const id of ['pause', 'run.pause.leave', 'run.pause.leave_end_btn', 'run.pause.leave_end_btn']) { again.act(id); again.step(); }
     expect(again.act('run.result.retry')).toBe('screen');
+    expect(again.screen().id).toBe('loadout');
+    expect(again.act('menu.loadout.ride_out')).toBe('screen');
     expect(again.screen().id).toBe('hud');
     expect(again.state()!.run.end).toBeNull();
     expect(core.act('run.result.main_menu')).toBe('screen');

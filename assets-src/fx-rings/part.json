@@ -1,0 +1,40 @@
+{
+  "part": "fx-rings",
+  "pack": "common",
+  "size": {
+    "px": 36,
+    "setting": "rider_body_radius_L"
+  },
+  "anchor": [
+    256,
+    256
+  ],
+  "alpha": "asis",
+  "frames": [
+    {
+      "name": "gem",
+      "file": "pieces/gem.png",
+      "from": "original/t1_rings.png"
+    },
+    {
+      "name": "pickup",
+      "file": "pieces/pickup.png",
+      "from": "original/t1_rings.png"
+    },
+    {
+      "name": "burst",
+      "file": "pieces/burst.png",
+      "from": "original/t1_rings.png"
+    },
+    {
+      "name": "heal",
+      "file": "pieces/heal.png",
+      "from": "original/t1_rings.png"
+    },
+    {
+      "name": "level",
+      "file": "pieces/level.png",
+      "from": "original/t1_rings.png"
+    }
+  ]
+}
