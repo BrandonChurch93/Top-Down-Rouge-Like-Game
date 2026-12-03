@@ -2544,6 +2544,9 @@ function emitHit(ctx: Ctx, enemy: Enemy, hit: EnemyHit, dealt: number): void {
     type: 'enemyHit', id: enemy.id, weapon: hit.weapon, amount: dealt, crit: hit.crit, pos: { x: enemy.pos.x, y: enemy.pos.y },
     // Contract 2: a hit Smite acted on says so, as the weapons marked it; the key is absent on every other.
     ...(hit.smite === true ? { smite: true } : {}),
+    // Contract 3A2 (EnemyHit.shockSpent): a hit that spent a Shock that stood on the body says so, copied
+    // from the request as `smite` is; the key is absent on every other.
+    ...(hit.shockSpent === true ? { shockSpent: true as const } : {}),
   });
 }
 
