@@ -76,11 +76,14 @@ function bodies(state: State): Enemy[] {
   return state.enemies.filter((e) => e.owner === 'enemies' && !e.gone);
 }
 
-/** The cap that holds now: the event's cap while an event runs (from its warning until its bodies are gone). */
-export function capNow(state: State): number {
-  const own = ownOf(state);
-  const event = own.pending.length > 0 || state.enemies.some((e) => e.form === 'event' && !e.gone);
-  return event ? state.meta.capRow.event : state.meta.capRow.ordinary;
+/**
+ * The caps (BALANCE.md l.297 to l.301). PICK (the plan names "Cap, ordinary" and "Cap during an event" and says
+ * no more of which bodies each one counts): the arrivals of the waves and the elites stop at the ordinary
+ * cap, counted over every body of the field; only the bodies of an event may take the count past it, up to the
+ * event's cap.
+ */
+export function ordinaryCap(state: State): number {
+  return state.meta.capRow.ordinary;
 }
 
 /** The rider's heading: where he rides, or where he faces when he stands still. */
@@ -121,7 +124,7 @@ function request(state: State, ctx: Ctx, body: DataId, form: EnemyForm, pos: Vec
 /** Make room under the cap for a scripted body: the newest ordinary body off screen leaves in silence. */
 function makeRoom(state: State, ctx: Ctx): void {
   const all = bodies(state);
-  if (all.length < capNow(state)) return;
+  if (all.length < ordinaryCap(state)) return;
   const ordinary = all.filter((e) => e.form === 'regular');
   const out = [...ordinary].reverse().find((e) => pastEdge(state, e.pos, e.radius) >= 0) ?? ordinary[ordinary.length - 1];
   if (out) ctx.modules.enemies.remove(state, ctx, out.id, 'silent');
@@ -233,11 +236,12 @@ function runWaves(state: State, ctx: Ctx, level: LevelData, plan: MinutePlan): v
   const shares = plan.slots.map((s) => s.share);
   const growth = hpGrowth(data, level, now);
   let stopped = 0;
+  let count = bodies(state).length;
   while (own.acc >= 1) {
     own.acc -= 1;
     const at = owedSlot(shares, own.arrivals);
     const slot = plan.slots[at]!;
-    if (bodies(state).length >= capNow(state)) {
+    if (count >= ordinaryCap(state)) {
       // The cap stops the director: the budget it could not spawn becomes health (cap_toughness_convert).
       state.director.unspawned += 1;
       stopped += baseHp(data, slot.hpClass, 'regular') * growth;
@@ -246,6 +250,7 @@ function runWaves(state: State, ctx: Ctx, level: LevelData, plan: MinutePlan): v
     request(state, ctx, slot.body, 'regular', spawnPlace(state, ctx, bodyRadius(data, slot.hpClass, 'regular')), at);
     own.arrivals[at] = (own.arrivals[at] ?? 0) + 1;
     state.director.alive += 1;
+    count += 1;
   }
   state.director.owed = owedCounts(shares, own.arrivals);
   if (stopped > 0 && data.on('cap_toughness_convert')) {

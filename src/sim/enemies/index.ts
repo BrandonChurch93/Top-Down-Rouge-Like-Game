@@ -42,11 +42,16 @@ interface Ai {
   rallyHit: number;
   /** 1 for an event body that keeps the heading it was given (a stampede). */
   lane: number;
+  /** 1 while the crowd holds the body (the separation pushed it at the cap's full rate on the last tick). */
+  wait: number;
 }
 
 const aiOf = (e: Enemy): Ai => e.ai as unknown as Ai;
 
 const DAMAGE_CLASSES: readonly DamageClass[] = ['Graze', 'Hit', 'Heavy', 'Crushing'];
+
+/** The span of the separation grid's key: a count of cells no field reaches, no number of the game. */
+const GRID_SPAN = 2 ** 20;
 
 function dist(a: Vec, b: Vec): number {
   return Math.hypot(a.x - b.x, a.y - b.y);
@@ -242,6 +247,15 @@ function think(state: State, ctx: Ctx, e: Enemy, def: BodyDef, active: Map<strin
     ai.fy = e.vel.y / len;
   }
 
+  // A stand-in the weapons and the enemies agreed on (the contract holds no push): a weapon leaves the asked
+  // displacement in enemy.status.push {x, y, tick}; the body's owner applies it in its move and clears it.
+  // PICK (GAME-PLAN-build.md l.67 to l.77 give the distance, no time): the whole of it is applied in one tick.
+  const push = e.status['push'] as { x: number; y: number } | undefined;
+  if (push) {
+    e.pos = { x: e.pos.x + push.x, y: e.pos.y + push.y };
+    delete e.status['push'];
+  }
+
   if (tick < e.stunUntil) {
     // A freeze or a stun: it neither moves nor attacks, and its clocks stand (ENEMIES-elites.md l.20).
     ai.until += 1;
@@ -321,7 +335,7 @@ function think(state: State, ctx: Ctx, e: Enemy, def: BodyDef, active: Map<strin
   // Pursuit at the body's gait.
   const to = goal(state, e, def);
   const d = dist(e.pos, to);
-  const reach = speedOf(state, ctx, e, def) * dt;
+  const reach = ai.wait === 1 ? 0 : speedOf(state, ctx, e, def) * dt;
   if (d > 0) {
     const stepLen = Math.min(reach, d);
     const ux = (to.x - e.pos.x) / d;
@@ -347,35 +361,44 @@ function separate(ctx: Ctx, bodies: Enemy[]): void {
   let cell = 0;
   for (const e of bodies) cell = Math.max(cell, e.radius * 2 * factor);
   if (cell <= 0) return;
-  const grid = new Map<string, number[]>();
-  bodies.forEach((e, i) => {
-    const key = `${Math.floor(e.pos.x / cell)},${Math.floor(e.pos.y / cell)}`;
+  // A grid of cells as wide as the widest pair: a body meets only the bodies of its cell and the eight round it.
+  const n = bodies.length;
+  const xs = bodies.map((e) => e.pos.x);
+  const ys = bodies.map((e) => e.pos.y);
+  const rs = bodies.map((e) => e.radius);
+  const cxs = xs.map((x) => Math.floor(x / cell));
+  const cys = ys.map((y) => Math.floor(y / cell));
+  const grid = new Map<number, number[]>();
+  for (let i = 0; i < n; i++) {
+    const key = cxs[i]! * GRID_SPAN + cys[i]!;
     const list = grid.get(key);
     if (list) list.push(i);
     else grid.set(key, [i]);
-  });
-  const px = new Array<number>(bodies.length).fill(0);
-  const py = new Array<number>(bodies.length).fill(0);
-  bodies.forEach((a, i) => {
-    const cx = Math.floor(a.pos.x / cell);
-    const cy = Math.floor(a.pos.y / cell);
-    for (let gx = cx - 1; gx <= cx + 1; gx++) {
-      for (let gy = cy - 1; gy <= cy + 1; gy++) {
-        for (const j of grid.get(`${gx},${gy}`) ?? []) {
+  }
+  const px = new Array<number>(n).fill(0);
+  const py = new Array<number>(n).fill(0);
+  for (let i = 0; i < n; i++) {
+    const ax = xs[i]!;
+    const ay = ys[i]!;
+    for (let gx = cxs[i]! - 1; gx <= cxs[i]! + 1; gx++) {
+      for (let gy = cys[i]! - 1; gy <= cys[i]! + 1; gy++) {
+        const list = grid.get(gx * GRID_SPAN + gy);
+        if (!list) continue;
+        for (const j of list) {
           if (j <= i) continue;
-          const b = bodies[j]!;
-          const want = (a.radius + b.radius) * factor;
-          let dx = b.pos.x - a.pos.x;
-          let dy = b.pos.y - a.pos.y;
-          let d = Math.hypot(dx, dy);
+          const want = (rs[i]! + rs[j]!) * factor;
+          let dx = xs[j]! - ax;
+          let dy = ys[j]! - ay;
+          if (dx >= want || dx <= -want || dy >= want || dy <= -want) continue;
+          let d = Math.sqrt(dx * dx + dy * dy);
           if (d >= want) continue;
+          const half = (want - d) / 2;
           if (d === 0) {
             // Two bodies on one spot part along the line of their ids: no draw, the same every run.
             dx = 1;
             dy = 0;
             d = 1;
           }
-          const half = (want - Math.hypot(b.pos.x - a.pos.x, b.pos.y - a.pos.y)) / 2;
           px[i]! -= (dx / d) * half;
           py[i]! -= (dy / d) * half;
           px[j]! += (dx / d) * half;
@@ -383,14 +406,19 @@ function separate(ctx: Ctx, bodies: Enemy[]): void {
         }
       }
     }
-  });
-  bodies.forEach((e, i) => {
-    if (aiOf(e).st !== 'move') return;
+  }
+  for (let i = 0; i < n; i++) {
+    const e = bodies[i]!;
+    const ai = aiOf(e);
     const len = Math.hypot(px[i]!, py[i]!);
-    if (len === 0) return;
+    // PICK (BALANCE-feel.md l.248, "soft repulsion ... capped"): a body in pursuit that the crowd pushes at the
+    // cap's full rate is held by the crowd and does not close in on the next tick, so a crowd packs at the
+    // separation's distance and is not pressed into one spot.
+    ai.wait = len > most ? 1 : 0;
+    if (ai.st !== 'move' || len === 0) continue;
     const k = Math.min(len, most) / len;
     e.pos = { x: e.pos.x + px[i]! * k, y: e.pos.y + py[i]! * k };
-  });
+  }
 }
 
 function leave(state: State, e: Enemy): void {
@@ -471,7 +499,7 @@ export const enemies: EnemiesModule = {
       // PICK (ENEMIES-behaviours.md l.125): "alternating members by arrival order": the side follows the
       // body's id, which rises in arrival order.
       side: id % 2 === 0 ? 1 : -1,
-      slot: request.slot, far: -1, hz: -1, rallyUntil: 0, rallyBy: -1, rallyHit: 0, lane: 0,
+      slot: request.slot, far: -1, hz: -1, rallyUntil: 0, rallyBy: -1, rallyHit: 0, lane: 0, wait: 0,
     };
     const e = addEnemy(state, {
       body: request.body, role: def.role, hpClass: def.hpClass, form: request.form, owner: 'enemies',

@@ -160,9 +160,16 @@ function classRow(data: SimData, hpClass: string): { index: number; contact: Dam
 
 /** The speed of a gait in L a second: its share of the knight's riding speed (BALANCE.md, the speed classes). */
 export function gaitSpeed(data: SimData, gait: number): number {
-  const at = Math.min(Math.max(gait, 0), GAITS.length - 1);
-  return data.number(`speed_${lower(GAITS[at]!)}` as SettingName) * data.number('knight_ride_speed_L_s');
+  let speeds = gaitSpeeds.get(data);
+  if (!speeds) {
+    speeds = GAITS.map((g) => data.number(`speed_${lower(g)}` as SettingName) * data.number('knight_ride_speed_L_s'));
+    gaitSpeeds.set(data, speeds);
+  }
+  return speeds[Math.min(Math.max(gait, 0), GAITS.length - 1)]!;
 }
+
+/** The speeds of the gaits of a data set, kept once read: a copy of the data, no state of a run. */
+const gaitSpeeds = new WeakMap<SimData, number[]>();
 
 export function bodyDef(data: SimData, id: DataId, form: EnemyForm): BodyDef {
   let byKey = cache.get(data);

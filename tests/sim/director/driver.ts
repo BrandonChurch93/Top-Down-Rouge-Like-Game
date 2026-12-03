@@ -1,0 +1,80 @@
+// The bed of the director's tests: the loop of the rules (src/sim/loop/) with the two real modules of this
+// part and a stub for every other.
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { firstRideStart, stubModules } from '../../../src/sim/contract/index';
+import type { CapRowName, Enemy, Modules, RunStart, SimEvent, State } from '../../../src/sim/contract/index';
+import { createSim } from '../../../src/sim/loop/index';
+import type { Sim } from '../../../src/sim/loop/index';
+import { director } from '../../../src/sim/director/index';
+import { enemies } from '../../../src/sim/enemies/index';
+
+export const ROOT = join(import.meta.dirname, '..', '..', '..');
+
+/** A file of the repository as text. */
+export function text(...path: string[]): string {
+  return readFileSync(join(ROOT, ...path), 'utf8');
+}
+
+/** A seed of a test: any whole number, no number of the game. */
+export const SEED = 1;
+
+export interface BedOptions {
+  capRow?: CapRowName;
+  seed?: number;
+  start?: Partial<RunStart>;
+  modules?: Partial<Modules>;
+}
+
+export interface Bed {
+  sim: Sim;
+  state: State;
+  /** Every event sent so far. */
+  events: SimEvent[];
+  /** Run world ticks until the wave clock stands at `seconds`, or the run ends, or the wave clock stops. */
+  toWave(seconds: number, each?: (state: State) => void): void;
+  /** Run `n` steps. */
+  steps(n: number, each?: (state: State) => void): void;
+}
+
+export function makeBed(options: BedOptions = {}): Bed {
+  const modules: Modules = { ...stubModules(), enemies, director, ...options.modules };
+  const start: RunStart = { ...firstRideStart(), ...options.start };
+  const sim = createSim(start, options.seed ?? SEED, options.capRow ?? 'computer', modules);
+  const events: SimEvent[] = [];
+  const one = (each?: (state: State) => void): void => {
+    events.push(...sim.step().events);
+    each?.(sim.state);
+  };
+  return {
+    sim,
+    state: sim.state,
+    events,
+    toWave(seconds, each) {
+      const to = sim.ctx.ticks(seconds);
+      // The wave clock stands during a fight: a bound on the steps keeps a held clock from running for ever.
+      let left = (to - sim.state.clock.wave) * 2 + sim.ctx.ticks(sim.data.level(sim.state.meta.start.level).lengthS);
+      while (sim.state.clock.wave < to && sim.state.run.end === null && left-- > 0) one(each);
+    },
+    steps(n, each) {
+      for (let i = 0; i < n; i++) one(each);
+    },
+  };
+}
+
+/** The bodies the enemies module owns that are on the field. */
+export function mine(state: State): Enemy[] {
+  return state.enemies.filter((e) => e.owner === 'enemies' && !e.gone);
+}
+
+/** How far a body lies past the edge of the view; under 0 when some of it is inside. */
+export function pastEdge(state: State, e: Enemy): number {
+  return Math.max(Math.abs(e.pos.x - state.view.x) - state.view.w / 2 - e.radius, Math.abs(e.pos.y - state.view.y) - state.view.h / 2 - e.radius);
+}
+
+/** The middle value of a list of numbers. */
+export function median(values: number[]): number {
+  const sorted = [...values].sort((a, b) => a - b);
+  const mid = Math.floor(sorted.length / 2);
+  return sorted.length % 2 === 1 ? sorted[mid]! : (sorted[mid - 1]! + sorted[mid]!) / 2;
+}
