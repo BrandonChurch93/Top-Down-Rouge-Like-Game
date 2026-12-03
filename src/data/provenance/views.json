@@ -15167,6 +15167,505 @@
     "how": "the one line that opens with the setting and its word: the radius of each word in mm, pt and px on the device the line names",
     "line": 271
   },
+  "unlocks": {
+    "file": "game-plan/GAME-PLAN-catalogue.md",
+    "how": "the cell \"Opened by\" of each row of the tables of the store and of the mounts, read into parts by the one row of pipeline/unlocks.where.tsv whose pattern its words bear; a single purchase's charge is the setting named by the single's own name after its first word and the word of the charges",
+    "kinds": {
+      "achievement": {
+        "file": "pipeline/unlocks.where.tsv",
+        "line": 6,
+        "pattern": "<achievement>"
+      },
+      "found": {
+        "file": "pipeline/unlocks.where.tsv",
+        "line": 5,
+        "pattern": "Reveal in <land> level <n>"
+      },
+      "lord": {
+        "file": "pipeline/unlocks.where.tsv",
+        "line": 4,
+        "pattern": "First clear <land> level <n>"
+      },
+      "ownedFromStart": {
+        "file": "pipeline/unlocks.where.tsv",
+        "line": 2,
+        "pattern": "Owned from start"
+      },
+      "start": {
+        "file": "pipeline/unlocks.where.tsv",
+        "line": 3,
+        "pattern": "Start"
+      }
+    },
+    "line": 17,
+    "locks": {
+      "armour_ashen_citadel": {
+        "file": "game-plan/GAME-PLAN-catalogue.md",
+        "line": 42,
+        "whereLine": 4
+      },
+      "armour_blackwood_weald": {
+        "file": "game-plan/GAME-PLAN-catalogue.md",
+        "line": 38,
+        "whereLine": 4
+      },
+      "armour_blighted_mire": {
+        "file": "game-plan/GAME-PLAN-catalogue.md",
+        "line": 39,
+        "whereLine": 4
+      },
+      "armour_borderland_keep": {
+        "file": "game-plan/GAME-PLAN-catalogue.md",
+        "line": 37,
+        "whereLine": 4
+      },
+      "armour_crown_of_swords": {
+        "file": "game-plan/GAME-PLAN-catalogue.md",
+        "line": 50,
+        "whereLine": 6
+      },
+      "armour_crowned_marshal": {
+        "file": "game-plan/GAME-PLAN-catalogue.md",
+        "line": 51,
+        "whereLine": 6
+      },
+      "armour_default": {
+        "file": "game-plan/GAME-PLAN-catalogue.md",
+        "line": 36,
+        "whereLine": 2
+      },
+      "armour_dragonslayer": {
+        "file": "game-plan/GAME-PLAN-catalogue.md",
+        "line": 52,
+        "whereLine": 6
+      },
+      "armour_fae_court": {
+        "file": "game-plan/GAME-PLAN-catalogue.md",
+        "line": 43,
+        "whereLine": 4
+      },
+      "armour_frostpeak_pass": {
+        "file": "game-plan/GAME-PLAN-catalogue.md",
+        "line": 41,
+        "whereLine": 4
+      },
+      "armour_gravewarden": {
+        "file": "game-plan/GAME-PLAN-catalogue.md",
+        "line": 54,
+        "whereLine": 6
+      },
+      "armour_lion_knight": {
+        "file": "game-plan/GAME-PLAN-catalogue.md",
+        "line": 46,
+        "whereLine": 3
+      },
+      "armour_old_legion": {
+        "file": "game-plan/GAME-PLAN-catalogue.md",
+        "line": 48,
+        "whereLine": 3
+      },
+      "armour_raven_knight": {
+        "file": "game-plan/GAME-PLAN-catalogue.md",
+        "line": 47,
+        "whereLine": 3
+      },
+      "armour_scorched_wastes": {
+        "file": "game-plan/GAME-PLAN-catalogue.md",
+        "line": 40,
+        "whereLine": 4
+      },
+      "armour_sunward_paladin": {
+        "file": "game-plan/GAME-PLAN-catalogue.md",
+        "line": 53,
+        "whereLine": 6
+      },
+      "armour_tourney_champion": {
+        "file": "game-plan/GAME-PLAN-catalogue.md",
+        "line": 45,
+        "whereLine": 3
+      },
+      "armour_winged_helm": {
+        "file": "game-plan/GAME-PLAN-catalogue.md",
+        "line": 49,
+        "whereLine": 6
+      },
+      "armour_winged_lancer": {
+        "file": "game-plan/GAME-PLAN-catalogue.md",
+        "line": 44,
+        "whereLine": 4
+      },
+      "banner_black_raven": {
+        "file": "game-plan/GAME-PLAN-catalogue.md",
+        "line": 97,
+        "whereLine": 3
+      },
+      "banner_broad_oak": {
+        "file": "game-plan/GAME-PLAN-catalogue.md",
+        "line": 103,
+        "whereLine": 3
+      },
+      "banner_charging_boar": {
+        "file": "game-plan/GAME-PLAN-catalogue.md",
+        "line": 94,
+        "whereLine": 3
+      },
+      "banner_coiled_serpent": {
+        "file": "game-plan/GAME-PLAN-catalogue.md",
+        "line": 105,
+        "whereLine": 3
+      },
+      "banner_default": {
+        "file": "game-plan/GAME-PLAN-catalogue.md",
+        "line": 93,
+        "whereLine": 2
+      },
+      "banner_gold_key": {
+        "file": "game-plan/GAME-PLAN-catalogue.md",
+        "line": 101,
+        "whereLine": 3
+      },
+      "banner_golden_stag": {
+        "file": "game-plan/GAME-PLAN-catalogue.md",
+        "line": 98,
+        "whereLine": 3
+      },
+      "banner_silver_crescent": {
+        "file": "game-plan/GAME-PLAN-catalogue.md",
+        "line": 96,
+        "whereLine": 3
+      },
+      "banner_silver_wolf": {
+        "file": "game-plan/GAME-PLAN-catalogue.md",
+        "line": 99,
+        "whereLine": 3
+      },
+      "banner_smiths_anvil": {
+        "file": "game-plan/GAME-PLAN-catalogue.md",
+        "line": 102,
+        "whereLine": 3
+      },
+      "banner_upright_bear": {
+        "file": "game-plan/GAME-PLAN-catalogue.md",
+        "line": 100,
+        "whereLine": 3
+      },
+      "banner_white_horseshoe": {
+        "file": "game-plan/GAME-PLAN-catalogue.md",
+        "line": 104,
+        "whereLine": 3
+      },
+      "banner_white_tower": {
+        "file": "game-plan/GAME-PLAN-catalogue.md",
+        "line": 95,
+        "whereLine": 3
+      },
+      "card_frame_antler_bone": {
+        "file": "game-plan/GAME-PLAN-catalogue.md",
+        "line": 119,
+        "whereLine": 3
+      },
+      "card_frame_carved_oak": {
+        "file": "game-plan/GAME-PLAN-catalogue.md",
+        "line": 115,
+        "whereLine": 3
+      },
+      "card_frame_castle_stone": {
+        "file": "game-plan/GAME-PLAN-catalogue.md",
+        "line": 117,
+        "whereLine": 3
+      },
+      "card_frame_default": {
+        "file": "game-plan/GAME-PLAN-catalogue.md",
+        "line": 113,
+        "whereLine": 2
+      },
+      "card_frame_gold_filigree": {
+        "file": "game-plan/GAME-PLAN-catalogue.md",
+        "line": 116,
+        "whereLine": 3
+      },
+      "card_frame_riveted_iron": {
+        "file": "game-plan/GAME-PLAN-catalogue.md",
+        "line": 114,
+        "whereLine": 3
+      },
+      "card_frame_stitched_leather": {
+        "file": "game-plan/GAME-PLAN-catalogue.md",
+        "line": 118,
+        "whereLine": 3
+      },
+      "cinder_hatchets": {
+        "file": "game-plan/GAME-PLAN-catalogue.md",
+        "line": 25,
+        "whereLine": 5
+      },
+      "dye_azure_and_gold": {
+        "file": "game-plan/GAME-PLAN-catalogue.md",
+        "line": 69,
+        "whereLine": 3
+      },
+      "dye_black_and_white": {
+        "file": "game-plan/GAME-PLAN-catalogue.md",
+        "line": 78,
+        "whereLine": 3
+      },
+      "dye_blackened": {
+        "file": "game-plan/GAME-PLAN-catalogue.md",
+        "line": 75,
+        "whereLine": 3
+      },
+      "dye_blight": {
+        "file": "game-plan/GAME-PLAN-catalogue.md",
+        "line": 68,
+        "whereLine": 3
+      },
+      "dye_damascus_steel": {
+        "file": "game-plan/GAME-PLAN-catalogue.md",
+        "line": 80,
+        "whereLine": 3
+      },
+      "dye_default": {
+        "file": "game-plan/GAME-PLAN-catalogue.md",
+        "line": 62,
+        "whereLine": 2
+      },
+      "dye_fire": {
+        "file": "game-plan/GAME-PLAN-catalogue.md",
+        "line": 64,
+        "whereLine": 3
+      },
+      "dye_forest_green_and_silver": {
+        "file": "game-plan/GAME-PLAN-catalogue.md",
+        "line": 70,
+        "whereLine": 3
+      },
+      "dye_frost": {
+        "file": "game-plan/GAME-PLAN-catalogue.md",
+        "line": 65,
+        "whereLine": 3
+      },
+      "dye_galaxy": {
+        "file": "game-plan/GAME-PLAN-catalogue.md",
+        "line": 83,
+        "whereLine": 6
+      },
+      "dye_gilded": {
+        "file": "game-plan/GAME-PLAN-catalogue.md",
+        "line": 74,
+        "whereLine": 3
+      },
+      "dye_hammered_bronze": {
+        "file": "game-plan/GAME-PLAN-catalogue.md",
+        "line": 81,
+        "whereLine": 3
+      },
+      "dye_holy": {
+        "file": "game-plan/GAME-PLAN-catalogue.md",
+        "line": 67,
+        "whereLine": 3
+      },
+      "dye_many_coloured": {
+        "file": "game-plan/GAME-PLAN-catalogue.md",
+        "line": 84,
+        "whereLine": 6
+      },
+      "dye_obsidian_ember": {
+        "file": "game-plan/GAME-PLAN-catalogue.md",
+        "line": 85,
+        "whereLine": 6
+      },
+      "dye_pale_bone": {
+        "file": "game-plan/GAME-PLAN-catalogue.md",
+        "line": 76,
+        "whereLine": 3
+      },
+      "dye_royal_purple_and_silver": {
+        "file": "game-plan/GAME-PLAN-catalogue.md",
+        "line": 72,
+        "whereLine": 3
+      },
+      "dye_sand_and_turquoise": {
+        "file": "game-plan/GAME-PLAN-catalogue.md",
+        "line": 71,
+        "whereLine": 3
+      },
+      "dye_steel": {
+        "file": "game-plan/GAME-PLAN-catalogue.md",
+        "line": 63,
+        "whereLine": 3
+      },
+      "dye_storm": {
+        "file": "game-plan/GAME-PLAN-catalogue.md",
+        "line": 66,
+        "whereLine": 3
+      },
+      "dye_tarnished": {
+        "file": "game-plan/GAME-PLAN-catalogue.md",
+        "line": 73,
+        "whereLine": 3
+      },
+      "dye_verdigris_copper": {
+        "file": "game-plan/GAME-PLAN-catalogue.md",
+        "line": 79,
+        "whereLine": 3
+      },
+      "dye_weathered_stone": {
+        "file": "game-plan/GAME-PLAN-catalogue.md",
+        "line": 82,
+        "whereLine": 3
+      },
+      "dye_yellow_and_black": {
+        "file": "game-plan/GAME-PLAN-catalogue.md",
+        "line": 77,
+        "whereLine": 3
+      },
+      "greatsword": {
+        "file": "game-plan/GAME-PLAN-catalogue.md",
+        "line": 17,
+        "whereLine": 2
+      },
+      "horse_cloth_amber_steps": {
+        "file": "game-plan/GAME-PLAN-catalogue.md",
+        "line": 130,
+        "whereLine": 3
+      },
+      "horse_cloth_copper_lozenges": {
+        "file": "game-plan/GAME-PLAN-catalogue.md",
+        "line": 132,
+        "whereLine": 3
+      },
+      "horse_cloth_crimson_sunbursts": {
+        "file": "game-plan/GAME-PLAN-catalogue.md",
+        "line": 127,
+        "whereLine": 2
+      },
+      "horse_cloth_ivory_loops": {
+        "file": "game-plan/GAME-PLAN-catalogue.md",
+        "line": 131,
+        "whereLine": 3
+      },
+      "horse_cloth_midnight_chevrons": {
+        "file": "game-plan/GAME-PLAN-catalogue.md",
+        "line": 128,
+        "whereLine": 3
+      },
+      "horse_cloth_pine_leaves": {
+        "file": "game-plan/GAME-PLAN-catalogue.md",
+        "line": 129,
+        "whereLine": 3
+      },
+      "iron_snares": {
+        "file": "game-plan/GAME-PLAN-catalogue.md",
+        "line": 23,
+        "whereLine": 5
+      },
+      "knight_lance": {
+        "file": "game-plan/GAME-PLAN-catalogue.md",
+        "line": 18,
+        "whereLine": 3
+      },
+      "longbow": {
+        "file": "game-plan/GAME-PLAN-catalogue.md",
+        "line": 20,
+        "whereLine": 3
+      },
+      "mount_aurochs": {
+        "file": "game-plan/GAME-PLAN-catalogue.md",
+        "line": 145,
+        "whereLine": 4
+      },
+      "mount_destrier": {
+        "file": "game-plan/GAME-PLAN-catalogue.md",
+        "line": 142,
+        "whereLine": 3
+      },
+      "mount_giant_boar": {
+        "file": "game-plan/GAME-PLAN-catalogue.md",
+        "line": 143,
+        "whereLine": 4
+      },
+      "mount_gryphon": {
+        "file": "game-plan/GAME-PLAN-catalogue.md",
+        "line": 150,
+        "whereLine": 4
+      },
+      "mount_ninth": {
+        "file": "game-plan/GAME-PLAN-catalogue.md",
+        "line": 149,
+        "whereLine": 4
+      },
+      "mount_sabre_cat": {
+        "file": "game-plan/GAME-PLAN-catalogue.md",
+        "line": 146,
+        "whereLine": 4
+      },
+      "mount_war_bear": {
+        "file": "game-plan/GAME-PLAN-catalogue.md",
+        "line": 147,
+        "whereLine": 4
+      },
+      "mount_war_wolf": {
+        "file": "game-plan/GAME-PLAN-catalogue.md",
+        "line": 144,
+        "whereLine": 4
+      },
+      "mount_wingless_drake": {
+        "file": "game-plan/GAME-PLAN-catalogue.md",
+        "line": 148,
+        "whereLine": 4
+      },
+      "plague_mire": {
+        "file": "game-plan/GAME-PLAN-catalogue.md",
+        "line": 24,
+        "whereLine": 5
+      },
+      "pyre_nova": {
+        "file": "game-plan/GAME-PLAN-catalogue.md",
+        "line": 21,
+        "whereLine": 5
+      },
+      "rime_glaive": {
+        "file": "game-plan/GAME-PLAN-catalogue.md",
+        "line": 26,
+        "whereLine": 5
+      },
+      "rune_stones": {
+        "file": "game-plan/GAME-PLAN-catalogue.md",
+        "line": 22,
+        "whereLine": 5
+      },
+      "saints_ray": {
+        "file": "game-plan/GAME-PLAN-catalogue.md",
+        "line": 27,
+        "whereLine": 5
+      },
+      "spiked_flail": {
+        "file": "game-plan/GAME-PLAN-catalogue.md",
+        "line": 19,
+        "whereLine": 3
+      },
+      "storm_falcons": {
+        "file": "game-plan/GAME-PLAN-catalogue.md",
+        "line": 28,
+        "whereLine": 5
+      }
+    },
+    "singles": {
+      "single_chest_redraw": {
+        "file": "game-plan/BALANCE.md",
+        "line": 119
+      },
+      "single_extra_reroll": {
+        "file": "game-plan/BALANCE.md",
+        "line": 118
+      },
+      "single_revive": {
+        "file": "game-plan/BALANCE.md",
+        "line": 117
+      }
+    },
+    "where": "pipeline/unlocks.where.tsv"
+  },
   "warChestOdds": {
     "file": "game-plan/BALANCE.md",
     "how": "the setting's text: the items of a chest and the odds of each, a percent as a share of the whole",

@@ -27,6 +27,7 @@ import { readEliteTrimNumbers, EliteTrimNumberError } from './elitetrimnumbers.m
 import { readBestiaryWords, BestiaryWordError } from './bestiarywords.mjs';
 import { readBestiaryClasses, BestiaryClassError } from './bestiaryclasses.mjs';
 import { readRunnerLands, RunnerLandError } from './runnerlands.mjs';
+import { readUnlocks, UnlockError } from './unlocks.mjs';
 import { readRelics } from './relics.mjs';
 import { readRelicCardLines, readFieldNumberSizes } from './extras.mjs';
 import { readOwnTables } from './owntables.mjs';
@@ -360,6 +361,20 @@ export function buildData(root, opt = {}) {
     views.names = Object.keys(views.values).sort(cmp);
     return r;
   })();
+  // What opens each entry of the store and each mount, in parts, and the charge of each single purchase
+  // (views.unlocks), by the rows of pipeline/unlocks.where.tsv.
+  const unlocks = (() => {
+    const unlocksWhere = 'pipeline/unlocks.where.tsv';
+    let r;
+    try {
+      r = readUnlocks(ownTables.values.tables, ownTables.provenance, levels.values.lands, settings, { path: unlocksWhere, text: fs.readFileSync(path.join(root, unlocksWhere), 'utf8') });
+    } catch (e) { if (e instanceof UnlockError) throw new BuildError(e.message); throw e; }
+    views.values.unlocks = r.value;
+    views.provenance.unlocks = r.provenance;
+    views.counts.views++;
+    views.names = Object.keys(views.values).sort(cmp);
+    return r;
+  })();
   // The attack cards under one shape: form, ground mark and the shared measures of every enemy card, kit card
   // and boss card (the count M9 must equal).
   const marksWhere = 'pipeline/marks.where.tsv', attackCardsWhere = 'pipeline/attack-cards.where.tsv';
@@ -632,5 +647,6 @@ export function buildData(root, opt = {}) {
   counts.bestiaryWords = bestiaryWords.counts;
   counts.bestiaryClasses = bestiaryClasses.counts;
   counts.runnerLands = runnerLands.counts;
+  counts.unlocks = unlocks.counts;
   return { files, manifest, counts, notParsed, overrides, disagreements, settings, settingsProv, viewOfSetting, groundMarks: { path: 'pipeline/GROUND-MARKS.tsv', text: groundMarks.text, rows: groundMarks.rows } };
 }
