@@ -90,6 +90,8 @@ MEASURED beside it: `node pipeline/art/pack.mjs --out /tmp/floor4/packtry` wrote
 
 Since a red rev is never mailed (the lead's word of 2:08 AM MT), FLOOR 4 goes to the lead as a blocker with this fact, not as a green rev.
 
+Marks, MEASURED 6:26 AM MT: `cd /tmp/gate && node tools/marks.mjs --rev 384112f16e5f3231dd652480ee9434942bd83520` (the gate's tool of origin/agent/gate 16a06c64): PASS, 105 pictures read (95 named by a row of ASSETS.md, 10 with no row), 105 with a block, 0 with none, 0 not read. The rev after it changes this report alone.
+
 ## 4:50 AM MT, Dec 3: FLOOR 3 (floor pass 3: the base in one layer, the wear as paths, the slabs); holds main 4d7e88cd (T26)
 
 Ordered by the lead at 2:37 AM MT and again at 4:34 AM MT. Two takes, both kept (decals take 5, earth take 7); no take of the base (the lead's word of 4:34 AM MT). Whether generated pictures may ship in the game that is sold is open until Brandon names the account's plan.
