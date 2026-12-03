@@ -107,13 +107,18 @@ try {
     const number = (key) => { const v = settings[key]?.value; if (typeof v !== 'number') throw new Error(`src/data/settings.json has no number "${key}"`); return v; };
     const ring = number('boss_arena_radius_L');
     const fodder = number('enemy_fodder_body_radius_L');
+    const views = JSON.parse(readFileSync(at('src/data/views.json'), 'utf8'));
+    const prose = (key) => { const v = JSON.stringify(views).match(new RegExp(`"${key}":\\{[^}]*"value":([0-9.eE+-]+)`)); if (!v) throw new Error(`src/data/views.json has no number "${key}"`); return Number(v[1]); };
+    // Half way up the wall's rise, and half way down the band's fade.
+    const RISE_AFTER_S = prose('boss_arena_wall_rises_s') / 2;
+    const FADE_AFTER_S = prose('boss_arena_band_fades_s') / 2;
     const facts = [];
     for (const name of typeof a.windows === 'string' ? a.windows.split(',') : Object.keys(plan.windows)) {
       const w = plan.windows[name];
       const cap = number(w.heightPx > w.widthPx ? 'boss_camera_phone_portrait_max_zoom_out' : 'boss_camera_max_zoom_out');
       const p = await open(w.widthPx, w.heightPx);
       await p.page.evaluate(([r, s, d]) => { window.sceneDev.startRun(r, s); window.sceneDev.pointScale(d); }, ['computer', typeof a.seed === 'string' ? Number(a.seed) : 1, w.deviceScale]);
-      for (const [label, stop, seconds] of [['warning', 'bossWarning', 1], ['wall', 'ring', 4]]) {
+      for (const [label, stop, seconds] of [['warning', 'bossWarning', 1], ['rise', 'locked', RISE_AFTER_S], ['wall', 'ring', 4], ['fade', 'bossDead', FADE_AFTER_S]]) {
         const got = await p.page.evaluate(([st, sec]) => window.sceneDev.rideTo(st, sec), [stop, seconds]);
         if (got.end !== 'reached') { failed = true; console.error(`scene camera: ${name}: the stop ${label} was not reached (${got.end})`); break; }
         for (const zoom of cap > 1 ? [1, cap] : [1]) {

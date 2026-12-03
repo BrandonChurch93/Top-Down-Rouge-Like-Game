@@ -70,7 +70,7 @@ function startRun(row: string, seed: number): { view: { w: number; h: number } }
  * Ride the run on to a stop: `seconds` of the rules' world clock, or the first boss's ring locked,
  * `seconds` more of the fight, and then the first tick with a hit shape of the boss on the ground. The scene is ticked with every step's events, as the app ticks it.
  */
-function rideTo(stop: 'clock' | 'ring' | 'rally' | 'helpers' | 'eventRing' | 'ambush' | 'bossWarning', seconds: number): Record<string, number | string | boolean> {
+function rideTo(stop: 'clock' | 'ring' | 'rally' | 'helpers' | 'eventRing' | 'ambush' | 'bossWarning' | 'locked' | 'bossDead', seconds: number): Record<string, number | string | boolean> {
   if (!run) throw new Error('No run is started: call sceneDev.startRun first');
   const sim = run;
   const hz = settingNumber('sim_step_hz');
@@ -79,7 +79,19 @@ function rideTo(stop: 'clock' | 'ring' | 'rally' | 'helpers' | 'eventRing' | 'am
   let lockedAt = -1;
   let helpersAt = -1;
   let warnedAt = -1;
+  let deadAt = -1;
+  const killsAtStart = sim.state.stats.bossKillTicks.length;
   const until = (state: State): boolean => {
+    if (stop === 'locked') {
+      // `seconds` after the ring locked, whatever stands on the ground: the wall's rise.
+      if (lockedAt < 0 && state.boss?.ring?.locked) lockedAt = state.clock.tick;
+      return lockedAt >= 0 && state.clock.tick >= lockedAt + seconds * hz;
+    }
+    if (stop === 'bossDead') {
+      // `seconds` after a boss's death (the count of the rules' kills grew): the band's fade.
+      if (deadAt < 0 && state.stats.bossKillTicks.length > killsAtStart) deadAt = state.clock.tick;
+      return deadAt >= 0 && state.clock.tick >= deadAt + seconds * hz;
+    }
     if (stop === 'bossWarning') {
       // The boss's warning (the ring not yet locked), `seconds` after its first tick.
       if (warnedAt < 0 && state.boss?.stage === 'warning') warnedAt = state.clock.tick;
