@@ -4,6 +4,7 @@
 // WeaponDef; index.ts lists them in registry.ts.
 //
 // No number of the game is typed here: every one is a setting read by name.
+import { atan2, cos, hypot, sin } from '../../core/math';
 import { settings } from '../../data/index';
 import type { Setting, SettingName } from '../../data/index';
 import type { Ctx, DataId, Derived, Enemy, Json, JsonObject, Slot, State, Tick, Vec } from '../contract/index';
@@ -177,7 +178,7 @@ export function aimable(state: State): Enemy[] {
 }
 
 export function dist(a: Vec, b: Vec): number {
-  return Math.hypot(a.x - b.x, a.y - b.y);
+  return hypot(a.x - b.x, a.y - b.y);
 }
 
 /** The order of the ties: nearer, then older on the field, then the lower id. */
@@ -258,12 +259,12 @@ export function wrap(a: number): number {
 export interface Body { pos: Vec; hurtRadius: number }
 
 export function inCircle(e: Body, x: number, y: number, r: number): boolean {
-  return Math.hypot(e.pos.x - x, e.pos.y - y) <= r + e.hurtRadius;
+  return hypot(e.pos.x - x, e.pos.y - y) <= r + e.hurtRadius;
 }
 
 /** A band between two radii round a point (a growing ring, a ball's path). */
 export function inRing(e: Body, x: number, y: number, rInner: number, rOuter: number): boolean {
-  const d = Math.hypot(e.pos.x - x, e.pos.y - y);
+  const d = hypot(e.pos.x - x, e.pos.y - y);
   return d <= rOuter + e.hurtRadius && d >= rInner - e.hurtRadius;
 }
 
@@ -272,7 +273,7 @@ function segDist(px: number, py: number, x0: number, y0: number, x1: number, y1:
   const dy = y1 - y0;
   const len2 = dx * dx + dy * dy;
   const t = len2 === 0 ? 0 : Math.max(0, Math.min(1, ((px - x0) * dx + (py - y0) * dy) / len2));
-  return Math.hypot(px - (x0 + t * dx), py - (y0 + t * dy));
+  return hypot(px - (x0 + t * dx), py - (y0 + t * dy));
 }
 
 /** A lane or a swept shot: the segment from one point to another, with a half-width. */
@@ -284,14 +285,14 @@ export function inCapsule(e: Body, x0: number, y0: number, x1: number, y1: numbe
 export function inSector(e: Body, x: number, y: number, r: number, from: number, to: number): boolean {
   const dx = e.pos.x - x;
   const dy = e.pos.y - y;
-  const d = Math.hypot(dx, dy);
+  const d = hypot(dx, dy);
   if (d > r + e.hurtRadius) return false;
   if (to - from >= TURN || d <= e.hurtRadius) return true;
   const mid = (from + to) / 2;
   const half = (to - from) / 2;
-  if (Math.abs(wrap(Math.atan2(dy, dx) - mid)) <= half) return true;
+  if (Math.abs(wrap(atan2(dy, dx) - mid)) <= half) return true;
   // The centre lies outside the two edges: the body is touched if its hurt circle reaches an edge.
-  const edge = (a: number) => segDist(e.pos.x, e.pos.y, x, y, x + Math.cos(a) * r, y + Math.sin(a) * r) <= e.hurtRadius;
+  const edge = (a: number) => segDist(e.pos.x, e.pos.y, x, y, x + cos(a) * r, y + sin(a) * r) <= e.hurtRadius;
   return edge(from) || edge(to);
 }
 
@@ -651,12 +652,12 @@ export function push(f: Fire, e: Enemy, from: Vec, distance: number): void {
   const d = Math.max(-cap, Math.min(cap, distance * share));
   const dx = e.pos.x - from.x;
   const dy = e.pos.y - from.y;
-  const len = Math.hypot(dx, dy);
+  const len = hypot(dx, dy);
   if (len === 0) return;
   const s = bag(e);
   const asked = { x: (dx / len) * d, y: (dy / len) * d, tick: f.now };
   // Same tick: the longest request stands (BLD l.77).
-  if (s.push && s.push.tick === f.now && Math.hypot(s.push.x, s.push.y) >= Math.abs(d)) return;
+  if (s.push && s.push.tick === f.now && hypot(s.push.x, s.push.y) >= Math.abs(d)) return;
   s.push = asked;
 }
 

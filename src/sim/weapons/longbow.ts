@@ -3,6 +3,7 @@
 // (Bow of the Long Winter): three arrows, one at each of the three nearest, a bonus on big targets, and its
 // hits Freeze outright. Everything of the build counts: Quiver adds arrows at quiver_extra_hit_share,
 // Fletching speed and pierce, Area the arrow's size (not its range).
+import { hypot } from '../../core/math';
 import { stepSeconds } from '../contract/index';
 import type { Json, Vec } from '../contract/index';
 import { addChill, aimable, animScale, byNearThenOld, cycle, foes, freeze, hit, inCapsule, isBig, nearestFirst, num, ownList, ownNumber, periodS, row, rowFlag, rowHas, strikeProps } from './frame';
@@ -29,7 +30,7 @@ function loose(f: Fire, arrows: Arrow[]): void {
   for (let i = 0; i < count; i++) {
     const t = targets[i] ?? targets[0]!;
     const aim: Vec = { x: t.pos.x - at.x, y: t.pos.y - at.y };
-    const len = Math.hypot(aim.x, aim.y);
+    const len = hypot(aim.x, aim.y);
     // A foe on the knight himself: the arrow leaves on the facing.
     const dx = len === 0 ? f.state.rider.facing : aim.x / len;
     const dy = len === 0 ? 0 : aim.y / len;
