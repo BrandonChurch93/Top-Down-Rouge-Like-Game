@@ -14,7 +14,7 @@ import type { LayoutElement, LayoutFile } from '../../src/ui/layouts';
 import { FAMILIES, referenceSize, textScales } from '../../src/ui/window-rule';
 import type { Family } from '../../src/ui/window-rule';
 import { words } from '../../src/ui/words';
-import { chestOfFive, fiveWithOverflow, overflowChest, warChest } from '../sim/chests/fixtures';
+import { chestOfFive, fiveWithOverflow, noRankChest, overflowChest, warChest } from '../sim/chests/fixtures';
 
 /** One of a count; the first of a list. */
 const ONE = 1;
@@ -187,13 +187,14 @@ describe('The overflow\'s note', () => {
 
   it('a chest where no position gives a rank shows no row, and the note alone in the cards\' place', () => {
     for (const redraw of [false, true]) {
-      const ride = chestOfFive('summary', redraw);
+      // The chest as the rules roll it on a build with no rank left to give: every place of gold, Redraw's charge kept.
+      const ride = noRankChest('summary', redraw);
       const state = ride.sim.state;
       const paid = settingNumber('chest_overflow_gold');
-      // The places as the rules lay them where nothing ranks: every one of gold (the chests' agent's mail, Dec 2).
-      ride.overlay.places = ride.overlay.places.map(() => ({ kind: 'gold' as const, item: null, rank: 0, gold: paid }));
-      // Where nothing ranks the rules take no Redraw; here its charge is spent, so the dim one shows with its reason.
-      state.charges.redraw = 0;
+      expect(ride.overlay.places.map((p) => p.kind)).toEqual(ride.overlay.places.map(() => 'gold'));
+      expect(spareGold(ride.overlay)).toBe(paid * ride.overlay.places.length);
+      // Where nothing ranks the rules take no Redraw: the dim one shows, with the reason that nothing can be redrawn.
+      if (redraw) expect(redrawDim(state, ride.overlay)).toBe(REDRAW_DIM_NONE);
       const note = words(KEY_OVERFLOW, { amount: count(credited(state, paid * ride.overlay.places.length)) });
       every((family, scale, label) => {
         const page = laid(state, family, scale);
