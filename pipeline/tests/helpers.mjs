@@ -11,6 +11,21 @@ export const OVERRIDES = path.join(ROOT, CONFIG.plan.overrides);
 export const MODEL = path.join(ROOT, CONFIG.plan.model);
 export const CHECKS = ['settings', 'build', 'catalogue', 'feel', 'weapons'];
 
+const recordTexts = new Map();
+/** A file of the planning record: from the tree, or from the plan commit when this clone does not hold it (as the build reads it). */
+export function recordText(file) {
+  if (!recordTexts.has(file)) {
+    const p = path.join(ROOT, file);
+    if (fs.existsSync(p)) recordTexts.set(file, fs.readFileSync(p, 'utf8'));
+    else {
+      const r = spawnSync('git', ['show', `${CONFIG.plan.commit}:${file}`], { cwd: ROOT, encoding: 'utf8', maxBuffer: 1 << 28, env: { ...process.env, GIT_TERMINAL_PROMPT: '0' } });
+      if (r.status !== 0) throw new Error(`${file} is not in this clone and git show ${CONFIG.plan.commit}:${file} failed: ${r.stderr}`);
+      recordTexts.set(file, r.stdout);
+    }
+  }
+  return recordTexts.get(file);
+}
+
 export const loadData = (name) => JSON.parse(fs.readFileSync(path.join(DATA, name), 'utf8'));
 export const tmpDir = (tag) => fs.mkdtempSync(path.join(os.tmpdir(), `${CONFIG.slug}-${tag}-`));
 

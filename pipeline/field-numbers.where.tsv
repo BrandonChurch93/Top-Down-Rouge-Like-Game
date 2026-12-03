@@ -1,0 +1,3 @@
+name	plan_file	role_column	role	grows_column	grows
+plain	research/round7/compose/dk/README.md	type role	hud	grows with Text size	no
+big	research/round7/compose/dk/README.md	type role	mark	grows with Text size	no
