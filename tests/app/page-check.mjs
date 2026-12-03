@@ -5,7 +5,7 @@
 // With `bound` each moment is also opened as the road shows it (window.game.openLive: its binder's content laid
 // over the file, its controls live), with a still named `...--bound`: a binder's work, not the file as composed.
 // It reads the game through window.game (src/contracts/game.ts) and nothing inner.
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, writeFileSync } from 'node:fs';
 import { ensureBuilt, launch, serveDist } from '../../tools/browser.mjs';
 import { at, config } from '../../tools/lib.mjs';
 
@@ -19,6 +19,9 @@ const { browser } = await launch({});
 let bad = 0;
 const say = (ok, text) => { if (!ok) bad += 1; console.log(`page-check: ${ok ? 'PASS' : 'FAIL'}  ${text}`); };
 const out = at('out', 'work', 'screens');
+// The packs of the painted world the built site holds (a folder of dist/assets with a pack.json); none: stand-ins.
+const packsAt = at('dist', 'assets');
+const packs = existsSync(packsAt) ? readdirSync(packsAt).filter((d) => existsSync(`${packsAt}/${d}/pack.json`)) : [];
 if (stills) mkdirSync(out, { recursive: true });
 
 async function still(page, name) {
@@ -69,7 +72,9 @@ try {
       if (b.fault || b.screen.id !== id) say(false, `${name}: ${m} bound: ${JSON.stringify(b).slice(0, 200)}`);
       await still(page, `${name}--${id}--${moment}--bound`);
     }
-    say(shown > 0 || only === 'live', `${name}: ${shown} screen moments shown by id and moment`);
+    // A screen composed for some windows only (remap_keys: the computer and the iPad) has no moment here: a NOTE.
+    if (only !== null && only !== 'live' && !moments.some((m) => m.startsWith(only))) console.log(`page-check: NOTE  ${name}: no layout of ${only} for this window`);
+    else say(shown > 0 || only === 'live', `${name}: ${shown} screen moments shown by id and moment`);
 
     // From the Title of a first launch to a hand, by the screens, on what the registry holds.
     const hand = await page.evaluate(async () => {
@@ -97,7 +102,7 @@ try {
     });
     say(told.seen.length > 1 && told.seen.every(([asked, got]) => asked === got) && told.seen.at(-1)[1] === told.first, `${name}: the scene is told each change of the graphics quality: ${JSON.stringify(told)}`);
     // The level's land was entered before its scene was drawn; with no pack on disk it answers false and the scene shows its stand-ins.
-    say(!hand.fault && hand.world.level === hand.level && hand.world.entering === false && hand.world.faults.length === 0, `${name}: the painted world in the run: ${JSON.stringify(hand.world)}`);
+    say(!hand.fault && hand.world.level === hand.level && hand.world.entering === false && hand.world.faults.length === 0 && (hand.world.painted || packs.length === 0), `${name}: the painted world in the run: ${JSON.stringify(hand.world)}; packs of the built site [${packs.join(', ')}]`);
     await still(page, `${name}--live--hand`);
 
     // The run's own screens, bound to the run (stills only): the HUD after a pick, Pause on both tabs, the
