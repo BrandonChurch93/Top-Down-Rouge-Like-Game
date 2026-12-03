@@ -3,7 +3,7 @@
 // walk in, its walk up, a reset through a break), and no card of the lords of lands 5 to 8 marches. Where
 // that file moves, this one is to be copied again.
 //
-// The march's step (game-plan/ENEMIES-lords.md l.840, "March and stop"; game-plan/SOUND.md D009, D026, D043,
+// The march's step (game-plan/ENEMIES-lords.md l.838 to l.840, "March and stop"; game-plan/SOUND.md D009, D026, D043,
 // D061: "one sound on each weight transfer"): the moment `step` of bossBeat, said at each weight transfer of a
 // lord who marches, the step's length apart whatever his speed. The step's length is the setting
 // lord_march_step_L; the plan's own sentence is read again here. No number of the game is typed here.

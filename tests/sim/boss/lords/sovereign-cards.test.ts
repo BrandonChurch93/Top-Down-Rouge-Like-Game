@@ -240,7 +240,7 @@ describe('F3 Glacier Draws In', () => {
     expect(rims(f)).toHaveLength(0);
     expect(f.state.boss!.open).toBe(false);
     expect(lasts(f)).toBe(f.ctx.ticks(recoveryS!));
-    // "No damage for being late" (l.413): nothing of it ever hurt.
+    // "No damage for being late" (l.414): nothing of it ever hurt.
     expect(hazards(f)).toHaveLength(0);
     expect(events(f, 'riderHit')).toHaveLength(0);
     toTell(f, 'F4', () => rideTo(f, ring));
@@ -872,7 +872,7 @@ describe('F6 Avalanche Gate', () => {
     expect(hazards(f)).toHaveLength(0);
     expect(f.state.boss!.open).toBe(true);
     expect(lasts(f)).toBe(f.ctx.ticks(open!));
-    // "no rim adjustment in the reduced ring" (l.442).
+    // "no rim adjustment in the reduced ring" (l.444).
     expect(ringOf(f).r).toBe(rim);
   });
 

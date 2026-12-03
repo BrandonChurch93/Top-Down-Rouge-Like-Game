@@ -26,7 +26,7 @@ export interface LordCase {
   answer?: (f: LordFixture, o: LordOwn, body: Enemy) => Vec | null;
   /**
    * Where the rider is put on every tick of the loop tests, in place of `inRange` (asked by the second lords'
-   * agent, Dec 3, 2026, 2:47 AM MT, for a lord whose table row assumes a reference line: l.764 "except G2 uses
+   * agent, Dec 3, 2026, 2:47 AM MT, for a lord whose table row assumes a reference line: l.765 "except G2 uses
    * an 8 L reference line"). Without one: `inRange`.
    */
   stand?: (f: LordFixture) => void;

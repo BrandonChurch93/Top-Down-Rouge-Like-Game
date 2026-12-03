@@ -1,5 +1,78 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J DV21: the giants' range and the Breakers' names by the data's names; LA7's strip named a stand-in (Dec 3, 2026, 11:10 AM MT)
+
+Branch agent/boss, 954f7e11, 1eb0d897, 21d439d7 and this report's commit on it. Holds main 2b954df4 (T31, with DV21 abb56015). A rule
+mover in name only: src/sim/boss/kit.ts and src/sim/boss/index.ts (lungeHolds), with their tests; no fight
+plays differently (the values read are the same range the code held before). src/data/MANIFEST.json is not
+moved. The order: the lead's mail of 8:48 AM MT ("Read the near ends by those names once T31 lands, where
+your code holds the numbers itself").
+
+### What is built
+
+- kit.ts, giantCutIn and giantRam: the When's range at giant size is read by the data's own names of it,
+  `proseNumber('giant_cut_in_from_L')`, `proseNumber('giant_cut_in_to_L')`, `proseNumber('giant_ram_from_L')`
+  and `proseNumber('giant_ram_to_L')`, not from the regulars' rows (`enemyCardNumber(.., 'When', 'from_L')`,
+  which hold the regulars' near ends).
+- index.ts, lungeHolds: the near end is read again (`away < c.fromL || away > c.toL`), since the value read
+  is now the data's override; before, the code left the kit's near end unread (addendum 010, rule 1, held in
+  the code itself). The comment says so.
+- giant-flanker.test.ts and giant-charger.test.ts, one new test each: the kit's two ends equal the data's
+  four names; the data's near end is no near end; the Cut-in / the Ram opens with the rider nearer than the
+  regular's near end; and a control on a fixture of its own, whose kit is handed the touch as its near end,
+  does not open it there (so the near end the frame reads is the kit's, not a number of its own).
+- breaker.test.ts, one new test: every Breaker the data names a signature for (`views.bossSignatures`,
+  `bossSignature(id)`) has one built, of the data's name, one a land, and the body the land's fights show is
+  the one the data names it for. The signatures' names in my files stay words of the code (they are keys of
+  the frame, not numbers); the test holds them to the data.
+
+- breaker-la7.ts, the header alone (no code): the floor the Quake's pieces leave clear inside the strip is
+  named A STAND-IN (the manager's BUILD-30, point 3; the lead's ruling of 10:41 AM MT: no switch now, played
+  in trials under that name, never shown to Brandon as land 7's Quake before the hole's flip). The line that
+  said the picture reads the strip from fight.own is gone (the lead's ruling of 9:30 AM MT).
+
+### The stand-in, in one place (BUILD-30, point 3)
+
+- What it is: the strip the signature itself holds (`lee`: who is inside it, the tantrum) is the card's full
+  `boggart.lee_width_L`; the floor the tell's and the strike's sector pieces leave clear inside it is
+  narrower beside the stone, 1.608 to 1.782 L at its narrowest (the readings of breaker-la7.test.ts at
+  154a53aa), since a sector cannot cut a straight strip. LA7-gloaming-glade.md l.53 ("never narrower than")
+  and l.56 do not allow that: it is a stand-in until the contract holds a band less a straight strip (the
+  hole: CONTRACT 3C lays the type, the flip rides a later cut) and the frame lays that in place of the pieces.
+- The ivory edge lines (l.53): none is drawn today, round either strip. MEASURED: `git grep -n -E
+  "breaker\.la7|STANDING_STONE|standingStone|\blee\b|lee_width" <rev> -- src ':!src/sim' ':!src/data'
+  ':!src/packs' ':!src/ui/layouts' | wc -l` gives 0 on main 261d92f5, on agent/scene-28 f0608389 and on
+  agent/scene-29 e4e3f7fd. The edges the eye gets are the danger-drawn edges of the sector pieces, which
+  bound the narrower floor. The lines ride the hole's form.
+- The switch (the strip off in the game, the stand-in reached by its tests alone): drawn, about 45 minutes,
+  NOT built; the lead orders it only if a picture of land 7's Quake must go out before the flip.
+
+### MEASURED
+
+- `nice -n 15 npx vitest run tests/sim/boss tests/sim/integration tests/sim/director tests/sound tests/bots
+  tests/capture tests/scenes tests/engine-math.test.ts tests/no-clock.test.ts` at 21d439d7 in a second
+  worktree: 207 files passed; 3,148 passed, 0 failed, 39 skipped, 11 todo. `npx tsc --noEmit -p .` 0.
+  `node tools/plan-values.mjs --check` 0. `npm run build` 0 (dist 2,782 files). The whole `npm test` is NOT
+  run by me (the trial's).
+- giant-flanker.test.ts and giant-charger.test.ts: 43 passed. The data's values, read through the names:
+  Cut-in 0 to 2.4 L, Ram 0 to 4.5 L; the regulars' near ends, by the rows, 1.05 and 1.65 L.
+- Mutants (`python3 /tmp/mutants_dv21.py`, the two giant files): 5 of 5 red: the near end read by nothing
+  (2 tests red); the Cut-in's near end the row's (4); the Ram's near end the row's (4); the Cut-in's far end
+  the Ram's (2); the Ram's far end the Cut-in's (9). Run at 21d439d7. By hand, on the local branch before the
+  bring-over: a Breaker signature of another name than the
+  data's ("Standing Stones"): the new test of breaker.test.ts red.
+
+### PICKS
+
+None new, none gone.
+
+### NOT DONE, NOT TESTED
+
+- `bossSignature(id)` is read by the test alone: no code of mine chose a signature by a number or a name the
+  data holds (the frame finds a land's signature by its land).
+- The signatures of the other five roles (J2's, L1's) are not held to the data's names by this test.
+- Rule 10 (addendum 012): built and measured on a local branch over DV22, not pushed; it waits for T32 on main.
+
 ## J LA7 EDGE: a strike's piece ends a rounding short of the kit's gap (Dec 3, 2026, 10:10 AM MT)
 
 Branch agent/boss, 154a53aa and this report's commit on it. Holds main 261d92f5. A rule mover:
