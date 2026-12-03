@@ -2,6 +2,7 @@
 // the stages of a card, the bearing to the rider, the count of a card's attacks in progress. No rule of a
 // card stands here and no number of the game.
 import { atan2, hypot } from '../../core/math';
+import { sharedStatus } from '../contract/index';
 import type { Ctx, DamageClass, Enemy, Hazard, JsonObject, Shape, State, Vec } from '../contract/index';
 import type { CardKeys, CardStage, Host } from './frame';
 import { rosterBody } from './bodies';
@@ -70,6 +71,12 @@ export function enter(state: State, ctx: Ctx, e: Enemy, st: CardStage, seconds: 
 /** True on the tick the stage under way ends. */
 export function over(state: State, e: Enemy): boolean {
   return state.clock.tick >= keysOf(e).until;
+}
+
+/** True while a root holds the body (SharedStatus.rootUntil; the weapons write it). */
+export function rooted(state: State, e: Enemy): boolean {
+  const until = sharedStatus(e).rootUntil;
+  return until !== undefined && state.clock.tick < until;
 }
 
 /** Lock the bearing of an attack and turn the body to it. */

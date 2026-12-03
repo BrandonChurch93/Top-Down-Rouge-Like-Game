@@ -4,8 +4,7 @@
     "bySource": {
       "app": 61,
       "app+rules": 9,
-      "contract3": 922,
-      "rules": 344,
+      "rules": 1266,
       "scene": 20
     },
     "byTrigger": {
@@ -105,7 +104,7 @@
       "weaponFired": 81
     },
     "cues": 1356,
-    "lines": 2183,
+    "lines": 2190,
     "loose": 124,
     "mapMemberRows": 2650,
     "mapRows": 4248,
@@ -6022,13 +6021,13 @@
     ],
     "D011": [
       {
-        "key": "Castellan Vane|first",
+        "key": "Castellan Vane|2",
         "trigger": "lordPhase"
       }
     ],
     "D012": [
       {
-        "key": "Castellan Vane|second",
+        "key": "Castellan Vane|3",
         "trigger": "lordPhase"
       }
     ],
@@ -6124,13 +6123,13 @@
     ],
     "D028": [
       {
-        "key": "The Horned Warden|first",
+        "key": "The Horned Warden|2",
         "trigger": "lordPhase"
       }
     ],
     "D029": [
       {
-        "key": "The Horned Warden|second",
+        "key": "The Horned Warden|3",
         "trigger": "lordPhase"
       }
     ],
@@ -6226,13 +6225,13 @@
     ],
     "D045": [
       {
-        "key": "The Drowned Baron|first",
+        "key": "The Drowned Baron|2",
         "trigger": "lordPhase"
       }
     ],
     "D046": [
       {
-        "key": "The Drowned Baron|second",
+        "key": "The Drowned Baron|3",
         "trigger": "lordPhase"
       }
     ],
@@ -6334,13 +6333,13 @@
     ],
     "D063": [
       {
-        "key": "Pharaoh of Dust|first",
+        "key": "Pharaoh of Dust|2",
         "trigger": "lordPhase"
       }
     ],
     "D064": [
       {
-        "key": "Pharaoh of Dust|second",
+        "key": "Pharaoh of Dust|3",
         "trigger": "lordPhase"
       }
     ],
@@ -6454,13 +6453,13 @@
     ],
     "D083": [
       {
-        "key": "The Winter Sovereign|first",
+        "key": "The Winter Sovereign|2",
         "trigger": "lordPhase"
       }
     ],
     "D084": [
       {
-        "key": "The Winter Sovereign|second",
+        "key": "The Winter Sovereign|3",
         "trigger": "lordPhase"
       }
     ],
@@ -6580,13 +6579,13 @@
     ],
     "D104": [
       {
-        "key": "The Ashen Monarch|first",
+        "key": "The Ashen Monarch|2",
         "trigger": "lordPhase"
       }
     ],
     "D105": [
       {
-        "key": "The Ashen Monarch|second",
+        "key": "The Ashen Monarch|3",
         "trigger": "lordPhase"
       }
     ],
@@ -6700,13 +6699,13 @@
     ],
     "D124": [
       {
-        "key": "The Gloaming Queen|first",
+        "key": "The Gloaming Queen|2",
         "trigger": "lordPhase"
       }
     ],
     "D125": [
       {
-        "key": "The Gloaming Queen|second",
+        "key": "The Gloaming Queen|3",
         "trigger": "lordPhase"
       }
     ],
@@ -6826,13 +6825,13 @@
     ],
     "D145": [
       {
-        "key": "The Dawn Archon|first",
+        "key": "The Dawn Archon|2",
         "trigger": "lordPhase"
       }
     ],
     "D146": [
       {
-        "key": "The Dawn Archon|second",
+        "key": "The Dawn Archon|3",
         "trigger": "lordPhase"
       }
     ],
@@ -8672,7 +8671,35 @@
     ],
     "E066": [
       {
-        "key": "",
+        "key": "enemy_la1_brigand_crossbowman",
+        "trigger": "hazardEnded"
+      },
+      {
+        "key": "enemy_la2_thorn_archer",
+        "trigger": "hazardEnded"
+      },
+      {
+        "key": "enemy_la3_venom_toad",
+        "trigger": "hazardEnded"
+      },
+      {
+        "key": "enemy_la4_sun_cult_archer",
+        "trigger": "hazardEnded"
+      },
+      {
+        "key": "enemy_la5_rime_javelineer",
+        "trigger": "hazardEnded"
+      },
+      {
+        "key": "enemy_la6_cinder_acolyte",
+        "trigger": "hazardEnded"
+      },
+      {
+        "key": "enemy_la7_will_o_wisp",
+        "trigger": "hazardEnded"
+      },
+      {
+        "key": "enemy_la8_choir_cantor",
         "trigger": "hazardEnded"
       }
     ],
@@ -11452,91 +11479,91 @@
     ],
     "X007": [
       {
-        "key": "emberhooves|fire",
+        "key": "mutation_fire_ember_hooves|fire",
         "trigger": "weaponFired"
       }
     ],
     "X008": [
       {
-        "key": "blazinghooves|fire",
+        "key": "mutation_fire_blazing_hooves|fire",
         "trigger": "weaponFired"
       }
     ],
     "X009": [
       {
-        "key": "scorchedearth|fire",
+        "key": "mutation_fire_scorched_earth|fire",
         "trigger": "weaponFired"
       }
     ],
     "X010": [
       {
-        "key": "staticcharge|fire",
+        "key": "mutation_storm_static_charge|fire",
         "trigger": "weaponFired"
       }
     ],
     "X011": [
       {
-        "key": "stormcrest|fire",
+        "key": "mutation_storm_stormcrest|fire",
         "trigger": "weaponFired"
       }
     ],
     "X012": [
       {
-        "key": "livinglightning|fire",
+        "key": "mutation_storm_living_lightning|fire",
         "trigger": "weaponFired"
       }
     ],
     "X013": [
       {
-        "key": "forgedplate|fire",
+        "key": "mutation_steel_forged_plate|fire",
         "trigger": "weaponFired"
       }
     ],
     "X014": [
       {
-        "key": "warbarding|fire",
+        "key": "mutation_steel_war_barding|fire",
         "trigger": "weaponFired"
       }
     ],
     "X015": [
       {
-        "key": "ironclad|fire",
+        "key": "mutation_steel_ironclad|fire",
         "trigger": "weaponFired"
       }
     ],
     "X016": [
       {
-        "key": "blightveins|fire",
+        "key": "mutation_blight_blight_veins|fire",
         "trigger": "weaponFired"
       }
     ],
     "X017": [
       {
-        "key": "plaguehide|fire",
+        "key": "mutation_blight_plague_hide|fire",
         "trigger": "weaponFired"
       }
     ],
     "X018": [
       {
-        "key": "blightborn|fire",
+        "key": "mutation_blight_blightborn|fire",
         "trigger": "weaponFired"
       }
     ],
     "X019": [
       {
-        "key": "frostbreath|fire",
+        "key": "mutation_frost_frost_breath|fire",
         "trigger": "weaponFired"
       }
     ],
     "X020": [
       {
-        "key": "rimehorns|fire",
+        "key": "mutation_frost_rime_horns|fire",
         "trigger": "weaponFired"
       }
     ],
     "X021": [
       {
-        "key": "wintercrown|fire",
+        "key": "mutation_frost_winter_crown|fire",
         "trigger": "weaponFired"
       }
     ],
@@ -11548,13 +11575,13 @@
     ],
     "X023": [
       {
-        "key": "wingsoflight|fire",
+        "key": "mutation_holy_wings_of_light|fire",
         "trigger": "weaponFired"
       }
     ],
     "X024": [
       {
-        "key": "radiantglory|fire",
+        "key": "mutation_holy_radiant_glory|fire",
         "trigger": "weaponFired"
       }
     ]
@@ -11972,94 +11999,112 @@
       "source": "rules"
     },
     {
-      "key": "weapon|beat",
+      "event": "weaponFired",
+      "key": "weapon|beat (a mutation line: the id of its stage)",
       "name": "weaponFired",
-      "source": "contract3"
+      "source": "rules"
     },
     {
+      "event": "statusLaid",
       "key": "status",
       "name": "statusLaid",
-      "source": "contract3"
+      "source": "rules"
     },
     {
+      "event": "attackBeat",
       "key": "body|attack|beat",
       "name": "attackBeat",
-      "source": "contract3"
+      "source": "rules"
     },
     {
+      "event": "riderMoved",
       "key": "moving or stopped",
       "name": "riderMoved",
-      "source": "contract3"
+      "source": "rules"
     },
     {
+      "event": "riderMoved",
       "key": "mount",
       "name": "riderMoved.mount",
-      "source": "contract3"
+      "source": "rules"
     },
     {
+      "event": "riderTurned",
       "key": "",
       "name": "riderTurned",
-      "source": "contract3"
+      "source": "rules"
     },
     {
+      "event": "riderBumped",
       "key": "small, heavy or boss",
       "name": "riderBumped",
-      "source": "contract3"
+      "source": "rules"
     },
     {
+      "event": "riderBumped",
       "key": "land",
       "name": "riderBumped.land",
-      "source": "contract3"
+      "source": "rules"
     },
     {
+      "event": "enemyBeat",
       "key": "body|beat",
       "name": "enemyBeat",
-      "source": "contract3"
+      "source": "rules"
     },
     {
-      "key": "",
+      "event": "hazardEnded",
+      "key": "body",
       "name": "hazardEnded",
-      "source": "contract3"
+      "source": "rules"
     },
     {
+      "event": "propBroken",
       "key": "",
       "name": "propBroken",
-      "source": "contract3"
+      "source": "rules"
     },
     {
+      "event": "itemDropped",
       "key": "kind",
       "name": "itemDropped",
-      "source": "contract3"
+      "source": "rules"
     },
     {
+      "event": "freezeEnded",
       "key": "",
       "name": "freezeEnded",
-      "source": "contract3"
+      "source": "rules"
     },
     {
+      "event": "auraEnded",
       "key": "",
       "name": "auraEnded",
-      "source": "contract3"
+      "source": "rules"
     },
     {
-      "key": "size",
+      "event": "pickupCollected",
+      "key": "large",
       "name": "pickupCollected.size",
-      "source": "contract3"
+      "source": "rules"
     },
     {
+      "event": "eliteArrived",
       "key": "",
       "name": "eliteArrived.veteran",
-      "source": "contract3"
+      "source": "rules"
     },
     {
+      "event": "bossWarning",
       "key": "",
       "name": "bossWarning.dread",
-      "source": "contract3"
+      "source": "rules"
     },
     {
+      "event": "bossBeat",
       "key": "body|moment",
       "name": "bossBeat",
-      "source": "contract3"
+      "source": "rules"
     },
     {
       "key": "beat",
@@ -12082,14 +12127,16 @@
       "source": "contract3"
     },
     {
+      "event": "lordPhase",
       "key": "card|phase",
       "name": "lordPhase",
-      "source": "contract3"
+      "source": "rules"
     },
     {
+      "event": "lordKilled",
       "key": "card",
       "name": "lordKilled",
-      "source": "contract3"
+      "source": "rules"
     },
     {
       "key": "body|moment",
@@ -12097,34 +12144,40 @@
       "source": "contract3"
     },
     {
+      "event": "weaponFired",
       "key": "weapon",
       "name": "weaponFired.last",
-      "source": "contract3"
+      "source": "rules"
     },
     {
+      "event": "ringFell",
       "key": "",
       "name": "ringFell",
-      "source": "contract3"
+      "source": "rules"
     },
     {
+      "event": "bossEscaped",
       "key": "card",
       "name": "bossEscaped",
-      "source": "contract3"
+      "source": "rules"
     },
     {
+      "event": "bossWarning",
       "key": "card",
       "name": "bossWarning.lord",
-      "source": "contract3"
+      "source": "rules"
     },
     {
+      "event": "ringLocked",
       "key": "card",
       "name": "ringLocked.lord",
-      "source": "contract3"
+      "source": "rules"
     },
     {
+      "event": "hazardEnded",
       "key": "body|attack",
       "name": "hazardEnded.owner",
-      "source": "contract3"
+      "source": "rules"
     },
     {
       "key": "",

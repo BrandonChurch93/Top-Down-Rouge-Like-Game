@@ -82,8 +82,12 @@ export interface Host {
    * stops it, 1 when the way is clear. It moves nothing: a card asks it of a lane before it commits.
    */
   way(e: Enemy, dx: number, dy: number): number;
-  /** A rally: link the targets to `by` until the tick; `speedOnly` leaves their next Graze as it is. */
-  link(by: Enemy, targets: Enemy[], until: Tick, speedOnly: boolean): void;
+  /**
+   * A rally: link the targets to `by` until the tick; `speedOnly` leaves their next Graze as it is.
+   * `pushCap`, where the rally's card names one (ENEMIES-elites.md l.45, `CaptainBraceKnockback`): the most of
+   * a push a linked body that is no elite takes while the link lasts; the hand reads it from its card.
+   */
+  link(by: Enemy, targets: Enemy[], until: Tick, speedOnly: boolean, pushCap?: number): void;
   /** End every link `by` holds; with `targets`, its links to those bodies alone (a body that leaves a zone). */
   unlink(by: Enemy, targets?: readonly Enemy[]): void;
   /**
@@ -140,6 +144,12 @@ export interface Hand {
    * reserved place for both", ENEMIES-behaviours.md l.92, l.216, l.451, l.477).
    */
   keeps?(state: State, ctx: Ctx, e: Enemy): boolean;
+  /**
+   * True while no push moves a body of this hand that is no elite: the tell of a card whose body stays planted
+   * for it, and the travel of an authored strike (ENEMIES-behaviours.md l.28, l.36). Asked only of a body in
+   * its tell or its strike; a hand that says nothing takes every push as before.
+   */
+  planted?(e: Enemy): boolean;
   /**
    * This hand says `host.free` itself for the places its bodies took by `host.place`: the module gives such a
    * place back only when the body is gone.
