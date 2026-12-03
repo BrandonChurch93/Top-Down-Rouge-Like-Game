@@ -3,6 +3,49 @@
 Every claim is MEASURED (run by F: the command and the number), STATED (read, not run) or UNKNOWN.
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
+## SCENE 29 rev 5, a report-only rev: the page ride's end, the event Gargoyle Hound's Cut-in (written Dec 3, 12:01 PM MT)
+
+No code moved since a261e413. This closes the "NOT DONE at this writing" of the section below.
+
+MEASURED: `node out/work/scene/p5/strikes.mjs wide 3 still none 5 28000` in a worktree of main 34a176cf
+(`dist/` built there from 34a176cf), 11:18 to 11:59 AM MT, exit 0. LA1.1, seed 5, the no-upgrades rider kept
+alive, never steering, the wide window (1920 x 1080), every third step pictured: 28,403 steps, world tick
+28,000, 9,336 pictures drawn and checked, 0 faults, 0 page errors. Facts:
+`out/work/scene/p5/34a176cf/P5-FACTS-wide-still-none-5.json` (4e976b76b4ed), git-ignored.
+
+The strikes of the ride, each counted by the rules' own state at every step (strikes; with a tell before
+it; without; ticks of the tell; with a mark on the floor in the tell):
+
+| Body, form, card | Strikes | With tell | Without | Tell, ticks | Floor mark in the tell |
+|---|---|---|---|---|---|
+| Boar Raider, regular, Hook | 58 | 58 | 0 | 42 | 0 |
+| Gargoyle Hound, regular, Cut-in | 120 | 120 | 0 | 44 | 0 |
+| Ironclad Captain, Shield-Wall Rally | 6 | 6 | 0 | 54 | 6 |
+| Ironclad Captain, Heavy Cleave | 7 | 7 | 0 | 57 | 7 |
+| Boar Raider, ELITE, Raking Pair | 2 | 2 | 0 | 46 | 2 |
+| Boar Raider, EVENT, Hook | 2 | 2 | 0 | 42 | 0 |
+| Giant Boar Raider, Giant Hook | 6 | 6 | 0 | 54 to 66 | 6 |
+| Giant Boar Raider, G1 (War Cry) | 2 | 2 | 0 | 54 to 66 | 2 |
+| Gargoyle Hound, elite, Crossing Pair | 3 | 3 | 0 | 51 | 3 |
+| Gargoyle Hound, EVENT, Cut-in | 1 | 1 | 0 | 44 | 0 |
+
+No helper struck in this ride (helpers are born at tick 18673; the helper's Hook is shown by the probe of
+the section below, seed 20261202). So of the four the lead named: three by the page ride, one by the probe.
+
+The event Gargoyle Hound's Cut-in (id 3586, tell 27527 to 27571, strike 27571 to 27587), 400 percent:
+- `out/work/scene/p5/34a176cf/crops/p5-wide-tick27563-tell_enemy_la1_gargoyle_hound_event_Cut_in_Pack_Flanker-400pct.png`
+  (043b57c4ffc5). SEEN: two Gargoyle Hounds at the knight's left on the grass, among blue gems, a flask and
+  coins. The upper one, at the crop's centre (the event body), lies flat and stretched, head toward the
+  knight: the pose of the tell. The lower one runs. NO mark on the floor. The tell is seen as a pose alone,
+  about 55 px long on the page; nothing tells an event Hound from a regular one.
+- `...tick27571-strike_...-400pct.png` (dfdc7fc80f05). SEEN: the same Hound in a leaping pose, legs out; a
+  small cream dot under its hind legs (the strike's hazard, a capsule of radius 0.047 L with no `mark`,
+  painted as a danger mark of that size); the other Hound has run on to the right; a burst of fire and
+  sparks at the knight's cape (a weapon's, not the Hound's).
+  FAULT seen, the same as the event Boar Raider's: the strike paints a mark it never showed in its tell. In
+  this ride the live hazards with no hazard of the tell before them: Hook 22 and Cut-in 121 of the pictured
+  steps (the facts file, `lives`).
+
 ## SCENE 29 rev 5: no hazard with an effect under a danger look (the look `neutral`); the holy line with the ground looks (R69); BUILD-24's strikes on main's built page; the four owed (written Dec 3, 11:47 AM MT)
 
 Branch `agent/scene-29`. `src/data/MANIFEST.json` not moved by me. Code commit 1136d635; then the merge of
