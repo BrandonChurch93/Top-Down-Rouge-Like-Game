@@ -9500,6 +9500,42 @@
               "line": 351
             }
           },
+          "ridgeCap": {
+            "card": "Obsidian Lance-Charge, Obsidian Scarab-Guard",
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "as ridgeCap of the card \"Obsidian Lance-Charge, Obsidian Scarab-Guard\": the plan's words at the group of the pattern /`LandRule.SandRidgesCap` \\((\\w+) on L/",
+            "line": 243,
+            "read": "Obsidian Lance-Charge, Obsidian Scarab-Guard|=ridgeCap",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 375
+            }
+          },
+          "ridgeCapLater": {
+            "card": "Obsidian Lance-Charge, Obsidian Scarab-Guard",
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "as ridgeCapLater of the card \"Obsidian Lance-Charge, Obsidian Scarab-Guard\": the plan's words at the group of the pattern /`LandRule.SandRidgesCap` \\(\\w+ on L\\w+ to L\\w+, (\\w+) on L/",
+            "line": 243,
+            "read": "Obsidian Lance-Charge, Obsidian Scarab-Guard|=ridgeCapLater",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 376
+            }
+          },
+          "ridgeCapLaterFromLevel": {
+            "card": "Obsidian Lance-Charge, Obsidian Scarab-Guard",
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "as ridgeCapLaterFromLevel of the card \"Obsidian Lance-Charge, Obsidian Scarab-Guard\": the plan's words at the group of the pattern /`LandRule.SandRidgesCap` \\(\\w+ on L\\w+ to L\\w+, \\w+ on L(\\w+) to L/",
+            "line": 243,
+            "read": "Obsidian Lance-Charge, Obsidian Scarab-Guard|=ridgeCapLaterFromLevel",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 377
+            }
+          },
           "ridgeDeep_L": {
             "field": "Strike",
             "file": "game-plan/ENEMIES-elites.md",
@@ -10050,6 +10086,39 @@
             "where": {
               "file": "pipeline/elite-numbers.where.tsv",
               "line": 342
+            }
+          },
+          "ridgeCap": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /`LandRule.SandRidgesCap` \\((\\w+) on L/",
+            "line": 243,
+            "read": "Strike/`LandRule.SandRidgesCap` \\((\\w+) on L/",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 372
+            }
+          },
+          "ridgeCapLater": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /`LandRule.SandRidgesCap` \\(\\w+ on L\\w+ to L\\w+, (\\w+) on L/",
+            "line": 243,
+            "read": "Strike/`LandRule.SandRidgesCap` \\(\\w+ on L\\w+ to L\\w+, (\\w+) on L/",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 373
+            }
+          },
+          "ridgeCapLaterFromLevel": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /`LandRule.SandRidgesCap` \\(\\w+ on L\\w+ to L\\w+, \\w+ on L(\\w+) to L/",
+            "line": 243,
+            "read": "Strike/`LandRule.SandRidgesCap` \\(\\w+ on L\\w+ to L\\w+, \\w+ on L(\\w+) to L/",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 374
             }
           },
           "ridgeDeep_L": {
@@ -10880,6 +10949,39 @@
               "line": 34
             }
           },
+          "snagCap": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /`LandRule.BriarSnagsCap` \\((\\w+) on L/",
+            "line": 111,
+            "read": "Strike/`LandRule.BriarSnagsCap` \\((\\w+) on L/",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 378
+            }
+          },
+          "snagCapLater": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /`LandRule.BriarSnagsCap` \\(\\w+ on L\\w+ to L\\w+, (\\w+) on L/",
+            "line": 111,
+            "read": "Strike/`LandRule.BriarSnagsCap` \\(\\w+ on L\\w+ to L\\w+, (\\w+) on L/",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 379
+            }
+          },
+          "snagCapLaterFromLevel": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /`LandRule.BriarSnagsCap` \\(\\w+ on L\\w+ to L\\w+, \\w+ on L(\\w+) to L/",
+            "line": 111,
+            "read": "Strike/`LandRule.BriarSnagsCap` \\(\\w+ on L\\w+ to L\\w+, \\w+ on L(\\w+) to L/",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 380
+            }
+          },
           "snagDiameter_L": {
             "field": "Strike",
             "file": "game-plan/ENEMIES-elites.md",
@@ -11303,13 +11405,13 @@
       }
     },
     "counts": {
-      "byCard": 0,
+      "byCard": 3,
       "byName": 207,
-      "byPattern": 55,
+      "byPattern": 61,
       "byPlace": 82,
       "byWords": 26,
       "cards": 30,
-      "numbers": 370
+      "numbers": 379
     },
     "file": "game-plan/ENEMIES-elites.md",
     "how": "the cards of the where file: each key by its read (a named measure, a place among the field's measures, or the plan's words before the number)",
@@ -11502,6 +11604,1157 @@
         "line": 317
       }
     ]
+  },
+  "eliteTrimNumbers": {
+    "elites": {
+      "Alpha Dire Wolf": {
+        "card": "Triple Briar Lunge, Alpha Dire Wolf",
+        "class": {
+          "field": "Changes",
+          "file": "game-plan/ENEMIES-elites.md",
+          "how": "the one damage class the Changes write as \"<Class> once\" (views.eliteTrims.strikeClasses)",
+          "line": 115
+        },
+        "file": "game-plan/ENEMIES-elites.md",
+        "line": 115,
+        "names": {
+          "trimLaneWidth_L": {
+            "field": "Changes",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /L by ([\\d.]+) L FX/",
+            "line": 115,
+            "read": "Changes/L by ([\\d.]+) L FX/",
+            "where": {
+              "file": "pipeline/elite-trims.where.tsv",
+              "line": 17
+            }
+          },
+          "trimReach_L": {
+            "field": "Changes",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /fourth ([\\d.]+) L by/",
+            "line": 115,
+            "read": "Changes/fourth ([\\d.]+) L by/",
+            "where": {
+              "file": "pipeline/elite-trims.where.tsv",
+              "line": 16
+            }
+          },
+          "trimRecovery_s": {
+            "field": "Changes",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /the ([\\d.]+) s final Recovery/",
+            "line": 115,
+            "read": "Changes/the ([\\d.]+) s final Recovery/",
+            "where": {
+              "file": "pipeline/elite-trims.where.tsv",
+              "line": 19
+            }
+          },
+          "trimSettle_s": {
+            "field": "Changes",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /'s ([\\d.]+) s pivot settle/",
+            "line": 115,
+            "read": "Changes/'s ([\\d.]+) s pivot settle/",
+            "where": {
+              "file": "pipeline/elite-trims.where.tsv",
+              "line": 14
+            }
+          },
+          "trimTell_s": {
+            "field": "Changes",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /fresh ([\\d.]+) s tell/",
+            "line": 115,
+            "read": "Changes/fresh ([\\d.]+) s tell/",
+            "where": {
+              "file": "pipeline/elite-trims.where.tsv",
+              "line": 18
+            }
+          },
+          "trimWithin_L": {
+            "field": "Changes",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /remains within ([\\d.]+) L/",
+            "line": 115,
+            "read": "Changes/remains within ([\\d.]+) L/",
+            "where": {
+              "file": "pipeline/elite-trims.where.tsv",
+              "line": 15
+            }
+          }
+        }
+      },
+      "Armillary Countess": {
+        "card": "Fairy Ring Snare, Armillary Countess",
+        "class": {
+          "field": "Changes",
+          "file": "game-plan/ENEMIES-elites.md",
+          "how": "the plan's class word at the group of the pattern /active (\\w+) pulse/",
+          "line": 479,
+          "read": "Changes/active (\\w+) pulse/",
+          "where": {
+            "file": "pipeline/elite-trims.where.tsv",
+            "line": 87
+          }
+        },
+        "file": "game-plan/ENEMIES-elites.md",
+        "line": 479,
+        "names": {
+          "trimAfter_s": {
+            "field": "Changes",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /([\\d.]+) s after S/",
+            "line": 479,
+            "read": "Changes/([\\d.]+) s after S/",
+            "where": {
+              "file": "pipeline/elite-trims.where.tsv",
+              "line": 71
+            }
+          },
+          "trimFade_s": {
+            "field": "Changes",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /\\(([\\d.]+) s dissolve/",
+            "line": 479,
+            "read": "Changes/\\(([\\d.]+) s dissolve/",
+            "where": {
+              "file": "pipeline/elite-trims.where.tsv",
+              "line": 76
+            }
+          },
+          "trimInner_L": {
+            "field": "Changes",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /ring from ([\\d.]+) L to/",
+            "line": 479,
+            "read": "Changes/ring from ([\\d.]+) L to/",
+            "where": {
+              "file": "pipeline/elite-trims.where.tsv",
+              "line": 72
+            }
+          },
+          "trimOuter_L": {
+            "field": "Changes",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /L to ([\\d.]+) L radius/",
+            "line": 479,
+            "read": "Changes/L to ([\\d.]+) L radius/",
+            "where": {
+              "file": "pipeline/elite-trims.where.tsv",
+              "line": 73
+            }
+          },
+          "trimStrike_s": {
+            "field": "Changes",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /\\(([\\d.]+) s active/",
+            "line": 479,
+            "read": "Changes/\\(([\\d.]+) s active/",
+            "where": {
+              "file": "pipeline/elite-trims.where.tsv",
+              "line": 75
+            }
+          },
+          "trimTell_s": {
+            "field": "Changes",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /with a ([\\d.]+) s tell/",
+            "line": 479,
+            "read": "Changes/with a ([\\d.]+) s tell/",
+            "where": {
+              "file": "pipeline/elite-trims.where.tsv",
+              "line": 74
+            }
+          }
+        }
+      },
+      "Bile-Belly Troll": {
+        "card": "Belly Belch, Bile-Belly Troll",
+        "class": {
+          "field": "Changes",
+          "file": "game-plan/ENEMIES-elites.md",
+          "how": "the one damage class the Changes write as \"<Class> once\" (views.eliteTrims.strikeClasses)",
+          "line": 192
+        },
+        "file": "game-plan/ENEMIES-elites.md",
+        "line": 192,
+        "names": {
+          "poolDiameter_L": {
+            "field": "Changes",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /\\(([\\d.]+) L diameter/",
+            "line": 192,
+            "read": "Changes/\\(([\\d.]+) L diameter/",
+            "where": {
+              "file": "pipeline/elite-trims.where.tsv",
+              "line": 27
+            }
+          },
+          "poolEscapeGap_L": {
+            "field": "Changes",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /`EscapeGap` ([\\d.]+) L/",
+            "line": 192,
+            "read": "Changes/`EscapeGap` ([\\d.]+) L/",
+            "where": {
+              "file": "pipeline/elite-trims.where.tsv",
+              "line": 31
+            }
+          },
+          "poolLive_s": {
+            "field": "Changes",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /live ([\\d.]+) s/",
+            "line": 192,
+            "read": "Changes/live ([\\d.]+) s/",
+            "where": {
+              "file": "pipeline/elite-trims.where.tsv",
+              "line": 29
+            }
+          },
+          "poolSiteRest_s": {
+            "field": "Changes",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /`LandRule.SiteRest` ([\\d.]+) s/",
+            "line": 192,
+            "read": "Changes/`LandRule.SiteRest` ([\\d.]+) s/",
+            "where": {
+              "file": "pipeline/elite-trims.where.tsv",
+              "line": 30
+            }
+          },
+          "poolTell_s": {
+            "field": "Changes",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /, ([\\d.]+) s tell/",
+            "line": 192,
+            "read": "Changes/, ([\\d.]+) s tell/",
+            "where": {
+              "file": "pipeline/elite-trims.where.tsv",
+              "line": 28
+            }
+          },
+          "trimFlank_deg": {
+            "field": "Changes",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /\\(([\\d.]+) degrees left and right/",
+            "line": 192,
+            "read": "Changes/\\(([\\d.]+) degrees left and right/",
+            "where": {
+              "file": "pipeline/elite-trims.where.tsv",
+              "line": 25
+            }
+          },
+          "trimPools": {
+            "field": "Changes",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /up to `min\\(([\\d.]+), /",
+            "line": 192,
+            "read": "Changes/up to `min\\(([\\d.]+), /",
+            "where": {
+              "file": "pipeline/elite-trims.where.tsv",
+              "line": 24
+            }
+          },
+          "trimRing_L": {
+            "field": "Changes",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /flanks of the ([\\d.]+) L ring edge/",
+            "line": 192,
+            "read": "Changes/flanks of the ([\\d.]+) L ring edge/",
+            "where": {
+              "file": "pipeline/elite-trims.where.tsv",
+              "line": 26
+            }
+          }
+        }
+      },
+      "Blizzard Caller": {
+        "card": "Crystal Hail Fan, Blizzard Caller",
+        "class": {
+          "field": "Changes",
+          "file": "game-plan/ENEMIES-elites.md",
+          "how": "the one damage class the Changes write as \"<Class> once\" (views.eliteTrims.strikeClasses)",
+          "line": 345
+        },
+        "file": "game-plan/ENEMIES-elites.md",
+        "line": 345,
+        "names": {
+          "trimWave1Rays": {
+            "field": "Changes",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /fires the ([\\d.]+) alternating rays/",
+            "line": 345,
+            "read": "Changes/fires the ([\\d.]+) alternating rays/",
+            "where": {
+              "file": "pipeline/elite-trims.where.tsv",
+              "line": 50
+            }
+          },
+          "trimWave1Step_deg": {
+            "field": "Changes",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /and \\+([\\d.]+) degrees\\) on a/",
+            "line": 345,
+            "read": "Changes/and \\+([\\d.]+) degrees\\) on a/",
+            "where": {
+              "file": "pipeline/elite-trims.where.tsv",
+              "line": 51
+            }
+          },
+          "trimWave1Tell_s": {
+            "field": "Changes",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /on a ([\\d.]+) s tell/",
+            "line": 345,
+            "read": "Changes/on a ([\\d.]+) s tell/",
+            "where": {
+              "file": "pipeline/elite-trims.where.tsv",
+              "line": 52
+            }
+          },
+          "trimWave2After_s": {
+            "field": "Changes",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /([\\d.]+) s after Wave/",
+            "line": 345,
+            "read": "Changes/([\\d.]+) s after Wave/",
+            "where": {
+              "file": "pipeline/elite-trims.where.tsv",
+              "line": 53
+            }
+          },
+          "trimWave2Rays": {
+            "field": "Changes",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /on the ([\\d.]+) exact complementary/",
+            "line": 345,
+            "read": "Changes/on the ([\\d.]+) exact complementary/",
+            "where": {
+              "file": "pipeline/elite-trims.where.tsv",
+              "line": 54
+            }
+          },
+          "trimWave2Release_s": {
+            "field": "Changes",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /releasing ([\\d.]+) s post/",
+            "line": 345,
+            "read": "Changes/releasing ([\\d.]+) s post/",
+            "where": {
+              "file": "pipeline/elite-trims.where.tsv",
+              "line": 57
+            }
+          },
+          "trimWave2Step_deg": {
+            "field": "Changes",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /and \\+([\\d.]+) degrees\\) per/",
+            "line": 345,
+            "read": "Changes/and \\+([\\d.]+) degrees\\) per/",
+            "where": {
+              "file": "pipeline/elite-trims.where.tsv",
+              "line": 55
+            }
+          },
+          "trimWave2Tell_s": {
+            "field": "Changes",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /its fresh ([\\d.]+) s tell/",
+            "line": 345,
+            "read": "Changes/its fresh ([\\d.]+) s tell/",
+            "where": {
+              "file": "pipeline/elite-trims.where.tsv",
+              "line": 56
+            }
+          }
+        }
+      },
+      "Brimstone Warlock": {
+        "card": "Tri-Orb Barrage, Brimstone Warlock",
+        "class": {
+          "field": "Changes",
+          "file": "game-plan/ENEMIES-elites.md",
+          "how": "the one damage class the Changes write as \"<Class> once\" (views.eliteTrims.strikeClasses)",
+          "line": 411
+        },
+        "file": "game-plan/ENEMIES-elites.md",
+        "line": 411,
+        "names": {
+          "trimRadius_L": {
+            "field": "Changes",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /warned ([\\d.]+) L radius/",
+            "line": 411,
+            "read": "Changes/warned ([\\d.]+) L radius/",
+            "where": {
+              "file": "pipeline/elite-trims.where.tsv",
+              "line": 64
+            }
+          },
+          "trimStrike_s": {
+            "field": "Changes",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /Graze once over ([\\d.]+) s/",
+            "line": 411,
+            "read": "Changes/Graze once over ([\\d.]+) s/",
+            "where": {
+              "file": "pipeline/elite-trims.where.tsv",
+              "line": 66
+            }
+          },
+          "trimTell_s": {
+            "field": "Changes",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /\\(([\\d.]+) s tell/",
+            "line": 411,
+            "read": "Changes/\\(([\\d.]+) s tell/",
+            "where": {
+              "file": "pipeline/elite-trims.where.tsv",
+              "line": 65
+            }
+          }
+        }
+      },
+      "Chime Caller": {
+        "card": "Resonant Chime-Staff, Chime Caller",
+        "class": {
+          "field": "Changes",
+          "file": "game-plan/ENEMIES-elites.md",
+          "how": "the one damage class the Changes write as \"<Class> once\" (views.eliteTrims.strikeClasses)",
+          "line": 547
+        },
+        "file": "game-plan/ENEMIES-elites.md",
+        "line": 547,
+        "names": {
+          "trimCone_deg": {
+            "field": "Changes",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /Cone, ([\\d.]+) degrees/",
+            "line": 547,
+            "read": "Changes/Cone, ([\\d.]+) degrees/",
+            "where": {
+              "file": "pipeline/elite-trims.where.tsv",
+              "line": 85
+            }
+          },
+          "trimRadius_L": {
+            "field": "Changes",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /\\(([\\d.]+) L radius Cone/",
+            "line": 547,
+            "read": "Changes/\\(([\\d.]+) L radius Cone/",
+            "where": {
+              "file": "pipeline/elite-trims.where.tsv",
+              "line": 84
+            }
+          },
+          "trimStrike_s": {
+            "field": "Changes",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /Hit once over ([\\d.]+) s/",
+            "line": 547,
+            "read": "Changes/Hit once over ([\\d.]+) s/",
+            "where": {
+              "file": "pipeline/elite-trims.where.tsv",
+              "line": 86
+            }
+          },
+          "trimTell_s": {
+            "field": "Changes",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /warned ([\\d.]+) s tell/",
+            "line": 547,
+            "read": "Changes/warned ([\\d.]+) s tell/",
+            "where": {
+              "file": "pipeline/elite-trims.where.tsv",
+              "line": 83
+            }
+          }
+        }
+      },
+      "Coven Mire-Witch": {
+        "card": "Mire Grasp, Coven Mire-Witch",
+        "class": null,
+        "file": "game-plan/ENEMIES-elites.md",
+        "line": 224,
+        "names": {
+          "trimAlong_L": {
+            "field": "Changes",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /onset ([\\d.]+) L along/",
+            "line": 224,
+            "read": "Changes/onset ([\\d.]+) L along/",
+            "where": {
+              "file": "pipeline/elite-trims.where.tsv",
+              "line": 33
+            }
+          },
+          "trimRing_L": {
+            "field": "Changes",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /staggered ([\\d.]+) L Landing ring/",
+            "line": 224,
+            "read": "Changes/staggered ([\\d.]+) L Landing ring/",
+            "where": {
+              "file": "pipeline/elite-trims.where.tsv",
+              "line": 32
+            }
+          },
+          "trimStrikeLonger_s": {
+            "field": "Changes",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /Strike phase by ([\\d.]+) s/",
+            "line": 224,
+            "read": "Changes/Strike phase by ([\\d.]+) s/",
+            "where": {
+              "file": "pipeline/elite-trims.where.tsv",
+              "line": 36
+            }
+          },
+          "trimStrike_s": {
+            "field": "Changes",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /third ([\\d.]+) s Strike impact/",
+            "line": 224,
+            "read": "Changes/third ([\\d.]+) s Strike impact/",
+            "where": {
+              "file": "pipeline/elite-trims.where.tsv",
+              "line": 35
+            }
+          },
+          "trimTell_s": {
+            "field": "Changes",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /with a ([\\d.]+) s tell/",
+            "line": 224,
+            "read": "Changes/with a ([\\d.]+) s tell/",
+            "where": {
+              "file": "pipeline/elite-trims.where.tsv",
+              "line": 34
+            }
+          }
+        }
+      },
+      "Dread Champion": {
+        "card": "X-Cleave Finish, Dread Champion",
+        "class": {
+          "field": "Changes",
+          "file": "game-plan/ENEMIES-elites.md",
+          "how": "the one damage class the Changes write as \"<Class> once\" (views.eliteTrims.strikeClasses)",
+          "line": 390
+        },
+        "file": "game-plan/ENEMIES-elites.md",
+        "line": 390,
+        "names": {
+          "finalityEscapeGap_L": {
+            "field": "Changes",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /`EscapeGap` ([\\d.]+) L/",
+            "line": 390,
+            "read": "Changes/`EscapeGap` ([\\d.]+) L/",
+            "where": {
+              "file": "pipeline/elite-trims.where.tsv",
+              "line": 60
+            }
+          },
+          "finalityFadeKeys": {
+            "field": "Changes",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /and (\\w+) ash-fade keys/",
+            "line": 390,
+            "read": "Changes/and (\\w+) ash-fade keys/",
+            "where": {
+              "file": "pipeline/elite-trims.where.tsv",
+              "line": 62
+            }
+          },
+          "finalityFade_s": {
+            "field": "Changes",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /ash-fade keys over ([\\d.]+) s/",
+            "line": 390,
+            "read": "Changes/ash-fade keys over ([\\d.]+) s/",
+            "where": {
+              "file": "pipeline/elite-trims.where.tsv",
+              "line": 63
+            }
+          },
+          "finalityRadius_L": {
+            "field": "Changes",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /warns a ([\\d.]+) L radius/",
+            "line": 390,
+            "read": "Changes/warns a ([\\d.]+) L radius/",
+            "where": {
+              "file": "pipeline/elite-trims.where.tsv",
+              "line": 58
+            }
+          },
+          "finalityStrike_s": {
+            "field": "Changes",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /Hit once over ([\\d.]+) s/",
+            "line": 390,
+            "read": "Changes/Hit once over ([\\d.]+) s/",
+            "where": {
+              "file": "pipeline/elite-trims.where.tsv",
+              "line": 61
+            }
+          },
+          "finalityTell_s": {
+            "field": "Changes",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /\\(([\\d.]+) s tell/",
+            "line": 390,
+            "read": "Changes/\\(([\\d.]+) s tell/",
+            "where": {
+              "file": "pipeline/elite-trims.where.tsv",
+              "line": 59
+            }
+          }
+        }
+      },
+      "Elder Briar Witch": {
+        "card": "Crossed Hex-Wands, Elder Briar Witch",
+        "class": {
+          "field": "Changes",
+          "file": "game-plan/ENEMIES-elites.md",
+          "how": "the one damage class the Changes write as \"<Class> once\" (views.eliteTrims.strikeClasses)",
+          "line": 147
+        },
+        "file": "game-plan/ENEMIES-elites.md",
+        "line": 147,
+        "names": {
+          "trimOriginSide_L": {
+            "field": "Changes",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /twin origins ([\\d.]+) L left/",
+            "line": 147,
+            "read": "Changes/twin origins ([\\d.]+) L left/",
+            "where": {
+              "file": "pipeline/elite-trims.where.tsv",
+              "line": 21
+            }
+          },
+          "trimRecovery_s": {
+            "field": "Changes",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /her ([\\d.]+) s Recovery/",
+            "line": 147,
+            "read": "Changes/her ([\\d.]+) s Recovery/",
+            "where": {
+              "file": "pipeline/elite-trims.where.tsv",
+              "line": 23
+            }
+          },
+          "trimTell_s": {
+            "field": "Changes",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /fresh ([\\d.]+) s tell/",
+            "line": 147,
+            "read": "Changes/fresh ([\\d.]+) s tell/",
+            "where": {
+              "file": "pipeline/elite-trims.where.tsv",
+              "line": 22
+            }
+          },
+          "trimWithin_L": {
+            "field": "Changes",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /stays in ([\\d.]+) L/",
+            "line": 147,
+            "read": "Changes/stays in ([\\d.]+) L/",
+            "where": {
+              "file": "pipeline/elite-trims.where.tsv",
+              "line": 20
+            }
+          }
+        }
+      },
+      "Frost Giant Jarl": {
+        "card": "Glacial Cleave, Frost Giant Jarl",
+        "class": {
+          "field": "Changes",
+          "file": "game-plan/ENEMIES-elites.md",
+          "how": "the one damage class the Changes write as \"<Class> once\" (views.eliteTrims.strikeClasses)",
+          "line": 313
+        },
+        "file": "game-plan/ENEMIES-elites.md",
+        "line": 313,
+        "names": {
+          "trimRays": {
+            "field": "Changes",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /to (\\w+) elite-only rays/ (the count word \"five\")",
+            "line": 313,
+            "read": "Changes/to (\\w+) elite-only rays/",
+            "where": {
+              "file": "pipeline/elite-trims.where.tsv",
+              "line": 46
+            }
+          },
+          "trimSpreadFar_deg": {
+            "field": "Changes",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /and ([\\d.]+) degrees left/",
+            "line": 313,
+            "read": "Changes/and ([\\d.]+) degrees left/",
+            "where": {
+              "file": "pipeline/elite-trims.where.tsv",
+              "line": 48
+            }
+          },
+          "trimSpread_deg": {
+            "field": "Changes",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /centre, ([\\d.]+) degrees left/",
+            "line": 313,
+            "read": "Changes/centre, ([\\d.]+) degrees left/",
+            "where": {
+              "file": "pipeline/elite-trims.where.tsv",
+              "line": 47
+            }
+          },
+          "trimTell_s": {
+            "field": "Changes",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /, ([\\d.]+) s tell/",
+            "line": 313,
+            "read": "Changes/, ([\\d.]+) s tell/",
+            "where": {
+              "file": "pipeline/elite-trims.where.tsv",
+              "line": 49
+            }
+          }
+        }
+      },
+      "Houndmaster": {
+        "card": "Chain-Collar Lash, Houndmaster",
+        "class": {
+          "field": "Changes",
+          "file": "game-plan/ENEMIES-elites.md",
+          "how": "the one damage class the Changes write as \"<Class> once\" (views.eliteTrims.strikeClasses)",
+          "line": 92
+        },
+        "file": "game-plan/ENEMIES-elites.md",
+        "line": 92,
+        "names": {
+          "trimAngle_deg": {
+            "field": "Changes",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /angled ([\\d.]+) degrees/",
+            "line": 92,
+            "read": "Changes/angled ([\\d.]+) degrees/",
+            "where": {
+              "file": "pipeline/elite-trims.where.tsv",
+              "line": 11
+            }
+          },
+          "trimLaneWidth_L": {
+            "field": "Changes",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /L by ([\\d.]+) L lane/",
+            "line": 92,
+            "read": "Changes/L by ([\\d.]+) L lane/",
+            "where": {
+              "file": "pipeline/elite-trims.where.tsv",
+              "line": 10
+            }
+          },
+          "trimReach_L": {
+            "field": "Changes",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /second ([\\d.]+) L by/",
+            "line": 92,
+            "read": "Changes/second ([\\d.]+) L by/",
+            "where": {
+              "file": "pipeline/elite-trims.where.tsv",
+              "line": 9
+            }
+          },
+          "trimRecovery_s": {
+            "field": "Changes",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /by a ([\\d.]+) s Recovery/",
+            "line": 92,
+            "read": "Changes/by a ([\\d.]+) s Recovery/",
+            "where": {
+              "file": "pipeline/elite-trims.where.tsv",
+              "line": 13
+            }
+          },
+          "trimTell_s": {
+            "field": "Changes",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /fresh ([\\d.]+) s tell/",
+            "line": 92,
+            "read": "Changes/fresh ([\\d.]+) s tell/",
+            "where": {
+              "file": "pipeline/elite-trims.where.tsv",
+              "line": 12
+            }
+          },
+          "trimWithin_L": {
+            "field": "Changes",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /rider is within ([\\d.]+) L/",
+            "line": 92,
+            "read": "Changes/rider is within ([\\d.]+) L/",
+            "where": {
+              "file": "pipeline/elite-trims.where.tsv",
+              "line": 8
+            }
+          }
+        }
+      },
+      "Huntsman of the Glade": {
+        "card": "Chain-Snare Orbit, Huntsman of the Glade",
+        "class": {
+          "field": "Changes",
+          "file": "game-plan/ENEMIES-elites.md",
+          "how": "the one damage class the Changes write as \"<Class> once\" (views.eliteTrims.strikeClasses)",
+          "line": 457
+        },
+        "file": "game-plan/ENEMIES-elites.md",
+        "line": 457,
+        "names": {
+          "trimRadius_L": {
+            "field": "Changes",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /solid ([\\d.]+) L radius/",
+            "line": 457,
+            "read": "Changes/solid ([\\d.]+) L radius/",
+            "where": {
+              "file": "pipeline/elite-trims.where.tsv",
+              "line": 67
+            }
+          },
+          "trimRecovery_s": {
+            "field": "Changes",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /his ([\\d.]+) s Recovery/",
+            "line": 457,
+            "read": "Changes/his ([\\d.]+) s Recovery/",
+            "where": {
+              "file": "pipeline/elite-trims.where.tsv",
+              "line": 70
+            }
+          },
+          "trimStrike_s": {
+            "field": "Changes",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /([\\d.]+) s Hit once/",
+            "line": 457,
+            "read": "Changes/([\\d.]+) s Hit once/",
+            "where": {
+              "file": "pipeline/elite-trims.where.tsv",
+              "line": 69
+            }
+          },
+          "trimTell_s": {
+            "field": "Changes",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /fresh ([\\d.]+) s tell/",
+            "line": 457,
+            "read": "Changes/fresh ([\\d.]+) s tell/",
+            "where": {
+              "file": "pipeline/elite-trims.where.tsv",
+              "line": 68
+            }
+          }
+        }
+      },
+      "Ironclad Captain": {
+        "card": "Heavy Cleave, Ironclad Captain",
+        "class": {
+          "field": "Changes",
+          "file": "game-plan/ENEMIES-elites.md",
+          "how": "the one damage class the Changes write as \"<Class> once\" (views.eliteTrims.strikeClasses)",
+          "line": 60
+        },
+        "file": "game-plan/ENEMIES-elites.md",
+        "line": 60,
+        "names": {
+          "trimCone_deg": {
+            "field": "Changes",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /([\\d.]+)-degree Cone/",
+            "line": 60,
+            "read": "Changes/([\\d.]+)-degree Cone/",
+            "where": {
+              "file": "pipeline/elite-trims.where.tsv",
+              "line": 5
+            }
+          },
+          "trimReach_L": {
+            "field": "Changes",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /narrower ([\\d.]+) L/",
+            "line": 60,
+            "read": "Changes/narrower ([\\d.]+) L/",
+            "where": {
+              "file": "pipeline/elite-trims.where.tsv",
+              "line": 4
+            }
+          },
+          "trimRecovery_s": {
+            "field": "Changes",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /extended ([\\d.]+) s unguarded Recovery/",
+            "line": 60,
+            "read": "Changes/extended ([\\d.]+) s unguarded Recovery/",
+            "where": {
+              "file": "pipeline/elite-trims.where.tsv",
+              "line": 7
+            }
+          },
+          "trimStrike_s": {
+            "field": "Changes",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /Hit once, ([\\d.]+) s/",
+            "line": 60,
+            "read": "Changes/Hit once, ([\\d.]+) s/",
+            "where": {
+              "file": "pipeline/elite-trims.where.tsv",
+              "line": 6
+            }
+          },
+          "trimTell_s": {
+            "field": "Changes",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /fresh ([\\d.]+) s tell/",
+            "line": 60,
+            "read": "Changes/fresh ([\\d.]+) s tell/",
+            "where": {
+              "file": "pipeline/elite-trims.where.tsv",
+              "line": 3
+            }
+          },
+          "trimWithin_L": {
+            "field": "Changes",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /remains inside ([\\d.]+) L/",
+            "line": 60,
+            "read": "Changes/remains inside ([\\d.]+) L/",
+            "where": {
+              "file": "pipeline/elite-trims.where.tsv",
+              "line": 2
+            }
+          }
+        }
+      },
+      "Judicator of the Gate": {
+        "card": "Judgement Halberd-Cross, Judicator of the Gate",
+        "class": {
+          "field": "Changes",
+          "file": "game-plan/ENEMIES-elites.md",
+          "how": "the one damage class the Changes write as \"<Class> once\" (views.eliteTrims.strikeClasses)",
+          "line": 525
+        },
+        "file": "game-plan/ENEMIES-elites.md",
+        "line": 525,
+        "names": {
+          "trimLaneWidth_L": {
+            "field": "Changes",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /L by ([\\d.]+) L each/",
+            "line": 525,
+            "read": "Changes/L by ([\\d.]+) L each/",
+            "where": {
+              "file": "pipeline/elite-trims.where.tsv",
+              "line": 81
+            }
+          },
+          "trimReach_L": {
+            "field": "Changes",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /, ([\\d.]+) L by/",
+            "line": 525,
+            "read": "Changes/, ([\\d.]+) L by/",
+            "where": {
+              "file": "pipeline/elite-trims.where.tsv",
+              "line": 80
+            }
+          },
+          "trimRecovery_s": {
+            "field": "Changes",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /his ([\\d.]+) s unguarded Recovery/",
+            "line": 525,
+            "read": "Changes/his ([\\d.]+) s unguarded Recovery/",
+            "where": {
+              "file": "pipeline/elite-trims.where.tsv",
+              "line": 82
+            }
+          },
+          "trimTell_s": {
+            "field": "Changes",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /fresh ([\\d.]+) s tell/",
+            "line": 525,
+            "read": "Changes/fresh ([\\d.]+) s tell/",
+            "where": {
+              "file": "pipeline/elite-trims.where.tsv",
+              "line": 79
+            }
+          },
+          "trimTurn_deg": {
+            "field": "Changes",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /halberd ([\\d.]+) degrees/",
+            "line": 525,
+            "read": "Changes/halberd ([\\d.]+) degrees/",
+            "where": {
+              "file": "pipeline/elite-trims.where.tsv",
+              "line": 78
+            }
+          },
+          "trimWithin_L": {
+            "field": "Changes",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /stays inside ([\\d.]+) L/",
+            "line": 525,
+            "read": "Changes/stays inside ([\\d.]+) L/",
+            "where": {
+              "file": "pipeline/elite-trims.where.tsv",
+              "line": 77
+            }
+          }
+        }
+      },
+      "Obsidian Scarab-Guard": {
+        "card": "Obsidian Lance-Charge, Obsidian Scarab-Guard",
+        "class": {
+          "field": "Changes",
+          "file": "game-plan/ENEMIES-elites.md",
+          "how": "the one damage class the Changes write as \"<Class> once\" (views.eliteTrims.strikeClasses)",
+          "line": 247
+        },
+        "file": "game-plan/ENEMIES-elites.md",
+        "line": 247,
+        "names": {
+          "trimLaneWidth_L": {
+            "field": "Changes",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /L by ([\\d.]+) L, /",
+            "line": 247,
+            "read": "Changes/L by ([\\d.]+) L, /",
+            "where": {
+              "file": "pipeline/elite-trims.where.tsv",
+              "line": 41
+            }
+          },
+          "trimReach_L": {
+            "field": "Changes",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /lane \\(([\\d.]+) L by/",
+            "line": 247,
+            "read": "Changes/lane \\(([\\d.]+) L by/",
+            "where": {
+              "file": "pipeline/elite-trims.where.tsv",
+              "line": 40
+            }
+          },
+          "trimRecovery_s": {
+            "field": "Changes",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /before its ([\\d.]+) s Recovery/",
+            "line": 247,
+            "read": "Changes/before its ([\\d.]+) s Recovery/",
+            "where": {
+              "file": "pipeline/elite-trims.where.tsv",
+              "line": 42
+            }
+          },
+          "trimTell_s": {
+            "field": "Changes",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /fresh ([\\d.]+) s FX/",
+            "line": 247,
+            "read": "Changes/fresh ([\\d.]+) s FX/",
+            "where": {
+              "file": "pipeline/elite-trims.where.tsv",
+              "line": 39
+            }
+          },
+          "trimTurn_s": {
+            "field": "Changes",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /during a ([\\d.]+) s turn/",
+            "line": 247,
+            "read": "Changes/during a ([\\d.]+) s turn/",
+            "where": {
+              "file": "pipeline/elite-trims.where.tsv",
+              "line": 38
+            }
+          },
+          "trimWithin_L": {
+            "field": "Changes",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /rider is inside ([\\d.]+) L/",
+            "line": 247,
+            "read": "Changes/rider is inside ([\\d.]+) L/",
+            "where": {
+              "file": "pipeline/elite-trims.where.tsv",
+              "line": 37
+            }
+          }
+        }
+      },
+      "Sun-Priestess": {
+        "card": "Sunburst Split-Orb, Sun-Priestess",
+        "class": {
+          "field": "Changes",
+          "file": "game-plan/ENEMIES-elites.md",
+          "how": "the one damage class the Changes write as \"<Class> once\" (views.eliteTrims.strikeClasses)",
+          "line": 290
+        },
+        "file": "game-plan/ENEMIES-elites.md",
+        "line": 290,
+        "names": {
+          "trimDisk_L": {
+            "field": "Changes",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /rays \\(([\\d.]+) L disks/",
+            "line": 290,
+            "read": "Changes/rays \\(([\\d.]+) L disks/",
+            "where": {
+              "file": "pipeline/elite-trims.where.tsv",
+              "line": 44
+            }
+          },
+          "trimRay_L": {
+            "field": "Changes",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /adds ([\\d.]+) L forward and backward rays/",
+            "line": 290,
+            "read": "Changes/adds ([\\d.]+) L forward and backward rays/",
+            "where": {
+              "file": "pipeline/elite-trims.where.tsv",
+              "line": 43
+            }
+          },
+          "trimTell_s": {
+            "field": "Changes",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /([\\d.]+) s cross tell/",
+            "line": 290,
+            "read": "Changes/([\\d.]+) s cross tell/",
+            "where": {
+              "file": "pipeline/elite-trims.where.tsv",
+              "line": 45
+            }
+          }
+        }
+      }
+    },
+    "file": "game-plan/ENEMIES-elites.md",
+    "how": "the Changes of the one card of each elite that bears its veteran trim: each key by the plan's own words as a pattern with one group, figures or a count in a word; the class by the words \"<Class> once\" or by a row of the key class",
+    "line": 60,
+    "where": "pipeline/elite-trims.where.tsv"
   },
   "eliteTrims": {
     "elites": {
