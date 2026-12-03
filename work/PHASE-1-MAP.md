@@ -597,7 +597,7 @@ What LR515 (`game-plan/rulings/LR515.md`) gives each:
 
 ## 7. A proposed split of Phase 1 into agents
 
-One owner per folder (K05 l.20, l.52). Seven agents and the lead.
+One owner per folder (K05 l.20, l.52). Nine agents, A to I, and the lead.
 
 | Agent | Owns | Builds | Waits for |
 |---|---|---|---|
@@ -652,6 +652,8 @@ Each with file and line, what it is, and the pick this map recommends.
 ## What was measured for this map
 
 - MEASURED: every row of the table in 4.1 was checked by `work/check_map.py` against the plan at the commit above: the setting's name stands, in backticks, on the line given.
-- MEASURED: the composed lists hold 21 run screens and 26 menu screens; the ids and the counts of moments in 6.1 were read from the two JSON files by a script.
+- MEASURED: every citation of the form `SHORT l.N` in this map (465 of them) names a line that exists and is not empty in that file, by the same script. This is a weak check: it does not prove the line says what the map says.
+- MEASURED: a sample of 40 citations outside the settings table, drawn by a seeded script, was read beside its plan line by this agent, with the verdict lines BAL l.858 to l.890 and the model lines named in sections 5 and 8; one was off by a line and was corrected. The citations not in the sample were written from a reading of the file and are STATED.
+- MEASURED: the composed lists hold 21 run screens and 26 menu screens; 116 and 155 moments; the ids and the counts of moments in 6.1 were read from the two JSON files by a script.
 - MEASURED: `research/round7/compose/layouts/` holds 50 entries at `origin/main` (by `git ls-tree`).
 - STATED: all else, at the lines given. UNKNOWN: whether any PICK holds in play; nothing here was built or run as a game.
