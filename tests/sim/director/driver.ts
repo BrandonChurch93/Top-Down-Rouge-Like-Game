@@ -2,8 +2,8 @@
 // part and a stub for every other.
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { firstRideStart, stubModules } from '../../../src/sim/contract/index';
-import type { CapRowName, Enemy, Modules, RunStart, SimEvent, State } from '../../../src/sim/contract/index';
+import { firstRideStart, stubBoss, stubModules } from '../../../src/sim/contract/index';
+import type { BossModule, CapRowName, Enemy, Modules, RunStart, SimEvent, State } from '../../../src/sim/contract/index';
 import { createSim } from '../../../src/sim/loop/index';
 import type { Sim } from '../../../src/sim/loop/index';
 import { director } from '../../../src/sim/director/index';
@@ -81,4 +81,33 @@ export function median(values: number[]): number {
   const sorted = [...values].sort((a, b) => a - b);
   const mid = Math.floor(sorted.length / 2);
   return sorted.length % 2 === 1 ? sorted[mid]! : (sorted[mid - 1]! + sorted[mid]!) / 2;
+}
+
+/** A boss double: at a warning the elites withdraw and the clock is held for a fight of ev_min_gap_s; then the boss dies. */
+export function bossDouble(): BossModule {
+  let until = -1;
+  let fight = -1;
+  return {
+    ...stubBoss,
+    warning(state, ctx) {
+      if (state.due.bossWarning === null) return;
+      fight = state.due.bossWarning;
+      state.due.bossWarning = null;
+      ctx.emit({ type: 'bossWarning', fight, card: ctx.data.level(state.meta.start.level).fights[fight]!.card });
+      ctx.modules.director.withdrawElites(state, ctx);
+      state.clock.held = 'fight';
+      until = state.clock.tick + ctx.ticks(ctx.data.number('ev_min_gap_s'));
+    },
+    move(state, ctx) {
+      if (state.clock.held !== 'fight' || state.clock.tick < until) return;
+      const row = ctx.data.level(state.meta.start.level).fights[fight]!;
+      state.fightsDone.push(fight);
+      ctx.emit({ type: 'bossKilled', fight, card: row.card, last: row.last });
+      if (row.last) state.clock.held = 'cleared';
+      else {
+        state.clock.held = 'none';
+        ctx.modules.director.resume(state, ctx);
+      }
+    },
+  };
 }

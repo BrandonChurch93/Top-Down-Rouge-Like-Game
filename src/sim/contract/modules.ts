@@ -126,7 +126,10 @@ export interface RiderModule {
   init(state: State, ctx: Ctx): void;
   /** Step 1: take a `steer` input. */
   steer(state: State, ctx: Ctx, input: InputEvent & { type: 'steer' }): void;
-  /** Step 5: steering to speed and facing; writes rider.prev, rider.pos and the view's centre. */
+  /**
+   * Step 5: steering to speed and facing; writes rider.prev, rider.pos and the view's centre. Revision 1
+   * (ruled Dec 2, 2026): while state.boss.ring is locked the rider is held inside it HERE, by this move.
+   */
   move(state: State, ctx: Ctx): void;
   /**
    * Step 10: enemy damage to the rider. Tests every live hazard (the swept test for a capsule) and every
@@ -227,7 +230,9 @@ export interface EnemiesModule {
   damage(state: State, ctx: Ctx, hit: EnemyHit): EnemyHitResult;
   /**
    * For the weapons and the boss: kill a body: the kill count, its drop, an elite's chest, its on-kill
-   * effects, `enemyKilled` with credit true, and its record in state.departed (noteDeparture). Revision 1:
+   * effects, `enemyKilled` with credit true and `helper` from the body's form, and its record in
+   * state.departed (noteDeparture). A helper's kill counts in stats.kills (the run's raw kills) and pays no
+   * XP, gold or chest (KillKind of types.ts). Revision 1:
    * the middle boss's chest is dropped by the boss (chests.drop(pos, 'boss')), not here.
    */
   kill(state: State, ctx: Ctx, enemyId: number, weapon: DataId | null): void;
