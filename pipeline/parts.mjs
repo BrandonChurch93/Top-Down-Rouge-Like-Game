@@ -1,0 +1,599 @@
+#!/usr/bin/env node
+// Dusk Knight: the parts register ("npm run parts"). Plain Node 20, no dependency.
+//   node pipeline/parts.mjs            make parts/PARTS.json from src/data/, references/kit/kit_parts.json, the
+//                                      stand-ins of the composed screens and the level scene's own stand-ins
+//   node pipeline/parts.mjs --check    make it in memory and fail if the committed parts/PARTS.json differs
+//   node pipeline/parts.mjs --count    print the count by kind, by row of the kit's table and by unit; write nothing
+//   node pipeline/parts.mjs --state <kind>:<id>=<state> [...]   move the state of parts (the one way a state moves)
+//   node pipeline/parts.mjs --first-run <screen>=<way> [...] --by "<who proves it>"   name the screens a first run
+//                                      meets (parts/FIRST-RUN.json), then make the register again
+// Options: --root <repo root>  --out <file>
+//
+// What a part is (kit/03-METHOD.md, the table "Part or group" and the lines under it): one thing the plan names by
+// its id: one enemy, one prop, one weapon, one screen, one interface kit piece. A thing of that table to which the
+// plan gives no id (the pieces of the shared look, the knight, the film) is a part by the id a stand-in list gives
+// it (the manager, BUILD-19, Dec 3, 2026, 1:16 AM MT, STATED by the lead). No string and no setting is a part.
+// The kinds live in ONE list, KINDS below: a kind is struck by setting `on: false` on its line, and added by one line.
+// Every part stands in one row of the kit's table (ROWS below); the table is read from kit/03-METHOD.md itself, and
+// the script fails on a row of it that no part stands in.
+//
+// Three rules of the register (kit/05-ARCHITECTURE.md, Placeholders):
+//   1. One line a part: id, kind, row, unit, state, file, hash (and `sample: true` on a part the first level meets).
+//   2. Nothing is removed. A part the sources no longer name keeps its line and gains `"gone": true`.
+//   3. Making the register never moves a state. A new line is `stand-in`; a line that is there keeps the state it
+//      has. A state moves by `--state` alone, so that a painted piece is `built` and passes.
+// The file and its hash: parts/FILES.tsv (id, tab, path) names the one file a part is drawn or heard from, where it
+// has one of its own. A part with no file of its own has `file: null` and `hash: null`.
+import fs from 'node:fs';
+import path from 'node:path';
+import crypto from 'node:crypto';
+import { spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+
+const HERE = path.dirname(fileURLToPath(import.meta.url));
+export const STATES = ['stand-in', 'built', 'fallback'];
+export const STAND_INS_FILE = 'research/round7/compose/STAND-INS.md';
+export const SCENE_STAND_INS_FILE = 'src/scenes/level/standins.ts';
+export const KIT_PARTS_FILE = 'references/kit/kit_parts.json';
+export const METHOD_FILE = 'kit/03-METHOD.md';
+export const REGISTER_FILE = 'parts/PARTS.json';
+export const FILES_FILE = 'parts/FILES.tsv';
+
+/** The unit of a land by its number: the config names them `land-<number>`. */
+const landUnit = (n) => `land-${n}`;
+/** The land a name speaks of, as the data writes it (`LA3`, `la3`), or null. */
+const landIn = (s) => { const m = /(?:^|[^A-Za-z0-9])LA([0-9]+)(?![0-9])/i.exec(s ?? ''); return m ? Number(m[1]) : null; };
+const items = (d, group) => {
+  const g = d.catalogue.groups[group];
+  if (!g) throw new Error(`the catalogue has no group "${group}"`);
+  return g.order ?? Object.keys(g.items);
+};
+const bestiaryGroups = (d) => Object.keys(d.catalogue.groups).filter((g) => /^Bestiary \/ LA[0-9]+:/.test(g));
+
+const slug = (s) => String(s).toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '');
+/** A name without the words in brackets after it: "Bleed (a falling drop)" is Bleed. */
+const bare = (s) => String(s).replace(/\s*\(.*$/, '').trim();
+
+/**
+ * THE ROWS OF THE KIT'S TABLE (kit/03-METHOD.md, "List every part and its unit here"). The table itself is read from
+ * the file; this list only gives each row a short key, found by words of its first cell. A row of the file that no
+ * key finds, a key that finds no row, and a row that no part stands in each stop the script.
+ */
+export const ROWS = [
+  { row: 'look', has: /^The shared look/ },
+  { row: 'first_level', has: /^The first level/ },
+  { row: 'ground', has: /^The floor and the props of a land/ },
+  { row: 'bodies', has: /^The bodies of a land/ },
+  { row: 'rider', has: /^The knight, the mounts/ },
+  { row: 'mutations', has: /^The mutation lines/ },
+  { row: 'weapons', has: /^The weapons, their evolved forms/ },
+  { row: 'field_things', has: /^Relics, pickups, chests/ },
+  { row: 'screens_run', has: /^The screens of a run/ },
+  { row: 'screens_menus', has: /^The menu screens/ },
+  { row: 'icons', has: /^Icons/ },
+  { row: 'sound', has: /^Sound events/ },
+  { row: 'film', has: /^The showcase film/ },
+];
+/** The row of the first level: its parts stand in their own rows and carry `sample: true` (PICK: a part has one row and one unit). */
+export const FIRST_LEVEL_ROW = 'first_level';
+
+/**
+ * The screens a first run meets (the table's second row): parts/FIRST-RUN.json, one line a screen with the way a
+ * first run comes to it and who proves it. The data holds no such list; it is written by one command,
+ * `npm run parts -- --first-run <screen>=<way> [...] --by "<who proves it>"`, never by hand.
+ */
+export const FIRST_RUN_FILE = 'parts/FIRST-RUN.json';
+/** The ways: met in every first run; met by chance; met by the player's choice; met after the run; proven not of a first run; proven by nobody. */
+export const FIRST_RUN_WAYS = ['always', 'chance', 'choice', 'after', 'later', 'unknown'];
+/** PICK list: the ways whose screens are marked `sample`. A screen of no line of the file is UNKNOWN and is not marked. */
+export const FIRST_RUN_MARKED = ['always', 'chance', 'choice'];
+
+/** The table of kit/03-METHOD.md as rows `{ row, name, units }`, in the file's order. */
+export function methodRows(text) {
+  const lines = text.split('\n');
+  const at = lines.findIndex((l) => /^\| Part or group \| Unit \|/.test(l));
+  if (at < 0) throw new Error(`${METHOD_FILE} has no table "| Part or group | Unit |"`);
+  const out = [];
+  for (let i = at + 2; i < lines.length && lines[i].startsWith('|'); i += 1) {
+    const [name, unitCell] = lines[i].split('|').slice(1).map((c) => c.trim());
+    const found = ROWS.filter((r) => r.has.test(name));
+    if (found.length !== 1) throw new Error(`${METHOD_FILE}: the row "${name}" is found by ${found.length} keys of ROWS (pipeline/parts.mjs); it needs one`);
+    const units = [];
+    const range = /`([a-z-]+)-([0-9]+)` to `([a-z-]+)-([0-9]+)`/.exec(unitCell);
+    if (range) for (let n = Number(range[2]); n <= Number(range[4]); n += 1) units.push(`${range[1]}-${n}`);
+    else for (const m of unitCell.matchAll(/`([^`]+)`/g)) if (!units.includes(m[1])) units.push(m[1]);
+    out.push({ row: found[0].row, name, units });
+  }
+  for (const r of ROWS) if (out.filter((o) => o.row === r.row).length !== 1) throw new Error(`${METHOD_FILE}: no one row of the table is found by the key "${r.row}" of ROWS (pipeline/parts.mjs)`);
+  return out;
+}
+
+/** A table of a plan file as the data holds it (src/data/plan-tables/), found by words of its header, not by its line. */
+function planTable(d, file, ...header) {
+  const found = d.planTables[file].tables.filter((t) => header.every((h) => t.header.includes(h)));
+  if (found.length !== 1) throw new Error(`src/data/plan-tables/${file}.json holds ${found.length} tables with the header ${header.join(', ')}; the register needs one`);
+  return found[0];
+}
+const column = (t, name) => t.rows.map((r) => r[t.header.indexOf(name)]);
+const isChest = (name) => /chest/i.test(name);
+
+/**
+ * The scene's stand-ins, each in its row and unit. PICK list (kit/03-METHOD.md, the table): the first line that
+ * finds an id wins; an id that no line finds stops the script, so that a new stand-in is never left out of a row.
+ * `game`: a thing every land uses (the lead's ruling on R1, Dec 3, 2026, 12:47 AM MT).
+ */
+export const SCENE_ROWS = [
+  { has: /^level\.ground$/, row: 'ground', unit: (d) => landUnit(d.levels.lands[0].number) },
+  { has: /^level\.ground\.(.+)$/, row: 'ground', unit: (d, m) => landUnit(d.levels.lands.find((l) => l.code === m[1]).number) },
+  { has: /^level\.(solid\..+|prop)$/, row: 'ground', unit: () => 'game' },
+  { has: /^level\.rider$/, row: 'rider', unit: () => 'rider' },
+  { has: /^level\.(enemy|enemy\.form|enemy\.health|elite\.going|shot)$/, row: 'bodies', unit: () => 'game' },
+  { has: /^level\.weapon\.trace$/, row: 'weapons', unit: () => 'arsenal' },
+  { has: /^level\.(gem|coin|pickup|chest)$/, row: 'field_things', unit: () => 'arsenal' },
+  { has: /^level\.(hazard|warning|arena|enemy\.flash|weapon\.spark|guard\.spark|burst|ring|number)$/, row: 'look', unit: () => 'sample' },
+];
+
+/**
+ * The icons of references/kit/kit_parts.json, class by class. PICK list: the unit of a class (the table: the icons
+ * of weapons and relics with `arsenal`, the others with the screens) and, for a class the kit names no icon of, the
+ * list of the data its icons stand one for one with. A class that no line finds stops the script. An icon's id is
+ * `<class>.<name>`; where the kit gives a class a count and not one name an icon, the icons are numbered.
+ */
+export const ICON_CLASSES = [
+  { has: /^Evolved weapons$/, unit: 'arsenal', ids: (d) => Object.values(d.weapons.weapons).map((w) => w.armoury['Evolved ID']) },
+  { has: /^Fused weapons$/, unit: 'arsenal', ids: (d) => Object.keys(d.weapons.fusions) },
+  { has: /^Base weapons$/, unit: 'arsenal', ids: (d) => Object.keys(d.weapons.weapons) },
+  { has: /^Relics$/, unit: 'arsenal', ids: (d) => d.relics.order ?? Object.keys(d.relics.items) },
+  { has: /^Achievement medals$/, unit: 'screens-menus', ids: (d) => items(d, 'Achievements') },
+  { has: /^Mutation elements$/, unit: 'screens-run' },
+  { has: /^Currency$/, unit: 'screens-run' },
+  { has: /^Status marks$/, unit: 'screens-run' },
+  { has: /^Roast Haunch/, unit: 'screens-run' },
+  { has: /^Button icons$/, unit: 'screens-run' },
+  { has: /^Input icons$/, unit: 'screens-run' },
+  { has: /^Stats$/, unit: 'screens-menus' },
+  { has: /^Marks$/, unit: 'screens-menus' },
+  { has: /^Menu icons$/, unit: 'screens-menus' },
+];
+
+export function iconParts(d) {
+  return d.kit.icons.flatMap((c) => {
+    const line = ICON_CLASSES.find((l) => l.has.test(c.cls));
+    if (!line) throw new Error(`${KIT_PARTS_FILE}: the icon class "${c.cls}" is in no line of ICON_CLASSES (pipeline/parts.mjs)`);
+    const cls = slug(bare(c.cls));
+    let names;
+    if (line.ids) names = line.ids(d);
+    else if (c.names?.length === c.count) names = c.names.map((n) => slug(bare(n)));
+    else names = Array.from({ length: c.count }, (_, i) => String(i + 1));
+    if (names.length !== c.count) throw new Error(`${KIT_PARTS_FILE}: the icon class "${c.cls}" counts ${c.count} icons and the data names ${names.length}`);
+    return names.map((n) => ({ id: `${cls}.${n}`, unit: line.unit }));
+  });
+}
+
+/** Every form of a weapon the data names: the weapons, their evolved forms, the fusions. */
+const weaponForms = (d) => [...Object.keys(d.weapons.weapons), ...Object.values(d.weapons.weapons).map((w) => w.armoury['Evolved ID']), ...Object.keys(d.weapons.fusions)];
+
+/**
+ * The parts the first level meets (`sample: true`), as keys `<kind>:<id>`, read from the data: the first land's
+ * floor; the bodies src/data/first-run.json names for level 1 and their attacks; the knight and the mount a new
+ * save starts with; the weapons the plan calls starters, with their effects; the screens a first run meets, by the
+ * list of FIRST_RUN_FILE (the data holds none), each with its stand-in lines.
+ */
+export function firstLevelKeys(d) {
+  const keys = new Set();
+  const land = d.levels.lands[0];
+  keys.add(`land_ground:${land.code}`);
+  const group = bestiaryGroups(d).find((g) => landIn(g) === land.number);
+  const shown = new Map(Object.entries(d.catalogue.groups[group].items).map(([id, v]) => [v['Shown name'].raw, id]));
+  const names = [...d.firstRun.levelEnemies.bodies.map((b) => b.name), ...Object.keys(d.firstRun.levelEnemies.cardsOfBody), ...d.firstRun.levelBosses.fights.map((f) => f.body)];
+  for (const name of names) {
+    const id = shown.get(name);
+    if (!id) throw new Error(`src/data/first-run.json names the body "${name}", which "${group}" of the catalogue does not show`);
+    keys.add(`body:${id}`);
+    const stem = `attack_${id.replace(/^enemy_/, '')}_`;
+    for (const a of items(d, 'Bestiary / Attacks')) if (a.startsWith(stem)) keys.add(`attack:${a}`);
+  }
+  keys.add('scene_stand_in:level.rider');
+  for (const [id, v] of Object.entries(d.catalogue.groups.Stable.items)) if (v['Opened by'].raw === 'Start') keys.add(`mount:${id}`);
+  const table = planTable(d, 'GAME-PLAN-systems', 'Weapon', 'Starter or found');
+  const idOf = new Map(Object.entries(d.weapons.weapons).map(([id, w]) => [w.armoury['Shown name'], id]));
+  column(table, 'Weapon').forEach((name, i) => {
+    if (!/^Starter/.test(column(table, 'Starter or found')[i])) return;
+    const id = idOf.get(name);
+    if (!id) throw new Error(`the plan's table of weapons names "${name}", which src/data/weapons.json does not show`);
+    keys.add(`weapon:${id}`);
+    keys.add(`weapon_effect:${id}`);
+  });
+  // The screens a first run meets, with the stand-in lines of each: by the list of FIRST_RUN_FILE.
+  const screens = new Set([...d.screensRun.screens, ...d.screensMenus.screens].map((x) => x.id));
+  const lines = standInLines(d.standIns);
+  for (const { id, way } of d.firstRunScreens ?? []) {
+    if (!screens.has(id)) throw new Error(`${FIRST_RUN_FILE} names the screen "${id}", which neither list of src/data/ui/ holds`);
+    if (!FIRST_RUN_WAYS.includes(way)) throw new Error(`${FIRST_RUN_FILE}: the screen "${id}" has the way "${way}", which is none of ${FIRST_RUN_WAYS.join(', ')}`);
+    if (!FIRST_RUN_MARKED.includes(way)) continue;
+    keys.add(`screen:${id}`);
+    for (const line of lines) if (line.split(' ')[0] === id) keys.add(`screen_stand_in:${line.replace(' ', '.')}`);
+  }
+  return keys;
+}
+
+/**
+ * THE ONE LIST OF KINDS. Each line: the kind's name, whether it is registered (`on`), the row of the kit's table it
+ * stands in (`row`, a key of ROWS; a part may give its own), where the sources hold it (words for the reader), and
+ * `parts(d)`: the ids the sources hold with the unit of each. No id and no count is typed here.
+ * Units are the 15 of config/showcase.json (kit/PROGRESS.md, Units).
+ */
+export const KINDS = [
+  { kind: 'body', on: true, row: 'bodies', from: 'src/data/catalogue.json, the groups "Bestiary / LA<n>: <land>"',
+    parts: (d) => bestiaryGroups(d).flatMap((g) => items(d, g).map((id) => ({ id, unit: landUnit(landIn(g)) }))) },
+  { kind: 'attack', on: true, row: 'bodies', from: 'src/data/catalogue.json, the group "Bestiary / Attacks" (the land is in the id)',
+    parts: (d) => items(d, 'Bestiary / Attacks').map((id) => ({ id, unit: landUnit(landIn(id.replace(/_/g, ' '))) })) },
+  { kind: 'land_ground', on: true, row: 'ground', from: 'src/data/levels.json, lands: one line a land for its floor and props (the data names no prop by id)',
+    parts: (d) => d.levels.lands.map((l) => ({ id: l.code, unit: landUnit(l.number) })) },
+  { kind: 'weapon', on: true, row: 'weapons', from: 'src/data/weapons.json, weapons',
+    parts: (d) => Object.keys(d.weapons.weapons).map((id) => ({ id, unit: 'arsenal' })) },
+  { kind: 'evolved_form', on: true, row: 'weapons', from: 'src/data/weapons.json, weapons.<id>.armoury["Evolved ID"]',
+    parts: (d) => Object.values(d.weapons.weapons).map((w) => ({ id: w.armoury['Evolved ID'], unit: 'arsenal' })) },
+  { kind: 'fusion', on: true, row: 'weapons', from: 'src/data/weapons.json, fusions',
+    parts: (d) => Object.keys(d.weapons.fusions).map((id) => ({ id, unit: 'arsenal' })) },
+  { kind: 'weapon_effect', on: true, row: 'weapons', from: 'src/data/weapons.json: the effect on the field of each weapon, evolved form and fusion, under that form\'s id (PICK: one effect a form)',
+    parts: (d) => weaponForms(d).map((id) => ({ id, unit: 'arsenal' })) },
+  { kind: 'relic', on: true, row: 'field_things', from: 'src/data/relics.json, items',
+    parts: (d) => (d.relics.order ?? Object.keys(d.relics.items)).map((id) => ({ id, unit: 'arsenal' })) },
+  { kind: 'pickup', on: true, row: 'field_things', from: 'src/data/plan-tables/GAME-PLAN-systems.json, the table "Pickup, What it does, Picture": its rows but the chests, by their names',
+    parts: (d) => column(planTable(d, 'GAME-PLAN-systems', 'Pickup', 'Picture'), 'Pickup').filter((n) => !isChest(n)).map((n) => ({ id: slug(n), unit: 'arsenal' })) },
+  { kind: 'field_chest', on: true, row: 'field_things', from: 'src/data/plan-tables/GAME-PLAN-systems.json, the same table: the rows of the chests on the field',
+    parts: (d) => column(planTable(d, 'GAME-PLAN-systems', 'Pickup', 'Picture'), 'Pickup').filter(isChest).map((n) => ({ id: slug(n), unit: 'arsenal' })) },
+  { kind: 'status', on: true, row: 'field_things', from: 'src/data/plan-tables/GAME-PLAN-systems.json, the table "Status, Element, ..., Icon": one line a status, by its name',
+    parts: (d) => column(planTable(d, 'GAME-PLAN-systems', 'Status', 'Icon'), 'Status').map((n) => ({ id: slug(n), unit: 'arsenal' })) },
+  { kind: 'mount', on: true, row: 'rider', from: 'src/data/catalogue.json, the group "Stable"',
+    parts: (d) => items(d, 'Stable').map((id) => ({ id, unit: 'rider' })) },
+  { kind: 'mutation_stage', on: true, row: 'mutations', from: 'src/data/text.json, strings "card.mutation.<id>.name" (the data holds no table of the stages)',
+    parts: (d) => Object.keys(d.text.strings).map((k) => /^card\.mutation\.(.+)\.name$/.exec(k)?.[1]).filter(Boolean).map((id) => ({ id, unit: 'rider' })) },
+  { kind: 'armour', on: true, row: 'rider', from: 'src/data/catalogue.json, the group "Store and Outfitter / Armour"',
+    parts: (d) => items(d, 'Store and Outfitter / Armour').map((id) => ({ id, unit: 'rider' })) },
+  { kind: 'dye', on: true, row: 'rider', from: 'src/data/catalogue.json, the group "Store and Outfitter / Dyes"',
+    parts: (d) => items(d, 'Store and Outfitter / Dyes').map((id) => ({ id, unit: 'rider' })) },
+  { kind: 'horse_cloth', on: true, row: 'rider', from: 'src/data/catalogue.json, the group "Store and Outfitter / Horse Cloth"',
+    parts: (d) => items(d, 'Store and Outfitter / Horse Cloth').map((id) => ({ id, unit: 'rider' })) },
+  { kind: 'banner', on: true, row: 'rider', from: 'src/data/catalogue.json, the group "Store and Outfitter / Banners"',
+    parts: (d) => items(d, 'Store and Outfitter / Banners').map((id) => ({ id, unit: 'rider' })) },
+  { kind: 'card_frame', on: true, row: 'screens_run', from: 'src/data/catalogue.json, the group "Store and Outfitter / Card Frames"',
+    parts: (d) => items(d, 'Store and Outfitter / Card Frames').map((id) => ({ id, unit: 'screens-run' })) },
+  { kind: 'screen', on: true, from: 'src/data/ui/screens_run.json and screens_menus.json, screens',
+    parts: (d) => [
+      ...d.screensRun.screens.map((s) => ({ id: s.id, unit: 'screens-run', row: 'screens_run' })),
+      ...d.screensMenus.screens.map((s) => ({ id: s.id, unit: 'screens-menus', row: 'screens_menus' })),
+    ] },
+  { kind: 'screen_stand_in', on: true, from: `${STAND_INS_FILE}, Part 2: the writers' stand-in lines, named "<screen> <line>"`,
+    parts: (d) => {
+      const run = new Set(d.screensRun.screens.map((s) => s.id));
+      // A screen of neither list (the packs' two) is a menu's: the packs live in the menus (game-plan/PACKS.md).
+      return standInLines(d.standIns).map((id) => (run.has(id.split(' ')[0])
+        ? { id: id.replace(' ', '.'), unit: 'screens-run', row: 'screens_run' }
+        : { id: id.replace(' ', '.'), unit: 'screens-menus', row: 'screens_menus' }));
+    } },
+  { kind: 'kit_piece', on: true, row: 'screens_run', from: `${KIT_PARTS_FILE}, parts: the pieces of the interface kit (PICK: both halves of the screens use them; they stand with the run's, which the sample needs first)`,
+    parts: (d) => d.kit.parts.map((p) => ({ id: p.id, unit: 'screens-run' })) },
+  { kind: 'icon', on: true, row: 'icons', from: `${KIT_PARTS_FILE}, icons: one line an icon of each class (ICON_CLASSES)`,
+    parts: (d) => iconParts(d) },
+  { kind: 'scene_stand_in', on: true, from: `${SCENE_STAND_INS_FILE} and the floors of the lands after the first (src/scenes/level/lands.ts): what a level's scene draws by code; the plan gives these no id (SCENE_ROWS)`,
+    parts: (d) => d.sceneStandIns.map((id) => {
+      for (const line of SCENE_ROWS) { const m = line.has.exec(id); if (m) return { id, unit: line.unit(d, m), row: line.row }; }
+      throw new Error(`the scene's stand-in "${id}" is in no line of SCENE_ROWS (pipeline/parts.mjs)`);
+    }) },
+  { kind: 'sound_cue', on: true, row: 'sound', from: 'src/data/sound.json, cues (the music lines are cues among them and are counted here, once)',
+    parts: (d) => d.sound.cueOrder.map((id) => ({ id, unit: 'game' })) },
+  { kind: 'film', on: true, row: 'film', from: 'config/showcase.json, units: the unit of the film, one part by its key until the film addendum names its shots (PICK)',
+    parts: (d) => d.filmUnits.map((id) => ({ id, unit: id })) },
+  // Struck. A struck kind registers nothing; lines it once held stay in the register, marked gone.
+  { kind: 'music_line', on: false, waits: 'struck by the manager (BUILD-19, Dec 3, 2026, 1:16 AM MT, STATED by the lead): the music is counted once; every music line is a row of the cues', parts: () => [] },
+];
+
+/** The stand-in lines of Part 2 of STAND-INS.md: the first cell of a row, `<screen> <line>`, up to the list `Open, by screen`. */
+export function standInLines(text) {
+  const lines = text.split('\n');
+  const from = lines.findIndex((l) => /^## Part 2\./.test(l));
+  if (from < 0) throw new Error(`${STAND_INS_FILE} has no "## Part 2."`);
+  const out = [];
+  for (let i = from + 1; i < lines.length; i += 1) {
+    if (/^### Open, by screen/.test(lines[i]) || /^## /.test(lines[i])) break;
+    const m = /^\| ([a-z0-9_]+ [0-9]+[a-z]?) \|/.exec(lines[i]);
+    if (m) out.push(m[1]);
+  }
+  return out;
+}
+
+/**
+ * The ids of the scene's stand-ins, as src/scenes/level/parts.ts gives them (`everyStandIn`): the list of
+ * standins.ts, then the floor of each land after the first (lands.ts: `level.ground.<the land's code>`).
+ * tests/tools/parts.test.ts holds this equal to `everyStandIn()` itself.
+ */
+export function sceneStandIns(text, lands) {
+  const ids = [...text.matchAll(/^\s*\{ id: '([^']+)'/gm)].map((m) => m[1]);
+  if (!ids.length) throw new Error(`${SCENE_STAND_INS_FILE} names no stand-in`);
+  for (const land of lands.slice(1)) if (!ids.includes(`level.ground.${land.code}`)) ids.push(`level.ground.${land.code}`);
+  return ids;
+}
+
+/** What STAND-INS.md itself counts: "Stand-in lines (...): <n>, on <m> screens". */
+export function standInCountStated(text) {
+  const m = /^- Stand-in lines \([^)]*\): ([0-9]+), on ([0-9]+) screens/m.exec(text);
+  return m ? { lines: Number(m[1]), screens: Number(m[2]) } : null;
+}
+
+const readJson = (root, file) => JSON.parse(fs.readFileSync(path.join(root, file), 'utf8'));
+
+/** A file of the planning record: from the tree, or from HEAD by `git show` when this clone does not hold it. */
+export function recordText(root, file) {
+  const p = path.join(root, file);
+  if (fs.existsSync(p)) return fs.readFileSync(p, 'utf8');
+  const r = spawnSync('git', ['show', `HEAD:${file}`], { cwd: root, encoding: 'utf8', maxBuffer: 1 << 28 });
+  if (r.status !== 0) throw new Error(`${file} is not in this clone and git show HEAD:${file} failed: ${r.stderr}`);
+  return r.stdout;
+}
+
+/** The list of FIRST_RUN_FILE: [{ id, way, by }], empty where the file is not there. */
+export function readFirstRun(file) {
+  return fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')).screens : [];
+}
+
+export function readSources(root, firstRunFile = path.join(root, FIRST_RUN_FILE)) {
+  const config = readJson(root, 'config/showcase.json');
+  const data = config.paths.data;
+  const levels = readJson(root, `${data}levels.json`);
+  const rows = methodRows(recordText(root, METHOD_FILE));
+  const filmRow = rows.find((r) => r.row === 'film');
+  return {
+    units: Object.keys(config.units),
+    rows,
+    filmUnits: filmRow.units,
+    catalogue: readJson(root, `${data}catalogue.json`),
+    levels,
+    weapons: readJson(root, `${data}weapons.json`),
+    relics: readJson(root, `${data}relics.json`),
+    text: readJson(root, `${data}text.json`),
+    sound: readJson(root, `${data}sound.json`),
+    firstRun: readJson(root, `${data}first-run.json`),
+    firstRunScreens: readFirstRun(firstRunFile),
+    planTables: { 'GAME-PLAN-systems': readJson(root, `${data}plan-tables/GAME-PLAN-systems.json`) },
+    screensRun: readJson(root, `${data}ui/screens_run.json`),
+    screensMenus: readJson(root, `${data}ui/screens_menus.json`),
+    kit: JSON.parse(recordText(root, KIT_PARTS_FILE)),
+    standIns: recordText(root, STAND_INS_FILE),
+    sceneStandIns: sceneStandIns(recordText(root, SCENE_STAND_INS_FILE), levels.lands),
+  };
+}
+
+/** parts/FILES.tsv: `<kind>:<id>`, a tab, the path of the part's own file. Lines that start with # are words. */
+export function readFiles(root) {
+  const p = path.join(root, FILES_FILE);
+  const map = new Map();
+  if (!fs.existsSync(p)) return map;
+  for (const line of fs.readFileSync(p, 'utf8').split('\n')) {
+    if (!line.trim() || line.startsWith('#')) continue;
+    const [key, file] = line.split('\t');
+    if (!key || !file) throw new Error(`${FILES_FILE}: a line needs an id, a tab and a path: "${line}"`);
+    map.set(key.trim(), file.trim());
+  }
+  return map;
+}
+
+export function hashOf(root, file) {
+  const p = path.join(root, file);
+  if (!fs.existsSync(p)) throw new Error(`${FILES_FILE} names ${file}, which is not there`);
+  return crypto.createHash('sha256').update(fs.readFileSync(p)).digest('hex');
+}
+
+/**
+ * The register from the sources and the register as it stood. Pure but for `hash(file)`.
+ * A part's key is `<kind>:<id>`: an id may stand in two kinds (a cue and its music line).
+ */
+export function buildRegister(sources, previous = null, files = new Map(), hash = () => null, kinds = KINDS) {
+  const units = new Set(sources.units);
+  const rowOf = new Map(sources.rows.map((r) => [r.row, r]));
+  const sample = firstLevelKeys(sources);
+  const before = new Map((previous?.parts ?? []).map((p) => [`${p.kind}:${p.id}`, p]));
+  const parts = [];
+  const seen = new Set();
+  for (const k of kinds) {
+    if (!k.on) continue;
+    for (const { id, unit, row = k.row } of k.parts(sources)) {
+      const key = `${k.kind}:${id}`;
+      if (!id) throw new Error(`the kind ${k.kind} gave a part without an id`);
+      if (seen.has(key)) throw new Error(`the part ${key} is named twice by the data`);
+      if (!units.has(unit)) throw new Error(`the part ${key} has the unit "${unit}", which config/showcase.json does not name`);
+      const tableRow = rowOf.get(row);
+      if (!tableRow || row === FIRST_LEVEL_ROW) throw new Error(`the part ${key} stands in the row "${row}", which is no row of its own in the table of ${METHOD_FILE}`);
+      // `game`: a thing every land, or every unit, uses (the lead's ruling on R1).
+      if (unit !== 'game' && !tableRow.units.includes(unit)) throw new Error(`the part ${key} has the unit "${unit}", and its row "${tableRow.name}" has ${tableRow.units.join(', ')}`);
+      seen.add(key);
+      const old = before.get(key);
+      const file = files.get(key) ?? null;
+      const part = { id, kind: k.kind, row, unit, state: old?.state ?? 'stand-in', file, hash: file ? hash(file) : null };
+      if (sample.has(key)) part.sample = true;
+      parts.push(part);
+    }
+  }
+  // Nothing is removed: a line the sources no longer name stays, marked.
+  for (const [key, old] of before) if (!seen.has(key)) parts.push({ ...old, gone: true });
+  for (const p of parts) if (!STATES.includes(p.state)) throw new Error(`the part ${p.kind}:${p.id} has the state "${p.state}"`);
+  return {
+    made_by: 'pipeline/parts.mjs (npm run parts); do not edit by hand: a state moves by "npm run parts -- --state <kind>:<id>=<state>"',
+    what_a_part_is: `one thing the plan names by its id, and a thing of the table of ${METHOD_FILE} to which the plan gives no id, by the id a stand-in list gives it (the manager, BUILD-19); no string, no setting`,
+    states: STATES,
+    kinds: kinds.map((k) => (k.on ? { kind: k.kind, on: true, from: k.from } : { kind: k.kind, on: false, waits: k.waits ?? 'struck' })),
+    rows: rowTable(parts, sources.rows),
+    counts: countsOf(parts),
+    parts,
+  };
+}
+
+/** The table of the kit, row by row, with the parts that stand in each: the first level's are the parts marked `sample`. */
+export function rowTable(parts, rows) {
+  const live = parts.filter((p) => !p.gone);
+  return rows.map((r) => {
+    const mine = r.row === FIRST_LEVEL_ROW ? live.filter((p) => p.sample) : live.filter((p) => p.row === r.row);
+    const by = {};
+    for (const p of mine) by[p.state] = (by[p.state] ?? 0) + 1;
+    return { row: r.row, name: r.name, units: r.units, parts: mine.length, by_state: by };
+  });
+}
+
+/** Counts of the lines that stand (a line marked gone is counted apart, in `gone`). */
+export function countsOf(parts) {
+  const live = parts.filter((p) => !p.gone);
+  const by = (key) => {
+    const out = {};
+    for (const p of live) out[p[key]] = (out[p[key]] ?? 0) + 1;
+    return out;
+  };
+  return { parts: live.length, gone: parts.length - live.length, sample: live.filter((p) => p.sample).length, by_kind: by('kind'), by_row: by('row'), by_unit: by('unit'), by_state: by('state') };
+}
+
+/**
+ * The committed register beside the register the sources give now. A line marked `gone` is kept by rule and is no
+ * fault; it is counted apart. Ids are written `<kind>:<id>`.
+ */
+export function compare(committed, fresh) {
+  const key = (p) => `${p.kind}:${p.id}`;
+  const count = (parts) => { const out = {}; for (const p of parts) out[p.kind] = (out[p.kind] ?? 0) + 1; return out; };
+  const now = fresh.parts.filter((p) => !p.gone);
+  const all = committed?.parts ?? [];
+  const held = all.filter((p) => !p.gone);
+  const heldKeys = new Set(held.map(key));
+  const nowKeys = new Set(now.map(key));
+  const byState = {};
+  for (const p of held) byState[p.state] = (byState[p.state] ?? 0) + 1;
+  return {
+    register: { total: held.length, byKind: count(held), byState },
+    data: { total: now.length, byKind: count(now) },
+    rows: rowTable(all, fresh.rows.map(({ row, name, units }) => ({ row, name, units }))),
+    emptyRows: rowTable(all, fresh.rows).filter((r) => r.parts === 0).map((r) => r.name),
+    missing: now.map(key).filter((k) => !heldKeys.has(k)),
+    extra: held.map(key).filter((k) => !nowKeys.has(k)),
+    gone: all.filter((p) => p.gone).map(key),
+    badState: all.filter((p) => !STATES.includes(p.state)).map(key),
+  };
+}
+
+/** One line a part, so that a change of one part is a change of one line. */
+export function serialize(register) {
+  const { parts, ...head } = register;
+  const top = JSON.stringify(head, null, 2).replace(/\n\}$/, ',\n  "parts": [\n');
+  return `${top}${parts.map((p) => `    ${JSON.stringify(p)}`).join(',\n')}\n  ]\n}\n`;
+}
+
+export function make(root, firstRunFile = undefined) {
+  const sources = readSources(root, firstRunFile);
+  const p = path.join(root, REGISTER_FILE);
+  const previous = fs.existsSync(p) ? JSON.parse(fs.readFileSync(p, 'utf8')) : null;
+  const register = buildRegister(sources, previous, readFiles(root), (file) => hashOf(root, file));
+  return { register, text: serialize(register), previous, sources };
+}
+
+function main() {
+  const args = process.argv.slice(2);
+  const opt = (name) => { const i = args.indexOf(name); return i >= 0 ? args[i + 1] : undefined; };
+  const root = path.resolve(opt('--root') ?? path.join(HERE, '..'));
+  const out = path.resolve(opt('--out') ?? path.join(root, REGISTER_FILE));
+  const config = readJson(root, 'config/showcase.json');
+  const firstRunFile = path.resolve(opt('--first-run-file') ?? path.join(root, FIRST_RUN_FILE));
+  // Every word after an option, up to the next option, is one of its moves.
+  const wordsAfter = (name) => { const w = []; for (let i = args.indexOf(name) + 1; i > 0 && i < args.length && !args[i].startsWith('--'); i += 1) w.push(args[i]); return w; };
+  if (args.includes('--first-run')) {
+    // The one way the list of a first run's screens is written: screen by named screen, with who proves it.
+    const marks = wordsAfter('--first-run');
+    const by = opt('--by');
+    if (!marks.length || !by) { console.error('parts: --first-run needs <screen>=<way> [...] and --by "<who proves it>"'); process.exit(1); }
+    const d = readSources(root, firstRunFile);
+    const order = [...d.screensRun.screens, ...d.screensMenus.screens].map((x) => x.id);
+    const held = new Map(d.firstRunScreens.map((x) => [x.id, x]));
+    for (const mark of marks) {
+      const [id, way] = mark.split('=');
+      if (!order.includes(id)) { console.error(`parts: FAIL: "${id}" is no screen of src/data/ui/screens_run.json or screens_menus.json`); process.exit(1); }
+      if (!FIRST_RUN_WAYS.includes(way)) { console.error(`parts: FAIL: "${way}" is none of ${FIRST_RUN_WAYS.join(', ')}`); process.exit(1); }
+      console.log(`parts: first run: ${id}: ${held.get(id)?.way ?? 'not named'} -> ${way}`);
+      held.set(id, { id, way, by });
+    }
+    const list = {
+      made_by: 'pipeline/parts.mjs (npm run parts -- --first-run <screen>=<way> [...] --by "<who proves it>"); do not edit by hand',
+      what: `the screens a first run meets (${METHOD_FILE}, the table's second row): the way a first run comes to each and who proves it; a screen of no line is UNKNOWN`,
+      ways: FIRST_RUN_WAYS,
+      marked_sample: FIRST_RUN_MARKED,
+      screens: order.filter((id) => held.has(id)).map((id) => held.get(id)),
+    };
+    const { screens, ...head } = list;
+    fs.mkdirSync(path.dirname(firstRunFile), { recursive: true });
+    fs.writeFileSync(firstRunFile, `${JSON.stringify(head, null, 2).replace(/\n\}$/, ',\n  "screens": [\n')}${screens.map((x) => `    ${JSON.stringify(x)}`).join(',\n')}\n  ]\n}\n`);
+    console.log(`parts: wrote ${path.relative(root, firstRunFile)} (${screens.length} screens named of ${order.length})`);
+  }
+  const { register, text, sources } = make(root, firstRunFile);
+  const c = register.counts;
+  const table = () => {
+    console.log(`parts: ${c.parts} parts in ${Object.keys(c.by_kind).length} kinds; by state: ${Object.entries(c.by_state).map(([s, n]) => `${s} ${n}`).join(', ')}; lines kept of parts the sources no longer name: ${c.gone}`);
+    for (const k of register.kinds) console.log(`parts:   ${k.kind.padEnd(16)} ${k.on ? String(c.by_kind[k.kind] ?? 0).padStart(5) : '    -'}  ${k.on ? k.from : `NOT REGISTERED: ${k.waits}`}`);
+    console.log(`parts: by row of the table of ${METHOD_FILE} (the first level's are the parts marked sample, which stand in their own rows too):`);
+    for (const r of register.rows) console.log(`parts:   ${String(r.parts).padStart(5)}  ${r.name}`);
+    console.log(`parts: by unit: ${Object.entries(c.by_unit).map(([u, n]) => `${u} ${n}`).join(', ')}`);
+    const all = [...sources.screensRun.screens, ...sources.screensMenus.screens].map((x) => x.id);
+    const named = new Map(sources.firstRunScreens.map((x) => [x.id, x.way]));
+    console.log(`parts: the screens a first run meets (${FIRST_RUN_FILE}; marked sample: ${FIRST_RUN_MARKED.join(', ')}): ${FIRST_RUN_WAYS.map((w) => `${w} ${all.filter((id) => named.get(id) === w).length}`).join(', ')}, named by nobody (UNKNOWN) ${all.filter((id) => !named.has(id)).length}, of ${all.length}`);
+  };
+  const moves = wordsAfter('--state');
+  if (args.includes('--state')) {
+    // The one way a state moves: named part by named part. The register is made again around it.
+    if (!moves.length) { console.error('parts: --state needs <kind>:<id>=<state>'); process.exit(1); }
+    const held = JSON.parse(fs.readFileSync(out, 'utf8'));
+    const byKey = new Map(held.parts.map((p) => [`${p.kind}:${p.id}`, p]));
+    for (const move of [...new Set(moves)]) {
+      const at = move.lastIndexOf('=');
+      const [key, state] = [move.slice(0, at), move.slice(at + 1)];
+      const part = byKey.get(key);
+      if (at < 0 || !part) { console.error(`parts: FAIL: the register holds no part "${key}"`); process.exit(1); }
+      if (!STATES.includes(state)) { console.error(`parts: FAIL: "${state}" is none of ${STATES.join(', ')}`); process.exit(1); }
+      console.log(`parts: ${key}: ${part.state} -> ${state}`);
+      part.state = state;
+    }
+    const again = buildRegister(readSources(root, firstRunFile), held, readFiles(root), (file) => hashOf(root, file));
+    fs.writeFileSync(out, serialize(again));
+    console.log(`parts: wrote ${path.relative(root, out)}; by state: ${Object.entries(again.counts.by_state).map(([s, n]) => `${s} ${n}`).join(', ')}`);
+    return;
+  }
+  if (args.includes('--count')) { table(); return; }
+  if (args.includes('--check')) {
+    // The record the gate's M2 reads (out/work/, never committed): the register as committed beside the data as read now.
+    const committed = fs.existsSync(out) ? fs.readFileSync(out, 'utf8') : null;
+    const record = compare(committed === null ? null : JSON.parse(committed), register);
+    const recordFile = path.join(root, config.paths.work, 'parts/check.json');
+    fs.mkdirSync(path.dirname(recordFile), { recursive: true });
+    fs.writeFileSync(recordFile, `${JSON.stringify(record, null, 2)}\n`);
+    const where = path.relative(root, out);
+    console.log(`parts: by kind, the register beside the sources (${where} beside ${config.paths.data}, ${KIT_PARTS_FILE}, ${STAND_INS_FILE} and ${SCENE_STAND_INS_FILE}):`);
+    for (const k of Object.keys(record.data.byKind)) console.log(`parts:   ${k.padEnd(16)} ${String(record.register.byKind[k] ?? 0).padStart(5)} ${String(record.data.byKind[k]).padStart(5)}  ${record.register.byKind[k] === record.data.byKind[k] ? 'equal' : 'DIFFERS'}`);
+    console.log(`parts:   ${'total'.padEnd(16)} ${String(record.register.total).padStart(5)} ${String(record.data.total).padStart(5)}  ${record.register.total === record.data.total ? 'equal' : 'DIFFERS'}`);
+    console.log(`parts: by row of the table of ${METHOD_FILE}, the parts of the register in each:`);
+    for (const r of record.rows) console.log(`parts:   ${String(r.parts).padStart(5)}  ${r.parts ? 'has parts' : 'NO PART '}  ${r.name}`);
+    console.log(`parts: by state: ${Object.entries(record.register.byState).map(([s, n]) => `${s} ${n}`).join(', ') || 'none'}; lines kept of parts the data no longer names: ${record.gone.length}`);
+    console.log(`parts: record ${path.relative(root, recordFile)}`);
+    const faults = [];
+    if (committed === null) faults.push(`${where} is not there`);
+    if (record.emptyRows.length) faults.push(`${record.emptyRows.length} rows of the table of ${METHOD_FILE} with no part (first: ${record.emptyRows[0]})`);
+    if (record.missing.length) faults.push(`${record.missing.length} parts the data names and the register lacks (first: ${record.missing[0]})`);
+    if (record.extra.length) faults.push(`${record.extra.length} parts the register holds, not marked gone, that the data does not name (first: ${record.extra[0]})`);
+    if (record.badState.length) faults.push(`${record.badState.length} parts with a state that is none of ${STATES.join(', ')} (first: ${record.badState[0]})`);
+    if (committed !== null && !faults.length && committed !== text) {
+      const x = committed.split('\n'); const y = text.split('\n');
+      faults.push(`${where} differs from what the sources give, first at line ${x.findIndex((l, i) => l !== y[i]) + 1}`);
+    }
+    if (faults.length) { console.error(`parts: FAIL: ${faults.join('; ')}. Run: npm run parts`); process.exit(1); }
+    console.log(`parts: PASS: ${where} and the data agree by kind, part by part.`);
+    return;
+  }
+  fs.mkdirSync(path.dirname(out), { recursive: true });
+  fs.writeFileSync(out, text);
+  table();
+  console.log(`parts: wrote ${path.relative(root, out)} (${Buffer.byteLength(text)} bytes).`);
+}
+
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main();
