@@ -3,13 +3,12 @@
 // the contract, and over whole runs of the first level on the modules of today.
 import { describe, expect, it } from 'vitest';
 import { musicList, soundCues } from '../../src/data/index';
-import { EVENT_TYPES } from '../../src/sim/index';
 import type { SimEvent } from '../../src/sim/index';
 import {
   CUES_OF_TODAY, CUE_IDS, SoundCounter, TRIGGERS, TRIGGER_NAMES, cueCounts, cuesFrom, cuesOf, cuesOfSignals, cuesWaiting, ends, isLoop, newMemory, pairing, reachOf, signalsOf, signalsOfStart, sourceOf, sourcesOf,
 } from '../../src/sound/index';
 import type { TriggerFacts } from '../../src/sound/index';
-import { madeFor, theRest } from './events';
+import { EVENT_NAMES, madeFor, theRest } from './events';
 import { BED_SEEDS, ride, start } from './ride';
 
 /** How long a whole run may take on a slow machine, in milliseconds of the test's own patience. */
@@ -57,7 +56,7 @@ describe('the cues and their triggers', () => {
     expect(TRIGGER_NAMES.filter((name) => !used.has(name))).toEqual([]);
     for (const name of TRIGGER_NAMES) {
       const facts: TriggerFacts = TRIGGERS[name];
-      if (facts.event !== undefined) expect(EVENT_TYPES).toContain(facts.event);
+      if (facts.event !== undefined) expect(EVENT_NAMES).toContain(facts.event);
       if (facts.source !== 'rules') expect(facts.event).toBeUndefined();
     }
   });
@@ -77,7 +76,7 @@ describe('the cues and their triggers', () => {
   it('no made event fires a cue the list of today does not name, and an event sends only signals of the rules', () => {
     const memory = newMemory(start);
     const events: SimEvent[] = [...lines.flatMap((line) => line.made!.events), ...theRest()];
-    expect(new Set(events.map((event) => event.type)).size).toBe(EVENT_TYPES.length);
+    expect([...new Set(events.map((event) => event.type))].sort()).toEqual([...EVENT_NAMES].sort());
     for (const event of events) {
       for (const signal of signalsOf(event, memory)) {
         expect(sourceOf(signal.trigger)).toBe('rules');

@@ -2,11 +2,10 @@
 // (game-plan/SOUND.md section 6, read into src/data/sound.json) names when it plays in words; the code needs
 // a name. Each trigger below is one such name, with where it comes from:
 //
-//   rules      an event of the contract as it stands today (src/sim/contract/events.ts, the 34 of EVENT_TYPES),
-//              or a thing told from those events and the run's start alone;
-//   contract3  an event the 34 do not carry: asked of CONTRACT 3 (work/PHASE-2-MAP.md 3.3, ask 5). The names
-//              here are those of work/CONTRACT-3-ASKS.md rev 18 (a name with a dot is told from the event before
-//              the dot); they stand in until the contract is cut;
+//   rules      an event of the contract (src/sim/contract/events.ts: the 34 of EVENT_TYPES and the events
+//              CONTRACT 3 added, CONTRACT_3_EVENTS), or a thing told from those events and the run's start alone;
+//   contract3  an event the contract does not carry yet: none since CONTRACT 3 was cut; the word stays for
+//              the next ask;
 //   app        a move of the screens (the pause, a press, a screen that stands), which the rules do not report;
 //   scene      a thing only the picture knows (a drawn prop in view).
 //
@@ -28,7 +27,6 @@ export interface TriggerFacts {
 
 const rules = (event: EventType, key = ''): TriggerFacts => ({ source: 'rules', event, key });
 const starts = (key = ''): TriggerFacts => ({ source: 'rules', key });
-const waits = (key = ''): TriggerFacts => ({ source: 'contract3', key });
 const app = (key = ''): TriggerFacts => ({ source: 'app', key });
 
 export const TRIGGERS = {
@@ -84,38 +82,39 @@ export const TRIGGERS = {
   // --- the run's start (RunStart: no event of the rules says a run began) --------------------------
   runBegins: starts(),
   'runBegins.land': starts('land'),
-  // --- asked of CONTRACT 3 (the names of rev 18 of the asks) ---------------------------------------
-  weaponFired: waits('weapon|beat'),
-  statusLaid: waits('status'),
-  attackBeat: waits('body|attack|beat'),
-  riderMoved: waits('moving or stopped'),
-  'riderMoved.mount': waits('mount'),
-  riderTurned: waits(),
-  riderBumped: waits('small, heavy or boss'),
-  'riderBumped.land': waits('land'),
-  enemyBeat: waits('body|beat'),
-  hazardEnded: waits(),
-  propBroken: waits(),
-  itemDropped: waits('kind'),
-  freezeEnded: waits(),
-  auraEnded: waits(),
-  'pickupCollected.size': waits('size'),
-  'eliteArrived.veteran': waits(),
-  'bossWarning.dread': waits(),
+  // --- the events CONTRACT 3 added (src/sim/contract/events.ts, CONTRACT_3_EVENTS; a name with a dot is told
+  // from the event before the dot). None sounds until its owner sends it. --------------------------------
+  weaponFired: rules('weaponFired', 'weapon|beat (a mutation line: the id of its stage)'),
+  statusLaid: rules('statusLaid', 'status'),
+  attackBeat: rules('attackBeat', 'body|attack|beat'),
+  riderMoved: rules('riderMoved', 'moving or stopped'),
+  'riderMoved.mount': rules('riderMoved', 'mount'),
+  riderTurned: rules('riderTurned'),
+  riderBumped: rules('riderBumped', 'small, heavy or boss'),
+  'riderBumped.land': rules('riderBumped', 'land'),
+  enemyBeat: rules('enemyBeat', 'body|beat'),
+  hazardEnded: rules('hazardEnded'),
+  propBroken: rules('propBroken'),
+  itemDropped: rules('itemDropped', 'kind'),
+  freezeEnded: rules('freezeEnded'),
+  auraEnded: rules('auraEnded'),
+  'pickupCollected.size': rules('pickupCollected', 'large'),
+  'eliteArrived.veteran': rules('eliteArrived'),
+  'bossWarning.dread': rules('bossWarning'),
   // A boss's, a Runner's or a lord's own moment (V3; the Runner's four, V4, are among them).
-  bossBeat: waits('body|moment'),
+  bossBeat: rules('bossBeat', 'body|moment'),
   // A fight that ends without a kill: the Runner leaves (B5).
-  bossEscaped: waits('card'),
+  bossEscaped: rules('bossEscaped', 'card'),
   // The warning and the ring of a fight whose role is `lord` (B7: `role` on bossWarning and ringLocked).
-  'bossWarning.lord': waits('card'),
-  'ringLocked.lord': waits('card'),
-  lordPhase: waits('card|phase'),
-  lordKilled: waits('card'),
-  // The ends of loops (asks 5l to 5q): V6, attackBeat's beats `end` and `lock`; V7, hazardEnded with its owner;
-  // V8, `last` on weaponFired's beat `end`; V9, ringFell at every end of a ring.
-  'hazardEnded.owner': waits('body|attack'),
-  'weaponFired.last': waits('weapon'),
-  ringFell: waits(),
+  'bossWarning.lord': rules('bossWarning', 'card'),
+  'ringLocked.lord': rules('ringLocked', 'card'),
+  lordPhase: rules('lordPhase', 'card|phase'),
+  lordKilled: rules('lordKilled', 'card'),
+  // The ends of loops: V6, attackBeat's beats `end` and `lock`; V7, hazardEnded with its owner; V8, `last` on
+  // weaponFired's beat `end`; V9, ringFell at every end of a ring.
+  'hazardEnded.owner': rules('hazardEnded', 'body|attack'),
+  'weaponFired.last': rules('weaponFired', 'weapon'),
+  ringFell: rules('ringFell'),
   // --- the app's ----------------------------------------------------------------------------------
   'app.pause': app(),
   'app.resume': app(),

@@ -14,7 +14,7 @@
 // is never mended by hand. To write it: SOUND_PAIRING_WRITE=1 npx vitest run tests/sound/pairing.test.ts
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { catalogue, fusions, kitCards, levels, soundCues, weapons } from '../../../src/data/index';
+import { catalogue, dataTable, fusions, kitCards, levels, soundCues, weapons } from '../../../src/data/index';
 import type { SoundCueId } from '../../../src/data/index';
 import { LINE, PICKUP } from '../../../src/sim/field/index';
 import { factsOf } from '../../../src/sim/weapons/recipes';
@@ -59,6 +59,23 @@ function coverage(): CoverageRow[] {
 // The ids of the catalogue
 
 const plain = (text: string) => text.toLowerCase().replace(/[^a-z0-9]/g, '');
+
+/** The id of the stage of the mount's mutations whose name the cue's name opens with. */
+function stageId(cue: string, stageName: string): string {
+  const table = dataTable('mutations');
+  for (const line of table.order) {
+    const stage = table.rows[line]!.stages?.find((of) => plain(of.name) === stageName);
+    if (stage) return stage.id;
+  }
+  throw new Error(`${cue}: no stage of the mutations is named ${stageName}`);
+}
+
+/** The phase a lord's gate opens, from the row's words "Phase I to II": the strokes of the numeral after "to". */
+function phaseOpened(cue: string, what: string): number {
+  const to = /Phase I+ to (I+)$/.exec(what);
+  if (!to) throw new Error(`${cue}: the gate names no phase it opens`);
+  return to[1]!.length;
+}
 const BESTIARY = /^Bestiary \/ LA(\d+):/;
 const landCode = (n: number) => levels.find((l) => l.number === n)!.code ?? `LA${n}`;
 
@@ -328,7 +345,9 @@ export function makePairing(): Made {
         const stageName = plain(name.split(':')[0]!);
         // The Holy line's first stage heals on a kill (X022): the rider's heal names its source today.
         if (stageName === 'halo') out = [pair('riderHealed', mutationId('holy'))];
-        else out = [pair('weaponFired', key(stageName, 'fire'))];
+        // A line fires as `mutation_<line>` from no slot (the contract's weaponFired); the sound keys it by the id
+        // of the stage the line has reached, as the data's table of the mutations names the stage.
+        else out = [pair('weaponFired', key(stageId(id, stageName), 'fire'))];
       }
     } else if (group === 'E') {
       const element = /^Finish of a fall: (\w+)$/.exec(name);
@@ -436,8 +455,9 @@ export function makePairing(): Made {
         if (/^entrance/.test(what)) out = [pair('bossWarning.lord', lord.name)];
         else if (/^march/.test(what)) out = [pair('bossBeat', key(lord.body.id, 'step'))];
         else if (/flinch/.test(what)) out = [pair('enemyHit.body', lord.body.id)];
-        else if (/^first gate/.test(what)) out = [pair('lordPhase', key(lord.name, 'first'))];
-        else if (/^second gate/.test(what)) out = [pair('lordPhase', key(lord.name, 'second'))];
+        // The contract's `lordPhase.phase` is the phase the gate opens: the row's own words name it
+        // ("first gate, Phase I to II"), a count of strokes.
+        else if (/^(first|second) gate/.test(what)) out = [pair('lordPhase', key(lord.name, String(phaseOpened(id, what))))];
         else if (/^death/.test(what)) out = [pair('lordKilled', lord.name)];
       } else if (code) {
         const of = lordByCode(code[1]!);
