@@ -1,4 +1,4 @@
-// The Drowned Baron, the lord of Blighted Mire (game-plan/ENEMIES-lords.md l.205 to l.279): his six cards.
+// The Drowned Baron, the lord of Blighted Mire (game-plan/ENEMIES-lords.md l.205 to l.281): his six cards.
 // B1 Anchor Fall is a stamp ahead of his boot; B2 Bog Gates a ring of muck that closes on the arena's middle
 // with one wedge left dry; B3 Mire Breath two geysers, near then far; B4 Undertow Mooring two curved wakes
 // from his flukes; B5 The Toll Returns a wake out from the drain seal and back, with a dry notch; B6 Empty
@@ -19,13 +19,12 @@ export const BARON_LAND = 3;
 
 /** How near two angles are before they count as tied: the width of the arithmetic, no measure of the game. */
 const TIE = 1e-9;
-/** How many straight pieces a curved wake is laid in, and how finely its meeting with the wall is sought: finenesses of the drawing, no numbers of the game. */
-const CHORDS = 8;
+/** How finely a curved wake's meeting with the wall is sought: finenesses of the search, no measures of the game. */
 const WALL_STEPS = 64;
 const WALL_HALVINGS = 24;
 
 /**
- * The four causeway directions, the nearest to the rider first (B2 l.229 "the nearest of the four causeway
+ * The four causeway directions, the nearest to the rider first (B2 l.230 "the nearest of the four causeway
  * directions to the rider ... if tied, choose the gate side").
  * PICK (the plan names the four directions nowhere; the Arena, l.210, is "a submerged causeway", and l.27 has
  * the gate line run straight up and down the screen): the gate's direction and each quarter turn from it,
@@ -52,7 +51,7 @@ function gapped(at: Vec, rInner: number, rOuter: number, gapDir: number, gap: nu
 }
 
 /**
- * B2 Bog Gates (l.227 to l.235): a wall of muck closes from radius 5.5 L to 2.0 L round the arena's middle;
+ * B2 Bog Gates (l.228 to l.237): a wall of muck closes from radius 5.5 L to 2.0 L round the arena's middle;
  * one wedge stays clear along its whole length.
  */
 function bogGates(code: string, heading: string): LordCard {
@@ -76,7 +75,7 @@ function bogGates(code: string, heading: string): LordCard {
     strike(c, t, of) {
       const h = laid(c)[0];
       if (!h) return;
-      // PICK (l.232 "A 0.8 L wide traveling annulus of muck advances from outer radius 5.5 L to 2.0 L"; "wall
+      // PICK (l.233 "A 0.8 L wide traveling annulus of muck advances from outer radius 5.5 L to 2.0 L"; "wall
       // collapses before entering the inner circle"): its leading, inner edge travels the whole shown path in
       // the strike's time, as a lane's head does (l.28), the wall 0.8 L deep behind that edge and no part of
       // it outside the path's start.
@@ -88,7 +87,7 @@ function bogGates(code: string, heading: string): LordCard {
 }
 
 /**
- * B3 Mire Breath (l.237 to l.245): a geyser at the rider's locked point and one farther along his travel
+ * B3 Mire Breath (l.239 to l.248): a geyser at the rider's locked point and one farther along his travel
  * line; the near one hurts first, the far one after it.
  */
 function mireBreath(code: string, heading: string): LordCard {
@@ -114,7 +113,7 @@ function mireBreath(code: string, heading: string): LordCard {
       const moving = hypot(rider.vel.x, rider.vel.y) > 0;
       const dir = moving ? atan2(rider.vel.y, rider.vel.x) : c.own.aim;
       const far = along(near, dir, farL);
-      // PICK (l.239 "Drop the second if illegal" names no test): the far ring is illegal when it does not lie
+      // PICK (l.241 "Drop the second if illegal" names no test): the far ring is illegal when it does not lie
       // whole inside the wall, or when with it the two leave the rider no way out (l.30).
       if (dist(far, ring) <= ring.r - r) {
         const h = lay(c, this, { kind: 'circle', x: far.x, y: far.y, r }, strikeAt, of);
@@ -147,7 +146,7 @@ function onArc(at: Vec, aim: number, side: number, turn: number, over: number, s
 }
 
 /**
- * B4 Undertow Mooring (l.247 to l.255): two curved wakes from his flukes that turn away from each other, a dry
+ * B4 Undertow Mooring (l.250 to l.259): two curved wakes from his flukes that turn away from each other, a dry
  * pocket between them; only each wake's moving front hurts.
  */
 function undertowMooring(code: string, heading: string): LordCard {
@@ -161,6 +160,10 @@ function undertowMooring(code: string, heading: string): LordCard {
   // "both 0.65 L deep fronts break from the flukes at 5 L per 0.90 s": the Strike's second length over its
   // third time (its first time is the longest strike and its second the launch's instant).
   const pace = measure(heading, 'Strike', 'L', PLACE.SECOND) / measure(heading, 'Strike', 's', PLACE.THIRD);
+  // PICK (l.252 "constant-curvature wake lanes"; the contract's shapes hold no arc): a wake's mark is laid in
+  // straight pieces, none longer than its front is deep (l.255), so that the count is the plan's own two
+  // measures and no number of this file. To undo: one shape a wake once the contract holds a curved lane.
+  const pieces = Math.ceil(over / depth);
   /** His left is a quarter turn back from his aim on the state's ground, his right a quarter turn on. */
   const SIDES = [-1, 1] as const;
   const turnOf = (side: number, mirror: boolean): number => turns[(side < 0) !== mirror ? 0 : 1]!;
@@ -187,6 +190,10 @@ function undertowMooring(code: string, heading: string): LordCard {
     return lo;
   };
   const place = (c: CardCtx, card: LordCard, strikeAt: number, mirror: boolean): number => {
+    // PICK (l.252 "starting at the flukes on the locked rider bearing" names no point for the flukes, and
+    // l.254 has him set them down before him: "Sets flukes down; sinks to hips"): both wakes leave one
+    // point, the front edge of his body on the locked bearing (frame.ts, frontFoot, as B1's "planted boot"
+    // is taken), and part from there. To undo: a point a fluke, once the plan or the art names where they lie.
     const at = frontFoot(c, c.own.aim);
     c.own.mem['x'] = at.x;
     c.own.mem['y'] = at.y;
@@ -200,8 +207,8 @@ function undertowMooring(code: string, heading: string): LordCard {
       // The wake's mark, laid in straight pieces; its round ends lie inside its stated length, as a lane's do
       // (geometry.ts, lane).
       const inset = Math.min(wide / 2, length / 2);
-      const point = (i: number): Vec => onArc(at, c.own.aim, side, turn, over, inset + ((length - inset - inset) * i) / CHORDS).p;
-      for (let i = 0; i < CHORDS; i++) {
+      const point = (i: number): Vec => onArc(at, c.own.aim, side, turn, over, inset + ((length - inset - inset) * i) / pieces).p;
+      for (let i = 0; i < pieces; i++) {
         const a = point(i);
         const b = point(i + 1);
         const h = lay(c, card, { kind: 'capsule', x0: a.x, y0: a.y, x1: b.x, y1: b.y, r: wide / 2 }, strikeAt, of);
@@ -216,7 +223,7 @@ function undertowMooring(code: string, heading: string): LordCard {
     ...base(code, heading),
     ready: () => true,
     tell(c, strikeAt) {
-      // "Mirror if needed" (l.249; l.30 "Try the card's legal placement, then mirror"): the plan's own sides
+      // "Mirror if needed" (l.252; l.30 "Try the card's legal placement, then mirror"): the plan's own sides
       // first, then the two turns changed over; when neither leaves a way out the frame takes the fallback.
       let of = place(c, this, strikeAt, false);
       if (answerable(c, this)) return of;
@@ -243,13 +250,13 @@ function undertowMooring(code: string, heading: string): LordCard {
         const travel = h.own['travel'] as number;
         // A clipped wake "ends on arrival"; a piece the front has left is spent, a piece ahead of it stays
         // a warning, and the piece it is in carries the front.
-        if (front - stride >= travel || front > (travel * (piece + 1)) / CHORDS) {
-          const last = piece === CHORDS - 1 && front - stride < travel;
+        if (front - stride >= travel || front > (travel * (piece + 1)) / pieces) {
+          const last = piece === pieces - 1 && front - stride < travel;
           if (!last) {
             spend(c, h);
             continue;
           }
-        } else if (front <= (travel * piece) / CHORDS) continue;
+        } else if (front <= (travel * piece) / pieces) continue;
         const f = Math.min(front, travel);
         const deep = Math.min(depth, f);
         const turn = turnOf(side, mirror);
@@ -265,7 +272,7 @@ function undertowMooring(code: string, heading: string): LordCard {
 }
 
 /**
- * B5 The Toll Returns (l.257 to l.265): a wake out from the drain seal to radius 3.0 L, a harmless drop, then
+ * B5 The Toll Returns (l.261 to l.270): a wake out from the drain seal to radius 3.0 L, a harmless drop, then
  * a crest of the same depth back in; one notch stays dry both times.
  */
 function tollReturns(code: string, heading: string): LordCard {
@@ -285,7 +292,7 @@ function tollReturns(code: string, heading: string): LordCard {
     ready: () => true,
     tell(c, strikeAt) {
       const of = c.ctx.ticks(strikeS);
-      // "Keep a 75-degree notch dry from seal to outside, selecting the nearest legal axis" (PICK: the axes
+      // "Keep a 75-degree notch dry from seal to outside, selecting the nearest legal axis" (l.263. PICK: the axes
       // are B2's four causeway directions, the nearest to the rider tried first; legal is l.30's way out).
       const axes = causewayAxes(c);
       for (const dir of [...axes, axes[0]!]) {
@@ -322,7 +329,7 @@ function tollReturns(code: string, heading: string): LordCard {
 }
 
 /**
- * B6 Empty Basin (l.267 to l.275): a T of gutters from the drain seal, a stem and a crossbar at its far end;
+ * B6 Empty Basin (l.272 to l.281): a T of gutters from the drain seal, a stem and a crossbar at its far end;
  * the whole T upwells at once and stays live to the strike's end.
  */
 function emptyBasin(code: string, heading: string): LordCard {
@@ -340,7 +347,7 @@ function emptyBasin(code: string, heading: string): LordCard {
     tell(c, strikeAt) {
       const of = c.ctx.ticks(strikeS);
       const ring = c.fight.ring!;
-      // PICK ("the nearest legal floor axis" names neither the axes nor nearest to what): B2's four causeway
+      // PICK (l.274 "the nearest legal floor axis" names neither the axes nor nearest to what): B2's four causeway
       // directions, the nearest to the rider tried first; legal is l.30's way out.
       const axes = causewayAxes(c);
       for (const dir of [...axes, axes[0]!]) {
@@ -352,9 +359,9 @@ function emptyBasin(code: string, heading: string): LordCard {
         const back = Math.min(span, toWall(ring, end, across + TURN / 2));
         const forth = Math.min(span, toWall(ring, end, across));
         lay(c, this, lane(ring, dir, long, stemWide), strikeAt, of).own['part'] = 'stem';
-        // "Three joined Bolt segments forming a T" (l.268), "then branch both ways": the crossbar is laid as
+        // "Three joined Bolt segments forming a T" (l.275), "then branch both ways": the crossbar is laid as
         // its two arms, parted where the stem meets it. Their two capsules share that point and the bar's
-        // width, so together they cover the one crossbar of l.267 and no more.
+        // width, so together they cover the one crossbar of l.274 and no more.
         const bar = lane(along(end, across, -back), across, back + forth, barWide);
         const run = dist({ x: bar.x0, y: bar.y0 }, { x: bar.x1, y: bar.y1 });
         const join = along({ x: bar.x0, y: bar.y0 }, across, Math.min(run, Math.max(0, back - barWide / 2)));
@@ -385,7 +392,7 @@ export function baron(_ctx: Ctx, section: LordSection, _kit: LordKit): Lord {
       B1: {
         // "Heavy at 0.18 s": the flukes strike at the Keys' named instant and at no other.
         ...stampCard('B1', b1, named(b1, 'Keys', 'time_s'), named(b1, 'Strike', 'duration_s'), (c) => {
-          // PICK ("his planted boot" names no point): his front foot, as V1's fan takes it (l.66; frame.ts,
+          // PICK (B1 l.219 "his planted boot" names no point): his front foot, as V1's fan takes it (l.66; frame.ts,
           // frontFoot).
           const at = along(frontFoot(c, c.own.aim), c.own.aim, ahead);
           return [{ kind: 'circle', x: at.x, y: at.y, r: named(b1, 'Tell', 'radius_L') }];

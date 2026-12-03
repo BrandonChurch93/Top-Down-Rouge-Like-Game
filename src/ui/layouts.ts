@@ -44,6 +44,14 @@ export interface LayoutElement {
   floor?: string | false;
   icon?: string;
   icon_h?: number;
+  /** Where the icon stands by the words: left (the default), right or top (research/round7/compose/SCHEMA.md l.124). */
+  icon_side?: string;
+  /** Between the icon and the words, in the layout's units (SCHEMA.md l.136). */
+  gap?: number;
+  /** The colour of an icon drawn by strokes, where the file gives one (SCHEMA.md l.390). */
+  icon_color?: string;
+  /** A part mirrored: "h" left to right, "v" top to bottom (SCHEMA.md l.55). */
+  flip?: string;
   /** The turn of an icon, in degrees clockwise from its own drawing. */
   rotate?: number;
   /** 0 to 1: only this share of the piece's width is shown, from the left (a bar's fill; research/round7/compose/SCHEMA.md l.108). */
@@ -60,9 +68,9 @@ export interface LayoutElement {
   children?: LayoutElement[];
   /** Set by a screen's binder, never by a file: leave the element and its children out. */
   hidden?: boolean;
-  /** Set by a screen's binder: the control takes no press. */
   /** On a child: its words are part of its parent's label, drawn as the label is under a dead state (SCHEMA.md l.59). */
   as_label?: boolean;
+  /** Set by a screen's binder: the control takes no press. */
   off?: boolean;
   /** Set by a screen's binder: the control's id, where the binder knows better than the file's name. */
   control?: string;

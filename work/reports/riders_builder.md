@@ -3,6 +3,186 @@
 Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time,
 read from `TZ=America/Boise date`.
 
+## THE 60 RIDES WITH THE TWO MENDS (Dec 3, 2026, 12:31 PM MT): the after column, not committed as a table
+
+The lead's word of 12:03 PM. MEASURED on 9967ae66c's tree (main 34a176cf, data 9572e632), niced, alone:
+`node bots/run.mjs --level LA1.1 --seeds 20 --out out/work/bots/LA1.1-mends.md`, exit 0, 60 of 60 rides to an
+end, 12:00 to 12:28 PM. Beside trial/t30's table (1827c42b, data d48a39fe). SAID PLAINLY: two things lie
+between the columns, T31's 14 revs with DV21 and my two mends; the columns do not part them.
+
+T30 | the mends on T31's main:
+- tell attacks met: none 692 | 524, hits 20 | 18, really avoided 97.1% | 96.6% (94.6 to 97.8); all 391 | 285,
+  hits 21 | 15, 94.6% | 94.7%.
+- contact: none met 20,764 | 21,295, hits 278 | 305, 98.7% | 98.6%; all hits 69 | 66, 99.4% | 99.4%.
+- boss: none met 330 | 341, hits 71 | 73, 78.5% | 78.6%; all 148 | 137, hits 55 | 46, 62.8% | 66.4%.
+- health lost a minute: none and expected 12.0% | 10.8% (not met; expected at the edge); all 2.8% | 2.4%.
+- worst minute: none and expected 47.5% | 43.5%; all 14.2% | 12.6%.
+- clear: none and expected 90% | 85% (deaths: seeds 1, 3 | 3, 11, 18), so expected moves from met to at the
+  edge; all 100% | 100%.
+- giant (the middle boss): none 18 | 18 of 20 won, 31.5 | 37.2 s; all 11.9 | 11.1 s. The last boss: none 26.0 s
+  (18 won) | 25.0 s (17 won).
+- events, all runs of none: riderHealed 3,760 | 3,850; pickupCollected 73,207 | 75,510; riderHit 369 | 396;
+  toolUsed 0 | 0.
+- 25 of 43 numbers moved, 2 readings (the clear rate and the last boss's kill time of expected, each from met
+  to at the edge). Readings now: 12 met, 6 at the edge, 5 not met.
+
+What it shows of the finding: the tell attacks met fall by a quarter (692 to 524, 391 to 285) with the harmless
+marks no longer counted, and the share really avoided does not move. How much of that is T31's and how much
+the mend's is UNKNOWN: a before column on main 34a176cf without the mends is NOT DONE.
+
+THE 3B WALL (the lead's order of 12:03 PM; the contract agent's answers of 12:08 and 12:25 PM): YES. A live
+wall of effect 'solid' is a barrier laid by field.raise, kept in state.field.barriers, and solidsOf(state)
+gives it; in its tell it stops nobody. STATED by the contract agent from the contract's word; MEASURED by him
+on a scratch merge of his R74 cd5e18b9 and the lords' 5c8630ba: six Sand Ridges, 0 faults of 720 live ticks;
+from R74 the bed counts a live 'solid' hazard with no barrier under it as a fault. So the rider's PICK (the
+wall read from solidsOf(state) alone) reads the standing wall. Not measured by me.
+
+## RIDERS 2 MENDS (Dec 3, 2026, 12:01 PM MT), branch agent/riders: he takes a pickup at the touch, and flees only what can hurt
+
+The lead's orders of 10:41, 11:02 and 11:34 AM MT. On main 34a176cf (merge 219e26602). Code, tests and
+bots/README.md alone: no replay and no table is in the rev (the lead's ruling of 11:34 AM: the three replays
+are recorded on the pushed tree of the trial that carries the rev).
+
+1. THE PICKUP'S TOUCH (bots/policy.ts, `goalOf` and `steerOf`; `Senses.touchR`). A gem and gold fly to the
+   knight from his pickup radius; a food, a horn, a keg and a phial are taken only at the touch
+   (game-plan/BALANCE-build.md l.118, `pickup_collect_radius_L`; src/sim/field/index.ts l.797, l.848). The
+   rider read all of them as reached at the pickup radius: a pickup was his goal until he was 2.25 L from it and
+   then no more, so he took one only by chance, and where nothing else called he circled it. Now a pickup is
+   his goal until he touches it, and a place gathers a pickup only when it touches it. No PICK: the plan's line
+   settles it. The number is read from the data.
+   - Test (tests/bots/policy.test.ts, "rides to a food, a horn, a keg or a phial until he touches it"): for
+     each kind of PICKUP_KINDS, a pickup inside the gems' reach and outside the touch is his goal; inside the
+     touch it is none. RED CONTROL, MEASURED: with `at: reach` put back for the pickups, that test fails
+     ("expected null to deeply equal { x: 0.75, y: +0 }"), 1 failed, 30 passed; with the mend 31 passed.
+   - THE LA2.10 RIDE ANEW, MEASURED: `node bots/levels.mjs --levels LA2.10 --windows phoneUpright` on this
+     tree: exit 0, "the level's own: clear at 15:00", 66,946 ticks, 3 of 3 fights won, 0 throws.
+     And on the tree that threw (the scratch of trial/t30 1827c42b, the pickup mend alone laid on its
+     bots/policy.ts by hand, never committed): clear, 68,025 steps, 3 of 3 fights. So the mend ends that
+     throw. SAID PLAINLY: on main 34a176cf the same ride clears without the pickup mend too (67,143 steps, 3
+     of 3, with the second mend alone): T31's rules ride otherwise there. The throw was a matter of where a
+     horn fell; the fault was in every ride.
+2. HE FLEES ONLY WHAT CAN HURT (bots/policy.ts, `see`, the loop over state.hazards, l.335 before). A hazard
+   that carries an `effect` "never hurts: step 10 skips it, and it is no danger mark"
+   (src/sim/contract/types.ts, Hazard.effect). The rider fled every unspent hazard and counted it as an attack
+   met. Now a hazard with any effect is no shape he steers by, no attack met and no draw on his skill.
+   - PICK (game-plan/ENEMIES-behaviours.md l.542 gives the patch that slows no word for the riders): he rides
+     through a slow patch as through open ground. To undo: a cost of its own in steerOf.
+   - PICK (game-plan/ENEMIES-behaviours.md l.564 says the wall is solid and not how a rider reads it): he
+     reads a wall as he reads every solid, from solidsOf(state) (bots/solids.ts), and from nothing else. On
+     this main the type holds no 'solid' effect yet (contract 3B); the test covers 'none' and 'slow', the
+     two the type holds. UNKNOWN until the 3B sha is handed: whether a solid hazard stands in solidsOf.
+   - Test ("does not flee a hazard that carries an effect, and does not count it as an attack met; the same
+     mark without one is fled"). RED CONTROL, MEASURED: with the line `if (h.effect !== undefined) continue;`
+     taken out, that test fails ("expected [ { kind: 'circle', ... } ] to deeply equal []"), 1 failed.
+   - A finding that follows: every table until now counted the harmless marks (the spawn circles, the entry
+     circles, the banners' outlines, the events' warnings) among "attacks met, tell", and the rider gave way
+     to them. How many of the tell attacks met they were is UNKNOWN until the table is made again.
+
+MEASURED on this tree (main 34a176cf merged, the two mends, nothing else unstaged): `npm test` niced, exit 0:
+595 files, 9,134 passed, 0 failed, 47 skipped, 15 todo (984.8 s); `npx tsc --noEmit` exit 0; `npm run build`
+exit 0, 2,782 files in dist/, 0 paths not relative, 0 outside addresses that could be loaded;
+`npx vitest run tests/bots`: 12 files, 165 passed. NOT DONE on it: the 60 rides' table, the whole ride of the
+80 levels, the three replays (by the ruling), `node tools/determinism.mjs`, `npm run replay`.
+
+EVERY MEASURE OF MINE THE REV MOVES (STATED; each is measured again after it lands; none is measured yet):
+- the riders' table of 60 rides (bots/out/LA1.1.md): every ride of the three riders, so every row; most of
+  all "Attacks really avoided, tell" (met, hits, share), health lost a minute and the worst minute, the clear
+  rate, the events' counts (pickupCollected, riderHealed), the gems lying and the share of XP gathered;
+- BUILD-25's three lines (tell attacks met before and after the budget), which were measured with the
+  harmless marks counted;
+- the 80 levels' table (bots/out/levels.md): every ride; its ends, the caps' highest counts, M10's cues;
+- the three replays' rides (none seed 0, none seed 3, all seed 0): steps, ticks, perhaps an end.
+
+### The third column of the clean measure: the gap between starts lifted too (MEASURED 11:15 to 11:29 AM MT)
+
+In the scratch of trial/t30 1827c42b (src/ equal to main d2f4fe5b's), `node bots/run.mjs --level LA1.1
+--rider none --seeds 20`, exit 0, with src/sim/enemies/index.ts l.291 edited by hand to
+`budget: Number.MAX_SAFE_INTEGER, gap: 0, used: 0, stage: [], claims: [], starts: new Map(),` (put back,
+never committed; git status of src/: 0 lines). As it is | the count lifted | the count and the gap lifted:
+
+- tell: met 692 | 688 | 676; hits 20 | 17 | 21; really avoided 97.1% | 97.5% | 96.9% (95.3 to 98.0);
+- contact: met 20,764 | 22,587 | 21,556; hits 278 | 295 | 271; 98.7% | 98.7% | 98.7%;
+- boss: met 330 | 335 | 347; hits 71 | 75 | 72; 78.5% | 77.6% | 79.3%;
+- health lost a minute 12.0% | 13.3% | 11.8%; worst minute 47.5% | 40.8% | 45%; clear 90% | 85% | 90% (deaths:
+  seeds 1, 3 | 3, 4, 10 | 3, 16); giant won 18 | 18 | 18 of 20 in 31.5 | 35.6 | 30.3 s.
+
+So neither the count nor the gap between starts took the tell attacks met from T28's 1,956 to 692: with both
+lifted they stand at 676, and 0 of 20 rides keep the hash they had with the count alone lifted. What did is
+UNKNOWN (the data's numbers between DV17 and DV20, or what the rules lay as a hazard; not measured).
+
+## REPLAYS T32 (Dec 3, 2026, 11:28 AM MT), branch agent/riders: the three replays of trial/t32's tree
+
+The lead's mail of 11:15 AM: trial/t32 b7bdb518 moves the data set (DV22, DV23), so the stored rides are refused
+there; record the three on that tree, files alone, taken by path into T32's landing. MEASURED in a scratch
+worktree of trial/t32 (detached b7bdb518f, nothing merged, nothing pushed from it; assets-src/ left out of its
+checkout; its bots/ is my branch's and main's, `git diff --stat HEAD origin/agent/riders -- bots` empty):
+
+- `node bots/run.mjs --record replays`: exit 0, 3 of 3 in 192.3 s, data
+  4e0298f7cd449b056588b7ffcc1483068614fe842e297ec532ad79cb6343d641, build b7bdb518f. EVERY RIDE ENDS AS ON
+  trial/t31, step for step: none seed 0 clear at tick 40753 (41,522 steps, 120 checkpoints), none seed 3 death
+  at tick 10044 (10,244 steps, 31 checkpoints), all seed 0 clear at tick 38232 (39,183 steps, 129 checkpoints);
+  the files have the lengths they had (293,769, 70,508 and 290,948 characters).
+- `node tools/replay.mjs --twice --all-rates` on the three files: exit 0, "PASS 3 of 3 replays equal at every
+  checkpoint and at the end, and at 30, 60, 120 pictures a second".
+- `npx vitest run tests/bots/replays.test.ts tests/bots/record.test.ts`: 2 files, 8 passed, 0 failed.
+- The four paths: replays/README.md, replays/la1-1-none-seed-0.json, replays/la1-1-none-seed-3.json,
+  replays/la1-1-all-seed-0.json.
+
+NOT DONE on that tree: the whole `npm test`, `npm run replay` with the capture agent's judged rides (theirs,
+refused where the data moved), `node tools/determinism.mjs`, the riders' table, the levels' ride.
+
+### RIDE T30, line (c), and the clean measure of the budget (mailed 10:56 and 11:11 AM MT)
+
+MEASURED in a scratch of trial/t30 1827c42b (src/ tree 198fc5e8, equal to main d2f4fe5b's; data d48a39fe),
+niced. Nothing of it is committed: the tables are of T30's rules and main is past them.
+
+- The 80 levels, `node bots/levels.mjs`: exit 1, 320 rides. 79 of 80 levels reach their own end in every
+  ride (T28: 56); 319 clear, 0 end another way, 1 throws. Of T28's 96 throws at src/sim/boss/index.ts l.2129
+  none is left. The six caps hold (phone 150 of 150 on LA4.7 and 191 of 220; ipad 184 of 220 and 220 of 300;
+  computer 191 of 300 and 237 of 450). M10: 670 cues fired, of 1,275 the rules can fire, of 1,356; 0 outside
+  the list. Events never fired: toolUsed, handSkipped, chestRedrawn, fused, revivePrompt, revived.
+- The one throw, LA2.10 in the upright phone, is read below: it is the rider's, mine.
+- The clean measure BUILD-25 asked, `node bots/run.mjs --level LA1.1 --rider none --seeds 20`, both columns
+  from the one tree, as it is | the count lifted by one hand-edited line (src/sim/enemies/index.ts l.291,
+  `budget: warningBudget(state.meta.level.land)` to `budget: Number.MAX_SAFE_INTEGER`; put back, never
+  committed): tell attacks met 692 | 688, hits 20 | 17, really avoided 97.1% | 97.5%; contact met 20,764 |
+  22,587, hits 278 | 295, 98.7% | 98.7%; boss met 330 | 335, hits 71 | 75, 78.5% | 77.6%; health lost a
+  minute 12.0% | 13.3%; worst minute 47.5% | 40.8%; clear 90% | 85% (deaths: seeds 1, 3 | 3, 4, 10); giant
+  won 18 | 18 of 20 in 31.5 | 35.6 s. With the count lifted 0 of 20 rides keep their state hash, so the line
+  bites; yet every row lies inside the other column's 95% span. The count is not what took the tell attacks
+  met from T28's 1,956 to 692; what did is UNKNOWN. The hits by contact: not the count either (the same
+  98.7%); the cause is UNKNOWN.
+- The bands (the lead's question of 11:14 AM): game-plan/BALANCE.md l.51 names "Health lost per minute
+  (median, before healing, share of maximum)", 25 to 40% for the no-upgrades rider, and l.52 "Worst single
+  minute (median)", 60 to 90%. The plan's own row for the first (l.882) says land 1 level 1 is "not met as it
+  reads (under, easier)" in the model too (15.5%), and names the levers: the base damage classes `graze`,
+  `hit`, `heavy`, `crushing`, which are the data's and the manager's. For the worst minute the plan names no
+  lever ("Targets met or not", l.854 on). STATED from the plan; the riders tune neither.
+
+### The LA2.10 throw in the upright phone: the rider's, mine (MEASURED 11:12 to 11:20 AM MT)
+
+One ride of LA2.10 in the window phoneUpright, seed 0, on the scratch of trial/t30, by a probe never committed
+that reads the state once a second of the fight (6,895 seconds of it before my cap of 432,000 steps):
+
+- The Wolfmother Thane (Warlord, the stronger form) stands at its banner the whole fight, at (-1.81, 17.86),
+  5.40 L from the ring's centre (3.59, 17.86; the ring's radius is 6). Its health falls from 4,534.5 to
+  4,448.6 in the first 8 seconds and never again. It plays its loop as written (tell 1,861 s, strike 2,077 s,
+  recovery 1,094 s, rest 985 s, opening 874 s; 874 openings); the Muster Line hits the rider 626 times, the
+  Shield Shove 46 times; the kept-alive rider stands at 1 to 20 health of 160.
+- The rider stays on the far side: 8.51 L from the Thane at the median (least 4.32). The window is 12.23 L
+  wide, so the Thane is on screen in 8 of 6,895 seconds, and a weapon aims only at a body in the view
+  (src/sim/weapons/frame.ts l.297). He kills the 3,501 wolves it musters and never strikes it.
+- What holds him there is a horn that lies in the ring at (8.54, 16.31), 5.19 L from the centre, the whole
+  fight. His goal reads a thing as reached at the reach of the gems (`pickupRadius`, 2.25 L here; bots/policy.ts,
+  goalOf), and the rules take a food, a horn, a keg or a phial only at the touch (`pickup_collect_radius_L`,
+  0.40 L; game-plan/BALANCE-build.md l.118; src/sim/field/index.ts l.797, l.848). So outside 2.25 L he rides
+  for the horn, inside it he rides for the boss and leaves the 2.25 L again: his distance to the horn is 2.26 L
+  at the median (2.06 to 2.97 L in 8 seconds of 10) and never under 0.86 L; the horn is never taken.
+- So: no fault of the Warlord's or of the ring is shown. It is a fault of the rider's goal, and it bites in
+  every level (a pickup he never takes on purpose), most where the window is narrow. In the wide window, the
+  iPad and the phone on its side the same level clears because the Thane is in the view from where he stands.
+- NOT DONE yet: the mend (a pickup is reached at the touch) with its test and the ride of LA2.10 anew.
+
 ## REPLAYS T31 (Dec 3, 2026, 10:16 AM MT), branch agent/riders: the three replays of trial/t31's tree
 
 The lead's mail of 9:49 AM: record the three on trial/t31 8aea6fc6 (data 9572e632), files alone, taken by path

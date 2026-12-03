@@ -5,7 +5,7 @@
 // and no place in a sentence stands in this file.
 import { attackCard, attackCardHas, attackCardLaysMark, enemyCards, views } from '../../data/index';
 import type { AttackMarkTerm, EnemyCard } from '../../data/index';
-import type { DamageClass, State, Ctx } from '../contract/index';
+import type { AnyShape, DamageClass, HazardMark, State, Ctx } from '../contract/index';
 
 /** The count words of the plan's sentences, each at the place of its count. */
 export const COUNT_WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six'] as const;
@@ -112,6 +112,19 @@ export function marksOf(heading: string, regular: boolean): AttackMarkTerm[] {
   const g = attackCard(SET, heading).groundMark;
   const marks = g.regularNone && !regular ? [...(g.eliteMarks ?? []), ...g.marks] : g.marks;
   return marks.map((m) => m.term);
+}
+
+/**
+ * The printed footprint of a body's own blow whose card lays no ground mark for it ("No ground mark for a
+ * regular (LR467 (1)). The wind-up is the warning", ENEMIES-behaviours.md l.81; l.40,
+ * `attack.<card>.ground_mark_for_regular = none`): the contract's kind 'none', "no mark at all" (H7), on the
+ * hazard of the strike, so that nothing is painted on the ground where the tell showed nothing. Null where
+ * the data's card lays a mark for the body (an elite's, a giant's, a boss's and a lord's keep theirs; a
+ * regular's attack of `regular_mark_min_travel_L` or more of ground travel keeps its own, l.40): the
+ * hazard then carries no `mark` and is drawn as its shape from its tell, as before.
+ */
+export function unmarked(heading: string, regular: boolean, shape: AnyShape, tick: number): HazardMark | null {
+  return marked(heading, regular) ? null : { kind: 'none', shape, from: tick };
 }
 
 /** True when the card lays a danger mark on the ground in its tell; with a term, a mark of that term. */
