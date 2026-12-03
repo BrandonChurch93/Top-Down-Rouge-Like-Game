@@ -63,7 +63,7 @@ same three lines.
 - The mapper's O504 (the Winter Sovereign's fight with the rider held across the ring did not end in
   60,000 ticks): mine, unchanged, UNKNOWN still.
 - The lords' citations (the first lords' agent's note of 11:31 AM MT on my four lords' files): read by
-  a script and by eye against game-plan/ENEMIES-lords.md; 27 lines of comments stand on a wrong plan
+  a script and by eye against game-plan/ENEMIES-lords.md; 26 lines of comments stand on a wrong plan
   line or quote words the line does not hold (sovereign.ts 18, archon.ts 3, monarch.ts 1,
   sovereign-cards.test.ts 2, queen-fight.test.ts 1, march-late.test.ts 1). The mend is comments alone
   and is the lords' next rev (agent/lords-2), not this branch's.
