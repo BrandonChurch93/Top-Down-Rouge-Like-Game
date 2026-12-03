@@ -183,6 +183,11 @@ export type BehaviourAttackCard =${union([...views.behaviourAttacks.order])};
 /** The keys of the behaviours' numbers: _L in L, _s in seconds, _deg in degrees; a key without a unit is a count. */
 export type BehaviourAttackMeasure =${union([...views.behaviourAttacks.names])};
 export interface BehaviourAttack { heading: BehaviourAttackCard; file: string; numbers: Partial<Record<BehaviourAttackMeasure, number>>; strikeClass: string | null }
+/** A giant's inherited move (a card of the behaviours) whose numbers the view reads by the keys of pipeline/inherited-numbers.where.tsv. */
+export type InheritedAttackCard =${union([...views.inheritedAttacks.order])};
+/** The keys of the inherited moves' numbers: _L in L, _s in seconds, _deg in degrees; a key without a unit is a count. */
+export type InheritedAttackMeasure =${union([...views.inheritedAttacks.names])};
+export interface InheritedAttack { heading: InheritedAttackCard; file: string; numbers: Partial<Record<InheritedAttackMeasure, number>>; strikeClass: string | null }
 /** A kit card whose numbers the view reads by the keys of pipeline/kit-numbers.where.tsv. */
 /** A named elite whose body's numbers the view holds, by the name in the heading of its section. */
 export type EliteBodyName =${union([...views.eliteBodies.order])};
@@ -263,6 +268,7 @@ export interface Views {
   enemyAttacks: { order: EnemyAttackCard[]; names: EnemyAttackMeasure[]; classes: string[]; cards: Record<EnemyAttackCard, EnemyAttack> };
   eliteAttacks: { order: EliteAttackCard[]; names: EliteAttackMeasure[]; cards: Record<EliteAttackCard, EliteAttack> };
   behaviourAttacks: { order: BehaviourAttackCard[]; names: BehaviourAttackMeasure[]; cards: Record<BehaviourAttackCard, BehaviourAttack> };
+  inheritedAttacks: { order: InheritedAttackCard[]; names: InheritedAttackMeasure[]; cards: Record<InheritedAttackCard, InheritedAttack> };
   kitNumbers: { order: KitNumberCard[]; names: KitNumberKey[]; cards: Record<KitNumberCard, KitNumbers> };
   eliteBodies: { order: EliteBodyName[]; names: EliteBodyMeasure[]; elites: Record<EliteBodyName, EliteBody> };
   eliteTrims: { fromLevel: number; order: string[]; verbs: string[]; elites: Record<string, EliteTrim>; cards: Record<string, string | null>; strikeClasses: Record<string, string[]> };
@@ -508,6 +514,14 @@ export function eliteAttackHas(card: EliteAttackCard, name: EliteAttackMeasure):
 /** One number of a named elite's card by its key. Throws when the card holds none. */
 export function eliteAttackNumber(card: EliteAttackCard, name: EliteAttackMeasure): number {
   const v = views.eliteAttacks.cards[card].numbers[name];
+  if (v === undefined) throw new Error('the card ' + card + ' names no ' + name);
+  return v;
+}
+/** A giant's inherited move: its numbers by key and the damage class of its strike (null: no direct damage). */
+export function inheritedAttack(card: InheritedAttackCard): InheritedAttack { return views.inheritedAttacks.cards[card]; }
+/** One number of a giant's inherited move by its key. Throws when the card holds none. */
+export function inheritedAttackNumber(card: InheritedAttackCard, name: InheritedAttackMeasure): number {
+  const v = views.inheritedAttacks.cards[card].numbers[name];
   if (v === undefined) throw new Error('the card ' + card + ' names no ' + name);
   return v;
 }
