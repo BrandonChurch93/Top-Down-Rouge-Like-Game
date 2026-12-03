@@ -1,0 +1,33 @@
+[mail from /root/painter_ab to /root, priority high; its stamp: "Message sent: Thursday, December 03, 2026, 1:46 AM MST" (the reminder that came with it); saved by root, clock read 1:47:01 AM MT, Thu Dec 3 2026]
+PAB101 hand-in | painter_ab | 1:46:09 AM MT, Thu Dec 3 2026
+
+Free bytes at start (1:43:45): / 1,354,305,536 and /dev/shm 100,532,224. At end (1:46:09): / 1,353,060,352 and /dev/shm 100,532,224. /dev/shm/pab101/ is removed. r6/marks/out/pab101/ holds 929,655 B, and its fixture/ has 72 files. MEASURED: nothing in pab98/ or pab100/ changed; the SHA-256 of their top-level files matches both earlier hand-ins.
+
+Files in r6/marks/out/pab101/:
+- page19_patch3.py 30,038 B 47be123dfce89bdefdcc72dd6f0ed53decd73709429118a53cd393413419e90e
+- DIFF-101.txt 11,674 B 4716f9448c9946ea605d90a5d0fc8aebccdc63d0de32c58f734cd407770d3d17 (diff -u pab100/page19_patch2.py page19_patch3.py; checked against a fresh diff with cmp)
+- RUN-101.md 9,860 B b220bf809c5c80482519d1467da7ad7701f485cdd0779519af58cad39b6ee172 (stands alone: the command line and all 38 rules)
+- CONTROLS-101.md 14,339 B bb173a41bacf62452d37372e663db6505f31ef0295625588f9ddce2ba88f6e61
+- make_fixture101.py 16,014 B 9c83d7f7bff322838ac08143bb6dafff3048420d312071e7bd740a8a3c647d45
+- run_controls101.py 6,861 B 7a4b721fbe0ec0861c0282ebea70c7840d3db92fc5a0d82a6623d305bb845d51
+- FIXTURE-MANIFEST-101.tsv 7,452 B 9937639bdc7aa12ad33bb95ed4d7ef470c69a6a849e239885a56f293bae6d96e
+- Kept, not proved: run_controls101_NOT-PROVED-C09-stopped-on-pick.py 6,500 B 4cb8e042…858a7. In that first run, C09 stopped on the new pick check before it reached show twice. The kept run gives both show rows a pick line.
+
+Changes, as ordered:
+- An empty slot needs action none, root_line no and columns 6 to 15 empty. Its counts still count, and CHANGES-19.md lists it as "no slot (not on the page)".
+- A beside row needs at least one not judged line, from the table or from root's lines, in any mix of bins.
+- --pick-lines (optional) gives each show row exactly one pick line, of kind pick, text "Rests on a working pick: &lt;words&gt;". It lands after the row's lines and before the closing sentence. A beside row may also carry one. A pick line alone closes its tile but does not add the legend pair.
+- The before on each CHANGES line now comes from build 18.
+
+Controls, MEASURED, all 48 as expected:
+- The new good controls were all written. C19a, an empty-slot row, lands as "path_row 69 | no slot (not on the page) | none | counts: not counted". C20a, a beside row with passed, fault and not judged lines. C20b, a beside row whose only not judged line comes from root's lines. C21a, two show rows on FX1 with two pick lines, the tile closed once. C21g, a pick line on a beside row. C22, a show row and a none row on one slot, where the none row's before is assets6/shown/FX1_m1_t1.png / FX1 m1, take 1, build 18's picture and stamp. C17b, a pick line but no bin line: legend unchanged and the tile closed once.
+- The new planted errors all stopped with their row or line named. C19b, an empty slot with action lines. C19c, an empty slot with now_image filled. C19d, an empty slot with a line. C20c, a beside row whose lines are all passed. C21b and C21b2, a show row without a pick line (empty file, or no file). C21c, a pick line on a lines row. C21d, a path_row given twice. C21e, a path_row not in the table. C21f, empty words.
+- Every control of CONTROLS-100 was run again on page19_patch3.py. All behaved as before, except C17: it was written before, and now stops because its beside row gains no not judged line (point 2). That is listed as the expected result, with C17b as its good form.
+- Proof by identity, rerun as ordered: a header-only table of my own, no lines, pick or items file, updated 'Nov 30, 2026, 7:33 PM MT', on build 18's real data6.js and TREE-18.tsv. The data file came back byte for byte (cmp equal), and the files key went 3127 to 3127. No real table was opened.
+
+Points left open (in RUN-101.md):
+- The List B rows still cannot be checked by code.
+- The plain-words rule is not checked for pick words either.
+
+Root's working picks; not Brandon's rule, not an approval.
+[no attachments]
