@@ -1,5 +1,39 @@
 # Reports of tools (/root/tools_builder), newest on top
 
+## HELPERS: crops, sheet, seq and pack (Dec 3, 2026, 1:50 AM MT)
+
+The lead's order of 1:28 AM MT (BUILD-19, answer A). New files: tools/crops.mjs, tools/sheet.mjs, tools/seq.mjs, tools/pack.mjs, tools/lib/png.mjs (a PNG read to its pixels and written from them, no library), tools/lib/png-text.mjs (the tools' own capitals, five by seven pixels, for the names under a sheet's cells), tools/lib/picture-files.mjs (reading files, writing a picture and its record), tests/tools/picture-helpers.test.ts (29 tests; every picture in them is made in the test). Changed by name: package.json, script lines only (lent at 1:28 AM).
+
+What each does (STATED from the code; the runs below are MEASURED):
+
+- `npm run crops -- <picture> --box x,y,w,h [--box ...] | --grid <across>x<down> | --tile <w>x<h> [--name <word>] [--out <folder>]`: the named parts of a picture, each a PNG of the picture's own pixels, one for one, in out/work/crops/<picture>/, with one record crops.json (the picture's path and sha256, each crop's box, file and sha256). A box that lies outside the picture is exit 1 and no file is written.
+- `npm run sheet -- <pictures...> [--cols n] [--cell <w>x<h>] [--names file|number|none] [--out <file.png>]`: a contact sheet in out/work/sheets/, each picture made smaller to fit its cell (shape kept, never larger), its number and name under it; the record <file>.json names each cell's file, sha256, true size, place and scale.
+- `npm run seq -- --window <name> --from <f> --to <f> --step <n>` (the test scene, drawn as `npm run still` draws it) or `npm run seq -- <frames as files...>`; `[--cols n] [--cell <w>x<h> | --full] [--diagnostic id] [--gpu] [--out <file.png>]`: the frames in a row on one picture in out/work/seq/, the frame's number under each; for a run of the scene every frame is also kept as its own full-size PNG, byte for byte as the page gave it. Record <strip>.json: frames, hashes, window, format, tier, browser, requests to another site.
+- `npm run pack -- --name <pack> <pictures...> [--crop <picture>:x,y,w,h ...] [--fit <w>x<h>] [--salt <word>] [--out <folder> --key <file>]`: the reviewers' pack (kit/07 l.119). The pack is a folder out/work/pack/<name>/ of 01.png, 02.png and so on, and nothing else. Each file is written from the pixels alone (head, pixels, end: no text, no time, no maker's block, no name of its source). The key (number to picture, path, box, sha256s, the code and machine) is written apart in out/work/pack-keys/<name>.json; a key that would lie in the pack folder is refused, and so is a pack folder that holds a file a pack did not write. The command says what a reviewer could still tell the files apart by (different sizes; two files of the same pixels): said, never a failure.
+- Every output carries the record of kit/05 l.139 through tools/browser.mjs's record(): commit, dirty, machine, node, the time, and for a run of the scene the format, tier and code hashes the page gives. A JPEG or WebP input (the approved contact sheets are JPEGs) is read by the headless browser with no network; a PNG needs no browser.
+
+MEASURED (commands run in this clone; rev 6c1d127, then the merge named in the mail):
+
+- `npx vitest run tests/tools/picture-helpers.test.ts`: 1 file, 29 passed, 0 failed.
+- `node tools/crops.mjs /tmp/marks/floor.png --box 100,100,256,256 --grid 2x2 --name F7`: exit 0, 5 crops of a 1254 x 1254 picture (the floor of origin/agent/world-floors acfa0275, read from git).
+- `node tools/sheet.mjs /tmp/marks/*.png`: exit 0, 9 pictures (the nine files of the MARKS order), 3 across, sheet 1024 x 1090; looked at: the nine stand in order with number and name under each, the names read.
+- `node tools/sheet.mjs references/approved/contact-sheet-1.jpg references/approved/contact-sheet-2.jpg --cols 2 --out /tmp/h/jpg-sheet.png`: exit 0, 688 x 374 (two JPEGs read by the browser).
+- `node tools/seq.mjs --window wide --from 0 --to 120 --step 40`: exit 0 in 8.9 s, 4 frames (0, 40, 80, 120) of the test scene at 1920 x 1080, strip 2000 x 534, requests to another site 0.
+- `node tools/pack.mjs --name trial <3 pictures> --crop <picture>:0,0,300,300 --fit 800x800`: exit 0, out/work/pack/trial/ held 01.png to 04.png and nothing else, the key in out/work/pack-keys/trial.json (both removed after the look).
+- `npm run -s crops` with no words: the command's own line of use, so the package.json line reaches the file.
+
+package.json, one line a command (the lead's 1:28 AM mail): `art` (node pipeline/art/pack.mjs: the painters' packer, the bytes /root/sheets_builder mailed at 1:35 AM, in the place its branch has it), `crops`, `sheet`, `seq`, `compare`, `measure`, `pack`, `levels` (node bots/levels.mjs: the riders' ride, built on agent/riders 8c7da2501 by their mail of 1:46 AM; the file is not on this branch yet), `probe` (node tools/probe.mjs, the measurement page), `packs`, `marks`. STATED: the gate still looks for bots/probe.mjs for the ride (tools/gate.mjs, PHASE2.probe) and takes the script `probe` for the ride only where that script names bots/probe.mjs, so the new `probe` line does not mislead it; the gate's move to `levels` is the third job of the 1:28 AM mail and is not in this rev.
+
+PICK (1, tools/pack.mjs l.39; kit/07-QUALITY-BAR.md l.119 says neutral names and not in what order the files stand): the order of a pack is by the sha256 of each picture's pixels with an optional salt, so it follows neither the order the builder named the pictures in nor their paths, and the same pictures give the same pack again.
+
+NOT DONE, each named:
+
+- seq draws the test scene only (what `npm run still` draws). A run of frames of a level, a replay or a screen waits for the capture agent's view (tools/view.mjs on agent/capture); until then such frames are made by that tool and laid by `npm run seq -- <files>`.
+- pack takes pictures only. A clip is not put into a pack (its container can carry names and times this tool cannot take out); motion goes to reviewers as a strip of frames (quality-bar point 32), and the status says motion was not watched.
+- pack does not pick the anchors or mix them in by itself (quality-bar points 28 and 31): the builder of the pack names the Delivered and Sent back pictures on the command line with the still; the key says which is which by path.
+- The PNG reader does not read interlaced PNGs (refused by name) and keeps the high byte of 16-bit ones.
+- No colour management: pixels are copied as numbers; an embedded colour profile of a source is not carried into the output.
+
 ## MARKS: what a generated picture's own file says of its making (Dec 3, 2026, 1:27 AM MT)
 
 The lead's order of 1:15 AM MT. New files only: tools/marks.mjs (the command), tools/lib/c2pa.mjs (the reader: PNG chunks, JUMBF boxes, CBOR), tests/tools/marks.test.ts (20 tests; every file in them is built in the test, no picture of the repo is opened).
