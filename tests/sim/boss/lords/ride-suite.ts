@@ -40,11 +40,21 @@ function reads(id: DataId): boolean {
   }
 }
 
-/** The rider in the lord's ring: round the lord, ORBIT_L from his body's edge, so the short weapons reach. */
+/**
+ * The rider in the lord's ring: round the lord, ORBIT_L from his body's edge, so the short weapons reach.
+ * Through the tells and strikes of every second loop he holds still: a rider who circles at his full speed is
+ * never where a lock was (MEASURED on main d3960359: LA1.10 circled the whole fight without one hit; before
+ * t21 his only hits there came when Vane's rush pinned him on the wall), and the ride is to show the lord's
+ * strikes landing through the real loop.
+ */
 function circle(state: State): InputBody[] | null {
   const fight = state.boss;
   const body = fight === null ? undefined : state.enemies.find((e) => e.id === fight.enemyId && !e.gone);
   if (state.run.overlay !== null || fight === null || body === undefined || fight.stage !== 'fight') return null;
+  if (isLordFight(fight)) {
+    const own = lordOwn(fight);
+    if (own.loop % 2 === 1 && (own.step === 'tell' || own.step === 'strike')) return [{ type: 'steer', x: 0, y: 0 }];
+  }
   const a = Math.atan2(state.rider.pos.y - body.pos.y, state.rider.pos.x - body.pos.x) + ORBIT_STEP;
   const dx = body.pos.x + Math.cos(a) * (ORBIT_L + body.radius) - state.rider.pos.x;
   const dy = body.pos.y + Math.sin(a) * (ORBIT_L + body.radius) - state.rider.pos.y;
@@ -161,7 +171,7 @@ describe(`${ID}, ridden from the lord's warning to the run's end on the real loo
     for (const s of r.struck) expect([...section.order[s.phase - 1]!, section.entry[s.phase - 1], section.fallback]).toContain(s.card);
   });
 
-  it('every card of his reaches its strike, and his strikes land on a rider who rides round him', () => {
+  it('every card of his reaches its strike, and his strikes land on a rider who rides round him and holds still through every second loop', () => {
     const r = run();
     expect([...new Set(r.struck.map((s) => s.card))].sort()).toEqual(Object.keys(section.cardHeading).sort());
     expect(r.hits).toBeGreaterThan(0);

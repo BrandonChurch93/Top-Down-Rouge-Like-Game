@@ -3,6 +3,18 @@
 Newest on top. Times in Mountain Time. MEASURED means I ran it and read the output; STATED means a line of
 the plan or of a mail; UNKNOWN means neither.
 
+## Rev 5, Dec 3, 2026: on T21 (main d3960359 merged)
+
+- The merge was clean (no conflict). One test of mine went red on the merged tree and is mended:
+  `ride-suite.ts`, "his strikes land on a rider who rides round him", for LA1.10 alone (MEASURED: 0 hits in
+  95 strikes; lands 2, 3 and 4 kept theirs). The cause, MEASURED by logging the ride on both trees: before
+  t21 all 23 of that ride's hits fell in Phase III, after Vane's rush (V4) had carried him to the wall and
+  the rider stood pinned between him and it; on d3960359 the knight is no longer pinned there and a rider
+  who circles at his full speed is never where a lock was. No rule of the lords changed. The ride's rider
+  now holds still through the tells and strikes of every second loop (the test's own choice, written in its
+  name); MEASURED hits on the merged tree: LA1.10 57, LA2.10 34, LA3.10 38, LA4.10 52.
+- Not yet read against the lords: J's `wayOut` and B's shove, which landed with t21 (addendum 008 rule 3).
+
 ## Rev 4, Dec 3, 2026: the Pharaoh of Dust (land 4), and a mark kept past its card
 
 ### What the rev holds
