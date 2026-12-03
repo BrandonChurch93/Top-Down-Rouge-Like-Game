@@ -1,5 +1,32 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## The 21 reports read; T29 merged; rows laid by for rev 8 (Dec 3, 2026, 7:35 AM MT; no rev, no mail)
+
+Ordered by the lead at 7:12 AM MT: "rev 8 after T30 LANDED, not before; until then the 21 reports unread since rev 6, oldest first, and a line to me only for a row that would change a trial's list". `work/OWED.md` is rev 7's text still (`33f8231c`, listed for t30).
+
+### What is done
+
+- All 21 reports read, each from the lines added since rev 6 (the heads of 7:13 AM MT by my fetch): C, K1, S1, Q1, Q4, T1, L2, J, G3, V1, E, Q3B, L1, Q7, Q8, H, F, G2, Q6, J2, Q3. Rows for rev 8 are laid by in my scratch, not in the file: MEASURED by the script, 360 open of 421 ids, 66 new, 10 moved, 0 closed so far.
+- The lead's answers of 7:12 AM MT are in those rows: "Keep a way out" on the judged list (O34, O50, O349, and a row for I's reading in JUDGED 4); O161 (the lead's own run after t30); O159 with SAVES 8; O340 in t30.
+- The data's three mails of 7:13 and 7:14 AM MT: O138 built in DV18 and DV19, O120 waits on that landing and on B, O334's ten names are settings (MEASURED by me on `src/data/settings.json` of main and of t29b).
+- T29 landed as main `7fcf9876` (the lead, 7:30 AM MT). Merged into both branches, never rebased: `agent/parts` `95b482cc` (`node pipeline/parts.mjs --check` PASS: MEASURED), `agent/phase2-map` `55efca64` (differs from main in `work/OWED.md` alone: MEASURED by `git diff --stat`).
+
+### A row that would change a trial's list: none found
+
+- MEASURED by `git ls-tree` and `git merge-base --is-ancestor`: each of the six owners' M9 files is in a rev listed for t30 (D `54cea613`, D2 `0841366a`, L1 `6d4e9770`, L2 `fd1e8d43`, J `57fb7bc4`, J2 `1fbb1310`); GATE M9 `3c65545a` and R49 `e1b513d5` are in GATE T28 `f7ccc2c2`; CORE 1 `393ea730` and SAVES 7 `50654d1a` are in SAVES 8 `3b377183`; J2's ROLES SOLIDS `cdcdefe6` is in `1fbb1310`; L1's Rev 13 `36d8642b` in `6d4e9770`; E's `7ae209af` in `0610edb4`; F's `5066cee6` in `801f78e0`; G3's `206f1619` and its banner branch `154711f6` in ROAD 5 `574f60b7`.
+- Newer than their listed revs, by the heads at 7:35 AM MT (MEASURED by `git log`): `agent/boss` `e53319c8` (one commit over J GIANTS `57fb7bc4`, a change of `src/sim/boss/index.ts`: "J G4: a place straight abeam of a planted shield is in front") and `agent/elites` `f13da2ce` (over ELITES 6 `0841366a`: six veteran trims that add an act, and the merge of T29). Whether their owners mailed them: UNKNOWN to me; by the lead's word a later rev rides in t31.
+- The painters' revs (RIDER 6, OGRE 3, FX 8 to 12, KIT 4, MARKS 5, BODY HEADS and BODY ROWS) are named in no list: STATED by the lead's mail of 7:30 AM MT, WORLD 5 says which it holds.
+
+### Faults of mine
+
+- Rev 7 says of O299 (L1) and O300 (L2) "waits on nothing". Both had built their M9 before rev 7 was pushed: L1 in Rev 13 `36d8642b` (its report, 6:29 AM MT), L2 in LORD 5-8 4 `fd1e8d43` (6:25 AM MT). I had read only the newest block of L1's report and none of L2's. My mails to L1 and L2 of 7:10 AM MT therefore named a row each had already built. Rev 8 says built and where it rides.
+- A `git grep` on another branch's tree in this partial clone fetched blobs one by one for about ten minutes before I stopped it. I read other trees by `git ls-tree` and `git show` only.
+
+### NOT DONE
+
+- Rev 8 itself (after T30 LANDED). For it: the rows that say "trial t29, not landed" are to be read again against main `7fcf9876`; the 45 skipped and 21 todo of main (the lead's count) by name; the reports' heads moved since 7:13 AM MT.
+- No whole `npm test` (the lead's rule); none is owed until a rev is mailed.
+
 ## OWED rev 7: no landing; the answers, M9 card by owner, Keep a way out (Dec 3, 2026, 7:09 AM MT)
 
 Ordered by the lead at 6:34 AM MT (answers to rev 6's questions; t29 red) and 7:02 AM MT (a hole in the map: "Keep a way out"; rows for ROAD 4's and ENEMIES 4's not-done lists and Q2's pillar; "No whole test owed; one mail when rev 7 is pushed"). `work/OWED.md` on `agent/phase2-map`, rev `33f8231c`, on main `5e88c7a7` (T28 and one planning record; no landing since rev 6). ASKS stays rev 23. `src/data/MANIFEST.json` is not moved.
