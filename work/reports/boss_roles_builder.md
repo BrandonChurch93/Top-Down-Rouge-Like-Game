@@ -29,6 +29,79 @@ re-exported from `role.ts`. The joint's words (`joint.next`): Skylord `drop|swoo
 Bombardier `lob|roll|ring|barrel`, `rest`, `opening`. The test fixture: `roleFixture(make, name, strong, inLand?)`
 and `fightOf(role, strong, inLand?)` in `tests/sim/boss/role-helpers.ts`.
 
+## BOMBARDIER 2: its test on a tree with DV17's names and on one without (Dec 3, 2026, 5:13 AM MT)
+
+The lead's mail of 5:03 AM MT: trial/t27 (750dc773) red on tests/sim/boss/bombardier.test.ts, 2 failed.
+
+CAUSE (MEASURED, in a scratch of 397a4299 with DV17 d30a6ea3 laid over by `git merge --no-commit`, never
+pushed; the two failures reproduced there, 2 failed, 27 passed, 3 todo). The lead's reading holds. DV17
+names `bombardier.keep_from_L`, `keep_to_L`, `flee_within_L` and `self_blast_stun_s`; bombardier.ts reads
+them `namedOrNull`, so the ride of its rests and the stun turn on with the names. The two tests parked the
+rider in the ring's middle and hoped the Bombardier stood by the wall, where the frame lays it. With the
+ride on it walks in to the band's far end from him (4 L), sets the Great Barrel 4 L from the middle with
+1.4 L of ground between it and the wall, runs from where the rider stood: 1.4 L out, then along the wall,
+and stands 3.92 L from the spot at the burst of a first loop (3.45 L on the loops after), inside the
+ring's reach of its hurt circle (3.5 + 0.8). Caught, it took the share and stood stunned, open: a `beat`
+of 90 ticks where the test asked the strike, and open outside its opening.
+
+THE MEND is the test's alone; src/sim is not moved by this commit.
+- `fixture(strong, seams, hand)`: the kit of a test's fixture holds the lengths of the ride and the
+  seconds of the stun the test hands it, and none where it hands none (`STILL`), whatever the data names;
+  `'data'` leaves the kit as the data made it (the kit test reads that one). The kit is the fixture's own
+  (bombardierKit keeps one a data; every fixture builds its data). No check is taken away: the two tests
+  ask what they asked, under conditions they set.
+- `riding()`: the ride on, by the data's lengths where it names them and by the test's own stand-ins
+  where it names none, so the tests of the ride run on both trees.
+- The three todos are tests now, and three more beside them (35 tests in the file, none todo):
+  the stun with no signature (open for the kit's seconds in the place of what is left of the attack and
+  of the rest after it; the seconds are the data's where named); no seconds, no stun (the share alone);
+  farther than the band's far end it walks in at Walk in its rests, no nearer than that end, stands there
+  a loop more, and walks in no other phase; nearer than the near end and outside the nearer length it backs
+  off at Walk, straight from the rider, no farther than that end; inside the nearer length it flees at
+  Run and past it backs off at Walk, and no phase but a rest moves it; a rider at its heels drives it to
+  the wall and along it, inside the ring always.
+
+MEASURED, 5:11 AM MT:
+- On the tip's tree (main 4d7e88cd, no DV17): tsc 0; `npx vitest run tests/sim/boss`: 66 files passed;
+  977 tests: 959 passed, 10 skipped, 8 todo, 0 failed.
+- In the scratch (397a4299 + DV17 d30a6ea3 + this file): tsc 0; the same run: 66 files passed; 977 tests:
+  959 passed, 10 skipped, 8 todo, 0 failed.
+- The whole `npm test` and `npm run build` ran on the parent 397a4299 (5:01 AM MT): 350 files passed;
+  4,849 tests: 4,744 passed, 91 skipped, 14 todo, 0 failed; build EXIT 0, dist/ 703 files. Not run again
+  on this rev (a test file alone moved; the lead's word: no whole test).
+
+THE LINE OF TRUTH (MEASURED in the same scratch, with DV17's names, the stronger Bombardier, 12 loops a
+rider; the rider is put where the test says each tick, the way-out check is the fixture's own; "caught" is
+the role's measure, the ring's reach of its hurt circle on the tick of the burst):
+
+| Rider | Great Barrels set | Caught by its own barrel |
+| --- | --- | --- |
+| (a) stands still, in the ring's middle | 12 | 12 |
+| (b) circles the Bombardier at 3.5 L, at the ride speed | 12 | 1 |
+| (b') circles the ring's middle at 3.5 L, at the ride speed | 12 | 8 |
+| (c) at the ring's wall, across from where it starts | 12 | 0 |
+| (c') at the ring's wall, a quarter round from where it starts | 12 | 0 |
+
+So it is caught where the card has it run clear ("then it runs away at Run", l.406; "if possible keep the
+Bombardier inside it", l.410, is the rider's doing, and a rider who stands still does nothing). No number
+is tuned. The cause is not a number of the data but my pick of the way it runs (bombardier.ts `act`:
+"away from where the rider stood when the barrel was set, by the fleeing stride, so along the ring wall
+where the wall is in its way"): keeping 3 to 4 L from a rider near the middle of a ring of radius 6 puts
+it 1.4 to 2.4 L from the wall, the rider's side is the open side, and the pick runs it into the wall. A
+run of 1.6 s at Run is 5.12 L; clear asks 4.3 L from the spot; along the wall near the spot it gets 3.45.
+QUESTION for the manager, with my pick: it runs straight from the barrel by the way that is open the
+longest (of the ways across the ring from the spot, the one whose straight run to the wall is longest;
+from a spot near the wall that is toward and past the middle), and the rider "keeps it inside" by
+standing in that way (it does not run through him) or by slowing it. Not built: the pick of 1ea6a8e that
+the lead read stands until the ruling.
+
+Seam commits: 6ee02593 and the five before it (SEAMS r2, r3) are in this rev, with SKYLORD r4 (754ca600),
+r5 (b8a5caf8), the merge of main 4d7e88cd (ed2b691d) and ROLES C3 r1 (397a4299). Paths of mine that moved
+since BOMBARDIER 1ea6a8e2: src/sim/boss/{beat,bombardier,marksman,role,runner,skylord,warlord}.ts;
+tests/sim/boss/{beat,bombardier,runner,warlord}.test.ts, skylord-{log,roll,solid}.test.ts; this file.
+bombardier.ts since 1ea6a8e2 moved by 9 lines, the beat seams' hooks alone (a beat's helpers `at`, and
+`plain` for `elsePlain`): no rule of its loop, its ride or its blasts.
+
 ## ROLES C3 r1: the roles on CONTRACT 3 and DV16 (main 4d7e88cd, T26; Dec 3, 2026, 4:52 AM MT)
 
 Holds main 4d7e88cd (merge ed2b691d). Built ahead of the landing in a scratch tree on origin/trial/t26, which
