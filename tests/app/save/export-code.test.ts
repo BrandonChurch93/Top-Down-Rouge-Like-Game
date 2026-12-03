@@ -3,13 +3,19 @@
 // Every vector is read from the plan's kept output (kit.ts); none is typed here.
 import { describe, expect, it } from 'vitest';
 import {
-  canonical, checkOf, crc32c, decodeCode, encodeCode, exportCode, fromBase64url, newAccount, readAccount, readCode, readRun, toBase64url, utf8,
+  canonical, checkOf, crc32c, decodeCode, encodeCode, exportCode, fromBase64url, lockLine, newAccount, readAccount, readCode, readRun, toBase64url, utf8,
 } from '../../../src/app/save/index';
 import type { Account, Json } from '../../../src/app/save/index';
-import { catalogue, levels } from '../../../src/data/index';
+import { catalogue, levels, strings } from '../../../src/data/index';
 import { planRules, planVectors } from './kit';
 
 const rules = planRules();
+/** A door of Main that is locked until earned (exact-rules I3): the first name the data's text has a lock line for. */
+const DOOR = (() => {
+  const around = lockLine('\n').split('\n');
+  const key = Object.keys(strings).find((k) => k.startsWith(around[0]!) && k.endsWith(around[1]!) && k.length > around[0]!.length + around[1]!.length)!;
+  return key.slice(around[0]!.length, key.length - around[1]!.length);
+})();
 const v = planVectors();
 
 /** The plan's sample account, as its own code carries it. */
@@ -45,6 +51,7 @@ function fullAccount(): Account {
   account.revealed = [catalogue['Store and Outfitter / Weapons']!.order[0]!];
   account.fresh = [mounts[1]!, armour[1]!];
   account.last_land = code;
+  account.doors = [DOOR];
   return account;
 }
 
@@ -243,6 +250,8 @@ describe('M11: the order of the checks before an import\'s preview (LR85; game-p
       { ...sample, pending: [{ ...waits, run_id: 'no_run' }] }, { ...paid, pending: [{ ...waits, mount: '', land: '', ending: false }] },
       { ...paid, pending: [{ ...waits, mount: 'mount_of_no_stable' }] }, { ...paid, pending: [{ ...waits, land: 'no_land' }] }, { ...paid, pending: [{ ...waits, ending: 'yes' }] },
       { ...paid, pending: [waits, waits] }, { ...paid, pending: [{ ...waits, more: 1 }] },
+      // SAVES 3: the doors earned. A name with no lock line in the data, a door twice, no list, no name.
+      { ...sample, doors: ['no_door'] }, { ...sample, doors: [DOOR, DOOR] }, { ...sample, doors: DOOR }, { ...sample, doors: [1] },
     ];
     // The stage of those is itself an account: only the fault named refuses it.
     expect(refused({ ...paid, pending: [waits], revealed: [foundWeapon], fresh: [foundWeapon, catalogue['Stable']!.order[0]!], last_land: levels[0]!.code! })).toMatchObject({ ok: true });

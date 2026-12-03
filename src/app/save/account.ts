@@ -30,9 +30,21 @@
 //   If several are deferred, show the oldest first"): a list, oldest first, of the Victories with something
 //   unseen, each by its run's id with what is still unseen of F6's three: the mount's reveal, the land whose
 //   fog lifts, the ending. PICK: the names `run_id`, `mount`, `land`, `ending`; the plan names none.
+//
+// SAVES 3 (Dec 3, 2026: the ask of the Main menu, work/reports/screens_helper_2.md on agent/screens-2). One
+// key more, which may be left out of a code:
+// - `doors`: the doors of Main earned for good (exact-rules l.145, I3: "Show Codex locked with the first
+//   boss kill condition and Stable locked with the first mutation condition until earned"). No other key
+//   tells either: `records.bestiary` is tallied when a ride is settled and does not say which entry is a
+//   boss, and nothing of the account knows of a mutation. A door is named as src/data's text names its lock
+//   line (`menu.main.<door>_lock`), and only a door with such a line is one: no door's name is typed here.
+//   PICK (I3 says "until earned" and names no moment of the write): who hears the boss killed or the
+//   mutation's stage writes the door then with `changeAccount` (H2, l.121: account changes commit at
+//   once), so a ride closed or lost after it keeps the door open. The save writes none itself: it hears
+//   no event of a ride.
 // The saved ride is no key of the account: it is its own record (H1 "at most one active run"; the export
 // holds the account only, GAME-PLAN-settings.md l.340). Whether one is saved: `Saves.hasRun()`.
-import { catalogue, levels } from '../../data/index';
+import { catalogue, levels, strings } from '../../data/index';
 import { copy, isObject } from './json';
 import type { Json } from './json';
 import type { SaveRules } from './numbers';
@@ -95,6 +107,8 @@ export interface Account {
   fresh: string[];
   /** The code of the land of the last ride begun; null before the first. */
   last_land: string | null;
+  /** The doors of Main earned (I3), each by the name its lock line has in src/data's text. */
+  doors: string[];
 }
 
 // ---------------------------------------------------------------------------------------------------
@@ -185,6 +199,7 @@ export function newAccount(rules: SaveRules): Account {
     revealed: [],
     fresh: [],
     last_land: null,
+    doors: [],
   };
 }
 
@@ -194,6 +209,11 @@ export function newAccount(rules: SaveRules): Account {
 const isCount = (v: unknown): v is number => typeof v === 'number' && Number.isInteger(v) && v >= 0;
 const isAmount = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v) && v >= 0;
 const isName = (v: unknown): v is string => typeof v === 'string' && v.length > 0;
+
+/** The lock line of a door of Main in src/data's text (SCREENS-menus.md l.576). */
+export const lockLine = (door: string): string => `menu.main.${door}_lock`;
+/** A door of Main that is locked until earned: one whose lock line src/data's text holds. */
+export const isDoor = (door: string): boolean => Object.prototype.hasOwnProperty.call(strings, lockLine(door));
 
 /** A list of ids, each once and each known. */
 function listFault(what: string, value: unknown, known: (id: string) => boolean): string | null {
@@ -339,6 +359,7 @@ function keyChecks(rules: SaveRules, known: KnownIds): Record<string, { required
     // may hold of the data: a weapon, a mount, a cosmetic, a level, a Bestiary entry, a deed.
     fresh: { required: false, fault: (v) => listFault('fresh', v, (id) => known.weapons.has(id) || known.mounts.has(id) || anyCosmetic(id) || known.levels.has(id) || known.bestiary.has(id) || known.deeds.has(id)) },
     last_land: { required: false, fault: (v) => (v === null || (typeof v === 'string' && known.lands.has(v)) ? null : `last_land names the unknown land ${JSON.stringify(v)}`) },
+    doors: { required: false, fault: (v) => listFault('doors', v, isDoor) },
   };
 }
 

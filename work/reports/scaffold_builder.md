@@ -1,5 +1,38 @@
 # Reports of /root/scaffold_builder (newest on top)
 
+## SAVES 3: the doors of Main, and SAVES 2 on one history, branches `agent/saves` and `agent/signs-b`, Dec 3, 2026
+
+Written Dec 3, 2026, 4:49 AM MT. The lead's mails of 3:45 AM MT (SAVES 2 00daab49 dropped from trial t24: its
+report clashed with SIGNS B LA7's) and of 4:27 AM MT (G2's ask, kit/REQUESTS.md R42).
+
+- THE CURE: `agent/signs-b` holds `agent/saves` since ba7196b8 and the two branches are moved together from
+  then on, each a fast-forward of the other. There is one report file, this one. SAVES 2's work is
+  unchanged; its section is below, byte for byte.
+- G2's ASK (exact-rules l.145, I3: "Show Codex locked with the first boss kill condition and Stable locked
+  with the first mutation condition until earned"): the save kept no name that tells either (MEASURED by
+  reading `src/app/save/account.ts`). `records.bestiary` is tallied when a ride is settled and does not
+  say which entry is a boss; nothing of the account knows of a mutation.
+- ADDED: the key `doors` of the account, the name G2's binder already reads (`account.doors`,
+  `src/ui/binders/main_menu.ts` l.76 on `agent/screens-2`): a list of the doors earned, each by the name
+  its lock line has in src/data's text (`menu.main.<door>_lock`: the data holds two, `codex` and `stable`,
+  and the save types neither). It may be left out of a code (it is then empty), so every save and code
+  written before it still reads; `account_schema_version` does not move. Exported with it: `lockLine(door)`
+  and `isDoor(door)`.
+- PICK (`src/app/save/account.ts`, header, SAVES 3; I3 names no moment of the write): who hears the boss
+  killed (`bossKilled`) or the mutation's stage (`mutationStage`) writes the door then with
+  `changeAccount((draft) => { draft.doors.push(door); })` (H2, l.121: account changes commit at once),
+  so a ride closed or lost after it keeps the door open. The save writes none itself: it hears no event
+  of a ride. The writer is the app's (G); the reader is G2's.
+- MEASURED: `npx vitest run tests/app/save/`: 3 files, 84 passed, 0 failed (75 before; 9 new in "SAVES 3"
+  of `saves.test.ts`, and four refused shapes more in `export-code.test.ts`). A check by five changes of
+  `account.ts` (any name a door; `in` for own; the form only; the lock line's tail cut; the key required):
+  four caught at once, the fifth (the tail cut) after one assertion more; five of five now.
+- NOT DONE: the ids of `ranks` are still checked for their form only. The data now carries the table
+  `upgrades` (ten ids, `up_...`), but the rules read a rank by either name (`src/sim/weapons/stats.ts`
+  l.37: `up_<kind>` or `<kind>`), so a tighter check waits for the app to say which it writes. The
+  `M12.17:` test of `extra_try_used` waits for the rider's state to reach the saved ride's own test.
+- The whole run of the tree is in the mail `SAVES 3 <rev>`, on the new main after T26 LANDED.
+
 ## J3, SIGNS B: land 8, Dawnreach Terrace, branch `agent/signs-b`, Dec 3, 2026
 
 Written Dec 3, 2026, 4:38 AM MT. The branch holds main 1f6cef35 (T23 LANDED), `agent/boss-2` 6ee02593

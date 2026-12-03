@@ -4,9 +4,9 @@
 // still saves and loads") and the page hidden ("a test that hides the page in a run, ends it and opens it
 // again"). The export code's own tests are in export-code.test.ts.
 import { describe, expect, it } from 'vitest';
-import { createSaves, exportCode, memoryDoor, newAccount, readSaveRules, runIdOf, watchPageHidden, webDoor } from '../../../src/app/save/index';
+import { createSaves, exportCode, isDoor, lockLine, memoryDoor, newAccount, readSaveRules, runIdOf, watchPageHidden, webDoor } from '../../../src/app/save/index';
 import type { Account, Json, PageLike, SaveDoor, SaveRules, Saves, Settlement, WebStore } from '../../../src/app/save/index';
-import { catalogue, levels } from '../../../src/data/index';
+import { catalogue, levels, strings } from '../../../src/data/index';
 import { buildModules, hashState, resumeSim } from '../../../src/sim/index';
 import type { Sim, State } from '../../../src/sim/index';
 import { SEED, STRETCH, data, faultyDoor, lastingStore, newRide, planRules, planSource, planVectors, rideOn, slowDoor } from './kit';
@@ -746,5 +746,89 @@ describe('M12.12: when the page is hidden the game pauses and saves (game-plan/S
     await saves.beginRun(ride.saved());
     window.tell('pagehide');
     expect(saved).toEqual(['background']);
+  });
+});
+
+describe('SAVES 3: the doors of Main that are locked until earned (exact-rules I3, l.145)', () => {
+  // The doors are the data's: each name that has a lock line in the text of Main. None is typed here.
+  const around = lockLine('\n').split('\n');
+  const DOORS = Object.keys(strings)
+    .filter((key) => key.startsWith(around[0]!) && key.endsWith(around[1]!) && key.length > around[0]!.length + around[1]!.length)
+    .map((key) => key.slice(around[0]!.length, key.length - around[1]!.length));
+
+  it('the data names the doors: more than one, each with its lock line, and a name with none is no door', () => {
+    expect(DOORS.length).toBeGreaterThan(1);
+    // A door's lock line is not the door's own line: the name stands between a head and a tail.
+    expect(around).toHaveLength(2);
+    expect(around[0]!.length).toBeGreaterThan(0);
+    expect(around[1]!.length).toBeGreaterThan(0);
+    // Every line of the text that begins as a door's and is no lock line is no door: the doors are fewer.
+    expect(DOORS.length).toBeLessThan(Object.keys(strings).filter((key) => key.startsWith(around[0]!)).length);
+    for (const door of DOORS) {
+      expect(isDoor(door)).toBe(true);
+      expect(strings[lockLine(door) as keyof typeof strings].length).toBeGreaterThan(0);
+    }
+    expect(isDoor('no_door')).toBe(false);
+    expect(isDoor('')).toBe(false);
+    // A name every object answers to is no door either.
+    expect(isDoor('constructor')).toBe(false);
+  });
+
+  it('a new account has earned no door', async () => {
+    const saves = createSaves({ door: memoryDoor(), rules });
+    await saves.open();
+    expect(saves.account().doors).toEqual([]);
+  });
+
+  it.each(DOORS.map((door) => [door]))('the door %s, once earned, is kept at once: a page opened again finds it open and the others shut (H2)', async (door) => {
+    const store = lastingStore();
+    const saves = createSaves({ door: store.door(), rules });
+    await saves.open();
+    expect((await saves.changeAccount((draft) => { draft.doors.push(door); })).saved).toBe(true);
+    expect(saves.account().doors).toEqual([door]);
+    const again = await openAgain(store.door());
+    expect(again.saves.account().doors).toEqual([door]);
+    for (const other of DOORS) expect(again.saves.account().doors.includes(other)).toBe(other === door);
+  });
+
+  it('a door earned in a ride stays earned when the ride is lost or left: it is the account\'s, not the ride\'s', async () => {
+    const store = lastingStore();
+    const page = await startPage(store.door());
+    await page.ride(STRETCH);
+    await page.saves.changeAccount((draft) => { draft.doors.push(DOORS[0]!); });
+    // The page ends with the ride unsettled.
+    const again = await openAgain(store.door());
+    expect(again.saves.account().doors).toEqual([DOORS[0]!]);
+    expect(again.saves.hasRun()).toBe(true);
+  });
+
+  it('the doors earned travel in the export code, and Delete shuts them', async () => {
+    const saves = createSaves({ door: memoryDoor(), rules });
+    await saves.open();
+    await saves.changeAccount((draft) => { draft.doors.push(...DOORS); });
+    const other = createSaves({ door: memoryDoor(), rules });
+    await other.open();
+    expect((await other.confirmImport(saves.exportCode())).ok).toBe(true);
+    expect(other.account().doors).toEqual(DOORS);
+    await other.deleteAll();
+    expect(other.account().doors).toEqual([]);
+  });
+
+  it('a door the data names no lock line for is refused, and so is a door written twice', async () => {
+    const saves = createSaves({ door: memoryDoor(), rules });
+    await saves.open();
+    expect(() => saves.changeAccount((draft) => { draft.doors.push('no_door'); })).toThrow();
+    expect(() => saves.changeAccount((draft) => { draft.doors.push(DOORS[0]!, DOORS[0]!); })).toThrow();
+    expect(saves.account().doors).toEqual([]);
+  });
+
+  it('a code written before the key was named is still an account, with every door shut', async () => {
+    const { doors: _d, ...old } = newAccount(rules);
+    const saves = createSaves({ door: memoryDoor(), rules });
+    await saves.open();
+    const code = exportCode(old as Account, rules);
+    expect(saves.previewCode(code).ok).toBe(true);
+    expect((await saves.confirmImport(code)).ok).toBe(true);
+    expect(saves.account().doors).toEqual([]);
   });
 });
