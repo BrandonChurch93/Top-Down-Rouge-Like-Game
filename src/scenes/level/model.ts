@@ -1646,10 +1646,11 @@ export class SceneModel {
    *  - A solid prop (pikes) is a solid of the field's list when the field laid it (LordProp.barrier) and is
    *    drawn there; a false figure (PROP_COPY) is a body's picture and no mark (BossFight.figures, B14, not
    *    drawn by the scene: NOT DONE). Neither is laid here.
-   *  - PICK (the order says "the props" and names no rule for a kind the scene has no word for; the
+   *  - Every other prop.
+   *    PICK (the order says "the props" and names no rule for a kind the scene has no word for; the
    *    Sovereign's 'rim' is one, game-plan/ENEMIES-lords.md l.409, and src/sim/contract/types.ts l.1053 to
-   *    l.1060 has the scene draw the warned rim): every other prop is laid as the neutral mark of its own
-   *    shape. To undo: skip it.
+   *    l.1060 has the scene draw the warned rim): it is laid as the neutral mark of its own shape. To
+   *    undo: skip it.
    * The ids are below zero, the first prop's the nearest to it: a prop has no id of the rules, and no
    * hazard's id is below zero (src/sim/contract/state.ts, takeId: the state's count, which goes up).
    */

@@ -3,6 +3,131 @@
 Every claim is MEASURED (run by F: the command and the number), STATED (read, not run) or UNKNOWN.
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
+## SCENE 29 rev 12 (written Dec 3, 4:39 PM MT by my clock): a box with no length is its middle only; the props of the lords' view; the ground layer shown at the cap's floor
+
+Three orders: the lead's of 4:12 PM MT (the box with no length), of 4:05 PM MT (the props of lordView) and
+of 4:28 PM MT (89 of 255 or less). It stands on rev 11 b172f254 (main f7c9f80a). THE WHOLE RUN of this rev
+is at the foot of this section.
+
+(A) A BOX WITH NO LENGTH (hx = hy = 0, half width w) IS DRAWN AS ITS OWN MIDDLE ONLY.
+    Before: src/scenes/level/footprint.ts `laneOf` gave such a box a lane of no length with the radius w,
+    and `keptLane` kept w to each side; the stand-in and the marks' painter both drew a SQUARE as wide as
+    the box. The lead's STATED "nothing is seen" of model.ts l.1584 was not so: MEASURED below.
+    Now: `laneOf` gives it both ends at the middle and the radius 0; `keptLane` takes nothing of its half
+    width. The row is still laid (PICK 1 below).
+    RED FIRST, MEASURED on the old code: `npx vitest run tests/scenes/level/box-no-length.test.ts
+    tests/scenes/level/hazard-mark.test.ts`: 6 failed (5 new, 1 changed), 7 passed. After: 13 passed.
+    tests/scenes/level/box-no-length.test.ts (5 tests): a box of half width 6 rider radii with no length;
+    the row's ends and size are held to the rider's own reader (src/sim/rider/geometry.ts,
+    `boxTouchesRider`) place by place: wherever the row's drawn lane holds a place, that reader says the
+    rider there is touched, and the places the old square held and the reader does not are named as the
+    red control. tests/scenes/level/hazard-mark.test.ts l.215 to l.216 changed with it.
+    THE PICTURE, on the dev page (not the game's page; LA1.1's demo state, window wide 1920x1080, 80 px to
+    an L; a hazard of a box with no length, half width 2.160 L = 172.8 px, laid by the page's
+    `sceneDev.loadPoint`): `node src/scenes/level/dev/point-still.mjs --windows wide`, which counts the
+    pixels that differ from the same picture without the hazard. MEASURED:
+      BEFORE (b172f254's code)  stand-in 86,741 pixels, the farthest 172.5 px = 2.156 L from the middle;
+                                marks' painter 165,054 (tell) and 165,127 (live), the farthest 2.626 L.
+      AFTER                     stand-in 0 pixels (nothing is seen); marks' painter 5,700 pixels, the
+                                farthest 37.5 px = 0.469 L from the middle (tell and live alike).
+    WHAT I SEE (each looked at): after, tell, marks' painter, 400%: one small pink square with a dark
+    edge and one dark line down its middle, on the grass in the middle of the cut, about as wide as a
+    footman; the demo's other marks lie about it. After, live, marks' painter, 100%: the same small
+    square, filled, below the knight. Before, tell, marks' painter, 400%: one pink square that fills the
+    whole cut. Before, tell, stand-in, 100%: a square outline as wide as the box.
+    FAULT, said plainly: the marks' painter still draws a square of about 0.47 L to each side for a thing
+    that hurts at its middle alone. It is the plan's outset laid about every danger mark
+    (`mark_paint_outset_L`) and its edge, about a lane of no size; it is his to say whether a point wears
+    it. Told to him in this rev's mail. Nothing as wide as the box is drawn.
+    Stills (out/work/scene/attach/, sha256 from the file in its place):
+      r12-point-after-tell-painted-400.png   566d193cdbeca97c254de9d449934156a3bb3cda187c0c157693f0b6b1791493
+      r12-point-after-tell-painted-100.png   3df23620e02b790b9d60ee2759947199c1c243da3824ce7efab386dae7d23f6d
+      r12-point-after-live-painted-100.png   d65d7bfaf2504dc457e746611c32bf0d3f249ca7a02e4f57aa8d0317633ce6eb
+      r12-point-after-live-painted-400.png   3a0fdbdd8f01a279c3611c35ee339645bc7d5beec93e1895226de05d4b42105b
+      r12-point-after-tell-standin-100.png   27713d7589fa1ed6ba3b25fd74445e2ffe25f54345dcdd0344008f64d046f5d3
+      r12-point-after-tell-standin-400.png   ca5ace47f411443e9ffac674cdd6b588a36ef98d42385ed9a799b62f2f8999f6
+      r12-point-before-tell-painted-400.png  5a01ef3f80e8e5eba73135239426701207f031a975b9ba46210eb2306aa2f679
+      r12-point-before-live-painted-100.png  fd936c74de8cedaadd5dd4d077804ab375caf0ed48f0faad13d24ab215bbd0a8
+      r12-point-before-tell-standin-100.png  9289d80aadbfa0b19342c12a83bdb4b6191093d8e3f8cf73b9b347b99ff07d59
+    NOT DONE: a WEAPON's shape that is a box with no length (model.ts, the weapon-shape row, `it.size =
+    s.w`; table.ts `case 'box'`) still lays two end lines as wide as the box. STATED by grep: no weapon
+    of the data lays a box with no length today. UNKNOWN: whether the bots' and the Warlord's readers
+    agree place by place; my test holds the row to the rider's reader alone.
+
+(B) THE PROPS OF THE LORDS' VIEW (lordView) ARE DRAWN.
+    New src/scenes/level/lord-props.ts: `lordProps(fight, body)` asks the lords' `lordView` (src/sim/boss/
+    lords/index) for a fight whose role is the lords' and that is not over, and `trailOf` gives the part
+    of a seam behind the body that travels it. model.ts `lordProps`, called after the ring and before
+    the hazards, lays each prop as a `warning` row of the look `neutral`, with ids below zero and the
+    prop's own two ticks:
+      a seam   a thin lane (shape `capsule`) from the seam's first end to the lord's drawn place on it;
+      a solid prop (the pikes) and a false figure (`copy`)   not laid here;
+      every other prop (the Sovereign's `rim` is the one today)   the neutral mark of its own shape.
+    tests/scenes/level/lord-props.test.ts (8 tests; the lords' index is mocked in part, since the seam is
+    not on main): MEASURED 8 passed.
+    NOT DONE: no still of the seam. The seam is on the lords' branch (LORD 21 7cbabae9), not on main, and
+    my branch merges main only; on main `lordView` gives no prop of the kind `seam`. STATED, not seen:
+    the marks' painter draws a neutral capsule as a lane's two broken sides. NOT DONE: the Queen's false
+    figures (BossFight.figures, B14) are not drawn; ring.next (B13) is drawn only through the `rim` prop.
+    NEED, to the lords' agent: `lordView` takes the game's data and builds a view each picture; the scene
+    builds the data once (lazily) and lets the view allocate. A reader of the props that takes the fight
+    alone and allocates nothing would be the scene's.
+
+(C) THE GROUND LAYER IS SHOWN AT THE CAP'S FLOOR: 89 OF 255, NOT 0.35.
+    kinds.ts `groundShownAt()` = floor(weapon_ground_alpha_max x 255) / 255 (`CHANNEL_WHOLE` = 255, a fact
+    of an 8-bit screen, no number of the game); view.ts shows the layer's one filter at it. A part's own
+    strength inside the layer stays its share of the cap itself.
+    RED FIRST, MEASURED: tests/scenes/level/ground-cap.test.ts changed to hold the filter to the floor and
+    the floor to 89 steps or less: 1 failed on rev 11's code ("expected 89.25 to be close to 89"). After:
+    ground-cap.test.ts 6 passed, ground-layer.test.ts 5 passed (its l.119 changed with it).
+    WHERE THE ALLOWANCE LAY: not in the vitest file but in src/scenes/level/dev/ground-cap.mjs (rev 11's
+    l.146, "within one step of an 8-bit channel"). It is cut: the measure now fails on any pixel over
+    the cap, and its control (cap off) is unchanged.
+    THE MEASURE ON THE PIXELS, MEASURED: `node src/scenes/level/dev/ground-cap.mjs --seed 1 --ticks 20000`
+    (51 s on this machine, without --time; exit 0). Tick 19294, 13 ground shapes of 2 kinds, 69 pairs
+    over each other. Capped, in each window: the greatest opacity on a pixel 0.3490 (89 of 255), pixels
+    over the cap 0.
+      wide 1920x1080           108,709 pixels the looks lie on; control (cap off) greatest 0.5647, 3,869 over
+      ipad 2048x1536           164,790; control 0.5647, 5,856 over
+      phoneUpright 1179x2556   157,899; control 0.5647, 5,639 over
+      phoneSideways 2556x1179  157,966; control 0.5647, 5,666 over
+    THE SAME MEASURE ON REV 11's SHOWING (the layer at 0.35, one line of kinds.ts put back, then
+    restored): exit 1; the greatest 0.3529 (90 of 255) in all four windows, over the cap on 1,327 (wide),
+    2,036 (ipad), 1,889 (phoneUpright), 1,888 (phoneSideways) pixels. So the measure sees what the
+    effects' painter saw, and rev 11's "at or under the cap" stood only by the allowance.
+    The effects' painter's own seed, MEASURED: `--seed 20261202 --ticks 12000 --windows wide`: my script
+    picks tick 4437 (3 ground shapes of 2 kinds), greatest 0.3490, 0 over; 16 s. NOT MEASURED: his tick
+    11580 and his pixel 1072,539: my script picks its own tick and I did not ride his.
+    WHAT I SEE in r12-ground-cap-wide-capped.png (looked at): the demo field with the ring; about the
+    knight a faint amber wash, round, a few L across, and faint amber lanes through it; every body and
+    the grass read through it. It is fainter than a danger mark would be. No fault seen.
+      r12-ground-cap-wide-capped.png   8dc1c9f405bea2e9607a640955bf6fe2e110c3a5d681aeb51c1cda854646dcf0
+      r12-ground-cap-wide-control.png  3b94e3d38ac05ae78e3f1e12dcaee317bdf6c1c1ad2fc1da2e8dd48a8f13ac0c
+    STATED, not measured: why the floor holds. The layer is drawn to its own picture and shown once at
+    89/255; over black and over white the two readings then differ by 255 - 89 = 166 steps at the least,
+    a whole number, on every pixel, so no rounding lifts one over.
+
+MUTATIONS, MEASURED (each one line changed, the named tests run, the line put back):
+    the call of lordProps dropped                  lord-props.test.ts  5 failed, 3 passed
+    the call moved to after the hazards            lord-props.test.ts  1 failed, 7 passed
+    `p.solid ||` dropped                           lord-props.test.ts  1 failed, 7 passed
+    `|| p.kind === PROP_COPY` dropped              lord-props.test.ts  1 failed, 7 passed
+    footprint.ts l.88 (`half === 0`) dropped       box-no-length.test.ts 4 failed (with hazard-mark: 9 passed)
+    view.ts shows the layer at the cap again       ground-cap + ground-layer  3 failed, 8 passed
+
+PICKS: 91 in src/scenes/level and tests/scenes/level (MEASURED: `node tools/picks.mjs`, counted, the file
+put back; 87 at rev 11). The four new:
+    1. footprint.ts l.79   the row of a box with no length is laid with no size, not left out.
+    2. model.ts l.1640     the seam's half width is the stand-in's trace width (the plan says "thin").
+    3. model.ts l.1643     the seam wears the look `neutral` with the shape `capsule`; no new look.
+    4. model.ts l.1650     a prop of a kind the scene has no word for is the neutral mark of its shape.
+
+MEASURED on this rev before the whole run: `npx tsc --noEmit` exit 0. `npm run build` exit 0 (paths not
+relative 0; outside addresses that could be loaded 0). The scene's subset (tests/scenes/level and the
+parts that read it, 108 files): 107 passed, 1 failed; 1315 tests: 1313 passed, 1 failed, 1 expected fail;
+108.04 s. The one red is tests/world/effects/rings.test.ts l.55, the stopgap of rev 10 that is green
+with the effects' pair (fca860fd), which is not on main.
+
 ## SCENE 29 rev 11 (written Dec 3, 4:02 PM MT by my clock): the ground effects' cap, held by a test and a measure
 
 The lead's question of 2:48 PM MT and its order of 2:51 PM MT (BUILD-33 11(b); game-plan/BALANCE-weapons.md
