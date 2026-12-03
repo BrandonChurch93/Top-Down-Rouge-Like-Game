@@ -1,5 +1,63 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J ELITES T0 55e7a0b (Dec 3, 2026, 12:57 AM MT)
+
+Branch agent/boss. 55e7a0b = cff5394 (the work, over J WEDGE 6424912) + a merge of origin/main 89d4251.
+Moves src/sim/boss/index.ts, tests/sim/boss/helpers.ts, tests/sim/boss/warning.test.ts; adds
+tests/sim/boss/elites-t0.test.ts. Nothing outside src/sim/boss and tests/sim/boss.
+
+### What it holds
+
+- RULED (the lead, 11:57 PM MT). The one call `ctx.modules.director.withdrawElites(state, ctx)` moved from
+  `clearField` (1.0 s) to `warning()`, right after the `bossWarning` event and before
+  `ctx.checkpoint('bossWarning')`. The PICK that held the withdrawal to 1.0 s is gone (one PICK fewer).
+- The ordinary bodies, the shots and the marks still clear at 1.0 s (`clearField`, unchanged but for the call).
+- The return is as before: `resumeElites` once after a middle boss dies, never after the last.
+
+### Tests (tests/sim/boss/elites-t0.test.ts, 5)
+
+- Fixture: the director is asked on the warning's first tick, before the checkpoint, for fights 0 and 1, and
+  never again in that warning; the ordinary bodies leave at 1.0 s; resume once at the middle boss, never at
+  the last.
+- Real modules (`buildModules()`, A's bed `start`, `EveryTickRider`, `BED_SEEDS[0]`), two tests: an elite alive
+  at the warning's first tick is `eliteWithdrawn` on that tick with his health kept in
+  `state.director.heldElites`; no live hazard and no riderHit of his after it; `fieldCleared` exactly at
+  ticks(1.0 s); `ringLocked` at ticks(boss_warning_s); `eliteReturned` with that health after the middle boss
+  dies. At the last boss's warning the same, and no return.
+- MEASURED bite: with the index.ts of 6424912 four of the five fail (`expected [] to deeply equal
+  [eliteWithdrawn ...]`, `[60]` against `[0]`).
+
+### MEASURED on 55e7a0b
+
+- `npm test`: exit 0; 163 files passed, 0 failed; 2223 tests passed, 0 failed, 32 skipped.
+- `npx tsc --noEmit -p .`: exit 0. `npm run build`: exit 0.
+
+### The eight ends, before (6424912) and after (cff5394), MEASURED
+
+`npx vitest run tests/sim/integration/run-` on each tree (my clone: main's field, no solid props of B's).
+End ticks, kills and fight ticks are the same in all eight; the end hash moves in the six with a warning.
+
+| ride | seed | death tick | hash before | hash after |
+|---|---|---|---|---|
+| scripted | 20261202 | 16902 (no warning) | 057c207e72948947 | 057c207e72948947 |
+| purchases | 20261203 | 17442 (no warning) | a873f73c14bfc7d3 | a873f73c14bfc7d3 |
+| away far | 20261203 | 21435 (giant not killed) | a305024243f68748 | 577af8242d878a18 |
+| away straight | 20261203 | 19984 | ea0b7d3c3edcb9fc | ea6b1f7e6abd416f |
+| every tick | 20261202 | 49054 (giant killed 28044, second fight 46224) | 7e1ec868450f9ac6 | 06ca42350bddee20 |
+| wide window Computer | 20261202 | 31938 | 88b7d4a2cb35c0dd | 47c4f5cee472dc0f |
+| wall with revive | 20261203 | 22958 | 751abd73d36606b7 | c7df07f17d937fd3 |
+| wide-block | 20261202 | 26775 | ae790146ec0d81ba | 1d19d5d56a84451c |
+
+### STATED
+
+- The director's `withdrawElites` also calls `dropPending` (a waiting event and its marks), so those now drop
+  on the warning's first tick too (ENEMIES-behaviours.md l.697, "Drop their active and pending hazards").
+
+### NOT DONE
+
+- A lord's warning: there is no lord in the module yet; the last boss stands in for "no return".
+- The eight ends on a tree with B's solid props (A rides the staged tree).
+
 ## J WEDGE cc281a6 (Dec 3, 2026, 12:38 AM MT)
 
 Branch agent/boss. cc281a6 = 65cba88 (the work) + a merge of origin/main 7d93ec3d. Over 99cf431 it moves
