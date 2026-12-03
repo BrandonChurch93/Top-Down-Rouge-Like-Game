@@ -14,13 +14,17 @@
 // which only lowers it: a line that would be added is told and nothing is written. (A new row of the plan for
 // a boss with no sender yet is added by removing the file and writing it anew: the diff shows it.)
 //
+// A moment keyed to every body (`bossBeat *|moment`: a role's own, as the Runner's last seconds) is no one boss's
+// line. It is held in one more list, EVERY: asked when any ride of any middle boss asks it. The lands' rules keyed
+// the same way under attackBeat are the enemies' and are not held here.
+//
 // What the list does not hold: a sender that tells too often or at the wrong tick. A line is counted asked
 // when it is asked once.
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { soundCues } from '../../src/data/index';
-import { KEY_JOIN, cuesOf, newMemory, pairing, signalsOf } from '../../src/sound/index';
+import { ANY, KEY_JOIN, cuesOf, newMemory, pairing, signalsOf } from '../../src/sound/index';
 import { readerOf } from '../../src/sound/match';
 import type { Pair } from '../../src/sound/index';
 import type { SimEvent } from '../../src/sim/index';
@@ -86,7 +90,13 @@ const bosses: Boss[] = (() => {
   }
   return [...byName.values()];
 })();
-const silent = new Map<string, string[]>(bosses.map((boss) => [boss.name, silentOf(boss)]));
+
+/** The list of the moments keyed to every body: no boss's own, asked by any ride of any of them. */
+const EVERY = 'every middle boss';
+const every: Boss = { name: EVERY, body: ANY, card: '', rides: bosses.flatMap((boss) => boss.rides), lines: Object.entries(pairing).flatMap(([cue, pairs]) => pairs.filter((pair) => pair.trigger === 'bossBeat' && pair.key.split(KEY_JOIN)[0] === ANY).map((pair) => lineOf(cue, pair))) };
+/** The lists: one a boss, and the one of every body. */
+const lists: Boss[] = [...bosses, every];
+const silent = new Map<string, string[]>(lists.map((boss) => [boss.name, silentOf(boss)]));
 
 const readOwed = (): Record<string, string[]> => (existsSync(OWED_FILE) ? (JSON.parse(readFileSync(OWED_FILE, 'utf8')) as { bosses: Record<string, string[]> }).bosses : {});
 
@@ -114,7 +124,7 @@ describe('the middle bosses, ridden', () => {
   it('gives no line to two bosses', () => {
     const owner = new Map<string, string>();
     const faults: string[] = [];
-    for (const boss of bosses) {
+    for (const boss of lists) {
       for (const line of boss.lines) {
         if (owner.has(line)) faults.push(`${line}: of ${owner.get(line)} and of ${boss.name}`);
         owner.set(line, boss.name);
@@ -126,7 +136,7 @@ describe('the middle bosses, ridden', () => {
   it('finds a sender struck out: with no bossOpen in the rides, the lines of bossOpen are silent and no other is', () => {
     let more = 0;
     const strange: string[] = [];
-    for (const boss of bosses) {
+    for (const boss of lists) {
       const now = new Set(silent.get(boss.name));
       for (const line of silentOf(boss, (event) => event.type !== 'bossOpen')) {
         if (now.has(line)) continue;
@@ -143,7 +153,7 @@ describe('the cues of the middle bosses that nothing asks for, as an owed list t
   if (process.env.SOUND_OWED_WRITE) {
     it('writes tests/sound/owed.json anew, and only lower', () => {
       const out: Record<string, string[]> = {};
-      for (const boss of bosses) if (silent.get(boss.name)!.length > 0) out[boss.name] = silent.get(boss.name)!;
+      for (const boss of lists) if (silent.get(boss.name)!.length > 0) out[boss.name] = silent.get(boss.name)!;
       if (existsSync(OWED_FILE)) {
         const old = readOwed();
         const added: string[] = [];
@@ -159,7 +169,7 @@ describe('the cues of the middle bosses that nothing asks for, as an owed list t
   it('no line outside the owed list is silent: no sender was dropped', () => {
     const owed = readOwed();
     const faults: string[] = [];
-    for (const boss of bosses) for (const line of silent.get(boss.name)!) if (!(owed[boss.name] ?? []).includes(line)) faults.push(`${boss.name}: ${line}`);
+    for (const boss of lists) for (const line of silent.get(boss.name)!) if (!(owed[boss.name] ?? []).includes(line)) faults.push(`${boss.name}: ${line}`);
     expect(faults, `lines of a middle boss that no ride asks for and the owed list does not hold; a sender was dropped:\n${faults.join('\n')}\n`).toEqual([]);
   });
 
@@ -167,7 +177,7 @@ describe('the cues of the middle bosses that nothing asks for, as an owed list t
     const owed = readOwed();
     const faults: string[] = [];
     for (const [name, lines] of Object.entries(owed)) {
-      const boss = bosses.find((one) => one.name === name);
+      const boss = lists.find((one) => one.name === name);
       if (!boss) {
         faults.push(`${name}: no middle boss of the data. Remove its list from tests/sound/owed.json.`);
         continue;
@@ -185,11 +195,11 @@ describe('the cues of the middle bosses that nothing asks for, as an owed list t
     const owed = readOwed();
     const lines = Object.values(owed).flat();
     const cues = new Set(lines.map(cueOf));
-    const all = bosses.flatMap((boss) => boss.lines);
+    const all = lists.flatMap((boss) => boss.lines);
     const tiers = count([...cues].map((cue) => String((soundCues as Record<string, Record<string, unknown>>)[cue]?.['tier'])));
     console.log(lines.length === 0
       ? `sound owed: the owed list is empty. Every line of the ${bosses.length} middle bosses is asked for on a ride; tests/sound/owed.json may go.`
-      : `sound owed: ${lines.length} lines in ${cues.size} cues of ${Object.keys(owed).length} of ${bosses.length} middle bosses are asked for by nothing (tests/sound/owed.json); of ${all.length} lines in ${new Set(all.map(cueOf)).size} cues. By trigger: ${JSON.stringify(count(lines.map(triggerOf)))}. All their lines by trigger: ${JSON.stringify(count(all.map(triggerOf)))}. The owed cues by tier: ${JSON.stringify(tiers)}.`);
+      : `sound owed: ${lines.length} lines in ${cues.size} cues of ${Object.keys(owed).filter((name) => name !== EVERY).length} of ${bosses.length} middle bosses${EVERY in owed ? ` and ${owed[EVERY]!.length} keyed to every body` : ''} are asked for by nothing (tests/sound/owed.json); of ${all.length} lines in ${new Set(all.map(cueOf)).size} cues. By trigger: ${JSON.stringify(count(lines.map(triggerOf)))}. All their lines by trigger: ${JSON.stringify(count(all.map(triggerOf)))}. The owed cues by tier: ${JSON.stringify(tiers)}.`);
     expect(lines.length).toBe(new Set(lines).size);
   });
 });

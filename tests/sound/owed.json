@@ -792,6 +792,14 @@
       "B702 attackBeat enemy_la8_smoke_chain_bearer|Fuse Roll|strike",
       "B702 attackBeat enemy_la8_smoke_chain_bearer|Powder Ring|strike",
       "B702 attackBeat enemy_la8_smoke_chain_bearer|Great Barrel|strike"
+    ],
+    "every middle boss": [
+      "B007 bossBeat *|lastSeconds",
+      "B008 bossBeat *|sprint",
+      "B010 bossBeat *|B010",
+      "B430 bossBeat *|coins",
+      "B439 bossBeat *|gate",
+      "U004 bossBeat *|gate"
     ]
   }
 }
