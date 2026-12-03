@@ -9,8 +9,8 @@
 // as any other). The bag is plain JSON: a save carries it.
 import { hypot } from '../../../core/math';
 import { catalogue } from '../../../data/index';
-import { addHazard, enemyById, sharedStatus } from '../../contract/index';
-import type { Ctx, DataId, Enemy, Hazard, JsonObject, Shape, State, Vec } from '../../contract/index';
+import { addHazard, enemyById, firstHit, sharedStatus, solidsOf } from '../../contract/index';
+import type { Barrier, Ctx, DataId, Enemy, Hazard, JsonObject, Shape, Solid, State, Vec } from '../../contract/index';
 import type { CardKeys, Gait, GuardPose, Hand, HandSays, Host } from '../frame';
 import { bearing, dist, faceRider, linked } from '../hand';
 import { births, cardsOfElite } from './cards';
@@ -193,9 +193,36 @@ function inPlay(state: State, e: Enemy, bag: EliteBag, at: number, card: Card): 
   return state.hazards.some((h) => h.owner === 'enemies' && h.ownerId === e.id && h.own['elite'] === true && h.attack === card.name && h.phase !== 'spent');
 }
 
+/**
+ * What ends a danger mark and a shot of the elites (l.20): "danger marks and projectiles clip strictly at
+ * solid boundary walls (plus LA4 Sand Ridges for floor-level shots), never at field pillars". The walls are
+ * the solids of the class 'wall' (CONTRACT 3, S2); a Sand Ridge is a barrier that says it stops shots (S1).
+ */
+function wallsOf(state: State, shots: boolean): Solid[] {
+  return solidsOf(state).filter((s) => s.class === 'wall' || (shots && s.class === 'barrier' && (s as Barrier).stopsShots === true));
+}
+
+/**
+ * How far a line of `len` L from (x, y) along (ux, uy) is open before the first of `solids`.
+ * PICK (l.20 names the clip and no test of it): a lane or a shot ends where its centre line first meets the
+ * wall, so a lane that runs beside a wall is not cut by its own width. To undo: hand the half width to firstHit.
+ */
+function openTo(solids: readonly Solid[], x: number, y: number, ux: number, uy: number, len: number): number {
+  if (solids.length === 0 || !(len > 0)) return len;
+  const hit = firstHit(solids, x, y, x + ux * len, y + uy * len);
+  return hit ? len * hit.t : len;
+}
+
+/** The key under which a shot that a wall stopped is kept beside the groups that landed (`EliteBag.landed`). */
+function stoppedKey(cast: number, group: number): string {
+  return `${cast}:${group}:wall`;
+}
+
 /** Lay one mark of a card as a hazard in its tell. */
 function lay(state: State, e: Enemy, host: Host, bag: EliteBag, card: Card, m: Mark, lock: Lock, cast: number, toKeys: boolean, flock = 0): void {
-  if (m.unless > 0 && bag.landed.includes(`${cast}:${m.unless}`)) return;
+  // "Direct rider impact, a solid boundary wall, or an LA4 Sand Ridge stops the orb cleanly as a harmless
+  // termination with NO Stage 2 split" (l.286).
+  if (m.unless > 0 && (bag.landed.includes(`${cast}:${m.unless}`) || bag.landed.includes(stoppedKey(cast, m.unless)))) return;
   const tick = state.clock.tick;
   const laid = m.make(lock);
   // "Clips at solid masonry" (l.88): a lane that clips is laid no further than its way is clear, so the mark
@@ -206,6 +233,21 @@ function lay(state: State, e: Enemy, host: Host, bag: EliteBag, card: Card, m: M
   if (sweep.k === 'sweep' && sweep.clip === true && laid.shape.kind === 'capsule') {
     sweep.open = sweep.len * host.way(e, sweep.ux * sweep.len, sweep.uy * sweep.len);
     laid.shape = { ...laid.shape, x1: sweep.x + sweep.ux * sweep.open, y1: sweep.y + sweep.uy * sweep.open };
+  }
+  // A shot's line is drawn as far as its first wall, and a strip's lane likewise (l.20; l.143, l.341, l.519).
+  if (sweep.k === 'sweep' && sweep.walls === true && laid.shape.kind === 'capsule') {
+    sweep.open = openTo(wallsOf(state, true), sweep.x, sweep.y, sweep.ux, sweep.uy, sweep.len);
+    laid.shape = { ...laid.shape, x1: sweep.x + sweep.ux * sweep.open, y1: sweep.y + sweep.uy * sweep.open };
+  }
+  if (m.form === 'strip' && sweep.k === 'stand' && laid.shape.kind === 'capsule') {
+    const c = laid.shape;
+    const len = Math.hypot(c.x1 - c.x0, c.y1 - c.y0);
+    if (len > 0) {
+      const ux = (c.x1 - c.x0) / len;
+      const uy = (c.y1 - c.y0) / len;
+      const open = openTo(wallsOf(state, false), c.x0, c.y0, ux, uy, len);
+      laid.shape = { ...c, x1: c.x0 + ux * open, y1: c.y0 + uy * open };
+    }
   }
   const liveAt = tick + m.tell;
   // PICK (the contract holds no mark apart from a hazard; CONTRACT 3 asks one): a neutral mark is a hazard
@@ -236,7 +278,7 @@ function lay(state: State, e: Enemy, host: Host, bag: EliteBag, card: Card, m: M
 }
 
 /** The live shape of a mark that moves, on the `at`-th of its `n` live ticks. */
-function moved(m: Motion, at: number, n: number, e: Enemy | null, host: Host | null): Shape | null {
+function moved(state: State, m: Motion, at: number, n: number, e: Enemy | null, host: Host | null): Shape | null {
   if (m.k === 'body') {
     if (e === null || host === null) return null;
     // The leading box of a rush. PICK (l.111 names the box "leading" and its two sizes, not where it begins):
@@ -252,6 +294,9 @@ function moved(m: Motion, at: number, n: number, e: Enemy | null, host: Host | n
     // lane ends: at the solid that stood in it at the lock, or at one that rose since (as a rush is halted).
     let open = m.open ?? m.len;
     if (m.clip === true && e !== null && host !== null) open = Math.min(open, m.len * host.way(e, m.ux * m.len, m.uy * m.len));
+    // A shot ends at a wall, and at a ridge that rose since it was warned ("an already warned Bolt ... can only
+    // become shorter, never change direction", ENEMIES-behaviours.md l.564).
+    if (m.walls === true) open = Math.min(open, openTo(wallsOf(state, true), m.x, m.y, m.ux, m.uy, m.len));
     const s1 = Math.min((m.len * (at + 1)) / n, open);
     const s0 = Math.min(Math.max(0, (m.len * at) / n - m.back), s1);
     return { kind: 'capsule', x0: m.x + m.ux * s0, y0: m.y + m.uy * s0, x1: m.x + m.ux * s1, y1: m.y + m.uy * s1, r: m.r };
@@ -303,7 +348,7 @@ function tend(state: State, e: Enemy, host: Host, bag: EliteBag, cards: Card[]):
         h.phase = 'spent';
         continue;
       }
-      const shape = moved(m, tick - h.liveAt, h.endAt - h.liveAt, e, host);
+      const shape = moved(state, m, tick - h.liveAt, h.endAt - h.liveAt, e, host);
       if (shape) h.shape = shape;
     }
     bag.hz.push(rec);
@@ -808,7 +853,25 @@ export const elites: Hand = {
       const by = enemyById(state, h.ownerId);
       if (by && keys(by).hz === h.id) keys(by).hz = -1;
       if (tick >= h.endAt) continue;
-      const shape = moved(h.own['m'] as unknown as Motion, tick - h.liveAt, h.endAt - h.liveAt, by ?? null, null);
+      // A shot whose head stood at its wall when this tick began is over. "Clipped individually" (l.143,
+      // l.341): it lands nothing for its group and its flock flies on, one fewer; a mark that waits on its
+      // clean travel is not laid (l.286).
+      const m = h.own['m'] as unknown as Motion;
+      if (m.k === 'sweep' && m.walls === true) {
+        const open = Math.min(m.open ?? m.len, openTo(wallsOf(state, true), m.x, m.y, m.ux, m.uy, m.len));
+        if (open < m.len && (m.len * (tick - h.liveAt)) / (h.endAt - h.liveAt) >= open) {
+          h.phase = 'spent';
+          for (const o of state.hazards) if (o !== h && o.phase !== 'spent' && o.own['elite'] === true && o.own['form'] === 'shot' && key(o) === key(h) && (o.own['flock'] as number) > 0) o.own['flock'] = (o.own['flock'] as number) - 1;
+          const bag = by?.ai['elite'] as unknown as EliteBag | undefined;
+          const g = h.own['g'] as number;
+          if (bag) {
+            bag.hz = bag.hz.filter((r) => r.id !== h.id);
+            if (g > 0 && !bag.landed.includes(stoppedKey(h.own['cast'] as number, g))) bag.landed.push(stoppedKey(h.own['cast'] as number, g));
+          }
+          continue;
+        }
+      }
+      const shape = moved(state, h.own['m'] as unknown as Motion, tick - h.liveAt, h.endAt - h.liveAt, by ?? null, null);
       if (shape) h.shape = shape;
     }
   },

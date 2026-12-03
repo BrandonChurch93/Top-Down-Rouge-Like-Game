@@ -33,7 +33,12 @@ export type Motion =
    * `clip`: the lane ends at the first solid in it ("Clips at solid masonry", l.88). `open` is then the
    * length that was clear when the mark was laid, written by ./play.ts; absent, the whole `len`.
    */
-  | { k: 'sweep'; x: number; y: number; ux: number; uy: number; len: number; r: number; back: number; clip?: boolean; open?: number }
+  /**
+   * `walls`: a shot. It ends at the first boundary wall on its line, and at a solid laid for a time that stops
+   * shots ("projectiles clip strictly at solid boundary walls (plus LA4 Sand Ridges for floor-level shots),
+   * never at field pillars", l.20). `open` as for `clip`.
+   */
+  | { k: 'sweep'; x: number; y: number; ux: number; uy: number; len: number; r: number; back: number; clip?: boolean; walls?: boolean; open?: number }
   /** A band `thick` L deep whose outer edge grows from r0 to r1 while the mark is live. */
   | { k: 'grow'; x: number; y: number; r0: number; r1: number; thick: number };
 
@@ -208,7 +213,7 @@ function mark(m: MarkInit): Mark {
  * capsule from where it was to where it is on this tick, as the module's Skirmisher flies its Bolt.
  */
 function shotLaid(x: number, y: number, ux: number, uy: number, len: number, across: number): Laid {
-  return { shape: lane(x, y, ux, uy, len, across), motion: { k: 'sweep', x, y, ux, uy, len, r: across / 2, back: 0 } };
+  return { shape: lane(x, y, ux, uy, len, across), motion: { k: 'sweep', x, y, ux, uy, len, r: across / 2, back: 0, walls: true } };
 }
 
 interface CardInit {
@@ -381,7 +386,7 @@ function build(ticks: Ticks): Card[] {
     };
     add({
       heading: h, line: 138, form: 'shot', forms: 'shots x2, converging',
-      waits: ['the Hex-Cross Root Glyph at the crossing (l.143): a slow patch on the rider, CONTRACT 3', 'a shot clipped at a boundary wall only (LR71)', 'the Level 6 Double-X (l.147)'],
+      waits: ['the Hex-Cross Root Glyph at the crossing (l.143): a slow patch on the rider, CONTRACT 3', 'the Level 6 Double-X (l.147)'],
       acts: [{
         tell: ticks(n('tell_s')), strike: ticks(n('strike_s')), rush: 0,
         marks: [LEFT, RIGHT].map((side) => mark({ form: 'shot', cls: cls(h), group: 1, tell: ticks(n('tell_s')), live: ticks(n('travel_s')), make: wand(side) })),
@@ -487,7 +492,7 @@ function build(ticks: Ticks): Card[] {
     });
     add({
       heading: h, line: 281, form: 'shot', forms: 'shot, then a split pair', sight: true,
-      waits: ['the orb stopped by a boundary wall or a Sand Ridge, and the split\'s re-probe of clear floor (l.286)', 'the Level 6 four-way split (l.290)'],
+      waits: ['the split\'s re-probe of clear floor (l.286)', 'the Level 6 four-way split (l.290)'],
       acts: [{
         tell: ticks(n('tell_s')), strike: ticks(n('strike_s')), rush: 0,
         marks: [
@@ -538,7 +543,7 @@ function build(ticks: Ticks): Card[] {
     const rays = Math.round(n('span_deg') / n('step_deg')) + 1;
     const turns = Array.from({ length: rays }, (_, i) => radians(i * n('step_deg') - n('span_deg') / 2));
     add({
-      heading: h, line: 336, form: 'shot', forms: `shots x${rays}, a fan`, waits: ['a shot clipped at a boundary wall only (LR71)', 'the Level 6 twin wave (l.345)'],
+      heading: h, line: 336, form: 'shot', forms: `shots x${rays}, a fan`, waits: ['the Level 6 twin wave (l.345)'],
       acts: [{
         tell: ticks(n('tell_s')), strike: ticks(n('strike_s')), rush: 0,
         marks: turns.map((a) => mark({ form: 'shot', cls: cls(h), group: 1, tell: ticks(n('tell_s')), live: ticks(n('travel_s')), make: (l) => { const u = turn(l.ux, l.uy, a); return shotLaid(l.ox, l.oy, u.x, u.y, n('travel_L'), n('shot_L')); } })),
@@ -584,7 +589,7 @@ function build(ticks: Ticks): Card[] {
       heading: h, line: 402, form: 'shot', forms: 'shots x3, one after another',
       // l.405: the next orb's tell starts gap_s after the launch, and the Recovery counts from Orb 3's launch (l.408).
       rest: ticks(n('gap_s')), from: 'start',
-      waits: ['a shot clipped at walls (l.407)', 'the Level 6 Cinder Burst (l.411)'],
+      waits: ['the Level 6 Cinder Burst (l.411)'],
       acts: [orb('tell_s'), orb('tell2_s'), orb('tell3_s')],
       when: (look) => (inRange(h, look) ? look.lock() : null),
       again: (look) => (inRange(h, look) ? look.lock() : null),
@@ -644,7 +649,7 @@ function build(ticks: Ticks): Card[] {
     const m = (k: string): number => eliteNumber(v, k);
     const turns = [-m('outer_deg'), -m('inner_deg'), m('inner_deg'), m('outer_deg')].map(radians);
     add({
-      heading: v, line: 481, form: 'shot', forms: 'shots x4, two pairs round an open arch', waits: ['a shot clipped at a boundary wall only (LR71)'],
+      heading: v, line: 481, form: 'shot', forms: 'shots x4, two pairs round an open arch',
       acts: [{
         tell: ticks(m('tell_s')), strike: ticks(m('strike_s')), rush: 0,
         marks: turns.map((a) => mark({ form: 'shot', cls: cls(v), group: 1, tell: ticks(m('tell_s')), live: ticks(m('travel_s')), make: (l) => { const u = turn(l.ux, l.uy, a); return shotLaid(l.ox, l.oy, u.x, u.y, m('travel_L'), m('shot_L')); } })),
@@ -679,7 +684,7 @@ function build(ticks: Ticks): Card[] {
     const c = 'Judgement Halberd-Cross, Judicator of the Gate';
     const m = (k: string): number => eliteNumber(c, k);
     add({
-      heading: c, line: 516, form: 'strip', forms: 'strip x4, a cardinal cross', open: true, waits: ['the arms clipped at a boundary wall only (LR71)', 'the Level 6 diagonal star (l.525)'],
+      heading: c, line: 516, form: 'strip', forms: 'strip x4, a cardinal cross', open: true, waits: ['the Level 6 diagonal star (l.525)'],
       acts: [{
         tell: ticks(m('tell_s')), strike: ticks(m('strike_s')), rush: 0,
         marks: CARDINALS.map((a) => mark({ form: 'strip', cls: cls(c), group: 1, tell: ticks(m('tell_s')), live: ticks(m('strike_s')), make: (l) => ({ shape: lane(l.ox, l.oy, a.x, a.y, m('reach_L'), m('laneWidth_L')), motion: STAND }) })),
