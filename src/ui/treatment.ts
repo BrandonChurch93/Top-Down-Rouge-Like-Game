@@ -18,6 +18,8 @@ export interface Dress {
   base: { color: Paint; dy: number; stroke: number; shadow: Shadow | null } | null;
   edge: { color: Paint; dy: number } | null;
   fill: Stop[];
+  /** Each line of the word takes the whole ramp (compose.py l.951, RULINGS-5 L16 (a)); false only where the row writes `fill_per_line` false: one ramp down all the lines. */
+  perLine: boolean;
 }
 
 const WHOLE = 100; // a share written with a percent sign
@@ -112,7 +114,26 @@ export function dressOf(row: unknown): Dress | null {
     if (color === null || (t.edge_dy_em !== undefined && !isPlain(t.edge_dy_em))) return null;
     edge = { color, dy: (t.edge_dy_em as number | undefined) ?? 0 };
   }
-  return { base, edge, fill };
+  if (t.fill_per_line !== undefined && typeof t.fill_per_line !== 'boolean') return null;
+  return { base, edge, fill, perLine: t.fill_per_line !== false };
+}
+
+/**
+ * A ramp laid again on each of a word's lines, as shares of all the lines together: every line begins in the
+ * ramp's first colour and ends in its last, and the next begins anew (the page repeats the picture of the fill
+ * down the block, one line high). One line, or none: the ramp as it is.
+ */
+export function rampDown(stops: readonly Stop[], lines: number): Stop[] {
+  const first = stops[0];
+  const last = stops[stops.length - 1];
+  if (lines <= 1 || first === undefined || last === undefined) return [...stops];
+  const out: Stop[] = [];
+  for (let line = 0; line < lines; line += 1) {
+    if (line > 0) out.push({ at: line / lines, color: first.color });
+    for (const stop of stops) out.push({ at: (line + stop.at) / lines, color: stop.color });
+    if (line < lines - 1) out.push({ at: (line + 1) / lines, color: last.color });
+  }
+  return out;
 }
 
 const rows = (styles as unknown as { treatments: Record<string, unknown> }).treatments;

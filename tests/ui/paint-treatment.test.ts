@@ -9,7 +9,7 @@ import type { Item } from '../../src/ui/compose';
 import { parsePaint } from '../../src/ui/compose';
 import { NO_KIT } from '../../src/ui/kit-register';
 import type { Kit } from '../../src/ui/paint';
-import { dressOf, rampOf, shadowOf, treatmentDress, TREATMENTS } from '../../src/ui/treatment';
+import { dressOf, rampDown, rampOf, shadowOf, treatmentDress, TREATMENTS } from '../../src/ui/treatment';
 import type { Rect } from '../../src/ui/window-rule';
 
 const st = styles as unknown as { styles: Record<string, { treatment: string }>; treatments: Record<string, Record<string, unknown>> };
@@ -38,10 +38,10 @@ describe('the dress a row of treatments gives', () => {
     expect(dressOf({ base: '#010203', base_dy_em: 0.05, base_stroke_em: 0.09, base_shadow: '0 .05em .05em rgba(0,0,0,.85)', edge: '#ffffff', edge_dy_em: -0.022, fill: FILL })).toEqual({
       base: { color: { color: 0x010203, alpha: 1 }, dy: 0.05, stroke: 0.09, shadow: { dx: 0, dy: 0.05, blur: 0.05, color: { color: 0, alpha: 0.85 } } },
       edge: { color: { color: 0xffffff, alpha: 1 }, dy: -0.022 },
-      fill: [{ at: 0, color: 0x102030 }, { at: 1, color: 0x405060 }],
+      fill: [{ at: 0, color: 0x102030 }, { at: 1, color: 0x405060 }], perLine: true,
     });
-    expect(dressOf({ base: 'rgba(255,240,180,.75)', edge: '#ffffff', fill: FILL })).toEqual({ base: { color: { color: 0xfff0b4, alpha: 0.75 }, dy: 0, stroke: 0, shadow: null }, edge: { color: { color: 0xffffff, alpha: 1 }, dy: 0 }, fill: [{ at: 0, color: 0x102030 }, { at: 1, color: 0x405060 }] });
-    expect(dressOf({ fill: FILL })).toEqual({ base: null, edge: null, fill: [{ at: 0, color: 0x102030 }, { at: 1, color: 0x405060 }] });
+    expect(dressOf({ base: 'rgba(255,240,180,.75)', edge: '#ffffff', fill: FILL })).toEqual({ base: { color: { color: 0xfff0b4, alpha: 0.75 }, dy: 0, stroke: 0, shadow: null }, edge: { color: { color: 0xffffff, alpha: 1 }, dy: 0 }, fill: [{ at: 0, color: 0x102030 }, { at: 1, color: 0x405060 }], perLine: true });
+    expect(dressOf({ fill: FILL })).toEqual({ base: null, edge: null, fill: [{ at: 0, color: 0x102030 }, { at: 1, color: 0x405060 }], perLine: true });
   });
 
   it('a row with no fill is a word in one colour: no dress', () => {
@@ -200,20 +200,53 @@ describe('the painter lays a word in its treatment', () => {
     painter.destroy();
   });
 
-  it('the fill\'s ramp runs down the box it is told, in the canvas\'s own pixels, with the row\'s stops; one a treatment and box', () => {
+  it('the fill\'s ramp runs down the box it is told, in the canvas\'s own pixels, with the row\'s stops; one a treatment, box and count of lines', () => {
     const box = { top: 3, height: 40 };
     const lower = { top: 5, height: 40 };
     for (const name of TREATMENTS) {
       const dress = treatmentDress(name);
       if (dress === null) continue;
-      const ramp = paint.rampFill(name, dress.fill, box);
-      expect(paint.rampFill(name, dress.fill, { ...box })).toBe(ramp);
-      expect(paint.rampFill(name, dress.fill, lower)).not.toBe(ramp);
+      const ramp = paint.rampFill(name, dress, box, 1);
+      expect(paint.rampFill(name, dress, { ...box }, 1)).toBe(ramp);
+      expect(paint.rampFill(name, dress, lower, 1)).not.toBe(ramp);
       expect([ramp.type, ramp.textureSpace, ramp.start.x, ramp.start.y, ramp.end.x, ramp.end.y]).toEqual(['linear', 'global', 0, box.top, 0, box.top + box.height]);
       expect(ramp.colorStops.map((stop) => [stop.offset, colourOf(stop.color)])).toEqual(dress.fill.map((stop) => [stop.at, stop.color]));
+      // Two lines: the ramp of a row that fills each line is laid twice down the box; one that does not, once.
+      const twice = paint.rampFill(name, dress, box, 2);
+      expect(twice.colorStops.map((stop) => [stop.offset, colourOf(stop.color)])).toEqual(rampDown(dress.fill, 2).map((stop) => [stop.at, stop.color]));
+      const once = paint.rampFill(name, { ...dress, perLine: false }, box, 2);
+      expect(once.colorStops.length).toBe(dress.fill.length);
+    }
+  });
+});
+
+describe('a ramp on each line of a word', () => {
+  const stops = [{ at: 0.2, color: 0x111111 }, { at: 0.9, color: 0x999999 }];
+
+  it('one line is the ramp as it is', () => {
+    expect(rampDown(stops, 1)).toEqual(stops);
+    expect(rampDown(stops, 0)).toEqual(stops);
+  });
+
+  it('more lines: each line holds the whole ramp in its share; a line ends in the last colour and the next begins in the first, at the one place', () => {
+    const two = rampDown(stops, 2);
+    expect(two).toEqual([
+      { at: 0.1, color: 0x111111 }, { at: 0.45, color: 0x999999 }, { at: 0.5, color: 0x999999 },
+      { at: 0.5, color: 0x111111 }, { at: 0.6, color: 0x111111 }, { at: 0.95, color: 0x999999 },
+    ]);
+    for (const lines of [2, 3, 5]) {
+      const down = rampDown(stops, lines);
+      expect(down.length).toBe(stops.length * lines + (lines - 1) * 2);
+      for (let i = 1; i < down.length; i += 1) expect(down[i]!.at).toBeGreaterThanOrEqual(down[i - 1]!.at);
     }
   });
 
+  it('a row fills each line unless it writes fill_per_line false; another word there is no dress', () => {
+    const row = { fill: 'linear-gradient(180deg,#111111 20%,#999999 90%)' };
+    expect(dressOf(row)?.perLine).toBe(true);
+    expect(dressOf({ ...row, fill_per_line: false })?.perLine).toBe(false);
+    expect(dressOf({ ...row, fill_per_line: 'no' })).toBeNull();
+  });
 });
 
 describe('a word stands where the page lays its lines', () => {

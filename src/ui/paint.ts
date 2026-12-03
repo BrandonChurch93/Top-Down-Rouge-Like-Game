@@ -29,7 +29,7 @@ import { PAINTED_DEAD, parsePaint, type Beside, type Composed, type Item, type P
 import { iconStrokes, STROKED_ICONS } from './icon-strokes';
 import { addressOf, addressesOf, codeOf, COMMITTED, dashesOf, floorOf, inkMatrix, lay, rampBands, rowOf, shadowSteps, wellShape, type FloorTile, type KitRegister, type Laid, type Piece } from './kit-register';
 import { glowMatrix, stateLook, type Look } from './state-look';
-import { treatmentDress, type Dress, type Shadow, type Stop } from './treatment';
+import { rampDown, treatmentDress, type Dress, type Shadow } from './treatment';
 import type { Rect } from './window-rule';
 
 /** PICK (the task's "safest way that keeps the build's check"): a generic family name; nothing is fetched. */
@@ -140,14 +140,18 @@ function faceOf(font: string): { rise: number; fall: number } | null {
   return face;
 }
 
-/** The ramp of a treatment's fill down a box of a word's canvas. One a treatment and box, shared by the words that have both. */
+/**
+ * The ramp of a treatment's fill down the lines of a word's canvas: laid again on each line, or once down all of
+ * them where the row says so. One a treatment, box and count of lines, shared by the words that have the three.
+ */
 const ramps = new Map<string, FillGradient>();
-export function rampFill(name: string, stops: readonly Stop[], box: LineBox): FillGradient {
-  const key = JSON.stringify([name, box.top, box.height]);
+export function rampFill(name: string, dress: Dress, box: LineBox, lines: number): FillGradient {
+  const n = dress.perLine ? Math.max(1, lines) : 1;
+  const key = JSON.stringify([name, box.top, box.height, n]);
   let ramp = ramps.get(key);
   if (ramp === undefined) {
-    // In the canvas's own pixels (`global`): a ramp told in shares of the word (`local`) is laid again on every line.
-    ramp = new FillGradient({ type: 'linear', start: { x: 0, y: box.top }, end: { x: 0, y: box.top + box.height }, textureSpace: 'global', colorStops: stops.map((stop) => ({ offset: stop.at, color: stop.color })) });
+    // In the canvas's own pixels (`global`), so the ramp lies on the page's lines and not on the canvas's box.
+    ramp = new FillGradient({ type: 'linear', start: { x: 0, y: box.top }, end: { x: 0, y: box.top + box.height }, textureSpace: 'global', colorStops: rampDown(dress.fill, n).map((stop) => ({ offset: stop.at, color: stop.color })) });
     ramps.set(key, ramp);
   }
   return ramp;
@@ -556,8 +560,8 @@ export class ScreenPainter {
       });
       const laid = CanvasTextMetrics.measureText(item.text, style);
       const box = lineBox(laid.lineHeight, laid.lines.length, { ascent: laid.fontProperties.ascent, content: laid.fontProperties.fontSize }, faceOf(style._fontString));
-      // The ramp runs down the word's lines as the page lays them, one ramp from the top of the first to the foot of the last.
-      if (dress !== null && name !== undefined) style.fill = rampFill(name, dress.fill, box);
+      // The ramp runs down the word's lines as the page lays them.
+      if (dress !== null && name !== undefined) style.fill = rampFill(name, dress, box, laid.lines.length);
       text = new Text({ text: item.text, style });
       this.boxes.set(text, box);
       text.label = label;
