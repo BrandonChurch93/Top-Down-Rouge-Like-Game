@@ -2,6 +2,10 @@
 
 Q8, the interface kit (P13 of work/SAMPLE-MAP.md 3.2; its section 1.8). Branch `agent/world-kit`. Start: Dec 3, 2026, 2:32 AM MT.
 
+## The page frame of Mount won over agent/screens 3007e3ae
+
+Written Dec 3, 2026, 10:24 AM MT. G's ask of 10:05 AM MT (measure again over 145d421c; a line to G only if the frame is still little boxes). MEASURED: a thrown-away worktree of `agent/screens` 3007e3ae (it holds 145d421c), this tree's `public/assets/ui/` (rev 3's output of the script), `pipeline/art/ui_kit.mjs` and `tests/world/kit/stills.mjs` copied into it, `node tests/world/kit/stills.mjs mount_won/gryphon`: build exit 0, the kit's 168 files answered in each of the four windows, 4 stills. SEEN on the wide still: the page frame is whole, four rails and four corners round the page, no little boxes. No line sent to G. The still is not kept (it is of G's tree, not of a rev of this branch); rev 3's own sheet still shows the little boxes, as this branch's tree draws them until main holds G's cure.
+
 ## The kit through the door on WORLD 7 c53cf967
 
 Written Dec 3, 2026, 10:22 AM MT. The lead's standing order: when Q1 mails its WORLD rev, one still wide and one upright phone at the game's size on its tree. No take, nothing generated.
