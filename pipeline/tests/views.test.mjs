@@ -448,7 +448,9 @@ test('views: a value of a table\'s row is bound to its row, and a row that says 
       assert.ok(head.startsWith('| ') && line.startsWith(head) && line.includes(v.raw), `${view}: ${pp.file}:${pp.line}`);
       // the value is a number of the words quoted (the words after <cells>), in the order of the names
       assert.ok(v.raw.endsWith(pp.words) && pp.words.length < v.raw.length, view);
-      assert.equal(v.value, numbersIn(pp.words).at(i - names.length), view);
+      // one name for a list of the words holds every number of them, in their order
+      if (v.values) assert.deepEqual(v.values, numbersIn(pp.words), view);
+      else assert.equal(v.value, numbersIn(pp.words).at(i - names.length), view);
       if (agrees) { assert.equal(v.value, settings[agrees.slice('setting:'.length)].value, view); assert.equal(pp.agreesWith, agrees); }
     });
   }

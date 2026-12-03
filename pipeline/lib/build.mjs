@@ -18,6 +18,8 @@ import { readEnemyAttacks } from './attacks.mjs';
 import { readKitCards, nameEnemyCards } from './kitcards.mjs';
 import { readRelics } from './relics.mjs';
 import { readRelicCardLines, readFieldNumberSizes } from './extras.mjs';
+import { readOwnTables } from './owntables.mjs';
+import { readProseSettings } from './prosesettings.mjs';
 import { makeIndexTs } from './indexts.mjs';
 import { sha256, gitBlobId, stableJson, cmp, withoutAddresses, ADDRESS } from './util.mjs';
 
@@ -76,6 +78,13 @@ export function buildData(root, opt = {}) {
   const planSettingCount = Object.keys(settings).length;
   const proseOverrides = []; // the lines that name no setting: numbers of the prose, laid over once the views are read
   applyOverrides(settings, settingsProv, overrides, overridesName, { later: proseOverrides });
+
+  // The settings the plan states only in its words (no name in code marks): the name is a PICK of the where file.
+  const proseWhere = 'pipeline/settings.prose.tsv';
+  const proseSettings = readProseSettings(new Map(mds.map((m) => [m.path, m.md])), planDir, settings, { path: proseWhere, text: fs.readFileSync(path.join(root, proseWhere), 'utf8') });
+  Object.assign(settings, proseSettings.values);
+  Object.assign(settingsProv, proseSettings.provenance);
+  for (const name of Object.keys(settings).sort(cmp)) { const s = settings[name], p = settingsProv[name]; delete settings[name]; delete settingsProv[name]; settings[name] = s; settingsProv[name] = p; }
 
   const notParsed = [];
   for (const name of Object.keys(settings).sort(cmp)) {
@@ -229,6 +238,11 @@ export function buildData(root, opt = {}) {
     views.names = Object.keys(views.values).sort(cmp);
   }
 
+  // The tables of their own: the statuses, the pickups, the mutations, the mounts, the upgrades, the store, the
+  // achievements and the lessons, each a table of the plan found by a row of pipeline/tables.where.tsv.
+  const tablesWhere = 'pipeline/tables.where.tsv';
+  const ownTables = readOwnTables(firstRun.byPath, planDir, settings, { ...words.strings, ...otherWords.strings }, { path: tablesWhere, text: fs.readFileSync(path.join(root, tablesWhere), 'utf8') });
+
   // The plan commit: every plan file read must be the file of that commit.
   let planCommitFull = null;
   if (opt.git !== false) {
@@ -278,6 +292,8 @@ export function buildData(root, opt = {}) {
   put('provenance/kit-cards.json', kitCards.provenance);
   put('enemy-card-measures.json', cardMeasures.values);
   put('provenance/enemy-card-measures.json', cardMeasures.provenance);
+  put('tables.json', ownTables.values);
+  put('provenance/tables.json', ownTables.provenance);
   put('views.json', views.values);
   put('provenance/views.json', views.provenance);
   put('levels.json', levels.values);
@@ -300,6 +316,8 @@ export function buildData(root, opt = {}) {
     settings: Object.keys(settings).length,
     settingsFromTables: Object.values(settingsProv).filter((p) => p.source === 'table').length,
     settingsFromSentences: Object.values(settingsProv).filter((p) => p.source === 'sentence').length,
+    settingsFromProse: proseSettings.count,
+    ownTables: ownTables.counts,
     settingsByFile: bySource,
     settingsParsed: Object.values(settings).filter((s) => s.parsed).length,
     settingsNotParsed: Object.values(settings).filter((s) => !s.parsed).length,
@@ -347,10 +365,18 @@ export function buildData(root, opt = {}) {
     dataSetHashCovers: 'every made file of this folder but provenance/, MANIFEST.json, index.ts and the typed modules (*.ts): sha256 of the lines "<name>\\n<sha256 of the file>\\n" in name order',
     provenanceHash: hashOf(provFiles),
   };
-  const typed = makeIndexTs({ views: views.values, kitCardCodes: kitCards.values.order, relicIds: relics.values.order, planTableSlugs: Object.keys(planTables.values), settings, strings: { ...words.strings, ...otherWords.strings }, rankCards: words.rankCards, cues: cues.order, music: music.order });
+  const typed = makeIndexTs({ ownTables: ownTables.values, views: views.values, kitCardCodes: kitCards.values.order, relicIds: relics.values.order, planTableSlugs: Object.keys(planTables.values), settings, strings: { ...words.strings, ...otherWords.strings }, rankCards: words.rankCards, cues: cues.order, music: music.order });
   for (const [n, t] of Object.entries(typed)) { if (Object.hasOwn(files, n)) throw new Error(`data: two made files are named ${n}`); files[n] = t; }
   manifest.indexTsSha256 = sha256(files['index.ts']);
   manifest.typedModulesSha256 = Object.fromEntries(Object.keys(typed).filter((n) => n !== 'index.ts').sort(cmp).map((n) => [n, sha256(typed[n])]));
   files['MANIFEST.json'] = stableJson(manifest);
-  return { files, manifest, counts, notParsed, overrides, disagreements, settings, settingsProv };
+  // For a setting kept as the plan's text: the view that reads it, found by the plan line the two share.
+  const viewOfSetting = {};
+  for (const n of notParsed) {
+    if (n.what !== 'setting') continue;
+    const at = (p) => p && typeof p === 'object' && p.file === n.file && (p.line === n.line || (Array.isArray(p.rows) ? p.rows.includes(n.line) : p.rows && typeof p.rows === 'object' && (Object.values(p.rows).includes(n.line) || Object.hasOwn(p.rows, n.name))));
+    const names = Object.keys(views.provenance).filter((v) => { const p = views.provenance[v]; return at(p) || (p && typeof p === 'object' && Object.values(p).some(at)); }).sort(cmp);
+    if (names.length) viewOfSetting[n.name] = names.join(', ');
+  }
+  return { files, manifest, counts, notParsed, overrides, disagreements, settings, settingsProv, viewOfSetting };
 }

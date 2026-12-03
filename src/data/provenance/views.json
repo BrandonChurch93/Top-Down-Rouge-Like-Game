@@ -1252,6 +1252,60 @@
         "line": 125,
         "words": "Jab: a straight lane on the facing, hit from 0.10 to 0.22 s."
       },
+      "w_mire_place_gap_radii": {
+        "file": "game-plan/BALANCE-weapons.md",
+        "how": "the plan's words \"| `w_mire_place_rule` | next densest spot at least <n> x radius from the others\" (pipeline/views.where.tsv line 99)",
+        "line": 1329,
+        "words": "| `w_mire_place_rule` | next densest spot at least 1.5 x radius from the others"
+      },
+      "w_pyre_ring_from_L": {
+        "file": "game-plan/BALANCE-weapons.md",
+        "how": "the plan's words \"| pyre |<cells>The ring grows from <n> L to its last radius\" (pipeline/views.where.tsv line 92)",
+        "line": 130,
+        "words": "The ring grows from 0.5 L to its last radius"
+      },
+      "w_pyre_second_ring_after_s": {
+        "file": "game-plan/BALANCE-weapons.md",
+        "how": "the plan's words \"| pyre |<cells>Evolved: the second ring starts <n> s after the first\" (pipeline/views.where.tsv line 93)",
+        "line": 130,
+        "words": "Evolved: the second ring starts 0.50 s after the first"
+      },
+      "w_snares_armed_after_s": {
+        "file": "game-plan/BALANCE-weapons.md",
+        "how": "the plan's words \"| snares |<cells>armed <n> s after landing\" (pipeline/views.where.tsv line 94)",
+        "line": 134,
+        "words": "armed 0.30 s after landing"
+      },
+      "w_snares_line_first_L": {
+        "file": "game-plan/BALANCE-weapons.md",
+        "how": "number 1 of 2 of the plan's words \"| snares |<cells>first snare <n> L behind, then every <n> L\" (pipeline/views.where.tsv line 95)",
+        "line": 134,
+        "words": "first snare 0.8 L behind, then every 0.9 L"
+      },
+      "w_snares_line_gap_L": {
+        "file": "game-plan/BALANCE-weapons.md",
+        "how": "number 2 of 2 of the plan's words \"| snares |<cells>first snare <n> L behind, then every <n> L\" (pipeline/views.where.tsv line 95)",
+        "line": 134,
+        "words": "first snare 0.8 L behind, then every 0.9 L"
+      },
+      "w_snares_pull_s_evolved": {
+        "file": "game-plan/BALANCE-weapons.md",
+        "how": "the plan's words \"| `w_snares_pull_L_evolved` |<cells>pull distance over <n> s toward the jaw\" (pipeline/views.where.tsv line 98)",
+        "line": 1304,
+        "words": "pull distance over 0.40 s toward the jaw"
+      },
+      "w_snares_ring_L_evolved": {
+        "file": "game-plan/BALANCE-weapons.md",
+        "how": "the plan's words \"| snares |<cells>Evolved: four snares at <n> L round the knight\" (pipeline/views.where.tsv line 96)",
+        "line": 134,
+        "words": "Evolved: four snares at 2.2 L round the knight"
+      },
+      "w_snares_ring_deg_evolved": {
+        "file": "game-plan/BALANCE-weapons.md",
+        "how": "the plan's words \"| snares |<cells>round the knight at <list> and <n> deg from the facing\" (pipeline/views.where.tsv line 97)",
+        "line": 134,
+        "words": "round the knight at 45, 135, 225 and 315 deg from the facing"
+      },
       "window_rest_ms": {
         "file": "game-plan/rulings/LR515.md",
         "how": "the plan's words \"When the size has rested for <n> ms\" (pipeline/views.where.tsv line 22)",

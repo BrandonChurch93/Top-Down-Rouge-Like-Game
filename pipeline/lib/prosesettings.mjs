@@ -1,0 +1,48 @@
+// Settings the plan states only in its words, with no name in code marks: the sizes of game-plan/STORES.md
+// that the host check holds the built site against, the wallet's bound of the exact rules. A row of
+// pipeline/settings.prose.tsv gives the name (a PICK, said in the row's last column with why), the plan file
+// and the plan's own words with <n> where the number stands. The words must stand once in the file; the
+// number is never typed here. A name the plan already gives as a setting is a fault: the plan's own stands.
+import { parseValue } from './value.mjs';
+import { parseTsv } from './util.mjs';
+
+export class ProseSettingError extends Error {}
+
+const HEADER = ['setting', 'plan_file', 'pattern', 'why_this_name'];
+const NUM = '\\d{1,3}(?:,\\d{3})+|\\d+(?:\\.\\d+)?';
+const UNIT = /^ (MB|GB|kB|px|pt|ms|s|L|%)(?![A-Za-z])/;
+
+/**
+ * @param {Map<string, {lines: string[]}>} byPath the plan's Markdown files
+ * @param {string} planDir
+ * @param {Record<string, unknown>} settings the settings read so far (a name of them is never given twice)
+ * @param {{path: string, text: string}} where
+ */
+export function readProseSettings(byPath, planDir, settings, where) {
+  const tsv = parseTsv(where.text);
+  if (tsv.header.join('\t') !== HEADER.join('\t')) throw new ProseSettingError(`${where.path}: the header must be ${HEADER.join(', ')}`);
+  const values = {}, provenance = {};
+  for (const r of tsv.rows) {
+    const [name, planFile, pattern, why] = r.cells;
+    const at = `${where.path} line ${r.line}`;
+    if (!name || !planFile || !pattern || !why) throw new ProseSettingError(`${at}: four columns are needed`);
+    if (!/^[A-Za-z][A-Za-z0-9_]*$/.test(name)) throw new ProseSettingError(`${at}: ${name} is no name of a setting`);
+    if (Object.hasOwn(settings, name) || Object.hasOwn(values, name)) throw new ProseSettingError(`${at}: ${name} is a setting already; the plan's own stands and no second one is made`);
+    const places = pattern.split('<n>');
+    if (places.length !== 2) throw new ProseSettingError(`${at}: the words name ${places.length - 1} places of a number; one <n> is needed`);
+    if (/\d/.test(places.join(''))) throw new ProseSettingError(`${at}: the words hold a number; a number of the plan is never typed here`);
+    const file = `${planDir}/${planFile}`, md = byPath.get(file);
+    if (!md) throw new ProseSettingError(`${at}: the plan file ${file} is not read`);
+    const esc = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const re = new RegExp(`${esc(places[0])}(${NUM})${esc(places[1])}`, 'g');
+    const hits = [];
+    md.lines.forEach((l, i) => { for (const m of l.matchAll(re)) hits.push({ line: i + 1, m }); });
+    if (hits.length !== 1) throw new ProseSettingError(`${at}: the words "${pattern}" stand ${hits.length} times in ${file}; once is needed`);
+    const unit = UNIT.exec(places[1])?.[1];
+    const entry = parseValue(unit ? `${hits[0].m[1]} ${unit}` : hits[0].m[1]);
+    if (!entry.parsed || entry.kind !== 'number') throw new ProseSettingError(`${at}: "${entry.raw}" of ${file} line ${hits[0].line} does not read as one number`);
+    values[name] = entry;
+    provenance[name] = { file, line: hits[0].line, source: 'prose', words: hits[0].m[0], ownerBy: 'the plan\'s words; the plan gives the value no name in code marks', nameIsAPick: why, where: { file: where.path, line: r.line } };
+  }
+  return { values, provenance, count: Object.keys(values).length };
+}

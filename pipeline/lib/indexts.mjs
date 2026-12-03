@@ -5,7 +5,7 @@ import { cmp } from './util.mjs';
 
 const union = (names) => (names.length ? names.sort(cmp).map((n) => `\n  | ${JSON.stringify(n)}`).join('') : ' never');
 
-function wholeText({ views, kitCardCodes, relicIds, planTableSlugs, settings, strings, rankCards, cues, music }) {
+function wholeText({ ownTables, views, kitCardCodes, relicIds, planTableSlugs, settings, strings, rankCards, cues, music }) {
   const kinds = [...new Set(Object.values(settings).map((s) => s.kind))];
   // A switch is on or off: the two words are the plan's own (the Values cells of its flag settings name them).
   const flagWords = { on: true, off: false };
@@ -26,6 +26,7 @@ import viewsJson from './views.json';
 import kitCardsJson from './kit-cards.json';
 import enemyCardMeasuresJson from './enemy-card-measures.json';
 import relicsJson from './relics.json';
+import tablesJson from './tables.json';
 ${planTableSlugs.map((n, i) => `import planTable${i}Json from './plan-tables/${n}.json';`).join('\n')}
 import manifestJson from './MANIFEST.json';
 
@@ -375,6 +376,46 @@ export interface Relics { file: string; section: string[]; header: string[]; ord
 export const relics = relicsJson as unknown as Relics;
 export function relic(id: RelicId): Relic { return relics.items[id]; }
 
+// The tables of their own: the statuses, the pickups, the mutation lines and stages, the mounts, the upgrades,
+// the store rows with their prices, the achievements and the lessons. Each row has an id (the plan's own ID or
+// name in code marks, or one made from the plan's words by the rule the table names) and the plan's cells.
+export type DataTableName =${union([...ownTables.order])};
+export interface DataTableIds {
+${ownTables.order.map((n) => `  ${JSON.stringify(n)}:${union([...ownTables.tables[n].order]).replace(/\n  /g, ' ')};`).join('\n')}
+}
+export type DataTableId<T extends DataTableName> = DataTableIds[T];
+/** One stage of a mutation line: its number, its id (the id its card's text keys hold), the plan's name and words. */
+export interface DataTableStage { stage: number; id: string; name: string; words: string; textKeys: TextKey[] }
+/** One row. name: the plan's first cell. cells: the other cells by the header's words. settings: the setting names the row holds in code marks. textKeys: the keys of the text file that are this row's. lands: the land codes the row names. parts: the same thing's row in another table of the plan. */
+export interface DataTableRow { name: string; cells: Record<string, PlanCell>; settings: SettingName[]; lands: string[]; textKeys?: TextKey[]; group?: string; stages?: DataTableStage[]; parts?: Record<string, { name: string; cells: Record<string, PlanCell> }> }
+export interface DataTable<T extends DataTableName = DataTableName> { file: string; heading: string[]; header: string[]; idRule: string; order: DataTableId<T>[]; rows: Record<DataTableId<T>, DataTableRow>; otherRows?: DataTableRow[]; groups?: string[]; sectionSettings?: SettingName[]; bullets?: string[]; parts?: Record<string, { file: string; heading: string[]; header: string[]; idRule: string }> }
+export const dataTables = (tablesJson as unknown as { tables: { [T in DataTableName]: DataTable<T> } }).tables;
+export const dataTableNames = (tablesJson as unknown as { order: DataTableName[] }).order;
+/** One table of its own, by name. */
+export function dataTable<T extends DataTableName>(name: T): DataTable<T> { return dataTables[name]; }
+/** The ids of a table in the plan's order. */
+export function dataTableIds<T extends DataTableName>(name: T): DataTableId<T>[] { return [...dataTables[name].order]; }
+/** Whether a text is an id of the table (a save names ids: this is the check). */
+export function dataTableHas<T extends DataTableName>(name: T, id: string): id is DataTableId<T> { return Object.hasOwn(dataTables[name].rows, id); }
+/** One row by its id. Throws when the table holds no such row. */
+export function dataTableRow<T extends DataTableName>(name: T, id: DataTableId<T>): DataTableRow {
+  const row = (dataTables[name].rows as Record<string, DataTableRow>)[id];
+  if (!row) throw new Error('the table ' + name + ' holds no row ' + id);
+  return row;
+}
+/** A cell of a row that is one number (a price, a target). Throws when the cell is not one number. */
+export function dataTableNumber<T extends DataTableName>(name: T, id: DataTableId<T>, column: string): number {
+  const c = dataTableRow(name, id).cells[column];
+  if (!c || c.kind !== 'number' || typeof c.value !== 'number') throw new Error('the cell "' + column + '" of ' + id + ' in the table ' + name + ' is not one number');
+  return c.value;
+}
+/** A cell of a row that is a list of numbers (the prices of the five ranks). Throws when it is not. */
+export function dataTableNumbers<T extends DataTableName>(name: T, id: DataTableId<T>, column: string): number[] {
+  const c = dataTableRow(name, id).cells[column];
+  if (!c || c.kind !== 'list' || !Array.isArray(c.value) || !c.value.every((v) => typeof v === 'number')) throw new Error('the cell "' + column + '" of ' + id + ' in the table ' + name + ' is not a list of numbers');
+  return [...(c.value as number[])];
+}
+
 // The tables of the plan's files as the plan's own cells (the kept outputs the plan's check scripts read).
 export interface PlanFileTable { id: string; section: string[]; header: string[]; rows: string[][] }
 export interface PlanTableFile { file: string; tables: PlanFileTable[] }
@@ -417,6 +458,7 @@ const PARTS = [
   ['export interface KitCardField ', 'kit-cards'],
   ['/** The named measures of the enemy cards, by the card\'s heading', 'enemy-card-measures'],
   ['// The relics, keyed by their setting names', 'relics'],
+  ['// The tables of their own: the statuses', 'tables'],
   ['// The tables of the plan\'s files as the plan\'s own cells', 'plan-tables'],
   ['/** The hash of the whole data set.', 'manifest'],
 ];

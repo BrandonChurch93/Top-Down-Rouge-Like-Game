@@ -1498,6 +1498,65 @@
       "unit": "s",
       "value": 0.22
     },
+    "w_mire_place_gap_radii": {
+      "raw": "| `w_mire_place_rule` | next densest spot at least 1.5 x radius from the others",
+      "readFromProse": true,
+      "unit": "",
+      "value": 1.5
+    },
+    "w_pyre_ring_from_L": {
+      "raw": "| pyre | 0.25 | 0.6 | 0.95 | The ring grows from 0.5 L to its last radius",
+      "readFromProse": true,
+      "unit": "L",
+      "value": 0.5
+    },
+    "w_pyre_second_ring_after_s": {
+      "raw": "| pyre | 0.25 | 0.6 | 0.95 | The ring grows from 0.5 L to its last radius between 0.25 and 0.85 s; the ring band is 0.5 L thick; each foe is hit once per ring. Evolved: the second ring starts 0.50 s after the first",
+      "readFromProse": true,
+      "unit": "s",
+      "value": 0.5
+    },
+    "w_snares_armed_after_s": {
+      "raw": "| snares | 0.1 | 0.1 | 0.2 | Dropped at 0.10 s, armed 0.30 s after landing",
+      "readFromProse": true,
+      "unit": "s",
+      "value": 0.3
+    },
+    "w_snares_line_first_L": {
+      "raw": "| snares | 0.1 | 0.1 | 0.2 | Dropped at 0.10 s, armed 0.30 s after landing; a snap is live for 0.10 s. Ranks: a line straight behind the knight, first snare 0.8 L behind, then every 0.9 L",
+      "readFromProse": true,
+      "unit": "L",
+      "value": 0.8
+    },
+    "w_snares_line_gap_L": {
+      "raw": "| snares | 0.1 | 0.1 | 0.2 | Dropped at 0.10 s, armed 0.30 s after landing; a snap is live for 0.10 s. Ranks: a line straight behind the knight, first snare 0.8 L behind, then every 0.9 L",
+      "readFromProse": true,
+      "unit": "L",
+      "value": 0.9
+    },
+    "w_snares_pull_s_evolved": {
+      "raw": "| `w_snares_pull_L_evolved` | 1.0 | L | pull distance over 0.40 s toward the jaw",
+      "readFromProse": true,
+      "unit": "s",
+      "value": 0.4
+    },
+    "w_snares_ring_L_evolved": {
+      "raw": "| snares | 0.1 | 0.1 | 0.2 | Dropped at 0.10 s, armed 0.30 s after landing; a snap is live for 0.10 s. Ranks: a line straight behind the knight, first snare 0.8 L behind, then every 0.9 L. Evolved: four snares at 2.2 L round the knight",
+      "readFromProse": true,
+      "unit": "L",
+      "value": 2.2
+    },
+    "w_snares_ring_deg_evolved": {
+      "raw": "| snares | 0.1 | 0.1 | 0.2 | Dropped at 0.10 s, armed 0.30 s after landing; a snap is live for 0.10 s. Ranks: a line straight behind the knight, first snare 0.8 L behind, then every 0.9 L. Evolved: four snares at 2.2 L round the knight at 45, 135, 225 and 315 deg from the facing",
+      "readFromProse": true,
+      "unit": "degree",
+      "values": [
+        45,
+        135,
+        225,
+        315
+      ]
+    },
     "window_rest_ms": {
       "raw": "When the size has rested for 200 ms",
       "readFromProse": true,

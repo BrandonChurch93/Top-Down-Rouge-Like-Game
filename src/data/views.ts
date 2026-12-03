@@ -120,6 +120,15 @@ export type ProseValueName =
   | "w_lance_far_past_L_evolved"
   | "w_lance_jab_hit_from_s"
   | "w_lance_jab_hit_to_s"
+  | "w_mire_place_gap_radii"
+  | "w_pyre_ring_from_L"
+  | "w_pyre_second_ring_after_s"
+  | "w_snares_armed_after_s"
+  | "w_snares_line_first_L"
+  | "w_snares_line_gap_L"
+  | "w_snares_pull_s_evolved"
+  | "w_snares_ring_L_evolved"
+  | "w_snares_ring_deg_evolved"
   | "window_rest_ms"
   | "window_side_change_pct";
 export type TouchStickSizeWord =
