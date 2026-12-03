@@ -10,6 +10,7 @@
 //                                   a replay file ending .json (a ride of bots/run.mjs under out/)
 //   --moment tell:hook:0.5          the moment of the stills: the first time the fight stands in that phase with
 //                                      that attack, and how far through it (a share from 0 to 1)
+//   --nth 1                         the second time the fight stands so (0, the first, where none is given)
 //   --windows wide,ipad             only the windows named
 //   --probe 20                      only says the fight's phases, tick by tick, for that many seconds from the warning
 //   --clip 5 --lead 1               also the frames of that many seconds at the wide window, from `lead` seconds
@@ -34,6 +35,7 @@ const OUT = typeof a.out === 'string' ? a.out : 'out/work/giants';
 const PAGE = '/src/world/bodies/big/dev/index.html';
 const REPLAY = typeof a.replay === 'string' ? a.replay : 'la1-1-none-seed-0';
 const FIGHT = typeof a.fight === 'string' ? Number(a.fight) : 0;
+const NTH = typeof a.nth === 'string' ? Number(a.nth) : 0;
 const [M_PHASE, M_ATTACK, M_SHARE] = (typeof a.moment === 'string' ? a.moment : 'tell:hook:0.5').split(':');
 const clipS = typeof a.clip === 'string' ? Number(a.clip) : 0;
 const leadS = typeof a.lead === 'string' ? Number(a.lead) : 1;
@@ -126,10 +128,18 @@ try {
       continue;
     }
     // the moment asked: the first tick of the phase, then on by its share
-    const begun = await until(page, info.steps, new Function('f', `return f !== null && f.stage === 'fight' && f.phase === '${M_PHASE}' && (('${M_ATTACK}' === '') || f.attack === '${M_ATTACK}')`));
-    if (begun === null) { failed = true; console.error(`big still: ${name}: the fight never stands in ${M_PHASE} ${M_ATTACK}`); await context.close(); continue; }
-    const on = Math.floor((begun.until - begun.tick) * Number(M_SHARE ?? 0.5));
-    await page.evaluate(([n]) => window.showcase.advance(n), [on]);
+    const inPhase = `f !== null && f.stage === 'fight' && f.phase === '${M_PHASE}' && (('${M_ATTACK}' === '') || f.attack === '${M_ATTACK}')`;
+    // the Nth time the fight stands so (--nth, from 0): past each earlier one first
+    let begun = null;
+    for (let k = 0; k <= NTH; k++) {
+      if (k > 0) await until(page, info.steps, new Function('f', `return !(${inPhase})`));
+      begun = await until(page, info.steps, new Function('f', `return ${inPhase}`));
+      if (begun === null) break;
+    }
+    if (begun === null) { failed = true; console.error(`big still: ${name}: the fight never stands in ${M_PHASE} ${M_ATTACK} a ${NTH + 1}. time`); await context.close(); continue; }
+    // on by the share asked, counted in ticks of the rules: a step in which the rules stand still (a panel is open) is no tick
+    const on = begun.tick + Math.floor((begun.until - begun.tick) * Number(M_SHARE ?? 0.5));
+    await until(page, info.steps, new Function('f', `return f === null || f.tick >= ${on}`));
     const got = await page.evaluate(() => ({ ...window.bigDev.fight(), run: window.showcase.run() }));
     const pxPerL = Math.max(width / got.view.w, height / got.view.h);
     for (const mode of ['off', 'item', 'rules']) {
@@ -155,13 +165,17 @@ try {
       const from = begun.step - Math.round(leadS * 60);
       await page.evaluate(([s]) => { window.bigDev.says('rules'); window.showcase.toTick(s); }, [from]);
       const said = [];
+      // steps in which the rules stood still (a panel open): a clip of an attack should hold none
+      let stood = 0, lastTick = -2;
       for (let i = 0; i < clipS * 60; i++) {
-        const shot = await page.evaluate(async () => { window.showcase.advance(1); const f = window.bigDev.fight(); return { url: await window.showcase.gamePng({ alpha: 1 }), now: f ? `${f.phase} ${f.attack}` : 'no fight' }; });
+        const shot = await page.evaluate(async () => { window.showcase.advance(1); const f = window.bigDev.fight(); return { url: await window.showcase.gamePng({ alpha: 1 }), now: f ? `${f.phase} ${f.attack}` : 'no fight', tick: f ? f.tick : -1 }; });
         writeFileSync(at(`${dir}/${String(i).padStart(4, '0')}.png`), pngBytes(shot.url));
         if (said[said.length - 1]?.now !== shot.now) said.push({ frame: i, now: shot.now });
+        if (shot.tick === lastTick) stood++;
+        lastTick = shot.tick;
       }
-      facts.push({ clip: dir, window: name, width, height, frames: clipS * 60, perSecond: 60, fromStep: from, painter: 'rules', phases: said });
-      console.log(`big still: ${dir}: ${clipS * 60} frames, one a step, from step ${from}: ${said.map((s) => `${s.frame} ${s.now}`).join('; ')}`);
+      facts.push({ clip: dir, window: name, width, height, frames: clipS * 60, perSecond: 60, fromStep: from, painter: 'rules', phases: said, stepsTheRulesStood: stood });
+      console.log(`big still: ${dir}: ${clipS * 60} frames, one a step, from step ${from}, the rules stood still in ${stood} of them: ${said.map((s) => `${s.frame} ${s.now}`).join('; ')}`);
     }
     if (errors.length) { failed = true; console.error(`big still: errors of the page at ${name}: ${errors.join(' | ')}`); }
     console.log(`big still: ${name}: installBodies named ${loaded.named}, installBig ${loaded.big}, packs entered ${loaded.entered.join(', ')}; the giant's painter was asked ${got.asked} times before the stills; requests to another site: ${outside.length}; steps a second ${hz}`);

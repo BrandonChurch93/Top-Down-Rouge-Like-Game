@@ -58,6 +58,13 @@ Three tries are made, never the same way twice (LR229), and none holds: the name
 
 Every take was looked at whole at its full size before it was cut. None holds a title word, a brand, another game's art or a person, and none holds a letter or a number. The reds on him are the scarf and the rust of EN3, not the danger colour of a mark; no key holds a ground mark, a trail, blood or dust.
 
+## In the level (proof/, made by `level-proof.py` from the stills of `src/world/bodies/big/dev/still.mjs`)
+
+- The replay: a ride of this tree, `node bots/run.mjs --level LA1.1 --seeds 1 --rider none` (rider none, seed 0), copied to `out/work/giants/ride-none-seed-0.json`. The committed `replays/la1-1-none-seed-0.json` is refused on this main until `RIDE T22` (it was recorded on another data set); the lead's word of Dec 3, 2026, 3:10 AM MT lets the proof stand on this ride, said here and in the report.
+- The moment: the giant's fight (the warning at 5:00), the second Giant Hook's tell, far enough through it that the last tell key is held; the same tick in the four windows. The first Giant Hook of this ride has a treasure panel open over it and is not used.
+- The painted giant is told by the rules: the dev page hands the painter the fight's own state (`state.boss.own`: phase, until, attack, the first loop). The scene's item does not carry these yet (asked of the lead for kit/REQUESTS.md); `... stand-in then as the item says today then as the rules say` shows the three at one tick.
+- No picture of proof/ was generated; each is laid by script from the game's own stills and the two approved pictures.
+
 ## What a fresh eye would fault (no number: the comparison sets do not exist yet; kinds of `kit/FAULTS.md`)
 
 - does not match the approved picture: EN3's cleaver has a curved, bellied edge; in `hook-strike-1` to `-3`, `cry-tell-1` and on the shoulder in `rest-2` and `rest-3` it is drawn as a straight slab, and on the shoulder its end is notched and wider than its heel.
