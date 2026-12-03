@@ -15,7 +15,7 @@ import { LOST_IN_THE_DUST_KEY, dustOwn, lostInTheDust } from '../../../src/sim/b
 import type { Cloud } from '../../../src/sim/boss/skylord-la7';
 import { NEAR, at, rideTo, standing, tick, until, untilPhase } from './role-helpers';
 import type { RoleFixture } from './role-helpers';
-import { landFixture } from './signs-b-helpers';
+import { cueAsks, landFixture, saidAt } from './signs-b-helpers';
 
 type F = RoleFixture<SkylordKit>;
 type P = { x: number; y: number };
@@ -390,5 +390,89 @@ describe('Lost in the Dust, the stronger form (LA7 l.142)', () => {
       return false;
     }, 'the loop\'s end');
     expect(seen).toEqual(['drop', 'search', 'swoop', 'call', 'swoop', 'cross']);
+  });
+});
+
+describe('Lost in the Dust, its sounds (game-plan/sound/cues.tsv, B316 and B317)', () => {
+  it('the data asks for both cues by a moment of the Deathshead Moth, and of its stronger form', () => {
+    for (const strong of [false, true]) {
+      const f = moth(strong);
+      expect(cueAsks(f, 'B316', 'bossBeat', 'B316')).toBe(true);
+      expect(cueAsks(f, 'B317', 'bossBeat', 'B317')).toBe(true);
+    }
+  });
+
+  it('B316, the search click: said on the tick the Moth loses the knight in the cloud, once, and not before nor through the search', () => {
+    const f = moth();
+    const cloud = burst(f);
+    rideTo(f, { x: cloud.x, y: cloud.y });
+    until(f, () => {
+      if (own(f).phase === 'flight') expect(saidAt(f, 'B316')).toEqual([]);
+      return own(f).phase !== 'flight';
+    }, 'the end of the flight to the wall');
+    expect(dust(f).lost).toEqual({ cloud: cloud.id });
+    const lost = f.state.clock.tick;
+    expect(saidAt(f, 'B316')).toEqual([lost]);
+    searched(f);
+    expect(saidAt(f, 'B316')).toEqual([lost]);
+  });
+
+  it('B317, the wings fan: not said while it searches; said on the tick the cloud is fanned away, the tick after the stand\'s last, once', () => {
+    const f = moth();
+    const cloud = burst(f);
+    swoopDue(f, { x: cloud.x, y: cloud.y });
+    until(f, () => own(f).phase !== 'beat', 'the search is over');
+    expect(dust(f).clouds.map((c) => c.id)).toEqual([cloud.id]);
+    expect(saidAt(f, 'B317')).toEqual([]);
+    tick(f);
+    expect(dust(f).clouds).toEqual([]);
+    const fanned = f.state.clock.tick;
+    expect(saidAt(f, 'B317')).toEqual([fanned]);
+    // The Swoop's full tell follows it, and nothing more is said through it.
+    expect(own(f).phase).toBe('tell');
+    until(f, () => own(f).phase !== 'tell', 'the Swoop\'s strike');
+    expect(saidAt(f, 'B317')).toEqual([fanned]);
+  });
+
+  it('B317 is said for a search broken off by a Rise again as well: the cloud goes on the next tick', () => {
+    const f = moth();
+    const cloud = burst(f);
+    swoopDue(f, { x: cloud.x, y: cloud.y });
+    until(f, () => f.fight.open, 'the Moth lands');
+    f.role.rest(f.state, f.ctx, f.fight, f.body, n(f, 'deathshead.lost_open_s'));
+    expect(saidAt(f, 'B317')).toEqual([]);
+    tick(f);
+    expect(dust(f).lost).toBeNull();
+    expect(saidAt(f, 'B317')).toEqual([f.state.clock.tick]);
+  });
+
+  it('neither is said for a knight outside the cloud, nor for a cloud that drifts away on its own time, nor by the role with no signature', () => {
+    const f = moth();
+    const cloud = burst(f);
+    swoopDue(f, outOf(f, cloud));
+    expect(own(f).attack).toBe('swoop');
+    until(f, () => dust(f).clouds.length === 0, 'the cloud drifts away');
+    expect(saidAt(f, 'B316')).toEqual([]);
+    expect(saidAt(f, 'B317')).toEqual([]);
+    const p = plain();
+    until(p, () => own(p).loop >= 1, 'a whole loop');
+    expect(saidAt(p, 'B316')).toEqual([]);
+    expect(saidAt(p, 'B317')).toEqual([]);
+  });
+
+  it('once per loop, as the search: both are said again in the next loop\'s search', () => {
+    const f = moth();
+    const cloud = burst(f);
+    swoopDue(f, { x: cloud.x, y: cloud.y });
+    searched(f);
+    until(f, () => own(f).loop === 1 && own(f).phase === 'flight', 'the next loop\'s Dust Ball');
+    expect(saidAt(f, 'B316')).toHaveLength(1);
+    expect(saidAt(f, 'B317')).toHaveLength(1);
+    const next = dust(f).clouds[dust(f).clouds.length - 1]!;
+    swoopDue(f, { x: next.x, y: next.y });
+    expect(saidAt(f, 'B316')).toHaveLength(2);
+    searched(f);
+    tick(f);
+    expect(saidAt(f, 'B317')).toHaveLength(2);
   });
 });

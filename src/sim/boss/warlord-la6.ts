@@ -37,6 +37,7 @@
 // - "never triggers Cinder Fall when any called guard dies" (l.135): the land's rule on a helper's death is
 //   the enemies' and the frame's (CONTRACT 3), no part of the role's seams.
 import type { BossFight, Json } from '../contract/index';
+import { sayMoment } from './beats';
 import { dist, laySignOwn, namedOrNull, signOwn } from './role';
 import type { Signature } from './role';
 import { warlordOwn } from './warlord';
@@ -97,6 +98,15 @@ export function emptyTheBanner(): Signature<WarlordSeams> {
         const emptied = least !== null && inside === 0 && living >= least;
         own.aura = inside > 0 ? 'warm' : emptied ? 'ash' : 'off';
         own.empty = emptied ? own.empty + 1 : 0;
+        // "roaring rift flame ... after W1 Rift Muster, not W2: each of the four entry points flares open at
+        // the W1 strike, fills a 0.90 s danger ring, then burns as a live ember rift for 3.0 s" (the cue B263).
+        // PICK (the cue's words name three moments, the flare, the ring and the burn, and one sound as long
+        // as the burn, `marshal.rift_life_s`): it is said on the tick the rifts go live, so the roar ends as
+        // the rifts do; once for the rifts of one call, however many lie. Rifts the role did not lay (no way
+        // out of them, LR29) say nothing. To undo: say it in `called`, where the rifts are asked for.
+        const tick = state.clock.tick;
+        const burns = state.hazards.some((h) => h.ownerId === body.id && h.attack === EMBER_RIFT && h.phase !== 'spent' && h.liveAt === tick);
+        if (burns) sayMoment(ctx, body, 'B263');
       },
 
       /**
@@ -109,13 +119,16 @@ export function emptyTheBanner(): Signature<WarlordSeams> {
        * count runs on, and the banner goes out again in the next loop as soon as it has stood empty long
        * enough.
        */
-      staggers(_state, ctx, fight) {
+      staggers(_state, ctx, fight, body) {
         const own = bannerAuraOwn(fight);
         const role = warlordOwn(fight);
         if (own.empty < ctx.ticks(ctx.data.number('marshal.isolate_s')) || own.out === role.loop) return null;
         if (role.phase !== 'tell' && role.phase !== 'recovery' && role.phase !== 'back' && role.phase !== 'rest') return null;
         own.out = role.loop;
         own.empty = 0;
+        // "sharp flame-snuff recoil hiss; signature or counter moment: Empty the Banner" (the cue B264): the
+        // tick the banner goes out.
+        sayMoment(ctx, body, 'B264');
         return { openS: ctx.data.number('marshal.isolate_open_s') };
       },
 

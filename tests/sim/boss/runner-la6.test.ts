@@ -20,7 +20,7 @@ import type { RunnerKit } from '../../../src/sim/boss/runner';
 import { moltenTrail, moltenTrailOwn, MOLTEN_TRAIL_KEY } from '../../../src/sim/boss/runner-la6';
 import { at, events, rideTo, standing } from './role-helpers';
 import type { RoleFixture } from './role-helpers';
-import { landFixture, turns, unnamed, withStandIns } from './signs-b-helpers';
+import { cueAsks, landFixture, saidAt, turns, unnamed, withStandIns } from './signs-b-helpers';
 
 type F = RoleFixture<RunnerKit>;
 
@@ -470,5 +470,80 @@ describe('Molten Trail and Greed Turn, the stronger form and the role (LA6 l.162
     expect(new Set(patches(b))).toEqual(new Set([b.ctx.ticks(kitCardNumber('R1', 'Strike', 'for_s'))]));
     expect(new Set(patches(a))).toEqual(new Set([a.ctx.ticks(n(a, 'tithe_rider.r1_patch_life_s'))]));
     expect(b.calls.placed).toHaveLength(0);
+  });
+});
+
+describe('Molten Trail and Greed Turn, its sounds (game-plan/sound/cues.tsv, B267 and B268)', () => {
+  it('the data asks for both cues by a moment of the Tithe-Rider, and of the Dread Tithe-Rider', () => {
+    for (const strong of [false, true]) {
+      const f = titheRider(strong);
+      expect(cueAsks(f, 'B267', 'bossBeat', 'B267')).toBe(true);
+      expect(cueAsks(f, 'B268', 'bossBeat', 'B268')).toBe(true);
+    }
+  });
+
+  it('B267, the coins cool: through the role, one chime on the tick its trail hardens, for all its puddles, and none while they lie molten', () => {
+    const f = titheRider();
+    fleeing(f);
+    const laid = spillTold(f);
+    expect(laid.length).toBeGreaterThan(1);
+    while (f.state.clock.tick < laid[0]!.endAt) {
+      expect(saidAt(f, 'B267')).toEqual([]);
+      step(f);
+    }
+    expect(trail(f).puddles).toHaveLength(laid.length);
+    expect(saidAt(f, 'B267')).toEqual([laid[0]!.endAt]);
+    steps(f, fresh(f));
+    expect(saidAt(f, 'B267')).toEqual([laid[0]!.endAt]);
+  });
+
+  it('B267 chimes for a second trail on its own tick', () => {
+    const f = titheRider();
+    fleeing(f);
+    harden(f, puddles(f));
+    const first = f.state.clock.tick;
+    step(f);
+    harden(f, puddles(f));
+    expect(saidAt(f, 'B267')).toEqual([first, f.state.clock.tick]);
+  });
+
+  it('B267 is not said for slag: with the fight\'s gold at runner.trail_gold_cap nothing chimes; with room for one puddle\'s coins, one chime', () => {
+    const f = titheRider();
+    fleeing(f);
+    own(f).spilt = n(f, 'runner.trail_gold_cap');
+    expect(harden(f, puddles(f))).toEqual([]);
+    expect(saidAt(f, 'B267')).toEqual([]);
+    const g = titheRider();
+    fleeing(g);
+    own(g).spilt = n(g, 'runner.trail_gold_cap') - n(g, 'tithe_rider.trail_puddle.coins') * n(g, 'coin');
+    harden(g, puddles(g));
+    expect(trail(g).puddles).toHaveLength(1);
+    expect(saidAt(g, 'B267')).toEqual([g.state.clock.tick]);
+  });
+
+  it('B268, the rein yank and skid: nothing while fewer than tithe_rider.greed_coins are swept; said on the tick the Rider skids, once', () => {
+    const f = titheRider();
+    fleeing(f);
+    const ids = harden(f, puddles(f));
+    step(f);
+    sweep(f, ids.slice(0, need(f) - 1));
+    step(f);
+    expect(saidAt(f, 'B268')).toEqual([]);
+    sweep(f, [ids[need(f) - 1]!]);
+    step(f);
+    expect(own(f).shied).toBe(true);
+    const skid = f.state.clock.tick;
+    expect(saidAt(f, 'B268')).toEqual([skid]);
+    steps(f, f.ctx.ticks(n(f, 'tithe_rider.greed_stagger_s')));
+    expect(saidAt(f, 'B268')).toEqual([skid]);
+  });
+
+  it('the role with no signature says neither', () => {
+    const f = plain();
+    fleeing(f);
+    const laid = spillTold(f);
+    while (f.state.clock.tick <= laid[0]!.endAt) step(f);
+    expect(saidAt(f, 'B267')).toEqual([]);
+    expect(saidAt(f, 'B268')).toEqual([]);
   });
 });

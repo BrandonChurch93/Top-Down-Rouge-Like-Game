@@ -45,6 +45,7 @@
 // - The headless poses (l.143) and the hand's picture (l.141): the picture's.
 import type { BossFight, Ctx, Enemy, Json, Vec } from '../contract/index';
 import { CLOCKWISE, rightOf } from '../contract/index';
+import { sayMoment } from './beats';
 import { rad } from './kit';
 import { chord, dist, laySignOwn, signOwn } from './role';
 import type { Signature } from './role';
@@ -72,6 +73,10 @@ export type HeadOwn = {
   hand: number | null;
   /** The number of the head it last reached for and could not take; -1 before the first. */
   reached: number;
+  /** The steps of the diameter the hand last stepped on to; -1 before the first. */
+  stepped: number;
+  /** The number of the head, reached for in vain, whose end was last seen (a new head formed, or it was lifted for a drop); -1 before the first. */
+  formed: number;
 };
 
 export function headOwn(fight: BossFight): HeadOwn {
@@ -107,7 +112,7 @@ export function keepTheHead(): Signature<SkylordSeams> {
     key: KEEP_THE_HEAD_KEY,
     seams: {
       begin(_state, _ctx, fight) {
-        const own: HeadOwn & Record<string, Json> = { turn: 0, told: [0, 0], dived: false, hand: null, reached: -1 };
+        const own: HeadOwn & Record<string, Json> = { turn: 0, told: [0, 0], dived: false, hand: null, reached: -1, stepped: -1, formed: -1 };
         laySignOwn(fight, KEEP_THE_HEAD_KEY, own);
       },
 
@@ -123,7 +128,7 @@ export function keepTheHead(): Signature<SkylordSeams> {
        * PICK (l.141 "From the end of each dive" to "before its tell"): no hand lies while a dive attack is
        * told or flown: its own lanes are marked then, and the hand comes back at the dive's end.
        */
-      tick(_state, _ctx, fight) {
+      tick(_state, ctx, fight, body) {
         const own = headOwn(fight);
         const role = skylordOwn(fight);
         const dives = role.attack === 'swoop' || role.attack === 'cross';
@@ -133,6 +138,22 @@ export function keepTheHead(): Signature<SkylordSeams> {
           own.dived = true;
         }
         own.hand = own.dived && !under ? own.turn : null;
+        // "watch_hand_tick ... the end of each Clockwise Dive (and of the second lane of a Cross Dive): the
+        // watch hand steps on to the next diameter, 45 degrees clockwise" (the cue B386): the first tick
+        // the hand lies along a diameter it did not lie along before. A hand that comes back to the lane
+        // it lay along (a dive told and never flown) has stepped nowhere and ticks nothing.
+        if (own.hand !== null && own.hand !== own.stepped) {
+          own.stepped = own.hand;
+          sayMoment(ctx, body, 'B386');
+        }
+        // "head_reform_shimmer ... after a failed lift, when the life of the fallen head ends and a new head
+        // forms in its arms" (the cue B389): the first tick the head it reached for in vain is seen to lie
+        // no more: the tick after the role takes it off (it does so inside its own tick, after this seam
+        // was asked). A head lifted for a Head Drop (`before`) forms no new one.
+        if (own.reached !== own.formed && !role.blocks.some((b) => b.id === own.reached)) {
+          own.formed = own.reached;
+          sayMoment(ctx, body, 'B389');
+        }
       },
 
       /**
@@ -176,11 +197,21 @@ export function keepTheHead(): Signature<SkylordSeams> {
         const blocks = skylordOwn(fight).blocks;
         if (attack === 'drop') {
           const lying = blocks[0];
+          // The head it could not take is lifted after all: no new head forms (the cue B389, at `tick`).
+          if (lying && lying.id === own.reached) own.formed = own.reached;
           return lying ? { take: lying.id } : null;
         }
         // The head it has not yet come for (the heads' numbers grow as they fall).
         const head = blocks.find((b) => b.id > own.reached);
         if (!head) return null;
+        // "seraph_reach_hum ... the rest after Head Drop: from the pose where it drops low and reaches down,
+        // held through the 2.0 s it hovers open when the knight stands within 1.2 L of the head" (the cue
+        // B388).
+        // PICK (the cue begins at the pose of the reach, which the Seraph takes whether or not it can lift
+        // the head, and names the hover only as the time the hum is held through): it is said on the tick
+        // the Seraph comes for its head in the rest after a Head Drop, with the knight near the head or far
+        // from it. To undo: say it in the branch of the hover alone.
+        sayMoment(ctx, body, 'B388');
         if (dist(state.rider.pos, head) <= ctx.data.number('seraph.guard_range_L')) {
           own.reached = head.id;
           return { openS: ctx.data.number('seraph.reach_open_s'), at: overHead(fight, body, head) };
