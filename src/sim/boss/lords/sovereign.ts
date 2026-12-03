@@ -25,7 +25,7 @@ export const SOVEREIGN_LAND = 5;
 const WEDGE_STEPS = 32;
 
 /**
- * F1 Boreal Sweep (l.384 to l.391): "Face the locked rider; lay the beam's start 40 degrees left of that
+ * F1 Boreal Sweep (l.386 to l.393): "Face the locked rider; lay the beam's start 40 degrees left of that
  * direction and end 40 degrees right ... A 0.75 L wide fixed-length beam sweeps the marked angle at steady
  * pace; only the beam hurts."
  */
@@ -47,7 +47,7 @@ function borealSweep(code: string, heading: string): LordCard {
       c.own.mem['x'] = at.x;
       c.own.mem['y'] = at.y;
       const of = c.ctx.ticks(strikeS);
-      // PICK (l.384 lays the beam's start and end on the cone's two edges, so half the beam's width lies
+      // PICK (l.386 lays the beam's start and end on the cone's two edges, so half the beam's width lies
       // outside an 80-degree cone drawn from the foot; l.31 "Every card marks its exact reachable danger"):
       // the mark is the cone of the beam's whole sweep, its two straight edges half a beam's width outside
       // the beam's first and last middle lines. That is the same cone drawn from a point behind the foot.
@@ -62,7 +62,7 @@ function borealSweep(code: string, heading: string): LordCard {
       const h = laid(c)[0];
       if (!h) return;
       h.phase = 'live';
-      // "At 0.00 s: first beam at the sweep edge" (l.389); "staff stops at the far edge" (l.387). Left to
+      // "At 0.00 s: first beam at the sweep edge" (l.391); "staff stops at the far edge" (l.389). Left to
       // right as he faces the locked rider is with the state's growing angle (the state's y grows down the
       // screen), as W2's sweep is turned (warden.ts).
       const share = of > 1 ? t / (of - 1) : 1;
@@ -73,7 +73,7 @@ function borealSweep(code: string, heading: string): LordCard {
 }
 
 /**
- * F2 Needles in the Snow (l.395 to l.402): "Lock three small impact points: on rider, and 2.2 L to either
+ * F2 Needles in the Snow (l.397 to l.404): "Lock three small impact points: on rider, and 2.2 L to either
  * side of the locked steer line. If still, use the line from lord to rider. Drop any illegal point ... At
  * 0.22 s icicles hit all legal rings; the rain ... within the same disks stays active to 0.76 s, still one hit."
  */
@@ -121,7 +121,7 @@ function needles(code: string, heading: string): LordCard {
 }
 
 /**
- * F3 Glacier Draws In (l.406 to l.413): "Once at Phase II entry, after the safe phase break ... A
+ * F3 Glacier Draws In (l.408 to l.415): "Once at Phase II entry, after the safe phase break ... A
  * non-damaging future Arena rim of radius 6.25 L, concentric with the old 8 L rim ... Slabs rise behind the
  * rider after the warning ... If the rider is still outside, keep the closing sector harmless and passable
  * inward, not outward. No following tell until the rider stands inside". It lays no danger mark and hurts
@@ -154,7 +154,7 @@ function glacier(code: string, heading: string): LordCard {
     ready: () => true,
     tell(c, strikeAt) {
       const of = c.ctx.ticks(strikeS);
-      // "One shrink only" (l.413): a ring already drawn in is left as it is.
+      // "One shrink only" (l.415): a ring already drawn in is left as it is.
       const ring = c.fight.ring!;
       if (ring.r > rim) {
         c.own.props.push({ card: code, kind: 'rim', shape: band(c), from: c.state.clock.tick, until: strikeAt + of, solid: false });
@@ -166,7 +166,7 @@ function glacier(code: string, heading: string): LordCard {
     },
     strike(c, t) {
       const ring = c.fight.ring!;
-      // "Slabs rise behind the rider after the warning" (l.409): the moment the wall begins to come in.
+      // "Slabs rise behind the rider after the warning" (l.411): the moment the wall begins to come in.
       if (t === 0 && ring.next && ring.next.at === undefined) say(c, 'rimRises');
       // PICK (l.411 "passable inward, not outward" gives the wall no pace): from the strike's first tick the
       // wall stands at the rider's outer edge or at the new rim, whichever is farther out, and only ever
@@ -195,7 +195,7 @@ function glacier(code: string, heading: string): LordCard {
 }
 
 /**
- * F4 Low Diamonds (l.417 to l.424): "Lock two 0.75 L ice cuts from separate low diamonds, each up to 5.5 L:
+ * F4 Low Diamonds (l.419 to l.426): "Lock two 0.75 L ice cuts from separate low diamonds, each up to 5.5 L:
  * the first follows the rider's locked lateral direction and the second diverges 35 degrees from it,
  * mirrored if needed. The near points stand 1.8 L apart, centre to centre ... both 0.5 L deep diamond heads
  * glide at 5.5 L per 0.82 s. Clip each at the first rim stop and cut it off on arrival."
@@ -213,7 +213,7 @@ function lowDiamonds(code: string, heading: string): LordCard {
   const cuts = (c: CardCtx, side: number): Cut[] => {
     const ring = c.fight.ring!;
     const foot = frontFoot(c, c.own.aim);
-    // PICK (l.417 names neither where the two diamonds hang nor what "the rider's locked lateral direction"
+    // PICK (l.419 names neither where the two diamonds hang nor what "the rider's locked lateral direction"
     // is; the checker's reading of the widths is "first cut straight", research/round7/reports/
     // gap_recheck_lords/REPORT.md l.58): the diamonds hang to either side of his front foot, square to the
     // locked aim. The first cut runs straight down the locked aim on the side of it the rider steers to; the
@@ -235,7 +235,7 @@ function lowDiamonds(code: string, heading: string): LordCard {
       // right as he faces the rider, which is with the state's growing angle.
       const across = steer === null ? 0 : sin(wrap(steer - c.own.aim));
       const side = across < 0 ? -1 : 1;
-      // "mirrored if needed" (l.417).
+      // "mirrored if needed" (l.419).
       const tries = [side, -side].map((s) => cuts(c, s));
       const picked = tries[firstLegal(c, strikeAt, tries.map((list) => list.map((k) => lane(k.from, k.dir, k.travel, wide))))]!;
       let of = 1;
@@ -253,7 +253,7 @@ function lowDiamonds(code: string, heading: string): LordCard {
     strike(c, t) {
       for (const h of laid(c)) {
         const of = h.own['of'] as number;
-        // "cut it off on arrival" (l.420).
+        // "cut it off on arrival" (l.422).
         if (t >= of) {
           spend(c, h);
           continue;
@@ -267,13 +267,13 @@ function lowDiamonds(code: string, heading: string): LordCard {
 }
 
 /**
- * F5 Glass Faults (l.428 to l.435): "Lock two 0.9 L ice ridges joining at a right angle, each up to 4.0 L
+ * F5 Glass Faults (l.430 to l.437): "Lock two 0.9 L ice ridges joining at a right angle, each up to 4.0 L
  * from the shared corner. Place the corner on legal snow near the rider's bearing and angle one arm toward
  * the gate or its nearest legal quarter-turn ... Both fixed ridges rise and turn live at 0.12 s; they remain
  * active through the strike".
  */
 function glassFaults(code: string, heading: string, followUp: string): LordCard {
-  // "When followed by F2, both arms stay live for 1.30 s after strike end" (l.436).
+  // "When followed by F2, both arms stay live for 1.30 s after strike end" (l.437).
   const holdS = measure(heading, 'What changes', 's', PLACE.FIRST);
   const wide = measure(heading, 'When', 'L', PLACE.FIRST);
   const long = measure(heading, 'When', 'L', PLACE.SECOND);
@@ -295,7 +295,7 @@ function glassFaults(code: string, heading: string, followUp: string): LordCard 
       // rider's locked point, which is on his bearing and is legal snow.
       const corner = { x: c.state.rider.pos.x, y: c.state.rider.pos.y };
       const gate = gateAngle();
-      // PICK (l.428 names one arm's direction and not the other's side): the other arm turns to the side of
+      // PICK (l.430 names one arm's direction and not the other's side): the other arm turns to the side of
       // the first that the ring's middle is on, where it runs its whole length; the other side is tried next.
       const inward = bearing(corner, ring);
       const placements: Shape[][] = [];
@@ -313,7 +313,7 @@ function glassFaults(code: string, heading: string, followUp: string): LordCard 
     strike(c, t, of) {
       if (t < c.ctx.ticks(liveS)) return;
       for (const h of laid(c)) h.phase = 'live';
-      // "they remain active through the strike and its named hold" (l.431): on the strike's last tick the
+      // "they remain active through the strike and its named hold" (l.433): on the strike's last tick the
       // ridges that have hurt nobody are kept, live, for the hold's time after the strike's end.
       if (t !== of - 1 || followedBy(c) !== followUp) return;
       const until = c.state.clock.tick + 1 + c.ctx.ticks(holdS);
@@ -323,7 +323,7 @@ function glassFaults(code: string, heading: string, followUp: string): LordCard 
 }
 
 /**
- * F6 Avalanche Gate (l.439 to l.446): "Lock a 120-degree inward arc from radius 6 L to 3.2 L centered near
+ * F6 Avalanche Gate (l.441 to l.448): "Lock a 120-degree inward arc from radius 6 L to 3.2 L centered near
  * rider bearing, with a 36-degree opening along a legal exit ... the 0.70 L deep snow front moves from
  * radius 6 L to 3.2 L at 2.8 L per 1.45 s". The radii are from the ring's middle.
  */
@@ -380,7 +380,7 @@ function avalancheGate(code: string, heading: string): LordCard {
 }
 
 /**
- * F7 Crown of Rime (l.450 to l.457): "Leave a center refuge radius 1.8 L and a continuous 75-degree clear
+ * F7 Crown of Rime (l.452 to l.459): "Leave a center refuge radius 1.8 L and a continuous 75-degree clear
  * wedge on the nearest legal bearing. Mark two bands outside the refuge, split at radius 4.05 L and extending
  * to the 6.25 L rim ... the outer band goes live through 0.45 s ... At 0.90 s ... the inner band stays live
  * through 1.50 s ... The wedge and refuge never fill."
@@ -406,7 +406,7 @@ function crownOfRime(code: string, heading: string): LordCard {
       const home = dist(c.body.pos, ring) > 0 ? bearing(ring, c.body.pos) : gateAngle();
       const bands = (dir: number): Shape[] => {
         const halfAngle = TURN / 2 - wedge / 2;
-        // "extending to the 6.25 L rim": the wall as it stands (l.28 "Clip damage at the actual ring").
+        // "extending to the 6.25 L rim" (l.452): the wall as it stands (l.28 "Clip damage at the actual ring").
         return [
           { kind: 'sector', x: ring.x, y: ring.y, rInner: split, rOuter: Math.max(split, ring.r), dir: dir + TURN / 2, halfAngle },
           { kind: 'sector', x: ring.x, y: ring.y, rInner: refuge, rOuter: split, dir: dir + TURN / 2, halfAngle },

@@ -1,5 +1,265 @@
 # Reports of /root/scaffold_builder (newest on top)
 
+## SAVES 10 on main d6a3d888: the guard at the write, Dec 3, 2026
+
+Written Dec 3, 2026, 11:51 AM MT, on the lead's mail of 11:14 AM MT ("Name the guard that stops the write if
+that order fails once (a check made at the write itself, under the claim), with a test that forces the wrong
+order and a red control; or say plainly why none can exist, and what a player loses then."). The code is
+6 files over SAVES 9 35a46beb (src/app/save/claim.ts, saves.ts, page-hidden.ts one doc line;
+tests/app/save/tabs.test.ts, page-check.mjs, page/entry.ts); the merge of main d6a3d888 is 05ae0d17 (kit files
+only, trailer on the merge). No data rev is in it and src/data/MANIFEST.json is not moved.
+
+### The guard, named
+
+`WriterClaim.holds()`, src/app/save/claim.ts l.241 (its word on the interface, l.62 to l.71). Before a write,
+one answer of the browser's locks (`locks.query()`) must name one and the same page as the holder of the
+profile's claim and of this page's own lock (`<claim>.page.<k>`, the first free k, taken once and held for the
+page's life, `own()` l.138). The browser alone says who holds the claim; no word of the storage and no order
+of the browser's words is read. It is asked in src/app/save/saves.ts:
+
+- l.223, in `owns()`: before every write of a slot (the account, the device, the ride's record, the previous
+  copy), ahead of the token's reading. Refused: `ClaimLost`, the page releases, reads only, says
+  `elsewhere` once.
+- l.231, `mark()`: before the token's own write, at the launch (l.418) and at Retry save (l.749).
+- PICK (addendum 012, "writes nothing"; file and line: claim.ts l.241, saves.ts l.223): where the browser
+  gives no answer that can be read, or one that does not name the page's own lock, nothing is written and the
+  page says `cannotSave` with Retry save. Why: a write on an answer not understood is the very write the rule
+  forbids; the price is a page that cannot save in a browser that answers wrongly, and it says so. Where the
+  browser has no `locks.query` at all, the token is the one check, as before SAVES 10 (STATED: every browser
+  that has `locks.request` has `query`; not measured beyond Chromium 159).
+
+### The tests that force the wrong order, and the red control
+
+tests/app/save/tabs.test.ts (38 tests). The stand-in browser now holds back the word of the taking and the
+storage's news from the old tab (`Tab.holdNews()`), so the old tab still reads its own token where the store
+holds the new writer's.
+
+- l.624, the asking that waited: the old tab is asked for its checkpoint; the write asks the browser, is
+  refused, the store stands letter for letter, the tab is told once.
+- l.648, the old tab's first task is its own write: a click on its ride and a change of the wallet; both
+  refused, the new writer's ride and wallet stand.
+- l.669, THE RED CONTROL: the same wrong order with the guard taken out of the old tab (`holds` answers
+  true): its checkpoint lands on the new writer's ride, its wallet (1) stands where the new writer paid (30),
+  and a page opened then reads 1. The test asserts that loss, so it is green only while the stand-in really
+  forces the order.
+- l.792 a browser that does not say; l.816 the token is a write as any other (launch and Retry save);
+  l.1354 and l.1411 the claim's own tests.
+- In the real browser, tests/app/save/page-check.mjs section 7 (l.241), line 24: the first tab's first task
+  after its silence is its own click and its change of the wallet; it still reads its own token (5; the
+  storage holds 6); the browser's answer refuses both. RED CONTROL MEASURED: with saves.ts l.223 taken out,
+  that line FAILs and the check ends `1 FAILED` (23 lines pass), put back after.
+- One test retitled and re-timed, no assertion dropped: l.559, "an old tab whose write comes before the
+  browser's word: ... refused by the token ..." is now "... the write waits for the browser's answer and is
+  refused by it, and the tab is told once that the profile is gone". The write is begun before the tab wakes,
+  asserted unwritten while the answer is out, awaited after; its last assertions are the same. No test is
+  loosened.
+
+### What the guard does not stop, said plainly (the manager's open item)
+
+1. THE WRITE OF A PAGE GOING OUT OF SIGHT. MEASURED earlier in Chromium 159: a write made after a browser
+   answer at a page's end lands 0 times of 5; a write in the same task lands 5 of 5. With the guard on that
+   write, page-check went `2 FAILED` (the checkpoint of a page put away was lost). So `Saves.leave(state,
+   why)` (saves.ts l.629, interface l.141) writes the ride's record in the calling task on the token alone;
+   the account and the device still wait for the browser there. An old tab whose claim was taken while it ran
+   no task, and whose first task after is its own going out of sight, therefore writes. MEASURED in the real
+   browser (page-check's NOTE line, not judged): it read token 7 where the storage held 8, its save answered
+   true, and the third tab's ride record was written over. tabs.test.ts l.758 holds the bound: only the ride's
+   record; the wallet and the settings stand. WHAT A PLAYER LOSES: nothing of the account. A launch in that
+   window is offered the old tab's ride in place of the one taken over, until the new writer's next
+   checkpoint, which stands over it again.
+2. A PAGE THAT FALLS SILENT BETWEEN THE BROWSER'S ANSWER AND ITS OWN WRITE while another page takes the
+   claim. The answer is then stale. No check made by a page can close it: the storage has no write that is
+   made only if a value still stands. STATED, not forced in the real browser (the stand-in cannot freeze a
+   task between two lines either). The loss would be one write of any kind, the account's too.
+3. READ, not run, and not my file: the app never calls `leave` or `watchPageHidden`. src/app/game.ts l.435 to
+   l.439 (`toBackground`) only presses `background`; the checkpoint comes with the next frame's step
+   (src/app/core.ts l.803), and a hidden page gets no frame. So in today's app hole 1 cannot be reached, and
+   the checkpoint "a tab that sleeps has saved" is not made at the hiding itself. Whose it is to wire is the
+   lead's word.
+
+THE WHOLE CURE, PRICED, NOT BUILT: a late key. The write at a page's end goes into its own key, stamped with
+the writer's token, and a page that opens adopts it only if the store's token equals the stamp. It needs the
+adoption in the store's reading (with the previous token), the read-only view, and clearing at settle,
+discard, delete and import: by my estimate 60 to 80 lines and their tests, and one more key in the durable
+layout. That last is why it is the manager's to rule, not mine to pick.
+
+### MEASURED on 05ae0d17 (runs niced, one at a time)
+
+- `npx tsc --noEmit` 0. `npx vitest run tests/sim/boss/ tests/core/ tests/capture/ tests/app/ tests/tools/
+  tests/no-clock.test.ts tests/engine-math.test.ts`: 175 files, 3048 passed, 11 skipped, 11 todo, 0 failed
+  (run on the code before the merge of main, which moved kit files only). `npm run build` 0.
+- `node tests/app/save/page-check.mjs` 24 lines and the NOTE, ALL PASS; `hidden-page-check.mjs` 11 lines ALL
+  PASS; `node tests/core/context-page-check.mjs` 15 lines ALL PASS.
+- Changes put into the code one at a time and put back, against tabs.test.ts: claim.ts 11 of 11 red;
+  saves.ts 12 of 13 red. The one not red: "leave on a page that reads only writes" changes nothing that can
+  be seen, since such a page's commit writes nothing (the same guard line as `checkpoint`).
+- NOT RUN: a whole `npm test`. The counts above are mine, STATED to the trial, which judges.
+
+## SAVES 9 on main 34a176cf (T31, holds 2b954df4): handed in for t33, Dec 3, 2026
+
+Written Dec 3, 2026, 11:11 AM MT, on the lead's mail of 11:02 AM MT ("YOURS for t33: addendum 012's rules 5
+and 6, on main 2b954df4"). That word is later than the one of 9:45 AM MT, so the rev is pushed now and does
+not wait for DV22; no data rev is in it. The code is 69938576, unchanged; the merge of main is 914a7278 (no
+conflict, trailer on the merge; no file of src/app/save/ or tests/app/save/ moved by it). The whole account
+of the rev is the section below.
+
+MEASURED on 914a7278 (runs niced, one at a time):
+
+- `npx tsc --noEmit` 0. `npx vitest run tests/sim/boss/ tests/core/ tests/capture/ tests/app/ tests/tools/
+  tests/no-clock.test.ts tests/engine-math.test.ts`: 175 files, 3038 passed, 11 skipped, 11 todo, 0 failed.
+  `npm run build` 0.
+- `node tests/app/save/page-check.mjs` 23 lines ALL PASS; `hidden-page-check.mjs` 11 lines ALL PASS;
+  `node tests/core/context-page-check.mjs` 15 lines ALL PASS.
+- The test that goes red without the rule: tests/app/save/tabs.test.ts l.414, "addendum 012, rule 6, beside
+  J20: an old tab that holds the claim and never replies". Four changes of src/app/save/saves.ts, each put
+  back, each red in it: the Take over hands the claim no time (l.712); a page whose claim was taken does
+  nothing (l.491); the asking is answered before the browser has answered (l.459); the store is read again
+  in the task that tells of the taking (l.495).
+- Over DV22 (0012a75e merged into a scratch tree that is never pushed): tsc 0; `npx vitest run tests/app/
+  tests/no-clock.test.ts tests/engine-math.test.ts` 26 files, 374 passed, with "src/data holds
+  take_over_reply_s"; build 0; page-check 23 lines ALL PASS.
+
+STATED: on main 34a176cf src/data/settings.json holds no `take_over_reply_s` (MEASURED: 0 lines), so in
+the app a Take over waits there as before the addendum; the tests lay the addendum's own time. The rule is
+live in the app from the main that holds DV22, with no change of a file of mine.
+
+NOT RUN: the whole `npm test`; mathcheck, hostcheck and seams on this tree.
+
+## SAVES 9: addendum 012, rules 5 and 6 (a Take over from an old tab that never replies), Dec 3, 2026
+
+Written Dec 3, 2026, 10:11 AM MT, on the lead's mails of 9:30 and 9:45 AM MT. The code is commit 69938576,
+on this machine only (branch local/addendum-012 over 5e6cf4c5, which holds main f9595466), until main holds
+DV22; see the section below for that pick. Files: src/app/save/claim.ts, numbers.ts, saves.ts;
+tests/app/save/tabs.test.ts, account.test.ts, kit.ts, page-check.mjs. No file of another agent is touched.
+
+What is built (kit/addenda/012-sizes-and-lengths.md, rule 5 at l.40, the setting at l.15):
+
+- src/app/save/claim.ts: `WriterClaim.wait(replyS)` starts the page's own timer (`pageTimer`, l.86,
+  `setTimeout`; no clock is read, tests/no-clock.test.ts stays green). When the time is up and the claim has
+  not come, the page leaves the queue and asks the browser's locks with `steal` (l.155). A hold that the
+  browser ends is told to the page it was taken from (`onTaken`, l.174). `heard()` (l.177) is one answer of
+  the browser to the page (`navigator.locks.query()`), see the finding below.
+- src/app/save/numbers.ts: `take_over_reply_s` is read by name (l.96) into `SaveRules.takeOverReplyS`.
+- src/app/save/saves.ts: `takeOver` hands the time to the claim (l.712), then, as before, writes the new
+  token, reads the store again and stands on the last successful save. A page whose claim was taken
+  (l.491) writes nothing from that turn on, waits for one answer of the browser, reads the store again and
+  tells `lost` once; src/app/core.ts l.769 (not mine) pauses the ride on it, and src/app/trouble.ts lays
+  `menu.save.other_tab` with `menu.save.take_over` for the standing `elsewhere` (checked in the owed test
+  against the addendum's own line).
+
+A finding, MEASURED Dec 3, 2026, Chromium 159.0.8154.6, headless, and mended in this rev:
+
+- A page that ran no task while its claim was taken reads the storage as it stood before, in the tasks
+  that waited for it. In tests/app/save/page-check.mjs, section 6, as first written: the old tab ran again,
+  heard the asking of two seconds before, read its own old token in the storage (3; the storage held 4),
+  and its checkpoint was written over the new writer's profile. The token of H6 did not stop it. A second
+  measure: in the task that told it of the taking it read the old account (wallet 205, the storage held
+  206). A bare page of two tabs gave the same order three rounds of three: the word on the line with the
+  old value, then the lock's end, then the answer to `locks.query()` with the new.
+- The mend: the page answers an asking only after one answer of the browser (saves.ts l.459), and reads the
+  store again after a taking only after one (l.495). By then, in every run measured, it was told of the
+  taking and read the new storage. STATED, not promised by any rule of the browser: that order.
+- The owed test's fake browser holds this now: a frozen page reads the old store through the tasks that
+  waited for it (tabs.test.ts, `sees`, `wake`). Without the two waits the owed test fails (mutation s5, s7,
+  s8 below).
+
+PICKs:
+
+- Where the data holds no `take_over_reply_s` a Take over waits for the claim itself and takes nothing, as
+  before the addendum (numbers.ts l.65 to l.77, claim.ts l.21). Why: main's data lacks the name until DV22
+  lands, and a missing time must not become a number typed by hand. A name that is held and is no time of
+  zero or more is a fault. To undo once main holds it: `need` in place of numbers.ts l.72.
+- Once the time is up, leaving the wait does nothing: the queue is left already and the taking is under way
+  (claim.ts l.35, l.147). Rule 5 names no leaving after the time.
+- `MS_PER_S = 1000` (claim.ts l.83) is the unit between the setting's seconds and the browser's timer, no
+  number of the game.
+- The 30-minute push rule against "pushed after DV22 is on main": see the section below.
+
+Tests. One test retitled and made stronger, by the addendum's change of rule, nothing loosened:
+tabs.test.ts l.383 was "an old tab that holds the claim and does not answer keeps it" and is now "until
+take_over_reply_s is up an old tab that does not answer keeps the claim: ... and a wait that was left takes
+nothing later". New in tabs.test.ts: the owed one, l.414, "addendum 012, rule 6, beside J20: an old tab
+that holds the claim and never replies" (the time asked of the timer is the addendum's; nothing taken at
+half the time; then the claim taken, a new token, the last successful save to the hash; the old tab told
+`lost` once, paused, the notice's two keys, the store's wallet shown, its checkpoint, settlement and wallet
+change write nothing, letter for letter); l.490 an old tab awake and deaf; l.513 its write before the
+browser's word; l.539 it answers in time; l.557 it takes over in its turn; l.583 no time in the rules; and
+seven of the claim alone, l.850 to l.1034. account.test.ts l.29: the reader. page-check.mjs section 6:
+three lines in a real browser (the old tab's thread held busy for twice the time; MEASURED: the protocol's
+own freeze, Page.setWebLifecycleState, gives the page its `freeze` event and the page still answers, under
+playwright and started by hand alike).
+
+MEASURED, tree 69938576 (main f9595466, the data without the name), runs niced, one at a time:
+
+- `npx tsc --noEmit` 0. `npx vitest run tests/sim/boss/ tests/core/ tests/capture/ tests/app/ tests/tools/
+  tests/no-clock.test.ts tests/engine-math.test.ts`: 170 files, 2977 passed, 11 skipped, 11 todo, 0 failed.
+  tests/app/save/ alone: 4 files, 118 passed. `npm run build` 0.
+- `node tests/app/save/page-check.mjs` 23 lines ALL PASS (the Take over waited 2.01 s, token 3 to 4; the
+  old tab told ["lost"], wallet 206 shown, nothing written); `hidden-page-check.mjs` 11 lines ALL PASS;
+  `node tests/core/context-page-check.mjs` 15 lines ALL PASS.
+- Mutation, by hand, each put back: claim.ts 16 of 17 caught, saves.ts 9 of 9, numbers.ts 6 of 6. The one
+  not caught: `held = null` after a taking removed (claim.ts l.126); a later `release` then settles a
+  promise the browser has ended already, which does nothing.
+- The real wiring's `query` (claim.ts l.206, `pageTabs`) is held by the page check alone: without it section 6
+  failed.
+
+MEASURED over DV22 (0012a75e merged into a scratch tree that is never pushed): `readSaveRules()` gives
+`takeOverReplyS` 2 from src/data/settings.json; tsc 0; `npx vitest run tests/app/ tests/no-clock.test.ts
+tests/engine-math.test.ts` 24 files, 360 passed; build 0; page-check 23 lines ALL PASS.
+tests/app/trouble.test.ts (not mine; its own locks know no `steal`) is green and no slower there (175 ms).
+
+NOT COVERED:
+
+- A tab the browser has truly frozen: no way was found to freeze one in a headless Chromium. The busy
+  thread stands in for it.
+- Browsers other than Chromium 159: the order of the storage's news, the lock's end and the answer.
+- A page whose first task after a silence is a write of its own, before any word of the browser: it would
+  read its old token. In the app the ride of a hidden tab is paused and saved before; not shown by a test.
+- Stores that do not answer at once: the token's check and the write are two calls, as before.
+- The whole `npm test`, mathcheck, hostcheck and seams on this tree: not run.
+
+## ADDENDUM 012, rules 5 and 6: under way, held on this machine, Dec 3, 2026
+
+Written Dec 3, 2026, 10:01 AM MT. `agent/signs-b` holds main f9595466 (addendum 012; merge c3aaff7f, no
+conflict, trailer on the merge; pushed 9:47 AM MT). No file of mine changed by that merge.
+
+- STATED (the lead's mails of 9:30 and 9:45 AM MT): rules 5 and 6 are mine (src/app/save/claim.ts), built
+  and measured on a local branch over DV22 (0012a75e, the data's `take_over_reply_s`) and pushed after DV22
+  is on main, for t33.
+- PICK (the 30-minute push rule against the 9:45 word "pushed after DV22 is on main"): the later word
+  stands. The code of rules 5 and 6 is committed on this machine only until main holds DV22; what is pushed
+  meanwhile is this report. Why: the later word is the narrower one, and a pushed head of mine is then never
+  read as a rev that waits on data main lacks. The cost: up to two hours of work stand on one machine.
+- MEASURED so far, on this machine (not yet a rev): a Take over that waits `take_over_reply_s` by the page's
+  own timer and then takes the claim by the browser's `steal`; in Chromium 159.0.8154.6 the old tab, when it
+  runs again, reads the storage as it stood before in the task that hears the asking (its checkpoint given
+  then was written over the new writer's profile, seen in tests/app/save/page-check.mjs) and in the task that
+  tells of the taking. Mended by one answer of the browser (`navigator.locks.query()`) before the page
+  answers the asking and before it reads the store again. The whole account comes with the rev.
+
+## SIGNS B 3B LINE on main d2f4fe5b (T30): merged, Dec 3, 2026
+
+Written Dec 3, 2026, 9:17 AM MT. `agent/signs-b` = `agent/saves`: 80ad6885 merged with main d2f4fe5b (merge
+498ab32b, no conflict, trailer on the merge). No file of mine changed but this report, so no new sha is
+mailed; 80ad6885 stays the rev listed for t31.
+
+MEASURED on the merged tree (runs niced, one at a time):
+
+- `npx tsc --noEmit` 0. `npx vitest run tests/sim/boss/ tests/core/ tests/capture/ tests/app/save/ tests/tools/
+  tests/no-clock.test.ts tests/engine-math.test.ts`: 152 files, 2737 passed, 11 skipped, 11 todo, 0 failed.
+  `npm run build` 0.
+- `node tests/core/context-page-check.mjs` 15 lines ALL PASS; `node tests/app/save/page-check.mjs` 20 lines
+  ALL PASS; `node tests/app/save/hidden-page-check.mjs` 11 lines ALL PASS; K1's
+  `node tests/doorways/lost-context-check.mjs` 17 lines and `lost-context: PASS` (one run; on main 7fcf9876
+  alone it failed 3 of 3 on two lines, see the section of 7:37 AM MT below). Logs kept whole.
+- Hazard.shape on the landed main is still a `Shape` (src/sim/contract/types.ts l.743); my two readers take
+  `AnyShape` since 80ad6885.
+- A correction of the section below, a count mailed wrong at 8:13 AM MT and corrected by mail at once: of
+  the 56 tsc lines under the widening, src/sim/boss/lords/ holds 6 (archon.ts, beats.ts, frame.ts, late.ts,
+  queen.ts, vane.ts), tests/sim/boss/lords/ 45, tests/bots/policy.test.ts 2, bots/policy.ts,
+  src/sim/boss/runner-la2.ts and src/sim/enemies/hand.ts one each.
+- NOT RUN: the whole `npm test`; `npm run mathcheck`, hostcheck and `npm run seams` on this tree.
+
 ## SIGNS B: the box in LA8's reader of a live mark (the 3B line), Dec 3, 2026
 
 Written Dec 3, 2026, 8:10 AM MT, on J2's mail of 7:53 AM MT (rev bda85a14 of agent/boss-2). Stands on main

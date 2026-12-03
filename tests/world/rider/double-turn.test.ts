@@ -75,10 +75,10 @@ describe('a turn inside a turn: the rider\'s painter on the scene\'s own item', 
   // MEASURED on the scene's own item (Dec 3, 2026, the tree of main 7fcf9876, which gives `sinceBefore` and no
   // `turnFrom`): five turns each 1 to 4 ticks after the last jump on the third, fourth and fifth (at 3 ticks apart
   // by a width of 1.0, where a step of the flip is a third). The scene's builder gives `turnFrom` in SCENE 27
-  // (a29b391b, not on main at this rev): where the scene's item carries none this test is skipped, and it runs by
-  // itself from the landing on.
+  // (on main since 2b954df4, T31), and from that tree on this test runs; where a scene's item carries none it
+  // skips itself.
   it('takes a third turn inside the second, and every turn of a row, up where he stood, where the scene gives turnFrom: rows of five turns 1 to 5 ticks apart, no jump of width on any tick, no picture of no width at any quarter of a tick', (ctx) => {
-    const given = (item: WorldItem): number | undefined => (item as { turnFrom?: number }).turnFrom;
+    const given = (item: WorldItem): number | undefined => item.turnFrom;
     {
       const { model, state } = begin();
       model.setReduceMotion(false);

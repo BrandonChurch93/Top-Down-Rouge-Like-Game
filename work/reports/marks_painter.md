@@ -1,9 +1,370 @@
 # Report of marks_painter (Q6, the marks on the ground)
 
 Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/world/marks/`. Times in Mountain Time.
-Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed about 9:40 AM MT (428 working minutes).
+Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes).
 
-## MARKS 9 (Dec 3, 2026, 9:13 to 9:40 AM MT): on main d2f4fe5b (T30); the contract's own wash and flashing; the gold cue of an elite going off, painted
+## MARKS 14 (Dec 3, 2026, 11:34 AM to 12:12 PM MT): the tan bracket that reads as a bracket; the look `neutral`; three faults of the cue `coming`
+
+The lead's order of 11:34 AM MT (and of 12:03 PM: the pair of the scene's rev 5); the scene's field list (mails of
+11:38 and 11:49 AM MT), agreed by my mail of 11:42 AM.
+Code sha a5b800cd; with main d6a3d888 merged (docs only) e8e84c73, which is what was measured. Takes: 0 made, 0 kept.
+
+WHAT IT HOLDS
+- The solid's bracket is TAN with the cue's graphite edge (numbers.ts, SOLID.tan; PICK 19): the lead's ruling
+  (1), the plan's word at game-plan/ENEMIES-behaviours.md l.562. The plan names no colour value and no table
+  of src/data carries a tan: the value is the fixture's (research/round6/tools/mark_paint.py l.69, the
+  palette `neutral`).
+- The bracket's FORM on a box or lane (PICK 18): at each end of the ridge one square bracket, its whole back
+  across the end and an arm along each long side, the arm's length a share of the thickness (BRACKET.along);
+  the middle of both long sides stays bare, so the outline is never closed. MARKS 13's four corner pieces
+  (the fixture's, mark_paint.py l.519) read as dashes at 1.50 L by 0.45 L (the lead's ruling (2)); two
+  brackets, `[   ]`, are the form I offer. The dark is laid first for all pieces, then the tan, so no edge
+  of one piece cuts the tan of another. The line is never wider than the room: its dark is held to a share
+  of its width (CueLine, `dark`). Circle, ring and wedge keep MARKS 13's forms, in tan.
+- The look `neutral` of the row `warning` (paint.ts, NEUTRAL_LOOK; index.ts exports it): a hazard with an
+  effect that is not solid (the lead's ruling (3): no hazard with an effect is painted as a danger mark).
+  Fields as the scene builds them (its mail of 11:38 AM MT): `shape` = circle, capsule, sector, ring, the
+  geometry as a solid's, never a gap (a neutral ring is the whole ring whatever `arc` says). Painted with
+  nothing of the danger family: no crimson, no wash, no fill, no front, no pulse, steady with `t`. Its paint
+  is the cue's own two tones (graphite outer, off-white inner: GAME-PLAN-settings.md l.120), in separated
+  pieces: a circle or ring in arcs, a wedge in pieces that never meet, a lane as four dashes (one in the
+  middle of each half of each long side, the ends bare; no back, so it is not the solid's bracket).
+  One look for every such hazard: the item cannot say which neutral mark it is (R71, the contract's).
+- tests/world/marks/looks.test.ts: the marks may be ahead of the scene by `solid` and by `neutral` only where
+  the scene neither names the word (WARNING_SOLID, WARNING_NEUTRAL) nor lists the look; where it names it
+  the two lists are held equal. New RED CONTROL: a scene's list with `neutral` against marks without the
+  case throws. The broken-rim tests run for both looks (solid in tan, neutral in off-white); each asks that
+  no danger colour, no fill and no change with `t` is drawn, with its red control (a danger look fails the
+  same check), and that the guard caught nothing.
+
+MEASURED (each on the sha named)
+- e8e84c73, my machine, whole `nice -n 15 npm test`, 11:45 AM to 12:02 PM MT: plan-values --check passed; tsc
+  exit 0; vitest 596 files passed of 596, 0 failed; 9,203 tests passed, 0 failed, 46 skipped, 15 todo;
+  exit 0; 1,004 s.
+- e8e84c73: `npm run build` exit 0, dist/ 2,782 files, 73,304,305 bytes. `npm run mark-floor -- --check`
+  exit 0: LA1 3.84:1, 98.6%; LA2 3.39:1, 100.0%; LA8 6.27:1, 100.0% (10th percentile at least 3; pale edge
+  within 12 px at least 95%); 3 pairs, 3 passed, 0 faults. `npm run marks` (today the ledger of pictures)
+  exit 0: 229 pictures read, 229 named by a row, 58 files under public/assets/ traced, 0 faults.
+- Scratch merge 330387ca of e8e84c73 with agent/scene-29 42a1bf34 (rev 5: a261e413 and its report; local,
+  never pushed): tsc exit 0; `vitest run tests/world/marks tests/scenes tests/world tests/capture
+  tests/engine-math.test.ts tests/no-clock.test.ts`: 84 files, 83 passed, 1 failed; 1,049 tests passed,
+  1 failed, 4 skipped, 1 todo. THE ONE RED, by name: tests/world/sheets/door.test.ts > the door of the
+  painted world > gives every flag a bit of its own, the veteran's with them (kit/REQUESTS.md R46): the
+  scene's FLAG has `reduceMotion`, main's door has not. Not my folder; STATED by the sheets' painter (his
+  mail of 11:57 AM MT): WORLD 8 bc9c8a4d holds it. The marks' own five files are green there, with the two
+  lists held equal (the scene names WARNING_NEUTRAL, so nothing is set aside).
+- The real level on that scratch merge: my ride of 11:29 AM MT replays with its checkpoints met; at step 5580
+  the Captain's Shield-Wall Rally (hazard 19, effect none, raw 0, circle) is four off-white arcs with the
+  graphite edge, no crimson, no fill. LOOKED AT by me at 100 and 300 percent.
+
+PROOF (assets-src/marks/proof/, each with its line in MADE.txt)
+- solid tan bracket ... on the land 8 floor at 100 percent - 1591x434.png, and on land 2
+- solid tan bracket ... level and askew on the land 8 floor at 400 percent - 920x1320.png, and on land 2
+- look neutral on every shape on the land 8 floor at 100 percent - 1591x434.png, and on land 2
+- LA1.1 own ride on e8e84c73 with scene 42a1bf34 step 5580 Shield-Wall Rally look neutral - 1920x1080.png,
+  and its cut at 300 percent - 1560x1380.png
+- six of the cue `coming` on the real level (own ride on 55e5a373 with scene f484d3a5): steps 5524, 5534,
+  11578, 21142 and three cuts at 300 percent
+
+WHAT A FRESH EYE WOULD FAULT (no number: the comparison sets do not exist; kinds of kit/FAULTS.md)
+- The bracket: level, the two pieces read as `[ ]`. ASKEW at 45 degrees each piece reads as a chevron, an
+  arrow head pointing outward, and the plan says "No arrows" (l.562): the worst of it. On land 8 the
+  graphite edge, as wide as the tan, dominates and the tan is a thin brown stripe; on land 2 the tan carries
+  and the graphite sinks into the dark floor. Heavy for its size (the line is over a quarter of the ridge's
+  thickness). Flat hard-edged code paint, no grain of the approved marks. Neither floor is land 4.
+- The look neutral: flat paint; the same arcs as the entry mark's, so the two can be mistaken; one look for
+  the Dead Fuse (plan: "neutral broken spark") and the Rally (plan: "Broken warm bone-gold circle ... notched
+  shield-rim ticks"): neither is its plan's own look. On the real level the Rally's arcs are 6 L across,
+  heavy lines over the field, laid over props and bodies' feet.
+- The cue `coming`: (a) through the top edge the heads lie under the app's top bar in the wide, iPad and
+  phone-sideways windows (phone-upright shows it); (b) the interface's elite edge marker stands at the same
+  place and lies over the gold cue at the bottom and side edges; (c) once he is in and coming upward the
+  heads lie over his health mark.
+
+PICKS: 19 in all; new: PICK 18 (numbers.ts, BRACKET: the whole back across each end, two brackets, not the
+fixture's four corner pieces of mark_paint.py l.519; the lead's ruling of 11:34 AM MT (2); ENEMIES-behaviours.md
+l.562, l.563); PICK 19 (numbers.ts, SOLID.tan: mark_paint.py l.69; ENEMIES-behaviours.md l.562 says tan and no
+value; no table of src/data has one).
+
+NOT DONE
+- The four looks of R71 (spark, aura, spot, bracket: the lead's mail of 12:03 PM MT): after the contract's
+  rev, one sheet at play size on the built page, before any goes in a pack. `neutral` is the stand-in until.
+- A still of the game with the solid's bracket: no maker of the rules writes the effect solid.
+- The whole proof on main after T31 (the round line, the Clamp box, the Fissure strip on real cards).
+- The three faults of `coming` are the scene's and the interface's to cure (QUESTIONS); (c) needs `size2`
+  on the item, which the scene agent carries in his next rev.
+
+QUESTIONS (each with my pick)
+1. The bracket askew reads as an arrow head. My pick: keep the two brackets, and shorten the arms to the
+   line's own width when the ridge is not level, so the piece is a bar with two stubs; or the R71 look
+   `bracket` settles it. I have not drawn it.
+2. `coming` through the top edge lies under the top bar. My pick: the scene holds y2 clear of the top
+   strip (the app tells the scene its height).
+3. The interface's elite marker lies over the gold cue. My pick: the interface hides its elite marker
+   while that elite's cue is listed.
+4. The heads over his health mark. My pick: `size2` on the coming item = the top of his health mark; I lay
+   the first head beyond it.
+
+## MARKS 13 (Dec 3, 2026, 11:04 to 11:30 AM MT): the solid's bracket, the ring of a hit let go, the test of the two lists
+
+The lead's order of 11:02 AM MT, and the scene's finds (mails of 10:55 and 11:10 AM MT; the lead's of 11:14).
+Code sha 55e5a373, on my merge of main 34a176cf (9c330753, T31 landed 2b954df4). Takes: 0 made, 0 kept.
+
+WHAT IT HOLDS
+- The look `solid` of the row `warning` (paint.ts, SOLID_LOOK, solidMark; numbers.ts, BRACKET; PICK 17): the tell
+  of a thing that will stand solid. `cardOf` has its case: a solid's card is the card of the shape the item
+  names in `shape` (circle, capsule, sector, ring), with the fields a hazard's item has for it, as the scene
+  writes it (agent/scene-29 f484d3a5, model.ts, hazard). It is painted as game-plan/ENEMIES-behaviours.md l.562
+  words it: a neutral broken bracket, the cue's graphite outer and off-white inner (GAME-PLAN-settings.md
+  l.120), no wash, no fill, no front, no glow, no arrow, no closed outline, nothing at an origin (settings
+  l.119; LEAD-RULINGS.md l.377, LR290), not grown and wholly inside the footprint (settings l.138), steady
+  ("Keep the bracket static", l.563): nothing changes with `t`, the form or the moment.
+    a box or lane (the ridge): the four open corner brackets of the fixture FX9-3 (research/round6/tools/
+      mark_paint.py l.358 to l.364), as shares of the footprint, on the rectangle that holds the capsule;
+    a circle, a ring: the cue's separated arcs (three, as the entry mark's), a ring on both rims where its
+      band has room;
+    a wedge: separated pieces that never meet (an arc in the middle of each half of the rim, a dash in the
+      middle of each side), the corners and the apex bare. My first draw joined rim and side at the corners
+      and I looked at it: a joined corner askew stands as an arrow head, which l.562 forbids; drawn again.
+  A solid that names no shape, or one nobody knows, is never thrown for: the bracket of a plain circle of
+  its size, said once (`unknownLooks()` holds `warning solid <shape>`).
+- The row `ring`, look `riderHit`, is gone with its painter `ring` (index.ts, MARK_ROWS: five rows now): the
+  scene lists no ring at the knight's hit (its kinds.ts RING_LOOKS as of SCENE 29; addendum 012 rule 7).
+  STATED: on a main without SCENE 29 the scene still lists that ring and its own stand-in is laid for it.
+- The look `coming` (R67) is as MARKS 11 built it; the scene's item as built (its mail of 10:55 AM MT: x2, y2
+  his drawn place held to the whole view, equal to x, y once inside) is what the edge rule reads. No change.
+- tests/world/marks/looks.test.ts (31 tests): THE TEST OF THE TWO LISTS. The marks' list is WARNING_CASES of
+  paint.ts, built from the table of the painter's own cases (CARD_OF's keys, the entry, the solid), so it
+  cannot part from the cases; the scene's is WARNING_LOOKS of src/scenes/level/kinds.ts. The check `agree`
+  is red where either list holds a look the other does not. Two RED CONTROLS run the same check on a
+  scene's list with one look added and on one with one look taken, and ask that it throws. On a base whose
+  scene has no word WARNING_SOLID (main 34a176cf) the solid's look is the one look the marks may be ahead
+  by; where the scene has the word (SCENE 29) the two lists are held equal with nothing set aside. Beside
+  it: every look of the marks' list draws, is no unknown look and nothing is caught by the guard; the ring
+  looks the marks register are `going` and `coming` alone and, where the scene lists the row's looks, are in
+  its list; 25 tests of the bracket (lines alone, the cue's two colours, no wash, no danger colour, inside
+  the footprint, bare middle, outline at least a fifth bare, steady, the fixture's four brackets, no apex,
+  no joined corner, not the danger mark of its shape, no throw on an unknown shape).
+- seam.ts: `markOf`'s cast is gone, the contract's own `WorldItem.mark` is read (main 2b954df4).
+- dev/solid-on-floor.ts (with its config): lays the bracket on every shape for a floor picture; the box's
+  size is given by the command as its card words it (the data holds no length of the ridge).
+
+MEASURED on 55e5a373 (my branch, main 34a176cf under it), Dec 3, 2026, 11:22 to 11:27 AM MT, this machine:
+- `npx tsc --noEmit`: exit 0.
+- vitest, tests/world/marks tests/engine-math.test.ts tests/no-clock.test.ts tests/doorways/rights.test.ts
+  tests/world/index.test.ts tests/tools/mark-floor.test.ts: 9 files, 9 passed; 216 tests passed, 0 failed.
+- vitest, tests/scenes tests/world tests/capture: 78 files, 78 passed; 973 passed, 0 failed, 4 skipped, 1 todo.
+- `npm run -s build`: exit 0; dist/ 2,782 files, 73,303,840 bytes.
+- `npm run -s mark-floor -- --check`: PASS, 3 pairs, 3 measured, 3 passed (LA1 3.84:1, 3.84:1, 98.6%; LA2
+  3.39:1, 3.39:1, 100.0%; LA8 6.27:1, 6.25:1, 100.0%). `npm run -s marks`: PASS, 229 pictures, 0 faults.
+- NOT RUN on this sha: the whole `npm test`.
+MEASURED on a scratch merge of 55e5a373 with the scene's agent/scene-29 f484d3a5 (never pushed), 11:25 AM MT:
+- `npx tsc --noEmit`: exit 0. vitest tests/world/marks: 5 files, 5 passed; 179 tests passed, 0 failed.
+- The three tests the scene named red are green there: "the row warning: the scene names its looks, 12
+  cases"; the row ring riderHit is no row any more ("the row ring going ... 2 cases", "the row ring coming
+  ... 2 cases" are green); "a look nobody knows never throws the picture away". The test of the two lists
+  ran in its strict half there ("the two lists hold the same looks (the scene names the solid's)").
+- vitest tests/scenes tests/world tests/capture on the scratch merge of the first draw of this rev (before
+  the wedge was drawn again; not run again after): 82 files, 81 passed, 1 failed; 1,006 passed, 1 failed, 4
+  skipped, 1 todo. The one red is tests/world/sheets/door.test.ts, "gives every flag a bit of its own"
+  (R46): the scene's list of flags has `reduceMotion` and the door's has not. It is the sheets' and the
+  scene's to meet; nothing of the marks is in it. Told to both.
+
+THE PICTURE (assets-src/marks/proof/, two files, MADE.txt): the bracket on the land 8 floor record and on
+the approved land 2 floor, 96.4 px a L: the ridge's box level and askew, a larger box, a circle, a ring, a
+wedge and a wedge with a hole. Painted by code, marked painted, not approved; no approved picture shows the
+bracket (the draft FX9-3 of round 5 is no approved picture).
+What a fresh eye would fault (kit/FAULTS.md's kinds):
+- at the ridge's own size each of the four pieces is as short as it is thick: they read as four dark dashes
+  more than as brackets, and the off-white inside them is a hair wide. That is the fixture's own measure;
+  the larger box beside it shows the same shares reading as brackets.
+- the plan's word is "tan" and this is the cue's graphite and off-white (settings l.120; the fixture paints
+  FX9-3 in them too). The draft picture of round 5 shows tan.
+- flat code paint with a hard edge; the grains that run inward (l.562) are no part of it (motion, the
+  effects').
+- on the dark land 2 floor the graphite is lost and the off-white line alone carries the bracket; on land 8
+  the graphite carries it. Neither floor is land 4, the ridge's own.
+
+PICKS: 17 in all; new: PICK 17 (numbers.ts, BRACKET: mark_paint.py l.358 to l.364, l.90, l.505;
+LEAD-RULINGS.md l.219, LR162; ENEMIES-behaviours.md l.562, l.563; LR290 at l.377; settings l.119, l.120, l.138).
+
+NOT DONE
+- A still of the game with the `coming` cue and with the solid's bracket: no maker of the rules writes the
+  effect solid, so no page lays the bracket; the cue's still needs a ride on the new data set on a scratch
+  merge with the scene's branch. Next.
+- The whole proof on the main after T31 (the round line, the Clamp box, the Fissure strip on real cards).
+- Event marks with an `effect` now come on the row `warning` with their shape's look (the scene's mail of
+  10:55 AM MT) and are painted as danger marks, as every event's mark is (FX6-4 to FX6-7). STATED: a `slow`
+  patch (Briar Snags) would be painted as a danger mark too, which LR162 does not want (a broken amber root
+  circle); no maker writes one today. QUESTION 1 below.
+
+QUESTIONS
+1. A hazard with the effect `slow` reaches the row `warning` with its shape's look, the same look as an
+   event's danger mark, so the painter cannot tell the two apart. My pick: the scene gives it a look of its
+   own (as `solid` has) when the first maker writes one, and the marks paint it then; nothing now.
+
+## MARKS 12 (Dec 3, 2026, 10:31 to 10:38 AM MT): what land 2's pair measures against what, and the test that holds a pair to its floor
+
+The lead's mail of 10:31 AM MT: "say in the report which part of the lane was measured against which part of
+the floor, so that a darker floor take is caught by the same check". Over MARKS 11 28feb914.
+
+WHAT WAS MEASURED (MEASURED by a scratch script on the committed pair, the method of dev/screen.py; not committed):
+- The lane's part: its dark outer edge, the whole line round the rectangle, and the line of the same dark
+  across the lane at the front (368 px of them), 8,664 px (#240812) in all, in the pair's pixels x 102 to
+  943, y 102 to 303; the pale line (3,449 px) is read only as the partner of a dark
+  pixel within 12 px. The fill, the front and the wash are not measured by the plan's screen.
+- The floor's part: the one pixel of the bare picture under each of those 8,664 px. The pair is the cut
+  x 312 to 1359, y 267 to 674 of the approved LA2 picture at its own pixels, so the edge lies on x 414 to
+  1255, y 369 to 570 of it: the open middle of the clearing, moss, earth and grey paving, no tree and no
+  ruin. Floor luminance under the edge: 0.004 to 0.958, median 0.073, 10th percentile 0.035, 90th 0.165;
+  median of the whole cut 0.069, of the middle half of the picture 0.071, of the whole picture 0.057.
+- Which of the two lines held the mark: on 80.2% of the edge the pale line is the stronger against the floor
+  (the floor is dark there), on 19.8% the dark edge is. The 10th percentile is 3.39:1, the median 4.59:1, the
+  least 3.11:1. The worst tenth lies on floor of luminance 0.109 to 0.140, the grey paving and the mist, on
+  all four sides (top 309 px, bottom 397, left 84, right 43, the line at the front 34): not on the darkest floor.
+- WHY, and what it means for a darker take: the dark edge's luminance is 0.006 and the pale line's 0.490, so
+  the dark edge gives 3:1 on any floor lighter than 0.118 and the pale line on any floor darker than 0.130;
+  the least a paired pixel can give is 3.11:1, on floor of 0.124. So with this palette a DARKER floor scores
+  higher (the pale line carries it), not lower, and no floor at all brings a paired pixel under 3:1. What a
+  floor can fail on is the pairing (at least 95% of the dark edge with a pale pixel within 12 px) and a
+  mid-dark grey floor near 0.12, which pulls the 10th percentile towards 3.11 and never under it. Land 8 for
+  comparison: floor median 0.371, the dark edge the stronger on all but 1 px, 6.27:1. STATED, not measured:
+  the two other palettes and the highlight's wider edge have other luminances and so another floor.
+- WHAT THE CHECK DID NOT CATCH, AND NOW DOES: `mark-floor --check` reads the two committed stills; a new
+  floor take was invisible to it until somebody made the pair again. screens.json now gives a pair that is no
+  still of the game its `floor` (the picture's path, its blob in git when the pair was made, the cut), and
+  tests/world/marks/screens.test.ts (1 new test) is red when (a) the picture under that path is another blob
+  in the commit the tree stands on (`git ls-tree HEAD`, which a sparse clone answers without the file; where
+  git cannot be asked the line is not held), or (b) the floors' painter answers for that land
+  (src/world/floors/index.ts `LANDS`, read, not edited): the game paints that floor now and the pair is to
+  be made again from a still of the game, as LA1's. A pair with no `floor` must be of a land in `LANDS`.
+  MEASURED red: with one hex of LA2's blob changed the test fails with the words and the `made` command; back, it passes.
+  Not caught still (STATED): a new painted floor of LA1 itself (its pair is a still of a ride on main 7fcf987;
+  it is made again with the whole proof after T31).
+
+MEASURED on this rev (the quick list): `npx tsc --noEmit` exit 0; the five paths and tests/tools/mark-floor.test.ts:
+8 files, 187 passed, 0 failed, 0 skipped; `npm run build` exit 0, 2,708 files, 69,419,188 bytes; `mark-floor
+--check` PASS 3 of 3; `npm run marks` PASS 195. No painter's code changed since MARKS 11; no whole `npm test`.
+
+NOT DONE: as MARKS 11.
+
+## MARKS 11 (Dec 3, 2026, 10:03 to 10:31 AM MT): land 2's contrast screen; the gold edge cue of an elite coming back, painted
+
+Branch `agent/world-marks`, over MARKS 10 1f811377 and the merge of origin/main 261d92f5 (5ded4c63: Addendum
+012 and T30's replays and judged rides; nothing of the marks in it). Two commits: cdecc713 (the screen) and
+the tip (the cue, this report).
+
+- LAND 2'S CONTRAST SCREEN (screens.json, tests/world/marks/screens/): the plan's screen names three lands
+  (game-plan/GAME-PLAN-settings.md l.148: "on LA1, LA8 and the land with the lowest central-floor median
+  luminance (Round 6 proof: LA2)"); land 2 was the one not in the list. Made as land 8's pair: the painter's
+  own parts for the Breaker Charge's lane of the own ride on main d2f4fe5, at half its tell, laid by
+  dev/on-floor.ts and on-floor.py on the middle of the approved floor picture of land 2
+  (references/approved/Dusk Knight - Approved - LA2 - Land 2 Blackwood Weald - 1672x941.png, the same blob as
+  round 3's clean). No still of the game: the game has no painted level of land 2.
+  MEASURED, `npm run -s mark-floor -- --check`: `PASS LA1: 3.84:1 in colour, 3.84:1 in grey; 98.6%`;
+  `PASS LA2: outer edge #240812; dark edge 8664 px, pale edge 3449 px; 10th percentile 3.39:1 in colour,
+  3.39:1 in grey (at least 3); 100.0% of the dark edge has its pale edge within 12 px (at least 95%)`;
+  `PASS LA8: 6.27:1, 6.25:1; 100.0%`; `PASS 3 pairs, 3 measured, 3 passed; 0 faults`. My dev/screen.py gives
+  the same figures for land 2. Land 2 is the nearest to the line of the three (3.39 against at least 3).
+  What a fresh eye would fault on the land 2 picture (kit/FAULTS.md's kinds; no number): the dark outer rim
+  is nearly lost in the dark floor and the mark is held by its pale line and its fill; flat code paint with a
+  hard edge on a painted floor; the fill is strong enough to hide the paving's detail on the lit half.
+- THE GOLD EDGE CUE OF AN ELITE COMING BACK (paint.ts `coming`, `COMING_LOOK = 'coming'`; numbers.ts `COMING`,
+  `spawnMarginL()`; index.ts, a sixth row `['ring', 'coming', guarded('ring', coming)]`). PICK 16
+  (game-plan/ENEMIES-bosses.md l.71 "each through the screen edge nearest where it left with an edge cue";
+  ENEMIES-elites.md l.19 "with a gold edge cue and `arrival_grace_s`"; l.18 "never danger crimson, never the
+  boss horn"; no approved picture; the lead's mail of 9:54 AM MT; F's mail of 10:21 AM MT with the item's
+  shape): the going's heads, the same gold and dark and size, pointing the way he comes (`angle`). By the
+  data's names the rules set him `spawn_ring_margin_L` and his radius beyond the edge, and the going's heads
+  reach about one and a quarter L ahead of his body's middle (my sum, not read off a picture); MEASURED by the
+  test below: at that place the going's heads lie outside the view, in part at least, through the top and
+  the left edge. So one field more was asked of F at 10:27 AM MT: `x2`, `y2` his
+  drawn place held to the view. While he is outside, the first head's hindmost paint lies on the edge he
+  comes through and all of the cue inside it; once he is in, the heads lie ahead of his body as the going's
+  (the same parts). A second place that is no edge of his (farther than `COMING.edgeReach` times the margin
+  and his radius: a list that hands none) is taken for none, so the painter is right with or without the
+  field. `going` and `coming` share one private `heads`; the going's paint is unchanged (its tests as before).
+  Steady: `t` and the moment are not read. F's answer on the field is not in yet: UNKNOWN whether it comes.
+- TESTS (marks.test.ts, 5 new, 129 in the file): the row for both forms; inside the view the same parts as
+  the going's; outside each of the four edges every corner of every line lies inside the view and the first
+  head's hindmost paint on the edge (the going's heads there lie outside through the top and the left: red
+  without the edge rule); no jump as he comes in, steady in `t` and in the moment, nothing for no radius; a
+  second place beyond the reach is none. The rows' list and the poisoned-item test hold the sixth row.
+
+MEASURED on the tip (the quick list): `npx tsc --noEmit` exit 0; the five paths: 7 files, 170 passed, 0
+failed, 0 skipped; `npx vitest run tests/scenes tests/world tests/capture`: 70 files, 69 passed, 1 failed;
+tests 826 passed, 1 failed, 4 skipped; the one is Q1's tests/world/sheets/held.test.ts l.43, "Test timed out
+in 5000ms" (Q1's mail of 10:16 AM MT: since WORLD 5 the test carries `CHECK_MS`, it comes to main with T31).
+`npm run build` exit 0, 2,708 files, 69,419,188 bytes; `mark-floor --check` PASS 3 of 3; `npm run marks`
+PASS 195 pictures.
+THE WHOLE `npm test` ON cdecc713 (the screen's commit, before the cue's code; niced, 10:06 to 10:22 AM MT,
+956 s, after the lead's fetch of the layouts: 1 was missing of 3,914): 572 files, 571 passed, 1 failed;
+tests 8,835 passed, 1 failed, 46 skipped, 14 todo. The one: held.test.ts, the same time-out. The carry test
+passed. No whole run on the tip: the cue's code is measured by the quick list above only.
+
+READ AND NOT ACTED ON: Addendum 012 names nothing of the marks (its rule 7, the hurt's outline, is "never as
+a ring on the floor": the knight's painter's). The committed replay la1-1-none-seed-0.json of main 261d92f5
+holds the same seed, data hash, inputs and step count as my own ride on d2f4fe5 (MEASURED by reading the two
+files); its checkpoints' hashes differ from the first on (the build's commit is in them: STATED from
+bots/levels-ride.ts l.381, not measured further). Q1's mail of 10:16: WORLD 7 c53cf967 holds MARKS 9 for
+t32, MARKS 10 rides WORLD 8 for t33.
+
+NOT DONE: a still of the game with the coming cue (no scene lists it yet: after F's sha on agent/scene-29, on
+a scratch merge, at the ticks after the first boss of the ride); the whole proof on the main after T31 (the
+round `boltLine` line, the square Clamp box and Fissure strip on real cards); `markOf`'s cast; the cues are
+not held against a floor by a measure of `mark-floor`'s kind; the first arrival's "gold edge arrow"
+(ENEMIES-elites.md l.18) has no item of the scene and is nobody's row yet (QUESTION in the mail).
+
+## MARKS 10 (Dec 3, 2026, 9:54 to 10:03 AM MT): no throw inside a painter of the marks stops the picture
+
+Branch `agent/world-marks`, over MARKS 9 e818fa33. The lead's order of 9:51 AM MT ("a throw in a painter
+must never stop the picture"), its second half; the first half was cured already (below).
+
+- THE THROW `The marks have no shape "entry"`, ANSWERED 9:54 AM MT, MEASURED. Who asks it: the scene's model,
+  `wallMarks`, the entry marks of a boss's call (the War Cry: where each of the called comes in, R27), a
+  `warning` item with the look `entry`. On main 7fcf9876 and on the giants' painter's 2a77aebe model.ts
+  l.1155 writes `entry` and the marks there are MARKS 5 (paint.ts l.53 throws): the fault of the lead's order
+  of 7:50 AM MT, cured in MARKS 6 23f425d0. On main d2f4fe5b the scene's stopgap writes the look `circle`
+  (model.ts l.1180) and the marks are still MARKS 5; on trial/t31 8aea6fc6 the stopgap stands (l.1200) and
+  the marks' tree is MARKS 8's (the same tree hash 6900d1eb). One scratch test over three copies of the
+  painter (warning `entry`, warning `spiral`, hazard `spiral.Heavy`): main d2f4fe5b's marks throw all three;
+  trial/t31's and MARKS 9's throw none (`entry`: its neutral cue, 27 parts, no warning; an unknown look: the
+  plain circle of the mark's size, 62 parts, said once). The scratch copies were taken away, not committed.
+- THE GUARD (index.ts `guarded(kind, painter)`, `painterFaults()`): every row this part registers (hazard,
+  warning, arena, ring/riderHit, ring/going, and the field's number and health) is registered as a painter
+  that catches any throw inside it, whatever the cause: said once by console.warn (a row and a message),
+  kept in `painterFaults`, and, for a thing the player must see (hazard, warning, arena), one line round the
+  item's place at its size in the neutral cue's dark is laid in its place. What was laid before the throw
+  stays. A painter cannot give a row back to the scene's stand-in (the seam has no way to), which is the one
+  difference from the lead's words; said in the mail of 9:54. `MARK_ROWS` holds the guarded painters; the
+  same painter gives the same guard, so a second `installMarks()` still changes nothing.
+- TESTS (marks.test.ts, 2 new, red without the guard): every row registered takes an item none of whose
+  fields can be read and does not throw (the bare painters do); a painter that throws is said once, its
+  earlier parts stay, the line is laid for hazard, warning and arena and nothing for ring, number, health;
+  a sink that throws too still gives no throw. The test of every look of the scene now also asks that the
+  guard caught nothing (a guard must hide no fault of a look). field.test.ts: the field's rows are the guarded ones.
+
+MEASURED on this rev (the quick list, NOT the whole `npm test`): `npx tsc --noEmit` exit 0; the five paths:
+7 files, 164 passed, 0 failed, 0 skipped (the marks' own 4 files: 143 passed); `npx vitest run tests/scenes
+tests/world tests/capture`: 70 files, 69 passed, 1 failed; tests 820 passed, 1 failed, 4 skipped. THE ONE:
+tests/world/sheets/held.test.ts l.43 "is named by the packer with its reason ...", "Test timed out in
+5000ms", three times of three alone on this machine at 10:00 AM MT (load 1.6 to 2.1). It is Q1's and reads
+nothing of the marks: the packer's `checkAll` over assets-src (18 parts, 1,015 frames) took 7,598 ms alone in
+node here; the same test passed at 9:30 AM MT and in the whole run that ended 9:51. `npm run build` exit 0,
+2,708 files, 69,386,813 bytes; `mark-floor --check` PASS (2 of 2; LA2 not in the list); `npm run marks` PASS 195.
+
+THE WHOLE `npm test` ON MARKS 9 e818fa33 (niced, ended 9:51 AM MT, 1,148 s): 572 files, 571 passed, 1 failed;
+tests 8,833 passed, 1 failed, 46 skipped, 14 todo. The one: tests/ui/carry.test.ts, "Test timed out in
+120000ms" (it ran 490 s). The lead's mail of 9:54: it is the partial clone's (each layout file of the commit
+is fetched alone); his fetch of the missing layouts once per clone comes before the next whole run.
+
+THE LEAD'S ANSWERS (9:54 AM MT): the painted cue rides, marked painted and not approved, on Brandon's list
+with the three faults; the cue of an elite that comes back is this part's once the scene lists it (asked of F
+at 9:57 AM MT, one line, the look `coming` my pick of the word).
+
+NOT DONE: as MARKS 9.
+
+## MARKS 9 (Dec 3, 2026, 9:13 to 9:52 AM MT): on main d2f4fe5b (T30); the contract's own wash and flashing; the gold cue of an elite going off, painted
 
 Branch `agent/world-marks`, over the merge of origin/main d2f4fe5b (23b59d23, the lead's mail of 9:13 AM MT).
 
