@@ -122,16 +122,17 @@ export function levelsCommand(m) {
 /**
  * The plan's check of record, run on a copy (M7): what the check needs is laid from the commit under
  * out/work/ (so a clone that did not check research/ out lays it too: git fetches what it lacks), the check
- * is run there with the copy as its repo, and its fresh report is read beside the kept one of the commit.
- * Nothing is written in research/ or in game-plan/.
+ * is run there with the copy as its repo, and its fresh report is read beside the build's kept one
+ * (work/gate/) and the plan's kept one of the commit (research/). Nothing is written in research/, in
+ * game-plan/ or in work/.
  * @param {string} [root] the repo
- * @returns {{ shown: string, fault: string | null, code: number | null, seconds: number, stdout: string, stderr: string, fresh: string | null, kept: string | null }}
+ * @returns {{ shown: string, fault: string | null, code: number | null, seconds: number, stdout: string, stderr: string, fresh: string | null, kept: string | null, plan: string | null }}
  */
 export function textCheckRun(root = at('.')) {
   const C = TEXT_CHECK;
   const copy = `${root}/${C.copy}`;
   const shown = `${C.words.join(' ')} in ${C.copy}/${C.folder}/`;
-  const out = { shown, fault: null, code: null, seconds: 0, stdout: '', stderr: '', fresh: null, kept: null };
+  const out = { shown, fault: null, code: null, seconds: 0, stdout: '', stderr: '', fresh: null, kept: null, plan: null };
   rmSync(copy, { recursive: true, force: true });
   mkdirSync(copy, { recursive: true });
   const archive = spawnSync('git', ['archive', '--format=tar', 'HEAD', ...C.needs], { cwd: root, maxBuffer: 1024 * 1024 * 1024 });
@@ -149,8 +150,9 @@ export function textCheckRun(root = at('.')) {
   out.stderr = run.error ? `${run.error.message}\n${run.stderr ?? ''}` : run.stderr ?? '';
   const fresh = `${copy}/${C.report}`;
   if (existsSync(fresh)) out.fresh = readFileSync(fresh, 'utf8');
-  const kept = spawnSync('git', ['show', `HEAD:${C.report}`], { cwd: root, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
-  if (kept.status === 0) out.kept = kept.stdout;
+  if (existsSync(`${root}/${C.kept}`)) out.kept = readFileSync(`${root}/${C.kept}`, 'utf8');
+  const plan = spawnSync('git', ['show', `HEAD:${C.report}`], { cwd: root, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
+  if (plan.status === 0) out.plan = plan.stdout;
   return out;
 }
 
@@ -757,7 +759,7 @@ if (two) {
     const tests = readTests({ ...m, tests: testsOfMeasure(p2.tests, 'M7'), printed: printedBy(p2.testOut, 'M7') });
     const run = textCheckRun();
     log.push(`===== ${run.shown} exit code ${run.code ?? 'none'} (${run.seconds.toFixed(1)} s), ${mt()}`, run.stdout, run.stderr);
-    const more = readTextCheck({ ...run, lastLine: lastLineOf(run.stdout, run.stderr), copy: TEXT_CHECK.copy, keptPath: TEXT_CHECK.report });
+    const more = readTextCheck({ ...run, lastLine: lastLineOf(run.stdout, run.stderr), copy: TEXT_CHECK.copy, freshPath: `${TEXT_CHECK.copy}/${TEXT_CHECK.report}`, keptPath: TEXT_CHECK.kept, planPath: TEXT_CHECK.report });
     const read = withMore(tests, more);
     say('M7', read.state, read.text);
   }

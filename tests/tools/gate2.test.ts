@@ -214,24 +214,39 @@ describe('M12, one line a seam', () => {
 
 describe('M7, the plan\'s check of record on a copy', () => {
   const C = g.TEXT_CHECK;
-  const base = { shown: 'python3 -m x', code: 0, lastLine: '', copy: C.copy, fault: null, fresh: 'a\nb\nc', kept: 'a\nb\nc', keptPath: C.report };
+  const base = { shown: 'python3 -m x', code: 0, lastLine: '', copy: C.copy, fault: null, fresh: 'a\nb\nc', freshPath: `${C.copy}/${C.report}`, kept: 'a\nb\nc', keptPath: C.kept, plan: 'a\nb\nc', planPath: C.report };
   it('runs under out/work/ and never where the planning record lies', () => {
     expect(C.copy.startsWith('out/work/')).toBe(true);
     expect(C.report.startsWith(`${C.folder}/`)).toBe(true);
     expect(C.needs.some((n) => n === 'game-plan')).toBe(true);
+    // The build's kept report is the build's own: not under research/, which the build never edits.
+    expect(C.kept.startsWith('work/gate/')).toBe(true);
+    expect(read(C.kept).length).toBeGreaterThan(0);
   });
   it('asks for exit 0, and names a fresh report that differs from the kept one without failing for it', () => {
     expect(g.readTextCheck(base)).toMatchObject({ faults: [] });
-    expect(g.readTextCheck(base).text).toContain('the fresh report equals the kept one');
+    expect(g.readTextCheck(base).text).toContain(`the fresh report equals the build's kept one (${C.kept})`);
+    expect(g.readTextCheck(base).text).toContain(`the fresh report equals the plan's kept one, which the build does not edit (${C.report})`);
+    expect(g.readTextCheck(base).text).not.toContain('to renew it');
+    // Fresh against the build's kept one: a difference is said with the copy that renews it, and fails nothing.
     const differs = g.readTextCheck({ ...base, fresh: 'a\nB\nc\nd' });
     expect(differs.faults).toEqual([]);
-    expect(differs.text).toContain('differs from the kept one');
-    expect(differs.text).toContain('in 2 lines: l.2, 4');
+    expect(differs.text).toContain(`differs from the build's kept one (${C.kept}) in 2 lines: l.2 fresh "B", kept "b"; l.4 fresh "d", kept ""`);
+    expect(differs.text).toContain(`to renew it: cp ${C.copy}/${C.report} ${C.kept}`);
+    // The plan's kept one is older than the plan: how it differs is said, it fails nothing, and no copy over it is named.
+    const older = g.readTextCheck({ ...base, plan: 'A\nb\nc' });
+    expect(older.faults).toEqual([]);
+    expect(older.text).toContain(`the fresh report equals the build's kept one`);
+    expect(older.text).toContain(`differs from the plan's kept one, which the build does not edit (${C.report}) in 1 line: l.1 fresh "a", kept "A"`);
+    expect(older.text).not.toContain('to renew it');
+    expect(g.readTextCheck({ ...base, plan: null }).text).toContain(`the plan's kept report ${C.report} is not in the commit`);
     expect(g.linesThatDiffer('a\nb', 'a\nb')).toEqual([]);
     const red = g.readTextCheck({ ...base, code: 1, lastLine: 'ERRORS: 2' });
     expect(red.faults).toEqual(['python3 -m x exit code 1 (ERRORS: 2)']);
     expect(g.readTextCheck({ ...base, fault: 'git archive exit code 128' }).faults).toHaveLength(1);
-    expect(g.readTextCheck({ ...base, kept: null }).faults).toEqual([]);
+    const none = g.readTextCheck({ ...base, kept: null });
+    expect(none.faults).toEqual([]);
+    expect(none.text).toContain(`the build's kept report ${C.kept} is not there`);
   });
   it('joins the tests\' line: red when either is red, not built while no test is the measure\'s', () => {
     const ok = { faults: [], text: 'the check' };
@@ -513,7 +528,7 @@ describe('what the plan gives the readers today', () => {
       const run = gate.textCheckRun(none);
       expect(run.fault).toContain('git archive HEAD');
       expect(run.code).toBeNull();
-      expect(g.readTextCheck({ ...run, lastLine: '', copy: g.TEXT_CHECK.copy, keptPath: g.TEXT_CHECK.report }).faults).toHaveLength(1);
+      expect(g.readTextCheck({ ...run, lastLine: '', copy: g.TEXT_CHECK.copy, keptPath: g.TEXT_CHECK.kept, planPath: g.TEXT_CHECK.report }).faults).toHaveLength(1);
     } finally {
       rmSync(none, { recursive: true, force: true });
     }

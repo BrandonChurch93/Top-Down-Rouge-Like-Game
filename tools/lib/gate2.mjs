@@ -95,10 +95,14 @@ export const TEXT_CHECK = {
   words: ['python3', '-m', 'dk.tests.check_text_real'],
   // What a copy must hold (the head of research/round7/compose/dk/tests/check_text_real.py, "What it needs").
   needs: ['research/round7/compose/dk', 'research/round7/compose/styles.json', 'research/round7/compose/fonts/Vollkorn-wght.ttf', 'research/round7/compose/fonts/NotoSans-var.ttf', 'game-plan'],
-  // The two files of the planning record it writes when it runs (its l.255 and l.289).
+  // The two files of the planning record it writes when it runs (its l.255 and l.289). Neither is the build's to
+  // edit: no file under research/ is (AGENTS.md; the lead's mail of Dec 3, 2026, 2:35 AM MT).
   report: 'research/round7/compose/list/check_text_real_output.txt',
   diff: 'research/round7/compose/list/check_text_diff.md',
   copy: 'out/work/gate/m7',
+  // The build's own kept report: the fresh report of the gate's M7 step, committed (the same mail, 2). The
+  // check's second file carries a clock and the path of the machine that ran it, and is kept by nobody (3).
+  kept: 'work/gate/m7-check_text_real_output.txt',
 };
 
 /** The lines of two texts that are not the same, by their number from 1: the first few and the count. */
@@ -113,26 +117,37 @@ export function linesThatDiffer(a, b) {
  * M7's second half: the plan's check of record, `python3 -m dk.tests.check_text_real`, exits 0.
  * PICKS (kit/07-QUALITY-BAR.md l.39, row M7: "The plan's check of record stays green ... exits 0"; the
  * manager's answer of Dec 3, 2026, 1:16 AM MT, BUILD-19, C, and the lead's pick beside it: "a copy under
- * out/work/, never a write in research/"): the check is run on a copy of what it needs, laid under out/work/
- * from the commit, since it writes two files of the planning record where it runs; an exit code other than
- * 0 reads FAIL and so does a copy that could not be laid; whether the fresh report equals the kept one is
- * said, a difference is named by its lines and is no failure by itself.
- * @param {{ shown: string, code: number | null, lastLine: string, copy: string, fault: string | null, fresh: string | null, kept: string | null, keptPath: string }} m
+ * out/work/, never a write in research/"; the lead's mail of 2:35 AM MT, 2: "The gate's line then reads two
+ * things: fresh against the build's kept one (a difference is said), and how the plan's kept one in research/
+ * differs from fresh (said, fails nothing)"): the check is run on a copy of what it needs, laid under
+ * out/work/ from the commit, since it writes two files of the planning record where it runs; an exit code
+ * other than 0 reads FAIL and so does a copy that could not be laid. The fresh report is read beside two kept
+ * ones, and neither difference is a failure by itself: the build's (work/gate/, committed) and the plan's
+ * (research/, which the build never edits). The gate writes no tracked folder (kit/05-ARCHITECTURE.md l.139),
+ * so it does not lay the build's kept report itself: the line names the copy that renews it.
+ * @param {{ shown: string, code: number | null, lastLine: string, copy: string, fault: string | null, fresh: string | null, freshPath?: string, kept: string | null, keptPath: string, plan?: string | null, planPath?: string }} m
  * @returns {{ faults: string[], text: string }}
  */
 export function readTextCheck(m) {
   if (m.fault) return { faults: [`the plan's check of record was not run: ${m.fault}`], text: `the plan's check of record (${m.shown}) was not run: ${m.fault}` };
   const faults = [];
   if (m.code !== 0) faults.push(`${m.shown} exit code ${m.code ?? 'none'}${m.lastLine ? ` (${m.lastLine})` : ''}`);
-  let beside;
-  if (m.fresh === null) beside = 'it wrote no report';
-  else if (m.kept === null) beside = `the kept report ${m.keptPath} is not in the commit, so the fresh one stands beside nothing`;
-  else if (m.fresh === m.kept) beside = `the fresh report equals the kept one (${m.keptPath})`;
+  const renew = m.freshPath ? `; to renew it: cp ${m.freshPath} ${m.keptPath}` : '';
+  // How a kept report stands beside the fresh one: the lines that differ by their number, and the first two both ways.
+  const beside = (kept, path, whose) => {
+    if (kept === m.fresh) return `the fresh report equals ${whose} (${path})`;
+    const lines = linesThatDiffer(kept, m.fresh);
+    const [was, now] = [String(kept).split('\n'), String(m.fresh).split('\n')];
+    const shown = lines.slice(0, 2).map((n) => `l.${n} fresh "${(now[n - 1] ?? '').slice(0, 90)}", kept "${(was[n - 1] ?? '').slice(0, 90)}"`).join('; ');
+    return `the fresh report differs from ${whose} (${path}) in ${plural(lines.length, 'line')}: ${shown}${lines.length > 2 ? ` and ${lines.length - 2} more` : ''} (said, no failure by itself)`;
+  };
+  const parts = [];
+  if (m.fresh === null) parts.push('it wrote no report');
   else {
-    const lines = linesThatDiffer(m.kept, m.fresh);
-    beside = `the fresh report differs from the kept one (${m.keptPath}) in ${plural(lines.length, 'line')}: l.${list(lines.map(String), 6)} (named, no failure by itself; the first: "${String(m.fresh).split('\n')[lines[0] - 1] ?? ''}" where the kept one reads "${String(m.kept).split('\n')[lines[0] - 1] ?? ''}")`;
+    parts.push(m.kept === null ? `the build's kept report ${m.keptPath} is not there, so the fresh one stands beside nothing of the build's${renew}` : `${beside(m.kept, m.keptPath, "the build's kept one")}${m.kept === m.fresh ? '' : renew}`);
+    if (m.planPath) parts.push(m.plan === null || m.plan === undefined ? `the plan's kept report ${m.planPath} is not in the commit` : `${beside(m.plan, m.planPath, "the plan's kept one, which the build does not edit")}`);
   }
-  return { faults, text: `the plan's check of record, on a copy under ${m.copy} (nothing is written in research/): ${m.shown} exit code ${m.code ?? 'none'}; ${beside}` };
+  return { faults, text: `the plan's check of record, on a copy under ${m.copy} (nothing is written in research/): ${m.shown} exit code ${m.code ?? 'none'}; ${parts.join('; ')}` };
 }
 
 /**
