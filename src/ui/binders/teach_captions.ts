@@ -9,6 +9,7 @@ import type { LayoutElement } from '../layouts';
 import { planTable } from '../../data/index';
 import type { State } from '../../sim/contract/types';
 import { ticksOf } from '../../sim/contract/ticks';
+import { bind as bindWarning, hudKeys } from './boss_warning';
 import { newAccountLessons } from './fixtures/account';
 
 export const screens = ['teach_captions'] as const;
@@ -46,6 +47,8 @@ export interface LessonFacts {
   /** Whether the rider has steered this run. Left out, it is read from the state (hasSteered) until the contract holds the tick of the first steer. */
   steered?: boolean;
 }
+/** The number of a run's first hand and of its first chest: both are counted from one (src/sim/contract/types.ts, HandOverlay.handNo; Stats.chests). */
+export const FIRST = 1;
 /** The lesson that stands now: the moment of teach_captions and the keys of its plates. */
 export interface LessonNow { moment: string; keys: string[] }
 
@@ -75,7 +78,9 @@ export function lessonNow(state: State, facts: LessonFacts): LessonNow | null {
   const overlay = run.overlay;
   if (overlay !== null) {
     if (overlay.kind === 'hand') {
-      const [first, second] = [stats.cards === 0, stats.cards === 1];
+      // The hands of a run are numbered from the first (the contract's HandOverlay.handNo).
+      const first = overlay.handNo === FIRST;
+      const second = overlay.handNo === FIRST + FIRST;
       const card = first && !seen(FIRST_CARD);
       const beside = first && (!card || facts.firstHandHoldsTools);
       const after = second && !seen(FIRST_CARD) && !facts.firstHandHoldsTools;
@@ -83,7 +88,8 @@ export function lessonNow(state: State, facts: LessonFacts): LessonNow | null {
       if (card) return { moment: HAND_MOMENTS.first, keys: tools ? [FIRST_CARD, CARD_TOOLS] : [FIRST_CARD] };
       return tools ? { moment: HAND_MOMENTS.second, keys: [CARD_TOOLS] } : null;
     }
-    if (overlay.kind === 'chest' && stats.chests <= 1) {
+    // The chest that stands open is counted at its opening (src/sim/chests/index.ts): the first is the count of one.
+    if (overlay.kind === 'chest' && stats.chests <= FIRST) {
       if (overlay.stage === 'reveal' && !seen(FIRST_CHEST)) return { moment: CHEST_MOMENTS.reveal, keys: [FIRST_CHEST] };
       if (overlay.stage === 'summary' && !seen(CHEST_COLLECT)) return { moment: CHEST_MOMENTS.summary, keys: [CHEST_COLLECT] };
     }
@@ -122,24 +128,32 @@ export function rideCaptionSeconds(): number {
 
 const PLATE = 'plate.lesson';
 const TEACH = 'run.teach.';
-/** The lesson plates of a file, each with the key of its words. */
-export function platesOf(elements: LayoutElement[]): { plate: LayoutElement; key: string }[] {
-  const out: { plate: LayoutElement; key: string }[] = [];
+/** A lesson plate of a file and the words it holds (one lesson a plate, or the first hand's two on one plate). */
+export interface LessonPlate { plate: LayoutElement; lines: LayoutElement[] }
+export function platesOf(elements: LayoutElement[]): LessonPlate[] {
+  const out: LessonPlate[] = [];
   for (const plate of each(elements)) {
     if (plate.part !== PLATE) continue;
-    const key = [...each(kids(plate))].find((k) => k.text_key?.startsWith(TEACH))?.text_key;
-    if (key !== undefined) out.push({ plate, key });
+    const lines = [...each(kids(plate))].filter((k) => k.text_key?.startsWith(TEACH) === true);
+    if (lines.length > 0) out.push({ plate, lines });
   }
   return out;
 }
-/** Whether a file holds the plate of a lesson. */
-export const holdsLesson = (elements: LayoutElement[], key: string): boolean => platesOf(elements).some((p) => p.key === key);
+/** The keys of the lessons a file holds. */
+export const lessonsOf = (elements: LayoutElement[]): string[] => platesOf(elements).flatMap((p) => p.lines.map((l) => l.text_key!));
+/** Whether a file holds the words of a lesson. */
+export const holdsLesson = (elements: LayoutElement[], key: string): boolean => lessonsOf(elements).includes(key);
 
-/** Show the plates of the lessons due and hide every other plate of the file. */
+/** Show the words of the lessons due, on their plates, and hide every other lesson of the file. */
 export function show(elements: LayoutElement[], due: LessonNow | null): void {
-  for (const { plate, key } of platesOf(elements)) {
-    if (due !== null && due.keys.includes(key)) delete plate.hidden;
-    else plate.hidden = true;
+  for (const { plate, lines } of platesOf(elements)) {
+    let any = false;
+    for (const line of lines) {
+      const on = due !== null && due.keys.includes(line.text_key!);
+      if (on) delete line.hidden; else line.hidden = true;
+      any ||= on;
+    }
+    if (any) delete plate.hidden; else plate.hidden = true;
   }
 }
 
@@ -152,9 +166,16 @@ export const shownFacts = (elements: LayoutElement[]): LessonFacts => ({
   seen: newAccountLessons(), device: 'touch', paletteDefault: true, firstHandHoldsTools: holdsLesson(elements, CARD_TOOLS),
 });
 
-/** Over a run: the run's own readings and the plates due. With no run (a moment opened by itself) the file stands as composed. */
+/**
+ * Over a run: the run's own readings, the warning's own words while a boss's warning stands (the ground's
+ * binder, src/ui/binders/boss_warning.ts), and the lessons due. With no run (a moment opened by itself) the
+ * file stands as composed. The hand and the chest a moment is composed over stay as the file has them: on a
+ * run they are the screens level_up and chest, and the plate is laid over them by the app (lessonNow, show).
+ */
 export const bind: Binder = (elements, ctx) => {
-  if (ctx.state === null) return;
-  bindHud(elements, ctx.state);
-  show(elements, lessonNow(ctx.state, shownFacts(elements)));
+  const { state } = ctx;
+  if (state === null) return;
+  if (state.boss !== null && state.boss.stage === 'warning') bindWarning(elements, ctx);
+  else { hudKeys(elements); bindHud(elements, state); }
+  show(elements, lessonNow(state, shownFacts(elements)));
 };
