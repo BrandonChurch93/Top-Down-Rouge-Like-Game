@@ -7,10 +7,12 @@
 // describes), to prove the answers are played.
 import { describe, expect, it } from 'vitest';
 import { TAU } from '../../../src/core/math';
+import { addHazard, solidCircle } from '../../../src/sim/contract/index';
 import type { Vec } from '../../../src/sim/contract/index';
 import { runner, runnerOwn } from '../../../src/sim/boss/runner';
 import type { RunnerKit } from '../../../src/sim/boss/runner';
 import { BRAMBLE_CUTOFF_KEY, brambleCutoff, cutoffOwn } from '../../../src/sim/boss/runner-la2';
+import type { CutoffGiven } from '../../../src/sim/boss/runner-la2';
 import { NEAR, at, fightOf, rideTo, roleFixture, standing, until } from './role-helpers';
 import type { RoleFixture } from './role-helpers';
 
@@ -24,14 +26,22 @@ const QUARTER = TAU / 4;
  * no name; told to the roles' owner): the role is the same in every land, so the signature is proven on the
  * land the fixture has, and its own land is proven apart.
  */
-const here = () => ({ ...brambleCutoff(), land: fightOf('Runner', false).land });
+const here = (given: CutoffGiven = {}) => ({ ...brambleCutoff(given), land: fightOf('Runner', false).land });
+const DATA = roleFixture((frame) => runner(frame, []), 'Runner', false).data;
+/**
+ * The stand-ins for the card's two numbers with no name in the data on this tree (LA2 l.168 "(2.4 L)",
+ * "within 0.58 L"; the signature's head, NOT YET): each a length of the data by its own name, so that no
+ * number of the game is typed here. They go when DV16's names are on main.
+ */
+const GIVEN: Required<CutoffGiven> = { reachL: DATA.number('hart.cutoff.range_L'), clearL: DATA.number('way_out_clear_L') / 2 };
+const far = (a: Vec, b: Vec) => Math.hypot(a.x - b.x, a.y - b.y);
 
 /**
  * The Hart on its chase line: a share of the ring's radius out from the middle (round the ring by `round`),
  * heading along the wall, a quarter turn on. The rider at the ring's middle, the inside of its bend.
  */
-function hart(strong = false, round = 0, out = 1 / 2) {
-  const sign = here();
+function hart(strong = false, round = 0, out = 1 / 2, given: CutoffGiven = {}) {
+  const sign = here(given);
   const f: F = roleFixture((frame) => runner(frame, [sign]), 'Runner', strong);
   f.answer = () => true;
   const ring = f.fight.ring!;
@@ -70,6 +80,13 @@ function hart(strong = false, round = 0, out = 1 / 2) {
     inward,
     spill: (r: SeedRing[] = rings()) => seams.spill!(f.state, f.ctx, f.fight, f.body, r, tellS),
     hit: () => seams.hit!(f.state, f.ctx, f.fight, f.body, f.body.maxHp, null),
+    /** The clear disk round the row's end by the Hart: on the row's line, its rim on that disc's rim. */
+    gapByHart: (): Vec => {
+      const first = rings()[0]!;
+      return at(first, runnerOwn(f.fight).head, first.r + n(f, 'way_out_clear_L') / 2);
+    },
+    /** A place on the outer side of the wall: off the gap, away from the ring's middle. */
+    outerOf: (gap: Vec, away: number): Vec => at(gap, runnerOwn(f.fight).head - inward(), away),
     /** The wall is live: the clock at the tick its tell ends. */
     live: () => {
       f.state.clock.tick = cutoffOwn(f.fight).from;
@@ -142,7 +159,126 @@ describe('Bramble Cutoff, Happens (LA2 l.168)', () => {
     expect(h.spill()).toBeNull();
   });
 
-  it.todo('the gap within the rider\'s reach in the tell makes a link legal from the far side of the wall: the card\'s 2.4 L has no name in the data (LA2 l.168)');
+  // The first case (l.168; the manager's mail BUILD-22, Dec 3, 2026, 3:39 AM MT): the gap.
+  it('the inside end is the row\'s end nearer the ring\'s middle: by the Hart on its chase line, the far end when it heads for the wall', () => {
+    const along = hart();
+    const rings = along.rings();
+    expect(far(rings[0]!, along.ring)).toBeLessThan(far(rings[rings.length - 1]!, along.ring));
+    expect(along.spill(rings)).not.toBeNull();
+    expect(cutoffOwn(along.f.fight).end).toEqual({ x: rings[0]!.x, y: rings[0]!.y });
+    const gap = cutoffOwn(along.f.fight).gap!;
+    expect(far(gap, along.gapByHart())).toBeLessThan(NEAR);
+    // Heading for the wall, a quarter of a quarter turn off the line through the ring's middle: the far end is
+    // the nearer. The rider at the ring's middle is on the Hart's side.
+    const out = hart();
+    runnerOwn(out.f.fight).head = QUARTER / 4;
+    const back = out.rings();
+    const last = back[back.length - 1]!;
+    expect(far(last, out.ring)).toBeLessThan(far(back[0]!, out.ring));
+    expect(out.spill(back)).not.toBeNull();
+    expect(cutoffOwn(out.f.fight).end).toEqual({ x: last.x, y: last.y });
+    const round = at(last, runnerOwn(out.f.fight).head, -(last.r + n(out.f, 'way_out_clear_L') / 2));
+    expect(far(cutoffOwn(out.f.fight).gap!, round)).toBeLessThan(NEAR);
+  });
+
+  it('a rider on the outer side: a link when the clear disk round the inside end is within his reach in the tell, none a hair beyond', () => {
+    const h = hart(false, 0, 1 / 2, GIVEN);
+    rideTo(h.f, h.outerOf(h.gapByHart(), GIVEN.reachL - NEAR));
+    expect(h.spill()).toEqual({ neutral: true, solidS: n(h.f, 'hart.bramble.life_s') });
+    rideTo(h.f, h.outerOf(h.gapByHart(), GIVEN.reachL + NEAR));
+    expect(h.spill()).toBeNull();
+  });
+
+  it('with no reach handed in, a rider on the outer side makes no link, however near the gap', () => {
+    const h = hart();
+    rideTo(h.f, h.outerOf(h.gapByHart(), n(h.f, 'rider_body_radius_L')));
+    expect(h.spill()).toBeNull();
+  });
+
+  it('the gap is way_out_clear_L clear of the ring\'s wall: a disk that passes it is no gap, and only the rider on the Hart\'s side links', () => {
+    const half = DATA.number('way_out_clear_L') / 2;
+    const ring = hart().ring;
+    // The Hart so near the wall that the clear disk round the end by it passes the wall by half its half.
+    const h = hart(false, 0, (ring.r - half / 2) / ring.r, GIVEN);
+    const rings = h.rings(1);
+    expect(far(h.gapByHart(), ring) + half).toBeGreaterThan(ring.r);
+    rideTo(h.f, h.outerOf(h.gapByHart(), GIVEN.reachL / 2));
+    expect(h.spill(rings)).toBeNull();
+    rideTo(h.f, { x: ring.x, y: ring.y });
+    expect(h.spill(rings)).not.toBeNull();
+    expect(cutoffOwn(h.f.fight).gap).toBeNull();
+    expect(cutoffOwn(h.f.fight).end).toEqual({ x: rings[0]!.x, y: rings[0]!.y });
+  });
+
+  it('the gap is way_out_clear_L clear of any other solid: a prop in the disk shuts it, one a hair clear of it does not', () => {
+    const half = DATA.number('way_out_clear_L') / 2;
+    for (const [off, links] of [[-NEAR, false], [NEAR, true]] as const) {
+      const h = hart(false, 0, 1 / 2, GIVEN);
+      const gap = h.gapByHart();
+      // A prop toward the ring's middle from the gap, its edge `off` from the disk's.
+      const prop = at(gap, runnerOwn(h.f.fight).head + h.inward(), half + half + off);
+      h.f.state.field.solids = [{ id: 1, class: 'small', shape: solidCircle(prop.x, prop.y, half) }];
+      rideTo(h.f, h.outerOf(gap, GIVEN.reachL / 2));
+      expect(h.spill() !== null, `the prop's edge ${off} from the disk's`).toBe(links);
+    }
+  });
+
+  it('the gap is way_out_solid_L clear of any danger mark: the disk\'s middle keeps that less its half from a mark not spent', () => {
+    const half = DATA.number('way_out_clear_L') / 2;
+    const keep = DATA.number('way_out_solid_L') - half;
+    for (const [off, phase, links] of [[-NEAR, 'live', false], [-NEAR, 'tell', false], [NEAR, 'live', true], [-NEAR, 'spent', true]] as const) {
+      const h = hart(false, 0, 1 / 2, GIVEN);
+      const gap = h.gapByHart();
+      const mark = at(gap, runnerOwn(h.f.fight).head + h.inward(), keep + half + off);
+      addHazard(h.f.state, { ownerId: h.f.body.id, owner: 'boss', attack: 'caltrop', class: 'Graze', phase, shape: { kind: 'circle', x: mark.x, y: mark.y, r: half }, liveAt: 0, endAt: h.f.ctx.ticks(n(h.f, 'hart.bramble.life_s')), once: false, own: {} });
+      rideTo(h.f, h.outerOf(gap, GIVEN.reachL / 2));
+      expect(h.spill() !== null, `a ${phase} mark's edge ${off} from the keep`).toBe(links);
+    }
+  });
+
+  it('a mark that is no circle is taken as the circle that holds it whole: a lane or a ring whose reach comes within the keep shuts the gap', () => {
+    const half = DATA.number('way_out_clear_L') / 2;
+    const keep = DATA.number('way_out_solid_L') - half;
+    for (const kind of ['capsule', 'ring', 'sector'] as const) {
+      for (const [off, links] of [[-NEAR, false], [NEAR, true]] as const) {
+        const h = hart(false, 0, 1 / 2, GIVEN);
+        const gap = h.gapByHart();
+        const turn = runnerOwn(h.f.fight).head + h.inward();
+        const mid = at(gap, turn, keep + half + off);
+        const shape = kind === 'capsule'
+          ? (() => {
+              const a = at(mid, turn + QUARTER, half / 2);
+              const b = at(mid, turn - QUARTER, half / 2);
+              return { kind, x0: a.x, y0: a.y, x1: b.x, y1: b.y, r: half / 2 } as const;
+            })()
+          : kind === 'ring'
+            ? ({ kind, x: mid.x, y: mid.y, rInner: half / 2, rOuter: half } as const)
+            : ({ kind, x: mid.x, y: mid.y, rInner: 0, rOuter: half, dir: turn, halfAngle: QUARTER / 2 } as const);
+        addHazard(h.f.state, { ownerId: h.f.body.id, owner: 'boss', attack: 'caltrop', class: 'Graze', phase: 'live', shape, liveAt: 0, endAt: 1, once: false, own: {} });
+        rideTo(h.f, h.outerOf(gap, GIVEN.reachL / 2));
+        expect(h.spill() !== null, `a ${kind} whose reach is ${off} from the keep`).toBe(links);
+      }
+    }
+  });
+
+  it('the reach is a straight ride no solid stands in: a prop across the line to the gap makes no link', () => {
+    const h = hart(false, 0, 1 / 2, GIVEN);
+    const gap = h.gapByHart();
+    const from = h.outerOf(gap, GIVEN.reachL - NEAR);
+    rideTo(h.f, from);
+    expect(h.spill()).not.toBeNull();
+    // A prop on the line, as far from the disk's edge as from his own.
+    const half = DATA.number('way_out_clear_L') / 2;
+    const knight = n(h.f, 'rider_body_radius_L');
+    const room = far(from, gap) - half - knight;
+    const prop = h.outerOf(gap, half + room / 2);
+    h.f.state.field.solids = [{ id: 1, class: 'small', shape: solidCircle(prop.x, prop.y, room / 4) }];
+    expect(h.spill()).toBeNull();
+  });
+
+  it.todo('the reach and the clear by their own names, hart.bramble.reach_L and hart.bramble.clear_L: no such name in the data on this tree (LA2 l.168, l.170; DV16)');
+
+  it.todo('a ring that lies across the ring\'s wall with its middle beyond it is laid up to the wall and is solid (the manager\'s mail BUILD-22, Dec 3, 2026, 3:39 AM MT): the role lays no such ring (runner.ts, startCaltrop; asked of J2)');
 });
 
 describe('Bramble Cutoff, Can do (LA2 l.169)', () => {
@@ -215,7 +351,7 @@ describe('Bramble Cutoff, Can do (LA2 l.169)', () => {
     h.hit();
     const kept = h.f.fight.own[BRAMBLE_CUTOFF_KEY];
     expect(JSON.parse(JSON.stringify(kept))).toEqual(kept);
-    expect(Object.keys(kept as object).sort()).toEqual(['from', 'hinge', 'until']);
+    expect(Object.keys(kept as object).sort()).toEqual(['end', 'from', 'gap', 'hinge', 'until']);
   });
 });
 
@@ -233,9 +369,25 @@ describe('Bramble Cutoff, Never (LA2 l.170)', () => {
     }
   });
 
-  it.todo('never a solid disc within 0.58 L of his body\'s edge when the tell starts: the card\'s 0.58 L has no name in the data (LA2 l.168, l.170)');
+  it('never a solid disc within the card\'s clear of his body\'s edge when the tell starts: a disc a hair nearer makes no link, one a hair farther does', () => {
+    const h = hart(false, 0, 1 / 2, GIVEN);
+    const rings = h.rings();
+    const head = runnerOwn(h.f.fight).head;
+    const knight = n(h.f, 'rider_body_radius_L');
+    for (const ring of rings) {
+      rideTo(h.f, at(ring, head + h.inward(), ring.r + knight + GIVEN.clearL - NEAR));
+      expect(h.spill(rings)).toBeNull();
+      rideTo(h.f, at(ring, head + h.inward(), ring.r + knight + GIVEN.clearL + NEAR));
+      expect(h.spill(rings)).not.toBeNull();
+    }
+  });
 
-  it.todo('never in the only exit: the gap on the inside of the bend, way_out_clear_L clear of a solid and way_out_solid_L clear of a danger mark; the card names no place of the gap (LA2 l.168, asked of the lead)');
+  it('never in the only exit: a rider on the outer side whose gap is out of reach, shut by the wall, a prop or a mark gets no wall at all', () => {
+    const h = hart(false, 0, 1 / 2, GIVEN);
+    rideTo(h.f, h.outerOf(h.gapByHart(), GIVEN.reachL + NEAR));
+    expect(h.spill()).toBeNull();
+    expect(cutoffOwn(h.f.fight)).toEqual({ from: 0, until: 0, hinge: false, end: null, gap: null });
+  });
 
   it('"no chase signature window can delay LR32\'s escape": leaving for the gate it makes no link and its hinge earns nothing', () => {
     const h = linked();

@@ -31,22 +31,31 @@
 //
 // Every number is read by its name from src/data/. No number of the game is typed here.
 //
+// THE GAP (l.168; the manager's mail BUILD-22, Dec 3, 2026, 3:39 AM MT, his readings, built as HIS RULING):
+// - the inside end is the end of the row nearer the ring's centre (a row both of whose ends lie as near: the
+//   end by the Hart);
+// - the Hart's side is the side of the row's line on which the ring's centre lies;
+// - a link is legal for a rider on the outer side when a clear disk `way_out_clear_L` across fits round that
+//   end within his reach in the tell (the card's 2.4 L).
+// The signature keeps the inside end and the gap's place in its state (`end`, `gap`): where l.167's pale
+// arrow is to be drawn, from the end's disc to the gap. It draws nothing itself and sends no sound.
+//
 // NOT YET:
-// - The gap and the reach to it (l.168 "Keep a gap on the inside of the Hart's bend (`EscapeGap` ...)", "A
-//   link is legal only when that gap is within the rider's reach in the 0.9 s tell (2.4 L) or he is already
-//   on the Hart's side of the wall"): the 2.4 L has no name in src/data (its line went to the data agent),
-//   and the card names no place of the gap (asked of the lead: a straight wall behind a body that rides
-//   along the ring wall ends on the ring wall at both ends). Until both are settled a link is made only for
-//   a rider already on the Hart's side of the wall: the reading that can never shut him in, since the wall
-//   then parts him from nothing but the strip behind it.
-// - "within 0.58 L of his body's edge" (l.168, l.170): no name in src/data (its line went to the data
-//   agent). A disc under the knight's body makes no link; the 0.58 L beyond it is off.
+// - The card's 2.4 L (l.168) and 0.58 L (l.168, l.170) have no name in src/data on this tree (DV16 names
+//   them `hart.bramble.reach_L` and `hart.bramble.clear_L`; read by name once DV16 is on main). Until then
+//   both are handed in (`given`): with no reach handed in a rider on the outer side makes no link, the
+//   reading that can never shut him in; with no clear handed in a disc under the knight's body makes no
+//   link and the 0.58 L beyond it is off.
 //
 // WAITS:
 // - A ring as a solid to both riders (l.168): the role keeps the wall in its bag (`solids`); the contract's
 //   solids are the field's alone (CONTRACT 2), so the wall stops nobody until CONTRACT 3 (runner.ts).
 // - The place of a hit (the role's `hit` is told the damage, not where the blow fell): see the PICK at `hit`.
-import type { BossFight, Json, Tick, Vec } from '../contract/index';
+// - A ring that lies across the ring's wall with its middle beyond it (the manager's mail BUILD-22: "laid up
+//   to the wall and is solid, not dropped whole"): the role lays no ring whose middle lies beyond the wall
+//   (runner.ts, startCaltrop; asked of J2). A ring whose middle is inside is laid whole and is solid.
+import { firstHit, placeFree, solidsOf } from '../contract/index';
+import type { BossFight, Ctx, Json, Shape, State, Tick, Vec } from '../contract/index';
 import { dist, laySignOwn, signOwn, unitOf } from './role';
 import type { Signature } from './role';
 import { runnerOwn } from './runner';
@@ -61,6 +70,18 @@ export type CutoffOwn = {
   until: Tick;
   /** The hinge of this link has been hit. */
   hinge: boolean;
+  /** The middle of the disc at the wall's inside end, where l.167's arrow starts; null before the first link. */
+  end: { x: number; y: number } | null;
+  /** The middle of the clear disk that fits round that end, the gap; null where none fits. */
+  gap: { x: number; y: number } | null;
+};
+
+/** What the card writes with no name in the data on this tree (NOT YET, above). */
+export type CutoffGiven = {
+  /** The rider's reach in the tell (l.168 "(2.4 L)"), in L. */
+  reachL?: number;
+  /** How far from his body's edge no disc is laid (l.168, l.170 "within 0.58 L"), in L. */
+  clearL?: number;
 };
 
 export function cutoffOwn(fight: BossFight): CutoffOwn {
@@ -73,8 +94,56 @@ function sideOf(a: Vec, b: Vec, p: Vec): number {
   return cross > 0 ? 1 : cross < 0 ? -1 : 0;
 }
 
+/** The round reach of a mark from its middle: a circle that holds the whole shape. */
+function reachOf(shape: Shape): { at: Vec; r: number } {
+  if (shape.kind === 'circle') return { at: { x: shape.x, y: shape.y }, r: shape.r };
+  if (shape.kind === 'capsule') {
+    const a = { x: shape.x0, y: shape.y0 };
+    const b = { x: shape.x1, y: shape.y1 };
+    return { at: { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }, r: dist(a, b) / 2 + shape.r };
+  }
+  return { at: { x: shape.x, y: shape.y }, r: shape.rOuter };
+}
+
+/**
+ * The wall's inside end and the gap round it (THE GAP, above; l.168 "`way_out_clear_L` = 1.16 L or more clear
+ * of any other solid, `way_out_solid_L` = 1.63 L or more clear of any danger mark").
+ * PICK (the ruling's "fits round that end" names no place): the clear disk lies on the row's line, past the
+ * inside end, its rim on the end disc's rim: the nearest place a rider rounds the end by.
+ * PICK (l.168 "clear of any other solid"): the ring's wall and the solids of the state's list. The Hart's
+ * own body is not counted: "it continues its normal outside chase line" (l.168), and has ridden off the
+ * place by the tell's end.
+ * PICK (l.168 "clear of any danger mark"): the disk's middle keeps `way_out_solid_L` less half the disk
+ * from every hazard not spent (the plan's own sum, ENEMIES-bosses.md l.144), each hazard taken as the circle
+ * that holds it whole: a mark that is no circle can only shut a link out, never let one in.
+ */
+function gapOf(state: State, ctx: Ctx, fight: BossFight, hart: Vec, rings: { x: number; y: number; r: number }[]): { end: Vec; gap: Vec | null } {
+  const ring = fight.ring!;
+  const first = rings[0]!;
+  const last = rings[rings.length - 1]!;
+  // The row's line, from its first disc on to the Hart: asked only of a row that has a side, so never of a
+  // first disc at the Hart's own middle.
+  const far = dist(first, hart);
+  const byHart = dist(first, ring) <= dist(last, ring);
+  const end = byHart ? first : last;
+  const way = byHart ? 1 : -1;
+  const half = ctx.data.number('way_out_clear_L') / 2;
+  const away = (end.r + half) * way;
+  const gap = { x: end.x + ((hart.x - first.x) / far) * away, y: end.y + ((hart.y - first.y) / far) * away };
+  const at = { x: end.x, y: end.y };
+  if (dist(gap, ring) + half > ring.r) return { end: at, gap: null };
+  if (!placeFree(solidsOf(state), gap.x, gap.y, half)) return { end: at, gap: null };
+  const keep = ctx.data.number('way_out_solid_L') - half;
+  for (const hazard of state.hazards) {
+    if (hazard.phase === 'spent') continue;
+    const mark = reachOf(hazard.shape);
+    if (dist(gap, mark.at) - mark.r < keep) return { end: at, gap: null };
+  }
+  return { end: at, gap };
+}
+
 /** Bramble Cutoff, for the Runner's role: `runner(frame, [brambleCutoff()])`. */
-export function brambleCutoff(): Signature<RunnerSeams> {
+export function brambleCutoff(given: CutoffGiven = {}): Signature<RunnerSeams> {
   return {
     land: 2,
     role: 'Runner',
@@ -82,7 +151,7 @@ export function brambleCutoff(): Signature<RunnerSeams> {
     key: BRAMBLE_CUTOFF_KEY,
     seams: {
       begin(_state, _ctx, fight) {
-        const own: CutoffOwn & Record<string, Json> = { from: 0, until: 0, hinge: false };
+        const own: CutoffOwn & Record<string, Json> = { from: 0, until: 0, hinge: false, end: null, gap: null };
         laySignOwn(fight, BRAMBLE_CUTOFF_KEY, own);
       },
 
@@ -92,10 +161,11 @@ export function brambleCutoff(): Signature<RunnerSeams> {
        * lies beyond the ring wall): the wall is the rings R1 lays. On its chase line along the ring wall a
        * straight line of five behind it leaves the ring, so a wall of fewer discs ends at the ring wall; a
        * link that asked for all five would never be made there.
-       * PICK (l.168 "the inside of the Hart's bend", "the Hart's side of the wall" name no side): it flees
-       * "curving along the inside of the ring wall" (ENEMIES-bosses.md l.541), so its bend's inside, and the
-       * side it rides round to, is the side of the wall's line the ring's middle lies on. A wall whose line
-       * runs through the ring's middle has no inside: no link.
+       * HIS RULING (THE GAP, above): the Hart's side is the side of the row's line the ring's centre lies on.
+       * A wall whose line runs through the ring's middle has no such side: no link (PICK, the ruling names
+       * no case for it).
+       * PICK (the first case, "within his 2.4 L"): from his middle to the middle of the clear disk, by a
+       * straight line no solid of the state's list stands in (the rings are not solid in the tell).
        */
       spill(state, ctx, fight, body, rings, tellS) {
         const own = cutoffOwn(fight);
@@ -107,15 +177,24 @@ export function brambleCutoff(): Signature<RunnerSeams> {
         const inside = sideOf(first, body.pos, ring);
         if (inside === 0) return null;
         const rider = state.rider.pos;
-        // NOT YET (above): the gap and the reach to it; only the rider on the Hart's side makes a link.
-        if (sideOf(first, body.pos, rider) !== inside) return null;
-        // No disc under the knight (l.168, l.170). NOT YET (above): the 0.58 L beyond his body's edge.
         const knight = ctx.data.number('rider_body_radius_L');
-        if (rings.some((r) => dist(r, rider) < r.r + knight)) return null;
+        const round = gapOf(state, ctx, fight, body.pos, rings);
+        if (sideOf(first, body.pos, rider) !== inside) {
+          // The first case (l.168): the gap within his reach in the tell.
+          const reach = given.reachL ?? null;
+          if (reach === null || !round.gap) return null;
+          if (dist(rider, round.gap) > reach) return null;
+          if (firstHit(solidsOf(state), rider.x, rider.y, round.gap.x, round.gap.y, knight)) return null;
+        }
+        // No disc under the knight, or within the card's clear of his body's edge (l.168, l.170).
+        const clear = given.clearL ?? 0;
+        if (rings.some((r) => dist(r, rider) < r.r + knight + clear)) return null;
         const life = ctx.data.number('hart.bramble.life_s');
         own.from = state.clock.tick + ctx.ticks(tellS);
         own.until = own.from + ctx.ticks(life);
         own.hinge = false;
+        own.end = round.end;
+        own.gap = round.gap;
         return { neutral: true, solidS: life };
       },
 
