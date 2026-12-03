@@ -3,6 +3,67 @@
 Every claim is MEASURED (run by F: the command and the number), STATED (read, not run) or UNKNOWN.
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
+## SCENE 23: R36, the going's gold cue as an item of its own; propsInView; the wind-up's share and curve from the data (written Dec 3, 6:34 AM MT)
+
+Branch `agent/scene-23`, on SCENE 22 3d797b09: two commits (8337de93, e68b62a2) and this report. Outside my
+folders: `src/contracts/world.ts`, lent for R36's row (the lead's mail of 4:31 AM): the words of the look
+`going` on the kind `ring`; no type changed. `src/data/MANIFEST.json` not moved. Main in the tree: b636686e.
+
+What it holds:
+
+- R36 (kit/REQUESTS.md; asked by the marks' painter): the gold cue of an elite going off at a boss's warning
+  is an item of its own: kind `ring`, look `going` (kinds.ts, RING_GOING), `id` the elite's, `form` his form
+  (elite, namedElite), `x`, `y` his shown place in the same picture, `size` his radius, `angle` the way he
+  goes, `facing` his, `t` the share of his going spent (between two ticks too), `flags` 0. One for each
+  going elite the picture lists, and none else. The body's row lays no cue any more, over a stand-in or
+  over a painted body; a painter named for (`ring`, `going`) takes the cue whole.
+  - Where it lies (PICK): among the scene's own marks, where its kind lies: over the bodies, the health
+    marks, the knight, the shots and the weapons' shapes, under the marks that began in play and the
+    numbers. Before this rev the two gold points were parts of the body's item, under the living bodies.
+  - The stand-in's id `level.elite.going` is the ring row's now (and the body's row's, for his unpainted
+    body): it leaves the list when (`ring`, `going`) has a painter for both forms and the body's row is
+    painted whole.
+- `propsInView` (WORLD 3, on main): prop-sounds.ts asks src/world/index.ts `propsInView(view)` once a tick
+  of the rules, with the rules' view, where no source of the scene's own is named (`setPropSource`, kept
+  for a proof page and the tests). The feeds answer only while their pack stands, so no prop sounds that is
+  not drawn. The scene says itself which are in view, as before.
+- The wind-up of a stand-in (DV17, on main): the share the wound-up pose is reached at is
+  `settingNumber('tell_last_key_share')`, and the travel to it is the plan's curve of the travel into the
+  last key (`proseNumber('tell_last_key_curve_x1' ... 'y2')`, kinds.ts, lastKeyTravel), in the place of the
+  constant 0.8 and of a plain ease-out. One PICK less (the constant), one re-worded (a stand-in has no
+  keys: its one travel is read as the travel into the last key).
+
+MEASURED:
+
+- `npx vitest run tests/scenes/level tests/no-clock.test.ts`: 26 files passed, 0 failed; 176 tests passed, 0
+  failed, 0 skipped. `npx tsc --noEmit`: no line. `node pipeline/parts.mjs --check`: PASS. No whole
+  `npm test`, no build: NOT RUN.
+- Controls, red and restored (`cmp`): 7. R36, by going.test.ts and seam.test.ts: `t` by the tick alone; the
+  cue at his place of the tick and not of the picture (not red at first: the test read it in his halt,
+  where he stands; mended, then red); the cue over the body still (2 tests); the going's id never dropped.
+  propsInView, by prop-feed.test.ts: the world's feed not asked (2 tests). The wind-up, by wind-up.test.ts:
+  the plain ease-out in the curve's place; another share (3 tests).
+- Still: `node src/scenes/level/dev/still.mjs --going --windows wide`, going-wide-2-third (sha256 first 12
+  ed12254c3131, the same bytes on a second run after the last commit; the demo state, no ride): three
+  elites going, one to the left, one to the right, one down, each with two gold points ahead of him the
+  way he goes; the one at the bottom edge is half out and his points are past the edge. Faults: stand-in
+  bodies and points; the demo's other marks crowd the picture. Whether a pixel moved against SCENE 22 by
+  the cue's new layer: NOT MEASURED (in this still no body lies over a cue).
+
+PICKS: 59 by `node tools/picks.mjs` (59 before: one new, one gone).
+
+- New: src/scenes/level/model.ts, the layer of the going's cue (ENEMIES-elites.md l.19 names none).
+- Gone: kinds.ts, WIND_REACHED_SHARE (the data holds it).
+
+NOT DONE:
+
+- R36's row in the kit stays open until the marks' painter paints the cue (told it by mail, 6:27 AM).
+- DV18's two words (not on main: origin/main is b636686e); `veteran` without `?` (WORLD 4 not on main);
+  Enemy.facing (O59, after D's fill).
+- The picture of the faint ring near a prop with the camera's aim marked (owed since SCENE 18): not made.
+- propsInView against a real pack in a browser: NOT RUN (the test replaces the loader, as the world's own
+  test does); no pack on main names a feed that I found (STATED, `rg feedProps src/world`: the door alone).
+
 ## SCENE 22: main b636686e merged; R28, the cap of the washes of marks that lie over each other (written Dec 3, 6:23 AM MT)
 
 Branch `agent/scene-22`, on SCENE 21 510fd482: the merge of main b636686e (ee0cd4c1) and one commit. Outside
