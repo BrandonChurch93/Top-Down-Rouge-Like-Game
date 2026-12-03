@@ -30,15 +30,12 @@ Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/
 ### MEASURED
 
 - `npx vitest run tests/ui/binders/credits.test.ts tests/ui/binders/resume_panel.test.ts`: 2 files, 15 passed.
-- Whole `npm test`, `npx tsc --noEmit`, `npm run build`: see the mail of the rev (the counts are read at the
-  mail, on the rev's head).
-- RED, and not mine to mend: 5 tests of `tests/ui/carry.test.ts` and `tests/ui/carry-screen.test.ts`. The carry
-  frame takes every moment as four families by three text sizes; the source holds these moments in fewer:
-  - `resume_panel`: `over_title` (upright phone only), `tile_name` (sideways phone only)
-  - `codex_armoury`: `focus_tab` (computer and upright phone only)
-  - `codex_achievements`: `list_scrolled` (upright phone and sideways phone only)
-  - `kit_swatch`: `swatch` (computer only); `app_icon`: `icon` (computer only)
-  Mailed to G at 12:50 AM MT with my pick: the list's `files` is the truth.
+- On 9f7e580 (holds origin/agent/screens 574e4f5c): whole `npm test` 166 files, 2252 passed, 0 failed,
+  31 skipped; `npx tsc --noEmit` exit 0; `npm run build` exit 0.
+- The carry frame took every moment as four families by three text sizes; five of my screens hold a moment in
+  fewer (`resume_panel` over_title and tile_name, `codex_armoury` focus_tab, `codex_achievements` list_scrolled,
+  `kit_swatch` swatch, `app_icon` icon). G mended the frame twice on my mails (6b372530: the list's files are
+  the truth; 574e4f5c: one `git cat-file --batch`, the test's own patience). Both are merged; nothing is red.
 - Stills: `node tests/ui/stills/screens3.mjs credits resume_panel` wrote 38 PNGs to
   `out/work/stills/screens-3/<screen>/<moment>_<window>.png` (credits 16, resume_panel 22; `out/work` is not
   committed). A still is the file as carried, at Text size 100%. For both screens the test proves the bound
