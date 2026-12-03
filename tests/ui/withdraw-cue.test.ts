@@ -4,7 +4,7 @@
 import { describe, expect, it } from 'vitest';
 import showcase from '../../config/showcase.json';
 import type { Enemy, State } from '../../src/sim/contract/index';
-import { bossMarkerForm, CHEVRON_SOURCE, ELITE_MARKER, guideMarkers, hudSafe, leavingPin, warningStands, WITHDRAW_CUE, withdrawCues } from '../../src/ui/edge-marker';
+import { bossMarker, bossMarkerForm, CHEVRON_SOURCE, ELITE_MARKER, guideMarkers, hudSafe, inDrawOrder, leavingOf, warningStands, WITHDRAW_CUE, withdrawCues } from '../../src/ui/edge-marker';
 import type { Leaving, Side } from '../../src/ui/edge-marker';
 import { hudRowShare } from '../../src/ui/hud-top';
 import type { LayoutElement } from '../../src/ui/layouts';
@@ -48,7 +48,11 @@ function ride(window: string) {
   const form = bossMarkerForm(layoutFile(CHEVRON_SOURCE.id, CHEVRON_SOURCE.moment, lay.family))!;
   return { state, lay, form, row: hudRowShare(lay, BASE) };
 }
-const leavingAt = (state: State, at: Offset): Leaving => ({ id: FIRST, ...at(state.view) });
+/** The elite that stood at an offset from the view's middle, as it is kept on the tick it withdraws. */
+const leavingAt = (state: State, at: Offset): Leaving => {
+  const { rx, ry } = at(state.view);
+  return leavingOf(state, FIRST, { x: state.view.x + rx, y: state.view.y + ry });
+};
 const rectOf = (el: LayoutElement, lay: WindowLayout) => {
   const [x, y, width, height] = el.box as [number, number, number, number];
   return pinnedRect(lay, { x, y, width, height }, el.pin as Pin);
@@ -66,6 +70,7 @@ describe('the edge cue of an elite that withdraws at a warning', () => {
           expect(warningStands(state)).toBe(true);
           const left = leavingAt(state, places[side]);
           const v = state.view;
+          const off = places[side](v);
           const safe = hudSafe(v, row * v.base.h);
           const got = withdrawCues(form, state, lay, [left], row);
           expect(got.map((m) => m.name)).toEqual([`${WITHDRAW_CUE}, ${side}`]);
@@ -78,7 +83,7 @@ describe('the edge cue of an elite that withdraws at a warning', () => {
           expect(names.some((n) => /mark$/.test(n))).toBe(false);
           // In the window: inside the rectangle with its outer side on the border, its middle where the elite stood along the edge.
           const box = rectOf(cue, lay);
-          const along = { x: Math.min(safe.right, Math.max(safe.left, v.x + left.rx)), y: Math.min(safe.bottom, Math.max(safe.top, v.y + left.ry)) };
+          const along = { x: Math.min(safe.right, Math.max(safe.left, v.x + off.rx)), y: Math.min(safe.bottom, Math.max(safe.top, v.y + off.ry)) };
           if (side === 'left') expect(box.x).toBeCloseTo(toX(v, lay, safe.left), NEAR);
           if (side === 'right') expect(box.x + box.width).toBeCloseTo(toX(v, lay, safe.right), NEAR);
           if (side === 'top') expect(box.y).toBeCloseTo(toY(v, lay, safe.top), NEAR);
@@ -94,8 +99,9 @@ describe('the edge cue of an elite that withdraws at a warning', () => {
         const { state, lay, form, row } = ride(window);
         const left = leavingAt(state, BEYOND[side]);
         const v = state.view;
+        const off = BEYOND[side](v);
         // The elite as it stood, with its arrow.
-        state.enemies.push({ id: left.id, form: 'elite', pos: { x: v.x + left.rx, y: v.y + left.ry }, gone: false } as unknown as Enemy);
+        state.enemies.push({ id: left.id, form: 'elite', pos: { x: v.x + off.rx, y: v.y + off.ry }, gone: false } as unknown as Enemy);
         const arrows = guideMarkers({ chest: null, elite: form }, state, lay, row);
         expect(arrows.map((m) => m.name)).toEqual([`${ELITE_MARKER}, ${side}`]);
         // It withdraws: the body is gone, the warning stands.
@@ -106,18 +112,61 @@ describe('the edge cue of an elite that withdraws at a warning', () => {
       }
     });
 
+    it(`${window}: the cue stands where the elite went out as the screen showed it on that tick: the rider rides on and the zoom moves the view, and it keeps its side and its place along the border`, () => {
+      for (const side of SIDES) {
+        const { state, lay, form, row } = ride(window);
+        warn(state, FIRST);
+        const left = leavingAt(state, INSIDE[side]);
+        const middle = (): number => {
+          const cues = withdrawCues(form, state, lay, [left], row);
+          expect(cues.map((m) => m.name)).toEqual([`${WITHDRAW_CUE}, ${side}`]);
+          const box = rectOf(cues[FIRST]!, lay);
+          return side === 'left' || side === 'right' ? box.y + box.height / HALF : box.x + box.width / HALF;
+        };
+        const was = middle();
+        // The rider rides on: the view goes with him, a view's width and height away.
+        state.view.x += state.view.w;
+        state.view.y -= state.view.h;
+        state.rider.facing = state.rider.facing > 0 ? -1 : 1;
+        expect(middle()).toBeCloseTo(was, NEAR);
+        // The ring's zoom shows more ground, then less than at first: the place it stood on the ground is not read again.
+        for (const zoom of [HALF, 1 / (HALF * HALF)]) {
+          state.view.w *= zoom;
+          state.view.h *= zoom;
+          state.view.zoom *= zoom;
+          expect(middle()).toBeCloseTo(was, NEAR);
+        }
+      }
+    });
+
+    it(`${window}: where a gold arrow or a cue and a danger mark meet on the border, the danger mark is drawn after it, on top`, () => {
+      const { state, lay, form, row } = ride(window);
+      const v = state.view;
+      const spot = { x: v.x + v.w, y: v.y };
+      // A boss out of view to the right, an elite beside it: its marker and the arrow stand on one place of the border.
+      const body = stand(state, FIRST, 1, 1);
+      body.pos = { ...spot };
+      state.enemies.push({ id: body.id + 1, form: 'elite', pos: { ...spot }, gone: false } as unknown as Enemy);
+      const danger = [bossMarker(form, state, lay, row)!];
+      const gold = guideMarkers({ chest: null, elite: form }, state, lay, row);
+      expect(gold.length).toBe(danger.length);
+      expect(rectOf(gold[FIRST]!, lay)).toEqual(rectOf(danger[FIRST]!, lay));
+      const drawn = inDrawOrder(danger, gold);
+      expect(drawn.indexOf(danger[FIRST]!)).toBeGreaterThan(drawn.indexOf(gold[FIRST]!));
+      expect(drawn.length).toBe(danger.length + gold.length);
+    });
+
     it(`${window}: from the view's middle the side is the director's (the rider's facing where the view is no wider than high, else the top); two cues in the order they left; no warning, no cue`, () => {
       const { state, lay, form, row } = ride(window);
       warn(state, FIRST);
       const v = state.view;
-      const safe = hudSafe(v, row * v.base.h);
-      const middle: Leaving = { id: FIRST, rx: 0, ry: 0 };
+      const middle = { x: v.x, y: v.y };
       const facing = (): Side => (state.rider.facing > 0 ? 'right' : 'left');
       if (v.w <= v.h) {
-        expect(leavingPin(state, safe, middle).side).toBe(facing());
+        expect(leavingOf(state, FIRST, middle).side).toBe(facing());
         state.rider.facing = state.rider.facing > 0 ? -1 : 1;
-        expect(leavingPin(state, safe, middle).side).toBe(facing());
-      } else expect(leavingPin(state, safe, middle).side).toBe('top');
+        expect(leavingOf(state, FIRST, middle).side).toBe(facing());
+      } else expect(leavingOf(state, FIRST, middle).side).toBe('top');
       // Two that left have a cue each, in the order they left.
       const two = [leavingAt(state, INSIDE.left), { ...leavingAt(state, INSIDE.right), id: SIDES.length }];
       expect(withdrawCues(form, state, lay, two, row).map((m) => m.name)).toEqual([`${WITHDRAW_CUE}, left`, `${WITHDRAW_CUE}, right`]);

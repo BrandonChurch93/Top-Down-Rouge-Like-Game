@@ -57,12 +57,19 @@ describe('the elites that withdrew, as the app remembers them', () => {
     const state = core.state()!;
     expect(state.boss?.stage).toBe('warning');
     expect(core.leaving().map((l) => l.id)).toEqual([id]);
-    expect(core.leaving()[FIRST]!.rx).toBeCloseTo(off.rx);
-    expect(core.leaving()[FIRST]!.ry).toBeCloseTo(off.ry);
+    // The side it went out by, and its place on the screen as shares of the view, as on that tick.
+    expect(core.leaving()[FIRST]!.side).toBe('right');
+    expect(core.leaving()[FIRST]!.fx).toBeCloseTo(off.rx / state.view.w);
+    expect(core.leaving()[FIRST]!.fy).toBeCloseTo(off.ry / state.view.h);
     // The record is the rules' for one tick; the cue stands on.
+    const kept = structuredClone(core.leaving());
     for (const _ of [FIRST, HALF]) core.step();
     expect(state.departed.some((d) => d.enemyId === id)).toBe(false);
-    expect(core.leaving().map((l) => l.id)).toEqual([id]);
+    // The view moves on and the zoom changes it: what is kept is as it was (nothing is tracked).
+    state.view.x += state.view.w;
+    state.view.w *= HALF;
+    core.step();
+    expect(core.leaving()).toEqual(kept);
     // A second one joins it, in the order they left.
     let second = -1;
     inStep((s, ctx) => { second = withdraw(s, ctx, -off.rx, off.ry).id; });

@@ -13,7 +13,7 @@ import type { Insets, WindowSpec } from '../core/window';
 import { bound } from '../ui/bound';
 import { compose } from '../ui/compose';
 import { chestFile, pctOf } from '../ui/chest-extras';
-import { bossMarker, bossMarkerForm, CHEST_SOURCE, chestMarkerForm, chestsToFind, CHEVRON_SOURCE, clearOfHud, elitesToFind, entryChevrons, eventMarks, guideMarkers, markerSource, withdrawCues } from '../ui/edge-marker';
+import { bossMarker, bossMarkerForm, CHEST_SOURCE, chestMarkerForm, chestsToFind, CHEVRON_SOURCE, clearOfHud, elitesToFind, entryChevrons, eventMarks, guideMarkers, inDrawOrder, markerSource, withdrawCues } from '../ui/edge-marker';
 import { hudRowShare } from '../ui/hud-top';
 import type { Composed, Scroll } from '../ui/compose';
 import { hasLayout, layoutMoments, loadLayout, loadedLayout } from '../ui/layouts';
@@ -194,19 +194,22 @@ export const createGame: CreateGame = (options): AppGame => {
       const from = source === null ? null : formFile(source);
       const form = from === null ? null : bossMarkerForm(from);
       const chestFile = chests ? formFile(CHEST_SOURCE) : null;
-      const more: LayoutElement[] = [];
+      const danger: LayoutElement[] = [];
+      const gold: LayoutElement[] = [];
       // The view's strip is the boss's block (src/ui/hud-top.ts): the boss's marker stands under it. In the
       // field no boss's block stands on the screen, and the border is laid from the row alone.
       const barShown = screen.id === 'boss_bar';
       const row = hudRowShare(lay, pct);
       if (form !== null) {
         const marker = barShown ? bossMarker(form, state, lay) : null;
-        more.push(...entryChevrons(form, state, lay, barShown ? undefined : row), ...(marker === null ? [] : [marker]));
+        danger.push(...entryChevrons(form, state, lay, barShown ? undefined : row), ...(marker === null ? [] : [marker]));
       }
       // The arrows' border is the row's on every live screen: beside the boss's block they stand at the row's
       // border, and one that would lie over the block goes under it (clearOfHud).
-      if (arrows) more.push(...guideMarkers({ chest: chestFile === null ? null : chestMarkerForm(chestFile), elite: elites ? form : null }, state, lay, row));
-      if (form !== null && leaving.length > 0) more.push(...withdrawCues(form, state, lay, leaving, row));
+      if (arrows) gold.push(...guideMarkers({ chest: chestFile === null ? null : chestMarkerForm(chestFile), elite: elites ? form : null }, state, lay, row));
+      if (form !== null && leaving.length > 0) gold.push(...withdrawCues(form, state, lay, leaving, row));
+      // A danger mark lies on top of a gold one where they meet (inDrawOrder).
+      const more = inDrawOrder(danger, gold);
       if (more.length > 0) laid = { ...laid, elements: [...laid.elements, ...clearOfHud(more, laid.elements, lay, state.view)] };
     }
     const stands = `${screen.id}/${moment}`;

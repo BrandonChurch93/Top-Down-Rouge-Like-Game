@@ -274,28 +274,42 @@ export function guideMarkers(forms: { chest: LayoutElement | null; elite: Layout
 // PICK (ENEMIES-elites.md l.19 says "off the nearest edge" and no place along it): the side is the screen's edge
 // with the least ground left to it from where the elite stood, as the director takes it for the return
 // (src/sim/director/index.ts, nearestEdge: "the nearer edge is the one with less ground left to it"); on that
-// side the cue stands at the HUD-safe border's point nearest that place, pointing off the edge. The place is
-// held from the view's middle, as the director holds it, so the cue stays on its edge while the view moves.
+// side the cue stands at the HUD-safe border's point nearest that place, pointing off the edge.
+// The manager's word, as the lead mailed it on Dec 2, 10:47 PM MT: "the cue stands where he went out as the
+// screen showed it at the withdrawal's tick and does not slide along the border while the rider rides on and
+// the ring's zoom moves the view (nothing is tracked)". So the side, and the place as a share of the view from
+// its middle, are taken once, on the withdrawal's tick (leavingOf), and are not read from the ground again.
 // PICK (ENEMIES-bosses.md l.71 gives the cue no time): it shows from the event eliteWithdrawn while the boss's
 // warning stands (the state's own stage, which boss_warning_s ends), then it is gone; nothing here counts time.
 // PICK (LEAD-RULINGS.md l.109, LR83: the elites' arrows are hidden by offscreen_arrows; the cue is not named):
 // it goes with the setting, as the elite's standing arrow does; the caller asks for it or not.
 export const WITHDRAW_CUE = 'elite withdrawal cue';
-/** An elite that withdrew: the id it had, and where it stood from the view's middle, in L. Remembered by the app (src/app/elite-cue.ts): the state holds a body that left for one tick. */
-export interface Leaving { id: number; rx: number; ry: number }
+/**
+ * An elite that withdrew: the id it had, the side of the screen it went out by, and where it stood on the screen
+ * at that tick, as shares of the view's width and height from its middle. Remembered by the app
+ * (src/app/elite-cue.ts): the state holds a body that left for one tick.
+ */
+export interface Leaving { id: number; side: Side; fx: number; fy: number }
 /** True while a boss's warning stands in the state. */
 export const warningStands = (state: State): boolean => state.boss !== null && state.boss.stage === 'warning';
 
-/** Where a cue stands on the border: the side by the screen's edges, the point by the HUD-safe rectangle. */
-export function leavingPin(state: State, safe: SafeRect, left: Leaving): { x: number; y: number; side: Side } {
+/** What is kept of an elite that withdraws from `pos`, read from the state on the withdrawal's tick. */
+export function leavingOf(state: State, id: number, pos: { x: number; y: number }): Leaving {
   const HALF = 2;
   const view = state.view;
-  const sideways = view.w / HALF - Math.abs(left.rx) <= view.h / HALF - Math.abs(left.ry);
+  const rx = pos.x - view.x;
+  const ry = pos.y - view.y;
+  const sideways = view.w / HALF - Math.abs(rx) <= view.h / HALF - Math.abs(ry);
   // Straight above or below the middle the director takes the side the rider faces.
-  const side: Side = sideways ? (left.rx > 0 || (left.rx === 0 && state.rider.facing > 0) ? 'right' : 'left') : left.ry > 0 ? 'bottom' : 'top';
-  const x = Math.min(safe.right, Math.max(safe.left, view.x + left.rx));
-  const y = Math.min(safe.bottom, Math.max(safe.top, view.y + left.ry));
-  return { x: side === 'left' ? safe.left : side === 'right' ? safe.right : x, y: side === 'top' ? safe.top : side === 'bottom' ? safe.bottom : y, side };
+  const side: Side = sideways ? (rx > 0 || (rx === 0 && state.rider.facing > 0) ? 'right' : 'left') : ry > 0 ? 'bottom' : 'top';
+  return { id, side, fx: rx / view.w, fy: ry / view.h };
+}
+
+/** Where a cue stands on the border of the view as it is now: on its own side, at its own share along it, inside the HUD-safe rectangle. */
+export function leavingPin(view: State['view'], safe: SafeRect, left: Leaving): { x: number; y: number; side: Side } {
+  const x = Math.min(safe.right, Math.max(safe.left, view.x + left.fx * view.w));
+  const y = Math.min(safe.bottom, Math.max(safe.top, view.y + left.fy * view.h));
+  return { x: left.side === 'left' ? safe.left : left.side === 'right' ? safe.right : x, y: left.side === 'top' ? safe.top : left.side === 'bottom' ? safe.bottom : y, side: left.side };
 }
 
 /**
@@ -308,12 +322,21 @@ export function withdrawCues(form: LayoutElement, state: State, lay: WindowLayou
   const view = state.view;
   const safe = hudSafe(view, stripShare === undefined ? view.base.hudTop : stripShare * view.base.h);
   return leaving.map((left) => {
-    const pin = leavingPin(state, safe, left);
+    const pin = leavingPin(view, safe, left);
     const cue = place(form, `${WITHDRAW_CUE}, ${pin.side}`, pin, pin.side, view, lay, isChevronPart);
     cue.off = true;
     return cue;
   });
 }
+
+/**
+ * The marks of the border in the order they are drawn (a later element lies over an earlier one, src/ui/paint.ts):
+ * the gold arrows and cues first, the danger marks after them, so that where the two meet the danger mark is on
+ * top (game-plan/BALANCE-feel.md l.128: "dimmer than threat chevrons so threats always win visual hierarchy";
+ * the manager's word of Dec 2, 10:47 PM MT: "where a gold arrow and a danger mark meet on the border, the danger
+ * mark is on top").
+ */
+export const inDrawOrder = (danger: readonly LayoutElement[], gold: readonly LayoutElement[]): LayoutElement[] => [...gold, ...danger];
 
 /**
  * A marker stands on no part of the HUD: one whose box would lie over a piece pinned to the window's top (the
