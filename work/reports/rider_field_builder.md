@@ -39,12 +39,13 @@ The same with `rider.takeHits` run each tick: same counts, no health lost (no la
 
 The new test file `tests/sim/rider/shove-round.test.ts` (17 tests) asks, with the switch on: seven steers by four depths by five offsets off the line, each clear within the plain shove's longest way on open ground (from the body's centre: the reach at the soft pace), never through the wall, no step of a tick over his own full step and twice the shove's; with no steer no step over the shove's way along and against the wall together, his gap from the body never less, and he ends on the rim; the side; a contrary steer at every tilt; nothing added where the wall stops nothing; a hit's grace only waits; step 10 in, same ticks and same hash, no health lost; three solids of the real field (small, medium, long).
 
-Tick counts by steer and depth, from a scratch script of this stretch that I did not keep (so: measured then, not re-run for this entry; the tests above hold the bound of 20, not these single counts). Fixture: the ring's wall at his left, a body of `enemy_boss_body_radius_L`, reach 0.96 L.
+Tick counts by steer and depth. MEASURED again at 1:33 AM MT by a scratch test on the trial, run once with the switch on and once with it off (the script and its output are kept outside the repo as `shove-round-measure.test.ts.txt` and `shove-round-measure-output.txt`; seven depths by offsets 0, 0.01, -0.01 and 0.2 L by the seven steers). Fixture: the ring's wall at his left, a body of `enemy_boss_body_radius_L`, reach 0.96 L.
 
 - Open ground, plain shove, no steer, by depth: 0.24 L, 5 ticks; 0.48, 10; 0.52, 11; 0.72, 15; 0.912, 19; 0.96 (the centre), 20.
 - At the wall, dead in line, depth 0.52 (the pace pin): along the wall 8; half along, half middle 11; half along, half wall 9; straight at the middle 12; into the wall 14; a tenth along 12; none 14.
 - At the wall, no steer, by depth: 0.019, 5; 0.24, 12; 0.48, 14; 0.72, 15; 0.912, 17; 0.96, 20.
-- Switch off, same fixture, dead in line: straight at the middle, into the wall and none are never out.
+- Switch on, the whole grid: the most ticks of any case is 20; the longest step of a tick is 0.137 L (his steer along the wall with the shove), and with no steer 0.071 L.
+- Switch off, same fixture, dead in line: straight at the middle, into the wall and none are not out in 200 ticks at every depth short of the centre. Off the line by 0.01 L: none takes 29 to 132 ticks, into the wall is not out in 200.
 
 ### The proof as asked is met in one reading and not in the other
 
