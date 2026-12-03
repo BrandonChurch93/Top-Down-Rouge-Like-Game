@@ -40,7 +40,20 @@ export function verifyData(dataDir, root, overridesFile) {
       }
     }
   }
-  for (const key of overrides.keys()) if (!(key.split('#')[0] in settings)) differ.push({ name: key, why: 'an override names a setting that is not in the data' });
+  // The numbers of the plan's prose that have a line: the view must hold the new value, and the plan line it was
+  // read from must still hold the words and, in them, the number the line was written against.
+  const prose = load('views.json').prose;
+  const proseProv = load('provenance/views.json').prose.values;
+  const numberIn = (words, n) => new RegExp(`(?<![0-9.])${n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![0-9]|\\.[0-9])`).test(words);
+  for (const [key, o] of overrides) {
+    if (key.split('#')[0] in settings) continue;
+    const x = prose[key], p = proseProv[key];
+    if (!x || !p) { differ.push({ name: key, why: 'an override names a setting that is not in the data' }); continue; }
+    const text = lineOf(p.file, p.line);
+    if (o.file !== p.file || o.line !== p.line || text === undefined || !text.includes(p.words) || !numberIn(p.words, o.plan)) differ.push({ name: key, why: `the override was written against ${o.file}:${o.line} = ${o.plan}; the plan line does not hold that` });
+    else if (x.value !== Number(o.next) || x.overridden !== true) differ.push({ name: key, why: `the data holds ${x.value}, the override says ${o.next}` });
+  }
+  for (const [name, x] of Object.entries(prose)) if (x.overridden && !overrides.has(name)) differ.push({ name, why: 'the data holds a changed value of the prose and the overrides have no line for it' });
 
   const text = load('text.json');
   const textProv = load('provenance/text.json');
