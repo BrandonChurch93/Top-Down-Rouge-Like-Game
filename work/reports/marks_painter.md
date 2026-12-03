@@ -9,8 +9,9 @@ The lead's mail of 10:31 AM MT: "say in the report which part of the lane was me
 the floor, so that a darker floor take is caught by the same check". Over MARKS 11 28feb914.
 
 WHAT WAS MEASURED (MEASURED by a scratch script on the committed pair, the method of dev/screen.py; not committed):
-- The lane's part: its dark outer edge alone, the whole line round the rectangle, 8,664 px (#240812), in the
-  pair's pixels x 102 to 943, y 102 to 303; the pale line (3,449 px) is read only as the partner of a dark
+- The lane's part: its dark outer edge, the whole line round the rectangle, and the line of the same dark
+  across the lane at the front (368 px of them), 8,664 px (#240812) in all, in the pair's pixels x 102 to
+  943, y 102 to 303; the pale line (3,449 px) is read only as the partner of a dark
   pixel within 12 px. The fill, the front and the wash are not measured by the plan's screen.
 - The floor's part: the one pixel of the bare picture under each of those 8,664 px. The pair is the cut
   x 312 to 1359, y 267 to 674 of the approved LA2 picture at its own pixels, so the edge lies on x 414 to
@@ -20,7 +21,7 @@ WHAT WAS MEASURED (MEASURED by a scratch script on the committed pair, the metho
 - Which of the two lines held the mark: on 80.2% of the edge the pale line is the stronger against the floor
   (the floor is dark there), on 19.8% the dark edge is. The 10th percentile is 3.39:1, the median 4.59:1, the
   least 3.11:1. The worst tenth lies on floor of luminance 0.109 to 0.140, the grey paving and the mist, on
-  all four sides (top 309 px, bottom 397, left 84, right 43, corners 34): not on the darkest floor.
+  all four sides (top 309 px, bottom 397, left 84, right 43, the line at the front 34): not on the darkest floor.
 - WHY, and what it means for a darker take: the dark edge's luminance is 0.006 and the pale line's 0.490, so
   the dark edge gives 3:1 on any floor lighter than 0.118 and the pale line on any floor darker than 0.130;
   the least a paired pixel can give is 3.11:1, on floor of 0.124. So with this palette a DARKER floor scores
