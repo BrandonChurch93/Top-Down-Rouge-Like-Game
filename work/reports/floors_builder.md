@@ -2,6 +2,146 @@
 
 Start: Dec 3, 2026, 12:53 AM MT. Branch `agent/world-floors`.
 
+## 6:58 AM MT, Dec 3: FLOOR 5 (the pillar of a Walled Courtyard: reference, sheet, three frames; their rows wait for the scene's class); holds main 5e88c7a7 (T28 b636686e and the planning record after it)
+
+Ordered by the lead at 6:31 AM MT: "a pillar's picture for land 1, reference first, as FLOOR 5", after the cure of the lead's trial t29 (PILLAR CURE a15d2de2 on `agent/world-floors-pillar`, the test file alone; the trial branch t29b holds it, MEASURED by `git merge-base --is-ancestor`). Tested tree 2fca29f69a63a1b880d56ff485e2ae06f6f99cde; the rev mailed adds this report alone (two commits).
+
+Whether generated pictures may ship in the game that is sold is open until Brandon names the account's plan.
+
+### What the rev holds
+
+- The reference (generated, `gpt_image_2_6_flare` named in the call; the file's block says `gpt-image-2.6-flare`): `references/working/Dusk Knight - Working - Pillar LA1 courtyard pillar - take 1 - 1774x887.png`, sha256 `62404767a4d1047899bf6cb1d4977e97fcef0df046765c98291072de0efdc5a8`, the tool's file as it came, with its prompt and its RECIPE beside it. Passed in: LA1, my solids' working reference, SC1. 1 take made, 1 kept.
+- The sheet (generated, the same model named in the call): `assets-src/floor-la1/original/solid_pillar_sheet_t1.png`, sha256 `931aea4d203e72f92643096fa7c78062fbfca9a90a713332a99d0a5c7805ef91`, bytes untouched. Passed in: the reference, LA1. 1 take made, 1 kept.
+- Three frames cut by `make.py` through `solids.py` (the round solids' own cut): `solid_pillar_a.png` 145 x 184, `solid_pillar_b.png` 143 x 189, `solid_pillar_c.png` 145 x 171, each in `part.json` with its `from`, scaled so that the stone's body is as wide as two of `prop_small_radius_L` (read by name; game-plan/BALANCE-feel.md l.305, l.316).
+- Where the rows stand: `src/world/floors/solids.json` holds them under `waiting` (`solids.py` l.55, `WAITING = ('pillar',)`); the painter reads `solids` alone, so it names no painter for `pillar` and the scene's stand-in row draws it, as the lead's cure asks. The test (`tests/world/floors/solids.test.ts` l.45, `OWED`) asks that a waiting row's class is owed, traces every made frame to the tool's file and holds its size.
+- The switch, one commit once main's `SOLID_CLASSES` holds `pillar`: `WAITING = ()` in `solids.py`, `OWED = []` in the test, `make.py`, the readings made anew. The painter (`solids.ts`, by class) needs no change.
+- For Q1: three new frames `solid_pillar_a` to `solid_pillar_c` in `assets-src/floor-la1/part.json`, each with its `from`; no new call of the seam; nothing of public/assets/ or packs.json committed.
+
+### MEASURED
+
+- The whole run on 2fca29f6, 6:47 to 6:56 AM MT: `npm test` exit 1: 397 files, 396 passed, 1 failed; 5,828 tests passed, 1 failed, 93 skipped, 22 todo; 574.68 s. The one red is `tests/world/sheets/held.test.ts` l.58, the known case of a painter's branch (the lead, 6:31 AM MT): 44 faults, every one that the pack of public/assets/la1 is behind `assets-src/floor-la1` or `assets-src/props-la1` (11 sources changed since the pack, 9 frames named and not in the pack, the three pillars among them, and the rest frames the pack holds that no manifest names now). `npm run build` exit 0: 703 files, 23,552,172 bytes. `npx tsc --noEmit` 0.
+- Marks (`/tmp/gate`, gate 16a06c64, `node tools/marks.mjs --rev 2fca29f6...`): PASS, 107 pictures read, 107 with a block, 0 with none.
+- The pack, tried to a thrown-away folder (`--out /tmp/floor4/packtry2`, nothing committed): 428 frames, 2 sheets; `--check`: 11 parts, 2 packs, 3 sheets, 498 frames: whole.
+- The switch, tried in a thrown-away worktree (`/tmp/pillar4b`: this branch with SCENE 21 510fd482 merged, `WAITING` and `OWED` emptied, `make.py`): `npx vitest run tests/world/floors tests/scenes/level` 26 files, 197 passed; tsc 0. The first try of it showed tsc 1 (an empty list of a JSON file has no row type); cured in 2fca29f6's parent by typing the waiting rows, and tried again green. In that worktree the game's own painter drew the pillar of the scene's demo state at the wide window (seen in `floor-still.mjs --demo`), but the demo stands it under the food barrel, a damage number and a health bar, so that still proves little and is not committed.
+- `python3 assets-src/floor-la1/make.py --check` 0.
+
+### PICKS (mine)
+
+1. Which thing: the keep's own square pillar of stone blocks, standing, three times (whole; ivy and a chipped capstone; the capstone gone). The plan says only "pillars" (game-plan/BALANCE-feel.md l.305, l.316); LA1 shows the same pillar broken at its left edge and its bottom middle. It is not the broken pillar of the small solids, so a courtyard's eight read as built, not strewn.
+2. How high: about one and a half times its plinth's width (the reference's is taller); a tall pillar hides what stands behind it. No plan or kit line gives a height.
+3. The frames are packed now and their rows wait (`WAITING`), so that Q1's pack holds them before the class lands and the switch is two words.
+
+### What a fresh eye would fault (kinds of kit/FAULTS.md; no number given)
+
+- Does not match the approved picture: the stone is paler and cleaner than LA1's weathered pillars; the dark outline and the dark leaves at the foot make each stand off the floor like a sticker.
+- One thing reads as another: the three are nearly alike; eight in a courtyard will show the same pillar.
+- The blocks are large for the pillar's size (two to a side).
+
+### NOT DONE
+
+- The painter does not lay the pillar until main holds the class (the switch above).
+- No still of the pillar from the game's painter: the proof lays the frames by script at their ground pivot, with no shadow. The sim's eight pillars are themselves owed (`src/sim/field/maps.ts` l.10), so no run stands one; the scene's demo stands its one under the food barrel (`src/scenes/level/dev/demo-state.ts` l.172 of SCENE 21 510fd482, the scene's file, not yet on this branch).
+- A pillar against a crowd at game size is unseen for the same reason.
+- My slip: the merge commit 2fca29f6 of origin/main carries no trailer; it was pushed before I saw it and is not rewritten (never force).
+
+### Takes (made / in use)
+
+floor reference 2/1; base 10/1; decals 6/3; earth 7/1; drifts 2/0; props reference 1/1; crate 1/1; barrel 1/1; loot reference 1/1; loot sheet 1/1; gems 2/1; chest and pickup reference 1/1; chests' sheet 1/1; pickups' sheet 1/1; keg 2/1; open chest sheet 1/1; solids reference 1/1; small, medium, long sheets 1/1 each; break sheet 1/1; pillar reference 1/1; pillar sheet 1/1.
+
+### Proof
+
+`assets-src/floor-la1/proof/Dusk Knight - Courtyard pillar LA1 reference, sheet and frames at the wide window beside LA1 - 2404x1572.jpg` (`proof_pillar.py`).
+
+## 6:14 AM MT, Dec 3: FLOOR 4 (floor pass 4: the slabs, the cast and the wear's cover toward LA1; the soft shadow; the outline in four windows); holds main b636686e (T28)
+
+Ordered by the lead at 5:07 AM MT, in this order: the slabs toward LA1's flat tan squares in loose grids; the base's cast toward LA1's by script; the wear's cover toward LA1's 0.34 at its cost; the shadow frame and the outline in the other three windows; one clean frame time after a LANDED. One take made and kept (decals take 6, called `gpt_image_2_6_flare`); no take of the base or of the wear. Whether generated pictures may ship in the game that is sold is open until Brandon names the account's plan.
+
+### What the rev holds
+
+- The slabs: flat tan squares in loose grids, no side faces. Decals take 6 (`assets-src/floor-la1/original/floor_decals_t6.png`, bytes untouched, sha256 `55f0b729515b22acdce5612d08b5c9f6302eec515a4ac493e2ab4e4e61e47563`) cut by `make.py` into `paving_a.png` to `paving_f.png`; pass 3's thick slabs (take 5) are no longer in use. Laid in stretches of 6.9 L, half of the stretches paved, thin elsewhere (`src/world/floors/look.ts` l.64; `layout.ts` l.89 to l.92).
+- The base's cast: by script, no take. `ground.py` (`cast`, l.107) sends the tile's red, green and blue at nine shares of its pixels to LA1's grass at the same shares (`make.py` l.40 to l.47, `BASE_CAST_LA1`: read on a box of `references/approved/LA1.png` scaled to the part's pixels a L, its grass without its worn earth and its stone; a reading of a picture, no size of the game).
+- The wear's cover: three ways tried by script on the same earth take 7 (RECIPE.md, FLOOR 4): fuller solid paths (cover reached, but solid where LA1's is thin); coarse flecks (read as a pattern); kept: the paths' edge broken finer (`make.py` l.72, `WEAR_LOOK`) and the whole laid thin (`look.ts` l.52, `WEAR_ALPHA`), cells of 4.5 L, four in five filled (`look.ts` l.63).
+- The shadow: `things.ts` (`shadowOf`, l.57) lays the shared pack's one soft frame `body-common/shadow` at the plan's ellipse and alpha (game-plan/BALANCE-feel.md l.216) where the pack stands, and the stepped discs as before where it does not. Tested in `tests/world/floors/props.test.ts`.
+- The dev page (`tests/world/floors/dev/floor.ts` l.9, l.31) now names the bodies' painters as the game's install does (it reads `src/world/bodies/index`, writes nothing there). Before this it drew bare keys with no outline pair and no shadow, so every outline number of mine before 5:44 AM MT was of a body the game does not draw.
+- For Q1: frames `paving_a` to `paving_f` are new pictures under the same names; `wear_a` to `wear_e` made anew; `base` the same size, new cast; `part.json` by `make.py`, each frame with its `from`. No new call of the seam; nothing of public/assets/ or packs.json committed.
+
+### MEASURED
+
+Own, on 17fb3db8 (main b636686e merged), 6:11 to 6:13 AM MT: `npx vitest run tests/world/floors` 3 files, 34 passed; `npx tsc --noEmit` 0; `python3 assets-src/floor-la1/make.py --check` 0; `python3 tests/world/floors/floor_pixels.py` pass (seam of the base alone, join, repeat; five dummies found). The whole `npm test` and `npm run build`: see the line at the foot of this block.
+
+The cover, by one colour rule at the wide window's size (worn: r-g > 22 and g-b > 35; stone: r-g > 10, g-b <= 35, b > 70), on `references/approved/LA1.png` scaled to 80 px a L and on eight layouts of the floor at `graphics_quality` high:
+
+| | worn share | worn colour | stone share | grass |
+|---|---|---|---|---|
+| LA1 | 0.334 to 0.335 | (177, 141, 69) | 0.053 | (134, 125, 43) |
+| FLOOR 4, far (wide, iPad, upright, sideways) | 0.356, 0.335, 0.340, 0.353 | (171 to 172, 139 to 140, 64 to 66) | 0.010 to 0.016 | (132 to 133, 125, 42) |
+| FLOOR 4, the map's corner | 0.316, 0.299, 0.301, 0.306 | the same | the same | the same |
+| FLOOR 3 | 0.186 | (184, 149, 67) | | (139, 135, 46) |
+
+The rule counts LA1's ruins among the stone, so LA1's 0.053 is more than its paving; the floor's paving alone is 0.010 to 0.016. Thinness (the worn mask blurred 6 px): of LA1's ground 0.25 has more than half worn around it and 0.10 more than 0.7; the solid way 1 had 0.372 and 0.259. The kept way was judged by eye beside LA1 at the game's size, and its two shares were not read again after the last change: UNKNOWN.
+
+The slabs: the box of a slab's top on the made frames is 0.23 to 0.36 L wide (middle 0.29); LA1's by ruler 0.25 to 0.385 L (middle 0.32).
+
+The clean frame time, 6:05 to 6:08 AM MT, after T28 landed and before t29, nothing else of mine running (upright phone 1179x2556, seed 20261202, second 30, 29 bodies, 180 pictures a way, Chromium 159.0.8154.6 on SwiftShader, so a software picture and no phone's): the scene's stand-in ground 109.0 ms a picture (95 of 100 under 150.4); the floor as it is 317.8 (363.5; 272 parts, 239 of them pictures); the base alone 193.4 (279.3). So the wear and the decals cost about 124 ms a picture here, where FLOOR 3's cost 72.8. The wear's alpha was moved to one knob after this run, with the same count of pictures; the time was not run again. A phone: UNKNOWN. `graphics_quality` thins the decals (`look.ts` l.74: high 1, medium 0.5, low 0.25).
+
+The outline, `tests/world/floors/outline_measure.py` on stills of 17fb3db8, second 30 of my own ride of the dev rider, seed 20261202, no committed replay (refused until RIDE T28). It finds what the scene drew by the difference of two stills and reads as regular bodies the found things under 0.75 L on both sides (the measure's own split; by the plate they are Q3's painted Boar Raiders, generated pictures). The plan's line is 3.0 for the tenth percentile of the contour's contrast (game-plan/BALANCE-feel.md l.217):
+
+| window | regular bodies | worst | median | best | under 3.0 | worst on the stand-in ground |
+|---|---|---|---|---|---|---|
+| upright phone | 8 | 3.097 | 3.370 | 3.690 | 0 | 4.001 |
+| wide | 7 | 2.673 | 3.115 | 3.319 | 3 | 3.031 |
+| iPad | 5 | 2.689 | 3.235 | 3.727 | 1 | 3.955 |
+| sideways phone | 8 | 2.831 | 3.122 | 3.405 | 3 | 3.898 |
+
+So: UNDER THE LINE by a little in three windows, over it in the upright phone. The same measure on the stills before the merge of b636686e read lower (worst 2.843, 2.540, 2.721, 2.797; under 5 of 8, 6 of 7, 4 of 5, 2 of 8); what moved between the two is main's, not the floor's, and which rev moved it I did not find out: UNKNOWN. The measure's plan asks for a rig 91 px high on nine floor patches; mine reads the bodies where the ride left them at the window's own size, so it is a reading toward that line, not the plan's pass.
+
+### PICKS
+
+- The slabs in stretches of 6.9 L, half of them paved (`look.ts` l.64): LA1 shows its paving in a few loose grids with bare field between, not spread evenly; the stretch's size is mine, no row of the plan names it.
+- The wear thin rather than solid (`look.ts` l.52; `make.py` l.72): by the blur measure above, LA1's worn ground is thin; a solid path at the same cover read as roads.
+- The seam with the decals on is now a reading, not a test (`tests/world/floors/floor_pixels.py`): with a third of the ground under thin wear the decals' own edges rank among the seam's steps. The base alone stays the test. My pick: keep it so.
+- The floor keeps LA1's cast although the outline reads a little under the line on it (the lead's order of 5:07 AM MT; LA1 is the approved picture). LA1's own grass lies near the worst point between the pair's dark line and its ivory line, so a cure, if one is wanted, lies with the pair (Q3 and the plan), not with a lighter or darker field. That a lighter field would cure it is my reasoning, not a measure.
+- `REGULAR_L` 0.75 in the measure is the measure's own split, no number of the game.
+
+### What a fresh eye would still fault
+
+The kinds are those of kit/FAULTS.md (rule 40).
+
+- Does not match the approved picture: the whole field reads yellower and more evenly worn than LA1, whose grass is deeper green between the worn places; the wear is paler and yellower than LA1's browner earth.
+- Does not match the approved picture: the grass blades are coarser than LA1's fine grain (the base take stands by the lead's word of 4:34 AM MT).
+- Flat or plastic material: the slabs are flatter and rosier than LA1's, which show a darker side and more grey.
+- Visible seam or edge: six paving shapes repeat, and the paved stretches are squares of 6.9 L that can be seen as such in the wide window's whole.
+- Empty or unfinished area: the soft shadow is weak; it lies mostly under the thing and shows only below a hovering gem.
+
+### NOT DONE
+
+- The frame time on a phone (kept open by the lead's word of 2:08 AM MT); the time after the last change of the wear's alpha.
+- The plan's own outline pass (91 px rig, nine patches).
+- A proof from a committed replay (refused until RIDE T28).
+- Props, pickups, chests and solids: nothing changed in this pass.
+
+### Takes (made / in use)
+
+Floor reference 2/1; base 10/1; decals 6/3 (take 1 flowers, take 2 stones, take 6 paving); earth 7/1; drifts 2/0; props reference 1/1; crate 1/1; barrel 1/1; loot reference 1/1; loot sheet 1/1; gems 2/1; chest and pickup reference 1/1; chests' sheet 1/1; pickups' sheet 1/1; keg 2/1; open chest sheet 1/1; solids reference 1/1; small, medium and long solids' sheets 1/1 each; break sheet 1/1. No piece is at the tripwire of 12.
+
+### Proofs (`assets-src/floor-la1/proof/`, JPEG of quality 92)
+
+- `Dusk Knight - Floor LA1 pass 4 the field and the slabs beside LA1 and pass 3 and the soft shadow - 2616x1563.jpg`
+- `Dusk Knight - Floor LA1 pass 4 outline measure on the painted Boar Raiders four windows at 300 percent - 1480x1480.jpg` (rows: upright phone, wide, iPad, sideways phone; the four lowest of each, lowest first)
+- The four sheets of the windows beside LA1 and SC1, made anew (`proof.py`).
+
+### The whole run, MEASURED on 17fb3db8 (main b636686e merged), 6:13 to 6:24 AM MT: RED ON ONE TEST, NOT MINE TO CURE
+
+`npm test` exit 1: 397 files, 396 passed, 1 failed; 5,944 tests, 5,828 passed, 1 failed, 93 skipped, 22 todo (the plan's values and tsc are its first steps: both 0). `npm run build` exit 0: dist/ holds 703 files, 23,550,351 bytes.
+
+The one failure: `tests/world/sheets/held.test.ts` l.58 (Q1's, on main since T28 by 6716a294). Its last line runs the packer's check of the committed `public/assets/` against `assets-src/`. It names 37 faults, every one of `floor-la1` or `props-la1`, every one of the kind "the source has changed since the pack; run npm run art": my sources of LOOT 2, FLOOR 3 and FLOOR 4 are ahead of the pack on main. `public/assets/` and `src/world/sheets/packs.json` are committed by Q1 alone (the lead's word of 2:40 AM MT), so on my branch this line stays red until Q1 packs; it will be red on any painter's branch whose source is ahead of the pack.
+
+MEASURED beside it: `node pipeline/art/pack.mjs --out /tmp/floor4/packtry` wrote 2 packs (la1: 425 frames, 2 sheets, 7,571,384 bytes in files, 36,441,232 bytes of picture memory once loaded), and `node pipeline/art/pack.mjs --check --out /tmp/floor4/packtry` said "11 parts, 2 packs, 3 sheets, 495 frames, 8052780 bytes: whole", exit 0. Nothing of that folder is committed. So the source packs whole; the red is the pack's age alone. That `held.test.ts` passes with that pack in place I did not run: UNKNOWN.
+
+Since a red rev is never mailed (the lead's word of 2:08 AM MT), FLOOR 4 goes to the lead as a blocker with this fact, not as a green rev.
+
+Marks, MEASURED 6:26 AM MT: `cd /tmp/gate && node tools/marks.mjs --rev 384112f16e5f3231dd652480ee9434942bd83520` (the gate's tool of origin/agent/gate 16a06c64): PASS, 105 pictures read (95 named by a row of ASSETS.md, 10 with no row), 105 with a block, 0 with none, 0 not read. The rev after it changes this report alone.
+
 ## 4:50 AM MT, Dec 3: FLOOR 3 (floor pass 3: the base in one layer, the wear as paths, the slabs); holds main 4d7e88cd (T26)
 
 Ordered by the lead at 2:37 AM MT and again at 4:34 AM MT. Two takes, both kept (decals take 5, earth take 7); no take of the base (the lead's word of 4:34 AM MT). Whether generated pictures may ship in the game that is sold is open until Brandon names the account's plan.
@@ -44,7 +184,7 @@ The readings of FLOOR 2 could not judge a plain repeat, so three were replaced; 
 - What else fills pixels twice: the wear. `python3 tests/world/floors/dev/twice.py` (from the layouts the painter gives): the wear's boxes fill 0.73 to 0.77 of the window once more (0.773 on the upright phone, 35 boxes); every other decal together 0.05 to 0.06; 0.64 of the window lies under at least one box, 0.13 to 0.15 under two or more. The wear and the decals cost 72.8 ms a picture here (248.2 less 175.4), where the second layer of the base cost 83.5 ms. The broad paths of this pass cost 36.6 ms more than the earth of FLOOR 2 did.
 - Why: a path's paint covers 0.35 to 0.46 of its own box (`wear_a` to `wear_e`, alpha of 12 or more); the rest of the box is clear and is filled all the same.
 - F's field `lordRing` on the ground's item (mail of 4:53 AM MT; agent/scene-18 aef850f9, not on main, nothing writes it today): NOT DONE in this rev. CORRECTED at 5:04 AM MT, after the mail FLOOR 3: I read the field's own words on agent/scene-18 (src/contracts/world.ts l.195 to l.202): it is there "so that the floor's painter keeps the things of a level's rim out of the ring". The floor lays no thing of a level's rim today (the base and the decals lie everywhere alike), so nothing is owed until it does; my QUESTION 2 of the mail (decals that touch the ring's line) was a misreading and is withdrawn in my next mail.
-- The mend I would make (NOT DONE; my pick): cut each path into cells of about 1 L and lay only the cells that hold paint: the same picture, about 0.3 of the window filled once more in the place of 0.77. It needs no new take and no new call of the seam; it adds frames to the pack.
+- WITHDRAWN at 5:06 AM MT (mailed as a correction): the mend I named in the mail FLOOR 3, to cut each path into cells of about 1 L and lay only those with paint, "about 0.3 of the window in the place of 0.77". That number was a guess and is wrong. MEASURED on the five wear files (alpha of 12 or more): cells of 1 L that hold any paint are 0.89 of a path's box, of 0.5 L 0.70, of 0.25 L 0.58; strips of 1 L with tight rows 0.68. The soft rim spreads faint paint through the whole box, so a cut saves little and adds frames and joins. My pick now: the wear lies as it is; `graphics_quality` halves and quarters it (look.ts, KEEP); the cost stays under NOT DONE until a phone is measured.
 
 ### The outline measure on painted bodies alone (MEASURED; the lead's order of 2:37 AM MT)
 
