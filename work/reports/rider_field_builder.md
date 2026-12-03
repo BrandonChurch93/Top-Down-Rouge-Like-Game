@@ -2,6 +2,35 @@
 
 Branch `agent/rider-field`. Labels: MEASURED (run here: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## Dec 3, 2026, 10:40 AM MT: on the way to the rev for t33 (3c345854 the cost with solids to be; 4ed1e80f freePlaceAlong's way of no length; BUILD-30's readers' line)
+
+Held by the lead at 10:02 AM MT: B SOLID TO BE waits for A's CONTRACT 3B sha (the casts go, the word is read by the contract's type), for t33. Not yet in hand at this hour; main is 261d92f5.
+
+### 3c345854: the cost of an asking with solids to be
+
+- `src/sim/rider/way-out.ts`: a solid to be is asked of the standing points only in the step it comes to stand in (no travel ends within his body and its pad of one that stands, so no later step can fell a point by it); a circle about its whole shape (`circleAbout`) keeps it out of the travels (`rides`) and the disks (`diskAt`) it cannot meet. No answer changes.
+- `tests/sim/rider/way-out.test.ts`: one test more, the pad where a travel ends: a gate in a band of a solid to be that his body stands in with half its pad is no way; one it stands in with its pad and half again is.
+- MEASURED, the cost (the bench of /tmp/bench, second pass, ms a call, 0 / 12 solids of the level; the ridges are `LandRule.SandRidgesCap` of them near him, in their tell, to stand within the probe's reach): the named worst (no way out, a corridor 2 L wide for 1.5 s): no ridge 0.32 / 0.33; with the ridges near at 4db8f15c 0.72 / 0.60, at 3c345854 0.52 / 0.47; with the ridges far off 0.36 / 0.36. The 13 thin stripes: no ridge 0.86 / 1.03; with the ridges near 1.51 / 1.35 at 4db8f15c, 1.15 / 1.14 at 3c345854. The answers are the same in every case.
+- MEASURED, bites (/tmp/bites4.py, 17 changes of the lines of the solids to be, one at a time, `npx vitest run tests/sim/rider/way-out.test.ts`): 16 red. The 17th (asking the standing points in every step a ridge stands, not only the step it comes to stand in) stays green: it is the cost's cut itself and changes no answer.
+- MEASURED on 3c345854: `npx tsc --noEmit` clean; `npx vitest run tests/sim/rider tests/sim/field tests/engine-math.test.ts tests/no-clock.test.ts`: 40 files, 771 passed, 0 failed; `npm run build` passed.
+
+### 4ed1e80f: freePlaceAlong with a way of no length (the lead's mail of 10:12 AM MT: FieldModule.freePlaceAlong for J, addendum 012 rule 10)
+
+- My line to the lead and A (10:16): the signature stands, `freePlaceAlong?(state, ctx, pos, radius, wx, wy): Vec`; (wx, wy) a unit way, never back; the clear is freePlace's own; it reads the laid solids and the live barriers within one cell's side of pos; it reads no wall.
+- CORRECTION (mailed 10:15 by the clock; the first line's "10:16" was a guessed clock): that line said a way of zero gives the place back unmoved. STATED then, and wrong: MEASURED, about a long solid it gave a place of NaN. Mended in `src/sim/field/solids.ts` (a way of (0, 0) gives the place back as it is, a new point), asked in `tests/sim/field/solids.test.ts` about a small and a long solid; the test is red without the line. No other behaviour moves.
+- MEASURED on 4ed1e80f: `npx tsc --noEmit` clean; the same focused run: 40 files, 774 passed, 0 failed; `npm run build` exit 0.
+- NOT DONE: the wiring on the field module and its test ("the module's call is the function") wait for the contract's line (3B). MEASURED on a scratch tree only (/tmp/rf-trial: 3c345854 + A's 3636bc1c + a scratch line in modules.ts): `field.freePlaceAlong` is the function, tsc clean.
+
+### BUILD-30 (the manager's, by the lead's mail of 10:35 AM MT), point 2 (b), (c), (e): my readers' line to A (10:38 AM MT)
+
+STATED from the code at 4ed1e80f, each with the test that holds it (all green in the focused run above):
+1. `src/sim/rider/words.ts` l.36 `hurts(h)` (effect === undefined), read by the hit step (`src/sim/rider/index.ts` l.1519, l.1562): a 'solid' is passed over whole: no hit, no health, no status, in the tell or live, in his safety or out of it. tests/sim/rider/words.test.ts.
+2. `words.ts` l.51 `slowShare` ('slow' and live alone), read by his speed (index.ts l.1438): a 'solid' never slows. words.test.ts.
+3. `src/sim/rider/way-out.ts` gather (the previews' reader): in its tell it is a solid from liveAt to endAt; live or spent the hazard is not read and the field's barrier is. way-out.test.ts, "a solid to be".
+4. His movement reads no hazard and no safety timer (index.ts l.1186 solidsAbout, l.1206, l.1281): a standing ridge stops him as a wall, also during hit-safety, by the barrier its maker raises (field.raise at liveAt); a 'solid' hazard with no barrier raised stops nothing. tests/sim/rider/barriers.test.ts ("a ridge across his way stops him as a solid does"; "the hit grace does not carry him through it").
+5. `src/sim/field/`: no reader of Hazard.effect.
+NOT DONE: no ride with L1's ridge laid as 'solid' and raised.
+
 ## Dec 3, 2026, 10:01 AM MT: B SOLID TO BE 4db8f15c (the way out reads a hazard of effect 'solid' in its tell; a stand-in for the contract's word)
 
 Main held: 261d92f5, by the merge b141fdcf (9:42 AM MT; no src file in it).
