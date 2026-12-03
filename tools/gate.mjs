@@ -20,6 +20,7 @@
 // No number of the game is typed here. The names of the nine pairs are the capture's own lists (WINDOWS and
 // INPUTS of tools/playproof.mjs); the level the riders ride is read from the record their run wrote.
 import { spawnSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { args, at, config, mt } from './lib.mjs';
 import { record } from './browser.mjs';
@@ -160,6 +161,28 @@ export function lastLineOf(stdout, stderr = '') {
 }
 
 /**
+ * The replay files of a run by what they hold: each distinct file is played once, the first of its kind in
+ * the order given, and every later file that holds the same is a copy of it and takes its result (two
+ * riders whose starts are equal ride the same runs, so the riders write the same replay under both names).
+ * PICK (the lead's order of Dec 2, 2026, 10:47 PM MT: "play each distinct replay once and say how many
+ * were copies"): two files are the same replay when their bytes are equal, told by their sha256; a replay
+ * is played from its file alone, so equal bytes give the same play.
+ * @param {{ file: string, sum: string }[]} sums  each file that is there, with the sum of its bytes
+ * @returns {{ play: string[], copies: Record<string, string> }}  `copies`: a copy's file → the file played for it
+ */
+export function distinctReplays(sums) {
+  const first = new Map();
+  const play = [];
+  /** @type {Record<string, string>} */
+  const copies = {};
+  for (const { file, sum } of sums) {
+    if (first.has(sum)) copies[file] = first.get(sum);
+    else { first.set(sum, file); play.push(file); }
+  }
+  return { play, copies };
+}
+
+/**
  * M5. PASS only if the riders' command with --check exits 0, its run wrote a record, every ride of it
  * reached an end with no error, and every replay of the run plays again exactly. A row that reads not met
  * is no failed check: it is named.
@@ -171,10 +194,11 @@ export function lastLineOf(stdout, stderr = '') {
  * @param {{
  *   bots: { shown: string, code: number | null, lastLine: string },
  *   runs: { level: string, path: string, record: any, tableText: string | null }[],
- *   missing: string[], others: number,
+ *   missing: string[], others: number, copies?: Record<string, string>,
  *   replay: { shown: string, code: number | null, record: any } | null,
  * }} m  `runs`: the records the run wrote; `missing`: rides' replay files that are not there;
- *       `others`: replay files under the folders that no ride of the run names (of another run, not played).
+ *       `others`: replay files under the folders that no ride of the run names (of another run, not played);
+ *       `copies`: a file that holds what another holds → the file played for it (distinctReplays).
  */
 export function readM5(m) {
   const faults = [];
@@ -209,19 +233,26 @@ export function readM5(m) {
   for (const f of m.missing) faults.push(`${f} is not there`);
   const results = new Map((m.replay?.record?.results ?? []).map((r) => [r.file, r]));
   let equal = 0;
+  let played = 0;
+  let copied = 0;
   if (files.size > 0 && m.missing.length < files.size) {
     if (m.replay?.code !== 0) faults.push(`${m.replay?.shown ?? 'the replay of the run'} exit code ${m.replay?.code ?? 'none'}`);
     for (const f of files) {
       if (m.missing.includes(f)) continue;
-      const r = results.get(f);
+      const original = m.copies?.[f] ?? null;
+      if (original === null) played++;
+      else copied++;
+      const r = results.get(original ?? f);
+      const named = original === null ? f : `${f} (a copy of ${original})`;
       if (r && r.pass === true) equal++;
-      else faults.push(`${f} ${r ? `does not play again exactly${r.refused ? ` (refused: ${r.refused})` : ''}` : 'is not in the record of the replay'}`);
+      else faults.push(`${named} ${r ? `does not play again exactly${r.refused ? ` (refused: ${r.refused})` : ''}` : 'is not in the record of the replay'}`);
     }
   }
   const endsText = [...ends].map(([word, count]) => `${count} ${word}`).join(', ');
   const text = `${m.bots.shown} exit code ${m.bots.code ?? 'none'}; ${of.join('; ')}` +
     `; rides ${rides}; reached an end with no error ${ended}${endsText ? ` (${endsText})` : ''}` +
     `; replays of the run that play again exactly ${equal} of ${files.size}${rides !== files.size ? ` files (${rides} rides: riders whose starts are equal share a file's run)` : ''}` +
+    `${copied ? ` (${played} distinct file${played === 1 ? '' : 's'} played once; ${copied} ${copied === 1 ? 'is a copy' : 'are copies'}, byte for byte, of a file played and ${copied === 1 ? 'takes' : 'take'} its result)` : ''}` +
     `${m.others ? `; ${m.others} other replay file${m.others === 1 ? '' : 's'} under the folder ${m.others === 1 ? 'is' : 'are'} of no ride of this run and ${m.others === 1 ? 'was' : 'were'} not played` : ''}` +
     `; rows that read not met (no failed check: each is logged with its lever and shown at the play review): ${notMet.length ? `${notMet.length}: ${notMet.join('; ')}` : 'none'}` +
     `${faults.length ? `; ${faults.length} fault${faults.length === 1 ? '' : 's'}: ${list(faults)}` : ''}`;
@@ -473,17 +504,19 @@ if (phase === '1') {
     }
     const missing = [...files].filter((f) => !existsSync(at(f)));
     const there = [...files].filter((f) => existsSync(at(f)));
+    // Each distinct file is played once: a file that holds, byte for byte, what one before it holds is a copy.
+    const { play, copies } = distinctReplays(there.map((f) => ({ file: f, sum: createHash('sha256').update(readFileSync(at(f))).digest('hex') })));
     let replay = null;
-    if (there.length) {
+    if (play.length) {
       const out = 'out/work/gate/phase-1-bots-replay.json';
       rmSync(at(out), { force: true });
-      const words = ['node', 'tools/replay.mjs', '--json', out, ...there];
-      const shown = `node tools/replay.mjs over the ${there.length} replay files of the run`;
+      const words = ['node', 'tools/replay.mjs', '--json', out, ...play];
+      const shown = `node tools/replay.mjs over the ${play.length} distinct replay file${play.length === 1 ? '' : 's'} of the run`;
       const r = runWords(shown, words);
       replay = { shown, code: r.code, record: readRecord(out) };
     }
-    const read = readM5({ bots: { shown: c.shown, code: b.code, lastLine: lastLineOf(b.stdout, b.stderr) }, runs, missing, others, replay });
-    log.push(`===== M5, ${mt()}`, JSON.stringify({ runs: runs.map((r) => ({ level: r.level, path: r.path, commit: r.record?.commit, tree: r.record?.tree, dataHash: r.record?.dataHash, rides: r.record?.rides, table: r.record?.table, notMet: r.tableText === null ? null : rowsNotMet(r.tableText) })), missing, others }, null, 2));
+    const read = readM5({ bots: { shown: c.shown, code: b.code, lastLine: lastLineOf(b.stdout, b.stderr) }, runs, missing, others, copies, replay });
+    log.push(`===== M5, ${mt()}`, JSON.stringify({ runs: runs.map((r) => ({ level: r.level, path: r.path, commit: r.record?.commit, tree: r.record?.tree, dataHash: r.record?.dataHash, rides: r.record?.rides, table: r.record?.table, notMet: r.tableText === null ? null : rowsNotMet(r.tableText) })), missing, others, played: play, copies }, null, 2));
     say('M5', read.state, read.text);
   }
 }
