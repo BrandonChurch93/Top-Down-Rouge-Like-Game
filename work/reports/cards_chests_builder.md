@@ -2,6 +2,83 @@
 
 Newest on top. Every claim is MEASURED (run: command and number), STATED (read, not run) or UNKNOWN.
 
+## SIGNS A, the Clapper's size: addendum 012, rule 2. Dec 3, 2026, 1:09 PM MT
+Branch agent/signs-a (agent/cards-chests is the same history, one report), code rev 8139fea9. Built and
+measured on a local branch over DV22 0012a75e (which held main 261d92f5), as the lead's mail of 9:45 AM MT
+orders; pushed only after DV22 was on main (main 470a8a74, T32's landing; MEASURED: `git merge-base --is-ancestor 0012a75e 470a8a74` true, and the data of 470a8a74 holds `bellcaptain.clapper.radius_L`).
+
+The ruling, built as HIS RULING and not as a pick: the manager's addendum 012, rule 2
+(kit/addenda/012-sizes-and-lengths.md): "Its target circle is `bellcaptain.clapper.radius_L` about the
+clapper's place on its stand. A weapon's hit on that circle counts only on a tick on which the rider's place
+is inside the approach circle of line 141 and the open sign shows."
+
+What changed:
+- src/sim/boss/warlord-la3.ts: `emptyBankClapper()` takes nothing; `ClapperGiven` is gone. The seam `clapper`
+  answers `bellcaptain.clapper.radius_L`, read by its name on each call, at the empty bank's stand. The seam
+  `rung` is as it was (the window open, the rider's middle inside `bellcaptain.clapper.range_L`); its comment
+  now cites rule 2. The header's first WAITS line is gone.
+- The PICK "with no size handed in the signature is off whole" is gone with the hand-in.
+- tests/sim/boss/warlord-la3.test.ts: 26 tests (1 todo) to 25 (0 todo). Gone: "with no size handed in it is
+  off whole", "with no size handed in the loop is the plain kit's", the todo. New, one for each half of the
+  rule: the size by its name (the data's number; and another number under that name alone is what the seam
+  answers); through the role, a hit on the clapper with the rider inside the circle and no open sign counts
+  nothing, in the first toll's tell and on every tick of the second toll (the count of those ticks is the
+  toll's tell plus its transfer, from the data). The hit from outside the circle was tested already, by the
+  seam ("a hit cannot count remotely") and through the role ("A hit from afar").
+- J2's seam `clapper` needed nothing new (J2's word in the lead's mail; MEASURED here: no file of the role changed).
+
+The rule's words, where the code holds them, and the test that goes red without them (MEASURED: each
+line of the code taken out alone, tests/sim/boss/warlord-la3.test.ts run, the red tests read):
+- "Its target circle is `bellcaptain.clapper.radius_L` about the clapper's place on its stand":
+  src/sim/boss/warlord-la3.ts l.190, l.191 (`clapper`). Red with the range's name read in its place: "the
+  clapper's size as a target is bellcaptain.clapper.radius_L, read by its name each time it is asked", "the
+  clapper is a target at the empty bank, of its named size, ...", and through the role "the clapper hangs
+  at the empty bank, its named size, ..." (3 tests).
+- "counts only on a tick on which the rider's place is inside the approach circle of line 141": l.208
+  (`rung`). Red with the check gone: "a hit cannot count remotely: ..." and through the role "the clapper
+  hangs at the empty bank, ..." (its hit from afar) (2 tests).
+- "and the open sign shows": held twice. l.204 (`rung`: the window's check): red with it gone, "nor without
+  the open sign: ..." (1 test). l.191 (`clapper`: `takes` only in the window, so the role holds the body no
+  target): red with it gone, "the clapper is a target at the empty bank, ..." and "the clapper hangs at the
+  empty bank, ..." (2 tests). With both gone the new test through the role is red too: "with no open sign a
+  hit on the clapper counts nothing, the rider inside its circle (addendum 012, rule 2): ..." (4 tests red).
+  It stays green with one of the two gone, since the other still holds the rule: it is the test of the rule
+  as the game plays it, and each place has its own test above.
+
+MEASURED on 8139fea9 (local, over DV22 0012a75e and main 261d92f5):
+- `npx tsc --noEmit -p .` exit 0; tests/sim/boss/warlord-la3.test.ts 25 passed, 0 todo.
+- Mutation: the script 12 of 12; by hand 8 of 8 (the size read from the range's name; the size doubled; the
+  window's check dropped from `rung`; the circle's check dropped; `>` to `>=`; the circle read from the
+  size's name; `takes` without the window; `takes` without `rung`).
+- A whole run, niced, 9:49 to 10:08 AM MT: npm test exit 1: 574 files, 573 passed, 1 failed; 8,811 tests
+  passed, 1 failed, 47 skipped, 13 todo. The one red was tests/ui/carry.test.ts, stopped at its 120 s: my
+  clone is partial (blob:none), the cause the lead named for the same red in t30. Alone afterwards (10:09
+  AM MT): 7 passed, 2 skipped, 7.53 s. Build exit 0, mathcheck exit 0.
+MEASURED on cec89881 (local: 8139fea9 merged with main 34a176cf, which holds T31 2b954df4; the same two
+files of mine):
+- One whole run, niced, 11:06 to 11:22 AM MT: npm test exit 0: 596 files, 596 passed, 0 failed; 9,134 tests
+  passed, 0 failed, 47 skipped, 14 todo. npm run build exit 0 (2,782 files, 73,301,900 bytes); npm run
+  mathcheck exit 0. My twelve signature files: 268 tests, 268 passed, 0 todo.
+MEASURED on d5c8d91f (cec89881 merged with main 470a8a74; main changed neither of my two files; this rev
+is d5c8d91f and this report):
+- `npx tsc --noEmit -p .` exit 0; tests/sim/boss/warlord-la3.test.ts 25 passed, 0 todo.
+- One whole run, niced, 12:49 to 1:08 PM MT: npm test exit 0: 620 files, 620 passed, 0 failed; 9,503 tests
+  passed, 0 failed, 1 expected fail (not mine), 47 skipped, 13 todo. npm run build exit 0 (2,911 files,
+  77,475,610 bytes); npm run mathcheck exit 0. My twelve signature files (1:09 PM MT): 268 tests, 268
+  passed, 0 todo.
+- The line numbers below were read again on d5c8d91f: l.190, l.191, l.204, l.208 stand.
+
+PICKS:
+- src/sim/boss/warlord-la3.ts, `rung`: rule 2's "inside the approach circle" does not say whose the circle's
+  own line is; the line is inside (as it was before the rule). To undo: `>` to `>=`, one test's line.
+- Standing, as mailed before: the first bank, the line's shape, the window's start, the opposite transfer's
+  time, the straight-line reach.
+
+NOT DONE:
+- The painted width of the clapper against its circle (addendum 012, UNKNOWN): the painter's measure, not mine.
+- What waits for a seam is named under WAITS in the file's header (the guards' walk; a route round live marks).
+- None of my twelve signature test files holds a todo now.
+
 ## SIGNS A, the 3B line: the Hart's gap reads a box's reach. Dec 3, 2026, 8:19 AM MT
 Branch agent/signs-a (agent/cards-chests is the same history, one report), code rev da0a8435, on top of
 LA5 2 8f72dd8c (in trial t30): holds main 7fcf9876; main is not merged again until T30 LANDED is broadcast
