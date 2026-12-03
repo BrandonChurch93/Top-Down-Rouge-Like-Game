@@ -1,156 +1,229 @@
 {
- "note": "The head of each key: an oval [centre x, centre y, half width, half height] in pixels of the key's canvas (keys/index.json, canvas). PICK, marked by eye on each key at its source size on Dec 3, 2026 (the ovals drawn over the keys and looked at): the oval holds the skull, the eye, the muzzle and the jaw; the horns stay with the neck (an oval that took them in would take the wing's root with them). `still`: the keys the head never travels from (src/world/bodies/clip.ts: the last key of a clip that ends by a cut or by the body's going).",
+ "note": "The head of each key: an oval [centre x, centre y, half width, half height, lean] in pixels of the key's canvas (keys/index.json, canvas); the lean, in degrees, is how far the oval's upright axis leans, its top to the left and its foot to the right (crest.py, oval). PICK, Dec 3, 2026, 6:07 AM MT (the lead's word of 5:17 AM MT: `the hound's ovals by code`): the oval holds the WHOLE head, the two brow horns and the horn at the back of the skull, the skull, the eye, the muzzle and the jaw, so that the horns travel with the face. Before it the oval held the face alone (half width 66, half height 54, upright) and the horns stayed with the neck: while the head travelled, the face slid out from under its own horns and the closed place under it showed as a smear. An upright oval that took the horns in took the wing's root with them; the oval leans as the head does (horn tips up and to the left, jaw down and to the right) and leaves the wing out but for the tip of it that the picture itself lays behind the upper horn in some keys. Found on each key from its amber eye (a scratch script: the centre stands 14 px left of and 18 px above the middle of the eye; the keys with the eye shut or dark, `hit-1`, `death-2` to `death-4`, and the heads thrown back, `hit-1`, `hit-2`, `death-1`, and the head seen half from the front, `arrival-3`, set by eye), and every oval looked at drawn over its key at its source size. `still`: the keys the head never travels from (src/world/bodies/clip.ts: the last key of a clip that ends by a cut or by the body's going).",
  "still": [
-  "hit-2",
-  "arrival-3",
-  "windup-3",
-  "strike-3",
+  "hit-3",
+  "arrival-4",
+  "windup-4",
+  "strike-4",
   "death-4"
  ],
  "heads": {
   "move-1": [
-   742,
-   470,
-   66,
-   54
+   728,
+   449,
+   80,
+   110,
+   20
   ],
   "move-2": [
-   749,
-   452,
-   66,
-   54
+   730,
+   432,
+   80,
+   110,
+   20
   ],
   "move-3": [
-   741,
-   452,
-   66,
-   54
+   750,
+   447,
+   80,
+   110,
+   20
   ],
   "move-4": [
-   741,
-   482,
-   66,
-   54
+   735,
+   437,
+   80,
+   110,
+   20
+  ],
+  "move-5": [
+   722,
+   454,
+   80,
+   110,
+   20
+  ],
+  "move-6": [
+   733,
+   443,
+   80,
+   110,
+   20
   ],
   "idle-1": [
-   748,
-   449,
-   66,
-   54
+   727,
+   404,
+   80,
+   110,
+   20
   ],
   "idle-2": [
-   736,
-   397,
-   66,
-   54
+   743,
+   425,
+   80,
+   110,
+   20
+  ],
+  "idle-3": [
+   731,
+   445,
+   80,
+   110,
+   20
   ],
   "hit-1": [
-   642,
-   306,
-   66,
-   54
+   668,
+   296,
+   64,
+   106,
+   64
   ],
   "hit-2": [
-   739,
-   465,
-   66,
-   54
+   748,
+   420,
+   78,
+   106,
+   50
+  ],
+  "hit-3": [
+   740,
+   443,
+   80,
+   110,
+   20
   ],
   "arrival-1": [
-   744,
-   465,
-   66,
-   54
+   729,
+   445,
+   80,
+   110,
+   20
   ],
   "arrival-2": [
-   753,
-   511,
-   66,
-   54
+   732,
+   446,
+   80,
+   110,
+   20
   ],
   "arrival-3": [
-   750,
-   427,
-   66,
-   54
+   719,
+   326,
+   74,
+   94,
+   30
+  ],
+  "arrival-4": [
+   733,
+   431,
+   80,
+   110,
+   20
   ],
   "windup-1": [
-   743,
-   466,
-   66,
-   54
+   753,
+   412,
+   80,
+   110,
+   20
   ],
   "windup-2": [
-   745,
-   502,
-   66,
-   54
+   747,
+   439,
+   80,
+   110,
+   20
   ],
   "windup-3": [
-   733,
-   522,
-   66,
-   54
+   760,
+   473,
+   80,
+   110,
+   20
+  ],
+  "windup-4": [
+   751,
+   458,
+   80,
+   110,
+   20
   ],
   "strike-1": [
-   754,
-   459,
-   66,
-   54
+   750,
+   420,
+   80,
+   110,
+   20
   ],
   "strike-2": [
-   741,
-   463,
-   66,
-   54
+   752,
+   438,
+   80,
+   110,
+   20
   ],
   "strike-3": [
-   725,
-   484,
-   66,
-   54
+   728,
+   436,
+   80,
+   110,
+   20
+  ],
+  "strike-4": [
+   723,
+   456,
+   80,
+   110,
+   20
   ],
   "recovery-1": [
-   728,
-   502,
-   66,
-   54
+   719,
+   477,
+   80,
+   110,
+   20
   ],
   "recovery-2": [
-   736,
-   451,
-   66,
-   54
+   728,
+   426,
+   80,
+   110,
+   20
   ],
   "recovery-3": [
-   749,
-   398,
-   66,
-   54
+   739,
+   372,
+   80,
+   110,
+   20
   ],
   "death-1": [
-   694,
-   315,
+   682,
+   288,
    66,
-   54
+   110,
+   78
   ],
   "death-2": [
-   753,
-   492,
-   66,
-   54
+   737,
+   520,
+   80,
+   110,
+   20
   ],
   "death-3": [
-   780,
-   548,
-   66,
-   50
+   763,
+   520,
+   80,
+   110,
+   20
   ],
   "death-4": [
-   735,
-   530,
-   66,
-   50
+   768,
+   526,
+   80,
+   110,
+   20
   ]
  }
 }

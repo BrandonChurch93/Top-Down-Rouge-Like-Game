@@ -102,6 +102,8 @@ describe('a ride of the profile', () => {
     core.step();
     endByPause(core);
     expect(core.act('run.result.retry')).toBe('screen');
+    expect(saves.hasRun()).toBe(false);
+    expect(core.act('menu.loadout.ride_out')).toBe('screen');
     expect(saves.hasRun()).toBe(true);
     expect(saves.rides()).toBe(emptyKept().rides + 2);
     expect(Object.keys(saves.account().receipts)).toHaveLength(1);
@@ -147,6 +149,7 @@ describe('a ride of the profile', () => {
     it('the next ride of that level is told it was cleared before, and a level not cleared is not', async () => {
       expect(core.state()!.meta.start.clearedBefore).toBe(false);
       expect(core.act('run.result.retry')).toBe('screen');
+      expect(core.act('menu.loadout.ride_out')).toBe('screen');
       expect(String(core.state()!.meta.start.level)).toBe(levelName(landCode(core.state()!.meta.level.land)!, core.state()!.meta.level.level));
       expect(core.state()!.meta.start.clearedBefore).toBe(true);
     });
