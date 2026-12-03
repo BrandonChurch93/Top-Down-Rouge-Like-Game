@@ -23,6 +23,8 @@ export type KitKind = 'frame' | 'plate' | 'piece';
  * is laid whole and has no floor. These are the slicing record's own keys (research/round7/compose/SCHEMA.md).
  * `bleed` is what of the picture lies outside the layout's box (a shadow, a glow): the box is the picture less it.
  * `states` names the part that draws a state of this one (a layout's `state`); a state with no name draws this part.
+ * `turned` (SCHEMA.md l.459): the picture is an upright strip (the scroll bar) and is read lying down, its top at
+ * the left; `size` is the file's own, as every row's, and `caps`, `slice` and `bleed` are of the picture as read.
  */
 export interface KitPart {
   file: string;
@@ -42,6 +44,23 @@ export interface KitPart {
   fixed?: boolean;
   /** A bar track's groove, or an art well's floor: px in from the left, the top, the right and the bottom of the picture (research/round7/compose/SCHEMA.md l.545). */
   well?: [number, number, number, number];
+  /**
+   * The well's own shape (SCHEMA.md l.544, "a bar fill cut to the shape of its track's well"; l.545, how the tool
+   * reads it on the track's picture): a picture of the pack with the size, the caps and the bleed of the part's
+   * own, white where the well is and clear elsewhere. The painter lays it as it lays the track and shows a fill
+   * only inside it. Without it a fill lies in the well's box (`well`).
+   */
+  well_mask?: string;
+  /** The state the picture is already painted in (the slicing record's `painted_as`: a dead plate): that state's filter is not laid on it a second time. */
+  painted_as?: string;
+  turned?: boolean;
+  /**
+   * An icon whose ink is given one colour by code, its shape (the picture's alpha) kept (RULINGS-G2 P2C-147 (i);
+   * compose.py l.148: a STAND-IN until the icon is painted in that ink): `ink` says so, `ink_colour` is the
+   * colour, `#RRGGBB`. The picture is that of the part it is a copy of (the same `file`).
+   */
+  ink?: boolean;
+  ink_colour?: string;
   /** THE MARK of the pack (the sheets' pack writes the same): the original the picture was made from, or 'code'. */
   from?: string;
   made?: string;
@@ -50,8 +69,29 @@ export interface KitPart {
 /** `features` is the face's OpenType features as the styles word them (src/data/ui/styles.json `features`): the lining, tabular figures the screens were composed with. */
 export interface KitFace { family: string; file: string; weights: string; features?: string }
 
-/** `originals` is the pack's mark: each original's path and its sha256 (read by `npm run marks`, not by the painter). */
-export interface KitRegister { version: number; originals?: Record<string, string>; fonts: { display?: KitFace }; parts: Record<string, KitPart> }
+/**
+ * A bar's fill made by code, no picture (research/round7/compose/SCHEMA.md l.458, l.616; compose.py `ramp_rows`):
+ * a ramp from `top` to `bottom` with a soft gloss line, or with `flat` flat bands: `top` down to `split` of the
+ * height (the middle where not given), `bottom` below it, and the gloss a flat band `gloss_h` of the height high
+ * with its middle at `gloss_at`, at `gloss_strength` (0: no gloss). The colours are `#RRGGBB`.
+ */
+export interface Ramp { kind: 'ramp'; top: string; bottom: string; gloss: string; flat?: boolean; split?: number; gloss_h?: number; gloss_at?: number; gloss_strength: number }
+
+/**
+ * A plate drawn by code, no picture (SCHEMA.md l.551; compose.py `dashed`: the spent tool's): a dashed outline
+ * with rounded corners and a see-through dark face. `painted_as` names the state the part is already painted in
+ * (the state's filter is not laid on it a second time); `content` is the library's, not read here.
+ */
+export interface Dashed { kind: 'dashed'; stroke: string; face: string; face_alpha: number; line_pt: number; dash_pt: number; gap_pt: number; radius_pt: number; content?: string; painted_as?: string }
+
+/** A part the slicing record draws by code: the record's own numbers, carried by the register under `by_code`. */
+export type ByCode = Ramp | Dashed;
+
+/**
+ * `originals` is the pack's mark: each original's path and its sha256 (read by `npm run marks`, not by the painter).
+ * `by_code` are the parts with no picture that the record draws by code, by the layout's name of the part.
+ */
+export interface KitRegister { version: number; originals?: Record<string, string>; fonts: { display?: KitFace }; parts: Record<string, KitPart>; by_code?: Record<string, ByCode> }
 
 /** The register of a tree with no pack: every part is a stand-in and the words keep the stand-in face. */
 export const NO_KIT: KitRegister = { version: 0, fonts: {}, parts: {} };
@@ -91,7 +131,39 @@ function faultOf(row: unknown): string | null {
   }
   if (row.kind === 'plate' && !isPair(row.caps)) return 'is a plate with no caps';
   if (row.states !== undefined && !(isObject(row.states) && Object.values(row.states).every((s) => typeof s === 'string'))) return 'gives states that are no names';
+  if (row.painted_as !== undefined && typeof row.painted_as !== 'string') return 'is painted as a state that is no name';
+  if (row.well_mask !== undefined && !isFile(row.well_mask)) return 'names a well shape that is no file of the pack';
+  if (row.turned !== undefined && typeof row.turned !== 'boolean') return 'is turned by a word that is no yes or no';
+  if (row.ink !== undefined && typeof row.ink !== 'boolean') return 'is in an ink by a word that is no yes or no';
+  if (row.ink === true && !isHex(row.ink_colour)) return 'is drawn in one ink and gives no ink_colour of the form #RRGGBB';
   return null;
+}
+
+const isHex = (v: unknown): v is string => typeof v === 'string' && /^#[0-9a-fA-F]{6}$/.test(v);
+const isShare = (v: unknown): v is number => isSize(v) && v <= 1;
+
+/**
+ * Why a row of `by_code` cannot be drawn, or null. No number of the compose tool's own is typed here (its
+ * defaults for a gloss, a dash, a radius): a row gives every number it is drawn by, or it is left out and said.
+ * The one thing not asked is a flat ramp's `split`, which is the middle where not given (SCHEMA.md l.616).
+ */
+function codeFaultOf(row: unknown): string | null {
+  if (!isObject(row)) return 'is no row';
+  if (row.kind === 'ramp') {
+    for (const colour of ['top', 'bottom', 'gloss']) if (!isHex(row[colour])) return `is a ramp with no ${colour} of the form #RRGGBB`;
+    if (!isShare(row.gloss_strength)) return 'is a ramp with no gloss_strength (0: no gloss)';
+    if (row.gloss_strength > 0 && !(isShare(row.gloss_h) && isShare(row.gloss_at))) return 'is a ramp with a gloss and no gloss_h and gloss_at';
+    if (row.split !== undefined && !isShare(row.split)) return 'is a ramp with a split that is no share of its height';
+    return null;
+  }
+  if (row.kind === 'dashed') {
+    for (const colour of ['stroke', 'face']) if (!isHex(row[colour])) return `is a dashed plate with no ${colour} of the form #RRGGBB`;
+    if (!isShare(row.face_alpha)) return 'is a dashed plate with no face_alpha';
+    for (const length of ['line_pt', 'dash_pt', 'gap_pt', 'radius_pt']) if (!isSize(row[length])) return `is a dashed plate with no ${length}`;
+    if (!((row.dash_pt as number) > 0)) return 'is a dashed plate with no dash';
+    return null;
+  }
+  return 'is drawn by code in no kind this painter draws (ramp, dashed)';
 }
 
 /** The register of a file's content; a row that cannot be drawn is left out and said. */
@@ -112,7 +184,13 @@ export function readRegister(raw: unknown): { register: KitRegister; faults: str
   if (isObject(face) && typeof face.family === 'string' && face.family.length > 0 && isFile(face.file) && typeof face.weights === 'string') {
     fonts.display = { family: face.family, file: face.file, weights: face.weights, ...(typeof face.features === 'string' && face.features.length > 0 ? { features: face.features } : {}) };
   } else if (face !== undefined) faults.push('the display face gives no family, file and weights');
-  return { register: { version: isSize(raw.version) ? raw.version : NO_KIT.version, fonts, parts }, faults };
+  const byCode: Record<string, ByCode> = {};
+  for (const [name, row] of Object.entries(isObject(raw.by_code) ? raw.by_code : {})) {
+    const fault = codeFaultOf(row);
+    if (fault === null) byCode[name] = row as ByCode;
+    else faults.push(`${name} ${fault}`);
+  }
+  return { register: { version: isSize(raw.version) ? raw.version : NO_KIT.version, fonts, parts, ...(Object.keys(byCode).length > 0 ? { by_code: byCode } : {}) }, faults };
 }
 
 // Read at build time: nothing is loaded from this path by the page. The pattern is relative to this file.
@@ -139,8 +217,8 @@ export interface Piece { part: string; state?: string; pt: number; unit?: number
  */
 export type Laid =
   | { kind: 'stand_in' }
-  | { kind: 'slices'; part: string; address: string; cut: Sides; x: number; y: number; width: number; height: number; scale: number }
-  | { kind: 'whole'; part: string; address: string; x: number; y: number; width: number; height: number }
+  | { kind: 'slices'; part: string; address: string; cut: Sides; x: number; y: number; width: number; height: number; scale: number; turned?: true; ink?: string }
+  | { kind: 'whole'; part: string; address: string; x: number; y: number; width: number; height: number; turned?: true; ink?: string }
   | { kind: 'tiles'; part: string; address: string; tiles: FloorTile[] };
 
 const STAND_IN: Laid = { kind: 'stand_in' };
@@ -163,15 +241,19 @@ export function lay(register: KitRegister, piece: Piece | undefined, rect: Rect)
   const { name, row } = hit;
   const address = addressOf(row.file);
   const bleed = row.bleed ?? NO_BLEED;
-  const [w, h] = row.size;
+  // A turned picture is read lying down: its file's height is its width as read. What is laid is told of the
+  // picture as read (its sides, its place and its size); `turned` tells the painter to lay the file a quarter back.
+  // A picture drawn in one ink is laid as any other; `ink` tells the painter the colour.
+  const how = { ...(row.turned === true ? { turned: true as const } : {}), ...(row.ink === true && row.ink_colour !== undefined ? { ink: row.ink_colour } : {}) };
+  const [w, h] = row.turned === true ? [row.size[1], row.size[0]] : row.size;
   const innerW = w - bleed.left - bleed.right;
   const innerH = h - bleed.top - bleed.bottom;
   if (row.kind === 'piece') {
-    // A floor used as a part of its own is cropped to the box at its own scale.
+    // A floor used as a part of its own is cropped to the box at its own scale (a field has no top: never turned).
     if (isPlain(row.px_per_pt) && row.px_per_pt > 0) return { kind: 'tiles', part: name, address, tiles: floorTiles(row.size, piece.pt / row.px_per_pt, rect) };
     // Any other piece is laid whole at its own shape, as large as the box holds, centred (the compose tool's `object-fit: contain`).
     const s = Math.min(rect.width / innerW, rect.height / innerH);
-    return { kind: 'whole', part: name, address, x: rect.x + (rect.width - innerW * s) / 2 - bleed.left * s, y: rect.y + (rect.height - innerH * s) / 2 - bleed.top * s, width: w * s, height: h * s };
+    return { kind: 'whole', part: name, address, x: rect.x + (rect.width - innerW * s) / 2 - bleed.left * s, y: rect.y + (rect.height - innerH * s) / 2 - bleed.top * s, width: w * s, height: h * s, ...how };
   }
   const frame = row.kind === 'frame' && row.slice !== undefined && row.slice_pt !== undefined;
   const cut: Sides = frame ? row.slice! : { left: row.caps?.[0] ?? 0, top: 0, right: row.caps?.[1] ?? 0, bottom: 0 };
@@ -188,7 +270,133 @@ export function lay(register: KitRegister, piece: Piece | undefined, rect: Rect)
     cut: { left: cut.left + bleed.left, top: cut.top + bleed.top, right: cut.right + bleed.right, bottom: cut.bottom + bleed.bottom },
     x: rect.x - bleed.left * scale, y: rect.y - bleed.top * scale,
     width: rect.width / scale + bleed.left + bleed.right, height: rect.height / scale + bleed.top + bleed.bottom,
+    ...how,
   };
+}
+
+/**
+ * The row that draws a part by code, by the part's own name (SCHEMA.md l.551: "Named like any part"), or null.
+ * A picture of the same name comes first (`lay`): the painter asks this only where the register has none.
+ */
+export function codeOf(register: KitRegister, piece: Piece | undefined): { name: string; row: ByCode } | null {
+  if (piece === undefined || register.by_code === undefined || !Object.hasOwn(register.by_code, piece.part)) return null;
+  return { name: piece.part, row: register.by_code[piece.part]! };
+}
+
+const HALF = 1 / 2; // the middle of a row, of a band, of a line's width: no number of the game
+const CHANNELS = [1, 3, 5] as const; // where the three channels of `#RRGGBB` begin
+const HEX_PAIR = 2;
+const HEX_BASE = 16;
+const CHANNEL_MOST = 255;
+const channelsOf = (hex: string): number[] => CHANNELS.map((at) => Number.parseInt(hex.slice(at, at + HEX_PAIR), HEX_BASE));
+const clamp01 = (v: number): number => Math.max(0, Math.min(1, v));
+
+/**
+ * The colour of each of the `n` rows of a fill made by code, top to bottom (compose.py `ramp_rows`, the same
+ * sums): flat bands or a ramp, the gloss mixed in; a row that a band's edge crosses takes its share of each.
+ */
+export function rampRows(ramp: Ramp, n: number): number[] {
+  const rows = Math.max(0, Math.floor(n));
+  const [top, bottom, gloss] = [ramp.top, ramp.bottom, ramp.gloss].map(channelsOf) as [number[], number[], number[]];
+  const strength = ramp.gloss_strength;
+  const at = ramp.gloss_at ?? 0;
+  const high = ramp.gloss_h ?? 0;
+  const out: number[] = [];
+  for (let i = 0; i < rows; i += 1) {
+    let upper: number;
+    let shine: number;
+    if (ramp.flat === true) {
+      upper = clamp01((ramp.split ?? HALF) * rows - i);
+      const lo = (at - high * HALF) * rows;
+      const hi = (at + high * HALF) * rows;
+      shine = strength > 0 ? clamp01(Math.min(i + 1, hi) - Math.max(i, lo)) * strength : 0;
+    } else {
+      const y = (i + HALF) / rows;
+      upper = 1 - y;
+      const reach = Math.max(1 / rows, high) * HALF + HALF / rows;
+      shine = strength > 0 ? clamp01(1 - Math.abs(y - at) / reach) * strength : 0;
+    }
+    let colour = 0;
+    for (let c = 0; c < CHANNELS.length; c += 1) {
+      const base = top[c]! * upper + bottom[c]! * (1 - upper);
+      const mixed = base * (1 - shine) + gloss[c]! * shine;
+      colour = colour * (CHANNEL_MOST + 1) + Math.max(0, Math.min(CHANNEL_MOST, Math.floor(mixed)));
+    }
+    out.push(colour);
+  }
+  return out;
+}
+
+/** A band of one colour of a fill made by code, on the canvas. */
+export interface RampBand { rect: Rect; color: number }
+
+/**
+ * A fill made by code over its box: one row a screen pixel of the box's height, the rows of one colour that
+ * follow one another joined into a band. The look does not depend on the fill's length (SCHEMA.md l.458).
+ */
+export function rampBands(ramp: Ramp, rect: Rect): RampBand[] {
+  if (rect.width <= 0 || rect.height <= 0) return [];
+  const rows = Math.max(1, Math.round(rect.height));
+  const colours = rampRows(ramp, rows);
+  const high = rect.height / rows;
+  const bands: RampBand[] = [];
+  let from = 0;
+  for (let i = 1; i <= rows; i += 1) {
+    if (i < rows && colours[i] === colours[from]) continue;
+    bands.push({ rect: { x: rect.x, y: rect.y + from * high, width: rect.width, height: (i - from) * high }, color: colours[from]! });
+    from = i;
+  }
+  return bands;
+}
+
+/** A dashed plate on the canvas: its face, and its outline as straight dashes and one quarter turn a corner (angles in quarter turns from the right, clockwise on the screen). */
+export interface Dashes {
+  face: { rect: Rect; radius: number; color: string; alpha: number };
+  stroke: string;
+  line: number;
+  lines: { x1: number; y1: number; x2: number; y2: number }[];
+  arcs: { x: number; y: number; radius: number; quarter: number }[];
+}
+
+const QUARTERS = [2, 3, 0, 1] as const; // the quarter turn each corner's dash begins at: top left, top right, foot right, foot left
+
+/**
+ * A dashed plate in its box (compose.py `dashed`, the same sums): the line `line_pt` wide and never under a
+ * pixel, half of it inside the box's edge; each straight side a whole number of dashes, as near `dash_pt` and
+ * `gap_pt` as that number lets them be, half a gap at each of its ends; each corner one dash, its quarter turn.
+ */
+export function dashesOf(row: Dashed, pt: number, rect: Rect): Dashes | null {
+  if (!(pt > 0) || rect.width <= 0 || rect.height <= 0) return null;
+  const line = Math.max(1, row.line_pt * pt);
+  const o = line * HALF;
+  const radius = Math.max(0, Math.min(row.radius_pt * pt, (Math.min(rect.width, rect.height) - line) * HALF));
+  const dash = row.dash_pt * pt;
+  const gap = row.gap_pt * pt;
+  const x0 = rect.x + o;
+  const y0 = rect.y + o;
+  const x1 = rect.x + rect.width - o;
+  const y1 = rect.y + rect.height - o;
+  const lines: Dashes['lines'] = [];
+  // The straight run of a side: the face's side less its two corners (none where the corners take the whole side).
+  const side = (a: number, length: number, fixed: number, across: boolean): void => {
+    if (length <= 0) return;
+    const count = Math.max(1, Math.round(length / (dash + gap)));
+    const per = length / count;
+    const drawn = (per * dash) / (dash + gap);
+    for (let i = 0; i < count; i += 1) {
+      const from = a + i * per + (per - drawn) * HALF;
+      lines.push(across ? { x1: from, y1: fixed, x2: from + drawn, y2: fixed } : { x1: fixed, y1: from, x2: fixed, y2: from + drawn });
+    }
+  };
+  const runX = rect.width - line - radius * 2;
+  const runY = rect.height - line - radius * 2;
+  side(x0 + radius, runX, y0, true);
+  side(x0 + radius, runX, y1, true);
+  side(y0 + radius, runY, x0, false);
+  side(y0 + radius, runY, x1, false);
+  const centres = [[x0 + radius, y0 + radius], [x1 - radius, y0 + radius], [x1 - radius, y1 - radius], [x0 + radius, y1 - radius]] as const;
+  const arcs = radius > 0 ? centres.map(([x, y], i) => ({ x, y, radius, quarter: QUARTERS[i]! })) : [];
+  return { face: { rect: { x: x0, y: y0, width: x1 - x0, height: y1 - y0 }, radius, color: row.face, alpha: row.face_alpha }, stroke: row.stroke, line, lines, arcs };
 }
 
 const isWell = (v: unknown): v is [number, number, number, number] => Array.isArray(v) && v.length === WELL_SIDES && v.every(isSize);
@@ -215,9 +423,29 @@ export function wellOf(register: KitRegister, piece: Piece | undefined, rect: Re
   return inner.width > 0 && inner.height > 0 ? inner : rect;
 }
 
-/** Every address the register's pictures are loaded from, each once. */
+/**
+ * The shape of a track's well as the painter lays it over the track drawn in `rect`: the track's own laying with
+ * the well shape's picture in place of the track's, or null where the register gives the track no shape.
+ */
+export function wellShape(register: KitRegister, piece: Piece | undefined, rect: Rect): Exclude<Laid, { kind: 'stand_in' | 'tiles' }> | null {
+  if (piece === undefined) return null;
+  const mask = rowOf(register, piece)?.row.well_mask;
+  const laid = lay(register, piece, rect);
+  if (mask === undefined || (laid.kind !== 'slices' && laid.kind !== 'whole')) return null;
+  // The shape is laid as the track is laid and in its own colours: white where the well is, whatever the track's ink.
+  const { ink: _ink, ...shape } = laid;
+  return { ...shape, address: addressOf(mask) };
+}
+
+/** The matrix that gives every pixel of a picture the ink `#RRGGBB` and keeps its own alpha: four rows of five (red, green, blue, alpha; the fifth is added). */
+export function inkMatrix(ink: string): number[] {
+  const [r, g, b] = channelsOf(ink).map((c) => c / CHANNEL_MOST);
+  return [0, 0, 0, 0, r!, 0, 0, 0, 0, g!, 0, 0, 0, 0, b!, 0, 0, 0, 1, 0];
+}
+
+/** Every address the register's pictures are loaded from, each once: a part's picture and, where it has one, its well's shape. */
 export function addressesOf(register: KitRegister): string[] {
-  return [...new Set(Object.values(register.parts).map((row) => addressOf(row.file)))].sort();
+  return [...new Set(Object.values(register.parts).flatMap((row) => (row.well_mask !== undefined ? [addressOf(row.file), addressOf(row.well_mask)] : [addressOf(row.file)])))].sort();
 }
 
 /** A crop of a floor's picture and where it lies: `source` in the picture's pixels, `rect` on the canvas; `flipX`/`flipY` where the tile is the mirror picture. */
