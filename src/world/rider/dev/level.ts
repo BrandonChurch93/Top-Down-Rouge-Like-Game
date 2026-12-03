@@ -48,9 +48,13 @@ const seen = { hits: [] as number[], turns: [] as number[], halts: [] as number[
  * ?reduce=on: Reduce Motion as the app sets it on both sides (src/contracts/level-scene.ts, setReduceMotion): the
  * scene is told, and the rules are given the option with the inputs of the first step. The ride is then MY OWN
  * RIDE, the replay's inputs with that option before them, and not the recorded one.
+ * ?reduce=rules: the rules are given the option and the scene is not told, which the app never does: for a sheet
+ * alone, the same ride as ?reduce=on drawn in the form of full motion beside it.
  */
-const reduce = new URLSearchParams(window.location.search).get('reduce') === 'on';
-scene.setReduceMotion(reduce);
+const reduceAsked = new URLSearchParams(window.location.search).get('reduce');
+const reduce = reduceAsked === 'on' || reduceAsked === 'rules';
+const reduceScene = reduceAsked === 'on';
+scene.setReduceMotion(reduceScene);
 
 function need(): Sim {
   if (!run) throw new Error('No replay is loaded: call riderLevel.load first');
@@ -84,7 +88,7 @@ const riderLevel = {
     seen.halts.length = 0;
     seen.starts.length = 0;
     scene.reset();
-    scene.setReduceMotion(reduce);
+    scene.setReduceMotion(reduceScene);
     return { level: levelId(run.state.meta.level), steps, hz: stepHz(), sameData: file.dataHash === data.hash, fileData: file.dataHash, treeData: data.hash, field: own ? "the window's own (viewOf)" : "the replay's", viewW: start.view.w, viewH: start.view.h };
   },
   /** Step the rules to the step `to` of the replay, the scene ticked with every step's events, as the app ticks it. */
