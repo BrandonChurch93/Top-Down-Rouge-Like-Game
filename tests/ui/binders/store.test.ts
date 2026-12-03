@@ -286,3 +286,16 @@ describe('the road of the Store', () => {
     for (const tab of TABS) expect(Object.keys(catalogue)).toContain(`${GROUP}${road.kindOf(tab)}`);
   });
 });
+
+describe('where the Store previews a thing', () => {
+  it('every tab has a preview: the weapons in the medallion, each look on the plinth, as every composed file of its tab holds it', () => {
+    const places = road.previewPlaces();
+    expect(places.map((p) => p.tab)).toEqual(road.TABS);
+    for (const place of places) expect(place.kind, place.tab).toBe(road.kindOf(place.tab));
+    expect(places.filter((p) => p.where === 'medallion').map((p) => p.tab)).toEqual([road.FOUND_TAB]);
+    const files = carried('store');
+    for (const { name, file } of files) expect(road.previewOn(file.elements), name).toBe(places.find((p) => p.tab === road.tabOn(file.elements))!.where);
+    // Every tab is composed, so no place above is unproven.
+    expect([...new Set(files.map((f) => road.tabOn(f.file.elements)))].sort()).toEqual([...road.TABS].sort());
+  });
+});

@@ -47,5 +47,10 @@ export function change(account: Kept, deed: Deed): Kept | null {
     if (mount === null) return null;
     return { ...account, loadout: { starter: account.loadout?.starter ?? firstRideStart(buildData()).loadout.starter, mount } };
   }
+  if (deed.type === DEED.equipStarter) {
+    const starter = text(deed, 'starter');
+    if (starter === null) return null;
+    return { ...account, loadout: { starter, mount: account.loadout?.mount ?? firstRideStart(buildData()).loadout.mount } };
+  }
   return null;
 }

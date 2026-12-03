@@ -354,6 +354,24 @@ export function tabOn(elements: LayoutElement[]): string | undefined {
   return on?.text_key?.slice(tabControl('').length);
 }
 
+/** Where the Store shows the thing picked: in the round medallion, or as a figure on the plinth. */
+export type PreviewPlace = 'medallion' | 'plinth';
+const PLACE_PARTS: Readonly<Record<PreviewPlace, (part: string) => boolean>> = { medallion: (part) => part.endsWith('.medallion'), plinth: (part) => part === 'plinth' };
+/** The place a file holds for its preview, told by its own parts; null where it holds neither. */
+export function previewOn(elements: LayoutElement[]): PreviewPlace | null {
+  const places = Object.keys(PLACE_PARTS) as PreviewPlace[];
+  return places.find((place) => find(elements, (el) => el.part !== undefined && PLACE_PARTS[place](el.part)) !== null) ?? null;
+}
+/**
+ * Which kinds of thing the Store previews, and where: every tab previews the thing picked; a weapon stands
+ * in the medallion (no figure: the arrows of ./g2/turn are not on its page), a look on the plinth under the
+ * arrows that turn it. Read from what the binder holds: the tabs of the catalogue, each with its kind as the
+ * account names it, and the tab of the weapons. The test holds it against every composed file of the Store.
+ */
+export function previewPlaces(): { tab: string; kind: string; where: PreviewPlace }[] {
+  return TABS.map((tab) => ({ tab, kind: kindOf(tab) ?? tab, where: tab === FOUND_TAB ? 'medallion' : 'plinth' }));
+}
+
 // A file shows one tab's stock, so the new save is shown on the tab the file is composed on.
 export const bind: Binder = (elements, ctx) => {
   const given = viewIn<StoreView>(ctx), tab = tabOn(elements);

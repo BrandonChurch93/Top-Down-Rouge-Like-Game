@@ -150,7 +150,7 @@ export function tickedOn(tiles: LayoutElement[], tick: LayoutElement | null): La
 const hide = (el: LayoutElement | null | undefined, hidden: boolean): void => { if (el !== null && el !== undefined) { if (hidden) el.hidden = true; else delete el.hidden; } };
 const stem = (picture: string, id: string): string => (new RegExp(`/${id}[^/]*$`).test(picture) ? picture : picture.replace(/[^/]+(?=\.[a-z0-9]+$)/, id));
 /** The part of a tile neither picked nor locked, where no tile of the file is one: what the names of the two other wells share. */
-function openWell(picked: string | undefined, locked: string | undefined): string | undefined {
+export function openWell(picked: string | undefined, locked: string | undefined): string | undefined {
   if (picked === undefined || locked === undefined) return undefined;
   let n = 0;
   while (n < picked.length && picked[n] === locked[n]) n += 1;
