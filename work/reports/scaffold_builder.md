@@ -1,5 +1,39 @@
 # Reports of /root/scaffold_builder (newest on top)
 
+## SAVES 7: the save's half of M12.17 (`extra_try_used` in the run save), Dec 3, 2026
+
+Written Dec 3, 2026, 6:25 AM MT. Rule: `game-plan/STORES.md` l.184: "The run save carries `extra_try_used`
+from day one, false when the Ride starts. The code that raises the knight is one routine that takes its
+source. ... Proved by: a test that calls the routine with each source and gets the same rise."
+`tools/store-seams.tsv` row 17 names two owners: the rider (B1) for the field and the routine, the saves
+(V1, me) for the save's half. No code of `src/` is changed in this rev: tests only.
+
+- What stood: the rules' state holds `run.extraTryUsed` (`src/sim/contract/types.ts` l.262; set false at the
+  rider's init, set by `rider.rise(state, ctx, 'extraTry')`), and the save writes the state as it stands
+  (`src/app/save/run-save.ts`, `runBody`). So the save carried it already; nothing proved it.
+- Tests, `tests/app/save/saves.test.ts`, describe `M12.17: the run save carries extra_try_used from day
+  one, false when the Ride starts (game-plan/STORES.md l.184)`, three tests titled `M12.17:`:
+  1. a Ride just started: the record as it lies in the store holds the key, false; the page opened again
+     reads it false.
+  2. false through a ridden stretch in every record kept; a try used is still used after the page ended
+     and opened again, and after the rules took the ride up and saved it once more; the next Ride of the
+     profile starts false. STAND-IN, said in the test: the flag is set by hand on the saved state here.
+  3. the rider's own routine (`rider.rise`) on the contract's fixture, by each source: the state it
+     leaves is saved and read again with the same hash; the flag reads false after `revive`, true after
+     `extraTry`.
+- MEASURED: `npx vitest run tests/app/save/`: 4 files, 104 passed. With tests/tools, tests/core, no-clock
+  and the rider's rise test: 22 files, 484 passed, 0 failed. `npx tsc --noEmit` 0.
+- A check by changes, the save's tests run on each: run-save.ts 4 of 4 caught (the flag written false
+  whatever the state says; left out when false; read false whatever was written; written true); the
+  rider's init starting the Ride with the try used, caught; the extra try not setting the flag, caught.
+  MISSED, and why: `extraTryUsed: true` in the contract's first state (`src/sim/contract/state.ts` l.95)
+  changes nothing a save can see, because the rider's init writes false over it.
+- NOT COVERED by my tests: "gets the same rise" is the rider's proof (`tests/sim/rider/rise.test.ts`, "the
+  two sources give the same rise ..."), which is not titled `M12.17:` today. Until it is, the gate's
+  line M12.17 turns on the save's three tests alone. Mailed to /root/riders_builder; his file, his pick.
+- UNKNOWN: a ride saved without the key. No build has ever written one (the key is in the contract's
+  state since CONTRACT 3), and the save does not refuse one: it reads the state as it was written.
+
 ## SAVES 6: the account's `pending` is kept oldest first by the save (the lead's ask of 6:11 AM), Dec 3, 2026
 
 Written Dec 3, 2026, 6:20 AM MT. Rule: `game-plan/GAME-PLAN-exact-rules.md` l.89 (F6): "If several are

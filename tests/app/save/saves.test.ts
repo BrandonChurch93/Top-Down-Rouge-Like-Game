@@ -8,6 +8,8 @@ import { createSaves, exportCode, isDoor, lockLine, memoryDoor, newAccount, read
 import type { Account, Json, PageLike, SaveDoor, SaveRules, Saves, Settlement, WebStore } from '../../../src/app/save/index';
 import { catalogue, levels, strings } from '../../../src/data/index';
 import { buildModules, hashState, resumeSim } from '../../../src/sim/index';
+import { makeFixture } from '../../../src/sim/contract/index';
+import { rider } from '../../../src/sim/rider/index';
 import type { Sim, State } from '../../../src/sim/index';
 import { SEED, STRETCH, data, faultyDoor, lastingStore, newRide, planRules, planSource, planVectors, rideOn, slowDoor } from './kit';
 
@@ -799,6 +801,82 @@ describe('M12.12: when the page is hidden the game pauses and saves (game-plan/S
     await saves.beginRun(ride.saved());
     window.tell('pagehide');
     expect(saved).toEqual(['background']);
+  });
+});
+
+describe('M12.17: the run save carries extra_try_used from day one, false when the Ride starts (game-plan/STORES.md l.184)', () => {
+  // The save's half of the line. The other half (the one routine that raises the knight, by its source) is
+  // the rider's: tests/sim/rider/rise.test.ts. The rules' state names it run.extraTryUsed
+  // (src/sim/contract/types.ts); the save writes the state as it stands.
+  const NAME = 'extraTryUsed';
+  const written = (kept: Map<string, string>, value: boolean): number => [...kept.values()].filter((text) => text.includes(`"${NAME}":${value}`)).length;
+
+  it('M12.17: a Ride just started is saved with the flag there and false, and the page opened again reads it false', async () => {
+    const store = lastingStore();
+    const page = await startPage(store.door());
+    expect(Object.hasOwn(page.sim.saved().run, NAME)).toBe(true);
+    // The record as it lies in the store, before a step is ridden: the key is written, and it is false.
+    expect(written(store.kept, false)).toBe(1);
+    expect(written(store.kept, true)).toBe(0);
+    const again = await openAgain(store.door());
+    expect(again.opened.run.kind).toBe('ready');
+    if (again.opened.run.kind !== 'ready') return;
+    expect(Object.hasOwn(again.opened.run.state.run, NAME)).toBe(true);
+    expect(again.opened.run.state.run.extraTryUsed).toBe(false);
+    expect(again.sim!.saved().run.extraTryUsed).toBe(false);
+  });
+
+  it('M12.17: the flag stays false through a ridden stretch, and a try once used is still used after the page ended and opened again', async () => {
+    const store = lastingStore();
+    const page = await startPage(store.door());
+    await page.ride(STRETCH);
+    expect(page.keptAt).toBeGreaterThan(0);
+    // Every record of the ride in the store (the save keeps the one before beside the newest) says false.
+    expect(written(store.kept, false)).toBeGreaterThanOrEqual(1);
+    expect(written(store.kept, true)).toBe(0);
+    const ridden = await openAgain(store.door());
+    expect(ridden.opened.run.kind === 'ready' && ridden.opened.run.state.run.extraTryUsed).toBe(false);
+    // The try used: the rules' routine sets the flag (the rider's test); here the state it leaves is saved.
+    const used = page.sim.saved();
+    used.run.extraTryUsed = true;
+    expect((await page.saves.checkpoint(used, 'pick')).saved).toBe(true);
+    expect(written(store.kept, true)).toBeGreaterThanOrEqual(1);
+    const again = await openAgain(store.door());
+    expect(again.opened.run.kind).toBe('ready');
+    if (again.opened.run.kind !== 'ready') return;
+    expect(again.opened.run.state.run.extraTryUsed).toBe(true);
+    // Taken up by the rules and saved once more, it is still used.
+    expect(again.sim!.saved().run.extraTryUsed).toBe(true);
+    expect((await again.saves.checkpoint(again.sim!.saved(), 'pick')).saved).toBe(true);
+    const third = await openAgain(store.door());
+    expect(third.opened.run.kind === 'ready' && third.opened.run.state.run.extraTryUsed).toBe(true);
+    // The next Ride of the profile starts with the flag false again.
+    await third.saves.settle(settlement(0));
+    const next = await startPage(store.door());
+    expect(next.sim.saved().run.extraTryUsed).toBe(false);
+    expect(written(store.kept, true)).toBe(0);
+    expect(written(store.kept, false)).toBe(1);
+  });
+
+  it('M12.17: the state the one routine leaves, by each source, is saved and read again as it was left: the extra try\'s with the flag set, the Revive\'s with it false', async () => {
+    const flags: boolean[] = [];
+    for (const source of ['revive', 'extraTry'] as const) {
+      // The rider's own routine (src/sim/rider/index.ts: rider.rise), on the contract's fixture with the Revive bought.
+      const f = makeFixture({ start: { purchases: { extraReroll: false, chestRedraw: false, revive: true } }, modules: { rider } });
+      expect(f.state.run.extraTryUsed).toBe(false);
+      rider.rise(f.state, f.ctx, source);
+      const store = lastingStore();
+      const saves = createSaves({ door: store.door(), rules });
+      await saves.open();
+      expect((await saves.beginRun(f.state)).saved).toBe(true);
+      const again = await openAgain(store.door());
+      expect(again.opened.run.kind).toBe('ready');
+      if (again.opened.run.kind !== 'ready') return;
+      expect(again.opened.run.state.run.extraTryUsed).toBe(f.state.run.extraTryUsed);
+      expect(hashState(again.opened.run.state)).toBe(hashState(f.state));
+      flags.push(again.opened.run.state.run.extraTryUsed);
+    }
+    expect(flags).toEqual([false, true]);
   });
 });
 
