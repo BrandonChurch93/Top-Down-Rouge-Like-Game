@@ -2,6 +2,25 @@
 
 Newest on top. Branch `agent/packs`. Times are Mountain Time, read by `TZ=America/Boise date`.
 
+## Dec 3, 2026, 5:00 AM MT: PACKS on t26, holds 4d7e88cd
+
+Main 4d7e88cd merged at 7e6b04f2 with no conflict. MEASURED on 7e6b04f2, 4:49 to 4:59 AM MT:
+- `npm test` exit 0: 348 files, 348 passed, 0 failed, 0 skipped; 4750 tests, 4648 passed, 0 failed, 91 skipped,
+  11 todo; tsc exit 0 inside it. (The trial t26 on main: 346 files, 4641 passed; mine add 2 files and 7 tests:
+  tests/packs/save-ids.test.ts 2, tests/packs/settings-row.test.ts 5.)
+- `npm run build` exit 0: 703 files, 18,557,122 bytes, the same count and bytes as main's own build in t26: the
+  51 Settings moments of src/packs/layouts/settings/ and src/packs/settings.ts are in no file of the showcase build.
+- `npm run packs` PASS: the proof build made, 50 tests in 7 files, 50 passed, 0 failed, 0 did not run; all 29
+  names of PACKS.md section 12 stand in a passed test's title on the proof build (read from
+  out/work/packs/vitest.json), and on the showcase build in the whole run above.
+- `picture-memory.mjs --check` PASS (3 pictures, peak 11.9 MB of 300 MB; the ledger is the lead's landing's);
+  `touch-wordings.mjs --check` current; `src/packs/carry.mjs --check` 384 layouts, 0 copies differ.
+NOT MEASURED on this tree: the three browser checks (last PASS on 15be0c8).
+Since PACKS dfeb0609 the rev holds: the card pressed where it is in sight (t25's red 1); the 51 Settings moments
+carried under src/packs/ (t25's red 2, my part); `settingsLayout` on the seam with its 5 tests; the test that
+every pack thing is an id the save's reader knows.
+CONTRACT 3 (README "What each owner fills"): none of the lines the lead's mail names is mine.
+
 ## Dec 3, 2026, 4:31 AM MT: the seam's `settingsLayout` (the lead's ruling of 4:25 AM MT on Q1; G2: yes, 4:28 AM MT)
 
 Built: `packPages.settingsLayout(where, family, textPct, reason?)` (src/app/doorways/pack-pages.ts; the model in
