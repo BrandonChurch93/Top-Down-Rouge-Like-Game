@@ -1,7 +1,8 @@
 // The Main menu: the wallet, the level that is open and the two doors that are earned, from a view of the
 // account; and its reducer (src/ui/road.ts): each door an `open` naming its screen. Where the road holds no
 // view of the screen the file stands as composed. The gear is the app's (it opens the Settings); the Resume
-// card's lines are the Resume panel's to lay (src/ui/binders/resume_panel.ts, the run save's reader).
+// card's lines are the Resume panel's to lay (src/ui/binders/resume_panel.ts, the run save's reader); a
+// banner's offers are the notices' reducer's (src/ui/binders/save_notices.ts).
 import { levels } from '../../data/index';
 import { count, each, named, setText, setVars } from '../bind';
 import type { Binder } from '../bind';
@@ -11,6 +12,7 @@ import { TABS } from './codex_armoury';
 import type { Kept } from './g2/account';
 import { hasRun, openLevel } from './g2/account';
 import { OPENS } from './g2/deeds';
+import type { Banner } from './g2/trouble';
 import { viewIn } from './g2/view';
 
 export const screens = ['main_menu'] as const;
@@ -36,21 +38,48 @@ export interface MainView {
   doors: readonly Door[];
   /** The locked door whose lock tip is open (game-plan/SCREENS-menus.md l.576, LR243: one at a time). */
   tip: Door | null;
+  /**
+   * The oldest earned presentation not yet seen, where there is one: VIEW VICTORY stands
+   * (GAME-PLAN-exact-rules.md l.89, F6: "Main shows View victory for an unfinished presentation ... If
+   * several are deferred, show the oldest first"). Not named: none is owed.
+   */
+  victory?: Pending;
+  /** The trouble of the save whose banner lies on Main, given by the app (not of the account). Not named: none. */
+  trouble?: Banner;
 }
+/** One entry of the account's `pending`, as the save keeps it. */
+export type Pending = NonNullable<Kept['pending']>[number];
 
 export const LEVEL_SELECT = 'level_select';
 export const RESUME_CARD = 'resume_card';
 export const UPGRADES = 'menu.main.upgrades';
 export const STORE = 'menu.main.store';
+export const VIEW_VICTORY = 'menu.main.view_victory';
 
-/** The composed moment of a view: with a ride saved the Resume card stands. */
-export const momentOf = (view: MainView): 'saved' | 'early_locked' => (view.run ? 'saved' : 'early_locked');
+/** The moment composed with the lock tip of each door open. */
+const TIPPED: Record<Door, 'locked_row_tooltip' | 'locked_row_tooltip_codex'> = { stable: 'locked_row_tooltip', codex: 'locked_row_tooltip_codex' };
+/** The trouble under which Main is read-only (exact rules H6; LR500, which changes LR410: the read-only Main under a banner). */
+export const READ_ONLY: Banner = 'other_tab';
+/** What the read-only Main does not open: the composed `second_tab` dims these four and leaves the Stable and the Codex open. */
+export const SHUT_READ_ONLY: readonly string[] = [RESUME_CARD, LEVEL_SELECT, UPGRADES, STORE];
+export const readOnly = (view: MainView): boolean => view.trouble === READ_ONLY;
+
+/**
+ * The composed moment of a view. With a ride saved the Resume card stands, and under the other tab's
+ * banner Main is read-only. With none saved: VIEW VICTORY where a presentation is owed, else a lock tip
+ * that is open, else the early menu. NOT SHOWN, for no file of Main is composed with them: a lock tip or
+ * VIEW VICTORY beside the Resume card, the other tab's banner with no ride saved, the storage banner.
+ */
+export function momentOf(view: MainView): 'saved' | 'second_tab' | 'view_victory' | 'locked_row_tooltip' | 'locked_row_tooltip_codex' | 'early_locked' {
+  if (view.run) return readOnly(view) ? 'second_tab' : 'saved';
+  if (view.victory !== undefined) return 'view_victory';
+  return view.tip !== null ? TIPPED[view.tip] : 'early_locked';
+}
 
 /**
  * Lay a view over a copy of a file of Main: the wallet, the open level, and each earned door open or locked
  * (a locked door keeps its place and its word and wears the lock: the state the composed locked door has).
- * NOT SHOWN: the lock tip (no file of Main is composed with the `tooltip` part or the notice plate of
- * l.576; the view holds which is open, for the app or a composed form to show).
+ * The lock tip, VIEW VICTORY and the banner are the file's own: `momentOf` names the file that holds them.
  */
 export function show(elements: LayoutElement[], view: MainView): void {
   setText(named(elements, 'wallet'), count(view.gold));
@@ -70,12 +99,18 @@ export const bind: Binder = (elements, ctx) => {
 
 /**
  * The view of an account. The doors earned are the account's `doors` (a HOLE of the save: see
- * src/ui/binders/g2/account.ts); a tip that was open stays open while its door is locked.
+ * src/ui/binders/g2/account.ts); a tip that was open stays open while its door is locked; a trouble the
+ * app laid on the view stays. PICK (GAME-PLAN-exact-rules.md l.89, F6, "show the oldest first", and the
+ * save names no order of `pending`): the first entry of the list is read as the oldest.
  */
 export function viewOf(account: Kept, was?: MainView): MainView {
   const doors = EARNED.filter((d) => (account.doors ?? []).includes(d));
   const tip = was?.tip ?? null;
-  return { gold: account.gold, open: openLevel(account), run: hasRun(account) === true, doors, tip: tip !== null && !doors.includes(tip) ? tip : null };
+  const victory = (account.pending ?? [])[0];
+  return {
+    gold: account.gold, open: openLevel(account), run: hasRun(account) === true, doors, tip: tip !== null && !doors.includes(tip) ? tip : null,
+    ...(victory === undefined ? {} : { victory }), ...(was?.trouble === undefined ? {} : { trouble: was.trouble }),
+  };
 }
 
 /** The screen a door opens. PICK (SCREENS-menus.md l.586, "Codex from Main; its tabs are siblings", names no tab the Codex opens on): the first tab of the Codex's own list. */
@@ -89,6 +124,9 @@ const BEHIND: Record<Door, string> = { stable: OPENS.stable, codex: Object.value
  * `early_locked`: "Any tap, on the tooltip too, or a move of the focus puts it away; a tap on it presses
  * nothing under it"): a press on a control puts the tip away and is taken; a press on the locked door whose
  * tip is open only closes it. Back with a tip open closes it; else Main is left (to the Title).
+ * VIEW VICTORY opens the Victory `with` the presentation owed (l.576: "returns to the oldest deferred earned
+ * presentation via its saved Victory"). Read-only, under the other tab's banner, the four the composed
+ * moment dims take no press. A banner's offers are not taken here: the notices' reducer takes them.
  */
 export function press(view: MainView, control: string): Step<MainView> | null {
   const shut: MainView = { ...view, tip: null };
@@ -98,6 +136,8 @@ export function press(view: MainView, control: string): Step<MainView> | null {
     if (view.doors.includes(door)) return { kind: 'open', view: shut, screen: BEHIND[door] };
     return { kind: 'stay', view: { ...view, tip: view.tip === door ? null : door } };
   }
+  if (readOnly(view) && SHUT_READ_ONLY.includes(control)) return null;
+  if (control === VIEW_VICTORY) return view.victory !== undefined ? { kind: 'open', view: shut, screen: OPENS.victory, with: { presentation: view.victory } } : null;
   if (control === LEVEL_SELECT) return { kind: 'open', view: shut, screen: OPENS.map };
   if (control === UPGRADES) return { kind: 'open', view: shut, screen: OPENS.upgrades };
   if (control === STORE) return { kind: 'open', view: shut, screen: OPENS.store };
