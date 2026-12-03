@@ -1,5 +1,36 @@
 # Report of core_math_builder (newest on top)
 
+## SOUND 5 on T22 (holds fa0ae7a1), Dec 3, 2026, Mountain Time
+
+Branch `agent/sound`, main fa0ae7a1 (T22) merged in at 96a231b7 (a merge, no rebase, no conflict). No line of the
+sound changed since SOUND 5 d4f7597a: this rev is that one on the newer main. src/data/MANIFEST.json not moved by me.
+ElevenLabs: 0 calls; no sound file.
+
+### MEASURED on 96a231b7 (Dec 3, 3:16 to 3:23 AM MT; the head after it adds only this file)
+
+- `npm test`: exit 0. The plan-values check and `tsc --noEmit` passed; vitest: 230 files passed, 1 skipped, 0 failed;
+  3,125 tests passed, 0 failed, 43 skipped. (The lead's trial t22: 3,124 passed, 42 skipped. Here: 2 tests more in
+  tests/sound/pairing.test.ts, both passed; and 1 of tests/tools/review.test.ts is skipped in my sparse clone, which
+  holds no kit pieces: its own `it.skipIf(!hasKit)`, l.47.)
+- `npm run build`: exit 0. dist/ holds 702 files, 14,900,163 bytes; 0 paths that are not relative; 0 outside addresses.
+- In that run: tests/sound/count.test.ts 12 passed, tests/sound/pairing.test.ts 6 passed, tests/app/core.test.ts 7
+  passed.
+- Its printed lines: `SOUND pairing: 1356 cues by the data's view; 53 ahead of it`; `SOUND cues 1356; with a trigger
+  of today's rules 353; waiting 1003: only CONTRACT 3 922, only the app 61, only the scene 20, mixed 0`; `loops: 83;
+  with an end of today's events: 82; with an end that waits on CONTRACT 3: 29; ended by the screens: 10; by the
+  scene: 4`.
+- `SOUND ride the scripted rider, seed 20261202: 2324 events, 29 cues of 353 fired; 4 loops started and ended, none left sounding: A001 1, E027 1, M010 1, S001 1`
+- `SOUND ride the rider who steers every tick, seed 20261202: 2786 events, 35 cues of 353 fired; 5 loops started and ended, none left sounding: A001 1, E027 1, M010 1, S001 1, S018 1`
+  (On d8ad8b5b this rider's run printed 11,525 events and 51 cues. No file of the sound changed between the two: the
+  run itself is another on T22. Why: UNKNOWN, not looked into; the rider is tests/sound/ride.ts on the bed of the sim.)
+
+### NOT DONE
+
+- The sound on CONTRACT 3's real events (the 922 cues that wait): made and held by tsc on a scratch merge of
+  origin/agent/contract-3, not on this branch, because the new event names do not compile on today's main. It
+  follows as SOUND 6 when CONTRACT 3 is on main.
+- As in SOUND 5: the data's view holds 53 cues and 11 triggers less than the sound (rows mailed to the data).
+
 ## SOUND 5 (the pairing reads the data's view), Dec 3, 2026, Mountain Time
 
 Branch `agent/sound`, main d8ad8b5b (BATCH 1) merged in at ce00c8d (a merge, no rebase, no conflict). Files of mine
