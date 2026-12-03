@@ -96,8 +96,9 @@ export function partsOf(register) {
 }
 
 /**
- * M2. PASS only if the check command exits 0, the register holds parts, each with id, kind, unit, state and
- * hash, no id twice, every state one the phase allows, and the record of the check gives the data's count by
+ * M2. PASS only if the check command exits 0, the register holds parts, each with id, kind, unit and state
+ * and the field `hash` (the hash of its file; null while the part names no file, as every stand-in does
+ * today: the mapper's mail of Dec 3, 2026, 12:46 AM MT), no id twice, every state one the phase allows, and the record of the check gives the data's count by
  * kind equal to the register's as the gate counts it, with nothing missing and nothing extra.
  * PICKS (kit/07-QUALITY-BAR.md l.34, row M2: "the register's count beside the data's count, equal";
  * kit/05-ARCHITECTURE.md l.106; kit/08-BUILD-ORDER.md l.109, "At this gate every part is `stand-in`"): the
@@ -120,7 +121,10 @@ export function readM2(m) {
   const lacking = [];
   const otherState = [];
   for (const p of parts) {
-    const lacks = ['id', 'kind', 'unit', 'state', 'hash'].filter((k) => typeof p?.[k] !== 'string' || p[k] === '');
+    const lacks = ['id', 'kind', 'unit', 'state'].filter((k) => typeof p?.[k] !== 'string' || p[k] === '');
+    // A part that names a file carries the file's hash; a part with no file carries the field, empty.
+    const names = typeof p?.file === 'string' && p.file !== '';
+    if (!p || !('hash' in p) || (names ? typeof p.hash !== 'string' || p.hash === '' : p.hash !== null && typeof p.hash !== 'string')) lacks.push('hash');
     if (lacks.length) { lacking.push(`${p?.id ?? 'a part with no id'} (${lacks.join(', ')})`); continue; }
     if (ids.has(p.id)) twice++;
     ids.add(p.id);
@@ -142,9 +146,10 @@ export function readM2(m) {
     beside = `the data's ${data.total} (by kind, register beside data: ${kinds.map((k) => `${k} ${byKind.get(k) ?? 0}/${data.byKind[k] ?? 0}`).join(', ')})`;
     if (data.total !== parts.length) faults.push(`the register's count ${parts.length} is not the data's ${data.total}`);
     if (differ.length) faults.push(`the counts differ in ${plural(differ.length, 'kind')}: ${list(differ)}`);
-    for (const key of ['missing', 'extra']) {
+    const lists = { missing: 'named by the data and missing in the register', extra: 'in the register and not named by the data', gone: 'removed from the register (nothing is removed from it: kit/05-ARCHITECTURE.md l.106)', badState: 'with a state that is none of the three' };
+    for (const key of Object.keys(lists)) {
       const v = m.record[key];
-      if (Array.isArray(v) && v.length) faults.push(`${v.length} ${key === 'missing' ? 'named by the data and missing in the register' : 'in the register and not named by the data'}: ${list(v.map(String), 4)}`);
+      if (Array.isArray(v) && v.length) faults.push(`${v.length} ${lists[key]}: ${list(v.map(String), 4)}`);
     }
   }
   const text = `${m.command ? `${m.command.shown} exit code ${m.command.code ?? 'none'}; ` : ''}${m.path}: ${plural(parts.length, 'part')} beside ${beside}` +

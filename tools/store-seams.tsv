@@ -1,0 +1,28 @@
+# The store seams' ledger: where the proof of each line of game-plan/STORES.md, section 4, is, for M12 of
+# the gate (kit/07-QUALITY-BAR.md l.44). Read by tools/gate.mjs through tools/lib/gate2.mjs (readM12).
+# Tab-separated. n: the line's number in the plan's list. opens: how the plan's line opens (checked against
+# the plan: a row that no longer matches fails its line). due: the phase that owns the proof, when it is
+# later than the gate's (empty: this phase). how: file (proof is a path that must exist), command (a command
+# the gate runs: hostcheck), line (another line of the gate, whose state it takes) or none. A seam whose
+# proof is a test needs no row here: title the test "M12.<n>: ..." and the gate finds it in npm test.
+# PICK (kit/07-QUALITY-BAR.md l.44; game-plan/STORES.md l.164): the plan names no place for this list; rows 1, 2
+# and 6 are my reading of which built thing proves the line, and every other row is `none` until its owner
+# brings a test or a file.
+n	opens	due	how	proof	owner	note
+1	Every file ships with the game and is loaded by a relative path		command	hostcheck	tools (T1)	the search of the built site for an outside address and the check that every path it loads is relative and in the site; the play itself is M6 and PLAY of this gate, in a browser that refuses every outside request (tools/browser.mjs, tools/playproof.mjs)
+2	The total size is tracked and stays under 200 MB		command	hostcheck	tools (T1)	the size lines of the plan, each beside the measured size of dist/; where the data holds no number the command says so and does not fail
+3	One doorway for saving, and it waits for an answer		none	none	the saves and the export code (V1)	
+4	One doorway for the phone		none	none	the store seams and the packs (K1)	
+5	The build setting `packs` is off in the showcase build		none	none	the store seams and the packs (K1)	the test packs_off_build_holds_no_purchase_code, which M13 also asks for by name
+6	The simulation is apart from the drawing and plays right at 30, 60 and 120 pictures a second		line	M4	the capture and the replays (I), the riders (H1) for the committed replays	every committed replay played at the three rates by npm run replay
+7	WebGL 2 is the base		none	none	the saves agent in src/core/ with the store seams (V1, K1)	
+8	Sprite sheets are 4096 px a side at most, loaded per land and released		none	none	the store seams and the packs (K1), with the measurement page (tools, npm run probe)	
+9	Sound		none	none	the sound events (S1)	
+10	Layout		none	none	the screens (G1)	
+11	Input		none	none	the screens (G1), with the rider (B)	
+12	When the page is hidden the game pauses and saves		none	none	the saves and the export code (V1)	
+13	Rights		none	none	the lead (the ledger of pictures and sounds is laid with the art, Phase 4)	
+14	The icon exists at 1024 px square with no transparency		none	none	the lead (a picture: Phase 4)	
+15	When the film is recorded, captures of real play are also taken at the stores' sizes	6	none	none	the film	the lead ruled this line Phase 6 (Dec 3, 2026, 12:27 AM MT)
+16	Words		none	none	the screens (G1), with the data (the text file)	
+17	The run save carries `extra_try_used` from day one, false when the Ride starts		none	none	the saves and the export code (V1)	
