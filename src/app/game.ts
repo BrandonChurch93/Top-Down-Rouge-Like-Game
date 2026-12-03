@@ -320,6 +320,8 @@ export const createGame: CreateGame = (options): AppGame => {
       screens: [
         { id: 'ui.face', what: `Every word is set in the browser's own "${STAND_IN_FACE}" face.`, endsWhen: 'The pipeline ships the font files of styles.json.' },
         ...(core.standInCards() ? [{ id: 'app.xp', what: 'While the enemies are the stub no body falls and no experience comes: at each new minute of the wave clock the rider is given what is missing to the next run level through the real cards module (src/app/standins/modules.ts). The hand itself is the real one.', endsWhen: 'buildModules() of src/sim/index.ts gives the real enemies module.' }] : []),
+        { id: 'ui.card-lines', what: 'A card of the hand shows its name, kind, rank and badge; its lines (what the rank changes, its partner, its mutation) are hidden.', endsWhen: 'The data gives a view of a card\'s lines by item and rank.' },
+        { id: 'app.page-icon', what: 'The page names an empty icon so that the browser asks the server for none.', endsWhen: 'index.html names the game\'s icon.' },
         { id: 'ui.kit', what: 'Every part of the kit is a face drawn by code in a colour of the data; every picture is a plain plate; every icon but Pause is a ring.', endsWhen: 'The kit\'s cut pieces and the pictures are in the build.' },
       ],
     }),

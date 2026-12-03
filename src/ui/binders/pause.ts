@@ -9,7 +9,6 @@ export const screens = ['pause', 'leave_prompt', 'end_run_confirm', 'restart_con
 
 /** The value beside each label of the run's stats, by the label's text key. */
 function statValues(state: State): Record<string, string> {
-  const d = state.build.derived;
   const c = state.charges;
   return {
     'run.pause.stat_time': clockText(state.clock.wave),
@@ -22,17 +21,44 @@ function statValues(state: State): Record<string, string> {
     'run.pause.stat_hold_left': count(c.hold),
     'run.pause.stat_redraw_left': count(c.redraw),
     'run.pause.stat_revive_left': count(state.rider.reviveLeft),
-    'run.pause.stat_armour': count(d.armour),
   };
+}
+
+/** The stats shown with a unit: the number is the run's; the form (its decimals and the unit after it) is the layout's own sample. */
+function statNumbers(state: State): Record<string, number> {
+  const d = state.build.derived;
+  return {
+    'run.pause.stat_armour': d.armour,
+    'run.pause.stat_speed': d.mountSpeed,
+    'run.pause.stat_might': d.damageMult,
+    'run.pause.stat_area': d.areaMult,
+    'run.pause.stat_attack_rate': d.attackRateMult,
+    'run.pause.stat_crit': d.critChancePct,
+    'run.pause.stat_pickup': d.pickupRadius,
+  };
+}
+
+/** A number written as the sample writes its own: as many decimals, the same words after it. Null when the sample is no number. */
+export function writtenLike(sample: unknown, value: number): string | null {
+  const m = /^(\d[\d,]*)(\.\d+)?(.*)$/.exec(String(sample ?? ''));
+  if (m === null) return null;
+  const decimals = m[2] === undefined ? 0 : m[2].length - 1;
+  return `${value.toFixed(decimals)}${m[3] ?? ''}`;
 }
 
 function bindStats(elements: LayoutElement[], state: State): void {
   const values = statValues(state);
+  const numbers = statNumbers(state);
   const walk = (list: LayoutElement[]): void => {
     list.forEach((el, i) => {
       if (el.text_key !== undefined && el.text_key.startsWith('run.pause.stat_') && el.text_key !== 'run.pause.stat_value' && / label$/.test(el.name)) {
         const value = list.slice(i + 1).find((n) => / value$/.test(n.name));
-        if (value !== undefined && value.name.replace(/ value$/, '') === el.name.replace(/ label$/, '')) setText(value, values[el.text_key] ?? NO_VALUE);
+        if (value !== undefined && value.name.replace(/ value$/, '') === el.name.replace(/ label$/, '')) {
+          const n = numbers[el.text_key];
+          const written = n === undefined ? null : writtenLike(value.vars?.['stat_value'] ?? value.text, n);
+          // A stat the state does not hold (chest luck) shows the dash.
+          setText(value, written ?? values[el.text_key] ?? NO_VALUE);
+        }
       }
       if (el.children) walk(el.children);
     });
