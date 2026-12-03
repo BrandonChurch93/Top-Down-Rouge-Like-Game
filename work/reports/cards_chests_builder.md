@@ -2,7 +2,7 @@
 
 Newest on top. Every claim is MEASURED (run: command and number), STATED (read, not run) or UNKNOWN.
 
-## SIGNS A (J3), LA4 2: land 4's eight numbers by DV17's names, no hand-ins; the downdraft and the pillar. Dec 3, 2026, 6:35 AM MT
+## SIGNS A (J3), LA4 2: land 4's eight numbers by DV17's names, no hand-ins; the downdraft and the pillar. Dec 3, 2026, 6:34 AM MT
 Branch agent/signs-a (agent/cards-chests is the same history, one report), code rev 7ae209af: holds main
 b636686e (T28: DV17 d30a6ea3, CONTRACT 3A and 3A2, BOSSES P3, SIGNS A LA3 1 71f9f1f8), merged as 77985e29,
 never rebased.
