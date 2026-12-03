@@ -45,17 +45,14 @@ function legalFloor(c: CardCtx, at: Vec): boolean {
 }
 /** A copy among the bag's props carries its number among the fight's figures (contract 3, B14: "the ids are the fight's own, from 1"). */
 type Copy = LordProp & { id: number };
-/**
- * The fight's last figure number, kept in the lord's bag beside the frame's own fields: the bag's `mem` is
- * the card's and is emptied at every tell, and a number must not come twice in a fight.
- */
-type Counted = { figureSeq?: number };
+/** The name, in the bag's lasting memory (frame.ts, `LordOwn.keep`), of the fight's last figure number: a number must not come twice in a fight. */
+const FIGURE_SEQ = 'figureSeq';
 function copyAt(c: CardCtx, code: string, at: Vec, until: number): boolean {
   if (!legalFloor(c, at)) return false;
   const shape: Shape = { kind: 'circle', x: at.x, y: at.y, r: c.body.radius };
-  const bag = c.own as typeof c.own & Counted;
-  const id = (bag.figureSeq ?? 0) + 1;
-  bag.figureSeq = id;
+  const last = c.own.keep?.[FIGURE_SEQ];
+  const id = (typeof last === 'number' ? last : 0) + 1;
+  c.own.keep = { ...c.own.keep, [FIGURE_SEQ]: id };
   const copy: Copy = { card: code, kind: COPY, shape, from: c.state.clock.tick, until, solid: false, id };
   c.own.props.push(copy);
   return true;
@@ -73,7 +70,9 @@ const FOLD = 'figuresFold';
 const VANISH = 'figureVanishes';
 /**
  * The copies standing now, written for the scene as the contract's figures (contract 3, B14). The bag's
- * props stay what the cards move; this is their picture, written wherever a copy of hers comes, goes or moves.
+ * props stay what the cards move; this is their picture, written where the frame writes what the fight
+ * says of itself (frame.ts, the lord's `shown`: the end of each of the frame's steps), so it is true on
+ * every tick, the tick of a gate, a Rise again and her death among them.
  * PICK (B14 gives a figure a `facing` and no line says which way a copy looks): the way she looks herself.
  */
 function showFigures(c: CardCtx): void {
@@ -86,18 +85,18 @@ function showFigures(c: CardCtx): void {
 }
 /**
  * The tell of a card with copies stands (frame.ts, the card's `told`: the way-out check let it through): its
- * copies are shown and said. A placement the frame gave to the fallback is never shown, said or folded.
+ * copies are said, and carry the word of their end from here. A placement the frame gave to the fallback is
+ * never said or folded, and is gone before it is shown.
  */
 function copiesTold(c: CardCtx): void {
   const mine = c.own.props.filter((p) => p.kind === COPY && p.card === c.own.card);
   if (mine.length === 0) return;
   for (const p of mine) p.sinks = FOLD;
   say(c, APPEAR);
-  showFigures(c);
 }
-/** The copies for which `goes` says so are taken off, with the word each carries, and the picture follows. */
+/** The copies for which `goes` says so are taken off, with the word each carries. */
 function foldCopies(c: CardCtx, goes: (p: LordProp) => boolean): void {
-  if (sinkProps(c, (p) => p.kind === COPY && goes(p)) > 0) showFigures(c);
+  sinkProps(c, (p) => p.kind === COPY && goes(p));
 }
 /** The copies of a card fold. */
 function fold(c: CardCtx, code: string): void {
@@ -455,7 +454,6 @@ function silverFootfall(code: string, heading: string): LordCard {
         const prop = c.own.props.find((q) => q.card === code && q.kind === COPY && (q as Copy).id === id);
         if (prop) prop.shape = { kind: 'circle', x: p.x, y: p.y, r: c.body.radius };
       });
-      showFigures(c);
     },
     strike(c, t, of) {
       for (const h of laid(c)) {
@@ -641,9 +639,8 @@ export function queen(ctx: Ctx, section: LordSection, _kit: LordKit): Lord {
         for (const p of c.own.props) if (p.kind === COPY && p.card === 'G6' && p.sinks !== undefined) p.sinks = VANISH;
         fold(c, 'G6');
       }
-      // The picture of the copies as they stand at this tick's start: a gate, a Rise again or her death took
-      // them off the bag in the frame's own step (frame.ts, cancel), which said their fold.
-      showFigures(c);
     },
+    // The picture of her copies, on every tick and at each hit and rest (contract 3, B14).
+    shown: showFigures,
   };
 }

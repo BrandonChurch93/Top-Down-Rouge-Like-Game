@@ -6,6 +6,7 @@ import { describe, expect, it } from 'vitest';
 import { addHazard } from '../../../../src/sim/contract/index';
 import type { Hazard, Shape, Vec } from '../../../../src/sim/contract/index';
 import { inShape } from '../../../../src/sim/boss/lords/geometry';
+import { lordOf } from '../../../../src/sim/boss/lords/index';
 import { curveOf } from '../../../../src/sim/boss/lords/late';
 import { NEAR, at, enter, events, hazards, hit, inside, kit, lordBody, lordFixture, own, radians, rideTo, tick, toGate, toPhase, until, untilStep, view } from './helpers';
 import type { LordFixture } from './helpers';
@@ -1100,28 +1101,70 @@ describe('her copies as the contract\'s figures and their moments (contract 3, B
     expect(moments(f).slice(said).filter((m) => FIGURE_MOMENTS.includes(m))).toEqual(['figureVanishes']);
   });
 
-  it('a gate reached while copies stand: the frame takes them off the bag and says their fold on that tick, once; MEASURED: the figures follow on her next tick, one tick later', () => {
+  it('a gate reached while copies stand: on that very tick they are off the bag, off the figures, and their fold is said, once', () => {
     const f = queen();
     enter(f);
     toTell(f, 'G2', () => rideTo(f, on(f, SOUTH, ringOf(f).r / 2)));
-    const stood = (f.state.boss!.figures ?? []).length;
-    expect(stood).toBeGreaterThan(0);
+    expect((f.state.boss!.figures ?? []).length).toBeGreaterThan(0);
     const said = moments(f).length;
     toGate(f);
     const gateTick = f.state.clock.tick;
     expect(own(f).step).toBe('break');
     expect(copies(f)).toHaveLength(0);
-    expect(events(f, 'bossBeat').filter((e) => e.moment === 'figuresFold').map((e) => e.tick)).toEqual([gateTick]);
-    // Until her next tick the contract's figures are the ones that stood.
-    expect(f.state.boss!.figures).toHaveLength(stood);
-    tick(f);
     expect(f.state.boss!.figures).toBeUndefined();
-    until(f, () => own(f).step !== 'break', 'the break ends');
+    expect(events(f, 'bossBeat').filter((e) => e.moment === 'figuresFold').map((e) => e.tick)).toEqual([gateTick]);
+    until(f, () => { expect(f.state.boss!.figures).toBeUndefined(); return own(f).step !== 'break'; }, 'the break ends');
     expect(moments(f).slice(said).filter((m) => FIGURE_MOMENTS.includes(m)).slice(0, 1)).toEqual(['figuresFold']);
     expect(events(f, 'bossBeat').filter((e) => e.moment === 'figuresFold')).toHaveLength(1);
   });
 
-  it('her death while copies stand: their fold is said on the tick victory is locked, once, and the figures are gone on her next tick and stay gone', () => {
+  it('a Rise again while copies stand: on that very tick they are off the figures and their fold is said, once', () => {
+    const f = queen();
+    enter(f);
+    toTell(f, 'G2', () => rideTo(f, on(f, SOUTH, ringOf(f).r / 2)));
+    expect((f.state.boss!.figures ?? []).length).toBeGreaterThan(0);
+    f.modules.boss.rest!(f.state, f.ctx, f.data.number('revive_boss_rest_s'));
+    expect(own(f).step).toBe('rest');
+    expect(copies(f)).toHaveLength(0);
+    expect(f.state.boss!.figures).toBeUndefined();
+    expect(events(f, 'bossBeat').filter((e) => e.moment === 'figuresFold').map((e) => e.tick)).toEqual([f.state.clock.tick]);
+  });
+
+  it('a placement with copies that the frame gives to the fallback (a tell cut by the test\'s hand to one tick, which leaves no way out): its copies are never shown, said or folded, and the numbers they took do not come again', () => {
+    const f = queen();
+    enter(f);
+    const place = (): void => rideTo(f, on(f, SOUTH, ringOf(f).r / 2));
+    toTell(f, 'G2', place);
+    const first = f.state.boss!.figures!.map((g) => g.id);
+    expect(first).toEqual([1, 2]);
+    // Round the loop to G2's next turn, its tell cut to a tick from here on.
+    untilStep(f, 'recovery', 'G2');
+    const card = lordOf(f.ctx, LAND).cards['G2']!;
+    const tellS = card.tellS;
+    card.tellS = 1 / f.ctx.ticks(1);
+    try {
+      const said = moments(f).length;
+      until(f, () => {
+        place();
+        // No figure but the first two is ever shown.
+        for (const g of f.state.boss!.figures ?? []) expect(first).toContain(g.id);
+        return own(f).fallback && own(f).step === 'tell';
+      }, 'the fallback told in G2\'s slot');
+      expect(own(f)).toMatchObject({ card: lordOf(f.ctx, LAND).section.fallback, fallback: true, slot: 1 });
+      expect(copies(f)).toHaveLength(0);
+      expect(f.state.boss!.figures).toBeUndefined();
+      // The first G2's copies folded in its recovery; nothing was said of the second's.
+      expect(moments(f).slice(said).filter((m) => FIGURE_MOMENTS.includes(m))).toEqual(['figuresFold']);
+      card.tellS = tellS;
+      until(f, () => { place(); return (f.state.boss!.figures ?? []).length > 0; }, 'the next copies');
+      // The two dropped copies took the numbers three and four.
+      expect(f.state.boss!.figures!.map((g) => g.id)[0]).toBe(first.length * 2 + 1);
+    } finally {
+      card.tellS = tellS;
+    }
+  });
+
+  it('her death while copies stand: on the tick victory is locked they are off the figures and their fold is said, once, and none comes after', () => {
     const f = queen();
     enter(f);
     toPhase(f, kit(f).phases);
@@ -1133,7 +1176,6 @@ describe('her copies as the contract\'s figures and their moments (contract 3, B
     expect(own(f).step).toBe('dying');
     expect(copies(f)).toHaveLength(0);
     expect(folds().slice(before).map((e) => e.tick)).toEqual([died]);
-    tick(f);
     expect(f.state.boss!.figures).toBeUndefined();
     until(f, () => { expect(f.state.boss?.figures).toBeUndefined(); return f.state.boss === null || f.state.boss.stage === 'dead'; }, 'the fight ends');
     expect(folds().slice(before)).toHaveLength(1);
