@@ -253,7 +253,7 @@ describe('the rows', () => {
   it('the scene\'s ring is a neutral line that grows and fades', () => {
     const at = (t: number): Part[] => {
       const rec = recorder(1 / 32);
-      ring(item('ring', { look: 'heal', size: 1, t }), rec.sink);
+      ring(item('ring', { look: 'riderHit', size: 1, t }), rec.sink);
       return rec.parts;
     };
     for (const p of at(0.2)) expect(danger.has(p.colour)).toBe(false);
@@ -265,14 +265,15 @@ describe('the rows', () => {
   it('registers its four rows through the seam, and a second call changes nothing', () => {
     const seen: string[] = [];
     expect(installMarks((kind, look, form) => { seen.push(`${kind}|${look}|${form}`); })).toBe(4);
-    expect(seen).toEqual(['hazard|*|*', 'warning|*|*', 'arena|*|*', 'ring|*|*']);
+    expect(seen).toEqual(['hazard|*|*', 'warning|*|*', 'arena|*|*', 'ring|riderHit|*']);
     try {
       installMarks();
       installMarks();
-      for (const [kind, painter] of MARK_ROWS) expect(lookFor(kind, 'circle.Heavy', 'tell')).toBe(painter);
+      for (const [kind, look, painter] of MARK_ROWS) expect(lookFor(kind, look === ANY ? 'circle.Heavy' : look, 'tell')).toBe(painter);
+      expect(lookFor('ring', 'heal', 'tell')).toBeNull();
       expect(lookFor('enemy', 'x', 'y')).toBeNull();
     } finally {
-      for (const [kind] of MARK_ROWS) unregister(kind, ANY, ANY);
+      for (const [kind, look] of MARK_ROWS) unregister(kind, look, ANY);
     }
     expect(lookFor('hazard', 'circle.Heavy', 'tell')).toBeNull();
   });

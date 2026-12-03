@@ -14,16 +14,21 @@ export { paintNumbers, dangerPalette } from './numbers';
 
 type Register = (kind: WorldKind, look: string, form: string, painter: WorldPainter) => void;
 
-/** The rows this part paints, each for every look and every form of its kind. */
-export const MARK_ROWS: readonly (readonly [WorldKind, WorldPainter])[] = [
-  ['hazard', hazard],
-  ['warning', warning],
-  ['arena', arena],
-  ['ring', ring],
+/**
+ * The rows this part paints: its kind, its look (`ANY` for every look) and its painter, each for every form.
+ * Of the row `ring` only the ring of a hit on the rider is this part's: the rings of heal, revive, level,
+ * gem, pickup and chest are the effects' (Q7; agreed by mail, Dec 3, 2026, 3:06 AM MT), so that neither
+ * part names every look of the row.
+ */
+export const MARK_ROWS: readonly (readonly [WorldKind, string, WorldPainter])[] = [
+  ['hazard', ANY, hazard],
+  ['warning', ANY, warning],
+  ['arena', ANY, arena],
+  ['ring', 'riderHit', ring],
 ];
 
 /** Registers the painters of the marks; gives how many rows it registered. */
 export function installMarks(register: Register = world): number {
-  for (const [kind, painter] of MARK_ROWS) register(kind, ANY, ANY, painter);
+  for (const [kind, look, painter] of MARK_ROWS) register(kind, look, ANY, painter);
   return MARK_ROWS.length;
 }
