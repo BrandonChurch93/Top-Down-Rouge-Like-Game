@@ -40,7 +40,15 @@ describe('the modules of src/data', () => {
     const modules = readdirSync(DATA).filter((n) => n.endsWith('.ts') && n !== 'index.ts');
     expect(modules.length).toBeGreaterThan(1);
     const index = readFileSync(join(DATA, 'index.ts'), 'utf8');
-    for (const m of modules) expect(index).toContain(`export * from './${m.replace(/\.ts$/, '')}';`);
+    // One module the door does not name, by the manifest: the packs' own (game-plan/PACKS.md: a build with the
+    // packs off holds none of it), read only by src/packs/.
+    const apart = (JSON.parse(readFileSync(join(DATA, 'MANIFEST.json'), 'utf8')) as { onlyThePacksRead: { module: string } }).onlyThePacksRead.module;
+    expect(modules).toContain(apart);
+    for (const m of modules) {
+      const line = `export * from './${m.replace(/\.ts$/, '')}';`;
+      if (m === apart) expect(index).not.toContain(line);
+      else expect(index).toContain(line);
+    }
     for (const [name, value] of Object.entries(settingsModule)) expect((whole as Record<string, unknown>)[name]).toBe(value);
     for (const [name, value] of Object.entries(viewsModule)) expect((whole as Record<string, unknown>)[name]).toBe(value);
     expect(whole.settingNumber).toBe(settingsModule.settingNumber);

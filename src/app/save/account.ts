@@ -1,0 +1,355 @@
+// The account save: what one profile keeps (game-plan/GAME-PLAN-exact-rules.md l.119, H1) and what the
+// export code carries (game-plan/GAME-PLAN-settings.md l.340). Its four first keys, and what each may hold,
+// are those of the plan's own check (game-plan/model/check_settings.py l.73 and l.191); every id is checked
+// against src/data, so no land, level, mount, weapon, cosmetic, deed or setting is typed here.
+//
+// PICKS (GAME-PLAN-settings.md l.340 lists what the export holds and names no key but
+// `account_schema_version`; check_settings.py l.73 names `gold`, `clears` and `settings`): the further keys
+// are named here, each for one thing of that list, and each may be left out of a code (it is then empty):
+// `unlocks` (levels, weapons, mounts, cosmetics, by id), `look` (the equipped cosmetic of each kind),
+// `loadout` (the chosen starter and mount), `records` (longest survived a level, best lord health bar a
+// land, Bestiary kills, achievement progress), `ranks` (permanent upgrades by id), `purchases` (single
+// purchases by id), `receipts` (once paid, by run id), `pending` (earned presentations not yet seen),
+// `first_ride` (the First Ride's flags, exact-rules l.143, I2) and `rides` (how many rides this profile
+// has begun: the next run's id and seed are drawn from it, so a page opened again never gives the same
+// run twice). The ids of `ranks` and `purchases` are checked for their form only, until the data carries
+// the table of permanent upgrades.
+import { catalogue, levels } from '../../data/index';
+import { copy, isObject } from './json';
+import type { Json } from './json';
+import type { SaveRules } from './numbers';
+import { initialSettings, settingsFault } from './setting-rules';
+import type { SettingValue } from './setting-rules';
+
+/** One settled run (exact-rules l.127, H5): paid once, kept for good. */
+export interface Receipt {
+  run_id: string;
+  /** The level ridden, as the rules name it. */
+  level: string;
+  /** How the run ended, as the rules name it. */
+  route: string;
+  /** The gold this receipt added to the wallet (after the wallet's bound). */
+  gold: number;
+  /** The mount ridden, from the saved ride, never the profile's equipment of the moment. */
+  mount_used_id: string;
+  /** The mount awarded; empty when none was. */
+  mount_awarded_id: string;
+  /** The run's end as the rules reported it, whole. */
+  end: Json;
+}
+
+export interface Account {
+  account_schema_version: number;
+  gold: number;
+  /** The levels cleared of each land, by the land's code. */
+  clears: Record<string, number[]>;
+  /** The settings that travel (the table's "Account save"). */
+  settings: Record<string, SettingValue>;
+  unlocks: { levels: string[]; weapons: string[]; mounts: string[]; cosmetics: string[] };
+  look: Record<string, string>;
+  loadout: { starter: string; mount: string } | null;
+  records: { longest: Record<string, number>; lord_best: Record<string, number>; bestiary: Record<string, number>; achievements: Record<string, number> };
+  ranks: Record<string, number>;
+  purchases: string[];
+  receipts: Record<string, Receipt>;
+  pending: Json[];
+  first_ride: string[];
+  rides: number;
+}
+
+// ---------------------------------------------------------------------------------------------------
+// The ids the data knows.
+
+/** The headings of src/data's catalogue that this file reads. */
+const GROUP = { mounts: 'Stable', starters: 'Armoury and build IDs', deeds: 'Achievements', store: 'Store and Outfitter / ', storeWeapons: 'Store and Outfitter / Weapons', bestiary: 'Bestiary / ' } as const;
+
+export interface KnownIds {
+  /** A land's code to the numbers of its levels. */
+  lands: Map<string, number[]>;
+  /** Every level as the rules name it (the land's code, a full stop, the level's number). */
+  levels: Set<string>;
+  mounts: Set<string>;
+  weapons: Set<string>;
+  starters: Set<string>;
+  /** A kind of cosmetic (the heading's last words) to its ids. */
+  cosmetics: Map<string, Set<string>>;
+  bestiary: Set<string>;
+  deeds: Set<string>;
+}
+
+let ids: KnownIds | null = null;
+
+function group(name: string): string[] {
+  const g = catalogue[name];
+  if (g === undefined) throw new Error(`The catalogue of src/data holds no group "${name}".`);
+  return g.order;
+}
+
+/** The ids of src/data that a save may name. */
+export function knownIds(): KnownIds {
+  if (ids !== null) return ids;
+  const lands = new Map<string, number[]>();
+  const all = new Set<string>();
+  for (const land of levels) {
+    if (land.code === undefined) continue;
+    lands.set(land.code, land.levels.map((l) => l.level));
+    for (const l of land.levels) all.add(levelName(land.code, l.level));
+  }
+  const cosmetics = new Map<string, Set<string>>();
+  const bestiary = new Set<string>();
+  for (const name of Object.keys(catalogue)) {
+    if (name.startsWith(GROUP.store) && name !== GROUP.storeWeapons) cosmetics.set(name.slice(GROUP.store.length), new Set(group(name)));
+    // The Bestiary's entries are its lands' groups: a heading that goes on with a land's code.
+    if (name.startsWith(GROUP.bestiary) && [...lands.keys()].some((code) => name.slice(GROUP.bestiary.length).startsWith(code))) {
+      for (const id of group(name)) bestiary.add(id);
+    }
+  }
+  ids = {
+    lands,
+    levels: all,
+    mounts: new Set(group(GROUP.mounts)),
+    weapons: new Set([...group(GROUP.starters), ...group(GROUP.storeWeapons)]),
+    starters: new Set(group(GROUP.starters)),
+    cosmetics,
+    bestiary,
+    deeds: new Set(group(GROUP.deeds)),
+  };
+  return ids;
+}
+
+/** A level as the rules name it. */
+export function levelName(land: string, level: number): string {
+  return `${land}.${level}`;
+}
+
+// ---------------------------------------------------------------------------------------------------
+// A new account.
+
+/** The account of a first launch: nothing earned, every travelling setting at the plan's default. */
+export function newAccount(rules: SaveRules): Account {
+  return {
+    account_schema_version: rules.accountVersion,
+    gold: 0,
+    clears: {},
+    settings: initialSettings(true),
+    unlocks: { levels: [], weapons: [], mounts: [], cosmetics: [] },
+    look: {},
+    loadout: null,
+    records: { longest: {}, lord_best: {}, bestiary: {}, achievements: {} },
+    ranks: {},
+    purchases: [],
+    receipts: {},
+    pending: [],
+    first_ride: [],
+    rides: 0,
+  };
+}
+
+// ---------------------------------------------------------------------------------------------------
+// The check of every key and value (exact-rules l.133, H8; ruling LR85: before any preview).
+
+const isCount = (v: unknown): v is number => typeof v === 'number' && Number.isInteger(v) && v >= 0;
+const isAmount = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v) && v >= 0;
+const isName = (v: unknown): v is string => typeof v === 'string' && v.length > 0;
+
+/** A list of ids, each once and each known. */
+function listFault(what: string, value: unknown, known: (id: string) => boolean): string | null {
+  if (!Array.isArray(value)) return `${what} is not a list`;
+  const seen = new Set<string>();
+  for (const id of value) {
+    if (typeof id !== 'string' || !known(id)) return `${what} names the unknown id ${JSON.stringify(id)}`;
+    if (seen.has(id)) return `${what} names ${id} twice`;
+    seen.add(id);
+  }
+  return null;
+}
+
+/** A map from a known id to a value. */
+function mapFault(what: string, value: unknown, known: (id: string) => boolean, good: (v: unknown) => boolean): string | null {
+  if (!isObject(value)) return `${what} is not an object`;
+  for (const [id, v] of Object.entries(value)) {
+    if (!known(id)) return `${what} names the unknown id ${JSON.stringify(id)}`;
+    if (!good(v)) return `${what} holds ${JSON.stringify(v)} for ${id}`;
+  }
+  return null;
+}
+
+function shapeFault(what: string, value: unknown, parts: Record<string, (v: unknown) => string | null>): string | null {
+  if (!isObject(value)) return `${what} is not an object`;
+  for (const key of Object.keys(value)) if (!(key in parts)) return `${what} holds the unknown key ${key}`;
+  for (const [key, check] of Object.entries(parts)) {
+    if (!(key in value)) return `${what} lacks ${key}`;
+    const fault = check(value[key]);
+    if (fault !== null) return fault;
+  }
+  return null;
+}
+
+function receiptFault(id: string, value: unknown, known: KnownIds): string | null {
+  const what = `the receipt ${id}`;
+  return shapeFault(what, value, {
+    run_id: (v) => (v === id ? null : `${what} is kept under another run's id`),
+    level: (v) => (typeof v === 'string' && known.levels.has(v) ? null : `${what} names the unknown level ${JSON.stringify(v)}`),
+    route: (v) => (isName(v) ? null : `${what} names no end`),
+    gold: (v) => (isCount(v) ? null : `${what} holds no whole amount of gold`),
+    mount_used_id: (v) => (typeof v === 'string' && known.mounts.has(v) ? null : `${what} names the unknown mount ${JSON.stringify(v)}`),
+    mount_awarded_id: (v) => (v === '' || (typeof v === 'string' && known.mounts.has(v)) ? null : `${what} names the unknown mount ${JSON.stringify(v)}`),
+    end: () => null,
+  });
+}
+
+/** The check of each key. The first four are the plan's (check_settings.py l.191); the rest are this file's. */
+function keyChecks(rules: SaveRules, known: KnownIds): Record<string, { required: boolean; fault(v: unknown): string | null }> {
+  const anyCosmetic = (id: string): boolean => [...known.cosmetics.values()].some((set) => set.has(id));
+  return {
+    account_schema_version: { required: true, fault: (v) => (v === rules.accountVersion ? null : 'the version is not this build\'s') },
+    // PICK (exact-rules l.137, H10, "The wallet stops there"; check_settings.py l.211 asks only a whole
+    // amount from nothing): a code whose gold is past the wallet's bound is no account of this game.
+    gold: { required: true, fault: (v) => (isCount(v) && v <= rules.walletMax ? null : 'gold is not a whole amount from nothing to the wallet\'s bound') },
+    clears: {
+      required: true,
+      fault(v) {
+        if (!isObject(v)) return 'clears is not an object';
+        for (const [land, list] of Object.entries(v)) {
+          const numbers = known.lands.get(land);
+          if (numbers === undefined) return `clears names the unknown land ${land}`;
+          if (!Array.isArray(list) || list.some((n) => typeof n !== 'number' || !numbers.includes(n))) return `clears holds a level that ${land} does not have`;
+          if (new Set(list).size !== list.length) return `clears names a level of ${land} twice`;
+        }
+        return null;
+      },
+    },
+    settings: { required: true, fault: (v) => settingsFault(v, true) },
+    unlocks: {
+      required: false,
+      fault: (v) => shapeFault('unlocks', v, {
+        levels: (x) => listFault('unlocks.levels', x, (id) => known.levels.has(id)),
+        weapons: (x) => listFault('unlocks.weapons', x, (id) => known.weapons.has(id)),
+        mounts: (x) => listFault('unlocks.mounts', x, (id) => known.mounts.has(id)),
+        cosmetics: (x) => listFault('unlocks.cosmetics', x, anyCosmetic),
+      }),
+    },
+    look: {
+      required: false,
+      fault(v) {
+        if (!isObject(v)) return 'look is not an object';
+        for (const [kind, id] of Object.entries(v)) {
+          const set = known.cosmetics.get(kind);
+          if (set === undefined) return `look names the unknown kind ${kind}`;
+          if (typeof id !== 'string' || !set.has(id)) return `look names the unknown id ${JSON.stringify(id)} for ${kind}`;
+        }
+        return null;
+      },
+    },
+    loadout: {
+      required: false,
+      fault: (v) => (v === null ? null : shapeFault('loadout', v, {
+        starter: (x) => (typeof x === 'string' && known.starters.has(x) ? null : `loadout names the unknown starter ${JSON.stringify(x)}`),
+        mount: (x) => (typeof x === 'string' && known.mounts.has(x) ? null : `loadout names the unknown mount ${JSON.stringify(x)}`),
+      })),
+    },
+    records: {
+      required: false,
+      fault: (v) => shapeFault('records', v, {
+        longest: (x) => mapFault('records.longest', x, (id) => known.levels.has(id), isAmount),
+        lord_best: (x) => mapFault('records.lord_best', x, (id) => known.lands.has(id), isAmount),
+        bestiary: (x) => mapFault('records.bestiary', x, (id) => known.bestiary.has(id), isCount),
+        achievements: (x) => mapFault('records.achievements', x, (id) => known.deeds.has(id), isAmount),
+      }),
+    },
+    ranks: { required: false, fault: (v) => mapFault('ranks', v, isName, isCount) },
+    purchases: { required: false, fault: (v) => listFault('purchases', v, isName) },
+    receipts: {
+      required: false,
+      fault(v) {
+        if (!isObject(v)) return 'receipts is not an object';
+        for (const [id, receipt] of Object.entries(v)) {
+          const fault = receiptFault(id, receipt, known);
+          if (fault !== null) return fault;
+        }
+        return null;
+      },
+    },
+    pending: { required: false, fault: (v) => (Array.isArray(v) && v.every(isObject) ? null : 'pending is not a list of objects') },
+    first_ride: { required: false, fault: (v) => listFault('first_ride', v, isName) },
+    rides: { required: false, fault: (v) => (isCount(v) ? null : 'rides is not a whole count') },
+  };
+}
+
+/** Why an object of this build's version is no account; null when it is one. Keys that may be left out may be absent. */
+export function accountFault(value: unknown, rules: SaveRules): string | null {
+  if (!isObject(value)) return 'the account is not an object';
+  const checks = keyChecks(rules, knownIds());
+  for (const key of Object.keys(value)) if (!(key in checks)) return `the unknown key ${key}`;
+  for (const [key, check] of Object.entries(checks)) {
+    if (!(key in value)) {
+      if (check.required) return `the key ${key} is missing`;
+      continue;
+    }
+    const fault = check.fault(value[key]);
+    if (fault !== null) return fault;
+  }
+  return null;
+}
+
+export type AccountRead =
+  | { ok: true; account: Account; migratedFrom: number | null }
+  /** `newer`: a version above this build's. `invalid`: no version, one that cannot be, or a key, value or id that is not known. */
+  | { ok: false; reason: 'newer' | 'invalid'; why: string };
+
+/** The version marker of a saved object, judged before anything else of it is read (LR85's order; H9). */
+export function versionOf(value: unknown, key: string, current: number): { version: number } | { reason: 'newer' | 'invalid'; why: string } {
+  if (!isObject(value)) return { reason: 'invalid', why: 'it is not an object' };
+  const version = value[key];
+  if (typeof version !== 'number' || !Number.isInteger(version)) return { reason: 'invalid', why: `${key} is not a whole number` };
+  if (version > current) return { reason: 'newer', why: `${key} is ${version}, and this build reads up to ${current}` };
+  return { version };
+}
+
+/**
+ * An object read as an account: its version first, then the migrators of every older version in order, then
+ * every key, value and id; the result is a whole account of this build, the keys a code left out filled in
+ * and every travelling setting present (a setting the object does not hold takes the plan's default, H9).
+ * The object given is not changed. A version with no migrator up to this build's is invalid (in the first
+ * build that is every version below it, GAME-PLAN-settings.md l.338).
+ */
+export function readAccount(value: unknown, rules: SaveRules): AccountRead {
+  const marker = versionOf(value, 'account_schema_version', rules.accountVersion);
+  if ('reason' in marker) return { ok: false, ...marker };
+  let object = copy(value as { [key: string]: Json });
+  const from = marker.version;
+  for (let v = from; v < rules.accountVersion; v++) {
+    const migrate = rules.accountMigrators[v];
+    if (migrate === undefined) return { ok: false, reason: 'invalid', why: `account_schema_version ${from} is not one this build reads` };
+    object = migrate(object);
+    if (!isObject(object) || object['account_schema_version'] !== v + 1) return { ok: false, reason: 'invalid', why: `the account of version ${v} did not become one of version ${v + 1}` };
+  }
+  const fault = accountFault(object, rules);
+  if (fault !== null) return { ok: false, reason: 'invalid', why: fault };
+  const fresh = newAccount(rules);
+  const account = { ...fresh, ...(object as unknown as Partial<Account>) };
+  account.settings = { ...fresh.settings, ...account.settings };
+  return { ok: true, account, migratedFrom: from === rules.accountVersion ? null : from };
+}
+
+/** What the import's preview shows (exact-rules l.133, H8): version, land and clear counts, gold, unlocked mounts and weapons. */
+export interface Preview {
+  version: number;
+  lands: number;
+  clears: number;
+  gold: number;
+  mounts: string[];
+  weapons: string[];
+}
+
+export function previewOf(account: Account): Preview {
+  const lists = Object.values(account.clears);
+  return {
+    version: account.account_schema_version,
+    lands: lists.filter((l) => l.length > 0).length,
+    clears: lists.reduce((n, l) => n + l.length, 0),
+    gold: account.gold,
+    mounts: [...account.unlocks.mounts],
+    weapons: [...account.unlocks.weapons],
+  };
+}
