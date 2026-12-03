@@ -30,7 +30,7 @@
 // on its file), what the record says more of the part (`floor`, `floor_inset_pt`, `floor_fill`,
 // `inner_shadow_pt`, `px_per_pt`, `run`, `way`, `well`, `clear_from`, `fixed`, `middle`, `ink`, `status`, `painted_as`;
 // the words of a fault stay in assets-src/ui-kit/kit.json; and of a bar's track `well_mask`, the shape of its well as a
-// picture, see WELLS below), `by_code{}` (the parts the kit draws by code, no picture) and `lacking[]` (the names the screens
+// picture, see WELLS below; and of a frame `band_pt`, how far its painted band reaches in from each edge as drawn, see BANDS below), `by_code{}` (the parts the kit draws by code, no picture) and `lacking[]` (the names the screens
 // ask and the kit does not hold, each with the screens that ask it).
 // And on every row with a `file`, `hold`: `run` or `menus`, when the picture is held (see HOLDS below); the same
 // word stands on the picture's row of pack.json's `sheets`, where the ledger of picture memory reads it. Two rows
@@ -171,6 +171,17 @@ const MADE = 'made/part.json';
  */
 export const WELLS = 'wells/wells.json';
 export const WELL_FILE = (name) => `kit/${name}.well.png`;
+/**
+ * The bands of the frames (KIT 13; the lead's order of Dec 3, 2026, 3:35 PM MT, and its ruling of 3:44 PM MT, on
+ * the third screens agent's question: "THE BAND IS AS DRAWN ... band_pt is a list of four numbers in pt in the
+ * order left, top, right, bottom"). How far a frame's painted band reaches in from its edge, read on the frame's
+ * cut picture by assets-src/ui-kit/bands/make.py with the record's own walk and written to its index; this
+ * script puts it on the frame's row: `band_pt` (the four, in pt at the row's `slice_pt`: the reach in px times
+ * `slice_pt` over the top slice), `band_px` (the four reaches in px, where the picture could be read) and
+ * `band_from` ("picture": read; "record" or "slice_pt": a frame whose middle is painted cannot be read and keeps
+ * what the record's function has for it, its own band_pt in the record or its slice_pt, four times).
+ */
+export const BANDS = 'bands/bands.json';
 /**
  * What a row of the register carries over from the record as it stands. `painted_as` (the record's word of a
  * picture that is a state already, research/round7/compose/SCHEMA.md l.555: a dead plate): the lead's yes of
@@ -584,6 +595,19 @@ export function build(root = ROOT) {
   const lacking = [];
   const lack = (a, why) => lacking.push({ name: a.name, what: a.what, ...(a.states.length ? { states: a.states } : {}), screens: a.screens, why });
   const wells = existsSync(join(root, SRC, WELLS)) ? readJson(join(root, SRC, WELLS)).rows ?? {} : {};
+  const bands = existsSync(join(root, SRC, BANDS)) ? readJson(join(root, SRC, BANDS)).rows ?? {} : {};
+  /** The band of a frame: its row of the bands' index, held to the picture and the scale it was read on. */
+  const bandOf = (name) => {
+    const b = bands[name];
+    const row = kit.rows[name];
+    const again = `run ${SRC}/bands/make.py`;
+    if (!b) { faults.push(`${name}: a frame with no row in ${SRC}/${BANDS} (${again})`); return null; }
+    if (b.of !== row.original || b.of_sha256 !== row.sha256) faults.push(`${name}: its band was read on another picture than the frame's (${SRC}/${BANDS}: ${again})`);
+    if (b.slice_pt !== row.slice_pt || b.top !== row.slice.top) faults.push(`${name}: its band was laid on another scale than the frame's slice_pt over its top slice (${SRC}/${BANDS}: ${again})`);
+    const four = (v) => Array.isArray(v) && v.length === 4 && v.every((n) => typeof n === 'number' && n > 0);
+    if (!four(b.band_pt) || (b.from === 'picture') !== four(b.px)) { faults.push(`${name}: its row of ${SRC}/${BANDS} holds no four numbers (${again})`); return null; }
+    return { band_pt: b.band_pt, ...(b.px ? { band_px: b.px } : {}), band_from: b.from };
+  };
   /** The first name, by the alphabet, of the rows the record gives one original (rows made from a take have their own). */
   const ownerOf = new Map();
   for (const name of Object.keys(kit.rows).sort()) { const r = kit.rows[name]; if (typeof r.original === 'string' && !r.take && !ownerOf.has(r.original)) ownerOf.set(r.original, name); }
@@ -657,6 +681,7 @@ export function build(root = ROOT) {
     if (kind === 'frame') out.slice = row.slice;
     if (kind === 'plate') out.caps = row.caps;
     for (const k of CARRIED) if (row[k] !== undefined) out[k] = row[k];
+    if (kind === 'frame') Object.assign(out, bandOf(name) ?? {});
     if (row.kind !== kind) out.kit_kind = row.kind;
     const mask = wellOf(name);
     if (mask) {
@@ -757,7 +782,7 @@ export function build(root = ROOT) {
   faults.push(...rampFaultsOf(byCode));
   const register = {
     version: VERSION,
-    note: 'Written by `node pipeline/art/ui_kit.mjs`; never by hand. The interface kit\'s parts for the HUD, the Level up screen, the chest opening, Victory and Defeat: each row is a part by the layout\'s name, its file under assets/ui/, its box on that file (`frame`), how it is laid (`kind`, `slice` with `slice_pt`, `caps`), and the original it is a byte copy of (`from`, with its sha256 under `originals`). The numbers are those of the slicing record.',
+    note: 'Written by `node pipeline/art/ui_kit.mjs`; never by hand. The interface kit\'s parts for the HUD, the Level up screen, the chest opening, Victory and Defeat: each row is a part by the layout\'s name, its file under assets/ui/, its box on that file (`frame`), how it is laid (`kind`, `slice` with `slice_pt`, `caps`; of a frame `band_pt`, how far its painted band reaches in from the left, the top, the right and the bottom edge in pt at its `slice_pt`, as drawn), and the original it is a byte copy of (`from`, with its sha256 under `originals`). The numbers are those of the slicing record.',
     record: kit.record,
     screens: kit.screens,
     originals: sorted(originals),
@@ -846,7 +871,7 @@ export function listOf(register) {
   const lines = [];
   const rows = Object.entries(register.parts);
   lines.push(`PARTS (${rows.length}):`);
-  for (const [name, r] of rows) lines.push(`  ${name}: ${r.kind}${r.kit_kind ? ` (${r.kit_kind})` : ''}, ${r.size.join(' x ')}${r.slice ? `, slice ${r.slice.left} ${r.slice.top} ${r.slice.right} ${r.slice.bottom} at ${r.slice_pt} pt` : ''}${r.caps ? `, caps ${r.caps.join(' ')}` : ''}${r.states ? `, states ${Object.keys(r.states).join(', ')}` : ''}${r.copy_of ? `, ${r.copy_of} in another ink` : ''}, ${r.status ?? 'no status'}${r.asked_by ? `; asked by ${r.asked_by.join(', ')}` : '; leaned on'}`);
+  for (const [name, r] of rows) lines.push(`  ${name}: ${r.kind}${r.kit_kind ? ` (${r.kit_kind})` : ''}, ${r.size.join(' x ')}${r.slice ? `, slice ${r.slice.left} ${r.slice.top} ${r.slice.right} ${r.slice.bottom} at ${r.slice_pt} pt, band ${r.band_px ? `${r.band_px.join(' ')} px, ` : ''}${r.band_pt.join(' ')} pt (${r.band_from})` : ''}${r.caps ? `, caps ${r.caps.join(' ')}` : ''}${r.states ? `, states ${Object.keys(r.states).join(', ')}` : ''}${r.copy_of ? `, ${r.copy_of} in another ink` : ''}, ${r.status ?? 'no status'}${r.asked_by ? `; asked by ${r.asked_by.join(', ')}` : '; leaned on'}`);
   const code = Object.keys(register.by_code);
   lines.push(`BY CODE (${code.length}): ${code.join(', ')}`);
   lines.push(`LACKING (${register.lacking.length}):`);
