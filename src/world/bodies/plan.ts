@@ -112,6 +112,8 @@ export function regularClipTable(): RegularClips {
  * and `4 over 0.44 s: impact, crest/shape breaks stance, weight goes down, slow rim goes dark` of the death.
  * The keys are the elite's own (assets-src/<part>-elite/own.json); the recovery's count is the regular's, and
  * its keys are the regular's still.
+ * PICK (game-plan/ENEMIES-behaviours.md l.627, `4 / 4 / 3`: the recovery's count is the same in both columns):
+ * an elite's recovery is played on the regular's three keys, no take of its own.
  */
 let eliteClips: RegularClips | null = null;
 export function eliteClipTable(): RegularClips {
@@ -250,6 +252,8 @@ export function drawnLengthL(className: string): number {
  * A body of the data as its painter needs it: its class, its gait and the cards of its role. `elite`: the
  * cards of its role's elite first (`<card>, elite <role>`: its own tell, strike and recovery, as
  * ENEMIES-behaviours.md l.88 and l.137 say, `use their own cards`), then the regular's.
+ * PICK (game-plan/ENEMIES-behaviours.md l.88, l.137): the elite's card stands first, so it is the one a body
+ * plays where the rules name no card; the regular's stay, found by their names.
  */
 export interface BodyOfPlan { id: string; name: string; role: string; className: string; gait: Gait; cards: EnemyAttackCard[] }
 export function bodyOfPlan(id: string, elite = false): BodyOfPlan {

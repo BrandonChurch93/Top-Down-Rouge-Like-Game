@@ -226,6 +226,8 @@ function attackPose(a: AttackClips, state: 'tell' | 'strike' | 'recover', left: 
  * (`Hook, Swarmer`), then by its bare name (`Hook`); a word that names no card of the body, and no word at
  * all, is the first card of the body's role, so that no form of the code can hide a tell (the wind-up is a
  * regular's only warning: ENEMIES-behaviours.md, `No ground mark for a regular`).
+ * PICK (game-plan/ENEMIES-behaviours.md l.36 to l.38, a tell is shown before a hit lands; the manager's rule
+ * BUILD-24 point 1 of Dec 3, 2026, 5:10 AM MT): the first card where the rules name none.
  */
 export function attackOf(clips: BodyClips, card: string | undefined): AttackClips | undefined {
   if (card !== undefined && card !== '') {
