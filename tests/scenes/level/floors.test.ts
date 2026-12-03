@@ -105,7 +105,7 @@ describe('the floors of the screen at the camera\'s largest zoom', () => {
     for (const n of NAMES) {
       const w = WINDOWS[n]!;
       const point = pointL(w, largestZoom(w));
-      for (const flags of [0, FLAG.crit]) {
+      for (const flags of [0, FLAG.big]) {
         const parts = partsOf(item('number', { value: 18, size: pickupSize(), flags }), point);
         expect(parts.length).toBeGreaterThan(0);
         for (const p of parts) {

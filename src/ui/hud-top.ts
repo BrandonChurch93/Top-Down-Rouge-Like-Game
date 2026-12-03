@@ -14,7 +14,7 @@ const SCREEN = 'boss_bar';
 const MOMENT = 'bar_giant';
 
 /** The pins that hold a piece to the top of the window. */
-const TOP_PINS: readonly Pin[] = ['span_top', 'top', 'top_left', 'top_right'];
+export const TOP_PINS: readonly Pin[] = ['span_top', 'top', 'top_left', 'top_right'];
 /** The build's slots: they stand in the left corner under the strip, not across it. */
 const SLOT = /^(weapon|relic) slot /;
 /** The boss's block: its name, its plate and its bar. */
