@@ -12,7 +12,7 @@ import { addHazard, enemyById } from '../../contract/index';
 import type { Ctx, DataId, Enemy, Hazard, JsonObject, Shape, State, Vec } from '../../contract/index';
 import type { CardKeys, GuardPose, Hand, HandSays, Host } from '../frame';
 import { births, cardsOfElite } from './cards';
-import type { Card, Lock, Look, Mark, Motion } from './cards';
+import type { Act, Card, Lock, Look, Mark, Motion } from './cards';
 
 /** A hazard of this hand that still runs: its id, its group, its cast and the tick it ends. */
 interface Rec { id: number; g: number; cast: number; end: number }
@@ -296,6 +296,17 @@ function strikeBegins(state: State, e: Enemy, host: Host, bag: EliteBag, card: C
   }
 }
 
+/**
+ * "With clear straight lane" (the When of every card whose body travels: l.108, l.174, l.240, l.372, l.439,
+ * l.507): the host is asked the way of the whole travel along the locked bearing, and no solid may stand in it.
+ * A solid that comes after the lock still halts the rush (l.110).
+ */
+function clearLane(e: Enemy, host: Host, act: Act, lock: Lock): boolean {
+  if (act.rush <= 0) return true;
+  // The host's share of a way: 1 when nothing stands in it (../frame.ts).
+  return host.way(e, lock.ux * act.rush, lock.uy * act.rush) >= 1;
+}
+
 function recover(e: Enemy, bag: EliteBag, card: Card, from: number): void {
   const k = keys(e);
   bag.st = 'recover';
@@ -364,8 +375,9 @@ export const elites: Hand = {
         } else recover(e, bag, card, from);
       }
       if (bag.st === 'pivot' && tick >= bag.until) {
+        // "Before lunge 2 and lunge 3, re-check range ..., clear lane ...; abort chain early if any check fails" (l.108).
         const lock = card.again(lookAt(state, e, bag, -1));
-        if (lock) beginAct(state, e, host, bag, cards, bag.act + 1, lock);
+        if (lock && clearLane(e, host, card.acts[bag.act + 1]!, lock)) beginAct(state, e, host, bag, cards, bag.act + 1, lock);
         else recover(e, bag, card, tick);
       } else if (bag.st === 'chain' && tick >= bag.until) {
         bag.first = bag.card;
@@ -403,7 +415,7 @@ export const elites: Hand = {
       for (let at = 0; at < cards.length; at++) {
         if (tick < (bag.cds[at] ?? 0)) continue;
         const lock = cards[at]!.when(look);
-        if (!lock) continue;
+        if (!lock || !clearLane(e, host, cards[at]!.acts[0]!, lock)) continue;
         beginCard(state, e, host, bag, cards, at, lock);
         break;
       }
