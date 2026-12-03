@@ -219,3 +219,21 @@ The lead's line on the manager's point 3 of 8:05 PM MT. Additive: at zoom 1 with
 | The hash, rule 6: a zoom of `ZOOM_NONE`, and a base that is the view's own `w` and `h` with no strip, are hashed as if not there; anything else is hashed whole. PICK: this keeps every hash of a run in which no camera moves | `hash.ts` |
 
 Who reads what: every reader of `state.view` (spawning, the far despawn, the start of an attack, the clearing of LR33, a weapon's aim) stays as it is and reads the rectangle shown. One reader wants the window and not the zoom: a weapon's radial cap reads `state.view.base` (C). The app sends `hudTop` at the start and in every input `view` (G); the riders start from the window's view with its `hudTop` (H).
+
+## The player's options (Dec 2, 2026; the manager's word of 8:40 and 8:44 PM MT, the lead's order of 8:51 PM MT)
+
+Reduce motion and Quick Chests reach the rules as logged input, at the start and at a change inside a run (`game-plan/GAME-PLAN-settings.md` l.18: "Every setting takes effect immediately without restarting a run"), so a replay holds them. Additive: a run that gives no option moves in nothing and its hash does not move.
+
+| What | Where |
+|---|---|
+| `PlayerOptions` is `{ reduceMotion?: boolean; quickChests?: boolean }`. A key that is absent means the data's default | `types.ts` |
+| `RunStart.options?: PlayerOptions`: the options as they stand when the run starts. Absent: none given | `types.ts` |
+| The input `{ type: 'options'; reduceMotion?: boolean; quickChests?: boolean }` holds the keys that changed; a key that is absent stays as it stands. The loop takes it at the gate of the call it comes in, under any overlay and in Pause (as it takes `view`), with no world step and no checkpoint of its own; it is logged with the gate's tick | `inputs.ts`, the loop's `take` |
+| `State.options: PlayerOptions` holds what the player gave and no key for what he did not: from `RunStart.options` (`optionsGiven`), then from each input (`setOptions`). Written by the loop alone | `types.ts`, `state.ts` |
+| `optionOn(state, data, name)` with `name` one of `OPTION_NAMES` (`'reduceMotion'`, `'quickChests'`; the type `OptionName`): what the player gave, else the data's default (`reduce_motion`, `quick_chests`). The one reader: no module reads `state.options` bare | `state.ts` |
+| The hash, rule 7: `options` with no key is hashed as if it were not there; an option given is hashed, on or off | `hash.ts` |
+
+PICKS: the shape is the lead's own offer; the input is taken at the gate and not in step 1 (Settings opens from Pause, where no world tick runs); `reduce_motion = auto` (the device's own setting, `BALANCE-feel.md` l.467) is not on in the rules, which read no machine: the app reads the device and gives what it found in `RunStart.options` or by the input.
+
+Who reads it (theirs, not written here): the rider's camera (`optionOn(state, ctx.data, 'reduceMotion')`: the lead is 0 under it, `BALANCE-feel.md` l.173 and l.178); the chests (`optionOn(state, ctx.data, 'quickChests')` in place of `settingFlag('quick_chests')`, `src/sim/chests/index.ts` l.245); the app sends the input and fills the start; capture and replay carry both in the file as they carry every start and input.
+

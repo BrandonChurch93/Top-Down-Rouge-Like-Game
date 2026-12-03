@@ -12,6 +12,8 @@ import {
   ticksOf,
 } from '../../../src/sim/index';
 import type { InputBody, Modules, ReplayFile, RunStart, Sim, SimEvent, State, StepReport } from '../../../src/sim/index';
+import { newRingFacts, newRingWatch, notePushes, ringLine, watchRing } from './ring';
+import type { RingFacts } from './ring';
 
 export const data = buildData();
 export const start: RunStart = firstRideStart(data);
@@ -54,6 +56,8 @@ export interface Spy {
   nested: Record<string, number>;
   /** How many calls of enemies.damage gave back damage dealt: the landed hits. */
   landed: number;
+  /** Called when a function of a module has given back, with its name and what it was called with. */
+  after: ((label: string, args: unknown[]) => void) | null;
 }
 
 export function spyOn(modules: Modules): Spy {
@@ -78,6 +82,7 @@ export function spyOn(modules: Modules): Spy {
         try {
           const result = (fn as (...a: unknown[]) => unknown).apply(module, args);
           if (label === 'enemies.damage' && (result as { dealt?: number } | undefined)?.dealt! > 0) spy.landed += 1;
+          spy.after?.(label, args);
           return result;
         } finally {
           depth -= 1;
@@ -95,6 +100,7 @@ export function spyOn(modules: Modules): Spy {
     },
     nested,
     landed: 0,
+    after: null,
   };
   return spy;
 }
@@ -372,6 +378,8 @@ export interface Facts {
   nested: Record<string, number>;
   /** The calls of enemies.damage that dealt damage: the landed hits of the weapons. */
   landed: number;
+  /** The camera at a ring and the pushes at its wall (ring.ts). */
+  ring: RingFacts;
 }
 
 function newFacts(): Facts {
@@ -388,6 +396,7 @@ function newFacts(): Facts {
     events: {},
     nested: {},
     landed: 0,
+    ring: newRingFacts(),
   };
 }
 
@@ -512,6 +521,7 @@ export function factLines(name: string, real: readonly string[], f: Facts): stri
     `  ${tag('chests')}: dropped ${f.chests.dropped}, opened ${f.chests.opened}, collected ${f.chests.collected}`,
     `  ${tag('field')}: pickups ${list(f.field.pickups)}; quarters ${f.field.quarters}; gold collected ${round(f.field.gold)}, banked ${round(f.field.banked)}; lines: ${list(f.field.lines)}; left on the ground: ${f.field.gemsLeft} gems, ${f.field.coinsLeft} coins`,
     `  calls between modules: ${list(f.nested)}`,
+    ringLine(f.ring),
   ];
 }
 
@@ -725,6 +735,10 @@ export function bedRun(name: string, seed: number, rider: BedRider, options: Bed
   const zeros: string[] = [];
   const saves: BedSave[] = [];
   const watch = newWatch(sim.state);
+  const ringWatch = newRingWatch();
+  spy.after = (label) => {
+    if (label === 'enemies.push') notePushes(facts.ring, ringWatch, sim.state);
+  };
   const state = sim.state;
   facts.rider.lowestHp = state.rider.hp;
   const firstHazard = state.nextId.hazard;
@@ -766,6 +780,7 @@ export function bedRun(name: string, seed: number, rider: BedRider, options: Bed
     note(stateFaults(state, report.worldTick, watch, zeros));
     countEvents(facts, report.events);
     fightFacts(facts, report.events, state);
+    watchRing(facts.ring, ringWatch, state, report.worldTick);
     for (const e of report.events) if (e.type === 'runEnded') ended += 1;
     facts.rider.ridden += hypot(state.rider.pos.x - before.x, state.rider.pos.y - before.y);
     if (state.rider.hp < facts.rider.lowestHp) facts.rider.lowestHp = state.rider.hp;
