@@ -19,7 +19,7 @@ const BEARINGS = 720;
 const STEP = 1;
 
 /**
- * The line the table of the fight tempo times G2 on (l.764 "Full-length travel is assumed for capped attacks,
+ * The line the table of the fight tempo times G2 on (l.765 "Full-length travel is assumed for capped attacks,
  * except G2 uses an 8 L reference line"), in L: her strike lasts the marked length divided by the ribbon's
  * pace (l.578), so the table's loop is the loop of a line of this length and of no other.
  */

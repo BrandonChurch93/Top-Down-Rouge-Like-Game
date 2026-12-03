@@ -9,6 +9,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { SOUND_KEY_ANY, SOUND_KEY_JOIN, attackCards, bossAttackCards, kitCards, levels, soundCues, soundTriggers } from '../../src/data/index';
+import { WEAPON_BEATS } from '../../src/sim/index';
 import { ANY, KEY_JOIN, TRIGGERS } from '../../src/sound/triggers';
 import { AHEAD_FILE, ROOT, aheadOf, bossAttacks, makePairing, textOf } from './gen/pairing-gen';
 
@@ -77,6 +78,18 @@ describe('the pairing of every sound cue with what fires it', () => {
     const strange = lines.filter((line) => line.attack !== ANY && !names.has(line.attack));
     console.log(`SOUND attack names: ${lines.length} lines of attackBeat in ${new Set(lines.map((line) => line.cue)).size} cues; `
       + `${strange.length} name no attack of the data${strange.length > 0 ? `: ${strange.map((line) => `${line.cue} "${line.attack}"`).join(', ')}` : ''}`);
+    expect(lines.length).toBeGreaterThan(0);
+    expect(strange).toEqual([]);
+  });
+
+  it('names in every line of a weapon\'s beat a beat of the contract', () => {
+    // The contract's list is closed (src/sim/contract/events.ts, WEAPON_BEATS): a beat no weapon can send is a cue
+    // that never sounds.
+    const lines = Object.entries(made.pairing).flatMap(([cue, pairs]) => pairs.filter((p) => p.trigger === 'weaponFired').map((p) => ({ cue, beat: p.key.split(KEY_JOIN)[1]! })));
+    const strange = lines.filter((line) => !(WEAPON_BEATS as readonly string[]).includes(line.beat));
+    const used = new Set(lines.map((line) => line.beat));
+    console.log(`SOUND weapons' beats: ${lines.length} lines of weaponFired in ${new Set(lines.map((line) => line.cue)).size} cues name ${used.size} of the contract's `
+      + `${WEAPON_BEATS.length} beats; ${strange.length} name none; beats of the contract no cue sounds at: ${WEAPON_BEATS.filter((beat) => !used.has(beat)).join(', ') || 'none'}`);
     expect(lines.length).toBeGreaterThan(0);
     expect(strange).toEqual([]);
   });

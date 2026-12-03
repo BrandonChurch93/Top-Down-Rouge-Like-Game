@@ -131,7 +131,9 @@ const riderLevel = {
   async world(base: string): Promise<{ level: string; pack: string; ready: boolean; stood: boolean; faults: string[]; rider: boolean; named: number }> {
     const level = levelId(need().state.meta.level);
     // ?cape=bare lays the cape without the rig's edge, for the pair shown to Brandon (CapeLook); else the game's own
-    const named = installRider(undefined, new URLSearchParams(window.location.search).get('cape') === 'bare' ? 'bare' : CAPE);
+    // ?hurt=off lays no outline of the hurt: the flash as it was before rule 7 of addendum 012, for the still beside it
+    const asked = new URLSearchParams(window.location.search);
+    const named = installRider(undefined, asked.get('cape') === 'bare' ? 'bare' : CAPE, asked.get('hurt') !== 'off');
     door = install(base);
     const ready = await door.ready;
     const stood = await door.enter(level);
