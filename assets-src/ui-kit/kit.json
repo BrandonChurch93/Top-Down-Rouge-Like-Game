@@ -955,6 +955,32 @@
       "source": "references/kit/parts/redraw/well.art.normal.png",
       "original": "original/redraw/well.art.normal.png",
       "sha256": "686a369cf84d725a6eb140e883d3270377a008602c853ba653a00a63177f184d"
+    },
+    "icon.guide_arrow": {
+      "kind": "piece",
+      "status": "kept by the lead",
+      "bound": "The record's icon.guide_arrow is a placeholder the compose tool drew by code; the kit holds no arrow. Take 1 (gpt_image_2_6_flare, UI17-1 and the kit's icon.pause, icon.skip and icon.coin passed in, RECIPE.md, Takes) was shown to the lead beside the kit's icons at the game's size and kept by his word of Dec 3, 2026, 5:40 AM MT. The piece is made from the take by pieces/make.py: one quarter turn so it points up as the layout draws it, its inside set whole, cut to its drawn box, reduced once.",
+      "original": "pieces/icon.guide_arrow.png",
+      "take": "original/takes/icon_guide_arrow_t1.png",
+      "take_sha256": "07e549f6b0f95610969519c9a1f8aa51c685206a376e23772c481651fde5c65b",
+      "size": [
+        75,
+        75
+      ],
+      "sha256": "aef31ae86ca5413544f25bfe5d2dcb2827852eaf52934a98a18b6cdef474693d"
+    },
+    "icon.close": {
+      "kind": "piece",
+      "status": "kept by the lead",
+      "bound": "The slicing record holds no row of this name; the kit holds no close mark. Take 2 (gpt_image_2_6_flare, UI17-1 and the kit's icon.pause, icon.skip, icon.coin and icon.banish passed in, RECIPE.md, Takes) was shown to the lead beside the kit's icons at the game's size and kept laid smaller by his word of Dec 3, 2026, 6:36 AM MT. The piece is made from the take by pieces/make.py: its inside set whole, cut to its drawn box, reduced once so that its line is the part of the square that the kit's icon.banish's line is of that icon, laid in the middle of a clear square: at the layout's height the two lines are equally wide and the layout is untouched. The whole words of the take's call are not kept (RECIPE.md, The close icon, takes 2 to 4).",
+      "original": "pieces/icon.close.png",
+      "take": "original/takes/icon_close_t2.png",
+      "take_sha256": "8e0fbe2622b5ecf34607359ec4bfccb010af20309863b59af6ebf1cfdd755a10",
+      "size": [
+        75,
+        75
+      ],
+      "sha256": "1cb2871f80dc1801ce3cafd06f1b0db2045b2b1d9c1bd9ca19988a8aa2d073a5"
     }
   }
 }

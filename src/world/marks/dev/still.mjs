@@ -1,16 +1,25 @@
 // The proof stills and clips of the marks (Q6), from the game's own page with the painters registered.
 //   node src/world/marks/dev/still.mjs --replay <file> --steps 5850,7400 [--window wide|ipad|phoneUpright|phoneSideways|all]
-//        [--clip <seconds>] [--stand-ins | --painted | --bare | --plan-look | --crimson-edge | --field] [--interface off] [--out <dir>]
-// The page is the game's page (index.html), served by the pinned Vite from the source with one module put
-// before the app's: src/world/marks/dev/install.ts, which registers the painters. With --stand-ins nothing is
-// put there, and the picture is the scene's own stand-ins: the pair to hold a mark against. With --painted
-// install-painted.ts is put there instead: it calls the world's door, which loads the level's packs: the
-// marks on the painted floor (public/assets/ must hold the packs: Q1's). With --bare install-bare.ts is put
-// there: the painted floor with no mark at all, the floor of the contrast screen (screen.py). With --plan-look install-plan.ts: the
-// painted floor and the marks as the plan words them, the lower half of the ruled pair.
+//        [--clip <seconds>] [--stand-ins | --painted | --bare | --plan-look | --crimson-edge | --swept] [--interface off] [--out <dir>]
+// The page is the game's page (index.html), served by the pinned Vite from the source. Since T29 the app
+// itself calls the world's door at boot (kit/REQUESTS.md R8): it names the marks' painters and loads the packs.
+//   --painted      nothing is put there: the game's own page, the marks on the painted floor with the
+//                  field's painted numbers and health marks (public/assets/ must hold the packs: Q1's).
+//   (no word)      the packs are held back (below): the marks on the stand-in ground, beside stand-in bodies.
+//   --stand-ins    the packs are held back and install-standins.ts takes the marks' rows back after the boot:
+//                  the scene's own stand-ins, the pair to hold a mark against.
+//   --bare         install-bare.ts names painters that lay nothing after the boot: the painted floor with
+//                  no mark at all, the floor of the contrast screen (screen.py).
+//   --plan-look    install-plan.ts: the painted floor and the marks as the plan words them.
+//   --crimson-edge install-crimson.ts: the look in use with the approved picture's crimson outer edge.
+//   --swept        install-swept.ts: the game's own page, every lane painted as the footprint `boltLine`.
+// A pack is held back by answering its pack.json with no JSON: the loader of src/world/sheets/load.ts takes
+// that as "no pack lies there", the door answers false and the scene draws its stand-ins; no file is asked
+// for that is not there, so the page logs nothing. The packs are the list of src/world/sheets/packs.json.
 // The replay is played by the capture's own tool (tools/views.mjs, writeWindow): each still is the page at a
 // step of the replay, its state held against the rules played headless. A replay of another data set is
 // refused there as everywhere. The files go to out/work/marks-paint/ (git ignores it) unless --out names a place.
+import { readFileSync } from 'node:fs';
 import { relative } from 'node:path';
 import { createServer } from 'vite';
 import { args, at, config, ROOT } from '../../../../tools/lib.mjs';
@@ -32,18 +41,17 @@ const clip = a.clip === undefined ? null : Number(a.clip);
 const out = typeof a.out === 'string' ? a.out : 'out/work/marks-paint';
 const standIns = a['stand-ins'] !== undefined;
 const painted = a.painted !== undefined;
-const INSTALL = '/src/world/marks/dev/install.ts';
-const PAINTED = '/src/world/marks/dev/install-painted.ts';
 const bare = a.bare !== undefined;
 const planLook = a['plan-look'] !== undefined;
-const PLAN = '/src/world/marks/dev/install-plan.ts';
-const BARE = '/src/world/marks/dev/install-bare.ts';
-// --crimson-edge: install-crimson.ts, the painted floor and the look in use with the approved crimson edge.
 const crimson = a['crimson-edge'] !== undefined;
-const CRIMSON = '/src/world/marks/dev/install-crimson.ts';
-// --field: install-field.ts, the painted floor, the marks and the field's painted numbers, on a trial pack.
-const field = a.field !== undefined;
-const FIELD = '/src/world/marks/dev/install-field.ts';
+const swept = a.swept !== undefined;
+const DEV = '/src/world/marks/dev';
+/** The module put before the app's, or none. */
+const put = standIns ? `${DEV}/install-standins.ts` : bare ? `${DEV}/install-bare.ts` : planLook ? `${DEV}/install-plan.ts` : crimson ? `${DEV}/install-crimson.ts` : swept ? `${DEV}/install-swept.ts` : null;
+/** The packs are held back where the ground is to be the stand-in: no word, and --stand-ins. */
+const held = !(painted || bare || planLook || crimson || swept);
+const PACKS = JSON.parse(readFileSync(at('src/world/sheets/packs.json'), 'utf8')).packs;
+const look = standIns ? '-standins' : bare ? '-bare' : planLook ? '-planlook' : crimson ? '-crimson' : swept ? '-swept' : painted ? '-painted' : '';
 
 const rules = await openRules();
 let code = 1;
@@ -61,12 +69,22 @@ try {
     configFile: at('vite.config.ts'), root: ROOT, logLevel: 'error',
     server: { host: '127.0.0.1', port: 0, strictPort: false, hmr: false, watch: null },
     cacheDir: at('out/work/marks-paint/.vite'),
-    plugins: standIns ? [] : [{
-      name: 'marks-dev-install',
+    plugins: [{
+      name: 'marks-dev-page',
+      configureServer(dev) {
+        if (!held) return;
+        dev.middlewares.use((req, res, next) => {
+          const path = (req.url ?? '').split('?')[0];
+          if (!PACKS.some((pack) => path.endsWith(`/assets/${pack}/pack.json`))) { next(); return; }
+          res.statusCode = 200;
+          res.setHeader('Content-Type', 'text/plain');
+          res.end('held back by the marks\' dev page: no pack lies here');
+        });
+      },
       transformIndexHtml: {
         order: 'pre',
-        handler: (html) => html.replace('<script type="module" src="/src/app/main.ts">',
-          `<script type="module" src="${bare ? BARE : planLook ? PLAN : crimson ? CRIMSON : field ? FIELD : painted ? PAINTED : INSTALL}"></script>\n    <script type="module" src="/src/app/main.ts">`),
+        handler: (html) => (put === null ? html : html.replace('<script type="module" src="/src/app/main.ts">',
+          `<script type="module" src="${put}"></script>\n    <script type="module" src="/src/app/main.ts">`)),
       },
     }],
   });
@@ -80,7 +98,7 @@ try {
       const common = { replay: found, anyWindow: true, diagnostic: 'none', interface: a.interface !== 'off' };
       const jobs = [];
       for (const step of steps) {
-        const stem = `marks-s${step}-${window.name}${standIns ? '-standins' : bare ? '-bare' : planLook ? '-planlook' : crimson ? '-crimson' : field ? '-field' : painted ? '-painted' : ''}${a.interface === 'off' ? '-plain' : ''}`;
+        const stem = `marks-s${step}-${window.name}${look}${a.interface === 'off' ? '-plain' : ''}`;
         if (clip === null) jobs.push({ ...common, file: `${stem}.png`, entry: { name: `${stem}.png`, kind: 'still', view: { tick: step, clock: 'step', window: window.name } } });
         else jobs.push({ ...common, file: `${stem}-${clip}s.mp4`, entry: { name: `${stem}-${clip}s.mp4`, kind: 'clip', view: { tick: step, clock: 'step', window: window.name, lengthSeconds: clip } } });
       }
