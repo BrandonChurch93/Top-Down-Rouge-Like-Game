@@ -12,8 +12,13 @@ export type SimEventBody =
   /**
    * Revision 1 says who sends it: enemies.damage for a body the enemies own, boss.damage for a body the
    * boss owns; one for each hit that lands (none for a hit on a gone or untargetable body); the weapons never.
+   * Contract 2: `smite` is true when Smite acted on this hit (EnemyHit.smite as the weapons gave it), so the
+   * scene can give it a number of its own (GAME-PLAN-settings.md l.38); absent when it did not.
+   * `guarded` is true for a hit a frontal guard halved (hitGuarded, hits.ts): the scene shows a shield spark
+   * and no flinch of the body (ENEMIES-behaviours.md l.163); `amount` is what landed after the guard. Absent
+   * for every other hit.
    */
-  | { type: 'enemyHit'; id: number; weapon: DataId; amount: number; crit: boolean; pos: Vec }
+  | { type: 'enemyHit'; id: number; weapon: DataId; amount: number; crit: boolean; pos: Vec; smite?: boolean; guarded?: boolean }
   /**
    * `credit` (revision 1, the lead's ruling): true for every kill the rider earned, by a weapon or an effect
    * of his, a boss and a boss-owned body included; false only for a removal he did not earn: the field
@@ -24,8 +29,10 @@ export type SimEventBody =
    * or progress achievements, and pays no XP, gold or chest (LR1); a removal counts for nothing. A boss's
    * kill-equivalent event (boss_kill_proc_every_share) sends no enemyKilled: it is a kill in no tally.
    * Optional in revision 1 (killKind reads the form when it is absent); the sender sets it from the form.
+   * Contract 2: `burning` is the Departure's (the record noteDeparture gives back): true when the body died
+   * burning (the Fire death, BALANCE-build.md l.92); absent when it did not.
    */
-  | { type: 'enemyKilled'; id: number; body: DataId; form: EnemyForm; weapon: DataId | null; credit: boolean; helper?: boolean; pos: Vec }
+  | { type: 'enemyKilled'; id: number; body: DataId; form: EnemyForm; weapon: DataId | null; credit: boolean; helper?: boolean; burning?: boolean; pos: Vec }
   | { type: 'riderHit'; class: DamageClass; raw: number; taken: number; attack: string; from: number }
   | { type: 'riderHealed'; amount: number; source: string }
   | { type: 'pickupCollected'; kind: string; amount: number; pos: Vec }
