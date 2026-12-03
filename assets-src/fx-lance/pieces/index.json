@@ -1,0 +1,52 @@
+{
+  "sheet": "original/t1_lance.png",
+  "sha256": "e94c3177f90393563979884a9acccc0ac435a7858d44f8e768eed4c0ef5ca574",
+  "canvas": 1024,
+  "thrustBox": [
+    131,
+    222,
+    1599,
+    304
+  ],
+  "heart": 1468,
+  "middleRow": 263,
+  "bandPx": 58,
+  "tipPxPainted": 191,
+  "tipPx": 128,
+  "bodyPxPainted": 1277,
+  "bodyPx": 480,
+  "afterBox": [
+    259,
+    634,
+    1540,
+    710
+  ],
+  "afterPxPainted": 1281,
+  "afterPx": 480,
+  "pieces": {
+    "thrust-tip": {
+      "paintBox": [
+        384,
+        471,
+        512,
+        553
+      ]
+    },
+    "thrust-body": {
+      "paintBox": [
+        32,
+        474,
+        512,
+        550
+      ]
+    },
+    "after": {
+      "paintBox": [
+        32,
+        442,
+        512,
+        518
+      ]
+    }
+  }
+}

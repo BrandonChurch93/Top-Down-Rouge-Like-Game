@@ -1,6 +1,6 @@
 // The proof stills and clips of the marks (Q6), from the game's own page with the painters registered.
 //   node src/world/marks/dev/still.mjs --replay <file> --steps 5850,7400 [--window wide|ipad|phoneUpright|phoneSideways|all]
-//        [--clip <seconds>] [--stand-ins | --painted | --bare | --plan-look] [--interface off] [--out <dir>]
+//        [--clip <seconds>] [--stand-ins | --painted | --bare | --plan-look | --crimson-edge | --field] [--interface off] [--out <dir>]
 // The page is the game's page (index.html), served by the pinned Vite from the source with one module put
 // before the app's: src/world/marks/dev/install.ts, which registers the painters. With --stand-ins nothing is
 // put there, and the picture is the scene's own stand-ins: the pair to hold a mark against. With --painted
@@ -38,6 +38,12 @@ const bare = a.bare !== undefined;
 const planLook = a['plan-look'] !== undefined;
 const PLAN = '/src/world/marks/dev/install-plan.ts';
 const BARE = '/src/world/marks/dev/install-bare.ts';
+// --crimson-edge: install-crimson.ts, the painted floor and the look in use with the approved crimson edge.
+const crimson = a['crimson-edge'] !== undefined;
+const CRIMSON = '/src/world/marks/dev/install-crimson.ts';
+// --field: install-field.ts, the painted floor, the marks and the field's painted numbers, on a trial pack.
+const field = a.field !== undefined;
+const FIELD = '/src/world/marks/dev/install-field.ts';
 
 const rules = await openRules();
 let code = 1;
@@ -60,7 +66,7 @@ try {
       transformIndexHtml: {
         order: 'pre',
         handler: (html) => html.replace('<script type="module" src="/src/app/main.ts">',
-          `<script type="module" src="${bare ? BARE : planLook ? PLAN : painted ? PAINTED : INSTALL}"></script>\n    <script type="module" src="/src/app/main.ts">`),
+          `<script type="module" src="${bare ? BARE : planLook ? PLAN : crimson ? CRIMSON : field ? FIELD : painted ? PAINTED : INSTALL}"></script>\n    <script type="module" src="/src/app/main.ts">`),
       },
     }],
   });
@@ -74,7 +80,7 @@ try {
       const common = { replay: found, anyWindow: true, diagnostic: 'none', interface: a.interface !== 'off' };
       const jobs = [];
       for (const step of steps) {
-        const stem = `marks-s${step}-${window.name}${standIns ? '-standins' : bare ? '-bare' : planLook ? '-planlook' : painted ? '-painted' : ''}${a.interface === 'off' ? '-plain' : ''}`;
+        const stem = `marks-s${step}-${window.name}${standIns ? '-standins' : bare ? '-bare' : planLook ? '-planlook' : crimson ? '-crimson' : field ? '-field' : painted ? '-painted' : ''}${a.interface === 'off' ? '-plain' : ''}`;
         if (clip === null) jobs.push({ ...common, file: `${stem}.png`, entry: { name: `${stem}.png`, kind: 'still', view: { tick: step, clock: 'step', window: window.name } } });
         else jobs.push({ ...common, file: `${stem}-${clip}s.mp4`, entry: { name: `${stem}-${clip}s.mp4`, kind: 'clip', view: { tick: step, clock: 'step', window: window.name, lengthSeconds: clip } } });
       }

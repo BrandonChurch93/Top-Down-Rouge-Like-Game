@@ -369,3 +369,12 @@ Glamour Spear-Vault, Huntsman of the Glade	glamourAppear_s	When/`GlamourAppear` 
 Glamour Spear-Vault, Huntsman of the Glade	glamourStep_s	Tell/`GlamourStep` ([\d.]+) s body shift/
 Glamour Spear-Vault, Huntsman of the Glade	glamourPopRadius_L	Tell/([\d.]+) L radius pop circle/
 Glamour Spear-Vault, Huntsman of the Glade	glamourDissolve_s	Tell/`GlamourDissolve` ([\d.]+) s/
+Obsidian Lance-Charge, Obsidian Scarab-Guard	ridgeCap	Strike/`LandRule.SandRidgesCap` \((\w+) on L/
+Obsidian Lance-Charge, Obsidian Scarab-Guard	ridgeCapLater	Strike/`LandRule.SandRidgesCap` \(\w+ on L\w+ to L\w+, (\w+) on L/
+Obsidian Lance-Charge, Obsidian Scarab-Guard	ridgeCapLaterFromLevel	Strike/`LandRule.SandRidgesCap` \(\w+ on L\w+ to L\w+, \w+ on L(\w+) to L/
+Horn-Toss Fissure, Obsidian Scarab-Guard	ridgeCap	Obsidian Lance-Charge, Obsidian Scarab-Guard|=ridgeCap
+Horn-Toss Fissure, Obsidian Scarab-Guard	ridgeCapLater	Obsidian Lance-Charge, Obsidian Scarab-Guard|=ridgeCapLater
+Horn-Toss Fissure, Obsidian Scarab-Guard	ridgeCapLaterFromLevel	Obsidian Lance-Charge, Obsidian Scarab-Guard|=ridgeCapLaterFromLevel
+Triple Briar Lunge, Alpha Dire Wolf	snagCap	Strike/`LandRule.BriarSnagsCap` \((\w+) on L/
+Triple Briar Lunge, Alpha Dire Wolf	snagCapLater	Strike/`LandRule.BriarSnagsCap` \(\w+ on L\w+ to L\w+, (\w+) on L/
+Triple Briar Lunge, Alpha Dire Wolf	snagCapLaterFromLevel	Strike/`LandRule.BriarSnagsCap` \(\w+ on L\w+ to L\w+, \w+ on L(\w+) to L/

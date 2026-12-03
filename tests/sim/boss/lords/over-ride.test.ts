@@ -101,6 +101,16 @@ function put(f: LordFixture, lordAt: Vec, knightAt: Vec): void {
   steerAt(f, null);
 }
 
+/**
+ * The limit of one test of this file, in the machine's milliseconds: the rides' own (ride-suite.ts RIDE_MS).
+ * A test here rides as many ticks as a lord's level is long on the real rider, and the time is the rider's
+ * step with the knight pressed at the body. MEASURED Dec 3, 2026, 5:19 AM MT, one test alone: 0.2 s to 0.5 s
+ * on this head; on trial/t27's tree (B INSIDE in it) land 2's test of rule 8 (b) took 3.3 s, against vitest's
+ * 5 s for a test with no limit named, which a whole run on two cores crosses (J2 saw it fail once in a run of
+ * tests/sim/boss and pass alone). It is a limit of the clock only: no rule of the game reads it.
+ */
+const OVER_RIDE_MS = 60_000;
+
 describe('the knight over a lord\'s body on the real rider (addendum 008, rules 3, 6 and 7)', () => {
   for (const land of [1, 2, 3, 4]) {
     it(`land ${land}: the lord over a knight at eight places of the wall, beside his middle and under it, at the wall and off it, before each of three slots: where a card is told, the check started where his circle is first clear, a rider who rides its way is clear of the body no later than counted, is on the counted place before the strike and is not hit`, () => {
@@ -167,7 +177,7 @@ describe('the knight over a lord\'s body on the real rider (addendum 008, rules 
       }
       console.log(`LORD OVER, land ${land}: ${locks} locks with the knight over the lord's body; ${told} told a card with a mark and ${unmarked} a card with none in its tell (${[...cards].sort().join(', ')}), ${harmless} took the harmless recovery; ${hits} hits on the rider who rode the check's way; he was clear of the body in at most ${(slowest * 100).toFixed(0)}% of the ticks counted`);
       expect(told).toBeGreaterThan(0);
-    });
+    }, OVER_RIDE_MS);
   }
   for (const land of [1, 2, 3, 4]) {
     it(`land ${land}, addendum 008 rule 8 (b), measured on the fixture: a rider who steers at the lord's middle for the whole fight does not put him to rest; at each lock that passed with him over the body he rides the check's way, is on the counted place before the strike and is not hit, and steers at the middle again`, () => {
@@ -218,6 +228,6 @@ describe('the knight over a lord\'s body on the real rider (addendum 008, rules 
       console.log(`LORD OVER, rule 8 (b), the fixture, land ${land}, a rider who steers at the lord's middle for ${m.ticks} ticks (phase I, no weapon): ${m.locks} locks (${m.tells} told a card), ${m.over} with the knight over the body; of those ${m.told} told a card and ${m.harmless} took the harmless recovery, the longest run of those ${m.longest}; ${m.ridden} locks ridden by the check's way, ${m.hits} hits`);
       expect(m.tells).toBeGreaterThan(0);
       if (m.over > 0) expect(m.told).toBeGreaterThan(0);
-    });
+    }, OVER_RIDE_MS);
   }
 });

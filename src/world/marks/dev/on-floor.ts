@@ -15,7 +15,7 @@
 import { writeFileSync, readFileSync } from 'node:fs';
 import { it } from 'vitest';
 import { inPart, recorder } from '../../../../tests/world/marks/raster';
-import { paintLook, paintNumbers } from '../numbers';
+import { edgeLook, paintLook, paintNumbers } from '../numbers';
 import { paintDanger } from '../paint';
 
 const SAMPLES = 3;
@@ -30,6 +30,7 @@ it('lays one mark and writes what it adds to a floor', () => {
   const px = Number(env.MARKS_PX ?? '80');
   const out = env.MARKS_OUT ?? '/tmp/mark';
   paintLook(env.MARKS_LOOK === 'plan' ? 'plan' : 'approved');
+  edgeLook(env.MARKS_EDGE === 'approved' ? 'approved' : 'plan');
   const n = paintNumbers();
   const len = Math.hypot(shape.x1 - shape.x0, shape.y1 - shape.y0);
   const grown = shape.r + n.outsetL;
@@ -79,6 +80,7 @@ it('lays one mark and writes what it adds to a floor', () => {
     }
   }
   writeFileSync(`${out}.bin`, Buffer.from(data.buffer));
-  writeFileSync(`${out}.json`, JSON.stringify({ w, h, px, attack: name, t, look: paintLook(), lengthL: len, radiusL: shape.r, parts: parts.length }));
+  writeFileSync(`${out}.json`, JSON.stringify({ w, h, px, attack: name, t, look: paintLook(), edge: edgeLook(), lengthL: len, radiusL: shape.r, parts: parts.length }));
   paintLook('approved');
+  edgeLook('plan');
 }, 120000);

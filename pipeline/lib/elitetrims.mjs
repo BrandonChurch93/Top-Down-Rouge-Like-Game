@@ -26,7 +26,9 @@ const NAME_BY = { adds: new RegExp(`^${NAME}`), upgrades: new RegExp(`^.+? (?:in
  * @param {{cards: {line: number, fields: Record<string, number>}[]}} enemyProv
  * @param {string} file the elites' file
  */
-export function readEliteTrims(enemyCards, enemyProv, file) {
+export function readEliteTrims(enemyCards, enemyProv, file, classWords = []) {
+  // The damage classes a trim's Changes write as "<Class> once", in the plan's order (the class of what the trim adds).
+  const onceIn = (text) => (classWords.length ? [...new Set([...text.matchAll(new RegExp(`\\b(${classWords.join('|')}) once\\b`, 'g'))].map((m) => m[1]))] : []);
   const mine = enemyCards.cards.map((c, i) => ({ c, p: enemyProv.cards[i] })).filter(({ c }) => c.file === file);
   const shared = mine.filter(({ c }) => SHARED.test(c.heading));
   if (shared.length !== 1) throw new EliteTrimError(`${file}: ${shared.length} sections "Shared rules for all <n> named elites"; one is read for the level of the veteran trim`);
@@ -38,7 +40,7 @@ export function readEliteTrims(enemyCards, enemyProv, file) {
   const fromLevel = Number(from[1]);
   if (!new RegExp(`^Level ${fromLevel} veteran trim\\b`).test(ruleLabels[0])) throw new EliteTrimError(`${file} line ${ruleLine}: the rule is headed "${ruleLabels[0]}" and starts the trim on Level ${fromLevel}`);
 
-  const elites = {}, provenance = {}, order = [], cards = {};
+  const elites = {}, provenance = {}, order = [], cards = {}, strikeClasses = {};
   for (const { c } of mine) {
     const m = SECTION.exec(c.heading);
     if (!m) continue;
@@ -56,19 +58,20 @@ export function readEliteTrims(enemyCards, enemyProv, file) {
       if (Number(t[1]) !== fromLevel) throw new EliteTrimError(`${file} line ${line}: the Changes of "${card.heading}" name a trim of Level ${t[1]}; the rule (line ${ruleLine}) starts the trim on Level ${fromLevel}`);
       const trim = NAME_BY[t[2]].exec(t[3])?.[1];
       if (!trim) throw new EliteTrimError(`${file} line ${line}: the Changes of "${card.heading}" give the thing the trim ${t[2]} no name (a run of words that open with a capital)`);
-      bearing.push({ card: card.heading, verb: t[2], trim, line });
+      bearing.push({ card: card.heading, verb: t[2], trim, line, classes: onceIn(changes.raw) });
       cards[card.heading] = name;
     }
     if (bearing.length !== 1) throw new EliteTrimError(`${file}: the named elite ${name} bears its veteran trim on ${bearing.length} cards (${bearing.map((b) => b.card).join('; ') || 'none'}); the rule (line ${ruleLine}) states it on one`);
     const b = bearing[0];
     elites[name] = { name, heading: c.heading, land: m[3], card: b.card, verb: b.verb, trim: b.trim };
     provenance[name] = { file, line: b.line, field: 'Changes', how: `the Changes of the one card of the elite that reads "Level ${fromLevel} veteran trim ${b.verb} ..."; the name is the run of capitalised words ${b.verb === 'adds' ? 'after "adds"' : b.verb === 'widens' ? 'between "widens" and "to"' : 'after "into a" or "to"'}` };
+    strikeClasses[name] = b.classes;
     order.push(name);
   }
   if (order.length === 0) throw new EliteTrimError(`${file}: no section of a named elite ("<n>. <name> (LA<n> Named Elite <n>)")`);
   return {
-    value: { fromLevel, order, verbs: [...new Set(order.map((n) => elites[n].verb))].sort(cmp), elites, cards },
-    provenance: { file, line: ruleLine, how: `the level: the shared rule "${ruleLabels[0]}", the words "Starting on Level <n> of each land"; an elite's trim: the Changes of its attack cards (one bears it, the others say "No second veteran behaviour on this card")`, fromLevel: { file, line: ruleLine, words: from[0] }, elites: provenance },
+    value: { fromLevel, order, verbs: [...new Set(order.map((n) => elites[n].verb))].sort(cmp), elites, cards, strikeClasses },
+    provenance: { file, line: ruleLine, strikeClasses: 'the damage classes the Changes of the card that bears the trim write as "<Class> once", in the plan\'s order; none where they write none', how: `the level: the shared rule "${ruleLabels[0]}", the words "Starting on Level <n> of each land"; an elite's trim: the Changes of its attack cards (one bears it, the others say "No second veteran behaviour on this card")`, fromLevel: { file, line: ruleLine, words: from[0] }, elites: provenance },
     counts: { elites: order.length, cards: Object.keys(cards).length, bearing: order.length },
   };
 }

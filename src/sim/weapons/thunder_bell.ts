@@ -8,7 +8,10 @@
 // circle only; Quiver adds bolts at quiver_extra_hit_share; a crit rolls for each bolt on each foe.
 import { proseNumber } from '../../data/index';
 import type { Json, JsonObject, Tick } from '../contract/index';
-import { addShock, aimable, animScale, byNearThenOld, cycle, foes, hit, inCircle, nearest, nearestFirst, num, ownList, ownNumber, periodS, row, rowFlag, rowHas, send, strikeProps } from './frame';
+import {
+  addShock, aimable, animScale, beat, byNearThenOld, cycle, foes, hit, inCircle, nameOf, nearest, nearestFirst, num,
+  ownList, ownNumber, periodS, row, rowFlag, rowHas, send, show, strikeProps,
+} from './frame';
 import type { Fire, WeaponDef } from './frame';
 import { sized } from './shapes';
 
@@ -23,6 +26,8 @@ interface Bolt extends JsonObject {
   share: number; extra: boolean; peal: number;
   /** The tick its chain jumps; -1 when it has no chain or the jump is done. */
   jumpAt: Tick;
+  /** The tick it landed, and its own number for the scene (frame.ts, nameOf). */
+  born: Tick; n: number;
 }
 
 /** Land the bolts of one peal: one on each of the nearest in turn; spare bolts on the nearest again. */
@@ -38,13 +43,16 @@ function land(f: Fire, bolts: Bolt[], liveS: number): void {
   const chains = rowHas(f, 'chain_share');
   // The Bell's jump gap (BALANCE-weapons.md l.102, l.135): the plan's own number, read by the data's view.
   const gap = f.ctx.ticks(proseNumber('bell_chain_jump_gap_s'));
+  // The beat `land` (game-plan/SOUND.md l.309, "bolts land at once on the nearest foes"): one for the peal,
+  // at the first bolt's place.
+  beat(f, 'land', targets[0]!.pos);
   for (let i = 0; i < count; i++) {
     const t = targets[i] ?? targets[0]!;
     const extra = i >= own;
     bolts.push({
       x: t.pos.x, y: t.pos.y, until: f.now + f.ctx.ticks(liveS), taken: [], target: t.id, first: -1,
       share: extra ? f.d.more['quiverHitShare'] ?? 1 : 1, extra, peal: ownNumber(f.own, 'attackNo', 0),
-      jumpAt: chains && !extra ? f.now + gap : -1,
+      jumpAt: chains && !extra ? f.now + gap : -1, born: f.now, n: nameOf(f),
     });
   }
 }
@@ -58,6 +66,8 @@ function jump(f: Fire, b: Bolt): void {
   const next = nearest(foes(f.state), from, row(f, 'chain_range_L'), b.taken);
   if (next) {
     b.taken.push(next.id);
+    // The beat `jump` (game-plan/SOUND.md l.311): the bolt jumps to the next foe, or returns on a lone target.
+    beat(f, 'jump', next.pos);
     // PICK (the lead's pick of Dec 2, 2026, 10:47 PM MT names a bolt from the sky; a jump is not from the
     // sky): for a guard the jump is a direct hit from the place it leaves, the body last struck.
     hit(f, next, row(f, 'damage'), { local: b.share * row(f, 'chain_share'), from });
@@ -67,7 +77,10 @@ function jump(f: Fire, b: Bolt): void {
     return;
   }
   // Nowhere to go: the one unused jump returns to the bolt's target, if it still stands and the bolt hit it.
-  if (alive && b.first >= 0) send(f, target, b.first * num('w_bell_lone_return_total_share'));
+  if (alive && b.first >= 0) {
+    beat(f, 'jump', target.pos);
+    send(f, target, b.first * num('w_bell_lone_return_total_share'));
+  }
 }
 
 function tick(f: Fire): void {
@@ -88,6 +101,8 @@ function tick(f: Fire): void {
   const shocks = rowFlag(f, 'shock');
   for (const b of bolts) {
     if (f.now < b.until) {
+      // For the scene (contract 3, W1): the bolt's strike circle while it is live.
+      show(f, `bolt${b.n}`, { kind: 'circle', x: b.x, y: b.y, r: radius }, { from: b.born, until: b.until - 1 });
       strikeProps(f, (p) => inCircle(p, b.x, b.y, radius));
       // Its target first, then the others in its circle, the nearer to its centre first.
       const met = foes(f.state)

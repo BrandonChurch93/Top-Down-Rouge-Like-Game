@@ -1,5 +1,5 @@
 // A ride of the first level inside the real loop (src/sim/loop/) with every real module of the registry
-// (enemies, director, rider, field, boss, cards, chests, weapons), in which one weapon is owned from the
+// (enemies, director, rider, field, boss, cards, chests, weapons), in which one weapon or one fusion is owned from the
 // start, to the first fight and one checkpoint's time into it. The rider is the integration bed's
 // (tests/sim/integration/bed.ts) up to the fight; in the fight he rides at the boss, so that a weapon of
 // short reach comes to strike it. No number of the game is typed here; ORDER is the one number of the test.
@@ -12,7 +12,7 @@ import type { InputBody, Modules, Slot, State, WeaponsModule } from '../../../sr
 import { weapons } from '../../../src/sim/weapons/index';
 import { BED_SEEDS, EveryTickRider, data, level, start } from '../integration/bed';
 import type { BedRider } from '../integration/bed';
-import { checkRows } from './helper';
+import { checkRows, fusionRow } from './helper';
 import type { CheckRow, Form } from './helper';
 
 /**
@@ -22,6 +22,8 @@ import type { CheckRow, Form } from './helper';
 export const ORDER = 10;
 export const RANK_CAP = settingNumber('rank_cap');
 const SEED = BED_SEEDS[0];
+/** The one weapon whose own facts the ride counts (Ride.curse). */
+const CURSE = 'blight_curse';
 
 /**
  * Whether the real enemies note a death in state.departed (the contract's revision 1), which is where the
@@ -113,8 +115,9 @@ export function ride(item: string, rank: number, form: Form): Ride {
   const sim = createSim(start, SEED, 'computer', modules);
   const rider = new ToTheBoss(SEED);
   const state = sim.state;
-  const rows = checkRows(item);
-  const rowOf = (r: number, f: Form) => (f === 'evolved' ? rows.at(-1)! : rows[r - 1]!);
+  // A fusion has one row of the check (the fusions' own table); a weapon its ranks and its evolved row.
+  const rows = form === 'fusion' ? [fusionRow(item)] : checkRows(item);
+  const rowOf = (r: number, f: Form) => (f === 'fusion' ? rows[0]! : f === 'evolved' ? rows.at(-1)! : rows[r - 1]!);
   const into = sim.ctx.ticks(settingNumber('run_checkpoint_s'));
   // No ride is longer than the level's own length in steps, twice over (the hands hold the world still).
   const cap = sim.ctx.ticks(level.lengthS) + sim.ctx.ticks(level.lengthS);
@@ -132,7 +135,8 @@ export function ride(item: string, rank: number, form: Form): Ride {
   let atFight = 0;
   try {
     for (let steps = 0; steps < cap && state.run.end === null; steps++) {
-      const marksBefore = ((slot()?.own['marks'] ?? []) as unknown as Mark[]).map((m) => m.id);
+      // The Curse's own list: another weapon may keep a `marks` of another shape (The Wild Hunt).
+      const marksBefore = item === CURSE ? ((slot()?.own['marks'] ?? []) as unknown as Mark[]).map((m) => m.id) : [];
       for (const e of state.enemies) if (e.owner === 'boss' && e.form !== 'helper') bosses.add(e.id);
       const report = sim.step(rider.inputs(state));
       let clearing = false;
@@ -157,7 +161,7 @@ export function ride(item: string, rank: number, form: Form): Ride {
         if (clearing) out.curse.clearedCursed += 1;
         else out.curse.removedCursed += 1;
       }
-      for (const t of (slot()?.own['threads'] ?? []) as unknown as Thread[]) {
+      for (const t of (item === CURSE ? slot()?.own['threads'] ?? [] : []) as unknown as Thread[]) {
         if (!t.pest) continue;
         // A burst is known by the body it was born of and the tick of its first strike.
         const from = t.taken[0]!;
