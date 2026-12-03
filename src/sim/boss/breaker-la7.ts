@@ -17,19 +17,28 @@
 //                   drawn from that stop"
 //   Opening (l.41) "hauling the stone: it stands over its planted stone with both arms round it, heaving"
 //
-// BUILT HERE: the stone. It stands from the end of the attack of the loop's second place (the Smash, or the
-// second Charge that runs in its place) to the end of the loop's opening, a solid of the field that blocks
-// and never hurts; a run that its stone clips ends there with no Wall Stun.
-// NOT BUILT: the strip behind the stone, the band left unfilled in it, and the tantrum. The Quake's band is
-// one sector of the contract's, which holds no straight strip: see the report (work/reports/boss_builder.md).
-// Until then the card's own "there is no strip and only the kit's gap is shown" (l.56) holds on every Quake.
+//   Never   (l.56) "whenever the strip is shown it is drawn from the first frame of the Quake's tell. If the
+//                   stone stands within 1.2 L of the Boggart when the Quake starts, or the strip would be
+//                   narrower than 2.1 L or cut by the ring wall, there is no strip and only the kit's gap is
+//                   shown"
 //
-// The picture reads the stone from this signature's state (fight.own['breaker.la7']) and from the field's
-// barrier. Every number is read by its name from src/data/ or off the kit's own mark. No number of the game is
-// typed here.
-import { hypot } from '../../core/math';
-import { placeFree, solidCircle, solidsOf } from '../contract/index';
-import type { BossFight, Ctx, Enemy, State } from '../contract/index';
+// BUILT HERE: the stone, the strip and the tantrum.
+// The stone stands from the end of the attack of the loop's second place (the Smash, or the second Charge
+// that runs in its place) to the end of the loop's opening, a solid of the field that blocks and never hurts;
+// a run that its stone clips ends there with no Wall Stun.
+// The strip is answered as the Quake's tell begins (breaker.ts, BreakerSeams.shelter): the frame lays the
+// band in pieces round it, in the tell and through the strike (index.ts, quakePieces: the contract holds no
+// shape that is a band less a straight strip, so the pieces are sectors; what that costs is said there and in
+// the report, work/reports/boss_builder.md). The kit's own gap is set and checked before the strip is asked.
+// The tantrum is an opening this signature earns the rider as the Quake's recovery ends.
+//
+// The picture reads the stone and the strip from this signature's state (fight.own['breaker.la7']: `lee` is
+// the strip while it is shown, for its thin ivory edge lines) and the stone from the field's barrier. Every
+// number is read by its name from src/data/ or off the kit's own mark. No number of the game is typed here.
+import { atan2, cos, hypot, sin } from '../../core/math';
+import { kitCardNumber } from '../../data/index';
+import { firstHit, placeFree, solidCircle, solidsOf } from '../contract/index';
+import type { BossFight, Ctx, Enemy, State, Vec } from '../contract/index';
 import type { BreakerSignature } from './breaker';
 import { laySignOwn, signOwn } from './role';
 
@@ -39,6 +48,7 @@ export const STANDING_STONE_KEY = 'breaker.la7';
 /** The frame's code names of the Overhead Smash and of the Breaker Charge (breaker.ts, BreakerNow.attack). */
 const SMASH = 'smash';
 const CHARGE = 'charge';
+const QUAKE = 'quake';
 
 /** The loop's second place, counted from 0 (breaker.ts, BreakerNow.place): the Smash's. */
 const SECOND_PLACE = 1;
@@ -51,6 +61,19 @@ export type StandingStoneOwn = {
   y: number;
   /** The field's id of the stone while it stands; -1 with none. */
   solid: number;
+  /**
+   * The strip behind the stone while it is shown, from the first tick of the Quake's tell to the end of its
+   * strike; null at every other time and where the Quake has none. It lies along `dir` (radians,
+   * atan2(y, x)) from (x, y), the Boggart's middle as the Quake locked, `halfL` wide on each side of that
+   * line, from `fromL` (the stone's far side) to `toL` (the ring's wall on that line).
+   */
+  lee: { x: number; y: number; dir: number; halfL: number; fromL: number; toL: number } | null;
+  /** The id of the hazard of the Quake whose strip is shown; -1 with none. */
+  mark: number;
+  /** True once the band of that Quake passed the stone: the knight was looked for in the strip on that tick. */
+  passed: boolean;
+  /** True from that tick, where he was inside, till the tantrum it earns begins. */
+  tantrum: boolean;
 };
 
 export function standingStoneOwn(fight: BossFight): StandingStoneOwn {
@@ -59,7 +82,15 @@ export function standingStoneOwn(fight: BossFight): StandingStoneOwn {
 
 /** Standing Stone, for the frame of the Breaker. */
 export function standingStone(): BreakerSignature {
-  const none = (): StandingStoneOwn => ({ armed: false, x: 0, y: 0, solid: -1 });
+  const none = (): StandingStoneOwn => ({ armed: false, x: 0, y: 0, solid: -1, lee: null, mark: -1, passed: false, tantrum: false });
+
+  /** No strip is shown, and no tantrum is owed. */
+  const unsheltered = (own: StandingStoneOwn): void => {
+    own.lee = null;
+    own.mark = -1;
+    own.passed = false;
+    own.tantrum = false;
+  };
 
   /** The Boggart takes its stone up: off the field. */
   const hauled = (state: State, ctx: Ctx, fight: BossFight): void => {
@@ -67,6 +98,16 @@ export function standingStone(): BreakerSignature {
     if (own.solid >= 0) ctx.modules.field.lower?.(state, ctx, own.solid);
     own.solid = -1;
     own.armed = false;
+    unsheltered(own);
+  };
+
+  /** How far it is from a place inside the ring along a line of length one to a circle round the ring's middle. */
+  const toCircle = (ring: { x: number; y: number }, r: number, from: Vec, ux: number, uy: number): number => {
+    const ox = from.x - ring.x;
+    const oy = from.y - ring.y;
+    const b = ox * ux + oy * uy;
+    const disc = b * b - (ox * ox + oy * oy - r * r);
+    return disc <= 0 ? 0 : Math.max(0, Math.sqrt(disc) - b);
   };
 
   /** The stone is driven in where its attack locked it, and stands. */
@@ -110,11 +151,15 @@ export function standingStone(): BreakerSignature {
     name: 'Standing Stone',
     key: STANDING_STONE_KEY,
     seams: {
+      // The tantrum (l.57): the pose of the opening this signature earns the rider.
+      poses: { earned: 'tantrum' },
       begin(_state, _ctx, fight) {
         laySignOwn(fight, STANDING_STONE_KEY, none());
       },
       locked(_state, _ctx, fight, _boss, now, mark) {
         const own = standingStoneOwn(fight);
+        // The Quake whose strip is shown: its mark is kept, to see its band pass the stone.
+        if (now.attack === QUAKE && own.lee !== null) own.mark = mark.id;
         if (now.place !== SECOND_PLACE) return;
         own.armed = false;
         // "standing upright where it lands" (l.48): the Smash lands on the middle of its Landing ring.
@@ -134,17 +179,126 @@ export function standingStone(): BreakerSignature {
       live(state, ctx, fight, boss, now) {
         if (now.place === SECOND_PLACE && now.attack === SMASH) plant(state, ctx, fight, boss);
       },
-      // The second Charge: "driven upright at that lane's end in the same impact pose" (l.48), as the run
-      // ends there.
-      // PICK (l.47, the Charge's row: "A run into the toadstool ring takes the kit's Wall Stun ... poses:
-      // stone bounces back off the wall"; l.48 names no second Charge that ends in the ring wall): a second
-      // Charge that ends in a Wall Stun plants no stone, which bounced back off the wall, and no stone
-      // stands in that loop. To undo: the condition on `into`.
+      // "When the Quake's band is drawn, it is ... left unfilled behind it, in a strip" (l.53): asked as the
+      // Quake's tell begins, so that "whenever the strip is shown it is drawn from the first frame of the
+      // Quake's tell" (l.56).
+      shelter(state, ctx, fight, boss, _now, reaches) {
+        const own = standingStoneOwn(fight);
+        unsheltered(own);
+        const ring = fight.ring;
+        if (own.solid < 0 || !ring) return null;
+        const half = ctx.data.number('boggart.stone_across_L') / 2;
+        const dx = own.x - boss.pos.x;
+        const dy = own.y - boss.pos.y;
+        const away = hypot(dx, dy);
+        // "If the stone stands within 1.2 L of the Boggart when the Quake starts ... there is no strip" (l.56).
+        // PICK (the line names no ends of the 1.2 L): from the Boggart's middle to the stone's middle, as
+        // the manager's addendum 010, rule 6, measures the When of a move. To undo: the line below.
+        if (away <= ctx.data.number('boggart.stone_min_from_L')) return null;
+        const dir = atan2(dy, dx);
+        const ux = cos(dir);
+        const uy = sin(dir);
+        const halfL = ctx.data.number('boggart.lee_width_L') / 2;
+        // "the strip runs from the stone's far side to the toadstool ring, on the line from the Boggart
+        // through the stone" (l.53).
+        const fromL = away + half;
+        // The Quake's band reaches no further than its card's Strike (ENEMIES-bosses.md, card B3 "to_L"): a
+        // stone whose far side stands beyond it has nothing behind it to leave unfilled.
+        if (fromL >= kitCardNumber('B3', 'Strike', 'to_L')) return null;
+        // "or cut by the ring wall, there is no strip" (l.56).
+        // PICK (the line names no measure of a strip the wall cuts): the strip is cut where a corner of its
+        // near end, at the stone's far side, lies outside the ring. To undo: the loop below.
+        for (const side of [-1, 1]) {
+          const cx = boss.pos.x + ux * fromL - uy * halfL * side;
+          const cy = boss.pos.y + uy * fromL + ux * halfL * side;
+          if (hypot(cx - ring.x, cy - ring.y) > ring.r) return null;
+        }
+        const toL = toCircle(ring, ring.r, boss.pos, ux, uy);
+        // "shown only when the stone stands where the full 2.1 L width is clear to the ring wall" (l.53).
+        // PICK (the contract's helpers sweep a circle and no bar): a circle as wide as the strip is swept
+        // along its middle line from the stone's far side to the ring's wall, and no solid but the stone
+        // may stand in its way. Its round end reaches half the strip's width back beside the stone, so a
+        // prop there denies a strip the bar alone would leave. To undo: a bar's own test in its place.
+        const others = solidsOf(state).filter((x) => !(x.class === 'barrier' && x.id === own.solid));
+        if (firstHit(others, boss.pos.x + ux * fromL, boss.pos.y + uy * fromL, boss.pos.x + ux * toL, boss.pos.y + uy * toL, halfL) !== null) return null;
+        // "and the knight can reach it by a clear path in the tell less 0.3 s" (l.53).
+        // PICK (the line names no place of the strip he is to reach): the place of its middle line nearest
+        // him where his body stands clear of the stone and inside the wall, got to within the strip's half
+        // width less his hurt radius (`rider_hurt_radius_L`), so that all of him that can be hurt is inside
+        // the strip. To undo: the place and the measure below.
+        const body = ctx.data.number('rider_body_radius_L');
+        const nearest = fromL + body;
+        const furthest = toCircle(ring, ring.r - body, boss.pos, ux, uy);
+        if (furthest < nearest) return null;
+        const rider = state.rider.pos;
+        const along = Math.min(furthest, Math.max(nearest, (rider.x - boss.pos.x) * ux + (rider.y - boss.pos.y) * uy));
+        const place = { x: boss.pos.x + ux * along, y: boss.pos.y + uy * along };
+        if (!reaches(place, halfL - ctx.data.number('rider_hurt_radius_L'))) return null;
+        own.lee = { x: boss.pos.x, y: boss.pos.y, dir, halfL, fromL, toL };
+        return { dir, halfL, fromL };
+      },
+      // "If the knight is inside the strip when the band passes the stone, the Boggart sees its quake break
+      // round its own club and flies into a tantrum" (l.54).
+      // PICK (the line names no tick of "passes the stone" and no part of the knight that is "inside"): the
+      // band passes the stone on the first tick of the strike that begins with its outer edge beyond the
+      // stone's far side, the first on which it is broken round the strip; the knight is inside where his
+      // middle, his ground pivot, is in the strip, as the contract reads a rider inside a patch (H4). To
+      // undo: the condition on the edge, and `inside` below.
+      tick(state, _ctx, fight) {
+        const own = standingStoneOwn(fight);
+        const lee = own.lee;
+        if (lee === null || own.passed || own.mark < 0) return;
+        // The band is laid in pieces, one cast (index.ts, layPieces): the Quake's own hazard and those of its group.
+        const beyond = state.hazards.some((h) => (h.id === own.mark || h.group === own.mark) && h.phase === 'live' && h.shape.kind === 'sector' && h.shape.rOuter > lee.fromL);
+        if (!beyond) return;
+        own.passed = true;
+        const rx = state.rider.pos.x - lee.x;
+        const ry = state.rider.pos.y - lee.y;
+        const along = rx * cos(lee.dir) + ry * sin(lee.dir);
+        const across = ry * cos(lee.dir) - rx * sin(lee.dir);
+        const inside = along >= lee.fromL && Math.abs(across) <= lee.halfL;
+        own.tantrum = inside;
+      },
+      // The Quake's strike is over: the strip is shown no longer. A tantrum it earned is kept for the
+      // recovery's end.
       struck(state, ctx, fight, boss, now, into) {
         const own = standingStoneOwn(fight);
+        if (now.attack === QUAKE) {
+          own.lee = null;
+          own.mark = -1;
+          return;
+        }
         if (now.place !== SECOND_PLACE || now.attack !== CHARGE) return;
+        // The second Charge: "driven upright at that lane's end in the same impact pose" (l.48), as the
+        // run ends there.
+        // PICK (l.47, the Charge's row: "A run into the toadstool ring takes the kit's Wall Stun ... poses:
+        // stone bounces back off the wall"; l.48 names no second Charge that ends in the ring wall): a second
+        // Charge that ends in a Wall Stun plants no stone, which bounced back off the wall, and no stone
+        // stands in that loop. To undo: the condition on `into`.
         if (into === 'recovery') plant(state, ctx, fight, boss);
         own.armed = false;
+      },
+      // "flies into a tantrum: it beats the moss with both fists, not looking at the rider, for
+      // `boggart.tantrum_open_s` = 1.5 s, open (`open_bonus_boss`). Then it goes to haul out the stone,
+      // which is its normal opening" (l.54); "Riding the strip earns 1.5 s of extra open time before the
+      // normal opening" (l.55).
+      // PICK (l.54 names no tick the tantrum begins on; the Quake's own strike and recovery are the kit's,
+      // which this signature does not shorten): it begins as the Quake's recovery ends, a beat of no
+      // seconds that resolves to the open time (breaker.ts, `after` and `resolved`). In the plain form the
+      // normal opening follows it at once. In the stronger form, whose Twin Charge is "slotted after Quake
+      // Stomp" (l.58), the Twin Charge's tell starts as the tantrum ends, the rest between them used up as
+      // after every opening a signature earns the rider (breaker.ts, `earned`), and the opening follows the
+      // Twin Charge. To undo: the two seams below.
+      after(_state, _ctx, fight, _boss, now) {
+        const own = standingStoneOwn(fight);
+        return now.attack === QUAKE && own.tantrum ? { forS: 0 } : null;
+      },
+      resolved(_state, ctx, fight) {
+        const own = standingStoneOwn(fight);
+        if (!own.tantrum) return null;
+        own.tantrum = false;
+        own.passed = false;
+        return { openS: ctx.data.number('boggart.tantrum_open_s') };
       },
       // "A lane clipped by its own planted stone stops there with no stun" (l.50).
       soft(fight) {

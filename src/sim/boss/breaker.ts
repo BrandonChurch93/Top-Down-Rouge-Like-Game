@@ -7,7 +7,7 @@
 //
 // A signature keeps its state under its own key of fight.own, plain data, and reads its numbers by name.
 // No number of the game is typed here.
-import type { BossFight, Ctx, DamageClass, Enemy, Hazard, State } from '../contract/index';
+import type { BossFight, Ctx, DamageClass, Enemy, Hazard, State, Vec } from '../contract/index';
 import type { Signature } from './role';
 
 /** What the frame tells a signature of the moment it asks at. */
@@ -24,6 +24,17 @@ export interface BreakerNow {
   /** The damage of a class at this level before armour, as a hazard carries it (the contract's Hazard.raw). */
   raw(cls: DamageClass): number;
 }
+
+/**
+ * A straight strip of floor a Quake Stomp's band is left unfilled in (BreakerSeams.shelter): it lies along
+ * `dir` (radians, atan2(y, x)) from the Breaker's middle, `halfL` wide on each side of that line, from
+ * `fromL` from the Breaker's middle outward to the ring's wall.
+ */
+export type BreakerLee = {
+  dir: number;
+  halfL: number;
+  fromL: number;
+};
 
 /** The moments at which the frame asks a Breaker's signature. */
 export interface BreakerSeams {
@@ -81,10 +92,20 @@ export interface BreakerSeams {
    */
   soft?(fight: BossFight): readonly number[];
   /**
+   * Asked as the tell of a Quake Stomp begins, its gap set and checked as the kit sets it (LR29) and its
+   * mark not yet laid. An answer is a strip of floor the band is left unfilled in, from the tell's first
+   * tick and through the strike (LA7 l.53 "left unfilled behind it, in a strip"): the frame lays the band
+   * in pieces round it. `reaches` answers whether a knight steered straight at a place gets his middle
+   * within `near` of it in the tell less boss_reach_margin_s, the solids and the Breaker's body sliding him
+   * and the ring's wall holding him, as the way-out check rides him. Null: the kit's band, whole.
+   */
+  shelter?(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, now: BreakerNow, reaches: (to: Vec, near: number) => boolean): BreakerLee | null;
+  /**
    * Asked on the tick the recovery of an attack ends, before the rest or the opening that follows it (not
    * after a Wall Stun, and not after an opening the rider earned). An answer holds the loop for so many
    * seconds: the signature's own beat, in which the Breaker stands, is not open and nothing of it hurts. A
-   * Freeze holds nothing of it, as of a tell. Null: the loop goes on.
+   * Freeze holds nothing of it, as of a tell. A beat of no seconds is over on the tick it is asked at
+   * (`resolved` is asked on that tick, and no tick of the loop is the beat's). Null: the loop goes on.
    */
   after?(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, now: BreakerNow): { forS: number } | null;
   /** Every tick of that beat. */
