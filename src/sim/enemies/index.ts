@@ -380,6 +380,32 @@ function wayKept(state: State, ctx: Ctx, e: Enemy, laid: readonly Laid[]): boole
   return true;
 }
 
+/**
+ * Keep a way out for a start that takes no place of the land (Host.hold): held as a card's first warning is,
+ * with no budget asked.
+ */
+function wayFree(state: State, ctx: Ctx, e: Enemy, laid: readonly Laid[]): boolean {
+  const ai = aiOf(e);
+  const tick = state.clock.tick;
+  if (ai.way !== undefined) {
+    ai.way = tick;
+    if (tick < ai.wayNext!) return false;
+  }
+  return wayKept(state, ctx, e, laid);
+}
+
+/**
+ * The starts held for want of a way out as the state stands (Keep a way out, l.39): the bodies of the
+ * enemies' whose start was told as delayed and has neither begun nor been given up. With the rider's counts:
+ * every start that asked is begun, cancelled or held here. A body that died holding one is counted until
+ * the clean-up of its tick tells the start as cancelled, so the sum holds between the two as well.
+ */
+export function wayHeld(state: State): number {
+  let n = 0;
+  for (const e of state.enemies) if (e.owner === 'enemies' && aiOf(e).way !== undefined) n += 1;
+  return n;
+}
+
 /** Keep a way out for a later warning of a card under way (Host.room): asked once, begun or given up. */
 function roomFor(state: State, ctx: Ctx, laid: readonly Laid[]): boolean {
   const says = askWay(state, ctx, laid);
@@ -1177,7 +1203,8 @@ export function hostOf(state: State, ctx: Ctx): Host {
       const card = handOf(e)?.card;
       return takePlace(state, ctx, e, card !== undefined && !isElite(e) && !marked(card(ctx, e), true), laid);
     },
-    room: (_e: Enemy, laid: readonly Laid[]): boolean => roomFor(state, ctx, laid),
+    room: (_e: Enemy | null, laid: readonly Laid[]): boolean => roomFor(state, ctx, laid),
+    hold: (e: Enemy, laid: readonly Laid[]): boolean => wayFree(state, ctx, e, laid),
     free: (e: Enemy): void => freePlace(e),
     stride(e: Enemy, gait: Gait): number {
       return gaitSpeed(ctx.data, gaitOf(state, ctx, e, GAITS.indexOf(gait))) * e.slowMult * dt;

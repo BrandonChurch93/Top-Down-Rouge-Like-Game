@@ -7,11 +7,12 @@
 // The way out here is a double the test answers for; the rule of the way out itself is the rider's hand's.
 // Every number is the data's, the state's, or computed from them.
 import { afterEach, describe, expect, it } from 'vitest';
+import { cos, sin } from '../../../src/core/math';
 import { proseNumber } from '../../../src/data/index';
 import type { AnyShape, Enemy, EnemyForm, Hazard, State, Vec } from '../../../src/sim/contract/index';
 import { HANDS } from '../../../src/sim/enemies/hands';
-import { hasRoom } from '../../../src/sim/enemies/hand';
-import { bodyDef, bodyId, enemies, hostOf, startGapS } from '../../../src/sim/enemies/index';
+import { hasRoom, mayBegin } from '../../../src/sim/enemies/hand';
+import { bodyDef, bodyId, enemies, hostOf, startGapS, wayHeld } from '../../../src/sim/enemies/index';
 import type { Laid } from '../../../src/sim/enemies/frame';
 import { routeProbeStepS } from '../../../src/sim/enemies/plan';
 import { num } from '../../../src/sim/enemies/reads';
@@ -61,9 +62,9 @@ const graceTicks = (bed: Bed): number => bed.ctx.ticks(bed.data.number('arrival_
 const probeTicks = (bed: Bed): number => Math.max(1, bed.ctx.ticks(routeProbeStepS()));
 
 /** Step until the test says stop; fails when the limit of ticks is over. */
-function until(bed: Bed, stop: () => boolean, more = 0): void {
+function until(bed: Bed, stop: () => boolean, more = 0, toTheEnd = false): void {
   for (let i = graceTicks(bed) + bed.ctx.ticks(proseNumber('lesson_beat_s')) + more; i > 0 && !stop(); i--) bed.step();
-  expect(stop(), 'the bed came to the awaited tick').toBe(true);
+  if (!toTheEnd) expect(stop(), 'the bed came to the awaited tick').toBe(true);
 }
 
 describe('Keep a way out: a card of the module\'s own', () => {
@@ -196,6 +197,70 @@ describe('Keep a way out: a card of the module\'s own', () => {
     }
   });
 
+  it('a start that takes no place of the land is held as a card\'s is: delayed once, asked a step of the probe later, begun', () => {
+    const bed = makeBed();
+    let e: Enemy | undefined;
+    const way = double(bed, () => e);
+    way.open = () => false;
+    e = boar(bed, 'regular');
+    const laid = (): Laid[] => [{ shape: { kind: 'circle', x: e!.pos.x, y: e!.pos.y, r: e!.radius }, from: bed.state.clock.tick, to: bed.state.clock.tick + 1 }];
+    const host = (): ReturnType<typeof hostOf> => hostOf(bed.state, bed.ctx);
+    expect(mayBegin(host(), e, laid())).toBe(false);
+    expect(mayBegin(host(), e, laid())).toBe(false);
+    expect([way.asks.length, way.told, wayHeld(bed.state)]).toEqual([1, ['delayed'], 1]);
+    bed.state.clock.tick += probeTicks(bed);
+    way.open = () => true;
+    expect(mayBegin(host(), e, laid())).toBe(true);
+    expect([way.asks.length, way.told, wayHeld(bed.state)]).toEqual([1 + 1, ['delayed', 'begun'], 0]);
+    // A start that lays no damage shape begins unasked.
+    expect(mayBegin(host(), e, [])).toBe(true);
+    expect(way.asks.length).toBe(1 + 1);
+  });
+
+  it('every start that asked is begun, cancelled or held: the sum holds at every tick of a crowd\'s ride', () => {
+    const bed = makeBed();
+    const way = double(bed, () => undefined);
+    // The bodies of the crowd, round the rider; a start is an asking by a body that holds none.
+    const rider = bed.state.rider.pos;
+    const card = cardOfBoar(bed, 'regular');
+    const crowd: Enemy[] = [];
+    const places = 8;
+    for (let i = 0; i < places; i++) {
+      const turn = (i / places) * (Math.PI + Math.PI);
+      const d = (card.minL + card.rangeL) / 2;
+      crowd.push(bed.put(bodyId(bed.data, BOAR.land, BOAR.name), 'regular', { x: rider.x + d * cos(turn), y: rider.y + d * sin(turn) }));
+    }
+    let starts = 0;
+    way.open = (laid) => {
+      const s = laid[0]!.shape as Extract<AnyShape, { kind: 'sector' }>;
+      const by = crowd.find((o) => !o.gone && o.pos.x === s.x && o.pos.y === s.y)!;
+      expect(by, 'the asking body is known by where its shape begins').toBeDefined();
+      if (by.ai['way'] === undefined) starts += 1;
+      // Refused twice in three, by the count of the askings.
+      return way.asks.length % 3 === 0;
+    };
+    const count = (word: string): number => way.told.filter((t) => t === word).length;
+    const seen = { begun: 0, cancelled: 0, held: 0 };
+    const whole = bed.ctx.ticks(card.tellS) + bed.ctx.ticks(card.strikeS) + bed.ctx.ticks(card.recoveryS) + bed.ctx.ticks(card.cooldownS);
+    let killed = false;
+    until(bed, () => {
+      expect(starts, `tick ${bed.state.clock.tick}`).toBe(count('begun') + count('cancelled') + wayHeld(bed.state));
+      seen.begun = Math.max(seen.begun, count('begun'));
+      seen.cancelled = Math.max(seen.cancelled, count('cancelled'));
+      seen.held = Math.max(seen.held, wayHeld(bed.state));
+      // A body whose start is held is killed, once: its start is given up.
+      const held = crowd.find((o) => !o.gone && o.ai['way'] !== undefined);
+      if (!killed && held && count('begun') > 0) {
+        enemies.kill(bed.state, bed.ctx, held.id, null);
+        killed = true;
+      }
+      return false;
+    }, whole, true);
+    // The three ends were all met on the way.
+    expect(Math.min(seen.begun, seen.cancelled, seen.held)).toBeGreaterThan(0);
+    expect(count('delayed')).toBeGreaterThanOrEqual(count('cancelled') + wayHeld(bed.state));
+  });
+
   it('a card that lays no damage shape is not asked: a cast with no ring begins, and the way out is never called', () => {
     const raise = 'Raise, Summoner';
     const bed = makeBed();
@@ -287,16 +352,17 @@ function within(asked: AnyShape, got: AnyShape): boolean {
 }
 
 /** A hands' bed whose host notes every asking of `place` and of `room`, and answers as the test says. */
-function asking(open: (nth: number) => boolean = () => true): { bed: HandBed; asks: { tick: number; by: 'place' | 'room'; laid: Laid[]; stage: unknown; hazards: number }[] } {
+function asking(open: (nth: number) => boolean = () => true): { bed: HandBed; asks: { tick: number; by: 'place' | 'room' | 'hold'; laid: Laid[]; stage: unknown; hazards: number }[] } {
   const bed = makeHandBed(HANDS.map((h) => h.hand));
-  const asks: { tick: number; by: 'place' | 'room'; laid: Laid[]; stage: unknown; hazards: number }[] = [];
-  const note = (by: 'place' | 'room', e: Enemy, laid: readonly Laid[]): boolean => {
+  const asks: { tick: number; by: 'place' | 'room' | 'hold'; laid: Laid[]; stage: unknown; hazards: number }[] = [];
+  const note = (by: 'place' | 'room' | 'hold', e: Enemy | null, laid: readonly Laid[]): boolean => {
     if (laid.length === 0) return true;
-    asks.push({ tick: bed.state.clock.tick, by, laid: structuredClone(laid) as Laid[], stage: e.ai['st'], hazards: bed.hazardsOf(e).filter((h) => h.phase !== 'spent' && h.own['effect'] !== 'none').length });
+    asks.push({ tick: bed.state.clock.tick, by, laid: structuredClone(laid) as Laid[], stage: e?.ai['st'], hazards: e ? bed.hazardsOf(e).filter((h) => h.phase !== 'spent' && h.own['effect'] !== 'none').length : 0 });
     return open(asks.length - 1);
   };
   bed.host.place = (e, laid) => note('place', e, laid ? laid() : []);
   bed.host.room = (e, laid) => note('room', e, laid);
+  bed.host.hold = (e, laid) => note('hold', e, laid);
   return { bed, asks };
 }
 
@@ -336,23 +402,73 @@ describe('Keep a way out: the hands', () => {
     for (const h of seen) expect(laid.some((l) => l.from === h.liveAt && l.to === h.endAt), `${h.attack} live from ${h.liveAt} was asked`).toBe(true);
   });
 
-  it('a Toad asks for its glob\'s lane and for the pool where the glob\'s reach ends', () => {
-    const { bed, asks } = asking();
+  it('a Toad asks for its glob\'s lane, and for its pool where the glob stops, before the ring: with none there is no pool', () => {
     const heading = 'Acid Glob and Puddle, LA3 Venom Toad';
-    const e = toad('regular')(bed, heading);
-    const at = { ...e.pos };
-    bed.until(() => asks.length > 0);
-    const [lane, pool] = asks[0]!.laid;
-    expect(asks[0]!.laid.length).toBe(1 + 1);
     // The glob flies by the Skirmisher's own card; the pool is the Toad's.
     const bolt = 'Single Bolt, Skirmisher';
-    const reach = num(bolt, 'shotReach_L');
-    // The rider stands on the x axis before the Toad: the aim is along it.
-    const end = { x: at.x - reach, y: at.y };
-    expect(lane!.shape).toEqual({ kind: 'capsule', x0: at.x, y0: at.y, x1: end.x, y1: end.y, r: num(bolt, 'shotDiameter_L') / 2 });
-    expect(pool!.shape).toEqual({ kind: 'circle', x: end.x, y: end.y, r: num(heading, 'poolDiameter_L') / 2 });
-    expect(pool!.from).toBe(lane!.to + bed.ctx.ticks(num(heading, 'poolTell_s')));
-    expect(pool!.to).toBe(pool!.from + bed.ctx.ticks(num(heading, 'poolLive_s')));
+    for (const open of [true, false]) {
+      const { bed, asks } = asking((nth) => nth === 0 || open);
+      const e = toad('regular')(bed, heading);
+      const at = { ...e.pos };
+      // The rider rides off the glob's line once it is aimed: the glob flies its whole reach.
+      bed.until(() => asks.length > 0);
+      bed.rider({ x: 0, y: num(bolt, 'shotReach_L') });
+      bed.until(() => asks.length > 1);
+      expect(asks.map((a) => a.by), `open ${open}`).toEqual(['place', 'room']);
+      // The rider stood on the x axis before the Toad: the aim is along it.
+      const end = { x: at.x - num(bolt, 'shotReach_L'), y: at.y };
+      expect(asks[0]!.laid.map((l) => l.shape)).toEqual([{ kind: 'capsule', x0: at.x, y0: at.y, x1: end.x, y1: end.y, r: num(bolt, 'shotDiameter_L') / 2 }]);
+      const [pool] = asks[1]!.laid;
+      expect(asks[1]!.laid.length).toBe(1);
+      expect(pool!.shape.kind).toBe('circle');
+      const c = pool!.shape as Extract<AnyShape, { kind: 'circle' }>;
+      expect(c.r).toBe(num(heading, 'poolDiameter_L') / 2);
+      expect(Math.abs(c.x - end.x) + Math.abs(c.y - end.y)).toBeLessThan(HAIR);
+      expect(pool!.from).toBe(asks[1]!.tick + bed.ctx.ticks(num(heading, 'poolTell_s')));
+      expect(pool!.to).toBe(pool!.from + bed.ctx.ticks(num(heading, 'poolLive_s')));
+      // The ring was not yet in the list as it was asked for, and is there after it with a way out alone.
+      const rings = (): Hazard[] => bed.state.hazards.filter((h) => h.shape.kind === 'circle' && h.shape.r === c.r && h.phase !== 'spent');
+      expect(rings().length, `open ${open}`).toBe(open ? 1 : 0);
+      if (open) expect([rings()[0]!.liveAt, rings()[0]!.endAt, rings()[0]!.shape]).toEqual([pool!.from, pool!.to, pool!.shape]);
+      bed.step();
+      expect(rings().length, `open ${open}`).toBe(open ? 1 : 0);
+    }
+  });
+
+  it('a Crow Sweep asks for its whole lane before the lane is marked: with none the flock waits where it formed', () => {
+    const sweep = 'Crow Sweep, Carrion Crow-Swarm event only';
+    let open = false;
+    const { bed, asks } = asking(() => open);
+    const { state, data } = bed;
+    const crows: Enemy[] = [];
+    for (const file of [-1, 0, 1]) {
+      const crow = bed.put('LA1', 'Carrion Crow-Swarm', 'event', ORIGIN);
+      crow.pos = { x: state.view.x - state.view.w / 2 - data.number('spawn_ring_margin_L'), y: file * crow.radius * 2 };
+      crow.prev = { ...crow.pos };
+      crow.vel = { x: 1, y: 0 };
+      crows.push(crow);
+    }
+    bed.rider({ x: 0, y: state.view.h });
+    const formed = crows.map((c) => ({ ...c.pos }));
+    const bands = (): Hazard[] => bed.state.hazards.filter((h) => h.attack === sweep.split(',')[0]!.trim());
+    const rounds = 3;
+    bed.step(rounds);
+    // One body of the flock asks, each tick in this bed (the module's host waits a step of the probe).
+    expect(asks.length).toBe(rounds);
+    expect(asks.every((a) => a.by === 'hold' && a.laid.length === 1)).toBe(true);
+    expect(bands()).toEqual([]);
+    expect(crows.map((c) => c.pos)).toEqual(formed);
+    open = true;
+    bed.step();
+    const [band] = bands();
+    expect(bands().length).toBe(1);
+    const last = asks[asks.length - 1]!;
+    expect([band!.shape, band!.liveAt, band!.endAt]).toEqual([last.laid[0]!.shape, last.laid[0]!.from, last.laid[0]!.to]);
+    expect(band!.phase).toBe('tell');
+    expect(last.laid[0]!.from).toBe(last.tick + bed.ctx.ticks(data.number('ev_stampede_warn_s')));
+    const asked = asks.length;
+    bed.step(rounds);
+    expect(asks.length).toBe(asked);
   });
 
   it('a cast with no ring and a rally lay no damage shape and ask nothing', () => {

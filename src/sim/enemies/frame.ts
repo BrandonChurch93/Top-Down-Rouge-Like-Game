@@ -82,11 +82,21 @@ export interface Host {
    * attack, or cancel it before showing any mark or wind-up"; l.141, "recheck range, terrain and safe route;
    * skip the follow-up if any fail"; l.216): the shapes the warning would lay are asked of the rider's way
    * out, once. True: he keeps one, and the warning begins now. False: none, and the hand gives the warning
-   * up. The module tells the rider how the start went. `place` asks the same for a card's first warning, of
+   * up. The module tells the rider how the start went. The body is null for a warning
+   * that outlives its body (a pool where its glob stops). `place` asks the same for a card's first warning, of
    * the shapes its `laid` gives, and holds the start while there is none.
    * Optional in the type alone, as `place` is.
    */
-  room?(e: Enemy, laid: readonly Laid[]): boolean;
+  room?(e: Enemy | null, laid: readonly Laid[]): boolean;
+  /**
+   * Keep a way out for a start that takes no place of the land (an event's, whose place is its own;
+   * ENEMIES-behaviours.md l.38, l.39): the shapes the warning would lay are asked of the rider's way out.
+   * True: he keeps one, and the warning begins now. False: none; the start is held as `place` holds one
+   * (told as delayed once, asked again no sooner than one step of the probe later, given up on the first
+   * tick the body asks no more).
+   * Optional in the type alone, as `place` is.
+   */
+  hold?(e: Enemy, laid: readonly Laid[]): boolean;
   /**
    * The place is given back: said by a hand with `places` on the tick the last possible damage of the card
    * is over; twice does nothing. The module gives it back itself when the body is gone, and for every body

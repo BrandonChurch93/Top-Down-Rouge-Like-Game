@@ -1,5 +1,59 @@
 # Report of /root/enemies_builder (D), newest on top
 
+## Dec 3, 2026, 8:42 AM MT. ENEMIES 9: the unasked starts cured, the sum of Keep a way out
+
+The lead's order of 8:30 AM MT, on ENEMIES 8 d33899a8 (no merge in this rev).
+
+**THE LINE OWED.** `begunWithNone` is the fourth outcome of B's `tellWayOut`: a start that begins though
+the way out answered none. The enemies never tell it: no path of src/sim/enemies (outside elites/) that
+asks begins on none (rule-off "a refused start begins" is red). Two paths began with no asking at all in
+ENEMIES 8, a fault by l.39, and both are cured here: the Toad's pool where its glob stops, and the Crow
+Sweep's lane. Still unasked after this rev: every card of the elites' hands (D2's folder; D2 passes its
+shapes after T30 LANDED, its mail of 8:36) and, by the rule's own words, the cards that lay no damage
+shape (a rally, a cast with no ring, a burrow's start; the death cues Dead Fuse and Split, harmless).
+
+**What it holds**
+
+- The Toad's pool (src/sim/enemies/skirmisher.ts, `poolsFollow`): ENEMIES 8 asked for the pool with the
+  shot, where the reach ends, and laid it where the glob stopped, unasked. Now the shot asks for its rays
+  only, and the pool is asked for by `Host.room` with no body (a thing with no body holds no place) at the
+  point the glob stopped, before its ring is drawn; with none there is no ring and no pool (l.265: the
+  harmless splash). The PICK of ENEMIES 8 on the pool's place is gone.
+- The Crow Sweep (crow.ts): the flock's first body asks for the lane (`mayBegin`, the new `Host.hold`)
+  before the lane is marked; with none the flock waits where it formed, is told `delayed` once and asks
+  again one `route_probe_step_s` later. `Host.hold` is a start that takes no place of the land's budget
+  (the sweep's warning is the flock's, counted as one by `inProgress`), held as `place` holds one.
+- Held at the end: `wayHeld(state)` exported from src/sim/enemies/index.ts counts the bodies whose start
+  was told `delayed` and is neither begun nor cancelled. asked = begun + cancelled + `wayHeld` at every
+  moment (a body that died holding a start is counted until the clean-up of its tick cancels it). The
+  integration bed's facts are not mine to print: the number is there for the bed's owner to read.
+- `Host.room?(e: Enemy | null, laid)`: the body may be null. `hostOf`, `Host.place`, `Host.free`,
+  `Hand.died`, `host.raw` are unchanged.
+
+**MEASURED** (8:33 to 8:42 AM MT, on the working tree that is this rev)
+
+- `npx tsc --noEmit`: exit 0.
+- `npx vitest run tests/sim/enemies tests/sim/director tests/engine-math.test.ts tests/no-clock.test.ts`:
+  71 files, 921 passed, 0 failed, 0 skipped (8:36). After it `wayHeld` lost its `!e.gone` (below) and
+  tests/sim/enemies/wayout.test.ts with m9.test.ts were run again: 2 files, 64 passed.
+- The riding set (tests/sim/integration, tests/sim/loop, tests/bots, tests/sim/field/loop.test.ts,
+  tests/app/elite-cue.test.ts, tests/scenes/level/seam-bodies.test.ts, tests/world/bodies/clip.test.ts,
+  tests/sim/boss/warlord-la2.test.ts, tests/sound), run after the last edit: 40 files, 535 passed, 0
+  failed, 29 skipped (8:42).
+- Rule-offs over wayout.test.ts (/tmp/mut12.py, each applied alone and taken back): 37 red, among them the
+  new ones (the pool not asked; the sweep not asked; every crow asking; the host with no `hold`; `hold`
+  asked again every tick; held not counted). One was green, "held counts the gone": at a tick's end it
+  is the same number, and between a death and the clean-up the sum holds only when the gone body is
+  counted, so the `!e.gone` was dropped rather than tested.
+- The sum test: eight boars round the rider, the way out refused twice in three, one held body killed;
+  starts = begun + cancelled + `wayHeld` asserted at every tick, and all three ends met in the ride.
+- PICK lines in src/sim/enemies and src/sim/director outside elites/: 87 in 17 files (one fewer).
+
+**NOT RUN**: the whole `npm test`; `npm run build`. The every-tick rider's counts of ENEMIES 8 were not
+measured again (LA1.1 holds no Toad and no crow flock is STATED, not measured).
+
+**NOT DONE**: the seven land rules (Briar Snags is the next rev); the list of ENEMIES 8 otherwise stands.
+
 ## Dec 3, 2026, 8:26 AM MT. ENEMIES 8: Keep a way out (ENEMIES-behaviours.md l.39), on B WAY OUT 2
 
 The lead's order of 7:59 AM MT. The tree holds main 7fcf9876 and B WAY OUT 2 50288e8e (merge ec20811f).

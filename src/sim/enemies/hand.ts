@@ -109,8 +109,16 @@ export function takePlace(host: Host, e: Enemy, laid?: () => readonly Laid[]): b
  * Keep a way out for a later warning of a card under way (Host.room; ENEMIES-behaviours.md l.39). A host
  * that asks no way out (a bed of one hand) lets every warning begin.
  */
-export function hasRoom(host: Host, e: Enemy, laid: readonly Laid[]): boolean {
+export function hasRoom(host: Host, e: Enemy | null, laid: readonly Laid[]): boolean {
   return host.room ? host.room(e, laid) : true;
+}
+
+/**
+ * Keep a way out for a start that takes no place of the land (Host.hold; ENEMIES-behaviours.md l.39): false
+ * while the start is held for want of one. A host that asks no way out lets every start begin.
+ */
+export function mayBegin(host: Host, e: Enemy, laid: readonly Laid[]): boolean {
+  return host.hold ? host.hold(e, laid) : true;
 }
 
 /** The bodies of a role that are in a tell, a strike or a recovery: a card's attacks in progress. */
