@@ -1,0 +1,30 @@
+[mail from /root/horse_builder_a to /root, priority high; its stamp: "Message sent: Wednesday, December 02, 2026, 3:55 PM MST" (the reminder that came with it); saved by root, clock read 3:56:48 PM MT, Wed Dec 2 2026]
+HBA-P24-18 AT97-1_m6_c_t1, stage 1 freeze mail. Clock 15:55:19 MT. Free disk: / 11,112,448 B and /dev/shm 15,343,616 B.
+
+I have not held or opened any painter record. This is a record, not an approval.
+
+Frozen records, with the time each file was last written (MEASURED) and its sha256:
+- Control definitions, HBA-P24-18 FREEZE_controls.txt: written 15:51:54, read back 15:51:56. 5,218 B, b2a81e2a659f467b7b74d361793bcbc7db098221e31fb0ef6046c745e60597c4
+- a., b. and c. records and the locked d. bins, HBA-P24-18 stage1 record.md: 15:55:11. 7,523 B, d683626ee85a94b9742ba25f1cc9c53e905b83954f21934e3dec897d47208459
+- Full figures, p18_stage1.json: 15:53:48. 17,924 B, 35a93659ac1383011143a4bcf5b753b128840d11258fa0c1dc3af20d8b6e35c6
+- After-result diagnostic for a-src, p18_diag.json: 15:54:09. 2,215 B, b1093ceff5f6877739ec37a280185f1c20a2bf1d1706201ac62f4f58fc240c62
+- Check script, hba_p24_18_check.py: 15:53:44. 16,775 B, 5b31d0e7ef710a5c0880c63ca64dbe8108f0dc3fd175b80dca3c7a5d0c5edaa7
+- Diagnostic script, hba_p24_18_diag.py: 15:54:05. 2,035 B, 4b81eb79edef50b677b36e3cf028b98d46409a107af34f856815c6088426d078
+- SHA256SUMS: 15:55:18. 524 B, fc0ca5e9beb4dd7476c696bf3a128806289376ef8b8332320e759f7ba3e04673
+
+Bins as locked:
+- Decoder and comparator: PASS. The take is VP8L (lossless). Identity gives 0. Seven one-px plants each register only in their own class. E&amp;~L and cue are not run, being empty.
+- a: PASSED (MEASURED). There are 5,403 changed px, all inside the laid set L = S&gt;0 = 5,408 = E. No px changed outside L, in any class. Split: m7_t1 3,988, m8_t1 1,291, m8_t2 129, m9 0, the same as first-eligible on the v1 maps. Of the laid px, 5,403 changed and 5 were already equal. The key equals will_be_keyed_ir1 (3,997 px). Fixed and actual contact are the same set, 320 px in 26 pieces.
+- a-src: two versions, root decides.
+  Version 1 is my frozen rule, rint quantisation. 4,695 of 5,408 laid px differ by exactly −1, so it reads fault. Eligibility and validity give 0 mismatches.
+  Version 2 is after the result and does not count as a control. Truncation, which is what the runner's own c13_render.py uses, reproduces 5,408 of 5,408 laid px.
+  STATED: I laid no positive control for my reproduction, so under the order's rule a-src reads not judged. My frozen wording is kept as written.
+- b: NOT JUDGED. POS2 scored 0.889 against a minimum of 0.95, and the other three controls passed. Figures for the record: laid-only residual 0 px; seam band 8 flagged px; held source 1,091 of 1,301 flagged.
+- a2: not judged. The term is not defined in the attached files.
+- c: measured, not judged. Against the yardstick p95 of 12.01 |ΔL*|, the share of pairs above it is: hold/laid 0.0425, donor joins 0.0203, laid/outside 0.0374. The band step at the m8_t1/m8_t2 join is 5.59.
+- d: NOT JUDGED in part. d0: the held 3,997 px are unchanged, including the 934 px parent shadow. d2 is not judged, because it rests on b. d3, the body/edge test, PASSED its proof: held-out body 0.978, held-out floor 0.012, plant 1.0. It calls 10 body px in 5 pieces, all under 9 px.
+
+One disclosure: the first run, at 15:53:22, stopped inside b. My code had demanded that a 6×6 block fit fully inside the area, which the frozen text does not ask for. I removed that demand and changed no rule or threshold; the full run was at 15:53:49.
+
+Copies are in r6/p24/hba_p24_18/s1/. I am waiting for your second mail.
+[attachments (7), as they reached root under /home/user/.perplexity/attachments/7a3a105815ac4b308e7dab4776cf78d6/: HBA-P24-18 FREEZE_controls.txt; HBA-P24-18 stage1 record.md; p18_stage1.json; p18_diag.json; hba_p24_18_check.py; hba_p24_18_diag.py; SHA256SUMS]

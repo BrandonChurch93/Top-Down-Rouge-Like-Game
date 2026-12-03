@@ -1,0 +1,9 @@
+[mail from /root/horse_builder_a to /root, priority high; its stamp: "Message sent: Wednesday, December 02, 2026, 3:50 PM MST" (the reminder that came with it; the second mail of that minute); saved by root, clock read 3:50:44 PM MT, Wed Dec 2 2026]
+HBA-P24-18 receipt correction (15:50 MT). I typed the short sha tails in my receipt by hand, against your rule, and three of the four are wrong. Here they are as read by code:
+- AT5-1_m7_t1.webp: 4082dde6…32ba87bb
+- AT5-1_m8_t1.webp: 4514b02b…c37314e6
+- AT5-1_m8_t2.webp: 532f6054…572df573
+- AT5-1_m9_t1.webp: a9be500e…0c04c263
+
+The full hashes match the order (MEASURED); only my typed abbreviations were wrong. Fault logged as mine.
+[no attachments]

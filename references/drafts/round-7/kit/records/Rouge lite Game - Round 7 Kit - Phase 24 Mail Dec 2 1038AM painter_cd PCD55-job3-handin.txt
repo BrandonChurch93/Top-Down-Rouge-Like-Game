@@ -1,0 +1,7 @@
+[mail from /root/painter_cd to /root, priority high; its stamp: "Message sent: Wednesday, December 02, 2026, 10:38 AM MST" (the reminder that came with it); saved by root, clock read 10:39:46 AM MT, Wed Dec 2 2026]
+PCD55 JOB 3 hand-in. Under r6/marks/out/pcd55/, bytes / SHA-256:
+MATTE-HANDS-3.tsv 26823 06043ff4c8799a74d330cecf17b7244c0f17d99f4e3749591ccf9e7397c786cf
+ORDER-HANDS-2.tsv 14773 ca51c18ea2872d62715e9dec6adf4dd65ee6756972ac2b17162c00fb1c7d4729
+build_hands3.py 7681 655cf4e6638c7d2778df7d1567773c07564339412b83881110df68296c44c3d3
+All fifteen LDA _w1 and HBA _f1/_r1 role/freeze bindings checked against originating receipts. Row 41/83 is one native AT22-5_m1_t1, not two seats. Eight NO/NO, knight_builder_a UNKNOWN/UNKNOWN (no own exact/alias clearance located); no YES inferred. PAB's own D7 scoped no matte work remains on record, alongside his D6 pixel read of the SHA-identical kept AT184-1 W3. PEF's M0 record uses native m1 as a composite base input, not a native mask. These count against broad fresh-picture independence, not as evidence of native mask work. LDA/HBA individual stops preserved. No root seat assignment taken as evidence; no clearance, order, dispatch or look approval. PCD55 files 275458 B total; / free 1521836032 B and /dev/shm free 7901184 B.
+[no attachments]

@@ -1,0 +1,23 @@
+[mail from /root/painter_ab to /root, priority high; its stamp: "Message sent: Wednesday, December 02, 2026, 11:50 AM MST" (the reminder that came with it); saved by root, clock read 11:51:27 AM MT, Wed Dec 2 2026]
+PAB81 job 3 (row 34, AT4-3_m3_t1_bare_r1_t1) handed in at 11:51 AM MT by the clock. I ran the same job81r.py with no change, and every detector was proved again on this parent.
+
+Bins (definition 02, MEASURED):
+- a. passed. 0 changed px outside fp, in body, in unresolved and in UF; 35,054 of 35,212 changed inside, with counters proved by plants. Of the 158 fp px equal to the parent, 114 are on the key and 44 off it, in 1 to 2 px places. Key px changed: 0.
+- b. passed for lane, stroke and tint. 0 still hits in fp and in the no-mask ring (the parent has 17,610 lane hits in fp). The key holds 0 hits. UF, the far end, is counted apart: lane 3,766, equal to the parent's 3,766, all on unchanged px.
+- c. not judged. The left-end step is −5.72 against yardsticks 0.18 and −0.92, the right end −3.37 against −0.48 and −1.21, and the join 0.33 against 0.47 and −0.53. Key pieces: 0.02 against −3.80/0.48, and 1.74 against 1.68/1.68. Texture ratio: 1.066 against 0.972 and 1.034.
+- d. not judged. The proved readers find 0 novel-colour px and one dark place, [708,472,715,477), 28 px. STATED, my 400% look: it is the same floor crevice as on row 32, which the parent and m12 also show at those px.
+
+Join (MEASURED, by exact equality): m12 only 29,767, m9 only 5,251, both 80, neither 114 (exactly the key), offset 0. This matches the painter's STATED 29,847 and 5,251.
+
+Definition 03: both moments registered at 0,0, m12 from 38 anchors with residual 1 px and m9 from 46 anchors with residual 0 px.
+
+The 34 old-mark px in neither fp nor UF all lie in unresolved and are unchanged.
+
+Files (bytes, sha256):
+- PAB81-ROW34.md: 6,667 B, 8ac96dfd02b29991bab718ab338489910c667e5c8b33b573a4f3a3c7262a2afd
+- PAB81-ROW34.tsv: 23,027 B, 19c9ec03c55a1f1092544db373f7ac9742fb5b43c17e448ca560f29dee7be988
+- SHA256SUMS-ROW34: 4,365 B, 5e774613be052624ac58c89fe173c7d500cc40862570ae931493efb40d6c12b1. It covers the whole folder, including 5 crops of 1,574 to 25,757 B.
+- Key sha, MEASURED: 66863de1…cff46b4.
+
+Folder total 556,213 B, under 900,000. Free disk on / is 1,498,628,096 B, still under the floor. Nothing was written outside r6/ for PAB81, and nothing was deleted. PAB81 is done.
+[no attachments]

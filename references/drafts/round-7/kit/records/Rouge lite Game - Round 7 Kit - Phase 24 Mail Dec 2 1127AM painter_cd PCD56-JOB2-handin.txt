@@ -1,0 +1,6 @@
+[mail from /root/painter_cd to /root, priority high; its stamp: "Message sent: Wednesday, December 02, 2026, 11:27 AM MST" (the reminder that came with it); saved by root, clock read 11:27:36 AM MT, Wed Dec 2 2026]
+PCD56 JOB 2 hand-in, verified at 11:27:00 MT. Files under r6/marks/out/pcd56/, bytes / SHA-256:
+PAINT-HANDS-2.tsv 86803 1697562fd3ce22e2c8278d71387b61a2dba770ebacd018e191263a07cabe03ea
+build_hands8.py 6194 5b7c34a50252d82100e31bd0bbfc2102739c68ed83713f7535061fb070a0ce2c
+135 unique cells (3 stills × 9 hands × 5 roles) in original columns. Per still, scoped neutral resolver or a.–d. candidates PAB/PEF/KBA only, subject to own record check, mutually separated roles, and root order. Original f2/w2 readers' authority to resolve their own reads is UNKNOWN: prior HBA comparison is a precedent, not this assignment. Under the actual first-pass pick 404, five former mask/paint hands are conditionally paint-eligible only after a new proved resolution/order; prior work bars independent checks, not paint. No blind look YES inferred: six documented exposed hands NO, three without a positive no-exposure declaration UNKNOWN. No assignments, no judging. Cumulative 340086 B; / free 1502670848 B; /dev/shm free 6615040 B.
+[no attachments]

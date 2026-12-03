@@ -1,0 +1,10 @@
+[mail from /root/painter_cd to /root, priority high; its stamp: "Message sent: Wednesday, December 02, 2026, 4:09 PM MST" (the reminder that came with it); saved by root, clock read 4:10:39 PM MT, Wed Dec 2 2026]
+PCD62 JOB 4 hand-in. Freeze 2026-12-02 16:08:56 MST; / free 1364500480 B. PATH-14 carries the three checker-stated a.–d. dispositions and separate tile wording, no bin move. Row 25 take 2 remains the working stand-in, independent check not judged. Row 26's unsent wording changes no filed reading; row 23's would split the combined unpainted-shadow diagnostic (C18 final :53, Stage 1 lock :76), not change a bin. Pick 483: LDA-P24-19 Stage 1 delivered 4:06:46 PM MT and acknowledged; Stage 2 gated on the seal. DISPATCH-4 shows LDA busy; no cleared new order for the other seven. Counts remain 82 physical / 70 owners / 12 aliases / 56 unfinished. No page endpoint change verified. Exact attached files (bytes, SHA-256):
+r6/marks/out/pcd62/PHASE24-PATH-14.tsv | 194927 B | f737ebdb97fb88abf06f409737f1acc06be37c2002e535c1b5ba56e3b87e277
+r6/marks/out/pcd62/PATH-14-CHANGES.md | 17768 B | f49c3125182eadc6e93bf79db922f835b9d8b190809be98d2959d55f79802cf7
+r6/marks/out/pcd62/PHASE24-PATH-TO-DONE-AT-PATH-14.tsv | 75772 B | ffa040ba7edceeade183f2c907394762d46114002631dc64ee02282f74a6ada7
+r6/marks/out/pcd62/PHASE24-PATH-TO-DONE-AT-PATH-14.md | 79506 B | ef3fbdaf48d0f2d62e2f5967f73242facb1a4c53700fb3cabe9adab89c6bff4f
+r6/marks/out/pcd62/DISPATCH-4.tsv | 2977 B | 1b9a311f22441de9afc8a350b3736d985a33a265c14c897f075b8b47a257951f
+r6/marks/out/pcd62/PATH-14-FREEZE.tsv | 111961 B | b7779e1f3d71fc886d15f7878cf1364e98895ee2a1a6a58cecf9cf2372dc00f6
+r6/marks/out/pcd62/SHA256SUMS-JOB4 | 540 B | 8dc718d35fd0419a041764b070624cd3a8e65f402604a27398cfc966d2a3e357
+[attachments (7), as they reached root under /home/user/.perplexity/attachments/c1cb80563ead4477bc1e2867f6c94295/: PHASE24-PATH-14.tsv; PATH-14-CHANGES.md; PHASE24-PATH-TO-DONE-AT-PATH-14.tsv; PHASE24-PATH-TO-DONE-AT-PATH-14.md; DISPATCH-4.tsv; PATH-14-FREEZE.tsv; SHA256SUMS-JOB4]

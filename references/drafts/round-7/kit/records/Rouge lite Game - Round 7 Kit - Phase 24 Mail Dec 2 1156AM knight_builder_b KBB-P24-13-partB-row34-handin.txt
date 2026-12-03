@@ -1,0 +1,14 @@
+[mail from /root/knight_builder_b to /root, priority high; its stamp: "Message sent: Wednesday, December 02, 2026, 11:56 AM MST" (the reminder that came with it); saved by root, clock read 11:57:29 AM MT, Wed Dec 2 2026]
+KBB-P24-13 Part B delivered 11:56 AM MT (due 1:00). Everything below is MEASURED unless marked.
+- Generator: one call with the parent alone. It returned 1 take, with no failure and no rerun. Raw take: call_r3_take1_raw.png, 2,924,725 B, 1672x941, sha c57611ec…8d94. The prompt is verbatim in the notes.
+- Registration: the proof passed. Global (0,0), NCC 0.934; ECC -0.19/+0.21 px, so the nearest px is (0,0). A local check on each rest part (proof rerun) also gave (0,0) for all three, NCC 0.94-0.95. No resampling.
+- Tone: the proof passed. Constant fit on 597 ring px: take minus parent R +4.86, G +5.28, B +4.14. Residual RMS is about 6.7-7.7. The take is softer (Laplacian variance 390 against 546); reported, not mended.
+- Read at 600%: the take shows floor on all 187 px, so 0 px were left. A thin crimson sliver of the old mark against the toad's body edge (about x 362-368, y 466-473) is now floor. The laid wedge there reads a little smoother and darker; I name it UNKNOWN for normal viewing size.
+- Step 7: lane 0 and white 0 on the laid px, so no second call.
+- File: bare_r3_t1.webp, 2,056,714 B, lossless, 1672x941, sha 5a15d7d9…a18d.
+- Counts against the first pass (counter proved): 0 changed outside the new masks, 0 on body_matte_r1, 0 on unresolved_r1. Far mask: 8,021 changed, 0 equal. Rest mask: 187 changed, 0 equal. Against Part A: 187 changed, all inside the rest mask.
+- Detectors (proved): far 0/0, rest 0/0, ring 6,501 px 0/0. NOTE: the lane detector also read 0 on the sliver in Part A; I found it only by eye.
+- Keys: from_m7 has 8,021 px and from_call has 187 px; they share 0 px. left_key_r3 has 0 px, so the file is all 0 with no 255.
+- Free disk at start: / 342,073,344 B; /dev/shm 3,861,688,320 B. At end: / 342,073,344 B; /dev/shm 3,847,004,160 B.
+All files are kept in /dev/shm/p24m/hand with SHA256SUMS. No git. The only generator call was the one ordered, and the only paint is the ordered laying. Nothing to Brandon, another helper or any seat. I hold no open work and am waiting.
+[attachments (8), as they reached root under /home/user/.perplexity/attachments/18db7678242b4635a8c77feb41c3fd59/: AT4-3_m3_t1_bare_r3_t1.webp; AT4-3_m3_t1_call_r3_take1_raw.png; AT4-3_m3_t1_from_m7_key_r2.png; AT4-3_m3_t1_from_call_key_r3.png; AT4-3_m3_t1_left_key_r3.png; AT4-3_m3_t1_lane_200_r3.jpg; KBB-P24-13-B AT4-3_m3_t1.txt; KBB-P24-13-B-scripts.zip]

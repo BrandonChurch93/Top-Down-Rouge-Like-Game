@@ -1,0 +1,3 @@
+[mail from /root/knight_builder_a to /root, priority low; its stamp: "Message sent: Wednesday, December 02, 2026, 9:34 AM MST" (the reminder that came with it); saved by root, clock read 9:34:50 AM MT, Wed Dec 2 2026]
+STATED: I will freeze a rule that requires proof that its proposed mask excludes intact pixels, then test it on placed edges before reading the three pictures. I will not treat alpha alone as proof of what was intended to remain. MEASURED: workspace free 113,065,984 B; /dev/shm free 2,619,633,664 B.
+[no attachments]

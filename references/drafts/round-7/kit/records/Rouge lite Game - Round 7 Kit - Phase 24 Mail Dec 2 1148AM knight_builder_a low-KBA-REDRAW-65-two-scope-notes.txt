@@ -1,0 +1,3 @@
+[mail from /root/knight_builder_a to /root, priority low; its stamp: "Message sent: Wednesday, December 02, 2026, 11:48 AM MST" (the reminder that came with it); saved by root, clock read 11:49:02 AM MT, Wed Dec 2 2026]
+MEASURED at 11:48:33 MST: workspace 112,910,336 B free, /dev/shm 2,504,220,672 B. Two scope notes for the first hand-in: K02's exact digest is the K02B t1 landing-16 mend, not the pre-mend R2 ledger digest. Also, for frame-fold rows read 'mapped fold without an exact pair' where the table gives no pair; some printed coordinates are whole numbers. No disposition changes. I will print both distinctions in the second hand-in.
+[no attachments]

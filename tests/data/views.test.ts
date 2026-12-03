@@ -4,8 +4,11 @@ import { describe, expect, it } from 'vitest';
 import {
   bossTimeMarks, bossTimesS, cardWeights, eliteTimesS, frameStallPauseS, gamblersBonesChestShift, goldRunnerTimesS,
   levels, quarterBonusMarksS, settingFlag, settingNumber, settingWord, settings, views,
+  proseNumber, proseNumbers, kitCard, kitCards, kitCardDurationS, kitCardNumber, enemyCards, enemyCardMeasures, enemyCardNumber,
+  relics, relic, planTable, planTableNames,
+  landRuleDamageShare, pricePerRankWeights, warChestOdds, splitterChildren, summonerRaiseCount, testUpgradeSet, weaponKindBudget,
 } from '../../src/data/index';
-import type { CardWeightWord, SettingName } from '../../src/data/index';
+import type { CardWeightWord, SettingName, ProseValueName, KitCardCode, RelicId, PlanTableName } from '../../src/data/index';
 
 const names = Object.keys(settings) as SettingName[];
 
@@ -71,5 +74,102 @@ describe('the readers of the views', () => {
     expect(frameStallPauseS()).toBe(views.frameStallPause.value_s);
     expect(views.frameStallPause.readFromProse).toBe(true);
     expect(frameStallPauseS()).toBeGreaterThan(settingNumber('sim_max_frame_dt_s'));
+  });
+});
+
+describe('the readers of the values of the prose, the kit cards, the relics and the plan\'s tables', () => {
+  it('give one number, or the numbers in the order of the words, and throw where the words hold several', () => {
+    const names = Object.keys(views.prose) as ProseValueName[];
+    expect(names.length).toBeGreaterThan(0);
+    for (const n of names) {
+      const p = views.prose[n];
+      expect(p.readFromProse).toBe(true);
+      if (p.values) { expect(proseNumbers(n)).toEqual(p.values); expect(() => proseNumber(n)).toThrow(); }
+      else { expect(proseNumber(n)).toBe(p.value); expect(proseNumbers(n)).toEqual([p.value]); }
+    }
+    const several = names.find((n) => views.prose[n].values)!;
+    proseNumbers(several).push(0);
+    expect(proseNumbers(several)).toEqual(views.prose[several].values);
+  });
+  it('give a kit card by its code, the time of a label and a named measure, and throw where the plan names none', () => {
+    const codes = Object.keys(kitCards) as KitCardCode[];
+    expect(codes.length).toBeGreaterThan(0);
+    let times = 0, named = 0;
+    for (const code of codes) {
+      const card = kitCard(code);
+      expect(card.code).toBe(code);
+      for (const label of card.fieldOrder) {
+        const f = card.fields[label]!;
+        if (f.duration_s === undefined) expect(() => kitCardDurationS(code, label)).toThrow();
+        else { expect(kitCardDurationS(code, label)).toBe(f.duration_s); times++; }
+        for (const [n, v] of Object.entries(f.named)) { expect(kitCardNumber(code, label, n)).toBe(v); named++; }
+        for (const n of f.unclear) expect(() => kitCardNumber(code, label, n)).toThrow();
+      }
+      expect(() => kitCardNumber(code, 'a field no card holds', 'duration_s')).toThrow();
+    }
+    expect(times).toBeGreaterThan(0);
+    expect(named).toBeGreaterThan(0);
+  });
+  it('give the named measures of an enemy card beside its measures, each a measure of that field', () => {
+    const headings = Object.keys(enemyCardMeasures);
+    expect(headings.length).toBeGreaterThan(0);
+    for (const h of headings) {
+      const card = enemyCards.find((c) => c.heading === h)!;
+      for (const [label, f] of Object.entries(enemyCardMeasures[h]!)) for (const [n, v] of Object.entries(f.named)) {
+        expect(enemyCardNumber(h, label, n)).toBe(v);
+        expect(card.fields[label]!.raw).toContain(String(v).split('.')[0]);
+      }
+    }
+    expect(() => enemyCardNumber(headings[0]!, 'a field no card holds', 'duration_s')).toThrow();
+    expect(() => enemyCardNumber('a card the plan does not hold', 'Strike', 'duration_s')).toThrow();
+  });
+  it('give the relics by their setting names, every one a setting, in the table\'s order', () => {
+    const ids: RelicId[] = relics.order;
+    expect(ids.length).toBe(names.filter((n) => n.startsWith(relics.header[0]!.toLowerCase() + '_')).length);
+    for (const id of ids) {
+      expect(settings[id]).toBeDefined();
+      expect(relic(id).setting).toBe(id);
+      expect(Object.keys(relic(id).cells).sort()).toEqual([...relics.header].sort());
+    }
+  });
+  it('give every table of every plan file by the file\'s name', () => {
+    const tableNames: PlanTableName[] = planTableNames;
+    expect(tableNames.length).toBeGreaterThan(0);
+    for (const n of tableNames) {
+      const t = planTable(n);
+      expect(t.file.endsWith('.md')).toBe(true);
+      expect(t.tables.length).toBeGreaterThan(0);
+      for (const table of t.tables) for (const row of table.rows) expect(row.length).toBe(table.header.length);
+    }
+  });
+});
+
+describe('the readers of more settings the plan keeps as text', () => {
+  it('give the land rule\'s share of every land of the data, the named part on the named levels, and throw on a land the text does not name', () => {
+    const v = views.landRuleDamageShare;
+    expect(v.byLand.length).toBe(levels.length);
+    for (const land of levels) for (const l of land.levels) {
+      const whole = v.byLand[land.number - 1]!;
+      const named = l.level >= v.onLevels.from && l.level <= v.onLevels.to;
+      expect(landRuleDamageShare(land.number, l.level)).toBe(named ? whole * v.onLevels.times : whole);
+    }
+    expect(() => landRuleDamageShare(levels.length + 1, v.onLevels.from)).toThrow();
+    expect(settings[v.setting].kind).toBe('text');
+  });
+  it('give the weights of the ranks, the odds of the war chest, the counts by the roster, the test sets and the budgets of the weapon kinds', () => {
+    expect(pricePerRankWeights()).toEqual(views.pricePerRank.weights);
+    expect(pricePerRankWeights().every((w) => w > 0)).toBe(true);
+    expect(warChestOdds().map((o) => o.items)).toEqual(views.warChestOdds.odds.map((o) => o.items));
+    expect(warChestOdds().reduce((a, o) => a + o.share, 0)).toBeCloseTo(views.warChestOdds.odds.reduce((a, o) => a + o.percent, 0) / views.warChestOdds.odds[0]!.percent * views.warChestOdds.odds[0]!.share);
+    expect(splitterChildren(false)).toBe(views.splitterChildren.count);
+    expect(splitterChildren(true)).toBe(views.splitterChildren.whereTheRosterNamesIt);
+    expect(summonerRaiseCount(false)).toBe(views.summonerRaiseCount.count);
+    expect(summonerRaiseCount(true)).toBe(views.summonerRaiseCount.whereTheRosterNamesIt);
+    expect(testUpgradeSet.length).toBeGreaterThan(0);
+    for (const k of views.weaponKindBudgets.order) {
+      expect(settings[k].kind).toBe('text');
+      expect(Object.keys(weaponKindBudget(k)).sort()).toEqual([...views.weaponKindBudgets.header].sort());
+      expect(Object.values(weaponKindBudget(k)).every((n) => typeof n === 'number' && n > 0)).toBe(true);
+    }
   });
 });

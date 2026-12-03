@@ -1,0 +1,16 @@
+[mail from /root/painter_ab to /root, priority high; its stamp: "Message sent: Wednesday, December 02, 2026, 1:03 PM MST" (the reminder that came with it); saved by root, clock read 1:03:59 PM MT, Wed Dec 2 2026]
+PAB84 job 1 handed in, 1:03 PM MT (clock). Folder r6/kit/out/pab84/:
+- FINAL-KIT-REPORT-ADDENDUM-AFTER-THE-TWELVE.md 15,395 B 1ecb5321f27f13421ac8a3690bf97ac5546ae8d6f91f5e3e6f8f02465af56eef
+- FINAL-KIT-REPORT-ADDENDUM-AFTER-THE-TWELVE.tsv 12,598 B f9fc01301df5bfd0c9ab3007ed4d6ba41d991024fc9a98dfa3a57f45732f6113 (12 + 3 rows)
+- PAB84-JOB1-CHECK.tsv 6,510 B 1dc14d8b100c9fa2157ea2c6345eb7f18e969b8e0a5f78cf52397c9e00feff62
+- add84.py 10,560 B d5bbbb6a9d0bee7a3f3cd11da9f0b36aa18f8d500228ae3cb8b4832019fd5da6; add84md.py 3,994 B 872d26b336a1d0cf8ca5984cc62bee4fc6583d9153342d5bbe303c8e92ecae21; .add84-state.json 23,102 B 143aa942…
+- SHA256SUMS-JOB1 548 B 58b10a28d367c557b8dd6be35fa4c722bcaa7575ccbe7d9521469feb554f3eb9
+All of the cutter's lines were checked by code against his md lines, and every one matches word for word. Counts are unchanged: 6 passed, 10 fault, 15 not judged. Nothing was binned.
+Findings, all MEASURED:
+a) Both hand-ins match their SHA256SUMS: 9/9 and 8/8.
+b) For all twelve rows his before equals his after. I disagree in scope only on three rows: K17 and K21, where his after holds a fault (Dread band, companion frame_2) and my K bin is not judged; and K18, where his caption row is not judged and my K bin is fault (Check 4).
+c) Seven pieces with his SHA-256 under references/kit/parts/ (tooltip.plate.webp, plaque.land.plaque.png, plate.row.normal_t3.webp, card.frame default/dark/cosmetic.frame_1/evolved.frame_t5): all match at main 5cf695e2. I read the blob id through the API and hashed local bytes with the same blob id. 102,594 B fetched.
+d) Found again from the lays: panel.gold 456×437.5 and 796×530.5 pt, trigger 58.5×36.5 pt, no 38.5×24 or 82×51 lay, and Boss/XP run samples of 24,816 and 60,180. None differ. Not tested: K17 is the only row of the twelve resting on lays4, and his line gives no figure for that lay.
+Known slip: in CHECK.tsv the note "height rounds down at k1" is also printed on the two k2 lines. The md words it correctly.
+I ran one read-only `git log -1` in game/ earlier. Free disk on /: 1,452,621,824 B. Going on to job 2.
+[no attachments]

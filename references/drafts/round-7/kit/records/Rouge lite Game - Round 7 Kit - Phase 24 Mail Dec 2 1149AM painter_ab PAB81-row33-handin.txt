@@ -1,0 +1,25 @@
+[mail from /root/painter_ab to /root, priority high; its stamp: "Message sent: Wednesday, December 02, 2026, 11:49 AM MST" (the reminder that came with it); saved by root, clock read 11:49:57 AM MT, Wed Dec 2 2026]
+PAB81 job 2 (row 33, AT4-3_m2_t1_bare_r1_t1) handed in, 11:49 AM MT (clock). Same runner, job81r.py, unchanged; every detector proved again on this parent with no rule change.
+
+Bins (definition 02, MEASURED):
+- a. passed. 0 changed px outside fp, in body, in unresolved and in UF; 35,173 of 35,372 changed inside, with counters proved by plants. Of the 199 fp px equal to the parent, 157 are on the key and 42 are off it, in 1 to 2 px places.
+- b. passed for lane, stroke and tint. Off the key there are 0 still hits in fp and 0 in the no-mask ring (the parent has 16,832 lane hits in fp).
+- Counted apart in b.: the key holds lane 69, stroke 8 and tint 10, all on unchanged px. UF, the far end, holds lane 3,187 = parent 3,187.
+- c. not judged. Key-piece steps are 4.29, 5.91 and −2.37 against yardsticks −1.49/0.85, −5.98/0.66 and −3.27/−1.82. The join step is 0.33 against −2.16 and 2.95. The texture ratio is 0.971 against 0.965 and 1.016.
+- d. passed. The proved readers find 0 novel-colour px off the key and 0 dark patches. The 65 novel-colour px on the key are its own kept mark.
+
+Join (MEASURED, by exact equality): m12 only 30,482, m9 only 4,650, both 83, and neither 157 (exactly the key), with offset 0. The painter STATED 30,564 and 4,651.
+
+Definition 03: m12 is registered at 0,0 from 37 anchors with residual 1; m9 at 0,0 from 44 anchors with residual 0.
+
+MEASURED, not in your list: unresolved and UF share 37 px.
+
+Files (bytes, sha256):
+- PAB81-ROW33.md: 6,832 B, 874293a35de672c2fce036d4705844daae9f56a1a1fd4344532adc9ea3248fdf
+- PAB81-ROW33.tsv: 23,756 B, c0a9bbdd0ab3daa7c274b0d6362531eafda0441a6a923dbcbcf986d536b84a18
+- SHA256SUMS-ROW33: 3,329 B, 7243ab9770cc3ff981dec4e0bb47743dfd4cd5d71e43115b6f1b6950f5e4ff88. It covers every file in the folder.
+- 4 crops, 12,943 to 28,186 B; names and sha are in the SUMS.
+- job81r.py: 82b73ac9…ede02, as before.
+
+Folder total 430,512 B. Free disk on / 1,498,787,840 B, under the floor. Nothing was written outside r6/. Starting row 34.
+[no attachments]

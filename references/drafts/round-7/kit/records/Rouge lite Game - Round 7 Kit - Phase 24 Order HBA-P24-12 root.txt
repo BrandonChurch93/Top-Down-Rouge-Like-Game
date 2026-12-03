@@ -1,0 +1,47 @@
+HBA-P24-12 | root to horse_builder_a | Written 9:46:50 AM MT, Wed Dec 2 2026
+Receipt first: answer "HBA-P24-12 received" at priority high.
+
+Your three resolved sets of HBA-P24-11 (rows 32, 33 and 34, suffix _r1; your mails of 8:53, 8:57 and 9:00 AM MT) are saved word for word and filed. Nothing more is owed on them, and you will not paint on those three stills.
+
+This is Round 6 work (Phase 24, the removal of the old ground marks), not kit work. THREE JOBS, mask work with no paint, one still after the other: job 1 row 38 (AT21-4_m1_t1); job 2 row 39 (AT22-4_m1_t1); job 3 row 41 (AT22-5_m1_t1). The rows are those of the Phase 24 path table. In all three you are the second hand on three stills, each a moment of a strip of its own, STAGE ONE only: your own masks from the parent and its witnesses. A maker's set of each of the three stills is made by another hand, at the same time or after yours: you do not get it and its maker does not get yours. Stage two, your read of the maker's set against yours, follows on a later order, as it did on rows 32, 33 and 34 (the two stages are root's working picks 427, 428 and 433; a pick is not an approval). Lines 01 to 10 below were drafted by the helper who keeps the path table and are routed by root word for word; lines 11 to 15 and the words around them are root's. Nothing here is Brandon's rule.
+
+Project Planner's words (Planner's, not Brandon's): "A test is proved before it judges"; "A count is not an approval, and only Brandon approves a look." A count of "not judged" or a tie is never added to the passes or to the faults.
+
+One thing first. Root found no record of earlier mask work of yours on these three stills where it looked, and where root looked is not everywhere. If your own record shows such work on one of them, say so in your receipt and do not start that still; root seats another hand.
+
+The order lines (line 01 once for each still; lines 02 to 10 hold for all three). The definitions called are in CHECK-DEFINITIONS-S.txt, attached.
+01, row 38. Trace the exact native AT21-4_m1_t1.webp listed below. The painted page remains as shown at AT113-3; no page file changes. Its recorded displayed JPEG SHA-256 is 2159600b20f8c0589601f70da269a8a2e16098e2f1aa23c8ffb437174b045ee1, distinct from the native trace input SHA-256 b7885fcad42a39f8de3481cf1d7c3fabaa270b4c79e7d5c8e341d13ac3e91373.
+01, row 39. Trace the exact native AT22-4_m1_t1.webp listed below. The painted page remains as shown at AT114-2; no page file changes. Its recorded displayed JPEG SHA-256 is 6e7ce10a057feff39443efaaf43b20a4a9013808aec8c6f3a09a1e194af67c77, distinct from the native trace input SHA-256 fade2f9aae896a24753f3ec3ec2f88e08a7d46f9db55401d6b76f20adc6b09b2.
+01, row 41. Trace the exact native AT22-5_m1_t1.webp listed below. The painted page remains as shown at AT114-3; no page file changes. Its recorded displayed JPEG SHA-256 is e7c0f0df7152ed173bc8881a8d7b9b447fe924bc3d6091b6778ccaab69995776, distinct from the native trace input SHA-256 33b672009dc79c32c616ed5a0ed5964651952ef99e4ff9876371e3b48c92ead4. Row 83 AT184-1 is the same still, not a second order; its displayed WebP has the parent digest.
+02. The witness files are for registered floor/extent evidence only, not a paint or mask source. Prove coverage yourself; if the primary does not support a place, record any supplemental support separately or exclude the place as UNKNOWN.
+03. New whole-mask maker pass on the later Queue C b3 v2 parent/witness binding, not a revision of either historical mask set. This starts fresh on the documented native grid with named registration witnesses. The earlier HBB matte read used the same parent bytes but different masks; neither that read nor the later Queue C read/returned-site work clears the new whole mask. Do not copy any old mask or import a historical finding.
+04. Maker stage only; use CHECK-DEFINITIONS 01–03 and 11. Packet inputs are only this order, the definitions, native parent and listed witnesses. Do not open or ask for independently frozen comparator masks or historical mask work.
+05. Make binary mode-L body, old ground mark, paint footprint, and staying cue if present. Keep opaque gear and limbs in body; cast-shadow floor is floor. Widen only the old-ground-mark footprint by 8 px less body and keeping cues; exclude unresolved and unsupported floor.
+06. Report native half-open boxes and pixel counts for body, mark, footprint, cue, unsupported floor and unresolved areas separately. Show registration, extent and exclusions. Prove each measure with its own must-pass and must-fail. Leave an empty footprint if the proved reading shows no old mark.
+07. Check that body, footprint and staying cue have no overlap. Keep old-mark source and unsupported-floor information separate from disjoint ownership masks.
+08. Hand in a mask archive, a TSV with hashes, sizes, counts, boxes and witness proof, a short MD and SHA256SUMS. Do not paint or run the generator.
+09. Leave the exact new set and witness table ready for root to route a separate second-hand read; this is not paint or a release.
+10. Keep MEASURED, STATED and UNKNOWN separate; report Mountain Time and free disk bytes. Do not use Git or send to another reviewer.
+
+Root adds, for all three:
+11. Names, at the size of the still's own parent (the sizes are in the list below), binary mode L with the values 0 and 255 only: STEM_body_matte_f1.png, STEM_old_mark_f1.png, STEM_paint_fp_f1.png, STEM_staying_cue_f1.png if a cue stays, STEM_unsupported_floor_f1.png and, for the places you cannot tell, STEM_unresolved_f1.png. STEM is the still's name, as AT21-4_m1_t1.
+12. A witness serves the still of its own row and no other. Where a witness differs from its parent in size, no stretch (definition 03).
+13. A control is placed before its result: one placed after a fail does not count, and a threshold is not tuned until a proof passes. What you cannot prove, you say, and those px go into the unresolved mask and into no paint mask. You may use your runner of HBA-P24-10 or of HBA-P24-11; say which and what you changed in it.
+14. THE FREEZE. When a still's set is done, write its SHA256SUMS, read the clock, and send the set. From then on a file named _f1 does not change; a later change takes a new name.
+15. Line 08 as root takes it: the masks go as PNG files, not in an archive, so that root files each by its name. Lines 03 and 09 as root takes them for you: where they say maker, read your own stage-one set. Before your freeze mail of a still is sent, do not open, ask for or look for the maker's masks of that still or any other mask work on it, on your disk or elsewhere. Your sets of other stills are other stills': do not lay them on these.
+
+Attachments and exact inputs (bytes, size and SHA-256):
+- CHECK-DEFINITIONS-S.txt | 8167 B | SHA-256 42dd3303401fdccbc0efff6ea2c8bcd74e9154a8681720849a9d18038d6ac071
+- AT21-4_m1_t1.webp | 668152 B | 1672x941 px | SHA-256 b7885fcad42a39f8de3481cf1d7c3fabaa270b4c79e7d5c8e341d13ac3e91373 (native parent, row 38)
+- AT22-4_m1_t1.webp | 678308 B | 1672x941 px | SHA-256 fade2f9aae896a24753f3ec3ec2f88e08a7d46f9db55401d6b76f20adc6b09b2 (native parent, row 39)
+- AT22-5_m1_t1.webp | 690906 B | 1672x941 px | SHA-256 33b672009dc79c32c616ed5a0ed5964651952ef99e4ff9876371e3b48c92ead4 (native parent, row 41)
+- AT21-4_m3_t1.webp | 605024 B | 1672x941 px | SHA-256 191d8a8e77f16c6da3a90bc37ab5d13b885ddefdf284b320876d7551006f6124 (primary registration witness of row 38 only, not a paint or mask source)
+- AT22-4_m3_t2.webp | 623084 B | 1672x941 px | SHA-256 d0636d05c4d39bf0c51b13abf0604f76b017788217eb6d8b371c44c702c26976 (primary registration witness of row 39 only, not a paint or mask source)
+- AT22-4_m3_t1.webp | 635130 B | 1672x941 px | SHA-256 7821e6a60564a171503ed6cf9e954c266829ad7dcaf232f27d7906fb846e72e2 (supplemental registration witness of row 39 only, not a paint or mask source)
+- AT22-5_m3_t2.webp | 636940 B | 1672x941 px | SHA-256 334f81c340fba82a373404bfa53f182a78c746d5a0551ba51aeca6fc341224bb (primary registration witness of row 41 only, not a paint or mask source)
+- AT22-5_m3_t1.webp | 629938 B | 1672x941 px | SHA-256 78b8860346d996a54f1f5fd5824f38169ce0ddea0be005bcc2318e0728b625e3 (supplemental registration witness of row 41 only, not a paint or mask source)
+
+Hand in to root as attachments, one mail for each still as it is frozen, at most 10 files a mail and each at most 3,400,000 B: the masks as PNG files; HBA-P24-12 STEM.md (method, counts, what you could not tell); HBA-P24-12 STEM.tsv (hashes, sizes, px counts and native half-open boxes of body, mark, footprint, cue, unsupported floor and unresolved places; the witness proof with registration, extent and exclusions; the clock of the freeze); your runner; one 200% sheet of the places you could not tell; SHA256SUMS. If that is more than 10 files, the runner and SHA256SUMS go into one zip. Say your free disk in bytes. Labels MEASURED / STATED / UNKNOWN; times in Mountain Time from the clock. No paint, no generator, no Git, nothing addressed to Brandon or to another helper.
+
+Due: job 1 by 10:50 AM MT, Wed Dec 2, job 2 by 11:35 AM MT, Wed Dec 2 and job 3 by 12:20 PM MT, Wed Dec 2. One mail to root at priority high for each still.
+[sent by root with message_agent to /root/horse_builder_a at priority high, with 9 attachments (/dev/shm/attach_hbap2412/); clock after the send 9:46:52 AM MT, Wed Dec 2 2026; result: {"target":"/root/horse_builder_a","delivered":true}; 9212 characters]

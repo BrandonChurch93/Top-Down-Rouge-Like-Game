@@ -249,8 +249,12 @@ export function assertConfig(cfg, env) {
   return result;
 }
 
-/** What the page needs of the config, and nothing more. Made at build time, never typed. */
-export function runtimeView(cfg, result) {
+/**
+ * What the page needs of the config, and nothing more. Made at build time, never typed.
+ * It holds nothing of the clone it was built in (what a sparse clone could not check is printed by the
+ * commands and never put in the page), so the built site is the same bytes in every clone.
+ */
+export function runtimeView(cfg) {
   return {
     name: cfg.name,
     pageTitle: cfg.pageTitle,
@@ -263,7 +267,6 @@ export function runtimeView(cfg, result) {
     tiers: { preview: cfg.tiers.preview ?? null, final: cfg.tiers.final ?? null },
     renderer: cfg.stack.renderer,
     packs: cfg.build.packs,
-    notChecked: result.notChecked,
   };
 }
 

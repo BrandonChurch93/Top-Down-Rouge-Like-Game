@@ -1,0 +1,38 @@
+PCD60 | root to painter_cd | Written 2:40:33 PM MT, Wed Dec 2 2026
+Receipt first: answer "PCD60 received" at priority high.
+
+PCD59 is taken as handed in, all four jobs (your mails of 2:18, 2:21, 2:23 and 2:26 PM MT). Root found all 29 files that the four mails list equal to the mails by size and SHA-256 (MEASURED by root). Root has read the three drafts of job 1 and the notes of DISPATCH-1, and the rest only in part. Root's rulings below are working picks: none is an approval, and nothing here is Brandon's rule.
+
+What is new since your PATH-11 froze:
+- Rows 24 and 26 are resolved. Root sent your two drafts at 2:26 PM MT: row 24 to horse_builder_a (HBA-P24-16), row 26 to look_developer_a (LDA-P24-14). Both maps are back, stamped 2:32 and 2:33 PM MT. The saved mails are in r6/kit/redraw/inbox/x_mail_dec2/: MAIL-0232PM-horse_builder_a-HBA-P24-16-handin.txt; MAIL-0233PM-look_developer_a-LDA-P24-14-handin.txt. The files as they reached root: r6/marks/inbox/x_hba_P24_16_row24/ (7 files), r6/marks/inbox/x_lda_P24_14_row26/ (8 files). Root counted the masks inside the two zips: every mask count and box that the two mails state is equal to root's (MEASURED by root; a count proves no test of the hand).
+- Row 24, in the resolver's words: "Bare floor: B3 NOT PROVED on its one try." and "No paint is authorized on this coverage." Row 26: the resolver states a test v3 "proved for all four witnesses", a footprint of 12,330 px and 6,682 px to be keyed.
+- Root's picks since PATH-11 are picks 461 to 469 in r6/kit/ROOT-PICKS-376-ON.md; read them there. In short: row 28 takes ir1 as is, one first pass by horse_builder_b; row 23 one first pass by look_developer_b; row 25 one proof by a changed method by knight_builder_a, and if it proves no px the still is a recorded stand-in with no paint; row 24 the same route as row 25, the hand not named yet; row 26 one first pass on the proved px, the hand not named yet; a hand is kept off a still it has drawn, masked, read or painted, not off the whole strip.
+- Your three drafts of job 1 (rows 23, 28 and 25) are not sent at the time of writing. Root sends them next under the ids LDB-P24-11, HBB-P24-9 and KBA-P24-6. Look for their _sent.txt files in r6/marks/briefs/dec01_p24/ before you write a line about them.
+- horse_builder_a has little room (14,180,352 B free on /, STATED by him at 2:27 PM MT). Root sends him no file he already holds; an order to him names such a file by name, bytes and SHA-256.
+
+Four jobs, in this order. Each ends with one mail to root at priority high with sizes and SHA-256. Do not wait for an answer between jobs.
+
+JOB 1: rows 24 and 26, as job 1 of PCD59 did rows 23, 25 and 28.
+1. MAP-READ-24-AT97-1_m2_c_t1.md and MAP-READ-26-AT97-1_m4_c_t1.md in the form of your three reads: the files, the hand's own tests with the controls that proved each, each mask measured by you, what the map admits and what it lists apart.
+2. Row 26: the paint-order draft in the form of your PAINT-ORDER-23 (the header, the hand, the pack and the DUE line left for root; FIXED SEAM; HELD; lines a. to d.; the MEASURED input bindings; Evidence).
+3. Row 24: the proof-order draft in the form of your PROOF-ORDER-25.
+4. Three things the hands wrote that root has to rule on. Give the facts for each with file and line, and no recommendation:
+ (i) row 26: the first test v1 "was laid as a record only" and its record says "m8_t1 and m8_t2 fail", while v3 is stated as proved for all four. Which px of the footprint rest on m8_t1 or m8_t2 alone, as a count with boxes, and what v3 was proved on.
+ (ii) row 26: "The raw plant record keeps the sign error carried from the P24-13 code; the correction is applied after it." What ran before the correction and what after it, and what the registration proof rests on.
+ (iii) row 24: the resolver states that his NEG_mark block was half plain floor. Where he says it, his figures, and what his proof was asked to show.
+5. PAINT-HANDS-6.tsv for rows 23 to 26 and 28 in the columns of PAINT-HANDS-5.tsv, with the orders and hand-ins above as records. For row 24's proof, for row 26's first pass and for the later check of lines a. to d. on rows 23, 26 and 28: the hands with no record on that still by your search, and the record found for every other hand with file and line.
+Files in a new folder r6/marks/out/pcd60/, with your script and SHA256SUMS-JOB1. One mail by 3:15 PM MT, Wed Dec 2; then straight on to job 2.
+
+JOB 2: the rows that wait for root, cut to what root must type.
+ROOT-QUEUE.tsv, one row a still, for the 13 admissions, the 13 recoveries, the six root decisions and the eight proof-first rows of your PATH-11, in the order that frees most work first. Columns: the row; the still; the kind; the one question root answers; the answers root can record; the sheet and line that hold the evidence (ADMIT-SHEETS.md, RECOVERY-SHEETS.md, ROOT-DECISIONS.md or PROOF-FIRST.md); what each answer orders next and from whom. At most 700 characters a row. No recommendation. A key that is root's alone is named by path and is not opened by you.
+One mail by 3:40 PM MT, Wed Dec 2; then on to job 3.
+
+JOB 3: PHASE24-PATH-12.tsv, PATH-12-CHANGES.md and the path to done at PATH-12 in the form of PATH-11's, ORDER NOW first, with what is above, root's picks 461 to 469 and every _sent.txt and saved mail on disk at your freeze. Say the freeze clock.
+One mail by 4:05 PM MT, Wed Dec 2; then on to job 4.
+
+JOB 4: DISPATCH-2.tsv in the columns of DISPATCH-1.tsv, at PATH-12: what each of the nine hands may take as the records stand then, the order that advances most stills first, with the draft of each order that root can send as it stands.
+One mail by 4:25 PM MT, Wed Dec 2.
+
+Keep MEASURED, STATED and UNKNOWN apart. A count is not an approval. Tell no seat a score, a missed control or which cards were controls. Nothing in game/ is read by a helper, not even its log; main is read through the API.
+Nothing is written outside r6/marks/out/pcd60/; no Git; nothing addressed to Brandon or to another helper.
+[sent by root with message_agent to /root/painter_cd at priority high, no attachments; clock after the send 2:40:42 PM MT, Wed Dec 2 2026; result: {"target":"/root/painter_cd","delivered":true}; 6013 characters]

@@ -1,0 +1,4748 @@
+{
+  "1. Ironclad Captain (LA1 Named Elite 1)": {
+    "Arrival, withdrawal and chest": {
+      "named": {
+        "over_s": 0.4,
+        "time_s": 0.4
+      },
+      "unclear": []
+    },
+    "Class words": {
+      "named": {
+        "angle_deg": 100
+      },
+      "unclear": []
+    },
+    "Veteran trim from Level 6 (PROPOSAL)": {
+      "named": {
+        "inside_L": 1.9
+      },
+      "unclear": []
+    }
+  },
+  "10. Blizzard Caller (LA5 Named Elite 2)": {
+    "Arrival, withdrawal and chest": {
+      "named": {
+        "over_s": 0.4,
+        "time_s": 0.4
+      },
+      "unclear": []
+    },
+    "Class words": {
+      "named": {
+        "from_L": 3,
+        "inside_L": 2,
+        "to_L": 5
+      },
+      "unclear": []
+    },
+    "What the rider learns": {
+      "named": {},
+      "unclear": [
+        "angle_deg"
+      ]
+    }
+  },
+  "11. Dread Champion (LA6 Named Elite 1)": {
+    "Arrival, withdrawal and chest": {
+      "named": {
+        "over_s": 0.4,
+        "time_s": 0.4
+      },
+      "unclear": []
+    },
+    "Veteran trim from Level 6 (PROPOSAL)": {
+      "named": {
+        "wide_L": 0.12
+      },
+      "unclear": []
+    }
+  },
+  "12. Brimstone Warlock (LA6 Named Elite 2)": {
+    "Arrival, withdrawal and chest": {
+      "named": {
+        "over_s": 0.4,
+        "time_s": 0.4
+      },
+      "unclear": []
+    }
+  },
+  "13. Huntsman of the Glade (LA7 Named Elite 1)": {
+    "Arrival, withdrawal and chest": {
+      "named": {
+        "over_s": 0.4,
+        "time_s": 0.4
+      },
+      "unclear": []
+    }
+  },
+  "14. Armillary Countess (LA7 Named Elite 2)": {
+    "Arrival, withdrawal and chest": {
+      "named": {
+        "over_s": 0.4,
+        "time_s": 0.4
+      },
+      "unclear": []
+    },
+    "Class words": {
+      "named": {
+        "from_L": 3.2,
+        "to_L": 5
+      },
+      "unclear": []
+    }
+  },
+  "15. Judicator of the Gate (LA8 Named Elite 1)": {
+    "Arrival, withdrawal and chest": {
+      "named": {
+        "over_s": 0.4,
+        "time_s": 0.4
+      },
+      "unclear": []
+    },
+    "Class words": {
+      "named": {
+        "angle_deg": 120
+      },
+      "unclear": []
+    },
+    "Veteran trim from Level 6 (PROPOSAL)": {
+      "named": {
+        "angle_deg": 45
+      },
+      "unclear": []
+    }
+  },
+  "16. Chime Caller (LA8 Named Elite 2)": {
+    "Arrival, withdrawal and chest": {
+      "named": {
+        "over_s": 0.4,
+        "time_s": 0.4
+      },
+      "unclear": []
+    },
+    "Veteran trim from Level 6 (PROPOSAL)": {
+      "named": {},
+      "unclear": [
+        "angle_deg"
+      ]
+    }
+  },
+  "2. Houndmaster (LA1 Named Elite 2)": {
+    "Arrival, withdrawal and chest": {
+      "named": {
+        "over_s": 0.4
+      },
+      "unclear": []
+    },
+    "Class words": {
+      "named": {
+        "from_L": 2.6,
+        "to_L": 4.4
+      },
+      "unclear": []
+    }
+  },
+  "3. Alpha Dire Wolf (LA2 Named Elite 1)": {
+    "Arrival, withdrawal and chest": {
+      "named": {
+        "over_s": 0.4,
+        "time_s": 0.4
+      },
+      "unclear": []
+    },
+    "Veteran trim from Level 6 (PROPOSAL)": {
+      "named": {
+        "inside_L": 3,
+        "wide_L": 0.1
+      },
+      "unclear": []
+    }
+  },
+  "4. Elder Briar Witch (LA2 Named Elite 2)": {
+    "Arrival, withdrawal and chest": {
+      "named": {
+        "over_s": 0.4,
+        "time_s": 0.4
+      },
+      "unclear": []
+    },
+    "Class words": {
+      "named": {
+        "from_L": 3,
+        "to_L": 4.8
+      },
+      "unclear": []
+    },
+    "Veteran trim from Level 6 (PROPOSAL)": {
+      "named": {
+        "long_L": 0.15,
+        "time_s": 0.82,
+        "wide_L": 0.08
+      },
+      "unclear": []
+    }
+  },
+  "5. Bile-Belly Troll (LA3 Named Elite 1)": {
+    "Arrival, withdrawal and chest": {
+      "named": {
+        "over_s": 0.4,
+        "time_s": 0.4
+      },
+      "unclear": []
+    }
+  },
+  "6. Coven Mire-Witch (LA3 Named Elite 2)": {
+    "Arrival, withdrawal and chest": {
+      "named": {
+        "over_s": 0.4,
+        "time_s": 0.4
+      },
+      "unclear": []
+    }
+  },
+  "7. Obsidian Scarab-Guard (LA4 Named Elite 1)": {
+    "Arrival, withdrawal and chest": {
+      "named": {
+        "over_s": 0.4,
+        "time_s": 0.4
+      },
+      "unclear": []
+    },
+    "Class words": {
+      "named": {
+        "angle_deg": 110
+      },
+      "unclear": []
+    },
+    "Veteran trim from Level 6 (PROPOSAL)": {
+      "named": {
+        "long_L": 0.35,
+        "wide_L": 0.14,
+        "within_L": 2.6
+      },
+      "unclear": []
+    }
+  },
+  "8. Sun-Priestess (LA4 Named Elite 2)": {
+    "Arrival, withdrawal and chest": {
+      "named": {
+        "over_s": 0.4,
+        "time_s": 0.4
+      },
+      "unclear": []
+    },
+    "Class words": {
+      "named": {
+        "from_L": 2.8,
+        "range_L": 4.6,
+        "to_L": 4.6
+      },
+      "unclear": []
+    }
+  },
+  "9. Frost Giant Jarl (LA5 Named Elite 1)": {
+    "Arrival, withdrawal and chest": {
+      "named": {
+        "over_s": 0.4,
+        "time_s": 0.4
+      },
+      "unclear": []
+    },
+    "Veteran trim from Level 6 (PROPOSAL)": {
+      "named": {
+        "wide_L": 0.1
+      },
+      "unclear": []
+    }
+  },
+  "A1. Furnace Lance, The Ashen Monarch": {
+    "Recovery": {
+      "named": {
+        "duration_s": 0.56,
+        "time_s": 0.56
+      },
+      "unclear": []
+    },
+    "Strike": {
+      "named": {
+        "deep_L": 0.7,
+        "for_s": 0.22,
+        "wide_L": 1.6
+      },
+      "unclear": []
+    },
+    "Tell": {
+      "named": {
+        "time_s": 1.5
+      },
+      "unclear": []
+    },
+    "When": {
+      "named": {
+        "angle_deg": 110,
+        "radius_L": 1.65,
+        "to_L": 5
+      },
+      "unclear": []
+    }
+  },
+  "A2. Iron Thurible, The Ashen Monarch": {
+    "Keys": {
+      "named": {
+        "time_s": 0
+      },
+      "unclear": []
+    },
+    "Recovery": {
+      "named": {
+        "duration_s": 0.56,
+        "time_s": 0.56
+      },
+      "unclear": []
+    },
+    "Strike": {
+      "named": {
+        "duration_s": 0.4
+      },
+      "unclear": []
+    },
+    "Tell": {
+      "named": {
+        "angle_deg": 120,
+        "time_s": 1.5,
+        "to_L": 3
+      },
+      "unclear": []
+    }
+  },
+  "A3. Bellows Close, The Ashen Monarch": {
+    "Recovery": {
+      "named": {
+        "duration_s": 0.56
+      },
+      "unclear": []
+    },
+    "Strike": {
+      "named": {
+        "duration_s": 1.1,
+        "wide_L": 0.6
+      },
+      "unclear": []
+    },
+    "Tell": {
+      "named": {
+        "from_L": 2.2,
+        "radius_L": 6,
+        "time_s": 1.5
+      },
+      "unclear": [
+        "to_L"
+      ]
+    }
+  },
+  "A4. Rake the Furnace, The Ashen Monarch": {
+    "Keys": {
+      "named": {
+        "time_s": 0
+      },
+      "unclear": []
+    },
+    "Recovery": {
+      "named": {
+        "duration_s": 0.55
+      },
+      "unclear": []
+    },
+    "Strike": {
+      "named": {
+        "deep_L": 0.65,
+        "duration_s": 0.72
+      },
+      "unclear": []
+    },
+    "Tell": {
+      "named": {
+        "duration_s": 0.96,
+        "time_s": 0.96
+      },
+      "unclear": []
+    },
+    "When": {
+      "named": {
+        "long_L": 2
+      },
+      "unclear": []
+    }
+  },
+  "A5. Ember Litany, The Ashen Monarch": {
+    "Keys": {
+      "named": {
+        "time_s": 0.75
+      },
+      "unclear": []
+    },
+    "Recovery": {
+      "named": {
+        "duration_s": 0.57
+      },
+      "unclear": []
+    },
+    "Strike": {
+      "named": {
+        "duration_s": 1.05
+      },
+      "unclear": []
+    },
+    "Tell": {
+      "named": {
+        "time_s": 1.7
+      },
+      "unclear": []
+    },
+    "When": {
+      "named": {
+        "radius_L": 0.95
+      },
+      "unclear": []
+    }
+  },
+  "A6. Hung Chain, The Ashen Monarch": {
+    "Recovery": {
+      "named": {
+        "duration_s": 0.56,
+        "time_s": 0.56
+      },
+      "unclear": []
+    },
+    "Strike": {
+      "named": {
+        "duration_s": 1.35
+      },
+      "unclear": []
+    },
+    "Tell": {
+      "named": {
+        "time_s": 1.5
+      },
+      "unclear": []
+    },
+    "When": {
+      "named": {
+        "angle_deg": 100,
+        "radius_L": 1.4,
+        "to_L": 3.1
+      },
+      "unclear": []
+    }
+  },
+  "A7. Last Draught, The Ashen Monarch": {
+    "Recovery": {
+      "named": {
+        "duration_s": 0.55
+      },
+      "unclear": []
+    },
+    "Strike": {
+      "named": {
+        "deep_L": 0.8,
+        "duration_s": 1.8
+      },
+      "unclear": []
+    },
+    "Tell": {
+      "named": {
+        "time_s": 1.7
+      },
+      "unclear": []
+    },
+    "When": {
+      "named": {
+        "radius_L": 2.8,
+        "to_L": 0.9
+      },
+      "unclear": []
+    }
+  },
+  "Acid Glob and Puddle, LA3 Venom Toad": {
+    "Recovery": {
+      "named": {
+        "over_s": 0.3
+      },
+      "unclear": []
+    },
+    "Strike": {
+      "named": {
+        "over_s": 0.65,
+        "to_L": 5,
+        "wide_L": 0.22
+      },
+      "unclear": []
+    },
+    "Tell": {
+      "named": {
+        "for_s": 0.6,
+        "warning_s": 0.75
+      },
+      "unclear": []
+    },
+    "When": {
+      "named": {
+        "from_L": 2.5,
+        "to_L": 4.8
+      },
+      "unclear": []
+    }
+  },
+  "Acid Stampede, Bile-Belly Troll": {
+    "Recovery": {
+      "named": {
+        "duration_s": 0.72,
+        "time_s": 0.72
+      },
+      "unclear": []
+    },
+    "Strike": {
+      "named": {
+        "deep_L": 0.95,
+        "duration_s": 0.58,
+        "wide_L": 0.95
+      },
+      "unclear": []
+    },
+    "Tell": {
+      "named": {
+        "long_L": 3.6,
+        "wide_L": 0.95
+      },
+      "unclear": []
+    },
+    "When": {
+      "named": {
+        "cooldown_s": 4.2,
+        "from_L": 1.2,
+        "time_s": 4.2,
+        "to_L": 3.4
+      },
+      "unclear": []
+    }
+  },
+  "Armillary Ring-Volley, Armillary Countess": {
+    "Changes": {
+      "named": {
+        "time_s": 0.95
+      },
+      "unclear": []
+    },
+    "Recovery": {
+      "named": {
+        "duration_s": 0.54,
+        "time_s": 0.54
+      },
+      "unclear": []
+    },
+    "Rider answer": {
+      "named": {
+        "angle_deg": 44
+      },
+      "unclear": []
+    },
+    "Strike": {
+      "named": {
+        "duration_s": 0.16,
+        "over_s": 0.65,
+        "to_L": 5
+      },
+      "unclear": []
+    },
+    "Tell": {
+      "named": {
+        "angle_deg": 44,
+        "time_s": 0.95
+      },
+      "unclear": []
+    },
+    "When": {
+      "named": {
+        "cooldown_s": 3.7,
+        "from_L": 3.2,
+        "time_s": 3.7,
+        "to_L": 5
+      },
+      "unclear": []
+    }
+  },
+  "B1. Anchor Fall, The Drowned Baron": {
+    "Keys": {
+      "named": {
+        "time_s": 0.18
+      },
+      "unclear": []
+    },
+    "Recovery": {
+      "named": {
+        "duration_s": 0.73
+      },
+      "unclear": []
+    },
+    "Strike": {
+      "named": {
+        "duration_s": 0.35
+      },
+      "unclear": []
+    },
+    "Tell": {
+      "named": {
+        "radius_L": 1.35,
+        "time_s": 1.35
+      },
+      "unclear": []
+    },
+    "When": {
+      "named": {
+        "within_L": 3
+      },
+      "unclear": []
+    }
+  },
+  "B2. Bog Gates, The Drowned Baron": {
+    "Keys": {
+      "named": {
+        "time_s": 0
+      },
+      "unclear": []
+    },
+    "Recovery": {
+      "named": {
+        "duration_s": 0.73
+      },
+      "unclear": []
+    },
+    "Strike": {
+      "named": {
+        "duration_s": 1.1,
+        "radius_L": 5.5,
+        "time_s": 1.1,
+        "to_L": 2,
+        "wide_L": 0.8
+      },
+      "unclear": []
+    },
+    "Tell": {
+      "named": {
+        "angle_deg": 70,
+        "time_s": 1.35
+      },
+      "unclear": []
+    }
+  },
+  "B3. Mire Breath, The Drowned Baron": {
+    "Keys": {
+      "named": {
+        "time_s": 0.4
+      },
+      "unclear": []
+    },
+    "Recovery": {
+      "named": {
+        "duration_s": 0.72,
+        "time_s": 0.72
+      },
+      "unclear": []
+    },
+    "Strike": {
+      "named": {
+        "duration_s": 0.65
+      },
+      "unclear": []
+    },
+    "Tell": {
+      "named": {
+        "radius_L": 1,
+        "time_s": 1.03
+      },
+      "unclear": []
+    }
+  },
+  "B4. Undertow Mooring, The Drowned Baron": {
+    "Keys": {
+      "named": {
+        "time_s": 0
+      },
+      "unclear": []
+    },
+    "Recovery": {
+      "named": {
+        "duration_s": 0.75,
+        "time_s": 0.75
+      },
+      "unclear": []
+    },
+    "Rider answer": {
+      "named": {
+        "from_L": 4.8
+      },
+      "unclear": []
+    },
+    "Strike": {
+      "named": {
+        "deep_L": 0.65
+      },
+      "unclear": []
+    },
+    "Tell": {
+      "named": {
+        "time_s": 1.35
+      },
+      "unclear": []
+    },
+    "When": {
+      "named": {
+        "from_L": 4.8,
+        "wide_L": 2.1
+      },
+      "unclear": []
+    }
+  },
+  "B5. The Toll Returns, The Drowned Baron": {
+    "Recovery": {
+      "named": {
+        "duration_s": 0.7
+      },
+      "unclear": []
+    },
+    "Strike": {
+      "named": {
+        "deep_L": 0.6,
+        "duration_s": 1.05,
+        "radius_L": 3
+      },
+      "unclear": []
+    },
+    "Tell": {
+      "named": {
+        "time_s": 1.55
+      },
+      "unclear": []
+    },
+    "When": {
+      "named": {
+        "angle_deg": 75,
+        "from_L": 1.75,
+        "radius_L": 3
+      },
+      "unclear": []
+    }
+  },
+  "B6. Empty Basin, The Drowned Baron": {
+    "Keys": {
+      "named": {
+        "time_s": 0
+      },
+      "unclear": []
+    },
+    "Recovery": {
+      "named": {
+        "duration_s": 0.64,
+        "time_s": 0.64
+      },
+      "unclear": []
+    },
+    "Strike": {
+      "named": {
+        "duration_s": 1.2
+      },
+      "unclear": []
+    },
+    "Tell": {
+      "named": {
+        "time_s": 1.35
+      },
+      "unclear": []
+    },
+    "When": {
+      "named": {
+        "wide_L": 1
+      },
+      "unclear": [
+        "to_L"
+      ]
+    }
+  },
+  "Back Kick, Plunderer": {
+    "Changes": {
+      "named": {
+        "time_s": 2.4
+      },
+      "unclear": []
+    },
+    "Mark when an elite, a giant, a boss or a lord uses this move": {
+      "named": {
+        "time_s": 0.7
+      },
+      "unclear": []
+    },
+    "Recovery": {
+      "named": {
+        "duration_s": 0.42,
+        "time_s": 0.42
+      },
+      "unclear": []
+    },
+    "Strike": {
+      "named": {
+        "duration_s": 0.12,
+        "time_s": 0.12
+      },
+      "unclear": []
+    },
+    "Tell": {
+      "named": {
+        "time_s": 0.7,
+        "warning_s": 0.7
+      },
+      "unclear": []
+    },
+    "When": {
+      "named": {
+        "within_L": 0.7
+      },
+      "unclear": []
+    }
+  },
+  "Backlog Brood, elite Splitter on death": {
+    "Recovery": {
+      "named": {
+        "in_s": 0.26,
+        "time_s": 0.26
+      },
+      "unclear": []
+    },
+    "Tell": {
+      "named": {
+        "for_s": 0.6
+      },
+      "unclear": []
+    },
+    "When": {
+      "named": {
+        "radius_L": 0.85,
+        "time_s": 0.55
+      },
+      "unclear": []
+    }
+  },
+  "Belly Belch, Bile-Belly Troll": {
+    "Frames to draw": {
+      "named": {
+        "to_L": 2
+      },
+      "unclear": []
+    },
+    "Recovery": {
+      "named": {
+        "duration_s": 0.85,
+        "time_s": 0.85
+      },
+      "unclear": []
+    },
+    "Rider answer": {
+      "named": {
+        "time_s": 0.85
+      },
+      "unclear": []
+    },
+    "Strike": {
+      "named": {
+        "duration_s": 0.16,
+        "radius_L": 2,
+        "time_s": 0.16,
+        "to_L": 2
+      },
+      "unclear": []
+    },
+    "Tell": {
+      "named": {
+        "radius_L": 2
+      },
+      "unclear": []
+    },
+    "When": {
+      "named": {
+        "cooldown_s": 4.8,
+        "inside_L": 1.8,
+        "time_s": 4.8,
+        "within_L": 2.1
+      },
+      "unclear": []
+    }
+  },
+  "Blackwood Weald: The Horned Warden": {
+    "Helpers": {
+      "named": {
+        "time_s": 2.95
+      },
+      "unclear": []
+    }
+  },
+  "Braced Shove, elite Heavy Shieldbearer": {
+    "Recovery": {
+      "named": {
+        "duration_s": 0.72,
+        "time_s": 0.72
+      },
+      "unclear": []
+    },
+    "Strike": {
+      "named": {
+        "angle_deg": 90,
+        "duration_s": 0.14,
+        "reach_L": 1.25,
+        "time_s": 0.14
+      },
+      "unclear": []
+    },
+    "Tell": {
+      "named": {
+        "angle_deg": 90,
+        "duration_s": 1,
+        "time_s": 1
+      },
+      "unclear": []
+    },
+    "When": {
+      "named": {
+        "cooldown_s": 3.1,
+        "time_s": 3.1,
+        "within_L": 1.3
+      },
+      "unclear": []
+    }
+  },
+  "Briar Ring Call, Elder Briar Witch": {
+    "Changes": {
+      "named": {
+        "time_s": 1.15
+      },
+      "unclear": []
+    },
+    "Recovery": {
+      "named": {
+        "duration_s": 0.52,
+        "time_s": 0.52
+      },
+      "unclear": []
+    },
+    "Strike": {
+      "named": {
+        "duration_s": 0.2
+      },
+      "unclear": []
+    },
+    "Tell": {
+      "named": {
+        "for_s": 1.15,
+        "radius_L": 0.35,
+        "time_s": 1.15
+      },
+      "unclear": []
+    },
+    "When": {
+      "named": {
+        "cooldown_s": 6.8,
+        "inside_L": 4.8,
+        "time_s": 6.8
+      },
+      "unclear": []
+    }
+  },
+  "Briar Snags, LA2 Swarmer, Skirmisher and Splitter": {
+    "Recovery": {
+      "named": {
+        "duration_s": 0.3,
+        "time_s": 0.3
+      },
+      "unclear": []
+    },
+    "Strike": {
+      "named": {
+        "time_s": 2
+      },
+      "unclear": []
+    },
+    "Tell": {
+      "named": {
+        "duration_s": 0.6,
+        "time_s": 0.6
+      },
+      "unclear": []
+    }
+  },
+  "Cardinal Bastion March, Judicator of the Gate": {
+    "Changes": {
+      "named": {
+        "time_s": 0.95
+      },
+      "unclear": []
+    },
+    "Recovery": {
+      "named": {
+        "duration_s": 0.65,
+        "time_s": 0.65
+      },
+      "unclear": []
+    },
+    "Strike": {
+      "named": {
+        "deep_L": 0.95,
+        "duration_s": 0.58,
+        "time_s": 0.58,
+        "wide_L": 1.15
+      },
+      "unclear": []
+    },
+    "Tell": {
+      "named": {
+        "long_L": 3.4,
+        "wide_L": 1.15
+      },
+      "unclear": []
+    },
+    "When": {
+      "named": {
+        "angle_deg": 120,
+        "cooldown_s": 4.2,
+        "from_L": 1.2,
+        "time_s": 4.2,
+        "to_L": 3.4,
+        "within_L": 0.85
+      },
+      "unclear": []
+    }
+  },
+  "Chain-Collar Lash, Houndmaster": {
+    "Changes": {
+      "named": {
+        "within_L": 3.2
+      },
+      "unclear": []
+    },
+    "Recovery": {
+      "named": {
+        "duration_s": 0.58,
+        "time_s": 0.58
+      },
+      "unclear": []
+    },
+    "Strike": {
+      "named": {
+        "deep_L": 0.65,
+        "duration_s": 0.22,
+        "time_s": 0.22,
+        "wide_L": 0.55
+      },
+      "unclear": []
+    },
+    "Tell": {
+      "named": {
+        "long_L": 3.2,
+        "time_s": 0.85,
+        "wide_L": 0.55
+      },
+      "unclear": []
+    },
+    "When": {
+      "named": {
+        "cooldown_s": 3.2,
+        "from_L": 1.2,
+        "time_s": 3.2,
+        "to_L": 3.4
+      },
+      "unclear": []
+    }
+  },
+  "Chain-Snare Orbit, Huntsman of the Glade": {
+    "Changes": {
+      "named": {
+        "radius_L": 1.6
+      },
+      "unclear": []
+    },
+    "Recovery": {
+      "named": {
+        "duration_s": 0.7,
+        "time_s": 0.7
+      },
+      "unclear": []
+    },
+    "Rider answer": {
+      "named": {
+        "inside_L": 2.1
+      },
+      "unclear": []
+    },
+    "Strike": {
+      "named": {
+        "angle_deg": 360,
+        "duration_s": 0.24,
+        "radius_L": 3.1,
+        "time_s": 0.24
+      },
+      "unclear": [
+        "from_L",
+        "to_L"
+      ]
+    },
+    "Tell": {
+      "named": {
+        "radius_L": 3.1,
+        "time_s": 0.95
+      },
+      "unclear": [
+        "from_L",
+        "to_L"
+      ]
+    },
+    "When": {
+      "named": {
+        "cooldown_s": 4.4,
+        "time_s": 4.4,
+        "within_L": 3.1
+      },
+      "unclear": []
+    },
+    "Wind-up": {
+      "named": {
+        "to_L": 3.1
+      },
+      "unclear": []
+    }
+  },
+  "Cinder Fall, LA6 Flanker, Heavy Shieldbearer and Charger": {
+    "Recovery": {
+      "named": {
+        "duration_s": 0.35,
+        "time_s": 0.35
+      },
+      "unclear": []
+    },
+    "Strike": {
+      "named": {
+        "time_s": 0.12
+      },
+      "unclear": []
+    },
+    "Tell": {
+      "named": {
+        "duration_s": 0.85,
+        "radius_L": 0.7,
+        "time_s": 0.85
+      },
+      "unclear": []
+    }
+  },
+  "Cinder Muster, Brimstone Warlock": {
+    "Changes": {
+      "named": {
+        "time_s": 1.1
+      },
+      "unclear": []
+    },
+    "Recovery": {
+      "named": {
+        "duration_s": 0.52,
+        "time_s": 0.52
+      },
+      "unclear": []
+    },
+    "Strike": {
+      "named": {
+        "duration_s": 0.2
+      },
+      "unclear": []
+    },
+    "Tell": {
+      "named": {
+        "for_s": 1.1,
+        "radius_L": 0.35,
+        "time_s": 1.1
+      },
+      "unclear": []
+    },
+    "When": {
+      "named": {
+        "cooldown_s": 6.8,
+        "inside_L": 5.2,
+        "time_s": 6.8
+      },
+      "unclear": []
+    }
+  },
+  "Crossed Hex-Wands, Elder Briar Witch": {
+    "Recovery": {
+      "named": {
+        "duration_s": 0.56,
+        "time_s": 0.56
+      },
+      "unclear": []
+    },
+    "Strike": {
+      "named": {
+        "duration_s": 0.16,
+        "over_s": 0.65,
+        "to_L": 5.2
+      },
+      "unclear": []
+    },
+    "Tell": {
+      "named": {
+        "time_s": 0.9,
+        "to_L": 5.2
+      },
+      "unclear": []
+    },
+    "When": {
+      "named": {
+        "cooldown_s": 3.5,
+        "from_L": 2,
+        "time_s": 3.5,
+        "to_L": 4.8
+      },
+      "unclear": []
+    }
+  },
+  "Crossing Pair, elite Pack Flanker": {
+    "Recovery": {
+      "named": {
+        "duration_s": 0.45,
+        "time_s": 0.45
+      },
+      "unclear": []
+    },
+    "Strike": {
+      "named": {
+        "advances_L": 1.5,
+        "over_s": 0.26,
+        "time_s": 0.26,
+        "wide_L": 0.52
+      },
+      "unclear": []
+    },
+    "Tell": {
+      "named": {
+        "time_s": 0.85
+      },
+      "unclear": []
+    },
+    "When": {
+      "named": {
+        "cooldown_s": 2.6,
+        "from_L": 0.7,
+        "range_L": 1.6,
+        "time_s": 2.6,
+        "to_L": 1.6
+      },
+      "unclear": []
+    }
+  },
+  "Crow Sweep, Carrion Crow-Swarm event only": {
+    "Recovery": {
+      "named": {
+        "duration_s": 0.4,
+        "time_s": 0.4
+      },
+      "unclear": []
+    },
+    "Strike": {
+      "named": {
+        "time_s": 1.15,
+        "wide_L": 1.4
+      },
+      "unclear": []
+    }
+  },
+  "Crystal Hail Fan, Blizzard Caller": {
+    "Recovery": {
+      "named": {
+        "duration_s": 0.56,
+        "time_s": 0.56
+      },
+      "unclear": []
+    },
+    "Rider answer": {
+      "named": {},
+      "unclear": [
+        "angle_deg"
+      ]
+    },
+    "Strike": {
+      "named": {
+        "duration_s": 0.16,
+        "over_s": 0.68,
+        "to_L": 5.2
+      },
+      "unclear": []
+    },
+    "Tell": {
+      "named": {
+        "angle_deg": 45,
+        "long_L": 5.2,
+        "range_L": 3,
+        "time_s": 1.05,
+        "to_L": 3.8
+      },
+      "unclear": []
+    },
+    "When": {
+      "named": {
+        "cooldown_s": 3.8,
+        "from_L": 2.2,
+        "time_s": 3.8,
+        "to_L": 5
+      },
+      "unclear": []
+    }
+  },
+  "Cut-in, Pack Flanker": {
+    "Changes": {
+      "named": {
+        "time_s": 0.52
+      },
+      "unclear": []
+    },
+    "Mark when an elite, a giant, a boss or a lord uses this move": {
+      "named": {
+        "time_s": 0.72
+      },
+      "unclear": []
+    },
+    "Recovery": {
+      "named": {
+        "duration_s": 0.45,
+        "time_s": 0.45
+      },
+      "unclear": []
+    },
+    "Strike": {
+      "named": {
+        "deep_L": 0.52,
+        "duration_s": 0.26,
+        "long_L": 1.5,
+        "time_s": 0.26,
+        "wide_L": 0.52
+      },
+      "unclear": []
+    },
+    "Tell": {
+      "named": {
+        "time_s": 0.72,
+        "warning_s": 0.72
+      },
+      "unclear": []
+    },
+    "When": {
+      "named": {
+        "cooldown_s": 2.6,
+        "from_L": 0.7,
+        "time_s": 2.6,
+        "to_L": 1.6
+      },
+      "unclear": []
+    }
+  },
+  "D1. Twin Pillar Sight, Pharaoh of Dust": {
+    "Keys": {
+      "named": {
+        "time_s": 0.22
+      },
+      "unclear": []
+    },
+    "Recovery": {
+      "named": {
+        "duration_s": 0.62
+      },
+      "unclear": []
+    },
+    "Strike": {
+      "named": {
+        "duration_s": 0.45,
+        "long_L": 7,
+        "to_L": 7
+      },
+      "unclear": []
+    },
+    "Tell": {
+      "named": {
+        "time_s": 1.4
+      },
+      "unclear": []
+    }
+  },
+  "D2. Sandstorm Wall, Pharaoh of Dust": {
+    "Keys": {
+      "named": {
+        "time_s": 0
+      },
+      "unclear": []
+    },
+    "Recovery": {
+      "named": {
+        "duration_s": 0.6
+      },
+      "unclear": []
+    },
+    "Strike": {
+      "named": {
+        "duration_s": 1.35,
+        "thick_L": 0.75
+      },
+      "unclear": []
+    },
+    "Tell": {
+      "named": {
+        "time_s": 1.4,
+        "to_L": 2,
+        "wide_L": 2.4
+      },
+      "unclear": []
+    }
+  },
+  "D3. Beneath the Crown, Pharaoh of Dust": {
+    "Keys": {
+      "named": {
+        "time_s": 0.22
+      },
+      "unclear": []
+    },
+    "Recovery": {
+      "named": {
+        "duration_s": 0.65,
+        "time_s": 0.65
+      },
+      "unclear": []
+    },
+    "Strike": {
+      "named": {
+        "duration_s": 0.45
+      },
+      "unclear": []
+    },
+    "Tell": {
+      "named": {
+        "radius_L": 1.25,
+        "time_s": 1.4
+      },
+      "unclear": []
+    }
+  },
+  "D4. Sarcophagus Mouth, Pharaoh of Dust": {
+    "Keys": {
+      "named": {
+        "time_s": 0
+      },
+      "unclear": []
+    },
+    "Recovery": {
+      "named": {
+        "duration_s": 0.61,
+        "time_s": 0.61
+      },
+      "unclear": []
+    },
+    "Strike": {
+      "named": {
+        "duration_s": 0.5
+      },
+      "unclear": []
+    },
+    "Tell": {
+      "named": {
+        "time_s": 1
+      },
+      "unclear": []
+    },
+    "When": {
+      "named": {
+        "radius_L": 1.1
+      },
+      "unclear": []
+    }
+  },
+  "D5. Crossed Horizons, Pharaoh of Dust": {
+    "Keys": {
+      "named": {
+        "time_s": 0.6
+      },
+      "unclear": []
+    },
+    "Recovery": {
+      "named": {
+        "duration_s": 0.64,
+        "time_s": 0.64
+      },
+      "unclear": []
+    },
+    "Strike": {
+      "named": {
+        "duration_s": 0.85
+      },
+      "unclear": []
+    },
+    "Tell": {
+      "named": {
+        "time_s": 1.6
+      },
+      "unclear": []
+    },
+    "When": {
+      "named": {
+        "from_L": 2.2
+      },
+      "unclear": []
+    }
+  },
+  "D6. The Two Sand Glasses, Pharaoh of Dust": {
+    "Keys": {
+      "named": {
+        "time_s": 0.35
+      },
+      "unclear": []
+    },
+    "Recovery": {
+      "named": {
+        "duration_s": 0.68
+      },
+      "unclear": []
+    },
+    "Strike": {
+      "named": {
+        "duration_s": 0.65
+      },
+      "unclear": []
+    },
+    "Tell": {
+      "named": {
+        "time_s": 1.4
+      },
+      "unclear": []
+    },
+    "When": {
+      "named": {
+        "radius_L": 1
+      },
+      "unclear": []
+    }
+  },
+  "D7. Pillars of the Last Door, Pharaoh of Dust": {
+    "Recovery": {
+      "named": {
+        "duration_s": 0.64
+      },
+      "unclear": []
+    },
+    "Strike": {
+      "named": {
+        "duration_s": 1.7
+      },
+      "unclear": []
+    },
+    "Tell": {
+      "named": {
+        "time_s": 1.6
+      },
+      "unclear": []
+    }
+  },
+  "Dead Fuse, Sapper killed by the player or by another Sapper before a live blast": {
+    "Changes": {
+      "named": {},
+      "unclear": [
+        "radius_L"
+      ]
+    },
+    "Recovery": {
+      "named": {
+        "duration_s": 0.35,
+        "time_s": 0.35
+      },
+      "unclear": []
+    },
+    "Strike": {
+      "named": {
+        "duration_s": 0.1,
+        "radius_L": 1.35,
+        "time_s": 0.1
+      },
+      "unclear": []
+    },
+    "Tell": {
+      "named": {
+        "time_s": 0.1
+      },
+      "unclear": []
+    },
+    "When": {
+      "named": {
+        "time_s": 0.1
+      },
+      "unclear": []
+    }
+  },
+  "Deep Fuse, elite Sapper": {
+    "Changes": {
+      "named": {
+        "radius_L": 1.8
+      },
+      "unclear": []
+    },
+    "Recovery": {
+      "named": {
+        "duration_s": 0.35,
+        "time_s": 0.35
+      },
+      "unclear": []
+    },
+    "Strike": {
+      "named": {
+        "duration_s": 0.12,
+        "time_s": 0.12
+      },
+      "unclear": []
+    },
+    "Tell": {
+      "named": {
+        "duration_s": 1.25,
+        "time_s": 1.25
+      },
+      "unclear": []
+    },
+    "When": {
+      "named": {
+        "atMost_L": 1.35
+      },
+      "unclear": []
+    }
+  },
+  "Dive, Flier": {
+    "Changes": {
+      "named": {
+        "radius_L": 1.05
+      },
+      "unclear": []
+    },
+    "Frames to draw": {
+      "named": {
+        "for_s": 0.18
+      },
+      "unclear": []
+    },
+    "Recovery": {
+      "named": {
+        "duration_s": 0.6,
+        "time_s": 0.6
+      },
+      "unclear": []
+    },
+    "Strike": {
+      "named": {
+        "duration_s": 0.28,
+        "radius_L": 0.9
+      },
+      "unclear": []
+    },
+    "Tell": {
+      "named": {
+        "time_s": 0.95
+      },
+      "unclear": []
+    },
+    "When": {
+      "named": {
+        "cooldown_s": 3.35,
+        "from_L": 1.25,
+        "to_L": 3.3
+      },
+      "unclear": []
+    }
+  },
+  "Double Break, elite Burrower": {
+    "Changes": {
+      "named": {
+        "time_s": 0.24
+      },
+      "unclear": []
+    },
+    "Recovery": {
+      "named": {
+        "duration_s": 0.68,
+        "time_s": 0.68
+      },
+      "unclear": []
+    },
+    "Strike": {
+      "named": {
+        "duration_s": 0.18,
+        "time_s": 0.18
+      },
+      "unclear": [
+        "long_L",
+        "wide_L"
+      ]
+    },
+    "When": {
+      "named": {
+        "atMost_L": 0.65,
+        "from_L": 1.8,
+        "to_L": 4
+      },
+      "unclear": []
+    }
+  },
+  "Drift Summon, Blizzard Caller": {
+    "Changes": {
+      "named": {
+        "time_s": 1.15
+      },
+      "unclear": []
+    },
+    "Recovery": {
+      "named": {
+        "duration_s": 0.52,
+        "time_s": 0.52
+      },
+      "unclear": []
+    },
+    "Strike": {
+      "named": {
+        "duration_s": 0.2
+      },
+      "unclear": []
+    },
+    "Tell": {
+      "named": {
+        "for_s": 1.15,
+        "radius_L": 0.35,
+        "time_s": 1.15
+      },
+      "unclear": []
+    },
+    "When": {
+      "named": {
+        "cooldown_s": 6.8,
+        "inside_L": 5.2,
+        "time_s": 6.8
+      },
+      "unclear": []
+    }
+  },
+  "Drowned Toll, Coven Mire-Witch": {
+    "Changes": {
+      "named": {
+        "time_s": 1.2
+      },
+      "unclear": []
+    },
+    "Recovery": {
+      "named": {
+        "duration_s": 0.55,
+        "time_s": 0.55
+      },
+      "unclear": []
+    },
+    "Strike": {
+      "named": {
+        "duration_s": 0.22,
+        "inside_L": 3
+      },
+      "unclear": []
+    },
+    "Tell": {
+      "named": {
+        "for_s": 1.2,
+        "time_s": 1.2
+      },
+      "unclear": [
+        "radius_L"
+      ]
+    },
+    "When": {
+      "named": {
+        "cooldown_s": 7,
+        "inside_L": 3,
+        "time_s": 7,
+        "within_L": 5.2
+      },
+      "unclear": []
+    }
+  },
+  "Echo Dive, elite Flier": {
+    "Changes": {
+      "named": {
+        "time_s": 0.18
+      },
+      "unclear": []
+    },
+    "Frames to draw": {
+      "named": {
+        "for_s": 0.18,
+        "time_s": 0.18
+      },
+      "unclear": []
+    },
+    "Recovery": {
+      "named": {
+        "duration_s": 0.6,
+        "time_s": 0.6
+      },
+      "unclear": []
+    },
+    "Strike": {
+      "named": {
+        "duration_s": 0.28,
+        "for_s": 0.18,
+        "radius_L": 1.15
+      },
+      "unclear": []
+    },
+    "Tell": {
+      "named": {
+        "duration_s": 1.12
+      },
+      "unclear": []
+    },
+    "When": {
+      "named": {
+        "from_L": 1.25,
+        "time_s": 3.35,
+        "to_L": 3.3
+      },
+      "unclear": []
+    }
+  },
+  "Elite Shell Snap, elite Splitter": {
+    "Recovery": {
+      "named": {
+        "duration_s": 0.45,
+        "time_s": 0.45
+      },
+      "unclear": []
+    },
+    "Strike": {
+      "named": {
+        "duration_s": 0.12,
+        "long_L": 1,
+        "time_s": 0.12,
+        "wide_L": 0.8
+      },
+      "unclear": []
+    },
+    "Tell": {
+      "named": {
+        "duration_s": 0.9,
+        "time_s": 0.9
+      },
+      "unclear": []
+    },
+    "When": {
+      "named": {
+        "cooldown_s": 2.75,
+        "time_s": 2.75,
+        "within_L": 0.95
+      },
+      "unclear": []
+    }
+  },
+  "Erupt, Burrower": {
+    "Changes": {
+      "named": {
+        "long_L": 2.2,
+        "time_s": 3.85,
+        "wide_L": 0.72
+      },
+      "unclear": []
+    },
+    "Recovery": {
+      "named": {
+        "duration_s": 0.68,
+        "time_s": 0.68
+      },
+      "unclear": []
+    },
+    "Strike": {
+      "named": {
+        "duration_s": 0.18,
+        "long_L": 1.9,
+        "time_s": 0.18,
+        "wide_L": 0.65
+      },
+      "unclear": []
+    },
+    "Tell": {
+      "named": {
+        "time_s": 0.95
+      },
+      "unclear": []
+    },
+    "When": {
+      "named": {
+        "within_L": 3
+      },
+      "unclear": []
+    }
+  },
+  "F1. Boreal Sweep, The Winter Sovereign": {
+    "Keys": {
+      "named": {
+        "time_s": 0
+      },
+      "unclear": []
+    },
+    "Recovery": {
+      "named": {
+        "duration_s": 0.59,
+        "time_s": 0.59
+      },
+      "unclear": []
+    },
+    "Strike": {
+      "named": {
+        "duration_s": 0.75,
+        "time_s": 0.75,
+        "wide_L": 0.75
+      },
+      "unclear": []
+    },
+    "Tell": {
+      "named": {
+        "angle_deg": 80,
+        "time_s": 1.45,
+        "to_L": 6.5
+      },
+      "unclear": []
+    }
+  },
+  "F2. Needles in the Snow, The Winter Sovereign": {
+    "Keys": {
+      "named": {
+        "time_s": 0.22
+      },
+      "unclear": []
+    },
+    "Recovery": {
+      "named": {
+        "duration_s": 0.58,
+        "time_s": 0.58
+      },
+      "unclear": []
+    },
+    "Strike": {
+      "named": {
+        "duration_s": 0.8
+      },
+      "unclear": []
+    },
+    "Tell": {
+      "named": {
+        "radius_L": 0.85,
+        "time_s": 0.98
+      },
+      "unclear": []
+    }
+  },
+  "F3. Glacier Draws In, The Winter Sovereign": {
+    "Recovery": {
+      "named": {
+        "duration_s": 0.6,
+        "time_s": 0.6
+      },
+      "unclear": []
+    },
+    "Strike": {
+      "named": {
+        "duration_s": 0.8,
+        "time_s": 0.8
+      },
+      "unclear": []
+    },
+    "Tell": {
+      "named": {
+        "radius_L": 6.25,
+        "time_s": 2
+      },
+      "unclear": []
+    }
+  },
+  "F4. Low Diamonds, The Winter Sovereign": {
+    "Keys": {
+      "named": {
+        "time_s": 0
+      },
+      "unclear": []
+    },
+    "Recovery": {
+      "named": {
+        "duration_s": 0.57
+      },
+      "unclear": []
+    },
+    "Strike": {
+      "named": {
+        "deep_L": 0.5
+      },
+      "unclear": []
+    },
+    "Tell": {
+      "named": {
+        "time_s": 0.98
+      },
+      "unclear": []
+    },
+    "When": {
+      "named": {
+        "to_L": 5.5
+      },
+      "unclear": []
+    }
+  },
+  "F5. Glass Faults, The Winter Sovereign": {
+    "Keys": {
+      "named": {
+        "time_s": 0.12
+      },
+      "unclear": []
+    },
+    "Recovery": {
+      "named": {
+        "duration_s": 0.58,
+        "time_s": 0.58
+      },
+      "unclear": []
+    },
+    "Strike": {
+      "named": {
+        "duration_s": 0.5
+      },
+      "unclear": []
+    },
+    "Tell": {
+      "named": {
+        "time_s": 1.65
+      },
+      "unclear": []
+    },
+    "What changes": {
+      "named": {
+        "for_s": 1.3,
+        "time_s": 1.3
+      },
+      "unclear": []
+    },
+    "When": {
+      "named": {
+        "to_L": 4
+      },
+      "unclear": []
+    }
+  },
+  "F6. Avalanche Gate, The Winter Sovereign": {
+    "Keys": {
+      "named": {
+        "time_s": 0
+      },
+      "unclear": []
+    },
+    "Recovery": {
+      "named": {
+        "duration_s": 0.58
+      },
+      "unclear": []
+    },
+    "Strike": {
+      "named": {
+        "deep_L": 0.7,
+        "duration_s": 1.45,
+        "radius_L": 6,
+        "to_L": 3.2
+      },
+      "unclear": []
+    },
+    "Tell": {
+      "named": {
+        "time_s": 1.45
+      },
+      "unclear": []
+    },
+    "When": {
+      "named": {
+        "radius_L": 6,
+        "to_L": 3.2
+      },
+      "unclear": [
+        "angle_deg"
+      ]
+    }
+  },
+  "F7. Crown of Rime, The Winter Sovereign": {
+    "Recovery": {
+      "named": {
+        "duration_s": 0.56
+      },
+      "unclear": []
+    },
+    "Strike": {
+      "named": {
+        "duration_s": 1.5
+      },
+      "unclear": []
+    },
+    "Tell": {
+      "named": {
+        "time_s": 1.65
+      },
+      "unclear": []
+    },
+    "When": {
+      "named": {
+        "angle_deg": 75
+      },
+      "unclear": [
+        "radius_L"
+      ]
+    }
+  },
+  "Fae Glamour, LA7 Flanker, Skirmisher and Splitter": {
+    "Recovery": {
+      "named": {
+        "time_s": 0.2
+      },
+      "unclear": []
+    }
+  },
+  "Fairy Ring Snare, Armillary Countess": {
+    "Changes": {
+      "named": {
+        "from_L": 1.4,
+        "inside_L": 1.4,
+        "radius_L": 2.1,
+        "to_L": 2.1
+      },
+      "unclear": []
+    },
+    "Recovery": {
+      "named": {
+        "duration_s": 0.52,
+        "time_s": 0.52
+      },
+      "unclear": []
+    },
+    "Strike": {
+      "named": {
+        "duration_s": 0.18
+      },
+      "unclear": []
+    },
+    "Tell": {
+      "named": {
+        "time_s": 1.2
+      },
+      "unclear": [
+        "radius_L"
+      ]
+    },
+    "When": {
+      "named": {
+        "cooldown_s": 6,
+        "from_L": 3.2,
+        "radius_L": 1.4,
+        "time_s": 6,
+        "to_L": 5
+      },
+      "unclear": []
+    }
+  },
+  "Fairy-ring Raise, LA7 Ring-Weaver": {
+    "Recovery": {
+      "named": {
+        "duration_s": 0.52,
+        "time_s": 0.52
+      },
+      "unclear": []
+    },
+    "Strike": {
+      "named": {
+        "duration_s": 0.18
+      },
+      "unclear": []
+    },
+    "Tell": {
+      "named": {
+        "duration_s": 1.15,
+        "time_s": 1.15
+      },
+      "unclear": []
+    },
+    "When": {
+      "named": {
+        "cooldown_s": 6,
+        "from_L": 3.2,
+        "radius_L": 1.2,
+        "time_s": 6,
+        "to_L": 5
+      },
+      "unclear": []
+    }
+  },
+  "Fairy-ring Rank Raise, LA7 elite Summoner": {
+    "Recovery": {
+      "named": {
+        "duration_s": 0.52,
+        "time_s": 0.52
+      },
+      "unclear": []
+    },
+    "Strike": {
+      "named": {
+        "duration_s": 0.18
+      },
+      "unclear": []
+    },
+    "Tell": {
+      "named": {
+        "duration_s": 1.2,
+        "radius_L": 1.4,
+        "time_s": 1.2
+      },
+      "unclear": []
+    },
+    "When": {
+      "named": {
+        "cooldown_s": 6,
+        "time_s": 6
+      },
+      "unclear": []
+    }
+  },
+  "Fan Shot, elite Skirmisher": {
+    "Recovery": {
+      "named": {
+        "duration_s": 0.54,
+        "time_s": 0.54
+      },
+      "unclear": []
+    },
+    "Strike": {
+      "named": {
+        "in_s": 0.65
+      },
+      "unclear": []
+    },
+    "Tell": {
+      "named": {
+        "duration_s": 0.92,
+        "time_s": 0.92
+      },
+      "unclear": []
+    },
+    "When": {
+      "named": {
+        "cooldown_s": 3.1,
+        "from_L": 2.5,
+        "time_s": 3.1,
+        "to_L": 4.8
+      },
+      "unclear": []
+    }
+  },
+  "Fight, space and warnings": {
+    "Arena": {
+      "named": {
+        "time_s": 3,
+        "to_L": 4
+      },
+      "unclear": []
+    },
+    "Damage and resets": {
+      "named": {
+        "time_s": 0.75
+      },
+      "unclear": []
+    },
+    "Danger marks": {
+      "named": {
+        "within_L": 1
+      },
+      "unclear": []
+    },
+    "Room to answer": {
+      "named": {
+        "time_s": 0.3,
+        "wide_L": 2.1
+      },
+      "unclear": []
+    }
+  },
+  "First meetings in the ten levels of each land": {
+    "Level 6": {
+      "named": {
+        "time_s": 18
+      },
+      "unclear": []
+    }
+  },
+  "Frost-Wake Drag, Frost Giant Jarl": {
+    "Changes": {
+      "named": {
+        "time_s": 0.9
+      },
+      "unclear": []
+    },
+    "Recovery": {
+      "named": {
+        "duration_s": 0.82,
+        "time_s": 0.82
+      },
+      "unclear": []
+    },
+    "Strike": {
+      "named": {
+        "angle_deg": 65,
+        "cone_L": 2.5,
+        "duration_s": 0.16,
+        "time_s": 0.16
+      },
+      "unclear": []
+    },
+    "Tell": {
+      "named": {
+        "angle_deg": 65,
+        "radius_L": 2.5
+      },
+      "unclear": []
+    },
+    "When": {
+      "named": {
+        "cooldown_s": 3.8,
+        "from_L": 0.9,
+        "time_s": 3.8,
+        "to_L": 2.4
+      },
+      "unclear": []
+    }
+  },
+  "Frostpeak Pass: The Winter Sovereign": {
+    "Arena": {
+      "named": {
+        "from_L": 8,
+        "to_L": 6.25
+      },
+      "unclear": []
+    }
+  },
+  "G1. Thorn Courtesy, The Gloaming Queen": {
+    "Keys": {
+      "named": {
+        "time_s": 0
+      },
+      "unclear": []
+    },
+    "Recovery": {
+      "named": {
+        "duration_s": 0.53,
+        "time_s": 0.53
+      },
+      "unclear": []
+    },
+    "Strike": {
+      "named": {
+        "deep_L": 0.55,
+        "duration_s": 0.85,
+        "time_s": 0.85,
+        "to_L": 2.6
+      },
+      "unclear": []
+    },
+    "Tell": {
+      "named": {
+        "angle_deg": 110,
+        "time_s": 0.93
+      },
+      "unclear": []
+    }
+  },
+  "G2. Mirror Court, The Gloaming Queen": {
+    "Keys": {
+      "named": {
+        "time_s": 0
+      },
+      "unclear": []
+    },
+    "Recovery": {
+      "named": {
+        "duration_s": 0.53,
+        "time_s": 0.53
+      },
+      "unclear": []
+    },
+    "Tell": {
+      "named": {
+        "wide_L": 0.9
+      },
+      "unclear": []
+    },
+    "When": {
+      "named": {
+        "radius_L": 4.5
+      },
+      "unclear": []
+    }
+  },
+  "G3. Bad Ground for Dancing, The Gloaming Queen": {
+    "Keys": {
+      "named": {
+        "time_s": 0.22
+      },
+      "unclear": []
+    },
+    "Recovery": {
+      "named": {
+        "duration_s": 0.53
+      },
+      "unclear": []
+    },
+    "Strike": {
+      "named": {
+        "duration_s": 0.82
+      },
+      "unclear": []
+    },
+    "Tell": {
+      "named": {
+        "radius_L": 2.4,
+        "time_s": 0.93
+      },
+      "unclear": []
+    },
+    "When": {
+      "named": {
+        "angle_deg": 65
+      },
+      "unclear": []
+    }
+  },
+  "G4. Loose the Pale Hunt, The Gloaming Queen": {
+    "Recovery": {
+      "named": {
+        "duration_s": 0.53,
+        "time_s": 0.53
+      },
+      "unclear": []
+    },
+    "Strike": {
+      "named": {
+        "duration_s": 0.4,
+        "time_s": 0.4
+      },
+      "unclear": []
+    },
+    "Tell": {
+      "named": {
+        "radius_L": 0.7,
+        "time_s": 1.1
+      },
+      "unclear": []
+    },
+    "When": {
+      "named": {
+        "radius_L": 5.5
+      },
+      "unclear": []
+    }
+  },
+  "G5. Kindly Lie, The Gloaming Queen": {
+    "Keys": {
+      "named": {
+        "time_s": 0.28
+      },
+      "unclear": []
+    },
+    "Recovery": {
+      "named": {
+        "duration_s": 0.53
+      },
+      "unclear": []
+    },
+    "Strike": {
+      "named": {
+        "duration_s": 0.95
+      },
+      "unclear": []
+    },
+    "Tell": {
+      "named": {
+        "radius_L": 1.15,
+        "time_s": 1.75
+      },
+      "unclear": []
+    }
+  },
+  "G6. Thorn Through Glass, The Gloaming Queen": {
+    "Recovery": {
+      "named": {
+        "duration_s": 0.53,
+        "time_s": 0.53
+      },
+      "unclear": []
+    },
+    "Strike": {
+      "named": {
+        "duration_s": 1.25
+      },
+      "unclear": []
+    },
+    "Tell": {
+      "named": {
+        "time_s": 1.55
+      },
+      "unclear": []
+    },
+    "When": {
+      "named": {
+        "to_L": 6
+      },
+      "unclear": []
+    }
+  },
+  "G7. Silver Footfall, The Gloaming Queen": {
+    "Recovery": {
+      "named": {
+        "duration_s": 0.53,
+        "time_s": 0.53
+      },
+      "unclear": []
+    },
+    "Strike": {
+      "named": {
+        "duration_s": 1.25
+      },
+      "unclear": []
+    },
+    "Tell": {
+      "named": {
+        "time_s": 1.55
+      },
+      "unclear": []
+    },
+    "When": {
+      "named": {
+        "radius_L": 1.1,
+        "to_L": 1.8
+      },
+      "unclear": []
+    }
+  },
+  "G8. Last Court, The Gloaming Queen": {
+    "Recovery": {
+      "named": {
+        "duration_s": 0.53
+      },
+      "unclear": []
+    },
+    "Strike": {
+      "named": {
+        "deep_L": 0.7,
+        "duration_s": 1.85
+      },
+      "unclear": []
+    },
+    "Tell": {
+      "named": {
+        "time_s": 1.75
+      },
+      "unclear": []
+    },
+    "When": {
+      "named": {
+        "from_L": 3.5
+      },
+      "unclear": [
+        "angle_deg",
+        "radius_L"
+      ]
+    }
+  },
+  "Geometric Formation, LA8 Swarmer, Skirmisher and Charger": {
+    "Strike": {
+      "named": {
+        "time_s": 0.65,
+        "to_L": 5,
+        "within_L": 2
+      },
+      "unclear": []
+    },
+    "Tell": {
+      "named": {
+        "warning_s": 0.75
+      },
+      "unclear": []
+    },
+    "When": {
+      "named": {
+        "from_L": 1.1,
+        "to_L": 3
+      },
+      "unclear": [
+        "within_L"
+      ]
+    }
+  },
+  "Giant Cut-in, inherited giant Pack Flanker move": {
+    "Recovery": {
+      "named": {
+        "duration_s": 0.6,
+        "time_s": 0.6
+      },
+      "unclear": []
+    },
+    "Strike": {
+      "named": {
+        "deep_L": 1.3,
+        "for_s": 0.3,
+        "long_L": 2.25,
+        "time_s": 0.3,
+        "wide_L": 1.3
+      },
+      "unclear": []
+    },
+    "Tell": {
+      "named": {
+        "duration_s": 0.9,
+        "time_s": 0.9
+      },
+      "unclear": []
+    },
+    "When": {
+      "named": {
+        "from_L": 1.05,
+        "to_L": 2.4
+      },
+      "unclear": []
+    }
+  },
+  "Giant Hook, inherited giant Swarmer move": {
+    "Recovery": {
+      "named": {
+        "duration_s": 0.5,
+        "time_s": 0.5
+      },
+      "unclear": []
+    },
+    "Strike": {
+      "named": {
+        "angle_deg": 55,
+        "cone_L": 1.9,
+        "duration_s": 0.1,
+        "time_s": 0.1
+      },
+      "unclear": []
+    },
+    "Tell": {
+      "named": {
+        "duration_s": 0.9,
+        "time_s": 0.9
+      },
+      "unclear": []
+    },
+    "When": {
+      "named": {
+        "within_L": 2.13
+      },
+      "unclear": []
+    }
+  },
+  "Giant Ram, inherited giant Telegraphed Charger move": {
+    "Recovery": {
+      "named": {
+        "duration_s": 0.9,
+        "time_s": 0.9
+      },
+      "unclear": []
+    },
+    "Strike": {
+      "named": {
+        "in_s": 0.7,
+        "time_s": 0.7,
+        "wide_L": 1.9
+      },
+      "unclear": []
+    },
+    "Tell": {
+      "named": {
+        "time_s": 1
+      },
+      "unclear": []
+    },
+    "When": {
+      "named": {
+        "from_L": 1.65,
+        "to_L": 4.5
+      },
+      "unclear": []
+    }
+  },
+  "Giant Shield Shove, inherited giant Heavy Shieldbearer move": {
+    "Recovery": {
+      "named": {
+        "duration_s": 0.7,
+        "time_s": 0.7
+      },
+      "unclear": []
+    },
+    "Strike": {
+      "named": {
+        "angle_deg": 70,
+        "duration_s": 0.16,
+        "long_L": 2.25,
+        "time_s": 0.16
+      },
+      "unclear": []
+    },
+    "Tell": {
+      "named": {
+        "duration_s": 0.9,
+        "time_s": 0.9
+      },
+      "unclear": []
+    },
+    "When": {
+      "named": {
+        "within_L": 2.5
+      },
+      "unclear": []
+    }
+  },
+  "Glacial Cleave, Frost Giant Jarl": {
+    "Changes": {
+      "named": {
+        "time_s": 0.78
+      },
+      "unclear": []
+    },
+    "Recovery": {
+      "named": {
+        "duration_s": 0.84,
+        "time_s": 0.84
+      },
+      "unclear": []
+    },
+    "Rider answer": {
+      "named": {
+        "reach_L": 2.3
+      },
+      "unclear": []
+    },
+    "Strike": {
+      "named": {
+        "duration_s": 0.55,
+        "from_L": 0.9,
+        "thick_L": 0.55,
+        "to_L": 3
+      },
+      "unclear": [
+        "over_s"
+      ]
+    },
+    "Tell": {
+      "named": {
+        "radius_L": 3
+      },
+      "unclear": []
+    },
+    "When": {
+      "named": {
+        "cooldown_s": 4.6,
+        "time_s": 4.6,
+        "within_L": 2.8
+      },
+      "unclear": []
+    }
+  },
+  "Glamour Spear-Vault, Huntsman of the Glade": {
+    "Changes": {
+      "named": {
+        "time_s": 0.95
+      },
+      "unclear": []
+    },
+    "Recovery": {
+      "named": {
+        "duration_s": 0.66,
+        "time_s": 0.66
+      },
+      "unclear": []
+    },
+    "Strike": {
+      "named": {
+        "deep_L": 0.7,
+        "duration_s": 0.46,
+        "time_s": 0.46,
+        "wide_L": 0.6
+      },
+      "unclear": []
+    },
+    "Tell": {
+      "named": {
+        "long_L": 4.2,
+        "radius_L": 0.43,
+        "wide_L": 0.6
+      },
+      "unclear": []
+    },
+    "When": {
+      "named": {
+        "cooldown_s": 4,
+        "from_L": 1.5,
+        "to_L": 4.2
+      },
+      "unclear": []
+    }
+  },
+  "Gloaming Glade: The Gloaming Queen": {
+    "Helpers": {
+      "named": {
+        "time_s": 1.55
+      },
+      "unclear": []
+    },
+    "Look and phases": {
+      "named": {
+        "to_L": 2.2
+      },
+      "unclear": []
+    }
+  },
+  "Ground, feet and screen": {
+    "Push and hit": {
+      "named": {
+        "for_s": 0.05,
+        "time_s": 0.05
+      },
+      "unclear": []
+    }
+  },
+  "Harmonic Cadence, Chime Caller": {
+    "Frames to draw": {
+      "named": {
+        "time_s": 1.5
+      },
+      "unclear": []
+    },
+    "Recovery": {
+      "named": {
+        "duration_s": 0.55,
+        "time_s": 0.55
+      },
+      "unclear": []
+    },
+    "Rider answer": {
+      "named": {
+        "time_s": 1.5
+      },
+      "unclear": []
+    },
+    "Strike": {
+      "named": {
+        "duration_s": 0.18,
+        "inside_L": 3.4
+      },
+      "unclear": []
+    },
+    "Tell": {
+      "named": {
+        "for_s": 0.92,
+        "radius_L": 3.4,
+        "time_s": 0.92
+      },
+      "unclear": []
+    },
+    "When": {
+      "named": {
+        "cooldown_s": 6.2,
+        "inside_L": 3.4,
+        "time_s": 6.2
+      },
+      "unclear": []
+    }
+  },
+  "Heavy Cleave, Ironclad Captain": {
+    "Changes": {
+      "named": {
+        "angle_deg": 70,
+        "cone_L": 1.9,
+        "inside_L": 1.9
+      },
+      "unclear": []
+    },
+    "Recovery": {
+      "named": {
+        "duration_s": 0.78,
+        "time_s": 0.78
+      },
+      "unclear": []
+    },
+    "Strike": {
+      "named": {
+        "angle_deg": 110,
+        "cone_L": 2.5,
+        "duration_s": 0.16,
+        "time_s": 0.16
+      },
+      "unclear": []
+    },
+    "Tell": {
+      "named": {
+        "angle_deg": 110,
+        "radius_L": 2.5
+      },
+      "unclear": []
+    },
+    "When": {
+      "named": {
+        "cooldown_s": 3.4,
+        "time_s": 3.4,
+        "within_L": 2.3
+      },
+      "unclear": []
+    }
+  },
+  "Highdawn Terrace: The Dawn Archon": {
+    "Test and first read": {
+      "named": {},
+      "unclear": [
+        "angle_deg"
+      ]
+    }
+  },
+  "Hook, Swarmer": {
+    "Changes": {
+      "named": {
+        "time_s": 1.85
+      },
+      "unclear": []
+    },
+    "Mark when an elite, a giant, a boss or a lord uses this move": {
+      "named": {
+        "time_s": 0.7
+      },
+      "unclear": []
+    },
+    "Recovery": {
+      "named": {
+        "duration_s": 0.32,
+        "time_s": 0.32
+      },
+      "unclear": []
+    },
+    "Strike": {
+      "named": {
+        "angle_deg": 55,
+        "duration_s": 0.1,
+        "reach_L": 0.75,
+        "time_s": 0.1
+      },
+      "unclear": []
+    },
+    "Tell": {
+      "named": {
+        "time_s": 0.7,
+        "warning_s": 0.7
+      },
+      "unclear": []
+    },
+    "When": {
+      "named": {
+        "atMost_L": 0.85,
+        "cooldown_s": 2.1,
+        "time_s": 2.1
+      },
+      "unclear": []
+    }
+  },
+  "Horn-Toss Fissure, Obsidian Scarab-Guard": {
+    "Changes": {
+      "named": {
+        "time_s": 0.9
+      },
+      "unclear": []
+    },
+    "Recovery": {
+      "named": {
+        "duration_s": 0.8,
+        "time_s": 0.8
+      },
+      "unclear": []
+    },
+    "Rider answer": {
+      "named": {
+        "time_s": 0.8
+      },
+      "unclear": []
+    },
+    "Strike": {
+      "named": {
+        "duration_s": 0.18
+      },
+      "unclear": []
+    },
+    "Tell": {
+      "named": {
+        "long_L": 2.6,
+        "wide_L": 0.85
+      },
+      "unclear": []
+    },
+    "When": {
+      "named": {
+        "cooldown_s": 3.8,
+        "from_L": 1,
+        "time_s": 3.8,
+        "to_L": 2.5
+      },
+      "unclear": []
+    }
+  },
+  "Judgement Halberd-Cross, Judicator of the Gate": {
+    "Changes": {
+      "named": {
+        "inside_L": 2.6
+      },
+      "unclear": []
+    },
+    "Recovery": {
+      "named": {
+        "duration_s": 0.85,
+        "time_s": 0.85
+      },
+      "unclear": []
+    },
+    "Rider answer": {
+      "named": {
+        "for_s": 0.85,
+        "time_s": 0.85
+      },
+      "unclear": []
+    },
+    "Strike": {
+      "named": {
+        "duration_s": 0.18,
+        "time_s": 0.18
+      },
+      "unclear": []
+    },
+    "Tell": {
+      "named": {
+        "long_L": 2.6,
+        "wide_L": 0.65
+      },
+      "unclear": []
+    },
+    "When": {
+      "named": {
+        "cooldown_s": 4.4,
+        "time_s": 4.4,
+        "within_L": 2.6
+      },
+      "unclear": []
+    }
+  },
+  "Kennel Call, Houndmaster": {
+    "Changes": {
+      "named": {
+        "time_s": 1.15
+      },
+      "unclear": []
+    },
+    "Recovery": {
+      "named": {
+        "duration_s": 0.5,
+        "time_s": 0.5
+      },
+      "unclear": []
+    },
+    "Strike": {
+      "named": {
+        "duration_s": 0.2
+      },
+      "unclear": []
+    },
+    "Tell": {
+      "named": {
+        "for_s": 1.15,
+        "radius_L": 0.35,
+        "time_s": 1.15
+      },
+      "unclear": []
+    },
+    "When": {
+      "named": {
+        "cooldown_s": 6.5,
+        "time_s": 6.5
+      },
+      "unclear": []
+    }
+  },
+  "Lingering Bile, LA3 Flanker, Skirmisher and Sapper": {
+    "Recovery": {
+      "named": {
+        "duration_s": 0.3,
+        "time_s": 0.3
+      },
+      "unclear": []
+    },
+    "Strike": {
+      "named": {
+        "for_s": 2.5,
+        "time_s": 2.5
+      },
+      "unclear": []
+    },
+    "Tell": {
+      "named": {
+        "duration_s": 0.6,
+        "time_s": 0.6
+      },
+      "unclear": []
+    }
+  },
+  "Lit Fuse, Sapper": {
+    "Changes": {
+      "named": {
+        "radius_L": 1.5
+      },
+      "unclear": []
+    },
+    "Recovery": {
+      "named": {
+        "duration_s": 0.35,
+        "time_s": 0.35
+      },
+      "unclear": []
+    },
+    "Strike": {
+      "named": {
+        "duration_s": 0.12,
+        "radius_L": 1.35,
+        "time_s": 0.12
+      },
+      "unclear": []
+    },
+    "Tell": {
+      "named": {
+        "time_s": 1.05
+      },
+      "unclear": []
+    },
+    "When": {
+      "named": {
+        "atMost_L": 1.35
+      },
+      "unclear": []
+    }
+  },
+  "Live lord overlays (UI51)": {
+    "Level clear": {
+      "named": {
+        "time_s": 3
+      },
+      "unclear": []
+    },
+    "Phase break": {
+      "named": {
+        "time_s": 2
+      },
+      "unclear": []
+    }
+  },
+  "Marching Rally, elite War Banner": {
+    "Recovery": {
+      "named": {
+        "duration_s": 0.55,
+        "time_s": 0.55
+      },
+      "unclear": []
+    },
+    "Strike": {
+      "named": {
+        "duration_s": 0.18,
+        "within_L": 3
+      },
+      "unclear": []
+    },
+    "Tell": {
+      "named": {
+        "duration_s": 0.92,
+        "reach_L": 3,
+        "time_s": 0.92
+      },
+      "unclear": []
+    },
+    "When": {
+      "named": {
+        "time_s": 5,
+        "within_L": 3
+      },
+      "unclear": []
+    }
+  },
+  "Marks, sound and reserved attacks": {
+    "Attack budget": {
+      "named": {
+        "time_s": 0.25
+      },
+      "unclear": []
+    },
+    "How to read the cards": {
+      "named": {
+        "over_s": 0.25
+      },
+      "unclear": []
+    },
+    "Keep a way out": {
+      "named": {
+        "time_s": 0.1
+      },
+      "unclear": []
+    }
+  },
+  "Mire Grasp, Coven Mire-Witch": {
+    "Recovery": {
+      "named": {
+        "duration_s": 0.54,
+        "time_s": 0.54
+      },
+      "unclear": []
+    },
+    "Tell": {
+      "named": {
+        "radius_L": 1.35
+      },
+      "unclear": []
+    },
+    "When": {
+      "named": {
+        "cooldown_s": 3.8,
+        "from_L": 1.6,
+        "time_s": 3.8,
+        "to_L": 5
+      },
+      "unclear": []
+    },
+    "Wind-up": {
+      "named": {
+        "time_s": 1.55
+      },
+      "unclear": []
+    }
+  },
+  "Obsidian Lance-Charge, Obsidian Scarab-Guard": {
+    "Changes": {
+      "named": {
+        "inside_L": 2.6
+      },
+      "unclear": []
+    },
+    "Recovery": {
+      "named": {
+        "duration_s": 0.68,
+        "time_s": 0.68
+      },
+      "unclear": []
+    },
+    "Strike": {
+      "named": {
+        "deep_L": 0.95,
+        "duration_s": 0.6,
+        "wide_L": 0.9
+      },
+      "unclear": []
+    },
+    "Tell": {
+      "named": {
+        "long_L": 3.8,
+        "wide_L": 0.9
+      },
+      "unclear": []
+    },
+    "When": {
+      "named": {
+        "angle_deg": 110,
+        "cooldown_s": 4.2,
+        "from_L": 1.3,
+        "time_s": 4.2,
+        "to_L": 3.6
+      },
+      "unclear": []
+    }
+  },
+  "Pack Snarl, Alpha Dire Wolf": {
+    "Recovery": {
+      "named": {
+        "duration_s": 0.45,
+        "time_s": 0.45
+      },
+      "unclear": []
+    },
+    "Rider answer": {
+      "named": {
+        "time_s": 0.45
+      },
+      "unclear": []
+    },
+    "Strike": {
+      "named": {
+        "duration_s": 0.18,
+        "inside_L": 3.2
+      },
+      "unclear": []
+    },
+    "Tell": {
+      "named": {
+        "for_s": 0.8,
+        "radius_L": 3.2,
+        "time_s": 0.8
+      },
+      "unclear": []
+    },
+    "When": {
+      "named": {
+        "cooldown_s": 6.5,
+        "inside_L": 3.2,
+        "time_s": 6.5
+      },
+      "unclear": []
+    }
+  },
+  "Phases, loops, helpers and the wall": {
+    "End states": {
+      "named": {
+        "for_s": 2
+      },
+      "unclear": []
+    },
+    "Helpers": {
+      "named": {
+        "time_s": 9
+      },
+      "unclear": []
+    }
+  },
+  "R1. Justiciar Point, The Dawn Archon": {
+    "Keys": {
+      "named": {
+        "time_s": 0
+      },
+      "unclear": []
+    },
+    "Recovery": {
+      "named": {
+        "duration_s": 0.5,
+        "time_s": 0.5
+      },
+      "unclear": []
+    },
+    "Strike": {
+      "named": {
+        "deep_L": 0.7,
+        "duration_s": 0.45,
+        "time_s": 0.45
+      },
+      "unclear": []
+    },
+    "Tell": {
+      "named": {
+        "time_s": 1.6,
+        "to_L": 5.2,
+        "wide_L": 1.1
+      },
+      "unclear": []
+    },
+    "When": {
+      "named": {
+        "to_L": 0.65
+      },
+      "unclear": []
+    }
+  },
+  "R2. Divide the Terrace, The Dawn Archon": {
+    "Keys": {
+      "named": {
+        "time_s": 0.25
+      },
+      "unclear": []
+    },
+    "Recovery": {
+      "named": {
+        "duration_s": 0.5,
+        "time_s": 0.5
+      },
+      "unclear": []
+    },
+    "Strike": {
+      "named": {
+        "duration_s": 0.5
+      },
+      "unclear": []
+    },
+    "Tell": {
+      "named": {
+        "time_s": 1.6
+      },
+      "unclear": []
+    },
+    "When": {
+      "named": {
+        "from_L": 2.1
+      },
+      "unclear": []
+    }
+  },
+  "R3. Procession of Blades, The Dawn Archon": {
+    "Keys": {
+      "named": {
+        "time_s": 0
+      },
+      "unclear": []
+    },
+    "Recovery": {
+      "named": {
+        "duration_s": 0.5
+      },
+      "unclear": []
+    },
+    "Strike": {
+      "named": {
+        "deep_L": 0.8,
+        "duration_s": 1,
+        "time_s": 1
+      },
+      "unclear": []
+    },
+    "Tell": {
+      "named": {
+        "time_s": 1.6
+      },
+      "unclear": []
+    }
+  },
+  "R4. Marble Sentence, The Dawn Archon": {
+    "Recovery": {
+      "named": {
+        "duration_s": 0.5,
+        "time_s": 0.5
+      },
+      "unclear": []
+    },
+    "Strike": {
+      "named": {
+        "duration_s": 1.45
+      },
+      "unclear": []
+    },
+    "Tell": {
+      "named": {
+        "time_s": 1.6
+      },
+      "unclear": []
+    }
+  },
+  "R5. The Three Edicts, The Dawn Archon": {
+    "Keys": {
+      "named": {
+        "time_s": 0.9
+      },
+      "unclear": []
+    },
+    "Recovery": {
+      "named": {
+        "duration_s": 0.5
+      },
+      "unclear": []
+    },
+    "Strike": {
+      "named": {
+        "duration_s": 1.2
+      },
+      "unclear": []
+    },
+    "Tell": {
+      "named": {
+        "time_s": 1.6
+      },
+      "unclear": []
+    },
+    "When": {
+      "named": {
+        "radius_L": 4.8
+      },
+      "unclear": []
+    }
+  },
+  "R6. First Light, The Dawn Archon": {
+    "Recovery": {
+      "named": {
+        "duration_s": 0.5
+      },
+      "unclear": []
+    },
+    "Strike": {
+      "named": {
+        "duration_s": 2.7
+      },
+      "unclear": []
+    },
+    "Tell": {
+      "named": {
+        "time_s": 1.9
+      },
+      "unclear": []
+    },
+    "When": {
+      "named": {
+        "radius_L": 1.5
+      },
+      "unclear": []
+    }
+  },
+  "R7. Hinge Line, The Dawn Archon": {
+    "Keys": {
+      "named": {
+        "time_s": 0
+      },
+      "unclear": []
+    },
+    "Recovery": {
+      "named": {
+        "duration_s": 0.5,
+        "time_s": 0.5
+      },
+      "unclear": []
+    },
+    "Strike": {
+      "named": {
+        "deep_L": 0.6
+      },
+      "unclear": []
+    },
+    "Tell": {
+      "named": {
+        "duration_s": 0.9,
+        "time_s": 0.9
+      },
+      "unclear": []
+    },
+    "When": {
+      "named": {
+        "wide_L": 0.7
+      },
+      "unclear": []
+    }
+  },
+  "R8. A Terrace Apart, The Dawn Archon": {
+    "Recovery": {
+      "named": {
+        "duration_s": 0.5,
+        "time_s": 0.5
+      },
+      "unclear": []
+    },
+    "Strike": {
+      "named": {
+        "duration_s": 1.45
+      },
+      "unclear": []
+    },
+    "Tell": {
+      "named": {
+        "time_s": 1.6
+      },
+      "unclear": []
+    },
+    "When": {
+      "named": {
+        "angle_deg": 75,
+        "from_L": 2.1,
+        "inside_L": 2.1,
+        "to_L": 7.8
+      },
+      "unclear": []
+    }
+  },
+  "Raise, Summoner": {
+    "Changes": {
+      "named": {
+        "cooldown_s": 5.4,
+        "time_s": 5.4
+      },
+      "unclear": []
+    },
+    "Recovery": {
+      "named": {
+        "duration_s": 0.52,
+        "time_s": 0.52
+      },
+      "unclear": []
+    },
+    "Strike": {
+      "named": {
+        "duration_s": 0.18
+      },
+      "unclear": []
+    },
+    "Tell": {
+      "named": {
+        "radius_L": 0.35,
+        "time_s": 1
+      },
+      "unclear": []
+    },
+    "When": {
+      "named": {
+        "cooldown_s": 6,
+        "time_s": 6
+      },
+      "unclear": []
+    }
+  },
+  "Raking Pair, elite Swarmer": {
+    "Recovery": {
+      "named": {
+        "duration_s": 0.32,
+        "time_s": 0.32
+      },
+      "unclear": []
+    },
+    "Strike": {
+      "named": {
+        "angle_deg": 55,
+        "cone_L": 0.75,
+        "for_s": 0.1,
+        "time_s": 0.1
+      },
+      "unclear": []
+    },
+    "Tell": {
+      "named": {
+        "time_s": 0.76
+      },
+      "unclear": []
+    },
+    "When": {
+      "named": {
+        "atMost_L": 0.85,
+        "cooldown_s": 2.1,
+        "time_s": 2.1,
+        "within_L": 0.85
+      },
+      "unclear": []
+    }
+  },
+  "Rally, War Banner": {
+    "Recovery": {
+      "named": {
+        "duration_s": 0.55,
+        "time_s": 0.55
+      },
+      "unclear": []
+    },
+    "Strike": {
+      "named": {
+        "radius_L": 2.4
+      },
+      "unclear": []
+    },
+    "Tell": {
+      "named": {
+        "time_s": 0.7
+      },
+      "unclear": []
+    },
+    "When": {
+      "named": {
+        "cooldown_s": 5,
+        "radius_L": 2.4,
+        "time_s": 5
+      },
+      "unclear": []
+    }
+  },
+  "Ram, Telegraphed Charger": {
+    "Changes": {
+      "named": {
+        "time_s": 0.61,
+        "to_L": 3.55
+      },
+      "unclear": []
+    },
+    "Recovery": {
+      "named": {
+        "duration_s": 0.72,
+        "time_s": 0.72
+      },
+      "unclear": []
+    },
+    "Strike": {
+      "named": {
+        "deep_L": 0.75,
+        "duration_s": 0.55,
+        "time_s": 0.55
+      },
+      "unclear": []
+    },
+    "Tell": {
+      "named": {
+        "time_s": 0.9
+      },
+      "unclear": []
+    },
+    "When": {
+      "named": {
+        "cooldown_s": 3.8,
+        "from_L": 1.1,
+        "time_s": 3.8,
+        "to_L": 3
+      },
+      "unclear": []
+    }
+  },
+  "Rank Raise, elite Summoner": {
+    "Recovery": {
+      "named": {
+        "duration_s": 0.52,
+        "time_s": 0.52
+      },
+      "unclear": []
+    },
+    "Strike": {
+      "named": {
+        "duration_s": 0.18
+      },
+      "unclear": []
+    },
+    "Tell": {
+      "named": {
+        "duration_s": 1.2,
+        "radius_L": 0.35,
+        "time_s": 1.2
+      },
+      "unclear": []
+    },
+    "When": {
+      "named": {
+        "cooldown_s": 6,
+        "from_L": 3.2,
+        "time_s": 6,
+        "to_L": 5
+      },
+      "unclear": []
+    }
+  },
+  "Resonant Chime-Staff, Chime Caller": {
+    "Changes": {
+      "named": {
+        "angle_deg": 120,
+        "over_s": 0.16,
+        "radius_L": 2.6
+      },
+      "unclear": []
+    },
+    "Frames to draw": {
+      "named": {
+        "angle_deg": 240
+      },
+      "unclear": []
+    },
+    "Recovery": {
+      "named": {
+        "duration_s": 0.55
+      },
+      "unclear": []
+    },
+    "Rider answer": {
+      "named": {
+        "angle_deg": 120,
+        "time_s": 1.4
+      },
+      "unclear": []
+    },
+    "Strike": {
+      "named": {
+        "over_s": 0.18,
+        "radius_L": 2.6
+      },
+      "unclear": [
+        "angle_deg"
+      ]
+    },
+    "Tell": {
+      "named": {
+        "duration_s": 1.4
+      },
+      "unclear": [
+        "angle_deg"
+      ]
+    },
+    "When": {
+      "named": {
+        "angle_deg": 240,
+        "cooldown_s": 4.6,
+        "from_L": 2.2,
+        "time_s": 4.6,
+        "to_L": 4.8
+      },
+      "unclear": []
+    },
+    "Wind-up": {
+      "named": {
+        "angle_deg": 240
+      },
+      "unclear": []
+    }
+  },
+  "Sand Ridges, LA4 Flanker, Heavy Shieldbearer and Charger": {
+    "Frames to draw": {
+      "named": {
+        "time_s": 2
+      },
+      "unclear": []
+    },
+    "Recovery": {
+      "named": {
+        "time_s": 0.3
+      },
+      "unclear": []
+    },
+    "Strike": {
+      "named": {
+        "time_s": 2
+      },
+      "unclear": []
+    },
+    "Tell": {
+      "named": {
+        "duration_s": 0.7,
+        "thick_L": 0.45,
+        "time_s": 0.7
+      },
+      "unclear": []
+    }
+  },
+  "Shared rules for all 16 named elites": {
+    "Chest, summons and `LiveAdds` clamp": {
+      "named": {
+        "time_s": 0.6
+      },
+      "unclear": []
+    }
+  },
+  "Shatter Shards, LA5 Flanker, Skirmisher and Sapper": {
+    "Recovery": {
+      "named": {
+        "time_s": 0.3
+      },
+      "unclear": []
+    },
+    "Strike": {
+      "named": {
+        "over_s": 0.5,
+        "time_s": 0.5,
+        "to_L": 2.3
+      },
+      "unclear": []
+    },
+    "Tell": {
+      "named": {
+        "duration_s": 0.75,
+        "time_s": 0.75
+      },
+      "unclear": []
+    }
+  },
+  "Shell Snap, Splitter": {
+    "Changes": {
+      "named": {
+        "time_s": 2.45
+      },
+      "unclear": []
+    },
+    "Mark when an elite, a giant, a boss or a lord uses this move": {
+      "named": {
+        "time_s": 0.75
+      },
+      "unclear": []
+    },
+    "Recovery": {
+      "named": {
+        "duration_s": 0.45,
+        "time_s": 0.45
+      },
+      "unclear": []
+    },
+    "Strike": {
+      "named": {
+        "duration_s": 0.12,
+        "long_L": 0.8,
+        "time_s": 0.12,
+        "wide_L": 0.62
+      },
+      "unclear": []
+    },
+    "Tell": {
+      "named": {
+        "time_s": 0.75,
+        "warning_s": 0.75
+      },
+      "unclear": []
+    },
+    "When": {
+      "named": {
+        "atMost_L": 0.75,
+        "cooldown_s": 2.75,
+        "time_s": 2.75
+      },
+      "unclear": []
+    }
+  },
+  "Shield Shove, Heavy Shieldbearer": {
+    "Changes": {
+      "named": {
+        "angle_deg": 120
+      },
+      "unclear": []
+    },
+    "Mark when an elite, a giant, a boss or a lord uses this move": {
+      "named": {
+        "time_s": 0.85
+      },
+      "unclear": []
+    },
+    "Recovery": {
+      "named": {
+        "duration_s": 0.55,
+        "time_s": 0.55
+      },
+      "unclear": []
+    },
+    "Strike": {
+      "named": {
+        "duration_s": 0.14,
+        "time_s": 0.14
+      },
+      "unclear": []
+    },
+    "Tell": {
+      "named": {
+        "time_s": 0.85,
+        "warning_s": 0.85
+      },
+      "unclear": []
+    },
+    "When": {
+      "named": {
+        "cooldown_s": 3.1,
+        "time_s": 3.1,
+        "within_L": 1
+      },
+      "unclear": []
+    }
+  },
+  "Shield-Wall Rally, Ironclad Captain": {
+    "Recovery": {
+      "named": {
+        "duration_s": 0.45,
+        "time_s": 0.45
+      },
+      "unclear": []
+    },
+    "Strike": {
+      "named": {
+        "duration_s": 0.2,
+        "inside_L": 3
+      },
+      "unclear": []
+    },
+    "Tell": {
+      "named": {
+        "for_s": 0.9,
+        "radius_L": 3,
+        "time_s": 0.9
+      },
+      "unclear": []
+    },
+    "When": {
+      "named": {
+        "cooldown_s": 6,
+        "inside_L": 3,
+        "time_s": 6
+      },
+      "unclear": []
+    }
+  },
+  "Single Bolt, Skirmisher": {
+    "Changes": {
+      "named": {
+        "cooldown_s": 2.75,
+        "time_s": 2.75
+      },
+      "unclear": []
+    },
+    "Mark when an elite, a giant, a boss or a lord uses this move": {
+      "named": {
+        "time_s": 0.75
+      },
+      "unclear": []
+    },
+    "Recovery": {
+      "named": {
+        "duration_s": 0.54,
+        "time_s": 0.54
+      },
+      "unclear": []
+    },
+    "Tell": {
+      "named": {
+        "time_s": 0.75,
+        "warning_s": 0.75
+      },
+      "unclear": []
+    },
+    "When": {
+      "named": {
+        "cooldown_s": 3.1,
+        "time_s": 3.1
+      },
+      "unclear": []
+    }
+  },
+  "Sixteen distinct lessons and overlap resolutions": {
+    "10. Blizzard Caller": {
+      "named": {},
+      "unclear": [
+        "angle_deg"
+      ]
+    },
+    "16. Chime Caller": {
+      "named": {},
+      "unclear": [
+        "angle_deg"
+      ]
+    },
+    "Elder Briar Witch vs Blizzard Caller and Armillary Countess": {
+      "named": {},
+      "unclear": [
+        "angle_deg"
+      ]
+    },
+    "Huntsman of the Glade vs Alpha Dire Wolf": {
+      "named": {
+        "time_s": 0.22
+      },
+      "unclear": []
+    },
+    "Ironclad Captain's unmarked Rally": {
+      "named": {
+        "time_s": 4
+      },
+      "unclear": []
+    },
+    "Judicator of the Gate vs Chime Caller (LR53)": {
+      "named": {},
+      "unclear": [
+        "angle_deg"
+      ]
+    },
+    "Obsidian Scarab-Guard vs Judicator of the Gate": {
+      "named": {
+        "angle_deg": 45
+      },
+      "unclear": []
+    }
+  },
+  "Solar Standard, Sun-Priestess": {
+    "Changes": {
+      "named": {
+        "time_s": 0.9
+      },
+      "unclear": []
+    },
+    "Recovery": {
+      "named": {
+        "duration_s": 0.45,
+        "time_s": 0.45
+      },
+      "unclear": []
+    },
+    "Strike": {
+      "named": {
+        "duration_s": 0.2,
+        "radius_L": 3.2,
+        "within_L": 2.5
+      },
+      "unclear": []
+    },
+    "Tell": {
+      "named": {
+        "for_s": 0.9,
+        "radius_L": 3.2,
+        "time_s": 0.9
+      },
+      "unclear": []
+    },
+    "When": {
+      "named": {
+        "cooldown_s": 7.5,
+        "inside_L": 3.2,
+        "time_s": 7.5
+      },
+      "unclear": []
+    }
+  },
+  "Split, Splitter on death": {
+    "Recovery": {
+      "named": {
+        "duration_s": 0.26,
+        "time_s": 0.26
+      },
+      "unclear": []
+    },
+    "Tell": {
+      "named": {
+        "time_s": 0.6
+      },
+      "unclear": []
+    }
+  },
+  "Sunburst Split-Orb, Sun-Priestess": {
+    "Changes": {
+      "named": {
+        "time_s": 0.76
+      },
+      "unclear": []
+    },
+    "Recovery": {
+      "named": {
+        "in_s": 0.52,
+        "time_s": 0.52
+      },
+      "unclear": []
+    },
+    "Strike": {
+      "named": {},
+      "unclear": [
+        "over_s"
+      ]
+    },
+    "Tell": {
+      "named": {
+        "from_L": 2,
+        "to_L": 4.8
+      },
+      "unclear": []
+    },
+    "When": {
+      "named": {
+        "cooldown_s": 3.6,
+        "from_L": 2,
+        "time_s": 3.6,
+        "to_L": 4.8
+      },
+      "unclear": []
+    }
+  },
+  "The minute pattern inside a level": {
+    "Lesson slots": {
+      "named": {
+        "time_s": 18
+      },
+      "unclear": []
+    }
+  },
+  "Tri-Orb Barrage, Brimstone Warlock": {
+    "Changes": {
+      "named": {
+        "over_s": 0.14,
+        "radius_L": 1
+      },
+      "unclear": []
+    },
+    "Recovery": {
+      "named": {
+        "duration_s": 0.62,
+        "time_s": 0.62
+      },
+      "unclear": []
+    },
+    "Rider answer": {
+      "named": {
+        "time_s": 0.62
+      },
+      "unclear": []
+    },
+    "Strike": {
+      "named": {
+        "over_s": 0.62,
+        "to_L": 5.2
+      },
+      "unclear": []
+    },
+    "Tell": {
+      "named": {
+        "long_L": 5.2
+      },
+      "unclear": []
+    },
+    "When": {
+      "named": {
+        "cooldown_s": 4.2,
+        "from_L": 2.2,
+        "time_s": 4.2,
+        "to_L": 5.2
+      },
+      "unclear": []
+    },
+    "Wind-up": {
+      "named": {
+        "time_s": 0.8
+      },
+      "unclear": []
+    }
+  },
+  "Triple Briar Lunge, Alpha Dire Wolf": {
+    "Changes": {
+      "named": {
+        "within_L": 3
+      },
+      "unclear": []
+    },
+    "Recovery": {
+      "named": {
+        "duration_s": 0.3
+      },
+      "unclear": []
+    },
+    "Rider answer": {
+      "named": {
+        "time_s": 0.75
+      },
+      "unclear": []
+    },
+    "Strike": {
+      "named": {
+        "deep_L": 0.7,
+        "duration_s": 0.28,
+        "wide_L": 0.65
+      },
+      "unclear": []
+    },
+    "Tell": {
+      "named": {
+        "long_L": 2.4,
+        "wide_L": 0.65
+      },
+      "unclear": []
+    },
+    "When": {
+      "named": {
+        "cooldown_s": 4.2,
+        "from_L": 1.1,
+        "time_s": 4.2,
+        "to_L": 3,
+        "within_L": 3
+      },
+      "unclear": []
+    }
+  },
+  "Turnback Ram, elite Telegraphed Charger": {
+    "Recovery": {
+      "named": {
+        "duration_s": 0.72,
+        "time_s": 0.72
+      },
+      "unclear": []
+    },
+    "Strike": {
+      "named": {
+        "deep_L": 0.95,
+        "wide_L": 0.95
+      },
+      "unclear": [
+        "over_s"
+      ]
+    },
+    "When": {
+      "named": {
+        "from_L": 1.1,
+        "time_s": 3.8,
+        "to_L": 3
+      },
+      "unclear": []
+    }
+  },
+  "Twin-Blade Rush, Dread Champion": {
+    "Changes": {
+      "named": {
+        "time_s": 0.9
+      },
+      "unclear": []
+    },
+    "Recovery": {
+      "named": {
+        "duration_s": 0.25,
+        "within_L": 2.5
+      },
+      "unclear": []
+    },
+    "Strike": {
+      "named": {
+        "deep_L": 0.95,
+        "duration_s": 0.54,
+        "time_s": 0.54,
+        "wide_L": 0.95
+      },
+      "unclear": []
+    },
+    "Tell": {
+      "named": {
+        "long_L": 3.5,
+        "wide_L": 0.95
+      },
+      "unclear": []
+    },
+    "When": {
+      "named": {
+        "cooldown_s": 4,
+        "from_L": 1.2,
+        "time_s": 4,
+        "to_L": 3.5
+      },
+      "unclear": []
+    }
+  },
+  "V1. Gate Sweep, Castellan Vane": {
+    "Keys": {
+      "named": {
+        "time_s": 0
+      },
+      "unclear": []
+    },
+    "Recovery": {
+      "named": {
+        "duration_s": 0.97,
+        "time_s": 0.97
+      },
+      "unclear": []
+    },
+    "Strike": {
+      "named": {
+        "angle_deg": 115,
+        "duration_s": 0.35,
+        "time_s": 0.35,
+        "to_L": 2.6
+      },
+      "unclear": []
+    },
+    "Tell": {
+      "named": {
+        "time_s": 1.25
+      },
+      "unclear": []
+    },
+    "When": {
+      "named": {
+        "within_L": 2.6
+      },
+      "unclear": []
+    }
+  },
+  "V2. Gate Thrust, Castellan Vane": {
+    "Keys": {
+      "named": {
+        "time_s": 0
+      },
+      "unclear": []
+    },
+    "Recovery": {
+      "named": {
+        "duration_s": 0.92
+      },
+      "unclear": []
+    },
+    "Strike": {
+      "named": {
+        "duration_s": 0.3,
+        "long_L": 3.5,
+        "time_s": 0.3,
+        "wide_L": 1
+      },
+      "unclear": []
+    },
+    "Tell": {
+      "named": {
+        "time_s": 1.05
+      },
+      "unclear": []
+    }
+  },
+  "V3. Pike Wall, Castellan Vane": {
+    "Keys": {
+      "named": {
+        "time_s": 0.18
+      },
+      "unclear": []
+    },
+    "Recovery": {
+      "named": {
+        "duration_s": 0.96,
+        "time_s": 0.96
+      },
+      "unclear": []
+    },
+    "Strike": {
+      "named": {
+        "duration_s": 0.35,
+        "wide_L": 0.8
+      },
+      "unclear": []
+    },
+    "Tell": {
+      "named": {
+        "time_s": 1.25
+      },
+      "unclear": []
+    }
+  },
+  "V4. Last Gate, Castellan Vane": {
+    "Keys": {
+      "named": {
+        "time_s": 0
+      },
+      "unclear": []
+    },
+    "Recovery": {
+      "named": {
+        "duration_s": 0.94
+      },
+      "unclear": []
+    },
+    "Strike": {
+      "named": {
+        "wide_L": 1.5
+      },
+      "unclear": []
+    },
+    "Tell": {
+      "named": {
+        "time_s": 1.45
+      },
+      "unclear": []
+    },
+    "What changes": {
+      "named": {
+        "time_s": 0.2
+      },
+      "unclear": []
+    },
+    "When": {
+      "named": {
+        "to_L": 5
+      },
+      "unclear": []
+    }
+  },
+  "V5. Banner Reversal, Castellan Vane": {
+    "Keys": {
+      "named": {
+        "time_s": 0
+      },
+      "unclear": []
+    },
+    "Recovery": {
+      "named": {
+        "duration_s": 0.96,
+        "time_s": 0.96
+      },
+      "unclear": []
+    },
+    "Strike": {
+      "named": {
+        "angle_deg": 145,
+        "duration_s": 0.4,
+        "time_s": 0.4,
+        "to_L": 2.5
+      },
+      "unclear": []
+    },
+    "Tell": {
+      "named": {
+        "time_s": 1.25
+      },
+      "unclear": []
+    },
+    "When": {
+      "named": {
+        "within_L": 2.5
+      },
+      "unclear": []
+    }
+  },
+  "V6. To the Gate, Castellan Vane": {
+    "Recovery": {
+      "named": {
+        "duration_s": 0.95,
+        "time_s": 0.95
+      },
+      "unclear": []
+    },
+    "Strike": {
+      "named": {
+        "duration_s": 0.35,
+        "time_s": 0.35
+      },
+      "unclear": []
+    },
+    "Tell": {
+      "named": {
+        "radius_L": 0.65,
+        "time_s": 1.1
+      },
+      "unclear": []
+    }
+  },
+  "W1. Antler Rush, The Horned Warden": {
+    "Keys": {
+      "named": {
+        "time_s": 0
+      },
+      "unclear": []
+    },
+    "Recovery": {
+      "named": {
+        "duration_s": 0.86,
+        "time_s": 0.86
+      },
+      "unclear": []
+    },
+    "Strike": {
+      "named": {
+        "deep_L": 0.7
+      },
+      "unclear": []
+    },
+    "Tell": {
+      "named": {
+        "time_s": 1.3
+      },
+      "unclear": []
+    },
+    "When": {
+      "named": {
+        "to_L": 4.5
+      },
+      "unclear": []
+    }
+  },
+  "W2. Crooked Axe, The Horned Warden": {
+    "Keys": {
+      "named": {
+        "time_s": 0
+      },
+      "unclear": []
+    },
+    "Recovery": {
+      "named": {
+        "duration_s": 0.85
+      },
+      "unclear": []
+    },
+    "Strike": {
+      "named": {
+        "duration_s": 0.35,
+        "time_s": 0.35
+      },
+      "unclear": []
+    },
+    "Tell": {
+      "named": {
+        "angle_deg": 100,
+        "time_s": 1.05,
+        "to_L": 2.5
+      },
+      "unclear": []
+    }
+  },
+  "W3. Root Snare, The Horned Warden": {
+    "Keys": {
+      "named": {
+        "time_s": 0.09
+      },
+      "unclear": []
+    },
+    "Recovery": {
+      "named": {
+        "duration_s": 0.86,
+        "time_s": 0.86
+      },
+      "unclear": []
+    },
+    "Strike": {
+      "named": {
+        "duration_s": 0.35
+      },
+      "unclear": []
+    },
+    "Tell": {
+      "named": {
+        "radius_L": 1.25,
+        "time_s": 1.05
+      },
+      "unclear": []
+    }
+  },
+  "W4. Call the Hunt, The Horned Warden": {
+    "Recovery": {
+      "named": {
+        "duration_s": 0.85,
+        "time_s": 0.85
+      },
+      "unclear": []
+    },
+    "Strike": {
+      "named": {
+        "duration_s": 0.4,
+        "time_s": 0.4
+      },
+      "unclear": []
+    },
+    "Tell": {
+      "named": {
+        "radius_L": 0.7,
+        "time_s": 1.1
+      },
+      "unclear": []
+    },
+    "When": {
+      "named": {
+        "radius_L": 5
+      },
+      "unclear": []
+    }
+  },
+  "W5. Cut Down the Trail, The Horned Warden": {
+    "Keys": {
+      "named": {
+        "time_s": 0
+      },
+      "unclear": []
+    },
+    "Recovery": {
+      "named": {
+        "duration_s": 0.85
+      },
+      "unclear": []
+    },
+    "Tell": {
+      "named": {
+        "time_s": 1.3,
+        "to_L": 6,
+        "wide_L": 1.1
+      },
+      "unclear": []
+    }
+  },
+  "W6. Crown in the Oak, The Horned Warden": {
+    "Keys": {
+      "named": {
+        "time_s": 0
+      },
+      "unclear": []
+    },
+    "Recovery": {
+      "named": {
+        "duration_s": 0.72
+      },
+      "unclear": []
+    },
+    "Strike": {
+      "named": {
+        "deep_L": 0.7
+      },
+      "unclear": []
+    },
+    "Tell": {
+      "named": {
+        "time_s": 1.5
+      },
+      "unclear": []
+    },
+    "When": {
+      "named": {
+        "radius_L": 0.65,
+        "to_L": 4.8
+      },
+      "unclear": []
+    }
+  },
+  "What is UNKNOWN and awaits play-review testing": {
+    "Final play-review tuning of Level 6 veteran-trim follow-up timings, breakable Chime-Staff durability and LA7/LA8 phone-width contrast": {
+      "named": {
+        "time_s": 1.4
+      },
+      "unclear": []
+    },
+    "How near the rider must ride to break the planted Chime-Staff": {
+      "named": {
+        "angle_deg": 120,
+        "within_L": 1.22
+      },
+      "unclear": []
+    }
+  },
+  "X-Cleave Finish, Dread Champion": {
+    "Changes": {
+      "named": {
+        "radius_L": 1.1
+      },
+      "unclear": [
+        "over_s"
+      ]
+    },
+    "Recovery": {
+      "named": {
+        "duration_s": 0.8,
+        "time_s": 0.8
+      },
+      "unclear": []
+    },
+    "Rider answer": {
+      "named": {
+        "time_s": 0.8
+      },
+      "unclear": []
+    },
+    "Strike": {
+      "named": {
+        "angle_deg": 65,
+        "duration_s": 0.16,
+        "time_s": 0.16
+      },
+      "unclear": []
+    },
+    "When": {
+      "named": {
+        "cooldown_s": 3.6,
+        "time_s": 3.6
+      },
+      "unclear": [
+        "inside_L"
+      ]
+    }
+  }
+}
