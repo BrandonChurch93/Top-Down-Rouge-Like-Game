@@ -1,5 +1,36 @@
 # Report of core_math_builder (newest on top)
 
+## SOUND 11 (on T30; the attacks the rules now send are held to the pairing's names), Dec 3, 2026, Mountain Time
+
+Branch `agent/sound`, holds main d2f4fe5b (T30, which holds SOUND 10 and DV20), merged 9:13 AM MT (3375d7e3, with
+the trailer). Changed since SOUND 10 (58534f90): `tests/sound/count.test.ts` and the remade
+`src/sound/pairing-ahead.json`. src/data/MANIFEST.json not moved by me. ElevenLabs: 0 calls; no sound file; nothing plays.
+
+### What changed
+
+- T30's rules send `attackBeat`, `weaponFired`, `statusLaid` in the first level's ride (SOUND 9 measured none on T29).
+  New in the two rides of tests/sound/count.test.ts: every attack a beat carries (its body and its attack) is one
+  some line of the pairing names. MEASURED: the scripted ride, 109 beats of 4 attacks; the every-tick ride, 290
+  beats of 5 attacks (Boar Raider `Hook`; Gargoyle Hound `Cut-in`; Ironclad Captain `Heavy Cleave`, `Rally`,
+  `Shield-Wall Rally`); 0 unknown. So SOUND 9's UNKNOWN is MEASURED for these 5 attacks of 3 bodies, and stays
+  UNKNOWN for every other (no giant's, boss's or lord's beat is in a ride of the first level).
+- MEASURED by a scratch test (deleted): of the signals of those beats, every `tell` and `strike` has a cue; the
+  `recovery` beats have none (no row of SOUND.md sounds at a regular's recovery).
+- `pairing-ahead.json` remade on T30's data (DV20): 30 cues ahead (A059, L032, L033, E064, E065 and 25 of the
+  bosses' B rows); the 34 the view holds by now (17 stages, 16 gates, E066) are out of the file.
+
+### MEASURED on the tree of this head (9:16 to 9:17 AM MT), focused, niced
+
+- `npx tsc --noEmit`: exit 0, no line.
+- `npx vitest run tests/sound tests/engine-math.test.ts tests/no-clock.test.ts`: 8 files, 82 passed, 0 failed.
+  Printed: 1,356 cues; 30 ahead; 924 lines of attackBeat, 0 strange; 72 bosses, 514 lines, 0 not owned; 1,275 cues
+  of the rules, 81 waiting (app 61, scene 20); rides: 2,425 events, 56 cues fired; 6,429 events, 59 cues fired; no
+  loop left sounding.
+- `npm run build`: exit 0; dist 2,708 files, 69,380,781 bytes.
+- The whole `npm test` on this head: NOT run.
+
+### PICKS: 27 marked, none new. NOT DONE: as in SOUND 9; ends.ts and triggers.ts do not read the data's views yet.
+
 ## SOUND 10 (on T29; the hole of SOUND 9's proof closed: a boss's line names only an attack that boss owns), Dec 3, 2026, Mountain Time
 
 Branch `agent/sound`, holds main 7fcf9876 (T29). Changed since SOUND 9 (2c8c2d62): `tests/sound/gen/pairing-gen.ts`,
