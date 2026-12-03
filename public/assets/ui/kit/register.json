@@ -22,6 +22,8 @@
     "assets-src/ui-kit/original/key.square.cap.webp": "8f02b006a1b98cc822093e62f2a92f97f9e4c3ca49387c8fb09b9eb86fbeb1c6",
     "assets-src/ui-kit/original/node.badge.badge.webp": "8e50a8774c3e5c3a1c5b92cbb52035a47376eae18b46adff8af70c5178c4e534",
     "assets-src/ui-kit/original/panel.frame.frame.webp": "cd916398007f19a315fabf406e53eadab5325bcd17e2acf999906d15eb730eb4",
+    "assets-src/ui-kit/original/pips.square_empty.webp": "a6aa3e6e953e5dec5ada7141a53a6c9655f894e18e9fbe3f3ae66e97c7c133bb",
+    "assets-src/ui-kit/original/pips.square_filled.webp": "98fee41bd5a1440af3ad500a262f75b810163d872a3a71e688b4839987ebc563",
     "assets-src/ui-kit/original/pips.star_filled.png": "229ca9db55756bebbe6888c19e03ecd61c9071064fe8ba10fade31b20986f068",
     "assets-src/ui-kit/original/plate.stat.plate.webp": "86ccf18ef4c1219687b8850253dc7665d45fb939c51b65831b87278cff3517ba",
     "assets-src/ui-kit/original/redraw/bar.boss.track.track.png": "43a6c26b76bb40e6351c451f73b636985180ee54a18decb309d612c808a68b28",
@@ -55,6 +57,8 @@
     "assets-src/ui-kit/original/redraw/pill.pale.pill.png": "1b96b0eec8c4dc39269cd8d784d79c67de2ccde4db955d25d2d1b7ca131d7674",
     "assets-src/ui-kit/original/redraw/pips.diamond.empty.png": "789b46a550160ded95fa0438853987d33d83a545386b5c2748ae4ca1b4e556a0",
     "assets-src/ui-kit/original/redraw/pips.diamond.filled.png": "49d38173f33a2a25ab54a4ba272c9dc30d3f9d4fb8899a725487ff7440152037",
+    "assets-src/ui-kit/original/redraw/pips.dot.empty.png": "b6d9cd5fc38badf53e9cea568815e98dcc80f8b479d7901086097c1bb4987afa",
+    "assets-src/ui-kit/original/redraw/pips.dot.filled.png": "986184203d0f95bf3563c342b924cc9ab562010c089493aecbc1b85e23f5aebe",
     "assets-src/ui-kit/original/redraw/plate.boss_name.png": "dedeb7453e81915b0cf3b746db0e59508129e53b07226b28abf70e79d18828c8",
     "assets-src/ui-kit/original/redraw/plate.level.plate.png": "ff9f0e3e66475e79857b92b17df0dd2dcde856be6bdf3f951cdca9aca8705f45",
     "assets-src/ui-kit/original/redraw/plate.note.plate.png": "26414d86bddca89fc6db9e5d09f166b46600a3c86da384dccb0d031bd5f724cf",
@@ -1263,6 +1267,10 @@
       "states": {
         "diamond empty": "pips.diamond.empty",
         "diamond filled": "pips.diamond.filled",
+        "dot empty": "pips.dot.empty",
+        "dot filled": "pips.dot.filled",
+        "square empty": "pips.square.empty",
+        "square filled": "pips.square.filled",
         "star filled": "pips.star.filled"
       },
       "default_state": "diamond filled",
@@ -1304,6 +1312,70 @@
       "kind": "piece",
       "status": "not judged",
       "from": "assets-src/ui-kit/original/redraw/pips.diamond.filled.png"
+    },
+    "pips.dot.empty": {
+      "file": "kit/pips.dot.empty.png",
+      "size": [
+        61,
+        63
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 61,
+        "h": 63
+      },
+      "kind": "piece",
+      "status": "not judged",
+      "from": "assets-src/ui-kit/original/redraw/pips.dot.empty.png"
+    },
+    "pips.dot.filled": {
+      "file": "kit/pips.dot.filled.png",
+      "size": [
+        61,
+        63
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 61,
+        "h": 63
+      },
+      "kind": "piece",
+      "status": "not judged",
+      "from": "assets-src/ui-kit/original/redraw/pips.dot.filled.png"
+    },
+    "pips.square.empty": {
+      "file": "kit/pips.square.empty.webp",
+      "size": [
+        236,
+        239
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 236,
+        "h": 239
+      },
+      "kind": "piece",
+      "status": "passed",
+      "from": "assets-src/ui-kit/original/pips.square_empty.webp"
+    },
+    "pips.square.filled": {
+      "file": "kit/pips.square.filled.webp",
+      "size": [
+        236,
+        238
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 236,
+        "h": 238
+      },
+      "kind": "piece",
+      "status": "passed",
+      "from": "assets-src/ui-kit/original/pips.square_filled.webp"
     },
     "pips.star.filled": {
       "file": "kit/pips.star.filled.png",

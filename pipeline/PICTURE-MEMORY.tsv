@@ -49,6 +49,10 @@ base	assets/ui/kit/pill.dark.riveted.png	821	156	512304
 base	assets/ui/kit/pill.pale.png	206	54	44496
 base	assets/ui/kit/pips.diamond.empty.png	60	63	15120
 base	assets/ui/kit/pips.diamond.filled.png	60	63	15120
+base	assets/ui/kit/pips.dot.empty.png	61	63	15372
+base	assets/ui/kit/pips.dot.filled.png	61	63	15372
+base	assets/ui/kit/pips.square.empty.webp	236	239	225616
+base	assets/ui/kit/pips.square.filled.webp	236	238	224672
 base	assets/ui/kit/pips.star.filled.png	256	241	246784
 base	assets/ui/kit/plate.boss_name.png	1809	159	1150524
 base	assets/ui/kit/plate.level.png	407	58	94424
@@ -69,7 +73,7 @@ base	assets/ui/kit/timer.flourish.png	200	99	79200
 base	assets/ui/kit/well.art.chosen.png	564	540	1218240
 base	assets/ui/kit/well.art.locked.png	564	540	1218240
 base	assets/ui/kit/well.art.png	564	540	1218240
-# sum	base	64 files	67.8 MB
+# sum	base	68 files	68.3 MB
 # sum	LA1	2 files	71.2 MB
 # sum	LA2	0 files	0.0 MB
 # sum	LA3	0 files	0.0 MB
@@ -78,4 +82,4 @@ base	assets/ui/kit/well.art.png	564	540	1218240
 # sum	LA6	0 files	0.0 MB
 # sum	LA7	0 files	0.0 MB
 # sum	LA8	0 files	0.0 MB
-# peak	the base and LA1	139.1 MB	of 300 MB
+# peak	the base and LA1	139.6 MB	of 300 MB
