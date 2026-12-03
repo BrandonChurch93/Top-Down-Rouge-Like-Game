@@ -2,7 +2,7 @@
 // owed-count rule, the caps and the toughness conversion, the spawn places, the elite slots, the events, the
 // withdrawal and the return of the elites. It never imports the enemies' folder: it calls
 // ctx.modules.enemies.spawn and reads bodies by their data ids.
-import { enemyById } from '../contract/index';
+import { addHazard, enemyById } from '../contract/index';
 import type { Ctx, DataId, DirectorModule, Enemy, EnemyForm, JsonObject, LevelData, State, Vec } from '../contract/index';
 import { baseHp, bodyRadius, budgetAt, eliteSlots, hpGrowth, inClearWindow, minutePlan, owedCounts, owedSlot, taughtBodies } from './plan-of-level';
 import type { MinutePlan } from './plan-of-level';
@@ -30,6 +30,17 @@ interface Pending extends JsonObject {
   x: number;
   y: number;
   angle: number;
+  /** The ambush: how far from that centre its bodies land. */
+  d: number;
+  /** The ids of the hazards that mark its warning on the ground. */
+  marks: number[];
+}
+
+/** What an elite left with, beside its health (ENEMIES-bosses.md l.71): its timers, and where it stood in the view. */
+interface Kept extends JsonObject {
+  left: JsonObject['x'];
+  rx: number;
+  ry: number;
 }
 
 /** The director's own bag (state.director.own). */
@@ -54,6 +65,10 @@ interface Own {
   pending: Pending[];
   /** The health the cap's stopped budget has turned into so far. */
   toughness: number;
+  /** What each held elite left with, in the order of state.director.heldElites. */
+  kept: Kept[];
+  /** The last ring that landed: its tick and the bearing of its open gap. The enemies read it (a stand-in). */
+  gap: { tick: number; x: number; y: number };
 }
 
 const ownOf = (state: State): Own => state.director.own as unknown as Own;
@@ -116,6 +131,75 @@ function edgePoint(state: State, angle: number, out: number): Vec {
   return { x: state.view.x + cx * t, y: state.view.y + cy * t };
 }
 
+/**
+ * The place on the spawn edge nearest a place given from the view's centre: through the nearer pair of edges,
+ * the whole body `out` past it.
+ */
+function nearestEdge(state: State, rx: number, ry: number, out: number): Vec {
+  const hx = state.view.w / 2;
+  const hy = state.view.h / 2;
+  const cx = Math.min(Math.max(rx, -hx - out), hx + out);
+  const cy = Math.min(Math.max(ry, -hy - out), hy + out);
+  const right = rx > 0 || (rx === 0 && state.rider.facing > 0);
+  // Inside the view the nearer edge is the one with less ground left to it.
+  if (hx - Math.abs(rx) <= hy - Math.abs(ry)) return { x: state.view.x + (right ? hx + out : -hx - out), y: state.view.y + cy };
+  return { x: state.view.x + cx, y: state.view.y + (ry > 0 ? hy + out : -hy - out) };
+}
+
+/** Drop the events that wait for their landing, and their marks with them. */
+function dropPending(state: State): void {
+  const own = ownOf(state);
+  for (const p of own.pending) {
+    for (const h of state.hazards) if (p.marks.includes(h.id)) h.phase = 'spent';
+  }
+  own.pending = [];
+}
+
+/** How far from the view's centre a place must lie for a body of this radius to be off screen in every bearing. */
+function reachOf(state: State, ctx: Ctx, r: number): number {
+  return Math.sqrt(state.view.w * state.view.w + state.view.h * state.view.h) / 2 + ctx.data.number('spawn_ring_margin_L') + r;
+}
+
+/** Where the bodies of an ambush land: round the place the rider stood at the warning. */
+function ambushPlace(p: Pending, i: number): Vec {
+  const a = p.angle + (2 * Math.PI * i) / p.size;
+  return { x: p.x + Math.cos(a) * p.d, y: p.y + Math.sin(a) * p.d };
+}
+
+/**
+ * The ground marks of an event's warning (BALANCE.md l.325 to l.327): hazards in their tell that never go
+ * live (liveAt and endAt are the landing tick) and deal nothing (own.raw 0). The stampede: its lane across the
+ * screen, stampede_lane_wide_L wide. The ring: where it lands round the rider, with the bearing and the width
+ * of its open gap in `own`. The ambush: a landing ring at each place a body lands.
+ */
+function markEvent(state: State, ctx: Ctx, p: Pending): void {
+  const data = ctx.data;
+  const r = bodyRadius(data, p.hpClass, 'event');
+  const reach = reachOf(state, ctx, r);
+  const mark = (attack: string, shape: Parameters<typeof addHazard>[1]['shape'], more: JsonObject): void => {
+    const h = addHazard(state, {
+      ownerId: -1, owner: 'enemies', attack, class: 'Graze', phase: 'tell', shape, liveAt: p.at, endAt: p.at, once: false,
+      own: { raw: 0, event: p.kind, ...more },
+    });
+    p.marks.push(h.id);
+  };
+  if (p.kind === 'stampede') {
+    const cx = Math.cos(p.angle);
+    const cy = Math.sin(p.angle);
+    const dx = p.x - state.view.x;
+    const dy = p.y - state.view.y;
+    const half = reach + Math.sqrt(dx * dx + dy * dy);
+    mark('Stampede lane', { kind: 'capsule', x0: p.x - cx * half, y0: p.y - cy * half, x1: p.x + cx * half, y1: p.y + cy * half, r: stampedeLaneWidthL() / 2 }, { dir: p.angle });
+  } else if (p.kind === 'ring') {
+    mark('Ring', { kind: 'ring', x: state.rider.pos.x, y: state.rider.pos.y, rInner: reach - r, rOuter: reach + r }, { gapDir: p.angle, gapL: data.number('ev_ring_gap_L') });
+  } else {
+    for (let i = 0; i < p.size; i++) {
+      const at = ambushPlace(p, i);
+      mark('Landing ring', { kind: 'circle', x: at.x, y: at.y, r }, {});
+    }
+  }
+}
+
 function request(state: State, ctx: Ctx, body: DataId, form: EnemyForm, pos: Vec, slot: number, hp: number | null = null, hpMult: number | null = null): Enemy {
   const mult = hpMult ?? hpGrowth(ctx.data, levelOf(state, ctx), waveS(state, ctx));
   return ctx.modules.enemies.spawn(state, ctx, { body, form, pos, hpMult: mult, hp, slot });
@@ -162,16 +246,26 @@ function runEvents(state: State, ctx: Ctx, level: LevelData): void {
     const fodder = taught.find((b) => b.hpClass === 'Fodder') ?? taught[0]!;
     const light = taught.find((b) => b.hpClass === 'Light') ?? taught[0]!;
     const body = kind === 'ring' ? fodder : kind === 'ambush' ? light : [fodder, light][stream.int(2)]!;
-    own.pending.push({
+    const pending: Pending = {
       kind, at: tick + ctx.ticks(data.number(`ev_${kind}_warn_s`)), size, body: body.id, hpClass: body.hpClass,
       x: state.rider.pos.x, y: state.rider.pos.y, angle: stream.next() * 2 * Math.PI,
-    });
+      // PICK (BALANCE.md l.327, "a group lands near the knight"): the plan gives no distance; the places lie on
+      // a circle round where the rider stood at the warning, as far as he rides in the warning's time.
+      d: data.number('ev_ambush_warn_s') * state.build.derived.mountSpeed, marks: [],
+    };
+    markEvent(state, ctx, pending);
+    own.pending.push(pending);
     // PICK (BALANCE.md l.325): the stampede comes "about" every ev_stampede_every_s; it is taken as written.
     own.next[kind] = own.next[kind]! + data.number(`ev_${kind}_every_s`);
     own.lastEvent = state.clock.wave;
     ctx.emit({ type: 'eventStarted', kind });
   }
 
+  // The ring lands round the rider where he then is: its mark goes with him until it lands.
+  for (const p of own.pending) {
+    if (p.kind !== 'ring') continue;
+    for (const h of state.hazards) if (p.marks.includes(h.id) && h.shape.kind === 'ring') h.shape = { ...h.shape, x: state.rider.pos.x, y: state.rider.pos.y };
+  }
   const landing = own.pending.filter((p) => p.at <= tick);
   if (landing.length === 0) return;
   own.pending = own.pending.filter((p) => p.at > tick);
@@ -184,10 +278,12 @@ function land(state: State, ctx: Ctx, p: Pending): void {
   const room = Math.max(0, state.meta.capRow.event - bodies(state).length);
   const size = Math.min(p.size, room);
   const r = bodyRadius(data, p.hpClass, 'event');
-  const out = data.number('spawn_ring_margin_L') + r;
-  const reach = Math.hypot(state.view.w, state.view.h) / 2 + out;
+  const reach = reachOf(state, ctx, r);
   const cx = Math.cos(p.angle);
   const cy = Math.sin(p.angle);
+  // The ring's gap stays open as it closes (BALANCE.md l.326): the enemies keep its bodies out of the gap's
+  // lane. A stand-in (SpawnRequest holds no such word): they read the landing tick and the bearing here.
+  if (p.kind === 'ring') ownOf(state).gap = { tick: state.clock.tick, x: cx, y: cy };
   for (let i = 0; i < size; i++) {
     let pos: Vec;
     if (p.kind === 'stampede') {
@@ -204,11 +300,8 @@ function land(state: State, ctx: Ctx, p: Pending): void {
       const a = p.angle + gap / 2 + ((2 * Math.PI - gap) * (i + 1 / 2)) / size;
       pos = { x: state.rider.pos.x + Math.cos(a) * reach, y: state.rider.pos.y + Math.sin(a) * reach };
     } else {
-      // PICK (BALANCE.md l.327, "a group lands near the knight"): the plan gives no distance; the places lie on
-      // a circle round where the rider stood at the warning, as far as he rides in the warning's time.
-      const d = data.number('ev_ambush_warn_s') * state.build.derived.mountSpeed;
-      const a = p.angle + (2 * Math.PI * i) / size;
-      pos = { x: p.x + Math.cos(a) * d, y: p.y + Math.sin(a) * d };
+      // Where its landing rings showed: the places of the whole group, though the cap may land fewer.
+      pos = ambushPlace(p, i);
     }
     const e = request(state, ctx, p.body, 'event', pos, -1);
     // A stand-in: SpawnRequest holds no heading. The director gives a stampede body its heading as its
@@ -276,7 +369,7 @@ export const director: DirectorModule = {
     for (const kind of EVENT_KINDS) next[kind] = data.number(`ev_${kind}_first_s`);
     const own: Own = {
       acc: 0, minute: -1, arrivals: [], lessonUntil: 0, elites: [], queue: [], resumeAt: 0, returnAt: 0,
-      next, lastEvent: -1, pending: [], toughness: 0,
+      next, lastEvent: -1, pending: [], toughness: 0, kept: [], gap: { tick: -1, x: 0, y: 0 },
     };
     state.director.own = own as unknown as JsonObject;
   },
@@ -302,7 +395,7 @@ export const director: DirectorModule = {
     }
     // During a boss warning and a fight the spawn queue stands (ENEMIES-behaviours.md l.697).
     if (state.clock.held !== 'none' || state.due.bossWarning !== null) {
-      own.pending = [];
+      dropPending(state);
       return;
     }
 
@@ -319,10 +412,17 @@ export const director: DirectorModule = {
     const now = waveS(state, ctx);
     if (state.director.heldElites.length > 0 && tick >= own.returnAt) {
       const held = state.director.heldElites.shift()!;
+      const kept = own.kept.shift();
       const def = eliteSlots(data, level)[held.slot]!;
       makeRoom(state, ctx);
       const base = baseHp(data, def.hpClass, def.form);
-      const e = request(state, ctx, held.body, def.form, spawnPlace(state, ctx, bodyRadius(data, def.hpClass, def.form)), held.slot, held.hp, held.maxHp / base);
+      const radius = bodyRadius(data, def.hpClass, def.form);
+      // Through the screen edge nearest where it left (ENEMIES-bosses.md l.71); the open field has no blocked edge.
+      const place = kept ? nearestEdge(state, kept.rx, kept.ry, data.number('spawn_ring_margin_L') + radius) : spawnPlace(state, ctx, radius);
+      const e = request(state, ctx, held.body, def.form, place, held.slot, held.hp, held.maxHp / base);
+      // A stand-in (SpawnRequest holds no timers): the timers the body left with are handed back in its own
+      // bag, as the enemies wrote them; the director does not read them.
+      if (kept && kept.left !== undefined) e.ai['left'] = kept.left;
       own.elites.push({ id: e.id, slot: held.slot });
       own.returnAt = tick + ctx.ticks(data.number('elite_return_gap_s'));
       ctx.emit({ type: 'eliteReturned', id: e.id, body: e.body, hp: e.hp });
@@ -342,12 +442,18 @@ export const director: DirectorModule = {
     for (const x of own.elites) {
       const e = enemyById(state, x.id);
       if (!e || e.gone) continue;
+      // In step with heldElites: a list another module emptied (the level's end) leaves nothing kept.
+      if (state.director.heldElites.length === 0) own.kept = [];
       state.director.heldElites.push({ body: e.body, hp: e.hp, maxHp: e.maxHp, slot: x.slot });
       ctx.emit({ type: 'eliteWithdrawn', id: e.id, body: e.body, hp: e.hp });
+      const rx = e.pos.x - state.view.x;
+      const ry = e.pos.y - state.view.y;
       ctx.modules.enemies.remove(state, ctx, e.id, 'withdrawn');
+      // The enemies leave the timers of a withdrawn body in its own bag (`left`): kept as they are.
+      own.kept.push({ left: e.ai['left'], rx, ry });
     }
     own.elites = [];
-    own.pending = [];
+    dropPending(state);
   },
 
   resume(state: State, ctx: Ctx): void {

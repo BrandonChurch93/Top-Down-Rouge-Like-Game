@@ -44,6 +44,12 @@ interface Ai {
   lane: number;
   /** 1 while the crowd holds the body (the separation pushed it at the cap's full rate on the last tick). */
   wait: number;
+  /** 1 for a body of a ring: it stays out of the ring's open gap, whose bearing from the rider is gx, gy. */
+  gap: number;
+  gx: number;
+  gy: number;
+  /** The ticks left of each card's cooldown when an elite withdrew; given back to the body that returns. */
+  left: number[];
 }
 
 const aiOf = (e: Enemy): Ai => e.ai as unknown as Ai;
@@ -148,8 +154,11 @@ function goal(state: State, e: Enemy, def: BodyDef): Vec {
   const hx = speed > 0 ? v.x / speed : rider.facing;
   const hy = speed > 0 ? v.y / speed : 0;
   const off = planNumber('flanker_side_offset_L') * aiOf(e).side;
-  const lead = leadPoint(state);
-  return { x: lead.x - hy * off, y: lead.y + hx * off };
+  // PICK (ENEMIES-behaviours.md l.125, "within 1.70 L seek the attack or continue at Run toward that side"):
+  // inside flank_near_L the body heads for its side of the rider himself; outside it, for its side of the
+  // lead point, to cut the riding line off.
+  const to = dist(e.pos, rider.pos) <= planNumber('flank_near_L') ? rider.pos : leadPoint(state);
+  return { x: to.x - hy * off, y: to.y + hx * off };
 }
 
 function startTell(state: State, ctx: Ctx, e: Enemy, def: BodyDef, at: number, dx: number, dy: number): void {
@@ -245,6 +254,21 @@ function think(state: State, ctx: Ctx, e: Enemy, def: BodyDef, active: Map<strin
     ai.lane = 1;
     ai.fx = e.vel.x / len;
     ai.fy = e.vel.y / len;
+  } else if (e.form === 'event' && tick === e.spawnTick) {
+    // A stand-in of the same kind: the director notes the tick a ring landed and the bearing of its open gap
+    // in its own bag; a body of that landing keeps out of the gap (BALANCE.md l.326, "a 2 L gap always open").
+    const gap = state.director.own['gap'] as { tick: number; x: number; y: number } | undefined;
+    if (gap && gap.tick === tick) {
+      ai.gap = 1;
+      ai.gx = gap.x;
+      ai.gy = gap.y;
+    }
+  }
+  // An elite that returns takes up the cooldowns it left with (ENEMIES-bosses.md l.71): the director hands
+  // the remainders back in this bag on the tick it spawns the body.
+  if (ai.left.length > 0) {
+    if (tick === e.spawnTick) ai.cds = ai.cds.map((c, i) => Math.max(c, tick + (ai.left[i] ?? 0)));
+    ai.left = [];
   }
 
   // A stand-in the weapons and the enemies agreed on (the contract holds no push): a weapon leaves the asked
@@ -422,6 +446,28 @@ function separate(ctx: Ctx, bodies: Enemy[]): void {
   }
 }
 
+/**
+ * A ring's gap (BALANCE.md l.326): a lane ev_ring_gap_L wide from the rider out along the gap's bearing stays
+ * free of the ring's bodies as the ring closes. A body in pursuit that stands in it is set at its nearer side.
+ */
+function holdGap(state: State, ctx: Ctx, bodies: Enemy[]): void {
+  const half = ctx.data.number('ev_ring_gap_L') / 2;
+  const rider = state.rider.pos;
+  for (const e of bodies) {
+    const ai = aiOf(e);
+    if (ai.gap !== 1 || ai.st !== 'move') continue;
+    const rx = e.pos.x - rider.x;
+    const ry = e.pos.y - rider.y;
+    if (rx * ai.gx + ry * ai.gy <= 0) continue;
+    const lat = ry * ai.gx - rx * ai.gy;
+    const need = half + e.radius;
+    if (lat >= need || lat <= -need) continue;
+    // On the very middle the body's own side decides: the sign of a zero is never read.
+    const shift = (lat > 0 || (lat === 0 && ai.side > 0) ? need : -need) - lat;
+    e.pos = { x: e.pos.x - ai.gy * shift, y: e.pos.y + ai.gx * shift };
+  }
+}
+
 function leave(state: State, e: Enemy): void {
   e.gone = true;
   e.targetable = false;
@@ -454,6 +500,7 @@ export const enemies: EnemiesModule = {
     });
     mine.forEach((e, i) => think(state, ctx, e, defs[i]!, active));
     separate(ctx, mine);
+    holdGap(state, ctx, mine);
   },
 
   cleanUp(state: State, ctx: Ctx): void {
@@ -500,7 +547,7 @@ export const enemies: EnemiesModule = {
       // PICK (ENEMIES-behaviours.md l.125): "alternating members by arrival order": the side follows the
       // body's id, which rises in arrival order.
       side: id % 2 === 0 ? 1 : -1,
-      slot: request.slot, far: -1, hz: -1, rallyUntil: 0, rallyBy: -1, rallyHit: 0, lane: 0, wait: 0,
+      slot: request.slot, far: -1, hz: -1, rallyUntil: 0, rallyBy: -1, rallyHit: 0, lane: 0, wait: 0, gap: 0, gx: 0, gy: 0, left: [],
     };
     const e = addEnemy(state, {
       body: request.body, role: def.role, hpClass: def.hpClass, form: request.form, owner: 'enemies',
@@ -562,6 +609,9 @@ export const enemies: EnemiesModule = {
   remove(state: State, ctx: Ctx, enemyId: number, how: RemoveHow): void {
     const e = enemyById(state, enemyId);
     if (!e || e.gone) return;
+    // An elite withdrawn keeps its attack timers (ENEMIES-bosses.md l.71): what is left of each cooldown stays
+    // in its bag for the one who holds it; an attack under way is dropped.
+    if (how === 'withdrawn') aiOf(e).left = aiOf(e).cds.map((c) => Math.max(0, c - state.clock.tick));
     leave(state, e);
     // Ruling O14: at a boss warning a body on screen leaves its gems and coins where it fell, with no credit
     // of a kill. Every other way leaves nothing.
