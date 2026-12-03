@@ -3,11 +3,11 @@
 import { catalogue, proseNumber, settingNumber, settingNumbers, settingWord } from '../../data/index';
 import styles from '../../data/ui/styles.json';
 import { CAP_ROW_NAMES } from '../../sim/contract/index';
-import type { DamageClass, EnemyForm } from '../../sim/contract/index';
+import type { DamageClass, EnemyForm, SolidClass } from '../../sim/contract/index';
 
 /** The kinds, in no order of drawing (the model sets the order). Each has one row in the draw table (table.ts). */
 export const ITEM_KINDS = [
-  'ground', 'prop', 'arena', 'warning', 'hazard', 'gem', 'coin', 'pickup', 'chest', 'enemy', 'rider',
+  'ground', 'solid', 'prop', 'arena', 'warning', 'hazard', 'gem', 'coin', 'pickup', 'chest', 'enemy', 'rider',
   'shot', 'trace', 'spark', 'burst', 'ring', 'number',
 ] as const;
 export type ItemKind = (typeof ITEM_KINDS)[number];
@@ -189,6 +189,9 @@ export function eliteGoing(): { haltS: number; speedLs: number; lastS: number } 
 /** The forms whose health the scene marks over the body (the boss bar itself is the screens'). */
 export const FORMS_WITH_HEALTH: readonly EnemyForm[] = ['elite', 'namedElite', 'giant', 'boss'];
 
+/** Every class of a solid prop of the contract. The draw table has a row for each (table.ts, SOLID_ROW). */
+export const SOLID_CLASSES = ['small', 'medium', 'long'] as const satisfies readonly SolidClass[];
+
 export const DAMAGE_CLASSES = ['Graze', 'Hit', 'Heavy', 'Crushing'] as const satisfies readonly DamageClass[];
 
 /** The four shapes of the contract. */
@@ -313,7 +316,7 @@ export const BOSS_HIT_FORMS: readonly EnemyForm[] = ['boss', 'giant'];
 /** What the scene knows of a hit: the event's crit, the form of the weapon that dealt it, the body it landed on. */
 export interface HitFacts {
   crit: boolean;
-  /** The hit was a Smite's (the event's `smite`). */
+  /** The hit was a Smite's: the event's `smite` (src/sim/contract/events.ts, enemyHit; absent is no). */
   smite: boolean;
   /** The form of the weapon in the build ('base', 'evolved', 'fusion'), or null for a hit of no weapon of the build. */
   weaponForm: string | null;
@@ -329,23 +332,12 @@ export interface HitFacts {
  * that take the big face are the same (the manager's check of Dec 2, 2026, 10:43 PM MT, B7). A crit; a hit
  * of a weapon past its base form; a boss hit, which is a hit on a boss's, a giant's or a lord's body: a body
  * of the forms above, or the fight's own body whatever its form. A Smite hit is one the event says is a
- * Smite's (hitWords).
+ * Smite's (enemyHit.smite).
  */
 export function isBigHit(h: HitFacts): boolean {
   if (h.crit || h.smite) return true;
   if (h.weaponForm !== null && h.weaponForm !== 'base') return true;
   return h.fightsBody || (h.bodyForm !== null && BOSS_HIT_FORMS.includes(h.bodyForm));
-}
-
-/**
- * The two words the contract's second revision adds to the event enemyHit (src/sim/contract/events.ts, the
- * contract agent's mail of Dec 2, 2026, 11:02 PM MT): `smite`, true for a Smite's hit, and `guarded`, true
- * for a hit a guard halved. They are read by their names, so that the scene holds with the event as it is
- * on main today, which has neither, and with the revision; a hit that carries neither is neither.
- */
-export function hitWords(event: object): { smite: boolean; guarded: boolean } {
-  const words = event as { smite?: unknown; guarded?: unknown };
-  return { smite: words.smite === true, guarded: words.guarded === true };
 }
 
 /** The look of the spark of a hit a guard halved (model.ts and table.ts): the shield's, in place of the plain one. */

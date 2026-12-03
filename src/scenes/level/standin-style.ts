@@ -59,6 +59,10 @@ export const COLOUR = {
   crate: 0x8a6a42,
   crateDark: 0x5a4226,
   barrel: 0x7a5236,
+  // The solid props: stone, warm and pale, apart from every body and from the crates' wood.
+  solid: 0x8c8474,
+  solidTop: 0xb3ab95,
+  solidRim: 0x2e2a22,
   // Marks of the scene's own.
   weapon: [0xffffff, 0xffe08a, 0xff9d5c, 0x9ad7ff, 0xc9a7ff, 0x9dffb0],
   spark: 0xffffff,
@@ -131,6 +135,11 @@ export const RATIO = {
   formRing: 1.35,
   formRingOuter: 1.6,
   spike: 0.45,
+  /** A solid prop: its dark rim's share of its radius, its pale top's share, how far up the top lies, its shadow's drop. */
+  solidRim: 0.12,
+  solidTop: 0.62,
+  solidLift: 0.18,
+  solidShadow: 0.22,
   /** The two points of an elite's going, ahead of him: how far, in the form ring's radius, and how large, in his own. */
   leavingNear: 1.45,
   leavingFar: 2.05,
