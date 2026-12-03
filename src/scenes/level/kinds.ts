@@ -30,6 +30,8 @@ export const FLAG = {
   set: 128,
   /** The rider at zero health or under. */
   down: 256,
+  /** An elite going off at a boss's warning (eliteGoing): no health mark, and the gold cue of his going. */
+  leaving: 1024,
 } as const;
 
 /**
@@ -161,6 +163,28 @@ export function bodyLook(body: string): BodyLook {
 
 /** Every form of the contract. The draw table has a mark for each (table.ts, FORM_MARK). */
 export const ENEMY_FORMS = ['regular', 'elite', 'namedElite', 'giant', 'boss', 'helper', 'event'] as const satisfies readonly EnemyForm[];
+
+/** The forms of an elite: the bodies that go off at a boss's warning (eliteGoing). */
+export const ELITE_FORMS: readonly EnemyForm[] = ['elite', 'namedElite'];
+
+/**
+ * The going of an elite at a boss's warning, in the scene alone: the rules take him off the field at the
+ * warning's first tick (the event eliteWithdrawn) and keep his health; the scene draws him from his last
+ * place to the nearest edge. No rule reads any of it (the lead's ruling of Dec 2, 2026, 11:06 PM MT).
+ * game-plan/ENEMIES-elites.md l.19: "The instant a boss or lord `boss_warning_s` 3.00 s warning begins ...
+ * every living elite halts ... and withdraws cleanly off the nearest edge with a gold departure cue". The
+ * line gives no length of the halt, no speed and no end, so each of the three is picked here.
+ * PICK (ENEMIES-elites.md l.19, "halts"): he stands for `arrival_grace_s`, the grace his arrival has.
+ * PICK (ENEMIES-elites.md l.19, "withdraws"): he goes at the Run class, `speed_run` of the riding speed.
+ * PICK (ENEMIES-elites.md l.19, "the instant ... warning begins"): he is off by the end of `boss_warning_s`.
+ */
+export function eliteGoing(): { haltS: number; speedLs: number; lastS: number } {
+  return {
+    haltS: settingNumber('arrival_grace_s'),
+    speedLs: settingNumber('speed_run') * settingNumber('knight_ride_speed_L_s'),
+    lastS: settingNumber('boss_warning_s'),
+  };
+}
 
 /** The forms whose health the scene marks over the body (the boss bar itself is the screens'). */
 export const FORMS_WITH_HEALTH: readonly EnemyForm[] = ['elite', 'namedElite', 'giant', 'boss'];

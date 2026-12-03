@@ -131,6 +131,10 @@ export const RATIO = {
   formRing: 1.35,
   formRingOuter: 1.6,
   spike: 0.45,
+  /** The two points of an elite's going, ahead of him: how far, in the form ring's radius, and how large, in his own. */
+  leavingNear: 1.45,
+  leavingFar: 2.05,
+  leavingPoint: 0.7,
   hpWide: 2.4,
   hpTall: 0.28,
   hpLift: 2.2,

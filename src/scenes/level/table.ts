@@ -230,6 +230,15 @@ function enemy(it: DrawItem, s: PartSink): void {
   SILHOUETTE[look.silhouette](it, s, look, flash ? COLOUR.flash : look.colour, flash ? COLOUR.flash : look.accent, a);
   if (it.flags & FLAG.carriesGold) s.add('disc', it.x, it.y + r * 0.2, r * 0.32, r * 0.32, 0, COLOUR.goldCarrier, a);
   if (it.flags & FLAG.stunned) s.add('dash', it.x, it.y - r * 1.5, r * 0.6, r * 0.6, 0, COLOUR.stun, a);
+  if (it.flags & FLAG.leaving) {
+    // An elite going off at a boss's warning: no health mark, and the gold cue of his going, two points
+    // ahead of him the way he goes (the form's own gold, never a danger's red).
+    const ahead = r * RATIO.formRing;
+    for (const step of [RATIO.leavingNear, RATIO.leavingFar]) {
+      s.add('tri', it.x + Math.cos(it.angle) * ahead * step, it.y + Math.sin(it.angle) * ahead * step, r * RATIO.leavingPoint, r * RATIO.leavingPoint, it.angle, COLOUR.elite, a);
+    }
+    return;
+  }
   if (it.form === 'elite' || it.form === 'namedElite' || it.form === 'giant' || it.form === 'boss') {
     // The health mark: a dark bar over the body and the share left, from its left end.
     const wide = r * RATIO.hpWide;
@@ -644,7 +653,7 @@ export const DRAW_TABLE: Record<ItemKind, Row> = {
   coin: { standIns: ['level.coin'], parts: coin },
   pickup: { standIns: ['level.pickup'], parts: pickup },
   chest: { standIns: ['level.chest'], parts: chest },
-  enemy: { standIns: ['level.enemy', 'level.enemy.form', 'level.enemy.health', 'level.enemy.flash'], parts: enemy },
+  enemy: { standIns: ['level.enemy', 'level.enemy.form', 'level.enemy.health', 'level.enemy.flash', 'level.elite.going'], parts: enemy },
   rider: { standIns: ['level.rider'], parts: rider },
   shot: { standIns: ['level.shot'], parts: shot },
   trace: { standIns: ['level.weapon.trace'], parts: trace },
