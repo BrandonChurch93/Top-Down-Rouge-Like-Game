@@ -133,18 +133,60 @@ function edgePoint(state: State, angle: number, out: number): Vec {
 }
 
 /**
- * The place on the spawn edge nearest a place given from the view's centre: through the nearer pair of edges,
- * the whole body `out` past it.
+ * The four edges of the screen in the order the player sees a clock's hand pass them: the lesser y is up on
+ * the screen (the rider's camera, work/CAMERA.md), so from the top the hand goes to the right (the greater x),
+ * the bottom (the greater y), the left, and the top again.
  */
-function nearestEdge(state: State, rx: number, ry: number, out: number): Vec {
+export const EDGES_CLOCKWISE = ['top', 'right', 'bottom', 'left'] as const;
+export type ScreenEdge = (typeof EDGES_CLOCKWISE)[number];
+
+/**
+ * The screen edge nearest a place given from the view's centre: the one with the least ground left to it; a
+ * place level with the middle goes by the way the rider faces.
+ */
+export function nearestEdge(state: State, rx: number, ry: number): ScreenEdge {
   const hx = state.view.w / 2;
   const hy = state.view.h / 2;
-  const cx = Math.min(Math.max(rx, -hx - out), hx + out);
-  const cy = Math.min(Math.max(ry, -hy - out), hy + out);
-  const right = rx > 0 || (rx === 0 && state.rider.facing > 0);
-  // Inside the view the nearer edge is the one with less ground left to it.
-  if (hx - Math.abs(rx) <= hy - Math.abs(ry)) return { x: state.view.x + (right ? hx + out : -hx - out), y: state.view.y + cy };
-  return { x: state.view.x + cx, y: state.view.y + (ry > 0 ? hy + out : -hy - out) };
+  if (hx - Math.abs(rx) <= hy - Math.abs(ry)) return rx > 0 || (rx === 0 && state.rider.facing > 0) ? 'right' : 'left';
+  return ry > 0 ? 'bottom' : 'top';
+}
+
+/** The place on an edge nearest a place given from the view's centre, the whole body `out` past the edge. */
+export function placeOnEdge(state: State, edge: ScreenEdge, rx: number, ry: number, out: number): Vec {
+  const hx = state.view.w / 2 + out;
+  const hy = state.view.h / 2 + out;
+  const cx = Math.min(Math.max(rx, -hx), hx);
+  const cy = Math.min(Math.max(ry, -hy), hy);
+  if (edge === 'right' || edge === 'left') return { x: state.view.x + (edge === 'right' ? hx : -hx), y: state.view.y + cy };
+  return { x: state.view.x + cx, y: state.view.y + (edge === 'bottom' ? hy : -hy) };
+}
+
+/**
+ * Where a held elite comes back in (ENEMIES-bosses.md l.71): "through the screen edge nearest where it left
+ * ... If that edge is blocked, it enters from the next clear edge going clockwise", clockwise as the player
+ * sees it (the manager's word of Dec 2, 2026, 9:39 PM MT, point 8 (a)).
+ * PICK (l.71 names the edge, no place on it): on the edge it takes, the place nearest where it left. An edge
+ * is blocked when that place is (`blocked` says so of a place). With all four blocked it takes the nearest
+ * edge as if clear: all five elites of a level stay scheduled (l.71), so none is dropped.
+ */
+export function returnPlace(state: State, rx: number, ry: number, out: number, blocked: (place: Vec) => boolean): { edge: ScreenEdge; place: Vec } {
+  const first = EDGES_CLOCKWISE.indexOf(nearestEdge(state, rx, ry));
+  for (let turn = 0; turn < EDGES_CLOCKWISE.length; turn++) {
+    const edge = EDGES_CLOCKWISE[(first + turn) % EDGES_CLOCKWISE.length]!;
+    const place = placeOnEdge(state, edge, rx, ry, out);
+    if (!blocked(place)) return { edge, place };
+  }
+  const edge = EDGES_CLOCKWISE[first]!;
+  return { edge, place: placeOnEdge(state, edge, rx, ry, out) };
+}
+
+/**
+ * Whether a place on the spawn edge is blocked for a body of this radius. The state of the Open Field holds
+ * no solid yet (no wall, no pillar, no solid prop: the contract's next revision brings them), so no edge is
+ * blocked today; the reading of the solids goes here.
+ */
+function edgeBlocked(_state: State, _place: Vec, _radius: number): boolean {
+  return false;
 }
 
 /** Drop the events that wait for their landing, and their marks with them. */
@@ -469,8 +511,10 @@ export const director: DirectorModule = {
       makeRoom(state, ctx);
       const base = baseHp(data, def.hpClass, def.form);
       const radius = bodyRadius(data, def.hpClass, def.form);
-      // Through the screen edge nearest where it left (ENEMIES-bosses.md l.71); the open field has no blocked edge.
-      const place = kept ? nearestEdge(state, kept.rx, kept.ry, data.number('spawn_ring_margin_L') + radius) : spawnPlace(state, ctx, radius);
+      // Through the screen edge nearest where it left, or the next clear one clockwise (ENEMIES-bosses.md l.71).
+      const place = kept
+        ? returnPlace(state, kept.rx, kept.ry, data.number('spawn_ring_margin_L') + radius, (at) => edgeBlocked(state, at, radius)).place
+        : spawnPlace(state, ctx, radius);
       const e = request(state, ctx, held.body, def.form, place, held.slot, held.hp, held.maxHp / base);
       // A stand-in (SpawnRequest holds no timers): the timers the body left with are handed back in its own
       // bag, as the enemies wrote them; the director does not read them.
@@ -490,6 +534,9 @@ export const director: DirectorModule = {
 
   withdrawElites(state: State, ctx: Ctx): void {
     // LR4: an elite alive at a warning withdraws with its health, in arrival order, and drops no chest.
+    // PICK (ENEMIES-bosses.md l.71, "withdraws off the screen with an edge cue", gives no time for the way
+    // off): the body is taken out on the warning's tick, as the field's clearing takes the others; the cue is
+    // the screen's, from the event eliteWithdrawn and the place the body stood (state.departed).
     const own = ownOf(state);
     for (const x of own.elites) {
       const e = enemyById(state, x.id);
