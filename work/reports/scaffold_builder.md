@@ -1,5 +1,40 @@
 # Reports of /root/scaffold_builder (newest on top)
 
+## SAVES 6: the account's `pending` is kept oldest first by the save (the lead's ask of 6:11 AM), Dec 3, 2026
+
+Written Dec 3, 2026, 6:20 AM MT. Rule: `game-plan/GAME-PLAN-exact-rules.md` l.89 (F6): "If several are
+deferred, show the oldest first". It is in one rev with CORE 1 below; both stand on main b636686e (T28)
+and J2's d725f5f7.
+
+- The rule, in one sentence (`src/app/save/account.ts`, the header's SAVES 2 part, and `pendingFault`): the
+  account's `pending` is a list, oldest first, and the save itself keeps it so: an account in which a ride
+  stands after one begun later is no account, so such a change (`changeAccount`, `settle`) is refused with
+  nothing changed, and such an export code is refused as `invalid`. `pending[0]` is the oldest presentation
+  owed: who adds a Victory adds it at the end, who has shown one takes it from the front.
+- PICK (the plan names no measure of "oldest"): the ride begun first. It is read from the run's id, which
+  carries the count of rides the profile had begun (`runIdOf`, exact-rules l.119, H1). New file
+  `src/app/save/run-id.ts`: `runIdOf` (moved from run-save.ts with its PICK, still exported from there) and
+  `rideOf(runId)`, the count or null. So a `pending` entry whose run id is no id of the save's is refused
+  too, and two entries of one ride count.
+- Tests. `tests/app/save/saves.test.ts`, in `SAVES 2: what the menu screens read of the save`: "of several
+  Victories owed the oldest stays first, in the page, in the page opened again and in the export code; a
+  newer one before it is refused (F6, l.89)" (three rides won, four wrong orders refused, the account
+  unchanged after, the front taken, one of the middle taken) and "a ride's id says how many rides the
+  profile had begun before it". `tests/app/save/export-code.test.ts`: four bad accounts more (an id with
+  no receipt, a receipt's run that is no ride id, the newer first, two of one count) and two good ones.
+  They are not titled `M11:`: the rule is F6's, not the resume's.
+- MEASURED: `npx vitest run tests/app/save/`: 4 files, 101 passed (99 before). A check by changes, the
+  save's tests run on each: account.ts 6 changes, 6 caught; run-id.ts 6 changes, 6 caught.
+- MEASURED by `git grep` on main b636686e and on origin/agent/screens-3 b8bf9367: no file outside
+  `src/app/save/` and its tests writes or reads the account's `pending` yet, so the rule breaks no one.
+  UNKNOWN: the other screens branches (the search was not finished on them).
+- The whole rev, MEASURED on the tree of this commit: `npx tsc --noEmit` 0; `npx vitest run tests/sim/boss/
+  tests/core/ tests/capture/ tests/app/save/ tests/tools/ tests/no-clock.test.ts`: 126 files, 2231 passed,
+  11 skipped, 18 todo, 0 failed; `npm run build` 0 (703 files); `node tests/core/context-page-check.mjs`
+  15 lines ALL PASS; `node tests/doorways/lost-context-check.mjs` PASS; `node tests/app/save/page-check.mjs`
+  20 lines ALL PASS; `npm run mathcheck` 0, same bits. NOT RUN: the whole `npm test` (the lead's rule of
+  5:40 AM: focused folders beside a trial).
+
 ## CORE 1: the lost graphics context noticed and survived by the stage itself (O160, M12.7), Dec 3, 2026
 
 Written Dec 3, 2026, 5:57 AM MT. Rule: `game-plan/STORES.md` l.174 (seam 7): "A lost graphics context is
@@ -73,6 +108,13 @@ their stage by `createStage`.
   `resetState`; the played scene stopping for good; drawing while the context is gone; the page forgetting
   that its context was lost). MISSED, and left: `resetState` at the loss and not at the return passes too,
   with a frame drawn while the context is gone; forgetting the units at either moment mends the fault.
+- A FAILURE SEEN ONCE AND NOT FOUND AGAIN (cause UNKNOWN). `node tests/app/save/page-check.mjs` printed
+  `2 FAILED` once on fb09cdfe (CORE 1 merged with main 69ba195c and J2's d725f5f7). Which two lines failed
+  is UNKNOWN: only the last line of that run was read, and the output was not kept. MEASURED after: ALL
+  PASS in about 35 further runs of the same command on the same tree, some under full load of the four
+  processors and some straight after the two context checks; and the roads it walks, each alone: close and
+  open again 150 of 150, reload 150 of 150, away to an empty page and back 120 of 120. Nothing of this rev
+  touches the save's page. From now each run of a page check is written whole to a file.
 - NOT COVERED: `createStage` itself runs only in a browser, so the mend's line is held by the page check
   alone, not by npm test. A phone: UNKNOWN (headless Chromium on software WebGL 2 is all that ran; the
   loss is the browser's own `WEBGL_lose_context`, not a graphics process ended by the system).

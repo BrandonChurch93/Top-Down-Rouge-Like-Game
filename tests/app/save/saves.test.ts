@@ -4,7 +4,7 @@
 // still saves and loads") and the page hidden ("a test that hides the page in a run, ends it and opens it
 // again"). The export code's own tests are in export-code.test.ts.
 import { describe, expect, it } from 'vitest';
-import { createSaves, exportCode, isDoor, lockLine, memoryDoor, newAccount, readSaveRules, runIdOf, watchPageHidden, webDoor } from '../../../src/app/save/index';
+import { createSaves, exportCode, isDoor, lockLine, memoryDoor, newAccount, readSaveRules, rideOf, runIdOf, watchPageHidden, webDoor } from '../../../src/app/save/index';
 import type { Account, Json, PageLike, SaveDoor, SaveRules, Saves, Settlement, WebStore } from '../../../src/app/save/index';
 import { catalogue, levels, strings } from '../../../src/data/index';
 import { buildModules, hashState, resumeSim } from '../../../src/sim/index';
@@ -285,6 +285,59 @@ describe('SAVES 2: what the menu screens read of the save (exact-rules E3, F6, H
     expect(() => saves.changeAccount((draft) => { draft.pending.push({ run_id: runIdOf(0, SEED), mount: '', land: '', ending: false }); })).toThrow();
     await saves.changeAccount((draft) => { draft.pending.push({ run_id: runIdOf(0, SEED), mount: '', land: '', ending: true }); });
     expect(saves.account().pending).toHaveLength(1);
+  });
+
+  it('of several Victories owed the oldest stays first, in the page, in the page opened again and in the export code; a newer one before it is refused (F6, l.89)', async () => {
+    const store = lastingStore();
+    const saves = createSaves({ door: store.door(), rules });
+    await saves.open();
+    const land = levels[1]!.code!;
+    // Three rides won one after the other, each with something unseen, each added at the end.
+    const ids: string[] = [];
+    for (let ride = 0; ride < 3; ride += 1) {
+      const seed = SEED + saves.rides();
+      ids.push(runIdOf(saves.rides(), seed));
+      await saves.beginRun(newRide(seed).saved());
+      await saves.settle(settlement(1, (draft, receipt) => { draft.pending.push({ run_id: receipt.run_id, mount: '', land: ride === 0 ? land : '', ending: ride !== 0 }); }));
+    }
+    const owed = [
+      { run_id: ids[0]!, mount: '', land, ending: false },
+      { run_id: ids[1]!, mount: '', land: '', ending: true },
+      { run_id: ids[2]!, mount: '', land: '', ending: true },
+    ];
+    expect(new Set(ids).size).toBe(ids.length);
+    expect(saves.account().pending).toEqual(owed);
+    expect((await openAgain(store.door())).saves.account().pending).toEqual(owed);
+    const other = createSaves({ door: memoryDoor(), rules });
+    await other.open();
+    expect((await other.confirmImport(saves.exportCode())).ok).toBe(true);
+    expect(other.account().pending).toEqual(owed);
+
+    // A newer Victory before an older one is no change the account takes, wherever it is put.
+    const kept = JSON.stringify(saves.account());
+    expect(() => saves.changeAccount((draft) => { draft.pending.reverse(); })).toThrow(/oldest first/);
+    expect(() => saves.changeAccount((draft) => { draft.pending.push(draft.pending.shift()!); })).toThrow(/oldest first/);
+    expect(() => saves.changeAccount((draft) => { draft.pending.unshift(draft.pending.pop()!); })).toThrow(/oldest first/);
+    expect(() => saves.changeAccount((draft) => { draft.pending.splice(1, 2, draft.pending[2]!, draft.pending[1]!); })).toThrow(/oldest first/);
+    expect(JSON.stringify(saves.account())).toBe(kept);
+    expect((await openAgain(store.door())).saves.account().pending).toEqual(owed);
+
+    // The oldest shown, the next oldest is the first; one from the middle seen, the order of the rest holds.
+    await saves.changeAccount((draft) => { draft.pending.shift(); });
+    expect(saves.account().pending).toEqual(owed.slice(1));
+    expect((await openAgain(store.door())).saves.account().pending[0]).toEqual(owed[1]);
+    const three = createSaves({ door: memoryDoor(), rules });
+    await three.open();
+    expect((await three.confirmImport(other.exportCode())).ok).toBe(true);
+    await three.changeAccount((draft) => { draft.pending.splice(1, 1); });
+    expect(three.account().pending).toEqual([owed[0], owed[2]]);
+  });
+
+  it('a ride\'s id says how many rides the profile had begun before it, and a text that is no id says nothing', () => {
+    for (const ride of [0, 1, 9, 10, 4096]) {
+      for (const seed of [0, SEED, -SEED]) expect(rideOf(runIdOf(ride, seed))).toBe(ride);
+    }
+    for (const text of ['', 'r', 'r-s1', 'r01-s1', 'x1-s1', 'r1', 'r1s1', ' r1-s1', 'r1.5-s1', 'r-1-s1', `r${'9'.repeat(40)}-s1`]) expect(rideOf(text)).toBeNull();
   });
 
   it('the reveal flag of a found weapon is kept apart from what is bought, and both travel in the export code (E3)', async () => {
