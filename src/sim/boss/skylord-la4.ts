@@ -28,9 +28,8 @@
 //
 // Every number is read by its name from src/data/. No number of the game is typed here.
 //
-// WAITS:
-// - S2's rolling drum (l.128 "S2 ... keeps its 3.0 L rolling column drum", `greatroc.roll_*`): the land's
-//   own S2, the role's kit, not this signature's (skylord.ts, `drop.roll`).
+// WAITS: nothing. S2's rolling drum (l.128 "S2 ... keeps its 3.0 L rolling column drum", `greatroc.roll_*`)
+// is the land's own S2, the role's kit, not this signature's, and the role builds it (skylord.ts, `drop.roll`).
 import { atan2, cos, hypot, sin } from '../../core/math';
 import { firstHit, solidsOf } from '../contract/index';
 import type { BossFight, Json, Shape, Vec } from '../contract/index';
