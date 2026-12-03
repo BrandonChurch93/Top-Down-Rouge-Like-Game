@@ -146,7 +146,7 @@ The pack reads `assets-src/` and writes only under `public/assets/` (or `--out`)
 
 A folder of `assets-src/` with no `part.json` is a NOTE, not a fault.
 
-The check also holds `src/world/sheets/packs.json` to the packs on disk. A folder of `public/assets/` that holds no `pack.json` is another script's (the interface kit's `public/assets/ui/`, agreed with the screens' helper on Dec 3, 2:36 AM MT): the check leaves it alone with a note, the pack never writes in it, and no part may name a pack after it.
+The check also holds `src/world/sheets/packs.json` to the packs on disk. A folder of `public/assets/` is this pack's when its `pack.json` names its `packer` by number. Any other folder (none, or a `pack.json` whose `packer` is a word: the interface kit's `public/assets/ui/` with `"packer": "ui_kit"`, agreed with the screens' helper and the kit's builder on Dec 3, 2:36 and 2:45 AM MT) is another script's: the check leaves it alone with a note, the pack never writes in it or removes it, and no part may name a pack after it.
 
 ## The measure of the texture format
 

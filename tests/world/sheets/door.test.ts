@@ -5,7 +5,7 @@ import { readdirSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { SHARED, entered, install, lookFor, packOf } from '../../../src/world/index';
 import { PACKS } from '../../../src/world/sheets/load';
-import { ROOT } from '../../../pipeline/art/pack.mjs';
+import { ROOT, mine } from '../../../pipeline/art/pack.mjs';
 import { PAINTED } from '../../../src/world/bodies/index';
 
 afterEach(() => { vi.unstubAllGlobals(); });
@@ -67,7 +67,7 @@ describe('the door of the painted world', () => {
 
   it('knows the packs that lie in public/assets/, and no other', () => {
     const dir = join(ROOT, 'public/assets');
-    const onDisk = existsSync(dir) ? readdirSync(dir).filter((n) => existsSync(join(dir, n, 'pack.json'))).sort() : [];
+    const onDisk = existsSync(dir) ? readdirSync(dir).filter((n) => mine(join(dir, n))).sort() : [];
     expect([...PACKS]).toEqual(onDisk);
   });
 
