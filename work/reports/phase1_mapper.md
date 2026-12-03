@@ -1,5 +1,22 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## OWED rev 1 and ASKS rev 19 (Dec 3, 2026, 2:45 AM MT)
+
+Ordered by the lead at 2:08 AM MT: merge T21, one ON T21 line; then `work/OWED.md` on `agent/phase2-map`, kept as ASKS is.
+
+### What it holds
+
+- ON T21: `agent/parts` `c243579` (main `d3960359` merged into PARTS 3 `5a7e6ed`, no conflict). MEASURED: npm test 189 files, 2,629 passed, 0 failed, 34 skipped; tsc 0; build 0, 698 files; `npm run parts -- --check` 0. Mailed 2:17 AM MT.
+- OWED rev 1: `fdd256e` on `agent/phase2-map`, `work/OWED.md`, 510 lines, 189 rows (MEASURED by the script that wrote it). By what it waits on: CONTRACT 3 37, CONTRACT 4 2, the data 18, another owner 26, the lead 24, Brandon 4, nothing 33, UNKNOWN 36, not owed 9. Section 4 holds the 34 skipped tests by name, the rules' stand-ins on main, the gaps of PHASE-2-MAP still open and the six CONTRACT 3 waits no ask carries; section 5 the 25 reports read with branch, head and whether it holds T21. Mailed 2:36 AM MT.
+- ASKS rev 19: `4711f55` on `agent/phase2-map`. S1's mail of 2:33 AM MT laid on W3 (`second`, `burn`), V2 (`glyph`, `snag`, `cadence`), V3 (`step`), B3 (the type of `lordPhase.phase`). C, D2, L1, L2 asked at 2:41 AM MT; A told.
+- Asked for OWED at 2:41 AM MT, each with a pick: B (the Herald's stance: `BossFight.pose`, B11), L1 (the clipped shape), D (the ring's landing tick and gap; `SpawnRequest` timers), the floors (`sink.quality`), the sheets (the sink's `add`).
+
+### NOT DONE
+
+- OWED reads the top block of each report only; the Phase 2 gate was not run; main's own tree was not run (the skipped tests are those of `c243579`).
+- The answers to the mails of 2:41 AM MT are not in yet.
+- The register is not made again: it waits on `src/data/tables.json` (DV15) on main.
+
 ## PARTS 3: the screens a first run meets (Dec 3, 2026, 2:00 AM MT)
 
 Ordered by the lead at 1:53 AM MT (point 2): ask I for the list its walk makes and G for the road's order, mark them `sample` from that list by a command, and say UNKNOWN for what neither proves. Branch `agent/parts`, over PARTS 2 `689e69a`. Files: `pipeline/parts.mjs`, `parts/FIRST-RUN.json` (new), `parts/PARTS.json`, `tests/tools/parts.test.ts`, this file.
