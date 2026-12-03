@@ -25,14 +25,15 @@ SLAB_L = 0.27
 # PICK: a clump of flowers is 0.6 L across. LA1's clumps are 40 to 80 px across at its 150 px a L
 # (same NOTE.md, line 8, for the scale; read by ruler on references/approved/LA1, the clumps at its right edge).
 FLOWERS_L = 0.6
-# PICK: the longest patch of worn earth is 4 L long: LA1's worn patches run 150 to 600 px at 150 px a L
-# (same NOTE.md, line 8; read by ruler on LA1's meadow).
-EARTH_LONGEST_L = 4.0
-# PICK: the longest drift of darker grass is 5 L long: LA1's drifts of fuller, darker grass run 300 to 750 px
-# at 150 px a L (same NOTE.md, line 8; read by ruler on LA1's meadow).
-DRIFT_LONGEST_L = 5.0
-# A soft cut-out (its edge fades to nothing) is boxed at this alpha of 255, a hard one at 128.
-SOFT_ALPHA = 6
+# PICK: the longest stretch of worn earth (the long drift of the sheet) is 7 L long: at that size the grass
+# tufts painted on the wear are as small as the base's own tufts (read by ruler on the two takes), and LA1's
+# longest wear runs across its meadow (references/approved/ LA1; the lead's eye of Dec 3, 2026, 2:08 AM MT:
+# "paths of many sizes that join the paving").
+EARTH_LONGEST_L = 7.0
+# The side of the middle slab of the fourth sheet of decals, in that sheet's pixels: read by ruler on the take
+# (its slabs are 56 to 100 px from corner to corner, the middle one 78 px, so 55 px a side). A reading of a
+# picture, not a size of the game: with SLAB_L it gives the sheet's scale.
+SLAB_PX_SHEET_4 = 55.0
 
 def sharpest():
     """The most pixels 1 L takes in any of the four windows: the sum of pipeline/art/pack.mjs (sharpest)
@@ -62,6 +63,30 @@ def parts_of(path, grow=41, level=128):
     row = lambda b: 0 if (b[1] + b[3]) / 2 < im.height / 2 else 1
     boxes.sort(key=lambda b: (row(b), b[0]))
     return im, boxes
+
+def groups_of(path, count, rows, grow=25, level=128):
+    """The `count` cut-outs of a sheet whose cut-outs have loose crumbs round them (tufts, chips): the
+    `count` largest joined shapes, each with the crumbs nearest to it, in reading order (`rows` rows, then left
+    to right). Each is given as its box and a copy of the sheet in which every other cut-out is clear."""
+    im = Image.open(path).convert('RGBA')
+    a = np.asarray(im)
+    solid = (a[..., 3] > level).astype(np.uint8)
+    n, lab, st, _ = cv2.connectedComponentsWithStats(cv2.dilate(solid, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (grow, grow))))
+    big = sorted(range(1, n), key=lambda i: -st[i, 4])[:count]
+    assert len(big) == count, (n, count)
+    # every pixel's nearest large shape
+    dist = np.stack([cv2.distanceTransform((lab != i).astype(np.uint8), cv2.DIST_L2, 3) for i in big])
+    near = dist.argmin(0)
+    out = []
+    for k in range(count):
+        mine = (near == k) & (a[..., 3] > 0)
+        ys, xs = np.nonzero(mine & (solid > 0))
+        box = (int(xs.min()), int(ys.min()), int(xs.max()) + 1, int(ys.max()) + 1)
+        own = a.copy(); own[~mine] = 0
+        out.append((box, Image.fromarray(own, 'RGBA')))
+    band = lambda b: min(rows - 1, int((b[1] + b[3]) / 2 * rows / im.height))
+    out.sort(key=lambda o: (band(o[0]), o[0][0]))
+    return im, out
 
 def one_slab_px(im):  # noqa: the lone slabs of a sheet
     """The side of one slab in the sheet's pixels: the slabs that stand alone are squares on a corner, so the
@@ -97,7 +122,7 @@ def build():
         return p
     # The base: the tool's file as it is, byte for byte. It is laid at the sharpest window's pixels a L, so no
     # window ever shows it larger than it was painted (never stretched, LR330 point 1).
-    base_bytes = open(orig('floor_base_t5.png'), 'rb').read()
+    base_bytes = open(orig('floor_base_t9.png'), 'rb').read()
     base = Image.open(io.BytesIO(base_bytes)).convert('RGB')
     files['base.png'] = base_bytes
     tile_l = base.width / px_per_l
@@ -106,38 +131,36 @@ def build():
     frames = [{'name': 'base', 'file': 'base.png', 'alone': True, 'opaque': True}]
     sizes = {'base': [base.width, base.height]}
     # Each made file's original: its path and sha256, so that each file of the game is traced to the tool's file.
-    came = {'base': 'original/floor_base_t5.png'}
-    # The decals of the first sheet: three groups of paving and two clumps of flowers. Its scatter of pale
-    # pebbles is not cut: at game size it read as white specks, and one scatter laid many times read as a repeat.
+    came = {'base': 'original/floor_base_t9.png'}
+    # The flowers: the two clumps of the first sheet. Its paving and the second sheet's are no longer cut (few,
+    # small and clean beside LA1's: the lead's eye of Dec 3, 2026, 2:08 AM MT), nor is its scatter of pale pebbles.
     im, boxes = parts_of(orig('floor_decals_t1.png'))
     assert len(boxes) == 6, boxes
-    slab_px_per_l = one_slab_px(im) / SLAB_L
     flowers_px_per_l = max(boxes[3][2] - boxes[3][0], boxes[4][2] - boxes[4][0]) / FLOWERS_L
-    for name, box in zip(['paving_b', 'paving_a', 'paving_c', 'flowers_yellow', 'flowers_violet'], boxes):
-        src = flowers_px_per_l if name.startswith('flowers') else slab_px_per_l
+    for name, box in zip(['flowers_yellow', 'flowers_violet'], boxes[3:5]):
         came[name] = 'original/floor_decals_t1.png'
-        out = cut(im, box, px_per_l / src)
+        out = cut(im, box, px_per_l / flowers_px_per_l)
         files[name + '.png'] = png_bytes(out); sizes[name] = [out.width, out.height]
-    # The decals of the second sheet: four more groups of paving and four scatters of loose stones, at that
-    # sheet's own slab size (a slab is the same 0.27 L in both).
+    # The loose stones: the four scatters of the second sheet, at that sheet's own slab size.
     im, boxes = parts_of(orig('floor_decals_t2.png'), grow=81)
     assert len(boxes) == 8, boxes
     slab2_px_per_l = one_slab_px(im) / SLAB_L
-    for name, box in zip(['paving_d', 'paving_e', 'paving_f', 'paving_g', 'stones_a', 'stones_b', 'stones_c', 'stones_d'], boxes):
+    for name, box in zip(['stones_a', 'stones_b', 'stones_c', 'stones_d'], boxes[4:]):
         out = cut(im, box, px_per_l / slab2_px_per_l); came[name] = 'original/floor_decals_t2.png'
         files[name + '.png'] = png_bytes(out); sizes[name] = [out.width, out.height]
-    # The patches of worn earth (hard cut-outs) and the drifts of darker grass (soft: boxed where their alpha ends).
-    im, boxes = parts_of(orig('floor_earth_t2.png'))
-    assert len(boxes) == 4, boxes
-    earth_px_per_l = max(max(b[2] - b[0], b[3] - b[1]) for b in boxes) / EARTH_LONGEST_L
-    for name, box in zip(['earth_a', 'earth_b', 'earth_c', 'earth_d'], boxes):
-        out = cut(im, box, px_per_l / earth_px_per_l); came[name] = 'original/floor_earth_t2.png'
+    # The paving: the five worn groups of the fourth sheet, each with its own fringe of worn earth, at the
+    # size that makes its middle slab LA1's 0.27 L.
+    im, groups = groups_of(orig('floor_decals_t4.png'), 5, 2)
+    slab4_px_per_l = SLAB_PX_SHEET_4 / SLAB_L
+    for name, (box, own) in zip(['paving_a', 'paving_b', 'paving_c', 'paving_d', 'paving_e'], groups):
+        out = cut(own, box, px_per_l / slab4_px_per_l); came[name] = 'original/floor_decals_t4.png'
         files[name + '.png'] = png_bytes(out); sizes[name] = [out.width, out.height]
-    im, boxes = parts_of(orig('floor_drift_t2.png'), level=SOFT_ALPHA)
-    assert len(boxes) == 4, boxes
-    drift_px_per_l = max(max(b[2] - b[0], b[3] - b[1]) for b in boxes) / DRIFT_LONGEST_L
-    for name, box in zip(['drift_a', 'drift_b', 'drift_c', 'drift_d'], boxes):
-        out = cut(im, box, px_per_l / drift_px_per_l); came[name] = 'original/floor_drift_t2.png'
+    # The worn earth: the five broad stretches of the sixth sheet (two long drifts, a large patch with bays, a
+    # middle one, a small one), at one scale.
+    im, groups = groups_of(orig('floor_earth_t6.png'), 5, 3)
+    earth_px_per_l = max(max(b[2] - b[0], b[3] - b[1]) for b, _ in groups) / EARTH_LONGEST_L
+    for name, (box, own) in zip(['earth_a', 'earth_b', 'earth_c', 'earth_d', 'earth_e'], groups):
+        out = cut(own, box, px_per_l / earth_px_per_l); came[name] = 'original/floor_earth_t6.png'
         files[name + '.png'] = png_bytes(out); sizes[name] = [out.width, out.height]
     for name in sorted(n for n in sizes if n != 'base'):
         frames.append({'name': name, 'file': name + '.png'})
@@ -157,7 +180,7 @@ def build():
         'frames': {n: {'px': sizes[n], 'wL': round(sizes[n][0] / px_per_l, 6), 'hL': round(sizes[n][1] / px_per_l, 6), **trace(n)} for n in sorted(sizes)},
         'files': {n: sha(files[n]) for n in sorted(files)},
         'originals': originals,
-        'source_px_per_L': {'paving of sheet 1': round(slab_px_per_l, 3), 'flowers': round(flowers_px_per_l, 3), 'paving and stones of sheet 2': round(slab2_px_per_l, 3), 'earth': round(earth_px_per_l, 3), 'drift': round(drift_px_per_l, 3)},
+        'source_px_per_L': {'flowers': round(flowers_px_per_l, 3), 'stones of sheet 2': round(slab2_px_per_l, 3), 'paving of sheet 4': round(slab4_px_per_l, 3), 'earth': round(earth_px_per_l, 3)},
     }
     out = {os.path.join(HERE, n): b for n, b in files.items()}
     out[os.path.join(HERE, 'part.json')] = (json.dumps(part, indent=2) + '\n').encode()

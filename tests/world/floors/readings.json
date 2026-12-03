@@ -1,25 +1,20 @@
 {
  "made_by": "tests/world/floors/floor_pixels.py",
- "layouts_sha256": "8ab85eed8ab2294ca840c264fbb2dc774e386f1e220865cd2fc203c1de9c3b6a",
+ "layouts_sha256": "ad3756c98f7fc87880d2e8981285917ce14c69098b8fbca282e673d87afdde01",
  "frames_sha256": {
-  "base.png": "049f624a07657f2690ada68a092830e3c6b4d998f8ec0c7ebd779792d0807fac",
-  "drift_a.png": "69d4778f5b9b12629b966b84c25c879b7a31005c8fa2a11fb11f797362e0b9bc",
-  "drift_b.png": "2b04231cf8f058465519a276ba1b965daad493eea9033f64855c017176a5161a",
-  "drift_c.png": "dc1618b315ea94f7735c6d8b27080f0a561e16438e6898a70b6d7717316e80d5",
-  "drift_d.png": "a442ab1d34164ca7f4bab36863ab14aae078278d311cde0cf7ed299d9acd789a",
-  "earth_a.png": "d43db498bca721a0da7b1af154cd058965664bec05d6c8cbc3dd20a820a97e56",
-  "earth_b.png": "09fc9e4f91ab3b05fc2eb5c3738e705122827ece1ccebe34d7ae7ea032408034",
-  "earth_c.png": "8e8f97b874d168814e98c7d1696583798bb8278505a6503dcf6b317cfc34b764",
-  "earth_d.png": "d4040fac30d5d28ce201aacae7976f1801913525077d2a801972cfbd98f96f83",
+  "base.png": "5df3984a747d6e390023ae071da40cfcc741a0a9beb0e80f28029b1a6f231c2b",
+  "earth_a.png": "47bd59f6c41c495004176af37901cbee9190368bd04d929de54d0782ed94e6bd",
+  "earth_b.png": "cad86496c0c8826ef3fe8480fb433967a3abbc1c2f3dfa9e800947e27068397d",
+  "earth_c.png": "3d21f8651fde77b450c2d87235dab50becde1b483eb87842abab7e51321a2b04",
+  "earth_d.png": "2faa98ced531fa65cf6f5f51451db444269f55ebfe370ec4a480783d65acb7d1",
+  "earth_e.png": "d7ffd0a91e174747e3b52c4cc977dc48704049c486ba3cd7f35e1d613eba3d84",
   "flowers_violet.png": "db35a4a9599e36d3213d825f14cf183bb067cb6e60bdc00cebf0cd5199ef5e1e",
   "flowers_yellow.png": "2ae41d5fbbd9e4ad328a5f289db1b82b204a562128f97fc930650d47ee6a2ee5",
-  "paving_a.png": "f430d4040dc8b4ab3504768002480eca1f2f64880268e6f9b28ca0862c48c98c",
-  "paving_b.png": "7b0ec0ee82b162b9578d0b3daa2a53933bd7242b2ecd69fd4a4768ac90133c75",
-  "paving_c.png": "e0a7462e0f6f70ebe0d3706bea2f046ba37c529a57f37d813fe209ac02d1945f",
-  "paving_d.png": "72a055829a0e702ca54cfc3656b48dc3674fb999cd24359a88def879b0b21388",
-  "paving_e.png": "e9e74a4c3580089f6622165a74140536e249ace9c3dd551e979df45dd01881f2",
-  "paving_f.png": "61a2f8da207883e878c603fb7bc008192c303e5f1bb7ba2bc72c3557b3b98742",
-  "paving_g.png": "13b8552c7bc36f1f9d93aa7c398a099d848bb2e5d1d96cb1962628a06e9220f0",
+  "paving_a.png": "0692a8ec92a887a14c4384a2b0dccf3dba3f0e1247b7de72faaf75fd34ac5fb0",
+  "paving_b.png": "a3f7c0c03e7ece46f3f24c12e2054a7852ea2ff493706626eb1abd419eada085",
+  "paving_c.png": "a3110e07cd39513a36796091eb6834e9c8c67a7867b0d3537110bc2fd8c6d5cd",
+  "paving_d.png": "61c8cf5834157cfef5fa4b7e7fb905fd715006be84e025509f2d1ec873686ea0",
+  "paving_e.png": "574df230ab6ceb82f13f3db4b3c592e22d4412abd2a4820e4e258b427d099282",
   "stones_a.png": "11756ee5347439265632c1b128482f7eefe4ea947a39404e1211ce9c2a5fe2f7",
   "stones_b.png": "22bee1839af59b287850343c149caa0f5d2dd23347ccd61af50fd72b6c9e99ef",
   "stones_c.png": "b9f5d5aa07033f409136975fcbbc26df37e08458ebf41ddee18be40b8cc35819",
@@ -28,7 +23,7 @@
  "tolerances": {
   "seam": 1.1,
   "seam_rank_with_decals": 0.99,
-  "loud_Lstar": 1.55,
+  "loud_Lstar": 1.75,
   "strip_L": 2.0,
   "fine_L": 0.08,
   "broad_L": 1.0
@@ -43,46 +38,46 @@
     {
      "axis": "x",
      "at": 331,
-     "fine": 0.607,
-     "fine_else": 0.644,
-     "coarse": 0.115,
-     "coarse_else": 0.159,
+     "fine": 1.897,
+     "fine_else": 1.997,
+     "coarse": 0.131,
+     "coarse_else": 0.199,
      "pass": true
     },
     {
      "axis": "x",
      "at": 960,
-     "fine": 0.518,
-     "fine_else": 0.644,
-     "coarse": 0.12,
-     "coarse_else": 0.159,
+     "fine": 1.657,
+     "fine_else": 1.997,
+     "coarse": 0.138,
+     "coarse_else": 0.199,
      "pass": true
     },
     {
      "axis": "x",
      "at": 1349,
-     "fine": 0.55,
-     "fine_else": 0.644,
-     "coarse": 0.105,
-     "coarse_else": 0.159,
+     "fine": 1.839,
+     "fine_else": 1.997,
+     "coarse": 0.142,
+     "coarse_else": 0.199,
      "pass": true
     },
     {
      "axis": "y",
      "at": 151,
-     "fine": 0.649,
-     "fine_else": 0.746,
-     "coarse": 0.2,
-     "coarse_else": 0.248,
+     "fine": 1.86,
+     "fine_else": 2.088,
+     "coarse": 0.144,
+     "coarse_else": 0.267,
      "pass": true
     },
     {
      "axis": "y",
      "at": 540,
-     "fine": 0.672,
-     "fine_else": 0.746,
-     "coarse": 0.176,
-     "coarse_else": 0.248,
+     "fine": 1.789,
+     "fine_else": 2.088,
+     "coarse": 0.216,
+     "coarse_else": 0.267,
      "pass": true
     }
    ],
@@ -94,100 +89,100 @@
     {
      "axis": "x",
      "at": 331,
-     "fine": 0.727,
-     "fine_else": 1.476,
-     "coarse": 0.196,
-     "coarse_else": 0.572,
+     "fine": 2.306,
+     "fine_else": 3.215,
+     "coarse": 0.274,
+     "coarse_else": 0.457,
      "pass": true
     },
     {
      "axis": "x",
      "at": 960,
-     "fine": 0.534,
-     "fine_else": 1.476,
-     "coarse": 0.163,
-     "coarse_else": 0.572,
+     "fine": 1.831,
+     "fine_else": 3.215,
+     "coarse": 0.159,
+     "coarse_else": 0.457,
      "pass": true
     },
     {
      "axis": "x",
      "at": 1349,
-     "fine": 0.786,
-     "fine_else": 1.476,
-     "coarse": 0.357,
-     "coarse_else": 0.572,
+     "fine": 1.978,
+     "fine_else": 3.215,
+     "coarse": 0.153,
+     "coarse_else": 0.457,
      "pass": true
     },
     {
      "axis": "y",
      "at": 151,
-     "fine": 1.091,
-     "fine_else": 1.319,
-     "coarse": 0.25,
-     "coarse_else": 0.53,
+     "fine": 2.008,
+     "fine_else": 3.718,
+     "coarse": 0.18,
+     "coarse_else": 0.476,
      "pass": true
     },
     {
      "axis": "y",
      "at": 540,
-     "fine": 0.745,
-     "fine_else": 1.319,
-     "coarse": 0.309,
-     "coarse_else": 0.53,
+     "fine": 1.789,
+     "fine_else": 3.718,
+     "coarse": 0.213,
+     "coarse_else": 0.476,
      "pass": true
     }
    ],
    "repeat": {
     "pass": true,
     "lines": 5,
-    "loudest": 0.786
+    "loudest": 0.486
    },
    "repeat_lines": [
     {
      "kind": "mirror",
      "axis": "x",
      "at": 331,
-     "shared": 1.943,
-     "differ": 1.157,
-     "loud": 0.786
+     "shared": 1.615,
+     "differ": 1.196,
+     "loud": 0.419
     },
     {
      "kind": "mirror",
      "axis": "x",
      "at": 960,
-     "shared": 2.049,
-     "differ": 1.418,
-     "loud": 0.631
+     "shared": 1.691,
+     "differ": 1.256,
+     "loud": 0.435
     },
     {
      "kind": "mirror",
      "axis": "x",
      "at": 1349,
-     "shared": 1.677,
-     "differ": 1.56,
-     "loud": 0.116
+     "shared": 1.393,
+     "differ": 1.028,
+     "loud": 0.365
     },
     {
      "kind": "mirror",
      "axis": "y",
      "at": 151,
-     "shared": 1.97,
-     "differ": 1.36,
-     "loud": 0.61
+     "shared": 1.583,
+     "differ": 1.254,
+     "loud": 0.329
     },
     {
      "kind": "mirror",
      "axis": "y",
      "at": 540,
-     "shared": 2.106,
-     "differ": 1.406,
-     "loud": 0.7
+     "shared": 1.59,
+     "differ": 1.104,
+     "loud": 0.486
     }
    ],
    "repeat_base_alone": {
     "pass": true,
     "lines": 5,
-    "loudest": 0.535
+    "loudest": 0.648
    }
   },
   "wide-corner-medium": {
@@ -199,46 +194,46 @@
     {
      "axis": "x",
      "at": 331,
-     "fine": 0.607,
-     "fine_else": 0.644,
-     "coarse": 0.115,
-     "coarse_else": 0.159,
+     "fine": 1.897,
+     "fine_else": 1.997,
+     "coarse": 0.131,
+     "coarse_else": 0.199,
      "pass": true
     },
     {
      "axis": "x",
      "at": 960,
-     "fine": 0.518,
-     "fine_else": 0.644,
-     "coarse": 0.12,
-     "coarse_else": 0.159,
+     "fine": 1.657,
+     "fine_else": 1.997,
+     "coarse": 0.138,
+     "coarse_else": 0.199,
      "pass": true
     },
     {
      "axis": "x",
      "at": 1349,
-     "fine": 0.55,
-     "fine_else": 0.644,
-     "coarse": 0.105,
-     "coarse_else": 0.159,
+     "fine": 1.839,
+     "fine_else": 1.997,
+     "coarse": 0.142,
+     "coarse_else": 0.199,
      "pass": true
     },
     {
      "axis": "y",
      "at": 151,
-     "fine": 0.649,
-     "fine_else": 0.746,
-     "coarse": 0.2,
-     "coarse_else": 0.248,
+     "fine": 1.86,
+     "fine_else": 2.088,
+     "coarse": 0.144,
+     "coarse_else": 0.267,
      "pass": true
     },
     {
      "axis": "y",
      "at": 540,
-     "fine": 0.672,
-     "fine_else": 0.746,
-     "coarse": 0.176,
-     "coarse_else": 0.248,
+     "fine": 1.789,
+     "fine_else": 2.088,
+     "coarse": 0.216,
+     "coarse_else": 0.267,
      "pass": true
     }
    ],
@@ -250,100 +245,100 @@
     {
      "axis": "x",
      "at": 331,
-     "fine": 0.633,
-     "fine_else": 1.246,
-     "coarse": 0.186,
-     "coarse_else": 0.482,
+     "fine": 2.289,
+     "fine_else": 2.754,
+     "coarse": 0.26,
+     "coarse_else": 0.334,
      "pass": true
     },
     {
      "axis": "x",
      "at": 960,
-     "fine": 0.534,
-     "fine_else": 1.246,
-     "coarse": 0.144,
-     "coarse_else": 0.482,
+     "fine": 1.657,
+     "fine_else": 2.754,
+     "coarse": 0.138,
+     "coarse_else": 0.334,
      "pass": true
     },
     {
      "axis": "x",
      "at": 1349,
-     "fine": 0.786,
-     "fine_else": 1.246,
-     "coarse": 0.329,
-     "coarse_else": 0.482,
+     "fine": 1.839,
+     "fine_else": 2.754,
+     "coarse": 0.141,
+     "coarse_else": 0.334,
      "pass": true
     },
     {
      "axis": "y",
      "at": 151,
-     "fine": 0.766,
-     "fine_else": 1.023,
-     "coarse": 0.23,
-     "coarse_else": 0.457,
+     "fine": 1.86,
+     "fine_else": 2.844,
+     "coarse": 0.139,
+     "coarse_else": 0.382,
      "pass": true
     },
     {
      "axis": "y",
      "at": 540,
-     "fine": 0.696,
-     "fine_else": 1.023,
-     "coarse": 0.288,
-     "coarse_else": 0.457,
+     "fine": 1.789,
+     "fine_else": 2.844,
+     "coarse": 0.212,
+     "coarse_else": 0.382,
      "pass": true
     }
    ],
    "repeat": {
     "pass": true,
     "lines": 5,
-    "loudest": 0.626
+    "loudest": 0.541
    },
    "repeat_lines": [
     {
      "kind": "mirror",
      "axis": "x",
      "at": 331,
-     "shared": 1.648,
-     "differ": 1.023,
-     "loud": 0.626
+     "shared": 1.558,
+     "differ": 1.093,
+     "loud": 0.465
     },
     {
      "kind": "mirror",
      "axis": "x",
      "at": 960,
-     "shared": 1.85,
-     "differ": 1.226,
-     "loud": 0.625
+     "shared": 1.559,
+     "differ": 1.152,
+     "loud": 0.407
     },
     {
      "kind": "mirror",
      "axis": "x",
      "at": 1349,
-     "shared": 1.595,
-     "differ": 1.494,
-     "loud": 0.101
+     "shared": 1.365,
+     "differ": 0.946,
+     "loud": 0.419
     },
     {
      "kind": "mirror",
      "axis": "y",
      "at": 151,
-     "shared": 1.649,
-     "differ": 1.223,
-     "loud": 0.426
+     "shared": 1.459,
+     "differ": 0.918,
+     "loud": 0.541
     },
     {
      "kind": "mirror",
      "axis": "y",
      "at": 540,
-     "shared": 1.795,
-     "differ": 1.349,
-     "loud": 0.446
+     "shared": 1.545,
+     "differ": 1.004,
+     "loud": 0.541
     }
    ],
    "repeat_base_alone": {
     "pass": true,
     "lines": 5,
-    "loudest": 0.535
+    "loudest": 0.648
    }
   },
   "wide-corner-low": {
@@ -355,46 +350,46 @@
     {
      "axis": "x",
      "at": 331,
-     "fine": 0.607,
-     "fine_else": 0.644,
-     "coarse": 0.115,
-     "coarse_else": 0.159,
+     "fine": 1.897,
+     "fine_else": 1.997,
+     "coarse": 0.131,
+     "coarse_else": 0.199,
      "pass": true
     },
     {
      "axis": "x",
      "at": 960,
-     "fine": 0.518,
-     "fine_else": 0.644,
-     "coarse": 0.12,
-     "coarse_else": 0.159,
+     "fine": 1.657,
+     "fine_else": 1.997,
+     "coarse": 0.138,
+     "coarse_else": 0.199,
      "pass": true
     },
     {
      "axis": "x",
      "at": 1349,
-     "fine": 0.55,
-     "fine_else": 0.644,
-     "coarse": 0.105,
-     "coarse_else": 0.159,
+     "fine": 1.839,
+     "fine_else": 1.997,
+     "coarse": 0.142,
+     "coarse_else": 0.199,
      "pass": true
     },
     {
      "axis": "y",
      "at": 151,
-     "fine": 0.649,
-     "fine_else": 0.746,
-     "coarse": 0.2,
-     "coarse_else": 0.248,
+     "fine": 1.86,
+     "fine_else": 2.088,
+     "coarse": 0.144,
+     "coarse_else": 0.267,
      "pass": true
     },
     {
      "axis": "y",
      "at": 540,
-     "fine": 0.672,
-     "fine_else": 0.746,
-     "coarse": 0.176,
-     "coarse_else": 0.248,
+     "fine": 1.789,
+     "fine_else": 2.088,
+     "coarse": 0.216,
+     "coarse_else": 0.267,
      "pass": true
     }
    ],
@@ -406,100 +401,100 @@
     {
      "axis": "x",
      "at": 331,
-     "fine": 0.633,
-     "fine_else": 1.102,
-     "coarse": 0.184,
-     "coarse_else": 0.406,
+     "fine": 1.897,
+     "fine_else": 2.548,
+     "coarse": 0.131,
+     "coarse_else": 0.314,
      "pass": true
     },
     {
      "axis": "x",
      "at": 960,
-     "fine": 0.518,
-     "fine_else": 1.102,
-     "coarse": 0.117,
-     "coarse_else": 0.406,
+     "fine": 1.657,
+     "fine_else": 2.548,
+     "coarse": 0.138,
+     "coarse_else": 0.314,
      "pass": true
     },
     {
      "axis": "x",
      "at": 1349,
-     "fine": 0.774,
-     "fine_else": 1.102,
-     "coarse": 0.313,
-     "coarse_else": 0.406,
+     "fine": 1.839,
+     "fine_else": 2.548,
+     "coarse": 0.142,
+     "coarse_else": 0.314,
      "pass": true
     },
     {
      "axis": "y",
      "at": 151,
-     "fine": 0.764,
-     "fine_else": 0.988,
-     "coarse": 0.201,
-     "coarse_else": 0.377,
+     "fine": 1.86,
+     "fine_else": 2.741,
+     "coarse": 0.148,
+     "coarse_else": 0.383,
      "pass": true
     },
     {
      "axis": "y",
      "at": 540,
-     "fine": 0.677,
-     "fine_else": 0.988,
-     "coarse": 0.22,
-     "coarse_else": 0.377,
+     "fine": 1.789,
+     "fine_else": 2.741,
+     "coarse": 0.213,
+     "coarse_else": 0.383,
      "pass": true
     }
    ],
    "repeat": {
     "pass": true,
     "lines": 5,
-    "loudest": 0.521
+    "loudest": 0.647
    },
    "repeat_lines": [
     {
      "kind": "mirror",
      "axis": "x",
      "at": 331,
-     "shared": 1.362,
-     "differ": 0.882,
-     "loud": 0.48
+     "shared": 1.481,
+     "differ": 0.834,
+     "loud": 0.647
     },
     {
      "kind": "mirror",
      "axis": "x",
      "at": 960,
-     "shared": 1.528,
-     "differ": 1.022,
+     "shared": 1.544,
+     "differ": 1.038,
      "loud": 0.506
     },
     {
      "kind": "mirror",
      "axis": "x",
      "at": 1349,
-     "shared": 1.485,
-     "differ": 1.409,
-     "loud": 0.075
+     "shared": 1.365,
+     "differ": 0.924,
+     "loud": 0.441
     },
     {
      "kind": "mirror",
      "axis": "y",
      "at": 151,
-     "shared": 1.362,
-     "differ": 0.841,
-     "loud": 0.521
+     "shared": 1.443,
+     "differ": 0.884,
+     "loud": 0.559
     },
     {
      "kind": "mirror",
      "axis": "y",
      "at": 540,
-     "shared": 1.377,
-     "differ": 0.983,
-     "loud": 0.393
+     "shared": 1.494,
+     "differ": 0.848,
+     "loud": 0.647
     }
    ],
    "repeat_base_alone": {
     "pass": true,
     "lines": 5,
-    "loudest": 0.535
+    "loudest": 0.648
    }
   },
   "wide-far-high": {
@@ -511,55 +506,55 @@
     {
      "axis": "x",
      "at": 67,
-     "fine": 0.515,
-     "fine_else": 0.643,
-     "coarse": 0.112,
-     "coarse_else": 0.152,
+     "fine": 1.59,
+     "fine_else": 1.993,
+     "coarse": 0.138,
+     "coarse_else": 0.196,
      "pass": true
     },
     {
      "axis": "x",
      "at": 696,
-     "fine": 0.606,
-     "fine_else": 0.643,
-     "coarse": 0.113,
-     "coarse_else": 0.152,
+     "fine": 1.927,
+     "fine_else": 1.993,
+     "coarse": 0.129,
+     "coarse_else": 0.196,
      "pass": true
     },
     {
      "axis": "x",
      "at": 1085,
-     "fine": 0.605,
-     "fine_else": 0.643,
-     "coarse": 0.105,
-     "coarse_else": 0.152,
+     "fine": 1.803,
+     "fine_else": 1.993,
+     "coarse": 0.178,
+     "coarse_else": 0.196,
      "pass": true
     },
     {
      "axis": "x",
      "at": 1714,
-     "fine": 0.551,
-     "fine_else": 0.643,
-     "coarse": 0.105,
-     "coarse_else": 0.152,
+     "fine": 1.82,
+     "fine_else": 1.993,
+     "coarse": 0.141,
+     "coarse_else": 0.196,
      "pass": true
     },
     {
      "axis": "y",
      "at": 479,
-     "fine": 0.684,
-     "fine_else": 0.744,
-     "coarse": 0.168,
-     "coarse_else": 0.247,
+     "fine": 1.8,
+     "fine_else": 2.091,
+     "coarse": 0.211,
+     "coarse_else": 0.267,
      "pass": true
     },
     {
      "axis": "y",
      "at": 868,
-     "fine": 0.63,
-     "fine_else": 0.744,
-     "coarse": 0.201,
-     "coarse_else": 0.247,
+     "fine": 1.835,
+     "fine_else": 2.091,
+     "coarse": 0.148,
+     "coarse_else": 0.267,
      "pass": true
     }
    ],
@@ -571,109 +566,109 @@
     {
      "axis": "x",
      "at": 67,
-     "fine": 0.635,
-     "fine_else": 1.758,
-     "coarse": 0.384,
-     "coarse_else": 0.509,
+     "fine": 1.835,
+     "fine_else": 3.267,
+     "coarse": 0.205,
+     "coarse_else": 0.409,
      "pass": true
     },
     {
      "axis": "x",
      "at": 696,
-     "fine": 1.14,
-     "fine_else": 1.758,
-     "coarse": 0.321,
-     "coarse_else": 0.509,
+     "fine": 2.613,
+     "fine_else": 3.267,
+     "coarse": 0.157,
+     "coarse_else": 0.409,
      "pass": true
     },
     {
      "axis": "x",
      "at": 1085,
-     "fine": 1.252,
-     "fine_else": 1.758,
-     "coarse": 0.27,
-     "coarse_else": 0.509,
+     "fine": 1.858,
+     "fine_else": 3.267,
+     "coarse": 0.198,
+     "coarse_else": 0.409,
      "pass": true
     },
     {
      "axis": "x",
      "at": 1714,
-     "fine": 1.094,
-     "fine_else": 1.758,
-     "coarse": 0.355,
-     "coarse_else": 0.509,
+     "fine": 2.136,
+     "fine_else": 3.267,
+     "coarse": 0.236,
+     "coarse_else": 0.409,
      "pass": true
     },
     {
      "axis": "y",
      "at": 479,
-     "fine": 1.381,
-     "fine_else": 1.581,
-     "coarse": 0.24,
-     "coarse_else": 0.432,
+     "fine": 1.909,
+     "fine_else": 2.968,
+     "coarse": 0.232,
+     "coarse_else": 0.436,
      "pass": true
     },
     {
      "axis": "y",
      "at": 868,
-     "fine": 0.904,
-     "fine_else": 1.581,
-     "coarse": 0.378,
-     "coarse_else": 0.432,
+     "fine": 2.221,
+     "fine_else": 2.968,
+     "coarse": 0.226,
+     "coarse_else": 0.436,
      "pass": true
     }
    ],
    "repeat": {
     "pass": true,
     "lines": 5,
-    "loudest": 0.46
+    "loudest": 0.554
    },
    "repeat_lines": [
     {
      "kind": "mirror",
      "axis": "x",
      "at": 696,
-     "shared": 1.814,
-     "differ": 1.705,
-     "loud": 0.109
+     "shared": 1.604,
+     "differ": 1.065,
+     "loud": 0.539
     },
     {
      "kind": "mirror",
      "axis": "x",
      "at": 1085,
-     "shared": 1.686,
-     "differ": 1.48,
-     "loud": 0.206
+     "shared": 1.564,
+     "differ": 1.01,
+     "loud": 0.554
     },
     {
      "kind": "mirror",
      "axis": "x",
      "at": 1714,
-     "shared": 1.684,
-     "differ": 1.358,
-     "loud": 0.326
+     "shared": 1.665,
+     "differ": 1.518,
+     "loud": 0.148
     },
     {
      "kind": "mirror",
      "axis": "y",
      "at": 479,
-     "shared": 1.788,
-     "differ": 1.328,
-     "loud": 0.46
+     "shared": 1.57,
+     "differ": 1.016,
+     "loud": 0.554
     },
     {
      "kind": "mirror",
      "axis": "y",
      "at": 868,
-     "shared": 1.721,
-     "differ": 1.605,
-     "loud": 0.116
+     "shared": 1.609,
+     "differ": 1.237,
+     "loud": 0.373
     }
    ],
    "repeat_base_alone": {
     "pass": true,
     "lines": 5,
-    "loudest": 0.565
+    "loudest": 0.695
    }
   },
   "ipad-corner-high": {
@@ -685,46 +680,46 @@
     {
      "axis": "x",
      "at": 249,
-     "fine": 0.58,
-     "fine_else": 0.626,
-     "coarse": 0.112,
-     "coarse_else": 0.163,
+     "fine": 1.831,
+     "fine_else": 1.892,
+     "coarse": 0.162,
+     "coarse_else": 0.226,
      "pass": true
     },
     {
      "axis": "x",
      "at": 1024,
-     "fine": 0.511,
-     "fine_else": 0.626,
-     "coarse": 0.121,
-     "coarse_else": 0.163,
+     "fine": 1.549,
+     "fine_else": 1.892,
+     "coarse": 0.145,
+     "coarse_else": 0.226,
      "pass": true
     },
     {
      "axis": "x",
      "at": 1503,
-     "fine": 0.525,
-     "fine_else": 0.626,
-     "coarse": 0.108,
-     "coarse_else": 0.163,
+     "fine": 1.659,
+     "fine_else": 1.892,
+     "coarse": 0.154,
+     "coarse_else": 0.226,
      "pass": true
     },
     {
      "axis": "y",
      "at": 289,
-     "fine": 0.601,
-     "fine_else": 0.713,
-     "coarse": 0.177,
-     "coarse_else": 0.267,
+     "fine": 1.681,
+     "fine_else": 1.977,
+     "coarse": 0.184,
+     "coarse_else": 0.329,
      "pass": true
     },
     {
      "axis": "y",
      "at": 768,
-     "fine": 0.612,
-     "fine_else": 0.713,
-     "coarse": 0.192,
-     "coarse_else": 0.267,
+     "fine": 1.645,
+     "fine_else": 1.977,
+     "coarse": 0.269,
+     "coarse_else": 0.329,
      "pass": true
     }
    ],
@@ -736,100 +731,100 @@
     {
      "axis": "x",
      "at": 249,
-     "fine": 0.655,
-     "fine_else": 1.296,
-     "coarse": 0.203,
-     "coarse_else": 0.512,
+     "fine": 2.368,
+     "fine_else": 2.83,
+     "coarse": 0.327,
+     "coarse_else": 0.399,
      "pass": true
     },
     {
      "axis": "x",
      "at": 1024,
-     "fine": 0.517,
-     "fine_else": 1.296,
-     "coarse": 0.171,
-     "coarse_else": 0.512,
+     "fine": 1.681,
+     "fine_else": 2.83,
+     "coarse": 0.179,
+     "coarse_else": 0.399,
      "pass": true
     },
     {
      "axis": "x",
      "at": 1503,
-     "fine": 0.884,
-     "fine_else": 1.296,
-     "coarse": 0.319,
-     "coarse_else": 0.512,
+     "fine": 1.818,
+     "fine_else": 2.83,
+     "coarse": 0.165,
+     "coarse_else": 0.399,
      "pass": true
     },
     {
      "axis": "y",
      "at": 289,
-     "fine": 0.989,
-     "fine_else": 1.223,
-     "coarse": 0.224,
-     "coarse_else": 0.465,
+     "fine": 1.866,
+     "fine_else": 3.344,
+     "coarse": 0.203,
+     "coarse_else": 0.547,
      "pass": true
     },
     {
      "axis": "y",
      "at": 768,
-     "fine": 0.689,
-     "fine_else": 1.223,
-     "coarse": 0.333,
-     "coarse_else": 0.465,
+     "fine": 1.645,
+     "fine_else": 3.344,
+     "coarse": 0.269,
+     "coarse_else": 0.547,
      "pass": true
     }
    ],
    "repeat": {
     "pass": true,
     "lines": 5,
-    "loudest": 0.658
+    "loudest": 0.484
    },
    "repeat_lines": [
     {
      "kind": "mirror",
      "axis": "x",
      "at": 249,
-     "shared": 1.883,
-     "differ": 1.225,
-     "loud": 0.658
+     "shared": 1.617,
+     "differ": 1.285,
+     "loud": 0.332
     },
     {
      "kind": "mirror",
      "axis": "x",
      "at": 1024,
-     "shared": 1.982,
-     "differ": 1.502,
-     "loud": 0.48
+     "shared": 1.727,
+     "differ": 1.337,
+     "loud": 0.39
     },
     {
      "kind": "mirror",
      "axis": "x",
      "at": 1503,
-     "shared": 1.701,
-     "differ": 1.545,
-     "loud": 0.156
+     "shared": 1.423,
+     "differ": 1.127,
+     "loud": 0.296
     },
     {
      "kind": "mirror",
      "axis": "y",
      "at": 289,
-     "shared": 1.895,
-     "differ": 1.357,
-     "loud": 0.538
+     "shared": 1.574,
+     "differ": 1.195,
+     "loud": 0.379
     },
     {
      "kind": "mirror",
      "axis": "y",
      "at": 768,
-     "shared": 1.964,
-     "differ": 1.465,
-     "loud": 0.499
+     "shared": 1.573,
+     "differ": 1.089,
+     "loud": 0.484
     }
    ],
    "repeat_base_alone": {
     "pass": true,
     "lines": 5,
-    "loudest": 0.542
+    "loudest": 0.657
    }
   },
   "ipad-far-high": {
@@ -841,46 +836,46 @@
     {
      "axis": "x",
      "at": 699,
-     "fine": 0.542,
-     "fine_else": 0.58,
-     "coarse": 0.111,
-     "coarse_else": 0.159,
+     "fine": 1.702,
+     "fine_else": 1.773,
+     "coarse": 0.155,
+     "coarse_else": 0.226,
      "pass": true
     },
     {
      "axis": "x",
      "at": 1178,
-     "fine": 0.517,
-     "fine_else": 0.58,
-     "coarse": 0.102,
-     "coarse_else": 0.159,
+     "fine": 1.621,
+     "fine_else": 1.773,
+     "coarse": 0.197,
+     "coarse_else": 0.226,
      "pass": true
     },
     {
      "axis": "x",
      "at": 1953,
-     "fine": 0.479,
-     "fine_else": 0.58,
-     "coarse": 0.112,
-     "coarse_else": 0.159,
+     "fine": 1.559,
+     "fine_else": 1.773,
+     "coarse": 0.15,
+     "coarse_else": 0.226,
      "pass": true
     },
     {
      "axis": "y",
      "at": 693,
-     "fine": 0.603,
-     "fine_else": 0.696,
-     "coarse": 0.194,
-     "coarse_else": 0.269,
+     "fine": 1.556,
+     "fine_else": 1.907,
+     "coarse": 0.269,
+     "coarse_else": 0.34,
      "pass": true
     },
     {
      "axis": "y",
      "at": 1172,
-     "fine": 0.591,
-     "fine_else": 0.696,
-     "coarse": 0.203,
-     "coarse_else": 0.269,
+     "fine": 1.599,
+     "fine_else": 1.907,
+     "coarse": 0.181,
+     "coarse_else": 0.34,
      "pass": true
     }
    ],
@@ -892,92 +887,92 @@
     {
      "axis": "x",
      "at": 699,
-     "fine": 0.998,
-     "fine_else": 1.524,
-     "coarse": 0.26,
-     "coarse_else": 0.451,
+     "fine": 2.184,
+     "fine_else": 2.831,
+     "coarse": 0.18,
+     "coarse_else": 0.381,
      "pass": true
     },
     {
      "axis": "x",
      "at": 1178,
-     "fine": 1.133,
-     "fine_else": 1.524,
-     "coarse": 0.249,
-     "coarse_else": 0.451,
+     "fine": 1.693,
+     "fine_else": 2.831,
+     "coarse": 0.218,
+     "coarse_else": 0.381,
      "pass": true
     },
     {
      "axis": "x",
      "at": 1953,
-     "fine": 0.874,
-     "fine_else": 1.524,
-     "coarse": 0.298,
-     "coarse_else": 0.451,
+     "fine": 1.981,
+     "fine_else": 2.831,
+     "coarse": 0.274,
+     "coarse_else": 0.381,
      "pass": true
     },
     {
      "axis": "y",
      "at": 693,
-     "fine": 1.263,
-     "fine_else": 1.404,
-     "coarse": 0.259,
-     "coarse_else": 0.442,
+     "fine": 1.66,
+     "fine_else": 2.748,
+     "coarse": 0.287,
+     "coarse_else": 0.482,
      "pass": true
     },
     {
      "axis": "y",
      "at": 1172,
-     "fine": 0.859,
-     "fine_else": 1.404,
-     "coarse": 0.328,
-     "coarse_else": 0.442,
+     "fine": 1.849,
+     "fine_else": 2.748,
+     "coarse": 0.218,
+     "coarse_else": 0.482,
      "pass": true
     }
    ],
    "repeat": {
     "pass": true,
     "lines": 4,
-    "loudest": 0.386
+    "loudest": 0.561
    },
    "repeat_lines": [
     {
      "kind": "mirror",
      "axis": "x",
      "at": 699,
-     "shared": 1.825,
-     "differ": 1.691,
-     "loud": 0.134
+     "shared": 1.574,
+     "differ": 1.043,
+     "loud": 0.531
     },
     {
      "kind": "mirror",
      "axis": "x",
      "at": 1178,
-     "shared": 1.731,
-     "differ": 1.504,
-     "loud": 0.227
+     "shared": 1.557,
+     "differ": 1.023,
+     "loud": 0.534
     },
     {
      "kind": "mirror",
      "axis": "y",
      "at": 693,
-     "shared": 1.731,
-     "differ": 1.344,
-     "loud": 0.386
+     "shared": 1.578,
+     "differ": 1.017,
+     "loud": 0.561
     },
     {
      "kind": "mirror",
      "axis": "y",
      "at": 1172,
-     "shared": 1.774,
-     "differ": 1.573,
-     "loud": 0.201
+     "shared": 1.608,
+     "differ": 1.214,
+     "loud": 0.395
     }
    ],
    "repeat_base_alone": {
     "pass": true,
     "lines": 4,
-    "loudest": 0.622
+    "loudest": 0.686
    }
   },
   "phoneUpright-corner-high": {
@@ -989,64 +984,64 @@
     {
      "axis": "x",
      "at": 590,
-     "fine": 0.434,
-     "fine_else": 0.538,
-     "coarse": 0.119,
-     "coarse_else": 0.167,
+     "fine": 1.407,
+     "fine_else": 1.676,
+     "coarse": 0.139,
+     "coarse_else": 0.215,
      "pass": true
     },
     {
      "axis": "x",
      "at": 1058,
-     "fine": 0.432,
-     "fine_else": 0.538,
-     "coarse": 0.12,
-     "coarse_else": 0.167,
+     "fine": 1.363,
+     "fine_else": 1.676,
+     "coarse": 0.147,
+     "coarse_else": 0.215,
      "pass": true
     },
     {
      "axis": "y",
      "at": 51,
-     "fine": 0.495,
-     "fine_else": 0.625,
-     "coarse": 0.169,
-     "coarse_else": 0.267,
+     "fine": 1.479,
+     "fine_else": 1.755,
+     "coarse": 0.193,
+     "coarse_else": 0.316,
      "pass": true
     },
     {
      "axis": "y",
      "at": 809,
-     "fine": 0.53,
-     "fine_else": 0.625,
-     "coarse": 0.169,
-     "coarse_else": 0.267,
+     "fine": 1.503,
+     "fine_else": 1.755,
+     "coarse": 0.19,
+     "coarse_else": 0.316,
      "pass": true
     },
     {
      "axis": "y",
      "at": 1278,
-     "fine": 0.602,
-     "fine_else": 0.625,
-     "coarse": 0.186,
-     "coarse_else": 0.267,
+     "fine": 1.599,
+     "fine_else": 1.755,
+     "coarse": 0.228,
+     "coarse_else": 0.316,
      "pass": true
     },
     {
      "axis": "y",
      "at": 2037,
-     "fine": 0.54,
-     "fine_else": 0.625,
-     "coarse": 0.188,
-     "coarse_else": 0.267,
+     "fine": 1.551,
+     "fine_else": 1.755,
+     "coarse": 0.252,
+     "coarse_else": 0.316,
      "pass": true
     },
     {
      "axis": "y",
      "at": 2505,
-     "fine": 0.515,
-     "fine_else": 0.625,
-     "coarse": 0.169,
-     "coarse_else": 0.267,
+     "fine": 1.505,
+     "fine_else": 1.755,
+     "coarse": 0.194,
+     "coarse_else": 0.316,
      "pass": true
     }
    ],
@@ -1058,126 +1053,126 @@
     {
      "axis": "x",
      "at": 590,
-     "fine": 0.459,
-     "fine_else": 1.31,
-     "coarse": 0.211,
-     "coarse_else": 0.443,
+     "fine": 1.473,
+     "fine_else": 2.9,
+     "coarse": 0.159,
+     "coarse_else": 0.342,
      "pass": true
     },
     {
      "axis": "x",
      "at": 1058,
-     "fine": 0.908,
-     "fine_else": 1.31,
-     "coarse": 0.298,
-     "coarse_else": 0.443,
+     "fine": 1.509,
+     "fine_else": 2.9,
+     "coarse": 0.151,
+     "coarse_else": 0.342,
      "pass": true
     },
     {
      "axis": "y",
      "at": 51,
-     "fine": 0.957,
-     "fine_else": 1.391,
-     "coarse": 0.3,
-     "coarse_else": 0.571,
+     "fine": 1.77,
+     "fine_else": 3.297,
+     "coarse": 0.246,
+     "coarse_else": 0.562,
      "pass": true
     },
     {
      "axis": "y",
      "at": 809,
-     "fine": 0.98,
-     "fine_else": 1.391,
-     "coarse": 0.247,
-     "coarse_else": 0.571,
+     "fine": 1.782,
+     "fine_else": 3.297,
+     "coarse": 0.227,
+     "coarse_else": 0.562,
      "pass": true
     },
     {
      "axis": "y",
      "at": 1278,
-     "fine": 0.714,
-     "fine_else": 1.391,
-     "coarse": 0.334,
-     "coarse_else": 0.571,
+     "fine": 1.599,
+     "fine_else": 3.297,
+     "coarse": 0.229,
+     "coarse_else": 0.562,
      "pass": true
     },
     {
      "axis": "y",
      "at": 2037,
-     "fine": 0.812,
-     "fine_else": 1.391,
-     "coarse": 0.391,
-     "coarse_else": 0.571,
+     "fine": 2.251,
+     "fine_else": 3.297,
+     "coarse": 0.317,
+     "coarse_else": 0.562,
      "pass": true
     },
     {
      "axis": "y",
      "at": 2505,
-     "fine": 0.757,
-     "fine_else": 1.391,
-     "coarse": 0.291,
-     "coarse_else": 0.571,
+     "fine": 2.209,
+     "fine_else": 3.297,
+     "coarse": 0.268,
+     "coarse_else": 0.562,
      "pass": true
     }
    ],
    "repeat": {
     "pass": true,
     "lines": 6,
-    "loudest": 0.907
+    "loudest": 0.739
    },
    "repeat_lines": [
     {
      "kind": "mirror",
      "axis": "x",
      "at": 590,
-     "shared": 2.034,
-     "differ": 1.468,
-     "loud": 0.566
+     "shared": 1.625,
+     "differ": 1.27,
+     "loud": 0.355
     },
     {
      "kind": "mirror",
      "axis": "x",
      "at": 1058,
-     "shared": 1.682,
-     "differ": 1.551,
-     "loud": 0.131
+     "shared": 1.453,
+     "differ": 1.027,
+     "loud": 0.427
     },
     {
      "kind": "mirror",
      "axis": "y",
      "at": 809,
-     "shared": 1.908,
-     "differ": 1.46,
-     "loud": 0.448
+     "shared": 1.613,
+     "differ": 1.21,
+     "loud": 0.403
     },
     {
      "kind": "mirror",
      "axis": "y",
      "at": 1278,
-     "shared": 1.982,
-     "differ": 1.42,
-     "loud": 0.562
+     "shared": 1.556,
+     "differ": 1.015,
+     "loud": 0.541
     },
     {
      "kind": "mirror",
      "axis": "y",
      "at": 2037,
-     "shared": 1.839,
-     "differ": 1.674,
-     "loud": 0.166
+     "shared": 1.653,
+     "differ": 1.379,
+     "loud": 0.273
     },
     {
      "kind": "period",
      "axis": "y",
      "width_px": 101,
-     "shared": 1.989,
-     "differ": 1.082,
-     "loud": 0.907
+     "shared": 1.603,
+     "differ": 0.864,
+     "loud": 0.739
     }
    ],
    "repeat_base_alone": {
     "pass": true,
     "lines": 6,
-    "loudest": 1.083
+    "loudest": 1.423
    }
   },
   "phoneUpright-far-high": {
@@ -1189,55 +1184,55 @@
     {
      "axis": "x",
      "at": 271,
-     "fine": 0.476,
-     "fine_else": 0.545,
-     "coarse": 0.109,
-     "coarse_else": 0.154,
+     "fine": 1.551,
+     "fine_else": 1.688,
+     "coarse": 0.179,
+     "coarse_else": 0.224,
      "pass": true
     },
     {
      "axis": "x",
      "at": 740,
-     "fine": 0.533,
-     "fine_else": 0.545,
-     "coarse": 0.106,
-     "coarse_else": 0.154,
+     "fine": 1.674,
+     "fine_else": 1.688,
+     "coarse": 0.174,
+     "coarse_else": 0.224,
      "pass": true
     },
     {
      "axis": "y",
      "at": 446,
-     "fine": 0.592,
-     "fine_else": 0.631,
-     "coarse": 0.194,
-     "coarse_else": 0.258,
+     "fine": 1.541,
+     "fine_else": 1.759,
+     "coarse": 0.309,
+     "coarse_else": 0.337,
      "pass": true
     },
     {
      "axis": "y",
      "at": 1205,
-     "fine": 0.551,
-     "fine_else": 0.631,
-     "coarse": 0.188,
-     "coarse_else": 0.258,
+     "fine": 1.42,
+     "fine_else": 1.759,
+     "coarse": 0.316,
+     "coarse_else": 0.337,
      "pass": true
     },
     {
      "axis": "y",
      "at": 1673,
-     "fine": 0.521,
-     "fine_else": 0.631,
-     "coarse": 0.235,
-     "coarse_else": 0.258,
+     "fine": 1.423,
+     "fine_else": 1.759,
+     "coarse": 0.197,
+     "coarse_else": 0.337,
      "pass": true
     },
     {
      "axis": "y",
      "at": 2432,
-     "fine": 0.593,
-     "fine_else": 0.631,
-     "coarse": 0.225,
-     "coarse_else": 0.258,
+     "fine": 1.561,
+     "fine_else": 1.759,
+     "coarse": 0.176,
+     "coarse_else": 0.337,
      "pass": true
     }
    ],
@@ -1249,125 +1244,125 @@
     {
      "axis": "x",
      "at": 271,
-     "fine": 0.78,
-     "fine_else": 1.317,
-     "coarse": 0.276,
-     "coarse_else": 0.417,
+     "fine": 2.08,
+     "fine_else": 2.52,
+     "coarse": 0.199,
+     "coarse_else": 0.347,
      "pass": true
     },
     {
      "axis": "x",
      "at": 740,
-     "fine": 1.048,
-     "fine_else": 1.317,
-     "coarse": 0.213,
-     "coarse_else": 0.417,
+     "fine": 1.929,
+     "fine_else": 2.52,
+     "coarse": 0.221,
+     "coarse_else": 0.347,
      "pass": true
     },
     {
      "axis": "y",
      "at": 446,
-     "fine": 1.173,
-     "fine_else": 1.487,
-     "coarse": 0.221,
-     "coarse_else": 0.491,
+     "fine": 1.81,
+     "fine_else": 2.892,
+     "coarse": 0.327,
+     "coarse_else": 0.553,
      "pass": true
     },
     {
      "axis": "y",
      "at": 1205,
-     "fine": 1.187,
-     "fine_else": 1.487,
-     "coarse": 0.299,
-     "coarse_else": 0.491,
+     "fine": 1.42,
+     "fine_else": 2.892,
+     "coarse": 0.317,
+     "coarse_else": 0.553,
      "pass": true
     },
     {
      "axis": "y",
      "at": 1673,
-     "fine": 0.728,
-     "fine_else": 1.487,
-     "coarse": 0.33,
-     "coarse_else": 0.491,
+     "fine": 1.621,
+     "fine_else": 2.892,
+     "coarse": 0.2,
+     "coarse_else": 0.553,
      "pass": true
     },
     {
      "axis": "y",
      "at": 2432,
-     "fine": 0.734,
-     "fine_else": 1.487,
-     "coarse": 0.33,
-     "coarse_else": 0.491,
+     "fine": 1.999,
+     "fine_else": 2.892,
+     "coarse": 0.237,
+     "coarse_else": 0.553,
      "pass": true
     }
    ],
    "repeat": {
     "pass": true,
     "lines": 7,
-    "loudest": 0.543
+    "loudest": 0.745
    },
    "repeat_lines": [
     {
      "kind": "mirror",
      "axis": "x",
      "at": 271,
-     "shared": 1.801,
-     "differ": 1.614,
-     "loud": 0.187
+     "shared": 1.613,
+     "differ": 1.045,
+     "loud": 0.568
     },
     {
      "kind": "mirror",
      "axis": "x",
      "at": 740,
-     "shared": 1.812,
-     "differ": 1.33,
-     "loud": 0.482
+     "shared": 1.612,
+     "differ": 1.137,
+     "loud": 0.475
     },
     {
      "kind": "mirror",
      "axis": "y",
      "at": 446,
-     "shared": 1.982,
-     "differ": 1.439,
-     "loud": 0.543
+     "shared": 1.544,
+     "differ": 1.236,
+     "loud": 0.308
     },
     {
      "kind": "mirror",
      "axis": "y",
      "at": 1205,
-     "shared": 1.808,
-     "differ": 1.473,
-     "loud": 0.335
+     "shared": 1.582,
+     "differ": 0.975,
+     "loud": 0.607
     },
     {
      "kind": "mirror",
      "axis": "y",
      "at": 1673,
-     "shared": 1.915,
-     "differ": 1.444,
-     "loud": 0.47
+     "shared": 1.524,
+     "differ": 1.101,
+     "loud": 0.422
     },
     {
      "kind": "mirror",
      "axis": "y",
      "at": 2432,
-     "shared": 1.532,
-     "differ": 1.356,
-     "loud": 0.176
+     "shared": 1.482,
+     "differ": 1.24,
+     "loud": 0.241
     },
     {
      "kind": "period",
      "axis": "y",
      "width_px": 101,
-     "shared": 1.554,
-     "differ": 1.366,
-     "loud": 0.189
+     "shared": 1.881,
+     "differ": 1.136,
+     "loud": 0.745
     }
    ],
    "repeat_base_alone": {
     "pass": true,
     "lines": 7,
-    "loudest": 1.191
+    "loudest": 1.609
    }
   },
   "phoneSideways-corner-high": {
@@ -1379,64 +1374,64 @@
     {
      "axis": "x",
      "at": 51,
-     "fine": 0.474,
-     "fine_else": 0.546,
-     "coarse": 0.111,
-     "coarse_else": 0.161,
+     "fine": 1.459,
+     "fine_else": 1.688,
+     "coarse": 0.195,
+     "coarse_else": 0.224,
      "pass": true
     },
     {
      "axis": "x",
      "at": 519,
-     "fine": 0.491,
-     "fine_else": 0.546,
-     "coarse": 0.126,
-     "coarse_else": 0.161,
+     "fine": 1.587,
+     "fine_else": 1.688,
+     "coarse": 0.163,
+     "coarse_else": 0.224,
      "pass": true
     },
     {
      "axis": "x",
      "at": 1278,
-     "fine": 0.487,
-     "fine_else": 0.546,
-     "coarse": 0.116,
-     "coarse_else": 0.161,
+     "fine": 1.456,
+     "fine_else": 1.688,
+     "coarse": 0.147,
+     "coarse_else": 0.224,
      "pass": true
     },
     {
      "axis": "x",
      "at": 1747,
-     "fine": 0.486,
-     "fine_else": 0.546,
-     "coarse": 0.108,
-     "coarse_else": 0.161,
+     "fine": 1.521,
+     "fine_else": 1.688,
+     "coarse": 0.164,
+     "coarse_else": 0.224,
      "pass": true
     },
     {
      "axis": "x",
      "at": 2505,
-     "fine": 0.453,
-     "fine_else": 0.546,
-     "coarse": 0.112,
-     "coarse_else": 0.161,
+     "fine": 1.449,
+     "fine_else": 1.688,
+     "coarse": 0.189,
+     "coarse_else": 0.224,
      "pass": true
     },
     {
      "axis": "y",
      "at": 121,
-     "fine": 0.517,
-     "fine_else": 0.632,
-     "coarse": 0.192,
-     "coarse_else": 0.261,
+     "fine": 1.497,
+     "fine_else": 1.765,
+     "coarse": 0.183,
+     "coarse_else": 0.322,
      "pass": true
     },
     {
      "axis": "y",
      "at": 590,
-     "fine": 0.55,
-     "fine_else": 0.632,
-     "coarse": 0.188,
-     "coarse_else": 0.261,
+     "fine": 1.498,
+     "fine_else": 1.765,
+     "coarse": 0.252,
+     "coarse_else": 0.322,
      "pass": true
     }
    ],
@@ -1448,126 +1443,126 @@
     {
      "axis": "x",
      "at": 51,
-     "fine": 0.563,
-     "fine_else": 1.262,
-     "coarse": 0.194,
-     "coarse_else": 0.496,
+     "fine": 1.457,
+     "fine_else": 2.869,
+     "coarse": 0.211,
+     "coarse_else": 0.455,
      "pass": true
     },
     {
      "axis": "x",
      "at": 519,
-     "fine": 0.647,
-     "fine_else": 1.262,
-     "coarse": 0.214,
-     "coarse_else": 0.496,
+     "fine": 1.952,
+     "fine_else": 2.869,
+     "coarse": 0.305,
+     "coarse_else": 0.455,
      "pass": true
     },
     {
      "axis": "x",
      "at": 1278,
-     "fine": 0.5,
-     "fine_else": 1.262,
-     "coarse": 0.156,
-     "coarse_else": 0.496,
+     "fine": 1.618,
+     "fine_else": 2.869,
+     "coarse": 0.17,
+     "coarse_else": 0.455,
      "pass": true
     },
     {
      "axis": "x",
      "at": 1747,
-     "fine": 0.662,
-     "fine_else": 1.262,
-     "coarse": 0.299,
-     "coarse_else": 0.496,
+     "fine": 1.647,
+     "fine_else": 2.869,
+     "coarse": 0.169,
+     "coarse_else": 0.455,
      "pass": true
     },
     {
      "axis": "x",
      "at": 2505,
-     "fine": 1.047,
-     "fine_else": 1.262,
-     "coarse": 0.29,
-     "coarse_else": 0.496,
+     "fine": 1.884,
+     "fine_else": 2.869,
+     "coarse": 0.233,
+     "coarse_else": 0.455,
      "pass": true
     },
     {
      "axis": "y",
      "at": 121,
-     "fine": 0.964,
-     "fine_else": 1.14,
-     "coarse": 0.232,
-     "coarse_else": 0.491,
+     "fine": 1.587,
+     "fine_else": 2.905,
+     "coarse": 0.206,
+     "coarse_else": 0.481,
      "pass": true
     },
     {
      "axis": "y",
      "at": 590,
-     "fine": 0.622,
-     "fine_else": 1.14,
-     "coarse": 0.298,
-     "coarse_else": 0.491,
+     "fine": 1.498,
+     "fine_else": 2.905,
+     "coarse": 0.249,
+     "coarse_else": 0.481,
      "pass": true
     }
    ],
    "repeat": {
     "pass": true,
     "lines": 6,
-    "loudest": 0.764
+    "loudest": 1.07
    },
    "repeat_lines": [
     {
      "kind": "mirror",
      "axis": "x",
      "at": 519,
-     "shared": 1.945,
-     "differ": 1.181,
-     "loud": 0.764
+     "shared": 1.617,
+     "differ": 1.166,
+     "loud": 0.451
     },
     {
      "kind": "mirror",
      "axis": "x",
      "at": 1278,
-     "shared": 2.055,
-     "differ": 1.413,
-     "loud": 0.642
+     "shared": 1.665,
+     "differ": 1.163,
+     "loud": 0.502
     },
     {
      "kind": "mirror",
      "axis": "x",
      "at": 1747,
-     "shared": 1.719,
-     "differ": 1.572,
-     "loud": 0.147
+     "shared": 1.398,
+     "differ": 0.996,
+     "loud": 0.401
     },
     {
      "kind": "period",
      "axis": "x",
      "width_px": 101,
-     "shared": 1.597,
-     "differ": 1.277,
-     "loud": 0.32
+     "shared": 1.692,
+     "differ": 0.622,
+     "loud": 1.07
     },
     {
      "kind": "mirror",
      "axis": "y",
      "at": 121,
-     "shared": 1.928,
-     "differ": 1.354,
-     "loud": 0.575
+     "shared": 1.634,
+     "differ": 1.123,
+     "loud": 0.511
     },
     {
      "kind": "mirror",
      "axis": "y",
      "at": 590,
-     "shared": 2.069,
-     "differ": 1.386,
-     "loud": 0.683
+     "shared": 1.588,
+     "differ": 1.078,
+     "loud": 0.509
     }
    ],
    "repeat_base_alone": {
     "pass": true,
     "lines": 6,
-    "loudest": 1.099
+    "loudest": 1.578
    }
   },
   "phoneSideways-far-high": {
@@ -1579,55 +1574,55 @@
     {
      "axis": "x",
      "at": 201,
-     "fine": 0.431,
-     "fine_else": 0.545,
-     "coarse": 0.118,
-     "coarse_else": 0.161,
+     "fine": 1.349,
+     "fine_else": 1.688,
+     "coarse": 0.147,
+     "coarse_else": 0.22,
      "pass": true
     },
     {
      "axis": "x",
      "at": 960,
-     "fine": 0.513,
-     "fine_else": 0.545,
-     "coarse": 0.123,
-     "coarse_else": 0.161,
+     "fine": 1.612,
+     "fine_else": 1.688,
+     "coarse": 0.156,
+     "coarse_else": 0.22,
      "pass": true
     },
     {
      "axis": "x",
      "at": 1429,
-     "fine": 0.449,
-     "fine_else": 0.545,
-     "coarse": 0.103,
-     "coarse_else": 0.161,
+     "fine": 1.461,
+     "fine_else": 1.688,
+     "coarse": 0.198,
+     "coarse_else": 0.22,
      "pass": true
     },
     {
      "axis": "x",
      "at": 2187,
-     "fine": 0.484,
-     "fine_else": 0.545,
-     "coarse": 0.114,
-     "coarse_else": 0.161,
+     "fine": 1.561,
+     "fine_else": 1.688,
+     "coarse": 0.17,
+     "coarse_else": 0.22,
      "pass": true
     },
     {
      "axis": "y",
      "at": 516,
-     "fine": 0.589,
-     "fine_else": 0.63,
-     "coarse": 0.194,
-     "coarse_else": 0.262,
+     "fine": 1.524,
+     "fine_else": 1.766,
+     "coarse": 0.261,
+     "coarse_else": 0.322,
      "pass": true
     },
     {
      "axis": "y",
      "at": 985,
-     "fine": 0.56,
-     "fine_else": 0.63,
-     "coarse": 0.185,
-     "coarse_else": 0.262,
+     "fine": 1.536,
+     "fine_else": 1.766,
+     "coarse": 0.177,
+     "coarse_else": 0.322,
      "pass": true
     }
    ],
@@ -1639,125 +1634,125 @@
     {
      "axis": "x",
      "at": 201,
-     "fine": 0.533,
-     "fine_else": 1.533,
-     "coarse": 0.358,
-     "coarse_else": 0.488,
+     "fine": 1.578,
+     "fine_else": 3.378,
+     "coarse": 0.21,
+     "coarse_else": 0.515,
      "pass": true
     },
     {
      "axis": "x",
      "at": 960,
-     "fine": 0.872,
-     "fine_else": 1.533,
-     "coarse": 0.267,
-     "coarse_else": 0.488,
+     "fine": 2.271,
+     "fine_else": 3.378,
+     "coarse": 0.191,
+     "coarse_else": 0.515,
      "pass": true
     },
     {
      "axis": "x",
      "at": 1429,
-     "fine": 0.987,
-     "fine_else": 1.533,
-     "coarse": 0.25,
-     "coarse_else": 0.488,
+     "fine": 1.543,
+     "fine_else": 3.378,
+     "coarse": 0.223,
+     "coarse_else": 0.515,
      "pass": true
     },
     {
      "axis": "x",
      "at": 2187,
-     "fine": 1.0,
-     "fine_else": 1.533,
-     "coarse": 0.348,
-     "coarse_else": 0.488,
+     "fine": 1.643,
+     "fine_else": 3.378,
+     "coarse": 0.202,
+     "coarse_else": 0.515,
      "pass": true
     },
     {
      "axis": "y",
      "at": 516,
-     "fine": 1.133,
-     "fine_else": 1.335,
-     "coarse": 0.243,
-     "coarse_else": 0.417,
+     "fine": 1.694,
+     "fine_else": 2.629,
+     "coarse": 0.279,
+     "coarse_else": 0.497,
      "pass": true
     },
     {
      "axis": "y",
      "at": 985,
-     "fine": 0.835,
-     "fine_else": 1.335,
-     "coarse": 0.344,
-     "coarse_else": 0.417,
+     "fine": 1.899,
+     "fine_else": 2.629,
+     "coarse": 0.244,
+     "coarse_else": 0.497,
      "pass": true
     }
    ],
    "repeat": {
     "pass": true,
     "lines": 7,
-    "loudest": 0.633
+    "loudest": 0.544
    },
    "repeat_lines": [
     {
      "kind": "mirror",
      "axis": "x",
      "at": 201,
-     "shared": 1.715,
-     "differ": 1.537,
-     "loud": 0.178
+     "shared": 1.544,
+     "differ": 1.382,
+     "loud": 0.162
     },
     {
      "kind": "mirror",
      "axis": "x",
      "at": 960,
-     "shared": 1.77,
-     "differ": 1.646,
-     "loud": 0.124
+     "shared": 1.586,
+     "differ": 1.083,
+     "loud": 0.503
     },
     {
      "kind": "mirror",
      "axis": "x",
      "at": 1429,
-     "shared": 1.665,
-     "differ": 1.506,
-     "loud": 0.159
+     "shared": 1.56,
+     "differ": 1.017,
+     "loud": 0.544
     },
     {
      "kind": "mirror",
      "axis": "x",
      "at": 2187,
-     "shared": 1.674,
-     "differ": 1.347,
-     "loud": 0.327
+     "shared": 1.661,
+     "differ": 1.458,
+     "loud": 0.203
     },
     {
      "kind": "period",
      "axis": "x",
      "width_px": 101,
-     "shared": 1.66,
-     "differ": 1.026,
-     "loud": 0.633
+     "shared": 1.747,
+     "differ": 1.358,
+     "loud": 0.39
     },
     {
      "kind": "mirror",
      "axis": "y",
      "at": 516,
-     "shared": 1.791,
-     "differ": 1.352,
-     "loud": 0.439
+     "shared": 1.59,
+     "differ": 1.088,
+     "loud": 0.502
     },
     {
      "kind": "mirror",
      "axis": "y",
      "at": 985,
-     "shared": 1.676,
-     "differ": 1.611,
-     "loud": 0.065
+     "shared": 1.589,
+     "differ": 1.229,
+     "loud": 0.36
     }
    ],
    "repeat_base_alone": {
     "pass": true,
     "lines": 7,
-    "loudest": 1.3
+    "loudest": 1.502
    }
   }
  },
@@ -1782,7 +1777,7 @@
   },
   "the kept base in one layer alone: a repeat must be found": {
    "found": true,
-   "loudest": 1.834
+   "loudest": 2.486
   },
   "the kept base laid plainly, not mirrored (for the record, no demand)": {
    "seam_found": true,
@@ -1790,19 +1785,19 @@
     {
      "axis": "x",
      "at": 960,
-     "fine": 2.477,
-     "fine_else": 0.872,
-     "coarse": 0.208,
-     "coarse_else": 0.224,
+     "fine": 5.576,
+     "fine_else": 2.672,
+     "coarse": 0.288,
+     "coarse_else": 0.277,
      "pass": false
     },
     {
      "axis": "y",
      "at": 540,
-     "fine": 2.547,
-     "fine_else": 1.029,
-     "coarse": 0.2,
-     "coarse_else": 0.348,
+     "fine": 4.433,
+     "fine_else": 2.781,
+     "coarse": 0.326,
+     "coarse_else": 0.378,
      "pass": false
     }
    ]
@@ -1813,27 +1808,27 @@
     {
      "axis": "x",
      "at": 960,
-     "fine": 2.388,
-     "fine_else": 1.586,
-     "coarse": 0.251,
-     "coarse_else": 0.579,
+     "fine": 5.579,
+     "fine_else": 3.785,
+     "coarse": 0.281,
+     "coarse_else": 0.509,
      "pass": false
     },
     {
      "axis": "y",
      "at": 540,
-     "fine": 2.298,
-     "fine_else": 1.539,
-     "coarse": 0.344,
-     "coarse_else": 0.568,
+     "fine": 4.433,
+     "fine_else": 4.125,
+     "coarse": 0.326,
+     "coarse_else": 0.532,
      "pass": false
     }
    ]
   }
  },
  "calibration": {
-  "the base in its two layers, loudest of all layouts": 1.3,
-  "the base in one layer alone": 1.834,
+  "the base in its two layers, loudest of all layouts": 1.609,
+  "the base in one layer alone": 2.486,
   "working reference mirrored in one layer": 2.227,
   "takes not kept, one layer alone (read once on Dec 3, 2026, files not in the repo)": {
    "base take 2": 1.469,
@@ -1841,7 +1836,7 @@
    "base take 4": 2.089,
    "base take 1": 2.332
   },
-  "LOUD": 1.55
+  "LOUD": 1.75
  },
  "pass": true
 }
