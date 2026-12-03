@@ -779,7 +779,7 @@
    "wL": 1.5,
    "hL": 1.570588,
    "ax": 0.5,
-   "ay": 0.5,
+   "ay": 0.531835,
    "from": [
     "assets-src/fx-trail/original/t1_trail.png"
    ]
@@ -1879,7 +1879,7 @@
   "assets-src/fx-steel/pieces/spark-3.png": "c10a78941328baae9f0ace3e66ba97b03cbba52d783f273b6834d70743a0904b",
   "assets-src/fx-sunder/part.json": "e6c40383feba7a2333b2ab5b16f03192f514d8183d390be6917a3b25c9007148",
   "assets-src/fx-sunder/pieces/burst.png": "80af63c6e8a7a2bd51636bde4aded9b2dbacc0d4941f531bb584ebbcf72c204c",
-  "assets-src/fx-trail/part.json": "ee3b3e77c5a567392b9cd8e369d30dba84eeaa9c88c70b5d2f0f8755da2904a6",
+  "assets-src/fx-trail/part.json": "9512610d89d72af5c82a505ddcf79df8a2f10dd7ca416529302e931e2fdf1f85",
   "assets-src/fx-trail/pieces/trail.png": "6784bafb30cd240a6e4115b6be2be28568c1e4a9f3ef283b2a94e8b39469ac9c",
   "assets-src/mount-destrier/edge/horse-gallop-1.png": "193c6c3135c705535d47e1b616c737daf03493c91576d8bb947c13cefdbffa21",
   "assets-src/mount-destrier/edge/horse-gallop-2.png": "4bcb6aac2e80828fc94282c34a74cd3dbfb4f249c6319238487f3915eb826cf5",
