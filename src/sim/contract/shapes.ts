@@ -20,7 +20,8 @@ export function isHoled(shape: HazardShape): shape is HoledShape {
 /**
  * True when a round body, its centre at (x, y) and its radius `r`, lies WHOLLY inside the box: no part of
  * it over an edge, its rim on an edge counting as inside. No angle is worked: the box carries its half
- * length as a vector.
+ * length as a vector. Which end of the box was handed first to shapeBox makes no difference: the box has a
+ * middle and a half vector, no first end, and a box laid from its far end holds the same bodies.
  * PICK (types.ts, BoxShape: a box whose half length is zero has no normal, and so no width to lie along):
  * such a box holds no body. To undo: the one `if` below.
  */

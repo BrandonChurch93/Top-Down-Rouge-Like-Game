@@ -655,3 +655,63 @@ The lead's order of 11:02 AM MT. `HoledShape { kind: 'holed', of, hole }` and `H
 Tests: `tests/sim/contract/contract3c.test.ts` (10): the type refuses a reader written for an AnyShape; a holed shape is plain data; a body wholly inside a box, turned and laid backwards; the rule with the real rider's own test of a shape (`src/sim/rider/geometry.ts`), with a red control (the hole laid elsewhere); a spared body has no point on the band outside the strip, on a grid of places. Red by hand, MEASURED: with the body's radius left out of `bodyInBox` 3 of the 10 fail; with the hole left out of `touchesHoled` 2 fail.
 
 Asked of the boss (its readers are the Quake's pieces and the LA7 Breaker's tick): a word on the form before the flip.
+
+## The flip of Hazard.shape to HazardShape, by owner (ready for the lead's order; not cut. Dec 3, 2026, 11:38 AM MT)
+
+The lead's order of 11:34 AM MT. MEASURED at 11:17 AM MT on CONTRACT 3C's tree (`a14f166a`'s code; main `2b954df4` with 3B) with the one word of `src/sim/contract/types.ts` flipped (`Hazard.shape: HazardShape`): `npx tsc --noEmit -p .` prints 459 lines in 63 files. Every line number below is of that tree; a later main moves them, and the same probe (the one word, then tsc) prints the list again. What each line does is STATED from reading it; no turn below was built or run by me.
+
+A reader answers the hole in one of two ways (the contract's README, "CONTRACT 3C"): it TESTS it (`isHoled`, `touchesHoled`, `bodyInBox`) or it FILLS it (`wholeOf(h.shape)`, wrong toward danger only). Only three readers must test or draw: the rider's hit (B), the painter (F), the boss that lays it (J). Every other line below is one `wholeOf`.
+
+Two lines cure 340 of the 433 lines of tests: `tests/sim/boss/helpers.ts` l.361 and `tests/sim/boss/role-helpers.ts` l.312, `export function inside(s: AnyShape, p: Vec)`, the boss's. With `s: HazardShape` and one `wholeOf` (or a holed case that asks `bodyInBox(s.hole, p.x, p.y, 0)`), every `inside(h.shape, ...)` of 27 test files of the boss and the lords compiles (`tests/sim/boss/lords/helpers.ts` l.13 hands the same function on). They go first.
+
+**B, the rider and the field** (4 lines of code, 4 of tests)
+- `src/sim/rider/index.ts` l.1538, the hit step: THE reader that tests the hole. Either at the call, `isHoled(h.shape) ? touchesHoled(h.shape, r.pos.x, r.pos.y, radius, (whole) => shapeTouchesRider(whole, r.prev, r.pos, radius)) : shapeTouchesRider(h.shape, r.prev, r.pos, radius)`, or once in `src/sim/rider/geometry.ts` l.84 (`shapeTouchesRider(shape: HazardShape, ...)` with a `case 'holed'` that says the same), which cures `words.ts` l.57 too.
+- `src/sim/rider/way-out.ts` l.213, l.214: `shape: wholeOf(h.shape)`. The strip is no way out (LA7-gloaming-glade.md l.53, "LR29 is checked on the kit's gap as the kit sets it").
+- `src/sim/rider/words.ts` l.57, `slowShare`: `wholeOf(h.shape)`, or cured by the case in geometry.ts.
+- `tests/sim/rider/way-out.test.ts` l.567, l.568, l.577, l.586.
+
+**D, the enemies** (3 lines of code, 7 of tests)
+- `src/sim/enemies/index.ts` l.175 (the place of a hazard's shape; two errors on the one line): take `wholeOf` where `s` is read.
+- `src/sim/enemies/hand.ts` l.227: `shapeTouches(wholeOf(h.shape), p, r)`. A body takes no shelter in a strip.
+- `src/sim/enemies/crow.ts` l.93: `shape: wholeOf(lane.shape)`.
+- `tests/sim/enemies/beats.test.ts` l.35 (four errors on the line), `tests/sim/enemies/handbed.ts` l.115, `tests/sim/enemies/wayout.test.ts` l.397, l.400.
+
+**D2, the elites** (5 lines of code on 4, 9 of tests)
+- `src/sim/enemies/elites/play.ts` l.242 (the place of a shape; two errors): `wholeOf` where `s` is read; l.695, l.802, l.808: `shapeTouches(wholeOf(h.shape), ...)`.
+- `tests/sim/enemies/elites/bed.ts` l.261; `lanes.test.ts` l.61, l.63; `machine.test.ts` l.244, l.250; `trims-marks.test.ts` l.54, l.57, l.799, l.800.
+
+**F, the scene** (3 lines of code, 2 of tests)
+- `src/scenes/level/model.ts` l.1217, the painter: THE reader that draws the hole. `const s: HazardShape`, and a holed shape is drawn as its `of` in its family with the hole's two long edges in a thin ivory line, never the danger colour (LA7 l.53); where the painted outset closes a hole narrower than twice the outset it is painted closed (LEAD-RULINGS.md LR490 (12)). The printed footprint (`HazardMark.shape`) stays an AnyShape: the boss's Quake lays no mark and is drawn from the hazard's shape (the boss's word). Until that is built, `wholeOf` compiles and paints the band closed, which hides the shelter: a stand-in, to be named as one.
+- `src/scenes/level/model.ts` l.1232: `keptLane(lane, wholeOf(h.shape))` (the line 3B's pair already turned once).
+- `src/scenes/level/dev/ride.ts` l.55: `shapeCentre(wholeOf(h.shape))`.
+- `tests/scenes/level/stampede.test.ts` l.112, l.128.
+
+**H, the riders** (1 line of code, 2 of tests)
+- `bots/policy.ts` l.283, `threatShape` (it returns an AnyShape): `const s = wholeOf(h.shape)`. The gate's rider then flees the whole band and never rides the shelter, which is safe; a rider that uses the strip is a later choice.
+- `tests/bots/policy.test.ts` l.323, l.324.
+
+**J, the boss** (3 lines of code; 136 of tests, 114 of them cured by the two `inside` helpers)
+- `src/sim/boss/runner-la2.ts` l.126: `reachOf(wholeOf(hazard.shape))`; `src/sim/boss/skylord.ts` l.1081: `ownShape(wholeOf(second.shape))`; `src/sim/boss/warlord-la8.ts` l.188: `holds(wholeOf(h.shape), p)`.
+- `tests/sim/boss/helpers.ts` l.361 and `tests/sim/boss/role-helpers.ts` l.312 (above).
+- Left after them: `tests/sim/boss/giant-heavy.test.ts` l.198, l.323, l.331, l.344; `skylord-la1.test.ts` l.81, l.210; `skylord-la6.test.ts` l.133; `warlord.test.ts` l.393, l.394, l.395, l.400, l.405, l.418, l.445, l.446, l.447, l.451 to l.454, l.496.
+- Its own rule-moving rev, not a turn of a line (its word of 11:33 AM MT, STATED by it at about 2 hours): the Quake as ONE hazard, `shapeHoled(the band's sector, the strip's box)`, in the tell and in the strike; the pieces, the `group` and the wedge go; the tantrum asks `bodyInBox(hole, x, y, rider_hurt_radius_L)` (its PICK, for the lead and the manager to refuse); its way-out check takes `wholeOf`.
+
+**L1, the lords** (6 lines of code; 272 of tests, 226 of them cured by the boss's helper)
+- `src/sim/boss/lords/archon.ts` l.401, `late.ts` l.44, `queen.ts` l.542: the list `kept` of standing hazards' shapes is handed to `wayOut`; take `wholeOf(h.shape)` where `kept` is gathered. `frame.ts` l.873: the same for `shapes`.
+- `src/sim/boss/lords/beats.ts` l.100: `placeOf(wholeOf(h.shape))`. `vane.ts` l.67: `ownShape(wholeOf(h.shape))`.
+- Left after the helper: `tests/sim/boss/lords/archon-fight.test.ts` l.31; `baron-cards.test.ts` l.167, l.177, l.194, l.209, l.485, l.508, l.526, l.536; `m9-early.test.ts` l.98; `monarch-cards.test.ts` l.831, l.834; `monarch-fight.test.ts` l.31; `pharaoh-cards.test.ts` l.285 to l.287, l.303, l.326, l.327, l.331, l.332, l.344, l.345, l.360, l.381, l.385, l.402, l.502, l.503, l.558, l.559, l.576, l.588, l.761, l.804, l.807; `queen-cards.test.ts` l.1011, l.1014; `queen-fight.test.ts` l.69; `sovereign-fight.test.ts` l.31.
+
+**A, the contract** (the flip itself)
+- `src/sim/contract/types.ts`, `Hazard.shape: HazardShape`, with its words; `tests/sim/contract/contract3c.test.ts` l.36 (the line that holds "not flipped yet" turns to hold the flip); the README's rows.
+
+The order that keeps every tree green: each owner's turns compile on main BEFORE the flip (`wholeOf` takes an AnyShape as it is, and a parameter typed HazardShape takes an AnyShape), once CONTRACT 3C has landed. So the owners turn first, each in its own rev; the flip is then one line of mine, cut when the probe prints 0 lines, and the boss's Quake rides after it.
+
+## The pair of 3B, measured whole (Dec 3, 2026, 11:50 AM MT)
+
+MEASURED on a local scratch merge, never pushed, of CONTRACT 3B `3619d19e` with the scene's SCENE 29 rev 4b `f484d3a5` (which holds main `34a176cf`), in a second working tree of this clone, alone on the machine and niced:
+- `npx tsc --noEmit -p .` (11:12 AM MT): exit 0.
+- `nice -n 15 npm test` (11:23 to 11:40 AM MT, 1,057 s): exit 1. 602 files: 599 passed, 3 failed. 9,248 tests: 9,181 passed, 5 failed, 47 skipped, 15 todo. The five:
+  - `tests/world/marks/marks.test.ts`, three ("the row warning: the scene names its looks", "the row ring riderHit", "a look nobody knows never throws the picture away") and `tests/world/sheets/door.test.ts`, one ("gives every flag a bit of its own"): the four the scene named, the sheets' painter's to cure with WORLD 8 (the set of three: 3B, the scene's rev, WORLD 8).
+  - `tests/ui/carry.test.ts`, one ("the carry writes nothing under pipeline/compose/, research/, references/, game-plan/ or prompts/"): this machine's clone, not the pair's code. The carry asks git for a blob this partial clone does not hold, and the remote answered 503 ("could not fetch ... from promisor remote"). MEASURED again alone on the scratch (11:44) and on `agent/integration` without the scene's rev (11:46): the same failure with the same cause both times. Whether it passes in a full clone is the trial's to say.
+- `nice -n 15 npm run build` (11:44 AM MT): exit 0; dist/ holds 2,782 files, 73,308,481 bytes; paths not relative 0; outside addresses that could be loaded 0.
+A first whole run, begun at 11:12 beside my own focused runs, was stopped at 11:22 and thrown away: it showed five tests over their time limits under that load, and none of them failed in the run above.

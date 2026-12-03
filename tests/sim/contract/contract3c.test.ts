@@ -47,6 +47,20 @@ describe('contract 3C: the type makes a reader look', () => {
     expect(isHoled(laid) ? reader(laid.of) + reader(laid.hole) : reader(laid)).toBe(BAND.kind + STRIP.kind);
   });
 
+  it('a reader may turn before the flip: both ways compile and answer the same on an AnyShape, as Hazard.shape is today', () => {
+    const f = makeFixture();
+    const h = addHazard(f.state, {
+      ownerId: -1, owner: 'boss', attack: 'band', class: 'Hit', phase: 'live', shape: BAND,
+      liveAt: f.state.clock.tick, endAt: f.state.clock.tick, once: false, own: {},
+    });
+    const own = riderTouches(0, MID);
+    // The line an owner writes for the hit, on today's field: it compiles, and with no hole it is its own test.
+    const tested = isHoled(h.shape) ? touchesHoled(h.shape, 0, MID, HURT, own) : own(h.shape);
+    expect(tested).toBe(own(BAND));
+    expect(own(wholeOf(h.shape))).toBe(own(BAND));
+    expect(wholeOf(h.shape)).toBe(h.shape);
+  });
+
   it('is plain data: made by shapeHoled, it goes through JSON whole, and wholeOf leaves an AnyShape as it is', () => {
     expect(HOLED).toEqual({ kind: 'holed', of: BAND, hole: STRIP });
     expect(JSON.parse(JSON.stringify(HOLED))).toEqual(HOLED);

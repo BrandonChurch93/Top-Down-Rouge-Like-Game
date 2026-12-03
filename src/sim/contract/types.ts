@@ -307,7 +307,9 @@ export interface Rider {
   /**
    * Contract 3 (W5; BALANCE-build.md l.149): the rear hoof point, where the Fire trail is laid. The rider
    * writes it in step 5, after his place is final; the weapons read it. Absent until the rider writes it: a
-   * reader then takes rider.pos. The offset behind his place is a named setting of the data, never typed.
+   * reader then takes rider.pos. The offset behind his place is a named setting of the data, never typed:
+   * `rider_rear_hoof_back_L`, behind his place along his heading, which he keeps while he stands
+   * (kit/addenda/013-the-rear-hoof-point.md, Dec 3, 2026, closing rule 8 of addendum 012).
    */
   rearHoof?: Vec;
   /** The tick of the next food drop and the like are the field's; this bag is the rider module's own. */
