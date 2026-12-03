@@ -1,0 +1,116 @@
+// The rider's proof in the real level (level.html: the build's scene on the rules stepped by a replay's
+// inputs, the world entered by the app's door after installRider()).
+//   node src/world/rider/dev/proof.mjs
+//     --replay replays/la1-1-none-seed-0.json   the replay whose inputs are played
+//     --base /out/work/rider/assets/            where the packs lie as the page sees them (npm run art -- --out out/work/rider/assets)
+//     --still <step>                            the step of the stills, one a window of config/showcase.json
+//     --clip <step> --seconds 5                 the first step of the clip (the wide window), its length
+//     --out assets-src/rider/proof
+//     --scan <step>                             no picture: the steps of his hits and turns up to that step
+// The files say `own ride of <replay>`: the replay's rider, seed and inputs on this tree's rules, which is the
+// recorded ride only where the page finds the replay's data set to be this tree's (level.json, sameData).
+// Written: a PNG a window, an MP4 of the clip (a picture a step of the rules), and level.json with what was
+// measured: the data sets, the packs, the stand-ins still laid, where the rider stands in each still, the
+// steps of his hits and turns inside the clip.
+import { spawnSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { basename, join } from 'node:path';
+import { createServer } from 'vite';
+import { args, at, config, ROOT } from '../../../../tools/lib.mjs';
+import { launch, pngBytes } from '../../../../tools/browser.mjs';
+
+const a = args();
+const cfg = config();
+const replay = typeof a.replay === 'string' ? a.replay : 'replays/la1-1-none-seed-0.json';
+const packBase = typeof a.base === 'string' ? a.base : '/out/work/rider/assets/';
+const OUT = typeof a.out === 'string' ? a.out : 'assets-src/rider/proof';
+const stillStep = Number(a.still);
+const clipStep = a.clip === undefined ? null : Number(a.clip);
+const clipSeconds = typeof a.seconds === 'string' ? Number(a.seconds) : 5;
+if (a.scan === undefined && (!Number.isInteger(stillStep) || (clipStep !== null && (!Number.isInteger(clipStep) || clipStep > stillStep)))) { console.error('proof: name --still <step>, and --clip <step> at or before it'); process.exit(1); }
+const file = JSON.parse(readFileSync(at(replay), 'utf8'));
+const name = basename(replay, '.json');
+const windows = Object.entries(cfg.windows).filter(([, w]) => w && typeof w === 'object');
+const LEVEL = '/src/world/rider/dev/level.html';
+
+const server = await createServer({
+  configFile: false, root: ROOT, logLevel: 'error',
+  server: { host: '127.0.0.1', port: 0, strictPort: false, hmr: false, watch: null },
+  optimizeDeps: { entries: ['src/world/rider/dev/level.html'] },
+  cacheDir: at('out/work/rider/.vite'),
+});
+await server.listen();
+const base = `http://127.0.0.1:${server.httpServer.address().port}`;
+const { browser, version, drawing } = await launch({ gpu: Boolean(a.gpu) });
+let failed = false;
+const facts = { made: `node src/world/rider/dev/proof.mjs --replay ${replay} --still ${stillStep}${clipStep === null ? '' : ` --clip ${clipStep} --seconds ${clipSeconds}`}`, browser: version, drawing, replay, base: packBase, windows: {}, clip: null };
+try {
+  mkdirSync(at(OUT), { recursive: true });
+  for (const [key, w] of windows) {
+    const { width, height } = w;
+    const context = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: 1 });
+    const page = await context.newPage();
+    const outside = [], errors = [];
+    await page.route('**/*', (route) => {
+      const url = route.request().url();
+      if (url.startsWith(base) || url.startsWith('data:') || url.startsWith('blob:')) return route.continue();
+      outside.push(url);
+      return route.abort();
+    });
+    page.on('pageerror', (e) => errors.push(String(e.message ?? e)));
+    page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
+    await page.goto(base + LEVEL);
+    await page.waitForFunction(() => Boolean(window.riderLevel), null, { timeout: 120000 }).catch(() => { throw new Error(`the level page did not start: ${errors.join(' | ') || 'no error was given'}`); });
+    const loaded = await page.evaluate((f) => window.riderLevel.load(f), file);
+    const before = await page.evaluate(() => window.riderLevel.show(0).standIns.map((s) => s.id ?? s));
+    const world = await page.evaluate((b) => window.riderLevel.world(b), packBase);
+    if (!world.ready || !world.stood || !world.rider) throw new Error(`the world did not stand with a painter for the rider: ${JSON.stringify(world)}`);
+    if (a.scan !== undefined) {
+      // no picture: where the rider is hit and where he turns, for the choice of --clip and --still
+      const got = await page.evaluate((s) => window.riderLevel.stepTo(s), Number(a.scan));
+      console.log(`proof: scan to step ${got.step}: end ${got.end}; hits at ${got.hits.join(', ')}; turns at ${got.turns.join(', ')}`);
+      await context.close();
+      break;
+    }
+    let clip = null;
+    if (key === 'wide' && clipStep !== null) {
+      await page.evaluate((s) => window.riderLevel.stepTo(s), clipStep);
+      const dir = mkdtempSync(join(tmpdir(), 'rider-clip-'));
+      const pictures = Math.round(clipSeconds * loaded.hz);
+      let last = null;
+      for (let i = 0; i < pictures; i++) {
+        last = await page.evaluate((s) => { const got = window.riderLevel.stepTo(s); return { ...got, url: window.riderLevel.png(0) }; }, clipStep + i + 1);
+        writeFileSync(join(dir, `${String(i).padStart(5, '0')}.png`), pngBytes(last.url));
+      }
+      const mp4 = `${OUT}/Dusk Knight - Rider gallop turn and hit, own ride of ${name} steps ${clipStep + 1} to ${clipStep + pictures} - ${width}x${height}.mp4`;
+      const enc = spawnSync('ffmpeg', ['-y', '-loglevel', 'error', '-framerate', String(loaded.hz), '-i', join(dir, '%05d.png'), '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '18', '-movflags', '+faststart', at(mp4)], { encoding: 'utf8' });
+      rmSync(dir, { recursive: true, force: true });
+      if (enc.status !== 0) throw new Error(`ffmpeg: ${enc.stderr}`);
+      const inside = (list) => list.filter((s) => s > clipStep && s <= clipStep + pictures);
+      clip = { file: mp4, bytes: statSync(at(mp4)).size, sha256: createHash('sha256').update(readFileSync(at(mp4))).digest('hex'), pictures, fps: loaded.hz, from: clipStep + 1, to: clipStep + pictures, hits: inside(last.hits), turns: inside(last.turns) };
+      facts.clip = clip;
+      if (!clip.hits.length || !clip.turns.length) throw new Error(`the clip of steps ${clip.from} to ${clip.to} holds ${clip.hits.length} hits and ${clip.turns.length} turns: name another --clip`);
+      console.log(`proof: clip ${mp4}: ${clip.bytes} bytes, ${pictures} pictures at ${loaded.hz} a second; hits at steps ${clip.hits.join(', ') || 'none'}; turns at ${clip.turns.join(', ') || 'none'}`);
+    }
+    const got = await page.evaluate((s) => window.riderLevel.stepTo(s), stillStep);
+    const shot = await page.evaluate(() => { const counts = window.riderLevel.show(0); return { counts, url: window.riderLevel.png(0) }; });
+    const bytes = pngBytes(shot.url);
+    const still = `${OUT}/Dusk Knight - Rider in the level, own ride of ${name} step ${got.step} ${w.name} - ${width}x${height}.png`;
+    writeFileSync(at(still), bytes);
+    const after = shot.counts.standIns.map((s) => s.id ?? s);
+    facts.windows[key] = { name: w.name, width, height, loaded, world, step: got.step, tick: got.tick, end: got.end, enemies: got.enemies, parts: shot.counts.parts, pictures: shot.counts.pictures, rider: shot.counts.rider, standInsBefore: before.length, standInsAfter: after, riderStandInLaid: after.includes('level.rider'), file: still, bytes: bytes.length, sha256: createHash('sha256').update(bytes).digest('hex'), outside: outside.length, errors };
+    console.log(`proof: ${w.name} ${width}x${height}: step ${got.step}, bodies ${got.enemies}, pictures ${shot.counts.pictures}, parts ${shot.counts.parts}; stand-ins ${before.length} -> ${after.length}, level.rider ${after.includes('level.rider') ? 'STILL LAID' : 'no longer laid'}; ${shot.counts.rider.pxPerL.toFixed(2)} px a L, field ${loaded.field}; same data set as the replay: ${loaded.sameData}; ${still}`);
+    if (got.step !== stillStep || after.includes('level.rider') || !before.includes('level.rider') || errors.length || outside.length) { failed = true; console.error(`proof: FAULT in ${key}: ${errors.join(' | ')} ${got.end ?? ''}`); }
+    await context.close();
+  }
+  if (a.scan === undefined) writeFileSync(at(`${OUT}/level.json`), JSON.stringify(facts, null, 2) + '\n');
+} catch (e) {
+  failed = true;
+  console.error(`proof: ${e.message}`);
+} finally {
+  await browser.close();
+  await server.close();
+}
+process.exit(failed ? 1 : 0);
