@@ -79,22 +79,22 @@
    "stance": 195.0
   },
   "entry-1": {
-   "sheet": "original/t1_entry.png",
-   "sheetSha256": "9b57fe315a664733b0e8af4ff5d02c548a4cac77aab2f44ed9d466c581f9a4c7",
+   "sheet": "original/t2_entry.png",
+   "sheetSha256": "3283e0669ca06d638f2fc6f46702b12b270e63e4b61ea1bebd4aed4ede96ed36",
    "sheetBox": [
-    308,
-    279,
-    635,
-    743
+    738,
+    136,
+    1472,
+    955
    ],
-   "factor": 1.06445,
+   "factor": 0.53556,
    "box": [
-    603,
-    406,
-    348,
-    494
+    532,
+    461,
+    393,
+    439
    ],
-   "stance": 96.9
+   "stance": 168.0
   },
   "entry-2": {
    "sheet": "original/t1_entry.png",
@@ -349,24 +349,78 @@
    "stance": 137.0
   },
   "charge-strike-1": {
-   "sheet": "original/t1_chargestrike.png",
-   "sheetSha256": "982d98aa43f4ff095eab3e89cc35b5501876395c970a899e6a4c794ee8a752e4",
+   "sheet": "original/t4_chargestrike.png",
+   "sheetSha256": "b9e33d6100e47b8c2eda3b5a3c3e0427a8e0889d5c029537d1b83b70687dea12",
    "sheetBox": [
-    459,
-    323,
-    989,
-    756
+    284,
+    339,
+    672,
+    672
    ],
-   "factor": 0.85476,
+   "factor": 1.2642,
    "box": [
-    494,
-    530,
-    453,
-    370
+    490,
+    479,
+    491,
+    421
    ],
-   "stance": 205.5
+   "stance": 210.0
   },
   "charge-strike-2": {
+   "sheet": "original/t4_chargestrike.png",
+   "sheetSha256": "b9e33d6100e47b8c2eda3b5a3c3e0427a8e0889d5c029537d1b83b70687dea12",
+   "sheetBox": [
+    705,
+    316,
+    1007,
+    668
+   ],
+   "factor": 1.2642,
+   "box": [
+    599,
+    455,
+    382,
+    445
+   ],
+   "stance": 100.5
+  },
+  "charge-strike-3": {
+   "sheet": "original/t4_chargestrike.png",
+   "sheetSha256": "b9e33d6100e47b8c2eda3b5a3c3e0427a8e0889d5c029537d1b83b70687dea12",
+   "sheetBox": [
+    1008,
+    341,
+    1353,
+    673
+   ],
+   "factor": 1.2642,
+   "box": [
+    545,
+    480,
+    436,
+    420
+   ],
+   "stance": 154.9
+  },
+  "charge-strike-4": {
+   "sheet": "original/t4_chargestrike.png",
+   "sheetSha256": "b9e33d6100e47b8c2eda3b5a3c3e0427a8e0889d5c029537d1b83b70687dea12",
+   "sheetBox": [
+    1382,
+    315,
+    1672,
+    675
+   ],
+   "factor": 1.2642,
+   "box": [
+    613,
+    445,
+    367,
+    455
+   ],
+   "stance": 86.6
+  },
+  "charge-strike-5": {
    "sheet": "original/t1_chargestrike.png",
    "sheetSha256": "982d98aa43f4ff095eab3e89cc35b5501876395c970a899e6a4c794ee8a752e4",
    "sheetBox": [

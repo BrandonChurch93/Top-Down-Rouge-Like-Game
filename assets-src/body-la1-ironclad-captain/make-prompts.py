@@ -222,6 +222,28 @@ P["t2_idle"] = make(4,
     "4. He settles: the knees bent a little deeper, the shoulders dropped, the shield lowered a hand's breadth so that the "
     "helm shows whole above its rim, the falchion low by the rear thigh again as in figure 2.")
 
+# Round 3, the Rally's strike made right (the lead's word of Dec 3, 2026, 5:22 AM MT): take 2 had the words of take 1.
+# What take 2 lacks, looked at whole: the falchion grows where it is swung high. In its rebound (figure 3) and most of
+# all in its command (figure 4) the blade is far longer than in figure 1, near twice in the command. The words changed:
+# the blade's length is said against his own body in the two figures where it grew, and once more for all four; the
+# command's arm is asked bent, so that the blade does not stand as a pole above him. The rest is as it was.
+P["t3_rallystrike"] = make(5,
+    "Figures 2 to 5 are the rallying call itself; he strikes nobody and nothing leaves his body: no light, no ring, no sparks. "
+    "The feet stay planted in the same place in all four. The falchion is the same short heavy blade in all five figures: from "
+    "its pommel to its hooked tip it is only as long as his body from the belt to the top of the helm, exactly as in figure 1. "
+    "Lay the falchion of figure 1 beside the falchion of each other figure: they are equally long and equally broad.\n"
+    "2. He slams the flat of the falchion onto the face of the kite shield: the rear arm swung across the body, the blade flat "
+    "against the shield's middle, the shield jolted toward him, the shoulders hunched into the blow.\n"
+    "3. The blade rebounds: the falchion bounced up off the shield and swung out above the shield's upper rim, pointing up "
+    "and to the right, the rear arm half stretched, the helm thrown back, the cloak flung out behind. The blade is short: its "
+    "tip stands no higher than one helm's height above the plume.\n"
+    "4. The command: the falchion lifted above his helm in the rear hand, the elbow bent beside the helm and the fist just above "
+    "the plume, the blade upright; the shield pushed forward at arm's length in front of him, the chest out, the body risen "
+    "tall. The blade is the short broad blade of figure 1, not a long one: from the fist to the tip it is shorter than the kite "
+    "shield is tall.\n"
+    "5. He settles the shield back into guard: the shield drawn back in close in front of the chest and leading thigh, the "
+    "falchion coming down beside the rear shoulder, the knees bending again.")
+
 os.makedirs(os.path.join(HERE, "original"), exist_ok=True)
 path = os.path.join(HERE, "original", "prompts.json")
 old = {}

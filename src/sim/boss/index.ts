@@ -1088,9 +1088,10 @@ function quakeGap(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, kit: Ki
  * place the rest and then the opening. A giant's inherited slot never comes here (hookHolds).
  * While the rest stands in an attack's place the bag names no attack (own.attack is ''): by that the rest's
  * end knows it (nextPhase).
- * PICK (the same ruling names a named boss and a giant's inherited slot, not a giant's added attack): a giant
- * whose added attack was swapped for its plain attack, which fails the check too, rests in the attack's place
- * and then opens, as a named boss does at its loop's last place.
+ * A giant whose added attack was swapped for its plain attack, which fails the check too, rests in the attack's
+ * place and then opens, as a named boss does at its loop's last place: the manager's addendum 010, rule 4
+ * ("the land's rest stands in the place, and then the opening"), which sends a giant the same way where the
+ * When of its added attack does not hold and its inherited move cannot start either (beginStep).
  */
 function restInstead(state: State, ctx: Ctx, fight: BossFight): void {
   const own = bossOwn(fight);
@@ -1153,7 +1154,8 @@ function hookHolds(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, move: 
 
 /**
  * The When of the Bulwark Slam (card G4, ENEMIES-bosses.md l.658 "the rider is within 4 L").
- * PICK (the card, When): the range is measured from centre to centre.
+ * The range is measured from centre to centre (addendum 010, rule 6: "A When's range is measured from the
+ * giant's middle to the rider's middle").
  */
 function bulwarkHolds(state: State, ctx: Ctx, boss: Enemy): boolean {
   return dist(state.rider.pos, boss.pos) <= kitFor(state, ctx).giant.bulwark.withinL;
@@ -1312,7 +1314,13 @@ function cutAim(state: State, kit: Kit, own: BossOwn, boss: Enemy): number {
  * has a run (lungeFrom), and the way-out check holds for it (l.39, Keep a way out). A check that fails in an
  * inherited slot is a When that does not hold (the manager's ruling of Dec 2, 2026, 10:43 PM MT, Part 1
  * point 3), as for the Giant Hook.
- * PICK (the cards, When): the range is measured from centre to centre, as the Giant Hook's is.
+ * The manager's addendum 010 (kit/addenda/010-a-giant-against-its-body.md), rule 1: "At giant size the
+ * inherited rush has no near end. The When of the Giant Cut-in and the When of the Giant Ram hold from the
+ * row's far end down to the touch and nearer. Nothing else of the two rows changes". So the rows' near ends
+ * (`fromL` of the kit, the plan's 1.05 and 1.65 L) are read by nothing here; rule 3 lays the two as named
+ * overrides of the data, which is the data's to do, and with them the value read would be no near end too.
+ * The range is measured from centre to centre (addendum 010, rule 6: "A When's range is measured from the
+ * giant's middle to the rider's middle").
  * PICK (l.227 "a passable straight path"; no line says how long): as the Cut-in's clear flank, a run of at
  * least one tick of the lunge; the lane is then as long as the wall and the solids leave it.
  */
@@ -1322,7 +1330,7 @@ function lungeHolds(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, move:
   const c = move === 'cutin' ? kit.giant.cutin : kit.giant.ram;
   const rider = state.rider.pos;
   const away = dist(rider, boss.pos);
-  if (away < c.fromL || away > c.toL) return false;
+  if (away > c.toL) return false;
   const l = lungeFrom(state, ctx, fight, boss, c, boss.pos, lungeAim(state, kit, own, boss, move));
   return l !== null && wayOut(state, ctx, fight, kit, rider, tellOf(kit, own, c), laneMark(lungeTold(c, l)));
 }
@@ -1343,7 +1351,8 @@ function isLunge(attack: AttackName | ''): attack is 'cutin' | 'pounce' | 'ram' 
 
 /**
  * The When of the Wall Breaker (card G3, ENEMIES-bosses.md l.647 "the rider is 3 L or more away").
- * PICK (the card, When): the range is measured from centre to centre.
+ * The range is measured from centre to centre (addendum 010, rule 6: "A When's range is measured from the
+ * giant's middle to the rider's middle").
  */
 function wallBreakerHolds(state: State, ctx: Ctx, boss: Enemy): boolean {
   return dist(state.rider.pos, boss.pos) >= kitFor(state, ctx).giant.wallbreaker.fromL;
@@ -1381,7 +1390,8 @@ function layEndRing(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, told:
 
 /**
  * The When of the Pounce Chain (card G2, ENEMIES-bosses.md l.637 "the rider is 2 to 6 L away").
- * PICK (the card, When): the range is measured from centre to centre.
+ * The range is measured from centre to centre (addendum 010, rule 6: "A When's range is measured from the
+ * giant's middle to the rider's middle").
  */
 function pounceHolds(state: State, ctx: Ctx, boss: Enemy): boolean {
   const p = kitFor(state, ctx).giant.pounce;
@@ -1405,9 +1415,12 @@ function tries(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, move: Atta
 }
 
 /**
- * How long a slot of a giant's loop stays open (addendum 005, rule 1): "for as long as its own move lasts:
- * the tell, the strike and the recovery ... at their plain values". For the Pounce Chain that is the first
- * lane's tell, every lunge, the crouch between two, and the recovery (card G2, Timeline: 2.1 s, and 1.0 s).
+ * How long a slot of a giant's loop stays open. An inherited slot (addendum 005, rule 1): "for as long as its
+ * own move lasts: the tell, the strike and the recovery ... at their plain values". The slot of an added
+ * attack whose When fails on the far side (addendum 011, rule 3): "for as long as the added attack itself
+ * lasts, from the start of its tell to the end of its recovery at their plain values, read from the data by
+ * name". For the Pounce Chain that is the first lane's tell, every lunge, the crouch between two, and the
+ * recovery (card G2, Timeline); for the Wall Breaker the run and the end ring's time are its strike.
  */
 function slotTicks(ctx: Ctx, kit: Kit, move: AttackName): number {
   const card = attackOf(kit, move);
@@ -1417,6 +1430,19 @@ function slotTicks(ctx: Ctx, kit: Kit, move: AttackName): number {
     : move === 'wallbreaker' ? strike + ctx.ticks(kit.giant.wallbreaker.ringS)
     : strike;
   return ctx.ticks(card.tellS) + strikes + ctx.ticks(card.recoveryS);
+}
+
+/**
+ * The rider is beyond the far end of an added attack's When (addendum 011, rule 3: "farther than the far end
+ * of the When (4 L for the Bulwark Slam, 6 L for the Pounce Chain)"), middle to middle (addendum 010, rule
+ * 6). The Wall Breaker's When has no far end (card G3, l.648 "the rider is 3 L or more away").
+ */
+function tooFar(state: State, ctx: Ctx, boss: Enemy, move: AttackName): boolean {
+  const g = kitFor(state, ctx).giant;
+  const away = dist(state.rider.pos, boss.pos);
+  if (move === 'bulwark') return away > g.bulwark.withinL;
+  if (move === 'pounce') return away > g.pounce.toL;
+  return false;
 }
 
 /**
@@ -1661,7 +1687,13 @@ function runLane(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): (Shape 
   // ground body's, meets the solid; the ring wall's end stays measured from its front, as built. The
   // radius is less the arithmetic's own width, so that a body that leans on a solid may charge away.
   const far = { x: boss.pos.x + cos(own.aim) * c.lengthL, y: boss.pos.y + sin(own.aim) * c.lengthL };
-  const met = firstHit(solidsOf(state), boss.pos.x, boss.pos.y, far.x, far.y, boss.radius - EDGE);
+  // A low thing of the land's signature clips no mark (breaker.ts, BreakerSeams.low).
+  // PICK (LA8-dawnreach-terrace.md l.56 "It is solid to bodies ... It is low: it does not clip marks" names
+  // no Titan that runs its lane over its own drum): the run goes the lane's whole length, over the drum,
+  // which lies on. To undo: the filter.
+  const low = signOf(state)?.seams.low?.(fight) ?? [];
+  const solids = low.length === 0 ? solidsOf(state) : solidsOf(state).filter((s) => !(s.class === 'barrier' && low.includes(s.id)));
+  const met = firstHit(solids, boss.pos.x, boss.pos.y, far.x, far.y, boss.radius - EDGE);
   const end = met === null ? wall : Math.min(wall, met.t * c.lengthL);
   own.toWall = end <= c.lengthL;
   own.lane = Math.min(c.lengthL, end);
@@ -1717,17 +1749,30 @@ function beginStep(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, step: 
     // (ENEMIES-behaviours.md l.103 "Try if rider is within 2.13 L in front ...; otherwise continue regular
     // giant approach"; l.152, the Giant Cut-in, the same words).
     if (tries(state, ctx, fight, boss, move)) return;
+    // The manager's addendum 010 (kit/addenda/010-a-giant-against-its-body.md), rule 4, which closes rule 6
+    // of addendum 005: "On the first tick of that place the added attack starts if its card's When holds. If
+    // it does not, the giant's inherited move is told in that place, with its own full tell, and the opening
+    // follows as written ... The place is not passed. Where the inherited move cannot start on that tick
+    // either, the place goes as main 7fcf9876 already sends a giant whose swapped plain attack fails the
+    // check: the land's rest stands in the place, and then the opening." The inherited move starts as it
+    // does in its own slot, where its whole When holds on this tick (its range, its run and the way-out check
+    // for the mark that would lock).
+    // The manager's addendum 011 (kit/addenda/011-a-mend-to-010.md), rules 1 to 4: "Rule 4 of addendum 010 is
+    // read by the side on which the When fails." Too near, it stands as written: the inherited move is told in
+    // the place, and where it cannot start the land's rest stands there. Too far, "the place is a slot, as
+    // rules 1 and 2 of addendum 005 have it for an inherited slot. It stays open for as long as the added
+    // attack itself lasts ... While it is open the giant walks at the rider and tries on every tick. On the
+    // first tick the When holds, the added attack starts and plays whole ... A slot of rule 3 that closes with
+    // nothing started is passed, and the opening follows ... No rest is laid in its place and no inherited
+    // move is told there." The slot is the one below, with the added attack's own length.
+    if (step === LAST_STEP && !tooFar(state, ctx, boss, move)) {
+      if (tries(state, ctx, fight, boss, plainOf(own))) return;
+      return restInstead(state, ctx, fight);
+    }
     // The manager's addendum 005 (kit/addenda/005-a-giants-loop.md), rules 1 to 3 and 5: an inherited slot is
     // a length of the loop and not a wait. It stays open for as long as its own move lasts, the tell, the
     // strike and the recovery of the inherited card at their plain values; while it is open the giant walks
     // at the rider and tries on every tick; a slot that closes with no move started is passed.
-    // PICK (addendum 005, rule 6 "Not ruled here: a giant's added attack whose When names a range. G2 has 2
-    // to 6 L, G3 has 3 L or more ... Build each as its card writes it"; cards G2 and G3, ENEMIES-bosses.md
-    // l.637 and l.647, write the When and not what the loop does where it fails; card G4, l.658, the same):
-    // the place of the Pounce Chain, of the Wall Breaker and of the Bulwark Slam is a slot as rules 1 to 3 make an inherited one. It is open for as long as
-    // the whole attack lasts at its plain values, the giant walks at the rider and tries on every tick, and a
-    // place that closes with no attack started is passed: the opening follows, so the loop comes round. To undo: make the place wait (drop the slot's end) or play the plain
-    // attack in it (one line here).
     own.phase = 'approach';
     own.attack = move;
     own.from = state.clock.tick;
@@ -2009,6 +2054,24 @@ function earns(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): boolean {
   return true;
 }
 
+/**
+ * A tell of the Breaker, tick by tick: the land's signature may stun it (breaker.ts, BreakerSeams.stunned;
+ * land 8: Loose Drum, breaker-la8.ts). The shared rule on interrupts (ENEMIES-bosses.md l.161): "if the boss
+ * is stunned ... its marks not yet live are cleared; marks already striking finish". The mark of the tell is
+ * spent, and the Breaker stands open as after an opening the rider earned; the loop goes on from the attack's
+ * place, its rest used up. Gives true when it was stunned.
+ */
+function stuns(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): boolean {
+  const own = bossOwn(fight);
+  const sign = signOf(state);
+  const got = sign?.seams.stunned?.(state, ctx, fight, boss) ?? null;
+  if (sign === null || got === null) return false;
+  for (const h of state.hazards) if (h.owner === 'boss' && h.ownerId === boss.id && h.phase === 'tell') h.phase = 'spent';
+  own.hazard = -1;
+  openBy(state, ctx, fight, sign, got.openS);
+  return true;
+}
+
 /** The Breaker stands open for the seconds a signature earned the rider, in place of a rest. */
 function openBy(state: State, ctx: Ctx, fight: BossFight, sign: BreakerSignature, openS: number): void {
   const own = bossOwn(fight);
@@ -2240,6 +2303,9 @@ function runLoop(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void {
       break;
     case 'sign':
       signOf(state)?.seams.beat?.(state, ctx, fight, boss);
+      break;
+    case 'tell':
+      if (own.kind === 'breaker') stuns(state, ctx, fight, boss);
       break;
     case 'strike': {
       const hazard = hazardOf(state, own);

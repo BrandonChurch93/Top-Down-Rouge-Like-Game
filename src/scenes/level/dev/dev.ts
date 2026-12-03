@@ -13,7 +13,7 @@ import type { CapRowName, EnemyAct, Sim, State } from '../../../sim/index';
 import type { SceneDiagnostic } from '../../../contracts/level-scene';
 import { createLevelScene } from '../index';
 import type { LevelView } from '../view';
-import { ELITE_FORMS, FLAG, windReachedShare, WIND_UP_FORMS, blankItem, cutFadeS, eliteGoing, hazardLook, markWashCap, pickupSize } from '../kinds';
+import { ELITE_FORMS, FLAG, windReachedShare, WIND_UP_FORMS, blankItem, cutFadeS, eliteGoing, hazardLook, markWashCap, pickupSize, riderRadius } from '../kinds';
 import type { DrawItem } from '../kinds';
 import { ALPHA, CLEARED_SHOW_TICKS, COLOUR, LINE_SHARE, RATIO } from '../standin-style';
 import { shownRing } from '../model';
@@ -244,6 +244,44 @@ function pixelsAt(points: readonly { x: number; y: number }[]): number[][] {
     out.push([px[0]!, px[1]!, px[2]!]);
   }
   return out;
+}
+
+/**
+ * The demo state with a lane of a run laid on it by hand, as a giant's lunge keeps one (src/sim/boss/index.ts,
+ * layLunge: a `once` hazard whose printed footprint, Hazard.mark of the kind `lane`, is a box from the feet to
+ * the lunge's end): for the still of the lane cleared behind its body (dev/lane-still.mjs). `share` under 0:
+ * the tell, half run. Else the strike, the body that share of the way along the lane; what hurts is the
+ * ground it swept in the tick, as wide as the lane. The lane's lengths are the page's own, in the knight's
+ * radii, no number of the game; it runs down the screen from under the knight, where the demo is emptiest.
+ * Gives the lane's two ends and the body's place in px of the canvas.
+ */
+function loadLane(row: string, share: number): Record<string, number | string> {
+  load('demo', row, 0);
+  const state = need();
+  const r = riderRadius();
+  const LANE = { from: 3, long: 14, half: 1.5, step: 1 };
+  const x = state.rider.pos.x;
+  const y0 = state.rider.pos.y + r * LANE.from;
+  const y1 = y0 + r * LANE.long;
+  const half = r * LANE.half;
+  const span = ticksOf(settingNumber('facing_flip_s')) * 8;
+  const tick = state.clock.tick;
+  const live = share >= 0;
+  // The body's middle along the lane, kept inside its two ends; the tick before it stood a step behind.
+  const at = y0 + half + (y1 - y0 - half * 2) * Math.max(0, Math.min(1, share));
+  const lane = addHazard(state, {
+    ownerId: -1, owner: 'boss', attack: 'a lane of the dev page', class: 'Heavy', phase: live ? 'live' : 'tell',
+    shape: live ? { kind: 'capsule', x0: x, y0: Math.max(y0 + half, at - r * LANE.step), x1: x, y1: at, r: half } : { kind: 'capsule', x0: x, y0: y0 + half, x1: x, y1: y1 - half, r: half },
+    liveAt: live ? tick - span : tick + span, endAt: tick + span * 2, once: true, own: {},
+    tellAt: live ? tick - span * 3 : tick - span,
+    mark: { kind: 'lane', shape: { kind: 'box', x, y: (y0 + y1) / 2, hx: 0, hy: (y1 - y0) / 2, w: half }, from: live ? tick - span * 3 : tick - span },
+  });
+  state.clock.tick++;
+  scene.tick(state, []);
+  const px = Math.max(width / state.view.w, height / state.view.h);
+  const sx = (v: number): number => width / 2 + (v - state.view.x) * px;
+  const sy = (v: number): number => height / 2 + (v - state.view.y) * px;
+  return { hazard: lane.id, phase: lane.phase, share, x: sx(x), y0: sy(y0), y1: sy(y1), bodyY: sy(at), halfPx: half * px, pxPerL: px };
 }
 
 function need(): State {
@@ -535,6 +573,7 @@ const sceneDev = {
   width, height,
   loadGoing,
   loadCleared,
+  loadLane,
   zoom,
   floors,
   /** The pixels of one point of the screen, told to the scene as the app tells it: by resize. */

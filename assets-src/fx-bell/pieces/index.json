@@ -1,0 +1,44 @@
+{
+  "sheet": "original/t1_bell.png",
+  "sha256": "d9a361f3e930e3110c3ea0b23f9aea9ec13d69855ad39ffcac4d0200e1c20c5e",
+  "canvas": 1024,
+  "strikeBox": [
+    972,
+    148,
+    1666,
+    751
+  ],
+  "strikeRadiusPainted": 215,
+  "radiusPx": 72,
+  "boltBox": [
+    306,
+    0,
+    664,
+    849
+  ],
+  "boltPx": [
+    177,
+    420
+  ],
+  "footPx": 87.0,
+  "topRows": 90,
+  "boltRunsOffTheSheet": true,
+  "pieces": {
+    "bolt": {
+      "paintBox": [
+        425,
+        101,
+        602,
+        512
+      ]
+    },
+    "strike": {
+      "paintBox": [
+        396,
+        411,
+        627,
+        613
+      ]
+    }
+  }
+}

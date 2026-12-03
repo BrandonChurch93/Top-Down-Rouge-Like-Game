@@ -55,6 +55,19 @@ export interface BreakerSeams {
    */
   earned?(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): { openS: number } | null;
   /**
+   * Asked on every tick of a tell of the kit, after the tick's own turn of the loop and before the body moves.
+   * An answer is a stun (ENEMIES-bosses.md l.161 "if the boss is stunned ... its marks not yet live are
+   * cleared; marks already striking finish"): the tell's mark is spent, the attack is not played, and the
+   * Breaker stands open for so many seconds with the opening bonus, as after `earned`; the loop then goes on
+   * as after that attack, its rest used up. Null: nothing happens.
+   */
+  stunned?(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): { openS: number } | null;
+  /**
+   * The field's ids of the barriers this signature laid that are low: they stop bodies and clip no mark, so
+   * a run's lane does not end at one (LA8 l.56 "It is low: it does not clip marks").
+   */
+  low?(fight: BossFight): readonly number[];
+  /**
    * Asked on the tick the recovery of an attack ends, before the rest or the opening that follows it (not
    * after a Wall Stun, and not after an opening the rider earned). An answer holds the loop for so many
    * seconds: the signature's own beat, in which the Breaker stands, is not open and nothing of it hurts. A

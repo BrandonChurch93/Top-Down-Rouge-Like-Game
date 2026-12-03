@@ -39,6 +39,11 @@ describe('the painter of a big painted body', () => {
     bigPainter(body, every)(item({ state: 'tell', until: 100 + body.clips.times.extraTell, card: 'hook', first: true }), t.sink);
     expect(t.laid[1]!.frame).toBe(`${P}/hook-tell-${hook.tell.starts.length}`);
     expect(t.laid[2]!.frame).toBe(`${P}/edge-hook-tell-${hook.tell.starts.length}`);
+    // the scene's item says no `first`: its `stateSince` and `until` say the longer tell, and the keys run from its first tick
+    const whole = hook.tell.ticks + body.clips.times.extraTell;
+    const u = sink(100 + Math.ceil(hook.tell.starts[1]!));
+    bigPainter(body, every)(item({ state: 'tell', stateSince: 100, until: 100 + whole, card: 'hook' }), u.sink);
+    expect(u.laid[1]!.frame).toBe(`${P}/hook-tell-2`);
   });
 
   it('shows the opening by the scene\'s flag and the death by the tick it died', () => {
