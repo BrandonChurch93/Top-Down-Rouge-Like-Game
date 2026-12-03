@@ -3,6 +3,74 @@
 Newest on top. Times in Mountain Time. MEASURED means I ran it and read the output; STATED means a line of
 the plan or of a mail; UNKNOWN means neither.
 
+## Rev 22, LORD ELITES AT THE WARNING and the box of no length, branch agent/lords 535c3317 (the code; this section is the commit above it), Dec 3, 2026, 4:55 PM MT
+
+A RULE MOVER for level 10 of every land (item 1). Item 2 moves no rule: no lord hands a box.
+
+THE ORDER: the lead's mail of 4:12 PM MT, two items, each from another agent's measure, tests red first.
+
+WHAT IT HOLDS (one commit, 535c3317, five files, all in src/sim/boss/lords and tests/sim/boss/lords):
+1. frame.ts: the one call of the director's `withdrawElites` moves from `clearField` (the plan's second
+   into the warning) to `lordWarning`, the warning's first tick, after the warning's event and before its
+   checkpoint, as at a middle boss's (src/sim/boss/index.ts). The clearing leaves an elite it meets where
+   it is, as before. THE FAULT, MEASURED by the enemies' agent at LA1.10 and LA4.10 and red here first at
+   LA1.10 to LA4.10: a living elite stayed the warning's first second on the field and withdrew with
+   fieldCleared. The plan: ENEMIES-elites.md l.19 "The instant a boss or lord `boss_warning_s` 3.00 s
+   warning begins ... every living elite halts ... and withdraws"; ENEMIES-lords.md l.26 puts "At 1.0 s
+   into the warning" on the shared field clearing (the ordinary bodies, the shots, the damaging ground) and
+   its sentence of the elites ("Living elites withdraw without a chest and do not return in this terminal
+   fight") names no moment. No PICK: l.19 says it.
+2. geometry.ts, `inShape`: a box of no length (hx = hy = 0) is its middle point alone, with no width, as
+   the rider's readers read it (src/sim/rider/geometry.ts, boxTouchesRider's pick); grown, the grow round
+   the middle. Before: a disc of its half width (my PICK 1 of the rev that took AnyShape; it is withdrawn).
+   NO LORD'S CARD HANDS SUCH A BOX IN A FIGHT TODAY (MEASURED by grep on agent/lords and on
+   origin/agent/lords-2: no 'box' is made in src/sim/boss/lords; `lay` takes a Shape, which has no box;
+   every shape `wayOut` reads is a hazard a lord laid). The case is reached by tests alone.
+- tests/sim/boss/lords/elites-t0.test.ts (new, 12 tests): for lands 1 to 4, the frame's one call on the
+  warning's tick, after the event and before the checkpoint, and never again through the clearing, the
+  lock and a warning's length of the fight; the ordinary bodies leave at the clearing as before and an
+  elite on the field then is not taken. On the game's own modules (buildModules, createSim) at LA1.10,
+  LA2.10, LA3.10 and LA4.10: the level's first elite arrives by the director, lives to a mark of his own
+  or a warning's length, the lord's warning falls due: eliteWithdrawn on that tick with his health, held
+  by the director, no mark of his live from then, the ordinary bodies still there; fieldCleared at the
+  plan's second, the lock at the warning's end; no elite on the field and no elite's event to the lock
+  and a warning's length of the fight on. THE TEST'S HANDS, as ride-suite.ts: the fights before the
+  lord's written down as done, the wave clock set a tick before the first elite, the rider's health
+  filled each tick, the warning made due by `due.bossWarning`.
+- tests/sim/boss/lords/shapes.test.ts: the old test of the disc is replaced by three (8 tests in the file):
+  the middle alone at a hair, half its width and just inside its width, four ways; grown; and a lattice
+  of 1,681 places round four boxes (a slant box, a box of no length with a width, one with none, a box of
+  no width) at three grows, where inShape answers as boxTouchesRider does for a circle of that radius.
+- tests/sim/boss/lords/vane-entrance.test.ts: the clearing's test counts the withdrawal at the warning.
+
+RED FIRST (MEASURED before the mend, the tests as first written): elites-t0 12 of 12 red (the frame's
+call: `[]` for `[2]`; the rides: no eliteWithdrawn on the warning's tick); shapes 3 of 8 red.
+RED CONTROLS, by hand, /tmp/faults_l22.py, each run alone and put back (MEASURED, 11 of 11 red): the
+withdrawal at the clearing as before (13 red); at the warning and again at the clearing (9); after the
+checkpoint (4); before the warning's event (4); none at all (13); the clearing taking the elites (5); the
+disc of its half width as before (3); of half its half width (3); a box of no length is nothing (3); its
+middle never grown (2); no case of its own (3).
+
+MEASURED on 535c3317: tsc --noEmit 0 lines; tests/sim/boss/lords 52 files, 800 passed, 0 failed; npm run
+build exit 0; git merge-tree --write-tree clean with origin/main f7c9f80a and origin/trial/t34 5e001e6f.
+MEASURED, the whole npm test, niced, alone, on a scratch never pushed (parents: origin/trial/t34 5e001e6f
+and 535c3317, merged with no conflict, not committed), 4:36 PM to 4:54 PM MT: exit 0; plan-values --check
+equal; 711 files passed; 10,881 passed, 0 failed, 1 expected fail, 46 skipped, 13 todo
+(/tmp/t34z_npmtest23.out). The run of Sand Ridges 4 on the same trial tip was 710 files and 10,867: the
+one new file and 14 tests (12 and 2).
+THE STORED RIDES: three, replays/la1-1-all-seed-0, la1-1-none-seed-0, la1-1-none-seed-3 (MEASURED by
+name: all of LA1.1, which has no lord); the whole run replays them and none moved.
+
+FOR D, sent with a test (/tmp/ridge-orphan.test.ts, mailed, on no branch): a Sand Ridge spent by another
+hand after enemies.move leaves the list in the clean-up of that tick and its crest stands on (MEASURED on
+535c3317: 1 red, and its twin, the spend before enemies.move, green).
+
+NOT DONE:
+- O773 (the scene's NEED, the mapper's row): a reader of a lord's props that takes the fight alone and
+  allocates nothing. Next rev.
+- O397 (the measures read by place): waits for names in the data.
+- R74's count on the landed tree: R74 cd5e18b9 is not on main f7c9f80a.
+
 ## Sand Ridges 4: a ridge is dropped on an arena's boundary and at a stage's end, branch agent/landrule-ridges 3b3e5d9e (merged here as fe3848aa; this section is the commit above it), Dec 3, 2026, 4:31 PM MT
 
 A RULE MOVER (the lead's word of 4:05 PM MT): LA4 alone, at a boss's or a lord's ring and at a level's end.
