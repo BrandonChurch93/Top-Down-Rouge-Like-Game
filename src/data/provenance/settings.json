@@ -8149,6 +8149,32 @@
     "ownerBy": "sentences that agree",
     "source": "sentence"
   },
+  "mark_draw_order": {
+    "file": "game-plan/GAME-PLAN-settings.md",
+    "line": 166,
+    "nameIsThePlans": "the plan's own name: the order in which marks that overlap are painted, with its value in the same code marks (asked by the lead for the scene, Dec 3, 2026, 5:17 AM MT)",
+    "ownerBy": "the plan's words; the name is the plan's own, in code marks on the same line",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 114
+    },
+    "wordInCodeMarks": true,
+    "words": "`mark_draw_order = soonest_on_top`"
+  },
+  "mark_overlap_paint": {
+    "file": "game-plan/GAME-PLAN-settings.md",
+    "line": 167,
+    "nameIsThePlans": "the plan's own name: how the wash of marks that overlap is painted, with its value in the same code marks (asked by the lead for the scene, Dec 3, 2026, 5:17 AM MT)",
+    "ownerBy": "the plan's words; the name is the plan's own, in code marks on the same line",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 115
+    },
+    "wordInCodeMarks": true,
+    "words": "`mark_overlap_paint = stacked`"
+  },
   "mark_overlap_wash_cap": {
     "also": [
       {

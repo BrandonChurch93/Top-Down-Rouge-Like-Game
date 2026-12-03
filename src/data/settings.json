@@ -3740,6 +3740,18 @@
     "raw": "1.5",
     "value": 1.5
   },
+  "mark_draw_order": {
+    "kind": "word",
+    "parsed": true,
+    "raw": "soonest_on_top",
+    "value": "soonest_on_top"
+  },
+  "mark_overlap_paint": {
+    "kind": "word",
+    "parsed": true,
+    "raw": "stacked",
+    "value": "stacked"
+  },
   "mark_overlap_wash_cap": {
     "kind": "number",
     "parsed": true,

@@ -549,6 +549,8 @@ export type SettingName =
   | "mammoth.crew_bolt_wide_L"
   | "mammoth.crew_window_s"
   | "mammoth.platform_stagger_s"
+  | "mark_draw_order"
+  | "mark_overlap_paint"
   | "mark_overlap_wash_cap"
   | "mark_paint_outset_L"
   | "mark_preview_close_s"
