@@ -11,7 +11,7 @@ import { read } from '../../../src/world/bodies/plan-lines.mjs';
 import kept from '../../../src/world/bodies/plan-lines.json';
 
 const BOAR = PAINTED[0]!;
-const item = (over: Partial<WorldItem> = {}): WorldItem => ({ kind: 'enemy', id: 1, x: 3, y: 4, x2: 0, y2: 0, size: 0, size2: 0, angle: 0, arc: 0, facing: 1, look: BOAR.id, form: 'regular', t: 0, value: 1, flags: 0, ...over });
+const item = (over: Partial<WorldItem> = {}): WorldItem => ({ kind: 'enemy', id: 0, x: 3, y: 4, x2: 0, y2: 0, size: 0, size2: 0, angle: 0, arc: 0, facing: 1, look: BOAR.id, form: 'regular', t: 0, value: 1, flags: 0, ...over });
 type Laid = { frame: string; x: number; y: number; sx: number; sy: number; rot: number; tint: number; alpha: number; ax: number | undefined; ay: number | undefined };
 function sink(now: number): { laid: Laid[]; sink: WorldSink } {
   const laid: Laid[] = [];
@@ -81,10 +81,10 @@ describe('the painter of a regular painted body', () => {
   it('names its painter for the pack that holds its frames, and nothing while no pack can stand', () => {
     const named: string[] = [];
     expect(installBodies({ paint: (pack, kind, look, form) => { named.push(`${pack} ${kind} ${look} ${form}`); }, frameInfo: every })).toBe(PAINTED.length);
-    expect(named).toEqual(['la1 enemy enemy_la1_boar_raider regular']);
+    expect(named).toEqual(['la1 enemy enemy_la1_boar_raider regular', 'la1 enemy enemy_la1_gargoyle_hound regular']);
     expect(installBodies({})).toBe(0);
     // every other body stays a stand-in
-    expect(lookFor('enemy', 'enemy_la1_gargoyle_hound', 'regular')).toBeNull();
+    expect(lookFor('enemy', 'enemy_la1_camp_looter', 'regular')).toBeNull();
   });
 
   it('reads the plan\'s lines as they stand in game-plan/ today', () => {
