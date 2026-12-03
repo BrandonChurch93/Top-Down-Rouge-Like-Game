@@ -2,6 +2,120 @@
 
 Newest on top. Branch `agent/packs`. Times are Mountain Time, read by `TZ=America/Boise date`.
 
+## Dec 3, 2026, 1:16 AM MT: PACKS, the first finished rev
+
+Branch `agent/packs`, on main 5ab2c5e (merged, never rebased). New files only, in `src/app/doorways/`,
+`src/packs/`, `tests/packs/`, `tests/doorways/` and this file. No file of main was edited;
+`src/data/MANIFEST.json` was not moved.
+
+### What it holds
+
+- `src/app/doorways/`: `purchases.ts` (`PurchaseService`, six calls, the adapter `none`), `phone.ts` (the
+  phone's doorway and `PHONE_CALLS`, the list of its calls), `pack-pages.ts` (the seam: what the app may ask
+  of the pack pages; `packsBuild` is null in every build with packs off), `index.ts` (`createDoorways()`),
+  `seams.json` (the 17 lines of game-plan/STORES.md section 4, l.168 to l.184, each with its proof's path or null).
+- `src/packs/`: the pack list and its check (`list.ts`, `list-check.mjs`, `pack-list.json` with no pack,
+  `sample-list.json`), the test adapter (`test-adapter.ts`), the kept owned set (`keep.ts`, `owned.ts`), the
+  pages' model and binder (`view.ts`, `pages.ts`, `bind.ts`, `layouts.ts`, the 333 carried layouts), the
+  rules on a pack's things (`things.ts`), the proof build's entry (`proof-entry.ts`), the build with the
+  setting named (`build/build.mjs`: `--packs on|off --out <dir>`, writes `<dir>/modules.json`), the proof
+  page (`proof/packs.html`, `proof/main.ts`).
+- Tests: `tests/packs/bind.test.ts`, `states.test.ts`, `rules.test.ts`, `off-build.test.ts`,
+  `tests/doorways/phone.test.ts`. The 29 names of game-plan/PACKS.md section 12 (l.326 to l.356) each stand
+  as a whole word in exactly one test title (MEASURED by a search of the titles).
+
+### MEASURED
+
+- `npm test` in this sparse clone: 165 files, 159 passed, 6 failed; 2170 tests, 2137 passed, 1 failed, 32
+  skipped. Five of the six failed files are `tests/bots/*`, which open `research/` (ENOENT: this clone holds
+  no `research/`, a fact of the clone). The sixth is mine and is red on purpose, see below.
+- `npx tsc --noEmit`: exit 0. `npm run build`: exit 0.
+- The 29 tests by name, on the showcase build (plain `npx vitest run tests/packs tests/doorways`) and on the
+  proof build (`DK_PACKS=on DK_PACKS_DIST=out/work/packs/dist`, after `node src/packs/build/build.mjs --packs
+  on --out out/work/packs/dist`): both runs 5 files, 34 tests, 33 passed, 1 failed. 28 of the 29 are green on
+  both; `packs_off_build_holds_no_purchase_code` is red on both.
+- The proof build: 1030 files, 1581 modules read, 1574 in the output. Its proof page was opened in the
+  machine's headless Chromium (tools/browser.mjs) at four windows (the list and Sample Pack A's page at
+  1920 x 1080, the long sample's page and the list with the network off at 390 x 844): no fault, no console
+  error, no request to another address; the price string, the tiles, the thing's preview and "Cannot reach
+  the store" with TRY AGAIN were seen on the pictures. The pictures are in `out/work/packs/shots/`, which is
+  not committed (`out/` is ignored).
+- `npm run packs` itself is the tools agent's (`tools/packs.mjs` on agent/gate) and is not on this branch:
+  not run here. UNKNOWN until the two branches meet.
+
+### The one red test, and why it stays red
+
+`M12.5: packs_off_build_holds_no_purchase_code` makes a build with packs off and finds six hits, all from
+two data files that are not mine (MEASURED):
+
+- `@capgo/native-purchases` 11 times, `@revenuecat/purchases-capacitor` 5 times and the three sample packs'
+  names once each in the build's `assets/rules-*.js`: the plan table of PACKS.md, `src/data/plan-tables/PACKS.json`,
+  taken into the game by `src/data/plan-tables.ts`.
+- `Sample pack of 25 letters` once in `assets/contract-*.js`: `src/data/text.json`, `placeholders.pack.longest`.
+
+The plan says the test "fails on one hit" (PACKS.md l.68). Every other part of the test holds: the module
+list names no module of `src/packs/` and no plugin, the lock file and package.json name no plugin, the
+setting is read nowhere but the build's own settings, Main's layouts hold three doors, no layout holds the
+door's or the row's key, the doorway answers that no store is there, and the output names no outside address.
+I mailed /root/pipeline_builder at about 12:35 AM MT; no answer has reached me.
+
+### PICKS (each with its plan line)
+
+1. The seam is one module the build swaps (`pack-pages.ts` for `proof-entry.ts`); no game code reads the
+   setting (PACKS.md l.48 to l.62).
+2. `config/showcase.json` `build.packs` stays false; the proof build is made by `src/packs/build/build.mjs`
+   and not by a setting of the config (PACKS.md l.54; the config check refuses anything but false).
+3. Until the door on Main is wired, the proof build reaches the pages by its own page,
+   `src/packs/proof/packs.html` (PACKS.md l.320 to l.324). It is in no build with packs off.
+4. `finish` rides on the owned pack's entry of the doorway (PACKS.md section 10, l.207 on).
+5. The list shows at most the three composed cards; a fourth pack is a thrown fault (PACKS.md l.102, LR517).
+6. The list's base moment, in this order: store not reached, a restore's answer, prices not read, plain
+   (PACKS.md section 4 and section 7).
+7. A pending pack's card keeps its price (PACKS.md section 6, state 8).
+8. Every pack's page is laid over Sample Pack A's composed boxes; tiles past the composed ones take the
+   composed tile of the same place, and the content grows by the composed row step (PACKS.md l.125).
+9. The page's base moment follows its action; a notice stands until the next press or leaving (PACKS.md section 6).
+10. A pack's page shows the owned set's notices itself; the list leaves them for the next menu screen (PACKS.md section 6, states 5 and 10).
+11. Prices are asked when the list opens and on TRY AGAIN (PACKS.md l.108, state 2).
+12. First focus follows the composed mark `opened_with_controller`: the frame on the two phones, the first
+    tile on the computer and the iPad; never the price (PACKS.md l.131, l.333). QUESTION 2.
+13. The door's icon is `icon.packs` (kit/addenda/006-the-packs-icon.md, rule 1).
+14. The list's restore button takes no second press while a restore runs (PACKS.md section 7).
+15. Sample Pack B has a price string in the test store so that its refund can be tried; the plan shows none
+    for it (PACKS.md l.250).
+16. What is owned is kept under its own key, apart from the save (PACKS.md section 9, l.201).
+17. The long sample holds twelve things, the twelfth `pyre_nova` (PACKS.md l.251). QUESTION 1.
+18. A boxed `dim` of the composed pack pages (the band under SAMPLE) is given the dim's own colour as a fill
+    by my binder, because the composer lays every `dim` over the whole window (PACKS.md l.102, LR517).
+19. `seams.json` names owners as the tools agent's ledger does (kit/07-QUALITY-BAR.md l.44; STORES.md l.164).
+
+### NOT DONE
+
+- The door on Main, the Settings row, the notices on the menus and the run's hooks are not wired: they are
+  in files of main (the screens' and the save's), closed until T21 LANDED. The seam calls were mailed to
+  /root/screens_app_builder and /root/scaffold_builder.
+- `long_pack` and `s09_already_owned` have composed boxes of their own that the binder does not lay; packs
+  B and long are compared with the composed files by words and things, not by boxes.
+- The phones' `thing_tapped` and `thing_in_focus` previews and the Store's own preview are not bound.
+- The pack pages' Back (`iconbox`) and the list's TRY AGAIN (`small`) are not composed controls
+  (`src/ui/compose.ts`, `CONTROL_ROLES`): the proof page takes Back by Escape only.
+- Seams 7 (the lost graphics context) and 8 (the sheets' ledger) have no proof; 13, 14, 16 and 17 are named
+  to other owners by the tools ledger, though the map's row for K1 names the icon, the rights ledger and the
+  touch wordings. QUESTION 4.
+- The picture of Pack A's page on the computer shows the heading dimmer than on the list. I did not find
+  why. UNKNOWN.
+
+### QUESTIONS, each with my pick
+
+1. The long sample: the composed files show 11 tiles, the plan says twelve, two of each kind (PACKS.md l.251).
+   Pick: twelve.
+2. First focus: the plan says the pack's frame (PACKS.md l.131); the composed computer and iPad mark the
+   first tile. Pick: the composed mark per shape, never the price.
+3. The red test: plan words inside the build. Pick: the data's owner keeps the PACKS.md plan table and the
+   pack placeholder out of what the game bundles; the test stays as the plan words it.
+4. Which of the icon, the rights ledger and the touch wordings are mine in Wave 0. Pick: none now (the
+   lead's mail names none of them); I take them when told.
+
 ## Dec 3, 2026, 12:45 AM MT: the first push
 
 - MEASURED: the branch stands on main 7d93ec3d; this push holds the carried layouts of the packs
