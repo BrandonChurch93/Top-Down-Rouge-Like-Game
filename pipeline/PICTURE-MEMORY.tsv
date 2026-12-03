@@ -3,7 +3,7 @@
 # sheet side at most	4096 px
 # danger line	300 MB
 group	file	width_px	height_px	bytes_loaded
-base	assets/common/common-0.webp	2048	1756	14385152
+base	assets/common/common-0.webp	2048	1832	15007744
 LA1	assets/la1/la1-0.webp	4096	4056	66453504
 LA1	assets/la1/la1-1.webp	1094	1094	4787344
 base	assets/ui/kit/badge.gold.png	652	72	187776
@@ -177,7 +177,7 @@ base	assets/ui/kit/tooltip.webp	759	314	953304
 base	assets/ui/kit/well.art.chosen.png	564	540	1218240
 base	assets/ui/kit/well.art.locked.png	564	540	1218240
 base	assets/ui/kit/well.art.png	564	540	1218240
-# sum	base	172 files	128.6 MB
+# sum	base	172 files	129.2 MB
 # sum	LA1	2 files	71.2 MB
 # sum	LA2	0 files	0.0 MB
 # sum	LA3	0 files	0.0 MB
@@ -186,4 +186,4 @@ base	assets/ui/kit/well.art.png	564	540	1218240
 # sum	LA6	0 files	0.0 MB
 # sum	LA7	0 files	0.0 MB
 # sum	LA8	0 files	0.0 MB
-# peak	the base and LA1	199.9 MB	of 300 MB
+# peak	the base and LA1	200.5 MB	of 300 MB
