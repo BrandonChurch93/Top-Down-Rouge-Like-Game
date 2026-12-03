@@ -1739,8 +1739,9 @@ export const elites: Hand = {
       own: { elite: true, form: 'disk', harm: true, g: 0, cast: bag.cast, flock: 0, m: { k: 'stand' }, stays: true, ...(follow ? { place: true } : {}) },
     };
     if (follow) {
-      // The body's place is the ring's from this tick; the hand gives none back for it.
-      if (follow(e, init) !== null) bag.place = false;
+      // The body's place is the ring's from this tick, or the module frees it with the body: either way
+      // `leave` below, which the module calls next, forgets it, and the hand gives none back.
+      follow(e, init);
       return;
     }
     if (!hasRoom(host, null, [{ shape, from: liveAt, to: liveAt + d.live }])) return;
