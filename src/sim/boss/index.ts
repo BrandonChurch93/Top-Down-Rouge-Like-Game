@@ -7,7 +7,7 @@
 // game-plan/BALANCE.md (health l.177, payment l.363 to l.373, pile l.399, opening bonus l.1029).
 // Every number is read in kit.ts; this file holds none.
 import { atan2, cos, hypot, sin } from '../../core/math';
-import { addEnemy, addHazard, enemyById, firstHit, moveRound, noteDeparture, placeFree, solidsOf } from '../contract/index';
+import { addEnemy, addHazard, enemyById, firstHit, moveRound, noteDeparture, placeFree, solidCircle, solidGap, solidsOf } from '../contract/index';
 import type { SettingName } from '../../data/index';
 import type { BossFight, BossModule, Ctx, DamageClass, DataId, Departure, Enemy, EnemyHit, EnemyHitResult, Hazard, Shape, Solid, SolidShape, State, Tick, Vec } from '../contract/index';
 import { bodyIdOf, bossHealth, kindOf, kitOf } from './kit';
@@ -162,14 +162,17 @@ function clearField(state: State, ctx: Ctx): void {
  * PICK (l.79 names the side and no rule for a solid that stands at the wall there): the place is tried at the
  * marker's point of the wall first, then round the wall from it, a body's radius of wall at a step, to the one
  * side and the other by turns; the first whose free place is still inside the wall and far enough from the
- * knight is taken. With none round the whole wall it stands at the marker's point.
+ * knight is taken. With none round the whole wall it stands at the marker's point. The same walk round the wall
+ * serves a ring that slid at its lock (ringSpot), where the marker's point may be nearer the knight than
+ * boss_entry_min_L: a wall point that far from him is always on the marker's side, the knight being
+ * boss_arena_slide_keep_inside_L or more inside the wall.
  */
 function entryPlace(state: State, ctx: Ctx, ring: { x: number; y: number; r: number }, side: number, bodyR: number): Vec {
   const most = ring.r - bodyR;
   const first = { x: ring.x + side * most, y: ring.y };
-  const free = ctx.modules.field.freePlace;
-  if (!free) return first;
   const least = ctx.data.number('boss_entry_min_L');
+  // A field that answers no freePlace has no solid to answer for: the place asked is the place.
+  const free = ctx.modules.field.freePlace ?? ((_state: State, _ctx: Ctx, p: Vec): Vec => p);
   const rider = state.rider.pos;
   const fits = (p: Vec): boolean => hypot(p.x - ring.x, p.y - ring.y) <= most + EDGE && dist(p, rider) >= least;
   const got = free(state, ctx, first, bodyR);
@@ -186,14 +189,94 @@ function entryPlace(state: State, ctx: Ctx, ring: { x: number; y: number; r: num
   return first;
 }
 
+/**
+ * The switch of the ring's slide off the solid props at its lock (ringSpot). On: the ring slides. Off: it locks
+ * round the knight where he is, as it did, and the way-out check alone answers for a prop at its wall.
+ * PICK (the lead's, of Dec 3, 2026, 12:13 AM MT, put to the manager as the game question; ENEMIES-bosses.md
+ * l.78 slides the ring off "a wall or solid edge of the map" and names no prop): to undo, false here.
+ */
+export const RING_SLIDES_OFF_PROPS = true;
+
+/**
+ * How many props make a pocket at the wall of a ring: a prop the wall crosses, or one that stands inside with
+ * its edge nearer the wall than `clear`. A prop wholly outside the wall, or inside and that far from it, makes
+ * none: the slot between it and the wall is open at both ends for a knight and a place that counts.
+ */
+function pocketProps(solids: readonly Solid[], c: Vec, r: number, clear: number): number {
+  let count = 0;
+  for (const solid of solids) {
+    if (solidGap(solid.shape, c.x, c.y) >= r - EDGE) continue;
+    let far = 0;
+    for (const end of endsOf(solid.shape)) far = Math.max(far, hypot(end.x - c.x, end.y - c.y) + end.r);
+    if (far <= r - clear + EDGE) continue;
+    count += 1;
+  }
+  return count;
+}
+
+/**
+ * Where a ring locks (ENEMIES-bosses.md l.78; l.165 "every ring fits with room for the slide"; LR71: the props
+ * stay). Round the knight where no prop makes a pocket at its wall there. Else it slides the shortest way to
+ * the nearest spot where its wall crosses no prop and no prop stands inside nearer the wall than `clear`
+ * (way_out_clear_L, l.144's width between two solids), the knight kept `keep` inside the wall
+ * (boss_arena_slide_keep_inside_L). The knight is never moved.
+ * How it is found: the spots a prop forbids are bounded by whole circles and whole lines (the prop grown by the
+ * ring's radius, outside which the wall clears it; a circle round each of its round ends, inside which the
+ * prop is whole and `clear` from the wall), and the slide's reach is one more circle round the knight. The
+ * nearest spot of any piece of ground these bound is the knight's own place, the foot of his place on one of
+ * them, or a point where two cross: a list of so many points and no more, each looked at once, so the search
+ * ends.
+ * PICK (the lead's, of Dec 3, 2026, 12:13 AM MT; l.78 names no case of no legal spot): where no spot in the
+ * slide's reach is free of pockets, the ring takes the spot of the list with the fewest such props, the
+ * nearest of those, and the way-out check answers for what is left. To undo: RING_SLIDES_OFF_PROPS.
+ */
+export function ringSpot(solids: readonly Solid[], knight: Vec, r: number, clear: number, keep: number): Vec {
+  let best = { x: knight.x, y: knight.y };
+  let fewest = pocketProps(solids, best, r, clear);
+  if (fewest === 0) return best;
+  let nearest = 0;
+  const reach: Circle = { x: knight.x, y: knight.y, r: Math.max(0, r - keep) };
+  const edges: Edge[] = [reach];
+  for (const solid of solids) {
+    edges.push(...grownEdges(solid.shape, r));
+    for (const end of endsOf(solid.shape)) {
+      const inner = r - clear - end.r;
+      if (inner > 0) edges.push({ x: end.x, y: end.y, r: inner });
+    }
+  }
+  const spots: Vec[] = [];
+  for (let i = 0; i < edges.length; i++) {
+    spots.push(...nearestOnEdge(edges[i]!, knight));
+    for (let k = i + 1; k < edges.length; k++) spots.push(...edgesCross(edges[i]!, edges[k]!));
+  }
+  for (const spot of spots) {
+    const d = dist(spot, knight);
+    if (d > reach.r + EDGE) continue;
+    const count = pocketProps(solids, spot, r, clear);
+    if (count > fewest || (count === fewest && d >= nearest)) continue;
+    best = { x: spot.x, y: spot.y };
+    fewest = count;
+    nearest = d;
+  }
+  return best;
+}
+
 function startFight(state: State, ctx: Ctx, fight: BossFight): void {
   const kit = kitFor(state, ctx);
   const own = bossOwn(fight);
   const ring = fight.ring!;
-  // The Open Field of Phase 1 has no wall and no solid edge of the map, so the ring never slides (l.78). Its
-  // solid props stay where they stand when the ring locks, inside it or across its wall (l.165; LR71).
-  ring.x = state.rider.pos.x;
-  ring.y = state.rider.pos.y;
+  // The Open Field has no wall and no solid edge of the map; its solid props stay where they stand (l.165;
+  // LR71) and the ring slides off them (ringSpot). The props asked for are every one a wall in the slide's
+  // reach could meet: the field's own list of the place where it gives one, else the state's list near the view.
+  const knight = state.rider.pos;
+  let spot = { x: knight.x, y: knight.y };
+  if (RING_SLIDES_OFF_PROPS) {
+    const keep = ctx.data.number('boss_arena_slide_keep_inside_L');
+    const props = ctx.modules.field.solidsNear?.(state, ctx, knight, 2 * ring.r - keep) ?? solidsOf(state);
+    spot = ringSpot(props, knight, ring.r, kit.wayOutClearL, keep);
+  }
+  ring.x = spot.x;
+  ring.y = spot.y;
   ring.locked = true;
   ctx.emit({ type: 'ringLocked', fight: fight.fight });
 
@@ -201,8 +284,9 @@ function startFight(state: State, ctx: Ctx, fight: BossFight): void {
   const row = ctx.data.level(levelId).fights[fight.fight]!;
   const size = own.kind === 'giant' ? kit.giant : kit.breaker;
   const hp = bossHealth(ctx.data, levelId, fight.fight);
-  // It stands just inside the wall, on the side its marker showed. The ring is centred on the rider at this
-  // moment, so it is the ring's radius less its body from him: farther than boss_entry_min_L.
+  // It stands just inside the wall, on the side its marker showed. Where the ring is centred on the rider that
+  // is the ring's radius less its body from him, farther than boss_entry_min_L; where the ring slid toward the
+  // marker's side of him, entryPlace goes round the wall to the first place that far from him.
   const pos = entryPlace(state, ctx, ring, own.side, size.bodyR);
   const body = addEnemy(state, {
     // The body's id in the data (the catalogue's), found by the name the level's row shows for it.
@@ -463,6 +547,9 @@ function sightLines(shape: SolidShape, from: Vec, radius: number): Edge[] {
   return lines;
 }
 
+/** The id the boss's own body stands under in the way-out check's list of solids: no prop's (a prop's is 0 or more). */
+const BODY_AS_SOLID = -1;
+
 /**
  * What a card gives the way-out check of its mark, for the distance a clear disk's centre keeps from damage:
  * the edges of the ground that distance forbids (whole circles and whole lines that hold every piece of its
@@ -494,8 +581,12 @@ interface Kept {
  * the field and the ring's wall holding him (ridesTo). A place he gets to by neither does not count, so no
  * attack is told onto a gap a solid hides. The line alone made a knight who leans on a solid by the ring's
  * wall a knight no attack is told at; the ride is there for him. To undo: drop the call of ridesTo.
- * PICK (the same line): no mark of the boss is live while a tell is laid, and the boss's own body is not
- * counted as a block.
+ * The boss's own body is a block of the way out (the lead's ruling of Dec 3, 2026, 12:13 AM MT, on l.144 "a way
+ * out the player can see" and reach): no place counts within way_out_clear_L / 2 of its edge, and no path
+ * runs through it. A mark that starts at the boss's front leaves the ground under and behind the boss clear of
+ * damage; a knight shut in by a solid, the wall and the boss was told at for that ground, which he cannot
+ * reach. The body stands in the list as one more round solid, so a ride is slid round it as round a prop.
+ * PICK (the same line): no mark of the boss is live while a tell is laid.
  */
 function wayOut(state: State, ctx: Ctx, fight: BossFight, kit: Kit, rider: Vec, tellS: number, mark: (fromDamage: number) => Kept): boolean {
   const ring = fight.ring!;
@@ -504,9 +595,13 @@ function wayOut(state: State, ctx: Ctx, fight: BossFight, kit: Kit, rider: Vec, 
   const { edges, corners, counts } = mark(kit.safeGapL / 2);
   const places: Vec[] = [rider, ...nearestOn(floor, rider), ...corners];
   for (const edge of edges) places.push(...nearestOnEdge(edge, rider), ...edgesCross(edge, floor));
-  const solids = solidsOf(state);
+  const boss = enemyById(state, fight.enemyId);
+  // The props of the state's list and the boss's own body, a round solid of its own radius (its class is not read).
+  const solids: readonly Solid[] = boss && !boss.gone
+    ? [...solidsOf(state), { id: BODY_AS_SOLID, class: 'small', shape: solidCircle(boss.pos.x, boss.pos.y, boss.radius) }]
+    : solidsOf(state);
   const body = ctx.data.number('rider_body_radius_L');
-  // What the solid props add to the edge of the ground that counts: each solid grown by the disk's half, and
+  // What the solids add to the edge of the ground that counts: each solid grown by the disk's half, and
   // the lines of sight past it. The nearest place may stand on one, or where one meets any other edge.
   const added: Edge[] = [];
   for (const solid of solids) added.push(...grownEdges(solid.shape, fromSolid), ...sightLines(solid.shape, rider, body));

@@ -8,7 +8,7 @@
 // The way out is found here by a search over a grid of places, not by the module's own arithmetic.
 import { describe, expect, it } from 'vitest';
 import { NEAR, TEST_WEAPON, at, bossBody, bossFixture, enter, events, hazard, hit, hookMeasure, own, phaseLog, planNumber, radians, rideTo, tick, until, untilPhase } from './helpers';
-import { boss } from '../../../src/sim/boss/index';
+import { boss, ringSpot } from '../../../src/sim/boss/index';
 import { proseNumber } from '../../../src/data/index';
 import { moveRound, placeFree, pushOut, sharedStatus, solidCapsule, solidCircle, solidGap, solidsOf } from '../../../src/sim/contract/index';
 import type { BossFixture } from './helpers';
@@ -617,13 +617,29 @@ describe("where the boss stands as it enters (ENEMIES-bosses.md l.79; ENEMIES-be
 
   it("with a solid on its marker's point it stands at the nearest place round the wall that is free of it: inside the wall, clear of the solid by its body, boss_entry_min_L or more from the knight, on its marker's side", () => {
     for (const fight of [0, 1]) {
-      for (const make of [(f: BossFixture, c: Vec) => small(f, c), (f: BossFixture, c: Vec) => medium(f, c), (_f: BossFixture, c: Vec) => long(c, Math.PI / 2)]) {
+      for (const make of [(f: BossFixture, c: Vec) => small(f, c), (f: BossFixture, c: Vec) => medium(f, c), (_f: BossFixture, c: Vec) => long(c, 0)]) {
         const plain = bossFixture();
         const there = { ...enter(plain, fight).pos };
+        const ringThere = ringOf(plain);
         const { f, asked } = withFreePlace();
-        stand(f, make(f, there));
+        // The solid on the way from the ring's middle to the marker's point, as near the wall as it may stand
+        // with no slide of the ring (ringSpot: way_out_clear_L inside the wall): the body's place at the wall is
+        // then not free of it.
+        const clear = f.data.number('way_out_clear_L');
+        const keep = f.data.number('boss_arena_slide_keep_inside_L');
+        const knight = f.state.rider.pos;
+        let back = 0;
+        let solid = make(f, there);
+        while (away(ringSpot([solid], knight, ringThere.r, clear, keep), knight) > 0) {
+          back += NEAR;
+          solid = make(f, at(there, own(plain).side > 0 ? Math.PI : 0, back));
+        }
+        expect(back).toBeLessThan(ringThere.r / 2);
+        expect(placeFree([solid], there.x, there.y, enter(bossFixture(), fight).radius)).toBe(false);
+        stand(f, solid);
         const b = enter(f, fight);
         const ring = ringOf(f);
+        expect({ x: ring.x, y: ring.y }).toEqual({ x: ringThere.x, y: ringThere.y });
         expect(b.pos).not.toEqual(there);
         expect(placeFree(solidsOf(f.state), b.pos.x, b.pos.y, b.radius, -NEAR)).toBe(true);
         expect(away(b.pos, ring)).toBeLessThanOrEqual(ring.r - b.radius + NEAR);

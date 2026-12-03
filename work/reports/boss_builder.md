@@ -1,0 +1,109 @@
+# J, the bosses (boss_builder): reports, newest on top
+
+## J WEDGE cc281a6 (Dec 3, 2026, 12:38 AM MT)
+
+Branch agent/boss. cc281a6 = 65cba88 (the work) + a merge of origin/main 7d93ec3d. Over 99cf431 it moves
+src/sim/boss/index.ts, tests/sim/boss/solids.test.ts, tests/sim/boss/wayout.test.ts and adds
+tests/sim/boss/ringspot.test.ts. Nothing outside src/sim/boss and tests/sim/boss.
+
+### What it holds
+
+- (a) RULED (the lead, 12:13 AM MT, on ENEMIES-bosses.md l.144, l.145). In `wayOut` the boss's own body stands
+  in the list of solids as one more round solid of its own radius: no place counts within way_out_clear_L / 2
+  of its edge, no straight path runs through it, and a steered ride is slid round it as round a prop. My pick 2
+  of b6bbeef (a place inside the boss counts) is gone.
+- (b) THE LEAD'S PICK, behind `export const RING_SLIDES_OFF_PROPS = true` (index.ts l.197; false there undoes
+  it, one line). At the lock `ringSpot(solids, knight, r, clear, keep)` gives the ring's middle: the knight's
+  place where no prop makes a pocket there; else the nearest spot, within r - boss_arena_slide_keep_inside_L of
+  the knight, where the wall crosses no prop and no prop stands inside with its edge nearer the wall than
+  way_out_clear_L. The knight and the props are not moved.
+  - The props read: `ctx.modules.field.solidsNear(state, ctx, knight, 2 r - keep)` where the field gives it
+    (every prop a wall in the slide's reach could meet), else `solidsOf(state)`.
+  - No legal spot in reach (the lead's pick): the spot of the list with the fewest pocket props, the nearest
+    of those; the way-out check of (a) answers for what is left.
+  - It terminates: the spots looked at are the knight's place, the foot of his place on each bounding edge
+    (each prop grown by r; a circle of radius r - clear - end's radius round each round end; the reach circle)
+    and the points where two such edges cross. With n props that is at most a fixed count of edges for each
+    prop plus one, so a finite list, each spot looked at once, no loop that waits on a result.
+- The entry place: `entryPlace` now holds boss_entry_min_L from the knight with or without a field's
+  freePlace (a slid ring can put the marker's wall point nearer than that; it then goes round the wall).
+
+### MEASURED (commands run in my clone, tree cc281a6, which holds origin/main 7d93ec3d)
+
+- `npm test`: exit 0; 162 files passed, 0 failed; 2218 tests passed, 0 failed, 32 skipped.
+- `npx tsc --noEmit -p .`: exit 0. `npm run build`: exit 0.
+- `npx vitest run tests/sim/boss`: 14 files, 151 passed (was 13 files, 141).
+- The wedge test bites: with the body taken out of the list (one line changed, then put back), the test
+  "the measured wedge ..." of ringspot.test.ts fails with `expected 'tell' not to be 'tell'`; with it, the giant
+  goes to `approach` and tells no Hook through the whole slot. The place is the lead's: ring centre
+  (-148.099, -237.626), knight (-142.606, -236.347), Long solid 1992, giant (-142.757, -238.401), 2.06 L off.
+- What (a) costs on open floor: over the 224 places of the giant's Hook and the 168 of the Ogre's Charge that
+  wayout.test.ts tried before (boss from the middle to the wall, the rider at 8 bearings and 6 distances), the
+  check now fails at 6 and 6: all twelve are the one place where the rider stood 0.24 L from the boss's
+  centre, inside its body. With the rider never nearer than the two bodies touching, none fails (the tests
+  "in a ring with no block the giant's Hook / the Ogre's Charge never fails it" hold again, on those places).
+
+### The six rides (MEASURED; scratch tree, never pushed)
+
+Tree: cc281a6 + origin/agent/rider-field 191d7c1 + origin/agent/enemies b4c411a + C ae34e6e (A's bed of the
+wedge finding), with two scratch switches for "as is" and "(a) alone". Seeds 20261202 (s0), 20261203 (s1).
+First lock at tick 18180 in every ride. "Still" is the longest run of ticks in the fight in which the knight's
+place did not change. "In a pocket": the knight stands between the ring's wall and a prop that is partly
+inside the ring, where the two are less than way_out_clear_L apart through him.
+
+| ride | rules | giant | end tick | hits in the fight (the giant's own) | hits in a pocket (the giant's own) | s in a pocket | longest still, s | hash |
+|---|---|---|---|---|---|---|---|---|
+| s0 kiter | as is | not killed | 21706 death | 9 (9) | 8 (8) | 28.6 | 24.1 | 6bd825c3305c8a36 |
+| s0 kiter | (a) | killed at 22449 | 43921 death | 1 (1) | 0 (0) | 41.0 | 36.5 | a1330cd1dfa5308c |
+| s0 kiter | (a)+(b) | killed at 27354 | 46135 death | 1 (1) | 0 (0) | 0.0 | 0.3 | 046f1d1fbe69bb54 |
+| s0 far | as is | not killed | 20445 death | 16 (1) | 10 (1) | 15.1 | 6.3 | d4a278aeaf63fe48 |
+| s0 far | (a) | not killed | 20445 death | 16 (1) | 10 (1) | 15.1 | 6.3 | d4a278aeaf63fe48 |
+| s0 far | (a)+(b) | killed at 27859 | 42688 death | 12 (0) | 0 (0) | 0.0 | 0.3 | 898e843a4e9286d6 |
+| s0 straight | as is | not killed | 19846 death | 9 (9) | 0 (0) | 0.0 | 26.4 | ebcfb9c32597531d |
+| s0 straight | (a) | not killed | 19846 death | 9 (9) | 0 (0) | 0.0 | 26.4 | ebcfb9c32597531d |
+| s0 straight | (a)+(b) | killed at 26787 | 71900 no end (cap of 72000 steps) | 6 (1) | 0 (0) | 0.0 | 0.3 | 2ef22453e2f0e5a4 |
+| s1 kiter | as is | not killed | 20633 death | 14 (2) | 5 (0) | 5.3 | 3.6 | 3d72652b82dbfbc3 |
+| s1 kiter | (a) | not killed | 20633 death | 14 (2) | 5 (0) | 5.3 | 3.6 | 3d72652b82dbfbc3 |
+| s1 kiter | (a)+(b) | not killed | 30250 death | 15 (1) | 0 (0) | 0.0 | 0.0 | 76d87db9ea88fff4 |
+| s1 far | as is | not killed | 19966 death | 9 (7) | 7 (7) | 21.4 | 21.3 | 68d39c532c484e91 |
+| s1 far | (a) | killed at 24693 | 38078 death | 3 (1) | 1 (1) | 100.2 | 100.0 | ef680a4bdbaf85be |
+| s1 far | (a)+(b) | not killed | 21704 death | 16 (0) | 0 (0) | 0.0 | 0.0 | 73547ad91c20c08c |
+| s1 straight | as is | not killed | 19636 death | 8 (8) | 0 (0) | 0.0 | 22.8 | ece2cf60e3df1d5c |
+| s1 straight | (a) | not killed | 19636 death | 8 (8) | 0 (0) | 0.0 | 22.8 | ece2cf60e3df1d5c |
+| s1 straight | (a)+(b) | not killed | 23877 death | 16 (0) | 0 (0) | 0.0 | 0.0 | 914b72f746adb992 |
+
+Second fight (the Ogre), where a ride reaches it:
+
+| ride | rules | lock tick | Ogre | s of fight | hits (the Ogre's own) | hits in a pocket (the Ogre's own) | s in a pocket | longest still, s |
+|---|---|---|---|---|---|---|---|---|
+| s0 kiter | (a) | 40629 | not killed | 54.9 | 5 (5) | 1 (1) | 1.9 | 0.0 |
+| s0 kiter | (a)+(b) | 45534 | not killed | 10.0 | 1 (1) | 0 (0) | 0.0 | 0.0 |
+| s0 straight | (a)+(b) | 44967 | not killed | 448.9 | 0 (0) | 0 (0) | 0.0 | 429.5 |
+
+Giant killed: as is 0 of 6; (a) 2 of 6; (a)+(b) 3 of 6. With (a)+(b) no ride spends a tick in a pocket and none
+takes a hit in one, in either fight; the longest still in the giant's fight is 0.3 s (as is: 3.6 to 26.4 s;
+(a): 3.6 to 100.0 s). The ring's slide under (b): 0.52 L (s0) and 1.46 L (s1), measured from the knight's place
+one tick before the lock (he rides 0.05 and 0.02 L in that tick). The three rides of s1 die to the helpers and
+to contact (16, 15 and 16 hits, 0, 1 and 0 of them the giant's), the giant not killed.
+
+### A FINDING OF THE RIDES, NOT OF THIS REV: the boss held by one prop
+
+s0, straight, (a)+(b), the second fight: the Ogre is not killed and the knight is not struck for 429.5 s; the
+ride reaches the bed's cap of 72,000 steps with no end. MEASURED at tick 50000: knight (-504.819, -182.034) on
+the wall; Ogre (-514.977, -182.003), 10.16 L off; Medium solid 6584 at (-513.396, -181.757) exactly between
+them, the Ogre's body touching it (gap 0.0000). The boss's walk slides and does not steer, the prop is square
+across its way, and its Charge ends where its body meets the solid. This is the steering by feelers that I owe
+(Decision 118), now with a measured case: a knight who stands still behind a prop is never reached.
+
+### PICKS
+
+Two new, both the lead's, both in src/sim/boss/index.ts: l.195 (the switch), l.229 (no legal spot: the fewest,
+the nearest). One fell: the place inside the boss. The others stand as in b6bbeef.
+
+### NOT DONE
+
+- The faint ring of the warning still follows the knight; the would-be spot of (b) is not offered through the
+  warning (F asked; see the question in the mail).
+- No test of (b) on B's real field in my folder (the measure of 12:10 AM was a scratch test over B's
+  `solidsNear`); the slide's share and lengths are in my mail of that hour.
+- The boss's steering by feelers.

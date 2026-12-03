@@ -253,8 +253,11 @@ describe('the way-out check on a round mark', () => {
     untilPhase(small, 'recovery', 'hook');
     const ring = ringOf(small);
     until(small, () => own(small).phase === 'rest' && own(small).step === 1, 'the rest before the Warcry');
-    ring.r = small.data.number('way_out_clear_L');
-    lockWith(small, { x: ring.x, y: ring.y }, at(ring, 0, ring.r / 2));
+    // A ring whose wall leaves a lane round the cry way_out_clear_L wide: narrower than way_out_solid_L, so no
+    // place clear of the cry counts. The rider at the cry's edge, outside the giant's body.
+    const cry = planNumber('giant.warcry.radius_L');
+    ring.r = cry + small.data.number('way_out_clear_L');
+    lockWith(small, { x: ring.x, y: ring.y }, at(ring, 0, cry));
     expect(own(small).attack).toBe('hook');
 
     const open = bossFixture();
@@ -307,22 +310,28 @@ describe('the one measure of every card (LR471 (1), game-plan/LEAD-RULINGS.md l.
 });
 
 describe('the way-out check on the plain attack itself (ENEMIES-bosses.md l.145)', () => {
-  /** Places of a boss and a rider in the ring: the boss from the middle out to the wall, the rider all round it. */
+  /**
+   * Places of a boss and a rider in the ring: the boss from the middle out to the wall, the rider all round it,
+   * never nearer than their two bodies touching (the boss's body is a block of the way out: the lead's ruling
+   * of Dec 3, 2026, 12:13 AM MT).
+   */
   function places(f: BossFixture, aways: number[]): { boss: Vec; rider: Vec }[] {
     const ring = ringOf(f);
     const out: { boss: Vec; rider: Vec }[] = [];
     const ROUND = 8;
     const OUT = 4;
+    const touch = bossBody(f).radius + f.data.number('rider_body_radius_L');
+    const far = ring.r - f.data.number('rider_body_radius_L');
     for (let i = 0; i <= OUT; i++) {
       const boss = at(ring, 0, ((ring.r - bossBody(f).radius) * i) / OUT);
       for (let k = 0; k < ROUND; k++) {
         for (const away of aways) {
-          const rider = at(boss, (k * 2 * Math.PI) / ROUND, away);
-          // The rider stands in the ring. One place is his nearest to the wall: pinned between it and the boss.
-          const far = ring.r - f.data.number('rider_body_radius_L');
+          const rider = at(boss, (k * 2 * Math.PI) / ROUND, Math.max(away, touch));
+          // The rider stands in the ring. One place is his nearest to the wall: pinned between it and the boss,
+          // which touches him from the ring's side.
           if (Math.hypot(rider.x - ring.x, rider.y - ring.y) > far) {
             if (k !== 0) continue;
-            out.push({ boss, rider: at(ring, 0, far) });
+            out.push({ boss: at(ring, 0, Math.min(Math.hypot(boss.x - ring.x, boss.y - ring.y), far - touch)), rider: at(ring, 0, far) });
           } else out.push({ boss, rider });
         }
       }
