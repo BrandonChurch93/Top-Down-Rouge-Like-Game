@@ -6,7 +6,7 @@
 import { describe, expect, it } from 'vitest';
 import { atan2, cos, sin } from '../../../src/core/math';
 import { fusions, settingNumber, weapons as weaponRows } from '../../../src/data/index';
-import { CONTRACT_3_EVENTS, EVENT_TYPES, LAID_STATUSES, SHOWN_STATUSES, solidCapsule, solidCircle, WEAPON_BEATS } from '../../../src/sim/contract/index';
+import { CONTRACT_3_EVENTS, EVENT_TYPES, LAID_STATUSES, noteDeparture, SHOWN_STATUSES, solidCapsule, solidCircle, WEAPON_BEATS } from '../../../src/sim/contract/index';
 import type { BarrierAsk, Enemy, Fixture, LaidStatus, RiderHit, ShownStatus, SimEvent, WeaponShape } from '../../../src/sim/contract/index';
 import { addShock, DEG, facingAngle, LEFT, LINE_SLOT } from '../../../src/sim/weapons/frame';
 import { weapons } from '../../../src/sim/weapons/index';
@@ -335,6 +335,9 @@ describe('contract 3: the things on the field', () => {
     for (const form of ['giant', 'boss', 'part'] as const) {
       const fx = weaponFixture('iron_snares', r.rank, r.form);
       const hard = field(fx, form);
+      // A boss's part (B15): the fixture's stub gives a giant and a boss to the boss module and leaves a
+      // part the enemies'; contract 3A3 made an enemies' part a body of its own kind (the test below).
+      for (const e of hard) e.owner = 'boss';
       const seen = watch(fx, span(fx));
       expect(seen.fired.some((b) => b.beat === 'snap')).toBe(true);
       expect(seen.laid.filter((l) => l.status === 'root')).toEqual([]);
@@ -347,6 +350,39 @@ describe('contract 3: the things on the field', () => {
     const seen = watch(fx, span(fx));
     expect(seen.laid.some((l) => l.status === 'root')).toBe(true);
     expect(seen.shown.some((s) => [...s.values()].some((list) => list.includes('root')))).toBe(true);
+  });
+
+  it('contract 3A3: a part of the enemies is hit like the elite that holds it: the same hits, statuses and pushes as on an elite, a root where a boss\'s part takes the slow', () => {
+    for (const id of ['iron_snares', 'frost_horn', 'thunder_bell'] as const) {
+      const r = checkRows(id)[0]!;
+      const ride = (form: 'elite' | 'part', owner: Enemy['owner']) => {
+        const fx = weaponFixture(id, r.rank, r.form);
+        const bodies = field(fx, form);
+        for (const e of bodies) e.owner = owner;
+        const pushes: unknown[] = [];
+        const seen = watch(fx, span(fx), () => {
+          // The body's owner applies a push and clears it; here it is read and cleared before each tick.
+          for (const e of bodies) if (e.status.push) pushes.push([fx.state.clock.tick, e.id, JSON.stringify(e.status.push)]);
+          for (const e of bodies) delete e.status.push;
+        });
+        return {
+          hits: fx.hits.map((h) => [h.tick, h.enemyId, h.amount, h.kind, h.smite]),
+          laid: seen.laid.map((l) => [l.tick, l.id, l.status]),
+          shown: seen.shown.map((m) => [...m.entries()]),
+          slow: bodies.map((e) => e.slowMult),
+          pushes,
+        };
+      };
+      const elite = ride('elite', 'enemies');
+      const staff = ride('part', 'enemies');
+      const standard = ride('part', 'boss');
+      expect(elite.hits.length).toBeGreaterThan(0);
+      expect(staff).toEqual(elite);
+      if (id === 'iron_snares') {
+        expect(staff.laid.some((l) => l[2] === 'root')).toBe(true);
+        expect(standard.laid.some((l) => l[2] === 'root')).toBe(false);
+      }
+    }
   });
 });
 
@@ -662,5 +698,105 @@ describe('contract 3A2: a hit that spends a Shock says so (EnemyHit.shockSpent, 
 
   it('a row of the Thunder Bell lays Shock (or the cases above are empty)', () => {
     expect(bell.length).toBeGreaterThan(0);
+  });
+});
+
+describe('contract 3: the Blight Curse shows each strike of a curse as a thread (W1; BALANCE-weapons.md l.102, l.924)', () => {
+  const gap = (fx: Fixture) => fx.ctx.ticks(settingNumber('w_curse_jump_gap_s'));
+  const rows = [checkRows('blight_curse')[0]!, checkRows('blight_curse').at(-1)!];
+  const at = (p: { x: number; y: number }) => `${p.x},${p.y}`;
+  /** A thread's two ends: where it leaves and where it strikes. */
+  function ends(s: WeaponShape): { leaves: string; strikes: string } {
+    if (s.shape.kind !== 'capsule') throw new Error(`a thread of the kind ${s.shape.kind}`);
+    return { leaves: at({ x: s.shape.x0, y: s.shape.y0 }), strikes: at({ x: s.shape.x1, y: s.shape.y1 }) };
+  }
+  /** The threads of a ride in the order they were shown, each with its tick. */
+  const threadsOf = (seen: Seen) => seen.shapes.flatMap((shapes, i) => shapes.map((s) => ({ tick: seen.ticks[i]!, ...ends(s) })));
+
+  for (const r of rows) {
+    it(`blight_curse, ${r.label}: a tick shows one thread for each strike it lands, on that tick alone, ending on the body struck`, () => {
+      const fx = weaponFixture('blight_curse', r.rank, r.form);
+      const place = new Map(field(fx).map((e) => [e.id, at(e.pos)]));
+      const seen = watch(fx, span(fx));
+      expect(fx.hits.length).toBeGreaterThan(0);
+      seen.ticks.forEach((tick, i) => {
+        const struck = fx.hits.filter((h) => h.tick === tick).map((h) => place.get(h.enemyId)!);
+        const shapes = seen.shapes[i]!;
+        for (const s of shapes) expect({ from: s.from, until: s.until, phase: s.phase, flight: s.flight }).toEqual({ from: tick, until: tick, phase: 'live', flight: undefined });
+        expect(shapes.map((s) => ends(s).strikes).sort()).toEqual(struck.sort());
+      });
+    });
+
+    it(`blight_curse, ${r.label}: a cast's first thread leaves the knight, and each one after leaves the body the one before struck; a cast makes as many as its strike and its jumps`, () => {
+      const fx = weaponFixture('blight_curse', r.rank, r.form);
+      field(fx);
+      const seen = nothing();
+      const fires = () => seen.fired.filter((b) => b.beat === 'fire');
+      // Until the second cast starts: the first cast's whole chain.
+      for (let i = 0; i < span(fx) + span(fx) && fires().length <= 1; i++) watch(fx, 1, undefined, seen);
+      const [first, second] = fires();
+      expect(second).toBeDefined();
+      const chain = threadsOf(seen).filter((t) => t.tick >= first!.tick && t.tick < second!.tick);
+      expect(chain.length).toBe(1 + rowSetting('w_curse_jumps', r));
+      expect(chain[0]!.leaves).toBe(at(fx.state.rider.pos));
+      chain.slice(1).forEach((t, i) => expect(t.leaves).toBe(chain[i]!.strikes));
+      // One jump gap apart, as the strikes are.
+      chain.slice(1).forEach((t, i) => expect(t.tick - chain[i]!.tick).toBe(gap(fx)));
+    });
+
+    it(`blight_curse, ${r.label}: on a lone body every return's thread has both ends on the body (LR78), with a \`jump\` said there on its tick`, () => {
+      const fx = weaponFixture('blight_curse', r.rank, r.form);
+      const lone = still(fx, body * fx.state.rider.facing, 0);
+      const seen = watch(fx, span(fx));
+      const threads = threadsOf(seen);
+      expect(threads.length).toBe(fx.hits.length);
+      const returns = threads.filter((t) => t.leaves !== at(fx.state.rider.pos));
+      expect(returns.length).toBeGreaterThan(0);
+      for (const t of returns) {
+        expect({ leaves: t.leaves, strikes: t.strikes }).toEqual({ leaves: at(lone.pos), strikes: at(lone.pos) });
+        expect(seen.fired.some((b) => b.beat === 'jump' && b.tick === t.tick && at(b.pos) === at(lone.pos))).toBe(true);
+      }
+      expect(seen.fired.filter((b) => b.beat === 'jump').length).toBe(returns.length);
+    });
+  }
+
+  it('blight_curse, evolved: a Pestilence burst\'s first thread leaves the dead foe a jump gap after `burst` is said there, and each one after leaves the body the one before struck', () => {
+    const r = rows.at(-1)!;
+    const pestJumps = settingNumber('w_curse_pest_jumps_evolved');
+    const fx = weaponFixture('blight_curse', r.rank, r.form);
+    // A line away from the knight, each body half a jump range from the last (blight_curse.test.ts, line):
+    // the one that dies, the bodies the burst strikes, and one more.
+    const step = settingNumber('w_curse_jump_range_L') / 2;
+    const bodies: Enemy[] = [];
+    while (bodies.length <= 2 + pestJumps) bodies.push(still(fx, (bodies.length + 1) * step * fx.state.rider.facing, 0));
+    const place = new Map(bodies.map((e) => [e.id, at(e.pos)]));
+    const seen = nothing();
+    // Until the first strike; then the body it struck dies by another hand (blight_curse.test.ts, slay).
+    for (let i = 0; i < span(fx) && fx.hits.length === 0; i++) watch(fx, 1, undefined, seen);
+    const dead = bodies[0]!;
+    expect(fx.hits.map((h) => h.enemyId)).toEqual([dead.id]);
+    dead.hp = 0;
+    dead.gone = true;
+    noteDeparture(fx.state, dead, true, null).tick = fx.state.clock.tick - 1;
+    const fires = seen.fired.filter((b) => b.beat === 'fire').length;
+    // Until the next cast starts.
+    for (let i = 0; i < span(fx) + span(fx) && seen.fired.filter((b) => b.beat === 'fire').length === fires; i++) watch(fx, 1, undefined, seen);
+    const said = seen.fired.filter((b) => b.beat === 'burst');
+    expect(said.map((b) => at(b.pos))).toEqual([place.get(dead.id)]);
+    const threads = threadsOf(seen);
+    const chain = threads.filter((t) => t.tick === said[0]!.tick + gap(fx) && t.leaves === place.get(dead.id));
+    expect(chain.length).toBe(said.length);
+    for (;;) {
+      const last = chain.at(-1)!;
+      const next = threads.find((t) => t.tick === last.tick + gap(fx) && t.leaves === last.strikes);
+      if (!next) break;
+      chain.push(next);
+    }
+    // The burst's first strike and its jumps, along the line from the dead foe.
+    expect(chain.map((t) => t.strikes)).toEqual(bodies.slice(1, 2 + pestJumps).map((e) => place.get(e.id)));
+    // And still a thread for each strike of each tick, the cast's and the burst's.
+    seen.ticks.forEach((tick, i) => {
+      expect(seen.shapes[i]!.map((x) => ends(x).strikes).sort()).toEqual(fx.hits.filter((h) => h.tick === tick).map((h) => place.get(h.enemyId)!).sort());
+    });
   });
 });

@@ -441,6 +441,11 @@ function firstLight(code: string, heading: string): LordCard {
         // "the first pair has struck": the later pair's fill begins, warned through the whole handover:
         // the preview's key is cleared ("its owner clears the key when the fill starts", types.ts).
         // "Crushing once" (l.722): the frame ended it with its fellows where a first sector landed.
+        // PICK (l.722 "the second sectors sweep out" names no case; l.722 "Crushing once"; l.726 "Nothing at
+        // the end of the attack can hit a full-health knight twice"): after a hit of the first pair the
+        // later pair is not on the floor at all: the cast is one hit (the contract's group), the frame
+        // spends the later pair with the first, and the second sweep then has no mark and no fill. To undo:
+        // lay the later pair under a number of its own, as a mark that harms nothing, where the first landed.
         for (const h of parts(c, 'second')) if (h.mark) delete h.mark.preview;
       }
       if (t >= second) for (const h of parts(c, 'second')) sweep(c, h, (t - second + 1) / (of - second));

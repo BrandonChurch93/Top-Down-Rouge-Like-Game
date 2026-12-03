@@ -7,9 +7,9 @@
   {
    "file": "common-0.webp",
    "width": 2048,
-   "height": 1744,
-   "bytes": 2914726,
-   "sha256": "38400468cae42148b86dc228dc99dfca9e778829f13d641332401e9bd7054ece"
+   "height": 1756,
+   "bytes": 2964290,
+   "sha256": "0fcdf27b6e08414b633b579e93f20ee1dc1d59f6f1096d0fe43dbae4b84fb686"
   }
  ],
  "parts": {
@@ -95,6 +95,10 @@
    "setting": "w_lance_burst_radius_L_evolved",
    "pxPerL": 98.534446
   },
+  "fx-trail": {
+   "sizeL": 1,
+   "pxPerL": 98.534446
+  },
   "mount-destrier": {
    "sizeL": 1,
    "pxPerL": 98.534446
@@ -114,7 +118,7 @@
   "body-common/shadow": {
    "sheet": 0,
    "x": 1313,
-   "y": 1678,
+   "y": 1690,
    "w": 74,
    "h": 24,
    "wL": 0.75,
@@ -138,8 +142,8 @@
   },
   "fx-bell/strike": {
    "sheet": 0,
-   "x": 576,
-   "y": 1402,
+   "x": 715,
+   "y": 1405,
    "w": 111,
    "h": 97,
    "wL": 1.127778,
@@ -180,8 +184,8 @@
   },
   "fx-curse/strike": {
    "sheet": 0,
-   "x": 1825,
-   "y": 1255,
+   "x": 4,
+   "y": 1405,
    "w": 131,
    "h": 113,
    "wL": 1.33125,
@@ -195,7 +199,7 @@
   "fx-curse/vine": {
    "sheet": 0,
    "x": 550,
-   "y": 1606,
+   "y": 1618,
    "w": 246,
    "h": 49,
    "wL": 2.5,
@@ -209,7 +213,7 @@
   "fx-fireball/ball": {
    "sheet": 0,
    "x": 378,
-   "y": 1606,
+   "y": 1618,
    "w": 125,
    "h": 50,
    "wL": 1.2675,
@@ -250,8 +254,8 @@
   },
   "fx-flail/ball": {
    "sheet": 0,
-   "x": 686,
-   "y": 1514,
+   "x": 793,
+   "y": 1526,
    "w": 76,
    "h": 80,
    "wL": 0.770327,
@@ -265,7 +269,7 @@
   "fx-flail/chain": {
    "sheet": 0,
    "x": 4,
-   "y": 1724,
+   "y": 1736,
    "w": 91,
    "h": 14,
    "wL": 0.919159,
@@ -278,7 +282,7 @@
   },
   "fx-greatsword/cut-110-1": {
    "sheet": 0,
-   "x": 1100,
+   "x": 1267,
    "y": 1255,
    "w": 146,
    "h": 126,
@@ -320,7 +324,7 @@
   },
   "fx-greatsword/cut-120-1": {
    "sheet": 0,
-   "x": 650,
+   "x": 817,
    "y": 1255,
    "w": 152,
    "h": 133,
@@ -362,7 +366,7 @@
   },
   "fx-greatsword/cut-125-1": {
    "sheet": 0,
-   "x": 175,
+   "x": 342,
    "y": 1255,
    "w": 155,
    "h": 136,
@@ -461,7 +465,7 @@
   "fx-lance/after": {
    "sheet": 0,
    "x": 168,
-   "y": 1678,
+   "y": 1690,
    "w": 190,
    "h": 37,
    "wL": 1.932886,
@@ -475,7 +479,7 @@
   "fx-lance/thrust-body": {
    "sheet": 0,
    "x": 1702,
-   "y": 1606,
+   "y": 1618,
    "w": 190,
    "h": 40,
    "wL": 1.932886,
@@ -489,7 +493,7 @@
   "fx-lance/thrust-tip": {
    "sheet": 0,
    "x": 214,
-   "y": 1606,
+   "y": 1618,
    "w": 103,
    "h": 61,
    "wL": 1.04698,
@@ -503,7 +507,7 @@
   "fx-longbow/arrow": {
    "sheet": 0,
    "x": 1665,
-   "y": 1678,
+   "y": 1690,
    "w": 95,
    "h": 20,
    "wL": 0.96,
@@ -530,7 +534,7 @@
   },
   "fx-rings/gem": {
    "sheet": 0,
-   "x": 1539,
+   "x": 1706,
    "y": 1255,
    "w": 122,
    "h": 120,
@@ -572,7 +576,7 @@
   },
   "fx-rings/pickup": {
    "sheet": 0,
-   "x": 1407,
+   "x": 1574,
    "y": 1255,
    "w": 124,
    "h": 121,
@@ -586,7 +590,7 @@
   },
   "fx-steel/blood-1": {
    "sheet": 0,
-   "x": 962,
+   "x": 1129,
    "y": 1255,
    "w": 130,
    "h": 127,
@@ -600,7 +604,7 @@
   },
   "fx-steel/blood-2": {
    "sheet": 0,
-   "x": 1254,
+   "x": 1421,
    "y": 1255,
    "w": 145,
    "h": 126,
@@ -614,7 +618,7 @@
   },
   "fx-steel/dust-1": {
    "sheet": 0,
-   "x": 478,
+   "x": 645,
    "y": 1255,
    "w": 164,
    "h": 133,
@@ -628,7 +632,7 @@
   },
   "fx-steel/dust-2": {
    "sheet": 0,
-   "x": 1640,
+   "x": 1796,
    "y": 942,
    "w": 207,
    "h": 143,
@@ -642,7 +646,7 @@
   },
   "fx-steel/embers": {
    "sheet": 0,
-   "x": 338,
+   "x": 505,
    "y": 1255,
    "w": 132,
    "h": 136,
@@ -656,7 +660,7 @@
   },
   "fx-steel/grit": {
    "sheet": 0,
-   "x": 1669,
+   "x": 1836,
    "y": 1255,
    "w": 148,
    "h": 117,
@@ -670,8 +674,8 @@
   },
   "fx-steel/guard-1": {
    "sheet": 0,
-   "x": 122,
-   "y": 1402,
+   "x": 261,
+   "y": 1405,
    "w": 124,
    "h": 103,
    "wL": 0.583929,
@@ -684,8 +688,8 @@
   },
   "fx-steel/guard-2": {
    "sheet": 0,
-   "x": 4,
-   "y": 1402,
+   "x": 143,
+   "y": 1405,
    "w": 110,
    "h": 104,
    "wL": 0.521429,
@@ -698,7 +702,7 @@
   },
   "fx-steel/shards": {
    "sheet": 0,
-   "x": 810,
+   "x": 977,
    "y": 1255,
    "w": 144,
    "h": 127,
@@ -712,7 +716,7 @@
   },
   "fx-steel/spark-1": {
    "sheet": 0,
-   "x": 4,
+   "x": 171,
    "y": 1255,
    "w": 163,
    "h": 139,
@@ -726,7 +730,7 @@
   },
   "fx-steel/spark-2": {
    "sheet": 0,
-   "x": 1476,
+   "x": 1632,
    "y": 942,
    "w": 156,
    "h": 144,
@@ -740,8 +744,8 @@
   },
   "fx-steel/spark-3": {
    "sheet": 0,
-   "x": 1855,
-   "y": 942,
+   "x": 4,
+   "y": 1255,
    "w": 159,
    "h": 142,
    "wL": 0.75,
@@ -766,10 +770,24 @@
     "assets-src/fx-sunder/original/t1_sunder.png"
    ]
   },
+  "fx-trail/trail": {
+   "sheet": 0,
+   "x": 1476,
+   "y": 942,
+   "w": 148,
+   "h": 155,
+   "wL": 1.5,
+   "hL": 1.570588,
+   "ax": 0.5,
+   "ay": 0.531835,
+   "from": [
+    "assets-src/fx-trail/original/t1_trail.png"
+   ]
+  },
   "mount-destrier/edge-horse-gallop-1": {
    "sheet": 0,
-   "x": 770,
-   "y": 1514,
+   "x": 877,
+   "y": 1526,
    "w": 99,
    "h": 79,
    "wL": 1,
@@ -782,8 +800,8 @@
   },
   "mount-destrier/edge-horse-gallop-2": {
    "sheet": 0,
-   "x": 1645,
-   "y": 1402,
+   "x": 1784,
+   "y": 1405,
    "w": 99,
    "h": 86,
    "wL": 1.002967,
@@ -796,8 +814,8 @@
   },
   "mount-destrier/edge-horse-gallop-3": {
    "sheet": 0,
-   "x": 1093,
-   "y": 1514,
+   "x": 1200,
+   "y": 1526,
    "w": 130,
    "h": 75,
    "wL": 1.317507,
@@ -810,8 +828,8 @@
   },
   "mount-destrier/edge-horse-gallop-4": {
    "sheet": 0,
-   "x": 1752,
-   "y": 1402,
+   "x": 1891,
+   "y": 1405,
    "w": 119,
    "h": 84,
    "wL": 1.210682,
@@ -824,8 +842,8 @@
   },
   "mount-destrier/edge-horse-gallop-5": {
    "sheet": 0,
-   "x": 1294,
-   "y": 1402,
+   "x": 1433,
+   "y": 1405,
    "w": 111,
    "h": 89,
    "wL": 1.124629,
@@ -838,8 +856,8 @@
   },
   "mount-destrier/edge-horse-gallop-6": {
    "sheet": 0,
-   "x": 361,
-   "y": 1514,
+   "x": 468,
+   "y": 1526,
    "w": 101,
    "h": 82,
    "wL": 1.023739,
@@ -852,8 +870,8 @@
   },
   "mount-destrier/edge-horse-halt-1": {
    "sheet": 0,
-   "x": 254,
-   "y": 1402,
+   "x": 393,
+   "y": 1405,
    "w": 100,
    "h": 102,
    "wL": 1.017804,
@@ -866,8 +884,8 @@
   },
   "mount-destrier/edge-horse-halt-2": {
    "sheet": 0,
-   "x": 971,
-   "y": 1402,
+   "x": 1110,
+   "y": 1405,
    "w": 101,
    "h": 92,
    "wL": 1.026706,
@@ -881,7 +899,7 @@
   "mount-destrier/edge-mane-1": {
    "sheet": 0,
    "x": 1503,
-   "y": 1678,
+   "y": 1690,
    "w": 45,
    "h": 24,
    "wL": 0.459941,
@@ -895,7 +913,7 @@
   "mount-destrier/edge-mane-2": {
    "sheet": 0,
    "x": 1556,
-   "y": 1678,
+   "y": 1690,
    "w": 44,
    "h": 24,
    "wL": 0.442136,
@@ -909,7 +927,7 @@
   "mount-destrier/edge-mane-3": {
    "sheet": 0,
    "x": 1038,
-   "y": 1678,
+   "y": 1690,
    "w": 47,
    "h": 25,
    "wL": 0.477745,
@@ -923,7 +941,7 @@
   "mount-destrier/edge-tail-1": {
    "sheet": 0,
    "x": 871,
-   "y": 1678,
+   "y": 1690,
    "w": 47,
    "h": 26,
    "wL": 0.480712,
@@ -937,7 +955,7 @@
   "mount-destrier/edge-tail-2": {
    "sheet": 0,
    "x": 1608,
-   "y": 1678,
+   "y": 1690,
    "w": 49,
    "h": 21,
    "wL": 0.498516,
@@ -951,7 +969,7 @@
   "mount-destrier/edge-tail-3": {
    "sheet": 0,
    "x": 814,
-   "y": 1678,
+   "y": 1690,
    "w": 49,
    "h": 27,
    "wL": 0.492582,
@@ -964,8 +982,8 @@
   },
   "mount-destrier/flash-horse-gallop-1": {
    "sheet": 0,
-   "x": 877,
-   "y": 1514,
+   "x": 984,
+   "y": 1526,
    "w": 100,
    "h": 77,
    "wL": 1.017804,
@@ -978,8 +996,8 @@
   },
   "mount-destrier/flash-horse-gallop-2": {
    "sheet": 0,
-   "x": 1879,
-   "y": 1402,
+   "x": 4,
+   "y": 1526,
    "w": 99,
    "h": 84,
    "wL": 1.005935,
@@ -992,8 +1010,8 @@
   },
   "mount-destrier/flash-horse-gallop-3": {
    "sheet": 0,
-   "x": 1231,
-   "y": 1514,
+   "x": 1338,
+   "y": 1526,
    "w": 128,
    "h": 74,
    "wL": 1.299703,
@@ -1006,8 +1024,8 @@
   },
   "mount-destrier/flash-horse-gallop-4": {
    "sheet": 0,
-   "x": 111,
-   "y": 1514,
+   "x": 218,
+   "y": 1526,
    "w": 117,
    "h": 82,
    "wL": 1.189911,
@@ -1020,8 +1038,8 @@
   },
   "mount-destrier/flash-horse-gallop-5": {
    "sheet": 0,
-   "x": 1413,
-   "y": 1402,
+   "x": 1552,
+   "y": 1405,
    "w": 108,
    "h": 87,
    "wL": 1.10089,
@@ -1034,8 +1052,8 @@
   },
   "mount-destrier/flash-horse-gallop-6": {
    "sheet": 0,
-   "x": 470,
-   "y": 1514,
+   "x": 577,
+   "y": 1526,
    "w": 100,
    "h": 80,
    "wL": 1.017804,
@@ -1048,8 +1066,8 @@
   },
   "mount-destrier/flash-horse-halt-1": {
    "sheet": 0,
-   "x": 362,
-   "y": 1402,
+   "x": 501,
+   "y": 1405,
    "w": 99,
    "h": 100,
    "wL": 1.005935,
@@ -1062,8 +1080,8 @@
   },
   "mount-destrier/flash-horse-halt-2": {
    "sheet": 0,
-   "x": 1080,
-   "y": 1402,
+   "x": 1219,
+   "y": 1405,
    "w": 99,
    "h": 90,
    "wL": 1.008902,
@@ -1077,7 +1095,7 @@
   "mount-destrier/flash-mane-1": {
    "sheet": 0,
    "x": 1093,
-   "y": 1678,
+   "y": 1690,
    "w": 47,
    "h": 25,
    "wL": 0.480712,
@@ -1091,7 +1109,7 @@
   "mount-destrier/flash-mane-2": {
    "sheet": 0,
    "x": 706,
-   "y": 1678,
+   "y": 1690,
    "w": 46,
    "h": 29,
    "wL": 0.465875,
@@ -1105,7 +1123,7 @@
   "mount-destrier/flash-mane-3": {
    "sheet": 0,
    "x": 926,
-   "y": 1678,
+   "y": 1690,
    "w": 48,
    "h": 25,
    "wL": 0.489614,
@@ -1119,7 +1137,7 @@
   "mount-destrier/flash-tail-1": {
    "sheet": 0,
    "x": 1395,
-   "y": 1678,
+   "y": 1690,
    "w": 46,
    "h": 24,
    "wL": 0.462908,
@@ -1133,7 +1151,7 @@
   "mount-destrier/flash-tail-2": {
    "sheet": 0,
    "x": 1768,
-   "y": 1678,
+   "y": 1690,
    "w": 47,
    "h": 19,
    "wL": 0.477745,
@@ -1147,7 +1165,7 @@
   "mount-destrier/flash-tail-3": {
    "sheet": 0,
    "x": 1148,
-   "y": 1678,
+   "y": 1690,
    "w": 47,
    "h": 25,
    "wL": 0.474777,
@@ -1160,8 +1178,8 @@
   },
   "mount-destrier/horse-gallop-1": {
    "sheet": 0,
-   "x": 985,
-   "y": 1514,
+   "x": 1092,
+   "y": 1526,
    "w": 100,
    "h": 77,
    "wL": 1.017804,
@@ -1174,8 +1192,8 @@
   },
   "mount-destrier/horse-gallop-2": {
    "sheet": 0,
-   "x": 4,
-   "y": 1514,
+   "x": 111,
+   "y": 1526,
    "w": 99,
    "h": 84,
    "wL": 1.005935,
@@ -1188,8 +1206,8 @@
   },
   "mount-destrier/horse-gallop-3": {
    "sheet": 0,
-   "x": 1367,
-   "y": 1514,
+   "x": 1474,
+   "y": 1526,
    "w": 128,
    "h": 74,
    "wL": 1.299703,
@@ -1202,8 +1220,8 @@
   },
   "mount-destrier/horse-gallop-4": {
    "sheet": 0,
-   "x": 236,
-   "y": 1514,
+   "x": 343,
+   "y": 1526,
    "w": 117,
    "h": 82,
    "wL": 1.189911,
@@ -1216,8 +1234,8 @@
   },
   "mount-destrier/horse-gallop-5": {
    "sheet": 0,
-   "x": 1529,
-   "y": 1402,
+   "x": 1668,
+   "y": 1405,
    "w": 108,
    "h": 87,
    "wL": 1.10089,
@@ -1230,8 +1248,8 @@
   },
   "mount-destrier/horse-gallop-6": {
    "sheet": 0,
-   "x": 578,
-   "y": 1514,
+   "x": 685,
+   "y": 1526,
    "w": 100,
    "h": 80,
    "wL": 1.017804,
@@ -1244,8 +1262,8 @@
   },
   "mount-destrier/horse-halt-1": {
    "sheet": 0,
-   "x": 469,
-   "y": 1402,
+   "x": 608,
+   "y": 1405,
    "w": 99,
    "h": 100,
    "wL": 1.005935,
@@ -1258,8 +1276,8 @@
   },
   "mount-destrier/horse-halt-2": {
    "sheet": 0,
-   "x": 1187,
-   "y": 1402,
+   "x": 1326,
+   "y": 1405,
    "w": 99,
    "h": 90,
    "wL": 1.008902,
@@ -1273,7 +1291,7 @@
   "mount-destrier/mane-1": {
    "sheet": 0,
    "x": 1203,
-   "y": 1678,
+   "y": 1690,
    "w": 47,
    "h": 25,
    "wL": 0.480712,
@@ -1287,7 +1305,7 @@
   "mount-destrier/mane-2": {
    "sheet": 0,
    "x": 760,
-   "y": 1678,
+   "y": 1690,
    "w": 46,
    "h": 29,
    "wL": 0.465875,
@@ -1301,7 +1319,7 @@
   "mount-destrier/mane-3": {
    "sheet": 0,
    "x": 982,
-   "y": 1678,
+   "y": 1690,
    "w": 48,
    "h": 25,
    "wL": 0.489614,
@@ -1315,7 +1333,7 @@
   "mount-destrier/tail-1": {
    "sheet": 0,
    "x": 1449,
-   "y": 1678,
+   "y": 1690,
    "w": 46,
    "h": 24,
    "wL": 0.462908,
@@ -1329,7 +1347,7 @@
   "mount-destrier/tail-2": {
    "sheet": 0,
    "x": 1823,
-   "y": 1678,
+   "y": 1690,
    "w": 47,
    "h": 19,
    "wL": 0.477745,
@@ -1343,7 +1361,7 @@
   "mount-destrier/tail-3": {
    "sheet": 0,
    "x": 1258,
-   "y": 1678,
+   "y": 1690,
    "w": 47,
    "h": 25,
    "wL": 0.474777,
@@ -1357,7 +1375,7 @@
   "rider/cape-1": {
    "sheet": 0,
    "x": 1263,
-   "y": 1606,
+   "y": 1618,
    "w": 77,
    "h": 45,
    "wL": 0.783996,
@@ -1371,7 +1389,7 @@
   "rider/cape-2": {
    "sheet": 0,
    "x": 1524,
-   "y": 1606,
+   "y": 1618,
    "w": 81,
    "h": 42,
    "wL": 0.822925,
@@ -1385,7 +1403,7 @@
   "rider/cape-3": {
    "sheet": 0,
    "x": 4,
-   "y": 1678,
+   "y": 1690,
    "w": 74,
    "h": 38,
    "wL": 0.749392,
@@ -1398,8 +1416,8 @@
   },
   "rider/cape-hang-1": {
    "sheet": 0,
-   "x": 1503,
-   "y": 1514,
+   "x": 1610,
+   "y": 1526,
    "w": 60,
    "h": 66,
    "wL": 0.609895,
@@ -1412,8 +1430,8 @@
   },
   "rider/cape-hang-2": {
    "sheet": 0,
-   "x": 1708,
-   "y": 1514,
+   "x": 1815,
+   "y": 1526,
    "w": 59,
    "h": 65,
    "wL": 0.596918,
@@ -1426,8 +1444,8 @@
   },
   "rider/cape-hang-3": {
    "sheet": 0,
-   "x": 1842,
-   "y": 1514,
+   "x": 1949,
+   "y": 1526,
    "w": 43,
    "h": 65,
    "wL": 0.434712,
@@ -1441,7 +1459,7 @@
   "rider/edge-cape-1": {
    "sheet": 0,
    "x": 804,
-   "y": 1606,
+   "y": 1618,
    "w": 79,
    "h": 47,
    "wL": 0.802379,
@@ -1455,7 +1473,7 @@
   "rider/edge-cape-2": {
    "sheet": 0,
    "x": 1433,
-   "y": 1606,
+   "y": 1618,
    "w": 83,
    "h": 43,
    "wL": 0.840227,
@@ -1469,7 +1487,7 @@
   "rider/edge-cape-3": {
    "sheet": 0,
    "x": 1900,
-   "y": 1606,
+   "y": 1618,
    "w": 76,
    "h": 40,
    "wL": 0.767775,
@@ -1483,7 +1501,7 @@
   "rider/edge-cape-hang-1": {
    "sheet": 0,
    "x": 144,
-   "y": 1606,
+   "y": 1618,
    "w": 62,
    "h": 62,
    "wL": 0.628278,
@@ -1496,8 +1514,8 @@
   },
   "rider/edge-cape-hang-2": {
    "sheet": 0,
-   "x": 1639,
-   "y": 1514,
+   "x": 1746,
+   "y": 1526,
    "w": 61,
    "h": 65,
    "wL": 0.616383,
@@ -1511,7 +1529,7 @@
   "rider/edge-cape-hang-3": {
    "sheet": 0,
    "x": 325,
-   "y": 1606,
+   "y": 1618,
    "w": 45,
    "h": 61,
    "wL": 0.454177,
@@ -1525,7 +1543,7 @@
   "rider/edge-knight": {
    "sheet": 0,
    "x": 4,
-   "y": 1606,
+   "y": 1618,
    "w": 132,
    "h": 64,
    "wL": 1.337659,
@@ -1539,7 +1557,7 @@
   "rider/flash-cape-1": {
    "sheet": 0,
    "x": 1348,
-   "y": 1606,
+   "y": 1618,
    "w": 77,
    "h": 45,
    "wL": 0.783996,
@@ -1553,7 +1571,7 @@
   "rider/flash-cape-2": {
    "sheet": 0,
    "x": 1613,
-   "y": 1606,
+   "y": 1618,
    "w": 81,
    "h": 42,
    "wL": 0.822925,
@@ -1567,7 +1585,7 @@
   "rider/flash-cape-3": {
    "sheet": 0,
    "x": 86,
-   "y": 1678,
+   "y": 1690,
    "w": 74,
    "h": 38,
    "wL": 0.749392,
@@ -1580,8 +1598,8 @@
   },
   "rider/flash-cape-hang-1": {
    "sheet": 0,
-   "x": 1571,
-   "y": 1514,
+   "x": 1678,
+   "y": 1526,
    "w": 60,
    "h": 66,
    "wL": 0.609895,
@@ -1594,8 +1612,8 @@
   },
   "rider/flash-cape-hang-2": {
    "sheet": 0,
-   "x": 1775,
-   "y": 1514,
+   "x": 1882,
+   "y": 1526,
    "w": 59,
    "h": 65,
    "wL": 0.596918,
@@ -1608,8 +1626,8 @@
   },
   "rider/flash-cape-hang-3": {
    "sheet": 0,
-   "x": 1893,
-   "y": 1514,
+   "x": 2000,
+   "y": 1526,
    "w": 43,
    "h": 65,
    "wL": 0.434712,
@@ -1622,8 +1640,8 @@
   },
   "rider/flash-knight": {
    "sheet": 0,
-   "x": 695,
-   "y": 1402,
+   "x": 834,
+   "y": 1405,
    "w": 130,
    "h": 95,
    "wL": 1.318194,
@@ -1636,8 +1654,8 @@
   },
   "rider/knight": {
    "sheet": 0,
-   "x": 833,
-   "y": 1402,
+   "x": 972,
+   "y": 1405,
    "w": 130,
    "h": 95,
    "wL": 1.318194,
@@ -1651,7 +1669,7 @@
   "ui-kit/digit_0": {
    "sheet": 0,
    "x": 891,
-   "y": 1606,
+   "y": 1618,
    "w": 35,
    "h": 47,
    "wL": 0.355765,
@@ -1662,7 +1680,7 @@
   "ui-kit/digit_1": {
    "sheet": 0,
    "x": 1104,
-   "y": 1606,
+   "y": 1618,
    "w": 30,
    "h": 47,
    "wL": 0.306353,
@@ -1673,7 +1691,7 @@
   "ui-kit/digit_2": {
    "sheet": 0,
    "x": 1142,
-   "y": 1606,
+   "y": 1618,
    "w": 33,
    "h": 46,
    "wL": 0.336,
@@ -1684,7 +1702,7 @@
   "ui-kit/digit_3": {
    "sheet": 0,
    "x": 1224,
-   "y": 1606,
+   "y": 1618,
    "w": 31,
    "h": 46,
    "wL": 0.316235,
@@ -1695,7 +1713,7 @@
   "ui-kit/digit_4": {
    "sheet": 0,
    "x": 934,
-   "y": 1606,
+   "y": 1618,
    "w": 35,
    "h": 47,
    "wL": 0.355765,
@@ -1706,7 +1724,7 @@
   "ui-kit/digit_5": {
    "sheet": 0,
    "x": 511,
-   "y": 1606,
+   "y": 1618,
    "w": 31,
    "h": 50,
    "wL": 0.316235,
@@ -1717,7 +1735,7 @@
   "ui-kit/digit_6": {
    "sheet": 0,
    "x": 977,
-   "y": 1606,
+   "y": 1618,
    "w": 35,
    "h": 47,
    "wL": 0.355765,
@@ -1728,7 +1746,7 @@
   "ui-kit/digit_7": {
    "sheet": 0,
    "x": 1183,
-   "y": 1606,
+   "y": 1618,
    "w": 33,
    "h": 46,
    "wL": 0.336,
@@ -1739,7 +1757,7 @@
   "ui-kit/digit_8": {
    "sheet": 0,
    "x": 1063,
-   "y": 1606,
+   "y": 1618,
    "w": 33,
    "h": 47,
    "wL": 0.336,
@@ -1750,7 +1768,7 @@
   "ui-kit/digit_9": {
    "sheet": 0,
    "x": 1020,
-   "y": 1606,
+   "y": 1618,
    "w": 35,
    "h": 47,
    "wL": 0.355765,
@@ -1761,7 +1779,7 @@
   "ui-kit/health_fill": {
    "sheet": 0,
    "x": 1878,
-   "y": 1678,
+   "y": 1690,
    "w": 142,
    "h": 17,
    "wL": 1.442824,
@@ -1772,7 +1790,7 @@
   "ui-kit/health_rim": {
    "sheet": 0,
    "x": 366,
-   "y": 1678,
+   "y": 1690,
    "w": 162,
    "h": 29,
    "wL": 1.640471,
@@ -1786,7 +1804,7 @@
   "ui-kit/health_track": {
    "sheet": 0,
    "x": 536,
-   "y": 1678,
+   "y": 1690,
    "w": 162,
    "h": 29,
    "wL": 1.640471,
@@ -1861,6 +1879,8 @@
   "assets-src/fx-steel/pieces/spark-3.png": "c10a78941328baae9f0ace3e66ba97b03cbba52d783f273b6834d70743a0904b",
   "assets-src/fx-sunder/part.json": "e6c40383feba7a2333b2ab5b16f03192f514d8183d390be6917a3b25c9007148",
   "assets-src/fx-sunder/pieces/burst.png": "80af63c6e8a7a2bd51636bde4aded9b2dbacc0d4941f531bb584ebbcf72c204c",
+  "assets-src/fx-trail/part.json": "9512610d89d72af5c82a505ddcf79df8a2f10dd7ca416529302e931e2fdf1f85",
+  "assets-src/fx-trail/pieces/trail.png": "6784bafb30cd240a6e4115b6be2be28568c1e4a9f3ef283b2a94e8b39469ac9c",
   "assets-src/mount-destrier/edge/horse-gallop-1.png": "193c6c3135c705535d47e1b616c737daf03493c91576d8bb947c13cefdbffa21",
   "assets-src/mount-destrier/edge/horse-gallop-2.png": "4bcb6aac2e80828fc94282c34a74cd3dbfb4f249c6319238487f3915eb826cf5",
   "assets-src/mount-destrier/edge/horse-gallop-3.png": "cc7ec5ba2e8198637425d1e2ae47459afdf08ee27fd80f033034f86f8e1c3e7a",
@@ -1956,6 +1976,7 @@
   "assets-src/fx-steel/original/t1_glow.png": "3ce6e873f32e678c56a2df40e0f1b5eca6ed4ad837af366e9133c262d1e05f7b",
   "assets-src/fx-steel/original/t1_matter.png": "ff650bf83eb0019e12adebf9f65b27eee1ec9bd0616d66992cc9d82c497d984e",
   "assets-src/fx-sunder/original/t1_sunder.png": "e7e84017108e5d76131963755c81ef40888604558721e81c1b0737ec29171bde",
+  "assets-src/fx-trail/original/t1_trail.png": "57a7ccdccb373a409b02a105d2b54406a143dbf164d29e72e65bf4b57468395f",
   "assets-src/mount-destrier/original/t1_manetail.png": "34b82316254191ad9338a05c1b3647c80659955f9c8b1ad5cff8f70f9e68ca30",
   "assets-src/mount-destrier/original/t2_horse.png": "1a125634b4bdaebc90e4f1c39e57cf33671977f83bf32e615ac07b98393d4827",
   "assets-src/mount-destrier/original/t2_mane.png": "03657e1bc130b0fe9ce11fb99f8d06206be644c1767abe5eec6e475de6191611",
@@ -1965,5 +1986,5 @@
   "assets-src/rider/original/t3_cape.png": "c3fa6d303f9d8aaec149304d84800a28cf8b59bdc8abcf80b9dbeb63c3e0c789",
   "assets-src/ui-kit/original/redraw/bar.groove.track.track.png": "ce4196690bb61a35ad5063588497e628a2266102b134af91d0f8f098d3fa0139"
  },
- "memoryBytes": 14286848
+ "memoryBytes": 14385152
 }

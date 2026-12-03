@@ -260,8 +260,8 @@ for (const c of CASES) {
     it('a veteran plays it: its own tell after the card\'s strike, it hurts where the line says, it ends in the trim\'s recovery', () => {
       const { bed, seen, hit, missed, base, early } = ride(c, true, 'stay');
       const ticks = (s: number): number => bed.ctx.ticks(s);
-      // What the card leaves to the land once it is done (a Sand Ridge) is no mark of its strikes: its own test is below.
-      const marks = seen.laid.filter((l) => l.form !== 'ridge');
+      // What the card leaves to the land once it is done (a Sand Ridge, a Briar Snag) is no mark of its strikes: its own test is below.
+      const marks = seen.laid.filter((l) => l.form !== 'ridge' && l.form !== 'patch');
       expect(marks.length, 'the card\'s own marks and the trim\'s').toBe(base + c.marks);
       const own = marks.slice(0, base);
       const trim = marks.slice(base);
@@ -292,7 +292,7 @@ for (const c of CASES) {
 
     if (c.away) it('a veteran does not play it where the rider is gone from the line\'s reach: the card\'s own recovery', () => {
       const { bed, seen, base } = ride(c, true, 'away');
-      expect(seen.laid.filter((l) => l.form !== 'ridge').length).toBe(base);
+      expect(seen.laid.filter((l) => l.form !== 'ridge' && l.form !== 'patch').length).toBe(base);
       const lastOwn = Math.max(...seen.laid.slice(0, base).map((l) => l.endAt));
       const recovery = bed.cards.find((k) => k.heading === c.heading)!.recovery;
       expect(recovery).toBe(bed.ctx.ticks(n('recovery_s')));
@@ -309,7 +309,7 @@ for (const c of CASES) {
       const { bed, seen, base } = ride(c, true, 'leaves');
       const plain = ride(c, false, 'stay').seen;
       const pause = bed.ctx.ticks(c.rest(n, t));
-      expect(seen.laid.filter((l) => l.form !== 'ridge').length).toBe(base);
+      expect(seen.laid.filter((l) => l.form !== 'ridge' && l.form !== 'patch').length).toBe(base);
       const lastOwn = Math.max(...seen.laid.slice(0, base).map((l) => l.endAt));
       expect(seen.end - lastOwn).toBe(pause + bed.ctx.ticks(n('recovery_s')));
       // The frame's word for the pause between a card's acts is its 'recover' (the hand's own is 'pivot').
@@ -321,7 +321,7 @@ for (const c of CASES) {
     it('below the level the data names, the same ride lays the card\'s own marks and no trim', () => {
       const { bed, seen, base } = ride(c, false, 'stay');
       expect(bed.state.meta.level.level).toBeLessThan(bed.data.number('elite_veteran_from_level'));
-      expect(seen.laid.filter((l) => l.form !== 'ridge').length).toBe(base);
+      expect(seen.laid.filter((l) => l.form !== 'ridge' && l.form !== 'patch').length).toBe(base);
       const lastOwn = Math.max(...seen.laid.slice(0, base).map((l) => l.endAt));
       expect(seen.end - lastOwn).toBe(bed.ctx.ticks(n('recovery_s')));
     });

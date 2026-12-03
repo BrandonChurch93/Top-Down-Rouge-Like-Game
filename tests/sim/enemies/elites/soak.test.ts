@@ -73,7 +73,9 @@ function ride(name: string, freeze: boolean): Ride {
       // hazard id; two groups never share one; a mark of no group carries none.
       if (!born.has(h.id)) born.set(h.id, bed.state.clock.tick);
       expect(h.tellAt, `${name}: ${h.attack}'s tellAt`).toBe(born.get(h.id));
-      expect(h.effect, `${name}: ${h.attack}'s effect`).toBe(h.own['harm'] === false ? 'none' : undefined);
+      // A slow patch says 'slow' and its share (H5).
+      expect(h.effect, `${name}: ${h.attack}'s effect`).toBe(h.own['harm'] === false ? (h.own['form'] === 'patch' ? 'slow' : 'none') : undefined);
+      expect(h.share === undefined, `${name}: ${h.attack}'s share`).toBe(h.effect !== 'slow');
       const key = `${String(h.own['cast'])}:${String(h.own['g'])}`;
       if (h.own['g'] === 0) expect(h.group, `${name}: ${h.attack}, a mark of no group`).toBeUndefined();
       else {

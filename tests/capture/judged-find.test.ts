@@ -5,17 +5,19 @@ import { describe, expect, it } from 'vitest';
 import { FINDERS, findMoment } from '../../tools/lib/judged-find.mjs';
 
 type Boss = { fight: number; last: boolean; stage: string };
-type Step = { step: number; inView: number; overlay: string | null; stage: string | null; paused: boolean; boss: Boss | null; bossMarks: number; ended: boolean };
+type Step = { step: number; inView: number; overlay: string | null; stage: string | null; paused: boolean; boss: Boss | null; bossMarks: number; ended: boolean; pace: number; held: string };
 type Part = Partial<Omit<Step, 'step'>>;
 
 /** A trace from its parts in order: `[count, part]` is that many following steps alike. */
 function traceOf(...parts: [number, Part][]): Step[] {
   const out: Step[] = [];
   for (const [count, part] of parts) {
-    for (let n = 0; n < count; n++) out.push({ step: out.length, inView: 0, overlay: null, stage: null, paused: false, boss: null, bossMarks: 0, ended: false, ...part });
+    for (let n = 0; n < count; n++) out.push({ step: out.length, inView: 0, overlay: null, stage: null, paused: false, boss: null, bossMarks: 0, ended: false, pace: 0, held: ONE, ...part });
   }
   return out;
 }
+/** What a made-up ride begins with: one weapon at its first rank. */
+const ONE = 'a_sword:1:base';
 const hand: Part = { overlay: 'hand' };
 const firstBoss: Boss = { fight: 0, last: false, stage: 'fight' };
 const lastBoss: Boss = { fight: 1, last: true, stage: 'fight' };
@@ -123,5 +125,52 @@ describe('a rule by its name', () => {
   it('gives the same step on the same trace, every time', () => {
     const trace = traceOf([2, { inView: 3 }], [2, hand], [3, { inView: 5 }], [1, { ended: true }]);
     for (const rule of ['densestCrowd', 'firstHand', 'crowdedHand', 'opening', 'results']) expect(findMoment(rule, trace), rule).toEqual(findMoment(rule, structuredClone(trace)));
+  });
+});
+
+describe('the knight at a gallop in a crowd', () => {
+  it('is the first step of the most enemies in the view while he rides at the whole of his mount\'s speed', () => {
+    const trace = traceOf([2, { inView: 9, pace: 0.5 }], [2, { inView: 4, pace: 1 }], [3, { inView: 6, pace: 1 }], [1, { inView: 8, pace: 0.999 }], [2, { inView: 6, pace: 1.2 }]);
+    expect(findMoment('gallopInCrowd', trace)).toEqual({ step: 4, words: "6 enemies in the view, the most while the knight rides at the whole of his mount's speed" });
+  });
+
+  it('passes over a gallop under a hand or a pause, and says what the ride lacks', () => {
+    const trace = traceOf([2, { inView: 9, pace: 1, ...hand }], [1, { inView: 9, pace: 1, paused: true }], [2, { inView: 3, pace: 1 }]);
+    expect(findMoment('gallopInCrowd', trace).step).toBe(3);
+    expect(() => findMoment('gallopInCrowd', traceOf([4, { inView: 5, pace: 0.5 }]))).toThrow(/never rides at the whole/);
+    expect(() => findMoment('gallopInCrowd', traceOf([4, { pace: 1 }]))).toThrow(/never gallops with an enemy/);
+  });
+});
+
+describe('one weapon at its first level against a few enemies', () => {
+  it('is the most enemies in the view while the knight holds the one weapon the ride began with', () => {
+    const trace = traceOf([2, {}], [2, { inView: 2 }], [3, { inView: 4 }], [1, { inView: 4, ...hand }], [3, { inView: 30, held: `${ONE},a_bow:1:base` }], [2, { inView: 40, held: 'a_sword:2:base' }]);
+    expect(findMoment('oneWeaponFewEnemies', trace)).toEqual({ step: 4, words: `4 enemies in the view, the most while the knight holds the one weapon he began with (${ONE})` });
+  });
+
+  it('refuses a ride that begins with no weapon or with two, and a ride with no enemy before the build moves', () => {
+    expect(() => findMoment('oneWeaponFewEnemies', traceOf([3, { inView: 2, held: '' }]))).toThrow(/does not begin with one weapon/);
+    expect(() => findMoment('oneWeaponFewEnemies', traceOf([3, { inView: 2, held: `${ONE},a_bow:1:base` }]))).toThrow(/does not begin with one weapon/);
+    expect(() => findMoment('oneWeaponFewEnemies', traceOf([2, {}], [3, { inView: 5, held: 'a_sword:2:base' }]))).toThrow(/no enemy comes into the view/);
+  });
+});
+
+describe('the HUD in a boss fight', () => {
+  it('is the middle of the steps on which the world moves in the last fight', () => {
+    const trace = traceOf([2, {}], [3, { boss: firstBoss }], [2, {}], [2, { boss: lastBoss }], [2, { boss: lastBoss, ...hand }], [3, { boss: lastBoss }], [1, { boss: { ...lastBoss, stage: 'dead' } }]);
+    // The last fight moves on steps 7, 8, 11, 12 and 13: five steps, the third of them the middle.
+    expect(findMoment('lastBossMidFight', trace)).toEqual({ step: 11, words: "the level's last boss (fight 2), the middle of the fight's 5 moving steps (steps 7 to 13)" });
+  });
+
+  it('says so when the ride never fights the last boss', () => {
+    expect(() => findMoment('lastBossMidFight', traceOf([2, {}], [3, { boss: firstBoss }]))).toThrow(/never fights the level's last boss/);
+  });
+});
+
+describe('the last hand of a ride', () => {
+  it('is the last picture of the last hand', () => {
+    const trace = traceOf([2, {}], [2, hand], [3, {}], [3, hand], [1, { ...hand, paused: true }], [2, {}]);
+    expect(findMoment('lastHand', trace)).toEqual({ step: 9, words: 'the last hand of the ride, hand 2 of 2 (steps 7 to 9)' });
+    expect(() => findMoment('lastHand', traceOf([3, {}]))).toThrow(/never opens a hand/);
   });
 });

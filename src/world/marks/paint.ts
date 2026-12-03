@@ -10,8 +10,9 @@
 // chance, no state of its own.
 import type { WorldItem, WorldSink } from '../../contracts/world';
 import { attackCards, type AttackMarkShape } from '../../data/index';
-import { ACCENT_TICKS, ARENA_TICKS, CUE, GLOW_STEPS, NEUTRAL, coneShare, diskShare, paintNumbers, ringShare, shockShare, type PaintNumbers } from './numbers';
-import { markOf, sinkOf, type MarkKind } from './seam';
+import { ACCENT_TICKS, ARENA_TICKS, CUE, GLOW_STEPS, GOING, NEUTRAL, coneShare, diskShare, flashes, paintNumbers, ringShare, shockShare, eliteRadiusL, type PaintNumbers } from './numbers';
+import { ELITE_CLASS, drawnLengthL, eliteRim } from '../bodies/plan';
+import { markOf, type MarkKind } from './seam';
 import { arcLine, fill, share, stroke, wedgeBuild, type Card, type Lay } from './shapes';
 
 const TURN = Math.PI * 2;
@@ -30,9 +31,8 @@ function layer(sink: WorldSink, colour: number, alpha: number): Lay {
  * none. A painter sees one mark and holds no cap itself.
  */
 function washLayer(sink: WorldSink, colour: number, alpha: number): Lay {
-  const s = sinkOf(sink);
-  if (!s.wash) return layer(sink, colour, alpha);
-  return (shape, x, y, sx, sy, rot, p0, p1) => s.wash!(shape, x, y, sx, sy, rot, colour, alpha, p0, p1);
+  if (!sink.wash) return layer(sink, colour, alpha);
+  return (shape, x, y, sx, sy, rot, p0, p1) => sink.wash!(shape, x, y, sx, sy, rot, colour, alpha, p0, p1);
 }
 
 /** The numbers of the paint for this picture: by the two settings the sink hands (kit/REQUESTS.md R30), or their starts. */
@@ -153,7 +153,7 @@ export function paintDanger(card: Card, t: number, live: boolean, sink: WorldSin
   const under = n.outsetL - w.dark - w.pale / 2;
   fill(washLayer(sink, n.palette.fill, n.washFrom + n.washClimb * p), card, under);
   front(card, p, live, sink, n, w, under);
-  stroke(layer(sink, accent && n.accent ? n.palette.bright : n.edge, 1), card, n.outsetL, w.dark);
+  stroke(layer(sink, accent && flashes(sink.flashing) ? n.palette.bright : n.edge, 1), card, n.outsetL, w.dark);
   stroke(layer(sink, n.palette.bright, 1), card, n.outsetL - w.dark, w.pale);
 }
 
@@ -461,4 +461,52 @@ export function ring(it: WorldItem, sink: WorldSink): void {
   // Straight pieces of the static box: a ring that grows makes no shape of its own.
   arcLine(layer(sink, NEUTRAL.outer, strength), it.x, it.y, r - w.dark / 2, 0, TURN, w.dark);
   arcLine(layer(sink, NEUTRAL.inner, strength), it.x, it.y, r - w.dark - w.pale / 2, 0, TURN, w.pale);
+}
+
+/** The look of the row `ring` that is the gold cue of an elite going off (src/contracts/world.ts, the row's look `going`). */
+export const GOING_LOOK = 'going';
+
+/**
+ * The row `ring`, the look `going` (kit/REQUESTS.md R36): the gold cue of an elite going off at a boss's
+ * warning. Open arrow heads ahead of him, pointing the way he goes (`angle`), in the elite rim's gold with
+ * its dark outside; `size` is his radius. Nothing of it lies over his painted body, nothing is filled,
+ * nothing counts down and nothing changes with `t` or with the moment: it is steady for as long as the scene
+ * lists it.
+ */
+export function going(it: WorldItem, sink: WorldSink): void {
+  const r = it.size;
+  if (!(r > 0)) return;
+  const w = widths(numbersFor(sink), sink.pointL, false, sink.pixelL);
+  const rim = eliteRim();
+  const wide = w.dark * GOING.lineInDarks;
+  const edge = w.dark * GOING.edgeInDarks;
+  const arm = r * GOING.armR;
+  const turn = GOING.armDeg * RAD;
+  // The half length of his painted body, which stands on his point (numbers.ts, GOING): the heads are laid
+  // from its middle and the first lies wholly beyond it.
+  const half = (drawnLengthL(ELITE_CLASS) / eliteRadiusL()) * r / 2;
+  const first = half + wide / 2 + arm * Math.cos(turn);
+  const ax = Math.cos(it.angle);
+  const ay = Math.sin(it.angle);
+  // Every dark line first, then every gold one, so that no gold lies under the dark of the head beside it.
+  // A line runs from half its width beyond the head's point (the two square ends close the point at the
+  // right angle of GOING.armDeg) back along its arm; the gold stops one edge short of each end.
+  const lines: readonly (readonly [Lay, number, number])[] = [
+    [layer(sink, rim.darkRgb, 1), wide, 0],
+    [layer(sink, rim.goldRgb, 1), wide - edge * 2, edge],
+  ];
+  for (const [lay, width, short] of lines) {
+    for (let i = 0; i < GOING.heads; i++) {
+      const d = first + r * GOING.stepR * i;
+      const px = it.x + ax * d;
+      const py = it.y - half + ay * d;
+      for (const side of [-1, 1]) {
+        const back = it.angle + Math.PI + side * turn;
+        const from = -wide / 2 + short;
+        const to = arm - short;
+        const mid = (from + to) / 2;
+        lay('box', px + Math.cos(back) * mid, py + Math.sin(back) * mid, to - from, width, back);
+      }
+    }
+  }
 }

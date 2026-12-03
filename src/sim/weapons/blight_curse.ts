@@ -6,10 +6,10 @@
 // Evolved (Pestilence): a cursed foe that dies bursts into a new curse of the row's share of the damage,
 // which strikes the nearest foe within the jump range of the dead foe and jumps w_curse_pest_jumps times.
 // Area, Projectile count, Duration and pierce do nothing; a crit rolls for each strike.
-import type { Enemy, Json, JsonObject, Tick } from '../contract/index';
+import type { Enemy, Json, JsonObject, Tick, Vec } from '../contract/index';
 import {
   addRot, aimable, animScale, beat, bossSteps, cycle, foes, hit, nearest, num, ownList, ownNumber, periodS, row,
-  rowHas, send, stepped,
+  rowHas, send, show, stepped,
 } from './frame';
 import type { Fire, WeaponDef } from './frame';
 import { settingFlag } from '../../data/index';
@@ -39,6 +39,22 @@ interface Mark extends JsonObject {
 
 const standing = (e: Enemy | undefined): e is Enemy => e !== undefined && !e.gone && e.hp > 0;
 
+/** A thread has no width of its own (the PICK below). */
+const NO_WIDTH = 0;
+
+/**
+ * For the scene (contract 3, W1; game-plan/BALANCE-weapons.md l.102, "Each return is drawn leaving and coming
+ * back"; l.924, "The curse jumps from the nearest outward, so the player sees where it goes"): one strike of a
+ * curse as a thread, from where it leaves to the body it strikes, live on the tick of the strike alone. `n`
+ * is the curse's place among the live ones on this tick: a curse strikes once a tick at most.
+ * PICK (game-plan/BALANCE-weapons.md l.888 to l.935 give a curse's thread no width): the thread is a capsule
+ * of no radius, its two ends alone; a return's two ends are both on the one body. To undo: a width of the
+ * data in `r`.
+ */
+function thread(f: Fire, n: number, from: Vec, to: Vec): void {
+  show(f, `thread${n}@${f.now}`, { kind: 'capsule', x0: from.x, y0: from.y, x1: to.x, y1: to.y, r: NO_WIDTH }, { from: f.now, until: f.now });
+}
+
 /** One strike of a curse on a body: the hit, Rot, the curse's mark. */
 function strike(f: Fire, t: Thread, e: Enemy, marks: Mark[]): void {
   t.taken.push(e.id);
@@ -65,8 +81,8 @@ function strike(f: Fire, t: Thread, e: Enemy, marks: Mark[]): void {
   });
 }
 
-/** A curse's next step: its strike or jump, or a return, or its end (left 0). */
-function advance(f: Fire, t: Thread, marks: Mark[]): void {
+/** A curse's next step: its strike or jump, or a return, or its end (left 0). `n`: its place among the live ones. */
+function advance(f: Fire, t: Thread, marks: Mark[], n: number): void {
   const gap = f.ctx.ticks(num('w_curse_jump_gap_s'));
   const last = f.state.enemies.find((e) => e.id === t.last);
   if (t.back >= 0) {
@@ -74,6 +90,7 @@ function advance(f: Fire, t: Thread, marks: Mark[]): void {
     if (!standing(last)) { t.left = 0; return; }
     // The beat `jump` (game-plan/SOUND.md l.329, "with no other foe in reach the jumps return to the same body").
     beat(f, 'jump', last.pos);
+    thread(f, n, last.pos, last.pos);
     send(f, last, t.back);
     t.left -= 1;
     t.nextAt = f.now + gap;
@@ -90,6 +107,8 @@ function advance(f: Fire, t: Thread, marks: Mark[]): void {
     // first is the cast's own strike (`fire`), or the strike of a Pestilence burst (`burst`).
     const opening = t.pest ? t.left === 1 + row(f, 'pest_jumps') : t.last < 0;
     if (!opening) beat(f, 'jump', next.pos);
+    // A cast's first strike leaves the knight; a jump, and a burst's first strike, the body last hit.
+    thread(f, n, t.last < 0 && !t.pest ? f.state.rider.pos : from, next.pos);
     strike(f, t, next, marks);
     t.left -= 1;
     t.nextAt = f.now + gap;
@@ -101,7 +120,7 @@ function advance(f: Fire, t: Thread, marks: Mark[]): void {
   // Nowhere to go: the jumps left return to the body last hit, the first now and one a jump gap, and all
   // together deal the lone share of what this cast's hit sent to that body.
   t.back = (t.amount * num('w_curse_lone_return_total_share')) / t.left;
-  advance(f, t, marks);
+  advance(f, t, marks, n);
 }
 
 /** The bursts of the cursed bodies that died since the last look (Pestilence). */
@@ -169,7 +188,9 @@ function tick(f: Fire): void {
       nextAt: ownNumber(f.own, 'startAt', f.now) + f.ctx.ticks(num('w_curse_windup_s') * scale), share: 1, pest: false, back: -1,
     });
   }
-  for (const t of threads) if (t.left > 0 && f.now >= t.nextAt) advance(f, t, marks);
+  threads.forEach((t, n) => {
+    if (t.left > 0 && f.now >= t.nextAt) advance(f, t, marks, n);
+  });
   f.own['threads'] = threads.filter((t) => t.left > 0) as Json;
   f.own['marks'] = marks as Json;
 }
