@@ -1,5 +1,63 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J BED on B INSIDE: the two riders at the giant, the switch on and off (Dec 3, 2026, 4:48 AM MT)
+
+The lead's order of 4:38 AM MT (the manager's BUILD-22 point 1 and BUILD-23 point 2). Run in a scratch tree
+that holds agent/boss d28ec7cd and origin/agent/rider-field 178c0b73 (merged there; never pushed, never
+listed). Nothing of it is on this branch but this section. The scratch test is /tmp/wedge/keep/zz-inside.test.ts
+(not committed): the bed's own first ride (tests/sim/integration/bed.ts, `start`, the no-upgrades kiter, seeds
+20261202 and 20261203) until a ring locks; from the lock on the rider's steer is replaced on every tick.
+
+- Rider "middle": steers at the giant's middle, full tilt.
+- Rider "wall": steers straight out of the ring's middle until he is within a tick's ride of the wall, then
+  along the wall, the way the giant's middle lies from him, full tilt.
+- "Over the body" is B's measure (tests/sim/rider/inside.test.ts): apart < reach - sqrt(EPSILON) x reach, the
+  reach being the giant's body radius plus rider_body_radius_L (0.96 L here). A grace is the rider's own
+  graceUntil. "Longest stay" is the longest run of ticks over the body with no grace on any of them.
+- "Hooks told" counts the giant's tells of its Hook; "hit" counts riderHit of the attack "Giant Hook".
+
+MEASURED, the first fight (the giant of LA1.1, ring locked on tick 18180), `WTAG=.. WWAY=.. WSEED=..
+npx vitest run tests/sim/boss/zz-inside.test.ts`, 8 runs, each exit 0. The switch off is SOLID_INSIDE = false in
+src/sim/rider/index.ts of the scratch tree, nothing else changed.
+
+| rider | switch | seed | fight ticks | over, outside a grace | longest stay | Hooks told | Hooks hit | the fight's end |
+|---|---|---|---|---|---|---|---|---|
+| middle | on | 20261202 | 977 | 139 | 19 | 4 | 3 | the knight dies on tick 19156 (11 hits) |
+| middle | on | 20261203 | 1,022 | 154 | 19 | 4 | 3 | the knight dies on tick 19201 (12 hits) |
+| middle | off | 20261202 | 10,275 | 10,042 | 9,608 | 62 | 1 | the giant dies on tick 28455 |
+| middle | off | 20261203 | 10,275 | 10,042 | 9,601 | 62 | 1 | the giant dies on tick 28455 |
+| wall | on | 20261202 | 10,341 | 9,897 | 9,492 | 63 | 1 | the giant dies on tick 28521 |
+| wall | on | 20261203 | 10,341 | 9,837 | 9,492 | 63 | 1 | the giant dies on tick 28521 |
+| wall | off | 20261202 | 10,341 | 9,898 | 9,492 | 63 | 1 | the giant dies on tick 28521 |
+| wall | off | 20261203 | 10,341 | 9,838 | 9,492 | 63 | 1 | the giant dies on tick 28521 |
+
+What the lines say:
+
+- The middle-steerer is cured by the switch. Off, he lies under the giant for the whole fight and one Hook of
+  62 hits him (the line of 3:16 AM MT again: 10,275 fight ticks). On, he is over the body outside a grace on
+  139 ticks of 977, never longer than 19 ticks on end (the shove takes him out at enemy_sep_push_L_s after a
+  grace ends), 3 Hooks of 4 hit him, and the no-upgrades knight dies in 16 s of the fight.
+- The wall-steerer is NOT cured: the switch on and off give the same ride to the run's last hash on both seeds
+  (ff093c06bf894111, 954ebf89f2eceedc) but for one tick's count. He lies over the body 9,897 ticks outside a
+  grace, 9,492 on end, and one Hook of 63 hits him.
+- Where he lies (MEASURED, the wall rider, the switch on, seed 20261202, ticks 19329 to 19342, a run cut at
+  tick 21000): the giant stands still with its middle 0.7200 L inside the wall; the knight is on the wall,
+  0.3600 to 0.3801 L from the giant's middle, and rocks along the wall across the giant's foot: 0.110 to
+  0.124 L a tick, one way and back, his steer turning each one or two ticks as the middle passes him.
+  That step is his own tick's ride (0.0667 L) and the shove's way round along the wall added to it (0.05 L):
+  the shove goes his thumb's way (sideOf), and his thumb is along the wall toward the giant's foot, so the
+  shove carries him under the middle, not out. He would be clear 0.89 L along the wall from the foot
+  (sqrt(0.96^2 - 0.36^2)); he never gets farther than 0.12 L. So of the manager's two causes it is (a), the
+  shove's side, with his own step along the flank kept whole (it points across the line to the middle, not
+  at it, so throughBodies takes nothing of it).
+- Why the Hooks miss him (STATED, read in src/sim/boss/index.ts, `front` and `hookFan`): the Hook's fan is
+  measured from the front edge of the body (ENEMIES-bosses.md l.152), the hurt radius from the middle; the
+  knight lies 0.36 to 0.38 L from the middle, behind the fan's point. That is the plan's line, not a pick of
+  the fan; the pick there is which radius the edge is.
+
+NOT DONE: the six no-upgrades rides beside their lines of today (not in the order of 4:38; no whole run).
+The second fight (the Breaker) was reached only by the middle rider with the switch off; no line of it here.
+
 ## J HELD: J POSE and Bellside Sinkhole, built and not on this branch yet (Dec 3, 2026, 4:30 AM MT)
 
 Both are built over CONTRACT 3 (EnemyAct, BossFight.pose and role, Hazard.card, bossEscaped, ringFell,
