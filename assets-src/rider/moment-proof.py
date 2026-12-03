@@ -10,6 +10,8 @@ level's own pixels, made by src/world/rider/dev/proof.mjs; the words on a sheet 
       node src/world/rider/dev/proof.mjs --strip <step-1> --rise <step> --ticks 124 --only
       python3 assets-src/rider/hurt-proof.py keep rise <step> aura
   revive <step> "<words of the tree>"
+  end <step> "<words of the tree>"
+      node src/world/rider/dev/proof.mjs --revive <step> --replay replays/la1-1-all-seed-0.json --last 8,3   (the ticks round the end of the rise's safety)
       node src/world/rider/dev/proof.mjs --revive <step> --replay replays/la1-1-all-seed-0.json [--reduce on]   (a ride whose start bought the Revive)
   fall <step> "<words of the tree>"
       node src/world/rider/dev/proof.mjs --death <step> --ages 0,8,16,24,32,40,70,108     (a death by the rules; the scene says `down` and `sinceEnd`)
@@ -114,6 +116,9 @@ elif mode == 'revive':
     folder = os.path.join(ROOT, 'out/work/rider/revive')
     fact = json.load(open(os.path.join(folder, 'revive.json')))
     ages, ticks = fact['promptAges'], fact['riseTicks']
+    if 'lastTicks' in fact:
+        # a run with --last: of the ticks round the safety's end this sheet keeps its last tick and the tick it ends (the sheet of `end` holds each)
+        ticks = [t for t in ticks if t not in fact['lastTicks'] or t in (fact['life'] - 1, fact['life'])]
     cx, cy = round(fact['riseRider']['x']), round(fact['riseRider']['y'])
     reduce = fact.get('reduce') == 'on'
     CW, CH, BIG, BW, BH, LIFT = 240, 200, 4, 240, 170, 30
@@ -138,5 +143,28 @@ elif mode == 'revive':
         sheet.paste(cut(f'rise-{t:05d}.png', BW, BH, 15).resize((BW * BIG, BH * BIG), Image.NEAREST), (gap + i * (BW * BIG + gap), y + BAR))
     bar(d, W, H - BAR, tree_words)
     save(sheet, f"Revive prompt and rise by the rules{' with Reduce Motion on' if reduce else ''}, own ride of {os.path.basename(fact['replay'])[:-5]} fallen at step {fact['prompt']['step']}")
+elif mode == 'end':
+    # the last ticks of the safety of a rise by the rules: out/work/rider/revive/ of `proof.mjs --revive <step> --last <before>,<after>`
+    folder = os.path.join(ROOT, 'out/work/rider/revive')
+    fact = json.load(open(os.path.join(folder, 'revive.json')))
+    ticks, life = fact['lastTicks'], fact['life']
+    cx, cy = round(fact['riseRider']['x']), round(fact['riseRider']['y'])
+    reduce = fact.get('reduce') == 'on'
+    large = [t for t in ticks if life - 2 <= t <= life + 1]
+    CW, CH, BIG, BW, BH, LIFT = 180, 180, 3, 180, 160, 30
+    W = max(CW * len(ticks), BW * BIG * len(large))
+    H = BAR + CH + BAR + BH * BIG + BAR
+    sheet, d = new(W, H)
+    def cut(name, w, h, lift=LIFT):
+        im = Image.open(os.path.join(folder, name)).convert('RGB')
+        return im.crop((cx - w // 2, cy - lift - h // 2, cx + w // 2, cy - lift + h // 2))
+    bar(d, W, 0, f"THE END OF THE GOLDEN AURA, A RISE BY THE RULES{', REDUCE MOTION ON' if reduce else ''}: the world's ticks after the rise, {ticks[0]} to {ticks[-1]}, each one. The safety (revive_safety_s) ends on tick {life}: the aura stands on {life - 1} and is gone on {life}. 100 percent.")
+    for i, t in enumerate(ticks):
+        sheet.paste(cut(f'rise-{t:05d}.png', CW, CH), (i * CW, BAR))
+    bar(d, W, BAR + CH, f"{BIG}00 percent: ticks {', '.join(str(t) for t in large)}. A FRESH EYE WOULD FAULT: it ends at once, from its least reach to nothing in one tick (a pop).")
+    for i, t in enumerate(large):
+        sheet.paste(cut(f'rise-{t:05d}.png', BW, BH, 15).resize((BW * BIG, BH * BIG), Image.NEAREST), (i * BW * BIG, BAR + CH + BAR))
+    bar(d, W, H - BAR, tree_words)
+    save(sheet, f"Golden aura ends with the safety of a rise by the rules{' with Reduce Motion on' if reduce else ''}, own ride of {os.path.basename(fact['replay'])[:-5]} fallen at step {fact['prompt']['step']}")
 else:
-    sys.exit('moment-proof.py flashing|aura|fall|revive <step> "<words of the tree>"')
+    sys.exit('moment-proof.py flashing|aura|fall|revive|end <step> "<words of the tree>"')

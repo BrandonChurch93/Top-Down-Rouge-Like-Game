@@ -377,17 +377,13 @@ describe('the painter of the knight on the Destrier', () => {
     expect(at(300 + recoil + 1)).toBe(0);
     expect(at(299)).toBe(0);
     expect(momentOf(item({ hitAt: 300 })).steady).toBe(false);
-    const bit = (FLAG as { reduceMotion?: number }).reduceMotion;
+    const bit = FLAG.reduceMotion;
     const all = Object.values(FLAG as unknown as Record<string, number>).reduce((x, y) => x | y, 0);
-    if (bit === undefined) {
-      expect(momentOf(item({ hitAt: 300, flags: all })).steady).toBe(false);
-    } else {
-      expect(momentOf(item({ hitAt: 300, flags: bit })).steady).toBe(true);
-      expect(momentOf(item({ hitAt: 300, flags: all & ~bit })).steady).toBe(false);
-      const held = poseAt(item({ hitAt: 300, angle: 2, flags: bit }), 300);
-      expect(Math.hypot(held.dx, held.dy)).toBe(plan.steadyJoltL);
-      expect(held.hurt).toBe(one);
-    }
+    expect(momentOf(item({ hitAt: 300, flags: bit })).steady).toBe(true);
+    expect(momentOf(item({ hitAt: 300, flags: all & ~bit })).steady).toBe(false);
+    const held = poseAt(item({ hitAt: 300, angle: 2, flags: bit }), 300);
+    expect(Math.hypot(held.dx, held.dy)).toBe(plan.steadyJoltL);
+    expect(held.hurt).toBe(one);
   });
 
   it('draws the outline on his own picture, under his layers and never on the floor: every layer\'s white shape laid round its place, the dark line under the pale one, both whole', () => {
@@ -481,10 +477,10 @@ describe('the painter of the knight on the Destrier', () => {
 
   it('lays the hit\'s white shape under the three values of flashing: whole while the item carries flash (on), at the cap of rig.json while it carries hitTint and no flash (reduced), and nothing over him with neither (off)', () => {
     const all = Object.values(FLAG as unknown as Record<string, number>).reduce((x, y) => x | y, 0);
-    const named = (FLAG as { hitTint?: number }).hitTint;
-    // a bit no flag of this tree holds, where FLAG names none yet
-    const cap = named ?? (all + 1);
-    expect(cap & all & ~(named ?? 0)).toBe(0);
+    // the sheets' word's own name (src/world/sheets/words.ts); no other flag of this tree holds its bit
+    const cap = FLAG.hitTint;
+    expect(cap & all & ~FLAG.hitTint).toBe(0);
+    expect(flashShare(cap)).toBe(rig.look.flashCap);
     expect(rig.look.flashCap).toBeGreaterThan(0);
     expect(rig.look.flashCap).toBeLessThan(1);
     expect(flashShare(FLAG.flash, cap)).toBe(1);
@@ -492,8 +488,6 @@ describe('the painter of the knight on the Destrier', () => {
     expect(flashShare(cap, cap)).toBe(rig.look.flashCap);
     expect(flashShare(all & ~FLAG.flash & ~cap, cap)).toBe(0);
     expect(flashShare(0, cap)).toBe(0);
-    // where FLAG holds no such bit no item is capped
-    expect(flashShare(all & ~FLAG.flash, undefined)).toBe(0);
     const white = (laid: Laid[]): Laid[] => laid.filter((l) => part(l.frame).startsWith('flash-'));
     const made = (flashing: 'reduced' | 'off' | undefined, flags: number): Laid[] => {
       const s = sink(300);
@@ -515,11 +509,9 @@ describe('the painter of the knight on the Destrier', () => {
     expect(under(reduced)).toEqual(under(off));
     // with no flash on the item the proof's word lays nothing
     expect(made('reduced', 0)).toEqual(made(undefined, 0));
-    if (named !== undefined) {
-      const said = paint({ flags: named }, 300);
-      expect(white(said)).toHaveLength(5);
-      for (const l of white(said)) expect(l.alpha).toBe(rig.look.flashCap);
-    }
+    const said = paint({ flags: cap }, 300);
+    expect(white(said)).toHaveLength(5);
+    for (const l of white(said)) expect(l.alpha).toBe(rig.look.flashCap);
   });
 
   // The golden aura of a rise: game-plan/SCREENS-run.md l.1130, l.1143; the manager's BUILD-31 (e).
@@ -694,9 +686,7 @@ describe('the painter of the knight on the Destrier', () => {
     const whites = (laid: Laid[]): string[] => laid.map((l) => part(l.frame)).filter((n) => n.startsWith('flash-'));
     expect(flashTicks).toBeGreaterThan(0);
     expect(flashTicks).toBeLessThan(death);
-    // the capped bit is tried where the tree's FLAG names it (WORLD 8 on); on a tree without it no item is capped
-    const named = (FLAG as { hitTint?: number }).hitTint;
-    for (const bit of named === undefined ? [FLAG.flash] : [FLAG.flash, named]) {
+    for (const bit of [FLAG.flash, FLAG.hitTint]) {
       const over = fallen({ hitAt: 300, endAt: 400 });
       const felled = { ...over, flags: (over.flags ?? 0) | bit };
       for (const since of [0, flashTicks - 1]) {
@@ -715,9 +705,8 @@ describe('the painter of the knight on the Destrier', () => {
   });
 
   it('lays no white shape of a hit where no hit can be told by the world\'s ticks: under the revive prompt (the world stands, the bit of the hit that felled him stands with it) and through the safety of a rise (no hit lands in it; the bit is that hit\'s, left over)', () => {
-    const named = (FLAG as { hitTint?: number }).hitTint;
     const white = (laid: Laid[]): Laid[] => laid.filter((l) => part(l.frame).startsWith('flash-') && l.tint === 0xffffff && !l.add);
-    for (const bit of named === undefined ? [FLAG.flash] : [FLAG.flash, named]) {
+    for (const bit of [FLAG.flash, FLAG.hitTint]) {
       // under the prompt: no health, the run not ended; the same picture with the bit as without it
       for (const now of [300, 301, 330]) {
         expect(white(paint({ flags: FLAG.down | bit, hitAt: 300 }, now))).toEqual([]);

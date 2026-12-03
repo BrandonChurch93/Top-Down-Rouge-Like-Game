@@ -200,15 +200,13 @@ export interface RiderMoment {
 }
 export function momentOf(item: WorldItem): RiderMoment {
   // PICK, a stopgap (the lead's word of 9:41 AM MT, Dec 3, 2026; kit/REQUESTS.md R63): on a tree whose scene
-  // gives no `endAt` the outline lasts `safety_after_hit_s` from `hitAt`, and on a tree whose `FLAG`
-  // (src/world/sheets/words.ts, the sheets' owner's) holds no `reduceMotion` no item is steady: he pulses and is
-  // thrown under every setting. The bit is read by its name and never typed here, so both end by themselves
-  // when the scene's rev and the sheets' word are on one tree. To undo then: the cast below, for `world.FLAG`'s own name.
-  const bit = (world.FLAG as { reduceMotion?: number }).reduceMotion;
+  // gives no `endAt` the outline lasts `safety_after_hit_s` from `hitAt`. The bit `reduceMotion` is the sheets'
+  // word's own name since main f7c9f80a (src/world/sheets/words.ts); on a tree whose scene does not set it no
+  // item is steady: he pulses and is thrown under every setting.
   return {
     speed: item.speed, hitAt: item.hitAt, since: item.since, before: item.sinceBefore,
     from: item.turnFrom, end: item.endAt,
-    steady: bit !== undefined && (item.flags & bit) !== 0,
+    steady: (item.flags & world.FLAG.reduceMotion) !== 0,
   };
 }
 
@@ -432,12 +430,12 @@ export const FLASH_LINE: FlashLine = 'pale';
  * neither bit, and nothing is laid over him: the outline of rule 7 and the recoil tell the hit.
  * PICK (l.36, `reduced caps luminance pulses`, names no cap): the cap is the one key `look.flashCap` of
  * assets-src/rider/rig-marks.json (build-rig.py writes it into rig.json), Brandon's lever.
- * PICK, a stopgap: `hitTint` is read by its name through a cast until `FLAG` (src/world/sheets/words.ts)
- * holds it; on a tree without it no item is capped. To undo then: the cast, for `world.FLAG.hitTint`.
+ * `hitTint` is the sheets' word's own name since main f7c9f80a (src/world/sheets/words.ts); on a tree whose
+ * scene does not set it no item is capped.
  */
-export function flashShare(flags: number, cap: number | undefined = (world.FLAG as { hitTint?: number }).hitTint): number {
+export function flashShare(flags: number, cap: number = world.FLAG.hitTint): number {
   if ((flags & world.FLAG.flash) !== 0) return 1;
-  return cap !== undefined && (flags & cap) !== 0 ? RIG.look.flashCap : 0;
+  return (flags & cap) !== 0 ? RIG.look.flashCap : 0;
 }
 
 /**

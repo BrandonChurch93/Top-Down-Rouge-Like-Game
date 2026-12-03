@@ -1,5 +1,53 @@
 # knight_painter (Q4, the knight and the Destrier): report, newest on top
 
+## Dec 3, 2026, RIDER 14 (the lead's mails of 3:30 and 3:40 PM MT: main f7c9f80a merged; the casts on this main; a sheet whose last ticks show the aura ended; the whole run on trial/t34 with this rev)
+
+Start: 2:32 AM MT (the lead's mail). Written at 4:11 PM MT, 819 minutes since the start, of which about 201 I stood still (as in RIDER 10; none since). Takes of this rev: none (as before: 10 made, 10 kept; the mount 6 of the 12 a piece allows, the rider 4 of 12; each `gpt_image_2_6_flare`). No new key for the pack, no change of `rig.json`. Whether generated pictures may ship in the game that is sold is open until Brandon names the account's plan.
+
+### What this rev holds
+
+- Main f7c9f80a (trial t33d landed) merged in (7522b2ae; a merge, no rebase, no force).
+- THE CASTS ON THIS MAIN: two of the three are taken out (1353df61). `reduceMotion` and `hitTint` are read by the sheets' word's own names, `world.FLAG.reduceMotion` (`momentOf`) and `world.FLAG.hitTint` (`flashShare`): `src/world/sheets/words.ts` on this main types both. The tests no longer branch on a `FLAG` without them. THE THIRD STAYS: `sinceEnd` is still read through a cast (`src/world/rider/index.ts` l.461), because `WorldSink` of `src/contracts/world.ts` on main f7c9f80a does not name it (SCENE 29 rev 8 is on trial/t34, not on main, and this branch merges main only). To undo when it lands: the cast, for `sink.sinceEnd`.
+- THE AURA'S END IN A PICTURE, each tick, full motion: a new sheet. The aura stands on tick 118 after the rise and is gone on 119, the tick `until`.
+- THE RISE SHEET ANEW, full motion, one ride with the sheet of the end; the sheet of step 9043 is taken out (an effects' burst and a cone lay over its ticks 118 and 119).
+- The proof page: `proof.mjs --revive ... --last <before>,<after>` (every tick round the safety's end) and `--on yes` (from the rise he rides on, the last steering before the stick was let go given anew: `riderLevel.rideOn`, `src/world/rider/dev/level.ts`); `moment-proof.py end`.
+- WHY HE RIDES ON: on the first try (he stood still after the rise; main f7c9f80a with the scene's rev 05e31912; not kept) those who felled him struck on the very tick the safety ended, so tick 119 showed the white figure of a hit with its outline and no gold: the aura's end by the rules, but under a hit. Ridden on, nothing lies over him on ticks 117 to 120 but his own weapon's cone beside him.
+
+### The pictures (each seen at its full size; the words on them are laid by the script, none stands in the game's picture)
+
+- `assets-src/rider/proof/Dusk Knight - Golden aura ends with the safety of a rise by the rules, own ride of la1-1-all-seed-0 fallen at step 9148 - 2520x750.png`: the world's ticks 109 to 122 after the rise at 100 percent, each one; ticks 117, 118, 119, 120 at 300 percent.
+- `... Revive prompt and rise by the rules, own ride of la1-1-all-seed-0 fallen at step 9148 - 2160x1200.png`: row 1, under the prompt, steps 0, 1, 2, 3, 4, 30, 120 of the gate; row 2, ticks 0, 2, 6, 29, 59, 89, 99, 118, 119 after the rise; below, ticks 2, 59, 99 at 400 percent.
+- Where they were made: on a scratch never pushed, 6a7abab6 of this branch merged with trial/t34 5e001e6f (it holds SCENE 29 rev 8 05e31912 and WORLD 11 rev 2 f53d2864); the pack by `npm run art` there, which changed no file of that tree; the wide window. MY OWN RIDE: `replays/la1-1-all-seed-0.json` (its start bought the Revive), its inputs to step 600, the stick let go; the revive prompt at step 9148, the rules' tick 6302, health 0, one charge; answered Rise again; risen at tick 6303, the safety until 6422; ridden on from the rise. The data set of trial/t34 is not the replay's (`sameData: false` in the page's facts).
+- The two Reduce Motion sheets of RIDER 13 stand as they are (the scene's rev 8 on main 3717e06c).
+- In the pictures and NOT the painter's: the bursts, rings, cones, lightning and a number (the effects' and the screens').
+
+### MEASURED
+
+- MEASURED, the whole run owed for the trial after t34, niced (`nice -n 15`), alone, in a scratch worktree never pushed and thrown away after: scratch 9a23869a, whose parents are 58966c70 (itself 6a7abab6 of this branch merged with trial/t34 5e001e6f, no conflict) and 48bb0740, this rev's code and pictures; so its tree is 48bb0740 with trial/t34 5e001e6f. `npm run art` exit 0 and no file of the tree changed by it; `npm test`: 707 files, 707 passed, 0 failed, 0 skipped; tests 10,834 passed, 0 failed, 1 expected fail, 46 skipped, 13 todo (10,894); exit 0; 3:51 to 4:10 PM MT. `npm run build` exit 0. Nothing of `public/assets/` nor of `src/world/sheets/packs.json` is committed by this branch. The commit after 48bb0740 holds this report alone.
+- MEASURED in the clone on 48bb0740 (main f7c9f80a merged): `npx vitest run tests/world/rider tests/engine-math.test.ts tests/no-clock.test.ts`: 8 files, 8 passed, 0 failed, 0 skipped; tests 69 passed, 0 failed, 0 skipped; `npx tsc --noEmit` exit 0. The two of `hurt.test.ts` that were skipped until main held the scene's Reduce Motion bit and `endAt` now run.
+- MEASURED, red controls, 2 new, each a one-line break of `src/world/rider/index.ts` put back after, `npx vitest run tests/world/rider/painter.test.ts tests/world/rider/hurt.test.ts`, each red: the bit `reduceMotion` not read (`steady: false`): 2 failed, 37 passed; the bit `hitTint` not read (`flashShare` gives 0 without `flash`): 3 failed, 36 passed. RIDER 13's three stand as measured there.
+- MEASURED from the proof page on the scratch: the ride's steps and ticks as said above (`revive.json` of the page; not committed). MEASURED by eye on the sheets: the gold round him on every tick from 109 to 118, none on 119, 120, 121, 122; no white figure and no white line on any tick shown.
+- Not measured: the three other windows; a rise in a lord's land; SCENE 29 rev 9 dc5147cc (its fetch did not fit this machine's disk before the clone was made anew; the sheets are of rev 8, which trial/t34 holds).
+- THE MACHINE: the clone had grown to 16 GB of fetched objects and the disk was full at 3:35 PM MT (a fetch failed for want of space; no file of the tree was lost, every commit was on origin). The clone was made anew at 3:42 PM MT (blobless, the same sparse list, `merge.renames false` so that a merge fetches no pictures of folders not checked out); HEAD the same sha before and after.
+
+### PICKS (none new; RIDER 13's 3 and RIDER 12's 9 stand, their lines in `index.ts` now: l.152 the aura's gold, l.255 the one width, l.272 the aura's reach, l.295 the fall's last picture, l.373 the jolt, l.387 no hit's outline while the aura stands, l.431 the cap, l.465 the fall whole, l.472 the fall's flash by `sinceEnd`, l.478 no white shape under the prompt or in a rise; stopgaps: l.202 the outline's length where the scene gives no `endAt`, l.458 `sinceEnd` through a cast)
+
+### What a fresh eye would fault (by the kinds of `kit/FAULTS.md`; no picture gets a number)
+
+- The aura ends at once, from its least reach to nothing in one tick (flicker or pop); plain on the new sheet.
+- On the rise's first ticks the effects' burst lies over him and the aura is first seen clearly some ticks in; at tick 99 of this ride a weapon's lightning tints him blue and violet, so the gold reads weaker there (one thing reads as another; the effects').
+- As before: the aura reads yellow more than gold on grass; it wears the elite's gold.
+
+### NOT DONE
+
+- The cast of `sinceEnd`, until `WorldSink` on main names it.
+- The three other windows of the rise and of the fall; a clip of the rise at play speed.
+- (d), the fatter flash: left as in RIDER 12.
+
+### QUESTIONS (each with my pick)
+
+1. The aura's end is a pop. My pick: leave it for Brandon's eye on the new sheet; a fade over the last ticks is a key of `look` and a few lines if he wants it.
+
 ## Dec 3, 2026, RIDER 13 (the lead's NOT DONE of 2:00 PM MT, in its order: a rise by the rules in a picture; the aura and the fall under Reduce Motion; whether the flash also stands under the revive prompt. Rides WORLD 12)
 
 Start: 2:32 AM MT (the lead's mail). Written at 2:39 PM MT, 727 minutes since the start, of which about 201 I stood still (as in RIDER 10; none since). Takes of this rev: none (as before: 10 made, 10 kept; the mount 6 of the 12 a piece allows, the rider 4 of 12; each `gpt_image_2_6_flare`). No new key for the pack, no change of `rig.json`. Whether generated pictures may ship in the game that is sold is open until Brandon names the account's plan.
