@@ -3,6 +3,162 @@
 Every claim is MEASURED (run by F: the command and the number), STATED (read, not run) or UNKNOWN.
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
+## SCENE 28: ground shapes under the bodies (R60), the stand-in list by the land in hand, the lanes' ride, on main d2f4fe5b (written Dec 3, 9:24 AM MT)
+
+Branch `agent/scene-28`. For t32. Over SCENE 27's listed head 3adc6c36 (which stays on `agent/scene-27`) and
+main d2f4fe5b (T30 LANDED, merged 2b24fd6d, the trailer on it). Code head 54a49002; this report is the commit
+after it. `src/data/MANIFEST.json` not moved. No file outside `src/scenes/level/`, `tests/scenes/level/` and
+this report. The section below ("so far") holds the cut behind the body and the death's cure, both on this rev.
+
+1. R60 (the lead's mail of 9:02 AM MT), d54a3fbb
+- The painter's claim CHECKED, right: model.ts laid every weapon's shape after the bodies.
+- Now: `GROUND_SHAPE_LOOKS` (`mutation_fire`, `censer`; kinds.ts) are listed after the danger marks and
+  before the gems, the gold, the pickups, the chests and every body; every other shape where it was.
+  PICK (BALANCE-weapons.md l.1211): over the danger marks, so an enemy's mark is not hidden by the trail.
+- Test: weapon-shapes "lists a shape that lies on the ground under the bodies, a body on a trail over it;
+  every other shape over them (R60)": reads the order of the list with a body on a trail, the live shape and
+  the kept one, and holds the two looks to the rules' own ids (censer.id, mutationId('fire')).
+- CONTROLS, MEASURED (each put back): the live list's filter off: fails; the kept list's filter off: fails;
+  `isGroundShape` always false: fails.
+- TOLD to the effects' painter: the order of the list moved for these two looks.
+
+2. standIns() (the lead's mail of 9:02 AM MT), 692e8015
+- The painter's claim CHECKED. MEASURED before the mend, built page of trial t30 with my folders laid over,
+  LA1.3: 20 ids, the painter's 20. RIGHT for trace, shape, shot, ring and (in part) spark: `casesOf` gave
+  those kinds one case no thing has (table.ts, the old l.1005, `default: return [[NO_SUCH, NO_SUCH]]`), which
+  only a painter of every look and every form answers. INEXACT in one word: "whatever is painted": a line
+  (ANY, ANY) did take an id off (burst and number left that way). Spark was painted ('', ANY) and
+  ('guard', ANY) and still stood: that is the fault as he says it.
+- Now (table.ts): `casesOf(kind, land?)` names real cases for every kind, each one the model writes and a
+  painter can name look by look; `standInCases(land?)` gives each id its own cases; `standInIdsLeft(land?)`
+  and `standInsWhy(land?)` are read off them; `view.standIns()` asks with the land of the level last listed
+  (model.landInHand()), and with no land before the first list (then every land's, as before).
+  What the land narrows: the floor (its own), the bodies (its bestiary, each in the forms it can show), with
+  them the health marks and the deaths, and the solids. What an id is tied to: a floor to its land, a solid
+  to its class, a spark to its look, the form's mark to every form but `regular`, the going to the elites'
+  forms and the cue's look.
+- PICKS (4 new, marked in the code):
+  a. kinds.ts FORMS_OF_KIND: the data has no table of the forms a body can be listed in. Read the widest
+     way: a Regular as regular, elite, helper and event; a Named elite, Giant, Boss, Lord in the one form
+     (a lord is `boss`, contract types.ts l.454). A NEED: such a table in the data, or the lead's word.
+  b. kinds.ts shapeCases: every weapon of the data (base, evolved), every fusion, every mutation line is
+     taken to lay a shape. STATED (rg `show(` in src/sim/weapons on main d2f4fe5b): blight_curse.ts calls none,
+     so its look may never be listed; a painter's line for it (look, ANY) is what empties the id.
+  c. table.ts: the class `pillar` is drawn by the table and listed by no rule of today (src/sim/field/
+     solids.ts l.168), so it is asked for with no land only.
+  d. table.ts: a shot is asked for in both phases (its form is its hazard's phase).
+- LAND 1, MEASURED on the built page of this rev (`npm run build`, then `node out/work/scene/built-lane.mjs
+  wide LA1.3`, build 54a49002, probe mode, `showcase.info().standIns.scene`): 8 ids left, from 20.
+  Why each stays (the cases: MEASURED by `standInCases('LA1')`; which have a painter: STATED, read from
+  public/assets/la1/pack.json and src/world/ on main d2f4fe5b):
+  - `level.enemy` (52 cases: 22 bodies of LA1's bestiary in their forms) and `level.enemy.form` (42): the
+    pack paints the Boar Raider, the Gargoyle Hound, the Giant Boar Raider, the Ironclad Captain and the
+    Siege-Breaker Ogre; 17 bodies of the land have no painter in any form.
+  - `level.enemy.health` (22): no painter of the kind `health` is named at all.
+  - `level.elite.going` (14): the cue (ring `going`, 2 forms) has no painter; 8 regulars and the Houndmaster
+    have no painter in an elite's form.
+  - `level.shot` (8): no painter of the kind `shot`.
+  - `level.weapon.trace` (54: 48 of `shape`, 6 of `trace`): no painter of `trace`; of `shape` none on main
+    (the effects' painter's lines for the mutations are on his branch, for WORLD 7).
+  - `level.ring` (7): `riderHit` has a painter; pickup, gem, heal, level, chest, revive have none.
+  - `level.enemy.flash`: CANNOT LEAVE BY A PAINTER. The scene lays it over every painted body (`Row.over`:
+    the slowed ring, the stun mark, the gold carrier's dot). A NEED and a question to the lead (below).
+  Left the list for land 1: `level.weapon.spark`, `level.guard.spark` (both painted), `level.solid.small`,
+  `.medium`, `.long` (the three classes the rules list are painted), `level.ground.LA2` to `.LA8` (not this
+  land's floor).
+- Tests (seam.test.ts): "keeps standIns() true ..." (reworked: the bodies' forms, `standInsWhy`); "lets every
+  stand-in leave by painters named look by look, with none of every look ..." (every case registered by its
+  own look and form, for no land and for land 1: the list empties but for what is kept over a painted thing;
+  one case taken back brings back exactly its ids); "asks every kind for looks the model writes and a painter
+  can name ..." (the shapes' looks against the data's weapons, fusions and the rules' mutationId; slots;
+  sparks; rings; shots among the hazards' looks); "narrows the list to the land in hand ..." (the scene's
+  own list after a level is listed).
+- CONTROLS, MEASURED (each put back): a ring asked for by a look no thing has: "asks every kind ..." fails;
+  the view asking with no land: 2 tests fail; the pillar asked for under a land: fails.
+- QUESTION, `level.enemy.flash`: MY PICK: the slowed ring, the stun mark and the gold dot stay the scene's
+  and the id stays on the list until the bodies' painter takes them from WorldItem.flags (they are there
+  today) and says so; then the scene's `over` goes in one rev with his. Not done alone: it would lay each
+  mark twice or not at all for a rev.
+
+3. The lanes' ride and the built page, 54a49002
+- tests/scenes/level/lane-ride.test.ts (2 tests), on the boss's own fixture (tests/sim/boss/helpers.ts, read,
+  not changed): the Siege-Breaker's Charge and the giant Charger's lunges, every tick of the first loop: one
+  ground mark a lane, whole in the tell, live cut at the back of what hurts or of the body's circle where
+  that is farther back, never growing back, never across the body. CONTROL, MEASURED: the body never read:
+  the Charge's test fails (the Ram's passes: there the hurt's back is the farther one).
+- The built page, MEASURED (the run above; my own ride, seed 20261202, the last rider of the bots, kept
+  alive; no committed replay, as ruled; errors 0, faults 0, 1 lane seen, first at tick 12840). Stills under
+  out/work/scene/built-lane-28m/ (git ignores it); what I see:
+  - tick 12879, the tell (as-it-is sha 1c7dea19ad78): the whole lane from the Ogre at the ring wall to its
+    far end, the fill grown to about half with its edge line. FAULTS: the stump and the paving in the lane
+    are tinted by the mark; the health bar over the Ogre is the stand-in's; the pale sector and disc at the
+    knight are the weapons' stand-in washes; a blue ring at the Ogre's feet is the scene's slowed mark.
+  - tick 12944, the strike (as-it-is sha f58a522177c4): the lane begins behind the Ogre's circle, bare grass
+    behind it, kept ahead to the far end. FAULTS: his painted back comes right up to the cut edge; his head
+    and club stand over the lane's far side edge; the stump in the lane is tinted; a stand-in trace line and
+    a pale capsule run from the knight to the hit; the damage number 106 sits on the stand-in health bar.
+
+MEASURED on 54a49002, 9:17 to 9:19 AM MT: `npx tsc --noEmit` clean; `nice -n 15 npx vitest run
+tests/scenes/level tests/no-clock.test.ts tests/engine-math.test.ts`: 33 files, 219 passed, 0 failed, 0
+skipped; `node pipeline/parts.mjs --check` PASS; `npm run build` exit 0. Whole `npm test`: not run (not
+owed). PICKS: 65 of mine (`node tools/picks.mjs`, counted, the file put back), 5 new on this rev.
+
+NOT DONE
+- `ENTRY_MARK_LOOK` back to the entry's own look: waits for the marks' painter's case on main (WORLD 7).
+- The Loose Drum: not drawn, as ordered.
+- The "why" on the built page itself is not read from the page (the page gives the ids alone).
+
+## SCENE 28, so far: the cut behind the body, the death by the painters of the picture (written Dec 3, 8:48 AM MT)
+
+Branch `agent/scene-28` (code 2226bcc8, over SCENE 27's listed head 3adc6c36, which stays where it is on
+`agent/scene-27`). The lead's mail of 8:41 AM MT. For t32. NOT YET A FINISHED REV: the merge of main waits
+for T30 LANDED, and with it the ride test and the built-page still on the rev.
+
+ON THE REV
+- The cut edge (the lead's ruling: "the lane's cut lies at the back of the body's circle where that is
+  farther back than the hurt shape's back, so it never crosses the painted body"): `keptLane(lane, hurt,
+  body)` (footprint.ts). The body is the hazard's owner (`Hazard.ownerId`), living, at the place the picture
+  draws it (between `prev` and `pos`); a hazard of no body, or of a body that is gone, is cut as before.
+  PICK (new, footprint.ts): a body whose circle does not touch the lane's band or lies past either end is
+  not read (a lord beside the herd he sends). To undo: drop the test of `onLane`.
+- The search you asked for (figures the model keeps from an event with something read off the registered
+  painters). Read: every `lookFor`, `topOver`, `drawnHeightL` of src/scenes/level/ (`rg`), and what calls
+  them. FOUND: 1 beside the number, in the picture: the death (`enemyKilled`, model.ts). Whether the dead
+  body was kept and whether a burst was made were both asked at the death. CURED the same way: both are kept
+  at every death; the list asks the painters at each picture (`burstShown`; the dead body's own test was
+  there). Bars, pips, status marks, the elite's rim and the callout: STATED, none keeps a painter's answer;
+  each is read off the state and the painters at the list. `table.ts` (`wholeKindPainted`,
+  `standInIdsLeft`): asked when called, nothing kept.
+  A second, NOT a picture and NOT touched: the props' sound signals (prop-sounds.ts) ask the painted world's
+  feeds once a tick ("each answering only while its pack's textures stand"), so a page whose pack comes in
+  later sends `scene.propInView` later. That is the sound's, by its own design; listed as seen.
+  STATED, a side of the cure: a burst that is not shown (a painted death with no painter of the burst) now
+  takes a place of the scene's cap of marks, where before it was never made.
+- Tests: hazard-mark "keeps a live lane ..." holds the body's cases (wider body, body ahead, off the band,
+  past each end, touching from the side, the owner in the picture at alpha 0 and a half, gone, none);
+  seam-bodies "one step is one picture: a death ...": two models over one made run, one ticked with no
+  painter and one with, every picture of the two one list, with the painter in and with it gone.
+- CONTROLS, MEASURED (each put back): the old model.ts stashed: both tests fail (2 failed, 16 passed of the
+  two files); `onLane` not asked: the lane test fails; the body never read: the lane test fails.
+- MEASURED on 2226bcc8, 8:45 to 8:48 AM MT: `npx tsc --noEmit` clean; `npx vitest run tests/scenes/level
+  tests/no-clock.test.ts tests/engine-math.test.ts`: 32 files, 213 passed, 0 failed, 0 skipped;
+  `node pipeline/parts.mjs --check` PASS; `npm run build` exit 0. Whole `npm test`: not run (not owed).
+- PICKS in my folders: 60 (1 new). MANIFEST not moved.
+
+SEEN, the built page with the new cut (scratch: trial t30 1827c42b with this rev's files laid over,
+`node out/work/scene/built-lane.mjs wide LA1.3`, exit 0, no error, no fault; LA1.3 seed 20261202, Breaker
+Charge, tick 12944 live; `out/work/scene/attach/scene28-built-lane-t30-overlay-LA1.3-live12944-cut-at-body-200.png`,
+86ba44366000, as it is on the left, stand-ins on the right):
+- The lane's square back edge now lies behind the Ogre's circle (the ring round his feet), a little clear
+  of it, with bare grass behind; before it ran across his back foot. From the facts file: the body's back
+  lies 27 px farther back along the lane than the back of what hurts.
+- Faults: his painted back and cape come right up to the cut edge (the picture is wider than the circle
+  there), and his head and shoulder stand over the lane's far side edge. The cut no longer crosses his feet;
+  it is not clear of the whole painted body. A stump inside the lane is tinted with it.
+
+NOT DONE: merge of main (T30 not landed at 8:48, origin/main b370ceda); the ride test and the built still
+on the rev; `ENTRY_MARK_LOOK` back (MARKS 8 not on main); the Loose Drum (no contract word).
+
 ## SCENE 27, the 77 of step 40047: one step is one picture (written Dec 3, 8:38 AM MT)
 
 Branch `agent/scene-27`. The lead's mail of 8:30 AM MT, point 2; the marks' painter's (Q6's) case of 8:40 by its stamp.

@@ -14,6 +14,7 @@
 // MARKS_LOOK=plan paints the plan's words instead of the approved look.
 import { writeFileSync, readFileSync } from 'node:fs';
 import { it } from 'vitest';
+import type { AnyShape } from '../../../sim/contract/index';
 import { inPart, recorder } from '../../../../tests/world/marks/raster';
 import { edgeLook, paintLook, paintNumbers } from '../numbers';
 import { paintDanger } from '../paint';
@@ -22,17 +23,21 @@ const SAMPLES = 3;
 
 it('lays one mark and writes what it adds to a floor', () => {
   const env = process.env;
-  const ticks = JSON.parse(readFileSync(env.MARKS_TICKS ?? 'out/work/marks-paint/ticks.json', 'utf8')) as { attacks: { attack: string; first: { shape: { kind: string; x0: number; y0: number; x1: number; y1: number; r: number } }[] }[] };
+  const ticks = JSON.parse(readFileSync(env.MARKS_TICKS ?? 'out/work/marks-paint/ticks.json', 'utf8')) as { attacks: { attack: string; first: { shape: AnyShape }[] }[] };
   const name = env.MARKS_ATTACK ?? 'Breaker Charge';
-  const shape = ticks.attacks.find((a) => a.attack === name)?.first[0]?.shape;
-  if (!shape || shape.kind !== 'capsule') throw new Error(`ticks.json holds no capsule of "${name}"`);
+  // A reader of Hazard.shape takes AnyShape: a capsule's two ends and radius, or a box's half vector (half
+  // its long side) and half width, give the lane measured; any other shape is no lane.
+  const laid = ticks.attacks.find((a) => a.attack === name)?.first[0]?.shape;
+  const shape = laid?.kind === 'capsule' ? { len: Math.hypot(laid.x1 - laid.x0, laid.y1 - laid.y0), r: laid.r }
+    : laid?.kind === 'box' ? { len: Math.hypot(laid.hx, laid.hy) * 2, r: laid.w } : null;
+  if (!shape) throw new Error(`ticks.json holds no capsule and no box of "${name}"`);
   const t = Number(env.MARKS_T ?? '0.5');
   const px = Number(env.MARKS_PX ?? '80');
   const out = env.MARKS_OUT ?? '/tmp/mark';
   paintLook(env.MARKS_LOOK === 'plan' ? 'plan' : 'approved');
   edgeLook(env.MARKS_EDGE === 'approved' ? 'approved' : 'plan');
   const n = paintNumbers();
-  const len = Math.hypot(shape.x1 - shape.x0, shape.y1 - shape.y0);
+  const len = shape.len;
   const grown = shape.r + n.outsetL;
   // One point of the screen is one pixel here, as at the wide window.
   const { sink, parts } = recorder(1 / px);

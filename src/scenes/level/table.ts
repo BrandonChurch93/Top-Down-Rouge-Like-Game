@@ -3,7 +3,7 @@
 // (view.ts) only puts each part on the canvas. A painted sprite swaps in at one place: the kind's row.
 //
 // STAND-IN: every row draws stand-in art, and names its line of standins.ts.
-import { FLAG, ITEM_KINDS, COIN_LOOKS, ELITE_FORMS, RING_GOING, asWorldItem, bodyIds, gemLook, SOLID_CLASSES, SPARK_GUARD, arenaBandL, arenaWarningShare, lineFloorPt, numberColours, numberFloorPt, bodyLook, gemEdgeColour, gemTiers, DAMAGE_CLASSES, HAZARD_SHAPES, PICKUP_LOOKS, PROP_LOOKS, RING_LOOKS, ENEMY_FORMS, CHEST_SOURCES, FORMS_WITH_HEALTH, WARNING_ENTRY, WARNING_LOOKS } from './kinds';
+import { FLAG, ITEM_KINDS, COIN_LOOKS, ELITE_FORMS, RING_GOING, asWorldItem, gemLook, hazardLook, landBodies, shapeCases, traceLooks, SOLID_CLASSES, SPARK_GUARD, arenaBandL, arenaWarningShare, lineFloorPt, numberColours, numberFloorPt, bodyLook, gemEdgeColour, gemTiers, DAMAGE_CLASSES, HAZARD_SHAPES, PICKUP_LOOKS, PROP_LOOKS, RING_LOOKS, ENEMY_FORMS, CHEST_SOURCES, FORMS_WITH_HEALTH, WARNING_ENTRY, WARNING_LOOKS } from './kinds';
 import type { BodyLook, DrawItem, ItemKind, Silhouette, PickupLook, PropLook, RingLook, HazardShape } from './kinds';
 import type { DamageClass, EnemyForm } from '../../sim/contract/index';
 import { mix32 } from '../../core/rng';
@@ -971,8 +971,6 @@ export function layItem(it: DrawItem, s: PictureSink, painting?: (on: boolean) =
   return true;
 }
 
-/** A look and a form no thing has: only a painter registered for every look and every form answers it. */
-const NO_SUCH = '\u0000';
 const PHASES = ['tell', 'live'] as const;
 const ARENA_STAGES = ['warning', 'fight', 'dead'] as const;
 
@@ -982,16 +980,34 @@ function pairs(looks: readonly string[], forms: readonly string[]): [string, str
   return out;
 }
 
+/** Each body of a land in each form it can show (kinds.ts, landBodies), kept where `keep` says so. */
+function bodyCases(land: string | undefined, keep: (form: EnemyForm) => boolean): [string, string][] {
+  const out: [string, string][] = [];
+  for (const body of landBodies(land)) for (const form of body.forms) if (keep(form)) out.push([body.id, form]);
+  return out;
+}
+
+const everyForm = (): boolean => true;
+
 /**
- * Every look and form a kind's row can be asked to draw, as the model writes them. A kind whose looks are not
- * a list of the data (a trace's slot, a burst's body, a number) is covered only by a painter of every look and
- * every form.
+ * Every look and form a kind's row can be asked to draw, as the model writes them: with a land's code, those
+ * the land in hand can show (the lead's ruling of Dec 3, 2026, 9:02 AM MT: "an id leaves when every look of
+ * its kind that the land in hand can show has a painter"); with none, those of every land. Each case is one
+ * a painter can be named for, look by look: no kind is left to a painter of every look alone.
+ *
+ * What a land narrows: the ground (its own floor), the bodies (its bestiary, each in the forms it can show)
+ * and with them the health marks and the deaths, and the solids.
+ * PICK (src/sim/field/solids.ts l.168, "the pillar's class is 'small'"; src/sim/contract/types.ts l.874): the
+ * class `pillar` is drawn by this table and listed by no rule of today, so no land in hand can show it and
+ * it is asked for only with no land. To undo: drop the filter of the row `solid` below.
+ * PICK (src/scenes/level/model.ts, hazard: a shot's form is its hazard's phase): a shot is asked for in both
+ * phases, though one in flight is `live`; a painter named for every form of a look answers both.
  */
-export function casesOf(kind: ItemKind): [string, string][] {
+export function casesOf(kind: ItemKind, land?: string): [string, string][] {
   switch (kind) {
-    case 'ground': return pairs(GROUND_LOOKS, ['']);
+    case 'ground': return pairs(land === undefined ? GROUND_LOOKS : GROUND_LOOKS.filter((look) => look === land), ['']);
     case 'rider': return [['', '']];
-    case 'solid': return pairs(SOLID_CLASSES, ['']);
+    case 'solid': return pairs(land === undefined ? SOLID_CLASSES : SOLID_CLASSES.filter((cls) => cls !== UNLISTED_SOLID), ['']);
     case 'prop': return pairs(PROP_LOOKS, ['']);
     case 'arena': return pairs([''], ARENA_STAGES);
     case 'warning': return pairs(WARNING_LOOKS, PHASES);
@@ -1000,43 +1016,105 @@ export function casesOf(kind: ItemKind): [string, string][] {
     case 'coin': return pairs(COIN_LOOKS, ['']);
     case 'pickup': return pairs(PICKUP_LOOKS, ['']);
     case 'chest': return pairs([''], CHEST_SOURCES);
-    case 'enemy': return pairs(bodyIds(), ENEMY_FORMS);
-    case 'health': return pairs(bodyIds(), FORMS_WITH_HEALTH);
-    default: return [[NO_SUCH, NO_SUCH]];
+    case 'enemy': return bodyCases(land, everyForm);
+    case 'health': return bodyCases(land, (form) => FORMS_WITH_HEALTH.includes(form));
+    case 'shot': return pairs(DAMAGE_CLASSES.map((cls) => hazardLook(SHOT_SHAPE, cls)), PHASES);
+    case 'shape': return shapeCases();
+    case 'trace': return pairs(traceLooks(), ['']);
+    case 'spark': return pairs(SPARK_LOOKS, ['']);
+    case 'burst': return bodyCases(land, everyForm);
+    case 'ring': return [...pairs(RING_LOOKS, ['']), ...pairs([RING_GOING], ELITE_FORMS)];
+    case 'number': return [['', '']];
   }
 }
 
+/** The class of a solid the table can draw and no rule of today lists (casesOf, the PICK). */
+const UNLISTED_SOLID: (typeof SOLID_CLASSES)[number] = 'pillar';
+/** The shape of a shot's hazard (model.ts, hazard). */
+const SHOT_SHAPE: HazardShape = 'capsule';
+/** The looks of a hit's spark as the model writes them, in the order of the row's stand-ins. */
+const SPARK_LOOKS: readonly string[] = ['', SPARK_GUARD];
+
 /** True where every look and form of a kind's row has a painter of src/world/: the row lays no stand-in of its own. */
-export function wholeKindPainted(kind: ItemKind): boolean {
-  for (const [look, form] of casesOf(kind)) if (!lookFor(kind, look, form)) return false;
+export function wholeKindPainted(kind: ItemKind, land?: string): boolean {
+  for (const [look, form] of casesOf(kind, land)) if (!lookFor(kind, look, form)) return false;
   return true;
 }
 
+/** One thing a stand-in can be laid for: a kind, a look and a form. */
+export type StandInCase = readonly [kind: ItemKind, look: string, form: string];
+
 /**
- * The ids of the stand-ins the scene can still lay, true to what is drawn: a row whose every look and form
- * has a painter drops its ids, but for those of the parts the scene keeps over a painted thing. A row with
- * one look unpainted keeps them all: nothing is taken off the list by a name alone.
+ * The stand-in a case is laid with, among those of its kind's row, where the row has more than one:
+ * the ground's by its land, a solid's by its class, a spark's by its look, a ring's by whether it is the cue
+ * of an elite's going, a body's by its form. Null: every stand-in of the row.
  */
-export function standInIdsLeft(): Set<string> {
-  const left = new Set<string>();
+function standInsOf(kind: ItemKind, look: string, form: string): readonly string[] | null {
+  const ids = DRAW_TABLE[kind].standIns;
+  switch (kind) {
+    case 'ground': return [ids[GROUND_LOOKS.indexOf(look)]!];
+    // A pillar is drawn as a Small solid with a mark of its own (SOLID_ROW): it has no stand-in but the Small one's.
+    case 'solid': return [SOLID_STAND_IN[look as (typeof SOLID_CLASSES)[number]]];
+    case 'spark': return [ids[SPARK_LOOKS.indexOf(look)]!];
+    case 'ring': return [look === RING_GOING ? GOING_STAND_IN : ids[0]!];
+    case 'enemy': return ids.filter((id) => (id !== FORM_STAND_IN || form !== PLAIN_FORM) && (id !== GOING_STAND_IN || ELITE_FORMS.includes(form as EnemyForm)));
+    default: return null;
+  }
+}
+
+const SOLID_STAND_IN: Readonly<Record<(typeof SOLID_CLASSES)[number], string>> = {
+  small: 'level.solid.small', medium: 'level.solid.medium', long: 'level.solid.long', pillar: 'level.solid.small',
+};
+const FORM_STAND_IN = 'level.enemy.form';
+const GOING_STAND_IN = 'level.elite.going';
+/** The form with no mark under the body (FORM_MARK): the stand-in of the forms' marks is never laid for it. */
+const PLAIN_FORM: EnemyForm = 'regular';
+
+/**
+ * Every stand-in of the scene with the cases it can be laid for: with a land's code, in the land in hand;
+ * with none, in any land. A stand-in no case of the land asks for has an empty list (another land's floor).
+ */
+export function standInCases(land?: string): Map<string, StandInCase[]> {
+  const out = new Map<string, StandInCase[]>();
   for (const kind of ITEM_KINDS) {
     const row = DRAW_TABLE[kind];
-    if (kind === 'ground') {
-      // The ground has one stand-in a land, so each is true to its own land: a land whose floor has a painter
-      // drops its own id and no other land's.
-      GROUND_LOOKS.forEach((look, i) => {
-        if (!lookFor(kind, look, '')) left.add(row.standIns[i]!);
-      });
-      continue;
+    for (const id of row.standIns) if (!out.has(id)) out.set(id, []);
+    for (const [look, form] of casesOf(kind, land)) {
+      for (const id of standInsOf(kind, look, form) ?? row.standIns) out.get(id)!.push([kind, look, form]);
     }
-    if (kind === 'ring') {
-      // The going's cue is one look of this row, with the elites' forms: its id goes when each has a painter.
-      if (!wholeKindPainted(kind)) left.add(row.standIns[0]!);
-      if (!ELITE_FORMS.every((form) => lookFor(kind, RING_GOING, form))) left.add(row.standIns[1]!);
-      continue;
-    }
-    const ids = wholeKindPainted(kind) ? (row.over ? row.over.standIns : []) : row.standIns;
-    for (const id of ids) left.add(id);
   }
-  return left;
+  return out;
+}
+
+/**
+ * Why each stand-in is still on the list, an id a line: its cases of the land with no painter, and for a
+ * stand-in the scene lays over a painted thing (`Row.over`), the words KEPT_OVER. An id that has left is
+ * not in it.
+ */
+export function standInsWhy(land?: string): Map<string, string[]> {
+  const why = new Map<string, string[]>();
+  for (const [id, cases] of standInCases(land)) {
+    const open = cases.filter(([kind, look, form]) => !lookFor(kind, look, form)).map(([kind, look, form]) => `${kind} ${look}/${form}`);
+    if (cases.length > 0 && keptOver(id)) open.push(KEPT_OVER);
+    if (open.length > 0) why.set(id, open);
+  }
+  return why;
+}
+
+/** The reason of a stand-in no painter can take: the scene lays it over a painted thing too (`Row.over`). */
+export const KEPT_OVER = 'laid by the scene over a painted thing';
+
+function keptOver(id: string): boolean {
+  for (const kind of ITEM_KINDS) if (DRAW_TABLE[kind].over?.standIns.includes(id)) return true;
+  return false;
+}
+
+/**
+ * The ids of the stand-ins the scene can still lay, true to what is drawn in the land in hand (with no land:
+ * in any land): an id leaves when every case it can be laid for has a painter (standInCases), but for those
+ * of the parts the scene keeps over a painted thing. An id with one case unpainted stays: nothing is taken
+ * off the list by a name alone.
+ */
+export function standInIdsLeft(land?: string): Set<string> {
+  return new Set(standInsWhy(land).keys());
 }
