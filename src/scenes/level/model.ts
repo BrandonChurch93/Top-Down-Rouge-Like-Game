@@ -7,14 +7,14 @@
 // number, a flash, a ring), and the tick a hazard was first seen. Their age is arithmetic on the rules'
 // tick count, so the same run gives the same lists whatever draw() calls came between.
 import { hashUnit } from '../../core/rng';
-import { enemyById, stepSeconds, ticksOf } from '../../sim/contract/index';
+import { enemyById, solidsOf, stepSeconds, ticksOf } from '../../sim/contract/index';
 import type { BossFight, Enemy, Hazard, SimEvent, State } from '../../sim/contract/index';
 import {
-  ELITE_FORMS, FLAG, FORMS_WITH_HEALTH, MOUNT_HALF_LENGTH_L, SPARK_GUARD, eliteGoing, arenaBandFadesS, arenaWallRisesS, blankItem, bodyLook, coinLook, cutFadeS, damageNumbersWord, gemLook, hazardLook, hitFlashMostPerS, hitFlashS, hitWords, isBigHit,
+  ELITE_FORMS, FLAG, FORMS_WITH_HEALTH, MOUNT_HALF_LENGTH_L, SPARK_GUARD, eliteGoing, arenaBandFadesS, arenaWallRisesS, blankItem, bodyLook, coinLook, cutFadeS, damageNumbersWord, gemLook, hazardLook, hitFlashMostPerS, hitFlashS, isBigHit,
   pickupLook, pickupSize, propLook, riderHitShakeL, riderRadius, shakeNumbers, slamShakeL, warningLook,
 } from './kinds';
 import type { DrawItem, ItemKind, RingLook } from './kinds';
-import { CUT, EFFECT_CAP, LIFE_S, RATIO, SHAKE, healthBarTop } from './standin-style';
+import { CUT, EFFECT_CAP, GOING, LIFE_S, RATIO, SHAKE, healthBarTop } from './standin-style';
 
 type EffectKind = 'trace' | 'spark' | 'burst' | 'ring' | 'number';
 
@@ -78,8 +78,13 @@ const noise = (tick: number, stream: number): number => hashUnit(tick, stream) *
 /** Where a living elite stood at the last tick: what the scene keeps of him for his going. */
 interface ElitePlace { tick: number; x: number; y: number; radius: number; body: string; form: Enemy['form']; facing: -1 | 1 }
 
-/** An elite going off at a boss's warning: from where he stood, straight to the edge that was nearest. */
-interface Going { id: number; born: number; x: number; y: number; dx: number; dy: number; far: number; speedLs: number; radius: number; body: string; form: Enemy['form']; facing: -1 | 1 }
+/**
+ * An elite going off at a boss's warning: from where he stood, straight the way of the edge that was nearest.
+ * `x`, `y` is his place at the tick `at`, `px`, `py` his place at the tick before it: a picture between two
+ * ticks lies between the two, as every body lies between its `prev` and its `pos`. `end` is the tick he is
+ * forgotten at: the warning's end as the rules hold it, so the tick before it is the last he is drawn at.
+ */
+interface Going { id: number; born: number; end: number; x: number; y: number; dx: number; dy: number; px: number; py: number; at: number; radius: number; body: string; form: Enemy['form']; facing: -1 | 1 }
 
 /** The rules' view at a tick, as the model keeps it. */
 interface ViewAt { tick: number; x: number; y: number; w: number; h: number; zoom: number }
@@ -232,11 +237,13 @@ export class SceneModel {
       this.ringDiedAt = -1;
     }
 
-    // The elites going off: one is done at the end of the warning's length. Then each living elite's place
+    // The elites going off: one is done at the end of the warning's length, and each of the others goes his
+    // step of this tick toward the edge of the view as it stands now. Then each living elite's place
     // at this tick, kept for the tick he is taken off at (the event says his id and not where he stood).
     let going = 0;
-    for (const g of this.goings) if (now - g.born < this.goingLasts) this.goings[going++] = g;
+    for (const g of this.goings) if (now < g.end) this.goings[going++] = g;
     this.goings.length = going;
+    for (const g of this.goings) this.stepGoing(g, state, now);
     for (const e of state.enemies) {
       if (e.gone || !ELITE_FORMS.includes(e.form)) continue;
       let place = this.elitePlace.get(e.id);
@@ -296,15 +303,15 @@ export class SceneModel {
         // the body's next flash only when the rest of kinds.ts (hitFlashMostPerS) has passed.
         // A hit a guard halved shows a shield spark and no flash of the body (game-plan/ENEMIES-behaviours.md
         // l.163: "Show a shield spark rather than a body hit-flinch on a blocked front hit").
-        const words = hitWords(e);
-        if (!words.guarded && (!this.flashAt.has(e.id) || e.tick - this.flashAt.get(e.id)! >= this.flashEvery)) this.flashAt.set(e.id, e.tick);
+        const guarded = e.guarded === true;
+        if (!guarded && (!this.flashAt.has(e.id) || e.tick - this.flashAt.get(e.id)! >= this.flashEvery)) this.flashAt.set(e.id, e.tick);
         const slot = state.build.weapons.findIndex((w) => w.item === e.weapon);
         this.add('trace', String(slot < 0 ? 0 : slot), e.tick, this.life.trace, r.x, r.y, e.pos.x, e.pos.y, 0, 0, 0, false);
-        this.add('spark', words.guarded ? SPARK_GUARD : '', e.tick, this.life.spark, e.pos.x, e.pos.y, 0, 0, this.loose, 0, 0, false);
+        this.add('spark', guarded ? SPARK_GUARD : '', e.tick, this.life.spark, e.pos.x, e.pos.y, 0, 0, this.loose, 0, 0, false);
         // PICK (game-plan/BALANCE-feel.md l.177, "Light weapon hits apply `0.03 to 0.05 L`", says not which hit
         // takes which end; the event names no weight of a weapon): a plain hit the low end, a crit the high end.
         this.jolt(e.crit ? this.shakeBy.lightMaxL : this.shakeBy.lightMinL);
-        const big = this.bigHit(state, e.id, slot, e.crit, words.smite);
+        const big = this.bigHit(state, e.id, slot, e.crit, e.smite === true);
         if (this.numbered(big)) this.number(state, e.id, e.tick, e.pos.x, e.pos.y, Math.max(1, Math.round(e.amount)), e.crit, big);
         break;
       }
@@ -344,13 +351,10 @@ export class SceneModel {
 
   /** Whether a hit is a big hit, by the one rule of kinds.ts (isBigHit): what the state says of the weapon and of the body. */
   /**
-   * An elite taken off at a boss's warning starts his going: from where he stood at the tick before, straight
-   * to the edge of the rules' view that is nearest as the view stands at this tick; the edge is kept and does
-   * not follow the camera after. One the scene never saw (taken off at the tick he came) has no going.
-   * PICK (game-plan/ENEMIES-elites.md l.19, "off the nearest edge", says not how far off): his middle ends a
-   * body's width past the edge, so the whole of him is out with half a body to spare.
-   * PICK (ENEMIES-elites.md l.19 gives no speed): where the Run class would not bring him off by the end of
-   * the warning, he goes as fast as brings him off at that end, and never slower than Run.
+   * An elite taken off at a boss's warning starts his going: from where he stood at the tick before, the way
+   * of the edge of the rules' view that is nearest as the view stands at this tick. The way is kept; how far
+   * he has to go is counted again at each tick (stepGoing). One the scene never saw (taken off at the tick he
+   * came) has no going.
    */
   private startGoing(state: State, id: number, tick: number): void {
     const place = this.elitePlace.get(id);
@@ -367,14 +371,63 @@ export class SceneModel {
     let dy = 0;
     if (right < least) { least = right; dx = 1; dy = 0; }
     if (up < least) { least = up; dx = 0; dy = -1; }
-    if (down < least) { least = down; dx = 0; dy = 1; }
-    const far = Math.max(0, least + 2 * place.radius);
-    const by = this.goingBy;
-    const speedLs = Math.max(by.speedLs, far / (by.lastS - by.haltS));
+    if (down < least) { dx = 0; dy = 1; }
+    // The tick his going is done at: the end of the warning as the rules hold it (BossFight.warningUntil),
+    // whichever tick of the warning he is taken off at; where the state shows no warning under way, the
+    // warning's length after he was taken (kinds.ts, eliteGoing, lastS).
+    const fight = state.boss;
+    const end = fight !== null && fight.stage === 'warning' && fight.warningUntil > tick ? fight.warningUntil : tick + this.goingLasts;
     this.goings.push({
-      id, born: tick, x: place.x, y: place.y, dx, dy, far, speedLs, radius: place.radius, body: place.body, form: place.form,
+      id, born: tick, end, x: place.x, y: place.y, px: place.x, py: place.y, at: tick, dx, dy, radius: place.radius, body: place.body, form: place.form,
       facing: dx < 0 ? -1 : dx > 0 ? 1 : place.facing,
     });
+  }
+
+  /**
+   * One tick of an elite's going. He stands for the halt; after it he goes his kept way, and the way left is
+   * counted to the edge of the rules' view as it stands at this tick, not as it stood when he was taken off:
+   * through the warning the camera eases out for the ring and goes with the rider, so an edge kept from the
+   * first tick can lie inside the picture at the end (the manager's bound of Dec 2, 2026, 11:38 PM MT: no
+   * going ends in sight). At the last tick he is drawn, the tick before the warning ends, he does
+   * all that is left of his way, whatever the camera did.
+   * PICK (game-plan/ENEMIES-elites.md l.19, "off the nearest edge", says not how far off): his middle ends a
+   * body's width past the edge, so the whole of him is out with half a body to spare.
+   * PICK (ENEMIES-elites.md l.19 gives no speed): where the Run class would not bring him off by the end of
+   * the warning, he goes as fast as brings him off at that end, counted again at each tick, and never slower
+   * than Run. The count takes the edge to go on away from him as it went in this tick (the zoom's ease, a
+   * rider who rides after him), so that he keeps ahead of it at an even pace and is not left to do the whole
+   * of it at the end; what the count still misses he does in his last tick.
+   */
+  private stepGoing(g: Going, state: State, now: number): void {
+    const v = state.view;
+    const by = this.goingBy;
+    const dt = stepSeconds();
+    // The seconds he has gone by a tick: none in the halt.
+    const gone = (tick: number): number => Math.max(0, (tick - g.born) * dt - by.haltS);
+    const last = g.end - 1;
+    const fromX = g.x;
+    const fromY = g.y;
+    const goes = gone(now) - gone(g.at);
+    // The edge he goes to, along his way, as the view stands at this tick and as it stood at the tick before;
+    // how fast it went away from him between the two, in L a second (0 where it came nearer or stood).
+    const edge = g.dx !== 0 ? g.dx * v.x + v.w / 2 : g.dy * v.y + v.h / 2;
+    const b = this.viewBefore;
+    const edgeBefore = b === null ? edge : g.dx !== 0 ? g.dx * b.x + b.w / 2 : g.dy * b.y + b.h / 2;
+    const away = Math.max(0, (edge - edgeBefore) / dt);
+    // How far his middle is from a body's width past that edge.
+    const left = edge - (g.dx !== 0 ? g.dx * g.x : g.dy * g.y) + 2 * g.radius;
+    if (left > 0) {
+      let step = 0;
+      if (now >= last) step = left;
+      else if (goes > 0) step = Math.min(left, Math.max(by.speedLs, left / (gone(last) - gone(g.at)) + away) * goes);
+      g.x += g.dx * step;
+      g.y += g.dy * step;
+    }
+    // Shown at the tick before too: between the two. Else (ticks the scene was not shown) where he is.
+    const next = g.at === now - 1;
+    g.px = next ? fromX : g.x;
+    g.py = next ? fromY : g.y;
+    g.at = now;
   }
 
   private bigHit(state: State, enemyId: number, slot: number, crit: boolean, smite: boolean): boolean {
@@ -542,6 +595,24 @@ export class SceneModel {
     ground.x2 = cam.w + 2 * reach;
     ground.y2 = cam.h + 2 * reach;
 
+    // The solid props near the view (the window the field keeps: src/sim/contract/README.md, "The solids"):
+    // on the ground, under every mark of a danger, which they never hide (game-plan/BALANCE-feel.md l.326:
+    // they "never block shots, danger marks, player weapons, or flyers"). They do not move: no place between two ticks.
+    // PICK, game-plan/BALANCE-feel.md l.316-326: a solid is drawn flat, under every ground body too, and no body
+    // is ever hidden behind one; the plan says what a solid stops, not what it covers, and a flat foot is the
+    // reading that hides nothing until the painted props come with their own height.
+    for (const so of solidsOf(state)) {
+      const sh = so.shape;
+      const half = sh.kind === 'capsule' ? Math.hypot(sh.hx, sh.hy) : 0;
+      if (!seen(sh.x, sh.y, half + sh.r)) continue;
+      const it = this.item('solid', so.id, sh.x, sh.y, sh.r);
+      it.look = so.class;
+      if (sh.kind === 'capsule') {
+        it.x2 = sh.hx;
+        it.y2 = sh.hy;
+      }
+    }
+
     for (const p of state.field.props) {
       if (!seen(p.pos.x, p.pos.y, p.radius)) continue;
       this.item('prop', p.id, p.pos.x, p.pos.y, p.radius).look = propLook(p.kind);
@@ -588,12 +659,15 @@ export class SceneModel {
       if (c.touched) it.flags |= FLAG.set;
     }
 
-    // The elites going off, under the living bodies: each stands for the halt, then goes straight to his edge.
+    // The elites going off, under the living bodies: each stands for the halt, then goes straight to his edge,
+    // between his place of the tick before and his place of this one.
+    // One whose way is done in this picture (his middle a body's width past the edge, and past what a shake
+    // can bring in) is not listed.
     for (const g of this.goings) {
-      const moved = Math.min(g.far, Math.max(0, ((now - g.born + a) * stepSeconds() - this.goingBy.haltS) * g.speedLs));
-      if (moved >= g.far) continue;
-      const x = g.x + g.dx * moved;
-      const y = g.y + g.dy * moved;
+      const x = lerp(g.px, g.x, a);
+      const y = lerp(g.py, g.y, a);
+      const past = g.dx !== 0 ? g.dx * (x - cam.x) - halfW : g.dy * (y - cam.y) - halfH;
+      if (past >= 2 * g.radius + reach - GOING.slackL) continue;
       if (!seen(x, y, g.radius)) continue;
       const it = this.item('enemy', g.id, x, y, g.radius);
       it.look = bodyLook(g.body).id;
