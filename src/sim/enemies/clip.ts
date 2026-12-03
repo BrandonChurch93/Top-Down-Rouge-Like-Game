@@ -10,9 +10,10 @@ import type { Enemy, State, Vec } from '../contract/index';
  * The arena edge: the wall of a locked ring (ENEMIES-bosses.md l.84: "Ours is a solid wall"), while the fight
  * is not dead: the body's centre stays within the ring's radius less its own radius of the ring's centre (the
  * rider's hold and the boss's own read the wall the same way).
- * A body that stands outside the wall already (a helper comes in on the wall itself) may be pushed inward, as
- * far as the wall on the far side or, on a line that passes the legal ground by, as far as its nearest point;
- * a push that takes it farther out gives nothing.
+ * PICK (BALANCE-build.md l.112 clips at the edge and names no body that stands outside it already; a helper
+ * comes in on the wall itself): such a body may be pushed inward, as far as the wall on the far side or, on a
+ * line that passes the legal ground by, as far as its nearest point; a push that takes it farther out gives
+ * nothing.
  * Terrain: the state holds no wall and no pillar (the first level is an Open Field: BALANCE-feel.md l.296;
  * the pillars of the Walled Courtyard, l.305, are not built), so there is none to clip at yet.
  */

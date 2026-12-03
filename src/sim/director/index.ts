@@ -35,6 +35,11 @@ interface Pending extends JsonObject {
   d: number;
   /** The ids of the hazards that mark its warning on the ground. */
   marks: number[];
+  /** The view's rectangle as it stood at the warning's start (the stampede's lane entered it then). */
+  vx: number;
+  vy: number;
+  vw: number;
+  vh: number;
 }
 
 /** What an elite left with, beside its health (ENEMIES-bosses.md l.71): its timers, and where it stood in the view. */
@@ -133,18 +138,60 @@ function edgePoint(state: State, angle: number, out: number): Vec {
 }
 
 /**
- * The place on the spawn edge nearest a place given from the view's centre: through the nearer pair of edges,
- * the whole body `out` past it.
+ * The four edges of the screen in the order the player sees a clock's hand pass them: the lesser y is up on
+ * the screen (the rider's camera, work/CAMERA.md), so from the top the hand goes to the right (the greater x),
+ * the bottom (the greater y), the left, and the top again.
  */
-function nearestEdge(state: State, rx: number, ry: number, out: number): Vec {
+export const EDGES_CLOCKWISE = ['top', 'right', 'bottom', 'left'] as const;
+export type ScreenEdge = (typeof EDGES_CLOCKWISE)[number];
+
+/**
+ * The screen edge nearest a place given from the view's centre: the one with the least ground left to it; a
+ * place level with the middle goes by the way the rider faces.
+ */
+export function nearestEdge(state: State, rx: number, ry: number): ScreenEdge {
   const hx = state.view.w / 2;
   const hy = state.view.h / 2;
-  const cx = Math.min(Math.max(rx, -hx - out), hx + out);
-  const cy = Math.min(Math.max(ry, -hy - out), hy + out);
-  const right = rx > 0 || (rx === 0 && state.rider.facing > 0);
-  // Inside the view the nearer edge is the one with less ground left to it.
-  if (hx - Math.abs(rx) <= hy - Math.abs(ry)) return { x: state.view.x + (right ? hx + out : -hx - out), y: state.view.y + cy };
-  return { x: state.view.x + cx, y: state.view.y + (ry > 0 ? hy + out : -hy - out) };
+  if (hx - Math.abs(rx) <= hy - Math.abs(ry)) return rx > 0 || (rx === 0 && state.rider.facing > 0) ? 'right' : 'left';
+  return ry > 0 ? 'bottom' : 'top';
+}
+
+/** The place on an edge nearest a place given from the view's centre, the whole body `out` past the edge. */
+export function placeOnEdge(state: State, edge: ScreenEdge, rx: number, ry: number, out: number): Vec {
+  const hx = state.view.w / 2 + out;
+  const hy = state.view.h / 2 + out;
+  const cx = Math.min(Math.max(rx, -hx), hx);
+  const cy = Math.min(Math.max(ry, -hy), hy);
+  if (edge === 'right' || edge === 'left') return { x: state.view.x + (edge === 'right' ? hx : -hx), y: state.view.y + cy };
+  return { x: state.view.x + cx, y: state.view.y + (edge === 'bottom' ? hy : -hy) };
+}
+
+/**
+ * Where a held elite comes back in (ENEMIES-bosses.md l.71): "through the screen edge nearest where it left
+ * ... If that edge is blocked, it enters from the next clear edge going clockwise", clockwise as the player
+ * sees it (the manager's word of Dec 2, 2026, 9:39 PM MT, point 8 (a)).
+ * PICK (l.71 names the edge, no place on it): on the edge it takes, the place nearest where it left. An edge
+ * is blocked when that place is (`blocked` says so of a place). With all four blocked it takes the nearest
+ * edge as if clear: all five elites of a level stay scheduled (l.71), so none is dropped.
+ */
+export function returnPlace(state: State, rx: number, ry: number, out: number, blocked: (place: Vec) => boolean): { edge: ScreenEdge; place: Vec } {
+  const first = EDGES_CLOCKWISE.indexOf(nearestEdge(state, rx, ry));
+  for (let turn = 0; turn < EDGES_CLOCKWISE.length; turn++) {
+    const edge = EDGES_CLOCKWISE[(first + turn) % EDGES_CLOCKWISE.length]!;
+    const place = placeOnEdge(state, edge, rx, ry, out);
+    if (!blocked(place)) return { edge, place };
+  }
+  const edge = EDGES_CLOCKWISE[first]!;
+  return { edge, place: placeOnEdge(state, edge, rx, ry, out) };
+}
+
+/**
+ * Whether a place on the spawn edge is blocked for a body of this radius. The state of the Open Field holds
+ * no solid yet (no wall, no pillar, no solid prop: the contract's next revision brings them), so no edge is
+ * blocked today; the reading of the solids goes here.
+ */
+function edgeBlocked(_state: State, _place: Vec, _radius: number): boolean {
+  return false;
 }
 
 /** Drop the events that wait for their landing, and their marks with them. */
@@ -159,6 +206,59 @@ function dropPending(state: State): void {
 /** How far from the view's centre a place must lie for a body of this radius to be off screen in every bearing. */
 function reachOf(state: State, ctx: Ctx, r: number): number {
   return Math.sqrt(state.view.w * state.view.w + state.view.h * state.view.h) / 2 + ctx.data.number('spawn_ring_margin_L') + r;
+}
+
+/**
+ * The radius a ring event lands at, round the rider: off the screen wherever the rider stands in the view,
+ * so the reach from the view's centre and the rider's offset from that centre (BALANCE.md l.340: "Nothing
+ * spawns inside the screen except event landings", and a ring shows no landing ring).
+ */
+function ringReach(state: State, ctx: Ctx, r: number): number {
+  return reachOf(state, ctx, r) + hypot(state.rider.pos.x - state.view.x, state.rider.pos.y - state.view.y);
+}
+
+/** How the head row of a stampede is laid over the lane's width: the offsets of its bodies from the lane's middle line. */
+function stampedeColumns(r: number): number[] {
+  const width = stampedeLaneWidthL();
+  const columns = Math.max(1, Math.floor(width / (2 * r)));
+  const sides: number[] = [];
+  for (let i = 0; i < columns; i++) sides.push((i + 1 / 2) * (width / columns) - width / 2);
+  return sides;
+}
+
+/**
+ * Where the head row of a stampede stands at the tell's end (BALANCE-feel.md l.114: the tell, then the screen
+ * at the Sprint; l.398, the spawn rule): the place along the lane, counted from the lane's point `p` in the
+ * lane's heading (`dir`, a unit vector), at which the row stands just off a view: the last place before any
+ * of its bodies (at the offsets `sides` across the lane) would come nearer than `out` to the view's edge.
+ * Null when no body of the row would cross the view grown by `out`: the lane does not cross that view.
+ */
+export function laneEntry(view: { x: number; y: number; w: number; h: number }, p: Vec, dir: Vec, sides: readonly number[], out: number): number | null {
+  const hx = view.w / 2 + out;
+  const hy = view.h / 2 + out;
+  let first: number | null = null;
+  for (const side of sides) {
+    // The body's own line: from the lane's point, `side` to the left of the heading, then along it.
+    const ox = p.x - dir.y * side - view.x;
+    const oy = p.y + dir.x * side - view.y;
+    let enter = -Infinity;
+    let leave = Infinity;
+    let misses = false;
+    const axes: [number, number, number][] = [[ox, dir.x, hx], [oy, dir.y, hy]];
+    for (const [o, d, h] of axes) {
+      if (d === 0) {
+        if (Math.abs(o) >= h) misses = true;
+        continue;
+      }
+      const a = (-h - o) / d;
+      const b = (h - o) / d;
+      enter = Math.max(enter, Math.min(a, b));
+      leave = Math.min(leave, Math.max(a, b));
+    }
+    if (misses || !(enter < leave)) continue;
+    if (first === null || enter < first) first = enter;
+  }
+  return first;
 }
 
 /** Where the bodies of an ambush land: round the place the rider stood at the warning. */
@@ -242,7 +342,8 @@ function markEvent(state: State, ctx: Ctx, p: Pending): void {
     const half = reach + Math.sqrt(dx * dx + dy * dy);
     mark('Stampede lane', { kind: 'capsule', x0: p.x - cx * half, y0: p.y - cy * half, x1: p.x + cx * half, y1: p.y + cy * half, r: stampedeLaneWidthL() / 2 }, { dir: p.angle });
   } else if (p.kind === 'ring') {
-    mark('Ring', ringMark(state, r, reach), { gapDir: p.angle, gapL: data.number('ev_ring_gap_L'), landR: reach });
+    const landR = ringReach(state, ctx, r);
+    mark('Ring', ringMark(state, r, landR), { gapDir: p.angle, gapL: data.number('ev_ring_gap_L'), landR });
   } else {
     for (let i = 0; i < p.size; i++) {
       const at = ambushPlace(p, i);
@@ -299,6 +400,7 @@ function runEvents(state: State, ctx: Ctx, level: LevelData): void {
       // PICK (BALANCE.md l.327, "a group lands near the knight"): the plan gives no distance; the places lie on
       // a circle round where the rider stood at the warning, as far as he rides in the warning's time.
       d: data.number('ev_ambush_warn_s') * state.build.derived.mountSpeed, marks: [],
+      vx: state.view.x, vy: state.view.y, vw: state.view.w, vh: state.view.h,
     };
     markEvent(state, ctx, pending);
     own.pending.push(pending);
@@ -313,9 +415,11 @@ function runEvents(state: State, ctx: Ctx, level: LevelData): void {
     if (p.kind !== 'ring') continue;
     for (const h of state.hazards) {
       if (!p.marks.includes(h.id) || h.shape.kind !== 'ring') continue;
-      const landR = h.own['landR'];
+      // Where the ring lands goes with him too: the reach from the view's centre and his offset from it.
       const band = (h.shape.rOuter - h.shape.rInner) / 2;
-      if (typeof landR === 'number') h.shape = ringMark(state, band, landR);
+      const landR = ringReach(state, ctx, band);
+      h.own['landR'] = landR;
+      h.shape = ringMark(state, band, landR);
     }
   }
   const landing = own.pending.filter((p) => p.at <= tick);
@@ -330,9 +434,24 @@ function land(state: State, ctx: Ctx, p: Pending): void {
   const room = Math.max(0, state.meta.capRow.event - bodies(state).length);
   const size = Math.min(p.size, room);
   const r = bodyRadius(data, p.hpClass, 'event');
-  const reach = reachOf(state, ctx, r);
   const cx = cos(p.angle);
   const cy = sin(p.angle);
+  // The stampede's head row (BALANCE-feel.md l.114, l.398): at the tell's end it stands just off the screen
+  // where the lane enters it, the whole of every body spawn_ring_margin_L past the edge.
+  // PICK (the lead's, Dec 2, 2026, 10:47 PM MT, on the manager's ruling 4 of 10:43 PM MT: "A lane that no
+  // longer crosses the view at the tell's end is your pick"): the lane stays where it was marked, and the
+  // head row starts where the lane entered the view as it stood at the warning's start (the mark is the
+  // promise; a rider who has left the lane has dodged it). The lane crosses a view when a body of its head
+  // row would cross that view grown by the spawn margin and the body's radius.
+  const sides = p.kind === 'stampede' ? stampedeColumns(r) : [];
+  const out = data.number('spawn_ring_margin_L') + r;
+  const lane = { x: cx, y: cy };
+  const head = p.kind !== 'stampede' ? 0
+    : laneEntry(state.view, p, lane, sides, out)
+      ?? laneEntry({ x: p.vx, y: p.vy, w: p.vw, h: p.vh }, p, lane, sides, out)
+      ?? 0 - reachOf(state, ctx, r) - hypot(p.x - state.view.x, p.y - state.view.y);
+  // A ring lands round the rider and off the screen wherever he stands in the view.
+  const reach = ringReach(state, ctx, r);
   // The ring's gap stays open as it closes (BALANCE.md l.326): the enemies keep its bodies out of the gap's
   // lane. A stand-in (SpawnRequest holds no such word): they read the landing tick and the bearing here.
   if (p.kind === 'ring') ownOf(state).gap = { tick: state.clock.tick, x: cx, y: cy };
@@ -341,11 +460,9 @@ function land(state: State, ctx: Ctx, p: Pending): void {
     if (p.kind === 'stampede') {
       // Rows of bodies off screen behind the lane's entry, side by side over the lane's width, heading down
       // the lane through the place the rider stood at the warning. No draw: the rows are laid in order.
-      const width = stampedeLaneWidthL();
-      const columns = Math.max(1, Math.floor(width / (2 * r)));
-      const side = ((i % columns) + 1 / 2) * (width / columns) - width / 2;
-      const back = reach + hypot(p.x - state.view.x, p.y - state.view.y) + Math.floor(i / columns) * 2 * r;
-      pos = { x: p.x - cx * back - cy * side, y: p.y - cy * back + cx * side };
+      const side = sides[i % sides.length]!;
+      const along = head - Math.floor(i / sides.length) * 2 * r;
+      pos = { x: p.x + cx * along - cy * side, y: p.y + cy * along + cx * side };
     } else if (p.kind === 'ring') {
       // A circle round the rider, off screen, with the gap of ev_ring_gap_L left open at the drawn bearing.
       const gap = data.number('ev_ring_gap_L') / reach;
@@ -469,8 +586,10 @@ export const director: DirectorModule = {
       makeRoom(state, ctx);
       const base = baseHp(data, def.hpClass, def.form);
       const radius = bodyRadius(data, def.hpClass, def.form);
-      // Through the screen edge nearest where it left (ENEMIES-bosses.md l.71); the open field has no blocked edge.
-      const place = kept ? nearestEdge(state, kept.rx, kept.ry, data.number('spawn_ring_margin_L') + radius) : spawnPlace(state, ctx, radius);
+      // Through the screen edge nearest where it left, or the next clear one clockwise (ENEMIES-bosses.md l.71).
+      const place = kept
+        ? returnPlace(state, kept.rx, kept.ry, data.number('spawn_ring_margin_L') + radius, (at) => edgeBlocked(state, at, radius)).place
+        : spawnPlace(state, ctx, radius);
       const e = request(state, ctx, held.body, def.form, place, held.slot, held.hp, held.maxHp / base);
       // A stand-in (SpawnRequest holds no timers): the timers the body left with are handed back in its own
       // bag, as the enemies wrote them; the director does not read them.
@@ -490,6 +609,9 @@ export const director: DirectorModule = {
 
   withdrawElites(state: State, ctx: Ctx): void {
     // LR4: an elite alive at a warning withdraws with its health, in arrival order, and drops no chest.
+    // PICK (ENEMIES-bosses.md l.71, "withdraws off the screen with an edge cue", gives no time for the way
+    // off): the body is taken out on the warning's tick, as the field's clearing takes the others; the cue is
+    // the screen's, from the event eliteWithdrawn and the place the body stood (state.departed).
     const own = ownOf(state);
     for (const x of own.elites) {
       const e = enemyById(state, x.id);
