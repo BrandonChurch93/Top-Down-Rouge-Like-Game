@@ -1,0 +1,29 @@
+need	plan_file	heading_starts
+knight	BALANCE.md	2. The knight's starting numbers
+knight	GAME-PLAN-systems.md	3. The knight
+weapons	BALANCE.md	3. Weapons and relics as damage budgets
+weapons	GAME-PLAN-systems.md	4. Weapons
+weapons	BALANCE-weapons.md	Rules shared by every weapon
+weapons	BALANCE-weapons.md	Weapon 
+weapons	GAME-PLAN-catalogue.md	Weapons
+weapons	GAME-PLAN-catalogue.md	Armoury and build IDs
+levelUpCards	GAME-PLAN-systems.md	5. Experience and level-up cards
+levelUpCards	GAME-PLAN-exact-rules.md	B. Level-up hands
+levelUpCards	GAME-PLAN-exact-rules.md	C. Card tools
+enemies	BALANCE.md	4. Enemy numbers
+enemies	ENEMIES-behaviours.md	Rules every enemy follows
+enemies	ENEMIES-behaviours.md	The twelve behaviours and their attack cards
+scaling	BALANCE.md	5. Scaling
+spawnDirector	BALANCE.md	6. The spawn director
+experience	BALANCE.md	7. Experience
+chest	GAME-PLAN-systems.md	6. Chests, evolutions and fusions
+chest	GAME-PLAN-exact-rules.md	D. Chests and transformations
+gold	BALANCE.md	8. Gold
+gold	GAME-PLAN-systems.md	10. Gold and what it buys
+results	SCREENS-run.md	Screen 13: Victory
+results	SCREENS-run.md	Screen 14: Defeat
+results	GAME-PLAN-exact-rules.md	F. Boss boundaries and the end of a level
+results	GAME-PLAN-exact-rules.md	G. Death, revive and voluntary exits
+bossRules	ENEMIES-bosses.md	1. The rules of a boss fight
+bossRules	ENEMIES-bosses.md	2. The six boss roles
+bossRules	ENEMIES-bosses.md	3. The giants

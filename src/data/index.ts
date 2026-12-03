@@ -5,6 +5,7 @@ import settingsJson from './settings.json';
 import textJson from './text.json';
 import soundJson from './sound.json';
 import firstRunJson from './first-run.json';
+import rostersJson from './rosters.json';
 import manifestJson from './MANIFEST.json';
 
 export type SettingKind =
@@ -3445,8 +3446,18 @@ export type MusicId =
 export const soundCues = soundJson.cues as unknown as Record<SoundCueId, Record<string, string | number | null>>;
 export const musicList = soundJson.music as unknown as Record<MusicId, Record<string, string | number | null>>;
 
-/** What the first playable run needs, read from the plan's tables. */
-export const firstRun = firstRunJson as unknown as Record<string, unknown>;
+/** A cell of a plan table: the plan's own text, and the value where the whole cell is one. */
+export interface PlanCell { raw: string; kind?: string; value?: unknown; unit?: string }
+export interface PlanTable { file: string; heading: string; header: string[]; rows: Record<string, PlanCell>[] }
+/** One need of the first playable run: where it stands in the plan, the settings named there, its tables. */
+export interface FirstRunNeed { where: { file: string; heading: string }[]; settings: SettingName[]; tables: PlanTable[]; [more: string]: unknown }
+export interface RosterField { raw: string; level?: number; times?: number; note?: string; classes?: Record<string, { class: string; note?: string }> }
+export interface RosterBody { number: number; name: string; note?: string; fields: Record<string, RosterField>; lines: Record<string, { raw: string; note?: string }> }
+export interface RosterLand { number: number; name: string; code: string; bodies: RosterBody[] }
+/** What the first playable run needs, read from the plan by heading (pipeline/first-run.where.tsv). */
+export const firstRun = firstRunJson as unknown as Record<string, FirstRunNeed>;
+/** The regular enemies and named elites of every land. */
+export const rosters = (rostersJson as unknown as { lands: RosterLand[] }).lands;
 
 /** The hash of the whole data set. A replay file names it. */
 export const DATA_SET_HASH: string = manifestJson.dataSetHash;

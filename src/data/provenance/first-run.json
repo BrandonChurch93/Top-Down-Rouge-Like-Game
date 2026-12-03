@@ -1,1 +1,1600 @@
-{}
+{
+  "bossRules": {
+    "sections": [
+      {
+        "endLine": 232,
+        "file": "game-plan/ENEMIES-bosses.md",
+        "heading": "1. The rules of a boss fight",
+        "line": 51
+      },
+      {
+        "endLine": 596,
+        "file": "game-plan/ENEMIES-bosses.md",
+        "heading": "2. The six boss roles",
+        "line": 233
+      },
+      {
+        "endLine": 665,
+        "file": "game-plan/ENEMIES-bosses.md",
+        "heading": "3. The giants",
+        "line": 597
+      }
+    ],
+    "tables": [
+      {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "headerLine": 137,
+        "rowLines": [
+          139
+        ]
+      },
+      {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "headerLine": 605,
+        "rowLines": [
+          607,
+          608,
+          609,
+          610
+        ]
+      }
+    ]
+  },
+  "chest": {
+    "sections": [
+      {
+        "endLine": 312,
+        "file": "game-plan/GAME-PLAN-systems.md",
+        "heading": "6. Chests, evolutions and fusions",
+        "line": 274
+      },
+      {
+        "endLine": 64,
+        "file": "game-plan/GAME-PLAN-exact-rules.md",
+        "heading": "D. Chests and transformations",
+        "line": 45
+      }
+    ],
+    "tables": []
+  },
+  "enemies": {
+    "sections": [
+      {
+        "endLine": 233,
+        "file": "game-plan/BALANCE.md",
+        "heading": "4. Enemy numbers",
+        "line": 166
+      },
+      {
+        "endLine": 69,
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "heading": "Rules every enemy follows",
+        "line": 11
+      },
+      {
+        "endLine": 501,
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "heading": "The twelve behaviours and their attack cards",
+        "line": 70
+      }
+    ],
+    "tables": [
+      {
+        "file": "game-plan/BALANCE.md",
+        "headerLine": 170,
+        "rowLines": [
+          172,
+          173,
+          174,
+          175,
+          176,
+          177,
+          178
+        ]
+      },
+      {
+        "file": "game-plan/BALANCE.md",
+        "headerLine": 184,
+        "rowLines": [
+          186,
+          187,
+          188,
+          189,
+          190,
+          191,
+          192,
+          193,
+          194,
+          195,
+          196,
+          197
+        ]
+      },
+      {
+        "file": "game-plan/BALANCE.md",
+        "headerLine": 205,
+        "rowLines": [
+          207,
+          208,
+          209,
+          210,
+          211,
+          212,
+          213
+        ]
+      },
+      {
+        "file": "game-plan/BALANCE.md",
+        "headerLine": 215,
+        "rowLines": [
+          217,
+          218
+        ]
+      },
+      {
+        "file": "game-plan/BALANCE.md",
+        "headerLine": 228,
+        "rowLines": [
+          230,
+          231,
+          232
+        ]
+      },
+      {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "headerLine": 46,
+        "rowLines": [
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55
+        ]
+      },
+      {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "headerLine": 61,
+        "rowLines": [
+          63,
+          64,
+          65,
+          66,
+          67,
+          68
+        ]
+      }
+    ]
+  },
+  "experience": {
+    "sections": [
+      {
+        "endLine": 380,
+        "file": "game-plan/BALANCE.md",
+        "heading": "7. Experience",
+        "line": 346
+      }
+    ],
+    "tables": [
+      {
+        "file": "game-plan/BALANCE.md",
+        "headerLine": 348,
+        "rowLines": [
+          350,
+          351,
+          352,
+          353,
+          354,
+          355
+        ]
+      },
+      {
+        "file": "game-plan/BALANCE.md",
+        "headerLine": 359,
+        "rowLines": [
+          361
+        ]
+      },
+      {
+        "file": "game-plan/BALANCE.md",
+        "headerLine": 367,
+        "rowLines": [
+          369,
+          370,
+          371
+        ]
+      }
+    ]
+  },
+  "gold": {
+    "sections": [
+      {
+        "endLine": 462,
+        "file": "game-plan/BALANCE.md",
+        "heading": "8. Gold",
+        "line": 381
+      },
+      {
+        "endLine": 536,
+        "file": "game-plan/GAME-PLAN-systems.md",
+        "heading": "10. Gold and what it buys",
+        "line": 467
+      }
+    ],
+    "tables": [
+      {
+        "file": "game-plan/BALANCE.md",
+        "headerLine": 393,
+        "rowLines": [
+          395,
+          396,
+          397,
+          398,
+          399,
+          400,
+          401,
+          402,
+          403,
+          404,
+          405,
+          406,
+          407,
+          408,
+          409,
+          410
+        ]
+      },
+      {
+        "file": "game-plan/BALANCE.md",
+        "headerLine": 416,
+        "rowLines": [
+          418,
+          419,
+          420
+        ]
+      },
+      {
+        "file": "game-plan/BALANCE.md",
+        "headerLine": 424,
+        "rowLines": [
+          426,
+          427,
+          428,
+          429,
+          430,
+          431,
+          432,
+          433,
+          434,
+          435,
+          436
+        ]
+      },
+      {
+        "file": "game-plan/BALANCE.md",
+        "headerLine": 448,
+        "rowLines": [
+          450,
+          451,
+          452,
+          453,
+          454,
+          455
+        ]
+      }
+    ]
+  },
+  "knight": {
+    "sections": [
+      {
+        "endLine": 122,
+        "file": "game-plan/BALANCE.md",
+        "heading": "2. The knight's starting numbers",
+        "line": 65
+      },
+      {
+        "endLine": 135,
+        "file": "game-plan/GAME-PLAN-systems.md",
+        "heading": "3. The knight",
+        "line": 77
+      }
+    ],
+    "tables": [
+      {
+        "file": "game-plan/BALANCE.md",
+        "headerLine": 67,
+        "rowLines": [
+          69,
+          70,
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77
+        ]
+      },
+      {
+        "file": "game-plan/BALANCE.md",
+        "headerLine": 81,
+        "rowLines": [
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89,
+          90,
+          91
+        ]
+      },
+      {
+        "file": "game-plan/BALANCE.md",
+        "headerLine": 99,
+        "rowLines": [
+          101,
+          102,
+          103,
+          104,
+          105,
+          106,
+          107,
+          108,
+          109,
+          110,
+          111
+        ]
+      },
+      {
+        "file": "game-plan/BALANCE.md",
+        "headerLine": 115,
+        "rowLines": [
+          117,
+          118,
+          119
+        ]
+      },
+      {
+        "file": "game-plan/GAME-PLAN-systems.md",
+        "headerLine": 85,
+        "rowLines": [
+          87,
+          88,
+          89
+        ]
+      },
+      {
+        "file": "game-plan/GAME-PLAN-systems.md",
+        "headerLine": 120,
+        "rowLines": [
+          122,
+          123,
+          124,
+          125,
+          126,
+          127,
+          128,
+          129
+        ]
+      }
+    ]
+  },
+  "levelBosses": {
+    "cards": [
+      {
+        "endLine": 45,
+        "file": "game-plan/boss-cards/LA1-borderland-keep.md",
+        "heading": "Siege-Breaker Ogre (Breaker)",
+        "line": 18,
+        "tables": [
+          {
+            "file": "game-plan/boss-cards/LA1-borderland-keep.md",
+            "headerLine": 29,
+            "rowLines": [
+              31,
+              32,
+              33,
+              34
+            ]
+          }
+        ]
+      },
+      {
+        "endLine": 72,
+        "file": "game-plan/boss-cards/LA1-borderland-keep.md",
+        "heading": "Brigand Quarrelmaster (Marksman)",
+        "line": 46,
+        "tables": [
+          {
+            "file": "game-plan/boss-cards/LA1-borderland-keep.md",
+            "headerLine": 57,
+            "rowLines": [
+              59,
+              60,
+              61,
+              62
+            ]
+          }
+        ]
+      },
+      {
+        "endLine": 101,
+        "file": "game-plan/boss-cards/LA1-borderland-keep.md",
+        "heading": "Powder-Badger (Bombardier)",
+        "line": 73,
+        "tables": [
+          {
+            "file": "game-plan/boss-cards/LA1-borderland-keep.md",
+            "headerLine": 85,
+            "rowLines": [
+              87,
+              88,
+              89,
+              90
+            ]
+          }
+        ]
+      },
+      {
+        "endLine": 128,
+        "file": "game-plan/boss-cards/LA1-borderland-keep.md",
+        "heading": "Battlement Gargoyle (Skylord)",
+        "line": 102,
+        "tables": [
+          {
+            "file": "game-plan/boss-cards/LA1-borderland-keep.md",
+            "headerLine": 113,
+            "rowLines": [
+              115,
+              116,
+              117,
+              118
+            ]
+          }
+        ]
+      },
+      {
+        "endLine": 155,
+        "file": "game-plan/boss-cards/LA1-borderland-keep.md",
+        "heading": "Skull-Banner Warchief (Warlord)",
+        "line": 129,
+        "tables": [
+          {
+            "file": "game-plan/boss-cards/LA1-borderland-keep.md",
+            "headerLine": 140,
+            "rowLines": [
+              142,
+              143,
+              144,
+              145
+            ]
+          }
+        ]
+      },
+      {
+        "endLine": 184,
+        "file": "game-plan/boss-cards/LA1-borderland-keep.md",
+        "heading": "Fox Plunder-Rider (Runner)",
+        "line": 156,
+        "tables": [
+          {
+            "file": "game-plan/boss-cards/LA1-borderland-keep.md",
+            "headerLine": 167,
+            "rowLines": [
+              169,
+              170,
+              171,
+              172
+            ]
+          }
+        ]
+      },
+      {
+        "endLine": 197,
+        "file": "game-plan/boss-cards/LA1-borderland-keep.md",
+        "heading": "Giant Boar Raider (giant of the Swarmer)",
+        "line": 185,
+        "tables": []
+      },
+      {
+        "endLine": 210,
+        "file": "game-plan/boss-cards/LA1-borderland-keep.md",
+        "heading": "Giant Gargoyle Hound (giant of the Pack Flanker)",
+        "line": 198,
+        "tables": []
+      },
+      {
+        "endLine": 223,
+        "file": "game-plan/boss-cards/LA1-borderland-keep.md",
+        "heading": "Giant Battering Rammer (giant of the Telegraphed Charger)",
+        "line": 211,
+        "tables": []
+      }
+    ],
+    "giantNames": {
+      "file": "game-plan/ENEMIES-bosses.md",
+      "line": 908
+    },
+    "order": {
+      "file": "game-plan/ENEMIES-bosses.md",
+      "line": 912
+    },
+    "sections": [
+      {
+        "endLine": 924,
+        "file": "game-plan/ENEMIES-bosses.md",
+        "heading": "Order for Borderland Keep (land 1)",
+        "line": 906
+      },
+      {
+        "endLine": 700,
+        "file": "game-plan/ENEMIES-bosses.md",
+        "heading": "4.1 Borderland Keep (land 1)",
+        "line": 686
+      }
+    ],
+    "tables": [
+      {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "headerLine": 910,
+        "rowLines": [
+          912,
+          913,
+          914,
+          915,
+          916,
+          917,
+          918,
+          919,
+          920,
+          921
+        ]
+      },
+      {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "headerLine": 690,
+        "rowLines": [
+          692,
+          693,
+          694,
+          695,
+          696,
+          697
+        ]
+      }
+    ]
+  },
+  "levelEnemies": {
+    "bodies": [
+      {
+        "fields": 43,
+        "line": 42,
+        "lines": {
+          "Attack on this body": 45,
+          "Bestiary entry": 48,
+          "Land twist": 46,
+          "Look": 44,
+          "Tougher tier from level 6": 47
+        },
+        "name": "Boar Raider"
+      },
+      {
+        "fields": 51,
+        "line": 50,
+        "lines": {
+          "Attack on this body": 53,
+          "Bestiary entry": 56,
+          "Land twist": 54,
+          "Look": 52,
+          "Tougher tier from level 6": 55
+        },
+        "name": "Gargoyle Hound"
+      },
+      {
+        "fields": 127,
+        "line": 126,
+        "lines": {
+          "Attacks": 129,
+          "Bestiary entry": 132,
+          "Land twist": 130,
+          "Look": 128,
+          "Tougher tier from level 6": 131
+        },
+        "name": "Ironclad Captain"
+      }
+    ],
+    "land": {
+      "file": "game-plan/ENEMIES-rosters.md",
+      "line": 34
+    },
+    "sections": [
+      {
+        "endLine": 33,
+        "file": "game-plan/ENEMIES-rosters.md",
+        "heading": "Shared roster rules (PROPOSAL)",
+        "line": 15
+      },
+      {
+        "endLine": 29,
+        "file": "game-plan/ENEMIES-elites.md",
+        "heading": "Shared rules for all 16 named elites",
+        "line": 13
+      },
+      {
+        "endLine": 95,
+        "file": "game-plan/ENEMIES-elites.md",
+        "heading": "Land 1: Borderland Keep (LA1)",
+        "line": 30
+      }
+    ],
+    "tables": []
+  },
+  "levelUpCards": {
+    "sections": [
+      {
+        "endLine": 273,
+        "file": "game-plan/GAME-PLAN-systems.md",
+        "heading": "5. Experience and level-up cards",
+        "line": 233
+      },
+      {
+        "endLine": 30,
+        "file": "game-plan/GAME-PLAN-exact-rules.md",
+        "heading": "B. Level-up hands",
+        "line": 19
+      },
+      {
+        "endLine": 44,
+        "file": "game-plan/GAME-PLAN-exact-rules.md",
+        "heading": "C. Card tools",
+        "line": 31
+      }
+    ],
+    "tables": [
+      {
+        "file": "game-plan/GAME-PLAN-systems.md",
+        "headerLine": 255,
+        "rowLines": [
+          257,
+          258,
+          259,
+          260
+        ]
+      }
+    ]
+  },
+  "results": {
+    "sections": [
+      {
+        "endLine": 830,
+        "file": "game-plan/SCREENS-run.md",
+        "heading": "Screen 13: Victory (`UI11-2`)",
+        "line": 777
+      },
+      {
+        "endLine": 878,
+        "file": "game-plan/SCREENS-run.md",
+        "heading": "Screen 14: Defeat (`UI11-4`)",
+        "line": 831
+      },
+      {
+        "endLine": 90,
+        "file": "game-plan/GAME-PLAN-exact-rules.md",
+        "heading": "F. Boss boundaries and the end of a level",
+        "line": 77
+      },
+      {
+        "endLine": 116,
+        "file": "game-plan/GAME-PLAN-exact-rules.md",
+        "heading": "G. Death, revive and voluntary exits",
+        "line": 91
+      }
+    ],
+    "tables": [
+      {
+        "file": "game-plan/SCREENS-run.md",
+        "headerLine": 786,
+        "rowLines": [
+          788,
+          789,
+          790,
+          791,
+          792,
+          793,
+          794,
+          795,
+          796,
+          797
+        ]
+      },
+      {
+        "file": "game-plan/SCREENS-run.md",
+        "headerLine": 840,
+        "rowLines": [
+          842,
+          843,
+          844,
+          845,
+          846,
+          847,
+          848,
+          849,
+          850
+        ]
+      },
+      {
+        "file": "game-plan/GAME-PLAN-exact-rules.md",
+        "headerLine": 107,
+        "rowLines": [
+          109,
+          110,
+          111,
+          112,
+          113,
+          114,
+          115
+        ]
+      }
+    ]
+  },
+  "scaling": {
+    "sections": [
+      {
+        "endLine": 272,
+        "file": "game-plan/BALANCE.md",
+        "heading": "5. Scaling",
+        "line": 234
+      }
+    ],
+    "tables": [
+      {
+        "file": "game-plan/BALANCE.md",
+        "headerLine": 244,
+        "rowLines": [
+          246,
+          247,
+          248,
+          249,
+          250
+        ]
+      },
+      {
+        "file": "game-plan/BALANCE.md",
+        "headerLine": 256,
+        "rowLines": [
+          258,
+          259,
+          260,
+          261,
+          262,
+          263
+        ]
+      }
+    ]
+  },
+  "spawnDirector": {
+    "sections": [
+      {
+        "endLine": 345,
+        "file": "game-plan/BALANCE.md",
+        "heading": "6. The spawn director",
+        "line": 273
+      }
+    ],
+    "tables": [
+      {
+        "file": "game-plan/BALANCE.md",
+        "headerLine": 281,
+        "rowLines": [
+          283,
+          284,
+          285,
+          286,
+          287,
+          288,
+          289,
+          290,
+          291
+        ]
+      },
+      {
+        "file": "game-plan/BALANCE.md",
+        "headerLine": 297,
+        "rowLines": [
+          299,
+          300,
+          301
+        ]
+      },
+      {
+        "file": "game-plan/BALANCE.md",
+        "headerLine": 313,
+        "rowLines": [
+          315,
+          316,
+          317
+        ]
+      },
+      {
+        "file": "game-plan/BALANCE.md",
+        "headerLine": 323,
+        "rowLines": [
+          325,
+          326,
+          327,
+          328
+        ]
+      }
+    ]
+  },
+  "weapons": {
+    "sections": [
+      {
+        "endLine": 165,
+        "file": "game-plan/BALANCE.md",
+        "heading": "3. Weapons and relics as damage budgets",
+        "line": 123
+      },
+      {
+        "endLine": 232,
+        "file": "game-plan/GAME-PLAN-systems.md",
+        "heading": "4. Weapons",
+        "line": 136
+      },
+      {
+        "endLine": 143,
+        "file": "game-plan/BALANCE-weapons.md",
+        "heading": "Rules shared by every weapon",
+        "line": 42
+      },
+      {
+        "endLine": 188,
+        "file": "game-plan/BALANCE-weapons.md",
+        "heading": "Weapon 1. Greatsword",
+        "line": 144
+      },
+      {
+        "endLine": 237,
+        "file": "game-plan/BALANCE-weapons.md",
+        "heading": "Weapon 2. Knight's Lance",
+        "line": 189
+      },
+      {
+        "endLine": 282,
+        "file": "game-plan/BALANCE-weapons.md",
+        "heading": "Weapon 3. Spiked Flail",
+        "line": 238
+      },
+      {
+        "endLine": 328,
+        "file": "game-plan/BALANCE-weapons.md",
+        "heading": "Weapon 4. Longbow",
+        "line": 283
+      },
+      {
+        "endLine": 374,
+        "file": "game-plan/BALANCE-weapons.md",
+        "heading": "Weapon 5. Fireball",
+        "line": 329
+      },
+      {
+        "endLine": 421,
+        "file": "game-plan/BALANCE-weapons.md",
+        "heading": "Weapon 6. Cinder Hatchets",
+        "line": 375
+      },
+      {
+        "endLine": 466,
+        "file": "game-plan/BALANCE-weapons.md",
+        "heading": "Weapon 7. Pyre Nova",
+        "line": 422
+      },
+      {
+        "endLine": 510,
+        "file": "game-plan/BALANCE-weapons.md",
+        "heading": "Weapon 8. Frost Horn",
+        "line": 467
+      },
+      {
+        "endLine": 556,
+        "file": "game-plan/BALANCE-weapons.md",
+        "heading": "Weapon 9. Rime Glaive",
+        "line": 511
+      },
+      {
+        "endLine": 602,
+        "file": "game-plan/BALANCE-weapons.md",
+        "heading": "Weapon 10. Iron Bulwark",
+        "line": 557
+      },
+      {
+        "endLine": 653,
+        "file": "game-plan/BALANCE-weapons.md",
+        "heading": "Weapon 11. Iron Snares",
+        "line": 603
+      },
+      {
+        "endLine": 698,
+        "file": "game-plan/BALANCE-weapons.md",
+        "heading": "Weapon 12. Thunder Bell",
+        "line": 654
+      },
+      {
+        "endLine": 750,
+        "file": "game-plan/BALANCE-weapons.md",
+        "heading": "Weapon 13. Rune Stones",
+        "line": 699
+      },
+      {
+        "endLine": 798,
+        "file": "game-plan/BALANCE-weapons.md",
+        "heading": "Weapon 14. Storm Falcons",
+        "line": 751
+      },
+      {
+        "endLine": 842,
+        "file": "game-plan/BALANCE-weapons.md",
+        "heading": "Weapon 15. Censer",
+        "line": 799
+      },
+      {
+        "endLine": 887,
+        "file": "game-plan/BALANCE-weapons.md",
+        "heading": "Weapon 16. Saint's Ray",
+        "line": 843
+      },
+      {
+        "endLine": 936,
+        "file": "game-plan/BALANCE-weapons.md",
+        "heading": "Weapon 17. Blight Curse",
+        "line": 888
+      },
+      {
+        "endLine": 985,
+        "file": "game-plan/BALANCE-weapons.md",
+        "heading": "Weapon 18. Plague Mire",
+        "line": 937
+      },
+      {
+        "endLine": 29,
+        "file": "game-plan/GAME-PLAN-catalogue.md",
+        "heading": "Weapons",
+        "line": 11
+      },
+      {
+        "endLine": 205,
+        "file": "game-plan/GAME-PLAN-catalogue.md",
+        "heading": "Armoury and build IDs",
+        "line": 172
+      }
+    ],
+    "tables": [
+      {
+        "file": "game-plan/BALANCE.md",
+        "headerLine": 127,
+        "rowLines": [
+          129,
+          130,
+          131,
+          132,
+          133,
+          134,
+          135
+        ]
+      },
+      {
+        "file": "game-plan/BALANCE.md",
+        "headerLine": 145,
+        "rowLines": [
+          147,
+          148,
+          149,
+          150,
+          151,
+          152,
+          153,
+          154,
+          155,
+          156,
+          157,
+          158
+        ]
+      },
+      {
+        "file": "game-plan/GAME-PLAN-systems.md",
+        "headerLine": 142,
+        "rowLines": [
+          144,
+          145,
+          146,
+          147,
+          148,
+          149,
+          150,
+          151,
+          152,
+          153,
+          154,
+          155,
+          156,
+          157,
+          158,
+          159,
+          160,
+          161
+        ]
+      },
+      {
+        "file": "game-plan/GAME-PLAN-systems.md",
+        "headerLine": 171,
+        "rowLines": [
+          173,
+          174,
+          175,
+          176,
+          177,
+          178
+        ]
+      },
+      {
+        "file": "game-plan/GAME-PLAN-systems.md",
+        "headerLine": 199,
+        "rowLines": [
+          201,
+          202,
+          203,
+          204,
+          205,
+          206,
+          207,
+          208,
+          209,
+          210,
+          211,
+          212
+        ]
+      },
+      {
+        "file": "game-plan/GAME-PLAN-systems.md",
+        "headerLine": 221,
+        "rowLines": [
+          223,
+          224,
+          225,
+          226,
+          227,
+          228
+        ]
+      },
+      {
+        "file": "game-plan/BALANCE-weapons.md",
+        "headerLine": 48,
+        "rowLines": [
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58
+        ]
+      },
+      {
+        "file": "game-plan/BALANCE-weapons.md",
+        "headerLine": 122,
+        "rowLines": [
+          124,
+          125,
+          126,
+          127,
+          128,
+          129,
+          130,
+          131,
+          132,
+          133,
+          134,
+          135,
+          136,
+          137,
+          138,
+          139,
+          140,
+          141
+        ]
+      },
+      {
+        "file": "game-plan/BALANCE-weapons.md",
+        "headerLine": 150,
+        "rowLines": [
+          152,
+          153,
+          154,
+          155,
+          156,
+          157
+        ]
+      },
+      {
+        "file": "game-plan/BALANCE-weapons.md",
+        "headerLine": 178,
+        "rowLines": [
+          180,
+          181,
+          182,
+          183,
+          184,
+          185
+        ]
+      },
+      {
+        "file": "game-plan/BALANCE-weapons.md",
+        "headerLine": 195,
+        "rowLines": [
+          197,
+          198,
+          199,
+          200,
+          201,
+          202
+        ]
+      },
+      {
+        "file": "game-plan/BALANCE-weapons.md",
+        "headerLine": 227,
+        "rowLines": [
+          229,
+          230,
+          231,
+          232,
+          233,
+          234
+        ]
+      },
+      {
+        "file": "game-plan/BALANCE-weapons.md",
+        "headerLine": 244,
+        "rowLines": [
+          246,
+          247,
+          248,
+          249,
+          250,
+          251
+        ]
+      },
+      {
+        "file": "game-plan/BALANCE-weapons.md",
+        "headerLine": 272,
+        "rowLines": [
+          274,
+          275,
+          276,
+          277,
+          278,
+          279
+        ]
+      },
+      {
+        "file": "game-plan/BALANCE-weapons.md",
+        "headerLine": 289,
+        "rowLines": [
+          291,
+          292,
+          293,
+          294,
+          295,
+          296
+        ]
+      },
+      {
+        "file": "game-plan/BALANCE-weapons.md",
+        "headerLine": 318,
+        "rowLines": [
+          320,
+          321,
+          322,
+          323,
+          324,
+          325
+        ]
+      },
+      {
+        "file": "game-plan/BALANCE-weapons.md",
+        "headerLine": 335,
+        "rowLines": [
+          337,
+          338,
+          339,
+          340,
+          341,
+          342
+        ]
+      },
+      {
+        "file": "game-plan/BALANCE-weapons.md",
+        "headerLine": 364,
+        "rowLines": [
+          366,
+          367,
+          368,
+          369,
+          370,
+          371
+        ]
+      },
+      {
+        "file": "game-plan/BALANCE-weapons.md",
+        "headerLine": 381,
+        "rowLines": [
+          383,
+          384,
+          385,
+          386,
+          387,
+          388
+        ]
+      },
+      {
+        "file": "game-plan/BALANCE-weapons.md",
+        "headerLine": 411,
+        "rowLines": [
+          413,
+          414,
+          415,
+          416,
+          417,
+          418
+        ]
+      },
+      {
+        "file": "game-plan/BALANCE-weapons.md",
+        "headerLine": 428,
+        "rowLines": [
+          430,
+          431,
+          432,
+          433,
+          434,
+          435
+        ]
+      },
+      {
+        "file": "game-plan/BALANCE-weapons.md",
+        "headerLine": 456,
+        "rowLines": [
+          458,
+          459,
+          460,
+          461,
+          462,
+          463
+        ]
+      },
+      {
+        "file": "game-plan/BALANCE-weapons.md",
+        "headerLine": 473,
+        "rowLines": [
+          475,
+          476,
+          477,
+          478,
+          479,
+          480
+        ]
+      },
+      {
+        "file": "game-plan/BALANCE-weapons.md",
+        "headerLine": 500,
+        "rowLines": [
+          502,
+          503,
+          504,
+          505,
+          506,
+          507
+        ]
+      },
+      {
+        "file": "game-plan/BALANCE-weapons.md",
+        "headerLine": 517,
+        "rowLines": [
+          519,
+          520,
+          521,
+          522,
+          523,
+          524
+        ]
+      },
+      {
+        "file": "game-plan/BALANCE-weapons.md",
+        "headerLine": 545,
+        "rowLines": [
+          547,
+          548,
+          549,
+          550,
+          551,
+          552
+        ]
+      },
+      {
+        "file": "game-plan/BALANCE-weapons.md",
+        "headerLine": 563,
+        "rowLines": [
+          565,
+          566,
+          567,
+          568,
+          569,
+          570
+        ]
+      },
+      {
+        "file": "game-plan/BALANCE-weapons.md",
+        "headerLine": 592,
+        "rowLines": [
+          594,
+          595,
+          596,
+          597,
+          598,
+          599
+        ]
+      },
+      {
+        "file": "game-plan/BALANCE-weapons.md",
+        "headerLine": 609,
+        "rowLines": [
+          611,
+          612,
+          613,
+          614,
+          615,
+          616
+        ]
+      },
+      {
+        "file": "game-plan/BALANCE-weapons.md",
+        "headerLine": 643,
+        "rowLines": [
+          645,
+          646,
+          647,
+          648,
+          649,
+          650
+        ]
+      },
+      {
+        "file": "game-plan/BALANCE-weapons.md",
+        "headerLine": 660,
+        "rowLines": [
+          662,
+          663,
+          664,
+          665,
+          666,
+          667
+        ]
+      },
+      {
+        "file": "game-plan/BALANCE-weapons.md",
+        "headerLine": 688,
+        "rowLines": [
+          690,
+          691,
+          692,
+          693,
+          694,
+          695
+        ]
+      },
+      {
+        "file": "game-plan/BALANCE-weapons.md",
+        "headerLine": 705,
+        "rowLines": [
+          707,
+          708,
+          709,
+          710,
+          711,
+          712
+        ]
+      },
+      {
+        "file": "game-plan/BALANCE-weapons.md",
+        "headerLine": 740,
+        "rowLines": [
+          742,
+          743,
+          744,
+          745,
+          746,
+          747
+        ]
+      },
+      {
+        "file": "game-plan/BALANCE-weapons.md",
+        "headerLine": 757,
+        "rowLines": [
+          759,
+          760,
+          761,
+          762,
+          763,
+          764
+        ]
+      },
+      {
+        "file": "game-plan/BALANCE-weapons.md",
+        "headerLine": 788,
+        "rowLines": [
+          790,
+          791,
+          792,
+          793,
+          794,
+          795
+        ]
+      },
+      {
+        "file": "game-plan/BALANCE-weapons.md",
+        "headerLine": 805,
+        "rowLines": [
+          807,
+          808,
+          809,
+          810,
+          811,
+          812
+        ]
+      },
+      {
+        "file": "game-plan/BALANCE-weapons.md",
+        "headerLine": 832,
+        "rowLines": [
+          834,
+          835,
+          836,
+          837,
+          838,
+          839
+        ]
+      },
+      {
+        "file": "game-plan/BALANCE-weapons.md",
+        "headerLine": 849,
+        "rowLines": [
+          851,
+          852,
+          853,
+          854,
+          855,
+          856
+        ]
+      },
+      {
+        "file": "game-plan/BALANCE-weapons.md",
+        "headerLine": 877,
+        "rowLines": [
+          879,
+          880,
+          881,
+          882,
+          883,
+          884
+        ]
+      },
+      {
+        "file": "game-plan/BALANCE-weapons.md",
+        "headerLine": 894,
+        "rowLines": [
+          896,
+          897,
+          898,
+          899,
+          900,
+          901
+        ]
+      },
+      {
+        "file": "game-plan/BALANCE-weapons.md",
+        "headerLine": 926,
+        "rowLines": [
+          928,
+          929,
+          930,
+          931,
+          932,
+          933
+        ]
+      },
+      {
+        "file": "game-plan/BALANCE-weapons.md",
+        "headerLine": 943,
+        "rowLines": [
+          945,
+          946,
+          947,
+          948,
+          949,
+          950
+        ]
+      },
+      {
+        "file": "game-plan/BALANCE-weapons.md",
+        "headerLine": 974,
+        "rowLines": [
+          976,
+          977,
+          978,
+          979,
+          980,
+          981
+        ]
+      },
+      {
+        "file": "game-plan/GAME-PLAN-catalogue.md",
+        "headerLine": 15,
+        "rowLines": [
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28
+        ]
+      },
+      {
+        "file": "game-plan/GAME-PLAN-catalogue.md",
+        "headerLine": 176,
+        "rowLines": [
+          178,
+          179,
+          180,
+          181,
+          182,
+          183,
+          184,
+          185,
+          186,
+          187,
+          188,
+          189,
+          190,
+          191,
+          192,
+          193,
+          194,
+          195
+        ]
+      },
+      {
+        "file": "game-plan/GAME-PLAN-catalogue.md",
+        "headerLine": 197,
+        "rowLines": [
+          199,
+          200,
+          201,
+          202,
+          203,
+          204
+        ]
+      }
+    ]
+  }
+}

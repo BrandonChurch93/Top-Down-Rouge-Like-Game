@@ -98,7 +98,8 @@ export function buildData(root, opt = {}) {
   const planTables = readPlanTables(mds, planDir);
 
   // 6. What the first playable run needs, read from those tables by their headings.
-  const firstRun = readFirstRun(mds, planDir, settings, settingsProv);
+  const wherePath = 'pipeline/first-run.where.tsv';
+  const firstRun = readFirstRun(mds, planDir, settings, { path: wherePath, text: fs.readFileSync(path.join(root, wherePath), 'utf8') });
   for (const n of firstRun.notParsed) notParsed.push(n);
 
   // 7. The composed screen lists and the interface kit's list: JSON of the planning, carried as it stands.
@@ -147,6 +148,8 @@ export function buildData(root, opt = {}) {
   put('provenance/plan-tables.json', planTables.provenance);
   put('first-run.json', firstRun.values);
   put('provenance/first-run.json', firstRun.provenance);
+  put('rosters.json', firstRun.rosters.values);
+  put('provenance/rosters.json', firstRun.rosters.provenance);
   for (const [name, v] of Object.entries(ui)) put(`ui/${name}.json`, v);
   put('provenance/ui.json', uiProv);
   put('provenance/not-parsed.json', notParsed);
