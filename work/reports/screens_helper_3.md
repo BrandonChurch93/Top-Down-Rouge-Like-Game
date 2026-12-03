@@ -29,8 +29,10 @@ What it holds:
 SEEN:
 
 - The look page at a made-up 3 px a unit against the compose tool's own CSS of the same rows, wide: the
-  letters' boxes agree to the pixel on three rows measured (badge_gold, danger, ink_soft: left, top, right,
-  foot), one row one px narrower at the right on the pale ground; the shadows lie alike by eye.
+  letters' boxes agree to the pixel on the three rows measured (cyan, disabled, ink_good: left, top, right,
+  foot; cyan and disabled on both grounds, ink_good on the pale one alone, a dark ink not being told from
+  the dark ground), but for disabled on the pale ground, one px narrower at the right; the shadows of
+  badge_gold, cyan and danger lie alike by eye.
 - resume_panel panel, wide, against gallery/resume_panel/panel_computer.webp, after G's 1.2: the weapons'
   names (valign top, light) stand at rows 530 to 558 and 530 to 551, the proof's at 529 to 557 and 529 to
   550; with the line of 1 they stood three rows higher. They wear the shadow as the proof by eye.
