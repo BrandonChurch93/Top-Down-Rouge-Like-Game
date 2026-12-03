@@ -243,6 +243,76 @@ describe.each(CASES)('a beat at a joint of the $name\'s loop', (c) => {
   });
 });
 
+describe.each(CASES)('a beat that takes the $name under (Beat.under)', (c) => {
+  /** A beat at the first attack's joint, once, that takes the body under and brings it up at a place. */
+  function gone(toward: (f: F) => Vec) {
+    const was = { targetable: false, contact: false };
+    const seams: BeatSeams = {};
+    const f = fixture(c, seams);
+    seams.beat = (_state, _ctx, _fight, body, joint) => {
+      if (joint.next !== c.first || joint.last === 'B') return null;
+      was.targetable = body.targetable;
+      was.contact = body.contact;
+      // The test gives its touch a danger, so that the going under is seen to take it.
+      body.contact = true;
+      return beatOf(body, { marks: [], under: { toward: toward(f) } });
+    };
+    run(c, f, () => bag(f).phase === 'beat', 'the beat');
+    return { f, was, seams };
+  }
+  const middle = (f: F): Vec => ({ x: f.fight.ring!.x, y: f.fight.ring!.y });
+
+  it('through the beat\'s tell the body is no target and its touch deals nothing; at the tell\'s end it stands at the place, a target again, for the strike', () => {
+    const { f, was } = gone(middle);
+    expect(was.targetable).toBe(true);
+    const o = bag(f);
+    expect(o.inter!.under).toEqual({ ...middle(f), contact: true });
+    expect(JSON.parse(JSON.stringify(o.inter))).toEqual(o.inter);
+    const stood = { ...f.body.pos };
+    const tell = f.ctx.ticks(T.tell + extra(f));
+    for (let k = 0; k < tell - 1; k++) {
+      expect(f.body.targetable).toBe(false);
+      expect(f.body.contact).toBe(false);
+      tick(f);
+    }
+    expect(o.inter!.part).toBe('tell');
+    expect(f.body.targetable).toBe(false);
+    expect(f.body.pos).toEqual(stood);
+    tick(f);
+    expect(o.inter).toMatchObject({ part: 'strike', under: null });
+    expect(f.body.targetable).toBe(true);
+    expect(f.body.contact).toBe(true);
+    expect(f.body.pos).toEqual(middle(f));
+    // It came up there: it is not drawn riding the way between.
+    expect(f.body.vel).toEqual({ x: 0, y: 0 });
+  });
+
+  it('a place beyond the ring wall: it comes up inside the wall', () => {
+    const { f } = gone((g) => ({ x: g.fight.ring!.x + 2 * g.fight.ring!.r, y: g.fight.ring!.y }));
+    ticks(f, f.ctx.ticks(T.tell + extra(f)));
+    const ring = f.fight.ring!;
+    expect(f.body.targetable).toBe(true);
+    expect(far(f.body.pos, ring)).toBeCloseTo(ring.r - f.body.radius, 9);
+  });
+
+  it('a beat ended in its tell, and a Rise again in it, bring the body up where it went under', () => {
+    const ended = gone(middle);
+    const stood = { ...ended.f.body.pos };
+    ended.seams.beatTick = () => ({ openS: T.open, coins: 0, skip: 0, slowTo: null });
+    tick(ended.f);
+    expect(bag(ended.f).inter).toMatchObject({ part: 'stand', under: null });
+    expect(ended.f.body.targetable).toBe(true);
+    expect(ended.f.body.contact).toBe(true);
+    expect(ended.f.body.pos).toEqual(stood);
+
+    const again = gone(middle);
+    again.f.role.rest(again.f.state, again.f.ctx, again.f.fight, again.f.body, T.open);
+    expect(bag(again.f).inter).toBeNull();
+    expect(again.f.body.targetable).toBe(true);
+    expect(again.f.body.contact).toBe(true);
+  });
+});
+
 describe.each(CASES)('a hit on the $name told to its signature', (c) => {
   const END: BeatEnd = { openS: T.open, coins: 0, skip: 0, slowTo: null };
 
@@ -673,6 +743,145 @@ describe('the Warlord\'s own seams', () => {
     expect(f.calls.xp).toEqual([]);
     expect(f.calls.chests).toEqual([]);
   });
+
+  it('marksOf: at the lock of a Call to Arms the land\'s entry marks stand in the place of the kit\'s, one beyond the wall brought to it and one too near the rider left out; its trails stand in the bag while they run, the call\'s tell lasts no less than they do, and the guards step out at the land\'s marks', () => {
+    const asked: Vec[][] = [];
+    const seams: WarlordSeams = {};
+    const f = make(seams);
+    const ring = f.fight.ring!;
+    const clear = (f.kit as unknown as { call: { clearL: number } }).call.clearL;
+    // The trails run longer than the call's own tell: a stand-in of the test.
+    const trailS = kitCardNumber('W1', 'Tell', 'time_s') + extra(f) + T.tell;
+    const land = (): Vec[] => {
+      const rider = f.state.rider.pos;
+      const side = rider.x <= ring.x ? 1 : -1;
+      return [
+        { x: ring.x + (side * ring.r) / 2, y: ring.y },
+        { x: ring.x + side * 2 * ring.r, y: ring.y },
+        { x: rider.x + clear / 2, y: rider.y },
+      ];
+    };
+    seams.marksOf = (_s, _c, fight) => {
+      asked.push(warlordOwn(fight).marks.map((m) => ({ ...m })));
+      return { marks: land(), neutral: [NEUTRAL], trailS };
+    };
+    untilPhase(f, 'tell', 'call');
+    const o = own(f);
+    // It is asked once, after the kit's own marks are laid.
+    expect(asked).toHaveLength(1);
+    expect(asked[0]!.length).toBeGreaterThan(0);
+    const [inside, beyond] = land();
+    expect(o.marks).toHaveLength(2);
+    expect(o.marks[0]).toEqual(inside);
+    expect(far(o.marks[1]!, ring)).toBeCloseTo(ring.r, 9);
+    expect(o.marks[1]!.y).toBeCloseTo(beyond!.y, 9);
+    expect(o.marks.every((m) => far(m, f.state.rider.pos) >= clear)).toBe(true);
+    const began = f.state.clock.tick;
+    expect(o.trails).toEqual({ shapes: [NEUTRAL], from: began, until: began + f.ctx.ticks(trailS) });
+    expect(o.until - o.from).toBe(f.ctx.ticks(trailS));
+    expect(standing(f)).toHaveLength(0);
+    expect(JSON.parse(JSON.stringify(o))).toEqual(o);
+    const marks = o.marks.map((m) => ({ ...m }));
+    ticks(f, f.ctx.ticks(trailS) - 1);
+    expect(o.phase).toBe('tell');
+    expect(o.trails).not.toBeNull();
+    expect(f.calls.helpers).toHaveLength(0);
+    tick(f);
+    expect(o.phase).toBe('recovery');
+    expect(o.trails).toBeNull();
+    expect(f.calls.helpers.length).toBeGreaterThan(0);
+    expect(f.calls.helpers.every((h) => marks.some((m) => m.x === h.mark.x && m.y === h.mark.y))).toBe(true);
+  });
+
+  it('marksOf: trails shorter than the call\'s tell end before it, and the tell keeps its own time; a stagger in the tell clears them', () => {
+    let armed = false;
+    const f = make({
+      marksOf: (_s, _c, fight) => ({ marks: warlordOwn(fight).marks.map((m) => ({ ...m })), neutral: [NEUTRAL], trailS: T.short }),
+      staggers: () => (armed ? { openS: T.open } : null),
+    });
+    untilPhase(f, 'tell', 'call');
+    const o = own(f);
+    expect(o.until - o.from).toBe(f.ctx.ticks(kitCardNumber('W1', 'Tell', 'time_s') + extra(f)));
+    expect(o.trails).not.toBeNull();
+    armed = true;
+    tick(f);
+    armed = false;
+    expect(o.trails).toBeNull();
+    expect(o.marks).toEqual([]);
+
+    const plain = make({ marksOf: (_s, _c, fight) => ({ marks: warlordOwn(fight).marks.map((m) => ({ ...m })), neutral: [NEUTRAL], trailS: T.short }) });
+    untilPhase(plain, 'tell', 'call');
+    ticks(plain, plain.ctx.ticks(T.short));
+    expect(own(plain).phase).toBe('tell');
+    expect(own(plain).trails).toBeNull();
+  });
+
+  it('staggers, what it takes from the guards: the glow of the guards named falls while the stand lasts, the guards named stand paused for the seconds given, and only the Warlord\'s own guards are kept', () => {
+    let armed = false;
+    let ids: number[] = [];
+    const f = make({ staggers: () => (armed ? { openS: T.open, noGlow: [...ids, -7], hold: { ids: [...ids, -7], s: T.short } } : null) });
+    until(f, () => own(f).guards.length > 0, 'the first guards');
+    untilPhase(f, 'rest');
+    ids = own(f).guards.map((g) => g.id).slice(0, 1);
+    armed = true;
+    tick(f);
+    armed = false;
+    const o = own(f);
+    const at = f.state.clock.tick;
+    expect(o.inter).toMatchObject({ part: 'stand' });
+    expect(o.noGlow).toEqual(ids);
+    expect(o.paused).toEqual(ids.map((id) => ({ id, until: at + f.ctx.ticks(T.short) })));
+    expect(o.noHaste).toBe(false);
+    expect(JSON.parse(JSON.stringify(o))).toEqual(o);
+    ticks(f, f.ctx.ticks(T.short) - 1);
+    expect(o.paused).toHaveLength(1);
+    tick(f);
+    expect(o.paused).toEqual([]);
+    expect(o.noGlow).toEqual(ids);
+    until(f, () => o.phase !== 'beat', 'the stand\'s end');
+    expect(o.noGlow).toEqual([]);
+  });
+
+  it('staggers with noHaste: the gust of the Rallying Roar that follows blows and hastes no guard; the Roar after it hastes them again', () => {
+    let armed = false;
+    const f = make({ staggers: () => (armed ? { openS: T.short, noHaste: true } : null) });
+    until(f, () => own(f).guards.length > 0, 'the first guards');
+    const o = own(f);
+    // The joint before the Roar: the rest that follows the Call to Arms.
+    untilPhase(f, 'rest');
+    armed = true;
+    tick(f);
+    armed = false;
+    expect(o.noHaste).toBe(true);
+    untilPhase(f, 'strike', 'roar');
+    until(f, () => o.phase !== 'strike', 'the gust\'s end');
+    expect(o.hasted).toEqual([]);
+    expect(o.noHaste).toBe(false);
+    untilPhase(f, 'strike', 'roar');
+    until(f, () => o.phase !== 'strike', 'the next gust\'s end');
+    expect(o.hasted.length).toBeGreaterThan(0);
+  });
+
+  it('staggers with noHaste: where the attack that follows is not the Roar, its tell takes the word back, and the next Roar hastes the guards', () => {
+    let armed = false;
+    const f = make({ staggers: () => (armed ? { openS: T.short, noHaste: true } : null) });
+    until(f, () => own(f).guards.length > 0, 'the first guards');
+    const o = own(f);
+    // The Roar's recovery: what follows it is the loop's next attack, not the Roar.
+    untilPhase(f, 'recovery', 'roar');
+    armed = true;
+    tick(f);
+    armed = false;
+    expect(o.noHaste).toBe(true);
+    until(f, () => o.phase === 'tell', 'the attack that follows');
+    expect(o.attack).not.toBe('roar');
+    expect(o.noHaste).toBe(false);
+    untilPhase(f, 'strike', 'roar');
+    until(f, () => o.phase !== 'strike', 'the next gust\'s end');
+    expect(o.hasted.length).toBeGreaterThan(0);
+  });
+
+  it.todo('staggers, what it takes from the guards: a guard whose glow fell takes the whole damage and a paused guard neither walks nor attacks (LA4-scorched-wastes.md l.158): the glow waits for Enemy.takenMult and the pause\'s attacks for Enemy.holdAttackUntil (CONTRACT 3); a guard that stands still has no word of the contract yet');
 
   it('a beat\'s guardsTo: from the beat\'s first tick the place stands in the bag and the guards\' hold runs tick for tick, through a beat that follows at the same joint, and both end the tick it leaves its beats', () => {
     const to = { x: 1, y: 2 };
