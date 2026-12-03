@@ -1,5 +1,96 @@
 # Report of core_math_builder (newest on top)
 
+## SOUND 6 (the sound on CONTRACT 3's events; two rulings built), Dec 3, 2026, Mountain Time
+
+Branch `agent/sound`, holds main 4d7e88cd (T26). Everything is in `src/sound/` and `tests/sound/`.
+src/data/MANIFEST.json not moved by me. ElevenLabs: 0 calls; no sound file; nothing plays.
+
+### What it holds
+
+- No trigger waits on CONTRACT 3 any more. `src/sound/triggers.ts`: every trigger that stood as `contract3` is a
+  trigger of the rules, named by its event and its key. `src/sound/signals.ts` reads the 19 new events and the new
+  fields of the old ones:
+  - `attackBeat` (key body|attack|beat), `enemyBeat`, `bossBeat` (body|moment), `lordPhase` (card|phase, the phase a
+    number), `lordKilled`, `bossEscaped`, `ringFell`, `statusLaid`, `riderMoved` (moving, stopped, and the mount),
+    `riderTurned`, `riderBumped` (a ring wall is keyed by the land), `propBroken`, `itemDropped`, `freezeEnded`,
+    `auraEnded`. `ringChanged` and `landRuleMet` fire nothing (no cue of the list names them).
+  - `weaponFired`: keyed weapon|beat. A mutation's line (slot -1) is keyed by the id of the stage the line stands at
+    (the stages of `dataTable('mutations')`, kept in the sound's memory from the pick events); `last` is its own
+    trigger.
+  - `enemyHit` with `source: 'enemy'` credits no weapon and carries none; a null weapon is taken.
+  - `eliteArrived.veteran`, `bossWarning.dread`, `bossWarning.lord`, `ringLocked.lord`.
+  - `hazardEnded`: nothing when the event names no body; `hazardEnded <body>` when it did not hit;
+    `hazardEnded.owner <body>|<attack>` always (the end of a boss's lasting thing).
+- HIS RULING (the manager's mail BUILD-22, Dec 3, 2026, 3:39 AM MT; SOUND.md l.1669, l.1691): the Dawn Archon's
+  fight plays the lord track S020 where no file of S021 is supplied; where it is, S021 alone; never both. New
+  `src/sound/tracks.ts`: `OWN_TRACKS` (S021 stands for S020), `TRACKS_SUPPLIED` (empty today: no file exists),
+  `oneTrack(cues, supplied)`. `cuesOfSignals`, `movesOf`, `SoundCounter` and `cueCounts` take the supplied set as a
+  last, optional word, so H's calls stand as they are. Tested both ways in `tests/sound/contract3.test.ts`.
+- HIS RULING (the same mail, C.2; BALANCE.md l.351, l.353; GAME-PLAN-systems.md l.133): three gems, and a merged gem
+  is a large gem. The sound reads `pickupCollected.size`: a size at or past the count of `gem_tier_breaks` (a setting
+  of the data, not typed) sounds the large gem's cue in place of the plain one. Which size B gives a merged gem is
+  B's; the sound takes whatever size arrives.
+- `SoundSession.scene(signals)` (d148a0a5, told to G at 3:45 AM MT): takes the list F's `takeSignals()` gives after a
+  tick, in order. Nothing in a run gives one yet (F's mail of 3:41 AM MT, STATED).
+- The count test makes one event of every `SimEvent['type']`: `tests/sound/events.ts` holds a
+  `Record<SimEvent['type'], true>`, so tsc fails the day the contract gains a name the sound has not looked at.
+
+### PICKS (2 new; 24 marked `PICK` in src/sound and tests/sound, MEASURED by `rg -n "PICK" -g '*.ts' src/sound tests/sound | rg -v PICKUP | wc -l`)
+
+1. `src/sound/signals.ts`, a lord's ring (SOUND.md l.1689, S018: "From ring lock to the death of a boss, Giant,
+   Runner or Dread boss"; l.1690, S020): a lord's fight sends `ringLocked.lord` and not the plain `ringLocked <card>`,
+   and no plain `bossKilled <card>`; the land's parts (`ringLocked.land`, `bossKilled.land`) stay. So the boss music,
+   its sting and B005 do not sound at a lord's ring, and the land track S001 to S008 also ends at `ringLocked.lord`
+   (`tests/sound/gen/ends-gen.ts`, `src/sound/ends.json`). To undo: one branch of signals.ts, one line of ends-gen.
+2. `tests/sound/gen/pairing-gen.ts`, E066 (SOUND.md l.453, l.1885): fired by `hazardEnded <body>` for the 8 bodies
+   that shoot, when the shot did not hit. To undo: one rule of the maker.
+
+The SOUND 5b section below said SOUND 6 would add "hazardEnded/E066 and large gem" as picks: the large gem is the
+plan's tiers and the manager's ruling, so it is no pick; the lord's ring is the second.
+
+### MEASURED on a39a1f1c (Dec 3, 4:50 to 4:59 AM MT; the head after it adds only this file)
+
+- `npm test`: exit 0. The plan-values check and `tsc --noEmit` passed; vitest: 347 files passed, 0 failed, 0 skipped;
+  4,651 tests passed, 0 failed, 92 skipped, 11 todo. The lead's t26 on 4d7e88cd: 346 files; 4,641 passed, 91 skipped,
+  11 todo. The difference is mine: one file more (tests/sound/contract3.test.ts, 9 tests) and 2 tests more in
+  tests/sound/session.test.ts; 1 test of tests/tools/review.test.ts skips in my sparse clone (11 - 1 = 10).
+- `npm run build`: exit 0. dist/ holds 703 files, 18,641,364 bytes; 0 paths that are not relative; 0 outside
+  addresses. That is 84,242 bytes over the lead's t26 build (18,557,122); which chunk grew: UNKNOWN, not looked at
+  (signals.ts now reads the data's tables: `dataTable`, `dataTableHas`, `settingNumbers`).
+- tests/sound in that run: contract3 9, count 12, ends 9, engine 20, pairing 6, session 6: 62 tests, all passed.
+  Printed: 1,356 cues; 1,275 with a trigger of the rules; 81 waiting (the app alone 61, the scene alone 20, CONTRACT 3
+  0); 78 ahead of the data's view (DV16). The ride of the rider who steers every tick, seed 20261202: 14,011 events,
+  51 cues fired, 5 loops started and ended, none left sounding (A001, E027, M010, S001 twice, S018 twice); the
+  scripted rider: 2,159 events, 29 cues, 4 loops started and ended.
+- Against DV17 (d30a6ea3, in the trial t27), on a thrown-away tree of a39a1f1c with DV17's `src/data/` laid over
+  (4:51 AM MT): `npx vitest run tests/sound/pairing.test.ts tests/sound/ends.test.ts
+  tests/sound/contract3.test.ts`: 3 files, 24 tests passed; printed `34 ahead of it (44 more of the file the view
+  holds by now)`; no trigger of the sound that the view does not name. So this rev stays green when DV17 lands. The
+  34 are 17 mutation stages (X007 to X024 but X022), 16 gates of the lords, and E066; 8 ends differ (S001 to S008).
+- Earlier, on trial/t24 2a4755c1 with these sound files laid over (3:56 to 4:05 AM MT): tests/sound 6 files, 62
+  passed; the trial's own 4 red files were not the sound's.
+- The lines the contract's owner waits on (lead's mail of 4:49 AM MT, B): DONE, all three. `src/sound/signals.ts`
+  takes a null `enemyHit.weapon` (and credits no weapon when `source` is 'enemy'); `tests/sound/count.test.ts` and
+  `src/sound/triggers.ts` name `EVENT_TYPES` nowhere (MEASURED: `rg -n "EVENT_TYPES|CONTRACT_3_EVENTS" src/sound
+  tests/sound` gives no line): the test makes one event of every name of `SimEvent['type']` by its own list that tsc
+  holds whole, so the 19 names may move into `EVENT_TYPES` when A likes.
+
+### NOT DONE
+
+- `hazardEnded.body` is optional in the contract: where the rules send none, E066 and the three ends by
+  `hazardEnded.owner` (B314, B358, B368) stay silent. Asked of A through the mapper.
+- The data's view does not hold my newer lines yet: 78 (34 once DV17 is on main) cues stand ahead of it in `src/sound/pairing-ahead.json`
+  (made by `SOUND_PAIRING_WRITE=1 npx vitest run tests/sound/pairing.test.ts`, never by hand). The rows are mailed to
+  the data with this rev.
+- `src/sound/ends.ts` and `triggers.ts` still read the sound's own files, not the data's views `soundEnds` and
+  `soundTriggers` (not ordered). The pairing is held to the view by tests/sound/pairing.test.ts; the ends are held to
+  it by no test of mine: against DV17, 8 of 83 differ (S001 to S008, the pick above), MEASURED by a script on the two
+  files, 4:51 AM MT.
+- 81 cues wait on a line only the app (61) or the scene (20) can send.
+- U004's `gate` word: J2's (optional). The attack names of B314, B358, B368: their owners'.
+- `TriggerSource` keeps the word `contract3`, used by nothing now.
+- Nothing plays: no file, no engine wired to a speaker, ElevenLabs 0.
+
 ## SOUND 5b (the day the data's view moves is not a red day), Dec 3, 2026, Mountain Time
 
 Branch `agent/sound`, holds main fa0ae7a1. One change since SOUND 5 on T22 (f4f992d6), in `src/sound/pairing.ts` and

@@ -29,6 +29,194 @@ re-exported from `role.ts`. The joint's words (`joint.next`): Skylord `drop|swoo
 Bombardier `lob|roll|ring|barrel`, `rest`, `opening`. The test fixture: `roleFixture(make, name, strong, inLand?)`
 and `fightOf(role, strong, inLand?)` in `tests/sim/boss/role-helpers.ts`.
 
+## BOMBARDIER 2: its test on a tree with DV17's names and on one without (Dec 3, 2026, 5:13 AM MT)
+
+The lead's mail of 5:03 AM MT: trial/t27 (750dc773) red on tests/sim/boss/bombardier.test.ts, 2 failed.
+
+CAUSE (MEASURED, in a scratch of 397a4299 with DV17 d30a6ea3 laid over by `git merge --no-commit`, never
+pushed; the two failures reproduced there, 2 failed, 27 passed, 3 todo). The lead's reading holds. DV17
+names `bombardier.keep_from_L`, `keep_to_L`, `flee_within_L` and `self_blast_stun_s`; bombardier.ts reads
+them `namedOrNull`, so the ride of its rests and the stun turn on with the names. The two tests parked the
+rider in the ring's middle and hoped the Bombardier stood by the wall, where the frame lays it. With the
+ride on it walks in to the band's far end from him (4 L), sets the Great Barrel 4 L from the middle with
+1.4 L of ground between it and the wall, runs from where the rider stood: 1.4 L out, then along the wall,
+and stands 3.92 L from the spot at the burst of a first loop (3.45 L on the loops after), inside the
+ring's reach of its hurt circle (3.5 + 0.8). Caught, it took the share and stood stunned, open: a `beat`
+of 90 ticks where the test asked the strike, and open outside its opening.
+
+THE MEND is the test's alone; src/sim is not moved by this commit.
+- `fixture(strong, seams, hand)`: the kit of a test's fixture holds the lengths of the ride and the
+  seconds of the stun the test hands it, and none where it hands none (`STILL`), whatever the data names;
+  `'data'` leaves the kit as the data made it (the kit test reads that one). The kit is the fixture's own
+  (bombardierKit keeps one a data; every fixture builds its data). No check is taken away: the two tests
+  ask what they asked, under conditions they set.
+- `riding()`: the ride on, by the data's lengths where it names them and by the test's own stand-ins
+  where it names none, so the tests of the ride run on both trees.
+- The three todos are tests now, and three more beside them (35 tests in the file, none todo):
+  the stun with no signature (open for the kit's seconds in the place of what is left of the attack and
+  of the rest after it; the seconds are the data's where named); no seconds, no stun (the share alone);
+  farther than the band's far end it walks in at Walk in its rests, no nearer than that end, stands there
+  a loop more, and walks in no other phase; nearer than the near end and outside the nearer length it backs
+  off at Walk, straight from the rider, no farther than that end; inside the nearer length it flees at
+  Run and past it backs off at Walk, and no phase but a rest moves it; a rider at its heels drives it to
+  the wall and along it, inside the ring always.
+
+MEASURED, 5:11 AM MT:
+- On the tip's tree (main 4d7e88cd, no DV17): tsc 0; `npx vitest run tests/sim/boss`: 66 files passed;
+  977 tests: 959 passed, 10 skipped, 8 todo, 0 failed.
+- In the scratch (397a4299 + DV17 d30a6ea3 + this file): tsc 0; the same run: 66 files passed; 977 tests:
+  959 passed, 10 skipped, 8 todo, 0 failed.
+- The whole `npm test` and `npm run build` ran on the parent 397a4299 (5:01 AM MT): 350 files passed;
+  4,849 tests: 4,744 passed, 91 skipped, 14 todo, 0 failed; build EXIT 0, dist/ 703 files. Not run again
+  on this rev (a test file alone moved; the lead's word: no whole test).
+
+THE LINE OF TRUTH (MEASURED in the same scratch, with DV17's names, the stronger Bombardier, 12 loops a
+rider; the rider is put where the test says each tick, the way-out check is the fixture's own; "caught" is
+the role's measure, the ring's reach of its hurt circle on the tick of the burst):
+
+| Rider | Great Barrels set | Caught by its own barrel |
+| --- | --- | --- |
+| (a) stands still, in the ring's middle | 12 | 12 |
+| (b) circles the Bombardier at 3.5 L, at the ride speed | 12 | 1 |
+| (b') circles the ring's middle at 3.5 L, at the ride speed | 12 | 8 |
+| (c) at the ring's wall, across from where it starts | 12 | 0 |
+| (c') at the ring's wall, a quarter round from where it starts | 12 | 0 |
+
+So it is caught where the card has it run clear ("then it runs away at Run", l.406; "if possible keep the
+Bombardier inside it", l.410, is the rider's doing, and a rider who stands still does nothing). No number
+is tuned. The cause is not a number of the data but my pick of the way it runs (bombardier.ts `act`:
+"away from where the rider stood when the barrel was set, by the fleeing stride, so along the ring wall
+where the wall is in its way"): keeping 3 to 4 L from a rider near the middle of a ring of radius 6 puts
+it 1.4 to 2.4 L from the wall, the rider's side is the open side, and the pick runs it into the wall. A
+run of 1.6 s at Run is 5.12 L; clear asks 4.3 L from the spot; along the wall near the spot it gets 3.45.
+QUESTION for the manager, with my pick: it runs straight from the barrel by the way that is open the
+longest (of the ways across the ring from the spot, the one whose straight run to the wall is longest;
+from a spot near the wall that is toward and past the middle), and the rider "keeps it inside" by
+standing in that way (it does not run through him) or by slowing it. Not built: the pick of 1ea6a8e that
+the lead read stands until the ruling.
+
+Seam commits: 6ee02593 and the five before it (SEAMS r2, r3) are in this rev, with SKYLORD r4 (754ca600),
+r5 (b8a5caf8), the merge of main 4d7e88cd (ed2b691d) and ROLES C3 r1 (397a4299). Paths of mine that moved
+since BOMBARDIER 1ea6a8e2: src/sim/boss/{beat,bombardier,marksman,role,runner,skylord,warlord}.ts;
+tests/sim/boss/{beat,bombardier,runner,warlord}.test.ts, skylord-{log,roll,solid}.test.ts; this file.
+bombardier.ts since 1ea6a8e2 moved by 9 lines, the beat seams' hooks alone (a beat's helpers `at`, and
+`plain` for `elsePlain`): no rule of its loop, its ride or its blasts.
+
+## ROLES C3 r1: the roles on CONTRACT 3 and DV16 (main 4d7e88cd, T26; Dec 3, 2026, 4:52 AM MT)
+
+Holds main 4d7e88cd (merge ed2b691d). Built ahead of the landing in a scratch tree on origin/trial/t26, which
+was read and never merged or pushed; applied here as one patch after the merge of main.
+
+What it holds:
+- kitNumber (DV16). Every length, count and angle the three roles read off a card's words is read by its
+  name now: Skylord `S1 Recovery.inside_L`, `S1 Strike.leading_L`, `S2 Strike.across_L`, `S3 Strike.count`;
+  Warlord `W1 Tell.count`, `W1 Strike.count`, `W1 Tell.clear_L`, `W3 Tell.cone_deg`, `W3 Recovery.back_L`,
+  `W4 Tell.step_L`; Runner `R1 Tell.count`, `R2 Tell.count`, `R2 Tell.fan_deg`, `R4 Tell.cone_deg`.
+  One pick is gone with it (the Swoop's leading depth read as the lane's width: the data names it).
+  The tests keep their own reading of the card's words (measureOf, countOf, lengthOf): two readings that
+  must agree. The Marksman's and the Bombardier's names are DV17's (not on this main): they still read the
+  card's words (cardCount, cardWords), and three tests of the Bombardier stay todo.
+- The Warlord's guards on the contract's words (warlord.ts `writeGuards`, after `sendGuards` in `move` and
+  `rest`, and with `off` in `died`): `Enemy.holdAttackUntil` on each guard to the latest of the role's hold
+  (`guardsHeldUntil`), its pause and its grace, taken off when none is ahead; `Enemy.takenMult` =
+  1 - `warlord.banner_guard_share` on a guard inside `warlord.banner_radius_L` of a planted, standing banner
+  (not in the opening, not a guard of `noGlow`), taken off otherwise. beat.ts `call()` writes
+  `holdAttackUntil` on a graced helper. The Warlord's own hang-back by `warlord.keep_L` is live.
+- The Skylord's block as a solid (skylord.ts `raiseBlock`, `keepBlocks`, `holdBlock`; `Block.solid`): a
+  barrier of the field (`field.raise`) from the tick it lies to its `until`, owner 'boss', the body's id,
+  `passUntilClear` true (kit/addenda/008: who it lands on passes it until clear; no role shoves), no
+  `stopsShots`; round, or the long block's capsule (SolidShape's middle and half vector, the bag's own
+  habit). Taken off (`field.lower`) where a signature shatters or takes it and when it crumbles. A block a
+  lane ends at is laid again to the dive's end at the lock; the block's own `until` stands. A rolling drum
+  is a solid from its halt. New tests/sim/boss/skylord-solid.test.ts (5 tests).
+
+Tests turned from todo to real: warlord.test.ts 3 (the hang-back, the banner's share, the hold in tells);
+beat.test.ts the glow's and the hold's assertions. Still todo, with why: a hasted guard's speed step and a
+guard's keep-off and turn (no word of the contract by which a boss lays them; asked for CONTRACT 4); the
+Runner's gate, escape and steering round a block (next rev: `ring.gates`, `escapeLeft`, `bossEscaped` are
+J's frame's and the role's between them, to be agreed with J); lingering ground's shared clock.
+
+NOT in this rev: `Enemy.pose`, `facing`, `act` on a boss's body (J POSE is J's, R19); the Runner on
+`ring.gates` and `escapeLeft`; the Marksman and the Bombardier on DV17's names.
+
+MEASURED: see the mail's line and the top of this section's end, filled after the whole run.
+
+## SKYLORD r5: the land's long block (the Hollowmoon Owl's S2 log; Dec 3, 2026, 4:44 AM MT)
+
+Plan: ENEMIES-bosses.md l.716 "Hollowmoon Owl S2 block 2 L long (`owl.drop.obstacle_length_L` = 2.0)";
+LA2-blackwood-weald.md l.108 "`owl.drop.obstacle_length_L` = 2.0; kit life and width stay", "Landing ring
+FX6-6 and footprint preview; solid footprint after blast".
+
+What it holds (src/sim/boss/skylord.ts, tests/sim/boss/skylord-log.test.ts, 7 tests):
+- kit `drop.logL: number | null`: the land's Skylord card's setting that ends `.drop.obstacle_length_L`, read
+  through `bossCards` as the roll is; null in every other land (the block is round, as before).
+- `Block` may say `hx`, `hy` (from its middle to the middle of one round end). Exported for the signatures and
+  for whoever makes the block a solid: `blockShape(block)` (circle or capsule) and `blockDist(block, place)`.
+- The tell: the ground the block will cover stands in the Landing ring's own bag as `footprint` (a Shape), for
+  the scene. It is no hazard of its own and is not handed to the way-out check: what hurts is the ring.
+- The block lies as told, for the kit's life, with the kit's width. The bag says `lay` (how the block of the
+  drop under way lies; null: round).
+- A hit on "the block that body stands in" (the `struck` seam) reads the long block's ground.
+- A rolling drum (r4) stops at a long block's sides and round ends too (no land has both today; the three
+  tests of it put a long block into the bag of a land whose drum rolls).
+
+PICKS (2, both in skylord.ts):
+- LA2-blackwood-weald.md l.108 names a length and a width and no corners: round ends, half the width in
+  radius, the whole length from end to end the land's (the contract's shapes hold no box).
+- LA2-blackwood-weald.md l.108 "owl levels log ... feet pull bark to breast" names no way the log lies: across
+  the way the Skylord flies to above the rider at the lock.
+
+WAITS: the block as a solid (CONTRACT 3's field call), as every block. The LA1 signature's cut of a lane at a
+block (skylord-la1.ts) reads a block as round: LA1 has no long block, so nothing of it is wrong today; it
+reads `blockShape` when a land has both.
+
+MEASURED at this rev (4:43 AM MT): tsc exit 0; `npx vitest run tests/sim/boss`: 31 files passed; 509 tests:
+483 passed, 10 skipped, 16 todo, 0 failed; mathcheck same bits. The whole `npm test` and the build were NOT
+run on it (the lead's word of 4:17 AM MT: none while the trial runs).
+
+## SKYLORD r4: the land's block that rolls on (the Great Roc's S2; Dec 3, 2026, 4:37 AM MT)
+
+By the lead's word to SIGNS A (4:25 AM MT, LA4 (b); passed to me by SIGNS A at 4:27): the Great Roc's
+rolling column drum is the role's, not a signature's. Files: `src/sim/boss/skylord.ts`, new
+`tests/sim/boss/skylord-roll.test.ts` (7 tests). Holds main 1f6cef35 (T23).
+
+- The kit by the land's card: `drop.roll { class, lenL, s, wideL }` where the land's Skylord card (the
+  data's `bossCards`) names settings that end in `.roll_len_L`, `.roll_s`, `.roll_width_L`; null in every
+  other land. No body's name and no land's number is typed. Class `Hit` (LA4-scorched-wastes.md l.123).
+- Tell (l.123 "both filling 1.0 s"; l.131 "never rolls ... without showing its full ... lane"): the ring and,
+  with it, a capsule lane as wide as `roll_width_L` from the ring's middle along the way of the flight to
+  where the drum halts. One way-out check on both; with none it rests (l.145).
+- Strike: the block lands Heavy for the card's strike; then the drum rolls on its own clock (a held tick
+  too) while the Skylord flies to the wall: the lane's hazard is live, its shape the drum's way in the
+  tick. At the roll's end it halts: the kit's block, `skylord.block_life_s` from there; `landed` is asked
+  then. The flight's time is the kit's: the roll adds nothing to the loop.
+- Stops (l.128 "stopping cleanly at 3.0 L or at the first solid pillar or wall"): the ring wall and the
+  Skylord's own fallen blocks that still lie when the block lands.
+- A Rise again: in the tell the lane goes with the ring; in the roll the drum halts where it is, a block.
+- Bag: `roll { hazard, x0, y0, x1, y1, from, until } | null`.
+
+PICKS (4, all in `skylord.ts`):
+1. l.123 "3.0 L long in flight direction" names no flight: the way it flies to above the rider, from where
+   it is at the lock to the locked spot; the lane runs from the ring's middle, where the drum lands
+   (ENEMIES-bosses.md l.750 "rolls 3 L after landing").
+2. l.128 names the stop and no measure of it: the drum halts where its rim, half the kit's block across,
+   touches the wall or a fallen block; a drum that lands touching one does not roll (no lane is told).
+3. l.123 "over 0.6 s" is the whole lane's time: a drum stopped short rolls at the same pace, for the lesser
+   time; one tick at least.
+4. l.131 "its full 3.0 L Charge lane" beside l.128's stop: the lane told is the way the drum will roll, cut
+   where it will stop (the mark never shows ground the drum does not reach).
+
+WAITS: the drum and the blocks as solids (the field's solids of CONTRACT 3, when it is on main); a solid
+pillar that is not a block of the Skylord's own (Addendum 007: a ring locks clear of solid props, so none
+stands in it today). The Owl's 2 L log (`owl.drop.obstacle_length_L`, LA2-blackwood-weald.md l.108) is the
+same kind of thing (the land's own S2); BUILT since, see SKYLORD r5 above. At this rev it was NOT BUILT: a block is a circle in the bag; my pick is to
+build it with the solids.
+
+MEASURED (Dec 3, 2026, 4:37 AM MT): `npx tsc --noEmit` exit 0; `npx vitest run tests/sim/boss`: 30 files passed; 502
+tests: 476 passed, 10 skipped, 16 todo, 0 failed. With SIGNS A's 24 added boss files copied in and removed
+(their skylord-la4 with it): tsc 0; 12 files, 249 passed, 17 todo. mathcheck: same bits. Whole `npm test`
+and `npm run build`: NOT RUN on this rev.
+
 ## SEAMS r3: `Beat.again`, `BeatMark.afterS` (SIGNS A's ask of 4:36 AM MT; Dec 3, 2026, 4:32 AM MT)
 
 Files: `src/sim/boss/beat.ts`, `tests/sim/boss/beat.test.ts`. Holds main 1f6cef35 (T23).

@@ -1,0 +1,24 @@
+{
+ "note": "MADE BY src/world/bodies/big/keys.mjs from assets-src/<part>/part.json. Never edit by hand.",
+ "parts": {
+  "body-la1-giant-boar-raider": {
+   "pack": "la1",
+   "look": "enemy_la1_giant_boar_raider",
+   "form": "giant",
+   "clips": {
+    "move": 4,
+    "entry": 3,
+    "rest": 3,
+    "open": 1,
+    "flinch": 3,
+    "hook-tell": 3,
+    "hook-strike": 3,
+    "hook-recovery": 3,
+    "cry-tell": 3,
+    "cry-strike": 1,
+    "cry-recovery": 3,
+    "death": 3
+   }
+  }
+ }
+}

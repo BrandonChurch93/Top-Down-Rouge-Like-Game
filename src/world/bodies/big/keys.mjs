@@ -1,0 +1,45 @@
+#!/usr/bin/env node
+// How many painted keys each clip of each big body holds: read from the body's part.json in assets-src/ (the
+// sets of its look), so that the painter counts no key by a typed number and asks for no frame the pack lacks.
+//   node src/world/bodies/big/keys.mjs           writes src/world/bodies/big/keys.json
+//   node src/world/bodies/big/keys.mjs --check   exit 1 when the kept file differs from the parts
+// tests/world/bodies/big/keys.test.ts runs the same reading.
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..', '..', '..');
+const OUT = 'src/world/bodies/big/keys.json';
+/** The parts of the big bodies, in the order they are painted (work/SAMPLE-MAP.md, P9). */
+export const PARTS = ['body-la1-giant-boar-raider', 'body-la1-siege-breaker-ogre', 'body-la1-ironclad-captain'];
+
+export function read(root = ROOT) {
+  const parts = {};
+  for (const name of PARTS) {
+    const file = join(root, 'assets-src', name, 'part.json');
+    if (!existsSync(file)) continue;
+    const part = JSON.parse(readFileSync(file, 'utf8'));
+    if (part.looks.length !== 1) throw new Error(`keys: ${name} holds ${part.looks.length} looks; one is read`);
+    const look = part.looks[0];
+    const names = new Set(part.frames.map((f) => f.name));
+    const clips = {};
+    for (const [clip, keys] of Object.entries(look.sets)) {
+      keys.forEach((key, i) => {
+        if (key !== `${clip}-${i + 1}`) throw new Error(`keys: ${name}: key ${i + 1} of ${clip} is named ${key}`);
+        for (const frame of [key, `edge-${key}`, `flash-${key}`]) if (!names.has(frame)) throw new Error(`keys: ${name} holds no frame ${frame}`);
+      });
+      clips[clip] = keys.length;
+    }
+    parts[name] = { pack: part.pack, look: look.look, form: look.form, clips };
+  }
+  return { note: 'MADE BY src/world/bodies/big/keys.mjs from assets-src/<part>/part.json. Never edit by hand.', parts };
+}
+
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const made = JSON.stringify(read(), null, 1) + '\n';
+  if (process.argv.includes('--check')) {
+    const kept = readFileSync(join(ROOT, OUT), 'utf8');
+    if (kept !== made) { console.error(`keys --check: ${OUT} is not what the parts hold now; run node src/world/bodies/big/keys.mjs`); process.exit(1); }
+    console.log(`keys --check: ${OUT} is the parts' (${Object.keys(read().parts).length} parts)`);
+  } else { writeFileSync(join(ROOT, OUT), made); console.log(`keys: ${OUT} written (${Object.keys(read().parts).length} parts)`); }
+}

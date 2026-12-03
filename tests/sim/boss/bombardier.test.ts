@@ -22,8 +22,32 @@ type Circle = Shape & { kind: 'circle' };
 /** The test's own seconds and lengths: stand-ins, no number of the game. */
 const T = { tell: 1 / 2, life: 1 / 4, open: 1, delay: 1 / 4 };
 
-const fixture = (strong = false, seams?: BombardierSeams): F =>
-  roleFixture((frame) => bombardier(frame, seams ? [{ land: fightOf('Bombardier', strong).land, role: 'Bombardier', name: 'a test', key: 'test', seams }] : []), 'Bombardier', strong);
+/** The lengths of its ride (l.362) and the seconds of its stun, as its kit holds them. */
+type Hand = Pick<BombardierKit, 'keepFromL' | 'keepToL' | 'fleeL' | 'stunS'>;
+/** No ride and no stun: the Bombardier stands where a test puts it, and a blast of its own takes its share alone. */
+const STILL: Hand = { keepFromL: null, keepToL: null, fleeL: null, stunS: null };
+/** The test's own lengths of a ride, for a tree whose data names none: stand-ins, no number of the game. */
+const RIDE = { keepFromL: 5 / 2, keepToL: 7 / 2, fleeL: 3 / 2 };
+/**
+ * A test that asks what a card says sets its own conditions: the kit of its fixture holds the lengths of the
+ * ride and the seconds of the stun the test hands it, and none where it hands none, whatever the data names
+ * (so a test is the same test before the data names them and after). `'data'` leaves the kit as the data
+ * made it. The kit is the fixture's own: bombardierKit keeps one a data, and every fixture builds its data.
+ */
+const fixture = (strong = false, seams?: BombardierSeams, hand: Partial<Hand> | 'data' = STILL): F => {
+  const f = roleFixture((frame) => bombardier(frame, seams ? [{ land: fightOf('Bombardier', strong).land, role: 'Bombardier', name: 'a test', key: 'test', seams }] : []), 'Bombardier', strong);
+  if (hand !== 'data') Object.assign(f.kit, STILL, hand);
+  return f;
+};
+/** A Bombardier whose ride is on: by the data's lengths where it names them, by the test's own where it names none. */
+const riding = (strong = false): { f: F; from: number; to: number; flee: number } => {
+  const f = fixture(strong, undefined, 'data');
+  const from = f.kit.keepFromL ?? RIDE.keepFromL;
+  const to = f.kit.keepToL ?? RIDE.keepToL;
+  const flee = f.kit.fleeL ?? RIDE.fleeL;
+  Object.assign(f.kit, { keepFromL: from, keepToL: to, fleeL: flee, stunS: null });
+  return { f, from, to, flee };
+};
 const own = (f: F) => bombardierOwn(f.fight);
 const n = (f: F, name: Parameters<F['data']['number']>[0]) => f.data.number(name);
 /** A setting the data may not name yet: its number, or null. */
@@ -121,7 +145,7 @@ function toBurst(f: F, h: Hazard): void {
 
 describe('the Bombardier\'s kit', () => {
   it('reads every number by its name or off its card\'s words, and none of its own', () => {
-    const f = fixture(true);
+    const f = fixture(true, undefined, 'data');
     const k = f.kit;
     expect(k.ringR).toBe(n(f, 'boss_arena_radius_L'));
     expect(k.restS).toBe(f.data.numbers('boss_rest_by_land_s')[f.state.meta.level.land - 1]);
@@ -771,13 +795,59 @@ describe('"Its blasts hurt its own side" (l.362)', () => {
     expect(told).toEqual(['lob 0']);
   });
 
-  it.todo('with no signature it is stunned, open, for the kit\'s seconds (l.362 "stunned for 1.5 s, open"): waits for the data\'s name bombardier.self_blast_stun_s (DV17)');
+  it('with no signature it is stunned, open, for the kit\'s seconds (l.362 "stunned for 1.5 s, open"), in the place of what is left of the attack and of the rest after it', () => {
+    // The seconds: the data's where it names them (bombardier.self_blast_stun_s), the test's own where it names none.
+    const probe = fixture(false, undefined, 'data');
+    const stunS = probe.kit.stunS ?? T.open;
+    expect(probe.kit.stunS).toBe(named(probe, 'bombardier.self_blast_stun_s'));
+    const f = fixture(false, undefined, { stunS });
+    rideTo(f, at(f.body.pos, bearing(f.body.pos, middle(f)), kitCardNumber('Bo1', 'Tell', 'radius_L')));
+    untilPhase(f, 'tell', 'lob');
+    const first = ringsOf(f, 'lob')[0]!.hazard;
+    park(f);
+    until(f, () => f.state.clock.tick >= first.liveAt - 1, 'the tick before the burst');
+    expect(f.fight.open).toBe(false);
+    tick(f);
+    expect(own(f).blasted).toBe(1);
+    expect(f.body.hp).toBeCloseTo(HEALTH * (1 - n(f, 'bombardier.self_blast_share')), 9);
+    expect(own(f)).toMatchObject({ phase: 'beat', attack: '' });
+    expect(own(f).inter).toMatchObject({ part: 'stand', next: 'blasted', instead: true });
+    expect(f.fight.open).toBe(true);
+    const ends = f.state.clock.tick + f.ctx.ticks(stunS);
+    expect(f.fight.openUntil).toBe(ends);
+    // It stands where the blast caught it, open, to the stun's last tick.
+    const stood = { ...f.body.pos };
+    until(f, () => {
+      if (f.state.clock.tick < ends) {
+        expect(f.fight.open).toBe(true);
+        expect(own(f).phase).toBe('beat');
+      }
+      return f.state.clock.tick >= ends;
+    }, 'the stun\'s end');
+    expect(f.body.pos).toEqual(stood);
+    // The loop's next attack follows the stun, with no rest between; it is open no more.
+    expect(f.fight.open).toBe(false);
+    expect(own(f)).toMatchObject({ phase: 'tell', attack: 'roll', step: 1 });
+    // A second blast of its own while it stands open takes its share and stuns no more (the role's note on l.362).
+    expect(own(f).blasted).toBe(1);
+  });
+
+  it('with no seconds of a stun in its kit a blast of its own takes its share and its loop goes on', () => {
+    const f = fixture();
+    rideTo(f, at(f.body.pos, bearing(f.body.pos, middle(f)), kitCardNumber('Bo1', 'Tell', 'radius_L')));
+    untilPhase(f, 'tell', 'lob');
+    const first = ringsOf(f, 'lob')[0]!.hazard;
+    park(f);
+    toBurst(f, first);
+    expect(own(f).blasted).toBe(1);
+    expect(own(f).phase).not.toBe('beat');
+    expect(f.fight.open).toBe(false);
+  });
 });
 
 describe('how it moves (l.362)', () => {
-  it('stands through its rests while the data names none of its lengths, and inside the ring wall always', () => {
+  it('stands through its rests where its kit holds none of the lengths of its ride, and inside the ring wall always', () => {
     const f = fixture();
-    if (f.kit.keepFromL !== null || f.kit.keepToL !== null || f.kit.fleeL !== null) return;
     const stood = { ...f.body.pos };
     until(f, () => {
       // The rider rides at it, nearer each rest.
@@ -788,8 +858,125 @@ describe('how it moves (l.362)', () => {
     }, 'a loop');
   });
 
-  it.todo('keeps 3 to 4 L from the rider at Walk in its rests: waits for the data\'s names bombardier.keep_from_L and bombardier.keep_to_L (DV17)');
-  it.todo('waddles away at Run when the rider comes within 2 L: waits for the data\'s name bombardier.flee_within_L (DV17)');
+  it('"keeps 3 to 4 L away at Walk": farther than the band\'s far end it walks in at the rider in its rests, no nearer than that end; there it stands; it walks in no other phase', () => {
+    const { f, from, to } = riding();
+    expect(from).toBeLessThan(to);
+    const stride = walk(f) / f.data.stepHz;
+    // The case: the rider in the ring's middle, the Bombardier by the wall, farther from him than the far end.
+    expect(far(f.body.pos, middle(f))).toBeGreaterThan(to);
+    let walked = 0;
+    const play = (stop: () => boolean, what: string): void => {
+      until(f, () => {
+        if (stop()) return true;
+        park(f);
+        const was = { ...f.body.pos };
+        const before = far(was, middle(f));
+        tick(f);
+        const moved = far(f.body.pos, was);
+        if (own(f).phase === 'rest') {
+          // One stride of Walk at the rider, or what is left to the far end.
+          expect(moved).toBeCloseTo(Math.max(0, Math.min(stride, before - to)), 9);
+          if (moved > 0) {
+            walked += 1;
+            near(f.body.pos, at(was, bearing(was, middle(f)), moved));
+          }
+        } else expect(moved).toBe(0);
+        return false;
+      }, what);
+    };
+    play(() => far(f.body.pos, middle(f)) <= to + NEAR / 1000, 'the far end of the band');
+    expect(walked).toBeGreaterThan(0);
+    expect(far(f.body.pos, middle(f))).toBeCloseTo(to, 9);
+    // Inside the band it stands: a whole loop more, and it has not moved.
+    const stood = { ...f.body.pos };
+    const loop = own(f).loop;
+    play(() => own(f).loop > loop + 1, 'a loop more');
+    near(f.body.pos, stood);
+  });
+
+  it('nearer than the band\'s near end and outside the nearer length it backs off at Walk, straight from the rider, no farther than that end', () => {
+    const { f, from, flee } = riding();
+    expect(flee).toBeLessThan(from);
+    const stride = walk(f) / f.data.stepHz;
+    lastTickOf(f, 'recovery', 'lob');
+    // The case: the Bombardier by the ring's middle with the ring before it, the rider between the two lengths from it.
+    const spot = at(middle(f), 7 / 3, 1 / 2);
+    const rider = at(spot, 7 / 3 + Math.PI, (flee + from) / 2);
+    stage(f, spot, rider);
+    let backed = 0;
+    for (;;) {
+      const was = { ...f.body.pos };
+      const before = far(was, rider);
+      rideTo(f, rider);
+      tick(f);
+      if (own(f).phase !== 'rest') break;
+      const moved = far(f.body.pos, was);
+      expect(moved).toBeCloseTo(Math.max(0, Math.min(stride, from - before)), 9);
+      if (moved > 0) {
+        backed += 1;
+        near(f.body.pos, at(was, bearing(rider, was), moved));
+      }
+      expect(far(f.body.pos, rider)).toBeLessThanOrEqual(from + NEAR / 1000);
+    }
+    expect(backed).toBeGreaterThan(0);
+    expect(own(f).blasted).toBe(0);
+  });
+
+  it('"when the rider comes within 2 L it waddles away at Run": inside the nearer length it flees him at Run, and past that length backs off at Walk', () => {
+    const { f, from, flee } = riding();
+    const runStride = run(f) / f.data.stepHz;
+    const walkStride = walk(f) / f.data.stepHz;
+    expect(runStride).toBeGreaterThan(walkStride);
+    lastTickOf(f, 'recovery', 'lob');
+    const spot = at(middle(f), 7 / 3, 1 / 2);
+    const rider = at(spot, 7 / 3 + Math.PI, flee / 2);
+    stage(f, spot, rider);
+    let ran = 0;
+    for (;;) {
+      const was = { ...f.body.pos };
+      const before = far(was, rider);
+      rideTo(f, rider);
+      tick(f);
+      if (own(f).phase !== 'rest') break;
+      const moved = far(f.body.pos, was);
+      if (before < flee) {
+        ran += 1;
+        expect(moved).toBeCloseTo(runStride, 9);
+      } else {
+        expect(moved).toBeCloseTo(Math.max(0, Math.min(walkStride, from - before)), 9);
+      }
+      if (moved > 0) near(f.body.pos, at(was, bearing(rider, was), moved));
+      // Inside the ring wall always.
+      expect(far(f.body.pos, middle(f))).toBeLessThanOrEqual(f.fight.ring!.r - f.body.radius + NEAR);
+    }
+    expect(ran).toBeGreaterThan(0);
+    // In no phase but a rest does the rider's nearness move it: it stands through the tell that follows.
+    const stood = { ...f.body.pos };
+    rideTo(f, at(f.body.pos, 7 / 3 + Math.PI, flee / 2));
+    tick(f);
+    expect(own(f).phase).not.toBe('rest');
+    expect(f.body.pos).toEqual(stood);
+  });
+
+  it('a rider who keeps at its heels drives it to the ring wall and along it: it flees at Run each tick of a rest and never leaves the ring', () => {
+    const { f, flee } = riding();
+    const runStride = run(f) / f.data.stepHz;
+    lastTickOf(f, 'recovery', 'lob');
+    let ran = 0;
+    for (;;) {
+      // The rider rides at it from the ring's middle side, inside the nearer length.
+      const rider = at(f.body.pos, bearing(f.body.pos, middle(f)), flee / 2);
+      const was = { ...f.body.pos };
+      rideTo(f, rider);
+      tick(f);
+      if (own(f).phase !== 'rest') break;
+      ran += 1;
+      expect(far(f.body.pos, was)).toBeLessThanOrEqual(runStride + NEAR / 1000);
+      expect(far(f.body.pos, was)).toBeGreaterThan(0);
+      expect(far(f.body.pos, middle(f))).toBeLessThanOrEqual(f.fight.ring!.r - f.body.radius + NEAR);
+    }
+    expect(ran).toBeGreaterThan(0);
+  });
 });
 
 describe('a Freeze and a Rise again', () => {
