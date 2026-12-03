@@ -568,7 +568,7 @@ Not watched (NOT DONE): the pose and role words of a fight (each owner lists his
 
 For the contract's next rev (after 3A and 3B; agreed with J, 4:14 AM MT): `BossFight.grounds?: BossGround[]`, `BossGround { id: number; kind: string; shape: AnyShape; since: Tick; until: Tick; state?: string }`, a signature's neutral ground that hurts and blocks nobody and that the scene alone reads (one seam is one entry, a capsule end to end, kind 'graftSeam', state 'crossed' then 'returned'; LA2-blackwood-weald.md l.31 to l.37). And C's ask of 4:23 AM MT: `shockSpent?: true` on the request `EnemyHit`, copied to the event by `enemies.damage` and `boss.damage` as `smite` is.
 
-## Contract 3A2 (`agent/contract-3a2`, `1191800c`, `8f40cd56` and `865bf051` on main `4d7e88cd`; Dec 3, 2026, 5:12 to 5:33 AM MT)
+## Contract 3A2 (`agent/contract-3a2`, `1191800c`, `8f40cd56` and `865bf051` on main `4d7e88cd`; Dec 3, 2026, 5:12 to 5:26 AM MT)
 
 The lead's order of 5:07 AM MT on C's finding of 5:01 AM MT (and J's of 5:15 AM MT, the same): with `weaponFired`, `statusLaid` or `ringFell` sent, the bed's runs failed on "an event of no kind of the contract". It is the fault of the bed named in the section above, cut as a rev of its own from main: `bed.ts` takes a name of `EVENT_TYPES` or of `CONTRACT_3_EVENTS` (the README's pick 15; the names do not move before 3B), and `tests/sim/integration/contract3-events.test.ts` (22 tests) puts one whole event of every one of the 19 names through the bed's check, alone and in a short run of the bed on the real modules in which the enemies send one of each.
 
