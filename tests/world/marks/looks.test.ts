@@ -667,4 +667,38 @@ describe('the neutral families of the contract (spark, aura, spot, bracket): eac
       said.mockRestore();
     }
   });
+
+  // The lead's mail of Dec 3, 2026, 10:02 AM MT: "a caught throw must never pass silently in a trial, so the
+  // test of every look asking that the guard caught nothing is the line that counts". The four neutral words
+  // (the contract's R71) are asked the same through the row's own guarded painter: each on every shape of the
+  // scene's, under both looks that hurt nobody, at the start of a tell, within it and in the strike.
+  // It stands last in this file: the test before it counts what is said of a word on a wrong shape.
+  it('every neutral word on every shape, under both looks that hurt nobody: it draws and the guard catches nothing', () => {
+    const [, , painter] = MARK_ROWS.find(([kind, look]) => kind === 'warning' && look === ANY)!;
+    const said = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    try {
+      const caught = painterFaults().length;
+      let asked = 0;
+      for (const word of NEUTRAL_WORDS) {
+        for (const look of [SOLID_LOOK, NEUTRAL_LOOK]) {
+          for (const shape of HAZARD_SHAPES) {
+            for (const moment of [{ form: 'tell', t: 0 }, { form: 'tell', t: 0.5 }, { form: 'live', t: 1 }]) {
+              const it0 = item('warning', { x: 3, y: 4, x2: 6, y2: 5, size: 2, size2: shape === 'circle' ? 0 : 1, angle: 0.3, arc: 0.6, look, shape, mark: word, ...moment });
+              const rec = recorder(1 / 32);
+              expect(() => painter(it0, rec.sink), `${word} ${look} ${shape}`).not.toThrow();
+              expect(rec.parts.length, `${word} ${look} ${shape} lays something`).toBeGreaterThan(0);
+              asked++;
+            }
+          }
+        }
+      }
+      expect(asked).toBe(NEUTRAL_WORDS.length * 2 * HAZARD_SHAPES.length * 3);
+      expect(painterFaults().slice(caught)).toEqual([]);
+      // RED CONTROL: the guard does catch and keep a throw of a painter: an item with no sink to lay on.
+      expect(() => painter(item('warning', { look: NEUTRAL_LOOK, shape: 'circle', size: 2, mark: 'spark' }), undefined as never)).not.toThrow();
+      expect(painterFaults().slice(caught)).toHaveLength(1);
+    } finally {
+      said.mockRestore();
+    }
+  });
 });
