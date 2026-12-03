@@ -2,8 +2,11 @@
 // the plan says, it ends. The bed and the proof are ./bed.ts; every place below is made of the card's own
 // numbers, read by their keys.
 import { describe, expect, it } from 'vitest';
-import { eliteNumber } from '../../../../src/sim/enemies/elites/index';
-import { half, makeEliteBed, prove, runOut, start } from './bed';
+import { settingNumber } from '../../../../src/data/index';
+import type { DataId, Enemy, EnemyHit, Hazard } from '../../../../src/sim/contract/index';
+import { eliteNumber, elites } from '../../../../src/sim/enemies/elites/index';
+import { beatsOf, cued, half, makeEliteBed, momentsOf, NEVER, prove, runOut, start } from './bed';
+import type { EliteBed } from './bed';
 
 describe('Chime Caller (ENEMIES-elites.md l.529)', () => {
   it('Resonant Chime-Staff: an arc round the planted staff, open on the rider', () => {
@@ -78,5 +81,224 @@ describe('Chime Caller (ENEMIES-elites.md l.529)', () => {
     expect(held.bed.links.length).toBe(1);
     held.bed.step();
     expect(held.bed.links.length).toBe(2);
+  });
+});
+
+// The planted Chime-Staff (ENEMIES-elites.md l.540 to l.547; contract 3A3, a part of the enemies' own;
+// kit/addenda/012-sizes-and-lengths.md, rule 3: "Its target circle is the Light row's,
+// `enemy_light_hurt_radius_L`, read by that name, about the staff's foot where it is planted").
+describe('the planted Chime-Staff (ENEMIES-elites.md l.540 to l.547; addendum 012, rule 3)', () => {
+  const heading = 'Resonant Chime-Staff, Chime Caller';
+  const n = (key: string): number => eliteNumber(heading, key);
+  const WEAPON = 'test.weapon' as DataId;
+  /** The marks of the Caller's that still stand (a spent one stays in the bed's list). */
+  const marks = (bed: EliteBed): Hazard[] => bed.hazards().filter((h) => h.phase !== 'spent');
+  const staffs = (bed: EliteBed): Enemy[] => bed.state.enemies.filter((o) => o.form === 'part' && o.parent === bed.e.id && !o.gone);
+  /** A hit of the rider's on the staff, as the module hands it to the holder's hand (src/sim/enemies/frame.ts, Hand.partHit). */
+  const strike = (bed: EliteBed, part: Enemy, amount: number): number => {
+    const hit: EnemyHit = { enemyId: part.id, amount, crit: false, weapon: WEAPON };
+    return elites.partHit!(bed.state, bed.ctx, bed.e, part, amount, hit, bed.host);
+  };
+  /** The Caller at the bed's middle, the rider ahead of it in the card's range, the card begun: its bed, its place in the hand and its staff. */
+  const planted = (veteran = false, setup?: (bed: EliteBed) => void): { bed: EliteBed; at: number; staff: Enemy } => {
+    const bed = makeEliteBed('Chime Caller', false, veteran);
+    bed.rider(half(n('rangeFrom_L') + n('range_L')), 0);
+    setup?.(bed);
+    const at = start(bed, heading);
+    bed.bag().cds = bed.bag().cds.map(() => NEVER);
+    expect(staffs(bed).length).toBe(1);
+    return { bed, at, staff: staffs(bed)[0]! };
+  };
+
+  it('is planted on the tell\'s first tick, a part of the Caller\'s where the arc is centred, its target circle the Light row\'s by its name', () => {
+    const { bed, staff } = planted();
+    expect(staff.owner).toBe('enemies');
+    expect(staff.parent).toBe(bed.e.id);
+    expect(staff.body).toBe(bed.e.body);
+    // "1.80 L ahead of its shadow" (l.540), toward the rider, who rides on the bed's x.
+    expect(staff.pos.x - bed.e.pos.x).toBeCloseTo(n('plant_L'));
+    expect(staff.pos.y).toBeCloseTo(bed.e.pos.y);
+    const arc = bed.hazards()[0]!.shape;
+    expect(arc.kind).toBe('sector');
+    if (arc.kind === 'sector') expect([arc.x, arc.y]).toEqual([staff.pos.x, staff.pos.y]);
+    // Addendum 012, rule 3: the number is read by the name.
+    expect(staff.hurtRadius).toBe(settingNumber('enemy_light_hurt_radius_L'));
+    expect(staff.radius).toBe(settingNumber('enemy_light_body_radius_L'));
+    // "`Light` health class per `BALANCE.md`" (l.540): the bed's Caller is as the first level makes it.
+    expect(staff.maxHp).toBe(settingNumber('hp_light'));
+    expect(staff.hp).toBe(staff.maxHp);
+    expect(staff.contact).toBe(false);
+    expect(staff.targetable).toBe(true);
+    expect(bed.bag().part).toEqual({ id: staff.id, hp: staff.maxHp });
+  });
+
+  it('is as grown as the Caller that holds it', () => {
+    // A Caller of a later level: its health is the first level's times what the level added (the bed's body
+    // is made with a health of one, src/sim/contract/stubs.ts; the growth here is a number of this test's own).
+    const growth = settingNumber('hp_light');
+    const { staff } = planted(false, (bed) => {
+      bed.e.maxHp *= growth;
+      bed.e.hp = bed.e.maxHp;
+    });
+    expect(staff.maxHp).toBe(settingNumber('hp_light') * growth);
+  });
+
+  it('unbroken: a target through the tell alone, it takes nothing in the chime, and is recalled as the recovery begins', () => {
+    const { bed, at, staff } = planted();
+    const card = bed.cards[at]!;
+    let inTell = 0;
+    let recalled = -1;
+    const seen = runOut(bed, at, () => {
+      if (staffs(bed).length === 0 && recalled < 0) recalled = bed.state.clock.tick;
+      if (bed.keys().st === 'tell') {
+        inTell += 1;
+        expect(staff.targetable).toBe(true);
+      } else if (!staff.gone) {
+        expect(bed.keys().st).toBe('strike');
+        expect(staff.targetable).toBe(false);
+        // "Two outcomes decided before 1.40 s expires" (l.542): a blow in the chime lands nothing.
+        expect(strike(bed, staff, staff.maxHp)).toBe(0);
+        expect(staff.hp).toBe(staff.maxHp);
+      }
+    });
+    expect(inTell).toBe(card.acts[0]!.tell - 1);
+    expect(seen.laid.length).toBe(1);
+    expect(recalled).toBe(seen.laid[0]!.endAt);
+    expect(bed.escaped).toEqual([{ id: staff.id, tick: recalled }]);
+    expect(bed.bag().part).toBeNull();
+    expect(momentsOf(bed).some((m) => m.beat === 'staffBroken')).toBe(false);
+    expect(seen.end - seen.laid[0]!.endAt).toBe(card.recovery);
+  });
+
+  it('a blow short of its health leaves it standing with what is left; the blow that takes the rest breaks it', () => {
+    const { bed, staff } = planted();
+    const some = half(staff.maxHp);
+    expect(strike(bed, staff, some)).toBe(some);
+    expect(staff.hp).toBe(staff.maxHp - some);
+    expect(bed.bag().part!.hp).toBe(staff.maxHp - some);
+    expect(staff.gone).toBe(false);
+    expect(bed.hazards().length).toBe(1);
+    // No more lands than it has left.
+    expect(strike(bed, staff, staff.maxHp)).toBe(staff.maxHp - some);
+    expect(staff.gone).toBe(true);
+    // A blow on a staff that is gone lands nothing.
+    expect(strike(bed, staff, staff.maxHp)).toBe(0);
+  });
+
+  it('broken in the tell: the arc is gone with no hurt, the links are snapped, the moment is sent, and the silent recovery is the broken one', () => {
+    const { bed, at, staff } = planted();
+    const card = bed.cards[at]!;
+    // "Cannot start while its Chime-Staff is planted or reforming" (l.551): the Cadence is due all the while,
+    // with a walker of the land in its reach, and does not begin before the reforming is over.
+    const cadence = bed.cards.findIndex((c) => c.heading === 'Harmonic Cadence, Chime Caller');
+    bed.regular(-half(eliteNumber('Harmonic Cadence, Chime Caller', 'reach_L')), 0);
+    bed.bag().cds[cadence] = 0;
+    bed.step(half(card.acts[0]!.tell), () => expect(bed.bag().card).toBe(at));
+    expect(bed.keys().st).toBe('tell');
+    const beats = beatsOf(bed).length;
+    const broke = bed.state.clock.tick;
+    expect(strike(bed, staff, staff.maxHp)).toBe(staff.maxHp);
+    // "The crimson 240-degree Bell-Arc cancels immediately with zero damage" (l.542).
+    expect(marks(bed).length).toBe(0);
+    expect(bed.escaped).toEqual([{ id: staff.id, tick: broke }]);
+    expect(bed.bag().part).toBeNull();
+    // "Any active `Harmonic Cadence` rally links on LA8 statues snap instantly" (l.542).
+    expect(bed.unlinks).toEqual([{ by: bed.e.id, tick: broke }]);
+    expect(momentsOf(bed).map((m) => m.beat)).toEqual(['staffBroken']);
+    expect(cued('enemyBeat', [bed.e.body, 'staffBroken'])).toBe(true);
+    expect(bed.keys().st).toBe('recover');
+    expect(bed.keys().until - broke).toBe(card.prop!.recovery);
+    expect(card.prop!.recovery).toBe(bed.ctx.ticks(n('brokenRecovery_s')));
+    expect(card.prop!.recovery).not.toBe(card.recovery);
+    // It ends when that recovery does and never pulses; "silent": no beat of the attack after the break.
+    let end = -1;
+    bed.step(card.prop!.recovery + card.acts[0]!.strike, () => {
+      if (end < 0 && bed.bag().card !== at) end = bed.state.clock.tick;
+      if (end < 0) expect(marks(bed).length).toBe(0);
+    });
+    expect(end - broke).toBe(card.prop!.recovery);
+    expect(beatsOf(bed).filter((b) => b.attack === card.name).length).toBe(beats);
+    // The Cadence, held back all the while, begins when the reforming is over.
+    expect(bed.bag().card).toBe(cadence);
+    // "`Cooldown` 4.60 s after Recovery" (l.539).
+    expect(bed.bag().cds[at]).toBe(end + card.cooldown);
+    expect(bed.hits.length).toBe(0);
+  });
+
+  it('a broken staff cancels the Cadence\'s refresh (l.554)', () => {
+    const cadence = 'Harmonic Cadence, Chime Caller';
+    const c = (key: string): number => eliteNumber(cadence, key);
+    const bed = makeEliteBed('Chime Caller');
+    bed.rider(half(n('rangeFrom_L') + n('range_L')), 0);
+    bed.regular(-half(c('reach_L')), 0);
+    const first = start(bed, cadence);
+    const s1 = runOut(bed, first).laid[0]!.liveAt;
+    expect(bed.links.length).toBe(1);
+    // The staff's card next, begun and broken before the Cadence's pulse is due.
+    bed.bag().cds = bed.bag().cds.map((_, i) => (i === first ? NEVER : 0));
+    bed.step();
+    expect(bed.bag().card).toBeGreaterThanOrEqual(0);
+    const staff = staffs(bed)[0]!;
+    const pulse = s1 + bed.ctx.ticks(c('refresh_s'));
+    expect(bed.state.clock.tick).toBeLessThan(pulse);
+    expect(bed.bag().refreshAt).toBe(pulse);
+    strike(bed, staff, staff.maxHp);
+    expect(bed.bag().refreshAt).toBe(-1);
+    bed.step(pulse - bed.state.clock.tick + 1);
+    expect(bed.links.length).toBe(1);
+    expect(momentsOf(bed).map((m) => m.beat)).toEqual(['staffBroken']);
+  });
+
+  it('a veteran\'s staff stands through the echo: a target in each of the two tells and in neither chime, recalled after the echo', () => {
+    const { bed, at, staff } = planted(true);
+    const card = bed.cards[at]!;
+    expect(card.acts.length).toBeGreaterThan(1);
+    const aimed: Record<string, boolean[]> = {};
+    const seen = runOut(bed, at, () => {
+      if (staff.gone) return;
+      const st = `${bed.bag().act}:${bed.bag().st}`;
+      (aimed[st] ??= []).push(staff.targetable);
+    });
+    expect(seen.laid.map((l) => l.form)).toEqual(['arc', 'cone']);
+    expect(Object.keys(aimed)).toEqual(['0:tell', '0:strike', '1:tell', '1:strike']);
+    for (const [st, was] of Object.entries(aimed)) expect([...new Set(was)], st).toEqual([st.endsWith('tell')]);
+    expect(bed.escaped).toEqual([{ id: staff.id, tick: seen.laid[1]!.endAt }]);
+  });
+
+  it('a veteran\'s staff broken in the echo\'s tell: the echo is gone with no hurt and the recovery is the broken one', () => {
+    const { bed, at, staff } = planted(true);
+    const card = bed.cards[at]!;
+    while (!(bed.bag().act === 1 && bed.bag().st === 'tell')) bed.step();
+    expect(marks(bed).map((h) => h.own['form'])).toEqual(['cone']);
+    const broke = bed.state.clock.tick;
+    expect(strike(bed, staff, staff.maxHp)).toBe(staff.maxHp);
+    expect(marks(bed).length).toBe(0);
+    expect(bed.keys().until - broke).toBe(card.prop!.recovery);
+    expect(momentsOf(bed).map((m) => m.beat)).toEqual(['staffBroken']);
+    bed.step(card.prop!.recovery);
+    expect(bed.bag().card).toBe(-1);
+    expect(marks(bed).length).toBe(0);
+  });
+
+  it('a veteran\'s staff broken in the first tell: neither the arc nor the echo is ever laid to hurt', () => {
+    const { bed, at, staff } = planted(true);
+    const card = bed.cards[at]!;
+    bed.step(half(card.acts[0]!.tell));
+    const broke = bed.state.clock.tick;
+    strike(bed, staff, staff.maxHp);
+    let end = -1;
+    bed.step(card.prop!.recovery + card.acts[0]!.strike + card.acts[1]!.tell, () => {
+      expect(marks(bed).length).toBe(0);
+      if (end < 0 && bed.bag().card < 0) end = bed.state.clock.tick;
+    });
+    expect(end - broke).toBe(card.prop!.recovery);
+  });
+
+  it('a Caller that leaves forgets its staff, and a blow on it lands nothing', () => {
+    const { bed, staff } = planted();
+    bed.leave();
+    expect(bed.bag().part).toBeNull();
+    expect(strike(bed, staff, staff.maxHp)).toBe(0);
+    expect(momentsOf(bed).some((m) => m.beat === 'staffBroken')).toBe(false);
   });
 });
