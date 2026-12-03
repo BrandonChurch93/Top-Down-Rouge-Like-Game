@@ -2,6 +2,27 @@
 
 Q8, the interface kit (P13 of work/SAMPLE-MAP.md 3.2; its section 1.8). Branch `agent/world-kit`. Start: Dec 3, 2026, 2:32 AM MT.
 
+## KIT 6 rev 2: Pause bound, every icon of every screen, the twenty parts the most elements name
+
+Written Dec 3, 2026, 9:30 AM MT. HELD LOCAL until Q1 or the lead says WORLD 7 is cut (the lead's ruling of 8:56 AM MT). No take, nothing generated.
+
+- PAUSE: `SCREENS` holds `pause`. The three takes are pieces (`pieces/icon.resume.png` 64 x 75, `icon.restart.png` 69 x 75, `icon.quit.png` 74 x 75, by `pieces/make.py`), bound by `binds.json` with the status `not approved` and their faults; the record's parts of Pause are taken like every part.
+- THE ICONS: `asksOf` asks every icon of every carried layout. MEASURED: of the 68 names, 65 are pictures of the register (17 before), 2 are by code, 1 is listed. 45 painted icons more than rev 1 held, each the references' own file.
+- `icon.arrow`, `icon.plus`: by code (the lead's ruling of 9:21 AM MT). `--take` reads the compose tool's glyph from `research/round7/compose/icons.json` and writes a row of kind `glyph` (the box from the file's own note, each stroke's path and width as written, round ends and joins, the file's sha256); the register carries it under `by_code`. THE PAINTER'S (G3) to draw: until then the still shows the plate and the ring there (the sheet, the Codex's band, last cut).
+- LISTED AS LACKING, one: `references/kit/parts/redraw/seal.seal.png` (an icon named by a file's path in `main_menu` `view_victory`; G's layout, the lead's word).
+- THE TWENTY PARTS of step 2, worst first by G3's count: `tab`, `button.iconbox`, `plate.lesson.stud`, `plate.wallet`, `chip`, `header.bar`, `path.dash`, `button.dock`, `medallion.element`, `plaque.land`, `icon.turn_left`, `key.wide`, `bar.fill.gold` (by code), `bar.groove.track`, `frame.page.rails.t1`, `node`, `plinth`, `cap.bumper`, `badge`, `plate.notice.stud`. Two carry the record's fault in their rows, in its words: `frame.page.rails.t1`, `header.bar`: for Brandon's list.
+- MEASURED (`--take`, then `--check`): 151 parts on 138 pictures, 6 by code, 1 lacking, 142 files, 16,924,779 bytes. 67 originals more (61 PNG, 6 WebP), none with content credentials; `npm run marks` PASS. Contrast over all six screens (`node pipeline/art/ui_kit.contrast.mjs`): 8,100 words in sight, 6,984 measured, 0 under their floor, 1,116 not measured; over Pause alone 833 in sight, 755 measured, 0 under, 78 not measured (the words on a fill by code and on the field).
+- TESTS: `tests/world/kit/ui_kit.test.ts` holds two more (every icon of every carried layout is a picture, a glyph by code, or listed; the glyphs carry the record's own numbers), and the test of the names taken ahead reads each name's screens from the layouts.
+- THE SHEET (`proof/Dusk Knight - kit rev 2, the icons and parts of every screen on Pause, the Codex armoury, Upgrades and the Stable at the game's size - 3327x4632.png`): `pause/pause_build`, `codex_armoury/early`, `upgrades/focus_row_buy`, `stable/mutation_preview`, wide window, through the door on this tree (`node tests/world/kit/stills.mjs pause codex_armoury upgrades stable settings`), each at 100% with cuts at 3 times. `proof_cuts.py` now finds an icon by its name too.
+
+SEEN IN THE STILLS, not the kit's (each named to the lead):
+
+- Pause: `icon.resume`, `icon.restart`, `icon.quit` and the gear on SETTINGS do not show: each stands beside words, where the composer lays no icon (R58). The three pieces are in the register and unseen until R58.
+- The Stable: the right turn arrow is drawn as the left one. The layout's element is `"part": "icon.turn_left", "flip": "h"` (`stable/mutation_preview_computer.json`, `Turn right arrow`), as the record's SCHEMA says a mirror is asked (l.549: "The tool does not mirror a part by its row: the element writes `\"flip\": \"h\"`"). MEASURED by `rg`: no file of `src/ui/*.ts` reads an element's `flip`; 46 screens' layouts hold the word.
+- The Codex: the recipe's plus and arrow are the plate and the ring until the painter draws the glyphs.
+
+NOT DONE: batches 3 and 4, the 30 parts that remain of the sixty (`banner.save`, `panel.parchment.ornament`, `cap.round`, `cap.trigger.wide`, `tag.new`, `panel.parchment.frame`, `plate.name.mount`, `panel.gold`, `plate.notice`, `button.warn`, `frame.page.corners.t2`, `button.second2`, `flourish.rule`, `plate.lesson`, `tooltip`, `tooltip.pointer`, `ring.medallion`, `card.frame.gold`, `field.text`, `banner.danger`, `base.knight`, `card.frame.evolved`, `seal.collar`, `scroll.thumb`, `scroll.track`, `button.disabled.run970`, `pill.dark.plain.h160`, `cap.small`, `button.danger.c.t1`, `button.danger`), with `turned` for the two scroll parts and the two proofs' files by path; the licence frame's `from` (R49); the two stills on Q1's tree.
+
 ## The icons, counted (the lead's asking of Dec 3, 2026, 9:15 AM MT); MEASURED, no build
 
 Read: every `icon` of every layout of `src/ui/layouts/` (47 screens, every family and Text size), the slicing record's rows (`research/round7/compose/parts/parts.json`), and `git ls-tree -r --name-only origin/main references/kit/` (268 names). Written Dec 3, 2026, 9:20 AM MT.
