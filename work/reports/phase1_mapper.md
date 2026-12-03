@@ -1,5 +1,29 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## OWED rev 9 at T32's landing (Dec 3, 2026, 1:13 PM MT, read from the clock)
+
+OWED rev 9 is `5f6e2ba6` on `agent/phase2-map` (`work/OWED.md`, pushed 1:13 PM MT). It holds main 470a8a74 (T32's landing, merged into both branches with the trailer: `agent/parts` e6f41350, `agent/phase2-map` 2779badf). ASKS stays rev 24.
+
+- Counts (MEASURED by the script that writes the file): 485 open rows of 696 ids; 28 closed in this rev, 47 new (O650 to O696), 29 moved to another wait. By wait: nothing 191, the lead 144, another owner 98, not owed 25, Brandon 16, CONTRACT 4 8, the data 3, UNKNOWN 0, CONTRACT 3 0.
+- T32 as landed: all 30 revs of its list are ancestors of main (MEASURED one by one); every open row that named one of them was read again (57 rows and eight others); 24 rows closed by the landing.
+- t33's list (the lead's mail of 12:48 PM MT, 20 revs): each row whose rev is in it says so; all 20 are on origin and none on main (MEASURED).
+- BUILD-31: 22 rows (O671 to O692), each line on its owner's row as the lead named the owners at 12:29 PM MT, cited from the text attached to the lead's mail of 12:32 PM MT (`work/manager/BUILD-31.md` is not on main at the fetch of 1:13 PM MT: MEASURED).
+- Addendum 015: 5 rows (O666 to O670). The lead named no owner: PICK of mine, each placed by the file the rule names (V1's saves; G for rule 1, already ordered as O657).
+- New from the fetch of 12:45 PM MT: WEAPONS 11 (O693, the lead's to list), the sound's measure that no middle boss sends `attackBeat` or `bossBeat`, 490 cues silent (O694, the lead's to order), the giants' hit by the word of flashing (O695), the elites agent's answer on O451 (mail of 12:55 PM MT).
+- O537 closed: `tests/ui/binders/upgrades.test.ts` is green on T32's main (15 passed in my whole run).
+
+MEASURED, the one whole run of this rev: `nice -n 15 npm test` on e6f41350, 12:46:42 to 1:05:02 PM MT: exit 1; 620 files, 619 passed, 1 failed; 9,502 tests passed, 1 failed, 1 expected fail, 47 skipped, 14 todo; the plan-values check and `tsc --noEmit` passed. The red: `tests/sim/director/first-minute.test.ts`, "LA1.6 plays on until a body of a hand is on the field, with no throw", timed out at the runner's 5000 ms (5,230 ms). The file alone, niced, 1:05:12 to 1:06:58 PM MT: 83 passed, that test 3,769 ms. Row O696 (the enemies agent's: the test names no limit and runs at three quarters of the runner's alone). `npm run build` exit 0 (2,911 files, 77,475,610 bytes); `node pipeline/parts.mjs --check` PASS; `tests/tools/parts.test.ts` 17 passed inside the run. The trial tree `trial/t32` b7bdb518 differs from main in 19 files, none of the code or the tests (MEASURED by `git diff --name-only`); the trial's own counts are UNKNOWN to me.
+
+Faults of mine in this rev:
+- A script of mine (the store's pass over the landing, `nice -n 19`, some hundreds of `git` calls) ran beside the whole run from about 12:49 to 12:52 PM MT, and small `git` reads until 12:57 PM MT. The run's one red is a time limit, so it is not proven the test's own. The rule was mine to keep: nothing of mine beside the whole run.
+- The whole run was started without the json reporter. The skipped counts were read file by file from what the runner printed (620 lines, no file differs from rev 8's record); the todo were measured by a second run of the 11 files that hold one (14).
+- The file's opening line and the commit's subject say "31 moved"; section 1 and section 2.3 count 29 moved to another wait (the 31 counts two rows whose wait changed and that closed in the same rev). The 29 is the count; the line is set right in rev 10.
+
+NOT DONE:
+- The fetches of 1:05 and 1:13 PM MT are not read: 25 branches of other owners moved by 1:05 PM MT and ten more heads by 1:13 PM MT (among them ELITES 14, SCENE 29 rev 7, SOUND 13, J's report of LOOSE DRUM and RULE 10, B's keg test with a red of tsc where CONTRACT 3B meets T32's main, SIGNS B, KIT 8, WORLD 10). Rev 10 reads them.
+- The lords' second reading is of T31's main; rev 10 of the lords 5 to 8 (on main with T32) was not read again line by line.
+- The gate was not run; no owner's proof was run by me.
+
 ## After rev 8: BUILD-31 laid, addendum 015 laid, the fetches of 12:24, 12:30 and 12:39 PM MT (Dec 3, 2026, 12:44 PM MT, read from the clock)
 
 NOT A REV: rev 9 of `work/OWED.md` is being cut from this store and follows on `agent/phase2-map`. What stands here is what the store holds past rev 8 48cb82e1.
