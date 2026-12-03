@@ -550,7 +550,7 @@ describe('B6 Empty Basin', () => {
   const [strikeS, fromS, toS] = take(B6, 'Strike', '^NUM s, Heavy once\\. At NUM s the whole marked T upwells and remains live to NUM s\\.');
   const [recoveryS] = take(B6, 'Recovery', '^NUM s\\.');
 
-  it('from its warning to its strike: a stem from the drain seal and a crossbar at its far end, the whole T live at once to the strike\'s end', () => {
+  it('from its warning to its strike: three joined segments, a stem from the drain seal and the two arms of a crossbar at its far end, the whole T live at once to the strike\'s end', () => {
     const f = baron();
     const body = enter(f);
     toPhase(f, 3);
@@ -558,14 +558,24 @@ describe('B6 Empty Basin', () => {
     expect(own(f)).toMatchObject({ step: 'tell', card: 'B6', slot: 0, fallback: false });
     const ring = ringOf(f);
     const axis = view(f).gate;
-    expect(hazards(f).map((h) => h.own['part'])).toEqual(['stem', 'bar']);
+    // "Three joined Bolt segments forming a T".
+    expect(hazards(f).map((h) => h.own['part'])).toEqual(['stem', 'back', 'forth']);
     for (const h of hazards(f)) {
       expect(h).toMatchObject({ phase: 'tell', class: 'Heavy', attack: 'Empty Basin', ownerId: body.id, once: true });
       expect(h.raw).toBeCloseTo(rawOf(f, 'Heavy'));
     }
     const stem = part(f, 'stem')!.shape;
-    const bar = part(f, 'bar')!.shape;
     const end = at(ring, axis, stemLong!);
+    const arms = [part(f, 'back')!.shape, part(f, 'forth')!.shape];
+    /** The crossbar: its two arms together. */
+    const bar = { has: (p: Vec): boolean => arms.some((a) => inside(a, p)) };
+    // The arms are joined where the stem meets the bar, an arm to each side of it, and are one bar's width.
+    for (const [k, a] of arms.entries()) {
+      if (a.kind !== 'capsule') throw new Error('an arm of the crossbar is a capsule');
+      expect(a.r).toBeCloseTo(barWide! / 2);
+      const joint = k === 0 ? { x: a.x1, y: a.y1 } : { x: a.x0, y: a.y0 };
+      expect(Math.hypot(joint.x - end.x, joint.y - end.y)).toBeLessThan(NEAR);
+    }
     expect(inside(stem, at(ring, axis, NEAR))).toBe(true);
     expect(inside(stem, at(ring, axis, stemLong! - NEAR))).toBe(true);
     expect(inside(stem, at(at(ring, axis, stemLong! / 2), axis + QUARTER, stemWide! / 2 - NEAR))).toBe(true);
@@ -573,20 +583,26 @@ describe('B6 Empty Basin', () => {
     // "behind the seal as the verified escape".
     expect(marked(f, at(ring, axis + Math.PI, NEAR))).toBe(false);
     for (const side of [-1, 1]) {
-      expect(inside(bar, at(end, axis + side * QUARTER, span! - NEAR))).toBe(true);
-      expect(inside(bar, at(end, axis + side * QUARTER, span! + NEAR))).toBe(false);
-      expect(inside(bar, at(at(end, axis + side * QUARTER, span! / 2), axis, barWide! / 2 - NEAR))).toBe(true);
-      expect(inside(bar, at(at(end, axis + side * QUARTER, span! / 2), axis, barWide! / 2 + NEAR))).toBe(false);
-      expect(inside(bar, at(at(end, axis + side * QUARTER, span! / 2), axis, -(barWide! / 2 + NEAR)))).toBe(false);
+      expect(bar.has(at(end, axis + side * QUARTER, span! - NEAR))).toBe(true);
+      expect(bar.has(at(end, axis + side * QUARTER, span! + NEAR))).toBe(false);
+      expect(bar.has(at(at(end, axis + side * QUARTER, span! / 2), axis, barWide! / 2 - NEAR))).toBe(true);
+      expect(bar.has(at(at(end, axis + side * QUARTER, span! / 2), axis, barWide! / 2 + NEAR))).toBe(false);
+      expect(bar.has(at(at(end, axis + side * QUARTER, span! / 2), axis, -(barWide! / 2 + NEAR)))).toBe(false);
+      // Each arm is its own side's: the far half of an arm is no part of the other.
+      expect(inside(arms[side < 0 ? 0 : 1]!, at(end, axis + side * QUARTER, span! - NEAR))).toBe(true);
+      expect(inside(arms[side < 0 ? 1 : 0]!, at(end, axis + side * QUARTER, span! - NEAR))).toBe(false);
     }
+    // The join is whole: the bar's full width where the two arms meet.
+    expect(bar.has(at(end, axis, barWide! / 2 - NEAR))).toBe(true);
+    expect(bar.has(at(end, axis, -(barWide! / 2 - NEAR)))).toBe(true);
     expect(lasts(f)).toBe(f.ctx.ticks(tellS!));
     expect([fromS, toS]).toEqual([0, strikeS]);
     const of = strikeTicks(f);
     expect(of).toBe(f.ctx.ticks(strikeS!));
     for (;;) {
-      expect(live(f).map((h) => h.own['part'])).toEqual(['stem', 'bar']);
+      expect(live(f).map((h) => h.own['part'])).toEqual(['stem', 'back', 'forth']);
       expect(part(f, 'stem')!.shape).toEqual(stem);
-      expect(part(f, 'bar')!.shape).toEqual(bar);
+      expect([part(f, 'back')!.shape, part(f, 'forth')!.shape]).toEqual(arms);
       if (strikeTick(f) === of - 1) break;
       tick(f);
     }
@@ -617,7 +633,10 @@ describe('B6 Empty Basin', () => {
       return s?.kind === 'capsule' ? { x: s.x0 + (s.x1 - s.x0) * share, y: s.y0 + (s.y1 - s.y0) * share } : f.state.rider.pos;
     };
     expect(hitsOf('B6', 3, (f) => mid(f, 'stem', 1 / 2))).toEqual(['Empty Basin, Heavy']);
-    expect(hitsOf('B6', 3, (f) => mid(f, 'bar', 0))).toEqual(['Empty Basin, Heavy']);
+    expect(hitsOf('B6', 3, (f) => mid(f, 'back', 0))).toEqual(['Empty Basin, Heavy']);
+    expect(hitsOf('B6', 3, (f) => mid(f, 'forth', 1))).toEqual(['Empty Basin, Heavy']);
+    // On the join, where the stem and both arms lie: one damage event, as a card deals (l.34).
+    expect(hitsOf('B6', 3, (f) => mid(f, 'forth', 0))).toEqual(['Empty Basin, Heavy']);
     expect(hitsOf('B6', 3, (f, body) => baronAnswer(f, own(f), body)!)).toEqual([]);
   });
 });
