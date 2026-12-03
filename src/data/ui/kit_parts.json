@@ -357,7 +357,7 @@
       "thing": "Locked"
     },
     {
-      "how": "a gold line 3 pt wide with a dark line 1 pt wide outside it, drawn 3 pt outside the metal edge (LR239 (3)). At least 3 to 1 against what is behind it: [WCAG 1.4.11](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html).",
+      "how": "a gold line 3 pt wide with a dark line 1 pt wide outside it, drawn 3 pt outside the metal edge (LR239 (3)). At least 3 to 1 against what is behind it: WCAG 1.4.11.",
       "thing": "Focus ring"
     },
     {
@@ -369,7 +369,7 @@
       "thing": "Dim layer"
     },
     {
-      "how": "A toggle moves its knob and sets On or Off beside the pill; a selected tab is gold-faced and its label darkens; a locked thing carries the padlock (LR239 (5); [WCAG 1.4.1](https://www.w3.org/WAI/WCAG21/Understanding/use-of-color)).",
+      "how": "A toggle moves its knob and sets On or Off beside the pill; a selected tab is gold-faced and its label darkens; a locked thing carries the padlock (LR239 (5); WCAG 1.4.1).",
       "thing": "No state by colour alone"
     },
     {

@@ -444,26 +444,26 @@
         [
           "LA4-D1",
           "Giant Dune Scorpion: Venom Spray radial Bolt lines with safe wedges that earn a 2.0 s opening when threaded",
-          "Enemies mostly attack by approaching; no standard radial warning wedges found ([Vampire Survivors Wiki, Enemies](https://vampire.survivors.wiki/w/Enemies))",
+          "Enemies mostly attack by approaching; no standard radial warning wedges found (Vampire Survivors Wiki, Enemies)",
           "UNKNOWN for a radial spray that rewards stepping inward for a longer stun",
           "8 radial Bolt lines (0.9 s tell, Hit) with 2.12 L wedges from 3.1 L out (LR471 (8) point 1); riding into a wedge earns `scorpion.spray_open_s` = 2.0 s (`open_bonus_boss`)",
-          "Follows Halls of Torment's Lord of Pain circular skull pattern where players stay in the gaps between projectiles ([Gamepressure](https://www.gamepressure.com/newsroom/halls-of-torment-how-to-beat-lord-of-pain-first-final-boss-explai/zc5acc)), and goes further by rewarding brave inward positioning with a clear opening"
+          "Follows Halls of Torment's Lord of Pain circular skull pattern where players stay in the gaps between projectiles (Gamepressure), and goes further by rewarding brave inward positioning with a clear opening"
         ],
         [
           "LA4-D2",
           "Jackal Sun-Archer: Sun-Mirror Flank replacing generic Solar Arrow endpoint burst (Weakest Five fix)",
           "UNKNOWN for environmental reflection props on bosses",
-          "Manager throws phones that bounce off walls and return, leaving a second or two to rush in ([AppGamer, Chapter 11](https://www.appgamer.com/survivorio/chapter-11-armory-warning)), with no described telegraph",
+          "Manager throws phones that bounce off walls and return, leaving a second or two to rush in (AppGamer, Chapter 11), with no described telegraph",
           "Two angled bronze sun-mirrors; M2 shot 3 shows both incident and reflected Bolt lines for 0.9 s; crossing the Archer's shaded side cancels the shot into `sunarcher.mirror_open_s` = 2.0 s (`open_bonus_boss`)",
           "Turns a bounced shot from a pure dodge tax into a readable positioning puzzle the rider can actively break by flanking the unlit side"
         ],
         [
           "LA4-D3",
           "Cinder Dung-Roller: Chain Blast gives ignited Skitterers a full 0.9 s tell and overturns the boss for 2.0 s",
-          "Shade Bomb self-destructs on approach ([Vampire Survivors Wiki, Enemies](https://vampire.survivors.wiki/w/Enemies)); no boss self-overturn chain found",
+          "Shade Bomb self-destructs on approach (Vampire Survivors Wiki, Enemies); no boss self-overturn chain found",
           "UNKNOWN",
           "Ignited Skitterer curls for a full 0.9 s Landing ring (1.0 L, Hit, depth cap 1); catching the Dung-Roller flips it into `dungroller.overturn_open_s` = 2.0 s (`open_bonus_boss`)",
-          "Builds on Deep Rock Galactic: Survivor's Exploders, which can be herded to trigger chain reactions that damage other bugs ([DRG: Survivor Wiki](https://deeprockgalactic.wiki.gg/wiki/Survivor:Creatures)), while enforcing our 0.9 s tell floor so no explosion ever ambushes the rider"
+          "Builds on Deep Rock Galactic: Survivor's Exploders, which can be herded to trigger chain reactions that damage other bugs (DRG: Survivor Wiki), while enforcing our 0.9 s tell floor so no explosion ever ambushes the rider"
         ],
         [
           "LA4-D4",
@@ -471,15 +471,15 @@
           "UNKNOWN for charging upwind into a takeoff gust",
           "UNKNOWN",
           "S2 keeps its 3.0 L rolling column drum; after S3's 3 L ring clears, the Roc beats a harmless 60-degree, 4.0 L sand downdraft for `greatroc.gust_s` = 1.2 s; riding straight up the gust to within `greatroc.gust_close_L` = 1.8 L stalls its climb for `greatroc.stall_open_s` = 2.0 s (`open_bonus_boss`)",
-          "Completely distinct from Keep's Stone on Stone (Hades Asterius pillar crash, [Game Design Lab, Hades](https://teemo.dev/game-design/hades/systems/enemies-and-bosses-reference/)), LA7 Moth/Horse-Thief, and LA8 Smoke-Chain Bearer, turning the Roc's heavy wingbeat takeoff into a bold head-on charge play with zero forced motion on the knight (LR69)"
+          "Completely distinct from Keep's Stone on Stone (Hades Asterius pillar crash, Game Design Lab, Hades), LA7 Moth/Horse-Thief, and LA8 Smoke-Chain Bearer, turning the Roc's heavy wingbeat takeoff into a bold head-on charge play with zero forced motion on the knight (LR69)"
         ],
         [
           "LA4-D5",
           "Sand-Khan of the Jackals: Outrider Fork tethered flankers replacing passive Sand Trails (Weakest Five fix)",
-          "Giant Enemy Crab summons Drowner ([Vampire Survivors Wiki, Enemies](https://vampire.survivors.wiki/w/Enemies)); no tether-break opening found",
+          "Giant Enemy Crab summons Drowner (Vampire Survivors Wiki, Enemies); no tether-break opening found",
           "UNKNOWN",
           "Paired 1.6 s V-fork sand ripples deliver two gold-tethered Jackal Outriders; killing either within 4.0 s collapses the opposite flank's buff and opens the Khan for `sandkhan.fork_open_s` = 2.0 s (`open_bonus_boss`)",
-          "Combines the protection-link read of Deep Rock Galactic: Survivor's Wardens ([DRG: Survivor Wiki](https://deeprockgalactic.wiki.gg/wiki/Survivor:Creatures)) with Hades' paired-ally loss of synergy when Asterius falls before Theseus ([Game Design Lab, Hades](https://teemo.dev/game-design/hades/systems/enemies-and-bosses-reference/)), giving the Warlord fight a decisive flank play"
+          "Combines the protection-link read of Deep Rock Galactic: Survivor's Wardens (DRG: Survivor Wiki) with Hades' paired-ally loss of synergy when Asterius falls before Theseus (Game Design Lab, Hades), giving the Warlord fight a decisive flank play"
         ],
         [
           "LA4-D6",
@@ -487,7 +487,7 @@
           "UNKNOWN for fleeing burrowing bosses",
           "UNKNOWN",
           "1.0 s neutral 1.5 L digging swirl before a 1.5 s burrow; charging into the swirl collapses the pit for `goldthief.collapse_open_s` = 1.8 s (`open_bonus_boss`) and a bounded coin spill",
-          "Keeps the fleeing loot-carrier chase of Deep Rock Galactic: Survivor's Huuli Hoarder ([DRG: Survivor Wiki](https://deeprockgalactic.wiki.gg/wiki/Survivor:Creatures)), while staying distinct from Keep's Head Off chord-cut and preventing a 1.5 s burrow from feeling like dead invulnerable time on a 30 s escape clock"
+          "Keeps the fleeing loot-carrier chase of Deep Rock Galactic: Survivor's Huuli Hoarder (DRG: Survivor Wiki), while staying distinct from Keep's Head Off chord-cut and preventing a 1.5 s burrow from feeling like dead invulnerable time on a 30 s escape clock"
         ]
       ],
       "section": [
