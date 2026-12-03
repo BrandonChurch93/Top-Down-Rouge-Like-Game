@@ -3,7 +3,7 @@
 // The rider here is the stub, moved by the test at knight_ride_speed_L_s; the module's wall holds him.
 // Every expected number is computed from the data: the settings, the kit cards, the card Giant Hook.
 import { describe, expect, it } from 'vitest';
-import { bossBody, bossFixture, enter, events, hookMeasure, own, planNumber, rideTo, tick, tickWithWall } from './helpers';
+import { bossBody, bossFixture, enter, events, hookMeasure, own, planNumber, rideTo, tick, tickWithWall, until } from './helpers';
 import type { BossFixture } from './helpers';
 import type { Vec } from '../../../src/sim/contract/index';
 
@@ -20,6 +20,20 @@ function staysClose(reach: number): Steer {
     const b = bossBody(f).pos;
     const r = f.state.rider.pos;
     return Math.hypot(b.x - r.x, b.y - r.y) > reach / 2 ? unit(b.x - r.x, b.y - r.y) : { x: 0, y: 0 };
+  };
+}
+
+/** He keeps inside the reach of the boss's close attack, on the boss's side toward the ring's middle, so that no charge carries him to the wall. */
+function staysCloseInside(reach: number): Steer {
+  return (f) => {
+    const ring = f.state.boss!.ring!;
+    const b = bossBody(f).pos;
+    const r = f.state.rider.pos;
+    const to = unit(ring.x - b.x, ring.y - b.y);
+    const side = to.x === 0 && to.y === 0 ? unit(r.x - b.x, r.y - b.y) : to;
+    const at = { x: b.x + side.x * (reach / 2), y: b.y + side.y * (reach / 2) };
+    const stride = f.data.number('knight_ride_speed_L_s') / f.data.stepHz;
+    return Math.hypot(at.x - r.x, at.y - r.y) > stride ? unit(at.x - r.x, at.y - r.y) : { x: 0, y: 0 };
   };
 }
 
@@ -289,7 +303,7 @@ describe('the pace of the Ogre\'s openings', () => {
     const f = bossFixture({ rider: true });
     enter(f, 1);
     const LOOPS = 3;
-    const ticksRidden = rideLoops(f, staysClose(f.data.number('breaker.smash.range_L')), LOOPS);
+    const ticksRidden = rideLoops(f, staysCloseInside(f.data.number('breaker.smash.range_L')), LOOPS);
     const got = openings(f);
     expect(got.length).toBeGreaterThanOrEqual(LOOPS * 2);
     // The open Smash recovery of the card, once a loop.
@@ -305,5 +319,63 @@ describe('the pace of the Ogre\'s openings', () => {
     const quake = T(n('breaker.quake.tell_s')) + extra + T(planNumber('breaker.quake.strike_s')) + T(planNumber('breaker.quake.recovery_s'));
     const longest = charge + Math.max(charge, smashAll) + quake + T(n('ogre.wrongfoot_open_s')) + T(n('boss_opening_s'));
     expect(ticksRidden).toBeLessThanOrEqual(T(planNumber('boss.entry_s')) + longest * LOOPS);
+  });
+
+  // Found on Dec 3, 2026 (measured by B on 6424912 + 191d7c17): the rider's soft shove carries a knight who
+  // stands still before the Ogre to the ring's wall, and the wall holds him 0.52 L inside the Ogre's body. The
+  // way-out check, with the body as a block, finds no way out from inside it. The manager's addendum 007, rule
+  // 1: ENEMIES-bosses.md l.145 holds as written ("the knight pinned against a wall by a block ... the boss
+  // takes its rest instead"). The rider of the test above was moved off that line (staysCloseInside).
+  it('a knight pinned against the wall by the boss\'s body is told no attack and the boss rests; once a ride along the wall has carried him clear the next attack is told', () => {
+    for (let k = 0; k < 8; k++) {
+      const f = bossFixture();
+      enter(f, 1);
+      until(f, () => own(f).loop >= 1 && own(f).phase === 'rest', 'a rest of a loop with plain tells');
+      until(f, () => own(f).until - f.state.clock.tick <= 1, 'the last tick of the rest');
+      const ring = f.state.boss!.ring!;
+      const b = bossBody(f);
+      const body = f.data.number('rider_body_radius_L');
+      const a = (k * Math.PI) / 4;
+      // The Ogre's edge on the wall, the knight's edge on the wall beside its middle: he stands in its body.
+      const ogre = { x: ring.x + Math.cos(a) * (ring.r - b.radius), y: ring.y + Math.sin(a) * (ring.r - b.radius) };
+      const pinned = { x: ring.x + Math.cos(a) * (ring.r - body), y: ring.y + Math.sin(a) * (ring.r - body) };
+      expect(Math.hypot(ogre.x - pinned.x, ogre.y - pinned.y)).toBeLessThan(b.radius);
+      const told = () => f.state.hazards.filter((h) => h.owner === 'boss' && h.phase !== 'spent').length;
+      // Pinned for a loop's length and more: no tell is laid; where an attack was due the rest is taken in its
+      // place, and the loop still ends in its opening (the Ogre does not wait for the rider).
+      const rest = f.ctx.ticks(f.data.numbers('boss_rest_by_land_s')[f.state.meta.level.land - 1]!);
+      const opening = f.ctx.ticks(f.data.number('boss_opening_s'));
+      let rests = 0;
+      let endsAt = own(f).until;
+      for (let i = 0; i < rest * 4 + opening; i++) {
+        b.pos = { ...ogre };
+        b.prev = { ...ogre };
+        rideTo(f, pinned);
+        rideTo(f, pinned);
+        tick(f);
+        expect(['rest', 'opening']).toContain(own(f).phase);
+        expect(told()).toBe(0);
+        // A rest that began on this tick: the one taken in an attack's place names no attack; the loop's own
+        // rest follows it.
+        if (own(f).phase === 'rest' && own(f).until !== endsAt) {
+          expect(own(f).until - f.state.clock.tick).toBe(rest);
+          if (own(f).attack === '') rests += 1;
+        }
+        endsAt = own(f).until;
+      }
+      expect(rests).toBeGreaterThanOrEqual(2);
+      // Carried along the wall until his body is clear of the Ogre's by way_out_clear_L: the next attack is told
+      // when the rest or the opening he is in ends.
+      const clearOf = b.radius + body + f.data.number('way_out_clear_L');
+      let turn = 0;
+      const along = () => ({ x: ring.x + Math.cos(a + turn) * (ring.r - body), y: ring.y + Math.sin(a + turn) * (ring.r - body) });
+      const stride = f.data.number('knight_ride_speed_L_s') / f.data.stepHz;
+      while (Math.hypot(along().x - ogre.x, along().y - ogre.y) < clearOf) turn += stride / (ring.r - body);
+      rideTo(f, along());
+      rideTo(f, along());
+      const waited = until(f, () => own(f).phase === 'tell', 'the next attack is told');
+      expect(waited).toBeLessThanOrEqual(rest + opening);
+      expect(told()).toBe(1);
+    }
   });
 });

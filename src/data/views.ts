@@ -59,6 +59,8 @@ export type ProseValueName =
   | "ground_enemy_feeler_ahead_L"
   | "ground_enemy_feeler_rays"
   | "heavy_regular_push_share"
+  | "heavy_shieldbearer_GuardArc_deg"
+  | "heavy_shieldbearer_tougher_tier_GuardArc_deg"
   | "lesson_beat_s"
   | "mutation_carried_stage"
   | "mutation_final_stage"

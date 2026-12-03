@@ -9,7 +9,7 @@
 // Every expected number is read from the settings or from the plan's own line (plan-kit.ts). The distance to
 // the gap is found here by a search over a grid of places, not by the module's own arithmetic.
 import { describe, expect, it } from 'vitest';
-import { NEAR, at, bossBody, bossFixture, enter, hazard, hookMeasure, own, planNumber, radians, rideTo, tick, until, untilPhase } from './helpers';
+import { NEAR, at, bossBody, bossFixture, enter, hazard, hookMeasure, own, phaseLog, planNumber, radians, rideRound, rideTo, tick, until, untilPhase } from './helpers';
 import { boss } from '../../../src/sim/boss/index';
 import type { BossFixture } from './helpers';
 import type { Vec } from '../../../src/sim/contract/index';
@@ -99,9 +99,14 @@ function ogre(loop = 1): BossFixture {
   return f;
 }
 
+/** Run to the last tick of the rest under way. */
+function lastOfRest(f: BossFixture): void {
+  until(f, () => own(f).phase === 'rest' && own(f).until - f.state.clock.tick <= 1, 'the last tick of the rest');
+}
+
 /** Run to the last tick of the rest under way, place the Ogre and the rider, and take the tick the next tell locks on. */
 function lockWith(f: BossFixture, ogreAt: Vec, riderAt: Vec, phase = 'tell'): void {
-  until(f, () => own(f).phase === 'rest' && own(f).until - f.state.clock.tick <= 1, 'the last tick of the rest');
+  lastOfRest(f);
   const b = bossBody(f);
   b.pos = { ...ogreAt };
   b.prev = { ...ogreAt };
@@ -248,8 +253,11 @@ describe('the way-out check on a round mark', () => {
     untilPhase(small, 'recovery', 'hook');
     const ring = ringOf(small);
     until(small, () => own(small).phase === 'rest' && own(small).step === 1, 'the rest before the Warcry');
-    ring.r = small.data.number('way_out_clear_L');
-    lockWith(small, { x: ring.x, y: ring.y }, at(ring, 0, ring.r / 2));
+    // A ring whose wall leaves a lane round the cry way_out_clear_L wide: narrower than way_out_solid_L, so no
+    // place clear of the cry counts. The rider at the cry's edge, outside the giant's body.
+    const cry = planNumber('giant.warcry.radius_L');
+    ring.r = cry + small.data.number('way_out_clear_L');
+    lockWith(small, { x: ring.x, y: ring.y }, at(ring, 0, cry));
     expect(own(small).attack).toBe('hook');
 
     const open = bossFixture();
@@ -302,22 +310,28 @@ describe('the one measure of every card (LR471 (1), game-plan/LEAD-RULINGS.md l.
 });
 
 describe('the way-out check on the plain attack itself (ENEMIES-bosses.md l.145)', () => {
-  /** Places of a boss and a rider in the ring: the boss from the middle out to the wall, the rider all round it. */
+  /**
+   * Places of a boss and a rider in the ring: the boss from the middle out to the wall, the rider all round it,
+   * never nearer than their two bodies touching (the boss's body is a block of the way out: the lead's ruling
+   * of Dec 3, 2026, 12:13 AM MT).
+   */
   function places(f: BossFixture, aways: number[]): { boss: Vec; rider: Vec }[] {
     const ring = ringOf(f);
     const out: { boss: Vec; rider: Vec }[] = [];
     const ROUND = 8;
     const OUT = 4;
+    const touch = bossBody(f).radius + f.data.number('rider_body_radius_L');
+    const far = ring.r - f.data.number('rider_body_radius_L');
     for (let i = 0; i <= OUT; i++) {
       const boss = at(ring, 0, ((ring.r - bossBody(f).radius) * i) / OUT);
       for (let k = 0; k < ROUND; k++) {
         for (const away of aways) {
-          const rider = at(boss, (k * 2 * Math.PI) / ROUND, away);
-          // The rider stands in the ring. One place is his nearest to the wall: pinned between it and the boss.
-          const far = ring.r - f.data.number('rider_body_radius_L');
+          const rider = at(boss, (k * 2 * Math.PI) / ROUND, Math.max(away, touch));
+          // The rider stands in the ring. One place is his nearest to the wall: pinned between it and the boss,
+          // which touches him from the ring's side.
           if (Math.hypot(rider.x - ring.x, rider.y - ring.y) > far) {
             if (k !== 0) continue;
-            out.push({ boss, rider: at(ring, 0, far) });
+            out.push({ boss: at(ring, 0, Math.min(Math.hypot(boss.x - ring.x, boss.y - ring.y), far - touch)), rider: at(ring, 0, far) });
           } else out.push({ boss, rider });
         }
       }
@@ -358,53 +372,169 @@ describe('the way-out check on the plain attack itself (ENEMIES-bosses.md l.145)
     expect(charges).toBeGreaterThan(0);
   });
 
-  it('a Hook with no place clear of its fan in reach is not told: the giant takes its rest instead, lays no mark, and the loop goes on to its opening', () => {
+  // A rest in an attack's place: the manager's ruling of Dec 2, 2026, 10:43 PM MT, Part 1 point 3, on l.145 and
+  // l.144 ("the loop then goes on as written. There is no mirrored copy and no skipping ahead"). The ring's wall
+  // is the only solid of a ring today, so the check is made to fail here by a ring too small for a clear disk.
+
+  /** The ticks of the land's rest and of the opening. */
+  const restTicks = (f: BossFixture): number => f.ctx.ticks(f.data.numbers('boss_rest_by_land_s')[f.state.meta.level.land - 1]!);
+  const openTicks = (f: BossFixture): number => f.ctx.ticks(f.data.number('boss_opening_s'));
+  /** The phases of the loop from now until a stop holds, the boss held on a place: [phase, attack, place, ticks]. */
+  function heldLog(f: BossFixture, held: Vec, stop: () => boolean): [string, string, number, number][] {
+    const out: [string, string, number, number][] = [];
+    const log = phaseLog(f, () => {
+      const b = bossBody(f);
+      b.pos = { ...held };
+      b.prev = { ...held };
+      if (!stop()) out.push([own(f).phase, own(f).attack, own(f).step, 0]);
+      return stop();
+    });
+    // One row a phase: the place of each row is the one seen on its first tick.
+    let i = 0;
+    return log.map((o) => {
+      const row: [string, string, number, number] = [o.phase, o.attack, out[i]![2], o.ticks];
+      i += o.ticks;
+      return row;
+    });
+  }
+
+  it("a giant's inherited slot whose Hook fails the check is a When that does not hold: no rest is laid in its place and no mark; the slot stays open for its move's length and is passed to the land's rest (addendum 005, rules 2 to 4)", () => {
     const f = giant(1, 1);
     const ring = ringOf(f);
+    const centre = { x: ring.x, y: ring.y };
     // A ring with no floor but its middle point, and the giant on it: the fan's point is nearer than a disk may stand.
     ring.r = f.data.number('way_out_clear_L') / 2;
     expect(bossBody(f).hurtRadius).toBeLessThan(fromDamage(f));
     const marks = f.state.hazards.length;
-    lockWith(f, { x: ring.x, y: ring.y }, at(ring, 0, ring.r / 2), 'rest');
-    expect(own(f).attack).toBe('');
+    // The rider stands in the Hook's range: by its range alone the Hook would be told on this tick.
+    const riderAt = at(ring, 0, ring.r / 2);
+    expect(Math.hypot(riderAt.x - centre.x, riderAt.y - centre.y)).toBeLessThan(hookMeasure('When', 'L'));
+    lockWith(f, centre, riderAt, 'approach');
+    expect(own(f).attack).toBe('hook');
     expect(own(f).step).toBe(1);
-    expect(own(f).until - f.state.clock.tick).toBe(f.ctx.ticks(f.data.numbers('boss_rest_by_land_s')[f.state.meta.level.land - 1]!));
-    // The last place: the Warcry has no way out, its swap the Hook has none, a rest stands for it; then the opening.
-    const seen: string[] = [];
-    until(f, () => {
-      if (seen[seen.length - 1] !== own(f).phase) seen.push(own(f).phase);
-      const b = bossBody(f);
-      b.pos = { x: ring.x, y: ring.y };
-      return own(f).phase === 'opening';
-    }, 'the opening');
-    expect(seen).toEqual(['rest', 'opening']);
-    expect(own(f).step).toBe(2);
+    const slot = f.ctx.ticks(hookMeasure('Tell', 's')) + f.ctx.ticks(hookMeasure('Strike', 's')) + f.ctx.ticks(hookMeasure('Recovery', 's'));
+    expect(own(f).until - f.state.clock.tick).toBe(slot);
+    const rest = restTicks(f);
+    const seen = heldLog(f, centre, () => own(f).phase === 'opening');
+    expect(seen).toEqual([
+      // The slot, open for its move's length and passed; then the land's rest: the loop keeps its length.
+      ['approach', 'hook', 1, slot],
+      ['rest', 'hook', 1, rest],
+      // The last place: the Warcry has no way out, its swap the Hook has none, a rest takes the attack's place;
+      // then the opening.
+      ['rest', '', 2, rest],
+    ]);
     expect(own(f).loop).toBe(1);
     expect(f.state.boss!.open).toBe(true);
     expect(f.state.hazards.length).toBe(marks);
   });
 
-  it('a Charge with no place clear of its lane in reach is not told: the Ogre takes its rest instead, and after the rest that stands for the last attack the opening comes', () => {
+  it('the giant tries on every tick of the open slot: on the first tick the check holds the Hook is told, with its own full tell', () => {
+    const f = giant(1, 1);
+    const ring = ringOf(f);
+    const centre = { x: ring.x, y: ring.y };
+    const whole = ring.r;
+    ring.r = f.data.number('way_out_clear_L') / 2;
+    lockWith(f, centre, at(ring, 0, ring.r / 2), 'approach');
+    const closes = own(f).until;
+    // Some of the slot goes by with no way out.
+    const waited = Math.floor((closes - f.state.clock.tick) / 2);
+    expect(waited).toBeGreaterThan(0);
+    for (let i = 0; i < waited; i++) {
+      const b = bossBody(f);
+      b.pos = { ...centre };
+      b.prev = { ...centre };
+      tick(f);
+      expect(own(f).phase).toBe('approach');
+    }
+    expect(f.state.hazards.filter((h) => h.phase !== 'spent').length).toBe(0);
+    // The ring is whole again: a way out stands, and the rider is still in the Hook's range.
+    ring.r = whole;
+    tick(f);
+    expect(own(f).phase).toBe('tell');
+    expect(own(f).attack).toBe('hook');
+    expect(own(f).step).toBe(1);
+    expect(own(f).until - f.state.clock.tick).toBe(f.ctx.ticks(hookMeasure('Tell', 's')));
+    expect(f.state.clock.tick).toBeLessThan(closes);
+    expect(f.state.hazards.filter((h) => h.phase === 'tell').length).toBe(1);
+  });
+
+  it("a named boss whose plain attack fails the check takes its rest in the attack's place and the loop goes on as written, its own rest after it: a knight pinned through a whole loop meets five rests and the opening", () => {
     const f = ogre();
     const ring = ringOf(f);
-    // A ring so small that no clear disk stands in it clear of the gap or of the lane.
-    ring.r = f.data.number('way_out_clear_L');
+    const centre = { x: ring.x, y: ring.y };
+    // A ring with no floor but its middle point, and the Ogre on it: no clear disk stands clear of the gap, of
+    // the Smash's ring or of the lane. The ring is made small on the last tick of the rest under way, so that
+    // the Ogre's walk in that rest is a walk in the whole ring.
+    lastOfRest(f);
+    ring.r = f.data.number('way_out_clear_L') / 2;
     const marks = f.state.hazards.length;
-    lockWith(f, { x: ring.x, y: ring.y }, at(ring, 0, ring.r / 2), 'rest');
+    // The Quake's place of this loop: no gap in reach, its swap the Charge has no way out, the rest takes the place.
+    lockWith(f, centre, at(ring, 0, ring.r / 2), 'rest');
     expect(own(f).attack).toBe('');
     expect(own(f).step).toBe(2);
-    const rest = f.ctx.ticks(f.data.numbers('boss_rest_by_land_s')[f.state.meta.level.land - 1]!);
+    const rest = restTicks(f);
+    const open = openTicks(f);
     expect(own(f).until - f.state.clock.tick).toBe(rest);
-    const b = bossBody(f);
-    let waited = 0;
-    until(f, () => {
-      b.pos = { x: ring.x, y: ring.y };
-      waited += 1;
-      return own(f).phase === 'opening';
-    }, 'the opening');
-    expect(waited).toBe(rest + 1);
+    const loop = own(f).loop;
+    const last = heldLog(f, centre, () => own(f).phase === 'opening');
+    // At the loop's last place: the rest, then the opening.
+    expect(last).toEqual([['rest', '', 2, rest]]);
     expect(f.state.boss!.open).toBe(true);
+    // The next loop, the knight pinned through all of it.
+    const seen = heldLog(f, centre, () => own(f).loop === loop + 2);
+    expect(seen).toEqual([
+      ['opening', 'charge', 2, open],
+      // The first place, the Charge: the rest in its place, then the loop's own rest.
+      ['rest', '', 0, rest],
+      ['rest', 'charge', 0, rest],
+      // The second place, the Smash, swapped for the Charge: the same two.
+      ['rest', '', 1, rest],
+      ['rest', 'charge', 1, rest],
+      // The last place, the Quake, swapped for the Charge: the rest, then the opening.
+      ['rest', '', 2, rest],
+      ['opening', 'charge', 2, open],
+    ]);
+    // Five rests and the opening, a loop.
+    const whole = seen.slice(1).reduce((sum, row) => sum + row[3], 0);
+    expect(whole).toBe(rest * 5 + open);
     expect(f.state.hazards.length).toBe(marks);
+  });
+
+  it("a Wrong Foot in a rest that took an attack's place uses the loop's own rest up: the next place's tell starts as the Ogre's opening ends", () => {
+    const f = ogre();
+    const ring = ringOf(f);
+    const centre = { x: ring.x, y: ring.y };
+    const whole = ring.r;
+    lastOfRest(f);
+    ring.r = f.data.number('way_out_clear_L') / 2;
+    lockWith(f, centre, at(ring, 0, ring.r / 2), 'rest');
+    // To the rest that takes the place of the next loop's first Charge.
+    heldLog(f, centre, () => own(f).phase === 'rest' && own(f).step === 0);
+    expect(own(f).attack).toBe('');
+    expect(own(f).tripped).toBe(false);
+    // The ring is whole again, and the rider turns the Ogre by more than its limit in a window.
+    ring.r = whole;
+    const window = f.ctx.ticks(f.data.number('ogre.wrongfoot_window_s'));
+    // More than twice the limit in a window (the share is the test's own).
+    const step = (radians(f.data.number('ogre.wrongfoot_turn_deg')) * 7) / 3 / window;
+    const away = whole / 2;
+    let angle = 0;
+    // The trip comes before half the window is over, inside the rest.
+    for (let i = 0; i < window / 2 && own(f).phase !== 'wrongFoot'; i++) {
+      expect(own(f).phase).toBe('rest');
+      expect(own(f).attack).toBe('');
+      angle += step;
+      rideRound(f, away, angle);
+      tick(f);
+    }
+    expect(own(f).phase).toBe('wrongFoot');
+    const trip = phaseLog(f, () => own(f).phase !== 'wrongFoot');
+    expect(trip.length).toBe(1);
+    expect(trip[0]!.ticks).toBe(f.ctx.ticks(f.data.number('ogre.wrongfoot_open_s')));
+    // No second rest: the tell of the second place.
+    expect(own(f).phase).toBe('tell');
+    expect(own(f).step).toBe(1);
   });
 });
 
