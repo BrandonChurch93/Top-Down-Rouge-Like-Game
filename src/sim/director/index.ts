@@ -3,7 +3,7 @@
 // withdrawal and the return of the elites. It never imports the enemies' folder: it calls
 // ctx.modules.enemies.spawn and reads bodies by their data ids.
 import { atan2, cos, hypot, sin } from '../../core/math';
-import { addHazard, enemyById } from '../contract/index';
+import { addHazard, enemyById, solidsReach } from '../contract/index';
 import type { Ctx, DataId, DirectorModule, Enemy, EnemyForm, JsonObject, LevelData, State, Vec } from '../contract/index';
 import { baseHp, bodyRadius, budgetAt, eliteSlots, hpGrowth, inClearWindow, minutePlan, owedCounts, owedSlot, taughtBodies } from './plan-of-level';
 import type { MinutePlan, WaveBody } from './plan-of-level';
@@ -124,7 +124,33 @@ export function spawnPlace(state: State, ctx: Ctx, radius: number): Vec {
   const u = stream.next();
   const arc = (ctx.data.number('spawn_ahead_arc_deg') * Math.PI) / HALF_TURN_DEG;
   const angle = ahead ? heading(state) + (u - 1 / 2) * arc : u * 2 * Math.PI;
-  return edgePoint(state, angle, ctx.data.number('spawn_ring_margin_L') + radius);
+  // A point a solid blocks is skipped (ENEMIES-behaviours.md l.29): the place goes out along its own bearing
+  // to the first free one, so it is never nearer the screen than the ring. No draw more.
+  return freeOutward(state, ctx, edgePoint(state, angle, ctx.data.number('spawn_ring_margin_L') + radius), radius, cos(angle), sin(angle));
+}
+
+/** True when the field says a body of this radius is free of every solid at this place (no field's word: free). */
+function freeAt(state: State, ctx: Ctx, place: Vec, radius: number): boolean {
+  const got = ctx.modules.field.freePlace?.(state, ctx, place, radius);
+  return got === undefined || (got.x === place.x && got.y === place.y);
+}
+
+/**
+ * A place off the screen that no solid blocks (ENEMIES-behaviours.md l.29: "Skip blocked or unsafe points
+ * ... never pop in on screen"; contract 2, FieldModule.freePlace: the place itself comes back when it is
+ * clear): the place asked when it is free, else the first free one outward from it along the unit way
+ * (ux, uy), which leads away from the screen.
+ * PICK (l.29 says to skip a blocked point and names no next one): the next points lie on the same bearing,
+ * one body radius apart, as far as the solids' window reaches past the view (solidsReach); the field's own
+ * nearest free place is not taken here, because it may lie nearer the screen than the place asked. A flier's
+ * place is read as a ground body's: the director reads bodies by their data ids and not whether they fly.
+ * With none free on the way the last is given, and enemies.spawn puts the body clear.
+ */
+export function freeOutward(state: State, ctx: Ctx, place: Vec, radius: number, ux: number, uy: number): Vec {
+  let at = place;
+  const steps = radius > 0 ? Math.ceil(solidsReach(ctx.data) / radius) : 0;
+  for (let i = 0; i < steps && !freeAt(state, ctx, at, radius); i++) at = { x: at.x + ux * radius, y: at.y + uy * radius };
+  return at;
 }
 
 /** The point where a ray from the view's centre crosses the view's rectangle grown by `out` on every side. */
@@ -186,12 +212,11 @@ export function returnPlace(state: State, rx: number, ry: number, out: number, b
 }
 
 /**
- * Whether a place on the spawn edge is blocked for a body of this radius. The state of the Open Field holds
- * no solid yet (no wall, no pillar, no solid prop: the contract's next revision brings them), so no edge is
- * blocked today; the reading of the solids goes here.
+ * Whether a place on the spawn edge is blocked for a body of this radius (ENEMIES-bosses.md l.71, "If that
+ * edge is blocked"): a solid of the field stands there, by the field's own word (contract 2, freePlace).
  */
-function edgeBlocked(_state: State, _place: Vec, _radius: number): boolean {
-  return false;
+function edgeBlocked(state: State, ctx: Ctx, place: Vec, radius: number): boolean {
+  return !freeAt(state, ctx, place, radius);
 }
 
 /** Drop the events that wait for their landing, and their marks with them. */
@@ -262,9 +287,12 @@ export function laneEntry(view: { x: number; y: number; w: number; h: number }, 
 }
 
 /** Where the bodies of an ambush land: round the place the rider stood at the warning. */
-function ambushPlace(p: Pending, i: number): Vec {
+function ambushPlace(state: State, ctx: Ctx, p: Pending, i: number, radius: number): Vec {
   const a = p.angle + (2 * Math.PI * i) / p.size;
-  return { x: p.x + cos(a) * p.d, y: p.y + sin(a) * p.d };
+  const at = { x: p.x + cos(a) * p.d, y: p.y + sin(a) * p.d };
+  // A landing is on the screen, under its ring: where a solid stands in it the field gives the nearest free
+  // place (contract 2, freePlace), the same for the ring that warns and for the body that lands.
+  return ctx.modules.field.freePlace?.(state, ctx, at, radius) ?? at;
 }
 
 /**
@@ -346,7 +374,7 @@ function markEvent(state: State, ctx: Ctx, p: Pending): void {
     mark('Ring', ringMark(state, r, landR), { gapDir: p.angle, gapL: data.number('ev_ring_gap_L'), landR });
   } else {
     for (let i = 0; i < p.size; i++) {
-      const at = ambushPlace(p, i);
+      const at = ambushPlace(state, ctx, p, i, r);
       mark('Landing ring', { kind: 'circle', x: at.x, y: at.y, r }, {});
     }
   }
@@ -462,15 +490,17 @@ function land(state: State, ctx: Ctx, p: Pending): void {
       // the lane through the place the rider stood at the warning. No draw: the rows are laid in order.
       const side = sides[i % sides.length]!;
       const along = head - Math.floor(i / sides.length) * 2 * r;
-      pos = { x: p.x + cx * along - cy * side, y: p.y + cy * along + cx * side };
+      // A place a solid blocks goes back along the lane, away from the screen.
+      pos = freeOutward(state, ctx, { x: p.x + cx * along - cy * side, y: p.y + cy * along + cx * side }, r, 0 - cx, 0 - cy);
     } else if (p.kind === 'ring') {
       // A circle round the rider, off screen, with the gap of ev_ring_gap_L left open at the drawn bearing.
       const gap = data.number('ev_ring_gap_L') / reach;
       const a = p.angle + gap / 2 + ((2 * Math.PI - gap) * (i + 1 / 2)) / size;
-      pos = { x: state.rider.pos.x + cos(a) * reach, y: state.rider.pos.y + sin(a) * reach };
+      // A place a solid blocks goes out along its bearing from the rider, away from the screen.
+      pos = freeOutward(state, ctx, { x: state.rider.pos.x + cos(a) * reach, y: state.rider.pos.y + sin(a) * reach }, r, cos(a), sin(a));
     } else {
       // Where its landing rings showed: the places of the whole group, though the cap may land fewer.
-      pos = ambushPlace(p, i);
+      pos = ambushPlace(state, ctx, p, i, r);
     }
     const e = request(state, ctx, p.body, 'event', pos, -1);
     // A stand-in: SpawnRequest holds no heading. The director gives a stampede body its heading as its
@@ -588,7 +618,7 @@ export const director: DirectorModule = {
       const radius = bodyRadius(data, def.hpClass, def.form);
       // Through the screen edge nearest where it left, or the next clear one clockwise (ENEMIES-bosses.md l.71).
       const place = kept
-        ? returnPlace(state, kept.rx, kept.ry, data.number('spawn_ring_margin_L') + radius, (at) => edgeBlocked(state, at, radius)).place
+        ? returnPlace(state, kept.rx, kept.ry, data.number('spawn_ring_margin_L') + radius, (at) => edgeBlocked(state, ctx, at, radius)).place
         : spawnPlace(state, ctx, radius);
       const e = request(state, ctx, held.body, def.form, place, held.slot, held.hp, held.maxHp / base);
       // A stand-in (SpawnRequest holds no timers): the timers the body left with are handed back in its own

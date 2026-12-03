@@ -2,7 +2,8 @@
 // against terrain or arena edges"; GAME-PLAN-exact-rules.md l.95, the Rise again's push: "limited to legal
 // space"). Every push of the game waits in enemy.status.push and is applied in the move of the body's owner:
 // this is the one place it passes, whoever asked it (a weapon, a mutation, the Rise again).
-import type { Enemy, State, Vec } from '../contract/index';
+import { firstHit } from '../contract/index';
+import type { Enemy, Solid, State, Vec } from '../contract/index';
 
 /**
  * How much of a waiting push a body may take: a share from 0 to 1 of the displacement, along its own line.
@@ -14,10 +15,36 @@ import type { Enemy, State, Vec } from '../contract/index';
  * comes in on the wall itself): such a body may be pushed inward, as far as the wall on the far side or, on a
  * line that passes the legal ground by, as far as its nearest point; a push that takes it farther out gives
  * nothing.
- * Terrain: the state holds no wall and no pillar (the first level is an Open Field: BALANCE-feel.md l.296;
- * the pillars of the Walled Courtyard, l.305, are not built), so there is none to clip at yet.
+ * Terrain (contract 2): the solids of the field (BALANCE-feel.md l.316 to l.326: they stop ground bodies).
+ * `solids` is the list that stops this body: the caller hands none for a body that flies. The body stops
+ * where its circle first meets one on the push's line.
+ * PICK (BALANCE-build.md l.112 clips "against terrain" and names no body that stands against a solid
+ * already): a body that touches a solid and is pushed off it is not stopped by that solid; pushed into it,
+ * it takes nothing.
  */
-export function clipShare(state: State, e: Enemy, push: Vec): number {
+export function clipShare(state: State, e: Enemy, push: Vec, solids: readonly Solid[] = NO_SOLIDS): number {
+  return Math.min(ringShare(state, e, push), solidShare(solids, e, push));
+}
+
+const NO_SOLIDS: readonly Solid[] = [];
+
+/** The share of a push a body may take before its circle meets a solid on the push's line. */
+function solidShare(solids: readonly Solid[], e: Enemy, push: Vec): number {
+  if (solids.length === 0 || (push.x === 0 && push.y === 0)) return 1;
+  let left = solids;
+  // Each pass sets one solid aside (the one the body stands against and leaves), so the passes end.
+  for (let pass = 0; pass <= solids.length; pass++) {
+    const hit = firstHit(left, e.pos.x, e.pos.y, e.pos.x + push.x, e.pos.y + push.y, e.radius);
+    if (hit === null) return 1;
+    if (hit.t > 0 || !(hit.nx * push.x + hit.ny * push.y > 0)) return hit.t;
+    const leaving = hit.solid;
+    left = left.filter((s) => s !== leaving);
+  }
+  return 1;
+}
+
+/** The share of a push a body may take before it meets the wall of a locked ring. */
+function ringShare(state: State, e: Enemy, push: Vec): number {
   const fight = state.boss;
   if (fight === null || fight.ring === null || !fight.ring.locked || fight.stage === 'dead') return 1;
   const ring = fight.ring;

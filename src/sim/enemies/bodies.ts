@@ -169,6 +169,14 @@ export interface BodyDef {
   /** The frontal guard of the named elite: its half angle in radians (0 when none) and what it leaves of a hit. */
   guardHalf: number;
   guardMult: number;
+  /**
+   * True for a body that flies: no solid of the field stops it (BALANCE-feel.md l.326, l.332;
+   * ENEMIES-behaviours.md l.25, "Fliers pass above them").
+   * PICK (the data holds no word that says a body flies; BALANCE-feel.md l.332 names "Crows, Bats, Skylord"):
+   * the bodies of the behaviour Flier, and those of the behaviour "Swarmer (event)", which is the Crow-Swarm's
+   * alone (its roster line: "surviving flocks fly straight off"). The Skylord is a boss and the boss's own.
+   */
+  flies: boolean;
 }
 
 const cache = new WeakMap<SimData, Map<string, BodyDef>>();
@@ -182,6 +190,9 @@ function guardArcDeg(own: EnemyCard[], cards: readonly EnemyCard[], name: string
   const words = cards.find((c) => c.heading.includes(name) && c.fields['Class words']);
   return words ? measure(words, 'Class words', 'degree', 0) : null;
 }
+
+/** The behaviours whose bodies fly (BodyDef.flies holds the reading). */
+const FLYING_ROLES = ['Flier', 'Swarmer (event)'] as const;
 
 function lower(word: string): string {
   return word.toLowerCase();
@@ -276,6 +287,7 @@ export function bodyDef(data: SimData, id: DataId, form: EnemyForm): BodyDef {
     cards: own.map((c) => cardDef(c, role)),
     guardHalf: guardDeg === null ? 0 : radians(guardDeg) / 2,
     guardMult: guardDeg === null ? 1 : planNumber('captain_guard_multiplier'),
+    flies: FLYING_ROLES.some((r) => r === role),
   };
   byKey.set(key, def);
   return def;
