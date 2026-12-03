@@ -103,7 +103,9 @@ describe('the start and the end', () => {
   it('the opening is the ride\'s first step; the results its last, where it is over', () => {
     const trace = traceOf([4, {}], [1, { ended: true }]);
     expect(findMoment('opening', trace).step).toBe(0);
-    expect(findMoment('results', trace).step).toBe(4);
+    expect(findMoment('results', trace)).toMatchObject({ step: 4, atEnd: true });
+    // No other rule's step is a ride's end to be named.
+    expect(findMoment('opening', trace).atEnd).toBeUndefined();
   });
 
   it('a ride with no step or no end is said', () => {

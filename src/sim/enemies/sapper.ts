@@ -1,0 +1,206 @@
+// The Sapper (game-plan/ENEMIES-behaviours.md l.274 to l.309): a body that runs at the rider, roots itself
+// when close and goes off. Its cards: Lit Fuse (the regular), Deep Fuse (the elite) and Dead Fuse (either,
+// killed before its live blast). NOT BUILT: "Solid walls stop the hit" (l.285): no solid of the field stops a
+// danger mark (BALANCE-feel.md l.326, the contract's Solid).
+import { addHazard } from '../contract/index';
+import type { Ctx, DamageClass, Enemy, JsonObject, State, Vec } from '../contract/index';
+import type { Hand, Host } from './frame';
+import { bagOf, bodiesIn, dist, enter, faceRider, keysOf, over, spendOwn, tierOf } from './hand';
+import { at, classesOf, num, standIns, tierNum, words } from './reads';
+
+const ROLE = 'Sapper';
+const LIT = 'Lit Fuse, Sapper';
+const DEEP = 'Deep Fuse, elite Sapper';
+const DEAD = 'Dead Fuse, Sapper killed by the player or by another Sapper before a live blast';
+
+// STAND-INS until DATA2 names them (EB = ENEMIES-behaviours.md).
+standIns({
+  // EB l.280 to l.287.
+  [LIT]: {
+    range_L: at('When', 'L', 0), tell_s: at('Tell', 's', 0), strike_s: at('Strike', 's', 0), radius_L: at('Strike', 'L', 0),
+    tougher_radius_L: at('Changes', 'L', 0),
+    cap: words('When', '(\\w+) live fuse through'), capLater: words('When', ', (\\w+) from LA\\d only'), capLaterFromLand: words('When', 'from LA(\\d) only'),
+  },
+  // EB l.291 to l.298.
+  [DEEP]: {
+    range_L: at('When', 'L', 0), tell_s: at('Tell', 's', 0), radius_L: at('Tell', 'L', 0), coreRadius_L: at('Tell', 'L', 1),
+    strike_s: at('Strike', 's', 0),
+  },
+  // EB l.302 to l.309.
+  [DEAD]: {
+    chainDelay_s: at('When', 's', 0), strike_s: at('Strike', 's', 0), radius_L: at('Strike', 'L', 0),
+    tougher_radius_L: at('Changes', 'L', 0), eliteRadius_L: at('Changes', 'L', 1),
+  },
+});
+
+/** The words a hazard of this hand carries in Hazard.own.hand. */
+const BLAST = 'sapper.blast';
+const DEAD_FUSE = 'sapper.dead';
+
+/** The hand's bag on a body: armed (its one fuse is lit) and the tick a blast of another Sapper reached it. */
+interface Play extends JsonObject { armed: boolean; blastAt: number }
+
+function playOf(e: Enemy): Play {
+  return bagOf<Play>(e, 'sapper', () => ({ armed: false, blastAt: -1 }));
+}
+
+const isElite = (e: Enemy): boolean => tierOf(e) === 'elite';
+
+function headingOf(e: Enemy): string {
+  return isElite(e) ? DEEP : LIT;
+}
+
+/** The radius of a body's live blast on this level (l.287: the tougher tier's is the regular's). */
+export function blastRadius(state: State, ctx: Ctx, e: Enemy): number {
+  return isElite(e) ? num(DEEP, 'radius_L') : tierNum(state, ctx, LIT, 'radius_L');
+}
+
+/** The radius of the Dead Fuse of a body (l.309). */
+export function deadRadius(state: State, ctx: Ctx, e: Enemy): number {
+  return isElite(e) ? num(DEAD, 'eliteRadius_L') : tierNum(state, ctx, DEAD, 'radius_L');
+}
+
+/**
+ * True when one more fuse may be lit (l.280): one live fuse through the early lands; from the land the card
+ * names, one more "only if their disks do not overlap".
+ */
+function mayArm(state: State, ctx: Ctx, e: Enemy): boolean {
+  const armed = state.enemies.filter((o) => o.owner === 'enemies' && !o.gone && o.role === ROLE && o.id !== e.id && keysOf(o).st === 'tell');
+  const cap = state.meta.level.land >= num(LIT, 'capLaterFromLand') ? num(LIT, 'capLater') : num(LIT, 'cap');
+  if (armed.length >= cap) return false;
+  const mine = blastRadius(state, ctx, e);
+  return armed.every((o) => dist(o.pos, e.pos) >= mine + blastRadius(state, ctx, o));
+}
+
+/**
+ * The blast lands on the bodies in its disk on its first tick.
+ * PICK (ENEMIES-behaviours.md l.285, "0.12 s inside radius 1.35 L, Heavy to rider and enemies"; "S1 ... on the
+ * exact impact frame"): the rider is hurt through the hazard for the strike's whole time; the other bodies
+ * are tested once, on the impact tick, each by its own hurt circle.
+ */
+function blastBodies(state: State, host: Host, centre: Vec, by: Enemy | null, but: number, zones: readonly { r: number; cls: DamageClass }[]): void {
+  const tick = state.clock.tick;
+  const outer = zones[zones.length - 1]!;
+  for (const o of bodiesIn(state, centre, outer.r, but)) {
+    // "Heavy in core or Hit in outer area, never both" (l.294): the innermost zone the body reaches.
+    const zone = zones.find((z) => dist(o.pos, centre) <= z.r + o.hurtRadius)!;
+    // A Sapper this blast kills pops in its turn after the chain's delay (l.302): its hand reads the tick.
+    if (o.role === ROLE) playOf(o).blastAt = tick;
+    host.hurt(o, zone.cls, by);
+  }
+}
+
+function arm(state: State, ctx: Ctx, e: Enemy, host: Host, heading: string): void {
+  const k = keysOf(e);
+  playOf(e).armed = true;
+  faceRider(state, e);
+  enter(state, ctx, e, 'tell', num(heading, 'tell_s'));
+  e.vel = { x: 0, y: 0 };
+  const r = blastRadius(state, ctx, e);
+  const classes = classesOf(heading);
+  const end = k.until + ctx.ticks(num(heading, 'strike_s'));
+  const attack = heading.split(',')[0]!.trim();
+  // The Landing ring is laid at the tell's first tick and stays where the body rooted (l.281, l.292). The
+  // elite's two zones are two hazards: the core's class inside, the outer's in the ring round it.
+  const shared = { ownerId: e.id, owner: 'enemies' as const, attack, phase: 'tell' as const, liveAt: k.until, endAt: end, once: true };
+  if (isElite(e)) {
+    const core = num(heading, 'coreRadius_L');
+    const inner = addHazard(state, { ...shared, class: classes[0]!, shape: { kind: 'circle', x: e.pos.x, y: e.pos.y, r: core }, raw: host.raw(classes[0]!), own: { hand: BLAST, stays: true, group: -1, zones: classes.length } });
+    addHazard(state, { ...shared, class: classes[1]!, shape: { kind: 'ring', x: e.pos.x, y: e.pos.y, rInner: core, rOuter: r }, raw: host.raw(classes[1]!), own: { hand: BLAST, stays: true, group: inner.id, zones: classes.length } });
+    inner.own['group'] = inner.id;
+    k.hz = inner.id;
+  } else {
+    const h = addHazard(state, { ...shared, class: classes[0]!, shape: { kind: 'circle', x: e.pos.x, y: e.pos.y, r }, raw: host.raw(classes[0]!), own: { hand: BLAST, stays: true, group: -1, zones: 1 } });
+    h.own['group'] = h.id;
+    k.hz = h.id;
+  }
+}
+
+export const sapper: Hand = {
+  plays(e: Enemy): boolean {
+    return e.role === ROLE && tierOf(e) !== null;
+  },
+
+  tick(state: State, _ctx: Ctx, host: Host): void {
+    const tick = state.clock.tick;
+    const left = new Map<number, number>();
+    for (const h of state.hazards) {
+      if (h.own['hand'] !== BLAST || h.phase === 'spent') continue;
+      const group = h.own['group'] as number;
+      left.set(group, (left.get(group) ?? 0) + 1);
+    }
+    for (const h of state.hazards) {
+      // "Heavy in core or Hit in outer area, never both" (l.294): a zone that landed on the rider is gone
+      // from the list, and the other zone goes with it.
+      if (h.own['hand'] === BLAST && h.phase === 'live' && (left.get(h.own['group'] as number) ?? 0) < (h.own['zones'] as number)) h.phase = 'spent';
+      // A Dead Fuse that waits its link's delay goes off on its tick (l.302, l.305): enemies only.
+      if (h.own['hand'] === DEAD_FUSE && h.phase !== 'spent' && h.own['at'] === tick && h.own['waits'] === true && h.shape.kind === 'circle') {
+        blastBodies(state, host, { x: h.shape.x, y: h.shape.y }, null, h.ownerId, [{ r: h.shape.r, cls: h.class }]);
+      }
+    }
+  },
+
+  think(state: State, ctx: Ctx, e: Enemy, host: Host) {
+    const k = keysOf(e);
+    const heading = headingOf(e);
+    if (k.st === 'tell') {
+      e.vel = { x: 0, y: 0 };
+      if (!over(state, e)) return 'busy';
+      // S1 (l.285, l.294): the blast is live, the bodies in it are struck, and the Sapper dies of it.
+      const classes = classesOf(heading);
+      const r = blastRadius(state, ctx, e);
+      const zones = isElite(e) ? [{ r: num(heading, 'coreRadius_L'), cls: classes[0]! }, { r, cls: classes[1]! }] : [{ r, cls: classes[0]! }];
+      k.st = 'strike';
+      k.hz = -1;
+      blastBodies(state, host, e.pos, e, e.id, zones);
+      host.perish(e);
+      return 'busy';
+    }
+    if (k.st !== 'move') return 'busy';
+    // "Once per life" (l.280): a body whose fuse was lit and held off (it cannot be: it dies) lights no other.
+    if (playOf(e).armed) return 'free';
+    if (dist(e.pos, state.rider.pos) > num(heading, 'range_L') || !host.mayStart(e) || !mayArm(state, ctx, e)) return 'free';
+    arm(state, ctx, e, host, heading);
+    return 'busy';
+  },
+
+  hold(state: State, _ctx: Ctx, e: Enemy): void {
+    // The module shifts the first hazard (ai.hz); the elite's outer zone is shifted here.
+    for (const h of state.hazards) {
+      if (h.ownerId !== e.id || h.own['hand'] !== BLAST || h.id === keysOf(e).hz || h.phase === 'spent') continue;
+      h.liveAt += 1;
+      h.endAt += 1;
+    }
+  },
+
+  /**
+   * "On lethal damage before the exact live-blast time. ... Works even if unarmed" (l.302): the rider threat
+   * is replaced whole by a blast that hurts enemies only (l.298, l.305). The armed ring goes at `leave`.
+   */
+  died(state: State, ctx: Ctx, e: Enemy, host: Host): void {
+    const tick = state.clock.tick;
+    // "Chain births delayed by 0.10 s per link" (l.302): a Sapper another Sapper's blast killed waits the
+    // delay; one the rider killed pops at once (l.303, "no wait for the first blast").
+    const link = playOf(e).blastAt === tick;
+    const at = tick + (link ? ctx.ticks(num(DEAD, 'chainDelay_s')) : 0);
+    const r = deadRadius(state, ctx, e);
+    const cls = classesOf(DEAD)[0]!;
+    // PICK (ENEMIES-behaviours.md l.303, "No danger mark"; the contract holds no hazard that hurts no rider
+    // before CONTRACT 3's Hazard.effect 'none'): the pop is a hazard that is never live (its tell ends on the
+    // tick it is spent), marked own.effect 'none', so that the rider's step never reads it and the scene can
+    // tell it from a danger mark.
+    const end = at + ctx.ticks(num(DEAD, 'strike_s'));
+    addHazard(state, {
+      ownerId: e.id, owner: 'enemies', attack: DEAD.split(',')[0]!.trim(), class: cls, phase: 'tell',
+      shape: { kind: 'circle', x: e.pos.x, y: e.pos.y, r }, liveAt: end, endAt: end, once: true, raw: host.raw(cls),
+      own: { hand: DEAD_FUSE, stays: true, effect: 'none', at, waits: link },
+    });
+    if (!link) blastBodies(state, host, e.pos, null, e.id, [{ r, cls }]);
+  },
+
+  /** The body leaves: a ring whose blast never came goes with it; a blast that is live, and a pop, stay. */
+  leave(state: State, _ctx: Ctx, e: Enemy): void {
+    spendOwn(state, e);
+    for (const h of state.hazards) if (h.ownerId === e.id && h.own['hand'] === BLAST && h.phase === 'tell') h.phase = 'spent';
+  },
+};

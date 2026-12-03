@@ -369,6 +369,559 @@
       "Marksman Bolt Wall"
     ]
   },
+  "behaviourAttacks": {
+    "cards": {
+      "Acid Glob and Puddle, LA3 Venom Toad": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "heading": "Acid Glob and Puddle, LA3 Venom Toad",
+        "numbers": {
+          "poolDiameter_L": 1,
+          "poolLive_s": 2.5,
+          "poolTell_s": 0.6
+        },
+        "strikeClass": "Hit"
+      },
+      "Back Kick, Plunderer": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "heading": "Back Kick, Plunderer",
+        "numbers": {
+          "cone_deg": 60,
+          "range_L": 0.7,
+          "reach_L": 0.75,
+          "recovery_s": 0.42,
+          "strike_s": 0.12,
+          "tell_s": 0.7,
+          "tougher_burstRest_s": 2.4
+        },
+        "strikeClass": "Graze"
+      },
+      "Backlog Brood, elite Splitter on death": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "heading": "Backlog Brood, elite Splitter on death",
+        "numbers": {
+          "secondChildren": 1,
+          "secondGap_s": 0.55,
+          "secondTell_s": 0.75
+        },
+        "strikeClass": null
+      },
+      "Crow Sweep, Carrion Crow-Swarm event only": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "heading": "Crow Sweep, Carrion Crow-Swarm event only",
+        "numbers": {
+          "frontDepth_L": 0.45,
+          "laneWidth_L": 1.4,
+          "limitPerBlock": 1,
+          "recovery_s": 0.4,
+          "travelReach_L": 8,
+          "travelTime_s": 1.15
+        },
+        "strikeClass": "Graze"
+      },
+      "Dead Fuse, Sapper killed by the player or by another Sapper before a live blast": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "heading": "Dead Fuse, Sapper killed by the player or by another Sapper before a live blast",
+        "numbers": {
+          "chainDelay_s": 0.1,
+          "eliteRadius_L": 1.8,
+          "radius_L": 1.35,
+          "strike_s": 0.1,
+          "tougher_radius_L": 1.5
+        },
+        "strikeClass": "Heavy"
+      },
+      "Deep Fuse, elite Sapper": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "heading": "Deep Fuse, elite Sapper",
+        "numbers": {
+          "coreRadius_L": 0.75,
+          "radius_L": 1.8,
+          "range_L": 1.35,
+          "strike_s": 0.12,
+          "tell_s": 1.25
+        },
+        "strikeClass": "Heavy"
+      },
+      "Dive, Flier": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "heading": "Dive, Flier",
+        "numbers": {
+          "cap": 1,
+          "capLater": 2,
+          "capLaterFromLand": 4,
+          "cooldown_s": 3.35,
+          "descent_s": 0.18,
+          "leadCap_L": 0.6,
+          "lead_s": 0.2,
+          "rangeFrom_L": 1.25,
+          "range_L": 3.3,
+          "recovery_s": 0.6,
+          "ringRadius_L": 0.9,
+          "strike_s": 0.28,
+          "tell_s": 0.95,
+          "tougher_ringRadius_L": 1.05
+        },
+        "strikeClass": "Hit"
+      },
+      "Double Break, elite Burrower": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "heading": "Double Break, elite Burrower",
+        "numbers": {
+          "digCooldown_s": 4.3,
+          "digFrom_L": 1.8,
+          "digTo_L": 4,
+          "dig_s": 0.24,
+          "range_L": 3,
+          "recovery_s": 0.68,
+          "seamBack_L": 0.35,
+          "secondSite_L": 0.65,
+          "secondStripLength_L": 1.9,
+          "secondStripWidth_L": 0.65,
+          "secondTell_s": 0.9,
+          "secondTravel_s": 0.45,
+          "strike_s": 0.18,
+          "stripLength_L": 2.4,
+          "stripWidth_L": 0.8,
+          "tell_s": 1.1,
+          "turn_deg": 90,
+          "windupKeys": 4
+        },
+        "strikeClass": "Hit"
+      },
+      "Echo Dive, elite Flier": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "heading": "Echo Dive, elite Flier",
+        "numbers": {
+          "cooldown_s": 3.35,
+          "descent_s": 0.18,
+          "leadCap_L": 0.6,
+          "lead_s": 0.2,
+          "rangeFrom_L": 1.25,
+          "range_L": 3.3,
+          "recovery_s": 0.6,
+          "ringRadius_L": 1.15,
+          "secondRingRadius_L": 0.9,
+          "secondTell_s": 1,
+          "strike_s": 0.28,
+          "tell_s": 1.12
+        },
+        "strikeClass": "Hit"
+      },
+      "Elite Shell Snap, elite Splitter": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "heading": "Elite Shell Snap, elite Splitter",
+        "numbers": {
+          "boxLength_L": 1,
+          "boxWidth_L": 0.8,
+          "cooldown_s": 2.75,
+          "range_L": 0.95,
+          "recovery_s": 0.45,
+          "strike_s": 0.12,
+          "tell_s": 0.9
+        },
+        "strikeClass": "Hit"
+      },
+      "Erupt, Burrower": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "heading": "Erupt, Burrower",
+        "numbers": {
+          "cap": 1,
+          "capLater": 2,
+          "capThroughLand": 5,
+          "digCooldown_s": 4.3,
+          "digFrom_L": 1.8,
+          "digTo_L": 4,
+          "dig_s": 0.24,
+          "range_L": 3,
+          "recovery_s": 0.68,
+          "seamBack_L": 0.35,
+          "strike_s": 0.18,
+          "stripLength_L": 1.9,
+          "stripWidth_L": 0.65,
+          "tell_s": 0.95,
+          "tougher_digCooldown_s": 3.85,
+          "tougher_stripLength_L": 2.2,
+          "tougher_stripWidth_L": 0.72,
+          "windupKeys": 3
+        },
+        "strikeClass": "Hit"
+      },
+      "Fairy-ring Raise, LA7 Ring-Weaver": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "heading": "Fairy-ring Raise, LA7 Ring-Weaver",
+        "numbers": {
+          "childGrace_s": 0.6,
+          "circleRadius_L": 0.35,
+          "cooldown_s": 6,
+          "count": 2,
+          "diskAhead_L": 0.65,
+          "diskRadius_L": 1.2,
+          "fileSpot1_L": 0.55,
+          "fileSpot2_L": 1.1,
+          "fileSpot3_L": 1.65,
+          "liveAdds": 4,
+          "rangeFrom_L": 3.2,
+          "range_L": 5,
+          "recovery_s": 0.52,
+          "sideSpotAhead_L": 0.45,
+          "sideSpot_L": 0.9,
+          "spotFromRider_L": 1.5,
+          "strike_s": 0.18,
+          "tell_s": 1.15,
+          "thirdSpotAhead_L": 0.7,
+          "tougher_cooldown_s": 5.4
+        },
+        "strikeClass": "Graze"
+      },
+      "Fairy-ring Rank Raise, LA7 elite Summoner": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "heading": "Fairy-ring Rank Raise, LA7 elite Summoner",
+        "numbers": {
+          "childGrace_s": 0.6,
+          "circleRadius_L": 0.35,
+          "cooldown_s": 6,
+          "count": 3,
+          "diskAhead_L": 0.65,
+          "diskRadius_L": 1.4,
+          "fileSpot1_L": 0.55,
+          "fileSpot2_L": 1.1,
+          "fileSpot3_L": 1.65,
+          "liveAdds": 6,
+          "rangeFrom_L": 3.2,
+          "range_L": 5,
+          "recovery_s": 0.52,
+          "sideSpotAhead_L": 0.45,
+          "sideSpot_L": 0.9,
+          "spotFromRider_L": 1.5,
+          "strike_s": 0.18,
+          "tell_s": 1.2,
+          "thirdSpotAhead_L": 0.7
+        },
+        "strikeClass": "Graze"
+      },
+      "Fan Shot, elite Skirmisher": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "heading": "Fan Shot, elite Skirmisher",
+        "numbers": {
+          "cooldown_s": 3.1,
+          "rangeFrom_L": 2.5,
+          "range_L": 4.8,
+          "raySpread_deg": 18,
+          "rays": 3,
+          "recovery_s": 0.54,
+          "shotDiameter_L": 0.22,
+          "shotReach_L": 5,
+          "shotTravel_s": 0.65,
+          "strike_s": 0.14,
+          "tell_s": 0.92
+        },
+        "strikeClass": "Hit"
+      },
+      "Lit Fuse, Sapper": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "heading": "Lit Fuse, Sapper",
+        "numbers": {
+          "cap": 1,
+          "capLater": 2,
+          "capLaterFromLand": 6,
+          "radius_L": 1.35,
+          "range_L": 1.35,
+          "strike_s": 0.12,
+          "tell_s": 1.05,
+          "tougher_radius_L": 1.5
+        },
+        "strikeClass": "Heavy"
+      },
+      "Marching Rally, elite War Banner": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "heading": "Marching Rally, elite War Banner",
+        "numbers": {
+          "cooldown_s": 5,
+          "linkDuration_s": 4,
+          "range_L": 3,
+          "recovery_s": 0.55,
+          "refreshAfter_s": 1.5,
+          "strike_s": 0.18,
+          "targets": 6,
+          "tell_s": 0.92
+        },
+        "strikeClass": null
+      },
+      "Raise, Summoner": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "heading": "Raise, Summoner",
+        "numbers": {
+          "cap": 1,
+          "capLater": 2,
+          "capLaterFromLand": 7,
+          "childGrace_s": 0.6,
+          "circleRadius_L": 0.35,
+          "cooldown_s": 6,
+          "fileSpot1_L": 0.55,
+          "fileSpot2_L": 1.1,
+          "fileSpot3_L": 1.65,
+          "rangeFrom_L": 3.2,
+          "range_L": 5,
+          "recovery_s": 0.52,
+          "sideSpotAhead_L": 0.45,
+          "sideSpot_L": 0.9,
+          "spotFromRider_L": 1.5,
+          "strike_s": 0.18,
+          "tell_s": 1,
+          "thirdSpotAhead_L": 0.7,
+          "tougher_cooldown_s": 5.4
+        },
+        "strikeClass": null
+      },
+      "Rally, War Banner": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "heading": "Rally, War Banner",
+        "numbers": {
+          "cap": 1,
+          "capLater": 2,
+          "capLaterFromLand": 7,
+          "cooldown_s": 5,
+          "linkDuration_s": 3,
+          "range_L": 2.4,
+          "recovery_s": 0.55,
+          "strike_s": 0.18,
+          "targets": 4,
+          "tell_s": 0.7,
+          "tougher_targets": 5
+        },
+        "strikeClass": null
+      },
+      "Ram, Telegraphed Charger": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "heading": "Ram, Telegraphed Charger",
+        "numbers": {
+          "cap": 1,
+          "capLater": 2,
+          "capThroughLand": 5,
+          "cooldown_s": 3.8,
+          "frontDepth_L": 0.75,
+          "laneLength_L": 3.2,
+          "laneWidth_L": 0.75,
+          "rangeFrom_L": 1.1,
+          "range_L": 3,
+          "recovery_s": 0.72,
+          "strike_s": 0.55,
+          "tell_s": 0.9,
+          "tougher_laneLength_L": 3.55,
+          "tougher_strike_s": 0.61
+        },
+        "strikeClass": "Heavy"
+      },
+      "Rank Raise, elite Summoner": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "heading": "Rank Raise, elite Summoner",
+        "numbers": {
+          "childGrace_s": 0.6,
+          "circleRadius_L": 0.35,
+          "cooldown_s": 6,
+          "count": 3,
+          "fileSpot1_L": 0.55,
+          "fileSpot2_L": 1.1,
+          "fileSpot3_L": 1.65,
+          "liveAdds": 6,
+          "rangeFrom_L": 3.2,
+          "range_L": 5,
+          "recovery_s": 0.52,
+          "sideSpotAhead_L": 0.45,
+          "sideSpot_L": 0.9,
+          "spotFromRider_L": 1.5,
+          "strike_s": 0.18,
+          "tell_s": 1.2,
+          "thirdSpotAhead_L": 0.7
+        },
+        "strikeClass": null
+      },
+      "Shell Snap, Splitter": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "heading": "Shell Snap, Splitter",
+        "numbers": {
+          "boxLength_L": 0.8,
+          "boxWidth_L": 0.62,
+          "cap": 1,
+          "capLater": 2,
+          "capLaterFromLand": 6,
+          "cooldown_s": 2.75,
+          "range_L": 0.75,
+          "recovery_s": 0.45,
+          "strike_s": 0.12,
+          "tell_s": 0.75,
+          "tougher_cooldown_s": 2.45
+        },
+        "strikeClass": "Graze"
+      },
+      "Single Bolt, Skirmisher": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "heading": "Single Bolt, Skirmisher",
+        "numbers": {
+          "cap": 2,
+          "capInLessons": 1,
+          "capLater": 3,
+          "capLaterFromLand": 6,
+          "cooldown_s": 3.1,
+          "rangeFrom_L": 2.5,
+          "range_L": 4.8,
+          "recovery_s": 0.54,
+          "shotDiameter_L": 0.22,
+          "shotReach_L": 5,
+          "shotTravel_s": 0.65,
+          "strike_s": 0.14,
+          "tell_s": 0.75,
+          "tougher_cooldown_s": 2.75
+        },
+        "strikeClass": "Hit"
+      },
+      "Split, Splitter on death": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "heading": "Split, Splitter on death",
+        "numbers": {
+          "broodCap": 2,
+          "childGrace_s": 0.5,
+          "childOffset_L": 0.85,
+          "rise_s": 0.2,
+          "tell_s": 0.6
+        },
+        "strikeClass": null
+      },
+      "Turnback Ram, elite Telegraphed Charger": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "heading": "Turnback Ram, elite Telegraphed Charger",
+        "numbers": {
+          "cooldown_s": 3.8,
+          "frontDepth_L": 0.95,
+          "laneLength_L": 3.5,
+          "laneWidth_L": 0.95,
+          "rangeFrom_L": 1.1,
+          "range_L": 3,
+          "recovery_s": 0.72,
+          "returnLength_L": 2.4,
+          "returnStrike_s": 0.42,
+          "returnTell_s": 0.9,
+          "strike_s": 0.6,
+          "tell_s": 1
+        },
+        "strikeClass": "Heavy"
+      }
+    },
+    "names": [
+      "boxLength_L",
+      "boxWidth_L",
+      "broodCap",
+      "cap",
+      "capInLessons",
+      "capLater",
+      "capLaterFromLand",
+      "capThroughLand",
+      "chainDelay_s",
+      "childGrace_s",
+      "childOffset_L",
+      "circleRadius_L",
+      "cone_deg",
+      "cooldown_s",
+      "coreRadius_L",
+      "count",
+      "descent_s",
+      "digCooldown_s",
+      "digFrom_L",
+      "digTo_L",
+      "dig_s",
+      "diskAhead_L",
+      "diskRadius_L",
+      "eliteRadius_L",
+      "fileSpot1_L",
+      "fileSpot2_L",
+      "fileSpot3_L",
+      "frontDepth_L",
+      "laneLength_L",
+      "laneWidth_L",
+      "leadCap_L",
+      "lead_s",
+      "limitPerBlock",
+      "linkDuration_s",
+      "liveAdds",
+      "poolDiameter_L",
+      "poolLive_s",
+      "poolTell_s",
+      "radius_L",
+      "rangeFrom_L",
+      "range_L",
+      "raySpread_deg",
+      "rays",
+      "reach_L",
+      "recovery_s",
+      "refreshAfter_s",
+      "returnLength_L",
+      "returnStrike_s",
+      "returnTell_s",
+      "ringRadius_L",
+      "rise_s",
+      "seamBack_L",
+      "secondChildren",
+      "secondGap_s",
+      "secondRingRadius_L",
+      "secondSite_L",
+      "secondStripLength_L",
+      "secondStripWidth_L",
+      "secondTell_s",
+      "secondTravel_s",
+      "shotDiameter_L",
+      "shotReach_L",
+      "shotTravel_s",
+      "sideSpotAhead_L",
+      "sideSpot_L",
+      "spotFromRider_L",
+      "strike_s",
+      "stripLength_L",
+      "stripWidth_L",
+      "targets",
+      "tell_s",
+      "thirdSpotAhead_L",
+      "tougher_burstRest_s",
+      "tougher_cooldown_s",
+      "tougher_digCooldown_s",
+      "tougher_laneLength_L",
+      "tougher_radius_L",
+      "tougher_ringRadius_L",
+      "tougher_strike_s",
+      "tougher_stripLength_L",
+      "tougher_stripWidth_L",
+      "tougher_targets",
+      "travelReach_L",
+      "travelTime_s",
+      "turn_deg",
+      "windupKeys"
+    ],
+    "order": [
+      "Single Bolt, Skirmisher",
+      "Fan Shot, elite Skirmisher",
+      "Rally, War Banner",
+      "Marching Rally, elite War Banner",
+      "Erupt, Burrower",
+      "Double Break, elite Burrower",
+      "Ram, Telegraphed Charger",
+      "Turnback Ram, elite Telegraphed Charger",
+      "Crow Sweep, Carrion Crow-Swarm event only",
+      "Dive, Flier",
+      "Echo Dive, elite Flier",
+      "Back Kick, Plunderer",
+      "Lit Fuse, Sapper",
+      "Deep Fuse, elite Sapper",
+      "Dead Fuse, Sapper killed by the player or by another Sapper before a live blast",
+      "Acid Glob and Puddle, LA3 Venom Toad",
+      "Shell Snap, Splitter",
+      "Elite Shell Snap, elite Splitter",
+      "Split, Splitter on death",
+      "Backlog Brood, elite Splitter on death",
+      "Raise, Summoner",
+      "Rank Raise, elite Summoner",
+      "Fairy-ring Raise, LA7 Ring-Weaver",
+      "Fairy-ring Rank Raise, LA7 elite Summoner"
+    ]
+  },
   "bossChestOddsFromLevel": {
     "level": 5,
     "ofSetting": "boss_chest_odds_from_level5"
@@ -464,6 +1017,63 @@
       "recipe relic": 2
     }
   },
+  "courtyardPillars": {
+    "centre": {
+      "x_L": 0,
+      "y_L": 0
+    },
+    "ofSetting": "courtyard_pillar_count",
+    "order": [
+      "inner",
+      "outer"
+    ],
+    "rings": {
+      "inner": {
+        "count": 4,
+        "offset_L": 7.5,
+        "points": [
+          {
+            "x_L": -7.5,
+            "y_L": 7.5
+          },
+          {
+            "x_L": 7.5,
+            "y_L": 7.5
+          },
+          {
+            "x_L": 7.5,
+            "y_L": -7.5
+          },
+          {
+            "x_L": -7.5,
+            "y_L": -7.5
+          }
+        ]
+      },
+      "outer": {
+        "count": 4,
+        "offset_L": 12.5,
+        "points": [
+          {
+            "x_L": -12.5,
+            "y_L": 12.5
+          },
+          {
+            "x_L": 12.5,
+            "y_L": 12.5
+          },
+          {
+            "x_L": 12.5,
+            "y_L": -12.5
+          },
+          {
+            "x_L": -12.5,
+            "y_L": -12.5
+          }
+        ]
+      }
+    }
+  },
   "dropChances": {
     "items": [
       {
@@ -515,6 +1125,8 @@
         "file": "game-plan/ENEMIES-elites.md",
         "heading": "Acid Stampede, Bile-Belly Troll",
         "numbers": {
+          "boxDeep_L": 0.95,
+          "boxWide_L": 0.95,
           "cooldown_s": 4.2,
           "laneWidth_L": 0.95,
           "rangeFrom_L": 1.2,
@@ -582,6 +1194,8 @@
         "heading": "Cardinal Bastion March, Judicator of the Gate",
         "numbers": {
           "axis_L": 0.85,
+          "boxDeep_L": 0.95,
+          "boxWide_L": 1.15,
           "cooldown_s": 4.2,
           "laneWidth_L": 1.15,
           "rangeFrom_L": 1.2,
@@ -777,6 +1391,8 @@
         "file": "game-plan/ENEMIES-elites.md",
         "heading": "Glamour Spear-Vault, Huntsman of the Glade",
         "numbers": {
+          "boxDeep_L": 0.7,
+          "boxWide_L": 0.6,
           "cooldown_s": 4,
           "laneWidth_L": 0.6,
           "rangeFrom_L": 1.5,
@@ -873,6 +1489,8 @@
         "file": "game-plan/ENEMIES-elites.md",
         "heading": "Obsidian Lance-Charge, Obsidian Scarab-Guard",
         "numbers": {
+          "boxDeep_L": 0.95,
+          "boxWide_L": 0.9,
           "cooldown_s": 4.2,
           "laneWidth_L": 0.9,
           "rangeFrom_L": 1.3,
@@ -928,7 +1546,8 @@
           "recovery_s": 0.45,
           "strike_s": 0.2,
           "targets": 6,
-          "tell_s": 0.9
+          "tell_s": 0.9,
+          "tether_L": 2.5
         },
         "strikeClass": null
       },
@@ -976,6 +1595,8 @@
         "heading": "Triple Briar Lunge, Alpha Dire Wolf",
         "numbers": {
           "again_L": 3,
+          "boxDeep_L": 0.7,
+          "boxWide_L": 0.65,
           "cooldown_s": 4.2,
           "laneWidth_L": 0.65,
           "pivot_s": 0.3,
@@ -994,6 +1615,8 @@
         "file": "game-plan/ENEMIES-elites.md",
         "heading": "Twin-Blade Rush, Dread Champion",
         "numbers": {
+          "boxDeep_L": 0.95,
+          "boxWide_L": 0.95,
           "cooldown_s": 4,
           "laneWidth_L": 0.95,
           "link_L": 2.5,
@@ -1031,6 +1654,8 @@
       "arc_deg",
       "axis_L",
       "batch",
+      "boxDeep_L",
+      "boxWide_L",
       "brokenRecovery_s",
       "childGrace_s",
       "clear_L",
@@ -1079,6 +1704,7 @@
       "tell2_s",
       "tell3_s",
       "tell_s",
+      "tether_L",
       "thick_L",
       "travel_L",
       "travel_s",
@@ -1115,6 +1741,73 @@
       "Judgement Halberd-Cross, Judicator of the Gate",
       "Resonant Chime-Staff, Chime Caller",
       "Harmonic Cadence, Chime Caller"
+    ]
+  },
+  "eliteBodies": {
+    "elites": {
+      "Armillary Countess": {
+        "file": "game-plan/ENEMIES-elites.md",
+        "heading": "14. Armillary Countess (LA7 Named Elite 2)",
+        "land": "LA7",
+        "name": "Armillary Countess",
+        "numbers": {
+          "bandFrom_L": 3.2,
+          "bandTo_L": 5
+        }
+      },
+      "Blizzard Caller": {
+        "file": "game-plan/ENEMIES-elites.md",
+        "heading": "10. Blizzard Caller (LA5 Named Elite 2)",
+        "land": "LA5",
+        "name": "Blizzard Caller",
+        "numbers": {
+          "bandFrom_L": 3,
+          "bandTo_L": 5,
+          "retreatInside_L": 2
+        }
+      },
+      "Elder Briar Witch": {
+        "file": "game-plan/ENEMIES-elites.md",
+        "heading": "4. Elder Briar Witch (LA2 Named Elite 2)",
+        "land": "LA2",
+        "name": "Elder Briar Witch",
+        "numbers": {
+          "bandFrom_L": 3,
+          "bandTo_L": 4.8
+        }
+      },
+      "Houndmaster": {
+        "file": "game-plan/ENEMIES-elites.md",
+        "heading": "2. Houndmaster (LA1 Named Elite 2)",
+        "land": "LA1",
+        "name": "Houndmaster",
+        "numbers": {
+          "bandFrom_L": 2.6,
+          "bandTo_L": 4.4
+        }
+      },
+      "Sun-Priestess": {
+        "file": "game-plan/ENEMIES-elites.md",
+        "heading": "8. Sun-Priestess (LA4 Named Elite 2)",
+        "land": "LA4",
+        "name": "Sun-Priestess",
+        "numbers": {
+          "bandFrom_L": 2.8,
+          "bandTo_L": 4.6
+        }
+      }
+    },
+    "names": [
+      "bandFrom_L",
+      "bandTo_L",
+      "retreatInside_L"
+    ],
+    "order": [
+      "Houndmaster",
+      "Elder Briar Witch",
+      "Sun-Priestess",
+      "Blizzard Caller",
+      "Armillary Countess"
     ]
   },
   "eliteTimes": {
@@ -1401,6 +2094,112 @@
     ],
     "setting": "ev_gold_runner_times_s"
   },
+  "kitNumbers": {
+    "cards": {
+      "R1": {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "heading": "R1",
+        "numbers": {
+          "Tell.count": 5
+        },
+        "strikeClass": "Graze"
+      },
+      "R2": {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "heading": "R2",
+        "numbers": {
+          "Tell.count": 3,
+          "Tell.fan_deg": 30
+        },
+        "strikeClass": "Hit"
+      },
+      "R4": {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "heading": "R4",
+        "numbers": {
+          "Tell.cone_deg": 120
+        },
+        "strikeClass": "Heavy"
+      },
+      "S1": {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "heading": "S1",
+        "numbers": {
+          "Recovery.inside_L": 1,
+          "Strike.leading_L": 1.8
+        },
+        "strikeClass": "Heavy"
+      },
+      "S2": {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "heading": "S2",
+        "numbers": {
+          "Strike.across_L": 1
+        },
+        "strikeClass": "Heavy"
+      },
+      "S3": {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "heading": "S3",
+        "numbers": {
+          "Strike.count": 3
+        },
+        "strikeClass": "Graze"
+      },
+      "W1": {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "heading": "W1",
+        "numbers": {
+          "Strike.count": 4,
+          "Tell.clear_L": 2,
+          "Tell.count": 4
+        },
+        "strikeClass": null
+      },
+      "W3": {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "heading": "W3",
+        "numbers": {
+          "Recovery.back_L": 1.5,
+          "Tell.cone_deg": 130
+        },
+        "strikeClass": "Heavy"
+      },
+      "W4": {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "heading": "W4",
+        "numbers": {
+          "Tell.gap_L": 2.1,
+          "Tell.step_L": 0.5
+        },
+        "strikeClass": "Hit"
+      }
+    },
+    "names": [
+      "Recovery.back_L",
+      "Recovery.inside_L",
+      "Strike.across_L",
+      "Strike.count",
+      "Strike.leading_L",
+      "Tell.clear_L",
+      "Tell.cone_deg",
+      "Tell.count",
+      "Tell.fan_deg",
+      "Tell.gap_L",
+      "Tell.step_L"
+    ],
+    "order": [
+      "S1",
+      "S2",
+      "S3",
+      "W1",
+      "W3",
+      "W4",
+      "R1",
+      "R2",
+      "R4"
+    ]
+  },
   "landRuleDamageShare": {
     "byLand": [
       0,
@@ -1419,6 +2218,341 @@
       "word": "half"
     },
     "setting": "land_rule_damage_share"
+  },
+  "lordFights": {
+    "file": "game-plan/ENEMIES-lords.md",
+    "lords": {
+      "Castellan Vane": {
+        "fallback": "V2",
+        "firstClear": {
+          "mount": "mount_giant_boar",
+          "opensLand": "LA2",
+          "picture": "MO7-1",
+          "words": "Blackwood Weald"
+        },
+        "helpers": {
+          "body": "enemy_la1_battering_rammer",
+          "calledBy": "V6",
+          "cap": 2,
+          "capBy": "cap two",
+          "count": 2,
+          "postCallRest_s": 2.25,
+          "regular": {
+            "attack": "Ram",
+            "charge_s": 0.55,
+            "lane_L": 3.2,
+            "recovery_s": 0.72,
+            "tell_s": 0.9
+          },
+          "words": "Battering Rammers"
+        },
+        "land": "LA1",
+        "name": "Castellan Vane",
+        "phaseEntry": [
+          null,
+          null,
+          null
+        ],
+        "phases": [
+          [
+            "V1",
+            "V1",
+            "V2"
+          ],
+          [
+            "V3",
+            "V6",
+            "V2"
+          ],
+          [
+            "V5",
+            "V2",
+            "V4"
+          ]
+        ],
+        "signature": "V4"
+      },
+      "Pharaoh of Dust": {
+        "fallback": "D4",
+        "firstClear": {
+          "mount": "mount_sabre_cat",
+          "opensLand": "LA5",
+          "picture": "MO9-3",
+          "words": "Frostpeak Pass"
+        },
+        "helpers": null,
+        "land": "LA4",
+        "name": "Pharaoh of Dust",
+        "phaseEntry": [
+          null,
+          null,
+          null
+        ],
+        "phases": [
+          [
+            "D1",
+            "D4",
+            "D2"
+          ],
+          [
+            "D3",
+            "D6",
+            "D4",
+            "D1"
+          ],
+          [
+            "D5",
+            "D4",
+            "D6",
+            "D7"
+          ]
+        ],
+        "signature": "D7"
+      },
+      "The Ashen Monarch": {
+        "fallback": "A4",
+        "firstClear": {
+          "mount": "mount_wingless_drake",
+          "opensLand": "LA7",
+          "picture": "MO14-2",
+          "words": "Gloaming Glade"
+        },
+        "helpers": null,
+        "land": "LA6",
+        "name": "The Ashen Monarch",
+        "phaseEntry": [
+          null,
+          null,
+          null
+        ],
+        "phases": [
+          [
+            "A1",
+            "A2",
+            "A4"
+          ],
+          [
+            "A6",
+            "A4",
+            "A2",
+            "A3"
+          ],
+          [
+            "A5",
+            "A4",
+            "A6",
+            "A7"
+          ]
+        ],
+        "signature": "A7"
+      },
+      "The Dawn Archon": {
+        "fallback": "R7",
+        "firstClear": {
+          "mount": "mount_gryphon",
+          "opensLand": null,
+          "picture": "MO12-3",
+          "words": "game completion"
+        },
+        "helpers": null,
+        "land": "LA8",
+        "name": "The Dawn Archon",
+        "phaseEntry": [
+          null,
+          null,
+          null
+        ],
+        "phases": [
+          [
+            "R1",
+            "R2",
+            "R7",
+            "R3"
+          ],
+          [
+            "R4",
+            "R7",
+            "R3",
+            "R5"
+          ],
+          [
+            "R8",
+            "R7",
+            "R2",
+            "R6"
+          ]
+        ],
+        "signature": "R6"
+      },
+      "The Drowned Baron": {
+        "fallback": "B3",
+        "firstClear": {
+          "mount": "mount_aurochs",
+          "opensLand": "LA4",
+          "picture": "MO2-2",
+          "words": "Scorched Wastes"
+        },
+        "helpers": null,
+        "land": "LA3",
+        "name": "The Drowned Baron",
+        "phaseEntry": [
+          null,
+          null,
+          null
+        ],
+        "phases": [
+          [
+            "B1",
+            "B3",
+            "B1"
+          ],
+          [
+            "B4",
+            "B3",
+            "B2"
+          ],
+          [
+            "B6",
+            "B3",
+            "B5"
+          ]
+        ],
+        "signature": "B5"
+      },
+      "The Gloaming Queen": {
+        "fallback": "G3",
+        "firstClear": {
+          "mount": "mount_ninth",
+          "opensLand": "LA8",
+          "picture": "MO15-1",
+          "words": "Highdawn Terrace"
+        },
+        "helpers": {
+          "body": "enemy_la7_gloam_hound",
+          "calledBy": "G4",
+          "cap": 2,
+          "capBy": "at most",
+          "count": 2,
+          "postCallRest_s": 1.55,
+          "words": "Gloam Hounds"
+        },
+        "land": "LA7",
+        "name": "The Gloaming Queen",
+        "phaseEntry": [
+          null,
+          "G4",
+          null
+        ],
+        "phases": [
+          [
+            "G1",
+            "G2",
+            "G3"
+          ],
+          [
+            "G6",
+            "G1",
+            "G5"
+          ],
+          [
+            "G7",
+            "G1",
+            "G2",
+            "G8"
+          ]
+        ],
+        "signature": "G8"
+      },
+      "The Horned Warden": {
+        "fallback": "W1",
+        "firstClear": {
+          "mount": "mount_war_wolf",
+          "opensLand": "LA3",
+          "picture": "MO4-1",
+          "words": "Blighted Mire"
+        },
+        "helpers": {
+          "body": "enemy_la2_dire_wolf",
+          "calledBy": "W4",
+          "cap": 2,
+          "capBy": "at once",
+          "count": 2,
+          "postCallRest_s": 2.95,
+          "words": "Dire Wolves"
+        },
+        "land": "LA2",
+        "name": "The Horned Warden",
+        "phaseEntry": [
+          null,
+          null,
+          null
+        ],
+        "phases": [
+          [
+            "W1",
+            "W3",
+            "W2"
+          ],
+          [
+            "W4",
+            "W2",
+            "W5"
+          ],
+          [
+            "W1",
+            "W5",
+            "W6"
+          ]
+        ],
+        "signature": "W6"
+      },
+      "The Winter Sovereign": {
+        "fallback": "F2",
+        "firstClear": {
+          "mount": "mount_war_bear",
+          "opensLand": "LA6",
+          "picture": "MO5-3",
+          "words": "Ashen Citadel"
+        },
+        "helpers": null,
+        "land": "LA5",
+        "name": "The Winter Sovereign",
+        "phaseEntry": [
+          null,
+          "F3",
+          null
+        ],
+        "phases": [
+          [
+            "F1",
+            "F2",
+            "F4"
+          ],
+          [
+            "F4",
+            "F2",
+            "F6"
+          ],
+          [
+            "F5",
+            "F2",
+            "F4",
+            "F7"
+          ]
+        ],
+        "signature": "F7"
+      }
+    },
+    "order": [
+      "Castellan Vane",
+      "The Horned Warden",
+      "The Drowned Baron",
+      "Pharaoh of Dust",
+      "The Winter Sovereign",
+      "The Ashen Monarch",
+      "The Gloaming Queen",
+      "The Dawn Archon"
+    ]
   },
   "pricePerRank": {
     "note": "they add up to 15, as base x rank did",

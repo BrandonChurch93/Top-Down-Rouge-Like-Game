@@ -12,13 +12,14 @@
 //                                                      is found again in its committed replay and held against
 //                                                      the config; exit 1 names each that moved
 //   --seed N        the first seed tried (default: `seed` of the config)
-//   --tries N       how many seeds are tried in a window before the command gives up (default below)
+//   --tries N       how many seeds are tried before the command gives up (default below)
 //
 // For each window a unit's views name, a rider of bots/ rides the level in that window (tools/lib/
 // judged-ride.mjs), the ride is played again from its file, and each view's moment is found in it by its
-// rule (tools/lib/judged-find.mjs). A ride that never shows one of its views is not kept: the next seed is
-// ridden, and the command says so. The printed list is `npm run view -- --list`; the pictures are
-// `npm run view -- --unit <id>`.
+// rule (tools/lib/judged-find.mjs). The views are set by one seed, the same in every window: a seed is passed
+// over, in every window at once, only when a ride of it never shows one of its views, and the command says
+// so; how a ride ends is no reason (a view of a ride's end says which end it is, `end`, the screen's name).
+// The printed list is `npm run view -- --list`; the pictures are `npm run view -- --unit <id>`.
 //
 // No number of the game is typed here: the level is the data's first, the seed the config's, the step rate
 // the data's. The length of a clip is no number of the game (kit/07 l.97: "the Builder picks it and logs it").
@@ -31,12 +32,12 @@ import { call, openGamePage, windowsAsked } from './lib/game-page.mjs';
 import { CONFIG, kindOf, secondOfStep, stepOfSecond } from './lib/views-read.mjs';
 import { JUDGED_DIR, checkFile, differenceWords, openRules } from './lib/replay-run.mjs';
 import { findMoment } from './lib/judged-find.mjs';
-import { recordRide, replayName, traceOf, windowStart } from './lib/judged-ride.mjs';
+import { endScreen, recordRide, replayName, traceOf, windowStart } from './lib/judged-ride.mjs';
 
 /** The folder of the replays the judged views come from, and its list. */
 export const FOLDER = JUDGED_DIR;
 export const README = `${FOLDER}/README.md`;
-/** How many seeds are tried in a window before the command gives up. A measure of this tool. */
+/** How many seeds are tried before the command gives up. A measure of this tool. */
 export const TRIES = 5;
 /** The places a second is written with: enough that it names one step and no other at any step rate a game runs at. */
 const SECOND_PLACES = 3;
@@ -111,8 +112,9 @@ async function firstScreen(windowName, cfg) {
 }
 
 /**
- * The rides of the units asked for, each window once: for every (level, rider, window) the first seed whose
- * ride shows every view planned in that window. Gives the rides and, for each unit, its views as found.
+ * The rides of the units asked for, each window once, all of one seed: the first seed whose rides show every
+ * view planned in their windows. Gives the rides (each with the screen its end stands on) and, for each unit,
+ * its views as found.
  */
 async function ride(units, cfg, rules, ask) {
   const hz = rules.data.stepHz;
@@ -131,37 +133,52 @@ async function ride(units, cfg, rules, ask) {
       wanted.get(key).push({ unit, view, rule });
     }
   }
-  const rides = [];
-  const found = Object.fromEntries(units.map((u) => [u, {}]));
-  for (const [key, list] of wanted) {
-    const [rider, window] = key.split('\n');
-    const start = await windowStart(rules, cfg, window);
-    let kept = null;
-    const passed = [];
-    for (let n = 0; n < ask.tries && kept === null; n++) {
-      const seed = ask.seed + n;
+  // One seed for every window (the lead's ruling of Dec 3, 2026, 2:37 AM MT: "the views are set by one seed,
+  // the same for every window"; "no seed is ridden on until a window clears"). A seed is passed over, in
+  // every window at once, only when a ride of it never shows one of the views asked of its window; how a
+  // ride ends is never a reason.
+  let rides = null;
+  const passed = [];
+  for (let n = 0; n < ask.tries && rides === null; n++) {
+    const seed = ask.seed + n;
+    const these = [];
+    let lacks = null;
+    for (const [key, list] of wanted) {
+      const [rider, window] = key.split('\n');
+      const start = await windowStart(rules, cfg, window);
       const began = process.hrtime.bigint();
       const replay = await recordRide(rules, io, { level, rider, seed, start, buildCommit: ask.buildCommit });
       const again = checkFile(rules, replay);
       if (!again.equal) throw new Error(`The ride of ${level} (rider ${rider}, seed ${seed}, ${window}) does not play again from its file: ${differenceWords(again)}`);
-      const { trace } = traceOf(rules, replay);
+      const { trace, state } = traceOf(rules, replay);
+      const end = await endScreen(rules, io, state);
       const moments = [];
-      let lacks = null;
       for (const want of list) {
-        try { moments.push({ ...want, ...findMoment(want.rule, trace) }); } catch (e) { lacks = `${want.unit} ${want.view} (${want.rule}): ${e.message}`; break; }
+        try { moments.push({ ...want, ...findMoment(want.rule, trace) }); } catch (e) { lacks = `${window}: ${want.unit} ${want.view} (${want.rule}): ${e.message}`; break; }
       }
       const seconds = Number(process.hrtime.bigint() - began) / 1e9;
+      const how = `${replay.end.route} at step ${replay.steps} (${secondOfStep(replay.steps, hz).toFixed(1)} s), the screen ${end.title}`;
       if (lacks !== null) {
-        passed.push(`seed ${seed}: ends in ${replay.end.route} at step ${replay.steps}; ${lacks}`);
-        console.log(`judged:   ${window}, rider ${rider}, seed ${seed}: NOT KEPT (${replay.end.route} at step ${replay.steps}; ${lacks}); ${seconds.toFixed(1)} s`);
-        continue;
+        console.log(`judged:   ${window}, rider ${rider}, seed ${seed}: ${how}; LACKS ${lacks}; ${seconds.toFixed(1)} s`);
+        break;
       }
-      kept = { level, rider, seed, window, capRow: start.capRow, replay, moments, name: replayName(level, rider, seed, window), passedOver: passed, checkpoints: again.checkpoints };
-      console.log(`judged:   ${window}, rider ${rider}, seed ${seed}: kept, ${replay.end.route} at step ${replay.steps} (${secondOfStep(replay.steps, hz).toFixed(1)} s), ${again.checkpoints} checkpoints equal from its file, cap row ${start.capRow}, view ${start.view.w.toFixed(3)} by ${start.view.h.toFixed(3)}; ${seconds.toFixed(1)} s`);
+      these.push({ level, rider, seed, window, capRow: start.capRow, replay, moments, end, name: replayName(level, rider, seed, window), checkpoints: again.checkpoints });
+      console.log(`judged:   ${window}, rider ${rider}, seed ${seed}: ${how}, ${again.checkpoints} checkpoints equal from its file, cap row ${start.capRow}, view ${start.view.w.toFixed(3)} by ${start.view.h.toFixed(3)}; ${seconds.toFixed(1)} s`);
     }
-    if (kept === null) throw new Error(`No seed of ${ask.tries} from ${ask.seed} gives a ride of ${level} in ${window} (rider ${rider}) that shows every view asked of it:\n  ${passed.join('\n  ')}`);
-    rides.push(kept);
-    for (const m of kept.moments) found[m.unit][m.view] = { window, seed: kept.seed, level, step: m.step, second: roundSecond(m.step, hz), words: m.words, rule: m.rule, ride: kept };
+    if (lacks !== null) {
+      passed.push(`seed ${seed}: ${lacks}`);
+      console.log(`judged:   seed ${seed} is passed over in every window`);
+      continue;
+    }
+    rides = these;
+  }
+  if (rides === null) throw new Error(`No seed of ${ask.tries} from ${ask.seed} gives rides of ${level} that show every view asked of them:\n  ${passed.join('\n  ')}`);
+  const found = Object.fromEntries(units.map((u) => [u, {}]));
+  for (const kept of rides) {
+    kept.passedOver = passed;
+    for (const m of kept.moments) {
+      found[m.unit][m.view] = { window: kept.window, seed: kept.seed, level, step: m.step, second: roundSecond(m.step, hz), words: m.atEnd ? `${m.words}: the screen ${kept.end.title}` : m.words, rule: m.rule, ride: kept, ...(m.atEnd ? { end: kept.end.title } : {}) };
+    }
   }
   for (const unit of units) {
     for (const [view, rule] of Object.entries(PLAN[unit].views)) {
@@ -178,17 +195,18 @@ export function viewsSet(unit, cfg, found, folder) {
   for (const [name, view] of Object.entries(cfg.units[unit].views)) {
     const f = found[name];
     if (!f) { out[name] = view; continue; }
-    const { waitsOn: _gone, ...kept } = view;
+    // `end` is of the ride that was: it is written anew below where the view is a ride's end.
+    const { waitsOn: _gone, end: _was, ...kept } = view;
     if (f.rule === FIRST_SCREEN) out[name] = { ...kept, window: f.window, screen: f.screen, ...(f.moment === null ? {} : { moment: f.moment }) };
     else {
-      out[name] = { ...kept, window: f.window, seed: f.seed, level: f.level, second: f.second, ...(kindOf(name) === 'clip' ? { lengthSeconds: PLAN[unit].clipSeconds } : {}), replay: `${folder}/${f.ride.name}` };
+      out[name] = { ...kept, window: f.window, seed: f.seed, level: f.level, second: f.second, ...(kindOf(name) === 'clip' ? { lengthSeconds: PLAN[unit].clipSeconds } : {}), ...(typeof f.end === 'string' ? { end: f.end } : {}), replay: `${folder}/${f.ride.name}` };
     }
   }
   return out;
 }
 
 /** The line of a judged replay in the folder's README. */
-const rideLine = (r, hz, views) => `- \`${r.name}\`: level ${r.level}, rider ${r.rider}, seed ${r.seed}, window ${r.window}, cap row ${r.capRow}, data ${r.replay.dataHash}, ${r.replay.steps} steps (${secondOfStep(r.replay.steps, hz).toFixed(1)} s), ${r.replay.checkpoints.length} checkpoints, ends in ${r.replay.end.route} at tick ${r.replay.end.tick}. Its views: ${views.join('; ')}.`;
+const rideLine = (r, hz, views) => `- \`${r.name}\`: level ${r.level}, rider ${r.rider}, seed ${r.seed}, window ${r.window}, cap row ${r.capRow}, data ${r.replay.dataHash}, ${r.replay.steps} steps (${secondOfStep(r.replay.steps, hz).toFixed(1)} s), ${r.replay.checkpoints.length} checkpoints, ends in ${r.replay.end.route} at tick ${r.replay.end.tick}${r.end ? `, on the screen ${r.end.title}` : ''}. Its views: ${views.join('; ')}.`;
 
 /** The lines of a README of this command by the replay each names: Map(name -> its lines, the passed-over seeds under it). */
 export function readmeEntries(text) {
@@ -221,7 +239,7 @@ export function readme(rides, found, hz, buildCommit, dataHash, kept = new Map()
   for (const r of rides) {
     const views = [];
     for (const [unit, vs] of Object.entries(found)) for (const [view, f] of Object.entries(vs)) if (f.ride === r) views.push(`${unit} ${view} at second ${f.second} (step ${f.step}; ${f.rule}: ${f.words})`);
-    entries.set(r.name, [rideLine(r, hz, views), ...(r.passedOver.length ? [`  - Seeds passed over in this window: ${r.passedOver.join(' | ')}.`] : [])]);
+    entries.set(r.name, [rideLine(r, hz, views), ...(r.passedOver?.length ? [`  - Seeds passed over, in every window at once: ${r.passedOver.join(' | ')}.`] : [])]);
   }
   for (const name of [...entries.keys()].sort()) lines.push(...entries.get(name));
   lines.push('', `Last recorded: ${mt()}, build ${buildCommit || 'not said'}, data ${dataHash}.`, '');
@@ -295,6 +313,7 @@ async function check() {
   const cfg = readJson(CONFIG);
   const rules = await openRules();
   const hz = rules.data.stepHz;
+  const io = { read: (file) => readFileSync(at(file), 'utf8') };
   const traces = new Map();
   const faults = [];
   let held = 0;
@@ -306,11 +325,16 @@ async function check() {
         try {
           if (!traces.has(view.replay)) {
             if (!existsSync(at(view.replay))) throw new Error(`${view.replay} is missing`);
-            traces.set(view.replay, traceOf(rules, readJson(view.replay)).trace);
+            traces.set(view.replay, traceOf(rules, readJson(view.replay)));
           }
-          const found = findMoment(rule, traces.get(view.replay));
+          const played = traces.get(view.replay);
+          const found = findMoment(rule, played.trace);
           const second = roundSecond(found.step, hz);
           if (second !== view.second) throw new Error(`the config holds second ${view.second}, and ${rule} finds second ${second} (step ${found.step}: ${found.words}) in ${view.replay}`);
+          if (found.atEnd) {
+            const end = await endScreen(rules, io, played.state);
+            if (view.end !== end.title) throw new Error(`the config says the ride ends on ${view.end === undefined ? 'no screen' : `the screen ${view.end}`}, and ${view.replay} ends on the screen ${end.title} (${end.route})`);
+          } else if (view.end !== undefined) throw new Error(`the config names an end (${view.end}) on a view that is not a ride's end`);
           held += 1;
         } catch (e) {
           faults.push(`${unit} ${name}: ${e.message}`);
