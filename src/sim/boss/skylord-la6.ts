@@ -84,7 +84,7 @@ export function shatterTheHotSlab(): Signature<SkylordSeams> {
        * A line that would pass the ring wall is drawn only up to it (ENEMIES-bosses.md l.154).
        * PICK (l.106 "0.9 s Bolt lines" writes the tell and no time of the shards' flight): they fly as the
        * kit's Bolt lines do, for the strike of the kit's card of Bolt lines, the Fan Volley (card M1, Strike,
-       * ENEMIES-bosses.md l.316), and as there a shard is spent by the hit it lands.
+       * ENEMIES-bosses.md l.317), and as there a shard is spent by the hit it lands.
        * The role lays them as its own ground, with their tell, if the rider has a way out of them.
        */
       landed(_state, ctx, fight, _body, block) {
