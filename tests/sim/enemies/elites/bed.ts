@@ -24,6 +24,8 @@ export interface EliteBed extends Fixture {
   cards: Card[];
   host: Host;
   links: Link[];
+  /** Every unlink the hand asked of the host. */
+  unlinks: { by: number; tick: number }[];
   children: Enemy[];
   /** What the host answers to mayStart. */
   may: boolean;
@@ -76,11 +78,11 @@ export function makeEliteBed(elite: string, takes = false): EliteBed {
   state.rider.vel = { x: 0, y: 0 };
   const e = body(found.id, 'namedElite', 0, 0, radius);
   const bed: EliteBed = {
-    ...f, e, links, children, may: true, wall: null, hits: [],
+    ...f, e, links, unlinks: [], children, may: true, wall: null, hits: [],
     cards: cardsOfElite((s) => ctx.ticks(s), data.stepHz, elite),
     host: {
       mayStart: () => bed.may,
-      // No card of the sixteen moves at a gait: a rush is a fixed travel over the strike's time (ENEMIES-elites.md l.176).
+      // No card of the sixteen moves at a gait: a rush is a fixed travel over the strike's time (ENEMIES-elites.md l.177).
       stride: () => { throw new Error('An elite card asked the host for a gait'); },
       raw: (cls: DamageClass) => data.number(cls.toLowerCase() as SettingName),
       way: (b, dx) => (bed.wall !== null && dx > 0 && b.pos.x + dx > bed.wall ? Math.max(0, (bed.wall - b.pos.x) / dx) : 1),
@@ -94,7 +96,7 @@ export function makeEliteBed(elite: string, takes = false): EliteBed {
       perish: () => { throw new Error('An elite card asked the host for its own death'); },
       escape: () => { throw new Error('An elite card asked the host to leave'); },
       link: (by, targets, until, speedOnly) => void links.push({ by: by.id, targets: targets.map((t) => t.id), until, speedOnly }),
-      unlink: () => undefined,
+      unlink: (by) => void bed.unlinks.push({ by: by.id, tick: state.clock.tick }),
       spawnChild: (id, pos) => {
         const child = body(id, 'helper', pos.x, pos.y, radius);
         children.push(child);
@@ -276,10 +278,11 @@ export function prove(p: Proof): { bed: EliteBed; seen: Seen } {
   expect(missed, 'the places beside it').toEqual(misses.map(() => false));
   if (hits.length === 0) expect(seen.laid.every((l) => !l.harm), 'a card of no damage lays neutral marks only').toBe(true);
 
-  // It ends: the body is the module's again and the card waits its cooldown from the recovery's end.
+  // It ends: the body is the module's again and the card waits its cooldown from the recovery's end (a card
+  // whose effect stays: from that effect's end, which its own test measures).
   expect(bed.keys().st).toBe('move');
   expect(bed.keys().hz).toBe(-1);
-  expect(bed.bag().cds[at]).toBe(seen.end + card.cooldown);
+  if (card.stays === 0) expect(bed.bag().cds[at]).toBe(seen.end + card.cooldown);
   expect(bed.hazards().length).toBe(0);
   if (card.acts.length === 1 && !card.chain) {
     expect(seen.stages['tell']).toBe(card.acts[0]!.tell);

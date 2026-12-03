@@ -11,12 +11,16 @@ describe('Sun-Priestess (ENEMIES-elites.md l.262)', () => {
       rider: (n) => ({ x: n('reach_L'), y: 0 }),
       setup: (bed, n) => void bed.regular(half(n('reach_L')), 0),
       marks: () => 1,
-      after: (bed, seen) => {
+      after: (bed, seen, n) => {
         expect(bed.links.length).toBe(1);
         expect(bed.links[0]!.targets.length).toBe(1);
         expect(bed.links[0]!.speedOnly).toBe(false);
         // The link lasts the card's duration from the strike's first tick.
-        expect(bed.links[0]!.until - seen.laid[0]!.liveAt).toBe(bed.cards.find((c) => c.heading === 'Solar Standard, Sun-Priestess')!.rally!.ticks);
+        const at = bed.cards.findIndex((c) => c.heading === 'Solar Standard, Sun-Priestess');
+        expect(bed.links[0]!.until - seen.laid[0]!.liveAt).toBe(bed.cards[at]!.rally!.ticks);
+        // "`Cooldown` 7.50 s after zone expires" (l.272): the cooldown counts from the link's end, not the recovery's.
+        expect(seen.end).toBeLessThan(bed.links[0]!.until);
+        expect(bed.bag().cds[at]).toBe(bed.links[0]!.until + bed.ctx.ticks(n('cooldown_s')));
       },
     });
   });

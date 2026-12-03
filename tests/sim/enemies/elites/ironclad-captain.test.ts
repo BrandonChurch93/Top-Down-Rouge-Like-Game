@@ -30,7 +30,9 @@ describe('Ironclad Captain (ENEMIES-elites.md l.32)', () => {
       after: (bed, seen, n) => {
         expect(seen.laid[0]!.form).toBe('cone');
         expect(seen.laid[0]!.cls).toBe('Heavy');
-        void bed; void n;
+        // "Active Shield-Wall Rally links snap immediately" (l.57): once, on the tick the recovery begins.
+        expect(bed.unlinks).toEqual([{ by: bed.e.id, tick: seen.laid[0]!.endAt }]);
+        void n;
       },
     });
   });

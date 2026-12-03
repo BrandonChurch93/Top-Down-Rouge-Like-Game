@@ -92,6 +92,31 @@ describe('the elites\' hand', () => {
     expect(bed.keys().st).toBe('strike');
   });
 
+  it('no card begins while a thing its last cast laid is in play (l.144, l.287, l.342)', () => {
+    const heading = 'Sunburst Split-Orb, Sun-Priestess';
+    const n = num(heading);
+    const bed = makeEliteBed('Sun-Priestess');
+    bed.rider(n('range_L'), 0);
+    const at = start(bed, heading);
+    // To the end of the card: the split pair is still to fly.
+    // A bound of the test, not of the game: the card and its rays are over well inside its cooldown.
+    const most = bed.cards[at]!.cooldown;
+    let ticks = 0;
+    for (; ticks < most && bed.bag().card >= 0; ticks++) bed.step();
+    expect(bed.bag().card).toBe(-1);
+    expect(bed.hazards().length + bed.bag().later.length).toBeGreaterThan(0);
+    // Were the cooldown over, the card would still wait for its rays, and begin on the tick the last is spent.
+    let waited = 0;
+    for (; ticks < most && bed.bag().card < 0; ticks++) {
+      bed.bag().cds[at] = 0;
+      bed.step();
+      if (bed.bag().card < 0) waited += 1;
+      else expect(bed.hazards().filter((h) => h.own['g'] === bed.cards[at]!.acts[0]!.marks[1]!.group).length).toBe(0);
+    }
+    expect(bed.bag().card).toBe(at);
+    expect(waited).toBeGreaterThan(0);
+  });
+
   it('a body that leaves in its tell spends its marks, drops the attack and keeps what is left of each cooldown', () => {
     const heading = 'Judgement Halberd-Cross, Judicator of the Gate';
     const n = num(heading);
@@ -133,7 +158,7 @@ describe('the elites\' hand', () => {
     bed.step();
     expect(bed.bag().card).toBe(-1);
     expect(bed.hazards().length).toBe(0);
-    // ... and a solid that rises after the lane is locked halts the body there (l.176).
+    // ... and a solid that rises after the lane is locked halts the body there (l.177).
     bed.wall = null;
     const at = start(bed, heading);
     bed.wall = half(n('reach_L'));
