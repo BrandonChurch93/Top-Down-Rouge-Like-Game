@@ -2,6 +2,131 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## ELITES 16, the Cadence over land 8 as ruled (BUILD-32, 2 (f)); the snag's rest and the Small Child by the frame (Dec 3, 2026, 4:04 PM MT), branch agent/elites, code rev 449a52d2
+
+Holds ELITES 15 whole (code rev 3e510534). A PAIR TWICE: it needs the data's f8693a64 (`rosterChild`; in DV26
+b2ff0f35) and the enemies' ENEMIES 21 0a752a7f (`Host.rest`, `Host.small` of ../frame.ts); without either
+`tsc` names what is missing. Both ride trial t34 (the lead's mail of 3:30 PM MT). Main f7c9f80a (T33D LANDED)
+merged in 2d5b7072; trial/t34 is merged into no branch I push. `src/data/MANIFEST.json` is not moved by me. Every number is read by its name from
+src/data; no test holds one. Four commits: db836610 (the Cadence's test, two comments), 2d5b7072 (the merge),
+edfe36db (the rest and the Small Child), 449a52d2 (a site at rest and an elite's own thing).
+
+### The manager's BUILD-32, 2 (f), and its ASK
+
+- "the tether: yes; it binds her own steps, and found beyond it she steps straight back at her own gait
+  (ENEMIES-elites.md l.276)": built so since ELITES 12 (play.ts `keepBand`, THE TETHER; bands.test.ts "the
+  tether of the planted standard", module.test.ts). Its PICK is now RULED in the comment.
+- "`statue regular`: yes to every regular of land 8, with the Marching Rally's own list kept (l.551;
+  ENEMIES-behaviours.md l.414)": built so (cards.ts `OWN_WALKERS`; play.ts `eligibleNear`: `NO_RALLY`, the
+  gait, `Enemy.parent`). Its PICK is now RULED in the comment.
+- ASK: "that the Winged Sentinel, the Standard of Dawn, the Votive Censer and the Idol Shard children are not
+  linked." MEASURED: they are not. tests/sim/enemies/elites/rallies.test.ts, the describe "Harmonic Cadence,
+  Chime Caller (l.551), in the real module", 7 tests, the Caller and the bodies in the real module with their
+  roster's roles, the Idol Shards put down by the module's own spawnChild:
+  - the roster gives the three the roles l.414 names (Flier, War Banner, Sapper) and the Idol its child;
+  - the Cadence does not begin for a Winged Sentinel alone, a Standard of Dawn alone, a Votive Censer alone;
+  - it does not begin for Idol Shard children alone;
+  - with the land's five walkers beside them (Marble Acolyte, Choir Cantor, Dawn Lancer, Shattered Idol, Gate
+    Prelate: every body of the roster whose gait is Walk and that is no elite) the Cadence is laid, the
+    Caller links exactly those five, and no Sentinel, no Censer, no Idol Shard;
+  - with the Standard of Dawn among the five: the Standard is linked by no one; each walker is linked by the
+    Caller or by the Standard's own Rally; none is taken out of a link that still runs (l.414 "One link per
+    ally"). This case is apart because the Standard links walkers itself, so the Caller's five are not five.
+- RED CONTROL, MEASURED (the tests passed at once, so each rule was taken off in play.ts and put back):
+  a body that came of another is linked: 2 red (the children alone; the five walkers); a body in another's
+  link is taken: 1 red (the Standard's case); neither the gait nor the roles asked: 5 red.
+  SAID AS IT IS: the gait alone not asked: green; the roles alone not asked: green. On land 8 each of the
+  three is kept out twice (the Sentinel and the Censer run, the Standard is Slow; and each has a role of
+  l.414's list), so land 8 cannot show either rule alone. The roles alone are shown by the hand's own bed
+  (machine.test.ts "a rally links no Banner, Sapper, Plunderer, Flier or Burrower under the ground", where
+  each such body walks).
+- Two reds on the way were the test's, not the hand's, and were mended in the test, not loosened: bodies set
+  on a ring round the Caller walked at the rider and out of the reach before the link (now they stand
+  behind the Caller); the whole Idol the shards came of stood near enough to walk in and be linked, as a
+  walker is (now it is gone before the Cadence is due).
+
+### The snag's site rests by the module (`Host.rest`), edfe36db
+
+- The owner's note of 2:07 PM MT: "`Host.rest?(e, hazard)` rests only a hazard whose `own.rule` is a string,
+  from `hazard.endAt`, for LandRule.SiteRest ... (so your `bag.sites` for a rule's patch can go)".
+- play.ts `seedPatch`: once the snag is laid, `host.rest(e, h)` and no site of it in the bag. What changes
+  in play: the rest no longer goes with the Wolf (ENEMIES-behaviours.md l.523 names the footprint, not the
+  body), and the land's own `siteFree` sees it, so a regular's snag does not fall on a Wolf's site at rest.
+  `ruleSiteFree` of the hand read the module's rests already (ELITES 14).
+- Unchanged: the glyph ("separately named", l.143: no rule of the land), the pools and the ridge rest in the
+  bag; a host with no `rest` (a bed of one hand) has the snag rest in the bag too.
+- Tests (module.test.ts): the Wolf's snag in the real module leaves one rest of the module's, of the rule's
+  name, with the snag's shape as its site, to the snag's end and the rest's time; the bag keeps none; the
+  Wolf taken off, the land's `siteFree` (../landrule.ts, a test may read it) says no on that shape until
+  the rest's end and yes after. The Witch's glyph in the real module: no rest of the module's, its site in
+  the bag. Two tests that list a body's hazards now say what a rest is (module.test.ts "plays its own cards
+  and no other", soak.test.ts): the module's mark, of a rule one of the body's cards lays; not skipped
+  unseen.
+- RED CONTROL, MEASURED: the module not asked: 1 red; asked and the bag keeps the site too: 1 red; the
+  glyph asks the module too: green before the glyph's test, 1 red with it.
+
+### A rule's site at rest is no bar to an elite's own glyph, pool or ridge, 449a52d2
+
+- FOUND by me after edfe36db was pushed (never mailed as a rev): play.ts `siteFree`, which an elite's own
+  things ask (the glyph, the pools, the ridge), refuses a place on a hazard that stays (`own.stays`). The
+  module's mark of a site at rest says `stays` too and has a shape of no size at the site's centre
+  (../landrule.ts `restSite`). So a rest barred an elite's own thing only where that thing's footprint
+  covered the rest's one point: half a rule, by no line of the plan. SAID AS IT IS: this was so for a
+  regular's snag at rest since the hand first read `own.stays`, in ELITES 15 too; with `Host.rest` it
+  became so for the Wolf's own snag as well, which the bag of another body never barred.
+- Now: `siteFree` leaves a mark that says `own.rest` out of the things that stay. PICK (ENEMIES-behaviours.md
+  l.523 "before the same footprint may host another instance": an instance of the rule; ../frame.ts,
+  Host.rest: the rest "shows nothing, hurts nothing and holds no place of the land"; ENEMIES-elites.md l.143
+  "one separately named elite-only **Hex-Cross Root Glyph**": no instance of the land's rule). A land rule's patch (the snag)
+  asks `ruleSiteFree` as before, which reads the rest's whole footprint (`own.site`). To undo: one clause.
+  The other reading (a rest bars every new thing of the land over its whole footprint) is one line too; it
+  is the manager's to say (QUESTION in the mail).
+- Test (patches.test.ts, the glyph's describe): the module's own `restSite` lays a snag's site at rest under
+  the crossing, still standing as the glyph is due; the glyph is laid at the crossing. RED CONTROL,
+  MEASURED: written before the mend and red then ("expected +0 to be 1"); green with it.
+
+### A child is the frame's Small Child (`Host.small`), edfe36db
+
+- play.ts `named(o, names, host)`: a child is a body `host.small` says is one. PICK 1 of 7a (a child read
+  by its parent and a health class that is not its body's own) is gone, with `healthOf` and reads.ts
+  `rosterHealth`. `eligibleNear` and `lookAt` take the host. A host with no `small` has no Small Child.
+- Tests (rallies.test.ts; the bed's host says a Small Child by the bed's own list, `bed.small(o)`, no key of
+  the module's): a Pod with a parent and a child's class is no Briarling unless the host calls it one, and
+  is linked once it does; a body that came of another and is no Small Child bears its own name; a Small Child
+  of a body whose lines name no child bears no name; each of the roster's other six bodies that leave
+  children, by the host's word alone (the filter by class of ELITES 15 is gone: all six are asked now), and
+  under a host with no `small`. The real module's case (a child of its own spawnChild) stands as it was.
+- RED CONTROL, MEASURED: a child read by its parent and its class, as before: 3 red; no body a Small Child:
+  5 red; every body that came of another a Small Child: 4 red.
+
+### MEASURED
+
+- The whole run, on a scratch never pushed: 5f3dc6ab = trial/t34 5e001e6f (first parent; the lead's mail of
+  3:40 PM MT) + agent/elites 449a52d2 (second parent), merged with no conflict; the tree clean before and
+  after, nothing run beside it, niced (nice -n 15). 3:43 PM to 4:03 PM MT.
+  `npm test` exit 0: plan-values --check equals the plan; `tsc --noEmit` clean; vitest 708 files, 708
+  passed, 0 failed; 10855 tests passed, 0 failed, 1 expected fail, 46 skipped, 13 todo (10915); 1199.50 s.
+  `npm run build` exit 0.
+- Before it, on the same scratch: `tsc --noEmit` clean; tests/sim/enemies with tests/sim/boss/elites-t0.test.ts,
+  tests/engine-math.test.ts, tests/no-clock.test.ts: 87 files, 1454 tests, 0 failed.
+- NOT MEASURED: 449a52d2 on main f7c9f80a alone. It cannot be: without the data's f8693a64 and ENEMIES 21
+  0a752a7f `tsc` names what is missing (a PAIR, above). db836610 with f8693a64 on the main before T33D
+  (3717e06c): 625 files, 624 passed, 1 failed (tests/sound/pairing.test.ts, W076, in the lead's ledger);
+  superseded.
+- The red controls are said in each part above; their logs are the machine's, not the branch's.
+- None of this is a trial: the trial in a fresh clone stays the judge.
+
+### PICKS
+
+65 lines that say PICK (`rg -c PICK`): play.ts 40, cards.ts 24, reads.ts 1 (ELITES 15: 67. Three fewer: the
+tether and `statue regular` are RULED; the child's read is the frame's. One more: the site at rest above).
+STAND-INS: 0.
+
+### NOT DONE
+
+- Fae Glamour's copy and 'copyStep' (l.439 to l.441); the rings of l.218 clamped; the walls' clips of
+  l.188, l.390, l.479.
+
 ## RIDE MEASURES owed of BUILD-31 item 7 (b), (d) and of BUILD-33 point 2 (Dec 3, 2026, 3:08 PM MT)
 
 All MEASURED by me. None of it is a trial: the trial in a fresh clone stays the judge.
