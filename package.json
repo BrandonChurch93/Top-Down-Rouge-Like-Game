@@ -25,7 +25,8 @@
     "hostcheck": "node tools/hostcheck.mjs",
     "status": "node tools/status.mjs",
     "keep": "node tools/keep.mjs",
-    "review": "node tools/review.mjs"
+    "review": "node tools/review.mjs",
+    "mathcheck": "node tools/mathcheck.mjs"
   },
   "dependencies": {
     "pixi.js": "8.23.0"
