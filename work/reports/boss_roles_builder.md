@@ -1,0 +1,756 @@
+# boss_roles_builder (J2): the bosses' second hand
+
+Branch `agent/boss-2`. Newest on top. Times in Mountain Time by `TZ=America/Boise date`.
+
+## THE SEAMS' LIST (kept at the top; the lead's word of 1:50 AM MT)
+
+A seam is asked of me (J2) in one mail with the card's line; SIGNS A and SIGNS B never edit `role.ts`,
+`beat.ts` or a role's file. Every seam is optional; null or no answer is "as the plain kit".
+
+| Interface | File | Seams |
+| --- | --- | --- |
+| `BeatSeams` (every role's seams extend it) | `src/sim/boss/beat.ts` | `begin`, `tick`, `beat`, `beatTick`, `hit` |
+| `SkylordSeams` | `src/sim/boss/skylord.ts` | `lane`, `crashed`, `staggers`, `landed`, `struck`, `before`, `laneOf` |
+| `WarlordSeams` | `src/sim/boss/warlord.ts` | `standard`, `struck`, `raised`, `staggers`, `called` |
+| `RunnerSeams` | `src/sim/boss/runner.ts` | `stride`, `shies`, `halt`, `spill`, `patchLifeS`, `cooled`, `holds`, `pace`, `tips` |
+| `MarksmanSeams` | `src/sim/boss/marksman.ts` | `before`, `lines`, `locked`, `flown`, `staggers`, `recovers`, `retreatL`, `leaps` |
+
+Types of the answers (`Beat`, `BeatMark`, `Joint`, `BeatNow`, `BeatEnd`, `Ground`) are in `beat.ts` and
+re-exported from `role.ts`. The joint's words (`joint.next`): Skylord `drop|swoop|call|cross`, `perch`,
+`flight`, `rest`, `opening`; Warlord `call|roar|reave|muster`, `rest`, `opening`; Runner
+`caltrop|flick|cart|gore`, `rest`, `opening`; Marksman `fan|burst|wall`, `fallback`, `rest`, `opening`. The test fixture: `roleFixture(make, name, strong, inLand?)`
+and `fightOf(role, strong, inLand?)` in `tests/sim/boss/role-helpers.ts`.
+
+## MARKSMAN r1: the Marksman, M1 to M4 (Dec 3, 2026, 3:27 AM MT)
+
+Code rev 7c8ded3 (holds main fa0ae7a1, T22). Files: `src/sim/boss/marksman.ts`,
+`tests/sim/boss/marksman.test.ts` (39 tests: 38 pass, 1 todo). Nothing else of the tree is touched.
+The rev carries STANDARD r1 too (cd02eaf's code, unchanged), now on fa0ae7a1.
+
+### MEASURED (3:18 to 3:25 AM MT, on 7c8ded3, which holds main fa0ae7a1)
+
+- `npm test` (plan-values --check, tsc --noEmit, vitest), whole, exit 0: 240 files, 239 passed, 0 failed, 1 skipped; 3,399 tests, 3,341 passed, 0 failed, 50 skipped, 8 todo.
+- `npm run build`, exit 0: dist/ holds 702 files, 14,877,482 bytes; 0 paths that are not relative; 0 outside addresses.
+- `npx vitest run tests/sim/boss` (3:17 AM MT, the same tree): 27 files, 384 passed, 0 failed, 10 skipped, 8 todo.
+- `tests/sim/boss/marksman.test.ts`: 39 tests, 38 passed, 1 todo (the Graze clock the Marksman shares with every boss, which the frame owns).
+- `npx tsc --noEmit` exit 0; `npm run mathcheck`: the same bits.
+- The STANDARD r1 code (cd02eaf) is unchanged in this rev: 7c8ded3 is that code and the Marksman on fa0ae7a1.
+
+### What it holds
+
+- The loop (ENEMIES-bosses.md l.308): Fan Volley, rest, Tracking Burst, rest, Fan Volley, opening (the
+  Reload, open for `boss_opening_s`); the stronger form plays the Bolt Wall between the Tracking Burst and
+  the second Fan Volley (l.346). The first loop's tells are longer by `boss_first_loop_extra_tell_s`.
+- M1 Fan Volley: the card's count of Bolt lines (five) in the card's angle, the fan's middle on the rider,
+  from the bow to the ring wall, each a capsule of the card's width, class Hit, spent by its first landed
+  hit; locked together, one way-out check on all five (l.320); tell `marksman.fan.tell_s`; strike and
+  recovery the card's.
+- M2 Tracking Burst, the plain attack (l.145): the card's count of single lines `marksman.burst.gap_s`
+  apart, each aimed where the rider is when it shows, each with its own way-out check, each fired
+  `marksman.burst.tell_s` after it shows, each on its own clock. A later line with no way out cancels
+  itself and those after it, and the recovery starts when the lines that locked have flown (l.158). With no
+  way out of its first line: the rest.
+- M3 Fall Back, the trigger: asked when a rest would begin and on every tick of a rest, at most once a loop;
+  the card's count of Landing rings (four) of the card's radius, the first on its feet, the others the
+  card's spacing apart toward the rider, class Graze, lying for the card's `for_s`; it leaps the card's
+  length in the card's `in_s` straight away from the rider, the spot moved along the wall to stay the card's
+  length inside it; after the card's recovery the loop's next attack follows with no rest (l.339).
+- M4 Bolt Wall (stronger form): `marksman.wall.slots` slots across `marksman.wall.fan_deg`, the rider's slot
+  (the card's "slot 6") on the rider, the card's two slots empty `marksman.wall.gap_lines_over` lines over;
+  the gap to his left as the bow sees him in the fight's first loop and every odd one, to his right in even
+  ones (the contract's `CLOCKWISE`); nearer than the card's 4.17 L the lines beyond the gap swing outward
+  until the gap is `marksman.wall.gap_L` clear at his distance, no farther than the fit at
+  `marksman.wall.gap_fit_min_range_L`; with no way out the gap is tried on the other side, then one line
+  over on each side, then the Tracking Burst is played (l.349); open for the card's recovery (l.351).
+- A bolt in its strike is the piece of its line it flies through on the tick (l.156 "a shot covers its whole
+  line in the card's strike time"), as the Runner's knives.
+- How it moves (l.304): in its rests and in the leap only. Nearer than `marksman.keep_L` it backs off at Run
+  (role.ts `fleeStep`), no farther than the kept length; else it circles sideways at Walk, along the wall
+  where the wall is in its way, turning about when the wall stops it. It never closes in.
+- Freeze (LR67): holds its rest, its recovery and its opening, each longer by the hold; no tell, no strike.
+  Rise again (LR34): its marks are spent, an opening closes, it rests the seconds given, the loop starts
+  again with plain tells. Helpers: none (`bossHelperCap('Marksman')`); a signature's helpers come under it.
+- Addenda 007 and 008: the role lays no rest and no attack that pins the knight; it shoves nothing. Every
+  mark goes through the frame's shared `wayOut` (lines, rings, a signature's marks with them).
+
+### MarksmanSeams (for the eight signatures; SIGNS A lands 2 to 5, SIGNS B lands 6 to 8)
+
+| Seam | When | Answer |
+| --- | --- | --- |
+| `before(attack)` | an attack of the loop would begin (`fan`, `burst`, `wall`), and again after a stand it answered | `{ at, openS }`: it walks there and stands, open while `openS` > 0, then the attack is asked for again; `{ skip: true }`: the attack is left out; null |
+| `lines(attack, nth, lines)` | lines would lock, before their check (the five, each line of a burst, the ten) | `{ lines, also?, delayS? }`: the lines in the kit's place, marks that lock and strike with them (class null: neutral, no hazard), a delay a line after the tell's end; null |
+| `locked(attack, nth, lines)` | lines passed their check and locked | told |
+| `flown(bolt)` | a line's strike is over (`hit`: it landed) | `Ground` laid beside the loop (its own tell and life, checked), or null |
+| `staggers()` | every tick but the first, an opening, a beat or stand, the leap | `{ openS }`: lines and rings not yet live are cleared, lines in flight finish (l.160), it stands open, what follows the attack follows |
+| `recovers(attack)` | an attack's recovery would begin (`fan`, `burst`, `wall`, `fallback`) | `{ openS }`: it stands open in the recovery's place; null |
+| `retreatL()` | a Fall Back locks | the leap's length in the card's place |
+| `leaps(leap)` | a Fall Back has locked | told `{ from, to, rings, tellS }` |
+
+Which land needs which, as I read the eight cards: LA1 Crank Wind `staggers`; LA2 Thorn Stakes `locked`,
+`flown`, `recovers`; LA3 Acid Backwash `flown` (ground), `retreatL`, `leaps`, `recovers`, `lines.delayS`;
+LA4 Sun-Mirror `lines`, `staggers`; LA5 Ricochet `flown`, `staggers`; LA6 Slag Groove `lines` (+`also`),
+`recovers`; LA7 `leaps`, `staggers`, `lines`; LA8 Fixed Angles `before`, `lines`. STATED from the cards, not
+built: no signature of the Marksman is in this rev.
+
+### PICKS (10, all in `src/sim/boss/marksman.ts`, each with its plan line in its comment)
+
+1. l.153: the body card names no weapon point yet; the bolts leave the edge of its body on its line of aim.
+2. l.315: "a fan of 40 degrees aimed at the rider": the angle is the whole fan, its middle on the rider.
+3. l.349: the two lines beyond the gap swing by one angle and keep their spacing.
+4. l.349: "to his left as the bow sees him": the bow's own left hand as it faces the rider; the loops are
+   counted from one, so the fight's first loop is an odd one.
+5. l.336: the landing spot near the wall is the place the card's length inside the wall that is the leap's
+   length from the Marksman, on the side of the spot straight away (the leap keeps its length and time).
+6. l.144: a Fall Back with no way out of its rings is not played, the rest is, and it is not tried again in
+   that rest.
+7. l.314: a Fan Volley whose When does not hold (the rider nearer than 2.5 L) gives way to the Tracking Burst.
+8. l.304: it moves in its rests and in the leap only (l.152, l.135, l.316, l.310).
+9. l.304: the side of the circling is kept in its bag; along the wall where the wall is in its way.
+10. l.308: the trigger is asked when a rest would begin and on every tick of a rest.
+
+### WAITS (marked in the file's head)
+
+- The weapon point of the body card (PICK 1 stands in).
+- Lingering ground's one shared clock (l.157, l.338 "at most once a second"): a test marked todo; the
+  caltrops are hazards that stay.
+- A solid on a bolt's line or on the leap's way (l.154): the role clips at the ring wall only.
+- A line that is no straight one (LA7's arc): a line is one or several capsules.
+- Names the data does not hold yet, read off the cards' words until then: M1's When (2.5 L), M1's count and
+  angle, M2's count, M3's count, spacing (1.4 L), leap (3 L), inside (1 L), M4's rider slot (6) and gap
+  slots (two). `marksman.fan.angle_deg` is read by name the moment the data holds it.
+
+### A thing the tests showed: a far rider gets no Fan Volley (MEASURED 3:26 AM MT by a probe, with the test's own way-out check `wayOutByTrying`, not the frame's; the probe is not in the rev)
+
+The probe: the plain Marksman at its first place on the ring's rim, the rider held at a length from it on the line through the ring's middle, in steps of 0.25 L from 3 L to 11 L, two loops played at each length.
+
+- A plain loop (the second): the Fan Volley is played up to 6.00 L; from 6.25 L on its way-out check fails and the Tracking Burst is played in its place (l.144), at both of the loop's Fan Volleys.
+- The first loop (its tells longer by `boss_first_loop_extra_tell_s`): the Fan Volley up to 8.50 L, the Tracking Burst from 8.75 L on.
+- The Marksman did not walk in at any length: it backs off and circles and never closes (l.304 "It is the one boss the rider has to chase").
+
+Why (STATED, the rule as `wayOutByTrying` and the frame's own comment write it): the rider's reach is (the tell less `boss_reach_margin_s`) at the ride speed plus half `way_out_clear_L`; the fan's lines part with the length from the bow, so far off the gaps between them are wider than the rider but the nearest gap's middle is beyond that reach, and the fan's outer edge is farther still.
+
+What it means for the fight (STATED): a rider who stays across the ring from it sees three Tracking Bursts a loop and no fan; the lesson "close in to stop the shooting" still stands, the lesson "move across a line" is taught by the burst alone. The role's pick: it stands, as the plan's own rule (l.144 the attack with no way out gives place to the plain attack). UNKNOWN: whether the frame's way-out check (B's and J's, with solids and the body) gives the same lengths; no ridden fight of the Marksman exists.
+
+## STANDARD r1: the Warchief's standard is a body of the fight (Dec 3, 2026, 3:05 AM MT)
+
+Code rev cd02eaf (holds main d8ad8b5b); this file is the one thing the next commit adds. By the manager's
+ruling BUILD-21 (Dec 3, 2026, 2:27 AM MT), in the lead's mail of 2:30 AM MT.
+
+### What it holds
+
+- `src/sim/boss/role.ts`, "A boss's part": `addPart`, `isPart`, `partName`, `fadePart`, `PART_FORM`. A part is
+  a body of the boss's (owner 'boss', `ai.part` its name, `body` the boss's own catalogue id so the scene
+  finds a look, hpClass '', no contact, no reward), a target only while its role says so.
+- `src/sim/boss/warlord.ts`: the seam `standard(state, ctx, fight, body) -> { radiusL, full, takes } | null`
+  (asked every tick); `struck` now gets `(dealt, left)`. The role keeps the body (`tend`): made at the first
+  planting, at the pole's foot while planted (the bag's `banner`), in the Warlord's hands while held up, a
+  target while planted, standing, and `takes`. It reads the hits off the body's health (so it needs no call
+  of the frame to see one), restores a loss taken while it was no target, fills the bar when the standard
+  stands again after a topple, and fades the body at the Warlord's death (`died`).
+- `src/sim/boss/warlord-la1.ts`: the two sizes of the ruling (0.50 L, the three-tier standard 0.60 L), read
+  by name when the data holds `warchief.standard_radius_L` / `warchief.standard_radius_strong_L`; the bar is
+  `warchief.standard_topple_share` of the Warchief's health; once a loop.
+- `tests/sim/boss/warlord-la1.test.ts` (18 tests): the card's lines struck through the body, in both forms.
+- `tests/sim/boss/warlord-ride.ts` + `warlord-ride.test.ts`: the standard struck in a ridden fight (below).
+- `src/sim/boss/runner.ts`: (a) DV15 names `runner.burst_s` and `runner.helpers_at_s`: the burst and the
+  helpers play, their two todos are tests; (b) `unreachableMaxS` is null where a land's card names no such
+  setting (SIGNS A's finding: `runnerKit` threw for lands 2 and 3).
+
+### The ridden fight: what it is and what it is not
+
+No played fight of the Warchief's own level exists today, for two reasons, both MEASURED here:
+1. The frame (`src/sim/boss/index.ts`, main d8ad8b5b and origin/agent/boss 851aa70) calls no role: its
+   `warning` throws for a fight that is neither the Giant Swarmer's nor the Breaker's.
+2. The real enemies do not hold the bodies of LA1.6 or LA1.9: a ride of LA1.6 throws at its first spawn
+   (`The card "Back Kick, Plunderer" holds no s measure 0 in its field When`, src/sim/enemies/bodies.ts).
+
+So `warlord-ride.ts` rides LA1.1 (the bed's level) in the real loop with the real weapons, enemies, rider,
+field, director, cards and chests, and a boss module of the test's own in the frame's place: the earlier
+fight is not held; at the last fight's time the Warchief stands in the Breaker's place, in the form asked
+for, with the health of its own level (LA1.6 plain, LA1.9 stronger); the role's `move`; the way-out check
+by trying places; a hit on a part as the mapper's B15 words it. The knight's build is what the bed's rider
+gathered in LA1.1 from a first ride's start (no permanent rank). Where the frame will differ, the facts will.
+
+Two short rides (the knight rides at the standard from the level's first tick, 40 s of fight at the most)
+run with every `npm test`. The measures run with `WARCHIEF_RIDES=1 npx vitest run
+tests/sim/boss/warlord-ride.test.ts` (about a minute a ride, 180 s of fight at the most, seed 20261202).
+
+### OWED for the manager (MEASURED, 2:56 to 3:04 AM MT, the rides above; every line of the run is below)
+
+- Time from the planting to the topple, and the hits that reached the standard. Plain form: no rider toppled
+  it. The kiter: 31 hits in 180 s of fight (the cap), 69.1% of the bar gone. The two away riders: 1 hit,
+  3.4%, the knight fell after 167 s. The kiter who rides at the standard: 77 hits, 65.1%, the knight fell
+  after 10.7 s. Stronger form: the kiter 12 hits, 20.6%, fell after 58 s; the away riders 1 hit, 2.4%, fell
+  after 43 s; the kiter who rides at the standard toppled it once, 30.18 s after it first was a target,
+  with 149 hits, then fell 13 s later with 34 hits (36.4%) on the second bar.
+- Whether any weapon reaches the standard apart from the Warchief while the Warchief stands on the
+  standard's own point: yes. On every tick the standard was a target the Warchief's circle (0.8 L) covered
+  the pole's foot (the Warchief plants where it stands and stays there: `warlord.keep_L` has no name yet,
+  so it does not hang back). Every hit on the standard was dealt in that state. Of the kiter's 31 hits in
+  the plain form (longbow 15, greatsword 12, blight_curse 4) none came with a hit of the same weapon on the
+  Warchief that tick: an aimed weapon takes the one or the other. The swing of the greatsword of the rider
+  at the standard mostly took both (47 hits on the standard, 11 of them alone).
+- The two away riders give the same ride: the Warchief does not move, so "straight" and "far" steer alike.
+
+```
+RIDE (short) plain, at the standard, seed 20261202: the knight fell after 19.08 s of fight; the Warchief at 97.7% (186 hits on it, 0 rises); carried greatsword 1; circles 0.5 L the standard, 0.8 L the Warchief; bars [not toppled in 19.07 s, 115 hits, 31.5% of the bar]; hits on the standard 115 {greatsword 81, 8 of them with no hit of it on the Warchief that tick; mutation_steel 34, 34 of them with no hit of it on the Warchief that tick}; the standard a target for 15.08 s, the Warchief on its point for 15.08 s of them; hits on the standard while the Warchief stood on its point 115, 42 of them with no hit of that weapon on the Warchief that tick
+RIDE (short) strong, at the standard, seed 20261202: the knight fell after 37.25 s of fight; the Warchief at 97.8% (276 hits on it, 0 rises); carried greatsword 1; circles 0.6 L the standard, 0.8 L the Warchief; bars [not toppled in 37.23 s, 130 hits, 25.2% of the bar]; hits on the standard 130 {greatsword 88, 13 of them with no hit of it on the Warchief that tick; mutation_steel 42, 25 of them with no hit of it on the Warchief that tick}; the standard a target for 21.25 s, the Warchief on its point for 21.25 s of them; hits on the standard while the Warchief stood on its point 130, 38 of them with no hit of that weapon on the Warchief that tick
+RIDE plain, the kiter (EveryTickRider), seed 20261202: the cap of the ride after 180.00 s of fight; the Warchief at 92.1% (46 hits on it, 0 rises); carried greatsword 1 + blight_curse 2 + longbow 1; circles 0.5 L the standard, 0.8 L the Warchief; bars [not toppled in 179.98 s, 31 hits, 69.1% of the bar]; hits on the standard 31 {longbow 15, 15 of them with no hit of it on the Warchief that tick; blight_curse 4, 4 of them with no hit of it on the Warchief that tick; greatsword 12, 12 of them with no hit of it on the Warchief that tick}; the standard a target for 143.40 s, the Warchief on its point for 143.40 s of them; hits on the standard while the Warchief stood on its point 31, 31 of them with no hit of that weapon on the Warchief that tick
+RIDE plain, away, far (AwayRider), seed 20261202: the knight fell after 167.05 s of fight; the Warchief at 99.8% (1 hits on it, 0 rises); carried greatsword 1 + blight_curse 2 + longbow 1; circles 0.5 L the standard, 0.8 L the Warchief; bars [not toppled in 167.03 s, 1 hits, 3.4% of the bar]; hits on the standard 1 {longbow 1, 1 of them with no hit of it on the Warchief that tick}; the standard a target for 132.65 s, the Warchief on its point for 132.65 s of them; hits on the standard while the Warchief stood on its point 1, 1 of them with no hit of that weapon on the Warchief that tick
+RIDE plain, away, straight (AwayRider), seed 20261202: the knight fell after 167.05 s of fight; the Warchief at 99.8% (1 hits on it, 0 rises); carried greatsword 1 + blight_curse 2 + longbow 1; circles 0.5 L the standard, 0.8 L the Warchief; bars [not toppled in 167.03 s, 1 hits, 3.4% of the bar]; hits on the standard 1 {longbow 1, 1 of them with no hit of it on the Warchief that tick}; the standard a target for 132.65 s, the Warchief on its point for 132.65 s of them; hits on the standard while the Warchief stood on its point 1, 1 of them with no hit of that weapon on the Warchief that tick
+RIDE plain, the kiter, at the standard while it is a target, seed 20261202: the knight fell after 10.72 s of fight; the Warchief at 94.4% (116 hits on it, 0 rises); carried greatsword 1 + blight_curse 2 + longbow 1; circles 0.5 L the standard, 0.8 L the Warchief; bars [not toppled in 10.70 s, 77 hits, 65.1% of the bar]; hits on the standard 77 {longbow 8, 6 of them with no hit of it on the Warchief that tick; greatsword 47, 11 of them with no hit of it on the Warchief that tick; blight_curse 8, 8 of them with no hit of it on the Warchief that tick; mutation_steel 14, 14 of them with no hit of it on the Warchief that tick}; the standard a target for 8.62 s, the Warchief on its point for 8.62 s of them; hits on the standard while the Warchief stood on its point 77, 39 of them with no hit of that weapon on the Warchief that tick
+RIDE strong, the kiter (EveryTickRider), seed 20261202: the knight fell after 58.27 s of fight; the Warchief at 95.1% (49 hits on it, 0 rises); carried greatsword 1 + blight_curse 2 + longbow 1; circles 0.6 L the standard, 0.8 L the Warchief; bars [not toppled in 58.25 s, 12 hits, 20.6% of the bar]; hits on the standard 12 {longbow 6, 5 of them with no hit of it on the Warchief that tick; blight_curse 6, 6 of them with no hit of it on the Warchief that tick}; the standard a target for 31.20 s, the Warchief on its point for 31.20 s of them; hits on the standard while the Warchief stood on its point 12, 11 of them with no hit of that weapon on the Warchief that tick
+RIDE strong, away, far (AwayRider), seed 20261202: the knight fell after 42.95 s of fight; the Warchief at 99.9% (1 hits on it, 0 rises); carried greatsword 1 + blight_curse 2 + longbow 1; circles 0.6 L the standard, 0.8 L the Warchief; bars [not toppled in 42.93 s, 1 hits, 2.4% of the bar]; hits on the standard 1 {longbow 1, 1 of them with no hit of it on the Warchief that tick}; the standard a target for 22.20 s, the Warchief on its point for 22.20 s of them; hits on the standard while the Warchief stood on its point 1, 1 of them with no hit of that weapon on the Warchief that tick
+RIDE strong, away, straight (AwayRider), seed 20261202: the knight fell after 42.95 s of fight; the Warchief at 99.9% (1 hits on it, 0 rises); carried greatsword 1 + blight_curse 2 + longbow 1; circles 0.6 L the standard, 0.8 L the Warchief; bars [not toppled in 42.93 s, 1 hits, 2.4% of the bar]; hits on the standard 1 {longbow 1, 1 of them with no hit of it on the Warchief that tick}; the standard a target for 22.20 s, the Warchief on its point for 22.20 s of them; hits on the standard while the Warchief stood on its point 1, 1 of them with no hit of that weapon on the Warchief that tick
+RIDE strong, the kiter, at the standard while it is a target, seed 20261202: the knight fell after 47.37 s of fight; the Warchief at 88.0% (375 hits on it, 0 rises); carried greatsword 1 + blight_curse 2 + longbow 1; circles 0.6 L the standard, 0.8 L the Warchief; bars [toppled after 30.18 s, 149 hits; not toppled in 13.15 s, 34 hits, 36.4% of the bar]; hits on the standard 183 {longbow 23, 16 of them with no hit of it on the Warchief that tick; greatsword 104, 9 of them with no hit of it on the Warchief that tick; blight_curse 35, 35 of them with no hit of it on the Warchief that tick; mutation_steel 21, 11 of them with no hit of it on the Warchief that tick}; the standard a target for 22.42 s, the Warchief on its point for 22.42 s of them; hits on the standard while the Warchief stood on its point 183, 71 of them with no hit of that weapon on the Warchief that tick
+```
+
+### PICKS (4 new; each marked in the code)
+
+1. `warlord-la1.ts`, `STANDARD_RADIUS_L` 0.50 L (the manager's ruling BUILD-21; LA1 l.148).
+2. `warlord-la1.ts`, `STANDARD_RADIUS_STRONG_L` 0.60 L (the manager's ruling BUILD-21; LA1 l.153).
+3. `role.ts`, `PART_FORM` = 'event' until CONTRACT 3's 'part' (the mapper's B15): 'boss' and 'giant' are
+   solid to the mount and counted by health steps, 'helper' counts in the caps, 'elite' takes the elite's
+   push. As 'event' with hpClass '' the aim counts it an ordinary foe (Nearest, Strongest and Densest take
+   it; Smite does not act on it) and the mount rides through it.
+4. `runner.ts`, `unreachableMaxS` null where a land's card names no setting (LA2 l.172, LA3 l.173).
+Standing from before: `warlord-la1.ts`, once a loop: the standard that fell in this loop is no target until
+the next (LA1 l.149).
+
+### WAITS
+
+- The frame (J, t22): to call a role at all; for a part, `damage` lowers its health, emits enemyHit, never
+  calls enemies.kill, and calls `role.hit`; `role.died` at the death. Today's frame, were a part hit through
+  it, would kill the body at health 0 (one kill counted, one kill effect); the role survives that (the
+  standard has toppled all the same and a new body is made when it stands again; tested).
+- CONTRACT 3: the form 'part' (the scene draws no bar for the form 'event').
+- The data: the two names of the sizes; `warlord.keep_L`.
+
+### MEASURED (cd02eaf, 2:56 to 3:05 AM MT)
+
+`npm test`: 231 files passed, 3,214 passed, 0 failed, 41 skipped, 7 todo, exit 0 (the 8 measures of
+warlord-ride.test.ts are among the skipped). `npx tsc --noEmit`: exit 0. `npm run build`: exit 0.
+`npm run mathcheck`: same bits. `npx vitest run tests/sim/boss`: 23 files, 335 passed, 10 skipped, 7 todo.
+
+## BEATS r1: the seams SIGNS A and SIGNS B asked, on main d3960359 (Dec 3, 2026, 2:21 AM MT)
+
+Asked by SIGNS A (`/root/cards_chests_builder`, lands 2 to 5, 1:56 AM MT) and SIGNS B
+(`/root/scaffold_builder`, lands 6 to 8, 2:12 AM MT). One family for the three roles, in a new file.
+
+### What it holds
+
+- **`src/sim/boss/beat.ts`** (new). A signature's three ways into a role's loop, played by the role:
+  - a **beat**: an attack of the signature's own (marks, tell, strike, recovery, an opening, helpers), asked
+    at every joint of the loop (`beat(state, ctx, fight, body, joint)`), in the place of what was about to
+    begin (`instead: true`) or before it. Its tell takes the first loop's extra as a kit card's does. Its
+    danger marks go through the frame's wayOut (`clearOf` in their place when given); with no way out it is
+    not played and the loop goes on plain (ENEMIES-bosses.md l.144). A mark with class null is neutral: no
+    hazard, kept in the bag for the drawing.
+  - a **stand**: the role stands open for seconds, at a place when one is given, and goes on (a `BeatEnd`
+    from `beatTick` or `hit`; `staggers`, `before`, `struck` on their roles).
+  - **ground**: marks laid beside the loop with a tell and a life of their own (`landed`'s lines,
+    `called`).
+  - `tick` every moved tick, held ticks too; `begin` once when the role has laid its bag; `hit` for every
+    hit on the boss's own body through `role.hit`.
+- **The three roles ask at the seams** (`skylord.ts`, `warlord.ts`, `runner.ts`): a phase `'beat'`, the bag
+  gains `inter`, `last`, `played`, `queued`, `pace`, `ground` (JSON-safe), and the role's own seams of the
+  list above.
+- **`tests/sim/boss/beat.test.ts`** (new, 43 tests): the beat, the hit and the tick on each of the three
+  roles; each role's own seams on its role. The signature in it is the test's own; its seconds and lengths
+  are stand-ins of the test, marked so, and every expected number of the game is read from the data.
+
+### PICKS (2; each marked in the code where the word opens a comment's sentence)
+
+1. `beat.ts`, the stand with a place: the land cards name a stand's place and its seconds and no way there.
+   The body comes there at the role's pace (the Skylord flies at Run and lands, the Warlord runs) and the
+   opening's seconds count from its arrival.
+2. `beat.ts`, a `BeatEnd` answered to a hit outside a beat: the land cards' "open ... from that hit" name
+   no place the loop is taken up at. What was broken off is over: the loop's next place follows the stand.
+
+### Where I changed an asker's shape
+
+- `BeatMark` gains `once?` (optional).
+- `staggers` is not asked in a strike, a start, an opening, a beat or a stand (the Warlord also not on its
+  way to the banner or raising it). The Warlord's answer is `{openS, at?, toppled?}`.
+- The Skylord's `landed` lines and the Warlord's `called` answer are `Ground`
+  `{name, class, tellS, lifeS, once, marks}`: I added `lifeS` and `once`.
+- `struck` (Skylord) is asked for a hit on a body that is not the boss's and stands inside a fallen block;
+  the block is found by position.
+- `patchLifeS` (Runner) is a seam, not a kit number by land.
+
+### WAITS
+
+- **`role.hit` is not called by the frame** (J's `index.ts`; t22). Every seam that rides a hit (`hit`,
+  the Skylord's `struck`) is proven by calling `role.hit` in the test.
+- **The Hart's solids** (LA2 l.167 to l.170): `spill` leaves the rings in the bag (`own.solids`
+  `{x, y, r, from, until}`); a body that blocks the way is contract 3. Nothing blocks today.
+- **A block as a part with a bar** (mapper's B15, rev 17: `EnemyForm` gains `'part'`; the Warchief's
+  standard's bar is the part's `hp` over `maxHp`): once the part exists my Warlord writes both (hp falls
+  with the damage dealt, back to maxHp when the standard stands again). Not built: the form is not in the
+  contract on this tree.
+- **Land-table kit overrides that are no part of a signature** (LA6 R1's life, LA8 R4; SIGNS B's
+  question): not typed by me; they need a view by land from the data agent. LA6's life can ride
+  `patchLifeS` until then.
+- **The data agent's DV15** (8eb5b56 on `agent/data-views`, not on main): `runner.burst_s` and
+  `runner.helpers_at_s` are settings there. My Runner reads both by name (`namedOrNull`), so its two todo
+  tests can come alive when DV15 is on main. UNKNOWN until then.
+
+### GROUND-MARKS
+
+STATED (read, not run): `pipeline/GROUND-MARKS.tsv` on `origin/agent/data-views` (not on main) names for my
+twelve kit cards S1 lane, S2 Landing ring, S3 Shockwave ring, S4 lane; W1 entry mark (no ground mark), W2
+none, W3 cone, W4 lane; R1 Landing ring, R2 Bolt line, R3 Charge lane, R4 cone. My roles lay those marks;
+no test of mine reads the table yet (it is not on main).
+
+### MEASURED
+
+- At e540707 (the merge of main d3960359, before `beat.test.ts`): `npm test` 194 files, 2,740 passed, 0
+  failed, 34 skipped, 9 todo; tsc 0; `npm run build` exit 0. No conflict in the merge.
+- With `beat.test.ts`, before the commit: `npx vitest run tests/sim/boss` 22 files, 327 passed, 0 failed, 2
+  skipped, 9 todo; tsc 0; `npm run mathcheck` the same bits in Node and Chromium. The whole `npm test` and
+  the build on this rev: in the mail of the rev, not here.
+
+## SIGNATURES r1: the three land-card signatures of LA1 (Dec 3, 2026, 1:45 AM MT)
+
+The lead's word of 12:53 AM MT: the three signatures of LA1 are mine, a file each beside its role, and they
+set the pattern for the agents of the other 45. This section says first what a signature's file must hold,
+then what the three hold.
+
+### What a signature's file must hold (the pattern for the other 45)
+
+1. **Its place and its name.** `src/sim/boss/<role>-la<land>.ts` (`skylord-la1.ts`, `warlord-la1.ts`,
+   `runner-la1.ts`), new, beside its role. Its test is `tests/sim/boss/<role>-la<land>.test.ts`.
+2. **A header that is the card.** The land, the boss, the signature's name, the land card's file and lines,
+   and its four lines quoted with their line numbers: Sees, Happens, Can do, Never
+   (BOSS-CARD-FORMAT.md l.46 to l.47; the stronger form's line and the gold's line where they speak of the
+   signature). Then two short parts: what it gives the role (which seams it fills), and WAITS (what of the
+   contract or the data it waits for, and what it does until then).
+3. **One factory, one key.** It exports one function with no arguments that returns
+   `Signature<RoleSeams>` (role.ts): `{ land, role, name, key, seams }`, and the constant of its key,
+   `<NAME>_KEY = '<role key>.la<land>'` (`'skylord.la1'`). The frame hands signatures to the role's factory:
+   `skylord(frame, [stoneOnStone()])`, `warlord(frame, [strikeTheStandard()])`,
+   `runner(frame, [headOff()])`. The role picks the one of its fight's land (`seamsOf(signs, role, land)`):
+   with no signature for the land the role plays its plain kit.
+4. **It changes the role only through the role's seams.** Each role exports one interface of seams
+   (`SkylordSeams`, `WarlordSeams`, `RunnerSeams`), every seam optional. A seam is asked at one point of the
+   role's own play and answers in plain data (a length, a place, seconds, coins) or null for "as the plain
+   kit". The role does the motion, the hazards, the opening and the gold. A signature never writes the
+   role's bag, the body, the fight's `open` or a hazard. A signature that needs a point the role does not
+   ask at yet asks the role's owner for a new seam (role files are one owner's); it does not reach round.
+5. **Its numbers by name.** Every number is read from src/data by the name the land card writes
+   (`gargoyle.block_crash_open_s`, `warchief.standard_topple_share`, `fox.headoff_range_L`). None is typed.
+   A number the card writes without a name stays off behind a test marked todo, and the name is asked of
+   the data agent.
+6. **Its state under its own key.** A signature that keeps state lays it in its `begin` seam with
+   `laySignOwn(fight, KEY, {...})` and reads it with `signOwn<T>(fight, KEY)`: plain data, JSON-safe (no
+   minus zero, no Infinity, no undefined), and nothing outside that key. It exports the type and a reader
+   (`standardOwn(fight)`, `headOffOwn(fight)`) for the tests and the picture. A signature with no state
+   lays nothing (`stoneOnStone`).
+7. **The plan's four promises of every signature hold** (ENEMIES-bosses.md l.674): it never takes away a
+   tell, never hides a mark, never slows or holds the knight without its own mark. Where the card's Never
+   line says a thing never hurts, the signature lays no hazard for it.
+8. **Every PICK with its line.** A choice the card leaves open is a comment whose sentence opens with PICK
+   and cites the land card's line (tools/picks.mjs lists it).
+9. **Its tests, one describe a card line.** `Sees`, `Happens`, `Can do` (the play the card names earns the
+   opening of the seconds the card names), `Never` (one test a clause of the line), the stronger form's
+   line, and "the role with no signature handed in is unchanged". Expected numbers are read from the data
+   by name, never from the role's kit or the signature's file. Before it is mailed, a mutation check: each
+   number's name swapped or each rule switched off must fail a test (said in the report with the counts).
+
+### What the three hold
+
+- **Stone on Stone** (Gargoyle, LA1 l.120 to l.126): `skylord-la1.ts`, no state. Seams `lane` (a Swoop or
+  Cross Swoop lane drawn through a fallen block is cut where the dive's flat front first touches it, and the
+  mark is drawn back to there) and `crashed` (the dive ends there, the body lies with its front at the
+  lane's end, open for `gargoyle.block_crash_open_s`; the block is taken up). 13 tests.
+- **Strike the Standard** (Warchief, LA1 l.147 to l.153): `warlord-la1.ts`, state `{ taken, full, fell }`
+  under `warlord.la1`. Seams `begin` (the bar: `warchief.standard_topple_share` of the boss's health),
+  `struck` (a hit on a body of the fight that is not the Warlord's own fills the bar while the standard is
+  planted and stands; full, it topples, once a loop) and `raised` (a full bar again). The role breaks off
+  what it was doing (its marks spent), runs to the standard at Run, raises it with its back to the rider,
+  open for `warchief.raise_open_s`, and takes the loop up after the attack it broke off. `toppled` in the
+  Warlord's bag is the guards' glow gone out. 14 tests.
+- **Head Off** (Fox, LA1 l.174 to l.178, gold l.181): `runner-la1.ts`, state `{ trail }` under
+  `runner.la1`: the places the Runner will stand on for the next `fox.path_preview_s`, one a tick at Run.
+  Seams `begin`, `stride` (it rides along the trail by the stride's length; the trail grows only at its far
+  end, by the role's own rule of flight against where the rider is now), `shies` (the rider's body on the
+  trail's line within `fox.headoff_range_L` of its body's front edge: `runner.opening_s` open and
+  `fox.headoff.coins` coins, counted in `runner.trail_gold_cap`) and `halt` (a tick on which it does not
+  flee: the trail is gone). The role's flight is now the exported `fleeStep` (the same reckoning as before,
+  as a plain function of a place), so the trail is reckoned by the very rule the plain role rides by. 19
+  tests.
+- `role.ts`: `Signature<Seams>`, `seamsOf`, `laySignOwn`, `signOwn`.
+- The three role factories take the signatures as an optional second argument; with none the roles play as
+  in their mailed revs (their own tests are unchanged and pass).
+
+### PICKS (12 new; each in the code with its line)
+
+Stone on Stone (2 in skylord-la1.ts, 1 in skylord.ts):
+1. l.121 "drawn through a fallen block" names no measure of through: any part of the block in the lane's
+   width stops the dive, at the first touch of its flat front.
+2. l.122, l.123 "lies stunned ... at the block" name no place: the body lies with its front at the cut
+   lane's end.
+3. l.126 "A block can stop either dive of the cross" names no fate of the second lane when the first dive
+   ends against a block: the second lane is cancelled, as when its own check fails (l.465).
+
+Strike the Standard (1 in warlord-la1.ts, 2 in warlord.ts):
+4. l.149 "Once per loop" names no fate of a hit after the raising in the same loop: the standard takes no
+   damage until the next loop.
+5. l.149 "to run and raise it" names no pace: at Run.
+6. l.149 "breaks off what it was doing" names no place the loop is taken up at: what was broken off is
+   over; the land's rest and the loop's next place follow the raising, the loop's opening if the last
+   attack was broken off, and the rest and the next loop if the opening itself was.
+
+Head Off (5 in runner-la1.ts, 1 in runner.ts):
+7. l.175 names no gait for "the next `fox.path_preview_s`": the trail is as long as its Run covers in that
+   time; a burst or a slow rides the trail faster or slower and does not change it.
+8. l.178 "never a lie" names no rule of growth: the trail grows only at its far end, by the role's rule of
+   flight from that end against the rider's place on that tick.
+9. l.176 names no points for the range: along the trail, from the front edge of its body (hurt radius).
+10. l.176 "gets onto that path" names no width: the rider's body (`rider_body_radius_L`) touches the
+    trail's line.
+11. l.178 with ENEMIES-bosses.md l.579 and l.542: a trail shows only a path it will run. On the tick it
+    plants its feet for the Wheel and Gore, stands open, or leaves for the gate, the trail is gone; it is
+    laid anew when it flees again. So no Head Off while it rides for the gate (l.550).
+12. l.176 names no place of the shy in the loop: a shy is no part of the loop; after it the Runner takes
+    the loop up at the place it fled at, or the place after the rest it was in. And (ENEMIES-bosses.md
+    l.674 "never takes away a tell") it shies only with no attack under way, in its run or a rest: an
+    attack under way is played out first.
+
+### What the play shows (said so that nobody is surprised)
+
+- Head Off at the Wheel and Gore's place of the loop does not happen by the numbers of today: that card's
+  When (within 4 L) holds before a rider can come within 1.5 L in front of the Runner, so it wheels and
+  charges. The Head Off is there at the Caltrop Spill's and the Knife Flick's places (their When wants the
+  rider behind it) and in the rests. That is the plan's numbers, not a pick of mine.
+- `warchief.raise_open_s` and `boss_opening_s` hold the same value today (2.0 s), so the mutation that
+  swaps one name for the other in warlord-la1.ts fails no test. The test reads `warchief.raise_open_s`.
+
+### WAITS
+
+- **The standard as a body a weapon can hit.** The contract lets the boss add bodies of owner 'boss' and
+  brings their damage to `boss.damage`; the frame would add the standard's body where the banner is planted
+  and hand its hits to `role.hit` with that body (the Warlord's `hit` routes a body that is not
+  `fight.enemyId` to the signature). It needs a catalogue id and a size for the standard, and "The taller
+  standard is a larger target" (l.153) names no size either: asked of the data agent. Until then the tests
+  hand the role a stand-in body, and no weapon can hit the standard in a played fight.
+- The guards' smaller damage near the banner (`warlord.banner_guard_share`, 3 L) is the kit's and waits
+  for CONTRACT 3 (`Enemy.takenMult`); `toppled` in the Warlord's bag says when it is off.
+- The picture of the trail, the standard's bar and the block's crash reads the bags; nothing of the render
+  is mine.
+- The burst rides the same trail faster once `runner.burst_s` has a name.
+
+### Corrections to my Runner section below
+
+- The plan's l.541 reads "Every 5.0 s it bursts to Sprint for 1.0 s" and l.546 "let loose at 15 s". My
+  Runner section quotes l.546 as "after 10 s": that quote is wrong, the plan's word is 15 s. The plan gives
+  both numbers and names neither; the data agent has the lines.
+
+### ADDENDUM 008 (a boss over the knight)
+
+- STATED: no test of mine asserts a rest for a knight who lies under the body and could ride out. My roles
+  call the frame's `wayOut` and build nothing of the shove or of J OVER.
+
+### MEASURED
+
+- On the tree of this commit (f2bddd2 plus Head Off, the files unchanged since), 1:41 to 1:44 AM MT:
+  `npm test` exit 0, 166 files, 2317 passed, 0 failed, 31 skipped, 9 todo (2357), with its
+  plan-values --check and `tsc --noEmit`; `npm run build` exit 0.
+- `npx vitest run tests/sim/boss`: 18 files, 249 passed, 9 todo. `npm run mathcheck`: 0 differ.
+- The signatures' tests: skylord-la1 13, warlord-la1 14, runner-la1 19, all passed. The roles' own tests are
+  as mailed: skylord 24, warlord 26 and 4 todo, runner 32 and 5 todo.
+- Mutation checks (a change in the signature's file, then its test file; the file put back after):
+  - skylord-la1 (at a2846e8): two mutations, 8 and 4 tests failed.
+  - warlord-la1: once-a-loop off, 1 failed; the raised bar not emptied, 4 failed; damage counted double, 3
+    failed; `raise_open_s` swapped for `boss_opening_s`, 0 failed (the two hold one value today, above).
+  - runner-la1: range doubled, 2 failed; the rider's hurt radius for his body radius, 1; another setting's
+    coins, 3; `halt` off, 2; another time for the preview, 6; another setting's opening, 3; the trail laid
+    anew every tick (a lie), 6. One mutation I wrote changed nothing (a stride of no length) and failed no
+    test; it is no evidence either way.
+- First runs: warlord-la1 failed 3 of 14 (all three the test's staging: a body staged outside the ring, an
+  opening expected before the raising, the next loop's Call skipped for the guard cap). runner-la1 failed 7
+  of 19: five were the test's (a count off by one, a staged rider who bent the trail, the wall's place
+  asked too exactly, twice the tick the callback runs on); two were the signature's: the stride against
+  the gap of two places differed in the last bits (core/math's unit vector), so the Runner fell a hair
+  short of a place and the trail kept it. The mend is SAME (1e-9 L, no measure of the game, as ON_SPINE of
+  the contract's solids): two lengths that near are one length.
+- UNKNOWN: how the three play in a whole fight through the frame (J wires them after t22); the trial of
+  the bed with a signature on.
+
+## ROLE Runner r1 (Dec 3, 2026, 1:17 AM MT, fccf909)
+
+### What it holds
+
+- `src/sim/boss/runner.ts` (new): the Runner's four kit cards, its run, its escape and its gold
+  (ENEMIES-bosses.md l.530 to l.595).
+  - R1 Caltrop Spill: when the rider is behind it within the card's range; the card's count of Landing
+    rings in a line behind it, `runner.caltrop.spacing_L` apart, each of the card's radius, the first ring's
+    rim at the back edge of its body; a ring that would lie beyond the ring wall is left out. Graze, lingering
+    for the card's time. It runs on through tell and strike (l.540) and the patches outlive the card: they
+    stand in `own.patches` and the role spends each at its own end. No recovery: the rest follows at once.
+  - R2 Knife Flick (plain attack): the card's count of Bolt lines in a fan of the card's angle backward at
+    the rider, the fan's middle on him, each from the body's edge to the ring wall, the card's width; Hit,
+    `once`; through the strike each line's hazard is the piece its knife flew on this tick. A plain attack
+    that fails its own check rests (l.145).
+  - R3 Wheel and Gore: the loop's last card. It stands and wheels in the tell (`runner.gore.tell_s`); the
+    lane is the card's width and length from its front edge toward the rider, cut at the ring wall; the charge
+    takes `runner.gore.travel_s` for a whole lane and hurts in its leading `boss_leading_edge_L`, Heavy; then
+    `runner.opening_s`, open, and the loop's count goes up.
+  - R4 Cart Fishtail (stronger form, after the Flick as the loop of l.550 and the land card write it): a cone
+    of the card's angle and reach behind the cart, Heavy; at the strike's end the cart thumps down and spills
+    the land's coins (LA1: `fox.cart_thump.coins`), counted in the trail's cap.
+  - The run (l.540, l.541): at `speed_run` of the knight's ride, always away from the rider, along the inside
+    of the ring wall when the wall is in its way. A card is played when its When holds; until then it runs.
+  - The escape (l.542): `own.lived` counts the ticks it could be hit; at `runner.escape_s` it is `leaving`:
+    it finishes the attack under way, starts no other, takes no opening, and rides at Run for the farther of
+    the top and bottom gates from the knight; at the gate `own.escaped` is true and its phase is `gone`.
+  - The gold (l.544, l.545): every `runner.spill_every_share` of its health lost it spills the land's
+    pouches and coins through `field.place`, in the land-1 values the data names, never past
+    `runner.trail_gold_cap`.
+  - Rise again (l.161): it spends its marks and patches, rests the land's time and starts the loop from its
+    first card; the escape clock keeps its count.
+- `tests/sim/boss/runner.test.ts` (new): 32 tests and 5 marked todo. R1 4, R2 3, R3 4, R4 4, the run 4 (+2
+  todo), the escape 5 (+3 todo with the shared clock), the gold 2, the loop 6.
+
+### MEASURED
+
+- On fccf909, 1:17 to 1:21 AM MT: `npm test` exit 0, 163 files, 2271 passed, 0 failed, 31 skipped, 9 todo
+  (2311); `npx tsc --noEmit` clean; `npm run build` exit 0 (dist 698 files).
+- Before the commit, on the same tree: `npx vitest run tests/sim/boss` 15 files, 203 passed, 9 todo;
+  `npm run mathcheck` 0 differ.
+- The 9 todo are mine (4 of the Warlord, 5 of the Runner). The 31 skipped are not mine.
+- The first run of runner.test.ts failed 3 of 32: R2's lines are spent, not gone, at the strike's end (the
+  test was wrong); the flight dithered where a rider rode straight at it (the role was wrong: pick 13 below
+  is the mend); the escape test's rider let cards be played (the test was wrong).
+
+### WAITS
+
+- For the data agent (no stand-in typed; each behind a test marked todo, the motion off):
+  `runner.burst_s` (l.541 "every 5 s it bursts to Sprint for 1 s": the 5 is `runner.burst_every_s`, the 1 has
+  no name; until it has one the Runner never bursts), `runner.helpers_at_s` (l.546 "after 10 s": until named
+  no Pack Flanker is let loose).
+- Read off the card's words until named: R1's and R2's counts, R2's fan and R4's cone in degrees.
+- A uniform way to the land's R4 coins: today `CART_COINS` in runner.ts names land 1's setting
+  (`fox.cart_thump.coins`) and no other land's; a land without a name spills none at the thump.
+- For CONTRACT 3: the gates in the ring wall (`ring.gates`), so the gate unbars and the scene can show it;
+  `bossEscaped`, so the director takes the Runner out, fades its helpers and pays the ring at
+  `runner.escape_payout_levels` (today the role only says `own.escaped`); steering round a solid block on the
+  way to the gate (`field.raise`, `solidsOf`); the one shared clock of lingering ground (l.157: today each
+  patch is a hazard of its own).
+
+### For the frame (the boss agent)
+
+- A hazard that outlives its attack (R1's patches) is spent by the role at its `endAt`; nobody else spends
+  it. If the frame clears a boss's hazards at an attack's end it must leave these.
+- The Runner is never out of reach (land card: `fox.unreachable_max_s` = 0), so `own.lived` runs on every
+  tick of the live fight but the ticks of a rest after a revive, which the frame gives through `rest`.
+- `own.escaped` is the role's word that it got away. Until `bossEscaped` lands the frame must take the body
+  out itself or the Runner stands at the gate, in the phase `gone`, and does nothing.
+
+### PICKS (14 in runner.ts, each in a comment that opens with the word, with its plan line)
+
+1. l.550 and l.587: the land's rest follows the slotted Cart Fishtail as it follows the Flick.
+2. l.555 and l.567 "the rider is behind it": behind is the half of the floor at its back.
+3. l.545: an event that would carry the trail past the cap spills nothing, not a part.
+4. l.545 "a spray of coins behind it": evenly along the back half of its body's rim.
+5. l.556 "in a line behind it": the first ring's rim touches the back edge of its body.
+6. l.568 "a fan of 30 degrees": the angle is the whole fan, its middle on the rider.
+7. l.153: the knives leave from the edge of the body toward the rider (the body card names no hand point in
+   the data yet).
+8. l.578: the Charge lane is a capsule whose round ends lie inside the card's length.
+9. l.589, l.590: the cart is the back edge of the body; the cone opens from there, straight behind it.
+10. l.550: between cards, while no card's When holds, it runs; it takes the card of its place as soon as
+    that card's When holds.
+11. The cards' When: ranges are measured from middle to middle, as the frame's Giant Hook, but for the Cart
+    Fishtail, measured from the cart.
+12. l.550 "No opening while it is running for the gate": an opening under way when the clock runs out ends
+    at once.
+13. l.541 "curving along the inside of the ring wall": straight away from the rider; where the wall is in the
+    way, along it to the side its way leans; it turns back along the wall only when the rider is more ahead
+    of it than beside it.
+14. l.546, l.107: the Pack Flankers enter through the ring wall at the two ends of the line through the rider
+    at right angles to the line from the Runner to him (off until the data names their time).
+
+## ROLE Warlord r1 (Dec 3, 2026, 1:06 AM MT, 9364533)
+
+### What it holds
+
+- `src/sim/boss/warlord.ts` (new): the Warlord's four kit cards and its loop (ENEMIES-bosses.md l.473 to l.528).
+  - W1 Call to Arms (plain attack): the banner is planted where it stands; entry marks at the card's count of
+    points of the ring wall, none nearer the rider than the card's length; at the tell's end up to the card's
+    count of guards step in through `frame.helper`, one of each kind before a second of any in the order
+    Swarmer, Pack Flanker, Heavy (l.105), no kind beyond its share of `bossHelperCap('Warlord')`. Skipped when
+    the cap is full (l.489). No hazard: nothing of it hurts.
+  - W2 Rallying Roar: nothing on the floor in the wind-up; a gust grows from the banner from the card's
+    `from_L` to `to_L` over the strike and hurts nobody; every guard its front passes is written into
+    `own.hasted` with the tick `warlord.roar_haste_s` ends (started again, never stacked). The banner is
+    planted again in the recovery.
+  - W3 Scimitar Reave: in the loop's last place when the rider is within the card's range, else a second Call
+    to Arms (l.481). A cone of the card's angle and reach from the front edge of the body, Heavy, live for the
+    card's strike; after the recovery it steps back the card's length toward the banner, no farther than it.
+  - W4 Muster Line (stronger form, after the Roar): the mark is the ring's floor on both sides of one aisle
+    `W4.Tell.wide_L` wide; the aisle's middle `warlord.muster.gap_offset_L` from the rider's place along the
+    row, left of the march in odd loops, right in even; if the check fails, the other side, then nearer by the
+    card's steps on each side, at the last through his own place (LR471 (5)); the row marches wall to wall at
+    Run, Hit, the card's depth deep, the gap free.
+  - The loop of l.481 with the land's rest between attacks and `boss_opening_s` at its end; a failed way-out
+    plays W1 in the failed attack's place, or the rest when the cap is full (l.145); Rise again; Freeze (LR67).
+- `src/sim/boss/role.ts` (changed, mine): `Frame.wayOut(..., marks: Shape[])`, a list of the shapes that lock
+  together and are checked as one (the boss agent agreed at 1:01 AM MT: "yes, a list, not a second method").
+  New: `cardWords` (a number read off a card's own words), `namedOrNull` (a setting's value, or null while
+  the data does not name it).
+- `src/sim/boss/skylord.ts`, `tests/sim/boss/skylord.test.ts`, `role-helpers.ts`: follow the list.
+- `tests/sim/boss/warlord.test.ts` (new): 26 tests and 4 marked todo. W1 5, W2 3, W3 6, W4 6, the loop 6.
+
+### MEASURED
+
+- On bc63415 (the same tree but for the guards' order, see below), 1:00 to 1:05 AM MT: `npm test` exit 0,
+  162 files, 2239 passed, 0 failed, 31 skipped, 4 todo (2274); `npm run build` exit 0 (dist 698 files).
+- On 9364533, 1:06 to 1:10 AM MT: `npm test` exit 0, 162 files, 2239 passed, 0 failed, 31 skipped, 4 todo;
+  `npx tsc --noEmit` clean; `npm run build` exit 0; `npx vitest run tests/sim/boss` 14 files, 171 passed, 4
+  todo; `npm run mathcheck` 0 differ.
+- The 4 todo are mine and wait for a name or for CONTRACT 3 (below). The 31 skipped are not mine.
+
+### What changed after bc63415
+
+The guards' order. I had picked the order of l.477 (Heavy first); l.105 names it: "one of each kind comes
+before a second of any, in the order Swarmer, Pack Flanker, Heavy". It is no pick now, and the same line
+says each land's guards are its regulars of those roles where its land card names none.
+
+### WAITS
+
+- For the data agent (asked 12:40 AM MT; no stand-in typed; each behind a test marked todo):
+  `warlord.keep_L` (l.477: until named the Warlord stands where it is between attacks),
+  `warlord.banner_radius_L` (l.477), `warlord.guard_keep_L` (l.485).
+- Read off the card's words until named: W1's counts of marks and guards and its clear length, W3's angle
+  and step back, W4's step.
+- For CONTRACT 3 (the mapper's answers of 12:47 AM MT): a mark that is no danger (W1's entry marks, W2's
+  gust: they stand in the bag as `marks` and `gust`); the haste on a guard (the rally's link); the guards'
+  smaller damage near the banner (`Enemy.takenMult`; the banner's place is `own.banner`); the guards' hold
+  in the Warlord's tells (`Enemy.holdAttackUntil`; the tick is `own.guardsHeldUntil`).
+
+### For the frame (the boss agent)
+
+- An aisle exactly `boss_safe_gap_L` wide must count (l.522 "counted part of the aisle"; l.144 "at least").
+  The W4 aisle is `W4.Tell.wide_L` = `boss_safe_gap_L` wide, so the centres of the places that count lie on
+  one line: a check that asks for more than the gap by a rounding error turns every Muster Line into a Call
+  to Arms. My test frame tries places and lets a place count within its own fineness.
+- The two sides of the aisle are capsules whose far edges lie beyond the ring wall (drawn up to the wall,
+  l.154).
+
+### PICKS (6 in warlord.ts, each in a comment that opens with the word, with its plan line)
+
+1. l.481 and l.519: the land's rest follows the Muster Line as it follows the Roar.
+2. l.490: the entry marks stand evenly round the ring wall, the first half a step round from the line to
+   the rider (the frame's pick for G1 on l.628).
+3. l.524: the row's end at the aisle is round and touches the aisle's edge.
+4. l.522: each step nearer is tried on the loop's side first, then on the other.
+5. l.522: the march runs along the line from the Warlord to the rider at the tell's first moment.
+6. l.513: the step back is walked at Slow before what follows.
+Two picks of bc63415 are struck: the guards' order and the later lands' guards (l.105 gives both).
+
+### The lead's rulings of 12:53 AM MT
+
+- The three land-card signatures of LA1 are mine after the twelve kit cards, a file each beside its role;
+  this report is to say what a signature's file must hold.
+- A motion that needs an unnamed number stays off behind a test marked todo; no stand-in is typed.
+
+### The mapper's answers of 12:47 AM MT and mine of 12:49 AM MT
+
+- Mine stand as H2, H3, H4, H7, E3, E7, S1, B5, B6, B9. E7: the roar is the rally's link (speed only),
+  `Enemy.takenMult`, `Enemy.holdAttackUntil?: Tick`. S1: `field.raise(state, ctx, { shape, until, owner,
+  ownerId?, passUntilClear? }): id`, read through `solidsOf`. B9: no cut, `field.place` is for any module.
+- My word: V3 keep `bossBeat { id, body, moment }` (my moments listed in the mail); V4 fold `runnerBeat` into
+  it, `bossEscaped` stays its own event; B6 yes, `ring.gates?: { dir, open }[]` with `dir` in radians and
+  the gate's width a named number; V1 `attackBeat` needs a class `none` and a beat `preview`.
+
+## ROLE Skylord r1, ee5e599 (Dec 3, 2026, pushed 12:53 AM MT)
+
+### What it holds
+
+- `src/sim/boss/role.ts` (new, mine): the seam agreed with the boss agent (its mail of 12:33 AM MT).
+  - `Role`: one object a role, `{ role, key, kitOf, ringR, bodySize, begin, move, rest, hit?, died? }`.
+  - `RoleKit`: what the frame reads of every role's kit: `entryS`, `bodyR`, `hurtR`, `openBonus`.
+  - `Frame`: what the frame hands a role: `wayOut(state, ctx, fight, rider, tellS, mark: Shape)`,
+    `raw(state, ctx, class)`, `helper(state, ctx, fight, behaviour, mark)`.
+  - A role is made by a function that takes the frame: `skylord(frame)`.
+  - `LoopOwn`, `ownOf`, `layOwn`: a role's bag under ONE key of `fight.own` (`skylord`, `warlord`, `runner`).
+  - Shared, with no number of the game: `setOpen`, `held` (LR67), `tellSeconds` (the first loop's extra),
+    `spend`, `strongerForm`, `cardMeasure`, `cardCount`, and geometry (`chord`, `toRingWall`, `holdInRing`,
+    `stepToward`, `stepBody`, `leadingBand`).
+- `src/sim/boss/skylord.ts` (new): the Skylord's four kit cards and its loop.
+  - S2 Block Drop: Landing ring at the rider's place, `skylord.drop.tell_s`, strike of the card's time, Heavy;
+    the block lies in the role's bag for `skylord.block_life_s`; the flight to the wall stands for the rest.
+  - S1 Swoop: lane wall to wall through the rider on the line from the Skylord, `skylord.swoop.tell_s`; out
+    of the view in the wind-up (`targetable` false); dive at `skylord.swoop.pace_L_per_s`; the leading part
+    hurts, Heavy; perch inside the far wall, open.
+  - S3 Rookery Call: ring from the body, `skylord.call.tell_s`; the band grows over the strike, Graze; the
+    land's Fliers at the marks, up to the cap (`bossHelperCap('Skylord')`); recovery, then the land's rest.
+  - S4 Cross Swoop (stronger form): two lanes in an X, `skylord.cross.angle_deg`; the second a preview
+    (`own.mark_state`) with its own way-out check when its fill starts; cancelled if it fails.
+  - The loop of l.425; the opening in the middle of the ring; Rise again; Freeze (LR67).
+- `tests/sim/boss/role-helpers.ts` (new): a fixture that lays the fight as the frame will, and a test frame
+  written apart from the real one (way out by trying places; the ring wall its only solid).
+- `tests/sim/boss/skylord.test.ts` (new): 24 tests, one and more a card.
+
+### MEASURED
+
+Run on the tree of this rev (Dec 3, 2026, 12:44 to 12:53 AM MT by `date`; an earlier wording of this line
+said 12:50 to 12:57, typed from memory and wrong), node v20.20.2:
+
+- `npm test` (plan-values --check, tsc --noEmit, vitest): exit 0. 161 files; 2213 tests passed, 0 failed,
+  31 skipped (2244). The 31 skipped are not mine: no test of `tests/sim/boss/` is skipped.
+- `npx vitest run tests/sim/boss`: 13 files, 145 passed, 0 failed (of them `skylord.test.ts`: 24).
+- `npx tsc --noEmit`: clean. `npm run mathcheck`: 0 results differ. `npm run build`: exit 0.
+- `node tools/picks.mjs` listed 9 picks in my 2 files of src (257 in 76 files with them); I put
+  `work/PICKS.md` back as it was (`git checkout`), since it is not mine to write.
+- UNKNOWN: how the role plays in a real fight. `src/sim/boss/index.ts` imports none of these files.
+- Seen in the log of `npm test` and not mine: the integration bed prints "a minus zero stood at
+  state.enemies[N].vel.x" with "faults: 0". No file of mine is imported by src, so it is main's.
+
+### What waits, and for whom
+
+- WAITS for the boss agent's wiring: `index.ts` still throws for these fights. The role is driven by its
+  tests alone; no fight of the game plays it yet.
+- WAITS for CONTRACT 3:
+  - A boss in the air: `own.air` (`ground`, `air`, `out`) stands in the bag; the body carries `targetable`.
+  - The fallen block as a solid: `own.blocks` stands in the bag; it stops nobody and the way-out check
+    does not count it. The land card's signature Stone on Stone (a dive that ends at a block) is not built.
+  - The preview mark state: the second lane's hazard says `mark_state` in its own bag.
+- WAITS for the data agent (mailed 12:42 AM by my mail's stamp; the clock said about 12:33 AM):
+  - `insideL`: read as the one length of S1 Recovery (`cardMeasure`).
+  - `blockR`: read as the one length of S2 Strike.
+  - `fliers`: read off the word in S3 Strike (`cardCount`).
+  - `leadingL`: read as the lane's width (PICK, l.434).
+  - The damage class of each card: typed beside its plan line, as the frame's kit does.
+
+### PICKS (each stands in the code with its plan line)
+
+1. `role.ts`, `leadingBand`: the leading part is a capsule (l.155).
+2. `skylord.ts`, `leadingL`: the depth of what hurts is the lane's width (l.434, l.432).
+3. `skylord.ts`, `onLane`: the body's centre stands the card's length inside the wall, at the start as at
+   the perch (l.433, l.435).
+4. `skylord.ts`, `startCross`: the second lane is the aim plus the angle (l.465).
+5. `skylord.ts`, `startCall`: the entry marks stand evenly round the wall (l.453; the frame's pick for G1).
+6. `skylord.ts`, `shriek`: the band's outer edge runs to the card's radius, the shared thickness deep
+   (l.456, l.157).
+7. `skylord.ts`, `beginStep`: it flies to the middle at Run and the opening's whole time starts on landing
+   (l.427).
+8. `skylord.ts`, `wallNear`: the flight for a new block goes to the nearest place of the wall (l.425).
+9. `skylord.ts`, `act`, rest: between attacks it flies at the rider and stops where the bodies meet (l.421).
+
+### Not picked, said here
+
+- A plain attack played in the place of a failed attack is followed by what follows the plain attack on
+  its own card (the flight), not by the failed attack's perch. The plan's l.144 says "the loop then goes on
+  as written".
+- The Swoop's wind-up is the whole tell: the body is out of reach for the tell's length, twice a loop.
+
+### Mail log
+
+- 12:40 AM (stamp; clock about 12:31 AM): to the boss agent, the seam and the file names. Answered 12:33 AM.
+- 12:36 AM (stamp; clock about 12:33 AM): to the mapper, the CONTRACT 3 lines; a correction of three plan
+  lines after it (W2 haste l.502, the gates l.540, the caltrops' Graze l.559).
+- 12:42 AM (stamp; clock about 12:34 AM): to the data agent, the measures by name; a correction of two lines.
+- The stamps in my first three mails were typed from memory and ran ahead of the clock. From here on a time
+  is the output of `TZ=America/Boise date`.

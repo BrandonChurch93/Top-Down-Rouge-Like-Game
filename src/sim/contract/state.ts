@@ -2,7 +2,7 @@
 import { buildData, parseLevelId } from './data';
 import type { SimData } from './data';
 import { RULE_STREAMS } from './streams';
-import type { CapRow, CapRowName, DataId, Departure, Enemy, EnemyForm, Hazard, KillKind, LevelId, NextIds, PlayerOptions, RunStart, SharedStatus, Solid, State, ViewSize } from './types';
+import type { BoxShape, CapRow, CapRowName, DataId, Departure, Enemy, EnemyForm, Hazard, KillKind, LevelId, NextIds, PlayerOptions, RunStart, SharedStatus, Solid, State, ViewSize } from './types';
 
 /** The names of the player's options that reach the rules, in the order they are read. */
 export const OPTION_NAMES = ['reduceMotion', 'quickChests'] as const satisfies readonly (keyof PlayerOptions)[];
@@ -55,6 +55,9 @@ export function capRowOf(name: CapRowName, data: SimData = buildData()): CapRow 
   return data.capRow(name);
 }
 
+/** Contract 3: the value of a first-tick field of the stats before the thing happened (Stats.firstSteerTick, as firstCardTick). */
+export const NO_TICK = -1;
+
 /** The zoom of the view outside a ring fight: 1.00x, the window itself (work/CAMERA.md). A unit, no number of the game. */
 export const ZOOM_NONE = 1;
 
@@ -89,17 +92,17 @@ export function makeState(start: RunStart, seed: number, capRow: CapRow, options
     meta: { dataHash: data.hash, buildCommit: options.buildCommit ?? '', seed, capRow: { ...capRow }, start: structuredClone(start), level },
     clock: { tick: 0, wave: 0, held: 'none', minute: 0, sinceCheckpoint: 0 },
     due: { bossWarning: null, elites: [], quarters: [], minuteChanged: false },
-    run: { phase: 'live', overlay: null, pause: null, frozen: false, gateTick: 0, settleUntil: 0, end: null },
+    run: { phase: 'live', overlay: null, pause: null, frozen: false, gateTick: 0, settleUntil: 0, end: null, extraTryUsed: false },
     view: viewAtStart(start.view),
     options: optionsGiven(start.options),
     rider: {
       pos: { x: 0, y: 0 }, prev: { x: 0, y: 0 }, vel: { x: 0, y: 0 }, facing: 1, steer: { x: 0, y: 0 },
-      hp: health, maxHp: health, safetyUntil: 0, contactUntil: 0,
+      hp: health, maxHp: health, safetyUntil: 0, contactUntil: 0, reviveSafetyUntil: 0,
       reviveLeft: start.purchases.revive ? data.number('revive_charges') : 0,
       own: {},
     },
     build: {
-      weapons: [], relics: [], banished: [], closed: [], mutation: {},
+      weapons: [], relics: [], banished: [], closed: [], mutation: {}, own: {},
       derived: {
         damageMult: 1, attackRateMult: 1, areaMult: 1, flightSpeedMult: 1, durationMult: 1, extraCount: 0, extraPierce: 0,
         mountSpeed: data.number('knight_ride_speed_L_s'), maxHp: health, regenPerS: data.number('knight_regen_per_s'), armour: 0,
@@ -116,6 +119,7 @@ export function makeState(start: RunStart, seed: number, capRow: CapRow, options
     enemies: [],
     departed: [],
     hazards: [],
+    shapes: [],
     field: { gems: [], coins: [], pickups: [], chests: [], props: [], touchedChests: [], own: {} },
     director: { owed: [], alive: 0, onScreen: 0, heldElites: [], eliteSlot: 0, unspawned: 0, own: {} },
     boss: null,
@@ -124,6 +128,7 @@ export function makeState(start: RunStart, seed: number, capRow: CapRow, options
     stats: {
       kills: 0, hitsTaken: 0, damageByWeapon: {}, lostByMinute: [], killsByMinute: [], levelByMinute: [],
       firstCardTick: -1, firstChestTick: -1, firstEvolutionTick: -1, bossStartTicks: [], bossKillTicks: [], cards: 0, chests: 0,
+      rises: 0, firstSteerTick: NO_TICK,
     },
     draws: { levelUp: [], chestDrop: [], rankAssign: [], redraw: [] },
     rng,
@@ -195,13 +200,34 @@ export function sharedStatus(enemy: Enemy): SharedStatus {
 }
 
 const NO_SOLIDS: readonly Solid[] = Object.freeze([]);
+const wasCleared = (solid: Solid): boolean => solid.clearedAt !== undefined;
+const stands = (solid: Solid): boolean => solid.clearedAt === undefined;
 
 /**
  * Contract 2: the solid props near the view (state.field.solids), in id order; an empty list until the field
  * fills it. The one reader: no module reads state.field.solids bare. Hand it to the helpers of solids.ts.
+ * Contract 3 (S1): the live barriers (state.field.barriers) are given with them, after the level's solids
+ * and in the order they stand, so no reader reads twice. A barrier in the list is live: the field takes it
+ * off at its `until`. With no barrier the list is the field's own, as before, and nothing is made.
+ * Contract 3 (kit/addenda/009-a-lords-ring.md, rule 2): a prop a lord's ring cleared (Solid.clearedAt) is
+ * left out: it blocks no body, no path and no way out. It stays in state.field.solids for its picture alone,
+ * which is the one thing that reads the list bare. With no cleared prop the list is the field's own.
  */
 export function solidsOf(state: State): readonly Solid[] {
-  return state.field.solids ?? NO_SOLIDS;
+  const listed = state.field.solids ?? NO_SOLIDS;
+  const solids = listed.some(wasCleared) ? listed.filter(stands) : listed;
+  const barriers = state.field.barriers;
+  if (barriers === undefined || barriers.length === 0) return solids;
+  return solids.length === 0 ? barriers : [...solids, ...barriers];
+}
+
+/**
+ * Contract 3 (H1): a box (BoxShape) from the two ends of its long side's middle line and its HALF width: a
+ * lane from where it starts to where it ends. The middle and the half-length vector are worked here, so
+ * that who lays a lane types no half.
+ */
+export function shapeBox(x0: number, y0: number, x1: number, y1: number, halfWidth: number): BoxShape {
+  return { kind: 'box', x: (x0 + x1) / 2, y: (y0 + y1) / 2, hx: (x1 - x0) / 2, hy: (y1 - y0) / 2, w: halfWidth };
 }
 
 /**
@@ -230,6 +256,11 @@ const HELPER_FORM: EnemyForm = 'helper';
  * PICK (the manager's ruling of Dec 2, 2026, 7:08 PM MT, "add `helper: boolean` beside credit"): the event's
  * `helper` is optional in revision 1 and the form is read when it is absent, so no merged module breaks
  * and the kind is right before an owner fills the field; the two never disagree, as both come from the form.
+ * Contract 3 (E2; ENEMIES-behaviours.md l.343, l.366, l.369): a summoned child (form 'child') pays no
+ * experience, gold or chest, and its credited kill is a 'kill' here.
+ * PICK (work/CONTRACT-3-ASKS.md, E2 and section 4; ENEMIES-behaviours.md l.369): a child's kill counts in
+ * the tallies as any kill; what it does not do is pay, and that is read from the form by who pays. To undo:
+ * a fourth kind.
  */
 export function killKind(of: { credit: boolean; form: EnemyForm; helper?: boolean }): KillKind {
   if (!of.credit) return 'removal';

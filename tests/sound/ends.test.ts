@@ -1,5 +1,7 @@
 // src/sound/ends.json is made, never mended by hand: this test makes it again from the pairing and the loops of
 // the sound list, and holds the file to it. To write the file: SOUND_ENDS_WRITE=1 npx vitest run tests/sound/ends.test.ts
+// (src/sound/ends.ts reads the file as this test is loaded: when a trigger's name changes, write the file by a test
+// of one line that calls `endsText(makeEnds())` of ./gen/ends-gen and does not load src/sound/index.)
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';

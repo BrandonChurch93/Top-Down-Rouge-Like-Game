@@ -1,0 +1,697 @@
+{
+ "screen": "Packs, a pack's page, s07_failed",
+ "screen_id": "pack_page",
+ "shape": "ipad",
+ "proposals": [
+  "CURE, ipad at Text size 1.5: the contents' tiles stand in 1 column, not 2 (a name did not hold).",
+  "PROPOSAL, where the parts stand. Upright phone: a frame at the top with the picture (345 by 194 pt), the name and the line; under it `IN THIS PACK` and the tiles in two columns, which scroll; at the foot a pane with the line's room and the price button across it, as the Store's BUY spans its pane. Sideways phone: a frame at the left (293 pt, the Store's own) with the picture, the name and the line; `IN THIS PACK` and the tiles at the right; the price button at the foot's right end (272 pt), its line at its left. iPad and computer: two frames, 4 to 5: at the left the pack (picture, name, line, and at the frame's foot the price button across it), at the right `IN THIS PACK`: the preview over the tiles. Why: the price stands with the pack and never under one thing's preview, where it would read as that thing's price; and it is in view at rest on every shape and Text size (P2C-153 (b)), because nothing it stands in scrolls.",
+  "PROPOSAL, the preview. iPad and computer: the Store's own preview (the medallion for a weapon, the figure on its turning plinth for a look) stands in the contents frame over the tiles, with the thing's name and kind under it; the first thing is selected when the page opens. The two phones: no room holds the picture and a preview at once, so at rest the tiles stand alone, and a thing tapped or focused is shown by the Store's preview in the picture's own box until the focus leaves the tiles (touch: until the frame is tapped). The other arrangement (not drawn): the two phones show the tile alone, always. P2C-192 (h) (5), the lead's PROPOSAL, built: with keys or a controller on a phone the first focus stands on the pack's frame, so the page opens on the pack's picture with every device; the frame takes no press. The computer (P2C-192 (h) (1)): the tiles stand in three columns and the preview takes the row they give up.",
+  "PROPOSAL, where a notice stands: the passing notice plate (`plate.notice`). iPad and computer: straight over the action's place, a gap above it, on the bare ground of the pack's frame: where the eye is after the press, and it covers nothing; where its head would come over the pack's line it slides down into the bare room over the price, and where the tallest of the four does not hold whole there either, all four stand as on the phones. The two phones: at the top of the pack's frame, over the picture's head, because all that lies over the action there is a control (a tile) and the library lays no notice on a control (P2C-147 (g)). Where the plate over the picture's head would hide more than half of the picture, the picture is not drawn while the notice stands and the plate is centred in the picture's room (Project Planner, 9:31 PM MT, Dec 1). It takes no press. The other arrangement (not drawn): the top of the pack's frame on every shape.",
+  "PROPOSAL, the lines that stay: `Purchases are turned off on this device.` and `Cannot reach the store.` stand in the line's room straight over the button, as the Store's `Need N more gold.` does (SHARED N11); the room is kept in every state, so the button never moves. Store not reached: `TRY AGAIN` is a `second` button in the price button's place (one action; the gold `main` is the price alone).",
+  "PROPOSAL, `Owned` and `Pending`: the words alone in the button's place, with no plate, `Owned` with the tick: nothing there reads as a thing to press.",
+  "PROPOSAL, focus: the first focus stands on the first tile (the two phones: on the pack's frame), never on the price; the order is the pack's frame (phones), the tiles, the price, Back. With keys or a controller the legend names Back, and the plinth's two turns where the Store's legend names them (P2C-70 (e)).",
+  "PROPOSAL, the contents' tiles: the Store's wide tile (the picture at the left, the name over the kind in `fine`, the kind in the singular: P2C-192 (h) (3)) in two columns, on the computer in three (P2C-192 (h) (1)), so that six things stand in view at once at Text size 100% on all four shapes; one column where a name does not hold in two. The other arrangement (not drawn): the Store's tile with the name under the picture, two things across, four in view on the upright phone and two on the sideways phone."
+ ],
+ "text_scale": 1.5,
+ "elements": [
+  {
+   "name": "backdrop",
+   "box": [
+    0.0,
+    0.0,
+    1024.0,
+    768.0
+   ],
+   "part": "floor.iron",
+   "bleed": true
+  },
+  {
+   "name": "header plate",
+   "box": [
+    24.0,
+    46.0,
+    976.0,
+    96.0
+   ],
+   "part": "header.bar"
+  },
+  {
+   "name": "Back",
+   "box": [
+    38.0,
+    66.0,
+    56.0,
+    56.0
+   ],
+   "role": "iconbox",
+   "part": "button.iconbox",
+   "icon": "icon.back",
+   "icon_h": 28.0
+  },
+  {
+   "name": "header seal",
+   "box": [
+    391.5,
+    63.0,
+    62.0,
+    62.0
+   ],
+   "part": "seal",
+   "children": [
+    {
+     "name": "header seal star",
+     "box": [
+      16.5,
+      15.5,
+      29.5,
+      31.0
+     ],
+     "part": "seal.star.wax"
+    }
+   ]
+  },
+  {
+   "name": "screen title",
+   "box": [
+    461.5,
+    63.0,
+    171.0,
+    62.5
+   ],
+   "style": "title",
+   "size": 52.0,
+   "scales": false,
+   "align": "center",
+   "lines": 1,
+   "text_key": "menu.packs.title"
+  },
+  {
+   "name": "card the pack",
+   "box": [
+    24.0,
+    150.0,
+    427.5,
+    579.0
+   ],
+   "part": "card.frame.dark"
+  },
+  {
+   "name": "pack picture a",
+   "box": [
+    34.0,
+    160.0,
+    407.5,
+    229.0
+   ],
+   "picture": "art/cache/LA1_1280.webp",
+   "fit": "contain",
+   "note": "STAND-IN: a land painting already under art/ with SAMPLE across it stands in for a pack's picture; no pack is painted (P2C-185 (b))"
+  },
+  {
+   "name": "sample band a",
+   "box": [
+    34.0,
+    246.5,
+    407.5,
+    56.0
+   ],
+   "dim": "panel",
+   "bleed": true
+  },
+  {
+   "name": "sample word a",
+   "box": [
+    34.0,
+    246.5,
+    407.5,
+    56.0
+   ],
+   "style": "item_name",
+   "size": 40,
+   "scales": false,
+   "text": "SAMPLE",
+   "free": true,
+   "at_edge": "picture"
+  },
+  {
+   "name": "pack name",
+   "box": [
+    34.0,
+    397.0,
+    407.5,
+    48.0
+   ],
+   "style": "item_name",
+   "size": 40,
+   "scales": false,
+   "lines": 2,
+   "text": "Sample Pack A",
+   "free": true
+  },
+  {
+   "name": "pack line",
+   "box": [
+    34.0,
+    449.0,
+    407.5,
+    32.5
+   ],
+   "style": "text",
+   "size": 18,
+   "scales": true,
+   "valign": "top",
+   "lines": 3,
+   "text": "Sample only. Not a real pack.",
+   "free": true
+  },
+  {
+   "name": "price",
+   "box": [
+    34.0,
+    639.0,
+    407.5,
+    80.0
+   ],
+   "role": "primary",
+   "part": "button.gold",
+   "style": "button_on_gold",
+   "size": 38.0,
+   "scales": false,
+   "text": "$0.00",
+   "free": true
+  },
+  {
+   "name": "card in this pack",
+   "box": [
+    466.0,
+    150.0,
+    534.0,
+    579.0
+   ],
+   "part": "card.frame.dark"
+  },
+  {
+   "name": "head IN THIS PACK",
+   "box": [
+    476.0,
+    160.0,
+    235.0,
+    43.5
+   ],
+   "style": "item_name",
+   "size": 26,
+   "scales": true,
+   "align": "left",
+   "text_key": "menu.packs.contents",
+   "at_edge": "whole"
+  },
+  {
+   "name": "head IN THIS PACK rule",
+   "box": [
+    719.0,
+    177.0,
+    271.0,
+    10.0
+   ],
+   "children": [
+    {
+     "name": "head IN THIS PACK rule left",
+     "box": [
+      0.0,
+      4.0,
+      126.5,
+      1.0
+     ],
+     "fill": "linear-gradient(90deg,#0000,#b58a2e 40%,#b58a2e)"
+    },
+    {
+     "name": "head IN THIS PACK rule right",
+     "box": [
+      144.5,
+      4.0,
+      126.5,
+      1.0
+     ],
+     "fill": "linear-gradient(90deg,#b58a2e,#b58a2e 60%,#0000)"
+    },
+    {
+     "name": "head IN THIS PACK rule diamond",
+     "box": [
+      130.5,
+      0.0,
+      10.0,
+      10.0
+     ],
+     "part": "pips",
+     "state": "diamond filled"
+    }
+   ]
+  },
+  {
+   "name": "preview ring",
+   "box": [
+    639.0,
+    207.5,
+    187.5,
+    187.5
+   ],
+   "part": "ring.medallion"
+  },
+  {
+   "name": "preview art knight_lance",
+   "box": [
+    674.5,
+    243.0,
+    116.0,
+    116.0
+   ],
+   "picture": "art/cache/knight_lance.webp",
+   "fit": "contain"
+  },
+  {
+   "name": "the thing selected 1",
+   "box": [
+    476.0,
+    399.0,
+    514.0,
+    38.5
+   ],
+   "style": "item_name",
+   "size": 22,
+   "scales": true,
+   "lines": 2,
+   "name_id": "knight_lance"
+  },
+  {
+   "name": "the thing selected 2",
+   "box": [
+    476.0,
+    437.5,
+    514.0,
+    29.0
+   ],
+   "style": "small_dim",
+   "size": 16,
+   "scales": true,
+   "text_key": "menu.packs.kind_weapon"
+  },
+  {
+   "name": "contents",
+   "clip": "y",
+   "box": [
+    476.0,
+    480.5,
+    514.0,
+    238.5
+   ],
+   "content_h": 471.0,
+   "children": [
+    {
+     "name": "tile Knight's Lance",
+     "box": [
+      7.0,
+      7.0,
+      488.0,
+      69.5
+     ],
+     "role": "row",
+     "fill": "#41291d",
+     "stroke": "#9e6d3d",
+     "stroke_w": 1.0,
+     "cut": 3.0,
+     "effect": "glow_gold_soft",
+     "note": "STAND-IN: the rim and the ground of a wide tile are drawn by code in the colours of well.art, until well.art is painted as a nine-slice (fourth corrections, point 21 (a); redraw order 1.13; K)",
+     "children": [
+      {
+       "name": "Knight's Lance picture",
+       "box": [
+        1.0,
+        1.0,
+        67.5,
+        67.5
+       ],
+       "picture": "art/cache/knight_lance.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "Knight's Lance gold rim",
+       "box": [
+        0.0,
+        0.0,
+        488.0,
+        69.5
+       ],
+       "stroke": "#ffcf4f",
+       "stroke_w": 2.0,
+       "cut": 3.0,
+       "note": "STAND-IN: a gold line drawn by code over the iron rim, with the tool's glow, stands in for `well.art.chosen` on a tile whose rim is drawn by code: the kit's chosen tile is painted in one shape (G2R-13 point 29; K)"
+      },
+      {
+       "name": "Knight's Lance name",
+       "box": [
+        72.5,
+        1.0,
+        410.5,
+        38.5
+       ],
+       "style": "item_name",
+       "size": 22,
+       "scales": true,
+       "lines": 2,
+       "name_id": "knight_lance"
+      },
+      {
+       "name": "Knight's Lance line 1",
+       "box": [
+        72.5,
+        39.5,
+        410.5,
+        29.0
+       ],
+       "style": "small_dim",
+       "size": 16,
+       "scales": true,
+       "text_key": "menu.packs.kind_weapon"
+      }
+     ]
+    },
+    {
+     "name": "tile Tourney Champion",
+     "box": [
+      7.0,
+      84.5,
+      488.0,
+      69.5
+     ],
+     "role": "row",
+     "fill": "#41291d",
+     "stroke": "#9e6d3d",
+     "stroke_w": 1.0,
+     "cut": 3.0,
+     "children": [
+      {
+       "name": "Tourney Champion picture",
+       "box": [
+        1.0,
+        1.0,
+        67.5,
+        67.5
+       ],
+       "picture": "art/cache/armour_tourney_champion.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "Tourney Champion name",
+       "box": [
+        72.5,
+        1.0,
+        410.5,
+        38.5
+       ],
+       "style": "heading",
+       "size": 22,
+       "scales": true,
+       "lines": 2,
+       "name_id": "armour_tourney_champion"
+      },
+      {
+       "name": "Tourney Champion line 1",
+       "box": [
+        72.5,
+        39.5,
+        410.5,
+        29.0
+       ],
+       "style": "small_dim",
+       "size": 16,
+       "scales": true,
+       "text_key": "menu.packs.kind_armour"
+      }
+     ]
+    },
+    {
+     "name": "tile Steel dye",
+     "box": [
+      7.0,
+      162.0,
+      488.0,
+      69.5
+     ],
+     "role": "row",
+     "fill": "#41291d",
+     "stroke": "#9e6d3d",
+     "stroke_w": 1.0,
+     "cut": 3.0,
+     "children": [
+      {
+       "name": "Steel dye picture",
+       "box": [
+        1.0,
+        1.0,
+        67.5,
+        67.5
+       ],
+       "picture": "art/cache/dye_steel.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "Steel dye name",
+       "box": [
+        72.5,
+        1.0,
+        410.5,
+        38.5
+       ],
+       "style": "heading",
+       "size": 22,
+       "scales": true,
+       "lines": 2,
+       "name_id": "dye_steel"
+      },
+      {
+       "name": "Steel dye line 1",
+       "box": [
+        72.5,
+        39.5,
+        410.5,
+        29.0
+       ],
+       "style": "small_dim",
+       "size": 16,
+       "scales": true,
+       "text_key": "menu.packs.kind_dye"
+      }
+     ]
+    },
+    {
+     "name": "tile Charging Boar",
+     "box": [
+      7.0,
+      239.5,
+      488.0,
+      69.5
+     ],
+     "role": "row",
+     "fill": "#41291d",
+     "stroke": "#9e6d3d",
+     "stroke_w": 1.0,
+     "cut": 3.0,
+     "children": [
+      {
+       "name": "Charging Boar picture",
+       "box": [
+        1.0,
+        1.0,
+        67.5,
+        67.5
+       ],
+       "picture": "art/cache/banner_charging_boar.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "Charging Boar name",
+       "box": [
+        72.5,
+        1.0,
+        410.5,
+        38.5
+       ],
+       "style": "heading",
+       "size": 22,
+       "scales": true,
+       "lines": 2,
+       "name_id": "banner_charging_boar"
+      },
+      {
+       "name": "Charging Boar line 1",
+       "box": [
+        72.5,
+        39.5,
+        410.5,
+        29.0
+       ],
+       "style": "small_dim",
+       "size": 16,
+       "scales": true,
+       "text_key": "menu.packs.kind_banner"
+      }
+     ]
+    },
+    {
+     "name": "tile Riveted Iron",
+     "box": [
+      7.0,
+      317.0,
+      488.0,
+      69.5
+     ],
+     "role": "row",
+     "fill": "#41291d",
+     "stroke": "#9e6d3d",
+     "stroke_w": 1.0,
+     "cut": 3.0,
+     "children": [
+      {
+       "name": "Riveted Iron picture",
+       "box": [
+        1.0,
+        1.0,
+        67.5,
+        67.5
+       ],
+       "picture": "art/cache/card_frame_riveted_iron.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "Riveted Iron name",
+       "box": [
+        72.5,
+        1.0,
+        410.5,
+        38.5
+       ],
+       "style": "heading",
+       "size": 22,
+       "scales": true,
+       "lines": 2,
+       "name_id": "card_frame_riveted_iron"
+      },
+      {
+       "name": "Riveted Iron line 1",
+       "box": [
+        72.5,
+        39.5,
+        410.5,
+        29.0
+       ],
+       "style": "small_dim",
+       "size": 16,
+       "scales": true,
+       "text_key": "menu.packs.kind_card_frame"
+      }
+     ]
+    },
+    {
+     "name": "tile Midnight Chevrons",
+     "box": [
+      7.0,
+      394.5,
+      488.0,
+      69.5
+     ],
+     "role": "row",
+     "fill": "#41291d",
+     "stroke": "#9e6d3d",
+     "stroke_w": 1.0,
+     "cut": 3.0,
+     "children": [
+      {
+       "name": "Midnight Chevrons picture",
+       "box": [
+        1.0,
+        1.0,
+        67.5,
+        67.5
+       ],
+       "picture": "art/cache/horse_cloth_midnight_chevrons.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "Midnight Chevrons name",
+       "box": [
+        72.5,
+        1.0,
+        410.5,
+        38.5
+       ],
+       "style": "heading",
+       "size": 22,
+       "scales": true,
+       "lines": 2,
+       "name_id": "horse_cloth_midnight_chevrons"
+      },
+      {
+       "name": "Midnight Chevrons line 1",
+       "box": [
+        72.5,
+        39.5,
+        410.5,
+        29.0
+       ],
+       "style": "small_dim",
+       "size": 16,
+       "scales": true,
+       "text_key": "menu.packs.kind_horse_cloth"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "notice failed",
+   "box": [
+    34.0,
+    514.0,
+    407.5,
+    48.0
+   ],
+   "part": "plate.notice",
+   "role": "read",
+   "children": [
+    {
+     "name": "notice failed stud 1",
+     "box": [
+      5.5,
+      22.5,
+      3.0,
+      3.0
+     ],
+     "part": "plate.notice.stud"
+    },
+    {
+     "name": "notice failed stud 2",
+     "box": [
+      399.0,
+      22.5,
+      3.0,
+      3.0
+     ],
+     "part": "plate.notice.stud"
+    },
+    {
+     "name": "notice failed words",
+     "box": [
+      29.0,
+      0.0,
+      349.5,
+      48.0
+     ],
+     "style": "small_bold",
+     "size": 20,
+     "scales": true,
+     "text_key": "menu.packs.failed"
+    }
+   ]
+  }
+ ]
+}
