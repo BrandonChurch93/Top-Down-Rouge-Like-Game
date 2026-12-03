@@ -803,7 +803,6 @@ function build(ticks: Ticks, veteran: boolean): Card[] {
   // 7. Obsidian Scarab-Guard (l.230).
   {
     const RIDGE_WAITS = [
-      'the Sand Ridge is solid once the field holds raise (CONTRACT 3, S1; the rider and field owner\'s rev B BARRIERS); until then its bracket alone',
       'the cap of one on Levels 1 to 3 (l.243: no key names it)', 'the whole route round the ridge and the doorways (ENEMIES-behaviours.md l.562, l.564)',
     ];
     const ridgeOf = (card: string, tip: number | null): Ridge => ({

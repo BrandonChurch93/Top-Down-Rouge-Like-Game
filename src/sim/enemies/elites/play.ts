@@ -12,7 +12,7 @@ import { catalogue } from '../../../data/index';
 import { addHazard, enemyById, firstHit, sharedStatus, solidGap, solidsOf } from '../../contract/index';
 import type { Barrier, Ctx, DataId, Enemy, Hazard, JsonObject, Shape, Solid, SolidShape, State, Vec } from '../../contract/index';
 import type { CardKeys, Gait, GuardPose, Hand, HandSays, Host } from '../frame';
-import { bearing, dist, faceRider, linked, shapeTouches } from '../hand';
+import { bearing, dist, faceRider, inLesson, linked, shapeTouches } from '../hand';
 import { births, cardsOfElite, flight, lane } from './cards';
 import type { Act, Card, Lock, Look, Mark, Motion, Patch, Pool, Ridge, Spill, Whom } from './cards';
 import { eliteBand, eliteGait, eliteHas, eliteNumber, rosterGait } from './reads';
@@ -64,6 +64,8 @@ export interface EliteBag {
   sites?: Site[];
   /** The body holds a place of the land's shared count (`takePlace`, `givePlace`). */
   place: boolean;
+  /** The cards this body has begun at least once (`unshown`). */
+  shown?: number[];
 }
 
 interface Site { x: number; y: number; r: number; until: number }
@@ -553,8 +555,21 @@ function beginAct(state: State, ctx: Ctx, e: Enemy, host: Host, bag: EliteBag, c
   if (bag.hz.length === before) bare(ctx, e, card.name, 'tell', bag.until);
 }
 
+/**
+ * "A timed elite still arrives but cannot steal that first tell place or debut another unlearned move during
+ * the beat" (ENEMIES-behaviours.md l.646). The place is the module's (Host.place); the move is the hand's.
+ * PICK (l.646 names "unlearned" and the state keeps no list of the moves a rider has met): a move is learned
+ * of a body once that body has begun its card; while the lesson's beat runs (../hand `inLesson`) a body
+ * begins no card it has not begun before, and plays on with the ones it has. A veteran's trim is its card's
+ * (l.24), no move of its own. To undo: the line of `unshown` where a card is chosen.
+ */
+function unshown(state: State, bag: EliteBag, at: number): boolean {
+  return inLesson(state) && !(bag.shown ?? []).includes(at);
+}
+
 function beginCard(state: State, ctx: Ctx, e: Enemy, host: Host, bag: EliteBag, cards: Card[], at: number, lock: Lock): void {
   bag.card = at;
+  if (!(bag.shown ?? []).includes(at)) bag.shown = [...(bag.shown ?? []), at];
   bag.cast += 1;
   beginAct(state, ctx, e, host, bag, cards, 0, lock);
 }
@@ -1285,7 +1300,7 @@ function playOn(state: State, ctx: Ctx, e: Enemy, host: Host): HandSays {
   if (bag.card < 0 && host.mayStart(e)) {
     const look = lookAt(state, e, bag, fresh);
     for (let at = 0; at < cards.length; at++) {
-      if (tick < (bag.cds[at] ?? 0) || inPlay(state, e, bag, at, cards[at]!)) continue;
+      if (tick < (bag.cds[at] ?? 0) || inPlay(state, e, bag, at, cards[at]!) || unshown(state, bag, at)) continue;
       const lock = cards[at]!.when(look);
       if (!lock || !clearLane(e, host, cards[at]!.acts[0]!, lock) || !inSight(state, e, host, cards[at]!)) continue;
       // The land's shared count (ENEMIES-behaviours.md l.38): no place free, no card begins; the body waits
