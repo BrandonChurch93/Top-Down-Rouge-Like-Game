@@ -2,7 +2,7 @@
 // cards: Dive (the regular) and Echo Dive (the elite, two warned landings).
 // NOT BUILT: "cannot leave the playable world or cross an arena wall" of the orbit beyond what the module's
 // step stops (l.436: the locked ring's wall; the rules hold no world edge for a body aloft); "visibility or
-// route" of the second dive (l.449: the way out rule, l.39, is not built).
+// route" of the second dive (l.451: the way out rule, l.39, is not built).
 import { addHazard } from '../contract/index';
 import type { Ctx, Enemy, JsonObject, State, Vec } from '../contract/index';
 import type { Hand, Host, Laid } from './frame';
@@ -100,7 +100,7 @@ function startDive(state: State, ctx: Ctx, e: Enemy, host: Host, p: Vec, nth: nu
   }).id;
 }
 
-/** Go toward the locked point by at most `most` L: the shadow "never changes it" (l.451). */
+/** Go toward the locked point by at most `most` L: the shadow "never changes it" (l.453). */
 function toward(e: Enemy, host: Host, most: number): void {
   const play = playOf(e);
   const left = dist(e.pos, { x: play.px, y: play.py });
@@ -170,7 +170,7 @@ export const flier: Hand = {
     if (k.st === 'recover') {
       if (!over(state, e)) return 'busy';
       k.hz = -1;
-      // Echo Dive (l.449): "after the first recovery, test again from the new shadow and skip the second if
+      // Echo Dive (l.451): "after the first recovery, test again from the new shadow and skip the second if
       // range, terrain ... fails".
       if (tierOf(e) === 'elite' && play.nth === 0 && inRange(state, e)) {
         const p = landing(state, ctx, e);
@@ -179,7 +179,7 @@ export const flier: Hand = {
           return 'busy';
         }
       }
-      // PICK (ENEMIES-behaviours.md l.440 gives Dive's `cooldown_s` no start; l.449 gives the elite's "after
+      // PICK (ENEMIES-behaviours.md l.440 gives Dive's `cooldown_s` no start; l.451 gives the elite's "after
       // the last recovery"): both run from the last recovery's end.
       k.cds[0] = tick + ctx.ticks(num(heading, 'cooldown_s'));
       k.st = 'move';
@@ -195,7 +195,7 @@ export const flier: Hand = {
     return 'busy';
   },
 
-  // "One reserved place for both" dives of the Echo Dive (l.451): the first recovery keeps the place.
+  // "Reserve one place for both dives" of the Echo Dive (l.451): the first recovery keeps the place.
   keeps: (_state: State, _ctx: Ctx, e: Enemy): boolean => tierOf(e) === 'elite' && keysOf(e).st === 'recover' && playOf(e).nth === 0,
 
   hold(_state: State, _ctx: Ctx, e: Enemy): void {

@@ -160,8 +160,10 @@ function giantCutIn(): Kit['giant']['cutin'] {
     longL: of('Strike', 'long_L'),
     wideL: of('Strike', 'wide_L'),
     deepL: of('Strike', 'deep_L'),
-    fromL: of('When', 'from_L'),
-    toL: of('When', 'to_L'),
+    // The When at giant size, by the data's own names of it (DV21): the manager's addendum 010, rule 1 ("At
+    // giant size the inherited rush has no near end"), is the data's override of the row's near end.
+    fromL: proseNumber('giant_cut_in_from_L'),
+    toL: proseNumber('giant_cut_in_to_L'),
     // "aim at the capped predicted intercept as Cut-in" (l.152): the regular's lead (l.125).
     leadS: proseNumber('flanker_lead_time_s'),
     leadCapL: proseNumber('flanker_lead_cap_L'),
@@ -215,8 +217,9 @@ function giantRam(): Kit['giant']['ram'] {
     longL: inheritedAttackNumber(GIANT_RAM, 'laneLength_L'),
     wideL: of('Strike', 'wide_L'),
     deepL: inheritedAttackNumber(GIANT_RAM, 'frontDepth_L'),
-    fromL: of('When', 'from_L'),
-    toL: of('When', 'to_L'),
+    // The When at giant size, by the data's own names of it (DV21; addendum 010, rule 1, as the Cut-in's).
+    fromL: proseNumber('giant_ram_from_L'),
+    toL: proseNumber('giant_ram_to_L'),
   };
 }
 

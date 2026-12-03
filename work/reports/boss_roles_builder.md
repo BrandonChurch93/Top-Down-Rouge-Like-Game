@@ -38,6 +38,97 @@ re-exported from `role.ts`. The joint's words (`joint.next`): Skylord `drop|swoo
 Bombardier `lob|roll|ring|barrel`, `rest`, `opening`. The test fixture: `roleFixture(make, name, strong, inLand?)`
 and `fightOf(role, strong, inLand?)` in `tests/sim/boss/role-helpers.ts`.
 
+## THE RIDES ON THE MERGE; the form's reader named; the keg and the part on one tree (Dec 3, 2026, 10:27 AM MT)
+
+No code: this rev is the report alone, on 269230f8 (the sha listed for t32). It mends two lines of the
+section below: its NOT DONE "the eight rides not rerun on the merge" and its UNKNOWN "which reader of the
+form moves the two stronger rides".
+
+### The eight rides, MEASURED again on 269230f8 (holds main d2f4fe5b), 10:14 to 10:22 AM MT
+
+`WARCHIEF_RIDES=1 npx vitest run tests/sim/boss/warlord-ride.test.ts`, a scratch worktree, the same seed.
+The lines of 8:50 AM MT below were measured on c96595ff, before main d2f4fe5b was merged: they do not hold on
+the listed sha. Main's merge moved what the knight carries into the fight (the cards the bed's rider took),
+and with it every line but one.
+
+| Ride | 8:50 AM MT, before the merge | 10:14 AM MT, on 269230f8 |
+| --- | --- | --- |
+| plain, the kiter | the cap at 180 s, the Warchief at 60.4%, 374 hits on it | the cap at 180 s, the Warchief at 45.7%, 635 hits; bars toppled after 20.83, 15.60, 90.37, 18.55 s (65, 65, 78, 72 hits) |
+| plain, away, far | the cap at 180 s, 98.8% | NO FIGHT: held at the fight before (see below), 93,600 steps, the level's clock at 420.00 s |
+| plain, away, straight | the cap at 180 s, 99.0%, 19 hits | the same line: the cap, 99.0%, 19 hits, the standard never hit |
+| plain, the kiter at the standard | the Warchief died after 85.15 s | the Warchief died after 76.35 s; six topples, 5.25 to 6.35 s each, 53 to 60 hits |
+| stronger, the kiter | the Warchief died after 94.43 s, 860 hits | the Warchief died after 92.38 s, 1,060 hits; topples after 13.75, 14.13, 16.92, 15.07 s (65, 71, 91, 82 hits) |
+| stronger, away, far | the knight fell after 10.28 s | the knight fell after 139.07 s, the Warchief at 99.1%, the standard never hit |
+| stronger, away, straight | the knight fell after 154.87 s | the knight fell after 86.13 s, 99.2%, the standard never hit |
+| stronger, the kiter at the standard | the knight fell after 46.67 s, the Warchief at 29.9% | the Warchief died after 63.40 s; topples after 2.63, 5.52, 5.63 s (50, 51, 71 hits) |
+
+Carried into the fight on 269230f8: plain kiter greatsword 3, blight_curse 4, longbow 2, fireball 5,
+frost_horn 2, iron_bulwark 1; stronger kiter greatsword 5, blight_curse 5 evolved, longbow 3, fireball 5
+evolved, frost_horn 4, iron_bulwark 2. The whole lines: `/tmp/ride-merge.lines` on my machine (not kept in
+the repo).
+
+With `WARCHIEF_RIDES=1` the file is 9 passed, 1 failed on 269230f8: the failed one is the measure "plain,
+away, far", whose check is that a knight with his health kept reaches the fight. Unset (as `npm test` runs
+it) the eight measures are skipped and the file is green. I leave the check as it is: it says what is so.
+
+### Why the far rider does not reach the Warchief on LA1.6, MEASURED 10:24 AM MT (a scratch test, not kept)
+
+The fight before the Warchief's on LA1.6 is the Brigand Quarrelmaster's (Marksman, stronger form, at 420 s).
+The far rider (the bed's `AwayRider`, 'far') hits it 19 times in its first 4 s (blight_curse 5, longbow 1,
+fireball 13; the last at step 28,229) and never again: from step 30,000 to step 93,599 its health stands at
+5,186.7 of 5,238.8, and the two are 11.02 to 11.04 L apart at each of six looks from step 30,000 to step
+39,999. The
+knight carries greatsword 1, blight_curse 4, longbow 2, fireball 4, frost_horn 1, iron_bulwark 1; none of
+them reaches. The measure's hand keeps his health full before the Warchief's fight, so nothing ends it.
+UNKNOWN: what the Quarrelmaster's shots would do to him with his health his own (not measured); which commit
+of main moved it (before the merge this rider got past the Quarrelmaster and reached the Warchief).
+
+### Which reader of the form 'part' moves the stronger rides: `stepped`, MEASURED 10:03 to 10:13 AM MT
+
+Three readers of the form sort a part as the boss's (`src/sim/weapons/frame.ts` l.496 `isBig`, l.552
+`stepped`, l.733 `hardBody`). On 269230f8, a scratch worktree, 'part' taken out of one reader at a time, the
+two stronger kiter rides run after each:
+
+| The reader without 'part' | stronger, the kiter | stronger, the kiter at the standard |
+| --- | --- | --- |
+| none (269230f8 as it is) | the Warchief died after 92.38 s, 1,060 hits | the Warchief died after 63.40 s, 1,081 hits |
+| `isBig` (Smite, the longbow's big bonus, the falcons' order) | the same line, to the letter | the same line, to the letter |
+| `hardBody` (the frame's rules of a hard body) | the same line, to the letter | the same line, to the letter |
+| `stepped` | the Warchief died after 116.80 s, 1,201 hits | the knight fell after 70.25 s, the Warchief at 1.2% |
+
+So it is `stepped` alone. Its readers are two: `killEffects` (frame.ts l.561: a kill effect for each step of
+`boss_kill_proc_every_share` the body's health went past) and Blight Curse (`blight_curse.ts` l.119, l.124: a
+cursed boss bursts once a step). With the standard a part, each step of the standard's own bar is a boss's
+step, and the bar is emptied and stands full again a topple: STATED from the two files' lines, the size of it
+is the table's. Which of the two readers carries how much: UNKNOWN (one mutation took 'part' from both).
+
+### The keg and the part on one tree, MEASURED 9:49 AM MT (a scratch test on a local tree, never pushed)
+
+269230f8 (PART FORM) with B's KEG PART 0d9bdcfc, the real loop, a keg laid on the rider while the standard
+is a target and already hit once:
+
+| Level | Events on the standard | The body | stats.kills | The Warchief lost | The standard after |
+| --- | --- | --- | --- | --- | --- |
+| LA1.6 | one `enemyHit`, weapon keg, 17.6022 | stays, same id | 0, as before | 293.370 | 325.4418 of 352.044, not toppled |
+| LA1.9 | one `enemyHit`, weapon keg, 24.8094 | stays, same id | 0, as before | 300.000 | 462.3786 of 496.188, not toppled |
+
+So on one tree the keg takes its boss hit off the part and kills nothing; B's own test of it is owed on the
+main that holds 824e409d (the lead's word of 9:45 AM MT). On d04ec512 alone (form 'event', in t31) the keg
+still kills the body and STANDARD KEPT puts it back next tick, as written below.
+
+### MEASURED
+
+No file of code or test moved since 416773f0; its counts stand as they were mailed (whole `npm test` 572
+files, 571 passed, 1 failed, the carry test's timeout in this partial clone, green alone; build exit 0).
+
+### NOT DONE
+
+- Addendum 012, rule 1 (the standard's two circles by name): built and measured on a local branch over the
+  data's rev DV22 0012a75e (whole `npm test` there 575 files passed, 0 failed; 8,826 passed, 46 skipped,
+  13 todo; build exit 0; 9:45 to 10:01 AM MT); pushed after DV22 is on main, for t33 (the lead's rule of
+  9:45 AM MT). Rule 2 is SIGNS A's file; rule 10 is J's.
+- The eight rides are one seed each; no second seed was ridden.
+
 ## WARCHIEF'S TWO SIZES in a played fight of its own level; PART FORM; STANDARD KEPT; the Chill line; O119 (Dec 3, 2026, 9:06 AM MT)
 
 Code rev 416773f0 on `agent/boss-2`: the merge of main d2f4fe5b (T30 landed, the lead's mail of 9:13 AM MT)

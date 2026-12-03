@@ -9,7 +9,7 @@ import { proseNumber, settingNumber } from '../../../src/data/index';
 import { stepSeconds, ticksOf } from '../../../src/sim/contract/index';
 import type { Enemy, SimEvent, State } from '../../../src/sim/contract/index';
 import { demoScene } from '../../../src/scenes/level/dev/demo-state';
-import { ELITE_FORMS, FLAG, RING_GOING, eliteGoing } from '../../../src/scenes/level/kinds';
+import { ELITE_FORMS, FLAG, RING_COMING, RING_GOING, eliteGoing } from '../../../src/scenes/level/kinds';
 import type { DrawItem } from '../../../src/scenes/level/kinds';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { COLOUR } from '../../../src/scenes/level/standin-style';
@@ -475,14 +475,18 @@ describe('the going of an elite at a boss\'s warning', () => {
         expect(layItem(cue!, rec.sink)).toBe(true);
         expect(rec.parts).toEqual([]);
         expect(seen).toEqual([{ look: RING_GOING, form, id: e.id }]);
-        // The going's stand-in stays named while his body's row is not painted whole, and goes with it.
+        // The going's stand-in stays named while his body's row is not painted whole, and while the cue of
+        // an elite coming on, which the same stand-in draws, is not painted; it goes with the three.
         expect(standInIdsLeft().has(GOING_STAND_IN)).toBe(true);
         register('enemy', ANY, ANY, () => {});
+        expect(standInIdsLeft().has(GOING_STAND_IN)).toBe(true);
+        register('ring', RING_COMING, ANY, () => {});
         expect(standInIdsLeft().has(GOING_STAND_IN)).toBe(false);
         unregister('ring', RING_GOING, ANY);
         expect(standInIdsLeft().has(GOING_STAND_IN)).toBe(true);
       } finally {
         unregister('ring', RING_GOING, ANY);
+        unregister('ring', RING_COMING, ANY);
         unregister('enemy', ANY, ANY);
       }
       // Off the list with him: forgotten at the warning's end.
